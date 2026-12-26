@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-026
+exam: github-foundations
+objective_ids:
+- ghf-6.1
+lang: ko
 title: 2FA와 패스키로 계정 액세스 보호
 summary: 복구를 계획하면서 2단계 인증 방법과 패스키를 선택하고 유지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa
+  title: Securing your account with two-factor authentication (2FA) (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can set up your account on GitHub to require an authentication code in addition to your password when you sign in.
+  - You can set up a variety of recovery methods to access your account if you lose your two-factor authentication credentials.
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication
+  title: Configuring two-factor authentication (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Passkeys allow you to sign in securely to GitHub in your browser
+  - passkeys satisfy both password and 2FA requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## 시나리오
-
+:::brief 시나리오
 비영리 단체의 릴리스 엔지니어에게는 서명된 릴리스를 게시하고 여러 리포지토리를 관리할 수 있는 GitHub 계정이 있습니다. 엔지니어는 교체 예정인 휴대폰에 인증 앱을 설정해 두었으며, 계정 복구 위험을 만들지 않으면서 패스키로 로그인을 간소화할 수 있는지 묻습니다. 기존 기기를 초기화하기 전에 인증 요소, 등록 방법, 복구 준비를 설명해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -54,20 +79,77 @@ GitHub 설정 문서에 따르면 패스키를 추가하기 전에 TOTP 모바�
 
 휴대폰을 분실한 사고가 발생하면 남아 있는 등록 방법이나 복구 코드를 사용하세요. 둘 다 사용할 수 없다면 GitHub의 계정 복구 안내를 따르세요. 조직 소유자는 사용자에게 채팅으로 복구 코드를 보내 달라고 요청해서는 안 됩니다. 계정 복구 후 조직 멤버십과 리포지토리 액세스를 검토해야 하며, 특히 기기나 세션이 침해되었다는 증거가 있다면 더욱 그렇습니다.
 
-## 일반적인 실수
+### 작동 진단: 기기 교체 중 작동하는 복구 경로 유지하기
 
+엔지니어는 아직 예전 전화기로 로그인할 수 있으므로 대체 기기를 등록하는 동안 그 방법을 유지합니다. 승인된 보호 위치에 recovery code가 있는지 확인하고 새 지원 factor를 구성한 다음 별도 browser session에서 테스트합니다. 새 로그인과 복구 경로가 작동한 뒤에만 이전 authenticator를 제거합니다. recovery code를 다시 생성하면 이전 묶음이 대체되므로 필요할 경우 보호 사본도 갱신합니다.
+
+그다음 repository 도구를 별도로 확인합니다. browser에서 2FA를 등록한다고 SSH 인증이 구성되지는 않으며 HTTPS Git 작업은 계정 비밀번호 대신 승인된 personal access token을 사용합니다. recovery code를 채팅에 보내거나 issue에 넣지 마세요. 새 기기 설정이 실패하면 기존 작동 방법을 유지하고 기기를 초기화하거나 교체하기 전에 등록 문제를 해결합니다.
+
+:::predict 증거: 엔지니어는 여전히 예전 전화기로 로그인할 수 있지만 새 authenticator는 테스트하지 않았습니다. 오늘 전화기를 공장 초기화할 예정입니다. 계정 잠금 위험을 줄이는 순서는 무엇입니까?
+예전 전화기를 초기화하기 전에 보호된 recovery code를 확인하고 새 방법을 등록한 뒤 별도 session에서 새 로그인을 테스트합니다. 새 방법과 복구 경로를 확인한 다음에만 이전 authenticator를 제거합니다. 설정이 실패하면 현재 작동하는 방법을 보존하고 먼저 문제를 해결합니다.
+:::
+
+```oca-lab
+{
+  "id": "ghf-026-safe-authenticator-replacement",
+  "type": "branch",
+  "title": "복구 경로를 잃지 않고 authenticator 교체하기",
+  "prompt": "가상 계정 사례: release 엔지니어는 예전 전화기로 계속 로그인할 수 있고 새 authenticator를 테스트하지 않았으며 오늘 예전 기기를 초기화할 예정입니다. 첫 조치와 안전한 완료 확인을 선택하세요.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "예전 전화를 초기화하기 전에 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "현재 authenticator를 삭제하고 필요하면 계정 복구에 의존합니다.",
+          "verdict": "avoid",
+          "outcome": "대체 접근을 확인하기 전에 유일하게 검증된 방법을 제거하면 계정이 잠길 수 있습니다.",
+          "explain": "등록 중에는 작동하는 방법을 유지합니다."
+        },
+        {
+          "label": "recovery code가 보호되어 있는지 확인하고 예전 방법이 작동하는 동안 새 방법을 등록합니다.",
+          "verdict": "best",
+          "outcome": "대체 접근을 설정하는 동안 현재 방법을 계속 사용할 수 있습니다.",
+          "explain": "복구는 나중에 생각할 일이 아니라 등록의 일부입니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "언제 이전 authenticator를 안전하게 제거할 수 있습니까?",
+      "choices": [
+        {
+          "label": "새 방법으로 browser에서 새 로그인을 테스트하고 복구 경로에도 접근할 수 있는지 확인합니다.",
+          "verdict": "best",
+          "outcome": "새 로그인 성공과 보호된 복구 방법이 잠금 위험을 줄입니다.",
+          "explain": "이전 방법을 제거하기 전에 테스트합니다."
+        },
+        {
+          "label": "기기에 passkey prompt가 표시되었으니 설정이 끝났다고 가정합니다.",
+          "verdict": "avoid",
+          "outcome": "prompt를 봤다고 해서 등록이나 로그인이 성공했다는 뜻은 아닙니다.",
+          "explain": "실제 로그인 경로를 검증합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **기존 인증 요소를 먼저 제거합니다.** 작동 중인 방법을 사용 중지하기 전에 대체 방법을 등록하고 테스트하세요.
 - **패스키를 복구 계획으로 간주합니다.** 기기를 분실하면 백업 방법이나 계정 복구가 여전히 필요할 수 있습니다.
 - **복구 코드를 기기 옆에 보관합니다.** 별도의 액세스 제어가 적용된 안전한 장소에 보관하세요.
 - **브라우저 2FA와 Git 인증을 혼동합니다.** HTTPS 작업에는 토큰을, SSH 작업에는 SSH 키를 사용하세요.
 - **SMS가 어디서나 작동한다고 가정합니다.** 지원 국가를 확인하고 사용자 상황에 맞는 신뢰할 수 있는 방법을 우선 선택하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 2FA가 암호 외에 어떻게 추가 증명을 요구하는지 설명합니다.
 - 사용 가능한 인증 요소 유형과 패스키의 역할을 파악합니다.
 - 인증 기기를 교체하거나 분실하기 전에 복구를 계획합니다.
 - 브라우저 로그인과 HTTPS 토큰 및 SSH 인증을 구분합니다.
+:::
 
 ## 요약
 

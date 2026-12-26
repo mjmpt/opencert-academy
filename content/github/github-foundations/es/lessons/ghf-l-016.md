@@ -1,15 +1,43 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-016
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.4
+lang: es
 title: Elija una opción para compartir código y documentación de proyectos
-summary: Compare Gists, los wikis de repositorios y GitHub Pages cuando un equipo necesite compartir fragmentos, mantener
-  guías de proyectos o publicar un sitio estático.
+summary: Compare Gists, los wikis de repositorios y GitHub Pages cuando un equipo necesite compartir fragmentos, mantener guías de proyectos o
+  publicar un sitio estático.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists
+  title: Creating gists
+  checked: '2026-12-13'
+  expect:
+  - Gists provide a simple way to share code snippets
+- url: https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis
+  title: About wikis
+  checked: '2026-12-13'
+  expect:
+  - host documentation for your repository in a wiki
+- url: https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages
+  title: What is GitHub Pages?
+  checked: '2026-12-13'
+  expect:
+  - static site hosting service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Durante una semana de lanzamiento, un pequeño proveedor de software recibe tres solicitudes. El equipo de soporte quiere un ejemplo breve de un comando reproducible, los ingenieros necesitan una guía duradera sobre la arquitectura del servicio y el equipo de marketing quiere un sitio público con información sobre el estado y los productos. El equipo debe elegir una función de GitHub para compartir cada elemento sin tratar una URL pública como un control de acceso.
+:::
 
 ## Lo que necesita saber
 
@@ -51,8 +79,57 @@ Para el manual de implementación, agregue una página del wiki organizada en to
 
 Para el sitio de marketing, almacene el código fuente del sitio en un repositorio y configure Pages para publicar la rama prevista o el resultado del flujo de trabajo. Revise los enlaces, recursos y contenido generados en la URL publicada. Un sitio estático también puede contener información desactualizada o expuesta por accidente, por lo que sigue siendo necesario revisar lo que se publica.
 
-## Errores comunes
+:::predict Un equipo tiene un ejemplo reutilizable pequeño, un manual interno de mantenimiento y un sitio de documentación público. ¿Deben publicarse los tres en un Gist público?
+No. Un Gist puede servir para el ejemplo compartible. Mantén el manual en un espacio de proyecto con acceso controlado y publica solo material público aprobado mediante Pages. Verifica por separado el acceso a cada destino.
+:::
 
+```oca-lab
+{
+  "id": "ghf-016-review",
+  "type": "branch",
+  "title": "Elegir un destino de documentación",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Quienes mantienen el proyecto necesitan una colección de páginas de referencia editables asociadas a él. El repository tiene Wikis habilitado. ¿Qué opción encaja?",
+      "choices": [
+        {
+          "label": "Usa la Wiki del repository y verifica quién puede leerla y editarla.",
+          "verdict": "best",
+          "outcome": "Quienes mantienen el proyecto tienen un espacio de referencia.",
+          "explain": "Una Wiki puede organizar varias páginas relacionadas con navegación entre ellas.",
+          "next": "second"
+        },
+        {
+          "label": "Coloca todo el manual en un fragmento público no relacionado.",
+          "verdict": "avoid",
+          "outcome": "El manual pierde el contexto de su proyecto previsto.",
+          "explain": "Un fragmento público no satisface las necesidades indicadas de acceso y organización."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Se aprobó una guía de release separada para el público. El equipo quiere un sitio estático generado desde el contenido del repository. ¿Qué servicio debe evaluar?",
+      "choices": [
+        {
+          "label": "Usa una asignación de issue para publicar el sitio estático.",
+          "verdict": "avoid",
+          "outcome": "La asignación registra la responsabilidad solamente.",
+          "explain": "Una issue puede seguir la tarea de publicación, pero no genera el sitio."
+        },
+        {
+          "label": "Evalúa GitHub Pages y comprueba el sitio publicado como persona lectora.",
+          "verdict": "best",
+          "outcome": "La guía de release tiene una vía de publicación.",
+          "explain": "Pages sirve contenido estático. Comprobar la URL resultante verifica lo que recibe el público."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Tratar un Gist secreto como privado. Cualquier persona que tenga la URL puede verlo, así que utilice una ubicación con control de acceso real para el contenido confidencial.
 - Colocar un manual de varias páginas en fragmentos desconectados. Utilice el wiki del repositorio o un sitio de documentación mantenido que incluya navegación.
 - Esperar que Pages ejecute código de backend. Publique allí recursos estáticos y aloje el comportamiento del lado del servidor en otro lugar.
@@ -61,14 +138,15 @@ Para el sitio de marketing, almacene el código fuente del sitio en un repositor
 - Compartir ejemplos antes de quitar los secretos. Revise los fragmentos y archivos estáticos para detectar credenciales, datos de clientes y detalles solo para uso interno.
 
 Antes de elegir, pregunte quién debe mantener el material y cómo llegarán los lectores a él. Un fragmento suele aparecer en una respuesta de soporte y debe ser lo bastante breve para entenderse sin tener que recorrer todo el proyecto. Una página del wiki es más fácil de encontrar junto al código fuente y puede crecer a medida que los responsables de mantenimiento agreguen procedimientos. Un sitio de Pages es más adecuado cuando los lectores necesitan una entrada pública deliberada, con navegación y una presentación coherente. Estas son distinciones operativas, no garantías de corrección ni de confidencialidad. Un enlace puede seguir vigente después de que caduque el ticket original, y un sitio público puede indexarse o copiarse. Indique claramente en el contenido quién es la audiencia prevista, evite publicar información que debería caducar y establezca un proceso de revisión para el material que guíe el trabajo de producción. Si la documentación incluye un comando que modifica la infraestructura, exija el mismo rigor de revisión que para un cambio de código. Si solo explica un concepto estable, puede bastar con una revisión editorial menos rigurosa. En ambos casos, compruebe los enlaces y los ejemplos después de que cambie la función subyacente.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocie un ejemplo de código pequeño y fácil de compartir con Gists.
 - Distinga un Gist secreto que no aparece en los listados de un recurso privado con control de acceso.
 - Identifique el wiki de un repositorio como un lugar para documentación extensa y específica del proyecto.
 - Reconozca Pages como alojamiento de sitios web estáticos a partir del contenido de un repositorio.
 - Seleccione una función según el tamaño del contenido, la audiencia y el comportamiento de publicación.
+:::
 
 ## Resumen
 

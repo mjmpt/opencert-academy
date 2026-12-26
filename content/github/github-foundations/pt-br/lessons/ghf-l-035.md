@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-035
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.5
+lang: pt-br
 title: InnerSource torna o trabalho interno reutilizável
 summary: O InnerSource possibilita a reutilização e a contribuição dentro dos limites de uma empresa.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource
+  title: Using innersource in your enterprise
+  checked: '2026-12-13'
+  expect:
+  - Innersource makes it easy for all employees to discover and reuse work
+- url: https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories
+  checked: '2026-12-13'
+  expect:
+  - collaborate using open source methodologies without sharing proprietary information publicly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de plataforma criou um fluxo de trabalho de implantação necessário para cinco grupos de produtos. Cada grupo mantém uma cópia ligeiramente diferente, e as correções chegam em momentos distintos. O diretor de engenharia quer que as equipes contribuam entre si, mantendo o código da empresa dentro do ambiente corporativo.
+:::
 
 ## O que você precisa saber
 
@@ -62,18 +85,69 @@ Quando várias equipes adotam um componente, seu impacto operacional aumenta. O 
 
 Um README do repositório pode descrever os casos de uso compatíveis e as limitações do projeto. Os tópicos ajudam as pessoas a localizar trabalhos relacionados, mas não comprovam que o projeto recebe manutenção. Uma discussão pode tornar as decisões visíveis para outras equipes. Um modelo pode distribuir uma estrutura inicial. Cada recurso ajuda em uma etapa diferente da reutilização. O programa tem sucesso quando um consumidor consegue encontrar, avaliar, adotar e contribuir para um projeto sem depender de contatos pessoais cuja existência não está documentada.
 
-## Erros comuns
+:::predict Evidência: cinco grupos de produto precisam do mesmo workflow de implantação, mas suas cópias recebem correções em momentos diferentes; o workflow contém detalhes de implantação específicos da empresa e deve aceitar contribuições revisadas de outros grupos. Qual modelo de repositório e gestão atende a isso?
+Resposta: mantenha um repositório interno fácil de encontrar, com mantenedores nomeados, caminhos de contribuição e suporte documentados e lançamentos versionados. Não inclua credenciais, conceda acesso conforme a responsabilidade e revise pull requests entre equipes antes de mesclar.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-035-innersource-workflow",
+  "type": "branch",
+  "title": "Compartilhar um workflow mantendo a gestão responsável",
+  "prompt": "Use o caso sintético de cinco equipes para escolher um limite de acesso e um caminho de contribuição.",
+  "start": "shared-home",
+  "nodes": {
+    "shared-home": {
+      "prompt": "Cinco grupos de produto internos precisam de um workflow de implantação específico da empresa. A equipe de plataforma quer que ele seja fácil de encontrar em toda a empresa e aceite contribuições revisadas dos consumidores. Onde deve ficar?",
+      "choices": [
+        {
+          "label": "Publique o workflow publicamente para que todas as equipes o encontrem, mantendo inalterados os detalhes de implantação e o escopo de acesso.",
+          "verdict": "avoid",
+          "outcome": "Detalhes específicos da empresa ficam visíveis na internet sem uma decisão deliberada de publicação pública.",
+          "explain": "Facilidade de descoberta na empresa não exige visibilidade pública."
+        },
+        {
+          "label": "Use um repositório interno com README claro, mantenedores nomeados, orientações de contribuição e sem credenciais; conceda acesso às equipes conforme o trabalho delas.",
+          "verdict": "best",
+          "outcome": "As equipes podem localizar e propor melhorias enquanto o código da empresa permanece dentro do limite empresarial.",
+          "explain": "InnerSource usa práticas de colaboração aberta dentro de limites explícitos de visibilidade e permissão.",
+          "next": "change-review"
+        }
+      ]
+    },
+    "change-review": {
+      "prompt": "Uma equipe consumidora identifica uma entrada ausente e abre um pull request. As cinco equipes usam o workflow. Como os mantenedores devem lidar com a proposta?",
+      "choices": [
+        {
+          "label": "Conceda acesso de escrita a todos os consumidores e permita que as equipes mesclem de forma independente para evitar uma fila central de revisão.",
+          "verdict": "avoid",
+          "outcome": "As alterações podem divergir ou afetar outras equipes sem revisão coordenada.",
+          "explain": "Contribuição aberta permite propostas; não exige autoridade irrestrita para mesclar."
+        },
+        {
+          "label": "Revise compatibilidade e impacto de segurança, teste com um serviço representativo, documente a alteração versionada e anuncie qualquer comportamento incompatível.",
+          "verdict": "best",
+          "outcome": "A contribuição pode melhorar o componente compartilhado sem contornar os proprietários ou o processo de revisão.",
+          "explain": "O uso compartilhado aumenta o impacto das alterações, então os mantenedores são responsáveis por compatibilidade e comunicação dos lançamentos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Tornar todos os repositórios amplamente visíveis.** Verifique a classificação primeiro.
 - **Tratar a visibilidade interna como visibilidade pública.** Confirme o público da empresa.
 - **Permitir a reutilização sem um responsável pelo suporte.** Identifique responsáveis pela manutenção e as expectativas de resposta.
 - **Conceder acesso de gravação a todos os colaboradores.** Use revisões e limites de permissão.
+:::
 
-## Foco na prova
-
+:::exam-lens Foco na prova
 - Explique como o InnerSource adapta práticas de colaboração aberta dentro de uma empresa.
 - Escolha a visibilidade do repositório adequada ao público pretendido.
 - Reconheça a documentação e os responsáveis pela manutenção como requisitos para a reutilização.
+:::
 
 ## Resumo
 

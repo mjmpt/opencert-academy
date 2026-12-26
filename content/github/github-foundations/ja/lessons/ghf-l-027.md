@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-027
+exam: github-foundations
+objective_ids:
+- ghf-6.2
+lang: ja
 title: 適切なリポジトリロールと組織ロールを割り当てる
 summary: リポジトリロールと組織ロールを区別して、タスクに合ったGitHubアクセスを割り当てます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - From least access to most access, the roles for an organization repository are
+  - Organization owners can set base permissions that apply to all members
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Organization-level roles are sets of permissions that can be assigned to individuals or teams
+  - Organization owners have complete administrative access to your organization.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療ソフトウェア組織が、公開ドキュメントリポジトリと非公開のデプロイリポジトリを準備しています。ドキュメント作成を委託された担当者は新着Issueをトリアージする必要があり、リリースチームはレビュー済みの変更をプッシュする必要があります。また、セキュリティ責任者の1人は複数のリポジトリにわたってセキュリティ設定を管理する必要があります。オーナーは、すべてのコントリビューターをオーナーにせず、それぞれのタスクを支えるアクセス権を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -53,20 +78,30 @@ summary: リポジトリロールと組織ロールを区別して、タスク�
 
 最後に、継続性のために別のオーナーが少なくとも1人いることを確認し、通常のIssueトリアージやコードレビューにオーナーアクセスを使わないでください。最小権限モデルは一度設定すれば終わりではありません。チームの変更、リポジトリの移管、担当業務の変更後にアクセス権をレビューしてください。
 
-## よくある落とし穴
+### 診断例: リポジトリ作業と組織セキュリティを分ける
 
+それぞれの責任を最小の適切なスコープに対応させる。issue をトリアージするが変更を push すべきでないドキュメントコントラクターには、公開ドキュメントリポジトリで Triage が適する。レビュー済み変更をプライベートデプロイリポジトリへ push するリリースチームには Write が必要で、通常の Admin 権限までは不要である。組織全体のポリシーとアラートを管理するセキュリティ責任者には、利用可能なら security manager ロールが適する場合がある。現在の機能を確認し、そのロールで対応できない作業に限りリポジトリ固有のロールを付与する。
+
+直接割り当て1つだけでなく、実効アクセスを確認する。チーム、外部コラボレーター、継承された基本権限、直接付与、デプロイキーなどの自動化認証情報を確認する。あるチームから人を削除しても、別経路のアクセスは取り消されない。キーの失効は別のオフボーディング手順である。継続性のため組織オーナーは少なくとも2人残し、オーナー権限は組織管理に限る。
+
+:::predict 証拠: ドキュメントコントラクターは issue にラベルを付けて担当者を割り当てる必要があるが、コードは push できてはならない。リリースチームはプライベートデプロイリポジトリへレビュー済み変更を push する必要がある。それぞれのタスクに合うリポジトリロールはどれで、コントラクターに組織 Owner を与えるべきか。
+ドキュメントリポジトリでコントラクターには Triage を、プライベートデプロイリポジトリでリリースチームには Write を使う。コントラクターに組織 Owner を付与しない。そのロールには issue のトリアージを超える広範な組織およびリポジトリ管理権限が含まれる。
+:::
+
+:::warning よくある落とし穴
 - **すべてのコントリビューターをオーナーにする。** リポジトリ作業にはリポジトリロールを使い、オーナー権限は組織管理に限ります。
 - **IssueのトリアージにWriteを使う。** Triageなら、プッシュアクセス権を付与せずにコラボレーションを管理できます。
 - **リポジトリロールで組織設定も制御できると思い込む。** 組織レベルの作業には組織ロールを選びます。
 - **継承されたアクセス権やチームアクセスを見落とす。** 個人の実効権限を監査するときは、すべての付与を確認します。
 - **認証情報を残したままユーザーだけ削除する。** オフボーディングの一環として、デプロイキーやその他の認証情報も取り消します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リポジトリレベルのロールと組織レベルのロールを区別する。
 - 必要な操作に基づいてRead、Triage、Write、Maintain、Adminを選ぶ。
 - オーナーは組織とリポジトリに対する広範なアクセス権を持つことを理解する。
 - アクセスレビューでは、基本権限、チームアクセス、個別の割り当てを考慮する。
+:::
 
 ## まとめ
 

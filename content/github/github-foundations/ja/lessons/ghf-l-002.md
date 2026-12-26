@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-002
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.2
+lang: ja
 title: チームのワークフローにおけるGitとGitHubの違いを見分ける
 summary: Gitをバージョン管理ソフトウェア、GitHubをリポジトリでの共同作業やプロジェクト管理ツールを提供するホスティングプラットフォームとして識別する。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+  - You can discuss specific projects and changes
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - GitHub hosts Git repositories
+  - git commit saves the snapshot to the project history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェアチームは、倉庫スタッフが使用する社内在庫管理ツールをサポートしています。新しい開発者が「修正をGitHubにコミットしました」と言いましたが、コミットは開発者のノートパソコン上にしかなく、チームの他のメンバーには見えません。チームリーダーは、ワークフローのどの部分をGitが担い、どの部分がGitHubに依存するのかを明確にする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -62,19 +87,69 @@ git push --set-upstream origin fix/inventory-label
 
 チームリーダーは結果を簡潔に説明できます。Gitがローカルのコミットを作成し、その履歴を管理しました。プッシュではGitを使ってそのコミットをGitHubに転送しました。これでGitHubがブランチをホストし、レビューに使うプルリクエストのインターフェースを提供しています。合意されたチェックと承認が完了して初めてブランチをマージでき、デプロイはチームのリリースプロセスが管理する別の手順です。
 
-## よくある落とし穴
+:::predict 同僚はオフライン中に自分のノートPCで新しいコミットを確認できる。共有リポジトリにはまだ以前のリビジョンが表示されている。変更はどこに記録されており、レビューを依頼する前に何を確認すべきか。
+Git はコミットをローカルに記録した。接続できたら、意図したリモートとブランチを確認し、ブランチを push してから、レビュー担当者に確認を依頼する前に GitHub 上でコミットを確認する。
+:::
 
+```oca-lab
+{
+  "id": "ghf-002-review",
+  "type": "branch",
+  "title": "見つからないリビジョンを追跡する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ローカル履歴にはドキュメントのコミットがあるが、チームはリモートブランチ上で見つけられない。作成者が最初に確認すべきことは何か。",
+      "choices": [
+        {
+          "label": "ローカルブランチとその送信先を、チームが参照しているブランチと照合する。",
+          "verdict": "best",
+          "outcome": "作成者は未公開の変更か、誤った宛先の変更かを特定できる。",
+          "explain": "ローカル Git コミットがあっても、共有ブランチが進んだことにはならない。",
+          "next": "second"
+        },
+        {
+          "label": "同僚に issue コメントで変更を作り直してもらう。",
+          "verdict": "avoid",
+          "outcome": "リポジトリの履歴には、引き続きそのリビジョンがない。",
+          "explain": "issue で作業内容を説明できるが、既存コミットを公開することはできない。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "作成者は正しいブランチを push した。メンテナーはコミットを確認できるようになったが、提案された変更にひも付いた議論を求めている。どの操作が適切か。",
+      "choices": [
+        {
+          "label": "コミットメッセージだけをチャットで送る。",
+          "verdict": "avoid",
+          "outcome": "レビュー担当者と共有できる差分がない。",
+          "explain": "メッセージで変更に注意を向けられるが、依頼されたレビューは作成されない。"
+        },
+        {
+          "label": "意図したベースブランチに対して pull request を開く。",
+          "verdict": "best",
+          "outcome": "レビュー担当者は差分を確認して議論できる。",
+          "explain": "pull request は提案ブランチの変更をレビューに結び付ける。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **「Git」と「GitHub」を同義語として使う。** ローカルのバージョン管理操作とホスティングプラットフォームの機能を正確に呼び分けます。
 - **ローカルのコミットがオンラインにあると思い込む。** 作業の準備ができたとレビュアーに伝える前に、プッシュの状態とリモートブランチを確認します。
 - **GitHubがすべてのGitリポジトリを管理していると思い込む。** Gitは他のホストでも、ホスティングサービスなしでも使用できます。
 - **GitHubがコードを自動的に承認またはデプロイすると思い込む。** レビュー要件とデプロイの自動化は設定が必要です。
 - **確認していないリモートにプッシュする。** 作業を公開する前に、リポジトリのURLとブランチを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Gitはバージョン管理ソフトウェアとしてプロジェクトの変更を追跡し、統合するものだと説明する。
 - GitHubはGitリポジトリをホストし、共同作業やプロジェクト管理のツールを追加するものだと説明する。
 - ローカルのコミット、プッシュ、GitHubのプルリクエストを区別する。
+:::
 
 ## まとめ
 

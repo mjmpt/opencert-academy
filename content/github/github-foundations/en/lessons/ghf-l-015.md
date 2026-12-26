@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform engineer is assigned to review several pull requests and also watches a repository used by another team. Each morning, the engineer finds a crowded inbox containing review requests, issue mentions, release notices, and conversations that have already been handled. Some updates arrive by email, others in the GitHub inbox, and a few are missed on mobile. The engineer needs to understand which activity creates a subscription and configure a manageable delivery workflow.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,25 @@ A practical routine is to review direct requests first, act in the source issue 
 
 Notifications tell a person that relevant activity happened. They are not a durable team assignment system by themselves. If an issue needs an owner or deadline, update the issue or project. If a PR needs review, use the repository's review workflow. A notification can be marked Done after the person handles the signal, even while the underlying work continues. This difference keeps inbox cleanup from being confused with project completion.
 
-## Common pitfalls
+:::predict A reviewer wants fewer routine repository emails but still needs to see direct requests for review. What should the reviewer inspect before muting a busy thread?
+Check why the notification arrived, the repository watch settings and the delivery preferences for review requests. Test the revised settings with a real request and confirm it reaches the intended inbox.
+:::
 
+:::warning Common pitfalls
 - **Treating every notification as a new task.** Read the reason and source state before acting.
 - **Watching every repository by default.** Choose subscription scope based on the work that requires attention.
 - **Marking Done as closing the issue.** Done applies to the inbox notification, not the source conversation.
 - **Saving an item without a follow-up plan.** Record ownership or due dates in the appropriate team work tracker.
 - **Relying on email without checking the verified address and sync behavior.** Confirm delivery in current notification settings.
 - **Creating filters to change subscriptions.** Filters organize the inbox; subscription settings control which updates are received.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that notifications correspond to subscribed or directly relevant activity.
 - Identify the web, mobile, and email delivery choices.
 - Distinguish inbox triage actions from changes to the underlying issue or pull request.
 - Choose subscription and filter controls that reduce noise without hiding required work.
+:::
 
 ## Summary
 

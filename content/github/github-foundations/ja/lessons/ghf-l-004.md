@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-004
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.4
+lang: ja
 title: チームに適した GitHub アカウントの境界を選ぶ
 summary: ユーザー、Organization、Enterprise のアカウントを比較し、ID、共有所有権、管理を適切なレベルに配置します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts
+  title: Types of GitHub accounts
+  checked: '2026-12-13'
+  expect:
+  - Every person who uses GitHub signs in to a user account
+  - an enterprise account allows central management of multiple organizations
+- url: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+  title: GitHub's plans
+  checked: '2026-12-13'
+  expect:
+  - GitHub Enterprise includes two deployment options
+  - GitHub Free for organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域のエンジニアリング企業には8つの製品グループがあり、それぞれ独自のリポジトリ、所有者、リリースプロセスを持っています。セキュリティ責任者は各グループにまたがる一元的なポリシーと請求管理を必要としています。一方、開発者の個々の貢献は正しく個人に紐付ける必要があります。プラットフォーム管理者は、リポジトリを移行する前に、各境界を提供するアカウントの種類を特定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -64,21 +89,71 @@ GitHub Enterprise Cloud は GitHub がホストします。GitHub Enterprise Ser
 | Enterprise Server | セルフホストの Enterprise デプロイ | 顧客側の管理者 | 企業が GitHub インフラストラクチャを運用する |
 | Enterprise Cloud | GitHub がホストする Enterprise デプロイ | GitHub と顧客側の管理者 | Organization がホスト型の Enterprise 制御を使用する |
 
-## よくある落とし穴
+:::predict 3チームは、現在のメンテナーが退職しても1人の共有プロジェクト所有者を必要としている。各コントリビューターには個別のIDが必要である。リポジトリはどのアカウントが所有すべきか。
+共有所有権には組織を使い、コントリビューターはそれぞれ自分のアカウントでアクセスする。個人IDを分けておけば、退職時にプロジェクト所有権を移さずメンバーシップを変更できる。
+:::
 
+```oca-lab
+{
+  "id": "ghf-004-review",
+  "type": "branch",
+  "title": "2つ目のチームの所有権を計画する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "新しいプロジェクトは最初のメンテナーの退職後も続く。2つのチームが共同管理する。どこに作成すべきか。",
+      "choices": [
+        {
+          "label": "共有組織の下にリポジトリを作成する。",
+          "verdict": "best",
+          "outcome": "所有権はグループに残る。",
+          "explain": "1人の従業員のリポジトリに依存せず、チームでアクセスを管理できる。",
+          "next": "second"
+        },
+        {
+          "label": "最初のメンテナーの個人リポジトリを使い、パスワードを共有する。",
+          "verdict": "avoid",
+          "outcome": "プロジェクトが共有の個人認証情報に依存する。",
+          "explain": "この方法では個人の操作が不明瞭になり、退職時の処理も複雑になる。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "コントラクターの担当が終了した。他のコントリビューターは作業を続ける必要がある。所有者は何を確認すべきか。",
+      "choices": [
+        {
+          "label": "退職するコントラクターの直接アクセスとチーム経由のアクセスを確認し、不要になった権限を削除する。",
+          "verdict": "best",
+          "outcome": "レビュー対象が退職するコントリビューターに絞られる。",
+          "explain": "個人アカウントを使えば、プロジェクトを置き換えずにアクセスを変更できる。"
+        },
+        {
+          "label": "リポジトリを次のメンテナーの個人アカウントへ移す。",
+          "verdict": "avoid",
+          "outcome": "その移動によって別の個人所有への依存が生じる。",
+          "explain": "人事異動があっても共有所有者を放棄する必要はない。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - Organization をログインとして扱う。個人はそれぞれのユーザーアカウントでサインインし、操作はそのアカウントに紐付けられます。
 - Enterprise アカウントをリポジトリの所有者として使う。チームのリポジトリを所有するのは Organization であり、Enterprise アカウントは複数の Organization を一元管理します。
 - マネージドユーザーが個人アカウントと同じように動作すると想定する。外部への貢献や公開が必要か確認してください。
 - すべての Enterprise 機能がすべてのプランに含まれると想定する。現在のプランとデプロイ方法に関するドキュメントを確認してください。
 - すべてのチームリーダーに Organization の所有者ロールを付与する。Organization のロールとチームを使って、必要な管理アクセスだけを割り当ててください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ユーザー、Organization、Enterprise のアカウントの役割を区別する。
 - チームに共有所有権とアクセス管理が必要な場合は Organization を選ぶ。
 - Enterprise アカウントが複数の Organization を管理する一元管理レイヤーであることを理解する。
 - デプロイの観点から Enterprise Cloud と Enterprise Server を比較する。
 - マネージドユーザーの制限が外部コラボレーションに影響する理由を特定する。
+:::
 
 ## まとめ
 

@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team has built a deployment workflow that five product groups need. Each group maintains a slightly different copy, and fixes arrive at different times. The engineering director wants teams to contribute across boundaries while keeping company code inside the enterprise.
+:::
 
 ## What you need to know
 
@@ -85,18 +85,69 @@ When several teams adopt a component, its operational impact grows. The owner sh
 
 A repository README can describe the project’s supported use cases and limitations. Topics help people locate related work, but they do not prove that the project is maintained. A discussion can make decisions visible to other teams. A template can distribute a starting structure. Each feature helps a different stage of reuse. The program succeeds when a consumer can find, evaluate, adopt, and contribute to a project without relying on undocumented personal connections.
 
-## Common pitfalls
+:::predict Evidence: five product groups need the same deployment workflow, but their copies receive fixes at different times; the workflow contains company-specific deployment details and should accept reviewed contributions from other groups. What repository and stewardship model fits?
+Answer: maintain a discoverable internal repository with named maintainers, documented contribution and support paths, and versioned releases. Keep credentials out, grant access by responsibility, and review cross-team pull requests before merging.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-035-innersource-workflow",
+  "type": "branch",
+  "title": "Share a workflow while retaining stewardship",
+  "prompt": "Use the synthetic five-team workflow case to choose an access boundary and contribution path.",
+  "start": "shared-home",
+  "nodes": {
+    "shared-home": {
+      "prompt": "Five internal product groups need a company-specific deployment workflow. The platform team wants discoverability across the enterprise and reviewed contributions from consumers. Where should it live?",
+      "choices": [
+        {
+          "label": "Publish the workflow publicly so every team can find it, leaving the deployment details and access scope unchanged.",
+          "verdict": "avoid",
+          "outcome": "Company-specific details become internet-visible without a deliberate public release decision.",
+          "explain": "Discoverability across an enterprise does not require public visibility."
+        },
+        {
+          "label": "Use an internal repository with a clear README, named maintainers, contribution guidance, and no credentials; grant teams access according to their work.",
+          "verdict": "best",
+          "outcome": "Teams can discover and propose improvements while company code stays inside the enterprise boundary.",
+          "explain": "InnerSource uses open collaboration practices within an explicit visibility and permission boundary.",
+          "next": "change-review"
+        }
+      ]
+    },
+    "change-review": {
+      "prompt": "A consumer team identifies a missing input and opens a pull request. The workflow is used by all five groups. How should maintainers handle the proposal?",
+      "choices": [
+        {
+          "label": "Grant every consumer write access and let teams merge independently to avoid a central review queue.",
+          "verdict": "avoid",
+          "outcome": "Changes can diverge or affect other teams without a coordinated review.",
+          "explain": "Open contribution allows proposals; it does not require unrestricted merge authority."
+        },
+        {
+          "label": "Review compatibility and security impact, test against a representative service, document the versioned change, and announce any breaking behavior.",
+          "verdict": "best",
+          "outcome": "The contribution can improve the shared component without bypassing its owners or review path.",
+          "explain": "Shared use increases the impact of changes, so maintainers own compatibility and release communication."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Making every repository broadly visible.** Check classification first.
 - **Treating internal visibility as public visibility.** Confirm the enterprise audience.
 - **Allowing reuse without support ownership.** Name maintainers and response expectations.
 - **Giving every contributor write access.** Use review and permission boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how InnerSource adapts open collaboration practices within an enterprise.
 - Choose repository visibility for the intended audience.
 - Recognize documentation and maintainers as reuse requirements.
+:::
 
 ## Summary
 

@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-005
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.5
+lang: ja
 title: レビュー済みの変更をGitHub Flowで安全に進める
 summary: ブランチからレビュー、必須チェック、マージまで変更を追跡し、イシューとプルリクエストの関連情報をつなげておきます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: GitHub flow
+  checked: '2026-12-13'
+  expect:
+  - By creating a branch, you create a space to work without affecting the default branch
+  - Create a pull request to ask collaborators for feedback
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests
+  title: Collaborating with pull requests
+  checked: '2026-12-13'
+  expect:
+  - Discover how to create, review, and merge pull requests
+  - Use pull requests to propose, discuss, and merge changes on GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療ソフトウェアチームは、リリース失敗を受けてデプロイチェックを更新する必要があります。変更の準備、レビュー、テストを進めている間も、デフォルトブランチは使用可能な状態に保つ必要があります。リリースマネージャーは作成者に、GitHub Flowによって隔離された作業領域と、マージまで追跡可能な経路がどのように実現されるかを示すよう求めます。
+:::
 
 ## 知っておくべきこと
 
@@ -66,22 +91,26 @@ git push -u origin fix-deploy-check
 | 統合 | 承認と必須チェックの後にマージする | 承認された作業をデフォルトブランチに反映する |
 | 整理 | マージ済みブランチを削除する | 作業の流れが完了したことを示す |
 
-## よくある落とし穴
+:::predict レビュー担当者は昨日 pull request を承認した。その後、作成者が実装を変更し、必須チェックが失敗した。マージ前に何をすべきか。
+現在のリビジョンで失敗したチェックを調査し、ブランチを更新して、適用されるレビュー要件とチェック要件を再確認する。以前の承認は変更の別の状態を対象としている。
+:::
 
+:::warning よくある落とし穴
 - 変更がまだレビュー中なのに、デフォルトブランチへ直接コミットする。提案を分離するため、ブランチで作業します。
 - 無関係な変更を1つのブランチにまとめる。レビュアーが変更ごとに判断でき、延期もしやすいよう、分けてください。
 - 概要やイシューの背景がないプルリクエストを開く。問題を説明し、関連するイシューにリンクします。
 - レビューコメントをマージ承認として扱う。リポジトリに実際に設定されているレビュー要件とステータスチェックを確認します。
 - レビューで修正するたびに2つ目のプルリクエストを作成する。元のブランチを更新し、既存のプルリクエストに新しいコミットを反映します。
 - マージ後も古いブランチをいつまでも残す。プルリクエストの履歴を保持しつつ、完了したブランチを削除します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - GitHub Flowを、ブランチを使った軽量なワークフローとして説明する。
 - ブランチが提案中の変更をデフォルトブランチからどのように分離するか説明する。
 - プルリクエストがフィードバックとレビューを依頼する手段であることを特定する。
 - コメント、コミット、チェックによってプルリクエストがどのように更新されるか追跡する。
 - マージとブランチ削除が完了と整理の段階であることを理解する。
+:::
 
 ## まとめ
 

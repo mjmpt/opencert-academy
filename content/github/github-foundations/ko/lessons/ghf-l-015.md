@@ -1,14 +1,40 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-015
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.3
+lang: ko
 title: 협업 작업 관리를 위한 알림 구성
 summary: GitHub에서 알림을 보내는 이유를 이해하고, 중요한 작업이 잘 보이도록 전달 방식과 받은 편지함 처리를 조정합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/about-notifications
+  title: About notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Notifications provide updates about the activity on GitHub that you've subscribed to
+  - You can use the notifications inbox to customize, triage, and manage your updates
+- url: https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications
+  title: Configuring notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Choose the type of activity on GitHub that you want to receive notifications for
+  - The notifications inbox in the GitHub web interface
+  - Mark completed notifications as Done and remove them from your inbox
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 플랫폼 엔지니어 한 명이 여러 풀 리퀘스트의 검토를 맡고, 다른 팀에서 사용하는 저장소도 구독하고 있습니다. 매일 아침 엔지니어의 받은 편지함은 검토 요청, 이슈 멘션, 릴리스 알림, 이미 처리된 대화로 가득 차 있습니다. 일부 업데이트는 이메일로, 일부는 GitHub 받은 편지함으로 도착하고, 몇 가지는 모바일에서 놓칩니다. 엔지니어는 어떤 활동이 구독을 생성하는지 이해하고 관리하기 쉬운 전달 워크플로를 구성해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,21 +82,25 @@ GitHub는 웹 인터페이스와 GitHub Mobile에서 알림 받은 편지함을 
 
 알림은 관련 활동이 발생했음을 알려줍니다. 알림만으로 지속적으로 관리되는 팀 할당 시스템이 되지는 않습니다. 이슈에 담당자나 기한이 필요하면 이슈 또는 프로젝트를 업데이트하세요. PR 검토가 필요하면 저장소의 검토 워크플로를 사용하세요. 원본 작업이 계속 진행 중이더라도 신호를 처리한 후에는 알림을 완료로 표시할 수 있습니다. 이 차이를 이해하면 받은 편지함 정리를 프로젝트 완료로 혼동하지 않을 수 있습니다.
 
-## 흔히 저지르는 실수
+:::predict reviewer는 정기적인 repository 이메일을 줄이면서도 직접 검토 요청은 계속 확인하고 싶습니다. 바쁜 대화를 음소거하기 전에 무엇을 살펴야 합니까?
+알림이 온 이유, repository watch 설정, 검토 요청 전달 설정을 확인합니다. 실제 요청으로 바뀐 설정을 테스트하고 의도한 받은 편지함에 도착하는지 확인합니다.
+:::
 
+:::warning 흔히 저지르는 실수
 - **모든 알림을 새 작업으로 취급합니다.** 조치하기 전에 사유와 원본 상태를 확인하세요.
 - **모든 저장소를 기본적으로 구독합니다.** 주의가 필요한 작업을 기준으로 구독 범위를 선택하세요.
 - **완료 표시를 이슈 종료로 여깁니다.** 완료 표시는 받은 편지함 알림에 적용되며 원본 대화에는 적용되지 않습니다.
 - **후속 조치 계획 없이 항목을 저장합니다.** 적절한 팀 작업 추적기에 담당자나 기한을 기록하세요.
 - **확인된 주소와 동기화 동작을 확인하지 않고 이메일에 의존합니다.** 현재 알림 설정에서 전달을 확인하세요.
 - **구독을 변경하려고 필터를 만듭니다.** 필터는 받은 편지함을 정리하고, 구독 설정은 어떤 업데이트를 받을지 제어합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 알림은 구독했거나 직접 관련된 활동에 해당한다고 설명합니다.
 - 웹, 모바일 및 이메일 전달 방식을 식별합니다.
 - 받은 편지함 분류 작업과 기본 이슈 또는 풀 리퀘스트의 변경을 구분합니다.
 - 필요한 작업을 숨기지 않으면서 알림 소음을 줄이는 구독 및 필터 제어를 선택합니다.
+:::
 
 ## 요약
 

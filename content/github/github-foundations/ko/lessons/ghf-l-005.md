@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-005
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.5
+lang: ko
 title: 검토된 변경 사항을 GitHub Flow로 안전하게 이동하기
 summary: 이슈와 풀 리퀘스트의 맥락을 연결한 채, 브랜치에서 검토, 필수 검사, 병합까지 변경 사항을 추적합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: GitHub flow
+  checked: '2026-12-13'
+  expect:
+  - By creating a branch, you create a space to work without affecting the default branch
+  - Create a pull request to ask collaborators for feedback
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests
+  title: Collaborating with pull requests
+  checked: '2026-12-13'
+  expect:
+  - Discover how to create, review, and merge pull requests
+  - Use pull requests to propose, discuss, and merge changes on GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 소프트웨어 팀은 릴리스 실패 후 배포 검사를 업데이트해야 합니다. 변경 사항을 준비하고 검토하고 테스트하는 동안 기본 브랜치를 계속 사용할 수 있어야 합니다. 릴리스 관리자는 작성자에게 GitHub Flow가 격리된 작업 공간과 추적 가능한 병합 경로를 어떻게 제공하는지 보여 달라고 요청합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -66,22 +91,26 @@ git push -u origin fix-deploy-check
 | 통합 | 승인 및 필수 검사 후 병합하기 | 승인된 작업을 기본 브랜치에 반영하기 |
 | 정리 | 병합된 브랜치 삭제하기 | 작업 흐름이 완료되었음을 표시하기 |
 
-## 흔한 문제
+:::predict reviewer가 어제 pull request를 승인했습니다. 이후 작성자가 구현을 변경했고 필수 check가 실패합니다. 병합 전에 무엇을 해야 합니까?
+현재 revision에서 실패한 check를 조사하고 branch를 갱신한 뒤 적용되는 검토 및 check 요구 사항을 다시 확인합니다. 이전 승인은 변경의 다른 상태를 대상으로 합니다.
+:::
 
+:::warning 흔한 문제
 - 변경 사항이 아직 검토 중인데 기본 브랜치에 직접 커밋합니다. 제안을 격리하려면 브랜치에서 작업합니다.
 - 서로 관련 없는 변경 사항을 한 브랜치에 합칩니다. 검토자가 각 변경 사항을 검토하고 지연 여부를 판단할 수 있도록 분리합니다.
 - 요약이나 이슈 맥락 없이 풀 리퀘스트를 엽니다. 문제를 설명하고 관련 이슈를 연결합니다.
 - 검토 의견을 병합 승인으로 간주합니다. 저장소의 실제 검토 요구 사항과 상태 검사를 확인합니다.
 - 검토 수정 사항마다 두 번째 풀 리퀘스트를 만듭니다. 기존 브랜치를 업데이트해 기존 풀 리퀘스트에 새 커밋이 반영되도록 합니다.
 - 병합 후 오래된 브랜치를 계속 남겨 둡니다. 풀 리퀘스트 기록은 보존하고 완료된 브랜치는 삭제합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - GitHub Flow를 브랜치 기반의 경량 워크플로로 설명합니다.
 - 브랜치가 제안된 변경 사항을 기본 브랜치와 어떻게 분리하는지 설명합니다.
 - 풀 리퀘스트가 피드백과 검토를 요청하는 수단임을 파악합니다.
 - 의견, 커밋, 검사에 따라 풀 리퀘스트가 어떻게 업데이트되는지 추적합니다.
 - 병합과 브랜치 삭제가 완료 및 정리 단계임을 알아봅니다.
+:::
 
 ## 요약
 

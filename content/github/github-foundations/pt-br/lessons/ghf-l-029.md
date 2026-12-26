@@ -1,15 +1,52 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-029
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.4
+lang: pt-br
 title: Proteja a visibilidade do repositório e as ramificações importantes
-summary: Avalie os efeitos das alterações de visibilidade do repositório e combine requisitos de revisão com proteção de ramificações
-  ou conjuntos de regras.
+summary: Avalie os efeitos das alterações de visibilidade do repositório e combine requisitos de revisão com proteção de ramificações ou conjuntos
+  de regras.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories
+  checked: '2026-12-13'
+  expect:
+  - Public repositories are accessible to everyone
+  - Private repositories are only accessible
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
+  title: Setting repository visibility
+  checked: '2026-12-13'
+  expect:
+  - public forks
+  - automatically unpublished
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
+  title: About rulesets
+  checked: '2026-12-13'
+  expect:
+  - all applicable rules are enforced
+  - most restrictive version
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  title: About protected branches
+  checked: '2026-12-13'
+  expect:
+  - passing status checks
+  - linear commit history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de software para a área de saúde descobre que um repositório contendo um fixture de teste antigo está público, embora o fixture devesse ser de uso interno. O repositório também aceita pushes diretos para sua ramificação padrão, então os revisores não podem confiar nas verificações de pull request. A equipe precisa corrigir o acesso e estabelecer um processo de revisão sem presumir que uma única configuração resolva ambos os problemas.
+:::
 
 ## O que você precisa saber
 
@@ -67,22 +104,73 @@ Os valores acima são um exemplo de política, não padrões universais. A equip
 | Conjunto de regras do repositório | Aplicar um conjunto nomeado de regras aos alvos do repositório | Seleção do alvo, estado de aplicação, lista de bypass e outras regras aplicáveis |
 | Conjunto de regras da organização | Aplicar um padrão básico aos repositórios selecionados | Seleção de repositórios e interações com regras no nível do repositório |
 
-## Erros comuns
+:::predict Evidência: um repositório público contém um conjunto interno de testes e permite envios diretos para `main`; seu proprietário confirmou que o conjunto não deveria ser público. Quais dois controles distintos a equipe precisa tratar, e o que uma simples mudança de visibilidade não pode corrigir?
+Resposta: siga o processo de resposta a incidentes para o conjunto exposto e altere a visibilidade do repositório após avaliar o impacto; depois proteja `main` com regras de pull request e verificações obrigatórias. A visibilidade não revoga uma credencial registrada em commit nem apaga cópias já obtidas.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-029-repository-boundary",
+  "type": "branch",
+  "title": "Corrigir a exposição do repositório e os controles de revisão",
+  "prompt": "Use as evidências sintéticas do repositório para separar o controle de público do controle de alterações na branch.",
+  "start": "exposure",
+  "nodes": {
+    "exposure": {
+      "prompt": "O repositório público contém um conjunto interno de testes. O proprietário confirma que ele não deveria ter acesso público. O que deve acontecer antes e durante a correção de visibilidade?",
+      "choices": [
+        {
+          "label": "Torne o repositório privado imediatamente e encerre o incidente porque o conjunto deixou de aparecer na página principal do repositório.",
+          "verdict": "avoid",
+          "outcome": "Forks, dados copiados, credenciais e serviços conectados podem continuar sem revisão.",
+          "explain": "Mudanças de visibilidade exigem análise de impacto e não desfazem o acesso anterior."
+        },
+        {
+          "label": "Preserve as evidências conforme o processo de incidente, avalie a exposição do conjunto e do histórico, depois peça a um proprietário que altere a visibilidade e revise forks, logs, Pages e credenciais afetadas.",
+          "verdict": "best",
+          "outcome": "A equipe trata a exposição passada e o público atual como partes separadas do incidente.",
+          "explain": "Uma mudança de visibilidade limita o acesso futuro ao repositório, mas não desfaz o acesso anterior nem revoga credenciais.",
+          "next": "branch-control"
+        }
+      ]
+    },
+    "branch-control": {
+      "prompt": "Depois da resposta à exposição, `main` ainda aceita envios diretos e a equipe quer validação de CI antes da mesclagem. Qual controle atende a esse segundo problema?",
+      "choices": [
+        {
+          "label": "Adicione uma regra de proteção de branch ou um ruleset aplicável que exija pull requests, revisão e verificações estáveis de CI, depois teste alterações bloqueadas e compatíveis.",
+          "verdict": "best",
+          "outcome": "A branch padrão ganha um processo explícito de revisão e validação.",
+          "explain": "Os controles de branch regem as alterações que chegam a uma branch; a visibilidade do repositório rege quem pode acessar o conteúdo."
+        },
+        {
+          "label": "Mantenha a branch aberta e torne o repositório privado, pois a visibilidade privada impede envios diretos inseguros.",
+          "verdict": "avoid",
+          "outcome": "Pessoas com permissão de escrita ainda podem enviar alterações sem as condições de revisão pretendidas.",
+          "explain": "Visibilidade e proteção de branch resolvem problemas diferentes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Tratar uma configuração privada como forma de desfazer a exposição pública.** Alterne as credenciais e avalie separadamente as cópias, os forks, os logs e as obrigações relacionadas ao incidente.
 - **Alterar a visibilidade sem verificar o Pages ou o DNS.** Revise o site publicado e o domínio personalizado antes de fazer a alteração.
 - **Presumir que os forks públicos se tornarão privados junto com o repositório de origem.** Os forks públicos existentes continuam públicos e são separados em uma nova rede.
 - **Proteger `main` com um padrão que não corresponde a ela.** Teste o padrão com os nomes exatos das ramificações em uso.
 - **Inspecionar apenas um dos vários conjuntos de regras aplicáveis.** Avalie em conjunto todas as regras ativas e a proteção de ramificações, pois os requisitos são agregados.
 - **Exigir uma verificação de status que nunca é informada.** Confirme se o nome da verificação aparece em um pull request de teste antes de aplicar a regra.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explicar a visibilidade pública, privada e interna de repositórios empresariais.
 - Reconhecer as consequências operacionais de alterar a visibilidade em qualquer direção.
 - Selecionar requisitos de ramificação, como revisões, verificações, histórico linear ou commits assinados, para um fluxo de trabalho especificado.
 - Distinguir a única regra de proteção de ramificação aplicável dos conjuntos de regras em camadas.
 - Avaliar o efeito combinado de todas as regras que têm como alvo uma ramificação protegida.
+:::
 
 ## Resumo
 

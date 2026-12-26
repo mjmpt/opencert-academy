@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-020
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.4
+lang: pt-br
 title: Torne os Codespaces reproduzíveis com contêineres de desenvolvimento
-summary: Use a configuração de contêiner de desenvolvimento para manter toolchains e etapas de configuração consistentes quando
-  os colaboradores criarem Codespaces.
+summary: Use a configuração de contêiner de desenvolvimento para manter toolchains e etapas de configuração consistentes quando os colaboradores
+  criarem Codespaces.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
+  title: What are GitHub Codespaces? (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A codespace is a development environment that's hosted in the cloud
+  - Each codespace you create is hosted by GitHub in a Docker container
+- url: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
+  title: Introduction to dev containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - the default dev container configuration is used
+  - If you don’t define a configuration in the repository then GitHub Codespaces uses a default configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de produto mantém um serviço desenvolvido em Node.js, com um banco de dados local e um conjunto de testes de linha de comando. Os novos contratados passam o primeiro dia resolvendo incompatibilidades entre runtimes e ferramentas ausentes. O proprietário do repositório quer que os colaboradores comecem em um ambiente na nuvem que contenha os requisitos do projeto de forma consistente.
+:::
 
 ## O que você precisa saber
 
@@ -70,21 +95,78 @@ Quando um codespace não iniciar, diagnostique a sequência de compilação em v
 
 Uma inicialização bem-sucedida do codespace também não é um teste de implantação em produção. A finalidade do contêiner é o desenvolvimento. Ele pode ter permissões, pontos de acesso de serviços e dados diferentes dos da produção. Mantenha a validação de implantação nos processos reais de CI e lançamento do projeto. Esse limite ajuda a evitar a crença equivocada de que um ambiente de desenvolvimento pode usar credenciais de produção com segurança ou validar todas as condições operacionais.
 
-## Erros comuns
+### Diagnóstico trabalhado: distinguir uma ferramenta ausente de uma configuração não aplicada
 
+Uma pessoa recém-contratada informa que a configuração de dev container do repositório especifica o ambiente Node.js e as ferramentas do projeto, mas o codespace em execução ainda tem o runtime antigo. Confira a configuração selecionada e se o container foi reconstruído depois da alteração. Editar devcontainer.json não modifica um ambiente existente no local. Se a configuração apontar para uma imagem ou Dockerfile sem a ferramenta solicitada, examine essa referência e a saída da compilação em vez de alterar temas do editor ou configurações pessoais sem relação.
+
+Trate comandos de configuração e imagens referenciadas como entradas executáveis da cadeia de fornecimento. Revise-os, evite credenciais de produção e teste a configuração em um codespace limpo. Uma inicialização bem-sucedida prova que o ambiente pode ser criado, mas não que ele corresponda à produção ou valide uma implantação. Mantenha a CI responsável pelas verificações de compilação e lançamento.
+
+:::predict Evidência: devcontainer.json foi atualizado para incluir uma ferramenta necessária, mas um codespace existente ainda informa que ela está ausente. O arquivo especifica a configuração pretendida e a imagem existe. O que o colaborador deve fazer antes de alterar o Dockerfile?
+Reconstrua o codespace existente para aplicar a configuração atualizada e depois confirme a configuração selecionada. Se a ferramenta continuar ausente após a reconstrução, examine a imagem referenciada ou as etapas de configuração e a saída da compilação. Não trate um ambiente não reconstruído como prova de que a nova configuração falhou.
+:::
+
+```oca-lab
+{
+  "id": "ghf-020-rebuild-devcontainer",
+  "type": "branch",
+  "title": "Aplicar uma alteração de dev container com segurança",
+  "prompt": "Caso sintético de integração: a configuração de dev container de um repositório foi alterada para adicionar uma ferramenta de runtime necessária. Um codespace existente ainda informa que a ferramenta está ausente, e a imagem referenciada está disponível. Escolha a próxima verificação e depois confirme o resultado.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O que a pessoa recém-contratada deve fazer antes de alterar o Dockerfile?",
+      "choices": [
+        {
+          "label": "Adicione outra ferramenta sem relação e reinicie o editor.",
+          "verdict": "avoid",
+          "outcome": "Reiniciar o editor não aplica a alteração do container do repositório, e a configuração da ferramenta ainda não foi testada.",
+          "explain": "Verifique se o ambiente existente aplicou a configuração registrada."
+        },
+        {
+          "label": "Confirme a configuração selecionada e reconstrua o codespace existente.",
+          "verdict": "best",
+          "outcome": "A reconstrução aplica a configuração atualizada ao codespace em execução.",
+          "explain": "Editar o arquivo de configuração não modifica um ambiente existente.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A reconstrução termina. Que evidências o responsável deve coletar antes de fechar a issue de integração?",
+      "choices": [
+        {
+          "label": "Trate uma inicialização bem-sucedida como prova de que a produção corresponde ao codespace.",
+          "verdict": "avoid",
+          "outcome": "O codespace é um ambiente de desenvolvimento, com permissões, serviços e dados potencialmente diferentes.",
+          "explain": "Mantenha a validação de CI e de lançamento como verificações separadas."
+        },
+        {
+          "label": "Confirme que a ferramenta necessária está disponível no ambiente reconstruído e teste em um codespace limpo.",
+          "verdict": "best",
+          "outcome": "Isso verifica o ambiente configurado para um novo colaborador em vez de depender de um container personalizado.",
+          "explain": "Se a ferramenta continuar ausente, revise a imagem e as etapas de configuração."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - Presumir que um codespace é um contêiner local. Ele é hospedado pelo GitHub em uma máquina virtual.
 - Presumir que a imagem padrão tem todas as dependências do projeto. Descreva os requisitos compartilhados na configuração do repositório.
 - Editar `devcontainer.json` e continuar no ambiente antigo. Reconstrua o contêiner para aplicar a alteração na configuração.
 - Colocar temas e aliases pessoais na configuração compartilhada da equipe. Use dotfiles ou configurações do editor para preferências pessoais.
 - Adicionar scripts de instalação sem revisão. Trate a configuração de instalação como código executável e revise suas fontes e efeitos.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Descreva o Codespaces como ambientes de desenvolvimento hospedados na nuvem.
 - Reconheça que os arquivos de contêiner de desenvolvimento do repositório fornecem uma configuração repetível do projeto.
 - Localize a configuração principal em `.devcontainer/devcontainer.json`.
 - Diferencie os requisitos compartilhados do projeto da personalização pessoal do editor.
 - Entenda que alterações na configuração podem exigir a reconstrução do contêiner.
+:::
 
 ## Resumo
 

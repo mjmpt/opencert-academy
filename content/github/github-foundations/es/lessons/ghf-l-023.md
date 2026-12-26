@@ -1,15 +1,46 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-023
+exam: github-foundations
+objective_ids:
+- ghf-5.2
+lang: es
 title: Configure los campos, los hitos y los flujos de trabajo del proyecto
-summary: Use metadatos coherentes y flujos de trabajo integrados de alcance limitado para que el proyecto siga siendo útil
-  a medida que cambia el trabajo.
+summary: Use metadatos coherentes y flujos de trabajo integrados de alcance limitado para que el proyecto siga siendo útil a medida que cambia
+  el trabajo.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+  title: About Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - custom fields to track metadata
+  - You can use up to 50 fields
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations
+  title: Using the built-in automations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - automatically set the status to Todo
+  - When issues or pull requests in your project are closed
+- url: https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones
+  title: About milestones (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - track progress on groups of issues or pull requests
+  - milestone's completion percentage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Escenario
-
+:::brief Escenario
 Un departamento municipal de TI realiza el seguimiento en GitHub de una actualización de identidad en la que participan varios equipos. El proyecto tiene nombres de estado incoherentes, etiquetas duplicadas y problemas que siguen en curso después de que se fusionan sus solicitudes de incorporación de cambios. El coordinador del cambio necesita metadatos fiables para las revisiones y un pequeño conjunto de automatizaciones que reduzca las tareas rutinarias de limpieza sin ocultar decisiones importantes.
+:::
 
 ## Lo que necesita saber
 
@@ -56,21 +87,31 @@ La sincronización del estado de los problemas requiere una decisión propia. Si
 
 La configuración está lista cuando un elemento nuevo aparece en la vista correcta, recibe un estado significativo y se puede encontrar mediante la etiqueta o el hito previstos. Revise los resultados de la automatización durante la clasificación inicial habitual. Un flujo de trabajo forma parte de las operaciones, por lo que su responsable debe saber cómo editarlo o deshabilitarlo cuando cambie el proceso del equipo.
 
-## Errores frecuentes
+### Diagnóstico práctico: verificar la transición exacta de la automatización del proyecto
 
+El equipo de actualización de identidad informa que una issue sigue En progreso después de integrarse su pull request. No empieces añadiendo otro nombre de estado. Inspecciona los valores del campo de estado del proyecto, el trigger y la condición del workflow, y la relación de elemento o pull request que evalúa la automatización. Una regla solo puede aplicar el estado previsto si recibe el evento y su condición coincide con el elemento de proyecto correcto. Compara un ejemplo integrado con otro aún abierto para identificar qué paso difiere.
+
+Mantén pequeñas y explícitas las convenciones de metadatos. Las etiquetas duplicadas o estados casi idénticos hacen más difíciles de entender los filtros e informes. Define las transiciones previstas con los equipos que las usan y prueba la automatización con elementos representativos antes de aplicarla ampliamente. Que un workflow cambie metadatos de proyecto no demuestra que la issue subyacente esté completa; conserva la distinción del equipo entre código integrado, seguimiento pendiente y trabajo terminado.
+
+:::predict Evidencia: una issue sigue En progreso después de integrarse su pull request. El proyecto tiene un campo de estado, pero quien coordina no ha comprobado si se activó el workflow ni si su condición coincidió con esa issue vinculada. ¿Qué debe inspeccionar primero?
+Comprueba el historial de ejecución o automatización del workflow, su trigger y condición, y el valor de estado actual de la issue vinculada. Compara el ejemplo integrado con un elemento representativo cuya transición funcionó. Solo entonces cambia la regla; añadir otra etiqueta de estado sin localizar la transición omitida puede conservar el defecto.
+:::
+
+:::warning Errores frecuentes
 - **Crear campos sin tener una decisión en mente.** Cada campo necesita un propósito y una persona claramente responsable de actualizarlo.
 - **Usar etiquetas y campos personalizados indistintamente.** Elija metadatos del repositorio o metadatos de planificación del proyecto según dónde deba usarse el valor.
 - **Suponer que un hito significa que una versión está lista.** Resume los problemas y las solicitudes de incorporación de cambios asociados, pero no el trabajo que no se ha registrado ni los riesgos operativos.
 - **Agregar elementos automáticamente con un filtro amplio.** Limite los criterios y verifique qué elementos cumplen las condiciones antes de depender de los informes del proyecto.
 - **Habilitar la sincronización de estado sin comprobar la correspondencia.** El movimiento entre estados del proyecto puede afectar el estado del problema una vez habilitada la sincronización.
 - **Tratar un flujo de trabajo predeterminado como una puerta de aprobación.** Las actualizaciones de estado automatizan el seguimiento; no autorizan la implementación ni validan un cambio.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga las etiquetas, los hitos, los campos del proyecto y los flujos de trabajo según su propósito.
 - Explique cómo los flujos de trabajo integrados actualizan Status en respuesta a eventos.
 - Reconozca el comportamiento predeterminado Done para los problemas cerrados y las solicitudes de incorporación de cambios fusionadas.
 - Identifique cuándo la sincronización del estado de los problemas puede hacer que los cambios del proyecto afecten al estado del problema.
+:::
 
 ## Resumen
 

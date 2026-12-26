@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-025
+exam: github-foundations
+objective_ids:
+- ghf-5.4
+lang: pt-br
 title: Leia os insights do projeto como evidências operacionais
 summary: Crie e interprete gráficos atuais e históricos para acompanhar o progresso do projeto e localizar gargalos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects
+  title: About insights for Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can view and customize charts that are built from your project's data.
+  - Insights does not track items you have archived or deleted.
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/configuring-charts
+  title: Configuring charts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To change the type of chart, select the Layout dropdown
+  - To change the type of chart, select the Layout dropdown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe regional de software não atingiu duas metas de lançamento, e seu diretor pergunta se a causa é o aumento do escopo ou a lentidão nas revisões. A equipe acompanha issues e pull requests em um GitHub Project, mas a visualização de quadro mostra apenas a fila atual. Você vai configurar gráficos úteis, explicar o que os dados deles podem comprovar e identificar o que ainda exige uma conversa com a equipe.
+:::
 
 ## O que você precisa saber
 
@@ -57,20 +82,30 @@ Na revisão, o diretor vê que o número de itens concluídos aumentou enquanto 
 
 Mantenha a configuração do gráfico reproduzível. Anote o projeto, o intervalo de tempo, os filtros, o eixo, o agrupamento e a agregação. Quando um gráfico mudar depois que a equipe atualizar o fluxo de trabalho, registre essa mudança. Se um item for arquivado ou excluído, lembre-se de que os insights não o acompanham. Retenha os registros do projeto de acordo com as necessidades de geração de relatórios da equipe, em vez de presumir que um gráfico preserva todos os itens anteriores.
 
-## Armadilhas comuns
+### Diagnóstico trabalhado: não transformar uma tendência em causa
 
+A diretoria vê o trabalho concluído aumentar enquanto a fila aberta também cresce. Esse gráfico descreve mudanças nos itens do projeto durante o período selecionado; não mede diretamente o tempo de espera por revisão nem identifica por que a fila cresceu. Confira o layout, o período, os filtros e as categorias de status do gráfico antes de comparar períodos. Depois investigue o trabalho recebido, o atraso de revisão e a capacidade da equipe usando métricas que realmente representem essas perguntas.
+
+Mantenha o título do gráfico alinhado ao que ele mede. Um título como “Itens por status ao longo do tempo” é mais seguro que “Gargalo de revisão”, a menos que os dados incluam a duração da revisão. Salve o projeto, os filtros, os eixos, o agrupamento e a agregação com as notas de análise para que outra pessoa possa reproduzi-la. Itens arquivados ou excluídos podem não estar representados, portanto descreva os limites dos dados subjacentes do projeto.
+
+:::predict Evidência: um gráfico histórico mostra mais itens concluídos e uma fila aberta maior durante o mesmo período de lançamento. O projeto não tem um campo para tempo de espera por revisão. A diretoria pode concluir que a revisão de código causou o crescimento da fila?
+Não. O gráfico mostra tendências dos itens, mas não mede o atraso da revisão nem estabelece causalidade. Confira o período e os filtros, depois compare o trabalho recebido, o tempo de espera da revisão e a capacidade usando evidências adequadas. Dê ao gráfico um título de acordo com as métricas que ele realmente mostra.
+:::
+
+:::warning Armadilhas comuns
 - **Tratar um gráfico atual como histórico.** Gráficos atuais refletem os campos atuais; use um gráfico histórico para mudanças ao longo do tempo.
 - **Interpretar correlação como causa.** Uma tendência sugere uma pergunta a investigar, não uma explicação.
 - **Ignorar os filtros ao apresentar resultados.** Informe o filtro e o período para que os revisores possam avaliar o escopo.
 - **Comparar equipes inconsistentes.** Alinhe os valores dos campos, os rótulos e a inclusão de itens antes de comparar resultados.
 - **Presumir que itens arquivados continuam nos insights.** Planeje a retenção e o arquivamento de acordo com as evidências de que o projeto precisa.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie gráficos atuais de gráficos históricos pela pergunta que cada um responde.
 - Escolha campos, filtros e layouts de gráfico que correspondam à pergunta sobre o projeto.
 - Explique por que os resultados do gráfico dependem de dados completos e consistentes do projeto.
 - Interprete uma tendência como evidência para investigação, não como prova de uma causa.
+:::
 
 ## Resumo
 

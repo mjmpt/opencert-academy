@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-024
+exam: github-foundations
+objective_ids:
+- ghf-5.3
+lang: ko
 title: 신중한 답변을 재사용하고 명확하게 담당자를 지정하세요
 summary: 저장된 답변을 사용해 일관되게 소통하고, 이슈와 풀 리퀘스트의 담당자를 지정해 책임이 분명히 드러나게 하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies
+  title: About saved replies (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - reusable response to issues and pull requests
+  - maximum of 100 saved replies
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working
+  - up to 10 assignees
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## 시나리오
-
+:::brief 시나리오
 비영리 단체의 플랫폼 팀은 접근할 수 없는 문서와 끊어진 링크에 관한 반복적인 보고를 받습니다. 유지 관리자는 재현 단계 요청을 매번 다시 입력하느라 시간을 쓰고, 담당자가 표시되지 않은 이슈도 여러 개 있습니다. 팀은 각 보고서를 사람이 검토하는 절차를 유지하면서 일관된 첫 응답과 명확한 책임 소재를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -64,21 +89,78 @@ the issue to the documentation maintainer for investigation.
 
 팀은 저장된 답변과 담당자 지정 방식을 주기적으로 검토합니다. 오래된 안내를 삭제하고, 이동된 링크를 수정하며, 문구가 현재 보고 절차를 반영하는지 확인하세요. 분류 과정에서는 진행 중인 이슈에 담당자가 있는지, 해결된 이슈가 더 이상 진행 중인 책임으로 표시되지 않는지 확인합니다. 이런 작은 습관을 통해 바로 가기가 오해를 부르는 기록을 만드는 대신 계속 유용하게 기능하도록 할 수 있습니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: 근거를 요청하는 재사용 답변 만들기
 
+maintainer가 저장 답변을 선택해 게시합니다. 이것은 신고를 자동 판정하는 기능이 아닙니다. 반복되는 접근성 및 깨진 링크 신고에는 영향을 받은 페이지, browser, 재현 단계, 기대 결과를 중립적인 표현으로 요청합니다. 그런 다음 빠진 정보가 무엇인지 알 수 있도록 신고에 맞춘 한 문장을 추가합니다. 내용을 읽기 전에 신고를 무효라고 표시하거나 모든 repository에 적용되지 않을 수 있는 응답 시간을 약속하지 마세요.
+
+담당자 지정은 별도의 인계입니다. 맥락과 조사 역량이 있는 주 담당자를 정하고 승인 의무에는 reviewer나 팀 절차를 사용합니다. 담당자 지정이 자동으로 변경을 승인하는 것은 아닙니다. project에서 담당자별로 항목을 묶는다면 작업 이동 때 담당 정보를 최신으로 유지해야 보기가 계속 유용합니다.
+
+:::predict 증거: 신고에는 “문서가 고장 났다”만 적혀 있고 maintainer는 페이지, browser, 단계, 기대 결과를 요청하는 저장 답변을 가지고 있습니다. issue에는 담당자도 없습니다. 적절한 응답과 인계는 무엇입니까?
+저장 답변을 초안으로 사용하고 신고에 맞게 고쳐 무효 판정 없이 빠진 재현 정보를 요청합니다. 후속 조사를 조정할 적절한 주 담당자를 지정합니다. 검토 및 승인 의무는 담당 지정과 분리합니다.
+:::
+
+```oca-lab
+{
+  "id": "ghf-024-saved-reply-and-owner",
+  "type": "branch",
+  "title": "저장 답변 활용과 명확한 후속 담당 지정",
+  "prompt": "가상 issue에는 “문서가 고장 났다”만 있고 페이지, browser, 재현 단계, 기대 결과가 없습니다. issue에 담당자가 없습니다. maintainer는 해당 정보를 묻는 중립적인 저장 답변을 갖고 있습니다. 응답을 선택한 다음 소유권 단계를 고르세요.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "maintainer는 저장 답변을 어떻게 사용해야 합니까?",
+      "choices": [
+        {
+          "label": "그대로 게시하고 더 살펴보기 전에 신고를 무효로 표시합니다.",
+          "verdict": "avoid",
+          "outcome": "저장 답변은 재사용 텍스트이지 신고 유효성에 대한 자동 판정이 아닙니다.",
+          "explain": "구체적인 신고에 맞춰 댓글을 수정합니다."
+        },
+        {
+          "label": "초안으로 사용해 조정하고 빠진 증거를 중립적으로 요청합니다.",
+          "verdict": "best",
+          "outcome": "일관성을 유지하면서 신고자의 실제 사례에 답합니다.",
+          "explain": "maintainer가 저장 답변을 선택하고 수정할 수 있습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "담당자 지정은 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "가능한 모든 기여자를 지정하고 담당 지정을 승인으로 취급합니다.",
+          "verdict": "avoid",
+          "outcome": "담당자가 너무 많으면 책임이 흐려지고 담당 지정은 승인이 아닙니다.",
+          "explain": "검토 의무에는 reviewer와 팀 절차를 사용합니다."
+        },
+        {
+          "label": "조사를 조정할 적절한 주 담당자를 지정하고 승인 의무를 분리합니다.",
+          "verdict": "best",
+          "outcome": "담당자는 승인 권한을 주장하지 않고 책임을 드러냅니다.",
+          "explain": "맥락과 역량을 갖춘 사람을 선택합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **보고서를 읽지 않고 저장된 답변을 게시하는 경우.** 누락된 정보만 요청하고 실제 이슈에 대응하도록 문구를 수정하세요.
 - **저장된 답변을 자동 결정으로 취급하는 경우.** 사람이 선택해 게시하는 답변이므로 아직 내리지 않은 결정을 암시해서는 안 됩니다.
 - **보고자에게 자격 증명을 요청하는 경우.** 재현에 필요한 세부 정보를 요청하되 비밀 정보와 비공개 계정 정보는 댓글에 남기지 마세요.
 - **승인을 대신해 담당자를 지정하는 경우.** 담당자 지정은 작업 책임을 나타냅니다. 검토와 승인은 별도 절차를 따릅니다.
 - **가능한 모든 협력자를 담당자로 추가하는 경우.** 책임 소재를 알아보기 쉽게 유지하고 공동 작업에는 팀의 방식을 따르세요.
 - **활동하지 않는 담당자를 이슈에 계속 남겨 두는 경우.** 담당자가 바뀌면 지정 정보를 업데이트해 프로젝트 뷰를 유용하게 유지하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 저장된 답변이 반복 입력을 줄이면서도 편집 가능한 댓글로 사용된다는 점을 설명합니다.
 - 저장된 답변이 사용자 계정에 속하고 여러 저장소에서 재사용될 수 있음을 파악합니다.
 - 담당자 지정이 이슈나 풀 리퀘스트를 처리하는 사람이 누구인지 명확히 하는 방법임을 확인합니다.
 - 책임 소재와 검토 승인, 진행 보장을 구분합니다.
+:::
 
 ## 요약
 

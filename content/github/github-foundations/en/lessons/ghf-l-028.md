@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank is moving engineering teams into GitHub Enterprise Cloud. Its identity team requires company-controlled accounts, while two teams still contribute to public open-source projects. Separately, security wants Copilot features enabled for a pilot group without letting an organization setting weaken an enterprise decision.
+:::
 
 ## What you need to know
 
@@ -99,21 +99,25 @@ Before enabling a larger group, the bank tests one pilot account against one app
 | Organization policy | Which features and models are enabled locally? | Review the organization’s Copilot Policies and Models pages. |
 | Repository permission and scope | Can the user access this repository, and is it in feature scope? | Compare repository access with the pilot and excluded repository test. |
 
-## Common pitfalls
+:::predict Evidence: a pilot user has an eligible Copilot license and can read the approved repository, but the enterprise policy excludes that organization from the feature; organization settings show it enabled. Which control explains the result, and can the organization override it?
+Answer: the enterprise policy controls the effective feature availability, and the organization cannot override that specific enterprise decision. Confirm enterprise inclusion before changing the lower-level setting.
+:::
 
+:::warning Common pitfalls
 - **Selecting EMU only because centralized sign-in is desired.** Map public contribution, external collaboration, gists, and Pages needs before choosing the enterprise type.
 - **Assuming a managed account is an ordinary personal account.** Check its enterprise-only contribution limits and plan account switching where external work is required.
 - **Changing an organization setting to countermand an enterprise policy.** Identify the enterprise owner’s decision first because a specific enterprise choice cannot be overridden below it.
 - **Treating a Copilot license as complete authorization.** Check policy scope and repository access as separate controls.
 - **Disabling a policy to troubleshoot one user.** First compare the user’s license, organization membership, repository permission, and effective enterprise policy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize EMU as identity-provider-managed accounts with enterprise-scoped collaboration limits.
 - Identify when public or external collaboration conflicts with managed account restrictions.
 - Explain that a specific enterprise Copilot policy takes precedence over organization settings.
 - Distinguish feature policy, model availability, license assignment, and repository access.
 - Trace the effective policy before changing an organization-level setting.
+:::
 
 ## Summary
 

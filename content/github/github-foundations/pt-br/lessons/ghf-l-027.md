@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-027
+exam: github-foundations
+objective_ids:
+- ghf-6.2
+lang: pt-br
 title: Atribua a função correta no repositório e na organização
 summary: Ajuste o acesso do GitHub à tarefa, distinguindo as funções de repositório das funções de organização.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - From least access to most access, the roles for an organization repository are
+  - Organization owners can set base permissions that apply to all members
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Organization-level roles are sets of permissions that can be assigned to individuals or teams
+  - Organization owners have complete administrative access to your organization.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma organização de software para a área de saúde está preparando um repositório público de documentação e um repositório privado de implantação. Um prestador de serviços de documentação precisa fazer a triagem dos problemas recebidos, uma equipe de lançamento precisa enviar alterações revisadas, e uma pessoa responsável pela segurança precisa gerenciar as configurações de segurança em vários repositórios. O proprietário solicita um acesso que atenda a cada tarefa sem tornar todos os colaboradores proprietários.
+:::
 
 ## O que você precisa saber
 
@@ -53,20 +78,30 @@ Para auditar o repositório de implantação, abra as configurações e revise o
 
 Por fim, confirme que há um segundo proprietário disponível para garantir a continuidade e evite usar o acesso de proprietário para a triagem rotineira de problemas ou a revisão de código. Um modelo de privilégio mínimo não é uma configuração feita uma única vez. Revise o acesso após mudanças nas equipes, transferências de repositórios e alterações nas responsabilidades.
 
-## Erros comuns
+### Diagnóstico trabalhado: separar o trabalho no repositório da segurança da organização
 
+Associe cada responsabilidade ao escopo mais restrito. Uma pessoa contratada para documentação que faz triagem de issues, mas não deve enviar alterações, se encaixa em Triage no repositório público de documentação. A equipe de lançamento precisa de Write no repositório privado de implantação para enviar alterações revisadas, não de acesso Admin rotineiro. Uma pessoa responsável por segurança que gerencia políticas e alertas de toda a organização pode se encaixar na função de gerente de segurança quando disponível; verifique os recursos atuais e conceda uma função específica do repositório somente para tarefas que essa função não cubra.
+
+Revise o acesso efetivo, não apenas uma atribuição direta. Confira equipes, colaboradores externos, permissões base herdadas, concessões diretas e credenciais de automação, como chaves de implantação. Remover alguém de uma equipe não revoga o acesso concedido em outro lugar, e revogar chaves é uma etapa separada do desligamento. Mantenha pelo menos dois proprietários da organização para continuidade e reserve o acesso de proprietário à administração da organização.
+
+:::predict Evidência: uma pessoa contratada para documentação precisa rotular e atribuir issues, mas não pode enviar código; a equipe de lançamento deve enviar alterações revisadas para um repositório privado de implantação. Quais funções do repositório atendem a essas tarefas, e a pessoa contratada deve receber Owner da organização?
+Use Triage para a pessoa contratada no repositório de documentação e Write para a equipe de lançamento no repositório privado de implantação. Não conceda Owner da organização à pessoa contratada; essa função inclui administração ampla da organização e do repositório, além da triagem de issues.
+:::
+
+:::warning Erros comuns
 - **Tornar todos os colaboradores proprietários.** Use funções de repositório para tarefas do repositório e reserve a propriedade para a administração da organização.
 - **Usar Write para a triagem de problemas.** Triage permite gerenciar a colaboração sem acesso para enviar alterações.
 - **Supor que as funções de repositório controlam as configurações da organização.** Escolha uma função de organização para o trabalho no nível da organização.
 - **Esquecer o acesso herdado e o acesso por equipe.** Ao auditar as permissões efetivas de uma pessoa, revise todas as concessões.
 - **Remover um usuário, mas manter as credenciais.** Revogue as chaves de implantação e outras credenciais como parte do processo de desligamento.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie as funções no nível do repositório das funções no nível da organização.
 - Selecione Read, Triage, Write, Maintain ou Admin com base nas ações necessárias.
 - Reconheça que os proprietários têm acesso amplo à organização e aos repositórios.
 - Considere as permissões básicas, o acesso por equipe e as atribuições diretas durante uma revisão de acesso.
+:::
 
 ## Resumo
 

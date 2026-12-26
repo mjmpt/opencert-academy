@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-010
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.3
+lang: es
 title: Gestionar archivos del repositorio mediante un cambio revisado
 summary: Creación y revisión de cambios en archivos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/creating-new-files
+  title: Creating new files (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can create new files directly on GitHub in any repository you have write access to
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+  title: Adding a file to a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can upload and commit an existing file to a repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo regional de operaciones mantiene un repositorio para la configuración de sitios. El propietario de un servicio solicita un nuevo runbook y una pequeña corrección a un archivo de contactos existente antes de una ventana de mantenimiento programada. Varios operadores pueden escribir en el repositorio, pero la rama predeterminada está protegida y los revisores necesitan un registro claro de lo que cambió.
+:::
 
 ## Lo que necesita saber
 
@@ -63,20 +86,70 @@ Esta secuencia evita un error común: considerar que una carga de archivo exitos
 
 Para corregir una línea del README, puede bastar el editor del navegador. Para un lote de archivos generados, una rama local ofrece un mejor control del diff y una validación repetible. Para un artefacto binario de lanzamiento, use la política de artefactos o LFS del proyecto en lugar de tratar el repositorio de código fuente como almacenamiento de uso general. Seleccione el flujo de trabajo según el comportamiento del repositorio que deba preservarse, no solo según qué botón sea más rápido.
 
-## Errores comunes
+:::predict Una pull request para corregir un comando de configuración también sustituye seis capturas de pantalla de un rediseño no relacionado. ¿Cómo puede facilitar la revisión la persona autora?
+Separa el trabajo de capturas de la corrección del comando. Comprueba la lista de archivos y el diff resultantes y pide a quien revisa que verifique el comando en el directorio documentado.
+:::
 
+```oca-lab
+{
+  "id": "ghf-010-review",
+  "type": "branch",
+  "title": "Revisar una corrección de configuración",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una persona de soporte tiene una guía actualizada en un portátil. El repository requiere revisión. ¿Cómo debe proponer el cambio?",
+      "choices": [
+        {
+          "label": "Coloca la guía en la ruta prevista de una rama y abre una pull request.",
+          "verdict": "best",
+          "outcome": "Quienes revisan pueden inspeccionar la revisión propuesta.",
+          "explain": "La rama mantiene el cambio separado hasta terminar el proceso de revisión.",
+          "next": "second"
+        },
+        {
+          "label": "Carga una segunda copia junto a la guía actual y deja enlazadas ambas.",
+          "verdict": "avoid",
+          "outcome": "Quienes leen encuentran dos procedimientos de configuración en conflicto.",
+          "explain": "Un segundo archivo no aclara qué versión debe sustituir las instrucciones anteriores."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El cambio propuesto muestra una guía eliminada y un archivo nuevo en otro directorio. El equipo de soporte espera que siga funcionando el enlace original. ¿Qué debe pedir quien revisa?",
+      "choices": [
+        {
+          "label": "Aprueba basándose solo en el nuevo nombre de archivo.",
+          "verdict": "avoid",
+          "outcome": "No se ha probado el punto de entrada antiguo.",
+          "explain": "El nombre de archivo no confirma que se resuelvan las referencias existentes."
+        },
+        {
+          "label": "Comprueba la ruta prevista y prueba los enlaces existentes antes de integrar.",
+          "verdict": "best",
+          "outcome": "La revisión cubre cómo llegan las personas lectoras a la guía.",
+          "explain": "Mover el archivo puede romper referencias entrantes aunque el comando sea correcto."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Editar directamente la rama predeterminada.** Use la rama aprobada y la vía de solicitud de incorporación de cambios cuando la protección exija revisión.
 - **Suponer que la carga desde el navegador aplica los atributos de Git.** Use un flujo de trabajo local con Git cuando importen los finales de línea o los filtros.
 - **Tratar un límite de tamaño como una recomendación de diseño.** Almacene los productos de compilación grandes en el sistema de artefactos aprobado.
 - **Cargar un secreto porque existe la protección de inserción.** Mantenga los secretos fuera del control de código fuente y use el almacén de secretos aprobado.
 - **Ignorar las convenciones del repositorio.** Consulte las directrices de contribución, la nomenclatura y la validación antes de añadir una ruta nueva.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija entre crear un archivo en la interfaz web, cargar un archivo existente y usar Git.
 - Reconozca cómo afectan el acceso, la protección de ramas y los conjuntos de reglas a los cambios en archivos.
 - Identifique los límites de tamaño de carga del navegador y de la línea de comandos.
 - Explique por qué el historial del repositorio y la revisión mediante solicitudes de incorporación de cambios permiten una colaboración controlada.
+:::
 
 ## Resumen
 

@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-022
+exam: github-foundations
+objective_ids:
+- ghf-5.1
+lang: ko
 title: 당면한 의사결정에 맞는 Projects 레이아웃 선택
 summary: 공유 작업 항목 집합은 그대로 유지하면서 계획 질문에 맞게 테이블, 보드, 로드맵 뷰를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+  title: About Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - adaptable table, board, and roadmap
+  - high-density table layout
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project
+  title: Customizing views in your project (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - kanban board
+  - timeline-style roadmap
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 소프트웨어 팀이 분기 릴리스를 준비하고 있습니다. 엔지니어는 간결한 이슈 대기열이 필요하고, 딜리버리 책임자는 검토 과정에서 작업이 어떻게 진행되는지 확인하려 하며, 디렉터는 릴리스의 날짜 중심 뷰가 필요합니다. 팀에는 동일한 이슈와 풀 리퀘스트를 포함한 프로젝트 하나가 있지만, 각 그룹은 이를 서로 다른 방식으로 살펴봐야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -62,20 +87,77 @@ Projects에서는 인사이트를 통해 차트를 표시할 수도 있습니다
 
 첫 번째 행은 인수인계 문제를 보여 줍니다. 우선순위가 높은 작업에 담당자가 없습니다. 보드는 팀이 단계별 처리 용량을 논의하는 데 도움이 됩니다. 로드맵은 키 교체와 API 업그레이드를 같은 변경 기간에 안전하게 배치할 수 있을지 책임자가 검토하는 데 도움이 됩니다. 각 뷰는 동일하게 연결된 항목을 사용해 서로 다른 의사결정을 지원합니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: 각 보기에 서로 다른 질문을 맡기기
 
+release 책임자의 질문에 맞춰 layout을 고릅니다. 담당자가 없는 높은 우선순위 항목을 찾으려면 표에서 우선순위와 담당자를 함께 보여주고 훑어보거나 필터링합니다. 작업이 어디에 쌓이는지 논의하려면 팀의 status 필드로 묶은 board에서 단계 간 이동을 확인합니다. 예정일과 release 기간을 보려면 roadmap의 timeline에 항목을 표시합니다. 이는 공유 project 항목의 여러 보기이지 작업을 복사한 별도 기록이 아닙니다.
+
+roadmap의 날짜는 계획 값이지 dependency 완료나 납기 보장이 아닙니다. 검토 전에 status 의미를 확인하고 연결된 issue 필드를 최신 상태로 유지합니다. 보기가 질문에 답하지 못하면 중복 작업을 만들지 말고 필드나 filter를 조정합니다. 팀원이 이 보기가 어떤 결정을 돕는지 알 수 있도록 목적에 맞는 이름을 저장합니다.
+
+:::predict 증거: triage 회의에서는 담당자가 없는 높은 우선순위 issue를 찾고 release 논의에서는 같은 날짜 구간에 예정된 큰 항목들을 찾아야 합니다. 두 결정에 가장 적합한 보기는 무엇입니까?
+담당 공백을 드러내려면 우선순위와 담당자를 표시하고 정렬 또는 필터링하는 표를 사용합니다. 날짜 중심 release 논의에는 roadmap을 사용합니다. board는 workflow 단계를 보여줄 수 있지만 표의 조밀한 필드 비교나 roadmap의 timeline을 대신하지는 않습니다.
+:::
+
+```oca-lab
+{
+  "id": "ghf-022-project-view-choice",
+  "type": "branch",
+  "title": "triage와 계획에 맞는 project 보기 선택하기",
+  "prompt": "가상 release 회의에서 triage 그룹은 담당자가 없는 높은 우선순위 issue를 찾아야 합니다. 임원진은 어떤 큰 항목들이 같은 목표 날짜 구간에 있는지 보고 싶습니다. 두 그룹은 같은 연결 project 항목을 사용합니다. 각 결정에 쓸 보기를 선택하세요.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "긴급한 소유 공백을 가장 잘 드러내는 보기는 무엇입니까?",
+      "choices": [
+        {
+          "label": "우선순위와 담당자를 표시하고 높은 우선순위 및 미할당 항목을 정렬하거나 필터링하는 표입니다.",
+          "verdict": "best",
+          "outcome": "표는 두 필드를 함께 보여주므로 자세히 훑어보고 필터링할 수 있습니다.",
+          "explain": "결정에 필요한 필드를 나란히 보여주는 보기를 사용합니다.",
+          "next": "second"
+        },
+        {
+          "label": "담당자 필드 없이 날짜만 표시하는 roadmap입니다.",
+          "verdict": "avoid",
+          "outcome": "timeline은 어떤 긴급 항목에 담당자가 없는지 답하지 않습니다.",
+          "explain": "질문에 맞춰 보기를 선택합니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "임원진의 날짜 구간 논의에 가장 적합한 보기는 무엇입니까?",
+      "choices": [
+        {
+          "label": "우선순위만 정렬한 다른 표입니다.",
+          "verdict": "avoid",
+          "outcome": "계획된 작업이 timeline에서 어떻게 겹치는지 보여주지 않습니다.",
+          "explain": "release 기간 계획에는 날짜 중심 보기를 사용합니다."
+        },
+        {
+          "label": "목표 날짜에 항목을 표시하는 roadmap입니다.",
+          "verdict": "best",
+          "outcome": "timeline은 논의할 겹침을 드러내지만 날짜는 계획 값으로 남습니다.",
+          "explain": "roadmap은 완료나 dependency 준비를 보장하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **뷰를 별도의 작업 목록으로 취급함.** 뷰는 프로젝트 항목을 표시합니다. 모든 관점에서 내용이 일치하도록 원본 이슈나 풀 리퀘스트를 최신으로 유지하세요.
 - **모든 질문에 보드를 선택함.** 보드는 작업 흐름 파악에 적합하고, 테이블은 여러 필드를 훑어보는 데, 로드맵은 날짜를 확인하는 데 더 적합합니다.
 - **로드맵 날짜를 보장으로 해석함.** 날짜는 계획을 나타냅니다. 종속성, 담당자, 위험은 별도로 확인하세요.
 - **대상을 명시하지 않은 뷰를 만듦.** 저장된 각 뷰에 목적에 맞는 이름을 붙이고 해당 대상의 의사결정에 도움이 되지 않는 필드는 제거하세요.
 - **오래된 기록으로 만든 차트를 신뢰함.** 프로젝트 인사이트를 발표하기 전에 항목 범위와 필드 일관성을 검토하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 상세 검토, 정렬 또는 항목 필드 비교가 필요하면 테이블을 선택합니다.
 - 팀에 워크플로 단계를 시각적으로 보여 줄 뷰가 필요하면 보드를 선택합니다.
 - 계획 질문이 날짜와 작업 순서에 집중되면 로드맵을 선택합니다.
 - 여러 뷰가 공유된 프로젝트 작업을 서로 다른 관점에서 보여 줄 수 있다고 설명합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-032
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.2
+lang: ko
 title: 기여할 유용한 방법 찾기
 summary: GitHub 기능이 오픈 소스 작업을 발견하고, 프로젝트의 기대 사항을 파악하며, 유지 관리자가 평가할 수 있는 기여를 하는 데 어떻게 도움이 되는지 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github
+  title: Exploring projects on GitHub
+  checked: '2026-12-13'
+  expect:
+  - Discover interesting projects on GitHub
+  - contribute to open source by collaborating with other people
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/collaborating-with-maintainers-using-discussions
+  title: Collaborating with maintainers using discussions
+  checked: '2026-12-13'
+  expect:
+  - contribute to the goals, plans, health, and community
+  - open forum for conversation among maintainers and the community
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 도시 교통 기관이 운행 알림을 접근성 높은 형식으로 변환하는 소규모 오픈 소스 도구를 발견합니다. 한 분석가는 혼란스러운 설정 안내서를 개선하고 싶어 하고, 한 엔지니어는 재현 가능한 결함을 확인했습니다. 프로젝트에는 공개 이슈와 기여 안내가 있지만, 두 직원 모두 해당 프로젝트의 유지 관리자와 함께 일한 적은 없습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,16 +82,19 @@ Scope: parser behavior only; no formatting changes
 | 토론 | 질문 또는 제안 탐색 | 커뮤니티 피드백과 방향 |
 | 풀 리퀘스트 | 제안된 변경 검토 | 특정 diff에 대한 유지 관리자 결정 |
 
-## 흔히 발생하는 문제
+:::predict 증거: 코드 검토 app을 시범 repository 세 곳에 설치하려 합니다. 설치 화면에는 모든 repository 선택지도 있고 app은 결과 보고와 관련이 명시되지 않은 organization 구성원 접근 권한을 요청합니다. 설치 전에 reviewer는 무엇을 해결해야 합니까?
+답변: publisher와 목적을 확인하고 구성원 권한이 필요한 이유를 묻고 지원된다면 시범 repository만 선택합니다. 요청 권한이 문서화된 기능과 일치할 때까지 승인을 보류합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **별표 수만 보고 선택하기.** 유지 관리, 라이선스, 보안, 운영 적합성을 평가하세요.
 - **재현 사례에 비밀 정보를 게시하기.** 공유하기 전에 로그, 샘플 데이터, 구성을 비식별화하세요.
 - **기여 안내를 읽지 않고 풀 리퀘스트 열기.** 프로젝트가 선호하는 절차와 검사를 따르세요.
 - **모든 질문을 이슈로 등록하기.** 토론이나 기존 문서가 더 적절한 곳인지 확인하세요.
 - **제안한 패치가 수락된 작업이라고 가정하기.** 기여를 병합할지, 언제 병합할지는 유지 관리자가 결정합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 발견 도구를 폭넓은 탐색, 대상 지정 검색, 저장소 저장에 맞게 구분합니다.
 - 목적에 따라 이슈, 토론, 풀 리퀘스트를 구분합니다.
 - 포크가 제안된 기여를 위한 별도의 복사본을 제공하는 방식을 설명합니다.
@@ -76,6 +104,7 @@ Scope: parser behavior only; no formatting changes
 공개 프로젝트는 조직이 통제하는 요청 대기열이 아닙니다. 유지 관리자는 우선순위를 정하고, 기여 요건을 정의하며, 제안이 프로젝트에 포함될 만한지 결정합니다. 회사는 테스트된 대체 방안을 유지하고, 엔지니어링 시간을 배정하거나, 다른 구성 요소를 선택해 종속성을 계획할 수 있습니다. 명확한 소통은 유지 관리자가 영향을 이해하는 데 도움이 되지만, 한 조직 내부의 긴급성이 프로젝트 로드맵을 자동으로 바꾸지는 않습니다.
 
 기여가 수락되면 내부 기록을 해당 업스트림 풀 리퀘스트와 변경 사항이 포함된 릴리스에 연결해 두세요. 이렇게 하면 나중에 업그레이드할 때 추적하기 쉽습니다. 유지 관리자가 다른 설계를 제안하면 첫 구현을 고집하지 말고 그 대안을 원래 필요와 비교하세요. 목적은 프로젝트에 맞는 방식으로 사용자 또는 운영상의 문제를 해결하면서 테스트와 배포에 대한 로컬 제어를 유지하는 것입니다.
+:::
 
 ## 요약
 

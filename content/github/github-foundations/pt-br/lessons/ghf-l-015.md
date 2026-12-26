@@ -1,15 +1,41 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-015
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.3
+lang: pt-br
 title: Configure notificações para gerenciar o trabalho de colaboração
-summary: Entenda por que o GitHub envia notificações e ajuste a entrega e o gerenciamento da caixa de entrada para manter
-  o trabalho importante visível.
+summary: Entenda por que o GitHub envia notificações e ajuste a entrega e o gerenciamento da caixa de entrada para manter o trabalho importante
+  visível.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/about-notifications
+  title: About notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Notifications provide updates about the activity on GitHub that you've subscribed to
+  - You can use the notifications inbox to customize, triage, and manage your updates
+- url: https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications
+  title: Configuring notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Choose the type of activity on GitHub that you want to receive notifications for
+  - The notifications inbox in the GitHub web interface
+  - Mark completed notifications as Done and remove them from your inbox
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um engenheiro de plataforma recebe a tarefa de revisar várias solicitações de pull e também acompanha um repositório usado por outra equipe. Todas as manhãs, o engenheiro encontra uma caixa de entrada cheia de solicitações de revisão, menções em issues, avisos de lançamento e conversas que já foram resolvidas. Algumas atualizações chegam por e-mail, outras pela caixa de entrada do GitHub e algumas passam despercebidas no celular. O engenheiro precisa entender quais atividades criam uma assinatura e configurar um fluxo de entrega que seja fácil de gerenciar.
+:::
 
 ## O que você precisa saber
 
@@ -57,21 +83,25 @@ Uma rotina prática é analisar primeiro as solicitações diretas, agir na issu
 
 As notificações informam a uma pessoa que ocorreu uma atividade relevante. Por si só, elas não são um sistema duradouro para atribuir tarefas à equipe. Se uma issue precisar de um responsável ou prazo, atualize a issue ou o projeto. Se uma solicitação de pull precisar de revisão, use o fluxo de revisão do repositório. Uma notificação pode ser marcada como Done depois que a pessoa tratar o sinal, mesmo que o trabalho subjacente continue. Essa diferença evita confundir a limpeza da caixa de entrada com a conclusão do projeto.
 
-## Armadilhas comuns
+:::predict Um revisor quer receber menos emails rotineiros do repositório, mas ainda precisa ver pedidos diretos de revisão. O que deve examinar antes de silenciar uma conversa movimentada?
+Confira por que a notificação chegou, as configurações de acompanhamento do repositório e as preferências de entrega de pedidos de revisão. Teste as configurações ajustadas com um pedido real e confirme que ele chega à caixa de entrada pretendida.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar cada notificação como uma nova tarefa.** Leia o motivo e confira o estado de origem antes de agir.
 - **Acompanhar todos os repositórios por padrão.** Escolha o escopo da assinatura com base no trabalho que exige atenção.
 - **Entender que marcar como Done fecha a issue.** Done se aplica à notificação da caixa de entrada, não à conversa de origem.
 - **Salvar um item sem um plano de acompanhamento.** Registre responsáveis ou prazos no rastreador de trabalho apropriado da equipe.
 - **Depender do e-mail sem verificar o endereço confirmado e o comportamento da sincronização.** Confirme a entrega nas configurações atuais de notificações.
 - **Criar filtros para alterar assinaturas.** Os filtros organizam a caixa de entrada; as configurações de assinatura controlam quais atualizações são recebidas.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique que as notificações correspondem a atividades inscritas ou diretamente relevantes.
 - Identifique as opções de entrega pela Web, pelo celular e por e-mail.
 - Diferencie as ações de triagem da caixa de entrada das alterações na issue ou solicitação de pull subjacente.
 - Escolha controles de assinatura e filtros que reduzam o ruído sem ocultar o trabalho necessário.
+:::
 
 ## Resumo
 

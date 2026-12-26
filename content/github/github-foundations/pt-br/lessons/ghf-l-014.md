@@ -1,15 +1,45 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-014
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.2
+lang: pt-br
 title: Conecte o trabalho a referências de issues, modelos, filtros e atribuições
-summary: Mantenha o trabalho do repositório fácil de encontrar conectando pull requests a issues e adotando práticas consistentes
-  de recebimento, pesquisa e atribuição de responsabilidade.
+summary: Mantenha o trabalho do repositório fácil de encontrar conectando pull requests a issues e adotando práticas consistentes de recebimento,
+  pesquisa e atribuição de responsabilidade.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/filtering-and-searching-issues-and-pull-requests
+  title: Filtering and searching issues and pull requests (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - filter, sort, and search issues and pull requests
+  - issues and pull requests that are assigned to you
+- url: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+  title: Configuring issue templates for your repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - issue templates for your repository
+  - customize the templates that are available for contributors to use when they open new issues
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests to other GitHub users (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working on specific issues and pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de software recebe relatórios de bugs, correções de documentação e solicitações de recursos em um único repositório. A fila de issues contém relatórios incompletos e muitas tarefas sem responsável. Os revisores frequentemente não conseguem identificar qual ticket um pull request aborda, e os engenheiros pesquisam repetidamente a mesma lista à mão. Os responsáveis pela manutenção do repositório querem um recebimento consistente e um caminho claro do relatório à implementação, sem transformar cada recurso de conveniência em um processo rígido.
+:::
 
 ## O que você precisa saber
 
@@ -60,21 +90,71 @@ Use uma regra operacional breve: crie uma issue para o trabalho, adicione uma re
 
 Após a mesclagem, confirme que a issue pretendida mudou de estado e que o PR mostra a branch base esperada. Se um PR tiver como destino uma branch de lançamento em vez da branch padrão, não presuma que o comportamento de fechamento será igual ao de um PR mesclado à branch padrão. Quando uma tarefa permanecer parcialmente concluída, crie uma issue de acompanhamento e faça referência ao contexto original. Isso mantém o fechamento significativo para pesquisas e auditorias futuras.
 
-## Erros comuns
+:::predict Uma issue foi atribuída a Priya, mas o revisor não consegue saber qual alteração proposta a atende. O que a pessoa autora deve acrescentar ao pull request?
+Faça referência à issue no pull request e explique quais critérios de aceitação a alteração cobre. A atribuição identifica uma pessoa responsável, mas não identifica a implementação.
+:::
 
+```oca-lab
+{
+  "id": "ghf-014-review",
+  "type": "branch",
+  "title": "Vincular uma correção a um relato",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Três relatos de issue trazem detalhes diferentes sobre a mesma falha. O que pode melhorar a coleta futura?",
+      "choices": [
+        {
+          "label": "Atribua todas as issues à mesma pessoa sem alterar o formulário.",
+          "verdict": "avoid",
+          "outcome": "Os relatos ainda podem omitir detalhes essenciais.",
+          "explain": "A atribuição de responsabilidade não fornece dados de reprodução ausentes."
+        },
+        {
+          "label": "Adicione um modelo que solicite a versão afetada, as etapas de reprodução e o resultado observado.",
+          "verdict": "best",
+          "outcome": "Relatos futuros solicitarão detalhes comparáveis.",
+          "explain": "Um modelo pode pedir evidências no momento em que o colaborador abre um relato.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Uma correção proposta resolve apenas uma das duas tarefas restantes na issue. Como a pessoa autora deve descrevê-la?",
+      "choices": [
+        {
+          "label": "Use uma palavra-chave de encerramento e descreva a issue inteira como resolvida.",
+          "verdict": "avoid",
+          "outcome": "A tarefa restante corre o risco de desaparecer do acompanhamento ativo.",
+          "explain": "A alteração proposta cobre apenas parte do trabalho declarado."
+        },
+        {
+          "label": "Vincule a issue e informe qual tarefa continua aberta.",
+          "verdict": "best",
+          "outcome": "Os revisores conseguem distinguir progresso de conclusão.",
+          "explain": "Uma referência dá contexto sem alegar que todos os requisitos foram concluídos."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Usar uma palavra-chave de fechamento para uma dependência.** Use uma referência simples quando a issue precisar permanecer aberta.
 - **Presumir que o vínculo verifica a correção.** Revise separadamente o resultado solicitado, o diff e a validação.
 - **Criar modelos longos demais.** Solicite somente informações que alterem a triagem ou a investigação.
 - **Atribuir o trabalho antes que alguém o aceite.** Mantenha o recebimento sem responsável ou designe um responsável pela triagem com escopo claramente definido.
 - **Confundir filtros com alterações de status.** A pesquisa e a ordenação alteram a visualização, não o estado subjacente do trabalho.
 - **Tratar uma referência de PR como concessão de permissão.** As regras de acesso ao repositório determinam quem pode revisar ou mesclar.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Explique como um PR pode fazer referência a uma issue ou fechá-la.
 - Associe os modelos ao recebimento consistente de issues e os filtros à localização de registros relevantes.
 - Diferencie um responsável de um revisor, assinante ou colaborador com permissão.
 - Reconheça que os resultados da pesquisa dependem da consulta e do escopo do repositório.
+:::
 
 ## Resumo
 

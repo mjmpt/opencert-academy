@@ -31,9 +31,9 @@ status: draft
 exam_version: Skills measured as of January 2026
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health software team is preparing a quarterly release. Engineers need a compact queue of issues, the delivery lead wants to see work move through review, and directors need a date-oriented view of the release. The team has one project with the same issues and pull requests, but each group needs a different way to inspect them.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,77 @@ For example, the table might expose this operational snapshot:
 
 The first row reveals a handoff problem: high-priority work has no owner. The board helps the team discuss stage capacity. The roadmap helps the lead question whether the key rotation and API upgrade can safely share a change window. Each view supports a distinct decision using the same linked items.
 
-## Common pitfalls
+### Worked diagnostic: let each view answer a distinct question
 
+Use the release lead's question to choose a layout. To find high-priority items without owners, a table exposes priority and assignee together for scanning and filtering. To discuss where work is accumulating, a board grouped by the team's status field makes movement between stages visible. To inspect planned dates and release windows, a roadmap displays items on a timeline. These are views over shared project items, not separate copies of the work.
+
+A date on the roadmap is a planning value, not evidence that a dependency is complete or that a delivery promise is guaranteed. Before a review, confirm the status meanings and keep linked issue fields current. If a view cannot answer its intended question, adjust its fields or filter rather than creating duplicate work records. Save a purpose-specific name so teammates know what decision the view supports.
+
+:::predict Evidence: the triage meeting must find high-priority issues with no assignee, while the release conversation must spot several large items planned for the same date window. Which views best support these two decisions?
+Use a table that displays and sorts priority and assignee to expose ownership gaps. Use a roadmap for the date-oriented release discussion. A board can show workflow stages, but it does not replace the table's dense field comparison or the roadmap's timeline.
+:::
+
+```oca-lab
+{
+  "id": "ghf-022-project-view-choice",
+  "type": "branch",
+  "title": "Choose project views for triage and planning",
+  "prompt": "Synthetic release meeting: the triage group needs to find high-priority issues with no assignee. Directors need to see which large items share a target date window. Both groups work from the same linked project items. Choose a view for each decision.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Which view best exposes urgent ownership gaps?",
+      "choices": [
+        {
+          "label": "A table displaying priority and assignee, sorted or filtered for high-priority unassigned items.",
+          "verdict": "best",
+          "outcome": "The table exposes both fields together for dense scanning and filtering.",
+          "explain": "Use a view that puts the decision fields side by side.",
+          "next": "second"
+        },
+        {
+          "label": "A roadmap with dates but no assignee field.",
+          "verdict": "avoid",
+          "outcome": "The timeline does not answer which urgent items lack an owner.",
+          "explain": "Match the layout to the question."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Which view best supports the directors’ date-window discussion?",
+      "choices": [
+        {
+          "label": "Another table sorted only by priority.",
+          "verdict": "avoid",
+          "outcome": "That does not show how planned work overlaps on a timeline.",
+          "explain": "Use a date-oriented view for release-window planning."
+        },
+        {
+          "label": "A roadmap showing items against target dates.",
+          "verdict": "best",
+          "outcome": "The timeline reveals overlap for discussion while dates remain planning values.",
+          "explain": "A roadmap does not guarantee completion or dependency readiness."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a view as a separate task list.** Views display project items. Keep the source issue or pull request current so all perspectives agree.
 - **Choosing a board for every question.** A board is strong for flow, while a table is better for scanning many fields and a roadmap for dates.
 - **Reading a roadmap date as a guarantee.** Dates express a plan. Confirm dependencies, owners, and risk separately.
 - **Building views with no stated audience.** Name each saved view for its purpose and remove fields that do not help that audience decide.
 - **Trusting a chart built from stale records.** Review item scope and field consistency before presenting project insights.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a table when the task is dense review, sorting, or comparing item fields.
 - Select a board when the team needs a visual view of workflow stages.
 - Select a roadmap when the planning question centers on dates and sequencing.
 - Explain that multiple views can present shared project work from different angles.
+:::
 
 ## Summary
 

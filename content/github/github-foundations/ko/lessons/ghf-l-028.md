@@ -1,14 +1,45 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-028
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.3
+lang: ko
 title: 관리형 ID와 Copilot 정책 관리
 summary: ID 경계가 필요한 경우 Enterprise Managed Users를 선택하고, 엔터프라이즈 및 조직 Copilot 정책이 어떻게 결합되는지 추적합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/choose-an-enterprise-type
+  title: Choosing an enterprise type for GitHub Enterprise Cloud
+  checked: '2026-12-13'
+  expect:
+  - Enterprise Managed Users
+  - personal accounts
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts
+  title: Abilities and restrictions of managed user accounts
+  checked: '2026-12-13'
+  expect:
+  - identity provider
+  - private and internal repositories
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies
+  title: Managing policies and features for GitHub Copilot in your organization
+  checked: '2026-12-13'
+  expect:
+  - cannot override
+  - organization owners
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 은행이 엔지니어링 팀을 GitHub Enterprise Cloud로 이전하고 있습니다. ID 팀은 회사가 관리하는 계정을 요구하지만, 두 팀은 여전히 공개 오픈 소스 프로젝트에 기여합니다. 별도로 보안팀은 조직 설정이 엔터프라이즈 결정을 약화하지 않으면서 파일럿 그룹에 Copilot 기능을 사용하도록 설정하려고 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -67,21 +98,25 @@ Effective review:
 | 조직 정책 | 어떤 기능과 모델이 로컬에서 사용 설정되어 있나요? | 조직의 Copilot Policies 및 Models 페이지를 검토합니다. |
 | 리포지토리 권한 및 범위 | 사용자가 이 리포지토리에 접근할 수 있으며, 이 리포지토리는 기능 범위에 포함되나요? | 리포지토리 접근을 파일럿 및 제외된 리포지토리 테스트와 비교합니다. |
 
-## 흔히 발생하는 문제
+:::predict 증거: 시범 사용자는 적격 Copilot 라이선스가 있고 승인된 repository를 읽을 수 있지만 enterprise 정책은 해당 조직에서 기능을 제외합니다. organization 설정에는 기능이 켜져 있습니다. 어떤 제어가 결과를 설명하며 organization이 이를 재정의할 수 있습니까?
+답변: enterprise 정책이 유효 기능 사용 여부를 제어하며 organization은 해당 enterprise 결정을 재정의할 수 없습니다. 하위 설정을 바꾸기 전에 enterprise 정책에서 조직이 포함되었는지 확인합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **중앙 집중식 로그인이 필요하다는 이유만으로 EMU를 선택합니다.** 엔터프라이즈 유형을 선택하기 전에 공개 기여, 외부 협업, gist 및 Pages 요구 사항을 파악합니다.
 - **관리형 계정이 일반 개인 계정과 같다고 가정합니다.** 엔터프라이즈 내부 기여에만 적용되는 제한을 확인하고 외부 작업이 필요한 경우 계정 전환을 계획합니다.
 - **엔터프라이즈 정책을 거스르려고 조직 설정을 변경합니다.** 특정 엔터프라이즈 선택은 하위 수준에서 재정의할 수 없으므로 먼저 엔터프라이즈 소유자의 결정을 확인합니다.
 - **Copilot 라이선스만으로 권한 부여가 완료된다고 여깁니다.** 정책 범위와 리포지토리 접근을 별도의 제어 항목으로 확인합니다.
 - **사용자 한 명의 문제를 해결하려고 정책을 사용하지 않도록 설정합니다.** 먼저 사용자의 라이선스, 조직 멤버십, 리포지토리 권한 및 유효한 엔터프라이즈 정책을 비교합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - EMU가 ID 공급자가 관리하는 계정이며 엔터프라이즈 범위의 협업 제약이 있음을 알아봅니다.
 - 공개 또는 외부 협업이 관리형 계정 제한과 충돌하는 경우를 파악합니다.
 - 특정 엔터프라이즈 Copilot 정책이 조직 설정에 우선함을 설명합니다.
 - 기능 정책, 모델 사용 가능 여부, 라이선스 할당 및 리포지토리 접근을 구분합니다.
 - 조직 수준 설정을 변경하기 전에 유효한 정책을 추적합니다.
+:::
 
 ## 요약
 

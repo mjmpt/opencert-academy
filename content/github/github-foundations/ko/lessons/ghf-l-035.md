@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-035
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.5
+lang: ko
 title: InnerSource는 내부 작업을 재사용 가능하게 합니다
 summary: InnerSource를 사용하면 기업 경계 내에서 재사용과 기여가 가능합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource
+  title: Using innersource in your enterprise
+  checked: '2026-12-13'
+  expect:
+  - Innersource makes it easy for all employees to discover and reuse work
+- url: https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories
+  checked: '2026-12-13'
+  expect:
+  - collaborate using open source methodologies without sharing proprietary information publicly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 플랫폼 팀이 다섯 개 제품 그룹에 필요한 배포 워크플로를 구축했습니다. 각 그룹은 약간씩 다른 복사본을 유지 관리하고, 수정 사항도 서로 다른 시점에 적용됩니다. 엔지니어링 디렉터는 회사 코드를 기업 내부에 유지하면서 팀들이 경계를 넘어 기여하기를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -62,18 +85,69 @@ InnerSource는 의도적으로 정한 대상 사용자에 따라 달라집니다
 
 리포지토리 README에는 프로젝트가 지원하는 사용 사례와 제한 사항을 설명할 수 있습니다. 토픽은 관련 작업을 찾는 데 도움이 되지만 프로젝트가 유지 관리되고 있음을 입증하지는 않습니다. 토론을 사용하면 다른 팀에서도 결정 사항을 확인할 수 있습니다. 템플릿은 시작 구조를 배포할 수 있습니다. 각 기능은 재사용의 서로 다른 단계에 도움이 됩니다. 사용자가 문서화되지 않은 개인적 인맥에 의존하지 않고 프로젝트를 찾고, 평가하고, 도입하고, 기여할 수 있을 때 프로그램이 성공합니다.
 
-## 흔한 문제
+:::predict 증거: 제품 그룹 다섯 곳이 동일한 배포 workflow를 필요로 하지만 각 사본에 수정이 다른 시점에 도착합니다. workflow에는 회사 고유 배포 세부 사항이 있으며 다른 그룹의 검토된 기여도 받아야 합니다. 적절한 repository 및 stewardship 모델은 무엇입니까?
+답변: 쉽게 발견할 수 있는 내부 repository를 유지하고 maintainer를 지정하며 기여 및 지원 경로를 문서화하고 release를 버전 관리합니다. 자격 증명은 넣지 말고 책임에 따라 접근 권한을 주며 다른 팀의 pull request는 병합 전에 검토합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-035-innersource-workflow",
+  "type": "branch",
+  "title": "stewardship을 유지하며 workflow 공유하기",
+  "prompt": "가상 다섯 팀 사례를 사용해 접근 경계와 기여 경로를 선택하세요.",
+  "start": "shared-home",
+  "nodes": {
+    "shared-home": {
+      "prompt": "내부 제품 그룹 다섯 곳이 회사 고유 배포 workflow를 필요로 합니다. 플랫폼 팀은 enterprise 전체에서 찾을 수 있고 소비자의 기여를 검토해 받아들이고 싶습니다. 어디에 두어야 합니까?",
+      "choices": [
+        {
+          "label": "모든 팀이 찾을 수 있도록 workflow를 공개하고 배포 세부 사항 및 접근 범위는 그대로 둡니다.",
+          "verdict": "avoid",
+          "outcome": "회사 고유 세부 사항이 의도적 공개 결정 없이 인터넷에 노출됩니다.",
+          "explain": "enterprise 전체 발견에 public 공개가 필요한 것은 아닙니다."
+        },
+        {
+          "label": "명확한 README, 지정된 maintainer, 기여 지침이 있고 자격 증명은 없는 내부 repository를 사용합니다. 업무에 맞춰 팀에 권한을 줍니다.",
+          "verdict": "best",
+          "outcome": "회사의 코드는 enterprise 경계 안에 두면서 팀이 찾고 개선을 제안할 수 있습니다.",
+          "explain": "InnerSource는 명시된 공개 범위 및 권한 경계 안에서 열린 협업 관례를 사용합니다.",
+          "next": "change-review"
+        }
+      ]
+    },
+    "change-review": {
+      "prompt": "소비 팀이 누락된 입력을 발견해 pull request를 엽니다. 다섯 그룹 모두 workflow를 사용합니다. maintainer는 제안을 어떻게 처리해야 합니까?",
+      "choices": [
+        {
+          "label": "중앙 검토 대기열을 피하려고 모든 소비자에게 쓰기 권한을 주고 각 팀이 독립적으로 병합하게 합니다.",
+          "verdict": "avoid",
+          "outcome": "조정된 검토 없이 변경이 분기되거나 다른 팀에 영향을 줄 수 있습니다.",
+          "explain": "열린 기여는 제안을 허용하지만 제한 없는 병합 권한을 뜻하지 않습니다."
+        },
+        {
+          "label": "호환성과 보안 영향을 검토하고 대표 서비스에서 테스트하며 버전 변경을 문서화하고 호환되지 않는 동작은 공지합니다.",
+          "verdict": "best",
+          "outcome": "소유자나 검토 경로를 우회하지 않고 공유 구성 요소를 개선할 수 있습니다.",
+          "explain": "여러 팀이 쓰면 변경 영향도 커지므로 maintainer는 호환성과 release 소통을 책임집니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **모든 리포지토리를 폭넓게 표시합니다.** 먼저 데이터 분류를 확인하세요.
 - **내부 표시 여부를 공개 표시 여부처럼 취급합니다.** 기업 대상 사용자를 확인하세요.
 - **지원 소유권 없이 재사용을 허용합니다.** 유지 관리자와 응답 기대 사항을 지정하세요.
 - **모든 기여자에게 쓰기 권한을 부여합니다.** 검토와 권한 경계를 사용하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - InnerSource가 기업 내부에서 개방형 협업 관행을 어떻게 적용하는지 설명합니다.
 - 대상 사용자에 적합한 리포지토리 표시 여부를 선택합니다.
 - 문서와 유지 관리자가 재사용에 필요한 요소임을 파악합니다.
+:::
 
 ## 요약
 

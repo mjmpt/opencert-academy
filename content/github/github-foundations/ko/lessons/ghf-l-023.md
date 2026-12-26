@@ -1,14 +1,45 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-023
+exam: github-foundations
+objective_ids:
+- ghf-5.2
+lang: ko
 title: 프로젝트 필드, 마일스톤 및 워크플로 구성
 summary: 일관된 메타데이터와 범위가 좁은 기본 제공 워크플로를 사용하여 작업이 바뀌어도 프로젝트를 유용하게 유지합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+  title: About Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - custom fields to track metadata
+  - You can use up to 50 fields
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations
+  title: Using the built-in automations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - automatically set the status to Todo
+  - When issues or pull requests in your project are closed
+- url: https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones
+  title: About milestones (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - track progress on groups of issues or pull requests
+  - milestone's completion percentage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지방자치단체 IT 부서는 GitHub에서 여러 팀이 참여하는 ID 업그레이드를 추적합니다. 프로젝트에는 일관되지 않은 상태 이름, 중복 레이블이 있으며, 연결된 풀 리퀘스트가 병합된 후에도 진행 중으로 남아 있는 이슈가 있습니다. 변경 조정자는 검토에 사용할 신뢰할 수 있는 메타데이터와, 의미 있는 의사 결정을 감추지 않으면서 일상적인 정리 작업을 줄여 주는 소규모 자동화 세트를 필요로 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -55,21 +86,31 @@ Projects에는 이벤트를 바탕으로 항목의 Status를 설정할 수 있�
 
 새 항목이 올바른 보기에 들어가고, 의미 있는 상태를 받으며, 예상한 레이블이나 마일스톤을 통해 찾을 수 있으면 구성이 준비된 것입니다. 일반적인 분류 과정에서 자동화 결과를 검토하세요. 워크플로는 운영의 일부이므로 팀의 프로세스가 바뀔 때 담당자가 이를 편집하거나 비활성화하는 방법을 알아야 합니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: project 자동화의 정확한 전환 확인하기
 
+identity upgrade 팀은 pull request가 병합된 뒤에도 issue가 In progress에 남아 있다고 보고합니다. 새 status 이름을 추가하는 것부터 시작하지 마세요. project status 필드 값, workflow trigger 및 condition, 자동화가 평가하는 item과 pull request 관계를 살펴봅니다. 이벤트가 전달되고 condition이 올바른 project item과 일치해야 규칙이 의도한 status를 적용할 수 있습니다. 병합된 사례 하나와 아직 열린 사례 하나를 비교해 무엇이 달랐는지 찾습니다.
+
+metadata 관례는 작고 명확하게 유지합니다. 중복 label이나 거의 같은 status 이름은 filter와 보고서를 이해하기 어렵게 합니다. 사용하는 팀과 의도한 상태 전환을 정한 다음 대표 item으로 자동화를 테스트합니다. workflow가 project metadata를 바꾼다고 해서 실제 issue가 끝난 것은 아닙니다. 병합된 코드, 남은 후속 작업, 완료된 작업의 구분을 유지합니다.
+
+:::predict 증거: pull request가 병합된 뒤에도 issue가 In progress에 남습니다. project에는 status 필드가 있지만 coordinator는 workflow trigger가 실행됐는지, condition이 연결된 issue와 일치했는지 확인하지 않았습니다. 무엇을 먼저 살펴야 합니까?
+workflow 실행 또는 자동화 기록, trigger와 condition, 연결 issue의 현재 status 값을 확인합니다. 정상 전환된 대표 항목과 병합 사례를 비교합니다. 누락된 전환 원인을 찾기 전에 status label을 추가하면 결함이 그대로 남을 수 있으므로 그다음 규칙을 변경합니다.
+:::
+
+:::warning 흔히 발생하는 문제
 - **의사 결정 목적 없이 필드 만들기.** 모든 필드에는 목적과 업데이트 책임자가 명확해야 합니다.
 - **레이블과 사용자 지정 필드를 같은 용도로 사용하기.** 값을 사용할 위치에 따라 저장소 메타데이터 또는 프로젝트 계획 메타데이터를 선택하세요.
 - **마일스톤이 릴리스 준비를 뜻한다고 가정하기.** 마일스톤은 연관된 이슈와 풀 리퀘스트를 요약할 뿐, 기록되지 않은 작업이나 운영 위험은 보여 주지 않습니다.
 - **범위가 넓은 필터로 자동 추가하기.** 프로젝트 보고를 신뢰하기 전에 기준을 좁히고 어떤 항목이 해당되는지 확인하세요.
 - **매핑을 확인하지 않고 상태 동기화를 활성화하기.** 동기화를 활성화하면 프로젝트에서 항목을 이동할 때 이슈 상태에 영향을 줄 수 있습니다.
 - **기본 워크플로를 승인 단계로 취급하기.** 상태 업데이트는 추적을 자동화할 뿐, 배포를 승인하거나 변경 사항을 검증하지 않습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 레이블, 마일스톤, 프로젝트 필드, 워크플로를 목적에 따라 구분합니다.
 - 기본 제공 워크플로가 이벤트에 응답해 Status를 업데이트하는 방식을 설명합니다.
 - 닫힌 이슈와 병합된 풀 리퀘스트에 기본 적용되는 Done 동작을 파악합니다.
 - 이슈 상태 동기화로 인해 프로젝트 변경이 이슈 상태에 영향을 줄 수 있는 경우를 식별합니다.
+:::
 
 ## 요약
 

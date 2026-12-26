@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release manager spots a typo in a deployment guide while reviewing a pull request from a tablet. The correction is a short Markdown edit, and no build or test needs to run. The manager wants to prepare the change in a browser but must know when that editor is insufficient for real development work.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,30 @@ There is a useful recovery path when the wrong editor was chosen. Preserve any c
 
 A practical decision checklist asks: must I run code, use a terminal, install a native extension, or debug a process? If yes, choose Codespaces or local development. If the task is inspection or a small edit, github.dev is usually sufficient. Then ask whether the work has been committed and reviewed. This separates editor convenience from change control.
 
-## Common pitfalls
+### Worked diagnostic: choose the editor boundary from the work
 
+The release manager's tablet task is a small Markdown correction and does not require a build. github.dev fits that lightweight browser edit. If the same change requires running the test suite, inspecting a local database, or using a runtime toolchain, the browser editor alone does not provide the project's complete development environment. The manager should move to a codespace or another supported local workflow for that work, rather than assuming a saved edit has passed validation.
+
+Before committing, confirm the edited file and review the diff. Follow the repository's branch and pull request process even when the change is small. A quick browser edit reduces setup friction; it does not bypass review, checks, or repository permissions. Keep the distinction between editing convenience and compute needs explicit in team guidance.
+
+:::predict Evidence: a manager on a tablet needs to fix one typo in a deployment guide; no build or test is required. A second ticket asks the same manager to run the repository's command-line integration suite. Which editor boundary fits each task?
+Use github.dev for the small Markdown correction because it requires only lightweight browser editing. Use a codespace or another supported development environment for the integration suite, which needs project runtime and command-line execution. Review and validate each change according to repository policy.
+:::
+
+:::warning Common pitfalls
 - Choosing github.dev for a task that needs a terminal. Use Codespaces or a local environment for execution.
 - Assuming browser edits are committed automatically. Review and commit the diff.
 - Closing the tab before committing. Local browser storage is not a substitute for a saved repository commit.
 - Expecting every desktop extension to work in the browser. Check whether the extension supports web execution.
 - Treating a Codespace as only an editor. It supplies remote compute and a terminal as well.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select github.dev for lightweight edits and repository browsing.
 - Select Codespaces when the task needs a terminal, compute, build, run, or debugging.
 - Recognize that browser work is stored locally until committed.
 - Compare startup speed and extension support with the compute available in Codespaces.
+:::
 
 ## Summary
 

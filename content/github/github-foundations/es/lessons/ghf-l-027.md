@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-027
+exam: github-foundations
+objective_ids:
+- ghf-6.2
+lang: es
 title: Asignar el rol adecuado para el repositorio y la organización
 summary: Adapte el acceso de GitHub a la tarea distinguiendo los roles de repositorio de los roles de organización.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - From least access to most access, the roles for an organization repository are
+  - Organization owners can set base permissions that apply to all members
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Organization-level roles are sets of permissions that can be assigned to individuals or teams
+  - Organization owners have complete administrative access to your organization.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Escenario
-
+:::brief Escenario
 Una organización de software sanitario está preparando un repositorio público de documentación y un repositorio privado de implementación. Un contratista de documentación debe clasificar los problemas entrantes, un equipo de versiones necesita enviar cambios revisados y una persona responsable de seguridad debe administrar la configuración de seguridad en todos los repositorios. El propietario solicita un acceso que permita realizar cada tarea sin convertir a todos los colaboradores en propietarios.
+:::
 
 ## Lo que necesita saber
 
@@ -53,20 +78,30 @@ Para auditar el repositorio de implementación, abra su configuración y revise 
 
 Por último, confirme que haya un segundo propietario disponible para garantizar la continuidad y evite utilizar el acceso de propietario para clasificar problemas o revisar código como parte del trabajo habitual. Un modelo de privilegio mínimo no se configura una sola vez. Revise el acceso después de cambios en los equipos, transferencias de repositorios y cambios de responsabilidades.
 
-## Errores comunes
+### Diagnóstico práctico: separar el trabajo en repository de la seguridad de organización
 
+Asigna cada responsabilidad a su ámbito más reducido. Una persona contratista de documentación que clasifica issues pero no debe enviar cambios encaja con Triage en el repository público de documentación. El equipo de release necesita Write en el repository privado de despliegue para publicar cambios revisados, no Admin rutinario. Una persona responsable de seguridad que gestiona políticas y alertas de toda la organización puede encajar con el rol security manager si está disponible; verifica sus capacidades actuales y concede un rol de repository solo para tareas que no cubra.
+
+Revisa el acceso efectivo, no solo una asignación directa. Comprueba equipos, colaboradores externos, permisos base heredados, concesiones directas y credenciales de automatización como deploy keys. Quitar a alguien de un equipo no revoca acceso concedido por otro medio, y revocar claves es un paso separado de salida. Mantén al menos dos propietarios de organización para continuidad y reserva el acceso de owner para administrar la organización.
+
+:::predict Evidencia: una persona contratista de documentación debe etiquetar y asignar issues, pero no enviar código; el equipo de release debe publicar cambios revisados en un repository privado de despliegue. ¿Qué roles de repository corresponden y debe recibir la persona contratista el rol Owner de la organización?
+Usa Triage para la persona contratista en el repository de documentación y Write para el equipo de release en el repository privado de despliegue. No concedas a la persona contratista Owner de organización; ese rol permite administración amplia de organización y repositorios, más allá del triage de issues.
+:::
+
+:::warning Errores comunes
 - **Convertir a todos los colaboradores en propietarios.** Utilice roles de repositorio para las tareas del repositorio y reserve la propiedad para la administración de la organización.
 - **Utilizar Write para clasificar problemas.** Triage permite administrar la colaboración sin acceso para enviar cambios.
 - **Suponer que los roles de repositorio controlan la configuración de la organización.** Elija un rol de organización para el trabajo en el ámbito de la organización.
 - **Olvidar el acceso heredado y el acceso de los equipos.** Revise todas las concesiones al auditar los permisos efectivos de una persona.
 - **Quitar a un usuario y conservar sus credenciales.** Revoque las claves de implementación y otras credenciales como parte del proceso de baja.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga los roles de ámbito de repositorio de los roles de ámbito de organización.
 - Seleccione Read, Triage, Write, Maintain o Admin según las acciones necesarias.
 - Reconozca que los propietarios tienen un amplio acceso a la organización y a los repositorios.
 - Tenga en cuenta los permisos base, el acceso de los equipos y las asignaciones directas durante una revisión de acceso.
+:::
 
 ## Resumen
 

@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-035
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.5
+lang: es
 title: InnerSource hace que el trabajo interno sea reutilizable
 summary: InnerSource permite la reutilización y las contribuciones dentro de los límites de una empresa.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource
+  title: Using innersource in your enterprise
+  checked: '2026-12-13'
+  expect:
+  - Innersource makes it easy for all employees to discover and reuse work
+- url: https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories
+  checked: '2026-12-13'
+  expect:
+  - collaborate using open source methodologies without sharing proprietary information publicly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de plataforma ha creado un flujo de trabajo de implementación que necesitan cinco grupos de productos. Cada grupo mantiene una copia ligeramente distinta, y las correcciones llegan en momentos diferentes. El director de ingeniería quiere que los equipos colaboren más allá de sus límites, pero que el código de la empresa permanezca dentro de ella.
+:::
 
 ## Lo que necesita saber
 
@@ -62,18 +85,69 @@ Cuando varios equipos adoptan un componente, aumenta su impacto operativo. El re
 
 El archivo README de un repositorio puede describir los casos de uso admitidos y las limitaciones del proyecto. Los temas ayudan a encontrar trabajo relacionado, pero no demuestran que el proyecto se mantenga. Un debate puede hacer visibles las decisiones para otros equipos. Una plantilla puede distribuir una estructura inicial. Cada función ayuda en una etapa distinta de la reutilización. El programa tiene éxito cuando un consumidor puede encontrar, evaluar, adoptar y ampliar un proyecto sin depender de contactos personales ni de información no documentada.
 
-## Errores comunes
+:::predict Evidencia: cinco grupos de producto necesitan el mismo workflow de despliegue, pero cada copia recibe correcciones en momentos distintos; el workflow contiene detalles de despliegue de la empresa y debe admitir contribuciones revisadas de otros grupos. ¿Qué modelo de repository y stewardship corresponde?
+Respuesta: mantén un repository interno fácil de descubrir, con personas mantenedoras identificadas, rutas de contribución y soporte documentadas, y releases versionadas. No incluyas credenciales, concede acceso según la responsabilidad y revisa las pull requests de otros equipos antes de integrarlas.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-035-innersource-workflow",
+  "type": "branch",
+  "title": "Compartir un workflow y conservar el stewardship",
+  "prompt": "Usa el caso sintético de cinco equipos para elegir un límite de acceso y una ruta de contribución.",
+  "start": "shared-home",
+  "nodes": {
+    "shared-home": {
+      "prompt": "Cinco grupos de producto internos necesitan un workflow de despliegue específico de la empresa. El equipo de plataforma quiere que se descubra en toda la organización y recibir contribuciones revisadas de consumidores. ¿Dónde debe residir?",
+      "choices": [
+        {
+          "label": "Publica el workflow para que todos los equipos lo encuentren y deja igual el detalle de despliegue y el alcance de acceso.",
+          "verdict": "avoid",
+          "outcome": "Los detalles específicos de la empresa se vuelven visibles en internet sin una decisión deliberada de publicación.",
+          "explain": "La posibilidad de descubrirlo en la empresa no requiere visibilidad pública."
+        },
+        {
+          "label": "Usa un repository interno con README claro, personas mantenedoras identificadas y guía de contribución, sin credenciales; concede acceso a los equipos según su trabajo.",
+          "verdict": "best",
+          "outcome": "Los equipos pueden descubrirlo y proponer mejoras mientras el código de la empresa permanece dentro del límite enterprise.",
+          "explain": "InnerSource aplica prácticas de colaboración abierta dentro de límites explícitos de visibilidad y permisos.",
+          "next": "change-review"
+        }
+      ]
+    },
+    "change-review": {
+      "prompt": "Un equipo consumidor detecta una entrada que falta y abre una pull request. Los cinco grupos usan el workflow. ¿Cómo deben gestionar la propuesta quienes mantienen el proyecto?",
+      "choices": [
+        {
+          "label": "Concede acceso de escritura a todos los consumidores y deja que cada equipo integre cambios por su cuenta para evitar una cola de revisión central.",
+          "verdict": "avoid",
+          "outcome": "Los cambios pueden divergir o afectar a otros equipos sin una revisión coordinada.",
+          "explain": "La contribución abierta permite proponer; no exige autoridad de integración sin restricciones."
+        },
+        {
+          "label": "Revisa compatibilidad e impacto de seguridad, prueba con un servicio representativo, documenta el cambio versionado y anuncia cualquier comportamiento incompatible.",
+          "verdict": "best",
+          "outcome": "La contribución puede mejorar el componente compartido sin eludir a sus responsables ni la ruta de revisión.",
+          "explain": "El uso compartido aumenta el impacto de los cambios; quienes mantienen el proyecto se responsabilizan de la compatibilidad y las comunicaciones de release."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Hacer que todos los repositorios sean ampliamente visibles.** Revise primero la clasificación.
 - **Tratar la visibilidad interna como si fuera pública.** Confirme quién forma parte de la audiencia de la empresa.
 - **Permitir la reutilización sin asignar responsabilidades de soporte.** Identifique a los responsables del mantenimiento y las expectativas de respuesta.
 - **Dar acceso de escritura a todos los colaboradores.** Utilice revisiones y límites de permisos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo InnerSource adapta las prácticas de colaboración abierta dentro de una empresa.
 - Elija la visibilidad del repositorio según la audiencia prevista.
 - Reconozca que la documentación y los responsables del mantenimiento son requisitos para la reutilización.
+:::
 
 ## Resumen
 

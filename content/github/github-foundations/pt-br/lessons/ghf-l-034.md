@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-034
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.4
+lang: pt-br
 title: GitHub Marketplace como ponto controlado de extensão
 summary: O Marketplace ajuda as equipes a descobrir extensões do GitHub.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps
+  title: About GitHub Marketplace for apps
+  checked: '2026-12-13'
+  expect:
+  - GitHub Marketplace connects you to developers who want to extend and improve their GitHub workflows
+- url: https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-github-marketplace-for-your-organizations
+  title: Installing a GitHub App from GitHub Marketplace for your organizations
+  checked: '2026-12-13'
+  expect:
+  - During the installation process, GitHub will tell you which permissions the GitHub App requested
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de operações de software quer uma integração de verificação de código do GitHub Marketplace. A liderança de segurança pergunta a quais repositórios ela pode ter acesso e quem aprova a instalação. A equipe precisa entender o Marketplace como uma forma de descobrir ferramentas e o fluxo de instalação como uma decisão de acesso.
+:::
 
 ## O que você precisa saber
 
@@ -62,18 +85,22 @@ Uma instalação pessoal não é equivalente a uma instalação na organização
 
 Para um aplicativo OAuth, a etapa de autorização concede ao aplicativo a capacidade de agir em nome do usuário dentro dos escopos solicitados. Um aplicativo pode ser instalado sem ser autorizado e pode ser autorizado sem estar instalado. Mantenha essa distinção clara ao investigar uma solicitação de integração. Pergunte de quais recursos a integração precisa e se ela está operando como uma instalação ou como um usuário. Isso evita que a equipe trate todas as telas de configuração do Marketplace como se usassem o mesmo modelo de permissões.
 
-## Erros comuns
+:::predict Evidência: um assistente de pull request proposto precisa ler código e escrever comentários de revisão, mas sua página também solicita acesso a membros da organização e administração de repositórios sem necessidade declarada pelo produto. O piloto cobre três repositórios. Qual é a decisão de instalação adequada?
+Resposta: pause para verificar o publicador e solicite uma justificativa específica ou uma configuração de permissões mais restrita; depois limite a instalação aprovada aos três repositórios piloto, se houver suporte. Não confunda presença no Marketplace com certificação de segurança.
+:::
 
+:::warning Erros comuns
 - **Presumir que uma listagem garante segurança.** Analise o fabricante e as permissões antes da instalação.
 - **Conceder acesso a todos os repositórios por padrão.** Limite o acesso à tarefa sempre que possível.
 - **Confundir instalação com autorização do usuário.** Analise cada etapa de acesso separadamente.
 - **Deixar uma integração sem responsável.** Designe uma equipe e uma data de análise.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identificar o Marketplace como um catálogo de GitHub Apps e Actions.
 - Distinguir a instalação do aplicativo da autorização.
 - Avaliar o escopo dos repositórios e as permissões solicitadas.
+:::
 
 ## Resumo
 

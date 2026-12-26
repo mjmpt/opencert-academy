@@ -1,14 +1,42 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-016
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.4
+lang: ko
 title: 코드와 프로젝트 문서를 공유할 공간 선택
 summary: 팀에서 코드 조각을 공유하거나, 프로젝트 지침을 유지 관리하거나, 정적 사이트를 게시해야 할 때 Gist, 저장소 Wiki, GitHub Pages를 비교합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists
+  title: Creating gists
+  checked: '2026-12-13'
+  expect:
+  - Gists provide a simple way to share code snippets
+- url: https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis
+  title: About wikis
+  checked: '2026-12-13'
+  expect:
+  - host documentation for your repository in a wiki
+- url: https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages
+  title: What is GitHub Pages?
+  checked: '2026-12-13'
+  expect:
+  - static site hosting service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소규모 소프트웨어 공급업체가 출시 주간에 세 가지 요청을 받습니다. 지원팀은 재현 가능한 짧은 명령 예시가 필요하고, 엔지니어는 서비스 아키텍처에 대한 지속적으로 참고할 수 있는 가이드가 필요하며, 마케팅팀은 공개 상태 및 제품 정보 사이트를 원합니다. 팀은 공개 URL을 접근 제어로 간주하지 않으면서 각 요청에 적합한 GitHub 공유 기능을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -50,8 +78,57 @@ Pages는 정적 출력을 위한 서비스입니다. 브라우저 코드로 사�
 
 마케팅 사이트의 경우 사이트 소스를 저장소에 보관하고, 의도한 브랜치나 워크플로 출력을 게시하도록 Pages를 구성하세요. 게시된 URL에서 생성된 링크, 자산 및 콘텐츠를 검토하세요. 정적 사이트에도 오래되었거나 실수로 노출된 정보가 들어갈 수 있으므로 게시 검토는 계속 필요합니다.
 
-## 흔한 문제
+:::predict 팀에는 작은 재사용 예제, 내부 유지 관리 안내서, 공개 문서 사이트가 있습니다. 세 가지를 모두 공개 Gist로 게시해야 합니까?
+아니요. 공유 가능한 예제에는 Gist가 적합할 수 있습니다. 안내서는 접근 제어된 프로젝트 공간에 두고 승인된 공개 자료만 Pages로 게시합니다. 각 대상의 접근을 별도로 확인합니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-016-review",
+  "type": "branch",
+  "title": "문서 대상 선택하기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "maintainer는 프로젝트와 연결된 편집 가능한 참고 페이지 모음이 필요합니다. repository에서 Wikis가 활성화되어 있습니다. 어떤 선택이 적절합니까?",
+      "choices": [
+        {
+          "label": "repository Wiki를 사용하고 읽기 및 편집 권한을 확인합니다.",
+          "verdict": "best",
+          "outcome": "maintainer에게 프로젝트 참고 공간이 생깁니다.",
+          "explain": "Wiki는 관련 페이지 여러 개를 탐색 구조와 함께 정리할 수 있습니다.",
+          "next": "second"
+        },
+        {
+          "label": "전체 안내서를 관련 없는 공개 snippet에 넣습니다.",
+          "verdict": "avoid",
+          "outcome": "안내서가 원래 프로젝트 맥락을 벗어납니다.",
+          "explain": "공개 snippet은 명시된 접근 및 구성 요구를 충족하지 않습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "별도의 릴리스 안내서가 공개 승인되었습니다. 팀은 repository 내용으로 정적 사이트를 만들려 합니다. 어떤 서비스를 평가해야 합니까?",
+      "choices": [
+        {
+          "label": "issue 배정을 사용해 정적 사이트를 게시합니다.",
+          "verdict": "avoid",
+          "outcome": "배정은 담당자만 기록합니다.",
+          "explain": "issue는 게시 작업을 추적할 수 있지만 사이트를 빌드하지는 않습니다."
+        },
+        {
+          "label": "GitHub Pages를 평가하고 독자 입장에서 게시된 사이트를 확인합니다.",
+          "verdict": "best",
+          "outcome": "릴리스 안내서에 게시 경로가 생깁니다.",
+          "explain": "Pages는 정적 콘텐츠를 제공합니다. 결과 URL을 확인하면 독자가 받는 내용을 검증할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - 비밀 Gist를 비공개로 취급하는 경우. URL이 있는 사람은 누구나 볼 수 있으므로 기밀 콘텐츠에는 실제 접근 제어가 적용되는 위치를 사용하세요.
 - 여러 페이지로 된 매뉴얼을 서로 연결되지 않은 코드 조각에 넣는 경우. 탐색 기능이 있는 저장소 Wiki나 유지 관리형 문서 사이트를 사용하세요.
 - Pages가 백엔드 코드를 실행할 것으로 기대하는 경우. 정적 자산을 게시하고 서버 측 동작은 다른 곳에서 호스팅하세요.
@@ -60,14 +137,15 @@ Pages는 정적 출력을 위한 서비스입니다. 브라우저 코드로 사�
 - 비밀을 제거하기 전에 예제를 공유하는 경우. 코드 조각과 정적 파일에 자격 증명, 고객 데이터, 내부 전용 정보가 있는지 검토하세요.
 
 선택하기 전에 누가 자료를 유지 관리해야 하는지, 독자가 어떻게 자료에 도달하는지 확인하세요. 코드 조각은 지원 답변에서 시작되는 경우가 많으며 프로젝트 전체를 둘러보지 않아도 이해할 수 있을 만큼 작게 유지해야 합니다. Wiki 페이지는 소스 코드 옆에서 찾기 쉽고 유지 관리 담당자가 절차를 추가하면서 확장할 수 있습니다. Pages 사이트는 독자에게 탐색 기능과 일관된 표현을 갖춘 의도적인 공개 진입점이 필요할 때 더 적합합니다. 이는 운영상의 차이일 뿐, 정확성이나 기밀성을 보장하지 않습니다. 링크는 원래 티켓보다 오래 남을 수 있고, 공개 사이트는 색인되거나 복사될 수 있습니다. 콘텐츠에 의도한 독자층을 명확히 밝히고, 만료되어야 할 정보를 게시하지 않으며, 프로덕션 작업에 참고되는 자료에 대한 검토 경로를 마련하세요. 문서에 인프라를 변경하는 명령이 포함되어 있다면 코드 변경과 동일한 검토 기준을 적용하세요. 안정적인 개념만 설명한다면 더 간단한 편집 검토로 충분할 수 있습니다. 어느 경우든 기본 기능이 변경된 후에는 링크와 예제를 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 공유하기 쉬운 소규모 코드 예제에 Gist를 연결합니다.
 - 목록에 표시되지 않는 비밀 Gist와 접근 제어가 적용된 비공개 리소스를 구분합니다.
 - 저장소 Wiki가 프로젝트별 장문 문서를 위한 공간임을 파악합니다.
 - Pages가 저장소 콘텐츠를 이용한 정적 웹사이트 호스팅임을 이해합니다.
 - 콘텐츠 크기, 독자층, 게시 방식에 따라 기능을 선택합니다.
+:::
 
 ## 요약
 

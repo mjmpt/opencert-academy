@@ -1,15 +1,52 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-030
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.5
+lang: es
 title: Administrar la configuración de la organización, los equipos y los roles
-summary: Use los valores predeterminados de la organización, los equipos y los roles con alcance definido para conceder el
-  acceso necesario para trabajar y, al mismo tiempo, limitar el alcance administrativo.
+summary: Use los valores predeterminados de la organización, los equipos y los roles con alcance definido para conceder el acceso necesario para
+  trabajar y, al mismo tiempo, limitar el alcance administrativo.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization
+  checked: '2026-12-13'
+  expect:
+  - sets of permissions
+  - Organization owners have complete administrative access
+- url: https://docs.github.com/en/organizations/organizing-members-into-teams
+  title: Organizing members into teams
+  checked: '2026-12-13'
+  expect:
+  - cascading access permissions
+  - team maintainer role
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization
+  title: Setting base permissions for an organization
+  checked: '2026-12-13'
+  expect:
+  - apply to all members
+  - do not apply to outside collaborators
+- url: https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization
+  title: Restricting repository creation in your organization
+  checked: '2026-12-13'
+  expect:
+  - Organization owners can always create
+  - does not prevent changing the visibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa manufacturera ha agregado varios equipos de productos a su organización de GitHub. Los ingenieros necesitan acceso de escritura a sus propios repositorios, los coordinadores de lanzamientos necesitan administrar incidencias y solicitudes de incorporación de cambios, y un pequeño grupo de plataforma administra la configuración de la organización. La configuración actual concede a todos los miembros de la organización un amplio acceso base y permite crear repositorios sin restricciones.
+:::
 
 ## Lo que necesita saber
 
@@ -70,22 +107,26 @@ La revisión trimestral compara tres vías: los permisos base de la organizació
 | Repositorio | Read, triage, write, maintain, admin | Asignación de acceso de trabajo a una persona o un grupo | Las concesiones superiores para el repositorio pueden superar el permiso base de la organización. |
 | Valor predeterminado de la organización | Permisos base y creación de repositorios | Definición de la configuración básica para los miembros y los repositorios nuevos | El permiso base excluye a los colaboradores externos; las reglas de creación no rigen los cambios posteriores de visibilidad. |
 
-## Errores comunes
+:::predict Evidencia: las personas ingenieras de producto necesitan escribir código en los repositorios asignados, quienes coordinan release gestionan issues y pull requests pero no cambian ajustes de repository, y el personal de plataforma administra ajustes de organización. ¿Qué diseño de acceso mantiene acotadas las responsabilidades?
+Respuesta: concede Write de repository a las personas ingenieras mediante los equipos pertinentes, da a quienes coordinan el rol de repository menos potente que admita su trabajo con issues y pull requests, y reserva Owner de organización para administración de plataforma con cobertura de continuidad.
+:::
 
+:::warning Errores comunes
 - **Conceder el rol de propietario a todas las personas que administran un proyecto.** Asigne un rol de repositorio o un rol de organización específico cuando la persona no necesite el control administrativo completo.
 - **Suponer que ser mantenedor de equipo equivale a ser propietario de la organización.** Use ese rol para administrar equipos y conceda por separado las funciones de la organización.
 - **Quitar a un usuario de un equipo y suponer que ya no tiene acceso.** Compruebe las concesiones directas, los demás equipos, los permisos base y todos los repositorios afectados.
 - **Establecer un permiso base amplio por comodidad.** Recuerde que afecta a los miembros actuales y nuevos en todos los repositorios.
 - **Usar las restricciones de creación de repositorios para controlar los cambios de visibilidad.** La configuración de creación no impide que un repositorio existente cambie de visibilidad.
 - **Olvidar a los colaboradores externos al cambiar los permisos base.** Su acceso se administra mediante sus asignaciones a repositorios, no mediante el permiso base de los miembros.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga los alcances de los roles de organización, equipo y repositorio.
 - Seleccione roles de repositorio según si la tarea requiere ver, gestionar incidencias, escribir código, realizar mantenimiento o administrar por completo.
 - Explique cómo los equipos agrupan a los miembros y pueden proporcionar acceso heredado a repositorios.
 - Identifique qué configuración de la organización rige los valores predeterminados, los privilegios de los miembros y la creación de repositorios.
 - Reconozca los efectos de los permisos base en los miembros actuales y nuevos, así como la exclusión de los colaboradores externos.
+:::
 
 ## Resumen
 

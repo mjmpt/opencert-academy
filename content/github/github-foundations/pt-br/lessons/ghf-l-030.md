@@ -1,15 +1,52 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-030
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.5
+lang: pt-br
 title: Administrar configurações, equipes e funções da organização
-summary: Use as permissões padrão da organização, as equipes e as funções com escopo definido para conceder acesso suficiente
-  ao trabalho e limitar o alcance administrativo.
+summary: Use as permissões padrão da organização, as equipes e as funções com escopo definido para conceder acesso suficiente ao trabalho e limitar
+  o alcance administrativo.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization
+  checked: '2026-12-13'
+  expect:
+  - sets of permissions
+  - Organization owners have complete administrative access
+- url: https://docs.github.com/en/organizations/organizing-members-into-teams
+  title: Organizing members into teams
+  checked: '2026-12-13'
+  expect:
+  - cascading access permissions
+  - team maintainer role
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization
+  title: Setting base permissions for an organization
+  checked: '2026-12-13'
+  expect:
+  - apply to all members
+  - do not apply to outside collaborators
+- url: https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization
+  title: Restricting repository creation in your organization
+  checked: '2026-12-13'
+  expect:
+  - Organization owners can always create
+  - does not prevent changing the visibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma fabricante adicionou várias equipes de produto à sua organização do GitHub. Os engenheiros precisam de acesso de gravação aos próprios repositórios, os coordenadores de lançamento precisam gerenciar issues e pull requests, e um pequeno grupo de plataforma administra as configurações da organização. A configuração atual concede a todos os membros da organização amplo acesso básico e permite a criação irrestrita de repositórios.
+:::
 
 ## O que você precisa saber
 
@@ -70,22 +107,26 @@ A revisão trimestral compara três vias: permissões básicas da organização,
 | Repositório | Read, triage, write, maintain, admin | Atribuir acesso de trabalho a uma pessoa ou grupo | Concessões mais altas no repositório podem superar a permissão básica da organização. |
 | Padrão da organização | Permissões básicas e criação de repositórios | Definir a linha de base para membros e novos repositórios | A permissão básica exclui colaboradores externos; as regras de criação não regem alterações posteriores de visibilidade. |
 
-## Armadilhas comuns
+:::predict Evidência: engenheiros de produto precisam escrever código nos repositórios atribuídos, coordenadores de lançamento gerenciam issues e pull requests, mas não alteram configurações do repositório, e a equipe de plataforma administra as configurações da organização. Qual desenho de acesso mantém as responsabilidades delimitadas?
+Resposta: conceda aos engenheiros acesso de escrita ao repositório por meio das equipes pertinentes, dê aos coordenadores a função de repositório menos poderosa que atenda ao trabalho com issues e pull requests e reserve Owner da organização para administradores da plataforma com cobertura de continuidade.
+:::
 
+:::warning Armadilhas comuns
 - **Conceder a função Owner a todos que gerenciam um projeto.** Atribua uma função de repositório ou uma função específica da organização quando a pessoa não precisar de controle administrativo completo.
 - **Presumir que mantenedor da equipe significa proprietário da organização.** Use essa função para administrar a equipe e conceda as atribuições da organização separadamente.
 - **Remover um usuário de uma equipe e presumir que o acesso foi removido.** Verifique as concessões diretas, outras equipes, as permissões básicas e todos os repositórios afetados.
 - **Definir uma permissão básica ampla por conveniência.** Lembre-se de que ela afeta membros existentes e novos em todos os repositórios.
 - **Usar restrições de criação de repositórios como controles de alteração de visibilidade.** As configurações de criação não impedem que um repositório existente mude de visibilidade.
 - **Esquecer os colaboradores externos durante uma alteração de permissão básica.** O acesso deles é gerenciado por meio das atribuições aos repositórios, não pela permissão básica dos membros.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Distinguir os escopos das funções de organização, equipe e repositório.
 - Selecionar funções de repositório conforme a tarefa exija visualização, triagem, gravação de código, manutenção ou administração completa.
 - Explicar como as equipes agrupam membros e podem conceder acesso em cascata aos repositórios.
 - Identificar quais configurações da organização regem os padrões, os privilégios dos membros e a criação de repositórios.
 - Reconhecer os efeitos das permissões básicas sobre membros existentes e novos e a exclusão dos colaboradores externos.
+:::
 
 ## Resumo
 

@@ -1,14 +1,44 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-014
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.2
+lang: ja
 title: 作業をイシュー参照、テンプレート、フィルター、割り当てで結び付ける
 summary: プルリクエストをイシューに結び付け、一貫した受付、検索、担当の運用を行うことで、リポジトリの作業を見つけやすくします。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/filtering-and-searching-issues-and-pull-requests
+  title: Filtering and searching issues and pull requests (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - filter, sort, and search issues and pull requests
+  - issues and pull requests that are assigned to you
+- url: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+  title: Configuring issue templates for your repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - issue templates for your repository
+  - customize the templates that are available for contributors to use when they open new issues
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests to other GitHub users (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working on specific issues and pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域のソフトウェア企業では、1つのリポジトリでバグ報告、ドキュメントの修正、機能リクエストを受け付けています。イシューキューには不完全な報告や、担当者が決まっていないタスクが多数含まれています。レビュー担当者は、プルリクエストがどのチケットに対応するのか判断できないことが多く、エンジニアは同じ一覧を何度も手作業で検索しています。リポジトリのメンテナーは、あらゆる便利な機能を厳格なプロセスに変えることなく、一貫した受付と、報告から実装までの明確な流れを整えたいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -59,21 +89,71 @@ GitHubには、オープン項目、現在のユーザーが作成した項目�
 
 マージ後は、対象のイシューの状態が変わったことと、PRに想定したベースブランチが表示されていることを確認します。PRの対象がデフォルトブランチではなくリリースブランチの場合、デフォルトブランチへのマージ時と同じようにクローズされると決めつけないでください。タスクが一部だけ完了した場合は、後続のイシューを作成し、元のコンテキストを参照します。これにより、今後の検索や監査でもクローズの意味が明確になります。
 
-## よくある落とし穴
+:::predict issue は Priya に割り当てられているが、レビュー担当者にはどの変更が対応するのか分からない。作成者は pull request に何を追加すべきか。
+issue を pull request から参照し、変更がどの受け入れ条件に対応するかを説明する。担当者の割り当てで責任者は決まるが、実装との対応は示されない。
+:::
 
+```oca-lab
+{
+  "id": "ghf-014-review",
+  "type": "branch",
+  "title": "修正を報告に結び付ける",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "3件の issue 報告に、同じ失敗に関する異なる詳細が書かれている。今後の受付を改善するには何ができるか。",
+      "choices": [
+        {
+          "label": "フォームは変えず、すべての issue を同じ担当者に割り当てる。",
+          "verdict": "avoid",
+          "outcome": "報告に必須情報が欠けたままになる可能性がある。",
+          "explain": "担当者を決めても、不足している再現データは補われない。"
+        },
+        {
+          "label": "影響を受けたバージョン、再現手順、観測結果を尋ねるテンプレートを追加する。",
+          "verdict": "best",
+          "outcome": "以後の報告で比較可能な情報が求められる。",
+          "explain": "テンプレートを使えば、コントリビューターが報告を作成する時点で証拠を求められる。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "提案された修正は、issue に残っている2つのタスクのうち1つにしか対応していない。作成者はどう説明すべきか。",
+      "choices": [
+        {
+          "label": "クローズ用キーワードを使い、issue 全体が解決したと説明する。",
+          "verdict": "avoid",
+          "outcome": "残りのタスクが有効な追跡対象から消えるおそれがある。",
+          "explain": "提案された変更が対応するのは、記載された作業の一部だけである。"
+        },
+        {
+          "label": "issue にリンクし、どのタスクが未完了かを明記する。",
+          "verdict": "best",
+          "outcome": "レビュー担当者は進捗と完了を区別できる。",
+          "explain": "参照を付ければ、すべての要件が完了したと主張せずに文脈を共有できる。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **依存関係にクローズキーワードを使う。** イシューをオープンのままにする場合は、通常の参照を使います。
 - **リンクによって正しさが検証されると思い込む。** 求められた結果、差分、検証内容をそれぞれ確認します。
 - **テンプレートを長くしすぎる。** トリアージや調査に影響する情報だけを尋ねます。
 - **誰も引き受けていない作業を割り当てる。** 受付時は未割り当てのままにするか、責任範囲が明確なトリアージ担当者を指定します。
 - **フィルターを状態変更と混同する。** 検索や並べ替えで変わるのは表示であり、作業の状態ではありません。
 - **PRの参照を権限付与と混同する。** 誰がレビューやマージを行えるかは、リポジトリのアクセス規則で決まります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - PRがイシューを参照またはクローズする方法を説明する。
 - 一貫したイシュー受付にはテンプレートを、関連レコードの検索にはフィルターを対応させる。
 - 担当者と、レビュー担当者、購読者、コラボレーター権限を区別する。
 - 検索結果がクエリとリポジトリの範囲によって変わることを理解する。
+:::
 
 ## まとめ
 

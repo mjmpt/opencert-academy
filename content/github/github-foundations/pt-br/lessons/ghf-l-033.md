@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-033
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.3
+lang: pt-br
 title: Acompanhar as pessoas e organizações por trás dos projetos
-summary: Identifique como acompanhar usuários e organizações do GitHub revela atividades públicas e pode ajudar na descoberta
-  contínua de projetos.
+summary: Identifique como acompanhar usuários e organizações do GitHub revela atividades públicas e pode ajudar na descoberta contínua de projetos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-people
+  title: Following people
+  checked: '2026-12-13'
+  expect:
+  - receive notifications about their activity
+  - public activity on your personal dashboard
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-organizations
+  title: Following organizations
+  checked: '2026-12-13'
+  expect:
+  - public activity on your personal dashboard
+  - currently in public preview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo municipal de TI depende de um kit de ferramentas de acessibilidade de código aberto e de um projeto de registro nativo da nuvem. A equipe precisa de uma maneira simples de perceber atividades públicas de mantenedores e organizações em que confia. Também quer evitar confundir um feed de atualizações com um canal formal de suporte ou de alertas de segurança.
+:::
 
 ## O que você precisa saber
 
@@ -59,16 +83,66 @@ Quando o painel exibe um novo repositório ou uma discussão, o engenheiro abre 
 | Notificações do repositório | Eventos de repositórios selecionados | Acompanhar trabalhos relevantes para um projeto específico |
 | Inventário interno de dependências | Registro pertencente à equipe e responsabilidade pela revisão | Gerenciar decisões operacionais e de segurança |
 
-## Erros comuns
+:::predict Evidência: uma pessoa engenheira segue o mantenedor de um kit de ferramentas de acessibilidade e vê uma publicação pública no painel, enquanto a equipe precisa de um alerta confiável para um lançamento de segurança do repositório. O que o feed comprova e onde a equipe deve definir o alerta?
+Resposta: o feed oferece conhecimento seletivo de atividade pública, não um registro completo de eventos nem um alerta formal de segurança. Use as configurações de notificação do repositório ou o processo de monitoramento aprovado e registre o projeto no inventário de dependências da equipe.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-033-follow-vs-monitor",
+  "type": "branch",
+  "title": "Usar descoberta pessoal sem perder alertas operacionais",
+  "prompt": "Use as evidências sintéticas do painel e do lançamento para distinguir conhecimento geral de monitoramento confiável.",
+  "start": "dashboard-signal",
+  "nodes": {
+    "dashboard-signal": {
+      "prompt": "Uma pessoa da equipe segue o mantenedor de um kit de ferramentas de acessibilidade e vê um item de atividade pública no painel. A equipe pergunta se isso prova que todo lançamento de segurança será percebido. Qual é a interpretação correta?",
+      "choices": [
+        {
+          "label": "Trate o item do painel como prova de que a empresa está inscrita em todos os eventos de segurança desse projeto.",
+          "verdict": "avoid",
+          "outcome": "A equipe confunde um feed pessoal com um controle de monitoramento de toda a organização.",
+          "explain": "Seguir alguém pertence ao usuário conectado e não é um fluxo completo de eventos."
+        },
+        {
+          "label": "Trate isso como conhecimento pessoal seletivo, abra o repositório para obter contexto e não considere o feed um canal completo de auditoria ou alertas.",
+          "verdict": "best",
+          "outcome": "A equipe usa o painel para descoberta sem criar expectativas operacionais irreais.",
+          "explain": "Seguir pode mostrar atividade pública, mas não entrega todos os eventos do repositório.",
+          "next": "reliable-alert"
+        }
+      ]
+    },
+    "reliable-alert": {
+      "prompt": "A dependência é importante para os negócios, e a equipe precisa revisar lançamentos de segurança com confiabilidade mesmo quando a pessoa está ausente. O que deve estabelecer?",
+      "choices": [
+        {
+          "label": "Inclua o projeto em um inventário de dependências mantido pela equipe, nomeie um revisor de lançamentos e use notificações do repositório ou o processo de monitoramento aprovado para os eventos necessários.",
+          "verdict": "best",
+          "outcome": "A responsabilidade e os alertas continuam mesmo que o painel de uma pessoa mude.",
+          "explain": "O inventário e o processo aprovado oferecem continuidade além da curadoria pessoal."
+        },
+        {
+          "label": "Peça ao mantenedor que publique toda atualização de segurança e use o painel da pessoa seguida como único registro.",
+          "verdict": "avoid",
+          "outcome": "A equipe depende de um feed pessoal seletivo e de uma obrigação do mantenedor que não foi acordada.",
+          "explain": "Seguir alguém não cria compromisso de serviço nem garante notificações completas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Tratar um feed pessoal como uma inscrição da empresa.** A relação de acompanhamento de cada usuário é pessoal; documente separadamente as responsabilidades da equipe.
 - **Presumir que todos os eventos do projeto serão exibidos.** Use notificações do repositório e monitoramento formal para os sinais necessários.
 - **Tratar recomendações como endossos.** Avalie licença, segurança, manutenção e adequação de forma independente.
 - **Confundir acompanhamento com marcação com estrela.** Acompanhar diz respeito às atividades da conta; estrelas salvam repositórios ou tópicos.
 - **Confiar em um recurso de prévia como se fosse um controle fixo.** Consulte a documentação atual, pois o comportamento da prévia pode mudar.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique como acompanhar pessoas revela atividades públicas e ajuda na descoberta de projetos.
 - Identifique as atividades de organizações que podem aparecer em um painel pessoal.
 - Diferencie acompanhar usuários e organizações de marcar repositórios com estrela.
@@ -78,6 +152,7 @@ Quando o painel exibe um novo repositório ou uma discussão, o engenheiro abre 
 Uma lista útil de contas acompanhadas é seletiva. Se um engenheiro acompanhar dezenas de contas sem um interesse claro, ficará mais difícil analisar as atividades do painel. A equipe pode remover periodicamente contas que não estejam mais relacionadas aos objetivos de aprendizado ou às dependências mantidas. Isso é curadoria pessoal, não uma revisão de acesso: deixar de acompanhar não remove permissões de repositório, revoga tokens nem altera a participação na organização.
 
 Para garantir continuidade operacional, registre o projeto de origem específico e a função da equipe responsável por analisar as alterações. O feed de atividades da conta pode ajudar essa pessoa a perceber um anúncio, mas outra pessoa deve conseguir dar continuidade ao trabalho com base no inventário de dependências e no processo de monitoramento estabelecido. Essa divisão mantém a descoberta conveniente e deixa as responsabilidades de resposta necessárias nos sistemas que a equipe realmente controla.
+:::
 
 ## Resumo
 

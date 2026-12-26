@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company has 38 developers using personal Copilot subscriptions. Security staff cannot centrally control access or apply organization policies, and procurement wants licenses assigned through the company. The administrator must distinguish a personal plan from the organization and enterprise offerings before recommending a rollout.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,30 @@ For a pilot, record the test group, intended policy, approval owner, and review 
 
 Pricing details are not a durable selection shortcut. They can vary by billing arrangement and change over time. The exam objective is the distinction between individual, Business, and Enterprise scopes, plus the role of policy. The production administrator must use current purchasing pages for exact amounts and eligibility.
 
-## Common pitfalls
+### Worked diagnostic: map the governance need to the account boundary
 
+The company has 38 developers and wants procurement to assign and reclaim access centrally. Headcount alone does not distinguish Business from Enterprise. First confirm whether the organization is already governed by GitHub Enterprise Cloud and whether enterprise-level capabilities or an existing contract are required. If the concrete need is organization-managed seats and policy controls, Business is a relevant starting candidate. Enterprise belongs in the comparison when the enterprise owner must govern organizations or the team needs a documented enterprise capability.
+
+Before a pilot, write down the observable checks: who assigns and reclaims seats, where feature policy is set, which capabilities the pilot members can use, and how usage controls are monitored. Confirm the plan and policy combination against current documentation before promising model access or budgeting. Repository permissions remain a separate control; a Copilot seat does not grant access to repositories.
+
+:::predict Evidence: procurement wants organization-assigned seats and centrally managed feature policy for 38 developers. The company already uses GitHub Enterprise Cloud, but the team has not established a need for additional enterprise capabilities. Is Enterprise automatically required by the headcount?
+No. Headcount does not establish the plan boundary. Compare Business for the stated organization-level seat and policy controls, then ask the enterprise owner to verify whether enterprise-specific requirements or an existing contract make Enterprise the right scope. Confirm current feature eligibility and policy settings before rollout.
+:::
+
+:::warning Common pitfalls
 - Treating Pro as an organization license because many employees use it. Separate individual ownership from centrally assigned seats.
 - Assuming Business and Enterprise are interchangeable. Enterprise is intended for GitHub Enterprise Cloud customers and includes additional enterprise capabilities.
 - Assuming every model or feature is enabled by default. Review administrator policies and spending controls.
 - Budgeting from old screenshots or remembered prices. Consult the current plans and billing documentation.
 - Granting access to all members before policy review. Pilot with a defined group and verify the actual experience.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify whether the need is personal access, organization control, or enterprise capabilities.
 - Recognize centralized management and policy control as a Business plan purpose.
 - Recognize that Enterprise includes Business capabilities and adds enterprise features.
 - Account for administrator policies and spending controls when evaluating feature availability.
+:::
 
 ## Summary
 

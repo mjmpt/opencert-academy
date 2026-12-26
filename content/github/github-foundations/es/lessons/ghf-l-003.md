@@ -1,15 +1,45 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-003
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.3
+lang: es
 title: Leer repositorios, confirmaciones y ramas como partes de Git
-summary: Explique cómo un repositorio contiene el historial del proyecto, las confirmaciones registran instantáneas y las
-  ramas proporcionan líneas de desarrollo independientes.
+summary: Explique cómo un repositorio contiene el historial del proyecto, las confirmaciones registran instantáneas y las ramas proporcionan líneas
+  de desarrollo independientes.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The file history appears as snapshots in time called commits
+  - The commits can be organized into multiple lines of development called branches
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A repository contains all of your code, your files, and each file's revision history
+  - parallel version of your code that is contained within the repository
+- url: https://docs.github.com/en/pull-requests/reference/branches
+  title: Branches (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Branches let you develop features, fix bugs, or safely experiment with new ideas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El equipo web de una biblioteca pública está preparando una nueva página de búsqueda del catálogo mientras mantiene el sitio actual. Un miembro del personal ve el término `main` y supone que se refiere a todo el proyecto; otra persona llama rama a cada cambio guardado. El coordinador de lanzamientos necesita que todos comprendan el repositorio en su conjunto, las confirmaciones como instantáneas registradas y las ramas como líneas independientes para el trabajo propuesto.
+:::
 
 ## Lo que necesita saber
 
@@ -65,20 +95,24 @@ Si es necesario pausar el trabajo, la rama conserva sus propias confirmaciones m
 
 El coordinador puede responder con precisión a las preguntas terminológicas originales: `main` es la rama predeterminada configurada, no todo el repositorio. Cada confirmación es una instantánea registrada, y una rama es una línea de desarrollo que contiene confirmaciones. El repositorio abarca los archivos del proyecto y su historial.
 
-## Errores comunes
+:::predict Dos ramas apuntaban inicialmente al mismo commit. Una diseñadora crea un commit con una imagen nueva en una rama. ¿La verá automáticamente en los archivos de su rama otra persona que sigue en la rama sin cambios?
+No. El commit nuevo avanza la rama usada para el trabajo. Compara los extremos de ambas ramas para encontrar la imagen y revisa el cambio antes de incorporarlo a la otra rama.
+:::
 
+:::warning Errores comunes
 - **Llamar a una rama un repositorio independiente.** Una rama es una línea de desarrollo dentro de un repositorio.
 - **Llamar a una confirmación una edición del directorio de trabajo.** Las ediciones sin confirmar aún no se han registrado en el historial.
 - **Suponer que el nombre de la rama predeterminada es universal.** GitHub usa `main` de forma predeterminada en los repositorios nuevos, pero los administradores pueden configurar los nombres de las ramas.
 - **Tratar una solicitud de incorporación de cambios como una confirmación.** Una solicitud de incorporación de cambios es una propuesta de GitHub que compara ramas y permite revisarlas.
 - **Preparar todo sin inspeccionarlo.** Revise los archivos preparados y las diferencias para que una confirmación incluya el trabajo previsto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique un repositorio como los archivos del proyecto y su historial de revisiones.
 - Identifique una confirmación como una instantánea registrada en el historial.
 - Identifique una rama como una línea de desarrollo independiente dentro de un repositorio.
 - Explique cómo una solicitud de incorporación de cambios utiliza ramas para proponer cambios para su revisión.
+:::
 
 ## Resumen
 

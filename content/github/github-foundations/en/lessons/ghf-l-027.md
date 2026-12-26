@@ -31,9 +31,9 @@ status: draft
 exam_version: Skills measured as of January 2026
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software organization is preparing a public documentation repository and a private deployment repository. A documentation contractor must triage incoming issues, a release team needs to push reviewed changes, and one security lead needs to manage security settings across repositories. The owner asks for access that supports each task without making every contributor an owner.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,30 @@ To audit the deployment repository, open its settings and review access. Compare
 
 Finally, confirm that a second owner remains available for continuity, and avoid using owner access for routine issue triage or code review. A least-privilege model is not a one-time configuration. Review access after team changes, repository transfers, and changes to responsibilities.
 
-## Common pitfalls
+### Worked diagnostic: separate repository work from organization security
 
+Map each responsibility to its narrowest scope. A documentation contractor who triages issues but should not push changes fits Triage on the public documentation repository. The release team needs Write on the private deployment repository to push reviewed changes, not routine Admin access. A security lead who manages organization-wide policy and alerts may fit the security manager role where available; verify current capabilities and grant a repository-specific role only for tasks that role does not cover.
+
+Review effective access, not only one direct assignment. Check teams, outside collaborators, inherited base permissions, direct grants, and automation credentials such as deploy keys. Removing a person from one team does not revoke access granted elsewhere, and key revocation is a separate offboarding step. Keep at least two organization owners for continuity, while reserving owner access for organization administration.
+
+:::predict Evidence: a documentation contractor must label and assign issues but must not push code; the release team must push reviewed changes to a private deployment repository. Which repository roles fit these tasks, and should the contractor receive organization Owner?
+Use Triage for the contractor on the documentation repository and Write for the release team on the private deployment repository. Do not grant the contractor organization Owner; that role includes broad organization and repository administration beyond issue triage.
+:::
+
+:::warning Common pitfalls
 - **Making every contributor an owner.** Use repository roles for repository tasks and reserve ownership for organization administration.
 - **Using Write for issue triage.** Triage grants collaboration management without push access.
 - **Assuming repository roles control organization settings.** Select an organization role for organization-level work.
 - **Forgetting inherited and team access.** Review all grants when auditing a person’s effective permissions.
 - **Removing a user but retaining credentials.** Revoke deploy keys and other credentials as part of offboarding.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish repository-level roles from organization-level roles.
 - Select Read, Triage, Write, Maintain, or Admin based on required actions.
 - Recognize that owners have broad organization and repository access.
 - Consider base permissions, team access, and direct assignments during an access review.
+:::
 
 ## Summary
 

@@ -1,15 +1,43 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-018
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.2
+lang: es
 title: Distinguir la asistencia, los agentes y la elección de modelos de Copilot
-summary: Compare las sugerencias de código, los modos de chat, las tareas autónomas de agentes y la selección de modelos,
-  manteniendo la revisión humana de los cambios generados.
+summary: Compare las sugerencias de código, los modos de chat, las tareas autónomas de agentes y la selección de modelos, manteniendo la revisión
+  humana de los cambios generados.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/copilot/using-github-copilot/copilot-chat/asking-github-copilot-questions-in-your-ide
+  title: Asking GitHub Copilot questions in your IDE
+  checked: '2026-12-13'
+  expect:
+  - give you code suggestions, explain code, generate unit tests
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
+  title: Using agent mode in your IDE
+  checked: '2026-12-13'
+  expect:
+  - Give Copilot a task and let it work autonomously
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/change-the-chat-model
+  title: Changing the AI model for GitHub Copilot Chat
+  checked: '2026-12-13'
+  expect:
+  - Changing the AI model for GitHub Copilot Chat
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de desarrollo está preparando un parche para un defecto de análisis de fechas comunicado por un cliente. Un desarrollador solicita una explicación de la función existente, quiere pruebas candidatas y después necesita ayuda para implementar un cambio que abarca varios archivos. El equipo también tiene acceso a más de un modelo de Copilot y debe decidir cuándo cambiar de modelo y cómo revisar el trabajo resultante.
+:::
 
 ## Lo que debe saber
 
@@ -55,22 +83,26 @@ Si el defecto afecta a un analizador, una función auxiliar de validación y las
 
 Cuando el agente termine, inspeccione el diff. Confirme que solo haya cambiado los archivos previstos, que las pruebas reflejen el requisito y que no hayan aparecido credenciales ni archivos generados ajenos a la tarea. Revise cada comando que haya ejecutado el agente y vuelva a ejecutar los comandos habituales de pruebas y análisis estático en el entorno de confianza del proyecto. Si el código requiere otro modelo compatible, use el selector de modelos y repita la revisión. Un conjunto de pruebas aprobado aporta evidencia sobre los casos probados, pero no garantiza la corrección general.
 
-## Errores habituales
+:::predict Un asistente propone un cambio en tres archivos e informa que las pruebas pasaron. Un archivo modifica reglas de acceso fuera de la tarea solicitada. ¿Qué debe hacer quien revisa antes de integrar?
+Inspecciona el diff completo, elimina o justifica el cambio no relacionado y verifica las pruebas pertinentes en la revisión final. Elegir otro modelo no demostraría que el cambio de acceso pertenece a esta pull request.
+:::
 
+:::warning Errores habituales
 - Tratar una sugerencia plausible como código verificado. Compruébela en el proyecto y ejecute las validaciones pertinentes.
 - Usar el modo Agent para un objetivo impreciso. Defina el alcance, el comportamiento esperado y los límites antes de delegar la tarea a la herramienta.
 - Confundir el modo Plan con la implementación. Un plan describe pasos; la revisión y la ejecución son decisiones independientes.
 - Suponer que la elección del modelo cambia los derechos de acceso. La selección de modelos no sustituye los permisos del repositorio ni las políticas de la organización.
 - Revisar solo el resumen del agente. Inspeccione el diff completo y los comandos que afectaron al espacio de trabajo.
 - Compartir código fuente confidencial o información de clientes sin revisar las políticas. Utilice solo clientes aprobados y siga las reglas de tratamiento de datos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reconozca las formas habituales de asistencia de Copilot para código, como sugerencias, explicaciones, pruebas y correcciones.
 - Distinga los modos Ask, Agent y Plan según su propósito.
 - Identifique el modo Agent como un trabajo autónomo que utiliza herramientas y puede editar archivos y ejecutar comandos.
 - Comprenda que la selección de modelos permite elegir entre los modelos de chat disponibles, según el cliente y las políticas.
 - Mantenga la revisión humana y las pruebas en el proceso de desarrollo.
+:::
 
 ## Resumen
 

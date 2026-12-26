@@ -1,15 +1,46 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-028
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.3
+lang: pt-br
 title: Governar identidades gerenciadas e políticas do Copilot
-summary: Escolha Enterprise Managed Users quando os limites de identidade exigirem isso e acompanhe como as políticas do Copilot
-  da empresa e da organização se combinam.
+summary: Escolha Enterprise Managed Users quando os limites de identidade exigirem isso e acompanhe como as políticas do Copilot da empresa e
+  da organização se combinam.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-fundamentals/choose-an-enterprise-type
+  title: Choosing an enterprise type for GitHub Enterprise Cloud
+  checked: '2026-12-13'
+  expect:
+  - Enterprise Managed Users
+  - personal accounts
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/understanding-iam-for-enterprises/abilities-and-restrictions-of-managed-user-accounts
+  title: Abilities and restrictions of managed user accounts
+  checked: '2026-12-13'
+  expect:
+  - identity provider
+  - private and internal repositories
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies
+  title: Managing policies and features for GitHub Copilot in your organization
+  checked: '2026-12-13'
+  expect:
+  - cannot override
+  - organization owners
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um banco regional está transferindo equipes de engenharia para o GitHub Enterprise Cloud. A equipe de identidade exige contas controladas pela empresa, enquanto duas equipes ainda contribuem para projetos públicos de código aberto. Separadamente, a segurança quer habilitar recursos do Copilot para um grupo piloto sem permitir que uma configuração da organização enfraqueça uma decisão da empresa.
+:::
 
 ## O que você precisa saber
 
@@ -68,21 +99,25 @@ Antes de habilitar o recurso para um grupo maior, o banco testa uma conta piloto
 | Política da organização | Quais recursos e modelos estão habilitados localmente? | Revise as páginas Copilot Policies e Models da organização. |
 | Permissão e escopo do repositório | O usuário pode acessar este repositório e ele está no escopo do recurso? | Compare o acesso ao repositório com o teste dos repositórios piloto e excluído. |
 
-## Armadilhas comuns
+:::predict Evidência: um usuário piloto tem uma licença elegível do Copilot e consegue ler o repositório aprovado, mas a política empresarial exclui essa organização do recurso; as configurações da organização mostram que ele está habilitado. Qual controle explica o resultado, e a organização pode substituí-lo?
+Resposta: a política empresarial controla a disponibilidade efetiva do recurso, e a organização não pode substituir essa decisão empresarial específica. Confirme a inclusão empresarial antes de alterar a configuração de nível inferior.
+:::
 
+:::warning Armadilhas comuns
 - **Selecionar EMU apenas porque se deseja acesso centralizado.** Mapeie as necessidades de contribuição pública, colaboração externa, gists e Pages antes de escolher o tipo de empresa.
 - **Presumir que uma conta gerenciada é uma conta pessoal comum.** Verifique os limites de contribuição restritos à empresa e planeje a alternância entre contas quando houver necessidade de trabalho externo.
 - **Alterar uma configuração da organização para contrariar uma política empresarial.** Primeiro identifique a decisão do proprietário da empresa, pois uma escolha específica da empresa não pode ser substituída em um nível inferior.
 - **Tratar uma licença do Copilot como autorização completa.** Verifique o escopo da política e o acesso ao repositório como controles separados.
 - **Desabilitar uma política para solucionar o problema de um usuário.** Primeiro compare a licença do usuário, a associação à organização, a permissão do repositório e a política empresarial efetiva.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Reconheça EMU como contas gerenciadas por um provedor de identidade, com limites de colaboração no escopo da empresa.
 - Identifique quando a colaboração pública ou externa entra em conflito com as restrições de contas gerenciadas.
 - Explique que uma política específica do Copilot definida pela empresa tem precedência sobre as configurações da organização.
 - Diferencie política de recursos, disponibilidade de modelos, atribuição de licença e acesso ao repositório.
 - Acompanhe a política efetiva antes de alterar uma configuração no nível da organização.
+:::
 
 ## Resumo
 

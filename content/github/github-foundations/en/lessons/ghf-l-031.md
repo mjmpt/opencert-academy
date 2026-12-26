@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital uses an open-source scheduling library in several internal tools. The dependency is maintained by a small team, and a security update is waiting for review. Procurement asks whether the hospital can help sustain the project without taking control of it. The platform lead needs to explain the value of open development and choose an appropriate support path.
+:::
 
 ## What you need to know
 
@@ -84,16 +84,66 @@ Procurement should verify the payee, tier frequency, amount, and any stated bene
 | Code contribution | A proposed change for project review | Automatic acceptance or upstream release |
 | Internal fork | Control over a local copy and its changes | Upstream maintenance or reduced rebasing work |
 
-## Common pitfalls
+:::predict Evidence: the hospital depends on a scheduling library maintained by a small team; the update is waiting for review, and procurement wants to help sustain the project without taking ownership or expecting a response-time guarantee. What support path matches that goal, and what operational work remains the hospital’s responsibility?
+Answer: consider GitHub Sponsors for the eligible maintainer or organization after reviewing the profile and tier, while keeping internal ownership for dependency evaluation, upgrades, incidents, and replacement planning. Sponsorship grants neither repository access nor a guaranteed response time.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-031-upstream-support",
+  "type": "branch",
+  "title": "Support an upstream dependency without confusing ownership",
+  "prompt": "Use the synthetic procurement and maintenance evidence to choose a support path and an internal safeguard.",
+  "start": "support-goal",
+  "nodes": {
+    "support-goal": {
+      "prompt": "The hospital wants to support the small team maintaining its scheduling library, but does not want to take control of the project or assume an agreed service level. What should procurement evaluate?",
+      "choices": [
+        {
+          "label": "Review the eligible maintainer or organization profile and offered GitHub Sponsors tier, documenting that sponsorship supports work but does not promise a response or repository rights.",
+          "verdict": "best",
+          "outcome": "The proposed support is aligned with the stated goal and its limits are understood.",
+          "explain": "The sponsored account sets tiers and benefits; sponsorship is not an ownership or support contract.",
+          "next": "dependency-plan"
+        },
+        {
+          "label": "Sponsor the project and treat the payment as a guaranteed commitment to deliver the waiting security update by a fixed date.",
+          "verdict": "avoid",
+          "outcome": "Procurement records an expectation that the sponsorship does not establish.",
+          "explain": "A tier does not guarantee response time or delivery of a particular fix."
+        }
+      ]
+    },
+    "dependency-plan": {
+      "prompt": "The hospital chooses to sponsor the maintainer. The library remains business-relevant and the update is still pending review. What work should the hospital retain internally?",
+      "choices": [
+        {
+          "label": "Stop tracking upgrades and incidents because sponsorship transfers maintenance responsibility to the upstream team.",
+          "verdict": "avoid",
+          "outcome": "The hospital leaves its own dependency risk without an owner.",
+          "explain": "Sponsorship does not transfer local integration and operational responsibilities."
+        },
+        {
+          "label": "Track the dependency version and vulnerability status, test updates, define incident ownership, and maintain a replacement plan independent of sponsorship.",
+          "verdict": "best",
+          "outcome": "The hospital preserves operational ownership while supporting upstream work.",
+          "explain": "Open-source availability and sponsorship do not provide an internal service-level guarantee."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming “open source” means no obligations.** Check the specific license and how the software is distributed.
 - **Treating a sponsor tier as a support contract.** Read the tier terms and arrange operational support separately.
 - **Funding only visible code work.** Consider documentation, triage, and maintenance contributions that keep a project usable.
 - **Ignoring internal ownership.** Assign someone to track versions, security notices, and upgrade tests.
 - **Keeping a long-lived private patch without a plan.** Submit a contribution when appropriate or budget for maintaining the divergence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why source availability can enable inspection, reuse, and contribution while still requiring license review.
 - Distinguish community support from a contractual service commitment.
 - Identify GitHub Sponsors as a way to financially support eligible project contributors and organizations.
@@ -103,6 +153,7 @@ Procurement should verify the payee, tier frequency, amount, and any stated bene
 A useful assessment considers the full lifecycle, not only the first installation. Ask how the project publishes releases, communicates breaking changes, handles reported vulnerabilities, and documents supported versions. Compare those practices with the dependency’s role in your service. A tool used in a noncritical prototype may need a lighter review than a library that processes patient records or controls a production workflow. The goal is proportional ownership, not treating every dependency as equally risky.
 
 Open-source participation can also improve the organization’s understanding. A well-written issue forces a team to isolate the conditions that trigger a fault. A documentation contribution can expose a setup assumption that several internal groups share. These improvements benefit others when accepted upstream, while the contributor learns from review and project conventions. Keep internal testing because upstream acceptance does not validate the organization’s deployment, configuration, or data handling.
+:::
 
 ## Summary
 

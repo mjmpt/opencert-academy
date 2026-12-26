@@ -1,15 +1,45 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-023
+exam: github-foundations
+objective_ids:
+- ghf-5.2
+lang: pt-br
 title: Configure campos do projeto, marcos e fluxos de trabalho
-summary: Use metadados consistentes e fluxos de trabalho integrados com escopo restrito para manter um projeto útil à medida
-  que o trabalho muda.
+summary: Use metadados consistentes e fluxos de trabalho integrados com escopo restrito para manter um projeto útil à medida que o trabalho muda.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+  title: About Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - custom fields to track metadata
+  - You can use up to 50 fields
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations
+  title: Using the built-in automations (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - automatically set the status to Todo
+  - When issues or pull requests in your project are closed
+- url: https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones
+  title: About milestones (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - track progress on groups of issues or pull requests
+  - milestone's completion percentage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Cenário
-
+:::brief Cenário
 Um departamento municipal de TI acompanha no GitHub uma atualização de identidade realizada por várias equipes. O projeto tem nomes de status inconsistentes, rótulos duplicados e issues que continuam em andamento depois que seus pull requests são mesclados. O coordenador da mudança precisa de metadados confiáveis para as revisões e de um pequeno conjunto de automações que reduza a limpeza rotineira sem ocultar decisões importantes.
+:::
 
 ## O que você precisa saber
 
@@ -56,21 +86,31 @@ A sincronização do status das issues merece uma decisão própria. Se a equipe
 
 A configuração está pronta quando um novo item aparece na visualização correta, recebe um status significativo e pode ser encontrado pelo rótulo ou marco esperado. Revise os resultados da automação durante a triagem normal. Um fluxo de trabalho faz parte das operações, então seu responsável deve saber como editá-lo ou desabilitá-lo quando o processo da equipe mudar.
 
-## Erros comuns
+### Diagnóstico trabalhado: verificar a transição exata da automação do projeto
 
+A equipe de atualização de identidade informa que uma issue continua Em andamento depois que seu pull request é mesclado. Não comece adicionando outro nome de status. Examine os valores do campo de status do projeto, o gatilho e a condição do workflow e a relação entre o item e o pull request avaliada pela automação. Uma regra só pode aplicar o status pretendido se o evento chegar até ela e sua condição corresponder ao item correto do projeto. Compare um exemplo mesclado com um exemplo ainda aberto para identificar qual etapa difere.
+
+Mantenha pequenas e explícitas as convenções de metadados. Rótulos duplicados ou nomes de status quase idênticos dificultam a interpretação de filtros e relatórios. Defina as transições pretendidas com as equipes que as usam e teste a automação com itens representativos antes de aplicá-la amplamente. Um workflow que altera metadados do projeto não prova que a issue subjacente foi concluída; preserve a distinção da equipe entre código mesclado, acompanhamento restante e trabalho finalizado.
+
+:::predict Evidência: uma issue continua Em andamento depois que seu pull request é mesclado. O projeto tem um campo de status, mas a pessoa coordenadora ainda não verificou se o gatilho do workflow foi executado ou se a condição correspondeu à issue vinculada. O que deve ser examinado primeiro?
+Confira a execução do workflow ou o histórico da automação, seu gatilho e condição, e o valor atual do status da issue vinculada. Compare o exemplo mesclado com um item representativo em que a transição funcionou. Só então altere a regra; adicionar outro rótulo de status sem localizar a transição perdida pode manter o defeito.
+:::
+
+:::warning Erros comuns
 - **Criar campos sem ter uma decisão em mente.** Todo campo precisa de um propósito e de uma pessoa claramente responsável pelas atualizações.
 - **Usar rótulos e campos personalizados como se fossem intercambiáveis.** Escolha metadados do repositório ou metadados de planejamento do projeto conforme o local em que o valor deve ser usado.
 - **Presumir que um marco significa que a versão está pronta.** Ele resume as issues e os pull requests associados, não o trabalho não registrado nem os riscos operacionais.
 - **Adicionar itens automaticamente com um filtro amplo.** Restrinja os critérios e verifique quais itens se qualificam antes de confiar nos relatórios do projeto.
 - **Habilitar a sincronização de status sem verificar o mapeamento.** A movimentação no projeto pode afetar o status da issue depois que a sincronização é habilitada.
 - **Tratar um fluxo de trabalho padrão como uma etapa de aprovação.** As atualizações de status automatizam o acompanhamento; elas não autorizam a implantação nem validam uma mudança.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie rótulos, marcos, campos do projeto e fluxos de trabalho de acordo com sua finalidade.
 - Explique como os fluxos de trabalho integrados atualizam o Status em resposta a eventos.
 - Reconheça o comportamento padrão de definir como Done issues fechadas e pull requests mesclados.
 - Identifique quando a sincronização do status das issues pode fazer com que mudanças no projeto afetem o estado da issue.
+:::
 
 ## Resumo
 

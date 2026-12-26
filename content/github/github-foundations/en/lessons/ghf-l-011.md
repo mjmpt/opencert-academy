@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is deciding whether to adopt a public utility repository and whether its maintainers are responding to defects. A manager sees a high star count and assumes the project is actively maintained. The team needs to separate popularity, traffic, contribution activity, and dependency signals before making a support decision.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,24 @@ A useful evaluation note distinguishes observed data, interpretation, and follow
 
 The same method applies to an internal repository. A dashboard can identify a sudden drop in contributions or a review backlog. Ask what changed, who owns the workflow, and which records can confirm the cause. Metrics are useful when they lead to a verifiable question. They become misleading when a team collapses several different signals into a single rating without explaining the definitions.
 
-## Common pitfalls
+:::predict The repository received twice as many commits this month, yet the support queue still contains the same unresolved incidents. Can the maintainer report that resolution speed doubled?
+No. Commit counts describe activity. Compare the time from intake to verified resolution for similar incidents over equivalent periods. Several commits may contribute to a single fix.
+:::
 
+:::warning Common pitfalls
 - **Treating stars as adoption or quality.** Use activity, support, release, and security evidence too.
 - **Assuming every graph exists on every repository.** Check visibility, plan, permissions, and documented limits.
 - **Reading missing data as zero activity.** Confirm whether the graph is available for that repository.
 - **Calling every Insights page the same feature.** Distinguish general graphs from organization Repository Insights.
 - **Using metrics without a time window or definition.** Record scope and date range before comparison.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match traffic, contributors, commits, forks, and network data to the questions they can answer.
 - Recognize repository visibility and plan constraints for graph availability.
 - Explain why stars and activity metrics are indicators rather than proof of project quality.
 - Distinguish general repository graphs from organization Repository Insights.
+:::
 
 ## Summary
 

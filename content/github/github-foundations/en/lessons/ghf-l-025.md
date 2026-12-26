@@ -31,9 +31,9 @@ status: draft
 exam_version: Skills measured as of January 2026
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software team has missed two release targets, and its director asks whether the cause is growing scope or slow review. The team tracks issues and pull requests in a GitHub Project, but its board view shows only the current queue. You will configure useful charts, explain what their data can establish, and identify what still requires a conversation with the team.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,30 @@ At the review, the director sees that completed items increased while the open q
 
 Keep the chart configuration reproducible. Note the project, time window, filters, axis, grouping, and aggregation. When a chart changes after the team updates its workflow, record that change. If an item is archived or deleted, remember that insights do not track it. Retain the project records according to the team’s reporting needs rather than assuming a chart preserves every past item.
 
-## Common pitfalls
+### Worked diagnostic: avoid turning a trend into a cause
 
+The director sees completed work increase while the open queue also grows. That chart describes changes in project items over the selected time range; it does not directly measure review wait time or identify why the queue grew. Check the chart layout, time range, filters, and status categories before comparing periods. Then investigate incoming work, review delay, and team capacity with measures that actually represent those questions.
+
+Keep the chart title aligned with what it measures. A title such as “Items by status over time” is safer than “Review bottleneck” unless the data includes review duration. Save the project, filters, axes, grouping, and aggregation with the analysis notes so another person can reproduce it. Archived or deleted items may not be represented, so describe the limits of the underlying project data.
+
+:::predict Evidence: a historical chart shows more completed items and a larger open queue during the same release period. The project has no field for review wait time. Can the director conclude that code review caused the growing queue?
+No. The chart shows item trends but does not measure review delay or establish cause. Check the time range and filters, then compare incoming work, review wait time, and capacity using appropriate evidence. Label the chart according to the measures it actually displays.
+:::
+
+:::warning Common pitfalls
 - **Treating a current chart as history.** Current charts reflect current fields; use a historical chart for change over time.
 - **Reading correlation as cause.** A trend suggests a question to investigate, not an explanation.
 - **Ignoring filters when presenting results.** State the filter and time period so reviewers can assess scope.
 - **Comparing inconsistent teams.** Align field values, labels, and item inclusion before comparing results.
 - **Assuming archived items remain in insights.** Plan retention and archiving around the evidence the project needs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish current charts from historical charts by the question each answers.
 - Choose fields, filters, and chart layouts that match the project question.
 - Explain why chart results depend on complete and consistent project data.
 - Interpret a trend as evidence for investigation rather than proof of a cause.
+:::
 
 ## Summary
 

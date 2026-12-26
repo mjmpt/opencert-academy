@@ -44,9 +44,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team discovers that a repository containing an old test fixture is public, although the fixture was intended for internal use. The repository also accepts direct pushes to its default branch, so reviewers cannot rely on pull request checks. The team must correct access and establish a review path without assuming that one setting repairs both problems.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,73 @@ The values above are an example policy, not universal defaults. The team should 
 | Repository ruleset | Apply a named set of rules to repository targets | Target selection, enforcement status, bypass list, and other applicable rules |
 | Organization ruleset | Apply a baseline across selected repositories | Repository selection and interactions with repository level rules |
 
-## Common pitfalls
+:::predict Evidence: a public repository contains an internal test fixture and direct pushes to `main` are allowed; its owner has confirmed the fixture should not be public. Which two separate controls must the team address, and what cannot be repaired by changing visibility alone?
+Answer: follow incident handling for the exposed fixture and change repository visibility after impact review, then protect `main` with pull request and required-check rules. Visibility does not revoke a committed credential or erase copies already obtained.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-029-repository-boundary",
+  "type": "branch",
+  "title": "Repair repository exposure and review controls",
+  "prompt": "Use the synthetic repository evidence to separate audience control from branch change control.",
+  "start": "exposure",
+  "nodes": {
+    "exposure": {
+      "prompt": "The public repository contains an internal test fixture. The owner confirms it was not intended for public access. What should happen before and during the visibility correction?",
+      "choices": [
+        {
+          "label": "Switch the repository to private immediately and close the incident because the fixture is no longer visible on the main repository page.",
+          "verdict": "avoid",
+          "outcome": "Forks, copied data, credentials, and connected services may remain unreviewed.",
+          "explain": "Visibility changes need impact analysis and do not reverse prior access."
+        },
+        {
+          "label": "Preserve evidence under the incident process, assess fixture and history exposure, then have an owner change visibility and review forks, logs, Pages, and any affected credentials.",
+          "verdict": "best",
+          "outcome": "The team handles prior exposure and current audience as separate parts of the incident.",
+          "explain": "A visibility change limits future access to the repository but cannot undo prior access or revoke a credential.",
+          "next": "branch-control"
+        }
+      ]
+    },
+    "branch-control": {
+      "prompt": "After the exposure response, `main` still accepts direct pushes and the team wants CI validation before changes merge. Which control fits this second issue?",
+      "choices": [
+        {
+          "label": "Add a branch protection rule or applicable ruleset requiring pull requests, review, and the stable CI checks, then test both blocked and compliant changes.",
+          "verdict": "best",
+          "outcome": "The default branch gains an explicit review and validation path.",
+          "explain": "Branch controls govern changes landing on a branch; repository visibility governs who can access content."
+        },
+        {
+          "label": "Keep the branch open and make the repository private, since private visibility prevents unsafe direct pushes.",
+          "verdict": "avoid",
+          "outcome": "Authorized writers can still push without the intended review conditions.",
+          "explain": "Visibility and branch protection solve different problems."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a private setting as a way to undo public exposure.** Rotate credentials and assess copies, forks, logs, and incident obligations separately.
 - **Changing visibility without checking Pages or DNS.** Review the published site and custom domain before making the change.
 - **Assuming public forks become private with the source.** Existing public forks remain public and are detached into a new network.
 - **Protecting `main` with a pattern that does not match it.** Test the pattern against the exact branch names in use.
 - **Inspecting only one of several applicable rulesets.** Evaluate all active rules and branch protection together because requirements aggregate.
 - **Requiring a status check that never reports.** Confirm the check name appears on a test pull request before enforcement.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain public, private, and enterprise internal repository visibility.
 - Recognize operational consequences of changing visibility in either direction.
 - Select branch requirements such as reviews, checks, linear history, or signed commits for a stated workflow.
 - Distinguish the single applicable branch protection rule from layered rulesets.
 - Evaluate the combined effect of every rule that targets a protected branch.
+:::
 
 ## Summary
 

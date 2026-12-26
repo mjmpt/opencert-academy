@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-025
+exam: github-foundations
+objective_ids:
+- ghf-5.4
+lang: ko
 title: 프로젝트 인사이트를 운영 증거로 읽기
 summary: 현재 및 과거 차트를 만들고 해석하여 프로젝트 진행 상황을 추적하고 병목을 파악합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects
+  title: About insights for Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can view and customize charts that are built from your project's data.
+  - Insights does not track items you have archived or deleted.
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/configuring-charts
+  title: Configuring charts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To change the type of chart, select the Layout dropdown
+  - To change the type of chart, select the Layout dropdown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 소프트웨어 팀이 릴리스 목표를 두 번 놓쳤고, 책임자는 원인이 범위 확대인지 느린 검토인지 묻습니다. 팀은 GitHub Project에서 이슈와 풀 리퀘스트를 추적하지만, 보드 보기에는 현재 대기열만 표시됩니다. 유용한 차트를 구성하고, 차트 데이터로 확인할 수 있는 내용과 여전히 팀과의 대화가 필요한 내용을 파악합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,20 +82,30 @@ GitHub Projects 인사이트를 사용하면 프로젝트 뷰어가 해당 프�
 
 차트 구성을 재현할 수 있도록 유지합니다. 프로젝트, 시간 범위, 필터, 축, 그룹화, 집계 방식을 기록합니다. 팀이 워크플로를 업데이트하여 차트가 바뀌면 그 변경 사항을 기록합니다. 항목이 보관 처리되거나 삭제되면 인사이트가 이를 추적하지 않는다는 점을 기억합니다. 차트가 과거의 모든 항목을 보존한다고 가정하지 말고 팀의 보고 요구에 따라 프로젝트 기록을 보존합니다.
 
-## 흔히 발생하는 문제
+### 작동 진단: 추세를 원인으로 바꾸지 않기
 
+임원은 완료된 작업이 늘어나는 동시에 열린 대기열도 커지는 것을 봅니다. 차트는 선택한 기간 동안 project 항목의 변화를 설명하지만 검토 대기 시간을 직접 측정하거나 대기열이 커진 이유를 밝히지 않습니다. 기간을 비교하기 전에 차트 layout, 시간 범위, filter, status 분류를 확인합니다. 그런 다음 실제 질문을 나타내는 지표로 유입 작업, 검토 지연, 팀 용량을 조사합니다.
+
+차트 제목을 측정 항목에 맞춥니다. 검토 소요 시간 데이터가 없다면 “검토 병목”보다 “시간별 상태 항목”이 적절합니다. 다른 사람이 분석을 재현하도록 project, filter, 축, 그룹화, 집계 정보를 분석 메모와 함께 저장합니다. 보관되거나 삭제된 항목은 포함되지 않을 수 있으므로 기반 project 데이터의 한계를 설명합니다.
+
+:::predict 증거: 과거 차트는 같은 release 기간에 완료 항목이 늘고 열린 대기열도 커졌음을 보여줍니다. project에 검토 대기 시간 필드는 없습니다. 임원은 코드 검토가 대기열 증가 원인이라고 결론 내릴 수 있습니까?
+아니요. 차트는 항목 추세를 보여주지만 검토 지연을 측정하거나 원인을 입증하지 않습니다. 시간 범위와 필터를 확인한 뒤 적절한 증거로 유입 작업, 검토 대기 시간, 용량을 비교합니다. 차트에는 실제로 보여주는 지표에 맞는 제목을 붙입니다.
+:::
+
+:::warning 흔히 발생하는 문제
 - **현재 차트를 과거 기록으로 취급합니다.** 현재 차트에는 현재 필드 값이 반영됩니다. 시간에 따른 변화에는 과거 차트를 사용합니다.
 - **상관관계를 원인으로 해석합니다.** 추세는 조사할 질문을 제시할 뿐, 설명을 제공하지 않습니다.
 - **결과를 제시할 때 필터를 무시합니다.** 검토자가 범위를 판단할 수 있도록 필터와 기간을 명시합니다.
 - **일관되지 않은 팀을 비교합니다.** 결과를 비교하기 전에 필드 값, 레이블, 항목 포함 기준을 맞춥니다.
 - **보관 처리된 항목이 인사이트에 계속 남는다고 가정합니다.** 프로젝트에 필요한 증거를 기준으로 보존 및 보관 처리 방식을 계획합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 각 차트가 답하는 질문을 기준으로 현재 차트와 과거 차트를 구분합니다.
 - 프로젝트 질문에 맞는 필드, 필터, 차트 레이아웃을 선택합니다.
 - 차트 결과가 완전하고 일관된 프로젝트 데이터에 따라 달라지는 이유를 설명합니다.
 - 추세를 원인에 대한 증명이 아니라 조사할 근거로 해석합니다.
+:::
 
 ## 요약
 

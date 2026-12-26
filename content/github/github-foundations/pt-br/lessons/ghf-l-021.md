@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-021
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.5
+lang: pt-br
 title: Use github.dev para edições leves em repositórios
-summary: Compare o editor no navegador com o Codespaces para decidir quando edições leves de arquivos não precisam de computação
-  remota.
+summary: Compare o editor no navegador com o Codespaces para decidir quando edições leves de arquivos não precisam de computação remota.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+  title: Using VS Code for the Web from GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The editor doesn’t clone the repository
+  - The editor doesn’t clone the repository
+- url: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
+  title: What are GitHub Codespaces? (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - connect to your codespaces from your browser
+  - A codespace is a development environment that's hosted in the cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um gerente de lançamentos percebe um erro de digitação em um guia de implantação enquanto analisa uma solicitação de pull em um tablet. A correção é uma pequena edição em Markdown, e não é necessário executar uma compilação ou testes. O gerente quer preparar a alteração no navegador, mas precisa saber quando esse editor não é suficiente para um trabalho de desenvolvimento real.
+:::
 
 ## O que você precisa saber
 
@@ -63,20 +87,30 @@ Há uma forma prática de recuperação quando o editor escolhido não é o adeq
 
 Uma lista prática de decisão pergunta: preciso executar código, usar um terminal, instalar uma extensão nativa ou depurar um processo? Se sim, escolha o Codespaces ou o desenvolvimento local. Se a tarefa envolver inspeção ou uma pequena edição, o github.dev geralmente é suficiente. Depois, verifique se o trabalho foi confirmado e revisado. Assim, a conveniência do editor fica separada do controle das alterações.
 
-## Armadilhas comuns
+### Diagnóstico trabalhado: escolher o limite do editor conforme o trabalho
 
+A tarefa do gerente de lançamento no tablet é uma pequena correção em Markdown e não requer compilação. github.dev atende a essa edição leve pelo navegador. Se a mesma alteração exigir executar a suíte de testes, examinar um banco de dados local ou usar uma cadeia de ferramentas de runtime, o editor no navegador, por si só, não oferece o ambiente completo de desenvolvimento do projeto. O gerente deve usar um codespace ou outro fluxo local compatível para esse trabalho, sem presumir que uma edição salva passou pela validação.
+
+Antes de fazer commit, confirme o arquivo editado e revise o diff. Siga o processo de branch e pull request do repositório mesmo quando a alteração for pequena. Uma edição rápida no navegador reduz o esforço de configuração; ela não elimina revisão, verificações ou permissões do repositório. As orientações da equipe devem distinguir claramente conveniência de edição e necessidade de capacidade computacional.
+
+:::predict Evidência: um gerente em um tablet precisa corrigir um erro de digitação em um guia de implantação; não é necessário compilar nem testar. Uma segunda solicitação pede que a mesma pessoa execute a suíte de integração de linha de comando do repositório. Qual limite de editor atende a cada tarefa?
+Use github.dev para a pequena correção em Markdown, pois ela exige apenas edição leve no navegador. Use um codespace ou outro ambiente de desenvolvimento compatível para a suíte de integração, que requer o runtime do projeto e execução pela linha de comando. Revise e valide cada alteração conforme a política do repositório.
+:::
+
+:::warning Armadilhas comuns
 - Escolher o github.dev para uma tarefa que exige um terminal. Use o Codespaces ou um ambiente local para executar código.
 - Presumir que as edições no navegador são confirmadas automaticamente. Revise e confirme a diferença.
 - Fechar a aba antes de confirmar. O armazenamento local do navegador não substitui uma confirmação salva no repositório.
 - Esperar que todas as extensões de desktop funcionem no navegador. Verifique se a extensão oferece suporte à execução na Web.
 - Tratar um Codespace apenas como um editor. Ele também fornece computação remota e um terminal.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecione o github.dev para edições leves e navegação por repositórios.
 - Selecione o Codespaces quando a tarefa exigir terminal, computação, compilação, execução ou depuração.
 - Reconheça que o trabalho no navegador fica armazenado localmente até ser confirmado.
 - Compare a velocidade de inicialização e o suporte a extensões com a capacidade de computação disponível no Codespaces.
+:::
 
 ## Resumo
 

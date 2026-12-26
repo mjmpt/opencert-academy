@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-024
+exam: github-foundations
+objective_ids:
+- ghf-5.3
+lang: es
 title: Reutilice respuestas cuidadosas y asigne responsabilidades claras
-summary: Use respuestas guardadas para mantener una comunicación coherente y personas asignadas para que la responsabilidad
-  en las incidencias y las solicitudes de incorporación de cambios sea visible.
+summary: Use respuestas guardadas para mantener una comunicación coherente y personas asignadas para que la responsabilidad en las incidencias
+  y las solicitudes de incorporación de cambios sea visible.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies
+  title: About saved replies (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - reusable response to issues and pull requests
+  - maximum of 100 saved replies
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working
+  - up to 10 assignees
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Escenario
-
+:::brief Escenario
 El equipo de plataforma de una organización sin fines de lucro recibe informes recurrentes sobre documentación inaccesible y enlaces rotos. Las personas responsables del mantenimiento dedican tiempo a volver a escribir la misma solicitud de pasos para reproducir el problema, mientras que varias incidencias no tienen una persona responsable visible. El equipo quiere dar primeras respuestas coherentes y aclarar las responsabilidades, sin renunciar a que una persona revise cada informe.
+:::
 
 ## Lo que necesita saber
 
@@ -65,21 +90,78 @@ En un proyecto, la persona coordinadora puede mostrar el campo Assignees en una 
 
 El equipo revisa periódicamente las respuestas guardadas y las prácticas de asignación. Elimina las instrucciones obsoletas, actualiza los enlaces que hayan cambiado y confirma que el texto siga reflejando el proceso actual para informar problemas. Durante la clasificación, comprueba que las incidencias activas tengan una persona responsable y que las resueltas ya no aparezcan como una responsabilidad activa. Estos pequeños hábitos mantienen la utilidad de los atajos y evitan que generen registros engañosos.
 
-## Errores comunes
+### Diagnóstico práctico: redactar una respuesta reutilizable que pida evidencia
 
+Quien mantiene el proyecto selecciona y publica una respuesta guardada; no es una decisión automática sobre el informe. Para informes recurrentes sobre accesibilidad y enlaces rotos, solicita la página afectada, navegador, pasos de reproducción y resultado esperado con lenguaje neutral. Después añade una frase adaptada al informe para indicar qué dato falta. No marques el informe como inválido antes de leerlo ni prometas un tiempo de respuesta que quizá no se aplique a todos los repositorios.
+
+La asignación es un traspaso distinto. Elige una persona responsable principal con contexto y capacidad para investigar, y usa personas revisoras o procesos de equipo para las obligaciones de aprobación. Una persona asignada no aprueba automáticamente un cambio. Si el proyecto agrupa elementos por responsable, mantén la asignación al día cuando cambie el trabajo para que la vista siga siendo útil.
+
+:::predict Evidencia: un informe solo dice «la documentación está rota» y quien mantiene el proyecto tiene una respuesta guardada que solicita página, navegador, pasos y resultado esperado. La issue tampoco tiene responsable. ¿Cuál es la respuesta y traspaso adecuados?
+Usa la respuesta guardada como borrador, adáptala al informe y solicita con neutralidad los detalles de reproducción que faltan sin declarar inválido el informe. Asigna una persona principal adecuada para coordinar el seguimiento. Mantén separadas las responsabilidades de revisión y aprobación.
+:::
+
+```oca-lab
+{
+  "id": "ghf-024-saved-reply-and-owner",
+  "type": "branch",
+  "title": "Usar una respuesta guardada y asignar un seguimiento claro",
+  "prompt": "Issue sintética: quien informa escribe «la documentación está rota» sin indicar página, navegador, pasos de reproducción ni resultado esperado. La issue no tiene persona asignada. Quien mantiene el proyecto tiene una respuesta guardada neutral que solicita esos datos. Elige la respuesta y después el paso de asignación.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "¿Cómo debe utilizar la respuesta guardada quien mantiene el proyecto?",
+      "choices": [
+        {
+          "label": "Publícala sin cambios y marca el informe como inválido antes de leer más.",
+          "verdict": "avoid",
+          "outcome": "Una respuesta guardada es texto reutilizable, no una decisión automática sobre la validez del informe.",
+          "explain": "Adapta el comentario al informe concreto."
+        },
+        {
+          "label": "Úsala como borrador, adáptala y pide de manera neutral la evidencia que falta.",
+          "verdict": "best",
+          "outcome": "Así se mantiene la coherencia y se responde al caso real de quien informa.",
+          "explain": "Quien mantiene el proyecto elige y puede editar una respuesta guardada.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "¿Qué debe ocurrir con la asignación?",
+      "choices": [
+        {
+          "label": "Asigna a todas las personas posibles y trata la asignación como aprobación.",
+          "verdict": "avoid",
+          "outcome": "Demasiadas personas asignadas pueden ocultar la responsabilidad; además, la asignación no equivale a aprobación.",
+          "explain": "Usa personas revisoras y el proceso del equipo para las obligaciones de revisión."
+        },
+        {
+          "label": "Asigna una persona principal adecuada para coordinar la investigación y mantén aparte las funciones de aprobación.",
+          "verdict": "best",
+          "outcome": "La persona asignada hace visible la responsabilidad sin atribuirse autoridad de aprobación.",
+          "explain": "Elige a alguien con contexto y capacidad."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Publicar una respuesta guardada sin leer el informe.** Edite el texto para que solicite solo la información que falta y aborde la incidencia concreta.
 - **Tratar una respuesta guardada como una decisión automatizada.** Una persona la selecciona y la publica, por lo que no debe dar a entender que se tomó una decisión que aún no se ha tomado.
 - **Pedir credenciales a quienes informan.** Solicite datos que permitan reproducir el problema y mantenga los secretos y la información privada de las cuentas fuera de los comentarios.
 - **Asignar a alguien para que dé una aprobación indirecta.** Las personas asignadas indican quién es responsable del trabajo; la revisión y la aprobación siguen sus propios procesos.
 - **Asignar a todas las personas colaboradoras posibles.** Mantenga clara la responsabilidad y siga las convenciones del equipo para el trabajo compartido.
 - **Dejar en una incidencia a una persona responsable que ya no está activa.** Actualice la asignación cuando cambie la responsabilidad para que las vistas del proyecto sigan siendo útiles.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo las respuestas guardadas reducen la escritura repetitiva y siguen siendo comentarios editables.
 - Reconozca que las respuestas guardadas pertenecen a la cuenta de la persona usuaria y se pueden reutilizar en distintos repositorios.
 - Identifique la asignación como una forma de aclarar quién trabaja en una incidencia o solicitud de incorporación de cambios.
 - Distinga la responsabilidad de la aprobación de revisión y de la garantía de que el trabajo avance.
+:::
 
 ## Resumen
 

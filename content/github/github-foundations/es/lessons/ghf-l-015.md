@@ -1,15 +1,41 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-015
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.3
+lang: es
 title: Configurar las notificaciones para gestionar el trabajo colaborativo
-summary: Comprenda por qué GitHub envía notificaciones y ajuste la entrega y la gestión de la bandeja de entrada para mantener
-  visible el trabajo importante.
+summary: Comprenda por qué GitHub envía notificaciones y ajuste la entrega y la gestión de la bandeja de entrada para mantener visible el trabajo
+  importante.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/about-notifications
+  title: About notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Notifications provide updates about the activity on GitHub that you've subscribed to
+  - You can use the notifications inbox to customize, triage, and manage your updates
+- url: https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications
+  title: Configuring notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Choose the type of activity on GitHub that you want to receive notifications for
+  - The notifications inbox in the GitHub web interface
+  - Mark completed notifications as Done and remove them from your inbox
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Se asigna a un ingeniero de plataformas revisar varias solicitudes de incorporación de cambios y también seguir un repositorio que utiliza otro equipo. Cada mañana, el ingeniero encuentra una bandeja de entrada saturada con solicitudes de revisión, menciones en incidencias, avisos de versiones y conversaciones que ya se han atendido. Algunas actualizaciones llegan por correo electrónico, otras a la bandeja de entrada de GitHub y algunas no se reciben en el móvil. El ingeniero necesita comprender qué actividad genera una suscripción y configurar un flujo de entrega manejable.
+:::
 
 ## Lo que necesita saber
 
@@ -57,21 +83,25 @@ Una rutina práctica consiste en revisar primero las solicitudes directas, actua
 
 Las notificaciones informan a una persona de que ha ocurrido actividad relevante. Por sí solas, no son un sistema duradero para asignar trabajo al equipo. Si una incidencia necesita una persona responsable o una fecha límite, actualice la incidencia o el proyecto. Si una solicitud de incorporación de cambios necesita revisión, utilice el flujo de revisión del repositorio. Una notificación se puede marcar como Done después de que la persona atienda la señal, aunque el trabajo subyacente continúe. Esta diferencia evita confundir la limpieza de la bandeja con la finalización del proyecto.
 
-## Errores habituales
+:::predict Una persona revisora quiere recibir menos correos rutinarios del repository, pero aún necesita ver las solicitudes directas de revisión. ¿Qué debe inspeccionar antes de silenciar una conversación activa?
+Comprueba por qué llegó la notificación, los ajustes de seguimiento del repository y las preferencias de entrega para solicitudes de revisión. Prueba los nuevos ajustes con una solicitud real y confirma que llegue a la bandeja prevista.
+:::
 
+:::warning Errores habituales
 - **Tratar cada notificación como una tarea nueva.** Lea el motivo y compruebe el estado de origen antes de actuar.
 - **Seguir todos los repositorios de forma predeterminada.** Elija el ámbito de suscripción según el trabajo que requiere atención.
 - **Interpretar Done como el cierre de la incidencia.** Done se aplica a la notificación de la bandeja, no a la conversación de origen.
 - **Guardar un elemento sin un plan de seguimiento.** Registre responsables o fechas de vencimiento en el sistema de seguimiento de trabajo adecuado para el equipo.
 - **Depender del correo electrónico sin comprobar la dirección verificada y el comportamiento de sincronización.** Confirme la entrega en la configuración actual de notificaciones.
 - **Crear filtros para cambiar las suscripciones.** Los filtros organizan la bandeja; los ajustes de suscripción controlan qué actualizaciones se reciben.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique que las notificaciones corresponden a actividad a la que se está suscrito o que es directamente relevante.
 - Identifique las opciones de entrega web, móvil y por correo electrónico.
 - Distinga las acciones de clasificación de la bandeja de los cambios en la incidencia o solicitud de incorporación de cambios subyacente.
 - Elija controles de suscripción y filtros que reduzcan el ruido sin ocultar el trabajo necesario.
+:::
 
 ## Resumen
 

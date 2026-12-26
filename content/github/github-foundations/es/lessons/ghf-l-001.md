@@ -1,15 +1,39 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-001
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.1
+lang: es
 title: Use el control de versiones para que el historial de cambios sea útil
-summary: Use un historial de cambios compartido para revisar el trabajo, coordinar a los colaboradores y recuperar versiones
-  anteriores del proyecto.
+summary: Use un historial de cambios compartido para revisar el trabajo, coordinar a los colaboradores y recuperar versiones anteriores del proyecto.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A version control system, or VCS, tracks the history of changes
+  - Which changes were made?
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+  - You can discuss specific projects and changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una organización regional sin fines de lucro implementa un pequeño servicio de programación utilizado por cinco oficinas. Después de una actualización apresurada que cambia la forma en que se envían los recordatorios de citas, el personal informa que faltan notificaciones y el administrador no puede determinar qué archivo cambió ni cómo restaurar el comportamiento anterior. El equipo necesita un registro confiable de las ediciones y una forma de coordinar las correcciones sin sobrescribir el trabajo de los demás.
+:::
 
 ## Lo que necesita saber
 
@@ -62,19 +86,23 @@ Luego, el desarrollador comparte la confirmación con el repositorio remoto del 
 
 Para recuperarse, primero determine qué versión está afectada e inspeccione el historial de cambios pertinente. Revertir un cambio suele crear un cambio nuevo que deshace su efecto y conserva el registro de auditoría. Reescribir el historial puede eliminar o alterar registros compartidos, por lo que requiere cuidado y acuerdo del equipo. El método de recuperación adecuado depende de si el cambio ya se compartió y del flujo de trabajo del repositorio. Nunca considere una operación destructiva del historial como un atajo rutinario para responder a un incidente.
 
-## Errores comunes
+:::predict Una release cambió una dirección en una guía de soporte. Dos commits posteriores corrigieron errores ortográficos no relacionados. ¿Cómo puede quien revisa recuperar la dirección anterior sin perder esas correcciones?
+Compara las revisiones en torno al cambio de dirección, confirma el valor anterior con soporte y envía una corrección específica. Sustituir toda la guía por la copia antigua descartaría las correcciones ortográficas posteriores.
+:::
 
+:::warning Errores comunes
 - **Tratar una confirmación como una copia de seguridad de todo el equipo.** Solo abarca el contenido bajo seguimiento en ese repositorio. Mantenga copias de seguridad adecuadas para los demás datos.
 - **Suponer que el historial de versiones demuestra la aprobación.** Use controles de revisión y procedimientos de cambio para registrar la autorización.
 - **Confirmar todos los archivos del directorio de trabajo.** Inspeccione el estado y las diferencias preparadas para evitar incluir archivos generados, secretos o trabajo no relacionado.
 - **Confundir el historial del código fuente con la evidencia de ejecución.** Durante un incidente, complemente el historial del código con los registros de implementación, los registros del sistema y la supervisión.
 - **Suponer que el trabajo local ya se compartió.** Una confirmación local permanece en el equipo hasta que se envía a un remoto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo el historial ayuda a comprender y recuperar cambios del proyecto.
 - Identifique cómo el control de versiones distribuido permite que las personas trabajen sin una conexión constante al servidor central.
 - Relacione los beneficios de la colaboración con cambios visibles y revisables, sin suponer que el control de versiones concede aprobación.
+:::
 
 ## Resumen
 

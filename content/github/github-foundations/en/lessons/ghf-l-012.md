@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data science group has finished a pilot and is preparing to hand its repository to the central engineering team. The project still has open issues, outdated setup instructions, and a branch that should no longer receive changes. The team must preserve useful history, clarify ownership, and avoid making an active project read-only by mistake.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,70 @@ The central team records which location is authoritative and who owns security r
 
 For an active repository, maintenance includes reviewing permissions and required checks when ownership changes. Remove access only through the organization’s normal process and preserve needed audit context. Keep issue templates and contribution instructions aligned with current support expectations. A repository can be technically writable but still poorly maintained if requests disappear without triage. The goal is to make the status and route for action clear.
 
-## Common pitfalls
+:::predict A retired repository must remain available for historical reference. A successor project already accepts new contributions. What should an owner check before archiving the original?
+Confirm that no remaining work requires writes, move or resolve open tasks and point readers to the successor. Verify that making the original read-only fits the retention plan.
+:::
 
+```oca-lab
+{
+  "id": "ghf-012-review",
+  "type": "branch",
+  "title": "Retire a project safely",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The old library will receive one final correction next week. The team wants a read-only record afterward. When should the owner archive it?",
+      "choices": [
+        {
+          "label": "Finish and verify the final correction before archiving.",
+          "verdict": "best",
+          "outcome": "The planned change can still go through review.",
+          "explain": "Archiving makes the repository read-only while it remains archived.",
+          "next": "second"
+        },
+        {
+          "label": "Archive now and expect contributors to merge the correction normally.",
+          "verdict": "avoid",
+          "outcome": "The planned merge cannot proceed as expected.",
+          "explain": "Read-only status conflicts with the pending update."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The correction has shipped. Users still arrive through old bookmarks. Which handoff step helps them find support?",
+      "choices": [
+        {
+          "label": "Update the old README with the replacement project and support route before archiving.",
+          "verdict": "best",
+          "outcome": "Bookmarked readers have a clear next destination.",
+          "explain": "The retained overview can explain where active maintenance moved."
+        },
+        {
+          "label": "Delete the old project and rely on users finding a replacement.",
+          "verdict": "avoid",
+          "outcome": "Historical links lose their intended destination.",
+          "explain": "Deletion conflicts with the requirement to retain the record."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Archiving to hide an unfinished project.** Resolve ownership and communicate status before making it read-only.
 - **Assuming archive means delete.** Archived repositories remain searchable and preserve their content.
 - **Expecting a template to update existing copies.** Plan how consumers receive future changes.
 - **Using a fork as the authoritative maintained copy without saying so.** Clarify upstream and release ownership.
 - **Leaving issues and instructions stale during handoff.** Update repository guidance and route open work deliberately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a template, fork, active repository, and archived repository.
 - Identify the effect of archiving on content, collaboration, and permissions.
 - Recognize the communication and cleanup steps recommended before archiving.
 - Choose maintenance actions that make ownership and status clear to users.
+:::
 
 ## Summary
 

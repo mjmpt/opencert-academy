@@ -1,14 +1,51 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-030
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.5
+lang: ko
 title: 조직 설정, 팀 및 역할 관리
 summary: 조직 기본값, 팀 및 범위가 지정된 역할을 사용해 관리 권한 범위는 제한하면서 업무에 필요한 충분한 액세스 권한을 부여합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization
+  checked: '2026-12-13'
+  expect:
+  - sets of permissions
+  - Organization owners have complete administrative access
+- url: https://docs.github.com/en/organizations/organizing-members-into-teams
+  title: Organizing members into teams
+  checked: '2026-12-13'
+  expect:
+  - cascading access permissions
+  - team maintainer role
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization
+  title: Setting base permissions for an organization
+  checked: '2026-12-13'
+  expect:
+  - apply to all members
+  - do not apply to outside collaborators
+- url: https://docs.github.com/en/organizations/managing-organization-settings/restricting-repository-creation-in-your-organization
+  title: Restricting repository creation in your organization
+  checked: '2026-12-13'
+  expect:
+  - Organization owners can always create
+  - does not prevent changing the visibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조 회사가 GitHub 조직에 여러 제품 팀을 추가했습니다. 엔지니어는 각자 담당하는 리포지토리에 대한 쓰기 액세스 권한이 필요하고, 릴리스 코디네이터는 이슈와 풀 리퀘스트를 관리해야 하며, 소규모 플랫폼 그룹은 조직 설정을 관리합니다. 현재 설정은 모든 조직 구성원에게 광범위한 기본 액세스 권한을 부여하고, 리포지토리를 제한 없이 만들 수 있도록 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -69,22 +106,26 @@ Quarterly review:
 | 리포지토리 | 읽기, 분류, 쓰기, 유지 관리, 관리자 | 사람 또는 그룹에 업무 액세스 권한 할당 | 더 높은 리포지토리 권한은 조직 기본 권한보다 우선할 수 있습니다. |
 | 조직 기본값 | 기본 권한 및 리포지토리 생성 | 구성원 및 새 리포지토리의 기준 설정 | 기본 권한은 외부 협력자에게 적용되지 않습니다. 생성 규칙은 나중에 발생하는 공개 범위 변경을 관리하지 않습니다. |
 
-## 일반적인 실수
+:::predict 증거: 제품 엔지니어는 할당된 repository에 코드를 쓸 수 있어야 하고 release coordinator는 repository 설정 변경 없이 issue와 pull request를 관리해야 하며 플랫폼 직원은 organization 설정을 관리합니다. 책임 범위를 유지하는 접근 설계는 무엇입니까?
+답변: 관련 team을 통해 엔지니어에게 repository Write를 주고 coordinator에게는 issue와 pull request 작업에 필요한 가장 낮은 repository 역할을 부여합니다. 연속성 보장을 갖춘 플랫폼 관리자에게만 organization Owner를 둡니다.
+:::
 
+:::warning 일반적인 실수
 - **프로젝트를 관리하는 모든 사람에게 소유자 권한 부여.** 완전한 관리 제어 권한이 필요하지 않은 사람에게는 리포지토리 역할이나 제한된 조직 역할을 할당합니다.
 - **팀 유지 관리자가 조직 소유자와 같다고 가정.** 팀 관리에 사용하고 조직 업무 권한은 별도로 부여합니다.
 - **사용자를 한 팀에서 제거하면 액세스 권한이 사라진다고 가정.** 직접 권한 부여, 다른 팀, 기본 권한 및 영향을 받는 모든 리포지토리를 확인합니다.
 - **편의를 위해 광범위한 기본 권한을 설정.** 이 권한은 리포지토리 전반에서 기존 구성원과 신규 구성원 모두에게 영향을 줍니다.
 - **리포지토리 생성 제한을 공개 범위 변경 제어에 사용.** 생성 설정은 기존 리포지토리의 공개 범위 변경을 막지 않습니다.
 - **기본 권한 변경 중 외부 협력자를 잊음.** 외부 협력자의 액세스 권한은 구성원 기본 권한이 아니라 리포지토리 할당을 통해 관리됩니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 조직, 팀 및 리포지토리 역할의 범위를 구분합니다.
 - 업무에 보기, 분류, 코드 쓰기, 유지 관리 또는 전체 관리 중 어떤 권한이 필요한지에 따라 리포지토리 역할을 선택합니다.
 - 팀이 구성원을 그룹화하고 연쇄 리포지토리 액세스 권한을 전달할 수 있는 방식을 설명합니다.
 - 기본값, 구성원 권한 및 리포지토리 생성을 제어하는 조직 설정을 파악합니다.
 - 기본 권한이 기존 및 신규 구성원에게 미치는 영향과 외부 협력자가 적용 대상에서 제외되는 점을 이해합니다.
+:::
 
 ## 요약
 

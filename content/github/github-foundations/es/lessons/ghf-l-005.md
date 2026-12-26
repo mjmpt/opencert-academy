@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-005
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.5
+lang: es
 title: Use GitHub Flow para integrar de forma segura un cambio revisado
-summary: Siga un cambio desde su rama hasta la revisión, las comprobaciones obligatorias y la integración, manteniendo conectado
-  el contexto de la incidencia y la solicitud de incorporación de cambios.
+summary: Siga un cambio desde su rama hasta la revisión, las comprobaciones obligatorias y la integración, manteniendo conectado el contexto de
+  la incidencia y la solicitud de incorporación de cambios.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: GitHub flow
+  checked: '2026-12-13'
+  expect:
+  - By creating a branch, you create a space to work without affecting the default branch
+  - Create a pull request to ask collaborators for feedback
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests
+  title: Collaborating with pull requests
+  checked: '2026-12-13'
+  expect:
+  - Discover how to create, review, and merge pull requests
+  - Use pull requests to propose, discuss, and merge changes on GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de software sanitario necesita actualizar una comprobación de implementación después de una versión fallida. La rama predeterminada debe seguir siendo utilizable mientras se prepara, revisa y prueba el cambio. El responsable de versiones pide al autor que muestre cómo GitHub Flow proporciona un área de trabajo aislada y una ruta rastreable hasta la integración.
+:::
 
 ## Lo que necesita saber
 
@@ -67,22 +92,26 @@ Un equipo de software hospitalario recibe un ticket para corregir una comprobaci
 | Integrar | Integrar después de la aprobación y de las comprobaciones obligatorias | Incorporar el trabajo aceptado a la rama predeterminada |
 | Limpiar | Eliminar la rama integrada | Marcar como completo el flujo de trabajo |
 
-## Errores comunes
+:::predict Ayer alguien aprobó una pull request. Después, la autora cambió la implementación y ahora falla un check obligatorio. ¿Qué debe ocurrir antes de integrar?
+Investiga el check fallido en la revisión actualizada, actualiza la rama y vuelve a confirmar los requisitos aplicables de revisión y checks. La aprobación anterior se refiere a otro estado del cambio.
+:::
 
+:::warning Errores comunes
 - Crear commits directamente en la rama predeterminada mientras el cambio todavía está en revisión. Trabaje en una rama para aislar la propuesta.
 - Combinar cambios no relacionados en una sola rama. Sepárelos para que el revisor pueda analizar cada cambio y retraso.
 - Abrir una solicitud de incorporación de cambios sin resumen ni contexto de la incidencia. Explique el problema y enlace la incidencia pertinente.
 - Tratar un comentario de revisión como una aprobación de integración. Compruebe los requisitos de revisión y las comprobaciones de estado reales del repositorio.
 - Crear una segunda solicitud de incorporación de cambios para cada revisión. Actualice la rama original para que la solicitud existente refleje el nuevo commit.
 - Mantener indefinidamente ramas obsoletas después de la integración. Elimine las ramas completadas y conserve el historial de la solicitud de incorporación de cambios.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Describa GitHub Flow como un flujo de trabajo ligero basado en ramas.
 - Explique cómo una rama separa los cambios propuestos de la rama predeterminada.
 - Identifique la solicitud de incorporación de cambios como la petición de comentarios y revisión.
 - Siga cómo los comentarios, los commits y las comprobaciones actualizan una solicitud de incorporación de cambios.
 - Reconozca la integración y la eliminación de la rama como las etapas de finalización y limpieza.
+:::
 
 ## Resumen
 

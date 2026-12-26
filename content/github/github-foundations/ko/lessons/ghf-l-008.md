@@ -1,14 +1,42 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-008
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.1
+lang: ko
 title: 저장소 파일에 서로 구분되는 운영상 역할 부여
 summary: README, LICENSE, CONTRIBUTING, CODEOWNERS 및 SECURITY 파일을 사용해 프로젝트를 설명하고, 기대 사항을 설정하고, 검토를 담당자에게 전달하고, 취약점을 신고하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+  title: About files and directories in a repository
+  checked: '2026-12-13'
+  expect:
+  - A README is often the first item a visitor will see when visiting your repository
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+  title: About code owners
+  checked: '2026-12-13'
+  expect:
+  - Code owners are automatically requested for review when someone opens a pull request
+- url: https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository
+  title: Adding a security policy to your repository
+  checked: '2026-12-13'
+  expect:
+  - You can give instructions for how to report a security vulnerability in your project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소프트웨어 협동조합이 나중에 외부 기여를 받을 수도 있는 내부 도구를 위한 공개 저장소를 준비하고 있습니다. 새 사용자는 소스 코드를 찾을 수 있지만, 설치 방법, 라이선스가 부여하는 권한, 취약점 신고 위치, 변경 사항을 검토하는 팀을 알지 못합니다. 관리자는 기여자가 이미 확인하는 위치에서 이러한 질문에 답할 소수의 저장소 파일이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,20 +85,70 @@ CODEOWNERS 파일은 코드 경로를 담당하는 사람이나 팀을 지정합
 
 소유권, 주요 릴리스, 절차가 바뀔 때 파일을 검토하세요. 예를 들어 저장소가 모노레포로 옮겨가면 기존 CODEOWNERS 패턴이 의도한 경로와 일치하지 않게 되어도 알아채지 못할 수 있습니다. 프로젝트가 테스트 도구를 바꾸면 기여 명령을 업데이트하세요. 대응 채널이 바뀌면 기존 경로를 없애기 전에 SECURITY.md를 업데이트하세요. 각 파일에는 오늘 실제로 따를 수 있는 절차가 설명되어야 합니다.
 
-## 흔한 문제
+:::predict 기여자는 build 지침, 프로젝트 검토 절차, 취약점 의심 사례를 위한 비공개 신고 경로가 필요합니다. 각 항목을 어디서 먼저 찾아야 합니까?
+설정은 README, 기여 절차는 CONTRIBUTING, 신고 경로는 SECURITY에서 시작합니다. 민감한 세부 내용을 공유하기 전에 프로젝트가 명시한 공개 절차를 따릅니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-008-review",
+  "type": "branch",
+  "title": "문서 변경 경로 안내하기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "설정 안내서는 작동하지만 새 기여자는 변경 제안 방법을 찾지 못합니다. 팀은 절차를 어디에 두어야 합니까?",
+      "choices": [
+        {
+          "label": "LICENSE에 절차를 덧붙입니다.",
+          "verdict": "avoid",
+          "outcome": "지침이 법률 조항 사이에 묻힙니다.",
+          "explain": "라이선스 조건과 기여 절차는 서로 다른 질문에 답합니다."
+        },
+        {
+          "label": "CONTRIBUTING에 설명하고 README에서 연결합니다.",
+          "verdict": "best",
+          "outcome": "기여자는 프로젝트 개요에서 절차를 찾을 수 있습니다.",
+          "explain": "개요가 자세한 기여 지침으로 안내합니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "문서팀은 파일 경로에 따라 검토 요청을 배정하려 합니다. maintainer는 어떤 파일을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "일치하는 경로와 의도한 팀이 CODEOWNERS에 있는지 확인합니다.",
+          "verdict": "best",
+          "outcome": "maintainer는 검토 라우팅 규칙을 검증할 수 있습니다.",
+          "explain": "소유권 패턴은 파일과 reviewer를 연결합니다. 필수 승인은 적용되는 repository 규칙에 따릅니다."
+        },
+        {
+          "label": "설정 예제에 reviewer 이름만 적습니다.",
+          "verdict": "avoid",
+          "outcome": "이름은 보이지만 경로 규칙은 없습니다.",
+          "explain": "설명 예제는 검토 라우팅을 구성하지 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **공개 상태를 라이선스로 간주하기.** 재사용을 허용하려면 명시적인 라이선스를 게시하세요.
 - **모든 설정 세부 정보를 README에 넣기.** 소개는 유용하게 유지하고 관리 중인 기술 안내서에 연결하세요.
 - **CODEOWNERS만으로 승인이 강제된다고 가정하기.** 필수 승인을 위해 저장소 검토 보호 기능을 설정하세요.
 - **모니터링되는 경로가 없는 보안 정책 게시하기.** 비공개 신고 채널이 책임 있는 팀에 연결되는지 확인하세요.
 - **다른 프로젝트의 기여 안내를 복사하기.** 이 저장소의 실제 작업 흐름에 맞춰 명령과 기대 사항을 검증하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - README, LICENSE, CONTRIBUTING, CODEOWNERS, SECURITY의 대상 독자와 목적을 구분합니다.
 - CODEOWNERS는 검토 요청을 전달하고, 필수 승인은 저장소 설정에서 제어한다는 점을 이해합니다.
 - 라이선스 조건이 없으면 공개 상태가 재사용 권한을 부여하지 않는 이유를 파악합니다.
 - 취약점 신고 안내를 일반적인 기여 절차가 아니라 SECURITY.md에 연결합니다.
+:::
 
 ## 요약
 

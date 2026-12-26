@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-031
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.1
+lang: es
 title: Valor del código abierto y financiación sostenible
-summary: Explique los beneficios prácticos de la colaboración de código abierto y cómo GitHub Sponsors puede apoyar a las
-  personas y organizaciones que mantienen proyectos.
+summary: Explique los beneficios prácticos de la colaboración de código abierto y cómo GitHub Sponsors puede apoyar a las personas y organizaciones
+  que mantienen proyectos.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github
+  title: Exploring projects on GitHub
+  checked: '2026-12-13'
+  expect:
+  - Discover interesting projects on GitHub
+  - contribute to open source by collaborating with other people
+- url: https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors
+  title: About GitHub Sponsors
+  checked: '2026-12-13'
+  expect:
+  - financially support the people and organizations
+  - design, build, and maintain the open source projects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un hospital regional utiliza una biblioteca de programación de código abierto en varias herramientas internas. Un equipo pequeño mantiene la dependencia y hay una actualización de seguridad pendiente de revisión. El departamento de compras pregunta si el hospital puede ayudar a sostener el proyecto sin tomar el control de este. La persona responsable de la plataforma debe explicar el valor del desarrollo abierto y elegir una vía de apoyo adecuada.
+:::
 
 ## Lo que necesita saber
 
@@ -59,16 +84,66 @@ Antes de autorizar el pago, el departamento de compras debe verificar el benefic
 | Contribución de código | Un cambio propuesto para que el proyecto lo revise | Aceptación automática ni publicación en el proyecto original |
 | Bifurcación interna | Control sobre una copia local y sus cambios | Mantenimiento del proyecto original ni menos trabajo para volver a aplicar cambios |
 
-## Errores comunes
+:::predict Evidencia: el hospital depende de una biblioteca de planificación mantenida por un equipo pequeño; una actualización espera revisión y compras quiere ayudar a sostener el proyecto sin asumir su propiedad ni esperar una garantía de tiempo de respuesta. ¿Qué vía de apoyo coincide con el objetivo y qué trabajo operativo sigue siendo responsabilidad del hospital?
+Respuesta: considera GitHub Sponsors para la persona mantenedora u organización elegible tras revisar su perfil y nivel, mientras el hospital conserva la responsabilidad interna de evaluar dependencias, actualizaciones, incidentes y planes de sustitución. El patrocinio no concede acceso al repository ni garantiza un tiempo de respuesta.
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-031-upstream-support",
+  "type": "branch",
+  "title": "Apoyar una dependencia upstream sin confundir la propiedad",
+  "prompt": "Usa la evidencia sintética de compras y mantenimiento para elegir una vía de apoyo y una protección interna.",
+  "start": "support-goal",
+  "nodes": {
+    "support-goal": {
+      "prompt": "El hospital quiere apoyar al pequeño equipo que mantiene su biblioteca de planificación, pero no quiere tomar el control ni suponer que acordó un nivel de servicio. ¿Qué debe evaluar compras?",
+      "choices": [
+        {
+          "label": "Revisa el perfil de la persona mantenedora u organización elegible y el nivel de GitHub Sponsors ofrecido; documenta que el patrocinio apoya el trabajo, pero no promete respuesta ni derechos sobre el repository.",
+          "verdict": "best",
+          "outcome": "El apoyo propuesto coincide con el objetivo y se entienden sus límites.",
+          "explain": "La cuenta patrocinada establece los niveles y beneficios; patrocinar no es un contrato de propiedad o soporte.",
+          "next": "dependency-plan"
+        },
+        {
+          "label": "Patrocina el proyecto y trata el pago como compromiso garantizado de entregar en una fecha fija la actualización de seguridad pendiente.",
+          "verdict": "avoid",
+          "outcome": "Compras registra una expectativa que el patrocinio no establece.",
+          "explain": "Un nivel no garantiza tiempo de respuesta ni la entrega de una corrección concreta."
+        }
+      ]
+    },
+    "dependency-plan": {
+      "prompt": "El hospital decide patrocinar a quien mantiene el proyecto. La biblioteca sigue siendo importante para el negocio y la actualización aún espera revisión. ¿Qué trabajo debe conservar internamente el hospital?",
+      "choices": [
+        {
+          "label": "Deja de seguir actualizaciones e incidentes porque el patrocinio transfiere el mantenimiento al equipo upstream.",
+          "verdict": "avoid",
+          "outcome": "El hospital deja su propio riesgo de dependencia sin responsable.",
+          "explain": "El patrocinio no transfiere las responsabilidades locales de integración y operación."
+        },
+        {
+          "label": "Controla la versión y el estado de vulnerabilidades de la dependencia, prueba las actualizaciones, define responsables de incidentes y mantén un plan de sustitución independiente del patrocinio.",
+          "verdict": "best",
+          "outcome": "El hospital conserva la responsabilidad operativa mientras apoya el trabajo upstream.",
+          "explain": "La disponibilidad de código abierto y el patrocinio no proporcionan una garantía interna de nivel de servicio."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Suponer que «código abierto» significa que no hay obligaciones.** Compruebe la licencia específica y cómo se distribuye el software.
 - **Tratar un nivel de patrocinio como un contrato de soporte.** Lea las condiciones del nivel y organice el soporte operativo por separado.
 - **Financiar solo el trabajo visible en el código.** Considere las contribuciones de documentación, clasificación de incidencias y mantenimiento que permiten seguir usando el proyecto.
 - **Ignorar la responsabilidad interna.** Asigne a alguien el seguimiento de las versiones, los avisos de seguridad y las pruebas de actualización.
 - **Mantener una modificación privada durante mucho tiempo sin un plan.** Envíe una contribución cuando corresponda o asigne presupuesto al mantenimiento de la divergencia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique por qué la disponibilidad del código fuente puede permitir su inspección, reutilización y contribución, aunque siga siendo necesario revisar la licencia.
 - Distinga el apoyo de la comunidad de un compromiso contractual de servicio.
 - Identifique GitHub Sponsors como una forma de apoyar económicamente a las personas colaboradoras y las organizaciones de proyectos que reúnan los requisitos.
@@ -78,6 +153,7 @@ Antes de autorizar el pago, el departamento de compras debe verificar el benefic
 Una evaluación útil considera todo el ciclo de vida, no solo la instalación inicial. Pregunte cómo publica versiones el proyecto, cómo comunica los cambios incompatibles, cómo gestiona las vulnerabilidades informadas y cómo documenta las versiones admitidas. Compare esas prácticas con la función de la dependencia en su servicio. Una herramienta utilizada en un prototipo no crítico puede requerir una revisión menos exhaustiva que una biblioteca que procesa registros de pacientes o controla un flujo de trabajo de producción. El objetivo es asumir una responsabilidad proporcional, no tratar todas las dependencias como si tuvieran el mismo riesgo.
 
 La participación en proyectos de código abierto también puede mejorar la comprensión de la organización. Una incidencia bien redactada obliga al equipo a aislar las condiciones que provocan un fallo. Una contribución a la documentación puede revelar una suposición de configuración compartida por varios grupos internos. Si se aceptan en el proyecto original, estas mejoras benefician a otras personas, mientras que quien contribuye aprende gracias a la revisión y las convenciones del proyecto. Mantenga las pruebas internas porque la aceptación en el proyecto original no valida la implementación, la configuración ni el tratamiento de datos de la organización.
+:::
 
 ## Resumen
 

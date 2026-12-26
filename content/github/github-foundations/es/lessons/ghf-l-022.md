@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-022
+exam: github-foundations
+objective_ids:
+- ghf-5.1
+lang: es
 title: Elija una disposición de Projects según la decisión que deba tomar
-summary: Adapte las vistas de tabla, tablero y hoja de ruta a la pregunta de planificación, manteniendo un único conjunto
-  compartido de elementos de trabajo.
+summary: Adapte las vistas de tabla, tablero y hoja de ruta a la pregunta de planificación, manteniendo un único conjunto compartido de elementos
+  de trabajo.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/learning-about-projects/about-projects
+  title: About Projects (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - adaptable table, board, and roadmap
+  - high-density table layout
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project
+  title: Customizing views in your project (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - kanban board
+  - timeline-style roadmap
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo regional de software sanitario está preparando una versión trimestral. Los ingenieros necesitan una cola compacta de incidencias, el responsable de entregas quiere ver cómo avanza el trabajo por la revisión y los directores necesitan una vista de la versión organizada por fechas. El equipo tiene un proyecto con las mismas incidencias y solicitudes de incorporación de cambios, pero cada grupo necesita una forma distinta de examinarlas.
+:::
 
 ## Lo que necesita saber
 
@@ -63,20 +88,77 @@ Por ejemplo, la tabla podría mostrar esta instantánea operativa:
 
 La primera fila revela un problema de traspaso: el trabajo de alta prioridad no tiene responsable. El tablero ayuda al equipo a analizar la capacidad de cada etapa. La hoja de ruta ayuda al responsable a cuestionar si la rotación de claves y la actualización de la API pueden compartir de forma segura una ventana de cambios. Cada vista facilita una decisión distinta mediante los mismos elementos vinculados.
 
-## Errores habituales
+### Diagnóstico práctico: dejar que cada vista responda una pregunta distinta
 
+Elige el diseño según la pregunta de quien dirige el release. Para encontrar elementos prioritarios sin persona asignada, una tabla muestra prioridad y responsable juntas para escanear y filtrar. Para analizar dónde se acumula el trabajo, un tablero agrupado por el campo de estado del equipo hace visible el movimiento entre etapas. Para inspeccionar fechas previstas y ventanas de release, una hoja de ruta muestra los elementos en una cronología. Son vistas de los mismos elementos del proyecto compartidos, no copias independientes del trabajo.
+
+Una fecha de la hoja de ruta es un dato de planificación, no prueba de que se haya completado una dependencia ni garantía de entrega. Antes de revisar, confirma qué significa cada estado y mantén actualizados los campos de issues vinculadas. Si una vista no responde a su pregunta, ajusta sus campos o filtros en lugar de crear registros duplicados. Ponle un nombre que explique su propósito para que el equipo sepa qué decisión apoya.
+
+:::predict Evidencia: en la reunión de triage hay que encontrar issues de alta prioridad sin persona asignada, mientras que en la conversación de release se deben detectar varios elementos grandes previstos para la misma ventana de fechas. ¿Qué vistas apoyan mejor ambas decisiones?
+Usa una tabla que muestre y ordene prioridad y persona asignada para exponer brechas de responsabilidad. Usa una hoja de ruta para la conversación de release orientada a fechas. Un tablero puede mostrar etapas de trabajo, pero no sustituye la comparación densa de campos de la tabla ni la cronología de la hoja de ruta.
+:::
+
+```oca-lab
+{
+  "id": "ghf-022-project-view-choice",
+  "type": "branch",
+  "title": "Elegir vistas de proyecto para triage y planificación",
+  "prompt": "Reunión sintética de release: el grupo de triage necesita encontrar issues de alta prioridad sin asignar. La dirección quiere ver qué elementos grandes comparten una ventana de fecha objetivo. Ambos grupos trabajan con los mismos elementos de proyecto vinculados. Elige una vista para cada decisión.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "¿Qué vista expone mejor las brechas de asignación urgente?",
+      "choices": [
+        {
+          "label": "Una tabla con prioridad y persona asignada, ordenada o filtrada para mostrar elementos de alta prioridad sin asignar.",
+          "verdict": "best",
+          "outcome": "La tabla muestra ambos campos juntos para examinarlos y filtrarlos en detalle.",
+          "explain": "Usa una vista que coloque juntos los campos pertinentes para la decisión.",
+          "next": "second"
+        },
+        {
+          "label": "Una hoja de ruta con fechas pero sin campo de persona asignada.",
+          "verdict": "avoid",
+          "outcome": "La cronología no responde qué elementos urgentes carecen de responsable.",
+          "explain": "Relaciona el diseño con la pregunta."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "¿Qué vista apoya mejor la conversación de dirección sobre ventanas de fechas?",
+      "choices": [
+        {
+          "label": "Otra tabla ordenada solo por prioridad.",
+          "verdict": "avoid",
+          "outcome": "No muestra cómo se solapa el trabajo planificado en una cronología.",
+          "explain": "Usa una vista orientada a fechas para planificar ventanas de release."
+        },
+        {
+          "label": "Una hoja de ruta que muestra elementos respecto a sus fechas objetivo.",
+          "verdict": "best",
+          "outcome": "La cronología revela solapamientos para conversar, pero las fechas siguen siendo valores de planificación.",
+          "explain": "Una hoja de ruta no garantiza la finalización ni que las dependencias estén listas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Tratar una vista como una lista de tareas independiente.** Las vistas muestran los elementos del proyecto. Mantenga actualizado el registro de origen de la incidencia o la solicitud de incorporación de cambios para que todas las perspectivas coincidan.
 - **Elegir un tablero para todas las preguntas.** El tablero es eficaz para visualizar el flujo, mientras que la tabla es mejor para examinar muchos campos y la hoja de ruta, para consultar fechas.
 - **Interpretar una fecha de la hoja de ruta como una garantía.** Las fechas expresan un plan. Compruebe por separado las dependencias, los responsables y los riesgos.
 - **Crear vistas sin definir su público.** Asigne a cada vista guardada un nombre que indique su propósito y elimine los campos que no ayuden a ese público a decidir.
 - **Confiar en un gráfico basado en registros obsoletos.** Revise el alcance de los elementos y la coherencia de los campos antes de presentar la información del proyecto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione una tabla cuando la tarea requiera una revisión detallada, ordenar o comparar campos de los elementos.
 - Seleccione un tablero cuando el equipo necesite una vista visual de las etapas del flujo de trabajo.
 - Seleccione una hoja de ruta cuando la pregunta de planificación se centre en las fechas y la secuenciación.
 - Explique que varias vistas pueden presentar el trabajo compartido del proyecto desde distintos ángulos.
+:::
 
 ## Resumen
 

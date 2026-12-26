@@ -1,14 +1,42 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-008
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.1
+lang: ja
 title: リポジトリ内のファイルに明確な運用上の役割を持たせる
 summary: README、LICENSE、CONTRIBUTING、CODEOWNERS、SECURITY ファイルを使って、プロジェクトを説明し、期待事項を定め、レビューを適切な担当者に振り分け、脆弱性を報告します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes
+  title: About files and directories in a repository
+  checked: '2026-12-13'
+  expect:
+  - A README is often the first item a visitor will see when visiting your repository
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+  title: About code owners
+  checked: '2026-12-13'
+  expect:
+  - Code owners are automatically requested for review when someone opens a pull request
+- url: https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository
+  title: Adding a security policy to your repository
+  checked: '2026-12-13'
+  expect:
+  - You can give instructions for how to report a security vulnerability in your project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア協同組合が、後に外部からの貢献を受け入れる可能性のある内部ツールのために、公開リポジトリを準備しています。新しい利用者はソースコードを見つけられますが、インストール方法、ライセンスで認められる権利、脆弱性の報告先、変更をレビューするチームがわかりません。メンテナーは、貢献者がすでに確認している場所でこうした疑問に答えられる、少数のリポジトリファイルを用意する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -57,20 +85,70 @@ CODEOWNERS ファイルは、コードパスを担当する人やチームを示
 
 担当者、メジャーリリース、プロセスが変わる際にファイルを見直します。たとえば、リポジトリがモノレポに移行すると、古い CODEOWNERS のパターンでは意図したパスに一致しなくなることがあります。プロジェクトでテストツールを変更した場合は、貢献ガイドのコマンドを更新します。報告窓口が変わる場合は、古い窓口を廃止する前に SECURITY.md を更新します。各ファイルには、現在実際に従えるプロセスを記載する必要があります。
 
-## よくある落とし穴
+:::predict コントリビューターはビルド手順、プロジェクトのレビュー手順、脆弱性が疑われる場合の非公開報告経路を必要としている。それぞれ最初にどこを見るべきか。
+セットアップは README、コントリビューションの流れは CONTRIBUTING、報告経路は SECURITY から確認する。機密情報を共有する前に、プロジェクトが示す開示手順に従う。
+:::
 
+```oca-lab
+{
+  "id": "ghf-008-review",
+  "type": "branch",
+  "title": "ドキュメント変更を適切な場所へ案内する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "セットアップガイドは機能するが、新しいコントリビューターは変更提案の手順を見つけられない。チームは手順をどこに置くべきか。",
+      "choices": [
+        {
+          "label": "手順を LICENSE に追記する。",
+          "verdict": "avoid",
+          "outcome": "説明が法的条項の中に埋もれる。",
+          "explain": "ライセンス条件とコントリビューション手順は別の問いに答える。"
+        },
+        {
+          "label": "手順を CONTRIBUTING に記載し、README からリンクする。",
+          "verdict": "best",
+          "outcome": "コントリビューターはプロジェクト概要から手順を見つけられる。",
+          "explain": "概要ページから詳細なコントリビューション手順へ案内できる。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "ドキュメントチームはファイルパスごとにレビュー依頼を振り分けたい。メンテナーはどのファイルを確認すべきか。",
+      "choices": [
+        {
+          "label": "一致するパスと意図したチームが CODEOWNERS に記載されているか確認する。",
+          "verdict": "best",
+          "outcome": "メンテナーはレビュー振り分けルールを検証できる。",
+          "explain": "所有パターンはファイルをレビュー担当者に関連付ける。承認が必須かは、適用されるリポジトリルールによって決まる。"
+        },
+        {
+          "label": "レビュー担当者をセットアップ例だけに記載する。",
+          "verdict": "avoid",
+          "outcome": "名前は見えるが、パスルールは存在しない。",
+          "explain": "説明例だけではレビューの振り分けは設定されない。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **公開されていることをライセンスとみなす。** 再利用を意図する場合は、明示的なライセンスを公開します。
 - **セットアップの詳細をすべて README に記載する。** 紹介として読みやすく保ち、最新の技術ガイドへリンクします。
 - **CODEOWNERS だけで承認が必須になると思い込む。** 承認を必須にするには、リポジトリのレビュー保護を設定します。
 - **監視されていない窓口を記載したセキュリティポリシーを公開する。** 非公開の報告窓口が責任を持つチームに届くことを確認します。
 - **別のプロジェクトの貢献手順をそのままコピーする。** コマンドと要件が、このリポジトリの実際のワークフローに合っているか検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - README、LICENSE、CONTRIBUTING、CODEOWNERS、SECURITY の対象読者と目的を区別する。
 - CODEOWNERS はレビュー依頼を振り分け、リポジトリの設定は必須の承認を制御することを理解する。
 - ライセンス条件がなければ、公開されていても再利用の権利が認められない理由を特定する。
 - 脆弱性の報告ガイダンスには、一般的な貢献プロセスではなく SECURITY.md を対応付ける。
+:::
 
 ## まとめ
 

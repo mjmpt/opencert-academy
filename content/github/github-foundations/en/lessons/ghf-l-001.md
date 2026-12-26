@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional nonprofit deploys a small scheduling service used by five offices. After a rushed update changes how appointment reminders are sent, staff report missing notifications and the administrator cannot tell which file changed or how to restore the previous behavior. The team needs a reliable record of edits and a way to coordinate fixes without overwriting one another.
+:::
 
 ## What you need to know
 
@@ -86,19 +86,23 @@ The developer then shares the commit with the team's remote repository and opens
 
 For recovery, first determine the affected release and inspect the relevant change history. Reverting a change usually creates a new change that undoes its effect, preserving the audit trail. Rewriting history can remove or alter shared records, so it requires care and team agreement. The right recovery method depends on whether the change is already shared and on the repository's workflow. Never treat a destructive history operation as a routine incident shortcut.
 
-## Common pitfalls
+:::predict A release changed an address in a support guide. Two later commits fixed unrelated spelling errors. How can the reviewer recover the earlier address without losing those fixes?
+Compare the revisions around the address change, confirm the previous value with support and submit a focused correction. Replacing the whole guide with the older copy would discard the subsequent spelling fixes.
+:::
 
+:::warning Common pitfalls
 - **Treating a commit as a backup of the whole computer.** It only covers content tracked in that repository. Maintain appropriate backups for other data.
 - **Assuming version history proves approval.** Use review controls and change procedures to record authorization.
 - **Committing every file in the working directory.** Inspect status and staged differences so generated files, secrets, or unrelated work are not included.
 - **Confusing source history with runtime evidence.** Pair code history with deployment records, logs, and monitoring during an incident.
 - **Assuming local work is already shared.** A local commit remains local until it is pushed to a remote.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how history supports understanding and recovery of project changes.
 - Identify how distributed version control lets people work without a constant central connection.
 - Connect collaboration benefits to visible, reviewable changes rather than assuming version control grants approval.
+:::
 
 ## Summary
 

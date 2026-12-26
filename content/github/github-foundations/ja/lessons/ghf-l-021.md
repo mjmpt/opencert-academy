@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-021
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.5
+lang: ja
 title: 軽量なリポジトリ編集にはgithub.devを使用する
 summary: ブラウザーエディターとCodespacesを比較し、軽量なファイル編集にリモートコンピューティングが不要な場合を判断します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+  title: Using VS Code for the Web from GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The editor doesn’t clone the repository
+  - The editor doesn’t clone the repository
+- url: https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
+  title: What are GitHub Codespaces? (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - connect to your codespaces from your browser
+  - A codespace is a development environment that's hosted in the cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 リリースマネージャーがタブレットでプルリクエストを確認しているとき、デプロイガイドの誤字に気付きます。修正は短いMarkdownの編集で、ビルドやテストを実行する必要はありません。マネージャーはブラウザーで変更を準備したいと考えていますが、実際の開発作業にはそのエディターでは不十分となる場合を把握する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -62,20 +87,30 @@ Webエディターは、ドキュメント、小規模な構成変更、ソー�
 
 実用的な判断チェックリストでは、次のように問いかけます。コードの実行、ターミナルの使用、ネイティブ拡張機能のインストール、またはプロセスのデバッグが必要か。必要であれば、Codespacesまたはローカル開発環境を選びます。作業が閲覧または小規模な編集であれば、通常はgithub.devで十分です。次に、作業がコミットされ、レビュー済みかを確認します。これにより、エディターの利便性と変更管理を区別できます。
 
-## よくある落とし穴
+### 診断例: 作業に合わせてエディター境界を選ぶ
 
+リリースマネージャーがタブレットで行う作業は小さな Markdown 修正で、ビルドは必要ない。この軽量なブラウザー編集には github.dev が合う。同じ変更でも、テストスイートの実行、ローカルデータベースの確認、ランタイムツールチェーンの使用が必要なら、ブラウザーエディターだけではプロジェクトの完全な開発環境にならない。その作業では codespace か、別のサポート対象のローカル手順へ移るべきであり、編集を保存しただけで検証に合格したと考えてはならない。
+
+コミット前に編集したファイルを確認し、差分をレビューする。変更が小さくても、リポジトリのブランチと pull request の手順に従う。ブラウザー編集はセットアップの手間を減らすが、レビュー、チェック、リポジトリ権限を省略するものではない。編集の利便性と計算環境の必要性の違いを、チーム向け手順で明示する。
+
+:::predict 証拠: タブレットを使うマネージャーはデプロイガイドの誤字を1か所直す必要があり、ビルドやテストは不要である。2つ目のチケットでは、同じマネージャーにリポジトリのコマンドライン統合スイート実行を求めている。それぞれの作業にどのエディター環境が合うか。
+軽量なブラウザー編集だけで済む Markdown 修正には github.dev を使う。プロジェクトのランタイムとコマンドライン実行を必要とする統合スイートには、codespace または別のサポート対象開発環境を使う。各変更をリポジトリポリシーに従ってレビューし、検証する。
+:::
+
+:::warning よくある落とし穴
 - ターミナルが必要な作業にgithub.devを選ぶ。実行にはCodespacesまたはローカル環境を使用します。
 - ブラウザーでの編集は自動的にコミットされると思い込む。差分を確認してコミットします。
 - コミットする前にタブを閉じる。ブラウザーのローカルストレージは、保存済みのリポジトリコミットの代わりにはなりません。
 - デスクトップ向けの拡張機能がすべてブラウザーで動作すると期待する。拡張機能がWeb実行に対応しているか確認します。
 - Codespaceを単なるエディターとして扱う。リモートのコンピューティングリソースとターミナルも提供します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 軽量な編集やリポジトリの閲覧にはgithub.devを選ぶ。
 - ターミナル、コンピューティングリソース、ビルド、実行、デバッグが必要な作業にはCodespacesを選ぶ。
 - ブラウザーでの作業は、コミットされるまでローカルに保存されることを理解する。
 - 起動速度と拡張機能のサポートを、Codespacesで利用できるコンピューティングリソースと比較する。
+:::
 
 ## まとめ
 

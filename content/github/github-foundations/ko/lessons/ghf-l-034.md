@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-034
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.4
+lang: ko
 title: 통제된 확장 지점으로서의 GitHub Marketplace
 summary: Marketplace는 팀이 GitHub 확장을 찾도록 도와줍니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace-for-apps
+  title: About GitHub Marketplace for apps
+  checked: '2026-12-13'
+  expect:
+  - GitHub Marketplace connects you to developers who want to extend and improve their GitHub workflows
+- url: https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-github-marketplace-for-your-organizations
+  title: Installing a GitHub App from GitHub Marketplace for your organizations
+  checked: '2026-12-13'
+  expect:
+  - During the installation process, GitHub will tell you which permissions the GitHub App requested
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소프트웨어 운영팀이 GitHub Marketplace에서 코드 스캔 통합 기능을 찾으려고 합니다. 보안 책임자는 해당 통합 기능이 어떤 저장소에 접근할 수 있고 누가 설치를 승인하는지 묻습니다. 팀은 Marketplace를 도구를 찾는 방법으로, 설치 절차를 접근 권한을 결정하는 과정으로 이해해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -62,18 +85,22 @@ Marketplace는 구매와 설정을 익숙한 워크플로에 포함할 수도 �
 
 OAuth 앱의 경우 권한 부여 단계에서 요청된 범위 안에서 사용자를 대신해 작업할 수 있는 권한을 앱에 부여합니다. 앱은 권한 부여 없이 설치될 수 있고, 설치 없이 권한이 부여될 수도 있습니다. 통합 요청을 조사할 때 이 차이를 명확히 구분하세요. 통합 기능에 어떤 리소스가 필요한지, 설치 방식으로 작동하는지 사용자 방식으로 작동하는지 물어보세요. 이렇게 하면 모든 Marketplace 설정 화면이 같은 권한 모델을 사용한다고 오해하지 않을 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 증거: 제안된 pull request assistant는 코드를 읽고 검토 댓글을 써야 합니다. listing은 명시된 제품 요구 없이 organization 구성원 및 repository 관리 접근 권한도 요청합니다. 시범 범위는 repository 세 곳입니다. 적절한 설치 결정은 무엇입니까?
+답변: publisher를 확인하고 구체적인 근거나 더 좁은 권한 구성을 요청할 때까지 보류한 뒤 지원된다면 승인된 설치를 시범 repository 세 곳에만 제한합니다. Marketplace에 있다는 이유로 보안 인증을 받은 것으로 보지 마세요.
+:::
 
+:::warning 흔히 발생하는 문제
 - **목록에 있으면 안전하다고 가정합니다.** 설치 전에 게시자와 권한을 검토하세요.
 - **기본적으로 모든 저장소에 권한을 부여합니다.** 가능하면 작업에 필요한 범위로 접근을 제한하세요.
 - **설치와 사용자 권한 부여를 혼동합니다.** 각 접근 단계를 별도로 검토하세요.
 - **통합 기능의 담당자를 지정하지 않습니다.** 팀과 검토 날짜를 지정하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Marketplace를 GitHub Apps와 Actions의 카탈로그로 식별합니다.
 - 앱 설치와 권한 부여를 구분합니다.
 - 저장소 범위와 요청된 권한을 평가합니다.
+:::
 
 ## 요약
 

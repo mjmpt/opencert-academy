@@ -1,14 +1,44 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-009
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.2
+lang: ja
 title: 再現可能な初期構成でリポジトリを作成する
 summary: リポジトリの所有者、公開範囲、初期化方法、テンプレート設定を選び、新しいプロジェクトに保守しやすい出発点を用意します。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+  title: Creating a new repository
+  checked: '2026-12-13'
+  expect:
+  - You can create a new repository on your personal account or any organization where you have sufficient permissions
+  - You can create a new repository on your personal account or any organization where you have sufficient permissions
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+  - Branches created from a template have unrelated histories
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository
+  title: Managing branches in your repository
+  checked: '2026-12-13'
+  expect:
+  - Whenever you propose a change in Git, you create a new branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 非営利のテクノロジーグループが、異なるボランティアチームが保守する複数の小規模サービスを立ち上げます。現在、新しいリポジトリごとにデフォルトブランチが異なり、ドキュメントがなく、初期ファイルにも一貫性がありません。メンテナーは、各プロジェクトの履歴と所有権を独立させたまま、新しいプロジェクトを同じ有用な構成で開始したいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -53,20 +83,24 @@ Webでの作成手順では、管理者が所有者、リポジトリ名、説�
 
 Create repositoryをクリックする前に、所有者、名前、公開範囲、テンプレートまたはインポートの選択、初期ファイル、インポート時のハッシュアルゴリズムを確認します。作成後は、デフォルトブランチ、権限、リポジトリ設定を確認します。この短い確認により、リポジトリが空のうちに誤りを見つけられ、ファイルの公開や誤ったブランチを前提とした自動化の構築を防ぎやすくなります。
 
-## よくある落とし穴
+:::predict 4つのチームが、同じ初期ディレクトリ構成とコントリビューションガイドを持つ独立したリポジトリを必要としている。各チームがスクリーンショットから構成を作り直すべきか。
+承認済みテンプレートリポジトリを使い、新しい各リポジトリの所有者と公開範囲を確認する。コントリビューターを招待する前に、生成されたファイルを調べる。共通の初期構成を使っても、各プロジェクトには個別のアクセス判断が残る。
+:::
 
+:::warning よくある落とし穴
 - **上流プロジェクトへの貢献にテンプレートを選ぶ。** テンプレートでは無関係な履歴が作成されます。上流との共同作業を行う場合はフォークを使います。
 - **テンプレートでは常にデフォルトブランチだけがコピーされると思い込む。** 作成者はすべてのブランチを含めることもできます。
 - **インポートに重複ファイルを事前入力する。** 既存の履歴と、新たに初期化されたREADMEまたはライセンスファイルが競合する可能性があります。
 - **内容を確認せずにリポジトリの公開範囲を変更する。** パブリック公開にすると、インターネット上の誰もがリポジトリにアクセスできます。
 - **ブランチを個別の権限境界として扱う。** リポジトリの権限とルールは、引き続きすべてのブランチに適用されます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 再利用可能な初期構成にはテンプレートを、上流プロジェクトへの貢献にはフォークを選びます。
 - テンプレートから生成されたリポジトリは、無関係な履歴を持つことを説明します。
 - リポジトリ作成時の重要な判断として、所有者、名前、公開範囲、初期化、インポートの互換性を特定します。
 - ブランチを並行作業として、デフォルトブランチを設定可能なリポジトリのメタデータとして説明します。
+:::
 
 ## まとめ
 

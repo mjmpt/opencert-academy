@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-004
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.4
+lang: es
 title: Elija el límite de cuenta de GitHub que se ajuste al equipo
-summary: Compare las cuentas de usuario, organización y empresa para ubicar la identidad, la propiedad compartida y la administración
-  en el nivel adecuado.
+summary: Compare las cuentas de usuario, organización y empresa para ubicar la identidad, la propiedad compartida y la administración en el nivel
+  adecuado.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts
+  title: Types of GitHub accounts
+  checked: '2026-12-13'
+  expect:
+  - Every person who uses GitHub signs in to a user account
+  - an enterprise account allows central management of multiple organizations
+- url: https://docs.github.com/en/get-started/learning-about-github/githubs-plans
+  title: GitHub's plans
+  checked: '2026-12-13'
+  expect:
+  - GitHub Enterprise includes two deployment options
+  - GitHub Free for organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa regional de ingeniería tiene ocho grupos de productos, cada uno con sus propios repositorios, propietarios y proceso de lanzamiento. El director de seguridad necesita políticas y facturación centralizadas para esos grupos, mientras que los desarrolladores necesitan que sus contribuciones individuales se atribuyan correctamente. El administrador de la plataforma debe identificar qué tipos de cuenta proporcionan cada límite antes de trasladar los repositorios.
+:::
 
 ## Lo que necesita saber
 
@@ -65,21 +90,71 @@ Una empresa de ingeniería ha crecido mediante adquisiciones. Cada división ya 
 | Enterprise Server | Implementación Enterprise autoalojada | Administradores del cliente | La empresa opera la infraestructura de GitHub |
 | Enterprise Cloud | Implementación Enterprise alojada por GitHub | Administradores de GitHub y del cliente | La organización utiliza controles Enterprise alojados |
 
-## Errores comunes
+:::predict Tres equipos necesitan que un proyecto tenga un propietario compartido aunque se vaya quien lo mantiene ahora. Cada persona contribuidora necesita una identidad individual. ¿Qué cuenta debe ser propietaria de los repositorios?
+Usa una organización para la propiedad compartida y concede acceso a las personas mediante sus propias cuentas. Mantén separadas las identidades individuales para que una salida cambie la pertenencia, no la propiedad del proyecto.
+:::
 
+```oca-lab
+{
+  "id": "ghf-004-review",
+  "type": "branch",
+  "title": "Planificar la propiedad para otro equipo",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un proyecto nuevo debe durar más que su primera persona mantenedora. Dos equipos lo administrarán juntos. ¿Dónde deben crearlo?",
+      "choices": [
+        {
+          "label": "Crea el repository en su organización compartida.",
+          "verdict": "best",
+          "outcome": "El grupo conserva la propiedad.",
+          "explain": "Los equipos pueden gestionar el acceso sin depender del repository de una sola persona empleada.",
+          "next": "second"
+        },
+        {
+          "label": "Usa el repository personal de la primera persona mantenedora y comparte la contraseña.",
+          "verdict": "avoid",
+          "outcome": "El proyecto depende de una credencial personal compartida.",
+          "explain": "Ese acuerdo oculta quién realiza cada acción y complica las salidas."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Una persona contratista termina su asignación. El resto del equipo debe continuar trabajando. ¿Qué debe revisar quien tiene la propiedad?",
+      "choices": [
+        {
+          "label": "Revisa el acceso directo y de equipo de la persona contratista y elimina los permisos que ya no necesite.",
+          "verdict": "best",
+          "outcome": "La revisión se limita a la persona que se va.",
+          "explain": "Las cuentas individuales permiten cambiar el acceso sin sustituir el proyecto."
+        },
+        {
+          "label": "Traslada el repository a la cuenta personal de la siguiente persona mantenedora.",
+          "verdict": "avoid",
+          "outcome": "El traslado crea otra dependencia de propiedad individual.",
+          "explain": "Un cambio de personal no obliga a abandonar la propiedad compartida."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Tratar una organización como un inicio de sesión. Las personas inician sesión con sus propias cuentas de usuario, y sus acciones siguen atribuyéndose a esas cuentas.
 - Usar una cuenta de empresa como propietaria del repositorio. Las organizaciones son propietarias de los repositorios del equipo; la cuenta de empresa administra varias organizaciones de forma centralizada.
 - Suponer que los usuarios administrados se comportan como las cuentas personales. Confirme si se necesitan contribuciones externas y publicación pública.
 - Suponer que todos los planes incluyen todas las funciones Enterprise. Consulte la documentación actual del plan y de la implementación.
 - Otorgar el rol de propietario de organización a todos los líderes de equipo. Use los roles de organización y los equipos para asignar solo el acceso administrativo necesario.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga las responsabilidades de las cuentas de usuario, organización y empresa.
 - Elija una organización cuando un equipo necesite propiedad compartida y administración del acceso.
 - Reconozca las cuentas de empresa como la capa de administración central de varias organizaciones.
 - Compare Enterprise Cloud y Enterprise Server en el nivel de implementación.
 - Identifique por qué las restricciones de los usuarios administrados afectan la colaboración externa.
+:::
 
 ## Resumen
 

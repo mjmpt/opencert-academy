@@ -1,14 +1,51 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-029
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.4
+lang: ja
 title: リポジトリの公開範囲と重要なブランチを保護する
 summary: リポジトリの公開範囲を変更した場合の影響を評価し、レビュー要件をブランチ保護またはルールセットと組み合わせます。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories
+  title: About repositories
+  checked: '2026-12-13'
+  expect:
+  - Public repositories are accessible to everyone
+  - Private repositories are only accessible
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
+  title: Setting repository visibility
+  checked: '2026-12-13'
+  expect:
+  - public forks
+  - automatically unpublished
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/about-rulesets
+  title: About rulesets
+  checked: '2026-12-13'
+  expect:
+  - all applicable rules are enforced
+  - most restrictive version
+- url: https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches
+  title: About protected branches
+  checked: '2026-12-13'
+  expect:
+  - passing status checks
+  - linear commit history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療ソフトウェアチームは、古いテストフィクスチャを含むリポジトリが公開状態になっていることに気付きました。このフィクスチャは内部利用を想定したものでした。また、このリポジトリではデフォルトブランチへの直接プッシュが可能なため、レビュー担当者はプルリクエストのチェックを信頼できません。チームは、1つの設定で両方の問題が解決すると決めつけずに、アクセスを是正し、レビュー手順を確立する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,22 +103,73 @@ Review before save:
 | リポジトリルールセット | リポジトリの対象に名前付きルール群を適用する | 対象の選択、適用ステータス、バイパスリスト、その他の適用対象ルール |
 | 組織ルールセット | 選択したリポジトリ全体にベースラインを適用する | リポジトリの選択、リポジトリレベルのルールとの相互作用 |
 
-## よくある落とし穴
+:::predict 証拠: 公開リポジトリには社内テスト用フィクスチャがあり、`main` への直接 push が許可されている。所有者はそのフィクスチャを公開すべきでなかったと確認した。チームが対処すべき別々の制御は何か。また、可視性だけを変えても修復できないことは何か。
+回答: 露出したフィクスチャはインシデント手順に従って扱い、影響を評価した後でリポジトリの可視性を変更する。その後、pull request と必須チェックのルールで `main` を保護する。可視性を変えても、コミット済みの認証情報は無効化されず、すでに取得されたコピーも消えない。
+:::
 
+```oca-lab
+{
+  "id": "ghf-l-029-repository-boundary",
+  "type": "branch",
+  "title": "リポジトリの露出とレビュー制御を修正する",
+  "prompt": "合成したリポジトリ証拠を使い、閲覧対象の制御とブランチ変更の制御を切り分ける。",
+  "start": "exposure",
+  "nodes": {
+    "exposure": {
+      "prompt": "公開リポジトリに社内テスト用フィクスチャがある。所有者は公開を意図していなかったと確認した。可視性を変更する前と変更中に何をすべきか。",
+      "choices": [
+        {
+          "label": "すぐにリポジトリをプライベートへ切り替え、`main` のページからフィクスチャが見えなくなったのでインシデントを閉じる。",
+          "verdict": "avoid",
+          "outcome": "フォーク、コピー済みデータ、認証情報、接続サービスは未確認のまま残る可能性がある。",
+          "explain": "可視性変更には影響分析が必要で、過去のアクセスを取り消すことはできない。"
+        },
+        {
+          "label": "インシデント手順に沿って証拠を保全し、フィクスチャと履歴の露出を評価する。その後、所有者が可視性を変更し、フォーク、ログ、Pages、影響した認証情報を確認する。",
+          "verdict": "best",
+          "outcome": "チームは、過去の露出と現在の閲覧対象をインシデントの別々の部分として扱う。",
+          "explain": "可視性変更で今後のリポジトリアクセスは制限できるが、過去のアクセスを取り消したり認証情報を無効化したりはできない。",
+          "next": "branch-control"
+        }
+      ]
+    },
+    "branch-control": {
+      "prompt": "露出への対応後も `main` への直接 push が可能であり、チームはマージ前に CI 検証を必須にしたい。2つ目の問題に適する制御は何か。",
+      "choices": [
+        {
+          "label": "pull request、レビュー、安定した CI チェックを必須にするブランチ保護ルールまたは適用可能な ruleset を追加し、ブロックされる変更と条件を満たす変更の両方をテストする。",
+          "verdict": "best",
+          "outcome": "デフォルトブランチに明示的なレビューと検証の経路ができる。",
+          "explain": "ブランチ制御はブランチへ入る変更を管理し、リポジトリ可視性は誰が内容にアクセスできるかを管理する。"
+        },
+        {
+          "label": "リポジトリをプライベートにすれば危険な直接 push は防げるため、ブランチを開いたままにする。",
+          "verdict": "avoid",
+          "outcome": "認可された書き込みユーザーは、意図したレビュー条件がなくても push できる。",
+          "explain": "可視性とブランチ保護は別の問題を解決する。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **プライベート設定で公開済みの情報をなかったことにできると考える。** 認証情報をローテーションし、コピー、フォーク、ログ、インシデント対応上の義務を個別に評価してください。
 - **Pages や DNS を確認せずに公開範囲を変更する。** 変更前に、公開済みサイトとカスタムドメインを確認してください。
 - **ソースと一緒にパブリックフォークもプライベートになると思い込む。** 既存のパブリックフォークは公開状態のままで、新しいネットワークに切り離されます。
 - **`main`に一致しないパターンでブランチを保護する。** 実際に使われている正確なブランチ名でパターンをテストしてください。
 - **適用される複数のルールセットのうち1つしか確認しない。** 要件は集約されるため、有効なすべてのルールとブランチ保護をまとめて評価してください。
 - **一度も報告されないステータスチェックを必須にする。** 適用前に、テスト用プルリクエストにチェック名が表示されることを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - パブリック、プライベート、エンタープライズ内部公開のリポジトリの公開範囲を説明する。
 - 公開範囲をどちらの方向に変更した場合にも生じる運用上の影響を把握する。
 - 指定されたワークフローに対し、レビュー、チェック、直線的な履歴、署名付きコミットなどのブランチ要件を選択する。
 - 適用されるブランチ保護ルールが1つであることと、複数のルールセットを重ねて適用できることを区別する。
 - 保護されたブランチを対象とするすべてのルールの複合的な効果を評価する。
+:::
 
 ## まとめ
 

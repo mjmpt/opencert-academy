@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A city transport agency finds a small open-source tool that converts service alerts into accessible formats. An analyst wants to help improve a confusing setup guide, while an engineer has identified a reproducible defect. The project has public issues and contribution guidance, but neither employee has worked with its maintainers before.
+:::
 
 ## What you need to know
 
@@ -83,16 +83,19 @@ The maintainer can inspect the diff and test evidence. If the proposed behavior 
 | Discussion | Exploring a question or proposal | Community feedback and direction |
 | Pull request | Reviewing a proposed change | Maintainer decision on a specific diff |
 
-## Common pitfalls
+:::predict Evidence: a code review app is requested for three pilot repositories, but its installation screen also offers all repositories and the app asks for organization member access unrelated to reporting findings. What should the reviewer resolve before installation?
+Answer: confirm the app’s publisher and purpose, ask why the member permission is needed, and select only the pilot repositories if supported. Pause approval until requested permissions match a documented function.
+:::
 
+:::warning Common pitfalls
 - **Choosing by stars alone.** Evaluate maintenance, license, security, and operational fit.
 - **Posting secrets in a reproduction.** Sanitize logs, sample data, and configuration before sharing.
 - **Opening a pull request without reading contribution guidance.** Follow the project’s preferred process and checks.
 - **Using an issue for every question.** Check whether Discussions or existing documentation is the better place.
 - **Assuming a proposed patch is accepted work.** Maintainers decide whether and when to merge contributions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match discovery tools to broad exploration, targeted search, and saving repositories.
 - Distinguish issues, discussions, and pull requests by their purpose.
 - Describe how a fork can provide a separate copy for a proposed contribution.
@@ -102,6 +105,7 @@ The maintainer can inspect the diff and test evidence. If the proposed behavior 
 A public project is not a request queue that an organization controls. Maintainers set priorities, define contribution requirements, and decide whether a proposal belongs in the project. A company can still plan around a dependency by maintaining a tested fallback, allocating engineering time, or choosing a different component. Clear communication helps maintainers understand impact, but urgency inside one organization does not automatically change the project roadmap.
 
 When a contribution is accepted, keep the internal record linked to the upstream pull request and release that contains it. This makes later upgrades easier to trace. If maintainers suggest a different design, compare the alternative against the original need rather than insisting on the first implementation. The purpose is to solve a user or operational problem in a way that fits the project, while retaining local controls for testing and deployment.
+:::
 
 ## Summary
 

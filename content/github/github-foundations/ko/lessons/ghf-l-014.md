@@ -1,14 +1,44 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-014
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.2
+lang: ko
 title: 이슈 참조, 템플릿, 필터, 담당자를 사용해 작업을 연결하기
 summary: 풀 리퀘스트를 이슈에 연결하고 일관된 접수, 검색, 담당 관행을 사용해 저장소 작업을 쉽게 찾을 수 있도록 하세요.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/filtering-and-searching-issues-and-pull-requests
+  title: Filtering and searching issues and pull requests (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - filter, sort, and search issues and pull requests
+  - issues and pull requests that are assigned to you
+- url: https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository
+  title: Configuring issue templates for your repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - issue templates for your repository
+  - customize the templates that are available for contributors to use when they open new issues
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests to other GitHub users (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working on specific issues and pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 소프트웨어 회사는 하나의 저장소에서 버그 보고서, 문서 수정, 기능 요청을 받습니다. 이슈 대기열에는 내용이 불완전한 보고서와 담당자가 지정되지 않은 작업이 많습니다. 검토자는 풀 리퀘스트가 어떤 티켓을 처리하는지 파악하기 어려운 경우가 많고, 엔지니어들은 같은 목록을 계속 수동으로 검색합니다. 저장소 관리자는 모든 편의 기능을 경직된 절차로 만들지 않으면서 일관된 접수 방식과 보고부터 구현까지 이어지는 명확한 경로를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -59,21 +89,71 @@ GitHub는 열린 항목, 현재 사용자가 만든 항목, 현재 사용자에�
 
 병합한 후 의도한 이슈의 상태가 변경되었는지, PR에 예상한 기본 브랜치가 표시되는지 확인하세요. PR의 대상이 기본 브랜치가 아니라 릴리스 브랜치라면 기본 브랜치에 병합된 PR과 종료 동작이 같다고 가정하지 마세요. 작업이 일부만 완료된 경우 후속 이슈를 만들고 원래 맥락을 참조하세요. 이렇게 하면 이후 검색과 감사에서 종료 상태의 의미가 명확해집니다.
 
-## 흔히 발생하는 문제
+:::predict issue는 Priya에게 배정되었지만 reviewer는 어떤 변경 제안이 이를 해결하는지 알 수 없습니다. 작성자는 pull request에 무엇을 추가해야 합니까?
+pull request에서 issue를 참조하고 변경 사항이 어떤 수락 기준을 다루는지 설명합니다. 배정은 담당자를 나타내지만 구현을 식별하지는 않습니다.
+:::
 
+```oca-lab
+{
+  "id": "ghf-014-review",
+  "type": "branch",
+  "title": "수정 사항을 보고와 연결하기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "세 issue 보고서에 같은 오류에 대한 서로 다른 세부 정보가 있습니다. 이후 접수를 개선하려면 무엇을 할 수 있습니까?",
+      "choices": [
+        {
+          "label": "양식은 그대로 두고 모든 issue를 같은 사람에게 배정합니다.",
+          "verdict": "avoid",
+          "outcome": "보고서에 핵심 세부 정보가 계속 빠질 수 있습니다.",
+          "explain": "소유권 지정은 누락된 재현 데이터를 제공하지 않습니다."
+        },
+        {
+          "label": "영향받는 버전, 재현 단계, 관측 결과를 요청하는 template를 추가합니다.",
+          "verdict": "best",
+          "outcome": "이후 보고서에는 비교 가능한 세부 정보가 요청됩니다.",
+          "explain": "template는 기여자가 보고서를 제출하는 시점에 증거를 요청할 수 있습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "제안된 수정은 issue에 남은 작업 두 개 중 하나만 다룹니다. 작성자는 어떻게 설명해야 합니까?",
+      "choices": [
+        {
+          "label": "완료 keyword를 사용하고 issue 전체가 해결되었다고 설명합니다.",
+          "verdict": "avoid",
+          "outcome": "남은 작업이 활성 추적에서 사라질 수 있습니다.",
+          "explain": "제안된 변경은 명시된 작업 일부만 다룹니다."
+        },
+        {
+          "label": "issue를 연결하고 어떤 작업이 남아 있는지 밝힙니다.",
+          "verdict": "best",
+          "outcome": "reviewer는 진행 상황과 완료를 구분할 수 있습니다.",
+          "explain": "참조는 모든 요구 사항이 끝났다고 주장하지 않고 맥락을 제공합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **종속성에 종료 키워드 사용.** 이슈를 열린 상태로 유지해야 한다면 일반 참조를 사용하세요.
 - **링크가 정확성을 검증한다고 가정.** 요청된 결과, 변경 내용, 검증을 각각 검토하세요.
 - **템플릿을 너무 길게 작성.** 분류나 조사에 영향을 주는 정보만 요청하세요.
 - **누군가 수락하기 전에 작업 할당.** 접수 항목을 미할당 상태로 두거나 범위가 명확한 분류 담당자를 지정하세요.
 - **필터를 상태 변경과 혼동.** 검색과 정렬은 보기를 바꾸지만 실제 작업 상태는 바꾸지 않습니다.
 - **PR 참조를 권한 부여로 취급.** 검토 또는 병합 권한은 저장소 액세스 규칙에 따라 결정됩니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - PR이 이슈를 참조하거나 종료하는 방식을 설명합니다.
 - 템플릿은 일관된 이슈 접수에, 필터는 관련 레코드 검색에 연결합니다.
 - 담당자와 검토자, 구독자, 협력자 권한을 구분합니다.
 - 검색 결과가 쿼리와 저장소 범위에 따라 달라짐을 이해합니다.
+:::
 
 ## 요약
 

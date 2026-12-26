@@ -32,9 +32,9 @@ status: draft
 exam_version: Skills measured as of January 2026
 ---
 
-## Scenario
-
+:::brief Scenario
 A nonprofit’s platform team receives recurring reports about inaccessible documentation and broken links. Maintainers spend time retyping the same request for reproduction steps, while several issues have no visible owner. The team wants consistent first responses and clear responsibility, while preserving a human review of each report.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,78 @@ In a project, the coordinator can display the Assignees field in a table or grou
 
 The team periodically reviews saved replies and assignment practices. Remove obsolete instructions, revise links that have moved, and confirm that the text still reflects the current reporting process. During triage, check that active issues have an owner and that resolved issues no longer appear as active responsibility. These small habits keep the shortcuts helpful instead of creating misleading records.
 
-## Common pitfalls
+### Worked diagnostic: make a reusable reply invite evidence
 
+A saved reply is selected and posted by a maintainer; it is not an automatic decision about a report. For recurring accessibility and broken-link reports, ask for the affected page, browser, reproduction steps, and expected result in neutral language. Then add one sentence tailored to the report so the reporter knows which detail is missing. Do not label the report invalid before reading it or promise a response time that may not apply in every repository.
+
+Assignment is a separate handoff. Choose a primary owner who has context and capacity to investigate, and use reviewers or team processes for approval obligations. An assignee does not automatically approve a change. If a project groups items by assignee, keep ownership current when work moves so the view remains useful.
+
+:::predict Evidence: a report says only “the docs are broken,” and the maintainer has a saved reply requesting the page, browser, steps, and expected result. The issue also has no owner. What is the appropriate response and handoff?
+Use the saved reply as a draft, tailor it to the report, and request the missing reproduction details without declaring the report invalid. Assign a suitable primary owner to coordinate follow-up. Keep review and approval duties separate from assignment.
+:::
+
+```oca-lab
+{
+  "id": "ghf-024-saved-reply-and-owner",
+  "type": "branch",
+  "title": "Use a saved reply and assign clear follow-up",
+  "prompt": "Synthetic issue: a reporter writes “the docs are broken” without a page, browser, reproduction steps, or expected result. The issue has no assignee. The maintainer has a neutral saved reply that requests those details. Choose the response, then the ownership step.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "How should the maintainer use the saved reply?",
+      "choices": [
+        {
+          "label": "Post it unchanged and mark the report invalid before reading more.",
+          "verdict": "avoid",
+          "outcome": "A saved reply is reusable text, not an automatic decision about report validity.",
+          "explain": "Tailor the comment to the specific report."
+        },
+        {
+          "label": "Use it as a draft, tailor it, and request the missing evidence neutrally.",
+          "verdict": "best",
+          "outcome": "This preserves consistency while responding to the reporter’s actual case.",
+          "explain": "A maintainer chooses and can edit a saved reply.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "What should happen with ownership?",
+      "choices": [
+        {
+          "label": "Assign every possible contributor and treat assignment as approval.",
+          "verdict": "avoid",
+          "outcome": "Too many assignees can obscure ownership, and assignment does not provide approval.",
+          "explain": "Use reviewers and team process for review obligations."
+        },
+        {
+          "label": "Assign a suitable primary owner to coordinate investigation and keep approval duties separate.",
+          "verdict": "best",
+          "outcome": "An assignee makes responsibility visible without claiming approval authority.",
+          "explain": "Choose someone with context and capacity."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Posting a saved reply without reading the report.** Edit the text so it requests only missing information and addresses the actual issue.
 - **Treating a saved reply as an automated decision.** A person selects and posts it, so it should not imply a decision that has not been made.
 - **Asking reporters for credentials.** Request reproducible details while keeping secrets and private account information out of comments.
 - **Assigning someone as a proxy for approval.** Assignees indicate work ownership; review and approval follow their own process.
 - **Adding every possible collaborator as an assignee.** Keep responsibility legible and use team conventions for shared work.
 - **Leaving an inactive owner on an issue.** Update assignment when ownership changes so project views remain useful.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how saved replies reduce repetitive typing while remaining editable comments.
 - Recognize that saved replies belong to the user account and can be reused across repositories.
 - Identify assignment as a way to clarify who is working on an issue or pull request.
 - Distinguish ownership from review approval and from a guarantee of progress.
+:::
 
 ## Summary
 

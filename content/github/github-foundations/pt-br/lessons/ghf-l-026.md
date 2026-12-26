@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-026
+exam: github-foundations
+objective_ids:
+- ghf-6.1
+lang: pt-br
 title: Proteja o acesso à conta com 2FA e chaves de acesso
 summary: Escolha e mantenha métodos de autenticação de dois fatores e chaves de acesso enquanto planeja a recuperação.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa
+  title: Securing your account with two-factor authentication (2FA) (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can set up your account on GitHub to require an authentication code in addition to your password when you sign in.
+  - You can set up a variety of recovery methods to access your account if you lose your two-factor authentication credentials.
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication
+  title: Configuring two-factor authentication (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Passkeys allow you to sign in securely to GitHub in your browser
+  - passkeys satisfy both password and 2FA requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## Cenário
-
+:::brief Cenário
 O engenheiro de versões de uma organização sem fins lucrativos tem uma conta do GitHub que pode publicar versões assinadas e administrar vários repositórios. O engenheiro ativou um aplicativo autenticador em um telefone que agora será substituído e pergunta se uma chave de acesso pode simplificar o início de sessão sem criar um risco de recuperação da conta. Você precisa explicar os fatores, as opções de inscrição e os preparativos para recuperação antes que o dispositivo antigo seja apagado.
+:::
 
 ## O que você precisa saber
 
@@ -54,20 +79,77 @@ Depois que as verificações forem aprovadas, remova o autenticador do telefone 
 
 Em um incidente envolvendo um telefone perdido, use um método registrado que ainda esteja disponível ou um código de recuperação. Se nenhum estiver disponível, siga as instruções de recuperação de conta do GitHub. Os proprietários da organização não devem pedir ao usuário que envie códigos de recuperação pelo chat. Eles devem revisar a associação à organização e o acesso aos repositórios após a recuperação da conta, especialmente se houver indícios de que o dispositivo ou a sessão foi comprometido.
 
-## Erros comuns
+### Diagnóstico trabalhado: manter um caminho de recuperação funcional ao trocar de dispositivo
 
+A pessoa engenheira ainda consegue entrar com o telefone antigo, então mantenha esse método funcional enquanto configura o substituto. Confirme que os códigos de recuperação estão disponíveis em um local protegido aprovado, configure o novo fator compatível e teste-o em uma sessão separada do navegador. Só retire o autenticador antigo depois que o novo acesso e o caminho de recuperação funcionarem. Gerar novos códigos de recuperação substitui o conjunto anterior, então atualize a cópia protegida se essa operação for necessária.
+
+Depois, verifique separadamente as ferramentas do repositório. A inscrição em 2FA pelo navegador não configura autenticação SSH, e operações Git por HTTPS usam um token de acesso pessoal aprovado em vez da senha da conta. Não envie códigos de recuperação por chat nem os coloque em uma issue. Se a configuração do novo dispositivo falhar, mantenha o método antigo funcional e resolva a inscrição antes de apagar ou substituir o telefone.
+
+:::predict Evidência: a pessoa engenheira ainda entra com o telefone antigo, mas não testou o autenticador substituto. O telefone está programado para ser restaurado hoje. Qual sequência reduz o risco de bloqueio?
+Antes de restaurar o telefone antigo, confirme os códigos de recuperação protegidos, inscreva o método substituto e teste um novo acesso em uma sessão separada. Retire o autenticador antigo somente depois de confirmar o novo método e o caminho de recuperação. Se a configuração falhar, preserve o método funcional atual e resolva o problema primeiro.
+:::
+
+```oca-lab
+{
+  "id": "ghf-026-safe-authenticator-replacement",
+  "type": "branch",
+  "title": "Substituir um autenticador sem perder a recuperação",
+  "prompt": "Caso sintético de conta: a pessoa engenheira de lançamento ainda consegue entrar com o telefone antigo, não testou o autenticador substituto e planeja restaurar o telefone antigo hoje. Escolha a primeira ação e depois a verificação segura de conclusão.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O que deve acontecer antes de restaurar o telefone antigo?",
+      "choices": [
+        {
+          "label": "Exclua o autenticador atual e confie na recuperação da conta se necessário.",
+          "verdict": "avoid",
+          "outcome": "Remover o único método testado antes de confirmar o acesso substituto pode causar bloqueio.",
+          "explain": "Mantenha um método funcional durante a inscrição."
+        },
+        {
+          "label": "Confirme os códigos de recuperação protegidos e inscreva o novo método enquanto o antigo ainda funciona.",
+          "verdict": "best",
+          "outcome": "O método atual permanece disponível enquanto o acesso substituto é estabelecido.",
+          "explain": "A recuperação faz parte da inscrição, não é uma reflexão posterior.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O que confirma que é seguro retirar o autenticador antigo?",
+      "choices": [
+        {
+          "label": "Teste um novo acesso pelo navegador com o método novo e confirme que o caminho de recuperação continua acessível.",
+          "verdict": "best",
+          "outcome": "Um novo acesso bem-sucedido e uma opção de recuperação protegida reduzem o risco de bloqueio.",
+          "explain": "Teste antes de remover o método antigo."
+        },
+        {
+          "label": "Presuma que a configuração está concluída porque o dispositivo exibiu uma solicitação de passkey.",
+          "verdict": "avoid",
+          "outcome": "Ver uma solicitação não confirma inscrição nem acesso bem-sucedidos.",
+          "explain": "Verifique o caminho real de acesso."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Remover primeiro o fator antigo.** Inscreva e teste o substituto antes de desativar um método que ainda funciona.
 - **Tratar uma chave de acesso como plano de recuperação.** A perda do dispositivo ainda pode exigir um método de backup ou a recuperação da conta.
 - **Guardar os códigos de recuperação junto ao dispositivo.** Armazene-os em um local protegido, com controles de acesso separados.
 - **Confundir a 2FA do navegador com a autenticação do Git.** Use um token para HTTPS ou uma chave SSH para operações SSH.
 - **Presumir que o SMS funciona em todos os lugares.** Verifique os países compatíveis e prefira um método confiável para a situação do usuário.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Explique como a 2FA adiciona uma prova além da senha.
 - Reconheça os tipos de fator disponíveis e a função das chaves de acesso.
 - Planeje a recuperação antes de substituir ou perder um dispositivo autenticador.
 - Diferencie o início de sessão no navegador da autenticação por token HTTPS e SSH.
+:::
 
 ## Resumo
 

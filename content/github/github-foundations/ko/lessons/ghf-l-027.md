@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ko
 id: ghf-l-027
+exam: github-foundations
+objective_ids:
+- ghf-6.2
+lang: ko
 title: 적절한 리포지토리 역할과 조직 역할 지정
 summary: 리포지토리 역할과 조직 역할을 구분하여 작업에 맞는 GitHub 액세스 권한을 부여합니다.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - From least access to most access, the roles for an organization repository are
+  - Organization owners can set base permissions that apply to all members
+- url: https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization
+  title: Roles in an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Organization-level roles are sets of permissions that can be assigned to individuals or teams
+  - Organization owners have complete administrative access to your organization.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Skills measured as of January 2026
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 소프트웨어 조직에서 공개 문서 리포지토리와 비공개 배포 리포지토리를 준비하고 있습니다. 문서 작업 계약자는 들어오는 이슈를 분류해야 하고, 릴리스 팀은 검토된 변경 사항을 푸시해야 하며, 보안 책임자 한 명은 여러 리포지토리의 보안 설정을 관리해야 합니다. 조직 소유자는 모든 기여자를 소유자로 만들지 않으면서 각 작업에 필요한 액세스 권한을 부여하려고 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,20 +78,30 @@ summary: 리포지토리 역할과 조직 역할을 구분하여 작업에 맞�
 
 마지막으로 업무 연속성을 위해 두 번째 소유자를 확보하고, 일상적인 이슈 분류나 코드 검토에 소유자 권한을 사용하지 마세요. 최소 권한 모델은 한 번 설정하고 끝나는 구성이 아닙니다. 팀 변경, 리포지토리 이전, 담당 업무 변경 후에 액세스 권한을 검토하세요.
 
-## 흔히 발생하는 문제
+### 작동 진단: repository 작업과 조직 보안 분리하기
 
+각 책임을 가장 좁은 범위에 배치합니다. 코드를 push하지 않고 issue를 분류해야 하는 문서 계약자는 public 문서 repository의 Triage가 적절합니다. release 팀에는 검토된 변경을 private 배포 repository에 push하기 위한 Write가 필요하지만 일상적인 Admin 권한은 필요하지 않습니다. 조직 전체 정책과 알림을 관리하는 보안 책임자는 해당 역할이 제공된다면 security manager가 맞을 수 있습니다. 현재 기능을 확인하고 해당 역할이 다루지 않는 작업에만 repository별 역할을 부여합니다.
+
+직접 할당 하나만이 아니라 유효 접근 전체를 검토합니다. team, 외부 협력자, 상속된 기본 권한, 직접 권한, deploy key 같은 자동화 자격 증명을 확인하세요. 한 team에서 사람을 빼도 다른 경로로 준 접근은 회수되지 않으며 key 폐기는 별도 오프보딩 단계입니다. 연속성을 위해 organization owner를 최소 두 명 유지하고 owner 권한은 조직 관리에 한정합니다.
+
+:::predict 증거: 문서 계약자는 issue에 label을 붙이고 담당자를 지정해야 하지만 코드를 push하면 안 됩니다. release 팀은 private 배포 repository에 검토된 변경을 push해야 합니다. 각 작업에 맞는 repository 역할은 무엇이며 계약자에게 organization Owner를 줘야 합니까?
+문서 repository에서 계약자에게 Triage를, private 배포 repository에서 release 팀에 Write를 사용합니다. 계약자에게 organization Owner를 주지 마세요. Owner에는 issue 분류보다 넓은 조직 및 repository 관리 권한이 포함됩니다.
+:::
+
+:::warning 흔히 발생하는 문제
 - **모든 기여자를 소유자로 지정.** 리포지토리 작업에는 리포지토리 역할을 사용하고, 소유자 권한은 조직 관리에만 사용합니다.
 - **이슈 분류에 Write 사용.** Triage는 푸시 권한 없이 협업을 관리할 수 있게 합니다.
 - **리포지토리 역할로 조직 설정도 제어할 수 있다고 가정.** 조직 수준 작업에는 조직 역할을 선택합니다.
 - **상속된 액세스 권한과 팀 액세스 권한을 빠뜨림.** 한 사람의 유효 권한을 감사할 때 모든 권한 부여 내역을 검토합니다.
 - **사용자를 제거했지만 자격 증명은 유지.** 퇴사 처리의 일부로 배포 키와 기타 자격 증명을 취소합니다.
+:::
 
-## 시험 핵심 사항
-
+:::exam-lens 시험 핵심 사항
 - 리포지토리 수준 역할과 조직 수준 역할을 구분합니다.
 - 필요한 작업에 따라 Read, Triage, Write, Maintain 또는 Admin을 선택합니다.
 - 소유자가 광범위한 조직 및 리포지토리 액세스 권한을 가진다는 점을 파악합니다.
 - 액세스 검토 시 기본 권한, 팀 액세스 권한, 직접 할당을 고려합니다.
+:::
 
 ## 요약
 

@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-006
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.6
+lang: es
 title: Redacte incidencias y solicitudes de incorporación de cambios con Markdown útil
-summary: Use encabezados, listas, enlaces, tablas y formato de código para que sea fácil revisar la evidencia de las incidencias
-  y las solicitudes de incorporación de cambios.
+summary: Use encabezados, listas, enlaces, tablas y formato de código para que sea fácil revisar la evidencia de las incidencias y las solicitudes
+  de incorporación de cambios.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github
+  title: Getting started with writing and formatting on GitHub
+  checked: '2026-12-13'
+  expect:
+  - GitHub Flavored Markdown
+  - issues, pull requests, and wikis
+- url: https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting
+  title: Working with advanced formatting
+  checked: '2026-12-13'
+  expect:
+  - You can build tables to organize information in comments, issues, pull requests, and wikis
+  - Share samples of code with fenced code blocks and enabling syntax highlighting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo municipal de TI mantiene un repositorio para su sitio público de estado del servicio. Las solicitudes de soporte llegan como incidencias de GitHub, y los cambios se revisan mediante solicitudes de incorporación de cambios. Los informes del equipo son difíciles de revisar porque los registros, los resultados esperados y las tareas pendientes aparecen mezclados. Una persona encargada del mantenimiento estandariza el uso de Markdown conciso para que los lectores encuentren rápidamente la evidencia y las decisiones.
+:::
 
 ## Lo que necesita saber
 
@@ -52,10 +77,10 @@ The public status page returned an error after the latest deployment.
 | `HTTP 200` | `HTTP 503` |
 
 ## Evidence
-```text
+~~~text
 GET /api/region/status
 HTTP/1.1 503 Service Unavailable
-```
+~~~
 ```
 
 En la incidencia real, asegúrese de representar correctamente el delimitador interno de código mediante un delimitador externo más largo, o coloque la muestra por separado. Anonimice los nombres de host, los tokens, los identificadores de clientes y cualquier dato que no deba hacerse público. La incidencia debe explicar qué debe inferir el lector del fragmento; el fragmento por sí solo no permite determinar la causa. En la solicitud de incorporación de cambios, enlace la incidencia e indique qué cambios en el código o la configuración abordan el comportamiento. Use una lista de tareas para las acciones pendientes, como añadir una prueba de regresión. Antes de enviarla, revise la vista previa con formato: los separadores de tabla mal formados, un delimitador sin cerrar o encabezados con niveles incoherentes pueden dificultar la revisión de información útil. Evite usar tablas para párrafos o registros grandes, porque las celdas densas son difíciles de leer en pantallas estrechas.
@@ -79,22 +104,72 @@ El equipo del sitio municipal de estado del servicio usa una plantilla de incide
 | Tabla | Comparación concisa en paralelo | Resultado esperado frente al observado |
 | Lista de tareas | Seguimiento del trabajo pendiente | Confirmar la corrección, añadir una prueba de regresión |
 
-## Errores comunes
+:::predict Una issue contiene un mensaje de error de tres líneas y compara los valores esperados y observados en dos sistemas operativos. ¿Qué elementos Markdown facilitarían revisar la evidencia?
+Usa un bloque de código cercado para conservar el mensaje de error y una tabla con una fila por sistema operativo. Pon encabezados claros a las columnas para comparar valores esperados y observados.
+:::
 
+```oca-lab
+{
+  "id": "ghf-006-review",
+  "type": "branch",
+  "title": "Mejorar un informe reproducible",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un log pegado perdió la indentación y sus caracteres iniciales parecen marcadores de lista. ¿Qué debe cambiar quien informa?",
+      "choices": [
+        {
+          "label": "Convierte cada línea del log en un encabezado.",
+          "verdict": "avoid",
+          "outcome": "El esquema de la issue ahora contiene fragmentos del log.",
+          "explain": "Los encabezados organizan secciones, pero no conservan el formato original del texto."
+        },
+        {
+          "label": "Coloca las líneas originales en un bloque de código cercado.",
+          "verdict": "best",
+          "outcome": "Las personas que lo leen pueden inspeccionar el formato literal del log.",
+          "explain": "El bloque cercado conserva saltos de línea y separa el log del Markdown circundante.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Quien mantiene el proyecto pregunta cuáles de los tres pasos de reproducción se verificaron. ¿Qué debe añadir quien informa?",
+      "choices": [
+        {
+          "label": "Usa una lista de tareas y marca solo los pasos realmente verificados.",
+          "verdict": "best",
+          "outcome": "Quienes lo leen pueden ver qué comprobaciones faltan.",
+          "explain": "Cada paso tiene un estado de finalización explícito."
+        },
+        {
+          "label": "Pon una sola marca junto al título de la issue.",
+          "verdict": "avoid",
+          "outcome": "Los estados de verificación individuales siguen siendo ambiguos.",
+          "explain": "Una marca no distingue tres comprobaciones separadas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Usar encabezados sin una jerarquía clara. Mantenga los detalles relacionados bajo la sección que los explica.
 - Poner registros de varias líneas en código en línea. Use un bloque delimitado y elimine primero los secretos.
 - Pegar resultados sin procesar sin interpretarlos. Indique qué demuestra la evidencia y qué se desconoce todavía.
 - Usar una tabla para prosa extensa. Reserve las tablas para valores breves que se puedan comparar.
 - Suponer que Markdown se muestra igual en todas partes. Revise el resultado final con el formato de GitHub.
 - Usar textos de enlace imprecisos como «aquí». Describa el destino para que los lectores entiendan el enlace fuera de contexto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique GitHub Flavored Markdown como la sintaxis de formato disponible en las áreas de colaboración de GitHub.
 - Elija encabezados, listas y listas de tareas para organizar la comunicación de incidencias y solicitudes de incorporación de cambios.
 - Use código en línea y bloques delimitados para distinguir los valores técnicos literales de la prosa.
 - Use enlaces y referencias para conectar incidencias, solicitudes de incorporación de cambios y documentación de respaldo.
 - Revise el Markdown con formato y proteja la evidencia confidencial antes de publicarla.
+:::
 
 ## Resumen
 

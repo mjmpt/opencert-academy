@@ -1,14 +1,37 @@
 ---
-exam: github-foundations
-lang: es
 id: ghf-l-036
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.6
+lang: es
 title: Elija una vía de colaboración que preserve el contexto
 summary: La búsqueda, Explore, los temas y los archivos README ayudan a las personas a descubrir repositorios.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - same directory structure, branches, and files
+- url: https://docs.github.com/en/pull-requests/reference/forks
+  title: Forks
+  checked: '2026-12-13'
+  expect:
+  - A branch is part of one repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un grupo de ingeniería de datos quiere que otros equipos prueben una biblioteca, inicien proyectos similares y aporten correcciones al repositorio de origen. El propietario del repositorio debe elegir entre las opciones de descubrimiento, una plantilla y una bifurcación. La elección afecta a cómo encuentran el trabajo los equipos y a la relación entre sus cambios y el repositorio de origen.
+:::
 
 ## Lo que necesita saber
 
@@ -66,18 +89,22 @@ El comportamiento de las bifurcaciones tiene implicaciones de seguridad. Las dir
 
 Primero, determine si el objetivo es encontrar un proyecto existente, iniciar un proyecto independiente o contribuir un cambio al repositorio de origen. Use la búsqueda, Explore y los temas para descubrir repositorios. Use una plantilla para un proyecto independiente con una estructura estándar. Use una bifurcación cuando la contribución necesite un repositorio independiente conectado al repositorio de origen. Use una rama para el trabajo autorizado en el mismo repositorio. Después, compruebe la directiva de acceso, la visibilidad y la propiedad. Esta secuencia vincula la elección de la herramienta con la relación de colaboración, en vez de elegir una función por costumbre.
 
-## Errores comunes
+:::predict Evidencia: los ingenieros necesitan tanto una estructura inicial para un servicio nuevo como una corrección a una biblioteca compartida; un equipo tiene autorización de escritura en el repository de la biblioteca y otro no. ¿Qué mecanismo de colaboración encaja con cada tarea?
+Respuesta: genera un repository nuevo desde la plantilla para el servicio independiente y usa una rama en el repository de la biblioteca compartida si hay autorización, o un fork para proponer la corrección upstream si no hay acceso de escritura directo.
+:::
 
+:::warning Errores comunes
 - **Usar una plantilla para contribuir al repositorio de origen.** Use una bifurcación o una rama.
 - **Usar una bifurcación como estructura inicial de un proyecto.** Las plantillas proporcionan archivos iniciales reutilizables.
 - **Suponer que descubrir un repositorio concede acceso.** Compruebe la visibilidad y los permisos.
 - **Copiar valores predeterminados obsoletos en las plantillas.** Revise periódicamente el contenido y la propiedad.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga una plantilla de una bifurcación y una rama.
 - Seleccione funciones de descubrimiento para encontrar trabajo.
 - Tenga en cuenta la visibilidad y las directivas al reutilizar repositorios.
+:::
 
 ## Resumen
 

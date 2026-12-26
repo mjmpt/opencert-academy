@@ -1,15 +1,40 @@
 ---
-exam: github-foundations
-lang: pt-br
 id: ghf-l-005
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.5
+lang: pt-br
 title: Use o GitHub Flow para integrar com segurança uma alteração revisada
-summary: Acompanhe uma alteração desde sua branch até a revisão, as verificações obrigatórias e o merge, mantendo conectados
-  os contextos da issue e do pull request.
+summary: Acompanhe uma alteração desde sua branch até a revisão, as verificações obrigatórias e o merge, mantendo conectados os contextos da issue
+  e do pull request.
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: GitHub flow
+  checked: '2026-12-13'
+  expect:
+  - By creating a branch, you create a space to work without affecting the default branch
+  - Create a pull request to ask collaborators for feedback
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests
+  title: Collaborating with pull requests
+  checked: '2026-12-13'
+  expect:
+  - Discover how to create, review, and merge pull requests
+  - Use pull requests to propose, discuss, and merge changes on GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de software para a área de saúde precisa atualizar uma verificação de implantação após uma versão ter falhado. A branch padrão precisa continuar utilizável enquanto a alteração é preparada, revisada e testada. O gerente de lançamento pede ao autor que mostre como o GitHub Flow oferece uma área de trabalho isolada e um caminho rastreável até o merge.
+:::
 
 ## O que você precisa saber
 
@@ -67,22 +92,26 @@ Uma equipe de software hospitalar recebe um ticket para corrigir uma verificaç�
 | Integrar | Fazer o merge após a aprovação e as verificações obrigatórias | Colocar o trabalho aceito na branch padrão |
 | Limpar | Excluir a branch integrada | Marcar o fluxo de trabalho como concluído |
 
-## Erros comuns
+:::predict Um revisor aprovou um pull request ontem. Depois, a pessoa autora alterou a implementação e uma verificação obrigatória falhou. O que deve acontecer antes da mesclagem?
+Investigue a verificação com falha na revisão atual, atualize a branch e confirme novamente os requisitos aplicáveis de revisão e verificações. A aprovação anterior descreve um estado diferente da alteração.
+:::
 
+:::warning Erros comuns
 - Criar commits diretamente na branch padrão enquanto a alteração ainda está em revisão. Trabalhe em uma branch para isolar a proposta.
 - Combinar alterações sem relação entre si em uma única branch. Separe-as para que o revisor possa avaliar cada alteração e adiamento.
 - Abrir um pull request sem resumo ou contexto da issue. Explique o problema e inclua um link para a issue relevante.
 - Tratar um comentário de revisão como aprovação do merge. Confira os requisitos de revisão e as verificações de status efetivamente configurados no repositório.
 - Criar um segundo pull request para cada revisão. Atualize a branch original para que o pull request existente reflita o novo commit.
 - Manter branches desatualizadas indefinidamente após o merge. Exclua as branches concluídas e preserve o histórico dos pull requests.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Descrever o GitHub Flow como um fluxo de trabalho leve baseado em branches.
 - Explicar como uma branch separa as alterações propostas da branch padrão.
 - Identificar o pull request como a solicitação de feedback e revisão.
 - Acompanhar como comentários, commits e verificações atualizam um pull request.
 - Reconhecer o merge e a exclusão da branch como as etapas de conclusão e limpeza.
+:::
 
 ## Resumo
 

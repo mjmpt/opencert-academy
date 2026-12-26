@@ -1,14 +1,39 @@
 ---
-exam: github-foundations
-lang: ja
 id: ghf-l-013
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.1
+lang: ja
 title: チームの作業をIssue、Pull Request、Discussionsで管理する
 summary: 追跡対象のタスク、提案された変更、オープンなコミュニティでの会話に適したGitHubのコラボレーション機能を選びましょう。
+origin: ai-draft
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/about-issues
+  title: About issues (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Issues can track bug reports, new features and ideas
+  - create issues in your repository to plan, discuss, and track work
+- url: https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions
+  title: About discussions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use discussions to ask and answer questions, share information, make announcements
+  - an administrator must enable GitHub Discussions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小規模なソフトウェア会社は、公開コマンドラインツールと社内デプロイサービスを保守しています。アップグレード後に設定フラグが無視されると、サポート窓口に報告がありました。同時に、コントリビューターがコード修正を提案し、ユーザーはフラグの名前を変更すべきか話し合いたいと考えています。メンテナーには、バグを追跡し、実際の変更をレビューし、これらの記録を混在させずに、より広い製品について話し合う方法が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -58,20 +83,24 @@ GitHub Discussionsは、プロジェクトの方向性や今後について話�
 
 Issueがオープンでも、作業が進行中とは限りません。PRがマージされても、すべての顧客環境に機能がデプロイされたことにはなりません。Discussionに多くのコメントが付いても、自動的にチームの決定を意味するわけではありません。設定されている場合は、ラベル、プロジェクトのフィールド、マイルストーン、レビュー状況、または明記した決定の要約を使います。各機能はコラボレーションの記録を提供しますが、正確な状況と明確な担当者を保つ責任はチームにあります。
 
-## よくある落とし穴
+:::predict コミュニティメンバーが、プロジェクトで別のプラットフォームをサポートすべきか尋ねている。チームはまだ判断しておらず、提案コードもない。議論はどこから始めるべきか。
+利用可能なら Discussion を使う。チームが具体的な成果物に合意したら、受け入れ条件付きの issue を作り、後続の pull request をその issue にリンクする。
+:::
 
+:::warning よくある落とし穴
 - **提案する差分がないアイデアにPRを開く。** 幅広い検討にはDiscussionを使い、具体的な作業項目がある場合はIssueを使います。
 - **Issueをコードレビューとして扱う。** 行単位のフィードバックや承認は、提案された変更を含むPRに記録します。
 - **PRが関連するすべてのIssueを自動的にクローズすると考える。** 対応するクローズ用参照を追加し、参照先とマージ結果を確認します。
 - **Discussionを追跡されないタスクリストとして使う。** 合意された作業は、担当者と受け入れ条件を記載したIssueにします。
 - **運用上のシークレットを公開記録に投稿する。** ログと認証情報を編集して機密情報を除き、機密性の高い報告には承認済みの非公開開示経路を使います。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - バグやタスクにはIssue、コード提案にはPR、自由なコミュニティでの意見交換にはDiscussionを対応させる。
 - PRのレビューとIssueによる追跡の違いを説明する。
 - リポジトリの設定によってIssueやDiscussionを利用できるかどうかが変わると理解する。
 - 関連する記録が会話から実装までの背景をどのように保つか説明する。
+:::
 
 ## まとめ
 

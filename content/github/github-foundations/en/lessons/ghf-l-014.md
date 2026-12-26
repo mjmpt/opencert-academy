@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company receives bug reports, documentation fixes, and feature requests in one repository. The issue queue contains incomplete reports and many unowned tasks. Reviewers often cannot tell which ticket a pull request addresses, and engineers repeatedly search the same list by hand. The repository maintainers want consistent intake and a clear path from report to implementation without turning every convenience feature into a rigid process.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,71 @@ Use a short operating rule: create an issue for the work, add a reference to the
 
 After merge, confirm that the intended issue changed state and that the PR shows the expected base branch. If a PR targets a release branch rather than the default branch, do not assume closing behavior matches a PR merged to the default branch. Where a task remains partially complete, create a follow-up issue and reference the original context. This keeps closure meaningful for future searches and audits.
 
-## Common pitfalls
+:::predict An issue is assigned to Priya, but the reviewer cannot tell which proposed change addresses it. What should the author add to the pull request?
+Reference the issue in the pull request and explain which acceptance criteria the change covers. Assignment identifies a responsible person without identifying the implementation.
+:::
 
+```oca-lab
+{
+  "id": "ghf-014-review",
+  "type": "branch",
+  "title": "Connect a fix to a report",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Three issue reports contain different details about the same failure. What can improve future intake?",
+      "choices": [
+        {
+          "label": "Assign every issue to the same person without changing the form.",
+          "verdict": "avoid",
+          "outcome": "Reports can still omit the essential details.",
+          "explain": "Ownership does not supply missing reproduction data."
+        },
+        {
+          "label": "Add a template requesting the affected version, reproduction steps and observed result.",
+          "verdict": "best",
+          "outcome": "Later reports will prompt for comparable details.",
+          "explain": "A template can request evidence at the point where a contributor files a report.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A proposed fix addresses only one of two remaining tasks in the issue. How should the author describe it?",
+      "choices": [
+        {
+          "label": "Use a closing keyword and describe the entire issue as resolved.",
+          "verdict": "avoid",
+          "outcome": "The remaining task risks disappearing from active tracking.",
+          "explain": "The proposed change covers only part of the stated work."
+        },
+        {
+          "label": "Link the issue and state which task remains open.",
+          "verdict": "best",
+          "outcome": "Reviewers can distinguish progress from completion.",
+          "explain": "A reference provides context without claiming that every requirement is complete."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using a closing keyword for a dependency.** Use a plain reference when the issue should remain open.
 - **Assuming the link verifies correctness.** Review the requested outcome, diff, and validation separately.
 - **Making templates too long.** Ask only for information that changes triage or investigation.
 - **Assigning work before anyone accepts it.** Keep intake unassigned or designate a clearly scoped triage owner.
 - **Confusing filters with status changes.** Search and sorting alter the view, not the underlying work state.
 - **Treating a PR reference as a permission grant.** Repository access rules determine who can review or merge.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a PR can reference or close an issue.
 - Match templates to consistent issue intake and filters to finding relevant records.
 - Distinguish an assignee from a reviewer, subscriber, or collaborator permission.
 - Recognize that search results depend on the query and repository scope.
+:::
 
 ## Summary
 
