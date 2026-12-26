@@ -1,0 +1,137 @@
+[
+  [
+    "Runbook retrieval refresh",
+    "The SOC assistant must answer from current runbooks and advisories without a model update for each new notice. Set the knowledge path and update method.",
+    [
+      [
+        "secai-q-0002",
+        "Advisory grounding",
+        "Fine-tune the model whenever an advisory changes",
+        "Retrieve current advisory and runbook chunks at query time",
+        "Use only the model's training data",
+        "Keep frequently changing knowledge outside model weights.",
+        "RAG supplies relevant current material at query time."
+      ]
+    ]
+  ],
+  [
+    "Vector store department boundary",
+    "HR and Legal are moving sensitive files into a shared RAG service. Correct the retrieval boundary before teams receive access.",
+    [
+      [
+        "secai-q-0008",
+        "Vector store isolation",
+        "One shared unpartitioned collection for every department",
+        "Logical partitioning by authorized user group",
+        "Publish every collection to all authenticated users",
+        "Consider how a query from one group could retrieve another group's records.",
+        "Partitioning reduces cross-context leakage from a shared vector store."
+      ]
+    ]
+  ],
+  [
+    "Model quality drift alert",
+    "A production scoring service is losing accuracy although its code and weights have not changed. Set the monitoring behavior for the next operating cycle.",
+    [
+      [
+        "secai-q-0014",
+        "Production model monitoring",
+        "Review accuracy only after the next model release",
+        "Compare live results with a baseline continuously",
+        "Monitor server uptime only",
+        "Look for changes in live inputs, outputs, and outcome quality.",
+        "Continuous monitoring can detect data, model quality, and bias drift."
+      ]
+    ]
+  ],
+  [
+    "Document attack screening",
+    "A RAG portal accepts third-party PDFs and emails. Configure checks for both user jailbreaks and hidden instructions in retrieved content.",
+    [
+      [
+        "secai-q-0021",
+        "Retrieved document attack detection",
+        "Leave document attack detection disabled",
+        "Enable document attack detection and pass retrieved content in the documents field",
+        "Put retrieved text into the system prompt",
+        "Treat uploaded content as untrusted and keep it separate from trusted instructions.",
+        "Document attack detection must be enabled for retrieved untrusted content."
+      ],
+      [
+        "secai-q-0022",
+        "Generated SQL handling",
+        "Concatenate model output into SQL",
+        "Use parameterized queries for database calls",
+        "Grant the model direct unrestricted database access",
+        "Keep generated text out of executable query structure.",
+        "Parameterized queries reduce injection risk from untrusted model output."
+      ]
+    ]
+  ],
+  [
+    "Inference API guardrails",
+    "A public inference endpoint faces cost spikes and detailed probing. Set request controls and limit information that could reveal model behavior.",
+    [
+      [
+        "secai-q-0023",
+        "Usage limits",
+        "Accept unlimited requests and input sizes",
+        "Validate inputs and apply rate limits and quotas",
+        "Limit requests only after billing alerts",
+        "Put an enforceable ceiling on request volume and consumption.",
+        "Validation, rate limits, and quotas mitigate unbounded use and denial of wallet."
+      ],
+      [
+        "secai-q-0042",
+        "Probability detail exposure",
+        "Return detailed token probabilities to every caller",
+        "Restrict logprobs exposure",
+        "Publish model confidence traces without access control",
+        "Reduce detailed signals that can help callers reconstruct model behavior.",
+        "Limiting probability details makes model extraction harder."
+      ]
+    ]
+  ],
+  [
+    "Governed support assistant rollout",
+    "A support assistant will use current policy material and answer customer questions. Set governance, answer review, records handling, and lifecycle controls before release.",
+    [
+      [
+        "secai-q-0061",
+        "Governance framework",
+        "Use Manage alone for all governance work",
+        "Use Govern, Map, Measure, and Manage functions",
+        "Let engineering define policy after launch",
+        "Choose the framework functions that cover policy, context, measurement, and response.",
+        "The AI RMF Core uses Govern, Map, Measure, and Manage."
+      ],
+      [
+        "secai-q-0066",
+        "Policy answer review",
+        "Publish generated policy claims without checking sources",
+        "Cross-check generated answers against approved policy sources",
+        "Treat fluent answers as verified facts",
+        "Require source verification when an answer could affect a customer.",
+        "Cross-verification reduces harm from fabricated outputs and overreliance."
+      ],
+      [
+        "secai-q-0074",
+        "Prompt and response retention",
+        "Purge records despite an active legal hold",
+        "Retain records for the longest applicable period or eDiscovery hold",
+        "Apply the shortest retention rule to every record",
+        "Resolve retention using the compliance hold and applicable policies.",
+        "The longest applicable duration or eDiscovery hold governs retention."
+      ],
+      [
+        "secai-q-0015",
+        "Retired model lifecycle record",
+        "Delete the model record when the replacement launches",
+        "Keep a versioned Model Card and apply prompt retention policies",
+        "Keep prompts indefinitely without lifecycle rules",
+        "Preserve the model's purpose and evaluation history while governing prompt deletion.",
+        "Model Cards preserve versioned governance records and retention policies govern prompt lifecycle."
+      ]
+    ]
+  ]
+]

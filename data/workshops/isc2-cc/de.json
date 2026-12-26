@@ -1,0 +1,137 @@
+[
+  [
+    "Buchungsservice wiederherstellen",
+    "Ein Storage-Ausfall hat die Wiederherstellung des Buchungssystems unterbrochen. Stellen Sie den Service innerhalb des genehmigten Wiederherstellungszeitraums wieder her und halten Sie aktuelle Datensätze verfügbar.",
+    [
+      [
+        "cc-q-0016",
+        "Replikationsintervall der Buchungen (RPO ≤ 15 min)",
+        "Alle 24 Stunden",
+        "Alle 15 Minuten",
+        "Alle 4 Stunden",
+        "Vergleichen Sie das Intervall mit dem zulässigen Datenverlustzeitraum.",
+        "Eine Replikation alle 15 Minuten hält den möglichen Datenverlust innerhalb des RPO von 15 Minuten."
+      ]
+    ]
+  ],
+  [
+    "Serverzugriff überprüfen",
+    "Ein Mitarbeiter ist ins Marketing gewechselt, kann aber weiterhin Schadensfalldatensätze öffnen. Entfernen Sie unnötige Zugriffe und sorgen Sie für klare rollenbasierte Zugriffsrechte.",
+    [
+      [
+        "cc-q-0025",
+        "Mitgliedschaft in der Claims-Gruppe",
+        "Claims-Analyst-Gruppe beibehalten",
+        "Claims-Analyst-Gruppe entfernen",
+        "Marketing zur Claims-Gruppe hinzufügen",
+        "Prüfen Sie, welche Berechtigungen noch zu den aktuellen Aufgaben des Mitarbeiters passen.",
+        "Das Entfernen der alten Gruppe verhindert eine schleichende Ausweitung von Berechtigungen nach dem Rollenwechsel."
+      ]
+    ]
+  ],
+  [
+    "Verschlüsselung auf dem gemeinsam genutzten Laufwerk eindämmen",
+    "Auf einem gemeinsam genutzten Laufwerk erscheinen Lösegeldforderungen. Stoppen Sie zuerst die Ausbreitung und erhalten Sie die Möglichkeit zur Untersuchung.",
+    [
+      [
+        "cc-q-0046",
+        "Netzwerkstatus der betroffenen Workstation",
+        "Mit dem Büronetzwerk verbunden",
+        "Vom Netzwerk isoliert",
+        "Neu gestartet und wieder verbunden",
+        "Wählen Sie vor der Bereinigung den sofortigen Eindämmungsschritt.",
+        "Die Isolation begrenzt die weitere Ausbreitung, während das Einsatzteam den Vorfall untersucht."
+      ]
+    ]
+  ],
+  [
+    "Kontrollierte Firewall-Änderung vorbereiten",
+    "Ein öffentliches Buchungsportal benötigt einen neuen Pfad zu einem Datenbankservice. Genehmigen Sie sowohl die Netzwerkgrenze als auch den Änderungsprozess.",
+    [
+      [
+        "cc-q-0035",
+        "Netzwerkzone des Portals",
+        "Internes Benutzer-VLAN",
+        "DMZ",
+        "Datenbank-Subnetz",
+        "Trennen Sie den internetseitig erreichbaren Server von internen Systemen.",
+        "Eine DMZ trennt öffentliche Services durch eine Grenze von internen Zonen."
+      ],
+      [
+        "cc-q-0045",
+        "Produktionsregel-Workflow",
+        "Sofort anwenden",
+        "Prüfen, genehmigen, planen, testen und Rollback dokumentieren",
+        "Den Operator bitten, das Team anschließend zu informieren",
+        "Sorgen Sie vor der Anwendung dafür, dass die Änderung geprüft und rückgängig gemacht werden kann.",
+        "Ein Rollback-Plan und eine Genehmigung verringern die Auswirkungen einer fehlgeschlagenen Produktionsänderung."
+      ]
+    ]
+  ],
+  [
+    "Kontrollen für Lieferantenzahlungen neu gestalten",
+    "Ein Audit hat ergeben, dass ein Konto Lieferanten anlegen und deren Zahlungen genehmigen kann. Trennen Sie die Aufgaben und gestalten Sie den Rollenzugriff wiederholbar.",
+    [
+      [
+        "cc-q-0028",
+        "Lieferantenanlage und Zahlungsgenehmigung",
+        "Dieselbe Person darf beides erledigen",
+        "Lieferantenanlage und Zahlungsgenehmigung trennen",
+        "Beides zulassen, wenn der Lieferant neu ist",
+        "Trennen Sie die Schritte, damit eine Person nicht die gesamte Transaktion abschließen kann.",
+        "Die Aufgabentrennung verringert das Risiko unentdeckten Betrugs."
+      ],
+      [
+        "cc-q-0030",
+        "Zuweisung von Zahlungsberechtigungen",
+        "Berechtigungen jedem Benutzer direkt zuweisen",
+        "Berechtigungen den Jobrollen zuweisen",
+        "Ein gemeinsames Finanzkonto verwenden",
+        "Verwenden Sie eine wiederverwendbare Rolle, die den genehmigten Aufgaben entspricht.",
+        "RBAC weist Berechtigungen Rollen und Benutzer diesen Rollen zu."
+      ]
+    ]
+  ],
+  [
+    "Rollout in einer Zweigstelle absichern",
+    "Eine Zweigstelle wird nach einem Ransomware-Vorfall wiedereröffnet. Erfassen Sie die Assets, isolieren Sie anfällige Geräte und schließen Sie die Patch-Lücken, bevor der Service wieder aufgenommen wird.",
+    [
+      [
+        "cc-q-0049",
+        "Cloud- und SaaS-Asset-Register",
+        "Nur unternehmenseigene Laptops auflisten",
+        "Abonnements und SaaS-Services aufnehmen",
+        "Nur Systeme mit lokalen Servern erfassen",
+        "Verschaffen Sie sich zunächst einen vollständigen Überblick über die Nutzung der Organisation.",
+        "Das Inventar muss Cloud- und SaaS-Assets umfassen, damit sie geschützt werden können."
+      ],
+      [
+        "cc-q-0037",
+        "Netzwerk für Kameras und Türschlösser",
+        "Gemeinsames Subnetz für Mitarbeiter",
+        "Isoliertes IoT-Segment",
+        "Öffentliches Gäste-WLAN",
+        "Begrenzen Sie, welche Ziele diese schwer aktualisierbaren Geräte erreichen können.",
+        "Die IoT-Isolation begrenzt den Schaden, falls ein Gerät kompromittiert wird."
+      ],
+      [
+        "cc-q-0043",
+        "Patch-Verwaltung für Server",
+        "Herstellerkorrekturen bis zur jährlichen Aktualisierung aufschieben",
+        "Herstellerkorrekturen priorisieren, testen und planmäßig anwenden",
+        "Erst nach einem bestätigten Exploit patchen",
+        "Verwenden Sie einen wiederholbaren Prozess, der bekannte Schwachstellen zeitnah schließt.",
+        "Patch-Management erfasst und installiert Herstellerkorrekturen innerhalb vereinbarter Fristen."
+      ],
+      [
+        "cc-q-0017",
+        "Backup-Konzept für den Dateiserver",
+        "Nur auf RAID setzen",
+        "Separate geschützte Backups aufbewahren",
+        "Nur dasselbe Volume spiegeln",
+        "Berücksichtigen Sie Löschung und Ransomware, nicht nur Festplattenausfälle.",
+        "RAID schützt nicht vor gelöschten, beschädigten oder verschlüsselten Daten."
+      ]
+    ]
+  ]
+]

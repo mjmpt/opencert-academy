@@ -1,0 +1,137 @@
+[
+  [
+    "API access review",
+    "A broad group can read every Secret after a RoleBinding change. Narrow the grant to the approved named Secret and keep the review limited to this namespace.",
+    [
+      [
+        "cka-q-0003",
+        "Secret read verbs",
+        "*",
+        "get",
+        "list",
+        "Name the smallest action the ticket requires.",
+        "A named verb with a resourceNames constraint limits access to the approved Secret."
+      ]
+    ]
+  ],
+  [
+    "Rollout availability incident",
+    "A customer facing Deployment must keep at least three Pods available during an image update. Set the rollout guard before the maintenance window.",
+    [
+      [
+        "cka-q-0025",
+        "Maximum unavailable Pods (replicas = 3 · maxSurge = 1)",
+        "1",
+        "0",
+        "100%",
+        "Allow replacements to become ready before retiring existing Pods.",
+        "maxUnavailable 0 keeps all current capacity available while surge Pods become ready."
+      ]
+    ]
+  ],
+  [
+    "Service dependency outage",
+    "A database dependency is down, but the application process should stay alive for recovery. Stop sending it new Service traffic until its dependency check passes.",
+    [
+      [
+        "cka-q-0038",
+        "Dependency probe",
+        "Liveness",
+        "Readiness",
+        "Startup",
+        "Choose the probe that changes endpoint eligibility without restarting the container.",
+        "A readiness failure removes the Pod from Service endpoints while it continues running."
+      ]
+    ]
+  ],
+  [
+    "Config rollout automation",
+    "GitOps updates a ConfigMap, but Pods keep using the old settings. Make the workload template change with the configuration and protect rollout availability.",
+    [
+      [
+        "cka-q-0031",
+        "Pod template config marker",
+        "No checksum annotation",
+        "Checksum annotation from ConfigMap",
+        "Fixed annotation value",
+        "A changing value in the Pod template can trigger a Deployment rollout.",
+        "A template checksum changes when the ConfigMap changes, causing Pods to restart."
+      ],
+      [
+        "cka-q-0034",
+        "CPU metric prerequisites",
+        "No container CPU requests",
+        "Set container CPU requests",
+        "Set CPU limits only",
+        "CPU utilisation needs an allocation baseline as well as metrics.",
+        "CPU requests provide the denominator for utilisation percentages."
+      ]
+    ]
+  ],
+  [
+    "Network policy recovery",
+    "After default egress isolation, application Pods must send UDP queries to cluster DNS. Keep other outbound traffic blocked.",
+    [
+      [
+        "cka-q-0050",
+        "Ingress policy allow rules",
+        "No rules for selected Pods",
+        "Add only approved ingress peers and ports",
+        "Allow all ingress",
+        "An empty ingress rule set isolates selected Pods from inbound traffic.",
+        "Explicit approved rules restore only the required inbound paths."
+      ],
+      [
+        "cka-q-0051",
+        "DNS egress port",
+        "TCP 443",
+        "UDP 53",
+        "TCP 80",
+        "Cluster DNS uses its service port, not the web application port.",
+        "Allowing UDP port 53 permits the required DNS queries through egress isolation."
+      ]
+    ]
+  ],
+  [
+    "Change window service recovery",
+    "A change window leaves DNS lookups timing out and a Service unreachable even though its endpoints exist. Check the independent settings, then contain a node whose network plugin is failing.",
+    [
+      [
+        "cka-q-0066",
+        "Cluster resolver",
+        "Application container resolver only",
+        "CoreDNS in kube-system",
+        "Node local cache only",
+        "A cluster wide timeout points to the shared resolver service.",
+        "CoreDNS provides cluster name resolution for Services."
+      ],
+      [
+        "cka-q-0056",
+        "Service target port (Pod :8080)",
+        "80",
+        "8080",
+        "443",
+        "Compare the Service port with the port the Pods actually listen on.",
+        "Setting targetPort to 8080 forwards Service traffic to the listening container port."
+      ],
+      [
+        "cka-q-0049",
+        "Network path check",
+        "ClusterIP only",
+        "Pod IP and ClusterIP checks",
+        "DNS lookup only",
+        "Separate pod network reachability from the Service forwarding layer.",
+        "Pod IP checks test CNI routing while ClusterIP checks include Service forwarding."
+      ],
+      [
+        "cka-q-0084",
+        "Faulty node scheduling state",
+        "Schedulable",
+        "Cordoned",
+        "Drained and deleted",
+        "Stop new placements on the affected node while repair is underway.",
+        "Cordoning prevents new scheduling on a faulty node during investigation."
+      ]
+    ]
+  ]
+]

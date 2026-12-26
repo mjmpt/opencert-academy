@@ -1,0 +1,137 @@
+[
+  [
+    "Napraw przekazanie",
+    "Nowa usługa przekazywania informacji w szpitalu przechodzi kontrole techniczne, ale personel nadal prowadzi papierowe notatki i traci czas przy każdym łóżku. Przywróć gotowość do korzystania z usługi przed wdrożeniem na kolejnym oddziale.",
+    [
+      [
+        "itil-q-0020",
+        "Obszar usprawnienia",
+        "Dodać więcej funkcji urządzeń",
+        "Przeanalizować wspólne logowanie i obciążenie związane z przebiegiem pracy",
+        "Zamknąć wdrożenie, ponieważ oprogramowanie przeszło testy",
+        "Sprawdzić wpływ na ludzi i procesy, a także na technologię.",
+        "Cztery wymiary wyjaśniają, dlaczego sprawna technologia może nadal nie zapewniać oczekiwanych rezultatów."
+      ]
+    ]
+  ],
+  [
+    "Przywróć pętlę obsługi usługi",
+    "Działająca usługa rejestracji szkodzi rezultatowi, który miała poprawiać. Właściciel usługi musi przekazać zebrane informacje do właściwej aktywności cyklu życia.",
+    [
+      [
+        "itil-q-0026",
+        "Reakcja w cyklu życia",
+        "Kontynuować działanie do corocznego przeglądu",
+        "Przekazać informacje zwrotne z powrotem do rozpoznania potrzeb i projektowania",
+        "Traktować eksploatację jako ostatni etap cyklu życia",
+        "Wykorzystać informacje zwrotne z bieżącego działania do ponownego przeglądu oferty.",
+        "Aktywności cyklu życia powtarzają się, gdy dane z eksploatacji wskazują na problem."
+      ]
+    ]
+  ],
+  [
+    "Eskaluj ryzyko dostawcy",
+    "Incydent u dostawcy naruszył dwie umowy. Zespoły zwlekały, bo nikt nie wiedział, kto może podjąć decyzję ani kiedy należy eskalować sprawę. Przed kolejnym przeglądem ustaw jasny mechanizm kontroli.",
+    [
+      [
+        "itil-q-0049",
+        "Mechanizm podejmowania decyzji",
+        "Dodać kolejny dashboard statusu",
+        "Określić właścicieli decyzji i progi eskalacji",
+        "Poprosić każdy zespół o samodzielne podejmowanie decyzji",
+        "Jasno określić uprawnienia i warunki eskalacji.",
+        "Governance określa, kto podejmuje decyzje i kiedy sprawy są eskalowane."
+      ]
+    ]
+  ],
+  [
+    "Przygotuj bezpieczne przejście",
+    "Przetestowana usługa zbliża się do uruchomienia. Przegląd gotowości wykazuje, że personel wsparcia nie został przeszkolony, a procedura rollback nie została przetestowana. Komitet potrzebuje dowodów, zanim zaakceptuje wydanie.",
+    [
+      [
+        "itil-q-0035",
+        "Decyzja o gotowości",
+        "Kontynuować, ponieważ testy kompilacji zakończyły się powodzeniem",
+        "Wstrzymać przejście do czasu przygotowania szkoleń i rollback",
+        "Pominąć kontrole gotowości i monitorować incydenty",
+        "Sprawdzić, czy zespół wsparcia na żywo może bezpiecznie przejąć usługę.",
+        "Kontrole przejścia wykrywają ryzyko związane z gotowością i rollback."
+      ],
+      [
+        "itil-q-0061",
+        "Miary usługi",
+        "Zapisywać wyłącznie wykonane zadania",
+        "Ustalić wartość bazową i docelową miarę rezultatu",
+        "Traktować benchmark dostawcy jako dowód powodzenia",
+        "Zmierz rezultat przed oceną zmiany.",
+        "Usprawnienia wymagają porównania bieżących wyników z wartością bazową."
+      ]
+    ]
+  ],
+  [
+    "Odblokuj operacje z użyciem AI",
+    "Copilot dla zespołu operacyjnego przewiduje awarie i może ponownie uruchamiać usługi. Prognozy bywają nietrafne, a ponowne uruchomienia mogą się zapętlać. Określ bezpieczne warunki działania i sposób uczenia się na wynikach.",
+    [
+      [
+        "itil-q-0071",
+        "Zabezpieczenia automatyzacji",
+        "Pozostawić pełną automatyzację bez przeglądu",
+        "Ustawić progi, przegląd próbek, audyt i właściciela uprawnień do nadpisania decyzji",
+        "Wyłączyć cały monitoring",
+        "Dopasować nadzór do skutków błędnego działania.",
+        "Zabezpieczenia i przypisane uprawnienia do nadpisania decyzji ograniczają ryzyko automatycznych działań."
+      ],
+      [
+        "itil-q-0072",
+        "Uprawnienia do decyzji dotyczących AI",
+        "Zatwierdzać centralnie każdą zmianę promptu",
+        "Ustalić zasady zarządzania ryzykiem, właścicieli i wymagania dotyczące dowodów",
+        "Pozwolić każdemu zespołowi korzystać z AI bez rejestru",
+        "Stosować jasną odpowiedzialność i kontrolę opartą na ryzyku.",
+        "Governance AI ukierunkowuje i kontroluje wykorzystanie AI za pomocą zasad i dowodów."
+      ]
+    ]
+  ],
+  [
+    "Usprawnij proces rejestracji",
+    "Liczba skarg dotyczących rejestracji rośnie, a zespół mapuje usługę i rozważa asystenta AI do tworzenia projektów tekstu. Ustal mierzalny przepływ, zapewnij nadzór nad wdrożeniem i sprawdź, czy zmiana poprawia rezultaty dla konsumentów.",
+    [
+      [
+        "itil-q-0066",
+        "Mapa przepływu",
+        "Wymienić kroki bez czasów ani kolejek",
+        "Zapisać czas oczekiwania, czas pracy, właścicieli i awarie",
+        "Ustalać priorytety w drodze głosowania na warsztatach",
+        "Zmierz przepływ, aby znaleźć ograniczenia.",
+        "Przydatna mapa pokazuje, gdzie gromadzi się czas i gdzie należy podjąć działania."
+      ],
+      [
+        "itil-q-0073",
+        "Możliwości AI",
+        "Rozszerzyć wykorzystanie, ponieważ narzędzia są gotowe",
+        "Najpierw poprawić słabe zasady dotyczące danych i kontrole dokładności na próbkach",
+        "Kupić większy model przed oceną możliwości",
+        "Zająć się najsłabszą możliwością przed zwiększeniem ryzyka.",
+        "Ocena możliwości powinna wyznaczać bezpieczny kierunek rozszerzania wykorzystania."
+      ],
+      [
+        "itil-q-0062",
+        "Dowód usprawnienia",
+        "Liczyć tylko wykonane działania",
+        "Porównać bieżące rezultaty z wartością bazową i celem",
+        "Ogłosić powodzenie po zamknięciu projektu",
+        "Na podstawie zmierzonych wyników ustalić, czy nastąpiło usprawnienie.",
+        "Wykonane działania nie dowodzą, że rezultaty dla konsumentów się poprawiły."
+      ],
+      [
+        "itil-q-0036",
+        "Odpowiedzialność w cyklu życia",
+        "Zakończyć odpowiedzialność po dostarczeniu",
+        "Kontynuować eksploatację, dostarczanie i wsparcie, uwzględniając informacje zwrotne o usprawnieniach",
+        "Zakończyć wsparcie po pomyślnym przejściu",
+        "Utrzymać odpowiedzialność i przepływ informacji zwrotnych po uruchomieniu.",
+        "Dane z bieżącej usługi wspierają ciągłe usprawnianie i przyszłe przeprojektowanie."
+      ]
+    ]
+  ]
+]

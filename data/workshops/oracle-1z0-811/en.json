@@ -1,0 +1,137 @@
+[
+  [
+    "Compiler missing",
+    "A workstation must compile the team's Java service before the maintenance window. Restore the build step and confirm it creates class files.",
+    [
+      [
+        "jf-q-0009",
+        "Compiler lookup",
+        "JRE bin only on PATH",
+        "JDK bin on PATH",
+        "Java source folder on PATH",
+        "Check which package contains the compiler executable.",
+        "The JDK supplies javac, and its bin directory lets the shell find it."
+      ]
+    ]
+  ],
+  [
+    "Launch class failure",
+    "A support engineer needs to run the compiled utility during a ticket review. Make the launch command identify the compiled class correctly.",
+    [
+      [
+        "jf-q-0017",
+        "Launch argument",
+        "java HelloWorldApp.class",
+        "java HelloWorldApp",
+        "javac HelloWorldApp",
+        "The launcher expects a class name rather than a file name.",
+        "The java command resolves the class, so omit the .class suffix."
+      ]
+    ]
+  ],
+  [
+    "Unbuilt source",
+    "A scheduled build receives Main.java but produces no runnable output. Repair the compile command and keep the source filename intact.",
+    [
+      [
+        "jf-q-0016",
+        "Compile input",
+        "javac Main",
+        "javac Main.java",
+        "java Main.java",
+        "Compilation reads the source file, including its suffix.",
+        "javac accepts the .java source path and emits bytecode files."
+      ]
+    ]
+  ],
+  [
+    "Service entry repair",
+    "A small service has a valid class but its launcher cannot find an entry point. Update the method declaration and keep its parameters compatible with command line arguments.",
+    [
+      [
+        "jf-q-0014",
+        "Entry return type",
+        "public static int main(String[] args)",
+        "public static void main(String[] args)",
+        "public void main(String[] args)",
+        "The application entry point has a specific return type and modifiers.",
+        "The standard entry point returns void and is public and static."
+      ],
+      [
+        "jf-q-0007",
+        "Compiler package",
+        "JRE only",
+        "JDK",
+        "Java API docs only",
+        "Choose the package that includes development tools.",
+        "The JDK includes javac for compiling source files."
+      ]
+    ]
+  ],
+  [
+    "Team API cleanup",
+    "A shared class exposes mutable internal state and an implementation method fails its interface contract. Keep callers within the class API and satisfy the contract.",
+    [
+      [
+        "jf-q-0010",
+        "State access",
+        "Public fields edited by callers",
+        "Private fields accessed through methods",
+        "Package fields edited by subclasses",
+        "Look for the design that hides state behind class methods.",
+        "Encapsulation keeps internal fields behind controlled methods."
+      ],
+      [
+        "jf-q-0012",
+        "Interface method visibility",
+        "protected implementation",
+        "public implementation",
+        "private implementation",
+        "Interface implementations must meet the public contract.",
+        "Implemented interface methods must be public to compile."
+      ]
+    ]
+  ],
+  [
+    "Release build handoff",
+    "Prepare a two-class utility for the release operator. The handoff must compile both classes and launch the application without a filename lookup error.",
+    [
+      [
+        "jf-q-0018",
+        "Compile source",
+        "java Main.java",
+        "javac Main.java",
+        "java Main.class",
+        "Build from the source file before launching the program.",
+        "javac compiles the source and writes a class file for each class."
+      ],
+      [
+        "jf-q-0008",
+        "Launch class",
+        "java Main.class",
+        "java Main",
+        "javac Main",
+        "Pass the compiled class name to the launcher.",
+        "The java command accepts a class name without the .class suffix."
+      ],
+      [
+        "jf-q-0127",
+        "Application entry",
+        "public static int main(String[] args)",
+        "public static void main(String[] args)",
+        "public void main(String[] args)",
+        "Check the entry method form expected by a basic application.",
+        "The required application entry point is public static void main with a string array."
+      ],
+      [
+        "jf-q-0006",
+        "Compiler availability",
+        "JRE bin on PATH",
+        "JDK bin on PATH",
+        "JDK docs folder on PATH",
+        "The compiler is a development tool, so locate it in the installed kit.",
+        "javac is supplied by the JDK, and its bin directory contains the tool."
+      ]
+    ]
+  ]
+]

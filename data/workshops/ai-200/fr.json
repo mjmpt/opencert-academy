@@ -1,0 +1,137 @@
+[
+  [
+    "Réparer le téléchargement de l’image d’inférence",
+    "Une révision de Container App ne parvient pas à télécharger son image d’inférence privée. La charge de travail utilise une identité managée et le registre utilise RBAC Registry Permissions. Définissez l’autorisation de l’identité pour permettre le démarrage de la révision sans mot de passe de registre stocké.",
+    [
+      [
+        "ai200-q-0002",
+        "Rôle de téléchargement d’image de la charge de travail",
+        "Contributor sur le registre",
+        "Attribuer AcrPull à l’identité managée de la charge de travail",
+        "Stocker le mot de passe administrateur du registre dans le paramètre de l’application",
+        "Vérifier quelle identité l’application utilise pour télécharger son image",
+        "AcrPull accorde à l’identité managée un accès sans mot de passe pour télécharger l’image avec RBAC Registry Permissions."
+      ]
+    ]
+  ],
+  [
+    "Corriger les points de terminaison du service AKS",
+    "Les pods sont Ready, mais les requêtes passant par un Service ClusterIP échouent et sa liste de points de terminaison est vide. Corrigez le champ selector pour acheminer le trafic vers les pods prévus.",
+    [
+      [
+        "ai200-q-0012",
+        "Sélecteur de pods du Service",
+        "app: embedding-api",
+        "Faire correspondre les labels des pods de charge de travail Ready",
+        "Sélectionner tous les pods du namespace",
+        "Comparer le sélecteur du Service aux labels des pods",
+        "Le Service crée des points de terminaison pour les pods Ready dont les labels correspondent à son sélecteur."
+      ]
+    ]
+  ],
+  [
+    "Éviter les redémarrages prématurés du modèle",
+    "Un pod de modèle a besoin de 45 secondes pour charger les poids, mais Kubernetes le redémarre avant la fin de l’initialisation. Modifiez le comportement des probes pour laisser le démarrage se terminer avant la prise en charge par les contrôles d’état.",
+    [
+      [
+        "ai200-q-0011",
+        "Probe du conteneur de modèle",
+        "Utiliser les contrôles liveness dès le démarrage du processus",
+        "Ajouter une startupProbe pour l’initialisation lente",
+        "Désactiver définitivement toutes les probes d’état",
+        "Protéger l’initialisation tout en conservant les contrôles d’état ultérieurs",
+        "Une startup probe diffère les contrôles liveness et readiness jusqu’à la réussite du démarrage."
+      ]
+    ]
+  ],
+  [
+    "Maintenir la fiabilité du worker Service Bus",
+    "Un worker de traitement PDF gère des tâches plus longues que le verrouillage de la file et doit préserver l’ordre des mises à jour d’un même document. Définissez les deux contrôles de traitement des messages adaptés à ces exigences.",
+    [
+      [
+        "ai200-q-0035",
+        "Verrouillage pour traitement long",
+        "Utiliser un verrou fixe de 60 secondes et réessayer à son expiration",
+        "Utiliser PeekLock avec AutoLockRenewer",
+        "Utiliser ReceiveAndDelete avant le traitement",
+        "Choisir un mode qui conserve le message et renouvelle son verrou",
+        "AutoLockRenewer prolonge le verrou du message pendant le traitement de longue durée."
+      ],
+      [
+        "ai200-q-0037",
+        "Ordre par document",
+        "Traiter tous les messages dans l’ordre d’arrivée de la file entre les workers",
+        "Définir session_id à partir de document_id et traiter les sessions",
+        "Définir une session globale unique pour chaque document",
+        "Utiliser l’identifiant de chaque document comme frontière d’ordonnancement",
+        "Les sessions préservent l’ordre FIFO au sein d’une session, tandis que des sessions distinctes peuvent s’exécuter en parallèle."
+      ]
+    ]
+  ],
+  [
+    "Sécuriser la rotation du secret",
+    "Un worker IA lit un secret de production et une fonction automatisée fait tourner un identifiant à deux emplacements. Configurez l’accès au secret et la rotation afin que l’emplacement actif reste valide pendant l’actualisation des workers.",
+    [
+      [
+        "ai200-q-0048",
+        "Rôle de lecture du secret du worker",
+        "Contributor sur le Key Vault",
+        "Accorder Key Vault Secrets User à l’identité de la charge de travail",
+        "Accorder le rôle Owner de l’abonnement à l’identité de la charge de travail",
+        "Utiliser le rôle de données aux privilèges minimaux pour lire les valeurs secrètes",
+        "Key Vault Secrets User accorde l’autorisation de plan de données pour lire les valeurs secrètes."
+      ],
+      [
+        "ai200-q-0052",
+        "Rotation de l’emplacement d’identifiant",
+        "Régénérer d’abord l’emplacement actif de l’identifiant",
+        "Régénérer l’emplacement inactif et laisser les workers s’actualiser",
+        "Désactiver les deux emplacements jusqu’au redémarrage de tous les workers",
+        "Conserver l’identifiant actuel valide pendant la transition",
+        "La mise à jour de l’emplacement inactif permet aux workers ayant une valeur en cache de basculer sans invalider l’identifiant actif."
+      ]
+    ]
+  ],
+  [
+    "Exploiter un pipeline documentaire traçable",
+    "Un nouveau service d’ingestion stocke des fragments de documents, traite les messages de file et doit fournir à l’équipe d’astreinte des signaux d’échec utiles. Définissez quatre contrôles liés au stockage, à la messagerie et à la supervision avant d’activer le pipeline.",
+    [
+      [
+        "ai200-q-0015",
+        "Recherche d’un document connu",
+        "Exécuter une requête SQL inter-partition pour chaque ID connu",
+        "Utiliser read_item avec l’ID du document et la clé de partition",
+        "Parcourir le conteneur pour trouver le texte correspondant",
+        "Utiliser les valeurs de clé connues pour une lecture directe",
+        "Une lecture ponctuelle utilise l’ID de l’élément et la clé de partition sans exécuter de requête SQL."
+      ],
+      [
+        "ai200-q-0036",
+        "Traitement des messages mal formés",
+        "Réessayer la charge utile invalide jusqu’à MaxDeliveryCount",
+        "La placer en dead-letter avec des métadonnées de diagnostic",
+        "La supprimer sans consigner de motif",
+        "Acheminer la charge utile impossible à traiter vers la file dead-letter avec son contexte",
+        "La mise en dead-letter d’un message poison évite les traitements répétés et conserve les métadonnées de diagnostic."
+      ],
+      [
+        "ai200-q-0055",
+        "Traçage du service Python",
+        "Ajouter des instructions print personnalisées pour chaque requête",
+        "Configurer Azure Monitor OpenTelemetry Distro",
+        "Envoyer les spans vers un fichier local sans lien",
+        "Utiliser l’intégration OpenTelemetry standard pour Azure Monitor",
+        "Azure Monitor OpenTelemetry Distro est l’intégration Python standard pour Application Insights."
+      ],
+      [
+        "ai200-q-0060",
+        "Notification de mise en dead-letter",
+        "Vérifier manuellement la file une fois par jour",
+        "Utiliser une alerte de métrique et un Action Group pour les notifications",
+        "Utiliser une requête de journal au percentile uniquement pour le compteur numérique de file",
+        "Déclencher une alerte sur la métrique de la plateforme et acheminer la notification",
+        "Les alertes de métrique évaluent les compteurs de la plateforme et les Action Groups envoient des notifications par e-mail ou webhook."
+      ]
+    ]
+  ]
+]

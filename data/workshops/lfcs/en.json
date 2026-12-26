@@ -1,0 +1,137 @@
+[
+  [
+    "Restore forwarding",
+    "A gateway reboot cleared a temporary setting. Restore IPv4 forwarding and confirm the value survives restart.",
+    [
+      [
+        "lfcs-q-0001",
+        "Persistent sysctl key",
+        "runtime-only",
+        "sysctl.d file loaded at boot",
+        "shell alias",
+        "Put the setting in a boot-read configuration file.",
+        "systemd-sysctl loads sysctl.d configuration at boot."
+      ]
+    ]
+  ],
+  [
+    "Check service readiness",
+    "A database unit is reported failed during a change window. Identify its current state and recent diagnostic context.",
+    [
+      [
+        "lfcs-q-0004",
+        "Unit inspection",
+        "list-unit-files",
+        "systemctl status database.service",
+        "restart service",
+        "Inspect the unit before changing it.",
+        "status shows current state with recent diagnostic context."
+      ]
+    ]
+  ],
+  [
+    "Keep the tested package",
+    "A database client update must wait for compatibility testing. Prevent routine package selection from changing it.",
+    [
+      [
+        "lfcs-q-0008",
+        "Package selection",
+        "install latest",
+        "apt-mark hold database-client",
+        "remove package",
+        "Hold only the named package and record a review date.",
+        "A hold prevents APT from processing that package normally."
+      ]
+    ]
+  ],
+  [
+    "Register the guest",
+    "A reviewed guest definition must remain in inventory while stopped. Do not start it during this ticket.",
+    [
+      [
+        "lfcs-q-0017",
+        "Domain definition",
+        "virsh create guest.xml",
+        "virsh define guest.xml",
+        "virsh start guest.xml",
+        "Register its definition without starting the guest.",
+        "define creates a persistent domain definition separately from starting it."
+      ],
+      [
+        "lfcs-q-0018",
+        "Maintenance stop",
+        "destroy guest",
+        "virsh shutdown guest",
+        "reboot host",
+        "Request a graceful guest shutdown first.",
+        "shutdown uses supported guest mechanisms when it is responsive."
+      ]
+    ]
+  ],
+  [
+    "Protect the moved web tree",
+    "After a document root move, SELinux denies reads although Unix permissions look correct. Make the label mapping durable and repair existing labels.",
+    [
+      [
+        "lfcs-q-0022",
+        "Path label mapping",
+        "temporary chcon only",
+        "semanage fcontext rule",
+        "chmod 777 tree",
+        "Store the intended path mapping in policy.",
+        "A file-context rule persists the mapping for the path."
+      ],
+      [
+        "lfcs-q-0023",
+        "Apply labels",
+        "touch files",
+        "restorecon on document tree",
+        "disable SELinux",
+        "Apply policy labels to existing files.",
+        "restorecon applies the policy-defined label."
+      ]
+    ]
+  ],
+  [
+    "Recover a service host",
+    "A service host has a failed unit, a moved web tree with label denials, a guest awaiting its maintenance window, and an archive write failure. Prepare a safe recovery plan.",
+    [
+      [
+        "lfcs-q-0006",
+        "Readiness signal",
+        "unit active state only",
+        "application listener or health check",
+        "restart count",
+        "Check the client-facing behavior.",
+        "Unit activity alone does not prove an application listener or healthy service."
+      ],
+      [
+        "lfcs-q-0007",
+        "Apply package fix",
+        "apt update only",
+        "apt upgrade after reviewing transaction",
+        "remove package index",
+        "Review and apply eligible updates.",
+        "apt upgrade applies eligible upgrades after index refresh."
+      ],
+      [
+        "lfcs-q-0009",
+        "Repository review",
+        "skip source inspection",
+        "repolist and repoquery before upgrade",
+        "enable every repository",
+        "Inspect enabled sources and available package metadata.",
+        "Repository and package review precede a controlled transaction."
+      ],
+      [
+        "lfcs-q-0082",
+        "Archive capacity check",
+        "inspect root only",
+        "df on /srv/archive",
+        "delete old files first",
+        "Check the filesystem that contains the failing path.",
+        "df reports capacity for the filesystem containing the supplied path."
+      ]
+    ]
+  ]
+]

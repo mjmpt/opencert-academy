@@ -1,0 +1,137 @@
+[
+  [
+    "修复没有端点的 Service",
+    "客户门户的 Deployment 已就绪，但修改模板后 Service 没有端点。请恢复 selector 关联并验证后端集合。",
+    [
+      [
+        "kcn-q-0002",
+        "Service selector",
+        "app=portal-old",
+        "app=portal",
+        "app=portal-canary",
+        "将 Service selector 与当前 Pod 模板上的标签进行比较。",
+        "只有 Pod 标签与 selector 匹配时，Service 才会选中这些 Pod。"
+      ]
+    ]
+  ],
+  [
+    "解决未调度的 worker Pod",
+    "批处理 Pod 一直处于 Pending 状态，且未分配节点。事件指出 CPU request 和必需的放置标签，请据此修正调度输入。",
+    [
+      [
+        "kcn-q-0005",
+        "Pod 调度约束",
+        "CPU request 为 8 cores，且要求 zone=archive",
+        "使 CPU request 和必需标签符合可用节点的容量与标签",
+        "移除所有放置要求，但保留过大的资源请求",
+        "将资源请求和放置规则都与符合条件的节点进行比较。",
+        "调度需要找到同时满足资源请求和放置约束的节点。"
+      ]
+    ]
+  ],
+  [
+    "修复被覆盖的镜像更改",
+    "直接修改运行中 Pod 的镜像后，Pod 被替换时更改会消失。请通过工作负载控制器持久保存修复。",
+    [
+      [
+        "kcn-q-0003",
+        "镜像更改位置",
+        "只修改正在运行的 Pod",
+        "更新 Deployment Pod 模板",
+        "将 Service selector 修改为新镜像",
+        "找到用于创建替换 Pod 的声明式模板。",
+        "Deployment 模板是替换 Pod 的期望配置来源。"
+      ]
+    ]
+  ],
+  [
+    "稳定分阶段发布",
+    "团队正在为无状态 API 准备受控发布。更新期间允许一个副本不可用并多创建一个 Pod，同时固定发布制品。",
+    [
+      [
+        "kcn-q-0050",
+        "RollingUpdate 限制",
+        "maxUnavailable 2，maxSurge 0",
+        "maxUnavailable 1，maxSurge 1",
+        "maxUnavailable 0，maxSurge 0",
+        "将两个限制设为题目要求的一个不可用和一个额外 Pod。",
+        "这些值允许一个副本不可用，并额外创建一个 Pod。"
+      ],
+      [
+        "kcn-q-0048",
+        "容器镜像引用",
+        "api:latest",
+        "api@sha256:4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d4f2c8a9d",
+        "api:current",
+        "为已审核的制品使用不可变的内容引用。",
+        "与可变 tag 相比，digest 能更准确地标识镜像内容。"
+      ]
+    ]
+  ],
+  [
+    "恢复存储 worker",
+    "更改存储后，数据 worker 卡在启动前。请让 Pod 的调度信息影响存储放置，并在调查期间保留现有底层数据。",
+    [
+      [
+        "kcn-q-0044",
+        "存储绑定模式",
+        "Immediate",
+        "WaitForFirstConsumer",
+        "Retain",
+        "让调度上下文决定存储的供应或绑定位置。",
+        "WaitForFirstConsumer 允许拓扑信息影响放置位置。"
+      ],
+      [
+        "kcn-q-0047",
+        "底层存储回收策略",
+        "Delete",
+        "Retain",
+        "Recycle",
+        "选择能够保留存储以便有计划地恢复或复用的策略。",
+        "Retain 会保留底层存储，清理前应先审核其归属。"
+      ]
+    ]
+  ],
+  [
+    "启动 reporting 服务",
+    "Reporting 服务正在准备有限范围的上线。请保持配置为声明式，保护 API 边界，并确保 Service 能连接到应用监听端口。",
+    [
+      [
+        "kcn-q-0049",
+        "工作负载变更方式",
+        "手动修改运行中的 Pod",
+        "应用声明式工作负载配置",
+        "用非托管 Pod 替换 Deployment",
+        "在资源声明中记录对象的目标配置。",
+        "声明式 apply 会使 API 对象逐步达到所提供的状态。"
+      ],
+      [
+        "kcn-q-0035",
+        "只读 API 权限",
+        "允许对所有 Secret 执行 get、list 和 update",
+        "允许 get ConfigMap report-settings",
+        "允许 get 所有 namespace 中的每个 ConfigMap",
+        "按资源、操作动词和对象名称限制规则。",
+        "范围严格受限的规则只允许对指定 ConfigMap 执行 get 操作。"
+      ],
+      [
+        "kcn-q-0057",
+        "Service 后端端口",
+        "应用监听 8081 时设置 targetPort 8080",
+        "targetPort 与应用监听端口一致",
+        "targetPort 只与 Service 端口号一致",
+        "将 targetPort 与容器接收流量的端口进行比较。",
+        "Service 会将流量转发到后端 Pod 的 targetPort，该端口必须与应用监听端口一致。"
+      ],
+      [
+        "kcn-q-0039",
+        "Readiness probe 的作用",
+        "Readiness 失败会重启容器",
+        "Readiness 失败会将 Pod 从 Service 流量中移除",
+        "Readiness 失败会删除 Deployment",
+        "区分流量接收资格与进程重启行为。",
+        "Readiness 决定 Pod 是否应接收 Service 流量。"
+      ]
+    ]
+  ]
+]

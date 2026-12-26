@@ -1,0 +1,137 @@
+[
+  [
+    "Reconstruir la cronología del incidente",
+    "La persona que dirige el incidente necesita una cronología ordenada del firewall, el controlador de dominio y el servidor de nómina antes de la revisión matutina. Para aceptar el resultado, se requiere una fuente horaria común y una nueva correlación.",
+    [
+      [
+        "cysa-q-0001",
+        "Fuente horaria del servidor de nómina",
+        "Solo el reloj local",
+        "Servidor NTP aprobado",
+        "Grupo público de servidores horarios sin aprobación",
+        "Compara el reloj del servidor con las demás fuentes de registros y luego configura la misma fuente horaria confiable.",
+        "Una fuente NTP común y precisa alinea las marcas de tiempo de los eventos para correlacionarlos."
+      ]
+    ]
+  ],
+  [
+    "Conservar la evidencia del contenedor",
+    "Un contenedor web de corta duración desapareció antes de que el equipo de respuesta pudiera revisar sus registros locales. Conserva los registros para el próximo incidente sin cambiar la implementación del servicio.",
+    [
+      [
+        "cysa-q-0002",
+        "Destino de los registros del contenedor",
+        "Solo el sistema de archivos del contenedor",
+        "Colector central de registros",
+        "Carpeta compartida de la laptop del desarrollador",
+        "Envía los registros fuera del contenedor mientras sigue en ejecución.",
+        "El registro casi en tiempo real fuera del contenedor conserva los eventos después de que desaparecen las cargas de trabajo efímeras."
+      ]
+    ]
+  ],
+  [
+    "Revisar el dominio del remitente",
+    "El personal informa de un mensaje con una factura cuyo dominio visible del remitente no coincide con el dominio autenticado de envío. Decide cómo tratar el mensaje según el resultado de autenticación.",
+    [
+      [
+        "cysa-q-0008",
+        "Tratamiento de autenticación del mensaje",
+        "Considerar alineado solo porque SPF pasó",
+        "Falla de alineación DMARC",
+        "Marcar como autenticado porque falta un encabezado DKIM",
+        "Comprueba si SPF o DKIM autentica el dominio visible del campo From.",
+        "DMARC requiere alineación con el dominio visible del campo From mediante SPF o DKIM."
+      ]
+    ]
+  ],
+  [
+    "Estandarizar la clasificación de phishing",
+    "Los analistas siguen pasos distintos para el mismo reporte de phishing y la gerencia quiere avanzar de forma segura hacia la automatización. Documenta un flujo de trabajo repetible y mantén bajo control la acción de alto impacto.",
+    [
+      [
+        "cysa-q-0014",
+        "Flujo de clasificación",
+        "Automatizar los pasos actuales de cada analista",
+        "Documentar primero un playbook estándar",
+        "Permitir que cada turno elija su propio cierre",
+        "Uniforma la respuesta antes de automatizarla.",
+        "Un playbook documentado estandariza las acciones y los resultados antes de la automatización."
+      ],
+      [
+        "cysa-q-0015",
+        "Métrica del resultado de automatización",
+        "Contar las alertas cerradas",
+        "Comparar el tiempo medio de respuesta",
+        "Contar las ediciones del playbook",
+        "Mide el tiempo desde la detección hasta la acción.",
+        "El tiempo medio de respuesta muestra si la automatización redujo el tiempo de respuesta."
+      ]
+    ]
+  ],
+  [
+    "Priorizar la cola de correcciones",
+    "La ventana semanal de cambios permite atender dos tareas de seguridad. Elige primero el problema expuesto que se está explotando activamente y luego verifica que los parches se hayan completado.",
+    [
+      [
+        "cysa-q-0025",
+        "Primer ticket de corrección",
+        "CVSS 9.8 en un servidor de pruebas aislado",
+        "Problema de VPN expuesta a Internet incluido en KEV",
+        "Biblioteca interna con EPSS bajo",
+        "Considera la exposición y las pruebas de explotación activa junto con la gravedad.",
+        "Un problema KEV expuesto a Internet presenta un riesgo inmediato mayor que una puntuación más alta en un host aislado."
+      ],
+      [
+        "cysa-q-0031",
+        "Evidencia para cerrar el parche",
+        "Cerrar cuando el trabajo de implementación informe que terminó correctamente",
+        "Volver a analizar y confirmar que el hallazgo ya no aparece",
+        "Cerrar cuando termine la ventana de cambios",
+        "Comprueba si el sistema afectado quedó realmente corregido.",
+        "Volver a analizar verifica que los parches se aplicaron y que la vulnerabilidad ya no está presente."
+      ]
+    ]
+  ],
+  [
+    "Contener y reportar el incidente del servidor de archivos",
+    "Hay ransomware activo en un servidor de archivos y el departamento legal prevé posibles litigios. La persona responsable de la respuesta necesita un host contenido, evidencia preservada y una actualización concisa para la dirección basada en la investigación.",
+    [
+      [
+        "cysa-q-0038",
+        "Acción inicial en el host",
+        "Apagarlo de inmediato",
+        "Aislarlo de la red y recopilar evidencia volátil",
+        "Eliminar los archivos sospechosos antes de recopilarlos",
+        "Detén la propagación y conserva el sistema en ejecución para recopilar primero la evidencia volátil.",
+        "El aislamiento de red limita la propagación y permite recopilar primero la evidencia volátil."
+      ],
+      [
+        "cysa-q-0039",
+        "Registro de entrega de evidencia",
+        "Enviar un resumen por correo después de la entrega",
+        "Registrar cada custodio, hora y acción",
+        "Confiar en el nombre de la imagen",
+        "Registra cada transferencia en el momento en que ocurre.",
+        "La cadena de custodia muestra quién manejó la evidencia y qué hizo con ella."
+      ],
+      [
+        "cysa-q-0045",
+        "Hallazgo de lecciones aprendidas",
+        "El malware infectó el portal",
+        "La falta de responsables para aplicar parches a plugins mantuvo abierta la exposición",
+        "La alerta llegó durante un turno ocupado",
+        "Investiga más allá del síntoma visible hasta encontrar una condición que se pueda corregir.",
+        "El análisis de causa raíz identifica la falla subyacente del proceso que se puede corregir."
+      ],
+      [
+        "cysa-q-0046",
+        "Primera sección para la dirección",
+        "Cronología forense completa",
+        "Resumen ejecutivo con las decisiones clave",
+        "Exportación de eventos sin procesar",
+        "Empieza con la información que la dirección necesita para decidir.",
+        "Un resumen ejecutivo presenta los puntos clave antes de los detalles técnicos."
+      ]
+    ]
+  ]
+]

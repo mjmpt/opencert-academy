@@ -1,0 +1,137 @@
+[
+  [
+    "Instradare un incidente ad alta gravità",
+    "Il responsabile SOC vuole avvisare la casella di posta di reperibilità quando viene creato un incidente ad alta gravità. Escludere da quella casella le attività ordinarie a bassa gravità.",
+    [
+      [
+        "sc200-q-0001",
+        "Condizione di notifica",
+        "Tutti gli avvisi, indipendentemente dalla gravità",
+        "Nuovo incidente con gravità High",
+        "Solo incidenti risolti",
+        "Scegliere una condizione che corrisponda alla creazione e alla gravità.",
+        "Le regole di notifica email di Defender XDR possono filtrare i nuovi incidenti in base alla gravità."
+      ]
+    ]
+  ],
+  [
+    "Ridurre un avviso noto e innocuo",
+    "Un'app nota e innocua genera ogni giorno lo stesso avviso su un gruppo fisso di dispositivi. Ridurre le verifiche ripetute mantenendo attive le altre rilevazioni.",
+    [
+      [
+        "sc200-q-0002",
+        "Azione di ottimizzazione dell'avviso",
+        "Disabilitare la rilevazione su tutti i dispositivi",
+        "Ottimizzare gli avvisi corrispondenti con una condizione precisa",
+        "Sopprimere ogni avviso nel tenant",
+        "Limitare la modifica alla corrispondenza nota.",
+        "Una regola di ottimizzazione degli avvisi può nascondere o risolvere quelli corrispondenti senza influire sulle rilevazioni non correlate."
+      ]
+    ]
+  ],
+  [
+    "Avviare un progetto pilota per una regola di riduzione della superficie di attacco",
+    "Un blocco dei processi figlio di Office potrebbe interferire con una macro aziendale. Prima di applicare la regola, il team endpoint deve valutarne l'impatto.",
+    [
+      [
+        "sc200-q-0003",
+        "Modalità della regola",
+        "Block immediato",
+        "Audit",
+        "Disabilitata",
+        "Scegliere la modalità che registra i blocchi potenziali.",
+        "La modalità Audit registra le azioni che la regola bloccherebbe, così il team può valutare l'impatto e le esclusioni."
+      ]
+    ]
+  ],
+  [
+    "Automatizzare il passaggio di consegne dell'incidente",
+    "Un incidente di phishing richiede un responsabile del team identità e una notifica Teams. Il ticket richiede assegnazione e tag alla creazione, poi azioni tramite connettori in un workflow.",
+    [
+      [
+        "sc200-q-0007",
+        "Assegnazione dell'incidente",
+        "Il workbook modifica manualmente l'incidente in seguito",
+        "La regola di automazione assegna il responsabile del team identità e aggiunge un tag",
+        "Il playbook cambia il responsabile di tutti gli avvisi senza condizioni",
+        "Usare la funzionalità dell'incidente per le modifiche standard a responsabile e tag.",
+        "Le regole di automazione possono assegnare responsabili e aggiungere tag quando viene creato un incidente."
+      ],
+      [
+        "sc200-q-0008",
+        "Workflow di notifica esterna",
+        "Query KQL salvata senza azioni di workflow",
+        "Playbook Logic Apps richiamato da una regola di automazione",
+        "Solo regola di notifica email",
+        "Scegliere il workflow che può usare Teams e connettori di terze parti.",
+        "I playbook Sentinel sono workflow Logic Apps che le regole di automazione possono attivare."
+      ]
+    ]
+  ],
+  [
+    "Raccogliere eventi selezionati di rete e server",
+    "Un firewall invia CEF solo tramite syslog e i controller di dominio richiedono un insieme selezionato di eventi di sicurezza in Sentinel. Gestire l'acquisizione tramite percorsi di raccolta supportati.",
+    [
+      [
+        "sc200-q-0018",
+        "Percorso di raccolta CEF",
+        "Installare un agent endpoint sull'appliance firewall",
+        "Forwarder Linux con Azure Monitor Agent che riceve CEF e syslog",
+        "Inviare CEF direttamente a un workbook",
+        "Usare un forwarder che possa ricevere il flusso dell'appliance e inviarlo al workspace.",
+        "CEF via AMA usa un forwarder Linux con Azure Monitor Agent per ricevere e inoltrare CEF e syslog."
+      ],
+      [
+        "sc200-q-0016",
+        "Selezione degli eventi del controller di dominio",
+        "Raccogliere tutti gli eventi Windows senza filtri",
+        "Regola di raccolta dati AMA con ID evento selezionati",
+        "Usare una query workbook come configurazione di raccolta",
+        "Definire la selezione degli eventi nel punto in cui AMA raccoglie i dati.",
+        "Le regole di raccolta dati AMA possono selezionare gli eventi Windows tramite query XPath."
+      ]
+    ]
+  ],
+  [
+    "Coordinare un'indagine su un endpoint",
+    "Un'intrusione confermata coinvolge un processo sospetto su un dispositivo e un modello di accesso correlato. Il team di risposta deve isolare l'endpoint, approvare la revisione della correzione e usare una query di ricerca per trovare attività simili.",
+    [
+      [
+        "sc200-q-0040",
+        "Contenimento della rete del dispositivo",
+        "Lasciare aperte tutte le connessioni di rete durante la raccolta",
+        "Isolare il dispositivo interessato mantenendo la connettività al servizio Defender",
+        "Spegnere il dispositivo e perdere l'accesso remoto per l'indagine",
+        "Bloccare le comunicazioni esterne mantenendo il canale di risposta.",
+        "L'isolamento del dispositivo interrompe le connessioni di rete, tranne quelle al servizio Defender for Endpoint, consentendo indagine e risposta."
+      ],
+      [
+        "sc200-q-0044",
+        "Revisione della correzione automatizzata",
+        "Presumere che l'azione in attesa sia già stata completata",
+        "Esaminare e approvare o rifiutare l'azione in attesa in Action center",
+        "Eliminare il record dell'indagine",
+        "Mantenere visibile la correzione proposta per la decisione del responder.",
+        "Le azioni di correzione in attesa delle indagini automatizzate si approvano o rifiutano in Action center."
+      ],
+      [
+        "sc200-q-0035",
+        "Ambito dell'incidente tra domini",
+        "Trattare ogni avviso come indipendente senza controllare l'incidente",
+        "Usare l'incidente Defender XDR correlato per esaminare le entità coinvolte",
+        "Cercare solo nella casella di posta e chiudere l'avviso endpoint",
+        "Iniziare dal record che collega gli avvisi tra i domini di sicurezza.",
+        "Defender XDR correla gli avvisi tra domini in un unico incidente per l'indagine e il contenimento."
+      ],
+      [
+        "sc200-q-0055",
+        "Ricerca di attività simili del processo",
+        "Interrogare EmailAttachmentInfo per la riga di comando del processo",
+        "Interrogare DeviceProcessEvents per certutil.exe ed esaminare le righe di comando",
+        "Esaminare solo la tabella dell'inventario dispositivi",
+        "Usare la telemetria dei processi e restringere la ricerca all'eseguibile e ai suoi argomenti.",
+        "Gli eventi dei processi del dispositivo includono righe di comando che possono rivelare attività di download tramite certutil."
+      ]
+    ]
+  ]
+]

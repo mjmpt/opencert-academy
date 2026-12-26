@@ -1,0 +1,137 @@
+[
+  [
+    "Zurücksetzen des passwortlosen Pilotzugangs",
+    "Am Montag startet ein Pilot für Mitarbeitende, nachdem mehrere Personen wiederholt zur Anmeldung aufgefordert wurden. Stellen Sie das vereinbarte passwortlose Anmelde- und Zugriffsverhalten vor der nächsten Schicht wieder her.",
+    [
+      [
+        "sc900-q-0009",
+        "Anmeldemethode für Beschäftigte",
+        "Kennwort plus SMS-Code",
+        "Passkey",
+        "Gemeinsam genutztes Kennwort in einem Team-Tresor",
+        "Wählen Sie eine Methode, die Kennwörter überflüssig macht und vor Phishing schützt.",
+        "Ein Passkey ermöglicht eine passwortlose, phishingresistente Anmeldung."
+      ]
+    ]
+  ],
+  [
+    "Geheimnis in einer Web-App offengelegt",
+    "Bei einer Release-Prüfung wurde ein Anmeldegeheimnis der Anwendung in den Bereitstellungseinstellungen gefunden. Verbinden Sie die App weiterhin mit ihrem Geheimnisspeicher, ohne Anmeldedaten in der Release-Konfiguration zu hinterlegen.",
+    [
+      [
+        "sc900-q-0007",
+        "App-Authentifizierung bei Key Vault",
+        "Anmeldeinformation in der Verbindungszeichenfolge",
+        "Verwaltete Identität",
+        "Gemeinsam genutztes Administratorkennwort",
+        "Verwenden Sie die Workload-Identität, die für die Azure-Ressource bereitgestellt wird.",
+        "Eine verwaltete Identität ruft Token ab, ohne dass die App ein Geheimnis speichern muss."
+      ]
+    ]
+  ],
+  [
+    "Nicht geprüfte Zugriffsrichtlinie",
+    "Für einen geschäftigen Morgen ist eine neue Zugriffsregel geplant. Die Sicherheitsverantwortliche muss ihre Auswirkungen auf echte Anmeldungen prüfen, bevor sie sich auf Benutzer auswirkt.",
+    [
+      [
+        "sc900-q-0013",
+        "Status der Conditional Access-Richtlinie",
+        "Ein",
+        "Nur Bericht",
+        "Aus",
+        "Wählen Sie den Modus, der Auswertungsergebnisse protokolliert, ohne die Gewährungssteuerungen anzuwenden.",
+        "Im Modus Nur Bericht wird die Richtlinie ausgewertet und das Ergebnis protokolliert, ohne sie durchzusetzen."
+      ]
+    ]
+  ],
+  [
+    "Bereinigung privilegierter Rollen",
+    "Bei einer Prüfung wurde festgestellt, dass Administratoren dauerhaft über Global Administrator-Rechte verfügen. Ändern Sie den Aktivierungsprozess so, dass jede Person nur den für eine genehmigte Aufgabe erforderlichen Zugriff beantragt.",
+    [
+      [
+        "sc900-q-0015",
+        "Aktivierung von Global Administrator",
+        "Dauerhaft aktive Zuweisung",
+        "Zeitlich begrenzte Aktivierung mit Genehmigung",
+        "Dauerhaft berechtigte Zuweisung ohne Aktivierungssteuerung",
+        "Gestalten Sie die Rechteausweitung vorübergehend und genehmigungspflichtig.",
+        "PIM unterstützt eine Just-in-Time-Aktivierung mit Genehmigung und zeitlicher Begrenzung."
+      ],
+      [
+        "sc900-q-0016",
+        "Überprüfung der Projektgruppenmitgliedschaft",
+        "Alle Mitglieder unbegrenzt beibehalten",
+        "Regelmäßige Zugriffsüberprüfung durchführen",
+        "Alle Mitglieder sofort entfernen",
+        "Lassen Sie eine verantwortliche Person bestätigen, wer die Mitgliedschaft noch benötigt.",
+        "Bei Zugriffsüberprüfungen können Prüfer Mitgliedschaften bestätigen und abgelehnte oder nicht überprüfte Zugriffe entfernen."
+      ]
+    ]
+  ],
+  [
+    "Öffentliche Webebene schützen",
+    "Ein Webdienst wird mit Exploit-Versuchen angegriffen, und Administratoren verbinden sich weiterhin direkt über öffentliche Adressen mit virtuellen Maschinen. Setzen Sie vor dem nächsten Änderungsfenster die dokumentierten Schutzmaßnahmen um.",
+    [
+      [
+        "sc900-q-0018",
+        "Prüfung auf HTTP-Exploits",
+        "Anfragen ohne Prüfung zulassen",
+        "Web Application Firewall",
+        "Nur Network Security Group",
+        "Wählen Sie die Steuerung, die Webanfragen auf gängige Exploits prüft.",
+        "Eine WAF prüft HTTP-Datenverkehr und kann gängige Angriffe wie SQL-Injection blockieren."
+      ],
+      [
+        "sc900-q-0019",
+        "Zugriffsweg für VM-Administratoren",
+        "RDP zu jeder öffentlichen VM-Adresse",
+        "Azure Bastion",
+        "SSH und RDP aus dem Internet öffnen",
+        "Ermöglichen Sie den Fernzugriff über das Portal, ohne öffentliche VM-Adressen zu verwenden.",
+        "Azure Bastion ermöglicht RDP- und SSH-Zugriff, ohne die VMs öffentlich zugänglich zu machen."
+      ]
+    ]
+  ],
+  [
+    "Reaktion auf sensible Dateien",
+    "Eine ausscheidende Mitarbeiterin hat möglicherweise sensible Dateien kopiert, und für Projektnachrichten ist eine rechtliche Aufbewahrungsanordnung eingegangen. Stimmen Sie die Untersuchung ab und sichern Sie die erforderlichen Nachweise.",
+    [
+      [
+        "sc900-q-0026",
+        "Reaktion auf Warnungen mit hoher Priorität",
+        "Für jede Warnung eine E-Mail senden",
+        "Für ausgewählte Warnungen ein Reaktions-Playbook ausführen",
+        "Bei jeder Warnung alle Konten deaktivieren",
+        "Wählen Sie einen automatisierten Reaktionsablauf für passende Warnungen.",
+        "Security Orchestration and Response kann bei Warnungen Playbooks ausführen."
+      ],
+      [
+        "sc900-q-0043",
+        "Aufbewahrung von Projektnachrichten",
+        "Suchen und exportieren, ohne Inhalte aufzubewahren",
+        "Eine eDiscovery-Aufbewahrung einrichten",
+        "Passende Nachrichten nach dem Export löschen",
+        "Bewahren Sie die relevanten Inhalte auf, bevor Sie sie erfassen.",
+        "Eine eDiscovery-Aufbewahrung sichert Inhalte, während Suchvorgänge Material zur Prüfung und zum Export erfassen."
+      ],
+      [
+        "sc900-q-0039",
+        "Umgang mit sensiblen E-Mails",
+        "Zustellung ohne Hinweis zulassen",
+        "DLP-Richtlinie blockiert erkannte Daten oder warnt davor",
+        "Nachricht an ein persönliches Postfach weiterleiten",
+        "Wenden Sie eine Richtlinienreaktion an, wenn sensible Daten erkannt werden.",
+        "DLP kann blockieren, warnen oder eine Außerkraftsetzung mit Begründung zulassen."
+      ],
+      [
+        "sc900-q-0044",
+        "Untersuchung des SharePoint-Zugriffs",
+        "Auf die Erinnerung der Mitarbeitenden vertrauen",
+        "Einheitliche Überwachungsdatensätze prüfen",
+        "Die gesamte Überwachung deaktivieren",
+        "Prüfen Sie die aufgezeichneten Benutzer- und Administratoraktivitäten für den Zeitraum.",
+        "Das Überwachungsprotokoll zeichnet Aktivitäten wie Dateizugriffe und Downloads auf."
+      ]
+    ]
+  ]
+]

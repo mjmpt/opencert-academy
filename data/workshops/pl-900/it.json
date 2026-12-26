@@ -1,0 +1,137 @@
+[
+  [
+    "Disallineamento dei dati della richiesta",
+    "Due team hanno inserito lo stesso corriere usando grafie diverse. Correggi la struttura dei dati della richiesta prima di rigenerare il report settimanale.",
+    [
+      [
+        "pl900-q-0018",
+        "Campo corriere della spedizione",
+        "Nome del corriere in testo libero",
+        "Ricerca nella tabella Carrier",
+        "Testo calcolato copiato dall’ultima spedizione",
+        "Collega ogni spedizione a un record Carrier gestito centralmente.",
+        "Una ricerca collega ogni spedizione alla riga Carrier autorevole."
+      ]
+    ]
+  ],
+  [
+    "Esecuzione di approvazione interrotta",
+    "Un reparto segnala che l’automazione di approvazione ha smesso di aggiornare il record della richiesta. Individua il primo punto da controllare e ripristina un’esecuzione affidabile.",
+    [
+      [
+        "pl900-q-0023",
+        "Vista di risoluzione dei problemi del flow",
+        "Layout della schermata dell’app",
+        "Cronologia esecuzioni del flow",
+        "Relazione della tabella Dataverse",
+        "Esamina le esecuzioni e i relativi dettagli degli errori.",
+        "La cronologia mostra i risultati e gli errori delle singole esecuzioni del flow."
+      ]
+    ]
+  ],
+  [
+    "Combinazione non sicura di connettori",
+    "Un maker vuole combinare un connettore aziendale attendibile con un servizio esterno non approvato. Imposta il controllo dell’ambiente che governa questo percorso dei dati.",
+    [
+      [
+        "pl900-q-0006",
+        "Controllo della combinazione di connettori",
+        "Assegnazione dei ruoli nell’ambiente",
+        "Policy di prevenzione della perdita dei dati",
+        "Regola di visibilità della schermata Canvas",
+        "Scegli la policy che controlla quali connettori possono essere combinati.",
+        "Una policy DLP governa le combinazioni di connettori e il movimento dei dati nell’ambito definito."
+      ]
+    ]
+  ],
+  [
+    "Separazione del lavoro di produzione",
+    "Una modifica di test del team ha interrotto l’elaborazione delle fatture attive. Prepara un ciclo di vita più sicuro per la prossima modifica dell’app e verifica chi può usare i dati.",
+    [
+      [
+        "pl900-q-0021",
+        "Area di test del maker",
+        "Ambiente predefinito usato per le fatture attive",
+        "Ambiente di sviluppo dedicato",
+        "Ambiente di produzione condiviso con tutti i maker",
+        "Separa gli esperimenti dal carico di lavoro attivo.",
+        "Gli ambienti dedicati isolano risorse, dati e accessi per fase del ciclo di vita."
+      ],
+      [
+        "pl900-q-0005",
+        "Accesso ai record Dataverse",
+        "Solo autorizzazione del maker dell’app",
+        "Ruolo di sicurezza Dataverse che concede l’accesso dati necessario",
+        "Global administrator per ogni utente dell’app",
+        "Concedi l’accesso ai dati tramite il livello di sicurezza dati con l’ambito appropriato.",
+        "I diritti di creazione delle app e l’accesso ai record Dataverse sono autorizzazioni distinte."
+      ]
+    ]
+  ],
+  [
+    "App per l’assistenza sul campo e avviso",
+    "Il personale del magazzino ha bisogno di un flusso di lavoro personalizzato sul telefono e un’ispezione non superata deve avvisare il team di assistenza. Configura l’app e la risposta all’evento per il pilot.",
+    [
+      [
+        "pl900-q-0007",
+        "Interfaccia per l’ispezione del magazzino",
+        "App basata su modello con moduli fissi",
+        "App Canvas con schermate personalizzate",
+        "Sito Power Pages pubblico",
+        "Scegli il tipo di app che consente al maker di definire la sequenza delle schermate.",
+        "Le app Canvas consentono ai maker di adattare schermate e controlli a un flusso di lavoro."
+      ],
+      [
+        "pl900-q-0001",
+        "Follow-up per ispezione non superata",
+        "Flow cloud pianificato",
+        "Azione di follow-up Power Automate",
+        "Tema del modulo Power Pages",
+        "Usa l’automazione per eseguire il follow-up dopo l’evento di ispezione.",
+        "Power Automate può eseguire l’azione di follow-up dopo l’invio dei dati dall’interfaccia dell’attività."
+      ]
+    ]
+  ],
+  [
+    "Rilascio dell’agente per le policy",
+    "I dipendenti hanno bisogno di indicazioni aggiornate sui congedi e il responsabile sta preparando un aggiornamento dell’agente. Basa le risposte su materiale approvato e verifica il comportamento prima del rilascio.",
+    [
+      [
+        "pl900-q-0011",
+        "Contesto per la policy sui congedi",
+        "Cronologia chat non revisionata",
+        "Fonte di conoscenza con policy approvata",
+        "Note personali del maker",
+        "Seleziona contenuti autorevoli a cui l’agente possa fare riferimento.",
+        "Le fonti di conoscenza consentono all’agente di consultare documenti selezionati e contenuti dell’organizzazione."
+      ],
+      [
+        "pl900-q-0012",
+        "Verifica delle risposte dopo l’aggiornamento",
+        "Pubblica senza valutare",
+        "Aggiorna le conoscenze e valuta le risposte",
+        "Aumenta solo il volume delle sessioni",
+        "Verifica il comportamento dopo aver aggiornato la fonte della policy.",
+        "I responsabili devono mantenere aggiornate le conoscenze e valutare le risposte dopo le modifiche alle fonti."
+      ],
+      [
+        "pl900-q-0049",
+        "Rendi visibile l’aggiornamento",
+        "Salva solo la bozza",
+        "Pubblica l’agente aggiornato",
+        "Rinomina il canale Teams",
+        "Assicurati che la versione aggiornata dell’agente raggiunga il canale utente.",
+        "I canali pubblicati mostrano gli aggiornamenti dopo una nuova pubblicazione del maker."
+      ],
+      [
+        "pl900-q-0014",
+        "Connessione ai servizi dell’agente",
+        "Integrazione HTTP personalizzata per ogni servizio",
+        "Connettori supportati per i servizi configurati",
+        "Credenziali condivise del maker in ogni azione",
+        "Usa il collegamento al servizio supportato per le connessioni necessarie.",
+        "I connettori permettono ad app e flow di usare trigger e azioni supportati da servizi come SharePoint e Teams."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Correggere il recupero dell'immagine per l'inferenza",
+    "Una revisione di Container Apps non riesce a recuperare la propria immagine privata per l'inferenza. Il carico di lavoro usa un'identità gestita e il registry usa RBAC Registry Permissions. Imposta l'autorizzazione dell'identità affinché la revisione possa avviarsi senza password del registry salvate.",
+    [
+      [
+        "ai200-q-0002",
+        "Ruolo di recupero dell'immagine per il carico di lavoro",
+        "Contributor sul registry",
+        "Assegna AcrPull all'identità gestita del carico di lavoro",
+        "Salva la password di amministratore del registry nelle impostazioni dell'app",
+        "Verifica quale identità usa l'app per recuperare la propria immagine",
+        "AcrPull consente all'identità gestita di recuperare immagini senza password con RBAC Registry Permissions."
+      ]
+    ]
+  ],
+  [
+    "Correggere gli endpoint del servizio AKS",
+    "I pod sono Ready, ma le richieste tramite un Service ClusterIP falliscono e l'elenco degli endpoint è vuoto. Correggi il campo selector affinché il traffico raggiunga i pod previsti.",
+    [
+      [
+        "ai200-q-0012",
+        "Selettore dei pod del Service",
+        "app: embedding-api",
+        "Fai corrispondere le label dei pod del carico di lavoro Ready",
+        "Seleziona tutti i pod nel namespace",
+        "Confronta il selector del Service con le label dei pod",
+        "Il Service crea endpoint per i pod Ready le cui label corrispondono al selector."
+      ]
+    ]
+  ],
+  [
+    "Evitare riavvii prematuri del modello",
+    "Un pod del modello impiega 45 secondi per caricare i pesi, ma Kubernetes lo riavvia prima che l'inizializzazione termini. Aggiorna il comportamento delle probe per consentire l'avvio prima che subentrino i controlli di integrità.",
+    [
+      [
+        "ai200-q-0011",
+        "Probe del container del modello",
+        "Usa i controlli di liveness dall'avvio del processo",
+        "Aggiungi una startupProbe per l'inizializzazione lenta",
+        "Disabilita definitivamente tutte le probe di integrità",
+        "Proteggi l'inizializzazione mantenendo i successivi controlli di integrità",
+        "Una startup probe rinvia i controlli di liveness e readiness fino al completamento dell'avvio."
+      ]
+    ]
+  ],
+  [
+    "Mantenere affidabile il worker di Service Bus",
+    "Un worker per l'elaborazione di PDF gestisce attività più lunghe del lock della coda e deve mantenere l'ordine degli aggiornamenti allo stesso documento. Imposta entrambi i controlli di gestione dei messaggi per soddisfare questi requisiti.",
+    [
+      [
+        "ai200-q-0035",
+        "Lock per elaborazioni lunghe",
+        "Usa un lock fisso di 60 secondi e riprova alla scadenza",
+        "Usa PeekLock con AutoLockRenewer",
+        "Usa ReceiveAndDelete prima dell'elaborazione",
+        "Scegli una modalità che mantenga il messaggio e rinnovi il lock",
+        "AutoLockRenewer estende il lock del messaggio mentre termina l'elaborazione lunga."
+      ],
+      [
+        "ai200-q-0037",
+        "Ordine per documento",
+        "Elabora tutti i messaggi nell'ordine di arrivo in coda tra tutti i worker",
+        "Imposta session_id con document_id ed elabora le sessioni",
+        "Imposta una sessione globale per ogni documento",
+        "Usa l'identificatore di ciascun documento come limite di ordinamento",
+        "Le sessioni mantengono l'ordine FIFO all'interno di una sessione, mentre sessioni diverse possono essere elaborate in parallelo."
+      ]
+    ]
+  ],
+  [
+    "Rendere sicura la rotazione del secret",
+    "Un worker AI legge un secret di produzione e una funzione automatizzata ruota una credenziale a due slot. Configura l'accesso al secret e la rotazione affinché lo slot attivo resti valido mentre i worker si aggiornano.",
+    [
+      [
+        "ai200-q-0048",
+        "Ruolo di lettura del secret per il worker",
+        "Contributor nel Key Vault",
+        "Assegna Key Vault Secrets User all'identità del carico di lavoro",
+        "Assegna Owner della sottoscrizione all'identità del carico di lavoro",
+        "Usa il ruolo dati con privilegi minimi per leggere i valori dei secret",
+        "Key Vault Secrets User concede l'autorizzazione data-plane per leggere i valori dei secret."
+      ],
+      [
+        "ai200-q-0052",
+        "Rotazione degli slot delle credenziali",
+        "Rigenera prima lo slot attivo della credenziale",
+        "Rigenera lo slot inattivo e consenti ai worker di aggiornarsi",
+        "Disabilita entrambi gli slot finché tutti i worker non sono riavviati",
+        "Mantieni valida la credenziale corrente durante la transizione",
+        "Aggiornare lo slot inattivo consente ai worker con valori memorizzati nella cache di passare alla nuova credenziale senza interrompere quella attiva."
+      ]
+    ]
+  ],
+  [
+    "Gestire una pipeline documentale tracciabile",
+    "Un nuovo servizio di acquisizione archivia blocchi di documenti, elabora messaggi in coda e deve fornire al personale on-call segnali utili in caso di errore. Imposta quattro controlli collegati tra archiviazione, messaggistica e monitoraggio prima di abilitare la pipeline.",
+    [
+      [
+        "ai200-q-0015",
+        "Ricerca di un documento noto",
+        "Esegui una query SQL tra partizioni per ogni ID noto",
+        "Usa read_item con ID del documento e partition key",
+        "Analizza il container per trovare il testo corrispondente",
+        "Usa i valori delle chiavi noti per una lettura diretta",
+        "Una lettura puntuale usa l'ID dell'elemento e la partition key senza eseguire una query SQL."
+      ],
+      [
+        "ai200-q-0036",
+        "Gestione dei messaggi malformati",
+        "Riprova il payload non valido fino a MaxDeliveryCount",
+        "Spostalo nella dead-letter queue con metadati diagnostici",
+        "Eliminalo senza registrare il motivo",
+        "Indirizza il payload non elaborabile alla dead-letter queue con il relativo contesto",
+        "Spostare un messaggio problematico nella dead-letter queue evita tentativi ripetuti e conserva i metadati diagnostici."
+      ],
+      [
+        "ai200-q-0055",
+        "Tracing del servizio Python",
+        "Aggiungi istruzioni print personalizzate per ogni richiesta",
+        "Configura Azure Monitor OpenTelemetry Distro",
+        "Invia gli span a un file locale non correlato",
+        "Usa l'integrazione OpenTelemetry standard per Azure Monitor",
+        "Azure Monitor OpenTelemetry Distro è l'integrazione Python standard per Application Insights."
+      ],
+      [
+        "ai200-q-0060",
+        "Notifica della dead-letter queue",
+        "Controlla manualmente la coda una volta al giorno",
+        "Usa un avviso sulle metriche e un Action Group per le notifiche",
+        "Usa una query percentile sui log solo per il contatore numerico della coda",
+        "Genera un avviso sulla metrica della piattaforma e instrada la notifica",
+        "Gli avvisi sulle metriche valutano i contatori della piattaforma e gli Action Group inviano notifiche email o webhook."
+      ]
+    ]
+  ]
+]

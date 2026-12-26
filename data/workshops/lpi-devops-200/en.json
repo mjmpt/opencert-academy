@@ -1,0 +1,137 @@
+[
+  [
+    "Orders During Dispatch Failure",
+    "Dispatch is unavailable during a lunch rush, but the API must accept new orders. Confirm acceptance is durable and does not promise a driver assignment.",
+    [
+      [
+        "lpidev-q-0001",
+        "Accepted order state",
+        "Assigned to driver",
+        "Accepted, awaiting dispatch",
+        "Rejected as unavailable",
+        "Separate request acceptance from downstream assignment.",
+        "A durable pending order lets the customer request complete while dispatch recovers."
+      ]
+    ]
+  ],
+  [
+    "Worker Startup Check",
+    "A replacement worker starts during a rollout, but jobs fail while its configuration loads. Route work only after it can handle requests.",
+    [
+      [
+        "lpidev-q-0005",
+        "Worker probe",
+        "Liveness probe only",
+        "Readiness probe",
+        "Startup delay as readiness",
+        "Check which signal controls traffic or work routing.",
+        "Readiness prevents work from reaching an instance that is running but not prepared."
+      ]
+    ]
+  ],
+  [
+    "Checkout Metrics Target",
+    "A checkout dashboard lost data after a service deployment. Restore collection and verify the configured endpoint is actually responding.",
+    [
+      [
+        "lpidev-q-0074",
+        "Prometheus target check",
+        "Assume target is healthy",
+        "Inspect target health and latest scrape error",
+        "Restart Prometheus first",
+        "Start with the collection path status.",
+        "Target health reports scrape success and the latest collection error."
+      ]
+    ]
+  ],
+  [
+    "Scoped Inventory Access",
+    "The stock worker needs one ConfigMap for a scheduled reconciliation. Reduce its current broad access while keeping the job running.",
+    [
+      [
+        "lpidev-q-0068",
+        "Permission scope",
+        "ClusterRoleBinding with Secret list",
+        "Role and RoleBinding in stock for the named ConfigMap",
+        "Namespace Role granting all ConfigMaps",
+        "Limit both the namespace and the resource.",
+        "A namespaced Role and binding can grant only the needed read operation to the worker."
+      ],
+      [
+        "lpidev-q-0069",
+        "Contractor workload permission",
+        "Allow Deployment creation in the namespace",
+        "Remove workload creation unless required",
+        "Keep workload creation because direct Secret reads are denied",
+        "Consider which identity a created Pod can use.",
+        "Workload creation can let a principal run a Pod as a more privileged ServiceAccount."
+      ]
+    ]
+  ],
+  [
+    "Repeatable Chart Release",
+    "A release uses a shared chart with environment overrides. Pin the chart and ensure the production file wins for a duplicated value.",
+    [
+      [
+        "lpidev-q-0066",
+        "Chart version",
+        "Unspecified latest",
+        "Explicit reviewed chart version",
+        "Newest repository version at deploy time",
+        "Remove moving version resolution.",
+        "Selecting a specific chart version makes repository deployments repeatable."
+      ],
+      [
+        "lpidev-q-0063",
+        "Values file order",
+        "Production file before shared file",
+        "Shared file before production file",
+        "Only shared file",
+        "Check which supplied file takes precedence.",
+        "Helm gives precedence to the rightmost values file."
+      ]
+    ]
+  ],
+  [
+    "Controlled Checkout Release",
+    "Prepare a checkout release for the next change window. The package must use tested output, production credentials need approval, traffic must move after validation, and the database recovery plan must account for schema changes.",
+    [
+      [
+        "lpidev-q-0021",
+        "Build output handoff",
+        "Read files from the build worker workspace",
+        "Publish and consume a workflow artifact",
+        "Rebuild independently in deploy job",
+        "Make the handoff explicit between jobs.",
+        "Workflow artifacts share outputs between jobs and preserve run results."
+      ],
+      [
+        "lpidev-q-0024",
+        "Production authorization",
+        "Expose credentials to every deployment run",
+        "Require environment approval before credential access",
+        "Approve after the job completes",
+        "Put the approval gate before protected access.",
+        "An environment protection rule can require approval and restrict secret access until approval."
+      ],
+      [
+        "lpidev-q-0023",
+        "Traffic switch",
+        "Replace the live environment in place",
+        "Validate the inactive environment then switch traffic",
+        "Send traffic to both environments without validation",
+        "Keep the current environment available during validation.",
+        "Blue-green deployment allows validation in one environment before switching traffic."
+      ],
+      [
+        "lpidev-q-0064",
+        "Database rollback plan",
+        "Assume manifest rollback restores the database schema",
+        "Plan schema recovery separately from Helm release rollback",
+        "Skip data recovery planning",
+        "Separate release revision recovery from external data changes.",
+        "Helm rollback changes the managed release revision, while database changes need separate handling."
+      ]
+    ]
+  ]
+]

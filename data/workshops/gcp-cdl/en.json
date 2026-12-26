@@ -1,0 +1,137 @@
+[
+  [
+    "Keep the service available",
+    "A customer portal must keep running through the loss of one zone in its region. Set the deployment footprint accordingly.",
+    [
+      [
+        "cdl-q-0005",
+        "Portal placement",
+        "One zone only",
+        "Instances across multiple zones",
+        "One instance in a distant region only",
+        "What placement survives a single zone failure?",
+        "Zones are separate areas within a region, so spreading instances across zones keeps the app running."
+      ]
+    ]
+  ],
+  [
+    "Protect the monthly budget",
+    "Finance needs early notice of a likely overspend and a policy applied consistently to every project in its department.",
+    [
+      [
+        "cdl-q-0039",
+        "Spend notification",
+        "Alert only after month end",
+        "Budget alert thresholds for actual and forecast spend",
+        "Email a spreadsheet once per quarter",
+        "How can finance receive an alert before the final bill?",
+        "Budgets can alert when actual or forecast spend crosses configured thresholds."
+      ]
+    ]
+  ],
+  [
+    "Trace the checkout delay",
+    "Customers report slow checkout across several services. Give the incident team a way to locate the slow segment.",
+    [
+      [
+        "cdl-q-0042",
+        "Request investigation",
+        "Compare monthly CPU totals",
+        "Use Cloud Trace across the request",
+        "Restart every service",
+        "What follows one request through the service chain?",
+        "Cloud Trace shows latency across services for each request."
+      ]
+    ]
+  ],
+  [
+    "Choose the right compute",
+    "A team has a small container API with quiet periods and a restartable overnight analysis job. Match each workload to its operating need.",
+    [
+      [
+        "cdl-q-0026",
+        "Overnight job capacity",
+        "On demand VM kept running",
+        "Spot VM for restartable work",
+        "Dedicated always on instance",
+        "Which lower cost capacity suits work that can restart?",
+        "Spot VMs use spare capacity at a discount and can be reclaimed."
+      ],
+      [
+        "cdl-q-0038",
+        "Department policy scope",
+        "Set policy separately on each project",
+        "Set policy on the finance folder",
+        "Apply policy only to one user",
+        "Which hierarchy level passes policy to all child projects?",
+        "Folder policies are inherited by projects and resources below them."
+      ]
+    ]
+  ],
+  [
+    "Set trustworthy data controls",
+    "Analysts need shared metric definitions and a clear audit trail for administrative changes.",
+    [
+      [
+        "cdl-q-0069",
+        "Security findings",
+        "Review each project manually",
+        "Use Security Command Center findings",
+        "Wait for annual audit",
+        "What helps discover and rank misconfigurations across projects?",
+        "Security Command Center discovers and prioritizes security risks across the environment."
+      ],
+      [
+        "cdl-q-0028",
+        "API runtime",
+        "Always on managed VM",
+        "Cloud Run service",
+        "Self managed cluster",
+        "Which option can run a container and scale to zero?",
+        "Cloud Run runs containers serverlessly and can scale to zero when idle."
+      ]
+    ]
+  ],
+  [
+    "Launch a governed partner API",
+    "A team will expose forecasts to partners, protect the backend from bursts, and measure reliability against an internal target.",
+    [
+      [
+        "cdl-q-0031",
+        "Partner API management",
+        "Publish an endpoint with no traffic controls",
+        "Apigee with quotas and traffic management",
+        "Share backend credentials with partners",
+        "What service manages API access and controls partner usage?",
+        "Apigee secures, publishes, monitors, and manages API usage."
+      ],
+      [
+        "cdl-q-0065",
+        "Burst control",
+        "Allow unlimited calls per app",
+        "Apply per app traffic limits",
+        "Increase backend timeout only",
+        "Which control limits bursts before they overload the backend?",
+        "Traffic management policies limit calls per app and smooth spikes."
+      ],
+      [
+        "cdl-q-0073",
+        "Reliability target",
+        "SLA contract with service credits",
+        "SLO target for the 30 day SLI",
+        "Daily uptime screenshot",
+        "Which measure is the team’s internal target over a period?",
+        "An SLO is the target value for an SLI over a period."
+      ],
+      [
+        "cdl-q-0068",
+        "Admin audit trail",
+        "Application debug log only",
+        "Cloud Audit Logs for admin activity",
+        "Monthly owner recollection",
+        "Where can investigators check who made an administrative change and when?",
+        "Admin Activity audit logs provide evidence of administrative actions."
+      ]
+    ]
+  ]
+]

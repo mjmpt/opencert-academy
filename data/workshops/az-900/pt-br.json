@@ -1,0 +1,137 @@
+[
+  [
+    "Recupere a rede de produção",
+    "Uma rede virtual de produção foi excluída durante uma limpeza e causou uma interrupção. Configure uma proteção contra exclusão que ainda permita à equipe de rede fazer alterações aprovadas.",
+    [
+      [
+        "az900-q-0016",
+        "Bloqueio da rede de produção",
+        "Nenhum bloqueio na rede de produção",
+        "Bloqueio CanNotDelete",
+        "Bloqueio ReadOnly",
+        "Escolha a proteção que impede a exclusão, mas permite edições.",
+        "CanNotDelete impede a exclusão, enquanto usuários autorizados ainda podem modificar o recurso."
+      ]
+    ]
+  ],
+  [
+    "Limite a função do prestador de serviços",
+    "Um prestador precisa ajustar máquinas virtuais de um armazém durante um projeto curto. Delimite o acesso para que o trabalho não alcance outros recursos da assinatura.",
+    [
+      [
+        "az900-q-0014",
+        "Escopo da função do prestador",
+        "Escopo da assinatura",
+        "Escopo do grupo de recursos rg-warehouse",
+        "Escopo da raiz do tenant",
+        "Defina o limite no grupo que contém as VMs do armazém.",
+        "Uma função atribuída a um grupo de recursos se aplica somente a esse grupo e aos recursos nele contidos."
+      ]
+    ]
+  ],
+  [
+    "Imponha as regiões permitidas",
+    "Uma equipe de software precisa manter novos recursos em regiões aprovadas da UE. Uma demonstração recente usou uma região dos EUA, então bloqueie implantações novas fora da lista aprovada.",
+    [
+      [
+        "az900-q-0017",
+        "Imposição de localização",
+        "Audite recursos fora da UE",
+        "Negue a criação fora das regiões permitidas da UE",
+        "Adicione uma tag aos recursos fora da UE após a implantação",
+        "Escolha o efeito da política que impede uma solicitação de criação em desacordo.",
+        "Uma regra de localização do Azure Policy com efeito deny rejeita solicitações de criação fora das regiões permitidas."
+      ]
+    ]
+  ],
+  [
+    "Mantenha o site de lançamento disponível",
+    "Um site de chamados precisa lidar com um pico repentino de tráfego e resistir à falha de um datacenter sem sair da região. Defina o método de escalabilidade de computação e o posicionamento.",
+    [
+      [
+        "az900-q-0011",
+        "Escalabilidade de instâncias de VM",
+        "Mantenha uma quantidade fixa de VMs e redimensione cada uma manualmente",
+        "Use um Virtual Machine Scale Set para adicionar ou remover instâncias conforme a demanda",
+        "Mova uma VM para um tamanho maior somente após a interrupção",
+        "O requisito é alterar a quantidade de instâncias conforme a carga muda.",
+        "Virtual Machine Scale Sets podem aumentar ou reduzir automaticamente a quantidade de instâncias conforme a demanda."
+      ],
+      [
+        "az900-q-0007",
+        "Posicionamento em domínios de falha de datacenter",
+        "Coloque as duas VMs Web em uma mesma zona de disponibilidade",
+        "Coloque as VMs Web em zonas de disponibilidade separadas na região",
+        "Coloque as duas VMs Web no mesmo datacenter",
+        "Escolha um posicionamento com instalações de datacenter independentes dentro da região.",
+        "As zonas de disponibilidade são locais separados em uma região, com energia, refrigeração e rede independentes."
+      ]
+    ]
+  ],
+  [
+    "Conecte o banco de dados privado",
+    "VMs em uma rede virtual precisam acessar um banco de dados gerenciado sem um caminho por IP público. Durante a janela de mudança, engenheiros também precisam de acesso controlado por linha de comando usando um laptop emprestado.",
+    [
+      [
+        "az900-q-0025",
+        "Caminho de rede do banco de dados",
+        "Habilite o endpoint público do banco de dados para as VMs",
+        "Use um private endpoint com um IP privado na rede virtual",
+        "Coloque a senha do banco de dados em um script de inicialização da VM",
+        "Mantenha o serviço acessível pelo espaço de endereços da rede virtual.",
+        "Um private endpoint fornece ao banco de dados um IP privado dentro da rede virtual."
+      ],
+      [
+        "az900-q-0153",
+        "Shell temporário de administrador",
+        "Instale o Azure CLI no laptop emprestado",
+        "Use o Cloud Shell no navegador",
+        "Compartilhe a sessão de shell local de um colega",
+        "Use a opção no navegador que já disponibiliza as ferramentas do Azure.",
+        "O Cloud Shell oferece um shell no navegador com Azure CLI ou PowerShell pronto para uso e autenticado."
+      ]
+    ]
+  ],
+  [
+    "Mova e governe o arquivo de auditoria",
+    "Um escritório de advocacia precisa mover um arquivo grande por uma conexão lenta, mantê-lo a baixo custo e receber um alerta antes que os gastos mensais atinjam o limite. Configure a transferência, a camada de armazenamento e o aviso de gastos.",
+    [
+      [
+        "az900-q-0123",
+        "Transferência de arquivo em massa",
+        "Envie todos os 70 TB pela conexão diária com a Internet",
+        "Use o Azure Data Box para a transferência offline de grande volume",
+        "Envie os arquivos por email ao administrador de armazenamento",
+        "Escolha o método de transferência criado para grandes conjuntos de dados e capacidade de rede limitada.",
+        "O Data Box envia um dispositivo físico para mover grandes volumes de dados offline."
+      ],
+      [
+        "az900-q-0116",
+        "Camada para arquivo raramente acessado",
+        "Camada Hot",
+        "Camada Archive",
+        "Premium SSD",
+        "Os registros raramente são lidos e podem tolerar um atraso na reidratação.",
+        "Archive tem o menor custo de armazenamento para dados raramente acessados e exige reidratação."
+      ],
+      [
+        "az900-q-0143",
+        "Alerta de limite de gastos",
+        "Crie um bloqueio de recurso no limite escolhido",
+        "Crie um alerta de orçamento do Cost Management no limite escolhido",
+        "Aguarde a fatura mensal para verificar os gastos",
+        "Selecione o controle que envia um alerta quando os gastos atingem um valor configurado.",
+        "Os orçamentos do Cost Management geram alertas nos limites definidos."
+      ],
+      [
+        "az900-q-0145",
+        "Agrupamento de custos por departamento",
+        "Presuma que as tags do grupo de recursos aparecem automaticamente em cada VM",
+        "Use o Azure Policy para adicionar ou herdar a tag necessária",
+        "Coloque os nomes dos departamentos somente nos nomes de exibição das VMs",
+        "As tags de recursos precisam de um mecanismo explícito para chegar aos recursos filhos.",
+        "As tags não são herdadas por padrão, e o Azure Policy pode adicioná-las ou herdá-las."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "El script de la página se ejecuta demasiado pronto",
+    "El script del encabezado de una página de reservas se ejecuta antes de que existan los elementos de la página. Ajusta la carga para que el script existente encuentre el documento completo.",
+    [
+      [
+        "jse-q-0004",
+        "Modo de carga del script",
+        "script async en head",
+        "script defer en head",
+        "script inline antes del marcado de la página",
+        "Elige el modo que permite descargar el script durante el análisis y espera a que termine el análisis del documento para ejecutarlo.",
+        "Un script defer se descarga mientras se analiza HTML y se ejecuta después de analizar el documento, respetando el orden."
+      ]
+    ]
+  ],
+  [
+    "La cantidad de asientos se convirtió en texto",
+    "Un formulario acepta una cantidad de asientos y el total muestra 1015 en vez de 25. Corrige la conversión antes de sumar y conserva las comparaciones estrictas en la validación.",
+    [
+      [
+        "jse-q-0020",
+        "Conversión del precio",
+        "Sumar directamente el precio de texto",
+        "Convertir el precio con Number antes de sumar",
+        "Convertir primero el impuesto en una cadena",
+        "Convierte el texto en un número antes de sumar para que el operador plus realice una suma numérica.",
+        "Si uno de los operandos es una cadena, plus concatena texto. Convertir antes produce el total numérico."
+      ]
+    ]
+  ],
+  [
+    "La cancelación bloquea el formulario de soporte",
+    "Un formulario de soporte lanza un error después de que una persona cancela la solicitud de nombre. Distingue la cancelación del texto ingresado y procesa la confirmación con un cuadro de diálogo de sí o no.",
+    [
+      [
+        "jse-q-0030",
+        "Resultado de cancelar el nombre",
+        "Tratar Cancel como una cadena vacía",
+        "Gestionar null como cancelación",
+        "Convertir null en el texto \"null\"",
+        "Comprueba si el resultado de prompt es null antes de usarlo como texto ingresado.",
+        "prompt devuelve null cuando la persona cancela o cierra el cuadro de diálogo."
+      ]
+    ]
+  ],
+  [
+    "Valores predeterminados estables para el formulario de tickets",
+    "Un formulario de tickets acepta valores opcionales para la cantidad y el tema. Conserva una cantidad cero válida y luego dirige el tema según el tipo real de su valor.",
+    [
+      [
+        "jse-q-0026",
+        "Valor alternativo para la cantidad",
+        "quantity || defaultQuantity",
+        "quantity ?? defaultQuantity",
+        "Reemplazar siempre quantity con el valor predeterminado",
+        "Usa un valor alternativo que reemplace solo null o undefined para conservar cero como valor válido.",
+        "El operador de coalescencia nullish conserva cero y reemplaza solo null o undefined."
+      ],
+      [
+        "jse-q-0035",
+        "Comparación para dirigir el tema",
+        "Igualdad flexible en los casos de switch",
+        "Hacer coincidir la cadena de entrada con el caso de cadena",
+        "Comparar solo con una condición truthy",
+        "switch usa igualdad estricta, así que el valor del caso debe coincidir con el tipo de la entrada.",
+        "switch compara con igualdad estricta, por lo que un valor de texto no coincide con un caso numérico."
+      ]
+    ]
+  ],
+  [
+    "Actualización segura del total de asientos",
+    "El bucle del total de asientos omite entradas y un cálculo fallido devuelve NaN sin una respuesta clara para soporte. Corrige el límite de iteración e informa el tipo de error para facilitar el diagnóstico.",
+    [
+      [
+        "jse-q-0040",
+        "Límite superior del bucle",
+        "i <= list.length",
+        "i < list.length",
+        "i < list.length menos uno",
+        "Detente antes del índice length, porque el último índice válido es uno menos que la longitud.",
+        "Usar <= ejecuta una iteración adicional e intenta leer una posición undefined del arreglo, lo que produce NaN."
+      ],
+      [
+        "jse-q-0068",
+        "Campo para clasificar el error",
+        "solo error.message",
+        "error.name",
+        "solo error.stack",
+        "Usa el nombre del error para distinguir tipos como TypeError.",
+        "La propiedad name contiene el tipo de error y puede orientar su gestión."
+      ]
+    ]
+  ],
+  [
+    "Recepción fiable de reservas",
+    "Un flujo de recepción de reservas debe cargarse cuando la página esté lista, aceptar una cantidad de asientos, validar un tema y borrar siempre el indicador de actividad después de la solicitud. Configura cada comportamiento para que la cancelación y los fallos HTTP o de ejecución se puedan diagnosticar.",
+    [
+      [
+        "jse-q-0001",
+        "Nota sobre el modelo de ejecución",
+        "Afirmar que el navegador requiere un paso de compilación independiente",
+        "Describir JavaScript como interpretado y señalar que los motores usan compilación JIT",
+        "Afirmar que todos los motores ejecutan el código fuente sin optimización",
+        "Usa la descripción documentada y contempla la optimización de los motores modernos.",
+        "JavaScript se describe como interpretado, y la mayoría de los motores modernos usan compilación just in time para mejorar el rendimiento."
+      ],
+      [
+        "jse-q-0031",
+        "Conversión de la cantidad solicitada",
+        "Sumar directamente el resultado de prompt",
+        "Convertir el resultado de prompt con Number antes de hacer cálculos",
+        "Usar String en el resultado de prompt",
+        "prompt devuelve texto, así que convierte los dígitos ingresados antes de sumarlos a un valor numérico.",
+        "El resultado de prompt es una cadena. Convertirlo primero evita concatenar texto."
+      ],
+      [
+        "jse-q-0036",
+        "Continuación de casos del tema de soporte",
+        "Permitir que un caso continúe en la siguiente rama",
+        "Añadir break después de cada caso que deba detenerse",
+        "Quitar todas las instrucciones break",
+        "Revisa cada rama coincidente y detén la ejecución cuando un tema deba dirigirse a un solo equipo.",
+        "Sin break, la ejecución continúa en el siguiente caso y también aplica su comportamiento."
+      ],
+      [
+        "jse-q-0067",
+        "Limpieza del indicador de actividad",
+        "Limpiarlo solo después de una respuesta correcta",
+        "Limpiarlo en finally después de try y catch",
+        "Limpiarlo antes de iniciar la solicitud",
+        "Coloca la limpieza en finally para que se ejecute antes de que la función termine tras gestionar un fallo.",
+        "El bloque finally se ejecuta después de catch y antes de que la función devuelva su valor."
+      ]
+    ]
+  ]
+]

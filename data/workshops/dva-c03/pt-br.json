@@ -1,0 +1,137 @@
+[
+  [
+    "Organize o trabalho de geração de etiquetas",
+    "O checkout expira quando o serviço de envio está lento. Permita que o checkout aceite o pedido e que a equipe de etiquetas o processe depois.",
+    [
+      [
+        "dva3-q-0004",
+        "Encaminhamento do checkout",
+        "Chamada síncrona à API de etiquetas",
+        "Mensagem em fila para o processador de etiquetas",
+        "Aguardar a resposta da API de etiquetas",
+        "O que pode aceitar o trabalho enquanto a dependência está lenta?",
+        "Uma fila desacopla o checkout da criação de etiquetas. Assim, um serviço lento não mantém a solicitação do cliente bloqueada."
+      ]
+    ]
+  ],
+  [
+    "Evite cobranças duplicadas",
+    "Um consumidor de fila leva até 90 segundos para processar uma mensagem. Reduza o processamento concorrente mantendo a mensagem oculta durante esse período.",
+    [
+      [
+        "dva3-q-0005",
+        "Tempo limite de visibilidade",
+        "30 segundos",
+        "120 segundos",
+        "5 segundos",
+        "Compare esse valor com o tempo de processamento de 90 segundos.",
+        "A mensagem permanece oculta por mais tempo que o processamento, reduzindo entregas duplicadas simultâneas."
+      ]
+    ]
+  ],
+  [
+    "Proteja chamadas privadas ao modelo",
+    "Uma função de sinistros em sub-redes privadas precisa chamar o modelo aprovado sem enviar tráfego pelo roteamento público da internet.",
+    [
+      [
+        "dva3-q-0001",
+        "Caminho de rede do modelo",
+        "Rota pelo internet gateway público",
+        "Interface endpoint do Bedrock",
+        "Rota pelo NAT gateway",
+        "Mantenha a chamada ao serviço dentro do caminho da VPC.",
+        "Um interface endpoint oferece conectividade privada às APIs compatíveis do Bedrock, sem internet gateway nem NAT."
+      ]
+    ]
+  ],
+  [
+    "Limite as novas tentativas",
+    "Um processador de estoque repete lotes inteiros quando uma mensagem falha. Limite o reprocessamento e proteja alterações simultâneas de estoque contra atualizações perdidas.",
+    [
+      [
+        "dva3-q-0016",
+        "Resposta à falha do lote",
+        "Marcar todas as mensagens como falhas",
+        "Retornar somente os IDs das mensagens com falha",
+        "Confirmar a mensagem com falha",
+        "Qual resposta impede que os itens processados com sucesso sejam executados novamente?",
+        "ReportBatchItemFailures identifica apenas as mensagens com falha, evitando repetir as que foram processadas com sucesso."
+      ],
+      [
+        "dva3-q-0022",
+        "Regra de atualização do estoque",
+        "Definir incondicionalmente a quantidade solicitada",
+        "Atualização condicional com base na quantidade atual",
+        "Ler e sobrescrever sem condição",
+        "Qual gravação consegue detectar uma atualização concorrente?",
+        "Uma condição ou atualização atômica impede que um cliente sobrescreva silenciosamente a alteração de outro."
+      ]
+    ]
+  ],
+  [
+    "Mantenha o limite da API",
+    "Uma API de armazenamento precisa registrar o uso de chaves para auditoria e distribuir as novas tentativas quando o banco de dados limitar o cliente.",
+    [
+      [
+        "dva3-q-0036",
+        "Auditoria da criptografia de objetos",
+        "Somente SSE-S3",
+        "SSE-KMS com chave gerenciada pelo cliente",
+        "Texto sem criptografia com logs da aplicação",
+        "Qual opção oferece controle da chave e registro do uso dela?",
+        "SSE-KMS com uma chave gerenciada pelo cliente permite controlar políticas da chave e registrar seu uso no CloudTrail."
+      ],
+      [
+        "dva3-q-0007",
+        "Modo de novas tentativas do SDK",
+        "Sem novas tentativas",
+        "Modo standard com exponential backoff e jitter",
+        "Novas tentativas imediatas em intervalos fixos",
+        "Como as tentativas podem evitar que as solicitações se sincronizem?",
+        "Exponential backoff com jitter distribui a carga das tentativas. Os modos standard e adaptive do SDK oferecem esse recurso."
+      ]
+    ]
+  ],
+  [
+    "Recupere o fluxo de pedidos",
+    "Recupere pedidos com falha, mantenha as chamadas ao banco de dados fora da internet pública e evite registrar entradas confidenciais do modelo.",
+    [
+      [
+        "dva3-q-0008",
+        "Orquestração dos pedidos",
+        "Um único handler síncrono longo",
+        "Máquina de estados do Step Functions",
+        "Sequência do lado do cliente sem rastreamento",
+        "Onde é possível observar cada etapa e nova tentativa?",
+        "Uma máquina de estados modela novas tentativas e compensações por etapa e expõe o histórico de execução."
+      ],
+      [
+        "dva3-q-0015",
+        "Caminho até o DynamoDB a partir da VPC",
+        "Rota pública pelo NAT",
+        "Gateway endpoint do DynamoDB",
+        "Rota pública pelo internet gateway",
+        "Esse tráfego do banco de dados pode permanecer privado sem NAT?",
+        "Um gateway endpoint mantém privado o tráfego do DynamoDB e evita custos de NAT."
+      ],
+      [
+        "dva3-q-0018",
+        "Tratamento de registros inválidos do stream",
+        "Repetir o shard inteiro indefinidamente",
+        "Dividir o lote com limite de tentativas e destino para falhas",
+        "Ignorar o lote inteiro imediatamente",
+        "Como isolar o registro com falha e continuar o processamento?",
+        "A divisão do lote isola um registro inválido, o limite de tentativas restringe as execuções e um destino preserva os registros ignorados."
+      ],
+      [
+        "dva3-q-0003",
+        "Registro do payload da invocação",
+        "Armazenar todos os prompts e respostas",
+        "Registrar somente metadados operacionais",
+        "Desativar todos os logs de diagnóstico",
+        "Mantenha os diagnósticos de rotina sem armazenar payloads de clientes sem aprovação.",
+        "Metadados ajudam na solução de problemas de rotina sem reter o conteúdo bruto dos sinistros."
+      ]
+    ]
+  ]
+]

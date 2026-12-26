@@ -1,0 +1,137 @@
+[
+  [
+    "Protokolle fehlen im SIEM",
+    "Das Sicherheitsteam sieht keine Ressourcenprotokolle im SIEM, während der Betrieb Azure-Abfragen für die letzten 30 Tage benötigt. Stelle beide Ziele wieder her und bestätige, dass derselbe Diagnose-Datenstrom beide Teams erreicht.",
+    [
+      [
+        "az305-q-0002",
+        "Ziele der Diagnoseeinstellung",
+        "Nur Log-Analytics-Arbeitsbereich",
+        "Event Hub und Log-Analytics-Arbeitsbereich",
+        "Nur Speicherkonto",
+        "Prüfe, welches Ziel Ereignisse an einen externen Verbraucher weiterleitet.",
+        "Ein Event Hub leitet Protokolle an das SIEM weiter, während Log Analytics sie für die Azure-Fehlersuche verfügbar hält."
+      ]
+    ]
+  ],
+  [
+    "Owner-Zugriff läuft nie ab",
+    "Für eine Produktionsänderung wird vorübergehend Owner-Zugriff benötigt, doch die aktuelle Zuweisung bleibt nach Abschluss der Arbeit aktiv. Richte genehmigten Zugriff mit Auditspur und einer Begrenzung auf vier Stunden ein.",
+    [
+      [
+        "az305-q-0008",
+        "Owner-Zuweisung für Produktion",
+        "Dauerhaft aktive Zuweisung",
+        "Berechtigte PIM-Zuweisung mit Genehmigung und vierstündiger Aktivierung",
+        "Gemeinsames Administratorkonto mit Kennwortrotation",
+        "Mache die Rolle nur zur Aktivierung verfügbar, wenn die Arbeit genehmigt wurde.",
+        "PIM begrenzt privilegierten Zugriff zeitlich, bindet ihn an eine Genehmigung und ordnet ihn einem Administrator zu."
+      ]
+    ]
+  ],
+  [
+    "CostCenter-Tags fehlen",
+    "Ein Finanzbericht lässt mehrere neue Ressourcen aus, weil ihre CostCenter-Tags nie gesetzt wurden. Erzwinge das Tag bei der Bereitstellung und behalte die tagbasierte Kostenberichterstattung bei.",
+    [
+      [
+        "az305-q-0012",
+        "Governance des CostCenter-Tags",
+        "Teams freiwillig um Tags bitten",
+        "Policy verlangt oder übernimmt CostCenter und Kosten werden nach Tag gruppiert",
+        "Ressourcensperre für jede Ressourcengruppe erstellen",
+        "Nutze eine Kontrolle, die Ressourceneigenschaften beim Erstellen auswertet.",
+        "Azure Policy kann das Tag verlangen oder übernehmen. Cost Management kann Ausgaben nach diesem Tag gruppieren."
+      ]
+    ]
+  ],
+  [
+    "Kosten für ungenutzte Datenbank",
+    "Für eine Entwicklungsdatenbank fallen nachts Kosten an, obwohl sie niemand nutzt. Senke die Kosten für ungenutzte Rechenleistung und halte die Datenbank für den Tag einsatzbereit. Verteile außerdem einen separaten Schreibengpass auf Partitionen.",
+    [
+      [
+        "az305-q-0018",
+        "SQL-Rechenebene für Entwicklung",
+        "Bereitgestellte General Purpose",
+        "Serverless-Rechenleistung mit automatischer Pause",
+        "Bereitgestellte Business Critical",
+        "Suche eine Rechenoption, die bei ausbleibender Nachfrage pausieren kann.",
+        "Serverless-Rechenleistung kann automatisch pausieren und berechnet während der Pause den Speicher."
+      ],
+      [
+        "az305-q-0022",
+        "Cosmos DB-Partitionsschlüssel",
+        "userId mit wenigen stark ausgelasteten Benutzern",
+        "Schlüssel mit hoher Kardinalität und ausgewogener Nutzung",
+        "Starke Konsistenz bei unverändertem userId",
+        "Eine Änderung der Konsistenz verteilt Schreibvorgänge nicht auf verschiedene Partitionsschlüssel.",
+        "Ein Schlüssel mit vielen gleichmäßig genutzten Werten verringert Hot Partitions durch Lastverteilung."
+      ]
+    ]
+  ],
+  [
+    "Regionale Wiederherstellung und stabiler SQL-Zugriff",
+    "Bei einem Ausfalltest für eine Region zeigte sich, dass VM-Wiederherstellungsschritte manuell erfolgen und sich die Anwendungsverbindung nach einem SQL-Failover ändert. Lege geordnete VM-Wiederherstellung fest und behalte einen stabilen Datenbankendpunkt bei.",
+    [
+      [
+        "az305-q-0032",
+        "Orchestrierung regionaler VM-Wiederherstellung",
+        "Azure Backup-Wiederherstellung mit manuellem Start",
+        "Site Recovery-Wiederherstellungsplan mit geordneten Schritten",
+        "Verfügbarkeitszonen in der primären Region",
+        "Nutze den Dienst, der VMs repliziert und Wiederherstellungsschritte ordnen kann.",
+        "Ein Site Recovery-Wiederherstellungsplan ordnet das regionale VM-Failover und unterstützt Skripte oder manuelle Schritte."
+      ],
+      [
+        "az305-q-0037",
+        "SQL-Verbindung über Regionen",
+        "Read-Scale-Out-Endpunkt",
+        "Listenerendpunkt der Failovergruppe",
+        "Nur zonenreduzierter primärer Server",
+        "Der Client benötigt einen Listener, der der primären Region folgt.",
+        "Eine Failovergruppe stellt einen Listenerendpunkt bereit, der nach einem Failover der primären Region folgt."
+      ]
+    ]
+  ],
+  [
+    "Private Plattform für Ereignisverarbeitung",
+    "Ein Team verlagert eine blobausgelöste Function in ein privates Netzwerk und vereinheitlicht den API-Zugriff für Partner. Die Function soll auf null skalieren können, Datendienste sollen privat erreichbar sein und API-Kontrollen über ein verwaltetes Gateway laufen.",
+    [
+      [
+        "az305-q-0045",
+        "Hostingplan für Functions",
+        "Dedizierter App Service-Plan",
+        "Flex Consumption mit VNet-Integration",
+        "Consumption ohne VNet-Integration",
+        "Erfülle die Anforderungen an das private Netzwerk und behalte die ereignisgesteuerte Skalierung auf null bei.",
+        "Flex Consumption unterstützt VNet-Integration und ereignisgesteuerte Skalierung auf null."
+      ],
+      [
+        "az305-q-0058",
+        "Netzwerkzugriff auf Storage und SQL",
+        "Öffentliche Endpunkte mit Service Endpoints",
+        "Private Endpoints, privates DNS, öffentlicher Zugriff deaktiviert",
+        "NSG-Regeln auf den PaaS-Ressourcen",
+        "Private Adressierung benötigt Namensauflösung, und der öffentliche Zugriff muss deaktiviert sein.",
+        "Private Endpoints stellen private IP-Adressen bereit. Privates DNS und deaktivierter öffentlicher Zugriff halten den Verkehr auf privaten Pfaden."
+      ],
+      [
+        "az305-q-0048",
+        "API-Gateway für Partner",
+        "Nur Application Gateway",
+        "Azure API Management",
+        "Azure Load Balancer",
+        "Die Anforderung umfasst API-Versionen und ein Entwicklerportal, also mehr als einfaches Routing.",
+        "API Management bietet API-Gateway-Policies, Versionen, Produkte und ein Entwicklerportal."
+      ],
+      [
+        "az305-q-0026",
+        "Nächtliche Datenübertragung",
+        "Azure Event Grid",
+        "Azure Data Factory-Pipeline mit selbstgehosteter Integration Runtime",
+        "Azure Service Bus",
+        "Der Workflow muss Daten aus lokalen und Cloudquellen kopieren und transformieren.",
+        "Data Factory-Pipelines planen Kopier- und Transformationsaufgaben und können lokale Quellen über eine selbstgehostete Integration Runtime anbinden."
+      ]
+    ]
+  ]
+]

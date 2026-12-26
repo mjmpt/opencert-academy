@@ -1,0 +1,137 @@
+[
+  [
+    "Réparer l’accès de l’instance",
+    "Un service exécuté sur une instance EC2 privée doit lire uniquement le compartiment S3 de son équipe. Supprimez les identifiants stockés et vérifiez que l’application peut lire ses objets.",
+    [
+      [
+        "saa-q-0001",
+        "Source des identifiants de l’instance",
+        "Clé d’accès statique dans la configuration",
+        "Rôle d’instance avec une politique limitée au compartiment",
+        "Clés d’administrateur du compte",
+        "Vérifiez comment l’instance peut obtenir des identifiants temporaires.",
+        "Le rôle d’instance fournit des identifiants temporaires renouvelés automatiquement, sans stocker de clés sur l’hôte."
+      ]
+    ]
+  ],
+  [
+    "Accès entrant du niveau Web",
+    "Lors de la revue d’un changement, l’équipe a constaté que les instances Web acceptent le trafic direct depuis Internet. L’application doit rester accessible uniquement par son équilibreur de charge.",
+    [
+      [
+        "saa-q-0005",
+        "Source entrante de l’instance",
+        "0.0.0.0/0 sur le port de l’application",
+        "Groupe de sécurité de l’équilibreur de charge sur le port de l’application",
+        "CIDR du VPC sur le port de l’application",
+        "Utilisez une identité pour la source de trafic approuvée, qui reste valable même si les adresses changent.",
+        "Une référence au groupe de sécurité limite le trafic entrant de l’instance à celui provenant du groupe de l’équilibreur de charge."
+      ]
+    ]
+  ],
+  [
+    "Corriger la rétention des journaux",
+    "Un compartiment d’archives doit empêcher toute modification ou suppression pendant sept ans, y compris par les administrateurs. Configurez le contrôle de rétention avant le téléversement.",
+    [
+      [
+        "saa-q-0011",
+        "Mode de rétention des objets",
+        "Mode Governance pendant un an",
+        "Mode Compliance pendant sept ans",
+        "Aucune rétention avec versioning",
+        "Choisissez le mode qui ne peut pas être contourné pendant la période de rétention.",
+        "Le mode Compliance d’Object Lock empêche le remplacement et la suppression jusqu’à la fin de la rétention."
+      ]
+    ]
+  ],
+  [
+    "Changement de l’application Web privée",
+    "Un niveau Web privé a besoin d’identifiants de base de données protégés et d’un filtrage des requêtes à son point d’entrée public. Appliquez ces deux contrôles.",
+    [
+      [
+        "saa-q-0007",
+        "Stockage des identifiants de base de données",
+        "Mot de passe dans le code source",
+        "Secrets Manager avec rotation automatique",
+        "Valeur Parameter Store en texte clair",
+        "Utilisez un service capable de faire tourner l’identifiant de la base de données, puis laissez l’application le récupérer par rôle.",
+        "Secrets Manager prend en charge la rotation gérée des identifiants et leur récupération avec IAM."
+      ],
+      [
+        "saa-q-0006",
+        "Protection contre les requêtes HTTP",
+        "Règle de groupe de sécurité pour les motifs SQL",
+        "Règles gérées AWS WAF contre l’injection SQL",
+        "Règle d’autorisation de la network ACL pour le trafic Web",
+        "Filtrez le contenu des requêtes HTTP à la périphérie de l’application.",
+        "WAF inspecte les requêtes HTTP et ses règles gérées peuvent bloquer les tentatives d’injection SQL."
+      ]
+    ]
+  ],
+  [
+    "Mise à jour de la reprise régionale",
+    "Un service de production doit pouvoir reprendre dans une autre Region en quelques dizaines de minutes. Gardez une copie fonctionnelle de capacité réduite et acheminez le trafic uniquement après une défaillance de l’état de santé principal.",
+    [
+      [
+        "saa-q-0019",
+        "Capacité de reprise",
+        "Sauvegarde uniquement, restauration après la panne",
+        "Veille tiède de capacité réduite dans une autre Region",
+        "Capacité dupliquée complète toujours en fonctionnement",
+        "Choisissez une cible de reprise avec un environnement déjà actif, mais réduit.",
+        "La veille tiède réduit le temps de reprise en gardant une copie fonctionnelle prête à monter en capacité."
+      ],
+      [
+        "saa-q-0020",
+        "Politique de basculement DNS",
+        "Routage pondéré vers les deux Regions",
+        "Routage de basculement avec vérification de l’état de santé principal",
+        "Routage simple vers l’instance de secours uniquement",
+        "Envoyez le trafic normal vers l’instance principale en bon état et utilisez la secondaire si la vérification échoue.",
+        "Le routage de basculement dirige les utilisateurs vers l’instance secondaire lorsque la vérification de l’état de santé principal échoue."
+      ]
+    ]
+  ],
+  [
+    "Résilience de la plateforme de commandes",
+    "Un service de commandes doit absorber les retards de paiement, préserver le traitement indépendant en aval et maintenir la base de données disponible en cas de panne d’une Availability Zone. Configurez le flux et la base de données.",
+    [
+      [
+        "saa-q-0014",
+        "Transmission de la commande",
+        "Appel synchrone direct uniquement",
+        "File d’attente entre le producteur de commandes et le worker de paiement",
+        "Abandon de la requête si le worker est occupé",
+        "Mettez le travail en tampon afin qu’un consommateur lent ne perde pas les nouvelles commandes.",
+        "Une file d’attente conserve les messages jusqu’à ce que les workers puissent les traiter."
+      ],
+      [
+        "saa-q-0015",
+        "Distribution des événements de commande",
+        "Un point de terminaison partagé pour les consommateurs",
+        "Diffusion SNS vers des files SQS distinctes",
+        "Une seule file consommée par un seul service",
+        "Donnez à chaque service en aval son propre abonnement et son propre tampon.",
+        "La diffusion SNS avec des files SQS permet aux services de traiter leurs copies d’événements indépendamment."
+      ],
+      [
+        "saa-q-0018",
+        "Disponibilité de la base de données",
+        "Instance RDS dans une seule AZ",
+        "Déploiement RDS Multi-AZ",
+        "Read replica dans la même AZ",
+        "Choisissez le déploiement avec une instance de secours et un basculement automatique d’AZ.",
+        "Multi-AZ maintient une instance de secours dans une autre AZ et prend en charge le basculement automatique."
+      ],
+      [
+        "saa-q-0045",
+        "Route privée vers S3",
+        "Trafic S3 via une NAT gateway",
+        "Gateway endpoint pour S3",
+        "Route publique via une internet gateway",
+        "Gardez le trafic S3 du sous-réseau privé sur le réseau AWS et évitez le traitement par NAT.",
+        "Un gateway endpoint achemine le trafic S3 sans frais de traitement par NAT gateway."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Gateway der Niederlassung reparieren",
+    "Eine Niederlassung erreicht lokale Drucker, aber nicht die Zentrale. Stellen Sie die einfachste genehmigte Route wieder her und prüfen Sie den Pfad der Verbindung.",
+    [
+      [
+        "netp-q-0105",
+        "Standardgateway der Niederlassung",
+        "Nicht festgelegt",
+        "Konfigurierte Routeradresse im Subnetz der Niederlassung",
+        "Adresse eines öffentlichen DNS-Servers",
+        "Die lokale Erreichbarkeit spricht dafür, den Weg aus dem Subnetz zu prüfen.",
+        "Mit einem korrekten Gateway kann der Datenverkehr das lokale Subnetz verlassen."
+      ]
+    ]
+  ],
+  [
+    "DHCP-Lease im neuen VLAN reparieren",
+    "Clients in einem neuen VLAN weisen sich selbst Adressen zu, obwohl der DHCP-Scope vorhanden ist. Stellen Sie die Adressvergabe über die geroutete Grenze hinweg wieder her.",
+    [
+      [
+        "netp-q-0072",
+        "DHCP-Weiterleitung im VLAN",
+        "Kein Relay konfiguriert",
+        "Relay leitet Anfragen an den DHCP-Server weiter",
+        "DHCP-Server in das Gast-VLAN verschoben",
+        "DHCP-Broadcasts überschreiten Router ohne Relay nicht.",
+        "Ein Relay leitet die Anfrage über die geroutete Grenze an den Server weiter."
+      ]
+    ]
+  ],
+  [
+    "Zugriff über Namen wiederherstellen",
+    "Benutzer erreichen die Anwendung per IP-Adresse, aber nicht über den Dienstnamen. Stellen Sie die Namensauflösung wieder her und prüfen Sie die Zeitquelle des Servers.",
+    [
+      [
+        "netp-q-0103",
+        "DNS-Server des Clients",
+        "Nicht erreichbare Adresse",
+        "Erreichbarer DNS-Resolver des Unternehmens",
+        "Adresse des Standardgateways",
+        "Der Zugriff per IP funktioniert. Konzentrieren Sie sich daher auf die Namensauflösung.",
+        "Wenn IP-Verbindungen funktionieren, Namen jedoch nicht aufgelöst werden, deutet das auf DNS hin."
+      ]
+    ]
+  ],
+  [
+    "Core-Route sicher ändern",
+    "Eine Route muss während der Geschäftszeit korrigiert werden. Bewahren Sie Genehmigungs- und Wiederherstellungsschritte und erstellen Sie eine für Prüfende brauchbare Netzwerkkarte.",
+    [
+      [
+        "netp-q-0059",
+        "Prozess für Änderungen an Core-Routen",
+        "Ohne Prüfung direkt live bearbeiten",
+        "Genehmigen, terminieren, testen und Rollback vorbereiten",
+        "Eine Kollegin oder einen Kollegen nach der Änderung beobachten lassen",
+        "Planen und genehmigen Sie die Änderung, bevor Sie die Produktionsumgebung bearbeiten.",
+        "Zum Änderungsmanagement gehören ein Zeitfenster und ein Rollback-Plan."
+      ],
+      [
+        "netp-q-0060",
+        "Dokumentation der Netzwerkänderung",
+        "Nur physischer Rack-Aufbau",
+        "Logisches Diagramm mit VLANs, Subnetzen und Routen",
+        "Liste mit Telefonnummern der Mitarbeitenden",
+        "Zeigen Sie die Pfade, die von der Routenänderung betroffen sind.",
+        "Logische Diagramme zeigen Routing und Datenverkehrsflüsse."
+      ]
+    ]
+  ],
+  [
+    "Administration der Niederlassung absichern",
+    "Das Netzwerkteam benötigt kontrollierte Routerverwaltung und einen ausfallsicheren Konsolenzugriff bei einem Produktionsausfall.",
+    [
+      [
+        "netp-q-0082",
+        "Befehlsautorisierung am Router",
+        "Gemeinsames lokales Administratorkonto ohne Protokollierung",
+        "TACACS+ mit Autorisierung und Accounting pro Befehl",
+        "Anmeldung am Gast-WLAN-Portal",
+        "Verwenden Sie eine Kontrolle, die einzelne Befehle autorisieren und protokollieren kann.",
+        "TACACS+ unterstützt Autorisierung und Accounting pro Befehl."
+      ],
+      [
+        "netp-q-0078",
+        "Konsolenzugriffspfad",
+        "Nur Produktions-VLAN",
+        "Separater Out-of-Band-Verwaltungspfad",
+        "Portweiterleitung aus dem öffentlichen Internet",
+        "Halten Sie bei einem Ausfall des Produktionsnetzwerks einen unabhängigen Zugangsweg bereit.",
+        "Out-of-Band-Verwaltung bleibt bei Ausfällen des Produktionsnetzwerks verfügbar."
+      ]
+    ]
+  ],
+  [
+    "Wiederherstellungsfenster der Niederlassung vorbereiten",
+    "Isolieren Sie nach einem Ausfall die Gastgeräte in einer Niederlassung. Das Unternehmen akzeptiert höchstens eine Stunde verlorene Aufträge. Testen Sie die Wiederherstellung der Dienste und bestätigen Sie die Wiederherstellung, bevor Sie das Ticket schließen.",
+    [
+      [
+        "netp-q-0084",
+        "Platzierung des Gastnetzwerks",
+        "Dasselbe VLAN wie die Finanzsysteme",
+        "Separates Gast-VLAN mit Firewallregeln",
+        "Server-VLAN ohne Regeln",
+        "Schirmen Sie Gastgeräte von Unternehmenssystemen ab.",
+        "Segmentierung beschränkt die Reichweite und grenzt Kompromittierungen ein."
+      ],
+      [
+        "netp-q-0068",
+        "Replikationsintervall der Auftragsdaten (RPO ≤ 1 h)",
+        "Alle 4 Stunden",
+        "Alle 1 Stunde",
+        "Einmal täglich",
+        "Richten Sie die Replikationshäufigkeit am akzeptierten Datenverlustfenster aus.",
+        "Der RPO ist der maximale akzeptable Datenverlust, gemessen in Zeit."
+      ],
+      [
+        "netp-q-0071",
+        "Art der Wiederherstellungsübung",
+        "Live-Failover in der Produktionsumgebung durchführen",
+        "Tabletop-Übung",
+        "Niederlassungsrouter deaktivieren",
+        "Wählen Sie eine Übung, die Produktionssysteme nicht verändert.",
+        "Bei einer Tabletop-Übung wird der Plan ohne Auswirkungen auf Systeme durchgespielt."
+      ],
+      [
+        "netp-q-0098",
+        "Incident-Ticket schließen",
+        "Nach dem Anwenden einer Fehlerbehebung schließen",
+        "Dienst prüfen, Wiederholung verhindern und dokumentieren",
+        "Schließen, sobald die Änderung terminiert ist",
+        "Bestätigen Sie das Ergebnis und halten Sie den Ablauf fest.",
+        "Prüfung und Dokumentation schließen die Fehlerbehebung ab."
+      ]
+    ]
+  ]
+]

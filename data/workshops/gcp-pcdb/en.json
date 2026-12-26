@@ -1,0 +1,137 @@
+[
+  [
+    "Promotion latency review",
+    "A checkout promotion misses its latency target. Record the request interval and bottleneck evidence before approving a capacity change.",
+    [
+      [
+        "pcdb-q-0003",
+        "First diagnostic",
+        "Raise database CPU tier",
+        "Inspect query access path and storage read latency",
+        "Add a read replica",
+        "Compare traces with the slow interval first.",
+        "The trace points to scan and storage behavior, so changing compute first lacks evidence."
+      ]
+    ]
+  ],
+  [
+    "Zone outage recovery",
+    "A payment database must recover from one zone failure without waiting for an operator. The application may reconnect during recovery.",
+    [
+      [
+        "pcdb-q-0008",
+        "Cloud SQL availability",
+        "Standalone instance",
+        "Regional HA with standby in another zone",
+        "Cross-region read replica only",
+        "Choose the option that handles a zone failure automatically.",
+        "Regional HA provides managed failover between zones."
+      ]
+    ]
+  ],
+  [
+    "Private connection setup",
+    "A new service needs private access to Cloud SQL from its VPC. Network review must confirm the route and address plan before launch.",
+    [
+      [
+        "pcdb-q-0016",
+        "Private IP prerequisites",
+        "Enable private IP without range review",
+        "Set up private services access and non-overlapping address space",
+        "Use public IP and allow all source ranges",
+        "Check the VPC prerequisites before enabling the endpoint.",
+        "Private IP requires network setup and planned address space."
+      ]
+    ]
+  ],
+  [
+    "Recovery drill plan",
+    "A regional outage exercise must meet the approved recovery point and keep the primary available during validation. Document readiness and cutover decisions.",
+    [
+      [
+        "pcdb-q-0009",
+        "Regional recovery target",
+        "Assume regional HA covers region loss",
+        "Prepare cross-region replica and plan promotion and routing",
+        "Use a same-zone backup as live failover",
+        "Separate local failover from regional recovery.",
+        "A cross-region replica is a prepared DR target, with lag and promotion to manage."
+      ],
+      [
+        "pcdb-q-0010",
+        "Accepted data loss",
+        "RPO means time to restore service",
+        "Set RPO as tolerated recent data loss and inspect replica lag",
+        "Set RTO as tolerated recent data loss",
+        "Name the recovery measure tied to missing writes.",
+        "RPO describes how much recent data the business can tolerate losing."
+      ]
+    ]
+  ],
+  [
+    "Safe maintenance window",
+    "A settlement service needs a later maintenance window and must avoid duplicate transactions after a dropped connection. Define scheduling and retry behavior.",
+    [
+      [
+        "pcdb-q-0013",
+        "Maintenance scheduling",
+        "Allow maintenance during settlement",
+        "Schedule a maintenance window outside settlement",
+        "Block maintenance indefinitely",
+        "Set a bounded schedule around the business interval.",
+        "A maintenance window schedules expected work while respecting service constraints."
+      ],
+      [
+        "pcdb-q-0014",
+        "Uncertain transaction outcome",
+        "Retry immediately without checking",
+        "Use bounded backoff with idempotency or outcome check",
+        "Disable all retries permanently",
+        "Treat a lost connection as an unknown commit result.",
+        "Idempotency or an outcome check prevents duplicate payment work."
+      ]
+    ]
+  ],
+  [
+    "Regional database readiness",
+    "A ticketing service needs distributed relational transactions and a tested regional recovery path. Prepare the data design and verify recovery before routing users.",
+    [
+      [
+        "pcdb-q-0023",
+        "Relational placement",
+        "Single-region relational instance",
+        "Evaluate Spanner for distributed relational transactions",
+        "Bigtable for relational joins",
+        "Match the service to its transaction and placement needs.",
+        "Spanner is the distributed relational candidate for this requirement."
+      ],
+      [
+        "pcdb-q-0048",
+        "Recovery validation",
+        "Restore over the live source",
+        "Restore retained backup to a separate recovery project",
+        "Promote an untested replica immediately",
+        "Keep the source available while validating recovery data.",
+        "A separate target supports validation without replacing the source."
+      ],
+      [
+        "pcdb-q-0070",
+        "Capacity bounds",
+        "Remove autoscaling limits",
+        "Set bounds from tested peak, headroom, and cost controls",
+        "Set minimum and maximum to zero",
+        "Use measured workload evidence to set limits.",
+        "Observed workload and approved headroom inform safe autoscaling bounds."
+      ],
+      [
+        "pcdb-q-0068",
+        "Client recovery",
+        "Keep stale pooled sessions after failover",
+        "Reconnect with bounded retries and idempotent writes",
+        "Replay every failed write without checking",
+        "Plan for clients to reconnect after failover.",
+        "Bounded retries and idempotent writes handle uncertain outcomes safely."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Falha na atribuição de função",
+    "Um operador de implantação pode atualizar recursos, mas não consegue conceder a um colega o acesso necessário. Defina uma função que permita a administração necessária, preservando o limite registrado no chamado.",
+    [
+      [
+        "az104-q-0005",
+        "Função do operador",
+        "Contributor",
+        "User Access Administrator",
+        "Reader",
+        "Verifique se a tarefa inclui criar atribuições de função.",
+        "Contributor gerencia recursos, mas não pode atribuir funções."
+      ]
+    ]
+  ],
+  [
+    "Exclusão inesperada de recurso",
+    "Um grupo de recursos de produção perdeu um recurso protegido durante a limpeza de rotina. Impeça a exclusão e permita leituras e atualizações normais.",
+    [
+      [
+        "az104-q-0009",
+        "Bloqueio de recurso",
+        "Sem bloqueio",
+        "CanNotDelete",
+        "ReadOnly",
+        "Escolha um bloqueio que impeça a remoção, mas permita alterações.",
+        "CanNotDelete impede a exclusão e permite leituras e modificações."
+      ]
+    ]
+  ],
+  [
+    "Etiquetas de custo ausentes",
+    "Novos recursos são criados sem a tag de finanças, então os relatórios não incluem seu centro de custo. Aplique o valor exigido aos recursos futuros no escopo governado.",
+    [
+      [
+        "az104-q-0010",
+        "Aplicação da tag CostCenter",
+        "Sem política",
+        "Política Modify para herdar a tag",
+        "Somente auditoria",
+        "Selecione uma ação de aplicação que forneça a tag ausente.",
+        "O Azure Policy pode usar Modify para herdar uma tag dos recursos."
+      ]
+    ]
+  ],
+  [
+    "Acesso controlado a blob",
+    "Um parceiro precisa de acesso temporário de leitura a um único blob. Configure uma concessão limitada e facilite sua revogação posterior.",
+    [
+      [
+        "az104-q-0013",
+        "Método de acesso do parceiro",
+        "Chave da conta",
+        "SAS somente leitura para o blob",
+        "Proprietário da conta de armazenamento",
+        "Limite a concessão ao recurso e à permissão necessários.",
+        "Uma SAS concede permissões limitadas em recursos específicos por um período definido."
+      ],
+      [
+        "az104-q-0014",
+        "Controle de revogação da SAS",
+        "SAS assinada somente com a chave da conta",
+        "Service SAS vinculada a uma stored access policy",
+        "Acesso público ao contêiner",
+        "Escolha a opção que permite ao administrador revogar a concessão pela política.",
+        "Alterar ou excluir a stored access policy pode revogar sua Service SAS."
+      ]
+    ]
+  ],
+  [
+    "Recuperação regional do armazenamento",
+    "Uma conta de armazenamento precisa manter dados legíveis após uma interrupção regional. Configure a replicação para permitir leituras secundárias e mantenha recuperável o conteúdo anterior dos blobs após substituições.",
+    [
+      [
+        "az104-q-0017",
+        "Redundância do armazenamento",
+        "LRS",
+        "RA-GRS",
+        "ZRS",
+        "Escolha uma redundância que inclua uma região secundária legível.",
+        "As opções com acesso de leitura e redundância geográfica replicam para uma região pareada e permitem leituras secundárias."
+      ],
+      [
+        "az104-q-0023",
+        "Recuperação de substituição de blob",
+        "Versionamento desabilitado",
+        "Versionamento de blob habilitado",
+        "Somente camada Archive",
+        "Habilite o recurso que preserva o conteúdo anterior quando um blob é substituído.",
+        "O versionamento de blob mantém automaticamente as versões anteriores após substituições."
+      ]
+    ]
+  ],
+  [
+    "Retenção e transferência da implantação",
+    "Uma equipe está padronizando a retenção de armazenamento e a implantação repetível de infraestrutura. Mova blobs antigos com base na idade e garanta que o template de implantação receba valores específicos do ambiente sem remover recursos não relacionados.",
+    [
+      [
+        "az104-q-0022",
+        "Regra de ciclo de vida do blob",
+        "Mover todos os blobs imediatamente",
+        "Mover entre camadas e excluir por idade",
+        "Excluir no upload",
+        "Use ações de ciclo de vida baseadas na idade para a retenção.",
+        "As regras de ciclo de vida movem blobs entre camadas e os excluem com base na idade."
+      ],
+      [
+        "az104-q-0025",
+        "Modo de implantação do template",
+        "Complete",
+        "Incremental",
+        "Somente validação",
+        "Evite excluir recursos que não aparecem no template.",
+        "O modo Incremental aplica o template sem excluir recursos não relacionados do grupo."
+      ],
+      [
+        "az104-q-0027",
+        "Parâmetros de implantação",
+        "Codificar todos os valores de ambiente no template",
+        "Parâmetros fornecidos na implantação",
+        "Usar nomes de recursos como valores",
+        "Mantenha fora do corpo do template os valores que mudam entre ambientes.",
+        "Os parâmetros fornecem valores que mudam a cada implantação."
+      ],
+      [
+        "az104-q-0028",
+        "Posicionamento de disponibilidade",
+        "Todas as instâncias em uma zona",
+        "Distribuir instâncias entre zonas de disponibilidade",
+        "Colocar instâncias em regiões separadas",
+        "Escolha datacenters distintos na mesma região para resistir a falhas de zona.",
+        "As zonas de disponibilidade são datacenters fisicamente separados dentro de uma região."
+      ]
+    ]
+  ]
+]

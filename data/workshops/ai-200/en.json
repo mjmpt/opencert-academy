@@ -1,0 +1,137 @@
+[
+  [
+    "Repair the inference image pull",
+    "A Container App revision cannot pull its private inference image. The workload uses a managed identity and the registry uses RBAC Registry Permissions. Set the identity permission so the revision can start without stored registry passwords.",
+    [
+      [
+        "ai200-q-0002",
+        "Workload image pull role",
+        "Contributor on the registry",
+        "Assign AcrPull to the workload managed identity",
+        "Store the registry administrator password in the app setting",
+        "Check which identity the app uses to pull its image",
+        "AcrPull grants the managed identity passwordless image pull access with RBAC Registry Permissions."
+      ]
+    ]
+  ],
+  [
+    "Fix the AKS service endpoints",
+    "Pods are Ready, but requests through a ClusterIP Service fail and its endpoint list is empty. Correct the selector field so traffic reaches the intended pods.",
+    [
+      [
+        "ai200-q-0012",
+        "Service pod selector",
+        "app: embedding-api",
+        "Match the labels on the Ready workload pods",
+        "Select every pod in the namespace",
+        "Compare the Service selector with the pod labels",
+        "The Service creates endpoints for Ready pods whose labels match its selector."
+      ]
+    ]
+  ],
+  [
+    "Stop premature model restarts",
+    "A model pod needs 45 seconds to load weights, but Kubernetes restarts it before initialization finishes. Update the probe behavior to allow startup before health checks take over.",
+    [
+      [
+        "ai200-q-0011",
+        "Model container probe",
+        "Use liveness checks from process start",
+        "Add a startupProbe for the slow initialization",
+        "Disable all health probes permanently",
+        "Protect initialization while keeping later health checks",
+        "A startup probe defers liveness and readiness checks until startup succeeds."
+      ]
+    ]
+  ],
+  [
+    "Keep the Service Bus worker reliable",
+    "A PDF processing worker handles jobs longer than the queue lock and must preserve order for updates to the same document. Set both message handling controls for those requirements.",
+    [
+      [
+        "ai200-q-0035",
+        "Long processing lock",
+        "Use a fixed 60-second lock and retry on expiration",
+        "Use PeekLock with AutoLockRenewer",
+        "Use ReceiveAndDelete before processing",
+        "Choose a mode that retains the message and renews its lock",
+        "AutoLockRenewer extends the message lock while long processing completes."
+      ],
+      [
+        "ai200-q-0037",
+        "Per-document ordering",
+        "Process all messages in queue arrival order across workers",
+        "Set session_id by document_id and process sessions",
+        "Set one global session for every document",
+        "Use each document identifier as its ordering boundary",
+        "Sessions preserve FIFO order within a session while separate sessions can run in parallel."
+      ]
+    ]
+  ],
+  [
+    "Harden the secret rotation",
+    "An AI worker reads a production secret and an automated function rotates a two-slot credential. Configure secret access and rotation so the active slot remains valid while workers refresh.",
+    [
+      [
+        "ai200-q-0048",
+        "Worker secret read role",
+        "Contributor on the Key Vault",
+        "Grant Key Vault Secrets User to the workload identity",
+        "Grant subscription Owner to the workload identity",
+        "Use the least-privilege data role for reading secret values",
+        "Key Vault Secrets User grants data-plane permission to read secret values."
+      ],
+      [
+        "ai200-q-0052",
+        "Credential slot rotation",
+        "Regenerate the active credential slot first",
+        "Regenerate the inactive slot and allow workers to refresh",
+        "Disable both slots until every worker restarts",
+        "Keep the current credential valid during the transition",
+        "Updating the inactive slot lets cached workers transition without breaking the active credential."
+      ]
+    ]
+  ],
+  [
+    "Operate a traced document pipeline",
+    "A new ingestion service stores document chunks, processes queue messages, and must give on-call staff useful failure signals. Set four connected controls across storage, messaging, and monitoring before enabling the pipeline.",
+    [
+      [
+        "ai200-q-0015",
+        "Known document lookup",
+        "Run a cross-partition SQL query for each known ID",
+        "Use read_item with document ID and partition key",
+        "Scan the container for matching text",
+        "Use the known key values for a direct read",
+        "A point read uses the item ID and partition key without running a SQL query."
+      ],
+      [
+        "ai200-q-0036",
+        "Malformed message handling",
+        "Retry the invalid payload until MaxDeliveryCount",
+        "Dead-letter it with diagnostic metadata",
+        "Delete it without recording a reason",
+        "Route the unprocessable payload to the dead-letter queue with context",
+        "Dead-lettering a poison message avoids repeated work and retains diagnostic metadata."
+      ],
+      [
+        "ai200-q-0055",
+        "Python service tracing",
+        "Add custom print statements for each request",
+        "Configure the Azure Monitor OpenTelemetry Distro",
+        "Send spans to an unrelated local file",
+        "Use the standard OpenTelemetry integration for Azure Monitor",
+        "The Azure Monitor OpenTelemetry Distro is the standard Python integration for Application Insights."
+      ],
+      [
+        "ai200-q-0060",
+        "Dead-letter notification",
+        "Check the queue manually once per day",
+        "Use a metric alert and an Action Group for notifications",
+        "Use a percentile log query for the numeric queue counter only",
+        "Alert on the platform metric and route the notification",
+        "Metric alerts evaluate platform counters and Action Groups deliver email or webhook notifications."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Recuperación de DHCP",
+    "Una laptop no puede acceder a los servicios de la oficina después de cambiarse de escritorio. Restablece el direccionamiento automático y confirma que recibe una concesión enrutable.",
+    [
+      [
+        "ccst-q-0013",
+        "Dirección IPv4",
+        "169.254.12.8",
+        "Dirección de oficina asignada por DHCP",
+        "Estática 0.0.0.0/0",
+        "Una dirección 169.254 indica una alternativa local. Primero revisa la asignación de la concesión.",
+        "Aparece una dirección local de respaldo cuando falla la asignación IPv4 por DHCP."
+      ]
+    ]
+  ],
+  [
+    "Calidad de las llamadas de voz",
+    "Un teléfono de escritorio tiene llamadas entrecortadas, mientras que los usuarios cercanos informan que el acceso a datos funciona con normalidad. Identifica el patrón de demora y recopila una comparación útil.",
+    [
+      [
+        "ccst-q-0005",
+        "Clasificación del síntoma de llamada",
+        "Bajo rendimiento",
+        "Jitter alto",
+        "Ancho de banda alto",
+        "Compara los valores de demora que cambian, no la tasa de transferencia masiva.",
+        "La demora variable es jitter y puede afectar la voz incluso cuando el rendimiento es alto."
+      ]
+    ]
+  ],
+  [
+    "Transferencia segura de dispositivos",
+    "Un técnico debe transferir archivos de configuración de un switch a un servidor. Selecciona un transporte que proteja las credenciales y el contenido de los archivos.",
+    [
+      [
+        "ccst-q-0015",
+        "Método de transferencia de archivos",
+        "FTP por TCP 21",
+        "SFTP sobre SSH por TCP 22",
+        "TFTP por UDP 69",
+        "Usa el método de archivos aprobado, transportado dentro de un protocolo cifrado de administración remota.",
+        "SFTP funciona sobre SSH y cifra las credenciales y los datos de los archivos."
+      ]
+    ]
+  ],
+  [
+    "Corrección de subredes de sucursales",
+    "Dos sitios necesitan acceso VPN enrutado y la subred de soporte debe admitir sesenta hosts. Corrige el solapamiento de direcciones y elige una máscara adecuada.",
+    [
+      [
+        "ccst-q-0018",
+        "LAN de la sucursal A (B = 192.168.1.0/24)",
+        "192.168.1.0/24",
+        "10.20.1.0/24",
+        "192.168.1.0/24 en ambos sitios",
+        "Asigna a cada sitio enrutado una subred única para que las rutas VPN no sean ambiguas.",
+        "Las mismas subredes en dos sitios enrutados crean ambigüedad, por lo que la numeración debe ser única."
+      ],
+      [
+        "ccst-q-0020",
+        "Máscara de subred de soporte",
+        "255.255.255.224",
+        "255.255.255.192",
+        "255.255.255.0",
+        "Seis bits de host ofrecen 62 direcciones utilizables, suficientes para la necesidad indicada.",
+        "Una máscara /26 es 255.255.255.192 y ofrece 62 hosts utilizables."
+      ]
+    ]
+  ],
+  [
+    "Revisión del acceso al switch",
+    "Una estación de trabajo reubicada termina en una VLAN de impresoras y un administrador remoto aún usa una sesión expuesta sin cifrar. Corrige ambas configuraciones de acceso.",
+    [
+      [
+        "ccst-q-0051",
+        "VLAN del puerto de la estación de trabajo",
+        "VLAN de impresoras",
+        "VLAN de datos de usuarios",
+        "Troncal con todas las VLAN",
+        "Coloca la estación de trabajo en el ámbito de difusión y direccionamiento previsto para los usuarios.",
+        "Una pertenencia incorrecta a la VLAN asigna al equipo el ámbito equivocado y lo separa de los recursos de usuario."
+      ],
+      [
+        "ccst-q-0061",
+        "Administración remota del switch",
+        "Telnet",
+        "SSH",
+        "Consola HTTP",
+        "Elige acceso a comandos autenticado y cifrado para la administración de producción.",
+        "SSH ofrece acceso a comandos autenticado y cifrado."
+      ]
+    ]
+  ],
+  [
+    "Investigación de una interrupción en la oficina",
+    "Durante un incidente de servicio, los usuarios no pueden acceder a un recurso compartido por nombre y el equipo de red necesita pruebas reproducibles antes de hacer cambios. Define el diagnóstico y el flujo de recopilación de pruebas.",
+    [
+      [
+        "ccst-q-0058",
+        "Prueba de resolución de nombres",
+        "Tomar el éxito de ping numérico como prueba de que DNS funciona",
+        "Comparar la consulta de nombre con el acceso a la dirección numérica",
+        "Cambiar de inmediato las reglas del firewall",
+        "Si el acceso numérico funciona, pero falla el nombre, prueba la resolución como un paso separado.",
+        "La conectividad numérica con fallo de nombre permite aislar la resolución de nombres."
+      ],
+      [
+        "ccst-q-0057",
+        "Entrega de la captura",
+        "Captura activa sin guardar en la laptop del técnico",
+        "Captura guardada con contexto para revisión de un colega",
+        "Captura de pantalla de un solo paquete",
+        "Conserva la captura y el contexto del incidente para que otro analista pueda aplicar filtros de nuevo.",
+        "Las pruebas guardadas se pueden volver a abrir y verificar de forma independiente."
+      ],
+      [
+        "ccst-q-0054",
+        "Método de cambio",
+        "Cambiar el cable, la IP y el permiso a la vez",
+        "Cambiar una variable y volver a probar",
+        "Aplicar todas las correcciones sospechadas antes de registrar resultados",
+        "Haz que cada prueba sea atribuible cambiando una variable a la vez.",
+        "Cambiar una variable a la vez muestra qué acción afectó al servicio."
+      ],
+      [
+        "ccst-q-0069",
+        "Detalle para escalar al equipo de firewall",
+        "Informar solo que la aplicación está bloqueada",
+        "Proporcionar origen, destino, protocolo, puerto y pruebas relevantes del registro",
+        "Solicitar una regla amplia de permiso",
+        "Proporciona al administrador del firewall el flujo exacto y las pruebas necesarias para encontrar la regla decisiva.",
+        "Los detalles precisos del flujo y los registros identifican la decisión pertinente del firewall."
+      ]
+    ]
+  ]
+]

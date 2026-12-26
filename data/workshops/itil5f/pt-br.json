@@ -1,0 +1,137 @@
+[
+  [
+    "Corrigir a passagem de plantão",
+    "O novo serviço de passagem de plantão de um hospital passa nas verificações técnicas, mas a equipe continua usando anotações em papel e perde tempo em cada leito. Recupere a adesão antes da próxima implantação na ala.",
+    [
+      [
+        "itil-q-0020",
+        "Foco da melhoria",
+        "Adicionar mais recursos aos dispositivos",
+        "Revisar o login compartilhado e a carga do fluxo de trabalho",
+        "Encerrar a implantação porque o software passou nos testes",
+        "Verifique os efeitos sobre pessoas e processos junto com a tecnologia.",
+        "As quatro dimensões mostram por que uma tecnologia funcional ainda pode não alcançar os resultados esperados."
+      ]
+    ]
+  ],
+  [
+    "Restabelecer o ciclo do serviço",
+    "Um serviço de matrícula em operação está prejudicando o resultado que deveria melhorar. O responsável pelo serviço deve encaminhar as evidências à atividade correta do ciclo de vida.",
+    [
+      [
+        "itil-q-0026",
+        "Resposta do ciclo de vida",
+        "Continuar operando até a revisão anual",
+        "Levar o feedback de volta à descoberta e ao desenho",
+        "Tratar a operação como etapa final do ciclo de vida",
+        "Use o feedback real para reavaliar a oferta.",
+        "As atividades do ciclo de vida são iterativas quando as evidências da operação revelam um problema."
+      ]
+    ]
+  ],
+  [
+    "Escalonar risco de fornecedor",
+    "Um incidente com um fornecedor viola dois contratos. As equipes esperaram porque ninguém sabia quem podia decidir nem quando escalonar. Defina um controle claro antes da próxima revisão.",
+    [
+      [
+        "itil-q-0049",
+        "Controle de decisão",
+        "Adicionar outro painel de status",
+        "Definir responsáveis pelas decisões e limites de escalonamento",
+        "Pedir que cada equipe decida de forma independente",
+        "Deixe explícitos a autoridade e os critérios de escalonamento.",
+        "A governança define quem decide e quando os problemas são escalonados."
+      ]
+    ]
+  ],
+  [
+    "Preparar uma transição segura",
+    "Um serviço testado está perto de entrar em operação. A revisão de prontidão identifica uma equipe de suporte sem treinamento e um rollback não testado. O comitê precisa de evidências antes de aceitar a liberação.",
+    [
+      [
+        "itil-q-0035",
+        "Decisão de prontidão",
+        "Prosseguir porque os testes de build passaram",
+        "Adiar a transição até que o treinamento e o rollback estejam prontos",
+        "Ignorar as verificações de prontidão e monitorar incidentes",
+        "Verifique se o suporte de produção pode assumir com segurança.",
+        "As verificações de transição identificam riscos de prontidão e rollback."
+      ],
+      [
+        "itil-q-0061",
+        "Métricas do serviço",
+        "Registrar somente tarefas concluídas",
+        "Definir uma linha de base e uma meta para o resultado",
+        "Usar o benchmark do fornecedor como prova de sucesso",
+        "Meça o resultado antes de avaliar a mudança.",
+        "A melhoria exige comparar resultados reais com uma linha de base."
+      ]
+    ]
+  ],
+  [
+    "Desbloquear as operações de IA",
+    "Um copiloto de operações prevê falhas e pode reiniciar serviços. Às vezes, as previsões falham e os reinícios entram em loop. Defina condições operacionais seguras e uma forma de aprender com os resultados.",
+    [
+      [
+        "itil-q-0071",
+        "Proteção da automação",
+        "Manter a automação completa sem revisão",
+        "Definir limites, revisão por amostragem, auditoria e responsáveis por substituições manuais",
+        "Desabilitar todo o monitoramento",
+        "Ajuste a supervisão ao impacto de uma ação incorreta.",
+        "Proteções e responsáveis por substituições manuais limitam ações automatizadas arriscadas."
+      ],
+      [
+        "itil-q-0072",
+        "Direitos de decisão sobre IA",
+        "Aprovar centralmente cada alteração de prompt",
+        "Definir políticas de risco, responsáveis e requisitos de evidência",
+        "Permitir que cada equipe use IA sem um registro",
+        "Use prestação de contas clara e controles baseados em risco.",
+        "A governança de IA orienta e controla o uso por meio de políticas e evidências."
+      ]
+    ]
+  ],
+  [
+    "Melhorar o fluxo de matrículas",
+    "As reclamações sobre matrículas aumentam enquanto uma equipe mapeia o serviço e considera um assistente de IA para redigir conteúdo. Estabeleça um fluxo mensurável, mantenha a implantação sob governança e verifique se a mudança melhora os resultados para os consumidores.",
+    [
+      [
+        "itil-q-0066",
+        "Mapa do fluxo",
+        "Listar etapas sem tempos nem filas",
+        "Registrar tempo de espera, tempo de trabalho, responsáveis e falhas",
+        "Escolher prioridades por votação na oficina",
+        "Meça o fluxo para localizar restrições.",
+        "Um mapa útil mostra onde o tempo se acumula e onde agir."
+      ],
+      [
+        "itil-q-0073",
+        "Capacidade de IA",
+        "Ampliar o uso porque as ferramentas estão prontas",
+        "Corrigir primeiro as regras de dados fracas e as verificações de precisão por amostragem",
+        "Comprar um modelo maior antes de avaliar a capacidade",
+        "Resolva a capacidade mais fraca antes de ampliar o risco.",
+        "A avaliação de capacidade deve orientar uma expansão segura."
+      ],
+      [
+        "itil-q-0062",
+        "Comprovação da melhoria",
+        "Contar somente as ações concluídas",
+        "Comparar resultados reais com uma linha de base e uma meta",
+        "Declarar sucesso quando o projeto terminar",
+        "Use resultados medidos para determinar se houve melhoria.",
+        "Ações concluídas não comprovam que os resultados para consumidores melhoraram."
+      ],
+      [
+        "itil-q-0036",
+        "Responsabilidade pelo ciclo de vida",
+        "Encerrar a responsabilidade na entrega",
+        "Continuar operando, entregando e dando suporte com feedback para melhoria",
+        "Encerrar o suporte assim que a transição for aprovada",
+        "Mantenha a responsabilidade e o feedback após a entrada em operação.",
+        "As evidências do serviço em operação alimentam a melhoria contínua e o redesenho futuro."
+      ]
+    ]
+  ]
+]

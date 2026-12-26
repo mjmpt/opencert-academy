@@ -1,0 +1,137 @@
+[
+  [
+    "Protect the ratio check",
+    "A batch report calculates a rate only when the sample count is usable. Keep the report safe for empty batches.",
+    [
+      [
+        "cpe-q-0021",
+        "Count guard",
+        "count == 0 || total / count > 10",
+        "count != 0 && total / count > 10",
+        "count != 0 || total / count > 10",
+        "Check that the denominator test runs before division and can skip it.",
+        "Logical AND short-circuits the division when count is zero."
+      ]
+    ]
+  ],
+  [
+    "Apply the in-place adjustment",
+    "A maintenance script doubles each value in a fixed readings array before it writes the new batch. The stored elements must change.",
+    [
+      [
+        "cpe-q-0029",
+        "Range loop binding",
+        "for (int value : nums)",
+        "for (int& value : nums)",
+        "for (const int& value : nums)",
+        "Check whether the loop variable refers to each array element.",
+        "A non-const reference lets the loop update the array elements directly."
+      ]
+    ]
+  ],
+  [
+    "Keep the saved buffer valid",
+    "A collector saves access to the first reading and then grows its vector during intake. The saved access must remain valid.",
+    [
+      [
+        "cpe-q-0057",
+        "Saved element access",
+        "int* first = readings.data(); then append until capacity is exceeded",
+        "Read the element again from readings after growth",
+        "Keep first and dereference it after repeated push_back calls",
+        "Consider whether a growth operation can replace the vector's storage.",
+        "Reacquiring access from the vector after growth avoids using a pointer to freed storage."
+      ]
+    ]
+  ],
+  [
+    "Make device conversion safe",
+    "A service accepts a base device handle and conditionally runs sensor work. Add runtime verification and pair it with correct buffer cleanup.",
+    [
+      [
+        "cpe-q-0064",
+        "Runtime downcast",
+        "static_cast<Sensor*>(device)",
+        "dynamic_cast<Sensor*>(device)",
+        "reinterpret_cast<Sensor*>(device)",
+        "Choose the cast that checks the actual dynamic type at runtime.",
+        "dynamic_cast returns null when the base object is not a Sensor."
+      ],
+      [
+        "cpe-q-0067",
+        "Array release",
+        "delete buffer;",
+        "delete[] buffer;",
+        "free(buffer);",
+        "Match the release form to the allocation form used for an array.",
+        "Memory created with new[] must be released with delete[]."
+      ]
+    ]
+  ],
+  [
+    "Route the record fields",
+    "A ticket update reads a nested location field and changes a node key through an existing pointer. Keep each access expression matched to its object type.",
+    [
+      [
+        "cpe-q-0074",
+        "Nested value access",
+        "ptr->origin->x",
+        "ptr->origin.x",
+        "ptr.origin->x",
+        "The outer member is a value object, so select its field with the value member operator.",
+        "The arrow selects origin through the pointer, then dot selects x from the nested value."
+      ],
+      [
+        "cpe-q-0075",
+        "Pointer member access",
+        "p.key",
+        "p->key",
+        "p.*key",
+        "Use the pointer member operator to access a field through p.",
+        "The arrow dereferences p and accesses the Node key member."
+      ]
+    ]
+  ],
+  [
+    "Stage the record update",
+    "A service change updates shared records, validates caller-selected indexes, and reports missing labels. Preserve the original records and handle each error path.",
+    [
+      [
+        "cpe-q-0073",
+        "Update parameter",
+        "void addByValue(Record record)",
+        "void addByRef(Record& record)",
+        "void addByValue(const Record& record)",
+        "The update must reach the caller's original record.",
+        "A reference parameter updates the original record instead of a temporary copy."
+      ],
+      [
+        "cpe-q-0078",
+        "User index access",
+        "records[i].id",
+        "records.at(i).id",
+        "records.front().id",
+        "Use access that checks the index before returning the selected record.",
+        "at performs a bounds check and throws when the index is outside the vector."
+      ],
+      [
+        "cpe-q-0083",
+        "Missing label result",
+        "if (name.find(target) == 0)",
+        "if (name.find(target) == std::string::npos)",
+        "if (name.find(target) != 0)",
+        "Use the documented sentinel returned when a search has no match.",
+        "find returns npos when the requested character or substring is absent."
+      ],
+      [
+        "cpe-q-0035",
+        "Stop nested processing",
+        "break; in the inner loop",
+        "Return from an extracted helper function",
+        "continue; in the inner loop",
+        "The failure must leave all three loops, not only the innermost one.",
+        "Returning from a helper exits the nested processing as one structured operation."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Restore cloud onboarding",
+    "A replacement switch has an address and resolves the management platform, but onboarding stops at certificate validation. Accept only if secure enrollment can complete.",
+    [
+      [
+        "a85-q-0009",
+        "Switch time source",
+        "Manual clock left at boot time",
+        "Working time synchronization before TLS",
+        "Disable certificate validation",
+        "Check whether the device can validate certificate dates.",
+        "TLS certificate validation fails when the device clock is wrong."
+      ]
+    ]
+  ],
+  [
+    "Correct the staff role",
+    "Staff authenticate on the wired network but land in the guest role. Accept only if the authentication result assigns the intended staff access.",
+    [
+      [
+        "a85-q-0026",
+        "RADIUS role policy",
+        "Guest role returned for every staff login",
+        "Staff role returned by the authentication policy",
+        "Allow all users the default role",
+        "Trace the role decision to the authentication policy.",
+        "The role is assigned by the authentication server's policy; a wrong rule or attribute gives the wrong role."
+      ]
+    ]
+  ],
+  [
+    "Restore the missing VLAN path",
+    "Floor two clients in VLAN 45 receive no address while floor one works. Accept only if the VLAN can reach its gateway and DHCP service.",
+    [
+      [
+        "a85-q-0067",
+        "Floor two uplink allowed VLANs",
+        "Allowed list excludes VLAN 45",
+        "Allowed list includes VLAN 45",
+        "Remove all VLANs from the trunk",
+        "Compare the affected path with the working floor.",
+        "Missing VLANs on trunks cut devices off from their gateway and DHCP."
+      ]
+    ]
+  ],
+  [
+    "Upgrade the redundant core",
+    "A redundant core pair needs a daytime firmware change. Keep service available and use a supported target.",
+    [
+      [
+        "a85-q-0016",
+        "Upgrade sequence",
+        "Upgrade both members together",
+        "Upgrade and verify one member at a time",
+        "Disable both members before upgrade",
+        "Preserve a forwarding member through each step.",
+        "Upgrading redundant members one at a time keeps the network available."
+      ],
+      [
+        "a85-q-0017",
+        "Target release review",
+        "Choose the newest version by number only",
+        "Read release notes and required upgrade path",
+        "Skip directly to an unverified image",
+        "Check fixes, known issues, and path requirements first.",
+        "Release notes describe fixes, known issues and required upgrade paths."
+      ]
+    ]
+  ],
+  [
+    "Tune the dense lecture hall",
+    "A crowded hall has high channel use and slow client performance. Keep the approved security model while reducing airtime contention.",
+    [
+      [
+        "a85-q-0030",
+        "5 GHz channel width",
+        "80 MHz",
+        "Narrower channel width",
+        "Widest available channel",
+        "Give nearby access points more non-overlapping choices.",
+        "Fewer SSIDs reduce beacon overhead and narrower channels allow more non-overlapping channels in dense areas."
+      ],
+      [
+        "a85-q-0031",
+        "6 GHz network security",
+        "WPA2 Personal",
+        "WPA3 or Enhanced Open",
+        "Open network without OWE",
+        "Use a security mode supported for 6 GHz.",
+        "6 GHz operation requires WPA3 security, or Enhanced Open (OWE) for open networks."
+      ]
+    ]
+  ],
+  [
+    "Commission the new lab segment",
+    "New instruments on VLAN 45 need addresses from a DHCP server on another subnet. A 486 W load exceeds the 370 W budget. Restore service safely and validate under peak load.",
+    [
+      [
+        "a85-q-0068",
+        "Remote DHCP service",
+        "No relay at the gateway",
+        "Configure DHCP relay on the VLAN 45 gateway",
+        "Change the management VLAN only",
+        "How will a local DHCP broadcast reach the remote server?",
+        "The gateway relay forwards DHCP requests to the remote server."
+      ],
+      [
+        "a85-q-0069",
+        "PoE response",
+        "Wait three days for the new supply",
+        "Restore service now and schedule the permanent power fix",
+        "Close the incident without scheduling a capacity fix",
+        "Keep users online with a safe workaround, then track the permanent repair.",
+        "Use a temporary service workaround while the permanent power fix is scheduled."
+      ],
+      [
+        "a85-q-0005",
+        "PoE capacity plan",
+        "Plan 370 W for a 486 W load",
+        "Increase available budget or reduce powered load below 370 W",
+        "Assume peak demand will stay under 300 W",
+        "Add the AP and phone demand before approving the closet.",
+        "12 x 25.5 W = 306 W plus 30 x 6 W = 180 W gives about 486 W, above 370 W. The LLD must fix this."
+      ],
+      [
+        "a85-q-0070",
+        "Post-change validation timing",
+        "Validate only at quiet morning idle",
+        "Validate during the afternoon peak conditions",
+        "Close after configuration commit",
+        "Recreate the condition that exposed the fault.",
+        "Validate under the conditions that caused the problem."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Ripristino del pilot passwordless",
+    "Un gruppo di dipendenti avvia il pilot lunedì dopo che diversi utenti hanno segnalato richieste di accesso ripetute. Ripristina il comportamento concordato per l’accesso senza password prima del turno successivo.",
+    [
+      [
+        "sc900-q-0009",
+        "Metodo di accesso del dipendente",
+        "Password e codice SMS",
+        "Passkey",
+        "Password condivisa in un archivio del team",
+        "Scegli un metodo che elimina le password e resiste al phishing.",
+        "Una passkey consente l’accesso senza password e resistente al phishing."
+      ]
+    ]
+  ],
+  [
+    "Esposizione di un segreto nell’app Web",
+    "Durante la revisione di una release è stata trovata una credenziale dell’applicazione nelle impostazioni di distribuzione. Mantieni la connessione dell’app al relativo archivio dei segreti senza inserire credenziali nella configurazione della release.",
+    [
+      [
+        "sc900-q-0007",
+        "Autenticazione dell’app a Key Vault",
+        "Credenziale nella stringa di connessione",
+        "Managed identity",
+        "Password amministratore condivisa",
+        "Usa l’identità del workload fornita per la risorsa Azure.",
+        "Una managed identity ottiene token senza salvare un segreto nell’app."
+      ]
+    ]
+  ],
+  [
+    "Policy di accesso non revisionata",
+    "Una nuova regola di accesso è pianificata per una mattina molto impegnativa. Il responsabile della sicurezza deve esaminarne l’effetto sugli accessi reali prima che coinvolga gli utenti.",
+    [
+      [
+        "sc900-q-0013",
+        "Stato della policy Conditional Access",
+        "Attiva",
+        "Solo report",
+        "Disattivata",
+        "Scegli la modalità che registra i risultati della valutazione senza applicare i controlli di concessione.",
+        "La modalità Solo report valuta la policy e registra i risultati senza applicarla."
+      ]
+    ]
+  ],
+  [
+    "Revisione dei ruoli privilegiati",
+    "Un audit ha rilevato che gli amministratori mantengono l’accesso permanente come Global Administrator. Modifica il processo di attivazione affinché ogni persona richieda solo l’accesso necessario per un’attività approvata.",
+    [
+      [
+        "sc900-q-0015",
+        "Attivazione di Global Administrator",
+        "Assegnazione attiva permanente",
+        "Attivazione temporanea soggetta ad approvazione",
+        "Assegnazione idonea permanente senza controlli di attivazione",
+        "Rendi l’elevazione temporanea e soggetta ad approvazione.",
+        "PIM supporta l’attivazione just-in-time con approvazione e limite di tempo."
+      ],
+      [
+        "sc900-q-0016",
+        "Revisione dell’appartenenza al gruppo di progetto",
+        "Mantieni tutti i membri a tempo indeterminato",
+        "Esegui una revisione periodica degli accessi",
+        "Rimuovi subito ogni membro",
+        "Chiedi a un responsabile di ricertificare chi ha ancora bisogno dell’appartenenza.",
+        "Le revisioni degli accessi permettono ai revisori di confermare le appartenenze e rimuovere gli accessi negati o non revisionati."
+      ]
+    ]
+  ],
+  [
+    "Protezione del livello Web pubblico",
+    "Un servizio Web riceve tentativi di exploit e gli amministratori si connettono ancora direttamente alle macchine virtuali tramite indirizzi pubblici. Applica le protezioni documentate prima della prossima finestra di modifica.",
+    [
+      [
+        "sc900-q-0018",
+        "Ispezione degli exploit HTTP",
+        "Consenti le richieste senza ispezione",
+        "Web Application Firewall",
+        "Solo Network Security Group",
+        "Scegli il controllo che ispeziona le richieste Web per individuare exploit comuni.",
+        "Un WAF ispeziona il traffico HTTP e può bloccare attacchi comuni come SQL injection."
+      ],
+      [
+        "sc900-q-0019",
+        "Percorso di accesso amministrativo alle macchine virtuali",
+        "RDP all’indirizzo pubblico di ogni macchina virtuale",
+        "Azure Bastion",
+        "Apri SSH e RDP a Internet",
+        "Fornisci l’accesso remoto tramite portale senza indirizzi pubblici per le macchine virtuali.",
+        "Azure Bastion fornisce accesso RDP e SSH senza esporre pubblicamente le macchine virtuali."
+      ]
+    ]
+  ],
+  [
+    "Risposta a un file sensibile",
+    "Un dipendente in uscita potrebbe aver copiato file sensibili ed è arrivata una richiesta di conservazione legale per i messaggi di progetto. Coordina l’indagine e conserva le prove richieste.",
+    [
+      [
+        "sc900-q-0026",
+        "Risposta agli avvisi ad alta gravità",
+        "Invia un’email per ogni avviso",
+        "Esegui un playbook di risposta sugli avvisi selezionati",
+        "Disabilita ogni account in caso di avviso",
+        "Scegli un flusso di risposta automatizzato per gli avvisi corrispondenti.",
+        "L’orchestrazione e la risposta di sicurezza possono eseguire playbook quando si verificano avvisi."
+      ],
+      [
+        "sc900-q-0043",
+        "Conservazione dei messaggi di progetto",
+        "Cerca ed esporta senza conservare il contenuto",
+        "Crea un blocco eDiscovery",
+        "Elimina i messaggi corrispondenti dopo l’esportazione",
+        "Conserva i contenuti pertinenti prima di raccoglierli.",
+        "Un blocco eDiscovery conserva i contenuti mentre le ricerche raccolgono materiale per revisione ed esportazione."
+      ],
+      [
+        "sc900-q-0039",
+        "Gestione delle email sensibili",
+        "Consenti la consegna senza avvisi",
+        "La policy DLP blocca o avvisa in caso di dati rilevati",
+        "Inoltra il messaggio a una casella personale",
+        "Applica una risposta della policy quando vengono rilevati dati sensibili.",
+        "DLP può bloccare, avvisare o consentire una deroga con motivazione."
+      ],
+      [
+        "sc900-q-0044",
+        "Indagine sull’accesso a SharePoint",
+        "Affidati ai ricordi del personale",
+        "Esamina i record di audit unificati",
+        "Disabilita tutta la raccolta degli audit",
+        "Controlla le attività registrate di utenti e amministratori nel periodo interessato.",
+        "Il log di audit registra attività come l’accesso e il download dei file."
+      ]
+    ]
+  ]
+]

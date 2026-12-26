@@ -1,0 +1,137 @@
+[
+  [
+    "Corriger le transfert",
+    "Le nouveau service de transfert d’un hôpital réussit les contrôles techniques, mais le personnel continue d’utiliser des notes papier et perd du temps à chaque chevet. Rétablissez l’adoption avant le prochain déploiement dans un service.",
+    [
+      [
+        "itil-q-0020",
+        "Priorité d’amélioration",
+        "Ajouter des fonctionnalités aux appareils",
+        "Examiner les connexions partagées et la charge liée au flux de travail",
+        "Clore le déploiement puisque le logiciel a réussi les tests",
+        "Examinez les effets sur les personnes et les processus en même temps que la technologie.",
+        "Les quatre dimensions expliquent pourquoi une technologie fonctionnelle peut ne pas produire les résultats attendus."
+      ]
+    ]
+  ],
+  [
+    "Rétablir la boucle de service",
+    "Un service d’inscription en production nuit au résultat qu’il devait améliorer. Le propriétaire du service doit transmettre les éléments observés à l’activité de cycle de vie appropriée.",
+    [
+      [
+        "itil-q-0026",
+        "Réponse du cycle de vie",
+        "Continuer l’exploitation jusqu’à la revue annuelle",
+        "Renvoyer les retours à la découverte et à la conception",
+        "Considérer l’exploitation comme l’étape finale du cycle de vie",
+        "Utilisez les retours du service en production pour réexaminer l’offre.",
+        "Les activités du cycle de vie évoluent lorsque les données d’exploitation révèlent un problème."
+      ]
+    ]
+  ],
+  [
+    "Faire remonter le risque fournisseur",
+    "Un incident fournisseur enfreint deux contrats. Les équipes ont attendu, car personne ne savait qui pouvait décider ni quand faire remonter le problème. Établissez un contrôle clair avant la prochaine revue.",
+    [
+      [
+        "itil-q-0049",
+        "Contrôle des décisions",
+        "Ajouter un autre tableau de bord d’état",
+        "Définir les responsables des décisions et les seuils d’escalade",
+        "Demander à chaque équipe de décider de son côté",
+        "Précisez l’autorité décisionnelle et les conditions d’escalade.",
+        "La gouvernance définit qui décide et quand les problèmes sont escaladés."
+      ]
+    ]
+  ],
+  [
+    "Préparer une transition sûre",
+    "Un service testé approche de sa mise en production. La revue de préparation révèle que le personnel de soutien n’est pas formé et que le retour arrière n’a pas été testé. Le comité a besoin de preuves avant d’accepter la mise en production.",
+    [
+      [
+        "itil-q-0035",
+        "Décision de préparation",
+        "Poursuivre puisque les tests de build ont réussi",
+        "Suspendre la transition jusqu’à ce que la formation et le retour arrière soient prêts",
+        "Ignorer les contrôles de préparation et surveiller les incidents",
+        "Vérifiez si l’équipe de soutien en production peut prendre le relais sans risque.",
+        "Les contrôles de transition détectent les risques liés à la préparation et au retour arrière."
+      ],
+      [
+        "itil-q-0061",
+        "Mesures de service",
+        "Consigner uniquement les tâches terminées",
+        "Définir une référence et une cible pour le résultat",
+        "Prendre la référence fournisseur comme preuve de réussite",
+        "Mesurez le résultat avant d’évaluer le changement.",
+        "L’amélioration exige de comparer les résultats en production à une référence."
+      ]
+    ]
+  ],
+  [
+    "Débloquer les opérations d’IA",
+    "Un copilote opérationnel prédit les pannes et peut redémarrer les services. Ses prédictions échouent parfois et les redémarrages peuvent se répéter en boucle. Définissez des conditions d’exploitation sûres et un moyen d’apprendre des résultats.",
+    [
+      [
+        "itil-q-0071",
+        "Garde-fou d’automatisation",
+        "Maintenir une automatisation complète sans revue",
+        "Définir des seuils, une revue par échantillonnage, un audit et un responsable du remplacement manuel",
+        "Désactiver toute surveillance",
+        "Adaptez la supervision à l’impact d’une action incorrecte.",
+        "Les garde-fous et la responsabilité du remplacement manuel limitent les risques des actions automatisées."
+      ],
+      [
+        "itil-q-0072",
+        "Droits de décision en IA",
+        "Approuver de façon centralisée chaque modification de prompt",
+        "Définir des politiques de risque, des responsables et des exigences de preuve",
+        "Laisser chaque équipe utiliser l’IA sans registre",
+        "Mettez en place une responsabilité claire et des contrôles fondés sur le risque.",
+        "La gouvernance de l’IA oriente et contrôle son usage au moyen de politiques et de preuves."
+      ]
+    ]
+  ],
+  [
+    "Améliorer le flux d’inscription",
+    "Les réclamations liées aux inscriptions augmentent pendant qu’une équipe cartographie le service et envisage un assistant de rédaction par IA. Établissez un flux mesurable, encadrez le déploiement et vérifiez si le changement améliore les résultats pour les consommateurs.",
+    [
+      [
+        "itil-q-0066",
+        "Cartographie du flux",
+        "Énumérer les étapes sans durée ni files d’attente",
+        "Consigner le temps d’attente, le temps de travail, les responsables et les échecs",
+        "Choisir les priorités par vote en atelier",
+        "Mesurez le flux pour repérer les contraintes.",
+        "Une cartographie utile montre où le temps s’accumule et où intervenir."
+      ],
+      [
+        "itil-q-0073",
+        "Capacité en IA",
+        "Élargir l’usage puisque les outils sont prêts",
+        "Corriger d’abord les règles de données faibles et les contrôles de précision par échantillonnage",
+        "Acheter un modèle plus grand avant d’évaluer la capacité",
+        "Traitez la capacité la plus faible avant d’accroître le risque.",
+        "L’évaluation des capacités doit guider une expansion sûre."
+      ],
+      [
+        "itil-q-0062",
+        "Preuve d’amélioration",
+        "Compter uniquement les actions terminées",
+        "Comparer les résultats en production à une référence et à une cible",
+        "Déclarer la réussite à la clôture du projet",
+        "Utilisez des résultats mesurés pour déterminer si une amélioration a eu lieu.",
+        "Les actions terminées ne prouvent pas que les résultats pour les consommateurs se sont améliorés."
+      ],
+      [
+        "itil-q-0036",
+        "Responsabilité du cycle de vie",
+        "Mettre fin à la responsabilité à la livraison",
+        "Poursuivre l’exploitation, la livraison et le soutien avec des retours d’amélioration",
+        "Retirer le soutien une fois la transition terminée",
+        "Maintenez la responsabilité et les retours après la mise en production.",
+        "Les données du service en production alimentent l’amélioration continue et les refontes futures."
+      ]
+    ]
+  ]
+]

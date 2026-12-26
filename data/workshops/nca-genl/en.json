@@ -1,0 +1,137 @@
+[
+  [
+    "Expired Policy Retrieval",
+    "A support assistant cites an expired refund page after the policy was revised. Restore current source selection before changing answer wording.",
+    [
+      [
+        "genl-q-0010",
+        "Retrieval corpus filter",
+        "Index expired and current pages equally",
+        "Curate expired content and filter by current status",
+        "Keep all pages and ask the model to choose",
+        "Check the source set and its metadata first.",
+        "Expired indexed content is a governance fault that curation and metadata filters can correct."
+      ]
+    ]
+  ],
+  [
+    "Mixed Embedding Versions",
+    "Search quality fell after a retrieval model change. Queries now use a new embedding model while stored manuals still use the old one.",
+    [
+      [
+        "genl-q-0012",
+        "Corpus vectors",
+        "Keep old vectors and switch only query encoder",
+        "Rebuild corpus vectors with the query embedding model",
+        "Use both models for query and corpus vectors",
+        "Make the vector representations comparable again.",
+        "Corpus and queries need one embedding model, so a model change requires rebuilding corpus vectors."
+      ]
+    ]
+  ],
+  [
+    "Unsupported Answer Handling",
+    "Users ask questions outside the manuals and receive plausible policy claims. Set the assistant behavior when retrieved evidence is missing.",
+    [
+      [
+        "genl-q-0025",
+        "Missing evidence response",
+        "Answer from model memory",
+        "Decline to answer when context lacks evidence",
+        "Invent a likely policy and add a confidence label",
+        "Define the behavior for an empty evidence path.",
+        "A grounding contract restricts answers to context and defines refusal when evidence is missing."
+      ]
+    ]
+  ],
+  [
+    "Reliable Summary Evaluation",
+    "A summarizer sounds fluent but drops owners and deadlines. Update its evaluation so reviewers can detect the missing required information.",
+    [
+      [
+        "genl-q-0009",
+        "Summary output checks",
+        "Score readability only",
+        "Check required elements with a schema and coverage test",
+        "Ask reviewers whether the summary sounds natural",
+        "Measure the content the workflow depends on.",
+        "Schema and element coverage checks reveal whether required facts survive summarization."
+      ],
+      [
+        "genl-q-0014",
+        "Final quality estimate",
+        "Tune repeatedly on the only test set",
+        "Keep an untouched test set for final evaluation",
+        "Report the best score after test-guided prompt changes",
+        "Protect one evaluation set from tuning decisions.",
+        "Repeated choices on the test set make it training data and remove an untouched estimate."
+      ]
+    ]
+  ],
+  [
+    "Repeatable Retrieval Pilot",
+    "Compare two embedding candidates for support manuals. Use the same representative questions, record failures, and select only after measuring the retrieval behavior the service needs.",
+    [
+      [
+        "genl-q-0023",
+        "Retrieval benchmark",
+        "Choose by public benchmark score alone",
+        "Measure recall on known relevant internal passages",
+        "Compare only embedding dimensions",
+        "Test against the questions users actually ask.",
+        "Own question recall measures the retrieval property the system needs and shows where candidates fail."
+      ],
+      [
+        "genl-q-0003",
+        "Run comparability",
+        "Change prompts and model version between runs",
+        "Hold inputs and model constant and change one variable",
+        "Use different prompt sets for each candidate",
+        "Keep conditions fixed so the comparison is interpretable.",
+        "Identical inputs and one changed variable make runs comparable and repeatable."
+      ]
+    ]
+  ],
+  [
+    "Current Manuals Assistant",
+    "Design a launch plan for staff asking questions from current manuals. Capacity must cover peak conversations, source changes must reach the index, and data access and retention must have clear limits.",
+    [
+      [
+        "genl-q-0064",
+        "Requirement profile",
+        "List components without users or peak load",
+        "Tie components to users, peak load, freshness, and language",
+        "Size from a single demo conversation",
+        "Start with the workload and its constraints.",
+        "Each component should trace to the user profile, load, freshness, language, and verification step."
+      ],
+      [
+        "genl-q-0065",
+        "Peak serving memory",
+        "Approve based on one-request GPU fit",
+        "Include weights and cache at peak batch and length",
+        "Estimate weights only",
+        "Size for the busiest expected conversation mix.",
+        "Peak memory includes model weights plus cache at expected batch and length."
+      ],
+      [
+        "genl-q-0066",
+        "Manual index lifecycle",
+        "Leave refresh and deletion ownership unspecified",
+        "Name owner, refresh trigger, retention, and deletion path",
+        "Refresh only when users report stale answers",
+        "Account for indexed copies and caches too.",
+        "Dataset ownership and lifecycle rules need end-to-end testing across indexes and caches."
+      ],
+      [
+        "genl-q-0078",
+        "Manual data retention",
+        "Keep full chat logs indefinitely with broad access",
+        "Limit collection, access, and retention to the service purpose",
+        "Retain all records until storage is full",
+        "Match stored data to the stated purpose.",
+        "Privacy by design limits collection, access, and retention to what each purpose needs."
+      ]
+    ]
+  ]
+]

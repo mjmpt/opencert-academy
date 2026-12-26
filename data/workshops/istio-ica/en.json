@@ -1,0 +1,137 @@
+[
+  [
+    "Restore the catalog route",
+    "A catalog endpoint returns no response after a route edit. Restore a valid service destination and confirm the configured route reaches it.",
+    [
+      [
+        "ica-q-0021",
+        "VirtualService destination",
+        "catalog-v2.shop.svc.cluster.local",
+        "catalog.shop.svc.cluster.local",
+        "catalog-gateway.istio-system.svc.cluster.local",
+        "Check which object selects the Kubernetes service after the edge listener.",
+        "The VirtualService binds the route to the gateway and selects the service destination."
+      ]
+    ]
+  ],
+  [
+    "Enroll the test namespace",
+    "A new test namespace has ambient components installed, but its workloads are not in the ambient data plane. Enroll the namespace and confirm the intended Layer 4 baseline.",
+    [
+      [
+        "ica-q-0007",
+        "Namespace enrollment label",
+        "istio-injection=enabled",
+        "istio.io/dataplane-mode=ambient",
+        "istio.io/rev=stable",
+        "Use the namespace selection documented for ambient workloads.",
+        "The ambient label explicitly selects namespace workloads for ambient mode."
+      ]
+    ]
+  ],
+  [
+    "Find the missing route",
+    "One client reports that its route table lacks the inventory path while other clients work. Inspect the affected proxy's installed routes before changing shared configuration.",
+    [
+      [
+        "ica-q-0069",
+        "Proxy inspection command",
+        "istioctl proxy-config clusters",
+        "istioctl proxy-config routes",
+        "istioctl proxy-status",
+        "Inspect the proxy view that contains HTTP route entries.",
+        "The routes view shows whether the selected Envoy has a matching route."
+      ]
+    ]
+  ],
+  [
+    "Plan the control plane install",
+    "A platform team is preparing a Helm based installation in a new namespace. Establish foundations first, then wait for the control plane release to become ready.",
+    [
+      [
+        "ica-q-0003",
+        "First Helm release",
+        "istiod",
+        "istio-base",
+        "istio-cni",
+        "Start with the chart that supplies shared resources and CRDs.",
+        "The base chart provides resources required by later Istio components."
+      ],
+      [
+        "ica-q-0004",
+        "Control plane release",
+        "istio-base without readiness wait",
+        "istiod with Helm wait enabled",
+        "ztunnel with Helm wait enabled",
+        "After the base release, install the discovery chart and wait for readiness.",
+        "The discovery chart installs the istiod release, and Helm wait checks readiness."
+      ]
+    ]
+  ],
+  [
+    "Move a small canary",
+    "The team wants to evaluate a new control plane with a small workload group before completing an upgrade. Keep the existing control plane available during migration.",
+    [
+      [
+        "ica-q-0016",
+        "Upgrade strategy",
+        "Replace the current control plane in place",
+        "Run a canary control plane alongside the current one",
+        "Remove the current control plane before testing",
+        "Choose the approach that lets selected workloads test the new version first.",
+        "A canary runs alongside the existing control plane for evaluation."
+      ],
+      [
+        "ica-q-0017",
+        "Workload proxy migration",
+        "Change namespace label and leave existing pods running",
+        "Restart workloads as documented to use the selected revision",
+        "Delete the old control plane before workload restart",
+        "Existing pods keep their proxy association until they are recreated.",
+        "Restarting workloads lets new pods use the selected revision."
+      ]
+    ]
+  ],
+  [
+    "Release the payment service",
+    "A payment service is moving to ambient mode and needs HTTP authorization plus a gradual version rollout. Keep the application pods free of sidecars and preserve stable capacity.",
+    [
+      [
+        "ica-q-0006",
+        "Layer 7 ambient component",
+        "Add sidecars to every application pod",
+        "Attach a waypoint for Layer 7 features",
+        "Use ztunnel alone for HTTP authorization",
+        "Select the ambient component that handles Layer 7 traffic outside application pods.",
+        "Waypoints provide ambient workloads with Layer 7 features outside the pods."
+      ],
+      [
+        "ica-q-0026",
+        "Canary subset reference",
+        "Route to subset canary-blue with no matching declaration",
+        "Route to subset canary declared by workload labels",
+        "Route to subset stable while selecting canary labels",
+        "Make the route name and the DestinationRule declaration agree.",
+        "A route subset must match a declared subset whose selector identifies candidate pods."
+      ],
+      [
+        "ica-q-0028",
+        "Stable and canary weights (canary ≤ 10%, > 0%)",
+        "Stable 0, canary 100",
+        "Stable 90, canary 10",
+        "Stable 10, canary 90",
+        "Use a small initial share for the candidate while retaining most traffic on stable.",
+        "Weighted destinations express the relative request distribution."
+      ],
+      [
+        "ica-q-0035",
+        "Route rule order",
+        "Broad catch-all before the canary-specific match",
+        "Canary-specific match before the stable fallback",
+        "Stable fallback only before all specific matches",
+        "Istio evaluates HTTP route rules in order.",
+        "A specific earlier rule prevents a broad match from capturing its requests first."
+      ]
+    ]
+  ]
+]

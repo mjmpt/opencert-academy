@@ -1,0 +1,137 @@
+[
+  [
+    "Réinitialisation du pilote sans mot de passe",
+    "Un pilote auprès du personnel commence lundi, après que plusieurs personnes ont signalé des demandes de connexion répétées. Rétablissez le comportement convenu pour l’accès sans mot de passe avant la prochaine équipe.",
+    [
+      [
+        "sc900-q-0009",
+        "Méthode de connexion des employés",
+        "Mot de passe avec code SMS",
+        "Passkey",
+        "Mot de passe partagé dans un coffre d’équipe",
+        "Choisissez une méthode qui supprime les mots de passe et résiste à l’hameçonnage.",
+        "Une Passkey permet une connexion sans mot de passe et résistante à l’hameçonnage."
+      ]
+    ]
+  ],
+  [
+    "Exposition d’un secret d’application web",
+    "Lors de la revue d’une version, une information d’identification de l’application a été trouvée dans ses paramètres de déploiement. Maintenez la connexion de l’application à son coffre de secrets sans laisser d’informations d’identification dans la configuration de version.",
+    [
+      [
+        "sc900-q-0007",
+        "Authentification de l’application auprès de Key Vault",
+        "Informations d’identification dans une chaîne de connexion",
+        "Managed identity",
+        "Mot de passe administrateur partagé",
+        "Utilisez l’identité de charge de travail fournie pour la ressource Azure.",
+        "Une managed identity obtient des jetons sans stocker de secret dans l’application."
+      ]
+    ]
+  ],
+  [
+    "Règle d’accès non vérifiée",
+    "Une nouvelle règle d’accès doit être activée un matin chargé. Le responsable de la sécurité doit en examiner l’effet sur les connexions réelles avant qu’elle n’affecte les utilisateurs.",
+    [
+      [
+        "sc900-q-0013",
+        "État de la stratégie Conditional Access",
+        "Activée",
+        "Report-only",
+        "Désactivée",
+        "Choisissez le mode qui enregistre les résultats de l’évaluation sans appliquer les contrôles d’octroi.",
+        "Report-only évalue la stratégie et consigne les résultats sans la faire respecter."
+      ]
+    ]
+  ],
+  [
+    "Nettoyage des rôles privilégiés",
+    "Un audit a révélé que les administrateurs conservent un accès permanent au rôle Global Administrator. Modifiez le processus d’activation afin que chaque personne demande uniquement l’accès nécessaire à une tâche approuvée.",
+    [
+      [
+        "sc900-q-0015",
+        "Activation du rôle Global Administrator",
+        "Attribution active permanente",
+        "Activation temporaire soumise à approbation",
+        "Attribution éligible permanente sans contrôle d’activation",
+        "Rendez l’élévation temporaire et soumise à approbation.",
+        "PIM permet une activation juste-à-temps avec approbation et durée limitée."
+      ],
+      [
+        "sc900-q-0016",
+        "Revue des membres du groupe projet",
+        "Conserver tous les membres indéfiniment",
+        "Effectuer une revue d’accès récurrente",
+        "Supprimer immédiatement tous les membres",
+        "Demandez à un propriétaire de recertifier les personnes qui ont encore besoin d’être membres.",
+        "Les revues d’accès permettent aux réviseurs de confirmer les appartenances et de supprimer les accès refusés ou non examinés."
+      ]
+    ]
+  ],
+  [
+    "Protection du niveau web public",
+    "Un service web reçoit des tentatives d’exploitation et les administrateurs se connectent encore directement aux machines virtuelles via des adresses publiques. Appliquez les protections documentées avant la prochaine fenêtre de modification.",
+    [
+      [
+        "sc900-q-0018",
+        "Inspection des attaques HTTP",
+        "Autoriser les requêtes sans inspection",
+        "Web Application Firewall",
+        "Groupe de sécurité réseau uniquement",
+        "Choisissez le contrôle qui inspecte les requêtes web pour détecter les attaques courantes.",
+        "Un WAF inspecte le trafic HTTP et peut bloquer des attaques courantes comme l’injection SQL."
+      ],
+      [
+        "sc900-q-0019",
+        "Accès administrateur aux machines virtuelles",
+        "RDP vers l’adresse publique de chaque machine virtuelle",
+        "Azure Bastion",
+        "Ouvrir SSH et RDP sur Internet",
+        "Fournissez un accès distant via le portail sans adresse publique pour les machines virtuelles.",
+        "Azure Bastion fournit un accès RDP et SSH sans exposer publiquement les machines virtuelles."
+      ]
+    ]
+  ],
+  [
+    "Réponse à un incident sur des fichiers sensibles",
+    "Un employé sur le départ a peut-être copié des fichiers sensibles, et une obligation de conservation juridique vient d’être reçue pour les messages du projet. Coordonnez l’enquête et préservez les éléments requis.",
+    [
+      [
+        "sc900-q-0026",
+        "Réponse à une alerte de gravité élevée",
+        "Envoyer un e-mail pour chaque alerte",
+        "Exécuter un playbook de réponse sur les alertes sélectionnées",
+        "Désactiver tous les comptes dès qu’une alerte survient",
+        "Choisissez un processus de réponse automatisé pour les alertes correspondantes.",
+        "L’orchestration et la réponse de sécurité peuvent exécuter des playbooks lorsqu’une alerte survient."
+      ],
+      [
+        "sc900-q-0043",
+        "Conservation des messages du projet",
+        "Rechercher et exporter sans préserver le contenu",
+        "Créer une conservation eDiscovery",
+        "Supprimer les messages correspondants après l’export",
+        "Préservez le contenu pertinent avant de le collecter.",
+        "Une conservation eDiscovery préserve le contenu pendant que les recherches collectent les éléments à examiner et exporter."
+      ],
+      [
+        "sc900-q-0039",
+        "Traitement des e-mails sensibles",
+        "Autoriser la remise sans avertissement",
+        "La stratégie DLP bloque ou avertit en cas de données détectées",
+        "Transférer le message vers une boîte personnelle",
+        "Appliquez une réponse de stratégie lorsque les données sensibles sont détectées.",
+        "DLP peut bloquer, avertir ou autoriser une dérogation avec justification."
+      ],
+      [
+        "sc900-q-0044",
+        "Enquête sur les accès à SharePoint",
+        "Se fier aux souvenirs du personnel",
+        "Examiner les enregistrements d’audit unifiés",
+        "Désactiver toute collecte d’audit",
+        "Consultez l’activité enregistrée des utilisateurs et des administrateurs pour la période concernée.",
+        "Le journal d’audit consigne des activités telles que l’accès aux fichiers et leur téléchargement."
+      ]
+    ]
+  ]
+]

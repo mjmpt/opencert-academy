@@ -257,6 +257,28 @@ func check(args []string) error {
 		return err
 	}
 	probs := append(lib.Check(), lib.CheckCoverage()...)
+	if lib.Paths != nil {
+		if len(ids) == 0 {
+			if _, err := lib.Roadmaps(); err != nil {
+				return err
+			}
+		}
+		for _, cert := range lib.Paths.Certs {
+			if cert.Exam == "" {
+				continue
+			}
+			var en []content.Project
+			for _, lang := range lib.CourseLangs(cert.Exam) {
+				projects, err := lib.ProjectSet(cert.Exam, lang, en)
+				if err != nil {
+					return err
+				}
+				if lang == "en" {
+					en = projects
+				}
+			}
+		}
+	}
 	if *links {
 		ctx, cancel := context.WithTimeout(context.Background(), *timeout)
 		defer cancel()

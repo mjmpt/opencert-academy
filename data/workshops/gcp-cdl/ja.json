@@ -1,0 +1,137 @@
+[
+  [
+    "サービスの可用性を維持する",
+    "顧客ポータルは、region 内の 1 つの zone が停止しても稼働を続ける必要があります。それに合わせて deployment 範囲を設定します。",
+    [
+      [
+        "cdl-q-0005",
+        "ポータルの配置",
+        "単一 zone のみ",
+        "複数 zone に分散した instance",
+        "遠隔 region の instance 1 台のみ",
+        "単一 zone の障害に耐えられる配置はどれですか？",
+        "zone は region 内の独立した領域です。instance を複数 zone に分散すると、app の稼働を継続できます。"
+      ]
+    ]
+  ],
+  [
+    "月次予算を管理する",
+    "経理部門は、予算超過の可能性を早期に把握し、部門内のすべての project に一貫して適用される policy を必要としています。",
+    [
+      [
+        "cdl-q-0039",
+        "支出通知",
+        "月末後にのみ alert",
+        "実績支出と予測支出に対する budget alert threshold",
+        "四半期ごとに spreadsheet をメール送信",
+        "最終請求前に経理部門へ alert を送る方法は何ですか？",
+        "実績支出または予測支出が設定済み threshold を超えたとき、budget から alert を送信できます。"
+      ]
+    ]
+  ],
+  [
+    "checkout の遅延を追跡する",
+    "複数の service にまたがる checkout の遅延が報告されています。遅い箇所を特定する方法をインシデントチームに用意します。",
+    [
+      [
+        "cdl-q-0042",
+        "request の調査",
+        "月ごとの CPU 合計を比較",
+        "request 全体で Cloud Trace を使用",
+        "すべての service を再起動",
+        "service chain 全体で 1 つの request を追跡できるものは何ですか？",
+        "Cloud Trace では、各 request の service 間の latency を確認できます。"
+      ]
+    ]
+  ],
+  [
+    "用途に合う compute を選ぶ",
+    "チームには、利用の少ない時間帯がある小規模な container API と、再起動可能な夜間分析 job があります。それぞれの workload を運用要件に合わせます。",
+    [
+      [
+        "cdl-q-0026",
+        "夜間 job の capacity",
+        "稼働し続ける on-demand VM",
+        "再起動可能な処理用の Spot VM",
+        "常時稼働する専用 instance",
+        "再起動できる処理に適した低コストの capacity はどれですか？",
+        "Spot VM は余剰 capacity を割引価格で利用しますが、回収される場合があります。"
+      ],
+      [
+        "cdl-q-0038",
+        "部門 policy の適用範囲",
+        "各 project に個別に policy を設定",
+        "finance folder に policy を設定",
+        "1 人の user のみに適用",
+        "すべての子 project に policy を継承させる階層レベルはどれですか？",
+        "folder の policy は、その配下の project と resource に継承されます。"
+      ]
+    ]
+  ],
+  [
+    "信頼できるデータ管理を設定する",
+    "分析担当者には、共通の metric 定義と、管理変更を明確に追跡できる監査証跡が必要です。",
+    [
+      [
+        "cdl-q-0069",
+        "security finding",
+        "各 project を手動でレビュー",
+        "Security Command Center の finding を使用",
+        "年次監査まで待つ",
+        "複数 project の設定ミスを検出し、優先順位を付けるのに役立つものは何ですか？",
+        "Security Command Center は環境全体の security risk を検出し、優先順位を付けます。"
+      ],
+      [
+        "cdl-q-0028",
+        "API の実行環境",
+        "常時稼働する managed VM",
+        "Cloud Run service",
+        "自己管理 cluster",
+        "container を実行し、ゼロまで scale できる選択肢はどれですか？",
+        "Cloud Run は serverless で container を実行し、アイドル時にはゼロまで scale できます。"
+      ]
+    ]
+  ],
+  [
+    "管理された partner API を公開する",
+    "チームは予測データを partner に公開し、急増トラフィックから backend を保護し、社内目標に照らして信頼性を測定します。",
+    [
+      [
+        "cdl-q-0031",
+        "partner API の管理",
+        "traffic 制御なしで endpoint を公開",
+        "quota と traffic management を備えた Apigee",
+        "backend credential を partner と共有",
+        "API access を管理し、partner の利用を制御する service はどれですか？",
+        "Apigee は API の保護、公開、monitoring、利用管理を行います。"
+      ],
+      [
+        "cdl-q-0065",
+        "急増トラフィックの制御",
+        "app ごとの呼び出しを無制限に許可",
+        "app ごとに traffic limit を適用",
+        "backend timeout のみを延長",
+        "backend が過負荷になる前に急増を制限する制御はどれですか？",
+        "traffic management policy は app ごとの呼び出しを制限し、急増を平準化します。"
+      ],
+      [
+        "cdl-q-0073",
+        "信頼性目標",
+        "service credit 付き SLA 契約",
+        "30 日間の SLI に対する SLO 目標",
+        "毎日の稼働率 screenshot",
+        "一定期間に対するチーム内部の目標を示す指標はどれですか？",
+        "SLO は一定期間における SLI の目標値です。"
+      ],
+      [
+        "cdl-q-0068",
+        "管理操作の監査証跡",
+        "application debug log のみ",
+        "管理操作用の Cloud Audit Logs",
+        "担当者による月次の記憶頼み",
+        "調査担当者が管理変更を行った人と時刻を確認できる場所はどこですか？",
+        "Admin Activity audit log は管理操作の証跡を提供します。"
+      ]
+    ]
+  ]
+]

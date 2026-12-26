@@ -1,0 +1,137 @@
+[
+  [
+    "Stop duplicate orders",
+    "A client times out after submitting an order and retries. Ensure repeated delivery does not create another order.",
+    [
+      [
+        "pcd-q-0037",
+        "Order retry identity",
+        "create a new key on retry",
+        "reuse idempotency key",
+        "retry without an identifier",
+        "Treat retries as the same logical operation.",
+        "An idempotency key makes repeated requests safe after ambiguous timeouts."
+      ]
+    ]
+  ],
+  [
+    "Restore stable service routing",
+    "A rollout leaves running Pods unable to serve requests, and a client uses changing Pod IPs. Repair readiness and route through a stable endpoint.",
+    [
+      [
+        "pcd-q-0057",
+        "Pod readiness check",
+        "mark every running pod ready",
+        "probe application readiness",
+        "use liveness as readiness",
+        "Running status does not prove the app can serve.",
+        "Readiness controls whether a Pod receives Service traffic."
+      ]
+    ]
+  ],
+  [
+    "Fix private service access",
+    "A private Cloud Run receiver rejects a trusted queue caller. Grant invocation to the caller while keeping downstream access with the receiver identity.",
+    [
+      [
+        "pcd-q-0042",
+        "Caller permission",
+        "grant caller project Owner",
+        "Cloud Run Invoker for caller",
+        "grant Invoker to unrelated runtime",
+        "Authorize the principal that sends the request.",
+        "The caller needs the Invoker role to call a private service."
+      ]
+    ]
+  ],
+  [
+    "Harden a container release",
+    "A tested image is ready for production, but tags can move and credentials should not enter the build. Pin content and restrict build inputs.",
+    [
+      [
+        "pcd-q-0031",
+        "Deployment image reference",
+        "mutable release tag",
+        "immutable image digest",
+        "latest tag",
+        "Deploy the exact image that passed validation.",
+        "A digest identifies the tested image content."
+      ],
+      [
+        "pcd-q-0035",
+        "Build context contents",
+        "credentials and test data",
+        "only required source files",
+        "entire developer home directory",
+        "Inspect what the builder can package.",
+        "A controlled build context excludes unnecessary files and credentials."
+      ]
+    ]
+  ],
+  [
+    "Scale the Kubernetes service",
+    "The workload has a slow startup and needs safe automatic scaling. Configure startup protection and make CPU targets measurable.",
+    [
+      [
+        "pcd-q-0050",
+        "Startup probe behavior",
+        "restart before model load completes",
+        "delay other probes until startup succeeds",
+        "mark ready immediately",
+        "Protect the known initialization period.",
+        "A startup probe delays readiness and liveness checks until startup succeeds."
+      ],
+      [
+        "pcd-q-0052",
+        "Container CPU request",
+        "omit CPU requests",
+        "set a measured CPU request",
+        "set request to zero",
+        "Utilization needs a declared baseline.",
+        "HPA CPU utilization targets depend on resource requests."
+      ]
+    ]
+  ],
+  [
+    "Ship an event driven order service",
+    "An order event triggers a handler and downstream processing. Keep upload requests independent, tolerate redelivery, and let separate teams process their own copy.",
+    [
+      [
+        "pcd-q-0043",
+        "Object event delivery",
+        "wait for upload request to finish processing",
+        "route through Eventarc",
+        "poll the bucket from each client",
+        "Decouple event handling from the upload response.",
+        "Eventarc routes supported events to destinations."
+      ],
+      [
+        "pcd-q-0059",
+        "Redelivery handling",
+        "apply every delivery as new",
+        "deduplicate with stable event ID",
+        "discard all retried messages",
+        "Assume a message can be delivered again after a timeout.",
+        "Stable event IDs let consumers handle redelivery safely."
+      ],
+      [
+        "pcd-q-0060",
+        "Independent consumer state",
+        "share one subscription across independent groups",
+        "one subscription per consumer group",
+        "publish only to first consumer",
+        "Give each group its own delivery and backlog state.",
+        "Each independent consumer needs its own subscription."
+      ],
+      [
+        "pcd-q-0062",
+        "Session state storage",
+        "write only to instance filesystem",
+        "use durable external storage",
+        "keep state in process memory",
+        "Instances can stop or scale in.",
+        "Cloud Run local writes are not durable storage."
+      ]
+    ]
+  ]
+]

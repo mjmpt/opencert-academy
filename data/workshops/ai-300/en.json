@@ -1,0 +1,137 @@
+[
+  [
+    "Restore the deployment path",
+    "A private training job cannot pull approved packages or reach its storage target. Restore only the required outbound paths and keep broad internet egress blocked.",
+    [
+      [
+        "ai300-q-0011",
+        "Storage private endpoint",
+        "No storage private endpoint",
+        "PrivateEndpoint for ADLS Gen2 dfs",
+        "Public storage endpoint",
+        "Check the storage subresource used by the private connection.",
+        "The dfs private endpoint provides managed private access to ADLS Gen2."
+      ]
+    ]
+  ],
+  [
+    "Keep the image warm",
+    "A large model deployment repeatedly restarts before loading completes. Keep health checks from restarting a still-starting container.",
+    [
+      [
+        "ai300-q-0024",
+        "Probe startup delay",
+        "Short initial delay",
+        "Longer initial_delay for liveness and readiness",
+        "Disable all probes permanently",
+        "Allow the model initialization time before probes begin.",
+        "A longer delay lets init load the model before health checks run."
+      ]
+    ]
+  ],
+  [
+    "Fix the feature timeline",
+    "A training set includes feature values recorded after each event. Correct the retrieval so each row uses only information available at event time.",
+    [
+      [
+        "ai300-q-0019",
+        "Feature join mode",
+        "Latest value regardless of event time",
+        "Point-in-time join on observation timestamp",
+        "Join by entity without timestamp",
+        "Use the event timestamp as the temporal boundary.",
+        "Point-in-time retrieval selects values at or before each observation."
+      ]
+    ]
+  ],
+  [
+    "Make promotion reviewable",
+    "The team needs repeatable infrastructure changes and a safe model rollout. Preview the infrastructure plan and observe new traffic without changing responses.",
+    [
+      [
+        "ai300-q-0009",
+        "Infrastructure change review",
+        "Deploy immediately without preview",
+        "Run resource group what-if",
+        "Delete and recreate the group",
+        "Inspect predicted resource changes before applying.",
+        "What-if reports expected creations, updates, and deletions without changes."
+      ],
+      [
+        "ai300-q-0025",
+        "Initial green traffic",
+        "Send all requests to green",
+        "Mirror 15 percent to green",
+        "Route 15 percent responses from green",
+        "Start with copied requests while blue serves responses.",
+        "Mirroring sends an asynchronous copy and keeps blue serving callers."
+      ]
+    ]
+  ],
+  [
+    "Protect production signals",
+    "A release must retain rollback options and produce trustworthy monitoring data. Keep the stable deployment serving users while capturing correlated inputs and outputs.",
+    [
+      [
+        "ai300-q-0026",
+        "Rollback traffic allocation",
+        "Blue 0 percent, green 100 percent",
+        "Blue 100 percent, green 0 percent",
+        "Delete green before checking logs",
+        "Restore all response traffic to the healthy blue deployment.",
+        "Blue can serve production while green remains available for diagnosis."
+      ],
+      [
+        "ai300-q-0028",
+        "Prediction correlation",
+        "Collect inputs and outputs independently",
+        "Pass input correlation context to output collection",
+        "Use separate IDs for inputs and predictions",
+        "Carry the input context into output collection.",
+        "Shared context matches each prediction to its input."
+      ]
+    ]
+  ],
+  [
+    "Launch a governed model service",
+    "A new team needs to evaluate models, deploy a stable endpoint, and investigate quality changes. Configure scoped access and monitoring that works before labels arrive.",
+    [
+      [
+        "ai300-q-0031",
+        "Team role",
+        "Subscription owner",
+        "Azure AI User at project scope",
+        "Reader only",
+        "Grant model work within the assigned project boundary.",
+        "Azure AI User supports agent, evaluation, and model use in scope."
+      ],
+      [
+        "ai300-q-0040",
+        "Model upgrade policy",
+        "Automatic latest snapshot",
+        "NoAutoUpgrade",
+        "Upgrade every deployment daily",
+        "Keep the deployment pinned until a version is validated.",
+        "NoAutoUpgrade prevents automatic snapshot changes."
+      ],
+      [
+        "ai300-q-0027",
+        "Drift signal selection",
+        "Require delayed labels for every drift check",
+        "Use input, quality, prediction, or attribution drift",
+        "Monitor only labeled accuracy",
+        "Select signals based on collected production data.",
+        "These drift monitors do not require delayed ground truth labels."
+      ],
+      [
+        "ai300-q-0030",
+        "Retraining gate",
+        "Retrain on any drift alert",
+        "Require clean data quality or approval before retraining",
+        "Ignore data quality and retrain nightly",
+        "Prevent suspect upstream data from entering retraining.",
+        "A quality gate blocks corrupt data while alerts still notify operators."
+      ]
+    ]
+  ]
+]

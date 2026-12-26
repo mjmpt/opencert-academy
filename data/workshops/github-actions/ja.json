@@ -1,0 +1,137 @@
+[
+  [
+    "検証を権限なしで実行する",
+    "Pull request の workflow で、コントリビューターが管理するコードを実行します。Pull request と main への push の両方を検証し、デプロイ権限は与えない条件で変更を受け入れてください。",
+    [
+      [
+        "ghactions-q-0001",
+        "検証のトリガー",
+        "push のみ",
+        "pull_request と main への push",
+        "pull_request_target",
+        "提案された変更を確認するイベントを使い、main ブランチの更新イベントも追加します。",
+        "2つのトリガーで提案時とマージ後の変更を検証できます。読み取り専用の権限により、検証で使えるアクセスを制限できます。"
+      ]
+    ]
+  ],
+  [
+    "リリースファイルを引き渡す",
+    "パッケージ作成ジョブは成功しましたが、新しい runner で動く依存先の publish ジョブからバイナリが見つかりません。ビルドの出力をそのまま publish ジョブに渡してください。",
+    [
+      [
+        "ghactions-q-0008",
+        "バイナリの引き渡し",
+        "ビルド runner から dist/agent を読む",
+        "バイナリを artifact として upload し、download する",
+        "needs: build でファイルも共有されると考える",
+        "ジョブの実行順だけでは runner 上のファイルは引き継がれません。ファイルを明示的に渡します。",
+        "artifact を使うと、別々の runner で動くジョブ間でファイルを転送できます。"
+      ]
+    ]
+  ],
+  [
+    "信頼できないタイトルを分離する",
+    "レポートのステップで、コントリビューターが指定した pull request のタイトルを shell コマンドに挿入しています。レポートの内容を保ちつつ、タイトルが shell コードとして実行されないようにしてください。",
+    [
+      [
+        "ghactions-q-0023",
+        "タイトルの入力",
+        "タイトルを run script の本文に直接展開する",
+        "環境変数で渡して値を検証する",
+        "Base64 でエンコードし、復号したテキストを実行する",
+        "入力値を script のソースから分離してから使います。",
+        "環境変数を使うと、信頼できない値から shell のソースを組み立てずに済み、検証によって使い方も制限できます。"
+      ]
+    ]
+  ],
+  [
+    "リリースを制御し、状況を診断する",
+    "リリースには独立した lint と test のジョブがあります。パッケージ作成はテスト完了後に行い、テスト失敗後も診断レポートを実行する必要があります。パッケージ作成のゲートは維持してください。",
+    [
+      [
+        "ghactions-q-0007",
+        "パッケージの依存関係",
+        "needs: lint",
+        "needs: test",
+        "needs: diagnostic",
+        "パッケージを合格と判断する結果に依存させます。",
+        "test への依存関係でパッケージ作成を制御できます。明示的なステータス条件を使えば診断も実行できます。"
+      ],
+      [
+        "ghactions-q-0009",
+        "診断の条件",
+        "success()",
+        "always()",
+        "failure() && cancelled()",
+        "test が失敗した後もレポートできる条件を選びます。",
+        "失敗後に実行する明示的な条件を使うと、デプロイのゲートを変えずにレポートを実行できます。"
+      ]
+    ]
+  ],
+  [
+    "互換性検証を漏れなく実行する",
+    "リリースの matrix には、サポート対象のビルドが12個あります。runner pool は一度に3つまで処理でき、どれか1つが失敗してもすべてのプラットフォームの結果が必要です。",
+    [
+      [
+        "ghactions-q-0124",
+        "matrix ジョブの同時実行数",
+        "max-parallel: 12",
+        "max-parallel: 3",
+        "max-parallel: 1",
+        "runner pool が安全に処理できる上限を設定します。",
+        "同時実行数の上限は、組み合わせを削除せずに matrix ジョブの並行実行を制限します。"
+      ],
+      [
+        "ghactions-q-0125",
+        "失敗時の動作",
+        "fail-fast: true",
+        "fail-fast: false",
+        "continue-on-error: true",
+        "ほかの matrix 項目も実行し、それぞれの失敗を報告できるようにします。",
+        "fail-fast を無効にすると、互換性検証のすべての結果を得られます。"
+      ]
+    ]
+  ],
+  [
+    "追跡可能で最小権限の artifact をリリースする",
+    "リリース workflow で agent をビルドして publish ジョブに渡し、検証後にのみ cloud access を使います。公開ファイルとその由来を一致させ、cloud credentials は短期間だけ有効にしてください。",
+    [
+      [
+        "ghactions-q-0032",
+        "ビルド出力の転送",
+        "publish ジョブで archive を再ビルドする",
+        "build ジョブの artifact を download する",
+        "build runner の workspace を読む",
+        "合格したビルドで作られたファイルを引き継ぎます。",
+        "artifact を使うと、ジョブ間で同じファイルを維持できます。"
+      ],
+      [
+        "ghactions-q-0118",
+        "attestation の対象",
+        "最初のビルドを attest してから、再ビルドしたファイルを公開する",
+        "公開する最終ファイルを attest する",
+        "workflow log のみを attest する",
+        "provenance の対象とリリースファイルを同一にします。",
+        "デプロイするファイルを attest すると、artifact と provenance の関係を維持できます。"
+      ],
+      [
+        "ghactions-q-0109",
+        "cloud credential",
+        "repository secrets に恒久的な cloud key を保存する",
+        "provider の検証を受ける OIDC identity token を使う",
+        "組織全体で共有する password を使う",
+        "workflow の identity を使って、一時的な provider access を要求します。",
+        "provider が設定済みの claims を検証すると、OIDC で短期間有効な cloud access を取得できます。"
+      ],
+      [
+        "ghactions-q-0105",
+        "信頼できない入力の検証権限",
+        "タイトルの検証処理に deployment credentials を渡す",
+        "信頼できない入力の検証を deployment credentials なしで実行する",
+        "すべてのジョブに contents と packages の write 権限を与える",
+        "コントリビューターの入力を処理する作業を、権限のあるリリース作業から分離します。",
+        "信頼できない入力の検証を特権のあるデプロイから分けると、利用可能な権限を減らせます。"
+      ]
+    ]
+  ]
+]

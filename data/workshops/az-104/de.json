@@ -1,0 +1,137 @@
+[
+  [
+    "Fehlende Rollenzuweisung",
+    "Ein Bereitstellungsoperator kann Ressourcen aktualisieren, aber einem Teammitglied nicht den benötigten Zugriff gewähren. Lege eine Rolle fest, die die erforderliche Verwaltung erlaubt, und halte die im Ticket festgelegte Grenze ein.",
+    [
+      [
+        "az104-q-0005",
+        "Rolle des Operators",
+        "Contributor",
+        "User Access Administrator",
+        "Reader",
+        "Prüfe, ob die Aufgabe das Erstellen von Rollenzuweisungen umfasst.",
+        "Contributor verwaltet Ressourcen, kann aber keine Rollen zuweisen."
+      ]
+    ]
+  ],
+  [
+    "Unerwartetes Löschen einer Ressource",
+    "Bei einer routinemäßigen Bereinigung ging eine geschützte Produktionsressource verloren. Verhindere das Löschen, während normale Lese- und Aktualisierungsvorgänge möglich bleiben.",
+    [
+      [
+        "az104-q-0009",
+        "Ressourcensperre",
+        "Keine Sperre",
+        "CanNotDelete",
+        "ReadOnly",
+        "Wähle eine Sperre, die das Entfernen verhindert, Änderungen aber zulässt.",
+        "CanNotDelete verhindert das Löschen, lässt Lesen und Ändern jedoch zu."
+      ]
+    ]
+  ],
+  [
+    "Fehlende Kostenkennzeichnungen",
+    "Neue Ressourcen werden ohne das Finance-Tag erstellt, sodass Berichte ihr Kostenzentrum nicht erfassen. Weise künftigen Ressourcen im verwalteten Bereich den erforderlichen Wert zu.",
+    [
+      [
+        "az104-q-0010",
+        "Erzwingung des CostCenter-Tags",
+        "Keine Policy",
+        "Modify-Policy zum Übernehmen des Tags",
+        "Nur Audit",
+        "Wähle eine Erzwingungsaktion, die das fehlende Tag ergänzt.",
+        "Azure Policy kann mit Modify ein Tag für Ressourcen übernehmen."
+      ]
+    ]
+  ],
+  [
+    "Kontrollierter Blobzugriff",
+    "Ein Partner benötigt vorübergehend Lesezugriff auf einen Blob. Richte eine begrenzte Berechtigung ein und ermögliche deren spätere Verwaltung.",
+    [
+      [
+        "az104-q-0013",
+        "Zugriffsmethode für Partner",
+        "Kontoschlüssel",
+        "Schreibgeschützte SAS für den Blob",
+        "Besitzer des Speicherkontos",
+        "Beschränke die Berechtigung auf die benötigte Ressource und Berechtigung.",
+        "Eine SAS gewährt für eine festgelegte Zeit eingeschränkte Berechtigungen für bestimmte Ressourcen."
+      ],
+      [
+        "az104-q-0014",
+        "SAS-Widerrufskontrolle",
+        "SAS nur mit Kontoschlüssel signiert",
+        "Service SAS mit gespeicherter Zugriffsrichtlinie",
+        "Öffentlicher Containerzugriff",
+        "Wähle die Option, mit der ein Administrator die Berechtigung über eine Policy widerrufen kann.",
+        "Durch Ändern oder Löschen der gespeicherten Zugriffsrichtlinie kann ihre Service SAS widerrufen werden."
+      ]
+    ]
+  ],
+  [
+    "Wiederherstellung regionalen Speichers",
+    "Ein Speicherkonto muss Daten nach einem regionalen Ausfall weiterhin lesbar halten. Konfiguriere Replikation mit Lesezugriff auf die sekundäre Region und sichere frühere Blobinhalte nach Überschreibungen.",
+    [
+      [
+        "az104-q-0017",
+        "Speicherredundanz",
+        "LRS",
+        "RA-GRS",
+        "ZRS",
+        "Wähle eine Redundanz mit lesbarer sekundärer Region.",
+        "Read-access-geo-redundante Optionen replizieren in eine gekoppelte Region und erlauben dort Lesezugriffe."
+      ],
+      [
+        "az104-q-0023",
+        "Wiederherstellung nach Blobüberschreibung",
+        "Versionierung deaktiviert",
+        "Blobversionierung aktiviert",
+        "Nur Archivebene",
+        "Aktiviere die Funktion, die frühere Inhalte nach dem Überschreiben bewahrt.",
+        "Die Blobversionierung speichert nach Überschreibungen automatisch frühere Versionen."
+      ]
+    ]
+  ],
+  [
+    "Aufbewahrung und Bereitstellungsübergabe",
+    "Ein Team vereinheitlicht die Speicheraufbewahrung und wiederholbare Infrastruktur-Bereitstellungen. Verschiebe alte Blobs anhand ihres Alters und stelle sicher, dass die Bereitstellungsvorlage umgebungsspezifische Werte vorgibt, ohne andere Ressourcen zu entfernen.",
+    [
+      [
+        "az104-q-0022",
+        "Blob-Lifecycle-Regel",
+        "Alle Blobs sofort verschieben",
+        "Ebenen verschieben und nach Alter löschen",
+        "Beim Upload löschen",
+        "Verwende altersbasierte Lifecycle-Aktionen für die Aufbewahrung.",
+        "Lifecycle-Regeln verschieben Blobs zwischen Ebenen und löschen sie abhängig von ihrem Alter."
+      ],
+      [
+        "az104-q-0025",
+        "Bereitstellungsmodus der Vorlage",
+        "Complete",
+        "Incremental",
+        "Nur Validierung",
+        "Verhindere das Löschen von Ressourcen, die in der Vorlage fehlen.",
+        "Der Incremental-Modus wendet die Vorlage an, ohne andere Ressourcen der Ressourcengruppe zu löschen."
+      ],
+      [
+        "az104-q-0027",
+        "Bereitstellungsparameter",
+        "Jeden Umgebungswert fest codieren",
+        "Bei der Bereitstellung angegebene Parameter",
+        "Ressourcennamen als Werte verwenden",
+        "Halte umgebungsabhängige Werte außerhalb des Vorlagentexts.",
+        "Parameter liefern Werte, die sich je Bereitstellung ändern."
+      ],
+      [
+        "az104-q-0028",
+        "Platzierung für Verfügbarkeit",
+        "Alle Instanzen in einer Zone",
+        "Instanzen über Verfügbarkeitszonen verteilen",
+        "Instanzen in verschiedenen Regionen platzieren",
+        "Wähle getrennte Rechenzentren innerhalb derselben Region, um Ausfälle einer Zone abzufangen.",
+        "Verfügbarkeitszonen sind physisch getrennte Rechenzentren innerhalb einer Region."
+      ]
+    ]
+  ]
+]

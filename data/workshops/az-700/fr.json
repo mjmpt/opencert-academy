@@ -1,0 +1,137 @@
+[
+  [
+    "Résoudre un nom privé",
+    "La migration d’une base de données est terminée, mais la VM de l’application ne résout toujours pas le nom privé de la base. Rétablissez la résolution privée et vérifiez que la VM peut interroger la zone.",
+    [
+      [
+        "az700-q-0005",
+        "Lien de zone DNS privée",
+        "Aucun lien vers app-vnet",
+        "Lier app-vnet et conserver l’enregistrement A de la base de données",
+        "Lier uniquement le VNet de test sans rapport",
+        "Vérifiez quels VNets peuvent utiliser la zone.",
+        "Un VNet lié peut résoudre les enregistrements de la zone privée lorsque l’enregistrement existe."
+      ]
+    ]
+  ],
+  [
+    "Rétablir la route d’inspection",
+    "Après la reconstruction d’un subnet, le trafic sortant contourne l’appliance d’inspection. Rétablissez la route par défaut prévue et vérifiez les routes effectives de la VM.",
+    [
+      [
+        "az700-q-0010",
+        "Association de la table de routage",
+        "Non associée au subnet de charge de travail",
+        "Associer au subnet de charge de travail",
+        "Associer au subnet de base de données",
+        "Une table de routage n’a aucun effet sur un subnet tant qu’elle ne lui est pas associée.",
+        "L’association applique l’UDR au subnet de charge de travail. Les routes effectives permettent de confirmer le résultat."
+      ]
+    ]
+  ],
+  [
+    "Réparer le probe du backend",
+    "Après une mise en production, tous les backends de l’API sont déclarés non sains. Le service écoute en HTTPS sur le port 8443 et indique qu’il est prêt à l’adresse `/ready`. Adaptez le probe au service.",
+    [
+      [
+        "az700-q-0038",
+        "Protocole, port et chemin du probe",
+        "HTTP, 80, /",
+        "HTTPS, 8443, /ready",
+        "HTTPS, 443, /health",
+        "Utilisez le listener du backend et son véritable endpoint de disponibilité.",
+        "Un probe sur le bon port HTTPS et le bon chemin de disponibilité peut évaluer correctement l’état du backend."
+      ]
+    ]
+  ],
+  [
+    "Préparer une migration web progressive",
+    "Déplacez progressivement le trafic de la boutique en ligne vers Azure tout en gardant l’endpoint historique disponible pour un retour arrière. Configurez l’orientation DNS et le contrôle d’état pour un déploiement mesuré.",
+    [
+      [
+        "az700-q-0034",
+        "Méthode de routage Traffic Manager",
+        "Priorité",
+        "Pondéré",
+        "Performance",
+        "Choisissez la méthode qui permet aux deux endpoints sains de recevoir des parts de trafic contrôlées.",
+        "Le routage pondéré permet de déplacer progressivement les réponses DNS entre les endpoints disponibles."
+      ],
+      [
+        "az700-q-0036",
+        "Surveillance de l’endpoint principal",
+        "Aucune surveillance configurée",
+        "Activer la surveillance des endpoints",
+        "Désactiver la surveillance et réduire le TTL",
+        "Le service a besoin d’un signal de santé avant de cesser de renvoyer un endpoint principal en panne.",
+        "La surveillance détecte la panne d’un endpoint. La mise en cache DNS peut toutefois retarder le changement côté client."
+      ]
+    ]
+  ],
+  [
+    "Publier un service partenaire privé",
+    "Une équipe plateforme expose un service interne à un VNet partenaire sans peering. Le fournisseur doit approuver la connexion et le partenaire doit y accéder en privé.",
+    [
+      [
+        "az700-q-0045",
+        "Frontend du fournisseur",
+        "Public Load Balancer",
+        "Standard Load Balancer",
+        "Basic Load Balancer",
+        "Vérifiez quel type de frontend prend en charge un service Private Link.",
+        "Un service Private Link expose un service fournisseur placé derrière un Standard Load Balancer."
+      ],
+      [
+        "az700-q-0046",
+        "État de la connexion du consommateur",
+        "Approbation en attente",
+        "Approuvée",
+        "Rejetée",
+        "Une connexion créée n’est pas utilisable tant qu’elle attend une action du fournisseur.",
+        "L’approbation du fournisseur active une connexion qui requiert une approbation manuelle."
+      ]
+    ]
+  ],
+  [
+    "Protéger le chemin du service",
+    "Une application publique utilise Front Door et une gateway régionale pour deux origines. Gardez les fichiers statiques réactifs, protégez les données de compte et empêchez tout accès direct qui contournerait le point d’entrée prévu.",
+    [
+      [
+        "az700-q-0043",
+        "Mise en cache de l’API authentifiée",
+        "Mettre en cache les réponses de l’API de compte",
+        "Désactiver la mise en cache pour la route d’API authentifiée",
+        "Mettre en cache les réponses de l’API pendant 24 heures",
+        "Ne partagez pas les réponses qui dépendent de l’utilisateur connecté.",
+        "Séparez les routes statiques et dynamiques et évitez de mettre en cache les endpoints d’API authentifiés."
+      ],
+      [
+        "az700-q-0059",
+        "Accès public à l’origine",
+        "Le listener public direct reste ouvert",
+        "Limiter l’accès à l’origine au chemin Front Door prévu",
+        "Ajouter un second listener public",
+        "Vérifiez si les clients peuvent contourner le chemin edge prévu.",
+        "La restriction de l’accès direct à l’origine empêche le contournement du chemin de contrôle prévu."
+      ],
+      [
+        "az700-q-0058",
+        "Mode d’évaluation du WAF",
+        "Prévention pendant le réglage initial",
+        "Détection pendant l’évaluation",
+        "Désactivé pendant l’évaluation",
+        "Commencez par observer les correspondances tout en laissant passer les requêtes légitimes.",
+        "Le mode détection journalise les requêtes correspondantes et les laisse continuer."
+      ],
+      [
+        "az700-q-0041",
+        "Motifs de route Front Door",
+        "/api/* uniquement",
+        "/catalog/* vers le stockage et /api/* vers l’application",
+        "/* vers l’origine de stockage",
+        "Associez chaque famille de chemins au groupe d’origines prévu.",
+        "Les motifs de chemin permettent à une route d’envoyer les requêtes du catalogue et de l’API vers des origines distinctes."
+      ]
+    ]
+  ]
+]

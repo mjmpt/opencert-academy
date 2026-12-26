@@ -1,0 +1,137 @@
+[
+  [
+    "Supplier record tampering",
+    "Several supplier bank details changed without approval, but no data left the company. Restore confidence in the record trail.",
+    [
+      [
+        "cbr-q-0001",
+        "Integrity control",
+        "Allow edits without a review trail",
+        "Require approved changes and retain audit records",
+        "Encrypt the database and skip change logs",
+        "Focus on detecting and preventing unauthorized edits.",
+        "Approval and audit trails protect data integrity."
+      ]
+    ]
+  ],
+  [
+    "Blind spot on devices",
+    "The SOC has no host agents on infusion pumps and badge readers. Keep their network activity visible without installing software.",
+    [
+      [
+        "cbr-q-0003",
+        "Device monitoring",
+        "Deploy endpoint agents to every device",
+        "Use network sensors with flow and NAC data",
+        "Disable monitoring for unmanaged devices",
+        "Choose a method that works when devices cannot run software.",
+        "Agentless monitoring can use network sensors, NetFlow, and NAC data."
+      ]
+    ]
+  ],
+  [
+    "Encrypted traffic review",
+    "A new alert reports unusual outbound traffic, but payloads are encrypted. Preserve a useful investigation record without claiming to see content.",
+    [
+      [
+        "cbr-q-0015",
+        "Network evidence",
+        "Record decrypted URLs as observed facts",
+        "Record addresses, ports, timing, and volume",
+        "Discard the flow because payload is hidden",
+        "Separate visible metadata from encrypted content.",
+        "Encryption hides payloads while network metadata remains visible."
+      ]
+    ]
+  ],
+  [
+    "Phishing alert workflow",
+    "Analysts repeat the same mailbox checks and cleanup for every phishing alert. Reduce handling time while retaining a ticket for each case.",
+    [
+      [
+        "cbr-q-0004",
+        "Alert response",
+        "Ask each analyst to repeat the checks manually",
+        "Use a SOAR playbook to enrich, remove copies, and open a ticket",
+        "Close alerts after sender reputation lookup",
+        "Which platform runs repeatable response actions?",
+        "SOAR playbooks can enrich alerts, delete email copies, and open tickets."
+      ],
+      [
+        "cbr-q-0021",
+        "Detection coverage",
+        "Keep signature alerts as the only detection",
+        "Add behavioral and statistical detection",
+        "Block all mail with attachments",
+        "Account for changed or previously unseen malware.",
+        "Signatures can miss new variants, so behavior and statistics add coverage."
+      ]
+    ]
+  ],
+  [
+    "Prioritize exposed findings",
+    "Two servers share a critical flaw. One is internet-facing and actively targeted, while the other sits in an isolated lab. Set a defensible triage order.",
+    [
+      [
+        "cbr-q-0008",
+        "Risk priority",
+        "Treat both findings as equal because severity matches",
+        "Prioritize the exposed actively targeted server",
+        "Prioritize the isolated lab server first",
+        "Include threat likelihood and impact in the comparison.",
+        "Exposure and active exploitation raise the likelihood component of risk."
+      ],
+      [
+        "cbr-q-0013",
+        "CVSS record",
+        "AV:L, PR:H, UI:R, low impact",
+        "AV:N, AC:L, PR:N, UI:N, high impact",
+        "AV:N, AC:H, PR:H, UI:R, low impact",
+        "Record the supplied unauthenticated network attack characteristics.",
+        "These metrics describe a network reachable, low complexity attack with no privileges or user interaction."
+      ]
+    ]
+  ],
+  [
+    "Contain and scope the incident",
+    "A server shows regular outbound bursts to a new destination, and the team must investigate the affected host and keep responders coordinated. Restrict reach and record ownership.",
+    [
+      [
+        "cbr-q-0017",
+        "Traffic triage",
+        "Treat regular outbound bursts as routine backup without checking",
+        "Investigate unusual outbound volume to a new destination",
+        "Ignore volume and review only inbound traffic",
+        "Look at destination novelty, timing, and outbound volume together.",
+        "Large unusual outbound transfers can indicate exfiltration."
+      ],
+      [
+        "cbr-q-0019",
+        "Flow correlation",
+        "Use source and destination IP only",
+        "Record both addresses, both ports, and protocol",
+        "Record destination port and hostname only",
+        "Capture the complete flow tuple before correlating logs.",
+        "The 5-tuple identifies both endpoints, ports, and transport protocol."
+      ],
+      [
+        "cbr-q-0020",
+        "Host attribution",
+        "Map public source port without timestamp",
+        "Correlate public source port and time with NAT, then DHCP or EDR",
+        "Search DHCP by destination port",
+        "Use the translation record to recover the internal endpoint.",
+        "NAT time and public port map to an internal address and port, then host data names the device."
+      ],
+      [
+        "cbr-q-0025",
+        "Long-window flow record",
+        "Store full packet captures indefinitely for every flow",
+        "Retain compact NetFlow records with endpoints, bytes, and times",
+        "Keep only destination hostnames",
+        "Select a compact record suited to long time ranges.",
+        "NetFlow retains useful flow summaries without storing full packets."
+      ]
+    ]
+  ]
+]

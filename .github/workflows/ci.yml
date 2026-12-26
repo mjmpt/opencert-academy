@@ -46,6 +46,7 @@ jobs:
       - name: Dashboard calculations
         run: |
           TZ=UTC node tools/dashboard.test.cjs
+          node tools/roadmaps.test.cjs
           TZ=America/Los_Angeles node tools/dashboard.test.cjs
       - name: Checks
         run: sh app/scan.sh

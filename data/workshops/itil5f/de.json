@@ -1,0 +1,137 @@
+[
+  [
+    "Übergabe verbessern",
+    "Der neue Übergabeservice eines Krankenhauses besteht die technischen Prüfungen, doch das Personal führt weiterhin Papiernotizen und verliert an jedem Bett Zeit. Sorgen Sie vor dem nächsten Stations-Rollout für Akzeptanz.",
+    [
+      [
+        "itil-q-0020",
+        "Verbesserungsschwerpunkt",
+        "Weitere Gerätefunktionen hinzufügen",
+        "Gemeinsame Anmeldung und Arbeitsabläufe prüfen",
+        "Rollout abschließen, weil die Softwaretests bestanden wurden",
+        "Berücksichtigen Sie neben der Technik auch die Auswirkungen auf Menschen und Prozesse.",
+        "Die vier Dimensionen zeigen, warum funktionierende Technik die angestrebten Ergebnisse dennoch verfehlen kann."
+      ]
+    ]
+  ],
+  [
+    "Servicekreislauf wiederherstellen",
+    "Ein aktiver Anmeldeservice beeinträchtigt das Ergebnis, das er verbessern sollte. Der Serviceverantwortliche muss die Erkenntnisse an die passende Lifecycle-Aktivität weiterleiten.",
+    [
+      [
+        "itil-q-0026",
+        "Lifecycle-Reaktion",
+        "Bis zur jährlichen Überprüfung weiterbetreiben",
+        "Feedback an Erkundung und Design zurückführen",
+        "Betrieb als letzte Lifecycle-Phase behandeln",
+        "Nutzen Sie aktuelles Feedback, um das Angebot erneut zu prüfen.",
+        "Lifecycle-Aktivitäten werden wiederholt, wenn Erkenntnisse aus dem Betrieb ein Problem zeigen."
+      ]
+    ]
+  ],
+  [
+    "Lieferantenrisiko eskalieren",
+    "Ein Lieferantenvorfall verletzt zwei Verträge. Die Teams warteten, weil niemand wusste, wer entscheiden darf oder wann eskaliert werden muss. Legen Sie vor der nächsten Überprüfung eine klare Kontrolle fest.",
+    [
+      [
+        "itil-q-0049",
+        "Entscheidungskontrolle",
+        "Ein weiteres Status-Dashboard hinzufügen",
+        "Entscheidungsverantwortliche und Eskalationsschwellen festlegen",
+        "Jedes Team unabhängig entscheiden lassen",
+        "Legen Sie Zuständigkeiten und Eskalationsbedingungen ausdrücklich fest.",
+        "Governance legt fest, wer entscheidet und wann Probleme eskaliert werden."
+      ]
+    ]
+  ],
+  [
+    "Sicheren Übergang vorbereiten",
+    "Ein getesteter Service steht kurz vor dem Go-live. Bei der Bereitschaftsprüfung zeigt sich, dass das Supportpersonal nicht geschult und der Rollback nicht getestet ist. Das Gremium benötigt Nachweise, bevor es die Veröffentlichung freigibt.",
+    [
+      [
+        "itil-q-0035",
+        "Bereitschaftsentscheidung",
+        "Fortfahren, weil die Build-Tests bestanden wurden",
+        "Übergang zurückhalten, bis Schulung und Rollback bereit sind",
+        "Bereitschaftsprüfungen überspringen und Vorfälle überwachen",
+        "Prüfen Sie, ob der Live-Support sicher übernehmen kann.",
+        "Übergangsprüfungen erkennen Risiken bei Bereitschaft und Rollback."
+      ],
+      [
+        "itil-q-0061",
+        "Servicekennzahlen",
+        "Nur abgeschlossene Aufgaben erfassen",
+        "Ausgangswert und Zielkennzahl für Ergebnisse festlegen",
+        "Den Lieferantenbenchmark als Erfolgsnachweis verwenden",
+        "Messen Sie das Ergebnis, bevor Sie die Änderung bewerten.",
+        "Für Verbesserungen müssen aktuelle Ergebnisse mit einem Ausgangswert verglichen werden."
+      ]
+    ]
+  ],
+  [
+    "KI-Betrieb ermöglichen",
+    "Ein Operations-Copilot sagt Fehler voraus und kann Services neu starten. Seine Vorhersagen sind manchmal falsch und Neustarts können sich wiederholen. Legen Sie sichere Betriebsbedingungen und eine Methode fest, aus Ergebnissen zu lernen.",
+    [
+      [
+        "itil-q-0071",
+        "Leitplanke für Automatisierung",
+        "Vollständige Automatisierung ohne Prüfung beibehalten",
+        "Schwellenwerte, stichprobenartige Prüfung, Audit und Zuständigkeit für Übersteuerungen festlegen",
+        "Alle Überwachung deaktivieren",
+        "Richten Sie die Aufsicht nach den Auswirkungen einer falschen Aktion aus.",
+        "Leitplanken und klare Zuständigkeit für Übersteuerungen begrenzen riskante automatisierte Aktionen."
+      ],
+      [
+        "itil-q-0072",
+        "Entscheidungsbefugnisse für KI",
+        "Jede Prompt-Änderung zentral genehmigen",
+        "Richtlinien für Risiken, Verantwortliche und Nachweisanforderungen festlegen",
+        "Jedes Team KI ohne Register nutzen lassen",
+        "Sorgen Sie für klare Rechenschaftspflicht und risikobasierte Kontrollen.",
+        "KI-Governance steuert und kontrolliert die Nutzung durch Richtlinien und Nachweise."
+      ]
+    ]
+  ],
+  [
+    "Anmeldeablauf verbessern",
+    "Die Beschwerden zur Anmeldung nehmen zu. Ein Team bildet den Serviceablauf ab und erwägt einen KI-Schreibassistenten. Machen Sie den Ablauf messbar, steuern Sie den Rollout angemessen und prüfen Sie, ob die Änderung die Ergebnisse für Verbraucher verbessert.",
+    [
+      [
+        "itil-q-0066",
+        "Ablaufkarte",
+        "Schritte ohne Zeitangaben oder Warteschlangen auflisten",
+        "Wartezeit, Bearbeitungszeit, Verantwortliche und Fehler erfassen",
+        "Prioritäten per Workshop-Abstimmung festlegen",
+        "Messen Sie den Ablauf, um Engpässe zu finden.",
+        "Eine hilfreiche Karte zeigt, wo Zeit verloren geht und wo Maßnahmen nötig sind."
+      ],
+      [
+        "itil-q-0073",
+        "KI-Fähigkeit",
+        "Nutzung ausweiten, weil die Tools bereit sind",
+        "Zuerst schwache Datenregeln und stichprobenartige Genauigkeitsprüfungen beheben",
+        "Vor der Fähigkeitsbewertung ein größeres Modell kaufen",
+        "Beheben Sie die schwächste Fähigkeit, bevor Sie das Risiko ausweiten.",
+        "Die Fähigkeitsbewertung sollte eine sichere Ausweitung leiten."
+      ],
+      [
+        "itil-q-0062",
+        "Verbesserungsnachweis",
+        "Nur abgeschlossene Maßnahmen zählen",
+        "Aktuelle Ergebnisse mit Ausgangswert und Ziel vergleichen",
+        "Den Erfolg bei Projektabschluss erklären",
+        "Nutzen Sie gemessene Ergebnisse, um festzustellen, ob eine Verbesserung eingetreten ist.",
+        "Abgeschlossene Maßnahmen beweisen keine verbesserten Verbraucherergebnisse."
+      ],
+      [
+        "itil-q-0036",
+        "Lifecycle-Verantwortung",
+        "Verantwortung mit der Bereitstellung beenden",
+        "Betrieb, Bereitstellung und Support mit Feedback zur Verbesserung fortführen",
+        "Support nach erfolgreichem Übergang einstellen",
+        "Verantwortung und Feedback nach dem Go-live beibehalten.",
+        "Erkenntnisse aus dem Live-Service fließen in kontinuierliche Verbesserung und künftige Neugestaltung ein."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Corrección de la entrega de auditoría",
+    "Falta una cuenta miembro nueva en el archivo central de incidentes. Restablece la cobertura de la organización y confirma la ruta de entrega antes de cerrar el ticket.",
+    [
+      [
+        "awsscs-q-0006",
+        "Alcance del trail",
+        "Trail de una sola cuenta",
+        "Trail de organización y varias regiones",
+        "Solo eventos de administración en una región",
+        "Incluye las cuentas miembro y las regiones habilitadas en el alcance del trail central.",
+        "Un trail de organización y varias regiones puede cubrir eventos de administración y cuentas miembro en las regiones habilitadas. Aun así, hay que validar la entrega."
+      ]
+    ]
+  ],
+  [
+    "Comprobación de la conexión de aislamiento",
+    "Un host EC2 sospechoso está en un grupo de aislamiento, pero sigue activa una conexión sospechosa ya establecida. Detén esa ruta y conserva la instancia para revisarla.",
+    [
+      [
+        "awsscs-q-0022",
+        "Control de conexiones existentes",
+        "Confiar solo en el grupo de seguridad modificado",
+        "Evaluar una network ACL restrictiva para el flujo existente",
+        "Reiniciar la instancia antes de recopilar pruebas",
+        "Los cambios en el grupo de seguridad no terminan las conexiones existentes que este rastrea. Evalúa un control a nivel de subred y su impacto.",
+        "Una network ACL puede bloquear una conexión existente. Ten en cuenta el impacto en toda la subred."
+      ]
+    ]
+  ],
+  [
+    "Corrección de la rotación de credenciales",
+    "Un equipo de bases de datos quiere programar un cambio de credenciales que actualice tanto el secreto almacenado como la base de datos de destino. Corrige el plan de almacenamiento actual.",
+    [
+      [
+        "awsscs-q-0061",
+        "Ciclo de vida de las credenciales",
+        "SecureString sin flujo de actualización de la base de datos",
+        "Flujo de rotación de Secrets Manager",
+        "Contraseña en un archivo de entorno de la aplicación",
+        "Usa un servicio de credenciales con un flujo de rotación coordinado con la base de datos.",
+        "Secrets Manager admite flujos de rotación que coordinan la credencial almacenada con el servicio de destino."
+      ]
+    ]
+  ],
+  [
+    "Cambio de acceso a la clave",
+    "Un rol de carga de trabajo debe leer un secreto protegido con una clave administrada por el cliente. La política del secreto permite el acceso, pero la recuperación se deniega.",
+    [
+      [
+        "awsscs-q-0062",
+        "Autorización de KMS",
+        "Conceder solo acceso al secreto",
+        "Permitir el uso pertinente de Secrets Manager y del solicitante en la autorización de la clave",
+        "Desactivar la protección de la clave",
+        "Para recuperar el secreto también se necesita autorización de KMS para descifrar la clave de datos.",
+        "Secrets Manager usa KMS, por lo que la autorización de la clave administrada por el cliente debe permitir el uso pertinente del servicio por parte del solicitante."
+      ],
+      [
+        "awsscs-q-0058",
+        "Acceso del rol a la clave",
+        "Permiso de IAM sin una política de clave que lo habilite",
+        "La política de clave permite directamente el rol o habilita la delegación de IAM",
+        "Eliminar la política de IAM del rol",
+        "Ambas capas de políticas deben permitir el uso de la clave, o la política de clave puede concederlo directamente.",
+        "Un permiso de IAM funciona solo si la política de clave habilita la delegación, salvo que la política de clave conceda el acceso directamente."
+      ]
+    ]
+  ],
+  [
+    "Implementación de controles organizativos",
+    "Un equipo de seguridad está implementando una nueva restricción organizativa y una base de referencia para las cuentas. Prueba la restricción de forma segura y luego despliega la base mediante la integración organizativa.",
+    [
+      [
+        "awsscs-q-0069",
+        "Destino de implementación de SCP",
+        "Asociar de inmediato a la raíz de la organización",
+        "Probar primero en una OU de prueba o en un grupo más pequeño",
+        "Omitir la revisión del uso del servicio",
+        "Comprueba los efectos en un ámbito limitado antes de aplicar una restricción amplia.",
+        "Probar el impacto de SCP antes de asociarlo a la raíz ayuda a evitar interrupciones en operaciones necesarias."
+      ],
+      [
+        "awsscs-q-0071",
+        "Implementación de la base de referencia",
+        "Crear manualmente un rol en cada cuenta",
+        "StackSets administrados por el servicio con acceso de confianza de Organizations",
+        "Desplegar desde una estación de trabajo con claves de larga duración",
+        "Usa la integración organizativa para aprovisionar los roles necesarios en las cuentas miembro.",
+        "Los StackSets administrados por el servicio se integran con Organizations y crean los roles de implementación necesarios."
+      ]
+    ]
+  ],
+  [
+    "Lanzamiento de una cuenta protegida",
+    "Una cuenta de carga de trabajo nueva debe cumplir la base de seguridad aprobada y su plantilla de almacenamiento debe fallar pronto si se omite el cifrado. Configura la gobernanza y las comprobaciones de despliegue.",
+    [
+      [
+        "awsscs-q-0067",
+        "Aprovisionamiento de la cuenta",
+        "Crear la cuenta fuera del flujo de la landing zone",
+        "Usar Control Tower Account Factory o la API",
+        "Invitar una cuenta no administrada y suponer que se aplican los controles",
+        "Aprovisiona mediante el flujo administrado de la landing zone para aplicar los controles configurados.",
+        "Account Factory o las API de Control Tower siguen el flujo administrado de aprovisionamiento de la organización."
+      ],
+      [
+        "awsscs-q-0073",
+        "Control de revisión de la plantilla",
+        "Revisión manual después del despliegue",
+        "Ejecutar comprobaciones de políticas de Guard en CI antes del despliegue",
+        "Depender solo de una revisión mensual de Config",
+        "Evalúa la plantilla durante la compilación para que sus autores vean la propiedad faltante antes del despliegue.",
+        "Guard puede evaluar la configuración JSON o YAML en una compilación automatizada antes del despliegue."
+      ],
+      [
+        "awsscs-q-0074",
+        "Control en tiempo de operación",
+        "Solo comprobación de CI",
+        "CloudFormation Hook en modo de advertencia y, tras la revisión, prevención",
+        "No hacer comprobaciones en las cuentas aprobadas",
+        "Usa una comprobación de recursos previa a la operación y observa los hallazgos antes de aplicar la prevención.",
+        "Los Hooks evalúan los recursos antes de las operaciones de stack y pueden emitir advertencias antes de activar la prevención."
+      ],
+      [
+        "awsscs-q-0002",
+        "Región de revisión de hallazgos",
+        "Revisar cada región vinculada por separado",
+        "Agregar los hallazgos de las regiones vinculadas en la región seleccionada",
+        "Suponer que los hallazgos solo se normalizan en las cuentas de origen",
+        "Centraliza los hallazgos de las regiones vinculadas para los analistas y usa la representación común de hallazgos.",
+        "Security Hub CSPM puede agregar hallazgos nuevos y actualizados de regiones vinculadas en una región seleccionada."
+      ]
+    ]
+  ]
+]

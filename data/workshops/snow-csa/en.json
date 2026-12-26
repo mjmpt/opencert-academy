@@ -1,0 +1,137 @@
+[
+  [
+    "Promote the verified fix",
+    "A change window is open and a fix has passed in test. Set the promotion route so production receives the verified configuration.",
+    [
+      [
+        "snowcsa-q-0003",
+        "Change promotion",
+        "Build and edit directly in production",
+        "Build in development, prove in test, promote to production",
+        "Copy the record manually between tabs",
+        "Keep the verification step between build and release.",
+        "A low to high promotion path proves the change before production use."
+      ]
+    ]
+  ],
+  [
+    "Find the missing module",
+    "An agent says the Incidents module is missing from the application menu. Confirm the right navigation search and make the support ticket reproducible.",
+    [
+      [
+        "snowcsa-q-0005",
+        "Navigation search",
+        "Global search for modules",
+        "Filter the application menu for modules",
+        "Search incident records for a menu entry",
+        "Match the search surface to what the agent needs.",
+        "The application menu filter locates modules, while global search locates records."
+      ]
+    ]
+  ],
+  [
+    "Restore the missing field",
+    "A user sees a field on the classic incident form but not in Agent Workspace. Check the display configuration while preserving the stored incident value.",
+    [
+      [
+        "snowcsa-q-0021",
+        "Workspace form field",
+        "Delete the field from the incident table",
+        "Add the field to the workspace form view",
+        "Clear the field value on existing incidents",
+        "Separate the view from the underlying record.",
+        "A form view controls display, so adding the field does not alter stored values."
+      ]
+    ]
+  ],
+  [
+    "Promote the navigation property",
+    "A landing page property must reach all three instances. One form was also edited independently in test, so resolve that difference before committing the promotion.",
+    [
+      [
+        "snowcsa-q-0016",
+        "Configuration delivery",
+        "Hand edit each instance separately",
+        "Promote the verified update set through environments",
+        "Share development records with production",
+        "Choose a repeatable route across instance boundaries.",
+        "Promotion carries one verified configuration and reduces hand-copy drift."
+      ],
+      [
+        "snowcsa-q-0080",
+        "Update set conflict",
+        "Keep only the test version without review",
+        "Review both needs and build the combined result in development",
+        "Commit both versions and inspect production later",
+        "Resolve the competing edits before promotion.",
+        "A reviewed combined source change preserves both requirements predictably."
+      ]
+    ]
+  ],
+  [
+    "Make incident resolution auditable",
+    "A resolved incident must include a resolution code even when it arrives through an API. Configure the enforcement point and make sure users can still understand the requirement.",
+    [
+      [
+        "snowcsa-q-0084",
+        "Resolution enforcement",
+        "Client form script only",
+        "Server rule for all create and update paths",
+        "UI policy that hides the save button",
+        "Cover requests that do not use the interactive form.",
+        "A server rule applies to API and interactive record operations."
+      ],
+      [
+        "snowcsa-q-0074",
+        "Guidance on the form",
+        "Hide the code when resolved",
+        "Make the code visible and mandatory on resolution with a UI policy",
+        "Hide the field label",
+        "Guide users when the state changes.",
+        "A UI policy can make the field visible and mandatory on the form."
+      ]
+    ]
+  ],
+  [
+    "Release the payment service change",
+    "A payment service depends on a server with a planned configuration update. Prepare the promotion, hardening, impact review and patch checks.",
+    [
+      [
+        "snowcsa-q-0079",
+        "Promotion review",
+        "Commit without previewing",
+        "Preview, resolve conflicts, commit, and test the target",
+        "Commit first and check only the source instance",
+        "Check the target differences before committing the update set.",
+        "Preview and post-commit tests expose conflicts and verify the target result."
+      ],
+      [
+        "snowcsa-q-0071",
+        "Instance hardening",
+        "Scan once with no owner or follow-up",
+        "Schedule scans with owned triage and tested settings",
+        "Wait for an audit finding before scanning",
+        "Give findings an owner and a repeatable review cycle.",
+        "Scheduled scans and owned triage make hardening findings actionable."
+      ],
+      [
+        "snowcsa-q-0069",
+        "Payment service impact",
+        "Approve from the server record alone",
+        "Review typed CI relationships and dependent services",
+        "Assume the service has no dependencies",
+        "Follow the service relationships before deciding.",
+        "Typed relationships reveal dependents that may be affected by the change."
+      ],
+      [
+        "snowcsa-q-0072",
+        "Instance patch coverage",
+        "Assume all instances match",
+        "Track patch levels per instance and schedule tested updates",
+        "Patch production before testing",
+        "Check each instance against the patch plan.",
+        "Per-instance tracking reveals gaps and helps schedule tested updates."
+      ]
+    ]
+  ]
+]

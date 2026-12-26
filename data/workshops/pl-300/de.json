@@ -1,0 +1,137 @@
+[
+  [
+    "Geplante Aktualisierung wiederherstellen",
+    "Ein veröffentlichter Bericht ist jeden Morgen veraltet, obwohl die Aktualisierung auf dem Laptop des Analysten funktioniert. Als Quelle dient ein lokaler SQL Server. Stellen Sie den Aktualisierungspfad des Service wieder her.",
+    [
+      [
+        "pl300-q-0001",
+        "Verbindung für die Aktualisierung",
+        "Kein Gateway konfiguriert",
+        "On-premises data gateway konfigurieren",
+        "Den Service auf den lokalen Pfad des Analysten verweisen",
+        "Der Service benötigt eine erreichbare Vermittlung in das Unternehmensnetzwerk.",
+        "Ein Gateway im Netzwerk leitet den Aktualisierungsverkehr an den lokalen SQL Server weiter."
+      ]
+    ]
+  ],
+  [
+    "Live-Faktentabelle beibehalten",
+    "Ein Vertriebsmodell muss aktuelle Transaktionen aus einer sehr großen Faktentabelle anzeigen und zugleich schnelle Produktabfragen ermöglichen. Wählen Sie passende Speichermodi.",
+    [
+      [
+        "pl300-q-0009",
+        "Speicherentwurf des Modells",
+        "Das gesamte Modell importieren",
+        "Composite Model mit Live-Faktentabelle und importierten Dimensionen verwenden",
+        "Für jede Tabelle DirectQuery verwenden",
+        "Wählen Sie den Speichermodus je Tabelle, um Umfang und Interaktionsgeschwindigkeit auszubalancieren.",
+        "Composite Models erlauben unterschiedliche Speichermodi je Tabelle. So bleibt die große Faktentabelle live, während kleine Dimensionen importiert werden."
+      ]
+    ]
+  ],
+  [
+    "Kundenabgleich korrigieren",
+    "Nach dem Zusammenführen einer Kunden-Lookup-Tabelle stiegen die Auftragssummen. Das Profiling zeigt wiederholte Kundenschlüssel im Lookup-Export. Korrigieren Sie die Datenvorbereitung vor der Aktualisierung.",
+    [
+      [
+        "pl300-q-0012",
+        "Umgang mit dem Kundenschlüssel im Lookup",
+        "Alle wiederholten Kundenschlüssel beibehalten",
+        "Nach dem vollständigen Kundenschlüssel deduplizieren",
+        "Alle Kundenzeilen mit wiederholter Stadt entfernen",
+        "Eine Dimensionstabelle benötigt vor der Erweiterung genau eine Zeile pro Schlüssel.",
+        "Durch Deduplizierung des vollständigen Schlüssels wird die Erwartung von einer Zeile pro Element wiederhergestellt."
+      ]
+    ]
+  ],
+  [
+    "Zuverlässiges Auftragsmodell erstellen",
+    "Tägliche Dateien müssen in eine Auftragstabelle einfließen, nicht zugeordnete Aufträge müssen zur Prüfung erhalten bleiben und Berichte sollen chronologisch möglich sein. Legen Sie Import- und Modellverhalten fest.",
+    [
+      [
+        "pl300-q-0019",
+        "Tägliche Dateien kombinieren",
+        "Dateien nebeneinander zusammenführen",
+        "Dateien mit gleicher Struktur anfügen",
+        "Nur die neueste Datei behalten",
+        "Diese Exporte enthalten weitere Zeilen derselben Tabelle.",
+        "Beim Anfügen werden Dateien mit gleicher Struktur zu einer Orders-Tabelle gestapelt."
+      ],
+      [
+        "pl300-q-0020",
+        "Join der Kunden-Lookup-Tabelle",
+        "Inner Join",
+        "Left Outer Join",
+        "Right Anti Join",
+        "Behalten Sie jeden Auftrag, auch wenn kein passender Kunde im Lookup gefunden wird.",
+        "Ein Left Outer Join erhält jeden Auftrag und macht nicht zugeordnete Lookup-Werte sichtbar."
+      ]
+    ]
+  ],
+  [
+    "Finanzbericht sicher freigeben",
+    "Ein Bericht wird von Test nach Production verschoben. Er muss die Produktionsdatenbank verwenden. Gebietsmanager dürfen nach der Bereitstellung nur ihre eigenen Zeilen sehen.",
+    [
+      [
+        "pl300-q-0083",
+        "Quellenbindung für Production",
+        "Die Testdatenbankbindung beibehalten",
+        "Eine Production-Bereitstellungsregel für die Quelle festlegen",
+        "Den Bericht direkt in Production bearbeiten",
+        "Tauschen Sie die Umgebungsbindung am Stufenübergang aus.",
+        "Bereitstellungsregeln ändern Umgebungswerte, während die Berichtsdefinition unverändert bereitgestellt wird."
+      ],
+      [
+        "pl300-q-0085",
+        "Zeilenzugriff nach Gebiet",
+        "Kein Zeilenfilter",
+        "Gebietsmanagern eine DAX-RLS-Rolle zuweisen",
+        "Den Region-Slicer ausblenden",
+        "Setzen Sie die Gebietsbeschränkung im Modell für jede Abfrage durch.",
+        "RLS-Rollen filtern die sichtbaren Zeilen für zugewiesene Mitglieder."
+      ]
+    ]
+  ],
+  [
+    "Geführten, vertrauenswürdigen Bericht bereitstellen",
+    "Führungskräfte benötigen eine kompakte Übersicht, eine gespeicherte regionale Darstellung und eine Kundendetailseite. Sorgen Sie dafür, dass Benutzer im veröffentlichten Bericht navigieren und der verwalteten Datenquelle vertrauen können.",
+    [
+      [
+        "pl300-q-0061",
+        "Zustand der regionalen Darstellung",
+        "Für jede Region eine Seite duplizieren",
+        "Regionale Zustände als Bookmarks speichern",
+        "Für jede Region einen Tooltip verwenden",
+        "Speichern Sie den Filterzustand, damit eine Seite beide Ansichten darstellen kann.",
+        "Bookmarks speichern den Seitenzustand. Dieselbe Seite kann so gespeicherte Filteransichten anzeigen."
+      ],
+      [
+        "pl300-q-0063",
+        "Navigation zu Kundendetails",
+        "Nur Seitennavigation",
+        "Drillthrough mit Kundenfilter",
+        "Bei der Navigation alle Filter löschen",
+        "Übernehmen Sie den ausgewählten Kunden in den Kontext der Detailseite.",
+        "Drillthrough überträgt den Filter des angeklickten Kunden auf die Detailseite."
+      ],
+      [
+        "pl300-q-0070",
+        "Vertriebssoll-Linie",
+        "Nur für die Linie eine neue Measure im Modell erstellen",
+        "In Analytics eine konstante Referenzlinie hinzufügen",
+        "Einen Seiten-Tooltip verwenden",
+        "Ein visuelles Ziel lässt sich ohne Änderung des Modells hinzufügen.",
+        "Referenzlinien in Analytics ergänzen visuelle Zielwerte ohne Modelländerungen."
+      ],
+      [
+        "pl300-q-0090",
+        "Vertrauen in den verwalteten Bericht",
+        "Konkurrierende veraltete Kopien ungeprüft lassen",
+        "Das verwaltete Modell zertifizieren und veraltete Kopien anhand ihrer Nutzung außer Betrieb nehmen",
+        "Jeden Bericht als zertifiziert markieren",
+        "Bieten Sie Benutzern eine klare vertrauenswürdige Quelle und entfernen Sie veraltete Alternativen.",
+        "Die Zertifizierung weist auf vertrauenswürdige Inhalte hin. Die nutzungsbasierte Außerbetriebnahme entfernt veraltete Alternativen."
+      ]
+    ]
+  ]
+]

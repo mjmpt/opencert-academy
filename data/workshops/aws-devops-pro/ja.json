@@ -1,0 +1,137 @@
+[
+  [
+    "リリース元の追跡",
+    "リリース記録には変化する branch が記載され、本番環境では別の package が再ビルドされています。配信内容をレビュー済みソースとテスト済み成果物に結び付けてください。",
+    [
+      [
+        "awsdop-q-0001",
+        "リリース revision",
+        "branch 名だけを記録する",
+        "commit identifier を記録する",
+        "repository の default branch を記録する",
+        "変更されないソース revision を記録します。",
+        "commit は使用した正確なソース revision を識別します。"
+      ]
+    ]
+  ],
+  [
+    "Build artifact の不一致",
+    "テスト環境と本番環境に別々の build で異なる binary が配布されています。テスト済み package をそのまま昇格してください。",
+    [
+      [
+        "awsdop-q-0002",
+        "昇格時の入力",
+        "各 account で再 build する",
+        "一度 build し、識別した出力を昇格する",
+        "ソースをコピーして手動で再 build する",
+        "テストに合格した artifact を昇格します。",
+        "一度の build で、各環境の package を同一に保てます。"
+      ]
+    ]
+  ],
+  [
+    "Deployment role の引き受けが拒否される",
+    "tooling account の pipeline が production deployment role を引き受けられません。role の trust 経路を修正してください。",
+    [
+      [
+        "awsdop-q-0004",
+        "Role trust",
+        "すべての AWS account を信頼する",
+        "pipeline caller を信頼し、その caller に assume-role action を許可する",
+        "target role に自身を引き受ける権限を付与する",
+        "role の引き受けには両側の設定を確認します。",
+        "caller には permission が必要で、target role は caller を信頼する必要があります。"
+      ]
+    ]
+  ],
+  [
+    "安全なリリース昇格",
+    "本番環境に、scan されていない image が deploy されています。検証済み image を固定し、期間を限定した rollback 手段を残してください。",
+    [
+      [
+        "awsdop-q-0016",
+        "Image reference",
+        "変更可能な latest tag",
+        "正確な ECR image digest",
+        "tag を付けない repository 名",
+        "image の内容を正確に示す識別子を使います。",
+        "digest は scan に合格した image の内容を指します。"
+      ],
+      [
+        "awsdop-q-0015",
+        "Rollback 用の保持期間",
+        "以前の version をすぐにすべて削除する",
+        "以前の version を復元できるようにし、rollback 期間後に noncurrent version を期限切れにする",
+        "古い version をすべて永久に保持する",
+        "承認された復旧期間だけ、以前の object を保持します。",
+        "version の復元で rollback でき、lifecycle rule で古い version を削除できます。"
+      ]
+    ]
+  ],
+  [
+    "Test gate と証跡",
+    "assertion が失敗しても昇格が続き、監査チームは名前付きのテスト結果を必要としています。gate と report 設定を修正してください。",
+    [
+      [
+        "awsdop-q-0011",
+        "Test の終了 status",
+        "test status を無視して出力を pipe する",
+        "nonzero の test status を維持して build を失敗させる",
+        "formatter の後は常に成功を返す",
+        "test command の結果で昇格を制御します。",
+        "test が失敗した場合は失敗 status を維持し、deployment を止める必要があります。"
+      ],
+      [
+        "awsdop-q-0008",
+        "Report file",
+        "report を設定しない",
+        "buildspec の report file と format を設定する",
+        "screenshot だけを upload する",
+        "表示する test output を CodeBuild に指定します。",
+        "report 設定で出力 file と format を指定します。"
+      ]
+    ]
+  ],
+  [
+    "Account をまたぐリリース",
+    "テスト済み package を tooling account から production に移す必要があります。アクセスを制限し、暗号化 artifact を利用できるようにしてください。",
+    [
+      [
+        "awsdop-q-0017",
+        "Artifact の所有権",
+        "public artifact bucket",
+        "信頼された bucket 所有権と明示的な cross-account access",
+        "pipeline に個人の bucket credential を設定する",
+        "承認された account 間の関係で artifact access を管理します。",
+        "cross-account artifact の利用には、信頼された所有権と明示的な permission が必要です。"
+      ],
+      [
+        "awsdop-q-0006",
+        "KMS access",
+        "S3 permission だけを付与する",
+        "S3 access に加えて必要な KMS key の利用を許可する",
+        "昇格時に暗号化を無効にする",
+        "暗号化 key の認可を別に確認します。",
+        "暗号化 artifact には S3 access に加えて KMS permission が必要です。"
+      ],
+      [
+        "awsdop-q-0018",
+        "Runtime permission",
+        "runtime に release object の publish を許可する",
+        "runtime に必要な release object だけを読み取らせる",
+        "runtime に bucket の完全な管理権限を与える",
+        "アプリケーションに不要な機能を取り除きます。",
+        "範囲を限定した read-only access なら、runtime による release の publish を防げます。"
+      ],
+      [
+        "awsdop-q-0030",
+        "承認済みリリースカタログ",
+        "管理されていない package を手動で選択する",
+        "管理された Service Catalog product と承認済み version を使う",
+        "各チームが独自の public package を publish できるようにする",
+        "利用者を承認済み product 定義に通します。",
+        "Service Catalog は portfolio access control と承認済み version を備えた、管理対象 product を提供します。"
+      ]
+    ]
+  ]
+]

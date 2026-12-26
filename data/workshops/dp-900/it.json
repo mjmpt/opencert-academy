@@ -1,0 +1,137 @@
+[
+  [
+    "Proteggere le scritture dei pagamenti",
+    "Un servizio di pagamento deve completare ogni trasferimento per intero oppure annullarlo se un passaggio non riesce. Configura il carico di lavoro per transazioni affidabili e a bassa latenza.",
+    [
+      [
+        "dp900-q-0011",
+        "Schema del carico di lavoro dei pagamenti",
+        "Usare query OLAP per ogni trasferimento",
+        "Usare un sistema OLTP con transazioni ACID",
+        "Archiviare ogni trasferimento come file non convalidato nel lake",
+        "Considera le garanzie necessarie per ogni singolo pagamento.",
+        "I sistemi OLTP gestiscono le transazioni quotidiane con bassa latenza e garanzie ACID."
+      ]
+    ]
+  ],
+  [
+    "Ridurre la duplicazione dei dati dei clienti",
+    "Dopo ogni trasferimento, il personale dell’help desk deve aggiornare l’indirizzo di un’azienda in centinaia di vecchie righe di ticket. Modifica la struttura dei dati per ridurre i valori ripetuti e gli aggiornamenti incoerenti.",
+    [
+      [
+        "dp900-q-0021",
+        "Struttura dell’indirizzo aziendale",
+        "Copiare l’indirizzo in ogni riga di ticket",
+        "Archiviare i dati aziendali in una tabella correlata e fare riferimento all’azienda",
+        "Archiviare un solo indirizzo nel titolo di un report",
+        "Separa l’attributo dell’azienda dai record ripetuti dei ticket.",
+        "La normalizzazione riduce la duplicazione e impedisce aggiornamenti incoerenti tra le righe."
+      ]
+    ]
+  ],
+  [
+    "Scegliere il livello di archivio adatto",
+    "Un team di conformità conserva i file fiscali per anni e li recupera di rado. Gli auditor possono attendere diverse ore prima che il file richiesto torni disponibile online.",
+    [
+      [
+        "dp900-q-0033",
+        "Livello blob a lungo termine",
+        "Livello Hot",
+        "Livello Archive",
+        "Livello Premium SSD",
+        "Il team accetta un ripristino di alcune ore in cambio di un costo di archiviazione ridotto.",
+        "Archive è un livello offline per dati consultati raramente, con latenze di alcune ore."
+      ]
+    ]
+  ],
+  [
+    "Creare il lakehouse curato",
+    "Gli ingegneri ricevono estratti CSV e JSON e devono pubblicare tabelle analitiche curate in Fabric. Conserva prima una copia grezza, poi prepara i dati per l’ingegneria e per l’uso in BI.",
+    [
+      [
+        "dp900-q-0040",
+        "Sequenza di caricamento della pipeline",
+        "Trasformare tutto su un server separato prima del caricamento",
+        "Caricare prima i dati grezzi nella destinazione, quindi trasformarli con le risorse di calcolo della destinazione",
+        "Eliminare i file grezzi dopo aver copiato solo i totali dei report",
+        "Scegli lo schema che carica i dati nella destinazione prima di elaborarli lì.",
+        "ELT carica prima i dati grezzi nell’archivio di destinazione e li trasforma usando le risorse di calcolo della destinazione."
+      ],
+      [
+        "dp900-q-0042",
+        "Tabelle condivise del lakehouse",
+        "Mantenere copie separate per gli utenti Spark e SQL",
+        "Archiviare le tabelle Delta una sola volta in OneLake per Spark e l’accesso T-SQL in sola lettura",
+        "Esportare ogni tabella in CSV prima che gli analisti possano interrogarla",
+        "Mantieni una sola copia della tabella accessibile tramite i percorsi supportati per ingegneria e analisi.",
+        "Un lakehouse di Fabric archivia i dati una sola volta in formato Delta per Spark e tramite un endpoint T-SQL in sola lettura."
+      ]
+    ]
+  ],
+  [
+    "Separare gli ordini dai report",
+    "Un rivenditore online ha bisogno di aggiornamenti rapidi degli ordini e di una vista separata della redditività su più anni. Imposta gli schemi operativi e analitici, quindi definisci come il modello del report registra vendite e dettagli dei prodotti.",
+    [
+      [
+        "dp900-q-0013",
+        "Struttura del database degli ordini",
+        "Ripetere gli indirizzi dei clienti in ogni riga dell’ordine",
+        "Normalizzare gli attributi delle entità affinché ciascuno venga archiviato una sola volta",
+        "Inserire tutti gli ordini in un unico campo di testo libero",
+        "Riduci la ripetizione dei dettagli delle entità nella struttura transazionale.",
+        "La normalizzazione archivia ogni attributo dell’entità una sola volta e riduce le anomalie di aggiornamento."
+      ],
+      [
+        "dp900-q-0012",
+        "Analisi della redditività storica",
+        "Eseguire aggregazioni di tendenza estese sul flusso degli ordini attivo",
+        "Usare un sistema OLAP per aggregazioni storiche con molte letture",
+        "Usare un archivio chiave-valore per report raggruppati su più anni",
+        "Scegli lo schema progettato per analisi storiche complesse.",
+        "I sistemi OLAP supportano query sulle tendenze storiche e aggregazioni con molte letture."
+      ]
+    ]
+  ],
+  [
+    "Fornire una vista affidabile delle vendite in tempo reale",
+    "Un rivenditore vuole monitorare gli eventi di vendita in arrivo e offrire ai responsabili una vista chiara delle prestazioni dei prodotti. Configura l’acquisizione degli eventi, l’elaborazione del flusso, la granularità del modello e un grafico delle tendenze nel tempo.",
+    [
+      [
+        "dp900-q-0049",
+        "Acquisizione degli eventi in streaming",
+        "Usare Stream Analytics come buffer di acquisizione degli eventi",
+        "Usare Event Hubs per acquisire e memorizzare temporaneamente gli eventi in streaming",
+        "Usare Power BI Desktop per ricevere gli eventi dei produttori",
+        "Separa la ricezione del flusso di eventi dalla sua analisi.",
+        "Event Hubs acquisisce e memorizza temporaneamente gli eventi in streaming, mentre Stream Analytics li elabora."
+      ],
+      [
+        "dp900-q-0032",
+        "Conservazione dei report recenti",
+        "Mantenere i report consultati raramente in Hot per tutto il periodo di conservazione",
+        "Spostare i report in Cold quando vengono consultati raramente ma devono ancora essere recuperati rapidamente",
+        "Spostare i report in Archive mentre gli auditor hanno bisogno di lettura online immediata",
+        "Scegli il livello online per letture poco frequenti che richiedono comunque accesso rapido.",
+        "Cold è un livello online per dati consultati raramente che devono comunque essere recuperati rapidamente."
+      ],
+      [
+        "dp900-q-0051",
+        "Granularità del modello di vendita",
+        "Inserire descrizioni dei prodotti e quantità ordinate in un’unica colonna di testo ripetuta",
+        "Usare una tabella dei fatti di vendita con misure e chiavi dimensionali, oltre a una dimensione prodotto",
+        "Usare una dimensione prodotto come unica tabella per gli eventi di vendita",
+        "Separa gli eventi misurabili dagli attributi descrittivi dei prodotti.",
+        "Le tabelle dei fatti registrano eventi numerici con chiavi dimensionali, mentre le dimensioni descrivono le entità."
+      ],
+      [
+        "dp900-q-0052",
+        "Grafico delle tendenze mensili",
+        "Usare un grafico a cascata per mostrare il contributo di ciascun mese",
+        "Usare un grafico a linee per la serie continua dei ricavi mensili",
+        "Usare un oggetto visivo key influencer per la serie temporale",
+        "Scegli l’oggetto visivo che rende chiari i cambiamenti nel tempo.",
+        "I grafici a linee evidenziano valori continui e tendenze nel tempo."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Inventory parser fault",
+    "A branch onboarding preview reads a device record from an API response. Fix the validation so the preview uses the intended field and rejects bad input.",
+    [
+      [
+        "ccnaauto-q-0004",
+        "Enabled field validation",
+        "Accept any parsed value",
+        "Require a boolean before applying a change",
+        "Convert every nonempty value to true",
+        "Check the required type and meaning before action.",
+        "Parsing creates values, while application validation checks their expected type and allowed meaning."
+      ]
+    ]
+  ],
+  [
+    "Staging contract mismatch",
+    "A unit suite passes, but the staging controller returns a different field type and the workflow fails. Choose the next verification step before resubmitting.",
+    [
+      [
+        "ccnaauto-q-0011",
+        "Integration check",
+        "Repeat only the same fixed fixture unit test",
+        "Test the component contract in a controlled integration environment",
+        "Run the change against production",
+        "Use a controlled environment to check the real contract.",
+        "Unit tests cover isolated logic, while integration tests check the component contract."
+      ]
+    ]
+  ],
+  [
+    "Unsafe event action",
+    "A device event handler can receive delayed or duplicate notifications and trigger a routing change. Set the handler's action gate before it can modify state.",
+    [
+      [
+        "ccnaauto-q-0020",
+        "Event action gate",
+        "Apply every notification immediately",
+        "Confirm current state and authorization before a safe repeatable action",
+        "Ignore audit records to avoid duplicate work",
+        "Treat event delivery as a signal, then verify the present state.",
+        "Delayed or duplicate events require current-state checks, authorization, and auditable repeatable processing."
+      ]
+    ]
+  ],
+  [
+    "Controller rollout review",
+    "A routing policy change has passed syntax checks, but the proposal has no behavior test or scope approval. Configure the review and rollout gates.",
+    [
+      [
+        "ccnaauto-q-0087",
+        "Behavior check",
+        "Syntax validation only",
+        "Run a network behavior test",
+        "Skip testing because the model is declarative",
+        "Check behavior as well as syntax.",
+        "Syntax validity does not establish network behavior."
+      ],
+      [
+        "ccnaauto-q-0089",
+        "Deployment scope",
+        "Apply the full change without review",
+        "Approve scope and stage the change",
+        "Deploy directly to all targets",
+        "Review scope and rollout risk before applying the change.",
+        "A routing change needs scope approval and staged testing."
+      ]
+    ]
+  ],
+  [
+    "Failed task reporting",
+    "A network workflow polls an API task and then updates a ticket. The poll can fail, so configure both the failure path and the notification response.",
+    [
+      [
+        "ccnaauto-q-0092",
+        "Poll failure path",
+        "Continue to ticket update after poll failure",
+        "Stop dependent reporting when polling fails",
+        "Mark the task complete on timeout",
+        "Do not report success when the required task check failed.",
+        "The sequence needs a failure branch before dependent reporting proceeds."
+      ],
+      [
+        "ccnaauto-q-0076",
+        "429 notification response",
+        "Retry immediately without a limit",
+        "Use a rate-aware bounded retry for the notification",
+        "Repeat the network change after every notification failure",
+        "Retry only the failed notification and respect the service response.",
+        "The platform steps are independent, so retry the failed notification only."
+      ]
+    ]
+  ],
+  [
+    "Branch service recovery project",
+    "A branch service change combines a device API update, a packaged worker, and a reachability check. Configure safe validation, delivery, and recovery evidence across the workflow.",
+    [
+      [
+        "ccnaauto-q-0074",
+        "Production promotion gate",
+        "Promote after sandbox success alone",
+        "Verify production identity, authorization, and target mapping",
+        "Reuse sandbox targets in production",
+        "Confirm production context before applying a tested workflow.",
+        "Sandbox success does not prove production identity, permissions, targets, or configuration."
+      ],
+      [
+        "ccnaauto-q-0081",
+        "Artifact promotion",
+        "Rebuild a new image after approval",
+        "Promote the same tested image digest",
+        "Copy an untracked local image to production",
+        "Keep the artifact that passed testing for the approved promotion.",
+        "Promoting one digest preserves the artifact that was tested."
+      ],
+      [
+        "ccnaauto-q-0096",
+        "Reachability diagnosis",
+        "Treat DNS resolution as proof of service access",
+        "Check the network path, NAT, policy, listener, and return flow",
+        "Change DNS records before testing TCP",
+        "Name resolution and TCP reachability are separate checks.",
+        "A resolved name does not prove TCP reachability through the path."
+      ],
+      [
+        "ccnaauto-q-0098",
+        "Timed out write",
+        "Repeat the POST immediately",
+        "Inspect current state before retrying a timed-out write",
+        "Assume the request failed because the client timed out",
+        "Check whether the first write completed before retrying it.",
+        "A timed-out write may have completed, so inspect state first."
+      ]
+    ]
+  ]
+]

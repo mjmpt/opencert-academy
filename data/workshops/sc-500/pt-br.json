@@ -1,0 +1,137 @@
+[
+  [
+    "Ativação de acesso administrativo",
+    "Uma revisão de acesso privilegiado encontrou acesso administrativo permanente. Exija acesso elegível e verificação forte no momento da ativação.",
+    [
+      [
+        "sc500-q-0001",
+        "Tipo de atribuição",
+        "Administrador Global permanente",
+        "Atribuição elegível no PIM + Conditional Access authentication context (FIDO2 MFA)",
+        "Atribuição ativa no PIM",
+        "Use acesso just-in-time na administração de rotina.",
+        "Atribuições elegíveis removem privilégios permanentes."
+      ]
+    ]
+  ],
+  [
+    "Consentimento inesperado",
+    "Um funcionário aprovou um aplicativo não verificado. Contenha o acesso dele no tenant e preserve a possibilidade de revisar a concessão.",
+    [
+      [
+        "sc500-q-0002",
+        "Controle de aplicativos no tenant",
+        "Manter a service principal habilitada",
+        "Desabilitar a service principal e remover as concessões OAuth",
+        "Excluir a caixa de correio do usuário",
+        "Atue sobre a service principal do tenant e suas concessões.",
+        "Desabilitar o aplicativo e remover as concessões revoga o acesso delegado."
+      ]
+    ]
+  ],
+  [
+    "Firewall de armazenamento",
+    "Uma VM na mesma região recebe respostas 403 de uma storage account. Restabeleça o caminho privado exigido pela workload sem abrir todas as redes.",
+    [
+      [
+        "sc500-q-0017",
+        "Exceção de rede",
+        "Permitir somente o IP público da VM",
+        "Adicionar uma regra de subnet da VNet ou um Private Endpoint",
+        "Definir a ação padrão como Allow",
+        "O tráfego na mesma região pode usar IPs internos do Azure.",
+        "Uma regra da VNet ou um private endpoint fornece o acesso de rede necessário."
+      ]
+    ]
+  ],
+  [
+    "Proteção de arquivos enviados",
+    "Um serviço de recebimento de documentos verifica os arquivos enviados. Os leitores do back office devem receber apenas arquivos limpos, enquanto a equipe de segurança mantém os eventos de verificação.",
+    [
+      [
+        "sc500-q-0018",
+        "Autorização de leitura",
+        "Permitir leituras até chegar um alerta",
+        "Usar tags de verificação com quarentena do Event Grid e uma condição de leitura ABAC",
+        "Excluir todos os arquivos enviados imediatamente",
+        "Faça a decisão de leitura depender do resultado da verificação.",
+        "A tag e a condição ABAC podem bloquear leituras até um resultado limpo."
+      ],
+      [
+        "sc500-q-0019",
+        "Política de chave compartilhada",
+        "Permitir chaves da conta para aplicativos legados",
+        "Desabilitar o acesso com Shared Key",
+        "Alternar a chave da conta toda semana",
+        "Mantenha a autenticação do storage alinhada ao requisito de usar somente Entra.",
+        "Desabilitar Shared Key rejeita solicitações autorizadas por chave."
+      ]
+    ]
+  ],
+  [
+    "Proteção do caminho administrativo",
+    "Uma alteração de assinatura deve limitar o acesso remoto de entrada e preservar uma implantação segura. Confirme a regra de rede efetiva antes de declarar a alteração pronta.",
+    [
+      [
+        "sc500-q-0026",
+        "Controle central de rede",
+        "Confiar na NSG de cada subnet",
+        "Aplicar uma regra Deny de security admin no AVNM",
+        "Adicionar uma regra Allow à NSG local",
+        "Use um controle avaliado antes das regras locais de NSG.",
+        "As regras de security admin do AVNM podem negar tráfego apesar das regras Allow locais de NSG."
+      ],
+      [
+        "sc500-q-0004",
+        "Implantação de política",
+        "Aplicar imediatamente a todos os administradores",
+        "Usar report-only e excluir contas de emergência",
+        "Excluir permanentemente todos os administradores",
+        "Avalie o impacto antes de aplicar e preserve o acesso de emergência.",
+        "O modo report-only registra o impacto sem bloquear logins."
+      ]
+    ]
+  ],
+  [
+    "Liberação segura de serviço",
+    "Uma liberação adiciona uma nova workload web e um cofre de backup de produção. Defina controles que reduzam a exposição e protejam os dados de recuperação, depois verifique a política de rede efetiva.",
+    [
+      [
+        "sc500-q-0044",
+        "Camada do registro",
+        "Basic",
+        "Premium",
+        "Standard",
+        "Escolha uma camada compatível com private link e chaves gerenciadas pelo cliente.",
+        "O ACR Premium oferece suporte a Private Link e chaves gerenciadas pelo cliente."
+      ],
+      [
+        "sc500-q-0012",
+        "Controle de exclusão de backup",
+        "Sem bloqueio do cofre",
+        "Bloqueio CanNotDelete",
+        "Bloqueio ReadOnly que impede atualizações de política",
+        "Impeça a exclusão e permita atualizações operacionais de rotina.",
+        "CanNotDelete impede a exclusão e permite gravações operacionais."
+      ],
+      [
+        "sc500-q-0027",
+        "Diagnóstico de tráfego",
+        "Verificar somente a regra da subnet",
+        "Executar IP flow verify para a NIC da VM e a five-tuple",
+        "Abrir o acesso de entrada temporariamente",
+        "Identifique a regra vencedora para o pacote específico.",
+        "IP flow verify informa a regra Allow ou Deny correspondente."
+      ],
+      [
+        "sc500-q-0013",
+        "Revisão da implantação",
+        "Verificar templates após a implantação",
+        "Verificar IaC no pull request com DevOps Security",
+        "Confiar na revisão manual após a liberação",
+        "Detecte templates inseguros antes da implantação.",
+        "DevOps Security pode verificar IaC no pipeline antes da implantação."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Données de demande incohérentes",
+    "Deux équipes ont saisi le même transporteur avec des orthographes différentes. Corrigez la conception des données de demande avant de reconstruire le rapport hebdomadaire.",
+    [
+      [
+        "pl900-q-0018",
+        "Champ transporteur de l’expédition",
+        "Nom du transporteur en texte libre",
+        "Recherche dans la table Carrier",
+        "Texte calculé copié depuis la dernière expédition",
+        "Associez chaque expédition à un enregistrement de transporteur maintenu.",
+        "Une recherche relie chaque expédition à la ligne de référence dans Carrier."
+      ]
+    ]
+  ],
+  [
+    "Exécution d’approbation en échec",
+    "Un service signale que son automatisation d’approbation ne met plus à jour l’enregistrement de demande. Trouvez le premier élément à examiner et rétablissez une exécution fiable.",
+    [
+      [
+        "pl900-q-0023",
+        "Vue de dépannage du flux",
+        "Disposition de l’écran de l’application",
+        "Historique d’exécution du flux",
+        "Relation entre tables Dataverse",
+        "Examinez les exécutions et leurs détails d’erreur.",
+        "L’historique d’exécution affiche les résultats et erreurs de chaque flux pour le dépannage."
+      ]
+    ]
+  ],
+  [
+    "Combinaison de connecteurs risquée",
+    "Un créateur veut combiner un connecteur métier approuvé avec un service externe non approuvé. Définissez le contrôle d’environnement qui régit ce flux de données.",
+    [
+      [
+        "pl900-q-0006",
+        "Contrôle des combinaisons de connecteurs",
+        "Attribution de rôle d’environnement",
+        "Stratégie de prévention contre la perte de données",
+        "Règle de visibilité d’écran Canvas",
+        "Choisissez la stratégie qui contrôle les connecteurs pouvant être combinés.",
+        "Une stratégie DLP régit les combinaisons de connecteurs et les mouvements de données dans son périmètre."
+      ]
+    ]
+  ],
+  [
+    "Séparer le travail de production",
+    "Une modification de test de l’équipe a interrompu le traitement des factures en direct. Mettez en place un cycle de vie plus sûr pour la prochaine modification de l’application et confirmez qui peut utiliser les données.",
+    [
+      [
+        "pl900-q-0021",
+        "Espace de test du créateur",
+        "Environnement par défaut utilisé pour les factures en production",
+        "Environnement de développement dédié",
+        "Environnement de production partagé avec tous les créateurs",
+        "Séparez les expérimentations de la charge de travail en production.",
+        "Des environnements dédiés isolent les ressources, les données et les accès selon l’étape du cycle de vie."
+      ],
+      [
+        "pl900-q-0005",
+        "Accès aux enregistrements Dataverse",
+        "Autorisation de créateur d’application uniquement",
+        "Rôle de sécurité Dataverse accordant l’accès aux données nécessaire",
+        "Rôle d’administrateur général pour chaque utilisateur d’application",
+        "Accordez l’accès aux données via la couche de sécurité des données avec une portée appropriée.",
+        "Les droits de création d’applications et l’accès aux enregistrements Dataverse sont des autorisations distinctes."
+      ]
+    ]
+  ],
+  [
+    "Application de terrain et alerte",
+    "Le personnel de l’entrepôt a besoin d’un parcours adapté sur téléphone, et une inspection en échec doit avertir l’équipe de service. Configurez l’application et la réponse à l’événement pour le pilote.",
+    [
+      [
+        "pl900-q-0007",
+        "Interface d’inspection de l’entrepôt",
+        "Application model-driven avec formulaires fixes",
+        "Application Canvas avec écrans personnalisés",
+        "Site Power Pages public",
+        "Choisissez le type d’application qui permet au créateur de définir l’enchaînement des écrans.",
+        "Les applications Canvas permettent d’adapter les écrans et contrôles à un flux de travail."
+      ],
+      [
+        "pl900-q-0001",
+        "Suivi d’une inspection en échec",
+        "Flux cloud planifié",
+        "Action de suivi Power Automate",
+        "Thème de formulaire Power Pages",
+        "Utilisez l’automatisation pour lancer le suivi après l’événement d’inspection.",
+        "Power Automate peut lancer l’action de suivi après l’envoi des données par une interface de tâche."
+      ]
+    ]
+  ],
+  [
+    "Publication de l’agent d’assistance aux politiques",
+    "Les employés ont besoin d’informations à jour sur les congés, et le propriétaire prépare une mise à jour de l’agent. Fondez les réponses sur des documents approuvés et vérifiez leur comportement avant la publication.",
+    [
+      [
+        "pl900-q-0011",
+        "Références pour la politique de congés",
+        "Historique de conversation non vérifié",
+        "Source de connaissances contenant la politique approuvée",
+        "Notes personnelles du créateur",
+        "Sélectionnez un contenu faisant autorité auquel l’agent peut se référer.",
+        "Les sources de connaissances permettent à l’agent de consulter des documents sélectionnés et du contenu de l’organisation."
+      ],
+      [
+        "pl900-q-0012",
+        "Vérification des réponses après la mise à jour",
+        "Publier sans évaluation",
+        "Actualiser les connaissances et évaluer les réponses",
+        "Augmenter uniquement le volume des sessions",
+        "Vérifiez le comportement après la mise à jour de la source de politique.",
+        "Après une modification des sources, les propriétaires doivent maintenir les connaissances à jour et évaluer le comportement des réponses."
+      ],
+      [
+        "pl900-q-0049",
+        "Rendre la mise à jour visible",
+        "Enregistrer uniquement le brouillon",
+        "Publier l’agent mis à jour",
+        "Renommer le canal Teams",
+        "Assurez-vous que la version révisée de l’agent est disponible dans le canal utilisateur.",
+        "Les canaux publiés affichent les mises à jour lorsque le créateur publie à nouveau."
+      ],
+      [
+        "pl900-q-0014",
+        "Connexion de service de l’agent",
+        "Intégration HTTP personnalisée pour chaque service",
+        "Connecteurs pris en charge pour les services configurés",
+        "Identifiants partagés du créateur dans chaque action",
+        "Utilisez la passerelle de service prise en charge pour les connexions requises.",
+        "Les connecteurs permettent aux applications et aux flux d’utiliser les déclencheurs et actions pris en charge de services comme SharePoint et Teams."
+      ]
+    ]
+  ]
+]

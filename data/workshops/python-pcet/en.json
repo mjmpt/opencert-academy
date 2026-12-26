@@ -1,0 +1,137 @@
+[
+  [
+    "Refund test priority",
+    "The release has one slot for a focused test before deployment. Set the target and the evidence claim for the high impact refund rule.",
+    [
+      [
+        "pcet-q-0003",
+        "Next test target",
+        "Low impact status label",
+        "High impact refund calculation",
+        "Most frequently edited helper",
+        "Compare the likely consequence of a failure, not just how often code runs.",
+        "Risk based selection weighs likelihood and impact."
+      ]
+    ]
+  ],
+  [
+    "Reminder date regression",
+    "A clinic reports that reminders show the wrong date after a small code change. Make the test data expose field selection errors.",
+    [
+      [
+        "pcet-q-0002",
+        "Appointment test dates",
+        "Creation date equals appointment date",
+        "Creation date differs from appointment date",
+        "Omit the appointment date",
+        "Make the competing fields observably different.",
+        "Different values reveal whether the function selects the required appointment date."
+      ]
+    ]
+  ],
+  [
+    "NameError incident note",
+    "One record fails in a Python job while other records complete. Set the incident note to describe the runtime evidence accurately.",
+    [
+      [
+        "pcet-q-0005",
+        "Exception interpretation",
+        "NameError proves the database is unavailable",
+        "NameError means a name could not be found, with cause still to investigate",
+        "NameError proves every record failed",
+        "Separate the observed exception from its underlying cause.",
+        "The exception identifies unresolved name lookup, not the full cause."
+      ]
+    ]
+  ],
+  [
+    "Clinic release test plan",
+    "A reminder service change touches a date function and its message adapter. Set the focused checks for both the function and their data boundary.",
+    [
+      [
+        "pcet-q-0016",
+        "Date formatter check",
+        "Exercise a full deployment with live dependencies",
+        "Run a unit test with fixed inputs and no external dependencies",
+        "Skip the function check because the adapter has tests",
+        "Keep deterministic function behavior isolated.",
+        "A function with controlled inputs is a suitable unit test target."
+      ],
+      [
+        "pcet-q-0017",
+        "Adapter boundary check",
+        "Test each component alone only",
+        "Test the appointment row to message request boundary",
+        "Test only the message text manually",
+        "Exercise the point where the timezone field can be lost.",
+        "Integration testing checks data exchange between components."
+      ]
+    ]
+  ],
+  [
+    "Reliable billing change",
+    "A billing patch changes a pure calculation and its expected rule. Set the repeatable check and the result assertion before the release build.",
+    [
+      [
+        "pcet-q-0013",
+        "Tax calculation regression",
+        "Run one unrecorded example by hand",
+        "Rerun the same approved cases after each change",
+        "Rerun only if a customer reports a defect",
+        "Use stable inputs with defined expected outcomes.",
+        "Repeatable assertions provide consistent regression evidence."
+      ],
+      [
+        "pcet-q-0054",
+        "Expected value assertion",
+        "Use a truth check around an equality expression",
+        "Compare actual and expected values with assertEqual",
+        "Check only that the function returned a value",
+        "Choose the assertion that reports both values clearly.",
+        "assertEqual directly compares the result and expected value."
+      ]
+    ]
+  ],
+  [
+    "Reminder service acceptance handoff",
+    "A clinic is preparing a reminder service change across code, integration, and staff workflow. Set the final checks and release evidence so the handoff covers technical behavior and intended use.",
+    [
+      [
+        "pcet-q-0018",
+        "Workflow acceptance",
+        "Developers approve only after unit tests pass",
+        "Authorized clinic users assess fit with the agreed workflow",
+        "Accept based only on response time",
+        "Ask the people representing the intended daily users to assess suitability.",
+        "Acceptance testing evaluates fitness for the intended business workflow."
+      ],
+      [
+        "pcet-q-0020",
+        "Field mapping integration check",
+        "Test the database and notice adapter separately only",
+        "Verify the field through both components into the receiver payload",
+        "Check only that the page loads",
+        "Follow the value across the component boundary.",
+        "An integration check confirms that the field survives the path between components."
+      ],
+      [
+        "pcet-q-0024",
+        "Blocked test report",
+        "Report the suite as fully passed",
+        "Record revision, scope, completed and blocked checks, and remaining risk",
+        "Omit the blocked check from the report",
+        "Make the unavailable coverage visible to the release decision.",
+        "A clear report states what ran, what did not, and how residual risk is handled."
+      ],
+      [
+        "pcet-q-0045",
+        "Permission denial case",
+        "Exercise only the allowed request",
+        "Test the denied outcome and assert the rejection contract",
+        "Measure statement coverage without testing denial",
+        "Add a case for the untested decision outcome.",
+        "The denied outcome checks a risk relevant behavior missed by current coverage."
+      ]
+    ]
+  ]
+]

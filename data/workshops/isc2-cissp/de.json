@@ -1,0 +1,137 @@
+[
+  [
+    "Kontinuitätsziel für die Wiederherstellung festlegen",
+    "Die Auftragsbearbeitung ist nach acht Stunden Ausfall nicht mehr akzeptabel. Legen Sie ein Wiederherstellungsziel fest, das Zeit für die Validierung lässt.",
+    [
+      [
+        "cissp-q-0014",
+        "RTO für die Auftragsbearbeitung",
+        "8 Stunden",
+        "6 Stunden",
+        "12 Stunden",
+        "Das Wiederherstellungsziel muss vor der maximal tolerierbaren Ausfallzeit erreicht sein.",
+        "Ein RTO unterhalb der MTD von acht Stunden lässt Zeit, bevor schwere Auswirkungen eintreten."
+      ]
+    ]
+  ],
+  [
+    "Zugriff auf die Lohnabrechnung genehmigen",
+    "Die Finanzabteilung beantragt Zugriff auf die Lohnabrechnung für einen neuen Analysten. Die Verantwortung für die Genehmigung muss beim fachlichen Eigentümer bleiben.",
+    [
+      [
+        "cissp-q-0030",
+        "Genehmigung des Zugriffs auf Lohndaten",
+        "IT-Administrator genehmigt allein",
+        "Eigentümer der Lohndaten genehmigt",
+        "Analyst genehmigt sich selbst",
+        "Bestimmen Sie die Rolle, die für die Informationen verantwortlich ist.",
+        "Der Informationseigentümer genehmigt den Zugriff, die IT setzt ihn um."
+      ]
+    ]
+  ],
+  [
+    "Nicht unterstützten Controller absichern",
+    "Ein Anlagen-Controller kann 18 Monate lang nicht ersetzt werden. Verringern Sie die Gefährdung und dokumentieren Sie das verbleibende Risiko.",
+    [
+      [
+        "cissp-q-0033",
+        "Netzwerkplatzierung des Controllers",
+        "Flaches Unternehmensnetzwerk",
+        "Isoliertes Segment mit kompensierenden Maßnahmen",
+        "Direkter Internetzugriff für Hersteller-Updates",
+        "Beschränken Sie erreichbare Systeme während der geplanten Ersatzphase.",
+        "Isolation und kompensierende Maßnahmen verringern die Gefährdung durch nicht unterstützte Systeme."
+      ]
+    ]
+  ],
+  [
+    "Neuen Zahlungsdienst freigeben",
+    "Bei der Bewertung eines neuen Zahlungssystems wurden mittelschwere Probleme gefunden. Leiten Sie das Restrisiko an die zuständige entscheidungsbefugte Person weiter.",
+    [
+      [
+        "cissp-q-0042",
+        "Autorisierungsentscheidung",
+        "Entwicklungsleitung akzeptiert das Risiko",
+        "Autorisierungsverantwortliche Person akzeptiert das Restrisiko",
+        "Hersteller erteilt die Produktionsfreigabe",
+        "Die Entscheidung muss von der Rolle kommen, die organisatorische Risiken akzeptieren darf.",
+        "Die autorisierungsverantwortliche Person akzeptiert das Restrisiko und erteilt die Betriebsgenehmigung."
+      ],
+      [
+        "cissp-q-0037",
+        "Verhalten bei Ausfall der Zahlungsautorisierung",
+        "Transaktionen zulassen, wenn die Autorisierung nicht verfügbar ist",
+        "Transaktionen ablehnen, wenn die Autorisierung nicht verfügbar ist",
+        "Mit einem gemeinsamen Administratorkonto erneut versuchen",
+        "Wählen Sie bei einem Fehler das Verhalten, das das Schutzgut sichert.",
+        "Ein geschlossenes Fehlerverhalten verhindert bei einem Ausfall nicht genehmigte Zahlungszugriffe."
+      ]
+    ]
+  ],
+  [
+    "Vertragsdateien für Partner schützen",
+    "Ein Team teilt vertrauliche Verträge mit einem Partner. Sorgen Sie dafür, dass Einschränkungen nach der Übermittlung bestehen bleiben und Laptops in einem genehmigten Zustand starten.",
+    [
+      [
+        "cissp-q-0036",
+        "Nutzungsbeschränkungen für Partnerdateien",
+        "Nach dem Herunterladen keine Beschränkungen",
+        "Drucken sperren und Zugriff nach 30 Tagen beenden",
+        "Weiterleitung ohne Einschränkungen zulassen",
+        "Nutzungsregeln sollen auch außerhalb der eigenen Umgebung mit dem Dokument verbunden bleiben.",
+        "DRM kann Nutzungsrechte überall dort erhalten, wo sich eine Datei befindet."
+      ],
+      [
+        "cissp-q-0029",
+        "Registrierungszustand neuer Laptops",
+        "Standardkonfiguration des Händlers",
+        "Sicherer Basiszustand und Registrierung in der Verwaltung",
+        "Gemeinsames lokales Administratorkonto des Teams",
+        "Richten Sie die Kontrolle ein, bevor das Gerät Unternehmensdaten verarbeitet.",
+        "Geräte sollten mit einem sicheren Basiszustand in Betrieb genommen und in der Verwaltung registriert werden."
+      ]
+    ]
+  ],
+  [
+    "Alte Auftragsplattform außer Betrieb nehmen",
+    "Eine Ersatzplattform für Aufträge hat die technischen Prüfungen bestanden. Bestätigen Sie zunächst die fachliche Eignung und nehmen Sie dann das alte System außer Betrieb, ohne Daten oder Zugriffe zurückzulassen.",
+    [
+      [
+        "cissp-q-0056",
+        "Fachliche Abnahme",
+        "Benutzerabnahme nach Spezifikationstests überspringen",
+        "Benutzer prüfen, ob die fachlichen Anforderungen erfüllt sind",
+        "Nur Spezifikationstests wiederholen",
+        "Technische Konformität belegt nicht, dass das System die fachlichen Anforderungen erfüllt.",
+        "Bei der Validierung wird geprüft, ob das System für die Benutzer geeignet ist."
+      ],
+      [
+        "cissp-q-0055",
+        "Checkliste für die Außerbetriebnahme",
+        "Nur die Hardware ausschalten",
+        "Daten, Zugriffe und Datenträger berücksichtigen",
+        "Alte Konten als Referenz aktiv lassen",
+        "Behandeln Sie die Außerbetriebnahme als Schritt im Sicherheitslebenszyklus.",
+        "Eine sichere Außerbetriebnahme umfasst Daten, Zugriffe und Datenträger."
+      ],
+      [
+        "cissp-q-0038",
+        "Zugriffsmodell für das Ersatzsystem",
+        "Anfragen aus Büronetzwerken vertrauen",
+        "Jede Anfrage authentifizieren und autorisieren",
+        "Jedem Gerät im VPN vertrauen",
+        "Der Netzwerkstandort allein darf kein Vertrauensnachweis sein.",
+        "Zero Trust bewertet jede Anfrage unabhängig vom Standort."
+      ],
+      [
+        "cissp-q-0013",
+        "Ausgangspunkt der Kontinuitätsplanung",
+        "Zuerst Wiederherstellungshardware kaufen",
+        "Eine Business Impact Analysis durchführen",
+        "Das alte Systemdesign unverändert kopieren",
+        "Ermitteln Sie zuerst kritische Funktionen und ihre zeitlichen Grenzen.",
+        "Die BIA bildet die Grundlage für spätere Entscheidungen zur Kontinuität."
+      ]
+    ]
+  ]
+]

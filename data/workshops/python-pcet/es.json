@@ -1,0 +1,137 @@
+[
+  [
+    "Prioridad de la prueba de reembolsos",
+    "La versión tiene un solo espacio para una prueba específica antes del despliegue. Define el objetivo y la evidencia que respalda la regla de reembolso de alto impacto.",
+    [
+      [
+        "pcet-q-0003",
+        "Próximo objetivo de prueba",
+        "Etiqueta de estado de bajo impacto",
+        "Cálculo de reembolso de alto impacto",
+        "Función auxiliar que se edita con más frecuencia",
+        "Compara la consecuencia probable de un fallo, no solo la frecuencia con que se ejecuta el código.",
+        "La selección basada en riesgos considera la probabilidad y el impacto."
+      ]
+    ]
+  ],
+  [
+    "Regresión de la fecha del recordatorio",
+    "Una clínica informa que los recordatorios muestran una fecha incorrecta después de un pequeño cambio de código. Prepara los datos de prueba para detectar errores al elegir el campo.",
+    [
+      [
+        "pcet-q-0002",
+        "Fechas de la cita",
+        "La fecha de creación coincide con la fecha de la cita",
+        "La fecha de creación es distinta de la fecha de la cita",
+        "Omitir la fecha de la cita",
+        "Haz que los campos que compiten tengan valores claramente distintos.",
+        "Los valores distintos revelan si la función selecciona la fecha de cita requerida."
+      ]
+    ]
+  ],
+  [
+    "Nota del incidente NameError",
+    "Un registro falla en un trabajo de Python mientras los demás se completan. Redacta la nota del incidente para describir correctamente la evidencia de ejecución.",
+    [
+      [
+        "pcet-q-0005",
+        "Interpretación de la excepción",
+        "NameError demuestra que la base de datos no está disponible",
+        "NameError significa que no se encontró un nombre, pero aún hay que investigar la causa",
+        "NameError demuestra que fallaron todos los registros",
+        "Distingue la excepción observada de su causa subyacente.",
+        "La excepción indica que no se resolvió la búsqueda de un nombre, pero no identifica toda la causa."
+      ]
+    ]
+  ],
+  [
+    "Plan de pruebas para la versión de la clínica",
+    "Un cambio en el servicio de recordatorios afecta una función de fecha y su adaptador de mensajes. Define las comprobaciones específicas de la función y del límite entre sus datos.",
+    [
+      [
+        "pcet-q-0016",
+        "Comprobación del formateador de fecha",
+        "Ejecutar un despliegue completo con dependencias activas",
+        "Ejecutar una prueba unitaria con entradas fijas y sin dependencias externas",
+        "Omitir la comprobación de la función porque el adaptador tiene pruebas",
+        "Aísla el comportamiento determinista de la función.",
+        "Una función con entradas controladas es un objetivo adecuado para una prueba unitaria."
+      ],
+      [
+        "pcet-q-0017",
+        "Comprobación del límite del adaptador",
+        "Probar cada componente solo por separado",
+        "Probar el límite entre la fila de la cita y la solicitud de mensaje",
+        "Comprobar manualmente solo el texto del mensaje",
+        "Prueba el punto donde se puede perder el campo de zona horaria.",
+        "Las pruebas de integración comprueban el intercambio de datos entre componentes."
+      ]
+    ]
+  ],
+  [
+    "Cambio fiable en la facturación",
+    "Un parche de facturación modifica un cálculo puro y la regla esperada. Define la comprobación repetible y la aserción del resultado antes de generar la versión.",
+    [
+      [
+        "pcet-q-0013",
+        "Regresión del cálculo de impuestos",
+        "Probar a mano un ejemplo que no se registró",
+        "Volver a ejecutar los mismos casos aprobados después de cada cambio",
+        "Volver a ejecutar solo si un cliente informa de un defecto",
+        "Usa entradas estables con resultados esperados definidos.",
+        "Las aserciones repetibles aportan evidencia de regresión coherente."
+      ],
+      [
+        "pcet-q-0054",
+        "Aserción del valor esperado",
+        "Usar una comprobación de verdad alrededor de una expresión de igualdad",
+        "Comparar los valores real y esperado con assertEqual",
+        "Comprobar solo que la función devolvió un valor",
+        "Elige la aserción que muestra ambos valores con claridad.",
+        "assertEqual compara directamente el resultado con el valor esperado."
+      ]
+    ]
+  ],
+  [
+    "Traspaso de aceptación del servicio de recordatorios",
+    "Una clínica prepara un cambio del servicio de recordatorios que abarca el código, la integración y el flujo de trabajo del personal. Define las comprobaciones finales y la evidencia de la versión para que el traspaso cubra el comportamiento técnico y el uso previsto.",
+    [
+      [
+        "pcet-q-0018",
+        "Aceptación del flujo de trabajo",
+        "Los desarrolladores aprueban solo cuando pasan las pruebas unitarias",
+        "Los usuarios autorizados de la clínica evalúan la adecuación al flujo de trabajo acordado",
+        "Aceptar basándose únicamente en el tiempo de respuesta",
+        "Pide a representantes de las personas que usarán el sistema a diario que evalúen su idoneidad.",
+        "Las pruebas de aceptación evalúan si el sistema es adecuado para el flujo de trabajo previsto."
+      ],
+      [
+        "pcet-q-0020",
+        "Comprobación de integración del mapeo de campos",
+        "Probar por separado solo la base de datos y el adaptador de avisos",
+        "Verificar el campo a través de ambos componentes hasta el payload del receptor",
+        "Comprobar solo que se carga la página",
+        "Sigue el valor a través del límite entre componentes.",
+        "Una comprobación de integración confirma que el campo se conserva durante el recorrido entre componentes."
+      ],
+      [
+        "pcet-q-0024",
+        "Informe de pruebas bloqueadas",
+        "Informar que toda la suite pasó",
+        "Registrar la revisión, el alcance, las comprobaciones completadas y bloqueadas, y el riesgo restante",
+        "Omitir del informe la comprobación bloqueada",
+        "Haz visible la cobertura no disponible para la decisión de publicación.",
+        "Un informe claro indica qué se ejecutó, qué no se ejecutó y cómo se gestiona el riesgo residual."
+      ],
+      [
+        "pcet-q-0045",
+        "Caso de denegación de permisos",
+        "Probar solo la solicitud permitida",
+        "Probar el resultado denegado y verificar el contrato de rechazo",
+        "Medir la cobertura de sentencias sin probar la denegación",
+        "Añade un caso para el resultado de decisión que aún no se ha probado.",
+        "El resultado denegado comprueba un comportamiento relevante para el riesgo que la cobertura actual no detecta."
+      ]
+    ]
+  ]
+]

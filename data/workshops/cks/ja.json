@@ -1,0 +1,137 @@
+[
+  [
+    "Assessment evidenceの不足",
+    "Benchmark reportではkubelet controlがfailedとされていますが、scannerはnode configuration fileを読み取れませんでした。findingとして記録する前に、正しい情報源でcontrolの状態を確認してください。",
+    [
+      [
+        "cks-q-0005",
+        "読み取り不能なcheckの扱い",
+        "Failedとして記録",
+        "Evidence unavailableとし、node設定を確認",
+        "Passedとして記録",
+        "読み取り可能なevidenceがないcheckでは、準拠か違反かを確定できません。",
+        "判定を割り当てる前に、管理者が正しいconfiguration sourceを確認する必要があります。"
+      ]
+    ]
+  ],
+  [
+    "古いSecret権限",
+    "billing reader groupは、より限定的なConfigMap権限を追加した後もSecretを読み取れます。有効な認証情報の露出を取り除き、変更後のaccessを確認してください。",
+    [
+      [
+        "cks-q-0018",
+        "既存のSecret grant",
+        "古いgrantを残す",
+        "古いSecret権限を削除または修正",
+        "ConfigMapのRoleBindingをもう一つ追加",
+        "RBACのgrantは合算されます。新しい限定的grantを追加しても、古いgrantは取り消されません。",
+        "古いgrantを変更すれば、追加されていたSecret権限を取り除けます。その後、有効なaccessを確認してください。"
+      ]
+    ]
+  ],
+  [
+    "Restricted admissionによる拒否",
+    "init containerでprivilege escalationが許可されているため、payments rolloutが拒否されました。承認済みのinit container動作を維持しながら、policyに準拠させてください。",
+    [
+      [
+        "cks-q-0041",
+        "Init containerのprivilege escalation",
+        "Allowed",
+        "Disallowed",
+        "container overrideなしで未指定",
+        "Restricted policyは通常のcontainerに加えてinit containerも確認します。",
+        "RestrictedではLinux init containerのprivilege escalationを禁止する必要があります。"
+      ]
+    ]
+  ],
+  [
+    "Namespace policyの移行",
+    "namespaceにはRestricted policyに違反するworkloadが残っています。ownerに修正期間を設け、互換性対応の完了後にenforcementできるよう準備してください。",
+    [
+      [
+        "cks-q-0040",
+        "初期policy action",
+        "Enforce",
+        "Warn",
+        "Privileged",
+        "現在のreleaseを進めつつ、違反を報告してください。",
+        "Warnは違反を報告し、Auditは記録しますが、requestは許可されます。"
+      ],
+      [
+        "cks-q-0042",
+        "承認済みworkloadのuser",
+        "runAsNonRoot設定なし",
+        "PodのrunAsNonRootをtrueに設定",
+        "rootとして実行",
+        "mount済みデータをすでに所有している承認済みの非root identityを使用してください。",
+        "承認済みimageが非root UIDで実行される場合、PodレベルのrunAsNonRoot trueでpolicyを満たせます。"
+      ]
+    ]
+  ],
+  [
+    "Release artifactの検証",
+    "Production imageには署名がありますが、identityがrelease systemと一致せず、manifestは変更可能なtagを使っています。検証済みartifactとdeployする参照先が一致するまでreleaseを止めてください。",
+    [
+      [
+        "cks-q-0060",
+        "期待するsigner identity",
+        "任意のcertificate identityを受け入れる",
+        "release systemのidentityとissuerを必須にする",
+        "署名があればidentity checkを省略",
+        "署名だけでは、期待するrelease systemが署名したことを確認できません。",
+        "identityとissuerを限定すると、未知のsignerによる署名を拒否できます。"
+      ],
+      [
+        "cks-q-0059",
+        "Podのimage参照",
+        "変更可能なrelease tag",
+        "検証済みimage digest",
+        "Latest tag",
+        "署名checkの対象となった変更不能なcontent参照を使ってください。",
+        "digestを使うと、Podの参照先を検証済みのimage contentに固定できます。"
+      ]
+    ]
+  ],
+  [
+    "Audit trailの復旧プロジェクト",
+    "RoleBindingの変更がcentral recordに残らず、control-plane Podを置き換えるとaudit eventが失われます。必要なrequest情報を適切な順で取得し、Podのライフサイクルを超えて保持してください。",
+    [
+      [
+        "cks-q-0077",
+        "Pod変更用audit ruleの順序",
+        "広範なmetadata catch-allを先に置く",
+        "catch-allより前にPod変更の個別ruleを置く",
+        "Catch-all ruleのみ",
+        "Audit policyは最初に一致したruleを使うため、詳細なcaseを先に配置してください。",
+        "最初に一致したaudit ruleによって記録levelが決まります。"
+      ],
+      [
+        "cks-q-0076",
+        "RoleBinding変更の詳細度",
+        "なし",
+        "Metadata level",
+        "Requestとresponseのbody",
+        "requestやresponseの内容を保存せず、実行者とrequest contextを記録してください。",
+        "Metadata levelではbodyを記録せず、requesterとrequest contextを記録します。"
+      ],
+      [
+        "cks-q-0078",
+        "Audit eventの保存先",
+        "Container filesystemのみ",
+        "Pod置き換え後も残るstorage",
+        "一時的なemptyDir",
+        "Audit Podとは別のライフサイクルを持つ保存先を選んでください。",
+        "永続性のあるbackendなら、control-plane Podの置き換え後もrecordを保持できます。"
+      ],
+      [
+        "cks-q-0016",
+        "Audit reviewerの権限",
+        "Verbとresourceへのwildcard",
+        "Audit namespace内のPodsとpods/logを読む",
+        "Deploymentsを更新し、Secretsを読む",
+        "ReviewerにはPodとそのlogsの確認に必要な権限だけを付与してください。",
+        "namespace scopedのRoleBindingで、Podと別resourceであるpods/logに明示的なread verbを付与できます。"
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Actualiser l’environnement d’exécution",
+    "Le propriétaire d’un notebook modifie l’Environment par défaut du workspace avant une vérification de données planifiée. La prochaine exécution utilise encore les anciennes bibliothèques. Faites en sorte qu’elle utilise l’environnement approuvé.",
+    [
+      [
+        "dp700-q-0001",
+        "Session notebook",
+        "Réutiliser la session Spark existante",
+        "Démarrer une nouvelle session avec le Workspace default",
+        "Épingler l’ancien Environment",
+        "Vérifiez si une session active peut récupérer une valeur par défaut qui vient de changer.",
+        "Une nouvelle session utilisant Workspace default récupère le paramètre du workspace."
+      ]
+    ]
+  ],
+  [
+    "Rétablir l’accès SQL",
+    "Un analyste peut interroger une table Lakehouse préparée via son endpoint SQL, mais ne peut pas ouvrir les fichiers bruts dans un notebook. Gardez un accès limité à SQL tout en autorisant la requête nécessaire.",
+    [
+      [
+        "dp700-q-0014",
+        "OneLake ReadAll",
+        "Activé",
+        "Désactivé",
+        "Accorder ReadAll à l’analyste",
+        "Gardez l’accès direct aux fichiers distinct de l’accès à l’endpoint SQL.",
+        "ReadData autorise les requêtes sur l’endpoint SQL. Ne pas cocher ReadAll évite les lectures directes de fichiers."
+      ]
+    ]
+  ],
+  [
+    "Cesser de relancer une erreur de schéma déterministe",
+    "Une copie nocturne échoue, car la source a renommé un champ et le mapping de destination ne correspond plus. Le pipeline gaspille de la capacité en répétant la même erreur. Corrigez la stratégie.",
+    [
+      [
+        "dp700-q-0047",
+        "Stratégie de nouvelle tentative de l’activité Copy",
+        "Réessayer UserError dix fois",
+        "Corriger le mapping et réserver les nouvelles tentatives limitées aux erreurs transitoires",
+        "Réessayer UserError une fois par minute",
+        "Une colonne manquante ne réapparaîtra pas après un délai.",
+        "La correction du mapping résout l’erreur déterministe. Des tentatives limitées conviennent aux échecs transitoires."
+      ]
+    ]
+  ],
+  [
+    "Séparer l’actualisation cloud du risque lié à la gateway",
+    "L’actualisation d’un dataflow cloud échoue maintenant lorsqu’une gateway locale redémarre, car une requête lit une table de correspondance sur site. Rendez l’actualisation cloud indépendante et conservez l’extraction locale.",
+    [
+      [
+        "dp700-q-0048",
+        "Organisation des dataflows",
+        "Garder les requêtes cloud et sur site dans un seul dataflow",
+        "Déplacer l’extraction sur site dans un dataflow séparé",
+        "Faire passer toutes les requêtes cloud par la gateway",
+        "Isolez la requête qui dépend de la gateway locale.",
+        "Un dataflow distinct pour les données sur site évite qu’une panne de sa gateway bloque les requêtes cloud."
+      ],
+      [
+        "dp700-q-0049",
+        "Diagnostic d’une actualisation en échec",
+        "Supprimer les détails de l’exécution",
+        "Télécharger les journaux du moteur Mashup depuis Recent runs",
+        "Augmenter le nombre de tentatives à 20",
+        "Capturez la trace du moteur tant que l’exécution en échec est encore disponible.",
+        "Recent runs fournit des journaux Mashup détaillés pendant la période de conservation."
+      ]
+    ]
+  ],
+  [
+    "Promouvoir les définitions en toute sécurité",
+    "Les changements de développement apportés à un Warehouse et à un Lakehouse doivent passer par Test sans remplacer les lignes de production. Réutilisez les paramètres d’environnement partagés et vérifiez la liaison en production.",
+    [
+      [
+        "dp700-q-0010",
+        "Comportement des données du deployment pipeline",
+        "Copier les lignes des tables Development dans Test",
+        "Promouvoir les définitions sans copier les données des tables OneLake",
+        "Fusionner les lignes Development dans Production",
+        "Promouvez les définitions des éléments tout en gardant séparées les données sous-jacentes de chaque étape.",
+        "Les deployment pipelines promeuvent les définitions et les schémas sans copier les données des tables OneLake."
+      ],
+      [
+        "dp700-q-0011",
+        "Configuration de l’environnement",
+        "Modifier le endpoint et le nom du Lakehouse de chaque élément",
+        "Utiliser des jeux de valeurs de workspace dans une variable library",
+        "Inscrire en dur les valeurs Production dans Development",
+        "Centralisez les valeurs qui varient selon le workspace.",
+        "La sélection du jeu de valeurs de chaque workspace résout les valeurs d’environnement des éléments qui les référencent."
+      ]
+    ]
+  ],
+  [
+    "Stabiliser le parcours d’analytique en streaming",
+    "Une mise à jour du firmware d’un appareil modifie le nom d’un champ JSON. La table active contient maintenant des mesures nulles, les opérateurs ont besoin d’alertes soutenues sur les seuils et les tableaux de bord ralentissent à cause des petits fichiers. Rétablissez l’ensemble du traitement opérationnel.",
+    [
+      [
+        "dp700-q-0052",
+        "Mapping JSON Eventhouse",
+        "Conserver le mapping vers readingKwh",
+        "Mapper energyKwh vers la colonne de destination",
+        "Supprimer la colonne de destination",
+        "Comparez le nom de propriété entrant au chemin JSON configuré.",
+        "La mise à jour du mapping d’ingestion rétablit l’extraction à partir du champ renommé."
+      ],
+      [
+        "dp700-q-0020",
+        "Déclencheur du pipeline",
+        "Interroger le stockage toutes les 10 minutes",
+        "Déclencher à la création des fichiers correspondants",
+        "S’exécuter une fois par jour à midi",
+        "Réagissez à l’arrivée du fichier au lieu de vérifier lorsqu’aucun fichier n’est arrivé.",
+        "Un déclencheur événementiel s’exécute à la création des fichiers correspondants et évite l’interrogation périodique inactive."
+      ],
+      [
+        "dp700-q-0054",
+        "Maintenance des fichiers Delta",
+        "Laisser les petits fichiers sans compactage",
+        "Exécuter OPTIMIZE et ajouter VORDER aux tables de service",
+        "Exécuter VACUUM toutes les heures",
+        "Compactez les petits fichiers et optimisez la couche de service, sollicitée en lecture.",
+        "OPTIMIZE compacte les fichiers et VORDER améliore l’organisation orientée lecture."
+      ],
+      [
+        "dp700-q-0057",
+        "Jointure entre faits et dimensions",
+        "Redistribuer les deux tables et utiliser une UDF Python ligne par ligne",
+        "Diffuser la petite dimension et utiliser les fonctions natives Spark SQL",
+        "Diffuser la grande table de faits et conserver l’UDF",
+        "Réduisez la redistribution côté grande table et évitez la sérialisation Python pour chaque ligne.",
+        "La diffusion d’une petite dimension évite de redistribuer la table de faits. Les fonctions natives évitent le surcoût Python ligne par ligne."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Admission denial",
+    "A release is blocked after a Deployment fails a required image rule. Keep the approved rule enforced and confirm failed requests are rejected.",
+    [
+      [
+        "kca-q-0002",
+        "validation failureAction",
+        "Audit",
+        "Enforce",
+        "Warn",
+        "Check the policy response for a failed validation.",
+        "Enforce rejects matching requests that fail validation."
+      ]
+    ]
+  ],
+  [
+    "Namespace label check",
+    "The platform team wants a policy to check production Namespace labels. The sample Namespace is rejected because the rule reads a path that does not exist.",
+    [
+      [
+        "kca-q-0005",
+        "Namespace label path",
+        "spec.template.metadata.labels",
+        "metadata.labels",
+        "spec.metadata.labels",
+        "Follow the Namespace object's own shape.",
+        "Namespace labels are stored directly in metadata.labels."
+      ]
+    ]
+  ],
+  [
+    "Background identity error",
+    "A policy using the submitting username produces confusing background results. Keep request-based enforcement and make the evaluation mode match the available identity.",
+    [
+      [
+        "kca-q-0053",
+        "background evaluation",
+        "true",
+        "false",
+        "leave unset",
+        "Ask whether a stored object has its original AdmissionReview user.",
+        "Background scans do not have the original request user identity."
+      ]
+    ]
+  ],
+  [
+    "Scoped production rule",
+    "A change must apply only to Deployments in production namespaces, and only on create or update. Review both selectors before enabling the policy.",
+    [
+      [
+        "kca-q-0043",
+        "namespaceSelector",
+        "matchLabels: {environment: staging}",
+        "matchLabels: {environment: production}",
+        "matchLabels: {team: platform}",
+        "The label belongs to the Namespace, not the Deployment.",
+        "namespaceSelector evaluates labels on Namespace objects."
+      ],
+      [
+        "kca-q-0044",
+        "operations",
+        "[DELETE]",
+        "[CREATE, UPDATE]",
+        "[CONNECT, UPDATE]",
+        "Keep the resource criteria and request operations as separate checks.",
+        "Kinds and namespaceSelector combine with AND, while the operation list limits request types."
+      ]
+    ]
+  ],
+  [
+    "Safe policy upgrade",
+    "A cluster upgrade changes policy APIs and skips an intermediate minor release. The change window requires a reviewed migration plan before workloads are touched.",
+    [
+      [
+        "kca-q-0029",
+        "release review scope",
+        "target release notes only",
+        "all intervening minor release notes",
+        "chart README only",
+        "Trace every skipped minor release before selecting the upgrade path.",
+        "Kyverno guidance calls for reviewing each intervening minor release when skipping a version."
+      ],
+      [
+        "kca-q-0028",
+        "CRD handling",
+        "replace only the admission image",
+        "follow version-specific CRD and migration steps",
+        "delete CRDs and recreate them",
+        "Inventory stored resources before changing their API definitions.",
+        "Upgrades can require supporting resource and CRD changes, not only a new controller image."
+      ]
+    ]
+  ],
+  [
+    "Policy delivery pipeline",
+    "The team wants a reviewed policy bundle published and checked against a known-good workload and a deliberately noncompliant one. Keep publication separate from cluster activation.",
+    [
+      [
+        "kca-q-0011",
+        "bundle publication",
+        "kyverno oci push ./policies",
+        "kyverno oci push ./policies -i registry.example/team/policies:v1",
+        "kubectl apply -f ./policies",
+        "Use the documented image reference option for the bundle destination.",
+        "The OCI push command accepts a directory and an image reference with -i."
+      ],
+      [
+        "kca-q-0035",
+        "regression test outcomes",
+        "no fixture expectations",
+        "known-good allowed and missing-label denied",
+        "both fixtures expected to deny",
+        "State the desired result for each fixture so future changes are checked.",
+        "Expected outcomes make the policy test suite a regression check."
+      ],
+      [
+        "kca-q-0031",
+        "local resource evaluation",
+        "kyverno apply policy.yaml --cluster",
+        "kyverno apply policy.yaml --resource deployment.yaml",
+        "kubectl apply -f deployment.yaml",
+        "Choose the local evaluation path that consumes files without an API request.",
+        "kyverno apply can evaluate policy against resource files locally."
+      ],
+      [
+        "kca-q-0012",
+        "activation step",
+        "publish bundle and wait",
+        "retrieve and apply the approved reference",
+        "restart Kyverno controllers",
+        "A registry stores the artifact, but cluster state needs a separate deployment action.",
+        "Publishing an OCI bundle does not activate it in a cluster."
+      ]
+    ]
+  ]
+]

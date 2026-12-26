@@ -1,0 +1,137 @@
+[
+  [
+    "Request data mismatch",
+    "Two teams have entered the same carrier under different spellings. Correct the request data design before the weekly report is rebuilt.",
+    [
+      [
+        "pl900-q-0018",
+        "Shipment carrier field",
+        "Free-text carrier name",
+        "Lookup to the Carrier table",
+        "Calculated text copied from the last shipment",
+        "Point each shipment at one maintained carrier record.",
+        "A lookup links each shipment to the authoritative Carrier row."
+      ]
+    ]
+  ],
+  [
+    "Broken approval run",
+    "A department reports that its approval automation stopped updating the request record. Find the first place to inspect and restore a reliable run.",
+    [
+      [
+        "pl900-q-0023",
+        "Flow troubleshooting view",
+        "App screen layout",
+        "Flow run history",
+        "Dataverse table relationship",
+        "Inspect the executions and their error details.",
+        "Run history shows individual flow results and errors for troubleshooting."
+      ]
+    ]
+  ],
+  [
+    "Unsafe connector mix",
+    "A maker wants to combine a trusted business connector with an unapproved external service. Set the environment control that governs this data path.",
+    [
+      [
+        "pl900-q-0006",
+        "Connector combination control",
+        "Environment role assignment",
+        "Data loss prevention policy",
+        "Canvas screen visibility rule",
+        "Choose the policy that controls which connectors can be combined.",
+        "A DLP policy governs connector combinations and data movement in scope."
+      ]
+    ]
+  ],
+  [
+    "Separate production work",
+    "A team’s test edit interrupted live invoice processing. Set up a safer lifecycle for the next app change and confirm who can use the data.",
+    [
+      [
+        "pl900-q-0021",
+        "Maker test workspace",
+        "Default environment used for live invoices",
+        "Dedicated development environment",
+        "Production environment shared with all makers",
+        "Separate experiments from the live workload.",
+        "Dedicated environments isolate resources, data, and access by lifecycle stage."
+      ],
+      [
+        "pl900-q-0005",
+        "Dataverse record access",
+        "App maker permission only",
+        "Dataverse security role granting needed data access",
+        "Global administrator for every app user",
+        "Grant data access through the data security layer with appropriate scope.",
+        "App creation rights and Dataverse record access are separate permissions."
+      ]
+    ]
+  ],
+  [
+    "Field service app and alert",
+    "Warehouse staff need a tailored phone workflow, and a failed inspection must notify the service team. Configure the app and event response for the pilot.",
+    [
+      [
+        "pl900-q-0007",
+        "Warehouse inspection interface",
+        "Model-driven app with fixed forms",
+        "Canvas app with tailored screens",
+        "Public Power Pages site",
+        "Choose the app type that lets the maker shape the screen sequence.",
+        "Canvas apps let makers tailor screens and controls around a workflow."
+      ],
+      [
+        "pl900-q-0001",
+        "Failed inspection follow-up",
+        "Scheduled cloud flow",
+        "Power Automate follow-up action",
+        "Power Pages form theme",
+        "Use automation to run the follow-up after the inspection event.",
+        "Power Automate can run the follow-up action after a task interface submits data."
+      ]
+    ]
+  ],
+  [
+    "Policy support agent release",
+    "Employees need current leave guidance, and the owner is preparing an agent update. Ground responses in approved material and check answer behavior before release.",
+    [
+      [
+        "pl900-q-0011",
+        "Leave policy grounding",
+        "Unreviewed chat history",
+        "Approved policy knowledge source",
+        "Maker's personal notes",
+        "Select authoritative content the agent can reference.",
+        "Knowledge sources let the agent reference selected documents and organizational content."
+      ],
+      [
+        "pl900-q-0012",
+        "Post-update answer check",
+        "Publish without evaluation",
+        "Refresh knowledge and evaluate answers",
+        "Increase session volume only",
+        "Check behavior after updating the policy source.",
+        "Owners should keep knowledge current and evaluate answer behavior after source changes."
+      ],
+      [
+        "pl900-q-0049",
+        "Make the update visible",
+        "Save draft only",
+        "Publish the updated agent",
+        "Rename the Teams channel",
+        "Ensure the revised agent version reaches the user channel.",
+        "Published channels show updates after the maker publishes again."
+      ],
+      [
+        "pl900-q-0014",
+        "Agent service connection",
+        "Custom HTTP integration for every service",
+        "Supported connectors for configured services",
+        "Shared maker credentials in each action",
+        "Use the supported service bridge for the required connections.",
+        "Connectors let apps and flows use supported triggers and actions from services such as SharePoint and Teams."
+      ]
+    ]
+  ]
+]

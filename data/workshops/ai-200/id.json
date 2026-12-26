@@ -1,0 +1,137 @@
+[
+  [
+    "Perbaiki pengambilan image inference",
+    "Revision Container App tidak dapat mengambil private inference image. Workload menggunakan managed identity dan registry memakai RBAC Registry Permissions. Atur izin identity agar revision dapat dimulai tanpa password registry tersimpan.",
+    [
+      [
+        "ai200-q-0002",
+        "Role pengambilan image workload",
+        "Contributor pada registry",
+        "Tetapkan AcrPull kepada managed identity workload",
+        "Simpan password administrator registry di app setting",
+        "Periksa identity yang digunakan app untuk mengambil image",
+        "AcrPull memberi managed identity akses mengambil image tanpa password melalui RBAC Registry Permissions."
+      ]
+    ]
+  ],
+  [
+    "Perbaiki endpoint Service AKS",
+    "Pod berstatus Ready, tetapi permintaan melalui Service ClusterIP gagal dan daftar endpoint kosong. Perbaiki field selector agar traffic mencapai pod yang dimaksud.",
+    [
+      [
+        "ai200-q-0012",
+        "Selector pod Service",
+        "app: embedding-api",
+        "Cocokkan dengan label pada pod workload yang Ready",
+        "Pilih semua pod dalam namespace",
+        "Bandingkan selector Service dengan label pod",
+        "Service membuat endpoint untuk pod Ready yang labelnya cocok dengan selector."
+      ]
+    ]
+  ],
+  [
+    "Cegah restart model terlalu dini",
+    "Pod model memerlukan 45 detik untuk memuat weights, tetapi Kubernetes me-restart-nya sebelum inisialisasi selesai. Perbarui perilaku probe agar startup dapat selesai sebelum pemeriksaan kesehatan dimulai.",
+    [
+      [
+        "ai200-q-0011",
+        "Probe container model",
+        "Gunakan pemeriksaan liveness sejak proses dimulai",
+        "Tambahkan startupProbe untuk inisialisasi yang lambat",
+        "Nonaktifkan semua health probe selamanya",
+        "Lindungi proses inisialisasi sambil mempertahankan health check berikutnya",
+        "Startup probe menunda pemeriksaan liveness dan readiness sampai startup berhasil."
+      ]
+    ]
+  ],
+  [
+    "Jaga keandalan worker Service Bus",
+    "Worker pemrosesan PDF menangani job lebih lama daripada durasi queue lock dan harus mempertahankan urutan pembaruan untuk dokumen yang sama. Atur kedua kontrol penanganan pesan sesuai kebutuhan tersebut.",
+    [
+      [
+        "ai200-q-0035",
+        "Lock untuk pemrosesan lama",
+        "Gunakan lock tetap 60 detik dan coba lagi saat kedaluwarsa",
+        "Gunakan PeekLock dengan AutoLockRenewer",
+        "Gunakan ReceiveAndDelete sebelum pemrosesan",
+        "Pilih mode yang mempertahankan pesan dan memperpanjang lock-nya",
+        "AutoLockRenewer memperpanjang message lock selama pemrosesan panjang berlangsung."
+      ],
+      [
+        "ai200-q-0037",
+        "Urutan per dokumen",
+        "Proses semua pesan sesuai urutan kedatangan queue di semua worker",
+        "Tetapkan session_id berdasarkan document_id dan proses per session",
+        "Tetapkan satu session global untuk setiap dokumen",
+        "Gunakan identifier tiap dokumen sebagai batas urutan",
+        "Session mempertahankan urutan FIFO di dalam session, sementara session berbeda dapat diproses secara paralel."
+      ]
+    ]
+  ],
+  [
+    "Perkuat rotasi secret",
+    "Worker AI membaca secret produksi dan function otomatis merotasi kredensial dua slot. Atur akses secret dan rotasi agar slot aktif tetap valid selama worker memperbarui kredensial.",
+    [
+      [
+        "ai200-q-0048",
+        "Role pembacaan secret worker",
+        "Contributor pada Key Vault",
+        "Berikan Key Vault Secrets User kepada workload identity",
+        "Berikan subscription Owner kepada workload identity",
+        "Gunakan data role dengan hak minimum untuk membaca nilai secret",
+        "Key Vault Secrets User memberikan izin data-plane untuk membaca nilai secret."
+      ],
+      [
+        "ai200-q-0052",
+        "Rotasi slot kredensial",
+        "Buat ulang kredensial pada slot aktif terlebih dahulu",
+        "Buat ulang slot tidak aktif dan beri waktu worker untuk memperbarui kredensial",
+        "Nonaktifkan kedua slot sampai semua worker di-restart",
+        "Pertahankan kredensial saat ini tetap valid selama transisi",
+        "Memperbarui slot tidak aktif memungkinkan worker dengan cache beralih tanpa memutus kredensial aktif."
+      ]
+    ]
+  ],
+  [
+    "Operasikan pipeline dokumen yang dapat ditelusuri",
+    "Layanan ingestion baru menyimpan potongan dokumen, memproses pesan queue, dan harus memberi sinyal kegagalan yang berguna bagi staf on-call. Atur empat kontrol terkait pada storage, messaging, dan monitoring sebelum pipeline diaktifkan.",
+    [
+      [
+        "ai200-q-0015",
+        "Pencarian dokumen yang diketahui",
+        "Jalankan kueri SQL lintas partisi untuk setiap ID yang diketahui",
+        "Gunakan read_item dengan document ID dan partition key",
+        "Pindai container untuk mencari teks yang cocok",
+        "Gunakan nilai key yang diketahui untuk pembacaan langsung",
+        "Point read menggunakan item ID dan partition key tanpa menjalankan kueri SQL."
+      ],
+      [
+        "ai200-q-0036",
+        "Penanganan pesan tidak valid",
+        "Coba ulang payload tidak valid sampai MaxDeliveryCount",
+        "Pindahkan ke dead-letter dengan metadata diagnostik",
+        "Hapus tanpa mencatat alasan",
+        "Arahkan payload yang tidak dapat diproses ke dead-letter queue beserta konteksnya",
+        "Dead-letter pada poison message mencegah pemrosesan berulang dan menyimpan metadata diagnostik."
+      ],
+      [
+        "ai200-q-0055",
+        "Tracing layanan Python",
+        "Tambahkan print statement khusus untuk setiap request",
+        "Konfigurasikan Azure Monitor OpenTelemetry Distro",
+        "Kirim span ke file lokal yang tidak terkait",
+        "Gunakan integrasi OpenTelemetry standar untuk Azure Monitor",
+        "Azure Monitor OpenTelemetry Distro adalah integrasi Python standar untuk Application Insights."
+      ],
+      [
+        "ai200-q-0060",
+        "Notifikasi dead-letter",
+        "Periksa queue secara manual sekali sehari",
+        "Gunakan metric alert dan Action Group untuk notifikasi",
+        "Gunakan kueri log percentile hanya untuk counter queue numerik",
+        "Buat alert pada metric platform dan teruskan notifikasinya",
+        "Metric alert mengevaluasi counter platform dan Action Group mengirim notifikasi email atau webhook."
+      ]
+    ]
+  ]
+]

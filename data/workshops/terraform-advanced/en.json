@@ -1,0 +1,137 @@
+[
+  [
+    "Stale production proposal",
+    "An outage route was changed in the console after a saved plan was prepared. Reconcile the approved remote state before the next change.",
+    [
+      [
+        "tfadv-q-0008",
+        "Recovery input",
+        "Apply the old plan file",
+        "Refresh state from the remote object, then create and review a new plan",
+        "Delete state and start over",
+        "Record the observed remote value and review the resulting proposal.",
+        "Refreshing state captures the incident change so the plan reflects current reality."
+      ]
+    ]
+  ],
+  [
+    "Cleanup preview",
+    "A staging environment is ready for retirement. The reviewer must see the deletions and confirm the intended workspace before anything is removed.",
+    [
+      [
+        "tfadv-q-0010",
+        "Preview command",
+        "terraform destroy",
+        "terraform plan -destroy",
+        "terraform apply -auto-approve",
+        "Generate a destroy plan for review without executing it.",
+        "Destroy planning previews deletions without changing remote objects."
+      ]
+    ]
+  ],
+  [
+    "Unsafe module default",
+    "A module upgrade changes an omitted input default and the plan now replaces a production database. Identify the source before approving.",
+    [
+      [
+        "tfadv-q-0054",
+        "Upgrade decision",
+        "Approve because init succeeded",
+        "Inspect changed module defaults and compare the plan impact",
+        "Delete the provider lock file",
+        "Compare the module input contract and plan before accepting the changed default.",
+        "Initialization does not validate the operational effect of a module default change."
+      ]
+    ]
+  ],
+  [
+    "Account lookup",
+    "A root stack has a standard provider and a recovery account alias. A data lookup for the recovery DNS zone must use the intended credentials.",
+    [
+      [
+        "tfadv-q-0021",
+        "Lookup provider",
+        "Default provider configuration",
+        "Recovery provider alias",
+        "Provider lock selection",
+        "Bind the data source to the recovery alias.",
+        "Selecting the alias routes the lookup through the intended account configuration."
+      ],
+      [
+        "tfadv-q-0062",
+        "Bucket provider",
+        "Default region provider",
+        "Recovery alias for the west region",
+        "No provider selection",
+        "Assign the resource to the recovery provider configuration.",
+        "The explicit alias makes the resource use the intended region and credentials."
+      ]
+    ]
+  ],
+  [
+    "Runner authentication",
+    "A private CI runner can reach the cloud API, but the provider fails before planning. The security team requires short lived credentials and least privilege.",
+    [
+      [
+        "tfadv-q-0064",
+        "Credential source",
+        "Committed static access key",
+        "Provider supported external credential mechanism",
+        "Print environment credentials to logs",
+        "Remove the static key and use the approved external credential path.",
+        "External credentials keep secrets out of source control and logs."
+      ],
+      [
+        "tfadv-q-0077",
+        "Role scope",
+        "Broad account administrator role",
+        "Role limited to required operations",
+        "One shared unrestricted role for all runs",
+        "Narrow the dynamic role to the operations this workspace needs.",
+        "Least privilege limits the effect of compromised or misused run credentials."
+      ]
+    ]
+  ],
+  [
+    "Safe production refactor",
+    "A VPC is moving into a child module while the team tightens provider versions and credentials. Preserve existing objects and require review of the exact change.",
+    [
+      [
+        "tfadv-q-0055",
+        "Resource address",
+        "Delete the old object and create a new VPC",
+        "Declare the old address moves to the module address",
+        "Change only the display name",
+        "Tell Terraform that the existing object now has its new module address.",
+        "An address move preserves the existing remote object during refactoring."
+      ],
+      [
+        "tfadv-q-0061",
+        "Provider constraint",
+        "Allow every future provider version",
+        "Constrain compatible releases to the tested 5.x series",
+        "Pin the registry module instead",
+        "Set the provider version constraint to the approved compatible range.",
+        "A bounded constraint communicates which provider releases the configuration accepts."
+      ],
+      [
+        "tfadv-q-0065",
+        "Authentication",
+        "Commit an access key in the provider block",
+        "Use an external credential mechanism",
+        "Put the key in a checked in tfvars file",
+        "Remove static credentials from configuration and use the approved external source.",
+        "External credential mechanisms avoid storing access keys in the repository."
+      ],
+      [
+        "tfadv-q-0004",
+        "Approval artifact",
+        "Apply a newly generated unreviewed plan",
+        "Apply the exact saved plan approved for this change",
+        "Run validate and treat it as approval",
+        "Use the saved plan artifact that reviewers inspected.",
+        "The saved plan ties execution to the reviewed proposal."
+      ]
+    ]
+  ]
+]

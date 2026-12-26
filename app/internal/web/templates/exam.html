@@ -41,6 +41,7 @@
         {{if .D.pool}}<a class="btn ghost" href="#practice">{{template "icon" "timer"}}{{.T "exam.practice"}}</a>{{end}}
         {{if $total}}
           {{if .Static}}<a class="textlink" data-dashboard-link href="{{.L "/my/"}}?course={{$e.ID}}">{{template "icon" "target"}}{{.T "dash.title"}}</a>
+          {{if .D.pathCert}}<a class="textlink" href="#projects">{{template "icon" "layers"}}{{.T "work.title"}}</a>{{end}}
           <p class="offline-save"><button type="button" class="btn ghost" data-offline="{{$e.ID}}" hidden>{{template "icon" "download"}}{{.T "static.offline_save"}}</button><span class="muted small" data-offline-out aria-live="polite"></span></p>
           <p class="muted small card-hint">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
           {{else if not .User}}<p class="muted small card-hint">{{if .Local}}{{.T "profiles.progress_hint"}}{{else}}{{.T "course.signin_progress"}}{{end}} <a href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>{{end}}
@@ -61,6 +62,12 @@
       {{if .Sources}}<p class="muted small">{{$.T "intro.source"}} {{range $i, $s := .Sources}}{{if $i}} · {{end}}<a href="{{$s.URL}}" rel="noopener noreferrer" target="_blank"{{if ne $in.Lang $.Lang}} lang="{{htmllang $in.Lang}}" dir="{{langdir $in.Lang}}"{{end}}>{{$s.Title}}</a>{{end}}</p>{{end}}
       {{if ne .Lang $.Lang}}<p class="muted small">{{$.T "intro.english"}}</p>{{end}}
     </section>
+    {{end}}
+    {{if .Static}}
+    <div class="course-extras" data-extras="{{$e.ID}}">
+      {{if .D.pathCert}}<details id="projects" class="extra-box"><summary>{{.T "work.title"}}</summary><div data-projects></div></details>{{end}}
+      <details id="coverage" class="extra-box"><summary>{{.T "quality.title"}}</summary><div data-quality></div></details>
+    </div>
     {{end}}
     <section class="learn-box">
       <h2>{{.T "course.learn_h"}}</h2>

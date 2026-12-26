@@ -1,0 +1,137 @@
+[
+  [
+    "Cola de extracción de facturas",
+    "El equipo que recibe facturas necesita extraer campos estructurados de una cola grande de documentos, con baja latencia y costos de solicitud controlados. Elige el nivel de servicio antes de reabrir la recepción.",
+    [
+      [
+        "gail-q-0004",
+        "Nivel de servicio del modelo",
+        "Nivel de razonamiento de alto costo",
+        "Nivel Flash-Lite",
+        "Solo revisión manual",
+        "Ajusta la opción al volumen, la latencia y las restricciones de costo de las solicitudes.",
+        "Flash-Lite está diseñado para solicitudes de gran volumen y sensibles a la latencia, con un nivel de costo más bajo."
+      ]
+    ]
+  ],
+  [
+    "Corregir la búsqueda del catálogo",
+    "Los compradores no encuentran artículos cuando la frase que usan difiere del título del producto, pero los códigos de pieza exactos deben seguir funcionando. Restablece ambas formas de búsqueda.",
+    [
+      [
+        "gail-q-0007",
+        "Modo de coincidencia de búsqueda",
+        "Solo semántica densa",
+        "Híbrido, denso y disperso",
+        "Solo palabras clave exactas",
+        "El índice debe comprender la intención y conservar las coincidencias exactas de códigos.",
+        "La búsqueda híbrida combina coincidencias semánticas y sintácticas para frases y códigos de pieza."
+      ]
+    ]
+  ],
+  [
+    "Puerta de aprobación de versiones del modelo",
+    "Un servicio orientado a clientes tiene un compromiso estricto de disponibilidad. Revisa el ciclo de vida propuesto para el modelo antes de aprobarlo como dependencia de producción.",
+    [
+      [
+        "gail-q-0005",
+        "Ciclo de vida del modelo en producción",
+        "Modelo Preview sin alternativa",
+        "Modelo GA con plan de migración",
+        "Modelo base sin revisar",
+        "Usa un canal de lanzamiento con un compromiso de disponibilidad documentado.",
+        "Los modelos GA tienen períodos de disponibilidad definidos y aviso de migración, mientras que Preview no ofrece garantía de GA."
+      ]
+    ]
+  ],
+  [
+    "Acceso controlado de agentes",
+    "Los analistas necesitan un entorno visual para crear un agente de soporte. Limite la selección a modelos aprobados en todos los proyectos.",
+    [
+      [
+        "gail-q-0015",
+        "Espacio de trabajo para crear agentes",
+        "Código de producción sin revisar",
+        "Espacio visual de Agent Studio",
+        "Sesión compartida de consola de administración",
+        "Elige el espacio de bajo código diseñado para crear prototipos de agentes.",
+        "Agent Studio ofrece un espacio visual para crear prototipos de instrucciones y agentes sin código."
+      ],
+      [
+        "gail-q-0021",
+        "Política de acceso a modelos",
+        "Permitir cualquier implementación de modelo",
+        "Política de organización para modelos aprobados",
+        "Deshabilitar la revisión de modelos",
+        "Define el límite de modelos permitidos en el nivel que heredan los proyectos.",
+        "Una política de organización de Model Garden puede controlar el acceso a modelos en el ámbito de la organización, la carpeta o el proyecto."
+      ]
+    ]
+  ],
+  [
+    "Asistente documental con fuentes verificables",
+    "El personal de cumplimiento necesita respuestas limitadas a un conjunto aprobado de documentos. También requiere resultados legibles por máquina que la aplicación pueda procesar de forma segura.",
+    [
+      [
+        "gail-q-0028",
+        "Ámbito de las fuentes de respuesta",
+        "Todos los sistemas de la empresa conectados",
+        "Solo fuentes de cumplimiento seleccionadas",
+        "Búsqueda pública sin restricciones",
+        "Limita la recuperación al material aprobado para esta tarea.",
+        "Notebook for business limita las respuestas a preguntas a las fuentes seleccionadas manualmente."
+      ],
+      [
+        "gail-q-0017",
+        "Formato de respuesta",
+        "Prosa sin formato especificado",
+        "Campos JSON con nombre y validación",
+        "Markdown libre",
+        "Indica los campos requeridos y valida la estructura devuelta.",
+        "Los formatos de salida explícitos guían al modelo, y la validación de la aplicación detecta resultados mal formados."
+      ]
+    ]
+  ],
+  [
+    "Ingreso gobernado de IA empresarial",
+    "Una empresa incorpora un asistente de IA para trabajo confidencial y un agente independiente que puede invocar herramientas aprobadas. Antes del lanzamiento, establece límites de datos, controles de modelos y acceso atribuible a las herramientas.",
+    [
+      [
+        "gail-q-0027",
+        "Espacio de trabajo para empleados",
+        "Chat público de consumo",
+        "Espacio empresarial con SSO y ACL",
+        "Cuenta compartida anónima",
+        "Usa un espacio con identidad organizativa y permisos sobre las fuentes.",
+        "Los controles empresariales incluyen SSO y acceso a datos organizativos que respeta los permisos."
+      ],
+      [
+        "gail-q-0022",
+        "Revisión de Model Garden",
+        "Desplegar de inmediato los modelos marcados",
+        "Revisar los modelos marcados y bloquear los inseguros",
+        "Ignorar los resultados del análisis",
+        "Compruebe el resultado antes del despliegue.",
+        "Los modelos sospechosos requieren revisión. Los modelos inseguros se bloquean."
+      ],
+      [
+        "gail-q-0014",
+        "Identidad que llama como agente",
+        "Cuenta de administrador compartida",
+        "Identidad única del agente desplegado",
+        "Cuenta personal del desarrollador",
+        "Permite atribuir cada agente desplegado de forma independiente.",
+        "Las identidades únicas de agentes permiten controlar el acceso con IAM y distinguirlos en las auditorías."
+      ],
+      [
+        "gail-q-0023",
+        "Umbral de seguridad de respuesta",
+        "Sin filtrado de contenido",
+        "Umbrales de seguridad probados",
+        "Bloquear todas las respuestas",
+        "Ajusta el umbral según el riesgo del servicio y valida el resultado.",
+        "El filtrado integrado y la puntuación de seguridad se pueden probar frente a la tolerancia al riesgo de la organización."
+      ]
+    ]
+  ]
+]

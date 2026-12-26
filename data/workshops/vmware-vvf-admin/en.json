@@ -1,0 +1,137 @@
+[
+  [
+    "Join the maintenance window",
+    "Two hosts fail vCenter onboarding before a weekend upgrade. Restore a supported baseline and prove both hosts are manageable.",
+    [
+      [
+        "vvfadm-q-0047",
+        "Host hypervisor baseline (vCenter 9.0)",
+        "ESX 7.0 Update 3",
+        "ESX 8.0 or later",
+        "ESX 7.0 Update 3 with a newer vCenter",
+        "Check the supported host floor.",
+        "vCenter 9.0 requires ESX 8.0 or later."
+      ]
+    ]
+  ],
+  [
+    "Stop the CPU queue",
+    "Month-end reports pause while the host has spare CPU. Remove the setting that prevents the VM using available capacity.",
+    [
+      [
+        "vvfadm-q-0010",
+        "VM CPU policy",
+        "Hard limit enabled",
+        "No hard limit",
+        "Raise hard limit slightly",
+        "A limit remains binding even with spare host capacity.",
+        "Removing the hard cap lets the scheduler use available CPU."
+      ]
+    ]
+  ],
+  [
+    "Protect rack availability",
+    "A storage review finds mirror copies can land in the same rack. Make placement reflect the physical failure boundary.",
+    [
+      [
+        "vvfadm-q-0021",
+        "vSAN placement domain",
+        "No rack fault domains",
+        "Named rack fault domains",
+        "One shared fault domain",
+        "Tie the logical placement map to the rack layout.",
+        "Named fault domains help keep copies on separate racks."
+      ]
+    ]
+  ],
+  [
+    "Prepare predictable remediation",
+    "A patch window must reduce drift and finish within the approved window. Set the cluster software and pre-stage its payload.",
+    [
+      [
+        "vvfadm-q-0008",
+        "Cluster lifecycle mode",
+        "Per-host manual updates",
+        "Unified declarative image",
+        "Independent host baselines",
+        "Use one desired specification across the cluster.",
+        "A unified image reduces host configuration drift."
+      ],
+      [
+        "vvfadm-q-0051",
+        "Patch payload timing",
+        "Download during remediation",
+        "Stage before maintenance",
+        "Skip payload download",
+        "Move downloads out of the short maintenance window.",
+        "Staging update payloads ahead of time shortens remediation."
+      ]
+    ]
+  ],
+  [
+    "Keep the cluster serviceable",
+    "The cluster is busy and must update one host at a time. Preserve enough failover capacity and align host firmware with the image.",
+    [
+      [
+        "vvfadm-q-0052",
+        "Remediation capacity gate",
+        "Start at 85 percent host memory",
+        "Confirm surviving hosts can hold workloads",
+        "Ignore capacity because hosts update serially",
+        "Check the remaining cluster capacity before evacuation.",
+        "At high utilization the surviving hosts may not fit evacuated VMs."
+      ],
+      [
+        "vvfadm-q-0054",
+        "Firmware lifecycle integration",
+        "Firmware outside cluster image",
+        "Add HSM firmware and drivers component",
+        "Replace the ESX image with firmware only",
+        "Include the hardware support integration in the desired image.",
+        "An HSM can add firmware and drivers to image remediation."
+      ]
+    ]
+  ],
+  [
+    "Launch a governed workload platform",
+    "A new cluster will serve application teams through isolated namespaces. The change must include resilient prerequisites, usable storage and networks, and scoped access.",
+    [
+      [
+        "vvfadm-q-0033",
+        "Supervisor prerequisites",
+        "DRS disabled and HA enabled",
+        "Enable DRS and HA",
+        "Enable DRS and disable HA",
+        "Verify both cluster services before enabling Supervisor.",
+        "Supervisor requires both DRS and HA on the cluster."
+      ],
+      [
+        "vvfadm-q-0036",
+        "Supervisor backing configuration",
+        "Management network only",
+        "Storage policy plus management and workload networks",
+        "Workload network only",
+        "Check each required backing before the enablement step.",
+        "VKS Quickstart needs a storage policy and both networks."
+      ],
+      [
+        "vvfadm-q-0038",
+        "Workload IP capacity",
+        "No workload IP pool",
+        "Adequate workload network IP pools",
+        "Reuse management pool without checking capacity",
+        "Estimate node and service address needs first.",
+        "Insufficient workload IP ranges can stop deployment."
+      ],
+      [
+        "vvfadm-q-0046",
+        "Handover validation",
+        "Skip cross-host workload test",
+        "Complete live vMotion across every host",
+        "Test only host power state",
+        "Run the migration across the whole cluster before handover.",
+        "Live vMotion checks networking, storage reachability, and CPU compatibility."
+      ]
+    ]
+  ]
+]

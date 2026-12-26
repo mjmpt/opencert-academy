@@ -1,0 +1,137 @@
+[
+  [
+    "Revisar la importación desconocida",
+    "Una pull request añade un paquete auxiliar que la compilación no puede resolver. Identifica una comprobación segura antes de integrar el cambio.",
+    [
+      [
+        "ghc-q-0001",
+        "Comprobación de dependencias",
+        "Aceptar la importación porque el código parece válido",
+        "Verificar el paquete y la API en el registry configurado",
+        "Desactivar las comprobaciones de dependencias",
+        "Comprueba que el paquete exista antes de confiar en la sugerencia.",
+        "El código generado puede mencionar paquetes o métodos inexistentes."
+      ]
+    ]
+  ],
+  [
+    "Restablecer la aprobación humana",
+    "Una pull request tiene un comentario de revisión de código de Copilot, pero la rama protegida sigue exigiendo aprobación. Cumple la regla de la rama con la decisión humana requerida.",
+    [
+      [
+        "ghc-q-0006",
+        "Revisión requerida",
+        "Contar el comentario de Copilot como aprobación",
+        "Solicitar la aprobación de una persona autorizada",
+        "Eliminar el requisito de revisión de la rama",
+        "Comprueba qué estado de revisión envía la revisión automatizada.",
+        "La revisión de código de Copilot envía de forma predeterminada una revisión con estado Comment, que no satisface el requisito de aprobación."
+      ]
+    ]
+  ],
+  [
+    "Validar las pruebas generadas",
+    "Copilot propone un cálculo de impuestos y las pruebas unitarias correspondientes. QA detecta un error en el límite de un tramo, aunque las pruebas generadas pasan. Define qué deben comprobar las pruebas.",
+    [
+      [
+        "ghc-q-0007",
+        "Aserciones de límites tributarios",
+        "Conservar las aserciones generadas sin revisarlas",
+        "Comprobar las aserciones frente a los requisitos tributarios aprobados",
+        "Aumentar la cantidad de pruebas sin comprobar los valores esperados",
+        "Verifica los resultados esperados de forma independiente de la implementación generada.",
+        "Las pruebas creadas a partir de la misma especificación ambigua pueden conservar el mismo error."
+      ]
+    ]
+  ],
+  [
+    "Proteger un cambio en el código",
+    "Una persona desarrolladora quiere que Copilot planifique una implementación en todo el repositorio y que los cambios se hagan solo después de revisarlos. Mantén la exploración en modo de solo lectura y exige los controles habituales de integración.",
+    [
+      [
+        "ghc-q-0010",
+        "Modo de planificación",
+        "Modo de agente con ediciones automáticas",
+        "Modo Plan",
+        "Autocompletado en línea",
+        "Usa el modo que inspecciona y propone sin modificar archivos.",
+        "El modo Plan presenta un plan estructurado sin editar hasta que se apruebe."
+      ],
+      [
+        "ghc-q-0008",
+        "Aprobación de integración",
+        "Permitir la integración directa sin revisión humana",
+        "Exigir revisión humana mediante las reglas de la rama",
+        "Tratar las instrucciones personalizadas como aprobación",
+        "Mantén el control de revisión humana existente en la pull request.",
+        "Las reglas del repositorio exigen revisión humana aunque la IA haya ayudado a crear el cambio."
+      ]
+    ]
+  ],
+  [
+    "Controlar la ejecución de la CLI",
+    "Un trabajo de CI resume commits y debe terminar sin esperar a una persona desarrolladora. Mantén la salida limpia y limita las herramientas disponibles a las necesarias para la tarea.",
+    [
+      [
+        "ghc-q-0016",
+        "Ejecución del prompt",
+        "Sesión interactiva",
+        "Usar -p con -s y --no-ask-user",
+        "Canalizar la entrada y pasar -p a la vez",
+        "Selecciona la ejecución no interactiva y suprime los metadatos de sesión.",
+        "Las ejecuciones programáticas pueden evitar las preguntas y la información de cabecera con las opciones documentadas."
+      ],
+      [
+        "ghc-q-0018",
+        "Acceso a herramientas",
+        "Permitir todas las herramientas",
+        "Conceder solo la herramienta necesaria con --allow-tool",
+        "Permitir acceso irrestricto al shell",
+        "Limita la ejecución a la capacidad que necesita el resumen.",
+        "Los permisos de herramientas acotados reducen las acciones disponibles para la automatización."
+      ]
+    ]
+  ],
+  [
+    "Modernizar con una ruta verificada",
+    "Un equipo está reemplazando un servicio heredado mientras sigue desarrollando funciones en main. Mantén cada etapa de la migración revisable, conserva el comportamiento y valida de forma independiente antes de publicar.",
+    [
+      [
+        "ghc-q-0046",
+        "Plan de migración",
+        "Reemplazar toda la aplicación en una sola rama sin seguimiento",
+        "Registrar el trabajo incremental en REWRITE_PLAN.md",
+        "Rediseñar todas las interfaces antes de traducir",
+        "Divide el trabajo en partes que se puedan revisar y publicar.",
+        "Un plan incremental permite que el desarrollo de funciones continúe mientras avanza la migración."
+      ],
+      [
+        "ghc-q-0048",
+        "Contrato de comportamiento",
+        "Traducir solo el caso esperado",
+        "Conservar la validación, el comportamiento y las salidas",
+        "Cambiar las salidas para adaptarlas al estilo del nuevo lenguaje",
+        "Documenta los requisitos de compatibilidad antes de traducir.",
+        "Conservar el comportamiento y las comprobaciones preventivas hace más segura la traducción."
+      ],
+      [
+        "ghc-q-0005",
+        "Comprobaciones deterministas",
+        "Pedir al mismo chat que certifique su propio código",
+        "Compilar, ejecutar pruebas y realizar análisis estático y de dependencias",
+        "Integrar tras recibir una explicación convincente",
+        "Empieza con comprobaciones repetibles que no dependan de la conversación de generación.",
+        "Las comprobaciones funcionales y las herramientas de análisis específicas permiten una validación determinista."
+      ],
+      [
+        "ghc-q-0002",
+        "Control de la pull request",
+        "Integrar sin revisión humana",
+        "Exigir revisión humana mediante las reglas de la rama",
+        "Tratar las instrucciones personalizadas como aprobación",
+        "Mantén a una persona responsable del cambio que se publica.",
+        "Las reglas de la rama exigen revisión humana y mantienen la responsabilidad."
+      ]
+    ]
+  ]
+]

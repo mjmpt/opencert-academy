@@ -1,0 +1,137 @@
+[
+  [
+    "Activation des privilèges administrateur",
+    "Une revue des accès privilégiés révèle des droits d’administrateur permanents. Exigez des accès éligibles et une vérification forte lors de leur activation.",
+    [
+      [
+        "sc500-q-0001",
+        "Type d’attribution",
+        "Administrateur général permanent",
+        "Attribution éligible dans PIM + Conditional Access authentication context (FIDO2 MFA)",
+        "Attribution active dans PIM",
+        "Utilisez un accès juste-à-temps pour l’administration courante.",
+        "Les attributions éligibles suppriment les privilèges permanents."
+      ]
+    ]
+  ],
+  [
+    "Consentement inattendu",
+    "Un membre du personnel a approuvé une application non vérifiée. Contenez son accès dans le tenant tout en préservant la possibilité d’examiner l’autorisation accordée.",
+    [
+      [
+        "sc500-q-0002",
+        "Contrôle des applications du tenant",
+        "Laisser le service principal activé",
+        "Désactiver le service principal et supprimer les autorisations OAuth",
+        "Supprimer la boîte aux lettres de l’utilisateur",
+        "Agissez sur le service principal du tenant et ses autorisations.",
+        "La désactivation de l’application et la suppression des autorisations révoquent son accès délégué."
+      ]
+    ]
+  ],
+  [
+    "Pare-feu du stockage",
+    "Une VM de la même région reçoit des réponses 403 d’un compte de stockage. Rétablissez le chemin privé requis par la charge de travail sans autoriser tous les réseaux.",
+    [
+      [
+        "sc500-q-0017",
+        "Exception réseau",
+        "Autoriser uniquement l’adresse IP publique de la VM",
+        "Ajouter une règle de sous-réseau VNet ou un Private Endpoint",
+        "Définir l’action par défaut sur Allow",
+        "Le trafic de la même région peut utiliser des adresses IP Azure internes.",
+        "Une règle VNet ou un point de terminaison privé fournit l’accès réseau voulu."
+      ]
+    ]
+  ],
+  [
+    "Protéger les fichiers téléversés",
+    "Un service de réception de documents analyse les fichiers téléversés. Les lecteurs du back-office ne doivent recevoir que des fichiers sains, tandis que l’équipe de sécurité conserve les événements d’analyse.",
+    [
+      [
+        "sc500-q-0018",
+        "Autorisation de lecture",
+        "Autoriser les lectures jusqu’à l’arrivée d’une alerte",
+        "Utiliser des étiquettes d’analyse avec une mise en quarantaine Event Grid et une condition de lecture ABAC",
+        "Supprimer immédiatement chaque fichier téléversé",
+        "Faites dépendre la décision de lecture du résultat de l’analyse.",
+        "L’étiquette et la condition ABAC peuvent bloquer les lectures jusqu’à un résultat sain."
+      ],
+      [
+        "sc500-q-0019",
+        "Règle de clé partagée",
+        "Autoriser les clés de compte pour les applications héritées",
+        "Désactiver l’accès Shared Key",
+        "Faire tourner la clé du compte chaque semaine",
+        "Alignez l’authentification du stockage sur l’exigence Entra uniquement.",
+        "La désactivation de Shared Key rejette les requêtes autorisées par clé."
+      ]
+    ]
+  ],
+  [
+    "Renforcer le chemin d’administration",
+    "Une modification d’abonnement doit limiter les accès distants entrants et permettre un déploiement sûr. Confirmez la règle réseau effective avant de déclarer la modification prête.",
+    [
+      [
+        "sc500-q-0026",
+        "Contrôle réseau centralisé",
+        "S’appuyer sur le NSG de chaque sous-réseau",
+        "Appliquer une règle Deny de sécurité administrateur AVNM",
+        "Ajouter une règle NSG locale Allow",
+        "Utilisez un contrôle évalué avant les règles NSG locales.",
+        "Les règles de sécurité administrateur AVNM peuvent refuser le trafic malgré les autorisations NSG locales."
+      ],
+      [
+        "sc500-q-0004",
+        "Déploiement de la stratégie",
+        "Appliquer immédiatement à chaque administrateur",
+        "Utiliser le mode report-only et exclure les comptes d’urgence",
+        "Exclure définitivement tous les administrateurs",
+        "Évaluez l’impact avant l’application et préservez l’accès d’urgence.",
+        "Le mode report-only consigne l’impact sans bloquer les connexions."
+      ]
+    ]
+  ],
+  [
+    "Sécuriser la mise en production du service",
+    "Une mise en production ajoute une nouvelle charge de travail web et un coffre de sauvegarde de production. Configurez des contrôles qui réduisent l’exposition et protègent les données de récupération, puis vérifiez la stratégie réseau effective.",
+    [
+      [
+        "sc500-q-0044",
+        "Niveau du registre",
+        "Basic",
+        "Premium",
+        "Standard",
+        "Choisissez un niveau prenant en charge Private Link et les clés gérées par le client.",
+        "ACR Premium prend en charge Private Link et les clés gérées par le client."
+      ],
+      [
+        "sc500-q-0012",
+        "Contrôle de suppression des sauvegardes",
+        "Aucun verrou de coffre",
+        "Verrou CanNotDelete",
+        "Verrou ReadOnly qui bloque les mises à jour de stratégie",
+        "Empêchez la suppression tout en autorisant les mises à jour opérationnelles courantes.",
+        "CanNotDelete bloque la suppression tout en autorisant les écritures opérationnelles."
+      ],
+      [
+        "sc500-q-0027",
+        "Diagnostic du trafic",
+        "Vérifier uniquement la règle du sous-réseau",
+        "Exécuter IP flow verify pour la carte réseau de la VM et le cinq-uplet",
+        "Ouvrir temporairement l’accès entrant",
+        "Identifiez la règle gagnante pour le paquet concerné.",
+        "IP flow verify indique la règle d’autorisation ou de refus correspondante."
+      ],
+      [
+        "sc500-q-0013",
+        "Revue du déploiement",
+        "Analyser les modèles après le déploiement",
+        "Analyser l’IaC dans la pull request avec DevOps Security",
+        "S’en remettre à une revue manuelle après la mise en production",
+        "Détectez les modèles non sécurisés avant le déploiement.",
+        "DevOps Security peut analyser l’IaC dans le pipeline avant le déploiement."
+      ]
+    ]
+  ]
+]

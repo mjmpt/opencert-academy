@@ -1,0 +1,137 @@
+[
+  [
+    "Rétablissement DHCP",
+    "Un ordinateur portable ne parvient plus à accéder aux services du bureau après un changement de bureau. Rétablissez l’adressage automatique et vérifiez qu’il reçoit un bail routable.",
+    [
+      [
+        "ccst-q-0013",
+        "Adresse IPv4",
+        "169.254.12.8",
+        "Adresse de bureau attribuée par DHCP",
+        "0.0.0.0/0 statique",
+        "Une adresse 169.254 signale un repli local. Vérifiez d’abord l’attribution du bail.",
+        "Une adresse de repli link local apparaît lorsque l’attribution IPv4 par DHCP échoue."
+      ]
+    ]
+  ],
+  [
+    "Qualité des appels vocaux",
+    "Un téléphone de bureau a des appels hachés alors que les personnes à proximité signalent un accès normal aux données. Identifiez le type de délai et recueillez une comparaison utile.",
+    [
+      [
+        "ccst-q-0005",
+        "Classification du symptôme d’appel",
+        "Débit faible",
+        "Gigue élevée",
+        "Bande passante élevée",
+        "Comparez les variations de délai, pas le débit de transfert global.",
+        "Un délai variable correspond à de la gigue. Elle peut dégrader la voix même si le débit est élevé."
+      ]
+    ]
+  ],
+  [
+    "Transfert sécurisé vers l’équipement",
+    "Un technicien doit transférer des fichiers de configuration de commutateur vers un serveur. Choisissez un protocole de transport qui protège les identifiants et le contenu des fichiers.",
+    [
+      [
+        "ccst-q-0015",
+        "Méthode de transfert de fichiers",
+        "FTP sur TCP 21",
+        "SFTP sur SSH sur TCP 22",
+        "TFTP sur UDP 69",
+        "Utilisez la méthode de transfert approuvée, encapsulée dans un protocole chiffré d’administration à distance.",
+        "SFTP fonctionne sur SSH et chiffre les identifiants ainsi que les données des fichiers."
+      ]
+    ]
+  ],
+  [
+    "Correction du sous-réseau de l’agence",
+    "Deux sites ont besoin d’un accès VPN routé et le sous-réseau du support doit accueillir soixante hôtes. Corrigez les chevauchements d’adresses et choisissez un masque adapté.",
+    [
+      [
+        "ccst-q-0018",
+        "LAN de l’agence A (B = 192.168.1.0/24)",
+        "192.168.1.0/24",
+        "10.20.1.0/24",
+        "192.168.1.0/24 sur les deux sites",
+        "Attribuez à chaque site routé un sous-réseau unique pour que les routes VPN ne soient pas ambiguës.",
+        "Des sous-réseaux routés identiques sur deux sites créent une ambiguïté. La numérotation doit être unique."
+      ],
+      [
+        "ccst-q-0020",
+        "Masque du sous-réseau de support",
+        "255.255.255.224",
+        "255.255.255.192",
+        "255.255.255.0",
+        "Six bits d’hôte fournissent 62 adresses utilisables, assez pour le besoin indiqué.",
+        "Un masque /26 correspond à 255.255.255.192 et fournit 62 hôtes utilisables."
+      ]
+    ]
+  ],
+  [
+    "Revue de l’accès au commutateur",
+    "Un poste déplacé se retrouve sur le VLAN des imprimantes et un administrateur distant utilise encore une session en clair exposée. Corrigez les deux paramètres d’accès.",
+    [
+      [
+        "ccst-q-0051",
+        "VLAN du port de poste de travail",
+        "VLAN des imprimantes",
+        "VLAN de données des utilisateurs",
+        "Trunk avec tous les VLAN",
+        "Placez le poste dans le domaine de broadcast et d’adressage prévu pour les utilisateurs.",
+        "L’appartenance au mauvais VLAN attribue au PC un domaine d’adressage incorrect et le sépare des ressources utilisateur."
+      ],
+      [
+        "ccst-q-0061",
+        "Administration distante du commutateur",
+        "Telnet",
+        "SSH",
+        "Console HTTP",
+        "Choisissez un accès aux commandes chiffré et authentifié pour l’administration en production.",
+        "SSH fournit un accès aux commandes chiffré et authentifié."
+      ]
+    ]
+  ],
+  [
+    "Enquête sur une panne au bureau",
+    "Pendant un incident de service, les utilisateurs ne peuvent pas accéder à un partage par son nom. L’équipe réseau a besoin d’éléments reproductibles avant de modifier la configuration. Définissez la démarche de diagnostic et de collecte des preuves.",
+    [
+      [
+        "ccst-q-0058",
+        "Test de résolution de noms",
+        "Considérer la réussite d’un ping numérique comme preuve que DNS fonctionne",
+        "Comparer la résolution de nom à l’accès par adresse numérique",
+        "Modifier immédiatement les règles du pare-feu",
+        "Si l’accès par adresse numérique fonctionne, mais que le nom échoue, testez la résolution séparément.",
+        "Une connectivité numérique fonctionnelle avec un échec du nom permet d’isoler la résolution de noms."
+      ],
+      [
+        "ccst-q-0057",
+        "Transmission de la capture",
+        "Capture active non enregistrée sur l’ordinateur du technicien",
+        "Capture enregistrée avec le contexte pour revue par un collègue",
+        "Capture d’écran d’un seul paquet",
+        "Conservez la capture et le contexte de l’incident afin qu’un autre analyste puisse appliquer ses propres filtres.",
+        "Une preuve enregistrée peut être rouverte et vérifiée de façon indépendante."
+      ],
+      [
+        "ccst-q-0054",
+        "Méthode de changement",
+        "Changer le câble, l’adresse IP et l’autorisation ensemble",
+        "Modifier une variable puis refaire le test",
+        "Appliquer toutes les corrections suspectées avant d’enregistrer les résultats",
+        "Pour attribuer chaque résultat à son test, ne modifiez qu’une variable à la fois.",
+        "Modifier une variable à la fois permet de voir quelle action a eu un effet sur le service."
+      ],
+      [
+        "ccst-q-0069",
+        "Détails pour l’escalade au pare-feu",
+        "Signaler uniquement que l’application est bloquée",
+        "Fournir la source, la destination, le protocole, le port et les journaux pertinents",
+        "Demander une règle d’autorisation générale",
+        "Fournissez à l’administrateur du pare-feu le flux exact et les preuves nécessaires pour trouver la règle décisive.",
+        "Les détails précis du flux et les journaux permettent d’identifier la décision pertinente du pare-feu."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Mantener la validación sin privilegios",
+    "Un workflow de pull request ejecuta código controlado por colaboradores. Acepte el cambio solo si tanto los pull requests como los pushes a main reciben validación sin acceso a la implementación.",
+    [
+      [
+        "ghactions-q-0001",
+        "Activador de validación",
+        "solo push",
+        "pull_request y push a main",
+        "pull_request_target",
+        "Use el evento que comprueba los cambios propuestos y luego agregue el evento de actualización de la rama main.",
+        "Los dos activadores cubren los cambios propuestos y los ya integrados, mientras que los permisos de solo lectura limitan el acceso durante la validación."
+      ]
+    ]
+  ],
+  [
+    "Recuperar el archivo de publicación que falta",
+    "Un trabajo de empaquetado termina correctamente, pero un trabajo de publicación dependiente no encuentra su binario en un runner nuevo. El trabajo de publicación debe recibir exactamente la salida de compilación.",
+    [
+      [
+        "ghactions-q-0008",
+        "Transferencia del binario",
+        "Leer dist/agent desde el runner de compilación",
+        "Cargar y descargar el binario como artifact",
+        "Confiar en que needs: build comparta el archivo",
+        "El orden de los trabajos no transfiere los archivos del runner. Pase el archivo de forma explícita.",
+        "Los artifacts transfieren archivos entre trabajos que usan runners separados."
+      ]
+    ]
+  ],
+  [
+    "Aislar el título no confiable",
+    "Un paso de informe inserta el título de un pull request proporcionado por un colaborador en un comando de shell. Mantenga la precisión del informe e impida que el título se convierta en código de shell generado.",
+    [
+      [
+        "ghactions-q-0023",
+        "Entrada del título",
+        "Interpolar el título en el texto del script de run",
+        "Pasarlo mediante una variable de entorno y validarlo",
+        "Codificarlo en Base64 y ejecutar el texto decodificado",
+        "Separe el valor de entrada del código fuente del script antes de usarlo.",
+        "Los datos de entorno evitan crear código de shell a partir de texto no confiable, y la validación restringe su uso."
+      ]
+    ]
+  ],
+  [
+    "Controlar y diagnosticar una publicación",
+    "Una publicación tiene trabajos independientes de lint y pruebas. El empaquetado espera a las pruebas, mientras que un informe de diagnóstico debe ejecutarse incluso si falla una prueba. Mantenga el empaquetado sujeto a la condición requerida.",
+    [
+      [
+        "ghactions-q-0007",
+        "Dependencia del empaquetado",
+        "needs: lint",
+        "needs: test",
+        "needs: diagnostic",
+        "Mantenga el empaquetado dependiente del resultado que lo habilita.",
+        "La dependencia de las pruebas controla el empaquetado, mientras que el diagnóstico puede usar una condición de estado explícita."
+      ],
+      [
+        "ghactions-q-0009",
+        "Condición de diagnóstico",
+        "success()",
+        "always()",
+        "failure() && cancelled()",
+        "Elija una condición que aún permita generar el informe después de que falle una prueba.",
+        "Una condición explícita posterior al fallo permite ejecutar el informe sin cambiar los controles de implementación."
+      ]
+    ]
+  ],
+  [
+    "Limitar y completar la compatibilidad",
+    "Una matriz de publicación contiene 12 compilaciones compatibles. El grupo de runners puede gestionar tres a la vez, y el equipo necesita resultados para todas las plataformas aunque falle alguna.",
+    [
+      [
+        "ghactions-q-0124",
+        "Trabajos simultáneos de la matriz",
+        "max-parallel: 12",
+        "max-parallel: 3",
+        "max-parallel: 1",
+        "Establezca el límite en la capacidad segura del grupo de runners.",
+        "Un límite de concurrencia restringe la cantidad de trabajos simultáneos de la matriz sin eliminar combinaciones."
+      ],
+      [
+        "ghactions-q-0125",
+        "Gestión de fallos",
+        "fail-fast: true",
+        "fail-fast: false",
+        "continue-on-error: true",
+        "Permita que terminen las demás entradas de la matriz y que cada una informe sus propios fallos.",
+        "Desactivar fail-fast conserva el conjunto completo de resultados de compatibilidad."
+      ]
+    ]
+  ],
+  [
+    "Publicar un artifact rastreable con privilegios mínimos",
+    "Un workflow de publicación compila un agente, lo transfiere a un trabajo de publicación y solo usa acceso a la nube después de la validación. El archivo publicado debe coincidir con su procedencia y las credenciales de nube deben tener una duración breve.",
+    [
+      [
+        "ghactions-q-0032",
+        "Transferencia de la salida de compilación",
+        "Volver a compilar el archivo en el trabajo de publicación",
+        "Descargar el artifact del trabajo de compilación",
+        "Leer el espacio de trabajo del runner de compilación",
+        "Conserve el archivo generado por la compilación aprobada.",
+        "Los artifacts conservan exactamente los archivos entre trabajos."
+      ],
+      [
+        "ghactions-q-0118",
+        "Subject de la attestación",
+        "Atestiguar la primera compilación y luego publicar un archivo recompilado",
+        "Atestiguar el archivo final que se publica",
+        "Atestiguar solo el registro del workflow",
+        "Mantenga idéntico el subject de procedencia y el archivo de publicación.",
+        "Atestiguar el archivo implementado mantiene la relación entre el artifact y su procedencia."
+      ],
+      [
+        "ghactions-q-0109",
+        "Credencial de nube",
+        "Clave permanente de nube en los repository secrets",
+        "Token de identidad OIDC con validación del proveedor",
+        "Contraseña compartida para toda la organización",
+        "Use la identidad del workflow para solicitar acceso temporal al proveedor.",
+        "OIDC puede proporcionar acceso breve a la nube después de que el proveedor valide las claims configuradas."
+      ],
+      [
+        "ghactions-q-0105",
+        "Acceso de validación no confiable",
+        "Dar credenciales de implementación al validador del título",
+        "Ejecutar la validación no confiable sin credenciales de implementación",
+        "Conceder permisos de escritura a contents y packages en todos los trabajos",
+        "Mantenga el procesamiento de entradas de colaboradores separado del trabajo de publicación con privilegios.",
+        "Separar la validación no confiable de la implementación con privilegios reduce la autoridad disponible."
+      ]
+    ]
+  ]
+]

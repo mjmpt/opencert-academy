@@ -1,0 +1,137 @@
+[
+  [
+    "Error al asignar roles",
+    "Un operador de implementación puede actualizar recursos, pero no conceder a un compañero el acceso necesario. Asigna un rol que permita la administración requerida y mantén el límite indicado en el ticket.",
+    [
+      [
+        "az104-q-0005",
+        "Rol del operador",
+        "Contributor",
+        "User Access Administrator",
+        "Reader",
+        "Comprueba si la tarea incluye crear asignaciones de roles.",
+        "Contributor administra recursos, pero no puede asignar roles."
+      ]
+    ]
+  ],
+  [
+    "Eliminación inesperada de recursos",
+    "Un grupo de recursos de producción perdió un recurso protegido durante una limpieza rutinaria. Impide que se elimine y permite las operaciones normales de lectura y actualización.",
+    [
+      [
+        "az104-q-0009",
+        "Bloqueo de recursos",
+        "Sin bloqueo",
+        "CanNotDelete",
+        "ReadOnly",
+        "Elige un bloqueo que impida la eliminación y permita realizar cambios.",
+        "CanNotDelete bloquea la eliminación, pero permite leer y modificar."
+      ]
+    ]
+  ],
+  [
+    "Faltan etiquetas de costos",
+    "Se crean recursos sin la etiqueta de finanzas, por lo que los informes no muestran su centro de costos. Aplica el valor requerido a los recursos futuros dentro del ámbito gobernado.",
+    [
+      [
+        "az104-q-0010",
+        "Aplicación de la etiqueta CostCenter",
+        "Sin directiva",
+        "Directiva Modify para heredar la etiqueta",
+        "Solo auditoría",
+        "Selecciona una acción de cumplimiento que agregue la etiqueta que falta.",
+        "Azure Policy puede usar Modify para heredar una etiqueta en los recursos."
+      ]
+    ]
+  ],
+  [
+    "Acceso controlado a blobs",
+    "Un socio necesita acceso temporal de lectura a un blob. Configura un permiso limitado y facilita su revocación posterior.",
+    [
+      [
+        "az104-q-0013",
+        "Método de acceso del socio",
+        "Clave de cuenta",
+        "SAS de solo lectura para el blob",
+        "Propietario de la cuenta de almacenamiento",
+        "Limita el permiso al recurso y los permisos necesarios.",
+        "Una SAS concede permisos limitados sobre recursos específicos durante un plazo definido."
+      ],
+      [
+        "az104-q-0014",
+        "Control de revocación de SAS",
+        "SAS firmada solo con la clave de cuenta",
+        "SAS de servicio vinculada a una directiva de acceso almacenada",
+        "Acceso público al contenedor",
+        "Elige la opción que permita a un administrador revocar el permiso mediante una directiva.",
+        "Cambiar o eliminar la directiva de acceso almacenada puede revocar su SAS de servicio."
+      ]
+    ]
+  ],
+  [
+    "Recuperación regional del almacenamiento",
+    "Una cuenta de almacenamiento debe conservar datos legibles tras una interrupción regional. Configura la replicación para permitir lecturas desde la región secundaria y recuperar el contenido anterior de los blobs después de sobrescribirlos.",
+    [
+      [
+        "az104-q-0017",
+        "Redundancia del almacenamiento",
+        "LRS",
+        "RA-GRS",
+        "ZRS",
+        "Elige una redundancia que incluya una región secundaria legible.",
+        "Las opciones con redundancia geográfica y acceso de lectura replican los datos en una región emparejada y permiten leer desde la secundaria."
+      ],
+      [
+        "az104-q-0023",
+        "Recuperación tras sobrescribir un blob",
+        "Control de versiones de blobs deshabilitado",
+        "Control de versiones de blobs habilitado",
+        "Solo nivel Archive",
+        "Habilita la característica que conserva el contenido anterior cuando se sobrescribe un blob.",
+        "El control de versiones de blobs conserva automáticamente las versiones anteriores después de las sobrescrituras."
+      ]
+    ]
+  ],
+  [
+    "Retención y entrega de la implementación",
+    "Un equipo está estandarizando la retención del almacenamiento y la implementación repetible de infraestructura. Mueve los blobs antiguos según su antigüedad y asegúrate de que la plantilla de implementación reciba valores específicos del entorno sin quitar recursos ajenos.",
+    [
+      [
+        "az104-q-0022",
+        "Regla del ciclo de vida de blobs",
+        "Mover todos los blobs de inmediato",
+        "Cambiar niveles y eliminar según la antigüedad",
+        "Eliminar al cargar",
+        "Usa acciones del ciclo de vida basadas en la antigüedad para aplicar la retención.",
+        "Las reglas del ciclo de vida mueven blobs entre niveles y los eliminan según su antigüedad."
+      ],
+      [
+        "az104-q-0025",
+        "Modo de implementación de la plantilla",
+        "Complete",
+        "Incremental",
+        "Solo validación",
+        "Evita eliminar recursos que no estén incluidos en la plantilla.",
+        "El modo Incremental aplica la plantilla sin eliminar otros recursos del grupo."
+      ],
+      [
+        "az104-q-0027",
+        "Parámetros de implementación",
+        "Codificar de forma fija todos los valores del entorno",
+        "Parámetros proporcionados durante la implementación",
+        "Usar nombres de recursos como valores",
+        "Deja fuera del cuerpo de la plantilla los valores que cambian entre entornos.",
+        "Los parámetros proporcionan los valores que cambian en cada implementación."
+      ],
+      [
+        "az104-q-0028",
+        "Ubicación de disponibilidad",
+        "Todas las instancias en una zona",
+        "Distribuir instancias entre zonas de disponibilidad",
+        "Ubicar instancias en regiones distintas",
+        "Elige centros de datos separados dentro de la misma región para resistir fallos de zona.",
+        "Las zonas de disponibilidad son centros de datos físicamente separados dentro de una región."
+      ]
+    ]
+  ]
+]

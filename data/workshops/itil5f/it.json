@@ -1,0 +1,137 @@
+[
+  [
+    "Correggere il passaggio di consegne",
+    "Il nuovo servizio di passaggio di consegne di un ospedale supera i controlli tecnici, ma il personale continua a prendere appunti su carta e perde tempo a ogni letto. Ripristina l’adozione prima del prossimo avvio in reparto.",
+    [
+      [
+        "itil-q-0020",
+        "Focus sul miglioramento",
+        "Aggiungere altre funzioni ai dispositivi",
+        "Esaminare gli accessi condivisi e il carico del flusso di lavoro",
+        "Interrompere il rollout perché il software ha superato i test",
+        "Valuta gli effetti su persone e processi insieme alla tecnologia.",
+        "Le quattro dimensioni spiegano perché una tecnologia funzionante può comunque non produrre i risultati attesi."
+      ]
+    ]
+  ],
+  [
+    "Ripristinare il ciclo del servizio",
+    "Un servizio di iscrizione attivo sta compromettendo il risultato per cui era stato progettato. Il service owner deve indirizzare le evidenze verso l’attività corretta del ciclo di vita.",
+    [
+      [
+        "itil-q-0026",
+        "Risposta nel ciclo di vita",
+        "Continuare a operare fino alla revisione annuale",
+        "Riportare il feedback alla fase di esplorazione e progettazione",
+        "Considerare l’operatività come fase finale del ciclo di vita",
+        "Usa il feedback raccolto durante l’operatività per riesaminare l’offerta.",
+        "Le attività del ciclo di vita sono iterative quando le evidenze operative rivelano un problema."
+      ]
+    ]
+  ],
+  [
+    "Escalare il rischio del fornitore",
+    "Un incidente del fornitore viola due contratti. I team hanno atteso perché nessuno sapeva chi potesse decidere o quando effettuare l’escalation. Definisci un controllo chiaro prima della prossima revisione.",
+    [
+      [
+        "itil-q-0049",
+        "Controllo delle decisioni",
+        "Aggiungere un’altra dashboard di stato",
+        "Definire i responsabili delle decisioni e le soglie di escalation",
+        "Chiedere a ogni team di decidere in autonomia",
+        "Rendi espliciti i livelli di autorità e le condizioni per l’escalation.",
+        "La governance stabilisce chi decide e quando i problemi devono essere escalati."
+      ]
+    ]
+  ],
+  [
+    "Preparare una transizione sicura",
+    "Un servizio testato si avvicina al go-live. La revisione della readiness rileva che il personale di supporto non è formato e il rollback non è stato provato. Il board richiede evidenze prima di accettare il rilascio.",
+    [
+      [
+        "itil-q-0035",
+        "Decisione sulla readiness",
+        "Procedere perché i test di build sono stati superati",
+        "Sospendere la transizione finché formazione e rollback non sono pronti",
+        "Saltare i controlli di readiness e monitorare gli incidenti",
+        "Verifica che il supporto operativo possa subentrare in sicurezza.",
+        "I controlli di transizione individuano rischi legati alla readiness e al rollback."
+      ],
+      [
+        "itil-q-0061",
+        "Metriche del servizio",
+        "Registrare solo le attività completate",
+        "Definire una baseline e una misura del risultato atteso",
+        "Usare il benchmark del fornitore come prova del successo",
+        "Misura il risultato prima di valutare il cambiamento.",
+        "Per migliorare, occorre confrontare i risultati effettivi con una baseline."
+      ]
+    ]
+  ],
+  [
+    "Rendere sicure le operazioni AI",
+    "Un copilot operativo prevede i guasti e può riavviare i servizi. A volte le previsioni sono errate e i riavvii possono ripetersi in ciclo. Definisci condizioni operative sicure e un metodo per apprendere dai risultati.",
+    [
+      [
+        "itil-q-0071",
+        "Vincoli per l’automazione",
+        "Mantenere l’automazione completa senza revisione",
+        "Definire soglie, revisioni a campione, audit e responsabilità di override",
+        "Disabilitare ogni monitoraggio",
+        "Adegua la supervisione all’impatto di un’azione errata.",
+        "I vincoli e la responsabilità di override limitano i rischi delle azioni automatizzate."
+      ],
+      [
+        "itil-q-0072",
+        "Diritti decisionali sull’AI",
+        "Approvare centralmente ogni modifica ai prompt",
+        "Definire policy di rischio, responsabili e requisiti delle evidenze",
+        "Consentire a ogni team di usare AI senza un registro",
+        "Applica controlli basati sul rischio con responsabilità chiare.",
+        "La governance dell’AI indirizza e controlla l’uso attraverso policy ed evidenze."
+      ]
+    ]
+  ],
+  [
+    "Migliorare il flusso delle iscrizioni",
+    "I reclami sulle iscrizioni aumentano mentre un team mappa il servizio e valuta un assistente AI per la redazione. Definisci un flusso misurabile, governa il rollout e verifica se il cambiamento migliora i risultati per i consumer.",
+    [
+      [
+        "itil-q-0066",
+        "Mappa del flusso",
+        "Elencare le fasi senza tempi né code",
+        "Registrare tempi di attesa, tempi di lavorazione, responsabili e guasti",
+        "Scegliere le priorità con una votazione durante il workshop",
+        "Misura il flusso per individuare i vincoli.",
+        "Una mappa utile mostra dove si accumula il tempo e dove intervenire."
+      ],
+      [
+        "itil-q-0073",
+        "Capacità AI",
+        "Estendere l’uso perché gli strumenti sono pronti",
+        "Correggere prima le regole sui dati deboli e i controlli di accuratezza a campione",
+        "Acquistare un modello più grande prima di valutare la capacità",
+        "Rafforza la capacità più debole prima di ampliare il rischio.",
+        "La valutazione delle capacità dovrebbe guidare un’espansione sicura."
+      ],
+      [
+        "itil-q-0062",
+        "Prova del miglioramento",
+        "Contare solo le azioni completate",
+        "Confrontare i risultati effettivi con una baseline e un obiettivo",
+        "Dichiarare il successo alla chiusura del progetto",
+        "Usa risultati misurati per stabilire se il miglioramento è avvenuto.",
+        "Le azioni completate non dimostrano che i risultati per i consumer siano migliorati."
+      ],
+      [
+        "itil-q-0036",
+        "Responsabilità nel ciclo di vita",
+        "Concludere la responsabilità alla consegna",
+        "Proseguire con operatività, delivery e supporto, includendo il feedback per il miglioramento",
+        "Ritirare il supporto dopo il superamento della transizione",
+        "Mantieni responsabilità e feedback dopo il go-live.",
+        "Le evidenze del servizio attivo alimentano il miglioramento continuo e la futura riprogettazione."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Recuperare l'account guest",
+    "Un partner ha cambiato datore di lavoro e non può più usare l'indirizzo email associato a un account guest esistente. Conservare l'oggetto attuale, le appartenenze ai gruppi e l'accesso alle applicazioni, inviando un nuovo invito.",
+    [
+      [
+        "sc300-q-0010",
+        "Ripristino dell'invito guest",
+        "Eliminare il guest e invitare il nuovo indirizzo",
+        "Reimpostare lo stato di riscatto e inviare un nuovo invito",
+        "Rimuovere tutte le appartenenze ai gruppi prima di invitare",
+        "Mantenere l'oggetto guest esistente e aggiornare il collegamento di riscatto.",
+        "La reimpostazione dello stato di riscatto conserva l'Object ID, le appartenenze e le autorizzazioni del guest, consentendo un nuovo invito."
+      ]
+    ]
+  ],
+  [
+    "Limitare la visualizzazione della directory ai guest",
+    "Un ticket di conformità segnala che i guest B2B possono esplorare voci della directory oltre ai propri profili. Impostare l'opzione del tenant affinché un guest non possa elencare altri utenti, gruppi o appartenenze.",
+    [
+      [
+        "sc300-q-0009",
+        "Limitazione dell'accesso degli utenti guest",
+        "I guest possono leggere tutti gli utenti",
+        "I guest possono accedere solo alle proprietà e alle appartenenze del proprio oggetto",
+        "I guest possono elencare gli utenti ma non i gruppi",
+        "Scegliere l'opzione di visibilità della directory più restrittiva.",
+        "Limitare l'accesso guest alle proprie proprietà e appartenenze impedisce l'enumerazione della directory."
+      ]
+    ]
+  ],
+  [
+    "Ripristinare un dipendente eliminato",
+    "Un amministratore ha eliminato un account dipendente solo cloud meno di due settimane fa e non lo ha eliminato definitivamente. Ripristinare l'account originale affinché il dipendente mantenga la stessa identità e la maggior parte delle appartenenze.",
+    [
+      [
+        "sc300-q-0005",
+        "Ripristino di un utente eliminato",
+        "Creare un account sostitutivo con lo stesso nome",
+        "Ripristinare l'utente eliminato temporaneamente entro 30 giorni",
+        "Attendere l'eliminazione definitiva dell'oggetto",
+        "Recuperare l'oggetto esistente prima che termini il periodo di conservazione.",
+        "Un utente eliminato temporaneamente è recuperabile per 30 giorni con l'Object ID originale e la maggior parte delle appartenenze."
+      ]
+    ]
+  ],
+  [
+    "Preparare canali condivisi attendibili",
+    "Due tenant partner stanno configurando canali condivisi Teams senza oggetti guest. Serve anche il provisioning automatico del ciclo di vita degli utenti e l'assenza della richiesta di consenso all'invito. Abilitare le impostazioni cross-tenant necessarie.",
+    [
+      [
+        "sc300-q-0011",
+        "B2B direct connect",
+        "Abilitare solo l'accesso in ingresso",
+        "Abilitare B2B direct connect per accesso in ingresso e in uscita",
+        "Creare account guest per ogni utente dei canali condivisi",
+        "L'attendibilità dei canali condivisi richiede impostazioni corrispondenti in ingresso e in uscita.",
+        "B2B direct connect supporta canali condivisi senza oggetti guest e deve essere abilitato in entrambe le direzioni."
+      ],
+      [
+        "sc300-q-0012",
+        "Provisioning utenti cross-tenant",
+        "Creare manualmente account guest in entrambi i tenant",
+        "Abilitare la sincronizzazione cross-tenant e il riscatto automatico degli inviti nelle impostazioni in ingresso e in uscita",
+        "Abilitare il riscatto degli inviti solo nel tenant di origine",
+        "Usare la sincronizzazione per aggiornare il ciclo di vita e configurare il riscatto automatico su entrambi i lati.",
+        "La sincronizzazione cross-tenant esegue il provisioning e aggiorna gli utenti, mentre il riscatto automatico in entrambe le direzioni elimina le richieste di consenso."
+      ]
+    ]
+  ],
+  [
+    "Definire l'ambito dell'app e il flusso di consenso",
+    "Un portale aziendale serve dipendenti e guest B2B che hanno già account guest nel tenant. Consentire agli utenti di prestare autonomamente il consenso solo per autorizzazioni di base di publisher verificati e inviare le altre richieste a un workflow amministrativo verificabile.",
+    [
+      [
+        "sc300-q-0041",
+        "Destinatari della registrazione app",
+        "Account in qualsiasi provider di identità",
+        "Account solo in questa directory organizzativa",
+        "Solo account Microsoft personali",
+        "I guest B2B accedono tramite oggetti guest nel tenant host.",
+        "I guest B2B usano account guest nel tenant host, quindi l'app deve essere single tenant."
+      ],
+      [
+        "sc300-q-0039",
+        "Consenso e revisione degli utenti",
+        "Consentire il consenso a qualsiasi app e autorizzazione",
+        "Consentire publisher verificati e autorizzazioni a basso rischio, con workflow di consenso amministrativo",
+        "Disabilitare il consenso utente senza predisporre un workflow di richiesta",
+        "Mantenere il consenso autonomo a basso rischio e inviare le altre richieste alla revisione.",
+        "Limitare il consenso a publisher verificati e autorizzazioni di basso livello invia le altre richieste al workflow amministrativo."
+      ]
+    ]
+  ],
+  [
+    "Proteggere l'accesso partner, dall'invito alla revisione",
+    "L'email di contatto di un partner è cambiata durante una revisione trimestrale degli accessi. Aggiornare l'invito, richiedere ai consulenti di accettare l'NDA corrente e rivedere l'accesso alle applicazioni con suggerimenti basati sull'inattività. Assicurarsi che gli utenti a cui è negato l'accesso perdano l'accesso all'app dopo la revisione.",
+    [
+      [
+        "sc300-q-0040",
+        "Raccolta My Apps",
+        "Aggiungere l'app a Finance Apps per concedere autorizzazioni agli utenti",
+        "Usare la raccolta per organizzare i riquadri degli utenti già autorizzati ad accedere all'app",
+        "Aggiungere l'app alla raccolta senza assegnare utenti",
+        "Tenere separata la presentazione dall'assegnazione degli accessi.",
+        "Le raccolte di applicazioni organizzano i riquadri degli utenti già autorizzati. Aggiungere un'app non concede autorizzazioni."
+      ],
+      [
+        "sc300-q-0055",
+        "Assistente decisionale per utenti inattivi",
+        "Disattivare i suggerimenti di inattività di accesso",
+        "Abilitare l'assistente decisionale No sign-in within 30 days",
+        "Suggerire l'approvazione quando non ci sono accessi recenti",
+        "Configurare l'assistente per il periodo di inattività indicato.",
+        "L'assistente decisionale mostra raccomandazioni automatizzate Approve o Deny basate sull'inattività degli accessi."
+      ],
+      [
+        "sc300-q-0056",
+        "Obbligo di assegnazione dell'app aziendale",
+        "Impostare Assignment required? su No",
+        "Impostare Assignment required? su Yes",
+        "Consentire l'accesso a qualsiasi utente del tenant, indipendentemente dall'assegnazione",
+        "Verificare se l'app applica al momento dell'accesso le assegnazioni di Users and groups.",
+        "Se Assignment required? è impostato su No, gli utenti possono continuare a ricevere token anche dopo la rimozione dall'elenco di assegnazione dell'app."
+      ],
+      [
+        "sc300-q-0054",
+        "Rimozione di un gruppo sincronizzato",
+        "Attendere che Entra rimuova automaticamente i membri sincronizzati",
+        "Rimuovere le appartenenze negate in AD DS locale",
+        "Convertire il gruppo sincronizzato in un gruppo cloud durante la revisione",
+        "Modificare l'appartenenza nella directory che gestisce il gruppo sincronizzato.",
+        "AD DS locale è l'autorità per i gruppi sincronizzati, quindi le revisioni Entra non possono applicare automaticamente le rimozioni alla directory di origine."
+      ]
+    ]
+  ]
+]

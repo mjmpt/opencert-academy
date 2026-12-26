@@ -1,0 +1,137 @@
+[
+  [
+    "Mantenha a validação sem privilégios",
+    "Um workflow de pull request executa código controlado por contribuidores. Aceite a mudança somente se pull requests e pushes para main receberem validação sem acesso de implantação.",
+    [
+      [
+        "ghactions-q-0001",
+        "Gatilho de validação",
+        "somente push",
+        "pull_request e push para main",
+        "pull_request_target",
+        "Use o evento que verifica mudanças propostas e depois adicione o evento de atualização da branch main.",
+        "Os dois gatilhos cobrem mudanças propostas e integradas, enquanto permissões somente de leitura limitam o acesso durante a validação."
+      ]
+    ]
+  ],
+  [
+    "Recupere o arquivo ausente da versão",
+    "Um job de pacote é concluído, mas um job de publicação dependente não encontra seu binário em um runner novo. O job de publicação precisa receber exatamente o resultado da compilação.",
+    [
+      [
+        "ghactions-q-0008",
+        "Transferência do binário",
+        "Ler dist/agent no runner de compilação",
+        "Fazer upload e download do binário como artifact",
+        "Contar com needs: build para compartilhar o arquivo",
+        "A ordem dos jobs não transfere os arquivos do runner. Passe o arquivo explicitamente.",
+        "Artifacts transferem arquivos entre jobs executados em runners separados."
+      ]
+    ]
+  ],
+  [
+    "Isole o título não confiável",
+    "Uma etapa de relatório insere o título de um pull request fornecido por um contribuidor em um comando shell. Mantenha o relatório correto e impeça que o título se torne código shell gerado.",
+    [
+      [
+        "ghactions-q-0023",
+        "Entrada de título",
+        "Interpolar o título no texto do script run",
+        "Passá-lo por uma variável de ambiente e validá-lo",
+        "Codificá-lo em Base64 e executar o texto decodificado",
+        "Separe o valor de entrada do código do script antes de usá-lo.",
+        "Dados de ambiente evitam montar código shell a partir de texto não confiável, e a validação restringe seu uso."
+      ]
+    ]
+  ],
+  [
+    "Controle e diagnostique uma versão",
+    "Uma versão tem jobs independentes de lint e teste. O empacotamento espera pelos testes, enquanto um relatório de diagnóstico precisa ser executado mesmo após uma falha de teste. Mantenha o pacote bloqueado até a aprovação.",
+    [
+      [
+        "ghactions-q-0007",
+        "Dependência do pacote",
+        "needs: lint",
+        "needs: test",
+        "needs: diagnostic",
+        "Mantenha o pacote dependente do resultado que o qualifica.",
+        "A dependência de teste bloqueia o empacotamento, enquanto diagnósticos podem usar uma condição explícita de status."
+      ],
+      [
+        "ghactions-q-0009",
+        "Condição de diagnóstico",
+        "success()",
+        "always()",
+        "failure() && cancelled()",
+        "Escolha uma condição que ainda permita gerar o relatório após uma falha de teste.",
+        "Uma condição explícita após falha permite executar o relatório sem alterar os bloqueios de implantação."
+      ]
+    ]
+  ],
+  [
+    "Limite e conclua a compatibilidade",
+    "Uma matriz de versões contém 12 builds compatíveis. O pool de runners comporta três ao mesmo tempo, e a equipe precisa dos resultados de todas as plataformas mesmo após uma falha individual.",
+    [
+      [
+        "ghactions-q-0124",
+        "Jobs simultâneos da matriz",
+        "max-parallel: 12",
+        "max-parallel: 3",
+        "max-parallel: 1",
+        "Defina o limite conforme a capacidade segura do pool de runners.",
+        "Um limite de concorrência restringe os jobs simultâneos da matriz sem remover combinações."
+      ],
+      [
+        "ghactions-q-0125",
+        "Tratamento de falhas",
+        "fail-fast: true",
+        "fail-fast: false",
+        "continue-on-error: true",
+        "Permita que as outras entradas da matriz terminem e informem suas próprias falhas.",
+        "Desativar fail-fast preserva o conjunto completo de resultados de compatibilidade."
+      ]
+    ]
+  ],
+  [
+    "Publique um artifact rastreável com privilégio mínimo",
+    "Um workflow de versão compila um agente, transfere-o para um job de publicação e usa acesso à nuvem somente após a validação. O arquivo publicado deve corresponder à sua origem, e as credenciais de nuvem devem ter curta duração.",
+    [
+      [
+        "ghactions-q-0032",
+        "Transferência do resultado da compilação",
+        "Reconstruir o arquivo no job de publicação",
+        "Baixar o artifact do job de compilação",
+        "Ler o workspace do runner de compilação",
+        "Encaminhe o arquivo produzido pela compilação qualificada.",
+        "Artifacts preservam os arquivos exatos entre jobs."
+      ],
+      [
+        "ghactions-q-0118",
+        "Objeto atestado",
+        "Atestar a primeira compilação e depois publicar um arquivo recompilado",
+        "Atestar o arquivo final que será publicado",
+        "Atestar somente o log do workflow",
+        "Mantenha o objeto de proveniência idêntico ao arquivo da versão.",
+        "Atestar o arquivo implantado mantém a relação entre o artifact e sua proveniência."
+      ],
+      [
+        "ghactions-q-0109",
+        "Credencial de nuvem",
+        "Chave permanente de nuvem em secrets do repositório",
+        "Token de identidade OIDC com validação do provedor",
+        "Senha compartilhada por toda a organização",
+        "Use a identidade do workflow para solicitar acesso temporário ao provedor.",
+        "OIDC pode fornecer acesso temporário à nuvem após o provedor validar as claims configuradas."
+      ],
+      [
+        "ghactions-q-0105",
+        "Acesso de validação não confiável",
+        "Fornecer credenciais de implantação ao validador de títulos",
+        "Executar validação não confiável sem credenciais de implantação",
+        "Conceder contents e packages write a todos os jobs",
+        "Mantenha o processamento de entradas de contribuidores separado do trabalho privilegiado de publicação.",
+        "Separar a validação não confiável da implantação privilegiada reduz a autoridade disponível."
+      ]
+    ]
+  ]
+]

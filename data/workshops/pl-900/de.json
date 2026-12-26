@@ -1,0 +1,137 @@
+[
+  [
+    "Abweichende Anfragedaten",
+    "Zwei Teams haben denselben Frachtführer mit unterschiedlichen Schreibweisen erfasst. Korrigieren Sie den Datenentwurf der Anfrage, bevor der Wochenbericht neu erstellt wird.",
+    [
+      [
+        "pl900-q-0018",
+        "Feld für den Versanddienstleister",
+        "Freitextname des Frachtführers",
+        "Nachschlagefeld zur Carrier-Tabelle",
+        "Berechneter Text aus der letzten Sendung",
+        "Verknüpfen Sie jede Sendung mit einem gepflegten Frachtführerdatensatz.",
+        "Ein Nachschlagefeld verknüpft jede Sendung mit der maßgeblichen Zeile in der Carrier-Tabelle."
+      ]
+    ]
+  ],
+  [
+    "Fehlerhafter Genehmigungslauf",
+    "Eine Abteilung meldet, dass ihre Genehmigungsautomatisierung den Anfragedatensatz nicht mehr aktualisiert. Finden Sie den ersten Prüfpunkt und sorgen Sie wieder für zuverlässige Ausführungen.",
+    [
+      [
+        "pl900-q-0023",
+        "Ansicht zur Flow-Problembehandlung",
+        "Bildschirmlayout der App",
+        "Ausführungsverlauf des Flows",
+        "Beziehung der Dataverse-Tabelle",
+        "Prüfen Sie die Ausführungen und ihre Fehlerdetails.",
+        "Der Ausführungsverlauf zeigt einzelne Flow-Ergebnisse und Fehler zur Problembehandlung."
+      ]
+    ]
+  ],
+  [
+    "Unsichere Connector-Kombination",
+    "Ein Maker möchte einen vertrauenswürdigen Geschäfts-Connector mit einem nicht genehmigten externen Dienst kombinieren. Legen Sie die Umgebungssteuerung fest, die diesen Datenpfad regelt.",
+    [
+      [
+        "pl900-q-0006",
+        "Steuerung der Connector-Kombination",
+        "Rollenzuweisung für die Umgebung",
+        "Data Loss Prevention-Richtlinie",
+        "Sichtbarkeitsregel für Canvas-Bildschirme",
+        "Wählen Sie die Richtlinie, die festlegt, welche Connectoren kombiniert werden dürfen.",
+        "Eine DLP-Richtlinie regelt Connector-Kombinationen und den Datenfluss innerhalb ihres Geltungsbereichs."
+      ]
+    ]
+  ],
+  [
+    "Produktionsarbeit getrennt halten",
+    "Eine Teständerung im Team hat die laufende Rechnungsverarbeitung unterbrochen. Richten Sie für die nächste App-Änderung einen sichereren Ablauf ein und bestätigen Sie, wer die Daten verwenden darf.",
+    [
+      [
+        "pl900-q-0021",
+        "Testarbeitsbereich für Maker",
+        "Standardumgebung für laufende Rechnungen",
+        "Dedizierte Entwicklungsumgebung",
+        "Produktionsumgebung, die alle Maker gemeinsam nutzen",
+        "Trennen Sie Experimente von der Live-Workload.",
+        "Dedizierte Umgebungen isolieren Ressourcen, Daten und Zugriff nach Lebenszyklusphase."
+      ],
+      [
+        "pl900-q-0005",
+        "Dataverse-Datensatzzugriff",
+        "Nur Berechtigung zum Erstellen der App",
+        "Dataverse-Sicherheitsrolle mit den erforderlichen Datenzugriffsrechten",
+        "Global Administrator für jeden App-Benutzer",
+        "Gewähren Sie Datenzugriff über die Datensicherheitsebene mit passendem Geltungsbereich.",
+        "Berechtigungen zum Erstellen von Apps und der Zugriff auf Dataverse-Datensätze sind getrennte Berechtigungen."
+      ]
+    ]
+  ],
+  [
+    "Field-Service-App und Warnung",
+    "Lagerpersonal benötigt einen angepassten Ablauf auf dem Smartphone, und eine fehlgeschlagene Inspektion muss das Serviceteam benachrichtigen. Konfigurieren Sie App und Ereignisreaktion für den Pilotbetrieb.",
+    [
+      [
+        "pl900-q-0007",
+        "Oberfläche für Lagerinspektionen",
+        "Model-driven App mit festen Formularen",
+        "Canvas-App mit angepassten Bildschirmen",
+        "Öffentliche Power Pages-Website",
+        "Wählen Sie den App-Typ, bei dem der Maker die Reihenfolge der Bildschirme festlegen kann.",
+        "Mit Canvas-Apps können Maker Bildschirme und Steuerelemente an einen Arbeitsablauf anpassen."
+      ],
+      [
+        "pl900-q-0001",
+        "Nachverfolgung einer fehlgeschlagenen Inspektion",
+        "Geplanter Cloud-Flow",
+        "Nachverfolgungsaktion in Power Automate",
+        "Designvorlage für ein Power Pages-Formular",
+        "Verwenden Sie Automatisierung, um die Nachverfolgung nach dem Inspektionsereignis auszuführen.",
+        "Power Automate kann die Nachverfolgungsaktion ausführen, nachdem eine Aufgabenoberfläche Daten übermittelt hat."
+      ]
+    ]
+  ],
+  [
+    "Veröffentlichung des Richtlinien-Support-Agenten",
+    "Mitarbeitende benötigen aktuelle Informationen zu Urlaubsrichtlinien, und die verantwortliche Person bereitet eine Agent-Aktualisierung vor. Stützen Sie Antworten auf genehmigte Inhalte und prüfen Sie das Antwortverhalten vor der Veröffentlichung.",
+    [
+      [
+        "pl900-q-0011",
+        "Fundierung mit der Urlaubsrichtlinie",
+        "Nicht geprüfter Chatverlauf",
+        "Genehmigte Richtlinien-Wissensquelle",
+        "Persönliche Notizen des Makers",
+        "Wählen Sie maßgebliche Inhalte, auf die sich der Agent beziehen kann.",
+        "Wissensquellen ermöglichen dem Agenten, auf ausgewählte Dokumente und Organisationsinhalte zu verweisen."
+      ],
+      [
+        "pl900-q-0012",
+        "Antwortprüfung nach der Aktualisierung",
+        "Ohne Auswertung veröffentlichen",
+        "Wissen aktualisieren und Antworten auswerten",
+        "Nur die Sitzungsanzahl erhöhen",
+        "Prüfen Sie das Verhalten nach der Aktualisierung der Richtlinienquelle.",
+        "Verantwortliche sollten das Wissen aktuell halten und das Antwortverhalten nach Änderungen an Quellen auswerten."
+      ],
+      [
+        "pl900-q-0049",
+        "Aktualisierung sichtbar machen",
+        "Nur den Entwurf speichern",
+        "Den aktualisierten Agenten veröffentlichen",
+        "Den Teams-Kanal umbenennen",
+        "Stellen Sie sicher, dass die überarbeitete Agent-Version den Benutzerkanal erreicht.",
+        "Veröffentlichte Kanäle zeigen Aktualisierungen, nachdem der Maker erneut veröffentlicht hat."
+      ],
+      [
+        "pl900-q-0014",
+        "Dienstverbindung des Agenten",
+        "Für jeden Dienst eine eigene HTTP-Integration",
+        "Unterstützte Connectoren für konfigurierte Dienste",
+        "Gemeinsam genutzte Maker-Anmeldedaten in jeder Aktion",
+        "Verwenden Sie die unterstützte Dienstverbindung für die erforderlichen Integrationen.",
+        "Connectoren ermöglichen Apps und Flows die Nutzung unterstützter Trigger und Aktionen von Diensten wie SharePoint und Teams."
+      ]
+    ]
+  ]
+]

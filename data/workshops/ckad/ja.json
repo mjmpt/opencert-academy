@@ -1,0 +1,137 @@
+[
+  [
+    "Registryからのpull失敗",
+    "Registry移行後、新しいPodがImagePullBackOffになりました。イメージはrelease registryにあります。認証情報を変更する前に、原因を特定してください。",
+    [
+      [
+        "ckad-q-0002",
+        "最初に確認する診断情報",
+        "Application containerのlogs",
+        "Pod events",
+        "Node CPU metrics",
+        "アプリケーションはまだ起動していないため、イメージのpull処理を確認してください。",
+        "Pod eventsには、イメージ不足、認証失敗、接続障害が起動前に記録されます。"
+      ]
+    ]
+  ],
+  [
+    "Node agentの欠落",
+    "Monitoring agentはほとんどのworkerで稼働していますが、条件に合うpoolの一つにagent Podがありません。現在と今後追加される該当nodeすべてでcoverageを回復してください。",
+    [
+      [
+        "ckad-q-0006",
+        "Agentを管理するworkload controller",
+        "Deployment",
+        "DaemonSet",
+        "CronJob",
+        "要件は、対象nodeごとにPodを1つ常時維持することです。",
+        "DaemonSetは配置要件に一致するnode上でPodを維持します。"
+      ]
+    ]
+  ],
+  [
+    "Workerのreadiness障害",
+    "Object storeの停止時、新しいworkをworkerに割り当てないようにしますが、プロセスは復旧に備えて稼働させます。この要件に合うhealth動作を設定してください。",
+    [
+      [
+        "ckad-q-0029",
+        "Object storeのhealth signal",
+        "Liveness probe",
+        "Readiness probe",
+        "Startup probe",
+        "instanceがworkを受け取るかどうかを制御するsignalを選んでください。",
+        "Readinessに失敗すると、接続が戻るまでworkerがservice対象から外れます。"
+      ]
+    ]
+  ],
+  [
+    "安全なchartのrelease",
+    "QA 環境への初回インストールが承認されました。チャートのバージョンを固定し、namespace を作成してください。また、QA を変更せずに Kustomize オーバーレイを確認してください。",
+    [
+      [
+        "ckad-q-0019",
+        "Release操作",
+        "helm upgrade",
+        "helm install",
+        "helm rollback",
+        "更新または復元する既存releaseはありません。",
+        "installは承認済みchartから新しいHelm releaseを作成します。"
+      ],
+      [
+        "ckad-q-0022",
+        "Kustomize オーバーレイの確認",
+        "Clusterに直接Apply",
+        "Manifestをローカルでrender",
+        "Chart名だけを確認",
+        "QA環境を変更せず、生成されるresourceを確認してください。",
+        "ローカルrenderでは変換後のmanifestを出力し、clusterには変更を加えません。"
+      ]
+    ]
+  ],
+  [
+    "Production overlayのロールアウト",
+    "Testとproductionはbase manifestを共有していますが、productionにはreplicaが4つ必要です。変更をproduction overlay内に限定し、十分な容量でロールアウトが進められることを確認してください。",
+    [
+      [
+        "ckad-q-0023",
+        "Productionのreplica設定",
+        "1",
+        "4",
+        "2",
+        "環境固有のreplica数はproduction overlayに設定してください。",
+        "対象を絞ったoverlayなら、共通resourceを保ったままproductionのreplica数を4にできます。"
+      ],
+      [
+        "ckad-q-0018",
+        "利用不可にできるreplicaの最大数",
+        "0",
+        "1",
+        "100%",
+        "surge中に新しいPodをscheduleできないため、利用可能replicaを一部減らせるようにします。",
+        "maxUnavailableを1に増やすと、影響を限定しながら容量を空けてロールアウトを進められます。"
+      ]
+    ]
+  ],
+  [
+    "Payments releaseの引き継ぎ",
+    "新しいpayments revisionでは、trafficを切り替える前にhealth gateが必要です。また、API processはhandlerの継続的なdeadlockから復旧できなければなりません。rollout完了とprocess healthには別々の制御を使い、変更中も既存の安定したService経路を維持してください。",
+    [
+      [
+        "ckad-q-0016",
+        "Rollout gate",
+        "次のstepをすぐ開始",
+        "rollout statusを待つ",
+        "chart packageの結果だけを確認",
+        "release ticketを進める前にDeploymentのconditionを待ってください。",
+        "rollout statusはDeploymentの完了、または進行失敗の報告まで待機します。"
+      ],
+      [
+        "ckad-q-0030",
+        "Handlerの継続的な障害への対応",
+        "Readiness失敗のみ",
+        "threshold到達後にLiveness失敗",
+        "Startup probeの成功",
+        "handlerがdeadlockしているため、一定時間障害が続いた後にprocessをrestartする必要があります。",
+        "Liveness checkが設定済みthresholdに達するまで失敗すると、containerがrestartされます。"
+      ],
+      [
+        "ckad-q-0013",
+        "Traffic切り替え方法",
+        "唯一のproduction versionを直ちに置換",
+        "green Podを検証後、Service selectorを切り替え",
+        "replica数に応じてrequestをランダムに送信",
+        "候補versionの検証が終わるまで、現行versionを利用可能な状態にしてください。",
+        "Blue-green deploymentでは候補を検証した後、activeなService selectorを切り替えます。"
+      ],
+      [
+        "ckad-q-0001",
+        "Productionのimage参照",
+        "変更可能なrelease tag",
+        "staged imageのdigest",
+        "Registryのlatest tag",
+        "Stagingで検証したものと同じbytesを昇格させてください。",
+        "digestはStagingで検証済みのimage contentを一意に識別します。"
+      ]
+    ]
+  ]
+]

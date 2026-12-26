@@ -1,0 +1,137 @@
+[
+  [
+    "Remote pod path fails",
+    "Pods on different nodes cannot exchange traffic after a routing change. Restore a complete path in both directions.",
+    [
+      [
+        "cca-q-0007",
+        "Return route",
+        "Route only node A toward the remote PodCIDR",
+        "Add a return route from the remote side to node A",
+        "Replace the Pod address with a Service name",
+        "Check whether the reply has a route back to its source.",
+        "Native routing needs end-to-end routes, including the return path."
+      ]
+    ]
+  ],
+  [
+    "Policy selects nothing useful",
+    "A team expects a new policy to isolate payment pods, but traffic behavior is unchanged. Check whether the rule contains an enforcement direction.",
+    [
+      [
+        "cca-q-0012",
+        "Policy direction",
+        "Selector only, with no ingress or egress section",
+        "Add the intended ingress or egress section",
+        "Add a second endpointSelector only",
+        "A selector names endpoints, but look for the actual policy rule.",
+        "Without an ingress or egress section, the policy has no effect."
+      ]
+    ]
+  ],
+  [
+    "Scope a flow investigation",
+    "A service owner reports failed HTTP requests to one backend. Gather focused flow evidence across nodes before changing policy.",
+    [
+      [
+        "cca-q-0034",
+        "Flow visibility scope",
+        "Query only the affected node agent",
+        "Use Hubble Relay for cluster-level flow visibility",
+        "Inspect only the local UI map",
+        "Choose the visibility source that covers all agents.",
+        "Relay provides shared access to flows from across the cluster."
+      ]
+    ]
+  ],
+  [
+    "Install the gateway path",
+    "The platform team is preparing Gateway API for application routes. Make sure the API can accept resources and the controller can expose them.",
+    [
+      [
+        "cca-q-0023",
+        "Gateway API types",
+        "Create Gateway objects before installing their CRDs",
+        "Install the documented Gateway API CRDs first",
+        "Install only the Cilium CLI binary",
+        "Kubernetes needs to know the resource types before accepting objects.",
+        "The CRDs register Gateway API resource types with Kubernetes."
+      ],
+      [
+        "cca-q-0032",
+        "Gateway exposure",
+        "Assume the default LoadBalancer has a fixed address on every platform",
+        "Confirm Cilium Gateway API prerequisites and environment address allocation",
+        "Disable Gateway API and publish route YAML only",
+        "Check both controller configuration and how the environment assigns addresses.",
+        "Gateway API must be enabled and the default LoadBalancer address depends on the environment."
+      ]
+    ]
+  ],
+  [
+    "Controlled cluster mesh",
+    "Two production clusters need cross-cluster Pod connectivity while a test cluster remains outside their trust boundary. Confirm routing and membership before enabling the link.",
+    [
+      [
+        "cca-q-0051",
+        "Cross-cluster routing",
+        "Allow node traffic only, with no PodCIDR reachability",
+        "Provide compatible PodCIDR coverage and Pod-to-Pod reachability",
+        "Reuse overlapping PodCIDRs across clusters",
+        "Verify workload addresses can reach each other across the clusters.",
+        "Native routing needs compatible Pod CIDRs and Pod-to-Pod IP reachability."
+      ],
+      [
+        "cca-q-0052",
+        "Mesh membership",
+        "Connect production and test clusters to one shared mesh",
+        "Connect only the selected production clusters",
+        "Connect every cluster and rely on labels alone",
+        "Keep the test environment outside the production trust domain.",
+        "A partial mesh can connect selected production clusters only."
+      ]
+    ]
+  ],
+  [
+    "Partner egress change",
+    "A partner accepts traffic only from a registered source address. Route one workload’s traffic through the approved path and confirm what the partner sees.",
+    [
+      [
+        "cca-q-0066",
+        "Egress selection",
+        "Route every cluster workload through the gateway",
+        "Select the workload and destination in the egress gateway policy",
+        "Select only the destination port",
+        "Limit the policy to the workload and destination that need the route.",
+        "An egress gateway policy can target workload and destination traffic."
+      ],
+      [
+        "cca-q-0068",
+        "Startup validation",
+        "Assume new workloads use the gateway immediately",
+        "Validate startup traffic and observed source after policy propagation",
+        "Validate only an existing pod after an hour",
+        "Include the delay before policy reaches newly created workloads.",
+        "Policy changes can take time to reach new workloads, so verify their observed source."
+      ],
+      [
+        "cca-q-0033",
+        "HTTP flow filter",
+        "Query all flows without a pod or protocol filter",
+        "Filter Hubble observations by backend pod and HTTP",
+        "Filter only DNS flows from the node",
+        "Narrow the query to the affected workload and protocol.",
+        "Pod and protocol filters focus Hubble flow results on the relevant traffic."
+      ],
+      [
+        "cca-q-0035",
+        "HTTP failure layer",
+        "Treat FORWARDED with HTTP 503 as a dropped network packet",
+        "Treat FORWARDED with HTTP 503 as an application response",
+        "Treat HTTP 503 as proof the request never reached the backend",
+        "Separate datapath forwarding from the application response status.",
+        "FORWARDED shows the request proceeded through the datapath, while 503 is an application error response."
+      ]
+    ]
+  ]
+]

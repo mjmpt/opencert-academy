@@ -1,0 +1,137 @@
+[
+  [
+    "Pulihkan akses ke Team proyek",
+    "Analis baru memiliki lisensi Microsoft 365, tetapi tidak dapat membuka Team proyek. Pemilik situs memastikan analis belum tercantum dalam grup keanggotaan. Atur catatan akses agar analis memperoleh akses proyek yang disetujui.",
+    [
+      [
+        "ab900-q-0028",
+        "Keanggotaan Team proyek",
+        "Hanya penetapan lisensi",
+        "Tambahkan analis ke grup keanggotaan yang disetujui pemilik",
+        "Berikan akses administrator tenant",
+        "Bedakan hak menggunakan produk dari izin ke sumber daya ini",
+        "Lisensi mengaktifkan layanan yang memenuhi syarat, sedangkan keanggotaan yang disetujui memberi akses ke Team ini."
+      ]
+    ]
+  ],
+  [
+    "Temukan alasan sign-in diblokir",
+    "Pengguna mengatakan bahwa permintaan MFA diikuti oleh sign-in yang diblokir. Sebelum mengubah kebijakan, atur tampilan investigasi untuk memperlihatkan hasil percobaan ini.",
+    [
+      [
+        "ab900-q-0034",
+        "Sumber investigasi sign-in",
+        "Halaman lisensi pengguna",
+        "Peristiwa sign-in Microsoft Entra beserta detail Conditional Access",
+        "Laporan keanggotaan situs SharePoint",
+        "Buka catatan untuk percobaan autentikasi tertentu",
+        "Peristiwa sign-in menampilkan detail autentikasi dan Conditional Access untuk percobaan tersebut."
+      ]
+    ]
+  ],
+  [
+    "Perbaiki rencana penanganan dokumen",
+    "Pemilik arsip perlu menyimpan dokumen rahasia sesuai jadwal yang disetujui. Catatan saat ini memakai satu kontrol untuk kedua kebutuhan. Atur field penanganan dan retensi secara terpisah.",
+    [
+      [
+        "ab900-q-0037",
+        "Penanganan kerahasiaan",
+        "Tanpa label, cukup mengandalkan nama folder",
+        "Terapkan sensitivity label yang disetujui",
+        "Tetapkan masa retensi sebagai sensitivity label",
+        "Gunakan kontrol yang menjelaskan cara penanganan",
+        "Sensitivity label menjelaskan cara dokumen harus ditangani."
+      ]
+    ]
+  ],
+  [
+    "Sesuaikan alert berbagi",
+    "Aturan DLP menandai laporan yang dibagikan dengan auditor yang disetujui. Pemilik ingin mengurangi kecocokan yang keliru sambil tetap melakukan pengawasan. Perbarui dua field tinjauan aturan sebelum evaluasi kebijakan berikutnya.",
+    [
+      [
+        "ab900-q-0012",
+        "Tinjauan cakupan DLP",
+        "Pertahankan semua kecocokan saat ini tanpa peninjauan",
+        "Tinjau kondisi aturan dan konteks bisnis, lalu sesuaikan cakupan",
+        "Nonaktifkan kebijakan untuk semua berbagi eksternal",
+        "Periksa alasan pembagian yang disetujui terdeteksi sebelum menyesuaikan aturan",
+        "Tinjauan kondisi dan konteks dapat mengurangi kecocokan keliru tanpa menghilangkan pengawasan."
+      ],
+      [
+        "ab900-q-0017",
+        "Penetapan status alert",
+        "Anggap setiap kecocokan sebagai pelanggaran yang terkonfirmasi",
+        "Nilai konteks alert sesuai alur kerja respons yang dikonfigurasi",
+        "Hapus alert karena pengguna menyangkalnya",
+        "Perlakukan alert sebagai kecocokan untuk diselidiki, bukan kesimpulan akhir",
+        "Alert DLP mencatat kecocokan aturan dan perlu ditinjau berdasarkan konteks."
+      ]
+    ]
+  ],
+  [
+    "Siapkan agent kebijakan yang dikelola",
+    "Tim menginginkan agent yang menjawab berdasarkan instruksi internal terbaru. Sebelum dibagikan, tetapkan kepemilikannya dan validasi dengan pengguna yang memiliki izin sumber berbeda.",
+    [
+      [
+        "ab900-q-0048",
+        "Pengetahuan dan kepemilikan agent",
+        "Gunakan salinan tanpa pemilik dari semua file perusahaan",
+        "Gunakan sumber pengetahuan yang disetujui, tetapkan pemilik, dan tinjau perubahan",
+        "Izinkan pembuat agent menambahkan sumber apa pun tanpa tinjauan",
+        "Tetapkan pemilik yang bertanggung jawab dan sumber pengetahuan yang terkendali",
+        "Agent yang dikelola memerlukan pengetahuan yang disetujui, pemilik, pengguna sasaran, dan tinjauan perubahan."
+      ],
+      [
+        "ab900-q-0052",
+        "Uji akses sebelum penerapan",
+        "Uji hanya sebagai pembuat yang memiliki akses penuh ke sumber",
+        "Uji dengan pengguna perwakilan yang memiliki izin sumber berbeda",
+        "Lewati pengujian pengguna dan simpulkan akses dari prompt",
+        "Sertakan pengguna dengan izin berbeda dalam pengujian",
+        "Pengujian dengan pengguna perwakilan memeriksa mutu jawaban dan batas akses sumber."
+      ]
+    ]
+  ],
+  [
+    "Setujui peluncuran agent dengan cakupan terbatas",
+    "Sebuah departemen meminta agent untuk menjawab pertanyaan kebijakan dan akan menggunakannya secara rutin. Paket persetujuan belum menjelaskan batas audiens maupun bukti adopsi. Lengkapi empat pengaturan tinjauan tata kelola dan penggunaan sebelum jendela perubahan.",
+    [
+      [
+        "ab900-q-0041",
+        "Tinjauan perlindungan data",
+        "Anggap DLP, label, dan audit sebagai kontrol yang dapat saling menggantikan",
+        "Gunakan tiap kontrol sesuai tujuannya dan tetap tinjau izin",
+        "Andalkan izin saja untuk semua risiko data",
+        "Sesuaikan tiap kontrol dengan tujuannya dan tinjau akses sumber daya",
+        "DLP, sensitivity label, audit, dan izin memiliki tujuan serta cakupan yang berbeda."
+      ],
+      [
+        "ab900-q-0026",
+        "Akses ke sumber terhubung",
+        "Anggap membuka agent otomatis memberi akses ke library",
+        "Tinjau izin pengguna dan cakupan koneksi yang dikonfigurasi",
+        "Buka library sumber untuk semua pengguna",
+        "Periksa akses ke agent dan sumbernya secara terpisah",
+        "Ketersediaan agent dan izin atas konten sumber merupakan pemeriksaan yang terpisah."
+      ],
+      [
+        "ab900-q-0023",
+        "Pengukuran adopsi",
+        "Hitung lisensi yang ditetapkan sebagai penggunaan aktif",
+        "Tinjau laporan penggunaan Copilot untuk melihat aktivitas dan penggunaan aplikasi",
+        "Gunakan permintaan persetujuan agent sebagai jumlah penggunaan",
+        "Pilih laporan yang mencatat aktivitas, bukan hak penggunaan",
+        "Laporan penggunaan menyediakan metrik adopsi dan aktivitas aplikasi untuk pengguna yang diaktifkan."
+      ],
+      [
+        "ab900-q-0027",
+        "Lokasi analitik agent",
+        "Gunakan satu admin center untuk semua tampilan tata kelola dan konsumsi",
+        "Gunakan Microsoft 365 admin center untuk tata kelola dan Power Platform untuk analitik konsumsi",
+        "Gunakan sign-in log untuk kapasitas dan tata kelola agent",
+        "Arahkan tiap pertanyaan ke tampilan admin yang mengelola datanya",
+        "Analitik tata kelola dan konsumsi tersedia di admin center masing-masing."
+      ]
+    ]
+  ]
+]

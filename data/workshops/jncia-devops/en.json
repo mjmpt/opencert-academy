@@ -1,0 +1,137 @@
+[
+  [
+    "Validate before connect",
+    "The inventory feed can contain malformed device records. Reject missing interface data before the job opens any device session.",
+    [
+      [
+        "devops-q-0003",
+        "Input check",
+        "Connect then inspect",
+        "Validate fields and types first",
+        "Accept any parsed object",
+        "Check required values before opening a session.",
+        "Validation catches missing or unsuitable values before device operations begin."
+      ]
+    ]
+  ],
+  [
+    "Resolve an uncertain commit",
+    "A job timed out after sending a commit request. Determine the device state before deciding whether another change is needed.",
+    [
+      [
+        "devops-q-0006",
+        "Timeout handling",
+        "Retry commit immediately",
+        "Read current state first",
+        "Mark the device successful",
+        "A timeout does not tell you what the device applied.",
+        "Reading current state avoids duplicate or unintended operations."
+      ]
+    ]
+  ],
+  [
+    "Protect device access",
+    "A reporting job only needs interface status. Set its access so a compromised report process cannot change configuration.",
+    [
+      [
+        "devops-q-0004",
+        "Job account",
+        "Configuration administrator",
+        "Dedicated read-only account",
+        "Shared operator login",
+        "Match permissions to the report job's read-only purpose.",
+        "Junos permissions limit what the PyEZ job can do."
+      ]
+    ]
+  ],
+  [
+    "Resume the approved rollout",
+    "A management outage interrupted a multi-router change. Resume from the approved values and avoid touching devices that already match.",
+    [
+      [
+        "devops-q-0021",
+        "Target reconciliation",
+        "Reapply to every router",
+        "Compare current and desired state",
+        "Skip all previously contacted routers",
+        "Inspect actual state before resuming the interrupted run.",
+        "State comparison leaves compliant devices unchanged and updates the rest."
+      ],
+      [
+        "devops-q-0001",
+        "Run report",
+        "One overall success flag",
+        "Report each device result",
+        "Report only the first failure",
+        "Keep a result for each target in the run.",
+        "Per-device verification shows which devices reached the requested state."
+      ]
+    ]
+  ],
+  [
+    "Make the run repeatable",
+    "The team shares one approved task across sites. Preserve site-specific inputs and record exactly what produced each change.",
+    [
+      [
+        "devops-q-0016",
+        "Site values",
+        "Hard-code all sites",
+        "Use site inventory and values",
+        "Edit task code for each site",
+        "Keep reusable task logic separate from site-specific data.",
+        "A framework can organize reusable tasks with site inventory and values."
+      ],
+      [
+        "devops-q-0031",
+        "Run record",
+        "Code revision only",
+        "Link code, inputs, plan and results",
+        "Operator name only",
+        "Capture enough detail to reproduce and review the run.",
+        "Traceable runs connect approved automation and inputs to outcomes."
+      ]
+    ]
+  ],
+  [
+    "Guarded fleet maintenance",
+    "Prepare a multi-device maintenance run with validated targets, limited access, safe recovery, and a clear audit trail. The change is accepted only when every target result is known.",
+    [
+      [
+        "devops-q-0026",
+        "Pre-change check",
+        "Load config without review",
+        "Validate targets and plan first",
+        "Assume sessions prove validity",
+        "Check target values before loading configuration.",
+        "Pre-change validation can expose invalid values before configuration is loaded."
+      ],
+      [
+        "devops-q-0009",
+        "Session cleanup",
+        "Close only after success",
+        "Guarantee cleanup on errors",
+        "Leave failed sessions open",
+        "Ensure cleanup runs on both success and failure paths.",
+        "Guaranteed cleanup closes sessions even when an operation raises an error."
+      ],
+      [
+        "devops-q-0019",
+        "Execution host",
+        "Require Python on each router",
+        "Run PyEZ from management host",
+        "Install the report job on each device",
+        "Place the client on a managed Linux host.",
+        "The PyEZ client runs on the management host for remote use."
+      ],
+      [
+        "devops-q-0030",
+        "API result check",
+        "HTTP success means RPC success",
+        "Inspect the response payload",
+        "Retry every successful HTTP response",
+        "Read the operation result as well as transport status.",
+        "HTTP success does not prove the Junos RPC succeeded."
+      ]
+    ]
+  ]
+]

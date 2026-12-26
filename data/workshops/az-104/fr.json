@@ -1,0 +1,137 @@
+[
+  [
+    "Échec de l’attribution de rôle",
+    "Un opérateur de déploiement peut mettre à jour les ressources, mais ne peut pas accorder à un collègue l’accès nécessaire. Définissez un rôle permettant l’administration requise tout en respectant la limite indiquée dans le ticket.",
+    [
+      [
+        "az104-q-0005",
+        "Rôle de l’opérateur",
+        "Contributor",
+        "User Access Administrator",
+        "Reader",
+        "Vérifiez si la tâche comprend la création d’attributions de rôles.",
+        "Contributor gère les ressources, mais ne peut pas attribuer de rôles."
+      ]
+    ]
+  ],
+  [
+    "Suppression inattendue d’une ressource",
+    "Un groupe de ressources de production a perdu une ressource protégée pendant un nettoyage courant. Empêchez sa suppression tout en autorisant les lectures et mises à jour normales.",
+    [
+      [
+        "az104-q-0009",
+        "Verrouillage de ressource",
+        "Aucun verrou",
+        "CanNotDelete",
+        "ReadOnly",
+        "Choisissez un verrou qui bloque la suppression tout en autorisant les modifications.",
+        "CanNotDelete bloque la suppression tout en autorisant les lectures et les modifications."
+      ]
+    ]
+  ],
+  [
+    "Étiquettes de coûts manquantes",
+    "De nouvelles ressources sont créées sans le tag financier, ce qui exclut leur centre de coûts des rapports. Appliquez la valeur requise aux futures ressources dans le périmètre gouverné.",
+    [
+      [
+        "az104-q-0010",
+        "Application du tag CostCenter",
+        "Aucune stratégie",
+        "Stratégie Modify pour hériter du tag",
+        "Audit uniquement",
+        "Choisissez une action d’application qui ajoute le tag manquant.",
+        "Azure Policy peut utiliser Modify pour hériter d’un tag sur les ressources."
+      ]
+    ]
+  ],
+  [
+    "Accès contrôlé à un blob",
+    "Un partenaire a besoin d’un accès temporaire en lecture à un seul blob. Configurez une autorisation limitée et facilitez sa révocation ultérieure.",
+    [
+      [
+        "az104-q-0013",
+        "Méthode d’accès du partenaire",
+        "Clé de compte",
+        "SAS en lecture seule pour le blob",
+        "Propriétaire du compte de stockage",
+        "Limitez l’autorisation à la ressource et aux permissions requises.",
+        "Un SAS accorde des permissions limitées sur des ressources précises pendant une durée définie."
+      ],
+      [
+        "az104-q-0014",
+        "Contrôle de révocation du SAS",
+        "SAS signé uniquement avec la clé de compte",
+        "Service SAS lié à une stratégie d’accès stockée",
+        "Accès public au conteneur",
+        "Choisissez l’option qui permet à un administrateur de révoquer l’autorisation au moyen d’une stratégie.",
+        "La modification ou la suppression de la stratégie d’accès stockée peut révoquer son Service SAS."
+      ]
+    ]
+  ],
+  [
+    "Reprise du stockage régional",
+    "Un compte de stockage doit conserver des données lisibles après une panne régionale. Configurez la réplication pour permettre la lecture secondaire et gardez les anciennes versions de blobs récupérables après écrasement.",
+    [
+      [
+        "az104-q-0017",
+        "Redondance du stockage",
+        "LRS",
+        "RA-GRS",
+        "ZRS",
+        "Choisissez une redondance qui inclut une région secondaire lisible.",
+        "Les options géoredondantes avec accès en lecture répliquent les données vers une région jumelée et autorisent la lecture secondaire."
+      ],
+      [
+        "az104-q-0023",
+        "Récupération après écrasement d’un blob",
+        "Gestion des versions désactivée",
+        "Gestion des versions des blobs activée",
+        "Niveau Archive uniquement",
+        "Activez la fonctionnalité qui conserve le contenu précédent lorsqu’un blob est écrasé.",
+        "La gestion des versions des blobs conserve automatiquement les versions précédentes après un écrasement."
+      ]
+    ]
+  ],
+  [
+    "Rétention et transfert du déploiement",
+    "Une équipe standardise la rétention du stockage et le déploiement reproductible de l’infrastructure. Déplacez les anciens blobs selon leur âge et faites en sorte que le modèle fournisse les valeurs propres à chaque environnement sans supprimer les ressources sans rapport.",
+    [
+      [
+        "az104-q-0022",
+        "Règle de cycle de vie des blobs",
+        "Déplacer immédiatement tous les blobs",
+        "Déplacer entre niveaux et supprimer selon l’âge",
+        "Supprimer au chargement",
+        "Utilisez des actions de cycle de vie fondées sur l’âge pour la rétention.",
+        "Les règles de cycle de vie déplacent les blobs entre les niveaux et les suppriment selon leur âge."
+      ],
+      [
+        "az104-q-0025",
+        "Mode de déploiement du modèle",
+        "Complete",
+        "Incremental",
+        "Validation uniquement",
+        "Évitez de supprimer les ressources absentes du modèle.",
+        "Le mode Incremental applique le modèle sans supprimer les autres ressources du groupe."
+      ],
+      [
+        "az104-q-0027",
+        "Paramètres de déploiement",
+        "Coder en dur chaque valeur d’environnement",
+        "Paramètres fournis au déploiement",
+        "Utiliser les noms de ressources comme valeurs",
+        "Gardez hors du corps du modèle les valeurs qui changent entre les environnements.",
+        "Les paramètres fournissent les valeurs qui varient d’un déploiement à l’autre."
+      ],
+      [
+        "az104-q-0028",
+        "Placement de disponibilité",
+        "Toutes les instances dans une zone",
+        "Répartir les instances entre les zones de disponibilité",
+        "Placer les instances dans des régions distinctes",
+        "Choisissez des centres de données distincts dans une même région pour résister à une panne de zone.",
+        "Les zones de disponibilité sont des centres de données physiquement distincts au sein d’une région."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Actualizar el entorno de ejecución",
+    "La persona responsable de un notebook cambia el Environment predeterminado del workspace antes de una comprobación de datos programada. La siguiente ejecución sigue usando las bibliotecas antiguas. Haz que la ejecución use el Environment aprobado.",
+    [
+      [
+        "dp700-q-0001",
+        "Sesión de notebook",
+        "Reutilizar la sesión de Spark existente",
+        "Iniciar una sesión nueva con el valor predeterminado del workspace",
+        "Fijar el Environment anterior",
+        "Comprueba si una sesión activa puede adoptar un valor predeterminado que ha cambiado.",
+        "Una sesión nueva con el valor predeterminado del workspace adopta la configuración del workspace."
+      ]
+    ]
+  ],
+  [
+    "Restaurar el acceso SQL",
+    "Una analista puede consultar una tabla seleccionada de Lakehouse mediante su endpoint SQL, pero no puede abrir los archivos sin procesar en un notebook. Mantén el acceso limitado a SQL y permite la consulta necesaria.",
+    [
+      [
+        "dp700-q-0014",
+        "OneLake ReadAll",
+        "Habilitado",
+        "Deshabilitado",
+        "Conceder ReadAll a la analista",
+        "Mantén separado el acceso directo a archivos del acceso al endpoint SQL.",
+        "ReadData permite consultas al endpoint SQL. Si ReadAll permanece desactivado, se evita la lectura directa de archivos."
+      ]
+    ]
+  ],
+  [
+    "Dejar de reintentar un error fijo de esquema",
+    "Una copia nocturna falla porque el origen cambió el nombre de un campo y la asignación del destino ya no coincide. La canalización desperdicia capacidad al reintentar el mismo fallo. Corrige el tratamiento del error.",
+    [
+      [
+        "dp700-q-0047",
+        "Política de reintentos de la actividad Copy",
+        "Reintentar UserError diez veces",
+        "Corregir la asignación y reservar los reintentos limitados para errores transitorios",
+        "Reintentar UserError una vez por minuto",
+        "Una columna que falta no aparecerá después de esperar.",
+        "Corregir la asignación resuelve el error determinista. Los reintentos limitados son adecuados para fallos transitorios."
+      ]
+    ]
+  ],
+  [
+    "Separar la actualización en la nube del riesgo de la gateway",
+    "La actualización de un dataflow en la nube ahora falla cuando se reinicia una gateway local, porque una consulta lee una tabla de referencia local. Mantén independiente la actualización en la nube y conserva la extracción local.",
+    [
+      [
+        "dp700-q-0048",
+        "Diseño de dataflows",
+        "Mantener las consultas en la nube y locales en un solo dataflow",
+        "Mover la extracción local a un dataflow separado",
+        "Enrutar todas las consultas en la nube mediante la gateway",
+        "Aísla la consulta que depende de la gateway local.",
+        "Un dataflow local separado evita que una interrupción de su gateway bloquee las consultas en la nube."
+      ],
+      [
+        "dp700-q-0049",
+        "Diagnóstico de actualización fallida",
+        "Descartar los detalles de la ejecución",
+        "Descargar los registros del motor Mashup desde Recent runs",
+        "Aumentar el número de reintentos a 20",
+        "Captura el registro del motor mientras la ejecución fallida siga disponible.",
+        "Recent runs proporciona registros detallados de Mashup durante el periodo de retención."
+      ]
+    ]
+  ],
+  [
+    "Promover definiciones de forma segura",
+    "Los cambios de desarrollo en un Warehouse y un Lakehouse deben pasar por Test sin reemplazar las filas de producción. Reutiliza la configuración compartida del entorno y verifica la vinculación de producción.",
+    [
+      [
+        "dp700-q-0010",
+        "Comportamiento de datos de la canalización de implementación",
+        "Copiar las filas de tablas de Development a Test",
+        "Promover definiciones sin copiar los datos de tablas de OneLake",
+        "Combinar las filas de Development con Production",
+        "Promueve las definiciones de los elementos y conserva separados los datos subyacentes de cada etapa.",
+        "Las canalizaciones de implementación promueven definiciones y esquemas sin copiar los datos de tablas de OneLake."
+      ],
+      [
+        "dp700-q-0011",
+        "Configuración del entorno",
+        "Editar el endpoint y el nombre de Lakehouse de cada elemento",
+        "Usar conjuntos de valores del workspace en una biblioteca de variables",
+        "Codificar de forma fija los valores de Production en Development",
+        "Centraliza los valores que varían según el workspace.",
+        "Al seleccionar el conjunto de valores de cada workspace, se resuelven los valores del entorno para los elementos que hacen referencia a ellos."
+      ]
+    ]
+  ],
+  [
+    "Estabilizar la ruta de análisis de streaming",
+    "Una actualización del firmware de un dispositivo cambia el nombre de un campo JSON. La tabla activa ahora contiene lecturas nulas, los operadores necesitan alertas sostenidas por umbral y los dashboards van lentos por los archivos pequeños. Restaura toda la ruta operativa.",
+    [
+      [
+        "dp700-q-0052",
+        "Asignación JSON de Eventhouse",
+        "Mantener la asignación a readingKwh",
+        "Asignar energyKwh a la columna de destino",
+        "Quitar la columna de destino",
+        "Compara el nombre de la propiedad entrante con la ruta JSON configurada.",
+        "Actualizar la asignación de ingesta restaura la extracción del campo cuyo nombre cambió."
+      ],
+      [
+        "dp700-q-0020",
+        "Desencadenador de la canalización",
+        "Consultar el almacenamiento cada 10 minutos",
+        "Desencadenar con eventos de creación de archivos coincidentes",
+        "Ejecutar una vez al día al mediodía",
+        "Responde al evento de llegada en lugar de comprobar cuando no ha llegado nada.",
+        "Un desencadenador de eventos se ejecuta cuando se crea un archivo coincidente y evita las consultas periódicas sin actividad."
+      ],
+      [
+        "dp700-q-0054",
+        "Mantenimiento de archivos Delta",
+        "Dejar los archivos pequeños sin compactar",
+        "Ejecutar OPTIMIZE y agregar VORDER a las tablas de servicio",
+        "Ejecutar VACUUM cada hora",
+        "Compacta los archivos pequeños y optimiza la capa de servicio, que se usa mucho para lecturas.",
+        "OPTIMIZE compacta archivos y VORDER mejora la disposición orientada a lecturas."
+      ],
+      [
+        "dp700-q-0057",
+        "Unión de hechos y dimensiones",
+        "Redistribuir ambas tablas y usar una UDF de Python fila por fila",
+        "Difundir la dimensión pequeña y usar funciones nativas de Spark SQL",
+        "Difundir la tabla de hechos grande y conservar la UDF",
+        "Reduce la redistribución del lado grande y evita la serialización de Python por cada fila.",
+        "Difundir una dimensión pequeña evita redistribuir la tabla de hechos, y las funciones nativas no requieren procesar las filas una por una en Python."
+      ]
+    ]
+  ]
+]

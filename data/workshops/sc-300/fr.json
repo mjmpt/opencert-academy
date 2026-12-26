@@ -1,0 +1,137 @@
+[
+  [
+    "Récupérer le compte invité",
+    "Un partenaire a changé d’employeur et ne peut plus utiliser l’adresse e-mail associée à un compte invité existant. Conservez l’objet actuel, ses appartenances aux groupes et ses accès aux applications, puis envoyez une nouvelle invitation.",
+    [
+      [
+        "sc300-q-0010",
+        "Récupération de l’invitation invité",
+        "Supprimer l’invité et inviter la nouvelle adresse",
+        "Réinitialiser l’état de rachat et envoyer une nouvelle invitation",
+        "Supprimer toutes les appartenances aux groupes avant l’invitation",
+        "Conservez l’objet invité existant et renouvelez son lien de rachat.",
+        "La réinitialisation de l’état de rachat préserve l’Object ID de l’invité, ses appartenances et ses autorisations, tout en permettant une nouvelle invitation."
+      ]
+    ]
+  ],
+  [
+    "Restreindre la consultation de l’annuaire par les invités",
+    "Un ticket de conformité signale que les invités B2B peuvent parcourir des entrées d’annuaire au-delà de leur propre profil. Configurez l’option du tenant pour qu’un invité ne puisse pas énumérer les autres utilisateurs, groupes ou appartenances.",
+    [
+      [
+        "sc300-q-0009",
+        "Restriction d’accès des utilisateurs invités",
+        "Les invités peuvent lire tous les utilisateurs",
+        "Les invités peuvent accéder uniquement aux propriétés de leur propre objet et à leurs appartenances",
+        "Les invités peuvent lister les utilisateurs, mais pas les groupes",
+        "Choisissez l’option de visibilité de l’annuaire la plus restrictive.",
+        "Limiter l’accès des invités à leurs propres propriétés et appartenances bloque l’énumération de l’annuaire."
+      ]
+    ]
+  ],
+  [
+    "Restaurer un employé supprimé",
+    "Un administrateur a supprimé un compte d’employé cloud uniquement il y a moins de deux semaines et ne l’a pas purgé. Restaurez le compte d’origine afin que l’employé conserve la même identité et la plupart de ses appartenances.",
+    [
+      [
+        "sc300-q-0005",
+        "Récupération d’un utilisateur supprimé",
+        "Créer un compte de remplacement avec le même nom",
+        "Restaurer l’utilisateur supprimé temporairement dans les 30 jours",
+        "Attendre la purge de l’objet supprimé",
+        "Récupérez l’objet existant avant la fin de sa période de conservation.",
+        "Un utilisateur supprimé temporairement peut être récupéré pendant 30 jours avec son Object ID d’origine et la plupart de ses appartenances."
+      ]
+    ]
+  ],
+  [
+    "Préparer des canaux partagés approuvés",
+    "Deux tenants partenaires configurent des canaux partagés Teams sans objets invités. Ils ont aussi besoin du provisionnement automatique du cycle de vie des utilisateurs et de l’absence de demande de consentement à l’invitation. Activez les paramètres inter-tenant requis.",
+    [
+      [
+        "sc300-q-0011",
+        "B2B direct connect",
+        "Activer l’accès entrant uniquement",
+        "Activer B2B direct connect pour les accès entrants et sortants",
+        "Créer des comptes invités pour chaque utilisateur de canal partagé",
+        "La confiance des canaux partagés exige des paramètres entrants et sortants correspondants.",
+        "B2B direct connect prend en charge les canaux partagés sans objets invités et doit être activé dans les deux sens."
+      ],
+      [
+        "sc300-q-0012",
+        "Provisionnement des utilisateurs inter-tenant",
+        "Créer manuellement des comptes invités dans les deux tenants",
+        "Activer la synchronisation inter-tenant et le rachat automatique des invitations dans les paramètres entrants et sortants",
+        "Activer le rachat des invitations uniquement dans le tenant source",
+        "Utilisez la synchronisation pour les mises à jour du cycle de vie, avec le rachat automatique configuré des deux côtés.",
+        "La synchronisation inter-tenant provisionne et met à jour les utilisateurs, tandis que le rachat automatique dans les deux sens supprime les invites de consentement."
+      ]
+    ]
+  ],
+  [
+    "Définir la portée de l’application et le parcours de consentement",
+    "Un portail destiné aux employés sert aussi des invités B2B qui possèdent déjà des comptes invités dans le tenant. Autorisez les utilisateurs à consentir eux-mêmes uniquement aux autorisations de base provenant d’éditeurs vérifiés, et acheminez les autres demandes vers un processus administrateur auditable.",
+    [
+      [
+        "sc300-q-0041",
+        "Audience de l’inscription de l’application",
+        "Comptes de tout fournisseur d’identité",
+        "Comptes de cet annuaire organisationnel uniquement",
+        "Comptes Microsoft personnels uniquement",
+        "Les invités B2B existants se connectent via des objets invités dans le tenant hôte.",
+        "Les invités B2B utilisent des comptes invités dans le tenant hôte. L’application doit donc être mono-tenant."
+      ],
+      [
+        "sc300-q-0039",
+        "Consentement et examen par l’utilisateur",
+        "Autoriser le consentement à toutes les applications et autorisations",
+        "Autoriser les éditeurs vérifiés et les autorisations à faible risque, avec un workflow de consentement administrateur",
+        "Désactiver le consentement utilisateur sans proposer de workflow de demande",
+        "Conservez le consentement autonome à faible risque et acheminez les autres demandes pour examen.",
+        "Limiter le consentement aux éditeurs vérifiés et aux autorisations de faible niveau achemine les autres demandes vers le workflow administrateur."
+      ]
+    ]
+  ],
+  [
+    "Renforcer l’accès partenaire, de l’invitation à l’examen",
+    "L’adresse e-mail de contact d’un partenaire a changé pendant un examen trimestriel des accès. Renouvelez l’invitation, exigez que les consultants acceptent le NDA actuel et examinez les accès aux applications avec des suggestions fondées sur l’inactivité. Assurez-vous que les utilisateurs refusés perdent l’accès aux applications après l’examen.",
+    [
+      [
+        "sc300-q-0040",
+        "Collection My Apps",
+        "Ajouter l’application à Finance Apps pour accorder des autorisations aux utilisateurs",
+        "Utiliser la collection pour organiser les vignettes des utilisateurs déjà autorisés à accéder à l’application",
+        "Ajouter l’application à la collection sans attribuer d’utilisateurs",
+        "Séparez la présentation de l’attribution des accès.",
+        "Les collections d’applications organisent les vignettes des utilisateurs déjà autorisés à accéder à une application. Ajouter une application n’accorde aucune autorisation."
+      ],
+      [
+        "sc300-q-0055",
+        "Assistant de décision pour utilisateur inactif",
+        "Désactiver les suggestions d’inactivité de connexion",
+        "Activer l’assistant de décision No sign-in within 30 days",
+        "Suggérer une approbation en l’absence de connexion récente",
+        "Configurez l’assistant pour la période d’inactivité indiquée.",
+        "L’assistant de décision affiche des recommandations automatisées Approve ou Deny basées sur l’inactivité de connexion."
+      ],
+      [
+        "sc300-q-0056",
+        "Exigence d’attribution de l’application d’entreprise",
+        "Définir Assignment required? sur No",
+        "Définir Assignment required? sur Yes",
+        "Autoriser la connexion de tout utilisateur du tenant, quelle que soit son attribution",
+        "Vérifiez si l’application impose ses attributions Users and groups à la connexion.",
+        "Lorsque Assignment required? est défini sur No, les utilisateurs peuvent toujours recevoir des jetons après leur retrait de la liste d’attributions de l’application."
+      ],
+      [
+        "sc300-q-0054",
+        "Suppression d’un groupe synchronisé",
+        "Attendre qu’Entra supprime automatiquement les membres synchronisés",
+        "Supprimer les appartenances refusées dans AD DS local",
+        "Convertir le groupe synchronisé en groupe cloud pendant l’examen",
+        "Effectuez la modification d’appartenance dans l’annuaire propriétaire du groupe synchronisé.",
+        "AD DS local fait autorité pour les groupes synchronisés. Les examens Entra ne peuvent donc pas répercuter automatiquement les suppressions."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Dataflow job identity repair",
+    "A nightly pipeline must keep running after its author leaves. Replace the dormant personal identity with an approved workload identity.",
+    [
+      [
+        "pde-q-0001",
+        "Job identity",
+        "Developer account with project Editor",
+        "Dedicated workload identity with narrow roles",
+        "Shared administrator identity",
+        "Use an identity owned by the workload.",
+        "A dedicated workload identity avoids dependence on a staff account and reduces privilege."
+      ]
+    ]
+  ],
+  [
+    "Transcript privacy handoff",
+    "A sentiment vendor needs call text with useful context, but names and card references must not be exposed. Prepare the text before sharing.",
+    [
+      [
+        "pde-q-0003",
+        "Sensitive text handling",
+        "Send raw transcript text",
+        "Mask or tokenize classified risky spans",
+        "Delete all words from every transcript",
+        "Preserve the signal while removing sensitive spans.",
+        "Masking or tokenization removes risky data while retaining useful words."
+      ]
+    ]
+  ],
+  [
+    "Late event reconciliation",
+    "A dashboard double-counts revenue after worker restarts. Configure replay behavior so each event contributes once.",
+    [
+      [
+        "pde-q-0009",
+        "Curated write behavior",
+        "Append every delivery",
+        "Deduplicate and write idempotently by event",
+        "Drop all events after a restart",
+        "Assume a delivery can be repeated.",
+        "Idempotent deduplicated writes produce one curated row per event."
+      ]
+    ]
+  ],
+  [
+    "Poison record recovery",
+    "A malformed record repeatedly blocks a partition. Keep it available for investigation while preparing a controlled destination migration.",
+    [
+      [
+        "pde-q-0010",
+        "Malformed record handling",
+        "Retry the poison record forever",
+        "Route bad records to a replayable dead letter path",
+        "Discard bad records without evidence",
+        "Keep failures visible without blocking good records.",
+        "Dead letter handling preserves bad records for later replay."
+      ],
+      [
+        "pde-q-0015",
+        "Source synchronization",
+        "Copy once and stop source writes immediately",
+        "Use continuous replication until controlled cutover",
+        "Wait for a quarterly bulk export",
+        "Keep the destination current while the source serves orders.",
+        "Continuous replication reduces the cutover gap while the source stays live."
+      ]
+    ]
+  ],
+  [
+    "Order migration cutover",
+    "A live order database is moving to a new platform. The weekend cutover is approved only if reconciliation passes and live counters retain their latency target.",
+    [
+      [
+        "pde-q-0017",
+        "Cutover gate",
+        "Switch while a table count differs",
+        "Require reconciliation thresholds and written rollback criteria",
+        "Switch before smoke tests finish",
+        "Use evidence and a deadline to decide whether to proceed.",
+        "Reconciliation and rollback criteria keep the source authoritative when checks fail."
+      ],
+      [
+        "pde-q-0019",
+        "Live counter delivery",
+        "Monthly batch file only",
+        "Push streaming feed for live counters",
+        "Poll the source once per day",
+        "Choose delivery based on the latency promise.",
+        "Push streaming meets the live counter latency need."
+      ]
+    ]
+  ],
+  [
+    "Governed warehouse recovery and cost",
+    "Finance needs reliable close data without runaway streaming cost. Keep inputs replayable, scaling bounded, and freshness failures visible.",
+    [
+      [
+        "pde-q-0027",
+        "Scheduled input readiness",
+        "Start load at fixed time regardless of file",
+        "Wait for the logical-date input with a sensor",
+        "Load the newest file without date check",
+        "Gate the load on actual input availability.",
+        "A sensor prevents reading missing or partial inputs."
+      ],
+      [
+        "pde-q-0079",
+        "Retry and replay",
+        "Retry without limit and discard raw inputs",
+        "Bound retries and retain inputs for replay",
+        "Disable retries and delete failed inputs",
+        "Protect quotas and preserve a recovery path.",
+        "Bounded retries protect quotas, and retained inputs support replay."
+      ],
+      [
+        "pde-q-0062",
+        "Variable workload capacity",
+        "Unbounded autoscaling",
+        "Bound autoscaling within a cost envelope",
+        "Fixed maximum capacity of zero",
+        "Set a ceiling that follows load while protecting spend.",
+        "Bounded autoscaling handles variation within cost controls."
+      ],
+      [
+        "pde-q-0073",
+        "Freshness alert",
+        "Alert only when workers fail",
+        "Alert on freshness and completeness promises",
+        "Treat missing data as healthy",
+        "Detect silent stalls using the data promise.",
+        "Promise-based alerts catch stale data even when infrastructure is healthy."
+      ]
+    ]
+  ]
+]

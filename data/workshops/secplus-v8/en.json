@@ -1,0 +1,137 @@
+[
+  [
+    "Protect the approval record",
+    "Finance needs evidence that a specific manager approved each payment and cannot later deny the action. Keep the approval tied to the manager and the recorded transaction.",
+    [
+      [
+        "sp8-q-0003",
+        "payment approval evidence",
+        "Shared account log entry",
+        "Digital signature with reliable logging",
+        "Unsigned email from the finance queue",
+        "Choose evidence that binds an action to one signer.",
+        "A digital signature and reliable log support non-repudiation."
+      ]
+    ]
+  ],
+  [
+    "Prioritize the exposed flaw",
+    "The patch window can cover one issue tonight. One flaw is internal with a higher score, while another is on an internet-facing VPN and is actively exploited.",
+    [
+      [
+        "sp8-q-0010",
+        "patch priority",
+        "Patch the internal 9.1 flaw first based on score alone",
+        "Patch the actively exploited internet-facing VPN flaw first",
+        "Defer both until the next monthly window",
+        "Include exposure and active exploitation in the decision.",
+        "The exploited exposed VPN flaw has the higher immediate risk."
+      ]
+    ]
+  ],
+  [
+    "Control the new access point",
+    "A store manager has connected an unapproved wireless access point to the corporate network. Contain the exposure and restore the equipment approval process.",
+    [
+      [
+        "sp8-q-0015",
+        "unapproved network device",
+        "Register it after leaving it connected",
+        "Treat it as a rogue device and isolate it pending review",
+        "Add its address to the trusted device list",
+        "An unapproved device should not keep network access while review is pending.",
+        "Isolation limits the attack surface from a rogue device."
+      ]
+    ]
+  ],
+  [
+    "Protect the installer and its history",
+    "Customers need to verify a software installer, and the release team needs a restorable record of firewall changes. Configure both integrity evidence and change tracking.",
+    [
+      [
+        "sp8-q-0008",
+        "installer authenticity",
+        "Encrypt with a shared customer password",
+        "Sign with the company private key and publish verification material",
+        "Publish a checksum without a trusted signature",
+        "A checksum alone does not identify who produced the file.",
+        "A private-key digital signature lets customers verify origin and integrity."
+      ],
+      [
+        "sp8-q-0005",
+        "firewall configuration history",
+        "Keep only the latest file on the device",
+        "Use version control with author, reason, and prior versions",
+        "Save weekly screenshots of the configuration",
+        "The record must show who changed what and allow restoration.",
+        "Version control records versions and supports restoring an earlier file."
+      ]
+    ]
+  ],
+  [
+    "Inventory and tune the alert queue",
+    "A newly disclosed library flaw has no known affected hosts, and the SOC is missing incidents in a flood of low-value alerts. Establish affected-system visibility and reduce noisy detections.",
+    [
+      [
+        "sp8-q-0037",
+        "affected system discovery",
+        "Ask each team from memory",
+        "Maintain asset and software inventory",
+        "Wait for an incident to identify systems",
+        "Use a maintained record of installed software across assets.",
+        "Software inventory shows which systems may use the vulnerable library."
+      ],
+      [
+        "sp8-q-0040",
+        "noisy detection rules",
+        "Disable all alerting",
+        "Tune noisy rules with thresholds and context",
+        "Raise severity on every alert",
+        "Reduce noise while keeping useful detection signals.",
+        "Tuning improves alert quality so analysts can see meaningful events."
+      ]
+    ]
+  ],
+  [
+    "Secure the plant and its data decisions",
+    "The plant network is isolated and receives updates on approved removable media. The data team also needs clear accountability for classification and access, while monitoring an unusual sign-in pattern and preserving the update path.",
+    [
+      [
+        "sp8-q-0023",
+        "isolated plant update media",
+        "Allow any USB drive used by plant staff",
+        "Use approved removable media with controlled handling",
+        "Connect the plant network to public Wi-Fi for updates",
+        "Isolation shifts attention to the media used to cross the boundary.",
+        "Approved media handling reduces the main attack path into an air-gapped network."
+      ],
+      [
+        "sp8-q-0029",
+        "dataset classification decision",
+        "Data custodian",
+        "Data owner",
+        "Security analyst",
+        "Assign classification and access accountability to the accountable business role.",
+        "The data owner is accountable for classification and access decisions."
+      ],
+      [
+        "sp8-q-0019",
+        "impossible travel alert",
+        "Close the alert because both logins succeeded",
+        "Investigate and contain the account after verifying the sign-ins",
+        "Whitelist both locations permanently",
+        "Two distant sign-ins in a short interval can indicate stolen credentials.",
+        "Impossible travel is a signal that warrants account investigation."
+      ],
+      [
+        "sp8-q-0001",
+        "server room entry control",
+        "Camera that records entry after the fact",
+        "Door badge reader that blocks unauthorized entry",
+        "Visitor sign-in sheet at reception",
+        "Select a control that prevents unauthorized entry at the door.",
+        "A badge reader is a preventive physical access control."
+      ]
+    ]
+  ]
+]

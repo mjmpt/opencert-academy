@@ -1,0 +1,137 @@
+[
+  [
+    "Ripristinare l'aggiornamento pianificato",
+    "Ogni mattina un report pubblicato mostra dati non aggiornati, anche se l'aggiornamento funziona sul laptop dell'analista. L'origine è un SQL Server locale. Ripristina il percorso di aggiornamento del servizio.",
+    [
+      [
+        "pl300-q-0001",
+        "Connettività per l'aggiornamento",
+        "Nessun gateway configurato",
+        "Configurare un gateway dati locale",
+        "Indirizzare il servizio al percorso locale dell'analista",
+        "Il servizio ha bisogno di un relay raggiungibile verso la rete aziendale.",
+        "Un gateway all'interno della rete inoltra il traffico di aggiornamento al SQL Server locale."
+      ]
+    ]
+  ],
+  [
+    "Mantenere attiva la tabella dei fatti",
+    "Un modello di vendita deve mostrare le transazioni correnti di una tabella dei fatti molto grande e mantenere rapide le ricerche dei prodotti. Imposta le modalità di archiviazione in base a queste esigenze.",
+    [
+      [
+        "pl300-q-0009",
+        "Progettazione dell'archiviazione del modello",
+        "Importare l'intero modello",
+        "Usare un modello composito con tabella dei fatti in tempo reale e dimensioni importate",
+        "Usare DirectQuery per tutte le tabelle",
+        "Scegli una modalità di archiviazione per ogni tabella per bilanciare scalabilità e rapidità di interazione.",
+        "I modelli compositi consentono modalità di archiviazione diverse per tabella. La tabella dei fatti molto grande resta attiva mentre le dimensioni piccole vengono importate."
+      ]
+    ]
+  ],
+  [
+    "Correggere l'unione dei clienti",
+    "I totali degli ordini sono aumentati dopo l'unione con la tabella di ricerca dei clienti. L'analisi dei dati mostra chiavi cliente ripetute nell'estrazione della tabella di ricerca. Correggi la preparazione dei dati prima dell'aggiornamento.",
+    [
+      [
+        "pl300-q-0012",
+        "Gestione della chiave nella tabella di ricerca clienti",
+        "Mantenere tutte le chiavi cliente ripetute",
+        "Rimuovere i duplicati usando la chiave cliente completa",
+        "Rimuovere tutte le righe cliente con una città ripetuta",
+        "Prima dell'espansione, una ricerca di dimensione richiede una sola riga per chiave.",
+        "La rimozione dei duplicati sulla chiave completa ripristina l'aspettativa di una riga per membro."
+      ]
+    ]
+  ],
+  [
+    "Creare un modello affidabile degli ordini",
+    "I file giornalieri devono alimentare un'unica tabella ordini, mantenere gli ordini senza corrispondenza per la revisione e supportare i report in ordine cronologico. Imposta il comportamento di acquisizione e del modello.",
+    [
+      [
+        "pl300-q-0019",
+        "Combinazione dei file giornalieri",
+        "Unire i file affiancandoli",
+        "Aggiungere in coda i file con la stessa struttura",
+        "Mantenere solo il file più recente",
+        "Queste esportazioni contengono altre righe della stessa tabella.",
+        "L'aggiunta in coda accoda i file con la stessa struttura in un'unica tabella Orders."
+      ],
+      [
+        "pl300-q-0020",
+        "Join con la tabella di ricerca clienti",
+        "Join interno",
+        "Join esterno sinistro",
+        "Anti-join destro",
+        "Mantieni ogni ordine anche quando non esiste una corrispondenza nella tabella clienti.",
+        "Un join esterno sinistro conserva ogni ordine e rende visibili i valori di ricerca senza corrispondenza."
+      ]
+    ]
+  ],
+  [
+    "Rilasciare in sicurezza il report finanziario",
+    "Un report passa da Test a Production. Deve usare il database di produzione e, dopo la promozione, i responsabili territoriali devono vedere solo le proprie righe.",
+    [
+      [
+        "pl300-q-0083",
+        "Binding dell'origine di produzione",
+        "Mantenere il binding al database Test",
+        "Impostare una regola di distribuzione Production per l'origine",
+        "Modificare direttamente il report in Production",
+        "Sostituisci il binding dell'ambiente al passaggio di fase.",
+        "Le regole di distribuzione cambiano i valori dell'ambiente mentre la definizione del report viene promossa senza modifiche."
+      ],
+      [
+        "pl300-q-0085",
+        "Accesso alle righe per territorio",
+        "Nessun filtro sulle righe",
+        "Assegnare ai responsabili territoriali un ruolo RLS DAX",
+        "Nascondere il filtro dei territori",
+        "Applica la restrizione territoriale nel modello a ogni query.",
+        "I ruoli RLS applicano filtri che limitano le righe visibili ai membri assegnati."
+      ]
+    ]
+  ],
+  [
+    "Fornire un report guidato e affidabile",
+    "I dirigenti hanno bisogno di una panoramica concisa, di una presentazione regionale salvata e di una pagina con i dettagli cliente. Assicurati che gli utenti possano esplorare il report pubblicato e fidarsi della sua origine governata.",
+    [
+      [
+        "pl300-q-0061",
+        "Stato della presentazione regionale",
+        "Duplicare la pagina per ogni regione",
+        "Salvare gli stati regionali come segnalibri",
+        "Usare una descrizione comando per ogni regione",
+        "Salva lo stato dei filtri in modo che una pagina possa mostrare entrambe le viste.",
+        "I segnalibri memorizzano lo stato della pagina e consentono alla stessa pagina di mostrare filtri salvati."
+      ],
+      [
+        "pl300-q-0063",
+        "Navigazione ai dettagli cliente",
+        "Solo navigazione tra pagine",
+        "Drillthrough filtrato per cliente",
+        "Cancellare tutti i filtri durante la navigazione",
+        "Trasferisci il cliente selezionato al contesto della pagina dei dettagli.",
+        "Il drillthrough trasferisce alla pagina dei dettagli il filtro del cliente selezionato."
+      ],
+      [
+        "pl300-q-0070",
+        "Linea dell'obiettivo di vendita",
+        "Creare una nuova misura del modello solo per la linea",
+        "Aggiungere una linea di riferimento costante in Analytics",
+        "Usare una descrizione comando della pagina",
+        "È possibile aggiungere un obiettivo al visual senza modificare il modello.",
+        "Le linee di riferimento di Analytics aggiungono obiettivi visivi senza modifiche al modello."
+      ],
+      [
+        "pl300-q-0090",
+        "Affidabilità del report governato",
+        "Lasciare senza revisione copie obsolete in concorrenza",
+        "Certificare il modello governato e ritirare le copie obsolete in base all'utilizzo",
+        "Contrassegnare ogni report come certificato",
+        "Offri agli utenti un'origine affidabile chiara e rimuovi le alternative non aggiornate.",
+        "La certificazione indirizza gli utenti verso contenuti affidabili e il ritiro basato sull'utilizzo rimuove le alternative obsolete."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Reconstruir a linha do tempo do incidente",
+    "O líder do incidente precisa de uma linha do tempo ordenada do firewall, controlador de domínio e servidor de folha de pagamento antes da análise matinal. A aceitação exige uma fonte de horário comum e uma nova execução da correlação.",
+    [
+      [
+        "cysa-q-0001",
+        "Fonte de horário do servidor de folha de pagamento",
+        "Somente relógio local",
+        "Servidor NTP aprovado",
+        "Pool público de horário sem aprovação",
+        "Compare o relógio do servidor com as outras fontes de log e configure a mesma fonte de horário confiável.",
+        "Uma fonte NTP comum e precisa alinha os horários dos eventos para correlação."
+      ]
+    ]
+  ],
+  [
+    "Preservar evidências do contêiner",
+    "Um contêiner web de curta duração desapareceu antes que a equipe de resposta pudesse examinar os logs locais. Preserve os registros para o próximo incidente sem alterar a implantação do serviço.",
+    [
+      [
+        "cysa-q-0002",
+        "Destino dos logs do contêiner",
+        "Somente sistema de arquivos do contêiner",
+        "Coletor central de logs",
+        "Compartilhamento no laptop do desenvolvedor",
+        "Envie os registros para fora enquanto o contêiner ainda estiver em execução.",
+        "O registro quase em tempo real fora do contêiner preserva eventos após o desaparecimento de cargas de trabalho efêmeras."
+      ]
+    ]
+  ],
+  [
+    "Analisar o domínio do remetente",
+    "A equipe relata uma mensagem de fatura cujo domínio visível do remetente não corresponde ao domínio de envio autenticado. Defina a decisão de análise para que a mensagem seja tratada conforme o resultado da autenticação.",
+    [
+      [
+        "cysa-q-0008",
+        "Tratamento da autenticação da mensagem",
+        "Considerar apenas a aprovação de SPF como alinhamento",
+        "Falha de alinhamento DMARC",
+        "Marcar como autenticada porque falta um cabeçalho DKIM",
+        "Verifique se SPF ou DKIM autentica o domínio visível no campo From.",
+        "DMARC exige alinhamento com o domínio visível no campo From por meio de SPF ou DKIM."
+      ]
+    ]
+  ],
+  [
+    "Padronizar a triagem de phishing",
+    "Os analistas seguem etapas diferentes para o mesmo relato de phishing, e o gerente quer um caminho seguro para a automação. Documente um fluxo repetível e mantenha controlada a ação de alto impacto.",
+    [
+      [
+        "cysa-q-0014",
+        "Fluxo de triagem",
+        "Automatizar as etapas atuais de cada analista",
+        "Documentar primeiro um playbook padrão",
+        "Deixar cada turno escolher seu próprio processo de encerramento",
+        "Padronize a resposta antes de automatizá-la.",
+        "Um playbook documentado padroniza ações e resultados antes da automação."
+      ],
+      [
+        "cysa-q-0015",
+        "Métrica de resultado da automação",
+        "Contar alertas encerrados",
+        "Comparar o tempo médio de resposta",
+        "Contar edições do playbook",
+        "Meça o tempo entre a detecção e a ação.",
+        "O tempo médio de resposta mostra se a automação reduziu o tempo de resposta."
+      ]
+    ]
+  ],
+  [
+    "Priorizar a fila de correção",
+    "A janela semanal de mudanças permite tratar duas tarefas de segurança. Escolha primeiro o problema exposto e explorado ativamente, depois confirme os patches concluídos.",
+    [
+      [
+        "cysa-q-0025",
+        "Primeiro chamado de correção",
+        "CVSS 9.8 em servidor de teste isolado",
+        "Problema de VPN exposta à internet listado no KEV",
+        "Biblioteca interna com EPSS baixo",
+        "Considere a exposição e as evidências de exploração ativa, além da gravidade.",
+        "Um problema no KEV exposto à internet tem risco imediato maior que uma pontuação mais alta em um host isolado."
+      ],
+      [
+        "cysa-q-0031",
+        "Evidência para encerrar o patch",
+        "Encerrar quando a tarefa de implantação informar sucesso",
+        "Examinar novamente e confirmar que o achado desapareceu",
+        "Encerrar quando a janela de mudança terminar",
+        "Verifique se o sistema afetado foi realmente corrigido.",
+        "Uma nova análise confirma que os patches foram aplicados e que a vulnerabilidade não está mais presente."
+      ]
+    ]
+  ],
+  [
+    "Conter e relatar o incidente no servidor de arquivos",
+    "Há ransomware ativo em um servidor de arquivos, e o jurídico prevê possível litígio. O líder de resposta precisa de um host contido, evidências preservadas e uma atualização concisa para a liderança, fundamentada na investigação.",
+    [
+      [
+        "cysa-q-0038",
+        "Ação inicial no host",
+        "Desligar imediatamente",
+        "Isolar da rede e coletar evidências voláteis",
+        "Excluir arquivos suspeitos antes da coleta",
+        "Interrompa a propagação e mantenha o sistema em execução para coletar evidências voláteis.",
+        "O isolamento da rede limita a propagação e permite coletar primeiro as evidências voláteis."
+      ],
+      [
+        "cysa-q-0039",
+        "Registro de transferência de evidências",
+        "Enviar resumo por e-mail após a entrega",
+        "Registrar cada responsável, horário e ação",
+        "Confiar no nome do arquivo de imagem",
+        "Registre cada transferência no momento em que ocorrer.",
+        "A cadeia de custódia mostra quem manipulou as evidências e o que foi feito com elas."
+      ],
+      [
+        "cysa-q-0045",
+        "Conclusão de lições aprendidas",
+        "Malware infectou o portal",
+        "A falta de responsável pelos patches do plugin manteve a exposição aberta",
+        "O alerta chegou durante um turno movimentado",
+        "Investigue além do sintoma visível até encontrar uma condição que possa ser corrigida.",
+        "A análise da causa raiz identifica a falha subjacente no processo que pode ser corrigida."
+      ],
+      [
+        "cysa-q-0046",
+        "Primeira seção para a liderança",
+        "Linha do tempo forense completa",
+        "Resumo executivo com as decisões principais",
+        "Exportação bruta de eventos",
+        "Comece pelas informações de que a liderança precisa para decidir.",
+        "Um resumo executivo apresenta os pontos principais antes dos detalhes técnicos."
+      ]
+    ]
+  ]
+]

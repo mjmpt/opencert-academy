@@ -1,0 +1,137 @@
+[
+  [
+    "Make the hiring review fair",
+    "A recruiting team found that its assistant ranks similar candidates differently by group. Adjust the review process so the next release can be checked and challenged.",
+    [
+      [
+        "ai901-q-0031",
+        "Candidate comparison rule",
+        "Compare candidates using group membership",
+        "Compare candidates using the same job-related criteria",
+        "Compare candidates using recruiter preference",
+        "Start with what must stay consistent for similar applicants.",
+        "The same job-related criteria help prevent group-based differences for similar candidates."
+      ]
+    ]
+  ],
+  [
+    "Restore the support assistant boundary",
+    "A shop assistant has started answering competitor questions and inventing warranty terms. Set its conversation rules before staff reopen the service channel.",
+    [
+      [
+        "ai901-q-0046",
+        "Assistant scope and fallback",
+        "Answer any retail question and fill gaps from context",
+        "Answer only shop questions using approved facts, then give the support number when unsure",
+        "Answer shop questions and guess likely warranty terms",
+        "Define the role, allowed facts, and what to do when information is missing.",
+        "A specific system message with scope, facts, and a fallback reduces unsupported answers."
+      ]
+    ]
+  ],
+  [
+    "Triage uncertain photo checks",
+    "Inspectors use uploaded photos to check equipment, but poor lighting can lead to confident guesses. Set the response choices and the review path for unclear images.",
+    [
+      [
+        "ai901-q-0052",
+        "Unclear image response",
+        "Require a pass or fail for every photo",
+        "Allow an unclear result when evidence is not visible",
+        "Mark every low-light photo as a pass",
+        "Give the model a safe option when the photo does not show enough.",
+        "An explicit unclear option reduces forced guesses on poor images."
+      ]
+    ]
+  ],
+  [
+    "Ground the service manual agent",
+    "A service desk is deploying an agent that answers from a long repair manual and checks live repair status. Configure both sources so answers are grounded and current.",
+    [
+      [
+        "ai901-q-0048",
+        "Manual answer source",
+        "Use the model's general knowledge only",
+        "Use file search over the uploaded service manual",
+        "Search unrelated customer chat logs",
+        "Choose the source that can retrieve relevant manual passages.",
+        "File search grounds answers in the uploaded service manual."
+      ],
+      [
+        "ai901-q-0019",
+        "Repair status lookup",
+        "Ask the agent to estimate status from the manual",
+        "Connect a tool that fetches repair status from the shop system",
+        "Use a fixed status copied into the system message",
+        "Live status changes, so the agent needs an action that can fetch it.",
+        "An agent tool can retrieve current repair data from another system."
+      ]
+    ]
+  ],
+  [
+    "Prepare a voice support line",
+    "A support line should accept spoken questions and return spoken answers with natural turn-taking. The launch review also requires callers to hear clear product names and pauses in menu directions.",
+    [
+      [
+        "ai901-q-0050",
+        "Spoken conversation model",
+        "Use a text-only model and discard the caller audio",
+        "Use an audio-capable multimodal model for spoken input and speech output",
+        "Transcribe each call overnight before replying",
+        "The desired interaction is direct spoken conversation.",
+        "An audio-capable model can take spoken prompts and respond with speech."
+      ],
+      [
+        "ai901-q-0043",
+        "Menu pronunciation controls",
+        "Increase temperature to improve pronunciation",
+        "Use SSML to set pronunciation and pauses",
+        "Add pauses by inserting random spaces in the transcript",
+        "Keep pronunciation and timing in speech markup.",
+        "SSML controls pronunciation and pauses in spoken output."
+      ]
+    ]
+  ],
+  [
+    "Route scanned claims safely",
+    "The claims team wants partner forms extracted into structured records, but blurry scans have caused incorrect totals. Configure extraction and the handoff so bad values do not enter the claims system automatically.",
+    [
+      [
+        "ai901-q-0028",
+        "Claim extraction schema",
+        "Return an unstructured paragraph for each form",
+        "Define named, typed fields for claim number, policy number, and total amount",
+        "Extract only the first number on each page",
+        "Map the fields the claims system needs and give each a type.",
+        "A schema of named and typed fields supports structured extraction across layouts."
+      ],
+      [
+        "ai901-q-0030",
+        "Low-confidence result handling",
+        "Send every extracted amount straight to the claims system",
+        "Route low-confidence results for human validation before entry",
+        "Replace low-confidence amounts with zero and submit",
+        "Keep uncertain values out of the system until someone checks them.",
+        "Human validation of low-confidence extraction results prevents bad data from entering business systems."
+      ],
+      [
+        "ai901-q-0014",
+        "Supported claim input types",
+        "Accept documents only and discard photos, audio, and video",
+        "Accept documents, images, audio, and video through a defined schema",
+        "Accept every upload as plain text without schema fields",
+        "Match the intake types to the formats named in the evidence.",
+        "Content Understanding can extract structured fields from documents, images, audio, and video using schemas."
+      ],
+      [
+        "ai901-q-0045",
+        "Invoice field mapping",
+        "Store each PDF as an unindexed attachment",
+        "Extract invoice totals, claim numbers, and dates as structured fields",
+        "Keep only the first date found in the upload",
+        "Name the three values the claims workflow needs.",
+        "Extraction turns unstructured documents into structured fields."
+      ]
+    ]
+  ]
+]

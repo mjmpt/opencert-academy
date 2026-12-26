@@ -1,0 +1,137 @@
+[
+  [
+    "Den Image-Pull für die Inferenz reparieren",
+    "Eine Container App-Revision kann ihr privates Inferenz-Image nicht abrufen. Die Workload verwendet eine verwaltete Identität und die Registry verwendet RBAC Registry Permissions. Lege die Berechtigung der Identität so fest, dass die Revision ohne gespeicherte Registry-Passwörter starten kann.",
+    [
+      [
+        "ai200-q-0002",
+        "Rolle für den Image-Pull der Workload",
+        "Contributor für die Registry",
+        "AcrPull der verwalteten Identität der Workload zuweisen",
+        "Das Registry-Administratorpasswort in der App-Einstellung speichern",
+        "Prüfen, welche Identität die App zum Abrufen ihres Images verwendet",
+        "AcrPull ermöglicht der verwalteten Identität den passwortlosen Image-Pull mit RBAC Registry Permissions."
+      ]
+    ]
+  ],
+  [
+    "Die AKS-Service-Endpunkte reparieren",
+    "Pods sind Ready, aber Anfragen über einen ClusterIP Service schlagen fehl und die Endpunktliste ist leer. Korrigiere das Selector-Feld, damit der Traffic die vorgesehenen Pods erreicht.",
+    [
+      [
+        "ai200-q-0012",
+        "Pod-Selector des Service",
+        "app: embedding-api",
+        "Die Labels der Ready-Workload-Pods abgleichen",
+        "Alle Pods im Namespace auswählen",
+        "Den Service-Selector mit den Pod-Labels vergleichen",
+        "Der Service erstellt Endpunkte für Ready-Pods, deren Labels mit seinem Selector übereinstimmen."
+      ]
+    ]
+  ],
+  [
+    "Vorzeitige Modellneustarts verhindern",
+    "Ein Modell-Pod benötigt 45 Sekunden, um die Gewichte zu laden, aber Kubernetes startet ihn vor Abschluss der Initialisierung neu. Passe das Verhalten der Probes so an, dass der Start abgeschlossen werden kann, bevor die Zustandsprüfungen übernehmen.",
+    [
+      [
+        "ai200-q-0011",
+        "Probe des Modell-Containers",
+        "Liveness-Prüfungen ab Prozessstart verwenden",
+        "Für die langsame Initialisierung eine startupProbe hinzufügen",
+        "Alle Health-Probes dauerhaft deaktivieren",
+        "Die Initialisierung absichern und spätere Zustandsprüfungen beibehalten",
+        "Eine Startup-Probe verzögert Liveness- und Readiness-Prüfungen, bis der Start erfolgreich war."
+      ]
+    ]
+  ],
+  [
+    "Den Service Bus-Worker zuverlässig betreiben",
+    "Ein Worker zur PDF-Verarbeitung bearbeitet Aufträge länger als die Sperrdauer der Warteschlange und muss bei Aktualisierungen desselben Dokuments die Reihenfolge einhalten. Lege beide Steuerelemente für die Nachrichtenverarbeitung passend zu diesen Anforderungen fest.",
+    [
+      [
+        "ai200-q-0035",
+        "Sperre für lange Verarbeitung",
+        "Eine feste Sperre von 60 Sekunden verwenden und bei Ablauf erneut versuchen",
+        "PeekLock mit AutoLockRenewer verwenden",
+        "Vor der Verarbeitung ReceiveAndDelete verwenden",
+        "Einen Modus wählen, der die Nachricht beibehält und ihre Sperre verlängert",
+        "AutoLockRenewer verlängert die Nachrichtensperre, während die lange Verarbeitung läuft."
+      ],
+      [
+        "ai200-q-0037",
+        "Reihenfolge pro Dokument",
+        "Alle Nachrichten über sämtliche Worker hinweg in Warteschlangenreihenfolge verarbeiten",
+        "session_id anhand von document_id setzen und Sessions verarbeiten",
+        "Für jedes Dokument dieselbe globale Session setzen",
+        "Jede Dokumentkennung als Grenze für die Reihenfolge verwenden",
+        "Sessions bewahren die FIFO-Reihenfolge innerhalb einer Session. Getrennte Sessions können parallel verarbeitet werden."
+      ]
+    ]
+  ],
+  [
+    "Die Secret-Rotation absichern",
+    "Ein AI-Worker liest ein Produktions-Secret und eine automatisierte Funktion rotiert eine Zugangsinformation mit zwei Slots. Konfiguriere den Secret-Zugriff und die Rotation so, dass der aktive Slot gültig bleibt, während die Worker aktualisiert werden.",
+    [
+      [
+        "ai200-q-0048",
+        "Rolle zum Lesen des Worker-Secrets",
+        "Contributor für den Key Vault",
+        "Der Workload-Identität Key Vault Secrets User zuweisen",
+        "Der Workload-Identität Subscription Owner zuweisen",
+        "Für das Lesen von Secret-Werten die Datenrolle mit den geringsten Berechtigungen verwenden",
+        "Key Vault Secrets User gewährt Datenebenenberechtigungen zum Lesen von Secret-Werten."
+      ],
+      [
+        "ai200-q-0052",
+        "Rotation der Zugangsinformationen",
+        "Zuerst den aktiven Zugangsinformations-Slot neu generieren",
+        "Den inaktiven Slot neu generieren und den Workern Zeit zur Aktualisierung geben",
+        "Beide Slots deaktivieren, bis jeder Worker neu gestartet wurde",
+        "Die aktuelle Zugangsinformation während des Übergangs gültig halten",
+        "Durch die Aktualisierung des inaktiven Slots können zwischengespeicherte Worker wechseln, ohne die aktive Zugangsinformation zu unterbrechen."
+      ]
+    ]
+  ],
+  [
+    "Eine nachvollziehbare Dokumentpipeline betreiben",
+    "Ein neuer Ingestion-Dienst speichert Dokument-Chunks, verarbeitet Nachrichten aus der Warteschlange und muss dem Bereitschaftsteam aussagekräftige Fehlersignale liefern. Lege vor der Aktivierung der Pipeline vier zusammenhängende Kontrollen für Storage, Messaging und Monitoring fest.",
+    [
+      [
+        "ai200-q-0015",
+        "Bekannte Dokumente nachschlagen",
+        "Für jede bekannte ID eine partitionsübergreifende SQL-Abfrage ausführen",
+        "read_item mit Dokument-ID und Partition Key verwenden",
+        "Den Container nach passendem Text durchsuchen",
+        "Die bekannten Schlüsselwerte für einen direkten Lesezugriff verwenden",
+        "Ein Point Read verwendet Item-ID und Partition Key, ohne eine SQL-Abfrage auszuführen."
+      ],
+      [
+        "ai200-q-0036",
+        "Behandlung fehlerhafter Nachrichten",
+        "Die ungültige Nutzlast bis MaxDeliveryCount erneut versuchen",
+        "Sie mit Diagnosemetadaten in die Dead-Letter-Queue verschieben",
+        "Sie löschen, ohne einen Grund zu protokollieren",
+        "Die nicht verarbeitbare Nutzlast mit Kontext in die Dead-Letter-Queue leiten",
+        "Das Verschieben einer fehlerhaften Nachricht in die Dead-Letter-Queue verhindert wiederholte Arbeit und bewahrt Diagnosemetadaten."
+      ],
+      [
+        "ai200-q-0055",
+        "Tracing des Python-Dienstes",
+        "Für jede Anfrage eigene print-Anweisungen hinzufügen",
+        "Die Azure Monitor OpenTelemetry Distro konfigurieren",
+        "Spans an eine nicht zugehörige lokale Datei senden",
+        "Die standardmäßige OpenTelemetry-Integration für Azure Monitor verwenden",
+        "Die Azure Monitor OpenTelemetry Distro ist die standardmäßige Python-Integration für Application Insights."
+      ],
+      [
+        "ai200-q-0060",
+        "Benachrichtigung bei Dead-Letter-Nachrichten",
+        "Die Warteschlange einmal täglich manuell prüfen",
+        "Einen Metrik-Alarm und eine Action Group für Benachrichtigungen verwenden",
+        "Eine Perzentil-Logabfrage nur für den numerischen Warteschlangenzähler verwenden",
+        "Einen Alarm für die Plattformmetrik einrichten und die Benachrichtigung weiterleiten",
+        "Metrikalarme werten Plattformzähler aus und Action Groups versenden E-Mail- oder Webhook-Benachrichtigungen."
+      ]
+    ]
+  ]
+]

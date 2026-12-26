@@ -1,0 +1,137 @@
+[
+  [
+    "Host rejected by vCenter",
+    "A host addition failed during a maintenance window. Check the host release against the target vCenter and leave the host in a supported state.",
+    [
+      [
+        "vcfadm-q-0007",
+        "Host software release (vCenter 9.0)",
+        "ESX 7.0",
+        "ESX 9.0",
+        "ESX 6.7",
+        "Check the supported management boundary for vCenter 9.0.",
+        "The cited guidance says vCenter 9.0 does not manage ESX 7.0 or earlier."
+      ]
+    ]
+  ],
+  [
+    "Upgrade precheck blocks",
+    "The upgrade precheck finds a baseline-managed ESX 8.x cluster. Prepare the lifecycle method before the ESX 9 upgrade window.",
+    [
+      [
+        "vcfadm-q-0008",
+        "Host lifecycle management",
+        "Keep baseline-managed",
+        "Transition to image-based management",
+        "Disable lifecycle management",
+        "Resolve the management model called out by the upgrade prerequisite.",
+        "Baseline-managed ESX 8.x systems must transition to image-based management to upgrade to ESX 9."
+      ]
+    ]
+  ],
+  [
+    "Cluster ready check",
+    "The cluster wizard completed, but the service owner needs evidence before workloads move in. Choose the next operational action.",
+    [
+      [
+        "vcfadm-q-0011",
+        "Post-creation action",
+        "Start production migration now",
+        "Verify intended settings and readiness",
+        "Assume wizard completion proves readiness",
+        "A successful wizard is only one part of acceptance.",
+        "Verify configuration and operational readiness before moving production workloads."
+      ]
+    ]
+  ],
+  [
+    "Storage change risk review",
+    "A production policy change increases resilience while free capacity is low. Review the objects and recovery impact before closing the ticket.",
+    [
+      [
+        "vcfadm-q-0021",
+        "Policy change acceptance",
+        "Close when the task completes",
+        "Check object compliance and resynchronization",
+        "Ignore capacity until the next report",
+        "Confirm the resulting objects meet policy and inspect work still in progress.",
+        "Task completion alone does not prove object compliance. Review capacity and resynchronization."
+      ],
+      [
+        "vcfadm-q-0023",
+        "Capacity decision",
+        "Proceed with no free-space review",
+        "Review free space and resync headroom",
+        "Assume deduplication removes policy overhead",
+        "Savings do not remove operational capacity needs.",
+        "Deduplication does not remove policy overhead or the need for capacity during resynchronization."
+      ]
+    ]
+  ],
+  [
+    "Route private workloads safely",
+    "Two teams need private subnets and approved outbound repository access. Set the connectivity model and source translation, then retain the firewall review.",
+    [
+      [
+        "vcfadm-q-0027",
+        "Inter-VPC routing",
+        "Merge both VPCs into one routing domain",
+        "Keep separate VPC routing domains",
+        "Assign both teams the same subnet",
+        "Preserve isolation while allowing only the required scoped path.",
+        "Separate VPC routing domains preserve isolation and can use scoped Transit Gateway connectivity."
+      ],
+      [
+        "vcfadm-q-0030",
+        "Outbound source handling",
+        "DNAT",
+        "SNAT",
+        "No address translation",
+        "The private subnet needs outbound access with a translated source address.",
+        "SNAT translates the source address for outbound access from private networks."
+      ]
+    ]
+  ],
+  [
+    "Supervisor service recovery",
+    "A development namespace reports a pending claim, then a workload mount issue after a node replacement. Check the ownership boundary, provisioning path, and node attachment evidence in order.",
+    [
+      [
+        "vcfadm-q-0024",
+        "Team VPC connectivity",
+        "Directly peer every VPC without a hub",
+        "Connect VPC Gateways through Transit Gateway",
+        "Place all teams in one shared VPC",
+        "Use the supported service that aggregates VPC connectivity.",
+        "Transit Gateway connects VPC Gateways and can aggregate connectivity toward external networks."
+      ],
+      [
+        "vcfadm-q-0038",
+        "Pending claim investigation",
+        "Restart all Supervisor services",
+        "Inspect claim events, StorageClass, and namespace policy",
+        "Delete the claim without review",
+        "The claim is not provisioned yet, so inspect its request path first.",
+        "A Pending PVC calls for checking events, StorageClass, namespace policy, and provisioning path."
+      ],
+      [
+        "vcfadm-q-0039",
+        "Bound claim mount investigation",
+        "Recreate the StorageClass",
+        "Inspect CSI and pod events, then node attachment",
+        "Increase namespace storage quota",
+        "The claim is already Bound, so follow the mount and attachment path.",
+        "A mount failure after binding points to CSI, pod events, and node attachment or volume state."
+      ],
+      [
+        "vcfadm-q-0041",
+        "Deployment network readiness",
+        "Proceed with unresolved DNS",
+        "Verify DNS, time, and storage readiness",
+        "Check only host power state",
+        "Clear name service and shared storage prerequisites from the deployment network.",
+        "DNS, time, and storage readiness are deployment prerequisites to verify before starting the workflow."
+      ]
+    ]
+  ]
+]

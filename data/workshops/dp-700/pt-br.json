@@ -1,0 +1,137 @@
+[
+  [
+    "Atualizar o ambiente de execução",
+    "O responsável por um notebook altera o Environment padrão do workspace antes de uma verificação de dados agendada. A próxima execução ainda usa bibliotecas antigas. Faça a execução usar o ambiente aprovado.",
+    [
+      [
+        "dp700-q-0001",
+        "Sessão do notebook",
+        "Reutilizar a sessão Spark existente",
+        "Iniciar uma nova sessão usando o padrão do Workspace",
+        "Fixar o Environment antigo",
+        "Verifique se uma sessão ativa consegue herdar um padrão alterado.",
+        "Uma nova sessão usando o padrão do Workspace aplica a configuração do workspace."
+      ]
+    ]
+  ],
+  [
+    "Restaurar o acesso SQL",
+    "Um analista consegue consultar uma tabela Lakehouse selecionada pelo endpoint SQL, mas não consegue abrir os arquivos brutos em um notebook. Mantenha o acesso somente por SQL e permita a consulta necessária.",
+    [
+      [
+        "dp700-q-0014",
+        "OneLake ReadAll",
+        "Habilitado",
+        "Desabilitado",
+        "Conceder ReadAll ao analista",
+        "Mantenha o acesso direto aos arquivos separado do acesso pelo endpoint SQL.",
+        "ReadData permite consultas pelo endpoint SQL, enquanto deixar ReadAll desmarcado evita leituras diretas dos arquivos."
+      ]
+    ]
+  ],
+  [
+    "Parar de repetir um erro de esquema fixo",
+    "Uma cópia noturna falha porque a origem renomeou um campo e o mapeamento do destino não corresponde mais. O pipeline desperdiça capacidade repetindo a mesma falha. Corrija a resposta.",
+    [
+      [
+        "dp700-q-0047",
+        "Política de repetição da atividade de cópia",
+        "Repetir UserError dez vezes",
+        "Corrigir o mapeamento e reservar tentativas limitadas para erros transitórios",
+        "Repetir UserError uma vez por minuto",
+        "Uma coluna ausente não aparecerá após algum tempo.",
+        "Corrigir o mapeamento resolve o erro determinístico; tentativas limitadas são adequadas para falhas transitórias."
+      ]
+    ]
+  ],
+  [
+    "Separar a atualização na nuvem do risco do gateway",
+    "A atualização de um dataflow na nuvem agora falha quando um gateway local reinicia, pois uma consulta lê uma tabela de referência local. Mantenha a atualização na nuvem independente e preserve a extração local.",
+    [
+      [
+        "dp700-q-0048",
+        "Estrutura do dataflow",
+        "Manter consultas da nuvem e locais no mesmo dataflow",
+        "Mover a extração local para um dataflow separado",
+        "Encaminhar todas as consultas da nuvem pelo gateway",
+        "Isole a consulta que depende do gateway local.",
+        "Um dataflow local separado impede que uma interrupção do gateway bloqueie as consultas na nuvem."
+      ],
+      [
+        "dp700-q-0049",
+        "Diagnóstico de atualização com falha",
+        "Descartar os detalhes da execução",
+        "Baixar os logs do mecanismo Mashup em Execuções recentes",
+        "Aumentar o número de tentativas para 20",
+        "Capture o rastreamento do mecanismo enquanto a execução com falha ainda estiver disponível.",
+        "Execuções recentes fornece logs detalhados do Mashup durante o período de retenção."
+      ]
+    ]
+  ],
+  [
+    "Promover definições com segurança",
+    "As alterações de desenvolvimento em um Warehouse e Lakehouse precisam passar por Test sem substituir as linhas de produção. Reutilize as configurações compartilhadas do ambiente e verifique a associação de produção.",
+    [
+      [
+        "dp700-q-0010",
+        "Comportamento dos dados no pipeline de implantação",
+        "Copiar as linhas das tabelas de Development para Test",
+        "Promover definições sem copiar dados das tabelas do OneLake",
+        "Mesclar linhas de Development em Production",
+        "Promova as definições dos itens mantendo separados os dados subjacentes de cada estágio.",
+        "Os pipelines de implantação promovem definições e esquemas sem copiar dados das tabelas do OneLake."
+      ],
+      [
+        "dp700-q-0011",
+        "Configuração do ambiente",
+        "Editar o endpoint e o nome do Lakehouse de cada item",
+        "Usar conjuntos de valores do workspace em uma biblioteca de variáveis",
+        "Codificar valores de Production em Development",
+        "Centralize os valores que variam entre workspaces.",
+        "Selecionar o conjunto de valores de cada workspace resolve os valores de ambiente para os itens que os referenciam."
+      ]
+    ]
+  ],
+  [
+    "Estabilizar o fluxo de análise em tempo real",
+    "Uma atualização do firmware do dispositivo altera o nome de um campo JSON. A tabela em tempo real agora contém leituras nulas, os operadores precisam de alertas contínuos de limite e os dashboards estão lentos por causa de arquivos pequenos. Restaure todo o fluxo operacional.",
+    [
+      [
+        "dp700-q-0052",
+        "Mapeamento JSON do Eventhouse",
+        "Manter o mapeamento para readingKwh",
+        "Mapear energyKwh para a coluna de destino",
+        "Descartar a coluna de destino",
+        "Compare o nome da propriedade recebida com o caminho JSON configurado.",
+        "Atualizar o mapeamento de ingestão restaura a extração do campo renomeado."
+      ],
+      [
+        "dp700-q-0020",
+        "Acionador do pipeline",
+        "Consultar o storage a cada 10 minutos",
+        "Acionar na criação de arquivos correspondentes",
+        "Executar uma vez por dia ao meio-dia",
+        "Responda ao evento de chegada em vez de verificar quando nada chegou.",
+        "Um acionador de evento é executado na criação de arquivos correspondentes e evita consultas ociosas."
+      ],
+      [
+        "dp700-q-0054",
+        "Manutenção de arquivos Delta",
+        "Manter os arquivos pequenos sem compactação",
+        "Executar OPTIMIZE e adicionar VORDER às tabelas de atendimento",
+        "Executar VACUUM a cada hora",
+        "Compacte os arquivos pequenos e ajuste a camada de atendimento para leitura frequente.",
+        "OPTIMIZE compacta arquivos, e VORDER melhora a organização voltada à leitura."
+      ],
+      [
+        "dp700-q-0057",
+        "Junção de fato e dimensão",
+        "Fazer shuffle nas duas tabelas e usar uma UDF Python linha a linha",
+        "Fazer broadcast da dimensão pequena e usar funções nativas do Spark SQL",
+        "Fazer broadcast da tabela fato grande e manter a UDF",
+        "Reduza o shuffle do lado maior e evite serialização Python por linha.",
+        "O broadcast de uma dimensão pequena evita o shuffle da fato, e funções nativas eliminam a sobrecarga do processamento linha a linha em Python."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Rétablir l’accès à l’équipe de projet",
+    "Un nouvel analyste possède une licence Microsoft 365, mais ne peut pas ouvrir l’équipe de projet dans Microsoft Teams. Le propriétaire du site confirme que l’analyste ne figure pas dans le groupe de membres. Mettez à jour l’accès pour accorder à l’analyste l’accès approuvé au projet.",
+    [
+      [
+        "ab900-q-0028",
+        "Appartenance à l’équipe de projet",
+        "Attribution de licence uniquement",
+        "Ajouter l’analyste au groupe de membres approuvé par le propriétaire",
+        "Accorder un accès d’administrateur du tenant",
+        "Distinguer le droit d’utiliser le produit de l’autorisation d’accéder à cette ressource",
+        "La licence active les services admissibles, tandis que l’appartenance approuvée donne accès à cette équipe."
+      ]
+    ]
+  ],
+  [
+    "Trouver la cause du blocage de connexion",
+    "Un utilisateur indique qu’une demande MFA a été suivie d’un blocage de connexion. Avant de modifier la stratégie, réglez la vue d’investigation pour afficher le résultat de cette tentative.",
+    [
+      [
+        "ab900-q-0034",
+        "Source d’investigation de la connexion",
+        "Page de licence de l’utilisateur",
+        "Événement de connexion Microsoft Entra avec les détails de Conditional Access",
+        "Rapport d’appartenance au site SharePoint",
+        "Ouvrir l’enregistrement de cette tentative d’authentification",
+        "L’événement de connexion affiche les détails d’authentification et de Conditional Access pour cette tentative."
+      ]
+    ]
+  ],
+  [
+    "Corriger le plan de traitement des documents",
+    "Un responsable des archives doit conserver un document confidentiel selon un calendrier approuvé. L’enregistrement actuel utilise un seul contrôle pour les deux besoins. Définissez séparément les champs de traitement et de conservation.",
+    [
+      [
+        "ab900-q-0037",
+        "Traitement de la confidentialité",
+        "Aucune étiquette, se fier au nom du dossier",
+        "Appliquer l’étiquette de sensibilité approuvée",
+        "Définir la durée de conservation comme étiquette de sensibilité",
+        "Utiliser le contrôle qui indique le traitement à appliquer",
+        "Une étiquette de sensibilité indique comment le document doit être traité."
+      ]
+    ]
+  ],
+  [
+    "Régler l’alerte de partage",
+    "Une règle DLP signale des rapports partagés avec des auditeurs approuvés. Le responsable souhaite réduire les correspondances incorrectes tout en conservant la supervision. Mettez à jour les deux champs de revue de règle avant la prochaine évaluation de stratégie.",
+    [
+      [
+        "ab900-q-0012",
+        "Revue du périmètre DLP",
+        "Conserver toutes les correspondances actuelles sans revue",
+        "Examiner les conditions de la règle et le contexte métier, puis ajuster le périmètre",
+        "Désactiver la stratégie pour tout partage externe",
+        "Vérifier pourquoi le partage approuvé a été signalé avant d’ajuster la règle",
+        "L’examen des conditions et du contexte peut réduire les faux positifs sans supprimer la supervision."
+      ],
+      [
+        "ab900-q-0017",
+        "Traitement de l’alerte",
+        "Considérer chaque correspondance comme une violation confirmée",
+        "Évaluer le contexte de l’alerte selon le processus de réponse configuré",
+        "Supprimer l’alerte parce que l’utilisateur la conteste",
+        "Traiter l’alerte comme une correspondance à examiner, pas comme une conclusion définitive",
+        "Une alerte DLP enregistre une correspondance avec une règle et nécessite une revue contextuelle."
+      ]
+    ]
+  ],
+  [
+    "Préparer un agent de stratégie géré",
+    "Une équipe veut un agent qui répond à partir des instructions internes à jour. Avant de le partager, définissez sa responsabilité et validez-le avec des utilisateurs ayant différents droits sur les sources.",
+    [
+      [
+        "ab900-q-0048",
+        "Connaissances et responsabilité de l’agent",
+        "Utiliser une copie sans propriétaire de tous les fichiers de l’entreprise",
+        "Utiliser des connaissances approuvées avec un propriétaire nommé et une revue des changements",
+        "Autoriser l’auteur de l’agent à ajouter toute source sans revue",
+        "Désigner un responsable et contrôler les sources de connaissances",
+        "Un agent géré nécessite des connaissances approuvées, un responsable, des utilisateurs prévus et une revue des changements."
+      ],
+      [
+        "ab900-q-0052",
+        "Test d’accès avant déploiement",
+        "Tester uniquement comme auteur ayant un accès complet aux sources",
+        "Tester avec des utilisateurs représentatifs ayant différents droits sur les sources",
+        "Ignorer les tests utilisateurs et déduire l’accès à partir de l’invite",
+        "Inclure dans le test des utilisateurs ayant différents droits",
+        "Des tests représentatifs vérifient la qualité des réponses et les limites d’accès aux sources."
+      ]
+    ]
+  ],
+  [
+    "Approuver un déploiement d’agent au périmètre défini",
+    "Un service demande un agent pour répondre aux questions sur les stratégies et prévoit un usage régulier. Le dossier d’approbation ne précise pas les limites d’audience ni les preuves d’adoption. Complétez quatre paramètres de revue concernant la gouvernance et l’utilisation avant la fenêtre de changement.",
+    [
+      [
+        "ab900-q-0041",
+        "Revue de la protection des données",
+        "Traiter DLP, les étiquettes et l’audit comme des contrôles interchangeables",
+        "Utiliser chaque contrôle selon son rôle et maintenir la revue des autorisations",
+        "Se fier uniquement aux autorisations pour tous les risques liés aux données",
+        "Associer chaque contrôle à son rôle et examiner l’accès aux ressources",
+        "DLP, les étiquettes de sensibilité, l’audit et les autorisations ont des rôles et des périmètres différents."
+      ],
+      [
+        "ab900-q-0026",
+        "Accès aux sources connectées",
+        "Supposer que l’ouverture de l’agent donne accès à la bibliothèque",
+        "Examiner les autorisations de l’utilisateur et le périmètre de la connexion configurée",
+        "Rendre la bibliothèque source accessible à tous les utilisateurs",
+        "Vérifier séparément l’accès à l’agent et à sa source",
+        "La disponibilité de l’agent et l’autorisation d’accéder au contenu source sont deux vérifications distinctes."
+      ],
+      [
+        "ab900-q-0023",
+        "Mesure de l’adoption",
+        "Compter les licences attribuées comme une utilisation active",
+        "Examiner le rapport d’utilisation Copilot pour consulter l’activité et l’utilisation des applications",
+        "Utiliser les demandes d’approbation d’agent comme total d’utilisation",
+        "Choisir un rapport qui consigne l’activité, pas le droit d’utilisation",
+        "Le rapport d’utilisation fournit des indicateurs d’adoption et d’activité des applications pour les utilisateurs activés."
+      ],
+      [
+        "ab900-q-0027",
+        "Emplacement des analyses d’agent",
+        "Utiliser un seul centre d’administration pour toutes les vues de gouvernance et de consommation",
+        "Utiliser le centre d’administration Microsoft 365 pour la gouvernance et Power Platform pour les analyses de consommation",
+        "Utiliser les journaux de connexion pour la capacité et la gouvernance de l’agent",
+        "Acheminer chaque question vers la vue d’administration qui gère ces données",
+        "Les analyses de gouvernance et de consommation sont disponibles dans leurs centres d’administration respectifs."
+      ]
+    ]
+  ]
+]

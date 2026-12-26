@@ -1,0 +1,137 @@
+[
+  [
+    "Mantenha o serviço disponível",
+    "Um portal de clientes precisa continuar funcionando quando uma zona da região fica indisponível. Configure a distribuição da implantação de acordo com esse requisito.",
+    [
+      [
+        "cdl-q-0005",
+        "Posicionamento do portal",
+        "Somente uma zona",
+        "Instâncias distribuídas entre várias zonas",
+        "Somente uma instância em uma região distante",
+        "Qual posicionamento resiste à falha de uma única zona?",
+        "As zonas são áreas separadas dentro de uma região. Distribuir instâncias entre zonas mantém a aplicação em execução."
+      ]
+    ]
+  ],
+  [
+    "Proteja o orçamento mensal",
+    "A equipe financeira precisa receber um aviso antecipado de provável excesso de gastos e aplicar uma política de forma consistente a todos os projetos do departamento.",
+    [
+      [
+        "cdl-q-0039",
+        "Notificação de gastos",
+        "Alertar somente após o fechamento do mês",
+        "Limites de alerta de orçamento para gastos reais e previstos",
+        "Enviar uma planilha por e-mail uma vez por trimestre",
+        "Como a equipe financeira pode receber um alerta antes da fatura final?",
+        "Os orçamentos podem gerar alertas quando os gastos reais ou previstos ultrapassam os limites configurados."
+      ]
+    ]
+  ],
+  [
+    "Investigue a lentidão no checkout",
+    "Clientes relatam lentidão no checkout em vários serviços. Dê à equipe de resposta a incidentes uma forma de localizar o trecho lento.",
+    [
+      [
+        "cdl-q-0042",
+        "Investigação da solicitação",
+        "Comparar totais mensais de CPU",
+        "Usar o Cloud Trace em toda a solicitação",
+        "Reiniciar todos os serviços",
+        "O que acompanha uma solicitação ao longo da cadeia de serviços?",
+        "O Cloud Trace mostra a latência entre serviços para cada solicitação."
+      ]
+    ]
+  ],
+  [
+    "Escolha a computação adequada",
+    "Uma equipe tem uma pequena API em contêiner com períodos ociosos e um trabalho de análise noturno que pode ser reiniciado. Associe cada carga de trabalho à necessidade operacional.",
+    [
+      [
+        "cdl-q-0026",
+        "Capacidade para o trabalho noturno",
+        "VM sob demanda mantida em execução",
+        "Spot VM para trabalho que pode ser reiniciado",
+        "Instância dedicada sempre ativa",
+        "Qual capacidade de menor custo atende a um trabalho que pode ser reiniciado?",
+        "Spot VMs usam capacidade ociosa com desconto e podem ser retomadas pelo provedor."
+      ],
+      [
+        "cdl-q-0038",
+        "Escopo da política departamental",
+        "Definir a política separadamente em cada projeto",
+        "Definir a política na pasta do departamento financeiro",
+        "Aplicar a política a apenas um usuário",
+        "Qual nível da hierarquia propaga a política para todos os projetos filhos?",
+        "As políticas da pasta são herdadas pelos projetos e recursos abaixo dela."
+      ]
+    ]
+  ],
+  [
+    "Defina controles de dados confiáveis",
+    "Analistas precisam de definições compartilhadas de métricas e de um registro de auditoria claro para alterações administrativas.",
+    [
+      [
+        "cdl-q-0069",
+        "Descobertas de segurança",
+        "Revisar cada projeto manualmente",
+        "Usar descobertas do Security Command Center",
+        "Aguardar a auditoria anual",
+        "O que ajuda a descobrir e priorizar configurações incorretas em vários projetos?",
+        "O Security Command Center descobre e prioriza riscos de segurança no ambiente."
+      ],
+      [
+        "cdl-q-0028",
+        "Ambiente de execução da API",
+        "VM gerenciada sempre ativa",
+        "Serviço do Cloud Run",
+        "Cluster autogerenciado",
+        "Qual opção executa um contêiner e pode reduzir a escala a zero?",
+        "O Cloud Run executa contêineres sem servidor e pode reduzir a escala a zero quando está ocioso."
+      ]
+    ]
+  ],
+  [
+    "Lance uma API de parceiros com governança",
+    "Uma equipe vai disponibilizar previsões a parceiros, proteger o backend contra picos e medir a confiabilidade em relação a uma meta interna.",
+    [
+      [
+        "cdl-q-0031",
+        "Gerenciamento da API para parceiros",
+        "Publicar um endpoint sem controles de tráfego",
+        "Apigee com quotas e gerenciamento de tráfego",
+        "Compartilhar credenciais do backend com parceiros",
+        "Qual serviço gerencia o acesso à API e controla o uso pelos parceiros?",
+        "O Apigee protege, publica, monitora e gerencia o uso da API."
+      ],
+      [
+        "cdl-q-0065",
+        "Controle de picos",
+        "Permitir chamadas ilimitadas por aplicação",
+        "Aplicar limites de tráfego por aplicação",
+        "Aumentar somente o tempo limite do backend",
+        "Qual controle limita os picos antes que sobrecarreguem o backend?",
+        "Políticas de gerenciamento de tráfego limitam chamadas por aplicação e suavizam os picos."
+      ],
+      [
+        "cdl-q-0073",
+        "Meta de confiabilidade",
+        "Contrato de SLA com créditos de serviço",
+        "Meta de SLO para o SLI de 30 dias",
+        "Captura de tela diária de disponibilidade",
+        "Qual medida representa a meta interna da equipe durante um período?",
+        "Um SLO é o valor-alvo de um SLI durante um período."
+      ],
+      [
+        "cdl-q-0068",
+        "Registro de auditoria administrativa",
+        "Somente log de depuração da aplicação",
+        "Cloud Audit Logs para atividade administrativa",
+        "Lembrança mensal do responsável",
+        "Onde os investigadores podem verificar quem fez uma alteração administrativa e quando?",
+        "Os logs de auditoria Admin Activity fornecem evidências das ações administrativas."
+      ]
+    ]
+  ]
+]

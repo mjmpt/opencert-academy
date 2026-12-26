@@ -4,6 +4,15 @@
   <h1>{{.T "paths.h"}}</h1>
   <p class="paths-lead">{{.T "paths.lead"}}</p>
 </header>
+{{if and .Static (or $role .D.vendor)}}<p><a class="textlink" href="{{.L "/paths/"}}#roadmaps">{{.T "road.title"}}</a></p>
+{{else if .Static}}<section data-roadmaps id="roadmaps" class="extra-box">
+<h2>{{.T "road.title"}}</h2><p>{{.T "road.intro"}}</p>
+<div data-planner></div>
+</section>
+<details id="catalog-coverage" class="extra-box"><summary>{{.T "quality.title"}}</summary>
+<p class="muted small">{{.T "quality.reviewNote"}}</p>
+<div data-catalog-coverage></div>
+</details>{{end}}
 
 {{/* Role and vendor choices are plain links: they work without JavaScript
      and map to one static page per choice. */}}

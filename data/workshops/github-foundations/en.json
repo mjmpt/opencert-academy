@@ -1,0 +1,137 @@
+[
+  [
+    "Find the change and its release",
+    "A reminder failure began after a configuration edit. The service owner must identify the source change and confirm which release reached production.",
+    [
+      [
+        "ghf-q-0003",
+        "Incident evidence",
+        "Use repository history alone to prove both facts",
+        "Compare repository history with deployment records",
+        "Use the latest commit as proof of deployment",
+        "Separate the question of what changed from what was deployed.",
+        "Repository history identifies source changes, while deployment records establish what shipped."
+      ]
+    ]
+  ],
+  [
+    "Share the recorded fix",
+    "An engineer saved a local commit, but reviewers cannot see the proposed change on the hosted project. Make the recorded work available for review.",
+    [
+      [
+        "ghf-q-0004",
+        "Remote update",
+        "Commit again without sharing",
+        "Push the commit to the remote repository",
+        "Create a local branch and stop",
+        "Send the saved commit to the hosted remote.",
+        "A push transfers local commits to the remote repository."
+      ]
+    ]
+  ],
+  [
+    "Route the deployment review",
+    "A pull request changes files under `/deploy/`. The platform team must receive a review request, while the project introduction remains unchanged.",
+    [
+      [
+        "ghf-q-0023",
+        "Path ownership",
+        "Add the platform team to README",
+        "Map /deploy/ to the platform team in CODEOWNERS",
+        "Put the team in LICENSE",
+        "Choose the file that maps paths to reviewers.",
+        "CODEOWNERS can request review from owners of matching paths."
+      ]
+    ]
+  ],
+  [
+    "Prepare a controlled fix",
+    "A maintainer has a small deployment script fix that is not ready for the default branch. The team requires review and passing checks before integration.",
+    [
+      [
+        "ghf-q-0013",
+        "Work isolation",
+        "Edit directly on the default branch",
+        "Create a branch for the proposed work",
+        "Create a new organization",
+        "Keep the proposed change on a separate line of development.",
+        "A branch provides a separate place for proposed work."
+      ],
+      [
+        "ghf-q-0015",
+        "Merge gate",
+        "Merge while a required check fails",
+        "Require approvals and passing checks",
+        "Remove all configured requirements",
+        "Satisfy the repository's configured requirements before integration.",
+        "Rules can require approvals and checks, and all configured requirements must be met."
+      ]
+    ]
+  ],
+  [
+    "Start a reusable service repository",
+    "Six teams need the same starter files for independent services. Create new repositories from a common scaffold without coupling their later histories.",
+    [
+      [
+        "ghf-q-0025",
+        "Starter files",
+        "Fork the scaffold for every service",
+        "Generate each service from a template repository",
+        "Create branches in one shared repository",
+        "Choose the mechanism intended to copy starter structure into independent projects.",
+        "A template repository generates a repository with starter files and unrelated history."
+      ],
+      [
+        "ghf-q-0108",
+        "Ongoing scaffold updates",
+        "Expect generated repositories to merge template history automatically",
+        "Treat each generated repository as independent",
+        "Use a branch to sync every future template change",
+        "Set the team's expectation for how later scaffold updates arrive.",
+        "Template generated repositories do not receive ongoing history merges from the template."
+      ]
+    ]
+  ],
+  [
+    "Triage and contribute a fix",
+    "A user reports a reproducible defect in a public project. Triage the report without granting code write access, then prepare a focused fix for upstream review.",
+    [
+      [
+        "ghf-q-0088",
+        "Issue access",
+        "Grant code write access for issue triage",
+        "Use Triage access for issues and pull requests",
+        "Make the repository public to all editors",
+        "Give the responder the issue management capability they need.",
+        "Triage supports issue and pull request management without code write access."
+      ],
+      [
+        "ghf-q-0096",
+        "Contribution path",
+        "Push directly to the upstream default branch",
+        "Check guidance, make and validate a focused change in a fork",
+        "Open a pull request before making a change",
+        "Follow the project's contribution process in a separate workspace.",
+        "A validated focused change in a fork can be proposed upstream with a pull request."
+      ],
+      [
+        "ghf-q-0018",
+        "Issue handoff",
+        "Submit the pull request without linking the report",
+        "Summarize the pull request and link the related issue",
+        "Close the issue without documenting the fix",
+        "Connect the implementation proposal to the report it addresses.",
+        "A clear summary and issue link help stakeholders navigate the handoff."
+      ],
+      [
+        "ghf-q-0006",
+        "Review status",
+        "Treat the proposal as deployed once opened",
+        "Wait for configured checks and team decisions",
+        "Assume opening a pull request runs deployment",
+        "Keep proposal, validation, and deployment as separate project decisions.",
+        "Pull requests propose and discuss changes; checks and deployment depend on configuration and team decisions."
+      ]
+    ]
+  ]
+]

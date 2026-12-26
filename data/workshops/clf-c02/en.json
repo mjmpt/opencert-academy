@@ -1,0 +1,137 @@
+[
+  [
+    "Public bucket review",
+    "A customer file bucket is ready for an audit, but its access settings have not been checked. Set a clear ownership boundary before sharing the audit record.",
+    [
+      [
+        "clf-q-0060",
+        "Public access decision",
+        "Treat bucket access as AWS-managed",
+        "Customer configures bucket policy and Block Public Access",
+        "Grant public read to simplify the audit",
+        "Check the customer-controlled settings that decide who can read the data.",
+        "Bucket policies and Block Public Access are customer configuration, and data access remains the customer's responsibility."
+      ]
+    ]
+  ],
+  [
+    "Unexpected instance access",
+    "An EC2 instance is making connections to a known malicious address. The response team needs a service that analyzes the available security signals and raises a finding.",
+    [
+      [
+        "clf-q-0022",
+        "Threat detection service",
+        "AWS Budgets",
+        "Amazon GuardDuty",
+        "AWS Pricing Calculator",
+        "Choose the service that analyzes security logs for suspicious activity.",
+        "GuardDuty analyzes sources such as CloudTrail, VPC flow logs, and DNS logs for threats."
+      ]
+    ]
+  ],
+  [
+    "Private server patch route",
+    "Private application servers need operating system updates but should not accept inbound internet connections. Correct the network path during the maintenance window.",
+    [
+      [
+        "clf-q-0036",
+        "Private subnet outbound access",
+        "Assign public IP addresses to the servers",
+        "Route outbound connections through a NAT gateway",
+        "Open inbound connections from the internet",
+        "Allow the private instances to initiate outbound connections while remaining unreachable from the internet.",
+        "A NAT gateway lets private instances start outbound connections without making them internet-reachable."
+      ]
+    ]
+  ],
+  [
+    "Recoverable service deployment",
+    "A team is preparing a web service for routine deployments. It needs repeatable infrastructure and capacity that responds to changing load and failed health checks.",
+    [
+      [
+        "clf-q-0024",
+        "Infrastructure build record",
+        "Create each stack manually in the console",
+        "Version a CloudFormation template",
+        "Keep an untracked checklist of console clicks",
+        "Represent the repeatable build as reviewed infrastructure code.",
+        "CloudFormation templates can build identical stacks and be reviewed and versioned like code."
+      ],
+      [
+        "clf-q-0071",
+        "Web tier capacity control",
+        "Keep a fixed instance count without health checks",
+        "Use an Auto Scaling group with health checks and scaling policies",
+        "Add instances manually after each alert",
+        "Set the group to maintain healthy capacity and scale with policy.",
+        "An Auto Scaling group maintains healthy instances and scales them with policies."
+      ]
+    ]
+  ],
+  [
+    "Data service and file access",
+    "The product team needs a managed relational database and a shared file system for Linux servers across zones. Keep the service choices aligned with those workload needs.",
+    [
+      [
+        "clf-q-0033",
+        "SQL Server operations",
+        "Keep patching and backups entirely on EC2",
+        "Use Amazon RDS for SQL Server",
+        "Replace the relational database with a key-value store",
+        "Choose a managed relational service that supports the existing engine.",
+        "RDS supports SQL Server and handles routine patching, backups, and Multi-AZ standby."
+      ],
+      [
+        "clf-q-0039",
+        "Shared Linux file storage",
+        "Local instance store on one server",
+        "Amazon EFS mounted by the Linux instances",
+        "Separate local files on each server",
+        "Use shared storage that multiple Linux instances can mount across zones.",
+        "EFS is a shared file system that many Linux instances across Availability Zones can mount."
+      ]
+    ]
+  ],
+  [
+    "Launch day controls",
+    "A launch is approaching and the team must reserve needed capacity, watch forecast spend, and retain a useful trail of changes. Set the planning and oversight controls before the event.",
+    [
+      [
+        "clf-q-0081",
+        "Two-day instance capacity",
+        "One-year Savings Plan commitment",
+        "On-Demand Capacity Reservation in the required Availability Zone",
+        "Spot capacity with no interruption planning",
+        "Reserve the needed type and zone for the short event without a long commitment.",
+        "On-Demand Capacity Reservations hold capacity in a specific Availability Zone for any duration."
+      ],
+      [
+        "clf-q-0049",
+        "Forecast spend notification",
+        "Alert only after the account is closed",
+        "AWS Budget forecast threshold alert",
+        "Disable cost notifications",
+        "Set an alert against the forecast amount and the team's threshold.",
+        "AWS Budgets can alert when actual or forecast cost crosses a configured threshold."
+      ],
+      [
+        "clf-q-0016",
+        "API change investigation",
+        "Rely on terminal history from one instance",
+        "Review CloudTrail event identity and source details",
+        "Turn off event recording during the launch",
+        "Use the API record that includes identity and source information.",
+        "CloudTrail records API calls with identity, time, source IP, and parameters."
+      ],
+      [
+        "clf-q-0062",
+        "Volume encryption tracking",
+        "Check volumes manually once",
+        "Use AWS Config history and an encryption rule",
+        "Assume every new volume is encrypted",
+        "Track configuration changes and evaluate the required state.",
+        "AWS Config records configuration history and evaluates resources against rules such as encrypted volumes."
+      ]
+    ]
+  ]
+]

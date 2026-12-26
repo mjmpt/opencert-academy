@@ -1,0 +1,137 @@
+[
+  [
+    "Audit delivery repair",
+    "A new member account is missing from the central incident archive. Restore organization coverage and confirm the delivery path before closing the ticket.",
+    [
+      [
+        "awsscs-q-0006",
+        "Trail scope",
+        "Single account trail",
+        "Organization multi-Region trail",
+        "Management events in one Region only",
+        "Include member accounts and enabled Regions in the central trail scope.",
+        "An organization multi-Region trail can cover management and member accounts across enabled Regions, with delivery still requiring validation."
+      ]
+    ]
+  ],
+  [
+    "Isolation connection check",
+    "A suspected EC2 host is in an isolation group, but an established suspicious connection remains active. Stop that path while preserving the instance for review.",
+    [
+      [
+        "awsscs-q-0022",
+        "Existing connection control",
+        "Rely on changed security group only",
+        "Assess a restrictive network ACL for the existing flow",
+        "Reboot the instance before evidence capture",
+        "Security group changes do not end existing tracked connections, so assess a subnet-level control and its impact.",
+        "A network ACL can block an existing connection, with subnet-wide impact considered."
+      ]
+    ]
+  ],
+  [
+    "Credential rotation fix",
+    "A database team wants a scheduled credential change that updates the stored secret and target database together. Repair the current storage plan.",
+    [
+      [
+        "awsscs-q-0061",
+        "Credential lifecycle",
+        "SecureString with no database update workflow",
+        "Secrets Manager rotation workflow",
+        "Password in application environment file",
+        "Use a credential service with a rotation workflow coordinated with the database.",
+        "Secrets Manager supports rotation workflows that coordinate the stored credential and target service."
+      ]
+    ]
+  ],
+  [
+    "Key access change",
+    "A workload role needs to read a protected secret encrypted with a customer managed key. The secret policy permits access, but retrieval is denied.",
+    [
+      [
+        "awsscs-q-0062",
+        "KMS authorization",
+        "Grant secret access only",
+        "Permit the relevant Secrets Manager and caller use in the key authorization",
+        "Disable the key protection",
+        "Secret retrieval also needs KMS authorization to decrypt the data key.",
+        "Secrets Manager uses KMS, so customer managed key authorization must permit the relevant service use by the caller."
+      ],
+      [
+        "awsscs-q-0058",
+        "Role key access",
+        "IAM allow with no enabling key policy",
+        "Key policy directly permits role or enables IAM delegation",
+        "Remove the role IAM policy",
+        "Both policy layers must permit key use, or the key policy can grant it directly.",
+        "An IAM allow works only when the key policy enables delegation, unless the key policy directly grants access."
+      ]
+    ]
+  ],
+  [
+    "Organization guardrail rollout",
+    "A security team is rolling out a new organization restriction and an account baseline. Test the restriction safely, then deploy the baseline through the organization integration.",
+    [
+      [
+        "awsscs-q-0069",
+        "SCP rollout target",
+        "Attach to organization root immediately",
+        "Test in a test OU or smaller group first",
+        "Skip service usage review",
+        "Check effects in a limited scope before applying a broad restriction.",
+        "Testing SCP impact before root attachment helps avoid disrupting required operations."
+      ],
+      [
+        "awsscs-q-0071",
+        "Baseline deployment",
+        "Hand-build a role in every account",
+        "Service-managed StackSets with Organizations trusted access",
+        "Deploy from a workstation with long-lived keys",
+        "Use the organization integration to provision the required member-account roles.",
+        "Service-managed StackSets integrate with Organizations and create needed deployment roles."
+      ]
+    ]
+  ],
+  [
+    "Protected account launch",
+    "A new workload account must meet the approved security baseline, and its storage template must fail early when encryption is omitted. Set up governance and deployment checks.",
+    [
+      [
+        "awsscs-q-0067",
+        "Account provisioning",
+        "Create account outside landing zone workflow",
+        "Use Control Tower Account Factory or API",
+        "Invite an unmanaged account and assume controls apply",
+        "Provision through the managed landing zone workflow so configured controls are applied.",
+        "Account Factory or Control Tower APIs follow the managed organization provisioning workflow."
+      ],
+      [
+        "awsscs-q-0073",
+        "Template review gate",
+        "Manual review after deployment",
+        "Run Guard policy checks in CI before deployment",
+        "Rely on a monthly Config review only",
+        "Evaluate the template during the build so authors see the missing property before deployment.",
+        "Guard can evaluate JSON or YAML configuration in an automated build before deployment."
+      ],
+      [
+        "awsscs-q-0074",
+        "Operation-time control",
+        "CI check only",
+        "CloudFormation Hook in warning mode, then prevention after review",
+        "No checks for approved accounts",
+        "Use a pre-operation resource check and observe findings before enforcing prevention.",
+        "Hooks evaluate resources before stack operations and can warn before prevention is enabled."
+      ],
+      [
+        "awsscs-q-0002",
+        "Finding review region",
+        "Review each linked Region separately",
+        "Aggregate linked Region findings in the selected Region",
+        "Assume findings are normalized only in source accounts",
+        "Centralize the linked Region findings for analysts and use the common finding representation.",
+        "Security Hub CSPM can aggregate new and updated findings from linked Regions into a selected Region."
+      ]
+    ]
+  ]
+]

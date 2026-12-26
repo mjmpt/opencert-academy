@@ -1,0 +1,137 @@
+[
+  [
+    "Ripristinare la rete di produzione",
+    "Una rete virtuale di produzione è stata eliminata durante la pulizia, causando un’interruzione del servizio. Imposta una protezione contro l’eliminazione che consenta comunque al team di rete di apportare modifiche approvate.",
+    [
+      [
+        "az900-q-0016",
+        "Blocco della rete di produzione",
+        "Nessun blocco sulla rete di produzione",
+        "Blocco CanNotDelete",
+        "Blocco ReadOnly",
+        "Scegli la protezione che impedisce l’eliminazione ma consente le modifiche.",
+        "CanNotDelete impedisce l’eliminazione, mentre gli utenti autorizzati possono comunque modificare la risorsa."
+      ]
+    ]
+  ],
+  [
+    "Limitare il ruolo del collaboratore esterno",
+    "Un collaboratore esterno deve ottimizzare le macchine virtuali del magazzino per un progetto breve. Limita l’ambito di accesso affinché il lavoro non possa raggiungere altre risorse della sottoscrizione.",
+    [
+      [
+        "az900-q-0014",
+        "Ambito del ruolo del collaboratore",
+        "Ambito della sottoscrizione",
+        "Ambito del gruppo di risorse rg-warehouse",
+        "Ambito radice del tenant",
+        "Imposta il limite sul gruppo che contiene le VM del magazzino.",
+        "Un ruolo assegnato a un gruppo di risorse si applica solo a quel gruppo e alle sue risorse."
+      ]
+    ]
+  ],
+  [
+    "Applicare le aree consentite",
+    "Un team software deve mantenere le nuove risorse nelle aree UE approvate. Una demo recente ha usato un’area degli Stati Uniti, quindi blocca le nuove distribuzioni al di fuori dell’elenco approvato.",
+    [
+      [
+        "az900-q-0017",
+        "Applicazione delle aree consentite",
+        "Verificare le risorse fuori dall’UE",
+        "Negare la creazione fuori dalle aree UE consentite",
+        "Aggiungere tag alle risorse fuori dall’UE dopo la distribuzione",
+        "Scegli l’effetto della policy che impedisce una richiesta di creazione non conforme.",
+        "Una regola di località di Azure Policy con effetto deny rifiuta le richieste di creazione al di fuori delle aree consentite."
+      ]
+    ]
+  ],
+  [
+    "Mantenere disponibile il sito di lancio",
+    "Un sito per la gestione dei ticket deve gestire un picco improvviso di traffico e resistere all’interruzione di un datacenter senza uscire dalla propria area. Imposta la modalità di scalabilità e il posizionamento delle risorse di calcolo.",
+    [
+      [
+        "az900-q-0011",
+        "Scalabilità delle istanze VM",
+        "Mantenere un numero fisso di VM e ridimensionarle manualmente",
+        "Usare un Virtual Machine Scale Set per aggiungere o rimuovere istanze in base alla domanda",
+        "Spostare una VM a una dimensione maggiore solo dopo l’interruzione",
+        "Il requisito prevede di modificare il numero di istanze al variare del carico.",
+        "Virtual Machine Scale Sets può aumentare o ridurre automaticamente il numero di istanze in base alla domanda."
+      ],
+      [
+        "az900-q-0007",
+        "Posizionamento per la tolleranza ai guasti del datacenter",
+        "Posizionare entrambe le VM web in una sola zona di disponibilità",
+        "Posizionare le VM web in zone di disponibilità separate nella stessa area",
+        "Posizionare entrambe le VM web nello stesso datacenter",
+        "Scegli un posizionamento con strutture datacenter indipendenti all’interno dell’area.",
+        "Le zone di disponibilità sono località separate all’interno di un’area, con alimentazione, raffreddamento e rete indipendenti."
+      ]
+    ]
+  ],
+  [
+    "Connettere il database privato",
+    "Le VM in una rete virtuale devono raggiungere un database gestito senza passare da un IP pubblico. Durante la finestra di modifica, gli ingegneri hanno anche bisogno di un accesso controllato da riga di comando tramite un laptop preso in prestito.",
+    [
+      [
+        "az900-q-0025",
+        "Percorso di rete del database",
+        "Abilitare l’endpoint pubblico del database per le VM",
+        "Usare un endpoint privato con un IP privato nella rete virtuale",
+        "Inserire la password del database in uno script di avvio della VM",
+        "Rendi il servizio raggiungibile tramite lo spazio di indirizzi della rete virtuale.",
+        "Un endpoint privato assegna al database un IP privato all’interno della rete virtuale."
+      ],
+      [
+        "az900-q-0153",
+        "Shell amministrativa temporanea",
+        "Installare Azure CLI sul laptop preso in prestito",
+        "Usare Cloud Shell nel browser",
+        "Condividere la sessione shell locale di un collega",
+        "Usa l’opzione nel browser che include già gli strumenti Azure.",
+        "Cloud Shell offre nel browser una shell con Azure CLI o PowerShell già disponibile e autenticato."
+      ]
+    ]
+  ],
+  [
+    "Trasferire e gestire l’archivio di audit",
+    "Uno studio legale deve trasferire un archivio voluminoso tramite una connessione lenta, conservarlo a basso costo e ricevere un avviso prima che la spesa mensile raggiunga il limite. Configura il trasferimento, il livello di archiviazione e l’avviso di spesa.",
+    [
+      [
+        "az900-q-0123",
+        "Trasferimento di massa dell’archivio",
+        "Caricare tutti i 70 TB tramite la connessione Internet ordinaria",
+        "Usare Azure Data Box per il trasferimento offline di grandi volumi",
+        "Inviare i file via email all’amministratore dello storage",
+        "Scegli il metodo di trasferimento progettato per grandi set di dati e capacità di rete limitata.",
+        "Data Box invia un dispositivo fisico per trasferire grandi quantità di dati offline."
+      ],
+      [
+        "az900-q-0116",
+        "Livello di archivio consultato raramente",
+        "Livello Hot",
+        "Livello Archive",
+        "Premium SSD",
+        "I record vengono consultati raramente e possono tollerare il ritardo di reidratazione.",
+        "Archive offre il costo di archiviazione più basso per i dati consultati raramente e richiede la reidratazione."
+      ],
+      [
+        "az900-q-0143",
+        "Avviso di soglia di spesa",
+        "Creare un blocco della risorsa alla soglia scelta",
+        "Creare un avviso di budget in Cost Management alla soglia scelta",
+        "Attendere la fattura mensile prima di controllare la spesa",
+        "Seleziona il controllo che invia un avviso quando la spesa raggiunge un importo configurato.",
+        "I budget in Cost Management inviano avvisi alle soglie impostate."
+      ],
+      [
+        "az900-q-0145",
+        "Raggruppamento dei costi per reparto",
+        "Presumere che i tag del gruppo di risorse vengano applicati automaticamente a ogni VM",
+        "Usare Azure Policy per aggiungere o ereditare il tag richiesto",
+        "Inserire il nome del reparto solo nei nomi visualizzati delle VM",
+        "I tag delle risorse richiedono un meccanismo esplicito per raggiungere le risorse figlie.",
+        "I tag non vengono ereditati per impostazione predefinita. Azure Policy può aggiungerli o ereditarli."
+      ]
+    ]
+  ]
+]

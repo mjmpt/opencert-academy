@@ -67,6 +67,9 @@
     if (!Array.isArray(p.att)) p.att = [];
     p.labs = p.labs || {};
     p.plans = p.plans || {};
+    var road = p.road;
+    delete p.road;
+    mergeRoad(p, road);
     if (store) mergeLabs(p.labs, parse(store.getItem("oca:labs")));
     return p;
   };
@@ -86,6 +89,7 @@
       // Preserve newer schedules and lab completions from other open pages.
       var latest = load();
       mergeLabs(P.labs, latest.labs);
+      mergeRoad(P, latest.road);
       Object.keys(latest.plans).forEach(function (exam) {
         var plan = latest.plans[exam];
         if (!P.plans[exam] || plan.updated > P.plans[exam].updated) P.plans[exam] = plan;
@@ -124,7 +128,7 @@
     return n;
   };
   var simCount = function () { return P.att.filter(function (a) { return a.fin; }).length; };
-  var hasProgress = function () { return lessonCount() > 0 || P.att.length > 0 || Object.keys(P.plans).length > 0 || Object.keys(P.labs).length > 0; };
+  var hasProgress = function () { return !!P.road || lessonCount() > 0 || P.att.length > 0 || Object.keys(P.plans).length > 0 || Object.keys(P.labs).length > 0; };
   // At most 40 practice exams are kept; the oldest go first.
   var trim = function () {
     P.att.sort(function (a, b) { return (a.s || 0) - (b.s || 0); });
@@ -165,6 +169,7 @@
       return r;
     };
     mergeLabs(P.labs, src.labs);
+    mergeRoad(P, src.road);
     Object.keys(src.plans || {}).forEach(function (id) {
       var plan = src.plans[id];
       if (!good(id) || !validDashboardPlan(plan) || !num(plan.updated) || plan.updated > Date.now() + DAY) return;
@@ -340,6 +345,7 @@
         var c = idx[ex];
         if (!c || !c.outline) throw new Error("course");
         var urls = [c.h, c.h + "practice/", base + "/404.html", base + "/" + pageLang + "/", base + "/" + pageLang + "/my/", base + "/" + pageLang + "/progress/"];
+        urls.push(base + "/" + pageLang + "/paths/", base + "/data/roadmaps.json");
         if (c.q) urls.push(c.q);
         c.l.forEach(function (l) { urls.push(l[2]); });
         var assets = [doc.body.dataset.icons, c.outline];
@@ -596,6 +602,10 @@
 
   function courseActivity(progress, id, labIDs) {
     var times = Object.values(progress.done[id] || {});
+    for (var i = 0; i < 6; i++) {
+      var project = progress.labs["work." + id + "." + i];
+      if (project) times.push(project);
+    }
     (labIDs || []).forEach(function (key) { if (progress.labs[key]) times.push(progress.labs[key]); });
     progress.att.forEach(function (a) {
       if (a.e === id) times.push(a.fin || a.s);
@@ -828,6 +838,14 @@
     });
     refresh();
     dashboardDetails(host, F, c, P, state, t);
+    if (F.projects && F.projects.length) {
+      var panel = el("details", "extra-box"), body = el("div");
+      var finished = F.projects.filter(function (_, i) { return P.labs[projectKey(id, i)]; }).length;
+      panel.append(el("summary", null, T["work.title"] + " · " + finished + "/" + F.projects.length), body);
+      projectList(body, F, c, false);
+      host.appendChild(panel);
+    }
+    if (F.quality) host.appendChild(linkTo(T["quality.title"], c.h + "#coverage"));
   }
 
   function dashboardDetails(host, F, c, progress, state, t) {
@@ -920,6 +938,433 @@
     }
   }
 
+  // Course evidence and projects reuse the bank saved by the offline button.
+  function resource(url) {
+    return fetch(url).then(function (response) {
+      if (!response.ok) throw new Error("Course data unavailable");
+      return response.json();
+    });
+  }
+
+  function linkTo(text, url, cls) {
+    var link = el("a", cls || "textlink", text);
+    link.href = url;
+    return link;
+  }
+
+  function publicQuality(host, F) {
+    var data = F.quality, info = el("dl", "coverage-info");
+    function fact(label, value) {
+      info.append(el("dt", null, T[label]), el("dd", null, value));
+    }
+    var checked = Date.parse(data.checked);
+    fact("quality.checked", Number.isFinite(checked) ? data.checked + " · " +
+      T[Date.now() - checked > 90 * DAY ? "quality.stale" : "quality.fresh"] : T["quality.unknown"]);
+    if (data.version) fact("quality.version", data.version);
+    if (data.retirement && !/^(not stated|none|to confirm)$/i.test(data.retirement)) fact("quality.retire", data.retirement);
+    fact("quality.review", data.reviewed + "/" + (data.lessons + data.questions));
+    fact("quality.last", data.lastReview || T["quality.unknown"]);
+    fact("quality.languages", data.languages.join(" · "));
+    var labCount = Object.values(F.study).reduce(function (n, lesson) { return n + (lesson.labs || []).length; }, 0);
+    if (F.questions[0].lang !== "en") {
+      var parity = data.parity;
+      fact("quality.match", T["quality.lesson"] + " " + parity.lessons + "/" + data.lessons +
+        " · " + T["quality.question"] + " " + parity.questions + "/" + data.questions +
+        (labCount ? " · " + T["quality.lab"] + " " + parity.labs + "/" + labCount : ""));
+    }
+    host.append(info, el("p", "muted small", T["quality.reviewNote"]));
+    var sources = el("details", "source-list");
+    sources.appendChild(el("summary", null, T["quality.official"]));
+    data.sources.forEach(function (url) {
+      if (/^https:\/\//.test(url)) sources.appendChild(linkTo(url, url));
+    });
+    host.append(sources, el("h3", null, T["quality.coverage"]), el("p", "muted small", T["quality.note"] + " " + T["quality.name"]));
+    var filter = el("label", "coverage-filter"), box = el("input");
+    box.type = "checkbox";
+    filter.append(box, doc.createTextNode(T["quality.gap"]));
+    var wrap = el("div", "coverage-wrap"), table = el("table", "coverage-table"), header = table.createTHead().insertRow();
+    var columns = ["adapt.objective", "quality.lesson", "quality.question", "quality.lab"];
+    if (F.projects && F.projects.length) columns.push("work.title");
+    columns.forEach(function (key) {
+      var th = el("th", null, T[key]);
+      th.scope = "col";
+      header.appendChild(th);
+    });
+    var body = table.createTBody(), projects = F.projects || [];
+    data.objectives.forEach(function (o) {
+      var row = body.insertRow(), name = el("th");
+      name.scope = "row";
+      name.appendChild(el("bdi", null, o.id + " "));
+      var lesson = F.lessons[o.id];
+      name.appendChild(tagLang(lesson ? linkTo(o.name, lesson[1]) : el("span", null, o.name), "en"));
+      row.appendChild(name);
+      var counts = [o.lessons, o.questions, o.labs];
+      if (projects.length) counts.push(o.projects);
+      counts.forEach(function (n) {
+        var cell = row.insertCell();
+        cell.textContent = n;
+        if (!n) cell.className = "coverage-zero";
+      });
+    });
+    var none = el("p", "muted", T["quality.empty"]);
+    none.hidden = true;
+    box.addEventListener("change", function () {
+      var visible = 0;
+      Array.from(body.rows).forEach(function (row) {
+        row.hidden = box.checked && !row.querySelector(".coverage-zero");
+        if (!row.hidden) visible++;
+      });
+      none.hidden = visible > 0;
+    });
+    wrap.tabIndex = 0;
+    wrap.appendChild(table);
+    host.append(filter, wrap, none, linkTo(T["nav.exams"] + " · " + T["quality.title"], base + "/" + pageLang + "/paths/#catalog-coverage"));
+  }
+
+  function projectKey(exam, index) { return "work." + exam + "." + index; }
+  function projectKind(i) { return T[i < 3 ? "work.incident" : i < 5 ? "work.challenge" : "work.capstone"]; }
+
+  function projectList(host, F, course, active) {
+    var list = el("ol", "project-list"), finished = 0, exam = F.exam.id;
+    F.projects.forEach(function (project, i) {
+      var item = el("li"), done = P.labs[projectKey(exam, i)];
+      if (done) finished++;
+      var label = el("span", "project-type", projectKind(i) + " · " + (i + 1));
+      var button = el("button", "project-open");
+      button.type = "button";
+      button.append(label, tagLang(el("strong", null, project.title), F.questions[0].lang));
+      if (done) button.appendChild(el("span", "tag ok", T["dash.done"]));
+      else button.appendChild(icon("arrow"));
+      button.addEventListener("click", function () {
+        if (active) openProject(host, F, course, i);
+        else location.href = course.h + "?project=" + (i + 1) + "#projects";
+      });
+      item.appendChild(button);
+      list.appendChild(item);
+    });
+    host.replaceChildren(el("p", "muted", T["work.intro"]), el("b", null, T["work.progress"] + " · " + finished + "/" + F.projects.length), list);
+  }
+
+  function openProject(host, F, course, index) {
+    var project = F.projects[index], key = projectKey(F.exam.id, index), guided = false;
+    var lang = F.questions[0].lang;
+    var back = el("button", "btn ghost small", T["work.go"]);
+    back.type = "button";
+    back.addEventListener("click", function () {
+      history.replaceState(null, "", location.pathname + "#projects");
+      projectList(host, F, course, true);
+      host.querySelector("button").focus();
+    });
+    history.replaceState(null, "", location.pathname + "?project=" + (index + 1) + "#projects");
+    var heading = tagLang(el("h3", null, project.title), lang);
+    heading.tabIndex = -1;
+    var form = el("form", "project-form"), outcome = el("p", "notice");
+    outcome.setAttribute("role", "status");
+    outcome.hidden = true;
+    var fields = project.rows.map(function (row) {
+      var evidence = F.questions.find(function (q) { return q.id === row[0]; });
+      var field = el("fieldset", "project-field");
+      field.appendChild(tagLang(el("legend", null, row[1]), lang));
+      var before = el("p", "small", T["work.initial"] + " · ");
+      before.appendChild(tagLang(el("bdi", null, row[2]), lang));
+      var choices = el("div", "project-choices");
+      choices.appendChild(el("strong", null, T["work.setting"]));
+      shuffle([2, 3, 4]).forEach(function (slot) {
+        var option = el("label"), input = el("input");
+        input.type = "radio";
+        input.name = row[0];
+        input.value = slot;
+        input.checked = slot === 2;
+        option.append(input, tagLang(el("span", null, row[slot]), lang));
+        choices.appendChild(option);
+      });
+      var result = el("p", "project-result"), help = el("div", "project-help"), hint = el("button", "btn ghost small", T["work.hint"]);
+      hint.type = "button";
+      var stage = 0;
+      hint.addEventListener("click", function () {
+        if (stage === 0) {
+          help.appendChild(tagLang(el("p", null, row[5]), lang));
+          hint.textContent = T["work.more"];
+        } else if (stage === 1) {
+          var lesson = F.lessons[evidence.o];
+          if (lesson) help.appendChild(linkTo(T["adapt.lesson"] + " · " + lesson[0], lesson[1]));
+          hint.textContent = T["work.solution"];
+        } else {
+          guided = true;
+          help.appendChild(tagLang(el("p", null, row[3] + " · " + row[6]), lang));
+          hint.hidden = true;
+          outcome.hidden = false;
+          outcome.textContent = T["work.coached"];
+        }
+        stage++;
+      });
+      var refs = el("details", "source-list");
+      refs.appendChild(el("summary", null, T["work.evidence"] + " · " + evidence.oids.join(", ")));
+      evidence.src.forEach(function (s) {
+        if (/^https:\/\//.test(s[1])) {
+          var a = linkTo(s[0] || s[1], s[1]);
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          refs.appendChild(a);
+        }
+      });
+      choices.addEventListener("change", function () {
+        result.textContent = "";
+        outcome.hidden = true;
+        next.hidden = true;
+        field.classList.remove("verified");
+      });
+      field.append(before, choices, result, hint, help, refs);
+      form.appendChild(field);
+      return function () {
+        var ok = choices.querySelector("input:checked").value === "3";
+        field.classList.toggle("verified", ok);
+        result.replaceChildren(el("strong", null, T[ok ? "work.fixed" : "work.retry"]));
+        if (ok) result.appendChild(tagLang(el("span", null, " · " + row[6]), lang));
+        return ok;
+      };
+    });
+    var check = el("button", "btn", T["work.check"]), reset = el("button", "btn ghost", T["work.reset"]);
+    reset.type = "button";
+    reset.addEventListener("click", function () { openProject(host, F, course, index); });
+    var next = el("button", "btn", T["work.next"]);
+    next.type = "button";
+    next.hidden = true;
+    next.addEventListener("click", function () { openProject(host, F, course, index + 1); });
+    form.append(check, reset, outcome, next);
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var passed = fields.map(function (test) { return test(); }).filter(Boolean).length;
+      outcome.hidden = false;
+      var ok = passed === fields.length;
+      outcome.textContent = passed + "/" + fields.length + " · " + T[!ok ? "work.retry" : guided ? "work.coached" : "work.success"];
+      next.hidden = !ok || index + 1 === F.projects.length;
+      if (ok && !guided) {
+        if (store) P = load();
+        P.labs[key] = Date.now();
+        P.last = { e: F.exam.id, ts: P.labs[key] };
+        outcome.appendChild(el("span", null, " " + T[save() ? "work.saved" : "dash.failed"]));
+      }
+    });
+    host.replaceChildren(back, el("p", "eyebrow", projectKind(index)), heading,
+      tagLang(el("p", null, project.brief), lang), el("p", "muted small", T["work.hints"]), form);
+    heading.focus();
+  }
+
+  var extras = doc.querySelector("[data-extras]");
+  if (extras) {
+    var bank;
+    extras.querySelectorAll(".extra-box").forEach(function (panel) {
+      var host = panel.querySelector("div");
+      function displayPanel() {
+        if (!panel.open || host.childElementCount) return;
+        host.textContent = T["static.loading"];
+        var id = extras.dataset.extras;
+        if (!bank) bank = getIndex().then(function (idx) {
+          return resource(idx[id].q).then(function (file) { return [file, idx[id]]; });
+        });
+        bank.then(function (pair) {
+          var F = pair[0], course = pair[1], project = Number(new URLSearchParams(location.search).get("project")) - 1;
+          host.textContent = "";
+          if (panel.id === "coverage") publicQuality(host, F);
+          else if (F.projects[project]) openProject(host, F, course, project);
+          else projectList(host, F, course, true);
+        }).catch(function () { bank = null; host.textContent = T["dash.unavailable"]; });
+      }
+      panel.addEventListener("toggle", displayPanel);
+      function openHash() { if (location.hash === "#" + panel.id) panel.open = true; }
+      window.addEventListener("hashchange", openHash);
+      openHash();
+    });
+  }
+
+  // BEGIN roadmap calculations
+  function mergeRoad(progress, road) {
+    function valid(id) { return typeof id === "string" && /^[a-z0-9][a-z0-9-]{0,79}$/.test(id) && !(id in Object.prototype); }
+    if (!road || !valid(road.role) || !Array.isArray(road.choices) || !road.choices.every(valid) ||
+        road.choices.length > 30 || !Number.isInteger(road.start) || road.start < 0 || road.start >= road.choices.length ||
+        !Number.isSafeInteger(road.updated) || road.updated <= 0 || road.updated > Date.now() + DAY ||
+        (progress.road && progress.road.updated >= road.updated)) return;
+    progress.road = { role: road.role, choices: road.choices.slice(), start: road.start, updated: road.updated };
+  }
+
+  function roadState(data, idx, progress) {
+    var count = {}, learned = new Set(), score = {};
+    Object.keys(data.catalog).forEach(function (id) {
+      var done = progress.done[id] || {};
+      count[id] = idx[id].l.filter(function (l) { return done[l[0]]; }).length;
+      if (count[id] === idx[id].l.length) data.skills[id].forEach(function (s) { learned.add(s); });
+    });
+    Object.keys(count).forEach(function (id) {
+      score[id] = (count[id] ? 100 : 0) + data.skills[id].filter(function (s) { return learned.has(s); }).length;
+    });
+    function best(ids, value) { return ids.reduce(function (a, b) { return value(b) > value(a) ? b : a; }); }
+    var saved = progress.road || {}, roles = Object.keys(data.routes);
+    var role = roles.includes(saved.role) ? saved.role : best(roles, function (r) {
+      return Math.max.apply(null, data.routes[r].flat().map(function (id) { return score[id]; }));
+    });
+    function plan(r) {
+      var reuse = r === saved.role, stages = data.routes[r];
+      return { role: r, start: reuse && saved.start < stages.length ? saved.start : 0,
+        choices: stages.map(function (options, i) {
+          if (reuse && options.includes(saved.choices[i])) return saved.choices[i];
+          return best(options, function (id) { return score[id] + (count[id] === idx[id].l.length ? 50 : 0); });
+        }) };
+    }
+    function next(path) {
+      var courses = path.choices.slice(path.start).filter(function (id) { return count[id] < idx[id].l.length; });
+      return courses.find(function (id) { return count[id]; }) || courses[0];
+    }
+    return { role: role, count: count, plan: plan, next: next };
+  }
+  // END roadmap calculations
+
+  function mountRoadmaps(host, dashboard) {
+    var href = base + "/" + pageLang + "/paths/#roadmaps";
+    if (dashboard) {
+      host.appendChild(linkTo(T["road.title"], href));
+      if (!P.road) return;
+    }
+    Promise.all([getIndex(), resource(base + "/data/roadmaps.json")]).then(function (parts) {
+      var idx = parts[0], data = parts[1], state = roadState(data, idx, P), plan = state.plan(state.role);
+      function recommendation(output) {
+        var next = state.next(plan);
+        output.replaceChildren(el("b", null, T[next ? "road.recommend" : "road.complete"]));
+        if (next) output.appendChild(linkTo(idx[next].n, idx[next].h));
+      }
+      if (dashboard) {
+        host.replaceChildren(linkTo(T["road.current"] + " · " + T["road." + plan.role], href));
+        var rec = el("div", "road-rec");
+        recommendation(rec);
+        host.appendChild(rec);
+        return;
+      }
+      function picker(parent, title, ids, value, label, change) {
+        var field = el("label", "adapt-field", T[title]), select = el("select", "adapt-select");
+        ids.forEach(function (id) { select.add(new Option(label(id), id)); });
+        select.value = value;
+        select.addEventListener("change", function () { change(select.value); });
+        field.appendChild(select);
+        parent.appendChild(field);
+        return select;
+      }
+      function name(id) { return idx[id].n; }
+      function skills(list) { return list.map(function (s) { return T["skill." + s]; }).join(" · "); }
+      function minutes(id) { return idx[id].minutes || data.catalog[id].minutes; }
+      function duration(n) { return fmt(T["course.min"], n); }
+      function progress(id) { return state.count[id] + "/" + idx[id].l.length; }
+      function describe(id) {
+        var c = idx[id], card = el("article", "road-card"), meta = data.catalog[id];
+        card.append(linkTo(c.n, c.h), el("p", null, c.v + " · " + c.lv + " · " + duration(minutes(id))),
+          el("p", null, T["road.progress"] + " · " + progress(id)), el("p", null, skills(data.skills[id])));
+        if (meta.prereq) {
+          var requirement = el("p", null, T["road.prereq"] + " · ");
+          requirement.appendChild(tagLang(el("span", null, meta.prereq), "en"));
+          card.appendChild(requirement);
+        }
+        card.appendChild(linkTo(T["road.vendor"], meta.url));
+        return card;
+      }
+      picker(host, "road.role", Object.keys(data.routes), plan.role, function (role) { return T["road." + role]; },
+        function (role) { plan = state.plan(role); render(); });
+      var stages = el("div"), total = el("p"), suggestion = el("div", "road-rec");
+      suggestion.setAttribute("aria-live", "polite");
+      var button = el("button", "btn", T["road.save"]), status = el("p", "muted");
+      status.setAttribute("role", "status");
+      button.addEventListener("click", function () {
+        if (store) P = load();
+        plan.updated = Date.now();
+        mergeRoad(P, plan);
+        status.textContent = T[save() ? "road.saved" : "dash.failed"];
+      });
+      host.append(stages, total, suggestion, el("p", "small muted", T["road.why"]), button, status);
+      function refresh() {
+        status.textContent = "";
+        total.textContent = T["road.work"] + " · " + duration(plan.choices.slice(plan.start).reduce(function (n, id) { return n + minutes(id); }, 0));
+        recommendation(suggestion);
+      }
+      function render() {
+        stages.replaceChildren();
+        var route = data.routes[plan.role], rows = el("ol", "road-stages");
+        picker(stages, "road.start", route.map(function (_, i) { return i; }), plan.start,
+          function (i) { return (i + 1) + " · " + name(plan.choices[i]); }, function (value) { plan.start = Number(value); draw(); });
+        stages.appendChild(rows);
+        function draw() {
+          rows.replaceChildren();
+          rows.start = plan.start + 1;
+          route.forEach(function (options, i) {
+            if (i < plan.start) return;
+            var row = el("li"), card = describe(plan.choices[i]);
+            if (options.length > 1) picker(row, "road.choice", options, plan.choices[i], name, function (id) {
+              plan.choices[i] = id;
+              var updated = describe(id);
+              card.replaceWith(updated);
+              card = updated;
+              stages.querySelector("select").options[i].textContent = (i + 1) + " · " + name(id);
+              refresh();
+            });
+            row.appendChild(card);
+            rows.appendChild(row);
+          });
+          refresh();
+        }
+        draw();
+      }
+      render();
+      var ids = Object.keys(data.catalog).sort(function (a, b) { return name(a).localeCompare(name(b)); });
+      var controls = el("div", "road-grid"), cards = el("div", "road-grid"), shared = el("p", "road-rec");
+      shared.setAttribute("aria-live", "polite");
+      var a = picker(controls, "road.course", ids, plan.choices[0], name, compare);
+      var b = picker(controls, "road.compareWith", ids, plan.choices[1], name, compare);
+      host.append(el("h3", null, T["road.compare"]), controls, cards, shared, el("p", "small muted", T["road.overlap"]));
+      function compare() {
+        cards.replaceChildren(describe(a.value), describe(b.value));
+        var common = data.skills[a.value].filter(function (s) { return data.skills[b.value].includes(s); });
+        shared.textContent = T["road.shared"] + " · " + (skills(common) || T["road.none"]);
+      }
+      compare();
+    }).catch(function () { host.appendChild(el("p", "muted", T["dash.unavailable"])); });
+  }
+  var catalogPanel = doc.querySelector("[data-catalog-coverage]");
+  if (catalogPanel) {
+    var drawer = catalogPanel.parentElement;
+    if (location.hash === "#catalog-coverage") drawer.open = true;
+    drawer.addEventListener("toggle", function () {
+      if (!drawer.open || catalogPanel.childElementCount) return;
+      getIndex().then(function (idx) {
+        var wrap = el("div", "coverage-wrap"), table = el("table", "coverage-table"), header = table.createTHead().insertRow();
+        var body = table.createTBody(), filter = el("label", "adapt-field", T["road.course"]), input = el("input", "adapt-select");
+        input.type = "search";
+        filter.appendChild(input);
+        [T["road.course"], T["quality.checked"], T["quality.coverage"] + " (" + T["quality.lesson"] +
+          " + " + T["quality.question"] + ")", T["quality.lesson"], T["quality.question"], T["quality.lab"], T["work.title"]].forEach(function (name) {
+          var th = el("th", null, name);
+          th.scope = "col";
+          header.appendChild(th);
+        });
+        Object.keys(idx).sort().forEach(function (id) {
+          var c = idx[id], q = c.coverage;
+          if (!q) return;
+          var row = body.insertRow(), name = el("th");
+          name.scope = "row";
+          name.append(linkTo(c.n, c.h + "#coverage"), el("div", "small muted", c.v + " · " + id));
+          row.appendChild(name);
+          [q.checked || T["quality.unknown"], q.covered + "/" + q.objectives, c.l.length, q.questions,
+            (c.labs || []).length, q.projects].forEach(function (value) { row.insertCell().textContent = value; });
+        });
+        input.addEventListener("input", function () {
+          var term = input.value.toLowerCase().trim();
+          Array.from(body.rows).forEach(function (row) { row.hidden = !row.cells[0].textContent.toLowerCase().includes(term); });
+        });
+        wrap.tabIndex = 0;
+        wrap.appendChild(table);
+        catalogPanel.replaceChildren(filter, wrap);
+      }).catch(function () { catalogPanel.textContent = T["dash.unavailable"]; });
+    });
+  }
+  var planner = doc.querySelector("[data-planner]");
+  if (planner) mountRoadmaps(planner, false);
+
   // ---------- My courses ----------
   var my = doc.querySelector("[data-my]");
   if (my) {
@@ -938,12 +1383,19 @@
         Object.values(P.review[e]).forEach(function (row) { recent[e] = Math.max(recent[e] || 0, row[0]); });
       });
       Object.keys(idx).forEach(function (e) {
+        for (var i = 0; i < 6; i++) {
+          var completed = P.labs[projectKey(e, i)];
+          if (completed) recent[e] = Math.max(recent[e] || 0, completed);
+        }
         (idx[e].labs || []).forEach(function (key) {
           if (P.labs[key]) recent[e] = Math.max(recent[e] || 0, P.labs[key]);
         });
       });
       var order = Object.keys(recent).filter(function (e) { return idx[e]; }).sort(function (a, b) { return recent[b] - recent[a]; });
       mountDashboard(my, idx, order);
+      var roadPanel = el("section", "extra-box");
+      my.prepend(roadPanel);
+      mountRoadmaps(roadPanel, true);
       var list = my.querySelector("[data-my-list]"), NS = "http://www.w3.org/2000/svg";
       order.forEach(function (e) {
         var c = idx[e], d = P.done[e] || {}, dn = c.l.filter(function (l) { return d[l[0]]; }).length, pc2 = pct(dn, c.l.length);

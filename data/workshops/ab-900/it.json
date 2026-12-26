@@ -1,0 +1,137 @@
+[
+  [
+    "Ripristinare l'accesso al Team del progetto",
+    "Un nuovo analista ha una licenza Microsoft 365, ma non riesce ad aprire il Team del progetto. Il proprietario del sito conferma che l'analista non è incluso nel gruppo di appartenenza. Imposta il record di accesso affinché l'analista ottenga l'accesso approvato al progetto.",
+    [
+      [
+        "ab900-q-0028",
+        "Appartenenza al Team del progetto",
+        "Solo assegnazione della licenza",
+        "Aggiungi l'analista al gruppo di appartenenza approvato dal proprietario",
+        "Concedi l'accesso di amministratore del tenant",
+        "Distingui il diritto di usare il prodotto dall'autorizzazione ad accedere a questa risorsa",
+        "La licenza abilita i servizi idonei, mentre l'appartenenza approvata concede l'accesso a questo Team."
+      ]
+    ]
+  ],
+  [
+    "Individuare il motivo del blocco dell'accesso",
+    "Un utente segnala che, dopo una richiesta MFA, l'accesso è stato bloccato. Prima di modificare i criteri, imposta la vista di indagine per mostrare il risultato di questo tentativo.",
+    [
+      [
+        "ab900-q-0034",
+        "Origine per l'indagine sull'accesso",
+        "Pagina delle licenze dell'utente",
+        "Evento di accesso Microsoft Entra con dettagli di Conditional Access",
+        "Report di appartenenza al sito SharePoint",
+        "Apri il record relativo allo specifico tentativo di autenticazione",
+        "L'evento di accesso mostra i dettagli di autenticazione e Conditional Access per quel tentativo."
+      ]
+    ]
+  ],
+  [
+    "Correggere il piano di gestione del documento",
+    "Il responsabile dei record deve conservare un documento riservato secondo una pianificazione approvata. Il record attuale usa un solo controllo per entrambe le esigenze. Imposta separatamente i campi di gestione e conservazione.",
+    [
+      [
+        "ab900-q-0037",
+        "Gestione della riservatezza",
+        "Nessuna etichetta, ci si affida al nome della cartella",
+        "Applica l'etichetta di riservatezza approvata",
+        "Imposta il periodo di conservazione come etichetta di riservatezza",
+        "Usa il controllo che comunica come gestire il documento",
+        "Un'etichetta di riservatezza comunica come deve essere gestito il documento."
+      ]
+    ]
+  ],
+  [
+    "Ottimizzare l'avviso di condivisione",
+    "Una regola DLP segnala report condivisi con revisori autorizzati. Il responsabile vuole ridurre le corrispondenze errate mantenendo la supervisione. Aggiorna i due campi di revisione della regola prima della prossima valutazione dei criteri.",
+    [
+      [
+        "ab900-q-0012",
+        "Revisione dell'ambito DLP",
+        "Mantieni tutte le corrispondenze attuali senza revisione",
+        "Esamina le condizioni della regola e il contesto aziendale, poi perfeziona l'ambito",
+        "Disabilita i criteri per tutte le condivisioni esterne",
+        "Verifica perché la condivisione autorizzata ha attivato la regola prima di modificarla",
+        "Esaminare condizioni e contesto può ridurre le corrispondenze errate senza eliminare la supervisione."
+      ],
+      [
+        "ab900-q-0017",
+        "Esito dell'avviso",
+        "Considera ogni corrispondenza una violazione confermata",
+        "Valuta il contesto dell'avviso secondo il flusso di risposta configurato",
+        "Elimina l'avviso perché l'utente lo contesta",
+        "Considera l'avviso una corrispondenza da indagare, non una conclusione definitiva",
+        "Un avviso DLP registra una corrispondenza con una regola e richiede una valutazione del contesto."
+      ]
+    ]
+  ],
+  [
+    "Preparare un agente con criteri di gestione",
+    "Un team vuole un agente che risponda usando istruzioni interne aggiornate. Prima della condivisione, definisci la responsabilità e convalidalo con utenti che hanno autorizzazioni diverse sulle fonti.",
+    [
+      [
+        "ab900-q-0048",
+        "Conoscenze e responsabilità dell'agente",
+        "Usa una copia senza responsabile di tutti i file aziendali",
+        "Usa conoscenze approvate con un responsabile nominato e una revisione delle modifiche",
+        "Consenti all'autore dell'agente di aggiungere qualsiasi fonte senza revisione",
+        "Assegna un responsabile e controlla le fonti di conoscenza",
+        "Un agente gestito richiede conoscenze approvate, un responsabile, utenti previsti e la revisione delle modifiche."
+      ],
+      [
+        "ab900-q-0052",
+        "Test di accesso prima della distribuzione",
+        "Esegui il test solo come autore con accesso completo alle fonti",
+        "Esegui il test con utenti rappresentativi che hanno autorizzazioni diverse sulle fonti",
+        "Salta i test con gli utenti e deduci l'accesso dal prompt",
+        "Includi nel test utenti con autorizzazioni diverse",
+        "I test con utenti rappresentativi verificano la qualità delle risposte e i limiti di accesso alle fonti."
+      ]
+    ]
+  ],
+  [
+    "Approvare una distribuzione dell'agente con ambito definito",
+    "Un reparto richiede un agente per rispondere a domande sui criteri e prevede un uso regolare. Il pacchetto di approvazione non definisce i limiti del pubblico né le prove di adozione. Completa quattro impostazioni di revisione per governance e utilizzo prima della finestra di modifica.",
+    [
+      [
+        "ab900-q-0041",
+        "Revisione della protezione dei dati",
+        "Considera DLP, etichette e audit controlli intercambiabili",
+        "Usa ogni controllo per il suo scopo e mantieni la revisione delle autorizzazioni",
+        "Affidati solo alle autorizzazioni per ogni rischio dei dati",
+        "Abbina ogni controllo al suo scopo e rivedi l'accesso alle risorse",
+        "DLP, etichette di riservatezza, audit e autorizzazioni hanno scopi e ambiti diversi."
+      ],
+      [
+        "ab900-q-0026",
+        "Accesso alle fonti connesse",
+        "Presumi che aprire l'agente conceda accesso alla raccolta",
+        "Esamina le autorizzazioni utente e l'ambito della connessione configurata",
+        "Rendi la raccolta di origine accessibile a tutti gli utenti",
+        "Controlla separatamente l'accesso all'agente e alle sue fonti",
+        "La disponibilità dell'agente e l'autorizzazione ad accedere ai contenuti di origine sono verifiche distinte."
+      ],
+      [
+        "ab900-q-0023",
+        "Misurazione dell'adozione",
+        "Considera le licenze assegnate come utilizzo attivo",
+        "Esamina il report di utilizzo di Copilot per attività e uso delle app",
+        "Usa le richieste di approvazione dell'agente come totale di utilizzo",
+        "Scegli un report che registri l'attività, non il diritto di utilizzo",
+        "Il report di utilizzo fornisce metriche di adozione e attività nelle app per gli utenti abilitati."
+      ],
+      [
+        "ab900-q-0027",
+        "Posizione delle analisi dell'agente",
+        "Usa un unico centro di amministrazione per tutte le viste di governance e consumo",
+        "Usa il centro di amministrazione Microsoft 365 per la governance e Power Platform per le analisi di consumo",
+        "Usa i log di accesso per capacità e governance dell'agente",
+        "Indirizza ogni domanda alla vista di amministrazione che gestisce quei dati",
+        "Le analisi di governance e consumo sono disponibili nei rispettivi centri di amministrazione."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Identificar el cambio y su publicación",
+    "Un fallo en los recordatorios comenzó después de editar la configuración. La persona responsable del servicio debe identificar el cambio de origen y confirmar qué versión llegó a producción.",
+    [
+      [
+        "ghf-q-0003",
+        "Evidencia del incidente",
+        "Usar solo el historial del repositorio para demostrar ambos hechos",
+        "Comparar el historial del repositorio con los registros de despliegue",
+        "Usar el commit más reciente como prueba del despliegue",
+        "Distingue qué cambió de qué se desplegó.",
+        "El historial del repositorio identifica los cambios de origen, mientras que los registros de despliegue confirman lo que se publicó."
+      ]
+    ]
+  ],
+  [
+    "Compartir la corrección registrada",
+    "Una persona ingeniera guardó un commit local, pero quienes revisan no pueden ver el cambio propuesto en el proyecto alojado. Haz que el trabajo registrado esté disponible para revisión.",
+    [
+      [
+        "ghf-q-0004",
+        "Actualización remota",
+        "Volver a crear el commit sin compartirlo",
+        "Enviar el commit al repositorio remoto con push",
+        "Crear una rama local y detenerse",
+        "Envía el commit guardado al repositorio remoto alojado.",
+        "push transfiere los commits locales al repositorio remoto."
+      ]
+    ]
+  ],
+  [
+    "Dirigir la revisión del despliegue",
+    "Una pull request modifica archivos en `/deploy/`. El equipo de plataforma debe recibir una solicitud de revisión y la introducción del proyecto debe permanecer sin cambios.",
+    [
+      [
+        "ghf-q-0023",
+        "Responsabilidad por rutas",
+        "Añadir el equipo de plataforma a README",
+        "Asignar /deploy/ al equipo de plataforma en CODEOWNERS",
+        "Incluir el equipo en LICENSE",
+        "Elige el archivo que asigna revisores a las rutas.",
+        "CODEOWNERS puede solicitar la revisión de quienes son responsables de las rutas coincidentes."
+      ]
+    ]
+  ],
+  [
+    "Preparar una corrección controlada",
+    "Una persona mantenedora tiene una pequeña corrección para un script de despliegue que aún no está lista para la rama predeterminada. El equipo exige revisión y comprobaciones aprobadas antes de integrarla.",
+    [
+      [
+        "ghf-q-0013",
+        "Aislamiento del trabajo",
+        "Editar directamente en la rama predeterminada",
+        "Crear una rama para el trabajo propuesto",
+        "Crear una organización nueva",
+        "Mantén el cambio propuesto en una línea de desarrollo separada.",
+        "Una rama ofrece un espacio separado para el trabajo propuesto."
+      ],
+      [
+        "ghf-q-0015",
+        "Requisito de integración",
+        "Integrar mientras falla una comprobación obligatoria",
+        "Exigir aprobaciones y comprobaciones aprobadas",
+        "Eliminar todos los requisitos configurados",
+        "Cumple los requisitos configurados en el repositorio antes de integrar.",
+        "Las reglas pueden exigir aprobaciones y comprobaciones. Se deben cumplir todos los requisitos configurados."
+      ]
+    ]
+  ],
+  [
+    "Iniciar un repositorio de servicio reutilizable",
+    "Seis equipos necesitan los mismos archivos iniciales para servicios independientes. Crea repositorios a partir de una estructura común sin vincular sus historiales posteriores.",
+    [
+      [
+        "ghf-q-0025",
+        "Archivos iniciales",
+        "Bifurcar la estructura base para cada servicio",
+        "Generar cada servicio desde un repositorio de plantillas",
+        "Crear ramas en un único repositorio compartido",
+        "Elige el mecanismo diseñado para copiar una estructura inicial a proyectos independientes.",
+        "Un repositorio de plantillas genera un repositorio con archivos iniciales e historial independiente."
+      ],
+      [
+        "ghf-q-0108",
+        "Actualizaciones posteriores de la estructura",
+        "Esperar que los repositorios generados integren automáticamente el historial de la plantilla",
+        "Tratar cada repositorio generado como independiente",
+        "Usar una rama para sincronizar cada cambio futuro de la plantilla",
+        "Define lo que el equipo debe esperar sobre cómo se reciben las actualizaciones posteriores de la estructura.",
+        "Los repositorios generados desde una plantilla no reciben integraciones continuas del historial de esa plantilla."
+      ]
+    ]
+  ],
+  [
+    "Clasificar un informe y proponer una corrección",
+    "Una persona usuaria informa de un defecto reproducible en un proyecto público. Clasifica el informe sin conceder acceso de escritura al código y prepara una corrección concreta para revisión en el repositorio de origen.",
+    [
+      [
+        "ghf-q-0088",
+        "Acceso para gestionar incidencias",
+        "Conceder acceso de escritura al código para clasificar la incidencia",
+        "Usar acceso Triage para gestionar incidencias y pull requests",
+        "Hacer que todas las personas puedan editar el repositorio",
+        "Concede a quien responde las capacidades de gestión de incidencias que necesita.",
+        "El nivel Triage permite gestionar incidencias y pull requests sin acceso de escritura al código."
+      ],
+      [
+        "ghf-q-0096",
+        "Proceso de contribución",
+        "Enviar cambios directamente a la rama predeterminada del repositorio de origen",
+        "Consultar las pautas, crear y validar un cambio concreto en un fork",
+        "Abrir una pull request antes de hacer cambios",
+        "Sigue el proceso de contribución del proyecto desde un espacio de trabajo separado.",
+        "Un cambio concreto y validado en un fork se puede proponer al repositorio de origen mediante una pull request."
+      ],
+      [
+        "ghf-q-0018",
+        "Vincular la incidencia",
+        "Enviar la pull request sin enlazar el informe",
+        "Resumir la pull request y enlazar la incidencia relacionada",
+        "Cerrar la incidencia sin documentar la corrección",
+        "Relaciona la propuesta de implementación con el informe que resuelve.",
+        "Un resumen claro y el enlace a la incidencia ayudan a las partes interesadas a seguir la transferencia."
+      ],
+      [
+        "ghf-q-0006",
+        "Estado de revisión",
+        "Dar por desplegada la propuesta al abrirla",
+        "Esperar las comprobaciones configuradas y las decisiones del equipo",
+        "Suponer que abrir una pull request inicia el despliegue",
+        "Mantén separadas las decisiones sobre la propuesta, la validación y el despliegue.",
+        "Las pull requests proponen y permiten debatir cambios. Las comprobaciones y el despliegue dependen de la configuración y las decisiones del equipo."
+      ]
+    ]
+  ]
+]

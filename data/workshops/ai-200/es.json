@@ -1,0 +1,137 @@
+[
+  [
+    "Corregir la descarga de la imagen de inferencia",
+    "Una revisión de Container Apps no puede descargar su imagen privada de inferencia. La carga de trabajo usa una identidad administrada y el registro usa RBAC Registry Permissions. Configura el permiso de identidad para que la revisión pueda iniciarse sin contraseñas de registro almacenadas.",
+    [
+      [
+        "ai200-q-0002",
+        "Rol para descargar la imagen de la carga de trabajo",
+        "Contributor en el registro",
+        "Asignar AcrPull a la identidad administrada de la carga de trabajo",
+        "Almacenar la contraseña de administrador del registro en la configuración de la aplicación",
+        "Comprobar qué identidad usa la aplicación para descargar su imagen",
+        "AcrPull concede a la identidad administrada acceso para descargar imágenes sin contraseña con RBAC Registry Permissions."
+      ]
+    ]
+  ],
+  [
+    "Corregir los endpoints del servicio de AKS",
+    "Los pods están Ready, pero fallan las solicitudes a través de un servicio ClusterIP y su lista de endpoints está vacía. Corrige el campo selector para que el tráfico llegue a los pods previstos.",
+    [
+      [
+        "ai200-q-0012",
+        "Selector de pods del servicio",
+        "app: embedding-api",
+        "Coincidir con las etiquetas de los pods Ready de la carga de trabajo",
+        "Seleccionar todos los pods del namespace",
+        "Comparar el selector del servicio con las etiquetas de los pods",
+        "El servicio crea endpoints para los pods Ready cuyas etiquetas coinciden con su selector."
+      ]
+    ]
+  ],
+  [
+    "Evitar reinicios prematuros del modelo",
+    "Un pod del modelo necesita 45 segundos para cargar los pesos, pero Kubernetes lo reinicia antes de que termine la inicialización. Actualiza el comportamiento de las probes para permitir que se inicie antes de activar las comprobaciones de estado.",
+    [
+      [
+        "ai200-q-0011",
+        "Probe del contenedor del modelo",
+        "Usar comprobaciones de liveness desde el inicio del proceso",
+        "Agregar una startupProbe para la inicialización lenta",
+        "Deshabilitar permanentemente todas las probes de estado",
+        "Proteger la inicialización y mantener las comprobaciones de estado posteriores",
+        "Una startup probe pospone las comprobaciones de liveness y readiness hasta que el inicio finaliza correctamente."
+      ]
+    ]
+  ],
+  [
+    "Mantener la fiabilidad del worker de Service Bus",
+    "Un worker de procesamiento de PDF maneja trabajos que duran más que el bloqueo de la cola y debe conservar el orden de las actualizaciones del mismo documento. Configura ambos controles de manejo de mensajes para cumplir esos requisitos.",
+    [
+      [
+        "ai200-q-0035",
+        "Bloqueo durante el procesamiento prolongado",
+        "Usar un bloqueo fijo de 60 segundos y reintentar al vencer",
+        "Usar PeekLock con AutoLockRenewer",
+        "Usar ReceiveAndDelete antes del procesamiento",
+        "Elegir un modo que conserve el mensaje y renueve su bloqueo",
+        "AutoLockRenewer amplía el bloqueo del mensaje mientras termina el procesamiento prolongado."
+      ],
+      [
+        "ai200-q-0037",
+        "Orden por documento",
+        "Procesar todos los mensajes en el orden de llegada de la cola entre los workers",
+        "Definir session_id usando document_id y procesar las sesiones",
+        "Definir una sesión global para todos los documentos",
+        "Usar el identificador de cada documento como límite de orden",
+        "Las sesiones conservan el orden FIFO dentro de cada sesión y permiten procesar sesiones distintas en paralelo."
+      ]
+    ]
+  ],
+  [
+    "Proteger la rotación del secreto",
+    "Un worker de IA lee un secreto de producción y una función automatizada rota una credencial de dos slots. Configura el acceso al secreto y la rotación para que el slot activo siga siendo válido mientras los workers se actualizan.",
+    [
+      [
+        "ai200-q-0048",
+        "Rol de lectura de secretos del worker",
+        "Contributor en Key Vault",
+        "Conceder Key Vault Secrets User a la identidad de la carga de trabajo",
+        "Conceder Owner de la suscripción a la identidad de la carga de trabajo",
+        "Usar el rol de datos con privilegios mínimos para leer valores de secretos",
+        "Key Vault Secrets User concede permiso del plano de datos para leer valores de secretos."
+      ],
+      [
+        "ai200-q-0052",
+        "Rotación de slots de credenciales",
+        "Regenerar primero el slot activo de la credencial",
+        "Regenerar el slot inactivo y permitir que los workers se actualicen",
+        "Deshabilitar ambos slots hasta que se reinicien todos los workers",
+        "Mantener válida la credencial actual durante la transición",
+        "Actualizar el slot inactivo permite que los workers con credenciales en caché hagan la transición sin interrumpir la credencial activa."
+      ]
+    ]
+  ],
+  [
+    "Operar una canalización de documentos con trazas",
+    "Un nuevo servicio de ingesta almacena fragmentos de documentos, procesa mensajes de cola y debe proporcionar señales de error útiles al personal de guardia. Configura cuatro controles relacionados de almacenamiento, mensajería y supervisión antes de habilitar la canalización.",
+    [
+      [
+        "ai200-q-0015",
+        "Búsqueda de un documento conocido",
+        "Ejecutar una consulta SQL entre particiones para cada ID conocido",
+        "Usar read_item con el ID del documento y la clave de partición",
+        "Examinar el contenedor buscando texto coincidente",
+        "Usar los valores de clave conocidos para una lectura directa",
+        "Una lectura puntual usa el ID del elemento y la clave de partición sin ejecutar una consulta SQL."
+      ],
+      [
+        "ai200-q-0036",
+        "Manejo de mensajes mal formados",
+        "Reintentar la carga no válida hasta MaxDeliveryCount",
+        "Enviarla a la cola de mensajes fallidos con metadatos de diagnóstico",
+        "Eliminarla sin registrar el motivo",
+        "Enviar la carga que no se puede procesar a la cola de mensajes fallidos con contexto",
+        "Enviar un mensaje problemático a la cola de mensajes fallidos evita repetir el trabajo y conserva los metadatos de diagnóstico."
+      ],
+      [
+        "ai200-q-0055",
+        "Trazas del servicio Python",
+        "Agregar instrucciones print personalizadas para cada solicitud",
+        "Configurar Azure Monitor OpenTelemetry Distro",
+        "Enviar los spans a un archivo local no relacionado",
+        "Usar la integración estándar de OpenTelemetry para Azure Monitor",
+        "Azure Monitor OpenTelemetry Distro es la integración estándar de Python para Application Insights."
+      ],
+      [
+        "ai200-q-0060",
+        "Notificación de mensajes fallidos",
+        "Revisar la cola manualmente una vez al día",
+        "Usar una alerta de métrica y un Action Group para las notificaciones",
+        "Usar una consulta de logs de percentil solo para el contador numérico de la cola",
+        "Crear una alerta para la métrica de la plataforma y dirigir la notificación",
+        "Las alertas de métricas evalúan los contadores de la plataforma y los Action Groups envían notificaciones por correo electrónico o webhook."
+      ]
+    ]
+  ]
+]

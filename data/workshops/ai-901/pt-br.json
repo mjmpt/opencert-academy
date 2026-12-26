@@ -1,0 +1,137 @@
+[
+  [
+    "Torne justa a análise de contratação",
+    "Uma equipe de recrutamento percebeu que seu assistente classifica candidatos semelhantes de forma diferente conforme o grupo. Ajuste o processo de análise para que a próxima versão possa ser verificada e contestada.",
+    [
+      [
+        "ai901-q-0031",
+        "Regra de comparação de candidatos",
+        "Compare candidatos com base no grupo a que pertencem",
+        "Compare candidatos usando os mesmos critérios relacionados ao cargo",
+        "Compare candidatos conforme a preferência do recrutador",
+        "Comece pelo que precisa permanecer consistente para candidatos semelhantes.",
+        "Os mesmos critérios relacionados ao cargo ajudam a evitar diferenças baseadas em grupos entre candidatos semelhantes."
+      ]
+    ]
+  ],
+  [
+    "Restabeleça os limites do assistente de suporte",
+    "Um assistente de loja começou a responder perguntas sobre concorrentes e a inventar condições de garantia. Defina as regras de conversa antes de a equipe reabrir o canal de atendimento.",
+    [
+      [
+        "ai901-q-0046",
+        "Escopo e resposta alternativa do assistente",
+        "Responda a qualquer pergunta sobre varejo e preencha lacunas com base no contexto",
+        "Responda somente a perguntas sobre a loja usando fatos aprovados e informe o telefone do suporte quando não souber",
+        "Responda a perguntas sobre a loja e tente adivinhar as condições prováveis da garantia",
+        "Defina a função, os fatos permitidos e o que fazer quando faltarem informações.",
+        "Uma mensagem de sistema específica, com escopo, fatos e uma alternativa de resposta, reduz respostas sem respaldo."
+      ]
+    ]
+  ],
+  [
+    "Classifique verificações incertas de fotos",
+    "Inspetores usam fotos enviadas para verificar equipamentos, mas a iluminação ruim pode levar a conclusões confiantes e incorretas. Defina as opções de resposta e o fluxo de análise para imagens pouco claras.",
+    [
+      [
+        "ai901-q-0052",
+        "Resposta para imagem pouco clara",
+        "Exija aprovação ou reprovação para toda foto",
+        "Permita um resultado inconclusivo quando as evidências não estiverem visíveis",
+        "Aprove toda foto com pouca luz",
+        "Dê ao modelo uma opção segura quando a foto não mostrar informações suficientes.",
+        "Uma opção explícita de resultado inconclusivo reduz palpites forçados em imagens de baixa qualidade."
+      ]
+    ]
+  ],
+  [
+    "Fundamente o agente no manual de serviço",
+    "Uma central de atendimento está implantando um agente que responde com base em um manual de reparo extenso e consulta o status atual do reparo. Configure as duas fontes para que as respostas tenham respaldo e estejam atualizadas.",
+    [
+      [
+        "ai901-q-0048",
+        "Fonte para respostas sobre o manual",
+        "Use somente o conhecimento geral do modelo",
+        "Use file search no manual de serviço enviado",
+        "Pesquise registros de conversas não relacionadas com clientes",
+        "Escolha a fonte que consegue recuperar trechos relevantes do manual.",
+        "O file search fundamenta as respostas no manual de serviço enviado."
+      ],
+      [
+        "ai901-q-0019",
+        "Consulta do status do reparo",
+        "Peça ao agente para estimar o status com base no manual",
+        "Conecte uma ferramenta que consulte o status do reparo no sistema da loja",
+        "Use um status fixo copiado para a mensagem de sistema",
+        "O status muda ao vivo, então o agente precisa de uma ação que possa consultá-lo.",
+        "Uma ferramenta do agente pode recuperar dados atuais de reparo de outro sistema."
+      ]
+    ]
+  ],
+  [
+    "Prepare uma linha de suporte por voz",
+    "Uma linha de suporte deve receber perguntas faladas e responder por voz, com alternância natural de turnos. A revisão de lançamento também exige que os clientes ouçam nomes de produtos claros e pausas nas instruções do menu.",
+    [
+      [
+        "ai901-q-0050",
+        "Modelo para conversa falada",
+        "Use um modelo somente de texto e descarte o áudio do cliente",
+        "Use um modelo multimodal com capacidade de áudio para entrada falada e saída de voz",
+        "Transcreva cada chamada durante a noite antes de responder",
+        "A interação desejada é uma conversa falada direta.",
+        "Um modelo com capacidade de áudio pode receber prompts falados e responder com voz."
+      ],
+      [
+        "ai901-q-0043",
+        "Controles de pronúncia do menu",
+        "Aumente a temperature para melhorar a pronúncia",
+        "Use SSML para definir a pronúncia e as pausas",
+        "Insira espaços aleatórios na transcrição para criar pausas",
+        "Mantenha a pronúncia e o ritmo em uma marcação de fala.",
+        "SSML controla a pronúncia e as pausas na saída falada."
+      ]
+    ]
+  ],
+  [
+    "Encaminhe declarações digitalizadas com segurança",
+    "A equipe de sinistros quer extrair formulários de parceiros para registros estruturados, mas digitalizações borradas já causaram totais incorretos. Configure a extração e o encaminhamento para impedir que valores incorretos entrem automaticamente no sistema de sinistros.",
+    [
+      [
+        "ai901-q-0028",
+        "Esquema de extração de sinistros",
+        "Retorne um parágrafo sem estrutura para cada formulário",
+        "Defina campos nomeados e tipados para número do sinistro, número da apólice e valor total",
+        "Extraia somente o primeiro número de cada página",
+        "Mapeie os campos necessários ao sistema de sinistros e atribua um tipo a cada um.",
+        "Um esquema com campos nomeados e tipados permite a extração estruturada em diferentes layouts."
+      ],
+      [
+        "ai901-q-0030",
+        "Tratamento de resultados com baixa confiança",
+        "Envie cada valor extraído diretamente ao sistema de sinistros",
+        "Encaminhe resultados com baixa confiança para validação humana antes de registrá-los",
+        "Substitua valores de baixa confiança por zero e envie",
+        "Mantenha valores incertos fora do sistema até que alguém os verifique.",
+        "A validação humana de resultados de extração com baixa confiança impede que dados incorretos entrem nos sistemas de negócios."
+      ],
+      [
+        "ai901-q-0014",
+        "Tipos de entrada de sinistro aceitos",
+        "Aceite somente documentos e descarte fotos, áudio e vídeo",
+        "Aceite documentos, imagens, áudio e vídeo por meio de um esquema definido",
+        "Aceite cada upload como texto simples, sem campos de esquema",
+        "Combine os tipos de entrada com os formatos especificados nas evidências.",
+        "Content Understanding pode extrair campos estruturados de documentos, imagens, áudio e vídeo usando esquemas."
+      ],
+      [
+        "ai901-q-0045",
+        "Mapeamento de campos de fatura",
+        "Armazene cada PDF como um anexo não indexado",
+        "Extraia totais de fatura, números de sinistro e datas como campos estruturados",
+        "Mantenha somente a primeira data encontrada no arquivo enviado",
+        "Nomeie os três valores necessários ao fluxo de sinistros.",
+        "A extração transforma documentos sem estrutura em campos estruturados."
+      ]
+    ]
+  ]
+]

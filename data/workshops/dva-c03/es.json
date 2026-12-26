@@ -1,0 +1,137 @@
+[
+  [
+    "Encolar el trabajo de etiquetas",
+    "El proceso de pago agota el tiempo de espera cuando el servicio de envíos está lento. Permite que el proceso de pago acepte el trabajo y que el equipo de etiquetas lo procese después.",
+    [
+      [
+        "dva3-q-0004",
+        "Traspaso desde el proceso de pago",
+        "Llamada síncrona a la API de etiquetas",
+        "Mensaje en una cola para el worker de etiquetas",
+        "Esperar la respuesta de la API de etiquetas",
+        "¿Qué puede aceptar el trabajo mientras la dependencia está lenta?",
+        "Una cola desacopla el proceso de pago de la creación de etiquetas, así que un servicio lento no retiene la solicitud del cliente."
+      ]
+    ]
+  ],
+  [
+    "Evitar cargos duplicados",
+    "Un consumidor tarda hasta 90 segundos en procesar cada mensaje. Mantenga el mensaje oculto durante ese tiempo para reducir el procesamiento simultáneo.",
+    [
+      [
+        "dva3-q-0005",
+        "Tiempo de espera de visibilidad",
+        "30 segundos",
+        "120 segundos",
+        "5 segundos",
+        "Compara este valor con los 90 segundos que dura el procesamiento.",
+        "El mensaje permanece oculto durante más tiempo que el procesamiento, lo que reduce las entregas duplicadas simultáneas."
+      ]
+    ]
+  ],
+  [
+    "Proteger las llamadas privadas al modelo",
+    "Una función de claims en subredes privadas debe invocar su modelo aprobado sin enviar tráfico por rutas públicas de Internet.",
+    [
+      [
+        "dva3-q-0001",
+        "Ruta de red al modelo",
+        "Ruta de gateway de Internet público",
+        "Endpoint de interfaz de Bedrock",
+        "Ruta de NAT gateway",
+        "Mantén la llamada al servicio dentro de la ruta de VPC.",
+        "Un endpoint de interfaz proporciona conectividad privada a las API de Bedrock compatibles sin gateway de Internet ni NAT."
+      ]
+    ]
+  ],
+  [
+    "Limitar los reintentos",
+    "Un proceso de inventario reintenta todo el lote cuando falla un mensaje. Limite el reprocesamiento y evite perder actualizaciones simultáneas de existencias.",
+    [
+      [
+        "dva3-q-0016",
+        "Respuesta ante un fallo por lotes",
+        "Marcar todos los mensajes como fallidos",
+        "Devolver solo los ID de los mensajes fallidos",
+        "Confirmar el mensaje fallido",
+        "¿Qué respuesta evita que los elementos exitosos del lote se vuelvan a ejecutar?",
+        "ReportBatchItemFailures identifica solo los mensajes fallidos para que no se reintenten los elementos exitosos."
+      ],
+      [
+        "dva3-q-0022",
+        "Regla de actualización de existencias",
+        "Establecer incondicionalmente el conteo solicitado",
+        "Actualización condicional respecto del conteo actual",
+        "Leer y luego sobrescribir sin una condición",
+        "¿Qué escritura puede detectar una actualización simultánea?",
+        "Una condición o actualización atómica evita que un cliente sobrescriba silenciosamente el cambio de otro."
+      ]
+    ]
+  ],
+  [
+    "Mantener el límite de la API",
+    "Una API de almacenamiento debe registrar el uso de claves para las auditorías y distribuir los reintentos cuando la base de datos limita las solicitudes del cliente.",
+    [
+      [
+        "dva3-q-0036",
+        "Auditoría del cifrado de objetos",
+        "Solo SSE-S3",
+        "SSE-KMS con una clave administrada por el cliente",
+        "Texto sin cifrar con registros de la aplicación",
+        "¿Qué opción permite controlar la clave y registrar su uso?",
+        "SSE-KMS con una clave administrada por el cliente admite el control mediante políticas de clave y registros de uso de claves en CloudTrail."
+      ],
+      [
+        "dva3-q-0007",
+        "Modo de reintento del SDK",
+        "Sin reintentos",
+        "Reintento estándar con espera exponencial y jitter",
+        "Reintentos fijos inmediatos",
+        "¿Cómo pueden evitar los intentos de reintento sincronizarse?",
+        "La espera exponencial con jitter distribuye la carga de reintentos. Los modos standard y adaptive del SDK la ofrecen."
+      ]
+    ]
+  ],
+  [
+    "Recuperar el flujo de pedidos",
+    "Recupere los pedidos fallidos, mantenga las llamadas a la base de datos fuera de Internet y evite registrar entradas confidenciales del modelo.",
+    [
+      [
+        "dva3-q-0008",
+        "Orquestación de pedidos",
+        "Un único handler síncrono de larga duración",
+        "Máquina de estados de Step Functions",
+        "Secuencia del lado del cliente sin seguimiento",
+        "¿Dónde se pueden observar cada paso y cada reintento?",
+        "Una máquina de estados modela los reintentos y las compensaciones de cada paso, y expone el historial de ejecución."
+      ],
+      [
+        "dva3-q-0015",
+        "Ruta de DynamoDB desde la VPC",
+        "Ruta pública a través de NAT",
+        "Gateway endpoint de DynamoDB",
+        "Ruta pública a través de un gateway de Internet",
+        "¿Puede este tráfico de base de datos mantenerse privado sin NAT?",
+        "Un gateway endpoint mantiene privado el tráfico de DynamoDB y evita cargos de NAT."
+      ],
+      [
+        "dva3-q-0018",
+        "Gestión de registros defectuosos del stream",
+        "Reintentar todo el shard indefinidamente",
+        "Dividir el lote con un límite de reintentos y un destino para fallos",
+        "Omitir todo el lote de inmediato",
+        "¿Cómo se puede aislar el registro fallido y continuar el avance?",
+        "Dividir el lote permite aislar un registro defectuoso, el límite de reintentos acota los intentos y un destino conserva los registros omitidos."
+      ],
+      [
+        "dva3-q-0003",
+        "Registro del payload de invocación",
+        "Almacenar todos los prompts y respuestas",
+        "Registrar solo metadatos operativos",
+        "Desactivar todos los registros de diagnóstico",
+        "Conserva el diagnóstico habitual sin almacenar payloads de clientes que no estén aprobados.",
+        "Los metadatos permiten resolver problemas habituales sin conservar el contenido original de los claims."
+      ]
+    ]
+  ]
+]

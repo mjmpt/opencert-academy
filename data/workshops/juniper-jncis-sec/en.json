@@ -1,0 +1,137 @@
+[
+  [
+    "IDP update staged but inactive",
+    "The maintenance job downloaded a new signature package, but the status output still shows the old database. Apply the staged update and confirm the active result.",
+    [
+      [
+        "jsec-q-0004",
+        "IDP package action",
+        "Repeat download and assume it is active",
+        "Run install and check install status",
+        "Delete the staged package",
+        "Use the install step after retrieval.",
+        "Download retrieves the package, while install applies staged content and status reports the result."
+      ]
+    ]
+  ],
+  [
+    "VPN traffic stops at the new subnet",
+    "IKE is up, but a newly added remote subnet cannot pass through the route-based VPN. Align the traffic selectors on both peers.",
+    [
+      [
+        "jsec-q-0015",
+        "Phase 2 traffic selectors",
+        "Change only the Phase 1 proposal",
+        "Include the new subnet in compatible selectors on both peers",
+        "Add the subnet to the local DNS search list",
+        "Compare the data SA's allowed address ranges.",
+        "Phase 2 selectors define address ranges allowed through an IPsec SA and must agree on both peers."
+      ]
+    ]
+  ],
+  [
+    "Remote access warns on certificate",
+    "A user sees a gateway certificate warning before authentication. Resolve the trust issue before restoring access.",
+    [
+      [
+        "jsec-q-0022",
+        "Client gateway trust decision",
+        "Tell the user to bypass validation",
+        "Validate the gateway certificate and investigate the warning",
+        "Disable certificate checks for all clients",
+        "Check the certificate before the user proceeds.",
+        "The client validates the gateway certificate before authentication, so investigate the warning first."
+      ]
+    ]
+  ],
+  [
+    "Inspect alternate-port application",
+    "An approved collaboration app uses an alternate TCP port. Inspect it by application identity, then confirm the permitting policy invokes IDP.",
+    [
+      [
+        "jsec-q-0001",
+        "Application identification method",
+        "Match only the standard destination port",
+        "Use predefined AppID signatures",
+        "Disable application identification on the policy",
+        "Choose signature-based application recognition.",
+        "AppID signatures can identify supported applications operating on nonstandard ports."
+      ],
+      [
+        "jsec-q-0007",
+        "Permitting policy inspection",
+        "Enable IDP only on the deny policy",
+        "Enable IDP application services on the allowing policy",
+        "Assume a matching signature enables inspection by itself",
+        "Attach inspection to the policy that permits transit traffic.",
+        "IDP application services must be enabled on the permitting security policy for matching traffic to be inspected."
+      ]
+    ]
+  ],
+  [
+    "Restore malware verdict handling",
+    "An SRX receives cloud verdicts, but the response is not applied consistently. Confirm the device is enrolled and the policy owns the enforcement action.",
+    [
+      [
+        "jsec-q-0032",
+        "ATP Cloud device registration",
+        "Register only the central log collector",
+        "List the SRX as an authorized firewall",
+        "Allow every unlisted firewall to submit files",
+        "Check the device list used for cloud exchange.",
+        "Only listed SRX firewalls can send files to the cloud and receive results."
+      ],
+      [
+        "jsec-q-0031",
+        "Verdict enforcement owner",
+        "Expect ATP Cloud to enforce the session directly",
+        "Configure the SRX policy action and logging",
+        "Use the verdict as a route metric",
+        "Keep enforcement and logging in the SRX policy.",
+        "ATP Cloud returns analysis evidence, while the SRX policy applies the configured action and logging."
+      ]
+    ]
+  ],
+  [
+    "Reopen branch access safely",
+    "A branch VPN carries a new application subnet, and its IDP policy needs current signatures. Prepare the data path and inspection in one controlled change, then verify both.",
+    [
+      [
+        "jsec-q-0019",
+        "Route-based VPN traffic policy",
+        "Assume tunnel routing bypasses security policy",
+        "Match and permit the intended flow in security policy",
+        "Permit all traffic from the tunnel zone",
+        "Keep the policy match aligned with the intended flow.",
+        "A route-based VPN selects the tunnel interface, but a security policy still regulates traffic."
+      ],
+      [
+        "jsec-q-0021",
+        "Missing IPsec data SA",
+        "Rebuild Phase 1 before checking Phase 2",
+        "Compare Phase 2 proposal, PFS, and selectors",
+        "Change the gateway address to the client subnet",
+        "IKE is established, so inspect the data SA negotiation.",
+        "With IKE established and no data SA, compare Phase 2 proposal, PFS, or traffic selectors."
+      ],
+      [
+        "jsec-q-0009",
+        "Running IDP policy verification",
+        "Check only the downloaded package timestamp",
+        "Check show security idp status",
+        "Use the IKE security association output",
+        "Verify the currently running IDP policy and status.",
+        "The IDP status command reports the running policy and IDP status."
+      ],
+      [
+        "jsec-q-0039",
+        "Security Intelligence enforcement evidence",
+        "Review only DNS cache size",
+        "Review processed session and action statistics",
+        "Treat a cloud verdict as proof of local action",
+        "Check device-side processing and action counts.",
+        "Security Intelligence statistics include processed sessions and action counts."
+      ]
+    ]
+  ]
+]

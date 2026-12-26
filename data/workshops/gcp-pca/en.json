@@ -1,0 +1,137 @@
+[
+  [
+    "Recover yesterday’s records",
+    "A Cloud SQL service stayed available, but an operator deleted rows yesterday. Restore the required point without treating high availability as backup.",
+    [
+      [
+        "pca-q-0009",
+        "Recovery source",
+        "HA failover only",
+        "point in time recovery backup",
+        "new empty replica",
+        "Use a recovery mechanism for logical mistakes.",
+        "Backups and PITR protect against accidental data changes."
+      ]
+    ]
+  ],
+  [
+    "Reduce noisy pages",
+    "On-call receives frequent alerts that do not affect customers. Tune the paging signal around user impact and the service objective.",
+    [
+      [
+        "pca-q-0071",
+        "Paging condition",
+        "every infrastructure warning pages",
+        "symptom and SLO based",
+        "page only after monthly report",
+        "Page on symptoms that show customer impact.",
+        "SLO based paging reduces noise while catching user impact."
+      ]
+    ]
+  ],
+  [
+    "Fix a database outage",
+    "Errors rose after a database connection change. Restore service first, then investigate the cause.",
+    [
+      [
+        "pca-q-0061",
+        "Immediate incident action",
+        "restart unrelated pods",
+        "revert recent change",
+        "wait for next maintenance window",
+        "Choose the first action that can reverse the known trigger.",
+        "Reverting the recent change is the initial mitigation."
+      ]
+    ]
+  ],
+  [
+    "Build a private service network",
+    "A central team owns network controls while application teams keep their projects. Internal VMs need outbound updates without public inbound exposure.",
+    [
+      [
+        "pca-q-0011",
+        "Project network model",
+        "separate unmanaged networks",
+        "Shared VPC",
+        "single project for every team",
+        "Centralize network ownership while projects retain workloads.",
+        "Shared VPC separates network administration from service projects."
+      ],
+      [
+        "pca-q-0026",
+        "VM update egress",
+        "public IP on each VM",
+        "Cloud NAT",
+        "inbound port forwarding",
+        "Provide outbound access without exposing the VM to inbound connections.",
+        "Cloud NAT supports outbound internet access without inbound exposure."
+      ]
+    ]
+  ],
+  [
+    "Control production image releases",
+    "The release team needs a gradual rollout and proof that only approved images run. Gate production on evidence for the tested artifact.",
+    [
+      [
+        "pca-q-0066",
+        "Deployment traffic step",
+        "send all traffic immediately",
+        "send 10 percent to candidate",
+        "send 90 percent to candidate",
+        "Start with a small share and verify the result.",
+        "Canary rollout shifts traffic gradually and can roll back on failure."
+      ],
+      [
+        "pca-q-0088",
+        "Image admission evidence",
+        "approval tied only to mutable tag",
+        "attestation for tested digest",
+        "skip evidence check after scan",
+        "Bind trusted test evidence to the exact image content.",
+        "Digest based attestation stays tied to the artifact even if a tag moves."
+      ]
+    ]
+  ],
+  [
+    "Prepare a resilient holiday service",
+    "A customer facing service must survive a zone loss, handle a known traffic peak, and provide useful incident evidence. Verify the design before the event.",
+    [
+      [
+        "pca-q-0006",
+        "Instance placement",
+        "single zone instance group",
+        "regional MIG across zones",
+        "manual single VM failover",
+        "Spread instances across zones and automate recovery.",
+        "Regional managed instance groups support zone resilience and autohealing."
+      ],
+      [
+        "pca-q-0007",
+        "Known peak capacity",
+        "wait only for reactive scaling",
+        "schedule capacity before sale",
+        "disable scaling during sale",
+        "Prepare for the known start time and retain reactive scaling.",
+        "Scheduled scaling prepares capacity for known peaks."
+      ],
+      [
+        "pca-q-0073",
+        "Request investigation",
+        "search only unstructured text",
+        "trace ID linked to logs",
+        "remove request identifiers",
+        "Follow one request across services.",
+        "Traces show path and timing, and trace IDs link related logs."
+      ],
+      [
+        "pca-q-0082",
+        "Failure readiness check",
+        "assume zone failover works",
+        "run a controlled game day",
+        "test only after outage",
+        "Exercise the failure path before customers depend on it.",
+        "Game days verify failure handling."
+      ]
+    ]
+  ]
+]

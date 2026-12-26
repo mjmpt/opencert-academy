@@ -1,0 +1,137 @@
+[
+  [
+    "Hak keputusan rilis",
+    "Rilis tertunda karena tim operasi dan pengembangan masing-masing mengira pihak lain telah menyetujui jadwal. Perbarui catatan tanggung jawab agar jadwal berikutnya memiliki satu pengambil keputusan yang bertanggung jawab dan serah terima yang tercatat.",
+    [
+      [
+        "pmp-q-0010",
+        "Penyetuju jadwal rilis",
+        "Operasi dan pengembangan sama-sama menyetujui",
+        "Tentukan satu penanggung jawab persetujuan rilis dan catat serah terimanya",
+        "Serahkan persetujuan kepada siapa pun yang tersedia",
+        "Telusuri awal serah terima yang gagal, lalu tetapkan hak pengambilan keputusan",
+        "Hak keputusan yang diberikan kepada satu orang menutup celah yang menyebabkan persetujuan bertentangan."
+      ]
+    ]
+  ],
+  [
+    "Rapikan antrean persetujuan",
+    "Tiket peluncuran menunggu tiga orang yang masing-masing mengira orang lain bertanggung jawab atas tinjauan akhir. Atur field peran agar persetujuan dapat dilanjutkan dengan tanggung jawab yang jelas.",
+    [
+      [
+        "pmp-q-0023",
+        "Pemilik keputusan akhir rilis",
+        "Product owner, tester, dan release manager berbagi persetujuan",
+        "Tetapkan keputusan rilis kepada satu pemilik yang disebutkan namanya",
+        "Hapus langkah persetujuan akhir",
+        "Pisahkan pemilik keputusan dari orang yang memberi masukan",
+        "Peran yang jelas mencegah persetujuan ganda dan menetapkan satu pengambil keputusan yang bertanggung jawab."
+      ]
+    ]
+  ],
+  [
+    "Klasifikasikan ulang keterlambatan pemasok",
+    "Pemasok melewati tanggal pengiriman yang telah disepakati dan kelonggaran jadwal tim semakin berkurang. Perbarui field pelacakan agar tim menangani dampak yang sedang terjadi dan menetapkan pemilik respons.",
+    [
+      [
+        "pmp-q-0188",
+        "Status pengiriman pemasok",
+        "Risiko mendatang: pengiriman mungkin terlambat",
+        "Masalah aktif: pengiriman terlambat dan memengaruhi jadwal",
+        "Tutup risiko karena pemasok memberikan perkiraan baru",
+        "Tentukan apakah peristiwanya sudah terjadi",
+        "Tanggal yang terlewat merupakan masalah saat ini, sehingga tim dapat menangani dampak nyatanya."
+      ]
+    ]
+  ],
+  [
+    "Susun ulang tinjauan risiko",
+    "Daftar risiko proyek terus bertambah, tetapi tim hanya membahasnya saat masalah terlihat. Atur dua kontrol agar pemilik meninjau paparan risiko secara berkala dan menjaga respons tetap mutakhir.",
+    [
+      [
+        "pmp-q-0193",
+        "Frekuensi tinjauan risiko",
+        "Bahas risiko hanya setelah insiden",
+        "Tetapkan jadwal tinjauan berulang dalam pendekatan manajemen risiko",
+        "Tinjau register sekali saat proyek dimulai",
+        "Pilih jadwal rutin yang berlanjut selama pelaksanaan",
+        "Jadwal yang ditetapkan mencegah tinjauan risiko bergantung pada ingatan atau insiden."
+      ],
+      [
+        "pmp-q-0197",
+        "Pemeliharaan register",
+        "Biarkan register inisiasi tidak berubah",
+        "Perbarui risiko, pemicu, pemilik, dan respons saat kondisi berubah",
+        "Ganti register dengan daftar insiden yang sudah selesai",
+        "Catat paparan saat ini, bukan hanya rencana awal",
+        "Register yang dipelihara mendukung pemantauan dan pengendalian seiring perubahan proyek."
+      ]
+    ]
+  ],
+  [
+    "Danai respons yang lebih kuat",
+    "Dua ancaman bersaing untuk mendapatkan dana respons yang terbatas. Tim memprioritaskan ancaman dengan kemungkinan lebih besar tanpa membandingkan paparannya. Catat perhitungannya dan tentukan cara memilih urutan respons.",
+    [
+      [
+        "pmp-q-0195",
+        "Nilai moneter harapan Ancaman A",
+        "0.3 x $200,000 = $45,000",
+        "0.3 x $200,000 = $60,000",
+        "0.3 x $200,000 = $200,000",
+        "Kalikan probabilitas dengan dampak untuk setiap ancaman",
+        "Nilai moneter harapan membandingkan probabilitas dan dampak, sehingga Ancaman A bernilai $60,000."
+      ],
+      [
+        "pmp-q-0194",
+        "Aturan prioritas respons",
+        "Danai ancaman dengan probabilitas tertinggi",
+        "Prioritaskan paparan yang telah dianalisis, termasuk probabilitas dan dampak",
+        "Bagi dana secara merata ke semua ancaman yang tercatat",
+        "Gunakan analisis paparan untuk membandingkan ancaman",
+        "Prioritas berdasarkan paparan yang dianalisis mengarahkan upaya respons ke risiko yang lebih besar."
+      ]
+    ]
+  ],
+  [
+    "Sesuaikan peluncuran di bangsal",
+    "Peluncuran sistem rumah sakit akan mengubah entri data pada shift malam, dan peraturan baru memengaruhi hasil kerja kuartal berikutnya. Atur empat kontrol proyek agar rencana perubahan mempertimbangkan orang dan kewajiban terkini sebelum pekerjaan dilanjutkan.",
+    [
+      [
+        "pmp-q-0207",
+        "Masukan kesiapan bangsal",
+        "Rencanakan tanggal pelatihan tanpa menilai budaya atau beban kerja bangsal",
+        "Nilai budaya bangsal dan evaluasi dampak alur kerja",
+        "Anggap rencana kesiapan yang sama cocok untuk setiap departemen",
+        "Mulailah dengan memahami dampak perubahan bagi orang yang menjalankan pekerjaan",
+        "Penilaian budaya dan dampak mengungkap tindakan dukungan yang perlu dimasukkan ke rencana peluncuran."
+      ],
+      [
+        "pmp-q-0208",
+        "Tindakan untuk dampak shift malam",
+        "Catat tambahan pekerjaan entri dan jangan mengambil tindakan",
+        "Tambahkan respons terencana untuk beban kerja shift malam yang telah dinilai",
+        "Pindahkan entri data shift malam ke tim tanpa penugasan",
+        "Ubah temuan dampak menjadi tindakan spesifik yang direncanakan",
+        "Evaluasi dampak harus menghasilkan tindakan untuk menangani beban yang teridentifikasi."
+      ],
+      [
+        "pmp-q-0213",
+        "Tinjauan perubahan regulasi",
+        "Biarkan backlog tetap seperti semula sampai pekerjaan saat ini selesai",
+        "Tinjau perubahan dan prioritaskan dampaknya terhadap backlog",
+        "Terapkan setiap perubahan yang diumumkan tanpa menilai dampak proyek",
+        "Nilai perubahan dan urutkan dampaknya pada pekerjaan yang direncanakan",
+        "Meninjau perubahan eksternal dan memprioritaskan dampaknya pada backlog menjaga relevansi proyek."
+      ],
+      [
+        "pmp-q-0030",
+        "Rencana pembaruan pemangku kepentingan",
+        "Kirim pembaruan yang sama kepada semua kelompok dengan jadwal yang sama",
+        "Sesuaikan kanal dan waktu dengan kebutuhan tiap kelompok yang telah dianalisis",
+        "Kirim pembaruan hanya kepada kelompok dengan pengaruh tertinggi",
+        "Gunakan analisis pemangku kepentingan untuk memilih pendekatan komunikasi",
+        "Komunikasi yang disesuaikan mencocokkan informasi dan waktu dengan kebutuhan pemangku kepentingan."
+      ]
+    ]
+  ]
+]

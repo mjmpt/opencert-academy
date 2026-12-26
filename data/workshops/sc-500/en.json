@@ -1,0 +1,137 @@
+[
+  [
+    "Admin activation",
+    "A privileged access review found standing admin access. Require eligible access and strong verification at activation.",
+    [
+      [
+        "sc500-q-0001",
+        "Assignment type",
+        "Permanent Global Administrator",
+        "PIM eligible assignment + Conditional Access authentication context (FIDO2 MFA)",
+        "PIM active assignment",
+        "Use just-in-time access for routine administration.",
+        "Eligible assignments remove standing privilege."
+      ]
+    ]
+  ],
+  [
+    "Unexpected consent",
+    "A staff member approved an unverified app. Contain its access in the tenant and preserve the ability to review the grant.",
+    [
+      [
+        "sc500-q-0002",
+        "Tenant app control",
+        "Leave service principal enabled",
+        "Disable service principal and remove OAuth grants",
+        "Delete the user's mailbox",
+        "Act on the tenant's service principal and its grants.",
+        "Disabling the app and removing grants revokes its delegated access."
+      ]
+    ]
+  ],
+  [
+    "Storage firewall",
+    "A VM in the same region receives 403 responses from a storage account. Restore the required private workload path without opening all networks.",
+    [
+      [
+        "sc500-q-0017",
+        "Network exception",
+        "Allow the VM public IP only",
+        "Add a VNet subnet rule or Private Endpoint",
+        "Set default action to Allow",
+        "Same-region traffic may use internal Azure IPs.",
+        "A VNet rule or private endpoint provides the intended network access."
+      ]
+    ]
+  ],
+  [
+    "Protect uploaded files",
+    "A document intake service scans uploads. Back-office readers must receive only clean files, while the security team retains scan events.",
+    [
+      [
+        "sc500-q-0018",
+        "Read authorization",
+        "Allow reads until an alert arrives",
+        "Use scan tags with Event Grid quarantine and an ABAC read condition",
+        "Delete every upload immediately",
+        "Make the read decision depend on the scan verdict.",
+        "The tag and ABAC condition can block reads until a clean verdict."
+      ],
+      [
+        "sc500-q-0019",
+        "Shared key policy",
+        "Permit account keys for legacy apps",
+        "Disable Shared Key access",
+        "Rotate the account key weekly",
+        "Keep storage authentication aligned with the Entra-only requirement.",
+        "Disabling Shared Key rejects key-authorized requests."
+      ]
+    ]
+  ],
+  [
+    "Harden the admin path",
+    "A subscription change must limit inbound remote access and preserve a safe rollout. Confirm the effective network rule before declaring the change ready.",
+    [
+      [
+        "sc500-q-0026",
+        "Central network control",
+        "Rely on each subnet NSG",
+        "Apply an AVNM security admin Deny rule",
+        "Add a local NSG Allow rule",
+        "Use a control evaluated before local NSG rules.",
+        "AVNM security admin rules can deny traffic despite local NSG allows."
+      ],
+      [
+        "sc500-q-0004",
+        "Policy rollout",
+        "Enforce immediately for every administrator",
+        "Use report-only and exclude break-glass accounts",
+        "Exclude all administrators permanently",
+        "Measure impact before enforcement and preserve emergency access.",
+        "Report-only logs impact without blocking sign-ins."
+      ]
+    ]
+  ],
+  [
+    "Secure service release",
+    "A release adds a new web workload and a production backup vault. Set controls that reduce exposure and protect recovery data, then verify the effective network policy.",
+    [
+      [
+        "sc500-q-0044",
+        "Registry tier",
+        "Basic",
+        "Premium",
+        "Standard",
+        "Choose a tier that supports private link and customer-managed keys.",
+        "ACR Premium supports Private Link and customer-managed keys."
+      ],
+      [
+        "sc500-q-0012",
+        "Backup deletion control",
+        "No vault lock",
+        "CanNotDelete lock",
+        "ReadOnly lock that blocks policy updates",
+        "Prevent deletion while allowing routine operational updates.",
+        "CanNotDelete blocks deletion while permitting operational writes."
+      ],
+      [
+        "sc500-q-0027",
+        "Traffic diagnosis",
+        "Check only the subnet rule",
+        "Run IP flow verify for the VM NIC and five-tuple",
+        "Open inbound access temporarily",
+        "Identify the winning rule for the specific packet.",
+        "IP flow verify reports the matching allow or deny rule."
+      ],
+      [
+        "sc500-q-0013",
+        "Deployment review",
+        "Scan templates after deployment",
+        "Scan IaC in the pull request with DevOps Security",
+        "Rely on manual review after release",
+        "Catch insecure templates before deployment.",
+        "DevOps Security can scan IaC in the pipeline before deployment."
+      ]
+    ]
+  ]
+]

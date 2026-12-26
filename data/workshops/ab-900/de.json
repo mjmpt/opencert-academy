@@ -1,0 +1,137 @@
+[
+  [
+    "Das Projekt-Team wiederherstellen",
+    "Ein neuer Analyst hat eine Microsoft 365-Lizenz, kann das Projekt-Team aber nicht öffnen. Der Site Owner bestätigt, dass der Analyst in der Mitgliedschaftsgruppe fehlt. Aktualisiere den Zugriffsdatensatz, damit der Analyst den genehmigten Projektzugriff erhält.",
+    [
+      [
+        "ab900-q-0028",
+        "Mitgliedschaft im Projekt-Team",
+        "Nur Lizenzzuweisung",
+        "Den Analysten zur vom Owner genehmigten Mitgliedschaftsgruppe hinzufügen",
+        "Administratorzugriff auf den Tenant gewähren",
+        "Produktberechtigung vom Zugriff auf diese Ressource unterscheiden",
+        "Die Lizenz ermöglicht berechtigte Dienste. Die genehmigte Mitgliedschaft gewährt Zugriff auf dieses Team."
+      ]
+    ]
+  ],
+  [
+    "Den Grund für die blockierte Anmeldung finden",
+    "Ein Benutzer berichtet, dass nach einer MFA-Abfrage die Anmeldung blockiert wurde. Bevor du die Richtlinie änderst, stelle die Untersuchungsansicht so ein, dass das Ergebnis dieses Anmeldeversuchs angezeigt wird.",
+    [
+      [
+        "ab900-q-0034",
+        "Quelle für die Anmeldeuntersuchung",
+        "Lizenzseite des Benutzers",
+        "Microsoft Entra-Anmeldeereignis mit Details zu Conditional Access",
+        "Mitgliedschaftsbericht der SharePoint-Site",
+        "Den Datensatz für den konkreten Authentifizierungsversuch öffnen",
+        "Das Anmeldeereignis zeigt Authentifizierungs- und Conditional Access-Details für diesen Versuch."
+      ]
+    ]
+  ],
+  [
+    "Den Umgang mit Dokumenten richtig festlegen",
+    "Eine für Records zuständige Person muss ein vertrauliches Dokument gemäß einem genehmigten Zeitplan aufbewahren. Der aktuelle Datensatz verwendet eine Kontrolle für beide Anforderungen. Lege die Felder für Umgang und Aufbewahrung unabhängig voneinander fest.",
+    [
+      [
+        "ab900-q-0037",
+        "Umgang mit vertraulichen Informationen",
+        "Kein Label verwenden, den Ordnernamen als Hinweis nutzen",
+        "Das genehmigte Sensitivity Label anwenden",
+        "Die Aufbewahrungsdauer als Sensitivity Label festlegen",
+        "Die Kontrolle verwenden, die den Umgang mit dem Dokument kennzeichnet",
+        "Ein Sensitivity Label kennzeichnet, wie mit dem Dokument umzugehen ist."
+      ]
+    ]
+  ],
+  [
+    "Den Freigabealarm abstimmen",
+    "Eine DLP-Regel markiert Berichte, die mit genehmigten Auditoren geteilt wurden. Die verantwortliche Person möchte weniger Fehlzuordnungen und zugleich die Kontrolle behalten. Aktualisiere die beiden Prüffelder der Regel vor der nächsten Richtlinienauswertung.",
+    [
+      [
+        "ab900-q-0012",
+        "Prüfung des DLP-Geltungsbereichs",
+        "Alle aktuellen Treffer ungeprüft beibehalten",
+        "Regelbedingungen und geschäftlichen Kontext prüfen und dann den Geltungsbereich abstimmen",
+        "Die Richtlinie für jede externe Freigabe deaktivieren",
+        "Prüfen, warum die genehmigte Freigabe einen Treffer erzeugt hat, bevor du die Regel anpasst",
+        "Die Prüfung der Bedingungen und des Kontexts kann Fehlalarme verringern, ohne die Kontrolle aufzugeben."
+      ],
+      [
+        "ab900-q-0017",
+        "Bewertung des Alarms",
+        "Jeden Treffer als bestätigten Verstoß behandeln",
+        "Den Alarmkontext anhand des konfigurierten Reaktionsablaufs bewerten",
+        "Den Alarm löschen, weil der Benutzer ihm widerspricht",
+        "Den Alarm als zu prüfenden Treffer behandeln, nicht als abschließende Feststellung",
+        "Ein DLP-Alarm dokumentiert einen Regel-Treffer und muss im Kontext geprüft werden."
+      ]
+    ]
+  ],
+  [
+    "Einen verwalteten Policy-Agent vorbereiten",
+    "Ein Team möchte einen Agent, der Antworten aus aktuellen internen Anweisungen liefert. Bevor er geteilt wird, lege die Zuständigkeit fest und prüfe ihn mit Benutzern, die unterschiedliche Quellenberechtigungen haben.",
+    [
+      [
+        "ab900-q-0048",
+        "Wissensquellen und Zuständigkeit des Agents",
+        "Eine nicht verwaltete Kopie aller Unternehmensdateien verwenden",
+        "Genehmigte Wissensquellen mit benannter Zuständigkeit und Änderungsprüfung verwenden",
+        "Dem Autor des Agents erlauben, ohne Prüfung beliebige Quellen hinzuzufügen",
+        "Eine verantwortliche Person und eine kontrollierte Wissensquelle festlegen",
+        "Ein verwalteter Agent benötigt genehmigte Wissensquellen, eine zuständige Person, definierte Benutzer und eine Prüfung von Änderungen."
+      ],
+      [
+        "ab900-q-0052",
+        "Zugriffstest vor der Bereitstellung",
+        "Nur als Autor mit vollständigem Quellzugriff testen",
+        "Mit repräsentativen Benutzern testen, die unterschiedliche Quellenberechtigungen haben",
+        "Benutzertests überspringen und den Zugriff aus dem Prompt ableiten",
+        "Benutzer mit unterschiedlichen Berechtigungen in den Test einbeziehen",
+        "Repräsentative Tests prüfen Antwortqualität und Grenzen des Quellenzugriffs."
+      ]
+    ]
+  ],
+  [
+    "Den Rollout eines begrenzten Agents freigeben",
+    "Eine Abteilung beantragt einen Agent für Richtlinienauskünfte und rechnet mit regelmäßiger Nutzung. Im Freigabepaket fehlen Zielgruppenbegrenzungen und Nachweise zur Nutzung. Ergänze vor dem Änderungsfenster vier Prüfeinstellungen zu Governance und Nutzung.",
+    [
+      [
+        "ab900-q-0041",
+        "Prüfung des Datenschutzes",
+        "DLP, Labels und Audit als austauschbare Kontrollen behandeln",
+        "Jede Kontrolle für ihren Zweck einsetzen und die Berechtigungen weiterhin prüfen",
+        "Für jedes Datenrisiko ausschließlich auf Berechtigungen setzen",
+        "Jede Kontrolle ihrem Zweck zuordnen und den Ressourcenzugriff prüfen",
+        "DLP, Sensitivity Labels, Audit und Berechtigungen haben unterschiedliche Zwecke und Geltungsbereiche."
+      ],
+      [
+        "ab900-q-0026",
+        "Zugriff auf verbundene Quellen",
+        "Annehmen, dass das Öffnen des Agents Zugriff auf die Bibliothek gewährt",
+        "Benutzerberechtigungen und den Geltungsbereich der konfigurierten Verbindung prüfen",
+        "Die Quellbibliothek für alle Benutzer freigeben",
+        "Den Zugriff auf den Agent und auf seine Quelle getrennt prüfen",
+        "Die Verfügbarkeit des Agents und die Berechtigung für Quellinhalte sind getrennte Prüfungen."
+      ],
+      [
+        "ab900-q-0023",
+        "Messung der Nutzung",
+        "Zugewiesene Lizenzen als aktive Nutzung zählen",
+        "Den Copilot-Nutzungsbericht auf Aktivität und App-Nutzung prüfen",
+        "Genehmigungsanfragen für Agents als Nutzungszahlen verwenden",
+        "Einen Bericht wählen, der Aktivität statt Berechtigungen erfasst",
+        "Der Nutzungsbericht liefert Kennzahlen zur Einführung und App-Aktivität aktivierter Benutzer."
+      ],
+      [
+        "ab900-q-0027",
+        "Ort der Agent-Analyse",
+        "Für alle Governance- und Verbrauchsansichten ein einziges Admin Center verwenden",
+        "Das Microsoft 365 Admin Center für Governance und Power Platform für Verbrauchsanalysen verwenden",
+        "Anmeldeprotokolle für Agent-Kapazität und Governance verwenden",
+        "Jede Frage an die Admin-Ansicht richten, die diese Daten verwaltet",
+        "Governance- und Verbrauchsanalysen stehen in den jeweils zuständigen Admin Centern zur Verfügung."
+      ]
+    ]
+  ]
+]

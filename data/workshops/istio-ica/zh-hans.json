@@ -1,0 +1,137 @@
+[
+  [
+    "恢复 catalog 路由",
+    "修改路由后，catalog 端点不再响应。请恢复有效的服务目标，并确认配置的路由可以到达该服务。",
+    [
+      [
+        "ica-q-0021",
+        "VirtualService 目标",
+        "catalog-v2.shop.svc.cluster.local",
+        "catalog.shop.svc.cluster.local",
+        "catalog-gateway.istio-system.svc.cluster.local",
+        "检查边缘监听器之后由哪个对象选择 Kubernetes Service。",
+        "VirtualService 将路由绑定到 gateway，并选择目标 Service。"
+      ]
+    ]
+  ],
+  [
+    "将测试 namespace 纳入 ambient",
+    "新建的测试 namespace 已安装 ambient 组件，但其中的工作负载尚未进入 ambient 数据平面。请纳入该 namespace，并确认预期的 Layer 4 基线。",
+    [
+      [
+        "ica-q-0007",
+        "Namespace 纳入标签",
+        "istio-injection=enabled",
+        "istio.io/dataplane-mode=ambient",
+        "istio.io/rev=stable",
+        "使用 ambient 工作负载文档规定的 namespace 选择方式。",
+        "ambient 标签会明确选择进入 ambient mode 的 namespace 工作负载。"
+      ]
+    ]
+  ],
+  [
+    "查找缺失的路由",
+    "一位客户端报告其路由表中没有 inventory 路径，但其他客户端正常。修改共享配置前，请检查受影响代理已安装的路由。",
+    [
+      [
+        "ica-q-0069",
+        "代理检查命令",
+        "istioctl proxy-config clusters",
+        "istioctl proxy-config routes",
+        "istioctl proxy-status",
+        "检查包含 HTTP 路由条目的代理视图。",
+        "routes 视图会显示所选 Envoy 是否有匹配路由。"
+      ]
+    ]
+  ],
+  [
+    "规划 control plane 安装",
+    "平台团队准备在新 namespace 中使用 Helm 安装。先建立基础资源，再等待 control plane release 就绪。",
+    [
+      [
+        "ica-q-0003",
+        "首个 Helm release",
+        "istiod",
+        "istio-base",
+        "istio-cni",
+        "先安装提供共享资源和 CRD 的 chart。",
+        "base chart 提供后续 Istio 组件所需的资源。"
+      ],
+      [
+        "ica-q-0004",
+        "Control plane release",
+        "istio-base，不等待就绪",
+        "istiod，启用 Helm wait",
+        "ztunnel，启用 Helm wait",
+        "base release 完成后，安装 discovery chart 并等待就绪。",
+        "discovery chart 会安装 istiod release，Helm wait 会检查其就绪状态。"
+      ]
+    ]
+  ],
+  [
+    "迁移少量 canary 工作负载",
+    "团队希望在完成升级前，先用少量工作负载评估新的 control plane。迁移期间请保持现有 control plane 可用。",
+    [
+      [
+        "ica-q-0016",
+        "升级策略",
+        "原位替换当前 control plane",
+        "让 canary control plane 与当前版本并行运行",
+        "测试前移除当前 control plane",
+        "选择能让指定工作负载先测试新版本的方案。",
+        "canary 会与现有 control plane 并行运行以供评估。"
+      ],
+      [
+        "ica-q-0017",
+        "工作负载代理迁移",
+        "修改 namespace 标签，并保持现有 Pod 运行",
+        "按文档重启工作负载以使用所选 revision",
+        "重启工作负载前删除旧 control plane",
+        "现有 Pod 在重新创建前会继续关联原代理。",
+        "重启工作负载后，新 Pod 才会使用所选 revision。"
+      ]
+    ]
+  ],
+  [
+    "发布 payment 服务",
+    "payment 服务正在迁移到 ambient mode，需要 HTTP 授权和渐进式版本发布。应用 Pod 不安装 sidecar，并保持稳定版本的容量。",
+    [
+      [
+        "ica-q-0006",
+        "Ambient Layer 7 组件",
+        "为每个应用 Pod 添加 sidecar",
+        "关联 waypoint 以启用 Layer 7 功能",
+        "仅使用 ztunnel 处理 HTTP 授权",
+        "选择在应用 Pod 之外处理 Layer 7 流量的 ambient 组件。",
+        "Waypoint 在 Pod 外为 ambient 工作负载提供 Layer 7 功能。"
+      ],
+      [
+        "ica-q-0026",
+        "Canary subset 引用",
+        "路由到未匹配任何声明的 canary-blue subset",
+        "路由到由工作负载标签定义的 canary subset",
+        "路由到 stable subset，但选择 canary 标签",
+        "使路由名称与 DestinationRule 中的声明一致。",
+        "路由 subset 必须匹配已声明的 subset，其 selector 用于标识候选 Pod。"
+      ],
+      [
+        "ica-q-0028",
+        "Stable 与 canary 权重 (canary ≤ 10%, > 0%)",
+        "Stable 0，canary 100",
+        "Stable 90，canary 10",
+        "Stable 10，canary 90",
+        "先给候选版本分配少量流量，同时让大部分流量继续进入 stable。",
+        "加权目标用于表示请求的相对分配比例。"
+      ],
+      [
+        "ica-q-0035",
+        "路由规则顺序",
+        "宽泛兜底规则在 canary 专用匹配之前",
+        "canary 专用匹配在 stable 兜底规则之前",
+        "stable 兜底规则排在所有具体匹配之前",
+        "Istio 按顺序评估 HTTP 路由规则。",
+        "将具体规则放在前面，可避免宽泛匹配先接管这些请求。"
+      ]
+    ]
+  ]
+]

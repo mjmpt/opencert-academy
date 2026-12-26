@@ -65,6 +65,12 @@ func LoadExams(root string, ids []string) (*Library, error) {
 	if err := yaml.Unmarshal(raw, &lib.Registry); err != nil {
 		return nil, fmt.Errorf("exam registry: %w", err)
 	}
+	// A file-level verification date applies only to its own entries.
+	for i := range lib.Registry.Exams {
+		if lib.Registry.Exams[i].Checked == "" {
+			lib.Registry.Exams[i].Checked = lib.Registry.Checked
+		}
+	}
 	// More exams may live in data/exams/*.yaml, one file per exam or vendor,
 	// each with the same top-level "exams:" list. Files load in name order.
 	extra, _ := filepath.Glob(filepath.Join(root, "data", "exams", "*.yaml"))
@@ -79,6 +85,9 @@ func LoadExams(root string, ids []string) (*Library, error) {
 			return nil, fmt.Errorf("exam registry %s: %w", filepath.Base(f), err)
 		}
 		for _, e := range part.Exams {
+			if e.Checked == "" {
+				e.Checked = part.Checked
+			}
 			for _, have := range lib.Registry.Exams {
 				if have.ID == e.ID {
 					return nil, fmt.Errorf("exam registry %s: exam %q is defined twice", filepath.Base(f), e.ID)

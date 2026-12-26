@@ -1,0 +1,137 @@
+[
+  [
+    "runtime を更新する",
+    "ノートブックの所有者が、スケジュールされたデータ確認の前に workspace の既定 Environment を変更しました。次の実行でも古い library が使われます。承認済み Environment が実行に反映されるようにしてください。",
+    [
+      [
+        "dp700-q-0001",
+        "Notebook session",
+        "既存の Spark session を再利用する",
+        "Workspace default を使って新しい session を開始する",
+        "古い Environment に固定する",
+        "実行中の session が変更後の既定値を引き継げるか確認してください。",
+        "Workspace default を使った新しい session には workspace の設定が反映されます。"
+      ]
+    ]
+  ],
+  [
+    "SQL アクセスを復旧する",
+    "アナリストは SQL endpoint 経由で curated Lakehouse table を照会できますが、ノートブックから raw file を開けません。必要な照会を可能にしつつ、アクセスを SQL のみに保ってください。",
+    [
+      [
+        "dp700-q-0014",
+        "OneLake ReadAll",
+        "有効",
+        "無効",
+        "アナリストに ReadAll を付与する",
+        "ファイルへの直接アクセスと SQL endpoint のアクセスを分けてください。",
+        "ReadData を許可すると SQL endpoint で照会できます。ReadAll を未選択のままにすると、ファイルを直接読み取れません。"
+      ]
+    ]
+  ],
+  [
+    "修正可能な schema error の再試行を止める",
+    "source の field 名が変更され、target の mapping が一致しなくなったため、夜間 copy が失敗します。pipeline は同じ失敗を再試行して capacity を浪費しています。適切に対処してください。",
+    [
+      [
+        "dp700-q-0047",
+        "Copy activity の retry policy",
+        "UserError を 10 回再試行する",
+        "mapping を修正し、一時的な error に限って回数を制限して再試行する",
+        "UserError を 1 分ごとに再試行する",
+        "列が見つからない問題は、時間が経っても解消しません。",
+        "mapping を修正すれば確定的な error は解消します。回数を制限した再試行は一時的な失敗に適しています。"
+      ]
+    ]
+  ],
+  [
+    "cloud refresh を gateway の障害から切り離す",
+    "オンプレミスの参照データを読む query が含まれているため、ローカル gateway の再起動時に cloud dataflow の refresh も失敗するようになりました。ローカル抽出を維持しながら、cloud refresh を独立させてください。",
+    [
+      [
+        "dp700-q-0048",
+        "Dataflow の構成",
+        "cloud query とオンプレミス query を 1 つの dataflow に置く",
+        "オンプレミスの抽出を別の dataflow に移す",
+        "すべての cloud query を gateway 経由にする",
+        "ローカル gateway に依存する query を切り離してください。",
+        "オンプレミス dataflow を分けると、gateway の障害が cloud query を妨げません。"
+      ],
+      [
+        "dp700-q-0049",
+        "失敗した refresh の診断",
+        "実行の詳細を破棄する",
+        "Recent runs から Mashup engine log をダウンロードする",
+        "再試行回数を 20 に増やす",
+        "失敗した実行が参照可能な間に engine trace を取得してください。",
+        "Recent runs では保持期間中に詳細な Mashup log を取得できます。"
+      ]
+    ]
+  ],
+  [
+    "定義を安全に昇格する",
+    "Warehouse と Lakehouse の開発変更を、Production の行データを置き換えずに Test へ移します。共有の環境設定を再利用し、Production の binding を確認してください。",
+    [
+      [
+        "dp700-q-0010",
+        "Deployment pipeline のデータ動作",
+        "Development の table 行を Test にコピーする",
+        "OneLake の table data をコピーせずに定義を昇格する",
+        "Development の行を Production に merge する",
+        "各 stage の基盤データを分けたまま item の定義を昇格してください。",
+        "Deployment pipeline は OneLake の table data をコピーせずに定義と schema を昇格します。"
+      ],
+      [
+        "dp700-q-0011",
+        "環境設定",
+        "各 item の endpoint と Lakehouse 名を編集する",
+        "variable library の workspace value set を使う",
+        "Development に Production の値を直接記述する",
+        "workspace ごとに異なる値を一元管理してください。",
+        "各 workspace の value set を選ぶと、参照する item に環境値が適用されます。"
+      ]
+    ]
+  ],
+  [
+    "streaming analytics の経路を安定させる",
+    "デバイスの firmware 更新で JSON field 名が変わりました。live table の測定値が null になり、運用担当者には継続的な threshold alert が必要です。また、小さな file が多く dashboard の応答が遅くなっています。運用経路全体を復旧してください。",
+    [
+      [
+        "dp700-q-0052",
+        "Eventhouse の JSON mapping",
+        "readingKwh への mapping を維持する",
+        "energyKwh を destination column に mapping する",
+        "destination column を削除する",
+        "入力 property 名と設定済み JSON path を比較してください。",
+        "ingestion mapping を更新すると、名前が変わった field から値を取得できます。"
+      ],
+      [
+        "dp700-q-0020",
+        "Pipeline trigger",
+        "10 分ごとに storage を確認する",
+        "一致する file 作成 event を trigger にする",
+        "毎日正午に 1 回実行する",
+        "何も到着していない時間に確認するのではなく、到着 event に応答してください。",
+        "event trigger は一致する file 作成時に実行され、待機中の polling を避けられます。"
+      ],
+      [
+        "dp700-q-0054",
+        "Delta file の保守",
+        "小さい file を圧縮せずに残す",
+        "OPTIMIZE を実行し、serving table に VORDER を追加する",
+        "毎時 VACUUM を実行する",
+        "小さい file をまとめ、読み取り中心の serving layer を調整してください。",
+        "OPTIMIZE は file を圧縮し、VORDER は読み取り向けの layout を改善します。"
+      ],
+      [
+        "dp700-q-0057",
+        "Fact と dimension の join",
+        "両方の table を shuffle し、行ごとに Python UDF を使う",
+        "小さい dimension を broadcast し、native Spark SQL function を使う",
+        "大きい fact table を broadcast し、UDF を維持する",
+        "大きい側の shuffle を減らし、行ごとの Python serialization を避けてください。",
+        "小さい dimension を broadcast すると fact の shuffle を避けられます。native function は Python による行単位の処理なしで実行されます。"
+      ]
+    ]
+  ]
+]

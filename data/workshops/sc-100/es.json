@@ -1,0 +1,137 @@
+[
+  [
+    "Proteger el almacén de recuperación",
+    "Una solicitud de cambio propone una configuración de recuperación más segura para las cargas de trabajo de producción. Conserva los puntos de recuperación si se pone en peligro una cuenta con privilegios.",
+    [
+      [
+        "sc100-q-0002",
+        "Inmutabilidad del almacén",
+        "Desbloqueado",
+        "Bloqueado",
+        "Deshabilitado",
+        "Comprueba qué estado impide reducir la retención.",
+        "Un almacén inmutable bloqueado impide cambiar la retención y eliminar puntos de recuperación."
+      ]
+    ]
+  ],
+  [
+    "Bloquear las IP públicas en Corp",
+    "Se está incorporando una nueva suscripción Corp. El control debe aplicarse a las suscripciones futuras y rechazar la creación de IP públicas durante la implementación.",
+    [
+      [
+        "sc100-q-0011",
+        "Efecto de la directiva",
+        "Audit",
+        "Deny",
+        "Append",
+        "Elige el efecto que rechaza una implementación no conforme.",
+        "Una directiva Deny heredada del grupo de administración Corp bloquea la creación de IP públicas."
+      ]
+    ]
+  ],
+  [
+    "Enrutar el enriquecimiento de incidentes",
+    "Un incidente de gravedad alta necesita una persona responsable y contexto de inteligencia sobre amenazas antes de que un analista revise una solicitud para bloquear el firewall.",
+    [
+      [
+        "sc100-q-0016",
+        "Flujo de trabajo del incidente",
+        "Solo playbook",
+        "Regla de automatización y luego playbook",
+        "Consulta de workbook",
+        "Separa las actualizaciones rápidas del incidente del enriquecimiento externo y la aprobación.",
+        "Las reglas de automatización gestionan la asignación y el etiquetado, mientras que un playbook de Logic Apps puede enriquecer el incidente y solicitar aprobación."
+      ]
+    ]
+  ],
+  [
+    "Preparar la recuperación con privilegios",
+    "El equipo del tenant elimina el acceso permanente de administración. Aun así, debe poder recuperar el servicio durante una interrupción de Conditional Access.",
+    [
+      [
+        "sc100-q-0023",
+        "Asignación de administración",
+        "Asignación activa permanente",
+        "Asignación apta de PIM",
+        "Sin cuentas de emergencia",
+        "Usa privilegios justo a tiempo y conserva una vía de emergencia probada.",
+        "Las asignaciones aptas de PIM reducen el acceso permanente, y dos cuentas de emergencia solo en la nube permiten la recuperación."
+      ],
+      [
+        "sc100-q-0025",
+        "Estación de trabajo de administración",
+        "Portátil estándar con una VM de administración",
+        "PAW dedicada y reforzada con WDAC",
+        "Quiosco compartido con el portal de administración",
+        "Mantén el host en el mismo nivel de confianza o en uno superior al de su sesión de administración.",
+        "La administración de Tier 0 requiere hardware PAW dedicado y reforzado, no un host de menor confianza."
+      ]
+    ]
+  ],
+  [
+    "Proteger la implementación de la UE",
+    "Un equipo regulado necesita limitar las implementaciones a regiones de la UE y asegurarse de que los nuevos almacenes envíen eventos de auditoría a la supervisión central.",
+    [
+      [
+        "sc100-q-0028",
+        "Control de regiones",
+        "Auditar ubicaciones fuera de la UE",
+        "Denegar ubicaciones fuera de la UE",
+        "DeployIfNotExists para ubicaciones fuera de la UE",
+        "Usa un control de admisión que detenga la implementación.",
+        "Deny bloquea las implementaciones fuera de la UE cuando se envían los recursos."
+      ],
+      [
+        "sc100-q-0029",
+        "Línea base de invitados",
+        "Solo auditoría",
+        "Auditoría y aplicación de Machine Configuration",
+        "Deshabilitar Azure Policy",
+        "Usa la función que evalúa la configuración dentro de los sistemas invitados Windows y Linux.",
+        "Machine Configuration amplía Azure Policy para auditar y aplicar líneas base del sistema operativo invitado."
+      ]
+    ]
+  ],
+  [
+    "Reforzar el servicio público",
+    "Un portal de clientes está expuesto mediante Front Door. El equipo debe impedir el acceso directo al origen y permitir que el almacenamiento solo sea accesible por rutas de red privadas.",
+    [
+      [
+        "sc100-q-0040",
+        "Entrada al origen",
+        "Permitir todo el tráfico de servicios de Azure",
+        "Permitir la etiqueta de servicio backend de Front Door y validar FDID del tenant",
+        "Permitir cualquier etiqueta de servicio backend de Front Door",
+        "Restringe tanto la ruta del servicio como la identidad del tenant.",
+        "La etiqueta de servicio backend junto con el encabezado FDID específico del tenant impide el acceso directo y la elusión mediante Front Door de otro tenant."
+      ],
+      [
+        "sc100-q-0045",
+        "Acceso al almacenamiento",
+        "Endpoint público con una lista de permitidos amplia",
+        "Private Endpoint en la VNet de la carga de trabajo",
+        "Service Endpoint para cada cuenta de almacenamiento",
+        "Elige una dirección privada vinculada a este recurso de almacenamiento.",
+        "Un Private Endpoint asigna una IP privada de VNet al recurso de almacenamiento específico y limita su accesibilidad externa."
+      ],
+      [
+        "sc100-q-0031",
+        "Plan de postura de seguridad",
+        "Solo CSPM básico",
+        "Defender CSPM",
+        "Antivirus para endpoints",
+        "El requisito incluye análisis sin agente y análisis de rutas de ataque.",
+        "Defender CSPM agrega análisis sin agente, rutas de ataque y capacidades de postura que tienen en cuenta los datos."
+      ],
+      [
+        "sc100-q-0020",
+        "Revocación de sesión",
+        "Esperar a que caduque el token",
+        "Continuous Access Evaluation",
+        "Aumentar la duración del token",
+        "Elige el control que responde a eventos críticos de la cuenta.",
+        "Continuous Access Evaluation puede responder a eventos de restablecimiento de contraseña y deshabilitación de cuenta."
+      ]
+    ]
+  ]
+]

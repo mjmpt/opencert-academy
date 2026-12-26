@@ -1,0 +1,137 @@
+[
+  [
+    "Dimensione o portal para as festas de fim de ano",
+    "O tráfego de dezembro sobrecarrega servidores de capacidade fixa, que ficam ociosos na maior parte do ano. Configure a camada web para acompanhar a demanda.",
+    [
+      [
+        "sap-q-0001",
+        "Capacidade da camada web",
+        "Servidores fixos dimensionados para o pico",
+        "Camada stateless atrás de load balancer com capacidade elástica",
+        "Um único servidor superdimensionado",
+        "O que pode aumentar durante o pico e reduzir a capacidade depois?",
+        "Camadas stateless elásticas aumentam a capacidade nos picos e a reduzem depois."
+      ]
+    ]
+  ],
+  [
+    "Restaure o serviço regional",
+    "O portal precisa resistir à indisponibilidade de uma zona e atingir uma meta de recuperação testada em outra região, sem duplicar a produção permanentemente.",
+    [
+      [
+        "sap-q-0003",
+        "Resiliência a falhas de zona",
+        "Implantação em uma única zona",
+        "Posicionamento em várias AZs",
+        "Reconstrução manual na zona com falha",
+        "Qual arquitetura lida com a falha de uma zona sem reconstrução manual?",
+        "O posicionamento em várias AZs lida com a falha de uma zona. Templates e backups testados permitem reconstruir a região dentro do prazo."
+      ]
+    ]
+  ],
+  [
+    "Encontre os alertas ausentes",
+    "A análise de uma interrupção identificou falta de alertas, uma alteração manual arriscada e nenhuma revisão de aprendizado. Atribua o modelo operacional que resolve essas lacunas.",
+    [
+      [
+        "sap-q-0002",
+        "Responsável pela melhoria após incidentes",
+        "Otimização de Custos",
+        "Excelência Operacional",
+        "Sustentabilidade",
+        "Qual pilar é responsável pelo monitoramento, por mudanças reversíveis e pelo aprendizado com incidentes?",
+        "Excelência Operacional abrange monitoramento, pequenas mudanças reversíveis e aprendizado com eventos operacionais."
+      ]
+    ]
+  ],
+  [
+    "Teste a recuperação de pagamentos",
+    "As restaurações noturnas levam nove horas. O processamento de pagamentos precisa se recuperar em até quatro horas, com perda máxima de dados de quinze minutos. Planeje o ambiente de espera e comprove que ele atende aos dois limites.",
+    [
+      [
+        "sap-q-0086",
+        "Estratégia de recuperação",
+        "Manter somente o backup noturno",
+        "Manter um warm standby com dados replicados",
+        "Criar snapshots semanais",
+        "Compare o intervalo dos backups com a perda aceitável.",
+        "Somente um backup noturno deixa um intervalo maior que os quinze minutos permitidos."
+      ],
+      [
+        "sap-q-0087",
+        "Runbook de recuperação",
+        "Estimar a recuperação com base em um diagrama",
+        "Medir o atraso da replicação e cronometrar um teste de promoção",
+        "Verificar apenas se há snapshots",
+        "Teste os dois objetivos de recuperação.",
+        "O atraso medido e um failover cronometrado fornecem evidências para os dois limites."
+      ]
+    ]
+  ],
+  [
+    "Proteja o processamento de faturas",
+    "Uma aplicação extrai campos de faturas digitalizadas. Somente a camada da aplicação pode acessar o banco de dados. Encaminhe os resultados incertos a um contador.",
+    [
+      [
+        "sap-q-0028",
+        "Regra de entrada do banco de dados",
+        "Aceitar qualquer origem da VPC",
+        "Permitir o security group da aplicação na porta do banco de dados",
+        "Permitir toda a internet na porta do banco de dados",
+        "Restrinja a origem à camada prevista.",
+        "Referenciar o security group da aplicação limita as conexões ao banco de dados à camada prevista."
+      ],
+      [
+        "sap-q-0006",
+        "Extração de faturas",
+        "Digitação manual de todas as faturas",
+        "Extrair os campos principais e encaminhar itens com baixa confiança para revisão",
+        "Aceitar todos os campos extraídos sem revisão",
+        "Como a equipe pode reduzir a digitação e identificar valores incertos?",
+        "A extração de documentos retorna campos estruturados, e a revisão baseada em confiança sinaliza valores incertos."
+      ]
+    ]
+  ],
+  [
+    "Modernize a entrada de pedidos",
+    "Uma mudança precisa eliminar o processamento duplicado de pedidos, manter instâncias web substituíveis e mostrar a integridade dos serviços durante uma implantação gradual.",
+    [
+      [
+        "sap-q-0004",
+        "Entrada de pedidos",
+        "Polling direto sem deduplicação",
+        "Fila com consumidor idempotente e dead letter queue",
+        "Fluxo síncrono único com novas tentativas compartilhadas",
+        "Qual arquitetura lida com reentregas e isola falhas repetidas?",
+        "Uma fila desacopla a entrada, a idempotência torna seguras as reentregas e uma dead letter queue isola falhas repetidas."
+      ],
+      [
+        "sap-q-0005",
+        "Armazenamento de sessões e uploads",
+        "Discos locais das instâncias",
+        "Armazenamento compartilhado de sessões e objetos",
+        "Disco de um único servidor web permanente",
+        "O que permite que qualquer instância íntegra atenda um usuário que retorna?",
+        "Dados de sessão compartilhados e armazenamento de objetos permitem manter as instâncias stateless e substituíveis."
+      ],
+      [
+        "sap-q-0108",
+        "Visibilidade do serviço",
+        "Somente gráfico de CPU do host",
+        "Rastreamento distribuído de solicitações",
+        "Contagem semanal agregada de tráfego",
+        "Como a equipe pode localizar o serviço que está aumentando a latência das solicitações?",
+        "O rastreamento distribuído mostra a latência entre serviços para cada solicitação."
+      ],
+      [
+        "sap-q-0092",
+        "Método de mudança",
+        "Implantação grande e irreversível",
+        "Pequenas mudanças reversíveis",
+        "Edições manuais sem revisão",
+        "Qual prática operacional limita o impacto das mudanças e favorece o aprendizado?",
+        "Pequenas mudanças reversíveis reduzem o risco operacional e apoiam a melhoria contínua."
+      ]
+    ]
+  ]
+]

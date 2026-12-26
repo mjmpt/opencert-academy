@@ -1,0 +1,137 @@
+[
+  [
+    "Rétablir l’actualisation planifiée",
+    "Un rapport publié est obsolète chaque matin, alors que l’actualisation fonctionne sur l’ordinateur portable de l’analyste. La source est un SQL Server sur site. Rétablissez le chemin d’actualisation du service.",
+    [
+      [
+        "pl300-q-0001",
+        "Connectivité pour l’actualisation",
+        "Aucune gateway configurée",
+        "Configurer une on-premises data gateway",
+        "Indiquer au service le chemin local de l’analyste",
+        "Le service a besoin d’un relais accessible vers le réseau de l’entreprise.",
+        "Une gateway dans le réseau relaie le trafic d’actualisation vers le SQL Server local."
+      ]
+    ]
+  ],
+  [
+    "Conserver la table de faits active",
+    "Un modèle de ventes doit afficher les transactions actuelles d’une très grande table de faits tout en gardant rapides les recherches de produits. Choisissez les modes de stockage adaptés à ces besoins.",
+    [
+      [
+        "pl300-q-0009",
+        "Conception du stockage du modèle",
+        "Importer le modèle entier",
+        "Utiliser un modèle composite avec les faits en direct et les dimensions importées",
+        "Utiliser DirectQuery pour chaque table",
+        "Choisissez le mode de stockage de chaque table pour équilibrer l’échelle et la rapidité des interactions.",
+        "Les modèles composites autorisent des modes de stockage différents par table. La grande table de faits reste en direct tandis que les petites dimensions sont importées."
+      ]
+    ]
+  ],
+  [
+    "Corriger la fusion des clients",
+    "Les totaux des commandes ont augmenté après une fusion avec la table de correspondance des clients. Le profilage révèle des clés client répétées dans l’extraction. Corrigez la préparation des données avant l’actualisation.",
+    [
+      [
+        "pl300-q-0012",
+        "Gestion des clés de correspondance client",
+        "Conserver toutes les clés client répétées",
+        "Dédupliquer sur la clé client complète",
+        "Supprimer toutes les lignes client associées à une ville répétée",
+        "Une recherche dans une dimension nécessite une seule ligne par clé avant l’expansion.",
+        "La déduplication sur la clé complète rétablit l’attente d’une ligne par membre."
+      ]
+    ]
+  ],
+  [
+    "Créer un modèle de commandes fiable",
+    "Les fichiers quotidiens doivent alimenter une table de commandes unique, conserver les commandes sans correspondance pour examen et permettre les rapports chronologiques. Configurez l’ingestion et le comportement du modèle.",
+    [
+      [
+        "pl300-q-0019",
+        "Combinaison des fichiers quotidiens",
+        "Fusionner les fichiers côte à côte",
+        "Ajouter les fichiers de même structure",
+        "Ne conserver que le dernier fichier",
+        "Ces exports contiennent des lignes supplémentaires de la même table.",
+        "L’ajout empile les fichiers de même structure dans une table Orders."
+      ],
+      [
+        "pl300-q-0020",
+        "Jointure avec la table de correspondance client",
+        "Jointure interne",
+        "Jointure externe gauche",
+        "Jointure anti droite",
+        "Conservez chaque commande, même lorsqu’aucune correspondance client n’existe.",
+        "Une jointure externe gauche conserve toutes les commandes et laisse visibles les valeurs de correspondance manquantes."
+      ]
+    ]
+  ],
+  [
+    "Publier le rapport financier en toute sécurité",
+    "Un rapport passe de Test à Production. Il doit utiliser la base de données de production et les responsables de territoire ne doivent voir que leurs propres lignes après la promotion.",
+    [
+      [
+        "pl300-q-0083",
+        "Liaison de la source en production",
+        "Conserver la liaison à la base de données Test",
+        "Définir une règle de déploiement Production pour la source",
+        "Modifier directement le rapport dans Production",
+        "Remplacez la liaison d’environnement à l’étape de validation.",
+        "Les règles de déploiement modifient les valeurs d’environnement pendant que la définition du rapport est promue sans changement."
+      ],
+      [
+        "pl300-q-0085",
+        "Accès aux lignes par territoire",
+        "Aucun filtre de lignes",
+        "Attribuer un rôle RLS DAX aux responsables de territoire",
+        "Masquer le slicer Region",
+        "Appliquez la restriction de territoire dans le modèle à chaque requête.",
+        "Les rôles RLS appliquent des filtres qui limitent les lignes visibles pour les membres auxquels ils sont attribués."
+      ]
+    ]
+  ],
+  [
+    "Fournir un rapport guidé et fiable",
+    "Les dirigeants ont besoin d’une vue d’ensemble concise, d’une présentation régionale enregistrée et d’une page de détail client. Permettez aux utilisateurs de naviguer dans le rapport publié et d’identifier sa source gouvernée comme fiable.",
+    [
+      [
+        "pl300-q-0061",
+        "État de présentation régionale",
+        "Dupliquer la page pour chaque région",
+        "Enregistrer les états régionaux comme signets",
+        "Utiliser une info-bulle pour chaque région",
+        "Enregistrez l’état des filtres afin qu’une seule page puisse présenter les deux vues.",
+        "Les signets enregistrent l’état de la page et permettent à la même page de présenter des filtres sauvegardés."
+      ],
+      [
+        "pl300-q-0063",
+        "Navigation vers le détail client",
+        "Navigation entre pages uniquement",
+        "Drillthrough filtré par client",
+        "Effacer tous les filtres lors de la navigation",
+        "Transmettez le client sélectionné au contexte de la page de détail.",
+        "Drillthrough transmet le filtre du client sélectionné à la page de détail."
+      ],
+      [
+        "pl300-q-0070",
+        "Ligne d’objectif de ventes",
+        "Créer une nouvelle mesure du modèle uniquement pour la ligne",
+        "Ajouter une ligne de référence constante dans Analytics",
+        "Utiliser une info-bulle de page",
+        "Ajoutez un objectif visuel sans modifier le modèle.",
+        "Les lignes de référence Analytics ajoutent des objectifs visuels sans modification du modèle."
+      ],
+      [
+        "pl300-q-0090",
+        "Fiabilité du rapport gouverné",
+        "Laisser sans examen les copies obsolètes concurrentes",
+        "Certifier le modèle gouverné et retirer les copies obsolètes selon leur utilisation",
+        "Marquer chaque rapport comme certifié",
+        "Indiquez aux utilisateurs une source fiable claire et retirez les alternatives obsolètes.",
+        "La certification oriente les utilisateurs vers du contenu fiable. Le retrait fondé sur l’utilisation élimine les alternatives obsolètes."
+      ]
+    ]
+  ]
+]

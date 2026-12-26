@@ -1,0 +1,137 @@
+[
+  [
+    "Encontre a mudança e sua versão",
+    "Uma falha nos lembretes começou após uma edição de configuração. A pessoa responsável pelo serviço precisa identificar a mudança de origem e confirmar qual versão chegou à produção.",
+    [
+      [
+        "ghf-q-0003",
+        "Evidências do incidente",
+        "Usar somente o histórico do repositório para comprovar os dois fatos",
+        "Comparar o histórico do repositório com os registros de implantação",
+        "Usar o commit mais recente como prova da implantação",
+        "Separe a questão do que mudou da questão do que foi implantado.",
+        "O histórico do repositório identifica mudanças no código, enquanto os registros de implantação mostram o que foi publicado."
+      ]
+    ]
+  ],
+  [
+    "Compartilhe a correção registrada",
+    "Uma pessoa engenheira salvou um commit local, mas as pessoas revisoras não conseguem ver a mudança proposta no projeto hospedado. Disponibilize o trabalho registrado para revisão.",
+    [
+      [
+        "ghf-q-0004",
+        "Atualização remota",
+        "Fazer outro commit sem compartilhar",
+        "Enviar o commit para o repositório remoto com push",
+        "Criar uma branch local e parar",
+        "Envie o commit salvo ao repositório remoto hospedado.",
+        "Um push transfere commits locais para o repositório remoto."
+      ]
+    ]
+  ],
+  [
+    "Encaminhe a revisão da implantação",
+    "Um pull request altera arquivos em `/deploy/`. A equipe de plataforma precisa receber uma solicitação de revisão, enquanto a apresentação do projeto deve permanecer inalterada.",
+    [
+      [
+        "ghf-q-0023",
+        "Responsabilidade por caminho",
+        "Adicionar a equipe de plataforma ao README",
+        "Mapear /deploy/ para a equipe de plataforma em CODEOWNERS",
+        "Incluir a equipe em LICENSE",
+        "Escolha o arquivo que mapeia caminhos para pessoas revisoras.",
+        "CODEOWNERS pode solicitar revisão aos responsáveis pelos caminhos correspondentes."
+      ]
+    ]
+  ],
+  [
+    "Prepare uma correção controlada",
+    "Uma pessoa mantenedora tem uma pequena correção em um script de implantação que ainda não está pronta para a branch padrão. A equipe exige revisão e verificações aprovadas antes da integração.",
+    [
+      [
+        "ghf-q-0013",
+        "Isolamento do trabalho",
+        "Editar diretamente na branch padrão",
+        "Criar uma branch para o trabalho proposto",
+        "Criar uma nova organização",
+        "Mantenha a mudança proposta em uma linha de desenvolvimento separada.",
+        "Uma branch oferece um espaço separado para o trabalho proposto."
+      ],
+      [
+        "ghf-q-0015",
+        "Bloqueio de merge",
+        "Fazer merge enquanto uma verificação obrigatória falha",
+        "Exigir aprovações e verificações aprovadas",
+        "Remover todos os requisitos configurados",
+        "Atenda aos requisitos configurados do repositório antes da integração.",
+        "As regras podem exigir aprovações e verificações, e todos os requisitos configurados precisam ser atendidos."
+      ]
+    ]
+  ],
+  [
+    "Inicie um repositório de serviço reutilizável",
+    "Seis equipes precisam dos mesmos arquivos iniciais para serviços independentes. Crie novos repositórios a partir de uma estrutura comum sem vincular o histórico futuro deles.",
+    [
+      [
+        "ghf-q-0025",
+        "Arquivos iniciais",
+        "Fazer fork da estrutura para cada serviço",
+        "Gerar cada serviço a partir de um repositório template",
+        "Criar branches em um único repositório compartilhado",
+        "Escolha o mecanismo criado para copiar a estrutura inicial para projetos independentes.",
+        "Um repositório template gera um repositório com arquivos iniciais e histórico independente."
+      ],
+      [
+        "ghf-q-0108",
+        "Atualizações futuras da estrutura",
+        "Esperar que repositórios gerados façam merge automático do histórico do template",
+        "Tratar cada repositório gerado como independente",
+        "Usar uma branch para sincronizar toda mudança futura do template",
+        "Defina a expectativa da equipe sobre como as atualizações posteriores da estrutura serão recebidas.",
+        "Repositórios gerados a partir de templates não recebem merges contínuos do histórico do template."
+      ]
+    ]
+  ],
+  [
+    "Faça a triagem e contribua com uma correção",
+    "Uma pessoa usuária relata um defeito reproduzível em um projeto público. Faça a triagem sem conceder acesso de escrita ao código e depois prepare uma correção focada para revisão pelo projeto original.",
+    [
+      [
+        "ghf-q-0088",
+        "Acesso a issues",
+        "Conceder acesso de escrita ao código para fazer triagem da issue",
+        "Usar acesso Triage para issues e pull requests",
+        "Tornar o repositório público para todas as pessoas editoras",
+        "Conceda à pessoa responsável pela resposta os recursos de gerenciamento de issues necessários.",
+        "O acesso Triage permite gerenciar issues e pull requests sem permissão de escrita no código."
+      ],
+      [
+        "ghf-q-0096",
+        "Caminho de contribuição",
+        "Enviar diretamente para a branch padrão do repositório original",
+        "Consultar as orientações, fazer e validar uma mudança focada em um fork",
+        "Abrir um pull request antes de fazer qualquer mudança",
+        "Siga o processo de contribuição do projeto em um espaço de trabalho separado.",
+        "Uma mudança focada e validada em um fork pode ser proposta ao projeto original por um pull request."
+      ],
+      [
+        "ghf-q-0018",
+        "Encaminhamento da issue",
+        "Enviar o pull request sem vincular o relato",
+        "Resumir o pull request e vincular a issue relacionada",
+        "Fechar a issue sem documentar a correção",
+        "Conecte a proposta de implementação ao relato que ela resolve.",
+        "Um resumo claro e o link da issue ajudam as partes interessadas a acompanhar o encaminhamento."
+      ],
+      [
+        "ghf-q-0006",
+        "Estado da revisão",
+        "Tratar a proposta como implantada assim que for aberta",
+        "Aguardar as verificações configuradas e as decisões da equipe",
+        "Presumir que abrir um pull request executa a implantação",
+        "Mantenha proposta, validação e implantação como decisões separadas do projeto.",
+        "Pull requests propõem e discutem mudanças. Verificações e implantação dependem da configuração e das decisões da equipe."
+      ]
+    ]
+  ]
+]

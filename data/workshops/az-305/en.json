@@ -1,0 +1,137 @@
+[
+  [
+    "Logs missing from the SIEM",
+    "The security team cannot see resource logs in its SIEM, while operations still needs Azure queries for the last 30 days. Restore both destinations and confirm the same diagnostic stream reaches each team.",
+    [
+      [
+        "az305-q-0002",
+        "Diagnostic setting destinations",
+        "Log Analytics workspace only",
+        "Event Hub and Log Analytics workspace",
+        "Storage account only",
+        "Check which destination streams events to an external consumer.",
+        "An Event Hub streams logs to the SIEM, while Log Analytics keeps them available for Azure troubleshooting."
+      ]
+    ]
+  ],
+  [
+    "Owner access never expires",
+    "A production change requires temporary Owner access, but the current assignment remains active after the work ends. Configure approved access with an audit trail and a four-hour limit.",
+    [
+      [
+        "az305-q-0008",
+        "Production Owner assignment",
+        "Permanent active assignment",
+        "Eligible PIM assignment with approval and four-hour activation",
+        "Shared admin account with a password rotation",
+        "Make the role available for activation only when work is approved.",
+        "PIM makes privileged access time-bound, approval-based, and attributable to an administrator."
+      ]
+    ]
+  ],
+  [
+    "Cost center tags are absent",
+    "A finance report omits several new resources because their CostCenter tags were never applied. Enforce the tag during deployment and retain tag-based cost reporting.",
+    [
+      [
+        "az305-q-0012",
+        "CostCenter tag governance",
+        "Ask teams to add tags voluntarily",
+        "Policy requires or inherits CostCenter and costs group by tag",
+        "Create a resource lock on each resource group",
+        "Use a control that evaluates resource properties when resources are created.",
+        "Azure Policy can require or inherit the tag, and Cost Management can group spend by that tag."
+      ]
+    ]
+  ],
+  [
+    "Idle database spend",
+    "A development database is billed overnight even when no one is using it. Reduce idle compute cost while keeping the database ready for daytime use, and spread a separate write hotspot across partitions.",
+    [
+      [
+        "az305-q-0018",
+        "Development SQL compute tier",
+        "Provisioned General Purpose",
+        "Serverless compute with auto-pause",
+        "Provisioned Business Critical",
+        "Look for a compute option that can pause when demand stops.",
+        "Serverless compute can auto-pause and bills storage while paused."
+      ],
+      [
+        "az305-q-0022",
+        "Cosmos DB partition key",
+        "userId with a few high-volume users",
+        "High-cardinality key with balanced access",
+        "Strong consistency with userId unchanged",
+        "A consistency change will not redistribute writes across partition keys.",
+        "A key with many evenly used values reduces hot partitions by distributing load."
+      ]
+    ]
+  ],
+  [
+    "Regional recovery and stable SQL access",
+    "A regional outage exercise found that VM recovery steps are manual and the application connection changes after SQL failover. Define ordered VM recovery and preserve a stable database endpoint.",
+    [
+      [
+        "az305-q-0032",
+        "VM regional recovery orchestration",
+        "Azure Backup restore with manual startup",
+        "Site Recovery recovery plan with ordered steps",
+        "Availability zones in the primary region",
+        "Use the service that replicates VMs and can sequence recovery actions.",
+        "A Site Recovery recovery plan orders regional VM failover and supports scripts or manual steps."
+      ],
+      [
+        "az305-q-0037",
+        "SQL cross-region connection",
+        "Read scale-out endpoint",
+        "Failover group listener endpoint",
+        "Zone-redundant primary only",
+        "The client needs a listener that follows which region is primary.",
+        "A failover group provides a listener endpoint that follows the primary after failover."
+      ]
+    ]
+  ],
+  [
+    "Private event processing platform",
+    "A team is moving a blob-triggered function into a private network and standardizing partner API access. Keep the function able to scale to zero, expose data services privately, and put API controls behind one managed gateway.",
+    [
+      [
+        "az305-q-0045",
+        "Function hosting plan",
+        "Dedicated App Service plan",
+        "Flex Consumption with VNet integration",
+        "Consumption without VNet integration",
+        "Meet the private network requirement while retaining event-driven scale to zero.",
+        "Flex Consumption supports VNet integration and event-driven scaling to zero."
+      ],
+      [
+        "az305-q-0058",
+        "Storage and SQL network access",
+        "Public endpoints with service endpoints",
+        "Private endpoints, private DNS, public access disabled",
+        "NSG rules on the PaaS resources",
+        "Private addressing needs name resolution, and public access must be turned off.",
+        "Private endpoints provide private IPs, while private DNS and disabled public access keep traffic on private paths."
+      ],
+      [
+        "az305-q-0048",
+        "Partner API gateway",
+        "Application Gateway alone",
+        "Azure API Management",
+        "Azure Load Balancer",
+        "The requirement includes API versions and a developer portal, beyond basic routing.",
+        "API Management provides API gateway policies, versions, products, and a developer portal."
+      ],
+      [
+        "az305-q-0026",
+        "Nightly data movement",
+        "Azure Event Grid",
+        "Azure Data Factory pipeline with self-hosted integration runtime",
+        "Azure Service Bus",
+        "The workflow must copy and transform data from both on-premises and cloud sources.",
+        "Data Factory pipelines schedule copy and transformation work and can connect on-premises sources through a self-hosted integration runtime."
+      ]
+    ]
+  ]
+]

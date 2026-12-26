@@ -1,0 +1,137 @@
+[
+  [
+    "Restore branch sign-in",
+    "Branch clients resolve public names but cannot locate a domain controller. Restore the directory name lookup path and verify clients use it.",
+    [
+      [
+        "az802-q-0048",
+        "Client DNS resolver",
+        "Public resolver only",
+        "DNS that resolves the AD domain and locator records",
+        "Unrelated internal resolver",
+        "Check where the domain SRV records are hosted.",
+        "Clients need DNS that can resolve the domain locator records."
+      ]
+    ]
+  ],
+  [
+    "Recover the remote session",
+    "A member server trust check fails after a brief outage, though DNS and time now look healthy. Test and repair the secure channel before considering a domain rejoin.",
+    [
+      [
+        "az802-q-0077",
+        "Trust diagnosis",
+        "Remove and rejoin domain immediately",
+        "Test-ComputerSecureChannel",
+        "Reset all domain credentials",
+        "Test the member computer secure channel first.",
+        "The cmdlet checks the secure channel and supports targeted repair."
+      ]
+    ]
+  ],
+  [
+    "Keep the share usable",
+    "A department needs a usage warning but must keep accepting files until review. Choose the quota behavior that reports without blocking writes.",
+    [
+      [
+        "az802-q-0057",
+        "Department share quota",
+        "Hard quota blocks writes at threshold",
+        "Soft quota with notification",
+        "No quota or tracking",
+        "Select tracking and notice without an enforcement stop.",
+        "A soft quota can notify while writes continue."
+      ]
+    ]
+  ],
+  [
+    "Harden the operator path",
+    "A support operator must restart one service but cannot run arbitrary commands. Configure the restricted session and a safe remote management route.",
+    [
+      [
+        "az802-q-0043",
+        "Support command exposure",
+        "Full administrator PowerShell",
+        "JEA role capability with service restart",
+        "No remote commands allowed",
+        "Expose just the required command through a role capability.",
+        "JEA limits commands in the operator session."
+      ],
+      [
+        "az802-q-0028",
+        "Private VM access",
+        "Public IP and exposed RDP",
+        "Azure Bastion to private address",
+        "Open RDP to the internet",
+        "Use the managed browser path to the private VM address.",
+        "Bastion supports browser RDP without a VM public IP."
+      ]
+    ]
+  ],
+  [
+    "Make the file service resilient",
+    "A cluster file service needs shared resilient volumes and protection from one noisy VM. Pool node drives and cap the heavy workload.",
+    [
+      [
+        "az802-q-0060",
+        "Cluster storage design",
+        "Standalone disks on each node",
+        "Storage Spaces Direct with Cluster Shared Volumes",
+        "Single local disk without cluster volume",
+        "Pool internal drives and expose shared cluster volumes.",
+        "Storage Spaces Direct pools server drives for cluster volumes."
+      ],
+      [
+        "az802-q-0062",
+        "Noisy VM storage policy",
+        "Unlimited IOPS for every VM",
+        "Maximum IOPS limit for the busy VM",
+        "Change file system resiliency to reduce load",
+        "Constrain the workload consuming shared storage capacity.",
+        "Storage QoS limits can prevent one VM monopolizing I/O."
+      ]
+    ]
+  ],
+  [
+    "Deliver a controlled branch platform",
+    "A branch refresh needs predictable addressing, secure file access, and recoverable directory services. Configure each layer so a network or identity fault can be isolated.",
+    [
+      [
+        "az802-q-0051",
+        "Routed DHCP path",
+        "Rely on client broadcasts across router",
+        "Configure DHCP relay agent",
+        "Place DHCP server on every client subnet",
+        "Forward DHCP messages across the routed boundary.",
+        "A relay carries client DHCP traffic to the server."
+      ],
+      [
+        "az802-q-0055",
+        "Folder authorization",
+        "Share role alone grants every folder",
+        "Share role plus directory or file ACLs",
+        "Storage account key for all users",
+        "Check both share access and the target folder ACL.",
+        "Share authorization does not grant every folder automatically."
+      ],
+      [
+        "az802-q-0031",
+        "Branch directory placement",
+        "Writable DC with cached domain admin passwords",
+        "RODC with controlled Password Replication Policy",
+        "No local directory service",
+        "Use the branch design with deliberate credential caching rules.",
+        "An RODC suits less secure branches and its policy controls cached credentials."
+      ],
+      [
+        "az802-q-0058",
+        "Stable department path",
+        "Clients connect to a server name directly",
+        "DFS namespace path with folder targets",
+        "Change client drive paths for each server",
+        "Keep the user path stable while referrals select targets.",
+        "DFS Namespaces separate the logical path from its folder targets."
+      ]
+    ]
+  ]
+]

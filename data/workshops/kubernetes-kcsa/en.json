@@ -1,0 +1,137 @@
+[
+  [
+    "Unexpected API credential",
+    "A read-only service does not call the Kubernetes API, but each replacement Pod still receives a mounted token. Remove only the credential the service does not need.",
+    [
+      [
+        "kcsa-q-0016",
+        "automountServiceAccountToken",
+        "true",
+        "false",
+        "set to null and inherit enabled",
+        "Confirm whether the container makes Kubernetes API calls.",
+        "Disabling automatic token mounting avoids exposing an unneeded API credential."
+      ]
+    ]
+  ],
+  [
+    "NodePort exposure",
+    "A checkout service should accept NodePort traffic only on the service network. A scan found it reachable through the management interface.",
+    [
+      [
+        "kcsa-q-0036",
+        "nodePortAddresses (10.20.0.0/16)",
+        "[10.20.0.0/16, 192.168.0.0/16]",
+        "[10.20.0.0/16]",
+        "[0.0.0.0/0]",
+        "Limit the node addresses that kube-proxy uses for NodePort exposure.",
+        "nodePortAddresses limits the IP ranges on which NodePort Services are accessible."
+      ]
+    ]
+  ],
+  [
+    "Read-only root failure",
+    "A parser now exits because it cannot write temporary files after a hardening change. Keep the image root read-only and restore only the required write path.",
+    [
+      [
+        "kcsa-q-0017",
+        "temporary write area",
+        "writable root filesystem",
+        "dedicated writable temporary volume",
+        "hostPath to /tmp",
+        "Provide a narrow writable area instead of reopening the image root.",
+        "A dedicated temporary volume supports writes while retaining a read-only root filesystem."
+      ]
+    ]
+  ],
+  [
+    "Gradual Pod baseline",
+    "A template requests privileged mode. Repair the template and select the namespace mode to reject new noncompliant Pods after the fix.",
+    [
+      [
+        "kcsa-q-0039",
+        "Pod Security Admission mode",
+        "audit",
+        "enforce",
+        "warn",
+        "The template must meet the selected profile before enforcement begins.",
+        "Audit and warning help discover violations, while enforcement rejects nonconforming requests."
+      ],
+      [
+        "kcsa-q-0018",
+        "Pod security profile",
+        "privileged",
+        "baseline",
+        "restricted",
+        "Choose the profile that blocks known privilege escalation while allowing common workloads.",
+        "Baseline blocks known privilege escalations and permits common workload patterns."
+      ]
+    ]
+  ],
+  [
+    "Private API trust rollout",
+    "A private API endpoint is changing to a new certificate authority. Keep administrator access working throughout the staged change window.",
+    [
+      [
+        "kcsa-q-0111",
+        "client trust rollout",
+        "remove old CA before installing new CA",
+        "install new CA trust before server cutover",
+        "trust only the old CA permanently",
+        "Clients must trust the next signer before the endpoint presents its certificate.",
+        "Staging new trust first prevents clients from rejecting the replacement server certificate."
+      ],
+      [
+        "kcsa-q-0112",
+        "API server certificate verification",
+        "skip verification",
+        "verify chain and endpoint identity",
+        "verify chain but ignore endpoint name",
+        "Both the issuing trust and the name used to connect must match.",
+        "TLS validation checks the certificate trust and the identity of the endpoint."
+      ]
+    ]
+  ],
+  [
+    "Checkout release evidence",
+    "Promote the reviewed image through the production cluster and retain enough evidence to investigate a later change. Acceptance requires fixed image contents, verified origin, and request records.",
+    [
+      [
+        "kcsa-q-0003",
+        "workload cloud identity",
+        "broad worker node role",
+        "supported workload identity with scoped permissions",
+        "shared administrator role",
+        "Separate the application's access from the worker's authority.",
+        "A supported workload identity reduces exposure to broad node credentials."
+      ],
+      [
+        "kcsa-q-0098",
+        "artifact evidence",
+        "image scan only",
+        "verified provenance for source and builder",
+        "tag name and deployment timestamp",
+        "Connect the image to the reviewed source and approved build process.",
+        "Provenance records source and build information for the artifact."
+      ],
+      [
+        "kcsa-q-0104",
+        "API change evidence",
+        "application logs only",
+        "audit records with selected API coverage",
+        "current resource snapshot",
+        "Choose records that identify the API request and its actor.",
+        "Audit records document API requests and stages under the configured policy."
+      ],
+      [
+        "kcsa-q-0105",
+        "container log destination",
+        "node-local files only",
+        "cluster-level log storage",
+        "Pod emptyDir",
+        "Keep records outside the lifecycle of the Pod and node.",
+        "Cluster-level logging stores records separately from node and container replacement."
+      ]
+    ]
+  ]
+]

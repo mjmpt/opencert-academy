@@ -1,0 +1,137 @@
+[
+  [
+    "Entscheidungsrechte für Releases",
+    "Ein Release verzögert sich, weil Betrieb und Entwicklung jeweils davon ausgehen, dass die andere Seite das Zeitfenster freigegeben hat. Aktualisiere den Zuständigkeitsnachweis, damit für das nächste Zeitfenster eine verantwortliche entscheidungsbefugte Person und eine dokumentierte Übergabe feststehen.",
+    [
+      [
+        "pmp-q-0010",
+        "Freigabeverantwortliche Person",
+        "Betrieb und Entwicklung erteilen beide die Freigabe",
+        "Eine verantwortliche Person für die Release-Freigabe benennen und die Übergabe dokumentieren",
+        "Die Freigabe der jeweils verfügbaren Person überlassen",
+        "Nachvollziehen, wo die fehlgeschlagene Übergabe begann, und dann das Entscheidungsrecht zuweisen",
+        "Ein klar zugewiesenes Entscheidungsrecht schließt die Lücke, die zu widersprüchlichen Freigaben geführt hat."
+      ]
+    ]
+  ],
+  [
+    "Die Freigabewarteschlange entwirren",
+    "Ein Launch-Ticket wartet auf drei Personen, von denen jede glaubt, jemand anderes sei für die abschließende Prüfung zuständig. Lege das Rollenfeld so fest, dass die Freigabe mit klarer Verantwortlichkeit fortgesetzt werden kann.",
+    [
+      [
+        "pmp-q-0023",
+        "Verantwortliche Person für die abschließende Release-Entscheidung",
+        "Product Owner, Tester und Release Manager teilen sich die Freigabe",
+        "Die Release-Entscheidung einer namentlich benannten Person zuweisen",
+        "Den letzten Freigabeschritt entfernen",
+        "Die entscheidungsverantwortliche Person von den Personen trennen, die Beiträge liefern",
+        "Klare Rollen verhindern doppelte Freigaben und lassen eine verantwortliche entscheidungsbefugte Person übrig."
+      ]
+    ]
+  ],
+  [
+    "Die Lieferantenverzögerung neu einstufen",
+    "Der Lieferant hat einen zugesagten Liefertermin verfehlt und das Team verliert Terminpuffer. Aktualisiere das Nachverfolgungsfeld, damit das Team die aktuelle Auswirkung bearbeitet und eine verantwortliche Person für die Reaktion zuweist.",
+    [
+      [
+        "pmp-q-0188",
+        "Lieferstatus des Lieferanten",
+        "Zukünftiges Risiko: Die Lieferung könnte verspätet sein",
+        "Aktuelles Problem: Die Lieferung ist verspätet und beeinträchtigt den Zeitplan",
+        "Das Risiko schließen, weil der Lieferant eine neue Schätzung abgegeben hat",
+        "Feststellen, ob das Ereignis bereits eingetreten ist",
+        "Ein verpasster Termin ist ein aktuelles Problem. So kann das Team die tatsächlichen Auswirkungen beheben."
+      ]
+    ]
+  ],
+  [
+    "Die Risikoprüfung neu aufbauen",
+    "Ein Projekt hat eine wachsende Risikoliste, aber die Teams besprechen sie erst, wenn ein Problem sichtbar wird. Lege die beiden Kontrollen so fest, dass Verantwortliche die Risiken regelmäßig prüfen und die Maßnahmen aktuell halten.",
+    [
+      [
+        "pmp-q-0193",
+        "Rhythmus der Risikoprüfung",
+        "Risiken erst nach einem Vorfall besprechen",
+        "Im Risikomanagementansatz einen wiederkehrenden Prüfrhythmus festlegen",
+        "Das Register einmal beim Projektstart prüfen",
+        "Einen wiederholbaren Zeitplan wählen, der während der Umsetzung fortgeführt wird",
+        "Ein festgelegter Rhythmus verhindert, dass die Risikoprüfung vom Gedächtnis oder von Vorfällen abhängt."
+      ],
+      [
+        "pmp-q-0197",
+        "Pflege des Registers",
+        "Das Register aus der Initiierungsphase unverändert lassen",
+        "Risiken, Auslöser, Verantwortliche und Maßnahmen bei veränderten Bedingungen aktualisieren",
+        "Das Register durch eine Liste abgeschlossener Vorfälle ersetzen",
+        "Den aktuellen Risikenstand abbilden, nicht nur den ursprünglichen Plan",
+        "Ein gepflegtes Register unterstützt Überwachung und Steuerung bei Änderungen im Projekt."
+      ]
+    ]
+  ],
+  [
+    "Die wirksamere Maßnahme finanzieren",
+    "Zwei Bedrohungen konkurrieren um begrenzte Mittel für Gegenmaßnahmen. Das Team priorisiert die wahrscheinlichere, ohne die Risiken zu vergleichen. Dokumentiere die Berechnung und lege fest, wie die Reihenfolge der Maßnahmen bestimmt wird.",
+    [
+      [
+        "pmp-q-0195",
+        "Erwartungswert von Bedrohung A",
+        "0.3 x $200,000 = $45,000",
+        "0.3 x $200,000 = $60,000",
+        "0.3 x $200,000 = $200,000",
+        "Wahrscheinlichkeit mit Auswirkung für jede Bedrohung multiplizieren",
+        "Der monetäre Erwartungswert vergleicht Wahrscheinlichkeit und Auswirkung. Für Bedrohung A ergibt sich $60,000."
+      ],
+      [
+        "pmp-q-0194",
+        "Regel zur Maßnahmenpriorität",
+        "Die Bedrohung mit der höchsten Wahrscheinlichkeit finanzieren",
+        "Das analysierte Risiko einschließlich Wahrscheinlichkeit und Auswirkung priorisieren",
+        "Die Mittel gleichmäßig auf alle aufgeführten Bedrohungen verteilen",
+        "Die Risikoanalyse verwenden, um die Bedrohungen zu vergleichen",
+        "Die Priorisierung des analysierten Risikos lenkt die Maßnahmen auf das größere Risiko."
+      ]
+    ]
+  ],
+  [
+    "Die Einführung auf den Krankenhausbereich abstimmen",
+    "Bei einer Einführung im Krankenhaus ändern sich die Dateneingaben in der Nachtschicht, und eine neue Vorschrift betrifft die Liefergegenstände des nächsten Quartals. Lege vier Projektkontrollen fest, damit der Änderungsplan Menschen und aktuelle Verpflichtungen berücksichtigt, bevor die Arbeit beginnt.",
+    [
+      [
+        "pmp-q-0207",
+        "Einschätzung der Stationsbereitschaft",
+        "Schulungstermine planen, ohne Stationskultur oder Arbeitsbelastung zu bewerten",
+        "Die Stationskultur einschätzen und die Auswirkungen auf den Arbeitsablauf bewerten",
+        "Annehmen, dass derselbe Bereitschaftsplan für jede Abteilung passt",
+        "Zuerst verstehen, wie sich die Änderung auf die ausführenden Personen auswirkt",
+        "Die Einschätzung von Kultur und Auswirkungen zeigt, welche Unterstützungsmaßnahmen der Einführungsplan enthalten muss."
+      ],
+      [
+        "pmp-q-0208",
+        "Maßnahme zu den Auswirkungen auf die Nachtschicht",
+        "Den zusätzlichen Eingabeaufwand dokumentieren und nichts unternehmen",
+        "Eine geplante Maßnahme für die bewertete Arbeitsbelastung der Nachtschicht aufnehmen",
+        "Die Dateneingabe der Nachtschicht einem nicht zugewiesenen Team übertragen",
+        "Aus der Auswirkungsanalyse eine konkrete geplante Maßnahme ableiten",
+        "Die Bewertung der Auswirkungen muss zu Maßnahmen führen, die die festgestellte Belastung angehen."
+      ],
+      [
+        "pmp-q-0213",
+        "Prüfung regulatorischer Änderungen",
+        "Den Backlog unverändert lassen, bis die laufenden Arbeiten abgeschlossen sind",
+        "Die Änderung untersuchen und ihre Auswirkungen auf den Backlog priorisieren",
+        "Jede angekündigte Änderung übernehmen, ohne die Projektauswirkungen zu bewerten",
+        "Bewerten, was sich geändert hat, und die Auswirkungen auf geplante Arbeiten einstufen",
+        "Die Prüfung externer Änderungen und die Priorisierung ihrer Auswirkungen auf den Backlog sichern die Relevanz des Projekts."
+      ],
+      [
+        "pmp-q-0030",
+        "Plan zur Stakeholder-Information",
+        "Allen Gruppen identische Informationen nach demselben Zeitplan senden",
+        "Kanal und Zeitpunkt an den analysierten Bedarf jeder Gruppe anpassen",
+        "Informationen nur an die einflussreichste Gruppe senden",
+        "Die Stakeholder-Analyse nutzen, um den Kommunikationsansatz festzulegen",
+        "Eine angepasste Kommunikation berücksichtigt Informationsbedarf und Zeitplanung der Stakeholder."
+      ]
+    ]
+  ]
+]

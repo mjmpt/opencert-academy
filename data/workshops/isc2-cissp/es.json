@@ -1,0 +1,137 @@
+[
+  [
+    "Establecer el objetivo de recuperación de continuidad",
+    "El procesamiento de pedidos deja de ser aceptable tras ocho horas sin servicio. Establezca un objetivo de recuperación que deje tiempo para la validación.",
+    [
+      [
+        "cissp-q-0014",
+        "RTO del procesamiento de pedidos",
+        "8 horas",
+        "6 horas",
+        "12 horas",
+        "El objetivo de recuperación debe cumplirse antes de alcanzar el tiempo máximo de interrupción tolerable.",
+        "Un RTO inferior al MTD de ocho horas deja tiempo antes de que el impacto sea grave."
+      ]
+    ]
+  ],
+  [
+    "Aprobar el acceso a nóminas",
+    "El área de Finanzas solicita acceso a nóminas para un nuevo analista. Mantenga al propietario del negocio como responsable de la aprobación.",
+    [
+      [
+        "cissp-q-0030",
+        "Aprobación del acceso a nóminas",
+        "El administrador de TI aprueba por su cuenta",
+        "El propietario de los datos de nóminas aprueba",
+        "El analista se aprueba a sí mismo",
+        "Identifique el rol responsable de la información.",
+        "El propietario de la información aprueba el acceso y TI lo implementa."
+      ]
+    ]
+  ],
+  [
+    "Responder ante un controlador sin soporte",
+    "Un controlador de planta no se puede reemplazar durante 18 meses. Reduzca la exposición y documente el riesgo restante.",
+    [
+      [
+        "cissp-q-0033",
+        "Ubicación de red del controlador",
+        "Red corporativa plana",
+        "Segmento aislado con controles compensatorios",
+        "Acceso directo a Internet para las actualizaciones del proveedor",
+        "Limite los sistemas accesibles mientras se planifica el reemplazo.",
+        "El aislamiento y los controles compensatorios reducen la exposición de los sistemas sin soporte."
+      ]
+    ]
+  ],
+  [
+    "Poner en servicio un nuevo sistema de pagos",
+    "La evaluación detectó problemas moderados en un nuevo sistema de pagos. Asigne el riesgo residual a quien tenga autoridad para decidir.",
+    [
+      [
+        "cissp-q-0042",
+        "Decisión de autorización",
+        "El responsable de desarrollo acepta el riesgo",
+        "El funcionario autorizante acepta el riesgo residual",
+        "El proveedor concede la aprobación para producción",
+        "La decisión debe tomarla el rol autorizado para aceptar el riesgo de la organización.",
+        "El funcionario autorizante acepta el riesgo residual y concede la autorización para operar."
+      ],
+      [
+        "cissp-q-0037",
+        "Comportamiento ante una interrupción de la autorización de pagos",
+        "Permitir transacciones cuando la autorización no esté disponible",
+        "Denegar transacciones cuando la autorización no esté disponible",
+        "Reintentar con una cuenta de administrador compartida",
+        "Ante un fallo, elija la respuesta que proteja el activo.",
+        "El comportamiento de denegación por defecto impide el acceso a pagos no aprobados durante una interrupción."
+      ]
+    ]
+  ],
+  [
+    "Proteger los contratos compartidos con un socio",
+    "Un equipo comparte contratos confidenciales con un socio. Mantenga las restricciones después de la entrega y asegúrese de que los portátiles partan de un estado aprobado.",
+    [
+      [
+        "cissp-q-0036",
+        "Controles de uso de archivos compartidos con el socio",
+        "Sin restricciones después de la descarga",
+        "Bloquear la impresión y hacer caducar el acceso después de 30 días",
+        "Permitir el reenvío sin límites",
+        "Mantenga las reglas de uso asociadas al documento fuera de su entorno.",
+        "DRM puede mantener los derechos de uso asociados al archivo dondequiera que se encuentre."
+      ],
+      [
+        "cissp-q-0029",
+        "Estado de inscripción del portátil nuevo",
+        "Configuración predeterminada del distribuidor",
+        "Línea base segura e inscripción en la administración",
+        "Cuenta de administrador local compartida por el equipo",
+        "Establezca los controles antes de que el dispositivo gestione datos de la empresa.",
+        "Los activos deben incorporarse al servicio desde una línea base segura y quedar inscritos."
+      ]
+    ]
+  ],
+  [
+    "Retirar la plataforma de pedidos antigua",
+    "La plataforma de pedidos de reemplazo superó las comprobaciones técnicas. Confirme que se ajusta a las necesidades del negocio y retire el sistema antiguo sin dejar datos ni accesos activos.",
+    [
+      [
+        "cissp-q-0056",
+        "Etapa de aceptación del negocio",
+        "Omitir la aceptación de usuarios después de las pruebas de especificación",
+        "Hacer que los usuarios validen las necesidades del negocio",
+        "Repetir únicamente las pruebas de especificación",
+        "La conformidad técnica no demuestra que el sistema satisfaga las necesidades del negocio.",
+        "La validación comprueba que el sistema sea el adecuado para los usuarios."
+      ],
+      [
+        "cissp-q-0055",
+        "Lista de verificación para la retirada",
+        "Apagar solo el hardware",
+        "Gestionar los datos, el acceso y los medios",
+        "Mantener activas las cuentas antiguas como referencia",
+        "Considere la retirada como una etapa del ciclo de vida de seguridad.",
+        "La retirada segura abarca los datos, el acceso y los medios."
+      ],
+      [
+        "cissp-q-0038",
+        "Modelo de acceso de reemplazo",
+        "Confiar en las solicitudes desde redes de oficina",
+        "Autenticar y autorizar cada solicitud",
+        "Confiar en cualquier dispositivo conectado a la VPN",
+        "La ubicación de red por sí sola no debe establecer la confianza.",
+        "Zero trust evalúa cada solicitud sin importar la ubicación."
+      ],
+      [
+        "cissp-q-0013",
+        "Punto de partida de la planificación de continuidad",
+        "Comprar primero el hardware de recuperación",
+        "Realizar un análisis de impacto en el negocio",
+        "Copiar sin cambios el diseño del sistema antiguo",
+        "Empiece por identificar las funciones críticas y sus límites de tiempo.",
+        "El BIA orienta las decisiones de continuidad posteriores."
+      ]
+    ]
+  ]
+]

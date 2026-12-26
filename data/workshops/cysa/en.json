@@ -1,0 +1,137 @@
+[
+  [
+    "Rebuild the incident timeline",
+    "The incident lead needs one ordered timeline from the firewall, domain controller, and payroll server before the morning review. Acceptance requires a common time source and a fresh correlation run.",
+    [
+      [
+        "cysa-q-0001",
+        "Payroll server time source",
+        "Local clock only",
+        "Approved NTP server",
+        "Public time pool without approval",
+        "Compare the server clock with the other log sources, then set the same trusted time source.",
+        "A common accurate NTP source aligns event timestamps for correlation."
+      ]
+    ]
+  ],
+  [
+    "Keep container evidence",
+    "A short lived web container vanished before the response team could inspect its local logs. Preserve records for the next incident while keeping the service deployment unchanged.",
+    [
+      [
+        "cysa-q-0002",
+        "Container log destination",
+        "Container filesystem only",
+        "Central log collector",
+        "Developer laptop share",
+        "Send records out while the container is still running.",
+        "Near real time off-container logging preserves events after ephemeral workloads disappear."
+      ]
+    ]
+  ],
+  [
+    "Review the sender domain",
+    "Staff report an invoice message whose visible sender domain does not match the authenticated sending domain. Set the mail review decision so the message is handled according to the authentication result.",
+    [
+      [
+        "cysa-q-0008",
+        "Message authentication disposition",
+        "Treat SPF pass alone as aligned",
+        "Fail DMARC alignment",
+        "Mark as authenticated because a DKIM header is absent",
+        "Check whether SPF or DKIM authenticates the visible From domain.",
+        "DMARC requires alignment with the visible From domain through SPF or DKIM."
+      ]
+    ]
+  ],
+  [
+    "Standardize phishing triage",
+    "Analysts use different steps for the same phishing report, and the manager wants a safe path toward automation. Document a repeatable workflow and keep the high impact action controlled.",
+    [
+      [
+        "cysa-q-0014",
+        "Triage workflow",
+        "Automate each analyst's current steps",
+        "Document a standard playbook first",
+        "Let each shift choose its own closure path",
+        "Make the response consistent before automating it.",
+        "A documented playbook standardizes actions and outcomes before automation."
+      ],
+      [
+        "cysa-q-0015",
+        "Automation outcome metric",
+        "Count alerts closed",
+        "Compare mean time to respond",
+        "Count playbook edits",
+        "Measure time from detection to action.",
+        "Mean time to respond shows whether automation shortened response time."
+      ]
+    ]
+  ],
+  [
+    "Prioritize the remediation queue",
+    "The weekly change window can address two security tasks. Choose the exposed actively exploited issue first, then make sure completed patches are verified.",
+    [
+      [
+        "cysa-q-0025",
+        "First remediation ticket",
+        "CVSS 9.8 on isolated test server",
+        "Internet facing VPN issue listed in KEV",
+        "Internal library with low EPSS",
+        "Consider exposure and evidence of active exploitation alongside severity.",
+        "An internet exposed KEV issue has stronger immediate risk than a higher score on an isolated host."
+      ],
+      [
+        "cysa-q-0031",
+        "Patch closure evidence",
+        "Close after deployment job reports success",
+        "Rescan and confirm the finding is gone",
+        "Close when the change window ends",
+        "Check whether the affected system is actually fixed.",
+        "Rescanning verifies that patches applied and the vulnerability is no longer present."
+      ]
+    ]
+  ],
+  [
+    "Contain and report the file server incident",
+    "Ransomware is active on a file server, and legal expects possible litigation. The response lead needs a contained host, preserved evidence, and a concise leadership update grounded in the investigation.",
+    [
+      [
+        "cysa-q-0038",
+        "Initial host action",
+        "Power off immediately",
+        "Isolate from network and collect volatile evidence",
+        "Delete suspicious files before collection",
+        "Stop spread while preserving the running system for volatile evidence.",
+        "Network isolation limits spread while allowing volatile evidence to be collected first."
+      ],
+      [
+        "cysa-q-0039",
+        "Evidence handoff record",
+        "Email summary after delivery",
+        "Record each custodian, time, and action",
+        "Rely on the image filename",
+        "Record every transfer as it happens.",
+        "A chain of custody shows who handled evidence and what was done to it."
+      ],
+      [
+        "cysa-q-0045",
+        "Lessons learned finding",
+        "Malware infected the portal",
+        "Unowned plugin patching left exposure open",
+        "The alert arrived during a busy shift",
+        "Trace the incident past the visible symptom to a fixable condition.",
+        "Root cause analysis identifies the underlying process failure that can be corrected."
+      ],
+      [
+        "cysa-q-0046",
+        "First section for leaders",
+        "Full forensic timeline",
+        "Executive summary with key decisions",
+        "Raw event export",
+        "Lead with the information leaders need to decide.",
+        "An executive summary gives leaders the key points before technical detail. "
+      ]
+    ]
+  ]
+]

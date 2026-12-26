@@ -1,0 +1,137 @@
+[
+  [
+    "Release source trace",
+    "A release record names a moving branch and production rebuilds a different package. Tie delivery to reviewed source and tested output.",
+    [
+      [
+        "awsdop-q-0001",
+        "Release revision",
+        "Branch name only",
+        "Commit identifier",
+        "Repository default branch",
+        "Record the immutable source revision.",
+        "A commit identifies the exact source revision used."
+      ]
+    ]
+  ],
+  [
+    "Build artifact mismatch",
+    "Test and production receive different binaries from separate builds. Keep the tested package intact through promotion.",
+    [
+      [
+        "awsdop-q-0002",
+        "Promotion input",
+        "Rebuild in each account",
+        "Build once and promote the identified output",
+        "Copy source and rebuild manually",
+        "Promote the artifact that passed testing.",
+        "One build keeps the package consistent across environments."
+      ]
+    ]
+  ],
+  [
+    "Deployment role denied",
+    "A tooling account pipeline cannot assume the production deployment role. Repair the trust path.",
+    [
+      [
+        "awsdop-q-0004",
+        "Role trust",
+        "Trust any AWS account",
+        "Trust the pipeline caller and allow its assume-role action",
+        "Grant the target role permission to assume itself",
+        "Check both sides of role assumption.",
+        "The caller needs permission and the target role must trust it."
+      ]
+    ]
+  ],
+  [
+    "Safe release promotion",
+    "Production deploys an image that was never scanned. Pin the verified image and retain a bounded rollback option.",
+    [
+      [
+        "awsdop-q-0016",
+        "Image reference",
+        "Mutable latest tag",
+        "Exact ECR image digest",
+        "Repository name without tag",
+        "Use an identifier for the exact image content.",
+        "A digest points to the image content that passed scanning."
+      ],
+      [
+        "awsdop-q-0015",
+        "Rollback retention",
+        "Delete all prior versions immediately",
+        "Restore prior version and expire noncurrent versions after rollback window",
+        "Keep every old version forever",
+        "Preserve the previous object only for the approved recovery period.",
+        "Version restore enables rollback and lifecycle can expire older versions."
+      ]
+    ]
+  ],
+  [
+    "Test gate and evidence",
+    "A failed assertion still permits promotion, and the audit team needs named test results. Fix the gate and report configuration.",
+    [
+      [
+        "awsdop-q-0011",
+        "Test exit status",
+        "Pipe output while ignoring test status",
+        "Preserve nonzero test status to fail the build",
+        "Always return success after formatter",
+        "Make the test command result control promotion.",
+        "A failed test must keep a failing status so deployment stops."
+      ],
+      [
+        "awsdop-q-0008",
+        "Report files",
+        "No report configuration",
+        "Configure buildspec report files and format",
+        "Upload only a screenshot",
+        "Tell CodeBuild which test outputs to display.",
+        "Report configuration identifies output files and format."
+      ]
+    ]
+  ],
+  [
+    "Cross-account release",
+    "A tested package must move from the tooling account to production with restricted access and encrypted artifact support.",
+    [
+      [
+        "awsdop-q-0017",
+        "Artifact ownership",
+        "Public artifact bucket",
+        "Trusted bucket ownership with explicit cross-account access",
+        "Personal bucket credentials in pipeline",
+        "Keep artifact access within the approved account relationship.",
+        "Cross-account artifact use needs trusted ownership and explicit permissions."
+      ],
+      [
+        "awsdop-q-0006",
+        "KMS access",
+        "S3 permission only",
+        "Allow required KMS key use as well as S3 access",
+        "Disable encryption for the promotion",
+        "Check the encryption key authorization separately.",
+        "Encrypted artifacts require KMS permission in addition to S3 access."
+      ],
+      [
+        "awsdop-q-0018",
+        "Runtime permissions",
+        "Runtime can publish release objects",
+        "Runtime can read only required release objects",
+        "Runtime has full bucket administration",
+        "Remove capabilities the application does not need.",
+        "Read-only scoped access prevents the runtime from publishing releases."
+      ],
+      [
+        "awsdop-q-0030",
+        "Approved release catalog",
+        "Uncontrolled manual package selection",
+        "Use a governed Service Catalog product and approved version",
+        "Let each team publish its own public package",
+        "Route consumers through an approved product definition.",
+        "Service Catalog provides governed products with portfolio access controls and approved versions."
+      ]
+    ]
+  ]
+]

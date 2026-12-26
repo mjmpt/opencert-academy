@@ -1,0 +1,137 @@
+[
+  [
+    "Recover the production network",
+    "A production virtual network was deleted during cleanup and caused an outage. Set a deletion guard that still lets the network team make approved changes.",
+    [
+      [
+        "az900-q-0016",
+        "Production network lock",
+        "No lock on the production network",
+        "CanNotDelete lock",
+        "ReadOnly lock",
+        "Choose the guard that blocks deletion while permitting edits.",
+        "CanNotDelete blocks deletion while authorized users can still modify the resource."
+      ]
+    ]
+  ],
+  [
+    "Limit the contractor role",
+    "A contractor needs to tune warehouse virtual machines for a short project. Scope access so the work cannot reach other subscription resources.",
+    [
+      [
+        "az900-q-0014",
+        "Contractor role scope",
+        "Subscription scope",
+        "rg-warehouse resource group scope",
+        "Tenant root scope",
+        "Set the boundary at the group that contains the warehouse VMs.",
+        "A role assigned at a resource group applies to that group and its resources only."
+      ]
+    ]
+  ],
+  [
+    "Enforce allowed regions",
+    "A software team must keep new resources in approved EU regions. A recent demo used a US region, so block new deployments outside the approved list.",
+    [
+      [
+        "az900-q-0017",
+        "Location enforcement",
+        "Audit resources outside the EU",
+        "Deny creation outside the allowed EU regions",
+        "Tag resources outside the EU after deployment",
+        "Pick the policy effect that prevents a noncompliant create request.",
+        "An Azure Policy location rule with deny rejects create requests outside allowed regions."
+      ]
+    ]
+  ],
+  [
+    "Keep the launch site available",
+    "A ticket site must handle a sudden traffic spike and survive a datacenter outage without leaving its region. Set the compute scaling approach and placement.",
+    [
+      [
+        "az900-q-0011",
+        "VM instance scaling",
+        "Keep a fixed VM count and resize each VM by hand",
+        "Use a Virtual Machine Scale Set to add or remove instances based on demand",
+        "Move one VM to a larger size only after the outage",
+        "The requirement is to change the number of instances as load changes.",
+        "Virtual Machine Scale Sets can automatically increase or decrease instance count based on demand."
+      ],
+      [
+        "az900-q-0007",
+        "Datacenter fault placement",
+        "Place both web VMs in one availability zone",
+        "Place web VMs in separate availability zones in the region",
+        "Place both web VMs in the same datacenter",
+        "Choose placement with independent datacenter facilities inside the region.",
+        "Availability zones are separate locations in a region with independent power, cooling, and networking."
+      ]
+    ]
+  ],
+  [
+    "Connect the private database",
+    "VMs in a virtual network need to reach a managed database without a public IP path. Engineers also need controlled command-line access from a borrowed laptop during the change window.",
+    [
+      [
+        "az900-q-0025",
+        "Database network path",
+        "Enable the database public endpoint for the VMs",
+        "Use a private endpoint with a private IP in the virtual network",
+        "Put the database password in a VM startup script",
+        "Keep the service reachable through the virtual network address space.",
+        "A private endpoint gives the database a private IP inside the virtual network."
+      ],
+      [
+        "az900-q-0153",
+        "Temporary admin shell",
+        "Install Azure CLI on the borrowed laptop",
+        "Use Cloud Shell in the browser",
+        "Share a teammate's local shell session",
+        "Use the browser-based option that already has Azure tools available.",
+        "Cloud Shell provides a browser shell with Azure CLI or PowerShell ready and authenticated."
+      ]
+    ]
+  ],
+  [
+    "Move and govern the audit archive",
+    "A law firm must move a large archive over a slow link, retain it at low cost, and send an alert before monthly spend reaches its limit. Configure the transfer, storage tier, and spending signal.",
+    [
+      [
+        "az900-q-0123",
+        "Bulk archive transfer",
+        "Upload all 70 TB over the daily internet link",
+        "Use Azure Data Box for the large offline transfer",
+        "Email the files to the storage administrator",
+        "Choose the transfer method designed for large datasets and limited network capacity.",
+        "Data Box ships a physical device to move large data offline."
+      ],
+      [
+        "az900-q-0116",
+        "Rarely read archive tier",
+        "Hot tier",
+        "Archive tier",
+        "Premium SSD",
+        "The records are rarely read and can tolerate rehydration delay.",
+        "Archive has the lowest storage cost for rarely read data and requires rehydration."
+      ],
+      [
+        "az900-q-0143",
+        "Spend threshold alert",
+        "Create a resource lock at the chosen threshold",
+        "Create a Cost Management budget alert at the chosen threshold",
+        "Wait for the monthly invoice before checking spend",
+        "Select the control that sends an alert when spending reaches a configured amount.",
+        "Budgets in Cost Management raise alerts at thresholds you set."
+      ],
+      [
+        "az900-q-0145",
+        "Department cost grouping",
+        "Assume resource group tags automatically appear on every VM",
+        "Use Azure Policy to add or inherit the required tag",
+        "Put department names only in VM display names",
+        "Resource tags need an explicit way to reach child resources.",
+        "Tags do not inherit by default, and Azure Policy can add or inherit them."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Slow scrape target",
+    "A monitoring endpoint sometimes takes 22 seconds to answer. Keep the 20 second scrape cadence and choose the longest valid timeout, accepting that slower requests will time out.",
+    [
+      [
+        "prom-q-0023",
+        "Scrape timeout",
+        "25s",
+        "20s",
+        "30s",
+        "The timeout cannot exceed the interval.",
+        "A 20 second timeout fits within the 20 second scrape interval."
+      ]
+    ]
+  ],
+  [
+    "Hidden production target",
+    "A discovery job finds both test and production endpoints after a deployment. Restrict collection to production before any scrape is sent.",
+    [
+      [
+        "prom-q-0014",
+        "Target filter",
+        "Keep all discovered namespaces",
+        "Drop targets outside production with target relabeling",
+        "Filter samples after ingestion",
+        "Filter discovered candidates before scraping.",
+        "Target relabeling removes unwanted targets before Prometheus scrapes them."
+      ]
+    ]
+  ],
+  [
+    "Missing page delivery",
+    "A rule is firing for the intended service, but the on-call team receives no notification. Restore the notification path and retain the rule evaluation in Prometheus.",
+    [
+      [
+        "prom-q-0021",
+        "Notification handling",
+        "Prometheus rule sends directly to the receiver",
+        "Route firing alerts through Alertmanager",
+        "Disable the alert rule",
+        "Separate rule evaluation from notification delivery.",
+        "Alertmanager handles routing, grouping, silences, and delivery."
+      ]
+    ]
+  ],
+  [
+    "Checkout alert signal",
+    "Checkout failures rise during a brief traffic burst, but the service owner wants a page only for a sustained customer impact. Configure a meaningful delay and make the alert actionable.",
+    [
+      [
+        "prom-q-0077",
+        "Alert persistence",
+        "Fire on the first evaluation",
+        "Set for: 10m",
+        "Set for: 10s",
+        "Require the condition to remain active for the agreed duration.",
+        "The for clause delays firing until the expression remains active for ten minutes."
+      ],
+      [
+        "prom-q-0076",
+        "Page condition",
+        "A low-level cache signal with no user impact",
+        "Sustained checkout failure above the agreed threshold",
+        "Any brief latency movement",
+        "Use a sustained signal that responders can act on.",
+        "A customer-facing failure signal supports an operational response decision."
+      ]
+    ]
+  ],
+  [
+    "Exporter rollout review",
+    "A storage appliance exporter is upgraded during a controlled change. Verify collection health, then protect dashboards and alerts from an unnoticed metric schema change.",
+    [
+      [
+        "prom-q-0061",
+        "Upstream collection check",
+        "Check only Prometheus scrape success",
+        "Check exporter collection status and freshness",
+        "Assume every successful scrape proves appliance data is current",
+        "The exporter has a separate connection to the appliance.",
+        "Scrape success proves Prometheus reached the exporter, not that upstream collection is fresh."
+      ],
+      [
+        "prom-q-0063",
+        "Upgrade validation",
+        "Deploy to every target immediately",
+        "Compare exposition and validate consumers in a limited rollout",
+        "Ignore renamed labels when scrapes succeed",
+        "A successful scrape does not guarantee the metric contract stayed the same.",
+        "A limited rollout reveals schema changes before broad deployment."
+      ]
+    ]
+  ],
+  [
+    "Production monitoring change",
+    "Prepare a production monitoring update for a managed storage service. Declare stable targets, validate the exporter contract on a limited rollout, and route resulting alerts through the notification service.",
+    [
+      [
+        "prom-q-0022",
+        "Stable target declaration",
+        "Discover a nonexistent dynamic inventory",
+        "List stable target addresses in static configuration",
+        "Use a metric label as the target address",
+        "The target set is small and stable, so use the simplest declaration.",
+        "Static configuration directly lists stable addresses."
+      ],
+      [
+        "prom-q-0062",
+        "Exporter access",
+        "Use a broad shared administrator account",
+        "Use a limited account and enable collectors in stages",
+        "Enable every per-record collector by default",
+        "Check privileges and the detail level before enabling collection.",
+        "A narrow account and staged collectors limit privilege and unnecessary detail."
+      ],
+      [
+        "prom-q-0071",
+        "Rule file validation",
+        "Deploy without checking syntax",
+        "Run promtool check rules",
+        "Check only the dashboard rendering",
+        "Validate the rule file before sending the change for deployment.",
+        "promtool check rules checks the syntax of a rule file."
+      ],
+      [
+        "prom-q-0072",
+        "Alert notification path",
+        "Prometheus only",
+        "Prometheus alerts routed through Alertmanager",
+        "Dashboard browser only",
+        "Choose the component that groups and routes notifications.",
+        "Alertmanager provides routing, grouping, silencing, and delivery behavior."
+      ]
+    ]
+  ]
+]

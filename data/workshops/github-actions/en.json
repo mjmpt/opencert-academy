@@ -1,0 +1,137 @@
+[
+  [
+    "Keep validation unprivileged",
+    "A pull request workflow runs contributor-controlled code. Accept the change only if both pull requests and pushes to main receive validation without deployment access.",
+    [
+      [
+        "ghactions-q-0001",
+        "Validation trigger",
+        "push only",
+        "pull_request and push to main",
+        "pull_request_target",
+        "Use the event that checks proposed changes, then add the main branch update event.",
+        "The two triggers cover proposed and merged changes while read-only permissions limit validation access."
+      ]
+    ]
+  ],
+  [
+    "Recover the missing release file",
+    "A package job succeeds, but a dependent publish job on a fresh runner cannot find its binary. The publish job must receive the exact build output.",
+    [
+      [
+        "ghactions-q-0008",
+        "Binary handoff",
+        "Read dist/agent from the build runner",
+        "Upload and download the binary as an artifact",
+        "Rely on needs: build to share the file",
+        "Job ordering does not carry the runner's files. Pass the file explicitly.",
+        "Artifacts transfer files between jobs that use separate runners."
+      ]
+    ]
+  ],
+  [
+    "Isolate the untrusted title",
+    "A report step inserts a contributor supplied pull request title into a shell command. Keep the report accurate and prevent the title from becoming generated shell code.",
+    [
+      [
+        "ghactions-q-0023",
+        "Title input",
+        "Interpolate the title into run script text",
+        "Pass it through an environment variable and validate it",
+        "Base64 encode it and execute the decoded text",
+        "Separate the input value from the script source before using it.",
+        "Environment data avoids building shell source from untrusted text, and validation constrains use."
+      ]
+    ]
+  ],
+  [
+    "Gate and diagnose a release",
+    "A release has independent lint and test jobs. Packaging waits for tests, while a diagnostic report must run even after a test failure. Keep the package gated.",
+    [
+      [
+        "ghactions-q-0007",
+        "Package dependency",
+        "needs: lint",
+        "needs: test",
+        "needs: diagnostic",
+        "Keep the package dependent on the result that qualifies it.",
+        "The test dependency gates packaging, while diagnostics can use an explicit status condition."
+      ],
+      [
+        "ghactions-q-0009",
+        "Diagnostic condition",
+        "success()",
+        "always()",
+        "failure() && cancelled()",
+        "Choose a condition that still permits reporting after a failed test.",
+        "An explicit post failure condition lets the report run without changing deployment gates."
+      ]
+    ]
+  ],
+  [
+    "Bound and complete compatibility",
+    "A release matrix contains 12 supported builds. The runner pool can handle three at once, and the team needs results for every platform after any individual failure.",
+    [
+      [
+        "ghactions-q-0124",
+        "Concurrent matrix jobs",
+        "max-parallel: 12",
+        "max-parallel: 3",
+        "max-parallel: 1",
+        "Set the cap to the runner pool's safe capacity.",
+        "A concurrency cap limits simultaneous matrix jobs without removing combinations."
+      ],
+      [
+        "ghactions-q-0125",
+        "Failure handling",
+        "fail-fast: true",
+        "fail-fast: false",
+        "continue-on-error: true",
+        "Allow the other matrix entries to finish and report their own failures.",
+        "Disabling fail-fast preserves the full compatibility result set."
+      ]
+    ]
+  ],
+  [
+    "Ship a traceable, least privilege artifact",
+    "A release workflow builds an agent, transfers it to a publish job, and uses cloud access only after validation. The published file must match its provenance, and cloud credentials must be short lived.",
+    [
+      [
+        "ghactions-q-0032",
+        "Build output transfer",
+        "Rebuild the archive in the publish job",
+        "Download the build job artifact",
+        "Read the build runner workspace",
+        "Carry forward the file produced by the qualifying build.",
+        "Artifacts preserve exact files across jobs."
+      ],
+      [
+        "ghactions-q-0118",
+        "Attested subject",
+        "Attest the first build, then publish a rebuilt file",
+        "Attest the final file that is published",
+        "Attest the workflow log only",
+        "Keep the provenance subject identical to the release file.",
+        "Attesting the deployed file maintains the relationship between artifact and provenance."
+      ],
+      [
+        "ghactions-q-0109",
+        "Cloud credential",
+        "Permanent cloud key in repository secrets",
+        "OIDC identity token with provider validation",
+        "Organization wide shared password",
+        "Use the workflow identity to request temporary provider access.",
+        "OIDC can provide short lived cloud access after the provider validates configured claims."
+      ],
+      [
+        "ghactions-q-0105",
+        "Untrusted validation access",
+        "Give the title validator deployment credentials",
+        "Run untrusted validation without deployment credentials",
+        "Grant contents and packages write to every job",
+        "Keep contributor input processing separate from privileged release work.",
+        "Separating untrusted validation from privileged deployment reduces available authority."
+      ]
+    ]
+  ]
+]

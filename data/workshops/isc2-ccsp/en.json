@@ -1,0 +1,137 @@
+[
+  [
+    "Public bucket containment",
+    "A review found customer files readable from the internet after a team created a bucket for quick sharing. Block the exposure at the organization boundary.",
+    [
+      [
+        "ccsp-q-0063",
+        "Storage exposure guardrail",
+        "Project teams may allow public access",
+        "Organization-wide public access prevention",
+        "Monthly report only",
+        "Apply a control that blocks the risky setting even when a team misconfigures a bucket.",
+        "Organization guardrails prevent public exposure across individual bucket mistakes."
+      ]
+    ]
+  ],
+  [
+    "Regional copy correction",
+    "A contract limits customer data to approved EU locations, but replication sends a copy elsewhere. Restore the allowed location boundary.",
+    [
+      [
+        "ccsp-q-0064",
+        "Replication destination",
+        "Unapproved global region",
+        "Approved EU region only",
+        "Any provider region",
+        "Check every replica against the residency requirement.",
+        "Region restrictions and location policies keep storage copies where they are allowed."
+      ]
+    ]
+  ],
+  [
+    "Recovery rehearsal",
+    "A new recovery plan has not been exercised. The business wants staff to learn roles without putting production at risk.",
+    [
+      [
+        "ccsp-q-0099",
+        "First recovery exercise",
+        "Live production failover",
+        "Tabletop walkthrough",
+        "Unannounced destructive test",
+        "Start with a discussion exercise that does not alter systems.",
+        "A tabletop lets participants walk through roles without affecting production."
+      ]
+    ]
+  ],
+  [
+    "Evidence preservation",
+    "An incident investigator must preserve evidence from a running compromised VM that may be replaced by automation. Capture the evidence in defensible order.",
+    [
+      [
+        "ccsp-q-0130",
+        "First evidence collection",
+        "Power off and image disk",
+        "Capture volatile memory and state first",
+        "Delete the VM and review billing logs",
+        "Collect the evidence most likely to disappear when the system changes.",
+        "Volatile data is lost when the system changes or stops, so collect it first."
+      ],
+      [
+        "ccsp-q-0132",
+        "Evidence handling record",
+        "No record if hash matches",
+        "Hash plus chain of custody",
+        "Email the snapshot without tracking",
+        "Integrity and handling history answer different questions.",
+        "Hashes show evidence is unchanged, and chain of custody records who handled it and when."
+      ]
+    ]
+  ],
+  [
+    "Safer application delivery",
+    "A production template change exposed an admin port, and a code review found SQL built from user input. Add checks before the next release.",
+    [
+      [
+        "ccsp-q-0109",
+        "Template review gate",
+        "Deploy template directly",
+        "Review and scan infrastructure code",
+        "Disable change history",
+        "Treat infrastructure templates as code before they reach production.",
+        "Review and scanning can catch unsafe infrastructure changes before deployment."
+      ],
+      [
+        "ccsp-q-0108",
+        "Database query construction",
+        "Concatenate user input",
+        "Parameterized query",
+        "Escape quotes by hand only",
+        "Keep input values separate from the SQL statement structure.",
+        "Parameterized queries separate data from code and prevent SQL injection."
+      ]
+    ]
+  ],
+  [
+    "Resilient and traceable cloud service",
+    "A critical service needs near-zero data loss on a zone failure and a tested recovery region for larger incidents. Protect internal traffic and retain useful evidence.",
+    [
+      [
+        "ccsp-q-0052",
+        "Replication mode",
+        "Asynchronous daily copy",
+        "Synchronous zone replication",
+        "Single zone only",
+        "Near-zero data loss needs writes present at the recovery location.",
+        "Synchronous replication keeps the recovery point close to zero and supports short recovery time."
+      ],
+      [
+        "ccsp-q-0118",
+        "Service-to-service transport",
+        "Plain HTTP",
+        "Mutual TLS",
+        "Unauthenticated shared network",
+        "Protect traffic and verify both service endpoints.",
+        "Mutual TLS encrypts traffic and authenticates both services."
+      ],
+      [
+        "ccsp-q-0136",
+        "Detection data view",
+        "Provider logs only",
+        "Correlated provider, firewall, and endpoint logs",
+        "Separate unreviewed log files",
+        "A multi-stage incident needs signals from multiple sources together.",
+        "Correlation across sources can reveal attack stages that one source misses."
+      ],
+      [
+        "ccsp-q-0100",
+        "Recovery region readiness",
+        "Assume capacity is available",
+        "Confirm quota and test failover",
+        "Wait for an outage to check",
+        "A recovery plan must prove the region can start the required workload.",
+        "Quota checks and regular failover tests expose capacity gaps before an outage."
+      ]
+    ]
+  ]
+]

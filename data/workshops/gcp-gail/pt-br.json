@@ -1,0 +1,137 @@
+[
+  [
+    "Fila de extração de faturas",
+    "A equipe de entrada de faturas precisa extrair campos estruturados de uma grande fila de documentos, com baixa latência e custo de solicitações controlado. Selecione o nível de serviço antes de reabrir o recebimento.",
+    [
+      [
+        "gail-q-0004",
+        "Nível de serviço do modelo",
+        "Nível de raciocínio de alto custo",
+        "Nível Flash-Lite",
+        "Somente revisão manual",
+        "Ajuste a solicitação ao volume, à latência e às restrições de custo.",
+        "O Flash-Lite foi projetado para solicitações de alto volume e sensíveis à latência, com custo mais baixo."
+      ]
+    ]
+  ],
+  [
+    "Corrigir a busca no catálogo",
+    "Os clientes não encontram itens quando usam uma expressão diferente do título do produto, mas os códigos exatos das peças ainda precisam funcionar. Restaure os dois tipos de correspondência.",
+    [
+      [
+        "gail-q-0007",
+        "Modo de correspondência da busca",
+        "Somente semântica densa",
+        "Híbrido, denso e esparso",
+        "Somente palavras-chave exatas",
+        "O índice precisa entender a intenção e manter a correspondência exata dos códigos.",
+        "A busca híbrida combina correspondência semântica e sintática para expressões e códigos de peças."
+      ]
+    ]
+  ],
+  [
+    "Controle de liberação do modelo",
+    "Um serviço voltado a clientes tem um compromisso rigoroso de disponibilidade. Revise o ciclo de vida do modelo proposto antes de aprovar essa dependência para produção.",
+    [
+      [
+        "gail-q-0005",
+        "Ciclo de vida do modelo em produção",
+        "Modelo Preview sem alternativa de migração",
+        "Modelo GA com plano de migração",
+        "Modelo base sem revisão",
+        "Use um canal de lançamento com compromisso de disponibilidade documentado.",
+        "Modelos GA têm períodos de disponibilidade e aviso de migração definidos, enquanto o Preview não oferece garantia de GA."
+      ]
+    ]
+  ],
+  [
+    "Acesso controlado do agente",
+    "Os analistas precisam de um ambiente visual para criar um agente de suporte. Restrinja a seleção aos modelos aprovados em todos os projetos.",
+    [
+      [
+        "gail-q-0015",
+        "Espaço de trabalho para criar agentes",
+        "Código de produção sem revisão",
+        "Espaço de trabalho visual Agent Studio",
+        "Sessão compartilhada do console de administração",
+        "Escolha o espaço de trabalho low-code destinado à prototipagem de agentes.",
+        "O Agent Studio oferece um espaço de trabalho visual para prototipar prompts e criar agentes sem código."
+      ],
+      [
+        "gail-q-0021",
+        "Política de acesso a modelos",
+        "Permitir qualquer implantação de modelo",
+        "Política da organização para modelos aprovados",
+        "Desabilitar a revisão de modelos",
+        "Defina os limites de modelos permitidos onde os projetos possam herdá-los.",
+        "Uma política da organização do Model Garden pode controlar o acesso a modelos no escopo da organização, pasta ou projeto."
+      ]
+    ]
+  ],
+  [
+    "Assistente de documentos com fundamentação",
+    "A equipe de conformidade precisa de respostas limitadas a um conjunto aprovado de documentos. Também precisa de uma saída legível por máquina que o aplicativo possa consumir com segurança.",
+    [
+      [
+        "gail-q-0028",
+        "Escopo das fontes de resposta",
+        "Todos os sistemas conectados da empresa",
+        "Somente fontes de conformidade selecionadas",
+        "Busca pública sem restrições",
+        "Limite a recuperação ao material aprovado para esta tarefa.",
+        "O Notebook for business restringe as respostas a perguntas às fontes selecionadas manualmente."
+      ],
+      [
+        "gail-q-0017",
+        "Formato da resposta",
+        "Texto sem formato especificado",
+        "Campos JSON nomeados com validação",
+        "Markdown livre",
+        "Indique os campos exigidos e valide a estrutura retornada.",
+        "Formatos de saída explícitos orientam o modelo, enquanto a validação do aplicativo detecta resultados malformados."
+      ]
+    ]
+  ],
+  [
+    "Entrada governada de IA empresarial",
+    "Uma empresa está implantando um assistente de IA para trabalho confidencial e um agente separado capaz de chamar ferramentas aprovadas. Estabeleça limites de dados, controles de modelo e acesso atribuível às ferramentas antes do lançamento.",
+    [
+      [
+        "gail-q-0027",
+        "Espaço de trabalho dos funcionários",
+        "Chat público para consumidores",
+        "Espaço empresarial com SSO e ACLs",
+        "Conta compartilhada anônima",
+        "Use um espaço de trabalho com identidade organizacional e permissões para as fontes.",
+        "Os controles empresariais incluem SSO e acesso aos dados organizacionais que respeita as permissões."
+      ],
+      [
+        "gail-q-0022",
+        "Revisão do Model Garden",
+        "Implantar imediatamente os modelos sinalizados",
+        "Revisar os modelos sinalizados e bloquear os inseguros",
+        "Ignorar todos os resultados da verificação",
+        "Confira o resultado antes da implantação.",
+        "Os modelos suspeitos exigem revisão. Os modelos inseguros são bloqueados."
+      ],
+      [
+        "gail-q-0014",
+        "Identidade que chama o agente",
+        "Conta de administrador compartilhada",
+        "Identidade exclusiva do agente implantado",
+        "Conta pessoal do desenvolvedor",
+        "Permita atribuir cada agente implantado de forma independente.",
+        "Identidades exclusivas de agentes permitem controle pelo IAM e distinção entre agentes na auditoria."
+      ],
+      [
+        "gail-q-0023",
+        "Limite de segurança da resposta",
+        "Sem filtragem de conteúdo",
+        "Limites de segurança testados",
+        "Bloquear todas as respostas",
+        "Ajuste o limite ao risco do serviço e valide o resultado.",
+        "A filtragem integrada e a pontuação de segurança podem ser testadas em relação à tolerância a riscos da organização."
+      ]
+    ]
+  ]
+]

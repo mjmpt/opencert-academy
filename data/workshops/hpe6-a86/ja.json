@@ -1,0 +1,137 @@
+[
+  [
+    "loop protectionが作動したdesk portを復旧する",
+    "教室のportは、loop protectionが戻り経路を検出した後に停止しました。保護機能を維持したまま、影響を受けたendpoint接続だけを復旧します。",
+    [
+      [
+        "a86-q-0071",
+        "Desk portのloop状態",
+        "loopを確認せずportを無効のままにする",
+        "loopの原因を取り除き、portを復旧して検証する",
+        "switch全体でloop protectionを無効にする",
+        "停止理由を証拠として扱い、まず原因を取り除きます。",
+        "表示された停止理由はloop検出を示しています。probeが戻ったためloop protectionがportを無効にしました。これは想定された保護動作です。"
+      ]
+    ]
+  ],
+  [
+    "遅い銅線リンクを修理する",
+    "教室のリンクは100 Mbps half duplexでネゴシエートされ、負荷時にエラーが増えます。物理リンクが設計上のGigabit serviceを支えられる場合にのみ受け入れます。",
+    [
+      [
+        "a86-q-0074",
+        "リンクネゴシエーションと配線設備",
+        "100 Mbps half duplexに固定する",
+        "auto negotiationを復元し、配線設備を修理する",
+        "リンクがupなのでエラーを無視する",
+        "速度とエラーの傾向を使って物理経路を調べます。",
+        "ネゴシエートされた速度やduplexが誤り、エラーが増加している場合は、Layer 1配線設備またはネゴシエーションの障害です。両端のauto negotiationと配線設備の修理で解決します。"
+      ]
+    ]
+  ],
+  [
+    "ICMPとアプリケーション障害を切り分ける",
+    "hostからserverへpingは通りませんが、TCPアプリケーション接続は成功します。両方の結果を説明する証拠を添えてticketを完了します。",
+    [
+      [
+        "a86-q-0079",
+        "Incidentの結論",
+        "pingだけでserverに到達不能と判断する",
+        "ICMPの失敗を記録し、TCP serviceの動作を確認する",
+        "serviceを確認せずVLAN membershipを変更する",
+        "pingが試すprotocolと、動作中のapplication flowを比較します。",
+        "pingが確認するのはICMPだけです。policyでICMPを拒否しながらTCP service flowを許可できます。そのため、アプリケーションの成功がserviceのより強い証拠になります。"
+      ]
+    ]
+  ],
+  [
+    "冗長uplinkを構成する",
+    "2台のswitch間で、VLAN 20と99を通し、VLAN 99をuntaggedにする耐障害性のある2リンクuplinkが必要です。policyは論理aggregateに適用します。",
+    [
+      [
+        "a86-q-0064",
+        "LAGネゴシエーションmode",
+        "両memberをpassiveにする",
+        "論理LAGでLACP activeにする",
+        "無関係なリンクをstaticにする",
+        "ネゴシエーションを開始できるようにし、aggregateを1つのinterfaceとして設定します。",
+        "LAG policyはlag interfaceに設定します。trunk native、allowed list、LACP modeをactiveにし、physical portはlag member commandで追加します。"
+      ],
+      [
+        "a86-q-0065",
+        "Uplinkの接続先確認",
+        "古い配線記録を信頼する",
+        "各端でLLDP chassisとportを確認する",
+        "ラベルが一致すれば経路も正しいとみなす",
+        "配線変更ticketを完了する前に、接続中のneighborを確認します。",
+        "LLDP neighbor情報には直接接続されたchassisとportの識別情報が示されます。設定レビューでは分からないuplinkの入れ替わりも検出できます。"
+      ]
+    ]
+  ],
+  [
+    "機器群の容量変更を展開する",
+    "新しいfirmware releaseと容量レビューが複数のclosetに影響します。releaseを安全に段階展開し、継続的なリソース圧迫で障害が起きる前に作業を開始します。",
+    [
+      [
+        "a86-q-0085",
+        "Firmwareの展開",
+        "すべてのswitchを一度にupgradeする",
+        "checkpointを設け、rollbackを準備して1台をpilotにする",
+        "検証手順なしで機器群への展開を始める",
+        "最初の影響範囲を絞り、作業時間内に復旧する方法を決めます。",
+        "checkpointを設けた段階的なpatch適用と、最初の1台での検証により、機器群へ展開する前にreleaseを確認できます。作業時間内にrollbackできるよう準備します。"
+      ],
+      [
+        "a86-q-0086",
+        "容量ticketの開始条件",
+        "PoE拒否やuplink障害が起きるまで待つ",
+        "継続的な割り当て量とピーク使用量をもとに容量作業を開始する",
+        "静かな時間帯の測定だけを使う",
+        "繰り返し測定された圧迫に基づき、service拒否の前に対応します。",
+        "しきい値に基づく運用では、測定した割り当て量とピーク使用率から容量作業ticketを起票します。拒否や飽和がユーザー障害になる前に対応できます。"
+      ]
+    ]
+  ],
+  [
+    "route付きlab VLANを導入する",
+    "新しいlab subnetには、ローカルgateway service、対応するDHCP lease、data centreとinternetへのrouteが必要です。hostに有効なアドレスが割り当てられ、両方の経路がcoreを通る場合にのみ受け入れます。",
+    [
+      [
+        "a86-q-0066",
+        "Lab VLANのgateway SVI",
+        "interface addressなしでVLANを作成する",
+        "VLAN interfaceに計画済みgateway addressを設定する",
+        "無関係なaccess portにgateway addressを設定する",
+        "ローカルswitchingだけではroutingされた出口になりません。",
+        "SVIはVLAN内のgateway addressを提供します。interface vlanのaddress設定がないと、memberはローカルでswitchingするだけで、routingされた出口を持ちません。"
+      ],
+      [
+        "a86-q-0069",
+        "DHCP scopeのsubnet",
+        "以前のsubnet範囲を割り当てる",
+        "新しいSVI subnetのアドレスを割り当てる",
+        "無関係なVLANのアドレスを割り当てる",
+        "service scopeをgatewayのnetworkに一致させます。",
+        "addressing serviceはSVI subnetに合わせる必要があります。古い範囲を割り当てるscopeでは、switchingとgateway addressが正しくても、hostは誤ったsubnetに入り、または到達先を失います。"
+      ],
+      [
+        "a86-q-0068",
+        "データセンターの集約経路（コア 10.10.0.2）",
+        "172.16.0.0/16 を切断済みのルーター経由でルーティングする",
+        "172.16.0.0/16をvia 10.10.0.2でrouteする",
+        "10.10.0.2/32を172.16.0.0経由でrouteする",
+        "宛先prefixを先に指定し、到達可能なcoreのnext hopを続けます。",
+        "CX static routeの構文ではprefixを先に、next hopを次に指定します。これはdefault /0 routeと、core neighbor経由の172.16 summaryの両方に適用されます。"
+      ],
+      [
+        "a86-q-0083",
+        "変更後のinventory記録",
+        "古いserial、address、firmwareを残す",
+        "新しいserial、address、firmwareを記録する",
+        "closet名だけを記録する",
+        "変更内容を確認できるうちに運用記録を更新します。",
+        "変更ごとに記録を更新すれば、記録はインフラの一部として機能します。古いinventoryは後の誤ったaddressingやmonitoring対応に直結します。"
+      ]
+    ]
+  ]
+]

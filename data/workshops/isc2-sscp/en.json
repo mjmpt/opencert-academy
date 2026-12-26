@@ -1,0 +1,137 @@
+[
+  [
+    "Retire the stale export role",
+    "A billing team reports that a former project role still exposes payroll exports. Remove the obsolete access and leave invoice work available.",
+    [
+      [
+        "sscp-q-0008",
+        "Invoice clerk access",
+        "Invoice viewer plus payroll export",
+        "Invoice viewer",
+        "Payroll viewer",
+        "Compare each permission with the clerk's current duties.",
+        "Removing stale rights keeps access aligned with current work."
+      ]
+    ]
+  ],
+  [
+    "Repair the emergency firewall record",
+    "An emergency rule restored a service during an outage, but the ticket has no owner or review date. Record the exception so the next shift can manage it.",
+    [
+      [
+        "sscp-q-0014",
+        "Emergency change record",
+        "Rule added with no follow-up record",
+        "Record scope, owner, assessment, and baseline update",
+        "Close ticket with generic success note",
+        "The urgent fix still needs a traceable record after service returns.",
+        "A prompt retrospective record helps reviewers assess and remove unexplained rules."
+      ]
+    ]
+  ],
+  [
+    "Close the departing contractor account",
+    "A contractor's end date passed, but the identity remains active in the directory. Make the offboarding action timely and auditable.",
+    [
+      [
+        "sscp-q-0044",
+        "Leaver account action",
+        "Wait for the manager to remember",
+        "Disable from the authoritative leaver event",
+        "Keep active until the next quarterly review",
+        "Use the event that reliably signals the employment change.",
+        "An authoritative feed removes memory from the disablement process."
+      ]
+    ]
+  ],
+  [
+    "Stage the service recovery",
+    "A file service is being recovered after suspected compromise. The team needs a safe restore order and a clear decision owner before users return.",
+    [
+      [
+        "sscp-q-0072",
+        "Backup source",
+        "Latest replica from the affected environment",
+        "Verified clean backup from before compromise",
+        "Unverified copy from the affected host",
+        "Choose a copy that the incident could not have altered.",
+        "A clean pre-compromise backup reduces the chance of restoring persistence."
+      ],
+      [
+        "sscp-q-0077",
+        "Recovery point objective",
+        "Accept data from the previous day",
+        "Set the allowed data age from business tolerance",
+        "Accept data from the previous week",
+        "Set the tolerated data age before choosing a restore point.",
+        "The recovery point objective defines tolerable data age."
+      ]
+    ]
+  ],
+  [
+    "Harden the remote access path",
+    "Administrators need remote access to a sensitive server during a maintenance window. Limit the path and make each session attributable.",
+    [
+      [
+        "sscp-q-0111",
+        "Admin entry path",
+        "Direct VPN access to every server",
+        "Jump host with strong factors and recorded sessions",
+        "Shared admin account through a bastion",
+        "Put a controlled checkpoint between remote users and servers.",
+        "A protected jump host and recorded sessions constrain and trace administration."
+      ],
+      [
+        "sscp-q-0109",
+        "Tunnel authorization",
+        "Entire internal network for every user",
+        "User, device, and application scoped access",
+        "All server subnets for managed devices",
+        "Grant only the destinations needed for the assigned task.",
+        "Scoped authorization limits the reach of a remote session."
+      ]
+    ]
+  ],
+  [
+    "Restore the clinic service safely",
+    "A clinic is restoring a patient scheduling service after an incident. The change must protect evidence, use a trustworthy recovery copy, and limit the restored network paths.",
+    [
+      [
+        "sscp-q-0069",
+        "Incident lead action",
+        "Restore service before collecting logs",
+        "Contain spread and preserve logs and images",
+        "Ask each team to delete suspicious files",
+        "Keep useful evidence before systems or files change.",
+        "Preserved evidence helps responders identify scope and the real cause."
+      ],
+      [
+        "sscp-q-0078",
+        "Recovery copy",
+        "Fast replica that stayed connected to production",
+        "Isolated clean copy with verified restore",
+        "Newest replica regardless of isolation",
+        "Replication can carry damage along with valid data.",
+        "An isolated clean copy avoids propagating production compromise."
+      ],
+      [
+        "sscp-q-0105",
+        "Restored service segmentation",
+        "Permit any clinic subnet to reach the service",
+        "Default deny with only required service paths",
+        "Monitor a flat network and review alerts later",
+        "Remove unnecessary paths before users reconnect.",
+        "Segmentation blocks unneeded paths instead of only observing them."
+      ],
+      [
+        "sscp-q-0079",
+        "Return to service approval",
+        "Resume when the first server responds",
+        "Named authority verifies restore evidence against objectives",
+        "Resume after the vendor confirms the software starts",
+        "Readiness needs evidence tied to the recovery targets.",
+        "A named authority checks the tested recovery against objectives before resumption."
+      ]
+    ]
+  ]
+]

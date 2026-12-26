@@ -1,0 +1,137 @@
+[
+  [
+    "Buat peninjauan perekrutan yang adil",
+    "Tim rekrutmen menemukan bahwa asistennya memberi peringkat berbeda kepada kandidat serupa dari kelompok yang berbeda. Sesuaikan proses peninjauan agar rilis berikutnya dapat diperiksa dan dipertanyakan.",
+    [
+      [
+        "ai901-q-0031",
+        "Aturan perbandingan kandidat",
+        "Bandingkan kandidat berdasarkan keanggotaan kelompok",
+        "Bandingkan kandidat dengan kriteria terkait pekerjaan yang sama",
+        "Bandingkan kandidat berdasarkan preferensi perekrut",
+        "Mulailah dengan menentukan hal yang harus tetap konsisten bagi pelamar serupa.",
+        "Kriteria terkait pekerjaan yang sama membantu mencegah perbedaan berbasis kelompok bagi kandidat serupa."
+      ]
+    ]
+  ],
+  [
+    "Pulihkan batasan asisten dukungan",
+    "Asisten toko mulai menjawab pertanyaan tentang pesaing dan mengarang ketentuan garansi. Tetapkan aturan percakapannya sebelum staf membuka kembali kanal layanan.",
+    [
+      [
+        "ai901-q-0046",
+        "Cakupan asisten dan respons cadangan",
+        "Jawab semua pertanyaan ritel dan lengkapi kekurangan dari konteks",
+        "Jawab hanya pertanyaan tentang toko dengan fakta yang disetujui, lalu berikan nomor dukungan jika tidak yakin",
+        "Jawab pertanyaan tentang toko dan tebak ketentuan garansi yang mungkin berlaku",
+        "Tentukan peran, fakta yang boleh digunakan, dan tindakan saat informasi tidak tersedia.",
+        "System message yang spesifik, berisi cakupan, fakta, dan respons cadangan, mengurangi jawaban tanpa dukungan."
+      ]
+    ]
+  ],
+  [
+    "Triage pemeriksaan foto yang tidak pasti",
+    "Inspektur menggunakan foto yang diunggah untuk memeriksa peralatan, tetapi pencahayaan buruk dapat memicu tebakan yang disampaikan dengan yakin. Tetapkan pilihan respons dan alur peninjauan untuk gambar yang tidak jelas.",
+    [
+      [
+        "ai901-q-0052",
+        "Respons untuk gambar yang tidak jelas",
+        "Wajibkan hasil lulus atau gagal untuk setiap foto",
+        "Izinkan hasil tidak jelas jika bukti tidak terlihat",
+        "Nyatakan semua foto dengan pencahayaan rendah lulus",
+        "Berikan model pilihan aman saat foto tidak menampilkan bukti yang cukup.",
+        "Pilihan tidak jelas yang dinyatakan secara eksplisit mengurangi tebakan yang dipaksakan pada gambar dengan kualitas buruk."
+      ]
+    ]
+  ],
+  [
+    "Dasarkan agent pada manual layanan",
+    "Meja layanan sedang menerapkan agent yang menjawab berdasarkan manual perbaikan panjang dan memeriksa status perbaikan terkini. Konfigurasikan kedua sumber agar jawaban memiliki dasar dan tetap mutakhir.",
+    [
+      [
+        "ai901-q-0048",
+        "Sumber jawaban manual",
+        "Gunakan hanya pengetahuan umum model",
+        "Gunakan file search pada manual layanan yang diunggah",
+        "Telusuri log obrolan pelanggan yang tidak terkait",
+        "Pilih sumber yang dapat mengambil bagian manual yang relevan.",
+        "File search mendasarkan jawaban pada manual layanan yang diunggah."
+      ],
+      [
+        "ai901-q-0019",
+        "Pemeriksaan status perbaikan",
+        "Minta agent memperkirakan status dari manual",
+        "Hubungkan tool yang mengambil status perbaikan dari sistem toko",
+        "Gunakan status tetap yang disalin ke system message",
+        "Status terkini dapat berubah, jadi agent memerlukan tindakan untuk mengambilnya.",
+        "Tool agent dapat mengambil data perbaikan terkini dari sistem lain."
+      ]
+    ]
+  ],
+  [
+    "Siapkan saluran dukungan suara",
+    "Saluran dukungan harus menerima pertanyaan lisan dan memberikan jawaban lisan dengan pergantian giliran yang alami. Peninjauan peluncuran juga mengharuskan penelepon mendengar nama produk dan jeda yang jelas dalam petunjuk menu.",
+    [
+      [
+        "ai901-q-0050",
+        "Model percakapan lisan",
+        "Gunakan model khusus teks dan buang audio penelepon",
+        "Gunakan model multimodal yang mendukung audio untuk input lisan dan output suara",
+        "Transkripsikan setiap panggilan semalaman sebelum menjawab",
+        "Interaksi yang diinginkan adalah percakapan lisan secara langsung.",
+        "Model yang mendukung audio dapat menerima prompt lisan dan merespons dengan suara."
+      ],
+      [
+        "ai901-q-0043",
+        "Kontrol pelafalan menu",
+        "Naikkan temperature untuk memperbaiki pelafalan",
+        "Gunakan SSML untuk mengatur pelafalan dan jeda",
+        "Tambahkan jeda dengan menyisipkan spasi acak dalam transkrip",
+        "Atur pelafalan dan waktu melalui markup ucapan.",
+        "SSML mengontrol pelafalan dan jeda pada output suara."
+      ]
+    ]
+  ],
+  [
+    "Rutekan klaim hasil pemindaian dengan aman",
+    "Tim klaim ingin mengekstrak formulir mitra menjadi catatan terstruktur, tetapi hasil pemindaian yang buram pernah menyebabkan jumlah yang keliru. Konfigurasikan ekstraksi dan serah terima agar nilai yang salah tidak otomatis masuk ke sistem klaim.",
+    [
+      [
+        "ai901-q-0028",
+        "Skema ekstraksi klaim",
+        "Kembalikan paragraf tanpa struktur untuk setiap formulir",
+        "Tentukan field bernama dan bertipe untuk nomor klaim, nomor polis, dan jumlah total",
+        "Ekstrak hanya angka pertama pada setiap halaman",
+        "Petakan field yang diperlukan sistem klaim dan tentukan tipe masing-masing.",
+        "Skema dengan field bernama dan bertipe mendukung ekstraksi terstruktur pada berbagai tata letak."
+      ],
+      [
+        "ai901-q-0030",
+        "Penanganan hasil dengan keyakinan rendah",
+        "Kirim setiap jumlah yang diekstrak langsung ke sistem klaim",
+        "Arahkan hasil dengan keyakinan rendah untuk validasi manusia sebelum dimasukkan",
+        "Ganti jumlah dengan keyakinan rendah menjadi nol lalu kirim",
+        "Jangan masukkan nilai yang belum pasti ke sistem sebelum seseorang memeriksanya.",
+        "Validasi manusia atas hasil ekstraksi dengan keyakinan rendah mencegah data buruk masuk ke sistem bisnis."
+      ],
+      [
+        "ai901-q-0014",
+        "Jenis input klaim yang didukung",
+        "Terima hanya dokumen dan buang foto, audio, serta video",
+        "Terima dokumen, gambar, audio, dan video melalui skema yang ditentukan",
+        "Terima semua unggahan sebagai teks biasa tanpa field skema",
+        "Sesuaikan jenis input dengan format yang disebutkan dalam bukti.",
+        "Content Understanding dapat mengekstrak field terstruktur dari dokumen, gambar, audio, dan video menggunakan skema."
+      ],
+      [
+        "ai901-q-0045",
+        "Pemetaan field faktur",
+        "Simpan setiap PDF sebagai lampiran yang tidak diindeks",
+        "Ekstrak total faktur, nomor klaim, dan tanggal sebagai field terstruktur",
+        "Simpan hanya tanggal pertama yang ditemukan dalam unggahan",
+        "Tentukan tiga nilai yang diperlukan alur kerja klaim.",
+        "Ekstraksi mengubah dokumen tanpa struktur menjadi field terstruktur."
+      ]
+    ]
+  ]
+]

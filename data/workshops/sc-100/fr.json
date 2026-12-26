@@ -1,0 +1,137 @@
+[
+  [
+    "Protéger le coffre de récupération",
+    "Une demande de changement propose de renforcer les paramètres de récupération des charges de travail de production. Préservez les points de récupération si un compte privilégié est compromis.",
+    [
+      [
+        "sc100-q-0002",
+        "Immutabilité du coffre",
+        "Activée sans verrouillage",
+        "Verrouillée",
+        "Désactivée",
+        "Vérifiez quel état empêche de réduire la durée de conservation.",
+        "Un coffre immuable verrouillé empêche de modifier la durée de conservation et de supprimer les points de récupération."
+      ]
+    ]
+  ],
+  [
+    "Bloquer les adresses IP publiques dans Corp",
+    "Un nouvel abonnement Corp est en cours d’intégration. Le contrôle doit s’appliquer aux futurs abonnements et refuser la création d’adresses IP publiques lors du déploiement.",
+    [
+      [
+        "sc100-q-0011",
+        "Effet de la stratégie",
+        "Audit",
+        "Deny",
+        "Append",
+        "Choisissez l’effet qui rejette un déploiement non conforme.",
+        "Une stratégie Deny héritée du groupe d’administration Corp bloque la création d’adresses IP publiques."
+      ]
+    ]
+  ],
+  [
+    "Acheminer l’enrichissement des incidents",
+    "Un incident de gravité élevée doit être attribué à un responsable et enrichi avec des renseignements sur les menaces avant qu’un analyste examine une demande de blocage du pare-feu.",
+    [
+      [
+        "sc100-q-0016",
+        "Flux de travail d’incident",
+        "Playbook uniquement",
+        "Règle d’automatisation puis playbook",
+        "Requête de workbook",
+        "Distinguez les mises à jour rapides de l’incident de l’enrichissement externe et de l’approbation.",
+        "Les règles d’automatisation gèrent l’attribution et l’étiquetage, tandis qu’un playbook Logic Apps peut enrichir l’incident et demander une approbation."
+      ]
+    ]
+  ],
+  [
+    "Préparer une récupération privilégiée",
+    "L’équipe du tenant supprime les accès administrateur permanents. Elle doit tout de même pouvoir rétablir le service lors d’une panne de Conditional Access.",
+    [
+      [
+        "sc100-q-0023",
+        "Attribution administrateur",
+        "Attribution active permanente",
+        "Attribution admissible dans PIM",
+        "Aucun compte d’urgence",
+        "Utilisez des privilèges juste-à-temps tout en conservant une voie d’urgence testée.",
+        "Les attributions admissibles dans PIM réduisent les accès permanents, et deux comptes d’urgence cloud uniquement permettent la récupération."
+      ],
+      [
+        "sc100-q-0025",
+        "Poste de travail administrateur",
+        "Ordinateur portable standard avec VM d’administration",
+        "PAW dédié et renforcé avec WDAC",
+        "Kiosque partagé avec portail d’administration",
+        "Maintenez le niveau de confiance de l’hôte au même niveau ou au-dessus de celui de la session d’administration.",
+        "L’administration de niveau 0 exige un matériel PAW dédié et renforcé, plutôt qu’un hôte moins fiable."
+      ]
+    ]
+  ],
+  [
+    "Encadrer le déploiement dans l’UE",
+    "Une équipe réglementée doit limiter les déploiements aux régions de l’UE et s’assurer que les nouveaux coffres envoient les événements d’audit à la supervision centrale.",
+    [
+      [
+        "sc100-q-0028",
+        "Contrôle des régions",
+        "Audit hors des régions de l’UE",
+        "Deny hors des régions de l’UE",
+        "DeployIfNotExists hors des régions de l’UE",
+        "Utilisez un contrôle d’admission qui arrête le déploiement.",
+        "Deny bloque les déploiements hors UE lors de la soumission des ressources."
+      ],
+      [
+        "sc100-q-0029",
+        "Base de référence invité",
+        "Audit uniquement",
+        "Audit et application de Machine Configuration",
+        "Désactiver Azure Policy",
+        "Utilisez la fonctionnalité qui évalue les paramètres dans les systèmes invités Windows et Linux.",
+        "Machine Configuration étend Azure Policy pour auditer et appliquer les bases de référence du système d’exploitation invité."
+      ]
+    ]
+  ],
+  [
+    "Renforcer le service public",
+    "Un portail client est exposé via Front Door. L’équipe doit empêcher l’accès direct à l’origine et limiter l’accès au stockage aux chemins réseau privés.",
+    [
+      [
+        "sc100-q-0040",
+        "Entrée vers l’origine",
+        "Autoriser tout le trafic des services Azure",
+        "Autoriser le tag backend Front Door et valider le FDID du tenant",
+        "Autoriser n’importe quel tag backend Front Door",
+        "Limitez à la fois le chemin du service et l’identité du tenant.",
+        "Le service tag backend associé à l’en-tête FDID propre au tenant empêche le contournement direct et inter-tenant de Front Door."
+      ],
+      [
+        "sc100-q-0045",
+        "Accès au stockage",
+        "Point de terminaison public avec liste d’autorisation étendue",
+        "Private Endpoint dans le VNet de la charge de travail",
+        "Service endpoint pour chaque compte de stockage",
+        "Choisissez une adresse privée liée à cette ressource de stockage.",
+        "Un Private Endpoint associe une adresse IP privée du VNet à la ressource de stockage précise et limite son exposition externe."
+      ],
+      [
+        "sc100-q-0031",
+        "Plan de posture",
+        "CSPM de base uniquement",
+        "Defender CSPM",
+        "Antivirus de point de terminaison",
+        "Le besoin inclut des analyses sans agent et l’analyse des chemins d’attaque.",
+        "Defender CSPM ajoute l’analyse sans agent, les chemins d’attaque et des capacités de posture tenant compte des données."
+      ],
+      [
+        "sc100-q-0020",
+        "Révocation de session",
+        "Attendre l’expiration du jeton",
+        "Continuous Access Evaluation",
+        "Augmenter la durée de vie du jeton",
+        "Choisissez le contrôle qui réagit aux événements critiques du compte.",
+        "Continuous Access Evaluation peut réagir à la réinitialisation du mot de passe et à la désactivation du compte."
+      ]
+    ]
+  ]
+]

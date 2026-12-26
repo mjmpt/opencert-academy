@@ -1,0 +1,137 @@
+[
+  [
+    "Instance access repair",
+    "A service on a private EC2 instance must read only its team's S3 bucket. Remove stored credentials and verify the app can read its objects.",
+    [
+      [
+        "saa-q-0001",
+        "Instance credential source",
+        "Static access key in config",
+        "Instance role with bucket-scoped policy",
+        "Account administrator keys",
+        "Check how the instance can obtain temporary credentials.",
+        "The instance role supplies rotating temporary credentials without storing keys on the host."
+      ]
+    ]
+  ],
+  [
+    "Web tier ingress",
+    "A change review found the web instances accept direct internet traffic. Keep the application reachable through its load balancer only.",
+    [
+      [
+        "saa-q-0005",
+        "Instance inbound source",
+        "0.0.0.0/0 on app port",
+        "Load balancer security group on app port",
+        "VPC CIDR on app port",
+        "Use an identity for the approved traffic source that survives address changes.",
+        "A security group reference limits instance ingress to traffic from the load balancer group."
+      ]
+    ]
+  ],
+  [
+    "Log retention repair",
+    "A records bucket must prevent edits and deletion for seven years, including by administrators. Correct the retention control before upload.",
+    [
+      [
+        "saa-q-0011",
+        "Object retention mode",
+        "Governance mode for one year",
+        "Compliance mode for seven years",
+        "No retention with versioning",
+        "Choose the mode that cannot be bypassed during the retention period.",
+        "Object Lock compliance mode prevents overwrite and deletion until retention expires."
+      ]
+    ]
+  ],
+  [
+    "Private web application change",
+    "A private web tier needs protected database credentials and request filtering at the public entry point. Apply both controls.",
+    [
+      [
+        "saa-q-0007",
+        "Database credential storage",
+        "Password in source code",
+        "Secrets Manager with automatic rotation",
+        "Plaintext Parameter Store value",
+        "Use a service that can rotate the database credential and let the app retrieve it by role.",
+        "Secrets Manager supports managed credential rotation and IAM-based retrieval."
+      ],
+      [
+        "saa-q-0006",
+        "HTTP request defense",
+        "Security group rule for SQL patterns",
+        "AWS WAF managed SQL injection rules",
+        "Network ACL allow rule for web traffic",
+        "Filter HTTP request content at the application edge.",
+        "WAF inspects HTTP requests and managed rules can block SQL injection attempts."
+      ]
+    ]
+  ],
+  [
+    "Regional recovery update",
+    "A production service needs recovery in another Region within tens of minutes. Keep a smaller working copy ready and route traffic only after primary health fails.",
+    [
+      [
+        "saa-q-0019",
+        "Recovery capacity",
+        "Backup only, restore after outage",
+        "Scaled-down warm standby in another Region",
+        "Full duplicate capacity always running",
+        "Match the recovery target with a running but reduced environment.",
+        "Warm standby reduces recovery time by keeping a functional copy ready to scale up."
+      ],
+      [
+        "saa-q-0020",
+        "DNS failover policy",
+        "Weighted routing to both Regions",
+        "Failover routing with primary health check",
+        "Simple routing to standby only",
+        "Send normal traffic to the healthy primary and use the secondary on failed health checks.",
+        "Failover routing directs users to the secondary when the primary health check fails."
+      ]
+    ]
+  ],
+  [
+    "Order platform resilience",
+    "An order service must absorb payment delays, preserve independent downstream processing, and keep the database available through an Availability Zone failure. Configure the flow and database.",
+    [
+      [
+        "saa-q-0014",
+        "Order handoff",
+        "Direct synchronous call only",
+        "Queue between order producer and payment worker",
+        "Drop request when worker is busy",
+        "Buffer work so a slow consumer does not lose incoming orders.",
+        "A queue holds messages until workers can process them."
+      ],
+      [
+        "saa-q-0015",
+        "Order event distribution",
+        "One shared consumer endpoint",
+        "SNS fan-out to separate SQS queues",
+        "Single queue consumed by one service",
+        "Give each downstream service its own subscription and buffer.",
+        "SNS fan-out with SQS queues lets services process their event copies independently."
+      ],
+      [
+        "saa-q-0018",
+        "Database availability",
+        "Single-AZ RDS instance",
+        "Multi-AZ RDS deployment",
+        "Read replica in same AZ",
+        "Select the deployment with a standby and automatic AZ failover.",
+        "Multi-AZ maintains a standby in another AZ and supports automatic failover."
+      ],
+      [
+        "saa-q-0045",
+        "Private S3 route",
+        "S3 traffic through NAT gateway",
+        "Gateway endpoint for S3",
+        "Public route through internet gateway",
+        "Keep private subnet S3 traffic on the AWS network and out of NAT processing.",
+        "A gateway endpoint routes S3 traffic without NAT gateway processing charges."
+      ]
+    ]
+  ]
+]

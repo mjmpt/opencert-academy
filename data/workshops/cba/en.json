@@ -1,0 +1,137 @@
+[
+  [
+    "Local demo boundary",
+    "A team has a local portal demo ready for a review. Keep it disposable and require an organization-ready deployment before production use.",
+    [
+      [
+        "cba-q-0004",
+        "Production readiness",
+        "Promote demo with sample catalog",
+        "Configure organization sources and production authentication first",
+        "Promote after changing the page title",
+        "Check what the standalone setup says about production use.",
+        "A local installation still contains demo content and is not production-ready."
+      ]
+    ]
+  ],
+  [
+    "Type check after merge",
+    "A dependency update merged after separate branch checks. Confirm the resulting workspace is type-safe before the next build.",
+    [
+      [
+        "cba-q-0008",
+        "Post-merge validation",
+        "Rely on both branch checks",
+        "Run validation against the merged revision",
+        "Check only the lockfile diff",
+        "Which exact tree did the earlier checks cover?",
+        "The merge creates a new tree, so checks must cover that revision."
+      ]
+    ]
+  ],
+  [
+    "Catalog owner missing",
+    "A component descriptor is fetched, but its owner link is absent on the catalog page. Find the faulty metadata value.",
+    [
+      [
+        "cba-q-0038",
+        "Owner reference",
+        "team:default/platform-team",
+        "group:default/platform-team",
+        "user:default/platform-team",
+        "Use a reference whose kind matches the owning entity.",
+        "A valid Group reference links the component to its owner entity."
+      ]
+    ]
+  ],
+  [
+    "Repeatable backend image",
+    "A release candidate builds in CI and must run consistently in the deployment environment. Align the image build inputs and promotion.",
+    [
+      [
+        "cba-q-0018",
+        "Node version",
+        "Node 20 on host, Node 22 in image",
+        "Use the same Node version on host and image",
+        "Use Node 18 on host, Node 22 in image",
+        "Compare the host build runtime with the Docker base image.",
+        "Matching Node versions reduce native module runtime mismatches."
+      ],
+      [
+        "cba-q-0020",
+        "Image promotion",
+        "Rebuild from the branch at deploy time",
+        "Promote the tested image by digest",
+        "Deploy the newest image tag",
+        "Keep deployment tied to the artifact that passed validation.",
+        "Promoting the tested digest preserves the validated artifact."
+      ]
+    ]
+  ],
+  [
+    "Environment config rollout",
+    "A staging rollout needs shared defaults plus one environment override. The team must retain the base values and keep credentials out of browser-visible config.",
+    [
+      [
+        "cba-q-0026",
+        "Config files",
+        "Load only app-config.staging.yaml",
+        "Load app-config.yaml and app-config.staging.yaml",
+        "Load only app-config.yaml",
+        "Config flags choose which files are loaded.",
+        "Including the base file preserves shared settings before the later override."
+      ],
+      [
+        "cba-q-0028",
+        "Credential placement",
+        "Put database password in frontend config",
+        "Keep database password in backend config",
+        "Expose password as a frontend feature flag",
+        "Assume browser-delivered configuration is public.",
+        "Backend-side credentials stay protected while the frontend receives only public settings."
+      ]
+    ]
+  ],
+  [
+    "Catalog source recovery",
+    "A team is onboarding two components from reviewed descriptors. One location fails to fetch, and the other record duplicates an existing identity. Make ingestion reliable and ownership clear.",
+    [
+      [
+        "cba-q-0056",
+        "Descriptor URL",
+        "Use an outdated repository URL",
+        "Use the exact accessible descriptor URL",
+        "Use the repository homepage URL",
+        "Check the precise target the backend must retrieve.",
+        "A stale or inaccessible source prevents descriptor fetching."
+      ],
+      [
+        "cba-q-0055",
+        "Entity identity",
+        "Give both descriptors name: billing",
+        "Assign each descriptor its own metadata.name",
+        "Remove metadata.name from both",
+        "Distinct intended entities need distinct identities.",
+        "Unique names prevent one discovered entity from being skipped as a duplicate."
+      ],
+      [
+        "cba-q-0057",
+        "Location management",
+        "Add every URL through an API",
+        "Manage the small curated URL set in app configuration",
+        "Allow any user to add public URLs",
+        "Choose the source mechanism that fits a small curated set.",
+        "Static URL locations can be managed through configuration review."
+      ],
+      [
+        "cba-q-0032",
+        "Config validation",
+        "Deploy without checking assembled config",
+        "Run backstage-cli config:check before rollout",
+        "Check only YAML formatting",
+        "Validate the merged configuration against its schema.",
+        "The config check compares assembled values with the JSON Schema."
+      ]
+    ]
+  ]
+]

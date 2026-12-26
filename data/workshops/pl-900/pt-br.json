@@ -1,0 +1,137 @@
+[
+  [
+    "Divergência nos dados da solicitação",
+    "Duas equipes registraram a mesma transportadora com grafias diferentes. Corrija o desenho dos dados da solicitação antes de gerar novamente o relatório semanal.",
+    [
+      [
+        "pl900-q-0018",
+        "Campo de transportadora da remessa",
+        "Nome da transportadora em texto livre",
+        "Pesquisa na tabela Carrier",
+        "Texto calculado copiado da última remessa",
+        "Vincule cada remessa a um registro mantido de transportadora.",
+        "Uma pesquisa vincula cada remessa à linha oficial correspondente em Carrier."
+      ]
+    ]
+  ],
+  [
+    "Execução de aprovação com falha",
+    "Um departamento informa que a automação de aprovação parou de atualizar o registro da solicitação. Identifique o primeiro local a verificar e restabeleça uma execução confiável.",
+    [
+      [
+        "pl900-q-0023",
+        "Exibição de solução de problemas do fluxo",
+        "Layout da tela do aplicativo",
+        "Histórico de execuções do fluxo",
+        "Relacionamento entre tabelas do Dataverse",
+        "Inspecione as execuções e os detalhes dos erros.",
+        "O histórico de execuções mostra resultados e erros de cada fluxo para solução de problemas."
+      ]
+    ]
+  ],
+  [
+    "Combinação insegura de conectores",
+    "Um maker quer combinar um conector empresarial confiável com um serviço externo não aprovado. Configure o controle do ambiente que rege esse caminho de dados.",
+    [
+      [
+        "pl900-q-0006",
+        "Controle de combinação de conectores",
+        "Atribuição de função do ambiente",
+        "Política de prevenção contra perda de dados",
+        "Regra de visibilidade da tela do canvas",
+        "Escolha a política que controla quais conectores podem ser combinados.",
+        "Uma política de DLP rege as combinações de conectores e a movimentação de dados dentro do escopo."
+      ]
+    ]
+  ],
+  [
+    "Separação do trabalho de produção",
+    "Uma alteração de teste da equipe interrompeu o processamento de faturas em produção. Prepare um ciclo de vida mais seguro para a próxima mudança no aplicativo e confirme quem pode usar os dados.",
+    [
+      [
+        "pl900-q-0021",
+        "Espaço de teste do maker",
+        "Ambiente padrão usado para faturas em produção",
+        "Ambiente de desenvolvimento dedicado",
+        "Ambiente de produção compartilhado com todos os makers",
+        "Separe os experimentos da carga de trabalho em produção.",
+        "Ambientes dedicados isolam recursos, dados e acesso por etapa do ciclo de vida."
+      ],
+      [
+        "pl900-q-0005",
+        "Acesso a registros do Dataverse",
+        "Somente permissão de maker do aplicativo",
+        "Função de segurança do Dataverse que concede o acesso necessário aos dados",
+        "Global administrator para cada usuário do aplicativo",
+        "Conceda acesso aos dados pela camada de segurança de dados, com o escopo adequado.",
+        "Permissões para criar aplicativos e para acessar registros do Dataverse são distintas."
+      ]
+    ]
+  ],
+  [
+    "Aplicativo de serviço de campo e alerta",
+    "A equipe do armazém precisa de um fluxo de trabalho personalizado para celular, e uma inspeção reprovada deve notificar a equipe de serviço. Configure o aplicativo e a resposta ao evento para o piloto.",
+    [
+      [
+        "pl900-q-0007",
+        "Interface de inspeção do armazém",
+        "Aplicativo model-driven com formulários fixos",
+        "Aplicativo canvas com telas personalizadas",
+        "Site público do Power Pages",
+        "Escolha o tipo de aplicativo que permite ao maker definir a sequência de telas.",
+        "Aplicativos canvas permitem personalizar telas e controles para um fluxo de trabalho."
+      ],
+      [
+        "pl900-q-0001",
+        "Acompanhamento de inspeção reprovada",
+        "Fluxo de nuvem agendado",
+        "Ação de acompanhamento do Power Automate",
+        "Tema de formulário do Power Pages",
+        "Use a automação para executar o acompanhamento após o evento de inspeção.",
+        "O Power Automate pode executar a ação de acompanhamento depois que uma interface de tarefa envia dados."
+      ]
+    ]
+  ],
+  [
+    "Lançamento do agente de suporte a políticas",
+    "Os funcionários precisam de orientações atuais sobre licenças, e o proprietário está preparando uma atualização do agente. Baseie as respostas em material aprovado e verifique o comportamento antes do lançamento.",
+    [
+      [
+        "pl900-q-0011",
+        "Fundamentação nas políticas de licença",
+        "Histórico de chat não revisado",
+        "Fonte de conhecimento com políticas aprovadas",
+        "Anotações pessoais do maker",
+        "Selecione conteúdo oficial que o agente possa consultar.",
+        "Fontes de conhecimento permitem que o agente consulte documentos selecionados e conteúdo da organização."
+      ],
+      [
+        "pl900-q-0012",
+        "Verificação de respostas após a atualização",
+        "Publicar sem avaliar",
+        "Atualizar o conhecimento e avaliar as respostas",
+        "Aumentar somente o volume de sessões",
+        "Verifique o comportamento depois de atualizar a fonte de políticas.",
+        "Os proprietários devem manter o conhecimento atualizado e avaliar o comportamento das respostas após mudanças nas fontes."
+      ],
+      [
+        "pl900-q-0049",
+        "Disponibilização da atualização",
+        "Salvar somente como rascunho",
+        "Publicar o agente atualizado",
+        "Renomear o canal do Teams",
+        "Garanta que a versão revisada do agente chegue ao canal dos usuários.",
+        "Os canais publicados mostram as atualizações depois que o maker publica novamente."
+      ],
+      [
+        "pl900-q-0014",
+        "Conexão de serviço do agente",
+        "Integração HTTP personalizada para cada serviço",
+        "Conectores compatíveis com os serviços configurados",
+        "Credenciais compartilhadas do maker em cada ação",
+        "Use a integração compatível para as conexões necessárias.",
+        "Conectores permitem que aplicativos e fluxos usem gatilhos e ações compatíveis de serviços como SharePoint e Teams."
+      ]
+    ]
+  ]
+]

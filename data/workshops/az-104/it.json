@@ -1,0 +1,137 @@
+[
+  [
+    "Assegnazione del ruolo non riuscita",
+    "Un operatore delle distribuzioni può aggiornare le risorse, ma non può concedere a un collega l'accesso necessario. Imposta un ruolo che consenta l'amministrazione richiesta mantenendo il perimetro indicato nel ticket.",
+    [
+      [
+        "az104-q-0005",
+        "Ruolo dell'operatore",
+        "Contributor",
+        "User Access Administrator",
+        "Reader",
+        "Verifica se l'attività include la creazione di assegnazioni di ruolo.",
+        "Contributor gestisce le risorse, ma non può assegnare ruoli."
+      ]
+    ]
+  ],
+  [
+    "Eliminazione imprevista di una risorsa",
+    "Durante una normale pulizia è stata rimossa una risorsa protetta da un gruppo di risorse di produzione. Impedisci l'eliminazione consentendo le normali operazioni di lettura e aggiornamento.",
+    [
+      [
+        "az104-q-0009",
+        "Blocco della risorsa",
+        "Nessun blocco",
+        "CanNotDelete",
+        "ReadOnly",
+        "Scegli un blocco che impedisca la rimozione ma consenta le modifiche.",
+        "CanNotDelete impedisce l'eliminazione, ma consente letture e modifiche."
+      ]
+    ]
+  ],
+  [
+    "Tag dei costi mancanti",
+    "Le nuove risorse vengono create senza il tag finance, quindi nei report manca il centro di costo. Applica il valore richiesto alle risorse future nell'ambito regolamentato.",
+    [
+      [
+        "az104-q-0010",
+        "Applicazione del tag CostCenter",
+        "Nessuna policy",
+        "Policy Modify per ereditare il tag",
+        "Solo audit",
+        "Seleziona un'azione di applicazione che aggiunga il tag mancante.",
+        "Azure Policy può usare Modify per ereditare un tag alle risorse."
+      ]
+    ]
+  ],
+  [
+    "Accesso controllato ai blob",
+    "Un partner necessita di accesso temporaneo in lettura a un singolo blob. Configura una concessione limitata e rendi gestibile la revoca successiva.",
+    [
+      [
+        "az104-q-0013",
+        "Metodo di accesso del partner",
+        "Chiave dell'account",
+        "SAS di sola lettura per il blob",
+        "Proprietario dell'account di archiviazione",
+        "Limita la concessione alla risorsa e all'autorizzazione richieste.",
+        "Una SAS concede autorizzazioni limitate su risorse specifiche per un periodo definito."
+      ],
+      [
+        "az104-q-0014",
+        "Controllo di revoca della SAS",
+        "SAS firmata solo con la chiave dell'account",
+        "Service SAS associata a una stored access policy",
+        "Accesso pubblico al container",
+        "Scegli l'opzione che consente all'amministratore di revocare la concessione tramite policy.",
+        "La modifica o l'eliminazione della stored access policy può revocare la relativa service SAS."
+      ]
+    ]
+  ],
+  [
+    "Ripristino dell'archiviazione regionale",
+    "Un account di archiviazione deve mantenere i dati leggibili dopo un'interruzione regionale. Configura la replica per consentire letture secondarie e mantenere recuperabile il contenuto precedente dei blob dopo le sovrascritture.",
+    [
+      [
+        "az104-q-0017",
+        "Ridondanza dell'archiviazione",
+        "LRS",
+        "RA-GRS",
+        "ZRS",
+        "Scegli una ridondanza che includa una regione secondaria leggibile.",
+        "Le opzioni con ridondanza geografica e accesso in lettura replicano in una regione abbinata e consentono letture secondarie."
+      ],
+      [
+        "az104-q-0023",
+        "Ripristino dopo la sovrascrittura di un blob",
+        "Versioning disabilitato",
+        "Versioning dei blob abilitato",
+        "Solo livello Archive",
+        "Abilita la funzionalità che conserva il contenuto precedente quando un blob viene sovrascritto.",
+        "Il versioning dei blob conserva automaticamente le versioni precedenti dopo le sovrascritture."
+      ]
+    ]
+  ],
+  [
+    "Conservazione e passaggio della distribuzione",
+    "Un team sta standardizzando la conservazione dei dati e la distribuzione ripetibile dell'infrastruttura. Sposta i blob meno recenti in base all'età e assicurati che il template di distribuzione riceva valori specifici dell'ambiente senza rimuovere risorse non correlate.",
+    [
+      [
+        "az104-q-0022",
+        "Regola del ciclo di vita dei blob",
+        "Spostare subito tutti i blob",
+        "Spostare tra livelli ed eliminare in base all'età",
+        "Eliminare al caricamento",
+        "Usa azioni del ciclo di vita basate sull'età per la conservazione.",
+        "Le regole del ciclo di vita spostano i blob tra i livelli e li eliminano in base all'età."
+      ],
+      [
+        "az104-q-0025",
+        "Modalità di distribuzione del template",
+        "Complete",
+        "Incremental",
+        "Solo convalida",
+        "Evita di eliminare le risorse assenti dal template.",
+        "La modalità Incremental applica il template senza eliminare le altre risorse del gruppo."
+      ],
+      [
+        "az104-q-0027",
+        "Parametri di distribuzione",
+        "Codificare ogni valore dell'ambiente",
+        "Parametri forniti durante la distribuzione",
+        "Usare i nomi delle risorse come valori",
+        "Mantieni fuori dal corpo del template i valori che cambiano tra gli ambienti.",
+        "I parametri forniscono i valori che variano a ogni distribuzione."
+      ],
+      [
+        "az104-q-0028",
+        "Posizionamento per la disponibilità",
+        "Tutte le istanze in una zona",
+        "Distribuire le istanze tra zone di disponibilità",
+        "Collocare le istanze in regioni separate",
+        "Scegli centri dati distinti nella stessa regione per resistere a un guasto di zona.",
+        "Le zone di disponibilità sono centri dati fisicamente separati all'interno di una regione."
+      ]
+    ]
+  ]
+]

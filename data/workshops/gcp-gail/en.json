@@ -1,0 +1,137 @@
+[
+  [
+    "Invoice extraction queue",
+    "The invoice intake team needs structured fields from a large document queue with low latency and controlled request cost. Select the serving tier before reopening intake.",
+    [
+      [
+        "gail-q-0004",
+        "Model serving tier",
+        "High-cost reasoning tier",
+        "Flash-Lite tier",
+        "Manual review only",
+        "Match the request to its volume, latency, and cost constraints.",
+        "Flash-Lite is intended for high-volume, latency-sensitive requests at the lower cost tier."
+      ]
+    ]
+  ],
+  [
+    "Catalog search correction",
+    "Shoppers cannot find items when their phrase differs from the product title, while exact part codes must still work. Restore both matching paths.",
+    [
+      [
+        "gail-q-0007",
+        "Search matching mode",
+        "Dense semantic only",
+        "Hybrid dense and sparse",
+        "Exact keyword only",
+        "The index must understand intent and preserve exact code matches.",
+        "Hybrid search combines semantic and syntactic matching for phrases and part codes."
+      ]
+    ]
+  ],
+  [
+    "Model release gate",
+    "A customer-facing service has a strict uptime commitment. Review the proposed model lifecycle before approving its production dependency.",
+    [
+      [
+        "gail-q-0005",
+        "Production model lifecycle",
+        "Preview model without fallback",
+        "GA model with migration plan",
+        "Unreviewed base model",
+        "Use a release channel with a documented availability commitment.",
+        "GA models have defined availability periods and migration notice, while Preview has no GA guarantee."
+      ]
+    ]
+  ],
+  [
+    "Controlled agent access",
+    "Analysts need a visual workspace to build a support agent. Restrict model selection to approved models across projects.",
+    [
+      [
+        "gail-q-0015",
+        "Agent build workspace",
+        "Unreviewed production code",
+        "Agent Studio visual workspace",
+        "Shared admin console session",
+        "Choose the low-code workspace intended for agent prototyping.",
+        "Agent Studio provides a visual workspace to prototype prompts and build agents without code."
+      ],
+      [
+        "gail-q-0021",
+        "Model access policy",
+        "Allow any model deployment",
+        "Organization policy for approved models",
+        "Disable model review",
+        "Set the allowed model boundary where projects inherit it.",
+        "A Model Garden organization policy can control model access at organization, folder, or project scope."
+      ]
+    ]
+  ],
+  [
+    "Grounded document assistant",
+    "Compliance staff need answers limited to an approved document set. They also need machine-readable output that the application can safely consume.",
+    [
+      [
+        "gail-q-0028",
+        "Answer source scope",
+        "All connected company systems",
+        "Selected compliance sources only",
+        "Unrestricted public search",
+        "Limit retrieval to the material approved for this task.",
+        "Notebook for business confines question answering to hand-selected sources."
+      ],
+      [
+        "gail-q-0017",
+        "Response format",
+        "Unspecified prose",
+        "Named JSON fields with validation",
+        "Free-form markdown",
+        "State the required fields and validate the returned structure.",
+        "Explicit output formats guide the model, while application validation catches malformed results."
+      ]
+    ]
+  ],
+  [
+    "Governed enterprise AI intake",
+    "A company is onboarding an AI assistant for confidential work and a separate agent that can invoke approved tools. Establish data boundaries, model controls, and attributable tool access before launch.",
+    [
+      [
+        "gail-q-0027",
+        "Employee workspace",
+        "Consumer public chat",
+        "Enterprise workspace with SSO and ACLs",
+        "Anonymous shared account",
+        "Use a workspace with organizational identity and source permissions.",
+        "Enterprise controls include SSO and permissions-aware access for organizational data."
+      ],
+      [
+        "gail-q-0022",
+        "Model Garden review",
+        "Deploy flagged models immediately",
+        "Review flagged models and block unsafe ones",
+        "Ignore all scan findings",
+        "Check the scan verdict before deployment.",
+        "A suspicious model needs review. Unsafe models are blocked."
+      ],
+      [
+        "gail-q-0014",
+        "Agent caller identity",
+        "Shared administrator account",
+        "Unique deployed agent identity",
+        "Developer personal account",
+        "Make each deployed agent independently attributable.",
+        "Unique agent identities support IAM control and audit distinction between agents."
+      ],
+      [
+        "gail-q-0023",
+        "Response safety threshold",
+        "No content filtering",
+        "Tested safety thresholds",
+        "Block every response",
+        "Tune the threshold against service risk and validate it.",
+        "Built-in filtering and safety scoring can be tested against the organization risk tolerance."
+      ]
+    ]
+  ]
+]

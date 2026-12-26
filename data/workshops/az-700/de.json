@@ -1,0 +1,137 @@
+[
+  [
+    "Privaten Namen auflösen",
+    "Ein Datenbankumzug ist abgeschlossen, aber die Anwendungs-VM erhält für den Datenbanknamen keine private Adresse. Stellen Sie die private Namensauflösung wieder her und prüfen Sie, ob die VM den Namen abfragen kann.",
+    [
+      [
+        "az700-q-0005",
+        "Verknüpfung der Private DNS Zone",
+        "Keine Verknüpfung mit app-vnet",
+        "app-vnet verknüpfen und den Datenbank-A-Record beibehalten",
+        "Nur das nicht zugehörige Test-VNet verknüpfen",
+        "Prüfen Sie, welche VNets die Zone verwenden können.",
+        "Ein verknüpftes VNet kann vorhandene Einträge in der Private Zone auflösen."
+      ]
+    ]
+  ],
+  [
+    "Inspektionsroute wiederherstellen",
+    "Nach dem Neuaufbau eines Subnetzes umgeht ausgehender Datenverkehr die Inspection Appliance. Stellen Sie die vorgesehene Standardroute wieder her und prüfen Sie die effektiven Routen der VM.",
+    [
+      [
+        "az700-q-0010",
+        "Zuordnung der Route Table",
+        "Keinem Workload-Subnetz zugeordnet",
+        "Dem Workload-Subnetz zuordnen",
+        "Dem Datenbank-Subnetz zuordnen",
+        "Eine Route Table wirkt sich erst auf ein Subnetz aus, wenn sie diesem zugeordnet ist.",
+        "Die Zuordnung wendet die UDR auf das Workload-Subnetz an. Die effektiven Routen bestätigen das Ergebnis."
+      ]
+    ]
+  ],
+  [
+    "Backend-Probe reparieren",
+    "Nach einem Service-Release wird jedes API-Backend als fehlerhaft markiert. Der Service lauscht über HTTPS auf Port 8443 und meldet seine Bereitschaft unter `/ready`. Passen Sie die Probe an den Service an.",
+    [
+      [
+        "az700-q-0038",
+        "Probeprotokoll, Port und Pfad",
+        "HTTP, 80, /",
+        "HTTPS, 8443, /ready",
+        "HTTPS, 443, /health",
+        "Verwenden Sie den Backend-Listener und seinen tatsächlichen Bereitschafts-Endpunkt.",
+        "Eine Probe am richtigen HTTPS-Port und Bereitschaftspfad kann den Backendstatus zuverlässig melden."
+      ]
+    ]
+  ],
+  [
+    "Sichere Webmigration vorbereiten",
+    "Leiten Sie den Storefront-Datenverkehr schrittweise zu Azure um. Der bisherige Endpunkt muss für ein Rollback verfügbar bleiben. Legen Sie DNS-Steuerung und Zustandsprüfung für einen kontrollierten Rollout fest.",
+    [
+      [
+        "az700-q-0034",
+        "Traffic Manager-Routingmethode",
+        "Priorität",
+        "Gewichtet",
+        "Leistung",
+        "Wählen Sie die Methode, bei der beide fehlerfreien Endpunkte kontrollierte Anteile erhalten.",
+        "Gewichtetes Routing ermöglicht eine schrittweise Verteilung der DNS-Antworten auf verfügbare Endpunkte."
+      ],
+      [
+        "az700-q-0036",
+        "Überwachung des primären Endpunkts",
+        "Keine Überwachung konfiguriert",
+        "Endpunktüberwachung aktivieren",
+        "Überwachung deaktivieren und TTL senken",
+        "Der Service benötigt ein Zustandssignal, bevor ein ausgefallener primärer Endpunkt nicht mehr zurückgegeben wird.",
+        "Die Überwachung erkennt Endpunktfehler. DNS-Caches können Änderungen bei Clients weiterhin verzögern."
+      ]
+    ]
+  ],
+  [
+    "Privaten Partnerdienst veröffentlichen",
+    "Ein Plattformteam stellt einen internen Dienst ohne Peering für ein Partner-VNet bereit. Der Anbieter muss die Verbindung genehmigen und der Partner muss den Dienst privat erreichen können.",
+    [
+      [
+        "az700-q-0045",
+        "Frontend des Anbieters",
+        "Public Load Balancer",
+        "Standard Load Balancer",
+        "Basic Load Balancer",
+        "Prüfen Sie, welcher Frontendtyp einen Private Link Service unterstützt.",
+        "Ein Private Link Service stellt einen Anbieterdienst hinter einem Standard Load Balancer bereit."
+      ],
+      [
+        "az700-q-0046",
+        "Verbindungsstatus des Consumers",
+        "Genehmigung ausstehend",
+        "Genehmigt",
+        "Abgelehnt",
+        "Eine erstellte Verbindung ist noch nicht nutzbar, solange sie auf eine Aktion des Anbieters wartet.",
+        "Die Genehmigung des Anbieters aktiviert eine Verbindung, für die eine manuelle Freigabe erforderlich ist."
+      ]
+    ]
+  ],
+  [
+    "Dienstpfad schützen",
+    "Eine öffentliche Anwendung verwendet Front Door und ein regionales Gateway für zwei Origins. Halten Sie statische Dateien reaktionsschnell, schützen Sie Kontodaten und verhindern Sie den direkten Zugriff unter Umgehung des vorgesehenen Einstiegspunkts.",
+    [
+      [
+        "az700-q-0043",
+        "Caching authentifizierter APIs",
+        "Antworten der Konto-API cachen",
+        "Caching für die authentifizierte API-Route deaktivieren",
+        "API-Antworten 24 Stunden cachen",
+        "Geben Sie keine Antworten gemeinsam frei, die von einem angemeldeten Benutzer abhängen.",
+        "Trennen Sie statische und dynamische Routen. Authentifizierte API-Endpunkte sollten nicht gecacht werden."
+      ],
+      [
+        "az700-q-0059",
+        "Öffentlicher Zugriff auf die Origin",
+        "Direkter öffentlicher Listener bleibt geöffnet",
+        "Origin-Zugriff auf den vorgesehenen Front Door-Pfad beschränken",
+        "Einen zweiten öffentlichen Listener hinzufügen",
+        "Prüfen Sie, ob Clients den vorgesehenen Edge-Pfad umgehen können.",
+        "Die Beschränkung des direkten Origin-Zugriffs verhindert die Umgehung des geplanten Durchsetzungspfads."
+      ],
+      [
+        "az700-q-0058",
+        "WAF-Auswertungsmodus",
+        "Verhindern während der ersten Anpassung",
+        "Erkennen während der Auswertung",
+        "Während der Auswertung deaktiviert",
+        "Beobachten Sie zunächst Treffer, während legitime Anfragen weiterlaufen.",
+        "Der Erkennungsmodus protokolliert passende Anfragen und lässt sie weiterlaufen."
+      ],
+      [
+        "az700-q-0041",
+        "Front Door-Routenmuster",
+        "Nur /api/*",
+        "/catalog/* zu Storage und /api/* zur App",
+        "/* zur Storage-Origin",
+        "Ordnen Sie jeder Pfadgruppe die vorgesehene Origin Group zu.",
+        "Pfadmuster ermöglichen es einer Route, Katalog- und API-Anfragen an getrennte Origins zu senden."
+      ]
+    ]
+  ]
+]

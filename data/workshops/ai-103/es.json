@@ -1,0 +1,137 @@
+[
+  [
+    "Interrupción en la recepción de facturas",
+    "La cola de facturas devuelve nombres de campos inconsistentes tras una implementación. Restablece el contrato de respuesta con campos fijos antes del procesamiento matutino.",
+    [
+      [
+        "ai103-q-0004",
+        "Salida del analizador de facturas",
+        "Resumen de texto libre",
+        "Campos JSON estructurados",
+        "Descripciones de imágenes",
+        "Comprueba si la carga de trabajo necesita un conjunto fijo de campos.",
+        "Un analizador de extracción de campos de documentos devuelve los valores solicitados de las facturas como JSON estructurado."
+      ]
+    ]
+  ],
+  [
+    "Tormenta de reintentos 429",
+    "Un cliente vuelve a intentar cada solicitud fallida de inmediato y recibe repetidas respuestas 429. Ajusta su espera entre reintentos para que el servicio pueda recuperarse.",
+    [
+      [
+        "ai103-q-0009",
+        "Espera antes de reintentar tras un 429",
+        "Reintentar de inmediato",
+        "Esperar a retry-after-ms",
+        "Esperar 5 segundos fijos",
+        "Usa la respuesta del servidor para elegir cuándo realizar el siguiente intento.",
+        "El encabezado retry-after-ms indica al cliente cuánto debe esperar antes de volver a intentarlo."
+      ]
+    ]
+  ],
+  [
+    "Faltan registros de búsqueda",
+    "El equipo de soporte necesita investigar solicitudes de Azure AI Search, pero su consulta de Log Analytics no devuelve resultados. Restablece la ruta de registros del recurso y deja claro el destino de la consulta.",
+    [
+      [
+        "ai103-q-0013",
+        "Destino de diagnóstico de Search",
+        "Sin configuración de diagnóstico",
+        "Área de trabajo de Log Analytics",
+        "Solo Application Insights",
+        "Los registros necesitan un destino explícito para que una consulta pueda encontrarlos.",
+        "Una configuración de diagnóstico envía los registros del recurso a un destino, como Log Analytics."
+      ]
+    ]
+  ],
+  [
+    "Publicación controlada del agente",
+    "Una canalización de publicación implementa un agente de prompts y debe autenticarse sin un secreto guardado en el repositorio. Mantén identificable cada versión publicada de la definición.",
+    [
+      [
+        "ai103-q-0008",
+        "Inicio de sesión de Azure desde el flujo de trabajo",
+        "Secreto de cliente del repositorio",
+        "OpenID Connect",
+        "Token de acceso personal",
+        "Usa la ruta de federación de identidades del flujo de trabajo.",
+        "OpenID Connect permite que el flujo de trabajo inicie sesión en Azure sin almacenar un secreto de larga duración."
+      ],
+      [
+        "ai103-q-0007",
+        "Operación para actualizar el agente",
+        "Sobrescribir la definición actual",
+        "create_version con name y definition",
+        "Crear un segundo nombre de agente",
+        "Elige la operación diseñada para conservar una versión nueva.",
+        "create_version registra una definición de agente como una versión nueva."
+      ]
+    ]
+  ],
+  [
+    "Red privada del agente",
+    "Un equipo sujeto a regulación prepara un servicio de agentes para uso interno. Mantén privado el acceso entrante y asegúrate de que el tráfico saliente del agente use la red virtual aprobada.",
+    [
+      [
+        "ai103-q-0014",
+        "Acceso a la red pública",
+        "Habilitado",
+        "Deshabilitado",
+        "Habilitado con redes seleccionadas",
+        "Define primero el límite del tráfico entrante.",
+        "Deshabilitar el acceso a la red pública elimina el acceso entrante público al recurso."
+      ],
+      [
+        "ai103-q-0005",
+        "Ámbito de procesamiento de prompts",
+        "Implementación global",
+        "Implementación de Data Zone",
+        "Data Zone en otra zona",
+        "Define el límite de procesamiento que exige la revisión.",
+        "Los tipos de implementación de Data Zone mantienen el procesamiento dentro de la zona seleccionada."
+      ]
+    ]
+  ],
+  [
+    "Implementación del asistente de políticas",
+    "Un asistente de políticas busca en una colección de documentos que se actualiza con frecuencia y puede llamar a una herramienta remota. Limita la recuperación al corpus administrado y exige la aprobación de una persona antes de ejecutar la herramienta.",
+    [
+      [
+        "ai103-q-0025",
+        "Origen de recuperación de políticas",
+        "Conjunto pequeño de archivos integrado",
+        "Azure AI Search",
+        "Búsqueda web pública",
+        "Ten en cuenta el tamaño del corpus, los permisos y la frecuencia de actualización.",
+        "Azure AI Search es adecuado para contenido extenso y con permisos que cambia con frecuencia."
+      ],
+      [
+        "ai103-q-0018",
+        "Aprobación de la herramienta de reembolsos",
+        "Ejecutar llamadas a herramientas automáticamente",
+        "always_require",
+        "No exponer la herramienta",
+        "Deja explícita la aprobación en la configuración de la herramienta.",
+        "always_require pausa la llamada hasta que una persona responda."
+      ],
+      [
+        "ai103-q-0026",
+        "Ámbito de memoria del usuario",
+        "Ámbito compartido de la aplicación",
+        "Ámbito de ID por usuario",
+        "Ámbito global por sesión",
+        "Asocia las preferencias guardadas a la identidad de su propietario.",
+        "El ámbito de ID de usuario evita que se devuelvan a otra persona las memorias de un usuario."
+      ],
+      [
+        "ai103-q-0027",
+        "Secuencia de revisión del borrador",
+        "Revisor y luego autor del borrador",
+        "Redactar y luego revisar mediante orquestación secuencial",
+        "Ejecutar todos los agentes en paralelo",
+        "Conserva el orden de transferencia requerido en el flujo de trabajo.",
+        "La orquestación secuencial pasa el trabajo de un agente al siguiente en un orden fijo."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Reparar el acceso al proyecto",
+    "Hay un proyecto nuevo listo para una implementación, pero el ingeniero recibe un error que indica que la API está deshabilitada. Habilita el servicio requerido y confirma el proyecto de destino.",
+    [
+      [
+        "ace-q-0002",
+        "Servicio habilitado",
+        "storage.googleapis.com",
+        "compute.googleapis.com",
+        "bigquery.googleapis.com",
+        "Comprueba qué servicio necesita el comando que falló.",
+        "Al habilitar la API de Compute Engine en este proyecto, quedan disponibles los comandos de VM."
+      ]
+    ]
+  ],
+  [
+    "Ruta privada para actualizaciones",
+    "Una VM privada no puede descargar actualizaciones del sistema operativo. Mantén cerrado el acceso entrante y restablece el acceso saliente.",
+    [
+      [
+        "ace-q-0016",
+        "Salida de la subred",
+        "Sin gateway NAT",
+        "Cloud NAT para la subred",
+        "IP externa en cada VM",
+        "La VM necesita iniciar conexiones salientes, no tener una dirección pública.",
+        "Cloud NAT permite que las VM privadas accedan a Internet sin aceptar conexiones entrantes no solicitadas."
+      ]
+    ]
+  ],
+  [
+    "Visibilidad de métricas del invitado",
+    "El panel de monitorización muestra datos de CPU, pero no métricas de memoria ni disco del invitado. Restablece la recopilación en la VM afectada.",
+    [
+      [
+        "ace-q-0035",
+        "Colector de métricas del invitado",
+        "Sin agente del invitado",
+        "Ops Agent instalado",
+        "Cloud Monitoring deshabilitado",
+        "Las métricas del hipervisor no incluyen detalles del sistema operativo invitado.",
+        "Ops Agent recopila el uso de memoria y disco desde el sistema operativo invitado."
+      ]
+    ]
+  ],
+  [
+    "Despliegue seguro de una revisión",
+    "Un equipo de servicio planea una versión controlada y necesita una ruta de reversión inmediata. Configura una exposición inicial pequeña y conserva disponible la revisión anterior.",
+    [
+      [
+        "ace-q-0025",
+        "Tráfico de la nueva revisión",
+        "100 por ciento",
+        "10 por ciento",
+        "0 por ciento",
+        "Envía primero solo una parte limitada del tráfico a la nueva revisión.",
+        "La división de tráfico de Cloud Run expone la nueva revisión a una proporción medida y permite devolver el tráfico a la versión anterior."
+      ],
+      [
+        "ace-q-0023",
+        "Capacidad no disponible",
+        "Una instancia",
+        "Cero instancias",
+        "Todas las instancias",
+        "Conserva la capacidad actual de servicio mientras se inician los reemplazos.",
+        "Una actualización gradual con max unavailable en cero y surge mantiene la capacidad durante los reemplazos."
+      ]
+    ]
+  ],
+  [
+    "Canalización central de auditoría",
+    "El equipo de seguridad necesita los registros de cambios del proyecto en un destino central de análisis. Configura la recopilación de forma central y conserva la clase de eventos adecuada.",
+    [
+      [
+        "ace-q-0036",
+        "Ámbito de enrutamiento de registros",
+        "Sink en un proyecto",
+        "Sink agregado para proyectos secundarios",
+        "Sink en cada VM",
+        "El requisito abarca muchos proyectos dentro de una jerarquía.",
+        "Un sink agregado enruta los registros de los proyectos secundarios a un destino central."
+      ],
+      [
+        "ace-q-0037",
+        "Origen del evento de cambio de IAM",
+        "Registros de VPC Flow",
+        "Registros de auditoría Admin Activity",
+        "Syslog del sistema operativo invitado",
+        "Busca registros de cambios de configuración en la política de IAM.",
+        "Los registros de auditoría Admin Activity registran cambios en la política de IAM y siempre están habilitados."
+      ]
+    ]
+  ],
+  [
+    "Base para producción",
+    "Prepara una aplicación de producción en varias regiones con redes controladas e identidad de carga de trabajo. La revisión exige salida de VM privadas, planificación predecible de direcciones y acceso al servicio sin claves.",
+    [
+      [
+        "ace-q-0020",
+        "Modo de creación de VPC",
+        "Modo automático",
+        "Modo personalizado",
+        "Red predeterminada",
+        "Elige los rangos de forma deliberada para evitar superposiciones con redes existentes.",
+        "El modo personalizado permite planificar los rangos de subred y las regiones."
+      ],
+      [
+        "ace-q-0052",
+        "Salida de VM privadas",
+        "IP externa por VM",
+        "Cloud NAT",
+        "Sin ruta a Internet",
+        "Permite que las instancias privadas inicien actualizaciones sin abrir rutas entrantes.",
+        "Cloud NAT proporciona acceso saliente a Internet sin direcciones externas en las VM."
+      ],
+      [
+        "ace-q-0041",
+        "Credencial externa de CI",
+        "Clave de cuenta de servicio de larga duración",
+        "Workload Identity Federation",
+        "Contraseña de usuario compartida",
+        "Permite que la canalización externa demuestre su identidad sin guardar un archivo de clave.",
+        "La federación intercambia tokens de cargas de trabajo externas por credenciales de Google Cloud de corta duración."
+      ],
+      [
+        "ace-q-0043",
+        "Identidad de ejecución del servicio",
+        "Cuenta de servicio Project Editor",
+        "Cuenta de servicio dedicada con acceso de lectura al bucket",
+        "Cuenta personal de propietario",
+        "Concede solo el acceso al almacenamiento que necesita el servicio.",
+        "Una cuenta de servicio dedicada con privilegios mínimos proporciona credenciales de corta duración a Cloud Run."
+      ]
+    ]
+  ]
+]

@@ -1,0 +1,137 @@
+[
+  [
+    "Verifique a importação desconhecida",
+    "Um pull request adiciona um pacote auxiliar que o build não consegue resolver. Identifique uma etapa segura de revisão antes de integrar a mudança.",
+    [
+      [
+        "ghc-q-0001",
+        "Verificação de dependência",
+        "Aceitar a importação porque o código parece válido",
+        "Verificar o pacote e a API no registry configurado",
+        "Desativar as verificações de dependência",
+        "Confira se o pacote existe antes de confiar na sugestão.",
+        "Código gerado pode mencionar pacotes ou métodos inexistentes."
+      ]
+    ]
+  ],
+  [
+    "Restabeleça a aprovação humana",
+    "Um pull request tem um comentário de revisão de código do Copilot, mas a branch protegida ainda exige aprovação. Cumpra a regra da branch com a decisão humana necessária.",
+    [
+      [
+        "ghc-q-0006",
+        "Revisão obrigatória",
+        "Contar o comentário de revisão do Copilot como aprovação",
+        "Solicitar aprovação de uma pessoa elegível",
+        "Remover a exigência de revisão da branch",
+        "Confira qual estado de revisão a revisão automatizada envia.",
+        "Por padrão, a revisão de código do Copilot envia uma revisão do tipo Comment, que não satisfaz a exigência de aprovações."
+      ]
+    ]
+  ],
+  [
+    "Valide os testes gerados",
+    "O Copilot propõe um cálculo de imposto e os respectivos testes unitários. A equipe de QA encontrou um erro no limite de uma faixa, embora os testes gerados passem. Defina o que os testes devem verificar.",
+    [
+      [
+        "ghc-q-0007",
+        "Verificações dos limites de imposto",
+        "Manter as verificações geradas sem revisão",
+        "Conferir as verificações com os requisitos tributários aprovados",
+        "Aumentar a quantidade de testes sem conferir os valores esperados",
+        "Verifique os resultados esperados independentemente da implementação gerada.",
+        "Testes gerados a partir da mesma especificação ambígua podem perpetuar o mesmo erro."
+      ]
+    ]
+  ],
+  [
+    "Proteja uma mudança na base de código",
+    "Uma pessoa desenvolvedora quer que o Copilot planeje uma implementação em todo o repositório e só faça mudanças após a revisão. Mantenha a exploração somente para leitura e exija os controles normais de merge.",
+    [
+      [
+        "ghc-q-0010",
+        "Modo de planejamento",
+        "Modo Agent com edições automáticas",
+        "Modo Plan",
+        "Conclusão inline",
+        "Use o modo que inspeciona e propõe sem modificar arquivos.",
+        "O modo Plan apresenta um plano estruturado sem editar até receber aprovação."
+      ],
+      [
+        "ghc-q-0008",
+        "Aprovação de merge",
+        "Permitir merge direto sem revisão humana",
+        "Exigir revisão humana pelas regras da branch",
+        "Tratar instruções personalizadas como aprovação",
+        "Mantenha a etapa atual de revisão humana no pull request.",
+        "Regras de branch exigem revisão humana mesmo quando a IA ajudou a criar a mudança."
+      ]
+    ]
+  ],
+  [
+    "Controle a execução da CLI",
+    "Um job de CI resume commits e precisa terminar sem esperar por uma pessoa desenvolvedora. Mantenha a saída limpa e restrinja as ferramentas disponíveis à tarefa.",
+    [
+      [
+        "ghc-q-0016",
+        "Execução do prompt",
+        "Sessão interativa",
+        "Usar -p com -s e --no-ask-user",
+        "Encaminhar entrada enquanto também passa -p",
+        "Selecione a execução não interativa e suprima os metadados da sessão.",
+        "Execuções programáticas podem evitar prompts e a saída de banner com as flags documentadas."
+      ],
+      [
+        "ghc-q-0018",
+        "Acesso a ferramentas",
+        "Permitir todas as ferramentas",
+        "Conceder somente a ferramenta necessária com --allow-tool",
+        "Permitir acesso irrestrito ao shell",
+        "Limite a execução à capacidade necessária para o resumo.",
+        "Concessões restritas de ferramentas reduzem as ações disponíveis para a automação."
+      ]
+    ]
+  ],
+  [
+    "Modernize com um caminho verificado",
+    "Uma equipe está substituindo um serviço legado enquanto o trabalho de funcionalidades continua em main. Mantenha cada etapa da migração revisável, preserve o comportamento e use validação independente antes do lançamento.",
+    [
+      [
+        "ghc-q-0046",
+        "Plano de migração",
+        "Substituir todo o aplicativo em uma única branch sem rastreamento",
+        "Acompanhar o trabalho incremental em REWRITE_PLAN.md",
+        "Redesenhar todas as interfaces antes da tradução",
+        "Divida o trabalho em partes que possam ser revisadas e lançadas.",
+        "Um plano incremental permite que o trabalho de funcionalidades continue enquanto a migração avança."
+      ],
+      [
+        "ghc-q-0048",
+        "Contrato de comportamento",
+        "Traduzir somente o caminho de sucesso",
+        "Preservar validação, comportamento e saídas",
+        "Alterar saídas para combinar com o estilo da nova linguagem",
+        "Registre os requisitos de compatibilidade antes de traduzir.",
+        "Manter o comportamento e as verificações defensivas torna a tradução mais segura."
+      ],
+      [
+        "ghc-q-0005",
+        "Verificações determinísticas",
+        "Pedir ao mesmo chat que certifique o próprio código",
+        "Compilar, executar testes e fazer análise estática e de dependências",
+        "Fazer merge após uma explicação plausível",
+        "Comece com verificações repetíveis que não dependam da conversa de geração.",
+        "Verificações funcionais e ferramentas de análise dedicadas oferecem validação determinística."
+      ],
+      [
+        "ghc-q-0002",
+        "Controle de pull request",
+        "Fazer merge sem revisão humana",
+        "Exigir revisão humana pelas regras da branch",
+        "Tratar instruções personalizadas como aprovação",
+        "Mantenha uma pessoa responsável pela mudança que será entregue.",
+        "Regras de branch exigem revisão humana e mantêm a responsabilidade definida."
+      ]
+    ]
+  ]
+]

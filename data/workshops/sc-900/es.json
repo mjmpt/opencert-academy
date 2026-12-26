@@ -1,0 +1,137 @@
+[
+  [
+    "Restablecer el piloto sin contraseña",
+    "El piloto del personal comienza el lunes y varias personas informan que reciben avisos de inicio de sesión repetidos. Restablece el acceso acordado sin contraseña antes del siguiente turno.",
+    [
+      [
+        "sc900-q-0009",
+        "Método de inicio de sesión del empleado",
+        "Contraseña y código SMS",
+        "Passkey",
+        "Contraseña compartida en una bóveda del equipo",
+        "Elige un método que elimine las contraseñas y resista el phishing.",
+        "Una passkey permite iniciar sesión sin contraseña y resiste el phishing."
+      ]
+    ]
+  ],
+  [
+    "Exposición de secreto en una aplicación web",
+    "En la revisión de una versión se encontró una credencial de aplicación en la configuración de implementación. Mantén la conexión con el almacén de secretos sin dejar credenciales en la configuración de la versión.",
+    [
+      [
+        "sc900-q-0007",
+        "Autenticación de la aplicación en Key Vault",
+        "Credencial de cadena de conexión",
+        "Managed identity",
+        "Contraseña compartida de administrador",
+        "Usa la identidad de carga de trabajo que proporciona el recurso de Azure.",
+        "Una managed identity obtiene tokens sin guardar un secreto en la aplicación."
+      ]
+    ]
+  ],
+  [
+    "Política de acceso sin revisar",
+    "Una nueva regla de acceso está programada para una mañana de mucho trabajo. La persona responsable de seguridad necesita revisar su efecto en los inicios de sesión reales antes de afectar a los usuarios.",
+    [
+      [
+        "sc900-q-0013",
+        "Estado de la política de Conditional Access",
+        "Activada",
+        "Solo informes",
+        "Desactivada",
+        "Elige el modo que registra los resultados de la evaluación sin aplicar los controles de concesión.",
+        "Solo informes evalúa la política y registra los resultados sin exigir su cumplimiento."
+      ]
+    ]
+  ],
+  [
+    "Limpieza de roles privilegiados",
+    "Una auditoría detectó que los administradores conservan acceso permanente de Global Administrator. Cambia la activación para que cada persona solicite solo el acceso necesario para una tarea aprobada.",
+    [
+      [
+        "sc900-q-0015",
+        "Activación de Global Administrator",
+        "Asignación activa permanente",
+        "Activación temporal sujeta a aprobación",
+        "Asignación elegible permanente sin controles de activación",
+        "Haz que la elevación sea temporal y requiera aprobación.",
+        "PIM admite activación justo a tiempo, con aprobación y límite de tiempo."
+      ],
+      [
+        "sc900-q-0016",
+        "Revisión de miembros del grupo del proyecto",
+        "Mantener a todos los miembros indefinidamente",
+        "Programar una revisión periódica de acceso",
+        "Eliminar a todos los miembros de inmediato",
+        "Pide a una persona propietaria que confirme quién aún necesita pertenecer al grupo.",
+        "Las revisiones de acceso permiten confirmar membresías y quitar accesos denegados o sin revisar."
+      ]
+    ]
+  ],
+  [
+    "Protección del nivel web público",
+    "El servicio web recibe intentos de explotación y los administradores aún se conectan directamente a máquinas virtuales mediante direcciones públicas. Aplica las protecciones documentadas antes de la próxima ventana de cambios.",
+    [
+      [
+        "sc900-q-0018",
+        "Inspección de ataques HTTP",
+        "Permitir solicitudes sin inspección",
+        "Web Application Firewall",
+        "Solo network security group",
+        "Elige el control que inspecciona solicitudes web en busca de ataques comunes.",
+        "Un WAF inspecciona tráfico HTTP y puede bloquear ataques comunes como SQL injection."
+      ],
+      [
+        "sc900-q-0019",
+        "Ruta de acceso de administrador a VM",
+        "Conectarse por RDP a la dirección pública de cada VM",
+        "Azure Bastion",
+        "Abrir SSH y RDP a Internet",
+        "Ofrece acceso remoto desde el portal sin direcciones públicas en las VM.",
+        "Azure Bastion ofrece acceso RDP y SSH sin exponer públicamente las VM."
+      ]
+    ]
+  ],
+  [
+    "Respuesta ante archivos confidenciales",
+    "Una persona que deja la empresa pudo haber copiado archivos confidenciales y llegó una orden de conservación legal para los mensajes del proyecto. Coordina la investigación y conserva las pruebas necesarias.",
+    [
+      [
+        "sc900-q-0026",
+        "Respuesta a alertas de gravedad alta",
+        "Enviar un correo por cada alerta",
+        "Ejecutar un playbook de respuesta para alertas seleccionadas",
+        "Deshabilitar toda cuenta ante cualquier alerta",
+        "Elige un flujo automatizado de respuesta para las alertas que coincidan.",
+        "La orquestación y respuesta de seguridad puede ejecutar playbooks cuando se producen alertas."
+      ],
+      [
+        "sc900-q-0043",
+        "Conservación de mensajes del proyecto",
+        "Buscar y exportar sin conservar el contenido",
+        "Crear una retención de eDiscovery",
+        "Eliminar los mensajes coincidentes después de exportarlos",
+        "Conserva el contenido pertinente antes de recopilarlo.",
+        "Una retención de eDiscovery conserva el contenido mientras las búsquedas recopilan material para revisar y exportar."
+      ],
+      [
+        "sc900-q-0039",
+        "Gestión de correo confidencial",
+        "Permitir la entrega sin aviso",
+        "La política DLP bloquea o advierte si detecta datos",
+        "Reenviar el mensaje a un buzón personal",
+        "Aplica una respuesta de política cuando se detecten datos confidenciales.",
+        "DLP puede bloquear, advertir o permitir una excepción con justificación."
+      ],
+      [
+        "sc900-q-0044",
+        "Investigación de acceso a SharePoint",
+        "Confiar en los recuerdos del personal",
+        "Revisar los registros de auditoría unificados",
+        "Deshabilitar toda la recopilación de auditoría",
+        "Consulta la actividad registrada de usuarios y administradores durante ese periodo.",
+        "El registro de auditoría conserva actividades como el acceso y la descarga de archivos."
+      ]
+    ]
+  ]
+]

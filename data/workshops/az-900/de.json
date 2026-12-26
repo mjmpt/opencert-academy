@@ -1,0 +1,137 @@
+[
+  [
+    "Das Produktionsnetzwerk wiederherstellen",
+    "Ein virtuelles Produktionsnetzwerk wurde bei Aufräumarbeiten gelöscht und verursachte einen Ausfall. Richten Sie einen Löschschutz ein, der dem Netzwerkteam genehmigte Änderungen weiterhin erlaubt.",
+    [
+      [
+        "az900-q-0016",
+        "Sperre für das Produktionsnetzwerk",
+        "Keine Sperre für das Produktionsnetzwerk",
+        "CanNotDelete-Sperre",
+        "ReadOnly-Sperre",
+        "Wählen Sie den Schutz, der das Löschen verhindert und Änderungen weiterhin zulässt.",
+        "CanNotDelete verhindert das Löschen, während berechtigte Benutzer die Ressource weiterhin ändern können."
+      ]
+    ]
+  ],
+  [
+    "Die Rolle des Auftragnehmers einschränken",
+    "Ein Auftragnehmer muss für ein zeitlich begrenztes Projekt die virtuellen Warehouse-Computer optimieren. Begrenzen Sie den Zugriff so, dass keine anderen Abonnementressourcen erreichbar sind.",
+    [
+      [
+        "az900-q-0014",
+        "Geltungsbereich der Auftragnehmerrolle",
+        "Geltungsbereich des Abonnements",
+        "Geltungsbereich der Ressourcengruppe rg-warehouse",
+        "Geltungsbereich der Tenant-Stammgruppe",
+        "Setzen Sie die Grenze bei der Gruppe, die die Warehouse-VMs enthält.",
+        "Eine einer Ressourcengruppe zugewiesene Rolle gilt nur für diese Gruppe und ihre Ressourcen."
+      ]
+    ]
+  ],
+  [
+    "Zulässige Regionen erzwingen",
+    "Ein Softwareteam muss neue Ressourcen auf genehmigte EU-Regionen beschränken. Bei einer kürzlichen Demo wurde eine US-Region verwendet. Verhindern Sie daher Bereitstellungen außerhalb der freigegebenen Liste.",
+    [
+      [
+        "az900-q-0017",
+        "Standort erzwingen",
+        "Ressourcen außerhalb der EU überwachen",
+        "Erstellung außerhalb der zulässigen EU-Regionen verweigern",
+        "Ressourcen außerhalb der EU nach der Bereitstellung markieren",
+        "Wählen Sie den Policy-Effekt, der eine nicht konforme Erstellungsanforderung verhindert.",
+        "Eine Azure Policy-Standortregel mit dem Effekt deny lehnt Erstellungsanforderungen außerhalb der zulässigen Regionen ab."
+      ]
+    ]
+  ],
+  [
+    "Die Verfügbarkeit der Startseite sichern",
+    "Eine Ticketseite muss einen plötzlichen Anstieg des Datenverkehrs bewältigen und einen Rechenzentrumsausfall überstehen, ohne die Region zu verlassen. Richten Sie die Skalierung der Compute-Kapazität und die Platzierung ein.",
+    [
+      [
+        "az900-q-0011",
+        "VM-Instanzen skalieren",
+        "Eine feste Anzahl von VMs beibehalten und jede VM manuell vergrößern",
+        "Eine Virtual Machine Scale Set verwenden, um Instanzen bedarfsgerecht hinzuzufügen oder zu entfernen",
+        "Eine VM erst nach dem Ausfall auf eine größere Größe umstellen",
+        "Gefordert ist eine Anpassung der Instanzanzahl an die Auslastung.",
+        "Virtual Machine Scale Sets können die Anzahl der Instanzen bedarfsgerecht automatisch erhöhen oder verringern."
+      ],
+      [
+        "az900-q-0007",
+        "Platzierung für Rechenzentrumsfehler",
+        "Beide Web-VMs in einer Verfügbarkeitszone platzieren",
+        "Web-VMs in getrennten Verfügbarkeitszonen innerhalb der Region platzieren",
+        "Beide Web-VMs im selben Rechenzentrum platzieren",
+        "Wählen Sie eine Platzierung mit unabhängigen Rechenzentrumseinrichtungen innerhalb der Region.",
+        "Verfügbarkeitszonen sind getrennte Standorte in einer Region mit unabhängiger Stromversorgung, Kühlung und Vernetzung."
+      ]
+    ]
+  ],
+  [
+    "Die private Datenbank anbinden",
+    "VMs in einem virtuellen Netzwerk müssen eine verwaltete Datenbank ohne öffentlichen IP-Pfad erreichen. Während des Änderungsfensters benötigen Techniker außerdem kontrollierten Kommandozeilenzugriff von einem geliehenen Laptop.",
+    [
+      [
+        "az900-q-0025",
+        "Netzwerkpfad zur Datenbank",
+        "Den öffentlichen Endpunkt der Datenbank für die VMs aktivieren",
+        "Einen Private Endpoint mit privater IP-Adresse im virtuellen Netzwerk verwenden",
+        "Das Datenbankkennwort in ein VM-Startskript eintragen",
+        "Der Dienst soll über eine Adresse im virtuellen Netzwerk erreichbar sein.",
+        "Ein Private Endpoint weist der Datenbank eine private IP-Adresse im virtuellen Netzwerk zu."
+      ],
+      [
+        "az900-q-0153",
+        "Temporäre Admin-Shell",
+        "Azure CLI auf dem geliehenen Laptop installieren",
+        "Cloud Shell im Browser verwenden",
+        "Die lokale Shell-Sitzung eines Teammitglieds gemeinsam verwenden",
+        "Verwenden Sie die Browseroption, in der die Azure-Tools bereits verfügbar sind.",
+        "Cloud Shell stellt eine Browser-Shell mit einsatzbereiter und authentifizierter Azure CLI oder PowerShell bereit."
+      ]
+    ]
+  ],
+  [
+    "Das Auditarchiv verschieben und verwalten",
+    "Eine Kanzlei muss ein großes Archiv über eine langsame Verbindung verschieben, kostengünstig aufbewahren und vor Erreichen des monatlichen Ausgabenlimits eine Warnung erhalten. Richten Sie Übertragung, Speicherebene und Ausgabensignal ein.",
+    [
+      [
+        "az900-q-0123",
+        "Große Archivdaten übertragen",
+        "Alle 70 TB über die tägliche Internetverbindung hochladen",
+        "Azure Data Box für die große Offlineübertragung verwenden",
+        "Die Dateien per E-Mail an den Speicheradministrator senden",
+        "Wählen Sie das Übertragungsverfahren für große Datenmengen bei begrenzter Netzwerkkapazität.",
+        "Data Box versendet ein physisches Gerät, mit dem große Datenmengen offline übertragen werden."
+      ],
+      [
+        "az900-q-0116",
+        "Archivebene für seltene Zugriffe",
+        "Hot-Ebene",
+        "Archive-Ebene",
+        "Premium SSD",
+        "Die Datensätze werden selten gelesen, und eine Rehydrierungsverzögerung ist akzeptabel.",
+        "Archive bietet die niedrigsten Speicherkosten für selten gelesene Daten und erfordert eine Rehydrierung."
+      ],
+      [
+        "az900-q-0143",
+        "Warnung bei Ausgabenschwelle",
+        "Bei der festgelegten Schwelle eine Ressourcensperre erstellen",
+        "Eine Cost Management-Budgetwarnung bei der festgelegten Schwelle erstellen",
+        "Die Monatsrechnung abwarten, bevor die Ausgaben geprüft werden",
+        "Wählen Sie die Steuerung, die bei Erreichen eines konfigurierten Betrags eine Warnung sendet.",
+        "Budgets in Cost Management lösen bei den von Ihnen festgelegten Schwellen Warnungen aus."
+      ],
+      [
+        "az900-q-0145",
+        "Kosten nach Abteilung gruppieren",
+        "Davon ausgehen, dass Tags der Ressourcengruppe automatisch auf jede VM übertragen werden",
+        "Azure Policy verwenden, um das erforderliche Tag hinzuzufügen oder zu übernehmen",
+        "Abteilungsnamen nur in VM-Anzeigenamen eintragen",
+        "Für die Übertragung von Ressourcentags auf untergeordnete Ressourcen ist ein ausdrücklicher Mechanismus nötig.",
+        "Tags werden nicht standardmäßig übernommen. Azure Policy kann sie hinzufügen oder übernehmen."
+      ]
+    ]
+  ]
+]

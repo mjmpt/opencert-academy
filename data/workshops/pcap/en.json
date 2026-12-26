@@ -1,0 +1,137 @@
+[
+  [
+    "Restore the import check",
+    "A report job fails during startup after a utility module was reorganized. Restore its import behavior and confirm the startup guard does not run during imports.",
+    [
+      [
+        "pcap-q-0001",
+        "Module alias",
+        "import math as m, then call math.sqrt(16)",
+        "import math as m, then call m.sqrt(16)",
+        "import math as m, then call sqrt(16)",
+        "Check which local name the alias binds.",
+        "The alias m is the name available after this import."
+      ]
+    ]
+  ],
+  [
+    "Repair the package lookup",
+    "A scheduled task runs outside the app directory. It uses import helper to load app/helper.py. Ensure the module search can find that file.",
+    [
+      [
+        "pcap-q-0006",
+        "Search path",
+        "Remove the app directory from sys.path",
+        "Keep the app directory on sys.path",
+        "Add the current working directory only",
+        "The import system searches the entries in its path list.",
+        "The directory containing the module must be available to the import system."
+      ]
+    ]
+  ],
+  [
+    "Make the file job recover",
+    "A nightly report sometimes lacks its input file, and a later processing error can leave cleanup incomplete. Set the handling so the job reports a missing file and always cleans up.",
+    [
+      [
+        "pcap-q-0134",
+        "Missing input",
+        "Catch OSError and silently skip",
+        "Catch FileNotFoundError and report it",
+        "Catch SyntaxError and report it",
+        "Choose the exception raised when a requested path is absent.",
+        "FileNotFoundError identifies the missing file and can be handled directly."
+      ]
+    ]
+  ],
+  [
+    "Harden the settings reader",
+    "A service reads a small settings file and must reject executable expressions. Make the read lifecycle safe and constrain parsing to literal values.",
+    [
+      [
+        "pcap-q-0132",
+        "File lifecycle",
+        "Open the file without a context manager",
+        "Read it inside a with block",
+        "Open it in append mode",
+        "Use the construct that closes the file when its block exits.",
+        "A with block closes the file even when an error occurs inside it."
+      ],
+      [
+        "pcap-q-0158",
+        "Value parser",
+        "Use eval on the input",
+        "Use ast.literal_eval on the input",
+        "Use exec on the input",
+        "The accepted input is limited to plain literals.",
+        "literal_eval handles Python literals without evaluating arbitrary expressions."
+      ]
+    ]
+  ],
+  [
+    "Validate before merging",
+    "A teammate has prepared a change on a shared branch. Get the remote update without altering the working files, then resolve the review checks before merge.",
+    [
+      [
+        "pcap-q-0147",
+        "Remote update",
+        "Run git pull",
+        "Run git fetch",
+        "Run git reset --hard",
+        "Separate downloading commits from merging them.",
+        "Fetch downloads commits without merging them into the working files."
+      ],
+      [
+        "pcap-q-0151",
+        "Failed CI job",
+        "Merge before reading the failure",
+        "Inspect what caused the CI failure",
+        "Delete the failing job",
+        "Start with the signal from the failed check.",
+        "The failure usually relates directly to the pull request changes."
+      ]
+    ]
+  ],
+  [
+    "Ship a safe configuration update",
+    "A small release changes package behavior and a configuration reader. Confirm the application sees the intended names, accepts only supported settings, and has repeatable review evidence across the team.",
+    [
+      [
+        "pcap-q-0010",
+        "Execution identity",
+        "Set __name__ to the filename for direct runs",
+        "Use __name__ == '__main__' for direct-run behavior",
+        "Use __name__ == 'main' for direct runs",
+        "Use Python's documented direct-execution marker.",
+        "Direct execution sets __name__ to __main__."
+      ],
+      [
+        "pcap-q-0019",
+        "Dependency isolation",
+        "Install both applications into one shared environment",
+        "Give each application its own virtual environment",
+        "Install packages globally for both",
+        "The applications require different versions of one library.",
+        "Separate virtual environments can hold separate package versions."
+      ],
+      [
+        "pcap-q-0142",
+        "Expected result check",
+        "Assert that the result is truthy",
+        "Use assertEqual with the expected value",
+        "Print the result without checking it",
+        "Compare the actual result to a known expected value.",
+        "assertEqual checks that the two values match."
+      ],
+      [
+        "pcap-q-0157",
+        "Documented examples",
+        "Leave interactive examples unchecked",
+        "Run doctest against the docstring examples",
+        "Replace examples with comments",
+        "Keep the examples executable as part of review.",
+        "doctest checks interactive examples against their documented results."
+      ]
+    ]
+  ]
+]

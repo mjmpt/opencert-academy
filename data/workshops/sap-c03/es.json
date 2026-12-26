@@ -1,0 +1,137 @@
+[
+  [
+    "Escalar el portal durante las fiestas",
+    "El tráfico de diciembre supera la capacidad de los servidores fijos, mientras que durante casi todo el año esa capacidad queda sin usar. Configure la capa web para que se adapte a la demanda.",
+    [
+      [
+        "sap-q-0001",
+        "Capacidad de la capa web",
+        "Servidores fijos dimensionados para el pico",
+        "Capa sin estado detrás de un balanceador de carga con capacidad elástica",
+        "Un único servidor sobredimensionado",
+        "¿Qué puede ampliarse durante el pico y reducirse después?",
+        "Las capas elásticas sin estado se amplían durante los picos y luego reducen su capacidad."
+      ]
+    ]
+  ],
+  [
+    "Restaurar el servicio regional",
+    "El portal debe tolerar la interrupción de una zona y cumplir un objetivo de recuperación probado en una segunda región, sin duplicar la producción de forma permanente.",
+    [
+      [
+        "sap-q-0003",
+        "Resiliencia ante fallos de zona",
+        "Implementación en una sola zona",
+        "Ubicación en varias Availability Zones",
+        "Reconstrucción manual en la zona fallida",
+        "¿Qué diseño gestiona el fallo de una zona sin reconstrucción manual?",
+        "La ubicación en varias Availability Zones gestiona el fallo de una zona. Las plantillas y copias de seguridad probadas permiten reconstruir la región dentro del plazo establecido."
+      ]
+    ]
+  ],
+  [
+    "Detectar las alarmas que faltan",
+    "La revisión de una interrupción detectó que no hubo alerta, que se hizo un cambio manual arriesgado y que no hubo una revisión para aprender del incidente. Asigne el modelo operativo que corrige estas deficiencias.",
+    [
+      [
+        "sap-q-0002",
+        "Responsable de la mejora ante incidentes",
+        "Optimización de costos",
+        "Excelencia operativa",
+        "Sostenibilidad",
+        "¿Qué pilar se ocupa de la supervisión, los cambios reversibles y el aprendizaje de los incidentes?",
+        "La Excelencia operativa abarca la supervisión, los cambios pequeños y reversibles, y el aprendizaje a partir de los eventos operativos."
+      ]
+    ]
+  ],
+  [
+    "Probar la recuperación de pagos",
+    "Las restauraciones nocturnas tardan nueve horas. El procesamiento de pagos debe recuperarse en cuatro horas y perder como máximo quince minutos de datos. Prepare la capacidad en espera y demuestre que cumple ambos límites.",
+    [
+      [
+        "sap-q-0086",
+        "Estrategia de recuperación",
+        "Conservar solo la copia de seguridad nocturna",
+        "Mantener una capacidad en espera activa con datos replicados",
+        "Crear instantáneas semanales",
+        "Compare el intervalo entre copias de seguridad con la pérdida de datos permitida.",
+        "Una copia de seguridad nocturna por sí sola deja un intervalo mayor que los quince minutos de pérdida permitidos."
+      ],
+      [
+        "sap-q-0087",
+        "Guía de recuperación",
+        "Estimar la recuperación a partir de un diagrama",
+        "Medir el retraso de replicación y cronometrar una prueba de promoción",
+        "Comprobar únicamente que existen instantáneas",
+        "Pruebe ambos objetivos de recuperación.",
+        "El retraso medido y una conmutación por error cronometrada aportan evidencia para ambos límites."
+      ]
+    ]
+  ],
+  [
+    "Proteger el procesamiento de facturas",
+    "Una aplicación extrae campos de facturas escaneadas. Solo la capa de aplicación puede acceder a su base de datos. Envíe los resultados dudosos a un contable.",
+    [
+      [
+        "sap-q-0028",
+        "Regla de entrada de la base de datos",
+        "Aceptar cualquier origen de la VPC",
+        "Permitir el grupo de seguridad de la aplicación en el puerto de la base de datos",
+        "Permitir todo Internet en el puerto de la base de datos",
+        "Limite el origen a la capa prevista.",
+        "Hacer referencia al grupo de seguridad de la aplicación limita las conexiones a la base de datos a la capa prevista."
+      ],
+      [
+        "sap-q-0006",
+        "Extracción de facturas",
+        "Introducir manualmente todas las facturas",
+        "Extraer los campos clave y enviar a revisión los elementos con baja confianza",
+        "Aceptar todos los campos extraídos sin revisión",
+        "¿Cómo puede el equipo reducir la escritura manual y detectar valores dudosos?",
+        "La extracción de documentos devuelve campos estructurados, y la revisión basada en la confianza señala los valores dudosos."
+      ]
+    ]
+  ],
+  [
+    "Modernizar la recepción de pedidos",
+    "Un cambio debe eliminar el procesamiento duplicado de pedidos, permitir reemplazar las instancias web y mostrar el estado del servicio durante una implementación gradual.",
+    [
+      [
+        "sap-q-0004",
+        "Recepción de pedidos",
+        "Sondeo directo sin deduplicación",
+        "Cola con consumidor idempotente y cola de mensajes fallidos",
+        "Cadena síncrona única con reintentos compartidos",
+        "¿Qué diseño gestiona la entrega repetida y aísla los fallos recurrentes?",
+        "Una cola desacopla la recepción, la idempotencia hace segura la entrega repetida y una cola de mensajes fallidos aísla los fallos recurrentes."
+      ],
+      [
+        "sap-q-0005",
+        "Almacenamiento de sesiones y cargas",
+        "Discos locales de las instancias",
+        "Almacén de sesiones compartido y almacenamiento de objetos",
+        "Disco de un único servidor web permanente",
+        "¿Qué permite que cualquier instancia en buen estado atienda a un usuario que regresa?",
+        "Los datos de sesión compartidos y el almacenamiento de objetos permiten que las instancias no mantengan estado y puedan reemplazarse."
+      ],
+      [
+        "sap-q-0108",
+        "Visibilidad del servicio",
+        "Solo gráfico de CPU del host",
+        "Seguimiento distribuido de solicitudes",
+        "Recuento semanal agregado del tráfico",
+        "¿Cómo puede el equipo localizar el servicio que añade demora a las solicitudes?",
+        "El seguimiento distribuido muestra la latencia entre servicios para cada solicitud."
+      ],
+      [
+        "sap-q-0092",
+        "Método de cambio",
+        "Implementación grande e irreversible",
+        "Cambios pequeños y reversibles",
+        "Ediciones manuales sin revisión",
+        "¿Qué práctica operativa limita el impacto de los cambios y facilita el aprendizaje?",
+        "Los cambios pequeños y reversibles reducen el riesgo operativo y favorecen la mejora."
+      ]
+    ]
+  ]
+]

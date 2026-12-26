@@ -1,0 +1,137 @@
+[
+  [
+    "Droits de décision pour la mise en production",
+    "La mise en production est retardée, car les équipes des opérations et du développement pensent chacune que l’autre a approuvé le créneau. Mettez à jour le registre des responsabilités afin que le prochain créneau ait une seule personne décisionnaire et une passation consignée.",
+    [
+      [
+        "pmp-q-0010",
+        "Approbateur du créneau de mise en production",
+        "Les opérations et le développement approuvent tous les deux",
+        "Nommer un approbateur responsable et consigner la passation",
+        "Laisser l’approbation à la personne disponible",
+        "Repérer l’origine de la passation manquée, puis attribuer le droit de décision",
+        "Un droit de décision attribué à une personne comble la lacune à l’origine des approbations contradictoires."
+      ]
+    ]
+  ],
+  [
+    "Désengorger la file d’approbation",
+    "Un ticket de lancement attend l’avis de trois personnes qui pensent chacune qu’une autre est responsable de la validation finale. Définissez le champ de rôle pour permettre l’approbation avec une responsabilité claire.",
+    [
+      [
+        "pmp-q-0023",
+        "Responsable de la décision finale de mise en production",
+        "Le responsable produit, le testeur et le responsable de mise en production partagent l’approbation",
+        "Confier la décision de mise en production à une seule personne nommée",
+        "Supprimer l’étape d’approbation finale",
+        "Distinguer la personne décisionnaire de celles qui fournissent des avis",
+        "Des rôles clairs évitent les approbations en double et désignent une seule personne responsable."
+      ]
+    ]
+  ],
+  [
+    "Reclasser le retard du fournisseur",
+    "Le fournisseur n’a pas respecté une date de livraison convenue et l’équipe perd sa marge de calendrier. Mettez à jour le champ de suivi afin que l’équipe traite l’impact actuel et désigne un responsable de la réponse.",
+    [
+      [
+        "pmp-q-0188",
+        "État de livraison du fournisseur",
+        "Risque futur : la livraison pourrait être en retard",
+        "Problème actif : la livraison est en retard et affecte le calendrier",
+        "Clore le risque parce que le fournisseur a donné une nouvelle estimation",
+        "Déterminer si l’événement s’est déjà produit",
+        "Une date manquée est un problème actuel, que l’équipe peut résoudre en traitant son impact réel."
+      ]
+    ]
+  ],
+  [
+    "Reconstruire la revue des risques",
+    "La liste des risques d’un projet s’allonge, mais les équipes n’en parlent que lorsqu’un problème devient visible. Définissez les deux contrôles pour que les responsables examinent régulièrement l’exposition et tiennent les réponses à jour.",
+    [
+      [
+        "pmp-q-0193",
+        "Fréquence de revue des risques",
+        "Discuter des risques uniquement après un incident",
+        "Définir une fréquence de revue récurrente dans l’approche de gestion des risques",
+        "Examiner le registre une seule fois au lancement du projet",
+        "Choisir un calendrier régulier qui se poursuit pendant la livraison",
+        "Une fréquence définie évite que la revue des risques dépende de la mémoire ou des incidents."
+      ],
+      [
+        "pmp-q-0197",
+        "Tenue du registre à jour",
+        "Garder le registre initial inchangé",
+        "Mettre à jour les risques, déclencheurs, responsables et réponses quand la situation évolue",
+        "Remplacer le registre par une liste d’incidents terminés",
+        "Faire refléter au registre l’exposition actuelle, pas seulement le plan initial",
+        "Un registre tenu à jour facilite la surveillance et le contrôle à mesure que le projet évolue."
+      ]
+    ]
+  ],
+  [
+    "Financer la réponse la plus solide",
+    "Deux menaces se disputent un budget de réponse limité. L’équipe privilégie celle qui est la plus probable sans comparer leur exposition. Consignez le calcul et définissez la règle de classement des réponses.",
+    [
+      [
+        "pmp-q-0195",
+        "Valeur monétaire attendue de la menace A",
+        "0,3 x $200,000 = $45,000",
+        "0,3 x $200,000 = $60,000",
+        "0,3 x $200,000 = $200,000",
+        "Multiplier la probabilité par l’impact pour chaque menace",
+        "La valeur monétaire attendue compare la probabilité et l’impact, ce qui donne $60,000 pour la menace A."
+      ],
+      [
+        "pmp-q-0194",
+        "Règle de priorité des réponses",
+        "Financer la menace ayant la probabilité la plus élevée",
+        "Prioriser l’exposition analysée, notamment la probabilité et l’impact",
+        "Répartir le financement à parts égales entre toutes les menaces répertoriées",
+        "Comparer les menaces à partir de l’analyse de l’exposition",
+        "Prioriser l’exposition analysée oriente les efforts de réponse vers le risque le plus élevé."
+      ]
+    ]
+  ],
+  [
+    "Adapter le déploiement dans les services",
+    "Le déploiement d’un système hospitalier modifiera la saisie des données de nuit, et une nouvelle réglementation affecte les livrables du prochain trimestre. Définissez quatre contrôles du projet afin que le plan de changement tienne compte des personnes et des obligations actuelles avant le début des travaux.",
+    [
+      [
+        "pmp-q-0207",
+        "Évaluation de la préparation du service",
+        "Planifier les dates de formation sans évaluer la culture ni la charge de travail du service",
+        "Évaluer la culture du service et l’impact sur le flux de travail",
+        "Supposer que le même plan de préparation convient à chaque service",
+        "Commencer par comprendre l’effet du changement sur les personnes qui font le travail",
+        "L’évaluation de la culture et de l’impact révèle les mesures de soutien à intégrer au plan de déploiement."
+      ],
+      [
+        "pmp-q-0208",
+        "Mesure face à l’impact sur l’équipe de nuit",
+        "Consigner le travail de saisie supplémentaire sans agir",
+        "Ajouter une réponse planifiée à la charge de travail évaluée de l’équipe de nuit",
+        "Confier la saisie de nuit à une équipe sans responsable",
+        "Transformer le constat d’impact en action planifiée précise",
+        "L’évaluation de l’impact doit déboucher sur des actions qui répondent à la charge identifiée."
+      ],
+      [
+        "pmp-q-0213",
+        "Revue des changements réglementaires",
+        "Garder le backlog tel quel jusqu’à la fin des travaux en cours",
+        "Examiner le changement et prioriser son effet sur le backlog",
+        "Adopter chaque changement annoncé sans évaluer son impact sur le projet",
+        "Évaluer ce qui a changé et classer l’effet sur le travail prévu",
+        "L’examen des changements externes et la priorisation de leur impact sur le backlog préservent la pertinence du projet."
+      ],
+      [
+        "pmp-q-0030",
+        "Plan de communication avec les parties prenantes",
+        "Envoyer les mêmes mises à jour à chaque groupe selon un calendrier unique",
+        "Adapter le canal et le calendrier aux besoins analysés de chaque groupe",
+        "Envoyer des mises à jour uniquement au groupe ayant le plus de pouvoir",
+        "Utiliser l’analyse des parties prenantes pour choisir l’approche de communication",
+        "Une communication adaptée fournit l’information au moment qui répond aux besoins des parties prenantes."
+      ]
+    ]
+  ]
+]

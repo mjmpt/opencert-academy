@@ -1,0 +1,137 @@
+[
+  [
+    "Recuperar a carga de streaming",
+    "Um novo campo JSON surgiu durante o streaming noturno, e a execução parou após atualizar o esquema. Restabeleça o processamento e confirme que a próxima gravação aceita o novo campo.",
+    [
+      [
+        "dbde-q-0013",
+        "Ação de recuperação do stream",
+        "Continuar tentando novamente a execução interrompida",
+        "Reiniciar com o esquema atualizado",
+        "Excluir o local do esquema",
+        "A atualização do esquema foi concluída antes da interrupção do stream.",
+        "No modo addNewColumns, o Auto Loader atualiza o esquema e para, permitindo que a reinicialização continue com ele."
+      ]
+    ]
+  ],
+  [
+    "Governar uma conexão de parceiro",
+    "Uma conexão de origem de produção está pronta, mas os autores do pipeline não devem receber a credencial. Defina o limite de acesso e verifique o caminho de destino governado.",
+    [
+      [
+        "dbde-q-0016",
+        "Permissão de uso da conexão",
+        "Entregar o segredo armazenado aos autores do pipeline",
+        "Conceder USE CONNECTION",
+        "Colocar credenciais em cada notebook",
+        "Separe a permissão para usar a conexão do acesso aos detalhes de autenticação.",
+        "A conexão governada armazena os detalhes de autenticação, enquanto USE CONNECTION permite criar o pipeline."
+      ]
+    ]
+  ],
+  [
+    "Proteger uma origem transacional",
+    "A extração noturna está afetando os usuários do banco de dados operacional. Reduza o trabalho enviado à origem e mantenha revisável o limite da extração.",
+    [
+      [
+        "dbde-q-0020",
+        "Predicado de extração",
+        "Ler a tabela de origem inteira a cada execução",
+        "Usar um intervalo de datas limitado",
+        "Executar uma consulta sem limite em paralelo",
+        "Limite a consulta de origem às linhas necessárias para esta carga.",
+        "Uma extração limitada reduz o trabalho na origem e o número de linhas transferidas."
+      ]
+    ]
+  ],
+  [
+    "Corrigir o pipeline JSON em evolução",
+    "Novos campos opcionais chegam várias vezes por trimestre, e o volume da origem cresce rapidamente. Configure uma descoberta escalável e alinhe o esquema de destino antes de publicar.",
+    [
+      [
+        "dbde-q-0023",
+        "Método de descoberta de arquivos",
+        "COPY INTO para milhões de arquivos",
+        "Auto Loader com rastreamento de esquema",
+        "Uma listagem manual por execução",
+        "Escolha a abordagem de ingestão projetada para populações muito grandes de arquivos.",
+        "O Auto Loader oferece suporte à descoberta de muitos arquivos e à evolução do esquema."
+      ],
+      [
+        "dbde-q-0026",
+        "Esquema de destino Delta",
+        "Presumir que alterações no esquema de origem atualizam o Delta automaticamente",
+        "Habilitar ou aplicar a evolução do esquema de destino",
+        "Descartar todos os campos recém-detectados",
+        "O esquema de origem e o esquema da tabela de destino são separados.",
+        "O Delta também precisa aceitar a coluna adicionada para que a gravação seja concluída."
+      ]
+    ]
+  ],
+  [
+    "Tornar os dados Silver confiáveis",
+    "Um feed noturno de pedidos contém strings inválidas de quantidade e devoluções negativas válidas. Preserve o significado das devoluções válidas e deixe os valores malformados visíveis ao responsável pelos dados.",
+    [
+      [
+        "dbde-q-0028",
+        "Tratamento de quantidades malformadas",
+        "Converter valores inválidos em null e descartá-los",
+        "Encaminhar conversões inválidas para um fluxo de rejeição rastreável",
+        "Converter todos os valores malformados em zero",
+        "Preserve o registro rejeitado para que o responsável possa analisá-lo.",
+        "Um fluxo de rejeição preserva registros malformados para análise sem alterar silenciosamente as devoluções válidas."
+      ],
+      [
+        "dbde-q-0029",
+        "Quantidades negativas de devolução",
+        "Usar o valor absoluto",
+        "Manter os valores negativos de devolução confirmados",
+        "Rejeitar todas as quantidades negativas",
+        "Siga o significado empresarial aprovado para os valores de origem.",
+        "Quantidades negativas representam devoluções válidas e não devem ser alteradas nem descartadas."
+      ]
+    ]
+  ],
+  [
+    "Liberar o bundle de produção",
+    "Um bundle de dev validado está pronto para uma janela de mudança em produção. Exija a seleção explícita do destino nas duas etapas e bloqueie a implantação se a validação falhar.",
+    [
+      [
+        "dbde-q-0070",
+        "Etapa de validação pré-implantação",
+        "Implantar antes da validação",
+        "Executar bundle validate para o destino selecionado",
+        "Ignorar a validação quando dev tiver passado",
+        "Valide a configuração e a identidade antes da implantação.",
+        "bundle validate verifica a configuração e informa o destino selecionado e a identidade do workspace."
+      ],
+      [
+        "dbde-q-0071",
+        "Destino da implantação",
+        "Confiar no destino padrão dev",
+        "Informar prod explicitamente na validação e implantação",
+        "Validar prod e depois implantar sem informar um destino",
+        "Use o mesmo destino explícito nos dois comandos.",
+        "Destinos explícitos e correspondentes impedem que o padrão dev receba uma versão de produção."
+      ],
+      [
+        "dbde-q-0003",
+        "Diagnóstico de acesso à tabela",
+        "Alterar primeiro os caminhos de armazenamento",
+        "Inspecionar a identidade e as permissões do Unity Catalog",
+        "Reiniciar o cluster de tarefas encerrado",
+        "O armazenamento e o estado do Delta estão disponíveis, então concentre-se na autorização.",
+        "As permissões do Unity Catalog controlam o acesso quando o armazenamento está acessível e o erro é de autorização."
+      ],
+      [
+        "dbde-q-0010",
+        "Tentar novamente os caminhos de origem",
+        "Renomear arquivos já carregados",
+        "Tentar novamente com os caminhos de origem originais",
+        "Copiar arquivos para um novo prefixo antes de tentar novamente",
+        "Mantenha a identidade de entrega igual durante a nova tentativa.",
+        "COPY INTO ignora arquivos já carregados quando as novas tentativas usam os mesmos caminhos de origem."
+      ]
+    ]
+  ]
+]
