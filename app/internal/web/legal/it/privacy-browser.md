@@ -1,10 +1,10 @@
 # Informativa sulla privacy: edizione per browser
 
-Versione 2026-12-04. Questa informativa riguarda l'edizione per browser di OpenCert Academy, cioè la versione del sito che funziona nel Suo browser e conserva i Suoi progressi sul Suo dispositivo.
+Versione 2026-12-26. Questa informativa riguarda l'edizione per browser di OpenCert Academy, cioè la versione del sito che funziona nel Suo browser e conserva i Suoi progressi sul Suo dispositivo.
 
 > **In breve.**
 >
-> - **Non c'è un account** né un accesso. Non Le chiediamo il nome, l'indirizzo email o altri dati.
+> - **Non c'è un account** né un accesso. Se sceglie un soprannome, questo rimane nel browser in uso.
 > - I Suoi **progressi restano nel Suo browser**, sul Suo dispositivo. Non ci vengono mai inviati e non possiamo vederli.
 > - **Niente pubblicità, niente statistiche, niente tracciamento, niente cookie, niente script di terzi.**
 > - Il sito è ospitato su **GitHub Pages**. Come ogni servizio di hosting, GitHub riceve il Suo indirizzo IP quando il browser carica una pagina (sezione 4).
@@ -20,8 +20,10 @@ Il sito conserva alcuni elementi nella memoria del Suo browser. Restano sul Suo 
 
 | Elemento | Contenuto | Durata |
 |---|---|---|
-| `oca:progress` | Le lezioni segnate come completate, le Sue simulazioni d'esame (domande mostrate, risposte, punteggio, date), l'ultimo corso studiato e quando ha salvato l'ultimo file di backup | Finché non lo cancella |
+| `oca:progress` | Le lezioni segnate come completate, le Sue simulazioni d'esame (domande mostrate, risposte, punteggio, date), l'ultimo corso studiato e quando ha salvato l'ultimo file di backup. Piani di studio, percorsi formativi, cronologia dei ripassi, laboratori e progetti completati, preferiti e appunti | Finché non lo cancella |
+| `oca:labs` | Identificativi dei laboratori completati e date di completamento | Finché non li cancella |
 | `oca:sim:<id>` | Il punto in cui si trova in una simulazione non conclusa, così un ricaricamento non fa perdere nulla | Fino alla fine della simulazione, e al massimo 2 giorni |
+| `oca:nickname`, `oca:rail` | Soprannome facoltativo e disposizione del menu laterale | Finché non li cancella |
 | `oca:theme`, `oca:lang` | L'aspetto e la lingua scelti | Finché non li cancella |
 | `oca:persist` | Se il browser ha accettato di conservare la memoria del sito | Finché non lo cancella |
 | `oca:risk` | Che l'avviso sulla memoria è già stato mostrato in questa scheda | Fino alla chiusura della scheda |
@@ -32,6 +34,8 @@ Il sito chiede al browser di conservare questa memoria in modo permanente ("arch
 ## 3. Il file di backup
 
 Nella pagina I miei progressi può salvare i Suoi progressi in un file (`opencert-progress-<data>.json`) e caricarlo di nuovo in un altro browser o su un altro dispositivo. Il file viene creato dal browser e salvato dove sceglie Lei. Non viene mai caricato online. Chiunque abbia il file può leggere i Suoi progressi, quindi lo conservi come qualsiasi altro file personale.
+
+Il file include i Suoi preferiti e appunti. Il soprannome e le risposte di una simulazione ancora in corso rimangono nel browser di origine.
 
 ## 4. Hosting: GitHub Pages
 

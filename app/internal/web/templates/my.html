@@ -1,45 +1,77 @@
 {{define "content"}}
-<header class="simhead"><h1>{{if .Static}}{{.T "dash.title"}}{{else}}{{.T "my.title"}}{{end}}</h1></header>
+<div class="study-home">
 {{if .Static}}
-{{/* Filled by static.js from the progress kept in this browser. */}}
-<div data-my data-src="/data/c/{{.Lang}}.json" data-i18n="{{.JSONT "course.done_of" "course.continue" "course.all_done" "sim.mode_learn" "sim.mode_exam" "my.open"}}">
-  <div data-dashboard><p class="muted">{{.T "static.loading"}}</p></div>
-  <h2>{{.T "dash.all"}}</h2>
-  <ul class="mycourses" data-my-list></ul>
-  <div data-my-empty hidden>
-    <p>{{.T "my.empty"}}</p>
-    <p><a class="btn" href="{{.L "/"}}#catalog">{{.T "nav.catalog"}}</a></p>
+<div data-my data-src="/data/c/{{.Lang}}.json" data-i18n="{{.JSONT "course.done_of" "course.continue" "course.all_done" "sim.mode_learn" "sim.mode_exam" "my.open" "course.content" "home.final_continue" "home.catalog" "search.title" "home.showing" "search.results" "quiz.prev" "quiz.next" "lesson.pos" "home.questions" "home.lessons"}}">
+  <div data-dashboard>
+    <header class="dash-heading"><h1>{{.T "summit.dashboard"}}</h1>{{template "study-date" .}}</header>
+    <div class="dash-body" data-today>
+      <p class="muted">{{.T "static.loading"}}</p>
+    </div>
+    <section id="courses" class="dash-courses">
+      <div class="dash-row"><h2>{{.T "dash.all"}}</h2><a href="{{.L "/"}}#catalog">{{.T "home.cta_explore"}}</a></div>
+      <p data-my-empty hidden>{{.T "my.empty"}}</p>
+      <ul class="mycourses" data-my-list></ul>
+    </section>
+    <div class="dash-body" data-study-details></div>
+    <div data-my-sims hidden>
+      <h2>{{.T "my.sims"}}</h2>
+      <div class="dash-table" tabindex="0">
+        <table class="sims">
+          <thead><tr><th scope="col">{{.T "my.when"}}</th><th scope="col">{{.T "my.course"}}</th><th scope="col">{{.T "my.mode"}}</th><th scope="col">{{.T "my.score"}}</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="extra-box dash-path" data-my-road></div>
+    <p class="muted small">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
   </div>
-  <div data-my-sims hidden>
-    <h2>{{.T "my.sims"}}</h2>
-    <table class="sims">
-      <thead><tr><th scope="col">{{.T "my.when"}}</th><th scope="col">{{.T "my.course"}}</th><th scope="col">{{.T "my.mode"}}</th><th scope="col">{{.T "my.score"}}</th></tr></thead>
-      <tbody></tbody>
-    </table>
-  </div>
-  <p class="muted small">{{.T "static.progress_hint"}} <a href="{{.L "/progress/"}}">{{.T "static.progress"}}</a></p>
+  <section class="study-library" data-library hidden></section>
+  <template data-start-hero>{{template "study-start" .}}</template>
 </div>
-{{else if .D.courses}}
+<noscript>{{.T "static.noscript"}}</noscript>
+{{else}}
+<header class="dash-heading"><h1>{{.T "my.title"}}</h1>{{template "study-date" .}}</header>
+{{if .D.courses}}
+{{with index .D.courses 0}}
+<section class="study-hero">
+  <div class="study-summary">
+    <p class="study-kicker">{{template "icon" "open-book"}}{{$.T "home.final_continue"}}</p>
+    <h2 class="dash-course"><a href="{{$.L (print "/exams/" .Exam.ID "/")}}">{{.Exam.Name}}</a>{{if and (known .Exam.Code) (ne .Exam.Code.String .Exam.Name)}} <bdi>{{.Exam.Code}}</bdi>{{end}}</h2>
+    <p class="study-next">{{if .Next}}<span{{if ne .Next.Lang $.Lang}} lang="{{htmllang .Next.Lang}}" dir="{{langdir .Next.Lang}}"{{end}}>{{.Next.Title}}</span>{{else}}{{$.T "course.all_done"}}{{end}}</p>
+    <div class="study-progress"><progress value="{{.Done}}" max="{{.Total}}" aria-label="{{$.T "course.done_of" .Done .Total}}"></progress><b>{{pct .Done .Total}}%</b></div>
+    <div class="study-actions">
+      {{if .Next}}<a class="btn" href="{{$.L (print "/exams/" .Exam.ID "/lessons/" .Next.ID "/")}}">{{template "icon" "play"}}{{$.T "course.continue"}}</a>{{else}}<a class="btn" href="{{$.L (print "/exams/" .Exam.ID "/")}}#practice">{{$.T "exam.practice"}}</a>{{end}}
+      <a href="{{$.L (print "/exams/" .Exam.ID "/")}}">{{$.T "course.content"}}</a>
+    </div>
+  </div>
+</section>
+{{end}}
+<section id="courses" class="dash-courses">
+<div class="dash-row"><h2>{{.T "dash.all"}}</h2><a href="{{.L "/"}}#catalog">{{.T "home.cta_explore"}}</a></div>
 <ul class="mycourses">
-{{range .D.courses}}{{$pct := pct .Done .Total}}
+{{range .D.courses}}
   <li>
-    <div class="ring-wrap"><svg class="ring" viewBox="0 0 36 36"><circle class="track" cx="18" cy="18" r="15.9155"/><circle class="val" cx="18" cy="18" r="15.9155" stroke-dasharray="{{$pct}} 100"/></svg><span>{{$pct}}%</span></div>
+    <div class="study-cover scene-{{scene .Exam.ID}}">{{if and (known .Exam.Code) (ne .Exam.Code.String .Exam.Name)}}<bdi>{{.Exam.Code}}</bdi>{{end}}</div>
     <div class="mc-body">
       <p class="vendor">{{.Exam.Vendor}} · {{.Info.Level}}</p>
-      <h2><a href="{{$.L (print "/exams/" .Exam.ID "/")}}">{{.Exam.Name}}</a></h2>
-      <p class="muted small">{{$.T "course.done_of" .Done .Total}}</p>
-      {{if .Next}}<a class="textlink" href="{{$.L (print "/exams/" .Exam.ID "/lessons/" .Next.ID "/")}}">{{template "icon" "play"}}{{$.T "course.continue"}}: <span{{if ne .Next.Lang $.Lang}} lang="{{htmllang .Next.Lang}}" dir="{{langdir .Next.Lang}}"{{end}}>{{.Next.Title}}</span></a>{{else}}<p><b>{{$.T "course.all_done"}}</b></p>{{end}}
+      <h3><a href="{{$.L (print "/exams/" .Exam.ID "/")}}">{{.Exam.Name}}</a></h3>
+      {{if .Next}}<p class="study-card-next">{{$.T "dash.read"}} · <bdi{{if ne .Next.Lang $.Lang}} lang="{{htmllang .Next.Lang}}" dir="{{langdir .Next.Lang}}"{{end}}>{{.Next.Title}}</bdi></p>{{end}}
+      <div class="dash-row"><span>{{$.T "course.done_of" .Done .Total}}</span><b>{{pct .Done .Total}}%</b></div>
+      <progress value="{{.Done}}" max="{{.Total}}" aria-label="{{$.T "course.done_of" .Done .Total}}"></progress>
+      {{if .Next}}<a class="textlink" href="{{$.L (print "/exams/" .Exam.ID "/lessons/" .Next.ID "/")}}" title="{{.Next.Title}}">{{template "icon" "play"}}{{$.T "course.continue"}}</a>{{else}}<p class="muted small">{{$.T "course.all_done"}}</p>{{end}}
     </div>
   </li>
 {{end}}
 </ul>
+</section>
 {{else}}
-<p>{{.T "my.empty"}}</p>
-<p><a class="btn" href="{{.L "/"}}#catalog">{{.T "nav.catalog"}}</a></p>
+<div id="courses">{{template "study-start" .}}</div>
+<p class="muted">{{.T "my.empty"}}</p>
 {{end}}
-
-{{if and .D.attempts (not .Static)}}
+<div id="tests">
+{{if .D.attempts}}
 <h2>{{.T "my.sims"}}</h2>
+<div class="dash-table" tabindex="0">
 <table class="sims">
   <thead><tr><th scope="col">{{.T "my.when"}}</th><th scope="col">{{.T "my.course"}}</th><th scope="col">{{.T "my.mode"}}</th><th scope="col">{{.T "my.score"}}</th></tr></thead>
   <tbody>
@@ -53,5 +85,29 @@
   {{end}}
   </tbody>
 </table>
+</div>
+{{else}}
+<a class="textlink" href="{{.L "/"}}#catalog">{{.T "exam.practice"}} · {{.T "nav.catalog"}}</a>
 {{end}}
+</div>
+{{end}}
+</div>
+{{end}}
+
+{{define "study-date"}}
+<span class="dash-date"><svg class="i" aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><time data-study-date></time></span>
+{{end}}
+
+{{define "study-start"}}
+<section class="study-hero study-intro">
+  <div class="study-summary">
+    <p class="study-kicker">{{template "icon" "open-book"}}{{.T "home.start_eyebrow"}}</p>
+    <h2>{{.T "summit.start"}}</h2>
+    <p class="study-next">{{if .Static}}{{.T "dash.start"}}{{else}}{{.T "home.catalog"}}{{end}}</p>
+    <div class="study-actions">
+      <a class="btn" href="{{.L "/"}}#catalog">{{template "icon" "layers"}}{{.T "home.cta_explore"}}</a>
+      <a href="{{.L "/paths/"}}">{{.T "nav.paths"}}</a>
+    </div>
+  </div>
+</section>
 {{end}}

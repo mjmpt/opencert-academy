@@ -1,25 +1,46 @@
 {{define "content"}}{{$role := .D.role}}
+{{$planner := and .Static (not (or $role .D.vendor))}}
 <header class="paths-head">
-  <p class="eyebrow">{{.T "paths.eyebrow"}}</p>
+  <p class="eyebrow">{{if $planner}}{{.T "road.title"}}{{else}}{{.T "paths.eyebrow"}}{{end}}</p>
   <h1>{{.T "paths.h"}}</h1>
-  <p class="paths-lead">{{.T "paths.lead"}}</p>
+  <p class="paths-lead">{{if $planner}}{{.T "road.intro"}}{{else}}{{.T "paths.lead"}}{{end}}</p>
 </header>
 {{if and .Static (or $role .D.vendor)}}<p><a class="textlink" href="{{.L "/paths/"}}#roadmaps">{{.T "road.title"}}</a></p>
 {{else if .Static}}<section data-roadmaps id="roadmaps" class="extra-box">
-<h2>{{.T "road.title"}}</h2><p>{{.T "road.intro"}}</p>
-<div data-planner></div>
+<div class="route-heading">
+  <h2 data-route-heading>{{.T "road.title"}}</h2>
+  <a class="textlink" href="#career-map">{{.T "paths.eyebrow"}}</a>
+</div>
+<div data-planner>
+  <nav class="route-preview" aria-label="{{.T "road.title"}}" hidden>
+    <svg viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+      <path class="route-three" d="M140 168 C320 198 320 93 500 123 S680 39 860 69"/>
+      <path class="route-four" d="M110 180 C235 208 235 95 360 123 S490 122 620 150 S750 39 880 69"/>
+    </svg>
+    <template>
+      <a class="route-stop">
+        <span class="route-pin">{{template "icon" "check"}}{{template "icon" "book"}}{{template "icon" "flag"}}{{template "icon" "layers"}}</span>
+        <span class="route-info"><bdi dir="ltr"></bdi><small></small></span>
+      </a>
+    </template>
+  </nav>
+</div>
 </section>
 <details id="catalog-coverage" class="extra-box"><summary>{{.T "quality.title"}}</summary>
 <p class="muted small">{{.T "quality.reviewNote"}}</p>
 <div data-catalog-coverage></div>
-</details>{{end}}
+</details>
+<h2 id="career-map">{{.T "paths.eyebrow"}}</h2>
+<p class="muted">{{.T "paths.lead"}}</p>
+{{end}}
 
 {{/* Role and vendor choices are plain links: they work without JavaScript
      and map to one static page per choice. */}}
 <nav class="pchoose" aria-labelledby="pc-role">
   <h2 class="pc-h" id="pc-role">{{.T "paths.pick_role"}}</h2>
   <ul class="proles">
-    {{range .D.roles}}<li><a class="prole{{if .Selected}} sel{{end}}" href="{{.Href}}"{{if .Selected}} aria-current="page"{{end}}>
+    {{range $n, $choice := .D.roles}}<li><a class="prole{{if .Selected}} sel{{end}}" href="{{.Href}}"{{if .Selected}} aria-current="page"{{end}}>
+      <span class="role-art view-{{$n}}" aria-hidden="true"></span>
       <b>{{if .ID}}{{$.T (print "role." .ID)}}{{else}}{{$.T "paths.role_any"}}{{end}}</b>
       <span class="pr-doms">{{if .ID}}{{range $i, $d := .Domains}}{{if $i}} · {{end}}{{$.T (print "domain." $d)}}{{end}}{{else}}{{$.T "paths.all_doms"}}{{end}}</span>
     </a></li>{{end}}

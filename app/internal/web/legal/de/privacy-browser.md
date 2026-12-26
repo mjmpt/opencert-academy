@@ -1,10 +1,10 @@
 # Datenschutzerklärung: Browser-Ausgabe
 
-Version 2026-12-04. Diese Erklärung gilt für die Browser-Ausgabe von OpenCert Academy, also die Version der Website, die in Ihrem Browser läuft und Ihren Fortschritt auf Ihrem eigenen Gerät speichert.
+Version 2026-12-26. Diese Erklärung gilt für die Browser-Ausgabe von OpenCert Academy, also die Version der Website, die in Ihrem Browser läuft und Ihren Fortschritt auf Ihrem eigenen Gerät speichert.
 
 > **Kurz gesagt.**
 >
-> - Es gibt **kein Konto** und keine Anmeldung. Wir fragen weder nach Ihrem Namen noch nach Ihrer E-Mail-Adresse oder anderen Angaben.
+> - Es gibt **kein Konto** und keine Anmeldung. Ein frei gewählter Spitzname bleibt in diesem Browser.
 > - Ihr **Fortschritt bleibt in Ihrem Browser**, auf Ihrem Gerät. Er wird nie an uns gesendet, und wir können ihn nicht sehen.
 > - **Keine Werbung, keine Analyse, kein Tracking, keine Cookies, keine Skripte von Dritten.**
 > - Die Website wird auf **GitHub Pages** gehostet. Wie jeder Webhoster erhält GitHub Ihre IP-Adresse, wenn Ihr Browser eine Seite lädt (Abschnitt 4).
@@ -20,8 +20,10 @@ Die Website speichert einige Einträge im Speicher Ihres Browsers. Sie bleiben a
 
 | Eintrag | Inhalt | Speicherdauer |
 |---|---|---|
-| `oca:progress` | Lektionen, die Sie als erledigt markiert haben, Ihre Übungsprüfungen (gezeigte Fragen, Ihre Antworten, Punktzahl, Daten), der zuletzt bearbeitete Kurs und wann Sie zuletzt eine Sicherungsdatei gespeichert haben | Bis Sie ihn löschen |
+| `oca:progress` | Lektionen, die Sie als erledigt markiert haben, Ihre Übungsprüfungen (gezeigte Fragen, Ihre Antworten, Punktzahl, Daten), der zuletzt bearbeitete Kurs und wann Sie zuletzt eine Sicherungsdatei gespeichert haben. Lernpläne, Lernpfade, bisherige Wiederholungen, abgeschlossene Übungen und Projekte, Lesezeichen und Notizen | Bis Sie ihn löschen |
+| `oca:labs` | Kennungen der abgeschlossenen Übungen und Abschlussdaten | Bis Sie sie löschen |
 | `oca:sim:<id>` | Ihr Stand in einer nicht beendeten Übungsprüfung, damit beim Neuladen nichts verloren geht | Bis Sie die Prüfung beenden, höchstens 2 Tage |
+| `oca:nickname`, `oca:rail` | Optionaler Spitzname und Darstellung der Seitenleiste | Bis Sie sie löschen |
 | `oca:theme`, `oca:lang` | Die gewählte Darstellung und Sprache | Bis Sie sie löschen |
 | `oca:persist` | Ob der Browser zugestimmt hat, den Speicher der Website dauerhaft zu behalten | Bis Sie ihn löschen |
 | `oca:risk` | Dass der Hinweis zum Speicher in diesem Tab schon angezeigt wurde | Bis Sie den Tab schließen |
@@ -32,6 +34,8 @@ Die Website bittet Ihren Browser, diesen Speicher dauerhaft zu behalten („pers
 ## 3. Die Sicherungsdatei
 
 Auf der Seite Mein Fortschritt können Sie Ihren Fortschritt in einer Datei (`opencert-progress-<datum>.json`) speichern und in einem anderen Browser oder auf einem anderen Gerät wieder laden. Ihr Browser erstellt die Datei und speichert sie dort, wo Sie es wählen. Sie wird nie hochgeladen. Wer die Datei hat, kann Ihren Fortschritt lesen. Bewahren Sie sie also wie jede andere persönliche Datei auf.
+
+Die Datei enthält Ihre Lesezeichen und Notizen. Ihr Spitzname und Ihre Antworten in einer laufenden Übungsprüfung bleiben im ursprünglichen Browser.
 
 ## 4. Hosting: GitHub Pages
 

@@ -1,10 +1,10 @@
 # Aviso de Privacidade: edição para navegador
 
-Versão 2026-12-04. Este aviso cobre a edição para navegador da OpenCert Academy, a versão do site que funciona no seu navegador e guarda o seu progresso no seu próprio dispositivo.
+Versão 2026-12-26. Este aviso cobre a edição para navegador da OpenCert Academy, a versão do site que funciona no seu navegador e guarda o seu progresso no seu próprio dispositivo.
 
 > **Resumo.**
 >
-> - **Não há conta** nem login. Não pedimos seu nome, seu endereço de e-mail nem qualquer outro dado.
+> - **Não há conta** nem login. Se você escolher um apelido, ele ficará apenas neste navegador.
 > - Seu **progresso fica no seu navegador**, no seu dispositivo. Ele nunca é enviado para nós, e não temos como vê-lo.
 > - **Sem anúncios, sem análise de uso, sem rastreamento, sem cookies, sem scripts de terceiros.**
 > - O site é hospedado no **GitHub Pages**. Como qualquer serviço de hospedagem, o GitHub recebe seu endereço IP quando o navegador carrega uma página (seção 4).
@@ -20,8 +20,10 @@ O site guarda alguns itens no armazenamento do seu navegador. Eles ficam no seu 
 
 | Item | O que guarda | Por quanto tempo |
 |---|---|---|
-| `oca:progress` | As lições que você marcou como concluídas, seus simulados (questões exibidas, suas respostas, pontuação, datas), o último curso que você estudou e quando você salvou o último arquivo de backup | Até você apagar |
+| `oca:progress` | As lições que você marcou como concluídas, seus simulados (questões exibidas, suas respostas, pontuação, datas), o último curso que você estudou e quando você salvou o último arquivo de backup. Planos de estudo, trilhas, histórico de revisão, laboratórios e projetos concluídos, favoritos e anotações | Até você apagar |
+| `oca:labs` | Identificadores dos laboratórios concluídos e datas de conclusão | Até você apagar |
 | `oca:sim:<id>` | Onde você parou em um simulado não terminado, para que recarregar a página não perca nada | Até você terminar o simulado, e no máximo 2 dias |
+| `oca:nickname`, `oca:rail` | Apelido opcional e disposição do menu lateral | Até você apagar |
 | `oca:theme`, `oca:lang` | A aparência e o idioma que você escolheu | Até você apagar |
 | `oca:persist` | Se o navegador aceitou manter o armazenamento do site | Até você apagar |
 | `oca:risk` | Que o aviso sobre o armazenamento já foi exibido nesta aba | Até você fechar a aba |
@@ -32,6 +34,8 @@ O site pede ao navegador que mantenha esse armazenamento de forma permanente ("a
 ## 3. O arquivo de backup
 
 Na página Meu progresso você pode salvar seu progresso em um arquivo (`opencert-progress-<data>.json`) e carregá-lo de novo em outro navegador ou dispositivo. O arquivo é criado pelo seu navegador e salvo onde você escolher. Ele nunca é enviado para lugar nenhum. Quem tiver o arquivo pode ler o seu progresso, então guarde-o como qualquer outro arquivo pessoal.
+
+O arquivo inclui seus favoritos e suas anotações. Seu apelido e as respostas de um simulado em andamento ficam no navegador de origem.
 
 ## 4. Hospedagem: GitHub Pages
 

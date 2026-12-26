@@ -1,10 +1,10 @@
 # Pemberitahuan Privasi: edisi browser
 
-Versi 2026-12-04. Pemberitahuan ini berlaku untuk edisi browser OpenCert Academy, yaitu versi situs yang berjalan di browser Anda dan menyimpan progres Anda di perangkat Anda sendiri.
+Versi 2026-12-26. Pemberitahuan ini berlaku untuk edisi browser OpenCert Academy, yaitu versi situs yang berjalan di browser Anda dan menyimpan progres Anda di perangkat Anda sendiri.
 
 > **Ringkasnya.**
 >
-> - **Tidak ada akun** dan tidak perlu masuk. Kami tidak meminta nama, alamat email, atau data lain dari Anda.
+> - **Tidak ada akun** dan tidak perlu masuk. Jika Anda memilih nama panggilan, nama itu hanya tersimpan di browser ini.
 > - **Progres Anda tetap di browser Anda**, di perangkat Anda. Progres tidak pernah dikirim kepada kami, dan kami tidak dapat melihatnya.
 > - **Tanpa iklan, tanpa analitik, tanpa pelacakan, tanpa cookie, tanpa skrip pihak ketiga.**
 > - Situs ini di-hosting di **GitHub Pages**. Seperti layanan hosting web lainnya, GitHub menerima alamat IP Anda saat browser memuat halaman (bagian 4).
@@ -20,8 +20,10 @@ Situs menyimpan beberapa item di penyimpanan browser Anda. Item ini tetap di per
 
 | Item | Isinya | Berapa lama |
 |---|---|---|
-| `oca:progress` | Pelajaran yang Anda tandai selesai, ujian latihan Anda (soal yang ditampilkan, jawaban, skor, tanggal), kursus terakhir yang Anda pelajari, dan kapan terakhir Anda menyimpan file cadangan | Sampai Anda menghapusnya |
+| `oca:progress` | Pelajaran yang Anda tandai selesai, ujian latihan Anda (soal yang ditampilkan, jawaban, skor, tanggal), kursus terakhir yang Anda pelajari, dan kapan terakhir Anda menyimpan file cadangan. Rencana belajar, jalur pembelajaran, riwayat tinjauan, lab dan proyek yang selesai, markah dan catatan | Sampai Anda menghapusnya |
+| `oca:labs` | ID lab yang selesai dan tanggal penyelesaian | Sampai Anda menghapusnya |
 | `oca:sim:<id>` | Posisi Anda dalam ujian latihan yang belum selesai, agar memuat ulang halaman tidak menghilangkan apa pun | Sampai Anda menyelesaikan ujian, paling lama 2 hari |
+| `oca:nickname`, `oca:rail` | Nama panggilan opsional dan tata letak menu samping | Sampai Anda menghapusnya |
 | `oca:theme`, `oca:lang` | Tampilan dan bahasa yang Anda pilih | Sampai Anda menghapusnya |
 | `oca:persist` | Apakah browser setuju menyimpan penyimpanan situs secara permanen | Sampai Anda menghapusnya |
 | `oca:risk` | Bahwa peringatan penyimpanan sudah ditampilkan di tab ini | Sampai Anda menutup tab |
@@ -32,6 +34,8 @@ Situs meminta browser Anda menyimpan penyimpanan ini secara permanen ("penyimpan
 ## 3. File cadangan
 
 Di halaman Progres saya, Anda dapat menyimpan progres ke sebuah file (`opencert-progress-<tanggal>.json`) dan memuatnya lagi di browser atau perangkat lain. File dibuat oleh browser Anda dan disimpan di tempat yang Anda pilih. File tidak pernah diunggah. Siapa pun yang memiliki file itu dapat membaca progres Anda, jadi simpanlah seperti file pribadi lainnya.
+
+File ini berisi markah dan catatan Anda. Nama panggilan dan jawaban ujian latihan yang belum selesai tetap di browser asal.
 
 ## 4. Hosting: GitHub Pages
 

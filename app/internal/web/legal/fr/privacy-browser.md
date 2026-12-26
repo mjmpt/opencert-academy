@@ -1,10 +1,10 @@
 # Politique de confidentialité : édition navigateur
 
-Version 2026-12-04. Cette politique couvre l'édition navigateur d'OpenCert Academy, la version du site qui fonctionne dans votre navigateur et conserve votre progression sur votre propre appareil.
+Version 2026-12-26. Cette politique couvre l'édition navigateur d'OpenCert Academy, la version du site qui fonctionne dans votre navigateur et conserve votre progression sur votre propre appareil.
 
 > **En bref.**
 >
-> - Il n'y a **pas de compte** ni de connexion. Nous ne vous demandons ni votre nom, ni votre adresse e-mail, ni aucune autre information.
+> - Il n'y a **pas de compte** ni de connexion. Si vous choisissez un pseudonyme, il reste dans ce navigateur.
 > - Votre **progression reste dans votre navigateur**, sur votre appareil. Elle ne nous est jamais envoyée et nous ne pouvons pas la voir.
 > - **Pas de publicité, pas de mesure d'audience, pas de pistage, pas de cookies, pas de scripts tiers.**
 > - Le site est hébergé sur **GitHub Pages**. Comme tout hébergeur web, GitHub reçoit votre adresse IP lorsque votre navigateur charge une page (section 4).
@@ -20,8 +20,10 @@ Le site conserve quelques éléments dans le stockage de votre navigateur. Ils r
 
 | Élément | Contenu | Durée |
 |---|---|---|
-| `oca:progress` | Les leçons marquées comme terminées, vos examens blancs (questions affichées, vos réponses, score, dates), le dernier cours étudié et la date de votre dernière sauvegarde dans un fichier | Jusqu'à ce que vous l'effaciez |
+| `oca:progress` | Les leçons marquées comme terminées, vos examens blancs (questions affichées, vos réponses, score, dates), le dernier cours étudié et la date de votre dernière sauvegarde dans un fichier. Plans d’étude, parcours, historique des révisions, travaux pratiques et projets terminés, favoris et notes | Jusqu'à ce que vous l'effaciez |
+| `oca:labs` | Identifiants des travaux pratiques terminés et dates de fin | Jusqu'à ce que vous les effaciez |
 | `oca:sim:<id>` | Où vous en êtes dans un examen blanc non terminé, pour qu'un rechargement ne fasse rien perdre | Jusqu'à la fin de l'examen, et 2 jours au plus |
+| `oca:nickname`, `oca:rail` | Pseudonyme facultatif et disposition du menu latéral | Jusqu'à ce que vous les effaciez |
 | `oca:theme`, `oca:lang` | L'apparence et la langue choisies | Jusqu'à ce que vous les effaciez |
 | `oca:persist` | Si le navigateur a accepté de conserver le stockage du site | Jusqu'à ce que vous l'effaciez |
 | `oca:risk` | Que l'avertissement sur le stockage a déjà été affiché dans cet onglet | Jusqu'à la fermeture de l'onglet |
@@ -32,6 +34,8 @@ Le site demande à votre navigateur de conserver ce stockage de façon permanent
 ## 3. Le fichier de sauvegarde
 
 Sur la page Ma progression, vous pouvez enregistrer votre progression dans un fichier (`opencert-progress-<date>.json`) et le recharger dans un autre navigateur ou sur un autre appareil. Le fichier est créé par votre navigateur et enregistré là où vous le choisissez. Il n'est jamais envoyé en ligne. Toute personne qui possède le fichier peut lire votre progression : conservez-le comme n'importe quel autre fichier personnel.
+
+Le fichier contient vos favoris et vos notes. Votre pseudonyme et les réponses à un examen blanc en cours restent dans le navigateur d’origine.
 
 ## 4. Hébergement : GitHub Pages
 

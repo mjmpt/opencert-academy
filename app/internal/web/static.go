@@ -109,6 +109,11 @@ func (p *Page) StaticCSP() string { return staticCSP }
 
 // staticKeys are the shared labels in each browser dictionary.
 var staticKeys = []string{
+	"summit.dashboard", "summit.welcome", "summit.start", "summit.activity",
+	"summit.tests", "summit.labs", "summit.bookmarks", "summit.bookmark", "summit.unmark",
+	"summit.notes", "summit.achievements", "summit.streak", "summit.empty", "summit.points",
+	"summit.tools", "summit.insights", "summit.help", "summit.focus",
+	"home.level_label", "prefs.save", "prefs.saved", "support.close", "nav.my", "nav.catalog", "nav.paths", "static.progress",
 	"nav.exams", "quality.title", "quality.checked", "quality.review", "quality.last",
 	"quality.reviewNote", "quality.match", "quality.languages", "quality.official",
 	"quality.unknown", "quality.retire", "quality.lesson", "quality.question",
@@ -375,6 +380,8 @@ type coverageSummary struct {
 // staticCourse is one course in a course index (data/c/<lang>.json): what
 // static.js needs for "My courses", the resume link and offline saving.
 type staticCourse struct {
+	Code     string          `json:"code,omitempty"`
+	Scene    int             `json:"scene"`
 	Coverage coverageSummary `json:"coverage"`
 	Minutes  int             `json:"minutes"`
 	Labs     []string        `json:"labs,omitempty"`
@@ -625,8 +632,15 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 				continue
 			}
 			info := s.courseInfo(e.ID, l)
-			sc := staticCourse{Minutes: c.Minutes, Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
+			sc := staticCourse{Scene: scene(e.ID), Minutes: c.Minutes, Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
 				Langs: s.lib.ActiveCourseLangs(e.ID)}
+			if Known(e.Code) {
+				sc.Code = e.Code.String()
+			}
+			// Offline courses include the landing page, paths and dashboard.
+			for _, asset := range []string{"discovery.css", "discovery.js", "dashboard.css", "dashboard.js"} {
+				sc.Assets = append(sc.Assets, base+s.asset(asset))
+			}
 			hasInteractive := false
 			for _, ls := range c.Lessons {
 				sc.Lessons = append(sc.Lessons, [3]string{ls.ID, ls.Title, base + lessonPage("/"+l+"/exams/"+e.ID+"/lessons/"+ls.ID+"/")})
@@ -694,6 +708,13 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 			// every page.
 			return write("sw.js", bytes.ReplaceAll(b, []byte("__BASE__"), []byte(base)))
 		}
+		// Previously exported pages reference these stable URLs with a
+		// version query. Keep them available for older cached HTML.
+		if name == "style.css" || name == "app.js" || name == "boot.js" {
+			if err := write("static/"+name, b); err != nil {
+				return err
+			}
+		}
 		return write("static/"+s.assetFile(name), b)
 	})
 	if err != nil {
@@ -734,8 +755,8 @@ func (s *Server) manifest(base string) []byte {
 		"start_url":        base + "/",
 		"scope":            base + "/",
 		"display":          "standalone",
-		"background_color": "#FFFFFF",
-		"theme_color":      "#1D4ED8",
+		"background_color": "#0e0f15",
+		"theme_color":      "#0e0f15",
 		"icons": []map[string]string{
 			{"src": base + "/static/icon.svg", "sizes": "any", "type": "image/svg+xml"},
 			{"src": base + "/static/icon-192.png", "sizes": "192x192", "type": "image/png"},
@@ -756,8 +777,8 @@ func (s *Server) rootPage(base string) []byte {
 		`<meta http-equiv="Content-Security-Policy" content="` + staticCSP + `">` +
 		`<title>OpenCert Academy</title><link rel="manifest" href="` + base + `/manifest.webmanifest">` +
 		`<link rel="icon" href="` + base + `/static/icon.svg" type="image/svg+xml">` +
-		`<link rel="stylesheet" href="` + base + `/static/style.css?v=` + s.assets["style.css"] + `">` +
-		`<script src="` + base + `/static/boot.js?v=` + s.assets["boot.js"] + `"></script>` +
+		`<link rel="stylesheet" href="` + base + s.asset("style.css") + `">` +
+		`<script src="` + base + s.asset("boot.js") + `"></script>` +
 		`<script src="` + base + s.asset("static.js") + `" defer></script></head>` +
 		`<body data-root-langs><main class="wrap page"><h1>OpenCert Academy</h1><ul class="langpick">`)
 	for _, l := range i18n.Supported {

@@ -1,10 +1,10 @@
 # Privacy Notice: browser edition
 
-Version 2026-12-04. This notice covers the browser edition of OpenCert Academy, the version of the site that runs in your browser and keeps your progress on your own device.
+Version 2026-12-26. This notice covers the browser edition of OpenCert Academy, the version of the site that runs in your browser and keeps your progress on your own device.
 
 > **The short version.**
 >
-> - There is **no account** and no sign-in. We do not ask for your name, email address or any other detail.
+> - There is **no account** and no sign-in. If you choose a nickname, it stays in this browser.
 > - Your **progress stays in your browser**, on your device. It is never sent to us, and we cannot see it.
 > - **No ads, no analytics, no tracking, no cookies, no third-party scripts.**
 > - The site is hosted on **GitHub Pages**. Like any web host, GitHub receives your IP address when your browser loads a page (section 4).
@@ -20,8 +20,10 @@ The site keeps a few items in your browser's storage. They stay on your device a
 
 | Item | What it holds | How long |
 |---|---|---|
-| `oca:progress` | Lessons you marked as done, your practice exams (questions shown, your answers, score, dates), the course you studied last, and when you last saved a backup file | Until you clear it |
+| `oca:progress` | Lessons you marked as done, your practice exams (questions shown, your answers, score, dates), the course you studied last, and when you last saved a backup file. Study plans, learning paths, review history, completed labs and projects, bookmarks and notes | Until you clear it |
+| `oca:labs` | Completed lab IDs and dates | Until you clear them |
 | `oca:sim:<id>` | Your place in an unfinished practice exam, so a reload loses nothing | Until you finish the exam, and at most 2 days |
+| `oca:nickname`, `oca:rail` | Optional nickname and sidebar layout | Until you clear them |
 | `oca:theme`, `oca:lang` | The appearance and language you picked | Until you clear them |
 | `oca:persist` | Whether the browser agreed to keep the site's storage | Until you clear it |
 | `oca:risk` | That the storage warning was already shown in this tab | Until you close the tab |
@@ -32,6 +34,8 @@ The site asks your browser to keep this storage permanently ("persistent storage
 ## 3. The backup file
 
 On the My progress page you can save your progress to a file (`opencert-progress-<date>.json`) and load it again in another browser or on another device. The file is created by your browser and saved where you choose. It is never uploaded. Anyone who has the file can read your progress, so keep it like any other personal file.
+
+The file includes your bookmarks and notes. Your nickname and answers in an unfinished exam stay in the original browser.
 
 ## 4. Hosting: GitHub Pages
 

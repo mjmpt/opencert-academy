@@ -18,6 +18,7 @@ import (
 
 // Page is what every template receives.
 type Page struct {
+	View    string // template name, independent of localized URLs and page titles
 	Lang    string
 	Title   string
 	User    *store.User
@@ -146,9 +147,38 @@ func (s *Server) page(r *http.Request, titleKey string) *Page {
 	return p
 }
 
+// scene assigns stable artwork to every course, regardless of catalog order
+// or language. The browser receives the same number in each course index.
+func scene(id string) int {
+	switch id {
+	case "az-104":
+		return 0
+	case "clf-c02":
+		return 1
+	case "secplus-v8":
+		return 2
+	case "az-900":
+		return 3
+	case "pcep":
+		return 4
+	case "ccna-v2":
+		return 5
+	case "rhcsa":
+		return 6
+	case "saa-c03":
+		return 7
+	}
+	n := 0
+	for _, r := range id {
+		n += int(r)
+	}
+	return n % 8
+}
+
 func (s *Server) parseTemplates() error {
 	funcs := template.FuncMap{
 		"asset":    s.asset,
+		"scene":    scene,
 		"browser":  func() bool { return s.cfg.Static },
 		"objName":  s.lib.ObjectiveName,
 		"examFact": i18n.ExamFact,
@@ -231,6 +261,7 @@ func (s *Server) render(w http.ResponseWriter, status int, name string, p *Page)
 		http.Error(w, "internal error", http.StatusInternalServerError)
 		return
 	}
+	p.View = name
 	p.SupportPop = p.Support != "" && status == http.StatusOK && supportPages[name]
 	var buf bytes.Buffer
 	if err := t.ExecuteTemplate(&buf, "layout", p); err != nil {

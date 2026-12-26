@@ -98,6 +98,9 @@
     return s.replace(/%d/g, function () { return String(v[i++]); });
   };
   var clearStore = function (el) {
+    // In the browser edition static.js owns this draft until the scored
+    // attempt has actually been written, including timer submissions.
+    if (document.body.hasAttribute("data-icons")) return;
     var k = el && el.getAttribute("data-store");
     if (k && store) { try { store.removeItem(storePrefix + k); } catch (e) { /* storage off */ } }
   };

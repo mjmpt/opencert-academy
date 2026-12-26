@@ -1,10 +1,10 @@
 # Aviso de privacidad: edición para navegador
 
-Versión 2026-12-04. Este aviso cubre la edición para navegador de OpenCert Academy, la versión del sitio que funciona en su navegador y guarda su progreso en su propio dispositivo.
+Versión 2026-12-26. Este aviso cubre la edición para navegador de OpenCert Academy, la versión del sitio que funciona en su navegador y guarda su progreso en su propio dispositivo.
 
 > **En resumen.**
 >
-> - **No hay cuenta** ni inicio de sesión. No le pedimos su nombre, su dirección de correo electrónico ni ningún otro dato.
+> - **No hay cuenta** ni inicio de sesión. Si elige un apodo, se guardará solo en este navegador.
 > - Su **progreso se queda en su navegador**, en su dispositivo. Nunca se nos envía y no podemos verlo.
 > - **Sin anuncios, sin analítica, sin rastreo, sin cookies, sin scripts de terceros.**
 > - El sitio está alojado en **GitHub Pages**. Como cualquier servicio de alojamiento web, GitHub recibe su dirección IP cuando su navegador carga una página (sección 4).
@@ -20,8 +20,10 @@ El sitio guarda algunos elementos en el almacenamiento de su navegador. Se queda
 
 | Elemento | Qué contiene | Cuánto tiempo |
 |---|---|---|
-| `oca:progress` | Las lecciones que marcó como hechas, sus exámenes de práctica (preguntas mostradas, sus respuestas, puntuación, fechas), el último curso que estudió y la fecha de su última copia de seguridad en archivo | Hasta que usted lo borre |
+| `oca:progress` | Las lecciones que marcó como hechas, sus exámenes de práctica (preguntas mostradas, sus respuestas, puntuación, fechas), el último curso que estudió y la fecha de su última copia de seguridad en archivo. Planes de estudio, rutas de aprendizaje, historial de repaso, ejercicios prácticos y proyectos completados, favoritos y notas de estudio | Hasta que usted lo borre |
+| `oca:labs` | Identificadores de los ejercicios prácticos completados y fechas de finalización | Hasta que usted los borre |
 | `oca:sim:<id>` | Su posición en un examen de práctica sin terminar, para que una recarga no pierda nada | Hasta que termine el examen, y como máximo 2 días |
+| `oca:nickname`, `oca:rail` | Apodo opcional y disposición del menú lateral | Hasta que usted los borre |
 | `oca:theme`, `oca:lang` | La apariencia y el idioma que eligió | Hasta que usted los borre |
 | `oca:persist` | Si el navegador aceptó conservar el almacenamiento del sitio | Hasta que usted lo borre |
 | `oca:risk` | Que el aviso sobre el almacenamiento ya se mostró en esta pestaña | Hasta que cierre la pestaña |
@@ -32,6 +34,8 @@ El sitio pide a su navegador que conserve este almacenamiento de forma permanent
 ## 3. El archivo de copia de seguridad
 
 En la página Mi progreso puede guardar su progreso en un archivo (`opencert-progress-<fecha>.json`) y cargarlo de nuevo en otro navegador o en otro dispositivo. Su navegador crea el archivo y lo guarda donde usted elija. Nunca se sube a ningún sitio. Cualquier persona que tenga el archivo puede leer su progreso, así que guárdelo como cualquier otro archivo personal.
+
+El archivo incluye sus favoritos y notas de estudio. Su apodo y las respuestas de un examen sin terminar se quedan en el navegador de origen.
 
 ## 4. Alojamiento: GitHub Pages
 

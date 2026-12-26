@@ -2,8 +2,10 @@
 {{define "content"}}{{$e := .D.exam}}{{$local := and (ne .Lang "en") (not .D.fallback)}}{{$l := .D.lesson}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$m := .D.module}}
 <div class="player-bar">
   <div class="wrap">
-    <a class="course" href="{{.L (print "/exams/" $e.ID "/")}}">{{template "icon" "back"}}<span>{{$e.Name}}</span></a>
+    <a class="course" href="{{.L (print "/exams/" $e.ID "/")}}">{{template "icon" "back"}}<span>{{$e.Name}}</span>{{if known $e.Code}}<bdi>{{$e.Code}}</bdi>{{end}}</a>
     <span class="pb"{{if .Static}} data-pb="{{$e.ID}}"{{end}}><span>{{.T "course.done_of" .D.doneCount $total}}</span><progress value="{{.D.doneCount}}" max="{{$total}}">{{pct .D.doneCount $total}}%</progress></span>
+    <button class="study-icon" type="button" data-summit-save hidden></button>
+    <button class="study-icon" type="button" data-study-focus aria-pressed="false" title="{{.T "summit.focus"}}" aria-label="{{.T "summit.focus"}}" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
   </div>
   <progress class="readbar" data-readbar value="0" max="1000" hidden aria-hidden="true"></progress>
 </div>
@@ -44,6 +46,7 @@
       <div class="lmeta">
         <span>{{template "icon" "book"}}{{.T "lesson.pos" .D.pos $total}}</span>
         <span>{{template "icon" "clock"}}{{.T "lesson.read" $l.Minutes}}</span>
+        {{with $l.Labs}}<a class="textlink" href="#lab-{{(index . 0).ID}}" data-study-lab hidden>{{template "icon" "code"}}{{$.T "dash.lab"}}</a>{{end}}
         {{if .D.checks}}<span>{{template "icon" "check"}}{{.T "lesson.kc_count" (len .D.checks)}}</span>{{end}}
         {{if index $done $l.ID}}<span class="tag ok">{{template "icon" "check"}}{{.T "lesson.completed"}}</span>{{end}}
         {{if .Static}}<span class="tag ok" data-done-tag hidden>{{template "icon" "check"}}{{.T "lesson.completed"}}</span>{{end}}
@@ -53,7 +56,7 @@
     {{if .D.fallback}}<p class="notice">{{.T "lesson.fallback"}}</p>{{end}}
     <ul class="objectives" aria-label="{{.T "lesson.objectives"}}">{{range $l.ObjectiveIDs}}<li>{{if and $local $m}}<a class="oid" href="{{$.L (print "/exams/" $e.ID "/")}}#obj-{{$m.ID}}">{{.}}</a>{{else}}<span class="oid">{{.}}</span>{{objName .}}{{end}}</li>{{end}}</ul>
     {{/* Filled by app.js from the lesson's section headings. */}}
-    <nav class="ltoc" data-ltoc hidden aria-labelledby="ltoc-h"><p class="ltoc-h" id="ltoc-h">{{.T "lesson.toc"}}</p><ol></ol></nav>
+    <nav class="ltoc" data-ltoc hidden aria-labelledby="ltoc-h"><details><summary class="ltoc-h" id="ltoc-h">{{.T "lesson.toc"}}</summary><ol></ol></details></nav>
 
     <div class="prose"{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.HTML}}</div>
 

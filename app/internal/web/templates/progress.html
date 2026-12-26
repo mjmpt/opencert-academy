@@ -1,5 +1,12 @@
 {{define "content"}}
+<section data-shelf="progress">
 <header class="simhead"><div><h1>{{.T "static.progress"}}</h1><p class="muted">{{.T "static.progress_p"}}</p></div></header>
+<div class="progress-overview" data-overview hidden>
+  <a href="{{.L "/my/"}}#courses">{{template "icon" "open-book"}}<b data-total="lessons"></b>{{.T "dash.lessons"}}</a>
+  <a href="{{.L "/my/"}}#labs">{{template "icon" "terminal"}}<b data-total="labs"></b>{{.T "dash.labs"}}</a>
+  <a href="{{.L "/my/"}}#tests">{{template "icon" "target"}}<b data-total="questions"></b>{{.T "quality.question"}}</a>
+  <a href="#achievements">{{template "icon" "trophy"}}<b data-total="points"></b>{{.T "summit.achievements"}}</a>
+</div>
 <div class="progress-page" data-progress-page data-i18n="{{.JSONT "static.st_lessons" "static.st_sims" "static.st_kept" "static.st_notkept" "static.st_saved" "static.st_never" "static.loaded" "static.load_bad" "static.cleared" "static.clear_confirm" "static.saved"}}">
   <section class="box">
     <h2>{{.T "static.where_h"}}</h2>
@@ -32,4 +39,40 @@
   </section>
   <noscript><p class="notice">{{.T "static.noscript"}}</p></noscript>
 </div>
+</section>
+<section data-shelf="bookmarks" hidden>
+  <h1>{{.T "summit.bookmarks"}}</h1>
+  <p class="muted">{{.T "static.progress_p"}} <a href="{{.L "/progress/"}}">{{.T "static.backup_h"}}</a></p>
+  <span data-note-status role="status"></span>
+  <div class="library-list"></div>
+  <a class="btn ghost" href="{{.L "/"}}#catalog">{{.T "home.catalog"}} {{template "icon" "arrow"}}</a>
+</section>
+<section data-shelf="achievements" hidden>
+  <h1>{{.T "summit.achievements"}}</h1>
+  <div class="medal-banner"><strong data-total-xp dir="ltr"></strong><p>{{.T "summit.points"}}</p></div>
+  <ul class="medal-grid"></ul>
+</section>
+<section data-shelf="settings" hidden>
+  <h1>{{.T "summit.settings"}}</h1>
+  <div class="box preference-panel">
+    <form class="display-name" hidden>
+      <h2><label for="nickname">{{.T "profiles.name"}}</label></h2>
+      <p class="muted small">{{.T "profiles.name_hint"}}</p>
+      <div>
+        <input id="nickname" class="adapt-select" type="text" autocomplete="off" dir="auto" maxlength="40">
+        <button type="submit" class="btn">{{.T "prefs.save"}}</button>
+        <span role="status"></span>
+      </div>
+    </form>
+    <h2>{{.T "theme.label"}}</h2>
+    <div class="appearance-options">
+      {{range $t := themes}}<button type="button" class="btn ghost" data-theme-set="{{$t}}">{{if eq $t "light"}}{{template "icon" "sun"}}{{else if eq $t "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}<span>{{$.T (print "theme." $t)}}</span></button>{{end}}
+    </div>
+    <h2><label for="settings-language">{{.T "nav.language"}}</label></h2>
+    <select id="settings-language" class="adapt-select" data-settings-language></select>
+    <h2>{{.T "static.progress"}}</h2>
+    <p class="muted">{{.T "static.progress_p"}}</p>
+    <a class="btn ghost" href="{{.L "/progress/"}}">{{template "icon" "download"}} {{.T "static.backup_h"}}</a>
+  </div>
+</section>
 {{end}}

@@ -1,3 +1,4 @@
+{{define "mainclass"}}wrap page study-session{{end}}
 {{define "content"}}{{$e := .D.exam}}
 {{with index $e.ArchivedLanguages .Lang}}<p class="notice" data-archived-lang>{{$.T "course.archived" .}}</p>{{end}}
 {{/* A practice exam on the static site. static.js reads ?mode= (a new

@@ -1,3 +1,4 @@
+{{define "mainclass"}}wrap page study-session{{end}}
 {{define "content"}}{{$e := .D.exam}}{{$a := .D.attempt}}
 <p class="crumb"><a href="{{.L (print "/exams/" $e.ID "/")}}">{{.T "lesson.back" $e.Name}}</a></p>
 <h1>{{.T "result.title"}}{{if .D.learn}} <span class="tag brand">{{.T "sim.mode_learn"}}</span>{{else}} <span class="tag">{{.T "sim.mode_exam"}}</span>{{end}}</h1>

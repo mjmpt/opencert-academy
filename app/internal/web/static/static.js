@@ -67,6 +67,9 @@
     if (!Array.isArray(p.att)) p.att = [];
     p.labs = p.labs || {};
     p.plans = p.plans || {};
+    var records = p.library;
+    delete p.library;
+    mergeLibrary(p, records);
     var road = p.road;
     delete p.road;
     mergeRoad(p, road);
@@ -83,11 +86,26 @@
           Number.isSafeInteger(ts) && ts > (dest[id] || 0) && ts <= Date.now() + DAY) dest[id] = ts;
     });
   }
+  // Backups only carry course and lesson IDs. Page titles and links always
+  // come from the localized index. Keep deletions to resolve older backups.
+  function mergeLibrary(dest, records) {
+    if (!records || typeof records !== "object" || Array.isArray(records)) return;
+    Object.keys(records).forEach(function (key) {
+      var row = records[key], ids = key.split("/");
+      if (ids.length !== 2 || !ids[0] || !ids.every(function (s) {
+        return /^[A-Za-z0-9._-]{0,80}$/.test(s) && !(s in Object.prototype) && s !== "prototype";
+      }) || !row || !Number.isSafeInteger(row.at) || row.at <= 0 || row.at > Date.now() + DAY ||
+      typeof row.note !== "string" || row.note.length > 2000 || typeof row.saved !== "boolean") return;
+      var library = dest.library = dest.library || {};
+      if (!library[key] || row.at > library[key].at) library[key] = { at: row.at, note: row.note, saved: row.saved };
+    });
+  }
   var put = function () {
     if (!store) return false;
     try {
       // Preserve newer schedules and lab completions from other open pages.
       var latest = load();
+      mergeLibrary(P, latest.library);
       mergeLabs(P.labs, latest.labs);
       mergeRoad(P, latest.road);
       Object.keys(latest.plans).forEach(function (exam) {
@@ -111,7 +129,7 @@
   var save = function () {
     P.changed = Date.now();
     var ok = put();
-    if (ok) askPersist();
+    if (ok) { askPersist(); if (summit) summit(P); }
     return ok;
   };
   doc.addEventListener("oca:labdone", function (event) {
@@ -128,7 +146,7 @@
     return n;
   };
   var simCount = function () { return P.att.filter(function (a) { return a.fin; }).length; };
-  var hasProgress = function () { return !!P.road || lessonCount() > 0 || P.att.length > 0 || Object.keys(P.plans).length > 0 || Object.keys(P.labs).length > 0; };
+  var hasProgress = function () { return Object.values(P.library || {}).some(function (r) { return r.saved || r.note; }) || !!P.road || lessonCount() > 0 || P.att.length > 0 || Object.keys(P.plans).length > 0 || Object.keys(P.labs).length > 0; };
   // At most 40 practice exams are kept; the oldest go first.
   var trim = function () {
     P.att.sort(function (a, b) { return (a.s || 0) - (b.s || 0); });
@@ -136,7 +154,7 @@
   };
 
   var exportFile = function () {
-    if (store) mergeLabs(P.labs, parse(store.getItem("oca:labs")));
+    if (store) P = load();
     var data = { app: "opencert-academy", kind: "progress", v: 1, exported: new Date().toISOString(), progress: P };
     var blob = new Blob([JSON.stringify(data)], { type: "application/json" });
     var a = el("a");
@@ -157,7 +175,7 @@
     if (data.v !== 1 || data.progress.v !== 1 || !data.progress.done ||
         typeof data.progress.done !== "object" || Array.isArray(data.progress.done) || !Array.isArray(data.progress.att)) return null;
     // Merge into a private copy. A quota error must leave existing progress intact.
-    var original = P;
+    var original = store ? load() : P;
     P = parse(JSON.stringify(original));
     var src = data.progress, n = 0, m = 0, ok = /^[A-Za-z0-9._-]{1,80}$/;
     var good = function (s) { if (typeof s !== "string" && typeof s !== "number") return false; s = String(s); return ok.test(s) && s !== "prototype" && !Object.prototype.hasOwnProperty.call(Object.prototype, s); };
@@ -168,6 +186,7 @@
       if (o && typeof o === "object") Object.keys(o).forEach(function (k) { if (good(k)) r[k] = ids(o[k]); });
       return r;
     };
+    mergeLibrary(P, src.library);
     mergeLabs(P.labs, src.labs);
     mergeRoad(P, src.road);
     Object.keys(src.plans || {}).forEach(function (id) {
@@ -250,7 +269,7 @@
         var later = el("button", "btn ghost small", tr(null, "static.later"));
         later.type = "button";
         sv.addEventListener("click", function () { exportFile(); box.remove(); });
-        later.addEventListener("click", function () { P.snooze = Date.now() + 7 * DAY; put(); box.remove(); });
+        later.addEventListener("click", function () { if (store) P = load(); P.snooze = Date.now() + 7 * DAY; put(); box.remove(); });
         act.appendChild(sv);
         act.appendChild(later);
         box.appendChild(act);
@@ -334,6 +353,36 @@
     return courseIndex;
   };
 
+  var summit = window.ocaSummit && window.ocaSummit({
+    progress: P, index: getIndex, el: el, icon: icon, canSave: !!store,
+    edit: function (key, changes) {
+      // Read the latest version first. A note in an older tab must never
+      // revert a lesson, attempt or study plan saved in another tab.
+      var previous = P;
+      P = load();
+      var entry = (P.library || {})[key] || { saved: false, note: "", at: 0 };
+      var updated = Object.assign({}, entry, changes, { at: Math.max(Date.now(), entry.at + 1) });
+      mergeLibrary(P, { [key]: updated });
+      if (save()) return true;
+      P = previous;
+      return false;
+    }
+  });
+  if (summit && store) {
+    function refreshSummit() {
+      var latest = load();
+      if (onProgressPage) {
+        P = latest;
+        paintStatus();
+      }
+      summit(latest);
+    }
+    window.addEventListener("storage", function (ev) {
+      if (ev.key === KEY || ev.key === null) refreshSummit();
+    });
+    window.addEventListener("pageshow", function (ev) { if (ev.persisted) refreshSummit(); });
+  }
+
   var offBtn = doc.querySelector("[data-offline]");
   if (offBtn && swOK && window.caches) {
     offBtn.hidden = false;
@@ -352,7 +401,11 @@
         if (c.ui) assets.push(c.ui);
         if (Array.isArray(c.assets)) c.assets.forEach(function (a) { assets.push(a); });
         doc.querySelectorAll('link[rel="stylesheet"], link[rel="preload"], script[src]').forEach(function (n) { assets.push(n.href || n.src); });
-        ["inter-var.woff2", "jbmono-var.woff2", "icon.svg"].forEach(function (f) { assets.push(base + "/static/" + f); });
+        ["peak", "book", "flame", "target", "terminal", "bolt", "compass", "gem"].forEach(function (name) {
+          assets.push(base + "/static/medal-" + name + ".svg");
+        });
+        ["inter-var.woff2", "jbmono-var.woff2", "jakarta.woff2", "icon.svg", "avatar.webp", "ascent.webp", "night.webp",
+          "view0.webp", "view1.webp", "view2.webp", "view3.webp", "view4.webp", "view5.webp", "view6.webp", "view7.webp"].forEach(function (f) { assets.push(base + "/static/" + f); });
         urls.push(base + "/data/c/" + pageLang + ".json");
         var done = 0, bad = 0;
         return Promise.all([caches.open("oca-pages"), caches.open("oca-assets")]).then(function (cs) {
@@ -524,15 +577,17 @@
     };
     paintLesson();
     comp.querySelector("[data-mark]").addEventListener("click", function () {
+      P = load();
       P.done[lx] = P.done[lx] || {};
       P.done[lx][lid] = Date.now();
       P.last = { e: lx, ts: Date.now() };
-      save();
+      if (!save()) { P = load(); window.alert(T["static.nostore_h"]); return; }
       location.href = comp.getAttribute("data-href");
     });
     comp.querySelector("[data-unmark]").addEventListener("click", function () {
+      P = load();
       if (P.done[lx]) delete P.done[lx][lid];
-      save();
+      if (!save()) { P = load(); window.alert(T["static.nostore_h"]); }
       paintLesson();
     });
   }
@@ -670,56 +725,280 @@
     container.appendChild(el("p", "weekgoal", text));
   }
 
-  function mountDashboard(my, idx, order) {
-    var host = my.querySelector("[data-dashboard]"), t = function (key) { return tr(null, key); };
-    var picker = el("label", "dash-picker", t("dash.choose")), select = el("select", "adapt-select");
-    var content = el("div", "dash-body"), empty = el("option", null, t("dash.choose"));
-    empty.value = "";
-    select.appendChild(empty);
-    var ids = Object.keys(idx).sort(function (a, b) { return idx[a].n.localeCompare(idx[b].n, html.lang); });
-    ids.forEach(function (id) {
-      var option = el("option", null, id.toUpperCase() + " · " + idx[id].n);
-      option.value = id;
-      select.appendChild(option);
-    });
-    picker.appendChild(select);
-    host.replaceChildren(picker, content);
-    var requested = new URLSearchParams(location.search).get("course");
-    select.value = ids.includes(requested) ? requested : order[0] || "";
-    select.addEventListener("change", function () {
-      history.replaceState(null, "", location.pathname + (select.value ? "?course=" + encodeURIComponent(select.value) : ""));
-      show();
-    });
-    function show() {
-      var id = select.value, c = idx[id];
-      doc.querySelectorAll(".langlist a[href*='/my/']").forEach(function (a) {
-        a.href = a.href.split("?")[0] + (id ? "?course=" + encodeURIComponent(id) : "");
+  // Course navigation stays derived from the localized index. No extra banks
+  // are downloaded to build cards, the featured course or the tool libraries.
+  function dashboardProgress(read, total) {
+    var wrap = el("div", "study-progress"), meter = el("progress");
+    meter.max = total;
+    meter.value = read;
+    meter.setAttribute("aria-label", fmt(T["course.done_of"], read, total));
+    wrap.append(meter, el("b", null, pct(read, total) + "%"));
+    return wrap;
+  }
+
+  function dashboardCard(id, c, mode) {
+    var li = el("li"), body = el("div", "mc-body"), tool = mode === "tests" || mode === "labs";
+    var cover = el("div", "study-cover scene-" + (c.scene || 0));
+    if (c.code && c.code !== c.n) cover.appendChild(el("bdi", null, c.code));
+    var target = mode === "tests" ? c.h + "#practice" : mode === "labs" ? "?course=" + encodeURIComponent(id) + "#labs" : c.h;
+    var heading = el(tool ? "h2" : "h3");
+    heading.appendChild(linkTo(c.n, target, "study-card-link"));
+    body.append(el("p", "vendor", c.v + (c.lv ? " · " + c.lv : "")), heading);
+    if (mode === "course") {
+      var d = P.done[id] || {}, read = c.l.filter(function (l) { return d[l[0]]; }).length;
+      var actions = el("div", "study-card-actions"), next = nextLesson(c, id);
+      if (next) {
+        var upcoming = el("p", "study-card-next", T["dash.read"] + " · ");
+        upcoming.appendChild(el("bdi", null, next[1]));
+        body.appendChild(upcoming);
+      }
+      var progress = dashboardProgress(read, c.l.length);
+      progress.prepend(el("span", null, fmt(T["course.done_of"], read, c.l.length)));
+      body.appendChild(progress);
+      if (next) {
+        var go = linkTo(T["course.continue"], next[2]);
+        go.prepend(icon("play"));
+        go.title = next[1];
+        actions.appendChild(go);
+      } else {
+        actions.appendChild(el("span", "muted small", T["course.all_done"]));
+      }
+      actions.appendChild(linkTo(T["dash.title"], "?course=" + encodeURIComponent(id), "textlink dash-open"));
+      body.appendChild(actions);
+    } else {
+      var labels = mode === "tests" ? [fmt(MT["home.questions"], c.coverage.questions)]
+        : mode === "labs" ? [T["quality.lab"] + " " + (c.labs || []).length, T["work.title"] + " " + c.coverage.projects]
+        : [fmt(MT["home.lessons"], c.l.length), fmt(T["course.min"], c.minutes)];
+      body.appendChild(el("p", "study-card-meta", labels.join(" · ")));
+    }
+    li.append(cover, body);
+    return li;
+  }
+
+  function dashboardLibrary(host, idx, ids, mode, selected, t) {
+    host.replaceChildren();
+    host.id = mode;
+    var title = el("h1", null, t("summit." + mode));
+    title.prepend(icon(mode === "labs" ? "terminal" : "target"));
+    host.appendChild(title);
+    if (mode === "labs" && selected) {
+      var course = idx[selected], back = linkTo(t("dash.choose"), "./#labs");
+      back.prepend(icon("back"));
+      var courseTitle = el("h2", null, course.n);
+      if (course.code && course.code !== course.n) courseTitle.prepend(el("bdi", null, course.code), " · ");
+      host.append(back, courseTitle);
+      return;
+    }
+    var controls = el("div", "dash-row"), search = el("label", "study-search");
+    var box = el("input", "adapt-select"), count = el("span"), items = el("ul", "mycourses");
+    box.type = "search";
+    box.placeholder = t("search.title");
+    box.setAttribute("aria-label", t("search.title"));
+    count.setAttribute("role", "status");
+    search.append(icon("search"), box);
+    controls.append(search, count);
+    host.append(controls, items);
+    var cards = new Map();
+    function filter() {
+      var term = box.value.trim().toLowerCase().replace(/[- ]/g, "");
+      var matches = ids.filter(function (id) {
+        var c = idx[id];
+        if (!c.q || mode === "labs" && !c.coverage.projects && !(c.labs || []).length) return false;
+        return [id, c.code, c.n, c.v].join(" ").toLowerCase().replace(/[- ]/g, "").includes(term);
       });
+      items.replaceChildren(...matches.map(function (id) {
+        if (!cards.has(id)) cards.set(id, dashboardCard(id, idx[id], mode));
+        return cards.get(id);
+      }));
+      var result = matches.length === 1 && MT["search.results_one"] || t("search.results");
+      count.textContent = matches.length ? fmt(term ? result : t("home.showing"), matches.length) : fmt(t("search.none"), box.value);
+    }
+    box.addEventListener("input", filter);
+    filter();
+  }
+
+  function mountDashboard(my, idx, order) {
+    var host = my.querySelector("[data-dashboard]"), t = function (key) { return tr(MT, key); };
+    var top = host.querySelector(".dash-heading"), content = host.querySelector("[data-today]");
+    var details = host.querySelector("[data-study-details]"), library = my.querySelector("[data-library]");
+    var ids = Object.keys(idx).sort(function (a, b) { return idx[a].n.localeCompare(idx[b].n, html.lang); });
+    if (order.length) {
+      var wave = el("span", "study-wave", "👋");
+      wave.setAttribute("aria-hidden", "true");
+      var nickname = store && store.getItem("oca:nickname");
+      var heading = top.querySelector("h1");
+      heading.replaceChildren(t("summit.welcome"));
+      if (nickname) heading.append(pageLang === "en" ? ", " : " ", el("bdi", null, nickname.slice(0, 40)));
+      heading.appendChild(wave);
+    }
+    function renderCourses() {
+      var list = my.querySelector("[data-my-list]");
+      var cards = order.length ? order : ["az-900", "clf-c02", "secplus-v8"].filter(function (id) { return idx[id]; });
+      host.querySelector("#courses h2").textContent = t(order.length ? "dash.all" : "home.catalog");
+      list.replaceChildren(...cards.map(function (id) { return dashboardCard(id, idx[id], order.length ? "course" : "start"); }));
+      my.querySelector("[data-my-empty]").hidden = order.length > 0;
+    }
+    renderCourses();
+    mountRoadmaps(my.querySelector("[data-my-road]"), true);
+
+    var selection = new URLSearchParams(location.search).get("course");
+    if (!ids.includes(selection)) selection = order[0] || "";
+    function choose(id, direction) {
+      selection = id;
+      var hadHash = !!location.hash;
+      history.replaceState(null, "", location.pathname + (id ? "?course=" + encodeURIComponent(id) : ""));
+      show(direction);
+      if (hadHash) window.dispatchEvent(new Event("hashchange"));
+    }
+    var revision = 0, currentView;
+    function show(direction) {
+      var requested = new URLSearchParams(location.search).get("course");
+      var chosen = ids.includes(requested) ? requested : "";
+      var id = chosen || selection, c = idx[id];
+      var section = location.hash.slice(1);
+      var tool = section === "labs" || section === "tests";
+      if (section === "labs" && chosen && !c.coverage.projects && !(c.labs || []).length) chosen = "";
+      doc.querySelectorAll(".langlist a[lang][href*='/my/']").forEach(function (a) {
+        var query = tool ? chosen : id;
+        a.href = a.href.split(/[?#]/)[0] + (query ? "?course=" + encodeURIComponent(query) : "") + location.hash;
+      });
+      // In-page links leave any unfinished edits in the schedule intact.
+      var view = tool ? section + ":" + chosen : "dashboard:" + id;
+      if (view === currentView) return;
+      currentView = view;
+      var current = ++revision;
+      host.hidden = tool;
+      library.hidden = !tool;
+      if (tool) {
+        window.scrollTo(0, 0);
+        dashboardLibrary(library, idx, order.concat(ids.filter(function (k) { return !order.includes(k); })), section, chosen, t);
+        if (section !== "labs" || !chosen) return;
+      } else {
+        library.replaceChildren();
+        library.removeAttribute("id");
+      }
+      details.replaceChildren();
+      function scrollToSection() {
+        var hash = location.hash.slice(1);
+        if (hash === "courses" || hash === "activity" || hash === "study-plan") {
+          var anchor = doc.getElementById(hash);
+          if (anchor) anchor.scrollIntoView();
+        }
+      }
       if (!id) {
-        content.replaceChildren(el("p", "muted", t("dash.start")));
+        content.replaceChildren(my.querySelector("[data-start-hero]").content.cloneNode(true));
+        if (!order.length) {
+          var empty = dashboardActivity([], dashboardSchedule(defaultPlan(), [], 0, new Date()), 0, t);
+          empty.classList.add("study-empty");
+          details.appendChild(empty);
+        }
+        scrollToSection();
         return;
       }
-      content.replaceChildren(el("p", "muted", t("static.loading")));
-      fetch(c.q).then(function (r) {
-        if (!r.ok) throw new Error("course");
-        return r.json();
-      }).then(function (F) {
-        if (select.value !== id) return;
+      var target = tool ? el("div", "dash-body") : content;
+      if (tool) library.appendChild(target);
+      target.replaceChildren(el("p", "muted", t("static.loading")));
+      resource(c.q).then(function (F) {
+        if (revision !== current) return;
         if (F.exam.id !== id || !F.study) throw new Error("metadata");
-        drawDashboard(content, c, F, t);
+        if (tool) {
+          target.replaceChildren();
+          dashboardExercises(target, F, c, P, t, true);
+          return;
+        }
+        drawDashboard(content, details, c, F, t, order, choose, renderCourses);
+        if (direction) {
+          var control = content.querySelector(".study-slides button:" + (direction < 0 ? "first" : "last") + "-child");
+          if (control) control.focus({ preventScroll: true });
+        }
+        scrollToSection();
       }).catch(function () {
-        if (select.value === id) content.replaceChildren(el("p", "notice", t("dash.unavailable")));
+        if (revision === current) target.replaceChildren(el("p", "notice", t("dash.unavailable")));
       });
     }
+    window.addEventListener("hashchange", function () { show(); });
     show();
   }
 
-  function drawDashboard(host, c, F, t) {
+  function dashboardHero(c, id, summary, t, order, choose) {
+    var hero = el("section", "study-hero"), body = el("div", "study-summary");
+    var label = el("p", "study-kicker", t(summary.read ? "home.final_continue" : "summit.start"));
+    label.prepend(icon("open-book"));
+    var header = el("h2", "dash-course");
+    header.appendChild(linkTo(c.n, c.h, "study-course-link"));
+    if (c.code && c.code !== c.n) header.append(" ", el("bdi", null, c.code));
+    var next = summary.next;
+    var title = el("p", "study-next");
+    if (next) title.append(fmt(t("lesson.pos"), c.l.indexOf(next) + 1, c.l.length) + " · ", el("bdi", null, next[1]));
+    else title.textContent = t("course.all_done");
+    var actions = el("div", "study-actions");
+    var go = linkTo(t(next ? summary.read ? "course.continue" : "course.start" : "adapt.title"), next ? next[2] : c.h + "practice/", "btn");
+    go.prepend(icon("play"));
+    actions.append(go, linkTo(t("course.content"), c.h));
+    body.append(label, header, title, dashboardProgress(summary.read, c.l.length), actions);
+    hero.appendChild(body);
+    if (order.length > 1 && order.includes(id)) {
+      var controls = el("div", "study-slides"), pos = order.indexOf(id);
+      function move(direction, glyph, key) {
+        var btn = el("button");
+        btn.type = "button";
+        btn.appendChild(icon(glyph));
+        btn.setAttribute("aria-label", t(key));
+        btn.addEventListener("click", function () { choose(order[(pos + order.length + direction) % order.length], direction); });
+        return btn;
+      }
+      var counter = el("bdi", null, (pos + 1) + " / " + order.length);
+      if (order.length <= 5) {
+        counter.className = "study-dots";
+        counter.setAttribute("role", "img");
+        counter.setAttribute("aria-label", counter.textContent);
+        counter.replaceChildren();
+        order.forEach(function (item) { counter.appendChild(el("i", item === id ? "is-current" : "")); });
+      }
+      controls.append(move(-1, "back", "quiz.prev"), counter, move(1, "arrow", "quiz.next"));
+      hero.appendChild(controls);
+    }
+    return hero;
+  }
+
+  // Count recorded study events, never infer minutes spent from lesson estimates.
+  function dashboardActivity(activity, schedule, goal, t) {
+    var host = el("section", "adapt-panel dash-activity"), now = new Date();
+    host.id = "activity";
+    var heading = el("div", "dash-row"), edit = linkTo(t("dash.plan"), "#study-plan");
+    heading.appendChild(el("h3", null, t("summit.activity")));
+    if (goal) heading.appendChild(edit);
+    var stat = el("p", "study-days", goal ? fmt(t("course.week_goal"), schedule.studied, goal) : t("dash.start"));
+    var days = el("ol", "study-week"), dow = (now.getDay() + 6) % 7;
+    var counts = Array(7).fill(0);
+    activity.forEach(function (ts) {
+      var date = new Date(ts);
+      var dayIndex = dow + (Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()) - Date.UTC(now.getFullYear(), now.getMonth(), now.getDate())) / DAY;
+      if (dayIndex >= 0 && dayIndex <= dow) counts[dayIndex]++;
+    });
+    var max = Math.max.apply(null, counts.concat(1));
+    counts.forEach(function (n, i) {
+      var date = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dow + i);
+      var day = el("li", i === dow ? "is-current" : "");
+      var meter = el("progress");
+      meter.max = max;
+      meter.value = n;
+      meter.setAttribute("aria-hidden", "true");
+      var bar = el("div", "study-column");
+      bar.appendChild(meter);
+      var short = el("span", null, date.toLocaleDateString(html.lang, { weekday: "short" }));
+      short.title = date.toLocaleDateString(html.lang, { weekday: "long", day: "numeric", month: "short" });
+      day.append(el("b", null, i > dow ? "" : n.toLocaleString(html.lang)), bar, short);
+      days.appendChild(day);
+    });
+    host.append(heading, stat, days);
+    return host;
+  }
+
+  function drawDashboard(host, details, c, F, t, order, choose, renderCourses) {
     var id = F.exam.id, state = reviewState(F, P), plan = P.plans[id] || defaultPlan();
     var summary = dashboardSummary(c, F, P, state, Date.now());
-    var header = el("h2", "dash-course"), course = el("a", null, c.n);
-    course.href = c.h;
-    header.appendChild(course);
+    var header = dashboardHero(c, id, summary, t, order, choose);
     var overview = el("div", "dash-overview"), prep = el("section", "adapt-panel dash-prep");
     var title = el("h3", null, t("dash.prep"));
     title.appendChild(el("strong", null, summary.preparation + "%"));
@@ -738,7 +1017,8 @@
     metric("dash.confident", summary.correct, F.questions.length);
     prep.appendChild(el("p", "adapt-note", t("dash.formula")));
     var today = el("section", "adapt-panel dash-today");
-    overview.append(prep, today);
+    var activity = el("div", "study-activity-slot");
+    overview.append(today, activity);
     var planner = el("section", "adapt-panel dash-plan"), form = el("form", "dash-fields");
     planner.appendChild(el("h3", null, t("dash.plan")));
     function input(key, type, value, min, max) {
@@ -760,11 +1040,19 @@
     status.setAttribute("role", "status");
     form.appendChild(el("button", "btn", t("dash.save")));
     planner.append(form, status, output);
-    host.replaceChildren(header, overview, planner);
+    planner.id = "study-plan";
+    host.replaceChildren(header, overview);
+    var caption = el("h2", "study-detail-title");
+    caption.appendChild(linkTo(c.n, c.h));
+    if (c.code && c.code !== c.n) caption.append(" ", el("bdi", null, c.code));
+    var planning = el("div", "study-planning");
+    planning.append(prep, planner);
+    details.append(caption, planning);
     function refresh() {
       var s = dashboardSchedule(plan, summary.activity, summary.remaining, new Date());
       var week = el("div");
       renderWeek(week, s, plan.days);
+      activity.replaceChildren(dashboardActivity(summary.activity, s, plan.days, t));
       output.replaceChildren(week);
       function info(key, value) {
         var line = el("p", null, t("dash." + key) + " · ");
@@ -780,28 +1068,38 @@
           if (s.pace > plan.minutes) output.appendChild(el("p", "notice warn", t("dash.short")));
         }
       }
-      today.replaceChildren(el("h3", null, t("dash.today")));
-      today.appendChild(el("p", "adapt-note", t("dash.budget") + " · " + fmt(t("course.min"), plan.minutes)));
-      var budget = plan.minutes, practice = c.h + "practice/", count = 0;
-      function task(key, title, href) {
+      var heading = el("div", "dash-row"), time = el("span", null, fmt(t("course.min"), plan.minutes));
+      time.title = t("dash.budget");
+      time.prepend(icon("clock"));
+      heading.append(el("h3", null, t("dash.today")), time);
+      today.replaceChildren(heading);
+      var budget = plan.minutes, practice = c.h + "practice/";
+      function task(key, title, href, note) {
         var link = el("a", "dash-task");
+        var type = { "dash.read": "open-book", "dash.gap": "open-book", "dash.lab": "terminal",
+          "dash.resume": "play", "dash.review": "clock", "adapt.title": "target" }[key];
+        var glyph = el("span", "study-tile study-" + type), label = el("span", "study-task-label");
+        glyph.appendChild(icon(type));
         link.href = href;
-        link.appendChild(el("strong", null, t(key)));
-        if (title) link.appendChild(el("span", null, title));
-        link.appendChild(icon("arrow"));
+        label.appendChild(el("strong", null, title || t(key)));
+        var meta = el("span");
+        if (title) meta.append(t(key));
+        if (c.code && c.code !== c.n) meta.append(title ? " · " : "", el("bdi", null, c.code));
+        if (note) meta.append(meta.childNodes.length ? " · " : "", note);
+        if (meta.childNodes.length) label.appendChild(meta);
+        link.append(glyph, label, icon("arrow"));
         today.appendChild(link);
-        count++;
       }
       if (summary.open) {
-        task("dash.resume", new Date(summary.open.s).toLocaleDateString(html.lang), practice + "?a=" + encodeURIComponent(summary.open.id));
+        task("dash.resume", "", practice + "?a=" + encodeURIComponent(summary.open.id), new Date(summary.open.s).toLocaleDateString(html.lang));
       } else if (summary.due && budget >= 2) {
         var n = Math.min(summary.due, Math.max(1, Math.floor(budget / (summary.next ? 4 : 2))));
-        task("dash.review", n + " · " + t("dash.review_p"), practice + "?mode=review&due=" + n + "#session");
+        task("dash.review", "", practice + "?mode=review&due=" + n + "#session", n + " · " + t("dash.review_p"));
         budget -= n * 2;
       }
       if (summary.next && budget > 0) {
         var duration = F.study[summary.next[0]].min;
-        task("dash.read", summary.next[1] + " · " + fmt(t("course.min"), Math.min(budget, duration)), summary.next[2]);
+        task("dash.read", summary.next[1], summary.next[2], fmt(t("course.min"), Math.min(budget, duration)));
         if (duration > budget) today.appendChild(el("p", "adapt-note", t("dash.split")));
         budget -= duration;
       }
@@ -810,12 +1108,7 @@
       } else if (summary.lab && budget > 0) {
         task("dash.lab", summary.lab.title, summary.lab.url + "#lab-" + encodeURIComponent(summary.lab.id));
       }
-      if (!count) task("adapt.title", "", practice + "?mode=review");
-      else {
-        var more = el("a", "textlink", t("adapt.title"));
-        more.href = practice + "?mode=review";
-        today.appendChild(more);
-      }
+      task("adapt.title", "", practice + "?mode=review");
     }
     form.addEventListener("input", function () { status.textContent = ""; });
     form.addEventListener("submit", function (event) {
@@ -833,19 +1126,18 @@
         return;
       }
       plan = update;
+      if (!order.includes(id)) {
+        order.unshift(id);
+        renderCourses();
+        header.replaceWith(dashboardHero(c, id, summary, t, order, choose));
+      }
       status.textContent = t("dash.saved");
       refresh();
     });
     refresh();
-    dashboardDetails(host, F, c, P, state, t);
-    if (F.projects && F.projects.length) {
-      var panel = el("details", "extra-box"), body = el("div");
-      var finished = F.projects.filter(function (_, i) { return P.labs[projectKey(id, i)]; }).length;
-      panel.append(el("summary", null, T["work.title"] + " · " + finished + "/" + F.projects.length), body);
-      projectList(body, F, c, false);
-      host.appendChild(panel);
-    }
-    if (F.quality) host.appendChild(linkTo(T["quality.title"], c.h + "#coverage"));
+    dashboardDetails(details, F, c, P, state, t);
+    dashboardExercises(details, F, c, P, t, false);
+    if (F.quality) details.appendChild(linkTo(T["quality.title"], c.h + "#coverage"));
   }
 
   function dashboardDetails(host, F, c, progress, state, t) {
@@ -920,7 +1212,10 @@
       topics.appendChild(section);
     });
     host.appendChild(topics);
+  }
 
+  function dashboardExercises(host, F, c, progress, t, expanded) {
+    var id = F.exam.id;
     var list = el("ul", "dash-labs");
     c.l.forEach(function (lesson) {
       (F.study[lesson[0]].labs || []).forEach(function (lab) {
@@ -934,7 +1229,16 @@
     if (list.childElementCount) {
       var labs = el("details", "adapt-panel dash-group dash-lab-panel");
       labs.append(el("summary", null, t("dash.activities") + " · " + list.childElementCount), list);
+      labs.open = expanded;
       host.appendChild(labs);
+    }
+    if (F.projects && F.projects.length) {
+      var panel = el("details", "extra-box"), body = el("div");
+      var finished = F.projects.filter(function (_, i) { return progress.labs[projectKey(id, i)]; }).length;
+      panel.append(el("summary", null, T["work.title"] + " · " + finished + "/" + F.projects.length), body);
+      projectList(body, F, c, false);
+      panel.open = expanded;
+      host.appendChild(panel);
     }
   }
 
@@ -1304,6 +1608,11 @@
         compare();
         total.textContent = T["road.work"] + " · " + duration(plan.choices.slice(plan.start).reduce(function (n, id) { return n + minutes(id); }, 0));
         recommendation(suggestion);
+        // Keep the visual route in sync with this same plan, including unsaved edits.
+        host.dispatchEvent(new CustomEvent("oca:roadmap", { detail: {
+          stages: plan.choices.map(function (id) { return { id: id, course: idx[id], done: state.count[id] }; }),
+          role: plan.role, start: plan.start, next: state.next(plan)
+        } }));
       }
       function render() {
         stages.replaceChildren();
@@ -1414,54 +1723,6 @@
       });
       var order = Object.keys(recent).filter(function (e) { return idx[e]; }).sort(function (a, b) { return recent[b] - recent[a]; });
       mountDashboard(my, idx, order);
-      var roadPanel = el("section", "extra-box");
-      my.prepend(roadPanel);
-      mountRoadmaps(roadPanel, true);
-      var list = my.querySelector("[data-my-list]"), NS = "http://www.w3.org/2000/svg";
-      order.forEach(function (e) {
-        var c = idx[e], d = P.done[e] || {}, dn = c.l.filter(function (l) { return d[l[0]]; }).length, pc2 = pct(dn, c.l.length);
-        var li = el("li"), ring = el("div", "ring-wrap"), svg = doc.createElementNS(NS, "svg");
-        svg.setAttribute("class", "ring");
-        svg.setAttribute("viewBox", "0 0 36 36");
-        [["track", null], ["val", pc2 + " 100"]].forEach(function (x) {
-          var ci = doc.createElementNS(NS, "circle");
-          ci.setAttribute("class", x[0]);
-          ci.setAttribute("cx", "18");
-          ci.setAttribute("cy", "18");
-          ci.setAttribute("r", "15.9155");
-          if (x[1]) ci.setAttribute("stroke-dasharray", x[1]);
-          svg.appendChild(ci);
-        });
-        ring.appendChild(svg);
-        ring.appendChild(el("span", null, pc2 + "%"));
-        var body = el("div", "mc-body");
-        body.appendChild(el("p", "vendor", c.v + (c.lv ? " · " + c.lv : "")));
-        var h = el("h2"), a = el("a", null, c.n);
-        a.href = c.h;
-        h.appendChild(a);
-        body.appendChild(h);
-        body.appendChild(el("p", "muted small", fmt(tr(MT, "course.done_of"), dn, c.l.length)));
-        var nl = nextLesson(c, e);
-        if (nl) {
-          var go = el("a", "textlink");
-          go.href = nl[2];
-          go.appendChild(icon("play"));
-          go.appendChild(doc.createTextNode(tr(MT, "course.continue") + ": "));
-          go.appendChild(el("span", null, nl[1]));
-          body.appendChild(go);
-        } else {
-          var p = el("p");
-          p.appendChild(el("b", null, tr(MT, "course.all_done")));
-          body.appendChild(p);
-        }
-        var dashboard = el("a", "textlink dash-open", tr(null, "dash.title"));
-        dashboard.href = "?course=" + encodeURIComponent(e);
-        body.appendChild(dashboard);
-        li.appendChild(ring);
-        li.appendChild(body);
-        list.appendChild(li);
-      });
-      my.querySelector("[data-my-empty]").hidden = order.length > 0;
       var sims = P.att.slice().sort(function (a, b) { return (b.s || 0) - (a.s || 0); }).filter(function (a) { return idx[a.e]; }).slice(0, 10);
       if (sims.length) {
         var tb = my.querySelector("[data-my-sims] tbody");
@@ -1479,7 +1740,7 @@
         my.querySelector("[data-my-sims]").hidden = false;
       }
     }).catch(function () {
-      my.querySelector("[data-dashboard]").textContent = tr(null, "dash.unavailable");
+      my.querySelector("[data-today]").textContent = tr(null, "dash.unavailable");
       my.querySelector("[data-my-empty]").hidden = false;
     });
   }
@@ -1525,6 +1786,7 @@
         }
       } catch (e) { /* storage off */ }
       P = fresh();
+      if (summit) summit(P);
       cout.textContent = tr(PT, "static.cleared");
       paintStatus();
     });
@@ -1920,6 +2182,7 @@
       body.appendChild(el("p", "notice", text));
     };
     var qs = new URLSearchParams(location.search);
+    var persisted = !!qs.get("a");
     // Only the mode buttons start an attempt. A bare link (a bookmark, the
     // language menu) goes back to the mode choice instead of starting a new
     // attempt each time, which would push older results out of the list.
@@ -1936,9 +2199,11 @@
       F.questions.forEach(function (q) { byId[q.id] = q; });
       var A = null, aid = qs.get("a");
       function begin(attempt) {
+        if (store) P = load();
         P.att.push(attempt);
         trim();
-        save();
+        persisted = save();
+        if (store && !persisted) window.alert(t("static.nostore_h"));
         history.replaceState(null, "", location.pathname + "?a=" + attempt.id);
         display(attempt);
       }
@@ -2007,6 +2272,25 @@
     };
 
     function showSim(F, byId, A) {
+      // Only mutate this attempt in the latest record. If another tab
+      // submitted it, use that result instead of scoring the same exam twice.
+      function refreshAttempt() {
+        if (!store) return true;
+        P = load();
+        var current = P.att.find(function (row) { return row.id === A.id && row.e === A.e; });
+        if (current) {
+          if (current.fin) { showResult(F, byId, current); return false; }
+          A = current;
+          A.unsure = A.unsure || [];
+        } else if (persisted) {
+          msg(t("static.no_attempt"));
+          return false;
+        } else {
+          P.att.push(A);
+          trim();
+        }
+        return true;
+      }
       var learn = A.m === "learn", total = A.ids.length;
       body.textContent = "";
       body.appendChild(head(A, F, t(learn ? "sim.learn_title" : "sim.title"), learn ? t("sim.learn_p") : fmt(t("sim.ends"), A.min)));
@@ -2111,10 +2395,12 @@
           }
           paintConfidence();
           unsure.addEventListener("click", function () {
+            if (!refreshAttempt()) return;
             if (A.unsure.includes(id)) A.unsure = A.unsure.filter(function (x) { return x !== id; });
             else A.unsure.push(id);
+            if (save()) persisted = true;
+            else if (store) { window.alert(t("static.nostore_h")); return; }
             paintConfidence();
-            save();
           });
           fs.appendChild(unsure);
           var det = el("details", "reveal");
@@ -2158,6 +2444,7 @@
       form.addEventListener("submit", function (ev) {
         if (ev.defaultPrevented) return;
         ev.preventDefault();
+        if (!refreshAttempt()) return;
         var ans = {}, c = 0;
         A.ids.forEach(function (id) {
           var v = [];
@@ -2179,9 +2466,12 @@
         P.review = P.review || {};
         P.review[A.e] = reviewState(F, P);
         P.last = { e: A.e, ts: A.fin };
-        save();
-        try { store.removeItem("oca:sim:" + A.id); } catch (e) { /* storage off */ }
+        var saved = save();
+        if (saved) {
+          try { store.removeItem("oca:sim:" + A.id); } catch (e) { /* storage off */ }
+        }
         showResult(F, byId, A);
+        if (!saved) body.prepend(el("p", "notice err", t("static.nostore_h")));
         window.scrollTo(0, 0);
       });
     }

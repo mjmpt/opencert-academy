@@ -7,55 +7,82 @@
 <title>{{if .Title}}{{.T "site.name"}} · {{.Title}}{{else}}{{.T "site.name"}} · {{.T "site.title_tail"}}{{end}}</title>
 <meta name="description" content="{{.T "site.tagline"}}">
 <meta property="og:site_name" content="{{.T "site.name"}}"><meta property="og:type" content="website"><meta property="og:title" content="{{if .Title}}{{.Title}}{{else}}{{.T "site.name"}}{{end}}"><meta property="og:description" content="{{.T "site.tagline"}}">
-{{if eq .Theme "light"}}<meta name="color-scheme" content="light"><meta name="theme-color" content="#0C1A36">{{else if eq .Theme "dark"}}<meta name="color-scheme" content="dark"><meta name="theme-color" content="#070C17">{{else}}<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#0C1A36" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#070C17" media="(prefers-color-scheme: dark)">{{end}}
+{{if eq .Theme "light"}}<meta name="color-scheme" content="light"><meta name="theme-color" content="#f6f6fc">{{else if eq .Theme "dark"}}<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0e0f15">{{else}}<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#f6f6fc" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0e0f15" media="(prefers-color-scheme: dark)">{{end}}
 {{if .Static}}<meta http-equiv="Content-Security-Policy" content="{{.StaticCSP}}">
 <link rel="manifest" href="/manifest.webmanifest">
 <script src="{{asset "boot.js"}}"></script>
 {{end}}{{/* Same URL as the @font-face rule in style.css, so the browser reuses the preloaded file. */}}<link rel="preload" href="/static/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{asset "style.css"}}">
+{{- $discover := eq .View "home" "paths" "search" -}}
+{{- $study := eq .View "exam" "lesson" "practice" "result" "sim" -}}
+{{- $my := eq .View "my" -}}
+<link rel="stylesheet" href="{{asset "summit.css"}}">
+{{if $discover}}<link rel="stylesheet" href="{{asset "discovery.css"}}">{{end}}
+{{if $study}}<link rel="stylesheet" href="{{asset "study.css"}}">{{end}}
+{{if $my}}<link rel="stylesheet" href="{{asset "dashboard.css"}}">{{end}}
 <link rel="icon" href="{{asset "icon.svg"}}" type="image/svg+xml">
 {{range .Alternates}}<link rel="alternate" hreflang="{{htmllang .}}" href="/{{.}}{{$.Path}}">
 {{end}}{{if .Static}}<script src="{{asset (print "ui-" .Lang ".js")}}" defer></script>{{end}}
 <script src="{{asset "app.js"}}" defer></script>
+<script src="{{asset "summit.js"}}" defer></script>
+{{if $discover}}<script src="{{asset "discovery.js"}}" defer></script>{{end}}
 {{if .D.lesson}}{{if .D.lesson.HasInteractive}}<script src="{{asset "learn.js"}}" defer></script>{{end}}{{end}}
 {{if .Static}}{{if .D.lesson}}<script src="{{asset (print "outline-" .Lang "-" .D.exam.ID ".js")}}" defer></script>{{end}}
 <script src="{{asset "static.js"}}" defer></script>
-{{end}}</head>
-<body{{if .Static}} data-icons="{{asset "icons.svg"}}"{{end}}>
+{{end}}{{if $study}}<script src="{{asset "study.js"}}" defer></script>{{end}}
+{{if $my}}<script src="{{asset "dashboard.js"}}" defer></script>{{end}}
+</head>
+<body data-view="{{.View}}"{{if .Static}} data-icons="{{asset "icons.svg"}}"{{end}}>
 <a class="skip" href="#main">{{.T "site.skip"}}</a>
 {{if .Private}}<div class="preview">{{template "icon" "lock"}}<span>{{.T "site.private"}}</span></div>{{end}}
+<input type="checkbox" class="rail-state sr-only" id="navtoggle" aria-controls="summit-nav" aria-label="{{.T "nav.menu"}}">
+<aside class="summit-side" id="summit-nav">
+  <div class="rail-logo">{{template "summitBrand" .}}<label for="navtoggle" class="rail-close">{{template "icon" "x"}}</label></div>
+  <nav class="rail-links" aria-label="{{.T "nav.menu"}}">
+    {{if or .User .Static}}
+    <a href="{{.L "/my/"}}" data-section="my">{{template "icon" "dashboard"}}<span>{{.T "summit.dashboard"}}</span></a>
+    <a href="{{.L "/my/"}}#courses" data-section="courses">{{template "icon" "open-book"}}<span>{{.T "nav.my"}}</span></a>
+    {{else}}
+    <a href="{{.L "/"}}" data-section="home">{{template "icon" "dashboard"}}<span>{{.T "site.home"}}</span></a>
+    {{end}}
+    <a href="{{.L "/"}}#catalog" data-section="catalog">{{template "icon" "compass"}}<span>{{.T "nav.catalog"}}</span></a>
+    <a href="{{.L "/paths/"}}" data-section="paths">{{template "icon" "route"}}<span>{{.T "nav.paths"}}</span></a>
+    {{if .Static}}
+    <p>{{.T "summit.tools"}}</p>
+    <a href="{{.L "/my/"}}#tests" data-section="tests">{{template "icon" "target"}}<span>{{.T "summit.tests"}}</span></a>
+    <a href="{{.L "/my/"}}#labs" data-section="labs">{{template "icon" "terminal"}}<span>{{.T "summit.labs"}}</span></a>
+    <a href="{{.L "/progress/"}}#bookmarks" data-section="bookmarks">{{template "icon" "bookmark"}}<span>{{.T "summit.bookmarks"}}</span></a>
+    <p>{{.T "summit.insights"}}</p>
+    <a href="{{.L "/progress/"}}" data-section="progress">{{template "icon" "bars"}}<span>{{.T "static.progress"}}</span></a>
+    <a href="{{.L "/progress/"}}#achievements" data-section="achievements">{{template "icon" "trophy"}}<span>{{.T "summit.achievements"}}</span></a>
+    {{else}}
+    {{if .User}}<a href="{{.L "/my/"}}#tests" data-section="tests">{{template "icon" "target"}}<span>{{.T "my.sims"}}</span></a>{{end}}
+    {{if .Local}}<a href="{{.L "/profiles/"}}" data-section="profiles">{{template "icon" "user"}}<span>{{if .User}}{{.T "nav.profile_switch"}}{{else}}{{.T "nav.profile_choose"}}{{end}}</span></a>
+    {{else if not .User}}<a href="{{.L "/login/"}}" data-section="login">{{template "icon" "user"}}<span>{{.T "nav.login"}}</span></a>
+    <a href="{{.L "/signup/"}}" data-section="signup">{{template "icon" "open-book"}}<span>{{.T "nav.signup"}}</span></a>{{end}}
+    <a href="{{.L "/about/"}}">{{template "icon" "info"}}<span>{{.T "footer.about"}}</span></a>
+    {{if not .Local}}<a href="{{.L "/contact/"}}" data-section="contact">{{template "icon" "mail"}}<span>{{.T "nav.contact"}}</span></a>{{end}}
+    {{end}}
+  </nav>
+  <div class="rail-end rail-links">
+    {{if .Static}}
+    <a class="summit-level" hidden data-xp href="{{.L "/progress/"}}#achievements">
+      <span><b>{{.T "home.level_label"}} <bdi></bdi></b><small dir="ltr"></small><progress max="500" aria-label="XP"></progress></span>
+    </a>
+    <a href="{{.L "/progress/"}}#settings" data-section="settings">{{template "icon" "settings"}}<span>{{.T "summit.settings"}}</span></a>
+    {{else if .User}}<a href="{{.L "/account/"}}" data-section="account">{{template "icon" "settings"}}<span>{{.T "nav.account"}}</span></a>{{end}}
+    <a href="{{.L "/"}}#how" data-section="how">{{template "icon" "help"}}<span>{{.T "summit.help"}}</span></a>
+    {{if .Support}}<a class="nav-donate" href="{{.L "/support/"}}">{{template "icon" "coffee"}}<span>{{.T "nav.donate"}}</span></a>{{end}}
+  </div>
+</aside>
+<label for="navtoggle" class="rail-overlay" aria-hidden="true"></label>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="{{.L "/"}}" aria-label="{{.T "site.name"}}">{{template "logo"}}<span class="wordmark"><b>OpenCert</b><span>Academy</span></span></a>
-    <input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true" tabindex="-1">
-    <label for="navtoggle" class="navbtn" aria-label="{{.T "nav.menu"}}">{{template "icon" "menu"}}</label>
-    <nav class="nav" aria-label="{{.T "nav.menu"}}">
-      <a href="{{.L "/"}}#catalog">{{.T "nav.catalog"}}</a>
-      <a href="{{.L "/paths/"}}">{{.T "nav.paths"}}</a>
-      {{if or .User .Static}}<a href="{{.L "/my/"}}">{{.T "nav.my"}}</a>{{else}}<a href="{{.L "/about/"}}">{{.T "footer.about"}}</a>{{end}}
-      <a class="nav-search" href="{{if .Repo}}{{.Repo}}{{else}}https://github.com/mjmpt/opencert-academy{{end}}" rel="noopener noreferrer" target="_blank" aria-label="GitHub" title="GitHub">{{template "icon" "github"}}<span class="nav-search-l">GitHub</span></a>
-      {{if .Support}}<a class="nav-donate" href="{{.L "/support/"}}" aria-label="{{.T "nav.donate"}}" title="{{.T "nav.donate"}}">{{template "icon" "coffee"}}<span>{{.T "nav.donate"}}</span></a>{{end}}
-      <a class="nav-search" href="{{.L "/search/"}}" aria-label="{{.T "nav.search"}}" title="{{.T "nav.search"}}">{{template "icon" "search"}}<span class="nav-search-l">{{.T "nav.search"}}</span><span class="navkbd" aria-hidden="true"><span class="kbd">/</span><span class="kbd">Ctrl K</span></span></a>
-      {{if not (or .Local .Static)}}<a href="{{.L "/contact/"}}">{{.T "nav.contact"}}</a>{{end}}
-      <span class="nav-sep"></span>
-      {{if .Static}}
-        <a class="btn ghost small" href="{{.L "/progress/"}}">{{template "icon" "user"}}{{.T "static.progress"}}</a>
-      {{else if .Local}}
-        {{if .User}}
-        <a class="btn ghost small" href="{{.L "/account/"}}">{{template "icon" "user"}}{{.User.Name}}</a>
-        <a href="{{.L "/profiles/"}}">{{.T "nav.profile_switch"}}</a>
-        {{else}}
-        <a class="btn small" href="{{.L "/profiles/"}}">{{.T "nav.profile_choose"}}</a>
-        {{end}}
-      {{else if .User}}
-        {{if .Admin}}<a href="{{.L "/admin/reports/"}}">{{.T "nav.admin"}}</a>{{end}}
-        <a class="btn ghost small" href="{{.L "/account/"}}">{{template "icon" "user"}}{{.T "nav.account"}}</a>
-        <form method="post" action="{{.L "/logout/"}}" class="inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="link">{{.T "nav.logout"}}</button></form>
-      {{else}}
-        <a href="{{.L "/login/"}}">{{.T "nav.login"}}</a>
-        <a class="btn small" href="{{.L "/signup/"}}">{{.T "nav.signup"}}</a>
-      {{end}}
-    </nav>
+    <label for="navtoggle" class="rail-toggle" title="{{.T "nav.menu"}}">{{template "icon" "panel"}}{{template "icon" "menu"}}</label>
+    {{template "summitBrand" .}}
+    <a class="nav-search" href="{{.L "/search/"}}" aria-label="{{.T "nav.search"}}">{{template "icon" "search"}}<span>{{.T "search.title"}}</span><kbd dir="ltr">Ctrl K</kbd></a>
+    {{if .Static}}<a class="summit-streak" hidden href="{{.L "/progress/"}}#achievements" title="{{.T "summit.streak"}}">{{template "icon" "flame"}}<span>{{.T "summit.streak"}} · </span><bdi></bdi></a>{{end}}
+
     <details class="langmenu thememenu">
       <summary aria-label="{{.T "theme.label"}}: {{.T (print "theme." .Theme)}}" title="{{.T "theme.label"}}">{{if eq .Theme "light"}}{{template "icon" "sun"}}{{else if eq .Theme "dark"}}{{template "icon" "moon"}}{{else}}{{template "icon" "monitor"}}{{end}}</summary>
       <div class="langlist" role="menu">
@@ -68,6 +95,29 @@
       <div class="langlist" role="menu">
         <p class="langlist-h">{{.T "nav.language"}}</p>
         {{range .Langs}}<a role="menuitem" href="{{$.SetLang .}}" {{if eq . $.Lang}}aria-current="true"{{end}} lang="{{htmllang .}}" dir="{{langdir .}}">{{if $.Static}}{{langname .}}{{else}}{{template "flag" .}}<span>{{langname .}}</span>{{end}}{{if eq . $.Lang}}<svg class="i tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>{{end}}</a>{{end}}
+      </div>
+    </details>
+    <details class="langmenu profile-menu">
+      {{$menu := .T "nav.account"}}{{if .Static}}{{$menu = .T "summit.settings"}}{{end}}
+      <summary aria-label="{{$menu}}" title="{{$menu}}"><span class="summit-portrait"></span>{{template "icon" "down"}}</summary>
+      <div class="langlist">
+      {{if .Static}}
+        <a href="{{.L "/progress/"}}#settings">{{template "icon" "settings"}}{{.T "summit.settings"}}</a>
+        <a href="{{.L "/progress/"}}">{{template "icon" "download"}}{{.T "static.progress"}}</a>
+        <a href="{{.L "/my/"}}">{{template "icon" "dashboard"}}{{.T "summit.dashboard"}}</a>
+      {{else if .Local}}
+        {{if .User}}<a href="{{.L "/account/"}}">{{template "icon" "user"}}<bdi>{{.User.Name}}</bdi></a>
+        <a href="{{.L "/profiles/"}}">{{.T "nav.profile_switch"}}</a>
+        {{else}}<a href="{{.L "/profiles/"}}">{{.T "nav.profile_choose"}}</a>{{end}}
+      {{else if .User}}
+        {{if .Admin}}<a href="{{.L "/admin/reports/"}}">{{.T "nav.admin"}}</a>{{end}}
+        <a href="{{.L "/account/"}}">{{template "icon" "user"}}{{.T "nav.account"}}</a>
+        <form method="post" action="{{.L "/logout/"}}" class="inline"><input type="hidden" name="csrf" value="{{.CSRF}}"><button class="link">{{.T "nav.logout"}}</button></form>
+      {{else}}
+        <a href="{{.L "/login/"}}">{{.T "nav.login"}}</a><a href="{{.L "/signup/"}}">{{.T "nav.signup"}}</a>
+      {{end}}
+        <a href="{{.L "/about/"}}">{{template "icon" "info"}}{{.T "footer.about"}}</a>
+        <a href="{{if .Repo}}{{.Repo}}{{else}}https://github.com/mjmpt/opencert-academy{{end}}" rel="noopener noreferrer" target="_blank">{{template "icon" "github"}}GitHub</a>
       </div>
     </details>
   </div>
@@ -149,14 +199,41 @@
      aria-describedby="pwrules". */}}
 {{define "pwrules"}}<ul id="pwrules" class="pwrules" aria-live="polite">{{range pwrules}}<li data-rule="{{.}}">{{$.T (print "pw.rule_" .)}}</li>{{end}}</ul>{{end}}
 
-{{/* Logo "Open Rack": an open book whose pages are rack panels. The lines
-     read as text lines and as rack units, the dots as bullets and as status
-     LEDs; one LED is lit. Learning + IT infrastructure in one mark. */}}
-{{define "logo"}}<svg class="logo" viewBox="0 0 32 32" width="34" height="34" aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#logo"></use>{{else}}{{template "logoPaths" false}}{{end}}</svg>{{end}}
-{{define "logoPaths"}}<rect width="32" height="32" rx="6" {{if .}}fill="var(--logo-tile)"{{else}}class="logo-tile"{{end}}/><path {{if .}}fill="var(--logo-page)"{{else}}class="logo-page"{{end}} d="M15 9.6 6.3 7.4C5.6 7.2 5 7.7 5 8.4v14.3c0 .5.3.9.8 1L15 26z"/><path {{if .}}fill="var(--logo-page)"{{else}}class="logo-page"{{end}} d="M17 9.6l8.7-2.2c.7-.2 1.3.3 1.3 1v14.3c0 .5-.3.9-.8 1L17 26z"/><path {{if .}}fill="none" stroke="var(--logo-tile)" stroke-width="1.5" stroke-linecap="round"{{else}}class="logo-slot"{{end}} d="M10 12.6l3 .75M10 16.4l3 .75M10 20.2l3 .75M22 12.6l-3 .75M22 16.4l-3 .75M22 20.2l-3 .75"/><circle {{if .}}fill="var(--logo-tile)"{{else}}class="logo-led"{{end}} cx="7.9" cy="12.05" r="1.05"/><circle {{if .}}fill="var(--logo-tile)"{{else}}class="logo-led"{{end}} cx="7.9" cy="15.85" r="1.05"/><circle {{if .}}fill="var(--logo-tile)"{{else}}class="logo-led"{{end}} cx="7.9" cy="19.65" r="1.05"/><circle {{if .}}fill="var(--logo-led)"{{else}}class="logo-led-on"{{end}} cx="24.1" cy="12.05" r="1.15"/><circle {{if .}}fill="var(--logo-tile)"{{else}}class="logo-led"{{end}} cx="24.1" cy="15.85" r="1.05"/><circle {{if .}}fill="var(--logo-tile)"{{else}}class="logo-led"{{end}} cx="24.1" cy="19.65" r="1.05"/>{{end}}
+{{define "summitBrand"}}<a class="brand" href="{{.L "/"}}" aria-label="{{.T "site.name"}}">{{template "logo"}}<span class="wordmark" dir="ltr"><b>OpenCert</b><span>Academy</span></span></a>{{end}}
+{{define "logo"}}<svg class="logo" viewBox="0 0 52 48" width="43" height="42" aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#logo"></use>{{else}}{{template "logoPaths" false}}{{end}}</svg>{{end}}
+{{define "logoPaths"}}
+<path fill="#8c68fa" d="M1 34 19 4q1-2 3 0l6 10-6 10-2-4-10 17Z"/>
+<path fill="#c1a6ff" d="M14 39 32 9q1-2 3 0l16 27-9 3-9-15-10 18Z"/>
+<path fill="#8c68fa" d="m27 43 6-11 5 8z"/>
+{{end}}
 
 {{define "icon"}}<svg class="i{{if or (eq . "arrow") (eq . "back") (eq . "play")}} flip-rtl{{end}}" {{if not browser}}viewBox="0 0 24 24" width="20" height="20" {{end}}aria-hidden="true">{{if browser}}<use href="{{asset "icons.svg"}}#{{.}}"></use>{{else}}{{template "glyph" .}}{{end}}</svg>{{end}}
-{{define "glyph"}}{{if eq . "check"}}<path d="M5 12.5l4.2 4.2L19 7"/>{{else if eq . "clock"}}<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>{{else if eq . "book"}}<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/>{{else if eq . "layers"}}<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>{{else if eq . "target"}}<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>{{else if eq . "shield"}}<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/>{{else if eq . "globe"}}<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5z"/>{{else if eq . "timer"}}<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M19 6l1.5-1.5"/>{{else if eq . "chart"}}<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>{{else if eq . "users"}}<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/>{{else if eq . "lock"}}<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/>{{else if eq . "arrow"}}<path d="M5 12h14M13 6l6 6-6 6"/>{{else if eq . "back"}}<path d="M19 12H5M11 6l-6 6 6 6"/>{{else if eq . "spark"}}<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>{{else if eq . "link"}}<path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/>{{else if eq . "flag"}}<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>{{else if eq . "menu"}}<path d="M4 7h16M4 12h16M4 17h16"/>{{else if eq . "user"}}<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/>{{else if eq . "play"}}<path d="M8 5.5v13l10-6.5z"/>{{else if eq . "feather"}}<path d="M20 4c-7 0-12 4-13 11l-3 5"/><path d="M7 15h7l3-4h-6"/>{{else if eq . "bolt"}}<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>{{else if eq . "list"}}<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>{{else if eq . "sun"}}<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>{{else if eq . "moon"}}<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>{{else if eq . "monitor"}}<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>{{else if eq . "search"}}<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>{{else if eq . "github"}}<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>{{else if eq . "coffee"}}<path d="M17 8h1.5a3.5 3.5 0 010 7H17M4 8h13v7a5 5 0 01-5 5H9a5 5 0 01-5-5zM6 2.5v2M10.5 2.5v2M15 2.5v2"/>{{else if eq . "x"}}<path d="M6 6l12 12M18 6L6 18"/>{{else if eq . "heart"}}<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>{{else if eq . "download"}}<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>{{else if eq . "code"}}<path d="M8 6L3 12l5 6M16 6l5 6-5 6"/>{{else if eq . "trash"}}<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>{{end}}{{end}}
+{{define "glyph"}}{{/* New navigation glyphs from Lucide. License in static/LUCIDE-LICENSE.txt. */}}
+{{if eq . "dashboard"}}<rect width="7" height="9" x="3" y="3" rx="1" />
+  <rect width="7" height="5" x="14" y="3" rx="1" />
+  <rect width="7" height="9" x="14" y="12" rx="1" />
+  <rect width="7" height="5" x="3" y="16" rx="1" />{{else if eq . "open-book"}}<path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />{{else if eq . "compass"}}<circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />{{else if eq . "route"}}<path d="M9 5h8.5a1 1 0 0 1 0 7h-11a1 1 0 0 0 0 7H15" />
+  <circle cx="18" cy="19" r="3" />
+  <circle cx="6" cy="5" r="3" />{{else if eq . "terminal"}}<path d="m7 11 2-2-2-2" />
+  <path d="M11 13h4" />
+  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />{{else if eq . "bookmark"}}<path d="M17 3a2 2 0 0 1 2 2v15a1 1 0 0 1-1.496.868l-4.512-2.578a2 2 0 0 0-1.984 0l-4.512 2.578A1 1 0 0 1 5 20V5a2 2 0 0 1 2-2z" />{{else if eq . "bars"}}<path d="M5 21v-6" />
+  <path d="M12 21V3" />
+  <path d="M19 21V9" />{{else if eq . "trophy"}}<path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" />
+  <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" />
+  <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" />
+  <path d="M4 22h16" />
+  <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" />
+  <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" />{{else if eq . "settings"}}<path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" />
+  <circle cx="12" cy="12" r="3" />{{else if eq . "help"}}<circle cx="12" cy="12" r="10" />
+  <path d="M9 9.5a3 2.5 0 0 1 6 0c0 2-2 2-3 3.5" />
+  <path d="M12 17h.01" />{{else if eq . "info"}}<circle cx="12" cy="12" r="10" />
+  <path d="M12 16v-4" />
+  <path d="M12 8h.01" />{{else if eq . "mail"}}<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" />
+  <rect x="2" y="4" width="20" height="16" rx="2" />{{else if eq . "down"}}<path d="m6 9 6 6 6-6" />{{else if eq . "panel"}}<rect width="18" height="18" x="3" y="3" rx="2" />
+  <path d="M9 3v18" />{{else if eq . "flame"}}<path stroke="none" fill="#ff8033" d="M12 0C14 7 3 8 3 16c0 11 18 11 18 0 0-5-3-9-5-10q0 4-2 5C16 6 14 2 12 0Z"/><path stroke="none" fill="#ffe579" d="M12 12c1 3-4 4-4 8a4 4 0 008 0c0-3-3-4-4-8Z"/>{{else}}{{template "baseGlyph" .}}{{end}}{{end}}
+{{define "baseGlyph"}}{{if eq . "check"}}<path d="M5 12.5l4.2 4.2L19 7"/>{{else if eq . "clock"}}<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>{{else if eq . "book"}}<path d="M4 5.5A2.5 2.5 0 016.5 3H20v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M4 20.5A2.5 2.5 0 016.5 18H20v3H6.5"/>{{else if eq . "layers"}}<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>{{else if eq . "target"}}<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>{{else if eq . "shield"}}<path d="M12 3l7.5 3v5.5c0 4.6-3.2 8.3-7.5 9.5-4.3-1.2-7.5-4.9-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/>{{else if eq . "globe"}}<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5z"/>{{else if eq . "timer"}}<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 2.5h5M19 6l1.5-1.5"/>{{else if eq . "chart"}}<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>{{else if eq . "users"}}<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 010 6.8M18.5 14.8c1.6.8 2.7 2.5 3 5.2"/>{{else if eq . "lock"}}<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/>{{else if eq . "arrow"}}<path d="M5 12h14M13 6l6 6-6 6"/>{{else if eq . "back"}}<path d="M19 12H5M11 6l-6 6 6 6"/>{{else if eq . "spark"}}<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8"/>{{else if eq . "link"}}<path d="M10 14a4.5 4.5 0 006.4 0l3-3a4.5 4.5 0 00-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 00-6.4 0l-3 3a4.5 4.5 0 006.4 6.4l1-1"/>{{else if eq . "flag"}}<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>{{else if eq . "menu"}}<path d="M4 7h16M4 12h16M4 17h16"/>{{else if eq . "user"}}<circle cx="12" cy="8" r="4"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5"/>{{else if eq . "play"}}<path d="M8 5.5v13l10-6.5z"/>{{else if eq . "feather"}}<path d="M20 4c-7 0-12 4-13 11l-3 5"/><path d="M7 15h7l3-4h-6"/>{{else if eq . "bolt"}}<path d="M13 2.5L5 13.5h6l-1 8 8-11h-6z"/>{{else if eq . "list"}}<path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/>{{else if eq . "sun"}}<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>{{else if eq . "moon"}}<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>{{else if eq . "monitor"}}<rect x="3" y="4" width="18" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/>{{else if eq . "search"}}<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>{{else if eq . "github"}}<path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 00-1.3-3.2 4.2 4.2 0 00-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 00-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 00-.1 3.2A4.6 4.6 0 004 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>{{else if eq . "coffee"}}<path d="M17 8h1.5a3.5 3.5 0 010 7H17M4 8h13v7a5 5 0 01-5 5H9a5 5 0 01-5-5zM6 2.5v2M10.5 2.5v2M15 2.5v2"/>{{else if eq . "x"}}<path d="M6 6l12 12M18 6L6 18"/>{{else if eq . "heart"}}<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.3 4.3 4.3 0 0119.5 10c0 5.4-7.5 10-7.5 10z"/>{{else if eq . "download"}}<path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/>{{else if eq . "code"}}<path d="M8 6L3 12l5 6M16 6l5 6-5 6"/>{{else if eq . "trash"}}<path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/>{{end}}{{end}}
 
 {{/* Pager controls shared by simulations and checkpoint quizzes. Hidden until
      app.js shows them. Takes dict2: .P is the page, .X "sim" or "kc". */}}

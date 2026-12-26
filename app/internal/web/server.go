@@ -590,9 +590,9 @@ func (s *Server) courseAsset(w http.ResponseWriter, r *http.Request) {
 }
 
 // An older service worker evicts other versions of the same path. Keep
-// downloaded pages working by giving new browser scripts distinct paths.
+// downloaded pages working by giving scripts and styles distinct paths.
 func (s *Server) assetFile(name string) string {
-	if s.cfg.Static && (name == "static.js" || name == "learn.js" || s.shared[name] != nil) && s.assets[name] != "" {
+	if s.cfg.Static && s.assets[name] != "" && (s.shared[name] != nil || strings.HasSuffix(name, ".js") || strings.HasSuffix(name, ".css")) {
 		return s.assets[name] + "-" + name
 	}
 	return name

@@ -1,10 +1,10 @@
 # Informacja o prywatności: wersja przeglądarkowa
 
-Wersja 2026-12-04. Niniejsza informacja dotyczy przeglądarkowej wersji OpenCert Academy, czyli wersji witryny działającej w przeglądarce i przechowującej postępy na Twoim urządzeniu.
+Wersja 2026-12-26. Niniejsza informacja dotyczy przeglądarkowej wersji OpenCert Academy, czyli wersji witryny działającej w przeglądarce i przechowującej postępy na Twoim urządzeniu.
 
 > **W skrócie.**
 >
-> - **Nie ma konta** ani logowania. Nie prosimy o imię i nazwisko, adres e-mail ani żadne inne dane.
+> - **Nie ma konta** ani logowania. Jeśli wybierzesz pseudonim, zostanie on zapisany tylko w tej przeglądarce.
 > - Twoje **postępy pozostają w przeglądarce** na Twoim urządzeniu. Nigdy nie są nam wysyłane i nie możemy ich zobaczyć.
 > - **Bez reklam, analityki, śledzenia, plików cookie i skryptów stron trzecich.**
 > - Witryna jest hostowana w usłudze **GitHub Pages**. Jak każdy dostawca hostingu, GitHub otrzymuje Twój adres IP, gdy przeglądarka wczytuje stronę (sekcja 4).
@@ -20,8 +20,10 @@ Witryna zapisuje kilka elementów w pamięci przeglądarki. Pozostają one na Tw
 
 | Element | Zawartość | Jak długo |
 |---|---|---|
-| `oca:progress` | Lekcje oznaczone jako ukończone, egzaminy próbne (wyświetlone pytania, Twoje odpowiedzi, wynik, daty), ostatnio wybrany kurs oraz data ostatniego zapisania kopii zapasowej | Do czasu usunięcia |
+| `oca:progress` | Lekcje oznaczone jako ukończone, egzaminy próbne (wyświetlone pytania, Twoje odpowiedzi, wynik, daty), ostatnio wybrany kurs oraz data ostatniego zapisania kopii zapasowej. Plany nauki, ścieżki nauki, historia powtórek, ukończone laboratoria i projekty, zakładki i notatki | Do czasu usunięcia |
+| `oca:labs` | Identyfikatory laboratoriów i daty ich ukończenia | Do czasu ich usunięcia |
 | `oca:sim:<id>` | Miejsce w niedokończonym egzaminie próbnym, aby odświeżenie strony niczego nie utraciło | Do ukończenia egzaminu, maksymalnie 2 dni |
+| `oca:nickname`, `oca:rail` | Opcjonalny pseudonim i układ paska bocznego | Do czasu ich usunięcia |
 | `oca:theme`, `oca:lang` | Wybrany wygląd i język | Do czasu ich usunięcia |
 | `oca:persist` | Informacja, czy przeglądarka zgodziła się zachować pamięć witryny | Do czasu usunięcia |
 | `oca:risk` | Informacja, że ostrzeżenie o pamięci zostało już pokazane na tej karcie | Do zamknięcia karty |
@@ -32,6 +34,8 @@ Witryna prosi przeglądarkę o trwałe przechowywanie tych danych ("persistent s
 ## 3. Plik kopii zapasowej
 
 Na stronie Moje postępy możesz zapisać postępy do pliku (`opencert-progress-<date>.json`) i wczytać je w innej przeglądarce lub na innym urządzeniu. Plik tworzy przeglądarka i zapisuje go w wybranym przez Ciebie miejscu. Nie jest on przesyłany. Każda osoba mająca ten plik może odczytać Twoje postępy, więc przechowuj go tak jak każdy inny plik osobisty.
+
+Plik zawiera zakładki i notatki. Pseudonim i odpowiedzi z niedokończonego egzaminu próbnego pozostają w pierwotnej przeglądarce.
 
 ## 4. Hosting: GitHub Pages
 
