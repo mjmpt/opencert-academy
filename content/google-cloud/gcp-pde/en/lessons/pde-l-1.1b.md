@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support analytics team wants to share call transcripts with a vendor that measures sentiment. Legal agrees only if direct identifiers and payment references never leave the company, approved fields stay encrypted with keys the company controls, and raw transcripts disappear after ninety days. The data engineer must classify fields in the transcript store, transform the risky values before sharing, confirm the encryption model the vendor contract requires, and set retention that deletes on schedule without a manual ticket each week. A single pipeline redesign has to carry all four duties.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,71 @@ Applying minimisation to the transcript redesign, the engineer drops two collect
 
 A complete answer usually needs all four rows. Options that offer only encryption, or only masking, leave one duty undone.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde11b-data-minimization",
+  "type": "branch",
+  "title": "Review the regional support export",
+  "prompt": "The export has customer identifiers and notes, but the report needs regional weekly counts. Decide how to prepare it and then verify the retention control.",
+  "start": "fields",
+  "nodes": {
+    "fields": {
+      "prompt": "The export has customer identifiers and notes, but the report needs regional weekly counts. Decide how to prepare it and then verify the retention control.",
+      "choices": [
+        {
+          "label": "Keep every field because the bucket is encrypted, and leave the 180-day lifecycle rule unchanged.",
+          "verdict": "avoid",
+          "outcome": "Storage protection is mistaken for data minimization",
+          "explain": "Encryption helps protect copies at rest and in transit. It does not justify exposing unneeded identifiers or retaining them without an approved purpose."
+        },
+        {
+          "label": "Remove direct identifiers, inspect free text for identifying details, and publish only regional counts to the report.",
+          "next": "retention",
+          "verdict": "best",
+          "outcome": "The reporting copy contains only needed fields",
+          "explain": "The stated report needs aggregates. Removing direct identifiers and checking notes addresses re-identification risk before data reaches the consumer."
+        }
+      ]
+    },
+    "retention": {
+      "prompt": "At review, the data owner finds the 180-day rule has no approval record. What should be recorded before changing the lifecycle policy?",
+      "choices": [
+        {
+          "label": "Set the shortest available lifecycle immediately and let the report team request restoration if a record is needed.",
+          "verdict": "avoid",
+          "outcome": "Unreviewed deletion can break a valid obligation",
+          "explain": "The evidence shows no approved period, not that immediate deletion is permitted. Confirm the obligation before changing the schedule."
+        },
+        {
+          "label": "Confirm the approved retention period with the data owner and compliance contact, then document the purpose, expiry, and deletion evidence.",
+          "verdict": "best",
+          "outcome": "Retention becomes tied to an approved purpose",
+          "explain": "A lifecycle setting should reflect an approved retention requirement. Recording the owner and deletion evidence makes the control reviewable."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A support export contains customer email addresses and free-text notes. The scheduled report needs only weekly counts by region, and the export is retained for 180 days without a documented business need. Which two controls should the data owner prioritize?
+Classify the export as sensitive, remove or transform direct identifiers before the reporting boundary, and set retention to the approved business and regulatory period. Validate that free-text notes do not reintroduce identifiers. Encryption protects stored and transmitted copies, but it does not make unnecessary fields or indefinite retention acceptable.
+:::
+
+:::warning Common pitfalls
 - Sharing first and planning classification later, which leaks during the gap.
 - Masking a join key with random values, which breaks record linkage across tables.
 - Presenting CMEK as a substitute for access control on the decrypted data.
 - Keeping raw and de-identified copies on the same retention period.
 - Locking objects that a privacy rule may require the company to erase.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order the work as classify, transform, protect with keys, then share.
 - Pick the transformation that preserves the stated analytic use.
 - Read key control wording as a CMEK requirement, and default encryption as already satisfied.
 - Set retention per data class with automatic rules, not manual tickets.
+:::
 
 ## Summary
 

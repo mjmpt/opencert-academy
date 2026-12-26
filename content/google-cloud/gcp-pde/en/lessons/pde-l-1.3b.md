@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A consultancy runs the same reconciliation logic on Dataflow for one client and on a Spark cluster for another, with copies of the code diverging after a year of separate fixes. Bugs fixed in one copy reappear in the other, and a new client on a third platform waits while the team rewrites everything again. The practice lead asks for a rebuild around a portable programming model, shared test data, and infrastructure described in code, so logic is written once and only the runner configuration differs per client.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,71 @@ Refactoring the consultancy pipelines, the team moves every project, path, and t
 
 Portability fails at the seams. Audit sources, sinks, tests, and infrastructure, not only the transform code.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde13b-tenant-config",
+  "type": "branch",
+  "title": "Remove a hidden project assumption",
+  "prompt": "A transform passes with one local fixture, but production misses one tenant. The code defaults to the developer project, and the fixture has no second tenant. Choose a safe correction and then test portability.",
+  "start": "config",
+  "nodes": {
+    "config": {
+      "prompt": "A transform passes with one local fixture, but production misses one tenant. The code defaults to the developer project, and the fixture has no second tenant. Choose a safe correction and then test portability.",
+      "choices": [
+        {
+          "label": "Copy the production project identifier into the transform and rerun the original fixture.",
+          "verdict": "avoid",
+          "outcome": "The same single-tenant blind spot remains",
+          "explain": "Hard-coding production context preserves the hidden dependency, while the fixture still cannot detect cross-tenant omissions."
+        },
+        {
+          "label": "Pass project and tenant settings explicitly, then add a second-tenant fixture that asserts both tenant IDs appear in output.",
+          "next": "run",
+          "verdict": "best",
+          "outcome": "Configuration and coverage expose the missing case",
+          "explain": "The observed default explains why one tenant can be omitted. Explicit inputs and a second-tenant assertion test the behavior that production needs."
+        }
+      ]
+    },
+    "run": {
+      "prompt": "The new fixtures pass. Before replaying production data, what evidence should the change owner check?",
+      "choices": [
+        {
+          "label": "Replay the entire production range immediately because local tests passed.",
+          "verdict": "avoid",
+          "outcome": "Test success does not establish production scope or completeness",
+          "explain": "The original issue concerns tenant-specific configuration. A bounded comparison and monitored replay limit risk and supply direct evidence."
+        },
+        {
+          "label": "Review the deployed configuration for every tenant, compare expected and actual tenant counts in a bounded sample, and approve a monitored replay.",
+          "verdict": "best",
+          "outcome": "The deployment context and output are checked",
+          "explain": "A passing local fixture supports the code change. Production configuration and sampled counts verify that the missing tenant is addressed before wider replay."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A transformation passes against a local fixture, but production output is missing records from one tenant. The code uses a hard-coded default project and the fixture contains only the developer project. What is the most useful next correction?
+Replace the hidden project assumption with explicit configuration, then add a local test fixture for a second tenant and assert that both tenant identifiers survive the transform. A passing single-tenant fixture establishes only that narrow case. Keep credentials and project selection outside transformation logic, and verify production configuration before replaying affected data.
+:::
+
+:::warning Common pitfalls
 - Calling vendor clients from inside transform functions.
 - Testing only against production data with real customer records.
 - Treating runner specific features as if they were portable model concepts.
 - Provisioning environments by hand so they cannot be recreated.
 - Cloning pipelines per client until fixes stop travelling between copies.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate portable transform logic from platform adapters at the edges.
 - Use the Beam model or standard SQL where logic must move between runners.
 - Prove logic with shared local fixtures, including awkward cases.
 - Describe infrastructure in code so environments can be rebuilt.
+:::
 
 ## Summary
 

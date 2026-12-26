@@ -1,14 +1,37 @@
 ---
 id: pde-l-5.5
 exam: gcp-pde
+exam_version: standard exam guide v4.2 (version taken from the PDF title; no date printed)
+objective_ids:
+- pde-5.5
 lang: ja
-title: "失敗の認識: データ向けアラート品質とインシデント対応"
-summary: "認識とはアラート量ではなくシグナル品質です。重大度ティアは、対応強度を利用者への害に合わせます。ランブックにより、夜間対応は英雄的ではなく手順的になります。利用者への連絡はインシデント責務の一部です。システムを直すレビューにより、再発クラスが防がれます。"
+title: '失敗の認識: データ向けアラート品質とインシデント対応'
+summary: 認識とはアラート量ではなくシグナル品質です。重大度ティアは、対応強度を利用者への害に合わせます。ランブックにより、夜間対応は英雄的ではなく手順的になります。利用者への連絡はインシデント責務の一部です。システムを直すレビューにより、再発クラスが防がれます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/monitoring/docs/monitoring-overview
+  title: Cloud Monitoring overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Monitoring
+- url: https://cloud.google.com/architecture/framework/operational-excellence
+  title: 'Well-Architected Framework: operational excellence pillar (Google Cloud)'
+  checked: 2026-12-10
+  expect:
+  - operational excellence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームは週に400件のアラートを受け取り、チームはそのどれも読みません。本当の期限違反が気まぐれな警告の中に隠れ、対応者はランブックが陳腐なため即興し、利用者は自身のダッシュボードからインシデントを知ります。リーダーは、03:00に機能する失敗認識を求めます。利用者の約束に結び付けたより少なくより良いアラート、対応期待付き重大度ティア、所有権で最新に保たれるランブック、そして各失敗を恒久的予防に変換する事後レビューです。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,20 +88,71 @@ ORDER BY failures DESC
 
 検出を、生み出されたアラート数ではなく、防がれた利用者影響で測ってください。ノイズは壊された認識です。
 
-## よくある落とし穴
+:::predict supplierの文書化された時刻変動中にfreshness alertが3回発生しました。一方、本当に欠けていた07:00のpublishでは通知がありませんでした。runbookは廃止済みdashboardを参照しています。どのインシデント改善を優先すべきですか？
+runbook linkとownerへのroutingを修復し、supplierの変動に合わせてthresholdを調整し、publish欠落のsignalを追加します。ノイズによって対応者がchannelを無視するようになり、通知欠落はcoverage gapを示しています。ノイズだけ、または古いdashboardだけを直しても、もう一方の問題が残ります。
+:::
 
+```oca-lab
+{
+  "id": "pde55-alert-quality",
+  "type": "branch",
+  "title": "有用なfailure signalを復旧する",
+  "prompt": "freshness alertがsupplierの文書化された時刻変動中に3回発生しました。本当の07:00 publish欠落では通知がなく、runbookは廃止済みdashboardを参照しています。",
+  "start": "noise",
+  "nodes": {
+    "noise": {
+      "prompt": "チームが最初に行う改善はどれですか？",
+      "choices": [
+        {
+          "label": "すべてのthresholdを大幅に上げ、routingはそのままにする。",
+          "verdict": "avoid",
+          "outcome": "publishの欠落は検出されないままです。",
+          "explain": "ノイズの多いthresholdを1つ変えても、成功欠落の検出も古い対応手順の修復もできません。"
+        },
+        {
+          "label": "supplierの変動に合わせてalertを調整し、publish欠落の検出を追加して、runbook linkとowner routeを修復する。",
+          "verdict": "best",
+          "outcome": "alertのノイズが減り、対応可能になります。",
+          "explain": "証拠はノイズ、coverage gap、古い対応手順を示しています。ownerと期限テストを含め、3点すべてに対処します。",
+          "next": "review"
+        }
+      ]
+    },
+    "review": {
+      "prompt": "変更後、認識が改善したことをどの証拠で示しますか？",
+      "choices": [
+        {
+          "label": "alert総数だけを追跡し、期限の未達は確認しない。",
+          "verdict": "avoid",
+          "outcome": "通知の減少によって、見逃したfailureが隠れる可能性があります。",
+          "explain": "alert数だけでは、利用者への約束が検出できているか分かりません。"
+        },
+        {
+          "label": "publish欠落を演習し、検出、ownerのacknowledgement、最新のrunbook手順、利用者への通知時刻を確認する。",
+          "verdict": "best",
+          "outcome": "signalとresponseをend-to-endでテストできます。",
+          "explain": "game dayで、alertが適切な担当者に届き、実際の対応に使えるかを確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 調整なしにすべての再試行としきい値変動にアラートすること。
 - テストおよび探索失敗で全チームをページすること。
 - インシデントが陳腐さを露出しするまでランブックを所有者なしに保つこと。
 - システムを直す代わりに個人を非難するレビューを書くこと。
 - 対応者に通知しつつ、利用者連絡責務を忘れること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 利用者の約束からアラートを導出し、シグナル品質を調整する。
 - 対応と通知責務付きで、帰結により重大度をティア分けする。
 - すべてのアラートからリンクされた所有ランブックを維持する。
 - 構造化レビューを通してインシデントをシステム修正に変換する。
+:::
 
 ## まとめ
 

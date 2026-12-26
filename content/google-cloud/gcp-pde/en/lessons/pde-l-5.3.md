@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Month end arrives and every workload fights for the same warehouse capacity. Finance close queries queue behind exploratory analysis, a marketing backfill starves the morning dashboards, and nobody can say which jobs are business critical. The platform lead must organise workloads into priority classes with service levels per class, reserve capacity for deadline work, throttle exploratory load by quota, and schedule by business calendar so capacity follows value rather than arrival order.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,24 @@ Tracing a close delay that reservations did not explain, the team finds load job
 
 If everything is critical, nothing is. Force the classification conversation with owners and calendar evidence.
 
-## Common pitfalls
+:::predict At month end, a finance close query waited 38 minutes while an exploratory notebook consumed most shared slots; the close deadline is fixed and the notebook has no delivery commitment. How should the platform assign capacity and priority?
+Protect finance close with an appropriate reservation or guaranteed capacity class, and schedule exploratory work outside the close window where practical. The fixed deadline and discretionary workload explain the queue better than a general shortage. Review actual usage before buying more capacity.
+:::
 
+:::warning Common pitfalls
 - Sharing one undifferentiated capacity pool across all classes.
 - Letting exploratory backfills run during finance close.
 - Reserving deadline capacity from guesses instead of measured peaks.
 - Skipping cost attribution until quota fights become political.
 - Scheduling by fixed hours that ignore the business calendar.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify workloads by consequence with explicit service levels.
 - Reserve capacity for deadline classes and cap exploratory shares.
 - Schedule around business peaks such as close and market open.
 - Attribute spend by class and team to keep priorities honest.
+:::
 
 ## Summary
 

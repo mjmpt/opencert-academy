@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A data platform bill arrives with three mysteries: a Spark cluster that runs all weekend for a Monday report, Dataflow workers sitting idle between hourly micro batches, and a development environment sized like production. Finance asks for savings without risking the morning reports. The platform engineer must rightsize each workload to its rhythm, schedule deferrable batch work into off peak windows, and add autoscaling and preemptible capacity where interruption tolerance allows, then prove savings with before and after measures.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,72 @@ Instrumenting utilisation across the platform, the engineer publishes worker hou
 
 Never cut the peak the business depends on. Cut the idle around it, and bound the scaling that absorbs the peak.
 
-## Common pitfalls
+:::predict The Spark cluster consumed 62 worker hours from Friday evening through Sunday, but its only required output is the Monday 06:30 report; weekday queue wait is under four minutes and the report met its deadline in 18 of 18 runs. What capacity change should the platform engineer test first?
+Test scheduled shutdown for the idle weekend window with enough startup lead time to protect Monday 06:30. Weekend hours identify waste; weekday evidence does not support a blanket reduction. Compare worker hours and deadline adherence across equivalent weeks.
+:::
 
+```oca-lab
+{
+  "id": "pde51-weekend-rightsize",
+  "type": "branch",
+  "title": "Right-size the Monday report cluster",
+  "prompt": "A Spark cluster used 62 worker hours on a quiet weekend. Its Monday report met 18 of 18 deadlines, and weekday queue wait stayed below four minutes.",
+  "start": "window",
+  "nodes": {
+    "window": {
+      "prompt": "The Monday startup begins at 06:10 and a test run needs 12 minutes. What evidence should approve a weekend schedule change?",
+      "choices": [
+        {
+          "label": "Trial scheduled weekend shutdown with startup margin, readiness checks, and worker-hour comparison.",
+          "verdict": "best",
+          "outcome": "Cost falls while deadline evidence remains visible.",
+          "explain": "Repeated starts must finish before 06:30. Compare equivalent weeks and retain rollback criteria.",
+          "next": "finish"
+        },
+        {
+          "label": "Cut every worker pool by half immediately.",
+          "verdict": "avoid",
+          "outcome": "The evidenced waste window is missed.",
+          "explain": "Weekday capacity has no demonstrated slack. A broad cut risks queue delay without targeting weekend idle hours."
+        }
+      ]
+    },
+    "finish": {
+      "prompt": "How should the team assess the first scheduled runs?",
+      "choices": [
+        {
+          "label": "Compare worker hours and report completion over repeated runs, including slow starts.",
+          "verdict": "best",
+          "outcome": "Savings and deadline protection are both measured.",
+          "explain": "One startup test leaves little margin. Repeated evidence is needed before calling the change stable."
+        },
+        {
+          "label": "A single successful start proves future starts will be identical, so remove readiness monitoring.",
+          "verdict": "avoid",
+          "outcome": "Startup variance becomes invisible.",
+          "explain": "Keep a publish readiness signal and review slower starts before removing safeguards."
+        }
+      ]
+    }
+  }
+}
+```
+
+
+:::warning Common pitfalls
 - Running production sized clusters in development all month.
 - Autoscaling with no maximum bound on a runaway job.
 - Shifting deadline reports into off peak slots they cannot miss.
 - Using preemptible workers for zero tolerance streaming paths.
 - Claiming savings without before and after worker hour measures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Profile rhythm first, then shape capacity to peaks and idle spans.
 - Bound autoscaling with minimums for latency and maximums for budget.
 - Move deferrable work off peak while protecting deadline jobs.
 - Use preemptible capacity only where reruns are safe.
+:::
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A media company has three feeds with different tempers. Viewing records arrive continuously and the product team wants counters minutes behind live, royalty reports run monthly from files that land on the first day, and a partner sends a feed every fifteen minutes with a hard requirement that processing never holds more than a few minutes of backlog. The lead data engineer must assign each feed a processing style, defend the choices with latency and cost numbers, and draw the trigger pattern for each flow before a single job is built.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,24 @@ Sizing the media counters from burst data, the engineer finds marathon peaks at 
 
 If a stem gives a latency budget and a cost complaint together, look for the hybrid row rather than an extreme in either direction.
 
-## Common pitfalls
+:::predict A warehouse feed arrives as a 30-minute file every hour. Operations needs results within 10 minutes of each arrival, but the source cannot publish events. The nightly history join may take two hours. Which pipeline shape meets both needs?
+Use a scheduled or file-arrival-sensitive micro-batch for each hourly file, sized to finish inside the 10-minute freshness budget, and keep the expensive history join in a separate nightly batch. Streaming does not solve a source that cannot emit events and would add continuous cost. Measure peak file size and backlog before promising the service level.
+:::
 
+:::warning Common pitfalls
 - Streaming a monthly close because real time sounds more advanced.
 - Batching a live alert feed and missing the event it exists to catch.
 - Polling a source that supports push notifications, adding needless latency.
 - Sizing workers from daily averages instead of burst peaks.
 - Paying for always on streaming capacity during long quiet periods.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive batch, streaming, or hybrid from the latency budget in the stem.
 - Size for peak arrival shape and acceptable backlog, not averages.
 - Prefer push triggers where the source supports them, poll as fallback.
 - Weigh always on streaming cost against the value of freshness.
+:::
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A finance data platform runs forty dependent jobs: extracts, warehouse loads, reconciliation checks, and dashboard refreshes. The old script chain breaks whenever one step finishes early or a file lands late, operators restart whole chains by hand, and rerunning Tuesday accidentally reprocesses Monday. The engineer must rebuild the flow as orchestrated DAGs in Cloud Composer, with sensors that wait for real inputs, retries sized per task, and backfill support that can repair one day without touching history around it.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,71 @@ Classifying the last month of finance DAG failures, the team finds sensor timeou
 
 If a rerun changes the result, the task was not idempotent. The scheduler cannot fix that from outside.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde-pde-dag-object-readiness",
+  "type": "branch",
+  "title": "Repair the late object dependency",
+  "prompt": "A dated Cloud Storage object arrives eleven minutes after the scheduled publish task starts; manual rerun reads the correct object.",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "A dated Cloud Storage object arrives eleven minutes after the scheduled publish task starts; manual rerun reads the correct object.",
+      "choices": [
+        {
+          "label": "Add an expected-object readiness sensor and make publish depend on it, with a bounded timeout and alert.",
+          "verdict": "best",
+          "outcome": "Controlled repair selected",
+          "explain": "The timestamps prove the task raced the input. Waiting for the named object expresses the real dependency and gives operations a visible timeout.",
+          "next": "repair"
+        },
+        {
+          "label": "Increase every task retry count and leave the schedule unchanged.",
+          "verdict": "avoid",
+          "outcome": "Evidence remains unresolved",
+          "explain": "Retries can repeatedly read the stale object because readiness is not modeled. More attempts do not encode which dated input is required."
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "The sensor sees the expected object, but replaying the DAG duplicates a published date in the reporting table. What additional property is needed?",
+      "choices": [
+        {
+          "label": "Disable retries so the workflow cannot run twice.",
+          "verdict": "avoid",
+          "outcome": "Release evidence is insufficient",
+          "explain": "Disabling retries harms recovery and does not prevent an operator rerun. Idempotent writes make both automated and manual recovery safe."
+        },
+        {
+          "label": "Make publish idempotent by replacing or merging the dated output using a stable key, then reconcile the run identifier.",
+          "verdict": "best",
+          "outcome": "Verification protects release",
+          "explain": "Readiness fixed the race, while stable date-scoped writes address duplicate side effects on replay."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Scheduling by clock when supplier files arrive at variable times.
 - Appending day slices without keys so retries duplicate data.
 - Passing bulk datasets through XComs instead of storage references.
 - Retrying deterministic SQL errors instead of failing fast with alerts.
 - Backfilling by editing tasks rather than selecting logical dates.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Model real dependencies as DAG edges and logical dates.
 - Use sensors for input readiness instead of fixed clock assumptions.
 - Make every task idempotent per logical date before enabling retries.
 - Keep bulk data in storage, control values in the orchestrator.
+:::
+
+:::predict The orchestration log shows a downstream publish task began at 06:00, but the upstream object arrived at 06:11 and the task read yesterday’s object; manual rerun succeeded. What should the DAG wait on?
+Make the downstream task depend on a sensor or explicit readiness check for the expected dated object, then keep the publish task idempotent. The timestamps show a dependency race, not a transient compute shortage or a reason to add an arbitrary longer sleep.
+:::
 
 ## Summary
 

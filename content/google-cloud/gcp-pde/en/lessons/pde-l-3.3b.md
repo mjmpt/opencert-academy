@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The sports lake now works technically, yet agents and analysts still struggle. Two teams publish rival clickstream tables, nobody knows which is authoritative, quality varies silently by source, and a new AI assistant invents joins because schemas carry no business meaning. The platform lead must add lakehouse discipline: catalog entries with owners and descriptions, quality checks with freshness signals, and access control per dataset, using the current Knowledge Catalog while treating older Dataplex and Data Catalog names as history.
+:::
+
+:::predict Two tables both claim to be the canonical clickstream source. The directory named “gold” has no owner and its freshness check has not run in 19 days; the other table has a named product owner and a passing daily quality record. Which one should the assistant recommend while the conflict is resolved?
+Treat the owned table with current executed quality evidence as the provisional source, record the competing claim, and have the steward resolve the catalog entry. A folder label or an unexecuted quality claim is not evidence of authority.
+:::
 
 ## What you need to know
 
@@ -75,20 +79,67 @@ Automating promotion side effects, the sports platform registers catalog entries
 
 A lake without catalog, quality, and access layers is storage with better marketing. The exam rewards all four together.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "sportslake-catalog-branch",
+  "type": "branch",
+  "title": "Resolve the clickstream source conflict",
+  "prompt": "Use the case evidence to select the next administrative action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Two clickstream assets have similar names. Asset A has a named steward, yesterday’s passing freshness and null checks, and documented schema. Asset B is in a “gold” prefix but has no owner and its last quality run is three weeks old. What should the ingestion team do before directing analysts?",
+      "choices": [
+        {
+          "label": "Choose Asset B because “gold” is a stronger authority signal than current checks.",
+          "verdict": "avoid",
+          "outcome": "The report depends on an asset without recent checks.",
+          "explain": "A gold label gives neither a check date nor an accountable owner."
+        },
+        {
+          "label": "Use Asset A as the provisional documented source, record the conflict, and ask the steward to confirm canonical status.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "Analysts have a provisional source while the steward reviews the conflict.",
+          "explain": "Current ownership and executed checks give Asset A stronger evidence; the prefix is only a naming convention. Escalation records the unresolved duplicate."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The steward confirms Asset A is canonical, but an assistant still suggests Asset B because its description contains the phrase “official clickstream.” What is the next durable correction?",
+      "choices": [
+        {
+          "label": "Update catalog ownership and descriptions for both assets, mark Asset B as deprecated or noncanonical, and retain an auditable quality signal for A.",
+          "verdict": "best",
+          "outcome": "Both catalog entries now point consumers to the approved source.",
+          "explain": "Catalog metadata and lineage help consumers and tools distinguish the source; immediate deletion could break known dependencies and erase useful history."
+        },
+        {
+          "label": "Delete Asset B immediately without checking downstream lineage because the steward has decided.",
+          "verdict": "avoid",
+          "outcome": "Existing consumers of B could lose their input.",
+          "explain": "The stewardship decision identifies the preferred asset. Check lineage and migrate dependencies before removal."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Cataloguing test assets with the same trust signals as curated ones.
 - Publishing producer claimed freshness instead of executed check results.
 - Granting bucket wide access because discovery is open.
 - Locking curated tables into proprietary internals that block engine swaps.
 - Leaving ownership blank, so rival datasets never get resolved.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use Knowledge Catalog entries with owners for authoritative assets.
 - Gate curated promotion on executed quality and freshness checks.
 - Apply classification driven access per dataset and column.
 - Prefer open table formats for portable lakehouse semantics.
+:::
 
 ## Summary
 

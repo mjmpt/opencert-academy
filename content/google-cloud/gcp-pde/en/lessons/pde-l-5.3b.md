@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The platform serves five business units from shared projects. Finance cannot tell which unit burns warehouse slots, a research team runs production sized jobs in the shared development project, and every quarter capacity planning becomes an argument about last quarter anecdotes. The platform lead must organise projects and folders per team, attach labels and billing attribution, define service tiers per unit, and run a capacity rhythm that replaces anecdotes with job history evidence each planning cycle.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,24 @@ Running one quarter of showback, the platform reconciles attributed warehouse sp
 
 Attribution without tiers invites flat expectations. Tiers without attribution invite disputes. Ship both with the structure.
 
-## Common pitfalls
+:::predict A monthly project bill has 28% of BigQuery bytes without an owner label, and one shared service account runs jobs for three departments. What evidence should be fixed before introducing chargeback?
+Repair attribution by mapping shared-account jobs to departments and establishing reliable ownership dimensions in labels and billing exports. Unowned bytes make chargeback arbitrary. Project-level showback can continue if the gap is disclosed while attribution is corrected.
+:::
 
+:::warning Common pitfalls
 - Running all business units inside one undifferentiated project.
 - Tagging resources after the fact instead of at creation by template.
 - Promising identical service levels to units with different costs.
 - Sizing annual commitments from peak anecdotes instead of baselines.
 - Skipping quarterly reviews until reservations rot out of date.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Structure projects and folders per owner with shared platform services.
 - Attribute cost with labels, billing exports, and job history.
 - Define priced service tiers per business unit need.
 - Review capacity quarterly from measured demand evidence.
+:::
 
 ## Summary
 

@@ -1,14 +1,37 @@
 ---
 id: pde-l-5.3b
 exam: gcp-pde
+exam_version: standard exam guide v4.2 (version taken from the PDF title; no date printed)
+objective_ids:
+- pde-5.3
 lang: ja
-title: "ワークロード組織: チーム、コスト配分、サービスティア"
-summary: "プロジェクト構造により、所有権と請求は既定で見えます。ラベルとエクスポートとジョブ履歴により、支出は正確に帰属します。サービスティアは、ユニットニーズごとに保証を価格付けします。コミットメントはピークではなく測定ベースラインに従うべきです。四半期リズムにより組織は実際の需要に揃い続けます。"
+title: 'ワークロード組織: チーム、コスト配分、サービスティア'
+summary: プロジェクト構造により、所有権と請求は既定で見えます。ラベルとエクスポートとジョブ履歴により、支出は正確に帰属します。サービスティアは、ユニットニーズごとに保証を価格付けします。コミットメントはピークではなく測定ベースラインに従うべきです。四半期リズムにより組織は実際の需要に揃い続けます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/architecture/framework/cost-optimization
+  title: 'Well-Architected Framework: cost optimization pillar (Google Cloud)'
+  checked: 2026-12-10
+  expect:
+  - cost optimization
+- url: https://cloud.google.com/bigquery/docs/best-practices-costs
+  title: Estimate and control costs in BigQuery (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - cost
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームは共有プロジェクトから5つの事業部門に役立ちます。財務部門はどのユニットがウェアハウススロットを燃やしているか分からず、研究チームは共有開発プロジェクトで本番サイズジョブを実行し、四半期ごとに容量計画は前四半期の逸話論争になります。プラットフォームリーダーは、チームごとにプロジェクトとフォルダーを組織し、ラベルと請求帰属を付け、ユニットごとにサービスティアを定義し、各計画サイクルで逸話をジョブ履歴証拠に置き換える容量リズムを実行しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -66,20 +89,24 @@ ORDER BY tb_billed DESC
 ティアのない帰属は平坦な期待を招き、帰属のないティアは論争を招きます。両方を構造と一緒にシップしてください。
 
 
-## よくある落とし穴
+:::predict 月次project billのBigQuery bytesの28%にowner labelがありません。また、1つのshared service accountが3部門のjobを実行しています。chargeback導入前に、どの証拠を整えるべきですか？
+shared accountのjobを各部門に対応付け、labelとbilling exportで信頼できるowner dimensionを確立して、cost attributionを修正します。所有者不明のbytesに基づくchargebackは恣意的になります。帰属の問題を修正する間、欠落を開示したうえでproject単位のshowbackを継続できます。
+:::
 
+:::warning よくある落とし穴
 - すべての事業部門を1つの無差別プロジェクト内部で実行すること。
 - テンプレートによる作成時ではなく、事後にリソースをタグ付けすること。
 - 異なるコストを持つユニットに同一サービスレベルを約束すること。
 - ベースラインではなくピーク逸話から年次コミットメントを調整すること。
 - 予約が陳腐化するまで四半期レビューを飛ばすこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 共有プラットフォームサービス付きで、所有者ごとにプロジェクトとフォルダーを構造化する。
 - ラベル、請求エクスポート、ジョブ履歴でコストを帰属させる。
 - 事業ユニットニーズごとに価格付けサービスティアを定義する。
 - 測定需要証拠から、四半期ごとに容量をレビューする。
+:::
 
 ## まとめ
 

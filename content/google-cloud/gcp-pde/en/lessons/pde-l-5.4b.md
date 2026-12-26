@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 At 06:10 finance reports the revenue table is wrong and the pipeline dashboard shows a completed run. The engineer faces three suspects: a late corrected file, a duplicate load, and a query change from yesterday. Job history, staging tables, and run logs hold the evidence, but nobody has a method. The lead engineer imposes a troubleshooting discipline: reconstruct the run timeline, reconcile partition contents against manifests, isolate the failing stage, and only then choose repair by rerun, merge correction, or rollback.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,24 @@ During the revenue incident, the responding engineer exports job history and sna
 
 Green runs prove execution, not correctness. Reconcile contents, bisect stages, then repair by class.
 
-## Common pitfalls
+:::predict A published partition has 18,204 rows against a manifest expectation of 18,200, and all business keys are unique; a dashboard reports a difference of four. Should the team roll back immediately?
+Do not roll back from count difference alone. Reconcile manifest semantics and inspect the four extra rows, uniqueness evidence, and filtering rules. A benign manifest convention is possible, but scope error remains possible. Preserve run evidence and apply the documented gate.
+:::
 
+:::warning Common pitfalls
 - Rerunning the whole pipeline before reading job history evidence.
 - Trusting completed status while partition contents diverge.
 - Editing logic under pressure with no fixture test or backfill plan.
 - Appending corrections without deduplication on business keys.
 - Declaring victory on a green rerun without reconciliation sums.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Reconstruct run timelines from job history and orchestrator logs.
 - Reconcile partition contents against manifests and key checks.
 - Bisect stages using retained landing and cleaned outputs.
 - Repair by fault class with validated scratch backfills where needed.
+:::
 
 ## Summary
 

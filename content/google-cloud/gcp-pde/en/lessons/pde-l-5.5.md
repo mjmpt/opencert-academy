@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The platform receives four hundred alerts a week and the team reads none of them. A genuine deadline breach hides among flaky warnings, responders improvise because runbooks are stale, and consumers learn about incidents from their own dashboards. Leadership asks for failure awareness that works at 03:00: fewer, better alerts tied to consumer promises, severity tiers with response expectations, runbooks kept current by ownership, and post incident reviews that convert each failure into a permanent prevention.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,71 @@ Running the first game day, the team delays the card file in test and watches de
 
 Measure detection by consumer impact prevented, not by alert count produced. Noise is awareness destroyed.
 
-## Common pitfalls
+:::predict A freshness alert fired three times during documented supplier timing variation, while a genuine missing 07:00 publish generated no notification; the runbook points to a retired dashboard. Which incident improvement should lead?
+Restore the runbook link and owner routing, tune the threshold to supplier variance, and add an absent-publish signal. Noise trained responders to ignore a channel, while missing notification shows a coverage gap. Fixing only noise or only the retired dashboard leaves one failure intact.
+:::
 
+```oca-lab
+{
+  "id": "pde55-alert-quality",
+  "type": "branch",
+  "title": "Restore useful failure signals",
+  "prompt": "A freshness alert fired three times during documented supplier variation. A real missing 07:00 publish generated no notification, and its runbook links to a retired dashboard.",
+  "start": "noise",
+  "nodes": {
+    "noise": {
+      "prompt": "Which improvement should the team make first?",
+      "choices": [
+        {
+          "label": "Raise every threshold substantially and leave routing unchanged.",
+          "verdict": "avoid",
+          "outcome": "The missing publish remains undetected.",
+          "explain": "Changing one noisy threshold does not cover absent success or repair stale response instructions."
+        },
+        {
+          "label": "Tune the alert to supplier variance, add absent-publish detection, and repair the runbook link and owner route.",
+          "verdict": "best",
+          "outcome": "Alerts become quieter and actionable.",
+          "explain": "The evidence shows noise, a coverage gap, and stale response guidance. Address all three with owners and deadline tests.",
+          "next": "review"
+        }
+      ]
+    },
+    "review": {
+      "prompt": "After the changes, what evidence demonstrates improved awareness?",
+      "choices": [
+        {
+          "label": "Track total alert count only and stop reviewing missed deadlines.",
+          "verdict": "avoid",
+          "outcome": "Lower volume can hide silent failures.",
+          "explain": "Alert count says little about whether consumer promises are detected."
+        },
+        {
+          "label": "Rehearse a missing publish and verify detection, owner acknowledgement, current runbook steps, and consumer notice timing.",
+          "verdict": "best",
+          "outcome": "Signal and response are tested end to end.",
+          "explain": "A game day checks whether the alert reaches the right person and supports a real action."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Alerting on every retry and threshold wobble without tuning.
 - Paging all teams for test and exploratory failures.
 - Keeping runbooks unowned until incidents expose their staleness.
 - Writing reviews that blame individuals instead of fixing systems.
 - Notifying responders while forgetting consumer communication duties.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive alerts from consumer promises and tune signal quality.
 - Tier severity by consequence with response and notice duties.
 - Maintain owned runbooks linked from every alert.
 - Convert incidents into system fixes through structured reviews.
+:::
 
 ## Summary
 

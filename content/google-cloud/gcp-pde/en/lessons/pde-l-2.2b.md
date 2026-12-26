@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A streaming service counts concurrent viewers per programme every minute for a live operations dashboard. Events arrive from phones with clock skew, some arrive minutes late after tunnels, and a weekend marathon triples volume. The first prototype grouped by arrival minute and produced counts that jumped whenever late events landed. The engineer must rebuild the aggregations around event time, with windows, watermarks, and triggers chosen to match how late the business accepts corrections.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,24 @@ Instrumenting the rebuilt counter, the team routes beyond lateness events to a l
 
 Translate each business clause into one of these four rows. A missing row means a missing setting in the design.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Bucketing by processing time for metrics about when events happened.
 - Using tumbling windows for a rolling average question.
 - Setting allowed lateness to zero on skewed device clocks.
 - Emitting late panes in appending mode to a dashboard that expects replacement.
 - Dropping very late data with no side output or alert.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Bucket by event time when correctness under lateness matters.
 - Translate rolling, tumbling, and session wording into window types.
 - Size allowed lateness from measured delay, beyond p99 if needed.
 - Match trigger firings and accumulation mode to provisional then corrected panes.
+:::
+
+:::predict A daily invoice feed has 3 percent malformed rows after a supplier added an optional field; the accepted rows reconcile, but the job reports row errors. Should operations rerun the whole feed unchanged or isolate rejects and validate the schema change?
+Keep the immutable input, route malformed records to a dated reject set, review the new field against the contract, then replay the corrected partition idempotently. Repeating unchanged input would reproduce the same errors and risks duplicate effects.
+:::
 
 ## Summary
 

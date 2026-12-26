@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The churn model launches successfully, then quietly decays. A partner changes a code meaning, feature distributions shift after a pricing change, and support tickets revealing false alarms never reach the training set. Retraining happens when someone remembers, with notebook steps nobody can rerun. The ML platform lead asks data engineering to industrialise the loop: pipeline based preprocessing and training, drift monitoring tied to retraining triggers, and a governed path for feedback labels into the next dataset version.
+:::
+
+:::predict After a pricing change, feature distributions move sharply, but delayed outcome labels are not yet available and the last labeled evaluation remains within its agreed range. What is the responsible next action?
+Investigate the distribution shift and data pipeline, alert owners, and wait for validated labels before claiming accuracy decay or triggering an unreviewed retrain. Drift is a useful signal, but it does not by itself prove degraded outcomes.
+:::
 
 ## What you need to know
 
@@ -78,20 +82,20 @@ Shadowing the weekly churn candidate for three days, the team finds prediction d
 
 Treat the model lifecycle as a data pipeline with extra steps. Every manual notebook step is an operational risk.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Retraining from local notebooks with no tracked dataset version.
 - Monitoring server health while feature distributions drift silently.
 - Feeding raw production feedback into labels without provenance checks.
 - Retraining on every row so behaviour churns without evaluation.
 - Promoting candidates with no comparison against the incumbent.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Automate preparation and training as tracked pipelines.
 - Monitor feature and prediction drift with threshold alerts.
 - Govern feedback labels with provenance and audit sampling.
 - Trigger retraining from schedules and drift, compare candidates, keep rollback ready.
+:::
 
 ## Summary
 

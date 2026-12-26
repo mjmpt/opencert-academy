@@ -1,14 +1,37 @@
 ---
 id: pde-l-5.4
 exam: gcp-pde
+exam_version: standard exam guide v4.2 (version taken from the PDF title; no date printed)
+objective_ids:
+- pde-5.4
 lang: ja
-title: "データプロセス監視: メトリクス、ログ、アラート設計"
-summary: "データの約束を先に、インフラ健全性を次に監視してください。欠けたデータには、不足成功へのアラートが必要です。構造化実行ログにより、ゲートはアラート可能で監査可能になります。新鮮さバーンレートアラートは、期限違反前に警告します。文脈付き所有ルーティングにより、アラート疲労が防がれます。"
+title: 'データプロセス監視: メトリクス、ログ、アラート設計'
+summary: データの約束を先に、インフラ健全性を次に監視してください。欠けたデータには、不足成功へのアラートが必要です。構造化実行ログにより、ゲートはアラート可能で監査可能になります。新鮮さバーンレートアラートは、期限違反前に警告します。文脈付き所有ルーティングにより、アラート疲労が防がれます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/monitoring/docs/monitoring-overview
+  title: Cloud Monitoring overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Monitoring
+- url: https://cloud.google.com/logging/docs/overview
+  title: Cloud Logging overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Logging
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 収益パイプラインが6時間静かに失敗します。ワーカーは健全に留まっていたため、ジョブはインフラダッシュボードで緑を示し、一方でデータは着地せず、財務部門は昨日の数値を今日のものとして提示しました。オンコールエンジニアはCFOから失敗を知ります。プラットフォームリーダーは、データの約束を中心に監視を設計しなければなりません。パイプラインごとの新鮮さと完全性メトリクス、品質ゲート向けログベースシグナル、欠けたデータアラート、汎用インフラアラームではなくランブックリンク付きで所有チームに届く通知ルーティングです。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,20 +88,71 @@ ORDER BY minutes_since_success DESC
 
 すべての約束について、それを証明するメトリクスと、証明が止まったときに発火するアラートを名指してください。監視されていない約束は希望です。
 
-## よくある落とし穴
+:::predict worker dashboardは正常表示ですが、07:00のpartitionは公開されておらず、最終成功から96分経過しています。supplierの通常到着時刻は05:20から05:50です。この証拠に最も適したmonitoring対応は何ですか？
+supplierの到着状況を踏まえた猶予時間を設け、07:00の約束に対するfreshnessまたは成功欠落のalertを作成して、pipeline ownerに通知します。workerの正常性はpublishの証明にはなりません。source到着とrun記録を確認し、supplierの遅延か後続処理の停滞かを判別します。
+:::
 
+```oca-lab
+{
+  "id": "pde54-freshness-signal",
+  "type": "branch",
+  "title": "data publishの欠落を検出する",
+  "prompt": "07:00時点で期待するpartitionがありません。worker healthは正常表示で、最終成功から96分経過しています。supplierの通常到着時刻は05:20から05:50です。",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "チームは何をalertすべきですか？",
+      "choices": [
+        {
+          "label": "worker CPUが80%を超えたらpageし、CPUが正常なら健全と判断する。",
+          "verdict": "avoid",
+          "outcome": "インフラの健全性が、出力の欠落を覆い隠します。",
+          "explain": "sourceがない場合やscheduleが失敗した場合でも、CPUは正常なことがあります。partitionがpublishされたかは分かりません。"
+        },
+        {
+          "label": "supplierの到着状況を考慮した猶予を設け、期限までのpublish成功欠落をalertする。",
+          "verdict": "best",
+          "outcome": "通常のばらつきでpageせず、応答のない状態を検出できます。",
+          "explain": "freshnessと成功欠落の証拠は、07:00の約束を直接表しています。",
+          "next": "classify"
+        }
+      ]
+    },
+    "classify": {
+      "prompt": "sourceは05:42に到着しましたが、06:50時点でpartitionがありません。alertはどこに送るべきですか？",
+      "choices": [
+        {
+          "label": "「pipeline unhealthy」とだけ書き、すべてのengineering channelへ送る。",
+          "verdict": "avoid",
+          "outcome": "対応可能なownerを示さないまま通知ノイズが増えます。",
+          "explain": "広範な通知には文脈がなく、到着と処理のどちらが遅れているか分かりません。"
+        },
+        {
+          "label": "logical date、最終成功、run ID、runbook linkを添えてpipeline ownerに送る。",
+          "verdict": "best",
+          "outcome": "ownerは、後続処理の遅延とsourceの到着遅れを区別できます。",
+          "explain": "到着時刻は通常の範囲内でした。証拠と次の診断手順を含めます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - データ着地が止まる間、ワーカー健全性にアラートすること。
 - 欠けたデータ検出なしにイベントを監視すること。
 - アラートが確実にフィルターできないフリーテキストをログすること。
 - 所有チームルーティングなしに全員へアラートを放送すること。
 - サプライヤーばらつき猶予ウィンドウなしに新鮮さしきい値を設定すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 新鮮さ、完全性、ゲート約束からメトリクスを導出する。
 - スケジュール許容を超えた欠けた成功に明示的にアラートする。
 - ログベースメトリクスに供給する構造化実行ログを出す。
 - ダッシュボードとランブックリンク付きで、ティア付きアラートを所有者へ送る。
+:::
 
 ## まとめ
 

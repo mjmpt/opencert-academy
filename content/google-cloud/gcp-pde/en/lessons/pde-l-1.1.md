@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retail analytics team stores a nightly extract of customer orders in Cloud Storage, transforms it with a Dataflow pipeline, and loads the result into BigQuery. During a security review the auditor finds that the pipeline runs with a broad project role, the storage bucket can be reached from any network, and three former contractors still hold read access. The lead data engineer must redesign access so each workload can do only its own job, sensitive projects sit behind a network perimeter, and nobody works through a personal account. The redesign must keep the nightly job running, because stores open on those numbers at 06:00.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,24 @@ In the following week the engineer runs a first review comparing bindings agains
 
 Read a stem in this order: identify the actor, then the resource, then the path. Most wrong options fix only one of the three layers while the stem describes a failure in another.
 
-## Common pitfalls
+:::predict An analyst can query the production orders dataset, but the access review shows the role was inherited from a project-wide group. The analyst only needs a daily aggregate in one dataset. What is the smallest defensible change?
+Remove the analyst from the broad group if no other work requires it, then grant a narrowly scoped dataset role that supports the aggregate task. Confirm the effective permissions and record the owner and review date. The successful query proves the current path works, not that project-wide access is justified. Preserve required service identities and test the reporting workflow after narrowing access.
+:::
 
+:::warning Common pitfalls
 - Running production pipelines under a developer personal account because the job was launched from a laptop.
 - Granting a primitive project role when a dataset or bucket role would complete the job.
 - Treating a service perimeter as encryption, or treating encryption as access control.
 - Downloading service account keys for a workload that runs on Google Cloud and could use attached identity.
 - Adding a project to a perimeter without testing legitimate ingress paths, then breaking partner feeds.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the narrowest role and resource scope that still lets the workload finish.
 - Distinguish identity decisions in IAM from exfiltration controls in VPC Service Controls.
 - Prefer attached workload identity over downloaded keys for jobs running on Google Cloud.
 - Use conditions and access reviews to stop privilege accumulating over time.
+:::
 
 ## Summary
 

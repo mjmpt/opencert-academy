@@ -1,14 +1,37 @@
 ---
 id: pde-l-5.1b
 exam: gcp-pde
+exam_version: standard exam guide v4.2 (version taken from the PDF title; no date printed)
+objective_ids:
+- pde-5.1
 lang: ja
-title: "BigQueryとストレージ支出の制御: スロット、スキャンバイト数、ライフサイクル"
-summary: "オンデマンド支出はバイト数に従い、エディション支出はスロットに従います。ジョブ履歴は無駄を順位付けするため、修正は高くつく少数を狙えます。提供集計は閲覧者ごとではなく一度だけ支払います。ライフサイクルと有効期限により、ストレージの静かな蓄積が止まります。容量は無駄除去後に調整し、決して前に調整しません。"
+title: 'BigQueryとストレージ支出の制御: スロット、スキャンバイト数、ライフサイクル'
+summary: オンデマンド支出はバイト数に従い、エディション支出はスロットに従います。ジョブ履歴は無駄を順位付けするため、修正は高くつく少数を狙えます。提供集計は閲覧者ごとではなく一度だけ支払います。ライフサイクルと有効期限により、ストレージの静かな蓄積が止まります。容量は無駄除去後に調整し、決して前に調整しません。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/slots
+  title: Understand slots in BigQuery (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - slot
+- url: https://cloud.google.com/bigquery/docs/best-practices-costs
+  title: Estimate and control costs in BigQuery (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - cost
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ウェアハウス請求は四半期で倍増しますが、新しいデータソースはありません。調査により、時間ごとに全履歴をスキャンするスケジュールクエリ、同じ広いテーブルを日次抽出するダッシュボード、1年間熱ストレージ料金で中間データを保持するレイクバケットが示されます。プラットフォームリーダーは、容量ベースエディション向けスロット管理、ジョブ履歴で駆動されるクエリ修正、繰り返しクエリ向け提供集計、スケジュールどおりストレージを低温化または削除するライフサイクルルールで、支出を制御下に戻さなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -66,20 +89,71 @@ LIMIT 10
 
 先に順位付けし、上位違反者を直し、次に残ったもの向けに容量を調整してください。その順序を逆にすると、無駄がコミットメントに固定されます。
 
-## よくある落とし穴
+:::predict BigQueryのコストが41%増加し、view変更後にスケジュール済みdashboard queryあたりのbytesが2倍になりました。slot utilizationは55%未満のままで、storageの増加は3%だけです。最初に何を調査すべきですか？
+変更されたviewとquery planを調べ、繰り返しスキャンが発生していないか確認します。slotの逼迫やstorage増加より、queryあたりのbytesのほうが強い証拠です。出力の同等性を確認したうえでserving aggregateを検討し、bytes billedと鮮度を測定します。
+:::
 
+```oca-lab
+{
+  "id": "pde51b-query-cost-investigation",
+  "type": "branch",
+  "title": "queryコスト増加の調査",
+  "prompt": "BigQueryのコストが41%増加しました。view変更後、スケジュール済みdashboard queryあたりのbytesは2倍です。slot utilizationは55%未満で、storageの増加は3%です。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "プラットフォームエンジニアは、まず何を調べるべきですか？",
+      "choices": [
+        {
+          "label": "変更されたviewとquery planを比較し、スキャンの繰り返しや対象範囲の拡大を確認する。",
+          "verdict": "best",
+          "outcome": "測定された最も強いコスト要因に沿って調査できます。",
+          "explain": "view変更後にスケジュール済みqueryあたりのbytesが2倍になりました。一方、slot使用量とstorageの変化は小さいです。",
+          "next": "remedy"
+        },
+        {
+          "label": "query履歴を調べる前にslot reservationを増やす。",
+          "verdict": "avoid",
+          "outcome": "queryがbytesを無駄に使い続けたまま、容量コストが増えるおそれがあります。",
+          "explain": "slot utilizationは55%未満です。証拠が示すのは容量不足ではなく、スキャンされるbytesの問題です。"
+        }
+      ]
+    },
+    "remedy": {
+      "prompt": "viewがdashboardの更新ごとにraw historyを繰り返しスキャンしています。次にチームが評価すべきことは何ですか？",
+      "choices": [
+        {
+          "label": "スキャン対象を減らすため、古いsource partitionを直ちに削除する。",
+          "verdict": "avoid",
+          "outcome": "viewの設計を直さずに、必要な履歴データを失うおそれがあります。",
+          "explain": "保持期間の変更には承認済みのデータ要件が必要です。まず確認されたqueryの悪化を修正し、効果を測定します。"
+        },
+        {
+          "label": "serving aggregateを試し、出力の同等性と鮮度を確認してからbytes billedを測定する。",
+          "verdict": "best",
+          "outcome": "鮮度を確認しながら、繰り返される処理を測定可能な形で減らせます。",
+          "explain": "更新動作がdashboardの鮮度要件を満たすなら、serving aggregateでraw dataの繰り返しスキャンを避けられます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - フルスキャン無駄を取り除く前に、より大きな予約を買うこと。
 - 後続ウィンドウ向けに、スケジュールクエリがフル履歴をスキャンさせること。
 - ダッシュボード閲覧者ごとに元の履歴を日次再集計すること。
 - 有効期限なしにスクラッチテーブルと中間データを保持すること。
 - ジョブごとの前後バイト数なしに節約を報告すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 料金モデルを特定し、次に一致するレバーを引く。
 - INFORMATION_SCHEMAから、バイト数とスロットでジョブを順位付けする。
 - 繰り返しクエリを提供集計に具体化する。
 - ライフサイクルルールでクラスごとにストレージを期限切れ、低温化する。
+:::
 
 ## まとめ
 

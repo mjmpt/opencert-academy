@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An orders pipeline reloads the full table every night because nobody trusts incremental loads. At half a terabyte and growing, the nightly window no longer fits, and finance keeps asking why yesterday numbers change when history is rewritten. The engineer must design an incremental pattern with a reliable watermark column, a schema contract that survives source changes, and a backfill procedure that can repair a bad week without reloading three years. The plan has to convince both the source team and the warehouse team.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,24 @@ Adding boundary checks to the orders feed, the landing job quarantines records m
 
 Planning questions reward designs that stay correct as data grows and sources change. Static one night designs decay.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Using a timestamp watermark with no overlap for late commits.
 - Letting autodetect redefine production schemas silently.
 - Partitioning by ingestion time while queries filter by event date.
 - Building a pipeline that cannot rerun a date range idempotently.
 - Rewriting closed finance periods during a routine backfill.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose CDC or watermark plus overlap for incremental detection.
 - Version schema contracts and validate at the ingest boundary.
 - Partition by the date queries filter and retention expires on.
 - Design ranged, idempotent backfills with a correction horizon.
+:::
+
+:::predict The source transaction log shows a commit at 02:14 with updated_at 01:58, earlier than the pipeline’s saved 02:00 watermark; the nightly run omitted that row, while its key is stable. What change prevents this late commit from being lost on future runs?
+Read an overlapping window behind the saved timestamp and merge or deduplicate by the stable key. The commit arrived after the strict cutoff despite carrying an earlier update timestamp, so a strict greater-than watermark repeats the omission. A bounded overlap catches it, and key-based merge makes the replay safe.
+:::
 
 ## Summary
 

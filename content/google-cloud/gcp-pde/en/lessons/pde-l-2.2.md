@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer lands point of sale files in Cloud Storage every night and needs a cleaned, joined sales table by morning. The team debates two engines: a Dataflow batch job written in Beam, or a Spark job on a managed cluster. Both can do the work. The lead engineer must weigh code style, cluster operations, existing team skills, and the shape of the transforms, then build the chosen pipeline with tests and a rerun path for bad files.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,71 @@ The retailer builds fixtures from anonymised historical files including the malf
 
 Match the engine to skills and code already owned. Power without operators is a liability in the stem and in production.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde-pde-batch-480gb-rerun",
+  "type": "branch",
+  "title": "Choose a reliable batch repair path",
+  "prompt": "Daily 480 GB ledger feed, Dataflow skills available, no Spark dependency, dated idempotent output.",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "Daily 480 GB ledger feed, Dataflow skills available, no Spark dependency, dated idempotent output.",
+      "choices": [
+        {
+          "label": "Start a streaming job and append all records into the existing table until totals look right.",
+          "verdict": "avoid",
+          "outcome": "Evidence remains unresolved",
+          "explain": "The source is a daily batch and append retries can duplicate records. Streaming adds latency and complexity without evidence of a latency requirement."
+        },
+        {
+          "label": "Run a parameterized Dataflow batch for the affected date, quarantine invalid rows, and replace that date partition after count reconciliation.",
+          "verdict": "best",
+          "outcome": "Controlled repair selected",
+          "explain": "The dated file is batch sized and the team has no Spark estate to preserve. Partition replacement makes retry bounded and auditable.",
+          "next": "repair"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "The first partition reconciles except for 240 malformed records. What is the next action?",
+      "choices": [
+        {
+          "label": "Keep the immutable source, inspect the reject set against the schema contract, correct the mapping, and replay the date idempotently.",
+          "verdict": "best",
+          "outcome": "Verification protects release",
+          "explain": "The discrepancy is isolated to malformed rows. Contract review and a repeatable partition write repair the specific date without hiding rejects."
+        },
+        {
+          "label": "Mark the run complete because the main output loaded and discard the reject details.",
+          "verdict": "avoid",
+          "outcome": "Release evidence is insufficient",
+          "explain": "A successful job status does not make the finance feed complete. Discarding row-level evidence prevents reconciliation and diagnosis."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Choosing Spark when nobody on the team has run Spark clusters.
 - Crashing the whole nightly job on one malformed file row.
 - Rerunning by appending a fresh copy instead of overwriting the date slice.
 - Landing thousands of tiny files and blaming the warehouse for slow reads.
 - Doing relational joins in per record code when warehouse SQL would be simpler.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Dataflow or managed Spark to skills, code, and operations appetite.
 - Split parsing and enrichment from relational transforms by shape.
 - Parameterize runs by business date with idempotent slice writes.
 - Quarantine rejects with reasons instead of dropping or crashing.
+:::
+
+:::predict A daily 480 GB file lands in Cloud Storage, the team has no Spark libraries to preserve, and finance accepts a morning result rather than sub-minute latency; a retry must not duplicate yesterday’s output. Which processing plan best fits?
+Use a parameterized Dataflow batch pipeline over the landed file, validate and quarantine rejected rows, and write idempotently by date partition. The evidence favors managed batch transforms, not low-latency streaming or a Spark cluster retained only for familiarity.
+:::
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A payments data team promises finance a reconciled revenue table by 07:00 every day. Three sources feed the pipeline and each fails differently: a card processor file arrives late twice a month, a database extract dies when the source hits its quota, and a sudden volume spike overwhelms the streaming loader. Finance does not need a perfect pipeline. It needs a predictable one, with a stated freshness target, a completeness check before numbers are published, and a clear signal when the promise will be missed so nobody presents stale revenue as current.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,71 @@ Instrumenting the budget, the engineer adds publish success and gate pass counte
 
 Reliability answers pair a prevention or buffering step with a detection step. Either half alone leaves the 07:00 promise exposed.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde12-quota-backpressure",
+  "type": "branch",
+  "title": "Protect the revenue pipeline during a quota incident",
+  "prompt": "At 06:10, the staged source manifest expects 120,000 rows. The stream is arriving at 1.4 times its normal peak, the loader reports quota exhaustion, and the oldest unacknowledged message age has risen from 20 seconds to 11 minutes. Choose an immediate response, then decide when to resume normal intake.",
+  "start": "capacity",
+  "nodes": {
+    "capacity": {
+      "prompt": "Given the measured burst, quota errors, and growing message age, what should the on call engineer do first?",
+      "choices": [
+        {
+          "label": "Check the applicable project and regional quota, buffer excess work, and use bounded backoff while assessing a justified quota increase.",
+          "next": "publish",
+          "verdict": "best",
+          "outcome": "The burst is contained while capacity evidence is gathered",
+          "explain": "The quota errors identify a capacity limit, and the growing message age shows the backlog is not draining. Buffering and bounded retries limit further pressure while the operator checks the specific quota and sustainable consumer rate."
+        },
+        {
+          "label": "Increase retry frequency and add workers immediately, without checking the quota or buffering the burst.",
+          "verdict": "avoid",
+          "outcome": "The retry storm can deepen the backlog",
+          "explain": "More workers or faster retries can send more requests into a quota that is already exhausted. The evidence calls for controlled intake and a quota check before increasing demand."
+        }
+      ]
+    },
+    "publish": {
+      "prompt": "The backlog is draining after the quota response. The staged manifest still expects 120,000 rows, but reconciliation finds 119,960 rows. What should happen before the 07:00 finance table is published?",
+      "choices": [
+        {
+          "label": "Publish at 07:00 because the backlog is draining and the shortfall is small.",
+          "verdict": "avoid",
+          "outcome": "The table would violate its completeness contract",
+          "explain": "The contract requires reconciliation before publication, and the check found 40 missing rows. A small unexplained shortfall is still evidence that the required gate has not passed."
+        },
+        {
+          "label": "Hold publication, investigate or recover the missing rows within the bounded window, then publish only after reconciliation passes; alert finance if the deadline will be missed.",
+          "verdict": "best",
+          "outcome": "Finance receives reconciled data or a clear delay signal",
+          "explain": "The manifest and staged count disagree, so the quality gate is not satisfied. The contract provides the decision rule: recover and recheck, or hold the table and notify its consumer."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A Pub/Sub consumer normally completes in 20 seconds. During a partner maintenance window, its oldest unacknowledged message age rises to 11 minutes, while incoming volume is 1.4 times the normal peak and worker errors show quota exhaustion. What is the first capacity response?
+Treat quota exhaustion and the measured arrival burst as the leading explanation. Check the relevant quota and consumer concurrency, request an appropriate quota increase when justified, and apply bounded retries with backpressure while monitoring oldest-message age. Do not simply increase retry frequency: that can amplify load. Confirm data quality and downstream capacity before restoring the normal intake rate.
+:::
+
+:::warning Common pitfalls
 - Retrying immediately without backoff or jitter, which recreates the collision.
 - Retrying a non idempotent append and doubling the data.
 - Publishing curated tables before count reconciliation runs.
 - Discovering quota ceilings during the peak incident instead of during planning.
 - Dropping exhausted records silently instead of routing them to a visible holding area.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State freshness, volume, and completeness as a testable contract.
 - Pair retries with backoff, jitter, a budget, and idempotent sinks.
 - Use buffering and quota headroom to absorb bursts without cascading failure.
 - Gate publication on checks that match the cost of wrong numbers.
+:::
 
 ## Summary
 

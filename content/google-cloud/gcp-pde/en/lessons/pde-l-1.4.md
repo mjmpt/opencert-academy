@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A manufacturer runs its order database on premises and must move it to Google Cloud before the data center contract ends in four months. The order system cannot stop for more than a weekend, the database is 4 terabytes, and two reporting tools read tables that the migration team has never used. Before any tool is switched on, the lead engineer must inventory what exists, choose a transfer method that fits the size and the downtime budget, and identify which tables need special handling because a naive bulk copy would break them.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,24 @@ Profiling the manufacturer database with a week of change rate measurement shows
 
 Read the downtime and destination sentences first. They usually name the pattern before any product name appears.
 
-## Common pitfalls
+:::predict A legacy warehouse contains 4 TB, accepts writes around the clock, and allows a 20-minute read-only cutover. A one-time export is estimated to take 9 hours, while the target requires a final consistency check. Which transfer pattern best fits?
+Use an initial bulk load followed by ongoing change replication, then drain and verify changes inside the short cutover window. The nine-hour export can happen before the window, while replication keeps the target current. A bulk-only transfer cannot meet the downtime limit. Confirm schema compatibility, change capture coverage, and a rollback plan during assessment.
+:::
 
+:::warning Common pitfalls
 - Bulk copying a live database and switching readers with no delta plan.
 - Skipping the inventory of reports that read tables nobody planned for.
 - Ignoring sequences, large objects, and tables without keys until rehearsal.
 - Choosing continuous replication for a static archive that could bulk copy.
 - Measuring success by files moved instead of counts and checksums agreed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Inventory size, growth, dependencies, and downtime before choosing a method.
 - Match bulk transfer to stopped or small sources, replication to live ones.
 - Distinguish warehouse replication with Datastream from database migration to Cloud SQL.
 - Give every awkward object a handling rule from the inventory.
+:::
 
 ## Summary
 
