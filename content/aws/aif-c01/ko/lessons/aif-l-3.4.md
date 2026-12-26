@@ -1,14 +1,47 @@
 ---
 id: aif-l-3.4
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: ko
-title: "기반 모델 평가: 인간 검토, 벤치마크, Bedrock 평가 및 지표"
-summary: "휴먼 인 더 루프(human-in-the-loop) 검토, 벤치마크 데이터셋 및 Amazon Bedrock 평가를 통해 FM 출력을 평가하는 방법과 ROUGE, BLEU, BERTScore 및 LLM-as-a-judge가 측정하는 항목을 설명합니다."
+title: '기반 모델 평가: 인간 검토, 벤치마크, Bedrock 평가 및 지표'
+summary: 휴먼 인 더 루프(human-in-the-loop) 검토, 벤치마크 데이터셋 및 Amazon Bedrock 평가를 통해 FM 출력을 평가하는 방법과 ROUGE, BLEU, BERTScore 및 LLM-as-a-judge가 측정하는 항목을
+  설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+  - judge model
+  - human workers
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - rouge
+  - bertscore
+  - llm-as-a-judge
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 미디어 회사는 기반 모델을 사용하여 각 뉴스 기사 아래에 표시되는 짧은 요약을 작성하고 이를 독일어와 프랑스어로 번역하고자 합니다. 편집국장은 근거 없이는 승인하지 않겠다는 입장입니다. "요약이 정확하고 우리 어조에 맞으며 번역 품질도 우수하다는 점을 입증해야 기사를 게시할 수 있습니다." ML 엔지니어에게는 3개의 후보 모델과 2주의 시간이 주어졌습니다. 경영진이 신뢰할 수 있고, 모델이나 프롬프트가 바뀔 때마다 팀이 다시 실행할 수 있는 평가 계획이 필요합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -94,20 +127,70 @@ C      0.33     0.85       0.27     0.31     4.0                71%
 
 테스트 세트, 프롬프트 및 작업 설정은 저장됩니다. 팀이 프롬프트를 변경하거나 새 모델 버전이 출시되면 동일한 작업을 다시 실행하여 전환 전에 이 기준선과 비교합니다.
 
-## 흔한 실수
+:::predict ROUGE-L 점수가 가장 높다는 이유만으로 모델 A를 선택해야 하나요?
+근거: A의 ROUGE-L 점수는 0.41이고 B는 0.39입니다. B는 BERTScore 0.89, 심사자 정확성 점수 4.6, 편집자 승인율 92%로, A의 해당 수치인 0.90, 4.7, 94%에 가깝습니다. 먼저 사람 검토 표본에서 사실 오류가 0건이어야 한다는 기준을 포함해 정해진 통과 기준을 적용하세요. A와 B가 모두 통과한다면 측정된 품질 차이는 작고, B의 낮은 비용과 빠른 응답 시간이 팀이 밝힌 절충 기준에 부합합니다. 전환하기 전에 사람 검토 표본에 사실 오류가 없는지 확인하세요. ROUGE-L은 참조 문구와의 단어 겹침을 측정하므로, 이것만으로 정확성, 어조 또는 게시 적합성이 입증되지는 않습니다. 동일한 테스트 세트를 유지하고 모델이나 프롬프트가 바뀐 뒤 다시 실행하세요.
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "평가 결정 선택",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "모델 A는 ROUGE-L에서 0.02 앞서지만 두 후보의 심사자 점수와 편집자 승인율은 비슷합니다. 어떤 근거를 바탕으로 선택해야 하나요?",
+      "choices": [
+        {
+          "label": "ROUGE-L 값이 가장 높다는 이유만으로 A를 선택한다.",
+          "verdict": "avoid",
+          "outcome": "이 선택은 사람 검토와 다른 기준을 무시합니다.",
+          "explain": "ROUGE-L은 참조 문구와 단어 순서의 겹침을 측정합니다."
+        },
+        {
+          "label": "사람 검토의 사실 오류 기준을 확인하고 전체 지표를 비교한 뒤 비용과 속도를 고려한다.",
+          "verdict": "best",
+          "outcome": "이 결정은 팀의 품질 기준과 업무상 절충을 반영합니다.",
+          "explain": "단어 겹침만으로는 사실 정확성이나 내부 문체를 입증할 수 없습니다.",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "출시 전에 프롬프트가 바뀝니다. 팀은 회귀를 어떻게 점검해야 하나요?",
+      "choices": [
+        {
+          "label": "새롭고 더 쉬운 표본을 만들어 원점수를 비교한다.",
+          "verdict": "avoid",
+          "outcome": "이 비교로는 프롬프트 변경의 영향을 분리할 수 없습니다.",
+          "explain": "다른 표본을 사용하면 비교 기준이 달라집니다."
+        },
+        {
+          "label": "저장된 테스트 세트를 동일한 평가 설정으로 다시 실행하고 기준 결과와 비교한다.",
+          "verdict": "best",
+          "outcome": "새 프롬프트를 반복 가능한 근거로 비교할 수 있습니다.",
+          "explain": "데이터 세트와 설정을 그대로 유지해야 변경의 영향을 해석할 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **공개 벤치마크에만 의존하는 것**: 공개 벤치마크는 일반 능력을 보여줄 뿐 자사 콘텐츠와 스타일에서의 성능을 보여주지 않습니다.
 - **ROUGE나 BLEU를 절대적 진실로 여기는 것**: 이 지표들은 겹치는 단어 수를 세므로 올바른 바꿔 말하기나 사실 오류를 놓칩니다.
 - **인간 검토를 생략하는 것**: 어조, 민감성 및 미묘한 사실 오류는 최소한 표본에서라도 사람이 확인해야 합니다.
 - **LLM 심판 모델을 맹신하는 것**: 의존하기 전에 심판 모델의 점수를 인간 평가와 대조해 확인하십시오.
 - **한 번만 평가하는 것**: 모델, 프롬프트 또는 데이터가 변경될 때마다 평가를 다시 실행하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 시나리오에 따라 인간 평가, 벤치마크 데이터셋, 자동 지표 및 LLM-as-a-judge 중 적합한 방법을 선택합니다.
 - Amazon Bedrock 평가가 제공하는 프로그래밍 방식, 인간 기반, 심판 모델 및 RAG 평가를 설명합니다.
 - ROUGE는 요약, BLEU는 번역, BERTScore는 의미적 유사성과 연결합니다.
 - 단어 중복 기반 지표의 한계를 설명합니다.
+:::
 
 ## 요약
 

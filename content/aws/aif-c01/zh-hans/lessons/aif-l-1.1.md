@@ -1,14 +1,53 @@
 ---
 id: aif-l-1.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.1
 lang: zh-hans
-title: "AI、ML、深度学习、生成式 AI 与代理型 AI：核心术语"
-summary: "主要 AI 术语的层级关系，模型、算法、训练与推理的含义，数据与学习的类型，以及在 AWS 上运行推理的四种方式。"
+title: AI、ML、深度学习、生成式 AI 与代理型 AI：核心术语
+summary: 主要 AI 术语的层级关系，模型、算法、训练与推理的含义，数据与学习的类型，以及在 AWS 上运行推理的四种方式。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - agentic ai
+  - batch, real-time, asynchronous, serverless
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+  title: Deploy models for inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - asynchronous inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Serverless Inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - serverless inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+  title: Batch transform (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - batch transform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售银行的运营总监在每场供应商推介中都会听到“AI”、“ML”、“GenAI”和“代理（agents）”等词汇。她的办公桌上有三个面向下一个规划周期的项目申请。第一个是银行卡支付的欺诈评分，在客户于收银台等待时实时检查。第二个是起草客户邮件回复供客服人员审批的工具。第三个是一个助手，能够在对话结束后自主提高或降低客户的银行卡额度。在签字批准之前，她向云团队提交了一张工单：“请告诉我其中哪些是 AI、哪些是 ML、哪些是 GenAI，以及它们在生产环境中将如何运行。”本课程为云团队提供回答该工单所需的专业术语。
+:::
 
 ## 核心知识
 
@@ -106,22 +145,30 @@ Amazon SageMaker AI 文档中列出了四种主要部署选项，考试考查的
 
 团队在回复中补充了一句话：这三个项目都属于 AI；其中两个在某种程度上使用机器学习；只有第二个和第三个属于生成式 AI；只有第三个会自主采取行动。这一顺序也对应风险等级：自主性越高，所需的控制措施就越严格。
 
-## 常见误区
+### 案例解析：将每项请求界定为一项运营决策
 
+主任提出的三项请求，在输出生成后的处理方式上各不相同。对于欺诈评分，要明确结账时可用的输入、决策截止时间，以及银行之后能够确认的结果标签。即使离线评分看起来很好，如果模型在收银决策之后才返回，运营上仍不适用。对于邮件草稿，要明确哪些政策文档可以作为上下文提供，以及客服人员发送前要进行哪些审核。对于银行卡额度请求，要列出每项拟议的工具操作、授权边界，以及变更财务信息前必须完成的审批。这些细节能把宽泛的标签转化为生产环境说明：数据、推理时机、责任人和错误后果。同一种模型类型，在仅提供建议时与系统能够根据其输出采取行动时，风险可能不同。请团队记录如何使用未参与训练的数据评估质量，以及上线后如何识别故障。只有当术语定义能够预示系统的行为和运营控制时，这类定义才有用。
+
+:::predict 银行请求在结账时提供银行卡欺诈评分、生成供客服审核的邮件回复草稿，并提供一个可在聊天后更改银行卡额度的助手；云团队应如何分类并约束这些应用？
+将欺诈评分归类为用于低延迟预测的监督式 ML，将回复草稿归类为需要人工审核的 GenAI，将额度变更助手归类为 agentic AI。由于助手能够调用操作工具，因此每项拟议的额度变更都必须经过审批关卡并留下审计记录。
+:::
+
+:::warning 常见误区
 - **把所有 AI 项目都称为“GenAI”。** 欺诈评分或需求预测属于传统 ML，GenAI 专注于创建新内容。
 - **混淆训练与推理。** 训练用于构建模型，推理用于使用模型，两者的成本和扩展决策各不相同。
 - **为夜间作业选择实时终端节点。** 批量转换可以对整个数据集进行评分，无需让终端节点持续运行。
 - **期望无服务器推理没有冷启动。** 它会在空闲时缩容至零，因此空闲后的第一个请求可能会较慢。
 - **将无标签数据直接用于监督学习任务。** 监督学习要求每个训练样本都有正确答案。如果没有标签，需要先进行标注或改用无监督方法。
 - **将高训练准确率误认为成功。** 必须在留出数据上检查模型性能，以发现过拟合问题。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将 AI、ML、深度学习、GenAI 和代理型 AI 按正确层级排序，并能根据简短描述加以区分。
 - 定义模型、算法、训练、推理、过拟合、欠拟合、偏差与公平性。
 - 将数据分类为有标签或无标签、结构化或非结构化，并识别表格、时间序列、图像和文本数据。
 - 将问题匹配到监督学习、无监督学习或强化学习。
 - 根据延迟、流量模式和负载大小选择实时、无服务器、异步或批量推理。
+:::
 
 ## 总结
 

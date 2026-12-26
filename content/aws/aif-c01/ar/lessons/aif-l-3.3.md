@@ -1,14 +1,57 @@
 ---
-id: "aif-l-3.3"
-exam: "aif-c01"
-lang: "ar"
-title: "تدريب النماذج التأسيسية وضبطها الدقيق وإعداد البيانات"
-summary: "التدريب المسبق، والضبط الدقيق، والتدريب المسبق المستمر، والتقطير والضبط الدقيق بالتعزيز، وطرق الضبط الدقيق (ضبط التعليمات، وتكييف المجال، والتعلم بالنقل)، وكيفية تنسيق البيانات وحوكمتها وتحديد حجمها ووسمها، بما في ذلك RLHF."
+id: aif-l-3.3
+exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.3
+lang: ar
+title: تدريب النماذج التأسيسية وضبطها الدقيق وإعداد البيانات
+summary: التدريب المسبق، والضبط الدقيق، والتدريب المسبق المستمر، والتقطير والضبط الدقيق بالتعزيز، وطرق الضبط الدقيق (ضبط التعليمات، وتكييف المجال،
+  والتعلم بالنقل)، وكيفية تنسيق البيانات وحوكمتها وتحديد حجمها ووسمها، بما في ذلك RLHF.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - fine-tuning
+  - reinforcement fine-tuning
+  - distillation
+  - labeled
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Model distillation (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html
+  title: Train a model with Amazon SageMaker AI
+  checked: 2026-11-24
+  expect:
+  - training
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - instruction tuning
+  - transfer learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 تستخدم شركة محاماة نموذجا تأسيسيا عاما لصياغة المسودات الأولى لرسائل العملاء. يعجب الشركاء بالسرعة لكنهم غير راضين عن النتيجة: فالرسائل لا تتبع هيكل الشركة، وتستخدم الإملاء الأمريكي مع العملاء البريطانيين، وتغفل التحفظات القياسية الخاصة بالشركة. ويساعد التلقين بأمثلة طويلة لكنه يجعل كل استدعاء بطيئا ومكلفا. تقترح قائدة إدارة المعرفة تخصيص نموذج وتطلب من فريق تقنية المعلومات خطة: "أي نوع من التدريب نحتاج، وما البيانات التي يجب إعدادها، وما الحوكمة المطبقة، علما بأن البيانات هي مراسلات عملاء؟"
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -64,27 +107,27 @@ summary: "التدريب المسبق، والضبط الدقيق، والتدر
 يكتب فريق تقنية المعلومات خطة التخصيص.
 
 ```text
-Letter drafting model: customization plan (KM-77)
+نموذج صياغة الخطابات: خطة التخصيص (KM-77)
 
-Goal        Letters in firm structure, British spelling, standard caveats
-Method      Supervised fine-tuning (instruction tuning) on a Bedrock base model
-Why not     Continued pre-training: problem is style and format, not domain knowledge
-            RAG: caveats and structure are behavior; RAG is kept for case facts later
+الهدف        خطابات ببنية الشركة وتهجئة بريطانية وتحفظات معيارية
+الطريقة      ضبط دقيق إشرافي (ضبط التعليمات) على نموذج Bedrock أساسي
+سبب عدم الاختيار     مواصلة التدريب المسبق: المشكلة أسلوب وتنسيق، لا معرفة المجال
+            RAG: التحفظات والبنية سلوك؛ يُحتفظ بـ RAG لاسترجاع وقائع القضايا لاحقًا
 
-Data
-  Source      12,000 sent letters (2022-2026), DMS export
-  Curation    keep partner-approved letters only -> 3,100
-              drop duplicates and superseded templates -> 2,400
-  Governance  client names, addresses, case numbers masked by script + manual check
-              legal sign-off on use of correspondence for training
-              training bucket encrypted with KMS, access: 3 named engineers
-  Format      JSONL, one record per line: {"prompt": "...", "completion": "..."}
-  Labels      prompt = instruction written by associates; completion = approved letter
-  Balance     8 letter types, 250 to 350 examples each
-  Split       2,000 train / 200 validation / 200 test (test kept untouched)
+البيانات
+  المصدر      12,000 خطاب مرسل (2022-2026)، تصدير DMS
+  الانتقاء    الاحتفاظ بالخطابات المعتمدة من الشركاء فقط -> 3,100
+              حذف النسخ المكررة والقوالب المستبدلة -> 2,400
+  الحوكمة  إخفاء أسماء العملاء وعناوينهم وأرقام القضايا بنص برمجي + فحص يدوي
+              موافقة الشؤون القانونية على استخدام المراسلات للتدريب
+              حاوية التدريب مشفرة بـ KMS، والوصول متاح لـ 3 مهندسين محددين
+  التنسيق      JSONL، سجل واحد في كل سطر: {"prompt": "...", "completion": "..."}
+  التسميات      prompt = تعليمات كتبها المساعدون؛ completion = خطاب معتمد
+  التوازن     8 أنواع من الخطابات، 250 إلى 350 مثالًا لكل نوع
+  التقسيم       2,000 تدريب / 200 تحقق / 200 اختبار (تُترك مجموعة الاختبار دون تغيير)
 
-Evaluation   partners grade 100 test letters: structure, spelling, caveats, accuracy
-Deployment   custom model; inference capacity per Bedrock rules for custom models
+التقييم   يقيّم الشركاء 100 خطاب اختبار: البنية والتهجئة والتحفظات والدقة
+النشر   نموذج مخصص؛ سعة الاستدلال وفق قواعد Bedrock للنماذج المخصصة
 ```
 
 ### شكل سجل تدريب واحد
@@ -101,20 +144,24 @@ Deployment   custom model; inference capacity per Bedrock rules for custom model
 
 بعد الضبط الدقيق، اتبعت 91 رسالة من أصل 100 رسالة اختبار هيكل الشركة وتضمنت التحفظات الصحيحة، مقارنة بـ 54 رسالة في النموذج الأساسي مع مطالبة قصيرة. كما أصبحت المطالبات أقصر بكثير لأن الأسلوب لم يعد بحاجة إلى أمثلة طويلة في كل استدعاء، مما خفض رموز الإدخال لكل رسالة.
 
-## الأخطاء الشائعة
+:::predict هل ينبغي لفريق مكتب المحاماة ضبط نموذجه بدقة كي يتذكر المواعيد النهائية الحالية للإيداع؟
+الدليل: تعلّم الأمثلة المقترحة بنية الخطاب ومواضع التحفظات، بينما يتعامل المكتب أيضًا مع تفاصيل القضايا المتغيرة والمواعيد القانونية. احتفظ بالحقائق المتغيرة في مصدر استرجاع معتمد أو في سياق قضية خضع للمراجعة، واستخدم الضبط الدقيق فقط لتعزيز سلوكيات الاستجابة المستقرة مثل البنية والأسلوب. قبل التدريب، تحقق من أن كل مثال مأذون به، وحديث بالنسبة إلى السلوك المراد تعليمه، وموسوم على نحو صحيح، وممثل لأنواع الخطابات. احتفظ بأمثلة منفصلة للتقييم. بعد التدريب، قارن النموذج المضبوط بالنموذج الأساسي باستخدام الموجّهات نفسها ومعايير المراجعة ذاتها. لا تثبت الدرجة المرتفعة في أمثلة التدريب أن النموذج سيتعامل مع مسألة جديدة على نحو صحيح. يظل موظفو الشؤون القانونية مسؤولين عن مراجعة الادعاءات الجوهرية قبل إرسال الخطاب.
+:::
 
+:::warning الأخطاء الشائعة
 - **استخدام الضبط الدقيق لإضافة حقائق متغيرة.** تتغير القوانين وتفاصيل القضايا؛ استخدم RAG للحقائق والضبط الدقيق للسلوك.
 - **التدريب على بيانات غير مراجعة.** ينسخ النموذج الأخطاء والقوالب القديمة. نسق البيانات أولا.
 - **تجاوز الحوكمة.** تحتاج بيانات العملاء أو البيانات الشخصية في مجموعات التدريب إلى أساس قانوني وحجب وضبط للوصول.
 - **الأمثلة غير المتوازنة.** النموذج المدرب في معظمه على نوع واحد من الرسائل يؤدي أداء ضعيفا في الأنواع الأخرى.
 - **الخلط بين التدريب المسبق المستمر والضبط الدقيق.** يستخدم التدريب المسبق المستمر نصوصا تخصصية غير موسومة، بينما يستخدم الضبط الدقيق أزواجا موسومة من المطالبة والاستجابة.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - التمييز بين التدريب المسبق والضبط الدقيق والتدريب المسبق المستمر والتقطير.
 - وصف ضبط التعليمات وتكييف المجال والتعلم بالنقل.
 - شرح إعداد البيانات: التنسيق، والحوكمة، والحجم، والوسم، والتمثيل.
 - وصف RLHF ولماذا يوائم النماذج مع التفضيلات البشرية.
+:::
 
 ## الملخص
 

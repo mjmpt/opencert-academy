@@ -1,14 +1,59 @@
 ---
 id: aif-l-5.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-5.1
 lang: ja
-title: "セキュアなデータエンジニアリング、データリネージ、およびグラウンディング: 出所証明、プライバシー、ハルシネーション対策"
-summary: "AI データの出所を文書化する方法（データリネージ、カタログ化、出典引用、モデルカード）、セキュアなデータエンジニアリングのベストプラクティス（品質、プライバシー強化技術、アクセス制御、完全性）、および RAG、検証、信頼度スコアによるハルシネーション検出とグラウンディングを解説します。"
+title: 'セキュアなデータエンジニアリング、データリネージ、およびグラウンディング: 出所証明、プライバシー、ハルシネーション対策'
+summary: AI データの出所を文書化する方法（データリネージ、カタログ化、出典引用、モデルカード）、セキュアなデータエンジニアリングのベストプラクティス（品質、プライバシー強化技術、アクセス制御、完全性）、および RAG、検証、信頼度スコアによるハルシネーション検出とグラウンディングを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/catalog-and-crawler.html
+  title: AWS Glue Data Catalog
+  checked: 2026-11-24
+  expect:
+  - data catalog
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: 2026-11-24
+  expect:
+  - lake formation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-11-24
+  expect:
+  - model cards
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Contextual grounding check (Amazon Bedrock Guardrails)
+  checked: 2026-11-24
+  expect:
+  - contextual grounding
+  - grounding score
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/how-pii.html
+  title: Detecting PII entities (Amazon Comprehend)
+  checked: 2026-11-24
+  expect:
+  - pii
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html
+  title: AIF-C01 exam guide, Domain 5 (AWS)
+  checked: 2026-11-24
+  expect:
+  - data lineage
+  - confidence scoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製薬会社の社内研究アシスタントは、臨床試験報告書や公開論文をもとに研究者の質問に回答しています。規制当局の査察に向けて準備していた監査人から、チームが答えられない 3 つの質問が投げかけられました。「このモデルのナレッジベースはどのドキュメントから構築され、誰が承認したのか」「承認後に誰も試験報告書を改ざんしていないとどうして言えるのか」「アシスタントが投与量の数値を答えたとき、それが作り話ではないとどうして確認できるのか」。データプラットフォーム責任者は 1 か月以内に、出所証明（プロベナンス）、データ保護、グラウンディングの統制を整備する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -50,56 +95,120 @@ summary: "AI データの出所を文書化する方法（データリネージ�
 データプラットフォーム責任者は次の統制を実装します。
 
 ```text
-Research assistant: provenance and grounding controls (AUD-512)
+研究アシスタント: 出所と根拠付けの制御 (AUD-512)
 
-Lineage and catalog
-  s3://rd-approved-docs/ : only documents with QA approval
-  Each document: metadata file (doc_id, study_id, version, approver, approved_date, sha256)
-  Glue Data Catalog table "approved_docs" lists all files with owner and classification
-  Lake Formation: scientists read catalog; only QA role can write to the approved prefix
-  Model card for the assistant lists the knowledge base, data sources and sync schedule
+系譜とカタログ
+  s3://rd-approved-docs/ : QA承認済み文書のみ
+  各文書: メタデータファイル (doc_id, study_id, version, approver, approved_date, sha256)
+  Glue Data Catalogテーブル"approved_docs"に担当者と分類を含む全ファイルを登録
+  Lake Formation: 科学者はカタログを読み取り、承認済みプレフィックスへの書き込みはQAロールのみ
+  アシスタントのモデルカードにナレッジベース、データソース、同期スケジュールを記載
 
-Integrity
-  S3 Versioning + Object Lock (compliance mode) on the approved prefix
-  Nightly job recomputes sha256 and compares with the approval record -> alert on mismatch
+整合性
+  承認済みプレフィックスでS3 Versioning + Object Lock (コンプライアンスモード)を使用
+  夜間ジョブでsha256を再計算し承認記録と比較 -> 不一致時にアラート
 
-Privacy
-  Patient-level data excluded from the corpus; Macie scan on each new upload
-  Comprehend PII detection on parsed text; any hit -> quarantine for review
+プライバシー
+  患者単位データをコーパスから除外。新規アップロードごとにMacieでスキャン
+  解析済みテキストをComprehendでPII検出。検出時はレビュー用に隔離
 
-Grounding
-  Bedrock Knowledge Base with citations (doc_id, version, page)
-  Guardrail contextual grounding: grounding threshold 0.85, relevance 0.7
-  Output validator: every number in the answer must appear in a cited chunk
-  If grounding fails or no source found -> "No approved source answers this question."
+根拠付け
+  Bedrock Knowledge Baseで引用 (doc_id, version, page)
+  Guardrailの文脈的根拠付け: 根拠しきい値0.85、関連度0.7
+  出力バリデーター: 回答中のすべての数値が引用チャンクに含まれる必要がある
+  根拠付けに失敗、またはソースがない場合 -> "承認済みソースにこの質問への回答はありません。"
 ```
 
 ### 監査人が 1 件の回答に対して確認できる証拠
 
 ```text
-Question: maximum daily dose tested in study RX-221 phase II?
-Answer:   The highest daily dose tested was the value in table 4 of the RX-221
-          phase II report (version 3), page 37. [doc RX221-P2-CSR v3, p.37]
-Grounding score 0.94, relevance 0.91 -> passed
-Validator: number found in cited chunk -> passed
-Lineage: RX221-P2-CSR v3, approved by QA on 2026-05-02, sha256 matches approval record
+質問: RX-221第II相試験で検証された日量の上限は?
+回答:   検証された日量の上限はRX-221の表4に記載された値です。
+          第II相報告書 (バージョン3)の37ページを参照してください。[文書 RX221-P2-CSR v3, p.37]
+根拠スコア0.94、関連度0.91 -> 合格
+バリデーター: 引用チャンク内に数値あり -> 合格
+系譜: RX221-P2-CSR v3、2026-05-02にQA承認、sha256が承認記録と一致
 ```
 
 監査人の 3 つの質問すべてに証拠がそろいました。カタログとモデルカードによってどのドキュメントが使われ誰が承認したかが分かり、Object Lock とハッシュ検証によって改ざんされていないことが証明され、引用・グラウンディングスコア・バリデータによって数値が承認済みソースに基づいていることが裏付けられます。
 
-## よくある落とし穴
+### 用量に関する回答の出典を検証するレビュー例
 
+有用な回答記録は、ユーザーの質問を単なるナレッジベース名ではなく、承認済みの正確な情報源に結び付けます。科学者は、主張の根拠となる報告書と版を確認でき、プラットフォームチームは、解析、分割、埋め込み、索引付け、検索を通じて報告書を追跡できる必要があります。新しいファイルをアップロードした後も引用元を識別できるよう、メタデータに不変の文書識別子と版を保持します。情報源とともに、承認責任者、日付、分類、完全性参照を記録します。情報源を置き換えた場合、新版がいつ索引に登録され、旧版がいつ検索対象外になったかをワークフローで示します。
+
+データエンジニアリングの管理策は、科学とプライバシーの両方を守ります。取り込み前に、文書形式、必須項目、重複、鮮度を検証します。レビュー担当者が処理経路を再現できるよう、承認済みの原本と派生テキスト、埋め込みを分離します。承認済みプレフィックスへの書き込み権限を制限し、検索ロールには必要な読み取り権限だけを付与します。報告書にアシスタントの対象コーパス外の患者単位の情報が含まれる場合は、索引付け前に隔離するか除外します。データカタログの項目には、責任者、分類、保管場所、許可された用途を記載します。ハッシュと変更不能なストレージは未承認の編集の検出に役立ちますが、ハッシュの一致が証明するのは記録済みファイルとの同一性であり、情報源の科学的正しさではありません。
+
+根拠の確認は一連の検査で行います。検索では、情報源の参照を伴う信頼できる箇所を返す必要があります。文脈に基づく根拠確認では回答と該当箇所を照合でき、出力検証では必須形式や、引用されたチャンクに数値の主張が含まれるかを確認できます。これらの検査が対象とする失敗の種類は異なります。類似度スコアが高くても正しい文書版が検索されたとは限らず、ある数値が該当箇所にあっても、その箇所が前後の文を裏付けるとは限りません。特に情報源が曖昧な場合や数値が推奨値と誤解されるおそれがある場合、高リスクの回答では人によるレビューが引き続き重要です。
+
+しきい値は、アプリケーションチームが管理する実例を使って調整します。代表的な質問ごとに、想定する情報源、許容できる回答、引用、根拠スコア、関連性スコア、検証結果、人によるレビューの要否を記録します。情報源がない場合、旧版、文書間の矛盾、不正な値、回答らしい表現でも裏付けがない場合を含めます。しきい値が低いと根拠の弱い出力が通る可能性があり、高すぎると許容できる回答まで遮断されます。承認済みの根拠が得られない場合、システムはモデルの記憶で空白を埋めず、その旨を明確に伝える必要があります。
+
+遮断された回答を運用上の証拠として扱います。遮断率の上昇は、情報源の不足、チャンクの不備、適切な情報を除外する権限設定、新しい種類の質問などを示している可能性があります。こうした傾向を調査する責任者を割り当て、定めた日程で例外の概要を公開します。質問と必要な診断用メタデータは保持しつつ、ログ内の機微なプロンプト内容は最小限にします。データプラットフォーム、セキュリティ、QA、アプリケーションの各チームは、それぞれが維持する管理策と、検査失敗時のエスカレーション方法を把握する必要があります。
+
+モデルカードは情報源の来歴を補完しますが、置き換えるものではありません。モデルカードには、ナレッジベース、データソースの種類、想定用途、評価結果、既知の制約を記載できます。実際のファイルと責任者は、カタログと文書記録で特定します。不変の識別子でこれらの記録を結び、同期日程を見えるようにします。報告書が撤回または訂正されたとき、責任者は影響を受ける可能性のある索引済みチャンクと過去の回答を特定できる必要があります。変更ログと再現可能な再索引付け手順があれば、チームは影響範囲を特定し、訂正済みの資料だけが対象版であることを検証できます。
+
+:::predict 科学者が用量の数値を求めています。回答の根拠スコアは0.89で、設定されたしきい値0.85を上回っていますが、引用された研究報告書の完全性検査が承認記録と一致しません。アシスタントは回答を表示すべきでしょうか。
+いいえ。根拠スコアに合格しても、引用元が承認済みで変更されていない報告書だとは証明されません。不一致のある情報源を隔離するか検索対象から外し、不一致の証拠を保存したうえで、文書責任者に承認済み版を確認してもらってから再取り込みします。対象となる情報源を引用でき、完全性検査と出力検証に合格するまで、アシスタントは数値を保留します。判断を記録し、訂正版を使って回答を再検証します。
+:::
+
+```oca-lab
+{
+  "id": "aif-c01-provenance-grounding-review",
+  "type": "branch",
+  "title": "情報源の完全性と主張の裏付けを検証する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "アシスタントは用量の回答で研究報告書v2を引用していますが、カタログではv2が撤回済み、v3が承認済みです。データ責任者はどうすべきでしょうか。",
+      "choices": [
+        {
+          "label": "回答を保留し、版の不一致を示す証拠を保存します。同期を検証した後、承認済みの報告書だけを対象にします。",
+          "verdict": "best",
+          "outcome": "責任者が索引内の版を修復して検証する間、アシスタントは撤回済み情報源への依存を止めます。",
+          "explain": "撤回済み報告書の引用は、承認された根拠経路ではありません。文書記録を確認し、古い版を削除または隔離して、承認済み情報源を同期し、主張を提供する前に再検証します。",
+          "next": "second"
+        },
+        {
+          "label": "引用があり、根拠スコアにも合格したため、回答を維持する。",
+          "verdict": "avoid",
+          "outcome": "応答は、承認されなくなった情報源に依存し続けます。",
+          "explain": "スコアと引用があっても、カタログ上の状態や情報源の完全性検査を覆すことはできません。検索を許可する前に、対象となる版を確認します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "承認済み版が索引付けされた後、引用箇所に数値が見つかりましたが、前後の文章は別の研究条件を説明しています。回答を公開できるかどうかは、どの検査で判断すべきでしょうか。",
+      "choices": [
+        {
+          "label": "出力検証で数値が該当箇所に見つかったため、公開する。",
+          "verdict": "avoid",
+          "outcome": "数値が一致していても、異なる条件や主張に結び付いている可能性があります。",
+          "explain": "値の存在は形式または証拠の確認であり、その箇所が文を裏付ける証明ではありません。前後の文脈と該当する臨床情報源を確認します。"
+        },
+        {
+          "label": "引用された文脈が正確な主張を裏付けることを検証します。曖昧さが残る高リスクの回答は、資格を持つ人によるレビューに回します。",
+          "verdict": "best",
+          "outcome": "科学的な業務に影響する前に、回答の意味と文脈を評価します。",
+          "explain": "根拠確認と出力検証は、異なる失敗の種類を対象とします。一致する数値だけで十分な裏付けとみなさず、資格を持つレビュー担当者が曖昧さを解消する必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **回答から参照元へたどるリネージがないこと。** これがないと事実の出典を証明できず、誤りがあった際の影響箇所も修正できません。
 - **RAG だけでハルシネーションが完全になくなると思い込むこと。** 軽減はされますが、グラウンディングチェックや出力検証も組み合わせる必要があります。
 - **テストせずにグラウンディングしきい値を設定すること。** 低すぎると誤りを見逃し、高すぎると正しい回答までブロックしてしまいます。
 - **機密データを「一時的に」トレーニングセットへコピーすること。** 管理下のストアから持ち出す前にマスキングとアクセス制御を適用する必要があります。
 - **変更可能なソースドキュメント。** 承認済みドキュメントが気付かれずに書き換えられる状態では、それに基づくすべての回答の信頼性が揺らぎます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - データの出所を文書化するためのデータリネージ、データカタログ化、出典引用、モデルカードについて説明する。
 - 品質チェック、プライバシー強化技術、アクセス制御、完全性といったセキュアなデータエンジニアリングの実践を適用する。
 - RAG グラウンディング、コンテキストグラウンディングチェック、出力検証、信頼度スコアリングによるハルシネーション検出とグラウンディングを説明する。
+:::
 
 ## まとめ
 

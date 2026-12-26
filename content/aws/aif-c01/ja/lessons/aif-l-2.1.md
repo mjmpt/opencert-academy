@@ -1,14 +1,50 @@
 ---
 id: aif-l-2.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: ja
-title: "生成 AI の概念: トークン、埋め込み、Transformer、FM ライフサイクル、トークン課金"
-summary: "生成 AI の構成要素（トークン、チャンキング、埋め込み、ベクトル、Transformer、マルチモーダルモデル、拡散モデル）、基盤モデルライフサイクル、トークンベース課金の仕組み、およびコンテキストエンジニアリングの意味を解説します。"
+title: '生成 AI の概念: トークン、埋め込み、Transformer、FM ライフサイクル、トークン課金'
+summary: 生成 AI の構成要素（トークン、チャンキング、埋め込み、ベクトル、Transformer、マルチモーダルモデル、拡散モデル）、基盤モデルライフサイクル、トークンベース課金の仕組み、およびコンテキストエンジニアリングの意味を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - token-based pricing
+  - context engineering
+  - diffusion models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア企業のサポートチームは、4,000 ページに及ぶ製品マニュアルから顧客の質問に回答するアシスタントを構築したいと考えています。財務責任者は 2 週間のパイロット運用後の最初の請求書を見て、「マニュアルをプロンプトに追加しただけ」でなぜ請求額が 3 倍になったのか尋ねてきました。エンジニアリングマネージャーも、会議のたびに「トークン」「埋め込み」「コンテキストウィンドウ」といった言葉を耳にするものの、財務部門へうまく説明できません。彼女はクラウドアーキテクトへチケットを起票しました。「生成 AI の基礎、課金の仕組み、そして品質を落とさずにコストを抑える方法を説明してください。」
+:::
 
 ## 押さえておくべきこと
 
@@ -71,25 +107,25 @@ Amazon Bedrock のオンデマンドモデルを含め、大半のマネージ�
 アーキテクチャ担当者はパイロットのログからトークン数を抽出し、2 つの設計を比較しました。
 
 ```text
-Pilot design A: whole manual section pasted into every prompt
-  System instructions          800 tokens
-  Pasted manual sections    28,000 tokens
-  Question                      60 tokens
-  Answer                       400 tokens
-  Per question: 28,860 input + 400 output
-  Questions per day: 3,000
-  Daily input tokens:  86,580,000
-  Daily output tokens:  1,200,000
+パイロット設計A: マニュアル全体を各プロンプトに貼り付け
+  システム指示                 800トークン
+  貼り付けたマニュアル部分     28,000トークン
+  質問                         60トークン
+  回答                         400トークン
+  質問ごと: 入力28,860 + 出力400
+  日あたりの質問数: 3,000
+  日次の入力トークン数: 86,580,000
+  日次の出力トークン数: 1,200,000
 
-Design B: chunk + embed manuals, send only top 5 relevant chunks
-  System instructions          800 tokens
-  Retrieved chunks (5 x 300) 1,500 tokens
-  Question                      60 tokens
-  Answer (capped)              300 tokens
-  Per question: 2,360 input + 300 output
-  Daily input tokens:   7,080,000
-  Daily output tokens:    900,000
-  Plus: one-time embeddings for 4,000 pages, small daily cost for new pages
+設計B: マニュアルを分割して埋め込み、関連度上位5件のみ送信
+  システム指示                 800トークン
+  取得チャンク (5 x 300) 1,500トークン
+  質問                         60トークン
+  回答 (上限あり)              300トークン
+  質問ごと: 入力2,360 + 出力300
+  日次の入力トークン数: 7,080,000
+  日次の出力トークン数: 900,000
+  追加: 4,000ページ分の埋め込みは一度だけ作成、新規ページには少額の日次費用
 ```
 
 設計 B では、1 日あたりの入力トークン数が 90 パーセント以上削減されます。関連するチャンクだけが渡されるため、無関係な文章に惑わされることも減り、回答品質も向上します。
@@ -102,21 +138,25 @@ Design B: chunk + embed manuals, send only top 5 relevant chunks
 
 切り替え前に、チームは過去の実際の質問 200 件を両方の設計で実行し、2 名のサポートエンジニアが回答を採点しました。設計 B は 93 パーセントの質問で同等以上の評価を得て、コストは大幅に低下しました。
 
-## よくある落とし穴
+:::predict サポートチームは、28,000トークンのマニュアルを毎日3,000件のリクエストそれぞれに貼り付けていましたが、試験運用で有用な回答の根拠となったのは通常、数個のセクションでした。設計者はどの方式を推奨すべきですか。また、その理由は何ですか。
+マニュアルをチャンクに分割して検索し、質問とともに関連するチャンクだけを送信します。これにより、繰り返し送る入力が小さくなり、トークン料金と応答時間を抑えられます。また、サポート依頼に即した文脈をモデルに渡せます。試験運用の方式を置き換える前に、同じ質問を使って検索品質とトークン総数を比較してください。
+:::
 
+:::warning よくある落とし穴
 - **トークンを単語数と同一視すること。** トークン数はトークナイザーによって異なります。ログからモデル自身のトークン数を確認して見積もってください。
 - **出力トークンを軽視すること。** 出力トークンは通常単価が高く、レイテンシーにも大きく影響します。
 - **コンテキストウィンドウに情報を詰め込みすぎること。** コンテキストが多いほど良いとは限りません。無関係なテキストはコストを増やし、精度を下げる場合があります。
 - **埋め込みと生成された回答を混同すること。** 埋め込みは検索や類似度計算に使うベクトルであり、ユーザーに見せるテキストではありません。
 - **拡散モデルと Transformer モデルを混同すること。** 拡散モデルはノイズ除去による画像生成の代表的な手法であり、Transformer はテキスト処理の主流です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トークン、チャンキング、埋め込み、ベクトル、Transformer、LLM、FM、マルチモーダルモデル、拡散モデルを定義できるようにする。
 - 要約、アシスタント、翻訳、コード生成、検索などの生成 AI ユースケースを認識する。
 - データ選定からフィードバックまでの FM ライフサイクルの各段階を正しい順序に並べる。
 - 入力・出力それぞれのトークン課金がコストとレイテンシーに与える影響を説明する。
 - コンテキストエンジニアリングの内容と、品質およびコストの改善につながる理由を説明する。
+:::
 
 ## まとめ
 

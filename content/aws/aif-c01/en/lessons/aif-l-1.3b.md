@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital group runs a model that predicts which patients will miss their outpatient appointment, so staff can call them the day before. It worked well at launch. Six months later, the clinic managers complain: the call lists are full of people who turn up anyway, and many no-shows were never called. The data scientist who built the model has left, the training notebook will not run any more, and no one knows which version is in production. The new ML lead gets the incident ticket and two goals: make the process repeatable, and prove with numbers whether the model is still worth running.
+:::
 
 ## What you need to know
 
@@ -135,20 +135,32 @@ The model still pays for itself, but half as well as at launch.
 
 The ML lead rebuilds the process as a SageMaker Pipelines pipeline: pull the last 18 months of appointments, prepare features, train, evaluate on the most recent month, and register the model in the Model Registry only if recall is at least 0.65 and precision at least 0.35. A manager approves the new version before deployment. Model Monitor runs on daily input data with alerts on drift, and the pipeline reruns every quarter. Every version now has its data, code, metrics and approver on record.
 
-## Common pitfalls
+### Worked example: interpret the metric change with clinic costs
 
+The 12,000-appointment table provides more useful evidence than accuracy alone. The class distribution is imbalanced, so a model can correctly predict many attendances and still miss a large share of no-shows. Precision of 0.27 means only a minority of called patients were predicted correctly; recall of 0.45 means more than half of actual no-shows were not identified. The fall from launch values should trigger a review of input changes, outcome labeling, and the operating threshold, but it does not establish a single cause. Evening clinics and reminders are plausible changes to investigate because they can alter input patterns or the relationship between features and attendance. Compare the live population with the training baseline and check data quality before interpreting a drift signal. Then assess whether a candidate retrained model improves the balance of missed no-shows and unnecessary calls on a suitable validation set. The business calculation also deserves review: an estimate of prevented appointments is not automatically causal evidence that calls produced the result. Track realized operational outcomes alongside model metrics and cost, and keep the deployed version and approval visible so staff know which scores drove their work.
+
+### Review note: keep business measures beside model scores
+
+Before a replacement goes live, compare the expected number of staff calls with clinic capacity and confirm that the prediction list reaches the right team on time. Document the accepted tradeoff between missed no-shows and unnecessary calls, then review that tradeoff after the threshold changes. A versioned comparison makes a later result interpretable instead of turning a metric change into an unexplained model swap.
+
+:::predict The no-show model now has 0.82 accuracy, 0.27 precision, and 0.45 recall, down from launch values, while evening clinics and reminders changed; what should the ML lead investigate?
+Treat the decline as a production-quality issue despite the accuracy figure. Compare live inputs and outcomes with the baseline for data or concept drift, verify labels and threshold behavior, then evaluate a candidate on held-out data and compare staff-call costs and appointment outcomes before approved promotion.
+:::
+
+:::warning Common pitfalls
 - **Watching only accuracy.** On imbalanced data, accuracy hides failure. Track precision, recall and F1.
 - **Mixing up precision and recall.** Precision asks "of my alerts, how many were right?" Recall asks "of the real cases, how many did I catch?"
 - **No version control for models.** Without a registry you cannot tell which model is live or roll back.
 - **Retraining by hand when someone remembers.** Use a pipeline with a schedule or a drift trigger.
 - **Ignoring business metrics.** A model with good F1 can still have negative ROI if running it costs more than it saves.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe MLOps practices: experimentation, repeatability, scalability, technical debt, production readiness, monitoring and retraining.
 - Name SageMaker Pipelines, Model Registry and Model Monitor and what each does.
 - Calculate and interpret accuracy, precision, recall and F1, and choose which matters most for a scenario.
 - Pick business metrics such as cost per user, development cost, customer feedback and ROI to judge a model.
+:::
 
 ## Summary
 

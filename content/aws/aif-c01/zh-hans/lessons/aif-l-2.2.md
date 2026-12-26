@@ -1,14 +1,48 @@
 ---
 id: aif-l-2.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.2
 lang: zh-hans
-title: "生成式 AI 的优势与局限，以及如何选择和评估模型"
-summary: "GenAI 的优势与劣势（幻觉、可解释性、不准确性、非确定性）、模型选择因素，以及证明业务价值的衡量指标。"
+title: 生成式 AI 的优势与局限，以及如何选择和评估模型
+summary: GenAI 的优势与劣势（幻觉、可解释性、不准确性、非确定性）、模型选择因素，以及证明业务价值的衡量指标。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - hallucinations
+  - nondeterminism
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: Generative AI Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - generative ai lens
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Contextual grounding check (Amazon Bedrock Guardrails)
+  checked: 2026-11-24
+  expect:
+  - contextual grounding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家在线零售商的管理层批准了本年度的 GenAI 预算。三个团队在同一次会议上提交了方案。市场部希望为目录中的 50,000 件商品生成六种语言的产品描述；法务部希望开发一个工具，告知客户依据消费者权益法所享有的确切退款权利；客户关怀部希望打造一个聊天助手来处理“我的订单在哪里”这类问题。CFO 向 AI 负责人发问：“这些方案里哪些真正可行？可能出什么问题？各自应该选用什么模型？我们又该如何判断投入是否获得了回报？”
+:::
 
 ## 核心知识
 
@@ -97,20 +131,32 @@ GenAI 方案评估（第一季度高管会议）
 
 市场部开展了一项 A/B 测试：一半商品目录页采用新描述，另一半保留旧描述。四周后，将新页面的转化率与对照组进行对比。成本端涵盖模型词元费用、审核工时和工程投入。这样就能向 CFO 提供可核查的 ROI 数据，而非笼统地宣称“AI 很有帮助”。
 
-## 常见误区
+### 示例：将内容生成与法律判定分开
 
+零售商的商品描述团队可以使用模型起草文案，因为审核人员能在发布前修正文句。团队应衡量审核人员耗时、声明准确性和转化率，并与保留现有描述的页面进行比较。支持六种语言是模型选择要求，因此评测必须逐一给各语言打分，不能只依赖英语分数。若低成本模型在某种语言中遗漏商品属性，就不符合业务需求。
+
+退款资格的错误代价不同。规则引擎应依据获准输入和现行政策确定确切的退款资格。模型可以用通俗语言解释结果，但不应根据对话推断退款金额。对于订单状态，助手可以先从订单 API 获取最新数据，再以对话方式作答。验证检查应将草拟答案中的标识符和日期与工具响应进行比对。如果检查未通过，助手应请人工审核。
+
+每项方案都应在上线前记录基准值。商品描述需要对照组和明确的审核抽样范围。订单支持需要反复测试问题，因为多次运行的输出可能不同。团队应一并报告答案准确率、响应时间、每次对话成本、审核人员投入和客户结果。这些指标可以说明模型是否胜任任务，以及它带来的收益能否覆盖模型、工程和审核成本。
+
+:::predict 订单状态助手返回的订单日期与订单 API 不一致，尽管答案听起来很有把握。团队应该调整措辞，还是拦截该答案？
+应拦截答案并将问题转交审核，因为订单 API 是获取当前订单事实的权威来源，表达流畅并不能证明准确。验证逻辑应绑定到返回的标识符和日期，并在重复测试中纳入此案例，以衡量该控制措施能否发现类似的不匹配。
+:::
+
+:::warning 常见误区
 - **将 GenAI 用于精确、可审计的决策。** 应由规则引擎或传统系统做决策，由 GenAI 负责解释。
 - **轻信流畅的文本。** 表达流畅不等于事实准确，必须提供事实依据并校验关键事实。
 - **只测试一次。** 面对非确定性输出，必须借助测试集进行多次重复运行。
 - **默认选择最大的模型。** 应在自有数据上衡量质量、延迟与成本，小模型往往更具性价比。
 - **只衡量技术指标。** 管理层关注的是业务成果：转化率、效率、收入和 ROI。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 列举 GenAI 的优势：适应性、响应速度、对话能力与内容生成。
 - 识别劣势：幻觉、可解释性差、不准确性和非确定性，以及降低这些风险的方法。
 - 结合类型、能力、性能、延迟、成本、约束、合规性与复杂度选择模型。
 - 选用效率、准确性、转化率、ARPU、CLV 和 ROI 等业务指标衡量价值。
+:::
 
 ## 总结
 

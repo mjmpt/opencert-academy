@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company's support team wants an assistant that answers customer questions from 4,000 pages of product manuals. The finance controller has seen the first invoice from a two-week pilot and asks why the bill tripled when the team "only added the manuals to the prompt". The engineering manager also hears words like "tokens", "embeddings" and "context window" in every meeting and cannot explain them to finance. She opens a ticket for the cloud architect: "Explain the GenAI basics, how we are billed, and how we can control cost without hurting quality."
+:::
 
 ## What you need to know
 
@@ -126,21 +126,25 @@ The architect sends the controller three points. The bill grew because each ques
 
 Before switching, the team runs 200 real past questions through both designs and has two support engineers grade the answers. Design B scores the same or better on 93 percent of them, at a fraction of the cost.
 
-## Common pitfalls
+:::predict The support team pasted 28,000 tokens of text from support manuals into each of 3,000 daily requests, while the pilot's relevant answers usually came from a few sections. Which design should the architect recommend, and why?
+Use retrieval over chunked manuals and send only relevant chunks with the question. That keeps repeated input smaller, lowers token charges and latency, and gives the model context tied to the support request. The team should compare retrieval quality and token totals on the same questions before replacing the pilot.
+:::
 
+:::warning Common pitfalls
 - **Treating tokens as words.** Token counts depend on the tokenizer; estimate with the model's own counts from logs.
 - **Ignoring output tokens.** They are usually priced higher per token and drive latency.
 - **Stuffing the context window.** More context is not always better. Irrelevant text raises cost and can lower accuracy.
 - **Confusing embeddings with the generated answer.** Embeddings are vectors used for search and similarity; they are not text for users.
 - **Mixing up diffusion and transformer models.** Diffusion models are the common choice for image generation by denoising; transformers dominate text.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define tokens, chunking, embeddings, vectors, transformers, LLMs, FMs, multi-modal and diffusion models.
 - Recognize GenAI use cases such as summarization, assistants, translation, code generation and search.
 - Put the FM lifecycle stages in order, from data selection to feedback.
 - Explain how per-token pricing for input and output affects cost and latency.
 - Describe context engineering and why it improves quality and cost.
+:::
 
 ## Summary
 

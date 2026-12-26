@@ -1,14 +1,47 @@
 ---
-id: "aif-l-3.4"
-exam: "aif-c01"
-lang: "ar"
-title: "تقييم النماذج التأسيسية: المراجعة البشرية ومعايير القياس وتقييمات Bedrock والمقاييس"
-summary: "كيفية تقييم مخرجات النماذج التأسيسية عبر المراجعة البشرية في الحلقة، ومجموعات بيانات القياس المرجعية، وتقييمات Amazon Bedrock، وما تقيسه مقاييس ROUGE وBLEU وBERTScore وLLM-as-a-judge."
+id: aif-l-3.4
+exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
+lang: ar
+title: 'تقييم النماذج التأسيسية: المراجعة البشرية ومعايير القياس وتقييمات Bedrock والمقاييس'
+summary: كيفية تقييم مخرجات النماذج التأسيسية عبر المراجعة البشرية في الحلقة، ومجموعات بيانات القياس المرجعية، وتقييمات Amazon Bedrock، وما تقيسه
+  مقاييس ROUGE وBLEU وBERTScore وLLM-as-a-judge.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+  - judge model
+  - human workers
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - rouge
+  - bertscore
+  - llm-as-a-judge
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 تريد شركة إعلامية استخدام نموذج تأسيسي لكتابة الملخصات القصيرة التي تظهر أسفل كل مقال إخباري وترجمتها إلى الألمانية والفرنسية. ولن يوافق رئيس التحرير على أي شيء دون دليل: "أروني أن الملخصات دقيقة وبأسلوبنا، وأن الترجمات جيدة، قبل أن ننشر ملخصا واحدا." لدى مهندسة تعلم الآلة ثلاثة نماذج مرشحة وأسبوعان. وهي تحتاج إلى خطة تقييم يمكن للقيادة الوثوق بها ويمكن للفريق إعادة تشغيلها كلما تغير نموذج أو مطالبة.
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -61,28 +94,28 @@ summary: "كيفية تقييم مخرجات النماذج التأسيسية �
 تبني مهندسة تعلم الآلة خطة التقييم.
 
 ```text
-Article summary and translation evaluation (EVAL-31)
+تقييم تلخيص المقالات وترجمتها (EVAL-31)
 
-Test set     400 recent articles with editor-written summaries (reference)
-             150 of those summaries with professional DE and FR translations
-Candidates   Model A (large), Model B (medium), Model C (small)
-Prompt       same template, temperature 0.2, max 60 words
+مجموعة الاختبار     400 مقال حديث مع ملخصات كتبها محررون (مرجع)
+             من هذه الملخصات، 150 لها ترجمات احترافية بالألمانية والفرنسية
+المرشحون   Model A (كبير)، Model B (متوسط)، Model C (صغير)
+Prompt       القالب نفسه، temperature 0.2، بحد أقصى 60 كلمة
 
-Automatic    Bedrock programmatic evaluation job: summarization on the custom dataset
-             ROUGE-L and BERTScore vs editor summaries
-             BLEU for DE and FR vs professional translations
-LLM judge    Bedrock judge-model job: correctness (no facts absent from article),
-             completeness, house style; score 1 to 5 with explanation
-Human        Bedrock human evaluation job: 3 editors rate 60 summaries per model
-             (accuracy, tone, would publish yes/no)
-Pass bar     zero factual errors in human sample; judge correctness >= 4.5;
-             would-publish >= 90%
+تلقائي    مهمة تقييم برمجية في Bedrock: التلخيص على مجموعة البيانات المخصصة
+             مقارنة ROUGE-L وBERTScore بملخصات المحررين
+             مقارنة BLEU للألمانية والفرنسية بالترجمات الاحترافية
+حكم LLM    مهمة نموذج التحكيم في Bedrock: الصحة (ألا يتضمن حقائق غير موجودة في المقال)،
+             والاكتمال والأسلوب التحريري؛ درجة من 1 إلى 5 مع تفسير
+بشري        مهمة تقييم بشري في Bedrock: يقيّم 3 محررين 60 ملخصًا لكل نموذج
+             (الدقة والنبرة وهل سينشره المحرر، نعم/لا)
+حد النجاح     لا أخطاء واقعية في العينة البشرية؛ صحة المحكم >= 4.5؛
+             استعداد النشر >= 90%
 ```
 
 ### النتائج
 
 ```text
-Model  ROUGE-L  BERTScore  BLEU-DE  BLEU-FR  Judge correctness  Editors: publish
+النموذج  ROUGE-L  BERTScore  BLEU-DE  BLEU-FR  صحة المحكم  نشر المحررين
 A      0.41     0.90       0.38     0.42     4.7                94%
 B      0.39     0.89       0.36     0.41     4.6                92%
 C      0.33     0.85       0.27     0.31     4.0                71%
@@ -94,20 +127,70 @@ C      0.33     0.85       0.27     0.31     4.0                71%
 
 تحفظ مجموعة الاختبار والمطالبة وإعدادات المهمة. وعندما يغير الفريق المطالبة أو يظهر إصدار جديد من النموذج، يعيدون تشغيل المهام نفسها ويقارنونها بخط الأساس هذا قبل التبديل.
 
-## الأخطاء الشائعة
+:::predict هل ينبغي للفريق اختيار Model A لأنه حقق أعلى درجة ROUGE-L؟
+الدليل: حقق A درجة ROUGE-L قدرها 0.41، بينما حقق B درجة 0.39؛ وحقق B درجة BERTScore قدرها 0.89، ودرجة صحة من المقيّم قدرها 4.6، وموافقة المحررين بنسبة 92 percent، وهي قريبة من القيم المناظرة لـ A البالغة 0.90 و4.7 و94 percent. طبّق أولًا حد النجاح المحدد، بما في ذلك عدم وجود أخطاء واقعية في العينة البشرية. إذا اجتاز A وB كلاهما، فالفارق المقاس في الجودة صغير، وتدعم كلفة B الأقل وزمن استجابته الأسرع المفاضلة التي حددها الفريق. تحقق من خلو العينة البشرية من الإخفاقات الواقعية قبل التبديل. تقيس ROUGE-L مدى تطابق الصياغة مع النص المرجعي، لذا لا تكفي الصدارة وحدها لإثبات الدقة أو ملاءمة الأسلوب أو صلاحية النشر. احتفظ بمجموعة الاختبار نفسها وأعد تشغيلها بعد تغيير النموذج أو الموجّه.
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "اختر قرارًا للتقييم",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "يتقدم Model A على ROUGE-L بمقدار 0.02، لكن المرشحين متقاربان في درجة المقيّم وموافقة المحررين. ما الدليل الذي ينبغي أن يوجّه الاختيار؟",
+      "choices": [
+        {
+          "label": "اختر A لمجرد أن قيمة ROUGE-L لديه هي الأعلى.",
+          "verdict": "avoid",
+          "outcome": "يتجاهل الاختيار المراجعة البشرية والمعايير الأخرى.",
+          "explain": "تقيس ROUGE-L تطابق تسلسل الكلمات مع النصوص المرجعية."
+        },
+        {
+          "label": "تحقق من حد الأخطاء الواقعية في المراجعة البشرية، وقارن مجموعة المقاييس كاملة قبل النظر في الكلفة والسرعة.",
+          "verdict": "best",
+          "outcome": "يستند القرار إلى بوابة الجودة والمفاضلات التجارية التي حددها الفريق.",
+          "explain": "لا يكفي التطابق وحده لإثبات الدقة الواقعية أو الالتزام بأسلوب المؤسسة.",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "يتغير الموجّه قبل الإطلاق. كيف ينبغي للفريق التحقق من عدم حدوث تراجع؟",
+      "choices": [
+        {
+          "label": "أنشئ عينة جديدة وأسهل، ثم قارن الدرجات الخام.",
+          "verdict": "avoid",
+          "outcome": "لا تعزل المقارنة أثر تغيير الموجّه.",
+          "explain": "تغيّر العينة المختلفة أساس المقارنة."
+        },
+        {
+          "label": "أعد تشغيل مجموعة الاختبار المحفوظة بإعدادات التقييم نفسها، وقارن النتائج بخط الأساس.",
+          "verdict": "best",
+          "outcome": "تُقارن نتائج الموجّه الجديد بأدلة قابلة للتكرار.",
+          "explain": "يسمح ثبات مجموعة البيانات والإعدادات بتفسير أثر التغيير."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning الأخطاء الشائعة
 - **الاعتماد على معايير القياس العامة فقط.** فهي تظهر القدرة العامة، لا الأداء على محتواك وأسلوبك.
 - **التعامل مع ROUGE أو BLEU كحقيقة مطلقة.** فهما يعدان الكلمات المتداخلة ويغفلان إعادة الصياغة الصحيحة والأخطاء الواقعية.
 - **تخطي المراجعة البشرية.** تحتاج النبرة والحساسية والأخطاء الواقعية الدقيقة إلى البشر، على الأقل على عينة.
 - **الثقة العمياء في نموذج الحكم LLM.** تحقق من درجاته مقابل التقييمات البشرية قبل الاعتماد عليه.
 - **التقييم لمرة واحدة.** أعد تشغيل التقييمات كلما تغير النموذج أو المطالبة أو البيانات.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - الاختيار بين التقييم البشري ومجموعات بيانات القياس المرجعية والمقاييس التلقائية ونموذج LLM-as-a-judge حسب السيناريو.
 - وصف ما تقدمه تقييمات Amazon Bedrock: التقييمات البرمجية، والقائمة على البشر، ونموذج الحكم، وتقييمات RAG.
 - مطابقة ROUGE للتلخيص، وBLEU للترجمة، وBERTScore للتشابه الدلالي.
 - شرح حدود المقاييس القائمة على التداخل اللفظي.
+:::
 
 ## الملخص
 

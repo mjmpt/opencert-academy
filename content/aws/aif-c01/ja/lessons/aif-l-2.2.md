@@ -1,14 +1,48 @@
 ---
 id: aif-l-2.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.2
 lang: ja
-title: "生成 AI の強みと限界、モデル選定と効果測定の方法"
-summary: "生成 AI の利点と欠点（ハルシネーション、解釈可能性、不正確さ、非決定論性）、モデル選定の要因、およびビジネス価値を示す指標を解説します。"
+title: 生成 AI の強みと限界、モデル選定と効果測定の方法
+summary: 生成 AI の利点と欠点（ハルシネーション、解釈可能性、不正確さ、非決定論性）、モデル選定の要因、およびビジネス価値を示す指標を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - hallucinations
+  - nondeterminism
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: Generative AI Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - generative ai lens
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Contextual grounding check (Amazon Bedrock Guardrails)
+  checked: 2026-11-24
+  expect:
+  - contextual grounding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるオンライン小売企業の経営陣は、今年度の生成 AI 予算を承認しました。同じ会議で 3 つのチームが提案を行います。マーケティング部門は、50,000 点のカタログ商品について 6 言語の商品説明文を作成したいと考えています。法務部門は、消費者法に基づく正確な返金権利を顧客へ案内するツールを求めています。カスタマーケア部門は、「注文はどこにありますか」といった問い合わせに対応するチャットアシスタントを提案しています。CFO は AI 責任者へ尋ねました。「このうち本当に機能するのはどれか、何が問題になり得るか、それぞれどのモデルを使うべきか、そして投資に見合った効果が出たことをどう確認するのか。」
+:::
 
 ## 押さえておくべきこと
 
@@ -67,26 +101,26 @@ summary: "生成 AI の利点と欠点（ハルシネーション、解釈可能
 AI 責任者は CFO へ 1 ページの評価表を提出しました。
 
 ```text
-GenAI pitches: assessment (exec meeting, Q1)
+生成AIの提案: 評価 (経営会議、Q1)
 
-1. Product descriptions (marketing)
-   Verdict: GO
-   Model: mid-size text model, strong multilingual, batch inference for cost
-   Controls: style template, 5% human review sample, banned-claims list
-   Metrics: hours saved per 1,000 items, conversion rate on updated pages vs control
+1. 商品説明 (マーケティング)
+   判定: 実施
+   モデル: 中規模テキストモデル、多言語性能が高く、費用を抑えるためバッチ推論
+   制御: 文体テンプレート、5%の人手レビューサンプル、禁止表現リスト
+   指標: 1,000件あたりの削減時間、更新ページと対照ページのコンバージョン率
 
-2. Refund entitlement (legal)
-   Verdict: REDESIGN
-   Decision logic: rules engine (exact law), not the model
-   GenAI role: explain the rules engine result in plain language, grounded in that result
-   Metrics: complaint rate, legal escalations
+2. 返金の適格性 (法務)
+   判定: 再設計
+   判断ロジック: モデルではなくルールエンジン (法律に基づく正確な判定)
+   生成AIの役割: ルールエンジンの結果に基づき、平易な言葉で説明
+   指標: 苦情率、法務へのエスカレーション
 
-3. Order status chat (customer care)
-   Verdict: GO with grounding
-   Model: small fast model with tool use
-   Grounding: order status always fetched from the order API, never generated
-   Controls: low temperature, contextual grounding check, hand-off to human
-   Metrics: containment rate, customer satisfaction, cost per conversation
+3. 注文状況チャット (カスタマーケア)
+   判定: 根拠付けを条件に実施
+   モデル: ツールを使用できる小型高速モデル
+   根拠付け: 注文状況は常に注文APIから取得し、生成しない
+   制御: 低いtemperature、文脈に沿った根拠確認、人への引き継ぎ
+   指標: 自動対応完了率、顧客満足度、会話ごとの費用
 ```
 
 ### ローンチ前の非決定論性テスト
@@ -97,20 +131,32 @@ GenAI pitches: assessment (exec meeting, Q1)
 
 マーケティング部門は A/B テストを実施し、カタログページの半分に新しい説明文を適用し、残り半分は従来のままとしました。4 週間後、新ページのコンバージョン率を対照群と比較します。コスト側にはモデルトークン、レビュアーの工数、エンジニアリング費用を含めます。これにより、「AI が役立った」という抽象的な主張ではなく、CFO が検証できる ROI の数値が得られます。
 
-## よくある落とし穴
+### 実例: 文章生成と法的な判断を分ける
 
+小売業者の商品説明チームは、公開前にレビュアーが文言を修正できるため、モデルで説明文の下書きを作成できます。既存の商品説明を維持したページと比較し、レビュアーの作業時間、記載内容の正確さ、購入率を測定してください。六言語への対応はモデル選定の要件なので、英語の評価点だけに頼らず、各言語を評価してモデルを比較します。ある言語で商品属性を見落とす低価格モデルは、業務上の要件を満たしません。
+
+返金を受ける権利の判断では、誤りによる損失が異なります。承認済みの入力と最新のポリシーに基づき、ルールエンジンで正確な返金可否を判断します。モデルは結果を平易な言葉で説明してもかまいませんが、会話から返金額を推測させてはいけません。注文状況については、注文APIから最新データを取得した後、アシスタントが会話形式で回答できます。検証処理で、回答案に含まれる識別子と日付をツールの応答と照合してください。照合に失敗した場合、アシスタントは人による確認を依頼します。
+
+提案ごとに、開始前の基準値を記録してください。商品説明では対照群を設け、確認するサンプルを定義します。出力が実行ごとに変わる可能性があるため、注文サポートでは同じ質問を繰り返しテストします。回答の正確さ、応答時間、会話あたりの費用、レビュアーの作業負担、顧客への影響を合わせて報告します。これらの指標から、モデルが作業要件を満たすか、またモデル、開発、レビューにかかる費用を上回る効果があるかを判断できます。
+
+:::predict 注文状況アシスタントの回答にある注文日が注文APIの値と異なりますが、回答は自信ありげです。チームは文言を調整すべきですか、それとも回答を止めるべきですか。
+回答を止めて確認に回します。APIが最新の注文情報の正本であり、流暢さは正確さの証明にならないためです。検証を返された識別子と日付に結び付けたうえで、同様の不一致を制御が検出できるか測るため、この事例を反復テストに含めます。
+:::
+
+:::warning よくある落とし穴
 - **正確で監査可能な意思決定に生成 AI を使うこと。** 判断はルールや従来型システムに任せ、生成 AI には説明を任せてください。
 - **流暢な文章をそのまま信用すること。** 流暢さは正確さではありません。回答をグラウンディングし、事実を検証してください。
 - **1 回だけテストして終えること。** 非決定論的な出力には、テストセットを用いた反復実行が必要です。
 - **最初から最大サイズのモデルを選ぶこと。** 自社データで品質、レイテンシー、コストを測定すると、小型モデルの方が優れることがよくあります。
 - **技術スコアだけを測定すること。** 経営陣が投資するのはコンバージョン、効率、売上、ROI といったビジネス成果です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 生成 AI の利点（適応性、応答性、会話能力、コンテンツ生成）を挙げられるようにする。
 - 欠点（ハルシネーション、解釈可能性、不正確さ、非決定論性）と軽減策を識別する。
 - モデルの種類、能力、性能、レイテンシー、コスト、制約、コンプライアンス、複雑さからモデルを選定する。
 - 効率性、正確性、コンバージョン率、ARPU、CLV、ROI などのビジネス指標を選択する。
+:::
 
 ## まとめ
 

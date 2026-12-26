@@ -1,14 +1,62 @@
 ---
 id: aif-l-2.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: ja
-title: "エージェンティック AI の概念: ツール、MCP、メモリ、マルチエージェントパターン、オーケストレーション"
-summary: "システムをエージェンティックにする要素、エージェントによるツールと Model Context Protocol の活用、メモリの仕組み、および AWS 上の代表的なマルチエージェント・ワークフローパターンを解説します。"
+title: 'エージェンティック AI の概念: ツール、MCP、メモリ、マルチエージェントパターン、オーケストレーション'
+summary: システムをエージェンティックにする要素、エージェントによるツールと Model Context Protocol の活用、メモリの仕組み、および AWS 上の代表的なマルチエージェント・ワークフローパターンを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - model context protocol
+  - multi-agent
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html
+  title: Add memory to your Amazon Bedrock AgentCore agent
+  checked: 2026-11-24
+  expect:
+  - short-term memory
+  - long-term memory
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+  title: Amazon Bedrock AgentCore Gateway
+  checked: 2026-11-24
+  expect:
+  - gateway
+  - model context protocol
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html
+  title: Strands Agents (AWS Prescriptive Guidance)
+  checked: 2026-11-24
+  expect:
+  - strands agents
+  - model-driven
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+  title: Multi-agent collaboration (Amazon Bedrock Agents)
+  checked: 2026-11-24
+  expect:
+  - supervisor agent
+  - collaborator agent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある旅行会社のカスタマーサービスチャットボットは質問にはうまく回答できますが、予約の変更はすべて人間のオペレーターが行う必要があります。プロダクトオーナーは、1 つの会話の中で予約照会、空席確認、フライトの再予約、運賃差額の決済、新しい旅程表のメール送信まで完了できるアシスタントを求めています。セキュリティ責任者は懸念しています。「フライトを再予約できるとしたら、間違った予約や全件を再予約してしまうのをどうやって防ぐのか。」アーキテクチャチームは、開発を始める前にエージェンティック AI の仕組み、必要な構成要素、そして AWS サービスの役割を説明するよう求められました。
+:::
 
 ## 押さえておくべきこと
 
@@ -74,32 +122,32 @@ Amazon Bedrock Agents ではスーパーバイザーエージェントとコラ�
 アーキテクチャチームは再予約アシスタントの設計案を作成しました。
 
 ```text
-Rebooking assistant: design sketch (ARCH-907)
+再予約アシスタント: 設計案 (ARCH-907)
 
-Framework     Strands Agents (Python), deployed on AgentCore Runtime
-Model         FM from Amazon Bedrock
-Agents        supervisor          -> routes the request
+フレームワーク Strands Agents (Python)、AgentCore Runtimeにデプロイ
+モデル         Amazon BedrockのFM
+エージェント   supervisor          -> リクエストを振り分け
               booking_agent       -> get_booking, search_flights, change_booking
               payment_agent       -> quote_fare_difference, charge_card
               comms_agent         -> send_email
-Tools         Existing booking REST API + payment Lambda -> exposed as MCP tools via AgentCore Gateway
-Memory        Short-term: current conversation
-              Long-term: seat preference, frequent routes (opt-in, 12-month retention)
-Controls      change_booking and charge_card require explicit customer confirmation
-              Policy: agent may change only bookings owned by the signed-in customer
-              Max one rebooking per conversation; amount limit per charge
-Observability Trace every tool call (who, what, parameters, result)
+ツール         既存の予約REST API + 支払いLambda -> AgentCore Gateway経由でMCPツールとして公開
+メモリ         短期: 現在の会話
+              長期: 座席の希望、よく使う経路 (オプトイン、12か月保持)
+制御           change_bookingとcharge_cardには顧客の明示的な確認が必要
+              ポリシー: エージェントが変更できるのはサインイン中の顧客自身が所有する予約のみ
+              会話ごとの再予約は最大一回、請求ごとに金額上限を設定
+可観測性       すべてのツール呼び出しを追跡 (実行者、操作、パラメータ、結果)
 ```
 
 ### 実行例
 
 ```text
-Customer: Can you move my Friday flight to Saturday morning?
+顧客: 金曜日の便を土曜日の朝に変更できますか?
 supervisor -> booking_agent
 booking_agent: get_booking(ABC123) -> LHR-MAD Fri 18:05
 booking_agent: search_flights(LHR, MAD, Sat) -> 07:40, 10:15
-Agent: I found 07:40 and 10:15 on Saturday. The fare difference for 10:15 is 35.00. Shall I change it?
-Customer: Yes, 10:15.
+エージェント: 土曜日の07:40と10:15の便が見つかりました。10:15便の運賃差額は35.00です。変更しますか?
+顧客: はい、10:15でお願いします。
 supervisor -> payment_agent: quote_fare_difference -> 35.00, charge_card (confirmed) -> OK
 supervisor -> booking_agent: change_booking(ABC123, IB3171) -> OK
 supervisor -> comms_agent: send_email(new itinerary) -> OK
@@ -109,21 +157,70 @@ supervisor -> comms_agent: send_email(new itinerary) -> OK
 
 エージェントは与えられたツールしか呼び出せません。それらのツールはサインイン済み顧客自身の予約にスコープが限定され、変更操作には顧客の明示的な確認が必要であり、モデル外のポリシーによってそれ以外の操作はブロックされます。また、すべての呼び出しがトレースされます。推論はモデルが行いますが、許可される行動は決定論的な制御によって決まります。
 
-## よくある落とし穴
+:::predict 予約変更アシスタントは土曜日の便を二つと運賃差額を見つけましたが、顧客はまだ便を選択しておらず、支払いも承認していません。エージェントは次に何をすべきですか。
+選択肢と金額を提示し、変更または支払いのツールを呼び出す前に、明示的な確認を待つべきです。ツールへのアクセスはログイン中の顧客の予約に限定し、ポリシー適用とトレースはモデルの外側で実施します。流暢な実行計画は顧客の承認にはなりません。
+:::
+```oca-lab
+{
+  "id": "aif21b-rebooking-approval-001",
+  "type": "branch",
+  "title": "予約変更を制御する",
+  "start": "review-options",
+  "nodes": {
+    "review-options": {
+      "prompt": "顧客が金曜日の便を変更したいと依頼しました。予約照会では土曜日の空席が二つ見つかり、運賃額も異なります。予約を変更する前に、アシスタントは何をすべきですか。",
+      "choices": [
+        {
+          "label": "最も早い便を選び、今すぐ予約変更を送信する。",
+          "verdict": "avoid",
+          "outcome": "アシスタントが顧客の承認なしに予約を変更する。",
+          "explain": "モデルは、一般的な依頼を特定の便と運賃への承認と見なしてはいけません。"
+        },
+        {
+          "label": "利用可能な二つの便と運賃差額を提示し、顧客に選択を求める。",
+          "verdict": "best",
+          "outcome": "顧客は、十分な情報に基づいて選ぶために必要な事実を受け取れます。",
+          "explain": "読み取り専用の検索なら、予約を変更せずに次の手順を判断できます。",
+          "next": "confirm-change"
+        }
+      ]
+    },
+    "confirm-change": {
+      "prompt": "顧客は10:15の便を選びましたが、提示された運賃差額はまだ承認していません。支払いツールと予約ツールを実行する前に、何をすべきですか。",
+      "choices": [
+        {
+          "label": "便の選択を、運賃差額を請求する許可と見なす。",
+          "verdict": "avoid",
+          "outcome": "金額の明示的な承認がないまま請求が行われるおそれがあります。",
+          "explain": "便を選んでも、別途必要な支払い手続きへの同意にはなりません。"
+        },
+        {
+          "label": "運賃差額を正確に伝え、変更や請求を行う前に明示的な確認を待つ。",
+          "verdict": "best",
+          "outcome": "実行前に、承認された金額と予約変更の内容を確認できます。",
+          "explain": "確認を副作用のあるツール実行の条件とし、ポリシーによって予約と請求の範囲も制限します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **「念のため」とエージェントに広範なツールを与えること。** ツールが増えるほど攻撃対象領域が広がります。ユーザーにスコープされた最小限のツールだけを与えてください。
 - **安全性をプロンプトだけに頼ること。** 指示は無視されたり操作されたりする可能性があります。制限はモデル外のコードやポリシーで強制してください。
 - **MCP をモデルと混同すること。** MCP はエージェントをツールやデータへ接続するプロトコルであり、AI モデルではありません。
 - **長期メモリに何でも保存すること。** 同意と保持期間ルールのもと、ユーザーに役立つ情報だけを保持してください。
 - **単純なタスクに大規模なマルチエージェントチームを作ること。** 引き継ぎが増えるたびにトークン、レイテンシー、障害点が増えます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - エージェントループ（計画、ツール呼び出し、観察、反復）を説明できるようにする。
 - MCP と、エージェントを外部システムへ接続する上での役割を説明する。
 - エージェントの短期メモリと長期メモリを比較する。
 - マルチエージェントパターン（スーパーバイザー、ワークフロー、スウォーム）と使い分けを認識する。
 - AWS 上でのエージェント構築における AgentCore と Strands Agents の役割を識別する。
+:::
 
 ## まとめ
 

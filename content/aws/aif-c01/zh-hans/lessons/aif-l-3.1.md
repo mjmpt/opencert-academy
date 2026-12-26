@@ -1,14 +1,55 @@
 ---
 id: aif-l-3.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: zh-hans
-title: "设计 FM 应用：模型选择、推理参数、定制成本与代理"
-summary: "如何选择基础模型、温度、Top P 和长度限制的作用、提示词缓存如何发挥作用、预训练、微调、上下文学习、RAG 与蒸馏在成本上的对比，以及代理的适用场景。"
+title: 设计 FM 应用：模型选择、推理参数、定制成本与代理
+summary: 如何选择基础模型、温度、Top P 和长度限制的作用、提示词缓存如何发挥作用、预训练、微调、上下文学习、RAG 与蒸馏在成本上的对比，以及代理的适用场景。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - cache checkpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+  - fine-tuning
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Amazon Bedrock Agents
+  checked: 2026-11-24
+  expect:
+  - agents
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - in-context learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家银行的数字团队正在为客户经理构建一款助手。它必须能够回答关于内部产品规则的问题、总结冗长的客户会议纪要、支持英语和西班牙语，并在三秒内响应。第一个原型使用了默认设置下规模最大的模型：回答质量不错，但速度慢、费用高，而且在利率数字上偶尔会“自由发挥”。技术负责人收到了一张设计评审工单：“选择合适的模型和参数设置、确定定制方案，并估算各个选项的成本。”
+:::
 
 ## 核心知识
 
@@ -88,20 +129,24 @@ Amazon Bedrock 中的**提示词缓存**允许受支持的模型复用跨请求�
 
 将温度设为 0.2 后，模型严格遵循检索到的规则。400 词元的输出上限杜绝了冗长啰嗦的回答，进一步降低了 p50 延迟，并将单次调用的输出词元减少了约三分之一。已缓存的系统提示词在绝大多数调用中直接命中缓存，使每条提示词中庞大的固定部分处理更快、成本更低。
 
-## 常见误区
+:::predict 在对比测试中，大型模型得分为 94%，但耗时 6.8 秒；中型模型得分为 92%，在三秒目标下响应耗时 2.1 秒。对于当前设计，团队应选择哪个模型？
+选择中型模型，因为它满足响应目标，实测质量也接近大型模型，而且成本更低。保留测试集和各语言评分；如果业务要求发生变化，或监控显示质量低于约定阈值，再重新评估选择。
+:::
 
+:::warning 常见误区
 - **默认选择最大的模型。** 应在自有数据上实测，中型模型往往能以更低成本和延迟达标。
 - **在事实性任务中调高温度。** 较高的温度会增加随机性，导致编造细节的风险上升。
 - **用微调来注入频繁变化的事实。** 变化中的知识应使用 RAG，微调用于塑造行为和格式。
 - **把可变文本放在静态文本之前。** 提示词缓存依赖稳定的前缀，开头变动会导致缓存失效。
 - **把代理当成普通聊天机器人。** 代理通过工具采取实际行动，必须对其权限施加严格控制。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 综合成本、模态、延迟、多语言、规模、可定制性、输入输出长度和提示词缓存来选择 FM。
 - 阐明温度、Top P、Top K、最大长度和停止序列的作用。
 - 按成本对定制方法排序：上下文学习、RAG、微调、蒸馏、预训练。
 - 描述什么是 AI 代理，并列举典型业务应用。
+:::
 
 ## 总结
 

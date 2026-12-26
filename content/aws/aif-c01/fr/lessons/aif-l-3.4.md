@@ -1,14 +1,47 @@
 ---
 id: aif-l-3.4
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: fr
-title: "Évaluer les modèles de fondation : revue humaine, benchmarks, évaluations Bedrock et métriques"
-summary: "Comment évaluer les sorties d'un FM avec une revue human-in-the-loop, des jeux de données de référence et les évaluations Amazon Bedrock, et ce que mesurent ROUGE, BLEU, BERTScore et LLM-as-a-judge."
+title: 'Évaluer les modèles de fondation : revue humaine, benchmarks, évaluations Bedrock et métriques'
+summary: Comment évaluer les sorties d'un FM avec une revue human-in-the-loop, des jeux de données de référence et les évaluations Amazon Bedrock,
+  et ce que mesurent ROUGE, BLEU, BERTScore et LLM-as-a-judge.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+  - judge model
+  - human workers
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - rouge
+  - bertscore
+  - llm-as-a-judge
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise de médias souhaite utiliser un modèle de fondation pour rédiger les courts résumés qui figurent sous chaque article d'actualité et pour les traduire en allemand et en français. La rédactrice en chef n'approuvera rien sans preuves : "Montrez-moi que les résumés sont exacts et conformes à notre ton, et que les traductions sont bonnes, avant d'en publier un seul." L'ingénieure ML dispose de trois modèles candidats et de deux semaines. Elle a besoin d'un plan d'évaluation auquel la direction puisse faire confiance et que l'équipe puisse relancer chaque fois qu'un modèle ou un prompt change.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -94,20 +127,70 @@ Le modèle C échoue au seuil requis. Les modèles A et B sont proches sur chaqu
 
 Le jeu de test, le prompt et les paramètres de tâche sont sauvegardés. Lorsque l'équipe modifie le prompt ou qu'une nouvelle version de modèle apparaît, elle relance les mêmes tâches et compare par rapport à cette référence avant de basculer.
 
-## Pièges courants
+:::predict L’équipe devrait-elle choisir le modèle A parce qu’il obtient le meilleur score ROUGE-L ?
+Éléments : A obtient un score ROUGE-L de 0.41, contre 0.39 pour B ; B obtient un BERTScore de 0.89, une note de justesse de 4.6 attribuée par les évaluateurs et 92 pour cent d’approbation des réviseurs, des résultats proches des valeurs correspondantes de A, soit 0.90, 4.7 et 94 pour cent. Commencez par appliquer le seuil de réussite indiqué, qui exige notamment zéro erreur factuelle dans l’échantillon évalué par des humains. Si A et B réussissent tous deux, l’écart de qualité mesuré est faible et le coût inférieur ainsi que le temps de réponse plus court de B correspondent au compromis annoncé par l’équipe. Vérifiez qu’aucune erreur factuelle ne figure dans l’échantillon humain avant de changer de modèle. ROUGE-L mesure le chevauchement avec la formulation de référence ; son avance ne suffit donc pas à établir l’exactitude, le ton ou l’aptitude à la publication. Conservez le même jeu de test et relancez-le après toute modification du modèle ou de l’invite.
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "Choisir une décision d’évaluation",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "Le modèle A devance l’autre de 0.02 en ROUGE-L, mais les deux candidats obtiennent des résultats proches pour la note des évaluateurs et l’approbation des réviseurs. Quels éléments doivent guider le choix ?",
+      "choices": [
+        {
+          "label": "Choisir A uniquement parce que sa valeur ROUGE-L est la plus élevée.",
+          "verdict": "avoid",
+          "outcome": "Ce choix ignore l’examen humain et les autres critères.",
+          "explain": "ROUGE-L mesure le chevauchement des séquences de mots avec les références."
+        },
+        {
+          "label": "Vérifier le seuil d’erreurs factuelles de l’évaluation humaine et comparer l’ensemble des mesures avant de tenir compte du coût et de la rapidité.",
+          "verdict": "best",
+          "outcome": "La décision tient compte du seuil de qualité et des compromis opérationnels de l’équipe.",
+          "explain": "Le chevauchement seul ne permet pas d’établir l’exactitude factuelle ni le respect du style de l’organisation.",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "L’invite est modifiée avant le lancement. Comment l’équipe doit-elle vérifier l’absence de régression ?",
+      "choices": [
+        {
+          "label": "Créer un nouvel échantillon plus facile et comparer les scores bruts.",
+          "verdict": "avoid",
+          "outcome": "La comparaison ne permet pas d’isoler l’effet de la modification de l’invite.",
+          "explain": "Un échantillon différent modifie la base de comparaison."
+        },
+        {
+          "label": "Relancer le jeu de test enregistré avec les mêmes paramètres d’évaluation et comparer les résultats à la référence.",
+          "verdict": "best",
+          "outcome": "La nouvelle invite est comparée à partir d’éléments reproductibles.",
+          "explain": "Conserver le jeu de données et les paramètres permet d’interpréter la modification."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - **S'appuyer uniquement sur des benchmarks publics.** Ils montrent la capacité générale, pas la performance sur votre contenu et votre style.
 - **Considérer ROUGE ou BLEU comme la vérité absolue.** Ils comptent les mots qui se chevauchent et manquent les paraphrases correctes ainsi que les erreurs factuelles.
 - **Sauter la revue humaine.** Le ton, la sensibilité et les erreurs factuelles subtiles nécessitent des personnes, au moins sur un échantillon.
 - **Faire confiance aveuglément à un juge LLM.** Vérifiez ses scores par rapport aux notes humaines avant de vous y fier.
 - **N'évaluer qu'une seule fois.** Relancez les évaluations chaque fois que le modèle, le prompt ou les données changent.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Choisir entre évaluation humaine, jeux de données de référence, métriques automatiques et LLM-as-a-judge pour un scénario donné.
 - Décrire ce qu'offrent les évaluations Amazon Bedrock : évaluations programmatiques, humaines, par modèle juge et RAG.
 - Associer ROUGE au résumé, BLEU à la traduction et BERTScore à la similarité sémantique.
 - Expliquer les limites des métriques basées sur le chevauchement.
+:::
 
 ## Résumé
 

@@ -1,14 +1,72 @@
 ---
 id: aif-l-1.2b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
 lang: es
-title: "Servicios administrados de IA de AWS, y cuándo elegir ML tradicional o un modelo fundacional"
-summary: "Qué hace cada uno de Amazon Comprehend, Transcribe, Translate, Polly, Lex, Rekognition, Textract, Personalize y SageMaker AI, y cómo la regulación, la explicabilidad y las operaciones deciden entre ML clásico y un FM."
+title: Servicios administrados de IA de AWS, y cuándo elegir ML tradicional o un modelo fundacional
+summary: Qué hace cada uno de Amazon Comprehend, Transcribe, Translate, Polly, Lex, Rekognition, Textract, Personalize y SageMaker AI, y cómo
+  la regulación, la explicabilidad y las operaciones deciden entre ML clásico y un FM.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend?
+  checked: 2026-11-24
+  expect:
+  - comprehend
+  - natural language
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-11-24
+  expect:
+  - transcribe
+  - speech
+- url: https://docs.aws.amazon.com/translate/latest/dg/what-is.html
+  title: What is Amazon Translate?
+  checked: 2026-11-24
+  expect:
+  - translate
+- url: https://docs.aws.amazon.com/polly/latest/dg/what-is.html
+  title: What is Amazon Polly?
+  checked: 2026-11-24
+  expect:
+  - polly
+  - speech
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2?
+  checked: 2026-11-24
+  expect:
+  - lex
+  - conversational
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition?
+  checked: 2026-11-24
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract?
+  checked: 2026-11-24
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El centro de contacto de una aseguradora quiere modernizarse. El documento del proyecto enumera seis necesidades: convertir en texto cada llamada grabada, detectar si el cliente estaba enfadado, traducir cartas de clientes que escriben en portugués o polaco, leer formularios de siniestro que llegan como PDF escaneados, ofrecer un bot de voz que pueda registrar por teléfono un primer aviso de siniestro, y puntuar cada reclamación según su riesgo de fraude. La responsable de TI tiene un equipo pequeño sin científicos de datos. Su pregunta en la revisión de arquitectura: "¿cuáles de estas podemos comprar como servicio listo de AWS, cuáles necesitan un modelo a medida, y dónde tiene sentido un modelo fundacional?"
+:::
 
 ## Lo que necesita saber
 ### Servicios administrados de IA: preentrenados, llamados por API
@@ -82,20 +140,32 @@ Habilidades necesarias: integración por API para 5 de 7 elementos; un ingeniero
 
 El responsable de cumplimiento exige que cada reclamación rechazada o escalada pueda explicarse al cliente y al regulador. Un modelo de árboles con gradient boosting entrenado en SageMaker AI con reclamaciones etiquetadas da una puntuación estable, puede explicarse con atribuciones de características y cuesta una fracción de céntimo por llamada. Un FM podría recibir la instrucción de "valorar el riesgo de fraude", pero sus respuestas variarían entre ejecuciones, serían difíciles de explicar y costarían mucho más con un millón de reclamaciones al año.
 
-## Errores comunes
+### Ejemplo resuelto: delimitar el uso de API frente al desarrollo a medida
 
+Para el centro de atención, enumera el resultado deseado para cada llamada y comprueba si se trata de una función estándar o de una predicción específica del negocio. La transcripción, el análisis de sentimientos, la traducción y la extracción de texto de documentos pueden evaluarse como llamadas a API administradas, ya que son tareas comunes y el equipo tiene poca capacidad para crear modelos. Un bot de voz no es simplemente un servicio de transcripción: debe combinar la entrada de voz, una respuesta conversacional y cualquier ruta de acción aprobada. Por eso, la revisión de arquitectura debe identificar qué partes ya están disponibles como servicios y dónde puede ser útil un modelo fundacional. La puntuación de fraude es distinta, porque la empresa necesita una estimación de riesgo aprendida a partir de sus propios resultados etiquetados de reclamaciones; un modelo generativo de propósito general no sustituye esa definición de la tarea. Para cada servicio, define qué datos salen de la aplicación, qué resultado se almacena y dónde interviene una persona ante resultados inciertos o de consecuencias importantes. Calcula el volumen de llamadas y el costo, y después prueba muestras representativas antes de asumir un compromiso operativo. Que un servicio sea administrado reduce el trabajo de infraestructura, pero no elimina la responsabilidad sobre la privacidad, los controles de calidad, el tratamiento de excepciones ni la decisión de si el resultado sirve para evaluar una reclamación.
+
+### Nota de revisión: protege los límites del flujo de trabajo
+
+Revisa muestras de idiomas y documentos antes de enviarlos a cualquier servicio, y restringe el acceso a los resultados almacenados según su sensibilidad. Conserva la referencia al archivo original junto con el texto extraído para que quien revise pueda rastrear un error hasta su fuente. Define cómo reintentar ante un tiempo de espera agotado del servicio y evita almacenar resultados duplicados cuando se reintenta un flujo de trabajo. En el caso del bot de voz, separa la lectura de una respuesta de la ejecución de una acción, como cambiar el registro de una reclamación; la autorización y la confirmación deben formar parte del flujo de la aplicación. Estos controles permiten que el equipo pequeño use funciones administradas y siga siendo responsable de los datos y de la decisión de negocio.
+
+:::predict La aseguradora quiere transcripción, análisis de sentimientos, traducción, extracción de formularios escaneados, un bot de voz y una puntuación de fraude, pero no tiene un equipo de ciencia de datos; ¿qué debería separar la revisión de arquitectura?
+Evalúa API administradas para tareas comunes de transcripción, análisis de sentimientos, traducción y extracción de documentos. Evalúa un modelo fundacional para la experiencia conversacional del bot de voz, con controles explícitos sobre las acciones. Mantén la puntuación de fraude de reclamaciones como un problema de aprendizaje automático supervisado a medida, si los resultados etiquetados y la validación lo respaldan, en lugar de tratarla como generación de texto genérica.
+:::
+
+:::warning Errores comunes
 - **Entrenar un modelo a medida para un problema ya resuelto.** La voz a texto, la traducción y el OCR ya existen como servicios administrados. Empiece por ahí.
 - **Confundir Polly con Transcribe.** Transcribe convierte voz en texto. Polly convierte texto en voz.
 - **Confundir Textract con Rekognition.** Textract lee documentos, formularios y tablas. Rekognition analiza imágenes y video en busca de objetos, rostros y escenas.
 - **Usar un FM para una puntuación regulada.** Una salida no determinista y difícil de explicar encaja mal en decisiones auditadas sobre datos estructurados.
 - **Olvidar Lex para los bots.** Lex proporciona intenciones, ranuras y gestión del diálogo; es el servicio administrado para interfaces conversacionales.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asociar una necesidad de negocio con Comprehend, Transcribe, Translate, Polly, Lex, Rekognition, Textract, Personalize o SageMaker AI.
 - Explicar que los servicios administrados de IA vienen preentrenados y no necesitan experiencia en ML, mientras que SageMaker AI sirve para modelos a medida.
 - Decidir entre ML tradicional y un FM usando regulación, explicabilidad y restricciones operativas.
 - Reconocer flujos combinados, como Transcribe seguido de Comprehend.
+:::
 
 ## Resumen
 

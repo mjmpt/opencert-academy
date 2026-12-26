@@ -1,14 +1,47 @@
 ---
 id: aif-l-3.4
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: es
-title: "Evaluación de modelos fundacionales: revisión humana, benchmarks, evaluaciones de Bedrock y métricas"
-summary: "Cómo evaluar la salida de los FM con revisión humana en el circuito, conjuntos de datos de referencia y evaluaciones de Amazon Bedrock, y qué miden ROUGE, BLEU, BERTScore y LLM-as-a-judge."
+title: 'Evaluación de modelos fundacionales: revisión humana, benchmarks, evaluaciones de Bedrock y métricas'
+summary: Cómo evaluar la salida de los FM con revisión humana en el circuito, conjuntos de datos de referencia y evaluaciones de Amazon Bedrock,
+  y qué miden ROUGE, BLEU, BERTScore y LLM-as-a-judge.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+  - judge model
+  - human workers
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - rouge
+  - bertscore
+  - llm-as-a-judge
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de medios quiere usar un modelo fundacional para redactar los resúmenes breves que aparecen bajo cada artículo de noticias y traducirlos al alemán y al francés. El director editorial no aprueba nada sin pruebas: "Muéstreme que los resúmenes son precisos y respetan nuestro tono, y que las traducciones son buenas antes de publicar cualquiera". La ingeniera de ML tiene tres modelos candidatos y dos semanas. Necesita un plan de evaluación en el que la dirección pueda confiar y que el equipo pueda volver a ejecutar cada vez que cambie un modelo o un prompt.
+:::
 
 ## Lo que necesita saber
 
@@ -94,20 +127,70 @@ El modelo C no supera el umbral. Los modelos A y B están muy igualados en todas
 
 El conjunto de pruebas, el prompt y la configuración de los trabajos quedan guardados. Cuando el equipo cambia el prompt o aparece una nueva versión del modelo, vuelve a ejecutar los mismos trabajos y compara los resultados con esta línea base antes de cambiar.
 
-## Errores comunes
+:::predict ¿Debería el equipo elegir Model A porque tiene la puntuación ROUGE-L más alta?
+Evidencia: A tiene una puntuación ROUGE-L de 0.41, mientras que B tiene 0.39; B tiene una puntuación BERTScore de 0.89, una corrección de 4.6 según la evaluación, y una aprobación editorial del 92 por ciento, valores cercanos a los correspondientes de A: 0.90, 4.7 y 94 por ciento. Primero aplique el umbral de aprobación establecido, que exige cero errores factuales en la muestra revisada por personas. Si A y B lo superan, la diferencia de calidad medida es pequeña, y el menor costo y el tiempo de respuesta más rápido de B respaldan la compensación indicada por el equipo. Antes de cambiar, verifique que la muestra revisada por personas no contenga errores factuales. ROUGE-L mide la coincidencia con la redacción de referencia, por lo que aventajar en esa métrica no demuestra por sí solo precisión, tono ni aptitud para publicar. Conserve el mismo conjunto de pruebas y vuelva a ejecutarlo después de cambiar el modelo o las instrucciones.
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "Elegir una decisión de evaluación",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "Model A supera a ROUGE-L por 0.02, pero ambos candidatos tienen puntuaciones de evaluación y aprobación editorial similares. ¿Qué evidencia debería orientar la selección?",
+      "choices": [
+        {
+          "label": "Elegir A únicamente porque su valor ROUGE-L es el más alto.",
+          "verdict": "avoid",
+          "outcome": "La elección ignora la revisión humana y otros criterios.",
+          "explain": "ROUGE-L mide la coincidencia de secuencias de palabras con los textos de referencia."
+        },
+        {
+          "label": "Compruebe el umbral de errores factuales en la revisión humana y compare el conjunto completo de métricas antes de considerar el costo y la velocidad.",
+          "verdict": "best",
+          "outcome": "La decisión aplica el umbral de calidad del equipo y las compensaciones de negocio.",
+          "explain": "La coincidencia por sí sola no demuestra exactitud factual ni conformidad con el estilo de la organización.",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "Las instrucciones cambian antes del lanzamiento. ¿Cómo debería comprobar el equipo si hay regresiones?",
+      "choices": [
+        {
+          "label": "Crear una muestra nueva y más fácil, y comparar las puntuaciones sin ajustar.",
+          "verdict": "avoid",
+          "outcome": "La comparación no permite aislar el cambio en las instrucciones.",
+          "explain": "Una muestra diferente cambia la base de comparación."
+        },
+        {
+          "label": "Volver a ejecutar el conjunto de pruebas guardado con la misma configuración de evaluación y comparar con la referencia.",
+          "verdict": "best",
+          "outcome": "Las instrucciones nuevas se comparan usando evidencia repetible.",
+          "explain": "Mantener estables el conjunto de datos y la configuración permite interpretar el cambio."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Confiar solo en los benchmarks públicos.** Muestran la capacidad general, no el rendimiento con su contenido y su estilo.
 - **Tomar ROUGE o BLEU como la verdad.** Cuentan palabras coincidentes y no detectan paráfrasis correctas ni errores factuales.
 - **Omitir la revisión humana.** El tono, la sensibilidad y los errores factuales sutiles requieren personas, al menos en una muestra.
 - **Confiar a ciegas en un juez LLM.** Compare sus puntuaciones con calificaciones humanas antes de depender de él.
 - **Evaluar una sola vez.** Vuelva a ejecutar las evaluaciones cada vez que cambien el modelo, el prompt o los datos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elegir entre evaluación humana, conjuntos de datos de referencia, métricas automáticas y LLM-as-a-judge para un escenario.
 - Describir lo que ofrecen las evaluaciones de Amazon Bedrock: evaluaciones programáticas, basadas en personas, con modelo juez y RAG.
 - Asociar ROUGE con el resumen, BLEU con la traducción y BERTScore con la similitud semántica.
 - Explicar los límites de las métricas basadas en solapamiento.
+:::
 
 ## Resumen
 

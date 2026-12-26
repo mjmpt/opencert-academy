@@ -1,14 +1,54 @@
 ---
 id: aif-l-1.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.1
 lang: es
-title: "IA, ML, aprendizaje profundo, IA generativa y IA agéntica: los términos básicos"
-summary: "Cómo se relacionan los principales términos de IA, qué son modelos, algoritmos, entrenamiento e inferencia, los tipos de datos y de aprendizaje, y las cuatro formas de ejecutar inferencia en AWS."
+title: 'IA, ML, aprendizaje profundo, IA generativa y IA agéntica: los términos básicos'
+summary: Cómo se relacionan los principales términos de IA, qué son modelos, algoritmos, entrenamiento e inferencia, los tipos de datos y de aprendizaje,
+  y las cuatro formas de ejecutar inferencia en AWS.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - agentic ai
+  - batch, real-time, asynchronous, serverless
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+  title: Deploy models for inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - asynchronous inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Serverless Inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - serverless inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+  title: Batch transform (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - batch transform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El director de operaciones de un banco minorista escucha "IA", "ML", "IA generativa" y "agentes" en cada presentación de proveedores. Tiene tres solicitudes de proyecto sobre la mesa para el próximo ciclo de planificación. La primera es una puntuación de fraude para pagos con tarjeta, que se revisa mientras el cliente espera en la caja. La segunda es una herramienta que redacta respuestas a los correos de los clientes para que los agentes las aprueben. La tercera es un asistente que puede subir o bajar el límite de una tarjeta por sí solo después de un chat. Antes de firmar nada, abre un ticket con el equipo de nube: "Dígame cuál de estos es IA, cuál es ML, cuál es IA generativa y cómo funcionaría cada uno en producción". Esta lección da al equipo de nube el vocabulario para responder ese ticket.
+:::
 
 ## Lo que necesita saber
 ### Cómo se relacionan los términos
@@ -105,22 +145,30 @@ La puntuación de fraude debe responder mientras espera la terminal de la tarjet
 
 El equipo añade una línea a la respuesta: los tres proyectos son IA. Dos usan aprendizaje automático de alguna forma. Solo el segundo y el tercero son generativos, y solo el tercero actúa por su cuenta. Ese orden también sigue el riesgo: a más autonomía, más controles.
 
-## Errores comunes
+### Ejemplo resuelto: plantear cada solicitud como una decisión operativa
 
+Las tres solicitudes de la directora se diferencian por lo que ocurre después de generar un resultado. Para la puntuación de fraude, identifica los datos de entrada disponibles durante el pago, el plazo para tomar la decisión y la etiqueta del resultado que el banco podrá confirmar más adelante. Un modelo que responde después de la decisión en caja no sirve operativamente, aunque su puntuación sin conexión parezca sólida. Para el borrador del correo, identifica qué documentos de políticas se pueden proporcionar como contexto y qué revisión realiza el agente antes de enviarlo. Para la solicitud de cambio del límite de la tarjeta, enumera cada acción de herramienta propuesta, sus límites de autorización y la aprobación necesaria antes de modificar un dato financiero. Estos detalles convierten categorías generales en una descripción de producción: datos, momento de inferencia, responsable y consecuencias de un error. El mismo tipo de modelo puede entrañar distintos riesgos si solo ofrece recomendaciones o si un sistema puede actuar según su resultado. Pide al equipo que documente cómo evaluará la calidad con datos que no se usaron para el entrenamiento y cómo podrá detectar fallos después del lanzamiento. Una respuesta basada en vocabulario solo es útil si permite anticipar el comportamiento del sistema y sus controles operativos.
+
+:::predict El banco solicita una puntuación de fraude con tarjeta durante el pago, un borrador de respuesta por correo para que lo apruebe un agente y un asistente que pueda cambiar límites de tarjeta después de conversar; ¿cómo debería clasificarlos y restringirlos el equipo de nube?
+Clasifica la puntuación de fraude como aprendizaje automático supervisado para una predicción de baja latencia, el borrador de respuesta como IA generativa con revisión humana y el asistente que cambia límites como IA con capacidad de actuar. Exige una aprobación previa y un registro de auditoría para cada cambio de límite propuesto, porque el asistente puede invocar una herramienta de acción.
+:::
+
+:::warning Errores comunes
 - **Llamar "IA generativa" a todo proyecto de IA.** Una puntuación de fraude o un pronóstico de demanda es ML clásico. La IA generativa trata de crear contenido.
 - **Confundir entrenamiento con inferencia.** El entrenamiento construye el modelo; la inferencia lo usa. Las decisiones de costo y escalado son distintas para cada uno.
 - **Elegir un endpoint en tiempo real para trabajos nocturnos.** La transformación por lotes puntúa un conjunto completo de datos sin dejar ningún endpoint en ejecución.
 - **Esperar que la inferencia sin servidor no tenga arranque en frío.** Se reduce a cero, así que la primera solicitud después de un periodo inactivo puede tardar más.
 - **Usar datos sin etiquetar para una tarea supervisada.** El aprendizaje supervisado necesita la respuesta correcta en cada ejemplo de entrenamiento. Sin etiquetas, primero hay que etiquetar o usar un método no supervisado.
 - **Tomar una alta precisión en entrenamiento como éxito.** Evalúa el rendimiento con datos reservados para detectar el sobreajuste.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordenar la IA, el ML, el aprendizaje profundo, la IA generativa y la IA agéntica en la relación correcta, y distinguirlos a partir de una descripción breve.
 - Definir modelo, algoritmo, entrenamiento, inferencia, sobreajuste, subajuste, sesgo y equidad.
 - Clasificar los datos como etiquetados o sin etiquetar, estructurados o no estructurados, y reconocer datos tabulares, de series temporales, de imagen y de texto.
 - Asociar un problema con aprendizaje supervisado, no supervisado o por refuerzo.
 - Elegir inferencia en tiempo real, sin servidor, asíncrona o por lotes según la latencia, el tráfico y el tamaño de la carga.
+:::
 
 ## Resumen
 

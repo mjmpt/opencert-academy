@@ -1,14 +1,68 @@
 ---
 id: aif-l-2.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.3
 lang: zh-hant
-title: "建構生成式 AI 應用程式的 AWS 服務與基礎架構，以及成本取捨"
-summary: "哪一項 AWS 服務適合哪種生成式 AI 需求（Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick、Kiro），為何受管服務有幫助，以及隨需、批次、佈建輸送量、區域與自訂模型如何改變成本。"
+title: 建構生成式 AI 應用程式的 AWS 服務與基礎架構，以及成本取捨
+summary: 哪一項 AWS 服務適合哪種生成式 AI 需求（Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick、Kiro），為何受管服務有幫助，以及隨需、批次、佈建輸送量、區域與自訂模型如何改變成本。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Provisioned Throughput (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Batch inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - batch inference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Cross-Region inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - cross-region inference
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+  - provisioned throughput
+- url: https://aws.amazon.com/compliance/shared-responsibility-model/
+  title: Shared Responsibility Model (AWS)
+  checked: 2026-11-24
+  expect:
+  - shared responsibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家中型保險公司已核准四項生成式 AI 構想，但平台團隊人數不多。理賠部門想要一個文件摘要工具。資料科學團隊想試用可以檢視內容的開放權重模型。IT 部門想要一個內部代理程式，能自動建立服務台工單。業務分析師希望用白話文詢問自己的資料。平台負責人必須建議該用哪些 AWS 服務，而財務夥伴在任何服務上線前都要一份成本模型：「我們要付多少錢、何時付，如果使用量加倍，帳單會怎麼變？」
+:::
 
 ## 核心知識
 
@@ -88,20 +142,79 @@ GenAI 平台建議（PLAT-58）
 
 保險公司必須將理賠資料保存在歐盟。團隊會選擇所選模型可用的歐盟區域，如果使用跨區域推論，則選擇歐盟地理設定檔，讓請求留在歐盟區域內。
 
-## 常見誤區
+### 範例：依工作負載選擇服務並比較費用
 
+若理賠量尚不確定，保險公司應先使用 Amazon Bedrock 隨需模式執行理賠摘要。團隊仍在衡量請求大小和輸出品質時，這樣可避免支付已配置容量的費用。如果舊理賠案件可以等候排程工作，批次推論可用來處理這批待辦案件。使用相同數量的文件、詞元總量和驗收檢查來比較兩種選項。只有在交付時限符合理賠作業需求時，較低的批次價格才有價值。
+
+資料科學團隊有不同需求：它想檢視並試驗開放模型。SageMaker JumpStart 可用來將選定的模型部署到 SageMaker AI 端點。團隊應將端點執行時數納入估算，因為端點閒置時也可能產生費用。為開發用端點設定自動停止，可減少未使用的執行時間；生產環境的可用性則需要另外設計並審查成本。
+
+對服務台代理程式而言，Strands Agents 可定義代理程式邏輯，AgentCore 則可執行並操作代理程式。Gateway 可將工單 API 提供為工具。平台團隊仍負責工單建立流程中的權限、身分檢查和動作政策。需要面向業務使用者工作區的分析師，使用 Amazon Quick 會比單為提供自然語言存取而建置自訂代理程式更合適。
+
+每月審查應追蹤實際輸入和輸出詞元、批次量、端點執行時數和回應時間。如果互動式用量趨於穩定，應將實測的隨需支出與所需的 Provisioned Throughput 承諾用量比較。選擇 Region 或跨 Region 推論設定檔前，應確認模型是否可用，以及保險公司的 EU 資料需求。建議應依工作負載時程、控管需求和實際用量而定，不應為每個團隊都選用同一項服務。
+
+:::predict 理賠團隊的待辦案件可以等到夜間處理，但新理賠需要互動式回應，而且每月用量仍不確定。這兩種工作負載分別適合哪些推論選項？
+新理賠使用隨需模式，並評估以批次推論處理待辦案件，因為這些案件可以延後取得結果。使用實際詞元用量和待辦案件期限來衡量兩種方式。在互動式需求穩定到足以證明按小時支付容量費用合理之前，不要承諾 Provisioned Throughput。
+:::
+```oca-lab
+{
+  "id": "aif23-service-cost-branch-001",
+  "type": "branch",
+  "title": "依工作負載時程匹配服務成本",
+  "start": "claims-timing",
+  "nodes": {
+    "claims-timing": {
+      "prompt": "保險公司有需要互動式處理的新理賠，以及可在夜間完成的大量待辦案件。每月用量目前還無法預測。平台負責人應如何開始比較成本？",
+      "choices": [
+        {
+          "label": "互動式請求採用隨需模式，並比較以批次推論處理夜間待辦案件。",
+          "verdict": "best",
+          "outcome": "衡量用量的同時，讓每種工作負載符合其回應時限。",
+          "explain": "隨需模式不必承諾容量，批次推論適合可以等候的工作。",
+          "next": "endpoint-hours"
+        },
+        {
+          "label": "在衡量需求前，先為兩種工作負載購買 Provisioned Throughput。",
+          "verdict": "avoid",
+          "outcome": "保險公司可能會為不確定的工作負載支付未使用的容量費用。",
+          "explain": "在用量穩定前，很難證明固定的每小時承諾合理。"
+        }
+      ]
+    },
+    "endpoint-hours": {
+      "prompt": "資料科學家將開放模型部署到 SageMaker AI 端點，以便在白天進行實驗。端點整夜持續執行，卻沒有任何請求。成本建議中應列入什麼？",
+      "choices": [
+        {
+          "label": "將端點執行時數納入估算，並為開發用途設定經核准的停止排程。",
+          "verdict": "best",
+          "outcome": "估算反映了容量使用時間，也排除了可避免的閒置執行時間。",
+          "explain": "即使沒有執行任何實驗，端點執行時數仍屬於成本的一部分。"
+        },
+        {
+          "label": "只計算科學家使用模型時產生的詞元。",
+          "verdict": "avoid",
+          "outcome": "估算漏掉了端點閒置時間的費用。",
+          "explain": "即使沒有流量，自行代管的端點容量仍可能按執行個體小時計費。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常見誤區
 - **為試點專案購買 Provisioned Throughput。** 承諾式方案適合穩定且已驗證的用量，應先使用隨需。
 - **大量積存工作卻使用即時呼叫。** 結果可以等待時，批次推論比較便宜。
 - **讓 SageMaker AI 端點持續運作。** 自行託管的端點即使沒有流量，也會依小時計費。
 - **以為每個模型都在每個區域提供。** 設計前要確認模型可用性與資料落地規定。
 - **忘記客戶應負的安全責任。** AWS 保護雲端；您要保護自己的資料、存取權與應用程式。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 將需求對應到 Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick 或 Kiro。
 - 說明受管生成式 AI 服務的優勢：進入門檻低、速度快、效率高、成本佳。
 - 描述 AWS 基礎架構在安全性、合規性與共同責任方面的效益。
 - 比較隨需、批次、Provisioned Throughput 與自訂模型的成本，以及延遲、可用性與區域的影響。
+:::
 
 ## 總結
 

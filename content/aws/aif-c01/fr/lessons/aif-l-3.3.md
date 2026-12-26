@@ -1,14 +1,58 @@
 ---
 id: aif-l-3.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.3
 lang: fr
-title: "Entraînement et fine-tuning de modèles de fondation, et préparation des données"
-summary: "Pré-entraînement, fine-tuning, pré-entraînement continu, distillation et fine-tuning par renforcement, les méthodes de fine-tuning (instruction tuning, adaptation au domaine, apprentissage par transfert), et la manière de sélectionner, gouverner, dimensionner et étiqueter les données, y compris le RLHF."
+title: Entraînement et fine-tuning de modèles de fondation, et préparation des données
+summary: Pré-entraînement, fine-tuning, pré-entraînement continu, distillation et fine-tuning par renforcement, les méthodes de fine-tuning (instruction
+  tuning, adaptation au domaine, apprentissage par transfert), et la manière de sélectionner, gouverner, dimensionner et étiqueter les données,
+  y compris le RLHF.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - fine-tuning
+  - reinforcement fine-tuning
+  - distillation
+  - labeled
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Model distillation (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html
+  title: Train a model with Amazon SageMaker AI
+  checked: 2026-11-24
+  expect:
+  - training
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - instruction tuning
+  - transfer learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un cabinet d'avocats utilise un modèle de fondation généraliste pour rédiger les premières versions des courriers clients. Les associés apprécient la rapidité, mais pas le résultat : les courriers ne respectent pas la structure du cabinet, utilisent l'orthographe américaine pour des clients britanniques et omettent les clauses de réserve habituelles du cabinet. L'ajout de longs exemples dans le prompt aide, mais rend chaque appel lent et coûteux. Le responsable de la gestion des connaissances propose de personnaliser un modèle et demande un plan à l'équipe informatique : "Quel type d'entraînement nous faut-il, quelles données devons-nous préparer et quelle gouvernance s'applique, sachant qu'il s'agit de correspondances clients ?"
+:::
 
 ## Ce qu'il faut savoir
 
@@ -102,20 +146,24 @@ Déploiement   modèle personnalisé ; capacité d'inférence selon les règles 
 
 Après le fine-tuning, 91 courriers de test sur 100 respectaient la structure du cabinet et incluaient les bonnes clauses, contre 54 avec le modèle de base et un prompt court. Les prompts sont devenus beaucoup plus courts parce que le style ne nécessitait plus de longs exemples à chaque appel, réduisant ainsi les jetons en entrée par courrier.
 
-## Pièges courants
+:::predict L’équipe du cabinet d’avocats devrait-elle affiner son modèle pour qu’il mémorise les échéances actuelles de dépôt ?
+Éléments : les exemples proposés enseignent la structure des lettres et le placement des réserves, tandis que le cabinet traite aussi des détails de dossiers et des échéances juridiques qui évoluent. Conservez les faits changeants dans une source de récupération approuvée ou dans le contexte du dossier examiné, et utilisez l’affinage uniquement pour renforcer des comportements de réponse stables, comme la structure et le ton. Avant l’entraînement, vérifiez que chaque exemple est autorisé, à jour pour le comportement enseigné, correctement étiqueté et représentatif des types de lettres. Réservez des exemples distincts pour l’évaluation. Après l’entraînement, comparez le modèle affiné au modèle de base avec les mêmes invites et les mêmes critères d’examen. Un score élevé sur les exemples utilisés pour l’entraînement ne prouve pas que le modèle traitera correctement un nouveau dossier. Le personnel juridique reste responsable de la vérification des affirmations de fond avant l’envoi d’une lettre.
+:::
 
+:::warning Pièges courants
 - **Utiliser le fine-tuning pour ajouter des faits évolutifs.** Les lois et les détails des dossiers changent ; utilisez la RAG pour les faits et le fine-tuning pour le comportement.
 - **Entraîner sur des données non vérifiées.** Le modèle copie les erreurs et les anciens modèles de documents. Effectuez la curation d'abord.
 - **Négliger la gouvernance.** Les données clients ou personnelles dans les jeux d'entraînement exigent une base légale, un masquage et un contrôle d'accès.
 - **Exemples déséquilibrés.** Un modèle entraîné principalement sur un seul type de courrier obtient de mauvais résultats sur les autres.
 - **Confondre pré-entraînement continu et fine-tuning.** Le pré-entraînement continu utilise du texte de domaine non étiqueté ; le fine-tuning utilise des paires prompt et réponse étiquetées.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Distinguer pré-entraînement, fine-tuning, pré-entraînement continu et distillation.
 - Décrire l'instruction tuning, l'adaptation au domaine et l'apprentissage par transfert.
 - Expliquer la préparation des données : curation, gouvernance, volume, étiquetage et représentativité.
 - Décrire le RLHF et expliquer pourquoi il aligne les modèles sur les préférences humaines.
+:::
 
 ## Résumé
 

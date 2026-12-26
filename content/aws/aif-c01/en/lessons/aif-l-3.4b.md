@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A telecom company launched an AI assistant in its app three months ago. It answers questions from a knowledge base and can also act: change a mobile plan, order a SIM, or book an engineer visit. The model scored well in pre-launch tests. Now the board wants a quarterly review: "Is it working, for customers and for us?" The digital product owner discovers that the team only ever measured the model's answer quality on a fixed test set. Nobody has measured whether customers actually finished their tasks, what each conversation costs, or which step fails when things go wrong.
+:::
 
 ## What you need to know
 
@@ -125,20 +125,24 @@ Engineer visits fail most. Traces show the agent calls `book_visit` before check
 
 The report has three lines: the assistant completes three out of four tasks without a human, customers rate it positively, and it costs about a tenth of what the avoided calls would have cost. It also lists the one weak flow and the fix in progress.
 
-## Common pitfalls
+:::predict Which issue should the product owner prioritize after reviewing the quarterly assistant results?
+Evidence: engineer-visit success is 63 percent, below plan change at 91 percent and SIM order at 88 percent; traces show booking is attempted before coverage is checked, then the tool returns an error. Fix the workflow order so coverage is checked first, and define a safe response when the address is outside the service area. Then rerun the sampled evaluation and compare engineer-visit success, escalation rate, task completion, and cost per interaction. Do not infer success from the model's answer quality score alone. A trace can identify the failing step, while the business metrics show whether the change improved the customer task and stayed within cost targets. Keep the original result as the baseline, and make sure the follow-up sample includes both covered and out-of-area addresses.
+:::
 
+:::warning Common pitfalls
 - **Measuring only model quality.** Retrieval, tools and workflow design cause many failures.
 - **Judging RAG by the answer alone.** If retrieval is wrong, a fluent answer is still wrong. Measure retrieval separately.
 - **Ignoring cost per interaction.** An assistant that resolves tasks but costs more than a human agent does not meet the objective.
 - **No traces.** Without step-level traces you cannot see where agents fail.
 - **One-off evaluation.** Production behavior drifts with new content, tools and users; review on a schedule.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how to evaluate RAG (retrieval and generation), agents (task success, tool use, safety) and workflows (per step and end to end).
 - Recognize Bedrock RAG evaluation types: retrieve only, and retrieve and generate.
 - Judge whether an FM meets business objectives through productivity, engagement and task engineering.
 - Use alignment metrics: task completion rate, user satisfaction and cost per interaction.
+:::
 
 ## Summary
 

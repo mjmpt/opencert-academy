@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has an "AI ideas" backlog of twelve items after a strategy workshop. The CIO asks the architecture team to triage it before the next steering meeting. Some items are good fits: predict how many parcels each depot will receive next week, flag damaged parcels from conveyor camera images, group customers by shipping behavior. Others are doubtful: "use AI to calculate the VAT on invoices", "use AI to decide which driver is legally allowed to drive tonight", and "use AI for our monthly revenue report". The team needs a clear way to say yes, no, or "use something simpler", and for each yes, which ML technique applies.
+:::
 
 ## What you need to know
 
@@ -117,20 +117,77 @@ Net monthly benefit:                   about 24,600 -> proceed to pilot
 
 Numbers like these are estimates, but writing them down turns "AI sounds good" into a decision the steering group can test after the pilot.
 
-## Common pitfalls
+### Worked example: triage the backlog by uncertainty and consequence
 
+For each backlog item, write down the requested output, the source of truth, and the cost of a wrong answer. A parcel-volume estimate can tolerate a forecast range if depot planners can adjust staffing; an image classifier can route likely damage for inspection if uncertain items remain reviewable. Customer grouping may be useful for exploration, but the team needs a business owner to interpret clusters before acting on them. By contrast, tax arithmetic and driver eligibility have authoritative rules that must be applied consistently, while monthly revenue is a calculation over recorded transactions. Those tasks do not gain value from a probabilistic pattern when an exact query or rule can answer them. Next inspect whether representative, sufficiently clean historical data exists and whether the business can measure a benefit that justifies collection, labeling, hosting, and monitoring costs. For accepted ideas, select a technique that matches the target: a continuous quantity, a known category, or unlabeled similarity groups. Record a fallback path for low confidence and identify who reviews exceptions. This worksheet helps the architecture team decline unsuitable uses with reasons, rather than treating every workshop suggestion as a model project.
+
+### Review note: make the decision measurable
+
+Before approving any candidate, agree on a baseline and a stopping condition. For parcel forecasts, compare error against the depot's current planning method and measure whether staff can use the result in time. For damage detection, evaluate precision and recall on images representing lighting, camera angles, and parcel conditions the conveyors actually produce; send uncertain cases to inspection. For customer segments, check that the groups are stable enough to interpret and that a marketing owner can explain an appropriate use. Estimate labeling and ongoing review effort as well as inference charges. If the historical sample omits seasonal peaks or contains biased decisions, the team should collect better evidence before training. This keeps the architecture discussion grounded in a testable business outcome rather than the presence of a model in the design.
+
+:::predict The backlog includes parcel-volume prediction, camera damage detection, customer grouping, exact VAT calculation, legal driver eligibility, and a monthly revenue report; which should proceed as ML candidates?
+Triage forecasting, image classification, and customer clustering as candidates if data quality and measurable benefit are adequate. Use an exact rules or calculation path for VAT and driver eligibility, and a query or dashboard for revenue. Match the candidate techniques to regression, classification, and unsupervised clustering respectively.
+:::
+```oca-lab
+{
+  "id": "aif-c01-backlog-triage",
+  "type": "branch",
+  "title": "Triage an AI backlog by target and evidence",
+  "start": "exact",
+  "nodes": {
+    "exact": {
+      "prompt": "The logistics backlog includes VAT calculation and driver eligibility. What should the architecture team do first?",
+      "choices": [
+        {
+          "label": "Use exact rules for VAT and driver eligibility, and reserve ML review for tasks with a data pattern and measurable benefit.",
+          "verdict": "best",
+          "outcome": "The backlog avoids probabilistic answers where authoritative rules must decide.",
+          "explain": "A model is not the right fit when a stable rule or exact calculation gives the required outcome. Separate those items before selecting ML candidates.",
+          "next": "candidate"
+        },
+        {
+          "label": "Train a classifier on past invoices and driver decisions to replace the current rules.",
+          "verdict": "avoid",
+          "outcome": "The proposal can reproduce historical inconsistency instead of applying the governing rules exactly.",
+          "explain": "Historical labels do not make a rule-based requirement a prediction problem. Keep exact decisions deterministic and check the remaining use cases for a genuine pattern."
+        }
+      ]
+    },
+    "candidate": {
+      "prompt": "The team considers predicting next week’s parcel count for each depot. Which technique and acceptance check fit?",
+      "choices": [
+        {
+          "label": "Use clustering and treat each group label as the exact number of parcels expected.",
+          "verdict": "avoid",
+          "outcome": "Similarity groups do not directly provide a numeric forecast for each depot.",
+          "explain": "Clustering finds unlabeled groups; it does not predict the continuous parcel count. Match the method to the target and evaluate the result."
+        },
+        {
+          "label": "Evaluate supervised regression on representative historical counts and measure forecast error against a planning baseline.",
+          "verdict": "best",
+          "outcome": "The team can judge whether a numeric forecast improves depot planning enough to justify operations.",
+          "explain": "Parcel count is a continuous quantity, so regression is a fitting candidate. Compare it with a baseline and business value before deployment."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using ML where a formula exists.** Tax, interest and legal thresholds need exact answers. Use rules.
 - **Confusing regression with classification.** If the output is a number on a scale, it is regression, even if you later round it.
 - **Treating clustering as classification.** Clustering has no labels in advance. If you already know the categories and have labeled examples, it is classification.
 - **Skipping the cost-benefit step.** A model that saves less than it costs to run is a failed project, however accurate it is.
 - **Promising full automation on day one.** Start with assisting human decisions, measure the error rate, then automate the routine cases.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize when AI/ML adds value: decision support, scale and automation.
 - Recognize when it does not: exact outcomes needed, known rules, poor data, cost above benefit.
 - Choose regression, classification or clustering from the shape of the answer and whether labels exist.
 - Map named applications (vision, NLP, speech, recommendations, fraud, forecasting, knowledge bases, agents) to example problems.
+:::
 
 ## Summary
 

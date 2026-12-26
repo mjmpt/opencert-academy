@@ -1,14 +1,63 @@
 ---
 id: aif-l-3.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: pt-br
-title: "Retrieval Augmented Generation e bancos vetoriais na AWS"
-summary: "Como o RAG fundamenta um modelo de fundação nos seus próprios documentos, como o Amazon Bedrock Knowledge Bases executa o pipeline, e quais bancos de dados da AWS armazenam embeddings (OpenSearch Service, Aurora e RDS for PostgreSQL com pgvector, Neptune Analytics, S3 Vectors)."
+title: Retrieval Augmented Generation e bancos vetoriais na AWS
+summary: Como o RAG fundamenta um modelo de fundação nos seus próprios documentos, como o Amazon Bedrock Knowledge Bases executa o pipeline, e
+  quais bancos de dados da AWS armazenam embeddings (OpenSearch Service, Aurora e RDS for PostgreSQL com pgvector, Neptune Analytics, S3 Vectors).
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+  title: Amazon Bedrock Knowledge Bases
+  checked: 2026-11-24
+  expect:
+  - knowledge bases
+  - retrieval augmented generation
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  title: Prerequisites for using a vector store you created for a knowledge base (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - neptune analytics
+  - amazon s3 vectors
+  - aurora
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-NN search (Amazon OpenSearch Service)
+  checked: 2026-11-24
+  expect:
+  - vector
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  title: Aurora PostgreSQL as a vector database (pgvector)
+  checked: 2026-11-24
+  expect:
+  - pgvector
+- url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html
+  title: Vector indexing in Neptune Analytics
+  checked: 2026-11-24
+  expect:
+  - vector search index
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+  - semantic chunking
+  - hierarchical chunking
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 As equipes de campo de uma empresa industrial telefonam para a central de ajuda dezenas de vezes por dia com perguntas como "qual torque para os parafusos M12 da bomba modelo P-400?". As respostas estão em 9.000 manuais de serviço em PDF, boletins e planilhas guardados no Amazon S3. Um chatbot piloto que usava um modelo de fundação sozinho deu valores de torque confiantes, mas errados, porque o modelo nunca tinha visto os manuais. O diretor de serviços abre um chamado de projeto: "As respostas precisam vir dos nossos documentos, mostrar de qual documento vieram e continuar atuais quando a engenharia publicar um novo boletim."
+:::
 
 ## O que você precisa saber
 
@@ -109,20 +158,24 @@ O modelo encontrou tanto o manual quanto o boletim mais novo, e pediu o número 
 
 A equipe escolheu o OpenSearch Serverless porque a busca híbrida ajuda com códigos de peça como "M12", que os embeddings sozinhos podem não casar bem, e porque o Knowledge Bases pode criar o índice vetorial automaticamente. A equipe de confiabilidade quer depois perguntar "quais bombas compartilham este selo com o modelo que está falhando?". Para essa pergunta de relações, eles planejam uma segunda base de conhecimento no Neptune Analytics.
 
-## Armadilhas comuns
+:::predict Que evidência o suporte técnico deve considerar confiável quando o manual e um boletim mais recente entram em conflito sobre um P-400?
+Os trechos recuperados identificam o modelo do produto, a revisão do manual, o identificador do boletim e a faixa de números de série à qual o boletim se aplica. Peça o número de série da bomba antes de informar um valor de torque. Se for inferior a 40000, cite a tabela do manual; se for 40000 ou superior, cite o boletim. Se a recuperação não incluir uma das fontes ou não permitir determinar a faixa, informe que os trechos disponíveis não comprovam a resposta e encaminhe o chamado para uma verificação da fonte. Essa decisão usa os metadados e o texto recuperados, em vez da memória geral do modelo. Uma citação só é útil quando fundamenta o valor informado e se aplica exatamente a essa variante do equipamento. Antes de se basear no documento para o trabalho em campo, o operador também deve confirmar que ele está atualizado no registro de sincronização da base de conhecimento.
+:::
 
+:::warning Armadilhas comuns
 - **Esperar que o RAG altere o modelo.** O RAG acrescenta contexto no momento da solicitação; os pesos do modelo continuam iguais.
 - **Dimensões de embedding incompatíveis.** A dimensão do índice vetorial precisa coincidir com a do modelo de embeddings; caso contrário, a ingestão falha.
 - **Fragmentos grandes ou pequenos demais.** Fragmentos enormes diluem a relevância e gastam tokens; fragmentos minúsculos perdem contexto. Teste a estratégia.
 - **Não incluir a instrução de "não sei".** Sem ela, o modelo pode preencher lacunas com palpites quando a recuperação não encontra nada.
 - **Esquecer o controle de acesso.** Uma base de conhecimento pode expor todos os documentos que indexou. Indexe apenas o que os usuários podem ver, ou filtre por metadados.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Defina RAG e explique como ele fundamenta as respostas nos dados da empresa.
 - Descreva o Amazon Bedrock Knowledge Bases e seus usos de negócio.
 - Identifique os bancos vetoriais da AWS: OpenSearch Service, Aurora e RDS for PostgreSQL (pgvector), Neptune Analytics e outros que o Knowledge Bases suporta.
 - Compare RAG com fine-tuning em atualidade, citações e custo.
+:::
 
 ## Resumo
 

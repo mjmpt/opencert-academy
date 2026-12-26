@@ -1,14 +1,64 @@
 ---
 id: aif-l-3.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: fr
-title: "Génération augmentée par récupération (RAG) et magasins vectoriels sur AWS"
-summary: "Comment la RAG ancre un modèle de fondation dans vos propres documents, comment Amazon Bedrock Knowledge Bases exécute le pipeline et quelles bases de données AWS stockent les embeddings (OpenSearch Service, Aurora et RDS for PostgreSQL avec pgvector, Neptune Analytics, S3 Vectors)."
+title: Génération augmentée par récupération (RAG) et magasins vectoriels sur AWS
+summary: Comment la RAG ancre un modèle de fondation dans vos propres documents, comment Amazon Bedrock Knowledge Bases exécute le pipeline et
+  quelles bases de données AWS stockent les embeddings (OpenSearch Service, Aurora et RDS for PostgreSQL avec pgvector, Neptune Analytics, S3
+  Vectors).
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+  title: Amazon Bedrock Knowledge Bases
+  checked: 2026-11-24
+  expect:
+  - knowledge bases
+  - retrieval augmented generation
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  title: Prerequisites for using a vector store you created for a knowledge base (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - neptune analytics
+  - amazon s3 vectors
+  - aurora
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-NN search (Amazon OpenSearch Service)
+  checked: 2026-11-24
+  expect:
+  - vector
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  title: Aurora PostgreSQL as a vector database (pgvector)
+  checked: 2026-11-24
+  expect:
+  - pgvector
+- url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html
+  title: Vector indexing in Neptune Analytics
+  checked: 2026-11-24
+  expect:
+  - vector search index
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+  - semantic chunking
+  - hierarchical chunking
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Les ingénieurs de terrain d'une entreprise industrielle appellent le centre d'assistance des dizaines de fois par jour pour poser des questions telles que "quel est le couple de serrage des boulons M12 sur la pompe modèle P-400 ?". Les réponses figurent dans 9 000 manuels de maintenance PDF, bulletins techniques et feuilles de calcul stockés dans Amazon S3. Un chatbot pilote utilisant uniquement un modèle de fondation fournissait des valeurs de couple plausibles mais erronées, car le modèle n'avait jamais vu ces manuels. Le directeur de la maintenance ouvre un ticket de projet : "Les réponses doivent provenir de nos documents, indiquer le document source et rester à jour lorsque l'ingénierie publie un nouveau bulletin."
+:::
 
 ## Ce qu'il faut savoir
 
@@ -110,20 +160,24 @@ Le modèle a trouvé à la fois le manuel et le bulletin le plus récent, et a d
 
 L'équipe a choisi OpenSearch Serverless parce que la recherche hybride facilite la correspondance de références de pièces comme "M12" que les embeddings seuls peuvent moins bien retrouver, et parce que Knowledge Bases peut créer l'index vectoriel automatiquement. L'équipe fiabilité souhaite ensuite poser des questions du type "quelles pompes partagent ce joint avec le modèle défaillant ?". Pour cette question relationnelle, elle prévoit une deuxième base de connaissances sur Neptune Analytics.
 
-## Pièges courants
+:::predict Sur quels éléments l’assistance doit-elle s’appuyer si le manuel et un bulletin plus récent se contredisent pour un P-400 ?
+Les extraits récupérés indiquent le modèle du produit, la révision du manuel, l’identifiant du bulletin et la plage de numéros de série concernée. Demandez le numéro de série de la pompe avant d’indiquer une valeur de couple. S’il est inférieur à 40000, citez le tableau du manuel ; s’il est égal ou supérieur à 40000, citez le bulletin. Si la récupération omet l’une des sources ou ne permet pas d’établir la plage, indiquez que les extraits disponibles ne permettent pas d’établir la réponse et transmettez le ticket pour vérification de la source. Cette décision s’appuie sur les métadonnées et le texte récupérés, et non sur la mémoire générale d’un modèle. Une citation n’est utile que si elle étaye la valeur indiquée et concerne exactement cette variante de l’équipement. L’opérateur doit aussi confirmer dans l’enregistrement de synchronisation de la base de connaissances que le document est à jour avant de s’y fier pour une intervention sur le terrain.
+:::
 
+:::warning Pièges courants
 - **Attendre de la RAG qu'elle modifie le modèle.** La RAG ajoute du contexte au moment de la requête ; les poids du modèle restent inchangés.
 - **Dimensions d'embeddings incompatibles.** La dimension de l'index vectoriel doit correspondre au modèle d'embeddings, sinon l'ingestion échoue.
 - **Segments trop grands ou trop petits.** Des segments immenses diluent la pertinence et consomment des jetons ; des segments minuscules perdent le contexte. Testez la stratégie.
 - **Absence d'instruction "Je ne sais pas".** Sans elle, le modèle risque de combler les lacunes par des suppositions lorsque la récupération ne trouve rien.
 - **Oubli du contrôle d'accès.** Une base de connaissances peut exposer chaque document indexé. N'indexez que ce que les utilisateurs ont le droit de voir, ou filtrez par métadonnées.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Définir la RAG et expliquer comment elle ancre les réponses dans les données de l'entreprise.
 - Décrire Amazon Bedrock Knowledge Bases et ses usages métier.
 - Identifier les magasins vectoriels AWS : OpenSearch Service, Aurora et RDS for PostgreSQL (pgvector), Neptune Analytics, ainsi que les autres options prises en charge par Knowledge Bases.
 - Comparer la RAG au fine-tuning en matière de fraîcheur, de citations et de coût.
+:::
 
 ## Résumé
 

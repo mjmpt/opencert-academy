@@ -1,14 +1,63 @@
 ---
 id: aif-l-2.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: fr
-title: "Concepts de l'IA agentique : outils, MCP, mémoire, schémas multi-agents et orchestration"
-summary: "Ce qui rend un système agentique, comment les agents utilisent les outils et le Model Context Protocol, comment fonctionne la mémoire, et les schémas courants multi-agents et de workflows sur AWS."
+title: 'Concepts de l''IA agentique : outils, MCP, mémoire, schémas multi-agents et orchestration'
+summary: Ce qui rend un système agentique, comment les agents utilisent les outils et le Model Context Protocol, comment fonctionne la mémoire,
+  et les schémas courants multi-agents et de workflows sur AWS.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - model context protocol
+  - multi-agent
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html
+  title: Add memory to your Amazon Bedrock AgentCore agent
+  checked: 2026-11-24
+  expect:
+  - short-term memory
+  - long-term memory
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html
+  title: Amazon Bedrock AgentCore Gateway
+  checked: 2026-11-24
+  expect:
+  - gateway
+  - model context protocol
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/agentic-ai-frameworks/strands-agents.html
+  title: Strands Agents (AWS Prescriptive Guidance)
+  checked: 2026-11-24
+  expect:
+  - strands agents
+  - model-driven
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents-multi-agent-collaboration.html
+  title: Multi-agent collaboration (Amazon Bedrock Agents)
+  checked: 2026-11-24
+  expect:
+  - supervisor agent
+  - collaborator agent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Le chatbot de service client d'une agence de voyages répond bien aux questions, mais chaque modification d'une réservation nécessite encore un conseiller humain. Le responsable produit souhaite un assistant capable de consulter une réservation, vérifier la disponibilité des sièges, modifier un vol, appliquer la différence tarifaire et envoyer le nouvel itinéraire par e-mail, le tout au sein d'une seule conversation. Le responsable sécurité est inquiet : « S'il peut modifier des vols, qu'est-ce qui l'empêche de modifier le mauvais vol, ou tous les vols ? » L'équipe d'architecture est invitée à expliquer le fonctionnement de l'IA agentique, les composants requis et la place des services AWS avant le démarrage de tout développement.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -109,21 +158,70 @@ supervisor -> comms_agent: send_email(nouvel itinéraire) -> OK
 
 L'agent ne peut appeler que les outils qui lui sont donnés. Ces outils sont limités aux réservations du client connecté, les modifications exigent une confirmation et une politique en dehors du modèle bloque tout le reste. Chaque appel est tracé. Le modèle raisonne, mais des contrôles déterministes décident de ce qu'il est autorisé à faire.
 
-## Pièges courants
+:::predict L’assistant de modification de réservation a trouvé deux vols le samedi et une différence tarifaire, mais le client n’a choisi aucun vol ni approuvé de frais. Que doit faire l’agent ensuite ?
+Il doit présenter les options et le montant, puis attendre une confirmation explicite avant d’utiliser un outil de modification ou de paiement. L’accès aux outils doit rester limité à la réservation du client connecté, et les règles ainsi que la traçabilité doivent être appliquées en dehors du modèle. Un plan formulé avec aisance ne constitue pas une autorisation du client.
+:::
+```oca-lab
+{
+  "id": "aif21b-rebooking-approval-001",
+  "type": "branch",
+  "title": "Contrôler une modification de réservation",
+  "start": "review-options",
+  "nodes": {
+    "review-options": {
+      "prompt": "Le client demande à déplacer son vol du vendredi. La recherche de réservation renvoie deux places pour le samedi et des tarifs différents. Que doit faire l’assistant avant de modifier la réservation ?",
+      "choices": [
+        {
+          "label": "Choisir le vol le plus tôt et envoyer immédiatement la demande de modification.",
+          "verdict": "avoid",
+          "outcome": "L’assistant modifie une réservation sans l’accord du client.",
+          "explain": "Le modèle ne doit pas interpréter une demande générale comme l’approbation d’un vol et d’un tarif précis."
+        },
+        {
+          "label": "Présenter les deux vols disponibles et leurs différences tarifaires, puis demander au client de choisir.",
+          "verdict": "best",
+          "outcome": "Le client reçoit les informations nécessaires pour faire un choix éclairé.",
+          "explain": "Une recherche en lecture seule peut éclairer l’étape suivante sans modifier la réservation.",
+          "next": "confirm-change"
+        }
+      ]
+    },
+    "confirm-change": {
+      "prompt": "Le client choisit le vol de 10:15, mais n’a pas approuvé la différence tarifaire indiquée. Que faut-il faire avant d’exécuter les outils de paiement et de réservation ?",
+      "choices": [
+        {
+          "label": "Considérer le choix du vol comme une autorisation de facturer la différence tarifaire.",
+          "verdict": "avoid",
+          "outcome": "Des frais pourraient être facturés sans approbation explicite de leur montant.",
+          "explain": "Choisir un vol ne confirme pas l’étape de paiement distincte."
+        },
+        {
+          "label": "Indiquer le montant exact de la différence tarifaire et attendre une confirmation explicite avant toute modification ou facturation.",
+          "verdict": "best",
+          "outcome": "Il est possible de vérifier le montant autorisé et la modification de réservation avant leur exécution.",
+          "explain": "La confirmation conditionne l’utilisation des outils qui produisent un effet, tandis que les règles continuent de limiter la réservation et les frais."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Pièges courants
 - **Donner à un agent des outils trop larges « au cas où ».** Chaque outil est une surface d'attaque. Donnez le jeu minimal d'outils, restreint à l'utilisateur.
 - **Compter uniquement sur l'invite pour la sécurité.** Les instructions peuvent être ignorées ou manipulées. Appliquez les limites dans le code et les politiques en dehors du modèle.
 - **Traiter MCP comme un modèle.** MCP est un protocole pour connecter les agents aux outils et aux données, pas un modèle d'IA.
 - **Tout stocker dans la mémoire à long terme.** Ne conservez que ce qui aide l'utilisateur, avec consentement et limites de rétention.
 - **Construire une grande équipe multi-agents pour une tâche simple.** Chaque passage de relais ajoute des jetons, de la latence et des points de défaillance.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Expliquer la boucle d'agent : planifier, appeler des outils, observer, répéter.
 - Décrire MCP et son rôle dans la connexion des agents aux systèmes externes.
 - Comparer la mémoire à court terme et à long terme pour les agents.
 - Reconnaître les schémas multi-agents (superviseur, workflow, essaim) et quand les utiliser.
 - Identifier AgentCore, Strands Agents et leurs rôles dans la création d'agents sur AWS.
+:::
 
 ## Résumé
 

@@ -1,14 +1,50 @@
 ---
 id: aif-l-2.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: zh-hant
-title: "生成式 AI 概念：Token、嵌入、Transformer、基礎模型生命週期與 Token 計價"
-summary: "GenAI 的基本組成（token、分塊、嵌入、向量、Transformer、多模態與擴散模型）、基礎模型生命週期、以 token 計費的運作方式，以及情境工程的意義。"
+title: 生成式 AI 概念：Token、嵌入、Transformer、基礎模型生命週期與 Token 計價
+summary: GenAI 的基本組成（token、分塊、嵌入、向量、Transformer、多模態與擴散模型）、基礎模型生命週期、以 token 計費的運作方式，以及情境工程的意義。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - token-based pricing
+  - context engineering
+  - diffusion models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家軟體公司的支援團隊想要一個助理，能根據 4,000 頁的產品手冊回答客戶問題。財務主管看到兩週試行期的第一張帳單，他問為什麼帳單變成三倍，明明團隊「只是把手冊加到提示裡」。工程經理在每場會議中也聽到「token」、「嵌入」與「上下文視窗」等詞，卻無法向財務部門解釋。她為雲端架構師開了一張工單：「請說明生成式 AI 的基本概念、我們如何計費，以及如何在不損害品質的前提下控制成本。」
+:::
 
 ## 核心知識
 
@@ -102,21 +138,25 @@ summary: "GenAI 的基本組成（token、分塊、嵌入、向量、Transformer
 
 在切換之前，團隊把 200 個真實的過去問題同時送進兩種設計，並由兩位支援工程師為回答評分。設計 B 在其中 93% 的問題上得分相同或更好，而成本只是一小部分。
 
-## 常見誤區
+:::predict 支援團隊在每個請求中貼上相當於 28,000 個詞元的操作手冊內容，每天處理 3,000 個請求，但試行中相關答案通常只需參考幾個章節。架構師應建議採用哪種設計？為什麼？
+對分段後的手冊進行檢索，只將相關片段與問題一併送出。這樣可減少重複輸入，降低詞元費用與延遲，並提供與支援請求相關的模型脈絡。在取代試行方案前，團隊應使用相同問題比較檢索品質和詞元總量。
+:::
 
+:::warning 常見誤區
 - **把 token 當成字數。** Token 數取決於斷詞器；應使用紀錄中模型自身的計數來估算。
 - **忽略輸出 token。** 它們通常每個 token 價格較高，而且會影響延遲。
 - **把上下文視窗塞滿。** 上下文越多不一定越好。無關的文字會提高成本，還可能降低準確率。
 - **把嵌入與生成的答案混為一談。** 嵌入是用於搜尋與相似度比對的向量，不是給使用者看的文字。
 - **混淆擴散模型與 Transformer 模型。** 擴散模型是透過去除雜訊產生圖像的常見選擇；文字領域則以 Transformer 為主。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 定義 token、分塊、嵌入、向量、Transformer、LLM、FM、多模態模型與擴散模型。
 - 辨識摘要、助理、翻譯、程式碼生成與搜尋等 GenAI 使用情境。
 - 把 FM 生命週期的各階段依序排列，從資料選擇到回饋。
 - 說明輸入與輸出的每 token 計價如何影響成本與延遲。
 - 描述情境工程，以及它為何能同時提升品質與降低成本。
+:::
 
 ## 總結
 

@@ -1,14 +1,56 @@
 ---
 id: aif-l-3.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.3
 lang: ko
-title: "기반 모델 학습 및 미세 조정과 데이터 준비"
-summary: "사전 학습, 미세 조정, 지속적 사전 학습, 증류 및 강화 미세 조정의 개념, 미세 조정 방법(지침 조정, 도메인 적응, 전이 학습), 그리고 RLHF를 포함한 데이터 큐레이션, 거버넌스, 크기 조정 및 레이블링 방법을 설명합니다."
+title: 기반 모델 학습 및 미세 조정과 데이터 준비
+summary: 사전 학습, 미세 조정, 지속적 사전 학습, 증류 및 강화 미세 조정의 개념, 미세 조정 방법(지침 조정, 도메인 적응, 전이 학습), 그리고 RLHF를 포함한 데이터 큐레이션, 거버넌스, 크기 조정 및 레이블링 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - fine-tuning
+  - reinforcement fine-tuning
+  - distillation
+  - labeled
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Model distillation (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html
+  title: Train a model with Amazon SageMaker AI
+  checked: 2026-11-24
+  expect:
+  - training
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - instruction tuning
+  - transfer learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 법률 사무소는 일반 기반 모델을 사용하여 고객에게 보낼 서한 초안을 작성하고 있습니다. 파트너 변호사들은 속도는 마음에 들어 하지만 결과물에는 만족하지 못합니다. 서한이 사무소의 형식을 따르지 않고, 영국 고객에게 미국식 철자를 사용하며, 사무소의 표준 면책 조항을 누락하기 때문입니다. 프롬프트에 긴 예시를 넣으면 도움이 되지만 매 호출마다 속도가 느려지고 비용이 많이 듭니다. 지식 관리 책임자는 모델 맞춤화를 제안하며 IT 팀에 계획을 요청합니다. "어떤 유형의 학습이 필요하며, 어떤 데이터를 준비해야 하고, 데이터가 고객 서신이라는 점을 고려할 때 어떤 거버넌스가 적용되어야 합니까?"
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -98,20 +140,24 @@ IT 팀은 다음과 같이 맞춤화 계획을 수립합니다.
 
 미세 조정 이후 100개의 테스트 서한 중 91개가 사무소 구조를 따르고 올바른 면책 조항을 포함했으며, 이는 짧은 프롬프트를 사용한 기본 모델의 54개에 비해 크게 향상된 수치입니다. 매 호출마다 긴 예시를 넣어 스타일을 설명할 필요가 없어졌기 때문에 프롬프트가 훨씬 짧아졌고, 그 결과 서한당 입력 토큰 수도 감소했습니다.
 
-## 흔한 실수
+:::predict 로펌 팀이 최신 제출 기한을 기억하게 하려고 모델을 파인튜닝해야 하나요?
+근거: 제안된 예시는 서신 구조와 주의 문구 배치를 가르치지만, 로펌은 달라지는 사건 정보와 법적 기한도 다룹니다. 변동되는 사실은 승인된 검색 자료나 검토된 사건 맥락에 두고, 파인튜닝은 구조와 어조 같은 안정적인 응답 행동을 강화하는 데만 사용하세요. 학습 전에 각 예시의 사용 권한, 가르치려는 행동에 대한 최신성, 라벨의 정확성, 서신 유형을 대표하는지를 확인하세요. 평가용으로 별도의 예시를 남겨 둡니다. 학습 후에는 동일한 프롬프트와 검토 기준으로 파인튜닝 모델과 기본 모델을 비교하세요. 학습에 사용한 예시에서 높은 점수를 받아도 새 사건을 올바르게 처리한다는 뜻은 아닙니다. 서신을 보내기 전에 법률 담당자가 실질적인 주장을 검토할 책임이 있습니다.
+:::
 
+:::warning 흔한 실수
 - **변동하는 사실을 추가하기 위해 미세 조정을 사용하는 것**: 법률과 사건 세부 정보는 변합니다. 사실 정보에는 RAG를 사용하고, 동작이나 스타일에는 미세 조정을 사용하십시오.
 - **검토되지 않은 데이터로 학습하는 것**: 모델이 오류와 오래된 템플릿을 그대로 모방합니다. 먼저 큐레이션하십시오.
 - **거버넌스 생략**: 학습 세트의 고객 데이터나 개인정보에는 법적 근거, 마스킹 및 액세스 제어가 필요합니다.
 - **불균형한 예시**: 주로 한 가지 서한 유형으로 학습된 모델은 다른 유형에서 성능이 저조합니다.
 - **지속적 사전 학습과 미세 조정의 혼동**: 지속적 사전 학습은 레이블이 없는 도메인 텍스트를 사용하고, 미세 조정은 레이블이 있는 프롬프트-응답 쌍을 사용합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - 사전 학습, 미세 조정, 지속적 사전 학습 및 증류를 구분합니다.
 - 지침 조정, 도메인 적응 및 전이 학습을 설명합니다.
 - 큐레이션, 거버넌스, 크기, 레이블링 및 대표성을 포함한 데이터 준비 요소를 설명합니다.
 - RLHF의 개념과 모델이 인간의 선호도에 맞춰 정렬되는 이유를 설명합니다.
+:::
 
 ## 요약
 

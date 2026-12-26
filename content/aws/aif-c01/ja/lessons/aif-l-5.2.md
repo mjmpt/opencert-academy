@@ -1,14 +1,65 @@
 ---
 id: aif-l-5.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-5.2
 lang: ja
-title: "AI のガバナンスとコンプライアンス: AWS サービス、データガバナンス、およびガバナンスプロセス"
-summary: "ガバナンスとコンプライアンスを支援する AWS サービス（AWS Config、Amazon Inspector、AWS Artifact、AWS CloudTrail、AWS Trusted Advisor）、AI のデータガバナンス戦略、および Generative AI Security Scoping Matrix などのフレームワークを用いたガバナンスレビューの進め方を解説します。"
+title: 'AI のガバナンスとコンプライアンス: AWS サービス、データガバナンス、およびガバナンスプロセス'
+summary: ガバナンスとコンプライアンスを支援する AWS サービス（AWS Config、Amazon Inspector、AWS Artifact、AWS CloudTrail、AWS Trusted Advisor）、AI のデータガバナンス戦略、および Generative
+  AI Security Scoping Matrix などのフレームワークを用いたガバナンスレビューの進め方を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+  title: What is AWS Config?
+  checked: 2026-11-24
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+  title: What is Amazon Inspector?
+  checked: 2026-11-24
+  expect:
+  - inspector
+  - vulnerability
+- url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+  title: What is AWS Artifact?
+  checked: 2026-11-24
+  expect:
+  - artifact
+  - compliance
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What is AWS CloudTrail?
+  checked: 2026-11-24
+  expect:
+  - cloudtrail
+- url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+  title: AWS Trusted Advisor
+  checked: 2026-11-24
+  expect:
+  - trusted advisor
+- url: https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/
+  title: Generative AI Security Scoping Matrix (AWS)
+  checked: 2026-11-24
+  expect:
+  - scoping matrix
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html
+  title: AIF-C01 exam guide, Domain 5 (AWS)
+  checked: 2026-11-24
+  expect:
+  - generative ai security scoping matrix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある欧州の保険会社では、公開の生成 AI アプリを使った社員向けチャットボットから、独自の不正検知モデル、Amazon Bedrock 上でファインチューニングした保険金請求要約ツールまで、11 件の AI プロジェクトが進行しています。新しく着任した最高コンプライアンス責任者（CCO）は、これらの一元的な台帳も、共通のレビュープロセスも、監査人向けの一貫した証跡も存在しないことに気付きました。取締役会からは 1 四半期以内に AI ガバナンスプログラムを策定するよう求められました。どのプロジェクトにどのリスクがあり、何を証明すべきか、どの頻度でレビューし、どの AWS サービスから証跡を取得するのかを明確にする必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,51 +112,71 @@ summary: "ガバナンスとコンプライアンスを支援する AWS サー�
 コンプライアンス責任者は次のような AI ガバナンスプログラムを策定します。
 
 ```text
-AI governance program (board paper GOV-2026-04)
+AIガバナンスプログラム (取締役会資料 GOV-2026-04)
 
-1. Inventory (all 11 systems) with scoping matrix level, owner, data classes, risk tier
-   ID   System                    Scope  Risk   Review cadence
-   A01  Staff public chatbot      1      Med    6 months + usage policy
-   A04  CRM with AI email drafts  2      Med    6 months + vendor review
-   A06  Claims Q&A on Bedrock     3      High   Quarterly
-   A07  Fine-tuned summarizer     4      High   Quarterly + on retrain
-   A09  Fraud model (SageMaker)   5      High   Quarterly + on retrain
+1. インベントリ (全11システム): スコープマトリックスのレベル、担当者、データ分類、リスク区分
+   ID   システム                  範囲   リスク   レビュー頻度
+   A01  職員向け公開チャットボット 1      中      6か月 + 利用ポリシー
+   A04  AIメール下書き付きCRM     2      中      6か月 + ベンダーレビュー
+   A06  Bedrock上の請求Q&A        3      高      四半期ごと
+   A07  ファインチューニング済み要約器 4      高      四半期ごと + 再学習時
+   A09  不正モデル (SageMaker)    5      高      四半期ごと + 再学習時
 
-2. Policies: acceptable use, approved models list, no customer data in scope 1 tools,
-   human review for decisions affecting customers
+2. ポリシー: 許容される利用、承認済みモデル一覧、スコープ1ツールに顧客データを含めない、
+   顧客に影響する判断には人手レビュー
 
-3. Evidence (per AWS account)
-   AWS Config rules: S3 encryption, no public buckets, CloudTrail enabled
-   CloudTrail organization trail -> central log archive account
-   Bedrock model invocation logging for A06, A07 (encrypted, 1-year retention)
-   Inspector on all AI app containers and Lambda functions
-   Trusted Advisor security checks reviewed monthly
-   AWS Artifact reports supplied to external auditors
+3. 証拠 (AWSアカウントごと)
+   AWS Configルール: S3暗号化、公開バケットなし、CloudTrail有効
+   CloudTrail組織Trail -> 中央ログアーカイブアカウント
+   A06、A07のBedrockモデル呼び出しログ (暗号化、1年間保持)
+   すべてのAIアプリコンテナとLambda関数でInspectorを実行
+   Trusted Advisorのセキュリティチェックを毎月レビュー
+   AWS Artifactレポートを外部監査人に提供
 
-4. Data governance: EU Regions only; retention: prompts 1 year, training data per
-   contract; deletion procedure tested twice a year
+4. データガバナンス: EUリージョンのみ。保持期間: プロンプトは1年、学習データは
+   契約に従う。削除手順を年に二回テスト
 
-5. Training: all AI project staff complete the AI policy course yearly
+5. トレーニング: AIプロジェクト担当者全員が毎年AIポリシー研修を受講
 ```
 
 ### A07 の四半期レビュー
 
 レビュー資料パックには、モデルカードと最新の評価結果、トレーニングデータ用バケットの AWS Config 準拠状況、カスタムモデルやガードレールを変更した人物の CloudTrail 記録、アプリコンテナに対する Inspector の検出結果（重大な未対応項目がないこと）、請求担当者による出力サンプルレビュー、前回レビュー以降のインシデントが含まれます。委員会は承認、条件付き承認、または一時停止を判断します。
 
-## よくある落とし穴
+### 変化するAIシステムのガバナンスレビュー例
 
+ガバナンス台帳は、プロジェクト名の一覧ではなく、運用中の管理記録です。すべてのAIシステムに、不変の識別子、説明責任を負う責任者、業務目的、モデルとプロバイダー、データ分類、ユーザー層、デプロイ先アカウントとリージョン、現在のスコープレベルを設定します。システムが一般向け消費者ツール、サードパーティアプリケーション、既存のモデルAPI、ファインチューニング済みモデル、または組織が訓練したモデルのどれを使うか記録します。顧客に影響するシステム、個人情報や規制対象データを使うシステム、人によるレビューに依存するシステムも台帳に示します。対象範囲が変わったプロジェクトは再評価が必要です。エンドポイント名が同じという理由で、以前の承認を引き継いではいけません。
+
+証拠の情報源は、答える質問に合わせます。AWS Configは設定を記録し、ストレージ暗号化やパブリックアクセスなどのルールを評価できます。Inspectorは、対応するコンピューティングリソースやイメージのソフトウェア脆弱性を報告します。CloudTrailは、記録対象のモデルやガードレールの変更を含む、アカウントのAPI操作を記録します。Artifactは監査担当者が確認するAWSのコンプライアンス報告書や契約を提供します。顧客自身のAPI操作記録ではありません。Trusted Advisorは、アクセスや未使用リソースなど、選定されたベストプラクティス上の懸念を示します。Audit Managerは、証拠の継続的な収集とフレームワークへの対応付けを支援します。これらのサービスは、検出事項が関連するか判断し、証拠を添えて解決する責任者の代わりにはなりません。
+
+データガバナンスは、データの全ライフサイクルに及びます。作成される元データ、プロンプト、出力、埋め込み、ログについて、利用者、保管場所、アーカイブまたは削除の期限を特定します。業務上必要な量を超えてデータを集める前に、保持期間を定めます。推論とストレージの場所が契約上および法的な要件を満たすか確認します。各分類のアクセスを制限し、ログを保護された場所に保管します。保持ルールは検証可能でなければなりません。削除手順を文書化し、該当する派生データや複製にも適用されることを確認し、手順の実施証拠を残します。将来のモデル評価に役立つかもしれないという理由だけで、プロンプトを無期限に保持してはいけません。
+
+レビューの労力は、リスクと変更に応じて配分します。顧客に影響する、または機微情報を使う高影響システムには、説明責任を負う責任者、定期レビュー、重要な変更後のレビューが必要です。重要な変更には、新しいデータ、モデルの再訓練、新しいツール、新しいユーザー層などがあります。技術レビューでは、設定、アクセス、評価、脆弱性の検出事項、インシデント記録を確認できます。業務レビューでは、システムが承認済みの目的に引き続き役立つかを確認します。法務および倫理レビューでは、公平性、プライバシー、ライセンス、影響を受ける人への通知や異議申し立ての機会を検討します。研修記録によって、スタッフが許可された用途と懸念の報告方法を理解していることを確認します。
+
+Generative AI Security Scoping Matrixは、ソリューションのどの範囲をチームが担うかを特定するのに役立ちます。一般向けチャットボットと、事前学習済みモデルAPIを使うアプリケーションでは、責任の範囲が異なる場合があります。ファインチューニングでは訓練データとモデルのカスタマイズに対する管理が加わり、モデルをゼロから訓練するとさらに責任が増えます。スコープのラベルは、管理策と証拠の一覧につなげるもので、それ自体をリスクスコアにしてはいけません。各レイヤーを管理する当事者と、顧客が実装すべき安全策を記録します。外部アプリケーションでは、プロバイダーの規約と従業員が共有できるデータを確認します。独自システムでは、データ保護、アプリケーションセキュリティ、評価、監視、運用責任をレビュー計画に含めます。
+
+ガバナンス委員会は、検出から解決までの経緯を追跡できる必要があります。システム識別子、要件、観測した証拠、責任者、期限、判断、是正措置、検証結果を添付します。未解決の検出事項には、一時的に受け入れる理由と例外の失効日を示します。集計状況は経営層の優先順位付けに役立ちますが、ダッシュボードの件数は是正の証拠ではありません。元の記録を抽出して確認し、証拠が最新で正しいアカウントとシステムに結び付いており、未承認の編集から保護されていることを検証します。これにより、ガバナンスプログラムを四半期ごとの書類作成にせず、正式監査の間も役立つものにできます。
+
+レビューの証拠は、運用に役立ち、リスクに見合うものである必要があります。調査を始めるシグナル、一時的な例外を承認できる人、変更の効果を確認する方法を定めます。重大度が高いInspectorの検出事項と、本番以外のイメージにある重大度の低いパッケージでは緊急度が異なる場合がありますが、どちらにも責任者と処置判断が必要です。Configの準拠状況でバケットがプライベートだと分かっても、許可されたプリンシパルが適切かどうかは別途アクセスレビューで判断します。CloudTrailは操作の文脈を提供しますが、スタッフはシステム台帳や変更チケットとの関連付け方法を把握しておく必要があります。最新の証拠からレビューパックを作成し、重要な管理策を手作業で抽出確認して、未解決の前提を記録します。データ分類、プロバイダー、ユーザー層が変わった場合は、次の定期レビューを待たずにガバナンス判断を再開します。
+
+:::predict 保険金請求の要約システムは、事前学習済みモデルAPIを使うアプリケーションとして承認されました。現在、チームは顧客の請求記録でファインチューニングし、毎月再訓練していますが、台帳には以前のスコープと年次レビューが記載されたままです。次のリリースを承認する前に、コンプライアンス責任者は何を変更すべきでしょうか。
+ファインチューニング済みモデル、顧客データ、再訓練プロセスを反映するように、台帳とスコープ評価を更新します。アクセス、データライフサイクル、データ所在地、保持期間、評価、訓練とデプロイを担う責任者を再評価します。重要な再訓練や変更ごとのレビューを含む、リスクに応じた頻度を設定し、関連するAWS管理策から最新の証拠を収集します。以前のアプリケーション承認が、新しいデータとカスタマイズまで対象にしているとみなしてはいけません。
+:::
+
+:::warning よくある落とし穴
 - **台帳（インベントリ）がないこと。** 社員による公開ツールの利用を含め、把握していない AI システムは統制できません。
 - **すべてに画一的なレビュープロセスを適用すること。** リスクとスコープ水準に応じて労力を配分する必要があります。
 - **AWS Artifact と CloudTrail を混同すること。** Artifact は AWS のコンプライアンスレポートを提供し、CloudTrail は自社アカウントの API アクティビティを記録します。
 - **AWS Config と Amazon Inspector を混同すること。** Config はリソース構成の準拠状況を追跡し、Inspector はソフトウェアの脆弱性を検出します。
 - **保持ルールなしでログを取ること。** ポリシーと法令が求める期間だけ保護して保持し、予定どおり削除する必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AWS Config、Amazon Inspector、AWS Artifact、AWS CloudTrail、AWS Trusted Advisor をそれぞれのガバナンス要件と対応付ける。
 - データガバナンス戦略（ライフサイクル、ロギング、レジデンシー、モニタリング、オブザベーション、リテンション）を説明する。
 - ガバナンスプロセス（ポリシー、レビュー頻度、レビュー戦略、フレームワーク、透明性基準、トレーニング）を説明する。
 - Generative AI Security Scoping Matrix を使ってソリューションの位置付けと責任範囲を判断する。
+:::
 
 ## まとめ
 

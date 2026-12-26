@@ -1,14 +1,65 @@
 ---
 id: aif-l-5.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-5.2
 lang: ko
-title: "AI 거버넌스와 규정 준수: AWS 서비스, 데이터 거버넌스, 거버넌스 프로세스"
-summary: "거버넌스와 규정 준수를 돕는 AWS 서비스(AWS Config, Amazon Inspector, AWS Artifact, AWS CloudTrail, AWS Trusted Advisor), AI를 위한 데이터 거버넌스 전략, 그리고 Generative AI Security Scoping Matrix 같은 프레임워크로 거버넌스 검토를 수행하는 방법을 설명합니다."
+title: 'AI 거버넌스와 규정 준수: AWS 서비스, 데이터 거버넌스, 거버넌스 프로세스'
+summary: 거버넌스와 규정 준수를 돕는 AWS 서비스(AWS Config, Amazon Inspector, AWS Artifact, AWS CloudTrail, AWS Trusted Advisor), AI를 위한 데이터 거버넌스 전략, 그리고 Generative
+  AI Security Scoping Matrix 같은 프레임워크로 거버넌스 검토를 수행하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+  title: What is AWS Config?
+  checked: 2026-11-24
+  expect:
+  - aws config
+- url: https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html
+  title: What is Amazon Inspector?
+  checked: 2026-11-24
+  expect:
+  - inspector
+  - vulnerability
+- url: https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html
+  title: What is AWS Artifact?
+  checked: 2026-11-24
+  expect:
+  - artifact
+  - compliance
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What is AWS CloudTrail?
+  checked: 2026-11-24
+  expect:
+  - cloudtrail
+- url: https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html
+  title: AWS Trusted Advisor
+  checked: 2026-11-24
+  expect:
+  - trusted advisor
+- url: https://aws.amazon.com/ai/generative-ai/security/scoping-matrix/
+  title: Generative AI Security Scoping Matrix (AWS)
+  checked: 2026-11-24
+  expect:
+  - scoping matrix
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain5.html
+  title: AIF-C01 exam guide, Domain 5 (AWS)
+  checked: 2026-11-24
+  expect:
+  - generative ai security scoping matrix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 유럽 보험사에는 진행 중인 AI 프로젝트가 열한 개 있습니다. 직원용 챗봇은 공개 GenAI 앱을 쓰고, 사기 탐지 모델은 직접 만들었으며, 보험금 청구 요약기는 Amazon Bedrock에서 미세 조정했습니다. 새로 부임한 최고 준법 책임자는 이 시스템들의 중앙 목록도, 공통 검토 절차도, 감사관에게 보여 줄 일관된 증거도 없다는 것을 알게 됩니다. 이사회는 한 분기 안에 AI 거버넌스 프로그램을 만들라고 요구합니다. 어떤 프로젝트에 어떤 위험이 있는지, 각 프로젝트가 무엇을 증명해야 하는지, 얼마나 자주 검토하는지, 그리고 어떤 AWS 서비스가 증거를 만들어 낼지를 정해야 합니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -91,20 +142,40 @@ AI 거버넌스 프로그램 (이사회 문서 GOV-2026-04)
 
 검토 자료에는 모델 카드와 최신 평가 결과, 학습 데이터 버킷의 Config 준수 상태, 사용자 지정 모델이나 가드레일을 누가 바꿨는지에 대한 CloudTrail 기록, 앱 컨테이너에 대한 Inspector 결과(열린 치명적 문제 없음), 보험금 청구 전문가가 검토한 출력 샘플, 지난 검토 이후의 사고가 포함됩니다. 위원회는 승인, 조치 조건부 승인, 또는 중단을 결정합니다.
 
-## 흔한 실수
+### 변화하는 AI 시스템의 거버넌스 검토 사례
 
+거버넌스 목록은 프로젝트 이름을 모아 둔 목록이 아니라 실제 통제 기록입니다. 모든 AI 시스템에 안정적인 식별자, 책임 있는 담당자, 업무 목적, 모델과 제공자, 데이터 등급, 사용자 집단, 배포 계정과 리전, 현재 범위 수준을 부여합니다. 시스템이 일반 소비자용 공개 도구, 타사 애플리케이션, 기존 모델 API, 미세 조정 모델, 조직이 학습한 모델 중 무엇을 사용하는지 기록합니다. 고객에게 영향을 주는 시스템, 개인정보나 규제 대상 데이터를 사용하는 시스템, 사람의 검토에 의존하는 시스템도 목록에 표시해야 합니다. 범위가 바뀐 프로젝트는 재평가해야 합니다. 엔드포인트 이름이 같다는 이유로 이전 승인을 그대로 이어받아서는 안 됩니다.
+
+답하려는 질문에 맞춰 근거 출처를 선택합니다. AWS Config는 설정을 기록하고 저장소 암호화나 공개 접근 같은 규칙을 평가할 수 있습니다. Inspector는 지원되는 컴퓨팅 및 이미지 리소스의 소프트웨어 취약점을 보고합니다. CloudTrail은 모델과 가드레일 변경을 포함해 기록되는 계정 API 활동을 남깁니다. Artifact는 감사자가 검토할 AWS 규정 준수 보고서와 계약을 제공하며, 고객 자체의 API 활동 기록은 아닙니다. Trusted Advisor는 접근 및 유휴 리소스 같은 일부 모범 사례 문제를 알려줍니다. Audit Manager는 근거를 지속적으로 수집하고 프레임워크에 대응시키는 데 도움을 줄 수 있습니다. 이러한 서비스는 발견 사항의 관련성을 판단하고 증거를 갖춰 종결하는 책임자를 대신하지 않습니다.
+
+데이터 거버넌스는 전체 데이터 수명 주기를 다룹니다. 어떤 원본 기록, 프롬프트, 출력, 임베딩, 로그가 생성되는지, 누가 사용할 수 있는지, 어디에 저장되는지, 언제 보관하거나 삭제해야 하는지 파악합니다. 업무상 필요한 양보다 더 많은 데이터를 수집하기 전에 보존 기간을 정합니다. 추론과 저장 위치가 계약 및 법적 요건에 부합하는지 검토합니다. 각 등급에 대한 접근을 제한하고 로그는 보호된 위치에 보관합니다. 보존 규칙은 검증할 수 있어야 합니다. 삭제 절차를 문서화하고, 해당되는 경우 복사본과 파생 데이터까지 삭제되는지 확인하며, 절차가 실행되었다는 근거를 보관합니다. 향후 모델 평가에 도움이 될지도 모른다는 이유만으로 프롬프트를 무기한 보관하지 않습니다.
+
+검토 노력은 위험과 변화에 맞춰야 합니다. 고객에게 영향을 주거나 민감한 정보를 사용하는 고영향 시스템에는 책임자, 정기 검토, 새 데이터, 모델 재학습, 새 도구, 새 사용자 집단 같은 중대한 변경 후 검토가 필요합니다. 기술 검토에서는 설정, 접근, 평가, 취약점 발견 사항, 사고 기록을 살펴볼 수 있습니다. 업무 검토에서는 시스템이 승인된 목적에 계속 부합하는지 확인합니다. 법률 및 윤리 검토에서는 공정성, 개인정보, 라이선스, 영향을 받는 사람에게 제공되는 고지나 이의 제기 절차를 고려합니다. 교육 기록은 직원이 허용된 사용과 우려 사항 보고 방법을 알고 있는지 보여줍니다.
+
+Generative AI Security Scoping Matrix는 팀이 솔루션의 어느 부분을 책임지는지 파악하도록 돕습니다. 공개 챗봇과 사전 학습 모델 API를 사용하는 애플리케이션은 책임 범위가 다를 수 있습니다. 미세 조정은 학습 데이터와 모델 맞춤화에 대한 통제를 추가하고, 처음부터 모델을 학습하면 책임이 더 늘어납니다. 범위 표시는 통제와 근거 목록으로 이어져야 하며 그 자체가 위험 점수가 되어서는 안 됩니다. 각 계층을 어느 당사자가 통제하는지, 고객이 어디에서 보호 조치를 구현해야 하는지 기록합니다. 외부 애플리케이션은 제공자 약관과 직원이 공유할 수 있는 데이터를 검토합니다. 맞춤형 시스템은 데이터 보호, 애플리케이션 보안, 평가, 모니터링, 운영 책임을 검토 계획에 포함합니다.
+
+거버넌스 위원회는 발견부터 종결까지 문제를 추적할 수 있어야 합니다. 시스템 식별자, 요구 사항, 관찰된 근거, 책임자, 기한, 결정, 개선 조치, 검증 결과를 연결합니다. 미해결 문제를 일시적으로 수용한다면 그 이유와 예외 만료일을 표시합니다. 통합 상태는 경영진의 우선순위 설정에 도움이 되지만 대시보드의 건수는 개선 조치의 증거가 아닙니다. 실제 기록을 표본으로 확인하고 근거가 최신인지, 올바른 계정과 시스템에 연결되었는지, 승인되지 않은 변경으로부터 보호되는지 검증합니다. 이렇게 하면 거버넌스 프로그램이 분기별 문서 작업으로 전락하지 않고 공식 감사 사이에도 쓸모를 유지합니다.
+
+검토 근거는 운영에 쓸 수 있어야 하며 위험에 비례해야 합니다. 어떤 신호가 조사를 촉발하는지, 누가 임시 예외를 승인할 수 있는지, 변경이 효과가 있었는지 팀이 어떻게 확인하는지 정합니다. Inspector의 심각한 발견 사항과 비운영 이미지의 낮은 심각도 패키지는 긴급성이 다를 수 있지만, 모두 책임자와 처리 결과가 있어야 합니다. Config 준수 정보는 버킷이 비공개로 유지됨을 보여줄 수 있지만, 허용된 주체가 적절한지는 별도의 접근 검토로 판단합니다. CloudTrail은 활동 맥락을 제공하지만 직원은 이를 시스템 목록 및 변경 티켓과 연계하는 방법을 알아야 합니다. 최신 근거로 검토 자료를 만들고 중요한 통제를 직접 표본 확인하며 해결되지 않은 가정을 기록합니다. 데이터 등급, 제공자, 사용자 집단이 바뀌면 다음 정기 검토까지 기다리지 말고 거버넌스 결정을 다시 검토합니다.
+
+:::predict 보험금 청구 요약 도구는 사전 학습 모델 API를 사용하는 애플리케이션으로 승인되었습니다. 이제 팀은 고객 청구 기록으로 도구를 미세 조정하고 매달 재학습하지만, 목록에는 이전 범위와 연례 검토 일정이 그대로 남아 있습니다. 다음 릴리스를 승인하기 전에 규정 준수 책임자는 무엇을 변경해야 할까요?
+목록과 범위 평가를 갱신하여 미세 조정 모델, 고객 데이터, 재학습 절차를 반영합니다. 접근, 데이터 수명 주기, 데이터 저장 위치, 보존, 평가, 학습 및 배포 책임자를 다시 검토합니다. 중대한 재학습이나 변경을 포함하는 위험 기반 검토 주기를 정하고 관련 AWS 통제에서 최신 근거를 수집합니다. 이전 애플리케이션 승인이 새로운 데이터와 맞춤 설정까지 포함한다고 간주하지 않습니다.
+:::
+
+:::warning 흔한 실수
 - **목록(인벤토리)이 없음.** 직원이 공개 도구를 쓰는 경우까지 포함해 모르는 AI 시스템은 거버넌스할 수 없습니다.
 - **모든 시스템에 같은 검토 절차를 적용함.** 노력은 위험과 범위 수준에 맞춰야 합니다.
 - **Artifact와 CloudTrail을 혼동함.** Artifact는 AWS의 규정 준수 보고서를 제공하고, CloudTrail은 고객의 API 활동을 기록합니다.
 - **Config와 Inspector를 혼동함.** Config는 리소스 구성의 준수 여부를 추적하고, Inspector는 소프트웨어 취약점을 찾습니다.
 - **보존 규칙 없는 로그.** 정책과 법이 요구하는 만큼만 보관하고, 보호하며, 일정에 따라 삭제해야 합니다.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - AWS Config, Amazon Inspector, AWS Artifact, AWS CloudTrail, AWS Trusted Advisor를 거버넌스 요구 사항에 맞춰 연결합니다.
 - 데이터 거버넌스 전략을 설명합니다. 수명 주기, 로깅, 데이터 상주 위치, 모니터링, 관찰, 보존이 여기에 포함됩니다.
 - 거버넌스 프로세스를 설명합니다. 정책, 검토 주기, 검토 전략, 프레임워크, 투명성 기준, 교육이 포함됩니다.
 - Generative AI Security Scoping Matrix를 사용해 솔루션의 위치와 그에 따른 책임을 정합니다.
+:::
 
 ## 요약
 

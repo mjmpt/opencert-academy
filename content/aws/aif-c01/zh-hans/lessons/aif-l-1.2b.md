@@ -1,14 +1,71 @@
 ---
 id: aif-l-1.2b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
 lang: zh-hans
-title: "AWS 托管 AI 服务，以及何时选择传统 ML 或基础模型"
-summary: "Amazon Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize 和 SageMaker AI 各自的功能，以及监管、可解释性与运维约束如何决定采用传统 ML 还是基础模型。"
+title: AWS 托管 AI 服务，以及何时选择传统 ML 或基础模型
+summary: Amazon Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize 和 SageMaker AI 各自的功能，以及监管、可解释性与运维约束如何决定采用传统 ML 还是基础模型。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend?
+  checked: 2026-11-24
+  expect:
+  - comprehend
+  - natural language
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-11-24
+  expect:
+  - transcribe
+  - speech
+- url: https://docs.aws.amazon.com/translate/latest/dg/what-is.html
+  title: What is Amazon Translate?
+  checked: 2026-11-24
+  expect:
+  - translate
+- url: https://docs.aws.amazon.com/polly/latest/dg/what-is.html
+  title: What is Amazon Polly?
+  checked: 2026-11-24
+  expect:
+  - polly
+  - speech
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2?
+  checked: 2026-11-24
+  expect:
+  - lex
+  - conversational
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition?
+  checked: 2026-11-24
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract?
+  checked: 2026-11-24
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家保险公司的联络中心希望进行现代化改造。项目需求书列出了六项需求：将所有通话录音转为文本、检测客户是否愤怒、翻译使用葡萄牙语或波兰语撰写的客户来信、读取以扫描 PDF 形式提交的理赔单、提供可通过电话受理首次出险报案的语音机器人，以及对每笔理赔进行欺诈风险评分。IT 负责人手下只有一个小型团队，没有数据科学家。她在架构评审会上问道：“这些需求中哪些可以直接采用现成的 AWS 服务，哪些需要定制模型，又有哪些适合使用基础模型？”
+:::
 
 ## 核心知识
 
@@ -83,20 +140,32 @@ AWS 提供多种内置 AWS 预训练模型的 AI 服务。您只需向 API 发�
 
 合规官要求每一笔被拒赔或升级审查的理赔都能向客户和监管机构清楚解释原因。在 SageMaker AI 中基于有标签理赔数据训练的梯度提升树模型能够输出稳定评分，可通过特征归因进行解释，且每次调用的成本不到一美分。虽然也可以通过提示词让 FM 对欺诈风险评分，但其回答在不同运行间可能存在波动、难以解释，而且在每年一百万笔理赔的规模下成本要高得多。
 
-## 常见误区
+### 案例解析：划清 API 与定制工作的界限
 
+对于联络中心，要列出每种通话所需的输出，并检查它属于标准能力还是特定于业务的预测。转录、情感分析、翻译和文档文本提取都是常见任务，而且团队构建模型的能力有限，因此可以评估通过托管 API 调用这些能力。语音机器人并不只是一个转录端点：它必须结合语音输入、对话式回复和获准的操作流程，因此架构评审应明确哪些部分可以使用现成服务，哪些部分适合使用基础模型。欺诈评分则不同，因为公司需要根据自身已标注的理赔结果学习风险估计；通用生成模型不能替代这项任务定义。对于每项服务，都要明确哪些数据会离开应用、哪些结果会被存储，以及不确定或后果重大的结果由谁处理。估算调用量和费用，并在作出运营承诺前测试有代表性的样本。托管服务可以减少基础设施工作，但不会免除隐私保护、质量检查、异常处理，也不会替团队决定输出是否适用于理赔决策。
+
+### 审核说明：守住处理流程的边界
+
+将样本语言和文档发送到任何服务之前，先行检查，并根据存储输出的敏感程度限制访问。提取文本时保留原始文件引用，以便审核人员追溯错误来源。定义服务超时时的重试行为，并避免工作流重试时存储重复结果。对于语音机器人，要区分口头回答与更改理赔记录等操作；授权和确认应放在应用流程中。这些检查让小团队能够使用托管能力，同时继续承担数据和业务决策的责任。
+
+:::predict 保险公司需要转录、情感分析、翻译、扫描表单提取、语音机器人和欺诈评分，但没有数据科学团队；架构评审应如何区分这些需求？
+对常见的转录、情感分析、翻译和文档提取任务评估托管 API；对语音机器人的对话体验评估基础模型，并明确控制其操作的方式。如果已标注结果和验证足以支持，就将理赔欺诈评分保留为定制监督式 ML 问题，而不是把它当作通用文本生成。
+:::
+
+:::warning 常见误区
 - **为已解决的问题训练自定义模型。** 语音转文本、翻译和 OCR 已有现成的托管服务，应优先从这里入手。
 - **混淆 Polly 和 Transcribe。** Transcribe 将语音转为文本；Polly 将文本转为语音。
 - **混淆 Textract 和 Rekognition。** Textract 读取文档、表单和表格；Rekognition 分析图像和视频中的物体、人脸和场景。
 - **将 FM 用于受监管的评分任务。** 非确定性、难以解释的输出不适合结构化数据上的受审计决策。
 - **忽略用于机器人的 Lex。** Lex 提供意图、槽位和对话管理，是构建对话式界面的托管服务。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将业务需求匹配到 Comprehend、Transcribe、Translate、Polly、Lex、Rekognition、Textract、Personalize 或 SageMaker AI。
 - 阐明托管 AI 服务是预训练的且无需 ML 专业知识，而 SageMaker AI 用于构建自定义模型。
 - 依据监管要求、可解释性和运维约束，在传统 ML 与 FM 之间做出选择。
 - 识别组合服务管道，例如先使用 Transcribe 再使用 Comprehend。
+:::
 
 ## 总结
 

@@ -1,14 +1,49 @@
 ---
 id: aif-l-3.4b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: ja
-title: "FM アプリケーションとビジネス成果の評価: RAG、エージェント、ワークフロー、および適合メトリクス"
-summary: "FM アプリケーション全体（RAG の検索と生成、エージェント、マルチステップワークフロー）を評価する方法と、タスク完了率、ユーザー満足度、インタラクションあたりのコスト、生産性によってビジネス目標の達成を示す方法を解説します。"
+title: 'FM アプリケーションとビジネス成果の評価: RAG、エージェント、ワークフロー、および適合メトリクス'
+summary: FM アプリケーション全体（RAG の検索と生成、エージェント、マルチステップワークフロー）を評価する方法と、タスク完了率、ユーザー満足度、インタラクションあたりのコスト、生産性によってビジネス目標の達成を示す方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+  title: Evaluate RAG sources with Amazon Bedrock evaluations
+  checked: 2026-11-24
+  expect:
+  - retrieve only
+  - retrieve and generate
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html
+  title: AgentCore Evaluations (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - evaluations
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+  title: AgentCore Observability (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - observability
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - task completion rate
+  - cost per interaction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある通信会社は 3 か月前に自社アプリ内で AI アシスタントを公開しました。ナレッジベースから質問に答えるだけでなく、モバイルプランの変更、SIM の注文、エンジニア訪問の予約といった操作も実行できます。公開前のテストではモデルのスコアは良好でした。今回、取締役会から四半期レビューを求められました。「顧客にとっても当社にとっても、本当に機能しているのか」という問いです。デジタルプロダクトオーナーが確認したところ、チームは固定のテストセットでモデルの回答品質を測っただけでした。顧客が実際にタスクを完了できたか、1 回の会話にいくらかかっているか、失敗時にどのステップでつまずいているかは誰も測定していませんでした。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,32 +100,32 @@ Amazon Bedrock 評価は 2 種類の RAG 評価ジョブをサポートしてい
 プロダクトオーナーは本番トレースと新しいテストセットを使って四半期レビューを実施します。
 
 ```text
-Assistant quarterly review (Q3) : data sources
-  AgentCore Observability traces: 410,000 sessions
-  App feedback widget: thumbs up/down, optional comment
-  Billing: model tokens, knowledge base, hosting, tool Lambda costs
-  Contact center: calls tagged "after app assistant"
+アシスタント四半期レビュー (Q3): データソース
+  AgentCore Observabilityのトレース: 410,000セッション
+  アプリのフィードバックウィジェット: 高評価/低評価、任意コメント
+  請求: モデルトークン、ナレッジベース、ホスティング、ツールLambdaの費用
+  コンタクトセンター: "after app assistant"タグ付き通話
 
-Component evaluation
-  RAG (Bedrock retrieve-and-generate job, 500 real questions with ground truth)
-    Context relevance 0.86   Correctness 0.88   Faithfulness 0.95
-  Agent (AgentCore Evaluations on 2,000 sampled sessions)
-    Plan change:   success 91%, avg 4.2 steps
-    SIM order:     success 88%
-    Engineer visit: success 63%  <- lowest
+コンポーネント評価
+  RAG (Bedrockの検索生成ジョブ、正解データ付き実際の質問500件)
+    コンテキスト関連性 0.86   正確性 0.88   忠実性 0.95
+  エージェント (2,000件のサンプルセッションをAgentCore Evaluationsで評価)
+    プラン変更:   成功率91%、平均4.2ステップ
+    SIM注文:     成功率88%
+    エンジニア訪問: 成功率63% <- 最低
 ```
 
 ### ビジネスメトリクス
 
 ```text
-                          Q3 result   Target
-Task completion rate      74%         70%
-User satisfaction (thumbs up share) 81%   80%
-Cost per interaction      0.11        0.15
-Escalation rate           19%         20%
-Calls avoided (est.)      96,000      80,000
-Agent cost of those calls avoided at 4.50 each: 432,000
-Assistant total cost Q3 (410,000 x 0.11): 45,100
+                          Q3結果   目標
+タスク完了率              74%         70%
+ユーザー満足度 (高評価の割合) 81%   80%
+インタラクションあたりの費用 0.11        0.15
+エスカレーション率         19%         20%
+回避した通話 (推定)        96,000      80,000
+回避した通話のエージェント費用 (通話あたり4.50): 432,000
+アシスタントのQ3総費用 (410,000 x 0.11): 45,100
 ```
 
 ### 弱いステップの特定
@@ -101,20 +136,24 @@ Assistant total cost Q3 (410,000 x 0.11): 45,100
 
 報告書は 3 点にまとめられました。アシスタントは 4 件中 3 件のタスクを人間なしで完了していること、顧客から肯定的な評価を得ていること、そして削減できた電話対応コストの約 10 分の 1 の費用で運用できていることです。あわせて、弱点となっていた 1 つのフローと進行中の修正内容も記載しました。
 
-## よくある落とし穴
+:::predict 四半期のアシスタント評価結果を確認した後、プロダクトオーナーはどの問題を優先すべきですか。
+証拠: 技術者訪問の成功率は 63％で、プラン変更の 91％、SIM 注文の 88％を下回っています。トレースでは、対応エリアを確認する前に予約が試みられ、その後ツールがエラーを返しています。対応エリアを先に確認するようワークフローの順序を修正し、サービスエリア外の住所に対する安全な応答を定義します。その後、サンプル評価を再実行し、技術者訪問の成功率、エスカレーション率、タスク完了率、やり取りあたりのコストを比較します。モデルの回答品質スコアだけから成功を推定してはいけません。トレースは失敗した手順を特定でき、業務指標は変更が顧客のタスクを改善し、コスト目標内に収まったかを示します。元の結果を基準値として保持し、追跡サンプルにサービスエリア内外の両方の住所を含めます。
+:::
 
+:::warning よくある落とし穴
 - **モデルの品質だけを測定すること。** 多くの失敗は検索、ツール、ワークフロー設計が原因で発生します。
 - **RAG を最終回答だけで判断すること。** 検索結果が誤っていれば、流暢な回答でも間違いになります。検索は個別に測定する必要があります。
 - **インタラクションあたりのコストを無視すること。** タスクを解決できても人間のオペレーターより高くつくのでは、ビジネス目標を達成できません。
 - **トレースを取らないこと。** ステップ単位のトレースがなければ、エージェントがどこで失敗しているか把握できません。
 - **一度きりの評価で終わらせること。** 新しいコンテンツ、ツール、ユーザーの変化に伴い本番環境の振る舞いは変化するため、定期的にレビューする必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - RAG（検索と生成）、エージェント（タスク成功、ツール利用、安全性）、ワークフロー（ステップごとおよびエンドツーエンド）の評価方法を説明する。
 - Bedrock の RAG 評価タイプである retrieve only と retrieve and generate を識別する。
 - 生産性、エンゲージメント、タスクエンジニアリングを通じて、FM がビジネス目標を満たしているかを判断する。
 - タスク完了率、ユーザー満足度、インタラクションあたりのコストといった適合メトリクスを活用する。
+:::
 
 ## まとめ
 

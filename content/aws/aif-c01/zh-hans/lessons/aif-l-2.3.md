@@ -1,14 +1,68 @@
 ---
 id: aif-l-2.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.3
 lang: zh-hans
-title: "用于构建 GenAI 应用的 AWS 服务、基础设施及其成本权衡"
-summary: "各 AWS 服务适配的 GenAI 需求（Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick、Kiro）、托管服务的优势，以及按需、批量、预置吞吐量、区域和自定义模型如何影响成本。"
+title: 用于构建 GenAI 应用的 AWS 服务、基础设施及其成本权衡
+summary: 各 AWS 服务适配的 GenAI 需求（Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick、Kiro）、托管服务的优势，以及按需、批量、预置吞吐量、区域和自定义模型如何影响成本。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html
+  title: What is Amazon Bedrock AgentCore?
+  checked: 2026-11-24
+  expect:
+  - agentcore
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prov-throughput.html
+  title: Provisioned Throughput (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - provisioned throughput
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html
+  title: Batch inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - batch inference
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/cross-region-inference.html
+  title: Cross-Region inference (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - cross-region inference
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+  - provisioned throughput
+- url: https://aws.amazon.com/compliance/shared-responsibility-model/
+  title: Shared Responsibility Model (AWS)
+  checked: 2026-11-24
+  expect:
+  - shared responsibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家中型保险公司批准了四个 GenAI 创意，但仅有一个小型平台团队。理赔部门希望构建文档摘要工具；数据科学团队希望试验一个可供内部审查的开放权重模型；IT 部门希望构建能够自动提交服务台工单的内部代理；业务分析师希望用自然语言查询数据。平台负责人必须推荐应采用的 AWS 服务，而财务合作伙伴要求在任何系统上线前先给出成本模型：“我们需要支付哪些费用、何时产生费用，以及用量翻倍时账单会如何变化？”
+:::
 
 ## 核心知识
 
@@ -88,20 +142,79 @@ GenAI 平台推荐方案（PLAT-58）
 
 该保险公司必须将理赔数据保留在欧盟境内。团队选择了一个支持所选模型的欧盟区域；若启用跨区域推理，则选择欧盟地理配置文件，以确保请求始终留在欧盟区域内。
 
-## 常见误区
+### 示例：为每种工作负载选择服务并比较费用
 
+如果理赔量尚不确定，保险公司应先使用 Amazon Bedrock 按需推理运行理赔摘要器。这样在团队仍在衡量请求规模和输出质量时，无须为预置容量付费。如果旧理赔案件可以等到计划任务处理，批量推理可用于这部分积压任务。使用相同数量的文档、token 总量和验收检查来比较两种方案。只有当交付时限符合理赔运营需求时，较低的批量价格才有价值。
+
+数据科学团队的需求不同：它希望检查和试验开放模型。SageMaker JumpStart 可以将选定模型部署到 SageMaker AI 端点。团队应将端点运行时长计入估算，因为端点闲置时也可能产生费用。为开发端点设置自动停止可减少闲置运行时间，而生产环境的可用性需要单独设计并评估成本。
+
+对于服务台智能体，可以使用 Strands Agents 定义智能体逻辑，并由 AgentCore 运行和运维。Gateway 可以将工单 API 作为工具开放。平台团队仍负责工单创建相关的权限、身份验证和操作策略。需要面向业务用户的工作区时，Amazon Quick 比仅为提供自然语言访问而构建自定义智能体更合适。
+
+月度审核应跟踪实际输入和输出 token、批量任务量、端点运行时长和响应时间。如果交互式用量趋于稳定，应将按需推理的实测费用与所需的 Provisioned Throughput 承诺进行比较。选择区域或跨区域推理配置文件前，应确认模型是否可用，以及保险公司的欧盟数据要求。建议应依据工作负载时效、控制要求和实测用量制定，而不是为所有团队选用同一种服务。
+
+:::predict 理赔团队可以等到夜间处理积压案件，但新理赔需要即时响应，而且月度用量仍不确定。这两类工作负载适合哪些推理方式？
+新理赔使用按需推理，并评估将批量推理用于积压案件，因为这些案件可以延迟处理。使用实际 token 用量和积压任务截止时间评估两者。在交互式需求稳定到足以证明按小时购买容量合理之前，不要承诺 Provisioned Throughput。
+:::
+```oca-lab
+{
+  "id": "aif23-service-cost-branch-001",
+  "type": "branch",
+  "title": "根据工作负载时效匹配服务成本",
+  "start": "claims-timing",
+  "nodes": {
+    "claims-timing": {
+      "prompt": "保险公司有需要交互式处理的新理赔，也有可在夜间完成的大量积压案件。月度用量尚无法预测。平台负责人应如何开始成本比较？",
+      "choices": [
+        {
+          "label": "交互式请求采用按需推理，并比较夜间积压任务使用批量推理的方案。",
+          "verdict": "best",
+          "outcome": "按响应时限为每种工作负载选择服务，同时衡量实际用量。",
+          "explain": "按需推理无需承诺容量，批量推理适合可以等待的任务。",
+          "next": "endpoint-hours"
+        },
+        {
+          "label": "在衡量需求之前，就为两种工作负载购买 Provisioned Throughput。",
+          "verdict": "avoid",
+          "outcome": "保险公司可能要为用量不确定的工作负载支付未使用的容量费用。",
+          "explain": "在用量稳定之前，很难证明固定的按小时承诺是合理的。"
+        }
+      ]
+    },
+    "endpoint-hours": {
+      "prompt": "数据科学家将开放模型部署到 SageMaker AI 端点，以便在白天进行实验。夜间没有请求，但端点仍在运行。成本建议中应包含什么？",
+      "choices": [
+        {
+          "label": "计入端点运行时长，并为开发用途设置获准的停止计划。",
+          "verdict": "best",
+          "outcome": "估算反映了容量占用时间，并消除了可避免的闲置运行时间。",
+          "explain": "即使没有运行实验，端点运行时长也属于成本的一部分。"
+        },
+        {
+          "label": "只计算科学家使用模型时生成的 token。",
+          "verdict": "avoid",
+          "outcome": "估算遗漏了端点闲置期间的费用。",
+          "explain": "自托管端点容量可能按实例小时计费，即使没有流量也一样。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在试点阶段购买预置吞吐量。** 承诺期适合稳定且经过验证的流量，初期应从按需调用开始。
 - **使用实时调用处理海量积压数据。** 当结果可以等待时，批量推理更经济。
 - **忘记关闭 SageMaker AI 终端节点。** 自托管终端节点即使没有流量也会按小时计费。
 - **假设每个模型在所有区域均可用。** 设计方案前务必核查模型可用性与数据驻留要求。
 - **忽略客户自身的安全责任。** AWS 保障云基础设施安全，您负责保护数据、访问权限和应用程序。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将具体需求匹配到 Bedrock、SageMaker AI、JumpStart、AgentCore、Strands Agents、Amazon Quick 或 Kiro。
 - 阐明托管 GenAI 服务的优势：降低门槛、加快上线、提高效率、优化成本。
 - 描述 AWS 基础设施在安全性、合规性和责任共担方面的优势。
 - 比较按需调用、批量推理、预置吞吐量和自定义模型的成本，以及延迟、可用性和区域选择的影响。
+:::
 
 ## 总结
 

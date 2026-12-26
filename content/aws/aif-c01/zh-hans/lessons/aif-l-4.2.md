@@ -1,14 +1,48 @@
 ---
 id: aif-l-4.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-4.2
 lang: zh-hans
-title: "透明与可解释模型：工具、权衡与以人为本的设计"
-summary: "了解透明模型与不透明模型的区别、用于记录和解释模型的工具（SageMaker Model Cards、Bedrock 评估、Clarify、开源模型与许可协议）、可解释性与性能之间的权衡，以及可解释 AI 的以人为本设计。"
+title: 透明与可解释模型：工具、权衡与以人为本的设计
+summary: 了解透明模型与不透明模型的区别、用于记录和解释模型的工具（SageMaker Model Cards、Bedrock 评估、Clarify、开源模型与许可协议）、可解释性与性能之间的权衡，以及可解释 AI 的以人为本设计。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-11-24
+  expect:
+  - model cards
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+  title: AIF-C01 exam guide, Domain 4 (AWS)
+  checked: 2026-11-24
+  expect:
+  - sagemaker model cards
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html
+  title: Model explainability (Amazon SageMaker Clarify)
+  checked: 2026-11-24
+  expect:
+  - shap
+  - feature attribution
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家消费信贷机构在线拒绝了一笔贷款申请。客户向监管机构投诉称“电脑直接拒贷，却没人能告诉我原因”。监管机构要求该机构说明信用模型如何做出决策、使用了哪些训练数据、如何测试以及向客户告知了哪些信息。该机构的模型风险团队发现，模型文档竟然是两年前的一份幻灯片，而发给客户的信函只写着“您的申请不符合我们的标准”。模型风险负责人必须同时补齐合规证据并改善客户体验。
+:::
 
 ## 核心知识
 
@@ -59,35 +93,35 @@ summary: "了解透明模型与不透明模型的区别、用于记录和解释�
 模型风险团队重新构建了合规证据包和客户通知函。
 
 ```text
-Credit model: transparency pack (regulator request REG-88)
+信用模型：透明度资料包（监管机构请求 REG-88）
 
-SageMaker Model Card: credit-score-v7
-  Intended use       Unsecured personal loans up to 25,000; not for mortgages
-  Risk rating        High
-  Training data      2019-2025 applications, 1.2 M rows; sources and exclusions listed
-  Features           24 (no protected attributes; proxy review attached)
-  Algorithm          Gradient-boosted trees
-  Evaluation         AUC 0.81 on 2025 hold-out; subgroup results by age and gender
-  Explainability     SHAP attributions computed per decision and stored 7 years
-  Owner / approver   Credit risk modelling / Model risk committee, 2026-03-14
-  Limitations        Thin credit files score less reliably; such cases go to manual review
+SageMaker Model Card：credit-score-v7
+  预期用途       最高 25,000 的无担保个人贷款；不适用于抵押贷款
+  风险等级        高
+  训练数据      2019-2025 年申请记录，共 1.2 M 行；已列出来源和排除项
+  特征           24 个（不含受保护属性；附有代理变量审查）
+  算法          梯度提升树
+  评估         AUC 0.81（2025 年留出集）；按年龄和性别划分的子群体结果
+  可解释性     为每项决策计算 SHAP 归因并保存 7 年
+  负责人 / 批准方   信用风险建模 / 模型风险委员会，2026-03-14
+  局限性        信用记录较少的申请者评分可靠性较低；此类个案转人工审核
 
-Comparison kept on file
-  Logistic regression (transparent): AUC 0.78
-  Boosted trees + SHAP (chosen):     AUC 0.81
-  Rationale: gain judged material; explainability met through per-decision SHAP
+留存的对比记录
+  逻辑回归（透明）：AUC 0.78
+  提升树 + SHAP（已选）：     AUC 0.81
+  理由：性能提升被认为有实际意义；通过逐项决策 SHAP 满足可解释性要求
 ```
 
 ### 新版客户通知函
 
 ```text
-We were not able to approve your loan application on 12 November.
-The main reasons were:
-  1. Your current credit card balances are high compared with your income.
-  2. You have had two missed payments in the last 12 months.
-What could help: reducing card balances or a longer record of on-time payments.
-You can ask a member of our team to review this decision: reply to this letter
-or call us. A person, not the computer, will review your case.
+我们无法批准您于 12 日（十一月）提交的贷款申请。
+主要原因如下：
+  1. 与您的收入相比，当前信用卡欠款较高。
+  2. 过去 12 个月中有两次逾期未付款。
+可能有帮助的做法：降低信用卡欠款，或积累更长的按时还款记录。
+您可以请团队成员复核此决定：回复本函
+或致电联系我们。您的个案将由工作人员而非计算机进行复核。
 ```
 
 上述理由源自该笔申请排名靠前的 SHAP 归因结果，并转译为通俗语言。申诉渠道构成了用户反馈机制：每条申诉都会被记录并由人工复核，复核结果也会纳入季度模型审查。
@@ -96,20 +130,84 @@ or call us. A person, not the computer, will review your case.
 
 包括模型卡、评估与亚组分析结果、附带特征归因的决策样本、通知函模板以及申诉统计数据。每一项材料都对应回答了监管机构提出的一个问题。
 
-## 常见误区
+### 解释请求审查示例
 
+解释材料应针对不同读者回答不同问题。客户需要简洁准确的理由，以及对重要决策提出异议的途径。模型风险审查人员需要版本、预期用途、评估人群、分组结果、特征归因方法、局限性和批准记录。工程师需要足够的信息来复现某次预测，并调查表现异常的特征。每次回复都提供相同的原始模型细节，并不能带来有用的透明度。团队应决定哪些证据可以公开，哪些可提供给受影响者，哪些应保存在受控审计记录中。
+
+对于单次预测，特征归因可以显示哪些输入促成了模型输出。它描述的是模型对此次预测的行为，并非对当事人处境的因果解释。某项特征归因值较高，并不能证明改变该特征就会产生预测的结果。解释还取决于工具采用的基准、特征表示方式和模型版本。将原始预测与归因结果一并保存，注明版本和评估背景，并让审查人员对照业务规则和源数据检查解释。如果解释似乎依赖无效的代理变量，应将其作为模型审查发现处理，不要为了让客户信服而改写信件。
+
+文档可以让这些检查得以重复执行。Model Card 可记录预期用途、训练数据来源、已知局限、测试结果、风险评级、负责人和批准情况。模型、数据或用途发生变化时，应更新文档。Bedrock evaluations 可以为基础模型或知识库提供有记录且可重复的结果，但这些结果不能替代对应用决策及其对用户影响的评估。对于在其他地方训练或托管的模型，应记录可获得的架构、许可和数据文档，并说明仍有哪些未知信息。不要暗示公开的权重揭示了全部训练数据或内部推理过程。
+
+评估复杂模型表面上的性能优势时，应同时考虑解释和治理成本。使用相同的留出数据和决策目标比较候选模型。应询问这种差异对用户是否有实际意义、分组表现是否可接受，以及较简单的模型能否达到所需质量。在受监管的环境中，人工审查和申诉是设计的一部分，不应等出错后才补上。记录谁可以推翻结果、如何处理异议，以及反馈是否会改变后续评估。审查人员应能追溯决策，同时避免暴露无关的私人信息或公开会削弱防护措施的细节。
+
+有用的审查材料还应区分模型证据和工作流证据。稳定的基准分数说明模型在指定测试集上的表现，但不能证明线上输入遵循相同分布、应用正确使用了输出，或用户收到了易懂的通知。每项结果都应附上数据划分、指标定义、评估日期和模型版本。如果线上人群或决策政策发生变化，应对照原有假设并安排新的评估。不要将一个候选模型在某数据集上的分数与旧模型在另一数据集上的分数相比，然后称其为模型改进。
+
+解释本身也需要质量检查。与领域专家和受影响用户的情境一起审查一批归因结果。检查几乎相同的输入是否出现不稳定的理由、重要特征是否缺失，或理由是否无法转化为真实且可操作的说明。人工审查人员应能提出不同意见并记录原因。如果解释工具采用近似计算，应在相关位置披露这一局限，不要把特征排序说成因果陈述。这些控制能帮助团队给出有意义的理由，同时保留估算、政策决定和客户事实之间的区别。
+
+:::predict 某信贷模型的 Model Card 将其预期用途限定为无担保个人贷款。一支业务团队因其公布的 AUC 表现良好且可提供逐次决策解释，提议用同一分数设定保险费率。重新使用前，模型风险负责人应要求完成什么？
+不要把贷款任务上的表现和解释视为获准用于其他用途的依据。明确拟议的保险用途和受影响人群，审查法律与政策要求，并使用有代表性的保险数据评估模型，包括分组结果和错误造成的影响。在 Model Card 和批准记录中记载新的限制、解释与申诉流程以及所需的人工监督。新用途通过自身审查前，不得将该分数用于保险定价。
+:::
+
+```oca-lab
+{
+  "id": "aif-c01-model-explanation-review",
+  "type": "branch",
+  "title": "给出有用的理由并保留审查证据",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "客户对贷款被拒提出异议。当前记录包含逐次决策的 SHAP 归因，但信件草稿列出了原始特征名称，也没有申诉途径。团队应准备什么？",
+      "choices": [
+        {
+          "label": "照原样发送特征列表，因为归因结果就是模型精确的因果推理。",
+          "verdict": "avoid",
+          "outcome": "客户会收到充满术语的内容，以及解释方法无法证实的因果断言。",
+          "explain": "特征归因描述模型行为，只是近似结果，并不能证明改变某项特征会导致不同结果。应将有依据的理由改写成通俗语言，并保留复核途径。"
+        },
+        {
+          "label": "将有依据的理由改写成通俗语言，说明主要局限，并提供人工申诉途径。",
+          "verdict": "best",
+          "outcome": "客户会得到可采取行动的解释，也有办法对决定提出异议。",
+          "explain": "以人为本的解释应易于理解且便于采取行动。逐次决策的归因结果和模型版本应保存在受控记录中供审查人员查看，不要把无法解释的术语直接交给客户。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "监管人员询问该决策经过了哪些测试，以及谁批准了这个模型版本。风险团队应提供哪些证据？",
+      "choices": [
+        {
+          "label": "向所有客户公开每个模型参数和完整的内部训练语料。",
+          "verdict": "avoid",
+          "outcome": "这种披露可能泄露私人数据或敏感实现细节，却没有回答监管人员的具体问题。",
+          "explain": "透明度应符合受众需要。审计人员可能需要受控的详细证据；客户需要清楚的理由和提出异议的途径，无须获得不受限制的内部数据。"
+        },
+        {
+          "label": "提供当前的 Model Card、评估结果和分组结果、负责人及批准记录，以及一条带有归因信息的抽样决策记录。",
+          "verdict": "best",
+          "outcome": "审查人员可以将预期用途和局限与有版本记录的测试证据及责任归属对应起来。",
+          "explain": "Model Card 会记录预期用途、风险、数据、评估、负责人和批准情况。应将其与逐次决策证据配套，并对敏感细节实行访问控制。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **误以为可解释就等于透明。** 复杂模型可以为单次决策提供解释，但整体上并不透明。
 - **只选准确率最高的模型而忽视可解释性。** 在受监管决策中，微小的准确率提升可能不足以支撑使用不透明模型。
 - **解释充满专业术语。** 客户需要通俗易懂且可操作的理由。
 - **缺少反馈路径。** 用户必须拥有质疑和申诉决策的渠道。
 - **文档从未更新。** 每次版本迭代都应同步更新模型卡。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分透明模型、可解释模型和不透明模型。
 - 识别相关工具：SageMaker Model Cards、Bedrock 评估、Clarify、开源模型、数据文档和许可协议。
 - 解释可解释性与性能之间、安全性与透明性之间的权衡。
 - 描述以人为本的设计原则：决策透明性与用户反馈机制。
+:::
 
 ## 总结
 

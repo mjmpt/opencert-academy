@@ -1,14 +1,53 @@
 ---
 id: aif-l-1.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.1
 lang: zh-hant
-title: "AI、ML、深度學習、生成式 AI 與代理式 AI：核心術語"
-summary: "主要 AI 術語之間的包含關係、模型、演算法、訓練與推論的差異、資料與學習的類型，以及在 AWS 上執行推論的四種方式。"
+title: AI、ML、深度學習、生成式 AI 與代理式 AI：核心術語
+summary: 主要 AI 術語之間的包含關係、模型、演算法、訓練與推論的差異、資料與學習的類型，以及在 AWS 上執行推論的四種方式。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - agentic ai
+  - batch, real-time, asynchronous, serverless
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+  title: Deploy models for inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - asynchronous inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Serverless Inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - serverless inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+  title: Batch transform (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - batch transform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家零售銀行的營運總監在每場廠商簡報中都聽到「AI」、「ML」、「GenAI」與「代理」。她手上有三個專案需求，要在下一個規劃週期處理。第一個是刷卡付款的詐騙評分，必須在顧客站在收銀機前等待時完成檢查。第二個是讓客服人員審核、用來草擬客戶電子郵件回覆的工具。第三個是聊天之後，能自行調高或調低客戶信用卡額度的助理。在簽字之前，她向雲端團隊開了一張工單：「請告訴我這三個分別是哪一種 AI、哪一種 ML、哪一種 GenAI，以及每一個在正式環境中要怎麼執行。」本課程提供雲端團隊回答這張工單所需的詞彙。
+:::
 
 ## 核心知識
 
@@ -106,22 +145,30 @@ Amazon SageMaker AI 記載了四種主要的部署選項。考試列出的也是
 
 團隊在回覆中加上一行：三個專案都屬於 AI。其中兩個在某種程度上使用機器學習。只有第二與第三個屬於生成式，而且只有第三個會自行採取行動。這個順序也反映了風險：自主權越高，需要的控管就越多。
 
-## 常見誤區
+### 範例解析：將每項需求界定為營運決策
 
+主管提出的三項需求，在產生輸出後的處理方式各不相同。對詐欺評分，請確認結帳時可用的輸入、決策期限，以及銀行日後能確認的結果標籤。即使模型的離線評分看起來很出色，若它在收銀決策後才回傳，營運上仍不適用。對電子郵件草稿，請確認哪些政策文件可作為脈絡提供，以及代理程式在寄出前會執行哪些審查。對信用卡額度需求，請列出每項建議的工具操作、其授權界線，以及變更財務設定前必須取得的核准。這些細節能把籠統分類轉成正式環境的描述：資料、推論時機、負責人，以及錯誤造成的後果。同一種模型在僅提供建議時，與系統可根據其輸出採取行動時，風險可能不同。請團隊記錄如何使用未參與訓練的資料評估品質，以及上線後如何辨識失敗。只有能預測系統行為與營運控制措施的詞彙說明才有用。
+
+:::predict 銀行要求在結帳時提供信用卡詐欺評分、提供由專員核准的電子郵件回覆草稿，以及提供可在對話後變更信用卡額度的助理；雲端團隊應如何分類並限制這些系統？
+將詐欺評分歸類為低延遲預測的監督式 ML，將回覆草稿歸類為需人工審查的 GenAI，並將可變更額度的助理歸類為代理式 AI。每次建議變更額度都必須設置核准關卡並留下稽核紀錄，因為助理能呼叫動作工具。
+:::
+
+:::warning 常見誤區
 - **把所有 AI 專案都稱為「GenAI」。** 詐騙評分或需求預測屬於傳統 ML。GenAI 關注的是產生內容。
 - **混淆訓練與推論。** 訓練是建立模型，推論是使用模型。兩者的成本與擴展決策各不相同。
 - **為每晚執行的作業選擇即時端點。** 批次轉換會為整個資料集評分，而且不會留下一個持續運作的端點。
 - **以為無伺服器推論沒有冷啟動。** 它會縮減至零，因此閒置後的第一個請求可能較慢。
 - **把未標記資料用於監督式任務。** 監督式學習要求每一個訓練範例都有正確答案。沒有標籤時，必須先標記，或改用非監督式方法。
 - **把訓練準確率高視為成功。** 請在保留的資料上檢查效能，才能發現過度擬合。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 依正確順序排列 AI、ML、深度學習、GenAI 與代理式 AI，並能用簡短描述區分它們。
 - 定義模型、演算法、訓練、推論、過度擬合、欠擬合、偏誤與公平性。
 - 將資料分類為已標記或未標記、結構化或非結構化，並辨識表格式、時間序列、圖像與文字資料。
 - 將問題對應到監督式、非監督式或強化學習。
 - 根據延遲、流量與承載大小，選擇即時、無伺服器、非同步或批次推論。
+:::
 
 ## 總結
 

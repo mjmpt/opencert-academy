@@ -1,14 +1,49 @@
 ---
 id: aif-l-2.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.2
 lang: es
-title: "Lo que la IA generativa hace bien, dónde falla, y cómo elegir y medir un modelo"
-summary: "Las ventajas y desventajas de la IA generativa (alucinaciones, interpretabilidad, imprecisión, no determinismo), los factores para elegir un modelo y las métricas de negocio que muestran el valor."
+title: Lo que la IA generativa hace bien, dónde falla, y cómo elegir y medir un modelo
+summary: Las ventajas y desventajas de la IA generativa (alucinaciones, interpretabilidad, imprecisión, no determinismo), los factores para elegir
+  un modelo y las métricas de negocio que muestran el valor.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - hallucinations
+  - nondeterminism
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: Generative AI Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - generative ai lens
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Contextual grounding check (Amazon Bedrock Guardrails)
+  checked: 2026-11-24
+  expect:
+  - contextual grounding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El equipo directivo de un comercio en línea aprobó un presupuesto de IA generativa para el año. Tres equipos presentan en la misma reunión. Marketing quiere descripciones de producto para 50.000 artículos del catálogo en seis idiomas. Jurídico quiere una herramienta que diga a los clientes su derecho exacto a reembolso según la ley de consumo. Atención al cliente quiere un asistente de chat para las preguntas de "dónde está mi pedido". El director financiero pregunta al responsable de IA: "¿Cuál de estas funcionará de verdad, qué puede salir mal, qué modelo debe usar cada una y cómo sabremos si ha valido la pena?"
+:::
 
 ## Lo que necesita saber
 ### Ventajas de la IA generativa
@@ -96,20 +131,32 @@ Para el chat de estado de pedidos, el equipo envía las mismas 100 preguntas de 
 
 Marketing hace una prueba A/B: la mitad de las páginas del catálogo recibe las nuevas descripciones y la otra mitad conserva las antiguas. Después de cuatro semanas, la conversión de las páginas nuevas se compara con el grupo de control. El lado del costo incluye los tokens del modelo, el tiempo de los revisores y la ingeniería. Así se obtiene una cifra de ROI que el director financiero puede comprobar, en lugar de una afirmación general de que "la IA ayudó".
 
-## Errores comunes
+### Ejemplo resuelto: separar la generación de una decisión legal
 
+El equipo de descripciones de productos del minorista puede usar un modelo para redactar textos porque los revisores pueden corregirlos antes de publicarlos. El equipo debería medir el tiempo de revisión, la exactitud de las afirmaciones y la conversión frente a páginas que mantienen las descripciones actuales. La compatibilidad con seis idiomas es un requisito para elegir el modelo, así que la evaluación debe calificar cada idioma en vez de basarse en una puntuación en inglés. Un modelo económico que omite atributos del producto en un idioma no satisface la necesidad del negocio.
+
+El costo de equivocarse con el derecho a un reembolso es distinto. Un motor de reglas debería determinar el derecho exacto a partir de datos de entrada aprobados y la política vigente. El modelo puede explicar el resultado en lenguaje sencillo, pero no debería deducir el importe del reembolso de una conversación. Para consultar el estado de un pedido, el asistente puede responder de forma conversacional después de recuperar datos actuales de la API de pedidos. Una comprobación de validación debería comparar los identificadores y las fechas del borrador de respuesta con la respuesta de la herramienta. Si la comprobación falla, el asistente debería pedir una revisión humana.
+
+Para cada propuesta, registra una referencia inicial antes del lanzamiento. Las descripciones de productos necesitan un grupo de control y una muestra de revisión definida. El soporte de pedidos necesita preguntas de prueba repetidas porque la salida puede variar entre ejecuciones. El equipo debería informar conjuntamente la exactitud de las respuestas, el tiempo de respuesta, el costo por conversación, el esfuerzo de revisión y los resultados para el cliente. Esas medidas muestran si el modelo cumple la tarea y si sus beneficios compensan los costos del modelo, la ingeniería y la revisión.
+
+:::predict El asistente de estado de pedidos devuelve una fecha de pedido distinta de la que figura en la API de pedidos, aunque su respuesta suena segura. ¿Debería el equipo ajustar la redacción o bloquear la respuesta?
+Bloquearla y remitir el caso a revisión, porque la API es la fuente de los datos actuales del pedido y la fluidez no demuestra exactitud. Mantener la validación vinculada a los identificadores y las fechas devueltos, e incluir este caso en pruebas repetidas para medir si el control detecta discrepancias similares.
+:::
+
+:::warning Errores comunes
 - **Usar la IA generativa para decisiones exactas y auditables.** Deja que decidan las reglas o los sistemas clásicos; deje que la IA generativa explique.
 - **Confiar en el texto fluido.** La fluidez no es precisión. Fundamente las respuestas y valide los hechos.
 - **Probar una sola vez.** Una salida no determinista necesita ejecuciones repetidas y un conjunto de pruebas.
 - **Elegir por defecto el modelo más grande.** Mida la calidad, la latencia y el costo con sus propios datos; un modelo más pequeño suele ganar.
 - **Medir solo puntuaciones técnicas.** La dirección financia resultados: conversión, eficiencia, ingresos y ROI.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Enumerar las ventajas de la IA generativa: adaptabilidad, capacidad de respuesta, conversación y generación de contenido.
 - Identificar las desventajas: alucinaciones, interpretabilidad, imprecisión y no determinismo, y cómo reducirlas.
 - Elegir un modelo según tipo, capacidad, rendimiento, latencia, costo, restricciones, cumplimiento y complejidad.
 - Elegir métricas de negocio como eficiencia, precisión, tasa de conversión, ARPU, CLV y ROI.
+:::
 
 ## Resumen
 

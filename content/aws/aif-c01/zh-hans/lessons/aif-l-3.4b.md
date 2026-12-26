@@ -1,14 +1,49 @@
 ---
 id: aif-l-3.4b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: zh-hans
-title: "评估基础模型应用与业务成果：RAG、代理、工作流与对齐指标"
-summary: "了解如何评估完整的基础模型应用（RAG 检索与生成、代理和多步骤工作流），以及如何通过任务完成率、用户满意度、单次交互成本和生产力指标证明其达成业务目标。"
+title: 评估基础模型应用与业务成果：RAG、代理、工作流与对齐指标
+summary: 了解如何评估完整的基础模型应用（RAG 检索与生成、代理和多步骤工作流），以及如何通过任务完成率、用户满意度、单次交互成本和生产力指标证明其达成业务目标。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+  title: Evaluate RAG sources with Amazon Bedrock evaluations
+  checked: 2026-11-24
+  expect:
+  - retrieve only
+  - retrieve and generate
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html
+  title: AgentCore Evaluations (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - evaluations
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+  title: AgentCore Observability (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - observability
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - task completion rate
+  - cost per interaction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家电信公司三个月前在其应用中上线了一款 AI 助手。它既能根据知识库回答问题，也能执行操作：变更手机套餐、订购 SIM 卡或预约工程师上门。该模型在上线前测试中得分很高。现在董事会要求进行季度复盘：“它对客户和公司来说真的有效吗？”数字产品负责人发现，团队此前仅在固定测试集上衡量过模型的回答质量，却从未统计过客户是否真正完成了任务、每次对话成本是多少，以及出错时究竟是哪个步骤失败。
+:::
 
 ## 核心知识
 
@@ -65,32 +100,32 @@ Amazon Bedrock 评估支持两种 RAG 评估作业：**仅检索 (retrieve only)
 产品负责人结合生产环境追踪数据和新的测试集开展了季度复盘。
 
 ```text
-Assistant quarterly review (Q3) : data sources
-  AgentCore Observability traces: 410,000 sessions
-  App feedback widget: thumbs up/down, optional comment
-  Billing: model tokens, knowledge base, hosting, tool Lambda costs
-  Contact center: calls tagged "after app assistant"
+助手季度评审（Q3）：数据来源
+  AgentCore Observability 跟踪记录：410,000 个会话
+  应用反馈组件：点赞/点踩，可选填写评论
+  账单：模型 token、知识库、托管和工具 Lambda 成本
+  联系中心：标记为“使用应用助手后”的来电
 
-Component evaluation
-  RAG (Bedrock retrieve-and-generate job, 500 real questions with ground truth)
-    Context relevance 0.86   Correctness 0.88   Faithfulness 0.95
-  Agent (AgentCore Evaluations on 2,000 sampled sessions)
-    Plan change:   success 91%, avg 4.2 steps
-    SIM order:     success 88%
-    Engineer visit: success 63%  <- lowest
+组件评估
+  RAG（Bedrock 检索生成任务，使用 500 个带标准答案的真实问题）
+    上下文相关性 0.86   正确性 0.88   忠实度 0.95
+  Agent（AgentCore Evaluations，抽样评估 2,000 个会话）
+    更改套餐：   成功率 91%，平均 4.2 步
+    SIM 卡订购：     成功率 88%
+    工程师上门：成功率 63%  <- 最低
 ```
 
 ### 业务指标
 
 ```text
-                          Q3 result   Target
-Task completion rate      74%         70%
-User satisfaction (thumbs up share) 81%   80%
-Cost per interaction      0.11        0.15
-Escalation rate           19%         20%
-Calls avoided (est.)      96,000      80,000
-Agent cost of those calls avoided at 4.50 each: 432,000
-Assistant total cost Q3 (410,000 x 0.11): 45,100
+                          Q3 结果   目标
+任务完成率      74%         70%
+用户满意度（点赞比例）81%   80%
+每次交互成本      0.11        0.15
+升级率           19%         20%
+避免的来电（估算）      96,000      80,000
+按每通 4.50 计算，这些避免来电的坐席成本为：432,000
+助手 Q3 总成本（410,000 x 0.11）：45,100
 ```
 
 ### 定位薄弱环节
@@ -101,20 +136,24 @@ Assistant total cost Q3 (410,000 x 0.11): 45,100
 
 汇报内容简明扼要：该助手在无需人工的情况下完成了四分之三的任务，客户评价积极，且总成本仅为所减少人工来电成本的约十分之一。报告同时列出了唯一薄弱的流程及正在推进的修复方案。
 
-## 常见误区
+:::predict 审阅季度助手结果后，产品负责人应优先处理哪个问题？
+证据：工程师上门服务的成功率为 63%，低于套餐变更的 91% 和 SIM 订单的 88%；调用轨迹显示，系统在检查服务覆盖范围前就尝试预约，随后工具返回错误。调整工作流顺序，先检查覆盖范围，并明确地址位于服务区域之外时的安全回复。然后重新运行抽样评估，并比较工程师上门服务成功率、升级处理率、任务完成率和每次交互成本。不要仅凭模型回答质量得分推断任务成功。调用轨迹可以找出失败步骤，业务指标则能显示变更是否改善了客户任务并符合成本目标。保留原结果作为基准，并确保后续样本同时包含服务范围内和范围外的地址。
+:::
 
+:::warning 常见误区
 - **只衡量模型质量。** 许多故障源于检索、工具或工作流设计。
 - **仅凭最终答案评判 RAG。** 如果检索有误，再流畅的答案也是错的。应单独评估检索质量。
 - **忽视单次交互成本。** 如果助手虽然解决了任务，但成本高于人工客服，则未能达成业务目标。
 - **缺乏追踪记录。** 没有步骤级追踪，就无法查明代理在何处失败。
 - **一次性评估。** 生产环境表现会随新内容、新工具和用户变化而漂移，应定期复盘。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明如何评估 RAG（检索与生成）、代理（任务成功、工具使用、安全性）和工作流（单步与端到端）。
 - 识别 Bedrock RAG 评估类型：仅检索 (retrieve only) 和检索并生成 (retrieve and generate)。
 - 通过生产力、参与度和任务工程判断基础模型是否满足业务目标。
 - 运用对齐指标：任务完成率、用户满意度和单次交互成本。
+:::
 
 ## 总结
 

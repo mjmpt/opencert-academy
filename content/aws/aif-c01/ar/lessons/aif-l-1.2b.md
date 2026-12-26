@@ -1,14 +1,72 @@
 ---
-id: "aif-l-1.2b"
-exam: "aif-c01"
-lang: "ar"
-title: "خدمات الذكاء الاصطناعي المدارة في AWS، ومتى تختار تعلم الآلة التقليدي أو نموذجا تأسيسيا"
-summary: "ما تفعله كل من Amazon Comprehend وTranscribe وTranslate وPolly وLex وRekognition وTextract وPersonalize وSageMaker AI، وكيف تحدد اللوائح والقابلية للتفسير والعمليات الاختيار بين تعلم الآلة الكلاسيكي والنموذج التأسيسي."
+id: aif-l-1.2b
+exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
+lang: ar
+title: خدمات الذكاء الاصطناعي المدارة في AWS، ومتى تختار تعلم الآلة التقليدي أو نموذجا تأسيسيا
+summary: ما تفعله كل من Amazon Comprehend وTranscribe وTranslate وPolly وLex وRekognition وTextract وPersonalize وSageMaker AI، وكيف تحدد اللوائح
+  والقابلية للتفسير والعمليات الاختيار بين تعلم الآلة الكلاسيكي والنموذج التأسيسي.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html
+  title: What is Amazon Comprehend?
+  checked: 2026-11-24
+  expect:
+  - comprehend
+  - natural language
+- url: https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html
+  title: What is Amazon Transcribe?
+  checked: 2026-11-24
+  expect:
+  - transcribe
+  - speech
+- url: https://docs.aws.amazon.com/translate/latest/dg/what-is.html
+  title: What is Amazon Translate?
+  checked: 2026-11-24
+  expect:
+  - translate
+- url: https://docs.aws.amazon.com/polly/latest/dg/what-is.html
+  title: What is Amazon Polly?
+  checked: 2026-11-24
+  expect:
+  - polly
+  - speech
+- url: https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html
+  title: What is Amazon Lex V2?
+  checked: 2026-11-24
+  expect:
+  - lex
+  - conversational
+- url: https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html
+  title: What is Amazon Rekognition?
+  checked: 2026-11-24
+  expect:
+  - rekognition
+- url: https://docs.aws.amazon.com/textract/latest/dg/what-is.html
+  title: What is Amazon Textract?
+  checked: 2026-11-24
+  expect:
+  - textract
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 يريد مركز الاتصال في شركة تأمين تحديث أنظمته. تسرد وثيقة المشروع ست احتياجات: تحويل كل مكالمة مسجلة إلى نص، واكتشاف ما إذا كان العميل غاضبا، وترجمة الرسائل الواردة من عملاء يكتبون بالبرتغالية أو البولندية، وقراءة نماذج المطالبات التي تصل بصيغة ملفات PDF ممسوحة ضوئيا، وتوفير روبوت صوتي يمكنه تلقي إشعار أولي بالحادث عبر الهاتف، وتقييم كل مطالبة لمخاطر الاحتيال. لدى رئيسة تقنية المعلومات فريق صغير دون علماء بيانات. وسؤالها في مراجعة البنية التحتية هو: "أي من هذه الاحتياجات يمكننا شراؤه كخدمة AWS جاهزة، وأيها يحتاج إلى نموذج مخصص، وأين يكون للنموذج التأسيسي معنى؟"
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -56,18 +114,18 @@ summary: "ما تفعله كل من Amazon Comprehend وTranscribe وTranslate �
 تنتج مراجعة البنية التحتية خريطة خدمات للاحتياجات الستة.
 
 ```text
-Contact center modernization: service map (architecture review AR-212)
+تحديث مركز الاتصال: خريطة الخدمات (مراجعة البنية AR-212)
 
-Need                              Approach                Service
-Call recordings -> text           Managed AI service      Amazon Transcribe
-Angry customer detection          Managed AI service      Amazon Comprehend (sentiment)
-Portuguese / Polish letters       Managed AI service      Amazon Translate
-Scanned claim forms               Managed AI service      Amazon Textract (forms, tables)
-Voice bot for first notice        Managed AI service      Amazon Lex + Amazon Polly
-Claim fraud risk score            Custom traditional ML   Amazon SageMaker AI
-Call summary for handler          Foundation model        Amazon Bedrock (human reviews)
+الحاجة                              النهج                    الخدمة
+تسجيلات المكالمات -> نص          خدمة ذكاء اصطناعي مُدارة Amazon Transcribe
+اكتشاف غضب العميل                خدمة ذكاء اصطناعي مُدارة Amazon Comprehend (تحليل المشاعر)
+رسائل بالبرتغالية / البولندية   خدمة ذكاء اصطناعي مُدارة Amazon Translate
+نماذج مطالبات ممسوحة ضوئيًا      خدمة ذكاء اصطناعي مُدارة Amazon Textract (النماذج والجداول)
+روبوت صوتي للإشعار الأول         خدمة ذكاء اصطناعي مُدارة Amazon Lex + Amazon Polly
+تقييم مخاطر احتيال المطالبات     تعلّم آلي تقليدي مخصص     Amazon SageMaker AI
+ملخص المكالمة للموظف             نموذج أساسي              Amazon Bedrock (مراجعة بشرية)
 
-Skills needed: API integration for 5 of 7 items; one ML engineer (contract) for fraud model.
+المهارات المطلوبة: تكامل API لعدد 5 من 7 عناصر؛ ومهندس ML واحد (متعاقد) لنموذج الاحتيال.
 ```
 
 ### مسار المكالمة بالترتيب
@@ -83,20 +141,32 @@ Skills needed: API integration for 5 of 7 items; one ML engineer (contract) for 
 
 يشترط مسؤول الامتثال إمكانية تفسير كل مطالبة مرفوضة أو مصعدة للعميل وللجهة التنظيمية. يمنح نموذج شجرة معززة بالتدرج مدرب في SageMaker AI على مطالبات موسومة درجة مستقرة، ويمكن تفسيره عبر مساهمات السمات، ويكلف جزءا من السنت لكل استدعاء. يمكن توجيه نموذج تأسيسي بأمر "قيّم مخاطر الاحتيال"، لكن إجاباته ستختلف بين التشغيلات، وسيصعب تفسيرها، وستكلف أكثر بكثير عند مليون مطالبة سنويا.
 
-## الأخطاء الشائعة
+### مثال تطبيقي: ارسموا الحد الفاصل بين واجهات API والعمل المخصص
 
+في مركز الاتصال، اكتبوا المخرَج المطلوب لكل مكالمة وتحققوا مما إذا كانت القدرة معيارية أم تنبؤًا خاصًا بالنشاط. يمكن تقييم النسخ الصوتي وتحليل المشاعر والترجمة واستخراج نص المستندات باستدعاءات واجهات API مُدارة، لأنها مهام شائعة وقدرة الفريق على بناء النماذج محدودة. أما روبوت الصوت فليس مجرد واجهة لنقطة نهاية النسخ الصوتي: بل يجمع إدخال الكلام وردًا حواريًا وأي مسار إجراء معتمد، لذا ينبغي لمراجعة البنية تحديد الأجزاء التي توفرها الخدمات الجاهزة والمواضع التي يفيد فيها نموذج تأسيسي. يختلف تقييم الاحتيال لأن الشركة تحتاج إلى تقدير للمخاطر يتعلم من نتائج المطالبات الموسومة لديها؛ ولا يحل نموذج توليدي عام محل تعريف هذه المهمة. ولكل خدمة، حدّدوا البيانات التي تغادر التطبيق، والنتيجة المخزنة، والموضع الذي يتولى فيه شخص التعامل مع النتائج غير المؤكدة أو ذات العواقب المهمة. قدّروا حجم الاستدعاءات والتكلفة، ثم اختبروا عينات ممثلة قبل الالتزام التشغيلي. تقلل الخدمة المُدارة أعمال البنية التحتية، لكنها لا تلغي مسؤولية الخصوصية وفحوص الجودة ومعالجة الاستثناءات وتحديد مدى ملاءمة المخرَج لقرار المطالبة.
+
+### ملاحظة مراجعة: احموا حدود مراحل مسار المعالجة
+
+افحصوا عينات اللغة والمستندات قبل إرسالها إلى أي خدمة، وقيّدوا الوصول إلى المخرجات المخزنة بحسب حساسيتها. احتفظوا بمرجع الملف الأصلي مع النص المستخرج ليتمكن المراجع من تتبع الخطأ إلى مصدره. حدّدوا سلوك إعادة المحاولة عند انتهاء مهلة الخدمة، وتجنبوا تخزين نتائج مكررة عند إعادة سير العمل. وفي روبوت الصوت، افصلوا بين نطق إجابة وتنفيذ إجراء مثل تغيير سجل مطالبة؛ فالتفويض والتأكيد جزء من تدفق التطبيق. تتيح هذه الفحوص للفريق الصغير استخدام القدرات المُدارة مع الاحتفاظ بمسؤوليته عن البيانات وقرار العمل.
+
+:::predict تريد شركة التأمين النسخ الصوتي وتحليل المشاعر والترجمة واستخراج بيانات النماذج الممسوحة ضوئيًا وروبوتًا صوتيًا ودرجة للاحتيال، لكنها لا تملك فريقًا لعلوم البيانات. ما الذي ينبغي أن تفصله مراجعة البنية؟
+قيّموا واجهات API المُدارة لمهام النسخ الصوتي وتحليل المشاعر والترجمة واستخراج المستندات الشائعة. وقيّموا نموذجًا تأسيسيًا لتجربة الروبوت الصوتي الحوارية مع ضوابط صريحة للإجراءات. أبقوا درجة احتيال المطالبات مسألة تعلّم آلي مخصص بإشراف إذا دعمتها نتائج موسومة وعمليات تحقق، بدل التعامل معها كتوليد نص عام.
+:::
+
+:::warning الأخطاء الشائعة
 - **تدريب نموذج مخصص لمشكلة محلولة بالفعل.** تحويل الكلام إلى نص والترجمة والتعرف الضوئي على الحروف موجودة بالفعل كخدمات مدارة. ابدأ منها.
 - **الخلط بين Polly وTranscribe.** تحول Transcribe الكلام إلى نص. وتحول Polly النص إلى كلام.
 - **الخلط بين Textract وRekognition.** تقرأ Textract المستندات والنماذج والجداول. وتحلل Rekognition الصور والفيديو لاكتشاف الأجسام والوجوه والمشاهد.
 - **استخدام نموذج تأسيسي للتقييم الخاضع للتنظيم.** المخرجات غير الحتمية وصعبة التفسير لا تناسب القرارات المدققة على البيانات المهيكلة.
 - **نسيان Lex للروبوتات.** توفر Lex النوايا والفتحات وإدارة الحوار؛ وهي الخدمة المدارة لواجهات المحادثة.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - مطابقة حاجة الأعمال مع Comprehend أو Transcribe أو Translate أو Polly أو Lex أو Rekognition أو Textract أو Personalize أو SageMaker AI.
 - توضيح أن خدمات الذكاء الاصطناعي المدارة مدربة مسبقا ولا تحتاج إلى خبرة في تعلم الآلة، بينما SageMaker AI مخصصة للنماذج المخصصة.
 - الاختيار بين تعلم الآلة التقليدي والنموذج التأسيسي باستخدام اللوائح والقابلية للتفسير والقيود التشغيلية.
 - التعرف على المسارات المدمجة، مثل Transcribe ثم Comprehend.
+:::
 
 ## الملخص
 

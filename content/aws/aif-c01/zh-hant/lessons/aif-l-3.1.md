@@ -1,14 +1,55 @@
 ---
 id: aif-l-3.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: zh-hant
-title: "設計基礎模型應用程式：模型選擇、推論參數、客製化成本與代理程式"
-summary: "如何選擇基礎模型，temperature、top P 與長度上限會產生什麼作用，提示快取如何提供幫助，預訓練、微調、情境學習、RAG 與知識蒸餾在成本上如何比較，以及代理程式適用的位置。"
+title: 設計基礎模型應用程式：模型選擇、推論參數、客製化成本與代理程式
+summary: 如何選擇基礎模型，temperature、top P 與長度上限會產生什麼作用，提示快取如何提供幫助，預訓練、微調、情境學習、RAG 與知識蒸餾在成本上如何比較，以及代理程式適用的位置。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - cache checkpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+  - fine-tuning
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Amazon Bedrock Agents
+  checked: 2026-11-24
+  expect:
+  - agents
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - in-context learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家銀行的數位團隊正在為客戶經理打造助理。它必須回答內部產品規則的問題、摘要冗長的客戶會議紀錄，支援英文與西班牙文，而且要在三秒內回應。第一個原型使用可用的最大模型與預設設定：答案品質不錯，但速度慢、成本高，而且有時會對利率「發揮創意」。技術負責人收到一張設計審查工單：「選擇正確的模型與設定，決定如何客製化，並估算每個選項的成本。」
+:::
 
 ## 核心知識
 
@@ -88,20 +129,24 @@ Amazon Bedrock 的**提示快取**讓支援的模型重複使用跨請求出現�
 
 在 temperature 0.2 下，模型會緊扣檢索到的規則。400 權杖的上限可以防止冗長的答案，進一步降低 p50 延遲，並使每次呼叫的輸出權杖減少約三分之一。大多數呼叫都從快取讀取系統提示，因此每次請求中大型的固定部分成本較低，處理也較快。
 
-## 常見誤區
+:::predict 在評選測試中，大型模型的分數為 94%，但需要 6.8 秒；中型模型的分數為 92%，在三秒目標內以 2.1 秒回應。就目前設計而言，團隊應選擇哪個模型？
+選擇中型模型，因為它符合回應時間目標，實測品質也接近大型模型，而且成本較低。保留測試集和各語言評分；若業務需求改變，或監控顯示品質低於約定門檻，再重新評估選擇。
+:::
 
+:::warning 常見誤區
 - **預設選擇最大的模型。** 以自己的資料測試；中型模型可能以較低的成本與延遲達到標準。
 - **在事實性任務中提高 temperature。** 較高的 temperature 會增加隨機性，可能增加捏造的細節。
 - **為了加入變動的事實而微調。** 知識會變動時使用 RAG；微調應用於行為與格式。
 - **把變動文字放在靜態文字之前。** 提示快取依賴穩定的前綴；開頭改變會使快取失效。
 - **把代理程式當成聊天機器人。** 代理程式透過工具採取行動，必須控制它們能做什麼。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 依據成本、模態、延遲、語言、大小、客製化、輸入與輸出長度，以及提示快取來選擇基礎模型。
 - 說明 temperature、top P、top K、最大長度與停止序列的作用。
 - 依成本排序客製化方式：情境學習、RAG、微調、蒸餾、預訓練。
 - 描述 AI 代理程式是什麼，並說出商業應用。
+:::
 
 ## 總結
 

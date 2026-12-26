@@ -1,14 +1,56 @@
 ---
 id: aif-l-3.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.3
 lang: ja
-title: "基盤モデルのトレーニング、ファインチューニング、およびデータ準備"
-summary: "事前トレーニング、ファインチューニング、継続的事前トレーニング、蒸留、強化学習ファインチューニングの違い、指示チューニング・ドメイン適応・転移学習などの手法、さらに RLHF を含むデータのキュレーション、ガバナンス、規模、ラベリングについて解説します。"
+title: 基盤モデルのトレーニング、ファインチューニング、およびデータ準備
+summary: 事前トレーニング、ファインチューニング、継続的事前トレーニング、蒸留、強化学習ファインチューニングの違い、指示チューニング・ドメイン適応・転移学習などの手法、さらに RLHF を含むデータのキュレーション、ガバナンス、規模、ラベリングについて解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - fine-tuning
+  - reinforcement fine-tuning
+  - distillation
+  - labeled
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Model distillation (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html
+  title: Train a model with Amazon SageMaker AI
+  checked: 2026-11-24
+  expect:
+  - training
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - instruction tuning
+  - transfer learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある法律事務所では、汎用の基盤モデルを使ってクライアント宛てレターの初稿を作成しています。パートナー弁護士は作成スピードを評価していますが、結果には不満があります。事務所独自の構成に沿っておらず、英国のクライアント向けなのに米国式スペルが使われ、事務所標準の免責事項（注意点）が抜け落ちてしまうためです。長い例をプロンプトに含めると改善しますが、すべての呼び出しが遅くなりコストもかさみます。ナレッジマネジメント責任者はモデルのカスタマイズを提案し、IT チームに「どの種類のトレーニングが必要か、どのようなデータを準備すべきか、そして対象がクライアントとのやり取りであることを踏まえてどのようなガバナンスが適用されるか」という計画を求めました。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,27 +106,27 @@ Amazon Bedrock のモデルトレーニング料金は、処理されたトー�
 IT チームはカスタマイズ計画を作成します。
 
 ```text
-Letter drafting model: customization plan (KM-77)
+書簡作成モデル: カスタマイズ計画 (KM-77)
 
-Goal        Letters in firm structure, British spelling, standard caveats
-Method      Supervised fine-tuning (instruction tuning) on a Bedrock base model
-Why not     Continued pre-training: problem is style and format, not domain knowledge
-            RAG: caveats and structure are behavior; RAG is kept for case facts later
+目標        会社の構成、英国式スペル、標準免責事項を使った書簡
+方法        Bedrockのベースモデルを使った教師ありファインチューニング (指示チューニング)
+採用しない理由 継続的な事前学習: 問題はドメイン知識ではなく文体と形式
+            RAG: 免責事項と構成は振る舞いの問題。後で案件事実にRAGを使用する
 
-Data
-  Source      12,000 sent letters (2022-2026), DMS export
-  Curation    keep partner-approved letters only -> 3,100
-              drop duplicates and superseded templates -> 2,400
-  Governance  client names, addresses, case numbers masked by script + manual check
-              legal sign-off on use of correspondence for training
-              training bucket encrypted with KMS, access: 3 named engineers
-  Format      JSONL, one record per line: {"prompt": "...", "completion": "..."}
-  Labels      prompt = instruction written by associates; completion = approved letter
-  Balance     8 letter types, 250 to 350 examples each
-  Split       2,000 train / 200 validation / 200 test (test kept untouched)
+データ
+  ソース      送付済み書簡12,000通 (2022-2026)、DMSエクスポート
+  選別        パートナー承認済みの書簡のみ保持 -> 3,100
+              重複および旧版テンプレートを除外 -> 2,400
+  ガバナンス  クライアント名、住所、案件番号をスクリプトでマスキングし手作業で確認
+              書簡を学習に使用することについて法務承認
+              学習バケットをKMSで暗号化、アクセス可能者: 指名されたエンジニア3名
+  形式        JSONL、各行に単一レコード: {"prompt": "...", "completion": "..."}
+  ラベル      prompt = 担当者が書いた指示、completion = 承認済み書簡
+  バランス    書簡タイプ8種、各250から350例
+  分割        学習2,000 / 検証200 / テスト200 (テストは未使用のまま保持)
 
-Evaluation   partners grade 100 test letters: structure, spelling, caveats, accuracy
-Deployment   custom model; inference capacity per Bedrock rules for custom models
+評価        パートナーがテスト書簡100通を採点: 構成、スペル、免責事項、正確性
+デプロイ    カスタムモデル。推論容量はBedrockのカスタムモデル規則に従う
 ```
 
 ### トレーニングレコードの例
@@ -101,20 +143,24 @@ Deployment   custom model; inference capacity per Bedrock rules for custom model
 
 ファインチューニング後、テスト用レター 100 通のうち 91 通が事務所の構成に従い適切な免責事項を含んでいました。短いプロンプトを使ったベースモデルでは 54 通でした。毎回長い例を含める必要がなくなったためプロンプトも大幅に短くなり、レター 1 通あたりの入力トークン数が削減されました。
 
-## よくある落とし穴
+:::predict 法律事務所のチームは、最新の提出期限を覚えさせるためにモデルをファインチューニングすべきですか。
+証拠: 提案された例は、書簡の構成と注意書きの配置を教える内容ですが、事務所は変わり得る事件の詳細や法的期限も扱います。変動する事実は、承認済みの検索ソースまたはレビュー済みの事件情報に保持し、ファインチューニングは構成や文体など安定した応答動作の強化に限ります。学習前に、各例の利用許可、教える動作に対する最新性、ラベルの正確さ、書簡の種類に対する代表性を確認します。評価用に別の例を取り分けます。学習後は、同じプロンプトとレビュー基準で調整済みモデルとベースモデルを比較します。学習に使った例で高得点を取っても、新しい案件に正しく対応できる証明にはなりません。書簡を送る前に、法務担当者が実質的な主張を確認する責任を負います。
+:::
 
+:::warning よくある落とし穴
 - **変化する事実を追加するためにファインチューニングを行うこと。** 法令や案件の詳細は変化します。事実の参照には RAG を使い、振る舞いの調整にファインチューニングを使います。
 - **精査されていないデータでトレーニングすること。** モデルは誤りや古いテンプレートまでそのまま学習してしまいます。最初にキュレーションを行う必要があります。
 - **ガバナンスを省略すること。** トレーニングセットにクライアント情報や個人情報が含まれる場合、法的根拠の確認、マスキング、アクセス制御が不可欠です。
 - **偏りのある例を使うこと。** 特定のレター種別ばかりでトレーニングすると、他の種別では期待どおりの結果が出ません。
 - **継続的事前トレーニングとファインチューニングを混同すること。** 継続的事前トレーニングはラベルなしのドメインテキストを使い、ファインチューニングはラベル付きのプロンプトと応答のペアを使います。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 事前トレーニング、ファインチューニング、継続的事前トレーニング、蒸留の違いを区別できるようにする。
 - 指示チューニング、ドメイン適応、転移学習について説明する。
 - データ準備の要素（キュレーション、ガバナンス、規模、ラベリング、代表性）を説明する。
 - RLHF とは何か、なぜモデルを人間の好みに合わせるのに有効かを説明する。
+:::
 
 ## まとめ
 

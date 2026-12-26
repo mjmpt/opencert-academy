@@ -1,14 +1,63 @@
 ---
 id: aif-l-3.1b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: ja
-title: "AWS における RAG（検索拡張生成）とベクトルストア"
-summary: "RAG が自社のドキュメントに基づいて基盤モデルの回答を根拠づける仕組み、Amazon Bedrock Knowledge Bases のパイプライン、および埋め込みを保存する AWS データベース（OpenSearch Service、pgvector を備えた Aurora および RDS for PostgreSQL、Neptune Analytics、S3 Vectors）を解説します。"
+title: AWS における RAG（検索拡張生成）とベクトルストア
+summary: RAG が自社のドキュメントに基づいて基盤モデルの回答を根拠づける仕組み、Amazon Bedrock Knowledge Bases のパイプライン、および埋め込みを保存する AWS データベース（OpenSearch Service、pgvector を備えた
+  Aurora および RDS for PostgreSQL、Neptune Analytics、S3 Vectors）を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+  title: Amazon Bedrock Knowledge Bases
+  checked: 2026-11-24
+  expect:
+  - knowledge bases
+  - retrieval augmented generation
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base-setup.html
+  title: Prerequisites for using a vector store you created for a knowledge base (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - neptune analytics
+  - amazon s3 vectors
+  - aurora
+- url: https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html
+  title: k-NN search (Amazon OpenSearch Service)
+  checked: 2026-11-24
+  expect:
+  - vector
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html
+  title: Aurora PostgreSQL as a vector database (pgvector)
+  checked: 2026-11-24
+  expect:
+  - pgvector
+- url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/vector-index.html
+  title: Vector indexing in Neptune Analytics
+  checked: 2026-11-24
+  expect:
+  - vector search index
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+  - semantic chunking
+  - hierarchical chunking
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造業のフィールドエンジニアは、毎日何十回もヘルプデスクに電話をかけ、「ポンプモデル P-400 の M12 ボルトのトルク設定値はいくつか」といった質問をしています。答えは、Amazon S3 に保存されている 9,000 件の PDF サービスマニュアル、技術速報、スプレッドシートの中にあります。基盤モデル単体を使った試験的なチャットボットは、マニュアルを見たことがなかったため、自信満々に誤ったトルク値を回答してしまいました。サービスディレクターはプロジェクトチケットを起票し、「回答は必ず自社のドキュメントから生成し、どのドキュメントを参照したかを示し、エンジニアリング部門が新しい技術速報を公開したら常に最新の状態に保つこと」と指示しました。
+:::
 
 ## 押さえておくべきこと
 
@@ -75,32 +124,32 @@ AWS ドキュメントから押さえておくべき点として、ストアの�
 クラウドチームは Bedrock Knowledge Bases を使ってサービスマニュアルアシスタントを構築します。
 
 ```text
-Knowledge base: field-service-kb (change CHG-6120)
+ナレッジベース: field-service-kb (変更 CHG-6120)
 
-Data source     s3://svc-manuals-prod/ (PDF manuals, bulletins, spec sheets)
-Metadata files  one per document: product_model, doc_type, published_date
-Parsing         foundation model parser for tables in spec sheets
-Chunking        hierarchical (parent sections with smaller child chunks)
-Embeddings      text embeddings model, 1,024 dimensions
-Vector store    OpenSearch Serverless vector collection (quick create)
-Sync            nightly, plus on demand when engineering publishes a bulletin
-Retrieval       hybrid search, top 6 chunks, filter product_model = user's selection
-Generation      FM with instruction: answer only from the sources, cite document and page,
-                say "not found in the manuals" if the sources do not contain the answer
-Access          IAM role for the app; S3 bucket private; KMS encryption
+データソース     s3://svc-manuals-prod/ (PDFマニュアル、告知、仕様書)
+メタデータファイル  文書ごとに用意: product_model, doc_type, published_date
+解析             仕様書の表を処理する基盤モデルパーサー
+チャンク化       階層型 (親セクションと小さな子チャンク)
+埋め込み         テキスト埋め込みモデル、1,024次元
+ベクトルストア   OpenSearch Serverlessベクターコレクション (クイック作成)
+同期             毎晩実行し、エンジニアリング部門の告知公開時にもオンデマンドで実行
+検索             ハイブリッド検索、上位6チャンク、product_model = ユーザー選択で絞り込み
+生成             指示付きFM: ソースのみに基づいて回答し、文書とページを引用する
+                ソースに回答がない場合は「マニュアルに記載なし」と伝える
+アクセス         アプリ用IAMロール、S3バケットは非公開、KMS暗号化
 ```
 
 ### リクエストの例
 
 ```text
-Question: torque setting for M12 bolts on pump P-400?
-Filter:   product_model = P-400
-Retrieved: P-400 Service Manual rev 7, section 5.3 (table 5-2)
-           Bulletin SB-2026-14 (supersedes table 5-2 for serial >= 40000)
-Answer:   For serial numbers below 40000, use the value in table 5-2 of the
-          P-400 Service Manual rev 7. For serial 40000 and later, bulletin SB-2026-14
-          gives an updated value. Which serial number is the pump?
-Sources:  [manual rev 7 p.88] [SB-2026-14 p.1]
+質問: ポンプP-400のM12ボルトの締め付けトルクは?
+フィルター: product_model = P-400
+取得結果: P-400 Service Manual rev 7、セクション5.3 (表5-2)
+           告知 SB-2026-14 (シリアル番号が40000以上の場合、表5-2に優先)
+回答:   シリアル番号が40000未満の場合は、表5-2の値を
+          P-400 Service Manual rev 7から使用します。シリアル番号が40000以降の場合は告知SB-2026-14に
+          更新値が記載されています。このポンプのシリアル番号はいくつですか?
+ソース: [manual rev 7 p.88] [SB-2026-14 p.1]
 ```
 
 モデルはマニュアルと新しい技術速報の両方を見つけ出し、推測するのではなくシリアル番号を確認する質問を返しました。これはディレクターが求めていた動作そのものです。
@@ -109,20 +158,24 @@ Sources:  [manual rev 7 p.88] [SB-2026-14 p.1]
 
 チームは OpenSearch Serverless を選択しました。「M12」のような部品番号は埋め込み検索だけではうまく一致しないことがあるためハイブリッド検索が有効であり、さらに Knowledge Bases がベクトルインデックスを自動作成できるためです。後日、信頼性チームから「故障しているモデルと同じシールを使用しているポンプはどれか」という質問をしたいという要望が出ました。こうした関係性に基づく質問に対応するため、チームは Neptune Analytics 上に 2 つ目のナレッジベースを構築する計画を立てています。
 
-## よくある落とし穴
+:::predict マニュアルと新しい 公告 の内容が P-400 について食い違う場合、ヘルプデスクはどの証拠を信頼すべきですか。
+取得された資料には、製品モデル、マニュアルの改訂版、公告 の識別子、および 公告 が適用されるシリアル番号の範囲が記載されています。トルク値を示す前に、ポンプのシリアル番号を確認してください。40000 未満ならマニュアルの表を引用し、40000 以上なら 公告 を引用します。どちらかの情報源が検索結果に含まれない場合、または範囲を確認できない場合は、利用可能な資料だけでは回答を確定できないと伝え、出典確認のためにチケットを引き継ぎます。この判断では、モデルの一般的な記憶ではなく、取得したメタデータと本文を使います。引用は、記載した値を裏付け、対象機器の型式に正確に適用される場合にのみ有用です。現場作業で参照する前に、ナレッジベースの同期記録でも文書が最新であることを担当者が確認してください。
+:::
 
+:::warning よくある落とし穴
 - **RAG によってモデル自体が変わると思い込むこと。** RAG はリクエスト時にコンテキストを追加するだけで、モデルの重みは変わりません。
 - **埋め込み次元数の不一致。** ベクトルインデックスの次元数は埋め込みモデルと一致している必要があり、異なると取り込みに失敗します。
 - **チャンクが大きすぎる、または小さすぎること。** チャンクが大きすぎると関連性が薄れてトークン消費が増え、小さすぎると文脈が失われます。チャンク分割戦略は必ずテストする必要があります。
 - **「分からない」と答える指示を入れないこと。** この指示がないと、検索で該当情報が見つからないときにモデルが推測で穴埋めをしてしまうおそれがあります。
 - **アクセス制御を忘れること。** ナレッジベースはインデックス化したすべてのドキュメントの内容を出力し得ます。ユーザーが閲覧を許可されたドキュメントのみをインデックス化するか、メタデータでフィルタリングする必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - RAG を定義し、自社データに基づいて回答を根拠づける仕組みを説明できるようにする。
 - Amazon Bedrock Knowledge Bases とそのビジネス用途を説明する。
 - OpenSearch Service、Aurora および RDS for PostgreSQL（pgvector）、Neptune Analytics など、Knowledge Bases がサポートする AWS のベクトルストアを識別する。
 - 最新性、引用、コストの観点から RAG とファインチューニングを比較する。
+:::
 
 ## まとめ
 

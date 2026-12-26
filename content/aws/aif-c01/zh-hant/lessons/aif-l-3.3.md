@@ -1,14 +1,56 @@
 ---
 id: aif-l-3.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.3
 lang: zh-hant
-title: "訓練與微調基礎模型，以及準備資料"
-summary: "預訓練、微調、持續預訓練、蒸餾與強化微調，微調方法（指令微調、領域適應、遷移學習），以及如何策劃、治理、規劃規模並標記資料，包括 RLHF。"
+title: 訓練與微調基礎模型，以及準備資料
+summary: 預訓練、微調、持續預訓練、蒸餾與強化微調，微調方法（指令微調、領域適應、遷移學習），以及如何策劃、治理、規劃規模並標記資料，包括 RLHF。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - fine-tuning
+  - reinforcement fine-tuning
+  - distillation
+  - labeled
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Model distillation (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html
+  title: Train a model with Amazon SageMaker AI
+  checked: 2026-11-24
+  expect:
+  - training
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - instruction tuning
+  - transfer learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家律師事務所使用通用基礎模型草擬客戶信函的第一版。合夥人喜歡速度，但不滿意結果：信函不符合事務所的結構，英國客戶卻使用美式拼字，而且漏掉了事務所標準的注意事項。在每次呼叫中加入長篇範例有幫助，但每次呼叫都變慢且昂貴。知識管理負責人提議客製化模型，並要求 IT 團隊提出計畫：「考量到資料屬於客戶往來信件，我們需要哪一種訓練、必須準備哪些資料，又適用什麼治理規範？」
+:::
 
 ## 核心知識
 
@@ -100,20 +142,24 @@ IT 團隊撰寫客製化計畫。
 
 微調後，100 封測試信函中有 91 封符合事務所結構並包含正確的注意事項；相較之下，基礎模型搭配簡短提示只有 54 封。提示變得短得多，因為風格不再需要在每次呼叫中附上長篇範例，因此每封信的輸入權杖也減少了。
 
-## 常見誤區
+:::predict 律師事務所團隊是否應微調模型，讓它記住目前的申報期限？
+證據：建議的範例教導函件結構與注意事項的放置方式，但事務所也處理會變動的案件細節與法律期限。將變動事實放在核准的檢索來源或經審查的案件脈絡中，微調只用於加強結構、語氣等穩定的回應行為。訓練前，確認每個範例都獲准使用、對欲教導的行為仍然有效、標記正確，且能代表函件類型。另保留不同範例作為評估集。訓練後，使用相同提示詞與審查標準，比較微調模型和基礎模型。模型在訓練範例上的高分，不能證明它能正確處理新案件。寄出函件前，法律人員仍須負責審查實質主張。
+:::
 
+:::warning 常見誤區
 - **為了加入會變動的事實而微調。** 法律與案件細節會改變；事實應使用 RAG，行為才使用微調。
 - **以未經審查的資料訓練。** 模型會複製錯誤與舊範本。應先策劃。
 - **略過治理。** 訓練集中的客戶或個人資料需要法律依據、遮蔽與存取控制。
 - **範例不平衡。** 主要以某一種信函訓練的模型，在其他類型上表現會很差。
 - **混淆持續預訓練與微調。** 持續預訓練使用未標記的領域文字；微調使用有標籤的提示與回應配對。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 區分預訓練、微調、持續預訓練與蒸餾。
 - 描述指令微調、領域適應與遷移學習。
 - 說明資料準備：策劃、治理、規模、標記與代表性。
 - 描述 RLHF，以及它為何能讓模型符合人類偏好。
+:::
 
 ## 總結
 

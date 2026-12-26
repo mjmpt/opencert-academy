@@ -1,14 +1,50 @@
 ---
 id: aif-l-1.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.2
 lang: ja
-title: "実践的な AI ユースケース、AI を使わない判断基準、ML 手法の選定"
-summary: "AI が価値を生み出す場面、ルールやレポートがモデルより優れる場面、そしてビジネス課題を回帰・分類・クラスタリングに対応付ける方法を解説します。"
+title: 実践的な AI ユースケース、AI を使わない判断基準、ML 手法の選定
+summary: AI が価値を生み出す場面、ルールやレポートがモデルより優れる場面、そしてビジネス課題を回帰・分類・クラスタリングに対応付ける方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - regression, classification, clustering
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+  title: Metrics and validation (Amazon SageMaker Autopilot)
+  checked: 2026-11-24
+  expect:
+  - regression
+  - binary classification
+  - multiclass classification
+- url: https://docs.aws.amazon.com/personalize/latest/dg/what-is-personalize.html
+  title: What is Amazon Personalize?
+  checked: 2026-11-24
+  expect:
+  - personalize
+  - recommendations
+- url: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html
+  title: Machine Learning Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - machine learning lens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流企業では、戦略ワークショップの後に 12 件の「AI アイデア」バックログが作成されました。CIO は次の運営会議までに、アーキテクチャチームへこれらのトリアージを依頼しました。来週各拠点に届く荷物数の予測、コンベアのカメラ画像からの破損荷物の検出、配送行動に基づく顧客のグループ化など、AI に適した案件もあります。一方で、「AI で請求書の付加価値税（VAT）を計算する」「今夜法的に運転可能なドライバーを AI で決定する」「月次売上レポートに AI を使う」といった疑問が残る案件も含まれています。チームには、採用・不採用・「より単純な手法を使う」を明確に判断し、採用案件ごとに適切な ML 手法を示す基準が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -59,21 +95,21 @@ AI が最も適しているのは、**データの中にパターンが隠れて
 アーキテクチャチームは運営会議向けにトリアージ表を作成しました。
 
 ```text
-AI backlog triage (steering meeting, week 47)
+AIバックログのトリアージ (運営会議、第47週)
 
-ID  Idea                               Verdict      Technique / alternative
-01  Parcels per depot next week        YES          Regression (time series forecast)
-02  Damaged parcel from camera image   YES          Classification (computer vision)
-03  Group customers by behavior        YES          Clustering (unsupervised)
-04  Calculate VAT on invoices          NO           Rules engine: exact legal formula
-05  Driver legally allowed tonight     NO           Rules engine on hours regulations
-06  Monthly revenue report             NO           SQL query + dashboard
-07  Route support emails to queues     YES          Multiclass classification (NLP)
-08  Predict delivery time per parcel   YES          Regression
-09  Suggest add-on services at checkout YES         Recommendation system
-10  Chat assistant for tracking        YES          GenAI grounded in tracking API
-11  Spot unusual fuel card use         YES          Anomaly detection / classification
-12  Replace dispatchers entirely       NOT NOW      Start with decision support, measure
+ID  アイデア                               判定      手法 / 代替案
+01  拠点ごとの来週の荷物数                 採用          回帰 (時系列予測)
+02  カメラ画像から荷物の破損を判定         採用          分類 (コンピュータービジョン)
+03  行動に基づく顧客グループ化             採用          クラスタリング (教師なし)
+04  請求書のVATを計算                     不採用        ルールエンジン: 法令に基づく正確な式
+05  今夜の運転が法的に許可されるか         不採用        労働時間規則のルールエンジン
+06  月次売上レポート                     不採用        SQLクエリ + ダッシュボード
+07  サポートメールをキューへ振り分け       採用          多クラス分類 (NLP)
+08  荷物ごとの配達時間を予測               採用          回帰
+09  決済時に追加サービスを提案             採用          推薦システム
+10  追跡用チャットアシスタント             採用          追跡APIに基づく生成AI
+11  燃料カードの異常利用を検出             採用          異常検出 / 分類
+12  配車担当者を完全に置き換える           今は見送り    意思決定支援から始めて測定
 ```
 
 ### チームの判断手順
@@ -83,30 +119,87 @@ ID  Idea                               Verdict      Technique / alternative
 ### アイデア 02 の簡易費用対効果チェック
 
 ```text
-Damaged parcels missed today:         about 1,200 per month
-Average claim cost per missed parcel:  40 (currency units)
-Monthly loss:                          48,000
-Estimated model cost (cameras amortized, hosting, monitoring): 9,000 per month
-Expected catch rate in pilot:          70 percent -> saves about 33,600
-Net monthly benefit:                   about 24,600 -> proceed to pilot
+現在見逃される破損荷物:                 月あたり約1,200個
+見逃された荷物あたりの平均請求費用: 40 (通貨単位)
+月間損失:                                48,000
+推定モデル費用 (カメラ償却、ホスティング、監視): 月あたり9,000
+パイロットでの期待検出率:                70 percent -> 約33,600を節約
+月間純利益:                              約24,600 -> パイロットへ進む
 ```
 
 こうした数値は見積もりですが、書き出すことで「AI が良さそうだ」という感覚的な意見が、パイロット後に運営会議で検証可能な意思決定へと変わります。
 
-## よくある落とし穴
+### 実例：不確実性と影響度に基づいてバックログを選別する
 
+バックログの各項目について、求める出力、正解の基準となる情報源、誤答のコストを書き出します。配送量の推定では、拠点の計画担当者が人員を調整できるなら予測範囲を許容できます。画像分類では、損傷の可能性が高い荷物を検査に回し、不確かな項目を人が確認できるようにできます。顧客のグループ分けは調査に役立つ場合がありますが、実際に活用する前に、クラスターを解釈する業務責任者が必要です。一方、税額計算と運転者の適格性には一貫して適用すべき正式な規則があり、月次売上は記録済み取引の集計です。正確なクエリや規則で答えられる仕事に、確率的なパターンを使っても価値は増えません。次に、代表性があり十分にきれいな過去データが存在するか、収集、ラベル付け、ホスティング、監視のコストに見合う効果を測定できるかを確認します。採用する案では、対象が連続値、既知のカテゴリ、ラベルのない類似グループのどれかに合う手法を選びます。信頼度が低い場合の代替手順を記録し、例外を確認する担当者を明確にします。このワークシートを使えば、ワークショップで出た提案をすべてモデル案件と見なさず、理由を示して不適切な用途を見送れます。
+
+### レビュー用メモ：判断を測定可能にする
+
+候補を承認する前に、基準値と停止条件について合意します。配送量予測では、拠点の現在の計画方法と誤差を比較し、担当者が必要な時刻までに結果を使えるか測定します。損傷検出では、実際のコンベヤーで発生する照明、カメラ角度、荷物状態を反映した画像で適合率と再現率を評価し、不確かな画像は検査に回します。顧客セグメントでは、解釈できる程度にグループが安定しているか、マーケティングの責任者が適切な用途を説明できるかを確認します。推論料金だけでなく、ラベル付けと継続的な確認に必要な作業も見積もります。過去のサンプルに季節の繁忙期が含まれていない、または偏った判断が含まれている場合は、学習前により良い根拠を集めます。こうすることで、設計の議論をモデルの存在ではなく、検証可能な業務成果に基づかせられます。
+
+:::predict バックログには、荷物量予測、カメラによる損傷検出、顧客のグループ分け、正確なVAT計算、運転者の法的適格性判定、月次売上レポートがあります。どれをML候補として進めるべきですか？
+データ品質と測定可能な効果が十分であれば、予測、画像分類、顧客クラスタリングを候補として選別します。VATと運転者の適格性には正確な規則または計算を使い、売上にはクエリまたはダッシュボードを使います。候補の対象に合わせて、それぞれ回帰、分類、教師なしクラスタリングを選びます。
+:::
+```oca-lab
+{
+  "id": "aif-c01-backlog-triage",
+  "type": "branch",
+  "title": "対象と根拠に基づいてAIバックログを選別する",
+  "start": "exact",
+  "nodes": {
+    "exact": {
+      "prompt": "物流バックログにはVAT計算と運転者の適格性判定があります。アーキテクチャチームはまず何をすべきですか？",
+      "choices": [
+        {
+          "label": "VATと運転者の適格性には正確な規則を使い、データ上のパターンと測定可能な効果があるタスクに限ってMLを検討します。",
+          "verdict": "best",
+          "outcome": "正式な規則で判断すべき場面に、確率的な回答を使わずに済みます。",
+          "explain": "安定した規則や正確な計算で必要な結果が得られるなら、モデルは適切ではありません。ML候補を選ぶ前に、そうした項目を分けます。",
+          "next": "candidate"
+        },
+        {
+          "label": "過去の請求書と運転者の判断で分類器を学習し、現在の規則を置き換えます。",
+          "verdict": "avoid",
+          "outcome": "その案では、適用すべき規則を正確に使う代わりに、過去の不整合を再現するおそれがあります。",
+          "explain": "過去のラベルがあるからといって、規則に基づく要件が予測問題になるわけではありません。判断は正確で決定的な方法で行い、残りの用途に本当のパターンがあるかを確認します。"
+        }
+      ]
+    },
+    "candidate": {
+      "prompt": "チームは各拠点の来週の荷物数を予測しようとしています。どの手法と合格基準が適切ですか？",
+      "choices": [
+        {
+          "label": "クラスタリングを使い、各グループのラベルを予想荷物数そのものとして扱います。",
+          "verdict": "avoid",
+          "outcome": "類似性に基づくグループ分けから、各拠点の数値予測を直接得ることはできません。",
+          "explain": "クラスタリングはラベルのないグループを見つける手法で、連続値である荷物数を予測するものではありません。対象に合う手法を選び、結果を評価します。"
+        },
+        {
+          "label": "代表性のある過去の件数を使って教師あり回帰を評価し、計画の基準値と予測誤差を比較します。",
+          "verdict": "best",
+          "outcome": "数値予測によって拠点の計画が改善し、運用コストに見合うか判断できます。",
+          "explain": "荷物数は連続値なので、回帰が有力な候補です。導入前に基準値や業務上の価値と比較します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **数式が存在する場面で ML を使うこと。** 税金、利息、法的基準には正確な答えが必要です。ルールを使用してください。
 - **回帰と分類を混同すること。** 出力が連続スケール上の数値であれば、後で丸めるとしても回帰です。
 - **クラスタリングを分類として扱うこと。** クラスタリングには事前のラベルがありません。カテゴリが既に分かっておりラベル付きデータがある場合は分類です。
 - **費用対効果の確認を省くこと。** どれほど精度が高くても、運用コストより節約額が小さいモデルは失敗プロジェクトです。
 - **初日から完全自動化を約束すること。** まずは人間の意思決定支援から始め、誤り率を測定してから定型ケースを自動化します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AI/ML が価値を生む場面（意思決定支援、スケール、自動化）を識別する。
 - AI/ML が適さない場面（正確な結果が必要、既知のルール、低品質データ、コストが便益を上回る）を識別する。
 - 回答の形とラベルの有無から、回帰、分類、クラスタリングを選択する。
 - 代表的な応用分野（ビジョン、NLP、音声、レコメンデーション、不正検知、予測、ナレッジベース、エージェント）を具体例と結び付ける。
+:::
 
 ## まとめ
 

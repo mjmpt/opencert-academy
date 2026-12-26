@@ -1,14 +1,53 @@
 ---
 id: aif-l-1.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.1
 lang: ja
-title: "AI、ML、ディープラーニング、生成 AI、エージェンティック AI の基本用語"
-summary: "主要な AI 用語の包含関係、モデル・アルゴリズム・トレーニング・推論の意味、データと学習の種類、および AWS で推論を実行する 4 つの方法を解説します。"
+title: AI、ML、ディープラーニング、生成 AI、エージェンティック AI の基本用語
+summary: 主要な AI 用語の包含関係、モデル・アルゴリズム・トレーニング・推論の意味、データと学習の種類、および AWS で推論を実行する 4 つの方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - agentic ai
+  - batch, real-time, asynchronous, serverless
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+  title: Deploy models for inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - asynchronous inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Serverless Inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - serverless inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+  title: Batch transform (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - batch transform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるリテール銀行のオペレーションディレクターは、ベンダーの提案のたびに「AI」「ML」「GenAI」「エージェント」という言葉を耳にします。次の計画サイクルに向けて、彼女の机には 3 件のプロジェクト申請が届いています。1 件目は、顧客がレジで待つ間にチェックするカード決済の不正スコア算出です。2 件目は、顧客メールへの返信案を作成し、担当者が承認するツールです。3 件目は、チャット後に自動で顧客のカード利用限度額を引き上げたり引き下げたりできるアシスタントです。承認する前に、彼女はクラウドチームへチケットを起票しました。「このうちどれが AI で、どれが ML で、どれが GenAI なのか、またそれぞれ本番環境でどのように動かすのか教えてください。」このレッスンでは、クラウドチームがそのチケットに回答するための基本語彙を学びます。
+:::
 
 ## 押さえておくべきこと
 
@@ -73,29 +112,29 @@ Amazon SageMaker AI には 4 つの主要なデプロイオプションがあり
 クラウドチームは、各プロジェクトの分類とデプロイ計画を簡潔にまとめてディレクターのチケットへ回答しました。
 
 ```text
-Ticket CHG-4471: classify AI requests
+チケット CHG-4471: AIリクエストの分類
 
-1. Card fraud score
-   Category: machine learning (supervised, binary classification)
-   Data: labeled, tabular (amount, merchant, country, time)
-   Inference: real-time endpoint, target under 100 ms per call
-   Retrain: monthly, on the last 12 months of labeled payments
+1. カード不正利用スコア
+   カテゴリ: 機械学習 (教師あり、二値分類)
+   データ: ラベル付きの表形式 (金額、加盟店、国、時刻)
+   推論: リアルタイムエンドポイント、呼び出しごとの目標は100 ms未満
+   再トレーニング: 毎月、直近12か月分のラベル付き決済を使用
 
-2. Email reply drafter
-   Category: generative AI (LLM)
-   Data: unstructured text (customer email + policy documents)
-   Inference: on-demand calls to a foundation model, human approves each draft
-   Risk: hallucinated policy details -> ground answers in policy docs
+2. メール返信の下書き作成
+   カテゴリ: 生成AI (LLM)
+   データ: 非構造化テキスト (顧客メールとポリシー文書)
+   推論: 基盤モデルをオンデマンドで呼び出し、各下書きを人が承認
+   リスク: ポリシー内容の幻覚 -> 回答をポリシー文書に基づかせる
 
-3. Card limit assistant
-   Category: agentic AI (LLM + tools)
-   Tools: read account, change limit API
-   Control: limit change needs a human approval step
-   Inference: on-demand, plus audit log of every tool call
+3. カード限度額アシスタント
+   カテゴリ: エージェント型AI (LLM + ツール)
+   ツール: アカウント参照、限度額変更API
+   制御: 限度額の変更には人による承認が必要
+   推論: オンデマンド、すべてのツール呼び出しを監査ログに記録
 
-4. Nightly churn list (extra request from marketing)
-   Category: machine learning (supervised)
-   Inference: batch transform over all customers, results to S3 at 02:00
+4. 夜間の解約予測リスト (マーケティングからの追加依頼)
+   カテゴリ: 機械学習 (教師あり)
+   推論: 全顧客を対象にバッチ変換し、結果を02:00にS3へ出力
 ```
 
 ### 各推論方式を選んだ理由
@@ -106,22 +145,30 @@ Ticket CHG-4471: classify AI requests
 
 チームは回答に一文を付け加えました。「3 つのプロジェクトはすべて AI です。そのうち 2 つは何らかの形で機械学習を使用します。生成 AI なのは 2 番目と 3 番目だけであり、自律的に行動するのは 3 番目だけです。」この順序はリスクの大きさとも一致しており、自律性が高いほど多くの制御が必要になります。
 
-## よくある落とし穴
+### 実例：各リクエストを運用上の判断として整理する
 
+ディレクターからの三件の依頼は、出力の生成後に何が起きるかがそれぞれ異なります。不正利用スコアについては、決済時点で利用できる入力、判断の期限、銀行が後から確認できる結果ラベルを特定します。レジでの判断後に届くモデルは、オフラインのスコアが優れていても運用上使えません。メールの下書きについては、どのポリシー文書を文脈として渡せるか、送信前にエージェントがどのような確認を行うかを明確にします。カード限度額の依頼については、提案される各ツール操作、その認可範囲、金銭に関わる変更の前に必要な承認を列挙します。こうした詳細によって、広い分類が本番環境の説明に変わります。データ、推論のタイミング、責任者、誤りの影響を明らかにできます。同じ種類のモデルでも、助言だけを行う場合と、システムが出力に基づいて操作できる場合ではリスクが異なります。チームには、学習に使っていないデータで品質をどう評価するか、リリース後に障害をどう検出するかを記録してもらいます。用語を答えるだけでは不十分です。システムの動作と運用上の制御を予測できる説明にします。
+
+:::predict 銀行が求めているのは、決済時のカード不正利用スコア、担当者の承認を受けるメール返信案、チャット後にカード限度額を変更できるアシスタントです。クラウドチームはこれらをどう分類し、どのような制約を設けるべきですか？
+不正利用スコアは低遅延の予測を行う教師ありML、返信案は人による確認を伴うGenAI、限度額を変更するアシスタントはagentic AIに分類します。アシスタントは操作ツールを呼び出せるため、限度額変更の提案ごとに承認ゲートと監査記録を必須にします。
+:::
+
+:::warning よくある落とし穴
 - **すべての AI プロジェクトを「GenAI」と呼んでしまうこと。** 不正スコア算出や需要予測は従来型 ML です。GenAI はコンテンツの生成を目的とします。
 - **トレーニングと推論を混同すること。** トレーニングはモデルを構築し、推論はモデルを使用します。コストとスケーリングの判断基準はそれぞれ異なります。
 - **夜間ジョブにリアルタイムエンドポイントを選ぶこと。** バッチ変換を使えば、エンドポイントを起動したままにせずにデータセット全体をスコアリングできます。
 - **サーバーレス推論にコールドスタートがないと期待すること。** ゼロにスケールするため、アイドル後の最初のリクエストは遅くなる場合があります。
 - **教師ありタスクにラベルなしデータを使うこと。** 教師あり学習では各トレーニング例に正解が必要です。ラベルがない場合は、先にラベリングを行うか教師なし手法を使います。
 - **トレーニング精度の高さだけを成功と判断すること。** 過学習を検出するため、ホールドアウトデータでの性能を確認する必要があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AI、ML、ディープラーニング、GenAI、エージェンティック AI を正しい順序で位置付け、短い説明から区別できるようにする。
 - モデル、アルゴリズム、トレーニング、推論、過学習、学習不足、バイアス、公平性を定義できるようにする。
 - データをラベル付きかラベルなしか、構造化か非構造化かで分類し、表形式・時系列・画像・テキストデータを識別する。
 - 課題を教師あり学習、教師なし学習、強化学習に対応付ける。
 - レイテンシー、トラフィック、ペイロードサイズからリアルタイム、サーバーレス、非同期、バッチ推論を選択する。
+:::
 
 ## まとめ
 

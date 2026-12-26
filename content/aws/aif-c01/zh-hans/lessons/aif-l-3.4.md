@@ -1,14 +1,46 @@
 ---
 id: aif-l-3.4
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: zh-hans
-title: "评估基础模型：人工审核、基准测试、Bedrock 评估与指标"
-summary: "了解如何使用人工介入审核、基准数据集和 Amazon Bedrock 评估来评估基础模型输出，以及 ROUGE、BLEU、BERTScore 和 LLM-as-a-judge 各自衡量的内容。"
+title: 评估基础模型：人工审核、基准测试、Bedrock 评估与指标
+summary: 了解如何使用人工介入审核、基准数据集和 Amazon Bedrock 评估来评估基础模型输出，以及 ROUGE、BLEU、BERTScore 和 LLM-as-a-judge 各自衡量的内容。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+  - judge model
+  - human workers
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - rouge
+  - bertscore
+  - llm-as-a-judge
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司希望使用基础模型为每篇新闻报道撰写简短摘要，并将其翻译成德语和法语。总编辑坚持必须看到依据才批准上线：“在发布任何内容之前，请向我证明摘要准确且符合我们的语气，并且翻译质量过关。”机器学习工程师有三个候选模型和两周时间。她需要制定一套能够赢得管理层信任的评估方案，并且每次模型或提示词变更时，团队都能重新运行该评估。
+:::
 
 ## 核心知识
 
@@ -61,28 +93,28 @@ ROUGE 和 BLEU 侧重字面词匹配。换一种措辞表达相同意思的摘�
 机器学习工程师制定了如下评估方案。
 
 ```text
-Article summary and translation evaluation (EVAL-31)
+文章摘要和翻译评估（EVAL-31）
 
-Test set     400 recent articles with editor-written summaries (reference)
-             150 of those summaries with professional DE and FR translations
-Candidates   Model A (large), Model B (medium), Model C (small)
-Prompt       same template, temperature 0.2, max 60 words
+测试集      400 篇近期文章及编辑撰写的摘要（作为参考）
+             其中 150 篇摘要配有专业德语和法语译文
+候选模型    Model A（大型）、Model B（中型）、Model C（小型）
+提示        使用相同模板，temperature 0.2，最多 60 个单词
 
-Automatic    Bedrock programmatic evaluation job: summarization on the custom dataset
-             ROUGE-L and BERTScore vs editor summaries
-             BLEU for DE and FR vs professional translations
-LLM judge    Bedrock judge-model job: correctness (no facts absent from article),
-             completeness, house style; score 1 to 5 with explanation
-Human        Bedrock human evaluation job: 3 editors rate 60 summaries per model
-             (accuracy, tone, would publish yes/no)
-Pass bar     zero factual errors in human sample; judge correctness >= 4.5;
-             would-publish >= 90%
+自动评估    Bedrock 程序化评估任务：在自定义数据集上评估摘要质量
+             将 ROUGE-L 和 BERTScore 与编辑摘要进行比较
+             将德语和法语的 BLEU 分数与专业译文进行比较
+LLM 评审    Bedrock 评审模型任务：评估正确性（不得包含文章中没有的事实），
+             完整性和内部风格；评分为 1 到 5 分并附理由
+人工评估    Bedrock 人工评估任务：3 名编辑为每个模型的 60 篇摘要评分
+             （准确性、语气、是否愿意发布）
+通过标准    人工抽样中不得有事实错误；评审正确性 >= 4.5；
+             愿意发布 >= 90%
 ```
 
 ### 评估结果
 
 ```text
-Model  ROUGE-L  BERTScore  BLEU-DE  BLEU-FR  Judge correctness  Editors: publish
+模型  ROUGE-L  BERTScore  BLEU-DE  BLEU-FR  评审正确性  编辑：愿意发布
 A      0.41     0.90       0.38     0.42     4.7                94%
 B      0.39     0.89       0.36     0.41     4.6                92%
 C      0.33     0.85       0.27     0.31     4.0                71%
@@ -94,20 +126,70 @@ C      0.33     0.85       0.27     0.31     4.0                71%
 
 测试集、提示词和作业配置均已保存。每当团队调整提示词或出现新版本模型时，都会重新运行相同作业并与该基线对比，确认无退化后再切换。
 
-## 常见误区
+:::predict 团队是否应因为模型 A 的 ROUGE-L 得分最高而选择它？
+证据：A 的 ROUGE-L 得分为 0.41，B 为 0.39；B 的 BERTScore 为 0.89，评审正确性评分为 4.6，编辑批准率为 92%，接近 A 对应的 0.90、4.7 和 94%。首先应用既定的通过门槛，包括人工抽样中事实错误为零。如果 A 和 B 都达标，测得的质量差距很小，而 B 的成本较低、响应更快，符合团队明确提出的权衡。切换前，确认人工抽样中没有事实错误。ROUGE-L 衡量与参考措辞的重合度，因此仅凭它领先不能证明准确性、语气或内容是否可发布。保留相同测试集，并在模型或提示词变更后重新运行。
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "选择评估结论",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "模型 A 的 ROUGE-L 高出 0.02，但两个候选模型的评审评分和编辑批准率相近。选择时应依据哪些证据？",
+      "choices": [
+        {
+          "label": "只因为 A 的 ROUGE-L 数值最高就选择 A。",
+          "verdict": "avoid",
+          "outcome": "这种选择忽略了人工审核和其他标准。",
+          "explain": "ROUGE-L 衡量与参考文本之间的词序列重合度。"
+        },
+        {
+          "label": "先检查人工事实错误门槛，并比较全部指标，再考虑成本和速度。",
+          "verdict": "best",
+          "outcome": "该决定依据团队的质量门槛和业务权衡。",
+          "explain": "仅凭文本重合度无法证明事实准确性或符合内部文风。",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "发布前提示词发生了变更。团队应如何检查回归？",
+      "choices": [
+        {
+          "label": "重新创建一组较容易的新样本，并比较原始得分。",
+          "verdict": "avoid",
+          "outcome": "这种比较无法单独衡量提示词变更的影响。",
+          "explain": "样本不同会改变比较依据。"
+        },
+        {
+          "label": "使用相同评估设置重新运行已保存的测试集，并与基准比较。",
+          "verdict": "best",
+          "outcome": "新提示词依据可重复的证据进行比较。",
+          "explain": "保持数据集和设置不变，才能解释变更带来的影响。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **仅依赖公开基准测试。** 它们只能反映通用能力，不能代表模型在您业务内容和风格上的表现。
 - **将 ROUGE 或 BLEU 视为绝对标准。** 它们只统计词重叠，既可能低估正确的改写，也可能漏掉事实错误。
 - **跳过人工审核。** 语气、敏感性和细微的事实错误必须由人工把关，至少要抽样审核。
 - **盲目信任 LLM 评判模型。** 在依赖其结果前，务必用人工评分校验其准确性。
 - **只评估一次。** 每当模型、提示词或数据变更时，都应重新运行评估。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据场景在人工评估、基准数据集、自动指标和 LLM-as-a-judge 之间做出选择。
 - 描述 Amazon Bedrock 评估提供的作业类型：编程式、基于人工、评判模型和 RAG 评估。
 - 准确对应指标与任务：ROUGE 对应摘要，BLEU 对应翻译，BERTScore 对应语义相似度。
 - 解释基于词重叠指标的局限性。
+:::
 
 ## 总结
 

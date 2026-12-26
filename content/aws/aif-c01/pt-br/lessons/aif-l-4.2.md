@@ -1,14 +1,50 @@
 ---
 id: aif-l-4.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-4.2
 lang: pt-br
-title: "Modelos transparentes e explicáveis: ferramentas, compromissos e design centrado no humano"
-summary: "A diferença entre modelos transparentes e opacos, as ferramentas que documentam e explicam os modelos (SageMaker Model Cards, avaliações do Bedrock, Clarify, modelos abertos e licenciamento), o compromisso entre interpretabilidade e desempenho, e o design centrado no humano para IA explicável."
+title: 'Modelos transparentes e explicáveis: ferramentas, compromissos e design centrado no humano'
+summary: A diferença entre modelos transparentes e opacos, as ferramentas que documentam e explicam os modelos (SageMaker Model Cards, avaliações
+  do Bedrock, Clarify, modelos abertos e licenciamento), o compromisso entre interpretabilidade e desempenho, e o design centrado no humano para
+  IA explicável.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-cards.html
+  title: Amazon SageMaker Model Cards
+  checked: 2026-11-24
+  expect:
+  - model cards
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+  title: AIF-C01 exam guide, Domain 4 (AWS)
+  checked: 2026-11-24
+  expect:
+  - sagemaker model cards
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html
+  title: Model explainability (Amazon SageMaker Clarify)
+  checked: 2026-11-24
+  expect:
+  - shap
+  - feature attribution
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma financeira de crédito ao consumidor recusa online um pedido de empréstimo. O cliente reclama junto ao regulador de que "um computador disse não e ninguém conseguiu me explicar o motivo". O regulador pede que a financeira mostre como o modelo de crédito chega às decisões, com quais dados foi treinado, como foi testado e o que é informado aos clientes. A equipe de risco de modelos da financeira descobre que a documentação do modelo é uma apresentação de slides de dois anos atrás, e a carta ao cliente diz apenas "sua solicitação não atendeu aos nossos critérios". A chefe de risco de modelos precisa corrigir tanto as evidências quanto a experiência do cliente.
+:::
 
 ## O que você precisa saber
 
@@ -96,20 +132,84 @@ Os motivos vêm das principais atribuições SHAP daquela solicitação, traduzi
 
 O model card, os resultados da avaliação e por subgrupo, uma amostra de decisões com suas atribuições, o modelo da carta e as estatísticas de recursos. Cada peça responde a uma das perguntas do regulador.
 
-## Armadilhas comuns
+### Revisão guiada de uma solicitação de explicação
 
+Um pacote de explicação deve responder a perguntas diferentes para leitores diferentes. Um cliente precisa de um motivo conciso e correto, além de uma forma de contestar uma decisão de grande impacto. Uma pessoa revisora de riscos de modelos precisa da versão, do uso pretendido, da população avaliada, dos resultados por subgrupo, do método de atribuição de importância às características, das limitações e do registro de aprovação. Uma pessoa engenheira precisa de detalhes suficientes para reproduzir uma previsão específica e investigar uma característica que se comportou de forma inesperada. Repetir os mesmos detalhes brutos do modelo em toda resposta não constitui transparência útil. A equipe deve decidir quais evidências são públicas, quais podem ser fornecidas à pessoa afetada e quais devem ficar em um registro de auditoria com acesso controlado.
+
+Para uma previsão individual, as atribuições de importância das características podem mostrar quais entradas contribuíram para a saída do modelo. Elas descrevem o comportamento do modelo nessa previsão, não uma explicação causal das circunstâncias da pessoa. Uma atribuição alta para uma característica não comprova que alterá-la produziria o resultado previsto. A explicação também depende da referência inicial, da representação das características e da versão do modelo usada pela ferramenta. Mantenha juntas a previsão original e a atribuição, registre a versão e o contexto de avaliação e peça a uma pessoa revisora que compare a explicação com a regra de negócio e os dados de origem. Se a explicação parecer depender de um indicador indireto inválido, registre isso como uma constatação da revisão do modelo, em vez de reescrever a carta ao cliente para transmitir mais confiança.
+
+A documentação torna essas verificações repetíveis. Um Model Card pode registrar o uso pretendido, as fontes dos dados de treinamento, as limitações conhecidas, os resultados dos testes, a classificação de risco, a pessoa responsável e as aprovações. Ele deve ser atualizado quando o modelo, os dados ou o uso mudarem. As avaliações do Bedrock podem fornecer resultados documentados e repetíveis para um modelo de base ou uma base de conhecimento, mas esses resultados não substituem a avaliação da decisão da aplicação e de seus efeitos sobre usuários. Para um modelo treinado ou hospedado em outro lugar, registre a arquitetura, a licença e a documentação dos dados disponíveis, e declare o que continua desconhecido. Não sugira que os pesos publicados revelem todos os dados de treinamento ou o raciocínio interno.
+
+A aparente vantagem de desempenho de um modelo complexo deve ser ponderada em relação ao custo de explicá-lo e governá-lo. Compare os candidatos com os mesmos dados reservados e o mesmo objetivo de decisão. Pergunte se a diferença é relevante para os usuários, se o desempenho por subgrupo é aceitável e se um modelo mais simples atende à qualidade exigida. Em contextos regulados, a revisão humana e o recurso fazem parte do projeto, não são providências posteriores para lidar com erros. Registre quem pode substituir um resultado, como uma contestação é tratada e se o retorno altera avaliações futuras. Uma pessoa revisora deve conseguir rastrear uma decisão sem expor informações privadas sem relação com o caso nem publicar detalhes que enfraqueçam as proteções.
+
+Um pacote de revisão útil também distingue evidências do modelo de evidências do fluxo de trabalho. Uma pontuação estável em um teste de referência mostra o desempenho do modelo em um conjunto de teste declarado. Ela não mostra que as entradas em produção seguem a mesma distribuição, que a aplicação usa a saída corretamente ou que o usuário recebe um aviso compreensível. Mantenha a divisão dos dados, a definição da métrica, a data de avaliação e a versão do modelo junto a cada resultado. Se a população em produção ou a política de decisão mudar, compare a mudança com as premissas originais e programe uma nova avaliação. Evite comparar a pontuação de um candidato obtida em um conjunto de dados com a pontuação de um modelo anterior obtida em outro e chamar a diferença de melhoria do modelo.
+
+As explicações também precisam de uma verificação de qualidade própria. Examine uma amostra de atribuições com especialistas da área e cenários de usuários afetados. Procure motivos instáveis em entradas quase idênticas, características importantes ausentes ou motivos que não possam ser convertidos em uma explicação verdadeira e útil. Uma pessoa revisora deve poder discordar e registrar o motivo. Se a ferramenta de explicação for aproximada, informe essa limitação quando pertinente e não apresente uma classificação de características como afirmação causal. Esses controles permitem que a equipe forneça motivos relevantes sem confundir uma estimativa, uma decisão de política e um fato sobre o cliente.
+
+:::predict O Model Card de um modelo de crédito limita o uso pretendido a empréstimos pessoais sem garantia. Uma equipe de negócios propõe usar a mesma pontuação para definir tarifas de seguro, pois o AUC publicado é alto e há explicações para cada decisão. O que a pessoa responsável pelos riscos do modelo deve exigir antes de qualquer reutilização?
+Não considere o desempenho e as explicações da tarefa de empréstimo como aprovação para outro uso. Defina o uso proposto no seguro e a população afetada, examine os requisitos legais e de política e avalie o modelo com dados representativos de seguros, incluindo resultados por subgrupo e consequências dos erros. Documente os novos limites, o processo de explicação e recurso e a supervisão humana exigida no Model Card e no registro de aprovação. Não use a pontuação na precificação de seguros até que o novo uso seja aprovado em sua própria revisão.
+:::
+
+```oca-lab
+{
+  "id": "aif-c01-model-explanation-review",
+  "type": "branch",
+  "title": "Apresente um motivo útil e preserve as evidências da revisão",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Um cliente contesta a recusa de um empréstimo. O registro atual contém uma atribuição SHAP por decisão, mas a versão preliminar da carta lista nomes brutos de características e não oferece uma forma de recurso. O que a equipe deve preparar?",
+      "choices": [
+        {
+          "label": "Envie a lista de características sem alterações, pois a atribuição é o raciocínio causal exato do modelo.",
+          "verdict": "avoid",
+          "outcome": "O cliente recebe jargão e uma alegação causal que o método de explicação não comprova.",
+          "explain": "A atribuição de características descreve o comportamento do modelo e é uma aproximação, não uma prova de que mudar uma característica causaria um resultado diferente. Converta os motivos sustentados pelas evidências em linguagem simples e preserve uma forma de solicitar revisão."
+        },
+        {
+          "label": "Converta os motivos sustentados pelas evidências em linguagem simples, informe as principais limitações e ofereça um caminho para recurso com revisão humana.",
+          "verdict": "best",
+          "outcome": "O cliente recebe uma explicação prática e uma forma de contestar a decisão.",
+          "explain": "Explicações centradas nas pessoas devem ser compreensíveis e práticas. Mantenha a atribuição por decisão e a versão do modelo no registro controlado para revisores, em vez de apresentar jargão sem explicação ao cliente.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Uma autoridade reguladora pergunta como a decisão foi testada e quem aprovou a versão do modelo. Quais evidências a equipe de riscos deve fornecer?",
+      "choices": [
+        {
+          "label": "Publique todos os parâmetros do modelo e o corpus completo de treinamento interno para todos os clientes.",
+          "verdict": "avoid",
+          "outcome": "A divulgação pode expor dados privados ou detalhes sensíveis de implementação sem responder às perguntas específicas da autoridade reguladora.",
+          "explain": "A transparência deve corresponder ao público. Auditores podem precisar de evidências detalhadas com acesso controlado. Clientes precisam de motivos claros e de uma forma de contestar, não de acesso irrestrito a dados internos."
+        },
+        {
+          "label": "Forneça o Model Card atual, os resultados da avaliação e por subgrupo, a pessoa responsável e o registro de aprovação, além de uma decisão amostrada com sua atribuição.",
+          "verdict": "best",
+          "outcome": "A pessoa revisora consegue relacionar o uso pretendido e as limitações às evidências de teste versionadas e à responsabilização.",
+          "explain": "Um Model Card documenta uso pretendido, risco, dados, avaliações, responsáveis e aprovações. Combine-o com evidências por decisão e mantenha detalhes sensíveis sob controle de acesso."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Presumir que explicável significa transparente.** Um modelo complexo pode ser explicado decisão por decisão sem ser transparente no conjunto.
 - **Escolher o modelo mais preciso sem pesar a explicabilidade.** Em decisões reguladas, um pequeno ganho de acurácia pode não justificar um modelo opaco.
 - **Explicações cheias de jargão.** Os clientes precisam de motivos simples e acionáveis.
 - **Não ter um caminho de feedback.** Os usuários precisam poder questionar e recorrer das decisões.
 - **Documentação que nunca é atualizada.** Mantenha os model cards atuais a cada versão.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie modelos transparentes, explicáveis e opacos.
 - Identifique as ferramentas: SageMaker Model Cards, avaliações do Bedrock, Clarify, modelos de código aberto, documentação de dados e licenciamento.
 - Explique os compromissos entre interpretabilidade e desempenho, e entre segurança e transparência.
 - Descreva os princípios de design centrado no humano: transparência da decisão e mecanismos de feedback do usuário.
+:::
 
 ## Resumo
 

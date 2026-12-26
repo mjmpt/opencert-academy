@@ -1,14 +1,65 @@
 ---
 id: aif-l-1.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.3
 lang: es
-title: "El ciclo de vida de desarrollo de IA y ML: etapas del flujo, orígenes de los modelos y opciones de producción"
-summary: "Las etapas de un flujo de ML desde el objetivo de negocio hasta la monitorización, de dónde vienen los modelos, cómo se sirven en producción y qué servicios de AWS apoyan cada etapa."
+title: 'El ciclo de vida de desarrollo de IA y ML: etapas del flujo, orígenes de los modelos y opciones de producción'
+summary: Las etapas de un flujo de ML desde el objetivo de negocio hasta la monitorización, de dónde vienen los modelos, cómo se sirven en producción
+  y qué servicios de AWS apoyan cada etapa.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/whatis.html
+  title: What is Amazon SageMaker AI?
+  checked: 2026-11-24
+  expect:
+  - sagemaker
+- url: https://docs.aws.amazon.com/wellarchitected/latest/machine-learning-lens/machine-learning-lens.html
+  title: Machine Learning Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - machine learning lens
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/feature-store.html
+  title: Amazon SageMaker Feature Store
+  checked: 2026-11-24
+  expect:
+  - feature store
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/studio-jumpstart.html
+  title: SageMaker JumpStart (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - jumpstart
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - kiro
+  - amazon quick
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una compañía eléctrica quiere predecir qué transformadores de su red tienen probabilidades de fallar en los próximos 90 días, para que las cuadrillas de campo los reemplacen antes de un corte de suministro. Un científico de datos construyó el trimestre pasado un modelo prometedor en un cuaderno, pero nadie sabe cómo llevarlo a producción, quién es su responsable ni cómo mantenerlo preciso. El gerente de operaciones abre un ticket: "Necesitamos un proceso repetible desde los datos hasta un modelo en vivo, con etapas claras y servicios de AWS con nombre, antes de financiar la fase dos". El arquitecto de nube presenta el ciclo de vida.
+:::
 
 ## Lo que necesita saber
 ### Las etapas de un flujo de ML
@@ -89,21 +140,78 @@ Las cuadrillas de campo planifican su semana el lunes por la mañana. Nadie nece
 
 El plan nombra un responsable por etapa: el equipo de ingeniería de datos es responsable de la recopilación y la preparación, el científico de datos del entrenamiento y la evaluación, el gerente de operaciones aprueba los modelos en el registro, y el equipo de plataforma se encarga del despliegue y la monitorización. Una responsabilidad clara es lo que convirtió un cuaderno en un producto.
 
-## Errores comunes
+### Ejemplo resuelto: hacer auditable el ciclo de vida en cada traspaso
 
+El cuaderno de la empresa de servicios públicos es un experimento, todavía no un proceso de producción. Al definir el problema, documenta el plazo para detectar fallos, la frecuencia de puntuación y la medida de negocio, de modo que el flujo de datos y la evaluación respondan al mismo objetivo. Asigna una persona responsable a cada fuente de datos y conserva una instantánea reproducible o una referencia de versión. La preparación debe documentar las combinaciones, los valores faltantes y los cálculos de características para que la siguiente ejecución produzca datos de entrada comparables. Los registros de entrenamiento deben vincular el código, los datos y los parámetros con el artefacto del modelo. La evaluación debe usar ejemplos reservados y la métrica que refleje el costo operativo de los fallos no detectados frente a las inspecciones innecesarias. Antes de la implementación, registra quién revisa el resultado y aprueba su promoción. Tras el lanzamiento, registra la versión del modelo con cada puntuación y supervisa tanto los datos de entrada como la calidad del modelo frente a la referencia. Un cambio detectado debe crear una tarea de revisión, no volver a entrenar y sustituir silenciosamente el artefacto implementado. La tabla de responsabilidades del equipo debe abarcar la recopilación, las características, el entrenamiento, la aprobación, la operación del punto de conexión o del procesamiento por lotes y el reentrenamiento. Estos registros permiten al equipo de operaciones explicar qué modelo produjo una lista semanal, reproducirla y revertir una versión deficiente. También revelan si el resultado del modelo sigue justificando el costo de recopilar y procesar datos.
+
+### Revisión de lanzamiento: conserva una forma de revertir los cambios
+
+La empresa de servicios públicos debe comparar los resultados de la opción candidata con el proceso operativo actual, no solo con las métricas del cuaderno. Documenta el tamaño semanal previsto de la lista, el costo de enviar equipos a transformadores en buen estado y el riesgo de no detectar un fallo inminente. Conserva disponible el modelo aprobado anteriormente para poder revertir el lanzamiento si la nueva versión produce un cambio inesperado. Cada lista de puntuaciones debe indicar la versión del modelo y la hora de generación. Las observaciones del personal de campo deben volver al equipo como evidencia etiquetada solo después de validarlas. Estas decisiones vinculan la supervisión técnica con una persona responsable del servicio y con una respuesta práctica ante cambios de calidad.
+
+:::predict El modelo de transformadores parecía prometedor en un cuaderno, pero nadie puede identificar a la persona responsable en producción ni reproducir su entrenamiento; ¿qué evidencias del ciclo de vida debería exigir la segunda fase?
+Exige un flujo reproducible y con versiones, desde la recopilación y preparación de los datos hasta las características, las etiquetas, el entrenamiento, el ajuste y la evaluación con datos reservados. Registra el modelo para que una persona identificada lo apruebe, anota la versión implementada junto a las puntuaciones, asigna responsables de la supervisión y el reentrenamiento, y define la métrica operativa que justifica mantenerlo en uso.
+:::
+```oca-lab
+{
+  "id": "aif-c01-transformer-lifecycle-release",
+  "type": "branch",
+  "title": "Convierte el cuaderno de transformadores en un modelo de producción controlado",
+  "start": "repeat",
+  "nodes": {
+    "repeat": {
+      "prompt": "La empresa de servicios públicos tiene un cuaderno prometedor, pero no puede reproducir el entrenamiento ni identificar a la persona responsable del modelo. ¿Qué debería establecer primero el plan de la segunda fase?",
+      "choices": [
+        {
+          "label": "Versiona los datos, el código, las características y la configuración de entrenamiento en un flujo reproducible, con responsables identificados para cada etapa.",
+          "verdict": "best",
+          "outcome": "El equipo puede reproducir una ejecución e identificar a la persona responsable en cada traspaso.",
+          "explain": "Un cuaderno por sí solo no documenta un proceso de producción reproducible. Vincular las entradas, el código, la configuración y las responsabilidades permite rastrear el entrenamiento.",
+          "next": "promote"
+        },
+        {
+          "label": "Implementa directamente el resultado del cuaderno y deja que cada equipo de campo decida qué lista de puntuaciones está vigente.",
+          "verdict": "avoid",
+          "outcome": "Distintos equipos podrían actuar según artefactos de modelos sin seguimiento, sin evaluación reproducible ni una persona responsable.",
+          "explain": "La producción requiere una versión conocida del modelo, una implementación controlada y responsabilidades claras. La distribución informal no aporta evidencias del ciclo de vida."
+        }
+      ]
+    },
+    "promote": {
+      "prompt": "La ejecución reproducible produce un modelo candidato. ¿Qué control debe realizarse antes de que los equipos usen sus puntuaciones semanales?",
+      "choices": [
+        {
+          "label": "Evalúa el modelo con datos reservados frente a la métrica de fallos acordada, registra la opción candidata y exige la aprobación de una persona identificada antes de implementarla.",
+          "verdict": "best",
+          "outcome": "El artefacto promovido cuenta con evidencias documentadas y una persona aprobadora responsable.",
+          "explain": "La evaluación con datos reservados comprueba la capacidad de generalización, y el registro junto con la aprobación hace auditable la elección para producción. La métrica debe reflejar el objetivo operativo declarado."
+        },
+        {
+          "label": "Promueve la ejecución más reciente porque una fecha de entrenamiento reciente demuestra que es más precisa.",
+          "verdict": "avoid",
+          "outcome": "Un modelo más reciente podría llegar a los equipos sin pruebas de que su calidad cumple los requisitos de la empresa de servicios públicos.",
+          "explain": "La fecha reciente no es un resultado de evaluación. Compara el rendimiento de la opción candidata con datos no vistos y conserva un registro de aprobación antes de promoverla."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Saltarse el planteamiento del problema.** Sin un objetivo claro y una métrica de éxito, el equipo no puede juzgar si el modelo es lo bastante bueno.
 - **Filtrar datos de prueba al entrenamiento.** Si el conjunto de prueba influye en el entrenamiento o en el diseño de características, las puntuaciones de evaluación parecen mejores que el rendimiento real.
 - **Tratar el despliegue como el final.** Los modelos se degradan cuando cambian los datos. La monitorización y el reentrenamiento forman parte del ciclo de vida.
 - **Entrenar un modelo fundacional desde cero.** Parta de un modelo preentrenado y adáptelo; el preentrenamiento completo cuesta mucho más.
 - **Confundir Ground Truth con Model Monitor.** Ground Truth etiqueta los datos antes del entrenamiento. Model Monitor vigila los modelos después del despliegue.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ordenar las etapas del flujo de ML y decir qué produce cada una.
 - Nombrar el servicio de AWS que apoya una etapa dada (Ground Truth, Feature Store, Data Wrangler, Model Registry, Model Monitor, Pipelines).
 - Describir los orígenes de los modelos: modelos preentrenados de código abierto, modelos ajustados y entrenamiento a medida.
 - Comparar un servicio de API administrado con una API autoalojada para usar un modelo en producción.
 - Reconocer dónde encajan Amazon Bedrock, SageMaker AI, Amazon Quick y Kiro.
+:::
 
 ## Resumen
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A law firm uses a general foundation model to draft first versions of client letters. The partners like the speed but not the result: the letters do not follow the firm's structure, use American spelling for British clients, and miss the firm's standard caveats. Prompting with long examples helps but makes every call slow and expensive. The knowledge management lead proposes customizing a model and asks the IT team for a plan: "Which kind of training do we need, what data must we prepare, and what governance applies, given that the data is client correspondence?"
+:::
 
 ## What you need to know
 
@@ -129,20 +129,24 @@ Deployment   custom model; inference capacity per Bedrock rules for custom model
 
 After fine-tuning, 91 of 100 test letters followed the firm structure and included the right caveats, compared with 54 from the base model with a short prompt. Prompts became much shorter because the style no longer needed long examples in every call, which cut input tokens per letter.
 
-## Common pitfalls
+:::predict Should the law firm's team fine-tune its model to remember current filing deadlines?
+Evidence: the proposed examples teach letter structure and caveat placement, while the firm also handles changing case details and legal deadlines. Keep changing facts in an approved retrieval source or reviewed case context, and use fine-tuning only to reinforce stable response behavior such as structure and tone. Before training, verify that each example is authorized, current for the behavior being taught, correctly labeled, and representative of the letter types. Hold out separate examples for evaluation. After training, compare the tuned model with the base model using the same prompts and review criteria. A high score on examples that were used for training does not show that the model will handle a new matter correctly. Legal staff remain responsible for reviewing substantive claims before sending a letter.
+:::
 
+:::warning Common pitfalls
 - **Fine-tuning to add facts that change.** Laws and case details change; use RAG for facts and fine-tuning for behavior.
 - **Training on unreviewed data.** The model copies mistakes and old templates. Curate first.
 - **Skipping governance.** Client or personal data in training sets needs legal basis, masking and access control.
 - **Unbalanced examples.** A model trained mostly on one letter type does poorly on the others.
 - **Confusing continued pre-training with fine-tuning.** Continued pre-training uses unlabeled domain text; fine-tuning uses labeled prompt and response pairs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish pre-training, fine-tuning, continued pre-training and distillation.
 - Describe instruction tuning, domain adaptation and transfer learning.
 - Explain data preparation: curation, governance, size, labeling and representativeness.
 - Describe RLHF and why it aligns models with human preferences.
+:::
 
 ## Summary
 

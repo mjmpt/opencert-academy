@@ -1,14 +1,53 @@
 ---
 id: aif-l-1.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.1
 lang: ko
-title: "AI, ML, 딥러닝, 생성형 AI, 에이전트 AI: 핵심 용어"
-summary: "주요 AI 용어의 포함 관계, 모델과 알고리즘, 학습과 추론의 개념, 데이터와 학습의 유형, AWS에서 추론을 실행하는 네 가지 방법을 설명합니다."
+title: 'AI, ML, 딥러닝, 생성형 AI, 에이전트 AI: 핵심 용어'
+summary: 주요 AI 용어의 포함 관계, 모델과 알고리즘, 학습과 추론의 개념, 데이터와 학습의 유형, AWS에서 추론을 실행하는 네 가지 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - agentic ai
+  - batch, real-time, asynchronous, serverless
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+  title: Deploy models for inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - asynchronous inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Serverless Inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - serverless inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+  title: Batch transform (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - batch transform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 은행의 운영 이사는 모든 벤더 제안서에서 "AI", "ML", "GenAI", "에이전트"라는 용어를 접합니다. 다음 계획 주기에 책상 위에 올라온 프로젝트 요청은 세 가지입니다. 첫 번째는 고객이 계산대에서 기다리는 동안 확인하는 카드 결제 사기 점수입니다. 두 번째는 상담원이 승인할 수 있도록 고객 이메일 답변 초안을 작성하는 도구입니다. 세 번째는 채팅 후 고객의 카드 한도를 스스로 높이거나 낮출 수 있는 어시스턴트입니다. 결재하기 전에 이사는 클라우드 팀에 티켓을 열어 질문합니다. "이 중에서 무엇이 AI이고, 무엇이 ML이며, 무엇이 GenAI인지, 그리고 각각 프로덕션에서 어떻게 실행되는지 알려 주세요." 이 레슨에서는 클라우드 팀이 그 티켓에 답하기 위한 용어를 다룹니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -106,22 +145,30 @@ Amazon SageMaker AI는 네 가지 주요 배포 옵션을 문서화하고 있으
 
 팀은 답변에 한 줄을 덧붙입니다. 세 프로젝트 모두 AI입니다. 그중 두 개는 어떤 형태로든 머신러닝을 사용합니다. 두 번째와 세 번째만 생성형이며, 세 번째만 스스로 행동합니다. 이러한 순서는 위험도와도 일치합니다. 자율성이 높을수록 더 많은 통제가 필요합니다.
 
-## 흔한 실수
+### 예제: 모든 요청을 운영상 의사결정으로 구체화하기
 
+세 가지 요청은 결과가 나온 뒤의 처리 방식이 서로 다릅니다. 부정 거래 점수의 경우 결제 시점에 이용할 수 있는 입력값, 의사결정 마감 시점, 은행이 나중에 확인할 수 있는 결과 라벨을 파악하세요. 계산 결과가 결제 결정 뒤에 도착한다면, 오프라인 점수가 아무리 좋아도 운영에 적합하지 않습니다. 이메일 초안의 경우 어떤 정책 문서를 맥락 정보로 제공할 수 있는지, 발송 전에 에이전트가 어떤 검토를 하는지 파악하세요. 카드 한도 요청의 경우 제안된 도구 작업을 각각 나열하고, 각 작업의 권한 범위와 금융 정보가 변경되기 전에 필요한 승인을 명시하세요. 이러한 세부 사항은 막연한 분류를 데이터, 추론 시점, 책임 담당자, 오류의 결과가 담긴 운영 설명으로 바꿔 줍니다. 같은 유형의 모델도 참고용으로만 쓰는지, 시스템이 결과에 따라 직접 동작하는지에 따라 위험이 달라질 수 있습니다. 팀에 학습에 사용하지 않은 데이터로 품질을 평가하는 방법과 출시 후 실패를 알아내는 방법을 기록하도록 요청하세요. 용어를 맞히는 답변은 시스템의 동작과 운영 통제를 예측할 수 있을 때만 유용합니다.
+
+:::predict 은행은 결제 중 카드 부정 거래 점수, 상담원 승인을 받을 이메일 답장 초안, 채팅 후 카드 한도를 바꿀 수 있는 도우미를 요청했습니다. 클라우드 팀은 이를 어떻게 분류하고 제약해야 합니까?
+부정 거래 점수는 지연 시간이 짧은 예측을 위한 지도 ML로, 답장 초안은 사람의 검토를 받는 GenAI로, 한도를 변경하는 도우미는 에이전트형 AI로 분류하세요. 도우미가 작업 도구를 호출할 수 있으므로 제안된 한도 변경마다 승인 절차와 감사 기록을 요구하세요.
+:::
+
+:::warning 흔한 실수
 - **모든 AI 프로젝트를 "GenAI"라고 부르는 것.** 사기 점수나 수요 예측은 전통적인 ML입니다. GenAI는 콘텐츠 생성에 관한 것입니다.
 - **학습과 추론을 혼동하는 것.** 학습은 모델을 구축하고 추론은 모델을 사용합니다. 비용과 확장 결정은 각각 다릅니다.
 - **야간 작업에 실시간 엔드포인트를 선택하는 것.** 배치 변환은 엔드포인트를 계속 실행하지 않고도 전체 데이터 세트를 채점합니다.
 - **서버리스 추론에 콜드 스타트가 없을 것이라고 기대하는 것.** 0으로 축소되므로 유휴 시간 이후 첫 번째 요청은 더 느릴 수 있습니다.
 - **지도 학습 작업에 레이블이 없는 데이터를 사용하는 것.** 지도 학습에는 각 학습 예시에 정답이 필요합니다. 레이블이 없다면 먼저 레이블링을 하거나 비지도 학습 방법을 사용해야 합니다.
 - **높은 학습 정확도를 성공으로 해석하는 것.** 과적합을 잡아내려면 따로 떼어 둔 검증 데이터에서 성능을 확인하세요.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - AI, ML, 딥러닝, GenAI, 에이전트 AI를 올바른 순서로 배치하고 간단한 설명만으로 구분할 수 있어야 합니다.
 - 모델, 알고리즘, 학습, 추론, 과적합, 과소적합, 편향, 공정성을 정의할 수 있어야 합니다.
 - 데이터를 레이블 유무, 정형/비정형으로 분류하고 테이블형, 시계열, 이미지, 텍스트 데이터를 식별할 수 있어야 합니다.
 - 문제를 지도 학습, 비지도 학습 또는 강화 학습과 연결할 수 있어야 합니다.
 - 지연 시간, 트래픽 및 페이로드 크기를 기준으로 실시간, 서버리스, 비동기 또는 배치 추론을 선택할 수 있어야 합니다.
+:::
 
 ## 요약
 

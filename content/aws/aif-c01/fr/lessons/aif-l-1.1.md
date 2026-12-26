@@ -1,14 +1,54 @@
 ---
 id: aif-l-1.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.1
 lang: fr
-title: "IA, ML, apprentissage profond, IA générative et IA agentique : les termes fondamentaux"
-summary: "Comment les principaux termes de l'IA s'imbriquent, ce que sont les modèles, les algorithmes, l'entraînement et l'inférence, les types de données et d'apprentissage, et les quatre façons d'exécuter l'inférence sur AWS."
+title: 'IA, ML, apprentissage profond, IA générative et IA agentique : les termes fondamentaux'
+summary: Comment les principaux termes de l'IA s'imbriquent, ce que sont les modèles, les algorithmes, l'entraînement et l'inférence, les types
+  de données et d'apprentissage, et les quatre façons d'exécuter l'inférence sur AWS.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain1.html
+  title: AIF-C01 exam guide, Domain 1 (AWS)
+  checked: 2026-11-24
+  expect:
+  - agentic ai
+  - batch, real-time, asynchronous, serverless
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/deploy-model.html
+  title: Deploy models for inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/async-inference.html
+  title: Asynchronous inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - asynchronous inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/serverless-endpoints.html
+  title: Serverless Inference (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - serverless inference
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/batch-transform.html
+  title: Batch transform (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - batch transform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 La directrice des opérations d'une banque de détail entend parler d'« IA », de « ML », de « GenAI » et d'« agents » dans chaque présentation de fournisseur. Elle a trois demandes de projet sur son bureau pour le prochain cycle de planification. La première est un score de fraude pour les paiements par carte, vérifié pendant que le client attend à la caisse. La deuxième est un outil qui rédige des brouillons de réponses aux e-mails des clients pour que les conseillers les approuvent. La troisième est un assistant capable d'augmenter ou de réduire de lui-même le plafond d'une carte client après une discussion. Avant de signer quoi que ce soit, elle ouvre un ticket auprès de l'équipe cloud : « Dites-moi lequel de ces projets relève de l'IA, du ML ou de la GenAI, et comment chacun fonctionnerait en production. » Cette leçon donne à l'équipe cloud le vocabulaire nécessaire pour répondre à ce ticket.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -106,22 +146,30 @@ Le score de fraude doit répondre pendant que le terminal de paiement attend, et
 
 L'équipe ajoute une ligne à sa réponse : les trois projets relèvent de l'IA. Deux utilisent le Machine Learning sous une forme ou une autre. Seuls le deuxième et le troisième sont génératifs, et seul le troisième agit de manière autonome. Cet ordre suit également le niveau de risque : plus il y a d'autonomie, plus il faut de contrôles.
 
-## Pièges courants
+### Exemple guidé : formuler chaque demande comme une décision opérationnelle
 
+Les trois demandes du directeur diffèrent par ce qui se passe après la production d’un résultat. Pour le score de fraude, déterminez quelles données d’entrée sont disponibles au moment du paiement, quelle est l’échéance de la décision et quelle étiquette de résultat la banque pourra confirmer ultérieurement. Un modèle dont le résultat arrive après la décision à la caisse ne convient pas à l’exploitation, même si son score hors ligne semble élevé. Pour le brouillon de courriel, déterminez quels documents de politique peuvent être fournis comme contexte et quelle vérification l’agent effectue avant l’envoi. Pour la demande de modification de plafond, énumérez chaque action d’outil proposée, sa limite d’autorisation et l’approbation requise avant tout changement financier. Ces précisions transforment des catégories générales en une description de production : données, moment de l’inférence, responsable et conséquence d’une erreur. Un même type de modèle peut présenter des risques différents selon qu’il ne fournit qu’un conseil ou qu’un système peut agir à partir de son résultat. Demandez à l’équipe de consigner comment elle évaluera la qualité sur des données non utilisées pour l’entraînement et comment elle pourra repérer une défaillance après le lancement. Une réponse fondée sur le vocabulaire n’est utile que si elle permet de prévoir le comportement du système et ses contrôles opérationnels.
+
+:::predict La banque demande un score de fraude sur les cartes au moment du paiement, un brouillon de réponse par courriel soumis à l’approbation d’un agent et un assistant capable de modifier les plafonds après une conversation. Comment l’équipe infonuagique devrait-elle les classer et les encadrer ?
+Classez le score de fraude comme un apprentissage automatique supervisé servant à une prédiction à faible latence, le brouillon de réponse comme de l’IA générative avec vérification humaine et l’assistant qui modifie les plafonds comme une IA agentique. Exigez une étape d’approbation et une trace d’audit pour chaque modification de plafond proposée, car l’assistant peut appeler un outil d’action.
+:::
+
+:::warning Pièges courants
 - **Qualifier tout projet d'IA de « GenAI ».** Un score de fraude ou une prévision de demande relève du ML classique. La GenAI vise à créer du contenu.
 - **Confondre entraînement et inférence.** L'entraînement construit le modèle ; l'inférence l'utilise. Les décisions de coût et de mise à l'échelle diffèrent pour chacun.
 - **Choisir un point de terminaison en temps réel pour des tâches nocturnes.** Batch transform évalue tout un jeu de données sans laisser de point de terminaison actif.
 - **Attendre d'une inférence sans serveur l'absence de démarrage à froid.** Elle passe à zéro en cas d'inactivité, donc la première requête après une période d'inactivité peut être plus lente.
 - **Utiliser des données non étiquetées pour une tâche supervisée.** L'apprentissage supervisé nécessite la bonne réponse dans chaque exemple d'entraînement. Sans étiquettes, vous devez d'abord étiqueter les données ou utiliser une méthode non supervisée.
 - **Interpréter une précision élevée à l'entraînement comme un succès.** Vérifiez les performances sur des données mises de côté pour détecter le surapprentissage.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Placer l'IA, le ML, l'apprentissage profond, la GenAI et l'IA agentique dans le bon ordre et les distinguer à partir d'une brève description.
 - Définir modèle, algorithme, entraînement, inférence, surapprentissage, sous-apprentissage, biais et équité.
 - Classer les données comme étiquetées ou non étiquetées, structurées ou non structurées, et reconnaître les données tabulaires, les séries temporelles, les images et le texte.
 - Associer un problème à l'apprentissage supervisé, non supervisé ou par renforcement.
 - Choisir l'inférence en temps réel, sans serveur, asynchrone ou par lots selon la latence, le trafic et la taille de la charge utile.
+:::
 
 ## Résumé
 

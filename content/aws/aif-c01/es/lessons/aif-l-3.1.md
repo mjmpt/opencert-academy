@@ -1,14 +1,56 @@
 ---
 id: aif-l-3.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.1
 lang: es
-title: "Diseño de aplicaciones con FM: selección de modelo, parámetros de inferencia, costo de personalización y agentes"
-summary: "Cómo elegir un modelo fundacional, qué hacen la temperatura, el top P y los límites de longitud, cómo ayuda la caché de prompts, cómo se comparan el preentrenamiento, el ajuste fino, el aprendizaje en contexto, RAG y la destilación en costo, y dónde encajan los agentes."
+title: 'Diseño de aplicaciones con FM: selección de modelo, parámetros de inferencia, costo de personalización y agentes'
+summary: Cómo elegir un modelo fundacional, qué hacen la temperatura, el top P y los límites de longitud, cómo ayuda la caché de prompts, cómo
+  se comparan el preentrenamiento, el ajuste fino, el aprendizaje en contexto, RAG y la destilación en costo, y dónde encajan los agentes.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html
+  title: Prompt caching (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - cache checkpoint
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+  - fine-tuning
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/agents.html
+  title: Amazon Bedrock Agents
+  checked: 2026-11-24
+  expect:
+  - agents
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - prompt caching
+  - in-context learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 El equipo digital de un banco está construyendo un asistente para sus gestores de relación con clientes. Debe responder preguntas sobre las normas internas de productos, resumir notas largas de reuniones con clientes, trabajar en inglés y en español, y responder en menos de tres segundos. El primer prototipo usó el modelo más grande disponible con la configuración por defecto: las respuestas eran buenas pero lentas y caras, y a veces "creativas" con los tipos de interés. El líder técnico recibe un ticket de revisión de diseño: "Elija el modelo y la configuración adecuados, decida cómo personalizarlo y estime el costo de cada opción".
+:::
 
 ## Lo que necesita saber
 ### Criterios de selección de un modelo fundacional
@@ -87,20 +129,24 @@ Los errores con los tipos de interés venían de que el modelo adivinaba número
 
 Con temperatura 0,2 el modelo se ajusta de cerca a las normas recuperadas. El límite de 400 tokens corta las respuestas largas y habladoras, lo que redujo aún más la latencia p50 y bajó los tokens de salida por llamada en alrededor de un tercio. El prompt de sistema en caché se lee desde la caché en la mayoría de las llamadas, así que la gran parte fija de cada prompt cuesta menos y se procesa más rápido.
 
-## Errores comunes
+:::predict En la evaluación comparativa, el modelo grande obtiene un 94 % pero tarda 6.8 segundos, mientras que el modelo mediano obtiene un 92 % y responde en 2.1 segundos frente a un objetivo de tres segundos. ¿Cuál debería elegir el equipo para el diseño actual?
+Elegir el modelo mediano porque cumple el objetivo de respuesta y su calidad medida está cerca de la del modelo grande, con un costo menor. Mantener el conjunto de pruebas y las calificaciones por idioma, y reconsiderar la elección si cambia un requisito del negocio o la supervisión muestra una calidad inferior al umbral acordado.
+:::
 
+:::warning Errores comunes
 - **Elegir el modelo más grande por defecto.** Pruebe con sus propios datos; un modelo mediano puede cumplir el listón con menos costo y latencia.
 - **Subir la temperatura en tareas de hechos.** Una temperatura más alta añade aleatoriedad y puede aumentar los detalles inventados.
 - **Ajustar el modelo para añadir hechos cambiantes.** Usa RAG para el conocimiento que cambia; ajusta para el comportamiento y el formato.
 - **Poner el texto variable antes del texto estático.** La caché de prompts funciona sobre un prefijo estable; cambiar el inicio rompe la caché.
 - **Tratar los agentes como chatbots.** Los agentes actúan mediante herramientas y necesitan controles sobre lo que pueden hacer.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elegir un FM usando costo, modalidad, latencia, idiomas, tamaño, personalización, longitud de entrada y salida, y caché de prompts.
 - Explicar el efecto de la temperatura, el top P, el top K, la longitud máxima y las secuencias de parada.
 - Ordenar los enfoques de personalización por costo: aprendizaje en contexto, RAG, ajuste fino, destilación y preentrenamiento.
 - Describir qué son los agentes de IA y nombrar aplicaciones de negocio.
+:::
 
 ## Resumen
 

@@ -46,9 +46,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A mid-size insurer has four GenAI ideas approved and a small platform team. Claims wants a document summarizer. The data science team wants to experiment with an open-weights model it can inspect. IT wants an internal agent that files service desk tickets. The business analysts want to ask questions of their data in plain language. The platform lead must recommend which AWS services to use, and the finance partner wants a cost model before anything goes live: "What do we pay, when, and what happens to the bill if usage doubles?"
+:::
 
 ## What you need to know
 
@@ -128,20 +128,79 @@ On-demand cost grows in a straight line with tokens. Provisioned Throughput is a
 
 The insurer must keep claim data in the EU. The team picks an EU Region where the chosen model is available and, if it uses cross-Region inference, an EU geographic profile so requests stay within EU Regions.
 
-## Common pitfalls
+### Worked example: route each workload and compare its bill
 
+The insurer should start the claims summarizer with Amazon Bedrock on-demand if claim volume is uncertain. This avoids paying for provisioned capacity while the team is still measuring request size and output quality. If old claims can wait for a scheduled job, batch inference is a candidate for that backlog. Compare both options using the same number of documents, token totals and acceptance checks. A lower batch price is useful only if the delivery window meets claims operations' needs.
+
+The data science group has a different requirement: it wants to inspect and experiment with an open model. SageMaker JumpStart provides a path to deploy a selected model on a SageMaker AI endpoint. The team should include endpoint hours in the estimate, since an endpoint can incur charges while idle. An automatic stop for development endpoints reduces unused runtime, while production availability needs a separate design and cost review.
+
+For the service desk agent, Strands Agents can define the agent logic and AgentCore can run and operate it. Gateway can expose the ticket API as a tool. The platform team still owns the permissions, identity checks and action policy around ticket creation. For analysts who need a business-facing workspace, Amazon Quick is a better fit than building a custom agent solely to provide natural-language access.
+
+The monthly review should track actual input and output tokens, batch volume, endpoint hours and response time. If interactive usage becomes steady, compare the measured on-demand spend with the needed Provisioned Throughput commitment. Check model availability and the insurer's EU data requirement before selecting a Region or cross-Region inference profile. The recommendation follows workload timing, control needs and measured use, rather than choosing one service for every team.
+
+:::predict The claims team can wait until overnight for a backlog, but its new claims need an interactive response and monthly volume is still uncertain. Which inference options fit these two workloads?
+Use on-demand for new claims and evaluate batch inference for the backlog, since delayed results are acceptable there. Measure both with real token volumes and the backlog deadline. Do not commit to Provisioned Throughput until interactive demand is steady enough to justify paying for capacity by the hour.
+:::
+```oca-lab
+{
+  "id": "aif23-service-cost-branch-001",
+  "type": "branch",
+  "title": "Match workload timing to service cost",
+  "start": "claims-timing",
+  "nodes": {
+    "claims-timing": {
+      "prompt": "The insurer has interactive new claims and a large backlog that can finish overnight. The monthly volume is not yet predictable. How should the platform lead begin the cost comparison?",
+      "choices": [
+        {
+          "label": "Start interactive requests on demand and compare batch inference for the overnight backlog.",
+          "verdict": "best",
+          "outcome": "Each workload is matched to its response window while usage is measured.",
+          "explain": "On-demand avoids a capacity commitment, and batch suits work that can wait.",
+          "next": "endpoint-hours"
+        },
+        {
+          "label": "Buy Provisioned Throughput for both workloads before measuring demand.",
+          "verdict": "avoid",
+          "outcome": "The insurer may pay for capacity that the uncertain workload does not use.",
+          "explain": "A fixed hourly commitment is difficult to justify before volume is steady."
+        }
+      ]
+    },
+    "endpoint-hours": {
+      "prompt": "Data scientists deploy an open model to a SageMaker AI endpoint for daytime experiments. The endpoint remains running overnight with no requests. What belongs in the cost recommendation?",
+      "choices": [
+        {
+          "label": "Include endpoint hours and set an approved stop schedule for development use.",
+          "verdict": "best",
+          "outcome": "The estimate reflects capacity time and removes avoidable idle runtime.",
+          "explain": "Endpoint hours are part of the cost even when no experiment is running."
+        },
+        {
+          "label": "Count only tokens generated while a scientist is using the model.",
+          "verdict": "avoid",
+          "outcome": "The estimate misses charges for idle endpoint time.",
+          "explain": "Self-hosted endpoint capacity can bill by instance hour even without traffic."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Buying Provisioned Throughput for a pilot.** Commitments suit steady, proven volume; start on demand.
 - **Using real-time calls for big backlogs.** Batch inference is cheaper when results can wait.
 - **Leaving SageMaker AI endpoints running.** Self-hosted endpoints bill per hour even with no traffic.
 - **Assuming every model is in every Region.** Check model availability and data residency before you design.
 - **Forgetting the customer's share of security.** AWS secures the cloud; you secure your data, access and application.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a need to Bedrock, SageMaker AI, JumpStart, AgentCore, Strands Agents, Amazon Quick or Kiro.
 - Explain the advantages of managed GenAI services: lower barrier, speed, efficiency, cost.
 - Describe the security, compliance and shared responsibility benefits of AWS infrastructure.
 - Compare on-demand, batch, Provisioned Throughput and custom model costs, and the effect of latency, availability and Region.
+:::
 
 ## Summary
 

@@ -1,14 +1,50 @@
 ---
 id: aif-l-3.4b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: es
-title: "Evaluación de aplicaciones con FM y de resultados de negocio: RAG, agentes, flujos de trabajo y métricas de alineación"
-summary: "Cómo evaluar una aplicación completa con FM (recuperación y generación de RAG, agentes y flujos de trabajo de varios pasos), y cómo demostrar que cumple los objetivos de negocio con la tasa de finalización de tareas, la satisfacción del usuario, el costo por interacción y la productividad."
+title: 'Evaluación de aplicaciones con FM y de resultados de negocio: RAG, agentes, flujos de trabajo y métricas de alineación'
+summary: Cómo evaluar una aplicación completa con FM (recuperación y generación de RAG, agentes y flujos de trabajo de varios pasos), y cómo demostrar
+  que cumple los objetivos de negocio con la tasa de finalización de tareas, la satisfacción del usuario, el costo por interacción y la productividad.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+  title: Evaluate RAG sources with Amazon Bedrock evaluations
+  checked: 2026-11-24
+  expect:
+  - retrieve only
+  - retrieve and generate
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html
+  title: AgentCore Evaluations (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - evaluations
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+  title: AgentCore Observability (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - observability
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - task completion rate
+  - cost per interaction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una compañía de telecomunicaciones lanzó hace tres meses un asistente de IA en su app. Responde preguntas a partir de una base de conocimiento y también puede actuar: cambiar un plan móvil, pedir una SIM o reservar una visita de un técnico. El modelo obtuvo buenos resultados en las pruebas previas al lanzamiento. Ahora el consejo quiere una revisión trimestral: "¿Funciona, para los clientes y para nosotros?" La responsable de producto digital descubre que el equipo solo ha medido siempre la calidad de las respuestas del modelo sobre un conjunto de pruebas fijo. Nadie ha medido si los clientes terminaron realmente sus tareas, cuánto cuesta cada conversación, ni en qué paso falla cuando algo sale mal.
+:::
 
 ## Lo que necesita saber
 ### Por qué la puntuación del modelo no basta
@@ -100,20 +136,24 @@ Las visitas de técnicos son las que más fallan. Las trazas muestran que el age
 
 El informe tiene tres líneas: el asistente completa tres de cada cuatro tareas sin una persona, los clientes lo valoran positivamente y cuesta alrededor de una décima parte de lo que habrían costado las llamadas evitadas. También enumera el flujo débil y la corrección en curso.
 
-## Errores comunes
+:::predict ¿Qué problema debería priorizar la persona responsable del producto tras revisar los resultados trimestrales del asistente?
+Evidencia: el éxito de las visitas de técnicos es del 63 por ciento, por debajo del cambio de plan, con 91 por ciento, y del pedido de SIM, con 88 por ciento; los seguimientos muestran que se intenta reservar antes de comprobar la cobertura, y luego la herramienta devuelve un error. Corrija el orden del flujo de trabajo para comprobar primero la cobertura y defina una respuesta segura cuando la dirección esté fuera del área de servicio. Después, vuelva a ejecutar la evaluación de la muestra y compare el éxito de las visitas de técnicos, la tasa de derivación, la finalización de tareas y el costo por interacción. No deduzca el éxito únicamente de la puntuación de calidad de las respuestas del modelo. Un seguimiento puede identificar el paso que falla, mientras que las métricas de negocio indican si el cambio mejoró la tarea del cliente y se mantuvo dentro de los objetivos de costo. Conserve el resultado original como referencia y asegúrese de que la muestra posterior incluya direcciones con cobertura y fuera del área de servicio.
+:::
 
+:::warning Errores comunes
 - **Medir solo la calidad del modelo.** La recuperación, las herramientas y el diseño del flujo causan muchos fallos.
 - **Juzgar RAG solo por la respuesta.** Si la recuperación es errónea, una respuesta fluida sigue siendo errónea. Mida la recuperación por separado.
 - **Ignorar el costo por interacción.** Un asistente que resuelve tareas pero cuesta más que un agente humano no cumple el objetivo.
 - **No tener trazas.** Sin trazas a nivel de paso no puede ver dónde fallan los agentes.
 - **Evaluar una sola vez.** El comportamiento en producción cambia con el contenido, las herramientas y los usuarios; revíselo de forma programada.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explicar cómo evaluar RAG (recuperación y generación), agentes (éxito de la tarea, uso de herramientas, seguridad) y flujos de trabajo (por paso y de extremo a extremo).
 - Reconocer los tipos de evaluación RAG de Bedrock: solo recuperación, y recuperar y generar.
 - Juzgar si un FM cumple los objetivos de negocio mediante productividad, compromiso y diseño de tareas.
 - Usar métricas de alineación: tasa de finalización de tareas, satisfacción del usuario y costo por interacción.
+:::
 
 ## Resumen
 

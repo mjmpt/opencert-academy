@@ -1,14 +1,57 @@
 ---
 id: aif-l-3.3
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.3
 lang: pt-br
-title: "Treinamento e ajuste fino de modelos de fundação, e preparação dos dados"
-summary: "Pré-treinamento, ajuste fino, pré-treinamento contínuo, destilação e ajuste fino por reforço, os métodos de ajuste fino (ajuste por instruções, adaptação de domínio, aprendizado por transferência), e como curar, governar, dimensionar e rotular dados, incluindo RLHF."
+title: Treinamento e ajuste fino de modelos de fundação, e preparação dos dados
+summary: Pré-treinamento, ajuste fino, pré-treinamento contínuo, destilação e ajuste fino por reforço, os métodos de ajuste fino (ajuste por instruções,
+  adaptação de domínio, aprendizado por transferência), e como curar, governar, dimensionar e rotular dados, incluindo RLHF.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/custom-models.html
+  title: Customize your model (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - fine-tuning
+  - reinforcement fine-tuning
+  - distillation
+  - labeled
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/model-distillation.html
+  title: Model distillation (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - distillation
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html
+  title: Train a model with Amazon SageMaker AI
+  checked: 2026-11-24
+  expect:
+  - training
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html
+  title: Amazon SageMaker Ground Truth
+  checked: 2026-11-24
+  expect:
+  - ground truth
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - instruction tuning
+  - transfer learning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um escritório de advocacia usa um modelo de fundação genérico para rascunhar primeiras versões de cartas a clientes. Os sócios gostam da velocidade, mas não do resultado: as cartas não seguem a estrutura do escritório, usam ortografia americana para clientes britânicos e deixam de fora as ressalvas padrão da casa. Prompts com exemplos longos ajudam, mas tornam cada chamada lenta e cara. O líder de gestão do conhecimento propõe personalizar um modelo e pede um plano à equipe de TI: "Que tipo de treinamento precisamos, quais dados devemos preparar e que governança se aplica, dado que os dados são correspondência de clientes?"
+:::
 
 ## O que você precisa saber
 
@@ -101,20 +144,24 @@ Implantação  modelo personalizado; capacidade de inferência conforme as regra
 
 Depois do ajuste fino, 91 de 100 cartas de teste seguiam a estrutura do escritório e incluíam as ressalvas corretas, contra 54 do modelo base com um prompt curto. Os prompts ficaram muito mais curtos, porque o estilo não precisava mais de exemplos longos em cada chamada, o que reduziu os tokens de entrada por carta.
 
-## Armadilhas comuns
+:::predict A equipe do escritório de advocacia deve ajustar o modelo para que ele memorize os prazos atuais de protocolo?
+Evidência: os exemplos propostos ensinam a estrutura das cartas e onde inserir ressalvas, enquanto o escritório também lida com detalhes de casos e prazos legais que mudam. Mantenha os fatos variáveis em uma fonte de recuperação aprovada ou no contexto do caso revisado, e use o ajuste fino apenas para reforçar comportamentos estáveis de resposta, como estrutura e tom. Antes do treinamento, confirme que cada exemplo está autorizado, atualizado em relação ao comportamento ensinado, rotulado corretamente e representa os tipos de carta. Reserve exemplos separados para avaliação. Após o treinamento, compare o modelo ajustado com o modelo base usando os mesmos prompts e critérios de análise. Uma pontuação alta em exemplos usados no treinamento não demonstra que o modelo tratará corretamente um caso novo. A equipe jurídica continua responsável por revisar as alegações de conteúdo antes de enviar uma carta.
+:::
 
+:::warning Armadilhas comuns
 - **Fazer ajuste fino para acrescentar fatos que mudam.** Leis e detalhes de casos mudam; use RAG para fatos e ajuste fino para comportamento.
 - **Treinar com dados não revisados.** O modelo copia erros e modelos antigos. Cure primeiro.
 - **Pular a governança.** Dados de clientes ou dados pessoais em conjuntos de treinamento exigem base legal, mascaramento e controle de acesso.
 - **Exemplos desbalanceados.** Um modelo treinado principalmente com um tipo de carta tem desempenho ruim nos demais.
 - **Confundir pré-treinamento contínuo com ajuste fino.** O pré-treinamento contínuo usa texto de domínio não rotulado; o ajuste fino usa pares rotulados de prompt e resposta.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie pré-treinamento, ajuste fino, pré-treinamento contínuo e destilação.
 - Descreva o ajuste por instruções, a adaptação de domínio e o aprendizado por transferência.
 - Explique a preparação de dados: curadoria, governança, tamanho, rotulagem e representatividade.
 - Descreva o RLHF e por que ele alinha modelos às preferências humanas.
+:::
 
 ## Resumo
 

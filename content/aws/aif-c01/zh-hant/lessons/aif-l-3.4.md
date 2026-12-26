@@ -1,14 +1,46 @@
 ---
 id: aif-l-3.4
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: zh-hant
-title: "評估基礎模型：人工審查、基準、Bedrock 評估與指標"
-summary: "如何透過人在迴路中的審查、基準資料集與 Amazon Bedrock 評估來評估基礎模型的輸出，以及 ROUGE、BLEU、BERTScore 與 LLM-as-a-judge 各自衡量什麼。"
+title: 評估基礎模型：人工審查、基準、Bedrock 評估與指標
+summary: 如何透過人在迴路中的審查、基準資料集與 Amazon Bedrock 評估來評估基礎模型的輸出，以及 ROUGE、BLEU、BERTScore 與 LLM-as-a-judge 各自衡量什麼。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation.html
+  title: Evaluate the performance of Amazon Bedrock resources
+  checked: 2026-11-24
+  expect:
+  - evaluation
+  - judge model
+  - human workers
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - rouge
+  - bertscore
+  - llm-as-a-judge
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家媒體公司想使用基礎模型撰寫每篇新聞下方的簡短摘要，並將其翻譯成德文與法文。總編輯在沒有證據之前不會核准任何內容：「在發布之前，請先證明這些摘要準確、符合我們的語氣，而且翻譯品質良好。」機器學習工程師有三個候選模型與兩週時間。她需要一份領導層可以信任的評估計畫，而且每當模型或提示變更時，團隊都能重新執行。
+:::
 
 ## 核心知識
 
@@ -94,20 +126,70 @@ C      0.33     0.85       0.27     0.31     4.0         71%
 
 測試集、提示與作業設定都會被保存。當團隊變更提示或出現新的模型版本時，他們會重新執行相同的作業，並與這個基準比較，之後才切換。
 
-## 常見誤區
+:::predict 團隊是否應只因模型 A 的 ROUGE-L 分數最高就選它？
+證據：A 的 ROUGE-L 分數為 0.41，B 為 0.39；B 的 BERTScore 為 0.89、評審正確性分數為 4.6、編輯核准率為 92%，與 A 相應的 0.90、4.7 和 94% 接近。首先套用既定的通過門檻，包括人工樣本中事實錯誤為零。若 A 與 B 都通過，量測到的品質差距很小，而 B 的成本較低、回應較快，符合團隊明確提出的取捨。切換前，確認人工樣本沒有事實錯誤。ROUGE-L 衡量與參考文字的詞語重疊，因此單憑它無法證明準確性、語氣或是否適合發布。維持相同測試集，並在模型或提示詞變更後重新執行。
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "選擇評估決策",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "模型 A 的 ROUGE-L 高 0.02，但兩個候選模型的評審分數與編輯核准率接近。應依據哪些證據進行選擇？",
+      "choices": [
+        {
+          "label": "只因 ROUGE-L 值最高就選 A。",
+          "verdict": "avoid",
+          "outcome": "此選擇忽略人工審查與其他準則。",
+          "explain": "ROUGE-L 衡量與參考文字的詞序重疊。"
+        },
+        {
+          "label": "先檢查人工事實錯誤門檻並比較完整指標，再考慮成本與速度。",
+          "verdict": "best",
+          "outcome": "此決策使用團隊的品質門檻與業務取捨。",
+          "explain": "文字重疊本身無法證明事實準確或符合內部文體。",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "發布前提示詞有所變更。團隊應如何檢查回歸？",
+      "choices": [
+        {
+          "label": "建立新的較簡單樣本並比較原始分數。",
+          "verdict": "avoid",
+          "outcome": "這項比較無法隔離提示詞變更的影響。",
+          "explain": "使用不同樣本會改變比較的依據。"
+        },
+        {
+          "label": "以相同評估設定重新執行已保存的測試集，並與基準比較。",
+          "verdict": "best",
+          "outcome": "新提示詞會依據可重複的證據進行比較。",
+          "explain": "固定資料集與設定，才能解讀變更的影響。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常見誤區
 - **只依賴公開基準。** 它們顯示的是一般能力，而不是模型在您的內容與風格上的表現。
 - **把 ROUGE 或 BLEU 當成事實。** 它們計算的是重疊的字詞，無法辨識正確的改寫與事實錯誤。
 - **略過人工審查。** 語氣、敏感性與細微的事實錯誤需要人來判斷，至少對抽樣內容需要。
 - **盲目信任 LLM 評審。** 在依賴評審分數之前，應先與人類評分比對。
 - **只評估一次。** 模型、提示或資料變更時，都要重新執行評估。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 針對情境在人工評估、基準資料集、自動指標與 LLM-as-a-judge 之間做選擇。
 - 描述 Amazon Bedrock 評估提供的功能：程式化、以人工為基礎、評審模型與 RAG 評估。
 - 將 ROUGE 對應到摘要，BLEU 對應到翻譯，BERTScore 對應到語意相似度。
 - 說明以重疊為基礎的指標的限制。
+:::
 
 ## 總結
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company wants to use a foundation model to write the short summaries that appear under each news article and to translate them into German and French. The editor-in-chief will not approve anything without evidence: "Show me that the summaries are accurate and in our tone, and that the translations are good, before we publish one." The ML engineer has three candidate models and two weeks. She needs an evaluation plan that leadership can trust and that the team can rerun every time a model or prompt changes.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,70 @@ Model C fails the bar. Models A and B are close on every measure, and B is cheap
 
 The test set, prompt and job settings are saved. When the team changes the prompt or a new model version appears, they rerun the same jobs and compare against this baseline before switching.
 
-## Common pitfalls
+:::predict Should the team choose Model A because it has the highest ROUGE-L score?
+Evidence: A has a 0.41 ROUGE-L score, while B has 0.39; B has 0.89 BERTScore, 4.6 judge correctness and 92 percent editor approval, close to A's corresponding values of 0.90, 4.7 and 94 percent. First apply the stated pass bar, including zero factual errors in the human sample. If both A and B pass, the measured quality gap is small and B's lower cost and faster response time support the team's stated tradeoff. Verify that the human sample contains no factual failures before switching. ROUGE-L measures overlap with reference wording, so its lead alone does not establish accuracy, tone or publishability. Keep the same test set and rerun it after the model or prompt changes.
+:::
 
+```oca-lab
+{
+  "id": "aif34-branch-evaluation-choice",
+  "type": "branch",
+  "title": "Choose an evaluation decision",
+  "start": "metric",
+  "nodes": {
+    "metric": {
+      "prompt": "Model A leads ROUGE-L by 0.02, but both candidates are close on judge score and editor approval. What evidence should guide selection?",
+      "choices": [
+        {
+          "label": "Select A solely because its ROUGE-L value is highest.",
+          "verdict": "avoid",
+          "outcome": "The choice ignores human review and other criteria.",
+          "explain": "ROUGE-L measures word sequence overlap against references."
+        },
+        {
+          "label": "Check the human factual-error bar and compare the full metric set before considering cost and speed.",
+          "verdict": "best",
+          "outcome": "The decision uses the team's quality gate and business tradeoffs.",
+          "explain": "Overlap alone cannot establish factual accuracy or house style.",
+          "next": "rerun"
+        }
+      ]
+    },
+    "rerun": {
+      "prompt": "The prompt changes before launch. How should the team check for regression?",
+      "choices": [
+        {
+          "label": "Create a fresh, easier sample and compare raw scores.",
+          "verdict": "avoid",
+          "outcome": "The comparison cannot isolate the prompt change.",
+          "explain": "A different sample changes the basis of comparison."
+        },
+        {
+          "label": "Rerun the saved test set with the same evaluation settings and compare to baseline.",
+          "verdict": "best",
+          "outcome": "The new prompt is compared on repeatable evidence.",
+          "explain": "Keeping the dataset and settings stable makes the change interpretable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Relying only on public benchmarks.** They show general ability, not performance on your content and style.
 - **Treating ROUGE or BLEU as truth.** They count overlapping words and miss correct paraphrases and factual errors.
 - **Skipping human review.** Tone, sensitivity and subtle factual errors need people, at least on a sample.
 - **Trusting an LLM judge blindly.** Check its scores against human ratings before relying on it.
 - **Evaluating once.** Rerun evaluations whenever the model, prompt or data changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between human evaluation, benchmark datasets, automatic metrics and LLM-as-a-judge for a scenario.
 - Describe what Amazon Bedrock evaluations offer: programmatic, human-based, judge-model and RAG evaluations.
 - Match ROUGE to summarization, BLEU to translation, and BERTScore to semantic similarity.
 - Explain the limits of overlap-based metrics.
+:::
 
 ## Summary
 

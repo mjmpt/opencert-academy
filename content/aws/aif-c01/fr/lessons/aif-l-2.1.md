@@ -1,14 +1,51 @@
 ---
 id: aif-l-2.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.1
 lang: fr
-title: "Concepts de l'IA générative : jetons, plongements, transformeurs, cycle de vie des FM et tarification par jeton"
-summary: "Les briques de base de la GenAI (jetons, découpage en segments, plongements, vecteurs, transformeurs, modèles multimodaux et de diffusion), le cycle de vie des modèles de fondation, la tarification par jeton et l'ingénierie de contexte."
+title: 'Concepts de l''IA générative : jetons, plongements, transformeurs, cycle de vie des FM et tarification par jeton'
+summary: Les briques de base de la GenAI (jetons, découpage en segments, plongements, vecteurs, transformeurs, modèles multimodaux et de diffusion),
+  le cycle de vie des modèles de fondation, la tarification par jeton et l'ingénierie de contexte.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - token-based pricing
+  - context engineering
+  - diffusion models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/what-is-bedrock.html
+  title: What is Amazon Bedrock?
+  checked: 2026-11-24
+  expect:
+  - amazon bedrock
+  - foundation models
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+  title: How content chunking works for knowledge bases (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - chunking
+- url: https://aws.amazon.com/bedrock/pricing/
+  title: Amazon Bedrock pricing
+  checked: 2026-11-24
+  expect:
+  - input tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 L'équipe support d'un éditeur de logiciels souhaite un assistant qui réponde aux questions des clients à partir de 4 000 pages de manuels produit. Le contrôleur financier a vu la première facture d'un pilote de deux semaines et demande pourquoi la note a triplé alors que l'équipe « n'a fait qu'ajouter les manuels à l'invite ». La responsable d'ingénierie entend également des mots comme « tokens », « embeddings » et « context window » dans chaque réunion sans pouvoir les expliquer à la finance. Elle ouvre un ticket pour l'architecte cloud : « Expliquez les bases de la GenAI, comment nous sommes facturés et comment nous pouvons maîtriser les coûts sans nuire à la qualité. »
+:::
 
 ## Ce qu'il faut savoir
 
@@ -102,21 +139,25 @@ L'architecte envoie trois points au contrôleur financier. La facture a augment�
 
 Avant de basculer, l'équipe exécute 200 vraies questions passées dans les deux conceptions et demande à deux ingénieurs support de noter les réponses. La conception B obtient une note égale ou supérieure sur 93 % d'entre elles, pour une fraction du coût.
 
-## Pièges courants
+:::predict L’équipe d’assistance insérait 28 000 jetons de texte tiré des manuels d’assistance dans chacune de ses 3 000 demandes quotidiennes, alors que les réponses pertinentes du pilote provenaient généralement de quelques sections. Quelle conception l’architecte devrait-il recommander, et pourquoi ?
+Utiliser la recherche dans des manuels découpés en segments et envoyer uniquement les segments pertinents avec la question. Cela réduit la taille des données d’entrée répétées, diminue les frais liés aux tokens et la latence, et fournit au modèle un contexte lié à la demande d’assistance. Avant de remplacer le pilote, l’équipe devrait comparer la qualité de la recherche et le nombre total de tokens sur les mêmes questions.
+:::
 
+:::warning Pièges courants
 - **Traiter les jetons comme des mots.** Le nombre de jetons dépend du segmenteur ; estimez-le avec les compteurs propres du modèle issus des journaux.
 - **Ignorer les jetons de sortie.** Ils sont généralement facturés plus cher par jeton et déterminent la latence.
 - **Bourrer la fenêtre de contexte.** Plus de contexte n'est pas toujours meilleur. Le texte non pertinent augmente le coût et peut réduire la précision.
 - **Confondre les embeddings avec la réponse générée.** Les embeddings sont des vecteurs utilisés pour la recherche et la similarité ; ce ne sont pas des textes destinés aux utilisateurs.
 - **Confondre modèles de diffusion et transformeurs.** Les modèles de diffusion sont le choix courant pour la génération d'images par débruitage ; les transformeurs dominent le texte.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Définir jetons, découpage (chunking), embeddings, vecteurs, transformeurs, LLM, FM, modèles multimodaux et de diffusion.
 - Reconnaître les cas d'usage de la GenAI tels que la synthèse, les assistants, la traduction, la génération de code et la recherche.
 - Placer les étapes du cycle de vie des FM dans l'ordre, de la sélection des données au retour d'information.
 - Expliquer comment la tarification par jeton en entrée et en sortie affecte le coût et la latence.
 - Décrire l'ingénierie de contexte et pourquoi elle améliore la qualité et le coût.
+:::
 
 ## Résumé
 

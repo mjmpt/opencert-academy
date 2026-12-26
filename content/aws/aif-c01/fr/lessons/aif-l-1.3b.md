@@ -1,14 +1,57 @@
 ---
 id: aif-l-1.3b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-1.3
 lang: fr
-title: "MLOps, métriques de modèle et métriques métier"
-summary: "Les pratiques MLOps qui rendent le ML répétable et prêt pour la production, comment lire l'exactitude (accuracy), la précision, le rappel et le score F1, et les métriques métier qui montrent si un modèle mérite d'être exploité."
+title: MLOps, métriques de modèle et métriques métier
+summary: Les pratiques MLOps qui rendent le ML répétable et prêt pour la production, comment lire l'exactitude (accuracy), la précision, le rappel
+  et le score F1, et les métriques métier qui montrent si un modèle mérite d'être exploité.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/mlops.html
+  title: MLOps (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - mlops
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor.html
+  title: Data and model quality monitoring with Amazon SageMaker Model Monitor
+  checked: 2026-11-24
+  expect:
+  - model monitor
+  - data quality
+  - model quality
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/pipelines.html
+  title: Amazon SageMaker Pipelines
+  checked: 2026-11-24
+  expect:
+  - pipelines
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry.html
+  title: Model Registry (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - model registry
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/autopilot-metrics-validation.html
+  title: Metrics and validation (Amazon SageMaker Autopilot)
+  checked: 2026-11-24
+  expect:
+  - precision
+  - recall
+  - harmonic mean
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un groupe hospitalier exploite un modèle qui prédit quels patients manqueront leur rendez-vous en consultation externe, afin que le personnel puisse les appeler la veille. Il fonctionnait bien au lancement. Six mois plus tard, les responsables de clinique se plaignent : les listes d'appels sont remplies de personnes qui viennent de toute façon, et beaucoup de patients absents n'ont jamais été appelés. Le data scientist qui a conçu le modèle est parti, le notebook d'entraînement ne s'exécute plus et personne ne sait quelle version est en production. Le nouveau responsable ML reçoit le ticket d'incident avec deux objectifs : rendre le processus répétable et prouver par des chiffres si le modèle vaut encore la peine d'être exploité.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -107,20 +150,32 @@ Le modèle reste rentable, mais deux fois moins qu'au lancement.
 
 Le responsable ML reconstruit le processus avec un pipeline SageMaker Pipelines : extraire les 18 derniers mois de rendez-vous, préparer les caractéristiques, entraîner, évaluer sur le mois le plus récent et n'enregistrer le modèle dans le Model Registry que si le rappel atteint au moins 0,65 et la précision au moins 0,35. Un responsable approuve la nouvelle version avant le déploiement. Model Monitor s'exécute sur les données d'entrée quotidiennes avec des alertes de dérive, et le pipeline se réexécute chaque trimestre. Chaque version dispose désormais de ses données, de son code, de ses métriques et de son approbateur enregistrés.
 
-## Pièges courants
+### Exemple guidé : interpréter l’évolution des mesures selon les coûts de la clinique
 
+Le tableau de 12 000 rendez-vous fournit des données plus utiles que la seule exactitude. Les classes sont déséquilibrées : un modèle peut donc prédire correctement de nombreuses présences tout en manquant une grande part des absences. Une précision de 0.27 signifie que seule une minorité des patients appelés avaient été correctement identifiés ; un rappel de 0.45 signifie que plus de la moitié des absences réelles n’ont pas été repérées. La baisse par rapport aux valeurs de lancement devrait déclencher une vérification des changements d’entrées, de l’étiquetage des résultats et du seuil de fonctionnement, mais elle ne permet pas d’établir une cause unique. Les consultations en soirée et les rappels sont des changements plausibles à étudier, car ils peuvent modifier les motifs d’entrée ou la relation entre les caractéristiques et la présence. Comparez la population actuelle à la référence d’entraînement et vérifiez la qualité des données avant d’interpréter un signal de dérive. Évaluez ensuite si un modèle candidat réentraîné améliore l’équilibre entre les absences manquées et les appels inutiles sur un jeu de validation adapté. Le calcul métier mérite également un examen : une estimation des rendez-vous évités ne prouve pas automatiquement que les appels en sont la cause. Suivez les résultats opérationnels observés ainsi que les mesures du modèle et les coûts, et gardez visibles la version déployée et son approbation afin que le personnel sache quels scores ont guidé son travail.
+
+### Note de révision : garder les mesures métier à côté des scores du modèle
+
+Avant la mise en service d’un remplacement, comparez le nombre prévu d’appels du personnel à la capacité de la clinique et confirmez que la liste de prédictions parvient à la bonne équipe à temps. Documentez le compromis accepté entre les absences manquées et les appels inutiles, puis réévaluez-le après tout changement de seuil. Une comparaison versionnée permet d’interpréter les résultats ultérieurs au lieu de transformer une évolution de mesure en remplacement inexpliqué du modèle.
+
+:::predict Le modèle de prévision des absences affiche maintenant une exactitude de 0.82, une précision de 0.27 et un rappel de 0.45, en baisse par rapport aux valeurs de lancement, tandis que les consultations en soirée et les rappels ont changé. Que devrait examiner la responsable de l’apprentissage automatique ?
+Traiter la baisse comme un problème de qualité en production malgré le chiffre d’exactitude. Comparer les entrées et les résultats actuels à la référence pour détecter une dérive des données ou du concept, vérifier les étiquettes et le comportement du seuil, puis évaluer un candidat sur des données mises de côté et comparer le coût des appels du personnel ainsi que les résultats des rendez-vous avant une mise en service approuvée.
+:::
+
+:::warning Pièges courants
 - **Surveiller uniquement l'exactitude (accuracy).** Sur des données déséquilibrées, l'exactitude masque l'échec. Suivez la précision, le rappel et le F1.
 - **Confondre précision et rappel.** La précision demande « parmi mes alertes, combien étaient justes ? ». Le rappel demande « parmi les cas réels, combien en ai-je détecté ? ».
 - **Absence de gestion de versions pour les modèles.** Sans registre, vous ne pouvez ni savoir quel modèle est en production ni revenir en arrière.
 - **Réentraîner manuellement quand quelqu'un y pense.** Utilisez un pipeline avec une planification ou un déclencheur sur dérive.
 - **Ignorer les métriques métier.** Un modèle avec un bon F1 peut tout de même avoir un ROI négatif si son exploitation coûte plus cher que ce qu'il fait économiser.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Décrire les pratiques MLOps : expérimentation, répétabilité, évolutivité, dette technique, préparation à la production, surveillance et réentraînement.
 - Nommer SageMaker Pipelines, Model Registry et Model Monitor ainsi que le rôle de chacun.
 - Calculer et interpréter l'exactitude, la précision, le rappel et le score F1, et choisir celui qui compte le plus selon un scénario.
 - Sélectionner des métriques métier telles que le coût par utilisateur, le coût de développement, les retours clients et le ROI pour évaluer un modèle.
+:::
 
 ## Résumé
 

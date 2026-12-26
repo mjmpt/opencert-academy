@@ -1,14 +1,49 @@
 ---
 id: aif-l-3.4b
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-3.4
 lang: ko
-title: "FM 애플리케이션 및 비즈니스 성과 평가: RAG, 에이전트, 워크플로 및 정렬 지표"
-summary: "전체 FM 애플리케이션(RAG 검색 및 생성, 에이전트, 다단계 워크플로)을 평가하는 방법과 작업 완료율, 사용자 만족도, 상호작용당 비용 및 생산성을 통해 비즈니스 목표 달성 여부를 입증하는 방법을 설명합니다."
+title: 'FM 애플리케이션 및 비즈니스 성과 평가: RAG, 에이전트, 워크플로 및 정렬 지표'
+summary: 전체 FM 애플리케이션(RAG 검색 및 생성, 에이전트, 다단계 워크플로)을 평가하는 방법과 작업 완료율, 사용자 만족도, 상호작용당 비용 및 생산성을 통해 비즈니스 목표 달성 여부를 입증하는 방법을 설명합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-kb.html
+  title: Evaluate RAG sources with Amazon Bedrock evaluations
+  checked: 2026-11-24
+  expect:
+  - retrieve only
+  - retrieve and generate
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/evaluations.html
+  title: AgentCore Evaluations (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - evaluations
+- url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html
+  title: AgentCore Observability (Amazon Bedrock AgentCore)
+  checked: 2026-11-24
+  expect:
+  - observability
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain3.html
+  title: AIF-C01 exam guide, Domain 3 (AWS)
+  checked: 2026-11-24
+  expect:
+  - task completion rate
+  - cost per interaction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 통신 회사는 석 달 전 앱 내에 AI 도우미를 출시했습니다. 이 도우미는 지식 기반에서 질문에 답변하고, 요금제 변경, SIM 주문, 엔지니어 방문 예약과 같은 작업도 수행할 수 있습니다. 모델은 출시 전 테스트에서 높은 점수를 받았습니다. 이제 이사회는 분기별 검토를 요구합니다. "이 시스템이 고객과 우리 회사 모두에게 제대로 작동하고 있습니까?" 디지털 제품 소유자는 팀이 고정된 테스트 세트에서 모델의 답변 품질만 측정했을 뿐, 고객이 실제로 작업을 완료했는지, 대화당 비용이 얼마인지, 문제가 발생할 때 어느 단계가 실패하는지는 측정하지 않았다는 사실을 알게 됩니다.
+:::
 
 ## 알아야 할 핵심 내용
 
@@ -101,20 +136,24 @@ Amazon Bedrock 평가는 두 가지 유형의 RAG 평가 작업을 지원합니�
 
 보고서는 세 가지 핵심 내용으로 요약됩니다. 도우미가 사람 없이 4건 중 3건의 작업을 완료하고 있으며, 고객들이 긍정적으로 평가하고 있고, 비용은 절감된 상담원 통화 비용의 약 10분의 1 수준이라는 점입니다. 또한 하나의 취약한 흐름과 진행 중인 수정 사항도 함께 보고합니다.
 
-## 흔한 실수
+:::predict 분기별 어시스턴트 결과를 검토한 뒤 제품 책임자는 어떤 문제를 우선해야 하나요?
+근거: 기술자 방문 성공률은 63%로, 요금제 변경의 91%와 SIM 주문의 88%보다 낮습니다. 추적 기록에는 서비스 범위를 확인하기 전에 예약을 시도한 뒤 도구가 오류를 반환한 것으로 나타납니다. 서비스 범위를 먼저 확인하도록 워크플로 순서를 수정하고, 서비스 구역 밖 주소에 대한 안전한 응답을 정의하세요. 그런 다음 표본 평가를 다시 실행해 기술자 방문 성공률, 에스컬레이션 비율, 작업 완료율, 상호작용당 비용을 비교하세요. 모델의 답변 품질 점수만으로 성공을 추정하지 마세요. 추적 기록은 실패한 단계를 찾아낼 수 있고, 비즈니스 지표는 변경이 고객 작업을 개선했으며 비용 목표를 지켰는지 보여 줍니다. 원래 결과를 기준선으로 보존하고 후속 표본에 서비스 구역 안팎의 주소를 모두 포함하세요.
+:::
 
+:::warning 흔한 실수
 - **모델 품질만 측정하는 것**: 검색, 도구 및 워크플로 설계가 많은 실패의 원인이 됩니다.
 - **답변만으로 RAG를 판단하는 것**: 검색이 잘못되었다면 유창한 답변이라도 틀린 답변입니다. 검색을 별도로 측정하십시오.
 - **상호작용당 비용을 무시하는 것**: 작업을 해결하더라도 인간 상담원보다 비용이 더 많이 든다면 목표를 달성하지 못한 것입니다.
 - **추적 데이터 부재**: 단계별 추적이 없으면 에이전트가 어디에서 실패하는지 알 수 없습니다.
 - **일회성 평가**: 프로덕션 동작은 새로운 콘텐츠, 도구 및 사용자에 따라 변합니다. 정해진 일정에 따라 검토하십시오.
+:::
 
-## 시험 핵심 포인트
-
+:::exam-lens 시험 핵심 포인트
 - RAG(검색 및 생성), 에이전트(작업 성공, 도구 사용, 안전성) 및 워크플로(단계별 및 종단 간)를 평가하는 방법을 설명합니다.
 - Bedrock RAG 평가 유형인 검색 전용(retrieve only)과 검색 및 생성(retrieve and generate)을 구분합니다.
 - 생산성, 참여도 및 작업 엔지니어링을 통해 FM이 비즈니스 목표를 충족하는지 판단합니다.
 - 작업 완료율, 사용자 만족도 및 상호작용당 비용과 같은 정렬 지표를 활용합니다.
+:::
 
 ## 요약
 

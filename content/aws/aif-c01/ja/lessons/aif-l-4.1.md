@@ -1,14 +1,55 @@
 ---
 id: aif-l-4.1
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-4.1
 lang: ja
-title: "責任ある AI: 特徴、ツール、法的リスク、データセット、およびバイアス"
-summary: "責任ある AI の特徴（バイアス、公平性、包摂性、堅牢性、安全性、真実性）、Amazon Bedrock Guardrails などの支援ツール、持続可能なモデル選定、生成 AI の法的リスク、データセットの特性、バイアスとバリアンス、およびバイアスの監視方法を解説します。"
+title: '責任ある AI: 特徴、ツール、法的リスク、データセット、およびバイアス'
+summary: 責任ある AI の特徴（バイアス、公平性、包摂性、堅牢性、安全性、真実性）、Amazon Bedrock Guardrails などの支援ツール、持続可能なモデル選定、生成 AI の法的リスク、データセットの特性、バイアスとバリアンス、およびバイアスの監視方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html
+  title: Amazon Bedrock Guardrails
+  checked: 2026-11-24
+  expect:
+  - guardrails
+  - denied topics
+  - sensitive information filters
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-configure-processing-jobs.html
+  title: SageMaker Clarify processing jobs (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - clarify
+- url: https://docs.aws.amazon.com/sagemaker/latest/dg/a2i-use-augmented-ai-a2i-human-review-loops.html
+  title: Amazon Augmented AI for human review (Amazon SageMaker AI)
+  checked: 2026-11-24
+  expect:
+  - human review
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain4.html
+  title: AIF-C01 exam guide, Domain 4 (AWS)
+  checked: 2026-11-24
+  expect:
+  - veracity
+  - subgroup analysis
+- url: https://docs.aws.amazon.com/wellarchitected/latest/sustainability-pillar/sustainability-pillar.html
+  title: Sustainability Pillar (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - sustainability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある採用プラットフォームでは、ML を使って求人応募者を順位付けし、生成 AI アシスタントで書類選考を通過しなかった候補者へのフィードバックを作成しています。ある日、ジャーナリストから分析結果とともに問い合わせが入りました。50 歳以上の応募者が上位にランクインする割合が極端に低く、さらに不採用となったある候補者へのフィードバックには、応募書類には記載されていない「最近の学位がないこと」と言及されていたのです。最高リスク責任者（CRO）はインシデントを起票し、AI 責任者に対して「何が問題だったのか、どのような法的リスクがあるのか、プラットフォームにどのような統制が必要か」という責任ある AI の包括的レビューを求めました。
+:::
 
 ## 押さえておくべきこと
 
@@ -71,30 +112,30 @@ summary: "責任ある AI の特徴（バイアス、公平性、包摂性、堅
 AI 責任者のレビューにより、次の所見と対策がまとまりました。
 
 ```text
-Responsible AI review: incident RISK-219
+責任あるAIレビュー: インシデント RISK-219
 
-Finding 1: ranking model
-  Subgroup analysis (last 6 months, 48,000 applicants)
-  Age group   Applicants  Shortlisted  Selection rate
-  Under 30     14,200      2,130        15.0%
-  30 to 49     25,600      3,580        14.0%
-  50 and over   8,200        490         6.0%
-  Ratio 50+ vs highest group: 6.0 / 15.0 = 0.40 (far below parity)
-  Root cause: labels = past recruiter shortlists; feature "years since graduation"
-  Action: remove age-proxy features, retrain on job-relevant labels,
-          recompute subgroup metrics before release, quarterly human audit
+所見1: ランキングモデル
+  サブグループ分析 (直近6か月、応募者48,000人)
+  年齢層      応募者数    候補者数     選考率
+  30歳未満     14,200      2,130        15.0%
+  30から49歳   25,600      3,580        14.0%
+  50歳以上      8,200        490         6.0%
+  50歳以上と最も高いグループの比率: 6.0 / 15.0 = 0.40 (公平性を大きく下回る)
+  根本原因: ラベル = 過去の採用担当者による候補者選定、特徴量 "卒業からの年数"
+  対応: 年齢の代理特徴量を除去し、職務関連のラベルで再学習する
+          リリース前にサブグループ指標を再計算し、四半期ごとに人手監査
 
-Finding 2: feedback assistant
-  Hallucinated "lack of recent degree" (not in application)
-  Action: ground feedback only in the scored criteria passed to the prompt
-          Bedrock Guardrails: contextual grounding check on responses,
-          denied topic "age, gender, ethnicity, health",
-          sensitive information filter masks personal data in logs
-          A2I human review for all feedback during 60-day remediation
+所見2: フィードバックアシスタント
+  "最近の学位がない"と幻覚 (応募書類には記載なし)
+  対応: プロンプトに渡した採点基準のみにフィードバックを基づかせる
+          Bedrock Guardrails: 回答の文脈的根拠付けを確認、
+          禁止トピック "年齢、性別、民族、健康"、
+          機密情報フィルターでログ内の個人データをマスキング
+          60日間の修正期間中、すべてのフィードバックをA2Iで人手レビュー
 
-Finding 3: legal exposure
-  Possible discrimination claim, loss of client trust
-  Action: legal review, notify affected clients, publish fairness statement
+所見3: 法的リスク
+  差別に関する申し立ての可能性、顧客の信頼喪失
+  対応: 法務レビュー、影響を受けた顧客への通知、公平性に関する声明の公開
 ```
 
 ### 代理特徴量（プロキシ）が重要な理由
@@ -105,21 +146,37 @@ Finding 3: legal exposure
 
 再トレーニング後、チームはリリース前にホールドアウトセットでサブグループ分析を再実行します。リリース基準として、年齢層ごとの選考通過率が合意された範囲内に収まること、さらにランダムに通過者を増やしただけにならないよう、グループごとの適合率も同水準であることを義務付けました。
 
-## よくある落とし穴
+### グループ別レビューの実例
 
+責任あるAIレビューでは、まずシステムが支援する判断、影響を受ける可能性のある人、各段階で得られている根拠を明確にする。順位付けモデルが採用の最終判断を下さなくても、その順位によって採用担当者が読む応募書類が左右されることがある。文章作成アシスタントが候補者を選ばなくても、事実にない評価を生成すれば、本人の評判を損ない、法的リスクを生じさせる可能性がある。そのためレビューには、自動順位付けと生成される連絡文の両方を含める。各段階について、担当者、意図する用途、影響を受ける人々、入力データ、出力、人による制御を記録する。担当者が根拠を確認でき、異議を唱える時間があり、不利益を受けずに結果を覆せるのでなければ、人が介在することだけで十分な安全策とみなさない。
+
+本番環境で想定される人々と運用条件に似た、評価用の留保データセットを使う。全体の性能とグループ別の結果を併せて報告する。選考率から、グループごとに次の段階へ進む割合が異なるかを確認できる。適合率と再現率は、グループが選ばれた後、または除外された後に何が起きるかを把握するのに役立つ。全体の正解率だけでは、特に標本の大半を占めるグループがある場合に、グループ間の差が隠れることがある。小規模なグループを比較する前に、標本数と不確実性を確認する。結果が安定しない場合は、代表性のあるデータを集めるか、慎重な人手レビューの手順を使い、ばらつきの大きい指標を公平性の証明だと主張しない。
+
+データセットのレビューでは、ラベルと特徴量の両方を調べる。過去の結果には、以前の担当者の好みが反映されていることがあり、一見中立的な項目が保護対象の属性を推測する手掛かりになることもある。保護対象の列を削除しても、相関するすべての信号がなくなるわけではない。各特徴量の収集方法、職務との関連性、その判断への利用が承認済みかを確認する。欠損値とグループ別のデータ範囲も点検する。過去に選ばれた人だけで学習したモデルでは、従来の手順で除外された人について情報が最も乏しい可能性がある。後のレビュー担当者がモデルの問題と元データの問題を区別できるよう、データの来歴とラベルの根拠を評価記録に残す。
+
+本番環境の監視では、評価で使った意味のあるグループ別指標を再利用し、調査担当者を定める。時期ごとに同じ条件を比較し、応募者集団や手順の変化を記録し、合意した保護基準を超えた場合の対応を文書化する。検出結果だけで差別が証明されるわけではないが、調査は必要になる。対応には、自動処理段階の一時停止、特徴量やラベルの変化の確認、資格を持つ担当者による標本レビュー、法務またはコンプライアンス担当者への相談などが含まれる。何が起きたかをチームが再現できるよう、該当するモデルの版と判断根拠を保管する。生成文に関わる問題では、プライバシーポリシーに従ってレビューに必要なプロンプト入力と元データ項目を保持し、広く共有されるログに不要な個人データを載せない。
+
+リリース記録には、対象の版で有効だった保護基準とレビュー手順も明記する。コンテンツフィルターは一部の有害または機微な出力を減らし、根拠との照合では提示された証拠に裏付けられていない文章を検出できるが、どちらも順位付けの公平性を証明するものではない。その結果はグループ別指標と並べて保管し、単一の「責任ある」スコアにまとめない。候補者が評価に異議を唱えた場合、システムが誤った記述を加えたかを判断できるよう、元の基準、生成文、レビュー結果を承認済みの記録に保存する。その記録には応募者情報が含まれる可能性があるため、アクセスを制限する。
+
+:::predict 再学習した採用モデルは従来モデルと全体の正解率がほぼ同じだが、留保データでのレビューでは50歳を超える応募者の適合率が低く、グループ間の選考率の差は縮まっている。リリース条件を満たしているか。レビュー担当チームは次に何をすべきか。
+いいえ。全体の正解率が同程度で選考率の均衡が改善しても、更新モデルが合意済みのグループ別品質基準をすべて満たすとは限らない。影響を受けたグループの標本数、ラベル、特徴量の影響、誤りの種類を調べ、同じ留保データで前の版と結果を比較し、リリース前にモデル担当者と責任あるレビュー担当者を交えて確認する。差の原因が分かり、リリース基準を満たすまでは、自動順位付けを停止するか、承認済みの人手レビュー手順の下に置く。単一の指標を公平性の証明と説明せず、判断と根拠を記録する。
+:::
+
+:::warning よくある落とし穴
 - **保護属性を削除するだけで安心すること。** 郵便番号や卒業年などの代理特徴量が同じバイアスを運び込みます。
 - **過去の人間の判断を確認せずにラベルとして使うこと。** モデルは過去のバイアスをそのまま学習します。
 - **全体の精度だけを測定すること。** サブグループごとにメトリクスを算出する必要があります。
 - **安全性をプロンプトだけに頼ること。** Guardrails のフィルタやグラウンディングチェックを使い、影響の大きい出力には人間レビューを組み合わせます。
 - **モデルサイズと消費電力を無視すること。** 要件を満たす小規模なモデルを選ぶ方が、より責任ある選択です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - バイアス、公平性、包摂性、堅牢性、安全性、真実性を定義できるようにする。
 - Amazon Bedrock Guardrails、SageMaker Clarify、Amazon A2I などのツールとそれぞれの役割を識別する。
 - 生成 AI の法的リスク（知的財産権の申し立て、バイアスのある出力、信頼喪失、エンドユーザーへのリスク、ハルシネーション）を把握する。
 - 優れたデータセットの特性と、バイアスおよびバリアンスがグループに与える影響を説明する。
 - ラベル品質の分析、人間による監査、サブグループ分析といったバイアス検出・監視の手法を説明する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,48 @@
 ---
 id: aif-l-2.2
 exam: aif-c01
+exam_version: exam guide revision 1.2 (2026-10-29)
+objective_ids:
+- aif-2.2
 lang: zh-hant
-title: "生成式 AI 擅長什麼、會在哪裡失敗，以及如何挑選與衡量模型"
-summary: "GenAI 的優點與缺點（幻覺、可解釋性、不準確、非確定性）、選擇模型的考量因素，以及能證明價值的業務指標。"
+title: 生成式 AI 擅長什麼、會在哪裡失敗，以及如何挑選與衡量模型
+summary: GenAI 的優點與缺點（幻覺、可解釋性、不準確、非確定性）、選擇模型的考量因素，以及能證明價值的業務指標。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/ai-practitioner-01/ai-practitioner-01-domain2.html
+  title: AIF-C01 exam guide, Domain 2 (AWS)
+  checked: 2026-11-24
+  expect:
+  - hallucinations
+  - nondeterminism
+- url: https://docs.aws.amazon.com/wellarchitected/latest/generative-ai-lens/generative-ai-lens.html
+  title: Generative AI Lens (AWS Well-Architected)
+  checked: 2026-11-24
+  expect:
+  - generative ai lens
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/inference-parameters.html
+  title: Inference request parameters (Amazon Bedrock)
+  checked: 2026-11-24
+  expect:
+  - temperature
+- url: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-contextual-grounding-check.html
+  title: Contextual grounding check (Amazon Bedrock Guardrails)
+  checked: 2026-11-24
+  expect:
+  - contextual grounding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家線上零售商的管理層為今年核准了一筆 GenAI 預算。三個團隊在同一場會議中提案。行銷部門希望為 50,000 件商品目錄撰寫六種語言的產品描述。法務部門希望有一個工具，能依消費者法告訴客戶他們確切的退款權益。客服部門希望有一個聊天助理，處理「我的訂單在哪裡」之類的問題。財務長問 AI 負責人：「這些提案哪些真的行得通？可能出什麼問題？每一項該用哪個模型？我們要怎麼知道它有回本？」
+:::
 
 ## 核心知識
 
@@ -97,20 +131,32 @@ GenAI 提案：評估（高階會議，第一季）
 
 行銷部門進行 A/B 測試：一半的商品頁面使用新描述，另一半維持舊版。四週後，把新頁面的轉換率與對照組比較。成本的部分包括模型 token、審稿人時間與工程人力。這樣就能得出一個財務長可以查核的 ROI 數字，而不是籠統地說「AI 有幫助」。
 
-## 常見誤區
+### 範例：將內容生成與法律判定分開處理
 
+零售商的商品說明團隊可以使用模型起草文案，因為審查人員能在發布前修正文句。團隊應將審查時間、宣稱準確度和轉換率，與保留現有說明的頁面進行比較。支援六種語言是模型選擇的必要條件，因此評選測試必須逐一評分各語言，不能只依賴英文分數。若低成本模型在某種語言中漏掉商品屬性，就不符合業務需求。
+
+退款資格的判定失誤會造成不同程度的損失。規則引擎應依據已核准的輸入和現行政策，判定確切的退款資格。模型可以用淺白的語言說明結果，但不應從對話推斷退款金額。對於訂單狀態，助理可以先從訂單 API 取得最新資料，再以對話方式回答。驗證檢查應將草稿答案中的識別碼和日期與工具回應比對。若檢查未通過，助理應請人員審查。
+
+每項提案都應在推出前記錄基準。商品說明需要對照組和明確的審查樣本。訂單支援需要重複提出測試問題，因為每次執行的輸出可能不同。團隊應一併回報答案準確度、回應時間、每次對話的費用、審查人員投入的心力和客戶結果。這些指標可顯示模型是否勝任任務，以及效益是否足以涵蓋模型、工程和審查成本。
+
+:::predict 訂單狀態助理回報的訂單日期與訂單 API 不同，但答案聽起來很有把握。團隊應調整措辭，還是阻止這個答案？
+應阻止答案並將案件轉交審查，因為 API 是目前訂單事實的來源，回答流暢不代表內容正確。驗證應比對回傳的識別碼和日期，並將此案例納入重複測試，以衡量控制措施能否發現類似的不一致。
+:::
+
+:::warning 常見誤區
 - **把 GenAI 用在需要精確且可稽核的決策上。** 應由規則或傳統系統做決定；GenAI 負責解釋。
 - **相信流暢的文字。** 流暢不等於準確。應以依據支撐答案，並驗證事實。
 - **只測試一次。** 非確定性的輸出需要重複執行與測試集。
 - **預設選擇最大的模型。** 應在您自己的資料上衡量品質、延遲與成本；較小的模型常常勝出。
 - **只衡量技術分數。** 管理層是為了成果而撥款：轉換、效率、營收與 ROI。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 列出 GenAI 的優點：適應性、反應速度、對話與內容生成。
 - 辨識缺點：幻覺、可解釋性、不準確與非確定性，以及如何降低它們。
 - 依據模型類型、能力、效能、延遲、成本、限制、法遵與複雜度來選擇模型。
 - 挑選效率、準確率、轉換率、ARPU、CLV 與 ROI 等業務指標。
+:::
 
 ## 總結
 
