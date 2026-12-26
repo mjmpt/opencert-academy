@@ -61,41 +61,41 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
   "id": "itil-l-4-1-value-system",
   "mode": "flow",
   "platform": "ITIL (Version 5) Value System",
-  "title": "5つのValue System componentでvalueを実現する",
-  "caption": "OpportunityとDemandを受け、component間の連携でValueを作り、学びを継続します。",
+  "title": "5つの価値システム構成要素で価値を実現する",
+  "caption": "機会と需要を受け取り、構成要素間の連携で価値を生み、継続的に学びます。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "nodes": [
     {
       "id": "in",
-      "role": "input",
-      "label": "OpportunityとDemand"
+      "role": "入力",
+      "label": "機会と需要"
     },
     {
       "id": "gov",
       "role": "方向付け",
-      "label": "PrinciplesとGovernance"
+      "label": "原則と統治"
     },
     {
       "id": "vc",
       "role": "実行",
-      "label": "Value ChainとPractices"
+      "label": "バリューチェーンとプラクティス"
     },
     {
       "id": "ci",
       "role": "学習",
-      "label": "Continual Improvement"
+      "label": "継続的改善"
     },
     {
       "id": "val",
-      "role": "outcome",
-      "label": "Value"
+      "role": "成果",
+      "label": "価値"
     }
   ],
   "edges": [
     {
       "from": "in",
       "to": "gov",
-      "label": "filterと優先順位"
+      "label": "選別と優先順位付け"
     },
     {
       "from": "gov",
@@ -105,30 +105,30 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
     {
       "from": "vc",
       "to": "ci",
-      "label": "live evidence"
+      "label": "稼働中の証拠"
     },
     {
       "from": "ci",
       "to": "val",
-      "label": "持続するoutcome"
+      "label": "持続する成果"
     }
   ],
   "steps": [
     {
-      "label": "OpportunityとDemandを評価",
-      "note": "価値のある需要や機会だけをworkへ進めます。",
-      "badge": "triggerのないworkはcapacityを浪費。",
+      "label": "機会と需要を評価する",
+      "note": "価値のある需要や機会だけを作業へ進めます。",
+      "badge": "きっかけのない作業は処理能力を浪費します。",
       "activeNodes": [
         "in"
       ],
       "states": {
-        "in": "triggerを確認"
+        "in": "きっかけを確認"
       }
     },
     {
-      "label": "PrinciplesとGovernanceで方向付け",
-      "note": "権限、compliance、責任を定めます。",
-      "badge": "矛盾するsupplier通知を防ぐ。",
+      "label": "原則と統治で方向を定める",
+      "note": "権限、法令順守、責任を定めます。",
+      "badge": "仕入先への矛盾した通知を防ぎます。",
       "activeNodes": [
         "in",
         "gov"
@@ -139,9 +139,9 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
       }
     },
     {
-      "label": "Value ChainとPracticesで実行",
-      "note": "end-to-end flowを共通のpracticeで支えます。",
-      "badge": "practicesは複数activityを支える。",
+      "label": "バリューチェーンとプラクティスで実行する",
+      "note": "一貫したプラクティスで、端から端までの流れを支えます。",
+      "badge": "プラクティスは複数の活動を支えます。",
       "activeNodes": [
         "gov",
         "vc"
@@ -152,9 +152,9 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
       }
     },
     {
-      "label": "Continual Improvementでvalueを高める",
-      "note": "運用evidenceを全componentの改善に戻します。",
-      "badge": "Value Systemは組織図ではない。",
+      "label": "継続的改善で価値を高める",
+      "note": "運用上の証拠を、すべての構成要素の改善に活用します。",
+      "badge": "価値システムは組織図ではありません。",
       "activeNodes": [
         "vc",
         "ci",
@@ -163,7 +163,7 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
       "activeEdge": "ci->val",
       "states": {
         "ci": "横断学習",
-        "val": "一貫したvalue"
+        "val": "一貫した価値"
       }
     }
   ]
@@ -182,7 +182,7 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
 6. 1ページシステムを公開し、ガバナンスを回避する矛盾する通知経路を廃止します。
 
 ```text
-小売業者の Value System 調整記録
+小売業者の価値システム調整記録
 - POS、Web、倉庫 DB の技術者が優先順位付きのバックログを共有する。
 - 矛盾する通知を廃止し、供給者の変更時間帯とリスク区分を統一する。
 - Engage → Plan → Obtain/Build → Transition → Deliver & Support の流れを図示する。
@@ -199,8 +199,8 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
 | バリューチェーン | どの活動が価値を創出するか | エンゲージ、設計、提供、サポート |
 | プラクティスと改善 | どう働き、どう学ぶか | 共有手順、送られた証拠 |
 
-:::predict supplier通知の矛盾を直すため、Governance、Value Chain、Practices、Principles、Improvementの5部署へ組織を分ける提案です。なぜValue Systemの誤解ですか？
-Value Systemは相互作用するcapabilityとflowを示し、報告組織図ではありません。5部署に分けると新たなsiloができます。Guiding Principles、practice、governance、continual improvementは全teamを横断して働きます。
+:::predict 仕入先への矛盾した通知を解消するため、統治、バリューチェーン、プラクティス、原則、改善をそれぞれ担当する5つの部署に組織を分ける提案です。なぜこれは価値システムの誤解ですか？
+価値システムは、相互に作用する能力と流れを示すもので、報告系統を示す組織図ではありません。5つの部署に分けると、新たな縦割りが生まれます。指針となる原則、プラクティス、統治、継続的改善は、すべてのチームにまたがって機能します。
 :::
 
 :::warning よくある落とし穴

@@ -66,12 +66,12 @@ PRINCE2用語を、その仕事に照らして照合します。許容差が例�
 6. 継続的改善を通じて、運用上の教訓を次のプロジェクト要綱に供給します。
 
 ```text
-統合PRINCE2 + ITIL governance接続点 (Case Management upgrade):
-- business case: 現行case cycle timeとcostをbaseline化し、project caseをlive service outcomeに結び付ける
-- stage gate: training、support runbook、shift rota適合を必須gate成果物にする
-- tolerance: cost/time/scopeの閾値に達する前に例外をescalateし、operabilityを削らない
-- project closure: service、未解決risk register、Benefits Review PlanをService Ownerへ正式handover
-- post-closure: 90日と180日にbaseline対比でbenefitをレビューし、学びをContinual Improvementへ送る
+PRINCE2とITILを統合したガバナンスの接点 (Case Managementの更新):
+- ビジネスケース: 現行の案件処理時間と費用を基準化し、プロジェクトの根拠を稼働中のサービス成果に結び付ける
+- 段階審査: 研修、サポート手順書、シフト表との適合を必須の審査成果物にする
+- 許容範囲: 費用、時間、対象範囲がしきい値に達する前に例外を上申し、運用可能性を削らない
+- プロジェクト終了: サービス、未解決リスク台帳、Benefits Review PlanをService Ownerへ正式に引き継ぐ
+- 終了後: 90日と180日に基準値と比較して便益を見直し、学びをContinual Improvementへ送る
 ```
 
 試験のパターンは継ぎ目作業です。PRINCE2は、段階、許容差、説明責任のある役割で境界付きプロジェクト取り組みを制御します。ITILは、変更されたサービスが、所有権、指標、改善を備えたマネージドライフサイクルに着地することを保証します。ローンチで止まる回答は、そのペアリングの要点を見落とします。価値は、運用が変更を実施し、便益証拠がケースを確認するときにのみ現れるためです。
@@ -82,8 +82,8 @@ PRINCE2用語を、その仕事に照らして照合します。許容差が例�
 | 変更の提供 | 段階計画と例外制御 | 設計、構築、移行活動 |
 | 価値の証明 | クロージングレポートと教訓 | 運用し、アウトカムを測り、継続的に改善する |
 
-:::predict PRINCE2 projectはHR payroll platformを2週間早く、予算5%未満で納品しましたが、日程優先でService Desk訓練とrollback testを延期しました。project closeでvalue実現を宣言できますか？
-いいえ。期限と予算内のsoftware outputはproject成果の証拠にすぎません。Service Ownerが運用準備を受け入れ、post-launch benefits reviewでlive outcomeを開始baselineと比較するまではvalue未実現です。operabilityを削れば日常operationへriskを移します。
+:::predict PRINCE2プロジェクトは人事給与基盤を2週間早く、予算5%未満で納品しましたが、日程を優先してService Deskの訓練と切り戻しテストを延期しました。プロジェクト終了時に価値の実現を宣言できますか？
+いいえ。期限と予算内でのソフトウェア成果物は、プロジェクトの成果を示す証拠にすぎません。Service Ownerが運用準備を受け入れ、稼働開始後の便益レビューで実運用の成果を開始時の基準値と比べるまでは、価値は実現していません。運用可能性を削れば、日常運用にリスクを移すことになります。
 :::
 
 :::warning よくある落とし穴

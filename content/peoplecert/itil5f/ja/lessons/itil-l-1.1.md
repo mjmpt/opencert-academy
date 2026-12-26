@@ -55,24 +55,24 @@ status: draft
   "id": "itil-l-1-1-lifecycle",
   "mode": "flow",
   "platform": "ITIL (Version 5) Value Lifecycle",
-  "title": "給与サービスのvalue lifecycleをたどる",
+  "title": "給与サービスの価値のライフサイクルをたどる",
   "caption": "計画、構築、運用、評価をつなぎ、各段階の責任を見えるようにします。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "nodes": [
     {
       "id": "plan",
       "role": "計画",
-      "label": "ownerと予算を決定"
+      "label": "責任者と予算を決定"
     },
     {
       "id": "build",
       "role": "構築",
-      "label": "applicationをrelease"
+      "label": "アプリケーションをリリース"
     },
     {
       "id": "run",
       "role": "運用",
-      "label": "supportを継続"
+      "label": "サポートを継続"
     },
     {
       "id": "eval",
@@ -99,34 +99,34 @@ status: draft
   ],
   "steps": [
     {
-      "label": "ownerと予算を確定",
+      "label": "責任者と予算を確定",
       "note": "責任者と費用を先に定めます。",
       "badge": "曖昧な責任は遅延を招きます。",
       "activeNodes": [
         "plan"
       ],
       "states": {
-        "plan": "ownerと予算を決定"
+        "plan": "責任者と予算を決定"
       }
     },
     {
-      "label": "applicationをreleaseしsupportを開始",
-      "note": "release後のsupport体制を確認します。",
-      "badge": "運用準備もreleaseの一部です。",
+      "label": "アプリケーションをリリースしサポートを開始",
+      "note": "リリース後のサポート体制を確認します。",
+      "badge": "運用準備もリリースの一部です。",
       "activeNodes": [
         "build",
         "run"
       ],
       "activeEdge": "build->run",
       "states": {
-        "build": "applicationをrelease",
-        "run": "supportを継続"
+        "build": "アプリケーションをリリース",
+        "run": "サポートを継続"
       }
     },
     {
       "label": "四半期ごとに結果を評価",
-      "note": "給与の正確さとservice結果を確認します。",
-      "badge": "改善点を次のcycleへ戻します。",
+      "note": "給与の正確さとサービス結果を確認します。",
+      "badge": "改善点を次のサイクルへ戻します。",
       "activeNodes": [
         "run",
         "eval"
@@ -144,43 +144,43 @@ status: draft
 {
   "id": "itil-l-1-1-branch",
   "type": "branch",
-  "title": "給与サービスのlifecycle判断",
-  "prompt": "value lifecycleの段階に沿って、続けて2つの運用判断を行います。",
+  "title": "給与サービスのライフサイクル判断",
+  "prompt": "価値のライフサイクルの段階に沿って、続けて2つの運用判断を行います。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "start": "n1",
   "nodes": {
     "n1": {
-      "prompt": "給与platformのownerと予算が未定です。最初に何を決めますか？",
+      "prompt": "給与基盤の責任者と予算が未定です。最初に何を決めますか？",
       "choices": [
         {
-          "label": "service ownerとbudgetを記録し、計画を確定してから構築へ進む",
+          "label": "サービス責任者と予算を記録し、計画を確定してから構築へ進む",
           "outcome": "責任と資源を確定",
           "verdict": "best",
           "next": "n2",
-          "explain": "ownerとbudgetが決まれば、次の段階と責任が明確になります。"
+          "explain": "責任者と予算が決まれば、次の段階と責任が明確になります。"
         },
         {
-          "label": "すぐ構築を始め、ownerとbudgetはrelease後に決める",
+          "label": "すぐ構築を始め、責任者と予算はリリース後に決める",
           "outcome": "責任不在のまま着手",
           "verdict": "avoid",
-          "explain": "未確定の責任と資源は、運用段階で遅延とriskを生みます。"
+          "explain": "未確定の責任と資源は、運用段階で遅延とリスクを生みます。"
         }
       ]
     },
     "n2": {
-      "prompt": "applicationをreleaseしました。次のlifecycle判断は何ですか？",
+      "prompt": "アプリケーションをリリースしました。次のライフサイクル判断は何ですか？",
       "choices": [
         {
-          "label": "releaseだけで成功とし、supportとreviewを終了する",
-          "outcome": "lifecycleを途中で切る",
+          "label": "リリースだけで成功とし、サポートとレビューを終了する",
+          "outcome": "ライフサイクルを途中で切る",
           "verdict": "avoid",
-          "explain": "release後もsupport、outcome測定、改善の責任が続きます。"
+          "explain": "リリース後もサポート、成果測定、改善の責任が続きます。"
         },
         {
-          "label": "supportを運用し、四半期のoutcome reviewでvalueを評価する",
-          "outcome": "lifecycle責任を継続",
+          "label": "サポートを運用し、四半期の成果のレビューで価値を評価する",
+          "outcome": "ライフサイクル責任を継続",
           "verdict": "best",
-          "explain": "運用と評価を続けることで、valueを検証し改善へつなげます。"
+          "explain": "運用と評価を続けることで、価値を検証し改善へつなげます。"
         }
       ]
     }
@@ -204,7 +204,7 @@ status: draft
 プロダクト: 給与アプリケーション、レポートモジュール、ホスティングテナント
 サービス: 給与実行サポート、アクセス管理、インシデント復旧
 アウトカム: 給与日に従業員へ正確に支払いが行われる
-リソース: サポート当番0.5 FTE、vendorライセンス料、HRフィード品質
+リソース: サポート当番0.5 FTE、ベンダーライセンス料、人事データ連携品質
 意思決定責任者: 給与サービスオーナー
 次回ライフサイクルレビュー: 四半期末
 ```
@@ -218,8 +218,8 @@ status: draft
 | アウトカム | 給料日の正確な支払い | 失敗した場合にユーザーが気づく価値は何か |
 | リソース | 専門家の時間、サプライヤー料金 | 引き渡しを制限する不足した投入は何か |
 
-:::predict 日次10,000件のloginとuptime 99.95%がありますが、請求error回避に手作業が必要です。高uptimeはserviceの高いvalueを証明しますか？
-いいえ。uptimeはproductの技術outputを測り、login件数も必須利用を示すだけかもしれません。consumerが望むoutcomeを許容可能なcost、risk、experienceで得られるかがvalueを決めます。
+:::predict 日次10,000件のログインと稼働率 99.95%がありますが、請求エラー回避に手作業が必要です。高稼働率はサービスの高い価値を証明しますか？
+いいえ。稼働率は製品の技術出力を測り、ログイン件数も必須利用を示すだけかもしれません。利用者が望む成果を許容可能なコスト、リスク、利用体験で得られるかが価値を決めます。
 :::
 
 :::warning よくある落とし穴

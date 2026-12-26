@@ -60,43 +60,43 @@ AI制御を、そのバリューシステムの居場所にたどります。ポ
 {
   "id": "itil-l-6-2-aigov-branch",
   "type": "branch",
-  "title": "AI governanceを段階化し能力を確認する",
-  "prompt": "正当なvalueを止めずにAI riskを制御する判断を2回行います。",
+  "title": "AIガバナンスを段階化し、能力を確かめる",
+  "prompt": "正当な価値を妨げずにAIリスクを制御する判断を2回行います。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "start": "g1",
   "nodes": {
     "g1": {
-      "prompt": "契約が未承認public toolへ貼られ、未reviewのAI顧客文書も送られました。Chief Risk Officerはどのmodelを導入しますか？",
+      "prompt": "契約書が未承認の公開ツールに貼り付けられ、未確認のAI顧客文書も送られました。最高リスク責任者はどの管理方式を導入しますか？",
       "choices": [
         {
-          "label": "risk tier、approved data rule、owner、sampled quality review付きのAI use-case registerを作る",
-          "outcome": "有効化する段階的governance",
+          "label": "リスク区分、承認済みデータ規則、責任者、抽出調査による品質確認を備えたAI利用事例台帳を作る",
+          "outcome": "安全な利用を可能にする段階的ガバナンス",
           "verdict": "best",
-          "explain": "低risk用途を進めながら、規制dataと顧客を守ります。",
+          "explain": "低リスク用途を進めながら、規制対象データと顧客を守ります。",
           "next": "g2"
         },
         {
-          "label": "全AIを無期限禁止し、別部署が全promptを承認する",
-          "outcome": "shadow AIと停滞を生む",
+          "label": "すべてのAIを期限なく禁止し、別部署が全プロンプトを承認する",
+          "outcome": "未承認AIと停滞を招く",
           "verdict": "avoid",
-          "explain": "一律禁止は未承認tool利用を促し、安全な成果も止めます。"
+          "explain": "一律禁止は未承認ツールの利用を促し、安全な成果も止めます。"
         }
       ]
     },
     "g2": {
-      "prompt": "mortgage adviceへの拡大要望です。toolingとleadershipは強いが、data qualityが低くaccuracy samplingはゼロです。何を優先しますか？",
+      "prompt": "住宅ローン助言への拡大要望です。ツールと経営陣の支援は強いものの、データ品質が低く、正確さの抽出調査はゼロです。何を優先しますか？",
       "choices": [
         {
-          "label": "vendor benchmarkのaccuracy 96%を根拠に即時拡大する",
+          "label": "業者の基準試験で正確さ96%という結果を根拠に、すぐ拡大する",
           "outcome": "弱い能力を飛び越す",
           "verdict": "avoid",
-          "explain": "vendor benchmarkは自社dataとsampleの代替になりません。"
+          "explain": "業者の基準試験は、自社データや自社での抽出調査の代わりになりません。"
         },
         {
-          "label": "data qualityとoutput samplingを改善し、live evidenceで安全性を確認後にscopeを広げる",
-          "outcome": "evidenceに沿う能力向上",
+          "label": "データ品質と出力の抽出調査を改善し、実運用の証拠で安全性を確かめてから対象範囲を広げる",
+          "outcome": "証拠に沿った能力向上",
           "verdict": "best",
-          "explain": "最弱capabilityを補強してから高risk use caseへ進みます。"
+          "explain": "最も弱い能力を補強してから、高リスクの利用事例に進みます。"
         }
       ]
     }
@@ -116,11 +116,11 @@ AI制御を、そのバリューシステムの居場所にたどります。ポ
 6. レジスタを四半期レビューします。失敗した利用を廃止し、証明された利用を広げ、証拠を公開します。
 
 ```text
-地域銀行AI use-case register (Q2 governance review):
-- UC-01 内部operation要約: Tier Low | Owner Ops Lead | accuracy 96% -> access拡大
-- UC-02 procurement条項確認: Tier Med | Owner Legal Lead | approved endpointを強制 -> monitor
-- UC-03 顧客向けloan letter: Tier High | Owner Credit Dir | 人による必須sign-offを有効化
-- UC-04 mortgage advice assistant: 保留 | data不備 + samplingゼロ -> 拡大前にdata修正
+地域銀行のAI利用事例台帳 (Q2ガバナンスレビュー):
+- UC-01 内部業務の要約: Tier Low | Owner Ops Lead | 正確さ 96% -> 利用範囲を拡大
+- UC-02 調達条項の確認: Tier Med | Owner Legal Lead | 承認済み接続先を強制 -> 監視
+- UC-03 顧客向け融資通知: Tier High | Owner Credit Dir | 人による必須の最終承認を有効化
+- UC-04 住宅ローン助言アシスタント: 保留 | データ不備 + 抽出調査ゼロ -> 拡大前にデータを修正
 ```
 
 銀行の例は、ガバナンスをブレーキではなく促進者として示します。ティア分けルールにより、低リスク起草は速く動き、顧客に影響する利用は能力証拠を通じて信頼を獲得します。能力評価は順序を与えます。最弱要素を修正し、標本で証明し、次に範囲を広げます。その順序は継続的改善を映し、AI成長を、その横ではなくバリューシステム内部に保ちます。
@@ -139,8 +139,8 @@ AI制御を、そのバリューシステムの居場所にたどります。ポ
 - **サプライヤーAIを無視すること。** モデルプロバイダーには、他のサプライヤーと同じ契約とデータ制御が必要です。
 - **失敗した利用を決して廃止しないこと。** 継続的改善は、AI支援を止めることができなければなりません。
 
-:::predict third-party AI model providerを、teamの個人cardでの登録ではなく既存のSupplier ManagementとInformation Securityで統制すべきなのはなぜですか？
-model providerは組織dataを扱い、uptimeとpricing条件を持ち、retentionとcompliance obligationを生みます。既存のITIL practiceで統制すれば、機密recordを渡す前にcontract、data境界、incident経路を強制できます。
+:::predict 第三者のAIモデル提供者を、チームの個人カードで登録せず、既存のSupplier ManagementとInformation Securityで管理すべきなのはなぜですか？
+モデル提供者は組織のデータを扱い、稼働率と料金の条件を持ち、保持義務とコンプライアンス上の義務を生じさせます。既存のITILの実践で管理すれば、機密記録を渡す前に契約、データ境界、インシデント対応経路を確実にできます。
 :::
 
 :::exam-lens 試験のポイント

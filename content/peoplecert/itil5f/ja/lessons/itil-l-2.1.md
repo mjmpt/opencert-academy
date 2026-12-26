@@ -60,43 +60,43 @@ status: draft
 {
   "id": "itil-l-2-1-four-dim-branch",
   "type": "branch",
-  "title": "4つのdimensionを均衡させる",
-  "prompt": "store self-checkout修理を1つのsystemとして改善する判断を2回行います。",
+  "title": "4つの観点の均衡を取る",
+  "prompt": "店舗のセルフレジ修理を1つのシステムとして改善する判断を2回行います。",
   "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
   "start": "d1",
   "nodes": {
     "d1": {
-      "prompt": "complaintが増え、mobile UIを30秒速くする案が出ています。一方、技術者に部品がなく、vendor故障codeも拒否されています。どう対応しますか？",
+      "prompt": "苦情が増え、モバイル画面を30秒速くする案が出ています。一方、技術者には部品がなく、業者の故障コードも受け付けられていません。どう対応しますか？",
       "choices": [
         {
-          "label": "store operation、app engineering、dispatch、parts supplierを集め、初回修理完了を共有目標にして4 dimensionの弱点を同時に直す",
-          "outcome": "dimension横断の復旧",
+          "label": "店舗運営、アプリ開発、配車、部品供給業者を集め、初回修理完了を共通目標にして4つの観点の弱点を同時に直す",
+          "outcome": "複数の観点にまたがる復旧",
           "verdict": "best",
-          "explain": "UIだけを最適化してもstaffing、dispatch、supplier mismatchは解消しません。",
+          "explain": "画面だけを最適化しても、人員配置、配車、供給業者との不整合は解消しません。",
           "next": "d2"
         },
         {
-          "label": "先にmobile UIを資金化し、紙formを即時停止する",
+          "label": "先にモバイル画面へ予算を付け、紙の用紙をすぐ廃止する",
           "outcome": "技術だけの局所最適",
           "verdict": "avoid",
-          "explain": "部品遅延とcode拒否が続くため、storeはworkaroundを続けます。"
+          "explain": "部品の遅れとコード拒否が続くため、店舗は回避策を使い続けます。"
         }
       ]
     },
     "d2": {
-      "prompt": "4つのdimensionごとに独立した部署とKPIを設ける案です。採用しますか？",
+      "prompt": "4つの観点ごとに独立した部署とKPIを設ける案です。採用しますか？",
       "choices": [
         {
-          "label": "はい。4つの部署が各自のmetricを最適化する",
-          "outcome": "組織siloを再現",
+          "label": "はい。4つの部署がそれぞれの指標を最適化する",
+          "outcome": "組織の縦割りを再現",
           "verdict": "avoid",
-          "explain": "dimensionは診断の視点であり、別組織ではありません。"
+          "explain": "各観点は診断の視点であり、別々の組織ではありません。"
         },
         {
-          "label": "いいえ。Service Ownerがoutcomeを所有し、4 dimensionでteam横断reviewする",
-          "outcome": "system全体のgovernance",
+          "label": "いいえ。Service Ownerが成果に責任を持ち、4つの観点からチーム横断で見直す",
+          "outcome": "システム全体のガバナンス",
           "verdict": "best",
-          "explain": "securityとspeedなどのtrade-offをtotal valueに照らして明示的に決めます。"
+          "explain": "セキュリティと速度などのトレードオフを、総合的な価値に照らして明示的に判断します。"
         }
       ]
     }
@@ -116,12 +116,12 @@ status: draft
 6. 共有アウトカム指標とレビュー日を備えた、弱いディメンションごとに1つの共同修正を合意します。
 
 ```text
-四次元checkout復旧記録:
-- 組織と人材: ピークシフトに15分の再教育を実施し、シフトごとに店舗triage leadを指名
-- 情報と技術: 技術者向けmobile viewに、直近3件の店舗故障とlive asset IDを表示
-- partnerとsupplier: 12種類の故障コードを統一し、地域hubに予備scannerを事前配置
-- value streamとprocess: ticket triage時に自動起動する単一の受付から部品dispatchまでの流れ
-- 共有アウトカムの証拠: 初回訪問修理率 >= 85%、紙のworkaroundフォーム廃止
+四つの観点で進めるレジ復旧の記録:
+- 組織と人材: 混雑時間帯のシフトに15分の再教育を行い、各シフトの店舗トリアージ責任者を指名
+- 情報と技術: 技術者向けモバイル画面に、直近3件の店舗故障と稼働中の資産IDを表示
+- 提携先と供給業者: 12種類の故障コードを統一し、地域拠点に予備スキャナーを事前配置
+- 価値の流れとプロセス: チケットの振り分け時に自動開始する、受付から部品発送までの単一の流れ
+- 共通成果の証拠: 初回訪問修理率 >= 85%、紙の回避策用紙を廃止
 ```
 
 このレビューは、アプリだけの物語を止めます。各ディメンションが、1つの検証可能な弱さと1つの修正を提供し、すべて初回訪問完了に結び付けられます。その共有アウトカムにより、店舗にキューが残る間にディメンション所有者が勝利を宣言することを防げます。
@@ -141,8 +141,8 @@ status: draft
 - **抵抗について店舗を責めること。** 抵抗は、しばしば実際のディメンションの弱さを報告しています。
 - **ディメンションを別々にレビューすること。** ディメンション間の相互作用が、ほとんどのサービスの失敗を引き起こします。
 
-:::predict security認証を強めてcompliance scoreは100%改善しましたが、rush hourの手動login画面が4つ増え、storeのcheckout queueは2倍になりました。4 dimensionを均衡させた管理ですか？
-いいえ。Information and Technologyのsecurityだけを局所最適化し、PeopleとValue Streamsのoutcomeを損ねています。SSO badge tapなどでsecurityを保ち、忙しい職員へ過度な遅延を転嫁しない設計が必要です。
+:::predict セキュリティ認証を強化してコンプライアンス評価は100%改善しましたが、混雑時に手動ログイン画面が4つ増え、店舗の会計待ち列は2倍になりました。4つの観点の均衡を取った管理ですか？
+いいえ。情報と技術のセキュリティだけを局所的に最適化し、人材と価値の流れの成果を損ねています。SSOバッジのタッチ認証などでセキュリティを保ち、忙しい職員に過度な遅延を負わせない設計が必要です。
 :::
 
 :::exam-lens 試験のポイント
