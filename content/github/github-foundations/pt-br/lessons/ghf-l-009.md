@@ -15,7 +15,6 @@ sources:
   checked: '2026-12-13'
   expect:
   - You can create a new repository on your personal account or any organization where you have sufficient permissions
-  - You can create a new repository on your personal account or any organization where you have sufficient permissions
 - url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
   title: Creating a template repository
   checked: '2026-12-13'
