@@ -119,14 +119,14 @@ Verify the production service account has IAM database login permission, that IA
         {
           "label": "Verify Instance User permission and registration of the production service account as a database user",
           "verdict": "best",
-          "outcome": "The proxy reaches PostgreSQL with TLS. Production login is rejected, but an engineer succeeds. The service account has Cloud SQL Client. What is the next check?: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The login check now targets the production service account.",
           "explain": "The engineer and workload are different principals. Connection permission does not grant IAM database login; check login authorization and engine-specific user registration.",
           "next": "pcdb019-b"
         },
         {
           "label": "Grant the service account broad SELECT privileges",
           "verdict": "avoid",
-          "outcome": "The proxy reaches PostgreSQL with TLS. Production login is rejected, but an engineer succeeds. The service account has Cloud SQL Client. What is the next check?: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "Additional table permissions cannot fix a rejected login.",
           "explain": "The error occurs at login, before SQL object privileges are evaluated. Confirm the service identity and login setup first."
         }
       ]
@@ -137,13 +137,13 @@ Verify the production service account has IAM database login permission, that IA
         {
           "label": "Inspect PostgreSQL grants for the registered service database identity",
           "verdict": "best",
-          "outcome": "IAM login now succeeds, query is denied: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The query denial can be traced to the database grants.",
           "explain": "Successful login proves identity authentication. A query denial is now an engine authorization issue, so grant only the needed database, schema, and object privileges."
         },
         {
           "label": "Grant Cloud SQL Client again at project scope",
           "verdict": "avoid",
-          "outcome": "IAM login now succeeds, query is denied: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "A wider connection grant leaves PostgreSQL object privileges unchanged.",
           "explain": "The connection already succeeds, and project-wide connection permission does not grant PostgreSQL object access. Keep the fix at the database authorization layer."
         }
       ]
