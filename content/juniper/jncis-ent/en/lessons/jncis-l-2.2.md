@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After a failure moved the root bridge to a closet switch and traffic took a slow path, the team must pin the root to the distribution pair, mark server and PC ports as edge ports, and prove the new tree. The ticket also covers a port that keeps receiving BPDUs from an illicit switch, so root protection enters the plan.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,24 @@ Priority 4096 on the distribution switch wins root election against default 3276
 | Edge | rstp interface edge | Immediate forwarding to hosts |
 | Root protect | rstp interface root-protection | Blocks superior BPDU takeover |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Setting priority in non multiples of 4096.** Junos accepts only 4096 increments and rejects other values.
 - **Marking switch to switch links as edge.** Loops can form before BPDUs revoke the status.
 - **Using cost to pick the root bridge.** Cost chooses ports; bridge priority chooses the root.
 - **Enabling root protection on root ports.** Protection belongs on designated ports facing downstream switches.
 - **Skipping the topology change counter.** Repeated changes signal a flapping link, not a stable tree.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Priority is the steering wheel for root election.
 - Use the evidence field that proves the step you changed: Edge means host facing; BPDU arrival revokes it.
 - Reject options that fix the wrong layer when the output points here: Root protect guards the designated side against takeover.
 - Sequence observation, one change, commit, and fresh verification: Guard reactions differ; read the setting, not the label.
+:::
+
+:::predict On the access switch, the intended root remains reachable, but `show spanning-tree bridge` names a closet switch as root; the uplink is forwarding and its cost is lower than the distribution path. Which evidence should guide the first correction?
+Compare the active bridge priorities and path costs on the relevant VLAN before changing port state. The closet can win because its bridge ID is preferred, while a lower-cost path can also explain the selection when priorities are equal. Confirm the root and root port from spanning-tree operational output, then adjust the intended root priority or the path cost that the measured topology identifies. Edge-port settings do not elect the root.
+:::
 
 ## Summary
 

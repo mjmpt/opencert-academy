@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Hosts intermittently receive wrong gateway addresses from a rogue DHCP server on a classroom switch, and ARP poisoning reports follow. The engineer must make real server ports trusted, snoop bindings on access ports, then enforce those bindings with dynamic ARP inspection and source guard. The ticket requires the full chain in Junos statements plus the verification each feature provides.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,24 @@ Marking xe-0/0/0 as the trusted port allows real server replies through the staf
 | DAI | ARP packets | ARP claiming wrong binding |
 | Source guard | IP data packets | Wrong source IP per port |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Trusting access ports by mistake.** Rogue servers then answer freely on those ports.
 - **Enabling DAI before snooping learns.** Empty bindings block legitimate ARP.
 - **Forgetting static hosts without DHCP.** They need static bindings to pass inspection.
 - **Trusting a VLAN but not the physical port path.** Both scopes must agree with the real server location.
 - **Ignoring rate limits on untrusted ports.** Discover floods can still exhaust the switch control plane.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Snooping learns bindings by watching leases.
 - Use the evidence field that proves the step you changed: DAI enforces bindings at ARP time.
 - Reject options that fix the wrong layer when the output points here: Guard polices source IP on data traffic.
 - Sequence observation, one change, commit, and fresh verification: Learn bindings first, enforce second, trust paths first of all.
+:::
+
+:::predict A client binding exists in the snooping table, yet its ARP traffic is rejected after a switch maintenance change; the DHCP server port remains trusted and the client moved to another access port. What binding detail should be checked first?
+Check whether the binding’s interface and VLAN still match the client’s present attachment. A valid IP and MAC pair learned on the former port does not prove that the new port has a usable binding for enforcement. Verify the current DHCP snooping entry and the ARP inspection or source guard decision at the new interface. If the client has not renewed, follow the approved lease renewal process and confirm the refreshed binding before changing trust boundaries.
+:::
 
 ## Summary
 

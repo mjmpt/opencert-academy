@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A branch office reports that two PCs on the same access switch cannot reach each other, while both can reach the file server. The ticket asks the engineer to explain what happens to a frame between the PCs, which Junos components learn, filter, and flood, and why the server path works but the local path fails. The answer must name the bridging components on an EX switch and the operational commands that prove each step, without guessing at cabling first.
+:::
 
 ## What you need to know
 
@@ -72,20 +72,24 @@ The table output lists MAC address, VLAN name, and interface for each learned so
 | Broadcast | ff:ff:ff:ff:ff:ff | Flood within the VLAN |
 | Known but wrong VLAN | MAC learned elsewhere | Flood or drop, never leak across VLANs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Expecting learning to fill destination entries.** The table stores source addresses seen on ingress ports; destinations are found only after their owners have sent traffic.
 - **Flooding across the whole switch.** Flood scope is one VLAN, so a missing entry never sends a frame into another VLAN.
 - **Blaming the table for a dead link.** Error counters and link state come first when a source never appears.
 - **Treating broadcast and unknown unicast as different mechanisms.** Both flood within the VLAN; only the lookup differs.
 - **Reading one port entry as proof for the VLAN.** Confirm membership for every port in the forwarding domain.
+:::
 
-## Exam focus
+:::predict On the access switch, ge-0/0/7 has link up, zero CRC errors, and a learned source MAC in VLAN 30, but the destination is learned only in VLAN 40. Is a trunk native VLAN mismatch the leading cause?
+No. The endpoints are learned in separate forwarding domains, so compare access membership and VLAN mapping across the path first. A native VLAN mismatch is plausible only where untagged traffic crosses a trunk. The evidence currently points to domain separation. Verify each endpoint port and the path’s VLAN mapping before changing trunk behavior.
+:::
 
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Name the Ethernet switching table when the question is where a learned MAC address lives.
 - Use the evidence field that proves the step you changed: Known destination in the same VLAN means one egress port, not flooding.
 - Reject options that fix the wrong layer when the output points here: Flooding is scoped to one VLAN, never to the whole switch.
 - Sequence observation, one change, commit, and fresh verification: Full duplex removes collisions; the VLAN still defines broadcasts.
+:::
 
 ## Summary
 

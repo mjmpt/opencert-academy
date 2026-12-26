@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Hosts in the staff VLAN can reach each other but not the students VLAN or the server VLAN, and the ticket asks whether a switch setting alone can fix it. The engineer must explain why Layer 2 cannot forward between VLANs, show the IRB design that gives each VLAN a Layer 3 interface, and compare that design with routing on a separate router over trunks. The change plan must also keep default gateways consistent for every host in each VLAN.
+:::
 
 ## What you need to know
 
@@ -73,20 +73,71 @@ The l3-interface statements under each VLAN bind irb.10 and irb.20 to the staff 
 | Router on a stick | Router subinterfaces on trunks | Routing capacity on the router |
 | Both ends | IRB plus router uplink | Server VLANs routed locally, rest upstream |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jncis-ent-12b-asymmetric-path",
+  "type": "branch",
+  "title": "Locate asymmetric VLAN evidence",
+  "prompt": "Choose the next evidence-based administrative action at each stage.",
+  "start": "asymmetric",
+  "nodes": {
+    "asymmetric": {
+      "prompt": "Host A and B share VLAN 220. Both MACs are learned there, requests reach B, but replies do not reach A. Select the first discriminating check.",
+      "choices": [
+        {
+          "label": "Change A to VLAN 221 because ping is asymmetric.",
+          "verdict": "avoid",
+          "outcome": "Keep proven VLAN intact",
+          "explain": "Both endpoints are learned in VLAN 220. Moving A would separate hosts further."
+        },
+        {
+          "label": "Check A\u2019s firewall and return path, and establish whether B emits a reply.",
+          "next": "asymmetric-confirm",
+          "verdict": "best",
+          "outcome": "Boundary narrowed",
+          "explain": "The switch evidence supports local Layer 2 delivery. Reply observation separates endpoint filtering from a return-path issue."
+        }
+      ]
+    },
+    "asymmetric-confirm": {
+      "prompt": "A capture shows B sends the reply. Both MACs remain learned in VLAN 220 and links are clean. What next?",
+      "choices": [
+        {
+          "label": "Inspect the routed return path and endpoint policy on A, carrying the capture as evidence.",
+          "verdict": "best",
+          "outcome": "Layer 2 ruled down",
+          "explain": "Reply transmission plus correct local learning makes routing or endpoint policy more plausible than VLAN membership."
+        },
+        {
+          "label": "Move the switch port to another VLAN to force relearning.",
+          "verdict": "avoid",
+          "outcome": "Unjustified membership change",
+          "explain": "Relearning already works in the expected VLAN. A move would discard known-good evidence."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Expecting a VLAN trunk to route by itself.** Trunks carry frames; only a Layer 3 interface routes packets.
 - **Addressing the gateway from another subnet.** Hosts cannot ARP for a gateway outside their broadcast domain.
 - **Forgetting the l3-interface binding.** An addressed IRB that is not bound to the VLAN routes nothing for that VLAN.
 - **Mixing two subnets in one VLAN.** The one gateway rule breaks and troubleshooting doubles.
 - **Blaming routing policy for a Layer 2 gateway fault.** ARP inside the VLAN is the first check.
+:::
 
-## Exam focus
+:::predict Two hosts in one VLAN learn each other’s MAC addresses, yet only one direction of a ping succeeds. Both links are up with clean counters. Is missing VLAN membership the best explanation?
+No. Bidirectional MAC learning in the same VLAN makes a membership omission unlikely. Compare the failing host firewall and return path, and establish whether the destination emits a reply. Keep the switch unchanged until asymmetric evidence identifies a Layer 2 fault.
+:::
 
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Inter VLAN traffic always needs a Layer 3 hop.
 - Use the evidence field that proves the step you changed: Subinterfaces per VLAN on trunks emulate the IRB design.
 - Reject options that fix the wrong layer when the output points here: The gateway must live in the same broadcast domain as the host.
 - Sequence observation, one change, commit, and fresh verification: After the gateway hop, standard routing takes over.
+:::
 
 ## Summary
 

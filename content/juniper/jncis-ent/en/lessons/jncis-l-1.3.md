@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new EX switch must replace a failed access switch before students arrive, and the replacement has to reproduce the VLAN layout exactly. The engineer configures interfaces and VLANs, commits, then verifies membership, link state, and the MAC table before handing over. During verification one classroom port shows no link and another sits in the wrong VLAN, so the ticket requires the standard troubleshooting order rather than random changes.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,24 @@ The two vlans statements create staff on ID 10 and students on ID 20 before any 
 | Link health | show interfaces extensive | Up, no rising CRC errors |
 | Trunk carry list | show interfaces trunk detail | Expected VLANs listed |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Configuring members without defining the VLAN.** The reference resolves, but the ID and domain remain wrong.
 - **Leaving a port in the default mode.** Access and trunk intent must be stated explicitly per port.
 - **Committing without check on a live switch.** A syntax error found by commit check costs nothing; a bad commit costs a window.
 - **Troubleshooting VLANs before link state.** Dead ports explain missing MAC entries without any table work.
 - **Verifying in the configuration session.** Operational commands from a fresh view prove the running state.
+:::
 
-## Exam focus
+:::predict After switch replacement, the classroom uplink is up with zero errors, show vlans lists the expected VLAN, but no classroom source is learned after a test frame. Is the cable the leading explanation?
+No. Link and clean counters lower the probability of a physical fault. Check operational port mode and trunk carry list, then verify the test frame VLAN at the adjacent switch. A locally defined VLAN does not prove that the trunk carries it. Correct membership only if those outputs show a mismatch.
+:::
 
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Mode plus members, always as a pair.
 - Use the evidence field that proves the step you changed: Four commands, four layers, no guessing.
 - Reject options that fix the wrong layer when the output points here: Error counters first when a source will not learn.
 - Sequence observation, one change, commit, and fresh verification: Candidate correctness never proves running correctness.
+:::
 
 ## Summary
 

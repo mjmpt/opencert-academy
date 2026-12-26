@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A provider migration replaces static routes with EBGP on two border routers and IBGP between them, but one session flaps on keepalive expiry and imported routes arrive without the agreed local preference. The engineer must configure groups and neighbours, apply policy at the right borders, and prove session state, received routes, and selected paths in order.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,20 @@ The IBGP loopback local keeps the internal session stable across interface chang
 | Selection | show route protocol bgp detail | Attributes and reasons |
 | Forwarding | show route forwarding-table | Installed next hop |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Debugging policy on a session that will not establish.** Session state is layer one, always.
 - **Attaching import policy to the wrong group level unintentionally.** One neighbour then diverges from the template.
 - **Omitting the final reject term.** Implicit behaviour then differs between routers in an audit.
 - **Forgetting IGP reachability for IBGP next hops.** Routes go inactive with healthy sessions.
 - **Proving selection from the summary count.** Detail attributes and reasons are the receipt.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Group templates, neighbour instances.
 - Use the evidence field that proves the step you changed: Import shapes and tags inbound paths.
 - Reject options that fix the wrong layer when the output points here: Export decides what leaves the router.
 - Sequence observation, one change, commit, and fresh verification: Signature first, config second.
+:::
 
 ## Summary
 
@@ -101,3 +101,55 @@ The IBGP loopback local keeps the internal session stable across interface chang
 - Export policy: Export decides what leaves the router.
 - Route verification: Received, selected, forwarding: three reads.
 - Common configuration faults: Signature first, config second.
+
+:::predict At border R1, show bgp summary reports the provider peer Established, received-routes contains 40 prefixes, but the selected route table lacks 203.0.113.0/24. R2 has the prefix selected. Is session state or export/import policy the first issue to isolate?
+The session is established, so first compare R1’s received route attributes and import-policy result with the selected route details, then inspect export policy only if the route is selected locally but absent at the intended recipient. A healthy session does not prove a route passed policy or became active.
+:::
+
+```oca-lab
+{
+  "id": "jncis-ent-bgp-policy-proof",
+  "type": "branch",
+  "title": "Trace a missing BGP route",
+  "prompt": "At R1 the peer is Established and advertises 40 routes. The required prefix is absent from the selected table. Trace policy evidence before changing the peer.",
+  "start": "evidence-first",
+  "nodes": {
+    "evidence-first": {
+      "prompt": "The received-routes view contains 203.0.113.0/24, while route detail marks it inactive because local preference is 80 and a competing path has 140. What is the next check?",
+      "choices": [
+        {
+          "label": "Inspect the matching import policy term and its attachment on this neighbor, then verify the route detail after a narrowly scoped correction.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "You can trace the lower local preference to an applied term.",
+          "explain": "The route reached the router. Check which import rule sets the value before changing the path selection policy."
+        },
+        {
+          "label": "Restart the BGP peer because an Established session cannot deliver a usable route.",
+          "verdict": "avoid",
+          "outcome": "The reset disrupts a session that already delivered the prefix.",
+          "explain": "The received route proves the peer sent it. A reset would leave the preference comparison unchanged."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "After policy review, the route is selected locally with local preference 160, but R2 still lacks it. What evidence should be checked next?",
+      "choices": [
+        {
+          "label": "Raise the provider hold timer to make R2 learn the route sooner.",
+          "verdict": "avoid",
+          "outcome": "The hold timer changes while the advertisement remains unverified.",
+          "explain": "Hold time governs peer failure detection. It does not determine which selected prefixes R1 exports to R2."
+        },
+        {
+          "label": "Compare R1 export policy and its advertised-routes view for the IBGP neighbor, then verify R2 received and selected views.",
+          "verdict": "best",
+          "outcome": "You establish whether R1 offered the route to R2.",
+          "explain": "If the route appears in the outbound view, check acceptance on R2. Otherwise inspect R1 export rules for this neighbor."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Junos administration exercise. Juniper and Junos are trademarks of Juniper Networks, Inc. OpenCert Academy is not affiliated with or endorsed by Juniper Networks."
+}
+```

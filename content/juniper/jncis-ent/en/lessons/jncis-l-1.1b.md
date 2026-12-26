@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After the branch ticket closes, a second ticket reports hosts that lose connectivity after long idle periods and recover as soon as they send traffic. The engineer must explain MAC aging, check whether static entries or limits are configured for the VLAN, and prove whether the recovery pattern matches table expiry. A related request asks for a permanent entry for a network device that rarely transmits, so the lesson ends with the Junos statements for static MAC addresses and the verification that follows.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,71 @@ The mac-table-aging-time statement controls how long a learned entry survives wi
 | New host blocked, old hosts fine | MAC limit reached | show vlans detail |
 | Traffic to wrong port | Wrong static entry | show ethernet-switching table |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jncis-ent-11b-mac-aging",
+  "type": "branch",
+  "title": "Trace the idle printer MAC",
+  "prompt": "Choose the next evidence-based administrative action at each stage.",
+  "start": "mac-aging",
+  "nodes": {
+    "mac-aging": {
+      "prompt": "The printer entry expires after 300 idle seconds, then returns on its next source frame. No MAC limit violations appear. Which cause fits?",
+      "choices": [
+        {
+          "label": "Treat the interval and relearning as aging evidence, then inspect entry type and timestamp.",
+          "next": "mac-aging-confirm",
+          "verdict": "best",
+          "outcome": "Aging evidence confirmed",
+          "explain": "The interval and source-triggered relearning match learned-entry expiry. A limit would show violations; a static entry would remain."
+        },
+        {
+          "label": "Raise the MAC limit because the printer was absent.",
+          "verdict": "avoid",
+          "outcome": "Unsupported limit change",
+          "explain": "The port reports no violations. The evidence points to timer expiry, not a capacity limit."
+        }
+      ]
+    },
+    "mac-aging-confirm": {
+      "prompt": "The printer must remain reachable while silent and is confirmed fixed to this port. What is the next controlled action?",
+      "choices": [
+        {
+          "label": "Configure a static entry for its verified MAC, VLAN, and interface, then confirm it in the operational table.",
+          "verdict": "best",
+          "outcome": "Static entry verified",
+          "explain": "The fixed location and silent-reachability requirement justify a pin. Verify VLAN and interface to avoid stale misdelivery."
+        },
+        {
+          "label": "Shorten aging so the printer relearns more often.",
+          "verdict": "avoid",
+          "outcome": "Timer opposes requirement",
+          "explain": "Shortening the timer increases expiry and cannot preserve reachability while silent."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Tuning aging before checking the table.** An absent entry has many causes; expiry is only one of them.
 - **Setting a MAC limit below the real host count.** New hosts then fail while old entries mask the fault.
 - **Pinning a static entry to free learning.** A wrong pin misdelivers traffic until someone removes it.
 - **Forgetting the domain scope.** Table behaviour in one VLAN says nothing about another VLAN.
 - **Assuming the table on one switch is global.** Learning is per device and per forwarding domain.
+:::
 
-## Exam focus
+:::predict A silent printer becomes reachable after it sends a frame, then vanishes from the table after five idle minutes. The port has no limit violations and no static entry. Should you pin a static MAC address now?
+No. The interval and immediate relearning fit learned MAC aging. A static pin could conceal the behavior and strand the printer after a move. Verify table timestamps and VLAN first. Consider a static entry only if silent reachability is required and the printer is confirmed fixed to this interface.
+:::
 
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: The forwarding domain is the unit of every Layer 2 decision.
 - Use the evidence field that proves the step you changed: Idle plus recovered on transmit points at aging, not at a dead port.
 - Reject options that fix the wrong layer when the output points here: A limit failure is selective by source, not total by port.
 - Sequence observation, one change, commit, and fresh verification: Never tune aging before proving the entry is absent.
+:::
 
 ## Summary
 

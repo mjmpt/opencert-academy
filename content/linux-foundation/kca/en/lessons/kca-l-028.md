@@ -113,7 +113,7 @@ Before exposing metrics outside the cluster, the administrator records which Pro
           "label": "Expose the metrics endpoint publicly and assume the dashboard aggregate identifies the faulty request.",
           "verdict": "avoid",
           "outcome": "The endpoint is exposed while the slow rule remains unknown.",
-          "explain": "Metrics identify a trend and scope, while Events and rule details provide request-level evidence."
+          "explain": "Making the endpoint public adds exposure without adding the request identity missing from an aggregate. Use the existing restricted scrape path."
         }
       ]
     },
@@ -124,7 +124,7 @@ Before exposing metrics outside the cluster, the administrator records which Pro
           "label": "Default failed API lookups to zero and increase the threshold to stop denials.",
           "verdict": "avoid",
           "outcome": "Lookup failures now appear to be valid zero counts.",
-          "explain": "A failed lookup is not an empty Service list. Confirm permissions and response shape before selecting safe failure behavior."
+          "explain": "Zero means the query succeeded and returned no matching Services. A failed request establishes no count, so changing the threshold would mask the dependency error."
         },
         {
           "label": "Verify the exact API response and Kyverno read permissions, then test timeout and authorization failure behavior with a controlled request.",

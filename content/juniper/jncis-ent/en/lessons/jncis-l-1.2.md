@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A classroom building needs separate VLANs for student PCs, staff PCs, and telephones, with phone traffic kept apart from data on the same wall ports. The engineer must decide which ports are access and which are trunks, where tags appear and disappear, what untagged traffic means on a trunk, and how a telephone passes voice frames while the attached PC uses data. The ticket ends with Junos interface statements for access, trunk, native, and voice VLAN roles.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,24 @@ The access statements put ge-0/0/10 in a single VLAN, staff, so the attached PC 
 | Trunk native VLAN | The untagged member | None for native frames |
 | Access with voice | Data untagged, voice tagged | Phone adds voice tag |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Calling every uplink a trunk by habit.** A trunk must list its member VLANs; unlisted VLANs do not cross.
 - **Mismatching native VLAN between trunk ends.** Untagged frames then land in different VLANs at each side.
 - **Using reserved IDs 0 or 4095.** Junos reserves both, and commits that try them fail.
 - **Putting a voice phone in the data VLAN.** Calls then share the data broadcast domain and its policies.
 - **Forgetting the vlans definition.** Members can name a VLAN that still needs its vlan-id statement.
+:::
 
-## Exam focus
+:::predict A host reaches its gateway but not a remote subnet. Its gateway ARP entry is complete and the switch learns the host MAC in the expected VLAN. Should you replace the host VLAN configuration?
+No. Gateway ARP and correct local MAC learning show that the access VLAN and local Layer 2 path work. Investigate the gateway route or upstream policy next. Verify gateway interface and route state before changing the port; a VLAN change would destroy evidence that currently works.
+:::
 
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Access means one VLAN and no tag on the wire to the host.
 - Use the evidence field that proves the step you changed: IDs 1 to 4094 are assignable; 0 and 4095 are reserved.
 - Reject options that fix the wrong layer when the output points here: Native means untagged on that trunk, and both ends must match.
 - Sequence observation, one change, commit, and fresh verification: Members joins the unit; the vlans hierarchy defines the VLAN.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The branch ticket from the concepts lesson now becomes a change window: install the static and aggregate routes, add a conditionally generated default, turn on equal cost load balancing for the data centre prefixes, and steer backup traffic through a forwarding instance. The engineer must sequence configuration, commit, and verification so each feature can be proved on its own before the next one lands.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,24 @@ The generated default is the subtle piece: route-filter 0.0.0.0/0 exact matches 
 | Load balancing | forwarding-table export | show route forwarding-table |
 | FBF | instance plus filter input | show firewall filter counters |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Generating a default with a matching policy that always accepts.** The generated route then never tracks state.
 - **Matching orlonger where exact is required.** A near default prefix then triggers a full default.
 - **Proving load balancing in the routing table.** Equal routes there are normal; the unilist is the proof.
 - **Steering before the forwarding instance resolves.** Packets move tables and then drop.
 - **Skipping commit check on policy names.** A typo silently leaves the old behaviour running.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Configure the route, then prove it active.
 - Use the evidence field that proves the step you changed: Check summaries against martians before commit.
 - Reject options that fix the wrong layer when the output points here: Export policy programs the forwarding table.
 - Sequence observation, one change, commit, and fresh verification: Active first, installed second, steered third.
+:::
+
+:::predict On the change window, show route lists both equal-cost next hops for 203.0.113.0/24, but show route forwarding-table shows one next hop and the user still exits through the primary circuit. Which layer should you inspect next, and what output proves the load-balance policy took effect?
+Inspect the forwarding-table export policy attachment and the forwarding entry for 203.0.113.0/24. Confirm the policy is attached under routing-options forwarding-table export, then check whether the installed entry is a unilist containing both resolved next hops. The routing table already proves equal-cost candidates exist; changing route metrics before checking the forwarding-table export would target the wrong layer.
+:::
 
 ## Summary
 

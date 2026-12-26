@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A provider migration moves two routers from OSPF to IS-IS and one new router reaches Level 2 neighbours but its Level 1 area stays empty, while redistributed static routes appear with unexpected metrics. The engineer must configure levels per interface, verify adjacencies and databases per level, and apply export policy for redistributed routes without flooding the backbone.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,71 @@ The metric statement sets the Level 1 and Level 2 circuit metric for prefixes ad
 | Database | show isis database | LSPs at both levels as designed |
 | Route | show route protocol isis | Level and metric as expected |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Leaving the default levels on every interface.** Backbone links then form unintended Level 1 adjacencies.
 - **Reusing a system ID.** Duplicate IDs corrupt LSP identity across the level.
 - **Exporting all protocols by default term.** Static and other routes flood without a restrictive match.
 - **Comparing databases across levels as one view.** L1 and L2 LSDBs are separate by design.
 - **Tuning metrics for a missing adjacency.** Identity and level faults must clear first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Level per interface is the design statement.
 - Use the evidence field that proves the step you changed: Database per level is the flooding proof.
 - Reject options that fix the wrong layer when the output points here: Metric plus level tags the installed route.
 - Sequence observation, one change, commit, and fresh verification: NET to forwarding, level by level.
+:::
+
+:::predict The Level 2 database contains the expected LSP and prefix, but show route protocol isis has no installed route. The adjacency is Up. Which layer is the leading next check?
+Check route selection and policy for the prefix, including whether the route is eligible at this level and whether a competing route wins. An Up adjacency and an LSP show that control-plane exchange succeeded. They do not prove installation. Changing circuit metric before reading the inactive-route reason risks changing path preference without addressing a policy or eligibility block.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "jncis-ent-6-2-isis-level-route-check",
+  "title": "Separate IS-IS flooding from route installation",
+  "prompt": "Use level-specific adjacency, database, and route evidence to isolate the failed dependency.",
+  "start": "level",
+  "nodes": {
+    "level": {
+      "prompt": "A new border router is Up with a neighbor at Level 2. The requested area prefix is absent from its Level 1 database. What should the operator inspect next?",
+      "choices": [
+        {
+          "label": "Check the Level 1 adjacency, interface level configuration, and Level 1 database on the intended area link.",
+          "next": "policy",
+          "verdict": "best",
+          "outcome": "The check follows the missing prefix to its own IS-IS level",
+          "explain": "Level 2 Up proves backbone exchange only. The absent Level 1 prefix calls for Level 1 interface and database evidence before any policy or metric conclusion."
+        },
+        {
+          "label": "Increase the Level 2 metric until the area prefix becomes preferred.",
+          "verdict": "avoid",
+          "outcome": "A path metric change cannot create missing Level 1 flooding evidence",
+          "explain": "The prefix is absent from the Level 1 database, so route preference is premature. Verify the intended Level 1 adjacency and flooding first."
+        }
+      ]
+    },
+    "policy": {
+      "prompt": "The prefix is now present in the Level 1 database, but the route table marks it inactive because another protocol has a preferred route. What is the safe next step?",
+      "choices": [
+        {
+          "label": "Review the inactive reason and intended route preference with the change owner, then verify route selection and forwarding after approval.",
+          "verdict": "best",
+          "outcome": "The remaining issue is treated as route selection",
+          "explain": "The database now proves the prefix was flooded at Level 1. The inactive reason points to competition at installation, so preserve the evidence and handle preference under the approved routing design."
+        },
+        {
+          "label": "Disable the interface circuit level and re-enable it to rebuild the whole IS-IS database.",
+          "verdict": "avoid",
+          "outcome": "A disruptive adjacency reset does not address the competing route",
+          "explain": "The prefix is already present in the correct database. Resetting the level would interrupt a functioning adjacency while leaving route preference unchanged."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

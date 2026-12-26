@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Security review finds three access layer gaps: a port that accepts unlimited MAC addresses, an uplink between buildings with no link encryption, and broadcast storms from a faulty network card. The engineer must limit learned MACs per port with a violation action, describe what MACsec does and does not protect, and set storm control thresholds that drop excess broadcast while sparing normal traffic.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,24 @@ The switch-options statements cap ge-0/0/5.0 at three learned MAC addresses, eno
 | Wiretap on uplink | MACsec | security macsec connectivity-association |
 | Broadcast storm | Storm control | storm-control-profiles |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Setting MAC limits below phone plus PC counts.** A phone bridge carries two MACs on one port by design.
 - **Expecting MACsec to encrypt routed paths end to end.** Protection ends at each link hop.
 - **Skipping the MTU check for MACsec.** Oversized frames drop silently on the secured link.
 - **Setting storm levels without baselines.** Legitimate broadcast bursts then drop as false positives.
 - **Using shutdown on server ports casually.** One violation then takes a production host offline.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Limit plus action plus retention form the port security set.
 - Use the evidence field that proves the step you changed: MACsec protects the link hop, not end to end paths.
 - Reject options that fix the wrong layer when the output points here: Both ends, matching keys, MTU checked first.
 - Sequence observation, one change, commit, and fresh verification: Measure first, then profile, then attach.
+:::
+
+:::predict An access port reports a MAC limit violation immediately after a desk phone and its attached workstation return from a move; the learned table shows two expected addresses and one stale address from yesterday. Is the limit itself the leading fault?
+The evidence points first to stale learned state or a port design that legitimately carries both phone and workstation MAC addresses. Compare the configured limit and violation action with the approved endpoint topology, then inspect current learned entries and aging behavior. Clear or age out the stale entry only through the supported operational process. Raise the limit only if the documented port role requires it; a blanket increase would hide unexpected devices.
+:::
 
 ## Summary
 

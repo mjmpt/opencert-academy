@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A campus access layer keeps losing gateway and uplink connectivity during single link and device failures, and the team must choose among LAG bundles, redundant trunk groups, virtual chassis stacking, VRRP for gateways, and BFD for fast detection. The ticket asks what each mechanism protects, at which layer it acts, and what it cannot do for the other layers.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,20 @@ The ae0 interface is the logical link every VLAN and routing statement reference
 | VRRP | Gateway router failure | Advertisements stop |
 | BFD | Neighbour failure | Missed control packets |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Bundling links of different speeds.** LACP membership then refuses or degrades the bundle.
 - **Using RTG where LAG fits.** Takeover speed and capacity differ by design.
 - **Expecting VRRP to protect routed uplinks.** VRRP protects the host gateway role only.
 - **Running BFD with mismatched intervals.** Detection time is interval times multiplier on both ends.
 - **Configuring LAG on one side only.** Static versus LACP mismatch leaves members suspended.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: LAG protects links; LACP negotiates members.
 - Use the evidence field that proves the step you changed: VC presents many switches as one logical switch.
 - Reject options that fix the wrong layer when the output points here: VRRP hands the gateway between routers.
 - Sequence observation, one change, commit, and fresh verification: One failure, one mechanism, one layer.
+:::
 
 ## Summary
 
@@ -110,3 +110,7 @@ The ae0 interface is the logical link every VLAN and routing statement reference
 - VRRP: VRRP hands the gateway between routers.
 - BFD: BFD detects failure fast; protocols react.
 - Layer discipline: One failure, one mechanism, one layer.
+
+:::predict A campus switch reports ae2 up, but LACP shows one member collecting and distributing while the other is detached. Hosts also report intermittent gateway loss. What is proved, what remains unproved, and which layer should be checked before changing VRRP priority?
+The logical bundle is up, but both members are not proven active. Check member speed, physical state, and LACP partner/key agreement first. Then inspect VRRP master and tracking state. Changing priority cannot repair a detached LAG member or demonstrate that the gateway path is healthy.
+:::

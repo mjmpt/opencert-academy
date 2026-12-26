@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A campus with forty VLANs runs one spanning tree for all VLANs and load balancing is poor, while a partner site still runs classic STP on old switches. The engineer must compare RSTP, MSTP, and VSTP for this design, explain what each timer controls, and recommend a variant that keeps legacy neighbours working without slowing the whole tree.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,24 @@ Point to point mode enables the proposal agreement handshake so alternate ports 
 | VSTP | One per VLAN | Per VLAN load balancing |
 | MSTP | Mapped instances per region | Scales many VLANs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Running VSTP for hundreds of VLANs.** Instance churn and CPU load grow with VLAN count.
 - **Mismatching MSTP region settings.** Name, revision, or mapping differences split one region into separate bridges.
 - **Lowering hello time to fix convergence.** Detection improves slightly while BPDU load rises on every link.
 - **Forgetting force version for legacy bridges.** Classic neighbours then slow the ports they touch.
 - **Expecting RSTP to balance VLANs.** One instance means one active path set for all VLANs.
+:::
 
-## Exam focus
+:::predict Forty VLANs share one RSTP tree and use the same blocked uplink. Only the partner link shows timer-based recovery; other links recover rapidly. Should you lower hello time across campus?
+No. A slow partner link fits classic STP compatibility there, while a shared blocked uplink follows from one RSTP instance. Lowering hello globally adds BPDU load and does not provide per-VLAN path selection. Inspect migration and instance scope, then choose a compatible design and verify each relevant port before timer changes.
+:::
 
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: STP means compatibility mode; timers dominate convergence.
 - Use the evidence field that proves the step you changed: VSTP balances by VLAN at the cost of instance count.
 - Reject options that fix the wrong layer when the output points here: Region members must match name, revision, and VLAN mapping.
 - Sequence observation, one change, commit, and fresh verification: Match the variant to VLAN count and balancing needs.
+:::
 
 ## Summary
 

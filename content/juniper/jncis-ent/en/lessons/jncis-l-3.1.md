@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A user plugs a small switch into a classroom port and the tree reconverges around the new device, displacing the intended root. Separately a port with a cable loop keeps the CPU busy with BPDUs. The engineer must deploy the Junos protection statements that block or disable affected ports and explain what each reaction means for monitoring.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,72 @@ The bpdu-block-on-edge statement under rstp makes every edge port disable on BPD
 | BPDU block on edge | Any BPDU on edge port | Port disabled |
 | Loop protection | Own BPDU returns on same port | Ports disabled, event logged |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Root protecting a root port.** The real root path then blocks itself.
 - **Leaving loop protection timeouts at defaults unknowingly.** Ports may re-enable into the same loop.
 - **Expecting BPDU block to catch loops by itself.** Loop protection watches for returned BPDUs, a different trigger.
 - **Clearing disabled ports before removing the cause.** The fault returns immediately and evidence is lost.
 - **Placing edge mode on switch links.** BPDU block then disables real infrastructure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Edge BPDU handling is a policy choice, not a default to assume.
 - Use the evidence field that proves the step you changed: Own BPDU returning means disable and alarm.
 - Reject options that fix the wrong layer when the output points here: Match reaction to threat: takeover, violation, or loop.
 - Sequence observation, one change, commit, and fresh verification: Place protection where the threat faces, never toward the root.
+:::
+
+```oca-lab
+{
+  "id": "jncis-ent-31-edge-bpdu-branch",
+  "type": "branch",
+  "title": "Restore a protected classroom edge",
+  "prompt": "Use the event record and interface role to choose a safe response.",
+  "start": "event",
+  "nodes": {
+    "event": {
+      "prompt": "An access port marked as an edge port enters its BPDU protection disabled state after a small switch is connected. Logs confirm received BPDUs. What is the next administrative action?",
+      "choices": [
+        {
+          "label": "Check the endpoint inventory and port role, then keep the port protected until an unauthorized bridge is removed or an approved downstream design is confirmed.",
+          "next": "restore",
+          "verdict": "best",
+          "outcome": "The BPDU event is handled against the documented port role",
+          "explain": "The log and disabled state establish the trigger. Checking the approved attachment distinguishes an accidental bridge from an authorized design before service is restored."
+        },
+        {
+          "label": "Disable BPDU protection on all classroom ports so that the connected switch can negotiate freely.",
+          "verdict": "avoid",
+          "outcome": "The protection boundary is removed without identifying the device",
+          "explain": "A broad change discards the evidence from the affected port and exposes other edge ports to the same topology change. Resolve this attachment on its own interface."
+        }
+      ]
+    },
+    "restore": {
+      "prompt": "Inventory confirms the device was an unauthorized desk switch. It has been disconnected, and the port is still administratively disabled by the protection event. How should the team return the endpoint port to service?",
+      "choices": [
+        {
+          "label": "Leave the unauthorized switch connected and repeatedly clear the interface state until it stays up.",
+          "verdict": "avoid",
+          "outcome": "The triggering topology remains in place",
+          "explain": "Resetting a protection state does not correct a device that continues sending BPDUs. The port can immediately retrigger and destabilize service."
+        },
+        {
+          "label": "Follow the platform’s documented recovery procedure for the disabled interface, verify the expected edge and protection configuration, then monitor for a clean link-up without BPDUs.",
+          "verdict": "best",
+          "outcome": "Recovery follows cause removal and confirms the edge condition",
+          "explain": "Removing the source addresses the observed trigger. A controlled recovery and fresh operational check establish that the edge is stable while protection remains enabled."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Junos administration exercise. Juniper Networks and Junos are trademarks of Juniper Networks, Inc. OpenCert Academy is not affiliated with or endorsed by Juniper Networks."
+}
+```
+
+:::predict A classroom edge interface configured for BPDU protection is disabled after a newly attached device sends BPDUs; the port log records the protection event, while the distribution root and other access ports remain stable. What should the administrator verify before restoring service?
+Treat the received BPDU and protection event as evidence that the endpoint side is behaving as a bridge, not as an ordinary host. Confirm the interface role, attachment inventory, and whether an approved downstream switch is expected. If no bridge is authorized, leave the protection in place and remove or replace the device. Restore the port only after the cause is resolved and the expected edge configuration is confirmed.
+:::
 
 ## Summary
 

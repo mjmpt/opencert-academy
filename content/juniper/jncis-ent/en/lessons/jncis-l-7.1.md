@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two enterprise networks exchange routes over two provider links and the engineer must explain why BGP replaced a static route design, what each BGP message does during session setup and steady state, and how IBGP inside the enterprise differs from EBGP toward providers in header, TTL, next hop, and policy handling.
+:::
 
 ## What you need to know
 
@@ -77,20 +77,24 @@ The local-address statement on the IBGP group pins the TCP source to the stable 
 | Typical TTL | 255 with IGP paths | 1 on direct links |
 | Next hop | Border or policy value | Peer link address by default |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Debating attributes on an Idle session.** TCP, AS, and authentication faults clear first.
 - **Expecting IBGP to change AS_PATH.** Only the EBGP border prepends the local AS.
 - **Forgetting next hop reachability inside the AS.** IBGP routes without IGP paths to next hops stay inactive.
 - **Using interface addresses for IBGP locals.** Loopback locals survive link changes.
 - **Confusing hold time with keepalive interval.** Keepalives run at a third of the negotiated hold.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: TCP 179 carries path vectors between ASs.
 - Use the evidence field that proves the step you changed: Attributes carry the path decision data.
 - Reject options that fix the wrong layer when the output points here: IBGP preserves path inside one AS.
 - Sequence observation, one change, commit, and fresh verification: Hold time is negotiated; keepalives sustain it.
+:::
+
+:::predict A provider BGP session is Established and receives the expected prefix, but the enterprise route remains inactive because its next hop cannot be resolved. Should you reset the BGP session?
+No. Preserve the established session and investigate next-hop reachability in the local routing table, then verify the route becomes active and is installed in forwarding. Established state and a received prefix prove session and UPDATE exchange, while unresolved next hop blocks route usability at a later layer. A reset would repeat healthy session setup without restoring the missing reachability.
+:::
 
 ## Summary
 

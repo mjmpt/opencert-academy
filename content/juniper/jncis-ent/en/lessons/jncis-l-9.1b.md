@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A dual Routing Engine router must survive control plane restarts and software upgrades without dropping forwarding or renegotiating every adjacency, and the team debates graceful restart against GRES with NSR and NSB. The ticket asks what each mechanism preserves, what helpers or backup state it needs, and how unified ISSU uses them during upgrade.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,20 @@ GRES alone would preserve kernel and forwarding state but let adjacencies renego
 | GRES plus NSR | No, both engines run rpd | No |
 | GRES plus NSB | No, Layer 2 both engines | No |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Enabling GRES and calling adjacencies protected.** GRES alone preserves forwarding, not sessions.
 - **Mixing graceful restart and NSR for one protocol.** Commit rejects it and the models conflict.
 - **Upgrading without switchover readiness checks.** ISSU windows fail on unverified backup state.
 - **Expecting graceful restart without helper neighbours.** Standard adjacency loss follows.
 - **Forgetting NSB for Layer 2 on switches.** STP reconverges after switchover without it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Restart with helpers; forwarding preserved.
 - Use the evidence field that proves the step you changed: NSR keeps adjacencies alive on the backup RE.
 - Reject options that fix the wrong layer when the output points here: NSB is NSR for Layer 2 protocols.
 - Sequence observation, one change, commit, and fresh verification: Model per protocol, never mixed blindly.
+:::
 
 ## Summary
 
@@ -103,3 +103,55 @@ GRES alone would preserve kernel and forwarding state but let adjacencies renego
 - NSB: NSB is NSR for Layer 2 protocols.
 - Unified ISSU and NSSU: ISSU upgrades without dropping the control plane.
 - Choosing mechanisms: Model per protocol, never mixed blindly.
+
+:::predict During a planned Routing Engine switchover, show system switchover reports GRES ready but NSR not ready; BGP remains established before the operation. Does the evidence support claiming adjacency continuity after switchover?
+No. GRES readiness supports forwarding and system state transfer, but the explicit NSR not-ready status leaves protocol adjacency continuity unproven. Hold the change, inspect synchronization and NSR readiness, and repeat the same status check before proceeding.
+:::
+
+```oca-lab
+{
+  "id": "jncis-ent-redundancy-readiness",
+  "type": "branch",
+  "title": "Prove control-plane readiness",
+  "prompt": "A planned dual Routing Engine upgrade requires forwarding continuity and protocol adjacency continuity. Review the readiness evidence before the window.",
+  "start": "evidence-first",
+  "nodes": {
+    "evidence-first": {
+      "prompt": "show system switchover reports GRES ready and NSR not ready. Which conclusion belongs in the change record?",
+      "choices": [
+        {
+          "label": "Declare the router fully ready because GRES covers both forwarding and protocol sessions.",
+          "verdict": "avoid",
+          "outcome": "The plan assumes continuity the device has not reported.",
+          "explain": "NSR is still unready. A green GRES indication alone cannot establish that the backup can maintain the adjacencies."
+        },
+        {
+          "label": "Forwarding state readiness is indicated, but adjacency continuity is not established. Defer the upgrade and investigate NSR synchronization.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "The change record identifies the routing-state gap.",
+          "explain": "Forwarding readiness and replication of protocol state are separate checks. Wait for the routing state to synchronize."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "After the synchronization issue is corrected, GRES and NSR both report ready. What should the operator verify next before starting the upgrade sequence?",
+      "choices": [
+        {
+          "label": "Enable graceful restart for every protocol without checking current NSR configuration.",
+          "verdict": "avoid",
+          "outcome": "The change introduces unreviewed protocol behavior.",
+          "explain": "Graceful restart depends on peer support and timer behavior. Enabling it indiscriminately changes the tested design."
+        },
+        {
+          "label": "Check platform and release compatibility plus the documented ISSU prerequisites, then capture fresh readiness output in the approved window.",
+          "verdict": "best",
+          "outcome": "You can decide whether this release pair supports the planned upgrade.",
+          "explain": "Runtime readiness covers the current system. Check the hardware, upgrade path, and feature restrictions for the target release as well."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Junos administration exercise. Juniper and Junos are trademarks of Juniper Networks, Inc. OpenCert Academy is not affiliated with or endorsed by Juniper Networks."
+}
+```

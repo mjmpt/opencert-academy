@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A provider runs IS-IS as its only IGP and a new router forms no adjacency while a Level 1 router unexpectedly routes through a Level 1 neighbour instead of its Level 2 border router. The ticket asks the engineer to explain IS-IS PDUs and TLVs, how adjacencies differ from OSPF neighbours, what Level 1, Level 2 and Level 1-2 routers do, and how the DIS and metrics shape the path.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,24 @@ The NET structure matters more than its exact digits: area address 49.0001 group
 | Inter level | Default via L1-2 | Summaries from L1-2 |
 | Hello circuit | L1 or L1-2 | L2 only |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Configuring IS-IS without a NET.** Adjacencies cannot form without area and system ID identity.
 - **Leaving both levels on a backbone interface by default.** Unintended Level 1 adjacencies leak area topology.
 - **Reading one LSDB as the whole protocol.** Level 1 and Level 2 databases are separate views.
 - **Expecting OSPF style DR timers.** DIS election uses priority then system ID, on broadcast circuits only.
 - **Debugging metrics before levels.** A route absent at Level 1 is normal, not a metric fault.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: One LSDB per level per router.
 - Use the evidence field that proves the step you changed: TLVs carry the payload PDUs deliver.
 - Reject options that fix the wrong layer when the output points here: Level matching decides adjacency.
 - Sequence observation, one change, commit, and fresh verification: DIS by priority then system ID; metric sums on path.
+:::
+
+:::predict Two routers show a Full IS-IS adjacency at Level 2. A technician claims this proves the Level 1 area route is flooded too. Which command evidence resolves the claim?
+Inspect the Level 1 adjacency and Level 1 database separately, then check the Level 1 route table. A Full Level 2 adjacency proves only Level 2 connectivity and database exchange. The separate level views determine whether the area route is present and installed; a Level 2 state alone cannot establish Level 1 reachability.
+:::
 
 ## Summary
 

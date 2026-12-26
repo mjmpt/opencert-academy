@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The security team wants switch ports to drop frames from a rogue device range before they flood the VLAN, without adding a firewall appliance. The engineer must explain where Layer 2 filters run in Junos, which fields a filter can match, and how input versus output placement changes what the filter sees. The lesson ends with a working filter and its attachment to a VLAN.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,72 @@ The filter defines one term matching the rogue source MAC address and discarding
 | VLAN output | Whole VLAN leaving | Egress control per domain |
 | inet on IRB | Routed packets | IP policy after routing |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Writing IP matches in an ethernet-switching filter.** Layer 2 filters see MAC and EtherType fields only.
 - **Attaching to the wrong direction.** Input judges arriving frames; output judges leaving frames.
 - **Omitting a default term and guessing.** Implicit forwarding then surprises during audits.
 - **Expecting discard to log.** Logging needs an explicit action or counter review.
 - **Applying a VLAN filter to fix one port.** Interface attachment narrows the scope correctly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Direction plus attachment point define scope.
 - Use the evidence field that proves the step you changed: MAC and EtherType for Layer 2 filters; IP fields need inet filters.
 - Reject options that fix the wrong layer when the output points here: Discard is silent by default; counters make it visible.
 - Sequence observation, one change, commit, and fresh verification: Match the family to the fields the policy needs.
+:::
+
+```oca-lab
+{
+  "id": "jncis-ent-32-filter-counter-branch",
+  "type": "branch",
+  "title": "Trace the Layer 2 filter path",
+  "prompt": "Use the attachment and packet evidence to isolate the filter behavior.",
+  "start": "counter",
+  "nodes": {
+    "counter": {
+      "prompt": "An ingress filter counter rises, but a prohibited frame is seen at egress. The capture has a VLAN and timestamp. What should be compared first?",
+      "choices": [
+        {
+          "label": "Match the capture’s VLAN, addresses, ingress interface, and timestamp to the exact attached filter instance, then inspect term order and actions.",
+          "next": "path",
+          "verdict": "best",
+          "outcome": "Counter evidence is tied to the captured frame path",
+          "explain": "A nonzero counter only proves that some traffic matched that filter instance. Correlation establishes whether the captured frame entered there and whether an earlier term determined its disposition."
+        },
+        {
+          "label": "Treat the counter as proof that the captured frame was dropped and remove the egress interface from the VLAN.",
+          "verdict": "avoid",
+          "outcome": "A broad topology change is proposed without matching the frame",
+          "explain": "The counter may reflect a different packet or attachment. Removing VLAN membership changes service scope without identifying where this frame was filtered."
+        }
+      ]
+    },
+    "path": {
+      "prompt": "The capture’s frame entered through a different member interface from the one carrying the counted filter. What is the useful next check?",
+      "choices": [
+        {
+          "label": "Add a duplicate deny term to the filter with the rising counter and assume it covers every member.",
+          "verdict": "avoid",
+          "outcome": "The observed attachment mismatch remains unresolved",
+          "explain": "Duplicating a term at the wrong attachment leaves the actual ingress path unchanged and can create misleading counters."
+        },
+        {
+          "label": "Inspect the filter attachment and counters on the actual ingress member and verify whether the VLAN-level policy applies on that platform and configuration.",
+          "verdict": "best",
+          "outcome": "The unfiltered ingress path is investigated directly",
+          "explain": "The attachment point determines what traffic the filter sees. Evidence from another member cannot establish policy enforcement on this path."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Junos administration exercise. Juniper Networks and Junos are trademarks of Juniper Networks, Inc. OpenCert Academy is not affiliated with or endorsed by Juniper Networks."
+}
+```
+
+:::predict A Layer 2 filter counter increments on ingress for the intended VLAN, but the prohibited frame still appears at an egress capture on a different member interface. What should the engineer establish next?
+First verify that the counter belongs to the exact filter instance attached to the ingress interface or VLAN carrying the captured frame, and inspect term order and terminal actions. A counter proves a match at that attachment, not that every frame in the capture matched or that a later path uses the same filter. Correlate source, destination, VLAN, and timestamp, then check whether the frame was already switched before the filter point or entered through another interface.
+:::
 
 ## Summary
 
