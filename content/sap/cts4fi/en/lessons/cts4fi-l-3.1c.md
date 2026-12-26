@@ -22,9 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Payments arrive with short payments, bank charges netted off, and duplicate payment references. Clearing must match invoices to payments while parking differences as residual items or difference documents within tolerance limits. The AP accountant clears open items methodically so vendor balances tell the truth. Clearing competence closes the AP lifecycle.
+:::
+
+:::predict A 10,000.00 invoice has a 9,840.00 payment and 160.00 still open. Which records distinguish an allowed discount from a short payment?
+Inspect invoice terms, payment date, clearing document, difference posting, and remaining vendor item. A supported discount matches terms and date; a residual remains subject to investigation.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,66 @@ Account clearing offsets existing payment documents against selected open items 
 | Difference posting | Short amount present | Charges and deductions |
 | Reset clearing | Wrong allocation made | Auditable correction |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Force clearing unbalanced items.** Differences hide in vendor balances. Post them explicitly.
 - **Ignoring tolerance excess.** Automation limits exist for protection. Handle exceptions manually.
 - **Deleting wrong clearings.** History must survive. Reset through reversals.
 - **Clearing without item selection proof.** Wrong invoices close. Verify selections.
 - **Residual items without reasons.** Auditors reopen mysteries later. Document deductions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Clear open items by account clearing and post with clearing.
 - Post payment differences within tolerance rules.
 - Reset clearings for auditable corrections.
 - Verify vendor balances reach true zero states.
+:::
+
+```oca-lab
+{
+  "id": "sapcts4fi-3-1c-branch",
+  "type": "branch",
+  "title": "Investigate a short payment",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A 10,000.00 invoice has a 9,840.00 payment and 160.00 still open. Which records distinguish an allowed discount from a short payment?",
+      "choices": [
+        {
+          "label": "Write off 160.00 because it is small.",
+          "verdict": "avoid",
+          "outcome": "The open amount has been classified before checking eligibility.",
+          "explain": "A small difference still needs support and approved treatment."
+        },
+        {
+          "label": "Compare payment date and terms, then inspect clearing and residual status.",
+          "verdict": "best",
+          "outcome": "The reviewer can compare the actual payment date with the discount window.",
+          "explain": "Terms and the clearing record establish entitlement and settlement.",
+          "next": "resolve"
+        }
+      ]
+    },
+    "resolve": {
+      "prompt": "The customer paid after the discount deadline. No exception is approved. How should the analyst handle the outstanding 160.00?",
+      "choices": [
+        {
+          "label": "Keep it open for follow-up and link the invoice, payment date and terms.",
+          "verdict": "best",
+          "outcome": "Collections can trace the remaining balance.",
+          "explain": "The late payment does not establish entitlement to a discount. Any adjustment needs its own authority."
+        },
+        {
+          "label": "Clear the difference as a discount because the payment was close to the total.",
+          "verdict": "avoid",
+          "outcome": "The customer balance is reduced without supporting terms.",
+          "explain": "The size of the difference does not extend the discount window."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

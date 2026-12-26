@@ -22,9 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Sales invoices flow from billing while the AR accountant also posts manual debit memos. Customers dispute two invoices and payment behaviour varies. The consultant posts customer invoices accurately, traces open items, and understands reconciliation from the customer side. AR processes mirror AP mechanics with customer specific consequences for credit and collections.
+:::
+
+:::predict An invoice, credit memo, payment, and unrelated debit memo share a customer account. What document relationships establish which items may be cleared?
+Compare customer, company code, references, amounts, delivery evidence, and clearing relationships. A coincidental net amount does not support clearing.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,20 @@ Integrated posting shows billing proposed lines requiring review before save. Ma
 | Credit memo | Negative receivable document | Link to original business |
 | Open item list | Ageing by due date | Collections prioritisation |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Unreviewed billing proposals.** Interface errors become receivables. Inspect lines.
 - **Customer masters incomplete.** Terms and dunning fail downstream. Complete setup first.
 - **Corrections as edits.** History breaks. Post linked credit memos.
 - **Ageing lists never reviewed.** Overdue exposure hides. Work ageing weekly.
 - **Credit exposure ignored at invoicing.** Receivables grow beyond limits. Check credit data.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Post customer invoices integrated and manual.
 - Maintain customer master terms and assignments.
 - Manage open items through ageing views.
 - Post linked credit memos for corrections.
+:::
 
 ## Summary
 

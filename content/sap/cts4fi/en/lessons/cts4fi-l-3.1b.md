@@ -22,9 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A vendor grants two percent discount for payment within ten days, net thirty otherwise. AP pays on day twenty routinely and finance wonders where discounts went. The consultant reviews payment terms configuration, due date calculation, discount scales, and tolerance days so payment runs exploit windows deliberately. Terms discipline converts AP from paying invoices to managing liquidity.
+:::
+
+:::predict The baseline date is 2 April with a ten-day discount window. A proposal dated 15 April offers no discount. Which posted term, date, and proposal fields establish whether this is correct?
+Compare the posted invoice term and baseline date with the approved supplier term, then inspect the proposal date and calculated discount window.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,20 @@ Terms stamp verification starts in master data and lands on invoice open items. 
 | Tolerance days | Grace overrun handling | Late or premature payments |
 | Baseline date | Count start point | Systematic date shift |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Master data terms left stale.** Every invoice inherits errors. Audit vendor terms periodically.
 - **Ignoring discount windows.** Percentage leakage compounds at volume. Model outcomes.
 - **Zero tolerance pedantry.** Partner relations and disputes follow. Set negotiated grace.
 - **Editing posted terms casually.** Corrections need proper documents. Respect posting integrity.
 - **Due dates never traced.** Liquidity reports inherit garbage. Display open item dates.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure payment terms and discount scales.
 - Apply tolerance days for payment grace.
 - Trace due dates onto open items.
 - Audit vendor master terms for accuracy.
+:::
 
 ## Summary
 

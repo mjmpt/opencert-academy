@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A customer pays one invoice fully, short pays another deducting damages, and leaves a third overdue into dunning territory. The AR accountant clears each pattern correctly so balances support collection actions and valuation runs. Incoming payment clearing is where AR accuracy becomes cash reality.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,27 @@ Post with clearing closes fully paid invoices in the receipt flow. Difference po
 | Residual disputed | Open remainder | Collection follow up |
 | Overdue undisputed | Open ageing item | Dunning programme input |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Allocating receipts to wrong invoices.** Ageing and dunning corrupt. Select deliberately.
 - **Differences forced into balances.** Customer truth breaks. Post differences explicitly.
 - **Residuals without follow up owners.** Collectables age forgotten. Assign actions.
 - **Dunning dirty items.** False reminders damage credibility. Clarify disputes first.
 - **Payments without clearing references.** Items stay open wrongly. Link documents always.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Clear incoming payments by post with clearing and account clearing.
 - Handle partial, residual, and difference settlements.
 - Apply reason codes to accepted deductions.
 - Prepare clean ageing inputs for dunning and valuation.
+:::
+
+
+For the receipt case, reconcile three records before choosing a treatment: the bank amount, the remittance advice, and the customer open-item list. A bank credit proves cash arrived, but it does not identify which invoice the customer intended to settle. If the advice names two invoices and one disputed delivery, preserve that allocation evidence with the clearing reference. A residual item keeps the unresolved claim visible for collection follow-up. A difference posting is appropriate only when the deduction is accepted under policy and its reason is recorded. Do not let a tolerance setting silently decide a commercial dispute. After posting, compare the cleared amount and residual amount with the original receivable, then confirm ageing uses the remaining item as intended. This review separates a genuine short payment from a bank fee or an unapplied receipt, which can look similar in a total balance but require different follow-up.
+
+:::predict The customer receipt is 9,700, the selected invoice is 10,000, the customer claims a 300 delivery dispute, and a second invoice for 4,200 is fully settled; which clearing treatment preserves both the accepted deduction and the disputed balance?
+Record the fully paid invoice as cleared. For the 300 dispute, retain a residual open item with a documented collection owner until the claim is resolved, rather than posting an accepted difference without evidence. Verify both invoice references and the remaining customer balance in the item display.
+:::
 
 ## Summary
 

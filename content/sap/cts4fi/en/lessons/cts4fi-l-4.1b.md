@@ -22,9 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Overdue customers accumulated through the quarter and the valuation run is due before close. The consultant executes the run, reviews the proposal line by line against aging reports, adjusts knowingly, then transfers postings to the general ledger. Proposal review between calculation and posting is the control examiners probe.
+:::
+
+:::predict A valuation run shows 42 proposed items and no ledger document. What evidence separates a pending proposal from a failed transfer?
+Inspect proposal status, transfer action, and run log. A transferred run leads to an accounting document; an untransferred proposal is only a calculation, while a failed transfer records an error.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,20 @@ Run execution reads open items against key age bands producing the proposal. Rev
 | Transfer | Adjustment plus reversal documents | Agreement before posting |
 | Next period | Reversal then fresh run | Allowance currency |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Transferring unreviewed proposals.** Algorithm blindness becomes ledger error. Review first.
 - **Key date errors.** Aging calculated at wrong dates distorts rates. Verify key dates.
 - **Manual changes without reasons.** Auditors reopen judgement later. Document everything.
 - **Missing reversal verification.** Allowances linger wrongly. Display both documents.
 - **Running without clearing stale items.** Paid items inflate proposals. Clear before runs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Execute periodical valuation runs for overdue receivables.
 - Review and adjust valuation proposals with reasons.
 - Transfer valuations to the general ledger with reversals.
 - Maintain period to period valuation currency.
+:::
 
 ## Summary
 

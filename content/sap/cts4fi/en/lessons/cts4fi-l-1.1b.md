@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Postings begin failing at period close because the new company code lacks a controlling area assignment and ledger expectations were never confirmed with group accounting. The consultant completes the assignment layer: controlling area link, credit control area, and parallel currency expectations with the group template. Assignments turn a created company code into an integrated FI unit.
+:::
 
 ## What you need to know
 
@@ -52,7 +52,15 @@ Establishment procedures list assignments systematically: chart, fiscal variant,
 
 Checklists with display evidence beat memory during establishment.
 
-Verification means reading the posted result back through a second view rather than remembering the transaction you entered. For the close failure from missing assignments, display the document or balance with a read-only Fiori app or report, then check the fields that grade the task: company code, document type, posting date in the correct period, amounts on the right accounts, and cleared status where clearing applies. Watch the knock-on effects too: a payment run that posts documents but leaves exceptions unexplained, a valuation run whose proposal was never transferred, or an asset acquisition capitalised in the wrong area all pass the initial entry while failing the accounting outcome. Record the document numbers, run identifiers, and displayed balances with dates in the ticket, because on a system based assessment the posted state inside the practice system is the only evidence that counts, and behaviour after your posting is what the grader inspects. Treat the close failure from missing assignments as a convergence problem rather than a single transaction: related master data, account determination, document types, and period settings must agree before postings land correctly, and when two views disagree the posted journal truth wins over configuration intentions. Build second-source checks matched to the object type. Company code setup proves itself through assigned chart of accounts and fiscal year variant displays. Document types prove themselves through number ranges and allowed account types. Payment runs prove themselves through proposal contents, exception lists, and cleared items. Asset postings prove themselves through asset master records, depreciation areas, and posted documents. When sources disagree, fix the source layer feeding the mistaken view rather than editing posted results by hand. Record outputs with timestamps, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky postings into defensible accounting, and under assessment time pressure it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly posted to the wrong period, account, or company code. Keep correction paths in mind while you work, because reversal documents, reset clearings, and reposted corrections preserve audit history far better than silent edits, and graders in practice systems inspect document chains and run logs rather than final balances alone when judging whether a task was performed properly.
+### Resolve competing explanations from the record
+
+The blank controlling area is the strongest cause because the failure is specific to CO integration while FI posting authorization is present. Verify the intended controlling area and chart compatibility with the approved group template, then inspect the assignment after correction and retest a controlled cost object posting. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
+
+
+:::predict At close, company code F220 can post FI expense lines but cost center assignment fails. The company code display shows chart INT1; the assignment report has a blank controlling area, while the user role has the expected FI posting authorization. What is the strongest diagnosis and next evidence check?
+
+The blank controlling area is the strongest cause because the failure is specific to CO integration while FI posting authorization is present. Verify the intended controlling area and chart compatibility with the approved group template, then inspect the assignment after correction and retest a controlled cost object posting.
+:::
 
 ## How it works in practice
 
@@ -79,20 +87,70 @@ Assignment transactions write cross module links the bare company code record ca
 | Ledger setup | Parallel valuation views | Group translation surprises |
 | Chart and variant | Accounts and periods | Posting blocks |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Creation equals completion mindset.** Assignments remain after the code exists. Work the checklist.
 - **Controlling area forgotten.** CO postings fail mysteriously. Assign during establishment.
 - **Credit assignment skipped.** Customer risk processes bypass the code. Assign regionally.
 - **Ledger expectations unconfirmed.** Consolidation absorbs surprises later. Align with group accounting.
 - **No per item evidence.** Graders inspect states. Display every assignment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign controlling areas to company codes.
 - Assign credit control areas for customer processes.
 - Align ledger and currency expectations.
 - Verify assignments with display evidence.
+:::
+
+```oca-lab
+{
+  "id": "cts4fi-11b-assignment-triage",
+  "title": "Trace a controlling area assignment",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A CO cost object posting fails while a basic FI expense posting succeeds. The company code assignment display is blank for controlling area. The finance template names CA10, but its chart compatibility has not been checked. Choose what to verify before assigning.",
+      "choices": [
+        {
+          "label": "Confirm CA10 and chart compatibility against the approved template, then inspect the assignment display and repeat a controlled test.",
+          "outcome": "verified",
+          "verdict": "best",
+          "explain": "The blank assignment is relevant, but compatibility and approved scope must be confirmed before a structural link is changed.",
+          "next": "second"
+        },
+        {
+          "label": "Assign CA10 immediately because the name appears in the template.",
+          "outcome": "unsafe",
+          "verdict": "avoid",
+          "explain": "Assign CA10 immediately because the name appears in the template. The blank assignment is relevant, but compatibility and approved scope must be confirmed before a structural link is changed."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The FI test succeeded, while CO failed and the assignment is blank. Which evidence should you capture after the controlled correction?",
+      "choices": [
+        {
+          "label": "Change the user role to broad administrator and retry the CO posting.",
+          "outcome": "unsafe",
+          "verdict": "avoid",
+          "explain": "The symptom points to an integration assignment. Broadening user rights does not repair it and increases access unnecessarily. Change the user role to broad administrator and retry the CO posting."
+        },
+        {
+          "label": "Capture the company code to controlling area assignment, template reference, and successful CO test document or result.",
+          "outcome": "complete",
+          "verdict": "best",
+          "explain": "The symptom points to an integration assignment. Broadening user rights does not repair it and increases access unnecessarily."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Preserve a discriminating evidence trail
+
+A useful comparison is the same posting with and without a cost object, recorded in a nonproduction client. If the ordinary expense line posts but the cost-center line fails, the contrast is meaningful only when company code, account, period, and user remain constant. Capture those controls so the result does not get attributed to the controlling area when a different variable changed. The assignment display is evidence of configuration; the controlled posting is evidence of behavior. Together they support a bounded conclusion and reduce the chance of repairing a role issue with a structural change.
 
 ## Summary
 

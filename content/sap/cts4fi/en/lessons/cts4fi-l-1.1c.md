@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The new company code exists and assignments are complete, yet the first test posting fails with period errors. Nobody opened the go-live period, and posting authorizations stop the accountant role from entering documents. The consultant maintains posting period variant settings and authorization groups so legitimate postings flow. Period control is daily FI operations embedded in establishment tasks.
+:::
 
 ## What you need to know
 
@@ -52,7 +52,15 @@ Posting failures citing periods almost always mean variant assignment, period ma
 
 Period failures read variant, maintenance, authorizations in order.
 
-Verification means reading the posted result back through a second view rather than remembering the transaction you entered. For the blocked first posting, display the document or balance with a read-only Fiori app or report, then check the fields that grade the task: company code, document type, posting date in the correct period, amounts on the right accounts, and cleared status where clearing applies. Watch the knock-on effects too: a payment run that posts documents but leaves exceptions unexplained, a valuation run whose proposal was never transferred, or an asset acquisition capitalised in the wrong area all pass the initial entry while failing the accounting outcome. Record the document numbers, run identifiers, and displayed balances with dates in the ticket, because on a system based assessment the posted state inside the practice system is the only evidence that counts, and behaviour after your posting is what the grader inspects. Treat the blocked first posting as a convergence problem rather than a single transaction: related master data, account determination, document types, and period settings must agree before postings land correctly, and when two views disagree the posted journal truth wins over configuration intentions. Build second-source checks matched to the object type. Company code setup proves itself through assigned chart of accounts and fiscal year variant displays. Document types prove themselves through number ranges and allowed account types. Payment runs prove themselves through proposal contents, exception lists, and cleared items. Asset postings prove themselves through asset master records, depreciation areas, and posted documents. When sources disagree, fix the source layer feeding the mistaken view rather than editing posted results by hand. Record outputs with timestamps, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky postings into defensible accounting, and under assessment time pressure it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly posted to the wrong period, account, or company code. Keep correction paths in mind while you work, because reversal documents, reset clearings, and reposted corrections preserve audit history far better than silent edits, and graders in practice systems inspect document chains and run logs rather than final balances alone when judging whether a task was performed properly.
+### Resolve competing explanations from the record
+
+Compare the account-type-specific period row and the user authorization group for G/L posting. The successful vendor posting argues against a general variant assignment failure. The evidence narrows the issue to the S account-type row or authorization for the relevant group; inspect both before changing period openness. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
+
+
+:::predict A user receives a posting period error for date 2026-12-29 in company code F230. The period variant display shows December open for account type S, the company code is assigned to that variant, and the same user can post a vendor line but not a G/L line. What should the administrator compare next?
+
+Compare the account-type-specific period row and the user authorization group for G/L posting. The successful vendor posting argues against a general variant assignment failure. The evidence narrows the issue to the S account-type row or authorization for the relevant group; inspect both before changing period openness.
+:::
 
 ## How it works in practice
 
@@ -80,20 +88,24 @@ Variant maintenance in OB52 controls period openness per account type group. Ass
 | Authorization group | User security objects | Who may post where |
 | Posting type rows | Special period handling | Year end adjustment access |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming new codes post freely.** Variants start closed by design. Open go-live periods deliberately.
 - **Opening all periods forever.** Backposting chaos follows. Open current, control specials.
 - **Ignoring authorization groups.** Closing roles lose protection. Partition posting rights.
 - **Re-entering documents when periods fail.** Settings cause rejection. Display variant first.
 - **Closing without account type thought.** Debtor and creditor periods differ at close. Maintain per type.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Maintain posting period variants and assignments.
 - Open and close periods per account type.
 - Apply posting authorizations by role.
 - Diagnose period posting failures systematically.
+:::
+
+### Preserve a discriminating evidence trail
+
+Keep the diagnosis narrow. Do not open every account type or a wide date range to make one posting succeed. A broader opening can permit unrelated backdated entries and obscure the account-specific cause. Record the requested posting date, derived fiscal period, account type, user, and authorization result. Compare a working vendor posting with the failed G/L posting under the same date and company code. That side-by-side evidence separates a period row problem from a company code assignment problem and gives the closing owner a precise correction request.
 
 ## Summary
 

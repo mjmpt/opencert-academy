@@ -22,9 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Finance asks why vendor balances in the general ledger exceed the sum of open vendor items and why down payments appear separately. The consultant explains reconciliation accounts posting automatically from subledgers, and special G/L indicators routing down payments and bills of exchange to dedicated accounts. Subledger integrity is AP architecture knowledge graders inspect.
+:::
+
+:::predict Vendor items total 482,300.00, but the ordinary reconciliation view shows 476,900.00. A 5,400.00 down payment appears separately. What should be checked before correction?
+Align company code, ledger, currency, key date, and report scope, then verify the special G/L down payment. Correct only if ordinary subledger items still fail to reconcile.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,20 @@ Vendor displays prove subledger item integrity while reconciliation account disp
 | Regular G/L account | Direct postings allowed | Expenses and other balances |
 | Vendor subledger | Partner documents | Item level truth |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Direct postings to reconciliation accounts.** System rightly refuses. Enter through subledgers.
 - **Special items mistaken for discrepancies.** Advances sit apart by design. Check indicators first.
 - **Down payments in operating payables.** Statements misclassify. Route via special G/L.
 - **Balances without item tracing.** Totals hide item faults. Display both levels.
 - **Application view confusion at close.** Know which view finance requested. Clarify early.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain reconciliation account integrity.
 - Route special G/L transactions by indicator.
 - Display payables in accounts and application views.
 - Reconcile subledger balances to G/L accounts.
+:::
 
 ## Summary
 

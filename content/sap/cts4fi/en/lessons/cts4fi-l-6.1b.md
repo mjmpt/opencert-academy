@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The first payment run proposal is chaotic: foreign vendors without methods, discounts missed, and a subsidiary paid by the wrong company. The consultant configures payment program company code settings, payment methods with country specificity, and run parameters before execution. Configuration is where payment runs are won or lost.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,74 @@ Configuration presents three areas of company code settings, payment methods, an
 | Run parameters | Proposal document selection | Wrong items proposed |
 | Amount limits | Payment size bounds | Trivial or dangerous payments run |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Defaults accepted blindly.** Proposals inherit accidents. Set parameters knowingly.
 - **Methods enabled without channels.** Items fall to exceptions. Mirror real channels only.
 - **Paying code confusion.** Subsidiaries pay wrongly. Map sending paying deliberately.
 - **No amount limits.** Liquidity floors breached by runs. Calibrate with treasury.
 - **Method order ignored.** Priority decides fallbacks. Order methods intentionally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure payment methods at country and company code levels.
 - Define sending and paying company code relationships.
 - Set run parameters and discount limits.
 - Preview proposal selection before execution.
+:::
+
+
+Payment method configuration has layered scope. Country settings define what a method can do, while company code settings determine whether and how that method is available locally. Group payments add a further relationship between the company that owns the payable and the company that pays it. When a proposal omits an invoice, compare the invoice method and company code data with the run parameters before assuming a bank problem. When it selects a method that cannot be used, inspect its permitted direction, currency and amount boundaries, required master data, and sending-company relationship. A second plausible cause is that the vendor has no usable bank data for that method. Proposal logs and vendor payment data distinguish these cases. Make one scoped correction, generate a fresh proposal, and confirm the candidate invoice, method, and paying company before execution.
+
+:::predict A cross-company payment run includes invoices from company code 1100, but its proposal assigns the paying company 1200 and uses a method unavailable in country 1100; which configuration layer should be checked first?
+Inspect the payment method settings for the invoice company code and country, then verify the permitted sending and paying company code relationship for the run. The proposal reflects combined eligibility rules, so changing only the run date or bank ranking cannot make an unavailable method valid. Confirm the corrected method and paying company in a new proposal before execution.
+:::
+
+```oca-lab
+{
+  "id": "cts4fi-cross-company-method-branch",
+  "type": "branch",
+  "title": "Diagnose a cross-company payment proposal",
+  "prompt": "Use the proposal evidence to locate a payment method eligibility mismatch.",
+  "start": "method-scope",
+  "nodes": {
+    "method-scope": {
+      "prompt": "Company 1100 has an eligible invoice, but the proposal reports that its payment method is not permitted for the invoice country. What should you inspect first?",
+      "choices": [
+        {
+          "label": "Change the bank ranking so the invoice is routed through a different house bank.",
+          "verdict": "avoid",
+          "outcome": "The method eligibility issue remains unresolved",
+          "explain": "Bank ranking selects among eligible accounts. It cannot make a payment method valid for a country or company code where that method is not configured."
+        },
+        {
+          "label": "Inspect country-level method settings and the company code method assignment for 1100, then create a fresh proposal after an authorized correction.",
+          "next": "paying-company",
+          "verdict": "best",
+          "outcome": "The method is checked at both configuration scopes",
+          "explain": "The reported country restriction points to method eligibility. Country settings and company code settings are separate checks, so both must support the method before the invoice can qualify."
+        }
+      ]
+    },
+    "paying-company": {
+      "prompt": "The method is now eligible, but the group proposal still assigns paying company 1200 without an approved relationship to company 1100. What is the safe next step?",
+      "choices": [
+        {
+          "label": "Verify the permitted sending and paying company relationship, correct it only with authorization, then regenerate and review the proposal.",
+          "verdict": "best",
+          "outcome": "The proposal is rebuilt from an approved company relationship",
+          "explain": "Group payment settings govern which company may pay another company's items. A new proposal proves that the corrected relationship and eligible method are both applied."
+        },
+        {
+          "label": "Execute the proposal and correct the paying company after payment documents post.",
+          "verdict": "avoid",
+          "outcome": "An unapproved cross-company payment could be posted",
+          "explain": "Execution creates accounting consequences and does not repair an invalid company relationship. Resolve the permitted sending and paying company setup before running payments."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 
