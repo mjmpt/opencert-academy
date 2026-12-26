@@ -113,7 +113,7 @@ La empresa de logística aplica una hoja de puntuación estructurada durante su 
 ```text
 Hoja de trabajo de selección de modelos de logística (Gemini Enterprise Agent Platform)
 
-1. Extracción de facturas de alto volumen (10,000 PDF/hora, salida JSON estricta)
+1. Extracción de facturas de alto volumen (10 000 PDF/hora, salida JSON estricta)
    Criterios   : entrada PDF multimodal, menor costo por solicitud, estabilidad GA
    Opción     : Gemini 3.1 Flash-Lite mediante MaaS (Standard o Flex Pay-as-you-go)
    Ciclo de vida  : ciclo GA de 12 meses (publicado el 7 de mayo de 2026; retirado el 7 de mayo de 2027 o después)

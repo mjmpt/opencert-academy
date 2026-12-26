@@ -122,7 +122,7 @@ Plano de correção de dados de varejo (Agent Platform)
 
 2. Corrigir erros de classificação regional (dados estruturados e rotulados)
    * Padronize os rótulos de categoria entre regiões em um único esquema (até 1GB JSONL).
-   * Verifique <= 131,072 tokens por exemplo e reserve uma divisão de validação (máximo de 5,000 linhas).
+   * Verifique <= 131,072 tokens por exemplo e reserve uma divisão de validação (máximo de 5.000 linhas).
    * Execute supervised fine-tuning em um endpoint multirregional us ou eu com thinking definido como baixo.
 
 3. Verificação de governança
