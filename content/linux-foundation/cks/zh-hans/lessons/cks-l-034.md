@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-034
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.3
+lang: zh-hans
 title: 限制镜像来源并验证已签名制品
 summary: 将已批准的镜像仓库策略与签名检查结合起来，使受信任身份与确切的镜像内容建立关联。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - imagePullSecrets
+- url: https://docs.sigstore.dev/cosign/verifying/verify/
+  title: Verifying Signatures (Sigstore)
+  checked: '2026-12-13'
+  expect:
+  - cosign verify
+  - certificate-identity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家支付公司发现，多个工作负载正在从个人命名空间和公共镜像仓库拉取镜像。平台团队已为生产环境选定内部镜像仓库，但开发人员仍需要清晰的发布流程，运维人员也需要能够拒绝未经批准镜像的方法。你需要限制镜像来源，并验证发布签名是否同时匹配受信任的发布者和确切的镜像。
+:::
 
 ## 需要了解的内容
 
@@ -47,8 +71,8 @@ Cosign 文档将 `cosign verify` 列为通用镜像验证命令，并说明了�
 对于已批准的镜像，将发布版本解析为摘要，并在晋级前验证其签名。基于身份的 Cosign 检查通常采用以下形式：
 
 ```sh
-cosign verify registry.example.com/payments/api@sha256:REPLACE_WITH_APPROVED_DIGEST \\
-  --certificate-identity=release-bot@example.com \\
+cosign verify registry.example.com/payments/api@sha256:REPLACE_WITH_APPROVED_DIGEST \
+  --certificate-identity=release-bot@example.com \
   --certificate-oidc-issuer=https://issuer.example.com
 ```
 
@@ -60,21 +84,52 @@ cosign verify registry.example.com/payments/api@sha256:REPLACE_WITH_APPROVED_DIG
 
 分阶段推出策略。如果条件允许，首先以审计模式运行策略，并向不合规镜像引用的负责人报告问题。将每个镜像迁移到已批准的仓库和已签名发布流程。然后启用拒绝并监控被拒绝的请求。设置受事件响应流程控制的紧急通道，明确审批要求和到期时间，避免设置永久性的通配符豁免。
 
-## 常见陷阱
+```oca-lab
+{
+  "id": "cks-l-034-branch-lab",
+  "type": "branch",
+  "title": "签名镜像准入",
+  "prompt": "获批仓库中有工单指定的摘要，但验证报告显示签名来自预发布身份。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "获批仓库中有工单指定的摘要，但验证报告显示签名来自预发布身份。",
+      "choices": [
+        {"label": "暂缓准入；根据获批的生产工作流确认颁发者和证书身份，然后对同一摘要重新验证。", "next": "resolution", "verdict": "best", "outcome": "验证失败仍然有效", "explain": "仓库位置和工单不能替代对预期签名者身份及确切摘要的验证。"},
+        {"label": "放宽身份匹配，使任意签名身份都能通过。", "verdict": "avoid", "outcome": "信任范围扩大，无法确认发布者", "explain": "放宽身份检查会消除验证的关键约束。"}
+      ]
+    },
+    "resolution": {
+      "prompt": "生产身份验证通过。推出前还应确认什么？",
+      "choices": [
+        {"label": "确认准入策略验证同一个摘要，并在受控测试中检查允许和拒绝结果。", "verdict": "best", "outcome": "本地验证与准入决策一致", "explain": "测试可确认部署路径使用相同的摘要和信任约束。"},
+        {"label": "改用可变标签，因为签名验证已通过。", "verdict": "avoid", "outcome": "部署内容可能与已验证摘要不同", "explain": "必须验证并部署相同的不可变内容引用。"}
+      ]
+    }
+  }
+}
+```
 
+:::predict 获批仓库中有工单指定的摘要，但验证报告显示签名来自预发布身份。应采取什么措施？
+
+暂缓准入，并根据获批的生产工作流确认颁发者和证书身份，然后对同一摘要重新验证。不要因为仓库位置或工单存在就忽略身份不匹配。
+:::
+
+:::warning 常见陷阱
 - **只允许镜像仓库主机，却不限制仓库范围。** 同时审核命名空间和仓库的所有权。
 - **误以为拉取身份验证就是制品批准。** 添加独立的签名和策略检查。
 - **验证标签后再部署标签。** 验证并部署相同的不可变摘要。
 - **信任来自某个颁发者的任意证书。** 限定预期的签名者身份和颁发者。
 - **发现不匹配后禁用声明检查。** 找出不匹配的原因，并验证预期制品。
 - **在整个集群范围内启用未经测试的拒绝规则。** 先审计，再迁移已知工作负载，随后使用恢复流程启用强制执行。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分镜像仓库限制、拉取身份验证和制品信任。
 - 说明为什么摘要提供稳定引用，而标签可能发生变更。
 - 使用明确受信任的密钥或身份和颁发者来验证签名。
 - 对工作负载一致地应用策略，并考虑运维例外。
+:::
 
 ## 总结
 

@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-009
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.5
+lang: ja
 title: Kubernetes プラットフォームバイナリのチェックサム受け入れ
 summary: Kubernetes バイナリをリリースとアーキテクチャに紐付け、公開されているダイジェストを確認し、検証に失敗した場合はインストールを阻止する、再現可能な受け入れ手順を構築します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+  title: Install and Set Up kubectl on Linux (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Download the same version of the binary and checksum.
+  - sha256sum --check
+- url: https://kubernetes.io/releases/download/
+  title: Kubernetes release downloads
+  checked: '2026-12-13'
+  expect:
+  - All binaries as well as container images are available for multiple operating systems as well as hardware architectures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 病院のプラットフォームチームは、管理された Kubernetes メンテナンス時間帯を準備しています。変更チケットには、Linux x86-64 ジャンプホスト向けの特定の `kubectl` バージョンが記載されていますが、ダウンロードキャッシュには開発用ワークステーションから取得した ARM64 ファイルも含まれています。リリースマネージャーは、インストール用にステージングされたファイルが公開リリース成果物と一致することを示す証拠を求めています。特権コピーによって未検証のバイナリが管理者ホストに配置される前に、確実に失敗する受け入れ手順が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -67,22 +91,77 @@ sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 
 自動化では、コマンドの失敗によってパイプラインが終了し、選択したバージョン、アーキテクチャ、ソース URL、検証ステータスがログに残るようにします。値を一度も取得せずに`stable.txt`を2回取得するスクリプトは避けてください。リクエスト間にリリースが変わり、異なるバージョンのバイナリとチェックサムが組み合わされる可能性があります。選択したバージョンを1つの変数に格納するか、レビュー済みバージョンを固定します。デプロイパイプラインでゼロ以外の失敗ステータスを強制できる場合、人が目視で比較するためにダイジェストを表示するだけの確認は使わないでください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **別のリリースのチェックサムを使用する。** リリースを一度固定し、同じバージョンパスからバイナリとダイジェストを取得します。
 - **ダイジェストの一致を公開者の識別情報の証明とみなす。** チェックサムで確認できるのは、期待値との一致です。必要な保証にリリース署名者が含まれる場合は、署名検証を使用します。
 - **アーキテクチャを無視する。** 正規の ARM64 成果物であっても、対象の amd64 実行ファイルとしては適切ではありません。インストール前にホストのアーキテクチャと照合します。
 - **確認に失敗しても続行する。** 不一致、チェックサムの欠落、HTTP エラー、ゼロ以外のステータスは、作業を止める条件として扱います。
 - **検証前にインストールする。** ダウンロードはステージングに置き、必要な確認に合格した後にのみ特権パスへコピーします。
 - **報告されたバージョンと完全性を混同する。** チェックサムとバージョン出力は異なる証拠を示すため、ポリシーで求められる場合は両方を記録します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ダウンロード前に、対象コンポーネント、リリース、オペレーティングシステム、アーキテクチャを正確に選択する。
 - バイナリを、同じリリースパスで公開されたチェックサムと組み合わせる。
 - SHA-256 の照合が成功した場合と失敗した場合を判断し、失敗時には停止する。
 - チェックサムで検出できることと、ソースを独立して認証できない理由を説明する。
 - 成果物の完全性を示す証拠と、クライアントのバージョン互換性の確認を区別する。
+:::
+
+## 事例の証拠と解決
+artifact 受け入れの証拠は、ダウンロードした bytes と承認済み変更を結び付けます。release manager のチケットでは Linux amd64 client と固定 patch version を指定していますが、cache には同じ filename の ARM64 executable があります。候補ごとにクリーンな staging directory を使い、source URL、version、architecture、digest、download 時刻を記録します。binary と同じ固定 release path から checksum を取得します。不一致は破損、不完全な download、version と architecture の取り違えを示す可能性があります。計算値で期待 digest を置き換えてよい理由にはなりません。checksum 合格後に file type と client version を確認します。これらは誤った platform や version の検出に役立ちますが、integrity の証明にはなりません。参照 digest の出所に疑いがあれば停止し、組織の信頼済み source 手順に従います。
+
+:::predict staged client は承認済み version を報告しますが、固定 release checksum との SHA-256 比較に失敗しました。管理者はインストールできますか？
+できません。特権 path には置かず、version と architecture の組み合わせを再確認し、同じ信頼済み固定 release source から artifact と checksum を取得します。比較に成功し、承認が記録されてから進めます。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-009-binary-intake-branch",
+  "type": "branch",
+  "title": "release binary の受け入れ判断",
+  "prompt": "事例の証拠に基づき、管理された対応を選択してください。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "ticket は固定 version の Linux amd64 を指定していますが、staging 済み kubectl の checksum 検証に失敗しました。",
+      "choices": [
+        {
+          "label": "インストールを止め、platform と version を確認したうえで、同じ信頼済み固定 release path から binary と digest を取得します。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "不一致のファイルは導入されません。",
+          "explain": "同じプラットフォームと指定リリースのダイジェストで比較する必要があります。"
+        },
+        {
+          "label": "filename と client version が正しく見えるためインストールします。",
+          "verdict": "avoid",
+          "outcome": "未検証の実行ファイルを導入する恐れがあります。",
+          "explain": "ファイル名だけでは正規リリースと内容が一致するか分かりません。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "checksum は合格しました。インストール前に何を確認しますか？",
+      "choices": [
+        {
+          "label": "checksum の一致を、その host に version が承認された証明とみなします。",
+          "verdict": "avoid",
+          "outcome": "正規でも対象外のビルドを導入する恐れがあります。",
+          "explain": "別のアーキテクチャでもその公開ダイジェストとは一致します。選択したファイルを申請内容と照合します。"
+        },
+        {
+          "label": "ticket の platform と version を確認し、digest 結果を記録して client 互換性を確認します。",
+          "verdict": "best",
+          "outcome": "導入判断を追跡できます。",
+          "explain": "承認されたビルドはリリース記録で特定します。互換性とダイジェストは別々に確認します。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes は米国およびその他の国における The Linux Foundation の登録商標です。OpenCert Academy は The Linux Foundation と提携しておらず、同団体の推奨を受けていません。"
+}
+```
 
 ## まとめ
 

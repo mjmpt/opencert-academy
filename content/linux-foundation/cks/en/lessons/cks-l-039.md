@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment processor receives an audit finding after a web container writes a diagnostic script into its own image filesystem during a production incident. The workload runs with a non-root UID, but that identity can still change files in writable image directories. The platform team needs deployments to start from a known image and keep runtime writes limited to reviewed temporary or data locations.
+:::
 
 ## What you need to know
 
@@ -118,21 +118,73 @@ After the test, inspect the effective Pod spec rather than relying only on the s
 | Persistent volume | Data that must survive Pod replacement | Is retention and access control defined? |
 | Object or database service | Shared durable application data | Is access authenticated and narrowly scoped? |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cks-l-039-branch-lab",
+  "type": "branch",
+  "title": "Immutable filesystem diagnosis",
+  "prompt": "The application reports EROFS at its documented temporary render path.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The application reports EROFS at its documented temporary render path.",
+      "choices": [
+        {
+          "label": "Mount a dedicated ephemeral volume at /run/renderer and repeat startup, render, and restart checks with root still read-only.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "Only the documented scratch path is writable",
+          "explain": "The narrow mount addresses the observed need while protecting executable and configuration paths."
+        },
+        {
+          "label": "Disable readOnlyRootFilesystem for every container in the Pod.",
+          "verdict": "avoid",
+          "outcome": "Writable surface expands without evidence",
+          "explain": "One failing path does not justify relaxing every container filesystem."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "Render tests pass. What should the rollout record include?",
+      "choices": [
+        {
+          "label": "Record only that the Pod became Ready.",
+          "verdict": "avoid",
+          "outcome": "Readiness says nothing about writable paths or persistence after replacement.",
+          "explain": "Readiness omits security detail"
+        },
+        {
+          "label": "Record mount path, volume lifecycle, security context, render and restart results, and remaining writable paths.",
+          "verdict": "best",
+          "outcome": "The operational boundary is reviewable",
+          "explain": "A reviewer can inspect the precise exception and its data lifecycle."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A non-root report-api container with readOnlyRootFilesystem=true reports EROFS creating /run/renderer/job-17, a documented temporary directory; uploads already use object storage. What narrow change fits the evidence?
+
+Mount a dedicated writable ephemeral volume at /run/renderer and retest while keeping the root filesystem read-only. The failure identifies a temporary path and uploads already have a durable destination.
+:::
+
+:::warning Common pitfalls
 - **Enabling the setting without testing writes.** Inventory runtime paths and exercise startup, requests, maintenance tasks, and shutdown before rollout.
 - **Making a broad directory writable.** Mount only the application’s necessary subdirectory so a compromised process cannot modify nearby image files.
 - **Assuming non-root means immutable.** A non-root process can change files it owns. Use the explicit filesystem setting and suitable ownership.
 - **Leaving a sidecar unconstrained.** Review each container independently, including init containers and injected agents.
 - **Persisting scratch data accidentally.** Select an ephemeral or persistent volume based on the data’s lifecycle and sensitivity.
 - **Disabling protection to quiet an error.** Use logs and a reproducible test to identify the required path, then add a narrow mount if justified.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize `readOnlyRootFilesystem` as a container-level security context control.
 - Distinguish the container root filesystem from a separately mounted writable volume.
 - Choose an appropriate temporary or persistent location for required writes.
 - Diagnose a failed workload by identifying the exact write path before changing policy.
+:::
 
 ## Summary
 

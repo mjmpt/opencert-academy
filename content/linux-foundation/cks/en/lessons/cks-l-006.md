@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public benefits agency receives reports that its appointment site shows a browser certificate warning after a scheduled certificate rotation. The site still answers requests, and the controller reports the Ingress as present. The on-call administrator needs to identify whether the problem is hostname selection, the Secret, or the controller, then restore service without leaking the private key.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,29 @@ If the Secret reference is wrong, prepare a manifest correction that uses the ap
 
 After correction, run a small verification matrix. Test the canonical hostname over HTTPS, confirm the expected certificate is served, and verify that the application route reaches the correct backend. Test HTTP to determine whether the controller redirects or blocks it according to policy. Finally, test an unrelated hostname against a controlled endpoint to understand fallback behavior. Record outcomes, timestamps, certificate expiry, and the renewal owner without recording private key data.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using a browser warning as the diagnosis.** The warning might indicate a fallback certificate, an expired certificate, or a name mismatch. Inspect the certificate identity and controller evidence.
 - **Assuming the Ingress `ADDRESS` proves controller health.** Verify controller class ownership, events, endpoint reachability, and the selected certificate.
 - **Reading Secret data to troubleshoot.** Start with metadata and controller logs. Use a protected certificate inspection workflow only when required.
 - **Treating a fallback certificate as a permanent fix.** Configure the host-specific TLS Secret and test the exact SNI name.
 - **Expecting identical redirect behavior across controllers.** Read the installed implementation's documentation and test HTTP directly.
 - **Rotating without an owner or expiry alert.** Record responsibility and verify renewal before the current certificate expires.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a certificate warning through host matching, Secret reference, and controller selection.
 - Distinguish a default or fallback certificate from a host-specific certificate.
 - Diagnose the difference between TLS configuration in the Kubernetes API and implementation behavior.
 - Verify rotation and HTTPS behavior while protecting private key material.
+:::
+
+## Case evidence and resolution
+
+Renewal is a lifecycle task with a measurable deadline. Inventory each Ingress hostname, Secret owner, certificate expiration, issuer process, and reload behavior. A successful certificate request does not prove that the controller is presenting the renewed certificate. After renewal, check the Secret's certificate dates and names, confirm the controller observed the update, and make a client-side TLS request for each hostname. If one host fails while others pass, compare its rule and Secret mapping rather than rotating every certificate. Keep private keys within the approved secret handling workflow and limit ticket evidence to public certificate details, event messages, and command status. For a planned rotation, define a backout plan that restores the prior valid certificate only while it remains within policy. These checks resolve whether the failure lies in issuance, Secret contents, controller observation, or hostname routing.
+
+:::predict The renewed certificate is present in the Secret, but external clients still see the old expiration date. What should be verified before requesting another certificate?
+Check that the relevant Ingress references that Secret and that its controller observed the update; then query the certificate served for the exact hostname from the client path. This separates renewal failure from reload or routing delay.
+:::
 
 ## Summary
 

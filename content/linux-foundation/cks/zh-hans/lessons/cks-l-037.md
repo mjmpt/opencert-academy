@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-037
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.2
+lang: zh-hans
 title: 构建跨层检测时间线
 summary: 关联应用、Kubernetes、审计和运行时证据，避免将单一信号误认为完整的事件记录。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  title: Logging Architecture (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - cluster-level logging
+  - separate storage and lifecycle
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - security-relevant, chronological set of records
+  - who initiated it
+- url: https://falco.org/docs/concepts/rules/basic-elements/
+  title: Falco rule priority
+  checked: '2026-12-13'
+  expect:
+  - Priority
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域支付服务在一次异常 API 请求后不久，在一个应用容器中发现了意外的进程启动。当班管理员掌握容器日志、Kubernetes 事件、控制平面审计记录和运行时警报，但每个来源使用不同的身份和时钟路径。事件负责人需要一条有依据的时间线，明确哪些情况已知、哪些仍不确定，以及哪些系统需要进行遏制审查。
+:::
 
 ## 需要了解的内容
 
@@ -76,22 +106,53 @@ kubectl logs api-7d9c8b7b6f-x2m4p -n payments -c api --previous
 
 当证据表明存在正在进行的入侵时，应遵循事件处理流程。保留记录，通过获批的控制措施限制访问，并与服务所有者协调遏制工作。避免临时采取会删除证据或中断依赖工作负载的破坏性变更。记录每项响应操作的授权人及结果。遏制后，应确定检测覆盖为何失效：事件未生成、未采集、未解析、未保留、未关联，还是未路由。
 
-## 常见陷阱
+```oca-lab
+{
+  "id": "cks-l-037-branch-lab",
+  "type": "branch",
+  "title": "跨来源检测时间线",
+  "prompt": "审计记录显示已批准的 Deployment 更新，随后运行时检测器报告写入事件。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "审计记录显示已批准的 Deployment 更新，随后运行时检测器报告写入事件。",
+      "choices": [
+        {"label": "按命名空间、Deployment 修订版本、Pod UID 和容器 ID 关联记录，同时注明时钟偏差。", "next": "resolution", "verdict": "best", "outcome": "关联可复核且保留时间不确定性", "explain": "稳定标识符有助于建立关联；时间接近本身不证明因果关系。"},
+        {"label": "仅凭时间接近就断定更新导致写入。", "verdict": "avoid", "outcome": "因果判断超出证据", "explain": "时间邻近不能证明因果，也不能识别实际操作者。"}
+      ]
+    },
+    "resolution": {
+      "prompt": "关联记录表明已修补的 ReplicaSet 创建了发出写入警报的 Pod。应如何谨慎表述？",
+      "choices": [
+        {"label": "宣布部署者帐户已遭入侵并结案。", "verdict": "avoid", "outcome": "记录不能证明帐户遭入侵或解释写入原因。", "explain": "结论超出证据"},
+        {"label": "报告关联的部署和 Pod 时间线，说明警报来自该 Pod，并将写入原因保留为待调查事项。", "verdict": "best", "outcome": "事实与推断保持区分", "explain": "标识符关联了变更和 Pod，但没有证明意图或根因。"}
+      ]
+    }
+  }
+}
+```
 
+:::predict 审计显示部署身份在 14:02:11 更新 payments，Pod 于 14:02:14 出现，Falco 在 14:02:19 观察到写入，应用日志在 14:02:21 显示重启；时钟相差三秒。哪些顺序有证据支持？哪些仍未证实？
+
+记录支持在时钟误差范围内依次发生更新、Pod 创建、运行时写入和重启。它们不能证明更新导致写入，也不能证明是某个人类部署者执行了操作；应关联请求 UID、所有权、Pod UID 和标准化时间。
+:::
+
+:::warning 常见陷阱
 - **将 `kubectl logs` 当作永久证据。** 在 Pod 驱逐或日志轮转删除本地数据之前，将相关记录导出到获批的中央后端。
 - **仅按 Pod 名称搜索。** 尽可能根据命名空间、Pod UID、节点和容器 ID 进行关联，因为名称和副本会变化。
 - **将警报等同于恶意意图。** 在认定行为主体前，先验证进程、身份、变更记录和周边遥测。
 - **忽略审计策略顺序。** 检查较早匹配的规则，并确认实际发出的是预期级别。
 - **未经审查就捕获每个请求正文。** 在调查细节与敏感数据暴露、存储和访问控制之间取得平衡。
 - **认为摄取成功就代表覆盖完整。** 对每个来源进行端到端测试，并监控采集器健康状况、解析、时钟漂移和保留期限。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据基础设施、应用、网络、数据、身份和工作负载相关问题，选择不同的遥测来源。
 - 使用时间戳和稳定的工作负载标识符关联记录。
 - 区分 Kubernetes API 审计证据、容器日志和运行时事件。
 - 认识到本地容器日志受生命周期限制，需要独立保留。
 - 将检测器警报视为需要佐证的调查线索。
+:::
 
 ## 总结
 

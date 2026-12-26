@@ -1,14 +1,40 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-006
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.3
+lang: zh-hans
 title: 验证和维护 Ingress 证书
 summary: 诊断主机名、Secret 和控制器之间的不匹配，并规划证书续期，同时避免泄露私钥。
+origin: ai-draft
+sources:
+- url: https://kubernetes.github.io/ingress-nginx/user-guide/tls/
+  title: HTTPS redirects and default certificates
+  checked: '2026-12-13'
+  expect:
+  - By default the controller redirects HTTP clients to the HTTPS port 443 using a 308 Permanent Redirect response if TLS is enabled for that
+    Ingress
+  - This can be disabled globally using ssl-redirect
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress | Kubernetes
+  checked: '2026-12-13'
+  expect:
+  - TLS will not work on the default rule
+  - The Ingress resource only supports a single TLS port, 443
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某公共福利机构接到报告，称其预约网站在按计划轮换证书后显示浏览器证书警告。网站仍能响应请求，控制器也报告 Ingress 存在。值班管理员需要判断问题出在主机名选择、Secret 还是控制器，然后在不泄露私钥的情况下恢复服务。
+:::
 
 ## 需要了解的内容
 
@@ -67,21 +93,29 @@ openssl s_client -connect 203.0.113.70:443 \
 
 更正后，执行一组简短的验证测试。通过 HTTPS 测试规范主机名，确认提供的是预期证书，并验证应用路由到达正确的后端。测试 HTTP，以确定控制器是否按照策略重定向或阻止 HTTP。最后，使用受控端点测试一个无关主机名，以了解回退行为。记录结果、时间戳、证书到期时间和续期责任人，但不要记录私钥数据。
 
-## 常见问题
-
+:::warning 常见问题
 - **将浏览器警告直接当作诊断结论。** 警告可能表示使用了回退证书、证书过期或名称不匹配。检查证书身份和控制器证据。
 - **认为 Ingress `ADDRESS` 就能证明控制器运行正常。** 验证控制器 class 的归属、事件、端点可达性以及所选证书。
 - **读取 Secret 数据进行故障排查。** 从元数据和控制器日志入手。只有在必要时才使用受保护的证书检查流程。
 - **将回退证书当作永久解决方案。** 配置主机专用 TLS Secret，并测试准确的 SNI 名称。
 - **认为不同控制器的重定向行为相同。** 阅读已安装实现的文档并直接测试 HTTP。
 - **轮换时没有指定责任人或到期告警。** 记录责任归属，并在当前证书过期前验证续期。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 沿着主机匹配、Secret 引用和控制器选择的路径追查证书警告。
 - 区分默认或回退证书与主机专用证书。
 - 诊断 Kubernetes API 中的 TLS 配置与具体实现行为之间的差异。
 - 在保护私钥材料的同时验证证书轮换和 HTTPS 行为。
+:::
+
+## 案例证据与处理
+
+证书续期是有明确截止时间的生命周期任务。盘点每个 Ingress 主机名、Secret 负责人、证书到期时间、签发流程和重新加载行为。证书申请成功并不能证明控制器正在提供续期后的证书。续期后检查 Secret 中证书的日期和名称，确认控制器已观察到更新，并从客户端路径对每个主机名发起 TLS 请求。如果只有一个主机失败而其他主机正常，应比较它的规则和 Secret 映射，不要轮换所有证书。私钥应留在获批的 Secret 处理流程内，工单只保留公开证书详情、事件消息和命令状态。计划轮换时，应制定回退方案，且只有旧证书仍符合策略时才恢复使用。通过这些检查可以判断故障出在签发、Secret 内容、控制器观察还是主机名路由。
+
+:::predict Secret 中已有续期证书，但外部客户端仍看到旧到期时间。再次申请证书前应验证什么？
+检查相关 Ingress 是否引用该 Secret，控制器是否已观察到更新；然后从客户端路径查询准确主机名实际提供的证书。这样可以区分续期失败与重新加载或路由延迟。
+:::
 
 ## 总结
 

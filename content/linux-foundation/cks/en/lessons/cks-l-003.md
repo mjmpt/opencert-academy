@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team receives a quarterly finding that its Kubernetes control plane has not been reviewed against a recognized hardening baseline. The cluster runs a managed distribution, and the operations team also maintains a small kubeadm cluster for integration testing. The security lead asks for a repeatable comparison and evidence that separates platform-managed settings from settings the team controls.
+:::
 
 ## What you need to know
 
@@ -89,21 +89,29 @@ For a node-level failure on the kubeadm cluster, the reviewer compares the repor
 
 At closeout, the security lead verifies that every result has a disposition and that unassessed assets are listed. They retain a report hash or immutable evidence reference, the scanner and benchmark versions, and the reviewer. On the next cycle, these fields let another engineer repeat the same scope or explain why it changed.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using the generic benchmark on every platform.** Match the benchmark to the distribution and version, then document the selection.
 - **Treating a scanner summary as a compliance certificate.** Review each result, its evidence, applicability, and ownership.
 - **Calling an unreadable check a pass.** Keep it unknown until the missing evidence is supplied.
 - **Editing production while collecting evidence.** Separate assessment from remediation and use an approved change window.
 - **Ignoring provider-owned controls.** Use provider-specific guidance and record the boundary of tenant responsibility.
 - **Suppressing findings without a rationale.** Record the reason, compensating evidence, approver, and review date.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a benchmark that matches the Kubernetes platform and version.
 - Distinguish a failed check from an inapplicable or inconclusive result.
 - Identify the boundary between provider-managed and team-managed settings.
 - Explain why a scanner report needs evidence review and a documented disposition.
+:::
+
+## Case evidence and resolution
+
+The security lead requests a CIS result for a managed cluster, while the platform team operates a separate kubeadm test cluster. Do not combine scanner output before establishing which benchmark version and target environment each report describes. A finding can be valid for one deployment model and inapplicable to another. Record the cluster context, Kubernetes version, benchmark release, scanner version, collection time, and whether the check was automated or manually reviewed. For each finding, identify the exact recommendation and the evidence path used to classify it. A pass in a scanner does not prove that every relevant control is covered, and a fail does not authorize an immediate change. Some controls depend on provider-managed settings or require an approved exception. Route those cases to the responsible owner with supporting evidence. The review becomes actionable when it distinguishes a confirmed gap, a not-applicable control, and a result that needs further evidence.
+
+:::predict A scanner flags a control-plane file permission check on a managed cluster where the provider owns the node. What is the next administrative action?
+Confirm the benchmark and cluster scope, gather the provider's documented configuration evidence, and mark the control for owner review or the approved exception process if local modification is unsupported. Do not attempt an unmanaged node change.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital analytics team runs internal services on a managed Kubernetes cluster. A security review asks whether a namespace-wide egress policy prevents a compromised Pod from reaching node-local endpoints. The team discovers that a policy object exists, but the network provider and host-network exceptions were never tested.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,29 @@ If a test succeeds unexpectedly, trace the route. Confirm the Pod labels match t
 
 Include policy and metadata settings in the node-pool or cluster provisioning process so replacement nodes receive the same protections. Keep a short list of documented exceptions, including owner, reason, workload, node pool, and review date. During upgrades, repeat the canary test because plugin behavior, node images, or managed-service defaults can change. Alert on drift in node metadata options and on unauthorized workload changes that request host networking or privileged settings.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming a NetworkPolicy resource enforces itself.** Confirm the active plugin supports and applies the policy.
 - **Using an IP block as the only metadata defense.** Node traffic has an explicit exception in the NetworkPolicy model, so use provider or host-level controls too.
 - **Ignoring additive policy behavior.** Another selected policy may allow the traffic. Evaluate the union of applicable rules.
 - **Testing only an ordinary Pod.** Host-network and privileged workloads have different access paths. Test or prohibit them explicitly.
 - **Blocking egress without accounting for DNS.** Add only the DNS path the workload needs, then confirm normal name resolution.
 - **Treating policy acceptance as proof of enforcement.** Validate packet behavior from a representative Pod on each node pool.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of the CNI plugin in enforcing NetworkPolicy.
 - Explain why a node metadata path may not be controlled by an ordinary Pod IP rule.
 - Distinguish Pod-network policy from host-level and provider metadata controls.
 - Validate policy selection, additive permissions, host networking, and required DNS behavior.
+:::
+
+## Case evidence and resolution
+
+Network policy is one layer in this investigation. The metadata endpoint may be reachable through a node-local route that behaves differently from ordinary Pod-to-Pod traffic, so a policy object alone is not proof of isolation. Identify the node, runtime network mode, endpoint address, and route used by the affected Pod. Compare behavior on the same node and on another approved test node, while avoiding retrieval of credential material. Review the provider's supported metadata protection control and host-level filtering guidance. If network policy is expected to help, first confirm the plugin enforces it and test the actual endpoint path. Do not add a broad rule that breaks DNS or application traffic without evidence that it blocks metadata. Document each layer's role, apply the supported control through its owner, and repeat the reachability test from the workload context.
+
+:::predict An egress deny policy blocks a test service but the Pod can still reach the node metadata address. What conclusion is supported?
+The observed path needs investigation at the node and provider metadata controls; ordinary policy behavior cannot be assumed to cover node-local traffic. Confirm plugin behavior and apply the provider-supported protection, then retest without exposing credentials.
+:::
 
 ## Summary
 

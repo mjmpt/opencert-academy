@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-026
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.4
+lang: zh-hans
 title: 为 Kubernetes 容器应用 AppArmor 配置文件
 summary: 准备节点配置文件，并为工作负载附加 AppArmor 策略，同时检查强制执行情况和应用兼容性。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tutorials/security/apparmor/
+  title: Restrict a Container's Access to Resources with AppArmor (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - appArmorProfile
+  - localhostProfile
+- url: https://kubernetes.io/docs/tutorials/security/seccomp/
+  title: Restrict a Container's Syscalls with seccomp (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - seccompProfile
+  - RuntimeDefault
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司运行着一项缩略图服务，该服务应从已挂载的输入目录读取图像，并将结果写入单独的输出目录。内部审查发现，该进程可以访问节点上无关的路径。Linux 团队提议使用 AppArmor，Kubernetes 团队需要一种安全的方法，在工作节点池中分发、选择并验证配置文件。
+:::
+
+
+:::predict 启用 AppArmor 强制模式后，一个容器无法写入其缓存目录，但同 Pod 的另一个容器正常；审计记录显示第一个容器配置路径下的写入被拒绝，并且所有符合条件的节点都已加载该配置文件。应采取什么针对性措施？
+核对被拒绝的路径与该容器的预期缓存目录，只为实际需要的路径补充最小写入规则，并审查配置文件后在目标节点验证。不要放宽同 Pod 的其他容器或整个主机的策略。
+:::
 
 ## 需要了解的内容
 
@@ -88,21 +118,21 @@ kubectl -n media logs <pod-name> -c worker
 
 AppArmor 策略并不能让容器变得无害。它无法修复有漏洞的应用代码、恶意映像内容、过多的 Kubernetes 权限或暴露的服务。应将映像来源控制和最小权限原则与运行时限制结合使用。对于确实需要不同访问权限的工作负载，应保留有负责人和审核日期的例外流程文档。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **尚未在所有节点加载本地配置文件就选择它。** 将调度与节点准备工作关联，并测试自动扩缩容替换节点。
 - **以为清单会安装主机策略。** Kubernetes 负责选择配置文件；节点管理负责提供并加载配置文件。
 - **将过时的注解复制到当前模板中。** 使用集群版本支持的当前结构化安全上下文。
 - **通过允许宽泛路径来消除拒绝记录。** 确认所需操作，并将规则缩小到实际可行的最小访问范围。
 - **让开发用配置文件继续处于 complain 模式。** 在生产发布前切换到强制执行模式并重新运行功能检查。
 - **将 AppArmor 视为 Unix 权限或 seccomp 的替代品。** 在各自的边界上验证这些控制措施的组合效果。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明使用 `Localhost` AppArmor 配置文件的节点前提条件。
 - 确定容器的 AppArmor 选择项应放在 Pod 模板的什么位置。
 - 比较 AppArmor 资源访问规则与 seccomp 系统调用过滤。
 - 通过关联 Pod、分配的节点、配置文件加载状态和内核证据来诊断故障。
+:::
 
 ## 总结
 

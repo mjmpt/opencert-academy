@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-027
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.1
+lang: ja
 title: Pod Security Standards を選択して展開する
 summary: 適切な Pod Security Standard を選び、アプリケーションチームを不意に困らせることなく、名前空間のアドミッション制御を導入します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The Pod Security Standards define three different policies
+  - Baseline
+  - Restricted
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Policy violations will cause the pod to be rejected
+  - Policy violations will trigger a user-facing warning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の医療サービスチームが、2つのアプリケーション名前空間を共有 Kubernetes クラスターに移行しています。一方の名前空間では通常の Web サービスが稼働し、もう一方にはプラットフォームチームが保守する信頼済みのノード統合機能が含まれています。セキュリティレビューでは、一貫した最低限のポリシーと、適用を開始する前に変更が必要なワークロードを特定する移行計画が求められています。
+:::
+
+:::predict NamespaceがPod Security AdmissionのRestricted warnモードで、root実行とhostPathボリュームが警告されています。Podは拒否されておらず、チームには2週間の是正期間があります。どのように強制モードを導入しますか？
+現在の警告記録を保持し、担当者と協力して両方の指摘を是正します。代表的なテンプレートがAdmissionを通過した後、Restricted enforceを有効にします。拒否がないのはwarnモードだからで、適合の証明ではありません。即時強制は予定外のロールアウト失敗を招くおそれがあります。
+:::
 
 ## 知っておくべきこと
 
@@ -73,21 +103,67 @@ metadata:
 | `audit` | アノテーションを記録し、リクエストを許可 | 違反の試行に関する一元的なレビュー |
 | `enforce` | 違反する Pod を拒否 | 移行後に必須となるポリシー境界 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **すべてのプロファイルを同じものとして扱う。** ワークロードの信頼度と互換性に基づいてレベルを選び、実際の Pod テンプレートでテストしてください。
 - **警告が作成をブロックすると考える。** 違反する Pod を拒否するのは適用モードだけです。警告を移行作業として追跡してください。
 - **Deployment だけを確認する。** 適用は Pod に対して行われます。コントローラーのイベントと、結果として作成された Pod のイベントを確認してください。
 - **アップグレード計画なしで `latest` を使用する。** 評価の予測可能性が重要な場合はポリシーバージョンを固定し、計画的に更新してください。
 - **アプリケーション名前空間全体を例外にする。** 例外の範囲を狭くし、担当者と理由を記録してください。
 - **プロファイルに合格すればセキュリティは万全だと考える。** 組織固有の要件や実行時のリスクには、別の制御を追加してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 制限の緩いプロファイル、互換性を重視するプロファイル、ハードニングされたプロファイルを区別する。
 - 目的が検出、記録、ブロックのどれかに基づいて、`warn`、`audit`、`enforce` を選択する。
 - ワークロードコントローラーがテンプレートを受け付けても、後の Pod 作成で失敗する理由を説明する。
 - ポリシーバージョンの固定と例外が運用に与える影響を認識する。
+:::
+
+```oca-lab
+{
+  "id": "cks-027-psa-rollout",
+  "title": "名前空間のAdmission強制を段階的に導入する",
+  "type": "branch",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Restrictedのwarnモードでroot実行とhostPathの使用が報告されています。ワークロードは拒否されておらず、担当者は修正時間枠を予定しています。次の手順は何ですか？",
+      "choices": [
+        {
+          "label": "警告ではワークロードがブロックされないため、直ちにenforceへ切り替える。",
+          "verdict": "avoid",
+          "outcome": "ワークロードの修正が済むまで、即時切り替えは延期されます。",
+          "explain": "warnモードは違反を報告しますが、ブロックはしません。強制すると既存テンプレートが拒否される可能性があります。"
+        },
+        {
+          "label": "具体的な検出結果を担当者と記録し、強制の前に代表的なワークロードテンプレートを修正する。",
+          "verdict": "best",
+          "next": "gate",
+          "outcome": "チームは具体的な作業項目と検証対象を得ます。",
+          "explain": "警告の証拠を使って既知の問題を解消し、Admissionの動作を変える前に実際のテンプレートをテストします。"
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "担当者から変更の準備ができたと報告されました。Restrictedのenforceモードを設定する前に、どの確認を行いますか？",
+      "choices": [
+        {
+          "label": "代表的なテンプレートを名前空間ポリシーに対して適用し、残る警告を確認してから、予定した時間枠で強制を有効にする。",
+          "verdict": "best",
+          "outcome": "既知のワークロードを検証したうえで、名前空間を強制モードに移行します。",
+          "explain": "テンプレートのAdmissionテストで、強制前にポリシーの意図した効果を確認できます。これにより、本番での作成や更新をブロックする前に検証できます。"
+        },
+        {
+          "label": "現在のPodをすべて削除し、コントローラーを確認せずに強制を有効にする。",
+          "verdict": "avoid",
+          "outcome": "サービス停止につながる近道は止められます。",
+          "explain": "コントローラーが準拠していないPodを再作成する可能性があります。削除はテンプレートの準備状況を証明せず、停止リスクを加えます。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 要約
 

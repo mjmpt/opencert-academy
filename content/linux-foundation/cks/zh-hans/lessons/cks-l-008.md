@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-008
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.4
+lang: zh-hans
 title: 通过网络和主机控制限制元数据访问
 summary: 谨慎使用网络策略，并从实际工作负载路径验证节点本地端点的暴露情况。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Your cluster must use a network plugin that supports NetworkPolicy enforcement
+  - traffic to and from the node where a Pod is running is always allowed
+- url: https://kubernetes.io/docs/concepts/services-networking/
+  title: Services, Load Balancing, and Networking (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Each pod in a cluster gets its own unique cluster-wide IP address
+  - NetworkPolicy is generally also implemented by the pod network implementation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医院的分析团队在托管 Kubernetes 集群上运行内部服务。一次安全审查询问，命名空间范围的出站策略能否阻止遭到入侵的 Pod 访问节点本地端点。团队发现存在一个策略对象，但从未测试网络提供商和主机网络例外情况。
+:::
 
 ## 需要了解的内容
 
@@ -69,21 +94,29 @@ spec:
 
 将策略和元数据设置纳入节点池或集群的配置流程，确保替换节点也具备相同保护。维护一份简短的已记录例外清单，其中包括负责人、原因、工作负载、节点池和审查日期。升级期间应重复金丝雀测试，因为插件行为、节点映像或托管服务默认设置可能会发生变化。对节点元数据选项的配置漂移，以及未经授权的工作负载更改（例如请求使用主机网络或特权设置）发出警报。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **假设 NetworkPolicy 资源会自动强制执行。** 确认当前使用的插件支持并应用该策略。
 - **仅使用 IP 块作为元数据防御手段。** NetworkPolicy 模型对节点流量有明确例外，因此也要使用提供商或主机级控制。
 - **忽略策略的累加行为。** 另一个被选中的策略可能允许该流量。评估所有适用规则的并集。
 - **只测试普通 Pod。** 主机网络和特权工作负载具有不同的访问路径。应明确测试或禁止它们。
 - **阻止出站流量时未考虑 DNS。** 仅添加工作负载需要的 DNS 路径，然后确认名称解析正常。
 - **把策略被接受视为强制执行的证明。** 从每个节点池中的代表性 Pod 验证数据包行为。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 CNI 插件在强制执行 NetworkPolicy 中的作用。
 - 说明为什么普通 Pod IP 规则可能无法控制节点元数据路径。
 - 区分 Pod 网络策略、主机级控制和提供商元数据控制。
 - 验证策略选择、累加权限、主机网络以及所需 DNS 行为。
+:::
+
+## 案例证据与处理
+
+网络策略只是此项调查的一层。元数据端点可能通过节点本地路由访问，其行为不同于普通 Pod 到 Pod 流量，因此策略对象本身不能证明已隔离。识别受影响 Pod 所在节点、运行时网络模式、端点地址和使用的路由。在不获取凭据材料的前提下，比较同一节点和另一获批测试节点上的行为。审查提供商支持的元数据保护控制和主机级过滤指南。如果预期网络策略能够发挥作用，应先确认插件确实执行该策略，并测试实际端点路径。没有证据表明宽泛规则能阻止元数据访问时，不要添加可能破坏 DNS 或应用流量的规则。记录每层控制的作用，由相应负责人通过受支持的控制实施更改，然后从工作负载上下文重新测试可达性。
+
+:::predict 出站拒绝策略阻止了对测试服务的访问，但 Pod 仍能访问节点元数据地址。可以得出什么结论？
+应在节点和提供商元数据控制层调查该路径，不能假定普通策略行为覆盖节点本地流量。确认插件行为并应用提供商支持的保护，然后在不暴露凭据的情况下重新测试。
+:::
 
 ## 总结
 

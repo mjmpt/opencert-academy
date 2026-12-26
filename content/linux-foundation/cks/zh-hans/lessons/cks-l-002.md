@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-002
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.1
+lang: zh-hans
 title: 设计并验证最小权限流量
 summary: 将应用依赖转换为明确的入站和出站规则，然后验证仍然可用的路径。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - NetworkPolicies are an application-centric construct
+  - 'There are two sorts of isolation for a pod: isolation for egress, and isolation for ingress'
+- url: https://kubernetes.io/docs/reference/kubernetes-api/networking/network-policy-v1/
+  title: NetworkPolicy API Reference (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - NetworkPolicySpec provides the specification of a NetworkPolicy
+  - NetworkPolicyIngressRule describes a particular set of traffic that is allowed to the pods matched by a NetworkPolicySpec's podSelector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售公司将其结账服务、订单 API 和数据库拆分为 Kubernetes 工作负载。在一次安全审查中，数据库接受来自所有命名空间的连接，而结账服务依赖集群 DNS 服务和外部税务端点。管理员必须记录所需路径，应用有方向性的规则且不破坏名称解析，并测试从源到目标的完整请求流。
+:::
 
 ## 需要了解的内容
 
@@ -76,22 +101,78 @@ API 团队会在应用出站策略之前单独记录出站需求。只有在检�
 
 使用 Kubernetes 检查命令验证对象意图，但不要将其作为强制执行效果的唯一证据。`kubectl get networkpolicy -n retail -o yaml` 显示已存储的规则。`kubectl get pods -n retail --show-labels` 和 `kubectl get namespaces --show-labels` 显示选择器输入。连通性测试可以确认插件实际观察到的行为。如果策略或 Pod 更改后测试结果立即不一致，请考虑插件传播情况，并在控制平面和数据平面收敛后再次测试。不能仅仅因为清单已被接受就关闭变更。
 
-## 常见问题
-
+:::warning 常见问题
 - **只检查目标规则。** 如果源或目标任一侧受到隔离，请验证源出站规则和目标入站规则。
 - **无意间分别编写选择器。** 如果两个条件都必须匹配，请将命名空间和 Pod 选择器放在同一个对端条目中。
 - **假设可以在 `ipBlock` 中放入主机名。** 请维护权威地址范围，或使用单独的受控出站机制。
 - **在出站默认拒绝时忘记名称解析。** 检查 Pod 解析器配置，并在应用完整策略后测试 DNS。
 - **期望后续策略撤销允许规则。** 由于规则是累加的，请删除或缩小贡献宽泛权限的策略。
 - **将成功应用策略视为连通性测试。** 通过实际网络插件验证预期允许和拒绝的路径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 沿着源出站隔离和目标入站隔离追踪 Pod 到 Pod 的连接。
 - 将组合的 Pod 和命名空间选择器理解为一个对端条件。
 - 根据依赖项，在基于选择器的对端和受维护的 IP 范围之间进行选择。
 - 识别出站限制可能破坏的依赖项，包括 DNS。
 - 解释为什么必须分别验证 NetworkPolicy 对象和运行时强制执行效果。
+:::
+
+## 案例证据与处理
+
+首次拒绝报告后，应用负责人提供了流量表：API Pod 接受来自 gateway 命名空间的 TCP 8443 流量，通过集群 DNS 解析服务名称，并向收集器发送审计事件。该表并不能证明这些命名空间中的每个 Pod 都应获得访问权限。将每项依赖转换为范围明确的对端和端口规则，并确认工作负载是发起连接还是接收连接。逐项测试必需流量，包括来自无关命名空间的负向测试。连接失败时，先比较源端出站隔离和目标端入站隔离，再编辑策略。还要确认 Service 选中的端点 Pod 带有策略预期的标签。每次只更改一条规则，并在变更记录中保留前后结果。这样可以区分缺少允许规则与选择器不匹配，避免用宽泛的命名空间例外解决单一故障。
+
+:::predict 网关能通过 TCP 8443 访问 API，但启用出站隔离后 API 名称解析失败。在开放宽泛的出站流量前，应验证哪项依赖？
+检查 API Pod 的出站策略是否允许访问集群 DNS Pod 以及所需的 DNS 传输，并确认本集群实际 DNS Pod 的标签和命名空间。从工作负载内部测试名称解析，然后只保留必需的 DNS 允许规则。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-002-network-flow-branch",
+  "type": "branch",
+  "title": "排查最小权限网络流量故障",
+  "prompt": "根据案例证据选择受控的管理响应。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "网关无法通过 TCP 8443 访问 API Pod。目标 Pod 已隔离入站流量，且网关没有出站策略。",
+      "choices": [
+        {
+          "label": "添加一条入站规则，允许所有命名空间访问 API 的所有端口。",
+          "verdict": "avoid",
+          "outcome": "无关客户端也会获得访问权限。",
+          "explain": "工单仅涉及一个网关和 TCP 8443。全面放行会掩盖选择器或端口的错误。"
+        },
+        {
+          "label": "将 API 入站对端选择器与网关的命名空间和标签进行比较，然后检查所有选择 API Pod 的策略。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "可定位目标端规则。",
+          "explain": "此处网关没有出站限制。检查 API 入站规则是否允许该命名空间和 Pod 标签的组合。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "选择器匹配，但流量仍然失败。如何验证剩余原因？",
+      "choices": [
+        {
+          "label": "分别执行允许和拒绝的连通性测试，并确认网络插件确实执行策略。",
+          "verdict": "best",
+          "outcome": "可验证预期流量边界。",
+          "explain": "用网关和未获准的来源测试同一端口。若两者均成功，需检查策略执行情况。"
+        },
+        {
+          "label": "将 kubectl apply 成功视为证明并关闭事件。",
+          "verdict": "avoid",
+          "outcome": "数据路径仍未经测试。",
+          "explain": "对象通过 API 校验并不能说明网络插件已执行规则。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a registered trademark of The Linux Foundation in the United States and other countries. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
 ## 总结
 

@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-029
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.2
+lang: zh-hans
 title: 保护 Kubernetes Secret 在存储和工作负载使用期间的安全
 summary: 通过加密、收窄访问范围、谨慎交付和轮换，减少 Secret 数据暴露。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+  title: Good practices for Kubernetes Secrets
+  checked: '2026-12-13'
+  expect:
+  - Secret objects are stored unencrypted in etcd
+  - Base64 encoding is not an encryption method
+- url: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  title: Encrypting Confidential Data at Rest
+  checked: '2026-12-13'
+  expect:
+  - The first provider in the list is used to encrypt resources written into the storage
+  - Performing a replace operation for each Secret will encrypt that content at rest
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区医疗服务提供商在其部署团队使用的代码仓库中发现了数据库密码。Kubernetes 中存在相应的 Secret 对象，但团队从未确认是否启用了 etcd 加密，也不清楚哪些服务账号可以读取该对象。你获准在变更窗口内控制此次暴露、建立防护措施，并替换凭据，同时避免将其打印到日志或命令历史中。
+:::
+
+
+:::predict 加密配置上线后，某个 Secret 已被重写，但经批准的存储审计仍发现较早的 Secret 记录使用旧 provider。新密钥对应的 provider 排在首位，旧解密密钥仍可用。安全的下一步是什么？
+继续受控重写，并测量仍由旧 provider 加密的记录数量，同时保留旧解密路径。只有在审计确认所有范围内的 Secret 均已重写且可通过新提供程序读取后，才按文档化流程退役旧密钥。
+:::
 
 ## 需要了解的内容
 
@@ -85,22 +115,68 @@ kubectl -n payments get secret billing-db -o jsonpath='{.metadata.resourceVersio
 | 收窄 Pod 交付范围 | 不需要该值的容器收到它 | 无法防范应用日志记录或向外披露 |
 | 外部 Secret 集成 | 普通清单中的静态值 | 除非工作负载身份的权限范围受到限制，否则无法自动实现最小权限 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - 将 Base64 数据当作加密。不要将真实 Secret 值放入清单或代码仓库。
 - 只检查 `get` 权限。还要检查 `list`、`watch`、Pod 创建权限和广泛绑定。
 - 以为新启用的加密会重写旧对象。应执行并验证受控迁移。
 - 在每台 API 服务器都能解密使用旧密钥写入的数据之前，就移除旧密钥。应分阶段轮换，并保留受保护的恢复副本。
 - 将凭据挂载到 Pod 中的每个容器。仅向需要它的容器授予访问权限。
 - 只在 Kubernetes 中轮换密码。应在后端服务中更改密码，并验证应用已恢复。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 Secret 对象类型与实际的加密和访问控制。
 - 理解 `list` 权限为何会暴露值，以及 Pod 创建为何会形成间接访问路径。
 - 确认用于处理新写入的有序提供程序，并了解重写现有对象的必要性。
 - 选择最小权限交付方式，将值仅交付给需要它的特定工作负载组件。
 - 在运维计划中纳入轮换、密钥可用性和应用行为。
+:::
+
+```oca-lab
+{
+  "id": "cks-029-secret-migration",
+  "title": "完成 Secret 加密迁移",
+  "type": "branch",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "新提供程序排在首位，旧密钥仍可用，且审计证据发现了旧 Secret 记录。应如何决定迁移方案？",
+      "choices": [
+        {
+          "label": "由于新写入使用首位 provider，现在就移除旧密钥。",
+          "verdict": "avoid",
+          "outcome": "暂停退役密钥。",
+          "explain": "现有记录可能仍需使用旧密钥解密；provider 顺序本身不会重写这些记录。"
+        },
+        {
+          "label": "继续受控重写并统计剩余的旧提供程序记录，同时保留旧解密路径。",
+          "verdict": "best",
+          "next": "retire",
+          "outcome": "迁移继续进行，同时保留可恢复的读取路径。",
+          "explain": "重写会通过当前启用的提供程序存储现有对象；退役密钥前需要覆盖情况的证据。"
+        }
+      ]
+    },
+    "retire": {
+      "prompt": "经批准的审计现已确认，范围内的每个 Secret 都已重写，并且可以通过新提供程序读取。接下来应如何处理？",
+      "choices": [
+        {
+          "label": "按照已记录的备份和部署流程退役旧密钥，然后验证 API 读取和健康状况。",
+          "verdict": "best",
+          "outcome": "在检查恢复方案后，移除了已不再需要的解密依赖。",
+          "explain": "完成迁移验证并受控处理密钥后，才能退役旧密钥；之后还要检查 API 可用性。"
+        },
+        {
+          "label": "删除所有 Secret，再从 Shell 历史记录中重新创建，以确保使用新加密方式。",
+          "verdict": "avoid",
+          "outcome": "否决了具有破坏性的重新创建操作。",
+          "explain": "这会带来数据丢失和凭据泄露风险；经批准的 API 重写已提供迁移路径。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

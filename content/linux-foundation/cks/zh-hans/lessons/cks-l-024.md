@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-024
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.3
+lang: zh-hans
 title: 使用 nftables 减少节点发起的出站连接
 summary: 将主机生成的流量与 Pod 转发流量分开检查，并规划易于维护的节点出站过滤器。
+origin: ai-draft
+sources:
+- url: https://www.netfilter.org/projects/nftables/manpage.html
+  title: nftables base-chain syntax
+  checked: '2026-12-13'
+  expect:
+  - type type hook hook
+  - policy policy
+- url: https://kubernetes.io/docs/concepts/security/security-checklist/
+  title: Kubernetes Security Checklist
+  checked: '2026-12-13'
+  expect:
+  - The Kubernetes API, kubelet API and etcd are not exposed publicly on Internet
+  - Access from the workloads to the cloud metadata API is filtered
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗保健机构有一个小型 Kubernetes 工作节点池，已记录管理网络和私有镜像镜像站。主机检查发现，节点进程可以向任何可达的公共地址发起连接。平台团队需要限制这条路径，同时保留集群管理、时间同步、日志记录和已批准的镜像操作。
+:::
+
+
+:::predict 更改节点出站规则后，只有 worker-3 上的 kubelet 健康探测和软件包镜像访问失败；Pod NetworkPolicy 对象没有变化，主机日志则显示新的 output-chain 丢弃计数增加。应检查哪一层？
+检查 worker-3 上的节点主机出站过滤层，包括 output 基础链、链优先级以及匹配目标的规则。计数器指向主机规则，而非 Pod NetworkPolicy。
+:::
 
 ## 需要了解的内容
 
@@ -66,23 +96,69 @@ table inet node_egress {
 | 节点到镜像仓库镜像站 | 主机 output 或出站代理 | 镜像源和镜像站配置 | 正常拉取和升级拉取是否都能正常进行？ |
 | IPv6 节点流量 | IPv6 或 inet family 规则 | 地址、路由、解析器应答 | IPv6 是否受相同决策约束？ |
 
-## 常见问题
-
+:::warning 常见问题
 - **只过滤 output 钩子，并假定所有 Pod 流量都受到控制。** 确认 CNI 是否会路由、桥接、封装流量，或绕过该主机路径。
 - **创建普通链，却没有附加或调用它。** 确认活动的基本链能够触达预期规则。
 - **未检查规则归属就添加第二个防火墙管理器。** 首先检查完整规则集和持久化机制。
 - **只允许 IPv4。** 检查 IPv6 路由，并在启用 IPv6 时实施等效限制。
 - **尚未确认管理依赖项就丢弃节点流量。** 盘点并测试 API、DNS、时间、镜像仓库和可观测性路径。
 - **保留宽泛的紧急例外规则。** 记录负责人和到期时间，然后用范围明确且经过审查的规则替换它。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 output 上的本地生成流量与 forward 上的路由流量。
 - 说明为什么节点防火墙规则可能无法覆盖所有 Pod 数据路径。
 - 认识默认丢弃出站流量设计的运维影响。
 - 将规则归属、持久化、IPv4 和 IPv6 纳入审查范围。
 - 根据有记录的节点依赖项选择范围明确的目标和端口允许规则。
 - 验证获准的管理流量正常，同时未授权目标受到阻止。
+:::
+
+```oca-lab
+{
+  "id": "cks-024-node-egress-review",
+  "title": "排查工作节点出站流量异常",
+  "type": "branch",
+  "start": "layer",
+  "nodes": {
+    "layer": {
+      "prompt": "主机规则集更新后，只有 worker-3 无法访问软件包镜像站。Pod 策略没有变化，且主机 output 链的丢弃计数器持续增加。变更负责人应调查哪里？",
+      "choices": [
+        {
+          "label": "检查 worker-3 上的节点 output 基础链、链优先级以及匹配的目标地址规则。",
+          "verdict": "best",
+          "next": "restore",
+          "outcome": "调查范围锁定在节点主机过滤层。",
+          "explain": "由主机发起的连接会经过主机 output 处理。计数器将此次丢弃定位在该处。"
+        },
+        {
+          "label": "为受影响的命名空间添加允许所有出站流量的 NetworkPolicy。",
+          "verdict": "avoid",
+          "outcome": "暂缓应用所提议的命名空间策略。",
+          "explain": "宽泛的 Pod 策略无法解释主机 output 计数器，还会削弱工作负载边界。"
+        }
+      ]
+    },
+    "restore": {
+      "prompt": "审查发现一条新增的丢弃规则排在已批准的软件包镜像站例外规则之前。最安全的纠正措施是什么？",
+      "choices": [
+        {
+          "label": "删除节点上的所有防火墙规则，改为依赖边界防护。",
+          "verdict": "avoid",
+          "outcome": "拒绝了该回滚提议，因为它会移除无关的防护措施。",
+          "explain": "清空全部规则可能暴露节点服务，并移除与此次事件无关的控制措施。"
+        },
+        {
+          "label": "通过受管规则集恢复已批准的例外规则顺序，然后检查计数器和节点健康状况。",
+          "verdict": "best",
+          "outcome": "软件包访问恢复，同时保留其余节点策略。",
+          "explain": "范围明确且受管控的修正便于审查，并能确认预期流量路径和主机健康状况。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

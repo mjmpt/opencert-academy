@@ -32,9 +32,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health services company is standardizing a small image-processing API across two Kubernetes node pools. A security review finds that the containers can invoke syscalls their application never needs. The platform team must apply a syscall filter without breaking image decoding, then ensure the setting follows the workload through scheduling and rollout.
+:::
+
+
+:::predict A Pod begins failing after a reviewed Localhost seccomp profile is enabled; the event reports a denied syscall used by the application during startup, while the same image starts with RuntimeDefault; what should the administrator do next?
+Treat the profile as a compatibility mismatch, identify the documented startup requirement, and revise and review the Localhost profile before a staged retest. Do not remove all syscall filtering as the first response; the comparison isolates the custom profile as the likely cause.
+:::
 
 ## What you need to know
 
@@ -115,20 +120,20 @@ A Pod can remain pending or fail container creation when a requested node-local 
 
 A seccomp profile is not a mechanism for inspecting packet traffic or controlling which files a process can read. Pair it with least-privilege capabilities, a read-only root filesystem when compatible, resource limits, and network controls. Security layers work best when their roles are explicit and their failures are observable.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming `RuntimeDefault` means identical rules everywhere.** Test on each supported runtime and keep the runtime version in the release evidence.
 - **Using `Localhost` without distributing the profile.** Make profile installation and verification part of node provisioning and replacement.
 - **Setting the field only at Pod level while a container overrides it.** Inspect the final Pod specification for every container.
 - **Treating a blocked application call as proof that the control is unusable.** Identify the call, reproduce the business path, and make the narrowest reviewed adjustment.
 - **Confusing seccomp with filesystem or network policy.** Combine controls according to the boundary each one protects.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish runtime default, node-local, and unconfined profile choices.
 - Identify whether a profile belongs at Pod scope or container scope for a stated workload.
 - Recognize the node preparation required by a local profile.
 - Trace a failure through the Pod specification, node profile availability, runtime, and application evidence.
+:::
 
 ## Summary
 

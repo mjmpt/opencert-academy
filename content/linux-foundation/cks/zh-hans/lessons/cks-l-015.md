@@ -1,14 +1,41 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-015
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.3
+lang: zh-hans
 title: 追踪 Kubernetes API 请求的身份验证
 summary: 跟踪请求经过传输、身份验证、授权和准入的过程。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+  - Authentication
+  - Admission control
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authentication/
+  title: Authenticating
+  checked: '2026-12-13'
+  expect:
+  - authentication
+  - client certificates
+  - bearer tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗平台团队收到报告，称一名工程师可以连接到 API 服务器，但在部署版本时遇到不一致的失败。一个请求返回 `Unauthorized`；另一个返回 `Forbidden`。值班管理员必须在更改访问权限之前，区分身份路径故障和权限缺失。团队还需要一种可重复的方法，用于验证部署作业实际使用的 kubeconfig context。
+:::
 
 ## 需要了解的内容
 
@@ -59,22 +86,26 @@ kubectl cluster-info
 
 结束事件处理时，应记录所选 context、身份来源、准确请求、失败阶段和针对性修正。重新运行只读检查，然后通过团队的常规审批流程验证预期更改。这样可以留下记录，证明修复针对的是发生故障的阶段，而不是用更广泛的访问权限掩盖问题。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **将可信的 TLS 连接当作授权。** TLS 保护连接并验证端点。还要继续检查身份验证和授权。
 - **把 401 和 403 当作可以互换的状态码。** 根据响应类别选择调查路径，然后结合请求详情和审计证据进行确认。
 - **未确认身份就更改 RBAC。** 首先确定经过身份验证的用户名和所属组。绑定到不同名称无法帮助调用者。
 - **假定交互式 context 与 CI 一致。** 在命令执行时检查作业环境、显式标志和合并配置。
 - **分享原始 kubeconfig 输出。** 在本地查看，并在附加证据前遮盖令牌、证书和插件参数。
 - **通过扩大角色来解决准入拒绝。** 如果授权已经成功，应检查策略决策和对象字段。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按正确的请求顺序排列传输安全、身份验证、授权和准入。
 - 区分未知或未经身份验证的调用者与已通过身份验证但缺少访问权限的调用者。
 - 说明 kubeconfig 中的 context 选择控制什么，以及它不能证明什么。
 - 在提出更改建议前，选择能够识别故障安全阶段的证据。
 - 避免通过扩大权限绕过对象策略拒绝。
+:::
+
+:::predict 审查 RoleBinding 后未发现匹配授权，但 API 请求仍获准。API 服务器配置为在 RBAC 之后使用另一个授权器。在更改 Role 之前，审计应确认什么？
+沿着已配置的授权链追踪请求，并确定是哪个授权器返回了 allow。RBAC 授权会在其规则范围内累加，但另一个已配置的授权器也可能决定请求结果。修改 Role 前，先确认身份、请求属性和授权器配置，因为观察到的决定并非由该 Role 造成。
+:::
 
 ## 总结
 

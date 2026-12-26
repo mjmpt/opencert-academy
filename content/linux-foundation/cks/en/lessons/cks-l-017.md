@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider receives a vulnerability notice affecting a Kubernetes component in its production clusters. The security team requests a remediation date, while the platform team must preserve admission, scheduling, and application availability. The cluster was installed with kubeadm, but its API compatibility tests and maintenance window have not yet been reviewed.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,73 @@ The on-call team monitors API availability, node readiness, application error ra
 
 A patch upgrade is not risk-free. It changes running software and can expose configuration assumptions. A minor upgrade has a wider compatibility surface. In both cases, the target should be supported and the chosen path should match the cluster's management method.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Updating only the API server.** Nodes and clients also have version relationships. Follow the documented component sequence and check skew.
 - **Assuming the latest release is automatically compatible.** Review target-version requirements, APIs, add-ons, and workload behavior before rollout.
 - **Draining several nodes at once.** Capacity and disruption budgets may be exhausted. Start with a controlled batch and verify service health.
 - **Treating a successful package install as remediation evidence.** Verify running versions and application health after the change.
 - **Using kubeadm steps on a managed service.** Follow the service provider's supported upgrade mechanism and schedule.
 - **Skipping recovery preparation because the change is security-related.** Urgency increases the need for clear stop conditions and a tested recovery path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate patch and minor upgrades to vulnerability remediation and support status.
 - Check compatibility and version-skew rules before selecting an upgrade target.
 - Identify control-plane, node, client, and add-on work in the upgrade scope.
 - Preserve capacity and disruption controls while nodes enter maintenance.
 - Choose the procedure that matches the cluster deployment method.
+:::
+
+:::predict A vulnerability notice identifies a fixed patch for the cluster version in use. A team proposes an immediate minor-version jump, while the release guidance documents the patch and the cluster has not passed compatibility checks. What is the defensible plan?
+Inventory affected versions and apply the documented fixed patch through the supported upgrade path after compatibility and capacity checks. A minor jump may introduce unrelated API or skew changes and is not justified by the evidence when a fixed patch is available.
+:::
+
+```oca-lab
+{
+  "id": "cks-l-017-admin-branch",
+  "type": "branch",
+  "title": "Plan a Kubernetes security patch",
+  "prompt": "Use the supplied administrative evidence to select a scoped, supportable decision.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The notice identifies a fixed patch for the installed minor version. Compatibility testing is incomplete. Which path should lead?",
+      "choices": [
+        {
+          "label": "Jump to the newest minor version before checking API or add-on compatibility.",
+          "verdict": "avoid",
+          "outcome": "Unassessed changes are added",
+          "explain": "The notice identifies a patch. A minor jump can introduce unrelated compatibility changes."
+        },
+        {
+          "label": "Confirm affected clusters and target patch, then finish supported version, compatibility, capacity, and maintenance checks.",
+          "next": "canary",
+          "verdict": "best",
+          "outcome": "The response remains scoped to the finding",
+          "explain": "Inventory establishes exposure, and the checks protect a supported upgrade path."
+        }
+      ]
+    },
+    "canary": {
+      "prompt": "Staging checks pass and the window is approved. What is the next production step?",
+      "choices": [
+        {
+          "label": "Upgrade one planned unit at a time, checking health and capacity after each and pausing on regression.",
+          "verdict": "best",
+          "outcome": "The rollout has a stop point",
+          "explain": "A staged sequence limits impact and supplies evidence between changes."
+        },
+        {
+          "label": "Upgrade all nodes in parallel to finish quickly.",
+          "verdict": "avoid",
+          "outcome": "Capacity can be lost together",
+          "explain": "Parallel changes remove observation points and can exceed disruption limits."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

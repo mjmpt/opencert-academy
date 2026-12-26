@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-025
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.4
+lang: zh-hans
 title: 使用 seccomp 限制工作负载
 summary: 使用 RuntimeDefault 配置文件或经过审核的节点本地配置文件，为 Kubernetes 工作负载选择并验证系统调用筛选器。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tutorials/security/seccomp/
+  title: Restrict a Container's Syscalls with seccomp (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - seccompProfile
+  - RuntimeDefault
+- url: https://kubernetes.io/docs/reference/node/seccomp/
+  title: Seccomp and Kubernetes (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Localhost
+  - localhostProfile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗服务公司正在两个 Kubernetes 节点池中统一部署一个小型图像处理 API。安全审查发现，容器可以调用应用实际上并不需要的系统调用。平台团队必须应用系统调用筛选器，且不能破坏图像解码，然后确保该设置在调度和发布过程中始终应用于工作负载。
+:::
+
+
+:::predict 启用经过审查的 Localhost seccomp 配置文件后，某个 Pod 开始失败；事件报告应用启动时使用的系统调用被拒绝，而同一镜像使用 RuntimeDefault 可以启动。管理员接下来应怎么做？
+根据拒绝记录确认应用确实需要的系统调用，审查并调整 Localhost 配置文件，然后在非生产环境验证。继续保留 seccomp 限制，不要因单项拒绝而关闭整项防护或改用不受限配置文件。
+:::
 
 ## 需要了解的内容
 
@@ -89,20 +119,20 @@ kubectl -n image-test logs deployment/image-api
 
 seccomp 配置文件不能用于检查数据包流量，也不能控制进程可读取哪些文件。应结合最小权限 capabilities、兼容时采用的只读根文件系统、资源限制和网络控制。只有明确各安全层的职责并确保其故障可观测时，分层安全控制才能发挥最佳作用。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **假定 `RuntimeDefault` 在所有环境中都表示相同规则。** 应在每个受支持的运行时上进行测试，并在发布证据中记录运行时版本。
 - **使用 `Localhost` 却不分发配置文件。** 将配置文件安装和验证纳入节点预配和节点替换流程。
 - **只在 Pod 级设置字段，而容器级设置覆盖了它。** 检查最终 Pod 规范中的每个容器。
 - **将应用调用被阻止视为该控制无法使用的证据。** 确认具体调用，复现相应业务流程，并进行范围最小且经过审核的调整。
 - **混淆 seccomp 与文件系统或网络策略。** 根据每种控制所保护的边界组合使用。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分运行时默认、节点本地和不受限制的配置文件选择。
 - 根据给定工作负载判断配置文件应设置在 Pod 级还是容器级。
 - 识别使用本地配置文件所需的节点准备工作。
 - 沿着 Pod 规范、节点配置文件可用性、运行时和应用证据追踪故障。
+:::
 
 ## 总结
 

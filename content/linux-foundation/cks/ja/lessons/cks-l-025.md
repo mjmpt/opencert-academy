@@ -1,14 +1,43 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-025
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.4
+lang: ja
 title: seccompでワークロードを制限する
 summary: RuntimeDefaultプロファイルまたはレビュー済みのノードローカルプロファイルを使用して、Kubernetesワークロードのシステムコールフィルターを選択し、検証します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tutorials/security/seccomp/
+  title: Restrict a Container's Syscalls with seccomp (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - seccompProfile
+  - RuntimeDefault
+- url: https://kubernetes.io/docs/reference/node/seccomp/
+  title: Seccomp and Kubernetes (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Localhost
+  - localhostProfile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療サービス企業が、2つのKubernetesノードプールで小規模な画像処理APIを標準化しています。セキュリティレビューで、コンテナがアプリケーションでは必要としないシステムコールを実行できることが判明しました。プラットフォームチームは、画像デコードを壊さずにシステムコールフィルターを適用し、スケジューリングとロールアウトを通じて設定がワークロードに引き継がれるようにする必要があります。
+:::
+
+:::predict レビュー済みのLocalhost seccompプロファイルを有効にした後、Podが失敗します。イベントには起動時に使うsyscallの拒否が記録され、同じイメージはRuntimeDefaultなら起動します。管理者が次に行うべきことは何ですか？
+互換性の不一致として扱い、文書化された起動要件を特定してLocalhostプロファイルを修正、レビューしたうえで段階的に再テストします。最初の対応としてsyscallフィルタリングをすべて外してはいけません。比較結果からカスタムプロファイルが原因候補だと分かります。
+:::
 
 ## 知っておくべきこと
 
@@ -89,20 +118,20 @@ kubectl -n image-test logs deployment/image-api
 
 seccompプロファイルは、パケット通信を検査したり、プロセスが読み取れるファイルを制御したりする仕組みではありません。最小権限のケイパビリティ、互換性がある場合は読み取り専用のルートファイルシステム、リソース制限、ネットワーク制御を組み合わせてください。セキュリティレイヤーは、それぞれの役割が明確で、障害を観測できるときに最も効果を発揮します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **`RuntimeDefault`なら、どこでも同じルールが適用されると思い込む。** サポート対象の各ランタイムでテストし、リリースの証拠にランタイムのバージョンを記録してください。
 - **プロファイルを配布せずに`Localhost`を使う。** プロファイルのインストールと検証を、ノードのプロビジョニングと置き換えの一部にしてください。
 - **コンテナ側で上書きされているのに、Podレベルだけでフィールドを設定する。** 最終的なPod仕様を、すべてのコンテナについて確認してください。
 - **アプリケーションのシステムコールがブロックされたことを、制御が使えない証拠とみなす。** システムコールを特定し、業務上の処理を再現して、レビュー済みの最小限の調整を行ってください。
 - **seccompをファイルシステムポリシーやネットワークポリシーと混同する。** それぞれが保護する境界に応じて制御を組み合わせてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ランタイムのデフォルト、ノードローカル、unconfinedの各プロファイル選択肢を区別する。
 - 示されたワークロードで、プロファイルをPodスコープとコンテナスコープのどちらに設定するかを判断する。
 - ローカルプロファイルに必要なノード準備を把握する。
 - Pod仕様、ノード上のプロファイルの有無、ランタイム、アプリケーションの証拠をたどって障害を調査する。
+:::
 
 ## まとめ
 

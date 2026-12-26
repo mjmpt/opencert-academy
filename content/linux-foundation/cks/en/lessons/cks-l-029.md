@@ -31,9 +31,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider finds a database password in a repository used by its deployment team. The Secret object exists in Kubernetes, but the team has never confirmed whether etcd encryption is enabled or which service accounts can read it. You are assigned a change window to contain the exposure, establish controls, and replace the credential without printing it into logs or command history.
+:::
+
+
+:::predict A Secret was rewritten after encryption configuration rollout, but an approved storage audit still finds older Secret records using the previous provider; the first provider is the new key and the prior decryption key remains available; what is the safe next action?
+Continue the controlled rewrite and verify migration coverage before retiring the prior decryption key. Provider ordering governs new writes, while retained old records still need the old key to be readable; removing it now risks making existing data unavailable.
+:::
 
 ## What you need to know
 
@@ -110,22 +115,69 @@ Next, remove the exposed credential from the source repository and its accessibl
 | Narrow Pod delivery | Unneeded containers receiving the value | Protection from application logs or outbound disclosure |
 | External secret integration | Static values in ordinary manifests | Automatic least privilege unless workload identity is scoped |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating base64 data as encryption. Keep real Secret values out of manifests and repositories.
 - Checking only `get` permission. Also inspect `list`, `watch`, Pod creation, and broad bindings.
 - Assuming newly enabled encryption rewrites old objects. Perform and verify a controlled migration.
 - Removing an old key before every API server can decrypt data written with it. Stage rotation and keep a protected recovery copy.
 - Mounting credentials into every container in a Pod. Grant access only to the container that requires it.
 - Rotating a password only in Kubernetes. Change it at the backing service and verify application recovery.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Secret object type from actual encryption and access controls.
 - Recognize why `list` permission exposes values and why Pod creation can create an indirect access path.
 - Identify the ordered provider that handles new writes and the need to rewrite existing objects.
 - Choose least-privilege delivery to the specific workload component that needs a value.
 - Include rotation, key availability, and application behavior in the operational plan.
+:::
+
+
+```oca-lab
+{
+  "id": "cks-029-secret-migration",
+  "title": "Complete Secret encryption migration",
+  "type": "branch",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "The new provider is first, the old key remains available, and audit evidence finds old Secret records. What is the migration decision?",
+      "choices": [
+        {
+          "label": "Remove the old key now because new writes use the first provider.",
+          "verdict": "avoid",
+          "outcome": "Key retirement is paused.",
+          "explain": "Existing records may still require the prior key for decryption; provider order alone does not rewrite them."
+        },
+        {
+          "label": "Continue controlled rewrites and measure remaining old-provider records while retaining the old decrypt path.",
+          "verdict": "best",
+          "next": "retire",
+          "outcome": "The migration proceeds with a recoverable read path.",
+          "explain": "Rewriting stores existing objects through the active provider; coverage evidence is needed before key retirement."
+        }
+      ]
+    },
+    "retire": {
+      "prompt": "The approved audit now confirms every in-scope Secret was rewritten and readable through the new provider. What follows?",
+      "choices": [
+        {
+          "label": "Retire the old key under the documented backup and rollout procedure, then verify API reads and health.",
+          "verdict": "best",
+          "outcome": "The obsolete decrypt dependency is removed with a checked recovery plan.",
+          "explain": "Retirement follows verified migration and controlled key handling, with API availability checked afterward."
+        },
+        {
+          "label": "Delete all Secrets and recreate them from shell history to ensure fresh encryption.",
+          "verdict": "avoid",
+          "outcome": "The destructive recreation is rejected.",
+          "explain": "It risks data loss and credential disclosure; approved API rewrites already provide the migration path."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

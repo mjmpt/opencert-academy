@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-032
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.1
+lang: zh-hans
 title: 构建更小的运行时镜像
 summary: 从交付的容器镜像中移除构建工具和未使用的文件，同时保留运行时所需内容。
+origin: ai-draft
+sources:
+- url: https://docs.docker.com/build/building/multi-stage/
+  title: Multi-stage builds (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - leaving behind everything you don't want in the final image
+  - You can selectively copy artifacts from one stage to another
+- url: https://docs.cloud.google.com/service-mesh/docs/enable-optional-features-in-cluster
+  title: Distroless and debug image options (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - you may override the imageType by using the following pod annotation
+  - the image type of a deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司在漏洞评估发现生产容器中包含编译器、包管理器、测试夹具和未使用的实用工具后，对支付 API 镜像进行审查。该服务只需要编译后的服务器程序和少量运行时资源。发布团队必须减少不必要的组件，同时确保启动不受影响、不遗漏安全更新，也不让事件诊断变得不可能。
+:::
 
 ## 需要了解的内容
 
@@ -78,22 +103,53 @@ ENTRYPOINT ["/payments-api"]
 
 发布记录应关联源代码版本、构建器镜像、依赖锁定信息、最终基础镜像引用、制品摘要、扫描结果和预发布环境测试结果。构建应使用经过审查的输入重复执行。如果安全更新更改了基础镜像，应重新构建并测试，而不是交互式地修补正在运行的容器。不可变部署实践便于审查新制品，并允许在需要回滚时重新部署已知摘要。
 
-## 常见问题
+```oca-lab
+{
+  "id": "cks-l-032-branch-lab",
+  "type": "branch",
+  "title": "运行时镜像发布",
+  "prompt": "预发布环境已启动，但无法解析服务名称。请选择安全的下一步。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "预发布环境已启动，但无法解析服务名称。请选择安全的下一步。",
+      "choices": [
+        {"label": "将解析器配置和运行时文件与已知可用镜像比较；加入已验证的最小依赖，然后重新测试确切摘要。", "next": "resolution", "verdict": "best", "outcome": "保留构建与运行时的分离", "explain": "精简镜像仍需要其必需的运行时文件。先诊断解析失败，再加入内容。"},
+        {"label": "将整个构建器文件系统复制到运行时阶段。", "verdict": "avoid", "outcome": "不需要的构建工具重新进入镜像", "explain": "复制整个构建器会破坏镜像边界，也没有找出缺失的需求。"}
+      ]
+    },
+    "resolution": {
+      "prompt": "修正后的镜像通过 DNS 和就绪检查。发布记录应包含哪些证据？",
+      "choices": [
+        {"label": "记录源代码修订版本、构建器和运行时引用、最终摘要、文件清单、扫描结果及预发布结果。", "verdict": "best", "outcome": "制品可追溯", "explain": "这些字段将经过审查的输入与已测试内容关联起来。"},
+        {"label": "仅凭较小的字节数和可变标签批准。", "verdict": "avoid", "outcome": "大小不能证明内容或运行行为安全，标签也可能移动。", "explain": "证据无法标识实际交付的内容"}
+      ]
+    }
+  }
+}
+```
 
+:::predict 候选镜像小了 74 MB，包含 /payments-api 和 CA 证书，但预发布环境报告 DNS 查询失败，启动本身成功。发布工程师首先应调查什么？
+
+先将解析器行为和必需运行时文件与可用镜像比较，然后只加入已验证的依赖，或选择兼容且维护中的基础镜像，并重新测试确切镜像摘要。
+:::
+
+:::warning 常见问题
 - **在未分析依赖项的情况下使用尽可能小的基础镜像。** 验证库、证书、数据文件和运行时行为。
 - **完整复制构建器。** 只从构建阶段复制指定的运行时输出。
 - **认为镜像小就自动安全。** 执行扫描和补丁更新，并验证来源和应用程序依赖项。
 - **在后续层中删除文件。** 在不必要的内容进入镜像层之前将其排除。
 - **忘记维护基础镜像。** 跟踪更新，并在相关修复发布后重新构建。
 - **仅为方便而保留 Shell。** 使用日志和受控的调试工具，同时保持生产内容精简。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明多阶段构建如何将构建时依赖项排除在最终镜像之外。
 - 根据二进制文件和资源的实际需求选择运行时基础镜像。
 - 了解无 Shell 镜像在安全和运维方面的权衡。
 - 区分占用空间缩减与镜像补丁更新、扫描和制品可信度。
 - 缩减内容后验证已部署的制品及其更新路径。
+:::
 
 ## 总结
 

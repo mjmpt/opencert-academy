@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment company finds several workloads pulling images from personal namespaces and public registries. The platform team has selected an internal registry for production, but developers still need a clear release path and operators need a way to reject images that were not approved. You are asked to restrict image sources and verify that a release signature matches both the trusted publisher and the exact image.
+:::
 
 ## What you need to know
 
@@ -71,8 +71,8 @@ Start by inventorying current image references from Deployments, StatefulSets, D
 For an approved image, resolve the release to a digest and verify its signature before promotion. An identity-based Cosign check has this general form:
 
 ```sh
-cosign verify registry.example.com/payments/api@sha256:REPLACE_WITH_APPROVED_DIGEST \\
-  --certificate-identity=release-bot@example.com \\
+cosign verify registry.example.com/payments/api@sha256:REPLACE_WITH_APPROVED_DIGEST \
+  --certificate-identity=release-bot@example.com \
   --certificate-oidc-issuer=https://issuer.example.com
 ```
 
@@ -84,21 +84,77 @@ Private image pulls require separate configuration. If the workload uses a names
 
 Roll out in stages. First run policy in audit mode if available and report noncompliant references to their owners. Migrate each image to the approved repository and signed release process. Then enforce rejection and monitor denied requests. Keep a break-glass path controlled by incident procedures, with explicit approval and an expiration, rather than a permanent wildcard exemption.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cks-l-034-branch-lab",
+  "type": "branch",
+  "title": "Signed image admission",
+  "prompt": "The approved registry has the ticketed digest, but verification reports a staging identity.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The approved registry has the ticketed digest, but verification reports a staging identity.",
+      "choices": [
+        {
+          "label": "Hold it and confirm issuer and certificate identity against the approved production workflow before verifying the same digest again.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "Verification remains fail-closed",
+          "explain": "Registry location and ticket do not prove signer identity. Resolve the mismatch from release process evidence."
+        },
+        {
+          "label": "Allow every identity from the signing provider because the digest matches the ticket.",
+          "verdict": "avoid",
+          "outcome": "Trust scope becomes too broad",
+          "explain": "Broad identity acceptance can admit artifacts from unrelated workflows."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "Verification now passes for the same digest and production identity. What should change control preserve?",
+      "choices": [
+        {
+          "label": "Record registry, digest, expected issuer and identity, verification result, policy revision, and approver.",
+          "verdict": "best",
+          "outcome": "Approval can be reproduced",
+          "explain": "The digest and trust conditions let another reviewer repeat the decision."
+        },
+        {
+          "label": "Record only the image tag and a screenshot.",
+          "verdict": "avoid",
+          "outcome": "A tag can move, and a screenshot omits reproducible identity and policy context.",
+          "explain": "Verification cannot be tied to content"
+        }
+      ]
+    }
+  }
+}
+```
 
+A source restriction and a signature check answer different operational questions. Admission policy can reject an image reference outside an approved registry, but a registry can contain artifacts from several teams and workflows. Signature verification should bind the exact digest to the expected issuer and signer identity. When verification fails, retain the command output, policy revision, image digest, and time of the check. Compare those values with the release pipeline record and certificate identity before deciding whether the cause is a wrong artifact, a changed identity, or a verification configuration error. Each explanation calls for a different correction. Rebuilding is appropriate only when the artifact is wrong; changing trusted identity is appropriate only after the release owner confirms a documented workflow change. Retest the original digest after configuration review so a transient pass does not conceal that the content changed.
+
+Keep a known-good verification example in the release procedure so operators can distinguish an identity mismatch from an unavailable transparency or registry service. Record who owns each recovery step and when policy changes took effect.
+
+:::predict Admission accepts the approved registry, but verification of the ticketed digest reports release-bot@staging.example while policy expects release-bot@prod.example. What is the safe disposition?
+
+Hold the candidate. Confirm issuer and signer identity against the approved production workflow, then verify the exact digest again. Registry location and ticket metadata do not resolve a signing identity mismatch.
+:::
+
+:::warning Common pitfalls
 - **Allowing a registry host without repository scope.** Review namespace and repository ownership too.
 - **Assuming pull authentication is artifact approval.** Add separate signature and policy checks.
 - **Verifying a tag and deploying a tag.** Verify and deploy the same immutable digest.
 - **Trusting any certificate from an issuer.** Constrain the expected signer identity and issuer.
 - **Disabling claim checks after a mismatch.** Find the mismatch and verify the intended artifact.
 - **Enforcing an untested deny rule cluster-wide.** Audit, migrate known workloads, then enforce with a recovery procedure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Differentiate registry restrictions, pull authentication, and artifact trust.
 - Explain why a digest provides a stable reference while a tag can move.
 - Verify signatures using an explicitly trusted key or identity and issuer.
 - Apply policy consistently to workloads and account for operational exceptions.
+:::
 
 ## Summary
 

@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-009
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.5
+lang: zh-hans
 title: Kubernetes 平台二进制文件校验和验收
 summary: 构建一个可重复的验收步骤，将 Kubernetes 二进制文件与其发布版本和架构绑定，检查已发布的摘要，并在验证失败时阻止安装。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+  title: Install and Set Up kubectl on Linux (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Download the same version of the binary and checksum.
+  - sha256sum --check
+- url: https://kubernetes.io/releases/download/
+  title: Kubernetes release downloads
+  checked: '2026-12-13'
+  expect:
+  - All binaries as well as container images are available for multiple operating systems as well as hardware architectures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医院平台团队正在准备一次受控的 Kubernetes 维护窗口。变更单指定了 Linux x86-64 跳板机所需的特定 `kubectl` 版本，但下载缓存中还包含一份来自开发工作站的 ARM64 文件。发布经理要求提供证据，证明暂存用于安装的文件与已发布的版本制品一致。你需要制定一套验收流程，在特权复制操作将未经检查的二进制文件放到管理员主机之前，采取默认拒绝策略。
+:::
 
 ## 必须了解的内容
 
@@ -67,22 +91,78 @@ sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 
 对于自动化流程，请确保命令失败时流水线终止，并确保日志保留所选版本、架构、源 URL 和验证状态。避免在未保存一次取值的情况下两次获取 `stable.txt`。发布版本可能在请求之间发生变化，从而导致二进制文件和校验和来自不同版本。请将所选版本保存到一个变量中，或固定为经过审核的版本。如果部署流水线可以强制执行非零失败状态，就不要使用只打印摘要供人工比较的检查方式。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **使用了其他发布版本的校验和。** 固定一次发布版本，并从同一版本路径获取二进制文件及其摘要。
 - **将摘要匹配视为发布者身份的证明。** 校验和只能证明文件与预期值相同。如果所需保证包括发布签名者身份，请使用签名验证。
 - **忽略架构。** 有效的 ARM64 制品并不是目标 amd64 可执行文件。安装前请匹配主机架构。
 - **检查失败后仍继续操作。** 将不匹配、缺少校验和、HTTP 错误或非零状态视为必须停止的情况。
 - **验证前就安装。** 将下载文件保留在暂存区，只有在所需检查通过后才复制到特权路径。
 - **混淆报告的版本与完整性。** 校验和和版本输出提供不同的证据，因此在策略要求时应同时记录两者。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 下载前选择确切的组件、发布版本、操作系统和架构。
 - 将二进制文件与同一发布路径上发布的校验和配对。
 - 理解 SHA-256 比较成功或失败的含义，并在失败时停止。
 - 说明校验和可以检测什么，以及为何它不能独立验证其来源。
 - 区分制品完整性证据与客户端版本兼容性检查。
+:::
+
+## 案例证据与处理
+
+制品接收证据应将下载的字节与获批变更关联起来。发布负责人工单指定 Linux amd64 客户端和固定补丁版本，但缓存中有一个文件名相同的 ARM64 可执行文件。将每个候选文件放在干净的暂存目录中，并记录来源 URL、版本、体系结构、摘要和下载时间。从与二进制文件相同的固定发布路径获取校验和。不匹配可能表示文件损坏、下载不完整，或版本和体系结构混淆，不能据此用计算出的值替换预期摘要。校验和通过后再检查文件类型和客户端版本。这些检查有助于发现平台或版本错误，但不能证明完整性。如果参考摘要的来源本身可疑，应停止操作，并按照组织的可信来源流程处理后再批准安装。
+
+:::predict 暂存客户端报告的版本已获批准，但其 SHA-256 比对未通过固定发布校验和。管理员可以安装吗？
+不可以。不要将其放入特权路径；重新检查版本和体系结构是否匹配，并从同一可信固定发布源重新获取工件和校验和。只有比对成功且获得记录在案的批准后才能继续。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-009-binary-intake-branch",
+  "type": "branch",
+  "title": "发布二进制文件接收决策",
+  "prompt": "根据案例证据选择受控的管理响应。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "工单要求使用固定版本的 Linux amd64，但暂存的 kubectl 校验和验证失败。",
+      "choices": [
+        {
+          "label": "阻止安装。在检查平台和版本后，从同一个可信的固定版本发布路径获取二进制文件和摘要。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "校验不符的文件不会投入使用。",
+          "explain": "应使用相同平台构建和指定版本的摘要进行比较。"
+        },
+        {
+          "label": "文件名和客户端版本看起来正确，因此进行安装。",
+          "verdict": "avoid",
+          "outcome": "可能安装未经验证的可执行文件。",
+          "explain": "熟悉的文件名不能证明内容与可信发布文件一致。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "校验和验证通过。安装前还需要做什么？",
+      "choices": [
+        {
+          "label": "将校验和匹配视为该版本已获准用于此主机的证明。",
+          "verdict": "avoid",
+          "outcome": "可能部署有效但不符合要求的构建。",
+          "explain": "其他架构也能通过自身的摘要校验。应将所选文件与工单要求核对。"
+        },
+        {
+          "label": "确认工单指定的平台和版本，记录摘要验证结果，并检查客户端兼容性。",
+          "verdict": "best",
+          "outcome": "安装决定可追溯。",
+          "explain": "发布记录确定获批构建。兼容性与摘要校验分别回答不同的问题。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a registered trademark of The Linux Foundation in the United States and other countries. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
 ## 总结
 

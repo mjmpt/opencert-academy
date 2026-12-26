@@ -1,14 +1,37 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-011
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.1
+lang: ja
 title: チームの実際の業務に合わせてRBACロールを設計する
 summary: サポートチームの読み取り専用業務を限定的なKubernetesルールに置き換え、そのルールで許可される操作を検証します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Namespace-scoped roles
+  checked: '2026-12-13'
+  expect:
+  - A Role always sets permissions within a particular namespace
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: RBAC least privilege
+  checked: '2026-12-13'
+  expect:
+  - Least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域病院では、患者ポータルと内部レポートシステムに別々のNamespaceを使用しています。サービスデスクは、インシデント発生時にPodの状態を確認し、直近のログを読む必要がありますが、スタッフはワークロードを変更したり、Secretの値を調べたりしてはなりません。アクセスレビューで、トラブルシューティングを支援するために、クラスター全体の管理者グループが追加されていたことが分かりました。プラットフォームチームは、この広範な権限付与をチケットのワークフローに合った権限に置き換える必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -86,22 +109,26 @@ kubectl auth can-i list pods -n reports --as-group=service-desk
 
 チームは変更チケットに、業務上の所有者、グループの情報源、必要な動詞、Namespaceを記録します。定期レビューでは、定義とバインディングの両方を確認します。あるバインディングからSubjectを削除しても、別のバインディングが同じ操作を許可していれば、権限が残ることがあります。同様に、ロールを編集すると、それを参照するすべてのバインディングに影響する可能性があります。そのため、再利用可能なClusterRoleを変更する前に、利用箇所を把握する必要があります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **読み取り専用のサポート業務に`edit`を使用する。** サポートコマンドに必要なリソースと動詞だけを定義します。
 - **利便性のためにSecretに対する`get`を許可する。** Secretの値は機密情報です。一般的な診断用ロールには含めないでください。
 - **RoleBindingとClusterRoleBindingを混同する。** バインディングの種類とNamespaceを確認し、実際のアクセス範囲を特定します。
 - **`list`が`get`と同等だと思い込む。** APIは動詞を個別に評価します。コレクション操作と名前を指定したオブジェクト操作をそれぞれ検証します。
 - **将来のメンテナンスを避けるためにワイルドカードを使う。** リソースと動詞を明示的に列挙し、ニーズの変化に応じて変更をレビューします。
 - **Roleだけをレビューする。** 権限は複数の許可を通じて積み重なるため、すべてのバインディングとIDのグループを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 認証と認可を区別し、RBACの役割を特定する。
 - リソースのスコープと再利用の必要性に応じてRoleまたはClusterRoleを選択する。
 - 指定された作業に合わせてAPIグループ、リソース、サブリソース、動詞を選ぶ。
 - 権限付与の範囲を限定するバインディングの種類とNamespaceを選択する。
 - 認可チェックで許可される操作と拒否される操作を検証する。
+:::
+
+:::predict portal Namespaceで、サポートグループはPodの一覧表示と`pods/log`の読み取りができますが、Podコレクションを継続的に監視するダッシュボードを開けません。ダッシュボードは`list`の後に`watch`を要求します。証拠に合う限定的な変更は何ですか？
+ダッシュボードのIDを確認したうえで、NamespaceスコープのPodルールに`watch`を追加し、`list`、`watch`、ログの読み取り、およびDeployment更新の拒否を再テストします。`edit`やワイルドカードは付与しません。不足している動詞が失敗の原因であり、広いロールでは無関係な書き込み権限まで加わります。
+:::
 
 ## まとめ
 

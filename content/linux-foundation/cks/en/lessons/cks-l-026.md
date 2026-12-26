@@ -32,9 +32,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs a thumbnail service that should read images from a mounted input directory and write results to a separate output directory. An internal review finds that the process can access unrelated paths on its node. The Linux team proposes AppArmor, and the Kubernetes team needs a safe way to distribute, select, and verify the profile across the worker pool.
+:::
+
+
+:::predict One container cannot write its cache directory after AppArmor enforcement, but its sibling container remains healthy; audit records show a denied write under the first container’s configured path and the profile is loaded on every eligible node; what is the focused resolution?
+Review the application’s required cache path and add only that justified write permission to the profile, then reload and validate it through the approved node procedure. The container-specific denial and healthy sibling make a cluster-wide AppArmor disablement unjustified.
+:::
 
 ## What you need to know
 
@@ -114,21 +119,21 @@ An operator should inspect the running Pod, the assigned node, and the profile s
 
 An AppArmor policy does not make a container harmless. It cannot correct vulnerable application code, malicious image content, excessive Kubernetes permissions, or an exposed service. Use image provenance controls and least privilege alongside runtime restrictions. Keep a documented exception process for workloads that genuinely require different access, with an owner and review date.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Selecting a local profile before loading it everywhere.** Gate scheduling on node preparation and test autoscaled replacement nodes.
 - **Assuming the manifest installs host policy.** Kubernetes selects a profile; node administration supplies and loads it.
 - **Copying outdated annotations into a current template.** Use the current structured security context supported by the cluster version.
 - **Allowing broad paths to silence denials.** Confirm the required operation and reduce the rule to the narrowest practical access.
 - **Leaving a development profile in complain mode.** Move to enforcement and rerun functional checks before production rollout.
 - **Treating AppArmor as a substitute for Unix permissions or seccomp.** Verify the combined controls at their respective boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the node prerequisite for a `Localhost` AppArmor profile.
 - Identify where a container's AppArmor selection belongs in a Pod template.
 - Compare AppArmor resource access rules with seccomp syscall filtering.
 - Diagnose failures by correlating the Pod, assigned node, profile load state, and kernel evidence.
+:::
 
 ## Summary
 

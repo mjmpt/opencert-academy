@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-017
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.4
+lang: zh-hans
 title: 分诊并准备 Kubernetes 安全升级
 summary: 将漏洞发现转化为范围明确的升级计划，在更改集群组件前验证兼容性并保障服务容量。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/cluster-upgrade/
+  title: Upgrade A Cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - recommends upgrading to the latest patch releases promptly
+  - helps you to stay secure
+- url: https://kubernetes.io/releases/patch-releases/
+  title: Patch Releases (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Critical bug fixes may cause a more immediate release
+  - vulnerabilities that have an assigned CVE ID
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性医疗服务提供商收到漏洞通知，指出其生产集群中的一个 Kubernetes 组件受到影响。安全团队要求确定修复日期，而平台团队必须保障准入、调度和应用可用性。该集群使用 kubeadm 安装，但尚未审查其 API 兼容性测试和维护窗口。
+:::
 
 ## 需要了解的内容
 
@@ -78,22 +103,73 @@ sudo kubeadm upgrade plan
 
 补丁升级并非没有风险。它会更改正在运行的软件，并可能暴露配置假设。次要版本升级涉及的兼容面更广。无论哪种情况，目标版本都应受支持，并且所选路径应符合集群的管理方式。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **只更新 API 服务器。** 节点和客户端之间也存在版本关系。遵循文档规定的组件顺序并检查版本偏差。
 - **认为最新版本自动兼容。** 发布前审查目标版本要求、API、附加组件和工作负载行为。
 - **一次排空多个节点。** 容量和中断预算可能耗尽。先按受控批次操作，再验证服务健康状况。
 - **将软件包安装成功视为修复证据。** 变更后验证正在运行的版本和应用健康状况。
 - **在托管服务上使用 kubeadm 步骤。** 遵循服务提供商支持的升级机制和计划。
 - **因为变更与安全有关就跳过恢复准备。** 紧急程度越高，越需要明确的停止条件和经过测试的恢复路径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将补丁升级和次要版本升级与漏洞修复及支持状态联系起来。
 - 选择升级目标前检查兼容性和版本偏差规则。
 - 确定升级范围内的控制平面、节点、客户端和附加组件工作。
 - 节点进入维护期间保障容量并遵守中断控制措施。
 - 选择符合集群部署方式的操作流程。
+:::
+
+:::predict 漏洞公告指出当前集群版本有一个已修复的补丁版本。团队提议立即跳到新的次要版本，但发行说明记录了该补丁，而且集群尚未通过兼容性检查。可据证据支持的计划是什么？
+盘点受影响的版本，并在完成兼容性和容量检查后，沿受支持的升级路径应用文档记录的已修复补丁。次要版本升级可能引入无关的 API 或版本偏差变化；在已有修复补丁可用时，现有证据不足以支持跳升次要版本。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-017-admin-branch",
+  "type": "branch",
+  "title": "规划 Kubernetes 安全补丁",
+  "prompt": "根据提供的管理证据，选择范围明确且有依据的决策。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "公告指出已安装的次要版本有一个已修复补丁。兼容性测试尚未完成。应优先采用哪条路径？",
+      "choices": [
+        {
+          "label": "在检查 API 或附加组件兼容性之前，直接跳到最新次要版本。",
+          "verdict": "avoid",
+          "outcome": "引入了未经评估的变更",
+          "explain": "公告指出的是一个补丁。跳升次要版本可能带来无关的兼容性变化。"
+        },
+        {
+          "label": "确认受影响的集群和目标补丁，然后完成受支持版本、兼容性、容量和维护检查。",
+          "next": "canary",
+          "verdict": "best",
+          "outcome": "响应范围与发现相符",
+          "explain": "清点可确认受影响范围，检查则有助于保持升级路径受支持。"
+        }
+      ]
+    },
+    "canary": {
+      "prompt": "预发布检查通过，维护窗口也已获批。下一步生产操作是什么？",
+      "choices": [
+        {
+          "label": "每次升级一个计划单元，每次之后检查健康状况和容量，出现回归时暂停。",
+          "verdict": "best",
+          "outcome": "升级流程设有停止点",
+          "explain": "分阶段顺序可以限制影响，并在每次变更之间收集证据。"
+        },
+        {
+          "label": "并行升级所有节点以尽快完成。",
+          "verdict": "avoid",
+          "outcome": "容量可能同时丧失",
+          "explain": "并行变更会减少观察机会，并可能超出中断限制。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

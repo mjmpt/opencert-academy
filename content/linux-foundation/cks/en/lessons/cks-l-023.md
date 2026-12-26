@@ -32,9 +32,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payroll service runs in a Kubernetes namespace and calls an internal ledger API. During an incident review, the platform team finds that a compromised application container could also open connections to arbitrary internet hosts. The team must restrict outbound paths without interrupting name resolution or the ledger workflow.
+:::
+
+
+:::predict A selected application Pod can reach its internal database by IP, but its logs show DNS timeouts after a default-deny egress policy; the policy permits TCP 5432 to the database and has no DNS allowance; what is the best next policy change?
+Add a narrowly scoped egress allowance for the cluster DNS service on the required DNS protocol and ports, retaining the database destination rule. The Pod already reaches the database by IP, so broadening database access does not address name resolution.
+:::
 
 ## What you need to know
 
@@ -115,23 +120,23 @@ If the ledger uses a Service, verify how the CNI applies policy to Service traff
 | CNI flow visibility | Observed packet decisions | Troubleshooting and discovery | Observation alone does not enforce policy |
 | Node or cloud firewall | Host or network boundary | Node traffic and broader perimeter | Does not replace workload identity policy |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming policy objects enforce themselves.** Confirm the active CNI supports enforcement and test packet outcomes.
 - **Applying deny egress without a DNS rule.** Allow the actual DNS endpoints over the needed transport protocols.
 - **Adding a broad allow rule to repair one failed call.** Identify the destination and port, then add a narrow exception.
 - **Using a selector that matches no Pods.** Check labels on live Pods and the policy's namespace before rollout.
 - **Treating a permissive second policy as an override.** Rules across selecting policies combine additively, so remove or narrow the broad grant.
 - **Assuming Pod policy covers node and control-plane traffic.** Add host and cloud controls for paths outside the Pod policy boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why a namespace with no egress policy allows outbound traffic by default.
 - Identify how an egress isolation policy changes the permitted connection set.
 - Preserve DNS deliberately when introducing default-deny egress.
 - Read selectors and ports to determine which workloads and destinations are covered.
 - Recognize the CNI enforcement prerequisite and verify actual traffic behavior.
 - Distinguish Pod egress rules from node-level and cloud network controls.
+:::
 
 ## Summary
 

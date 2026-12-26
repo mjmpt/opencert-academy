@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-005
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.3
+lang: zh-hans
 title: 在 Ingress 处终止客户端 TLS
 summary: 绑定主机名、TLS Secret 和 Ingress 规则，使控制器呈现预期的证书。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: TLS Secret requirements
+  checked: '2026-12-13'
+  expect:
+  - The TLS secret must contain keys named tls.crt and tls.key
+  - hosts in the tls section need to explicitly match the host in the rules section
+- url: https://kubernetes.io/docs/reference/kubernetes-api/networking/ingress-v1/
+  title: Ingress networking API reference
+  checked: '2026-12-13'
+  expect:
+  - secretName is the name of the secret used to terminate TLS traffic on port 443
+  - hosts is a list of hosts included in the TLS certificate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区性信用合作社正将其会员门户迁移到 Kubernetes Ingress 后面。应用团队已经公开了一个 HTTP Service，但安全审查发现，当前公共主机名提供的是控制器生成的证书。你的更改必须使控制器呈现为门户主机名签发的证书，同时保留现有的 Service 路由。
+:::
 
 ## 需要了解的内容
 
@@ -106,21 +131,29 @@ curl --resolve portal.example.net:443:203.0.113.40 \
 
 在变更记录中记下证书签发者、主题备用名称、有效期和续期负责人。不要将私钥复制到记录中。检查预期主机名以及一个有意设置为无关的主机名，以确认控制器不会意外将门户证书作为通用回退证书公开。此负向检查应使用非生产名称和获准的测试端点。
 
-## 常见问题
-
+:::warning 常见问题
 - **将 Secret 放在其他命名空间。** Secret 引用受命名空间限制。请通过获准的机制将 Secret 创建或同步到 Ingress 命名空间。
 - **使用适用于其他 DNS 名称的证书。** 发布前，请将证书的主题备用名称与 TLS 主机和规则主机进行比较。
 - **假设 Secret 引用会签发证书。** 除非配置了单独的证书控制器，否则该引用只标识一个现有对象。
 - **将边缘处的 HTTPS 视为后端加密。** 请确认控制器到 Service 所使用的协议，并在需要时单独配置该链路。
 - **忘记控制器类别。** 在预期 Ingress 生效之前，请检查已安装的 IngressClass 和控制器服务。
 - **只测试页面正文。** 请检查证书身份，并与 HTTPS 响应分开测试重定向或 HTTP 策略。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 TLS Secret 的作用，以及预期的 `tls.crt` 和 `tls.key` 条目。
 - 确保 TLS 主机名与路由规则中的主机名匹配。
 - 理解 Ingress TLS 通常在入口点终止，并不意味着后端流量已加密。
 - 区分 Kubernetes Ingress API 配置与控制器专属行为。
+:::
+
+## 案例证据与处理
+
+证书故障排查应从客户端实际发出的请求开始。记录 URL 主机名、DNS 结果、Ingress class、选中的控制器、规则主机、后端 Service 和 Secret 引用。证书即使有效，也可能不适用于请求的主机。反过来，即使 Secret 正确，如果 Ingress 分配给了另一个控制器，或主机与规则不匹配，它也可能不会被使用。检查证书主题备用名称和到期时间，不要将私钥材料复制到工单。确认 Secret 包含必需的键名，且控制器已接受该资源。通过与用户相同的 DNS 和网络路径测试，再比较返回的证书链和主机名。此流程分别验证路由和 TLS。若控制器只是因主机不匹配而提供默认证书，不要先改 DNS。
+
+:::predict TLS Secret 存在且包含 tls.crt 和 tls.key，但客户端收到默认证书。哪些检查可以区分主机不匹配与控制器不匹配？
+将请求的主机名与 Ingress TLS 主机和规则主机分别比较，然后确认 Ingress class 和控制器事件表明预期控制器负责该资源。检查针对该准确主机名实际提供的证书。
+:::
 
 ## 总结
 

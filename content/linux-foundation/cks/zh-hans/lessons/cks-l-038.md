@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-038
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.3
+lang: zh-hans
 title: 根据 Kubernetes 证据重建事件
 summary: 沿着工作负载、API、身份和运行时记录追踪已观察到的事件，同时保全证据并检验归因。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  title: Debug Running Pods (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - kubectl describe pod
+  - Events
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - who initiated it
+  - first matching rule
+- url: https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/
+  title: Ephemeral container debugging
+  checked: '2026-12-13'
+  expect:
+  - Ephemeral containers are useful for interactive troubleshooting when kubectl exec is insufficient
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某大学研究集群报告了一个短暂运行的 Pod，该 Pod 访问了一个意外的对象存储端点。该 Pod 已重启，一名工程师称该事件发生在计划维护会话期间。安全管理员必须重建事件序列，确定涉及的身份和工作负载修订版本，并保留足够的证据，以便服务所有者作出遏制决定。
+:::
 
 ## 需要了解的内容
 
@@ -78,22 +108,27 @@ kubectl get events -n research --sort-by=.metadata.creationTimestamp
 
 按照组织流程保留原始记录和监管链详情。在需要时对导出文件进行哈希校验、限制访问权限，并记录查询内容和时间范围。避免将密钥、令牌或敏感载荷粘贴到工单中。请求额外记录时，请向数据源所有者提供确切的对象标识符和时间范围边界。这样可以让后续审查可重复进行，同时避免广泛暴露敏感数据。
 
-## 常见陷阱
+:::predict Pod 在 09:18 就绪探针失败并重启；审计显示操作员在 09:16 更新了 Deployment；09:25 又添加了临时容器。应用日志已轮转。怎样陈述才不会夸大归因？
 
+更新发生在已观察到的故障和重启之前，之后又添加了临时容器用于故障排查。现有证据不能证明因果关系，也不能在已验证的 API 身份之外确认具体人员。
+:::
+
+:::warning 常见陷阱
 - **只依赖当前 Pod 对象。** 重新创建的 Pod 可能有新的 UID 和镜像；请从集中式存储中检索历史记录。
 - **认为审计用户名就是某个人。** 确定该身份是共享自动化身份、服务账号，还是单独完成身份验证的用户。
 - **归咎于最后一个可见操作。** 按源时间对事件排序，并在得出因果结论前检查时钟偏差。
 - **把事件当作完整审计记录。** 事件概括生命周期行为；应分别使用 API 审计和运行时来源收集各自的证据。
 - **保全上下文前就启动调试容器。** 采集当前标识符并取得所需审批，因为新容器会更改 Pod 记录。
 - **把工单当作操作已执行的证明。** 将获批意图与实际镜像、命令、身份和观察到的网络行为进行比较。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据 Kubernetes 审计、Pod 事件、日志、运行时观察结果和身份记录构建事件序列。
 - 识别 `describe`、事件和保留的容器日志的局限。
 - 将 `pods/ephemeralcontainers` 识别为需要单独授权的 API 范围。
 - 区分经过身份验证的 API 主体和可能发起更广泛工作流的人员。
 - 保全证据，并在建议遏制措施或作出归因前说明不确定性。
+:::
 
 ## 总结
 

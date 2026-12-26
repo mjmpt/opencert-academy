@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-039
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.4
+lang: ja
 title: 実行時のファイルシステムを不変に保つ
 summary: 実行時にアプリケーションコンテナを読み取り専用にし、必要な書き込み可能パスだけを明示的に提供します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Mounts the container's root filesystem as read-only
+  - readOnlyRootFilesystem
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Kubernetes volumes
+  checked: '2026-12-13'
+  expect:
+  - A volume is a directory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の決済処理事業者は、本番環境のインシデント中にWebコンテナが自身のイメージファイルシステムへ診断スクリプトを書き込んだため、監査で指摘を受けました。このワークロードは非root UIDで実行されていますが、そのIDでも書き込み可能なイメージディレクトリ内のファイルを変更できます。プラットフォームチームは、既知のイメージからデプロイを開始し、実行時の書き込みをレビュー済みの一時領域またはデータ領域に限定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -93,21 +117,73 @@ kubectl -n billing logs deployment/report-api
 | 永続ボリューム | Podの置き換え後も保持する必要があるデータ | 保持期間とアクセス制御が定義されていますか？ |
 | オブジェクトストレージまたはデータベースサービス | 共有する永続的なアプリケーションデータ | アクセスは認証され、必要最小限に制限されていますか？ |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "cks-l-039-branch-lab",
+  "type": "branch",
+  "title": "不変ファイルシステムの診断",
+  "prompt": "アプリケーションが、文書化された一時レンダリングパスでEROFSを報告しています。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "アプリケーションが、文書化された一時レンダリングパスでEROFSを報告しています。",
+      "choices": [
+        {
+          "label": "ルートを読み取り専用のままにし、/run/rendererに専用の一時ボリュームをマウントして、起動、レンダリング、再起動の確認を繰り返す。",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "文書化された一時パスだけを書き込み可能にする",
+          "explain": "範囲を絞ったマウントで確認された要件に対応しつつ、実行可能ファイルと設定パスを保護できます。"
+        },
+        {
+          "label": "Pod内のすべてのコンテナでreadOnlyRootFilesystemを無効にする。",
+          "verdict": "avoid",
+          "outcome": "証拠なしに書き込み可能な範囲が広がる",
+          "explain": "1つのパスの失敗だけでは、すべてのコンテナのファイルシステム保護を緩める理由になりません。"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "レンダリングのテストに合格しました。ロールアウト記録には何を含めますか？",
+      "choices": [
+        {
+          "label": "PodがReadyになったことだけを記録する。",
+          "verdict": "avoid",
+          "outcome": "Readyであることから、書き込み可能なパスや置き換え後の永続性は分かりません。",
+          "explain": "Readyだけではセキュリティの詳細が分からない"
+        },
+        {
+          "label": "マウントパス、ボリュームのライフサイクル、セキュリティコンテキスト、レンダリングと再起動の結果、残る書き込み可能パスを記録する。",
+          "verdict": "best",
+          "outcome": "運用上の境界をレビューできる",
+          "explain": "レビュー担当者は、正確な例外とデータのライフサイクルを確認できます。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict readOnlyRootFilesystem=true の non-root report-api コンテナーで、文書化された一時ディレクトリ /run/renderer に job-17 を作成しようとした際、EROFS が報告されました。アップロードにはすでにオブジェクトストレージを使っています。証拠に合う限定的な変更は何ですか？
+
+ルートファイルシステムを読み取り専用のまま維持し、/run/renderer に専用の書き込み可能な一時ボリュームをマウントして再テストしてください。失敗箇所は一時パスであり、アップロードにはすでに永続的な保存先があるためです。
+:::
+
+:::warning よくある落とし穴
 - **書き込みをテストせずに設定を有効にする。** ロールアウト前に実行時パスを洗い出し、起動、リクエスト、メンテナンスタスク、シャットダウンを実行してください。
 - **広いディレクトリを書き込み可能にする。** 侵害されたプロセスが近くのイメージファイルを変更できないよう、アプリケーションに必要なサブディレクトリだけをマウントしてください。
 - **非rootなら不変だと思い込む。** 非rootプロセスでも自身が所有するファイルを変更できます。ファイルシステム設定を明示し、適切な所有権を設定してください。
 - **サイドカーを制限しない。** initコンテナや注入されたエージェントも含め、各コンテナを個別に確認してください。
 - **一時データを誤って永続化する。** データのライフサイクルと機密性に基づいて、一時ボリュームまたは永続ボリュームを選んでください。
 - **エラーを抑えるために保護を無効にする。** ログと再現可能なテストを使って必要なパスを特定し、妥当な理由がある場合に範囲を絞ったマウントを追加してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コンテナレベルのセキュリティコンテキスト制御として`readOnlyRootFilesystem`を認識する。
 - コンテナのルートファイルシステムと、別途マウントされた書き込み可能ボリュームを区別する。
 - 必要な書き込み先として適切な一時領域または永続領域を選ぶ。
 - ポリシーを変更する前に、正確な書き込みパスを特定してワークロードの失敗を診断する。
+:::
 
 ## まとめ
 

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company separates its production, staging, and observability namespaces. A support engineer needs to inspect Pods in staging during a rollout but should not read Secrets, modify Deployments, or inspect other teams' namespaces. The current binding grants a broad cluster role, and an audit has flagged it for review. The platform administrator must narrow access and demonstrate the resulting boundary.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,26 @@ The expected policy design is that the first two checks are allowed and the latt
 
 Keep the change record with the requested tasks, role rules, binding scope, identity source, and positive and negative check results. Revisit access when the support rotation ends. If a required task changes, add only the exact verb and resource after documenting the reason. This maintains a narrow permission boundary while leaving an auditable explanation for future operators.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Binding a ClusterRole with a ClusterRoleBinding by habit.** Use a namespaced RoleBinding for namespaced access requirements.
 - **Assuming a ClusterRole always grants cluster-wide access.** Read the binding kind and namespace; a RoleBinding can scope it to one namespace.
 - **Using wildcard resources or verbs for convenience.** Enumerate the required API groups, resources, and actions so later API additions do not expand access unexpectedly.
 - **Adding Secret reads to a generic support role.** Separate sensitive access and grant it only when the task and approval require it.
 - **Treating `can-i` as an end-to-end test.** It checks authorization for a request; it does not prove successful authentication, network reachability, or admission.
 - **Restricting list by name without a field selector.** Test the client's actual request and include the matching selector where required.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose Role, ClusterRole, RoleBinding, or ClusterRoleBinding based on resource scope and grant scope.
 - Read a rule by API group, resource, and verb rather than relying on its displayed name.
 - Apply least privilege and avoid wildcard rules for ordinary workloads or users.
 - Verify both required access and important denied actions with the intended identity.
 - Recognize the limits of `resourceNames` and of authorization-only checks.
+:::
+
+:::predict A namespaced workload uses the default ServiceAccount. Its RoleBinding grants read access to a ConfigMap, while the team says only one Pod needs it. What evidence should guide the correction?
+Identify the consuming Pod and its namespace, create or select a dedicated ServiceAccount, bind only the required read rule to it, and update that workload. Verify the intended Pod succeeds and another Pod using the default identity is denied. The shared default account makes the existing grant available more broadly.
+:::
 
 ## Summary
 

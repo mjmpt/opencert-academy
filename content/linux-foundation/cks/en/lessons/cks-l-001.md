@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider runs a billing API and a reporting job in separate Kubernetes namespaces. An audit finds that any Pod in the cluster can initiate connections to the billing Pods, and the operations team is unsure whether the installed network plugin enforces Kubernetes NetworkPolicy. The platform administrator must first establish a working boundary and prove which Pods it covers before narrowing individual application flows.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,28 @@ Test both a permitted and a denied path. Run a temporary client Pod with the app
 
 If a test unexpectedly succeeds, list all policies selecting the destination and check whether an additional policy grants that source or port. Also verify the network plugin, the actual labels, and whether traffic is Pod traffic or node traffic. If a test unexpectedly fails, verify that both sides' policies allow the connection and that the plugin has processed the new object. DNS lookups can fail after egress isolation if the workload has no rule for its DNS resolver; troubleshoot name resolution separately from the application port.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the API server enforces the policy.** Confirm NetworkPolicy support in the active network plugin and test actual packet behavior.
 - **Treating a policy as a deny list.** It establishes isolation for selected directions, then names allowed connections. Begin with the intended selector and explicit directions.
 - **Assuming policies override one another.** Applicable rules combine additively. Find every policy matching the Pod before concluding that a path is denied.
 - **Using labels that teams can freely change.** Protect security-relevant labels through deployment review and admission controls appropriate to the environment.
 - **Confusing namespace and Pod selectors.** Check YAML list structure. Combined selectors within one peer item have different meaning from two alternative peer items.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide whether a NetworkPolicy object is effective in the cluster by checking plugin support.
 - Determine which Pods a top-level selector isolates and in which direction.
 - Evaluate additive policies and the requirement for source egress and destination ingress permission.
 - Distinguish an API object being accepted from network behavior being enforced.
+:::
+
+## Case evidence and resolution
+
+A useful incident record separates the observed symptom from the suspected cause. In the provider's ticket, the failed test came from a reporting Pod in the analytics namespace, while a second test from a billing Pod succeeded. That difference makes a namespace selector and Pod labels worth checking before changing the plugin. Capture the source Pod name, namespace, labels, destination Pod IP, port, time, and exact result. Then inspect the policy's selected Pods and policy types. If the intended billing Pods are not selected, the rule cannot protect them. If the selector is correct, compare a permitted and denied flow from otherwise equivalent test Pods. Finally verify enforcement with the network team's documented plugin procedure. An API object and a successful apply are configuration evidence, not packet-path evidence.
+
+:::predict A policy applies to the billing Pods, but a reporting Pod still connects to port 8443. The plugin team confirms policy support. What evidence should you compare first?
+Compare the reporting Pod namespace and labels with the policy peer selectors, then inspect every policy selecting the billing Pods because allowed rules are additive. Validate the specific source, destination, port, and direction with a controlled test. Do not infer enforcement from the apply result alone.
+:::
 
 ## Summary
 

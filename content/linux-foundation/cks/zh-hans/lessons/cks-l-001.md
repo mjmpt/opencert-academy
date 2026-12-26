@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-001
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.1
+lang: zh-hans
 title: 建立工作负载网络边界
 summary: 精确选择敏感 Pod，隔离所需的流量方向，并验证集群网络插件是否执行该策略。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Creating a NetworkPolicy resource without a controller that implements it will have no effect
+  - Network policies do not conflict; they are additive
+- url: https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+  title: Declare Network Policy (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - network policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区性医疗服务提供商在不同的 Kubernetes 命名空间中运行计费 API 和报告任务。一次审计发现，集群中的任何 Pod 都可以向计费 Pod 发起连接，而运维团队不确定已安装的网络插件是否执行 Kubernetes NetworkPolicy。平台管理员必须先建立有效边界，并证明该边界涵盖哪些 Pod，然后再收紧各个应用流量。
+:::
 
 ## 需要了解的内容
 
@@ -71,20 +95,28 @@ spec:
 
 如果测试意外成功，请列出所有选择目标 Pod 的策略，并检查是否有其他策略允许该来源或端口。还要验证网络插件、实际标签，以及流量属于 Pod 流量还是节点流量。如果测试意外失败，请验证两端的策略都允许该连接，并确认插件已处理新对象。如果工作负载没有为其 DNS 解析器设置规则，那么在启用 egress 隔离后，DNS 查询可能会失败；请将名称解析问题与应用端口问题分开排查。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **假设 API 服务器会执行策略。** 确认当前网络插件支持 NetworkPolicy，并测试实际数据包行为。
 - **将策略视为拒绝列表。** 策略会为选定方向启用隔离，然后指定允许的连接。从预期选择器和明确的方向开始。
 - **假设策略会彼此覆盖。** 适用规则会累加。断定某条路径被拒绝之前，先找出所有匹配该 Pod 的策略。
 - **使用团队可以随意更改的标签。** 根据环境需求，通过部署审查和准入控制保护与安全相关的标签。
 - **混淆命名空间选择器和 Pod 选择器。** 检查 YAML 列表结构。同一对等项中的组合选择器与两个可选对等项含义不同。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 检查插件支持情况，判断集群中的 NetworkPolicy 对象是否有效。
 - 确定顶层选择器隔离哪些 Pod，以及隔离哪个方向的流量。
 - 评估策略的累加效果，以及源端 egress 和目标端 ingress 都必须允许连接这一要求。
 - 区分 API 对象被接受与网络行为被强制执行。
+:::
+
+## 案例证据与处理
+
+有效的事件记录应将观察到的症状与推测原因分开。提供商工单中的失败测试来自 analytics 命名空间的 reporting Pod，而 billing Pod 的第二次测试成功。修改插件前，应先检查命名空间选择器和 Pod 标签。记录源 Pod 名称、命名空间、标签、目标 Pod IP、端口、时间和准确结果。随后检查策略选择了哪些 Pod 以及策略类型。如果预期的 billing Pod 未被选中，该规则就无法保护它们。如果选择器正确，则应从条件相当的测试 Pod 比较允许和拒绝的流量。最后，按照网络团队记录的插件流程确认策略确实生效。API 对象和 apply 成功只能证明配置已提交，不能证明数据包路径上的策略已执行。
+
+:::predict 策略已应用于 billing Pod，但 reporting Pod 仍能连接到端口 8443。插件团队确认支持该策略。首先应比较哪些证据？
+比较 reporting Pod 的命名空间和标签与策略对端选择器，然后检查所有选择 billing Pod 的策略，因为允许规则会累加。通过受控测试验证具体的源、目标、端口和方向。不要仅凭 apply 结果推断策略已执行。
+:::
 
 ## 总结
 

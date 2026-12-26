@@ -1,14 +1,37 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-011
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.1
+lang: zh-hans
 title: 围绕团队的实际工作设计 RBAC 角色
 summary: 将支持团队的只读职责转化为范围精确的 Kubernetes 规则，并验证这些规则允许哪些操作。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Namespace-scoped roles
+  checked: '2026-12-13'
+  expect:
+  - A Role always sets permissions within a particular namespace
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: RBAC least privilege
+  checked: '2026-12-13'
+  expect:
+  - Least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区医院为患者门户和内部报告系统分别运行独立的命名空间。服务台需要在事件期间检查 Pod 健康状况并读取近期日志，但工作人员不得更改工作负载或查看 Secret 值。一次访问审查发现，为了协助故障排查，有人将一个集群范围的管理员组添加了进来。平台团队必须用符合工单工作流程的权限取代这项宽泛授权。
+:::
 
 ## 需要了解的内容
 
@@ -86,22 +109,26 @@ kubectl auth can-i list pods -n reports --as-group=service-desk
 
 团队会在变更工单中记录业务所有者、组的来源、所需动词和命名空间。定期审查时，团队会同时检查定义和绑定。从一个绑定中移除某个主体，如果另一个绑定授予了相同操作的权限，仍可能无法撤销该权限。同样，修改角色可能影响引用该角色的所有绑定，因此修改可复用的 ClusterRole 之前，需要先清点其使用方。
 
-## 常见问题
-
+:::warning 常见问题
 - **为只读支持使用 `edit`。** 明确列出支持命令所需的具体资源和动词。
 - **为了方便而授予对 Secrets 的 `get`。** Secret 值属于敏感信息。不要将其纳入通用诊断角色。
 - **混淆 RoleBinding 和 ClusterRoleBinding。** 检查绑定类型和命名空间，以确定实际的访问范围。
 - **认为 `list`等同于 `get`。** API 会分别评估各个动词。请分别验证集合操作和指定对象操作。
 - **使用通配符以避免后续维护。** 明确列出资源和动词，并在需求变化时进行审查。
 - **只审查 Role。** 检查所有绑定和身份所属的组，因为权限会在多项授权中累积。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分身份验证和授权，并确定 RBAC 的作用。
 - 根据资源范围和复用需求选择 Role 或 ClusterRole。
 - 根据任务描述匹配 API 组、资源、子资源和动词。
 - 选择能够限制授权范围的绑定类型和命名空间。
 - 通过授权检查验证允许和拒绝的操作。
+:::
+
+:::predict 在 `portal` 命名空间中，支持组可以列出 Pod 并读取 pods/log，但由于仪表板会持续监视 Pod 集合，因此无法打开仪表板。仪表板先发送 list 请求，再发送 watch 请求。根据这些证据，应进行哪项范围精确的更改？
+确认仪表板使用的身份后，在命名空间范围的 Pod 规则中添加 watch，并重新测试 list、watch、日志读取以及被拒绝的 Deployment 更新。不要授予 edit 或通配符权限。观察到的缺失动词可以解释故障，扩大角色则会增加无关的写入权限。
+:::
 
 ## 总结
 

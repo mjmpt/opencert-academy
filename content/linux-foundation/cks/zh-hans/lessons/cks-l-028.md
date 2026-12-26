@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-028
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.1
+lang: zh-hans
 title: 满足工作负载模板中的 Restricted Pod 要求
 summary: 应用满足 Restricted 策略的 Pod 级安全设置，并诊断容器模板中的准入失败。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Containers must be required to run as non-root users
+  - Privilege escalation
+  - Capabilities
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Container security context
+  checked: '2026-12-13'
+  expect:
+  - runAsUser
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司已在其 payments 命名空间中启用 Restricted 警告。下一版本包含一个仍以 root 身份运行的 init 容器，而应用容器为旧启动脚本请求了一项 Linux capability。部署团队需要更新 Pod 模板、保持服务行为不变，并了解哪些字段会在每个容器中进行检查。
+:::
+
+
+:::predict 某 Deployment 在 Restricted 策略下被拒绝；准入信息指出缺少 seccomp 配置文件，且容器允许权限提升，而镜像以非 root UID 运行。模板需要做的最小有效修正是什么？
+在 Pod 模板中指定符合要求的 seccomp 配置文件，并设置 `allowPrivilegeEscalation: false`。保留现有非 root UID 设置，再用准入检查验证模板。
+:::
 
 ## 需要了解的内容
 
@@ -86,21 +116,21 @@ spec:
 | Capabilities | 丢弃 `ALL`；仅在需要时添加 `NET_BIND_SERVICE` | 更改应用前，明确具体操作 |
 | 卷 | 使用策略允许的类型 | 检查 Pod 卷以及容器设置 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **只强化主容器。** 也要检查 init、sidecar 和临时容器。
 - **设置非 root 后不测试写入。** 验证镜像所有权和挂载目录权限。
 - **未设置 seccomp。** Restricted 要求在 Pod 或容器范围内显式指定允许的配置文件。
 - **只在一个容器中丢弃 capabilities。** 检查所有容器，并仅保留有具体理由且允许的 capability。
 - **将准入成功与应用健康混为一谈。** 策略检查后，验证就绪状态和服务行为。
 - **使用 Localhost 配置文件但未确保节点一致。** 先通过节点管理分发并验证该配置文件。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将 Restricted 要求对应到用户身份、权限提升、seccomp、capabilities 和卷。
 - 判断为何任何一个包含的容器违反要求都可能导致 Pod 失败。
 - 区分准入拒绝与运行时启动或权限问题。
 - 选择能够保持最小权限的安全修复方案，而不是授予广泛访问权限。
+:::
 
 ## 总结
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company separates its checkout service, order API, and database into Kubernetes workloads. During a security review, the database accepts connections from every namespace, while checkout depends on the cluster DNS service and an external tax endpoint. The administrator must document the required paths, apply directional rules without breaking name resolution, and test the complete request flow from source to destination.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,78 @@ Roll out in a controlled environment. Capture baseline tests first: API to datab
 
 Use Kubernetes inspection commands to check object intent, not as the only evidence of enforcement. `kubectl get networkpolicy -n retail -o yaml` shows the stored rules. `kubectl get pods -n retail --show-labels` and `kubectl get namespaces --show-labels` show selector inputs. A connectivity test confirms observed behavior through the plugin. If the test result is inconsistent immediately after a policy or Pod change, account for plugin propagation and repeat after the control plane and data plane have converged. Do not close the change solely because a manifest was accepted.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Checking only the destination rule.** Verify source egress and destination ingress whenever each side is isolated.
 - **Writing separate selectors unintentionally.** Keep namespace and Pod selectors in one peer item when both conditions must match.
 - **Assuming a hostname can be placed in `ipBlock`.** Maintain authoritative address ranges or use a separate controlled egress mechanism.
 - **Forgetting name resolution during default-deny egress.** Inspect the Pod resolver configuration and test DNS after applying the complete policy.
 - **Expecting a later policy to revoke an allow.** Remove or narrow the policy that contributes the broad permission because rules are additive.
 - **Using a successful apply as a connectivity test.** Validate both expected allowed and denied paths through the actual network plugin.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a Pod-to-Pod connection through source egress and destination ingress isolation.
 - Interpret combined Pod and namespace selectors as one peer condition.
 - Choose between selector-based peers and maintained IP ranges for the dependency.
 - Identify dependencies that an egress restriction can break, including DNS.
 - Explain why NetworkPolicy objects and runtime enforcement must be validated separately.
+:::
+
+## Case evidence and resolution
+
+The application owner supplied a flow sheet after the first deny report: API Pods accept TCP 8443 from the gateway namespace, resolve service names through cluster DNS, and send audit events to a collector. The sheet does not establish that every Pod in those namespaces should have access. Translate each dependency into a narrow peer and port rule, and identify whether the workload initiates the connection or receives it. Test each required flow individually, including a negative test from an unrelated namespace. When a connection fails, compare source egress and destination ingress isolation before editing either policy. Also check that a Service's selected endpoint Pods carry the labels expected by the policy. Change one rule at a time and retain the before and after results in the change record. This method distinguishes a missing allow from a selector mismatch and avoids solving a single failure with a broad namespace exception.
+
+:::predict The gateway reaches the API on TCP 8443, but API name resolution fails after egress isolation. Which dependency should you verify before opening broad egress?
+Check whether the API Pod's egress policy allows the cluster DNS Pods and required DNS transport, and verify the actual DNS Pod labels and namespace used by this cluster. Test name resolution from the workload, then retain only the necessary DNS allowance.
+:::
+
+```oca-lab
+{
+  "id": "cks-l-002-network-flow-branch",
+  "type": "branch",
+  "title": "Resolve a least-privilege flow failure",
+  "prompt": "Use the case evidence to choose a controlled administrative response.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The gateway cannot reach API Pods on TCP 8443. The destination is ingress isolated, and the gateway has no egress policy.",
+      "choices": [
+        {
+          "label": "Add an ingress rule allowing every namespace to every API port.",
+          "verdict": "avoid",
+          "outcome": "Unrelated clients gain access.",
+          "explain": "The ticket concerns one gateway and TCP 8443. A blanket rule obscures which selector or port was wrong."
+        },
+        {
+          "label": "Compare API ingress peer selectors with the gateway namespace and labels, then inspect all policies selecting the API Pods.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "You isolate the destination rule.",
+          "explain": "The gateway has no egress restriction here. Check whether the API ingress rule admits its namespace and Pod labels together."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The selector matches, but the flow still fails. How do you verify the remaining cause?",
+      "choices": [
+        {
+          "label": "Run paired allowed and denied connectivity tests and confirm that the network plugin enforces policy.",
+          "verdict": "best",
+          "outcome": "You verify the intended traffic boundary.",
+          "explain": "Test the gateway and a disallowed source against the same port. Unexpected success from both calls for an enforcement check."
+        },
+        {
+          "label": "Treat kubectl apply success as proof and close the incident.",
+          "verdict": "avoid",
+          "outcome": "The data path remains untested.",
+          "explain": "An accepted object confirms API validation. It cannot show whether the network plugin applied the rule."
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a registered trademark of The Linux Foundation in the United States and other countries. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
 ## Summary
 

@@ -1,14 +1,43 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-030
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.3
+lang: ja
 title: KubernetesのNamespaceとサンドボックス化されたランタイムでテナントを分離する
 summary: テナントのリスクに応じて、コントロールプレーンの認可とワークロードの分離を組み合わせます。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+  title: Multi-tenancy
+  checked: '2026-12-13'
+  expect:
+  - The most important type of isolation for the control plane is authorization
+  - Sandboxing provides a way to isolate workloads running in a shared cluster
+- url: https://kubernetes.io/docs/concepts/containers/runtime-class/
+  title: Runtime Class
+  checked: '2026-12-13'
+  expect:
+  - you can specify a runtimeClassName in the Pod spec to use it
+  - If no runtimeClassName is specified, the default RuntimeHandler will be used
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア企業は、1つのKubernetesクラスターで複数の製品チーム向けに内部ビルドジョブを実行しています。ほとんどのジョブはレビュー済みのコードを実行しますが、あるチームではビルド中に実行される顧客提供のプラグインを受け入れています。Namespaceの境界はチームによるAPIオブジェクトの管理に役立ちますが、セキュリティレビューでは、この境界が信頼できないコードに対して十分か、通常のサービスを妨げずにより強い分離を選ぶにはどうすべきかが問われています。
+:::
+
+:::predict テナントのNamespace Roleは限定され、NetworkPolicyも適用されていますが、テナントはRuntimeClassオブジェクトを作成でき、顧客プラグインのジョブは通常のノードランタイムを共有しています。確認された問題に対処する管理変更は何ですか？
+RuntimeClassリソースへのテナントの書き込み権限を外し、中央管理者がサンドボックスハンドラーを設定、検証してからプラグインワークロードに割り当てます。Namespace RBACとNetworkPolicyは、共有ランタイム設定を制限せず、実行分離も強化しません。
+:::
 
 ## 知っておくべきこと
 
@@ -87,22 +116,22 @@ Admissionの前に、Podの配置対象となるすべてのノードにラン�
 | サンドボックス化されたランタイム | 選択したPodに対する、より強い実行境界 | ランタイムの設定、スケジューリングのサポート、互換性テストが必要 |
 | 専用クラスター | クラスター管理と障害範囲の分離 | インフラストラクチャと保守のコストが高い |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - Namespaceを完全なセキュリティ境界として扱う。認可とデータプレーンの制御を追加します。
 - テナント管理者にクラスター スコープのオブジェクトへのアクセス権を与える。共有ポリシーとランタイム設定は中央で管理します。
 - RuntimeClassがランタイムを作成すると考える。まずノード上で互換性のあるCRIハンドラーを設定します。
 - ノードの対応状況を確認せずに`runtimeClassName`を設定する。スケジューリング制約を使い、Podイベントを確認します。
 - オーバーヘッドや互換性を測定せず、すべてのワークロードにサンドボックス化を適用する。信頼できないコードの実行経路を対象にします。
 - 仮想コントロールプレーンが共有ワーカーノードを分離すると考える。そのリスクにはデータプレーンの制御を追加するか、専用ノードまたは専用クラスターを使用します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - APIコントロールプレーンの分離とワークロードのデータプレーンの分離を区別する。
 - スコープを限定したAPIアクセスにはNamespaceによる分離を選び、ネットワークとリソース共有を補う制御を追加する。
 - クラスター スコープのオブジェクトやテナントの制御要件により、仮想コントロールプレーンや別クラスターが必要となる場合を認識する。
 - 信頼できないコードには、通常のコンテナ分離を超えるサンドボックス実行が必要となる場合がある理由を説明する。
 - RuntimeClassは設定済みのハンドラーを選択し、ノード側のサポートが必要であることを理解する。
+:::
 
 ## まとめ
 

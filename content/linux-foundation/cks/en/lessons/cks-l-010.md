@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network is adding a new control-plane maintenance host. The security change board requires evidence that each Kubernetes executable came from the project release process, not merely that the file arrived without corruption. An engineer has downloaded a binary, a `.sig` file, and a certificate, but the runbook does not define the identity constraints or the response to a verification failure. You need to make verification reproducible before the binary is installed or copied to other administrators.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,30 @@ For a release with a signed provenance bundle, retrieve the documented `provenan
 
 Before copying a verified file to a target host, control the handoff. Restrict write access to the staged artifact, calculate a local digest for transfer comparison if the organization uses one, and verify that the target host receives the same bytes. If the file is re-downloaded on each node, repeat the signature check on each copy. If one verified file is distributed, compare the destination digest with the verified staging digest before installation. The validation evidence describes particular bytes at a particular point in time. Replacing the file invalidates the association between that evidence and the executable.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Verifying a signature without constraining identity.** Use the documented certificate identity and issuer so the result is tied to the expected release process.
 - **Using materials from different versions.** Retrieve the binary, signature, and certificate from the same pinned release and architecture path.
 - **Treating a valid signature as deployment approval.** Confirm the version and target host against the reviewed change record.
 - **Ignoring tool requirements.** Use a supported Cosign version and a controlled verification host.
 - **Assuming provenance is published for every release.** Confirm availability for the selected release and state only what the verified attestation supports.
 - **Continuing after any verification error.** Stop installation, investigate the source of failure, and repeat only through a clean documented path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how signature validation differs from a checksum comparison.
 - Identify why signer identity and OIDC issuer constraints belong in verification.
 - Select matching artifact, signature, certificate, version, and architecture.
 - Treat a failed signature or identity check as a deployment blocker.
 - Distinguish artifact signature evidence from build provenance and runtime version output.
+:::
+
+## Case evidence and resolution
+
+Signature review adds a signer identity check to the artifact intake record. The release ticket should capture the pinned version, platform, binary name, signature and certificate sources, verifier version, expected certificate identity, issuer, and complete result. A mathematically valid signature from an unexpected identity is not acceptable evidence for this deployment. A network timeout differs from an identity mismatch: retry a transient retrieval problem from a clean staging location, but send an identity or signature failure to security review. Do not install the candidate while waiting. After verification, ensure the exact verified file is the one transferred to the target host. Compare its digest across the handoff or repeat the signature check at the destination. This closes the gap between a trustworthy staging result and the executable actually placed in the privileged search path.
+
+:::predict Cosign reports a valid signature, but the certificate identity does not match the Kubernetes release identity specified in the runbook. What is the deployment decision?
+Block installation and distribution. Preserve the verification output, confirm the pinned release materials and runbook identity with the authoritative Kubernetes instructions, and escalate the unexpected signer. A valid signature alone does not meet the identity constraint.
+:::
 
 ## Summary
 

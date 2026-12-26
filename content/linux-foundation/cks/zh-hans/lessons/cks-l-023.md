@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-023
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.3
+lang: zh-hans
 title: 使用 Kubernetes NetworkPolicy 限制工作负载的出站流量
 summary: 建立默认拒绝的出站边界，仅允许工作负载所需的 DNS 和服务目的地。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies
+  checked: '2026-12-13'
+  expect:
+  - By default, a pod is non-isolated for egress
+  - A default deny-all egress policy also blocks DNS traffic
+- url: https://kubernetes.io/docs/concepts/security/security-checklist/
+  title: Kubernetes Security Checklist
+  checked: '2026-12-13'
+  expect:
+  - Default network policies that block all egress and ingress
+  - Access from the workloads to the cloud metadata API is filtered
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域薪资服务运行在 Kubernetes 命名空间中，并调用内部账本 API。在一次事件复盘中，平台团队发现，遭到入侵的应用容器还可以连接任意互联网主机。团队必须限制出站路径，同时确保名称解析和账本工作流不中断。
+:::
+
+
+:::predict 某个选定的应用 Pod 可以通过 IP 访问内部数据库，但在应用默认拒绝出站流量的策略后，日志出现 DNS 超时；策略允许到数据库的 TCP 5432 流量，却没有 DNS 例外。下一步最合适的策略更改是什么？
+保留默认拒绝规则，并仅添加到集群 DNS 解析器所需的 DNS 出站许可，同时继续将数据库流量限制为 TCP 5432。按实际解析器地址和端口验证规则，不要开放所有出站流量。
+:::
 
 ## 需要了解的内容
 
@@ -89,23 +119,23 @@ spec:
 | CNI 流量可见性 | 观察到的数据包决策 | 故障排查和发现 | 单靠观察不会强制执行策略 |
 | 节点或云防火墙 | 主机或网络边界 | 节点流量和更广泛的边界防护 | 不能替代工作负载身份策略 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **假设策略对象会自行强制执行。** 确认当前 CNI 支持强制执行，并测试数据包的实际结果。
 - **应用拒绝出站流量策略时未添加 DNS 规则。** 通过所需的传输协议允许访问实际 DNS 端点。
 - **为修复一次失败调用而添加宽泛允许规则。** 确定目的地和端口，然后添加狭窄的例外。
 - **使用未选中任何 Pod 的选择器。** 推出前检查运行中 Pod 的标签和策略所属命名空间。
 - **将第二个宽松策略视为覆盖规则。** 被选中策略中的规则会累加，因此应移除或收窄宽泛授权。
 - **假设 Pod 策略覆盖节点和控制平面流量。** 为 Pod 策略边界之外的路径添加主机和云控制措施。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明为什么没有出站策略的命名空间默认允许出站流量。
 - 确定出站隔离策略如何改变允许的连接集合。
 - 引入默认拒绝出站规则时，明确保留 DNS 通信。
 - 阅读选择器和端口，判断涵盖哪些工作负载和目的地。
 - 识别 CNI 强制执行这一前提，并验证实际流量行为。
 - 区分 Pod 出站规则与节点级和云网络控制措施。
+:::
 
 ## 总结
 

@@ -1,14 +1,43 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-026
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.4
+lang: ja
 title: KubernetesコンテナにAppArmorプロファイルを適用する
 summary: ノードプロファイルを準備し、適用状態とアプリケーションとの互換性を確認しながら、ワークロードにAppArmorポリシーを割り当てます。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tutorials/security/apparmor/
+  title: Restrict a Container's Access to Resources with AppArmor (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - appArmorProfile
+  - localhostProfile
+- url: https://kubernetes.io/docs/tutorials/security/seccomp/
+  title: Restrict a Container's Syscalls with seccomp (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - seccompProfile
+  - RuntimeDefault
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、マウントされた入力ディレクトリから画像を読み取り、別の出力ディレクトリに結果を書き込むサムネイルサービスを運用しています。内部レビューで、このプロセスがノード上の無関係なパスにもアクセスできることが判明しました。LinuxチームはAppArmorを提案し、Kubernetesチームはワーカープール全体にプロファイルを安全に配布、選択、検証する方法を必要としています。
+:::
+
+:::predict AppArmor強制モードの後、1つのコンテナでキャッシュディレクトリに書き込めず、同じPodの別コンテナは正常です。監査記録には前者の設定パスへの書き込み拒否があり、対象ノードすべてでプロファイルはロード済みです。範囲を絞った解決策は何ですか？
+アプリケーションが必要とするキャッシュパスを確認し、正当化できる書き込み許可だけをプロファイルに追加します。その後、承認済みのノード手順で再ロードして検証します。コンテナ固有の拒否と兄弟コンテナの正常動作を踏まえると、クラスター全体でAppArmorを無効にする根拠はありません。
+:::
 
 ## 知っておくべきこと
 
@@ -88,21 +117,21 @@ kubectl -n media logs <pod-name> -c worker
 
 AppArmorポリシーを適用しても、コンテナが無害になるわけではありません。脆弱なアプリケーションコード、悪意のあるイメージ内容、過剰なKubernetes権限、公開されたサービスを是正することはできません。ランタイム制限と併せて、イメージの出所を確認する制御と最小権限を適用してください。異なるアクセスが実際に必要なワークロードについては、担当者とレビュー日を定めた例外プロセスを文書化しておきます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ローカルプロファイルを全ノードに読み込む前に選択する。** ノードの準備をスケジューリングの条件とし、自動スケールで置き換えられたノードもテストします。
 - **マニフェストがホストのポリシーをインストールすると考える。** Kubernetesはプロファイルを選択し、ノード管理がプロファイルを用意して読み込みます。
 - **古いアノテーションを現在のテンプレートにコピーする。** クラスターのバージョンがサポートする現在の構造化されたセキュリティコンテキストを使用します。
 - **拒否を抑えるために広範なパスを許可する。** 必要な操作を確認し、実用上可能な最も限定的なアクセスルールにします。
 - **開発用プロファイルをcomplainモードのままにする。** 本番ロールアウトの前に強制適用へ切り替え、機能確認を再実行します。
 - **AppArmorをUnix権限やseccompの代替として扱う。** それぞれの境界で制御を組み合わせて検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `Localhost`のAppArmorプロファイルに必要なノード側の前提条件を説明する。
 - Podテンプレート内でコンテナのAppArmor選択を指定する場所を特定する。
 - AppArmorのリソースアクセスルールとseccompのシステムコールフィルタリングを比較する。
 - Pod、割り当て先ノード、プロファイルの読み込み状態、カーネルの証拠を関連付けて障害を診断する。
+:::
 
 ## まとめ
 

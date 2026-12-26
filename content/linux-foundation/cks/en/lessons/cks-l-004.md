@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university's platform team runs kubeadm control planes and receives a CIS finding about a control-plane argument. The engineer confirms the live static Pod manifest differs from the team's documented cluster configuration. A prior manual edit fixed the value, but a later maintenance operation restored the old setting. The change manager wants a durable source of truth, a safe rollout, and evidence that the value survives maintenance.
+:::
 
 ## What you need to know
 
@@ -98,21 +98,77 @@ During the window, the engineer applies one change and watches the component sta
 
 The team then schedules a persistence check during its next maintenance rehearsal. It verifies that the durable kubeadm configuration still contains the approved value and that an upgrade rehearsal will preserve it. Since kubeadm may overwrite certain node-local settings, the team explicitly checks the local file and flags after the rehearsal. The final change record includes the post-change report, configuration revision, reviewer, and any remaining exceptions.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Editing a generated manifest as the final fix.** Update the durable configuration source and confirm how the distribution regenerates files.
 - **Applying an unfamiliar flag.** Verify it against documentation for the deployed component version before rollout.
 - **Changing several controls in one window.** Separate changes so failures can be diagnosed and rolled back cleanly.
 - **Assuming a successful restart means the setting is correct.** Recheck runtime behavior and the benchmark evidence.
 - **Forgetting upgrade behavior.** Test that maintenance will not overwrite the approved local setting.
 - **Exposing configuration in tickets.** Store sensitive files securely and attach only necessary redacted evidence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a failed component check to the configuration layer that actually controls it.
 - Distinguish durable kubeadm inputs from generated static Pod manifests.
 - Explain why component configuration changes can affect cluster availability.
 - Verify both the immediate result and persistence after maintenance.
+:::
+
+## Case evidence and resolution
+
+A remediation ticket should name the finding, the expected secure state, the configuration owner, the maintenance window, the verification method, and the rollback point. Before editing a kubeadm-managed configuration, save the current file securely and identify whether a manifest or configuration source will recreate it. A direct edit can appear successful while a controller, package update, or node replacement restores the prior state. Apply the smallest supported change, then inspect both the active process configuration and the durable source of truth. Repeat the benchmark check that produced the finding, but also run a service health check so the control-plane component remains available. If the result differs from the intended state, stop and compare the rendered configuration with the approved input. This evidence helps distinguish a failed edit from a stale scanner result and makes rollback deliberate rather than improvised.
+
+:::predict A control-plane setting passes immediately after a file edit but returns to its former value after the next maintenance cycle. What should the administrator investigate?
+Trace the setting to its persistent kubeadm or configuration-management source, update that authoritative input through change control, and verify the rendered state after reconciliation. A transient file edit does not establish durable remediation.
+:::
+
+```oca-lab
+{
+  "id": "cks-l-004-benchmark-remediation-branch",
+  "type": "branch",
+  "title": "Make a benchmark fix durable",
+  "prompt": "Use the case evidence to choose a controlled administrative response.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "A kubeadm benchmark finding returns after maintenance. The original remediation edited a live configuration file.",
+      "choices": [
+        {
+          "label": "Repeat the live edit and suppress the scanner result.",
+          "verdict": "avoid",
+          "outcome": "The next maintenance run can undo the edit.",
+          "explain": "Suppressing the finding hides recurrence while the managed value stays unchanged."
+        },
+        {
+          "label": "Trace the setting to the persistent approved configuration source and update it through change control.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The fix can survive reconciliation.",
+          "explain": "Maintenance can regenerate the file. Find which managed input supplies that setting before approving an edit."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The durable source has changed. What evidence closes the change?",
+      "choices": [
+        {
+          "label": "Close once the configuration management job reports success.",
+          "verdict": "avoid",
+          "outcome": "The effective setting is unknown.",
+          "explain": "A job can complete against the wrong inventory or leave a stale generated file. Check the affected node."
+        },
+        {
+          "label": "Verify rendered state after reconciliation, rerun the relevant benchmark check, and check control-plane health.",
+          "verdict": "best",
+          "outcome": "The change record covers compliance and availability.",
+          "explain": "Compare the rendered value with the benchmark and verify that the control plane still responds after reconciliation."
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a registered trademark of The Linux Foundation in the United States and other countries. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
 ## Summary
 

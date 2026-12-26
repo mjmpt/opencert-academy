@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-004
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.2
+lang: ja
 title: 設定を失わずにベンチマークの指摘事項を是正する
 summary: 指摘事項を正式な設定元までたどり、管理された変更を行い、メンテナンス後も設定が保持されることを確認します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/setup-tools/kubeadm/implementation-details/
+  title: kubeadm implementation details (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Kubeadm writes static Pod manifest files for control plane components
+  - Most kubeadm commands support a --config flag
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure/
+  title: Reconfiguring a kubeadm cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - main source of control plane configuration is the ClusterConfiguration object
+  - Any changes to the KubeletConfiguration stored in /var/lib/kubelet/config.yaml will be overwritten on kubeadm upgrade
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+  title: Upgrading kubeadm clusters (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - kubeadm-backup-manifests contains a backup of the static Pod manifest files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある大学のプラットフォームチームは kubeadm コントロールプレーンを運用しており、コントロールプレーン引数に関する CIS の指摘を受けました。エンジニアが確認したところ、稼働中の静的 Pod マニフェストが、チームの文書化されたクラスター設定と異なっていました。以前の手動編集では値が修正されましたが、その後のメンテナンス作業で古い設定に戻ってしまいました。変更管理担当者は、永続性のある信頼できる設定元、安全なロールアウト、およびメンテナンス後も値が保持されることを示す証拠を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -66,21 +96,76 @@ kubectl -n kube-system get configmap kubeadm-config -o yaml
 
 チームは次回のメンテナンスリハーサルで、設定の永続性を確認する予定を組みます。永続的な kubeadm 設定に承認済みの値が引き続き含まれていること、アップグレードのリハーサル後もその値が保持されることを確認します。kubeadm はノードローカルの設定を上書きする場合があるため、リハーサル後にはローカルファイルとフラグも明示的に確認します。最終的な変更記録には、変更後のレポート、設定のリビジョン、レビュアー、残っている例外を含めます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **生成されたマニフェストの編集を最終的な修正にする。** 永続的な設定元を更新し、ディストリビューションがファイルを再生成する仕組みを確認してください。
 - **不慣れなフラグを適用する。** ロールアウト前に、デプロイ済みコンポーネントのバージョンに対応するドキュメントで確認してください。
 - **一度のメンテナンス時間帯に複数の制御項目を変更する。** 障害を診断し、確実にロールバックできるよう、変更を分けてください。
 - **再起動が成功すれば設定も正しいと思い込む。** 実行時の動作とベンチマークの証拠を再確認してください。
 - **アップグレード時の挙動を忘れる。** メンテナンスによって承認済みのローカル設定が上書きされないことをテストしてください。
 - **チケットで設定を露出させる。** 機密ファイルは安全に保管し、必要な証拠だけを伏せ字にして添付してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コンポーネントチェックの失敗を、実際に制御している設定レイヤーまでたどる。
 - 永続的な kubeadm 入力と、生成された静的 Pod マニフェストを区別する。
 - コンポーネントの設定変更がクラスターの可用性に影響する理由を説明する。
 - 直後の結果と、メンテナンス後の永続性の両方を確認する。
+:::
+
+## 事例の証拠と解決
+修正チケットには、指摘事項、期待する安全な状態、設定担当者、保守時間帯、検証方法、ロールバック地点を記載します。kubeadm 管理の設定を編集する前に、現在のファイルを安全に保存し、manifest や設定ソースがその内容を再生成するか確認します。直接編集が成功したように見えても、controller、package update、node 交換で以前の状態に戻ることがあります。サポートされる最小限の変更を適用し、稼働中プロセスの設定と永続的な正本の両方を確認します。指摘を検出した benchmark check を再実行し、control-plane component の稼働確認も行います。結果が意図した状態と異なる場合は、render 済み設定と承認済み入力を比較して中止します。この証拠により、編集失敗と古い scanner 結果を区別でき、場当たり的でない rollback ができます。
+
+:::predict file 編集直後は control-plane 設定が合格しますが、次の保守サイクルで以前の値に戻ります。管理者は何を調べるべきですか？
+設定を永続的な kubeadm または configuration management の正本まで追跡し、変更管理を通じて正本を更新します。reconciliation 後に render 済み状態を検証します。一時的な file 編集だけでは、永続的な修正を確認したことになりません。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-004-benchmark-remediation-branch",
+  "type": "branch",
+  "title": "benchmark 修正を永続化する",
+  "prompt": "事例の証拠に基づき、管理された対応を選択してください。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "保守後に kubeadm benchmark の指摘が再発しました。最初の修正では稼働中の設定 file を編集していました。",
+      "choices": [
+        {
+          "label": "稼働中 file の編集を繰り返し、scanner 結果を抑制します。",
+          "verdict": "avoid",
+          "outcome": "次の保守で設定が元に戻る恐れがあります。",
+          "explain": "検出を抑止すると管理値が変わらないまま再発が見えなくなります。"
+        },
+        {
+          "label": "設定を永続的な承認済み設定 source まで追跡し、変更管理を通じて更新します。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "再調整後も修正を維持できます。",
+          "explain": "保守でファイルが再生成される場合があります。変更前に設定の生成元を特定します。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "永続的な source を変更しました。変更完了に必要な証拠は何ですか？",
+      "choices": [
+        {
+          "label": "configuration management job が成功を報告した時点で終了します。",
+          "verdict": "avoid",
+          "outcome": "実効値は不明なままです。",
+          "explain": "ジョブが別の対象で成功したり古いファイルが残ったりするため、該当ノードを確認します。"
+        },
+        {
+          "label": "reconciliation 後の render 済み状態を検証し、該当 benchmark check を再実行して control-plane の健全性を確認します。",
+          "verdict": "best",
+          "outcome": "準拠状況と可用性を記録できます。",
+          "explain": "生成値を基準と比較し、再調整後もコントロールプレーンが応答するか確認します。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes は米国およびその他の国における The Linux Foundation の登録商標です。OpenCert Academy は The Linux Foundation と提携しておらず、同団体の推奨を受けていません。"
+}
+```
 
 ## まとめ
 

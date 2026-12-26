@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-007
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.4
+lang: zh-hans
 title: 让工作负载远离节点元数据凭据
 summary: 保护云节点元数据端点，并仅向工作负载授予其所需的身份。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html
+  title: Identity and Access Management for Amazon EKS
+  checked: '2026-12-13'
+  expect:
+  - Blocking access to instance metadata
+  - http-put-response-hop-limit 1
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/protecting-cluster-metadata
+  title: Protecting cluster metadata in GKE
+  checked: '2026-12-13'
+  expect:
+  - metadata is potentially sensitive
+  - metadata concealment only protects access to kube-env
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司在云虚拟机上运行 Kubernetes 工作节点。一次审查发现，应用 Pod 可以查询节点元数据地址，并获取附加到工作节点的凭据。团队必须确保所需的节点代理继续正常工作，同时防止普通工作负载继承节点权限。
+:::
 
 ## 需要了解的内容
 
@@ -72,20 +97,76 @@ metadata_options {
 
 将实际生效的云配置与预期的启动模板或节点池配置进行比较。确认新建节点继承了该设置；如果提供商不会自动将设置应用到现有节点，则应另外检查现有节点。测试不应拥有云权限的工作负载、具有特定角色的工作负载，以及有文档记录其需求的节点代理。确认测试不会将元数据值泄露到 shell 历史记录、CI 输出或事件工单中。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **将 IMDSv2 当作 Pod 授权系统。** 它会改变请求流程，但能够访问该服务的客户端仍可能请求元数据。应增加访问边界并使用工作负载身份。
 - **没有评估共用节点就为某个附加组件提高跳数限制。** 此设置可能改变实例上每个普通 Pod 的访问权限。优先遵循提供商针对该集成的具体指南。
 - **未检查节点依赖项就移除元数据。** 某些基础设施组件依赖元数据。应先梳理这些组件，并在金丝雀节点池中进行测试。
 - **假定节点角色是安全的应用身份。** 节点角色通常服务于多个节点功能。应改为分配范围更窄的工作负载身份。
 - **假定不同集群模式的 GKE 元数据控制完全相同。** 应根据已部署的集群和版本选择文档中说明的控制措施。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明节点元数据为何可能向工作负载暴露超出其预期权限的凭据。
 - 区分元数据请求加固与工作负载身份分配。
 - 选择能够阻止普通 Pod 访问，同时兼顾节点代理需求的实例级控制。
 - 更改元数据访问后，验证工作负载实际使用的云主体。
+:::
+
+## 案例证据与处理
+
+工作负载成功请求元数据地址是优先级较高的观察结果，但它本身不能识别返回的凭据，也不能证明每个 Pod 都有相同的访问路径。使用提供商获批的方法记录工作负载身份、节点、网络模式、元数据端点、响应状态和云审计证据。不要将凭据令牌复制到日志或工单。将预期使用专用身份的工作负载与获批的对照工作负载比较。检查提供商记录的元数据保护设置和附加到工作负载的身份绑定。节点角色可能解释为何凭据可用，应用程序缺陷也可能解释为何访问了该端点，两者可能同时成立。纠正措施应移除不必要的节点凭据暴露，并只授予工作负载所需的身份权限，之后验证预期云操作仍可正常运行。
+
+:::predict Pod 可以访问元数据端点，但应用团队称其使用专用工作负载身份。关闭发现项前必须确认什么？
+验证提供商的工作负载身份绑定和元数据保护配置，然后使用获批的非秘密测试确认工作负载只获得预期身份且所需操作成功。切勿记录返回的令牌。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-007-metadata-identity-branch",
+  "type": "branch",
+  "title": "保护工作负载身份",
+  "prompt": "根据案例证据选择受控的管理响应。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "某工作负载可以访问元数据端点，但其负责人预期该工作负载应使用专用身份。",
+      "choices": [
+        {
+          "label": "记录 Pod 和节点的上下文，检查获批的身份绑定和元数据保护配置，不要收集令牌数据。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "可安全记录身份边界。",
+          "explain": "端点可达并不能确定云操作所用的主体。需查看身份绑定和隔离证据。"
+        },
+        {
+          "label": "请求元数据令牌，并将响应粘贴到事件工单中。",
+          "verdict": "avoid",
+          "outcome": "工单可能暴露凭据。",
+          "explain": "共享记录只需脱敏的身份标识和时间戳，无需凭据内容。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "绑定已修正。如何安全地确认修复有效？",
+      "choices": [
+        {
+          "label": "移除所有云权限，并在元数据访问失败时停止检查。",
+          "verdict": "avoid",
+          "outcome": "工作负载可能失去必要的服务访问权限。",
+          "explain": "移除所有权限可能破坏获批操作，却未改变网络隔离。"
+        },
+        {
+          "label": "使用获批且不含秘密信息的身份检查，验证所需操作，并确认非预期的元数据访问已被阻止。",
+          "verdict": "best",
+          "outcome": "获批的应用路径仍可正常工作。",
+          "explain": "除隔离检查外，还需验证预期主体和必要操作。端点被阻止仅能说明一个条件。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a registered trademark of The Linux Foundation in the United States and other countries. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
 ## 总结
 

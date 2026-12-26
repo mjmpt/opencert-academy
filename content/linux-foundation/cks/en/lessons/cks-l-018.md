@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SaaS operator has approved a Kubernetes patch upgrade after a security review. Its production cluster has three kubeadm control-plane nodes and a pool of Linux workers. The maintenance lead needs to sequence package changes so the API remains available, nodes return to service, and the security ticket has evidence that the target version is running.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,26 @@ The change lead compares node versions with the target and checks critical servi
 
 The table is a sequencing aid, not a substitute for exact package instructions. Add-on components such as CNI plugins can have their own upgrade requirements. Check their official documentation and coordinate any separate step with the same change plan.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Running `upgrade apply` on every control-plane node.** The documented first-node and additional-node procedures differ.
 - **Starting with worker package changes before draining.** Prepare the node and check workload disruption first.
 - **Draining all workers together.** Small controlled batches preserve application capacity and reveal failures sooner.
 - **Assuming the example patch is current.** Use the target release page and package repository for the actual selected version.
 - **Uncordoning a node without checking it.** Verify readiness and service behavior before allowing new workloads to schedule.
 - **Treating a failed command as proof of rollback.** Inspect the resulting state and use the documented recovery path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match the upgrade sequence to kubeadm and the cluster's role topology.
 - Distinguish the first control-plane node from additional control-plane nodes.
 - Prepare workers with drain and return healthy nodes with uncordon.
 - Verify target versions and operational health after each controlled batch.
 - Recognize when deployment-specific instructions or recovery guidance are required.
+:::
+
+:::predict The first kubeadm control-plane node reports the target version after upgrade, but one worker remains on the prior package and is cordoned. What evidence is needed before closing the change?
+Upgrade the worker using the target release procedure, verify its kubelet version and Ready state, then validate representative workloads and node agents before uncordoning according to the maintenance plan. A control-plane version alone does not prove worker completion.
+:::
 
 ## Summary
 

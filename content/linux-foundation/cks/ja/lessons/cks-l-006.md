@@ -1,14 +1,40 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-006
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.3
+lang: ja
 title: Ingress証明書の検証と保守
 summary: ホスト名、Secret、コントローラー間の不一致を診断し、秘密鍵を公開せずに証明書の更新を計画します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.github.io/ingress-nginx/user-guide/tls/
+  title: HTTPS redirects and default certificates
+  checked: '2026-12-13'
+  expect:
+  - By default the controller redirects HTTP clients to the HTTPS port 443 using a 308 Permanent Redirect response if TLS is enabled for that
+    Ingress
+  - This can be disabled globally using ssl-redirect
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress | Kubernetes
+  checked: '2026-12-13'
+  expect:
+  - TLS will not work on the default rule
+  - The Ingress resource only supports a single TLS port, 443
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある公的給付機関に、定期的な証明書ローテーション後、予約サイトでブラウザーの証明書警告が表示されるという報告が寄せられています。サイトは引き続きリクエストに応答し、コントローラーはIngressが存在すると報告しています。オンコール管理者は、問題がホスト名の選択、Secret、コントローラーのいずれにあるかを特定し、秘密鍵を漏えいさせずにサービスを復旧する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -67,21 +93,28 @@ Secret参照が誤っている場合は、承認済みのSecret名を使い、TL
 
 修正後、小規模な検証マトリクスを実行します。正規ホスト名でHTTPSをテストし、想定する証明書が提供されることを確認して、アプリケーションのルートが正しいバックエンドに到達することを検証します。HTTPをテストし、ポリシーに従ってコントローラーがリダイレクトまたはブロックするかを確認します。最後に、制御されたエンドポイントで無関係なホスト名をテストし、フォールバックの動作を把握します。秘密鍵データを記録せずに、結果、時刻、証明書の有効期限、更新担当者を記録します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ブラウザーの警告だけで原因を判断する。** 警告はフォールバック証明書、期限切れ証明書、または名前の不一致を示している可能性があります。証明書の識別情報とコントローラーの証拠を調べます。
 - **Ingressの`ADDRESS`がコントローラーの正常性を証明すると考える。** コントローラークラスの所有関係、イベント、エンドポイントへの到達性、選択された証明書を確認します。
 - **トラブルシューティングのためにSecretデータを読む。** まずメタデータとコントローラーログを確認します。必要な場合に限り、保護された証明書検査手順を使います。
 - **フォールバック証明書を恒久的な修正として扱う。** ホスト固有のTLS Secretを設定し、正確なSNI名でテストします。
 - **どのコントローラーでもリダイレクト動作が同じだと期待する。** インストール済みの実装のドキュメントを読み、HTTPを直接テストします。
 - **担当者や有効期限アラートなしでローテーションする。** 更新の責任者を記録し、現在の証明書が期限切れになる前に更新を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ホストの照合、Secret参照、コントローラーの選択を通して、証明書警告の原因をたどる。
 - デフォルトまたはフォールバック証明書とホスト固有の証明書を区別する。
 - Kubernetes APIのTLS設定と実装の動作の違いを診断する。
 - 秘密鍵のデータを保護しながら、ローテーションとHTTPSの動作を検証する。
+:::
+
+## 事例の証拠と解決
+監査で、古い service account token がワークロードの環境に残っていることが分かりました。まず Pod の service account、mount された token、automount 設定、アプリケーションが実際に token を使うかを記録します。新しい Pod で自動 mount を無効にするだけでは、既存 Pod や別経路で配布された token は失効しません。不要な token の利用者と依存関係を確認し、承認されたローテーションまたは失効手順を実施します。最小権限の service account と必要な token projection に移行し、古い資格情報が受け入れられないことと、必要なワークロード操作が引き続き成功することを確認します。token の値を証拠に含めないでください。
+
+:::predict automount を無効にした後も、既存 Pod が API にアクセスできます。次に何を確認しますか？
+既存 Pod に mount された token と他の配布経路を調べ、古い資格情報を承認済み手順でローテーションまたは失効します。新規 Pod の設定だけで既存資格情報が失効したとは判断しません。
+:::
 
 ## まとめ
 

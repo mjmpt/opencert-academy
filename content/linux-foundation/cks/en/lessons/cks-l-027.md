@@ -33,9 +33,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services team is moving two application namespaces onto a shared Kubernetes cluster. One namespace runs ordinary web services, while the other contains a trusted node integration maintained by the platform team. The security review asks for a consistent minimum policy and a migration plan that identifies workloads needing changes before enforcement begins.
+:::
+
+
+:::predict A namespace runs in Pod Security Admission warn mode at Restricted; warnings identify a root user and a hostPath volume, while no Pods are rejected and the team has a two-week remediation window; how should enforcement be introduced?
+Keep the current warning evidence, work with the owner to remediate both findings, then enable Restricted enforcement after representative templates pass admission. The lack of rejections reflects warn mode, not proof of compliance; immediate enforcement risks an unplanned rollout failure.
+:::
 
 ## What you need to know
 
@@ -100,21 +105,68 @@ For a quick operational review, inspect the Namespace labels and the exact Pod s
 | `audit` | Records an annotation and permits it | Central review of attempted violations |
 | `enforce` | Rejects a violating Pod | Required policy boundary after migration |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating all profiles as interchangeable.** Select the level based on workload trust and compatibility, then test it against real Pod templates.
 - **Assuming warnings block creation.** Only enforcement rejects violating Pods. Track warnings as migration work.
 - **Checking only Deployments.** Enforcement applies to Pods. Review controller events and the resulting Pod events.
 - **Using `latest` without an upgrade plan.** Pin the policy version when predictable evaluation is important, then update it deliberately.
 - **Exempting a whole application namespace.** Scope exceptions narrowly and record an owner and reason.
 - **Calling a passing profile complete security.** Add separate controls for organization-specific requirements and runtime risks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the permissive, compatibility-oriented, and hardened profiles.
 - Select `warn`, `audit`, or `enforce` based on whether the objective is discovery, logging, or blocking.
 - Explain why a workload controller can accept a template while Pod creation later fails.
 - Recognize the operational impact of policy version pinning and exemptions.
+:::
+
+
+```oca-lab
+{
+  "id": "cks-027-psa-rollout",
+  "title": "Stage namespace admission enforcement",
+  "type": "branch",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Restricted warn mode reports root execution and hostPath use. No workload is rejected, and the owner has a scheduled remediation window. What is the next step?",
+      "choices": [
+        {
+          "label": "Switch directly to enforce now because warnings are not blocking workloads.",
+          "verdict": "avoid",
+          "outcome": "The immediate switch is deferred pending workload remediation.",
+          "explain": "Warn mode exposes violations without blocking them. Enforcement could reject the existing templates."
+        },
+        {
+          "label": "Record the exact findings with the owner and remediate representative workload templates before enforcement.",
+          "verdict": "best",
+          "next": "gate",
+          "outcome": "The team receives concrete work items and a validation target.",
+          "explain": "Use the warning evidence to close known gaps and test actual templates before changing admission behavior."
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "The owner reports changes are ready. Which check should precede setting Restricted enforce mode?",
+      "choices": [
+        {
+          "label": "Apply representative templates against the namespace policy, review remaining warnings, then enable enforcement in the planned window.",
+          "verdict": "best",
+          "outcome": "The namespace moves to enforcement with known workloads validated.",
+          "explain": "Template admission tests confirm the intended policy effect before blocking production creates or updates."
+        },
+        {
+          "label": "Delete all current Pods and enable enforcement without checking controllers.",
+          "verdict": "avoid",
+          "outcome": "The disruptive shortcut is stopped.",
+          "explain": "Controllers may recreate noncompliant Pods, and deletion adds outage risk without proving template readiness."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

@@ -1,14 +1,47 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-021
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.2
+lang: zh-hans
 title: 减少 Kubernetes 节点上的常驻特权
 summary: 通过使用具名账户、范围精简的组、受控提权和可审计的流程，将日常节点管理与特权主机访问分开。
+origin: ai-draft
+sources:
+- url: https://man7.org/linux/man-pages/man5/passwd.5.html
+  title: passwd file format (Linux man-pages)
+  checked: '2026-12-13'
+  expect:
+  - Each line of the file describes a single user
+- url: https://man7.org/linux/man-pages/man5/sudoers.5.html
+  title: sudoers file format (Linux man-pages)
+  checked: '2026-12-13'
+  expect:
+  - The sudoers policy plugin determines a user's sudo privileges
+- url: https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/
+  title: CKS competencies
+  checked: '2026-12-13'
+  expect:
+  - Domains & Competencies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区医院在 Linux 虚拟机上运行 Kubernetes 控制平面节点和工作节点。审计发现，几名运维人员共用一个 `root` 密码进行紧急维护，而监控代理以 root 身份运行，尽管它只读取少量主机指标。平台负责人必须保留已批准的维护流程，并在下一个变更窗口前移除不必要的常驻访问权限。
+:::
+
+
+:::predict 在 worker-7 节点上，部署记录显示运维人员使用具名账户，但 sudoers 条目允许执行不受限制的命令；另有请求要让监控代理重启一项服务。应如何更改，才能在保留已批准运维任务的同时，最大限度减少常驻特权？
+移除运维账户路径上的不受限制提权，改用具名账户，并仅授权其执行所需的特定服务命令；监控代理继续使用独立且范围严格受限的身份。证据支持按最小权限修正，而不是共用 root 凭据或扩大组成员权限。
+:::
 
 ## 需要了解的内容
 
@@ -70,22 +103,22 @@ sudo -l -U metrics-agent
 
 定期根据授权人员名单审查访问权限，检查不活跃的服务身份，并要求负责人说明保留特权的理由。将基线写入主机镜像或配置管理中，避免替换节点恢复广泛访问权限。记录哪个系统负责账户创建、组映射、停用和恢复。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **为图方便而共用 root 凭据。** 使用个人身份和有记录的提权途径，确保维护操作可追溯。
 - **认为描述性账户名称就能证明权限最小化。** 检查数字 ID、组、文件访问权限、服务设置和实际生效的策略。
 - **为解决单个访问故障而授予宽泛的管理员组权限。** 确定具体被拒绝的操作，只授予所需的资源访问权限。
 - **因为服务已经能运行就允许其以 root 身份运行。** 测试实际可行的最小权限身份，并调查更改中暴露的依赖。
 - **认为命令允许列表天然安全。** 检查可执行文件、参数、插件或可写配置是否允许执行范围更广的命令。
 - **混淆主机身份与 Kubernetes 身份。** 分别审查操作系统进程权限和 API 授权，尤其要关注挂载主机路径或 API 凭据的 Pod。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明为什么与共用特权登录相比，个人账户能改善责任追溯。
 - 为不需要主机级权限的服务选择专用非 root 身份。
 - 区分身份验证、主机文件权限、组成员身份和命令提权。
 - 认识到宽泛的 sudo 或管理员组成员权限可能等同于常驻 root 访问权限。
 - 评估工作负载的主机访问权限和 Kubernetes API 权限是否分别受到限制。
+:::
 
 ## 总结
 

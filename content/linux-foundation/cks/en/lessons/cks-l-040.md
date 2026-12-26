@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health services company discovers that an engineer changed a production RoleBinding outside the approved change window. The cluster has application logs but no durable record of who submitted the API request or which identity was authenticated. The security team needs the control plane to create audit events, retain them outside a replaceable control-plane container, and record enough context to investigate access without collecting every request body indiscriminately.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,29 @@ A log-file backend can be configured with a path and rotation limits in the API 
 | `Request` | Metadata and request body | Use when submitted content is needed for a defined investigation |
 | `RequestResponse` | Metadata and request and response bodies | Restrict to cases where both bodies are justified |
 
-## Common pitfalls
+The audit pipeline should be tested from request through durable destination. Verify the API server's effective policy and backend configuration, send a harmless request with a known test identity, and confirm the resulting event includes expected identity, verb, resource, namespace, and timestamp. Then verify that the record reaches central storage and remains available after the local control-plane component restarts. A gap can arise because a policy did not load, a rule shadowed another rule, a backend failed, or a collector dropped records. These explanations require different evidence, so compare server configuration, audit output, backend health, and collector status. Track event volume and rotation as well. If a destination is unavailable, the operational response should be documented before an outage, including ownership and recovery steps. Protect exported records with access controls and retention rules because metadata can still reveal identities and administrative activity.
 
+:::predict A test identity updates a RoleBinding at 11:07. Audit contains identity, verb, resource, and time at Metadata level but no object body. What does the record establish and what decision remains?
+
+The event establishes request metadata but not the submitted body. Decide whether the investigation requirement justifies Request level for this narrow RBAC scope, account for sensitive-data handling, and verify policy order with a controlled request.
+:::
+
+:::warning Common pitfalls
 - **Treating Kubernetes Events as audit records.** Query the API server audit backend for request-level evidence.
 - **Assuming a policy is active by existing on disk.** Verify the API server flags, policy load, and a test event.
 - **Putting a catch-all first.** Earlier rules shadow later ones. Keep specific matches ahead of general rules.
 - **Recording bodies without a data review.** Start with metadata where it answers the operational question and assess sensitive content before increasing detail.
 - **Writing only to ephemeral storage.** Persist and export records so a Pod replacement or node issue does not erase the evidence.
 - **Ignoring capacity and delivery.** Monitor file rotation or webhook health and alert when the pipeline stops preserving events.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the API server, policy, and backend roles in audit event processing.
 - Apply first-match rule ordering when predicting which level records a request.
 - Select metadata or body capture based on the investigation need and data risk.
 - Distinguish API audit events from Kubernetes Event objects.
 - Verify that records reach a durable destination with controlled access.
+:::
 
 ## Summary
 

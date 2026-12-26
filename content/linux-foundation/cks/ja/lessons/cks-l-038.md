@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-038
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.3
+lang: ja
 title: Kubernetesの証拠からインシデントを再構成する
 summary: ワークロード、API、ID、ランタイムの記録をたどって観測されたイベントを追跡し、証拠を保全しながら行為者の特定を検証します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  title: Debug Running Pods (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - kubectl describe pod
+  - Events
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - who initiated it
+  - first matching rule
+- url: https://kubernetes.io/docs/concepts/workloads/pods/ephemeral-containers/
+  title: Ephemeral container debugging
+  checked: '2026-12-13'
+  expect:
+  - Ephemeral containers are useful for interactive troubleshooting when kubectl exec is insufficient
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 大学の研究クラスターで、予期しないオブジェクトストアのエンドポイントにアクセスした短時間だけ存在したPodが報告されました。Podはすでに再起動しており、エンジニアはそのイベントは定期メンテナンスのセッションによるものだと述べています。セキュリティ管理者は、一連の経緯を再構成し、関与したIDとワークロードのリビジョンを特定して、サービス所有者が封じ込めを判断できるだけの証拠を保持する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -78,22 +108,27 @@ kubectl get events -n research --sort-by=.metadata.creationTimestamp
 
 組織の手順に従って、元の記録と証拠保管の連鎖に関する詳細を保全します。必要に応じてエクスポートのハッシュ値を取得し、アクセスを制限して、検索条件と時間範囲を記録します。チケットに秘密情報、トークン、機密ペイロードを貼り付けないでください。追加の記録を依頼するときは、情報源の所有者に正確なオブジェクト識別子と時間範囲の境界を伝えます。これにより、機密データを広く公開せずに、後から再現可能な確認を行えます。
 
-## よくある落とし穴
+:::predict Pod では 09:18 に readiness probe の失敗と再起動がありました。監査記録では、09:16 に operator が Deployment を更新し、09:25 に ephemeral container が追加されています。アプリケーションログはローテーション済みです。帰属を誇張せずに何を述べられますか？
 
+更新の後に、観測された失敗と再起動が発生し、その後トラブルシューティングのため ephemeral container が追加されました。利用可能な証拠では因果関係は証明できず、認証された API ID を超えて人間を特定することもできません。
+:::
+
+:::warning よくある落とし穴
 - **現在のPodオブジェクトだけに頼る。** 再作成されたPodは新しいUIDやイメージを持つ場合があります。集中管理された保存先から過去の記録を取得してください。
 - **監査ユーザー名が個人を示すと思い込む。** そのIDが共有の自動化ID、サービスアカウント、個別認証されたユーザーのいずれかを確認してください。
 - **最後に見えた操作を原因と決めつける。** 発生元の時刻でイベントを並べ、因果関係を判断する前に時刻のずれを確認してください。
 - **イベントを完全な監査記録として扱う。** イベントはライフサイクルの動作を要約します。それぞれに適した証拠を得るには、API監査とランタイムの情報源を使用してください。
 - **状況を保全する前にデバッグコンテナを起動する。** 新しいコンテナによってPodの記録が変わるため、現在の識別子を取得し、必要な承認を得てください。
 - **チケットを実行の証明として扱う。** 承認された意図を、実際のイメージ、コマンド、ID、観測されたネットワーク動作と照合してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Kubernetes監査、Podイベント、ログ、ランタイムの観測、ID記録をもとに一連の経緯を組み立てる。
 - `describe`、イベント、保持されたコンテナログの制約を特定する。
 - `pods/ephemeralcontainers`を別途承認が必要なAPI領域として認識する。
 - 認証されたAPI主体と、より広いワークフローを開始した可能性のある人物を区別する。
 - 封じ込めや行為者の特定を提案する前に、証拠を保全し、不確実性を示す。
+:::
 
 ## まとめ
 

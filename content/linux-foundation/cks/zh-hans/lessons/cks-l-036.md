@@ -1,14 +1,46 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-036
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.1
+lang: zh-hans
 title: 使用运行时规则检测行为变化
 summary: 建立工作负载行为基线，并利用事件上下文调查告警，不要将规则匹配视为已遭入侵的证据。
+origin: ai-draft
+sources:
+- url: https://falco.org/docs/
+  title: The Falco Project
+  checked: '2026-12-13'
+  expect:
+  - observes events
+  - delivers real-time alerts
+- url: https://falco.org/docs/concepts/rules/conditions/
+  title: Condition Syntax (Falco)
+  checked: '2026-12-13'
+  expect:
+  - condition defines the filter
+  - proc.name
+- url: https://falco.org/docs/concepts/rules/basic-elements/
+  title: Basic Elements of Falco Rules
+  checked: '2026-12-13'
+  expect:
+  - condition
+  - output
+  - priority
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某托管医疗网络发现，凌晨 02:14，计费 API 容器内启动了一个交互式 shell。该镜像已获批准，其部署清单也通过了准入检查，但进程事件与服务的预期行为不同。值班分析师必须判断这是维护操作、配置错误还是安全事件，然后保留足够的上下文，以便服务所有者作出响应。
+:::
 
 ## 你需要了解的内容
 
@@ -65,21 +97,26 @@ Falco 条件是针对事件进行评估的布尔筛选器。进程上下文可�
 
 团队会定期在非生产集群中使用安全模拟测试规则。他们会检查更新是否保留必需字段、告警是否送达事件系统，以及响应人员能否检索底层事件。能够加载却从未收到事件的规则无法实现有效监控。规则正常运行却没有指定响应人员，同样是不完整的。检测设计涵盖事件收集、告警路由、分流责任归属和证据保留。
 
-## 常见陷阱
+:::predict 基线规则检测到支付工作负载启动了 `sh`，但部署记录显示正在进行获批的维护。该告警能说明什么？
 
+它说明观察到的进程活动匹配规则，不能单独证明存在恶意行为。应关联维护工单、进程上下文、工作负载身份和邻近事件，并保留原始事件以供复核。
+:::
+
+:::warning 常见陷阱
 - **将规则匹配视为攻击已获确认。** 应与身份、变更记录和相邻事件进行关联分析。
 - **编写缺少有用字段的告警。** 应包含分流所需的工作负载和进程上下文。
 - **使用范围过广的允许列表。** 应将例外限定到特定事件和工作负载，并进行审核。
 - **假设所有来源都具备所有字段。** 应验证事件源支持情况和运行中的版本。
 - **忽略告警送达和日志保留。** 应测试从事件收集到响应人员访问的完整流程。
 - **永久抑制反复出现的良性事件。** 应记录负责人，并在工作负载发生变化后重新审查规则。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明行为检测与配置检查及 API 审计事件的区别。
 - 选择有助于判断活动是否符合预期的事件上下文。
 - 说明为什么需要调查和关联分析规则匹配结果。
 - 找出会削弱运行时监控效果的收集、路由和调优问题。
+:::
 
 ## 总结
 

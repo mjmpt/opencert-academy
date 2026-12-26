@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional credit union is moving its member portal behind a Kubernetes Ingress. The application team already exposes an HTTP Service, but the security review found that the public hostname currently serves a controller-generated certificate. Your change must make the controller present the certificate issued for the portal hostname while preserving the existing Service route.
+:::
 
 ## What you need to know
 
@@ -131,21 +131,29 @@ curl --resolve portal.example.net:443:203.0.113.40 \
 
 Record the certificate issuer, subject alternative names, validity window, and renewal owner in the change record. Do not copy the private key into the record. Check both the expected hostname and a deliberately unrelated hostname to confirm that the controller does not accidentally expose the portal certificate as a universal fallback. Use non-production names and an approved test endpoint for this negative check.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting the Secret in another namespace.** Secret references are namespaced. Create or synchronize the Secret into the Ingress namespace using an approved mechanism.
 - **Using a certificate for a different DNS name.** Compare certificate subject alternative names with both TLS hosts and rule hosts before rollout.
 - **Assuming the Secret reference provisions a certificate.** It only identifies an existing object unless a separate certificate controller is configured.
 - **Treating HTTPS at the edge as backend encryption.** Confirm the controller-to-Service protocol and configure that hop separately when required.
 - **Forgetting the controller class.** Check the installed IngressClass and controller service before expecting an Ingress to become active.
 - **Testing only the page body.** Inspect the certificate identity and test the redirect or HTTP policy separately from the HTTPS response.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of the TLS Secret and the expected `tls.crt` and `tls.key` entries.
 - Match TLS hostnames with the hostnames in routing rules.
 - Recognize that Ingress TLS normally terminates at the ingress point and does not imply encrypted backend traffic.
 - Distinguish Kubernetes Ingress API configuration from controller-specific behavior.
+:::
+
+## Case evidence and resolution
+
+Certificate troubleshooting begins with the request the client actually made. Record the URL hostname, DNS result, Ingress class, selected controller, rule host, backend Service, and Secret reference. A certificate can be valid and still be the wrong certificate for the requested host. Likewise, a correct Secret may be unused if the Ingress is assigned to another controller or the host does not match the rule. Inspect the certificate subject alternative names and expiration without copying private key material into the ticket. Confirm that the Secret contains the required key names and that the controller has accepted the resource. Test through the same DNS and network path as the user, then compare the presented chain and hostname. This sequence tests routing and TLS separately. Avoid changing DNS first when the controller is simply serving a default certificate for an unmatched host.
+
+:::predict A client gets a default certificate although the TLS Secret exists and contains tls.crt and tls.key. Which checks distinguish a host mismatch from a controller mismatch?
+Compare the requested hostname to both the Ingress TLS hosts and rule hosts, then verify the Ingress class and controller events identify the controller expected to serve that resource. Inspect the certificate presented for that exact hostname.
+:::
 
 ## Summary
 

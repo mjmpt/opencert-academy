@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-013
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.2
+lang: zh-hans
 title: 停止工作负载继承不必要的默认身份
 summary: 审计命名空间默认身份，并防止不调用 Kubernetes API 的 Pod 接收 API 凭据。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: ServiceAccount credential mounting
+  checked: '2026-12-13'
+  expect:
+  - automatically mounted service account credentials
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - default API discovery permissions
+  - automountServiceAccountToken
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个医疗分析团队发现，`reports` 命名空间中的多个批处理 Pod 从未调用 Kubernetes API，但每个 Pod 都会收到一个 ServiceAccount 令牌。该命名空间还包含一个通过 API 读取 ConfigMap 的工作负载。安全负责人要求平台团队移除不必要的凭据，同时不影响唯一合法的客户端。
+:::
 
 ## 需要了解的内容
 
@@ -94,21 +118,25 @@ spec:
 
 在变更工单中记录命名空间、工作负载、所选 ServiceAccount、自动挂载设置、已审查的绑定和测试结果。这将为后续工作负载变更建立可重复的基线。对于关键服务，应在部署审查中添加策略检查，标记未指定 ServiceAccount 或自动挂载设置异常的情况。该检查应考虑确实需要 Kubernetes API 访问的工作负载，而不应将所有令牌都视为自动禁止项。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **将 `default` 视为授权保证。** 检查 RoleBinding 和 ClusterRoleBinding，因为任一绑定都可能扩大其权限。
 - **只在账户上禁用自动挂载。** Pod 级的值优先，因此应检查实际的 Pod 模板。
 - **混淆身份验证和授权。** 令牌下发会为进程提供身份；RBAC 决定允许执行哪些 API 操作。
 - **假设该设置会阻止所有凭据途径。** 它控制 ServiceAccount 凭据的自动挂载，不控制显式卷或外部密钥。
 - **更改 ServiceAccount 后假设现有 Pod 已更改。** 应更新工作负载并检查替换 Pod。
 - **只测试允许的请求。** 还应验证不必要的读取和写入操作会被拒绝。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别当 Pod 省略身份时，命名空间 `default` ServiceAccount 的分配行为。
 - 区分自动挂载令牌和 RBAC 授权。
 - 选择 Pod 级或 ServiceAccount 级的自动挂载控制，并考虑优先级。
 - 在判断默认身份是否拥有过多权限之前检查绑定。
+:::
+
+:::predict `reports` 命名空间中的批处理 Pod 挂载了投射的 ServiceAccount 令牌，但其清单未指定 serviceAccountName，且应用只向外部队列写入数据。管理员应更改并验证什么？
+在 Pod 或其专用 ServiceAccount 上将 automountServiceAccountToken 设为 false，然后重新创建 Pod，并验证投射令牌卷已消失，同时队列投递仍正常。即使工作负载没有指定 ServiceAccount，命名空间的默认身份也可能提供凭据。
+:::
 
 ## 总结
 

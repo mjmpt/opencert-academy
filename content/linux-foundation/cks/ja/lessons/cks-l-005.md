@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-005
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.3
+lang: ja
 title: IngressでクライアントTLSを終端する
 summary: ホスト名、TLS Secret、Ingressルールを関連付け、コントローラーが意図した証明書を提示するようにします。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: TLS Secret requirements
+  checked: '2026-12-13'
+  expect:
+  - The TLS secret must contain keys named tls.crt and tls.key
+  - hosts in the tls section need to explicitly match the host in the rules section
+- url: https://kubernetes.io/docs/reference/kubernetes-api/networking/ingress-v1/
+  title: Ingress networking API reference
+  checked: '2026-12-13'
+  expect:
+  - secretName is the name of the secret used to terminate TLS traffic on port 443
+  - hosts is a list of hosts included in the TLS certificate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域信用組合が、会員ポータルをKubernetes Ingressの背後に移行しています。アプリケーションチームはすでにHTTP Serviceを公開していますが、セキュリティレビューで、現在パブリックホスト名に対してコントローラーが生成した証明書が提示されていることが判明しました。変更では、既存のServiceルートを維持しながら、コントローラーがポータルのホスト名用に発行された証明書を提示するようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -106,21 +131,28 @@ curl --resolve portal.example.net:443:203.0.113.40 \
 
 証明書の発行者、サブジェクト代替名、有効期間、更新担当者を変更記録に記載します。秘密鍵は記録にコピーしないでください。期待するホスト名と、意図的に無関係なホスト名の両方を確認し、コントローラーがポータルの証明書を汎用フォールバックとして誤って公開していないことを確認します。この否定的な確認には、本番以外の名前と承認済みのテストエンドポイントを使用してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Secretを別のnamespaceに置く。** Secret参照はnamespaceごとに管理されます。承認済みの方法でSecretをIngressのnamespaceに作成するか、同期してください。
 - **異なるDNS名用の証明書を使う。** ロールアウト前に、証明書のサブジェクト代替名とTLSホストおよびルールのホストを照合してください。
 - **Secret参照が証明書を発行すると考える。** 別の証明書コントローラーが設定されていない限り、既存オブジェクトを指定するだけです。
 - **エッジのHTTPSをバックエンドの暗号化として扱う。** コントローラーからServiceへのプロトコルを確認し、必要な場合はその区間を別途設定してください。
 - **コントローラークラスを確認し忘れる。** Ingressが有効になると期待する前に、インストール済みのIngressClassとコントローラーのServiceを確認してください。
 - **ページ本文だけをテストする。** 証明書の識別情報を確認し、HTTPS応答とは別にリダイレクトまたはHTTPポリシーをテストしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - TLS Secretの役割と、必要な`tls.crt`および`tls.key`エントリーを特定する。
 - TLSホスト名とルーティングルールのホスト名を一致させる。
 - Ingress TLSは通常Ingress地点で終端し、バックエンドトラフィックの暗号化を意味しないことを理解する。
 - Kubernetes Ingress APIの設定とコントローラー固有の動作を区別する。
+:::
+
+## 事例の証拠と解決
+証明書のトラブルシューティングは、クライアントが実際に要求した内容から始めます。URL hostname、DNS 結果、Ingress class、選択された Ingress、TLS secret 名、secret 内の証明書と鍵の有無、証明書の有効期間と SAN を記録します。複数の Ingress が同じ hostname を使う場合は、controller の選択動作を確認してから secret を変更します。ローテーションでは、承認済みの証明書と鍵を管理された経路で配布し、参照先を更新してから controller が新しい証明書を提示することを確認します。秘密鍵や token をチケットやログに貼らないでください。変更後はクライアント側から実際の endpoint を検証し、提示された証明書が対象 hostname に一致することを確かめます。
+
+:::predict DNS は正しい endpoint を返しますが、クライアントには古い証明書が提示されます。最初に何を照合しますか？
+要求 hostname、Ingress class と選択状態、TLS secret の参照、secret 内証明書の有効期間と SAN、controller が稼働中に提示する証明書を照合します。証明書 material を変更する前に、実際にどの Ingress が要求を処理するか特定します。
+:::
 
 ## まとめ
 

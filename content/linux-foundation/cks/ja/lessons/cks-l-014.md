@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-014
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.2
+lang: ja
 title: API クライアントには専用の ServiceAccount と有効期間を制限したトークンを付与する
 summary: 実際の API タスクに対応するワークロード ID を作成し、必要な RBAC 権限だけを付与して、投影型の短期認証情報を優先します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service account permissions
+  checked: '2026-12-13'
+  expect:
+  - grant the minimum permissions required
+- url: https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
+  title: Managing Service Accounts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The kubelet fetches time-bound tokens using the TokenRequest API
+  - using TokenRequest to obtain short-lived API access tokens is recommended instead
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流プラットフォームは、`dispatch` 名前空間でコントローラーを実行しています。このコントローラーは、別の保守プロセスが作成した Job を監視し、独自のカスタムリソースのステータスを更新します。現在、コントローラーは名前空間の default アカウントを使用しており、古いデプロイメントでは手動で作成したトークン Secret をマウントしています。クラスタのセキュリティチームは、必要な API アクセスだけを持つ別個の ID と、古い認証情報の移行計画を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -97,22 +121,72 @@ kubectl get pod -n dispatch -l app=dispatch-controller -o yaml
 
 移行では、まず新しい ID とバインディングをデプロイし、その後コントローラーの Pod テンプレートを更新します。準備完了状態、想定される API 呼び出し、無関係な呼び出しが拒否されることを確認します。新しい Pod が正常に稼働したら、古い Secret への参照と不要になったバインディングを削除します。後続のロールアウトで再導入されないよう、マニフェストとデプロイメント値から古い Secret 名を検索してください。レガシー認証情報がクラスタ外に漏えいしていた場合は、認証情報のインシデントとして扱い、クラスタのトークン無効化手順に従ってください。
 
-
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **アカウントを作成すればアクセス権が付与されると思い込む。** 適切な Role をバインドし、付与された権限をテストしてください。
 - **名前空間スコープのタスクに ClusterRoleBinding を使用する。** そのスコープで十分な場合は、必要な各名前空間に RoleBinding を作成してください。
 - **利便性のために Secret に対する `list` を付与する。** アプリケーションが必要とする具体的なリソースと操作を特定してください。
 - **短期トークンを無害だと見なす。** 有効な間は保護し、その ID の RBAC 権限を制限してください。
 - **Pod の名前空間にある RoleBinding が別の名前空間も管理すると考える。** 名前空間リソースへのアクセスが必要な場所にバインディングを作成してください。
 - **移行後も古いトークン Secret を残す。** 参照とバインディングを削除し、その Secret に依存するワークロードが残っていないことを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ServiceAccount が追加の RBAC 権限を得る前に、なぜバインディングが必要なのかを説明する。
 - API タスクのスコープに基づいて RoleBinding または ClusterRoleBinding を選択する。
 - 投影型 TokenRequest トークンが、Pod で推奨される短期認証情報のパターンであることを理解する。
 - 手動作成の長期有効なトークン Secret は、明示的な正当化を必要とする従来の方法であると認識する。
+:::
+
+:::predict コントローラーは名前を指定したConfigMapを取得できますが、一覧取得のリクエストは引き続きforbiddenになります。RoleではそのConfigMapに`resourceNames`を設定しており、リクエストにフィールドセレクターはありません。適切な対応は何ですか？
+コントローラーが既知の単一オブジェクトを扱えるなら、名前を指定した`get`を使います。または、一致する`metadata.name`フィールドセレクターで`list`を制限し、クライアントの実際のリクエストを確認します。`resourceNames`ルールだけでは、条件のないコレクション一覧取得は成功しません。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-014-admin-branch",
+  "type": "branch",
+  "title": "名前で制約されたRBACリクエストに対処する",
+  "prompt": "提示された管理上の証拠を使い、範囲が限定され、根拠を示せる判断を選んでください。",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "コントローラーは既知のConfigMapを1つ必要としていますが、対象を限定しないlistリクエストを送ります。最初に何を確認しますか？",
+      "choices": [
+        {
+          "label": "名前を指定したgetが使えるか確認する。使えない場合はmetadata.nameに一致するフィールドセレクターを使い、実際のリクエストを検証する。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "リクエストがオブジェクト制限に合う",
+          "explain": "ルールとリクエストの形式を一致させる必要があります。名前指定のget、または一致するセレクターで範囲を限定できます。"
+        },
+        {
+          "label": "resourceNamesを削除し、すべてのConfigMapに対するlistを許可する。",
+          "verdict": "avoid",
+          "outcome": "チケットの範囲を超えてアクセスが広がる",
+          "explain": "必要なのは1つのオブジェクトに関する操作です。名前空間全体の一覧取得を裏付ける根拠はありません。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "選択したリクエストで対象のConfigMapを取得できました。コントローラーの変更をどのように完了しますか？",
+      "choices": [
+        {
+          "label": "今後のコントローラー変更に備え、動詞にワイルドカードを追加する。",
+          "verdict": "avoid",
+          "outcome": "根拠のない権限が追加される",
+          "explain": "将来の動作には別途レビューが必要です。現在の証拠はワイルドカードを正当化しません。"
+        },
+        {
+          "label": "対象が返され、無関係なConfigMapが公開されないことを確認し、リクエストとルールを記録する。",
+          "verdict": "best",
+          "outcome": "成功と境界の両方を確認できる",
+          "explain": "許可されるケースと拒否されるケースの確認で、設定した名前制約を検証します。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

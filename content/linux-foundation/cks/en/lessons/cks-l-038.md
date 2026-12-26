@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university research cluster reports a short-lived Pod that accessed an unexpected object store endpoint. The Pod has already restarted, and an engineer says the event came from a scheduled maintenance session. The security administrator must reconstruct the sequence, determine which identities and workload revisions were involved, and retain enough evidence for the service owner to make a containment decision.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,27 @@ Use a confidence statement for each actor claim. “The API request authenticate
 
 Preserve original records and chain-of-custody details according to the organization's process. Hash exports where required, restrict access, and note the query and time range. Avoid pasting secrets, tokens, or sensitive payloads into tickets. When requesting additional records, ask the source owner for exact object identifiers and interval boundaries. This makes later review reproducible without broadly exposing sensitive data.
 
-## Common pitfalls
+:::predict A Pod had a failed readiness probe and restart at 09:18; audit shows an operator updated its Deployment at 09:16; an ephemeral container was added at 09:25. Application logs rotated. What can be stated without overstating attribution?
 
+The update preceded the observed failure and restart, and an ephemeral container was later added for troubleshooting. The available evidence does not prove causation or identify a human beyond the authenticated API identity.
+:::
+
+:::warning Common pitfalls
 - **Relying only on the current Pod object.** A recreated Pod may have a new UID and image; retrieve historical records from central stores.
 - **Assuming the audit username is a person.** Determine whether the identity is shared automation, a service account, or an individually authenticated user.
 - **Blaming the last visible action.** Order events by source time and check clock offsets before drawing causal conclusions.
 - **Using events as a complete audit trail.** Events summarize lifecycle behavior; use API audit and runtime sources for their respective evidence.
 - **Starting a debug container before preserving context.** Capture current identifiers and obtain required approval because the new container changes the Pod record.
 - **Treating a ticket as proof of execution.** Compare approved intent with the actual image, command, identity, and observed network behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build a sequence from Kubernetes audit, Pod events, logs, runtime observations, and identity records.
 - Identify the limits of `describe`, events, and retained container logs.
 - Recognize `pods/ephemeralcontainers` as a separately authorized API surface.
 - Distinguish an authenticated API principal from the person who may have initiated a broader workflow.
 - Preserve evidence and state uncertainty before recommending containment or attribution.
+:::
 
 ## Summary
 

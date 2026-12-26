@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-003
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.2
+lang: ja
 title: 運用するクラスターを対象にCISレビューを実施する
 summary: 該当するベンチマークを選択し、証拠の範囲を定め、スキャナーの結果をレビュー済みの指摘事項にまとめます。
+origin: ai-draft
+sources:
+- url: https://www.cisecurity.org/benchmark/kubernetes
+  title: CIS Kubernetes Benchmarks (CIS)
+  checked: '2026-12-13'
+  expect:
+  - This CIS Benchmark is the product of a community consensus process
+  - Kubernetes (2.1.0)
+- url: https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/
+  title: Securing a Cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - controlling and limiting who can access the cluster
+  - enable audit logging and archive the audit file on a secure server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは四半期ごとの指摘事項として、Kubernetesコントロールプレーンが、広く認知された強化ベースラインに照らしてレビューされていないことを知らされました。このチームはマネージドディストリビューションのクラスターを運用するとともに、統合テスト用の小規模なkubeadmクラスターも管理しています。セキュリティ責任者は、プラットフォームが管理する設定とチームが管理する設定を区別できる、再現可能な比較と証拠を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -64,21 +89,28 @@ kubeadmクラスターでノードレベルの不合格があった場合、レ�
 
 完了時に、セキュリティ責任者はすべての結果に処置方針が設定され、未評価の資産が一覧に記載されていることを確認します。レポートのハッシュまたは改ざんできない証拠への参照、スキャナーとベンチマークのバージョン、レビュアーを保存します。次回の評価では、これらの項目があることで、別のエンジニアも同じ範囲を再現するか、変更理由を説明できます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **すべてのプラットフォームに汎用ベンチマークを使う。** ディストリビューションとバージョンに合ったベンチマークを選び、その選定理由を記録します。
 - **スキャナーの概要をコンプライアンス証明書として扱う。** 各結果、証拠、適用可否、担当者をレビューします。
 - **読み取れないチェックを合格とする。** 不足している証拠が得られるまで、不明のままにします。
 - **証拠の収集中に本番環境を編集する。** 評価と修正を分け、承認済みの変更時間帯を使用します。
 - **プロバイダーが管理する制御を無視する。** プロバイダー固有のガイダンスを使い、テナントの責任範囲を記録します。
 - **理由なく指摘事項を抑制する。** 理由、代替策を裏付ける証拠、承認者、レビュー日を記録します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Kubernetesのプラットフォームとバージョンに合ったベンチマークを選ぶ。
 - 不合格と、該当しない結果や判断不能の結果を区別する。
 - プロバイダー管理の設定とチーム管理の設定の境界を特定する。
 - スキャナーレポートに証拠のレビューと文書化された処置方針が必要な理由を説明する。
+:::
+
+## 事例の証拠と解決
+セキュリティ責任者はマネージドクラスタの CIS 結果を求めています。一方、プラットフォームチームは別の kubeadm テストクラスタを運用しています。各レポートの benchmark version と対象環境を確認する前に、scanner 出力をまとめてはいけません。ある指摘は一方のデプロイ方式では有効でも、もう一方には適用されない場合があります。cluster context、Kubernetes version、benchmark release、scanner version、収集時刻、自動判定か手動レビューかを記録します。各指摘について、該当する推奨事項と分類に使った証拠の場所を特定します。scanner の合格はすべての関連制御を網羅した証明ではなく、不合格も直ちに変更する根拠にはなりません。provider 管理の設定や、承認済み例外が必要な制御もあります。根拠を添えて担当者に引き継します。確認済みの不足、該当なし、追加証拠が必要な結果を区別すると、レビューを実行可能な対応につなげられます。
+
+:::predict scanner が、provider が node を管理するマネージドクラスタで control-plane file permission の指摘を出しました。次の管理対応は何ですか？
+benchmark とクラスタの対象範囲を確認し、provider の文書化された設定証拠を集めます。ローカル変更がサポートされない場合は、担当者レビューまたは承認済み例外の手続きに回します。管理外の node を変更しないでください。
+:::
 
 ## まとめ
 

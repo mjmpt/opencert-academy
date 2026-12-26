@@ -1,14 +1,42 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-012
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.1
+lang: zh-hans
 title: 审计绑定并确认有效访问边界
 summary: 沿着 RBAC 绑定追踪身份，并在考虑命名空间和资源范围的前提下测试访问权限。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RoleBinding scope
+  checked: '2026-12-13'
+  expect:
+  - A RoleBinding grants permissions within a specific namespace
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+  title: Authorization modules
+  checked: '2026-12-13'
+  expect:
+  - When multiple authorization modules are configured, each is checked in sequence
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: RBAC wildcard permissions
+  checked: '2026-12-13'
+  expect:
+  - Avoid providing wildcard permissions when possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某托管 Kubernetes 提供商承载着一家媒体公司的生产和预发布命名空间。审计期间，一名工程师发现部署自动化组可以更新生产环境中的工作负载，尽管其服务账号原本只用于预发布环境。预发布环境中的直接 RoleBinding 看起来正确，因此团队需要先追踪继承的组成员关系、集群范围的绑定和间接访问路径，再更改权限。
+:::
 
 ## 需要了解的内容
 
@@ -74,22 +102,73 @@ kubectl auth can-i get secrets -n production \
 
 此矩阵适用于命名空间级规则；ClusterRole 也可以包含集群级资源。不要根据角色名称推断结果。应查看其规则和绑定类型。为确保审计结果可靠，应同时记录对象范围和主体范围：一个组可能包含许多用户，而 ServiceAccount 主体则由命名空间和账号名称确定。
 
-## 常见问题
-
+:::warning 常见问题
 - **只检查一个 RoleBinding。** RBAC 授权会通过绑定累加，因此还要检查集群范围和命名空间级的分配。
 - **认为角色名称决定范围。** 绑定类型和命名空间决定命名空间级规则的适用范围。
 - **把一次拒绝检查当作所有身份的证据。** 应针对实际请求使用的准确用户名或组进行测试。
 - **忽略 ServiceAccount 的间接使用。** 检查谁能创建工作负载，以及这些工作负载可以选择哪些账号。
 - **未进行影响分析就删除共享绑定。** 更改可复用授权前，列出所有主体和工作负载负责人。
 - **保留权限提升操作动词。** 审查谁可以创建或修改角色和绑定，其重要性不亚于审查数据访问权限。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 沿着主体追踪 roleRef 规则和绑定范围。
 - 说明 RBAC 权限为何会累加，以及范围较窄的授权为何不能撤销范围较广的授权。
 - 区分指向 ClusterRole 的 RoleBinding 和 ClusterRoleBinding。
 - 识别工作负载和绑定权限可能构成的间接特权路径。
 - 针对准确的身份和命名空间验证允许和拒绝的请求。
+:::
+
+:::predict 预发布环境中的 RoleBinding 指向 deploy-bot，但审计记录显示生产请求身份为 system:serviceaccount:prod:deploy-bot，且组声明中包含 release-operators。一个 ClusterRoleBinding 授予该组更新 Deployment 的权限。什么解释了生产环境中的访问？
+ClusterRoleBinding 适用于匹配的 release-operators 组，因此预发布环境的 RoleBinding 并不会限制另一项独立的生产授权。确认经过身份验证的组，然后由绑定所有者移除或缩小非预期主体的授权范围，并验证两个命名空间中的有效访问权限。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-012-admin-branch",
+  "type": "branch",
+  "title": "审查生产 RBAC 范围",
+  "prompt": "根据提供的管理证据，选择范围明确且有依据的决策。",
+  "start": "binding",
+  "nodes": {
+    "binding": {
+      "prompt": "生产请求身份包含 release-operators，而一个 ClusterRoleBinding 授予该组更新 Deployment 的权限。审计人员应怎么做？",
+      "choices": [
+        {
+          "label": "删除预发布 RoleBinding，因为它是唯一已经审查过的绑定。",
+          "verdict": "avoid",
+          "outcome": "生产授权仍然存在",
+          "explain": "证据指向另一项集群范围授权。删除预发布访问可能破坏有效工作，却无法修复生产访问。"
+        },
+        {
+          "label": "确认绑定所有者和组成员关系，缩小或移除非预期的生产主体，然后测试预发布允许、生产拒绝。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "已处理有效授权",
+          "explain": "匹配的组和 ClusterRoleBinding 解释了生产访问。应验证预期范围和禁止范围。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "更改后，预发布更新成功，生产更新被拒绝。审计记录应包含什么？",
+      "choices": [
+        {
+          "label": "记录身份声明、绑定变更，以及成对的允许和拒绝授权结果。",
+          "verdict": "best",
+          "outcome": "边界有证据支持",
+          "explain": "记录将观察到的身份与已修正授权及两个范围的结果关联起来。"
+        },
+        {
+          "label": "只记录一条生产命令失败。",
+          "verdict": "avoid",
+          "outcome": "结果无法复现",
+          "explain": "单次失败缺少身份和请求上下文。应保留绑定信息和成对测试证据。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

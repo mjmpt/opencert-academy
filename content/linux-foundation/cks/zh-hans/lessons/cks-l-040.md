@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-040
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.5
+lang: zh-hans
 title: 使用审计策略记录 API 访问
 summary: 选择 Kubernetes API 事件，保留有用的审计证据，并将记录路由以供审查。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The first matching rule sets the audit level
+  - If the flag is omitted, no events are logged
+- url: https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/
+  title: kube-apiserver Audit Configuration (v1) (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - FIRST matching rule is used
+  - audit.k8s.io/v1
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗服务公司发现，一名工程师在已批准的变更时段之外修改了生产环境中的 RoleBinding。集群有应用日志，但没有持久记录来说明是谁提交了 API 请求，或通过身份验证的是哪个身份。安全团队需要控制平面生成审计事件，将其保留在可替换的控制平面容器之外，并记录足够的上下文以调查访问，同时避免不加区分地收集每个请求正文。
+:::
 
 ## 需要了解的内容
 
@@ -68,22 +93,29 @@ rules:
 | `Request` | 元数据和请求正文 | 在已定义的调查需要提交内容时使用 |
 | `RequestResponse` | 元数据、请求正文和响应正文 | 仅限有充分理由需要两种正文的情况 |
 
-## 常见陷阱
+应从请求到持久化目标端到端测试审计管道。验证 API 服务器实际生效的策略和后端配置，使用已知测试身份发送无害请求，并确认生成的事件包含预期身份、动词、资源、命名空间和时间戳。随后确认记录到达中央存储，并在本地控制平面组件重启后仍可用。缺口可能来自策略未加载、规则遮蔽、后端故障或采集器丢弃记录。这些原因需要不同证据，因此应对照服务器配置、审计输出、后端健康状态和采集器状态。还要跟踪事件量和轮转情况。若目标端不可用，应预先记录故障响应流程、责任人和恢复步骤。应通过访问控制和保留规则保护导出记录，因为元数据仍可能暴露身份和管理活动。
 
+:::predict 测试身份在 11:07 更新了 RoleBinding。Metadata 级别的审计记录包含身份、动词、资源和时间，但没有对象正文。该记录能证明什么？还需要作出什么决定？
+
+该事件证明了请求元数据，但不包含提交的正文。应判断调查需求是否足以支持对这一狭窄 RBAC 范围使用 Request 级别，同时考虑敏感数据处理，并通过受控请求验证策略顺序。
+:::
+
+:::warning 常见陷阱
 - **将 Kubernetes Events 当作审计记录。** 应查询 API 服务器审计后端，以获取请求级别的证据。
 - **认为策略只要存在于磁盘上就已生效。** 应验证 API 服务器标志、策略加载情况和测试事件。
 - **将兜底规则放在首位。** 前面的规则会遮蔽后面的规则。应将具体匹配规则放在通用规则之前。
 - **未经数据审查就记录正文。** 如果元数据足以回答运维问题，就先使用元数据；在增加记录细节前评估敏感内容。
 - **仅写入临时存储。** 应持久化并导出记录，以免 Pod 被替换或节点发生问题时证据丢失。
 - **忽略容量和送达情况。** 应监控文件轮转或 Webhook 状况，并在管道停止保留事件时发出告警。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 API 服务器、策略和后端在审计事件处理中的作用。
 - 根据首次匹配规则的顺序，判断哪个级别会记录请求。
 - 根据调查需求和数据风险选择元数据或正文捕获。
 - 区分 API 审计事件与 Kubernetes Event 对象。
 - 验证记录是否到达具有持久性且访问受控的目标位置。
+:::
 
 ## 总结
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed Kubernetes provider hosts a media company’s production and staging namespaces. During an audit, an engineer finds that a deployment automation group can update workloads in production, although its service account was intended only for staging. The direct RoleBinding in staging looks correct, so the team needs to trace inherited group membership, cluster-wide bindings, and indirect access paths before changing permissions.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,73 @@ After the change, repeat both positive and negative checks. Also test a real non
 
 This matrix applies to namespaced rules; ClusterRoles may also include cluster-scoped resources. Do not infer the result from a role's name. Read its rules and the binding kind. For a stable audit, include both object scope and subject scope: a group may contain many users, while a ServiceAccount subject is tied to a namespace and account name.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Inspecting only one RoleBinding.** RBAC grants accumulate across bindings, so include cluster-wide and namespace-level assignments.
 - **Assuming the role name sets scope.** The binding kind and namespace determine where namespaced rules apply.
 - **Treating a negative check as evidence about every identity.** Test the exact username or groups used by the real request.
 - **Forgetting indirect ServiceAccount use.** Review who can create workloads and which accounts those workloads can select.
 - **Removing a shared binding without impact analysis.** Enumerate all subjects and workload owners before changing a reusable grant.
 - **Leaving escalation verbs available.** Review who can create or modify roles and bindings as carefully as data access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a subject through roleRef rules and binding scope.
 - Explain why RBAC permissions accumulate and why a narrow grant cannot negate a broad one.
 - Distinguish a RoleBinding to a ClusterRole from a ClusterRoleBinding.
 - Recognize workload and binding permissions as possible indirect privilege paths.
 - Validate both permitted and denied requests for the exact identity and namespace.
+:::
+
+:::predict The staging RoleBinding names deploy-bot, but audit records show the production request identity is system:serviceaccount:prod:deploy-bot and a group claim includes release-operators. A ClusterRoleBinding grants that group update on Deployments. What explains production access?
+The ClusterRoleBinding applies to the matching release-operators group, so the staging RoleBinding does not limit the separate production grant. Confirm the authenticated groups, then have the binding owner remove or narrow the unintended subject and verify effective access in both namespaces.
+:::
+
+```oca-lab
+{
+  "id": "cks-l-012-admin-branch",
+  "type": "branch",
+  "title": "Audit production RBAC scope",
+  "prompt": "Use the supplied administrative evidence to select a scoped, supportable decision.",
+  "start": "binding",
+  "nodes": {
+    "binding": {
+      "prompt": "The production request identity includes release-operators, and a ClusterRoleBinding grants that group Deployment updates. What should the auditor do?",
+      "choices": [
+        {
+          "label": "Delete the staging RoleBinding because it is the only binding already reviewed.",
+          "verdict": "avoid",
+          "outcome": "The production grant remains",
+          "explain": "The evidence points to a separate cluster-wide grant. Removing staging access may break valid work without fixing production."
+        },
+        {
+          "label": "Confirm the binding owner and group membership, narrow or remove the unintended production subject, then test staging allowed and production denied.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The effective grant is addressed",
+          "explain": "The matching group and ClusterRoleBinding explain production access. Validate both the intended and prohibited scopes."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "After the change, staging updates succeed and production updates are denied. What belongs in the audit record?",
+      "choices": [
+        {
+          "label": "Record identity claims, binding change, and paired positive and negative authorization results.",
+          "verdict": "best",
+          "outcome": "The boundary is evidenced",
+          "explain": "The record ties the observed identity to the corrected grant and both scope outcomes."
+        },
+        {
+          "label": "Record only that one production command failed.",
+          "verdict": "avoid",
+          "outcome": "The result cannot be reproduced",
+          "explain": "A single failure lacks identity and request context. Preserve the binding and paired test evidence."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

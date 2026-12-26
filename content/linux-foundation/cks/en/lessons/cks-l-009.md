@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital platform team is preparing a controlled Kubernetes maintenance window. The change ticket names a specific `kubectl` version for the Linux x86-64 jump host, but the download cache also contains an ARM64 file from a development workstation. The release manager requires evidence that the file staged for installation matches the published release artifact. You need an intake procedure that fails closed before a privileged copy can place an unchecked binary on an administrator host.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,78 @@ sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
 
 For automation, make a failed command terminate the pipeline and ensure logs preserve the selected version, architecture, source URL, and validation status. Avoid scripts that fetch `stable.txt` twice without capturing its value once. A release can move between requests, which can create a binary and checksum pair from different versions. Capture the selected version in one variable, or pin the reviewed version. Do not use a check that merely prints a digest for a human to compare when the deployment pipeline can enforce a nonzero failure status.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using a checksum from another release.** Pin the release once and fetch its binary and digest from that same version path.
 - **Treating a matching digest as proof of publisher identity.** A checksum establishes equality with its expected value. Use signed verification when the required assurance includes the release signer.
 - **Ignoring architecture.** A valid ARM64 artifact is not the right amd64 executable. Match the host architecture before installation.
 - **Continuing after a failed check.** Treat a mismatch, missing checksum, HTTP error, or nonzero status as a hard stop.
 - **Installing before validation.** Keep downloads in staging and copy into a privileged path only after the required checks pass.
 - **Confusing reported version with integrity.** Checksum and version output provide different evidence, so capture both when policy requires them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the exact component, release, operating system, and architecture before downloading.
 - Pair the binary with the checksum published for the same release path.
 - Interpret a successful or failed SHA-256 comparison and stop on failure.
 - Explain what a checksum can detect and why it does not independently authenticate its source.
 - Distinguish artifact integrity evidence from a client version compatibility check.
+:::
+
+## Case evidence and resolution
+
+Artifact intake evidence should bind the downloaded bytes to the approved change. The release manager's ticket specifies a Linux amd64 client and a pinned patch version, while the cache contains an ARM64 executable with the same filename. Keep each candidate in a clean staging directory and record its source URL, version, architecture, digest, and download time. Fetch the checksum from the same pinned release path as the binary. A mismatch can indicate corruption, a partial download, or a version and architecture mix-up; it is not permission to replace the expected digest with the calculated value. Check the file type and client version only after the checksum passes. Those checks help detect a wrong platform or version but do not establish integrity. If the reference digest source itself is in doubt, stop and follow the organization's trusted-source process before approving installation.
+
+:::predict The staged client reports the approved version, but its SHA-256 comparison fails against the pinned release checksum. May the administrator install it?
+No. Keep it out of the privileged path, recheck the version and architecture pairing, and retrieve the artifact and checksum from the same trusted pinned release source. Proceed only after a successful comparison and documented approval.
+:::
+
+```oca-lab
+{
+  "id": "cks-l-009-binary-intake-branch",
+  "type": "branch",
+  "title": "Release binary intake decision",
+  "prompt": "Use the case evidence to choose a controlled administrative response.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "The ticket requests Linux amd64 at a pinned version, but the staged kubectl checksum fails.",
+      "choices": [
+        {
+          "label": "Block installation and retrieve the binary and digest from the same trusted pinned release path after checking platform and version.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The mismatched artifact stays out of service.",
+          "explain": "The comparison is meaningful only for the digest of the same platform build and pinned release."
+        },
+        {
+          "label": "Install because the filename and client version look correct.",
+          "verdict": "avoid",
+          "outcome": "An unverified executable could be installed.",
+          "explain": "A familiar filename gives no evidence that the file matches the trusted release bytes."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The checksum passes. What remains before installation?",
+      "choices": [
+        {
+          "label": "Treat the matching checksum as proof that the version is approved for the host.",
+          "verdict": "avoid",
+          "outcome": "A valid but unintended build could be deployed.",
+          "explain": "A different architecture can match its own published digest. Compare the ticket with the selected artifact."
+        },
+        {
+          "label": "Confirm ticket platform and version, record the digest result, and check client compatibility.",
+          "verdict": "best",
+          "outcome": "The installation decision is traceable.",
+          "explain": "The release record establishes the approved build. Compatibility and digest checks answer separate questions."
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a registered trademark of The Linux Foundation in the United States and other countries. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
 ## Summary
 
