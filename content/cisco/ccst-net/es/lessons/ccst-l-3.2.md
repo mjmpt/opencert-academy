@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: es
-title: "Tecnologías Wi-Fi, celulares y cableadas"
-summary: "Diferencie las tecnologías de red Wi-Fi, celulares y cableadas, incluidas las bandas 802.11, el cobre, la fibra y las fuentes de interferencia."
+title: Tecnologías Wi-Fi, celulares y cableadas
+summary: Diferencie las tecnologías de red Wi-Fi, celulares y cableadas, incluidas las bandas 802.11, el cobre, la fibra y las fuentes de interferencia.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una tableta de almacén funciona rápido en el Wi-Fi del muelle de carga, se vuelve lenta cerca del horno microondas en la sala de descanso y funciona perfectamente con datos celulares fuera del edificio. La computadora de escritorio de la oficina junto a la tableta nunca cambia de velocidad porque va por cable. Misma organización, tres tecnologías, tres comportamientos. Ethernet cableado aísla el tráfico dentro de un cable. Wi-Fi comparte el espectro radioeléctrico con vecinos y electrodomésticos. La red celular circula por una red de operador diseñada para la movilidad en áreas amplias. El examen exige conocimiento de bandas, conciencia sobre interferencias y una explicación clara de dónde encaja cada tecnología.
+:::
 
 ## Lo que necesita saber
 
@@ -41,19 +73,19 @@ El alcance de seguridad sigue a la tecnología. Las rutas celulares atraviesan i
 Compare tecnologías desde un portátil Windows forzando una prueba cableada, una prueba Wi-Fi y una prueba por punto de acceso celular contra el mismo servidor. Registre interfaz y velocidad cada vez.
 
 ```
-Windows interface check
+Comprobar la interfaz en Windows
 netsh wlan show interfaces
 ipconfig
 
-Linux radio check
+Comprobar la radio en Linux
 ip link show
 iw dev wlan0 link
 
-Test pattern
-Wired: file copy timer to server
-Wi-Fi near access point: repeat timer
-Wi-Fi beside microwave oven: repeat timer
-Cellular hotspot: repeat timer
+Patrón de prueba
+Cableada: cronometrar una copia de archivo al servidor
+Wi-Fi cerca del punto de acceso: repetir la medición
+Wi-Fi junto al horno microondas: repetir la medición
+Punto de acceso móvil: repetir la medición
 ```
 
 El rendimiento de Wi-Fi cambia con la ubicación y la actividad de los electrodomésticos, mientras que los resultados cableados permanecen estables. La salida de `iw dev` en Linux muestra la señal y la tasa de transmisión para el punto de acceso asociado. Una prueba con punto de acceso celular demuestra el buen estado de la aplicación con independencia de las redes del edificio. Cuando solo falla la posición Wi-Fi de la sala de descanso, la interferencia y la congestión de canal pasan a lo más alto de la lista. Cuando todas las tecnologías fallan hacia un servidor, el servidor o su ruta tienen la falla.
@@ -65,21 +97,25 @@ El rendimiento de Wi-Fi cambia con la ubicación y la actividad de los electrodo
 | Wi-Fi 802.11 | WLAN | Tiempo de aire de radio compartido | Clientes móviles en un edificio |
 | Celular | WAN | Red compartida del operador | Enlaces de campo y respaldo |
 
-## Errores comunes
+:::predict Evidencia: la tableta del almacén se ralentiza cerca del microondas de la sala de descanso cuando usa Wi-Fi, funciona con datos móviles en el exterior y el ordenador de sobremesa cableado cercano mantiene un rendimiento estable. ¿Qué ruta debe investigar primero el técnico?
+Investiga primero la banda Wi-Fi de la tableta, el canal y las condiciones de radio locales. El resultado con datos móviles demuestra que la tarea puede funcionar por otra vía de acceso, y el ordenador cableado ofrece una comparación local estable. Registra la ubicación de la tableta, la banda, el canal, la señal y la hora; después, repite la misma tarea por Ethernet si está disponible. El patrón respalda la hipótesis de un problema en la conexión inalámbrica, pero aún no identifica un ajuste específico del punto de acceso.
+:::
 
+:::warning Errores comunes
 - Llamar WLAN al servicio celular porque no se ve ningún cable.
 - Confiar en las barras de señal sin evidencia de utilización del canal o reintentos.
 - Esperar alcance de 2.4 GHz con velocidad de 6 GHz en la misma sala.
 - Culpar a la aplicación antes de contar con una prueba base por cable.
 - Subir la potencia del punto de acceso hacia los vecinos y empeorar la congestión.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Los enlaces cableados son privados, guiados y estables.
 - 2.4 GHz viaja más lejos. 5 GHz y 6 GHz ofrecen mayor capacidad y canales.
 - Los microondas, Bluetooth y redes vecinas perturban la banda de 2.4 GHz.
 - La red celular ofrece movilidad WAN de operador con costo por suscripción.
 - Demuestre los servicios por cable antes de depurar rutas de radio.
+:::
 
 ## Resumen
 

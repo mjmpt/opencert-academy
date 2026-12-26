@@ -1,14 +1,46 @@
 ---
 id: ccst-l-5.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.1
 lang: pt-br
-title: "Metodologia de solução de problemas e práticas de help desk"
-summary: "Demonstrar metodologias eficazes de solução de problemas e boas práticas de help desk, incluindo registro de chamados, documentação e coleta de informações."
+title: Metodologia de solução de problemas e práticas de help desk
+summary: Demonstrar metodologias eficazes de solução de problemas e boas práticas de help desk, incluindo registro de chamados, documentação e
+  coleta de informações.
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O telefone toca com o diagnóstico completo já fornecido por quem ligou: a rede caiu, o servidor quebrou e tudo aconteceu logo após a atualização. Um técnico experiente desacelera o relato. O que exatamente falha, para quem, desde quando, de onde e com qual texto de erro. Em dez minutos, uma reclamação vaga se torna um chamado testável. O método de help desk é uma disciplina de raciocínio aplicada sob pressão social. O exame valoriza a coleta ordenada de evidências porque a maioria das falhas de rede cede a perguntas de escopo feitas na sequência certa, muito antes de ferramentas exóticas entrarem em cena.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +73,7 @@ A verificação e o acompanhamento fecham o ciclo. Reproduza a ação original d
 Execute uma sequência modelo de chamado no Windows. A ação que falha é abrir um compartilhamento de arquivos por nome a partir de um computador de mesa.
 
 ```
-Evidence sequence
+Sequência de evidências
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 192.168.20.25
@@ -61,21 +93,74 @@ As respostas do gateway validam o link, o endereçamento e o switching do primei
 | Verificar | Ação original restaurada | Repetir tarefa do usuário | Nota de encerramento |
 | Documentar | Causa e prevenção | Etiquetar, reservar, agendar | Ação de prevenção |
 
-## Armadilhas comuns
+:::predict Um usuário não consegue abrir um compartilhamento pelo nome, mas outro consegue. O primeiro PC consegue executar ping no endereço do servidor. Qual é o próximo teste decisivo?
+Verifique a resolução de nomes no PC afetado e registre o resultado da consulta. O escopo do problema e o acesso pelo endereço apontam para uma falha no resolvedor do cliente.
+:::
+```oca-lab
+{
+  "id": "ccst-51-ticket-review",
+  "type": "branch",
+  "title": "Escolha o próximo teste da central de suporte",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Um funcionário não consegue abrir um compartilhamento de arquivos pelo nome. Outro funcionário próximo consegue. O que o chamado deve esclarecer em seguida?",
+      "choices": [
+        {
+          "label": "Registre o dispositivo afetado, a mensagem de erro exata, o horário e os resultados dos testes pelo endereço e pelo nome.",
+          "verdict": "best",
+          "outcome": "O escopo e as evidências ajudam a distinguir um problema no cliente de uma falha no serviço compartilhado.",
+          "explain": "O fato de outro usuário conseguir acessar restringe o escopo. Os testes comparativos pelo endereço e pelo nome identificam a causa ainda não resolvida.",
+          "next": "closure"
+        },
+        {
+          "label": "Feche o chamado porque o funcionário próximo consegue se conectar.",
+          "verdict": "avoid",
+          "outcome": "A falha do usuário original ainda não foi verificada.",
+          "explain": "Comparar com outro dispositivo restringe o escopo, mas não confirma que o usuário afetado conseguiu retomar a tarefa."
+        }
+      ]
+    },
+    "closure": {
+      "prompt": "Uma configuração do resolvedor foi corrigida, e agora o servidor responde pelo nome. O que falta para concluir o chamado?",
+      "choices": [
+        {
+          "label": "Encerre assim que a consulta do nome funcionar.",
+          "verdict": "avoid",
+          "outcome": "O uso do compartilhamento ainda não foi confirmado.",
+          "explain": "A verificação repete a ação que falhou antes da alteração."
+        },
+        {
+          "label": "Peça ao usuário que abra novamente o compartilhamento original e registre o resultado e a causa.",
+          "verdict": "best",
+          "outcome": "A tarefa original foi verificada, e o chamado preserva evidências úteis para consultas futuras.",
+          "explain": "Um ping não substitui a confirmação da ação do usuário no aplicativo."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Exemplo prático: documentação de uma falha de resolução de nomes
+
+Um funcionário informa que uma pasta compartilhada parou de abrir depois que o notebook foi levado para outra mesa. O técnico registra o nome do dispositivo, o ponto de parede, o horário e a mensagem exata. Em seguida, verifica se outro usuário na mesma mesa também é afetado. O notebook acessa o gateway e o servidor de arquivos pelo endereço. Uma consulta ao nome do servidor não retorna um resultado utilizável. Essas observações sustentam a hipótese de um problema na resolução de nomes do cliente e tornam menos provável uma falha no serviço do servidor ou em um trecho amplo da rede. O chamado registra as informações do resolvedor e a saída do teste, sem incluir dados sigilosos. Um técnico autorizado corrige a configuração do resolvedor no cliente. Depois, o funcionário abre a pasta compartilhada original pelo nome. O chamado registra o resultado e a causa para que um relato posterior possa ser comparado sem repetir todos os testes iniciais.
+
+:::warning Armadilhas comuns
 - Aceitar o diagnóstico de quem ligou como a teoria do chamado.
 - Alterar três variáveis e declarar como causa a que coincidiu com a volta.
 - Fechar o chamado com um ping do técnico sem que a tarefa do usuário tenha funcionado.
 - Escalar sem testes já executados e sem fatos de escopo.
 - Pedir aos usuários que colem senhas no texto do chamado.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identificar, escopo, teoria, testar, verificar e documentar formam a sequência central.
 - Testes de escopo separam falhas de endpoint de falhas de infraestrutura.
 - Testes de exclusão binária devem eliminar um ramo específico.
 - Notas do chamado preservam hipóteses e evidências.
 - Verifique com a ação original do usuário antes do encerramento.
+:::
 
 ## Resumo
 

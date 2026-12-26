@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.1
 lang: fr
-title: "Câbles et connecteurs LAN"
-summary: "Identifier la fibre optique, le câble à paires torsadées en cuivre et le câble coaxial ainsi que les connecteurs RJ-45, RJ-11 et les types courants de connecteurs fibre utilisés dans les réseaux locaux."
+title: Câbles et connecteurs LAN
+summary: Identifier la fibre optique, le câble à paires torsadées en cuivre et le câble coaxial ainsi que les connecteurs RJ-45, RJ-11 et les
+  types courants de connecteurs fibre utilisés dans les réseaux locaux.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Le réaménagement d'une salle de classe laisse un carton de cordons mélangés sur le bureau. Certaines extrémités s'enclenchent dans les ports d'ordinateurs portables dotés de huit contacts à ressort. Des fiches plus fines ne s'insèrent que dans les anciennes prises téléphoniques murales. De gros câbles munis de colliers à baïonnette côtoient des jarretières fibre jaunes terminées par de petits connecteurs carrés. Les étudiants doivent trier à vue le cuivre Ethernet, le câblage téléphonique, le câblage coaxial de télévision et la fibre optique avant de commencer tout dépannage. L'identification des câbles est une compétence physique essentielle. Un mauvais cordon dans la bonne main provoque des pannes qui ressemblent exactement à des défaillances réseau, de la perte de liaison au trafic unidirectionnel.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,18 +73,18 @@ L'étiquetage des câbles est une compétence de support déguisée en rangement
 Triez les cordons par connecteur et testez la liaison Ethernet par la vitesse négociée. La vitesse de l'interface chute de gigabit à 100 Mbit/s lorsqu'une paire est endommagée sur une signalisation plus ancienne, un indice expliqué sous les commandes.
 
 ```
-Windows negotiated speed check
+Vérification de la vitesse négociée sous Windows
 netsh interface show interface
 
-Linux link check
+Vérification du lien sous Linux
 ip link show
 cat /sys/class/net/eth0/speed
 
-Cable sorting notes
-RJ-45: eight contacts, wider plug
-RJ-11: four or six contacts, narrower plug
-LC fibre: small square clip connector
-SC fibre: larger square connector
+Repères d’identification des câbles
+RJ-45 : huit contacts, fiche plus large
+RJ-11 : quatre ou six contacts, fiche plus étroite
+Fibre LC : petit connecteur carré à clip
+Fibre SC : connecteur carré plus grand
 ```
 
 La sortie `ip link` inclut l'état du lien et souvent des détails négociés sur la ligne de terminal. Le fichier de vitesse sysfs indique directement le débit négocié sur les systèmes Linux qui l'exposent. Une chute de 1000 à 100 sur un port gigabit connu oriente vers une paire endommagée, une mauvaise terminaison ou un cordon limité à d'anciennes catégories. Les jarretières fibre se trient par forme de connecteur avant toute décision d'appariement. Le verdict de couche physique vient en premier car chaque couche supérieure hérite de ses défauts.
@@ -65,21 +97,70 @@ La sortie `ip link` inclut l'état du lien et souvent des détails négociés su
 | Fibre multimode LC ou SC | Gaine souvent claire ou turquoise | Dorsale interne au bâtiment | Correspondance mode et connecteur |
 | Fibre monomode | Cœur étroit, gaine souvent jaune | Liaisons campus et opérateur | Équipement laser requis |
 
-## Pièges courants
+:::predict Constat : le câble de la salle de classe s’insère dans une prise de données, mais le terminal signale une liaison inactive ; le câble a une petite fiche modulaire de type téléphonique. Quelle est la première vérification la plus sûre ?
+Lisez les étiquettes du port et du câble, puis utilisez un testeur de câble adapté ou un cordon Ethernet dont le bon fonctionnement est connu. Le fait qu’une fiche s’insère ne prouve pas que ses contacts correspondent aux paires Ethernet. Ne forcez pas le câble téléphonique dans le port de données et ne le réutilisez pas à cette fin. Si un câble dont le bon fonctionnement est connu rétablit la liaison, consignez le problème et retirez le câble incompatible. Sinon, poursuivez avec l’état du port et le reste du chemin physique.
+:::
+```oca-lab
+{
+  "id": "ccst-31-cable-triage-v1",
+  "type": "branch",
+  "title": "Rechercher la cause du défaut de liaison dans la salle de classe",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "Un terminal de la salle de classe n’a pas de liaison active et le câble installé a une fiche de type téléphonique. Quelle est la première action sûre ?",
+      "choices": [
+        {
+          "label": "Vérifier les étiquettes et tester avec le câble Ethernet adapté.",
+          "verdict": "best",
+          "outcome": "Le technicien peut identifier sans risque un câble incompatible.",
+          "explain": "Une fiche qui s’insère ne garantit pas un câblage Ethernet correct.",
+          "next": "result"
+        },
+        {
+          "label": "Enfoncer la fiche plus fort jusqu’à ce qu’elle se verrouille dans la prise.",
+          "verdict": "avoid",
+          "outcome": "Le port ou le connecteur risque d’être endommagé.",
+          "explain": "Forcer ne corrige pas l’incompatibilité du connecteur."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "Un cordon Ethernet dont le bon fonctionnement est connu rétablit la liaison. Que doit consigner le ticket ?",
+      "choices": [
+        {
+          "label": "Consigner le câble incompatible et le remplacer par le câble adapté.",
+          "verdict": "best",
+          "outcome": "La cause physique est consignée et corrigée.",
+          "explain": "La substitution réussie relie le symptôme au câble d’origine."
+        },
+        {
+          "label": "Remplacer le commutateur, puisque la liaison était inactive.",
+          "verdict": "avoid",
+          "outcome": "Un commutateur en bon état risque d’être remplacé sans raison.",
+          "explain": "Le câble dont le bon fonctionnement est connu a rétabli la liaison, ce qui désigne le câble d’origine comme la cause."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Pièges courants
 - Forcer une fiche téléphonique RJ-11 dans une prise de données simplement parce qu'elle entre.
 - Supposer qu'une liaison gigabit à quatre paires fonctionne à plein débit avec une paire endommagée.
 - Dépasser 100 mètres de paire torsadée sans équipement actif ni fibre optique.
 - Mélanger de la fibre monomode avec des équipements multimodes à l'une des extrémités.
 - Manipuler les faces des connecteurs fibre puis accuser l'équipement distant pour l'atténuation.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Le RJ-45 équipe les cordons de brassage Ethernet avec huit contacts.
 - Le RJ-11 équipe les lignes téléphoniques et doit rester hors des prises de données.
 - Le câble coaxial dessert les infrastructures de télévision et radio, pas les prises Ethernet modernes.
 - Le multimode dessert les courtes distances. Le monomode dessert les longues distances.
 - Le câble droit convient pour hôte vers switch. L'auto-MDIX gère les anciens cas de câble croisé.
+:::
 
 ## Résumé
 

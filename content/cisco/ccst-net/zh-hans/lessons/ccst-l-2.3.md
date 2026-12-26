@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.3
 lang: zh-hans
-title: "IPv6 地址与前缀格式"
-summary: "识别 IPv6 地址类型与前缀格式，包括压缩规则、链路本地范围、环回、全球单播以及自动配置。"
+title: IPv6 地址与前缀格式
+summary: 识别 IPv6 地址类型与前缀格式，包括压缩规则、链路本地范围、环回、全球单播以及自动配置。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8200.txt
+  title: Internet Protocol Version 6 Specification (RFC 8200)
+  checked: 2026-12-09
+  expect:
+  - Internet Protocol Version 6
+  - IPv6 header
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+- url: https://www.rfc-editor.org/rfc/rfc4862.txt
+  title: IPv6 Stateless Address Autoconfiguration (RFC 4862)
+  checked: 2026-12-09
+  expect:
+  - Stateless Address Autoconfiguration
+  - IPv6 addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一台现代笔记本电脑在同一块网卡上显示了两个地址：一个是以 `2400` 开头的长十六进制地址，另一个是以 `fe80` 开头的较短地址。一名初级技术人员认为第二个地址无效，因为它看起来不像从 IPv4 里背熟的地址格式。实际上两个都有效：一个是跨网络路由的全球单播地址 (global unicast)，另一个是仅在本地链路上使用、并与邻居发现配合工作的链路本地地址 (link-local)。IPv6 在常规设计中取消了 NAT，极大扩展了地址空间，并采用更长的十六进制表示形式，因此需要熟悉其压缩规则。
+:::
 
 ## 核心知识
 
@@ -41,17 +72,17 @@ summary: "识别 IPv6 地址类型与前缀格式，包括压缩规则、链路�
 在 Linux 上检查 IPv6 各个作用域，并验证到网关邻居的链路本地交付是否正常；Windows 则在 `ipconfig` 输出中显示相同的地址信息。
 
 ```
-Linux IPv6 checks
+Linux IPv6 检查
 ip -6 address show
 ip -6 route show
 ip -6 neighbor show
 
-Windows IPv6 check
+Windows IPv6 检查
 ipconfig
 
-Example global address
+全球单播地址示例
 2400:cb00:2048:1:8d3:1ff:fe4e:5a7b /64
-Default route via fe80 link local next hop
+默认路由通过 fe80 链路本地下一跳
 ```
 
 以 `2400` 开头的全球地址位于全球单播空间内且可路由；以 `fe80` 作为下一跳是 LAN 上第一跳的正常写法。流量经过后，邻居缓存应当列出该链路本地表项对应的网关 MAC 地址。按域名 ping 全球地址可以同时检验 DNS AAAA 记录和邻居发现功能。故障定位非常清晰：没有全球地址指向路由器通告或地址分配故障；有全球地址却没有默认路由指向网关故障；邻居已解析却无回复则指向链路或防火墙拦截问题。
@@ -64,21 +95,25 @@ Default route via fe80 link local next hop
 | 组播 (Multicast) | `ff00::/8` | 组内交付 | 发现与服务通告 |
 | 唯一本地 (Unique local) | `fc00::/7` | 单一组织 | 类似私有的内部编址 |
 
-## 常见误区
+:::predict 证据：笔记本电脑的同一接口上有一个全局单播地址和一个 fe80 链路本地地址。哪个地址可以用于与本地链路上的相邻设备通信？为什么 fe80 地址并非无效？
+fe80 地址可用于本地链路通信和邻居发现。它的作用范围仅限于该链路，因此不应用作经由路由器到达的目标地址。当前缀和路由允许时，全局单播地址可用于路由通信。应记录这两个地址及其作用范围，不要把链路本地地址当作重复地址移除。
+:::
 
+:::warning 常见误区
 - 在同一个 IPv6 地址中使用两次双冒号 `::`。
 - 把 `fe80` 链路本地地址误认为错误；每个 IPv6 接口都有该地址。
 - 在 IPv6 设置里寻找广播地址；IPv6 已改用组播。
 - 在防火墙上屏蔽所有 ICMPv6，导致邻居发现机制瘫痪。
 - 将文档保留前缀 `2001:db8::/32` 当作生产环境地址分配。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - IPv6 地址为 128 比特，写作八组十六进制数。
 - 双冒号 `::` 在一个地址中只能出现一次，用于压缩连续的零组。
 - `fe80::/10` 链路本地地址在每个接口上自动生成。
 - SLAAC 利用路由器通告生成全球单播地址。
 - 邻居发现协议取代了 ARP，基于 ICMPv6 运行。
+:::
 
 ## 总结
 

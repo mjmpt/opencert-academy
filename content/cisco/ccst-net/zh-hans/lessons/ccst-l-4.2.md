@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.2
 lang: zh-hans
-title: "根据网络图布线"
-summary: "使用所提供的网络图，在小型拓扑中连接交换机与路由器之间的跳线，并处理电源与机架布局。"
+title: 根据网络图布线
+summary: 使用所提供的网络图，在小型拓扑中连接交换机与路由器之间的跳线，并处理电源与机架布局。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一位工程师把一页纸的拓扑图推到桌上：两台接入交换机、一台路由器、两个配线架，以及一排标好标签的墙面信息点，必须在员工到岗前拼成一个可用的小型网络。每一根线缆都有明确的起点和终点，电源排插位于机架的正确一侧，没有任何环节靠临场发挥。看图布线就是把一团蓝色线缆理成有序步骤：最后通电；铜缆跳线按标签连接；光纤按标好的线对连接；配线架连接按端口映射表执行。考试将此称为“根据工程师提供的图连接合适的线缆”，评分既奖励顺序与标签，也奖励速度。
+:::
 
 ## 核心知识
 
@@ -41,12 +72,12 @@ summary: "使用所提供的网络图，在小型拓扑中连接交换机与路�
 把交换机 `SW1` 的 24 号端口连到配线架 `PP1` 的 24 号端口，对应墙面信息点 `W24`，然后在桌面 PC 上验证链路和协商速率。
 
 ```
-Diagram lines
-SW1 Gi1/0/24 to PP1 port 24
-PP1 port 24 to wall point W24 by fixed horizontal run
-W24 to desk PC by short patch cord
+拓扑连线
+SW1 Gi1/0/24 连接到 PP1 端口 24
+PP1 端口 24 通过固定水平布线连接到墙面信息点 W24
+W24 通过短跳线连接到桌面电脑
 
-Verification session
+验证会话
 ip link show
 ping -c 4 192.168.20.1
 ```
@@ -61,21 +92,25 @@ ping -c 4 192.168.20.1
 | 配线架编号 | 固定布线的交叉连接 | 按端口映射表接短跳线 | 墙面信息点到 PC 的链路测试 |
 | 电源排插标签 | 供电与电路范围 | 按计划负载并贴标签 | 启动指示灯正常通过 |
 
-## 常见误区
+:::predict 图示标出 SW1 Gi1/0/24 经 PP1 端口 24 连接到墙面信息点 W24，但办公桌 PC 显示链路速率为 100 Mbit/s，而预期应为千兆。应首先检查哪些证据？
+确认跳线的类别和线对状况，再根据图示核对两端，然后再调查配置。
+:::
 
+:::warning 常见误区
 - 按靠近程度跳接，而不是按图上的标签跳接。
 - 把光纤跳线弯得超过弯曲半径允许范围。
 - 未经启动验证就一次性全部通电。
 - 旧线缆仍连着却没有任何用途记录。
 - 直到需要管理访问时才想起控制台工具包。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 图上标注设备、接口、介质和端点。
 - 机架布局保护气流、承重和维护圈。
 - 铜缆跳线遵循配线架端口映射，光纤遵循模式与极性。
 - 通电顺序为核心设备优先、上行其次、接入最后。
 - 每根线缆的两端都要贴标签。
+:::
 
 ## 总结
 

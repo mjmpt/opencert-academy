@@ -1,14 +1,52 @@
 ---
 id: ccst-l-3.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.4
 lang: zh-hans
-title: "在客户端操作系统上配置并检查连通性"
-summary: "演示如何使用常用工具和无线设置在 Windows、Linux、macOS、Android 和 iOS 上配置并检查网络连通性。"
+title: 在客户端操作系统上配置并检查连通性
+summary: 演示如何使用常用工具和无线设置在 Windows、Linux、macOS、Android 和 iOS 上配置并检查网络连通性。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一批新入职设备刚到货：一台 Windows 笔记本、一台 Linux 工作站、一台从设计部借来的 Mac、一部 Android 手机和一部用于测试的 iPhone。每台设备都必须连入办公 Wi-Fi、通过 DHCP 获取地址、解析文件服务器名称，并验证连通性后才能关闭交付工单。各系统的设置界面大相径庭，但背后的排查逻辑处处相同：连入正确网络、获取 IP 地址、确认默认网关、确认 DNS、确认目标主机可达。初级网络支持胜任力意味着能够熟练带领上述任一系统完成这五项检查，而不必去死记长得一模一样的菜单。
+:::
 
 ## 核心知识
 
@@ -65,21 +103,25 @@ Windows 的 `ipconfig` 输出列出了网卡名称、DHCP 状态、地址、掩�
 | Android | Wi-Fi 网络详情 | 详情视图字段 | 浏览器或按名称 ping 工具 |
 | iOS | Wi-Fi 设置与详情 | 本地测试页验证 | 浏览器按本地名称访问 |
 
-## 常见误区
+:::predict 一台 Windows 笔记本电脑的 IP 地址和网关均有效，按 IP 地址 ping 通，但按文件服务器名称 ping 不通。接下来应检查什么？
+核对已配置的 DNS 服务器并执行名称查询，因为 IP 测试成功已表明到目标的网络路径可用。
+:::
 
+:::warning 常见误区
 - 在无线关联尚未完成时就先按域名测试并宣称 DNS 坏了。
 - 把移动数据自动回退当成办公 Wi-Fi 正常工作的证明。
 - 忽视现代手机上的私有 MAC 地址轮换和频段信息。
 - 把 `169.254` 当作正常分配到的有效网络地址。
 - 只留截图而不在工单中记录网络名称、IP 地址和网关文本。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 五项检查顺序：接入关联、地址获取、网关可达、名称解析、目标可达。
 - 在 Windows 上，`ipconfig /all` 可补充详细的 DHCP 租约证据。
 - 在 Linux 上，`ip address` 和 `ip route` 提供同样的事实依据。
 - 对移动设备进行干净的单路径测试时，应先关闭蜂窝回退路径。
 - 务必记录网络名称、频段、速率、地址、网关和 DNS。
+:::
 
 ## 总结
 

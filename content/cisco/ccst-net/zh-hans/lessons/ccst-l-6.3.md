@@ -1,14 +1,46 @@
 ---
 id: ccst-l-6.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-6.3
 lang: zh-hans
-title: "家庭路由器无线安全"
-summary: "有意识地配置 WPA 代次、口令短语、访客网络和管理员凭据，让家庭无线免于常见事件。"
+title: 家庭路由器无线安全
+summary: 有意识地配置 WPA 代次、口令短语、访客网络和管理员凭据，让家庭无线免于常见事件。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个家庭装上新路由器，留着出厂网络名，共享多年前贴在标签上那个短密码。邻居每次扫描都能看到这张网络。一台访客平板和一台工作笔记本争用同一凭据。家庭路由器界面看起来像消费品简单，每次选择却携带协议分量：遗留 WPA 弱点、WPA2 个人共享秘密、WPA3 个人对等方同步认证，以及由认证服务器支撑的企业变体。认真做好基础能在事件开始前结束大多数家庭无线事件，从密码共享摩擦到局域网外陌生人。
+:::
 
 ## 核心知识
 
@@ -41,17 +73,17 @@ WPA3 个人模式使用对等方同步认证，这是一种口令认证密钥交
 从 Windows 笔记本审计家庭路由器姿态，读已加入无线详情，再通过路由器管理页面应用设置顺序。
 
 ```
-Windows wireless audit
+Windows 无线审计
 netsh wlan show interfaces
 netsh wlan show profiles
 
-Router setup checklist
-Firmware current
-WPA3 Personal or WPA3 transition mode
-Long unique passphrase recorded in manager
-WPS PIN disabled
-Administration password changed
-Guest network enabled for visitors
+路由器设置清单
+固件为当前版本
+WPA3 Personal 或 WPA3 过渡模式
+长且唯一的密码短语已记录在密码管理器中
+已禁用 WPS PIN
+已更改管理密码
+已为访客启用访客网络
 ```
 
 接口视图证明笔记本以预期安全模式和速率加入。配置文件清单暴露自动加入在搬动后可能偏好的邻近已保存网络。清单把找菜单变成政策结果：当前固件、现代个人模式、强共享秘密处理和访客分离。任何未勾选项都成为家庭笔记中带日期的动作，而不是模糊意图。
@@ -64,21 +96,39 @@ Guest network enabled for visitors
 | WPA2 或 WPA3 企业模式 | 逐用户 802.1X 和 RADIUS | 个体吊销与问责 | 学校和组织 |
 | 访客网络 | 独立口令短语 | 与主人局域网客户端隔离 | 访客和物联网隔离 |
 
-## 常见误区
+### 将旧设备接入家庭网络
 
+通过可信的本地连接进行变更，并先按厂商支持的流程更新路由器固件。将管理密码从出厂默认值改掉，并确认远程管理仅限于预期的本地路径。然后选择家中客户端都能使用的最强无线模式。WPA3 Personal 使用 SAE，与较旧的个人模式相比，更能抵御离线猜测。迁移期间可使用过渡模式支持旧客户端，但这会保留一个兼容性例外，应明确负责人和结束条件。
+
+选择唯一且足够长的密码短语，并存入家庭密码管理器。对此配置应禁用 WPS PIN，因为它会增加不必要的接入途径。让访客使用访客网络，并检查访客隔离是否按预期生效。仅使用单独的网络名称并不能证明网络已隔离；应使用路由器的访客设置，并通过访客设备测试能否访问家庭成员设备。按照路由器厂商建议和家庭策略，将工作设备及 IoT 设备放入相应网段。
+
+在每台设备上核实结果。查看客户端能够报告的已连接安全模式，确认互联网访问正常，并从适当网段测试打印机等必需的本地服务。在计划好的维护时段重启设备，并确认设置仍然有效。记录固件版本、网络模式、访客设置和旧设备例外。如果旧设备无法使用所选模式，应更换设备或制定有期限的兼容方案，不要无限期降低整个网络的安全性。发生泄露，或家庭成员变动且需要撤销其访问权限时，应更换共享密码短语。
+
+### 路由器变更后核实网络
+
+路由器界面显示已选择某种模式，并不能证明每个客户端都以该模式协商连接。检查各设备可用的连接详情，并记录仍使用兼容模式的客户端。预期访客网络已隔离时，应从访客网络上的设备测试，确认其无法访问家庭成员设备。从预期的家庭成员网段测试打印等必需服务，确保安全变更没有悄然破坏家庭需求。如果路由器无法提供所需隔离，应记录这一限制并选择受支持的替代方案。
+
+将无线密码短语视为有生命周期的共享凭据。将其存入密码管理器，通过家庭认可的方式分享，并在疑似泄露或家庭成员变动且需要撤销访问权限时更换。个人模式下的所有客户端都需要更新，因此应规划更换并确认设备重新接入，不要让旧设备继续使用不安全的备用模式。企业模式可以单独撤销某位用户的访问权限，但需要许多家用路由器不具备的身份基础设施和配置。应根据实际能力选择方式，不要从菜单中选择不受支持的模式。
+
+:::predict 一台家用路由器提供 WPA3 Personal、WPA2，并且启用了 WPS PIN。家庭中的新设备支持 WPA3，但有一台旧设备需要分阶段迁移。负责人首先应配置什么？
+在支持的设备上使用 WPA3 Personal，或在计划迁移期间使用路由器的 WPA3 过渡模式；设置唯一且足够长的密码短语，并禁用 WPS PIN。核实每台客户端均以预期模式接入，并让访客使用隔离的访客网络。记录旧设备的例外，并在更换该设备后移除兼容模式。
+:::
+
+:::warning 常见误区
 - 在面向互联网家庭路由器上留着 WPS PIN 开启。
 - 多年让访客、租客和前住户共用一个短口令短语。
 - 永远停在 WPA3 过渡模式而不订迁移计划。
 - 把企业模式当更强的家庭口令设置。
 - 把管理密码贴在路由器上而不用管理器。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - WPA2 个人模式用 AES CCMP 的共享 PSK。
 - WPA3 个人模式用 SAE 密钥交换。
 - 企业模式用 802.1X 逐用户认证。
 - 访客网络隔离访客访问。
 - 固件、口令短语和管理凭据卫生补齐基础。
+:::
 
 ## 总结
 

@@ -1,14 +1,53 @@
 ---
 id: ccst-l-3.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.4
 lang: es
-title: "Configuración y comprobación de la conectividad en sistemas operativos cliente"
-summary: "Demuestre cómo configurar y comprobar la conectividad de red en Windows, Linux, macOS, Android e iOS mediante utilidades cotidianas y ajustes inalámbricos."
+title: Configuración y comprobación de la conectividad en sistemas operativos cliente
+summary: Demuestre cómo configurar y comprobar la conectividad de red en Windows, Linux, macOS, Android e iOS mediante utilidades cotidianas y
+  ajustes inalámbricos.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un lote de bienvenida llega con un portátil Windows, una estación de trabajo Linux, un Mac prestado por diseño, un teléfono Android y un iPhone para pruebas. Cada dispositivo debe unirse al Wi-Fi de la oficina, obtener una dirección por DHCP, resolver el nombre del servidor de archivos y demostrar accesibilidad antes de cerrar el ticket de entrega. Las pantallas de configuración difieren enormemente. La lógica es idéntica en todas partes: unirse a la red correcta, obtener una dirección, confirmar la puerta de enlace, confirmar DNS, confirmar el destino. La competencia de nivel inicial consiste en guiar cualquiera de estos sistemas por las mismas cinco comprobaciones sin buscar menús idénticos.
+:::
 
 ## Lo que necesita saber
 
@@ -65,21 +104,25 @@ La salida de `ipconfig` en Windows nombra el adaptador, el estado DHCP, la direc
 | Android | Detalles de red Wi-Fi | Campos de vista de detalles | Navegador o app ping por nombre |
 | iOS | Ajustes y detalles de Wi-Fi | Prueba con página local | Navegador por nombre local |
 
-## Errores comunes
+:::predict Una laptop con Windows tiene una dirección y una puerta de enlace válidas. El ping por dirección IP funciona, pero falla al hacer ping con el nombre del servidor de archivos. ¿Qué comprobación debería hacerse a continuación?
+Compara el servidor DNS configurado y realiza una consulta de nombres, porque la prueba por IP que tuvo éxito ya demuestra que hay conectividad hasta el destino.
+:::
 
+:::warning Errores comunes
 - Probar primero por nombre y declarar que DNS está roto cuando la asociación nunca se completó.
 - Confiar en el respaldo de datos móviles como prueba de que el Wi-Fi de la oficina funciona.
 - Ignorar la rotación de direcciones privadas y los datos de banda en teléfonos modernos.
 - Aceptar una dirección 169.254 como direccionamiento asignado.
 - Guardar capturas de pantalla sin nombre de red, dirección o texto de puerta de enlace.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Cinco comprobaciones: unión, dirección, puerta de enlace, resolución, destino.
 - `ipconfig /all` añade evidencia de concesión DHCP en Windows.
 - `ip address` e `ip route` reflejan los mismos hechos en Linux.
 - Deshabilite las rutas de respaldo para una prueba móvil limpia.
 - Registre nombre de red, banda, velocidad, dirección, puerta de enlace y DNS.
+:::
 
 ## Resumen
 

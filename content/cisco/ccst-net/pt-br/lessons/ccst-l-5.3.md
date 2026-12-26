@@ -1,14 +1,57 @@
 ---
 id: ccst-l-5.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.3
 lang: pt-br
-title: "Comandos de diagnóstico e interpretação de resultados"
-summary: "Executar ping, ipconfig ou ip, tracert ou traceroute e nslookup e interpretar resultados, incluindo a influência de firewalls no ICMP."
+title: Comandos de diagnóstico e interpretação de resultados
+summary: Executar ping, ipconfig ou ip, tracert ou traceroute e nslookup e interpretar resultados, incluindo a influência de firewalls no ICMP.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+  title: tracert (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - tracert
+  - Internet Control Message Protocol (ICMP) Echo Request
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um chamado diz que a intranet caiu em um escritório. O navegador mostra um erro de nome, um colega insiste que o servidor respondeu ao ping ontem e ninguém anotou qual endereço foi testado. Quatro pequenos comandos encerram a confusão em minutos quando executados em sequência. O ipconfig ou o ip revela o endereçamento local. O ping testa a alcançabilidade por eco em anéis crescentes. O tracert revela os saltos roteados. O nslookup consulta o DNS diretamente. A política de firewall está por trás de cada silêncio, porque o eco ICMP pode ser filtrado enquanto serviços reais passam. A disciplina de interpretação decide se o resultado de um comando informa ou engana.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +84,7 @@ Os tipos de registro direcionam os sintomas. Falha repetida de nome para um host
 Execute a sequência de anéis crescentes a partir de uma estação Windows em direção a um servidor de filial e, em seguida, repita a visão de endereço no Linux para comparação.
 
 ```
-Windows ring sequence
+Sequência de verificações no Windows
 ipconfig /all
 ping 192.168.20.1
 ping 192.168.20.25
@@ -50,7 +93,7 @@ ping biancafiles
 nslookup biancafiles
 tracert 10.30.5.25
 
-Linux address ring
+Sequência de endereços no Linux
 ip address show
 ping -c 4 192.168.20.1
 ```
@@ -65,21 +108,79 @@ Os anéis avançam para fora até que um limite falhe. A visão de endereço val
 | tracert | Saltos do caminho roteado | Lista de saltos até o destino | Asteriscos lidos como um roteador morto |
 | nslookup | Dados do servidor DNS | Resposta com cabeçalho do servidor | Cache presumido igual à verdade do servidor |
 
-## Armadilhas comuns
+### Investigue uma falha de DNS em um escritório
 
+Comece pela estação de trabalho exata, pelo adaptador afetado e pelo nome informado no chamado. Um comando de endereçamento pode mostrar se a estação tem endereço, prefixo, gateway padrão e servidor DNS na interface em uso. Se vários adaptadores estiverem ativos, registre cada um separadamente e verifique a seleção de rota. Um endereço correto em um adaptador de base de conexão que não está em uso não explica o tráfego que sai pelo Wi-Fi ou pela VPN. Corrigir um endereço com base na saída do adaptador errado pode criar uma segunda falha.
+
+A resposta do gateway restringe o escopo do problema: o endereçamento local e uma parte do caminho local estão funcionando. Isso não mostra que o resolvedor está acessível ou retorna o registro correto. A resposta inesperada de `nslookup` é uma pista mais direta. Registre o cabeçalho do servidor e a resposta, compare o resolvedor configurado com um servidor aprovado e conhecido como correto, depois examine as respostas em cache e as substituições locais. Limpar o cache pode ser um teste controlado, mas não é uma correção duradoura se o resolvedor continuar retornando dados incorretos. Não edite arquivos hosts nem configurações de DNS antes de identificar a origem da divergência.
+
+Depois de corrigir a resolução de nomes, teste o serviço real pelo nome e pela porta esperados. Um ping bem-sucedido não substitui uma conexão com o aplicativo, pois o tráfego de eco e o serviço usam protocolos e políticas diferentes. Se o endereço funcionar, mas o nome não, continue a investigação em DNS. Se o endereço correto for resolvido, mas o aplicativo continuar falhando, registre o resultado do serviço e encaminhe o chamado ao responsável pela próxima fronteira. Essa sequência fornece evidências concretas a cada equipe, em vez de uma alegação genérica de que a rede está fora do ar.
+
+:::predict Um escritório informa que `files.example.test` não funciona no navegador. `ipconfig /all` mostra um endereço e um gateway, o gateway responde e `nslookup` consulta o resolvedor configurado, que retorna um endereço inesperado. O que o técnico deve verificar em seguida?
+Compare a resposta do resolvedor configurado com a de um resolvedor autoritativo aprovado ou conhecido como correto. Registre o servidor que respondeu e o resultado exato, e verifique o cache de resolução do host e as substituições no arquivo hosts antes de alterar as configurações. A resposta do gateway comprova a conectividade IP local, não a correção dos dados DNS. Teste o serviço real somente depois de entender o resultado da resolução do nome.
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-dns-diagnostic-sequence",
+  "type": "branch",
+  "title": "Resolva a falha de nome antes de testar o serviço",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A estação de trabalho do escritório alcança o gateway, mas `nslookup` para `files.example.test` retorna um endereço inesperado do resolvedor configurado. O que o técnico deve verificar antes de editar o host?",
+      "choices": [
+        {
+          "label": "Limpe o cache e altere imediatamente o endereço na estação de trabalho.",
+          "verdict": "avoid",
+          "outcome": "A alteração pode ocultar o sintoma por pouco tempo e deixar ativa uma resposta incorreta do resolvedor.",
+          "explain": "Limpar o cache é um teste controlado, não um diagnóstico. Confirme as evidências do resolvedor, do cache e do arquivo hosts antes de alterar o endereçamento ou as configurações de nomes."
+        },
+        {
+          "label": "Compare o resolvedor configurado com uma resposta aprovada e conhecida como correta, e verifique o cache local ou as substituições no arquivo hosts.",
+          "verdict": "best",
+          "outcome": "O técnico consegue identificar se o resultado inesperado vem dos dados DNS ou de uma substituição local antes de alterar as configurações.",
+          "explain": "Alcançar o gateway não comprova que o DNS está correto. Registre o servidor que respondeu e o resultado, depois compare o registro e as camadas locais de resolução antes de aplicar uma alteração.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Agora o nome é resolvido para o endereço aprovado, mas o navegador ainda não consegue abrir o site. Qual verificação melhor isola a camada que continua com problema?",
+      "choices": [
+        {
+          "label": "Teste a conexão com o serviço real pelo nome e pela porta esperados, e registre o erro e o horário.",
+          "verdict": "best",
+          "outcome": "Depois de confirmar a resolução do nome, o técnico pode encaminhar um resultado referente à camada do serviço.",
+          "explain": "Com o endereço aprovado resolvido, a próxima evidência deve testar o caminho do aplicativo, em vez de repetir a verificação de nome ou de eco."
+        },
+        {
+          "label": "Repita o ping até que o servidor responda ao eco.",
+          "verdict": "avoid",
+          "outcome": "A equipe ainda não sabe se o serviço do aplicativo aceita a conexão necessária.",
+          "explain": "O eco ICMP é diferente do serviço web. Teste o serviço real pelo nome e pela porta esperados, depois registre o resultado do aplicativo e o horário."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Fazer ping em um nome primeiro e culpar o DNS quando a associação nunca funcionou.
 - Tratar o silêncio de ICMP filtrado como prova de que o servidor caiu.
 - Ignorar qual adaptador e qual rota padrão o host realmente usou.
 - Ler um único salto do tracert como toda a verdade do roteamento.
 - Limpar caches como correção sem consultar o servidor diretamente.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Comandos de endereço estabelecem o escopo antes dos testes de alcançabilidade.
 - O ping em anéis localiza quebras entre sucessos.
 - O tracert revela saltos e pontos aproximados de quebra.
 - O nslookup ignora o cache e identifica o servidor que respondeu.
 - Firewalls filtram ICMP enquanto serviços ainda podem passar.
+:::
 
 ## Resumo
 

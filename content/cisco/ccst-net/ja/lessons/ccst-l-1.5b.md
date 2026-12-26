@@ -1,14 +1,52 @@
 ---
 id: ccst-l-1.5b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: ja
-title: "名前解決とアドレスサービスの深掘り: DNS と DHCP"
-summary: "キャッシュ、レコードタイプ、DORA のやり取り、リース、リレー、および障害の兆候を含め、DNS と DHCP の理解を深めます。"
+title: '名前解決とアドレスサービスの深掘り: DNS と DHCP'
+summary: キャッシュ、レコードタイプ、DORA のやり取り、リース、リレー、および障害の兆候を含め、DNS と DHCP の理解を深めます。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある拠点のノート PC は、毎朝起動するたびに小さなトラブルに見舞われます。IP アドレスは正しく見えますが、名前指定でのメール送信が失敗し、古いプリンタは消滅したネットワーク名をショートカットに保持したままです。3 日間にわたるチケット調査では別々の 3 つの原因が疑われていましたが、証拠を並べたところで全体像が見えました。ノート PC はリレー経由でリースを更新し、リゾルバキャッシュが古い応答を保持しており、プリンタのレコードは廃止されたアドレスを指していたのです。名前解決とアドレスサービスは静かに失敗し、キャッシュ越しに矛盾した振る舞いを見せます。DNS と DHCP を深く理解していれば、そうした矛盾を `nslookup` とリースの確認によって 5 分で解決に導けます。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,7 +79,7 @@ DNS の障害の兆候には、IP アドレスでの接続は成功するのに�
 名前指定のメールは失敗する一方でアドレス指定のテストは通る Windows ノート PC で、複合的な証拠収集を順番通りに実行します。
 
 ```
-Windows evidence order
+Windowsでの証拠確認順序
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 203.0.113.25
@@ -60,21 +98,29 @@ ipconfig /displaydns
 | 名前が誤ったアドレスに解決される | DNS キャッシュまたは hosts ファイル | サーバーへの直接クエリと比較 | 権威データ修正、確認のためフラッシュ |
 | 名前解決は遅く、アドレス指定は速い | DNS アドレスファミリまたは経路 | A レコードと AAAA レコードのクエリ | リゾルバ経路と IPv6 経路の整備 |
 
-## よくある落とし穴
+### 対応済みチケットの確認: リースと名前レコードを区別する
 
+ノートPCのアドレスは正しく見えますが、それで分かるのは現在保持している設定だけです。リレーが正しいサブネット向けの最新オファーを配信したことを確認するため、リースの取得元と更新時刻を調べます。次に、設定済みのリゾルバーにメールサービスを問い合わせ、応答を現在期待されるレコードと比較します。権威DNSレコードが変更された後もローカルキャッシュに古い結果が残ることがあるため、別のクライアントまたはリゾルバーから新たに検索した結果と異なるかを記録します。プリンターのショートカットは別のレコードの問題です。名前が廃止済みアドレスを指している場合、ノートPCのキャッシュを消してもレコードの管理者は変わらず、プリンターのアドレスも直りません。ゾーンの管理者と修正を調整し、該当するキャッシュ有効期間の後に支店のリゾルバーから応答を確認します。DHCPの証拠とDNSの証拠はチケットの別々の欄に記録します。更新が成功しても名前解決が正しいとは限らず、DNSの応答が正しくてもホストが有効なリースを持つとは限らないためです。こうすれば、証拠を消すだけで原因を直さないリセットの繰り返しを避けられます。
+
+:::predict 支店のノートPCはリレー経由でリースを更新しましたが、メールは名前でアクセスすると失敗し、プリンターのショートカットは廃止済みアドレスに名前解決されます。何を個別に確認すべきですか。
+ノートPCのリース取得元、サブネット、更新状態を確認し、次にリゾルバーのメール応答とプリンターのレコードを別々に調べます。古いキャッシュ結果と新たな問い合わせを比較し、修正済みレコードが反映されたことを確認します。有効なDHCPリースではDNSデータを直せません。
+:::
+
+:::warning よくある落とし穴
 - クライアントがそもそも DHCP リースを受け取っていないのに、DNS 側のせいにすること。
 - 権威データが誤っている場合の恒久対策として、キャッシュのフラッシュを繰り返し行うこと。
 - 断続的に誤ったゲートウェイが配布される背後にある不正 DHCP サーバーを見落とすこと。
 - デュアルスタック環境での遅延発生時に、IPv4 の名前解決だけをテストすること。
 - リース予約を設定せず、プリンタのアドレスが毎晩変わる状態を放置すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - DORA は Discover、Offer、Request、Acknowledgement の頭文字である。
 - リレーエージェントはルーティング境界を越えて DHCP ブロードキャストを中継する。
 - 予約 (Reservation) はインフラ機器のアドレスを安定させる。
 - キャッシュは DNS 応答を TTL で期限管理された状態に変える。
 - サーバーを指定した `nslookup` は、キャッシュと権威データを切り分ける。
+:::
 
 ## まとめ
 

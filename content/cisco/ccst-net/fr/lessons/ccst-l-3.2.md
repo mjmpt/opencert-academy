@@ -1,14 +1,47 @@
 ---
 id: ccst-l-3.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: fr
-title: "Technologies Wi-Fi, cellulaires et filaires"
-summary: "Différencier les technologies réseau Wi-Fi, cellulaires et filaires, y compris les bandes 802.11, le cuivre, la fibre optique et les sources d'interférence."
+title: Technologies Wi-Fi, cellulaires et filaires
+summary: Différencier les technologies réseau Wi-Fi, cellulaires et filaires, y compris les bandes 802.11, le cuivre, la fibre optique et les
+  sources d'interférence.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une tablette d'entrepôt fonctionne rapidement sur le Wi-Fi du quai de chargement, ralentit près du four à micro-ondes de la salle de pause et retrouve un fonctionnement parfait en données cellulaires à l'extérieur du bâtiment. Le poste fixe de bureau placé à côté de la tablette ne change jamais de vitesse parce qu'il passe par un câble. Même organisation, trois technologies, trois comportements. L'Ethernet filaire isole le trafic dans un câble. Le Wi-Fi partage le spectre radio avec les voisins et les appareils électroménagers. Le cellulaire utilise un réseau d'opérateur conçu pour la mobilité sur de vastes zones. L'examen attend une maîtrise des bandes de fréquences, une conscience des interférences et une justification claire du rôle de chaque technologie.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,19 +74,19 @@ Le périmètre de sécurité suit la technologie. Les chemins cellulaires traver
 Comparez les technologies depuis un même ordinateur portable Windows en forçant un test filaire, un test Wi-Fi et un test par partage de connexion cellulaire vers le même serveur. Relevez l'interface et le débit à chaque fois.
 
 ```
-Windows interface check
+Vérification d’interface Windows
 netsh wlan show interfaces
 ipconfig
 
-Linux radio check
+Vérification radio Linux
 ip link show
 iw dev wlan0 link
 
-Test pattern
-Wired: file copy timer to server
-Wi-Fi near access point: repeat timer
-Wi-Fi beside microwave oven: repeat timer
-Cellular hotspot: repeat timer
+Scénario de test
+Filaire : chronométrer la copie d’un fichier vers le serveur
+Wi-Fi près du point d’accès : répéter le chronométrage
+Wi-Fi à côté du four à micro-ondes : répéter le chronométrage
+Point d’accès mobile : répéter le chronométrage
 ```
 
 Le comportement Wi-Fi varie selon l'emplacement et l'activité des appareils voisins, tandis que les résultats filaires restent constants. La sortie `iw dev` sous Linux affiche le signal et le débit d'émission vers le point d'accès associé. Un test par point d'accès cellulaire prouve la santé de l'application indépendamment des réseaux du bâtiment. Lorsque seule la position Wi-Fi en salle de pause échoue, les interférences et la congestion des canaux passent en tête des causes probables. Lorsque toutes les technologies échouent vers un même serveur, le serveur ou son chemin détient la panne.
@@ -65,21 +98,25 @@ Le comportement Wi-Fi varie selon l'emplacement et l'activité des appareils voi
 | Wi-Fi 802.11 | WLAN | Temps d'antenne radio partagé | Clients mobiles dans un bâtiment |
 | Cellulaire | WAN | Réseau partagé opérateur | Terrain et liaisons de secours |
 
-## Pièges courants
+:::predict Constat : la tablette de l’entrepôt ralentit en Wi-Fi près du four à micro-ondes de la salle de pause, fonctionne en réseau cellulaire à l’extérieur, et l’ordinateur de bureau filaire à proximité reste stable. Quel chemin le technicien doit-il examiner en premier ?
+Examinez d’abord la bande Wi-Fi de la tablette, le canal et les conditions radio locales. Le résultat en réseau cellulaire montre que la tâche peut réussir par un autre chemin d’accès, et l’ordinateur filaire fournit un point de comparaison local stable. Consignez l’emplacement de la tablette, la bande, le canal, le signal et l’heure, puis répétez la même tâche sur Ethernet si possible. Cette tendance oriente vers un problème du chemin sans fil, sans toutefois identifier encore un réglage précis du point d’accès.
+:::
 
+:::warning Pièges courants
 - Appeler le service cellulaire un WLAN parce qu'aucun câble n'est visible.
 - Faire confiance aux barres de signal sans vérifier l'utilisation du canal ni les retransmissions.
 - Attendre la portée du 2,4 GHz avec le débit du 6 GHz dans la même pièce.
 - Accuser l'application avant de disposer d'un test de référence filaire.
 - Augmenter la puissance d'un point d'accès vers les voisins et aggraver la congestion.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les liaisons filaires sont privées, guidées et stables.
 - Le 2,4 GHz porte plus loin. Les bandes 5 GHz et 6 GHz offrent davantage de capacité et de canaux.
 - Les micro-ondes, le Bluetooth et les réseaux voisins perturbent le 2,4 GHz.
 - Le cellulaire offre une mobilité WAN opérateur avec un coût d'abonnement.
 - Validez les services en filaire avant de déboguer les chemins radio.
+:::
 
 ## Résumé
 

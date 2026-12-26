@@ -1,14 +1,53 @@
 ---
 id: ccst-l-3.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.4
 lang: fr
-title: "Configuration et vérification de la connectivité sur les systèmes clients"
-summary: "Montrer comment configurer et vérifier la connectivité réseau sur Windows, Linux, macOS, Android et iOS à l'aide des utilitaires courants et des réglages sans fil."
+title: Configuration et vérification de la connectivité sur les systèmes clients
+summary: Montrer comment configurer et vérifier la connectivité réseau sur Windows, Linux, macOS, Android et iOS à l'aide des utilitaires courants
+  et des réglages sans fil.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un kit pour nouvel arrivant comprend un ordinateur portable Windows, une station Linux, un Mac emprunté au design, un téléphone Android et un iPhone de test. Chaque appareil doit rejoindre le Wi-Fi du bureau, recevoir une adresse par DHCP, résoudre le nom du serveur de fichiers et prouver son accessibilité avant la clôture du ticket de remise. Les écrans de paramètres diffèrent fortement. La logique est identique partout : rejoindre le bon réseau, obtenir une adresse, confirmer la passerelle, confirmer le DNS, confirmer la destination. La compétence de premier niveau consiste à dérouler ces mêmes cinq vérifications sur n'importe lequel de ces systèmes sans chercher des menus identiques.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -65,21 +104,25 @@ La sortie `ipconfig` de Windows nomme la carte, l'état DHCP, l'adresse, le masq
 | Android | Détails réseau Wi-Fi | Champs de la vue détails | Navigateur ou application ping par nom |
 | iOS | Réglages et détails Wi-Fi | Preuve par page de test locale | Navigateur par nom local |
 
-## Pièges courants
+:::predict Un ordinateur portable Windows possède une adresse et une passerelle valides. Le ping par adresse IP réussit, mais échoue avec le nom du serveur de fichiers. Quelle vérification faut-il effectuer ensuite ?
+Comparez le serveur DNS configuré et effectuez une résolution de nom, car le test IP réussi montre déjà que le chemin vers la destination fonctionne.
+:::
 
+:::warning Pièges courants
 - Tester d'abord par nom et déclarer le DNS en panne alors que l'association n'a jamais abouti.
 - Se fier au basculement sur les données mobiles comme preuve que le Wi-Fi du bureau fonctionne.
 - Ignorer la rotation d'adresse privée et les informations de bande sur les téléphones récents.
 - Accepter une adresse en 169.254 comme un adressage attribué valide.
 - Enregistrer des captures d'écran sans texte indiquant le nom du réseau, l'adresse ou la passerelle.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Cinq vérifications : connexion, adresse, passerelle, résolution, destination.
 - `ipconfig /all` ajoute les preuves du bail DHCP sous Windows.
 - `ip address` et `ip route` reflètent les mêmes éléments sous Linux.
 - Désactivez les chemins de repli pour un test mobile propre.
 - Consignez le nom du réseau, la bande, le débit, l'adresse, la passerelle et le DNS.
+:::
 
 ## Résumé
 

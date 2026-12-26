@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineer slides a one page diagram across the desk. Two access switches, one router, two patch panels, and a row of labelled wall points must become a working small network before staff arrive. Every cord has a named start and end. Power strips sit on the correct side of the rack. Nothing is improvised. Diagram literacy turns a tangle of blue cords into a sequence: power last, copper patch by label, fibre by labelled pair, patch panel connections by port map. The exam calls this attaching appropriate cables from an engineer diagram, and the marks reward order and labelling as much as speed.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,25 @@ Link at the switch plus link at the PC proves cord seating and run continuity. N
 | Patch panel number | Fixed cabling cross connect | Short patch cord by port map | Wall point to PC link test |
 | Power strip label | Feed and circuit scope | Load by plan, label output | Boot indicators pass |
 
-## Common pitfalls
+:::predict The diagram maps SW1 Gi1/0/24 through PP1 port 24 to wall point W24, but the desk PC reports a 100 Mbit/s link where gigabit is expected. Which evidence should be checked first?
+Confirm the patch cord category and pair condition, then compare both ends against the diagram before investigating configuration.
+:::
 
+:::warning Common pitfalls
 - Patching by proximity instead of diagram labels.
 - Bending fibre cords tighter than the bend radius allows.
 - Powering everything at once before boot verification.
 - Leaving old cords connected with no record of purpose.
 - Forgetting console kits until management access is needed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagrams name devices, interfaces, media, and endpoints.
 - Rack layout protects airflow, support, and service loops.
 - Copper patches follow panel port maps. Fibre follows mode and polarity.
 - Power order is core first, uplinks second, access last.
 - Both ends of every cord get labels.
+:::
 
 ## Summary
 

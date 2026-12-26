@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.2
 lang: pt-br
-title: "Cabeamento a partir de um diagrama de rede"
-summary: "Use um diagrama de rede fornecido para conectar cabos de manobra entre switches e roteadores em pequenas topologias, incluindo energia e layout de rack."
+title: Cabeamento a partir de um diagrama de rede
+summary: Use um diagrama de rede fornecido para conectar cabos de manobra entre switches e roteadores em pequenas topologias, incluindo energia
+  e layout de rack.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um engenheiro desliza um diagrama de uma página sobre a mesa. Dois switches de acesso, um roteador, dois patch panels e uma fileira de pontos de parede etiquetados precisam se tornar uma pequena rede funcional antes de a equipe chegar. Cada cabo tem início e fim nomeados. Réguas de energia ficam no lado correto do rack. Nada é improvisado. A leitura de diagramas transforma um emaranhado de cabos azuis em uma sequência: energia por último, patch de cobre por etiqueta, fibra por par etiquetado, conexões de patch panel pelo mapa de portas. O exame chama isso de conectar cabos apropriados a partir de um diagrama de engenheiro, e a pontuação recompensa ordem e etiquetagem tanto quanto velocidade.
+:::
 
 ## O que você precisa saber
 
@@ -41,12 +73,12 @@ Disciplina de mudança protege o próximo incidente. Etiquete as duas pontas de 
 Conecte a porta 24 do switch SW1 à porta 24 do patch panel PP1 para o ponto de parede W24 e, em seguida, verifique o enlace e a velocidade negociada a partir do PC da mesa.
 
 ```
-Diagram lines
-SW1 Gi1/0/24 to PP1 port 24
-PP1 port 24 to wall point W24 by fixed horizontal run
-W24 to desk PC by short patch cord
+Linhas do diagrama
+SW1 Gi1/0/24 até a porta 24 do PP1
+Porta 24 do PP1 até o ponto de parede W24 pelo cabeamento horizontal fixo
+W24 até o PC da mesa por patch cord curto
 
-Verification session
+Sessão de verificação
 ip link show
 ping -c 4 192.168.20.1
 ```
@@ -61,21 +93,25 @@ Enlace no switch mais enlace no PC comprova o encaixe dos cabos e a continuidade
 | Número de patch panel | Manobra de cabeamento fixo | Patch cord curto pelo mapa de portas | Teste de enlace do ponto de parede ao PC |
 | Rótulo da régua de energia | Escopo de alimentação e circuito | Distribuir carga pelo plano, etiquetar saída | Indicadores de inicialização aprovados |
 
-## Armadilhas comuns
+:::predict O diagrama mapeia SW1 Gi1/0/24 através de PP1, porta 24, até o ponto de parede W24, mas o PC da mesa informa um link de 100 Mbit/s, embora se espere gigabit. Que evidência deve ser verificada primeiro?
+Confirme a categoria do cabo de conexão e o estado dos pares. Depois, compare as duas pontas com o diagrama antes de investigar a configuração.
+:::
 
+:::warning Armadilhas comuns
 - Conectar por proximidade em vez de seguir os rótulos do diagrama.
 - Dobrar cabos de fibra mais apertado do que o raio de curvatura permite.
 - Energizar tudo de uma vez antes da verificação da inicialização.
 - Deixar cabos antigos conectados sem registro de finalidade.
 - Esquecer kits de console até o momento em que o acesso de gerenciamento é necessário.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diagramas nomeiam dispositivos, interfaces, meios e dispositivos finais.
 - O layout do rack protege fluxo de ar, sustentação e laços de serviço.
 - Manobras de cobre seguem mapas de portas dos painéis. Fibra segue modo e polaridade.
 - A ordem de energia é núcleo primeiro, uplinks depois, acesso por último.
 - As duas pontas de cada cabo recebem etiquetas.
+:::
 
 ## Resumo
 

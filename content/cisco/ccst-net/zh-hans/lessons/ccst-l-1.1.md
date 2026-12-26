@@ -1,14 +1,50 @@
 ---
 id: ccst-l-1.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.1
 lang: zh-hans
-title: "模型、帧、数据包与编址"
-summary: "讲解 TCP/IP 和 OSI 模型，以及帧、数据包、报文段、编址和端口如何在终端之间传输数据。"
+title: 模型、帧、数据包与编址
+summary: 讲解 TCP/IP 和 OSI 模型，以及帧、数据包、报文段、编址和端口如何在终端之间传输数据。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一张技术支持工单报告称，一台笔记本电脑可以打开同一办公室内服务器上的共享文件夹，但无法访问互联网上的供应商门户网站。工单第一行记录了该笔记本电脑拥有有效的 IP 地址。新手技术人员可能会想重装浏览器，而资深技术人员则会询问笔记本电脑的地址、子网掩码、默认网关以及 ping 网关的结果。这四项信息指向了一个分层定位的问题。发送数据需要一连串的决策：哪个应用程序先发起通信、哪种传输协议承载字节、哪个网络地址定位远程主机，以及哪个本地帧完成每一跳的交付。Cisco 入门级运维工作从正确命名每一层开始，从而将故障准确归位到对应层级，而不是盲目猜测。
+:::
 
 ## 核心知识
 
@@ -41,12 +77,12 @@ OSI 模型将通信划分为七个层级，依次为应用层 (Application)、�
 假设您在工位旁面对一台位于 192.168.10.40、子网掩码为 255.255.255.0 的 Windows 笔记本电脑，它需要访问位于 192.168.10.25 的文件服务器。您可以使用 `ipconfig` 检查地址配置，然后通过 `ping` 和 ARP 缓存确认本地交付是否正常。
 
 ```
-Windows work session
+Windows 工作会话
 ipconfig
 ping 192.168.10.25
 arp -a
 
-Linux work session
+Linux 工作会话
 ip address show
 ping -c 4 192.168.10.25
 ip neighbor show
@@ -62,21 +98,29 @@ ip neighbor show
 | 数据链路层 | Ethernet, Wi-Fi | MAC 地址 | 交换机 |
 | 物理层 | 铜缆、光纤、无线电波 | 介质上的信号 | 线缆或接入点 (AP) |
 
-## 常见误区
+### 工单分析示例：按顺序判断目标地址
 
+笔记本电脑可以打开本地服务器上的共享文件夹，因此不能简单认定它的网络接口已断开。这一现象不能证明互联网路径正常，因为本地目标和供应商门户可能使用不同的目标地址和下一跳。记录笔记本电脑的地址和掩码，然后确认供应商门户名称是否能解析为地址。检查默认网关，并确认笔记本电脑能够访问它。如果网关可达而远程地址不可达，应确认本地网络之外的路由是否可用，并检查按 IP 地址访问和按名称访问是否都会失败。测试结果应对应实际测量的网络层：重试应用无法修复错误的掩码，ping 通网关也不能证明远程应用运行正常。清晰的工单应记录源地址、目标、测试、结果和时间。这些证据可以帮助确定下一位负责人，而不必过早更改配置。技术人员据此可以区分本地地址配置问题、路由路径问题和特定应用故障，而不是仅凭一个症状就重新安装浏览器。
+
+:::predict 笔记本电脑能打开办公室共享文件夹，却打不开供应商门户；它有有效的 IP 地址，但工单中没有掩码、网关或网关测试结果。技术人员接下来应收集什么？
+记录完整的地址配置，确认默认网关可达，并将名称解析结果与远程 IP 测试进行比较。这些结果有助于区分本地地址配置或下一跳故障与 DNS 或应用故障；共享文件夹可用本身并不能证明互联网可达。
+:::
+
+:::warning 常见误区
 - 在链路层将帧称为数据包，或在网络层称为报文段，这会导致失分。
 - 误以为目的 MAC 地址在跨越路由器时保持不变；实际上每一跳都会重建目的 MAC 地址。
 - 当题目描述两个浏览器标签页访问同一台服务器时，混淆端口号与 IP 地址的作用。
 - 把 OSI 模型当作真实操作系统中物理上彼此完全隔离的独立模块来理解。
 - 在连自身默认网关都 ping 不通的情况下，就去责怪应用层出现故障。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 TCP/IP 模型的四个层级，并将每个 OSI 层级映射到对应的 TCP/IP 层级。
 - 准确说出每一层的数据单元名称：数据 (data)、报文段 (segment) 或数据报 (datagram)、数据包 (packet)、帧 (frame)、比特 (bit)。
 - 将 MAC 地址对应到数据链路层，IP 地址对应到网络层，端口号对应到传输层。
 - 解释为什么跨越路由器时源 IP 保持不变，而 MAC 地址逐跳改变。
 - 利用网关可达性来区分本地链路问题与跨网段路由问题。
+:::
 
 ## 总结
 

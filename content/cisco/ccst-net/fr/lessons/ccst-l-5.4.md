@@ -1,14 +1,49 @@
 ---
 id: ccst-l-5.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.4
 lang: fr
-title: "Méthodes d'accès aux équipements réseau"
-summary: "Différencier RDP, SSH, telnet, VPN, console, NMS, gestion cloud et accès scripté pour collecter les données des équipements."
+title: Méthodes d'accès aux équipements réseau
+summary: Différencier RDP, SSH, telnet, VPN, console, NMS, gestion cloud et accès scripté pour collecter les données des équipements.
+origin: ai-draft
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-15/command_reference/b_1715_9200_cr/interface_and_hardware_commands.html
+  title: "Interface and Hardware Commands (Catalyst 9200, IOS XE 17.15)"
+  checked: 2026-12-26
+  expect: ["show ip interface brief", "IP-Address"]
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 L'écran de supervision affiche un routeur de succursale en rouge. Le technicien sur place dispose d'un ordinateur portable, d'un câble console bleu, d'un téléphone avec une application de gestion et d'identifiants pour plusieurs voies d'accès. Quelle porte ouvrir en premier, et quelle porte ne doit jamais s'ouvrir sur un réseau joignable ? Le choix de la méthode d'accès est une décision de sécurité et de fiabilité prise en quelques secondes. Secure Shell chiffre l'administration. Telnet transmet la même conversation en clair. La console fonctionne lorsque le réseau ne fonctionne pas. Les VPN transportent des chemins privés à travers des réseaux publics. Les plateformes de gestion collectent les preuves sans frapper à la porte de chaque équipement un par un.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,15 +76,15 @@ Le choix d'une méthode dépend de la joignabilité, de la sensibilité et de l'
 Collectez le même état d'équipement par deux chemins : la console d'abord lorsque l'accès d'administration est suspect, puis SSH pour une sortie scriptée reproductible.
 
 ```
-Console recovery pattern
-Connect USB console lead
-Open terminal at device serial settings
-Recover or verify management address
+Procédure de récupération par console
+Connecter le câble console USB
+Ouvrir le terminal avec les paramètres série de l’appareil
+Récupérer ou vérifier l’adresse de gestion
 
-Repeatable collection pattern
-ssh admin@192.168.20.1 show-running-tease omitted in ticket text
+Procédure de collecte reproductible
+ssh admin@192.168.20.1 "show ip interface brief"
 
-Linux scripted check
+Vérification scriptée sous Linux
 ssh -o BatchMode=yes ops@192.168.20.1 hostname
 ```
 
@@ -64,21 +99,85 @@ Le chemin console fonctionne sans aucune joignabilité IP et prouve l'état loca
 | Tunnel VPN | Chiffrement du tunnel | Accès privé à distance | Portée fractionnée contre complète |
 | Interrogation NMS | Dépend de la version du protocole | Preuve continue | Identifiants et lacunes de couverture |
 
-## Pièges courants
+### Choisir un chemin approuvé pour gérer les équipements
 
+Commencez par identifier l’équipement, les éléments de preuve demandés, le réseau d’administration approuvé et la personne qui a autorisé la modification ou la collecte en lecture seule. La méthode d’accès doit correspondre aux capacités de l’équipement et au chemin de contrôle de l’organisation. SSH protège la session d’administration interactive pendant son transport ; cela ne prouve pas à lui seul que l’opérateur se trouve sur le bon équipement ou dispose des autorisations nécessaires. Vérifiez le nom et l’adresse de l’équipement dans le ticket ou l’inventaire avant d’exécuter des commandes, et utilisez le compte attribué plutôt qu’un identifiant partagé.
+
+Le VPN et l’hôte de rebond établissent un itinéraire contrôlé entre l’agence et le segment d’administration. Une connexion directe depuis n’importe quel poste peut contourner la surveillance, les contrôles d’accès ou les restrictions de source. Telnet ne protège pas le contenu de la session ; une ancienne note ne justifie donc pas son utilisation. Si SSH n’est pas disponible, arrêtez-vous et suivez la procédure d’exception ou de console approuvée au lieu de changer de protocole sans le signaler. Une console hors bande peut convenir lors d’une panne réseau si le technicien est autorisé à l’utiliser, mais consignez-la comme un chemin d’accès distinct.
+
+Ne collectez que les éléments de preuve demandés. Les commandes en lecture seule réduisent le risque de modification accidentelle de la configuration, tandis qu’un NMS ou des scripts approuvés peuvent mieux convenir à l’inventaire répété de nombreux équipements. Stockez la sortie dans le ticket ou l’emplacement approuvé pour les éléments de preuve. Évitez de copier des mots de passe, des clés privées ou des données client sans rapport. Un relevé d’accès utile indique le demandeur, l’approbateur, l’opérateur, l’équipement, la méthode, le chemin source, la fenêtre horaire et les éléments collectés. Ces renseignements aident à distinguer un véritable problème d’équipement d’une panne du chemin d’accès et facilitent un examen ultérieur sans exposer d’identifiants.
+
+:::predict Il faut vérifier un commutateur administré depuis une agence, mais le chemin approuvé passe par un VPN et un hôte de rebond. L’équipement prend en charge SSH, tandis qu’une ancienne note suggère Telnet depuis n’importe quel poste. Quelle méthode d’accès le technicien doit-il utiliser ?
+Utilisez le chemin approuvé par le VPN et l’hôte de rebond, puis connectez-vous en SSH depuis le poste administré avec le compte attribué et les autorisations minimales nécessaires. Confirmez l’identité de la cible avant de collecter des données, puis consignez l’heure et l’équipement. N’utilisez pas le raccourci Telnet non approuvé, qui expose la session et contourne la limite d’administration prévue.
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-approved-device-access",
+  "type": "branch",
+  "title": "Utiliser le chemin d’administration autorisé pour recueillir des éléments sur l’équipement",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Le commutateur de l’agence doit être vérifié par le VPN et l’hôte de rebond approuvés. SSH est pris en charge, tandis qu’une ancienne note suggère Telnet depuis n’importe quel poste. Quelle méthode le technicien doit-il choisir ?",
+      "choices": [
+        {
+          "label": "Utilisez le poste administré via le VPN et l’hôte de rebond, vérifiez l’identité de l’équipement, puis connectez-vous en SSH avec le compte attribué.",
+          "verdict": "best",
+          "outcome": "L’opérateur suit le chemin contrôlé et ouvre une session d’administration qui lui est attribuable.",
+          "explain": "SSH protège la session pendant son transport, tandis que le VPN et l’hôte de rebond imposent le chemin d’administration attendu. Vérifiez la cible et utilisez le compte attribué doté des autorisations minimales nécessaires.",
+          "next": "second"
+        },
+        {
+          "label": "Connectez-vous directement en Telnet depuis le poste le plus proche pour éviter le délai dû à l’hôte de rebond.",
+          "verdict": "avoid",
+          "outcome": "La session contourne la limite d’administration prévue et expose son contenu pendant le transport.",
+          "explain": "Une ancienne note n’autorise pas un raccourci non sécurisé. Suivez le chemin approuvé et utilisez un protocole pris en charge qui protège la session. Si SSH n’est pas disponible, arrêtez-vous et demandez une exception approuvée."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "L’hôte de rebond ne parvient pas à joindre le commutateur à l’adresse indiquée dans le ticket. Que doit vérifier l’opérateur avant de collecter ou de modifier des données sur l’équipement ?",
+      "choices": [
+        {
+          "label": "Essayez l’adresse d’usine et un mot de passe administrateur partagé depuis un autre ordinateur portable.",
+          "verdict": "avoid",
+          "outcome": "Cette tentative risque d’atteindre le mauvais équipement et d’utiliser un identifiant impossible à attribuer à une personne.",
+          "explain": "Des adresses non vérifiées et des identifiants partagés compromettent la certitude sur la cible et la traçabilité des accès. Respectez l’identité et le chemin d’administration approuvés."
+        },
+        {
+          "label": "Confirmez l’adresse cible et l’identité de l’équipement dans l’inventaire, vérifiez ensuite le chemin approuvé et transmettez le problème d’accès.",
+          "verdict": "best",
+          "outcome": "L’équipe peut distinguer un problème de routage ou d’autorisation d’un problème d’équipement sans contourner la limite d’accès.",
+          "explain": "Vérifiez d’abord la cible prévue et le chemin d’administration. Consignez la source, la destination, l’heure et l’erreur pour le responsable du réseau ou des accès. Ne passez pas silencieusement par un autre chemin."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Éléments de preuve à la limite d’accès
+
+Si la session SSH échoue, conservez le message d’erreur exact et déterminez si l’échec survient avant ou après que l’hôte de rebond a atteint le segment d’administration. Un délai d’attente, un refus d’authentification et un avertissement de clé d’hôte correspondent à des limites différentes. Confirmez l’adresse et le nom de destination dans l’inventaire, puis comparez le chemin source autorisé au service d’administration attendu de l’équipement. Ne réessayez pas les identifiants si la cible n’est pas certaine. Si l’identité de la clé d’hôte change de façon inattendue, arrêtez-vous et demandez au responsable de l’équipement de valider la modification par un canal de confiance. Cette observation peut correspondre à un remplacement normal ou à un problème de sécurité ; le technicien ne doit pas en deviner la cause.
+
+Une connexion réussie doit également respecter le périmètre prévu. Le ticket doit préciser si l’opérateur collecte un état en lecture seule, applique une modification approuvée ou intervient lors d’une panne. Limitez les privilèges de commande à cette tâche et consignez la sortie dans un dossier protégé. Si un NMS collecte déjà l’état demandé, utilisez le chemin de collecte approuvé au lieu d’ouvrir une nouvelle session interactive. Pour une session console ponctuelle, consignez qui a eu accès à la console physique ou distante et quand cet accès a pris fin. Ces détails rendent la méthode d’accès vérifiable sans exposer d’identifiants ni élargir les autorisations.
+
+:::warning Pièges courants
 - Utiliser telnet sur un réseau de production joignable par commodité.
 - Considérer les câbles console comme superflus et découvrir leur absence lors d'une panne.
 - Exposer RDP directement sur Internet sans passerelle.
 - Exécuter des scripts de parc avec un seul mot de passe partagé intégré.
 - Confondre la portée du tunnel fractionné avec la protection complète du tunnel.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - SSH chiffre et authentifie l'administration sur le port 22.
 - Telnet est en clair et n'a sa place qu'en laboratoire.
 - La console fonctionne hors bande lorsque les réseaux tombent en panne.
 - Les VPN étendent des chemins privés à travers des réseaux partagés.
 - Les NMS et les scripts mettent à l'échelle la collecte de preuves en toute sécurité.
+:::
 
 ## Résumé
 

@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.1
 lang: pt-br
-title: "Endereços IPv4 privados e públicos e NAT"
-summary: "Compare endereços IPv4 privados e públicos, classes de endereço e conceitos de NAT, incluindo escopo de tradução e mapeamento de portas."
+title: Endereços IPv4 privados e públicos e NAT
+summary: Compare endereços IPv4 privados e públicos, classes de endereço e conceitos de NAT, incluindo escopo de tradução e mapeamento de portas.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um escritório doméstico tem doze notebooks da equipe atrás de um único roteador de banda larga. Apenas um endereço IPv4 público pertence ao roteador no lado da internet. Todo notebook mostra um endereço 192.168 para a rede interna, e um fabricante pede o endereço público de um notebook específico para uma verificação de licença. O técnico precisa explicar que os notebooks não possuem cada um um endereço público próprio. Seus endereços privados são traduzidos no roteador, muitos para um, usando números de porta para manter separado o tráfego de retorno. Essa única ideia explica o compartilhamento de internet residencial, o endereçamento de VPN de filiais e por que dois sites podem usar internamente os mesmos intervalos privados.
+:::
 
 ## O que você precisa saber
 
@@ -41,14 +72,14 @@ Eventos de NAT pertencem aos chamados. Anote endereço interno, porta interna qu
 No PC do escritório, registre o endereço privado e o endereço público do roteador mostrado por uma página de verificação externa. No roteador, o conceito da tabela de tradução é comprovado pelos fluxos de saída bem-sucedidos.
 
 ```
-Windows inside address check
+Verificar endereço interno no Windows
 ipconfig
 
-Router translation concept shown as text
-inside local 192.168.1.45 ports 51234 to 51290
-public address on WAN interface: one provider IPv4
-Destination web server port 443
-Return traffic matched by protocol, address, and port
+Conceito de tradução do roteador representado em texto
+inside local 192.168.1.45 portas 51234 a 51290
+endereço público na interface WAN: um IPv4 do provedor
+Porta 443 do servidor Web de destino
+Tráfego de retorno identificado por protocolo, endereço e porta
 ```
 
 O notebook possui apenas o endereço privado. Fluxos web de saída têm sucesso porque o roteador cria entradas de tradução indexadas por endereço e porta internos. Respostas retornam ao endereço público compartilhado e são reescritas para o notebook correto. Uma licença de fabricante vinculada a um endereço público enxerga o escritório como um único host. O acesso de entrada até o notebook a partir da internet falha por padrão porque nenhuma entrada existe. Encaminhamento de porta, VPN ou um túnel de saída alteram esse comportamento deliberadamente.
@@ -60,21 +91,74 @@ O notebook possui apenas o endereço privado. Fluxos web de saída têm sucesso 
 | 192.168.0.0/16 | 192.168.0.0 até 192.168.255.255 | 65536 endereços | Residências e pequenos escritórios |
 | 169.254.0.0/16 | Autoconfiguração link-local | Apenas um enlace | Fallback em falha de DHCP |
 
-## Armadilhas comuns
+### Análise de chamado concluído: responder ao fornecedor sem expor um notebook
 
+O roteador é responsável pelo único endereço IPv4 público visível em sua interface voltada para a internet; os notebooks usam endereços privados 192.168 dentro do escritório doméstico. A NAT traduz os fluxos de saída e acompanha as informações das portas para que as respostas retornem ao cliente interno correto. Portanto, quando o fornecedor pede um endereço público, ele quer o endereço compartilhado do lado do roteador, e não um endereço exclusivo, roteável globalmente, para um notebook. Antes de informá-lo, confirme se a verificação da licença precisa do endereço público observado pelo local e registre o horário, pois um endereço fornecido por um provedor de internet pode mudar. Não crie uma regra de encaminhamento de portas apenas para fazer um notebook parecer individualmente público. Se o fornecedor realmente precisar de conectividade de entrada, esclareça o serviço compatível e os requisitos de segurança com o responsável pela rede antes de qualquer alteração. Observe também que dois escritórios podem usar os mesmos intervalos privados internamente, o que pode causar sobreposição quando forem conectados por VPN mais tarde; planeje intervalos sem sobreposição antes de criar essa rota. Essa explicação responde ao chamado imediato e mantém clara a distinção entre endereçamento privado, tradução e serviços publicados intencionalmente.
+
+:::predict Doze notebooks usam endereços 192.168 atrás de um roteador com um único endereço IPv4 público, e um fornecedor pede o endereço público de um notebook; o que o suporte deve informar?
+Informe o endereço público observado no lado do roteador voltado para a internet, após confirmar o pedido do fornecedor, e explique que a NAT o compartilha entre clientes privados usando o estado da tradução. Não invente um endereço público exclusivo para o notebook nem adicione um encaminhamento de porta sem um requisito aprovado de serviço de entrada.
+:::
+```oca-lab
+{
+  "id": "ccst-21-home-office-public-address",
+  "type": "branch",
+  "title": "Responda com segurança ao pedido do endereço para a licença",
+  "start": "address",
+  "nodes": {
+    "address": {
+      "prompt": "O fornecedor pede o endereço IPv4 público de um notebook. Doze notebooks exibem endereços 192.168 atrás de um roteador com um único endereço público. O que o suporte deve explicar?",
+      "choices": [
+        {
+          "label": "Os notebooks têm endereços privados; confirme e informe o endereço público observado no lado externo do roteador, se é disso que a verificação da licença precisa.",
+          "verdict": "best",
+          "outcome": "O fornecedor recebe o endereço visível de fora do escritório, e o técnico explica corretamente que ele é compartilhado.",
+          "explain": "A NAT traduz os fluxos dos clientes privados usando o endereço público do roteador e acompanha o tráfego de retorno. O notebook não é proprietário individual desse endereço público.",
+          "next": "followup"
+        },
+        {
+          "label": "Escolha o endereço 192.168 de qualquer notebook e identifique-o como seu endereço público exclusivo.",
+          "verdict": "avoid",
+          "outcome": "O fornecedor recebe um endereço privado que não é roteado globalmente como identidade do escritório voltada para a internet.",
+          "explain": "Endereços privados são usados em redes locais e podem ser reutilizados em outros lugares. Eles são diferentes do endereço público do roteador."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "O fornecedor diz que precisa de uma conexão de entrada a um serviço nesse notebook. O que deve acontecer antes de qualquer alteração no roteador?",
+      "choices": [
+        {
+          "label": "Esclareça qual serviço é compatível e qual é o requisito; em seguida, obtenha a aprovação do responsável pela rede e analise os controles de exposição.",
+          "verdict": "best",
+          "outcome": "A equipe determina se a conectividade de entrada é realmente necessária antes de publicar qualquer serviço.",
+          "explain": "A pergunta imediata sobre o endereço não autoriza uma conexão de entrada. Antes de qualquer alteração, são necessários um requisito de serviço documentado e uma análise de segurança aprovada."
+        },
+        {
+          "label": "Adicione imediatamente uma regra de encaminhamento de portas porque a NAT compartilha o endereço público no momento.",
+          "verdict": "avoid",
+          "outcome": "Uma conexão de entrada sem análise é criada sem confirmar o serviço, o responsável ou as necessidades de exposição.",
+          "explain": "O compartilhamento de saída pela NAT não significa que o acesso de entrada deva ser habilitado. Primeiro, esclareça e aprove o requisito."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Chamar 172.32.0.0 de privado. O bloco privado termina em 172.31.255.255.
 - Presumir que todo notebook atrás de NAT possui um endereço público próprio.
 - Rotear endereços privados pela internet pública. Provedores os descartam.
 - Deixar padrões de classe sobrescreverem uma máscara de sub-rede explícita em um cenário.
 - Omitir portas e horários ao relatar incidentes de tradução NAT.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Conheça com precisão os três blocos RFC 1918 e a fronteira 172.16/12.
 - NAT overload compartilha um endereço público usando portas de origem distintas.
 - O estado da tabela de tradução associa respostas aos hosts internos.
 - NAT estático publica um host. NAT dinâmico usa um pool. Overload usa portas.
 - Rótulos classful são história. O comprimento do prefixo decide em itens modernos.
+:::
 
 ## Resumo
 

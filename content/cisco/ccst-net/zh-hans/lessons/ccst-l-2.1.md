@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.1
 lang: zh-hans
-title: "私有与公有 IPv4 地址及 NAT"
-summary: "对比私有与公有 IPv4 地址、地址类别以及包含转换范围和端口映射在内的 NAT 概念。"
+title: 私有与公有 IPv4 地址及 NAT
+summary: 对比私有与公有 IPv4 地址、地址类别以及包含转换范围和端口映射在内的 NAT 概念。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个家庭办公室在单台宽带路由器后面有十二台员工笔记本电脑。该路由器面向互联网的一侧只有一个公有 IPv4 地址。每台笔记本电脑在内部网络中都显示一个 192.168 开头的地址，而一家软件厂商为了进行许可证核验，要求提供其中某一台笔记本电脑的公有地址。技术人员必须解释：每台笔记本电脑并不各自拥有公有地址，它们的私有地址在路由器处通过多对一方式进行转换，并利用端口号来区分返回流量。这一个原理同时解释了家庭共享上网、分支机构 VPN 编址，以及为什么两个站点可以在内部使用完全相同的私有网段。
+:::
 
 ## 核心知识
 
@@ -41,14 +72,14 @@ NAT 事件记录在工单中应包含完整信息：内部地址、相关内部�
 在办公 PC 上记录私有地址，再通过外部检查页面记录路由器的公有地址。在路由器侧，出站流量的成功通信即可证明转换表机制正在工作。
 
 ```
-Windows inside address check
+Windows 内部地址检查
 ipconfig
 
-Router translation concept shown as text
-inside local 192.168.1.45 ports 51234 to 51290
-public address on WAN interface: one provider IPv4
-Destination web server port 443
-Return traffic matched by protocol, address, and port
+路由器地址转换示意
+内部本地地址 192.168.1.45，端口 51234 到 51290
+WAN 接口上的公网地址：服务提供商分配的一个 IPv4 地址
+目标 Web 服务器端口 443
+返回流量按协议、地址和端口匹配
 ```
 
 笔记本电脑自身仅拥有私有地址。出站 Web 流量之所以能够成功，是因为路由器创建了以内部地址和端口为键的转换表项。返回数据包回到共享的公有地址后，会被改写并送回对应的笔记本电脑。绑定公有地址的厂商许可证会把整个办公室视为一台主机。来自互联网的入站访问默认失败，因为转换表中不存在对应表项；端口转发、VPN 或出站隧道则会按需改变这一默认行为。
@@ -60,21 +91,74 @@ Return traffic matched by protocol, address, and port
 | `192.168.0.0/16` | `192.168.0.0` 到 `192.168.255.255` | 65536 个地址 | 家庭与小型办公 |
 | `169.254.0.0/16` | 链路本地自动配置 | 仅限单条链路 | DHCP 失败回退 |
 
-## 常见误区
+### 工单审查实战：回复厂商时不暴露笔记本电脑
 
+路由器在面向互联网的一侧拥有唯一的公共 IPv4 地址；办公室内的笔记本电脑使用 192.168 私有地址。NAT 会转换出站流量并跟踪端口信息，使响应返回正确的内部客户端。因此，厂商索要公共地址时，指的是路由器共享的外侧地址，而不是某台笔记本电脑独有且可在全球路由的地址。提供地址前，请确认许可证检查确实需要该站点对外显示的公共地址，并记录时间，因为 ISP 分配的地址可能会变化。不要仅仅为了让某台笔记本电脑看起来拥有独立公共地址，就创建端口转发规则。如果厂商确实需要从外部连接进来，应先与网络负责人确认受支持的服务和安全要求，再进行任何更改。还要注意，两间办公室可能在内部使用相同的私有地址范围，之后通过 VPN 连接时可能发生地址重叠；建立该路由前应规划互不重叠的地址范围。这段说明既回答了当前工单，也明确区分了私有寻址、地址转换和有意对外发布的服务。
+
+:::predict 十二台笔记本电脑通过一台路由器使用 192.168 地址，路由器只有一个公共 IPv4 地址。厂商询问其中一台笔记本电脑的公共地址；支持人员应提供什么？
+确认厂商的请求后，提供路由器在互联网侧实际显示的公共地址，并说明 NAT 通过转换状态让多个私有客户端共享该地址。不要编造某台笔记本电脑独有的公共地址，也不要在没有获批的入站服务需求时添加端口转发。
+:::
+```oca-lab
+{
+  "id": "ccst-21-home-office-public-address",
+  "type": "branch",
+  "title": "安全地回应许可证地址请求",
+  "start": "address",
+  "nodes": {
+    "address": {
+      "prompt": "厂商询问一台笔记本电脑的公共 IPv4 地址。十二台笔记本电脑位于路由器后方，使用 192.168 地址，并共享一个公共地址。支持人员应如何说明？",
+      "choices": [
+        {
+          "label": "笔记本电脑使用私有地址；如果许可证检查需要路由器对外显示的地址，请先确认，再提供该地址。",
+          "verdict": "best",
+          "outcome": "厂商会收到办公室对外可见的地址，技术人员也会准确说明该地址由多台设备共享。",
+          "explain": "NAT 通过路由器的公共地址转换私有客户端流量，并跟踪返回流量。该笔记本电脑并不独自拥有这个公共地址。",
+          "next": "followup"
+        },
+        {
+          "label": "任选一台笔记本电脑的 192.168 地址，并将其标记为该设备独有的公共地址。",
+          "verdict": "avoid",
+          "outcome": "厂商收到的是一个私有地址，该地址不能像办公室面向互联网的身份地址那样在全球路由。",
+          "explain": "私有地址用于本地网络，也可以在其他地方重复使用。它们不同于路由器的公共地址。"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "厂商表示需要从外部连接到该笔记本电脑上的某项服务。在更改路由器之前应先做什么？",
+      "choices": [
+        {
+          "label": "先确认受支持的服务及具体需求，再取得网络负责人的批准并审查暴露控制措施。",
+          "verdict": "best",
+          "outcome": "团队先判断是否确实需要从外部连接进来，然后再发布任何服务。",
+          "explain": "当前的地址问题并未授权建立入站通道。更改之前必须先记录服务需求并完成获批的安全审查。"
+        },
+        {
+          "label": "立即添加端口转发规则，因为 NAT 目前正在共享公共地址。",
+          "verdict": "avoid",
+          "outcome": "在未确认服务、负责人或暴露需求的情况下，创建了未经审查的入站通道。",
+          "explain": "用于出站共享的 NAT 并不意味着应该启用入站访问。应先确认并批准相关需求。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - 将 `172.32.0.0` 误认为私有地址；私有地址块在 `172.31.255.255` 结束。
 - 以为 NAT 后面的每台笔记本电脑都各自拥有一个公有地址。
 - 试图在公共互联网上直接路由私有地址；运营商路由器会直接丢弃。
 - 在场景中让历史分类默认值覆盖明确给出的子网掩码。
 - 在报告 NAT 转换相关的异常流量投诉时漏掉端口号和时间戳。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 精确掌握三个 RFC 1918 私有地址块以及 `172.16.0.0/12` 的边界。
 - NAT 重载 (PAT) 通过不同的源端口号共享同一个公有地址。
 - 转换表状态负责将返回流量匹配回对应的内部主机。
 - 静态 NAT 用于发布单台主机，动态 NAT 使用地址池，NAT 重载使用端口复用。
 - 有类别地址名称属于历史概念，现代题目以明示的前缀长度为准。
+:::
 
 ## 总结
 

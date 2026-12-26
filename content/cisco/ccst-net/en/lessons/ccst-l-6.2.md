@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Staff click a polished invoice link, a server rejects a valid certificate, and a locked account resets a password three times in one morning. Security concepts tangle in every user story. Confidentiality, integrity, and availability name what protection means. Authentication, authorisation, and accounting name the access machinery. Encryption and certificates carry identity and secrecy on wires. Phishing, malware, spam, and denial of service name the opposing forces. Entry level fluency means translating user panic into those terms calmly, then routing the incident without touching evidence carelessly.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,87 @@ DHCP supplied gateway and DNS data clear addressing basics. Clock status reveals
 | Encryption | Who can read content | TLS on port 443 | Confidentiality in transit |
 | Certificates | Whose key is this | CA signed server identity | Integrity and trust |
 
-## Common pitfalls
+### Respond to a suspected credential disclosure
 
+Classify the event by what is known, not by what the user fears. The entered password and unexpected MFA approval are evidence that an account may be exposed. They do not prove which data was accessed or whether malware ran. Record the user's report, the message sender and time, the page address if safely available, the account involved, and the MFA event time. Preserve the message and relevant headers according to policy so security staff can investigate the lure and warn other users.
+
+Contain through approved identity controls. Security staff can revoke sessions, reset or rotate credentials, confirm MFA enrollment, and check sign-in and audit records. If an endpoint may also be compromised, follow the endpoint response procedure and isolate it only as directed by policy. Avoid asking the user to revisit the page or forward the link through an unapproved channel. A help desk password reset alone may not invalidate active sessions or remove a malicious mailbox rule, so the identity owner should verify the account state after containment.
+
+Explain the security goals in the ticket. Confidentiality may be at risk because someone could read account data. Integrity may be at risk if the account could change records or forwarding settings. Availability may be affected if the account is locked or service access is disrupted during response. Record what was actually checked, including session revocation and relevant account activity, and what remains unknown. This evidence-based handoff avoids both underreacting to a credential disclosure and overstating an unconfirmed breach.
+
+:::predict A staff member entered a password into a suspicious invoice page and then approved an unexpected MFA prompt. What should the help desk do first under the incident process?
+Escalate promptly, preserve the message and available evidence, and use the approved identity-response path to revoke or reset the exposed credentials and review active sessions. Do not delete the message or wipe the device before security staff preserve what they need. The event may affect confidentiality and integrity, while prompt containment helps protect availability and other accounts.
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-credential-disclosure-response",
+  "type": "branch",
+  "title": "Contain a suspected credential disclosure and classify the evidence",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A staff member entered a password into a suspicious invoice page and approved an unexpected MFA prompt. What should the help desk do first?",
+      "choices": [
+        {
+          "label": "Preserve the message and event times, escalate, and use the approved process to revoke or reset credentials and review sessions.",
+          "verdict": "best",
+          "outcome": "The incident owner can contain the possible account exposure while retaining evidence for investigation.",
+          "explain": "The entered password and MFA approval justify prompt identity review, but do not prove which data was accessed. Preserve evidence and verify session and account state after containment.",
+          "next": "second"
+        },
+        {
+          "label": "Ask the user to delete the message and reboot, then wait for another report.",
+          "verdict": "avoid",
+          "outcome": "Useful message evidence may be lost while the exposed credential and any active session remain unaddressed.",
+          "explain": "Do not destroy evidence or assume rebooting contains an identity incident. Preserve the message and escalate through the approved identity-response path."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The sign-in record shows a successful identity check, but no evidence yet shows that the user opened the finance share. What should the responder conclude?",
+      "choices": [
+        {
+          "label": "The successful login proves the finance data was copied, so report confirmed data theft.",
+          "verdict": "avoid",
+          "outcome": "The report overstates what the available sign-in evidence establishes.",
+          "explain": "A successful identity event is not a record of file access or exfiltration. Review authorization and audit evidence, and label remaining facts as unknown."
+        },
+        {
+          "label": "Authentication succeeded; check authorization and audit records before claiming data access.",
+          "verdict": "best",
+          "outcome": "The incident record separates proof of identity from permission to read the share and from evidence of actual use.",
+          "explain": "Authentication answers who signed in. Authorization determines what the identity may access, and accounting records what happened. A successful sign-in alone does not prove a file was read."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Record the difference between confirmed and suspected impact
+
+A good handoff separates an observed event from its possible consequences. The user reports entering a password and approving an unexpected prompt. The responder can confirm the account, message, prompt time, and sign-in events, but should not state that records were copied without evidence from the relevant audit source. Mark what has been preserved, which response actions are complete, who owns the investigation, and when the next review will occur. That precision supports the security team's decisions and avoids unnecessary alarm to other staff.
+
+MFA is a second factor, not a guarantee that every prompt is legitimate. A user who approves an unexpected request should report it immediately even if the sign-in appears familiar. The identity team should review recent sessions and account changes, including forwarding or recovery settings where those records are available. If a credential reset is needed, use the approved identity process and confirm the old session no longer has access. Avoid collecting a user's password or asking them to send a one-time code to the help desk. Support staff should never become a new path for credential exposure.
+
+After containment, translate the evidence into the CIA and AAA terms used in the ticket. An account login is authentication. Access to a particular file is authorization. A record showing that the file was opened is accounting evidence. Confidentiality is at risk when an unauthorized person may read information; integrity is at risk if they may alter it. Availability describes whether legitimate users can still use the service. Keeping those distinctions clear makes the incident report useful to both responders and auditors.
+
+:::warning Common pitfalls
 - Calling every login problem an authentication failure when authorisation denied access.
 - Treating password complexity rituals as a substitute for MFA and leak screening.
 - Deleting a suspicious message before headers and evidence are preserved.
 - Blaming servers for certificate warnings caused by skewed client clocks.
 - Reporting phishing by forwarding the lure without the reporting path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - CIA names protection goals. AAA names access machinery.
 - MFA adds a second proof class beyond passwords.
 - Identity stores centralise accounts, groups, and recovery.
 - Certificates bind keys to names through authorities.
 - Phishing, malware, spam, and denial of service threaten different goals.
+:::
 
 ## Summary
 

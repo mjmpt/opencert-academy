@@ -1,14 +1,46 @@
 ---
 id: ccst-l-5.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.1
 lang: es
-title: "Metodología de resolución de problemas y prácticas de mesa de ayuda"
-summary: "Demostrar metodologías efectivas de resolución de problemas y mejores prácticas de mesa de ayuda, incluidos los tickets, la documentación y la recopilación de información."
+title: Metodología de resolución de problemas y prácticas de mesa de ayuda
+summary: Demostrar metodologías efectivas de resolución de problemas y mejores prácticas de mesa de ayuda, incluidos los tickets, la documentación
+  y la recopilación de información.
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Suena el teléfono con todo el diagnóstico ya provisto por quien llama: la red está caída, el servidor está roto y ocurrió justo después de la actualización. Un técnico capacitado desacelera el relato. Qué falla exactamente, para quién, desde cuándo, desde dónde y con qué texto de error. En diez minutos, una queja difusa se convierte en un ticket comprobable. El método de mesa de ayuda es una disciplina de pensamiento aplicada bajo presión social. El examen premia la recopilación ordenada de evidencia porque la mayoría de las fallas de red ceden ante preguntas de alcance formuladas en la secuencia correcta, mucho antes de que aparezcan herramientas exóticas.
+:::
 
 ## Lo que necesita saber
 
@@ -41,7 +73,7 @@ La verificación y el seguimiento cierran el ciclo. Reproduzca la acción origin
 Trabaje una secuencia modelo de ticket en Windows. La acción que falla es abrir un recurso compartido de archivos por nombre desde una PC de escritorio.
 
 ```
-Evidence sequence
+Secuencia de evidencias
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 192.168.20.25
@@ -61,21 +93,74 @@ Las respuestas de la puerta de enlace descartan fallas de enlace, direccionamien
 | Verificar | Acción original restaurada | Repetir tarea del usuario | Nota de cierre |
 | Documentar | Causa y prevención | Etiquetar, reservar, programar | Acción preventiva |
 
-## Errores comunes
+:::predict Un usuario no puede abrir un recurso compartido por nombre, pero otro sí, y la primera PC puede hacer ping a la dirección del servidor. ¿Cuál es la siguiente prueba decisiva?
+Comprueba la resolución de nombres en la PC afectada y registra el resultado de la consulta, porque el alcance del problema y la conectividad por dirección apuntan a un problema del solucionador del cliente.
+:::
+```oca-lab
+{
+  "id": "ccst-51-ticket-review",
+  "type": "branch",
+  "title": "Elige la siguiente prueba del servicio de asistencia",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Un empleado no puede abrir un recurso compartido de archivos por nombre. Un empleado cercano sí puede. ¿Qué debería establecerse a continuación en el ticket?",
+      "choices": [
+        {
+          "label": "Registra el dispositivo afectado, el error exacto, la hora y los resultados de las pruebas por dirección y por nombre.",
+          "verdict": "best",
+          "outcome": "El alcance y la evidencia permiten distinguir un problema del cliente de una falla del servicio compartido.",
+          "explain": "Que otro usuario pueda trabajar acota el alcance, mientras que las pruebas pareadas identifican la rama que sigue sin resolverse.",
+          "next": "closure"
+        },
+        {
+          "label": "Cierra el ticket porque el empleado cercano puede conectarse.",
+          "verdict": "avoid",
+          "outcome": "La falla del usuario original sigue sin verificarse.",
+          "explain": "Un dispositivo de comparación acota el alcance, pero no restablece la tarea del usuario afectado."
+        }
+      ]
+    },
+    "closure": {
+      "prompt": "Se corrige una configuración del solucionador y ahora el servidor responde por nombre. ¿Qué completa el ticket?",
+      "choices": [
+        {
+          "label": "Ciérralo inmediatamente después de que la consulta tenga éxito.",
+          "verdict": "avoid",
+          "outcome": "Aún no se ha confirmado el flujo de trabajo del recurso compartido.",
+          "explain": "La verificación repite la acción que falló antes del cambio."
+        },
+        {
+          "label": "Pide al usuario que vuelva a abrir el recurso compartido original y registra el resultado y la causa.",
+          "verdict": "best",
+          "outcome": "Se verifica la tarea original y el ticket conserva evidencia útil para el seguimiento.",
+          "explain": "Un ping no sustituye la confirmación de la acción del usuario en la aplicación."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Ejemplo resuelto: documentar una falla de resolución de nombres
+
+Un empleado informa que una carpeta compartida dejó de abrirse después de trasladar su laptop a otro escritorio. El técnico registra el nombre del dispositivo, el punto de pared, la hora y el mensaje exacto; luego comprueba si el problema afecta a otro usuario en el mismo escritorio. La laptop llega a la puerta de enlace y al servidor de archivos por dirección. Una consulta del nombre del servidor no devuelve ningún resultado utilizable. Estas observaciones respaldan la hipótesis de un problema de resolución de nombres en el cliente y hacen menos probables una falla del servicio del servidor y un problema general de la ruta de red. El ticket anota la información del solucionador y el resultado de la prueba, sin incluir secretos. Un técnico autorizado corrige la configuración del solucionador en el cliente. Después, el empleado abre el recurso compartido original por nombre. El ticket registra el resultado y la causa, de modo que un informe posterior pueda compararse sin repetir todas las pruebas iniciales.
+
+:::warning Errores comunes
 - Aceptar el diagnóstico de quien llama como la teoría del ticket.
 - Cambiar tres variables y declarar culpable a cualquiera que coincidió.
 - Cerrar con un ping del técnico sin que la tarea del usuario tenga éxito.
 - Escalar sin pruebas ya ejecutadas ni datos de alcance.
 - Pedir a los usuarios que peguen contraseñas en el texto del ticket.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identificar, alcance, teoría, probar, verificar y documentar es la secuencia central.
 - Las pruebas de alcance dividen las fallas de punto final de las fallas de infraestructura.
 - Las pruebas de descarte binario deben excluir una rama nombrada.
 - Las notas del ticket conservan hipótesis y evidencia.
 - Verifique con la acción original del usuario antes del cierre.
+:::
 
 ## Resumen
 

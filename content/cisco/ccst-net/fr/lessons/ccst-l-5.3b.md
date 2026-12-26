@@ -1,14 +1,52 @@
 ---
 id: ccst-l-5.3b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.3
 lang: fr
-title: "Lire les sorties ping et traceroute comme des preuves"
-summary: "Interpréter les statistiques ping, les valeurs de durée de vie (TTL), les astérisques traceroute et le comportement des sauts pour localiser les pannes et distinguer le filtrage d'une défaillance."
+title: Lire les sorties ping et traceroute comme des preuves
+summary: Interpréter les statistiques ping, les valeurs de durée de vie (TTL), les astérisques traceroute et le comportement des sauts pour localiser
+  les pannes et distinguer le filtrage d'une défaillance.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+  title: tracert (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - tracert
+  - Internet Control Message Protocol (ICMP) Echo Request
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Deux techniciens examinent le même `traceroute`. L'un déclare le troisième saut hors service parce que des astérisques le suivent. L'autre ouvre avec succès l'application de destination une heure plus tard. Les deux sont sûrs d'eux. La lecture des sorties tranche le débat : les sondes `traceroute` ont expiré sur des routeurs intermédiaires susceptibles d'ignorer les messages de diagnostic tout en acheminant le trafic réel plus loin. Les statistiques `ping` donnent la même leçon sous l'angle opposé. Les temps aller-retour, les pourcentages de perte et les valeurs de durée de vie (TTL) forment des phrases probantes. La crédibilité diagnostique au niveau débutant vient de la lecture précise de ces phrases plutôt que d'une réaction à une seule ligne spectaculaire.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,12 +79,12 @@ La rédaction du ticket doit citer les preuves en phrases claires. Le tracé a a
 Exécutez des cercles de ping bornés et un tracé Windows vers un serveur distant. Lisez ligne par ligne les indices TTL et le comportement des sauts.
 
 ```
-Windows bounded tests
+Tests limités sous Windows
 ping -n 20 192.168.20.1
 ping -n 20 10.30.5.25
 tracert -d 10.30.5.25
 
-Linux bounded tests
+Tests limités sous Linux
 ping -c 20 192.168.20.1
 traceroute 10.30.5.25
 ```
@@ -61,21 +99,33 @@ Des échantillons de vingt sondes donnent un contexte de perte que quatre sondes
 | Silence du tracé jusqu'à la fin | Coupure ou filtrage au-delà du dernier saut | Identité d'un unique routeur fautif | Dernier saut répondant numéro 6 |
 | Achèvement complet du tracé | Le chemin IP vers la destination existe | Port du service ouvert | Routage prouvé, test de service distinct |
 
-## Pièges courants
+### Interpréter le silence d’un saut intermédiaire
 
+Les astérisques signalent l’absence de réponse aux sondes. Ils ne démontrent pas directement que le routeur a cessé de transférer le trafic des clients. Lorsqu’un saut ultérieur répond, ces sondes ont franchi le point silencieux et atteint cet autre équipement. Il n’est donc pas justifié de conclure que le saut est hors service. La réponse peut revenir par un autre chemin, et un fournisseur peut également supprimer les messages de diagnostic tout en transférant le trafic normal. La trace exacte renseigne sur les sondes et leurs réponses, pas sur l’itinéraire complet de chaque paquet.
+
+Comparez le résultat à une trace de durée limitée provenant d’un emplacement réputé fiable ou d’un moment ultérieur, si le ticket fait état d’une modification. Indiquez clairement la cible, le mode de sonde et la fenêtre horaire. Si la destination répond et que le service réel fonctionne, les astérisques intermédiaires peuvent correspondre à un comportement normal des règles. Si la destination et le service échouent tous deux après une limite constante, transmettez au responsable de ce chemin les sources, destinations, protocoles et horaires concernés. N’attribuez pas la cause à un routeur précis, sauf si des journaux ou un test contrôlé étayent cette conclusion.
+
+Les statistiques ping doivent aussi être accompagnées du contexte de l’échantillon. Quatre sondes dont une expire donnent une indication approximative ; elles ne démontrent pas une perte persistante. Pour un problème signalé sur une session vocale ou interactive, effectuez un test de durée limitée sur une période utile et consignez le nombre de paquets, la cible, l’heure et la perte. Distinguez les observations sur la joignabilité echo, le comportement des sondes de route et la disponibilité de l’application. Le technicien suivant pourra ainsi tester la couche qui reste incertaine au lieu de répéter une trace spectaculaire mais ambiguë.
+
+:::predict Une trace du bureau montre des réponses jusqu’au saut 4, trois astérisques au saut 5, puis une réponse au saut 6. Les utilisateurs peuvent toujours ouvrir le service de destination. Qu’établit la trace ?
+Elle établit que les sondes ont atteint un saut qui répond au-delà du saut silencieux. Le saut 5 n’est donc pas démontré comme étant à l’origine d’une panne de transfert. Le routeur peut filtrer ou limiter les réponses « time-exceeded », ou les sondes peuvent emprunter des chemins différents. Consignez la séquence des sauts et vérifiez séparément le service réel avant d’attribuer une panne.
+:::
+
+:::warning Pièges courants
 - Déclarer mort un saut intermédiaire en astérisques alors que les sauts suivants répondent.
 - Citer une perte sur trois sondes comme un taux de panne mesuré.
 - Traiter le TTL de réponse comme un compteur exact de sauts sans connaître la valeur initiale.
 - Affirmer la bonne santé d'une application à partir du seul succès de l'écho.
 - Accuser un seul routeur d'opérateur pour un silence final sans tests depuis le côté distant.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les réponses `ping` portent la taille, le temps et le TTL par écho.
 - Les statistiques exigent un contexte de nombre de sondes et de fenêtre temporelle.
 - `traceroute` incrémente le TTL pour exposer les sauts.
 - Les astérisques signifient des sondes sans réponse, et non une panne prouvée.
 - Les cœurs MPLS et les filtres masquent légitimement les réponses de diagnostic.
+:::
 
 ## Résumé
 

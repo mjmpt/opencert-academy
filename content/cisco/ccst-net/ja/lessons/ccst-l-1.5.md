@@ -1,14 +1,74 @@
 ---
 id: ccst-l-1.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: ja
-title: "アプリケーションとプロトコル"
-summary: "TCP、UDP、FTP、SFTP、TFTP、HTTP、HTTPS、DHCP、DNS、ICMP、および NTP を、機能、トランスポート、ポート、信頼性の観点から説明します。"
+title: アプリケーションとプロトコル
+summary: TCP、UDP、FTP、SFTP、TFTP、HTTP、HTTPS、DHCP、DNS、ICMP、および NTP を、機能、トランスポート、ポート、信頼性の観点から説明します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc9110.txt
+  title: HTTP Semantics (RFC 9110)
+  checked: 2026-12-09
+  expect:
+  - Hypertext Transfer Protocol
+  - HTTP semantics
+- url: https://www.rfc-editor.org/rfc/rfc959.txt
+  title: File Transfer Protocol (RFC 959)
+  checked: 2026-12-09
+  expect:
+  - File Transfer Protocol
+  - data connection
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+- url: https://www.rfc-editor.org/rfc/rfc5905.txt
+  title: Network Time Protocol Version 4 (RFC 5905)
+  checked: 2026-12-09
+  expect:
+  - Network Time Protocol
+  - synchronization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるユーザーから、共有ドライブは使えるものの、Web ページの読み込みが遅く、プリンタの時計が数分ずれており、新しいノート PC には `169.254` で始まるアドレスが表示されているとの報告がありました。これら 5 つの症状は一見無関係に見えますが、プロトコル名で整理すると正体が見えてきます。共有ドライブは TCP 上のファイルサービスを使います。Web ページは TCP 上の HTTP を使い、HTTPS として保護されます。時刻のずれは NTP を指しています。`169.254.0.0/16` のアドレスは、DHCP の失敗とローカル自動アドレッシングを示しています。各プロトコルには役割、トランスポートプロトコル、そして一般的なポート番号があります。初級レベルのサポート業務では、どのサービスがどの症状に対応しているかを素早く見分けることが中心になります。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,7 +101,7 @@ ICMP は IP と並んでエラーや診断メッセージを運びます。Echo 
 Windows ノート PC から名前解決、エコー通信、およびアドレス割り当てをテストします。これらの結果によって、DNS、ICMP の処理、および DHCP の状態を切り分けることができます。
 
 ```
-Windows checks
+Windowsの確認
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 printer.local
@@ -63,21 +123,29 @@ w32tm /query /status
 | ICMP | IP に並置 | ポートなし | エラー通知とエコー |
 | NTP | UDP | 123 | 時刻同期 |
 
-## よくある落とし穴
+### 対応済みチケットの確認: 各症状を該当サービスに対応づける
 
+169.254アドレスは、ノートPCが通常のDHCP設定を取得できなかったことを示す有力な手掛かりです。そのため、プリンターやWebブラウザーを直そうとする前に、リンク状態とリースの詳細を確認します。共有ドライブとWebページはTCPベースのアプリケーションプロトコルを使いますが、性能低下の原因はそれぞれ異なる場合があります。ページの表示が遅いだけではTCPの障害とは言えません。プリンターの時刻はNTPの設定または到達性を示唆するため、設定済みの時刻ソースと比較します。ユーザー権限を調べる前に、共有ドライブ名が名前解決され、ファイルサービスの接続先に到達できることを確認します。Webアクセスでは、DNSによる名前検索とHTTPSサービスへの接続を分けて確認します。各確認で対象となるプロトコルとサービスを記録します。プロトコル名は障害の範囲を絞りますが、その境界で観測した結果が必要です。この順序を守れば、無関係な症状を曖昧な「ネットワーク」インシデントにまとめずに済み、次のサポートチームに再現可能な記録を渡せます。
+
+:::predict 新しいノートPCのアドレスは169.254で、プリンターの時計はずれており、ページの表示が遅いと報告されています。どの症状を最初に調べるべきですか。また、その理由は何ですか。
+まずノートPCのDHCPリースとリンクの証拠を確認します。169.254.0.0/16は、通常の設定を取得できなかった後にローカルで自動設定されたアドレスを示すためです。プリンターの時刻はNTPと別に照合し、Webの名前検索とHTTPS接続の時間も分けて調べます。三つを一つの障害として扱ってはいけません。
+:::
+
+:::warning よくある落とし穴
 - SFTP と FTPS を混同したり、FTP が通信を暗号化すると思い込んだりすること。
 - ICMP をポート番号を持つ TCP や UDP のサービスとして扱ってしまうこと。
 - `169.254` のアドレスをインターネットへルーティング可能なアドレスと呼んでしまうこと。
 - 時刻のずれが原因の証明書エラーについて、Web サーバー側の障害とみなしてしまうこと。
 - IP 宛ての ping も失敗しているのに、ping の失敗を DNS の故障の証拠として読んでしまうこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - TCP は信頼性と順序保証があり、UDP はコネクションレスで低オーバーヘッドである。
 - FTP は平文の TCP ファイル転送、SFTP はポート 22 上の SSH ファイル転送、TFTP は UDP ポート 69 である。
 - HTTP のポート 80 は平文であり、HTTPS のポート 443 は TLS を追加する。
 - DHCP はアドレス情報を供給し、DNS は名前解決を提供し、ICMP はエラーとエコーを提供し、NTP は時刻を提供する。
 - ポート番号 53、67 と 68、69、80、123、443、および 22 を確実に暗記しておく。
+:::
 
 ## まとめ
 

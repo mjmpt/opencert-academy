@@ -1,14 +1,46 @@
 ---
 id: ccst-l-2.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.3
 lang: fr
-title: "Adresses IPv6 et formats de préfixe"
-summary: "Identifier les types d'adresses et formats de préfixe IPv6, incluant la compression, la portée lien local, le bouclage, l'unicast global et l'autoconfiguration."
+title: Adresses IPv6 et formats de préfixe
+summary: Identifier les types d'adresses et formats de préfixe IPv6, incluant la compression, la portée lien local, le bouclage, l'unicast global
+  et l'autoconfiguration.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8200.txt
+  title: Internet Protocol Version 6 Specification (RFC 8200)
+  checked: 2026-12-09
+  expect:
+  - Internet Protocol Version 6
+  - IPv6 header
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+- url: https://www.rfc-editor.org/rfc/rfc4862.txt
+  title: IPv6 Stateless Address Autoconfiguration (RFC 4862)
+  checked: 2026-12-09
+  expect:
+  - Stateless Address Autoconfiguration
+  - IPv6 addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un ordinateur portable moderne affiche deux adresses sur une même interface : une longue adresse hexadécimale commençant par `2400` et une adresse plus courte débutant par `fe80`. Un technicien débutant qualifie la seconde d'invalide parce qu'elle ne ressemble pas aux adresses mémorisées d'IPv4. Toutes deux sont valides. L'une est une adresse unicast globale routée à travers les réseaux. L'autre est une adresse lien local (link-local), utilisable uniquement sur le lien local et associée à la découverte des voisins (Neighbor Discovery). IPv6 supprime le NAT de l'architecture courante, étend l'espace d'adressage au-delà de l'épuisement et écrit les adresses sous une forme hexadécimale étendue qui récompense la maîtrise des règles de compression.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,17 +73,17 @@ Les hôtes double pile (dual stack) exécutent IPv4 et IPv6 ensemble. Les préf�
 Inspectez les portées IPv6 sous Linux, puis prouvez la livraison lien local vers la passerelle voisine. Windows affiche les mêmes portées dans la sortie d'`ipconfig`.
 
 ```
-Linux IPv6 checks
+Vérifications IPv6 Linux
 ip -6 address show
 ip -6 route show
 ip -6 neighbor show
 
-Windows IPv6 check
+Vérification IPv6 Windows
 ipconfig
 
-Example global address
+Exemple d’adresse globale
 2400:cb00:2048:1:8d3:1ff:fe4e:5a7b /64
-Default route via fe80 link local next hop
+Route par défaut via le prochain saut local au lien fe80
 ```
 
 Une adresse globale commençant par `2400` se situe dans l'espace unicast global et est routable. Le prochain saut `fe80` est lien local, ce qui est correct pour un premier saut sur le LAN. Le cache de voisins doit lister l'adresse MAC de la passerelle en regard de cette entrée lien local une fois le trafic échangé. Un `ping` vers une adresse globale par nom teste les données DNS AAAA ainsi que la découverte. Les modes de panne se séparent nettement : aucune adresse globale suggère une panne d'annonce ou d'attribution, une adresse globale sans route suggère une panne de passerelle, et un voisin résolu sans réponse suggère une panne de lien ou de pare-feu.
@@ -64,21 +96,25 @@ Une adresse globale commençant par `2400` se situe dans l'espace unicast global
 | Multicast | `ff00::/8` | Livraison de groupe | Découverte et services |
 | Local unique (ULA) | `fc00::/7` | Une organisation | Adressage de type privé |
 
-## Pièges courants
+:::predict Constat : l’ordinateur portable possède une adresse unicast globale et une adresse locale au lien fe80 sur la même interface. Quelle adresse peut servir à communiquer avec un voisin sur le lien local, et pourquoi fe80 n’est-elle pas invalide ?
+L’adresse fe80 est valide pour les communications sur le lien local et la découverte des voisins. Sa portée s’arrête à ce lien : ce n’est donc pas l’adresse à utiliser pour une destination accessible par un routeur. L’adresse unicast globale peut servir aux communications routées si le préfixe et la route le permettent. Consignez les deux adresses avec leur portée au lieu de supprimer l’adresse locale au lien comme s’il s’agissait d’un doublon.
+:::
 
+:::warning Pièges courants
 - Utiliser le double deux-points (`::`) deux fois dans une même adresse.
 - Traiter les adresses lien local `fe80` comme des erreurs. Chaque interface en possède une.
 - Chercher une adresse de diffusion (broadcast) dans les paramètres IPv6. IPv6 utilise le multicast à la place.
 - Bloquer tout le trafic ICMPv6 sur un pare-feu et casser Neighbor Discovery.
 - Confondre le préfixe de documentation `2001:db8::/32` avec une allocation de production.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - IPv6 compte 128 bits répartis en huit groupes hexadécimaux.
 - Le double deux-points ne peut apparaître qu'une fois et compresse des groupes de zéros.
 - Le lien local `fe80::/10` est automatique sur chaque interface.
 - SLAAC construit des adresses globales à partir des annonces de routeur (Router Advertisements).
 - Neighbor Discovery remplace ARP et s'appuie sur ICMPv6.
+:::
 
 ## Résumé
 

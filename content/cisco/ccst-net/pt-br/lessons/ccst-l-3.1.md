@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.1
 lang: pt-br
-title: "Cabos e conectores de LAN"
-summary: "Identifique cabeamento de fibra, par trançado de cobre e coaxial, além de conectores RJ-45, RJ-11 e tipos comuns de conectores de fibra usados em redes locais."
+title: Cabos e conectores de LAN
+summary: Identifique cabeamento de fibra, par trançado de cobre e coaxial, além de conectores RJ-45, RJ-11 e tipos comuns de conectores de fibra
+  usados em redes locais.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma reforma de sala de aula deixa uma caixa de cabos misturados sobre a mesa. Algumas pontas travam em portas de notebook com oito contatos de mola. Alguns plugues mais finos encaixam apenas nas antigas tomadas de telefone na parede. Alguns cabos grossos com colares tipo baioneta ficam ao lado de cordões de fibra amarelos com pequenos conectores quadrados nas pontas. Os alunos precisam separar Ethernet de cobre, fiação telefônica, cabeamento coaxial de televisão e fibra óptica pelo visual antes que qualquer diagnóstico comece. Identificar cabos é uma habilidade física. O cabo errado na mão certa gera falhas que parecem exatamente falhas de rede, desde enlace inativo até tráfego em apenas um sentido.
+:::
 
 ## O que você precisa saber
 
@@ -41,18 +73,18 @@ A etiquetagem de cabos é uma habilidade de suporte disfarçada de organização
 Separe os cabos por conector e teste o lance Ethernet pela velocidade negociada. A velocidade da interface cai de gigabit para 100 Mbit/s quando um par está danificado em sinalizações mais antigas, uma pista explicada abaixo dos comandos.
 
 ```
-Windows negotiated speed check
+Verificar velocidade negociada no Windows
 netsh interface show interface
 
-Linux link check
+Verificar link no Linux
 ip link show
 cat /sys/class/net/eth0/speed
 
-Cable sorting notes
-RJ-45: eight contacts, wider plug
-RJ-11: four or six contacts, narrower plug
-LC fibre: small square clip connector
-SC fibre: larger square connector
+Notas para identificar cabos
+RJ-45: oito contatos, conector mais largo
+RJ-11: quatro ou seis contatos, conector mais estreito
+Fibra LC: conector pequeno com trava quadrada
+Fibra SC: conector quadrado maior
 ```
 
 A saída do `ip link` inclui o estado do enlace e frequentemente detalhes negociados na linha do terminal. O arquivo `speed` no sysfs informa diretamente a taxa negociada em sistemas Linux que o expõem. Uma queda de 1000 para 100 em uma porta gigabit conhecida aponta para dano em um par, terminação ruim ou cabo limitado a categorias mais antigas. Cabos de fibra são separados pelo formato do conector antes de qualquer decisão de pareamento. O veredito da camada física vem primeiro porque toda camada superior herda seus defeitos.
@@ -65,21 +97,70 @@ A saída do `ip link` inclui o estado do enlace e frequentemente detalhes negoci
 | Fibra multimodo LC ou SC | Capa frequentemente de cor clara | Backbone interno do prédio | Correspondência de modo e conector |
 | Fibra monomodo | Núcleo estreito, capa frequentemente amarela | Enlaces de campus e provedores | Exige equipamento padrão laser |
 
-## Armadilhas comuns
+:::predict Evidência: o cabo da sala de aula encaixa em uma tomada de dados, mas o dispositivo final indica que o link está inativo. O cabo tem um conector modular estreito, semelhante ao de telefone. Qual é a próxima verificação mais segura?
+Leia as identificações da porta e do cabo e, em seguida, use um testador de cabos adequado ou um cabo de conexão Ethernet correto e conhecido como funcional. O encaixe físico do conector não comprova que os contatos correspondem aos pares Ethernet. Não force nem reutilize o cabo telefônico na porta de dados. Se um cabo conhecido como funcional restabelecer o link, registre o problema e retire o cabo incompatível. Caso contrário, continue verificando o estado da porta e o restante do caminho físico.
+:::
+```oca-lab
+{
+  "id": "ccst-31-cable-triage-v1",
+  "type": "branch",
+  "title": "Rastreie a falha do link na sala de aula",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "Um dispositivo final na sala de aula está sem link, e o cabo instalado tem um conector de telefone. Qual é a primeira ação segura?",
+      "choices": [
+        {
+          "label": "Confira as identificações e teste com o cabo Ethernet correto.",
+          "verdict": "best",
+          "outcome": "O técnico consegue identificar com segurança um cabo incompatível.",
+          "explain": "O encaixe físico, por si só, não confirma a fiação Ethernet correta.",
+          "next": "result"
+        },
+        {
+          "label": "Empurre o conector com mais força até travar na tomada.",
+          "verdict": "avoid",
+          "outcome": "A porta ou o conector pode ser danificado.",
+          "explain": "Forçar o conector não corrige a incompatibilidade."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "Um cabo de conexão Ethernet conhecido como funcional restabeleceu o link. O que deve constar no chamado?",
+      "choices": [
+        {
+          "label": "Registre que o cabo era incompatível e substitua-o pelo cabo correto.",
+          "verdict": "best",
+          "outcome": "A causa física foi documentada e corrigida.",
+          "explain": "A substituição bem-sucedida associa o sintoma ao cabo original."
+        },
+        {
+          "label": "Troque o switch porque o link original estava inativo.",
+          "verdict": "avoid",
+          "outcome": "O equipamento de comutação pode ser trocado sem que haja uma causa identificada.",
+          "explain": "O cabo conhecido como funcional restabeleceu o link, identificando o cabo original como problema."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Forçar um plugue telefônico RJ-11 em uma tomada de dados só porque ele encaixa.
 - Presumir que um enlace gigabit de quatro pares opera em velocidade máxima com um par danificado.
 - Ultrapassar 100 metros de par trançado sem um dispositivo ativo ou fibra.
 - Misturar fibra monomodo com equipamento multimodo em qualquer uma das pontas.
 - Tocar as faces dos conectores de fibra e depois culpar a outra ponta pela perda de sinal.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - RJ-45 atende a patch cords Ethernet com oito contatos.
 - RJ-11 atende a linhas telefônicas e deve ficar fora das tomadas de dados.
 - Coaxial atende a redes de televisão e rádio, não a pontos Ethernet modernos.
 - Multimodo atende a lances curtos. Monomodo atende a lances longos.
 - Cabo direto serve para host para switch. Auto MDIX trata os antigos casos de crossover.
+:::
 
 ## Resumo
 

@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.3
 lang: pt-br
-title: "Endereços IPv6 e formatos de prefixo"
-summary: "Identifique tipos de endereços IPv6 e formatos de prefixo, incluindo compressão, escopo link-local, loopback, unicast global e autoconfiguração."
+title: Endereços IPv6 e formatos de prefixo
+summary: Identifique tipos de endereços IPv6 e formatos de prefixo, incluindo compressão, escopo link-local, loopback, unicast global e autoconfiguração.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8200.txt
+  title: Internet Protocol Version 6 Specification (RFC 8200)
+  checked: 2026-12-09
+  expect:
+  - Internet Protocol Version 6
+  - IPv6 header
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+- url: https://www.rfc-editor.org/rfc/rfc4862.txt
+  title: IPv6 Stateless Address Autoconfiguration (RFC 4862)
+  checked: 2026-12-09
+  expect:
+  - Stateless Address Autoconfiguration
+  - IPv6 addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um notebook moderno mostra dois endereços em uma interface: um endereço hexadecimal longo começando com 2400 e um endereço mais curto começando com fe80. Um técnico júnior chama o segundo de inválido porque ele não se parece com os endereços memorizados do IPv4. Ambos são válidos. Um é um endereço unicast global roteado entre redes. O outro é link-local, utilizável apenas no enlace local e pareado com descoberta de vizinhos (Neighbor Discovery). O IPv6 remove o NAT do projeto normal, expande o espaço de endereços além de qualquer contagem prática e escreve endereços em uma forma hexadecimal mais ampla que recompensa o entendimento das regras de compressão.
+:::
 
 ## O que você precisa saber
 
@@ -41,17 +72,17 @@ Hosts dual stack executam IPv4 e IPv6 juntos. Preferências Happy Eyeballs em re
 Inspecione os escopos IPv6 no Linux e depois comprove a entrega link-local até o vizinho gateway. O Windows mostra os mesmos escopos dentro da saída do ipconfig.
 
 ```
-Linux IPv6 checks
+Verificações IPv6 no Linux
 ip -6 address show
 ip -6 route show
 ip -6 neighbor show
 
-Windows IPv6 check
+Verificação IPv6 no Windows
 ipconfig
 
-Example global address
+Exemplo de endereço global
 2400:cb00:2048:1:8d3:1ff:fe4e:5a7b /64
-Default route via fe80 link local next hop
+Rota padrão via próximo salto link-local fe80
 ```
 
 Um endereço global começando com 2400 fica no espaço unicast global e é roteável. O próximo salto fe80 é link-local, o que está correto para um primeiro salto na LAN. O cache de vizinhos deve listar o endereço MAC do gateway associado a essa entrada link-local depois que o tráfego fluir. Fazer ping em um endereço global por nome testa dados DNS AAAA mais a descoberta. Modos de falha se separam com clareza: nenhum endereço global sugere falhas de anúncio ou atribuição, um endereço global sem rota sugere falhas de gateway e um vizinho resolvido sem resposta sugere falhas de enlace ou firewall.
@@ -64,21 +95,25 @@ Um endereço global começando com 2400 fica no espaço unicast global e é rote
 | Multicast | ff00::/8 | Entrega em grupo | Descoberta e serviços |
 | Local único (Unique local) | fc00::/7 | Uma organização | Endereçamento estilo privado |
 
-## Armadilhas comuns
+:::predict Evidência: o notebook tem um endereço unicast global e um endereço local de link fe80 na mesma interface. Qual endereço pode permitir a comunicação com um dispositivo vizinho no link local e por que fe80 não é inválido?
+O endereço fe80 é válido para comunicação no link local e descoberta de dispositivos vizinhos. Seu escopo termina nesse link, então ele não é o endereço usado para alcançar um destino por meio de um roteador. O endereço unicast global pode ser usado para comunicação roteada quando o prefixo e a rota permitem. Registre os dois endereços com seus escopos em vez de remover o endereço local de link como se fosse duplicado.
+:::
 
+:::warning Armadilhas comuns
 - Usar dois pontos duplos duas vezes em um único endereço.
 - Tratar endereços link-local fe80 como erros. Toda interface tem um.
 - Procurar um endereço de broadcast nas configurações IPv6. O IPv6 usa multicast no lugar.
 - Bloquear todo ICMPv6 em um firewall e quebrar a descoberta de vizinhos.
 - Confundir o prefixo de documentação 2001:db8::/32 com uma alocação de produção.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - O IPv6 tem 128 bits em oito grupos hexadecimais.
 - Dois pontos duplos podem aparecer uma vez e comprimem grupos de zeros.
 - Link-local fe80::/10 é automático em toda interface.
 - SLAAC constrói endereços globais a partir de anúncios de roteador.
 - A descoberta de vizinhos substitui o ARP e usa ICMPv6.
+:::
 
 ## Resumo
 

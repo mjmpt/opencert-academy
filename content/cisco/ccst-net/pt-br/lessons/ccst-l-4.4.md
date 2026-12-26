@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.4
 lang: pt-br
-title: "Conceitos básicos de roteamento"
-summary: "Explique gateways padrão, entrega local versus remota e switches de camada 2 versus camada 3 no roteamento básico."
+title: Conceitos básicos de roteamento
+summary: Explique gateways padrão, entrega local versus remota e switches de camada 2 versus camada 3 no roteamento básico.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um atendente muda um notebook do térreo para uma mesa no primeiro andar. O cabo é mais longo, o ponto de parede é novo e o atendente telefona dizendo que a internet ainda funciona, mas o servidor de arquivos da equipe não. O servidor de arquivos fica na sub-rede do térreo. A nova mesa fica em uma sub-rede do primeiro andar cujo gateway é um switch de camada 3 para um setor legado. Metade da história é endereçamento. A outra metade é camada do dispositivo. O roteamento decide entre redes. A comutação decide dentro de uma. O exame cobra essa frase em muitos disfarces.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +72,7 @@ A escolha acompanha escala e política. Locais pequenos roteiam em um roteador o
 Comprove a entrega local versus remota a partir de um PC Windows. Faça ping em uma impressora da mesma sub-rede, no gateway e em um servidor de escritório remoto pelo endereço.
 
 ```
-Windows delivery tests
+Testes de entrega no Windows
 ipconfig
 ping 192.168.20.50
 ping 192.168.20.1
@@ -58,21 +89,25 @@ Uma resposta da impressora comprova entrega local sem roteador. Uma resposta do 
 | Gateway responde, remoto silencioso | Pacote sai corretamente | Dispositivos do caminho além do primeiro salto | Rota, firewall, túnel ou LAN distante |
 | Local funciona durante queda de roteador | Nenhum gateway no caminho | Nenhum para esse fluxo | Comportamento esperado, use como evidência |
 
-## Armadilhas comuns
+:::predict Um notebook acessa a impressora 192.168.20.50 e o gateway 192.168.20.1, mas o servidor remoto 10.30.5.25 não responde. Qual função de rede deve ser investigada em seguida?
+Há evidências de que a comutação local e o primeiro salto funcionam. Por isso, investigue com o engenheiro de rede o caminho roteado, as políticas e a rota de retorno.
+:::
 
+:::warning Armadilhas comuns
 - Enviar tráfego da mesma sub-rede para o gateway em explicações.
 - Tratar um endereço IP de gerenciamento de switch como gateway de hosts.
 - Esquecer rotas de retorno quando testes de saída têm sucesso.
 - Ler tabelas de roteamento de cima para baixo em vez de prefixo mais longo primeiro.
 - Culpar o cabo da mesa movida quando apenas o endereçamento remoto mudou.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - A comparação de máscara decide local versus remoto por pacote.
 - O gateway padrão recebe quadros para destinos remotos.
 - A correspondência pelo prefixo mais longo escolhe a rota.
 - Switches de camada 2 encaminham quadros dentro de VLANs.
 - Switches de camada 3 roteiam entre VLANs e sub-redes.
+:::
 
 ## Resumo
 

@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.1
 lang: es
-title: "Interpretación de las luces de estado de dispositivos Cisco"
-summary: "Identifique los colores y patrones de las luces de estado en dispositivos Cisco y explique cuándo debe informarse cada indicación a un ingeniero."
+title: Interpretación de las luces de estado de dispositivos Cisco
+summary: Identifique los colores y patrones de las luces de estado en dispositivos Cisco y explique cuándo debe informarse cada indicación a un
+  ingeniero.
+origin: ai-draft
+sources:
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un ingeniero llama a un contacto en el sitio y hace una pregunta sencilla: describa las luces del switch sin abrir el armario. El contacto informa una luz verde, una luz ámbar parpadeando y un puerto apagado junto a una PC ocupada. En un minuto las posibilidades se reducen a un dispositivo sano con una falla de puerto, un dispositivo iniciando o una pila con fallas. Las luces de estado son el lenguaje del panel frontal del hardware de red. El personal de nivel inicial transmite evidencia útil hacia arriba solo cuando el color, el patrón y la temporalidad se describen con precisión. Los informes vagos desperdician la visita del ingeniero que unas luces precisas habrían enfocado.
+:::
 
 ## Lo que necesita saber
 
@@ -41,13 +73,13 @@ La lógica de escenarios relaciona las luces con las capas. Luz de enlace encend
 Un contacto en el sitio fotografía el panel frontal del switch. Los usuarios informan un escritorio caído. El ingeniero pide PWR, SYS y las etiquetas de los puertos afectados en ese orden.
 
 ```
-Front panel reading pattern
-PWR steady green: supply feed present
-SYS steady green: boot completed, system healthy
-Port 12 steady green: link up to desk PC
-Port 13 dark: no link at switch
-Port 13 desk PC shows no cable icon
-Action: check patch cord seating, then wall plate, then in wall run
+Patrón de lectura del panel frontal
+PWR verde fijo: hay alimentación
+SYS verde fijo: arranque completo y sistema en buen estado
+Puerto 12 verde fijo: enlace activo con la computadora de escritorio
+Puerto 13 apagado: no hay enlace en el conmutador
+La computadora de escritorio del puerto 13 no muestra el icono de cable
+Acción: comprobar primero la conexión del cable de interconexión, luego la placa de pared y después el cableado interno
 ```
 
 Alimentación más sistema en verde descartan el dispositivo en sí. El puerto 12 verde demuestra el funcionamiento del switch para un vecino. El puerto 13 apagado en ambos extremos localiza la falla en la ruta del puerto: cable de conexión, toma de pared, tendido horizontal o cruce en el panel de parcheo. Ningún comando IP puede reparar un enlace apagado. Sigue una prueba con cable de conexión de reemplazo. Si el enlace vuelve, el cable antiguo se embolsa y etiqueta. Si sigue apagado, se prueba el tendido y se revisa la configuración del puerto del switch con el ingeniero.
@@ -60,21 +92,70 @@ Alimentación más sistema en verde descartan el dispositivo en sí. El puerto 1
 | Puerto ámbar | Falla o estado bloqueado | Errores o estado de aprendizaje | Informar etiqueta y patrón |
 | Puerto apagado | Sin enlace | No aplica | Revisar cable y energía del par |
 
-## Errores comunes
+:::predict Los indicadores PWR y SYS del switch están encendidos en verde fijo, el puerto 12 parpadea en verde y la aplicación del usuario sigue agotando el tiempo de espera. ¿En qué debería centrarse la siguiente comprobación?
+El puerto tiene enlace y actividad, así que registra el error de la aplicación y prueba la ruta por encima del enlace físico.
+:::
+```oca-lab
+{
+  "id": "ccst-41-light-review",
+  "type": "branch",
+  "title": "Lee los indicadores del switch",
+  "start": "power",
+  "nodes": {
+    "power": {
+      "prompt": "Después del arranque, PWR está verde, SYS está verde y un puerto de escritorio está apagado tanto en el switch como en la PC. ¿Qué debería informar primero la persona de contacto del sitio?",
+      "choices": [
+        {
+          "label": "Informa la etiqueta del puerto y comprueba que el cable de conexión esté bien insertado en ambos extremos.",
+          "verdict": "best",
+          "outcome": "El dispositivo parece estar en buen estado y se ha aislado para revisar la ruta del enlace apagado.",
+          "explain": "Un puerto apagado indica que no hay enlace. La etiqueta exacta y el estado del cable orientan la siguiente comprobación física.",
+          "next": "timing"
+        },
+        {
+          "label": "Cambia la dirección y la puerta de enlace de la PC.",
+          "verdict": "avoid",
+          "outcome": "El enlace sigue caído y el cambio de dirección añade variables que no vienen al caso.",
+          "explain": "La configuración de direcciones no puede restablecer un enlace físico que está apagado en ambos extremos."
+        }
+      ]
+    },
+    "timing": {
+      "prompt": "Un indicador SYS estaba ámbar durante el arranque y ahora está verde fijo. ¿Qué debería decir el ticket?",
+      "choices": [
+        {
+          "label": "Informa de una falla del sistema persistente basándote únicamente en el color durante el arranque.",
+          "verdict": "avoid",
+          "outcome": "El informe describe un estado que ya no está presente.",
+          "explain": "El estado actual en verde fijo y el momento en que ocurrió cambian la interpretación."
+        },
+        {
+          "label": "Registra el estado ámbar durante el arranque y el estado verde actual, junto con el tiempo transcurrido.",
+          "verdict": "best",
+          "outcome": "Así, el ingeniero puede distinguir una transición normal de arranque de una indicación persistente.",
+          "explain": "El color, la etiqueta, el patrón y el momento hacen que la observación sea útil en distintos modelos."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Informar un color sin la etiqueta junto a la luz.
 - Suponer que el ámbar siempre significa falla durante los primeros minutos de arranque.
 - Abrir equipos energizados para inspeccionar placas.
 - Desconectar cables de apilamiento durante un ordenamiento estético.
 - Perseguir ajustes IP mientras el puerto del switch no muestra enlace.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Verde fijo suele significar enlace o sistema saludable.
 - Verde parpadeante suele significar actividad.
 - Ámbar señala estados de falla, bloqueo o error según la leyenda del modelo.
 - Puerto apagado significa sin enlace hasta demostrar lo contrario.
 - Informe dispositivo, etiqueta, color, patrón y temporalidad.
+:::
 
 ## Resumen
 

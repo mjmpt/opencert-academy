@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.3
 lang: ja
-title: "IPv6 アドレスとプレフィックス形式"
-summary: "省略表記、リンクローカルスコープ、ループバック、グローバルユニキャスト、自動設定を含む IPv6 アドレスの種類とプレフィックス形式を識別します。"
+title: IPv6 アドレスとプレフィックス形式
+summary: 省略表記、リンクローカルスコープ、ループバック、グローバルユニキャスト、自動設定を含む IPv6 アドレスの種類とプレフィックス形式を識別します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8200.txt
+  title: Internet Protocol Version 6 Specification (RFC 8200)
+  checked: 2026-12-09
+  expect:
+  - Internet Protocol Version 6
+  - IPv6 header
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+- url: https://www.rfc-editor.org/rfc/rfc4862.txt
+  title: IPv6 Stateless Address Autoconfiguration (RFC 4862)
+  checked: 2026-12-09
+  expect:
+  - Stateless Address Autoconfiguration
+  - IPv6 addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 最新のノート PC の 1 つのインターフェイスに 2 つのアドレスが表示されています。2400 で始まる長い 16 進数アドレスと、fe80 で始まる短いアドレスです。後輩の技術者は、IPv4 で覚えたアドレスの見た目と異なるため、2 つ目のアドレスは無効だと言いました。しかしどちらも有効です。1 つ目はネットワークを越えてルーティングされるグローバルユニキャストアドレスです。もう 1 つはリンクローカルアドレスであり、ローカルリンク上でのみ使用可能で、近隣探索 (Neighbor Discovery) と組み合わせて機能します。IPv6 は通常の設計から NAT を排除し、数えきれないほどのアドレス空間へと拡張しており、省略ルールを理解するとより扱いやすくなる幅広い 16 進数形式でアドレスを記述します。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,17 +72,17 @@ IPv6 アドレスは 128 ビットであり、`2001:0db8:0000:0000:0000:ff00:004
 Linux 上で IPv6 スコープを検査し、ゲートウェイネイバーへのリンクローカル配信を証明します。Windows でも `ipconfig` の出力内に同じスコープが表示されます。
 
 ```
-Linux IPv6 checks
+LinuxのIPv6確認
 ip -6 address show
 ip -6 route show
 ip -6 neighbor show
 
-Windows IPv6 check
+WindowsのIPv6確認
 ipconfig
 
-Example global address
+グローバルアドレスの例
 2400:cb00:2048:1:8d3:1ff:fe4e:5a7b /64
-Default route via fe80 link local next hop
+リンクローカルの次ホップfe80を経由するデフォルトルート
 ```
 
 2400 で始まるグローバルアドレスはグローバルユニキャスト空間に位置し、ルーティング可能です。fe80 のネクストホップはリンクローカルであり、LAN 上のファーストホップとして正しい状態です。トラフィックが流れた後、ネイバーキャッシュにはそのリンクローカルエントリに対応付けられたゲートウェイの MAC アドレスが表示されるはずです。グローバルアドレスへの名前による ping は、DNS の AAAA レコードと近隣探索の両方をテストします。障害モードは明確に切り分けられます。グローバルアドレスがない場合は広告または割り当ての障害、グローバルアドレスはあるがルートがない場合はゲートウェイの障害、ネイバーは解決されているのに応答がない場合はリンクまたはファイアウォールの障害を示唆します。
@@ -64,21 +95,25 @@ Default route via fe80 link local next hop
 | マルチキャスト | ff00::/8 | グループ配信 | 近隣探索と各種サービス |
 | ユニークローカル | fc00::/7 | 単一組織内 | プライベート形式のアドレッシング |
 
-## よくある落とし穴
+:::predict 根拠：ノートPCの同じインターフェースに、グローバルユニキャストアドレスとfe80のリンクローカルアドレスがあります。ローカルリンク上の隣接機器との通信に使えるアドレスはどれですか。また、fe80が無効ではない理由は何ですか？
+fe80アドレスは、ローカルリンク上の通信と近隣探索に有効です。その適用範囲はそのリンク内に限られるため、ルーター経由で到達する宛先には使いません。プレフィックスと経路が許せば、グローバルユニキャストアドレスをルーティング通信に使用できます。リンクローカルアドレスを重複として削除せず、適用範囲とともに両方のアドレスを記録してください。
+:::
 
+:::warning よくある落とし穴
 - 1 つのアドレス内で二重コロン (`::`) を 2 回使用すること。
 - `fe80` リンクローカルアドレスをエラーとみなすこと。すべてのインターフェイスがこれを持っています。
 - IPv6 設定からブロードキャストアドレスを探してしまうこと。IPv6 は代わりにマルチキャストを使用します。
 - ファイアウォールですべての ICMPv6 をブロックし、近隣探索を壊してしまうこと。
 - ドキュメント用プレフィックス `2001:db8::/32` を本番用の割り当てと混同すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - IPv6 は 8 つの 16 進数グループで表される 128 ビットである。
 - 二重コロンは 1 回だけ使用でき、連続するゼロのグループを省略する。
 - リンクローカル `fe80::/10` はすべてのインターフェイスで自動的に設定される。
 - SLAAC はルータ広告からグローバルアドレスを構築する。
 - 近隣探索は ARP を置き換えるものであり、ICMPv6 を使用する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.3
 lang: zh-hans
-title: "网络上的终端设备"
-summary: "按角色与支持需求描述网络终端设备，包括 IoT 设备、计算机、移动设备、IP 电话、打印机和服务器。"
+title: 网络上的终端设备
+summary: 按角色与支持需求描述网络终端设备，包括 IoT 设备、计算机、移动设备、IP 电话、打印机和服务器。
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一份设施报障工单列出了四件事：一个停止上报数据的门禁刷卡器、一台从打印队列里消失的打印机、一部没有拨号音的桌面电话，以及一台磁盘损坏的服务器。四台设备、同一个交换机配线间、四条完全不同的支持路径。计算机用于浏览和计算；电话传输语音；打印机接收打印任务；服务器承载共享服务；物联网 (IoT) 设备则以极简接口完成感知与上报。准确识别终端类型，能告诉技术人员需要准备哪些凭据、协议和备件。盲目猜测只会浪费现场时间，因为一台打印机根本无法通过它压根没有的浏览器管理会话来重启。
+:::
 
 ## 核心知识
 
@@ -41,18 +73,18 @@ IP 电话是通过 LAN 或 WAN 向呼叫控制系统注册的语音终端。它�
 在一台 Windows 管理 PC 上利用 ARP 缓存盘点某个交换机网段内的终端，然后按端口行为将每个地址匹配到设备类别。
 
 ```
-Windows neighbour inventory
+Windows 邻居清单
 arp -a
 ipconfig
 
-Linux neighbour inventory
+Linux 邻居清单
 ip neighbor show
 ip address show
 
-Service guesses by port behaviour
-Port 443 admin page: printer or phone candidate
-Port 22 open with banner: server or IoT candidate
-Port 5060 or 5061 activity: IP phone system candidate
+根据端口行为推测服务
+端口 443 管理页面：可能是打印机或电话
+端口 22 已开放且显示标识：可能是服务器或物联网设备
+端口 5060 或 5061 有活动：可能是 IP 电话系统
 ```
 
 ARP 或邻居缓存会列出所有实际在链路上通信过的地址，包括用户常常忘记提及的打印机和 IP 电话。打印机上的 Web 管理页面比在昏暗机柜里找资产标签更快确认身份。电话系统会通过注册流量和专用呼叫控制设置暴露自己。服务器则通过 DNS 名称和开放服务端口体现角色。遵循“先盘点、再替换、最后改配置”的顺序，可以避免把好端端的硬件当成坏掉的网线去更换。
@@ -66,21 +98,25 @@ ARP 或邻居缓存会列出所有实际在链路上通信过的地址，包括�
 | IP 电话 | 语音通话 | 注册状态与语音 VLAN | 无拨号音或通话质量差 |
 | IoT 设备 | 感知、控制、上报 | 厂商控制台与资产清单 | 功能单一，异常时段规律 |
 
-## 常见误区
+:::predict 证据：同一交换机机柜收到四项报告：门禁读卡器停止上报，打印机从队列中消失，电话没有拨号音，服务器报告磁盘故障。技术员应将其视为同一次网络中断吗？
+不应如此。这些症状涉及不同的终端角色和支持路径。检查门禁读卡器的可达性以及负责人或供应商支持路径；将打印队列或后台打印程序的问题与打印机设备本身区分开；核实电话的电源和注册路径；并遵循服务器存储故障处理流程。在宣布为共同网络故障之前，先确认这些设备以外的用户是否也受影响。记录每台设备的标识、地址、位置和影响范围。
+:::
 
+:::warning 常见误区
 - 把打印机当作具有通用登录界面的小型电脑来排查。
 - 忽视 IoT 资产盘点，直到未知设备引发安全或网络事故。
 - 全楼呼叫控制注册已经失败时，还在单独调试某一部话机。
 - 让 DHCP 每晚给打印机更换地址，而不配置地址保留。
 - 测试网络时没有指明具体是哪一类终端失败。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 计算机和移动设备服务于个人，服务器服务于全体用户。
 - 打印机主要看打印队列和管理网页，IP 电话主要看注册状态。
 - IoT 设备需要清晰的资产清单、责任人和更新路径。
 - 终端记录应将地址、端口和责任人关联起来，便于定位重复故障。
 - 故障影响范围往往在拿出工具之前就已揭示了设备类别。
+:::
 
 ## 总结
 

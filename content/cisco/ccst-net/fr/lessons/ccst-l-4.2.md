@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.2
 lang: fr
-title: "Câblage à partir d'un schéma réseau"
-summary: "Utiliser un schéma réseau fourni pour raccorder les cordons de brassage entre switches et routeurs dans de petites topologies, incluant l'alimentation et l'organisation en baie."
+title: Câblage à partir d'un schéma réseau
+summary: Utiliser un schéma réseau fourni pour raccorder les cordons de brassage entre switches et routeurs dans de petites topologies, incluant
+  l'alimentation et l'organisation en baie.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un ingénieur glisse un schéma d'une page sur le bureau. Deux switches d'accès, un routeur, deux panneaux de brassage et une rangée de prises murales étiquetées doivent former un petit réseau fonctionnel avant l'arrivée du personnel. Chaque cordon possède un point de départ et un point d'arrivée nommés. Les bandeaux d'alimentation se trouvent du bon côté de la baie. Rien n'est improvisé. La lecture de schéma transforme un enchevêtrement de cordons bleus en une séquence ordonnée : alimentation en dernier, brassage cuivre selon l'étiquette, fibre par paire repérée, liaisons au panneau de brassage selon le plan de ports. L'examen appelle cela raccorder les câbles appropriés d'après un schéma d'ingénieur, et les points récompensent l'ordre et l'étiquetage autant que la rapidité.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,12 +73,12 @@ La rigueur de modification protège l'intervention suivante. Étiquetez les deux
 Raccordez le port 24 du switch `SW1` au port 24 du panneau de brassage `PP1` pour la prise murale `W24`, puis vérifiez la liaison et la vitesse négociée depuis le PC de bureau.
 
 ```
-Diagram lines
-SW1 Gi1/0/24 to PP1 port 24
-PP1 port 24 to wall point W24 by fixed horizontal run
-W24 to desk PC by short patch cord
+Liaisons du schéma
+SW1 depuis Gi1/0/24 vers PP1, port 24
+PP1, port 24, vers la prise murale W24 par le câblage horizontal fixe
+W24 vers le PC de bureau par un cordon court
 
-Verification session
+Session de vérification
 ip link show
 ping -c 4 192.168.20.1
 ```
@@ -61,21 +93,25 @@ La liaison côté switch associée à la liaison côté PC prouve l'enclenchemen
 | Numéro de panneau de brassage | Interconnexion sur câblage fixe | Cordon court selon plan de ports | Test de liaison prise murale vers PC |
 | Libellé de bandeau électrique | Alimentation et portée de circuit | Répartir selon plan, étiqueter les sorties | Voyants de démarrage validés |
 
-## Pièges courants
+:::predict Le schéma relie SW1 Gi1/0/24 en passant par PP1, au port 24, puis à la prise murale W24. Le PC de bureau indique une liaison à 100 Mbit/s alors qu'un débit gigabit est attendu. Quels éléments faut-il vérifier en premier ?
+Confirmez la catégorie du cordon de brassage et l'état des paires, puis comparez les deux extrémités au schéma avant d'examiner la configuration.
+:::
 
+:::warning Pièges courants
 - Brasser selon la proximité physique au lieu de suivre les libellés du schéma.
 - Plier les jarretières fibre au-delà de leur rayon de courbure minimal.
 - Tout mettre sous tension en même temps avant de vérifier le démarrage.
 - Laisser d'anciens cordons branchés sans trace documentée de leur rôle.
 - Oublier le kit console jusqu'au moment où un accès d'administration devient indispensable.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les schémas nomment équipements, interfaces, supports et terminaux.
 - L'organisation en baie protège la ventilation, le maintien mécanique et les boucles de service.
 - Les cordons cuivre suivent les plans de ports des panneaux. La fibre suit le mode et la polarité.
 - L'ordre de mise en service est le cœur d'abord, les liaisons montantes ensuite et l'accès en dernier.
 - Les deux extrémités de chaque cordon doivent être étiquetées.
+:::
 
 ## Résumé
 

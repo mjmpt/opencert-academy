@@ -1,14 +1,53 @@
 ---
 id: ccst-l-1.5b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: es
-title: "Servicios de nombres y direcciones en profundidad: DNS y DHCP"
-summary: "Profundizar en la comprensión de DNS y DHCP, incluidos cachés, tipos de registros, intercambio DORA, concesiones, retransmisión (relay) y firmas de fallo."
+title: 'Servicios de nombres y direcciones en profundidad: DNS y DHCP'
+summary: Profundizar en la comprensión de DNS y DHCP, incluidos cachés, tipos de registros, intercambio DORA, concesiones, retransmisión (relay)
+  y firmas de fallo.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una laptop de sucursal arranca cada mañana con un pequeño desastre. La dirección parece correcta, el correo falla por nombre y una impresora antigua mantiene un nombre de red desaparecido en un acceso directo. Tres días de tickets apuntan a tres culpables distintos hasta que alguien alinea la evidencia: la laptop renovó su concesión desde un agente de retransmisión, la caché del resolvedor conservaba una respuesta obsoleta y el registro de la impresora apuntaba a una dirección retirada. Los servicios de nombres y direcciones fallan en silencio y discuten a través de cachés. El dominio de DNS y DHCP convierte esas discusiones en veredictos de cinco minutos mediante nslookup y vistas de concesión.
+:::
 
 ## Lo que necesita saber
 
@@ -41,7 +80,7 @@ El orden combinado de evidencia es fijo. Lea primero la concesión para conocer 
 Ejecute el orden combinado de evidencia en una laptop Windows donde el correo por nombre falla mientras las pruebas por dirección pasan.
 
 ```
-Windows evidence order
+Orden de evidencia en Windows
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 203.0.113.25
@@ -60,21 +99,29 @@ La salida de la concesión nombra al resolvedor configurado. Las respuestas de p
 | El nombre resuelve mal | Caché DNS o archivo hosts | Comparación con consulta directa al servidor | Datos autoritativos, vaciado como prueba |
 | Nombres lentos, direcciones rápidas | Familia DNS o ruta | Consultas A y AAAA | Ruta del resolvedor e integridad de IPv6 |
 
-## Errores comunes
+### Revisión de ticket resuelto: distingue una concesión de un registro de nombre
 
+La dirección de la laptop parece correcta, pero eso solo confirma la configuración que tiene ahora. Comprueba la fuente de la concesión y la hora de renovación para confirmar que el relay entregó una oferta vigente para la subred correcta. Luego consulta el resolver configurado para el servicio de correo y compara la respuesta con el registro vigente esperado. Una caché local obsoleta puede conservar un resultado antiguo incluso después de que cambie el registro autoritativo, así que anota si una consulta nueva desde otro cliente o resolver da un resultado distinto. El acceso directo de la impresora es un problema de registro aparte: si su nombre apunta a una dirección retirada, vaciar la caché de la laptop no actualizará el registro ni corregirá la dirección de la impresora. Coordina la corrección con quien administra la zona y luego verifica la respuesta desde el resolver de la sucursal cuando venza la caché pertinente. Registra por separado la evidencia DHCP y DNS en el ticket, porque una renovación correcta no demuestra que funcionen los nombres y una respuesta DNS correcta no demuestra que el equipo tenga una concesión válida. Así se evitan reinicios repetidos que borran evidencia sin corregir el origen.
+
+:::predict La laptop de la sucursal renovó su concesión a través de un relay, el correo falla al buscarlo por nombre y el acceso directo a la impresora resuelve a una dirección retirada. ¿Qué debe comprobarse por separado?
+Verifica el origen, la subred y el estado de renovación de la concesión de la laptop; luego revisa por separado la respuesta del correo del resolver y el registro de la impresora. Compara los resultados obsoletos de la caché con una consulta nueva y confirma que se propague el registro corregido. Una concesión DHCP válida no puede corregir datos DNS.
+:::
+
+:::warning Errores comunes
 - Culpar a los generadores DNS cuando el cliente nunca recibió una concesión.
 - Vaciar cachés repetidamente como cura permanente para datos autoritativos incorrectos.
 - Ignorar servidores DHCP no autorizados detrás de puertas de enlace incorrectas intermitentes.
 - Probar solo nombres IPv4 durante demoras de doble pila.
 - Dejar que las impresoras cambien de dirección cada noche en lugar de reservar concesiones.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - DORA resume Discover, Offer, Request y Acknowledgement.
 - Las retransmisiones transportan difusiones DHCP a través de límites enrutados.
 - Las reservas estabilizan direcciones de infraestructura.
 - Las cachés convierten las respuestas DNS en evidencia temporizada por TTL.
 - nslookup contra un servidor nombrado separa la caché de la autoridad.
+:::
 
 ## Resumen
 

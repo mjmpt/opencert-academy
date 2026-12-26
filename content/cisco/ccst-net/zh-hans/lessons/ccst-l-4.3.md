@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.3
 lang: zh-hans
-title: "网络设备端口"
-summary: "区分流量端口、管理端口和供电端口，并按每个端口类别提出正确的首要排查问题。"
+title: 网络设备端口
+summary: 区分流量端口、管理端口和供电端口，并按每个端口类别提出正确的首要排查问题。
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一台替换交换机装在普通纸箱里送到。前面板上有一排排相同的插座、两个已经插好收发器的较小插槽、一个蓝色控制台端口、一个 USB 插座，以及一个写着 PoE 的标签。工程师让这位新技术员不要翻手册，就把笔记本、上行光纤和桌面电话都接好。识别端口是专业人员的基本眼力。管理端口不同于流量端口。可插拔收发器不同于固定电气端口。供电能力会改变一根线缆能做什么。错误可能从一部话机无声，到变更窗口期间被管理通道锁在门外。
+:::
 
 ## 核心知识
 
@@ -41,15 +72,15 @@ SFP 是小尺寸可插拔收发器标准。每个 SFP 笼口接受一个可热�
 流量网络中断时先用控制台连接笔记本进行恢复，再通过识别已装 SFP 模块类型确定上行链路连接方式。
 
 ```
-Console session concept in Terminal
+Terminal 中的控制台会话示例
 screen /dev/ttyUSB0 9600
 
-Linux serial listing
+Linux 串行设备列表
 ls /dev/ttyUSB*
-dmesg tail lines omitted in ticket notes
+工单记录中未包含 dmesg 的末尾输出
 
-Port map entry
-Gi1/1/1 SFP LC multimode module fitted
+端口映射记录
+Gi1/1/1 已安装 SFP LC 多模模块
 Gi1/0/48 RJ-45 PoE phone drop
 ```
 
@@ -63,21 +94,74 @@ Gi1/0/48 RJ-45 PoE phone drop
 | USB 设备 | 文件、镜像、恢复 | USB 型插座 | 策略在此允许什么 |
 | PoE 以太网 | 流量加电力 | 带供电状态的 RJ-45 | 预算与供电是否充足 |
 
-## 常见误区
+:::predict 连接在 Gi1/0/48 上的办公桌电话不断重启，但链路保持正常，且该端口标有 PoE。应与工程师一起检查什么？
+检查端口供电状态、线缆线对状况以及交换机可用的 PoE 功率预算，因为数据链路正常并不能证明供电稳定。
+:::
+```oca-lab
+{
+  "id": "ccst-43-port-review",
+  "type": "branch",
+  "title": "确认端口连接路径",
+  "start": "phone",
+  "nodes": {
+    "phone": {
+      "prompt": "一部电话在负载下重启，它通过标有 PoE 的 RJ-45 端口连接，链路保持正常。接下来与工程师一起进行哪项检查最有用？",
+      "choices": [
+        {
+          "label": "把线缆移到一个没有标签的端口，并让它继续接在那里。",
+          "verdict": "avoid",
+          "outcome": "端口映射和供电证据会丢失，服务也可能被移到错误的端口。",
+          "explain": "记录带标签的端口，并在进行任何获批的更改前检查该端口的供电配置。"
+        },
+        {
+          "label": "检查端口供电状态、线缆状况和交换机 PoE 功率预算。",
+          "verdict": "best",
+          "outcome": "这些证据可用于判断电话的供电是否稳定。",
+          "explain": "数据链路正常并不能证明设备获得了充足且稳定的电力。",
+          "next": "uplink"
+        }
+      ]
+    },
+    "uplink": {
+      "prompt": "光纤上行链路在重新插接后仍不亮。端口映射表列出一个 SFP 插槽，但尚未读取已安装模块的标签。应确认什么？",
+      "choices": [
+        {
+          "label": "读取模块类型，并根据对端确认光纤模式、连接器和极性。",
+          "verdict": "best",
+          "outcome": "根据已安装的光学规格检查物理链路。",
+          "explain": "插槽本身不能确定传输介质。实际安装的模块及其匹配的光纤路径才可以。"
+        },
+        {
+          "label": "假设每个 SFP 插槽都支持相同的光纤路径。",
+          "verdict": "avoid",
+          "outcome": "模式或模块不匹配可能导致上行链路无法建立。",
+          "explain": "已安装的模块决定传输介质、模式和距离。"
+        }
+      ]
+    }
+  }
+}
+```
 
+### 示例：选择安全的控制台连接路径
+
+现场发生网络中断时，交换机没有可访问的管理地址。端口映射表标出了一个 USB 控制台端口，技术人员也已备好获批的控制台套件。控制台会话提供本地管理访问，不依赖已发生故障的流量网络。连接前，技术人员确认设备标签，并使用文档规定的串口设置。他们在工单中记录会话时间和工程师的指示。控制台线缆仅在获批的恢复任务期间保持连接，任务结束后便拔下并放回受控存储位置。按此流程可保留证据、确保物理管理路径可追溯，并避免把控制台插孔误认为以太网流量端口。
+
+:::warning 常见误区
 - 把双用途端口对的两端都接上，期望得到两条链路。
 - 只看 SFP 笼口而忽略已装模块的类型。
 - 让控制台访问在公共区域裸露可达。
 - 没查 PoE 预算与供电就先责怪话机。
 - 未按策略用裸 USB 介质携带配置文件。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 控制台端口提供带外命令行访问。
 - 固定以太网走铜缆；SFP 笼口装可互换模块。
 - 已装模块决定介质、模式和距离。
 - USB 按型号策略服务于镜像、恢复和文件。
 - PoE 在交换机预算内协商供电。
+:::
 
 ## 总结
 

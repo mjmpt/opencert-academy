@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A family installs a new router, keeps the factory network name, and shares one short password typed on the sticker years ago. Neighbours see the network in every scan. A guest tablet and a work laptop fight over the same credential. The home router screens look consumer simple, yet each choice carries protocol weight: legacy WPA weaknesses, WPA2 personal shared secrets, WPA3 personal simultaneous authentication of equals, and enterprise variants backed by authentication servers. Basics done deliberately end most home wireless incidents before they begin, from password sharing friction to a stranger on the LAN.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,39 @@ The interface view proves the laptop joined with the intended security and rate.
 | WPA2 or WPA3 Enterprise | Per user 802.1X and RADIUS | Individual revocation and accountability | Schools and organisations |
 | Guest network | Separate passphrase | Client isolation from owner LAN | Visitors and IoT segregation |
 
-## Common pitfalls
+### Connect older devices to a home network
 
+Make the change from a trusted local connection and first update the router firmware through the vendor's supported process. Change the administration password from its factory value and confirm remote administration is limited to the intended local path. Then select the strongest wireless mode the household's clients can use. WPA3 Personal uses SAE and improves resistance to offline guessing compared with older personal modes. A transition mode can support an older client during migration, but it keeps a compatibility boundary that should have an owner and an end condition.
+
+Choose a unique, long passphrase and store it in the household password manager. Disable WPS PIN because it provides an unnecessary enrollment path for this setup. Place visitors on the guest network and check that guest isolation behaves as intended. A separate name alone does not prove separation; use the router's guest settings and test from a guest device whether owner devices are reachable. Keep work devices and IoT equipment in the segments recommended by the router vendor and household policy.
+
+Verify the outcome on each device. Check the connected security mode where the client reports it, confirm internet access, and test required local services such as a printer from the appropriate segment. Reboot during a planned window and confirm settings persist. Record the firmware version, network mode, guest settings, and the legacy-device exception. If the old device cannot use the selected mode, replace it or use a bounded compatibility plan rather than weakening the whole network indefinitely. Rotate the shared passphrase after disclosure or a household membership change that requires access removal.
+
+### Verify the network after the router change
+
+A router screen can show a selected mode without proving that every client negotiated that mode. Check each device's connection details where available, and note clients that remain on a compatibility mode. A guest device should be tested from the guest network to confirm it cannot reach owner devices when isolation is expected. Test required services such as printing from the intended owner segment so a security change does not silently break a household need. If the router cannot provide the requested isolation, document the limitation and choose a supported alternative.
+
+Treat the wireless passphrase as a shared credential with a lifecycle. Store it in a password manager, share it through an approved household method, and rotate it after suspected disclosure or a membership change that requires access removal. A rotation affects every client in Personal mode, so plan the update and verify rejoining rather than leaving old devices on an insecure fallback. Enterprise mode can revoke one user's access independently, but it requires identity infrastructure and configuration that many home routers do not provide. Match the method to actual capability instead of selecting an unsupported mode from a menu.
+
+:::predict A home router offers WPA3 Personal, WPA2, and an enabled WPS PIN. The household's newer devices support WPA3, but one older device needs a staged migration. What should the owner configure first?
+Use WPA3 Personal where supported or the router's WPA3 transition mode during the planned migration, set a long unique passphrase, and disable WPS PIN. Verify each client joins with the intended mode and move guests to the isolated guest network. Keep the older device's exception documented and remove the compatibility mode when that device is replaced.
+:::
+
+:::warning Common pitfalls
 - Leaving WPS PIN enabled on an internet facing home router.
 - Sharing one short passphrase across guests, tenants, and former occupants for years.
 - Choosing WPA3 transition mode forever without a migration plan.
 - Treating enterprise mode as a stronger home passphrase setting.
 - Taping the admin password to the router instead of using a manager.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - WPA2 Personal uses a shared PSK with AES CCMP.
 - WPA3 Personal uses SAE key exchange.
 - Enterprise mode uses 802.1X per user authentication.
 - Guest networks isolate visitor access.
 - Firmware, passphrase, and admin credential hygiene complete the basics.
+:::
 
 ## Summary
 

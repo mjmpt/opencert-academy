@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.5
 lang: zh-hans
-title: "基本交换概念"
-summary: "说明交换机如何学习 MAC 地址、转发流量，以及 VLAN 和端口安全如何改变行为。"
+title: 基本交换概念
+summary: 说明交换机如何学习 MAC 地址、转发流量，以及 VLAN 和端口安全如何改变行为。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一台实验室交换机的早晨开始时还不知道任何地址。几分钟内，插上的电脑、打印机和路由器网关都出现在它的转发表中。下午一位导师把一台电脑搬到另一个墙面信息点，同一地址出现在新端口上，流量却持续不断。交换是带着短时记忆的学习行为。理解这份记忆，就能解释正常流量、重复地址之谜、端口安全反应，以及 VLAN 为何存在。考试期望你掌握 MAC 表逻辑，而不是逐字段背诵厂商界面布局。
+:::
 
 ## 核心知识
 
@@ -41,16 +72,16 @@ MAC 过滤把帧源地址与允许列表比较。静态表项可把某个 MAC �
 先读电脑上实时的邻居缓存，再解释附近的交换机必须从它转发的流量中学到了什么。
 
 ```
-Windows neighbour view
+Windows 邻居视图
 arp -a
 
-Linux neighbour view
+Linux 邻居视图
 ip neighbor show
 
-Switch table concept
-MAC aa:bb:cc:11:22:33 learned on Gi1/0/8 VLAN 20
-Frame to that MAC exits only Gi1/0/8 in VLAN 20
-Unknown unicast floods inside VLAN 20
+交换机转发表示意
+MAC aa:bb:cc:11:22:33 从 Gi1/0/8（VLAN 20）学到
+发往该 MAC 的帧只从 Gi1/0/8（VLAN 20）转发出去
+未知单播帧仅在 VLAN 20 内泛洪
 ```
 
 电脑缓存证明它对远程帧使用哪个网关 MAC。交换机表概念解释缓存解析之后的投递：源学习把每个发送方固定到某个端口和 VLAN，已知目的只从一个端口出去，未知帧在 VLAN 边界内泛洪。搬动电脑后，下一出站帧会重新学习其端口。搬到不同 VLAN 的端口后，由于广播域变了，寻址也跟着变。主机上的观察加上交换机上的表逻辑，就能解释整组症状。
@@ -63,21 +94,25 @@ Unknown unicast floods inside VLAN 20
 | 接入端口 | 一个无标记 VLAN | 终端设备连接 | VLAN 错误会得到错误 DHCP 作用域 |
 | 干道端口 | 多个标记 VLAN | 交换机到交换机或路由器链路 | 本地 VLAN 两端必须一致 |
 
-## 常见误区
+:::predict 一台 PC 移动后出现在新的交换机端口上，但移动后它的地址和网关也发生了变化。技术人员应核实什么？
+将新端口的 VLAN 分配与有记录的端口映射表进行比较，因为不同的广播域可能会提供不同的 DHCP 地址池和网关。
+:::
 
+:::warning 常见误区
 - 期望交换机在没有三层设备的情况下在 VLAN 之间路由。
 - 把管理 IP 地址称作主机的转发表项。
 - 拔掉设备后期望学到的表项立即消失，老化计时才决定过期。
 - 把 MAC 过滤当作抗欺骗的强认证。
 - 把电脑接到打印机 VLAN 端口却责怪 DHCP 服务器。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 交换机按端口和 VLAN 学习源 MAC 地址。
 - 已知单播从一个端口出去，未知单播在 VLAN 内泛洪。
 - 广播停留在 VLAN 广播域内。
 - VLAN 之间需要路由器或三层交换机。
 - 接入端口承载一个 VLAN，干道承载多个标记 VLAN。
+:::
 
 ## 总结
 

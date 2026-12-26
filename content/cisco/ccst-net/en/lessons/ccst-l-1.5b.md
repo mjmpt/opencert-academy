@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A branch laptop boots each morning into a small disaster. The address looks right, mail fails by name, and an old printer keeps a vanished network name in a shortcut. Three days of tickets point at three different culprits until somebody lines the evidence up: the laptop renewed its lease from a relay, the resolver cache held a stale answer, and the printer record pointed at a retired address. Name and address services fail quietly and argue through caches. Depth in DNS and DHCP turns those arguments into five minute verdicts with nslookup and lease views.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,29 @@ Lease output names the configured resolver. Gateway and target address replies c
 | Name resolves wrongly | DNS cache or hosts file | Direct server query comparison | Authoritative data, flush as proof |
 | Slow names, fast addresses | DNS family or path | A and AAAA queries | Resolver path and IPv6 completeness |
 
-## Common pitfalls
+### Worked ticket review: distinguish a lease from a name record
 
+The laptop's address looks right, but that only establishes what configuration it currently holds. Check the lease source and renewal time to confirm the relay delivered a current offer for the correct subnet. Then query the configured resolver for the mail service and compare the answer with the expected current record. A stale local cache can preserve an old result even after an authoritative record changed, so note whether a fresh lookup from another client or resolver differs. The printer shortcut is a separate record issue: if its name points to a retired address, clearing the laptop cache will not update the record owner or fix the printer's address. Coordinate the correction with whoever administers the zone, then verify the answer from the branch resolver after the relevant cache lifetime. Keep DHCP evidence and DNS evidence in distinct ticket fields, because successful renewal does not prove name resolution and a correct DNS answer does not prove the host has a valid lease. This avoids cycling through resets that erase evidence without fixing the source.
+
+:::predict The branch laptop renewed through a relay, mail fails by name, and a printer shortcut resolves to a retired address; what should be checked independently?
+Verify the laptop's lease source, subnet, and renewal state, then inspect the resolver's mail answer and the printer record separately. Compare stale cached results with a fresh query and confirm the corrected record propagates; a valid DHCP lease cannot repair DNS data.
+:::
+
+:::warning Common pitfalls
 - Blaming DNS generators when the client never received a lease.
 - Flushing caches repeatedly as a permanent cure for wrong authoritative data.
 - Ignoring rogue DHCP servers behind intermittent wrong gateways.
 - Testing IPv4 names only during dual stack delays.
 - Letting printers drift addresses nightly instead of reserving leases.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - DORA summarises Discover Offer Request Acknowledgement.
 - Relays carry DHCP broadcasts across routed boundaries.
 - Reservations stabilise infrastructure addresses.
 - Caches turn DNS answers into TTL timed evidence.
 - nslookup against a named server separates cache from authority.
+:::
 
 ## Summary
 

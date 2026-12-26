@@ -1,14 +1,45 @@
 ---
 id: ccst-l-1.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.3
 lang: pt-br
-title: "Escopo de LAN, WAN, MAN, CAN, PAN e WLAN"
-summary: "Distinga LAN, WAN, MAN, CAN, PAN e WLAN por geografia e propriedade e associe topologias físicas e lógicas comuns."
+title: Escopo de LAN, WAN, MAN, CAN, PAN e WLAN
+summary: Distinga LAN, WAN, MAN, CAN, PAN e WLAN por geografia e propriedade e associe topologias físicas e lógicas comuns.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma pequena varejista tem um caixa, um PC administrativo e um terminal de cartão em uma loja. Ela também tem uma segunda loja do outro lado da cidade na mesma rede do provedor e um servidor de depósito que a equipe acessa por meio de uma VPN. Um novato chama tudo de rede e pergunta por que o terminal de cartão funciona durante uma queda da internet enquanto o servidor do depósito não funciona. O escopo explica a diferença. O tráfego local dentro da loja permanece nos equipamentos locais. O tráfego remoto atravessa caminhos de provedor ou VPN. O exame espera termos precisos de escopo: PAN na mesa, LAN dentro de um prédio, CAN em um campus, MAN em uma cidade, WAN em áreas amplas e WLAN para cobertura local sem fio.
+:::
 
 ## O que você precisa saber
 
@@ -41,16 +72,16 @@ Serviços em nuvem misturam a geografia sem remover o escopo. Um notebook na LAN
 Desenhe o caminho da varejista em texto abaixo. O caixa alcança o terminal de cartão local na LAN da loja. O PC administrativo alcança o servidor do depósito através da VPN pela internet.
 
 ```
-Shop LAN
-Till 192.168.20.11
-Card terminal 192.168.20.12
-Back office PC 192.168.20.20 /24
-Default gateway 192.168.20.1
+LAN da loja
+Caixa 192.168.20.11
+Terminal de cartão 192.168.20.12
+PC do escritório 192.168.20.20 /24
+Gateway padrão 192.168.20.1
 
-Across the WAN
-Warehouse server 10.30.0.25 inside the VPN
-Remote subnet 10.30.0.0/24
-Tunnel peer at provider edge
+Através da WAN
+Servidor do armazém 10.30.0.25 dentro da VPN
+Sub-rede remota 10.30.0.0/24
+Par do túnel na borda do provedor
 ```
 
 O caixa e o terminal de cartão compartilham um domínio de broadcast, portanto quadros locais não precisam de roteador. O servidor do depósito fica em uma sub-rede diferente atrás de um roteador e túnel, então o PC envia pacotes ao seu gateway padrão. Se o terminal de cartão falhar enquanto o switch da LAN da loja mostra luzes de link, teste o ponto de rede local e a porta do switch. Se apenas o servidor do depósito falhar, teste o gateway, o túnel, as regras de firewall e o caminho do provedor. Rótulos de escopo transformam uma reclamação vaga de rede em verificações separadas de LAN e WAN com responsáveis diferentes.
@@ -63,21 +94,29 @@ O caixa e o terminal de cartão compartilham um domínio de broadcast, portanto 
 | MAN | Área da cidade | Serviço de fibra do provedor | Provedor e cliente |
 | WAN | Região, país, globo | Circuitos alugados, internet, VPN | Provedor e cliente |
 
-## Armadilhas comuns
+### Análise guiada de chamado: identifique o escopo da rede antes de rastrear o caminho
 
+O fato de o terminal de pagamento continuar funcionando durante uma interrupção da internet é compatível com um caminho local que não depende da conexão remota com o depósito. Os dispositivos da recepção e os equipamentos locais fazem parte da LAN da loja; a cobertura sem fio, quando usada, é WLAN. A segunda loja, do outro lado da cidade, pode se conectar por um caminho metropolitano gerenciado pelo provedor, enquanto o depósito acessado por VPN faz parte de uma conexão lógica de longa distância. Esses termos descrevem o escopo, mas não comprovam, por si só, a rota física. Desenhe os dispositivos e enlaces físicos separadamente do túnel lógico e da rede do provedor. Em seguida, registre qual serviço é local à loja e qual depende do provedor ou da VPN. Se a autorização do terminal também for concluída durante a interrupção, registre se ele usou um modo de transação local ou outro caminho, em vez de presumir que isso ocorreu. Uma explicação útil ao usuário informa qual limite falhou e qual continua disponível. Ela evita afirmar que todos os dispositivos estão na mesma rede só porque pertencem à mesma organização. Os rótulos de escopo ajudam a escolher a equipe adequada e a identificar onde deve começar o próximo teste.
+
+:::predict O terminal de pagamento continua funcionando durante uma interrupção da internet, mas um servidor do depósito, acessado por VPN, fica indisponível. Que distinção o técnico deve explicar?
+O terminal pode usar um caminho local da loja, enquanto o acesso ao depósito depende de um caminho remoto por VPN ou provedor. Identifique separadamente a LAN e a conexão lógica de longa distância e documente a topologia física à parte da sobreposição da VPN antes de atribuir o limite da falha.
+:::
+
+:::warning Armadilhas comuns
 - Chamar todo serviço sem fio de WLAN, incluindo dados móveis de WAN celular.
 - Ouvir a palavra estrela e responder barramento lógico sem verificar o comportamento do switch.
 - Usar sub-redes sobrepostas em dois sites e depois culpar o túnel VPN.
 - Escalar para o provedor uma falha em um ponto de rede local antes do ponto de entrega.
 - Tratar uma aplicação em nuvem como local na LAN porque o ícone fica na área de trabalho.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - PAN é alcance pessoal, LAN é um site, CAN é um campus, MAN é área metropolitana e WAN é área ampla.
 - WLAN é uma LAN sem fio, limitada à cobertura local.
 - Topologia física conta o cabeamento, topologia lógica acompanha o fluxo de quadros.
 - Ethernet cabeada em estrela por meio de um switch é o padrão comum de LAN moderna.
 - Planos de sub-rede devem permanecer únicos por site para roteamento WAN.
+:::
 
 ## Resumo
 

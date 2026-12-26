@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.1
 lang: ja
-title: "Cisco デバイスステータスランプの読み取り"
-summary: "Cisco デバイスのステータスランプの色と点灯パターンを識別し、各表示をいつエンジニアへ報告すべきかを説明します。"
+title: Cisco デバイスステータスランプの読み取り
+summary: Cisco デバイスのステータスランプの色と点灯パターンを識別し、各表示をいつエンジニアへ報告すべきかを説明します。
+origin: ai-draft
+sources:
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるエンジニアが拠点の担当者に電話をかけ、ラックを開けずにスイッチのランプの状態を説明するよう求めました。担当者は「緑色のランプが 1 つ点灯し、オレンジ色 (アンバー) のランプが 1 つ点滅しており、使用中の PC につながるポートが消灯している」と報告しました。1 分以内に、可能性は「ポート障害のある正常なデバイス」、「起動中のデバイス」、または「障害のあるスタック」に絞り込まれました。ステータスランプは、ネットワークハードウェアの前面パネルが発する言葉です。初級スタッフは、色、パターン、およびタイミングを正確に伝えた場合にのみ、有益な証拠を上位へ引き継ぐことができます。曖昧な報告は、正確なランプ情報があれば的を絞れたはずのエンジニア現地訪問を無駄にしてしまいます。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,13 +72,13 @@ Cisco のスイッチやルータは LED (発光ダイオード) を使用して
 現場の担当者がスイッチの前面パネルを撮影します。ユーザーから 1 つのデスクが通信できないと報告がありました。エンジニアは `PWR`、`SYS`、および該当ポートのラベルをその順番で確認するよう求めます。
 
 ```
-Front panel reading pattern
-PWR steady green: supply feed present
-SYS steady green: boot completed, system healthy
-Port 12 steady green: link up to desk PC
-Port 13 dark: no link at switch
-Port 13 desk PC shows no cable icon
-Action: check patch cord seating, then wall plate, then in wall run
+フロントパネル表示の読み方
+PWRが緑色で点灯: 電源供給あり
+SYSが緑色で点灯: 起動完了、システム正常
+ポート12が緑色で点灯: デスクPCへのリンク確立
+ポート13が消灯: スイッチ側でリンクなし
+ポート13のデスクPCにケーブル未接続アイコンが表示
+対応: パッチコードの接続、壁面プレート、壁内配線の順に確認
 ```
 
 電源とシステムの緑色点灯により、デバイス本体の健全性が確認されます。ポート 12 の緑色点灯は、隣接ポートでスイッチが正常に動作していることを証明します。ポート 13 が両端で消灯していることで、障害はパッチコード、壁面コンセント、水平配線、またはパッチパネルのクロスコネクトというポート経路に局所化されます。リンクが消灯している状態では、どの IP コマンドを実行しても復旧しません。続いて交換用のパッチコードでのテストを行います。リンクが戻れば、古いコードを袋に入れてラベルを貼ります。消灯したままであれば、構内配線をテストし、エンジニアとともにスイッチポートの設定を確認します。
@@ -60,21 +91,70 @@ Action: check patch cord seating, then wall plate, then in wall run
 | ポート アンバー | 障害またはブロック状態 | エラーまたはラーニング状態 | ラベルとパターンを報告 |
 | ポート消灯 | リンクなし | 該当なし | コードと対向機器の電源を確認 |
 
-## よくある落とし穴
+:::predict スイッチのPWRとSYSランプは緑色で点灯し、ポート12は緑色で点滅していますが、利用者のアプリケーションはタイムアウトします。次の確認ではどこに注目すべきですか？
+ポートではリンクと通信が確認できているため、アプリケーションのエラーを記録し、物理リンクより上位の経路をテストします。
+:::
+```oca-lab
+{
+  "id": "ccst-41-light-review",
+  "type": "branch",
+  "title": "スイッチのランプを確認する",
+  "start": "power",
+  "nodes": {
+    "power": {
+      "prompt": "起動後、PWRは緑色、SYSは緑色ですが、スイッチ側とPC側の両方で机のポートのランプが消えています。現地担当者には最初に何を報告してもらうべきですか？",
+      "choices": [
+        {
+          "label": "ポートの表示ラベルを報告し、両端のパッチケーブルがしっかり接続されているか確認してもらいます。",
+          "verdict": "best",
+          "outcome": "機器は正常に見え、ランプが消えているリンク経路を切り分けて確認できます。",
+          "explain": "ポートのランプ消灯はリンクがないことを示します。正確なラベルとケーブルの状態を確認すれば、次に行う物理確認を判断できます。",
+          "next": "timing"
+        },
+        {
+          "label": "PCのアドレスとゲートウェイの設定を変更する。",
+          "verdict": "avoid",
+          "outcome": "リンクは停止したままで、アドレスを変更すると無関係な要因が加わります。",
+          "explain": "両端で消灯している物理リンクは、アドレス設定を変えても復旧しません。"
+        }
+      ]
+    },
+    "timing": {
+      "prompt": "起動中にSYSランプが琥珀色でしたが、現在は緑色で点灯しています。チケットには何と記録すべきですか？",
+      "choices": [
+        {
+          "label": "起動時の色だけを根拠に、現在もシステム障害が続いていると報告する。",
+          "verdict": "avoid",
+          "outcome": "報告内容が、すでに解消した状態を示しています。",
+          "explain": "現在は緑色で点灯していることと、その状態になった時刻によって判断が変わります。"
+        },
+        {
+          "label": "起動時の琥珀色、現在の緑色、および経過時間を記録します。",
+          "verdict": "best",
+          "outcome": "エンジニアは、通常の起動時の変化か、表示が継続する状態かを区別できます。",
+          "explain": "色、ラベル、点灯パターン、時刻を記録すると、機種をまたいで役立つ観察情報になります。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - ランプの横にあるラベル名を伝えずに色だけを報告すること。
 - 電源投入直後の数分間にアンバーが点灯しただけで、常に故障だと決めつけること。
 - 基板を点検するために通電中の機器の筐体を開けること。
 - 美観を整える作業中にスタックケーブルを抜いてしまうこと。
 - スイッチポートがリンクなしを示している間に IP 設定を追い続けること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 緑色の連続点灯は通常、健全なリンクまたはシステムを意味します。
 - 緑色の点滅は通常、通信アクティビティを意味します。
 - アンバーは機種の凡例に応じて、障害、ブロック、またはエラー状態を示します。
 - ポートの消灯は、別の証明がされない限りリンクなしを意味します。
 - デバイス、ラベル、色、パターン、およびタイミングを報告します。
+:::
 
 ## まとめ
 

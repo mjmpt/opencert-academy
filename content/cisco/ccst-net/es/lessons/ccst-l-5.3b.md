@@ -1,14 +1,52 @@
 ---
 id: ccst-l-5.3b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.3
 lang: es
-title: "Lectura de la salida de ping y traceroute como evidencia"
-summary: "Interpretar estadísticas de ping, valores de tiempo de vida, asteriscos de traceroute y comportamiento de saltos para localizar fallas y distinguir filtrado de falla."
+title: Lectura de la salida de ping y traceroute como evidencia
+summary: Interpretar estadísticas de ping, valores de tiempo de vida, asteriscos de traceroute y comportamiento de saltos para localizar fallas
+  y distinguir filtrado de falla.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+  title: tracert (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - tracert
+  - Internet Control Message Protocol (ICMP) Echo Request
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Dos técnicos observan el mismo traceroute. Uno declara muerto el tercer salto porque después aparecen asteriscos. El otro abre con éxito la aplicación de destino una hora más tarde. Ambos se sienten seguros. La lectura de la salida resuelve la discusión: las sondas de traceroute expiraron en routers intermedios que pueden descartar mensajes de diagnóstico mientras reenvían tráfico real hacia adelante. Las estadísticas de ping enseñan la misma lección desde el lado opuesto. Los tiempos de ida y vuelta, los porcentajes de pérdida y los valores de tiempo de vida forman oraciones de evidencia. La credibilidad diagnóstica de nivel inicial proviene de leer esas oraciones con precisión en lugar de reaccionar a líneas dramáticas aisladas.
+:::
 
 ## Lo que necesita saber
 
@@ -41,12 +79,12 @@ La redacción del ticket debe citar la evidencia en oraciones. El trazado llegó
 Ejecute anillos de ping acotados y un trazado de Windows hacia un servidor remoto. Lea los indicios de TTL y el comportamiento de los saltos línea por línea.
 
 ```
-Windows bounded tests
+Pruebas limitadas en Windows
 ping -n 20 192.168.20.1
 ping -n 20 10.30.5.25
 tracert -d 10.30.5.25
 
-Linux bounded tests
+Pruebas limitadas en Linux
 ping -c 20 192.168.20.1
 traceroute 10.30.5.25
 ```
@@ -61,21 +99,33 @@ Las muestras de veinte sondas ofrecen un contexto de pérdida que cuatro sondas 
 | Silencio de trazado hasta el final | Corte o filtrado más allá del último salto | Identidad de un único router culpable | El último salto que respondió fue el número 6 |
 | Finalización completa del trazado | Existe ruta IP al destino | Puerto de servicio abierto | Enrutamiento demostrado, prueba de servicio aparte |
 
-## Errores comunes
+### Interpretar un salto intermedio sin respuesta
 
+Los asteriscos indican que no hubo respuestas a las sondas, no que se haya observado directamente que el router dejó de reenviar el tráfico de los usuarios. Si responde un salto posterior, esas sondas atravesaron el punto silencioso y llegaron lo bastante lejos como para alcanzar ese dispositivo. Por lo tanto, no hay fundamento para concluir que el salto está inactivo. La respuesta de retorno puede seguir otra ruta, y un proveedor también puede suprimir mensajes de diagnóstico mientras reenvía el tráfico normal. El resultado exacto del rastreo aporta evidencia sobre las sondas y sus respuestas, pero no es un mapa completo de la ruta de cada paquete.
+
+Compare el resultado con un rastreo acotado desde una ubicación conocida como válida o en otro momento, si el ticket apunta a un cambio. Especifique claramente el destino, el modo de sondeo y el intervalo. Si el destino responde y el servicio real funciona, los asteriscos intermedios pueden deberse a una política normal. Si fallan tanto el destino como el servicio después de un límite constante, derive el origen, el destino, el protocolo y la hora pertinentes al equipo responsable de esa ruta. No señale un router específico como causa a menos que los registros o una prueba controlada respalden esa conclusión.
+
+Las estadísticas de ping también requieren contexto sobre la muestra. Cuatro sondas con una interrupción dan una perspectiva aproximada; no demuestran una pérdida persistente. Si se informa de un problema en una sesión de voz o interactiva, ejecute una prueba acotada durante un intervalo útil y registre la cantidad de paquetes, el destino, la hora y la pérdida. Distinga entre la accesibilidad de eco, el comportamiento de las sondas de ruta y la disponibilidad de la aplicación. Así, el siguiente técnico puede probar la capa que aún genera dudas en vez de repetir un rastreo llamativo, pero ambiguo.
+
+:::predict Un rastreo desde la oficina muestra respuestas hasta el salto 4, tres asteriscos en el salto 5 y una respuesta del salto 6; los usuarios aún pueden abrir el servicio de destino. ¿Qué demuestra el rastreo?
+Demuestra que las sondas llegaron a un salto que respondió después del salto silencioso, así que no está demostrado que el salto 5 haya dejado de reenviar tráfico. El router puede filtrar o limitar la velocidad de las respuestas time-exceeded, o las sondas pueden seguir rutas distintas. Registre el patrón de saltos y verifique por separado el servicio real antes de atribuir una falla.
+:::
+
+:::warning Errores comunes
 - Declarar muerto un salto intermedio con asteriscos cuando saltos posteriores responden.
 - Citar la pérdida de tres sondas como una tasa medida de interrupción.
 - Tratar el TTL de respuesta como un contador preciso de saltos sin conocer el valor inicial.
 - Afirmar la salud de la aplicación solo a partir del éxito del eco.
 - Culpar a un router de proveedor por el silencio final sin pruebas desde el lado lejano.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Las respuestas de ping incluyen tamaño, tiempo y TTL por eco.
 - Las estadísticas necesitan contexto de recuento y ventana temporal.
 - Traceroute incrementa el TTL para exponer saltos.
 - Los asteriscos significan sondas sin respuesta, no muerte comprobada.
 - Los núcleos MPLS y los filtros ocultan legítimamente respuestas de diagnóstico.
+:::
 
 ## Resumen
 

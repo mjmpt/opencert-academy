@@ -1,14 +1,45 @@
 ---
 id: ccst-l-6.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-6.1
 lang: zh-hans
-title: "防火墙如何过滤流量"
-summary: "理解防火墙规则顺序、隐式拒绝与有状态回程，并用流元组收集可升级的证据。"
+title: 防火墙如何过滤流量
+summary: 理解防火墙规则顺序、隐式拒绝与有状态回程，并用流元组收集可升级的证据。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 分支办公室能浏览厂商网站并接收邮件，技术员却打不开文件服务器共享，互联网扫描报告该主机沉默。一台防火墙通过应用于地址、端口和协议的许可与拒绝清单，解释了这三种行为。防火墙是位于路径上的策略引擎。理解规则顺序、有状态回程处理和常见被封端口，能把神秘的部分连通变成可读的策略对话。初级人员很少写生产规则，但每张工单都需要干净收集的防火墙证据。
+:::
 
 ## 核心知识
 
@@ -41,16 +72,16 @@ summary: "理解防火墙规则顺序、隐式拒绝与有状态回程，并用�
 用 Windows 有界回声测试和业务测试证明规则行为。回声沉默而网页流量可用，说明 ICMP 策略而非服务器死亡。
 
 ```
-Windows flow tests
+Windows 流量测试
 ping 192.168.20.1
 ping 10.30.5.25
 nslookup fileserver
 
-Flow tuple for escalation
-Source PC 192.168.20.44 to server 10.30.5.25
-TCP destination port 445 at incident time
-Result: timeout, gateway replies normal
-Request: firewall log line for tuple
+升级处理所需的流量五元组
+源电脑 192.168.20.44 到服务器 10.30.5.25
+事件发生时的 TCP 目标端口 445
+结果：请求超时，网关正常响应
+请求：该五元组对应的防火墙日志记录
 ```
 
 网关回声成功证明本地路径。远程回声沉默在 ICMP 过滤传统下证据很弱。升级元组指明协议和端口，让日志能确认拒绝或无路由。`nslookup` 成功把 DNS 排除在嫌疑外。按规则许可后在浏览器或共享处重测即可闭环。证据顺序尊重防火墙可能栖居的每个层次。
@@ -62,21 +93,41 @@ Request: firewall log line for tuple
 | 隐式拒绝 | 清单末尾无匹配 | 未请求入站被丢弃 | 状态只覆盖回复 |
 | 跨区域 | 互联网到服务器网段 | 边界处应用策略 | VLAN 内流免受策略 |
 
-## 常见误区
+### 说明 HTTPS 正常而 ping 失败的原因
 
+在确定负责人之前，先区分这两项测试。Ping 使用 ICMP echo，而门户网站通过 TCP 访问其服务端口。有状态防火墙可以允许 HTTPS 请求及其对应回复，同时不允许未经请求的入站流量或 ICMP 诊断报文。网关响应确认本地测试路径正常，门户网站可用则确认服务通信成功。这两项结果都不能证明服务器上的所有协议均已放行。超时不等同于日志中记录了拒绝，因此表述要准确。
+
+如果面向用户的服务运行正常，不要仅为让 ping 有响应而申请广泛开放防火墙。若经批准的监控设计要求诊断回显，请检查相关策略以及 ICMP 五元组对应的日志。如果没有防火墙日志记录，请确认测试流量确实经过该设备，并确认设备时钟和日志筛选条件覆盖了正确时间。未到达防火墙的流量不会显示为该防火墙的拒绝记录。升级问题时应附上源地址、目标地址、协议、方向、相关端口和时间戳，让防火墙管理员能够查找具体事件。
+
+发生应用中断时，测试实际服务路径，并单独保留 ping 的结果。如果浏览器失败而 ping 成功，请排查服务端口、监听程序、名称解析、证书或身份验证层。如果 ping 失败而服务正常，请记录 ICMP 策略，不要称主机不可达。受控的临时规则必须明确限定流量、负责人、到期时间，并在结束后核实规则已移除。这样可以避免诊断例外变成未经审查的永久放行规则。
+
+### 区分规则证据与可达性证据
+
+防火墙判定针对的是具体流量。请先写明源地址、目标地址、协议、适用时的目标端口、方向和时间，再请管理员查找日志。“网络把它拦了”这样的说法无法指出具体规则，也不能证明数据包经过了防火墙。会话表可能显示获准的 HTTPS 通信处于已建立状态，而单独的 ICMP 测试没有对应会话。这与允许应用流量并抑制诊断流量的策略相符。
+
+进行受控对比。在获准的窄范围策略变更前后，从同一工作站测试同一门户，并记录准确时间和结果。如果变更未经授权，不要自行添加临时放行规则。请防火墙负责人检查相关规则和日志。临时例外应有明确负责人和到期时间，并在测试后核实已移除。不要为了消除症状而开放宽泛的源或目标范围，因为范围扩大可能暴露其他服务，也会让结果难以判断。
+
+如果 HTTPS 请求本身失败，在断定防火墙规则是原因之前，先比较名称解析、路由、证书和服务监听程序的证据。防火墙可能已放行流量，但服务器拒绝了应用请求。反过来，本地浏览器错误也可能发生在任何数据包到达防火墙之前。分层收集证据，避免仅凭 ping 成功或失败就提出变更申请。
+
+:::predict 用户报告称，访问内部门户的 HTTPS 正常，但对同一服务器执行 ping 时超时。网关有响应，防火墙日志中没有 HTTPS 流量的拒绝记录。现有证据最支持哪项后续结论？
+仅凭 ping 结果不能说明整条路径都已中断。ICMP echo 可能被筛除，而 TCP 443 已获准。记录协议、源地址、目标地址和时间，并单独检查防火墙或终端策略中的 ICMP 设置。HTTPS 会话成功，证明该服务在当时的应用路径可用。
+:::
+
+:::warning 常见误区
 - 为永不跨过它的 VLAN 内流量责怪防火墙。
 - 中断期间无到期地打开任意到任意许可。
 - 把 `ping` 沉默读成整条路径失败。
 - 把宽泛拒绝写在窄许可上，然后满世界找鬼。
 - 无来源、目的、协议、端口元组就升级。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 有序规则清单中第一匹配胜出。
 - 隐式拒绝关闭未匹配流量。
 - 有状态防火墙准入被许可流的回复。
 - 端口在策略元组中命名业务。
 - 区域定义策略适用的位置。
+:::
 
 ## 总结
 

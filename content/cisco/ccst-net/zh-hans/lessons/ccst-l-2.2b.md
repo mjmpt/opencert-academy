@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.2b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.2
 lang: zh-hans
-title: "子网划分实战：容量规划、拆分与验证"
-summary: "无计算器练习 IPv4 网络的子网容量规划、子网拆分、可变长子网掩码分配与边界验证。"
+title: 子网划分实战：容量规划、拆分与验证
+summary: 无计算器练习 IPv4 网络的子网容量规划、子网拆分、可变长子网掩码分配与边界验证。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家拥有四个分支机构的公司需要在路由器到货前完成地址规划。总部需要 180 台主机，每个分支机构需要 50 台主机，打印机需要稳定网段，路由器互联链路需要极小的子网。设计会议在白板上写满数字，但对每个边界都有三种不同意见。一套条理清晰的实战流程能通过块大小、主机数和书面网络表平息争论。考试中的子网划分题目就是把这套实战浓缩成单道考题。熟练度来自反复执行一套经过验证的步骤，直到对所有边界一目了然。
+:::
 
 ## 核心知识
 
@@ -41,12 +72,12 @@ VLSM 的分配顺序至关重要：先分配最大需求，将每个地址块放
 用文本形式设计该公司的完整地址方案，父地址块 `192.168.0.0/22` 服务所有站点，并通过对齐和可用范围验证每项分配。
 
 ```
-Allocation table
-Head office 180 hosts: 192.168.0.0/24 gateway .1 usable .1 to .254
-Branch A 50 hosts: 192.168.1.0/26 gateway .1 usable .1 to .62
-Branch B 50 hosts: 192.168.1.64/26 gateway .65 usable .65 to .126
-Branch C growth reserve: 192.168.1.128/26 plus 192.168.1.192/26
-Router links from 192.168.2.0/30 blocks stepping by 4
+地址分配表
+总部，180 台主机：192.168.0.0/24，网关 .1，可用范围 .1 到 .254
+分支机构 A，50 台主机：192.168.1.0/26，网关 .1，可用范围 .1 到 .62
+分支机构 B，50 台主机：192.168.1.64/26，网关 .65，可用范围 .65 到 .126
+分支机构 C 增长预留：192.168.1.128/26 和 192.168.1.192/26
+路由器链路从 192.168.2.0/30 地址块分配，每次递增 4
 ```
 
 总部的 `/24` 满足 180 台主机并留有扩容空间；分支机构的 `/26` 块各自提供 62 个可用地址，满足 50 台主机需求。第三个八位组为 1 的网段按块大小 64 拆分为 `.0`、`.64`、`.128` 和 `.192` 四个完全对齐的网络。路由器 `/30` 地址块在第三个站点网段内以 4 为步长递增。由于排序后每个广播地址都先于下一个网络地址出现，重叠检查全部通过。父网络 `/22` 在第三个八位组按 4 对齐，完整包含所有子分配。一张表格同时完成了规模评估、拆分与校验。
@@ -58,21 +89,70 @@ Router links from 192.168.2.0/30 blocks stepping by 4
 | 20 台主机 | `/27` | 总计 32，可用 30 | 最后一个八位组步长为 32 |
 | 2 台主机的路由器链路 | `/30` | 总计 4，可用 2 | 最后一个八位组步长为 4 |
 
-## 常见误区
+:::predict 证据：总部需要 180 台主机，每个分支机构需要 50 台；拟分配给分支机构的地址块是 /27。该分配能满足所述需求吗？
+/27 共有 32 个地址，通常可用的有 30 个，因此无法服务 50 台主机。每个分支机构至少分配一个 /26，它共有 64 个地址，其中 62 个通常可用，然后记录网络边界、网关预留地址和 DHCP 范围。总部较大的地址分配应单独保留；配置路由器之前，逐一检查每个子网块是否位于父级范围内且没有重叠。
+:::
+```oca-lab
+{
+  "id": "ccst-22b-branch-plan-v1",
+  "type": "branch",
+  "title": "规划分支机构子网的大小和位置",
+  "start": "size",
+  "nodes": {
+    "size": {
+      "prompt": "分支机构必须支持 50 台主机。地址规划应预留哪个前缀？",
+      "choices": [
+        {
+          "label": "预留 /27，该网段有 30 个可用地址。",
+          "verdict": "avoid",
+          "outcome": "该分支机构无法为所有必需的主机分配地址。",
+          "explain": "/27 提供的可用地址少于所需的 50 个。"
+        },
+        {
+          "label": "预留 /26，该网段有 62 个可用地址。",
+          "verdict": "best",
+          "outcome": "所述主机数量需求可以满足，并且还留有网关所需的空间。",
+          "explain": "/26 共有 64 个地址，通常可用的有 62 个。",
+          "next": "boundary"
+        }
+      ]
+    },
+    "boundary": {
+      "prompt": "父级地址块是 192.168.0.0/22，且有一个未使用、边界对齐的 /26，位于 192.168.1.64。技术员在记录该地址块前应核实什么？",
+      "choices": [
+        {
+          "label": "两个站点属于同一家公司，因此重复使用总部网络。",
+          "verdict": "avoid",
+          "outcome": "这些站点的网络地址空间发生重复。",
+          "explain": "需要路由连接的不同站点必须分配互不重叠的子网。"
+        },
+        {
+          "label": "检查该地址块位于父级范围内，且没有与其他分配重叠。",
+          "verdict": "best",
+          "outcome": "分支机构在已批准的范围内获得一个独立子网。",
+          "explain": "记录边界并检查重叠，可以避免分配冲突。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 仅按总地址数选型，忘记减去网络地址和广播地址。
 - 在父网段内把 `/26` 块放在诸如 `.32` 这样未对齐的偏移位置上。
 - 把同一地址范围同时分配给两个部门。
 - 不预留增长空间，导致业务扩展时被迫全网重新编址。
 - 让 DHCP 地址池包含网关和基础设施设备地址。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 可用主机数等于 2 的主机位数次方减 2。
 - 块大小等于 256 减去关键八位组掩码值。
 - 在 VLSM 设计中务必优先分配最大的地址块。
 - 子网边界必须对齐到块大小的整数倍。
 - 路由汇总需要完整且对齐的相邻同级地址块。
+:::
 
 ## 总结
 

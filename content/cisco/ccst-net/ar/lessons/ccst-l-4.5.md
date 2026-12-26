@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.5
 lang: ar
-title: "مفاهيم التبديل الأساسية"
-summary: "شرح جداول عناوين MAC، وتصفية MAC، وأساسيات VLAN بما يشمل نطاق البث ومنافذ trunk مقابل منافذ access."
+title: مفاهيم التبديل الأساسية
+summary: شرح جداول عناوين MAC، وتصفية MAC، وأساسيات VLAN بما يشمل نطاق البث ومنافذ trunk مقابل منافذ access.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 يبدأ جهاز switch في المختبر صباحه دون معرفة أي عناوين. وخلال دقائق، تظهر جميع الحواسيب الموصولة، والطابعة، وبوابة router في جدول إعادة التوجيه الخاص به. وبحلول الظهيرة ينقل المدرب أحد الحواسيب إلى نقطة جدار مختلفة، فيظهر العنوان نفسه على منفذ جديد بينما تستمر حركة المرور في التدفق. التبديل سلوك متعلم ذو ذاكرة قصيرة. ويفسر فهم هذه الذاكرة تدفق حركة المرور الطبيعي، وألغاز العناوين المكررة، وردود فعل أمن المنافذ port security، وسبب وجود شبكات VLAN. ويتوقع الامتحان فهم منطق جدول MAC دون حفظ تخطيطات شاشات الموردين حقلا بحقل.
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -41,16 +72,16 @@ summary: "شرح جداول عناوين MAC، وتصفية MAC، وأساسيا
 اقرأ ذاكرة التخزين المؤقت الحية للجيران على حاسوب شخصي، ثم فسر ما يجب أن يكون جهاز switch المجاور قد تعلمه من حركة المرور التي يعيد توجيهها.
 
 ```
-Windows neighbour view
+عرض الجيران في Windows
 arp -a
 
-Linux neighbour view
+عرض الجيران في Linux
 ip neighbor show
 
-Switch table concept
-MAC aa:bb:cc:11:22:33 learned on Gi1/0/8 VLAN 20
-Frame to that MAC exits only Gi1/0/8 in VLAN 20
-Unknown unicast floods inside VLAN 20
+مفهوم جدول المبدّل
+تعلّم المبدّل MAC aa:bb:cc:11:22:33 على Gi1/0/8 في VLAN 20
+يخرج الإطار المتجه إلى MAC هذا من Gi1/0/8 فقط ضمن VLAN 20
+تُغمر إطارات unicast غير المعروفة داخل VLAN 20
 ```
 
 تثبت ذاكرة الجيران في الحاسوب أي عنوان MAC للبوابة يستخدمه للإطارات البعيدة. ويفسر مفهوم جدول جهاز switch التسليم بعد حل تلك الذاكرة: يثبت تعلم المصدر كل مرسل على منفذ و VLAN، وتخرج الوجهات المعروفة من منفذ واحد، وتغمر الوجهات غير المعروفة داخل حدود الـ VLAN. انقل الحاسوب فيعيد الإطار الصادر التالي تعلم منفذه. انقله إلى منفذ VLAN مختلف فتتغير العنونة لأن نطاق البث قد تغير. وتفسر الملاحظة على المضيف مع منطق الجدول على جهاز switch مجموعة الأعراض بأكملها.
@@ -63,21 +94,25 @@ Unknown unicast floods inside VLAN 20
 | منفذ access | VLAN واحدة غير موسومة | توصيل الجهاز الطرفي | الـ VLAN الخاطئة تعطي نطاق DHCP خاطئا |
 | منفذ trunk | عدة شبكات VLAN موسومة | ارتباط بين switch و switch أو router | يجب أن تتطابق native VLAN في الطرفين |
 
-## الأخطاء الشائعة
+:::predict يظهر حاسوب منقول الآن على منفذ جديد في المحول، لكن عنوانه وبوابته تغيّرا بعد نقله. ما الذي ينبغي أن يتحقق منه الفني؟
+قارن تعيين VLAN للمنفذ الجديد بخريطة المنافذ الموثقة، لأن نطاق بث مختلفًا قد يوفّر نطاق DHCP وبوابة مختلفين.
+:::
 
+:::warning الأخطاء الشائعة
 - توقع أن يوجه جهاز switch بين شبكات VLAN دون جهاز layer 3.
 - تسمية عنوان IP للإدارة إدخالا في جدول إعادة التوجيه للمضيفين.
 - فصل الأجهزة وتوقع اختفاء الإدخالات المتعلمة فورا، إذ تحكم مؤقتات التقادم انتهاء الصلاحية.
 - التعامل مع تصفية MAC كمصادقة قوية ضد الانتحال.
 - توصيل حاسوب بمنفذ VLAN الطابعات وإلقاء اللوم على خوادم DHCP.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - تتعلم أجهزة switch عناوين MAC المصدر لكل منفذ و VLAN.
 - يخرج البث أحادي الوجهة المعروف من منفذ واحد، ويغمر غير المعروف في الـ VLAN.
 - يبقى البث داخل نطاق بث الـ VLAN.
 - تحتاج شبكات VLAN إلى أجهزة router أو layer 3 switch بينها.
 - تحمل منافذ access VLAN واحدة، وتحمل منافذ trunk عدة شبكات VLAN موسومة.
+:::
 
 ## الملخص
 

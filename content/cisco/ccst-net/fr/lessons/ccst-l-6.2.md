@@ -1,14 +1,46 @@
 ---
 id: ccst-l-6.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-6.2
 lang: fr
-title: "Concepts fondamentaux de la sécurité"
-summary: "Décrire la triade CIA (confidentialité, intégrité, disponibilité), AAA, MFA, le chiffrement, les certificats, la complexité des mots de passe, les annuaires d'identité et les menaces courantes."
+title: Concepts fondamentaux de la sécurité
+summary: Décrire la triade CIA (confidentialité, intégrité, disponibilité), AAA, MFA, le chiffrement, les certificats, la complexité des mots
+  de passe, les annuaires d'identité et les menaces courantes.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc9110.txt
+  title: HTTP Semantics (RFC 9110)
+  checked: 2026-12-09
+  expect:
+  - Hypertext Transfer Protocol
+  - HTTP semantics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Des collaborateurs cliquent sur un lien de facture soigné, un serveur rejette un certificat valide et un compte verrouillé réinitialise un mot de passe trois fois dans la même matinée. Les concepts de sécurité s'entremêlent dans chaque récit utilisateur. Confidentialité, intégrité et disponibilité (CIA) nomment ce que signifie la protection. Authentification, autorisation et traçabilité (AAA) nomment la mécanique d'accès. Le chiffrement et les certificats portent l'identité et le secret sur les câbles. Hameçonnage, logiciels malveillants, spam et déni de service nomment les forces adverses. La maîtrise au niveau débutant consiste à traduire calmement la panique des utilisateurs dans ces termes, puis à orienter l'incident sans altérer les preuves par mégarde.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,16 +73,16 @@ Les premiers gestes d'incident protègent les personnes et les preuves. Déconne
 Inspectez un avertissement de certificat suspect sous Windows en vérifiant la santé de l'horloge et les données d'adressage avant d'accuser le serveur web.
 
 ```
-Windows identity checks
+Vérifications d’identité Windows
 ipconfig /all
 w32tm /query /status
 ping -n 4 gateway-name
 
-Browser warning evidence to record
-Certificate name shown
-Issuer shown
-Validity dates shown
-Device clock date and time
+Éléments à noter concernant l’avertissement du navigateur
+Nom du certificat affiché
+Émetteur affiché
+Dates de validité affichées
+Date et heure de l’horloge de l’appareil
 ```
 
 Les informations de passerelle et de DNS fournies par DHCP valident les bases d'adressage. L'état de l'horloge révèle un décalage susceptible de faire apparaître un certificat valide comme non encore valide ou expiré. Les champs du texte d'avertissement distinguent une discordance de nom, une expiration ou un défaut de confiance. Chaque verdict oriente différemment le travail : réparation du service de temps, renouvellement du certificat, correction DNS ou escalade de sécurité lorsqu'une usurpation est plausible. La mécanique d'identité devient visible à travers ces quatre champs.
@@ -63,21 +95,87 @@ Les informations de passerelle et de DNS fournies par DHCP valident les bases d'
 | Chiffrement | Qui peut lire le contenu | TLS sur le port 443 | Confidentialité en transit |
 | Certificats | À qui appartient cette clé | Identité serveur signée par CA | Intégrité et confiance |
 
-## Pièges courants
+### Réagir à une divulgation présumée d’identifiants
 
+Classez l’événement selon les faits connus, et non selon les craintes de l’utilisateur. Le mot de passe saisi et l’approbation MFA inattendue indiquent qu’un compte pourrait être compromis. Ils ne prouvent pas quelles données ont été consultées ni si un logiciel malveillant a été exécuté. Consignez le signalement de l’utilisateur, l’expéditeur du message et son heure, l’adresse de la page si elle peut être obtenue sans risque, le compte concerné et l’heure de l’événement MFA. Conservez le message et les en-têtes pertinents conformément aux règles afin que l’équipe de sécurité puisse examiner le leurre et avertir les autres utilisateurs.
+
+Contenez l’incident au moyen des contrôles d’identité approuvés. Le personnel de sécurité peut révoquer les sessions, réinitialiser ou renouveler les identifiants, confirmer l’inscription MFA et examiner les journaux de connexion et d’audit. Si un poste peut aussi être compromis, suivez la procédure d’intervention pour les postes et isolez-le uniquement selon les consignes. Ne demandez pas à l’utilisateur de retourner sur la page ni de transférer le lien par un canal non approuvé. Une simple réinitialisation du mot de passe par le service d’assistance peut ne pas invalider les sessions actives ni supprimer une règle malveillante de boîte aux lettres ; le responsable de l’identité doit donc vérifier l’état du compte après le confinement.
+
+Expliquez les objectifs de sécurité dans le ticket. La confidentialité peut être menacée si quelqu’un a pu lire les données du compte. L’intégrité peut être menacée si le compte a pu modifier des enregistrements ou des paramètres de transfert. La disponibilité peut être touchée si le compte est verrouillé ou si l’accès au service est perturbé pendant l’intervention. Consignez les vérifications réellement effectuées, notamment la révocation des sessions et l’activité pertinente du compte, ainsi que les faits encore inconnus. Cette transmission fondée sur les éléments recueillis évite à la fois de minimiser une divulgation d’identifiants et d’affirmer à tort une intrusion non confirmée.
+
+:::predict Un membre du personnel a saisi un mot de passe sur une page de facturation suspecte, puis approuvé une demande MFA inattendue. Que doit faire en premier le service d’assistance selon la procédure de gestion des incidents ?
+Faites rapidement remonter l’incident, conservez le message et les éléments disponibles, puis suivez le processus approuvé d’intervention sur les identités pour révoquer ou réinitialiser les identifiants exposés et examiner les sessions actives. Ne supprimez pas le message et n’effacez pas l’appareil avant que l’équipe de sécurité ait pu préserver les éléments nécessaires. L’événement peut menacer la confidentialité et l’intégrité ; un confinement rapide contribue à protéger la disponibilité et les autres comptes.
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-credential-disclosure-response",
+  "type": "branch",
+  "title": "Contenir une divulgation présumée d’identifiants et classer les éléments disponibles",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un membre du personnel a saisi un mot de passe sur une page de facturation suspecte et approuvé une demande MFA inattendue. Que doit faire d’abord le service d’assistance ?",
+      "choices": [
+        {
+          "label": "Conserver le message et les heures des événements, faire remonter l’incident, puis suivre le processus approuvé pour révoquer ou réinitialiser les identifiants et examiner les sessions.",
+          "verdict": "best",
+          "outcome": "Le responsable de l’incident peut contenir l’exposition possible du compte tout en conservant les éléments nécessaires à l’enquête.",
+          "explain": "Le mot de passe saisi et l’approbation MFA justifient un examen rapide de l’identité, mais ne prouvent pas quelles données ont été consultées. Conservez les éléments et vérifiez l’état des sessions et du compte après le confinement.",
+          "next": "second"
+        },
+        {
+          "label": "Demander à l’utilisateur de supprimer le message et de redémarrer, puis attendre un nouveau signalement.",
+          "verdict": "avoid",
+          "outcome": "Des éléments utiles du message risquent d’être perdus, tandis que l’identifiant exposé et toute session active restent sans traitement.",
+          "explain": "Ne détruisez pas les éléments et ne supposez pas qu’un redémarrage règle un incident d’identité. Conservez le message et faites remonter l’incident par la procédure approuvée d’intervention sur les identités."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Le journal de connexion indique une vérification d’identité réussie, mais rien ne prouve encore que l’utilisateur a ouvert le partage financier. Quelle conclusion le responsable de l’intervention doit-il tirer ?",
+      "choices": [
+        {
+          "label": "La connexion réussie prouve que les données financières ont été copiées ; signalez un vol de données confirmé.",
+          "verdict": "avoid",
+          "outcome": "Cette conclusion va au-delà de ce que permettent d’établir les éléments de connexion disponibles.",
+          "explain": "Un événement d’identité réussi ne constitue pas un relevé d’accès aux fichiers ni d’exfiltration. Examinez les autorisations et les éléments d’audit, et indiquez comme inconnus les faits qui restent à établir."
+        },
+        {
+          "label": "L’authentification a réussi ; examinez les autorisations et les journaux d’audit avant d’affirmer qu’il y a eu accès aux données.",
+          "verdict": "best",
+          "outcome": "Le dossier d’incident distingue la preuve d’identité de l’autorisation de lire le partage et des éléments démontrant son utilisation réelle.",
+          "explain": "L’authentification indique qui s’est connecté. L’autorisation détermine ce à quoi cette identité peut accéder, et la traçabilité enregistre les actions effectuées. Une connexion réussie ne prouve pas à elle seule qu’un fichier a été lu."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Consigner la différence entre impact confirmé et impact présumé
+
+Une bonne transmission distingue un événement observé de ses conséquences possibles. L’utilisateur indique avoir saisi un mot de passe et approuvé une demande inattendue. Le responsable peut confirmer le compte, le message, l’heure de la demande et les événements de connexion, mais ne doit pas affirmer que des enregistrements ont été copiés sans élément issu de la source d’audit pertinente. Indiquez ce qui a été conservé, les mesures d’intervention terminées, le responsable de l’enquête et la date du prochain examen. Cette précision aide l’équipe de sécurité à prendre ses décisions et évite d’alarmer inutilement le reste du personnel.
+
+MFA est un second facteur, pas une garantie que chaque demande est légitime. L’utilisateur qui approuve une demande inattendue doit la signaler immédiatement, même si la connexion lui semble familière. L’équipe chargée des identités doit examiner les sessions récentes et les modifications du compte, notamment les paramètres de transfert ou de récupération lorsque ces enregistrements sont disponibles. Si une réinitialisation des identifiants est nécessaire, suivez le processus approuvé de gestion des identités et confirmez que l’ancienne session n’a plus accès. Ne recueillez pas le mot de passe de l’utilisateur et ne lui demandez pas d’envoyer un code à usage unique au service d’assistance. Le personnel d’assistance ne doit jamais devenir une nouvelle voie d’exposition des identifiants.
+
+Après le confinement, traduisez les éléments en termes CIA et AAA utilisés dans le ticket. Une connexion au compte relève de l’authentification. L’accès à un fichier donné relève de l’autorisation. Un relevé indiquant que le fichier a été ouvert constitue un élément de traçabilité. La confidentialité est menacée lorsqu’une personne non autorisée peut lire des informations ; l’intégrité l’est si elle peut les modifier. La disponibilité décrit la possibilité pour les utilisateurs légitimes de continuer à utiliser le service. Des distinctions claires rendent le rapport d’incident utile aux intervenants comme aux auditeurs.
+
+:::warning Pièges courants
 - Qualifier tout problème de connexion d'échec d'authentification alors que l'autorisation a refusé l'accès.
 - Traiter les rituels de complexité des mots de passe comme un substitut à la MFA et au contrôle des fuites.
 - Supprimer un message suspect avant que les en-têtes et les preuves ne soient préservés.
 - Accuser les serveurs pour des avertissements de certificat causés par une horloge client décalée.
 - Signaler un hameçonnage en transférant simplement le leurre sans utiliser le circuit de signalement.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - CIA désigne les objectifs de protection. AAA désigne la mécanique d'accès.
 - La MFA ajoute une seconde classe de preuve au-delà des mots de passe.
 - Les annuaires d'identité centralisent comptes, groupes et récupération.
 - Les certificats lient les clés aux noms via des autorités de certification.
 - L'hameçonnage, les logiciels malveillants, le spam et le déni de service menacent des objectifs différents.
+:::
 
 ## Résumé
 

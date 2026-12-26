@@ -1,14 +1,52 @@
 ---
 id: ccst-l-1.5b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: zh-hans
-title: "深入名称与地址服务：DNS 与 DHCP"
-summary: "深入理解 DNS 与 DHCP，包括缓存、记录类型、DORA 交互、租约、中继和典型故障特征。"
+title: 深入名称与地址服务：DNS 与 DHCP
+summary: 深入理解 DNS 与 DHCP，包括缓存、记录类型、DORA 交互、租约、中继和典型故障特征。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一台分支机构的笔记本电脑每天早上开机都会遇到一连串小故障：IP 地址看起来正常，但按域名发邮件失败，而一台旧打印机在快捷方式里还保留着早已消失的网络名称。连续三天的工单指向了三个不同的原因，直到有人把证据按顺序排开：笔记本电脑刚通过中继续订了租约，解析器缓存里存着过期记录，而打印机记录指向了一个已停用的地址。名称和地址服务往往悄无声息地失效，并借助缓存让人产生错觉。深入掌握 DNS 和 DHCP，只需结合 `nslookup` 和租约信息就能在五分钟内给出定论。
+:::
 
 ## 核心知识
 
@@ -41,7 +79,7 @@ DNS 的故障特征包括：IP 地址测试成功但域名测试失败、因过�
 在一台出现“按名称发邮件失败但按地址测试通过”故障的 Windows 笔记本电脑上，按上述联合顺序执行取证命令。
 
 ```
-Windows evidence order
+Windows 证据检查顺序
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 203.0.113.25
@@ -60,21 +98,29 @@ ipconfig /displaydns
 | 域名解析到错误地址 | DNS 缓存或 hosts 文件 | 直接向指定服务器查询对比 | 修正权威数据，清缓存作为验证手段 |
 | 域名慢、IP 地址快 | DNS 地址族或路径 | 分别查询 A 和 AAAA 记录 | 修复解析器路径与 IPv6 连通完整性 |
 
-## 常见误区
+### 工单分析示例：区分租约和名称记录
 
+笔记本电脑的地址看起来正确，但这只能说明它当前持有的配置。检查租约来源和续租时间，确认 DHCP 中继为正确的子网转发了当前地址分配。然后向已配置的解析器查询邮件服务，并将答复与预期的当前记录比较。权威记录更改后，本地过期缓存仍可能保留旧结果，因此应记录从另一台客户端或解析器进行新查询时结果是否不同。打印机快捷方式属于另一项记录问题：如果其名称指向已停用的地址，清除笔记本电脑缓存不会更新记录负责人维护的记录，也无法修正打印机地址。与管理该区域的人协调更正，并在相关缓存生存时间过后，通过分支机构解析器验证答复。应在工单的不同字段中分别记录 DHCP 和 DNS 证据，因为续租成功不能证明名称解析正常，DNS 答复正确也不能证明主机持有有效租约。这样可以避免反复重置而抹去证据，却没有修复根源。
+
+:::predict 分支机构的笔记本电脑经中继续租后，按名称访问邮件失败，打印机快捷方式解析到已停用的地址；哪些项目应分别检查？
+确认笔记本电脑的租约来源、子网和续租状态，然后分别检查解析器返回的邮件服务答复和打印机记录。将过期缓存结果与新查询进行比较，并确认更正后的记录已传播；有效的 DHCP 租约无法修复 DNS 数据。
+:::
+
+:::warning 常见误区
 - 在客户端根本没有获得租约的情况下去责怪 DNS 解析。
 - 把反复刷新本地缓存当作修复错误权威数据的永久解决方案。
 - 忽视导致间歇性错误网关的流氓 DHCP 服务器。
 - 在双栈延迟故障期间仅测试 IPv4 域名解析。
 - 让打印机每晚漂移更换地址，而不是配置 DHCP 保留。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - DORA 概括了 Discover、Offer、Request、Acknowledgement 四个阶段。
 - DHCP 中继代理负责跨越路由边界转发 DHCP 广播。
 - 地址保留 (reservation) 能稳定基础设施设备的 IP 地址。
 - 缓存使 DNS 应答成为受 TTL 影响的时效性证据。
 - 向指定服务器运行 `nslookup` 可以将本地缓存与权威应答区分开。
+:::
 
 ## 总结
 

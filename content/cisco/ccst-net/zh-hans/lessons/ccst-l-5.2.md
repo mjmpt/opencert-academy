@@ -1,14 +1,46 @@
 ---
 id: ccst-l-5.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.2
 lang: zh-hans
-title: "用 Wireshark 抓包"
-summary: "区分抓包过滤器与显示过滤器，规范地开始、停止并保存一次抓包会话，让证据可复现可复查。"
+title: 用 Wireshark 抓包
+summary: 区分抓包过滤器与显示过滤器，规范地开始、停止并保存一次抓包会话，让证据可复现可复查。
+origin: ai-draft
+sources:
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+- url: https://man7.org/linux/man-pages/man8/tcpdump.8.html
+  title: tcpdump(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - capture file
+  - network interface
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 远程桌面会话每小时恰好卡顿十秒。`ping` 丢包看起来随机，每次重启似乎都有帮助，直到下一个周期。网络人员怀疑是普通的 `ping` 汇总掩盖了重传和复位。决定性证据位于更低一层，在实际帧里。Wireshark 可从选定接口记录实时流量、解码协议，并保存会话供检查。初级技能意味着选对抓包、复现故障、干净停止、保存文件，并记下抓包主机、接口、过滤器和时间窗，让证据保持可解读。
+:::
 
 ## 核心知识
 
@@ -41,15 +73,15 @@ summary: "区分抓包过滤器与显示过滤器，规范地开始、停止并�
 在 Windows 主机上抓一次失败的共享打开动作。抓包时按服务器主机过滤，复现打开动作，停止并保存会话。
 
 ```
-Wireshark capture filter
+Wireshark 捕获筛选器
 host 192.168.20.25
 
-Display filters used after saving
+保存后使用的显示筛选器
 dns
 tcp.port == 445
 tcp.analysis.retransmission
 
-Linux terminal capture equivalent
+Linux 终端中的等效抓包命令
 tcpdump -i eth0 -w share-test.pcap host 192.168.20.25
 ```
 
@@ -62,21 +94,33 @@ tcpdump -i eth0 -w share-test.pcap host 192.168.20.25
 | 终端抓包 | 在受影响主机上 | 看到主机流加广播 | 漏掉其他网段流量 |
 | 镜像或分光抓包 | 交换机 SPAN 或硬件分光器 | 较广地看到选定流 | 端口设置需要工程师协助 |
 
-## 常见误区
+### 围绕每小时出现的卡顿安排短时抓包
 
+工单应注明出现卡顿的工作站、其连接的远程主机、所用接口、用户执行的操作以及本地时钟时间。如果工作站同时有 Wi-Fi、扩展坞以太网和 VPN 适配器，应在实际承载远程桌面流量的接口上抓包。路由和接口证据能帮助下一位分析人员避免把空闲适配器上的抓包误当成有效记录。抓包位置也很重要。终端抓包可以显示主机的通信，但无法证明交换机或其他网段观察到了什么。
+
+围绕已知的每小时事件进行短时抓包。主机筛选器可以减少无关流量，但只有确认应用实际使用的传输协议后，才应加入服务端口。如果筛选条件过窄，解释连接建立或名称解析所需的数据包可能根本不会被记录。尝试显示筛选器之前，先保存原始抓包文件。之后可以调整显示筛选器，因为它只会从当前视图中隐藏数据包。抓包筛选器则会将数据包永久排除在保存的证据之外。
+
+查看文件时，如果策略允许，应将受影响的那一分钟与同一工作站上的正常会话进行比较。判断延迟发生在请求发出之前、等待响应期间，还是重复重传过程中。记录数据包时间和方向，但不能仅凭没有响应就断言防火墙拦截了流量。对端可能不会回复诊断数据包，或者抓包点可能看不到返回路径。记录文件能够证明的内容以及无法证明的内容。数据包负载可能包含敏感内容，因此应将文件传到获准的证据存储位置，并限制为有需要的支持人员访问。
+
+:::predict 远程桌面会话每到整点就卡顿十秒，而短时 ping 测试没有显示持续丢包。哪种抓包计划最有可能保留有用证据，同时避免采集无关流量？
+在预期时间段对受影响的终端抓包。只有在主机和服务端口抓包筛选器能够涵盖完整通信时才使用它，然后重现卡顿，并保存带有时间戳和接口详情的原始文件。接着使用可逆的显示筛选器检查重传、重置和时序。ping 汇总正常，不能排除传输卡顿或应用交互问题。
+:::
+
+:::warning 常见误区
 - 故障已经过去之后才开始抓包。
 - 过滤太窄，把失败主机的会话排除了。
 - 只保存截图而不是抓包文件。
 - 在繁忙接口上无轮转无停止地记录数小时。
 - 在批准的证据处理之外分享抓包文件。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - BPF 式抓包过滤器决定记录，显示过滤器决定查看。
 - 选承载故障流量的接口。
 - 在抓包窗内复现最初动作。
 - 保存文件时附带记录的上下文。
 - `tcpdump` 产生可供日后 Wireshark 分析的便携文件。
+:::
 
 ## 总结
 

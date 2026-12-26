@@ -1,14 +1,44 @@
 ---
 id: ccst-l-1.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.2
 lang: fr
-title: "Bande passante, débit utile, latence et délai"
-summary: "Distinguer la bande passante du débit utile et expliquer la latence, le délai, la gigue, les tests de vitesse et les résultats Iperf."
+title: Bande passante, débit utile, latence et délai
+summary: Distinguer la bande passante du débit utile et expliquer la latence, le délai, la gigue, les tests de vitesse et les résultats Iperf.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une clinique signale que son test de vitesse Internet affiche 300 Mbit/s en téléchargement, mais le personnel indique que l'application de planification semble lente pendant les périodes de forte activité. Les fichiers finissent par arriver, mais les écrans se figent pendant deux secondes par moments. Le ticket ne contient aucune erreur et aucun avertissement de perte de paquets. Le technicien doit expliquer pourquoi un excellent résultat de test de vitesse peut coexister avec une mauvaise expérience utilisateur. La réponse consiste à séparer la capacité du débit effectivement atteint, et le débit de la réactivité. La bande passante décrit un plafond. Le débit utile (throughput) décrit la vitesse réellement fournie. La latence et le délai décrivent le temps. La gigue (jitter) décrit la variation de ce temps. Un chemin rapide mais instable peut néanmoins paraître défaillant.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,13 +71,13 @@ L'interprétation exige de la rigueur. Exécutez le même test depuis le même t
 Vous soupçonnez le lien d'accès de la clinique. Exécutez un test Iperf filaire entre le PC de la clinique et un serveur local, puis répétez vers un homologue d'une succursale.
 
 ```
-On the test server
+Sur le serveur de test
 iperf3 -s
 
-On the clinic PC to the local server for 10 seconds
+Depuis le PC de la clinique vers le serveur local pendant 10 secondes
 iperf3 -c 192.168.10.25 -t 10
 
-Reverse direction test
+Test dans le sens inverse
 iperf3 -c 192.168.10.25 -t 10 -R
 ```
 
@@ -61,21 +91,74 @@ Un résultat proche de 940 Mbit/s vers le serveur local prouve que le chemin LAN
 | Gigue (jitter) | Variation du délai | ms | Iperf UDP, outils voix |
 | Perte de paquets | Part des paquets non livrés | pourcentage | Ping, Iperf UDP |
 
-## Pièges courants
+### Analyse guidée d’un ticket : considérer le test de débit comme une mesure parmi d’autres
 
+Le résultat de 300 Mbit/s indique le débit atteint par ce test à cet instant. Il ne montre pas si les requêtes individuelles de l’application de planification ont des temps aller-retour courts ou stables pendant la période de forte activité. Les blocages de deux secondes indiquent que le technicien doit comparer la réactivité et ses variations en reproduisant l’action de l’utilisateur. Notez quand le délai survient, la connexion du client, la destination et si d’autres utilisateurs sont touchés. Un test de latence peut révéler des changements du temps de réponse ; la gigue décrit l’ampleur des variations de délai entre les mesures. Un outil de débit comme Iperf peut mesurer un chemin contrôlé entre des points de terminaison, mais son résultat ne correspond pas à une transaction applicative et ne doit pas être présenté comme tel. Comparez une période calme à la plage chargée signalée, en gardant les mêmes points de terminaison et la même durée de test. Si le débit reste élevé tandis que la latence ou la gigue augmente, les mesures expliquent pourquoi un fichier peut finir par arriver alors que les écrans interactifs se figent. Si les deux mesures semblent normales, mais que la requête de planification reste lente, recueillez les durées mesurées côté application et transmettez le ticket au responsable du service. N’assimilez pas le résultat d’un seul téléchargement à l’expérience de l’utilisateur de bout en bout.
+
+:::predict Le test de débit de la clinique indique 300 Mbit/s, mais les écrans de planification se figent pendant deux secondes aux heures chargées. Quelles mesures faut-il comparer avant d’accuser le manque de bande passante ?
+Reproduisez la même transaction applicative pendant une période calme et une période chargée, en consignant la latence et ses variations. Lancez ensuite un test Iperf contrôlé entre des points de terminaison fixes pour vérifier le débit du chemin. Le résultat du téléchargement indique un débit atteint dans un cas donné, pas la réactivité de chaque requête applicative.
+:::
+```oca-lab
+{
+  "id": "ccst-12-clinic-throughput-latency",
+  "type": "branch",
+  "title": "Distinguer le débit de la clinique du délai des interactions",
+  "start": "symptom",
+  "nodes": {
+    "symptom": {
+      "prompt": "Le test de débit de la clinique indique 300 Mbit/s, mais les écrans de planification se figent pendant deux secondes à l’heure du déjeuner. Que doit d’abord établir le technicien ?",
+      "choices": [
+        {
+          "label": "Répéter une transaction de planification définie aux heures chargées et calmes, puis consigner le délai de réponse et ses variations.",
+          "verdict": "best",
+          "outcome": "Le ticket contient des éléments comparables sur le délai réellement subi par les utilisateurs.",
+          "explain": "Un téléchargement de test de débit fournit une mesure de débit pour ce test. Reproduire la même transaction applicative à différentes périodes permet d’examiner le symptôme de latence et de gigue.",
+          "next": "compare"
+        },
+        {
+          "label": "Considérer le résultat de 300 Mbit/s comme une preuve que l’application et le réseau fonctionnent correctement.",
+          "verdict": "avoid",
+          "outcome": "Le blocage signalé par l’utilisateur reste inexpliqué malgré la mesure d’un seul transfert volumineux.",
+          "explain": "Le débit ne précise pas la rapidité ni la régularité d’exécution d’une requête interactive. Mesurez directement le symptôme."
+        }
+      ]
+    },
+    "compare": {
+      "prompt": "La transaction applicative est lente à l’heure du déjeuner. Quelle vérification complémentaire peut aider à distinguer le débit du chemin de la réactivité de l’application ?",
+      "choices": [
+        {
+          "label": "Exécuter Iperf entre les mêmes points de terminaison contrôlés et comparer le débit, sans présenter cette mesure comme une durée d’exécution applicative.",
+          "verdict": "best",
+          "outcome": "L’équipe peut comparer une mesure du débit du chemin avec le délai applicatif consigné séparément.",
+          "explain": "Iperf mesure le débit entre des points de terminaison. Distinguer ce résultat de la latence applicative évite de confondre un test de transfert volumineux avec l’expérience de l’utilisateur."
+        },
+        {
+          "label": "Lancer un autre test de téléchargement depuis un autre emplacement et utiliser son débit maximal comme temps de réponse de l’application.",
+          "verdict": "avoid",
+          "outcome": "Des points de terminaison différents et un transfert volumineux ne permettent pas d’expliquer la durée de la requête de planification.",
+          "explain": "Une comparaison utile conserve des points de terminaison et des conditions contrôlés. Le temps de réponse applicatif et le débit sont deux mesures distinctes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - Signaler la vitesse du lien comme vitesse atteinte alors qu'un transfert s'exécute nettement plus lentement.
 - Comparer des Mo/s (MB/s) avec des Mbit/s sans appliquer le facteur de conversion par huit.
 - Accuser la bande passante pour une voix hachée alors que la gigue et la perte de paquets sont les véritables défauts.
 - Se fier à un seul test de vitesse navigateur vers un serveur distant comme preuve concernant une application locale.
 - Changer en même temps de serveur de test, de nombre de flux et d'appareil, ce qui rend les résultats incomparables.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - La bande passante est la capacité, le débit utile (throughput) est le taux atteint et le goodput ne compte que les données utiles.
 - La latence est le temps, la gigue est la variation de ce temps et la perte correspond aux paquets manquants.
 - Le temps d'aller-retour (RTT) du `ping` n'est pas la latence aller simple.
 - Iperf teste un homologue et un sens choisis, contrairement à un test de vitesse navigateur générique.
 - Le nombre de flux parallèles et la durée du test doivent être consignés pour une comparaison équitable.
+:::
 
 ## Résumé
 

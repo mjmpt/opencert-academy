@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticket says the intranet is down from one office. The browser shows a name error, a colleague insists the server pinged fine yesterday, and nobody recorded which address was pinged. Four small commands end the confusion in minutes when run in sequence. ipconfig or ip reveals local addressing. ping tests echo reachability in expanding rings. tracert reveals routed hops. nslookup interrogates DNS directly. Firewall policy sits behind every silence, because ICMP echo can be filtered while real services pass. Interpretation discipline decides whether a command result informs or misleads.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,79 @@ Rings succeed outward until one boundary fails. Address view clears addressing. 
 | tracert | Routed path hops | Hop list to destination | Asterisks misread as one dead router |
 | nslookup | DNS server data | Answer with server header | Cache assumed equal to server truth |
 
-## Common pitfalls
+### Trace a DNS failure in one office
 
+Start with the exact workstation, affected adapter, and name from the ticket. An address command can show whether the workstation has an address, prefix, default gateway, and DNS server on the interface in use. If multiple adapters are active, record each separately and inspect the route selection. A correct address on an unused dock adapter does not explain traffic leaving over Wi-Fi or a VPN. Fixing an address based on the wrong adapter output can create a second fault.
+
+The gateway reply narrows the issue: local addressing and one part of the local path are working. It does not show that the resolver is reachable or returning the correct record. The unexpected `nslookup` answer is a more direct clue. Record the server header and response, compare the configured resolver with an approved known-good server, then inspect cached answers and local overrides. A cache flush can be a controlled test, but it is not a durable fix if the resolver continues to return incorrect data. Do not edit hosts files or DNS settings until the source of the mismatch is identified.
+
+After name resolution is corrected, test the actual service by its expected name and port. A successful ping is not a substitute for an application connection because echo traffic and the service use different protocols and policies. If the address works but the name does not, keep the investigation with DNS. If the correct address resolves but the application still fails, record the service result and route the ticket to the owner of the next boundary. This sequence gives each team concrete evidence instead of a broad claim that the network is down.
+
+:::predict One office reports that `files.example.test` fails in a browser. `ipconfig /all` shows an address and gateway, the gateway responds, and `nslookup` against the configured resolver returns an unexpected address. What should the technician verify next?
+Compare the configured resolver's answer with an approved authoritative or known-good resolver, record the answering server and exact result, and check the host's resolver cache and hosts-file overrides before changing settings. Gateway success establishes local IP reachability, not correct DNS data. Test the real service only after the name result is understood.
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-dns-diagnostic-sequence",
+  "type": "branch",
+  "title": "Resolve the name failure before testing the service",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The office workstation reaches its gateway, but `nslookup` for `files.example.test` returns an unexpected address from the configured resolver. What should the technician check before editing the host?",
+      "choices": [
+        {
+          "label": "Flush the cache and change the address on the workstation immediately.",
+          "verdict": "avoid",
+          "outcome": "The change may hide the symptom briefly while leaving an incorrect resolver answer in place.",
+          "explain": "A cache flush is a controlled test, not a diagnosis. Confirm the resolver, cache, and hosts-file evidence before altering addressing or name settings."
+        },
+        {
+          "label": "Compare the configured resolver with an approved known-good answer and inspect local cache or hosts-file overrides.",
+          "verdict": "best",
+          "outcome": "The technician can identify whether the unexpected result comes from DNS data or a local override before changing settings.",
+          "explain": "Gateway reachability does not prove DNS correctness. Record the answering server and result, then compare the record and local resolution layers before applying a change.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The name now resolves to the approved address, but the browser still cannot open the site. Which check best isolates the remaining layer?",
+      "choices": [
+        {
+          "label": "Test the actual service connection by its expected name and port, and capture the error and time.",
+          "verdict": "best",
+          "outcome": "The technician can hand off a service-layer result after confirming name resolution.",
+          "explain": "With the approved address resolved, the next evidence should test the application path rather than repeat the name or echo check."
+        },
+        {
+          "label": "Repeat ping until the server returns an echo reply.",
+          "verdict": "avoid",
+          "outcome": "The team still does not know whether the application service accepts the required connection.",
+          "explain": "ICMP echo is separate from the web service. Test the real service by its expected name and port, then record the application result and time."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Pinging a name first and blaming DNS when association never worked.
 - Treating filtered ICMP silence as proof the server is down.
 - Ignoring which adapter and default route the host actually used.
 - Reading one tracert hop as the whole routed truth.
 - Flushing caches as a fix without asking the server directly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Address commands establish scope before reachability tests.
 - Ping in rings localises breaks between successes.
 - Tracert reveals hops and approximate break points.
 - nslookup bypasses cache and names the answering server.
 - Firewalls filter ICMP while services may still pass.
+:::
 
 ## Summary
 

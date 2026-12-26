@@ -8,6 +8,10 @@ title: "Access methods for network devices"
 summary: "Differentiate RDP, SSH, telnet, VPN, console, NMS, cloud management, and scripted access for collecting device data."
 origin: ai-draft
 sources:
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-15/command_reference/b_1715_9200_cr/interface_and_hardware_commands.html
+    title: "Interface and Hardware Commands (Catalyst 9200, IOS XE 17.15)"
+    checked: 2026-12-26
+    expect: ["show ip interface brief", "IP-Address"]
   - url: https://www.rfc-editor.org/rfc/rfc4251.txt
     title: "SSH Protocol Architecture (RFC 4251)"
     checked: 2026-12-09
@@ -26,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The monitoring screen shows a branch router in red. The on site technician has a laptop, a blue console lead, a phone with a management app, and credentials for several access paths. Which door should open first, and which door must never open on a reachable network. Access method choice is a security and reliability decision made in seconds. Secure shell encrypts management. Telnet sends the same conversation in clear text. Console works when the network does not. VPNs carry private paths across public networks. Management platforms collect evidence without door knocking device by device.
+:::
 
 ## What you need to know
 
@@ -67,7 +71,7 @@ Open terminal at device serial settings
 Recover or verify management address
 
 Repeatable collection pattern
-ssh admin@192.168.20.1 show-running-tease omitted in ticket text
+ssh admin@192.168.20.1 "show ip interface brief"
 
 Linux scripted check
 ssh -o BatchMode=yes ops@192.168.20.1 hostname
@@ -84,21 +88,85 @@ The console path works with no IP reachability and proves device local state. Se
 | VPN tunnel | Tunnel encryption | Remote private access | Split versus full scope |
 | NMS polling | Depends on protocol version | Continuous evidence | Credentials and coverage gaps |
 
-## Common pitfalls
+### Choose an approved device management path
 
+First identify the device, the requested evidence, the approved management network, and the person who authorized the change or read-only collection. The access method must match the device capability and the organization's control path. SSH protects the interactive management session in transit; it does not by itself prove the operator is on the correct device or has the right permission. Verify the device name and address from the ticket or inventory before entering commands, and use the assigned account rather than a shared credential.
+
+The VPN and jump host create a controlled route from the branch to the management segment. A direct connection from any workstation can bypass monitoring, access controls, or source restrictions. Telnet does not protect the session contents, so an old note is not a valid reason to use it. If SSH is unavailable, stop and follow the approved exception or console procedure rather than silently switching protocols. An out-of-band console can be appropriate during a network outage when the technician is authorized to use that path, but it should be logged as a separate access route.
+
+Collect only the requested evidence. Read-only commands reduce the chance of an accidental configuration change, while NMS or approved scripts may be better for repeated inventory across many devices. Store output in the approved ticket or evidence location and avoid copying passwords, private keys, or unrelated customer data. A useful access record includes requester, approver, operator, device, method, source path, time window, and collected evidence. That record helps separate a real device issue from an access-path failure and supports later review without exposing credentials.
+
+:::predict A managed switch must be checked from a branch office, but the approved path is a VPN and jump host. The device supports SSH, while an old note suggests telnet from any workstation. Which access method should the technician use?
+Use the approved VPN and jump-host route, then connect with SSH from the managed workstation using the assigned account and least-privilege authorization. Confirm the target identity before collecting data, and record the time and device. Do not use the unapproved telnet shortcut, which exposes the session and bypasses the intended management boundary.
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-approved-device-access",
+  "type": "branch",
+  "title": "Use the authorized management path for device evidence",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The branch switch must be checked through the approved VPN and jump host. SSH is supported, while an old note suggests telnet from any workstation. Which method should the technician choose?",
+      "choices": [
+        {
+          "label": "Use the managed workstation through the VPN and jump host, then verify the device identity and connect with assigned-account SSH.",
+          "verdict": "best",
+          "outcome": "The operator follows the controlled route and creates an attributable management session.",
+          "explain": "SSH protects the session in transit, while the VPN and jump host enforce the expected management path. Verify the target and use the least-privilege assigned account.",
+          "next": "second"
+        },
+        {
+          "label": "Connect directly with telnet from the nearest workstation to avoid jump-host delay.",
+          "verdict": "avoid",
+          "outcome": "The session bypasses the intended management boundary and exposes its contents in transit.",
+          "explain": "An old note does not authorize an insecure shortcut. Use the approved route and a supported protected protocol; stop and request an approved exception if SSH is unavailable."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The jump host cannot reach the switch at the ticketed address. What should the operator verify before collecting or changing device data?",
+      "choices": [
+        {
+          "label": "Try the factory address and a shared administrator password from another laptop.",
+          "verdict": "avoid",
+          "outcome": "The attempt risks reaching the wrong device and using an unaccountable credential.",
+          "explain": "Unverified addresses and shared credentials break target assurance and access accountability. Keep the approved identity and management path intact."
+        },
+        {
+          "label": "Confirm the target address and device identity against inventory, then check the approved route and escalate the access-path failure.",
+          "verdict": "best",
+          "outcome": "The team distinguishes a routing or authorization problem from a device problem without bypassing the boundary.",
+          "explain": "Verify the intended target and management path first. Record the source, destination, time, and error for the network or access owner; do not silently use a different path."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Evidence at the access boundary
+
+If the SSH session fails, preserve the exact error and determine whether the failure occurs before or after the jump host reaches the management segment. A timeout, an authentication rejection, and a host-key warning indicate different boundaries. Confirm the destination address and name from inventory, then compare the permitted source path and the device's expected management service. Do not retry credentials against an uncertain target. If a host-key identity changes unexpectedly, stop and ask the device owner to validate the change through a trusted channel. That observation may be routine replacement or a security concern, and the technician should not guess which.
+
+A successful connection also needs scope. The ticket should explain whether the operator is collecting read-only state, applying an approved change, or responding to an outage. Restrict command privilege to that task and capture the resulting output in a protected record. When an NMS already collects the requested status, use the approved collection path rather than opening a new interactive session. For a one-time console session, note who had physical or remote-console access and when it ended. These details make the access method auditable without exposing credentials or expanding permissions.
+
+:::warning Common pitfalls
 - Using telnet on a reachable production network for convenience.
 - Treating console cables as clutter and discovering their absence during an outage.
 - Exposing RDP directly to the internet without a gateway.
 - Running fleet scripts with one shared embedded password.
 - Confusing split tunnel scope with full tunnel protection.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - SSH encrypts and authenticates management over port 22.
 - Telnet is clear text and belongs in labs only.
 - Console works out of band when networks fail.
 - VPNs extend private paths across shared networks.
 - NMS and scripts scale evidence collection safely.
+:::
 
 ## Summary
 

@@ -1,14 +1,74 @@
 ---
 id: ccst-l-1.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: ar
-title: "التطبيقات والبروتوكولات"
-summary: "وصف بروتوكولات TCP وUDP وFTP وSFTP وTFTP وHTTP وHTTPS وDHCP وDNS وICMP وNTP من حيث الوظيفة والنقل والمنفذ والموثوقية."
+title: التطبيقات والبروتوكولات
+summary: وصف بروتوكولات TCP وUDP وFTP وSFTP وTFTP وHTTP وHTTPS وDHCP وDNS وICMP وNTP من حيث الوظيفة والنقل والمنفذ والموثوقية.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc9110.txt
+  title: HTTP Semantics (RFC 9110)
+  checked: 2026-12-09
+  expect:
+  - Hypertext Transfer Protocol
+  - HTTP semantics
+- url: https://www.rfc-editor.org/rfc/rfc959.txt
+  title: File Transfer Protocol (RFC 959)
+  checked: 2026-12-09
+  expect:
+  - File Transfer Protocol
+  - data connection
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+- url: https://www.rfc-editor.org/rfc/rfc5905.txt
+  title: Network Time Protocol Version 4 (RFC 5905)
+  checked: 2026-12-09
+  expect:
+  - Network Time Protocol
+  - synchronization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 يبلغ مستخدم أن محرك الأقراص المشترك يعمل، لكن صفحات الويب تتحمل ببطء، وساعة الطابعة تنحرف بدقائق، ويظهر حاسوب محمول جديد عنوانا يبدأ بـ 169.254. تبدو هذه الشكاوى غير مترابطة حتى تصنفها أسماء البروتوكولات. يستخدم محرك الأقراص المشترك خدمات الملفات عبر TCP. وتستخدم صفحات الويب بروتوكول HTTP عبر TCP، وبشكل مؤمّن كبروتوكول HTTPS. ويشير انحراف الوقت إلى NTP. ويشير العنوان ضمن النطاق 169.254.0.0/16 إلى فشل DHCP والعنونة التلقائية المحلية. لكل بروتوكول وظيفة، وبروتوكول نقل، ومنافذ شائعة. ويعتمد الدعم في المستوى المبتدئ بدرجة كبيرة على تمييز الخدمة المسؤولة عن العرض الظاهر.
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -41,7 +101,7 @@ summary: "وصف بروتوكولات TCP وUDP وFTP وSFTP وTFTP وHTTP وHTT
 من حاسوب محمول يعمل بنظام Windows، اختبر تحليل الأسماء، وحركة الصدى، وتعيين العنوان. تفصل النتائج بين DNS ومعالجة ICMP وحالة DHCP.
 
 ```
-Windows checks
+فحوص Windows
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 printer.local
@@ -63,21 +123,29 @@ w32tm /query /status
 | ICMP | بجانب IP | بلا منفذ | الأخطاء والصدى |
 | NTP | UDP | 123 | مزامنة الساعات |
 
-## الأخطاء الشائعة
+### مراجعة تذكرة محلولة: اربط كل عَرَض بخدمته
 
+عنوان 169.254 هو أقوى دليل على أن الحاسوب المحمول لم يحصل على إعداد DHCP المعتاد، لذا افحص حالة الاتصال وتفاصيل مدة الإيجار أولًا بدل محاولة إصلاح الطابعة أو متصفح الويب. يستخدم محرك الأقراص المشترك وصفحات الويب بروتوكولات تطبيق تعتمد على TCP، لكن قد تختلف أسباب بطئها؛ فبطء صفحة لا يثبت وحده وجود خلل في TCP. يشير توقيت الطابعة إلى إعداد NTP أو إمكانية الوصول إليه، وينبغي مقارنة وقتها بمصدر الوقت المُعدّ. تحقّق من تحليل اسم محرك الأقراص المشترك ومن إمكانية الوصول إلى نقطة نهاية خدمة الملفات قبل اختبار صلاحية المستخدم. وفي الوصول إلى الويب، ميّز بين البحث عن DNS والاتصال بخدمة HTTPS. دوّن البروتوكول والخدمة المتوقعة المسؤولة عن كل فحص. يضيّق اسم البروتوكول نطاق العطل المحتمل، لكن على الفني أن يرصد نتيجة عند ذلك الحد. يمنع هذا التسلسل جمع أعراض غير مرتبطة في حادثة مبهمة عنوانها «الشبكة»، ويمنح فريق الدعم التالي سجلًا يمكن إعادة فحصه.
+
+:::predict حصل حاسوب محمول جديد على عنوان 169.254، ووقت الطابعة غير صحيح، ويبلغ المستخدمون عن بطء الصفحات. أي عَرَض ينبغي التحقيق فيه أولًا، ولماذا؟
+ابدأ بمدة إيجار DHCP للحاسوب المحمول وأدلة الاتصال، لأن 169.254.0.0/16 يدل على استخدام عنونة تلقائية محلية بعد تعذر الحصول على الإعداد المعتاد. افحص وقت الطابعة بمقارنته مع NTP على نحو مستقل، وافصل البحث عن أسماء الويب عن توقيت اتصال HTTPS بدل التعامل مع المشكلات الثلاث كعطل واحد.
+:::
+
+:::warning الأخطاء الشائعة
 - الخلط بين SFTP وFTPS، أو افتراض أن FTP يشفر حركة البيانات.
 - التعامل مع ICMP بوصفه خدمة TCP أو UDP ذات رقم منفذ.
 - تسمية عنوان 169.254 عنوان إنترنت موجها.
 - إلقاء اللوم على خوادم الويب في أخطاء الشهادات الناتجة عن انحراف الساعات.
 - تفسير فشل ping كدليل على تعطل DNS عندما يفشل ping بعنوان IP أيضا.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - بروتوكول TCP موثوق ومرتب، وبروتوكول UDP غير متصل ومنخفض العبء.
 - بروتوكول FTP لنقل الملفات العادي عبر TCP، وSFTP لنقل الملفات عبر SSH على المنفذ 22، وTFTP على منفذ UDP 69.
 - منفذ HTTP 80 غير مشفر، ومنفذ HTTPS 443 يضيف TLS.
 - يزود DHCP بيانات العنوان، ويزود DNS الأسماء، ويزود ICMP الأخطاء والصدى، ويزود NTP الوقت.
 - احفظ المنافذ 53 و67 و68 و69 و80 و123 و443 و22 عن ظهر قلب.
+:::
 
 ## الملخص
 

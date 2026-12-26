@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.4
 lang: fr
-title: "Notions de base du routage"
-summary: "Expliquer les passerelles par défaut, la remise locale par rapport à la remise distante et les switches de couche 2 par rapport aux switches de couche 3 dans le routage de base."
+title: Notions de base du routage
+summary: Expliquer les passerelles par défaut, la remise locale par rapport à la remise distante et les switches de couche 2 par rapport aux switches
+  de couche 3 dans le routage de base.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un employé déplace son ordinateur portable du rez-de-chaussée vers un bureau du premier étage. Le câble est plus long, la prise murale est neuve et l'employé appelle pour signaler qu'Internet fonctionne toujours mais que le serveur de fichiers de l'équipe ne répond plus. Le serveur de fichiers se trouve dans le sous-réseau du rez-de-chaussée. Le bureau déplacé se trouve dans un sous-réseau du premier étage dont la passerelle est un switch de couche 3 desservant une zone historique. La moitié du problème relève de l'adressage. L'autre moitié relève de la couche de l'équipement. Le routage décide entre réseaux. La commutation décide à l'intérieur d'un même réseau. L'examen vérifie cette phrase sous de nombreuses formes.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,7 +73,7 @@ Le choix dépend de l'échelle et des politiques. Les petits sites routent sur u
 Prouvez la remise locale par rapport à la remise distante depuis un PC Windows. Effectuez un ping vers une imprimante du même sous-réseau, vers la passerelle puis vers un serveur de bureau distant par adresse IP.
 
 ```
-Windows delivery tests
+Tests de connectivité Windows
 ipconfig
 ping 192.168.20.50
 ping 192.168.20.1
@@ -58,21 +90,25 @@ Une réponse de l'imprimante prouve la remise locale sans routeur. Une réponse 
 | Passerelle répond, distant muet | Le paquet part correctement | Équipements au-delà du premier saut | Route, pare-feu, tunnel, LAN distant |
 | Local fonctionne durant panne routeur | Aucune passerelle sur le trajet | Aucun pour ce flux | Comportement normal, à utiliser comme preuve |
 
-## Pièges courants
+:::predict Un ordinateur portable accède à l'imprimante 192.168.20.50 et à la passerelle 192.168.20.1, mais le serveur distant 10.30.5.25 ne répond pas. Quelle fonction réseau faut-il ensuite examiner ?
+Le commutateur local et le premier saut semblent fonctionner. Examinez le chemin routé, les règles et la route de retour avec l'ingénieur réseau.
+:::
 
+:::warning Pièges courants
 - Envoyer le trafic d'un même sous-réseau vers la passerelle dans les explications.
 - Traiter l'adresse IP de gestion d'un switch comme une passerelle pour les hôtes.
 - Oublier les routes de retour lorsque les tests sortants réussissent.
 - Lire les tables de routage de haut en bas au lieu de retenir d'abord le préfixe le plus long.
 - Accuser le câble du bureau déplacé alors que seul l'adressage distant a changé.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - La comparaison avec le masque décide du caractère local ou distant pour chaque paquet.
 - La passerelle par défaut reçoit les trames destinées aux réseaux distants.
 - La correspondance du préfixe le plus long sélectionne la route.
 - Les switches de couche 2 transfèrent les trames à l'intérieur des VLAN.
 - Les switches de couche 3 routent entre VLAN et sous-réseaux.
+:::
 
 ## Résumé
 

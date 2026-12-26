@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.3
 lang: fr
-title: "Ports des équipements réseau"
-summary: "Identifier les ports console, série, fibre, Ethernet, USB, SFP et PoE sur les équipements réseau et expliquer leurs rôles de gestion et de trafic."
+title: Ports des équipements réseau
+summary: Identifier les ports console, série, fibre, Ethernet, USB, SFP et PoE sur les équipements réseau et expliquer leurs rôles de gestion
+  et de trafic.
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un switch de remplacement arrive dans un carton neutre. La façade présente des rangées de prises identiques, deux emplacements plus petits déjà équipés de modules optiques, un port console bleu, une prise USB et une mention PoE. L'ingénieur demande au nouveau technicien de raccorder l'ordinateur portable, la fibre de liaison montante et un téléphone de bureau sans ouvrir le manuel. L'identification des ports relève du coup d'œil professionnel. Les ports de gestion diffèrent des ports de trafic. Les modules amovibles diffèrent des ports électriques fixes. La fourniture électrique change ce qu'un câble peut transporter. Une erreur va du téléphone muet au blocage de l'accès d'administration pendant une fenêtre de changement.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,15 +73,15 @@ Les ports d'alimentation secteur ou continue complètent l'ensemble. L'embase se
 Connectez un ordinateur portable en console pour la reprise pendant que le réseau de trafic est hors service, puis raccordez une liaison montante après avoir identifié le type de module SFP installé.
 
 ```
-Console session concept in Terminal
+Exemple de session console dans Terminal
 screen /dev/ttyUSB0 9600
 
-Linux serial listing
+Liste des périphériques série sous Linux
 ls /dev/ttyUSB*
-dmesg tail lines omitted in ticket notes
+Les dernières lignes de dmesg ne figurent pas dans les notes du ticket
 
-Port map entry
-Gi1/1/1 SFP LC multimode module fitted
+Entrée du plan de ports
+Module multimode SFP LC installé sur Gi1/1/1
 Gi1/0/48 RJ-45 PoE phone drop
 ```
 
@@ -63,21 +95,74 @@ L'accès terminal via le périphérique série USB atteint la console sans aucun
 | Port USB | Fichiers, images, récupération | Embase type USB | Qu'autorise la politique ici |
 | Ethernet PoE | Trafic et alimentation | RJ-45 avec état d'alimentation | Le budget et la fourniture sont-ils suffisants |
 
-## Pièges courants
+:::predict Un téléphone de bureau connecté à Gi1/0/48 redémarre sans cesse alors que sa liaison est active et que le port est marqué PoE. Que faut-il vérifier avec l'ingénieur ?
+Examinez l'état d'alimentation du port, l'état des paires du câble et la puissance PoE disponible sur le commutateur, car une liaison de données active ne prouve pas que l'alimentation est stable.
+:::
+```oca-lab
+{
+  "id": "ccst-43-port-review",
+  "type": "branch",
+  "title": "Repérer le chemin du port",
+  "start": "phone",
+  "nodes": {
+    "phone": {
+      "prompt": "Un téléphone redémarre sous charge sur un port RJ-45 marqué PoE. La liaison reste active. Quelle est la prochaine vérification utile avec l'ingénieur ?",
+      "choices": [
+        {
+          "label": "Déplacez le câble vers un port sans étiquette et laissez-le branché.",
+          "verdict": "avoid",
+          "outcome": "Le plan des ports et les éléments sur l'alimentation sont perdus, et le service risque d'être déplacé vers le mauvais port.",
+          "explain": "Consignez le port étiqueté et vérifiez son alimentation configurée avant tout changement approuvé."
+        },
+        {
+          "label": "Examinez l'état d'alimentation du port, l'état du câble et la puissance PoE disponible sur le commutateur.",
+          "verdict": "best",
+          "outcome": "Ces éléments permettent de vérifier si l'alimentation du téléphone est stable.",
+          "explain": "Une liaison de données fonctionnelle ne prouve pas que l'appareil reçoit une alimentation suffisante et stable.",
+          "next": "uplink"
+        }
+      ]
+    },
+    "uplink": {
+      "prompt": "Une liaison montante par fibre reste éteinte après avoir rebranché le câble. Le plan des ports indique une cage SFP, mais l'étiquette du module installé n'a pas été lue. Que faut-il vérifier ?",
+      "choices": [
+        {
+          "label": "Lisez le type de module et confirmez le mode fibre, le connecteur et la polarité par rapport à l'autre extrémité.",
+          "verdict": "best",
+          "outcome": "La liaison physique est vérifiée par rapport aux caractéristiques optiques du module installé.",
+          "explain": "La cage ne définit pas le support. Ce sont le module installé et le chemin fibre correspondant qui le déterminent."
+        },
+        {
+          "label": "Supposez que chaque cage SFP accepte le même chemin fibre.",
+          "verdict": "avoid",
+          "outcome": "Une incompatibilité de mode ou de module peut maintenir la liaison montante interrompue.",
+          "explain": "Le module installé détermine le support, le mode et la distance."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Exemple détaillé : choisir un chemin d'accès console sûr
+
+Pendant une panne sur le site, aucune adresse de gestion du commutateur n'est joignable. Le plan des ports indique un port console USB et le technicien dispose du kit console approuvé. La session console fournit un accès local à la gestion sans dépendre du réseau de trafic en panne. Avant le branchement, le technicien confirme le libellé de l'appareil et utilise les paramètres série documentés. Il consigne l'heure de la session et les consignes de l'ingénieur dans le ticket. Le câble console reste branché uniquement pendant l'intervention de rétablissement approuvée, puis il est débranché et remis dans un lieu de stockage contrôlé. Cette procédure préserve les éléments de preuve, assure la traçabilité du chemin de gestion physique et évite de confondre une prise console avec un port Ethernet de trafic.
+
+:::warning Pièges courants
 - Raccorder les deux moitiés d'une paire de ports combo en attendant deux liaisons actives.
 - Lire la cage SFP sans vérifier le type de module effectivement inséré.
 - Laisser l'accès console physiquement exposé dans des zones publiques.
 - Accuser un téléphone avant de vérifier le budget et l'alimentation PoE.
 - Transporter des fichiers de configuration sur des clés USB sans encadrement de sécurité.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les ports console offrent un accès CLI hors bande.
 - L'Ethernet fixe utilise le cuivre. Les cages SFP acceptent des modules interchangeables.
 - Le module installé détermine le support, le mode et la portée.
 - L'USB sert aux images système, à la récupération et aux fichiers selon la politique du modèle.
 - Le PoE ajoute une alimentation négociée dans la limite du budget du switch.
+:::
 
 ## Résumé
 

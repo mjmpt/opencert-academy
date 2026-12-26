@@ -1,14 +1,51 @@
 ---
 id: ccst-l-1.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.1
 lang: es
-title: "Modelos, tramas, paquetes y direccionamiento"
-summary: "Explicar los modelos TCP/IP y OSI y cómo las tramas, los paquetes, los segmentos, el direccionamiento y los puertos transportan datos entre puntos finales."
+title: Modelos, tramas, paquetes y direccionamiento
+summary: Explicar los modelos TCP/IP y OSI y cómo las tramas, los paquetes, los segmentos, el direccionamiento y los puertos transportan datos
+  entre puntos finales.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un ticket de mesa de ayuda indica que una laptop puede abrir una carpeta compartida en un servidor de la misma oficina, pero no puede acceder a un portal de proveedores en internet. La primera línea del ticket señala una dirección IP válida en la laptop. Un técnico nuevo siente la tentación de reinstalar el navegador. En su lugar, el técnico sénior solicita la dirección de la laptop, la máscara de subred, la puerta de enlace predeterminada y el resultado de un ping hacia la puerta de enlace. Esos cuatro datos apuntan a un problema en una capa específica. Enviar datos requiere una cadena de decisiones: qué aplicación habla primero, qué protocolo de transporte lleva los bytes, qué dirección de red encuentra al host remoto y qué trama local entrega cada salto. El trabajo de nivel inicial en Cisco comienza por nombrar cada capa correctamente para ubicar el fallo en la capa adecuada en lugar de adivinar.
+:::
 
 ## Lo que necesita saber
 
@@ -41,12 +78,12 @@ Los dispositivos también corresponden a capas. Un hub repite bits y no comprend
 Usted se encuentra en un escritorio con una laptop Windows que debe alcanzar un servidor de archivos en 192.168.10.25 desde una laptop en 192.168.10.40 con máscara 255.255.255.0. Compruebe la dirección con ipconfig y luego confirme la entrega local con ping y la caché ARP.
 
 ```
-Windows work session
+Sesión de trabajo en Windows
 ipconfig
 ping 192.168.10.25
 arp -a
 
-Linux work session
+Sesión de trabajo en Linux
 ip address show
 ping -c 4 192.168.10.25
 ip neighbor show
@@ -62,21 +99,29 @@ La salida de ipconfig muestra la dirección IPv4, la máscara de subred y la pue
 | Enlace de datos | Ethernet, Wi-Fi | Dirección MAC | Switch |
 | Física | Cobre, fibra, radio | Señal en el medio | Cable o punto de acceso |
 
-## Errores comunes
+### Revisión de ticket resuelto: sigue en orden la decisión sobre el destino
 
+La laptop puede abrir una carpeta compartida en un servidor local, por lo que su interfaz de red no está simplemente desconectada. Esa observación no demuestra que funcione la ruta a internet, porque un destino local y un portal de proveedor pueden usar direcciones de destino y siguientes saltos distintos. Registra la dirección y la máscara de la laptop, y luego determina si el nombre del portal del proveedor se resuelve en una dirección. Comprueba la puerta de enlace predeterminada y confirma que la laptop pueda comunicarse con ella. Si se alcanza la puerta de enlace, pero no la dirección remota, averigua si está disponible la ruta más allá de la red local y si el fallo también ocurre al usar la dirección IP en vez del nombre. Relaciona cada prueba con la capa que mide: reintentar una aplicación no corrige una máscara incorrecta, y un ping correcto a la puerta de enlace no demuestra que la aplicación remota esté funcionando. Un ticket claro registra la dirección de origen, el destino, la prueba, el resultado y la hora. Esa evidencia acota quién debe atender el siguiente paso sin cambiar la configuración antes de tiempo. Así, el técnico puede distinguir entre un problema de direccionamiento local, uno de ruta enrutada y un fallo específico de la aplicación, en vez de reinstalar un navegador basándose en un solo síntoma.
+
+:::predict La laptop abre la carpeta compartida de la oficina, pero no el portal del proveedor. Tiene una IP válida, pero en el ticket faltan la máscara, la puerta de enlace y la prueba de conexión a esta. ¿Qué debería recopilar el técnico a continuación?
+Registra toda la configuración de direcciones, verifica que se alcance la puerta de enlace predeterminada y compara la resolución de nombres con una prueba a una IP remota. Estos resultados separan los fallos de direccionamiento local y siguiente salto de los fallos de DNS o de la aplicación. Que la carpeta compartida funcione no demuestra que se pueda acceder a internet.
+:::
+
+:::warning Errores comunes
 - Llamar paquete a una trama en la capa de enlace, o segmento en la capa de red, lo que hace perder el punto del examen.
 - Suponer que la dirección MAC de destino permanece sin cambios al cruzar un router. Se reconstruye en cada salto.
 - Confundir números de puerto con direcciones IP cuando una pregunta describe dos pestañas usando un mismo servidor.
 - Tratar el modelo OSI como una caja físicamente separada por capa dentro de un sistema operativo real.
 - Culpar a la capa de aplicación cuando ya falla el ping hacia la propia puerta de enlace.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Indique las capas de TCP/IP y relacione cada capa OSI con su equivalente en TCP/IP.
 - Nombre la unidad en cada capa: datos, segmento o datagrama, paquete, trama, bit.
 - Asocie direcciones MAC con Enlace de datos, direcciones IP con Red y puertos con Transporte.
 - Explique por qué la IP de origen permanece constante a través de los routers mientras las direcciones MAC cambian en cada salto.
 - Use la alcanzabilidad de la puerta de enlace para separar problemas de enlace de problemas de enrutamiento.
+:::
 
 ## Resumen
 

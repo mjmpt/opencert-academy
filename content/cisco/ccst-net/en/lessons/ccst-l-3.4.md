@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new starter kit arrives with a Windows laptop, a Linux workstation, a Mac borrowed from design, an Android phone, and an iPhone for testing. Each device must join the office Wi-Fi, take an address by DHCP, resolve the file server name, and prove reachability before the handover ticket closes. The settings screens differ wildly. The logic is identical everywhere: join the correct network, obtain an address, confirm the gateway, confirm DNS, confirm the destination. Entry level competence means walking any of these systems through the same five checks without hunting for identical menus.
+:::
 
 ## What you need to know
 
@@ -89,21 +89,25 @@ Windows ipconfig output names adapter, DHCP state, address, mask, gateway, and D
 | Android | Wi-Fi network details | Details view fields | Browser or ping app by name |
 | iOS | Wi-Fi settings and details | Local test page proof | Browser by local name |
 
-## Common pitfalls
+:::predict A Windows laptop has a valid address and gateway, and ping by IP succeeds while ping by the file server name fails. Which check should come next?
+Compare the configured DNS server and run a name lookup, because the successful IP test already shows that the path to the destination works.
+:::
 
+:::warning Common pitfalls
 - Testing by name first and declaring DNS broken when association never completed.
 - Trusting mobile data fallback as proof that office Wi-Fi works.
 - Ignoring private address rotation and band data on modern phones.
 - Accepting a 169.254 address as assigned addressing.
 - Recording screenshots without network name, address, or gateway text.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Five checks: join, address, gateway, resolution, destination.
 - ipconfig /all adds DHCP lease evidence on Windows.
 - ip address and ip route mirror the same facts on Linux.
 - Disable fallback paths for one clean mobile test.
 - Record network name, band, rate, address, gateway, and DNS.
+:::
 
 ## Summary
 

@@ -1,14 +1,45 @@
 ---
 id: ccst-l-1.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.4
 lang: fr
-title: "Services cloud et sur site"
-summary: "Comparer les applications et services cloud et sur site, incluant le cloud public, privé et hybride ainsi que SaaS, PaaS et IaaS."
+title: Services cloud et sur site
+summary: Comparer les applications et services cloud et sur site, incluant le cloud public, privé et hybride ainsi que SaaS, PaaS et IaaS.
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une école gère sa messagerie via un fournisseur, conserve les dossiers des élèves sur un serveur dans une armoire technique et permet aux enseignants de travailler depuis chez eux via un VPN. Pendant une tempête, la ligne haut débit tombe en panne. Les courriels continuent d'arriver sur les téléphones via les données cellulaires, le serveur de l'armoire fonctionne pour le personnel présent dans le bâtiment, mais les enseignants à domicile perdent l'accès aux dossiers. Un technicien qui ne connaît que le mot réseau ne peut pas expliquer cette coupure sélective. Le modèle de déploiement l'explique. La responsabilité du matériel, des systèmes d'exploitation, des mises à jour et des sauvegardes se répartit entre l'école et les fournisseurs selon qu'un service est sur site (on premises), SaaS, PaaS ou IaaS.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,10 +72,10 @@ Le travail à distance et hybride ajoute de la diversité aux terminaux. Les rou
 Consignez le parc de l'école avec des notes d'accessibilité de style téléphonique. Chaque ligne indique où s'exécute le service et qui met à jour chaque couche.
 
 ```
-Email SaaS: browser mail works on cellular data, fails in school during broadband outage
-Records server on premises: works in building, home VPN path down during outage
-Rented virtual server IaaS: provider console reachable, guest patching owned by school
-Managed app platform PaaS: runtime patched by provider, school code owned by school
+E-mail SaaS : le webmail fonctionne avec les données mobiles, mais pas à l’école pendant une panne du haut débit
+Serveur de dossiers sur site : fonctionne dans le bâtiment, chemin VPN depuis le domicile indisponible pendant la panne
+Serveur virtuel loué IaaS : console du fournisseur accessible, correctifs du système invité à la charge de l’école
+Plateforme applicative gérée PaaS : environnement d’exécution corrigé par le fournisseur, code de l’école géré par l’école
 ```
 
 Le comportement différencié correspond à la portée du déploiement. Les téléphones cellulaires contournent la ligne haut débit défaillante de l'école et joignent directement le fournisseur SaaS : la continuité de la messagerie en dit donc peu sur le LAN de l'école. Le serveur de dossiers sur site fonctionne localement car la commutation et l'adressage LAN survivent à une coupure Internet. Les enseignants à domicile échouent car leur chemin traverse la ligne haut débit de l'école et le VPN. Les preuves restent claires lorsque chaque test nomme le chemin : cellulaire vers SaaS, LAN vers serveur local et Internet domestique via haut débit vers VPN.
@@ -57,21 +88,74 @@ Le comportement différencié correspond à la portée du déploiement. Les tél
 | Sur site (on premises) | Client | Client | Serveur dans l'armoire |
 | Cloud hybride | Mélange sous une conception unique | Dépend de chaque partie | Serveur privé plus sauvegarde publique |
 
-## Pièges courants
+### Analyse guidée d’un ticket : associer chaque service à sa dépendance en panne
 
+La tempête n’a pas provoqué une panne uniforme du réseau. Le courrier électronique sur un téléphone utilisant les données cellulaires dépend du service hébergé par le fournisseur et d’un autre réseau d’accès. Le serveur du placard reste accessible au personnel dans le bâtiment, car son chemin local ne dépend pas de la ligne haut débit en panne. Les enseignants à domicile perdent l’accès parce que leur point d’entrée VPN ou son chemin Internet dépend de la connexion en panne. Classez chaque composant selon son mode de déploiement et les responsabilités associées : le fournisseur de courrier électronique exploite le service hébergé, tandis que l’école reste responsable de son serveur sur site ainsi que de sa sauvegarde locale et de son processus de mise à jour. Un VPN fournit un chemin lorsque ses points de terminaison et la connectivité sont disponibles ; il ne crée pas une autre liaison Internet. Si l’école adopte une plateforme hébergée pour les dossiers, examinez l’identité, les accès, le traitement des données et les responsabilités du fournisseur. Ne supposez pas que le transfert d’un serveur transfère toutes les obligations opérationnelles. Consignez la dépendance et la portée exactes de chaque panne, puis testez un chemin d’accès de remplacement approuvé, s’il en existe un. Cette analyse explique pourquoi le service local a persisté alors que l’accès distant a échoué. Elle aide la direction à déterminer si une connectivité redondante ou une autre formule de service répond au besoin réel.
+
+:::predict Pendant une panne du haut débit, le courrier électronique continue d’arriver sur les téléphones via le réseau cellulaire, le serveur du placard fonctionne sur place et les enseignants à domicile perdent l’accès VPN. Quelle dépendance explique cette différence ?
+Les services utilisent des chemins différents : le courrier hébergé est accessible via le réseau cellulaire, le serveur sur site reste local et le VPN dépend du chemin haut débit en panne ou de son point de terminaison. Distinguez les responsabilités du fournisseur et de l’école ; un VPN ne fournit pas une autre liaison.
+:::
+```oca-lab
+{
+  "id": "ccst-14-school-service-boundaries",
+  "type": "branch",
+  "title": "Analyser la panne de l’école service par service et chemin d’accès par chemin d’accès",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "Le haut débit est en panne. Le courrier hébergé arrive toujours via le réseau cellulaire, le serveur du placard fonctionne dans l’école et les enseignants à domicile ne peuvent pas accéder aux dossiers par VPN. Que faut-il cartographier en premier ?",
+      "choices": [
+        {
+          "label": "Associer chaque service à ses dépendances de connectivité auprès du fournisseur, en local et à distance avant de proposer un changement.",
+          "verdict": "best",
+          "outcome": "L’incident est réparti entre le chemin d’un service hébergé, celui d’un serveur local et celui d’un VPN distant.",
+          "explain": "Les symptômes montrent que les services dépendent de réseaux d’accès et de responsabilités de déploiement différents. Classez ces dépendances avant de déclarer une panne générale.",
+          "next": "response"
+        },
+        {
+          "label": "Déclarer que le réseau de l’école est entièrement disponible parce que le courrier électronique fonctionne encore sur les téléphones.",
+          "verdict": "avoid",
+          "outcome": "Le chemin cellulaire du courrier électronique ne dit rien sur le VPN à domicile en panne ni sur le service haut débit local.",
+          "explain": "Le bon fonctionnement d’un service sur un autre réseau ne prouve pas que les autres chemins sont sains. Consignez le chemin utilisé par chaque utilisateur et les dépendances de chaque service."
+        }
+      ]
+    },
+    "response": {
+      "prompt": "L’école veut que les enseignants à domicile puissent continuer à accéder aux dossiers lors d’une future panne du haut débit. Quelle proposition répond directement aux éléments recueillis ?",
+      "choices": [
+        {
+          "label": "Conserver la même liaison haut débit unique et compter sur le VPN pour créer un deuxième chemin Internet.",
+          "verdict": "avoid",
+          "outcome": "L’accès distant dépend toujours de la liaison en panne, car un VPN est un tunnel qui passe par un réseau disponible.",
+          "explain": "Un VPN ne crée pas une autre liaison. La continuité exige un chemin d’accès disponible séparément et une route vérifiée vers le service de dossiers."
+        },
+        {
+          "label": "Évaluer un chemin de connectivité indépendant et approuvé, puis tester l’accès VPN par ce chemin tout en consignant les responsabilités de l’école et du fournisseur.",
+          "verdict": "best",
+          "outcome": "La mesure de continuité proposée répond à la dépendance au haut débit qui bloque actuellement l’accès à domicile.",
+          "explain": "Un VPN dépend de la connectivité à son point de terminaison. Il faut évaluer et tester un chemin indépendant ; changer simplement les étiquettes de déploiement ne fournit pas de connectivité."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - Supposer que le client met à jour les serveurs d'applications SaaS parce qu'il détient un compte administrateur.
 - Confondre les habitudes de travail hybride avec l'infrastructure de cloud hybride.
 - Déclarer le LAN hors service parce qu'un site SaaS est injoignable lors d'une panne haut débit.
 - Oublier les pannes d'identité qui imitent des pannes réseau lors de la connexion au cloud.
 - Accuser le fournisseur pour un système d'exploitation invité non mis à jour en IaaS.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Le cloud public est un hébergement mutualisé chez un fournisseur, le cloud privé est dédié et le cloud hybride combine les deux.
 - Le SaaS transfère la charge applicative au fournisseur, le PaaS transfère l'environnement d'exécution et l'IaaS laisse la gestion de l'invité au client.
 - La responsabilité partagée sépare la sécurité de la plateforme de la sécurité des données et de la configuration.
 - Les tests de chemin cloud doivent nommer séparément les portées haut débit, cellulaire, VPN et LAN.
 - Le travail hybride décrit les personnes, le cloud hybride décrit l'infrastructure.
+:::
 
 ## Résumé
 

@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.2b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: zh-hans
-title: "按频段、信道与位置排查无线故障"
-summary: "从频段、信道、位置与客户端能力入手排查 Wi-Fi 故障，涵盖干扰、漫游以及有线对比测试。"
+title: 按频段、信道与位置排查无线故障
+summary: 从频段、信道、位置与客户端能力入手排查 Wi-Fi 故障，涵盖干扰、漫游以及有线对比测试。
+origin: ai-draft
+sources:
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 诊所的一个病区报告称：早上 Wi-Fi 一切完美，到了下午速度就彻底崩溃。接入点从未重启，密码也从未修改，两个时段的信号格数看起来完全一样。位置与干扰揭示了真相：员工休息室里的微波炉在 2.4 GHz 蜂窝旁启动，邻近租户在傍晚开始在重叠信道上播放流媒体，而且一台老旧扫码枪把整个小区的空口时间都拖慢到了最低速率。无线故障排查就是环境侦查工作：频段、信道、位置、时间以及客户端组合共同构成证据集，将射频故障与应用故障分开。
+:::
 
 ## 核心知识
 
@@ -41,18 +73,18 @@ summary: "从频段、信道、位置与客户端能力入手排查 Wi-Fi 故障
 在员工休息室审计故障诊所平板的无线状态，然后在同一房间内用有线方式重复该操作。
 
 ```
-Windows audit commands
+Windows 审计命令
 netsh wlan show interfaces
 netsh wlan show profiles
 
-Linux audit commands
+Linux 审计命令
 iw dev wlan0 link
 ip address show
 
-Baseline pattern
-Wi-Fi task at failing desk during lunch period
-Wired task at same desk minutes later
-Wi-Fi task beside access point
+基线测试方案
+午餐时段在故障桌位执行 Wi-Fi 任务
+几分钟后在同一桌位执行有线任务
+在接入点旁执行 Wi-Fi 任务
 ```
 
 接口输出会给出当前故障关联的频段、信道、信号强度与协商速率。配置文件列表可暴露客户端意外优先选中的候选网络。同一工位上的有线测试成功，能把射频环境从应用健康问题中剥离出来。在 AP 旁边成功而在工位失败，则把问题定位在覆盖或局部干扰。午餐时间规律加上 2.4 GHz 关联状态，直接指向微波炉等电器及信道拥堵模式，值得重新审查信道规划。此时位置、时间与频段证据已经共同指向故障树的同一分支。
@@ -65,21 +97,70 @@ Wi-Fi task beside access point
 | 时间规律 | 全天各时段稳定 | 午餐时段性能骤降 | 排查高峰拥堵或电器使用周期 |
 | 有线基准 | 同一操作有线通过 | 同一操作有线也失败 | 跳出无线排查，转查业务路径 |
 
-## 常见误区
+:::predict 证据：诊所一张桌位的 Wi-Fi 在午餐时段性能骤降，平板显示使用 2.4 GHz，同一桌位通过 Ethernet 执行相同任务则成功。下次到场时应采集哪些证据？
+记录客户端频段、信道、信号、协商速率、可获取时的接入点标识、具体桌位和时间。在午餐时段，分别在该桌位和接入点旁重复相同任务。有线测试成功，说明问题集中在无线路径；位置和时间的规律有助于区分覆盖弱、局部拥塞或干扰。调整信道规划前，先把这些测量结果放在一起分析。
+:::
+```oca-lab
+{
+  "id": "ccst-32b-wireless-evidence-v1",
+  "type": "branch",
+  "title": "对比诊所的无线路径",
+  "start": "baseline",
+  "nodes": {
+    "baseline": {
+      "prompt": "诊所平板在午餐时段通过 Wi-Fi 执行相同任务失败，但在桌位通过 Ethernet 执行成功。技术员首先应得出什么结论？",
+      "choices": [
+        {
+          "label": "已确认应用服务器是故障原因。",
+          "verdict": "avoid",
+          "outcome": "证据表明这不太像普遍的服务故障。",
+          "explain": "通过有线连接执行相同任务成功。"
+        },
+        {
+          "label": "无线路径是优先排查的故障区域；记录无线电和位置信息。",
+          "verdict": "best",
+          "outcome": "下一步检查应聚焦于受影响的接入路径。",
+          "explain": "有线测试结果表明，该任务在当时可以成功完成。",
+          "next": "measure"
+        }
+      ]
+    },
+    "measure": {
+      "prompt": "平板在一张桌位使用 2.4 GHz，故障发生在午餐时段。哪种对比最能补充有用证据？",
+      "choices": [
+        {
+          "label": "记录频段、信道、信号、速率、位置和时间，然后在附近重复测试。",
+          "verdict": "best",
+          "outcome": "这些记录有助于区分位置影响和时间规律。",
+          "explain": "有控制的对比能为无线电测量结果补充背景信息。"
+        },
+        {
+          "label": "立即更换信道，只根据之后的投诉数量判断。",
+          "verdict": "avoid",
+          "outcome": "原因和结果仍无法明确。",
+          "explain": "没有记录基线就进行更改，无法解释这种规律。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 仅凭信号格数好坏来评判 Wi-Fi 质量。
 - 只站在 AP 旁边测试一次就宣布整个无线小区健康。
 - 忽视客户端自身支持的频段限制与单空间流能力上限。
 - 每天随意更改信道却不留存带日期的勘测证据。
 - 在没有有线基准结果前就指责应用程序有问题。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 频段、信道、信号强度、速率、位置和时间共同构成无线排查证据。
 - 2.4 GHz 覆盖更远，但更容易遭遇信道重叠与电器干扰。
 - 5 GHz 和 6 GHz 容量更大，但传输距离更短。
 - 客户端的漫游与粘连行为会直接塑造用户感知的故障症状。
 - 有线基准测试能够果断隔离问题是否属于无线范畴。
+:::
 
 ## 总结
 

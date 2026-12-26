@@ -1,14 +1,46 @@
 ---
 id: ccst-l-6.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-6.3
 lang: pt-br
-title: "Segurança sem fio em um roteador doméstico"
-summary: "Configurar a segurança sem fio básica em um roteador doméstico comparando WPA, WPA2 e WPA3 nos modos Personal e Enterprise."
+title: Segurança sem fio em um roteador doméstico
+summary: Configurar a segurança sem fio básica em um roteador doméstico comparando WPA, WPA2 e WPA3 nos modos Personal e Enterprise.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma família instala um novo roteador, mantém o nome de rede de fábrica e compartilha uma única senha curta anotada na etiqueta anos atrás. Vizinhos veem a rede em toda busca. Um tablet de visitante e um notebook corporativo disputam a mesma credencial. As telas do roteador doméstico parecem simples para o consumidor, porém cada escolha carrega peso de protocolo: fraquezas do WPA legado, segredos compartilhados do WPA2 Personal, Simultaneous Authentication of Equals do WPA3 Personal e variantes Enterprise apoiadas por servidores de autenticação. Fundamentos aplicados de forma deliberada encerram a maioria dos incidentes sem fio domésticos antes que comecem, desde atritos no compartilhamento de senha até um estranho na LAN.
+:::
 
 ## O que você precisa saber
 
@@ -41,17 +73,17 @@ Gatilhos de rotação merecem eventos reais em vez de superstição de calendár
 Audite a postura de um roteador doméstico a partir de um notebook Windows lendo os detalhes da conexão sem fio associada e, em seguida, aplique a sequência de configuração pelas páginas de administração do roteador.
 
 ```
-Windows wireless audit
+Auditoria sem fio no Windows
 netsh wlan show interfaces
 netsh wlan show profiles
 
-Router setup checklist
-Firmware current
-WPA3 Personal or WPA3 transition mode
-Long unique passphrase recorded in manager
-WPS PIN disabled
-Administration password changed
-Guest network enabled for visitors
+Lista de verificação da configuração do roteador
+Firmware atualizado
+WPA3 Personal ou modo de transição WPA3
+Frase secreta longa e exclusiva registrada no gerenciador
+PIN WPS desativado
+Senha de administração alterada
+Rede de convidados habilitada para visitantes
 ```
 
 A visão de interfaces comprova que o notebook entrou com a segurança e a taxa pretendidas. As listagens de perfis expõem redes salvas vizinhas que a conexão automática poderia preferir após deslocamentos. A lista de verificação transforma a caça por menus em resultados de política: firmware atual, modo pessoal moderno, tratamento forte do segredo compartilhado e separação de convidados. Qualquer item não marcado torna-se uma ação datada nas notas da residência em vez de uma intenção vaga.
@@ -64,21 +96,39 @@ A visão de interfaces comprova que o notebook entrou com a segurança e a taxa 
 | WPA2 ou WPA3 Enterprise | 802.1X e RADIUS por usuário | Revogação individual e responsabilização | Escolas e organizações |
 | Rede de convidados | Frase-senha separada | Isolamento de clientes da LAN principal | Visitantes e segregação de IoT |
 
-## Armadilhas comuns
+### Conecte dispositivos antigos a uma rede doméstica
 
+Faça a alteração por uma conexão local confiável e primeiro atualize o firmware do roteador pelo processo oferecido pelo fornecedor. Troque a senha de administração de fábrica e confirme que a administração remota está limitada ao caminho local pretendido. Em seguida, selecione o modo sem fio mais forte compatível com os dispositivos da casa. WPA3 Personal usa SAE e oferece mais resistência a tentativas de adivinhação offline do que os modos pessoais mais antigos. Um modo de transição pode dar suporte a um dispositivo antigo durante a migração, mas mantém um limite de compatibilidade que deve ter um responsável e uma condição de encerramento.
+
+Escolha uma frase-senha longa e exclusiva e guarde-a no gerenciador de senhas da casa. Desative o PIN de WPS, pois ele cria um caminho de ingresso desnecessário para essa configuração. Coloque visitantes na rede de convidados e verifique se o isolamento funciona como esperado. Um nome de rede separado, por si só, não comprova a separação. Use as configurações de convidados do roteador e teste, a partir de um dispositivo convidado, se os dispositivos dos moradores podem ser acessados. Mantenha os dispositivos de trabalho e de IoT nos segmentos recomendados pelo fornecedor do roteador e pela política da casa.
+
+Verifique o resultado em cada dispositivo. Confira o modo de segurança da conexão, se o cliente o informar, confirme o acesso à internet e teste os serviços locais necessários, como uma impressora, a partir do segmento apropriado. Reinicie o roteador durante uma janela planejada e confirme que as configurações persistiram. Registre a versão do firmware, o modo de rede, as configurações de convidados e a exceção para o dispositivo antigo. Se o dispositivo antigo não aceitar o modo selecionado, substitua-o ou adote um plano de compatibilidade com prazo definido, em vez de enfraquecer toda a rede indefinidamente. Troque a frase-senha compartilhada após uma divulgação ou uma mudança de moradores que exija remover o acesso.
+
+### Verifique a rede após a alteração do roteador
+
+A tela do roteador pode mostrar um modo selecionado sem comprovar que todos os clientes negociaram esse modo. Verifique os detalhes de conexão de cada dispositivo quando estiverem disponíveis e anote os clientes que permanecerem em um modo de compatibilidade. Teste um dispositivo convidado na rede de convidados para confirmar que ele não consegue acessar os dispositivos dos moradores quando o isolamento é esperado. Teste os serviços necessários, como impressão, a partir do segmento destinado aos moradores, para que uma alteração de segurança não interrompa silenciosamente uma necessidade da casa. Se o roteador não oferecer o isolamento solicitado, documente a limitação e escolha uma alternativa compatível.
+
+Trate a frase-senha sem fio como uma credencial compartilhada com ciclo de vida. Guarde-a em um gerenciador de senhas, compartilhe-a por um método aprovado pela casa e troque-a após suspeita de divulgação ou mudança de moradores que exija remover o acesso. A troca afeta todos os clientes no modo Personal, então planeje a atualização e verifique a reconexão em vez de deixar dispositivos antigos em uma alternativa insegura. O modo Enterprise pode revogar o acesso de uma pessoa sem afetar as demais, mas exige infraestrutura de identidade e configuração que muitos roteadores domésticos não oferecem. Escolha um método compatível com os recursos reais, em vez de selecionar no menu um modo sem suporte.
+
+:::predict Um roteador doméstico oferece WPA3 Personal, WPA2 e um PIN de WPS habilitado. Os dispositivos mais novos da casa aceitam WPA3, mas um dispositivo antigo exige uma migração por etapas. O que o responsável deve configurar primeiro?
+Use WPA3 Personal onde houver suporte ou o modo de transição WPA3 do roteador durante a migração planejada, defina uma frase-senha longa e exclusiva e desative o PIN de WPS. Verifique se cada cliente se conecta com o modo pretendido e transfira os convidados para a rede isolada de convidados. Mantenha documentada a exceção do dispositivo antigo e remova o modo de compatibilidade quando esse dispositivo for substituído.
+:::
+
+:::warning Armadilhas comuns
 - Deixar o WPS PIN ativado em um roteador doméstico voltado para a internet.
 - Compartilhar uma única frase-senha curta entre convidados, inquilinos e antigos ocupantes por anos.
 - Escolher o modo de transição WPA3 para sempre sem um plano de migração.
 - Tratar o modo Enterprise como uma opção de frase-senha doméstica mais forte.
 - Colar a senha de administrador no roteador em vez de usar um gerenciador.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - O WPA2 Personal usa PSK compartilhada com AES CCMP.
 - O WPA3 Personal usa troca de chaves SAE.
 - O modo Enterprise usa autenticação 802.1X por usuário.
 - Redes de convidados isolam o acesso de visitantes.
 - Higiene de firmware, frase-senha e credencial administrativa completa os fundamentos.
+:::
 
 ## Resumo
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A four branch firm needs address plans before routers arrive. Head office needs 180 hosts. Each branch needs 50 hosts. Printers need stable ranges. Router links need tiny subnets. The design meeting produces one whiteboard of numbers and three opinions about every boundary. A methodical workshop settles the argument with block sizes, host counts, and written network tables. Exam subnetting items are the same workshop compressed into single questions. Fluency comes from repeating one verified procedure until boundaries become visible at a glance.
+:::
 
 ## What you need to know
 
@@ -78,21 +78,70 @@ Head office /24 satisfies 180 hosts with growth room. Branch /26 blocks satisfy 
 | 20 hosts | /27 | 32 total, 30 usable | Last octet steps by 32 |
 | 2 hosts router link | /30 | 4 total, 2 usable | Last octet steps by 4 |
 
-## Common pitfalls
+:::predict Evidence: head office needs 180 hosts and each branch needs 50; the proposed branch block is /27. Does that allocation meet the stated need?
+A /27 has 32 total addresses and 30 ordinarily usable, so it cannot serve 50 hosts. Assign each branch at least a /26, which has 64 total and 62 usable addresses, then record the network boundary, gateway reservation, and DHCP range. Keep the larger head office allocation separate and check every child block against the parent range for overlap before routers are configured.
+:::
+```oca-lab
+{
+  "id": "ccst-22b-branch-plan-v1",
+  "type": "branch",
+  "title": "Size and place the branch subnet",
+  "start": "size",
+  "nodes": {
+    "size": {
+      "prompt": "A branch must support 50 hosts. Which prefix should the address plan reserve?",
+      "choices": [
+        {
+          "label": "Reserve a /27 with 30 usable addresses.",
+          "verdict": "avoid",
+          "outcome": "The branch cannot address all required hosts.",
+          "explain": "A /27 provides fewer than the 50 usable addresses requested."
+        },
+        {
+          "label": "Reserve a /26 with 62 usable addresses.",
+          "verdict": "best",
+          "outcome": "The stated host requirement fits with room for the gateway.",
+          "explain": "A /26 has 64 total addresses and 62 ordinarily usable.",
+          "next": "boundary"
+        }
+      ]
+    },
+    "boundary": {
+      "prompt": "The parent is 192.168.0.0/22 and an unused aligned /26 is available at 192.168.1.64. What should the technician verify before recording it?",
+      "choices": [
+        {
+          "label": "Reuse the head office network because both sites belong to one company.",
+          "verdict": "avoid",
+          "outcome": "The sites have duplicate network space.",
+          "explain": "Separate routed sites need non-overlapping subnet allocations."
+        },
+        {
+          "label": "Check the block is inside the parent and does not overlap another allocation.",
+          "verdict": "best",
+          "outcome": "The branch receives a distinct subnet in the approved range.",
+          "explain": "A written boundary and overlap check prevents conflicting assignments."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Sizing from total addresses while forgetting network and broadcast subtraction.
 - Placing a /26 block at an unaligned offset such as .32 inside its parent.
 - Allocating the same range twice to two departments.
 - Reserving no growth space and renumbering during expansion.
 - Letting DHCP pools include gateway and infrastructure addresses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Usable hosts equal two to the host bits minus two.
 - Block size equals 256 minus the interesting mask octet.
 - Allocate largest blocks first in VLSM designs.
 - Boundaries must align to block size multiples.
 - Summaries need complete aligned sibling blocks.
+:::
 
 ## Summary
 

@@ -1,14 +1,45 @@
 ---
 id: ccst-l-5.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.1
 lang: zh-hans
-title: "排查方法与帮助台实践"
-summary: "用可重复的六步方法处理每个工单：识别问题、确定范围、形成理论、测试、验证和记录。"
+title: 排查方法与帮助台实践
+summary: 用可重复的六步方法处理每个工单：识别问题、确定范围、形成理论、测试、验证和记录。
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 电话响起时，来电者已经给出了完整诊断：网络断了，服务器坏了，而且就发生在更新之后。熟练的技术员会把故事放慢：到底什么失败了，用户是谁，从什么时候开始，在哪里，错误文字是什么。十分钟内，一句模糊的抱怨就变成一张可测试的工单。帮助台方法是在社交压力下应用的思维纪律。考试奖励有顺序的取证，因为大多数网络故障都能在正确的提问顺序里找到范围，远在稀奇古怪的工具出场之前。
+:::
 
 ## 核心知识
 
@@ -41,7 +72,7 @@ summary: "用可重复的六步方法处理每个工单：识别问题、确定�
 在 Windows 上走一遍标准工单流程。失败动作是从一台桌面电脑按名打开文件共享。
 
 ```
-Evidence sequence
+证据检查顺序
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 192.168.20.25
@@ -61,21 +92,74 @@ net use
 | 验证 | 最初动作是否恢复 | 重复用户任务 | 关闭说明 |
 | 记录 | 原因与预防 | 贴标签、保留、排期 | 预防动作 |
 
-## 常见误区
+:::predict 一名用户无法按名称打开共享文件夹，另一名用户可以打开，而且第一名用户的 PC 可以 ping 通服务器地址。下一项能明确判断问题的测试是什么？
+在受影响的 PC 上检查名称解析并记录查询结果，因为影响范围和地址连通性都指向客户端解析器问题。
+:::
+```oca-lab
+{
+  "id": "ccst-51-ticket-review",
+  "type": "branch",
+  "title": "选择下一项服务台测试",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "一名员工无法按名称打开文件共享，附近另一名员工则可以正常打开。工单接下来应确认什么？",
+      "choices": [
+        {
+          "label": "记录受影响的设备、准确错误信息、时间，以及按地址和按名称测试的结果。",
+          "verdict": "best",
+          "outcome": "问题范围和相关证据有助于区分客户端问题与共享服务故障。",
+          "explain": "另一名用户能够正常使用，缩小了问题范围；成对测试则指出了尚未解决的环节。",
+          "next": "closure"
+        },
+        {
+          "label": "附近员工能够连接，因此关闭工单。",
+          "verdict": "avoid",
+          "outcome": "原用户遇到的问题仍未得到验证。",
+          "explain": "对比设备有助于缩小问题范围，但并未恢复受影响用户的工作任务。"
+        }
+      ]
+    },
+    "closure": {
+      "prompt": "修正解析器设置后，服务器现在可以通过名称访问。怎样才算完成工单？",
+      "choices": [
+        {
+          "label": "名称查询成功后立即关闭工单。",
+          "verdict": "avoid",
+          "outcome": "共享文件夹的使用流程仍未确认。",
+          "explain": "验证时应重新执行更改前失败的操作。"
+        },
+        {
+          "label": "请用户重新打开原来的共享文件夹，并记录结果和原因。",
+          "verdict": "best",
+          "outcome": "原始任务已经验证，工单也保留了有用的后续跟进证据。",
+          "explain": "ping 测试不能代替确认用户的应用操作是否成功。"
+        }
+      ]
+    }
+  }
+}
+```
 
+### 示例：记录名称解析故障
+
+一名员工报告说，笔记本电脑换到另一张办公桌后，共享文件夹就无法打开。技术人员记录设备名称、墙面信息点、时间和准确提示信息，然后检查同一张办公桌上的其他用户是否也受影响。笔记本电脑可以访问网关和文件服务器的 IP 地址。查询服务器名称时没有返回可用结果。这些观察结果支持客户端名称解析故障的判断，同时降低了服务器服务或更广范围网络路径故障的可能性。工单记录解析器信息和测试输出，并省略机密信息。获授权的技术人员修正客户端解析器设置。随后，员工按名称打开了原来的共享文件夹。工单记录了这一结果和故障原因，以便之后再次报告时进行比对，而无需重复所有初始测试。
+
+:::warning 常见误区
 - 把来电者的诊断当作工单理论接受。
 - 改三个变量却宣布哪个碰巧对了的那个是原因。
 - 技术员 `ping` 通了就关闭，没等用户任务成功。
 - 升级时不提已运行的测试和范围事实。
 - 要求用户把密码贴进工单文字。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别、定范围、理论、测试、验证、记录是核心顺序。
 - 范围测试把终端故障与基础设施故障分开。
 - 二选一测试必须排除一条具名分支。
 - 工单笔记保存假设与证据。
 - 关闭前必须用最初的用户动作验证。
+:::
 
 ## 总结
 

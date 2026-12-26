@@ -1,14 +1,47 @@
 ---
 id: ccst-l-3.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.3
 lang: pt-br
-title: "Dispositivos finais na rede"
-summary: "Descreva dispositivos finais, incluindo dispositivos IoT, computadores, dispositivos móveis, telefones IP, impressoras e servidores, por papel e necessidades de suporte."
+title: Dispositivos finais na rede
+summary: Descreva dispositivos finais, incluindo dispositivos IoT, computadores, dispositivos móveis, telefones IP, impressoras e servidores,
+  por papel e necessidades de suporte.
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um chamado de instalações lista um leitor de crachá que parou de reportar, uma impressora que sumiu da fila de impressão, um telefone sem tom de discagem e um servidor com disco com falha. Quatro dispositivos, um armário de switches, quatro caminhos de suporte diferentes. Computadores navegam e processam. Telefones transportam voz. Impressoras aceitam trabalhos. Servidores hospedam serviços compartilhados. Dispositivos de Internet das Coisas sentem e reportam com interfaces mínimas. Nomear o tipo de dispositivo final informa ao técnico quais credenciais, protocolos e peças sobressalentes se aplicam. Adivinhar desperdiça a visita, porque uma impressora não pode ser reiniciada por uma sessão de navegador que ela nunca teve.
+:::
 
 ## O que você precisa saber
 
@@ -41,18 +74,18 @@ Todo dispositivo final precisa de uma identidade na rede: um endereço, um nome 
 Inventarie os dispositivos finais de um switch a partir de um PC administrativo Windows usando o cache ARP e, em seguida, relacione cada endereço a uma classe de dispositivo por teste de serviço.
 
 ```
-Windows neighbour inventory
+Inventário de vizinhos no Windows
 arp -a
 ipconfig
 
-Linux neighbour inventory
+Inventário de vizinhos no Linux
 ip neighbor show
 ip address show
 
-Service guesses by port behaviour
-Port 443 admin page: printer or phone candidate
-Port 22 open with banner: server or IoT candidate
-Port 5060 or 5061 activity: IP phone system candidate
+Hipóteses de serviço pelo comportamento da porta
+Porta 443 com página de administração: candidato a impressora ou telefone
+Porta 22 aberta com banner: candidato a servidor ou IoT
+Atividade na porta 5060 ou 5061: candidato a sistema de telefonia IP
 ```
 
 O cache ARP ou de vizinhos lista os endereços que efetivamente falaram no enlace, incluindo impressoras e telefones que os usuários esquecem de mencionar. Uma página web de administração em uma impressora confirma a identidade mais rápido do que etiquetas de patrimônio em um armário escuro. Sistemas de telefonia anunciam sua presença por meio de tráfego de registro e configurações dedicadas de controle de chamadas. Servidores revelam papéis por nomes DNS e portas de serviço abertas. Inventarie primeiro, substitua em segundo lugar, reconfigure em terceiro. A sequência evita trocar hardware saudável por causa de uma falha de cabo.
@@ -66,21 +99,25 @@ O cache ARP ou de vizinhos lista os endereços que efetivamente falaram no enlac
 | Telefone IP | Chamadas de voz | Registro e VLAN | Tom de discagem e qualidade da chamada |
 | Dispositivo IoT | Sentir, controlar, reportar | Console do fabricante, inventário | Função restrita, horários atípicos |
 
-## Armadilhas comuns
+:::predict Evidência: chegam quatro relatos da mesma sala de equipamentos do switch: um leitor de crachá parou de enviar dados, uma impressora sumiu da fila, um telefone está sem tom de discagem e um servidor informa falha de disco. O técnico deve tratar os relatos como uma única interrupção de rede?
+Não. Os sintomas apontam para funções e caminhos de suporte diferentes. Verifique a conectividade do leitor de crachá e o responsável ou suporte do fornecedor. Separe a fila ou o spooler da impressora do próprio dispositivo. Verifique a alimentação e o caminho de registro do telefone e siga o processo de incidente de armazenamento do servidor. Antes de declarar uma falha de rede compartilhada, determine se outros usuários além dos afetados por esses dispositivos também têm problemas. Registre a identificação, o endereço, o local e o escopo de cada dispositivo.
+:::
 
+:::warning Armadilhas comuns
 - Tratar uma impressora como um pequeno computador com logon de propósito geral.
 - Ignorar o inventário de IoT até que um dispositivo desconhecido cause um incidente.
 - Depurar um aparelho telefônico quando o registro do controle de chamadas falhou no prédio inteiro.
 - Deixar o DHCP renumerar impressoras toda noite em vez de reservar endereços.
 - Testar a rede sem nomear qual classe de dispositivo final falhou.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Computadores e móveis atendem pessoas. Servidores atendem a todos.
 - Impressoras apresentam filas e páginas administrativas. Telefones apresentam estado de registro.
 - Dispositivos IoT exigem inventário, responsáveis e caminhos de atualização.
 - Registros de dispositivos finais vinculam endereço, porta e responsável para falhas repetidas.
 - O escopo da falha revela a classe do dispositivo antes que as ferramentas saiam da bolsa.
+:::
 
 ## Resumo
 

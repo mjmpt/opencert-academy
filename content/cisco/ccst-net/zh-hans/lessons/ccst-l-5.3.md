@@ -1,14 +1,57 @@
 ---
 id: ccst-l-5.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.3
 lang: zh-hans
-title: "诊断命令与结果解读"
-summary: "按顺序使用 ipconfig 或 ip、ping、tracert 与 nslookup，区分网络、路由和 DNS 故障。"
+title: 诊断命令与结果解读
+summary: 按顺序使用 ipconfig 或 ip、ping、tracert 与 nslookup，区分网络、路由和 DNS 故障。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+  title: tracert (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - tracert
+  - Internet Control Message Protocol (ICMP) Echo Request
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一张工单说某个办公室的内网断了。浏览器显示名称错误，同事坚持说服务器昨天还能 `ping` 通，没人记下当时 `ping` 的是哪个地址。四个小命令按顺序运行，几分钟就结束混乱。`ipconfig` 或 `ip` 揭示本地寻址。`ping` 以扩大的环测试回声可达性。`tracert` 揭示路由跳点。`nslookup` 直接盘问 DNS。防火墙策略藏在每一次沉默之后，因为 ICMP 回声可被过滤而真实业务照样通过。解读纪律决定命令结果是启发我们还是误导我们。
+:::
 
 ## 核心知识
 
@@ -41,7 +84,7 @@ Windows 的 `tracert` 和 Linux 的 `traceroute` 以递增生存时间发送探�
 在 Windows 工位向分支服务器按扩大的环顺序运行，再在 Linux 上重复地址视图对比。
 
 ```
-Windows ring sequence
+Windows 分层检查顺序
 ipconfig /all
 ping 192.168.20.1
 ping 192.168.20.25
@@ -50,7 +93,7 @@ ping biancafiles
 nslookup biancafiles
 tracert 10.30.5.25
 
-Linux address ring
+Linux 地址分层检查
 ip address show
 ping -c 4 192.168.20.1
 ```
@@ -65,21 +108,79 @@ ping -c 4 192.168.20.1
 | `tracert` | 路由路径跳点 | 到目的地的跳点清单 | 把星号误读成某个路由器死了 |
 | `nslookup` | DNS 服务器数据 | 带服务器首部的应答 | 把缓存当成服务器真相 |
 
-## 常见误区
+### 追查一间办公室的 DNS 故障
 
+从工单中确认具体工作站、受影响的适配器和名称。地址查询命令可以显示工作站在当前使用的接口上是否配置了地址、前缀、默认网关和 DNS 服务器。如果有多个适配器处于活动状态，应分别记录并检查路由选择。空闲扩展坞适配器上的地址正确，并不能解释流量为何经 Wi-Fi 或 VPN 发出。根据错误适配器的输出修改地址，可能造成第二个故障。
+
+网关响应缩小了问题范围：本地寻址和本地路径的一部分正常。但这并不能说明解析器可访问，也不能证明它返回了正确记录。意外的 `nslookup` 答案是更直接的线索。记录服务器标题和响应，将已配置的解析器与获准的已知正常服务器进行比较，然后检查缓存答案和本地覆盖项。清除缓存可以作为受控测试，但如果解析器仍持续返回错误数据，这就不是持久修复。确定不匹配的来源之前，不要编辑 hosts 文件或 DNS 设置。
+
+名称解析修正后，使用预期名称和端口测试实际服务。ping 成功不能代替应用连接测试，因为回显流量与该服务使用不同的协议和策略。如果地址可用而名称不可用，应继续调查 DNS。如果名称解析到正确地址但应用仍然失败，应记录服务测试结果，并将工单转交给负责下一边界的人员。按此顺序处理，各团队都能拿到具体证据，而不是笼统地声称网络故障。
+
+:::predict 一间办公室报告说，浏览器无法访问 `files.example.test`。`ipconfig /all` 显示已配置地址和网关，网关有响应，而向已配置的解析器执行 `nslookup` 返回了意外地址。技术人员接下来应核实什么？
+将已配置解析器的答案与获准的权威解析器或已知正常解析器进行比较，记录应答服务器和确切结果，并在更改设置前检查主机的解析器缓存和 hosts 文件覆盖项。网关可达只能证明本地 IP 连通，不能证明 DNS 数据正确。了解名称解析结果后，再测试实际服务。
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-dns-diagnostic-sequence",
+  "type": "branch",
+  "title": "先解决名称解析故障，再测试服务",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "办公室工作站可以访问网关，但使用 `nslookup` 查询 `files.example.test` 时，已配置的解析器返回意外地址。修改主机设置之前，技术人员应检查什么？",
+      "choices": [
+        {
+          "label": "立即清除缓存并更改工作站上的地址。",
+          "verdict": "avoid",
+          "outcome": "此更改可能暂时掩盖症状，却让解析器返回错误答案的问题继续存在。",
+          "explain": "清除缓存是受控测试，不是问题诊断。更改寻址或名称设置之前，先确认解析器、缓存和 hosts 文件的证据。"
+        },
+        {
+          "label": "将已配置的解析器与获准的已知正常答案进行比较，并检查本地缓存或 hosts 文件覆盖项。",
+          "verdict": "best",
+          "outcome": "技术人员可以先判断意外结果来自 DNS 数据还是本地覆盖项，再更改设置。",
+          "explain": "网关可达并不能证明 DNS 正确。记录应答服务器和结果，然后比较记录及本地解析层，再实施更改。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "现在名称已解析到获准的地址，但浏览器仍无法打开网站。哪项检查最能确定剩余故障所在的层？",
+      "choices": [
+        {
+          "label": "使用预期名称和端口测试实际服务连接，并记录错误和时间。",
+          "verdict": "best",
+          "outcome": "确认名称解析后，技术人员就能提交服务层的测试结果。",
+          "explain": "名称已解析到获准地址，接下来应收集应用路径的证据，而不是重复名称查询或回显测试。"
+        },
+        {
+          "label": "重复 ping，直到服务器返回回显响应。",
+          "verdict": "avoid",
+          "outcome": "团队仍然不知道应用服务是否接受所需的连接。",
+          "explain": "ICMP 回显与 Web 服务彼此独立。使用预期名称和端口测试实际服务，然后记录应用结果和时间。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - 关联从未通就先 `ping` 名称并责怪 DNS。
 - 把 ICMP 过滤的沉默当作服务器宕机的证据。
 - 忽略主机实际用了哪个适配器和默认路由。
 - 把 `tracert` 的一个跳点当作全部路由真相。
 - 不直接问服务器就把刷新缓存当修复。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 地址命令在可达性测试前确立范围。
 - 按环 `ping` 把断点定位在成功之间。
 - `tracert` 揭示跳点和大致断点。
 - `nslookup` 绕过缓存并指出应答服务器。
 - 防火墙过滤 ICMP 时业务仍可通过。
+:::
 
 ## 总结
 

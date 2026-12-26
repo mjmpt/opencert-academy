@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A home office has twelve staff laptops behind one broadband router. Only one public IPv4 address belongs to the router on its internet side. Every laptop shows a 192.168 address to the internal network, and a vendor asks for the public address of one specific laptop for a licence check. The technician must explain that laptops do not each own a public address. Their private addresses are translated at the router, many to one, using port numbers to keep reply traffic separated. That single idea explains home internet sharing, branch VPN addressing, and why two sites can both use the same private ranges internally.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,74 @@ The laptop owns only the private address. Outbound web flows succeed because the
 | 192.168.0.0/16 | 192.168.0.0 to 192.168.255.255 | 65536 addresses | Home and small office |
 | 169.254.0.0/16 | Link local autoconfiguration | One link only | DHCP failure fallback |
 
-## Common pitfalls
+### Worked ticket review: answer the vendor without exposing a laptop
 
+The router owns the single public IPv4 address seen on its internet-facing side; the laptops use private 192.168 addresses inside the home office. NAT translates outbound flows and tracks port information so replies return to the correct internal client. Therefore, the vendor asking for a public address is asking for the shared router-side address, not a unique globally routed address for one laptop. Before sharing it, confirm that the licence check needs the site's observed public address and record the time, because an address supplied by an ISP may change. Do not create a port-forwarding rule merely to make one laptop appear individually public. If the vendor truly requires inbound reachability, clarify the supported service and security requirements with the network owner before any change. Also note that two offices can use the same private ranges internally, which may cause overlap when they later connect by VPN; plan non-overlapping ranges before building that route. This explanation answers the immediate ticket while preserving the boundary between private addressing, translation, and intentionally published services.
+
+:::predict Twelve laptops use 192.168 addresses behind a router with one public IPv4 address, and a vendor asks for the public address of one laptop; what should support provide?
+Provide the router's observed internet-side public address after confirming the vendor's request, and explain that NAT shares it across private clients using translation state. Do not invent a unique public laptop address or add a port forward without an approved inbound-service requirement.
+:::
+```oca-lab
+{
+  "id": "ccst-21-home-office-public-address",
+  "type": "branch",
+  "title": "Answer the licence address request safely",
+  "start": "address",
+  "nodes": {
+    "address": {
+      "prompt": "The vendor asks for one laptop's public IPv4 address. Twelve laptops show 192.168 addresses behind a router with one public address. What should support explain?",
+      "choices": [
+        {
+          "label": "The laptops have private addresses; confirm and provide the router’s observed public-side address if that is what the licence check needs.",
+          "verdict": "best",
+          "outcome": "The vendor receives the address visible from the office while the technician accurately explains its shared use.",
+          "explain": "NAT translates private client flows through the router’s public address and tracks return traffic. The laptop does not individually own that public address.",
+          "next": "followup"
+        },
+        {
+          "label": "Choose any laptop’s 192.168 address and label it as its unique public address.",
+          "verdict": "avoid",
+          "outcome": "The vendor receives a private address that is not globally routed as the office’s internet-side identity.",
+          "explain": "Private addresses are used within local networks and can be reused elsewhere. They are distinct from the router’s public address."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The vendor says it needs an inbound connection to a service on that laptop. What should happen before any router change?",
+      "choices": [
+        {
+          "label": "Clarify the supported service and requirement, then obtain network-owner approval and review the exposure controls.",
+          "verdict": "best",
+          "outcome": "The team identifies whether inbound reachability is truly required before publishing any service.",
+          "explain": "The immediate address question does not authorize an inbound path. A documented service need and approved security review are prerequisites to a change."
+        },
+        {
+          "label": "Add a port-forwarding rule immediately because NAT currently shares the public address.",
+          "verdict": "avoid",
+          "outcome": "An unreviewed inbound path is created without confirming the service, owner, or exposure needs.",
+          "explain": "NAT for outbound sharing does not imply that inbound access should be enabled. Clarify and approve the requirement first."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Calling 172.32.0.0 private. The private block ends at 172.31.255.255.
 - Assuming every laptop behind NAT owns a public address.
 - Routed private addresses across the public internet. Providers drop them.
 - Letting class defaults override an explicit subnet mask in a scenario.
 - Omitting ports and timestamps when reporting NAT translation abuse.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the three RFC 1918 blocks and the 172.16/12 boundary precisely.
 - NAT overload shares one public address using distinct source ports.
 - The translation table state matches replies to inside hosts.
 - Static NAT publishes one host. Dynamic NAT uses a pool. Overload uses ports.
 - Classful labels are history. Prefix length decides in modern items.
+:::
 
 ## Summary
 

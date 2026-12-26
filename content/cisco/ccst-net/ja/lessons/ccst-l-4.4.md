@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.4
 lang: ja
-title: "基本的なルーティングの概念"
-summary: "基本的なルーティングにおけるデフォルトゲートウェイ、ローカル配信とリモート配信の違い、レイヤ 2 スイッチとレイヤ 3 スイッチの違いを説明します。"
+title: 基本的なルーティングの概念
+summary: 基本的なルーティングにおけるデフォルトゲートウェイ、ローカル配信とリモート配信の違い、レイヤ 2 スイッチとレイヤ 3 スイッチの違いを説明します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある事務員がノート PC を 1 階から 2 階のデスクに移動しました。ケーブルは長くなり、壁の差し込み口も変わりました。その後、その事務員から「インターネットは引き続き使えるが、チームのファイルサーバーに接続できない」と電話がありました。ファイルサーバーは 1 階のサブネットにあります。移動先のデスクは 2 階のサブネットにあり、そのゲートウェイはレガシーエリア向けに設置されたレイヤ 3 スイッチです。問題の半分はアドレッシングにあり、残りの半分はデバイスのレイヤにあります。ルーティングはネットワーク間の経路を決定し、スイッチングは単一ネットワーク内の転送を決定します。試験ではこの原則がさまざまな形で出題されます。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,7 +72,7 @@ summary: "基本的なルーティングにおけるデフォルトゲートウ�
 Windows PC からローカル配信とリモート配信を切り分けて確認します。同一サブネット内のプリンタ、ゲートウェイ、およびリモートオフィスのサーバーへアドレスを指定して ping を実行します。
 
 ```
-Windows delivery tests
+Windowsでの到達性テスト
 ipconfig
 ping 192.168.20.50
 ping 192.168.20.1
@@ -58,21 +89,25 @@ tracert 10.30.5.25
 | ゲートウェイは応答、リモートは無応答 | パケットは正常に送出 | ファーストホップ以降の経路デバイス | ルート、ファイアウォール、トンネル、遠隔 LAN |
 | ルーター障害時にローカル通信が動作 | その通信経路にゲートウェイ不要 | 当該フローではなし | 正常な仕様であり、切り分けの根拠になる |
 
-## よくある落とし穴
+:::predict ノートPCからプリンター192.168.20.50とゲートウェイ192.168.20.1には到達できますが、リモートサーバー10.30.5.25は応答しません。次にどのネットワーク機能が関係していると考えられますか？
+ローカルスイッチングと最初のホップが機能した証拠があるため、ネットワークエンジニアとルーティング経路、ポリシー、戻り経路を調べます。
+:::
 
+:::warning よくある落とし穴
 - 同一サブネット宛ての通信もゲートウェイに送られると説明してしまう。
 - スイッチの管理用 IP アドレスをホストのゲートウェイとして扱ってしまう。
 - 往路のテストが成功しただけで、戻りルートの確認を忘れてしまう。
 - ルーティングテーブルを最長プレフィックス優先ではなく、上から順番に評価するものと読んでしまう。
 - リモートのアドレッシングだけが変わったのに、移動先デスクのケーブルを疑ってしまう。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - パケットごとのマスク比較によってローカルかリモートかが決まる。
 - デフォルトゲートウェイはリモート宛てのフレームを受信する。
 - 最長プレフィックス一致によってルートが選択される。
 - レイヤ 2 スイッチは VLAN 内でフレームを転送する。
 - レイヤ 3 スイッチは VLAN 間およびサブネット間でルーティングを行う。
+:::
 
 ## まとめ
 

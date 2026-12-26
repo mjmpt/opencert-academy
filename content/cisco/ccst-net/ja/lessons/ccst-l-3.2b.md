@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.2b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: ja
-title: "周波数帯、チャネル、および設置場所に基づく無線のトラブルシューティング"
-summary: "干渉、ローミング、および有線比較テストを含め、周波数帯、チャネル、場所、クライアント機能に基づいて Wi-Fi のトラブルシューティングを行います。"
+title: 周波数帯、チャネル、および設置場所に基づく無線のトラブルシューティング
+summary: 干渉、ローミング、および有線比較テストを含め、周波数帯、チャネル、場所、クライアント機能に基づいて Wi-Fi のトラブルシューティングを行います。
+origin: ai-draft
+sources:
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるクリニックの病棟から、午前中は Wi-Fi が完璧に動作するのに、午後は速度が急激に低下するという報告がありました。アクセスポイントは一度も再起動されておらず、パスワードも変更されていません。シグナルバーの表示もどちらの時間帯でも同じように見えます。原因を物語っているのは設置場所と干渉です。スタッフルームの電子レンジが 2.4 GHz 帯のセルのすぐ横で稼働し、隣接するテナントが夕方から重複するチャネルでストリーミングを開始し、さらに 1 台のレガシースキャナが通信時間を共有するすべての端末の通信速度を最低レートまで引き下げています。無線のトラブルシューティングは、環境要因を突き止める調査作業です。周波数帯、チャネル、場所、時間帯、そしてクライアントの構成という証拠のセットが、電波の障害とアプリケーションの障害を切り分けます。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,18 +73,18 @@ dBm 単位のシグナル強度には文脈が必要です。-50 dBm 前後の�
 スタッフルームで障害が発生しているクリニックのタブレットの無線状態を調査し、その後同じ部屋で有線接続による同じタスクを実行します。
 
 ```
-Windows audit commands
+Windows監査コマンド
 netsh wlan show interfaces
 netsh wlan show profiles
 
-Linux audit commands
+Linux監査コマンド
 iw dev wlan0 link
 ip address show
 
-Baseline pattern
-Wi-Fi task at failing desk during lunch period
-Wired task at same desk minutes later
-Wi-Fi task beside access point
+ベースラインパターン
+昼休み中に障害が起きているデスクでWi-Fiタスクを実行
+数分後に同じデスクで有線タスクを実行
+アクセスポイントのそばでWi-Fiタスクを実行
 ```
 
 インターフェイス出力には、障害が発生している接続の周波数帯、チャネル、シグナル、およびネゴシエーションされた通信レートが表示されます。プロファイル履歴からは、クライアントが意図せず優先している候補ネットワークが見つかります。同じデスクでの有線接続の成功は、アプリケーションの健全性から電波状態を分離します。アクセスポイントの横で成功し、デスクで失敗する場合は、カバレッジまたは干渉に場所を絞り込めます。昼食時間帯の発生と 2.4 GHz 帯への接続という組み合わせは、チャネル設計の見直しに値する家電稼働や混雑パターンを指し示します。場所、時間、周波数帯の証拠が、障害切り分けツリーの 1 つの枝で一致しました。
@@ -65,21 +97,70 @@ Wi-Fi task beside access point
 | 時間のパターン | 時間帯を問わず安定 | 昼食時に急落 | 混雑または家電の稼働サイクルを確認 |
 | 有線ベースライン | 同じタスクが有線で成功 | 同じタスクが有線で失敗 | 無線調査を離れ、サービス経路を確認 |
 
-## よくある落とし穴
+:::predict 根拠：診療所のWi-Fiは昼休みに特定の机で急に使えなくなります。タブレットは2.4 GHzを報告し、同じ机で同じタスクをEthernet経由で実行すると成功します。次回の訪問で記録すべき情報は何ですか？
+クライアントの帯域、チャネル、信号強度、ネゴシエーション済み速度、可能であればアクセスポイントの識別情報、机の正確な位置、時刻を記録します。昼休みの時間帯に、机とアクセスポイントのそばで同じタスクを繰り返してください。有線接続で成功することから、サービス全般と無線経路を切り分けられます。位置と時刻のパターンは、電波の弱さ、局所的な混雑、干渉のどれかを見分ける手掛かりになります。チャネル計画を変更する前に、測定値をまとめて保管してください。
+:::
+```oca-lab
+{
+  "id": "ccst-32b-wireless-evidence-v1",
+  "type": "branch",
+  "title": "診療所の無線経路を比較する",
+  "start": "baseline",
+  "nodes": {
+    "baseline": {
+      "prompt": "診療所のタブレットは昼休みのWi-Fiでは同じタスクに失敗しますが、机でEthernetに接続すると成功します。技術者がまず導くべき結論はどれですか？",
+      "choices": [
+        {
+          "label": "アプリケーションサーバーが原因だと断定できる。",
+          "verdict": "avoid",
+          "outcome": "この情報からは、サービス全般の障害である可能性は低いと考えられます。",
+          "explain": "同じタスクが有線接続では成功します。"
+        },
+        {
+          "label": "無線経路が最有力の調査対象です。無線と位置に関する情報を記録してください。",
+          "verdict": "best",
+          "outcome": "次の確認では、影響を受けている接続経路に焦点を当てます。",
+          "explain": "有線での結果は、その時点でタスクを実行できることを示しています。",
+          "next": "measure"
+        }
+      ]
+    },
+    "measure": {
+      "prompt": "タブレットは特定の机で2.4 GHzに接続しており、障害は昼休みに発生します。有用な情報を最も効果的に追加できる比較方法はどれですか？",
+      "choices": [
+        {
+          "label": "帯域、チャネル、信号、速度、位置、時刻を記録し、近くでも繰り返し確認する。",
+          "verdict": "best",
+          "outcome": "記録を比較すれば、場所による影響と時刻の傾向を切り分けられます。",
+          "explain": "条件をそろえた比較により、無線測定値を状況と合わせて評価できます。"
+        },
+        {
+          "label": "すぐにチャネルを変更し、その後の苦情件数だけで判断する。",
+          "verdict": "avoid",
+          "outcome": "原因と結果が不明なままです。",
+          "explain": "変更前の基準値を記録しなければ、パターンの原因を説明できません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - シグナルバーの表示だけで Wi-Fi を判断すること。
 - アクセスポイントの真横だけでテストし、セルが健全だと判断すること。
 - クライアントの対応周波数帯の制限やシングルストリーム機能を無視すること。
 - 日付入りの証拠なしに毎日チャネルを変更すること。
 - 有線ベースラインの結果が出る前にアプリケーションのせいにすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 周波数帯、チャネル、シグナル、レート、場所、および時間が無線の証拠を構成します。
 - 2.4 GHz 帯は広い到達範囲を持つ一方、チャネル重複や干渉を受けやすくなります。
 - 5 GHz 帯と 6 GHz 帯は、到達範囲は短くなりますがより大きな容量を提供します。
 - クライアントのローミングや粘着 (スティッキー) 動作が症状を左右します。
 - 有線ベースラインは、電波の障害を明確に切り分けます。
+:::
 
 ## まとめ
 

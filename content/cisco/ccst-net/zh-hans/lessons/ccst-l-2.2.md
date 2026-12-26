@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.2
 lang: zh-hans
-title: "IPv4 子网格式与斜杠表示法"
-summary: "利用子网掩码、斜杠表示法、网络地址与广播地址、广播域以及无计算器心算法识别 IPv4 子网格式。"
+title: IPv4 子网格式与斜杠表示法
+summary: 利用子网掩码、斜杠表示法、网络地址与广播地址、广播域以及无计算器心算法识别 IPv4 子网格式。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一位技术人员接手了一个没有任何文档的交换机配线间。一台 PC 显示 `192.168.10.77`，掩码为 `255.255.255.0`；另一台 PC 显示 `192.168.11.20`，掩码相同。位于 `192.168.10.250` 的打印机拒绝响应第二台 PC 的流量，但对第一台 PC 正常工作。初级人员以为打印机坏了，然而子网计算表明并非如此：第一台 PC 与打印机位于同一网络，第二台 PC 位于相邻网络，它们之间的通信必须经过路由器。斜杠表示法将这种计算浓缩为一个数字，考试要求熟练在点分十进制掩码与前缀长度之间转换。
+:::
 
 ## 核心知识
 
@@ -41,15 +72,15 @@ summary: "利用子网掩码、斜杠表示法、网络地址与广播地址、�
 在 Windows 上读取实时地址和掩码，然后手工套用块大小规则计算其网络地址和广播地址。
 
 ```
-Windows address check
+Windows 地址检查
 ipconfig
 
-Hand calculation for 192.168.10.130 with mask 255.255.255.192
-Block size in last octet: 256 minus 192 equals 64
-Networks: .0, .64, .128, .192
-130 falls in the .128 block
-Network 192.168.10.128, broadcast 192.168.10.191
-Usable range .129 to .190
+手工计算 192.168.10.130 与掩码 255.255.255.192
+最后一个八位组的块大小：256 减 192 等于 64
+网络地址：.0、.64、.128、.192
+130 位于 .128 这个地址块
+网络地址 192.168.10.128，广播地址 192.168.10.191
+可用范围 .129 到 .190
 ```
 
 掩码 `255.255.255.192` 即 `/26`，主机位为 6 位，总计 64 个地址，其中 62 个可用。地址 `.130` 落在 `.128` 网络内，而 `.70` 落在 `.64` 网络内，因此尽管两者看上去都在过去的 `/24` 习惯范围内，`.130` 与 `.70` 之间的通信仍必须经过路由器。这样的计算无需接触打印机本身，就能解释场景中打印机的行为。`ipconfig` 提供实时地址与掩码输入，块大小计算给出最终结论。
@@ -62,21 +93,25 @@ Usable range .129 to .190
 | `/26` | `255.255.255.192` | 64 | 62 |
 | `/30` | `255.255.255.252` | 4 | 2 |
 
-## 常见误区
+:::predict 证据：192.168.10.77/24 可以访问 192.168.10.250，而 192.168.11.20/24 无法访问。第二台电脑到打印机的流量由哪台设备处理？
+第二台电脑将打印机视为远程设备，因为它的 /24 网络是 192.168.11.0，而打印机位于 192.168.10.0/24。它会将流量发送到默认网关。确认网关有通往打印机子网的路由，并且打印机的返回路径使用有效网关。地址和掩码证据已经排除了同一子网内直接通信的可能；更换打印机无法修复缺失的路由路径。
+:::
 
+:::warning 常见误区
 - 把网络地址或广播地址当作普通主机地址分配。
 - 使用有类别默认掩码，而忽略题目明示的子网掩码。
 - 在规划子网大小时忘记减去网络地址和广播地址这 2 个地址。
 - 以为前三个八位组相同就一定在同一子网；实际上由掩码决定。
 - 在 DHCP 地址池范围内手动配置静态地址，造成 IP 地址冲突故障。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掩码中的 1 是网络位，0 是主机位。
 - 斜杠后的数字表示 32 位中有多少个网络位。
 - 块大小等于 256 减去关键八位组的掩码值。
 - 可用主机数通常等于总地址数减 2。
 - 一个子网通常对应一个广播域，路由器会隔离广播。
+:::
 
 ## 总结
 

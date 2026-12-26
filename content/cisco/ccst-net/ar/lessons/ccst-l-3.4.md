@@ -1,14 +1,52 @@
 ---
 id: ccst-l-3.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.4
 lang: ar
-title: "إعداد الاتصال والتحقق منه على أنظمة تشغيل العملاء"
-summary: "توضيح كيفية إعداد اتصال الشبكة والتحقق منه على أنظمة Windows وLinux وmacOS وAndroid وiOS باستخدام الأدوات اليومية وإعدادات الشبكة اللاسلكية."
+title: إعداد الاتصال والتحقق منه على أنظمة تشغيل العملاء
+summary: توضيح كيفية إعداد اتصال الشبكة والتحقق منه على أنظمة Windows وLinux وmacOS وAndroid وiOS باستخدام الأدوات اليومية وإعدادات الشبكة اللاسلكية.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## السيناريو
-
+:::brief السيناريو
 تصل مجموعة تجهيز موظف جديد وتضم حاسوبا محمولا بنظام Windows، ومحطة عمل بنظام Linux، وجهاز Mac مستعارا من قسم التصميم، وهاتفا بنظام Android، وجهاز iPhone للاختبار. يجب أن ينضم كل جهاز إلى شبكة Wi-Fi المكتبية، ويحصل على عنوان عبر DHCP، ويحل اسم خادم الملفات، ويثبت إمكانية الوصول قبل إغلاق تذكرة التسليم. تختلف شاشات الإعدادات اختلافا كبيرا، لكن المنطق متطابق في كل مكان: الانضمام إلى الشبكة الصحيحة، والحصول على عنوان، وتأكيد البوابة، وتأكيد DNS، وتأكيد الوجهة. وتعني الكفاءة المبدئية السير في أي من هذه الأنظمة عبر الفحوصات الخمسة نفسها دون البحث عن قوائم متطابقة.
+:::
 
 ## ما تحتاج إلى معرفته
 
@@ -65,21 +103,25 @@ ip -s link show
 | Android | تفاصيل شبكة Wi-Fi | حقول عرض التفاصيل | المتصفح أو تطبيق ping بالاسم |
 | iOS | إعدادات Wi-Fi والتفاصيل | إثبات صفحة اختبار محلية | المتصفح بالاسم المحلي |
 
-## الأخطاء الشائعة
+:::predict لدى حاسوب محمول يعمل بنظام Windows عنوان وبوابة صالحان، وينجح اختبار ping باستخدام عنوان IP، بينما يفشل باستخدام اسم خادم الملفات. ما الفحص التالي؟
+قارن خادم DNS المُعدّ ونفّذ استعلامًا عن الاسم، لأن نجاح اختبار IP يثبت بالفعل أن المسار إلى الوجهة يعمل.
+:::
 
+:::warning الأخطاء الشائعة
 - الاختبار بالاسم أولا وإعلان تعطل DNS بينما لم يكتمل الارتباط أصلا.
 - الوثوق بالرجوع إلى بيانات الهاتف المحمول كدليل على أن شبكة Wi-Fi المكتبية تعمل.
 - تجاهل تدوير العناوين الخاصة وبيانات النطاق على الهواتف الحديثة.
 - قبول عنوان 169.254 كعنونة مخصصة صالحة.
 - حفظ لقطات شاشة دون نص اسم الشبكة أو العنوان أو البوابة.
+:::
 
-## تركيز الاختبار
-
+:::exam-lens تركيز الاختبار
 - الفحوصات الخمسة: الانضمام، العنوان، البوابة، تحليل الاسم، الوجهة.
 - يضيف ipconfig /all أدلة إيجار DHCP على Windows.
 - تعكس أوامر ip address وip route الحقائق نفسها على Linux.
 - عطل مسارات الرجوع الاحتياطية لاختبار هاتف محمول نظيف واحد.
 - سجل اسم الشبكة والنطاق والمعدل والعنوان والبوابة وDNS.
+:::
 
 ## الملخص
 

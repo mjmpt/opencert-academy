@@ -1,14 +1,49 @@
 ---
 id: ccst-l-5.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.4
 lang: zh-hans
-title: "网络设备访问方式"
-summary: "按可达性、敏感性和规模选择 SSH、控制台、VPN、跳板机或网络管理系统等管理访问路径。"
+title: 网络设备访问方式
+summary: 按可达性、敏感性和规模选择 SSH、控制台、VPN、跳板机或网络管理系统等管理访问路径。
+origin: ai-draft
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-15/command_reference/b_1715_9200_cr/interface_and_hardware_commands.html
+  title: "Interface and Hardware Commands (Catalyst 9200, IOS XE 17.15)"
+  checked: 2026-12-26
+  expect: ["show ip interface brief", "IP-Address"]
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 监控屏幕上分支路由器亮红。现场技术员有一台笔记本、一条蓝色控制台线、一部装管理应用的手机，以及好几条访问路径的凭据。哪扇门该先开，哪扇门在可达网络上绝不能开？访问方式选择是几秒内做出的安全与可靠性决策。安全外壳加密管理。Telnet 把同一会话明文发送。网络不行时控制台还能用。VPN 把私有路径承载到公共网络上。管理平台无需逐台敲门就能收集证据。
+:::
 
 ## 核心知识
 
@@ -41,15 +76,15 @@ Telnet 是 SSH 的前身，在 TCP 23 号端口提供远程终端业务，无加
 用两条路径收集同一设备状态：管理访问可疑时先走控制台，再用安全外壳得到可重复的脚本化输出。
 
 ```
-Console recovery pattern
-Connect USB console lead
-Open terminal at device serial settings
-Recover or verify management address
+控制台恢复流程
+连接 USB 控制台线
+按设备串行参数打开终端
+恢复或验证管理地址
 
-Repeatable collection pattern
-ssh admin@192.168.20.1 show-running-tease omitted in ticket text
+可重复的采集流程
+ssh admin@192.168.20.1 "show ip interface brief"
 
-Linux scripted check
+Linux 脚本化检查
 ssh -o BatchMode=yes ops@192.168.20.1 hostname
 ```
 
@@ -64,21 +99,85 @@ ssh -o BatchMode=yes ops@192.168.20.1 hostname
 | VPN 隧道 | 隧道加密 | 远程私有访问 | 分隧道与完全隧道范围 |
 | 网管轮询 | 取决于协议版本 | 持续证据 | 凭据和覆盖盲区 |
 
-## 常见误区
+### 选择获准的设备管理路径
 
+首先确认设备、所需证据、获准的管理网络，以及批准变更或只读采集的人员。访问方式必须符合设备能力和组织规定的控制路径。SSH 可以保护交互式管理会话在传输过程中的安全，但这本身不能证明操作人员连接的是正确设备或拥有适当权限。执行命令前，应根据工单或资产清单核实设备名称和地址，并使用分配给自己的账户，而不是共享凭据。
+
+VPN 和跳板主机为从分支机构到管理网段建立受控路径。从任意工作站直接连接，可能绕过监控、访问控制或源地址限制。Telnet 不会保护会话内容，因此旧备注不能成为使用它的正当理由。如果 SSH 不可用，应停止操作并遵循获准的例外流程或控制台流程，不要擅自切换协议。网络中断时，经授权的技术人员可以使用带外控制台，但应将其记录为单独的访问路径。
+
+只采集所需证据。只读命令能降低意外更改配置的风险；对于多台设备的重复清单采集，NMS 或获准脚本可能更合适。将输出保存在获准的工单或证据位置，不要复制密码、私钥或无关的客户数据。有效的访问记录应包含请求人、批准人、操作人员、设备、方式、源路径、时间范围和采集到的证据。这样的记录有助于区分真实设备故障与访问路径故障，并支持后续审查，同时避免泄露凭据。
+
+:::predict 必须从分支办公室检查一台受管交换机，但获准路径要求使用 VPN 和跳板主机。设备支持 SSH，而一条旧备注建议从任意工作站使用 telnet。技术人员应采用哪种访问方式？
+使用获准的 VPN 和跳板主机路径，然后在受管工作站上使用分配的账户和最低权限授权，通过 SSH 连接。采集数据之前先确认目标设备身份，并记录时间和设备信息。不要使用未经批准的 telnet 捷径，因为它会暴露会话内容并绕过既定的管理边界。
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-approved-device-access",
+  "type": "branch",
+  "title": "通过获准的管理路径采集设备证据",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "必须通过获准的 VPN 和跳板主机检查分支交换机。设备支持 SSH，而一条旧备注建议从任意工作站使用 telnet。技术人员应选择哪种方式？",
+      "choices": [
+        {
+          "label": "使用受管工作站经 VPN 和跳板主机连接，核实设备身份后，再用分配给自己的账户通过 SSH 连接。",
+          "verdict": "best",
+          "outcome": "操作人员遵循受控路径，并建立可追溯到个人的管理会话。",
+          "explain": "SSH 保护会话在传输过程中的安全，VPN 和跳板主机则确保使用预期的管理路径。核实目标，并使用分配给自己的最低权限账户。",
+          "next": "second"
+        },
+        {
+          "label": "从最近的工作站直接使用 telnet 连接，以免跳板主机造成延迟。",
+          "verdict": "avoid",
+          "outcome": "该会话绕过了既定的管理边界，且内容在传输过程中会暴露。",
+          "explain": "旧备注不能授权使用不安全的捷径。应使用获准路径和受支持的安全协议；如果 SSH 不可用，应停止并申请获准的例外。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "跳板主机无法连接到工单所列地址上的交换机。操作人员在采集或更改设备数据之前应核实什么？",
+      "choices": [
+        {
+          "label": "改用另一台笔记本尝试出厂地址和共享管理员密码。",
+          "verdict": "avoid",
+          "outcome": "这种尝试可能连到错误设备，并使用无法追责的凭据。",
+          "explain": "未经核实的地址和共享凭据会破坏目标确认和访问追责。应维持获准的设备身份和管理路径。"
+        },
+        {
+          "label": "根据资产清单确认目标地址和设备身份，然后检查获准路径，并上报访问路径故障。",
+          "verdict": "best",
+          "outcome": "团队可以在不绕过边界的情况下，区分路由或授权问题与设备问题。",
+          "explain": "先核实预期目标和管理路径。将源、目标、时间和错误记录下来，提交给网络或访问负责人；不要擅自改用其他路径。"
+        }
+      ]
+    }
+  }
+}
+```
+
+### 访问边界处的证据
+
+如果 SSH 会话失败，应保留确切错误，并判断故障发生在跳板主机连接到管理网段之前还是之后。超时、身份验证被拒绝和主机密钥警告分别指向不同的边界。根据资产清单确认目标地址和名称，然后核对允许的源路径以及设备预期使用的管理服务。目标不确定时，不要重复尝试凭据。如果主机密钥身份意外发生变化，应停止操作，并通过可信渠道请设备负责人核实变更。这种情况可能是常规更换，也可能是安全问题，技术人员不应猜测原因。
+
+成功连接也必须限定范围。工单应说明操作人员是在采集只读状态、实施获准的变更，还是响应服务中断。将命令权限限制在该任务所需范围内，并把结果输出保存到受保护的记录中。如果 NMS 已经采集了所需状态，应使用获准的采集路径，而不是新建交互式会话。对于一次性控制台会话，应记录谁在何时拥有实体控制台或远程控制台访问权，以及访问何时结束。这些细节可使访问方式便于审计，同时避免暴露凭据或扩大权限。
+
+:::warning 常见误区
 - 为了方便在可达生产网络上用 Telnet。
 - 把控制台线当杂物，中断时才发现它不在。
 - 无网关把 RDP 直接暴露到互联网。
 - 用一个共用内嵌密码跑遍全网脚本。
 - 混淆分隧道范围与完全隧道保护。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - SSH 在 22 号端口加密并认证管理。
 - Telnet 是明文，只属于实验室。
 - 网络故障时控制台带外工作。
 - VPN 把私有路径扩展到共享网络。
 - 网管和脚本安全地扩展证据收集规模。
+:::
 
 ## 总结
 

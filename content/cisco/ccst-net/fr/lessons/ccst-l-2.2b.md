@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.2b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.2
 lang: fr
-title: "Atelier de sous-réseaux : dimensionner, découper et vérifier"
-summary: "Pratiquer le dimensionnement, le découpage, les attributions VLSM et la vérification des sous-réseaux IPv4 sans calculatrice."
+title: 'Atelier de sous-réseaux : dimensionner, découper et vérifier'
+summary: Pratiquer le dimensionnement, le découpage, les attributions VLSM et la vérification des sous-réseaux IPv4 sans calculatrice.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise comptant quatre sites a besoin de plans d'adressage avant l'arrivée des routeurs. Le siège nécessite 180 hôtes. Chaque succursale nécessite 50 hôtes. Les imprimantes ont besoin de plages stables. Les liaisons entre routeurs ont besoin de tout petits sous-réseaux. La réunion de conception produit un tableau blanc rempli de chiffres et trois avis différents sur chaque limite. Un atelier méthodique tranche le débat grâce aux tailles de blocs, aux nombres d'hôtes et aux tables réseau écrites. Les questions de sous-réseaux à l'examen sont ce même atelier condensé en questions individuelles. La fluidité vient de la répétition d'une procédure vérifiée jusqu'à voir les limites au premier coup d'œil.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,12 +72,12 @@ La documentation constitue le livrable de l'atelier. Publiez un tableau par site
 Concevez le plan de l'entreprise en texte. Le bloc parent `192.168.0.0/22` dessert tous les sites. Vérifiez chaque allocation par alignement et plages utilisables.
 
 ```
-Allocation table
-Head office 180 hosts: 192.168.0.0/24 gateway .1 usable .1 to .254
-Branch A 50 hosts: 192.168.1.0/26 gateway .1 usable .1 to .62
-Branch B 50 hosts: 192.168.1.64/26 gateway .65 usable .65 to .126
-Branch C growth reserve: 192.168.1.128/26 plus 192.168.1.192/26
-Router links from 192.168.2.0/30 blocks stepping by 4
+Table d’attribution
+Siège, 180 hôtes : 192.168.0.0/24, passerelle .1, plage utilisable .1 à .254
+Agence A, 50 hôtes : 192.168.1.0/26, passerelle .1, plage utilisable .1 à .62
+Agence B, 50 hôtes : 192.168.1.64/26, passerelle .65, plage utilisable .65 à .126
+Réserve de croissance de l’agence C : 192.168.1.128/26 plus 192.168.1.192/26
+Liens de routeur depuis des blocs 192.168.2.0/30, par incréments de 4
 ```
 
 Le `/24` du siège satisfait 180 hôtes avec une marge de croissance. Les blocs `/26` des succursales satisfont 50 hôtes avec 62 utilisables chacun. La valeur 1 du troisième octet se divise par taille de bloc 64 en réseaux `.0`, `.64`, `.128` et `.192`, tous alignés. Les blocs `/30` des routeurs avancent par pas de quatre dans le troisième bloc du site. Les contrôles de chevauchement réussissent car les diffusions triées précèdent les réseaux suivants. La frontière parente `/22` sur des multiples de quatre dans le troisième octet contient chaque allocation. Un seul tableau répond au dimensionnement, au découpage et à la vérification dans un document unique.
@@ -58,21 +89,70 @@ Le `/24` du siège satisfait 180 hôtes avec une marge de croissance. Les blocs 
 | 20 hôtes | `/27` | 32 total, 30 utilisables | Le dernier octet avance par pas de 32 |
 | 2 hôtes liaison routeur | `/30` | 4 total, 2 utilisables | Le dernier octet avance par pas de 4 |
 
-## Pièges courants
+:::predict Constat : le siège a besoin de 180 hôtes et chaque agence de 50 ; le bloc proposé pour l’agence est /27. Cette allocation répond-elle au besoin indiqué ?
+Un /27 compte 32 adresses au total, dont 30 généralement utilisables. Il ne peut donc pas desservir 50 hôtes. Attribuez à chaque agence au moins un /26, qui compte 64 adresses au total, dont 62 utilisables, puis consignez la limite du réseau, la réservation de la passerelle et la plage DHCP. Gardez à part l’allocation plus vaste du siège et vérifiez que chaque bloc enfant appartient à la plage parente sans chevaucher les autres, avant de configurer les routeurs.
+:::
+```oca-lab
+{
+  "id": "ccst-22b-branch-plan-v1",
+  "type": "branch",
+  "title": "Dimensionner et placer le sous-réseau de l’agence",
+  "start": "size",
+  "nodes": {
+    "size": {
+      "prompt": "Une agence doit prendre en charge 50 hôtes. Quel préfixe le plan d’adressage doit-il réserver ?",
+      "choices": [
+        {
+          "label": "Réserver un /27 avec 30 adresses utilisables.",
+          "verdict": "avoid",
+          "outcome": "L’agence ne peut pas attribuer une adresse à tous les hôtes requis.",
+          "explain": "Un /27 fournit moins que les 50 adresses utilisables demandées."
+        },
+        {
+          "label": "Réserver un /26 avec 62 adresses utilisables.",
+          "verdict": "best",
+          "outcome": "Le nombre d’hôtes indiqué est pris en charge, avec une marge pour la passerelle.",
+          "explain": "Un /26 compte 64 adresses au total, dont 62 généralement utilisables.",
+          "next": "boundary"
+        }
+      ]
+    },
+    "boundary": {
+      "prompt": "Le réseau parent est 192.168.0.0/22 et un /26 aligné, non utilisé, est disponible à 192.168.1.64. Que doit vérifier le technicien avant de l’inscrire ?",
+      "choices": [
+        {
+          "label": "Réutiliser le réseau du siège, puisque les deux sites appartiennent à la même entreprise.",
+          "verdict": "avoid",
+          "outcome": "Les sites ont des plages réseau en double.",
+          "explain": "Les sites reliés par routage ont besoin d’allocations de sous-réseaux sans chevauchement."
+        },
+        {
+          "label": "Vérifier que le bloc se trouve dans le réseau parent et ne chevauche aucune autre allocation.",
+          "verdict": "best",
+          "outcome": "L’agence reçoit un sous-réseau distinct dans la plage approuvée.",
+          "explain": "Consigner les limites et vérifier les chevauchements évite les conflits d’attribution."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Pièges courants
 - Dimensionner sur le total d'adresses en oubliant de soustraire réseau et diffusion.
 - Placer un bloc `/26` sur un décalage non aligné tel que `.32` dans son parent.
 - Attribuer deux fois la même plage à deux services différents.
 - Ne prévoir aucune réserve de croissance et devoir réadresser pendant l'expansion.
 - Laisser les pools DHCP inclure les adresses de passerelle et d'infrastructure.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les hôtes utilisables égalent deux puissance bits hôtes moins deux.
 - La taille de bloc égale 256 moins l'octet intéressant du masque.
 - Allouez d'abord les plus grands blocs dans les conceptions VLSM.
 - Les limites doivent s'aligner sur des multiples de la taille de bloc.
 - Les résumés exigent des blocs frères complets et alignés.
+:::
 
 ## Résumé
 

@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.4
 lang: es
-title: "Conceptos básicos de enrutamiento"
-summary: "Explique las puertas de enlace predeterminadas, la entrega local frente a la remota y los switches de capa 2 frente a los de capa 3 en el enrutamiento básico."
+title: Conceptos básicos de enrutamiento
+summary: Explique las puertas de enlace predeterminadas, la entrega local frente a la remota y los switches de capa 2 frente a los de capa 3 en
+  el enrutamiento básico.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un empleado traslada un portátil de la planta baja a un escritorio del primer piso. El cable es más largo, el punto de pared es nuevo y el empleado llama para decir que Internet sigue funcionando pero el servidor de archivos del equipo no. El servidor de archivos está en la subred de la planta baja. El escritorio nuevo está en una subred del primer piso cuya puerta de enlace es un switch de capa 3 para un área heredada. La mitad de la historia es direccionamiento. La otra mitad es la capa del dispositivo. El enrutamiento decide entre redes. La conmutación decide dentro de una. El examen evalúa esa frase con muchos disfraces.
+:::
 
 ## Lo que necesita saber
 
@@ -41,7 +73,7 @@ La elección depende de la escala y la política. Los sitios pequeños enrutan e
 Demuestre la entrega local frente a la remota desde una PC Windows. Haga ping a una impresora de la misma subred, a la puerta de enlace y a un servidor de oficina remota por dirección.
 
 ```
-Windows delivery tests
+Pruebas de entrega en Windows
 ipconfig
 ping 192.168.20.50
 ping 192.168.20.1
@@ -58,21 +90,25 @@ Una respuesta de la impresora demuestra entrega local sin router. Una respuesta 
 | Puerta de enlace responde, remoto mudo | El paquete sale bien | Dispositivos más allá del primer salto | Ruta, firewall, túnel, LAN remota |
 | Lo local funciona durante caída del router | Sin puerta de enlace en la ruta | Ninguno para ese flujo | Comportamiento esperado, úselo como evidencia |
 
-## Errores comunes
+:::predict Una laptop llega a la impresora 192.168.20.50 y a la puerta de enlace 192.168.20.1, pero el servidor remoto 10.30.5.25 no responde. ¿Qué función de red debería investigarse a continuación?
+Hay evidencia de que la conmutación local y el primer salto funcionan, así que investiga la ruta enrutada, las políticas y la ruta de retorno con el ingeniero de redes.
+:::
 
+:::warning Errores comunes
 - Enviar tráfico de la misma subred a la puerta de enlace en las explicaciones.
 - Tratar una dirección IP de administración de switch como puerta de enlace de hosts.
 - Olvidar las rutas de retorno cuando las pruebas salientes tienen éxito.
 - Leer tablas de enrutamiento de arriba abajo en lugar de prefijo más largo primero.
 - Culpar al cable del escritorio trasladado cuando solo cambió el direccionamiento remoto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - La comparación de máscara decide local frente a remoto por paquete.
 - La puerta de enlace predeterminada recibe tramas para destinos remotos.
 - La coincidencia de prefijo más largo elige la ruta.
 - Los switches de capa 2 reenvían tramas dentro de las VLAN.
 - Los switches de capa 3 enrutan entre VLAN y subredes.
+:::
 
 ## Resumen
 

@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.3
 lang: es
-title: "Puertos en dispositivos de red"
-summary: "Identifique puertos de consola, seriales, de fibra, Ethernet, USB, SFP y PoE en dispositivos de red y explique sus funciones de administración y tráfico."
+title: Puertos en dispositivos de red
+summary: Identifique puertos de consola, seriales, de fibra, Ethernet, USB, SFP y PoE en dispositivos de red y explique sus funciones de administración
+  y tráfico.
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Llega un switch de reemplazo en una caja sencilla. El frente muestra filas de tomas idénticas, dos ranuras más pequeñas con transceptores ya insertados, un puerto de consola azul, un conector USB y una etiqueta que menciona PoE. El ingeniero pide al técnico nuevo que conecte el portátil, la fibra de enlace ascendente y un teléfono de escritorio sin abrir el manual. La identificación de puertos es visión profesional. Los puertos de administración difieren de los puertos de tráfico. Los transceptores extraíbles difieren de los puertos eléctricos fijos. La entrega de energía cambia lo que un cable puede hacer. Los errores van desde un teléfono mudo hasta un bloqueo de administración durante una ventana de cambio.
+:::
 
 ## Lo que necesita saber
 
@@ -41,16 +73,16 @@ Los puertos de alimentación de red completan el panorama. La entrada de CA y lo
 Conecte un portátil por consola para recuperación mientras la red de tráfico está caída y luego conecte un enlace ascendente identificando el tipo de módulo SFP instalado.
 
 ```
-Console session concept in Terminal
+Concepto de sesión de consola en Terminal
 screen /dev/ttyUSB0 9600
 
-Linux serial listing
+Enumeración de puertos serie en Linux
 ls /dev/ttyUSB*
-dmesg tail lines omitted in ticket notes
+Se omitieron las líneas finales de dmesg en las notas del ticket
 
-Port map entry
-Gi1/1/1 SFP LC multimode module fitted
-Gi1/0/48 RJ-45 PoE phone drop
+Entrada de mapa de puertos
+Módulo multimodo SFP LC instalado en Gi1/1/1
+Gi1/0/48, toma de teléfono con PoE y RJ-45.
 ```
 
 El acceso por terminal mediante el dispositivo serial USB alcanza la consola sin ninguna ruta IP. La entrada del mapa de puertos registra que Gi1/1/1 espera fibra porque el módulo instalado es óptico, mientras que Gi1/0/48 espera cobre con alimentación. Las decisiones de parcheo siguen la evidencia de módulo y etiqueta en lugar de suposiciones por la forma del zócalo. Un enlace ascendente de fibra apagado comienza entonces con comprobaciones de modo, polaridad y conector. Un teléfono muerto comienza con comprobaciones de presupuesto PoE y pares de cable. Cada clase de puerto tiene una primera pregunta.
@@ -63,21 +95,74 @@ El acceso por terminal mediante el dispositivo serial USB alcanza la consola sin
 | Dispositivo USB | Archivos, imágenes, recuperación | Toma tipo USB | ¿Qué permite la política aquí? |
 | Ethernet PoE | Tráfico más alimentación | RJ-45 con estado de energía | ¿Son adecuados el presupuesto y el suministro? |
 
-## Errores comunes
+:::predict Un teléfono de escritorio conectado a Gi1/0/48 se reinicia repetidamente aunque tiene enlace, y el puerto está marcado como PoE. ¿Qué debería revisar con el ingeniero?
+Revisa el estado de alimentación del puerto, el estado de los pares del cable y el presupuesto PoE disponible del switch, porque un enlace de datos por sí solo no demuestra que la alimentación sea estable.
+:::
+```oca-lab
+{
+  "id": "ccst-43-port-review",
+  "type": "branch",
+  "title": "Identifica la ruta del puerto",
+  "start": "phone",
+  "nodes": {
+    "phone": {
+      "prompt": "Un teléfono se reinicia al recibir carga en un puerto RJ-45 marcado como PoE. El enlace sigue activo. ¿Cuál es la siguiente comprobación útil con el ingeniero?",
+      "choices": [
+        {
+          "label": "Mueve el cable a un puerto sin etiqueta y déjalo allí.",
+          "verdict": "avoid",
+          "outcome": "Se pierden el mapa de puertos y la evidencia de alimentación, y el servicio podría trasladarse al puerto equivocado.",
+          "explain": "Registra el puerto etiquetado y comprueba la alimentación configurada antes de hacer cualquier cambio aprobado."
+        },
+        {
+          "label": "Revisa el estado de alimentación del puerto, el estado del cable y el presupuesto PoE del switch.",
+          "verdict": "best",
+          "outcome": "La evidencia permite comprobar si la alimentación del teléfono es estable.",
+          "explain": "Que el enlace de datos funcione no demuestra que el dispositivo reciba suficiente alimentación estable.",
+          "next": "uplink"
+        }
+      ]
+    },
+    "uplink": {
+      "prompt": "Un enlace ascendente de fibra sigue apagado después de volver a insertar el módulo. El mapa de puertos indica una ranura SFP, pero no se ha leído la etiqueta del módulo instalado. ¿Qué debería verificarse?",
+      "choices": [
+        {
+          "label": "Lee el tipo de módulo y confirma el modo de fibra, el conector y la polaridad con respecto al extremo remoto.",
+          "verdict": "best",
+          "outcome": "Se comprueba el enlace físico con respecto a las especificaciones ópticas del módulo instalado.",
+          "explain": "La ranura no determina el medio. Lo determinan el módulo instalado y la ruta de fibra correspondiente."
+        },
+        {
+          "label": "Supón que todas las ranuras SFP admiten la misma ruta de fibra.",
+          "verdict": "avoid",
+          "outcome": "Una incompatibilidad de modo o de módulo puede mantener caído el enlace ascendente.",
+          "explain": "El módulo instalado determina el medio, el modo y la distancia."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Ejemplo resuelto: elegir una ruta de consola segura
+
+Durante una interrupción del servicio en el sitio, el switch no tiene una dirección de administración accesible. El mapa de puertos identifica un puerto de consola USB y el técnico tiene el kit de consola aprobado. La sesión de consola proporciona acceso de administración local sin depender de la red de tráfico que ha fallado. Antes de conectarse, el técnico confirma la etiqueta del dispositivo y utiliza la configuración serial documentada. Registra en el ticket la hora de la sesión y las indicaciones del ingeniero. El cable de consola permanece conectado solo durante la tarea de recuperación aprobada; después se desconecta y se devuelve al almacenamiento controlado. Esta secuencia conserva la evidencia, mantiene bajo control la ruta física de administración y evita confundir una toma de consola con un puerto Ethernet para tráfico.
+
+:::warning Errores comunes
 - Conectar ambas mitades de un par de puertos de doble propósito esperando dos enlaces.
 - Leer la bahía SFP e ignorar el tipo de módulo instalado.
 - Dejar el acceso de consola físicamente expuesto en zonas públicas.
 - Culpar a un teléfono antes de comprobar el presupuesto y la entrega PoE.
 - Transportar archivos de configuración en medios USB sueltos sin política.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Los puertos de consola ofrecen acceso CLI fuera de banda.
 - Ethernet fijo es cobre. Las bahías SFP aceptan módulos intercambiables.
 - El módulo instalado decide medio, modo y distancia.
 - USB sirve para imágenes, recuperación y archivos según política del modelo.
 - PoE añade alimentación negociada dentro de un presupuesto de switch.
+:::
 
 ## Resumen
 
