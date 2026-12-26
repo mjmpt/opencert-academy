@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A veterinary group has three sites: a city clinic, a suburban clinic and a farm-animal practice in a rural valley. Video calls with specialists freeze at the rural site, and the suburban clinic lost internet for a day when roadworks cut its only line. The owners ask you to compare connection options for each site and to explain why the rural site's "fast 100 Mbps satellite" still feels slow on calls.
+:::
 
 ## What you need to know
 
@@ -108,20 +108,42 @@ LEO satellite:  Average = 45ms
 
 Run a speed test at different times of day, and check upload speed, because video calls and cloud backups depend on it. Record results in the ticket.
 
-## Common pitfalls
+The figures in the ping example are observations for the scenario, not a promise that every provider or satellite link will produce those numbers. Use repeated tests from the same wired device and record the time, destination and connection in use. A single result can be affected by the route or a temporary condition. Compare the pattern and the users' actual task: a call that freezes at the remote site may be suffering from high delay or variable delay even when a speed test reports ample download capacity. Ask whether upload or jitter also changes during the call before recommending a plan based only on the advertised rate.
 
+Connection selection starts with constraints. At the city clinic, check whether fiber reaches the building and whether its service terms fit a clinic that relies on cloud records. At the suburban clinic, the roadworks event shows why a backup should use a different physical path. If both services follow the same trench or pole route, a single cut can defeat both. At the rural practice, compare the available satellite options and cellular signal at the actual dish and router locations. A theoretical coverage map does not replace checking the site. Ask the provider about data limits, expected repair times and any address requirements needed by the clinic's remote services.
+
+Network scope describes what is connected, not the internet provider technology. The clinic's Ethernet and Wi-Fi devices form local networks. The wireless portion is a WLAN. A Bluetooth headset around one clinician is a PAN. A connection between the city and suburban clinics is part of a WAN. A SAN is a dedicated storage network, which is different from the user LAN and from a network attached storage appliance. Keeping these meanings separate helps when a ticket says “the network is down”: clarify whether the user means a local wireless connection, an internet circuit, a site-to-site connection or access to shared storage.
+
+### Diagnostic exercise: rural call quality
+
+The rural clinic reports that calls freeze although its plan advertises 100 Mbps. The technician records these observations from a wired laptop during a call:
+
+| Evidence | GEO satellite path | Alternate LEO test |
+|---|---:|---:|
+| Download test | 96 Mbps | 88 Mbps |
+| Ten-ping average to the same destination | 640 ms | 45 ms |
+| User report during the test | Long pauses and delayed replies | Conversation is more responsive |
+
+The throughput values are similar, while the observed round-trip delay and user experience differ substantially. That supports investigating latency as a contributor rather than treating download bandwidth as the sole measure. Confirm the route and repeat the comparison at another time. Check sky visibility and service terms for the LEO option, then make the recommendation with the clinic's cost, data and backup needs in view. If the alternate path is selected, test a real call and cloud-record access before closing the ticket. Keep the results attached to the site record so later complaints can be compared under similar conditions.
+
+:::predict What evidence best explains why the advertised 100 Mbps GEO service still produces delayed conversation, and what should the technician validate before recommending a change?
+The GEO test shows much higher round-trip delay despite similar download throughput, which fits the reported pauses. Repeat comparable measurements, then validate the alternate service at the site, including sky view, data and service constraints, and an actual call.
+:::
+
+:::warning Common pitfalls
 - **Choosing by download speed alone.** Upload, latency and jitter decide call quality.
 - **Two links on the same path.** One cut takes both down.
 - **Ignoring data caps on cellular backup.** A failover that runs for days can exhaust the plan.
 - **Placing a satellite dish with a blocked sky view.** Trees and buildings cause drop-outs.
 - **Confusing a SAN with NAS.** A SAN is a storage network; a NAS is a file-sharing device on the LAN.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare fiber, cable, DSL, satellite (GEO and LEO), cellular and fixed wireless.
 - Explain bandwidth, throughput, latency and jitter and why they matter for applications.
 - Identify PAN, LAN, WLAN, MAN, WAN and SAN.
 - Recommend primary and backup connections for a site.
+:::
 
 ## Summary
 

@@ -154,14 +154,14 @@ status: draft
 }
 ```
 
-## Build golden-signal dashboards and burn-rate SLO alerts
+## ゴールデンシグナルのダッシュボードとバーンレートSLOアラートを構築する
 
-The architect's observability standard:
+アーキテクトが定めた可観測性の標準:
 
-1. **Instrumentation**: every service uses OpenTelemetry SDKs for traces and metrics, JSON structured logs with `trace` and `spanId` fields so logs link to traces, and a standard set of labels (service, version, region, team).
-2. **Metrics**: Managed Service for Prometheus collects application metrics on GKE; Cloud Run services export OpenTelemetry metrics; the Ops Agent runs on the few VMs.
-3. **Dashboards**: one per user flow (payment, onboarding) showing the four golden signals for every service in the path, plus SLO status.
-4. **Logs**: a central log bucket per environment with 30-day retention for application logs; audit logs routed to a locked bucket with 400-day retention; exclusion filters for health check and load balancer success logs, which cut ingestion by 45 percent; the third-party export is replaced by Log Analytics.
+1. **計測**: すべてのサービスでOpenTelemetry SDKを使ってトレースとメトリクスを収集します。ログはJSON構造化形式にし、トレースと関連付けられるよう `trace` と `spanId` フィールドを含めます。ラベル(service、version、region、team)も標準化します。
+2. **メトリクス**: GKE上のアプリケーションメトリクスはManaged Service for Prometheusで収集します。Cloud RunサービスはOpenTelemetryメトリクスをエクスポートし、少数のVMではOps Agentを実行します。
+3. **ダッシュボード**: 決済やオンボーディングなど、ユーザーフローごとに一つ作成します。経路上の各サービスについて四つのゴールデンシグナルとSLOの状態を表示します。
+4. **ログ**: 環境ごとに中央ログバケットを設け、アプリケーションログを30日間保持します。監査ログはロック済みのバケットに転送し、400日間保持します。ヘルスチェックとロードバランサーの成功ログを除外フィルタで除き、取り込み量を45パーセント削減します。サードパーティへのエクスポートはLog Analyticsに置き換えます。
 
 ```bash
 gcloud logging sinks update _Default --project=pay-prod \

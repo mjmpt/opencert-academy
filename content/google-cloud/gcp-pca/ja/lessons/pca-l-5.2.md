@@ -145,11 +145,11 @@ Google Cloud上では、リソースにサービスアカウントをアタッ�
 }
 ```
 
-## Automate authenticated, repeatable operations safely
+## 認証済みの反復可能な操作を安全に自動化する
 
-The architect's standards:
+アーキテクトが定めた標準:
 
-1. **Engineers** use Cloud Shell or Cloud Code; each has gcloud configurations for `dev`, `staging` and `prod` (prod read-only by default), and uses impersonation for higher-privilege tasks:
+1. **エンジニア**はCloud ShellまたはCloud Codeを使います。それぞれが `dev`、`staging`、`prod` 用のgcloud構成を持ち(`prod`は既定で読み取り専用)、より高い権限が必要な作業ではサービスアカウントの偽装を使います。
 
 ```bash
 gcloud config configurations create dev
@@ -161,8 +161,8 @@ gcloud run services list --project=acme-staging \
   --impersonate-service-account=ops-staging@acme-staging.iam.gserviceaccount.com
 ```
 
-2. **Scripts** are replaced by Terraform modules for long-lived resources; operational scripts read the project from configuration, never hard-code it.
-3. **Services** use client libraries with ADC; the REST client with a key is rewritten and the key deleted:
+2. **スクリプト**: 長期間使うリソースはTerraformモジュールに置き換えます。運用スクリプトは構成からプロジェクトを読み込み、値を直接埋め込みません。
+3. **サービス**はADCを使うクライアントライブラリを利用します。鍵を使うRESTクライアントを書き換え、鍵を削除します。
 
 ```python
 from google.cloud import pubsub_v1
@@ -172,7 +172,7 @@ future = publisher.publish(topic, b'{"order_id": "A123"}', origin="checkout")
 print(future.result(timeout=30))
 ```
 
-4. **Tests** use the Pub/Sub and Firestore emulators in CI and on laptops:
+4. **テスト**ではCIと開発者の端末でPub/SubおよびFirestoreエミュレータを使います。
 
 ```bash
 gcloud beta emulators pubsub start --project=test-project &

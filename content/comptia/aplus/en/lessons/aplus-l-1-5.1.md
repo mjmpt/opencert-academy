@@ -26,15 +26,15 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 On Monday at 09:10 a ticket arrives: "Accounting can't print, urgent, month-end close." The first technician on site rebooted the printer, replaced the toner and reinstalled the driver on one PC, but nothing changed, and now the printer shows a new error about an unsupported cartridge. A structured method would have found the real cause faster and without new problems. This lesson walks through the method using this ticket.
+:::
 
 ## What you need to know
 
 ### Why a method matters
 
-Without a method, technicians jump to fixes they have used before. That wastes time, can create new faults, and leaves no record of what was tried. A repeatable process also makes it easier to hand a ticket to a colleague or escalate it. The A+ methodology has seven steps, and you should consider corporate policies, procedures and the impact on the business at every step.
+Without a method, technicians jump to fixes they have used before. That wastes time, can create new faults, and leaves no record of what was tried. A repeatable process also makes it easier to hand a ticket to a colleague or escalate it. This example separates planning and implementation into two of its seven steps. Consider corporate policies, procedures and the impact on the business at every step.
 
 ### Step 1: Identify the problem
 
@@ -103,7 +103,8 @@ Apply the method to the accounting printer:
 
 3 Test
   - Printer front panel shows 10.2.40.57 (old reservation was 10.2.20.25)
-  - Ping 10.2.20.25 fails; ping 10.2.40.57 succeeds -> theory confirmed
+  - Ping fails at 10.2.20.25 and succeeds at 10.2.40.57
+  - Lease matches the printer MAC. The port is on the wrong VLAN. The queue still targets 10.2.20.25.
 
 4 Plan
   - Move the jack's switch port to the printer VLAN (needs network team change)
@@ -127,20 +128,32 @@ Useful information sources while working: the device's own status page, the **Ev
 
 Keep the user informed at each stage, especially when the business impact is high, as with month-end close. Give a realistic estimate, explain any workaround (for example printing to another department's printer for the morning), and confirm with the user before closing the ticket. A quick message saying "cause found, fix being applied, expect 15 minutes" reduces repeated calls and builds trust.
 
-## Common pitfalls
+### Decide whether the move explains the failure
 
+The accounting manager wants the queue pointed at the address on the printer panel immediately. The network technician has already confirmed that the device moved on Friday. The help desk can reach the new address. These observations explain why a quick change looks attractive. They leave two questions open. Which device answered, and does it belong on that network?
+
+:::predict A reply comes back from the new address. What evidence should you request before changing any queue?
+Match the serial number and network interface address on the printer's status sheet to the asset register and lease record. Compare the intended network with the actual switch port assignment. Read the destination configured on an affected queue. Record the results together. A reply alone cannot identify the device or tell you whether it is on the approved network.
+:::
+
+Suppose instead that the switch port already belongs to the correct VLAN and that the printer still has its reserved address. Stop the proposed port change. Ask whether users can print a local test page from the printer panel and whether jobs from another queue reach that same device. Keep those observations separate from the accounting queue error. A printed local page tells you about the print mechanism. A job that arrives from another queue gives you a working path to compare.
+
+After recovery, ask the accounting manager to confirm that the expected report arrived once at the intended printer. Check for duplicate jobs left behind by repeated attempts. Have the owner review any pending jobs before releasing them so confidential pages do not appear unexpectedly after the incident is closed.
+
+:::warning Common pitfalls
 - **Skipping step 1.** Fixing before asking what changed leads to random part swaps.
 - **Changing several things at once.** You cannot tell which change worked or which caused a new problem.
 - **Not backing up data first.** Some fixes, such as reinstalling an OS, destroy data.
 - **Forgetting to verify** with the user and on more than one device.
 - **Poor documentation.** "Fixed printer" helps nobody next time.
 - **Escalating with no information.** Always pass on what you tested and the results.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Put the seven troubleshooting steps in order and know what belongs in each.
 - Apply the method to a scenario: question the user, identify changes, test theories, escalate.
 - Remember to back up data, consider policies and impact, verify full functionality and document.
+:::
 
 ## Summary
 

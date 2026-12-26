@@ -125,17 +125,17 @@ Cloud Storageは、**デュアルリージョンとマルチリージョン**の
 }
 ```
 
-## Verify failover procedures through automated recovery tests
+## 自動復旧テストでフェイルオーバー手順を検証する
 
-The architect's design for the route-planning SaaS:
+経路計画SaaSに対するアーキテクトの設計:
 
-1. **Database**: Cloud SQL for PostgreSQL with high availability in `europe-west3`, point-in-time recovery enabled with 7 days of logs, and a cross-region read replica in `europe-west1`. Replication lag is monitored with an alert if it exceeds 5 minutes, which protects the 15-minute RPO.
-2. **Backups against deletion and ransomware**: Backup and DR Service policies for the database and VMs with 35-day retention in a backup vault with enforced retention; backups are stored in a different project with separate administrators.
-3. **Application tier**: stateless services on GKE; the DR region's cluster definition exists in Terraform and can be created in about 40 minutes (warm pattern for data, cold pattern for compute).
-4. **Files**: customer uploads in a dual-region bucket covering both regions, with object versioning and soft delete.
-5. **DNS failover**: Cloud DNS with a low TTL and a runbook to switch the global load balancer backends.
+1. **データベース**: `europe-west3`で高可用性を構成したCloud SQL for PostgreSQLを使い、7日分のログでポイントインタイムリカバリを有効にします。`europe-west1`にクロスリージョン読み取りレプリカを配置します。レプリケーション遅延を監視し、5分を超えたらアラートを出して、15分のRPOを守ります。
+2. **削除とランサムウェアに備えるバックアップ**: データベースとVMにBackup and DR Serviceのポリシーを適用し、保持期間を35日にします。保持が強制されるバックアップボールトを使い、バックアップは管理者を分けた別プロジェクトに保存します。
+3. **アプリケーション層**: ステートレスサービスをGKEで実行します。DRリージョンのクラスタ定義はTerraformに用意し、約40分で作成できるようにします（データはウォーム、コンピューティングはコールドのパターン）。
+4. **ファイル**: 両リージョンを対象とするデュアルリージョンバケットに顧客のアップロードを保存し、オブジェクトのバージョニングとソフト削除を有効にします。
+5. **DNSフェイルオーバー**: TTLを短くしたCloud DNSを使い、グローバルロードバランサのバックエンドを切り替える手順書を用意します。
 
-Key commands from the runbook:
+手順書の主なコマンド:
 
 ```bash
 # Promote the cross-region replica during a regional disaster

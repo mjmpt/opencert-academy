@@ -147,17 +147,17 @@ Google Cloudのベアメタル上で動く、完全マネージドのVMware環�
 }
 ```
 
-## Right-size runtime flexibility against operational overhead
+## 運用負荷に見合う実行環境の柔軟性を選ぶ
 
-The architect's mapping:
+アーキテクトによる構成の割り当て:
 
-1. **Java monolith on VMware**: move to **Google Cloud VMware Engine** first to meet the data center exit date, then refactor parts into services later.
-2. **25 microservices**: **GKE Autopilot** regional cluster, because the services use Kubernetes features (custom resources, service mesh) the team already depends on.
-3. **Nightly scoring**: **Cloud Run jobs** with 50 parallel tasks reading from BigQuery and writing results back; no cluster or VM to maintain.
-4. **Windows app with vendor license**: Compute Engine VMs on **sole-tenant nodes**, because the license is bound to physical cores.
-5. **Image recognition**: a GKE node pool with GPUs for model serving, and **Spot** GPU VMs for nightly retraining, with checkpoints so interruptions only lose minutes.
+1. **VMware上のJavaモノリス**: まず**Google Cloud VMware Engine**に移行してデータセンターの退出期限に間に合わせ、その後、一部をサービスに分割します。
+2. **25個のマイクロサービス**: **GKE Autopilot**のリージョナルクラスタを使います。各サービスが、チームの運用に欠かせないKubernetes機能（カスタムリソース、サービスメッシュ）を利用しているためです。
+3. **夜間のスコア計算**: BigQueryから読み取り、結果を書き戻す50個の並列タスクを**Cloud Run jobs**で実行します。クラスタやVMの保守は不要です。
+4. **ベンダーライセンス付きのWindowsアプリ**: **sole-tenant nodes**上のCompute Engine VMを使います。ライセンスが物理コアに紐付いているためです。
+5. **画像認識**: モデルのサービングにはGPU搭載のGKEノードプールを使い、夜間の再トレーニングには**Spot** GPU VMを使います。チェックポイントを設定すれば、中断時に失う作業を数分に抑えられます。
 
-Deploying the scoring job:
+スコア計算ジョブをデプロイします:
 
 ```bash
 gcloud run jobs create score-customers \

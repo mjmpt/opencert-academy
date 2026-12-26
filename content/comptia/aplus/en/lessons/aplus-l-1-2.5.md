@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A two-person architecture studio opens in a converted shop. They have a fiber connection, two desktops, two laptops, a large-format printer, a NAS for project files and a smart TV for client presentations. They also want a guest Wi-Fi for visitors and remote access to the NAS from home. You have one afternoon to set it all up, and the owner asks for "something secure that just works". This lesson walks through that install.
+:::
 
 ## What you need to know
 
@@ -108,28 +108,74 @@ Reply from 192.168.10.10: bytes=32 time<1ms TTL=64
 C:\> nslookup example.com
 ```
 
+Treat the test as a chain, not as a single successful ping. First compare the address, mask and gateway with the plan. A laptop that receives an address outside the office scope may be on the wrong SSID or may have a stale manual setting. Next test the printer or NAS by its reserved address from a workstation on the office network. Then resolve a public name. A successful local test with a failed name lookup points toward DNS; a failed local test calls for checking the endpoint, its network membership and the router before changing public DNS settings.
+
+The guest test needs a boundary check. A phone on the guest SSID should receive an address for that guest network and should be able to reach the internet. It should not be able to open the NAS address or the router's office management page. Record both results. If the guest device can reach the NAS, check the guest isolation setting and whether the guest SSID is actually mapped to the intended separate network. Do not solve this by changing the NAS password: the problem is that guests can reach an office resource at all.
+
+Remote access needs a separate outside-in test. A workstation at the studio can reach the NAS locally, but that proves nothing about access from home. Test the selected VPN from a mobile hotspot or another external connection, then verify the approved user can reach only the intended resources. If the VPN is unavailable, stop and confirm the router or NAS VPN design with the owner. Do not improvise a public port-forward rule for the file service. A forward may make a service reachable, but reachability alone does not establish that the service is appropriately protected.
+
+Keep a small acceptance record with the device, network, address, test and result. For example, “office laptop, office SSID, 192.168.10.104, gateway ping and public name lookup succeeded” is more useful than “Wi-Fi works.” Keep credentials out of the record. Include which settings were changed, the configuration backup location and the owner who accepted the guest and remote-access behavior. This record makes later troubleshooting faster because the next technician can distinguish a new fault from an intended boundary.
+
+### Diagnostic exercise: guest access and NAS reachability
+
+The studio owner says the guest Wi-Fi has internet, but a visitor can also open the NAS share. Gather the following evidence before changing settings:
+
+| Check | Observation |
+|---|---|
+| Guest phone address | 192.168.20.44/24 |
+| Guest phone gateway | 192.168.20.1 |
+| Office NAS reservation | 192.168.10.10 |
+| From guest phone, NAS address responds | Yes |
+| Public website from guest phone | Opens normally |
+
+The phone has an address and gateway from a guest subnet, and public access works. It should not reach the NAS on the office subnet under the intended isolated guest design. Inspect the router's guest isolation and network separation settings, then repeat both tests: internet access should remain available, while NAS access should fail. If the owner intended guests to use the NAS, document that requirement and choose a controlled sharing method rather than silently removing isolation.
+
+:::predict Given the address and test results above, which setting should you inspect first, and what two outcomes must the retest demonstrate?
+Inspect guest isolation or the guest-to-office network boundary. The retest should preserve public internet access and block access to the office NAS.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-1-2-5-soho-remote-access",
+  "type": "branch",
+  "title": "Choose a safe remote access path",
+  "prompt": "The owner needs to reach project files from home. Choose the next action from the evidence.",
+  "trademark": "Original troubleshooting exercise. OpenCert Academy is independent of router and NAS vendors.",
+  "start": "need",
+  "nodes": {
+    "need": {
+      "prompt": "The NAS is reachable from office laptops. Remote access has not been tested. What should the technician propose?",
+      "choices": [
+        {"label": "Use a VPN and test from an external connection.", "verdict": "best", "outcome": "A protected remote path can be evaluated against the actual need.", "explain": "A local NAS test does not prove remote reachability. Verify the VPN from outside and confirm the approved account can reach the intended resource."},
+        {"label": "Forward the NAS file service to its private address.", "verdict": "avoid", "outcome": "A service is exposed without resolving the security requirement.", "explain": "Port forwarding makes an inside service reachable from the public side. The lesson's safer choice for remote access is a VPN or an approved secure relay with multifactor authentication."}
+      ]
+    }
+  }
+}
+```
+
 Connect a phone to the guest SSID and confirm it cannot reach 192.168.10.10. Test the VPN from a mobile hotspot to simulate working from home.
 
 ### Handover
 
 Leave a one-page document: ISP account and support number, router model and admin URL, where the admin password is stored, SSIDs, IP plan, reservations and how to restart equipment in the right order (ONT first, then router, then switch). Do not write passwords on the document itself.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Leaving default admin credentials.** Attackers try them first.
 - **Forwarding ports to a NAS.** NAS devices are frequent ransomware targets; use a VPN.
 - **Overlapping static addresses with the DHCP scope.** Causes IP conflicts. Keep statics outside the scope or use reservations.
 - **Putting IoT devices on the main network.** Use a guest or IoT SSID.
 - **Not backing up the router configuration.** A factory reset then means rebuilding everything from memory.
 - **Double NAT.** If the ISP device also routes, set it to bridge mode or you may break VPNs and gaming.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure a SOHO router: WAN, LAN addressing, DHCP scope, reservations, static addresses.
 - Secure wireless with WPA3 or WPA2 and disable WPS, UPnP and remote admin.
 - Choose between port forwarding, DMZ, and VPN for inbound access.
 - Set up a guest network and content filtering.
 - Recognize symptoms of double NAT and IP conflicts.
+:::
 
 ## Summary
 

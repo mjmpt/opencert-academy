@@ -1,14 +1,38 @@
 ---
 id: aplus-l-1-3.1
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.1]
 lang: de
 title: "Kabel und Anschlüsse: Netzwerk, Video, Peripherie und Speicher"
 summary: "Wie Sie Twisted-Pair-, Koaxial- und Glasfaser-Netzwerkkabel, Videokabel wie HDMI und DisplayPort, USB- und Thunderbolt-Peripheriekabel sowie interne SATA- und Stromanschlüsse erkennen und passende Adapter auswählen."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+  - url: https://www.usb.org/usb4
+    title: "USB4 (USB-IF)"
+    checked: 2026-11-24
+    expect: ["usb4"]
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+  - url: https://support.microsoft.com/en-us/windows/hardware/usb/fix-usb-c-problems-in-windows
+    title: "Fix USB-C problems in Windows (Microsoft Support)"
+    checked: 2026-12-26
+    expect: ["DisplayPort Alternate Mode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Anwaltskanzlei ersetzt alte Desktop-Rechner durch Small-Form-Factor-PCs und neue 4K-Monitore. Die alten Monitore nutzten VGA und DVI, der Projektor im Konferenzraum hat nur HDMI, der Etikettendrucker am Empfang besitzt einen USB-B-Anschluss, und im Serverschrank gibt es eine Mischung aus Kupfer- und Glasfaser-Uplinks. Die Projektleitung drückt Ihnen eine Kiste voller Kabel und Adapter in die Hand und bittet Sie, vor dem Umzug am Samstag herauszufinden, was wohin gehört.
+:::
 
 ## Was Sie wissen müssen
 
@@ -59,17 +83,17 @@ Häufige Adapter: USB-C auf HDMI oder DisplayPort, USB-C auf Ethernet, USB-A auf
 Ordnen Sie die Ausstattung der Kanzlei zu:
 
 ```text
-New SFF PC outputs:      2 x DisplayPort, 1 x HDMI
-New 4K monitors inputs:  DisplayPort, HDMI, USB-C
-  -> Use DisplayPort cables (4K at 60 Hz) for dual monitors
-Conference projector:    HDMI only
-  -> HDMI cable + USB-C to HDMI adapter for visiting laptops
-Label printer:           USB-B
-  -> USB-A to USB-B cable (printer cable)
-Closet uplinks:          switch SFP+ ports, multimode fiber to the floor switch
-  -> LC-LC multimode patch cords; keep dust caps on
-Old VGA projector in training room:
-  -> HDMI to VGA active adapter until it is replaced
+Ausgänge des neuen SFF-PCs: 2 x DisplayPort, 1 x HDMI
+Eingänge der neuen 4K-Monitore: DisplayPort, HDMI, USB-C
+  -> Zwei DisplayPort-Kabel für die beiden Monitore (4K bei 60 Hz)
+Projektor im Konferenzraum: nur HDMI
+  -> HDMI-Kabel und USB-C-auf-HDMI-Adapter für geeignete Gastgeräte
+Etikettendrucker: USB-B
+  -> Druckerkabel von USB-A auf USB-B
+Uplinks im Netzwerkschrank: SFP+ am Switch, Multimode-Faser zum Etagen-Switch
+  -> LC-LC-Multimode-Patchkabel. Staubkappen bis zum Anschließen aufgesetzt lassen.
+Alter VGA-Projektor im Schulungsraum:
+  -> Bis zum Austausch aktiven HDMI-auf-VGA-Adapter verwenden
 ```
 
 Testen Sie vor dem Umzug jeweils ein Exemplar jedes Kabeltyps mit den tatsächlichen Geräten, prüfen Sie, ob die Monitore mit nativer Auflösung und Bildwiederholrate laufen, und beschriften Sie das Adapter-Set für den Konferenzraum.
@@ -84,22 +108,32 @@ Sauberes Kabelmanagement gehört zur Arbeit dazu. Verlegen Sie Kabel abseits von
 
 Gehen Sie nach dem Umzug jeden Arbeitsplatz mit der jeweiligen Person durch, bestätigen Sie, dass beide Monitore und die Dockingstation funktionieren, und vermerken Sie jedes getauschte Kabel oder jeden Adapter im Ticket, damit der Bestand korrekt bleibt.
 
-## Häufige Fehler
+### Das Anschlussset für Gäste testen
 
+Zwei Gäste bringen Laptops mit gleich aussehenden USB-C-Buchsen mit. Der Konferenz-PC liefert über HDMI ein Bild. Am selben Kabel und Adapter zeigt der Projektor den Desktop des ersten Laptops. Der zweite Laptop lässt sich über ein USB-C-Netzteil laden, erkennt den Projektor aber nicht. Der Adapter im Set benötigt DisplayPort Alt Mode.
+
+:::predict Soll der Empfang vor dem nächsten Termin das HDMI-Kabel austauschen?
+Lassen Sie das funktionierende Kabel im Set. Prüfen Sie die Anschlussdaten des zweiten Laptops und ordnen Sie die Buchse anhand des Handbuchs zu. Der Ladetest bestätigt nur die Stromversorgung über diese Buchse. Unterstützt ein anderer Anschluss die Bildausgabe, stecken Sie den Adapter dort ein und testen Sie die Präsentation erneut. Andernfalls bieten Sie den Konferenz-PC an.
+:::
+
+Beschriften Sie das Set mit der geprüften Signalrichtung, der erforderlichen Funktion am Quellgerät und dem HDMI-Eingang am Ziel. Lassen Sie bei der Übergabe einen Kollegen allein anhand des Etiketts einen geeigneten Laptop anschließen. Prüfen Sie, ob der Projektor die Präsentation zeigt und die privaten Notizen nur auf dem Laptop sichtbar sind.
+
+:::warning Häufige Fehler
 - **VGA an einem 4K-Monitor verwenden.** Analoges VGA kann kein 4K übertragen und wirkt unscharf; nutzen Sie DisplayPort oder HDMI.
 - **Annehmen, jedes USB-C-Kabel übertrage Video.** Reine Ladekabel und USB-2.0-Kabel tun dies nicht.
 - **Singlemode- und Multimode-Glasfasern mischen.** Die Verbindung funktioniert nicht oder bleibt unzuverlässig.
 - **100 m bei Kupfer-Ethernet überschreiten.** Das Signal verschlechtert sich; nutzen Sie Glasfaser oder fügen Sie einen Switch hinzu.
 - **Passive Adapter für analoge Ziele kaufen.** HDMI auf VGA erfordert einen aktiven Konverter.
 - **Glasfaserkabel zu eng biegen.** Das Unterschreiten des Biegeradius beschädigt die Faser oder erhöht die Dämpfung.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Netzwerkkabel und Stecker identifizieren: Cat 5e/6/6A/8, RJ45, Koax mit F-Stecker, Glasfaser mit LC, SC und ST.
 - Singlemode- und Multimode-Glasfaser unterscheiden.
 - Videoanschlüsse erkennen: HDMI, DisplayPort, DVI, VGA, USB-C.
 - USB-Typen, Lightning, Thunderbolt, Seriell, SATA, eSATA, Molex und M.2 identifizieren.
 - Den passenden Adapter oder Konverter für ein Szenario auswählen.
+:::
 
 ## Zusammenfassung
 

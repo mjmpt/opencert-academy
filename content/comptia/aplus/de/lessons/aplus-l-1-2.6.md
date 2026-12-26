@@ -1,14 +1,38 @@
 ---
 id: aplus-l-1-2.6
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.6]
 lang: de
 title: "Netzwerkkonfigurationskonzepte: IPv4, IPv6, DNS-Einträge, DHCP und VLANs"
 summary: "Wie die IP-Adressierung bei IPv4 und IPv6 funktioniert, was APIPA- und Link-Local-Adressen aussagen, welche DNS-Einträge für E-Mails und Websites wichtig sind, wie DHCP-Optionen und Reservierungen arbeiten und was VLANs sowie VPNs leisten."
+origin: ai-draft
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4291
+    title: "RFC 4291 IP Version 6 Addressing Architecture"
+    checked: 2026-11-24
+    expect: ["ipv6"]
+  - url: https://www.rfc-editor.org/rfc/rfc1034
+    title: "RFC 1034 Domain Names: Concepts and Facilities"
+    checked: 2026-11-24
+    expect: ["domain"]
+  - url: https://www.rfc-editor.org/rfc/rfc2131
+    title: "RFC 2131 Dynamic Host Configuration Protocol"
+    checked: 2026-11-24
+    expect: ["dynamic host configuration protocol"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ipconfig"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Marketingagentur meldet drei Probleme, nachdem ihr IT-Dienstleister das Unternehmen verlassen hat. Ein PC zeigt die Adresse 169.254.12.44 an und hat keinen Internetzugang. Kunden-E-Mails, die von der neuen Domain gesendet werden, landen im Spam-Ordner. Und das Webteam möchte, dass die neue Website sowohl unter „agency.example“ als auch unter „www.agency.example“ erreichbar ist. Jedes Problem geht auf ein anderes Konfigurationskonzept zurück: IP-Adressierung, DNS-Einträge oder DHCP.
+:::
 
 ## Was Sie wissen müssen
 
@@ -102,21 +126,50 @@ _dmarc.agency.example TXT  "v=DMARC1; p=quarantine; rua=mailto:dmarc@agency.exam
 
 **Website-Namen.** Erstellen Sie einen A-Eintrag für agency.example, der auf den Webhost zeigt, und einen CNAME für www, der auf agency.example verweist. Prüfen Sie dies mit `nslookup www.agency.example`.
 
-## Häufige Fehler
+### DHCP- und DNS-Fehler anhand von Belegen eingrenzen
 
+Richten Sie die Diagnose an der beobachteten Adresse aus. Eine APIPA-Adresse zeigt, dass der Client seine übliche DHCP-Konfiguration nicht erhalten hat, erklärt aber noch nicht die Ursache. Prüfen Sie, ob ein anderes Gerät am selben Access Point oder im selben Switch-Segment eine gültige Lease hat. Sind mehrere Geräte betroffen, prüfen Sie Bereich, Servererreichbarkeit und gegebenenfalls den Relay-Pfad zu einem Server in einem anderen Subnetz. Ist nur ein Gerät betroffen, untersuchen Sie dessen Verbindung, WLAN-Zuordnung und lokale Konfiguration. Erfassen Sie mit `ipconfig /all` Adresse, Maske, Gateway und DNS. Nur die Adresse allein reicht für eine vollständige Diagnose nicht aus.
+
+Angenommen, der betroffene PC zeigt 169.254.12.44 und kein Standardgateway. Ein anderer PC auf derselben Etage hat 192.168.20.63, Gateway 192.168.20.1 und den erwarteten DNS-Server. Eine Verlängerung der Lease ändert die APIPA-Adresse des ersten PCs nicht. Dieser Vergleich lenkt die Prüfung eher auf das Gerät oder seinen DHCP-Pfad, beweist aber nicht, dass der gesamte Bereich erschöpft ist. Verbinden Sie den PC testweise mit einer nachweislich funktionierenden Dose oder einem bekannten WLAN. Erhält er dort eine normale Lease, untersuchen Sie den ursprünglichen Port oder Zugangsweg. Bleibt APIPA bestehen, prüfen Sie Client und DHCP-Dienst weiter. Vergeben Sie keine beliebige statische Adresse: Damit könnten Sie den DHCP-Fehler verdecken und eine doppelte Adresse erzeugen.
+
+Trennen Sie bei DNS die Namensauflösung von der Erreichbarkeit der Anwendung. Liefert `nslookup www.agency.example` den vorgesehenen Alias oder die Adresse, lädt der Browser die Website aber nicht, ist der DNS-Eintrag nicht die erste Änderung. Prüfen Sie Zielserver und Netzwerkpfad. Läuft die Abfrage in einen Timeout, vergleichen Sie den betroffenen PC mit einem funktionierenden Gerät und prüfen Sie den eingetragenen DNS-Server. Liefert die Abfrage eine alte Adresse, kontrollieren Sie den autoritativen Eintrag und das beabsichtigte Ziel, bevor Sie etwas ändern. Eine erfolgreiche Abfrage bedeutet nur, dass eine Antwort auf den Namen vorliegt. Sie beweist nicht, dass der Webserver funktioniert.
+
+Auch beim E-Mail-Problem sind konkrete Belege nötig. Erfassen Sie alle Dienste, die E-Mails für die Domain versenden, und vergleichen Sie die Anbieteranweisungen mit den veröffentlichten SPF-, DKIM- und DMARC-TXT-Einträgen. Die Beispielwerte dieser Lektion sind Platzhalter und dürfen nicht in eine echte Domain kopiert werden. Veröffentlichen Sie keine strenge SPF-Regel, bevor alle legitimen Absender erfasst sind. Bestätigen Sie Selektor und öffentlichen Schlüssel beim E-Mail-Anbieter und wählen Sie eine DMARC-Richtlinie passend zum Prüfstand der Organisation. Dokumentieren Sie den genauen Eintragsnamen und Wert des Anbieters und testen Sie anschließend den Versand über die vorgesehenen Dienste.
+
+### Diagnoseübung: Adresse, Gateway und Namensauflösung
+
+Eine Mitarbeiterin kann die Website der Agentur nicht öffnen. Der PC liefert folgende Belege:
+
+| Test | Ergebnis |
+|---|---|
+| IPv4-Adresse und Maske | 192.168.20.63/24 |
+| Standardgateway | 192.168.20.1 |
+| Ping zum Gateway | Antworten |
+| Ping zu 1.1.1.1 | Antworten |
+| `nslookup www.agency.example` | DNS request timed out |
+| Anderer PC auf derselben Etage | Löst den Namen erfolgreich auf |
+
+Der betroffene PC hat eine plausible lokale Adresse und erreicht Gateway sowie externe IP-Adresse. Das beweist nicht, dass jeder Dienst funktioniert, macht aber einen grundlegenden Fehler bei Verbindung oder Standardroute weniger wahrscheinlich. Der Timeout betrifft gezielt die Namensauflösung; der PC in der Nähe ist ein nützlicher Vergleich. Prüfen Sie den konfigurierten DNS-Server und vergleichen Sie ihn mit dem funktionierenden PC. Verweist der betroffene PC auf einen stillgelegten Server, stellen Sie die genehmigte, per DHCP bereitgestellte DNS-Konfiguration wieder her und wiederholen Sie die Abfrage. Ändern Sie den A-Eintrag der Website nicht aufgrund eines clientseitigen Timeouts.
+
+:::predict Welche Konfiguration sollte zuerst verglichen werden, und welcher Beleg zeigt, dass der Website-Eintrag nicht unmittelbar die Ursache ist?
+Vergleichen Sie den DNS-Server des betroffenen PCs mit dem des funktionierenden PCs. Die erfolgreiche Auflösung am Vergleichsgerät zeigt, dass der Name im Netzwerk aufgelöst werden kann. Prüfen Sie daher zuerst die Resolver-Einstellung des betroffenen Clients.
+:::
+
+:::warning Häufige Fehler
 - **APIPA als gültige Adresse behandeln.** Sie bedeutet, dass DHCP fehlgeschlagen ist; beheben Sie das DHCP-Problem, statt überall statische Adressen einzutragen.
 - **Statische Adressen innerhalb des DHCP-Bereichs.** Dies führt zu Konflikten durch doppelte Adressen.
 - **CNAME am Zone-Apex.** Standard-DNS erlaubt keinen CNAME auf der reinen Domain; verwenden Sie dort einen A- oder AAAA-Eintrag.
 - **DHCP Relay vergessen.** Clients in anderen Subnetzen erreichen den Server sonst nie.
 - **SPF mit „-all“ veröffentlichen, bevor alle Absender aufgelistet sind.** Legitime E-Mails von einem vergessenen Dienst werden sonst abgelehnt.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Private, öffentliche, Loopback-, APIPA- und Link-Local-Adressen identifizieren.
 - IPv4- und IPv6-Adressen lesen sowie statische und dynamische Nutzung unterscheiden.
 - DHCP-Bereiche, Ausschlüsse, Reservierungen, Leases und Optionen konfigurieren.
 - DNS-Eintragstypen (A, AAAA, CNAME, MX, TXT) einschließlich SPF, DKIM und DMARC den passenden Aufgaben zuordnen.
 - VLANs und VPNs auf grundlegender Ebene erklären.
+:::
 
 ## Zusammenfassung
 

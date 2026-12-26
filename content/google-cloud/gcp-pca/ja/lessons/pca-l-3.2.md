@@ -134,18 +134,18 @@ Googleは、クラウドのインフラストラクチャのセキュリティ�
 }
 ```
 
-## Enforce organizational constraints automatically across all projects
+## すべてのプロジェクトに組織制約を自動適用する
 
-The architect's compliance design:
+アーキテクトが設計したコンプライアンス対策:
 
-1. **Separate EU and US environments**: two folders, one using **Assured Workloads** with EU data boundary controls, one for US schools; organization policies restrict locations to `eu` and `us` respectively.
-2. **Children's data**: data minimization in the app (no free-text profile fields, no location tracking), parental consent records stored with each child account, retention of progress data until the school ends the contract plus 90 days, then deletion jobs.
-3. **Payments**: the app uses the payment provider's hosted payment page; the company stores only a payment token and the last four digits, which keeps its systems out of most PCI DSS scope.
-4. **Access**: teachers see only their classes (row-level controls in the app and in BigQuery); support staff access through a ticket-based process with time-limited roles.
-5. **Keys**: CMEK for the progress database and analytics datasets in each region.
-6. **Evidence pack**: diagram, list of organization policies and Assured Workloads settings, IAM group design, audit log retention settings, Google's ISO 27001 and SOC 2 reports from the compliance resource center, and the deletion job test record.
+1. **EU環境と米国環境を分離**: フォルダを二つ作成します。一方では**Assured Workloads**のEUデータ境界制御を使い、もう一方は米国の学校向けにします。組織のポリシーで、それぞれのロケーションを `eu` と `us` に制限します。
+2. **子どものデータ**: アプリで収集するデータを最小限にします(プロフィールの自由記述欄と位置追跡は設けません)。保護者の同意記録を各子どものアカウントに保存します。学習進捗データは学校との契約終了後90日まで保持し、その後、削除ジョブを実行します。
+3. **決済**: アプリでは決済プロバイダのホスト型決済ページを使います。会社が保存するのは決済トークンとカード番号の下四桁だけなので、自社システムの大部分をPCI DSSの対象範囲外にできます。
+4. **アクセス**: 教師が閲覧できるのは自分のクラスだけです(アプリとBigQueryで行レベルの制御を行います)。サポート担当者はチケットに基づいてアクセスし、ロールには有効期限を設けます。
+5. **鍵**: 各リージョンの進捗データベースと分析データセットにCMEKを使います。
+6. **証拠一式**: アーキテクチャ図、組織のポリシーとAssured Workloads設定の一覧、IAMグループ設計、監査ログの保持設定、コンプライアンスリソースセンターにあるGoogleのISO 27001およびSOC 2レポート、削除ジョブのテスト記録。
 
-An organization policy for the EU folder:
+EUフォルダに適用する組織のポリシー:
 
 ```bash
 gcloud resource-manager org-policies allow gcp.resourceLocations in:eu-locations \

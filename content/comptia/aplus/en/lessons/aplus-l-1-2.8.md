@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An office is being rearranged. Facilities moved desks, and now six wall jacks are dead, two work only at 100 Mbps, and nobody knows which patch panel port leads to which jack. One user's PC connects but cannot load anything. Your toolkit has a crimper, a punchdown tool, a cable tester, a tone generator and probe, a loopback plug, a Wi-Fi analyzer app and a laptop. This lesson covers which tool to use for each problem.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,66 @@ The network works, but DNS fails. The PC has a manually set DNS server that no l
 
 **Slow Wi-Fi in one corner.** A Wi-Fi analyzer shows the AP's signal at -78 dBm there and a neighbor network on the same channel. Move the AP or add one, and change the channel.
 
-## Common pitfalls
+Use the tool that answers the next question. The toner and probe identify a run; they do not prove that the run is wired correctly. A basic cable tester can reveal a wire-map fault; it does not certify performance at a category rating. A loopback plug can help isolate a port or NIC from the rest of the path, but it cannot show that a remote switch or service is healthy. A Wi-Fi analyzer describes the radio environment where it is used. It cannot diagnose a bad copper termination at a desk. Record the tool and the exact result so another technician can reproduce the check.
 
+### Diagnostic exercise: dead jack or name service?
+
+The user in the office-rearrangement ticket reports that a PC connects but cannot load the inventory site. You gather this evidence:
+
+| Check | Result |
+|---|---|
+| NIC and switch link lights | On |
+| Cable tester on the wall run | Wire map OK, 38 m |
+| `ipconfig /all` | 10.0.5.88, gateway 10.0.5.1, DNS 10.0.5.10 |
+| `ping 10.0.5.1` | Replies |
+| `ping 1.1.1.1` | Replies |
+| `nslookup inventory.example` | DNS request timed out |
+| Same name from a nearby PC | Resolves successfully |
+
+The physical run passed the basic wire-map check, and the PC can reach its gateway and an external IP address. That does not certify the cable category or test the inventory application, but the evidence points away from a completely dead jack. The name lookup is the failing step, and a nearby PC succeeds. Compare the DNS server and local configuration on the two PCs. If this user's DNS value is stale, restore the approved configuration and repeat the lookup. Do not repunch a passing run or replace the switch as the first response to a name-resolution timeout.
+
+After the name resolves, test the inventory site itself. If the address resolves but the application still fails, record the returned address and the exact application error, then check whether the service is reachable. A successful `ping` is not proof that the application's port is available, and a failed `ping` alone does not prove it is down because ICMP may be blocked. Use a tool that tests the required service and protocol when that is the next question. Preserve the sequence: physical path, local configuration, gateway, external reachability, name resolution, then the service.
+
+For the two slow 100 Mbps desks, compare the physical results with a known good desk. A basic wire map can identify an open pair or split pair. Reterminate only the fault found, preserve the selected T568 standard at each end, and retest. Then verify the negotiated link speed at the endpoint. If the tester says wire map is good but the link remains slow, the test may be too limited to identify the performance problem; use a suitable certification test or inspect the other components in the link before replacing parts at random.
+
+:::predict The PC has a passing wall-run wire map, replies from its gateway and an external IP, but its name lookup times out while a nearby PC resolves the same name. Which next comparison is most useful, and what should not be inferred from the wire test?
+Compare the DNS configuration on the affected PC with the nearby working PC. A passing basic wire map does not certify the cable's category performance or explain a DNS timeout.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-1-2-8-layered-fault-isolation",
+  "type": "branch",
+  "title": "Follow the evidence from the wall jack",
+  "prompt": "Use the captured results to select the next troubleshooting step.",
+  "trademark": "Original troubleshooting exercise. Windows is a trademark of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "physical",
+  "nodes": {
+    "physical": {
+      "prompt": "Link lights are on and the cable tester reports a good wire map. The PC has a gateway and can ping an external IP, but a name lookup times out. What is the next comparison?",
+      "choices": [
+        {"label": "Compare this PC's DNS configuration with a nearby working PC.", "verdict": "best", "outcome": "The failing step is name resolution.", "explain": "The path and IP reachability checks passed. Compare resolver settings before changing cabling or the website record."},
+        {"label": "Replace the wall cable and switch immediately.", "verdict": "avoid", "outcome": "The evidence does not isolate a physical failure.", "explain": "The tester reported a good wire map, and the PC reached its gateway and an external IP. Those results do not certify cable performance, but they do not justify replacing the path before checking DNS."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Untwisting too much wire at the connector.** It causes crosstalk and failed certification. Keep twists as close to the termination as possible.
 - **Mixing T568A and T568B at the two ends** of a cable intended to be straight-through.
 - **Using ping alone to judge a service.** Many firewalls block ICMP; a failed ping does not always mean the host is down.
 - **Skipping the physical layer.** Check lights and cables before changing settings.
 - **Not labeling.** Every traced cable should leave with a label at both ends.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the right tool: crimper, stripper, punchdown, cable tester, toner and probe, loopback plug, tap, Wi-Fi analyzer.
 - Use command-line tools to isolate a problem layer by layer.
 - Recognize wire map faults and speed negotiation symptoms.
 - Apply T568A and T568B standards when terminating cables.
+:::
 
 ## Summary
 

@@ -1,20 +1,40 @@
 ---
 id: aplus-l-1-5.1
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.1]
 lang: de
 title: "Die Fehlerbehebungsmethodik: sieben Schritte vom Ticket bis zur dokumentierten Lösung"
 summary: "Wie Sie den Fehlerbehebungsprozess nach CompTIA Schritt für Schritt anwenden: Problem eingrenzen, Theorie aufstellen und testen, Lösung planen und umsetzen, volle Funktionalität prüfen und dokumentieren, veranschaulicht an einem realen Ticket."
+origin: ai-draft
+sources:
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+  - url: https://csrc.nist.gov/pubs/sp/800/128/final
+    title: "NIST SP 800-128 Guide for Security-Focused Configuration Management"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://learn.microsoft.com/en-us/windows/win32/eventlog/event-logging
+    title: "Event Logging (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["event logging"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Am Montag um 09:10 Uhr geht ein Ticket ein: „Buchhaltung kann nicht drucken, dringend, Monatsabschluss.“ Der erste Techniker vor Ort startete den Drucker neu, tauschte den Toner aus und installierte den Treiber auf einem PC neu, doch nichts änderte sich, und nun zeigt der Drucker eine neue Fehlermeldung zu einer nicht unterstützten Kartusche. Eine strukturierte Methode hätte die tatsächliche Ursache schneller und ohne neue Probleme gefunden. Diese Lektion geht die Methode anhand dieses Tickets durch.
+:::
 
 ## Was Sie wissen müssen
 
 ### Warum eine Methodik wichtig ist
 
-Ohne Methode greifen Techniker reflexartig zu Lösungen, die früher einmal geholfen haben. Das kostet Zeit, kann neue Fehler erzeugen und hinterlässt keine Dokumentation darüber, was versucht wurde. Ein wiederholbarer Prozess erleichtert zudem die Übergabe eines Tickets an Kollegen oder die Eskalation. Die A+-Methodik umfasst sieben Schritte, und Sie sollten bei jedem Schritt Unternehmensrichtlinien, Verfahren und Auswirkungen auf den Geschäftsbetrieb berücksichtigen.
+Ohne Methode greifen Techniker reflexartig zu Lösungen, die früher einmal geholfen haben. Das kostet Zeit, kann neue Fehler erzeugen und hinterlässt keine Dokumentation darüber, was versucht wurde. Ein wiederholbarer Prozess erleichtert zudem die Übergabe eines Tickets an Kollegen oder die Eskalation. Dieses Beispiel trennt Planung und Umsetzung und umfasst so sieben Schritte. Sie sollten bei jedem Schritt Unternehmensrichtlinien, Verfahren und Auswirkungen auf den Geschäftsbetrieb berücksichtigen.
 
 ### Schritt 1: Problem identifizieren
 
@@ -83,7 +103,8 @@ Wenden Sie die Methode auf den Drucker der Buchhaltung an:
 
 3 Testen
   - Bedienfeld des Druckers zeigt 10.2.40.57 (alte Reservierung war 10.2.20.25)
-  - Ping auf 10.2.20.25 schlägt fehl; Ping auf 10.2.40.57 ist erfolgreich -> Theorie bestätigt
+  - Ping auf 10.2.20.25 schlägt fehl; Ping auf 10.2.40.57 ist erfolgreich
+  - Lease und Drucker-MAC stimmen überein. Port im falschen VLAN. Die Warteschlange verwendet noch 10.2.20.25.
 
 4 Planen
   - Switch-Port der Wanddose ins Drucker-VLAN verschieben (erfordert Änderung durch Netzwerkteam)
@@ -107,20 +128,32 @@ Nützliche Informationsquellen während der Arbeit sind die eigene Statusseite d
 
 Halten Sie die Benutzer in jeder Phase auf dem Laufenden, besonders bei hohen geschäftlichen Auswirkungen wie einem Monatsabschluss. Geben Sie eine realistische Zeitschätzung ab, erklären Sie eventuelle Übergangslösungen (etwa am Vormittag auf dem Drucker einer anderen Abteilung zu drucken) und holen Sie vor dem Schließen des Tickets die Bestätigung des Benutzers ein. Eine kurze Nachricht wie „Ursache gefunden, Lösung wird umgesetzt, voraussichtlich 15 Minuten“ reduziert Rückfragen und schafft Vertrauen.
 
-## Häufige Fehler
+### Prüfen, ob der Umzug den Ausfall erklärt
 
+Die Buchhaltung möchte die Warteschlange sofort auf die Adresse am Druckerdisplay umstellen. Der Netzwerktechniker hat den Umzug am Freitag bestätigt. Der Helpdesk erreicht die neue Adresse. Das macht eine schnelle Änderung verlockend. Zwei Fragen bleiben offen. Welches Gerät hat geantwortet und gehört es in dieses Netz?
+
+:::predict Die neue Adresse antwortet. Welche Belege brauchen Sie, bevor Sie eine Warteschlange ändern?
+Vergleichen Sie Seriennummer und Netzwerkadresse vom Statusblatt des Druckers mit dem Geräteverzeichnis und dem DHCP-Lease. Prüfen Sie das vorgesehene Netz anhand der tatsächlichen Zuordnung des Switch-Ports. Lesen Sie das konfigurierte Ziel einer betroffenen Warteschlange aus. Halten Sie die Ergebnisse zusammen fest. Eine Antwort allein belegt weder die Identität des Geräts noch seine Zuordnung zum vorgesehenen Netz.
+:::
+
+Angenommen, der Port liegt bereits im richtigen VLAN und der Drucker hat noch die reservierte Adresse. Stoppen Sie die geplante Portänderung. Prüfen Sie, ob sich am Bedienfeld eine lokale Testseite ausgeben lässt und ob Aufträge aus einer anderen Warteschlange denselben Drucker erreichen. Halten Sie diese Beobachtungen getrennt vom Fehler der Buchhaltung fest. Die lokale Testseite prüft das Druckwerk. Ein Auftrag aus einer anderen Warteschlange liefert einen funktionierenden Übertragungsweg zum Vergleich.
+
+Lassen Sie sich nach der Wiederherstellung bestätigen, dass der Bericht einmal am vorgesehenen Drucker angekommen ist. Prüfen Sie, ob durch die wiederholten Versuche doppelte Aufträge in der Warteschlange stehen. Lassen Sie ausstehende Aufträge vor der Freigabe vom Verantwortlichen prüfen, damit nach Abschluss des Vorfalls keine vertraulichen Seiten unerwartet ausgegeben werden.
+
+:::warning Häufige Fehler
 - **Schritt 1 überspringen.** Sofortiges Reparieren ohne Frage nach Änderungen führt zu planlosem Teiletausch.
 - **Mehrere Dinge gleichzeitig ändern.** Sie erkennen dann nicht, welche Änderung geholfen oder welches neue Problem sie ausgelöst hat.
 - **Daten vorher nicht sichern.** Manche Maßnahmen, etwa eine Neuinstallation des Betriebssystems, zerstören Daten.
 - **Verifizierung vergessen** mit dem Benutzer und auf mehr als einem Gerät.
 - **Schlechte Dokumentation.** „Drucker repariert“ hilft beim nächsten Mal niemandem.
 - **Ohne Informationen eskalieren.** Geben Sie stets weiter, was Sie geprüft haben und welche Ergebnisse vorlagen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Bringen Sie die sieben Schritte der Fehlerbehebung in die richtige Reihenfolge und wissen Sie, was zu jedem Schritt gehört.
 - Wenden Sie die Methode auf ein Szenario an: Benutzer befragen, Änderungen ermitteln, Theorien testen, eskalieren.
 - Denken Sie an Datensicherung, Richtlinien und Auswirkungen, vollständige Funktionsprüfung und Dokumentation.
+:::
 
 ## Zusammenfassung
 

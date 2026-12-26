@@ -97,13 +97,13 @@ Google Cloudは、応答時間、連絡手段、サービスの異なるサポ�
 3. **サポートプラン**: 本番にはEnhanced Supportを使い、文書化されたケースのテンプレートを用意します。
 
 ```
-Title: [P2] Cloud SQL failover latency in europe-west1 since 10:12 CET
-Project: travel-prod-bookings (123456789012)
-Resource: instance bookings-db-prod, region europe-west1
-Impact: 3 % of bookings failing with connection timeouts; started 2026-11-24 10:12 CET
-Changes: none in the last 48h (deployment log attached)
-Evidence: error logs query link, Cloud Monitoring chart of connection errors
-Already tried: verified client retries, checked Service Health (no incident listed)
+タイトル: [P2] europe-west1で10:12 CET以降に発生しているCloud SQLのフェイルオーバー遅延
+プロジェクト: travel-prod-bookings (123456789012)
+リソース: インスタンス bookings-db-prod、リージョン europe-west1
+影響: 接続タイムアウトにより予約の3 %が失敗。発生開始: 2026-11-24 10:12 CET
+変更: 過去48時間はなし (デプロイログを添付)
+証拠: エラーログのクエリリンク、接続エラーのCloud Monitoringグラフ
+試したこと: クライアントの再試行を確認し、Service Healthを確認 (インシデントの掲載なし)
 ```
 
 4. **費用**: チームのラベルごとの請求データのダッシュボード、90パーセントと100パーセントでアラートを出す予測の予算、そして毎週の費用の異常のレビューです。30パーセントの増加は、詳細すぎるログとアイドル状態のステージング環境が原因だとわかりました。除外の設定と、勤務時間外にステージング環境を予定どおり停止することで、その大部分が解消します。

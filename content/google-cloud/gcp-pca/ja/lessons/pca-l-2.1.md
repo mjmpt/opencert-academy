@@ -134,16 +134,16 @@ InterconnectのSLAは、トポロジーによって決まります。Googleの�
 }
 ```
 
-## Design dynamic failover across redundant carrier paths
+## 冗長な通信事業者経路間の動的フェイルオーバーを設計する
 
-The architect's design:
+アーキテクトの設計:
 
-1. **Data centers**: Dedicated Interconnect at two colocation facilities in Frankfurt and Berlin metros, two connections per metro in different edge availability domains, VLAN attachments to Cloud Routers in `europe-west3` and `europe-west10`, global dynamic routing on the Shared VPC. This follows the documented topology for 99.99 percent.
-2. **Factories**: HA VPN from each factory's firewall (two tunnels to the two HA VPN interfaces) registered as spokes in a **Network Connectivity Center** hub, so factories reach Google Cloud directly instead of hairpinning through the data centers.
-3. **Other cloud**: Cross-Cloud Interconnect (10 Gbps, redundant) between the acquisition's cloud region and `europe-west3`, with BGP to the other cloud's router.
-4. **Routing**: custom advertisements send only Google Cloud prefixes to the factories; on-premises summarizes its ranges.
+1. **データセンター**: フランクフルトとベルリンの各都市圏にある二つのコロケーション施設でDedicated Interconnectを使用します。各都市圏では、異なるエッジ可用性ドメインに二つずつ接続し、`europe-west3`と`europe-west10`のCloud RouterにVLANアタッチメントを設定します。Shared VPCではグローバル動的ルーティングを有効にします。これは99.99パーセントの可用性に関する文書化済みトポロジーに沿った構成です。
+2. **工場**: 各工場のファイアウォールからHA VPNを接続します（二つのHA VPNインターフェースにトンネルを二本ずつ設定）。これらを**Network Connectivity Center**ハブのスポークとして登録し、データセンターを経由せず工場からGoogle Cloudへ直接到達できるようにします。
+3. **他のクラウド**: 買収先のクラウドリージョンと`europe-west3`の間に、冗長構成のCross-Cloud Interconnect（10 Gbps）を設定し、相手側クラウドのルーターとBGPで接続します。
+4. **ルーティング**: カスタムアドバタイズメントで工場にはGoogle Cloudのプレフィックスだけを通知し、オンプレミス側では自ネットワーク範囲を集約して通知します。
 
-Creating an HA VPN gateway and Cloud Router for a factory:
+工場用のHA VPNゲートウェイとCloud Routerを作成します:
 
 ```bash
 gcloud compute vpn-gateways create havpn-ew3 --network=vpc-prod --region=europe-west3

@@ -139,17 +139,17 @@ Google Cloudのリソースは階層の中にあります。最上位が**組織
 }
 ```
 
-## Apply least privilege with groups, custom roles, and conditions
+## グループ、カスタムロール、条件で最小権限を適用する
 
-The architect's redesign:
+アーキテクトによる再設計:
 
-1. **Hierarchy**: organization `fintech.example` with folders `production`, `non-production`, `sandbox`, `shared-services`, `security`; inside production, folders per business line; one project per application per environment, created by a project factory pipeline.
-2. **Groups** from the identity provider synced to Cloud Identity: `payments-devs`, `payments-release-approvers`, `platform-admins`, `security-admins`, `auditors`.
-3. **Roles**: developers get Viewer-level predefined roles in production and full predefined developer roles in non-production; deployments to production run as a pipeline service account; release approvers can approve pipeline steps but cannot change code repositories.
-4. **Guardrails**: organization policies for EU-only locations, no service account keys, uniform bucket-level access, domain-restricted sharing; a deny policy preventing anyone but `platform-admins` from deleting production projects.
-5. **Audit**: logs routed to a locked log bucket in the `security` folder; `auditors` have read-only access there.
+1. **階層**: 組織 `fintech.example` に `production`、`non-production`、`sandbox`、`shared-services`、`security` のフォルダを作成します。production内には事業部門ごとのフォルダを作り、環境ごとにアプリ単位のプロジェクトを一つずつ、プロジェクトファクトリーパイプラインで作成します。
+2. **グループ**: IDプロバイダーからCloud Identityへ同期するグループは `payments-devs`、`payments-release-approvers`、`platform-admins`、`security-admins`、`auditors` です。
+3. **ロール**: 開発者にはproductionでViewerレベルの事前定義ロールを、non-productionで開発者向け事前定義ロールを付与します。productionへのデプロイはパイプラインのサービスアカウントとして実行します。リリース承認者はパイプラインのステップを承認できますが、コードリポジトリは変更できません。
+4. **ガードレール**: EU内のロケーション限定、サービスアカウントキーの禁止、バケットレベルの均一なアクセス、ドメイン制限付き共有を組織ポリシーで設定します。`platform-admins` 以外がproductionプロジェクトを削除できないよう拒否ポリシーを設定します。
+5. **監査**: ログを `security` フォルダ内のロックされたログバケットに転送し、`auditors` に読み取り専用アクセスを付与します。
 
-A deny policy as a guardrail:
+ガードレールとしての拒否ポリシー:
 
 ```json
 {

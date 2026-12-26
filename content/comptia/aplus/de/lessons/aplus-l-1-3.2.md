@@ -1,14 +1,38 @@
 ---
 id: aplus-l-1-3.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.2]
 lang: de
 title: "Arbeitsspeicher installieren: Typen, Formfaktoren, Kanäle und Kompatibilität"
 summary: "Wie Sie den passenden Arbeitsspeicher auswählen und einbauen: DDR-Generationen, die Formfaktoren DIMM und SODIMM, Single-, Dual- und Mehrkanalkonfigurationen, ECC- und gepufferte Module sowie die Überprüfung des Ergebnisses."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements
+    title: "Windows 11 requirements (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows 11"]
+  - url: https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/about/
+    title: "Hyper-V on Windows (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["hyper-v"]
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+  - url: https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-physicalmemory
+    title: "Win32_PhysicalMemory class (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["BankLabel", "Capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Die Workstation eines Videocutters hat 16 GB RAM in zwei Steckplätzen und friert beim Exportieren von 4K-Projekten ein. Der Task-Manager zeigt eine Speicherauslastung von 98 Prozent. Der PC verfügt über vier DIMM-Steckplätze. Ein Kollege hat zwei „übrige 8-GB-Riegel“ aus einem alten PC mitgebracht und schlägt vor, sie einzubauen. Gleichzeitig bittet eine Entwicklerin um mehr Arbeitsspeicher für ihren Laptop, damit sie mehrere virtuelle Maschinen ausführen kann. Sie müssen entscheiden, welchen Speicher jedes Gerät aufnehmen kann und wie Sie ihn einbauen, damit er tatsächlich hilft.
+:::
 
 ## Was Sie wissen müssen
 
@@ -66,21 +90,21 @@ BANK 1     8589934592   3200  CT8G4DFRA32A
 BANK 3     8589934592   3200  CT8G4DFRA32A
 ```
 
-Der PC des Cutters verwendet DDR4-3200 in zwei von vier Steckplätzen. Die „übrigen“ Riegel stellen sich als DDR3 heraus und passen nicht. Bestellen Sie zwei passende 16-GB-DDR4-3200-Module, um 48 GB zu erreichen, oder ersetzen Sie alle vier Steckplätze durch 4 x 16 GB für 64 GB.
+Im Geräteprotokoll stehen zwei DDR4-3200-Module in vier Steckplätzen. Die übrigen DDR3-Module passen nicht. Unterstützt das Board die jeweilige Bestückung, ergeben zwei zusätzliche Module mit je 16 GB zusammen mit dem alten Paar 48 GB. Vier neue Module mit je 16 GB ergeben 64 GB. Prüfen Sie vor der Bestellung das Bestückungsschema und die zulässigen Kombinationen.
 
 **Einbau.**
 
 ```text
-1. Shut down, switch off the PSU, unplug the power cord
-2. Press the power button to drain residual power; ESD strap on
-3. Open the slot latches, align the notch, press firmly until latches click
-4. Close the case, power on; firmware may retrain memory on first boot (slow start)
-5. Check firmware setup and Task Manager: total, speed, slots used
-6. Enable the XMP/EXPO profile in firmware only if the modules and board support it
-7. Run Windows Memory Diagnostic (mdsched.exe) if there are any errors
+1. Rechner herunterfahren, Netzteil ausschalten und Netzkabel ziehen
+2. Einschalttaste gemäß Wartungshandbuch drücken und ESD-Schutz anlegen
+3. Verriegelungen öffnen, Kerbe ausrichten und Module bis zum Einrasten einsetzen
+4. Gehäuse schließen und starten. Das erste Speichertraining kann länger dauern.
+5. Kapazität, Geschwindigkeit und Belegung in Firmware und Task-Manager prüfen
+6. XMP/EXPO nur bei Unterstützung durch Module und Board aktivieren
+7. Bei Fehlern die Windows-Speicherdiagnose (mdsched.exe) ausführen
 ```
 
-Der Laptop der Entwicklerin besitzt 16 GB verlöteten Speicher und einen freien SODIMM-Steckplatz für DDR5. Der Einbau eines 16-GB-DDR5-SODIMM-Moduls ergibt 32 GB, was für zwei bis drei kleine VMs neben ihren Entwicklungswerkzeugen ausreicht. Beachten Sie, dass ungleiche Speichermengen pro Kanal teilweise im Single-Channel-Modus laufen können.
+Der Laptop der Entwicklerin hat 16 GB fest verlöteten Speicher und einen freien DDR5-SODIMM-Steckplatz. Das Wartungshandbuch erlaubt weitere 16 GB. Die insgesamt 32 GB müssen für Host, Entwicklungswerkzeuge und alle aktiven VMs reichen. Prüfen Sie vor einer Zusage den gemeinsamen Spitzenbedarf.
 
 ### Fehlerbehebung nach dem Speichereinbau
 
@@ -90,21 +114,31 @@ Wenn der PC nach dem Einbau von Arbeitsspeicher nicht startet, sind die häufigs
 
 Aktualisieren Sie den Inventareintrag mit der neuen Gesamtkapazität, den Teilenummern der Module und dem Datum. Wenn die Aufrüstung ein Leistungsticket gelöst hat, notieren Sie die Speicherauslastung im Task-Manager vor und nach dem Umbau bei derselben Aufgabe, zum Beispiel bei einem 4K-Export. Dieser Nachweis hilft, ähnliche Aufrüstungen für andere Benutzer zu begründen.
 
-## Häufige Fehler
+### Bestellung mit der tatsächlichen Bestückung abgleichen
 
+Der Anbieter nennt im Angebot „32 GB, zwei Module“. Der Cutter erwartet nach dem Umbau 64 GB. Vergleichen Sie das Angebot mit beiden Einträgen im Inventar. Windows gibt `Capacity` in Bytes an. Teilen Sie 8.589.934.592 durch 1.073.741.824. Das ergibt 8 GiB je Modul. Das Paar entspricht den ursprünglichen 16 GB auf dem Geräteetikett.
+
+:::predict Welche Kapazität sollte beim Start erscheinen, wenn der Techniker beide alten Module ausbaut und nur das angebotene Kit einsetzt?
+Erwarten Sie 32 GB. Die Angabe auf dem Kit gilt für beide Module zusammen. Die ausgebauten Module zählen nicht mehr mit. Für die gewünschten 64 GB mit Modulen zu je 16 GB braucht der Techniker vier unterstützte Module und die Freigabe für die Mehrkosten.
+:::
+
+Speichern Sie vor dem Umbau die Exporteinstellungen und messen Sie zwei Durchläufe mit demselben Projekt. Prüfen Sie danach zuerst die Speicherangaben in der Firmware. Exportieren Sie dieselben Clips erneut. Vergleichen Sie den Abschluss des Exports, den maximalen Speicherbedarf und die Fehler. Friert der Export weiterhin ein, bleibt das Ticket auch bei korrekter Kapazität offen.
+
+:::warning Häufige Fehler
 - **DDR-Generationen mischen.** Sie passen mechanisch nicht; prüfen Sie zuerst den Typ.
 - **Falsche Steckplätze nutzen.** Module im selben Kanal verlieren die Dual-Channel-Bandbreite.
 - **Unterschiedliche Kits mischen.** Abweichende Marken oder Timings können langsamer laufen oder instabil sein.
 - **Erwarten, dass RAM alles löst.** Wenn CPU oder Datenträger der Engpass sind, hilft mehr RAM nicht.
 - **Verlöteten Speicher vergessen.** Viele dünne Laptops lassen sich überhaupt nicht aufrüsten.
 - **ESD-Schutz weglassen.** Statische Entladung kann Module ohne sichtbare Spuren beschädigen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Arbeitsspeicher nach Typ (DDR4, DDR5), Formfaktor (DIMM, SODIMM) und Kapazität für ein Szenario auswählen.
 - Single-, Dual- und Mehrkanalspeicher konfigurieren.
 - ECC, gepufferten Speicher und virtuellen Arbeitsspeicher erklären.
 - Einen Einbau in der Firmware und im Betriebssystem überprüfen und ein fehlgeschlagenes Upgrade beheben.
+:::
 
 ## Zusammenfassung
 

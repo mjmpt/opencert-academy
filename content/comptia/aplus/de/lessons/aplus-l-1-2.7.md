@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-2.7
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.7]
 lang: de
 title: "Internetverbindungsarten und Netzwerktypen"
 summary: "Wie sich Glasfaser, Kabel, DSL, Satellit, Mobilfunk und Fixed Wireless vergleichen lassen und was LAN, WAN, PAN, MAN, WLAN und SAN bedeuten, damit Sie für jeden Standort die passende Verbindung empfehlen können."
+origin: ai-draft
+sources:
+  - url: https://www.ieee802.org/3/
+    title: "IEEE 802.3 Ethernet Working Group"
+    checked: 2026-11-24
+    expect: ["ethernet"]
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+  - url: https://www.bluetooth.com/learn-about-bluetooth/tech-overview/
+    title: "Bluetooth technology overview (Bluetooth SIG)"
+    checked: 2026-11-24
+    expect: ["bluetooth"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Tierarztpraxisgruppe hat drei Standorte: eine Stadtklinik, eine Vorstadtklinik und eine Großtierpraxis in einem ländlichen Tal. Videoanrufe mit Fachleuten frieren am ländlichen Standort ein, und die Vorstadtklinik hatte einen ganzen Tag lang kein Internet, als Bauarbeiten ihre einzige Leitung durchtrennten. Die Eigentümer bitten Sie, die Verbindungsoptionen für jeden Standort zu vergleichen und zu erklären, warum der „schnelle 100-Mbit/s-Satellit“ auf dem Land bei Anrufen dennoch träge wirkt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -21,7 +41,7 @@ Eine Tierarztpraxisgruppe hat drei Standorte: eine Stadtklinik, eine Vorstadtkli
 **DSL** läuft über Kupfer-Telefonleitungen. Die Geschwindigkeit nimmt mit der Entfernung zur Technik des Anbieters ab. Viele Anbieter stellen DSL zugunsten von Glasfaser schrittweise ein.
 
 **Satellit**:
-- **Geostationäre (GEO)** Satelliten umkreisen die Erde in etwa 36.000 km Höhe. Die Signale legen eine große Strecke zurück, was eine Umlaufzeit (Latenz) von rund 600 ms ergibt und Videoanrufe sowie VPNs selbst bei hoher Bandbreite beeinträchtigt.
+- **Geostationäre (GEO)** Satelliten umkreisen die Erde in etwa 36,000 km Höhe. Die Signale legen eine große Strecke zurück, was eine Umlaufzeit (Latenz) von rund 600 ms ergibt und Videoanrufe sowie VPNs selbst bei hoher Bandbreite beeinträchtigt.
 - **Low-Earth-Orbit (LEO)** Konstellationen umkreisen die Erde deutlich niedriger, wodurch die Latenz viel geringer ausfällt und näher an kabelgebundenen Anschlüssen liegt. Sie benötigen eine freie Sicht zum Himmel.
 Regen und Schnee können Satellitensignale abschwächen.
 
@@ -71,37 +91,59 @@ Wenn Benutzer über langsame Verbindungen klagen, testen Sie zuerst über eine K
 Empfehlungen für die Tierarztpraxisgruppe:
 
 ```text
-City clinic:     Fiber 500/500 primary + 5G router as failover
-Suburban clinic: Cable 300/30 primary + 5G failover (roadworks outage)
-Rural practice:  Replace GEO satellite with LEO satellite (latency for video calls)
-                 + 4G failover if signal allows
-All sites:       Router with dual WAN, health checks, alerts on failover
+Stadtklinik:     Glasfaser 500/500 primär + 5G-Router als Failover
+Vorstadtklinik:  Kabel 300/30 primär + 5G-Failover (Ausfall durch Bauarbeiten)
+Landpraxis:      GEO-Satellit durch LEO-Satellit ersetzen (Latenz bei Videoanrufen)
+                 + 4G-Failover, sofern der Empfang ausreicht
+Alle Standorte:  Router mit Dual-WAN, Zustandsprüfungen und Failover-Warnungen
 ```
 
 Messen Sie vorher und nachher. Ein Ping-Test zeigt den Latenzunterschied:
 
 ```text
 C:\> ping -n 10 8.8.8.8
-GEO satellite:  Average = 640ms
-LEO satellite:  Average = 45ms
+GEO-Satellit: Durchschnitt = 640ms
+LEO-Satellit: Durchschnitt = 45ms
 ```
 
 Führen Sie einen Geschwindigkeitstest zu verschiedenen Tageszeiten durch und prüfen Sie die Upload-Geschwindigkeit, da Videoanrufe und Cloud-Backups davon abhängen. Dokumentieren Sie die Ergebnisse im Ticket.
 
-## Häufige Fehler
+Die Ping-Werte im Beispiel sind Beobachtungen für dieses Szenario. Sie versprechen nicht, dass jeder Anbieter oder jede Satellitenverbindung dieselben Zahlen liefert. Wiederholen Sie Tests mit demselben kabelgebundenen Gerät und notieren Sie Uhrzeit, Ziel und verwendete Verbindung. Einzelne Ergebnisse können durch die Route oder vorübergehende Bedingungen beeinflusst sein. Vergleichen Sie den Verlauf mit der tatsächlichen Aufgabe der Benutzer: Ein einfrierender Anruf am entfernten Standort kann auf hohe oder schwankende Verzögerung hindeuten, auch wenn ein Geschwindigkeitstest ausreichend Download-Kapazität meldet. Fragen Sie vor einer Tarifempfehlung, ob Upload oder Jitter während des Gesprächs ebenfalls schwanken.
 
+Die Auswahl der Verbindung richtet sich nach den Standortbedingungen. Prüfen Sie für die Stadtklinik, ob Glasfaser bis ins Gebäude reicht und ob die Vertragsbedingungen zu einer Klinik passen, die auf Cloud-Akten angewiesen ist. Bei der Vorstadtklinik zeigt der Baustellenschaden, warum eine Backup-Leitung einen anderen physischen Weg nehmen sollte. Folgen beide Dienste demselben Graben oder derselben Maststrecke, kann ein einzelner Schaden beide unterbrechen. Vergleichen Sie für die Landpraxis verfügbare Satellitenoptionen und Mobilfunksignal direkt an den vorgesehenen Standorten für Schüssel und Router. Eine theoretische Abdeckungskarte ersetzt keine Prüfung vor Ort. Fragen Sie den Anbieter nach Datenlimits, Entstörzeiten und Adressanforderungen der Fernzugriffsdienste der Klinik.
+
+Die Netzwerkreichweite beschreibt, was verbunden ist, nicht die Technik des Internetanbieters. Ethernet- und WLAN-Geräte der Klinik bilden lokale Netzwerke. Der Funkteil ist ein WLAN. Ein Bluetooth-Headset bei einer Ärztin gehört zu einem PAN. Die Verbindung zwischen Stadt- und Vorstadtklinik ist Teil eines WAN. Ein SAN ist ein dediziertes Speichernetzwerk und unterscheidet sich sowohl vom Benutzer-LAN als auch von einem NAS-Gerät. Wenn ein Ticket „das Netzwerk ist ausgefallen“ meldet, klären Sie, ob damit WLAN vor Ort, Internetleitung, Standortverbindung oder gemeinsamer Speicher gemeint ist.
+
+### Diagnoseübung: Gesprächsqualität in der Landpraxis
+
+Die Landpraxis meldet einfrierende Gespräche, obwohl ihr Tarif 100 Mbps verspricht. Während eines Gesprächs erfasst die Fachkraft mit einem kabelgebundenen Laptop:
+
+| Beleg | GEO-Satellitenverbindung | Alternativer LEO-Test |
+|---|---:|---:|
+| Downloadtest | 96 Mbps | 88 Mbps |
+| Durchschnitt von zehn Pings an dasselbe Ziel | 640 ms | 45 ms |
+| Rückmeldung während des Tests | Lange Pausen und verzögerte Antworten | Gespräch wirkt direkter |
+
+Die Durchsatzwerte sind ähnlich, die gemessene Umlaufzeit und das Nutzungserlebnis unterscheiden sich jedoch deutlich. Das spricht dafür, Latenz als möglichen Faktor zu untersuchen, statt nur die Download-Bandbreite zu betrachten. Bestätigen Sie die Route und wiederholen Sie den Vergleich zu einem anderen Zeitpunkt. Prüfen Sie freie Sicht zum Himmel und die Vertragsbedingungen der LEO-Option. Berücksichtigen Sie Kosten, Datenlimits und Backup-Bedarf der Klinik. Wird die Alternative gewählt, testen Sie vor Abschluss des Tickets ein echtes Gespräch und den Zugriff auf Cloud-Akten. Hinterlegen Sie die Ergebnisse beim Standort, damit spätere Beschwerden unter vergleichbaren Bedingungen geprüft werden können.
+
+:::predict Welche Belege erklären am besten, warum der beworbene 100-Mbps-GEO-Dienst trotzdem verzögerte Gespräche verursacht, und was sollte vor einer Änderung geprüft werden?
+Der GEO-Test zeigt trotz ähnlichem Download-Durchsatz eine viel höhere Umlaufzeit. Das passt zu den gemeldeten Pausen. Wiederholen Sie vergleichbare Messungen und prüfen Sie die alternative Verbindung vor Ort, einschließlich freier Himmelssicht, Daten- und Vertragsbedingungen sowie eines echten Gesprächs.
+:::
+
+:::warning Häufige Fehler
 - **Auswahl allein nach der Download-Geschwindigkeit.** Upload, Latenz und Jitter bestimmen die Gesprächsqualität.
 - **Zwei Leitungen auf derselben Trasse.** Ein einziger Baggerbiss legt beide lahm.
 - **Datenlimits bei Mobilfunk-Backup ignorieren.** Ein Failover, das tagelang läuft, kann das Datenvolumen erschöpfen.
 - **Satellitenschüssel mit versperrter Himmelssicht montieren.** Bäume und Gebäude verursachen Verbindungsabbrüche.
 - **Ein SAN mit einem NAS verwechseln.** Ein SAN ist ein Speichernetzwerk; ein NAS ist ein Dateifreigabegerät im LAN.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Glasfaser, Kabel, DSL, Satellit (GEO und LEO), Mobilfunk und Fixed Wireless vergleichen.
 - Bandbreite, Durchsatz, Latenz und Jitter erklären und darlegen, warum sie für Anwendungen wichtig sind.
 - PAN, LAN, WLAN, MAN, WAN und SAN erkennen.
 - Primär- und Backup-Verbindungen für einen Standort empfehlen.
+:::
 
 ## Zusammenfassung
 

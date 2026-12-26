@@ -88,12 +88,12 @@ status: draft
 最初のトレードオフの記録は次のとおりです。
 
 ```
-Decision: Order database
-Options: Cloud SQL for PostgreSQL (regional HA) | Spanner (regional) | Firestore
-Choice: Cloud SQL for PostgreSQL with high availability in one region
-Reason: Relational order model, team skills, cost at expected volume; regional HA meets 99.9 %
-Risk accepted: A regional outage exceeds the RTO; mitigated by cross-region read replica and runbook
-Revisit when: Orders exceed 50,000 per day or expansion to other countries
+判断: 注文データベース
+選択肢: Cloud SQL for PostgreSQL（リージョナルHA）| Spanner（リージョナル）| Firestore
+選択: 単一リージョンで高可用性を構成したCloud SQL for PostgreSQL
+理由: 注文データがリレーショナルモデルであること、チームのスキル、想定量でのコストを考慮。リージョナルHAで99.9 %を満たす
+受容するリスク: リージョン障害ではRTOを超える。クロスリージョン読み取りレプリカと手順書で軽減する
+再検討の条件: 一日あたりの注文が50,000件を超える場合、または他国へ展開する場合
 ```
 
 これらの記録、要件の表、KPIは、インフラを作成する前に設計書に入れます。

@@ -153,19 +153,19 @@ GKE Standardでは、ノードプールがマシンタイプ（Spotのノード�
 }
 ```
 
-## Handle preemption gracefully with checkpointing and multi-zone groups
+## チェックポイントとマルチゾーングループでプリエンプションに対処する
 
-The studio's design:
+スタジオの設計:
 
-1. **Image pipeline**: Packer builds a game server image weekly with the latest OS patches and server build, published to the family `game-server`.
-2. **Templates and MIGs**: two regional MIGs per region:
-   - `gs-standard`: standard VMs, autoscaled on a custom metric (players per server), minimum 20.
-   - `gs-spot`: Spot VMs for casual matches, which can tolerate interruption because players are moved to another server.
-3. **Capacity**: committed use discounts for the nightly baseline; **future reservations** in two zones for release days so capacity exists when needed.
-4. **Patching**: VM Manager patch job weekly for any long-lived VMs; MIGs roll to each new image with a 10 percent canary.
-5. **Everything in Terraform**, applied by Cloud Build after review.
+1. **イメージパイプライン**: Packerで最新のOSパッチとサーバービルドを含むゲームサーバーイメージを毎週作成し、イメージファミリー `game-server` に公開します。
+2. **テンプレートとMIG**: 各リージョンに二つのリージョナルMIGを配置します。
+   - `gs-standard`: 標準VMを使用し、カスタム指標 (サーバーあたりのプレイヤー数) で自動スケーリングします。最小数は20です。
+   - `gs-spot`: カジュアルな試合にはSpot VMを使います。中断時にプレイヤーを別サーバーへ移せるため、中断を許容できます。
+3. **容量**: 夜間の基準容量には確約利用割引を使います。リリース日に必要な容量を確保できるよう、二つのゾーンで**将来予約**を設定します。
+4. **パッチ適用**: 長期間稼働するVMにはVM Managerのパッチジョブを毎週実行します。MIGは新しいイメージへ更新し、10パーセントのカナリアデプロイを行います。
+5. **すべてをTerraformで管理**し、レビュー後にCloud Buildで適用します。
 
-A Terraform fragment for the Spot template and group:
+Spotテンプレートとグループを定義するTerraformの抜粋:
 
 ```hcl
 resource "google_compute_instance_template" "gs_spot" {

@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A marketing agency reports three problems after its IT contractor left. One PC shows an address of 169.254.12.44 and has no internet. Customer emails sent from the new domain land in spam folders. And the web team wants the new website reachable at both "agency.example" and "www.agency.example". Each problem comes from a different configuration concept: IP addressing, DNS records or DHCP.
+:::
 
 ## What you need to know
 
@@ -116,6 +116,33 @@ C:\> ipconfig /all
 
 If it stays APIPA, test another device on the same port. Here the DHCP scope was full: 50 addresses for 70 devices. Extend the scope or shorten lease times, then renew.
 
+Keep the diagnosis tied to the observed address. An APIPA address shows the client did not obtain its normal DHCP configuration, but it does not by itself identify why. Check whether another client on the same access point or switch segment has a valid lease. If several clients fail together, check the scope, server reachability and relay path when the server is on another subnet. If one client fails while nearby clients receive valid settings, inspect its link, wireless association and local configuration. Record the address, mask, gateway and DNS fields from `ipconfig /all`; an address without its related settings gives an incomplete picture.
+
+Suppose the affected PC shows 169.254.12.44 and no default gateway, while another PC on the same floor has 192.168.20.63, gateway 192.168.20.1 and the expected DNS server. Renewing the first PC does not change its APIPA address. The contrast narrows the check toward that device's connection or its path to DHCP rather than proving the whole office scope is exhausted. Move it to a known working jack or wireless network and compare. If it then receives a normal lease, investigate the original port or access path. If it remains APIPA, continue with the client and DHCP service checks. Avoid assigning a random static address: that can hide the DHCP fault and create a duplicate address.
+
+For DNS, separate name resolution from application reachability. If `nslookup www.agency.example` returns the intended alias or address but the browser still cannot load the site, the name record is not the first fault to change. Check the destination service and the path to it. If the lookup times out, compare with a known working client and verify which DNS server the PC is using. If the lookup returns an old address, inspect the authoritative record and the intended target before editing anything. A successful lookup means only that a name was answered; it does not prove the web server is healthy.
+
+The mail case also needs evidence rather than a blanket record change. List every service that sends mail for the domain, then compare the provider's instructions with the published SPF, DKIM and DMARC TXT records. The example values in this lesson are illustrative placeholders, not values to copy into a live domain. A strict SPF ending should not be published until all legitimate senders are accounted for. Confirm the selector and public key with the mail provider, and choose a DMARC policy that matches the organization's review stage. Record the exact record name and value supplied by that provider, then validate mail from the intended services.
+
+### Diagnostic exercise: address, gateway and name lookup
+
+An employee cannot open the agency site. The evidence collected from the employee PC is:
+
+| Test | Result |
+|---|---|
+| IPv4 address and mask | 192.168.20.63/24 |
+| Default gateway | 192.168.20.1 |
+| Ping to gateway | Replies |
+| Ping to 1.1.1.1 | Replies |
+| `nslookup www.agency.example` | DNS request timed out |
+| Another PC on the same floor | Resolves the name successfully |
+
+The affected PC has a plausible local address and can reach the gateway and an external IP. Those tests do not prove every service works, but they make a basic link or default-route failure less likely. The timeout is specific to name resolution, while the nearby PC is a useful comparison. Inspect the affected PC's configured DNS server and compare it with the working PC. If the affected one points to a retired server, restore the approved DHCP-provided DNS setting and repeat the lookup. Do not change the website A record based on a client-side timeout.
+
+:::predict Which configuration should be compared first, and what evidence would show that the website record itself is not the immediate fault?
+Compare the DNS server configured on the affected PC with the working PC. The successful lookup from the peer shows the name can resolve on the network, so investigate the affected client's resolver setting before changing the site's record.
+:::
+
 **Mail in spam.** Add DNS TXT records as the mail provider documents:
 
 ```text
@@ -126,21 +153,21 @@ _dmarc.agency.example TXT  "v=DMARC1; p=quarantine; rua=mailto:dmarc@agency.exam
 
 **Website names.** Create an A record for agency.example pointing to the web host and a CNAME for www pointing to agency.example. Check with `nslookup www.agency.example`.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating APIPA as a valid address.** It means DHCP failed; fix DHCP, do not set static addresses everywhere.
 - **Static addresses inside the DHCP scope.** Leads to duplicate address conflicts.
 - **CNAME at the zone apex.** Standard DNS does not allow a CNAME at the bare domain; use an A or AAAA record there.
 - **Forgetting DHCP relay.** Clients on other subnets never reach the server.
 - **Publishing SPF with "-all" before listing every sender.** Legitimate mail from a forgotten service gets rejected.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify private, public, loopback, APIPA and link-local addresses.
 - Read IPv4 and IPv6 addresses and know static versus dynamic use.
 - Configure DHCP scopes, exclusions, reservations, leases and options.
 - Match DNS record types (A, AAAA, CNAME, MX, TXT) to tasks, including SPF, DKIM and DMARC.
 - Explain VLANs and VPNs at a basic level.
+:::
 
 ## Summary
 

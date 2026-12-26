@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-2.5
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-2.5]
 lang: de
 title: "Einrichten eines SOHO-Netzwerks: Router, WLAN, Adressierung und sichere Standardeinstellungen"
 summary: "Der schrittweise Aufbau eines Small-Office- oder Home-Office-Netzwerks: Übergabepunkt des Internetanbieters, Router- und Firewall-Einstellungen, WLAN mit WPA3, DHCP-Bereich und Reservierungen, Portweiterleitung und die Abschlussprüfungen vor dem Verlassen des Standorts."
+origin: ai-draft
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security, WPA3 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+  - url: https://www.rfc-editor.org/rfc/rfc1918
+    title: "RFC 1918 Address Allocation for Private Internets"
+    checked: 2026-11-24
+    expect: ["private"]
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022 Traditional IP Network Address Translator (NAT)"
+    checked: 2026-11-24
+    expect: ["nat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein zweiköpfiges Architekturbüro eröffnet in einem umgebauten Ladenlokal. Vorhanden sind ein Glasfaseranschluss, zwei Desktop-PCs, zwei Laptops, ein Großformatdrucker, ein NAS für Projektdateien und ein Smart-TV für Kundenpräsentationen. Gewünscht sind außerdem ein Gäste-WLAN für Besucher und Fernzugriff auf das NAS von zu Hause. Sie haben einen Nachmittag Zeit für die komplette Einrichtung, und die Inhaberin wünscht sich „etwas Sicheres, das einfach funktioniert“. Diese Lektion führt Sie durch diese Installation.
+:::
 
 ## Was Sie wissen müssen
 
@@ -94,22 +114,70 @@ Verbinden Sie ein Smartphone mit der Gäste-SSID und bestätigen Sie, dass es 19
 
 Hinterlassen Sie ein einseitiges Dokument: Kundennummer und Supportnummer des Internetanbieters, Routermodell und Admin-URL, Speicherort des Admin-Passworts, SSIDs, IP-Plan, Reservierungen sowie die richtige Reihenfolge zum Neustarten der Geräte (zuerst ONT, dann Router, dann Switch). Schreiben Sie keine Passwörter direkt auf dieses Dokument.
 
-## Häufige Fehler
+### Abnahmeprüfungen für Netz und Fernzugriff
 
+Betrachten Sie die Prüfung als zusammenhängende Folge und nicht als einzelnen erfolgreichen Ping. Vergleichen Sie zuerst Adresse, Maske und Gateway mit dem Netzwerkplan. Erhält ein Laptop eine Adresse außerhalb des Bürobereichs, ist er möglicherweise mit der falschen SSID verbunden oder verwendet eine veraltete manuelle Einstellung. Testen Sie anschließend Drucker oder NAS von einem Bürogerät anhand der reservierten Adresse. Lösen Sie danach einen öffentlichen Namen auf. Funktioniert der lokale Test, aber die Namensauflösung nicht, liegt der Fehler wahrscheinlich bei DNS. Scheitert schon der lokale Test, prüfen Sie Endgerät, Netzzugehörigkeit und Router, bevor Sie öffentliche DNS-Einstellungen ändern.
+
+Beim Gästenetzwerk müssen Sie die Grenze prüfen. Ein Smartphone sollte dort eine Adresse des Gastnetzes erhalten und das Internet erreichen können. Es darf weder die NAS-Adresse noch die Verwaltungsseite des Büro-Routers öffnen. Halten Sie beide Ergebnisse fest. Kann das Gastgerät das NAS erreichen, prüfen Sie die Client-Isolation und die Zuordnung der Gäste-SSID zum vorgesehenen separaten Netzwerk. Ändern Sie nicht das NAS-Passwort, denn das eigentliche Problem ist der Netzwerkzugriff von Gästen auf eine Büroressource.
+
+Der Fernzugriff braucht einen eigenen Test von außerhalb. Dass ein Büro-PC das NAS lokal erreicht, sagt nichts über den Zugriff von zu Hause aus. Testen Sie das ausgewählte VPN über einen mobilen Hotspot oder eine andere externe Verbindung. Prüfen Sie danach, ob das freigegebene Konto nur die vorgesehenen Ressourcen erreicht. Ist das VPN nicht verfügbar, klären Sie den Router- oder NAS-VPN-Entwurf mit der Inhaberin. Richten Sie nicht eigenmächtig eine öffentliche Portweiterleitung für den Dateidienst ein. Erreichbarkeit allein belegt nicht, dass der Dienst angemessen geschützt ist.
+
+Halten Sie Gerät, Netzwerk, Adresse, Prüfung und Ergebnis kurz fest. „Büro-Laptop, Büro-SSID, 192.168.10.104, Gateway-Ping und öffentliche Namensauflösung erfolgreich“ ist aussagekräftiger als „WLAN funktioniert“. Notieren Sie keine Zugangsdaten. Erfassen Sie auch geänderte Einstellungen, den Speicherort der Konfigurationssicherung und die Person, die das Gäste- und Fernzugriffsverhalten abgenommen hat.
+
+### Diagnoseübung: Gästezugriff auf das NAS
+
+Die Inhaberin meldet, dass das Gäste-WLAN Internetzugriff bietet, Besucher aber auch die NAS-Freigabe öffnen können. Erfassen Sie vor einer Änderung folgende Belege:
+
+| Prüfung | Beobachtung |
+|---|---|
+| Adresse des Gast-Smartphones | 192.168.20.44/24 |
+| Gateway des Gast-Smartphones | 192.168.20.1 |
+| Reservierung des Büro-NAS | 192.168.10.10 |
+| NAS-Adresse vom Gast-Smartphone erreichbar | Ja |
+| Öffentliche Website vom Gast-Smartphone | Wird normal geöffnet |
+
+Das Smartphone hat eine Adresse und ein Gateway aus dem Gastsubnetz, und der öffentliche Zugriff funktioniert. Im vorgesehenen isolierten Gastnetz sollte es das NAS im Büro-Subnetz nicht erreichen. Prüfen Sie die Gästeisolation und die Netztrennung im Router und wiederholen Sie beide Tests. Der Internetzugriff soll weiter funktionieren, während der NAS-Zugriff blockiert wird. Sollten Gäste laut Inhaberin tatsächlich das NAS verwenden, dokumentieren Sie diese Anforderung und richten Sie einen kontrollierten Freigabeweg ein, statt die Isolation stillschweigend aufzuheben.
+
+:::predict Welche Einstellung prüfen Sie anhand der Adressen und Testergebnisse zuerst, und welche zwei Ergebnisse muss der Wiederholungstest zeigen?
+Prüfen Sie zuerst die Gästeisolation oder die Grenze zwischen Gast- und Büronetz. Beim Wiederholungstest muss der öffentliche Internetzugriff erhalten bleiben und der Zugriff auf das Büro-NAS scheitern.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-1-2-5-soho-remote-access",
+  "type": "branch",
+  "title": "Einen sicheren Fernzugriff auswählen",
+  "prompt": "Die Inhaberin muss von zu Hause auf Projektdateien zugreifen. Wählen Sie anhand der Belege den nächsten Schritt.",
+  "trademark": "Originale Diagnoseübung. OpenCert Academy ist unabhängig von Router- und NAS-Anbietern.",
+  "start": "need",
+  "nodes": {
+    "need": {
+      "prompt": "Das NAS ist von Büro-Laptops erreichbar. Der Fernzugriff wurde noch nicht getestet. Was sollte die Fachkraft vorschlagen?",
+      "choices": [
+        {"label": "Ein VPN verwenden und über eine externe Verbindung testen.", "verdict": "best", "outcome": "Ein geschützter Fernzugriff lässt sich anhand des tatsächlichen Bedarfs prüfen.", "explain": "Ein lokaler NAS-Test belegt keine Erreichbarkeit von außen. Prüfen Sie das VPN extern und bestätigen Sie, dass das freigegebene Konto die vorgesehene Ressource erreicht."},
+        {"label": "Den Dateidienst des NAS an seine private Adresse weiterleiten.", "verdict": "avoid", "outcome": "Ein Dienst wird erreichbar, ohne die Sicherheitsanforderung zu erfüllen.", "explain": "Eine Portweiterleitung macht einen internen Dienst von der öffentlichen Seite erreichbar. Für Fernzugriff ist ein VPN oder ein genehmigter sicherer Relay-Dienst mit Multifaktor-Authentifizierung die sicherere Wahl."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Standard-Admin-Zugangsdaten belassen.** Angreifer probieren diese zuerst aus.
 - **Ports auf ein NAS weiterleiten.** NAS-Geräte sind häufige Ziele für Ransomware; nutzen Sie ein VPN.
 - **Statische Adressen mit dem DHCP-Bereich überschneiden lassen.** Verursacht IP-Konflikte. Legen Sie statische Adressen außerhalb des Bereichs an oder nutzen Sie Reservierungen.
 - **IoT-Geräte ins Hauptnetzwerk hängen.** Verwenden Sie eine Gäste- oder IoT-SSID.
 - **Die Router-Konfiguration nicht sichern.** Ein Zurücksetzen auf Werkseinstellungen bedeutet sonst, alles aus dem Gedächtnis neu aufzubauen.
 - **Doppeltes NAT.** Wenn das Gerät des Internetanbieters ebenfalls routet, schalten Sie es in den Bridge-Modus, da sonst VPNs und Spiele gestört sein können.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Konfigurieren Sie einen SOHO-Router: WAN, LAN-Adressierung, DHCP-Bereich, Reservierungen, statische Adressen.
 - Sichern Sie WLAN mit WPA3 oder WPA2 ab und deaktivieren Sie WPS, UPnP und Fernverwaltung.
 - Wählen Sie für eingehenden Zugriff zwischen Portweiterleitung, DMZ und VPN.
 - Richten Sie ein Gästenetzwerk und eine Inhaltsfilterung ein.
 - Erkennen Sie Symptome von doppeltem NAT und IP-Konflikten.
+:::
 
 ## Zusammenfassung
 
