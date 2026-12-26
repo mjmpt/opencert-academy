@@ -1,14 +1,44 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-016
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.3
+lang: ja
 title: 条件分岐と関数を使って保守依頼を振り分ける
 summary: 比較、ループ、パラメーター化された関数を使って、変更依頼を予測可能な方法で評価します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Control_flow_and_error_handling
+  title: Control flow and error handling (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - A switch statement allows a program to evaluate an expression
+  - If break is omitted, the program continues execution inside the switch statement
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration
+  title: Loops and iteration (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - A for loop repeats until a specified condition evaluates to false
+  - for...of statement creates a loop
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions
+  title: Functions (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - The return statement specifies the value returned by the function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域のWeb制作会社は、複数の部門から保守依頼を受け取ります。各依頼には環境、リスク評価、変更時間帯の前に確認が必要なシステムの一覧が含まれています。以前のスクリプトは緩い比較を使ったため、テスト環境を本番環境として扱い、`break`が欠けていたにもかかわらずswitchの分岐を続行しました。チームは、すべての依頼を処理して明確な結果を返す、小さくテスト可能な判定関数を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -108,22 +138,59 @@ console.log(result);
 | 判定を再利用する | パラメーター付き関数 | 呼び出し側が確認できる値を返す |
 | 状態が変化するまで繰り返す | `while` | どの経路でも最終的に条件が偽になることを確認する |
 
-## よくある落とし穴
+### 診断例: breakの欠落で意図したstagingの処理が上書きされる
 
+リクエスト要約には`environment: "staging"`と`score: 5`が渡されます。`riskBand(5)`は正しく`medium`を返し、システムのループはBooleanの`true`であるレコードだけを数えます。しかし、actionは`check the deployment window`ではなく`confirm the environment`です。`switch`を調べてください。stagingの分岐がactionを設定した後に`default`へフォールスルーすると、後続の代入で正しい文字列が上書きされます。stagingのaction設定後に`break`を追加し、productionと未知の環境の分岐も個別に確認します。比較の前にスコアも検証してください。関数の契約がNumberを求める場合、数値文字列を信頼できるスコアとして暗黙に扱わないでください。
+
+:::predict 要約されたリクエストには`environment: "staging"`、`score: 5`、有効なシステムが1件あります。riskは`medium`、件数は1ですが、actionは`confirm the environment`です。どの制御フローの証拠が不一致を説明しますか?
+stagingの`case`が`default`へフォールスルーし、`check the deployment window`を設定した後に既定のactionで上書きしている可能性があります。stagingの代入後に`break`を追加し、staging、production、未知の環境をテストしてください。riskとシステム件数は別の計算であり、入力に対して正しい結果です。
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-016-trace-switch-fallthrough",
+  "type": "branch",
+  "title": "リクエスト要約のswitchフォールスルーを追跡する",
+  "prompt": "一致した分岐と次の代入を追い、すべての環境の結果を確認します。",
+  "trademark": "ECMAScript言語に基づくJavaScriptの例題です。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "リクエストには`environment = 'staging'`、`score = 5`、有効なシステムが1件あります。riskはmediumですが、actionは`confirm the environment`です。switchではstagingが`check the deployment window`を設定した後にdefaultへフォールスルーします。最終actionの原因は何ですか。",
+      "choices": [
+        {"label": "scoreが5なので、環境に対するactionが無効になります。", "verdict": "avoid", "outcome": "risk計算は別に行われ、switchのactionを選択しません。", "explain": "観測されたmedium riskは、指定されたscoreと一致します。"},
+        {"label": "stagingのcaseの後にdefault分岐が実行され、`break`がないためactionが上書きされます。", "verdict": "best", "outcome": "最後の代入はdefaultのテキストとなり、観測結果と一致します。", "explain": "一致したcaseで実行を止めないとswitchはフォールスルーします。", "next": "second"},
+        {"label": "システムのループが0回実行され、actionをリセットします。", "verdict": "avoid", "outcome": "ループが変更するのは`systemsChecked`だけで、`action`は代入しません。", "explain": "変数と制御フローブロックごとに状態変更を追跡してください。"}
+      ]
+    },
+    "second": {
+      "prompt": "stagingのaction後に`break`を追加しました。分岐とfallbackを、アサーションを弱めずに確認する方法はどれですか。",
+      "choices": [
+        {"label": "staging、production、未知の環境を確認し、それぞれの正確なaction文字列を検証する。", "verdict": "best", "outcome": "各ケースで異なる分岐を確認でき、stagingの結果がdefaultで上書きされません。", "explain": "出力を正確に確認し、フォールスルーやfallback欠落を検出します。"},
+        {"label": "すべての結果が空でない文字列であることだけを確認する。", "verdict": "avoid", "outcome": "誤ったdefault文字列でも広い条件を満たします。", "explain": "入力ごとに必要な具体的actionをアサートしてください。"},
+        {"label": "default caseを削除し、未知の環境を無視する。", "verdict": "avoid", "outcome": "認識されない環境では、要約がundefinedのactionを返す可能性があります。", "explain": "意図的なdefaultを残し、明示的にテストしてください。"}
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **条件内で誤って`=`を使う。** 代入はバインディングを変更します。値が一致するかどうかを判定するには比較演算子を使います。
 - **検証していないフォーム文字列を数値と比較する。** 入力境界で変換し、無効な値を拒否してから比較します。
 - **switchの分岐から`break`を省略する。** 後続のケースが実行されることがあります。フォールスルーが意図した設計でない限り、breakを追加します。
 - **決して偽にならないループ条件を書く。** 各反復で、条件に使われる値が更新されることを確認します。
 - **配列の値を処理するために`for...in`を使う。** これはプロパティ名を提供します。要素自体が必要な場合は`for...of`を使います。
 - **値を返さずにログを出力する。** 呼び出し側はコンソール出力を関数の結果として使えません。次の処理で必要な値を返します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 条件の順序をたどり、どの分岐が実行されるか判断する。
 - `for`、`while`、`do...while`ループの停止動作の違いを説明する。
 - 配列値の反復とプロパティ名の反復を区別する。
 - switchのcaseがフォールスルーする状況と、`break`が実行に与える影響を特定する。
 - 引数とパラメーターを対応付け、戻り値の経路をたどって関数呼び出しを読む。
+:::
 
 ## まとめ
 

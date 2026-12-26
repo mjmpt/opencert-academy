@@ -1,14 +1,45 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-008
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.3
+lang: ja
 title: リンクでページを接続し、有用なリソースを埋め込む
 summary: 保守用ナレッジサイトで、信頼性の高いリンク、ページ内の移動先、アクセシブルな画像埋め込みを作成します。
+origin: ai-draft
+sources:
+- url: https://html.spec.whatwg.org/multipage/links.html
+  title: HTML Standard, Links
+  checked: '2026-12-13'
+  expect:
+  - links to other resources
+  - hyperlink
+- url: https://html.spec.whatwg.org/multipage/embedded-content.html
+  title: HTML Standard, Embedded Content
+  checked: '2026-12-13'
+  expect:
+  - picture element is a container which provides multiple sources
+  - img element
+- url: https://www.w3.org/WAI/tutorials/images/
+  title: WAI Tutorials, Images
+  checked: '2026-12-13'
+  expect:
+  - Informative images
+  - null text alternative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 病院の運用チームは、職員向けに保守用ナレッジサイトを公開しています。あるページには、関連する手順へのリンク、「ロールバック」セクションへのショートカット、影響を受けるネットワーク経路の図が含まれています。ディレクトリの移動後、いくつかのリンクが誤ったファイルを指していると職員から報告があり、スクリーンリーダーの利用者は図が何を示しているのか分かりません。管理者は、画像だけに頼らず、移動先を明示し、長期にわたって機能し、理解しやすくする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -18,7 +49,7 @@ summary: 保守用ナレッジサイトで、信頼性の高いリンク、ペ�
 
 絶対URLには、`https://docs.example.org/runbooks/network.html` のようにスキームとホストが含まれます。相対URLは現在のドキュメントのURLを基準に解決されます。`maintenance.html` が `/ops/changes/` にある場合、`../runbooks/network.html` は1つ上のディレクトリに移動してから `runbooks` に入ります。先頭のスラッシュはサイトのルートを指します。`/portal/` の下にインストールされたサイトでは、ドメインのルートを前提としたルート相対リンクが機能しないことがあります。そのため、先にデプロイパスを確認してください。
 
-フラグメントはドキュメント内の要素を指します。`href="#rollback"` のようなリンクは、`id` が `rollback` である要素に移動します。`runbook.html#rollback` のように、ドキュメントパスとフラグメントを組み合わせることもできます。IDはドキュメント内で一意でなければなりません。編集中にIDが変わった場合は、そこに向かうフラグメントリンクを検索して更新します。ブラウザーはフラグメントへの移動はできますが、作成者が意図した見出しを推測することはできません。
+フラグメントはドキュメント内の要素を指します。`fragment link to rollback` のようなリンクは、`id` が `rollback` である要素に移動します。`runbook.html#rollback` のように、ドキュメントパスとフラグメントを組み合わせることもできます。IDはドキュメント内で一意でなければなりません。編集中にIDが変わった場合は、そこに向かうフラグメントリンクを検索して更新します。ブラウザーはフラグメントへの移動はできますが、作成者が意図した見出しを推測することはできません。
 
 ### 理解しやすく、保守しやすいリンクにする
 
@@ -34,7 +65,7 @@ URLは識別子であり、ラベルではありません。ファイルやデ�
 
 ```html
 <nav aria-label="Runbook sections">
-  <a href="#rollback">Rollback steps</a>
+  <a fragment link to rollback>Rollback steps</a>
   <a href="#verification">Verification</a>
 </nav>
 <section aria-labelledby="rollback">
@@ -63,7 +94,7 @@ URLは識別子であり、ラベルではありません。ファイルやデ�
 |---|---|---|
 | `href="https://example.org/guide"` | 外部ドキュメント | ベンダーの保守ガイド |
 | `href="../runbooks/network.html"` | 相対ドキュメントパス | 近くにある内部手順 |
-| `href="#rollback"` | 現在のドキュメントのフラグメント | 名前付きセクションへの移動 |
+| `fragment link to rollback` | 現在のドキュメントのフラグメント | 名前付きセクションへの移動 |
 | `src="images/topology.png"` | 画像リソース | ページ内のネットワーク図 |
 | `<picture>` と `source` および `img` | 画像リソース候補 | 画像形式やレイアウトの違い |
 
@@ -80,7 +111,7 @@ URLは識別子であり、ラベルではありません。ファイルやデ�
   Follow the <a href="../runbooks/router.html">router change runbook</a>
   before starting the maintenance window.
 </p>
-<p><a href="#rollback">Jump to rollback</a></p>
+<p><a fragment link to rollback>Jump to rollback</a></p>
 <figure>
   <img src="images/clinic-route.png" width="960" height="540"
        alt="The clinic subnet routes through Gateway A to central monitoring.">
@@ -92,22 +123,85 @@ URLは識別子であり、ラベルではありません。ファイルやデ�
 
 チームはキャプション全体を `alt` にコピーしません。代替テキストは重要な関係を伝え、キャプションはすべての読者に背景情報を提供します。明確な文言のリンクの横にある装飾アイコンには、空の代替テキストを指定できます。付随するテキストがないリンク画像には、移動先や動作を説明する代替テキストが必要です。チームは画像が読み込まれることと、代替テキストが画像の情報を正確に表していることを確認します。
 
-## よくある落とし穴
+:::predict 根拠: ページは `/ops/changes/router.html`、共有手順書は `/ops/runbooks/router.html` にあり、サイトは `/portal/` 配下でも公開されます。ロールバック見出しの `id` は `rollback` です。両方の環境でサイト内に移動でき、フラグメントも確実に動くリンクと確認方法は何ですか？
+回答: 変更ページから `../runbooks/router.html` を使い、一意な `id="rollback"` を維持します。デプロイ後に両方のベースパスでフラグメントをテストします。
+:::
 
+```oca-lab
+{
+  "id": "lpiweb-l-008-destination-audit",
+  "type": "branch",
+  "title": "移動したランブックのリンクを修正する",
+  "prompt": "2種類のデプロイプレフィックスで動作するページです。マークアップを変更する前に根拠を確認してください。",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "リンク元は /ops/changes/router.html、移動先ファイルは /ops/runbooks/router.html で、一方のデプロイには /portal/ が付きます。リンクには何を指定すべきですか？",
+      "choices": [
+        {
+          "label": "移動先はops内なので /ops/runbooks/router.html を使う。",
+          "verdict": "avoid",
+          "outcome": "プレフィックス付きのデプロイではポータルのルートから外れる場合があります。",
+          "explain": "先頭のスラッシュはオリジンのルートを基準にします。"
+        },
+        {
+          "label": "共有ランブックへ移動するため fragment link to rollback を使う。",
+          "verdict": "avoid",
+          "outcome": "フラグメントの移動先は現在のドキュメント内です。",
+          "explain": "別ドキュメントへの移動先にはドキュメントパスが必要です。"
+        },
+        {
+          "label": "../runbooks/router.html を使い、両方のマウント環境で確認する。",
+          "verdict": "best",
+          "outcome": "どちらのデプロイでもリンクはリンク元ページを基準に解決されます。",
+          "explain": "ルート相対の /ops パスでは /portal/ のマウントを考慮しません。",
+          "next": "fragment"
+        }
+      ]
+    },
+    "fragment": {
+      "prompt": "移動先は読み込まれますが、ジャンプ先が時々違います。マークアップにはrollback IDの要素が2つあります。保守担当者は何をすべきですか？",
+      "choices": [
+        {
+          "label": "リンクテキストだけを変更し、両方のIDはそのまま残す。",
+          "verdict": "avoid",
+          "outcome": "移動先の重複による曖昧さは残ります。",
+          "explain": "表示されるリンクの目的を直しても、移動先の識別子は直りません。"
+        },
+        {
+          "label": "rollback IDを1つだけにし、参照元のフラグメントを更新してデプロイ後に再テストする。",
+          "verdict": "best",
+          "outcome": "デプロイ済みドキュメント内でフラグメントの移動先が1つに定まります。",
+          "explain": "IDは一意である必要があります。有効なURLでも重複した移動先は選べません。"
+        },
+        {
+          "label": "目次に #rollback へのリンクをもう1つ追加する。",
+          "verdict": "avoid",
+          "outcome": "リンクを増やしても重複した識別子を参照します。",
+          "explain": "移動先とその参照を一緒に修正します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **`href` と `src` を同じように使う。** リンクはナビゲーションに `href` を使い、画像要素は画像リソースの指定に `src` を使います。
 - **曖昧なリンクテキストを使う。** 文脈から切り離されても分かるように、手順、セクション、移動先の名前を示してください。
 - **移動先のないフラグメントを書く。** フラグメントを一意な移動先の `id` と一致させ、編集後に再確認してください。
 - **ルート相対URLがどのデプロイ環境でも機能すると想定する。** プレフィックスディレクトリを含め、実際のベースパスでサイトをテストしてください。
 - **有用な画像に代替テキストを設定しない。** 関連する情報を説明し、複雑な図には近くに詳しい説明を追加してください。
 - **代替テキストに無関係な視覚的詳細を詰め込む。** 文脈に沿って機能や重要な情報を示し、装飾には空の代替テキストを使ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 指定された移動先に応じて、絶対URL、相対URL、フラグメントURLを選ぶ。
 - アンカーリンクを、一致する一意の `id` を持つ要素に接続する。
 - `a` 要素によるナビゲーションと、`img` 要素による埋め込みを区別する。
 - 画像が情報提供、装飾、機能のどれに当たるかに応じて代替テキストを選ぶ。
 - `picture` が画像ソースの選択肢をどのように提供するか、またそれが `img` の代わりにならない理由を説明する。
+:::
 
 ## まとめ
 

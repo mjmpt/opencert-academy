@@ -1,14 +1,44 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-019
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.2
+lang: ja
 title: リクエストをルーティングし、アセットを配信し、EJSフォームをレンダリングする
 summary: 静的ファイルを配信し、EJSフォームをレンダリングし、送信された値を検証して、有用なレスポンスを返す小規模なExpressリクエストフローを構築します。
+origin: ai-draft
+sources:
+- url: https://expressjs.com/en/guide/routing/
+  title: Routing (Express)
+  checked: '2026-12-13'
+  expect:
+  - app.get()
+  - app.post
+- url: https://expressjs.com/en/starter/static-files/
+  title: Serving static files in Express
+  checked: '2026-12-13'
+  expect:
+  - express.static
+  - root directory
+- url: https://expressjs.com/en/guide/using-template-engines/
+  title: Using template engines with Express
+  checked: '2026-12-13'
+  expect:
+  - view engine
+  - res.render()
+- url: https://expressjs.com/en/guide/using-middleware/
+  title: Using middleware (Express)
+  checked: '2026-12-13'
+  expect:
+  - request-response cycle
+  - call next()
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小規模な修理会社では、技術者が機器の問題を報告できる社内ページが必要です。現在のページは静的なHTMLファイルなので、閉じると報告内容が失われます。ここでは、ページのアセットを配信し、EJSからフォームを表示し、検証済みのPOSTリクエストを受け付けるシンプルなExpressフローを構築します。
+:::
 
 ## 知っておくべきこと
 
@@ -127,22 +157,30 @@ app.listen(3000);
 | 送信されたフィールドを処理する | POSTルートとボディーパーサー | ハンドラーが解析済みの値を検証してレスポンスを選択する |
 | リクエストを別のハンドラーに渡す | `next()` | 後続のミドルウェアまたはルートコールバックに処理を続けさせる |
 
-## よくある落とし穴
+### 診断例: POSTルートがbody parserより先に実行される
 
+技術者が有効なURL-encodedレポートを送信しますが、POSTハンドラーは`assetTag`、`summary`、`priority`がないものとして扱い、ステータス400を返します。解析済みのbodyを受け取れば、ルートのロジックは型と値を正しく検証します。Expressの登録順を確認してください。POSTルートが`express.urlencoded({ extended: false })`より前に登録されていると、そのリクエストでは先にparserが実行されません。`req.body`を読むルートより前にbody parserを移動し、有効な送信と無効な送信を再試験します。無効なケースで安全なエラー付きフォームが返り、有効なケースが受理レスポンスに到達することを確認します。ブラウザーのフォームに`required`フィールドがあるからといって、サーバー側の検証を削除しないでください。
+
+:::predict 有効なURL-encoded POSTが`/reports`に到達しますが、ハンドラーはフィールドがないと見なし400を返します。解析済みオブジェクトなら型チェックは通ります。どのmiddlewareの証拠を確認しますか?
+`express.urlencoded({ extended: false })`がPOSTルートより前に登録されているか確認します。Expressは登録順にmiddlewareを処理するため、ハンドラーが`req.body`を読む前に解析が必要です。サーバー側の許可リストと文字数チェックを残したまま、有効と無効の送信を再試験してください。
+:::
+
+:::warning よくある落とし穴
 - **パーサーを設定する前に`req.body`を読み取る。** POSTルートより前に`express.urlencoded`を登録します。
 - **ブラウザーの検証を信頼する。** 必須項目、型、長さ、許可値をサーバー側でも確認します。
 - **予想外のパスに静的ファイルをマウントする。** 公開URLをテストし、実際のディレクトリ名がURLに含まれない場合があることを覚えておきます。
 - **送信テキストにテンプレートの生出力を使う。** リクエスト由来の値には、エスケープ付きのEJS出力を使います。
 - **レスポンスも`next()`もないままハンドラーを終える。** ハンドラー内のすべての処理経路で、処理を完了するか制御を引き渡す必要があります。
 - **フィールドを確認する前に成功を表示する。** まず検証し、その後で受理したリクエストを保存または確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - GETルートとPOSTルートを、それぞれ意図されたリクエスト操作に対応付ける。
 - URLエンコードされたボディーの解析が必要な場面と、その設定場所を特定する。
 - 静的アセットの配信と動的なEJSビューを区別する。
 - 順序付けられたミドルウェアとルートハンドラーを通るリクエストを追跡する。
 - 信頼できないフォーム値にはサーバー側の検証を選ぶ。
+:::
 
 ## まとめ
 

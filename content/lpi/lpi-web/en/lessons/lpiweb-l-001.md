@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional library network asks its small web team to add opening hours to a service directory. The team has an existing JavaScript application, one staging environment, and a short maintenance window. The change needs to be understandable to the next support engineer and easy to back out if the directory displays incorrect hours.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,26 @@ The reviewer compares the change with the requirement. They confirm that the sch
 
 A concise handoff might record: “Added weekday schedule display to branch pages. Verified populated and missing schedules in the component tests and staging browser. No data migration. Rollback is the prior application release.” This is more useful than recording only “fixed directory,” because the next operator can see what was checked and what the release affects.
 
-## Common pitfalls
+:::predict Staging shows the approved weekday schedule and the missing-data fallback, but the live directory still shows yesterday’s hours after deployment. What does this evidence establish, and what should the team check next?
 
+**Answer:** The component behavior passed in staging, but production behavior is still wrong. Check the deployed release and production data/configuration for the branch page, then verify the live result before closing the change.
+:::
+
+:::warning Common pitfalls
 - **Starting with a preferred language instead of the requirement.** First identify behavior, runtime constraints, and the team that will maintain the change.
 - **Treating an editor as a test environment.** Editing without executing leaves syntax and integration errors undiscovered.
 - **Assuming browser JavaScript and Node.js expose identical APIs.** Check which environment executes the code and use its documented interfaces.
 - **Adding a dependency for a small task without review.** Consider maintenance, security updates, and project conventions before introducing another package.
 - **Testing only the happy path.** Include missing or malformed data when the requirement defines how those cases should appear.
 - **Calling local success a production check.** Verify the deployed page and its real configuration after release.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish source editor, runtime, browser, test runner, and version control roles.
 - Choose a language and runtime based on task, environment, and maintenance constraints.
 - Describe an iterative workflow from requirement through release feedback.
 - Explain why a local check and a production check answer different questions.
+:::
 
 ## Summary
 

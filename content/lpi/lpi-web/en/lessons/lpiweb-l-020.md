@@ -35,9 +35,9 @@ sources:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A community workshop has a Node.js page for tracking loaner laptops. Staff need to create a record, list open devices, update a return date, and remove a duplicate entry. A recent bug report shows that a search value containing SQL syntax changed the query, so the team is replacing string-built SQL with prepared statements.
+:::
 
 ## What you need to know
 
@@ -140,22 +140,90 @@ Test the data layer with values that include apostrophes and SQL punctuation. A 
 | Remove a row | `DELETE FROM ... WHERE id = ?` | Authorize first and target a unique row |
 | Choose a column name | SQL identifier | Map user choice to a fixed allowlist, do not bind it |
 
-## Common pitfalls
+### Worked diagnostic: a bound value cannot repair a missing row predicate
 
+The workshop prepares `UPDATE loans SET returned_on = ? WHERE id = ?` and calls it with a date and a loan identifier. A separate write statement is prepared as `DELETE FROM loans WHERE id = ?`. Both keep changing values separate from SQL text, but parameterization alone does not prove the target row is correct. If an update reports zero changed rows, the supplied identifier may not exist; the route should report not found rather than claiming success. Before a delete, verify authorization and the selected unique identifier. Test a valid row, an unknown row ID, and a text value containing SQL punctuation in a field. The punctuation should remain data, while the `WHERE` condition should still limit the write to the intended row.
+
+:::predict A prepared update binds a date and ID and reports zero changed rows. A request still receives a success message. What should the route verify before reporting the update as complete?
+Inspect the database change count and treat zero affected rows as an unmatched identifier, then return a not-found outcome. Binding protects SQL structure but does not confirm that a row matched or that the caller may modify it. Keep the precise `WHERE id = ?` predicate and authorize before writing.
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-020-bind-sql-values-and-check-row-result",
+  "type": "branch",
+  "title": "Bind SQL values and check the row result",
+  "prompt": "Keep request data separate from SQL and verify the target row outcome.",
+  "trademark": "Illustrative Node.js and SQLite exercise based on documented APIs.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A search field can contain `O'Neil` or SQL punctuation. Which query form keeps the search value from changing the SQL structure?",
+      "choices": [
+        {
+          "label": "Concatenate the submitted text into the SQL string after replacing apostrophes.",
+          "verdict": "avoid",
+          "outcome": "Manual escaping is fragile and leaves query structure dependent on input.",
+          "explain": "Use the database driver's parameter binding."
+        },
+        {
+          "label": "Bind the table name as a placeholder and concatenate the borrower value.",
+          "verdict": "avoid",
+          "outcome": "Placeholders bind values, not table identifiers, and the user value remains unsafe.",
+          "explain": "Keep identifiers fixed and bind every changing value."
+        },
+        {
+          "label": "Prepare `SELECT id, borrower FROM loans WHERE borrower = ?` and bind the submitted value.",
+          "verdict": "best",
+          "outcome": "The value is passed separately and SQLite treats it as data.",
+          "explain": "A placeholder represents a value, not SQL syntax.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "An update uses `UPDATE loans SET returned_on = ? WHERE id = ?` and returns zero changes for ID 99. What should the route report?",
+      "choices": [
+        {
+          "label": "Return success because the statement executed without a SQL error.",
+          "verdict": "avoid",
+          "outcome": "Execution success does not mean a row matched the identifier.",
+          "explain": "Inspect the change count before claiming the record was updated."
+        },
+        {
+          "label": "Return a not-found outcome and retain authorization and date validation checks.",
+          "verdict": "best",
+          "outcome": "The response matches the absence of a target row while preserving other safeguards.",
+          "explain": "A precise predicate and a zero-row result are meaningful evidence."
+        },
+        {
+          "label": "Retry the same write without the `WHERE` clause.",
+          "verdict": "avoid",
+          "outcome": "Removing the predicate could update every loan in the table.",
+          "explain": "Never broaden a write to hide an unmatched identifier."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Concatenating a search term into SQL.** Prepare the SQL and bind the term as a value.
 - **Forgetting `WHERE` on a write.** Review update and delete statements for a predicate before execution.
 - **Using `= NULL`.** Use `IS NULL` or `IS NOT NULL` for null checks.
 - **Assuming parameter binding validates business data.** Validate required fields, formats, and allowed values separately.
 - **Binding a table or column name.** Parameters are for values; select identifiers from fixed application choices.
 - **Ignoring a zero-row result.** Report that the requested identifier did not match a record.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the SQL statement used to create, read, update, and delete one table's rows.
 - Explain why prepared statements are used for values from a request.
 - Choose a `WHERE` predicate that limits an update or delete to the intended row.
 - Recognize primary keys and basic constraints as protections for row identity and required data.
 - Distinguish input validation from SQL parameter binding.
+:::
 
 ## Summary
 

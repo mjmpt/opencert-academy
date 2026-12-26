@@ -1,13 +1,50 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-014
+exam: lpi-web
+objective_ids:
+- lpi-web-034.1
+lang: ja
 title: リリース確認中にブラウザーのJavaScriptを実行して調査する
 summary: インラインスクリプトと外部スクリプトを選択し、JavaScriptの基本的な文を理解して、ブラウザーのコンソールで実行状況を診断する。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Introduction
+  title: Introduction to JavaScript (MDN)
+  checked: '2026-12-13'
+  expect:
+  - JavaScript is a cross-platform, object-oriented scripting language used to make webpages interactive
+  - overview about the JavaScript language and its objects
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+  title: Grammar and types (MDN)
+  checked: '2026-12-13'
+  expect:
+  - case-sensitive
+  - semicolon
+- url: https://developer.mozilla.org/en-US/docs/Web/API/console
+  title: console (MDN)
+  checked: '2026-12-13'
+  expect:
+  - debugging console
+  - console.log
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script
+  title: The script element (MDN)
+  checked: '2026-12-13'
+  expect:
+  - JavaScript code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: 1.0 (objectives version 1.0.0)
 ---
 
-## シナリオ
+:::brief シナリオ
 医療用品を扱う小規模な販売業者が、注文照会ページのリリースを準備しています。ページは読み込まれますが、配送状況が表示されません。また、あるブラウザーでは構文エラーが報告され、別のブラウザーではスクリプトの取得に失敗します。サポートエンジニアは、コードが正しく埋め込まれているか、ブラウザーが外部ファイルを取得したか、JavaScriptランタイムが何を報告しているかを繰り返し確認できる方法を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -91,22 +128,85 @@ showStatus("ORD-4183", "");
 
 コンソールでは、ページが持つ権限でコマンドを実行できます。本番環境のセッションに、信頼できないソースのコードを貼り付けないでください。通常の診断では、アプリケーションのソースとブラウザーの開発者ツールを使って動作を調べます。コンソールのメッセージはスクリーンショットやサポート記録に含まれることがあるため、認証情報、個人情報、機密性の高い注文データをログに出さないでください。
 
-## よくある落とし穴
+:::predict 根拠: ページは表示され、Networkでは `order-status.js` が200を返していますが、Consoleは12行目の構文エラーを示し、起動メッセージはありません。次に行う診断と、後回しにする作業は何ですか？
+回答: 報告された行と前後の区切り記号を調べ、ファイル内の構文エラーを修正して再読み込みします。スクリプトが解析されて実行されるまでは、実行時の値の調査を後回しにします。
+:::
 
+```oca-lab
+{
+  "id": "lpiweb-l-014-script-triage",
+  "type": "branch",
+  "title": "スクリプトの読み込み失敗と解析失敗を切り分ける",
+  "prompt": "ブラウザーに表示された根拠を順番に追います。後続の動作を調べる前に、最初の失敗を修正してください。",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "Networkでは /assets/order-status.js が404を返し、Consoleに起動メッセージがありません。エンジニアが最初に調べることは何ですか？",
+      "choices": [
+        {
+          "label": "ページに状態が表示されないため、関数の条件を変更する。",
+          "verdict": "avoid",
+          "outcome": "関数自体が読み込まれていない可能性があります。",
+          "explain": "実行時の値を考える前にリクエスト失敗を解決します。"
+        },
+        {
+          "label": "参照パスまたはデプロイ済みファイルを修正し、再読み込みして成功応答を確認する。",
+          "verdict": "best",
+          "outcome": "解析や実行を診断する前に、ブラウザーがソースを取得できるようになります。",
+          "explain": "取得できていないファイルがソースの構文エラーを起こすことはありません。",
+          "next": "parse"
+        },
+        {
+          "label": "関数をConsoleにコピーして実行し、リリースは修正済みと判断する。",
+          "verdict": "avoid",
+          "outcome": "再読み込みでConsole上の変更は消え、壊れたソースパスも残ります。",
+          "explain": "Consoleでの一時実行はデプロイ済みファイルを更新しません。"
+        }
+      ]
+    },
+    "parse": {
+      "prompt": "パス修正後、Networkは200を返しますが、Consoleは起動ログより前の12行目に予期しない ')' があると報告します。次に何をしますか？",
+      "choices": [
+        {
+          "label": "12行目と前後の区切り記号を調べ、ソースファイルを修正してから再読み込みし、後続エラーを確認する。",
+          "verdict": "best",
+          "outcome": "ブラウザーがファイルを解析して実行に進めるようになります。",
+          "explain": "実行時の動作を調べる前に、最初の解析失敗を修正します。"
+        },
+        {
+          "label": "リクエストは成功し12行目で解析が止まっていても、deferをもう一度追加する。",
+          "verdict": "avoid",
+          "outcome": "読み込み順を変えても無効なトークンは直りません。",
+          "explain": "実行タイミングとソース構文は別の診断層です。"
+        },
+        {
+          "label": "HTTP応答が200なので、構文エラーを無視する。",
+          "verdict": "avoid",
+          "outcome": "スクリプトの文は依然として実行できません。",
+          "explain": "リソースの取得成功は、JavaScriptの構文が有効であることを意味しません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **ページが正常に読み込まれれば、すべてのスクリプトが実行されたと思い込む。** スクリプトのリクエストとレスポンスを個別に調べます。
 - **間違った環境をデバッグする。** ブラウザーのコードはNode.jsにないブラウザーAPIに依存することがあり、サーバーコードでは`window`または`document`を利用できない場合があります。
 - **コンソールをソースエディターとして使う。** コンソールでの変更は一時的です。修正をソースファイルに反映し、再読み込みして確認します。
 - **名前の大文字と小文字を無視する。** JavaScriptの識別子では大文字と小文字が区別されるため、綴りと大文字小文字を完全に一致させる必要があります。
 - **最初のエラーだけを読む。** 解析エラーによって、それ以降の文が実行されなくなることがあります。最初のエラーを修正して再読み込みし、残りのメッセージを調べます。
 - **機密データをログに出す。** 診断出力はスクリーンショットやサポート記録に保存されることがあります。障害の再現に必要な値だけをログに出します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - HTMLページ内のインラインJavaScriptと外部JavaScriptの違いを見分ける。
 - `src`、`defer`、`type="module"`の基本的な目的を理解する。
 - 簡単な宣言、式、関数呼び出し、条件文を読み取る。
 - ブラウザーのコンソールを使って出力を調べ、報告されたランタイムエラーまたは構文エラーを特定する。
 - スクリプトの読み込み失敗と構文エラーまたはランタイムエラーを区別する。
+:::
 
 ## まとめ
 

@@ -1,13 +1,51 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-013
+exam: lpi-web
+objective_ids:
+- lpi-web-033.4
+lang: ja
 title: CSSレイアウトルールで混み合ったサービスダッシュボードを診断する
 summary: ボックスモデル、通常フロー、配置、メディアクエリを使って、狭い画面で表示が切れるダッシュボードを修正します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction
+  title: Introduction to the CSS box model (MDN)
+  checked: '2026-12-13'
+  expect:
+  - content area
+  - padding area
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/position
+  title: position (MDN)
+  checked: '2026-12-13'
+  expect:
+  - positioned according to the normal flow
+  - nearest positioned ancestor
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_flow_layout/Flow_layout_and_overflow
+  title: Flow layout and overflow (MDN)
+  checked: '2026-12-13'
+  expect:
+  - normal flow
+  - overflow
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using
+  title: Using media queries (MDN)
+  checked: '2026-12-13'
+  expect:
+  - media query
+  - viewport
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: 1.0 (objectives version 1.0.0)
 ---
 
-## シナリオ
+:::brief シナリオ
 地域の公益事業者のサポートチームは、壁面ディスプレイと現場技術者が携帯するスマートフォンの両方で、インシデントダッシュボードを開きます。新しいステータスバッジがチケットのテキストに重なり、チケットカードはスマートフォンのビューポートより幅広くなっています。Web管理者は、どの寸法がボックスモデルによるものか、どの要素が文書フロー内にとどまるか、レスポンシブルールでレイアウトを変更すべき箇所はどこかを特定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -98,22 +136,26 @@ summary: ボックスモデル、通常フロー、配置、メディアクエ�
 
 修正をリリースする前に、広いデスクトップサイズ、狭いモバイルサイズ、中間の幅でページの表示を比較します。固定の高さやオーバーレイでフォーカス中のコントロールが隠れることがあるため、キーボードフォーカスとズームを確認してください。長い識別子や複数行の概要を含む実際のチケットテキストを使います。ページ全体に水平スクロールバーが表示されないこと、意図したスクロール領域が明確であることを確認してください。後で報告があった場合に再現できるよう、確認に使ったビューポートとブラウザーを変更記録に残してください。
 
-## よくある落とし穴
+:::predict 根拠: チケットカードは `content-box` と固定幅、パディングを使っています。バッジはページを基準に絶対配置され、長いインシデントIDによってグリッドがスマートフォンの幅を超えます。タイトルを隠さず原因に対処するレイアウト変更は何ですか？
+回答: `border-box` でサイズ計算を予測しやすくし、`minmax(0, 1fr)` と `min-width: 0` でトラックとカードが縮めるようにします。バッジはカードを基準に配置し、タイトル用の余白を確保するか、バッジを通常フローに戻します。
+:::
 
+:::warning よくある落とし穴
 - **幅を見直さずにパディングを追加する。** `content-box`では、パディングを追加すると外側の幅が広がります。宣言した寸法にパディングと境界線を含める場合は、`border-box`を使ってください。
 - **位置オフセットをレイアウト修正として扱う。** オフセットすると、周囲のフローを変えずに描画されたコンテンツを動かせます。その要素に通常フローを使うべきか、グリッド内に専用の空間を割り当てるべきかを確認してください。
 - **絶対配置する子要素の基準を誤る。** 絶対配置の要素は包含ブロックを基準にします。通常は最も近い位置指定済みの祖先要素です。その祖先要素を意図的に設定し、範囲を確認してください。
 - **スクロールバーを消すためにオーバーフローを隠す。** 切り取りによって、識別子、コントロール、フォーカスインジケーターが見えなくなることがあります。まず、サイズが大きすぎる子要素を見つけるか、レイアウトを調整してください。
 - **デバイス名でブレークポイントを選ぶ。** 特定のスマートフォンの名称では、このコンテンツが収まらなくなる幅はわかりません。実際のダッシュボードを複数の幅で試してください。
 - **チケットを1件だけ試す。** 短いサンプルコンテンツではわからない最小サイズ設定や折り返しの不具合が、長いテキストや翻訳ラベルによって明らかになります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ボックスの描画サイズを計算するときに、コンテンツ、パディング、境界線、マージンを区別する。
 - `content-box`と`border-box`が宣言した寸法にどう影響するか説明する。
 - 一般的な`position`の値を使ったとき、要素が通常フローにとどまるかどうかを特定する。
 - 絶対配置された要素をどの包含ブロックが基準にするか予測する。
 - 利用可能なビューポートの空間に合わせて列数や幅を調整するレスポンシブ技法を選ぶ。
+:::
 
 ## まとめ
 

@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small hosting provider is replacing a spreadsheet used during planned maintenance. The spreadsheet mixes server names, availability flags, port numbers, and notes in loosely structured cells. A web page will display the records and calculate how many systems are ready for a change window. The developer needs predictable JavaScript values so that a displayed count is not accidentally concatenated with text and a missing note is not confused with an intentional blank.
+:::
 
 ## What you need to know
 
@@ -120,22 +120,30 @@ The final lines make two different display decisions. A template literal creates
 
 When a record is updated, decide whether to mutate the existing object or build a replacement. Either can work in a small script, but predictable changes are easier to inspect when one operation updates one field. Avoid changing a collection in several unrelated places. A function can centralize a conversion or validation rule, reducing the chance that one form path accepts a value another rejects.
 
-## Common pitfalls
+### Worked diagnostic: a text value changes the count display
 
+The maintenance page has two host records, one ready host, and a text limit of `"2"`. The status shows `Ready: 1 of 2`, while a later sum using `readyCount + rawLimit` produces `"12"`. The evidence points to two representations: the record's readiness is a Boolean, and the form limit is a String until converted. Convert the complete limit with `Number`, reject non-finite or non-integral values for a whole-count field, and keep the display template explicit. Also inspect `note`: the first record stores `null`, whereas a misspelled property would yield `undefined`. Do not collapse those states in the data model just because the user interface eventually renders both as blank.
+
+:::predict Two hosts contain one Boolean `ready: true`; the form supplies the text `"2"`. `readyCount + rawLimit` displays `"12"`, but the intended arithmetic is 3. What should be checked and converted?
+Confirm that the limit contract is a whole-number count, convert the full text with `Number`, and validate it with `Number.isFinite` and `Number.isInteger` before addition. Keep readiness as a Boolean and use a template literal for display. The concatenated result shows that the raw form value remained a string.
+:::
+
+:::warning Common pitfalls
 - **Using `+` with an unconverted form value.** The result may be concatenated text. Convert deliberately, then validate the numeric result.
 - **Assuming `const` makes an array immutable.** It only fixes the binding. Use an immutable update pattern if the surrounding application requires one.
 - **Using a truthiness test for a value where zero is valid.** Compare against the intended condition explicitly.
 - **Treating `null` and `undefined` as interchangeable.** Decide whether the value is intentionally empty or missing due to an absent property.
 - **Using `for...in` to read array entries.** It yields property names. Use `for...of` for the values.
 - **Keeping associated fields in separate arrays.** Store each record as an object inside one array so indexes cannot become misaligned.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish primitive values from object values and select a suitable type for a field.
 - Explain what `const` protects and what it does not protect.
 - Recognize when conversion is required before arithmetic or comparison.
 - Choose arrays for ordered collections and objects for named properties.
 - Predict the behavior of strict comparisons, indexes, and basic array iteration.
+:::
 
 ## Summary
 

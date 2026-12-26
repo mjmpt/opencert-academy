@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A community health organization launches a new clinic information page. Accented names display incorrectly on one workstation, the browser tab says “Untitled,” and mobile visitors must zoom out to read the page. The developer asks you to review the document shell before the team adds navigation and styling.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,27 @@ Next, review the document tree. The doctype precedes the root element. The `head
 
 Finally, validate the markup and inspect the page at a narrow width. A validator can report misplaced elements, malformed attributes, or missing required structure. Browser developer tools let you inspect the parsed DOM and computed viewport. If the mobile view is still too wide, look for fixed-width content or oversized resources. Do not remove the viewport declaration to mask a layout defect; fix the layout that causes horizontal overflow.
 
-## Common pitfalls
+:::predict The file bytes are saved as Windows-1252, but the document declares `<meta charset="utf-8">`; names with accents appear corrupted. What should the developer verify before changing the markup?
 
+**Answer:** Verify the saved byte encoding and the transport metadata. The declaration must match the bytes; changing only the declaration cannot convert a file saved using another encoding.
+:::
+
+:::warning Common pitfalls
 - **Putting visible content in `head`.** Keep page text and headings in `body`; reserve `head` for metadata and resource declarations.
 - **Assuming the charset declaration converts the file.** Save the source using the declared encoding and check transport metadata if characters still fail.
 - **Leaving out `lang`.** Set the primary language on the root so tools can interpret the text appropriately.
 - **Using a generic or empty title.** Give each document a concise title that distinguishes it in tabs and bookmarks.
 - **Treating viewport metadata as responsive CSS.** It establishes the viewport; layout rules and flexible content still need to adapt.
 - **Trusting browser repair.** Validate the source because malformed nesting may be silently rearranged during parsing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize the doctype, root, head, and body and explain their distinct roles.
 - Place character encoding, title, viewport, and other metadata in the head.
 - Explain why the declared encoding and saved file encoding must agree.
 - Use `lang` to identify a document's primary language.
 - Distinguish the browser title from the visible heading and viewport metadata from responsive styling.
+:::
 
 ## Summary
 

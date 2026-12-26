@@ -1,14 +1,42 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-004
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.2
+lang: ja
 title: レンダリング、API、永続化の役割を決める
 summary: 小規模なビジネスアプリケーションについて、サーバーサイドレンダリングのページ、ブラウザーからのAPI更新、永続化の選択肢を比較します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
+  title: Introduction to the server side (MDN)
+  checked: '2026-12-13'
+  expect:
+  - dynamically construct and return HTML
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction
+  title: Introduction to web APIs (MDN)
+  checked: '2026-12-13'
+  expect:
+  - fetch data from the server to update small sections of a webpage
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Client-side_storage
+  title: Client-side storage (MDN)
+  checked: '2026-12-13'
+  expect:
+  - often client-side and server-side storage are used together
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小規模な機器レンタル会社が、スプレッドシートとメールによる業務フローを、ブラウザーで利用する予約システムに置き換えようとしています。スタッフは、利用可能な機器を閲覧し、予約リクエストを送信し、更新された確認内容を確認する必要があります。オーナーは、すべてのページをサーバーで生成すべきか、JavaScriptでAPIを呼び出すべきか、ブラウザーに予約データを保持できるかを尋ねています。
+:::
 
 ## 知っておくべきこと
 
@@ -73,21 +101,86 @@ Browser -> replace the availability list and show its status
 
 リリース前に、チームは通常のページ経由と直接APIリクエストの両方で同じ操作をテストします。これにより、サーバーが画面上のフォームとは独立して検証と認可を適用することを確認できます。また、データベースのレコードが見つからない場合と、データベース接続を利用できない場合もテストします。こうしたケースでは、認証情報や内部のクエリ詳細をブラウザーに公開せず、明確なエラーを返すべきです。
 
-## よくある落とし穴
+:::predict 予約ページはJavaScriptで日付を検証しますが、サーバーは送信された機材と日付を検証し直さずに保存します。ユーザーがAPIへ直接リクエストを送ると、どのようなリスクが残りますか。
 
+**回答:** ブラウザー側の検証は回避できるため、無効な日付や権限のない機材が保存処理に届く可能性があります。すべてのリクエストで、サーバーが日付範囲、呼び出し元の権限、空き状況を検証します。
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-004-server-authority-reservations",
+  "type": "branch",
+  "title": "予約の判断をサーバーに任せる",
+  "prompt": "共有予約レコードを保護する境界と、その後の確認を選びます。",
+  "trademark": "LPI Webの学習用に作成した例題です。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ブラウザーは確定済みの予約をlocal storageに保存し、予約済みの日付を画面上で非表示にします。しかし直接APIリクエストを送ると、既存予約と重なる日付を送信できます。チームが最初に変更すべき点は何ですか。",
+      "choices": [
+        {
+          "label": "JavaScriptの確認を増やし、予約をlocal storageだけに保存する。",
+          "verdict": "avoid",
+          "outcome": "呼び出し元はスクリプトを回避でき、他のスタッフも共有された正本レコードを参照できません。",
+          "explain": "local storageは設定や一時状態に適していますが、共有業務レコードには適しません。"
+        },
+        {
+          "label": "共有データベースに保存する前に、サーバーで呼び出し元、日付範囲、空き状況を検証する。",
+          "verdict": "best",
+          "outcome": "画面上のフォームを経由しないリクエストでも、正本となるレコードを保護できます。",
+          "explain": "クライアント側の確認は使いやすさに役立ちますが、すべてのリクエストで業務ルールを強制するのはサーバーです。",
+          "next": "second"
+        },
+        {
+          "label": "競合を解決できるよう、すべての予約行をブラウザーに返す。",
+          "verdict": "avoid",
+          "outcome": "不要なレコードを露出させ、アクセス制御が必要な判断を信頼できないクライアントに移してしまいます。",
+          "explain": "許可されたデータだけを返し、競合確認はサーバーで行います。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "サーバーは重複する日付を拒否し、確定予約を一元的に保存するようになりました。所有者は同じ端末で一覧の密度設定も保持したいと考えています。この設定はどこに置くべきですか。",
+      "choices": [
+        {
+          "label": "予約項目であるかのように、予約テーブルへ保存する。",
+          "verdict": "avoid",
+          "outcome": "表示設定と予約データが混在し、他のスタッフの表示にも影響する可能性があります。",
+          "explain": "端末内の表示設定を共有レコードのモデルから分離します。"
+        },
+        {
+          "label": "サーバーが検証せず信頼する隠しフォームフィールドに保存する。",
+          "verdict": "avoid",
+          "outcome": "隠しフィールドもクライアントが制御できるため、信頼できる保存や認可にはなりません。",
+          "explain": "ブラウザーから送られる値はすべて信頼できない入力として扱います。"
+        },
+        {
+          "label": "端末内の表示設定であり予約の正当性を決めないため、ブラウザーのストレージに保存する。",
+          "verdict": "best",
+          "outcome": "確定予約の共有元はサーバーデータベースのままにし、設定だけを端末に保持できます。",
+          "explain": "誰が共有し、何を信頼する必要があるかに応じて、UI設定と業務状態を分けます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **クライアント側の検証を強制措置として扱う。** サーバー側で検証と認可を繰り返す。
 - **ブラウザーストレージを予約台帳に使う。** 共有するビジネスレコードはサーバーに保存する。
 - **データベースの全フィールドをAPIから返す。** インターフェースに必要な情報だけを含む応答を定義する。
 - **初期ページが正常に表示されればAPI呼び出しも動作すると想定する。** 後続のネットワークリクエストは個別に監視し、処理する。
 - **エラー状態を用意せずに非同期更新を追加する。** 読み込み中、データなし、失敗の各状態を明確に表示する。
 - **運用上の理由なく多層設計を選ぶ。** 境界を明確にするところから始め、要件に応じてコンポーネントを追加する。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ブラウザーのプレゼンテーション上の責任と、サーバー側の検証およびビジネスロジックを区別する。
 - サーバーサイドレンダリングのHTMLと、ブラウザーからAPIにリクエストする方式を比較する。
 - 共有レコードにデータベースを使い、限定的なローカル状態にブラウザーストレージを使う理由を説明する。
 - Node.js、Express、HTML、JavaScript、SQLiteのアーキテクチャ上の役割を識別する。
+:::
 
 ## まとめ
 

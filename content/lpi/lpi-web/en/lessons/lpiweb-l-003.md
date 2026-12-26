@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional parts distributor reports that its catalogue page loads, but searching for a part returns an empty result. The browser has downloaded HTML, CSS, and JavaScript successfully. The support analyst needs to separate a browser rendering problem from an application or database problem before escalating the ticket.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,26 @@ The exact route and database syntax depend on the application. The useful operat
 
 The team also tests the page with a known part number and a term with no matches. Those cases verify both a populated response and the expected empty state. A single successful query does not validate authorization or all search behavior. In a real change, use a test account and a safe environment when possible, and keep production investigation read-only unless an approved change is needed.
 
-## Common pitfalls
+:::predict The HTML, CSS, and JavaScript requests return successfully. The search request returns an empty JSON array, while a read-only database check finds part `AX-410`; the application log shows an active-region filter. Which boundary owns the likely defect?
 
+**Answer:** The application query or its region mapping is the likely boundary. The browser received a valid empty response and the database contains the row, so review the application’s filter and verify the permitted result through the normal route.
+:::
+
+:::warning Common pitfalls
 - **Treating a loaded page as proof that the whole application works.** Check the separate API or form request that performs the failing action.
 - **Calling every component “the server.”** Distinguish the HTTP server, application code, and database when assigning the investigation.
 - **Assuming the API is the database.** The API is an application interface and may use a database, another service, or fixed data.
 - **Trusting browser-provided values.** Validate and authorize values on the server before querying or changing records.
 - **Exposing database access to browser code.** Keep credentials and data access behind application controls.
 - **Changing production data to test a suspected issue.** Begin with request evidence and read-only checks, then use an approved change process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a browser request through HTTP handling and application processing.
 - Distinguish static file delivery from dynamically generated content.
 - Explain how application code uses a database without making the browser a direct database client.
 - Identify whether a problem belongs to browser behavior, request routing, application logic, or stored data.
+:::
 
 ## Summary
 

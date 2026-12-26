@@ -37,9 +37,9 @@ sources:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small repair company needs an internal page where technicians can submit equipment issues. The current page is a static HTML file, so reports disappear when it is closed. You will build a simple Express flow that serves the page assets, displays a form from EJS, and accepts a validated POST request.
+:::
 
 ## What you need to know
 
@@ -158,22 +158,30 @@ For a larger application, move related endpoints into an Express Router and moun
 | Process submitted fields | POST route plus body parser | Handler validates parsed values and chooses a response |
 | Pass request to another handler | `next()` | Later middleware or route callback continues |
 
-## Common pitfalls
+### Worked diagnostic: the POST route runs before body parsing
 
+A technician submits a valid URL-encoded report, but the POST handler treats `assetTag`, `summary`, and `priority` as missing and returns status 400. The route logic validates types and values correctly when it receives a parsed body. Inspect the Express registration order: if the POST route was registered before `express.urlencoded({ extended: false })`, the parser does not run first for that request. Move the body parser before routes that read `req.body`, then repeat one valid and one invalid submission. Confirm that the invalid case still returns the form with a safe error and that a valid case reaches the accepted response. Do not remove server-side validation just because the browser form has `required` fields.
+
+:::predict A valid URL-encoded POST reaches `/reports`, but the handler sees missing fields and returns 400. Its type checks pass with a parsed object. Which middleware evidence should be checked?
+Check whether `express.urlencoded({ extended: false })` is registered before the POST route. Express processes middleware in registration order, and parsing is required before the handler reads `req.body`. Retest valid and invalid submissions while retaining the server-side allowlist and length checks.
+:::
+
+:::warning Common pitfalls
 - **Reading `req.body` before installing a parser.** Register `express.urlencoded` before the POST route.
 - **Trusting browser validation.** Repeat required, type, length, and allowed-value checks on the server.
 - **Mounting static files at an unexpected path.** Test the public URL and remember that the physical directory name may not appear in it.
 - **Using raw template output for submitted text.** Use escaped EJS output for values that came from a request.
 - **Leaving a handler without a response or `next()`.** Every path through the handler must finish or hand off control.
 - **Rendering success before checking the fields.** Validate first, then persist or confirm the accepted request.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match GET and POST routes to their intended request actions.
 - Identify when URL-encoded body parsing is needed and where it belongs.
 - Distinguish static asset delivery from a dynamic EJS view.
 - Trace a request through ordered middleware and route handlers.
 - Choose server-side validation for untrusted form values.
+:::
 
 ## Summary
 

@@ -1,14 +1,48 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-011
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.2
+lang: ja
 title: 共有インターフェースでスタイルを選択し、競合を解決する
 summary: セレクター、疑似クラス、継承、詳細度、ソース順を使って、共有Webインターフェースのスタイル競合を診断します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity
+  title: Specificity (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - specificity weight comes from the matching selector
+  - universal selector
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Pseudo-classes
+  title: Pseudo-classes (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - lets you select elements based on information that lies outside of the document tree
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Inheritance
+  title: Inheritance (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - In CSS, inheritance controls what happens when no value is specified for a property on an element.
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction
+  title: Introduction to the CSS cascade (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - cascading algorithm determines how to find the value to apply for each property
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の診療所が、予約ポータルを利用者登録の繁忙期前に更新します。共有スタイルシートによってすべてのリンクがネイビーに変更されましたが、別のチームがホバー時のルールを追加した後も、緊急予約リンクはグレーのままです。サポート責任者は、どのセレクターが一致するのか、なぜその宣言が優先されるのか、脆弱な上書きを追加せずにルールを修正する方法を確実に特定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -101,22 +135,85 @@ a {
 
 実際の保守チケットでは、要素、状態、意図する再利用可能な役割を記録します。セレクターの連鎖を積み重ねるのではなく、不要になったルールを削除します。隣接する通常のリンクも再テストし、対象を絞った修正によってナビゲーション項目すべての色が変わっていないことを確認します。こうすることで、次のページ担当者にとっても共有ポータルの動作が予測しやすくなります。
 
-## よくある落とし穴
+:::predict 根拠: `#booking` は `color: #8a1c24` を指定し、`.urgent:hover` は `#58636f` を指定します。前者にはIDの詳細度があり、後者はクラス相当の詳細度だけです。ホバー時にどのルールが適用され、保守しやすい状態別修正は何ですか？
+回答: 詳細度はソース順より先に列ごとに比較されるため、ホバー時も `#booking` が優先されます。通常、`:hover`、`:focus-visible` を一貫した `.urgent` クラスで定義し、コントラストとフォーカスの視認性を確認します。
+:::
 
+```oca-lab
+{
+  "id": "lpiweb-l-011-cascade-repair",
+  "type": "branch",
+  "title": "予約リンクをすべての状態で読みやすくする",
+  "prompt": "セレクターの根拠と操作状態を使い、保守しやすい修正を選んでください。",
+  "start": "winner",
+  "nodes": {
+    "winner": {
+      "prompt": "リンクには #booking { color: #8a1c24 } と .urgent:hover { color: #58636f } が一致します。ポインターが重なっている間はどの宣言が適用されますか？",
+      "choices": [
+        {
+          "label": "IDの詳細度列はクラス相当の詳細度より優先されるため、IDルールが適用される。",
+          "verdict": "best",
+          "outcome": "意図したホバー色は適用されません。",
+          "explain": "ソース順より先に、詳細度の列を左から比較します。",
+          "next": "repair"
+        },
+        {
+          "label": "疑似クラスは常にIDより優先されるため、ホバールールが適用される。",
+          "verdict": "avoid",
+          "outcome": "計算済みの色を誤って予測しています。",
+          "explain": "疑似クラスはクラス相当の列に数えられ、IDより上位ではありません。"
+        },
+        {
+          "label": "セレクターの詳細度に関係なく、後にあるルールが適用される。",
+          "verdict": "avoid",
+          "outcome": "カスケードの比較が不十分です。",
+          "explain": "ソース順は、カスケードの優先要素と詳細度が同じ場合に決着させます。"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "リンクには再利用可能な見た目と、キーボード操作時に見える状態が必要です。チームは何を変更し、何を確認すべきですか？",
+      "choices": [
+        {
+          "label": "別のIDセレクターを追加し、状態を統一するためアウトラインを削除する。",
+          "verdict": "avoid",
+          "outcome": "ルールの再利用が難しくなり、キーボードフォーカスが見えなくなる場合があります。",
+          "explain": "同等に見やすい代替を用意せずフォーカス表示を削除しないでください。"
+        },
+        {
+          "label": "色を親のナビゲーション要素だけに設定する。",
+          "verdict": "avoid",
+          "outcome": "アンカーに直接指定された色が引き続き優先される場合があります。",
+          "explain": "継承値は子要素に直接一致する宣言より優先されません。"
+        },
+        {
+          "label": "通常、ホバー、focus-visibleの各状態を一貫した .urgent ルールにし、コントラストとフォーカス表示を確認する。",
+          "verdict": "best",
+          "outcome": "状態別のスタイルが理解しやすくなり、キーボードでも確認できます。",
+          "explain": "意図的なクラス方針により、ページごとに詳細度を上げ続けずに済みます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **一致を確認せずにセレクターを追加する。** 詳細度を変更する前に、開発者ツールで要素が想定したルールに一致していることを確認します。
 - **詳細度の数字を合計する。** ID、クラス系、型の各列を左から右へ比較します。
 - **最後のルールが常に優先されると思い込む。** ソース順が同順位を解決するのは、詳細度など先行するカスケードの判定後です。
 - **すべてのプロパティが継承されると期待する。** まずプロパティの動作を確認し、必要なら子要素に意図的に宣言を追加します。
 - **`:hover`だけをスタイル設定する。** 視認できるキーボードフォーカス状態を含め、キーボードでテストします。
 - **通常の修正に`!important`を使う。** 競合するルールを削除または修正し、後任者にも意図したカスケードがわかるようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 型、クラス、ID、属性、関係、状態に基づいて要素に一致するセレクターを選ぶ。
 - 疑似クラスが既存要素の条件を表すことを理解する。
 - ID、クラス系セレクター、型の順に、セレクターの分類ごとに詳細度を比較する。
 - 子要素が継承値を受け取る場合と、直接指定された宣言が継承値を上書きする場合を説明する。
 - カスケードの上位要因と詳細度が同順位の場合に限り、ソース順を適用する。
+:::
 
 ## まとめ
 

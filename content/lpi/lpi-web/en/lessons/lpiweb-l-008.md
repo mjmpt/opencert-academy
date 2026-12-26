@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital operations team publishes a maintenance knowledge site for staff. A page includes links to related procedures, a shortcut to its “Rollback” section, and a diagram of the affected network path. Staff report that several links lead to the wrong file after a directory move, while screen reader users cannot tell what the diagram communicates. The administrator must make destinations explicit, durable, and understandable without relying on the picture alone.
+:::
 
 ## What you need to know
 
@@ -50,7 +50,7 @@ An `a` element with an `href` attribute creates a hyperlink. The destination can
 
 An absolute URL includes its scheme and host, such as `https://docs.example.org/runbooks/network.html`. A relative URL is resolved from the current document's URL. If `maintenance.html` is in `/ops/changes/`, `../runbooks/network.html` moves up one directory and then into `runbooks`. A leading slash refers to the site root. A site installed beneath `/portal/` can break root-relative links that assume the domain root, so confirm the deployment path first.
 
-Fragments point to an element within a document. A link such as `href="#rollback"` navigates to an element whose `id` is `rollback`. A cross-document fragment can combine a document path with a fragment, such as `runbook.html#rollback`. IDs must be unique within a document. If an ID changes during editing, search for incoming fragment links and update them. Browsers can navigate to a fragment, but they cannot guess which heading an author meant.
+Fragments point to an element within a document. A link such as `fragment link to rollback` navigates to an element whose `id` is `rollback`. A cross-document fragment can combine a document path with a fragment, such as `runbook.html#rollback`. IDs must be unique within a document. If an ID changes during editing, search for incoming fragment links and update them. Browsers can navigate to a fragment, but they cannot guess which heading an author meant.
 
 ### Make links understandable and safe to maintain
 
@@ -66,7 +66,7 @@ An in-page link is a hyperlink whose fragment identifies a destination in the sa
 
 ```html
 <nav aria-label="Runbook sections">
-  <a href="#rollback">Rollback steps</a>
+  <a fragment link to rollback>Rollback steps</a>
   <a href="#verification">Verification</a>
 </nav>
 <section aria-labelledby="rollback">
@@ -95,7 +95,7 @@ The `width` and `height` attributes communicate intrinsic dimensions and help a 
 |---|---|---|
 | `href="https://example.org/guide"` | External document | Vendor maintenance guide |
 | `href="../runbooks/network.html"` | Relative document path | Nearby internal procedure |
-| `href="#rollback"` | Current document fragment | Jump to a named section |
+| `fragment link to rollback` | Current document fragment | Jump to a named section |
 | `src="images/topology.png"` | Image resource | Network diagram in the page |
 | `<picture>` with `source` and `img` | Candidate image resources | Different image formats or layouts |
 
@@ -112,7 +112,7 @@ For the network image, the administrator determines that the arrows and labels s
   Follow the <a href="../runbooks/router.html">router change runbook</a>
   before starting the maintenance window.
 </p>
-<p><a href="#rollback">Jump to rollback</a></p>
+<p><a fragment link to rollback>Jump to rollback</a></p>
 <figure>
   <img src="images/clinic-route.png" width="960" height="540"
        alt="The clinic subnet routes through Gateway A to central monitoring.">
@@ -124,22 +124,85 @@ For the network image, the administrator determines that the arrows and labels s
 
 The team does not copy the entire caption into `alt`. Alternative text gives the key relationship; the caption supplies context for all readers. A decorative icon beside a clearly worded link may use empty alt text. A linked image without accompanying text needs an alternative that describes its destination or action. The team checks that the image loads and that the alternative matches its information.
 
-## Common pitfalls
+:::predict Evidence: the page is `/ops/changes/router.html`, the shared procedure is `/ops/runbooks/router.html`, and the site is also mounted below `/portal/`; the rollback heading has `id="rollback"`. Which link and target checks keep navigation inside both deployments and make the fragment reliable?
+Answer: use `../runbooks/router.html` from the change page, retain one matching `id="rollback"`, and test the fragment after deployment under both base paths.
+:::
 
+```oca-lab
+{
+  "id": "lpiweb-l-008-destination-audit",
+  "type": "branch",
+  "title": "Repair a moved runbook link",
+  "prompt": "The page runs under two deployment prefixes. Follow the evidence before changing the markup.",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "The source is /ops/changes/router.html, the target file is /ops/runbooks/router.html, and one deployment adds /portal/. What should the link use?",
+      "choices": [
+        {
+          "label": "Use /ops/runbooks/router.html because the target is inside ops.",
+          "verdict": "avoid",
+          "outcome": "The prefixed deployment can leave the portal route.",
+          "explain": "A leading slash starts at the origin root."
+        },
+        {
+          "label": "Use fragment link to rollback to reach the shared runbook.",
+          "verdict": "avoid",
+          "outcome": "The fragment stays in the current document.",
+          "explain": "A cross-document destination needs a document path."
+        },
+        {
+          "label": "Use ../runbooks/router.html and check it in both mounted environments.",
+          "verdict": "best",
+          "outcome": "The link resolves relative to the source page in either deployment.",
+          "explain": "A root-relative /ops path would ignore the /portal/ mount.",
+          "next": "fragment"
+        }
+      ]
+    },
+    "fragment": {
+      "prompt": "The destination loads, but the jump sometimes stops at the wrong section. The markup contains two elements with the rollback id. What should the maintainer do?",
+      "choices": [
+        {
+          "label": "Rename only the link text and leave both IDs unchanged.",
+          "verdict": "avoid",
+          "outcome": "The duplicate target ambiguity remains.",
+          "explain": "Visible link purpose does not repair destination identity."
+        },
+        {
+          "label": "Keep one unique rollback id, update incoming fragments, and retest after deployment.",
+          "verdict": "best",
+          "outcome": "The fragment has one clear destination in the deployed document.",
+          "explain": "IDs must be unique; a valid URL alone cannot choose the intended duplicate."
+        },
+        {
+          "label": "Add another #rollback link in the table of contents.",
+          "verdict": "avoid",
+          "outcome": "More links still point to the duplicate identifier.",
+          "explain": "Repair the target and its references together."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using `href` and `src` interchangeably.** Links use `href` for navigation; image elements use `src` to identify an image resource.
 - **Using vague link text.** Name the procedure, section, or destination so it remains clear out of context.
 - **Writing a fragment that has no target.** Match the fragment to a unique destination `id` and recheck it after edits.
 - **Assuming root-relative URLs work in every deployment.** Test the site at its real base path, including any prefix directory.
 - **Leaving useful images without alternatives.** Describe the relevant information, and provide longer detail nearby for complex diagrams.
 - **Filling alt text with irrelevant visual details.** State the function or essential information in context; use an empty alternative for decoration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between absolute, relative, and fragment URLs for a stated destination.
 - Connect an anchor link to an element with a matching unique `id`.
 - Distinguish navigation through an `a` element from embedding with an `img` element.
 - Select alternative text according to whether an image is informative, decorative, or functional.
 - Explain when `picture` offers image source choices and why it does not replace `img`.
+:::
 
 ## Summary
 

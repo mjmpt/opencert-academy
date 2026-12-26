@@ -1,14 +1,42 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-003
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.2
+lang: ja
 title: ブラウザー、サーバー、データストアをまたいでWebリクエストを追跡する
 summary: ブラウザー、HTTPサーバー、アプリケーションコード、データベースを通るリクエストを追跡し、適切な層で障害箇所を特定します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server
+  title: What is a web server? (MDN)
+  checked: '2026-12-13'
+  expect:
+  - a dynamic web server consists of a static web server plus extra software
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
+  title: Introduction to the server side (MDN)
+  checked: '2026-12-13'
+  expect:
+  - server-side code handles tasks like validating submitted data and requests
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Client-Server_overview
+  title: Client-server overview (MDN)
+  checked: '2026-12-13'
+  expect:
+  - dynamically creates an HTML page
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の部品販売業者から、カタログページは読み込まれるものの、部品を検索すると結果が空になるという報告がありました。ブラウザーはHTML、CSS、JavaScriptを正常にダウンロードしています。サポート担当者は、チケットをエスカレーションする前に、ブラウザーの表示上の問題とアプリケーションまたはデータベースの問題を切り分ける必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -65,21 +93,26 @@ Browser: render matching rows in the page
 
 チームは既知の部品番号と、一致する結果がない検索語でもページをテストします。これらのケースで、データが含まれるレスポンスと、想定どおりの空の状態をそれぞれ検証できます。クエリが1つ成功しただけでは、認可やすべての検索動作を検証したことにはなりません。実際に変更を行う場合は、可能な限りテスト用アカウントと安全な環境を使い、承認済みの変更が必要になるまでは本番環境の調査を読み取り専用にしてください。
 
-## よくある落とし穴
+:::predict HTML、CSS、JavaScript の各リクエストは成功しています。検索リクエストは空のJSON配列を返しますが、読み取り専用のデータベース確認では部品 `AX-410` が見つかり、アプリケーションログには有効地域フィルターが記録されています。原因の可能性が高いのはどの境界ですか。
 
+**回答:** 原因の可能性が高いのは、アプリケーションの検索処理または地域の対応付けです。ブラウザーは正常な空の応答を受け取り、データベースには行があるため、アプリケーションのフィルターを確認し、通常の経路で許可された結果を検証します。
+:::
+
+:::warning よくある落とし穴
 - **ページが読み込まれたことを、アプリケーション全体が機能している証拠とみなす。** 失敗している操作を実行する個別のAPIリクエストまたはフォームリクエストを確認してください。
 - **すべてのコンポーネントを「サーバー」と呼ぶ。** 調査の担当範囲を割り当てる際は、HTTPサーバー、アプリケーションコード、データベースを区別してください。
 - **APIがデータベースだと思い込む。** APIはアプリケーションのインターフェースであり、データベース、別のサービス、固定データを使う場合があります。
 - **ブラウザーから提供された値を信頼する。** レコードをクエリまたは変更する前に、サーバーで値を検証し、認可を確認してください。
 - **ブラウザーコードにデータベースアクセスを公開する。** 認証情報とデータアクセスはアプリケーションの制御下に置いてください。
 - **疑わしい問題をテストするために本番データを変更する。** まずリクエストの証拠と読み取り専用の確認から始め、その後、承認済みの変更手順を使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ブラウザーのリクエストをHTTP処理とアプリケーション処理まで追跡する。
 - 静的ファイルの配信と動的に生成されるコンテンツを区別する。
 - ブラウザーをデータベースの直接のクライアントにせず、アプリケーションコードがデータベースをどのように利用するか説明する。
 - 問題がブラウザーの動作、リクエストのルーティング、アプリケーションロジック、保存データのいずれに属するか特定する。
+:::
 
 ## まとめ
 

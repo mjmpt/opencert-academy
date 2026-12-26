@@ -1,14 +1,37 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-017
+exam: lpi-web
+objective_ids:
+- lpi-web-034.4
+lang: ja
 title: DOMイベントを通じたページの更新
 summary: ブラウザーイベントを意図的なDOM更新に結び付け、アクセシブルで安全なページの動作を維持します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model
+  title: Document Object Model (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - change the document's structure, style, or content
+- url: https://developer.mozilla.org/en-US/docs/Web/API/EventTarget/addEventListener
+  title: EventTarget addEventListener method (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - sets up a function that will be called whenever the specified event is delivered to the target
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: 1.0 (objectives version 1.0.0)
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の診療所では、予防接種の予約枠が空いているかどうかを示すWebページを管理しています。現在、予約枠の状況が変わるたびに、スタッフがHTML内のステータスラベルを編集しています。サービスデスクは、権限のあるスタッフが新しいステータスを選択したときに、ラベルとその表示状態を更新する小さなクライアント側コントロールを求めています。JavaScriptが失敗してもページの内容を理解でき、スタッフの入力が実行可能なマークアップに変換されないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -93,22 +116,59 @@ if (choice && status) {
 | インラインイベント属性 | 小規模なデモに限る | 動作とマークアップが結び付き、レビューが複雑になる |
 | `addEventListener()` | スクリプト内でイベントコールバックを登録する | 再レンダリング時の重複登録を避ける |
 
-## よくある落とし穴
+### 診断例: ラベルと状態クラスを一致させる
 
+予約セレクターが`open`から`full`へ変わります。リスナーは`event.currentTarget.value`を読み、`textContent`で`Fully booked`を設定し、`is-open`を削除して`is-full`を追加します。ブラウザーで確認すると、テキストは更新されていますが、緑色のopenスタイルが残っています。この証拠から、欠陥はイベント登録や値の選択ではなく、クラス状態の処理に絞られます。両方の経路でクラスの切り替えを確認し、changeイベント前の初期マークアップも検査します。色を認識できない場合にも状態が分かるよう、色だけでなくテキストラベルも保ちます。後でAPIが状態文字列を返す場合は、表示テキストに変換する前に許可値と照合してください。任意の値を`innerHTML`で挿入しないでください。
+
+:::predict `full`を選択すると状態テキストは`Fully booked`になりますが、要素には`is-open`が残り、`is-full`がありません。次のテストでは何を確認しますか?
+`classList.toggle`の呼び出しを調べ、`full`と`open`の両方の経路について、2つのクラスの有無を初期状態も含めて確認します。イベントとテキスト更新はすでに発生しているため、残る不一致は表示状態のクラスです。意味のあるラベルを保ち、通常の状態テキストには`textContent`を使います。
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-017-keep-dom-status-safe-and-consistent",
+  "type": "branch",
+  "title": "予約状態を安全かつ一貫して保つ",
+  "prompt": "現在のselect値を使い、テキストとクラス状態の両方を確認します。",
+  "trademark": "Web platform APIに基づくブラウザーDOMの例題です。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "selectには固定値`open`と`full`があります。changeハンドラーで選択された状態を表示します。値を通常のテキストとして保つ更新方法はどれですか。",
+      "choices": [
+        {"label": "`event.currentTarget.value`を固定ラベルに対応付け、`status.textContent`に設定する。", "verdict": "best", "outcome": "リスナーは現在のコントロールを読み、ブラウザーはラベルをテキストとして表示します。", "explain": "値をmarkupとして解析しません。", "next": "second"},
+        {"label": "元の`value`属性を読み、値を`innerHTML`で挿入する。", "verdict": "avoid", "outcome": "元の属性は現在の選択を反映しない場合があり、innerHTMLはmarkupを解析します。", "explain": "通常のラベルには現在のプロパティとtextContentを使用します。"},
+        {"label": "statusの色だけを変え、テキストはOpenのままにする。", "verdict": "avoid", "outcome": "fullを選んだ人にも古いテキストが表示され、色だけでは十分な状態ラベルになりません。", "explain": "テキストと表示状態を一緒に更新してください。"}
+      ]
+    },
+    "second": {
+      "prompt": "fullを選ぶとラベルは`Fully booked`に更新されます。状態変更全体を確認する追加のアサーションはどれですか。",
+      "choices": [
+        {"label": "`textContent`を確認し、`is-full`が存在して`is-open`がないことを確認した後、openでも逆の状態を確認する。", "verdict": "best", "outcome": "各状態でアクセシブルなテキストと一致するクラスの両方を検証します。", "explain": "テキストだけ、またはクラスだけではDOMの部分的な更新を見逃す可能性があります。"},
+        {"label": "clickまたはchangeのcallbackが1回実行されたことだけを確認する。", "verdict": "avoid", "outcome": "callbackが実行されても、誤ったnodeを更新したり古い状態を残したりする可能性があります。", "explain": "ユーザーに見える結果と関連クラスの所属をアサートしてください。"},
+        {"label": "通常のページには要素があるので、要素がない場合のguardを削除する。", "verdict": "avoid", "outcome": "部分的なmarkupやスクリプトのタイミングでquery結果がnullになる可能性は残ります。", "explain": "guardを残し、必要なページmarkupの存在もテストしてください。"}
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **要素が存在すると決めつけて選択する。** 結果を確認するか、スクリプトの実行タイミングを修正し、予期しないマークアップの欠落を調べてください。
 - **現在のコントロール値ではなく元の属性を読む。** ユーザーの変更を処理する際は、要素の現在のプロパティを使ってください。
 - **ステータス文字列に `innerHTML` を使う。** プレーンテキストには `textContent` を使い、値をマークアップに変換しないでください。
 - **色だけを変更する。** 色だけで状態を伝えないよう、表示テキストのラベルも更新してください。
 - **更新のたびにリスナーを追加する。** リスナーは一度だけ登録するか、コンポーネントの破棄処理で古いリスナーを削除してください。
 - **DOMの更新でステータスがサーバーに保存されると思い込む。** 別途リクエストで保存しない限り、ブラウザー側の変更は現在のドキュメントにしか影響しません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - DOMは、スクリプトが調べたり変更したりできるノードとしてドキュメントを表すことを説明する。
 - 選択の変更には `change` など、ユーザーのコントロールに適したイベントを選ぶ。
 - `addEventListener()` を使ってイベントとコールバックを結び付ける。
 - テキストの更新、属性の変更、クラスの変更を区別する。
 - プレーンテキストには `textContent` が適しており、信頼できないマークアップを解析するより安全である理由を理解する。
+:::
 
 ## まとめ
 

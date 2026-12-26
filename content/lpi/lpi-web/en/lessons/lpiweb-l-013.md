@@ -44,8 +44,9 @@ status: draft
 exam_version: 1.0 (objectives version 1.0.0)
 ---
 
-## Scenario
+:::brief Scenario
 A regional utility's support team opens its incident dashboard on both a wall display and phones carried by field technicians. A new status badge overlaps ticket text, while the ticket cards become wider than the phone viewport. The web administrator needs to identify which dimensions come from the box model, which elements remain in document flow, and where a responsive rule should change the layout.
+:::
 
 ## What you need to know
 
@@ -136,22 +137,26 @@ Finally, verify the ordinary document order. Disable the badge positioning rule 
 
 Before releasing the correction, compare the rendered page at a wide desktop size, a narrow mobile size, and an intermediate width. Check keyboard focus and zoom because fixed heights and overlays can hide focused controls. Use real ticket text, including a long identifier and a multi-line summary. Confirm that no horizontal page scrollbar appears and that any intended scroll region is obvious. Keep the viewport and browser used for the check in the change record so a later report can be reproduced.
 
-## Common pitfalls
+:::predict Evidence: the ticket card uses `content-box`, fixed width, and padding; its badge is absolute against the page, and the long incident ID makes the grid wider than a phone viewport. Which layout changes address the causes while preserving the title?
+Answer: use predictable border-box sizing, let the grid track and card shrink with `minmax(0, 1fr)` and `min-width: 0`, anchor the badge to the card, and reserve title space or keep the badge in flow.
+:::
 
+:::warning Common pitfalls
 - **Adding padding without revisiting width.** With `content-box`, padding increases the outer width. Use `border-box` when declared dimensions should include padding and border.
 - **Treating a positional offset as a layout fix.** Offsets can move painted content while leaving surrounding flow unchanged. Check whether the element should instead use normal flow or allocated grid space.
 - **Anchoring an absolute child to the wrong box.** An absolute element uses its containing block, commonly the nearest positioned ancestor. Establish that ancestor intentionally and inspect its bounds.
 - **Hiding overflow to remove a scrollbar.** Clipping can conceal identifiers, controls, or focus indicators. Find the oversized child or adapt the layout first.
 - **Choosing breakpoints by device names.** A named phone size does not describe the point where this content stops fitting. Test the actual dashboard at several widths.
 - **Testing only one ticket.** Long text and translated labels expose minimum sizing and wrapping defects that short sample content hides.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish content, padding, border, and margin when calculating a box's rendered size.
 - Explain how `content-box` and `border-box` affect declared dimensions.
 - Identify whether an element remains in normal flow under common `position` values.
 - Predict which containing block anchors an absolutely positioned element.
 - Select a responsive technique that adapts columns or widths to available viewport space.
+:::
 
 ## Summary
 

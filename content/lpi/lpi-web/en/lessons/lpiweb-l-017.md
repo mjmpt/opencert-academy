@@ -29,9 +29,9 @@ status: draft
 exam_version: 1.0 (objectives version 1.0.0)
 ---
 
-## Scenario
-
+:::brief Scenario
 A community clinic maintains a web page showing whether a vaccination appointment slot is open. Staff currently edit a status label in the HTML whenever a slot changes. The service desk asks for a small client-side control that updates the label and its visual state when an authorized staff member selects a new status. The page must remain understandable when JavaScript fails and must not turn staff input into executable markup.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,59 @@ If status values later come from a server, validate them against an allowed set 
 | Inline event attribute | Small demonstration only | Couples behavior to markup and complicates review |
 | `addEventListener()` | Register an event callback in script | Avoid registering duplicates during rerenders |
 
-## Common pitfalls
+### Worked diagnostic: the label and state class must agree
 
+The appointment selector changes from `open` to `full`. The listener reads `event.currentTarget.value`, writes `Fully booked` with `textContent`, removes `is-open`, and adds `is-full`. A browser check finds the text updated but the green open styling remains. That evidence narrows the defect to class-state handling, not event registration or value selection. Verify both class toggles on each path and check the initial markup before any change event. Keep the text label as well as color so the state remains understandable without color perception. If a later API supplies a status string, validate it against the allowed values before mapping it to display text; do not insert arbitrary values through `innerHTML`.
+
+:::predict After selecting `full`, the status text reads `Fully booked`, but the element still has class `is-open` and no `is-full`. What should the next test inspect?
+Inspect the `classList.toggle` calls and assert both class memberships for the `full` and `open` paths, including the initial state. The event and text update already occurred, so the remaining mismatch is the presentation-state class. Keep the label meaningful and use `textContent` for plain status text.
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-017-keep-dom-status-safe-and-consistent",
+  "type": "branch",
+  "title": "Keep the appointment status safe and consistent",
+  "prompt": "Use the live select value and verify text plus class state.",
+  "trademark": "Illustrative browser DOM exercise based on web platform APIs.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The select contains fixed values `open` and `full`. A change handler must show the selected status. Which update preserves the value as plain text?",
+      "choices": [
+        {"label": "Map `event.currentTarget.value` to a fixed label and assign it to `status.textContent`.", "verdict": "best", "outcome": "The listener reads the current control and the browser displays the label as text.", "explain": "This does not parse the value as markup.", "next": "second"},
+        {"label": "Read the original `value` attribute and insert the value with `innerHTML`.", "verdict": "avoid", "outcome": "The original attribute may not track the live choice, and innerHTML parses markup.", "explain": "Use the live property and textContent for a plain label."},
+        {"label": "Change only the status color and leave the text as Open.", "verdict": "avoid", "outcome": "A person selecting full still sees stale text, and color alone is not a sufficient status label.", "explain": "Update text and presentation state together."}
+      ]
+    },
+    "second": {
+      "prompt": "The full choice updates the label to `Fully booked`. Which follow-up assertion checks the complete state change?",
+      "choices": [
+        {"label": "Check `textContent`, confirm `is-full` is present and `is-open` absent, then reverse those checks for open.", "verdict": "best", "outcome": "The test verifies both the accessible text and the matching class for each state.", "explain": "Checking only text or only class can miss a partially updated DOM."},
+        {"label": "Check only that the click or change callback ran once.", "verdict": "avoid", "outcome": "A callback can run while updating the wrong node or leaving stale state.", "explain": "Assert the user-visible result and relevant class membership."},
+        {"label": "Remove the guard for missing elements because the normal page contains them.", "verdict": "avoid", "outcome": "Partial markup or script timing can still leave a query result null.", "explain": "Keep the guard and test that the required page markup exists."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Selecting a missing element and assuming it exists.** Check the result or correct script timing, then investigate unexpected missing markup.
 - **Reading the original attribute instead of the current control value.** Use the live element property when handling user changes.
 - **Using `innerHTML` for a status string.** Use `textContent` for plain text and avoid turning values into markup.
 - **Changing only the color.** Update a visible text label as well, so the state is not conveyed by color alone.
 - **Attaching a listener on every refresh.** Register it once or remove the old listener as part of component teardown.
 - **Assuming the DOM update saves the status remotely.** A browser-side change only affects the current document unless a separate request persists it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that the DOM represents a document as nodes that scripts can inspect and change.
 - Choose an event appropriate to the user's control, such as `change` for a changed selection.
 - Use `addEventListener()` to connect an event to a callback.
 - Distinguish text updates, attribute changes, and class changes.
 - Recognize why `textContent` is suitable for plain text and safer than parsing untrusted markup.
+:::
 
 ## Summary
 

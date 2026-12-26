@@ -43,8 +43,9 @@ status: draft
 exam_version: 1.0 (objectives version 1.0.0)
 ---
 
-## Scenario
+:::brief Scenario
 A small medical-supply distributor is preparing a release of its order lookup page. The page loads, but the shipment status never appears, and one browser reports a syntax error while another shows a failed script request. The support engineer needs a repeatable way to tell whether the code is embedded correctly, whether the browser fetched the external file, and what the JavaScript runtime reports.
+:::
 
 ## What you need to know
 
@@ -128,22 +129,85 @@ Change one thing at a time. If the issue is a parse error, fix syntax first. If 
 
 The console can execute commands with the page's privileges. Do not paste code from an untrusted source into a production session. For routine diagnosis, use the application's source and browser developer tools to inspect behavior. Keep credentials, personal information, and sensitive order data out of console logs because those messages may appear in screenshots or support records.
 
-## Common pitfalls
+:::predict Evidence: the page renders, Network shows `order-status.js` returned 200, and Console points to a syntax error at line 12; no startup message appears. What is the next diagnostic action, and what should wait?
+Answer: inspect the reported source line and nearby delimiters, fix the parse error in the file, and reload; defer runtime-value debugging until the script parses and executes.
+:::
 
+```oca-lab
+{
+  "id": "lpiweb-l-014-script-triage",
+  "type": "branch",
+  "title": "Separate script loading from parsing failures",
+  "prompt": "Follow the browser evidence in order. Fix the earliest failure before testing later behavior.",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "Network shows /assets/order-status.js returned 404, so the console has no startup message. What should the engineer investigate first?",
+      "choices": [
+        {
+          "label": "Change the function's condition because the page did not show a status.",
+          "verdict": "avoid",
+          "outcome": "The function may never have loaded.",
+          "explain": "Resolve the request failure before reasoning about runtime values."
+        },
+        {
+          "label": "Correct the referenced path or deployed file, then reload and confirm a successful response.",
+          "verdict": "best",
+          "outcome": "The browser can receive the source before parsing or execution is diagnosed.",
+          "explain": "A file that was not fetched cannot produce a source syntax failure.",
+          "next": "parse"
+        },
+        {
+          "label": "Run a copy of the function in the console and treat the release as fixed.",
+          "verdict": "avoid",
+          "outcome": "A console-only change disappears on reload and bypasses the broken source path.",
+          "explain": "Temporary console evaluation does not update the deployed file."
+        }
+      ]
+    },
+    "parse": {
+      "prompt": "After the path is fixed, Network returns 200 but Console reports an unexpected ')' at line 12 before the startup log. What is the next step?",
+      "choices": [
+        {
+          "label": "Inspect line 12 and nearby delimiters, correct the source file, then reload to reveal any later error.",
+          "verdict": "best",
+          "outcome": "The browser can parse the file and proceed to execution.",
+          "explain": "Fix the earliest parse failure before investigating runtime behavior."
+        },
+        {
+          "label": "Add defer again even though the request succeeds and parsing stops at line 12.",
+          "verdict": "avoid",
+          "outcome": "Loading order does not repair the invalid token.",
+          "explain": "Timing and source syntax are separate diagnostic layers."
+        },
+        {
+          "label": "Ignore the syntax error because the HTTP response status is 200.",
+          "verdict": "avoid",
+          "outcome": "The script still cannot execute its statements.",
+          "explain": "A successful resource response does not imply valid JavaScript."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming a successful page load means every script ran.** Inspect the script request and response independently.
 - **Debugging in the wrong environment.** Browser code can depend on browser APIs that are not present in Node.js, and server code may not have `window` or `document`.
 - **Using the console as a source editor.** Console changes are temporary. Reproduce the fix in the source file and reload.
 - **Ignoring case in names.** JavaScript identifiers are case-sensitive, so spelling and capitalization must match exactly.
 - **Reading only the first error.** A parse failure can prevent later statements from running. Fix the earliest error, reload, and inspect any remaining messages.
 - **Logging sensitive data.** Diagnostic output can be captured in screenshots or support records. Log only values needed to reproduce the defect.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the difference between inline and external JavaScript in an HTML page.
 - Recognize the purpose of `src`, `defer`, and `type="module"` at a basic level.
 - Read simple declarations, expressions, function calls, and conditional statements.
 - Use the browser console to inspect output and locate a reported runtime or syntax error.
 - Distinguish a script-loading failure from a syntax or runtime failure.
+:::
 
 ## Summary
 
