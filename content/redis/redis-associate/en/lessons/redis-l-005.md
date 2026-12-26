@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional equipment rental company is replacing a Python service that stored each rental contract as a JSON string. Support staff need to read a customer address and a list of rented devices, while another endpoint updates the contract status. The team wants to keep those values in one structured record and avoid decoding and rewriting the whole string for every field change.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,29 @@ A path read can limit returned data when a caller needs only one part of a large
 
 Before changing an existing key from serialized String to Redis JSON, inventory every reader and writer. The same key cannot safely be treated as both an opaque String and a JSON value at once. Plan a migration that writes the new representation under a versioned or separate namespace, verifies sample records, switches readers, and retires the old key after the application no longer depends on it. During a dual-read phase, define which representation wins and how failed conversions are logged. Do not have two services concurrently write different representations to the same key.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A contract endpoint returns the correct customer city but unexpectedly receives a collection-shaped response, while a different code path expects a single domain object. Check the JSONPath used and the redis-py JSON interface's documented response shape for the deployed versions. A path can select multiple matches, and the application may need to normalize the result before returning its own schema. Also verify the key contains Redis JSON rather than an older opaque String representation. Do not rewrite the root document just to simplify one read; that risks removing nested data. If a format migration is involved, verify which reader and writer version owns each namespace first.
+
+:::predict A path read returns a collection where the endpoint expects one city, and the key may have an older representation. What should be inspected before changing stored data?
+Confirm the exact path and response shape for the deployed client, and verify whether the key is Redis JSON or an opaque String. Normalize the application response deliberately. Avoid root replacement until format ownership and migration state are known.
+:::
+
+:::warning Common pitfalls
 - **Choosing JSON solely because input is JSON.** Decide from access patterns and nested structure; a whole-value String may be simpler for whole-value use.
 - **Treating a Hash as nested storage.** Hash fields are a flat field/value collection, so nested arrays need another design.
 - **Assuming the root read is a dictionary.** JSONPath results may wrap matches in a list; test and normalize the actual response shape.
 - **Using `$` for every operation.** Root replacement can overwrite the entire document. Use a narrower path when a field-level update is intended.
 - **Ignoring server capability.** Verify JSON support in the deployment before calling `json()` methods.
 - **Reusing one key across encodings.** Migrate key representation deliberately; do not let old and new writers compete.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match nested documents and arrays to Redis JSON rather than a flat Hash or opaque String.
 - Recognize `$` as the document root and distinguish it from a nested JSONPath.
 - Identify when application-side decode and rewrite makes a serialized String inconvenient.
 - Remember that the selected client track here is Python with redis-py, while data structure concepts are shared Redis behavior.
+:::
 
 ## Summary
 

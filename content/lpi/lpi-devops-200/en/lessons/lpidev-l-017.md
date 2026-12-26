@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company deploys a thumbnail worker in containers on two Linux hosts. One worker exits repeatedly after a configuration change, and the on-call engineer sees several old container names in the inventory. The incident procedure needs a safe sequence to identify the failed instance, collect evidence, correct its launch configuration, and confirm the replacement is healthy.
+:::
 
 ## What you need to know
 
@@ -99,21 +99,77 @@ For Podman, substitute the appropriate `podman` commands and confirm which user 
 | `exec` | Run a diagnostic process in a running container | No durable deployment change |
 | `stop` and `rm` | End and remove an instance | Removes instance state when removed |
 
-## Common pitfalls
+### Worked diagnostic: replace the instance when launch settings change
 
+The stopped `thumbnail-worker` logs show a missing `THUMBNAIL_QUEUE` setting, and `docker inspect` confirms that the old container was created without it. Starting the same object will reuse its stored configuration. Record the container ID, image, mounts, exit status, and relevant logs, then create a replacement from the reviewed definition with the corrected setting. Verify the expected volume before directing work to the replacement, and confirm application health with the documented signal or a controlled request. Retire the old container only under the rollout plan after the replacement is healthy. Do not remove the data volume as part of ordinary container cleanup. For Podman, also confirm the user context because rootless and rootful inventories may differ.
+
+```oca-lab
+{
+  "id": "lpidev-l-017-container-lifecycle",
+  "type": "branch",
+  "title": "Replace a failed worker safely",
+  "prompt": "Use stored container configuration and health evidence to choose the next action.",
+  "start": "config",
+  "nodes": {
+    "config": {
+      "prompt": "The stopped thumbnail worker logs report a missing queue setting. Inspect shows that the container was created without the corrected variable. What should the operator do?",
+      "choices": [
+        {
+          "label": "Run `start` again and expect it to load the new value from the operator's shell.",
+          "verdict": "avoid",
+          "outcome": "Leave the creation-time queue setting unchanged",
+          "explain": "The stopped object was created without the corrected queue variable. `start` reruns that stored configuration; a value in the shell does not rewrite it."
+        },
+        {
+          "label": "Record the old image, ID, logs, and mounts, then create a replacement from the reviewed definition with the corrected setting.",
+          "next": "health",
+          "verdict": "best",
+          "outcome": "Launch a replacement with the reviewed queue setting",
+          "explain": "Create a new instance from the reviewed definition so the corrected environment is captured. Keep the failed instance evidence available for comparison."
+        }
+      ]
+    },
+    "health": {
+      "prompt": "The replacement is running, but no application health check has been performed. What should happen before retiring the old container?",
+      "choices": [
+        {
+          "label": "Verify the expected mount, logs, and an approved application health signal; then retire the old container under the rollout plan.",
+          "verdict": "best",
+          "outcome": "Verify the worker and its mounted data before retiring the old instance",
+          "explain": "Running status is not application health. Check logs and the approved health signal, confirm the expected mount, and retain the volume during replacement."
+        },
+        {
+          "label": "Remove both containers and the named volume as one cleanup action.",
+          "verdict": "avoid",
+          "outcome": "Keep the named volume outside routine container cleanup",
+          "explain": "Removing the failed and replacement containers is separate from deleting persistent data. Confirm the volume's owner, backup, and approval before any deletion."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated container lifecycle exercise."
+}
+```
+
+:::predict `thumbnail-worker` is stopped, and its logs show the queue setting is missing. The updated value is in the reviewed deployment definition, but not in the existing container. Should the operator use `start` or create a replacement?
+Create a replacement with the reviewed launch settings. `start` reuses the stopped container's original configuration. Inspect its mounts and retain the volume while validating the replacement, then retire the old instance according to the rollout plan.
+:::
+
+:::warning Common pitfalls
 - **Using `start` after changing an environment variable in a terminal.** Recreate the container with the corrected setting.
 - **Inspecting only running instances.** Include stopped containers when investigating an exit.
 - **Treating `exec` changes as permanent.** Put required changes into the image or deployment definition.
 - **Deleting a volume during routine container cleanup.** Verify its contents, backup, and owner separately.
 - **Assuming “running” means service-ready.** Test the application endpoint or its documented health signal.
 - **Running Podman commands as the wrong account.** Confirm rootless or rootful ownership before troubleshooting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select commands for inventory, configuration inspection, logs, and an in-container diagnostic.
 - Distinguish starting an existing container from creating a replacement.
 - Explain why container removal and volume removal are separate decisions.
 - Diagnose a process exit using evidence before repeating restarts.
+:::
 
 ## Summary
 

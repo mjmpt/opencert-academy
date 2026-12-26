@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional records office restarts its document indexer after a node replacement and finds that the local cache directory is empty. The cache is safe to rebuild, but the same Deployment also writes an audit queue that must survive Pod replacement. The operations team must separate disposable container storage from durable storage and verify how the cluster binds a request to an actual volume.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,30 @@ After the claim is bound, deploy the workload and verify that the Pod mounts it 
 
 Before a migration or decommission, record which claim and volume back the data, who owns backups, and what the reclaim policy does. Review the effect of deleting the workload separately from deleting its claim. A Deployment can be removed while a PVC remains, depending on manifest and cleanup actions. Preserve data intentionally, and dispose of it through the approved retention process when it is no longer required.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The `audit-queue` claim is `Bound`, yet the indexer reports that its audit directory is empty after a Pod replacement. Binding confirms a storage relationship; it does not prove that the new Pod mounted the intended claim at the path the application uses. Compare the Deployment's volume claim reference and `volumeMounts` path with the application's configured directory. Inspect Pod events for mount or attachment errors, and check whether the application writes to a different path inside the container. Avoid deleting the claim or recreating the volume while data ownership is unclear. After correcting a reviewed workload path, perform a controlled write and read, and verify recovery with the documented backup process.
+
+:::predict The PVC is `Bound`, but the replacement indexer reports an empty audit directory. What should be checked before touching the claim?
+Verify the Pod's claim reference, mounted path, mount events, and application's configured data directory. `Bound` does not prove the application is using that volume. Preserve the claim until the data path and backup implications are understood, then verify a controlled read and write.
+:::
+
+:::warning Common pitfalls
 - **Writing important state only to the container layer.** A replacement Pod may start with a clean writable layer. Put durable data on an appropriate volume or external service.
 - **Using `emptyDir` for data that must survive Pod removal.** It is useful for Pod-scoped scratch space, not durable records.
 - **Assuming the example StorageClass exists.** Class names and capabilities are cluster-specific. Inspect actual StorageClasses and platform documentation.
 - **Treating a claim as proof of safe shared writes.** Access modes and drivers have defined limits. Validate application concurrency and backend behavior.
 - **Deleting a claim to fix a pending Pod.** This can destroy or detach useful data. Read PVC events and inspect provisioning first.
 - **Equating `Bound` with a tested backup.** Binding confirms a storage relationship, not recoverability. Test restoration through the documented process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish temporary container or Pod storage from persistent storage.
 - Explain the relationship between PVC requests, PV resources, and StorageClasses.
 - Identify the claim reference and mount path in a workload manifest.
 - Diagnose a Pod waiting for storage by checking claim state and events.
 - Recognize that storage access modes do not replace application concurrency design.
+:::
 
 ## Summary
 

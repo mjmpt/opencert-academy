@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company plans to embed a GPL-licensed command-line utility in a proprietary dispatch product. The utility runs as a separate process and exchanges JSON over a local socket. A developer says the design is safe because the programs are separate, while procurement has only recorded “GPL” in a spreadsheet.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,32 @@ For an MPL-2.0 library, the same team would map the exact files and changes. If 
 
 The dependency gate can automate evidence collection: license identifier, source URL, version, checksum, notice-file presence, and whether local patches exist. A policy rule can reject missing or unreviewed identifiers. It cannot reliably decide every combined-work question. Escalate when the combination, exception, patent terms, or distribution model is uncertain. After approval, include the conditions in release tasks and re-open review when an upgrade changes the license or architecture.
 
-## Common pitfalls
 
+### Worked diagnostic: an integration fact is missing from the review record
+
+A dependency review for `route-helper` records `GPL-3.0-only` and says “separate process,” but does not state whether the utility and dispatch product are distributed in one installer. The package manifest confirms both executables are present in the customer bundle. The architecture diagram shows JSON over a local socket, and a local patch changes the utility's output. These are concrete facts the reviewer needs. They do not, on their own, establish a legal conclusion about the combination.
+
+Pause the approval decision and complete the factual record: exact upstream version and license evidence, patch diff, process and communication boundary, package contents, customer delivery path, and any source or notice materials currently included. Preserve the manifest, hashes, diagram, build record, and proposed release artifact. Do not characterize the bundle as compatible or incompatible based only on the process boundary. Send the complete record to the designated legal reviewer and ask which release actions or additional evidence are required. If the reviewer identifies a gap, track it to an owner and keep the release decision open until the required response is documented.
+
+When a decision arrives, attach it to the exact component version and artifact. Update the inventory and release checklist with the reviewer-approved action, then inspect the candidate package to verify that the documented materials are present. Reopen review if the version, patch, packaging, or delivery model changes. This process keeps engineering observations separate from legal interpretation.
+:::predict Evidence: the customer installer contains both the GPL-3.0-only utility and dispatch product, but the review record says only “separate process.” What is the next appropriate action?
+Complete and preserve the exact version, patch, architecture, package, and delivery facts, then escalate them to the designated legal reviewer. Do not infer a conclusion from the process boundary.
+:::
+
+:::warning Common pitfalls
 - **Treating a process boundary as decisive.** Record the integration facts and obtain review of the actual combination.
 - **Writing only “GPL” in the inventory.** Preserve exact version and any “only” or “or later” choice.
 - **Assuming weak copyleft means no source obligations.** Map covered files and modifications.
 - **Approving an upgrade from the old version’s review.** Recheck license files and exceptions for every pinned release.
 - **Using a scanner result as legal advice.** Use it to find evidence, then resolve the conditions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that license compatibility depends on license terms and how works are combined and distributed.
 - Distinguish permissive, file-oriented copyleft, and stronger reciprocal licensing patterns.
 - Identify source availability and notice duties as potential distribution requirements.
 - Recognize why exact license versions and exceptions matter.
+:::
 
 ## Summary
 

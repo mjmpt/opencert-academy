@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance team requests a change to the memory limit of a reporting Deployment after a measured workload increase. The platform operator must determine how the object is managed, inspect the proposed manifest, apply only the approved change, and confirm the API accepted the resulting configuration.
+:::
 
 ## What you need to know
 
@@ -98,21 +98,29 @@ Before deleting an object, identify its owner and data implications. Deleting a 
 | `scale` | Set a workload replica count | Check desired and ready replicas |
 | `delete` | Request object removal | Check owner behavior and dependent effects |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A reviewed manifest changes the reporting memory limit, but `kubectl diff` also shows a namespace change and a new image tag. The ticket only authorizes the resource adjustment. Treat the unrelated differences as a scope mismatch: confirm the explicit context and namespace, compare the local file with the approved change, and ask the owner to correct or separately authorize the other edits. After applying the approved file, remember that an accepted API request does not prove the rollout is ready. Check rollout status, the resulting Deployment, Pod conditions, and logs if progression stalls. Do not retry apply to make a confusing diff disappear. Preserve the diff and the final applied revision in the change record.
+
+:::predict The diff for an approved memory adjustment also changes namespace and image. What should the operator do before applying, and what evidence is still needed after apply?
+Pause and reconcile the context, namespace, and image changes with the approved request. Apply only the reviewed scope. Then check rollout progression, resulting object state, and Pod health because API acceptance alone does not establish a successful application rollout.
+:::
+
+:::warning Common pitfalls
 - **Applying before checking the target.** Set an explicit context and namespace, then inspect the object identity.
 - **Treating a diff as a lock.** Confirm the live result after applying because the cluster can change between operations.
 - **Editing a generated Pod.** Modify its owner workload when the change is intended to persist.
 - **Using imperative changes without follow-up.** Record temporary intent and update the durable source of truth when required.
 - **Assuming API acceptance equals application health.** Check rollout status, readiness, and relevant logs.
 - **Using broad selectors for a single-object task.** Name the resource directly unless the approved scope is intentionally a set.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize Kubernetes object identity fields and the role of a manifest.
 - Compare declarative configuration with imperative management.
 - Select safe `kubectl` commands for review, update, and verification.
 - Understand why controller-owned resources should be changed through their owner.
+:::
 
 ## Summary
 

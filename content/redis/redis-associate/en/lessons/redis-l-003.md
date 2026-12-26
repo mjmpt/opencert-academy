@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional equipment rental company is replacing a database lookup on its service desk screen. Each request needs the current status, assigned depot, and a few descriptive fields for one rental asset. The team wants to update a single field without decoding and rewriting a whole JSON string. It also needs a clear rule for which values belong in this record and which belong in other Redis structures.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,81 @@ The validation belongs to the application because Redis hashes do not impose a r
 
 The team can now define an API contract: status values come from a fixed set, `weight_grams` is an integer represented as text in Redis, and `depot` uses a controlled depot code. Application code validates those constraints before writing. A Redis hash stores values; it does not validate that `status` is a permitted value or that two fields agree. Validation should happen where the application has enough business context to reject bad input.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A service desk request reads `status` as `ready`, but the support screen lacks the depot field. A targeted `HGET` can succeed even when a different field is absent, because Redis hashes do not enforce a schema. Inspect only the named record with `HMGET` or a controlled `HGETALL`, then compare the result with the application contract and the writer responsible for depot. Do not infer that the whole record is complete from one successful field read. If the field is missing, determine whether this asset predates the migration or a writer omitted it. Backfill with validated data and keep unrelated fields intact.
+
+### Check the service desk record
+
+The equipment desk wants to know whether a change to the status field will erase the depot or the inspection date. This example starts with the same asset in the north depot and an inspection date of 2027-01-08.
+
+```oca-lab
+{
+  "id": "redis-l-003-asset-check",
+  "type": "terminal",
+  "cwd": "/lab",
+  "title": "Verify an equipment status update",
+  "prompt": "An inspection starts for asset A-1042. Its record includes the next inspection date. Use this isolated simulation to update the status and verify the other fields.",
+  "promptText": "127.0.0.1:6379>",
+  "hostTitle": "redis-cli",
+  "envBadge": "Simulation",
+  "welcome": "An inspection starts for asset A-1042. Its record includes the next inspection date. Use this isolated simulation to update the status and verify the other fields.",
+  "tasks": [
+    {
+      "id": "status",
+      "prompt": "Read just the status field of asset:{A-1042} with HGET.",
+      "hint": "HGET asset:{A-1042} status",
+      "accept": [
+        "^HGET\\s+asset:\\{A\\-1042\\}\\s+status$"
+      ]
+    },
+    {
+      "id": "update",
+      "prompt": "Set the existing status field to inspection using HSET.",
+      "hint": "HSET asset:{A-1042} status inspection",
+      "accept": [
+        "^HSET\\s+asset:\\{A\\-1042\\}\\s+status\\s+inspection$"
+      ]
+    },
+    {
+      "id": "verify",
+      "prompt": "Read status, depot and inspection_due in that order using HMGET.",
+      "hint": "HMGET asset:{A-1042} status depot inspection_due",
+      "accept": [
+        "^HMGET\\s+asset:\\{A\\-1042\\}\\s+status\\s+depot\\s+inspection_due$"
+      ]
+    }
+  ],
+  "commands": {
+    "HGET asset:{A-1042} status": "\"ready\"",
+    "HSET asset:{A-1042} status inspection": "(integer) 0",
+    "HMGET asset:{A-1042} status depot inspection_due": "1) \"inspection\"\n2) \"north\"\n3) \"2027-01-08\""
+  }
+}
+```
+
+The integer reply counts newly added fields. Updating an existing status returns zero even though the value changed. The final read shows the new status, the original depot and the scheduled date. A client that treats zero as a failed update would raise a false alarm.
+
+:::predict The asset status reads correctly, but the depot is absent. What should be checked before declaring the hash healthy?
+Read the required fields explicitly and compare them with the application contract and migration state. A successful `HGET` proves only that field was returned. Identify the owning writer or backfill source, validate the depot value, and update that field without replacing unrelated attributes.
+:::
+
+:::warning Common pitfalls
 - **Treating a hash as a nested document.** Hash fields are named values, not nested paths. Choose JSON when nested structures and path operations are central.
 - **Assuming HSET replaces the entire record.** It creates or updates the supplied fields and preserves fields omitted from the command.
 - **Calling HGETALL for every small screen.** Read only the fields needed when records can grow or include unnecessary data.
 - **Relying on implicit defaults for absent fields.** Define absence handling in the application contract.
 - **Mixing unrelated data in one hash.** Keep record ownership and access patterns understandable.
 - **Forgetting redis-py response decoding.** Without decoding configuration, code may receive bytes and compare them incorrectly with Python strings.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify a Redis hash as a fit for a mostly flat object with field-level access.
 - Distinguish the Redis key from a field name and its stored value.
 - Choose `HGET`, `HMGET`, or `HGETALL` based on the fields a request needs.
 - Explain that `HSET` changes supplied fields and does not erase omitted fields.
 - Recognize when nested document requirements call for a different data type.
+:::
 
 ## Summary
 

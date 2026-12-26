@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public transport operator releases a passenger information service every two weeks. A recent change passed automated tests but caused incorrect arrival estimates after reaching all users at once. The incident review found no controlled production approval, no gradual exposure, and no quick way to identify the release that introduced the issue. The team must preserve a fast delivery path while reducing the impact of a bad deployment.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,33 @@ During an incident, pause further promotion first. Identify the running artifact
 | Blue-green | Traffic switches between environments | Validate inactive environment before switch | Duplicate capacity and shared data |
 | Feature flag | Behavior toggled separately from deployment | Flag permissions and expiry | Stale flags and hidden code paths |
 
-## Common pitfalls
 
+### Worked diagnostic: a canary is healthy but the release identity is unclear
+
+A canary dashboard shows normal latency and error rate, but the production deployment record lists release `2.7.4` while the staging record lists `2.7.4-rc2`. The team expected promotion of the same tested package. The canary's health measures answer how the running service behaved; they do not prove which source and artifact reached it. Before increasing traffic, compare the deployed package digest, source commit, and environment configuration reference.
+
+Preserve the staging and production records, canary start time, route percentage, health windows, and observed release identifiers. Inspect whether the production job rebuilt the package or resolved a moving version label after approval. Verify the deployment system's record against the actual running workload using its supported inspection method. If identities differ, pause promotion and identify whether the difference is an intentional release candidate transition or an unintended rebuild. Do not treat matching human-readable version strings as proof that package bytes match.
+
+Once identity is established, evaluate the health gate over the agreed observation period and confirm the business signal, such as arrival estimate accuracy, remains within the team's release threshold. If it does not, hold or reverse exposure according to the preapproved recovery path, checking data compatibility first. The incident record should connect the artifact, source revision, target, time, measurements, and decision owner.
+:::predict Evidence: canary health is normal, but staging and production records name different release versions despite an expectation of same-artifact promotion. What must be verified before traffic increases?
+Compare the running package digest and source commit with both deployment records, and inspect whether production rebuilt or resolved a moving label. Pause expansion until the identity difference is understood.
+:::
+
+:::warning Common pitfalls
 - **Confusing delivery with automatic production deployment.** State whether an authorized release decision remains.
 - **Treating a stage name as a security control.** Enforce permissions and environment protection in the platform.
 - **Rebuilding after approval.** Deploy the same identified artifact that passed validation.
 - **Assuming rollback reverses data.** Check schema and data compatibility before defining recovery.
 - **Canary without useful metrics.** Select signals tied to customer and system behavior before rollout.
 - **Leaving flags forever.** Track ownership, default behavior, and cleanup in follow-up work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare continuous delivery with continuous deployment.
 - Select a rollout approach based on traffic, compatibility, and recovery needs.
 - Explain why approvals, branch restrictions, and scoped secrets belong at the deployment boundary.
 - Identify the artifact and monitoring evidence needed to investigate a release.
+:::
 
 ## Summary
 

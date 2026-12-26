@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small software company releases a scheduling service once every few months. Each release requires an engineer to copy files onto a server, edit configuration by hand, and restart processes in a fixed order. A failed release is difficult to reproduce, and developers rarely see production errors. The operations lead wants repeatable delivery and shared responsibility without treating every change as an emergency.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,93 @@ Each sprint, developers review incidents and operational feedback alongside feat
 | Continuous integration | Detect integration defects early | Run checks consistently on each change |
 | Progressive rollout | Limit impact while observing change | Define pause and recovery thresholds |
 
-## Common pitfalls
 
+### Worked diagnostic: a release works in staging but fails at runtime
+
+A release ticket reports that the same application image passed staging checks but fails its readiness check in production. The image digest matches in both environments. The startup log names a missing `QUEUE_URL`, while the release manifest shows that the variable is present in staging and absent from the production configuration. The evidence narrows the failure to runtime configuration, not a different build artifact or a source-code change. Rebuilding the image would make the release identity harder to compare without addressing the missing input.
+
+Preserve the deployed digest, revision, release record, readiness output, and a redacted configuration inventory. Compare required variable names and secret references across environments, never copying secret values into a ticket or lesson log. Confirm whether the production reference exists and whether the workload identity can read it. If a configuration correction is authorized, change the controlled runtime configuration, roll out through the normal path, and verify that the process starts and becomes ready. Do not print credentials to prove they loaded. A safe diagnostic can report presence, version, or a nonsecret validation result.
+
+Once service is restored, add a pre-release check for required configuration keys and secret-reference permissions. Keep configuration out of the image so the same artifact can move through environments, but treat the release configuration as a versioned, reviewable input. Record the exact configuration revision alongside the image digest.
+:::predict Evidence: staging and production run the same image digest, but production startup reports missing `QUEUE_URL` and its release configuration lacks that key. What should be checked before rebuilding?
+Compare the approved runtime configuration and secret-reference permissions, keeping secret values out of logs. Correct the missing input through the controlled release path, then verify startup and readiness for the same image.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-003-runtime-config-triage",
+  "type": "branch",
+  "title": "Separate build identity from runtime configuration",
+  "prompt": "Use the deployment evidence to select a safe recovery and prevention step.",
+  "start": "missing",
+  "nodes": {
+    "missing": {
+      "prompt": "The production process reports missing `QUEUE_URL`. Staging and production have the same image digest; the production configuration manifest lacks the key. What should happen next?",
+      "choices": [
+        {
+          "label": "Rebuild the image until the error disappears.",
+          "verdict": "avoid",
+          "outcome": "The identified runtime input remains missing and artifact comparison is obscured.",
+          "explain": "The same digest runs in staging. Evidence identifies a production configuration gap."
+        },
+        {
+          "label": "Print all environment values to the incident ticket so the difference is obvious.",
+          "verdict": "avoid",
+          "outcome": "The ticket may expose credentials or other sensitive values.",
+          "explain": "Compare names and reference metadata. Keep secret values out of logs and tickets."
+        },
+        {
+          "label": "Verify the approved configuration reference and access permission, then apply a reviewed runtime configuration correction.",
+          "verdict": "best",
+          "outcome": "The recovery addresses the missing input while retaining artifact identity.",
+          "explain": "Check that the reference exists and the workload can access it without revealing its value.",
+          "next": "guard"
+        }
+      ]
+    },
+    "guard": {
+      "prompt": "The application becomes ready with the same digest. Which control gives earlier feedback next time?",
+      "choices": [
+        {
+          "label": "Add a pre-release check for required keys and secret-reference permissions.",
+          "verdict": "best",
+          "outcome": "Configuration completeness is checked before production startup.",
+          "explain": "Validate presence and access safely, without printing secret contents."
+        },
+        {
+          "label": "Bake a production-only secret into the container image.",
+          "verdict": "avoid",
+          "outcome": "The artifact becomes environment-specific and may expose sensitive data.",
+          "explain": "Keep configuration external to the image and use an approved secret mechanism."
+        },
+        {
+          "label": "Treat the successful readiness check as proof that all runtime settings are correct.",
+          "verdict": "avoid",
+          "outcome": "Readiness covers only its configured checks.",
+          "explain": "Keep checks aligned with required dependencies and configuration inputs."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Building a different artifact for production.** That breaks the link to tested output. Promote the same versioned artifact through environments.
 - **Treating a container as a complete isolation boundary.** The host kernel and platform remain shared dependencies. Define resource and security boundaries explicitly.
 - **Using liveness to test every dependency.** A downstream outage can trigger restart loops. Separate process viability from traffic readiness.
 - **Putting credentials in images or repositories.** Image layers and history can retain them. Inject references to managed secret material at runtime.
 - **Calling automation a rollback plan.** Reverting application bits may not reverse data or external effects. Test compatibility and recovery steps.
 - **Measuring only deployment frequency.** Faster releases do not prove users are better served. Track reliability and user-facing outcomes as well.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how build, release, and run stages differ.
 - Identify runtime configuration and durable data that should remain outside disposable instances.
 - Distinguish readiness from liveness and select the right signal.
 - Describe DevOps as shared feedback and operational responsibility.
 - Connect short delivery cycles with automated checks and controlled rollout.
+:::
 
 ## Summary
 

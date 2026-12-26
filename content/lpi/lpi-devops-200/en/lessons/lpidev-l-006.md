@@ -41,11 +41,11 @@ sources:
 exam_version: 2.0 (objectives 2.0.0)
 ---
 
-## Scenario
-
+:::brief Scenario
 A public agency's reporting application runs as one service on a virtual machine. A modernization project separates the API, scheduled report processor, and relational database. Procurement prefers provider-neutral components. Operations needs consistent releases, useful alerts, and a response procedure that works during a platform incident.
 
 The design team compares managed application platforms with an open source runtime stack. The decision must cover more than deployment syntax. It must state what happens when an instance fails, where configuration lives, how teams inspect service health, and how the application could be moved if the agency changes providers.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,93 @@ For exit planning, the team exports report metadata and sample objects, deploys 
 | Operations | Which metrics and support routes are provided? | Who maintains observability and on-call response? | Dashboard, alerts, and incident runbook |
 | Portability | Which APIs or data formats are proprietary? | Which external services does the component require? | Tested migration notes and known dependencies |
 
-## Common pitfalls
 
+### Worked diagnostic: a platform API rejects one workload identity
+
+A deployment begins failing after a platform team rotates a workload identity. The platform API returns `401` for requests from the new deployment, while requests from an older deployment remain successful. The service endpoint is reachable and the response identifies an authentication failure. This points first to identity, token audience, or credential configuration, rather than routing or general platform availability. It does not justify broadening permissions: an authentication failure and an authorization denial are different signals, and changing roles may not repair an invalid token.
+
+Capture the request timestamp, workload identity name, platform endpoint, status code, request correlation ID, and the nonsecret token audience or issuer metadata exposed by approved diagnostics. Never record the token itself. Compare the new deployment's identity binding with the known-good deployment and check whether the rotation changed issuer, audience, or credential reference. If authentication succeeds but the API then returns `403`, inspect the least-privilege role assignment for the exact operation and resource. Have the identity and platform owners review the change through their normal process.
+
+After a scoped correction, test a read-only operation first and verify audit records attribute it to the intended identity. Then test the required operation and confirm unrelated resources remain denied. This sequence tests both access and boundary. Keep an owner for identity lifecycle, platform policy, and application configuration so future rotations have a defined handoff.
+:::predict Evidence: the new deployment receives `401`, the endpoint is reachable, and the old deployment still succeeds after an identity rotation. What should be checked before changing role permissions?
+Compare the new workload's identity binding and approved issuer, audience, and credential-reference metadata. Do not expose a token. If authentication later succeeds but returns `403`, then investigate the narrow permission required.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-006-platform-identity-triage",
+  "type": "branch",
+  "title": "Diagnose a platform API identity failure",
+  "prompt": "Choose checks that follow the observed status and preserve least privilege.",
+  "start": "auth",
+  "nodes": {
+    "auth": {
+      "prompt": "The endpoint is reachable. The new workload gets `401` after an identity rotation; the old workload still succeeds. What should be checked first?",
+      "choices": [
+        {
+          "label": "Compare the new identity binding and approved issuer, audience, and credential-reference metadata without logging the token.",
+          "verdict": "best",
+          "outcome": "The investigation tests authentication inputs tied to the changed workload.",
+          "explain": "A reachable endpoint and 401 point to authentication evidence before role changes.",
+          "next": "access"
+        },
+        {
+          "label": "Grant the workload administrator access to every platform resource.",
+          "verdict": "avoid",
+          "outcome": "The permission expansion is unrelated to validating token identity and scope.",
+          "explain": "Broad access increases risk and may not fix an invalid token."
+        },
+        {
+          "label": "Disable identity checks for this service until deployment is stable.",
+          "verdict": "avoid",
+          "outcome": "The service loses an important control without diagnosing the failure.",
+          "explain": "Keep authentication enforced and follow the approved identity recovery process."
+        }
+      ]
+    },
+    "access": {
+      "prompt": "Authentication now succeeds, but one required operation returns `403`. How should the team proceed?",
+      "choices": [
+        {
+          "label": "Keep the role unchanged because the endpoint accepts the identity.",
+          "verdict": "avoid",
+          "outcome": "The required operation remains unauthorized.",
+          "explain": "A 403 after authentication is evidence to inspect authorization for the exact action and resource."
+        },
+        {
+          "label": "Grant all actions on the platform to avoid another rollout.",
+          "verdict": "avoid",
+          "outcome": "The new access exceeds the stated need.",
+          "explain": "Do not solve a narrow denial with broad privileges."
+        },
+        {
+          "label": "Review the least-privilege assignment for the exact operation and resource, then verify audit attribution and unrelated denials.",
+          "verdict": "best",
+          "outcome": "The required access can be granted without discarding the boundary.",
+          "explain": "Use read-only validation where possible, then verify both allowed and denied cases."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating Kubernetes YAML as proof that an application can move unchanged. Review storage, identity, network, and provider integrations.
 - Selecting a platform based only on the ease of its first deployment. Include upgrades, monitoring, recovery, and exit work.
 - Assuming open source means no vendor or operational dependency. The team still needs maintainers, support, capacity, and security ownership.
 - Using readiness checks that depend on every downstream service. A temporary database fault can then remove all API instances from service.
 - Retrying every failed call immediately. Bound retries and consider the effect on a struggling dependency.
 - Defining a portability interface without testing semantic differences such as acknowledgement, ordering, or consistency.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how platform services abstract infrastructure and where customer responsibilities remain.
 - Compare managed offerings with open source components by lifecycle and operational ownership.
 - Recognize that standards and containers reduce some coupling but do not eliminate provider-specific dependencies.
 - Relate observability signals and failure handling to service boundaries.
 - Evaluate whether the architecture has a real, tested migration and recovery path.
+:::
 
 ## Summary
 

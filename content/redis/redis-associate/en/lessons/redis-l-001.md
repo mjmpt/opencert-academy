@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional equipment service has a Python portal that shows work orders, technician queues, and a live dispatch board. The first implementation stores every record as one serialized string. A change to one field requires reading and rewriting the whole value, and the team has no direct way to ask which technicians are waiting or to order urgent work. You need to map each feature to the operations it performs before choosing Redis structures.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,29 @@ These commands are separate requests. A failure can leave the hash updated while
 | Test unique membership | Set | `sadd`, `sismember` | No rank or stable order |
 | Retrieve unique members by score | Sorted set | `zadd`, `zrange` | Score semantics and member updates need clear rules |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A dispatch dashboard shows a job in the open-order list, but the technician lookup returns no matching skill and the priority view ranks another job first. The three views use separate Redis structures, so the first task is to inspect each exact key and its type, then compare the job identifier and score convention. Check the hash for current state, the set for membership, and the sorted set with scores. Do not repair all three by rewriting a serialized record: that would not update the separate indexes. If one structure is stale, identify the writer or interrupted step and apply a controlled repair for the affected identifier. Record whether partial updates are acceptable or require a coordinated operation.
+
+:::predict The order appears in a queue, but its skill membership and priority view disagree. What should the operator compare before repairing data?
+Inspect the exact keys and types, then verify the same member ID, set membership, hash state, sorted-set score, and score ordering convention. These are separate structures and writes can partially succeed. Repair the identified stale index through a controlled path.
+:::
+
+:::warning Common pitfalls
 - **Choosing a list for a ranked board.** Lists express sequence position, not a sortable score. Use a sorted set when score order drives reads.
 - **Choosing a set when duplicates matter.** Set members are unique. Use a list or another model if repeated events are meaningful.
 - **Serializing every record by habit.** A string is valid when the whole value is read and replaced together, but it hides field-level operations.
 - **Assuming JSON is built into every deployment.** Verify server capability and client command support before adopting JSON paths.
 - **Treating a client method as a new data type.** redis-py maps Python methods to Redis operations; the server's value type still governs behavior.
 - **Repairing a wrong-type error by deleting the key.** Find the conflicting writer and confirm ownership before any destructive action.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Infer the structure from the required read and update pattern, not from the source language's object model.
 - Distinguish ordered sequences, unique membership, and score ordering.
 - Recognize when a flat hash or nested JSON document matches the record shape.
 - Separate Redis semantics from redis-py method names.
+:::
 
 ## Summary
 

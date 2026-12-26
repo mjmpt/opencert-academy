@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company discovers that a commit on its shared deployment branch included an obsolete firewall rule. The commit has already been fetched by the operations team, and a deployment is waiting for a corrected change. The repository maintainer must reverse the behavior without making colleagues’ history diverge.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,33 @@ For an unshared commit that should be split into smaller commits, an operator mi
 
 If a file was staged accidentally, unstage just that path while retaining its contents. Inspect the staged diff and working-tree diff independently. This is important because Git can hold different versions of a file in the index and working tree. Review each before committing so the new snapshot contains only the intended change.
 
-## Common pitfalls
 
+### Worked diagnostic: the staged patch is not the working-tree patch
+
+A developer plans to amend a commit but notices that `git status --short` shows both a staged modification and a second unstaged edit to the same file. The staged diff contains the intended bug fix. The working-tree diff contains an unrelated configuration change. Amending now would include only the index snapshot, but a later commit could accidentally pick up the unrelated edit. A hard reset would risk discarding useful tracked work without clarifying which version belongs in the repair.
+
+Inspect `git diff --cached -- file` and `git diff -- file` separately, then compare them with the relevant commit. Confirm the current branch and whether the commit has been pushed. If the intended fix is private, stage only its paths and amend only after reviewing the staged snapshot. Keep the unrelated edit in place and record why it remains unstaged. If the original commit is shared, prefer a new corrective commit or reviewed revert rather than changing the published history. Do not use a blanket reset to make the status look clean.
+
+After the repair, inspect both diffs and status again, run focused tests, and make sure the commit contains the intended change alone. A clean working tree is useful, but a correctly understood working tree is the real safety check.
+:::predict Evidence: the staged diff contains the repair, while an unrelated edit to the same file remains unstaged. What should be reviewed before amending?
+Review the index and working-tree diffs separately and confirm whether the commit is shared. Amend only the intended staged snapshot if it is private; otherwise use the team's forward correction process.
+:::
+
+:::warning Common pitfalls
 - **Hard-resetting before checking status.** This can destroy valuable tracked edits. Inspect and preserve the intended work first.
 - **Resetting a shared branch to erase a public commit.** Teammates may have based work on it. Prefer a reviewed revert for a forward correction.
 - **Amending a published commit casually.** The replacement hash can disrupt everyone who fetched the old commit.
 - **Reverting without examining later dependencies.** The inverse patch may break code that now relies on the original change.
 - **Confusing an unstaged edit with a staged snapshot.** Inspect both diffs because they can differ.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the working tree, index, and `HEAD` as distinct places where changes are represented.
 - Compare reset modes by which references, index contents, and files they affect.
 - Select revert for a shared-history correction and explain why it adds a new commit.
 - Recognize that amend and reset rewrite local history by changing references or commit identity.
 - Review conflicts and dependent changes before accepting an inverse patch.
+:::
 
 ## Summary
 

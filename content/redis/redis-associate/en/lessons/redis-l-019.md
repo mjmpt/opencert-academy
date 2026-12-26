@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A marketplace team receives a ticket about abandoned checkout records that appear to remain after their expected retention period. The Redis database also serves live carts, sessions, and rate-limit counters, so an audit must not pause request traffic. You need to enumerate likely keys, inspect a small sample, and give the application owner evidence without deleting data during discovery.
+:::
 
 ## What you need to know
 
@@ -101,20 +101,80 @@ Suppose the service owner confirms that the naming pattern covers two schema gen
 
 Production load changes the right batch size. A maintenance operator can begin with a small `COUNT`, observe command latency and server health, and stop if the application shows pressure. Increasing `COUNT` can reduce round trips but may increase work in one call. Decreasing it can spread work across more calls, while still requiring a full pass. Do not run several full scans concurrently merely to finish sooner. Coordinate with the service owner and use one controlled scan unless a documented need justifies more.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "redis-associate-019-decision-branch",
+  "type": "branch",
+  "title": "Complete a safe keyspace audit",
+  "start": "cursor",
+  "nodes": {
+    "cursor": {
+      "prompt": "A SCAN response has an empty batch and cursor 84. The pattern is checkout:abandoned:* and traffic continues. What should happen?",
+      "choices": [
+        {
+          "label": "Stop and report that the pattern has no keys.",
+          "verdict": "avoid",
+          "outcome": "Evidence interpreted",
+          "explain": "A nonzero cursor means the iteration is not complete."
+        },
+        {
+          "label": "Continue with cursor 84 through cursor zero, and report a time-spanning inventory.",
+          "next": "classify",
+          "verdict": "best",
+          "outcome": "Next diagnostic selected",
+          "explain": "Empty batches do not end iteration; live changes prevent snapshot claims."
+        }
+      ]
+    },
+    "classify": {
+      "prompt": "The completed scan found hash and string keys, including one persistent key. What is the safe next step?",
+      "choices": [
+        {
+          "label": "Use TYPE and approved metadata, ask the owner to map key forms to lifecycle policy, and keep the audit read-only.",
+          "verdict": "best",
+          "outcome": "Safe action selected",
+          "explain": "Persistence alone does not establish a leak or authorize deletion."
+        },
+        {
+          "label": "Delete the persistent key because every abandoned checkout should expire.",
+          "verdict": "avoid",
+          "outcome": "Operational result interpreted",
+          "explain": "The pattern and TTL do not establish ownership or retention policy."
+        }
+      ]
+    }
+  },
+  "trademark": "Redis is a trademark of Redis Ltd. OpenCert Academy is not affiliated with or endorsed by Redis Ltd."
+}
+```
 
+### Worked incident: checkout retention audit under live traffic
+
+A marketplace ticket claims abandoned checkout keys are never removed. The operator scans `checkout:abandoned:*` with a modest count hint. The first response has no matching names but returns a nonzero cursor. A later response returns keys of hash and string types. One has no TTL and another has a positive TTL. The owner says active and abandoned records share the prefix during migration. Competing explanations include broken cleanup, active migration records, and intentional persistent records. The first empty batch is not evidence that the scan ended.
+
+The operator continues until Redis returns cursor zero and records database, pattern, count hint, start and finish times, and completion state. Duplicate names are deduplicated because a scan may return a key more than once. The operator uses `TYPE` and approved metadata, not broad value reads. The owner maps name forms and types to current and previous schemas. A persistent key is not called a leak until policy says it must expire.
+
+The report gives counts by type and redacted samples, stating that membership could change during the pass. The application team checks writer and cleanup logic for both schema generations, then proposes separate cleanup approval with exact candidates and a recovery plan. The audit remains read-only. This resolves the ticket with evidence about observed keys, iteration completion, and unknown ownership rather than a guessed deletion.
+
+:::predict A scan returned an empty key batch with a nonzero cursor. The operator plans to report that no matching checkout keys remain. Is that conclusion supported, and what should happen next?
+No. Pass the returned cursor to the next `SCAN` call and continue until the cursor returns to zero. Then report a completed observation over time, not an atomic snapshot, because keys can change during the pass. Keep discovery read-only and do not delete candidates.
+:::
+
+
+:::warning Common pitfalls
 - **Using `KEYS` against a busy database.** It may hold up other work. Use cursor-based scanning for production inventories.
 - **Treating `COUNT` as a page size.** It is a hint. Handle variable and empty batches.
 - **Stopping after the first response.** Continue with each returned cursor until zero.
 - **Assuming the result is a snapshot.** Concurrent key changes can affect the iteration. State that limitation in the report.
 - **Deleting as soon as a name matches.** Confirm ownership, retention policy, type, and approval before any mutation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose cursor iteration for an operational keyspace audit.
 - Explain why a pattern and count hint do not make a scan an indexed query.
 - Recognize that a full scan is O(N), even though individual calls are O(1).
 - Distinguish inventory from a snapshot or a deletion workflow.
+:::
 
 ## Summary
 

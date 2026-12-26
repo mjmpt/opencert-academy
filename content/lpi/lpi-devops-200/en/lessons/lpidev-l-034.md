@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company deploys customer-facing APIs and an internal report worker to the same Kubernetes platform. A review finds that the API container runs as root, can escalate privileges, and has unrestricted outbound traffic. The cluster team needs a safer namespace baseline while preserving the report worker’s approved database connection.
+:::
 
 ## What you need to know
 
@@ -131,22 +131,30 @@ Stage changes by inspecting namespace labels and policies, verifying the CNI, ap
 
 During an incident, isolate a compromised workload with a targeted policy or remove its credentials and identity bindings, while preserving service dependencies needed for investigation. NetworkPolicy changes are not a substitute for stopping a malicious process or revoking a leaked external credential. Record the Pod labels, namespace, policy objects, and enforcement provider. That evidence helps determine whether the control was active at the time of the event.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+After Restricted enforcement is enabled, the checkout API's replacement Pod is rejected, while the report worker continues to run. Review the admission warning or rejection and the Pod template for the specific incompatible field, such as root execution or privilege escalation. Do not remove all namespace protections as the first remedy. Confirm whether the workload can meet the baseline through a reviewed security-context change, test a canary, and preserve the report worker's database path while validating NetworkPolicy. Also inspect every policy selecting the worker because additive rules can leave an unintended path open. Record the exact exception and expiry if a temporary deviation is approved. A running old Pod does not prove that a new Pod template will pass admission.
+
+:::predict The checkout replacement Pod is rejected after Restricted enforcement, while an older Pod remains Running. What evidence and test should guide remediation?
+Read the admission rejection and inspect the new Pod template for the incompatible field. Test a reviewed security-context correction in a canary and verify replacement admission. The existing Pod predates the request and does not prove the new template complies.
+:::
+
+:::warning Common pitfalls
 - **Turning on enforcement before checking existing Pod templates.** Start with warnings and audit evidence, fix manifests, and then enforce in stages.
 - **Assuming a policy object means traffic is filtered.** Confirm the CNI implements NetworkPolicy and test actual packet paths.
 - **Expecting a later policy to override an earlier allow.** Applicable rules combine additively, so review every matching policy.
 - **Confusing ingress with egress.** They are isolated independently and must both permit a connection when both apply.
 - **Using NetworkPolicy for TLS or DNS-name filtering.** Use a control designed for application-layer identity or proxy behavior.
 - **Applying Restricted settings without checking OS and version details.** Confirm the Pod OS and pin policy versions where stable behavior matters.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the purpose of `privileged`, `baseline`, and `restricted` Pod Security levels.
 - Distinguish `enforce`, `audit`, and `warn` behavior.
 - Identify the CNI enforcement dependency for NetworkPolicy.
 - Reason about additive rules and the separate ingress and egress directions.
 - Match a threat to the appropriate identity, admission, runtime, or network control.
+:::
 
 ## Summary
 

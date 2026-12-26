@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional meal delivery company has one application that handles menus, orders, driver dispatch, and customer notifications. A menu release now requires a full application deployment, and a slow dispatch query delays checkout. The engineering team must decide how to divide responsibilities without creating a web of fragile dependencies.
+:::
 
 ## What you need to know
 
@@ -96,21 +96,92 @@ The team can use a gateway for external routing while keeping service calls priv
 | Synchronous API call | Caller needs an immediate decision | Latency and dependency availability affect the request |
 | Asynchronous event | Work can complete later and needs buffering | Duplicates, ordering, and eventual consistency need handling |
 
-## Common pitfalls
 
+### Worked diagnostic: duplicate orders after a timeout
+
+A support ticket reports that one customer received two orders after the checkout page timed out. The request log shows the first `POST /v1/orders` reached the order service, but the client did not receive its response. A second request followed with a different idempotency key. The database contains two valid order identifiers, and dispatch has accepted both events. This evidence points to a retry contract failure, not a duplicated database row or a dispatch bug. The order service cannot infer that two requests represent the same intent when their keys differ.
+
+First preserve both correlation identifiers, request timestamps, order records, and event identifiers. Confirm whether the customer intentionally submitted a second order before taking corrective action. For new requests, the client should reuse the same idempotency key for retries of one submission, and the order service should return the recorded result for that key. Do not delete one order by editing a shared table. Use the supported cancellation path so payment, dispatch, and customer notification owners can reconcile their records. Then add a test that simulates a response loss after the write and verifies a repeated request does not create another order. Track duplicate-order reports and idempotency conflicts after the fix.
+
+The diagnostic separates a network timeout from proof that the operation failed. A timeout describes what the caller observed. It does not show whether the service committed the request. The service's durable record and event trace are the evidence for that decision.
+:::predict Evidence: the first request created an order, its response was lost, and the retry used a different idempotency key. What should the operator verify before correcting the duplicate?
+Confirm customer intent and trace both orders across payment and dispatch using their IDs and event records. Do not delete a row directly. Correct through the supported cancellation workflow, then test retries with a stable key.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-001-idempotent-order-recovery",
+  "type": "branch",
+  "title": "Trace a repeated order safely",
+  "prompt": "Use request and service evidence to decide how to handle a duplicate order report.",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "The first order request reached the service, but its response timed out. The retry has a new idempotency key and created a second order. What is the next step?",
+      "choices": [
+        {
+          "label": "Delete the newer database row directly and tell dispatch to ignore it.",
+          "verdict": "avoid",
+          "outcome": "Downstream payment and dispatch state may remain inconsistent.",
+          "explain": "A database edit bypasses the service owner and can leave other records or events active."
+        },
+        {
+          "label": "Trace both order IDs and events, confirm customer intent, then use the supported cancellation or reconciliation path.",
+          "verdict": "best",
+          "outcome": "The correction accounts for downstream owners and preserves a record.",
+          "explain": "A lost response does not prove the write failed. Use durable service evidence before correcting state.",
+          "next": "retry"
+        },
+        {
+          "label": "Retry again with another new key to see whether the service is responsive.",
+          "verdict": "avoid",
+          "outcome": "Another request could create additional work.",
+          "explain": "Do not use a new key to test whether an earlier write succeeded."
+        }
+      ]
+    },
+    "retry": {
+      "prompt": "The incident is reconciled. What change should prevent the same failure mode?",
+      "choices": [
+        {
+          "label": "Have retries for one submission reuse its idempotency key and test the lost-response case.",
+          "verdict": "best",
+          "outcome": "The service can return the prior result for a repeated intent.",
+          "explain": "Exercise the case where the write succeeds but the response is lost, and verify one durable order."
+        },
+        {
+          "label": "Increase the client timeout and remove idempotency handling.",
+          "verdict": "avoid",
+          "outcome": "Longer waits do not remove ambiguous outcomes.",
+          "explain": "A timeout can still occur after a successful write, so retry safety remains necessary."
+        },
+        {
+          "label": "Make dispatch reject every order with a similar customer and time.",
+          "verdict": "avoid",
+          "outcome": "Legitimate separate orders may be rejected.",
+          "explain": "Duplicate detection should use the operation identity and service contract, not a broad time-based guess."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Splitting by technical layer.** A database service and a business-logic service can force every feature across the same boundary. Group behavior by capability and ownership.
 - **Sharing writable tables.** Multiple services then depend on schema details and can violate each other's rules. Assign one owner and publish a contract.
 - **Retrying every failure.** A timed-out write may have succeeded remotely. Use bounded retries and idempotency where duplicate effects matter.
 - **Storing sessions only in process memory.** Restarts and load balancing lose that state. Use an appropriate shared or client-carried mechanism.
 - **Calling a gateway a security boundary.** Internal callers may bypass it. Enforce authorization and validation where the protected operation is performed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide whether a service boundary creates independent ownership or only adds network complexity.
 - Recognize resource-oriented API contracts and stable error behavior.
 - Explain why service-owned data reduces coupling.
 - Distinguish process health from readiness to receive work.
 - Identify retry and concurrency risks in distributed requests.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A Python service in a clinic scheduling company was moved from a developer laptop to a private subnet. Its health check now fails, and the deployment manifest contains a Redis password in plain text. The team needs a redis-py connection that targets the managed endpoint, verifies that authentication and network access work, and keeps secrets outside source control. This lesson covers the Python `redis-py` client track of Redis Associate Developer objective 4.2. English is the exam language; Python is the selected client-library track, not a separate exam language.
+:::
 
 ## What you need to know
 
@@ -65,7 +65,7 @@ Connection timeout and socket timeout address different waits. A connect timeout
 
 ## How it works in practice
 
-The clinic service receives the endpoint and password through its deployment environment. The sample uses placeholder variable names and embeds no live credential. The exact secret-management mechanism belongs to the deployment platform. The client is created once for the application process and reused rather than reconstructed for each request.
+The clinic service receives the endpoint and password through its deployment environment. The sample uses illustrative variable names and embeds no live credential. The exact secret-management mechanism belongs to the deployment platform. The client is created once for the application process and reused rather than reconstructed for each request.
 
 ```python
 import os
@@ -103,22 +103,34 @@ When decoding is enabled, read a known text value and check its Python type in a
 | Bytes where text was expected | Client response decoding choice | Check `decode_responses` and stored value format |
 | Request hangs too long | Timeout and retry policy | Set bounded timeouts aligned to the request budget |
 
-## Common pitfalls
+### Worked case: failed health check after relocation
 
+A scheduling API moved from a developer subnet to a private application subnet. Its readiness probe times out, while the deployment log shows the Python package imported and the process started. Two explanations compete: the Redis service is unavailable, or the new workload cannot reach the configured endpoint. The operator checks from the same container identity using the approved diagnostic path. Name resolution returns the expected private address, the TCP connection is refused, and the service dashboard shows Redis healthy. A secret reference resolves to a value without displaying it, and the probe never reaches authentication.
+
+The evidence points to routing or firewall policy before credentials. The engineer compares the workload subnet, destination address, port, and approved network rule. A recent policy omitted the new subnet. After the network owner adds the scoped rule, the TCP check succeeds but the application reports an authentication error. The secret reference had been rotated in the deployment platform but the workload still held an older mounted version. A controlled restart refreshes the secret, after which the readiness probe succeeds and a harmless `PING` returns. Each change has an independent before-and-after observation, so the team does not confuse a network fix with an authentication fix.
+
+The client configuration is then reviewed without printing the secret: endpoint, TLS expectations, response decoding, and timeout values match the service contract. The incident record says which identity tested each layer and includes sanitized results. This sequence avoids broadening network access or weakening certificate checks as a shortcut. It also distinguishes package installation, process startup, transport reachability, authentication, and command readiness as separate stages of a connection investigation.
+
+:::predict Case evidence: DNS resolves, TCP is refused, Redis is healthy, and authentication has not yet been reached. What should be investigated before rotating credentials?
+Check the workload's route and scoped firewall rule to the confirmed endpoint and port. The failure occurs before authentication, so a credential rotation would not address the observed layer. Retest transport, then evaluate authentication only after a connection is established.
+:::
+
+:::warning Common pitfalls
 - **Assuming client construction proves connectivity.** Use a real command such as `ping()` in the readiness path.
 - **Checking only from an administrator workstation.** Repeat DNS and network checks from the service container or runtime.
 - **Hard-coding a password or logging a connection URL.** Inject secrets at runtime and redact configuration from logs.
 - **Treating a timeout as proof that a write did not happen.** Consider uncertain completion before retrying non-idempotent work.
 - **Enabling text decoding for binary values.** Keep byte handling explicit when values are not UTF-8 text.
 - **Using dependency health as process liveness.** Let readiness reflect Redis availability while avoiding restart storms from liveness checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `Redis` or `Redis.from_url` based on how connection configuration is supplied.
 - Recognize that `ping()` checks an actual request and response path.
 - Distinguish connection timeouts from socket operation timeouts.
 - Predict when redis-py returns bytes or decoded text.
 - Identify safe handling of credentials and dependency readiness.
+:::
 
 ## Summary
 

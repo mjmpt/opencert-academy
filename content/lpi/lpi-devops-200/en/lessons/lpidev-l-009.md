@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical software vendor must prepare version 4.8 while an urgent defect fix is being developed for version 4.7. The release manager needs an exact source reference for the shipped build, while the engineer wants a second checkout to avoid stashing unfinished work or switching files repeatedly.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,34 @@ When finished, inspect the worktree list and confirm the maintenance changes are
 
 A robust release record includes the tag name, commit identifier, build run, artifact checksum, and approval evidence. A tag makes the source reference readable; the commit identifier makes it precise. A checksum identifies the built file bytes. These values answer different questions and should not be substituted for each other.
 
-## Common pitfalls
 
+### Worked diagnostic: a release tag and artifact disagree
+
+Support reports that the deployed package behaves like an earlier release. The release record names tag `v4.8.0`, but its recorded commit differs from the commit used by the build job. The artifact digest matches the deployed file, so the file identity is stable; the provenance link is inconsistent. This is a release evidence problem until the team establishes which source revision produced the artifact. Moving the public tag to make the record look consistent would erase useful evidence and could cause consumers to resolve the same version name differently.
+
+Preserve the tag object, commit IDs, build run, artifact checksum, and deployment record. Inspect the build job's checked-out revision and whether it consumed a mutable branch name or the tag. Verify the artifact digest from the registry using the approved read-only process. If the artifact came from the wrong commit, stop further promotion and follow the release incident procedure. Publish a corrected version with a new tag after required checks, and keep the original evidence available for investigation. If the recorded commit is wrong but the artifact is correct, correct the provenance record with an auditable amendment rather than altering the tag.
+
+Then add a release gate that checks the tag target and build revision before publication and stores the digest with the run. A tag, commit, and checksum answer different questions; record all three.
+:::predict Evidence: the deployed artifact digest is stable, but the release record's tag commit differs from the build job's checked-out commit. What must be preserved before deciding whether to publish a correction?
+Preserve the tag object, both commit IDs, build run, checksum, and deployment record. Determine the actual artifact source. Do not move a public tag to conceal the mismatch.
+:::
+
+:::warning Common pitfalls
 - **Treating a tag as a moving branch.** A release tag should continue to identify the intended source point.
 - **Assuming the tag proves approval.** Verify required checks, reviewers, permissions, and signing policy separately.
 - **Recreating a published version tag.** Consumers may already associate it with an artifact. Publish a new version for corrections.
 - **Treating worktrees as isolated clones.** They share repository data and are not independent backups or credential boundaries.
 - **Removing a worktree with uncommitted changes.** Check status and preserve work before removal.
 - **Building two checkouts on the same local port.** Configure separate ports and state directories for concurrent services.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare branch and tag references by whether they normally move as work advances.
 - Distinguish lightweight tags from annotated tags and understand release metadata.
 - Explain what repository state is shared between worktrees and why they are not backups.
 - Choose worktrees when parallel checkouts are needed without switching one directory repeatedly.
 - Trace a release from tag to commit and artifact evidence.
+:::
 
 ## Summary
 

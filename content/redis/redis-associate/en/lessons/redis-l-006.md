@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A maintenance company stores service assets in Redis JSON. Each asset has a location object and a checks array. A dispatch update changes the city for one asset, while a technician app appends a completed inspection. The incident review found that an older endpoint fetched the entire document, changed one property, and wrote the whole value back, occasionally erasing a concurrent update.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,89 @@ For nested updates in a multi-service system, document field ownership. If dispa
 
 A safe rollout starts in a test deployment with representative documents: empty arrays, missing optional properties, multiple array entries, and documents from the previous schema. Verify root reads, leaf reads, and mutations. Capture before-and-after values for a controlled test record. In production, monitor command errors and validation failures without logging the full document if it contains personal or operationally sensitive data. Establish a rollback path before a schema change, especially if a new writer makes old application versions unable to parse the record.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A technician update appends a check, but dispatch later reports that the asset city reverted. The append operation targets the checks array and should not replace the location object, so inspect the actual command sequence and the older endpoint's full-document write. Compare before-and-after values for a controlled record and review whether a concurrent root replacement followed the path update. Keep each service's field ownership clear; if both writers must update shared state based on prior reads, use a coordinated transaction or application serialization. Do not repeat the full-document write as a repair, because it can reproduce the lost update.
+
+:::predict The checks array gained an entry, but the city reverted after an older endpoint handled the asset. What should be traced before another write?
+Inspect the exact command order and compare controlled before-and-after documents, especially for a concurrent root replacement by the older endpoint. Keep path ownership clear and use coordination if writers share a decision. Do not repeat a full-document write that can erase newer state.
+:::
+
+```oca-lab
+{
+  "id": "redis-l-006-trace-an-overwritten-json",
+  "type": "branch",
+  "title": "Trace an overwritten JSON path",
+  "prompt": "Diagnose competing root and path writes before recovery.",
+  "trademark": "Illustrative Redis administration exercise based on Redis documentation. OpenCert Academy is independent of Redis.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A check append succeeded, then a different service's full-document save reverted the city. What should be inspected?",
+      "choices": [
+        {
+          "label": "Append the check again and assume the city will repair itself.",
+          "verdict": "avoid",
+          "outcome": "The append does not set the location and may duplicate the check.",
+          "explain": "Trace the writer that changed the city."
+        },
+        {
+          "label": "Compare command order and before-and-after state for the specific asset, including any root replacement.",
+          "verdict": "best",
+          "outcome": "The check tests the likely writer conflict without repeating a destructive mutation.",
+          "explain": "Path writes and full-root writes can interact when one writer saves stale data.",
+          "next": "second"
+        },
+        {
+          "label": "Replace the root with a partial object containing only the city.",
+          "verdict": "avoid",
+          "outcome": "A partial root replacement can erase checks and other fields.",
+          "explain": "Use the intended path and coordinated writer contract."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The older endpoint must remain during a staged rollout. What control reduces the chance of another lost update?",
+      "choices": [
+        {
+          "label": "Allow both services to write complete documents more frequently.",
+          "verdict": "avoid",
+          "outcome": "More full-document writes increase collision opportunities.",
+          "explain": "Narrow write scope or coordinate shared state."
+        },
+        {
+          "label": "Log every full document in the general application log.",
+          "verdict": "avoid",
+          "outcome": "This exposes data and does not prevent overwrites.",
+          "explain": "Use controlled, redacted before-and-after evidence."
+        },
+        {
+          "label": "Define field ownership and prevent stale full-root saves, or serialize/coordinate writes where shared decisions require it.",
+          "verdict": "best",
+          "outcome": "The design addresses competing writers instead of patching symptoms.",
+          "explain": "Test representative old and new clients and verify unrelated fields survive."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Replacing `$` for a leaf update.** A root write can erase sibling fields; target the nested path instead.
 - **Assuming array positions are identifiers.** Insertions and removals shift indexes; store stable item IDs.
 - **Using wildcard mutation without checking matches.** Test the expression against zero, one, and multiple elements first.
 - **Treating append as idempotent.** Repeated requests can create duplicates; add a deduplication rule if required.
 - **Assuming one path result is a scalar.** Verify the Python result shape and normalize it at the boundary.
 - **Trusting caller-provided paths.** Validate authorization and keep path construction under application control.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish root replacement from a nested JSON path update.
 - Match array append operations to a request that adds elements without replacing the array.
 - Recognize that JSONPath can yield multiple matches and that response shape must be handled.
 - Explain why stable identifiers are safer than array indexes for logical record identity.
+:::
 
 ## Summary
 

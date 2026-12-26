@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company’s container registry scan reports a critical vulnerability in an old system library used by its order worker. The team has 18 tagged copies of the image, and one developer suggests suppressing the alert because the container runs as non-root. You need to identify the affected artifact, decide whether to update or mitigate it, and preserve evidence that the corrected image was rebuilt and checked.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,78 @@ A finding workflow can be represented as a decision table:
 
 Do not solve a finding by merely changing the tag, suppressing the scanner, or deleting a package database that the scanner uses. Removing metadata can hide evidence while leaving vulnerable code intact. The correct remediation changes the underlying component or reduces an accepted risk through documented controls. If the package is not directly used, verify that conclusion with maintainers and tests rather than assuming that unused means harmless.
 
-## Common pitfalls
+### Worked diagnostic: connect the finding to a deployed digest
 
+The scanner reports a critical package in an image, and a service owner argues that a non-root process makes the finding harmless. First confirm that the report's digest is the digest used by the running workload. If it is, inspect the component and the available fix, then rebuild from corrected inputs and repeat tests and scanning. The non-root runtime setting reduces some impact but does not patch the package. If the finding is not in the deployed digest, correct the inventory-to-report association rather than suppressing a real finding on another artifact. Keep the scanner database or report time, image digest, source revision, and remediation owner together. If no supported fix exists, assess exposure and document a time-bound exception with compensating controls and a review date.
+
+```oca-lab
+{
+  "id": "lpidev-l-024-image-finding",
+  "type": "branch",
+  "title": "Respond to an image vulnerability finding",
+  "prompt": "Match the report to the artifact, then choose a controlled remediation.",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "A critical finding names a package in tag `worker:5.7.0`; the deployed workload references a digest and the registry has several tag copies. What should be confirmed first?",
+      "choices": [
+        {
+          "label": "Assume the tag in the report is the running content and suppress it because the container runs non-root.",
+          "verdict": "avoid",
+          "outcome": "Do not dismiss a finding by tag or runtime user",
+          "explain": "The report tag may point to different content, and non-root execution does not update a package. Match the report to the running digest first."
+        },
+        {
+          "label": "Match the report to the runtime digest and release record before deciding whether the deployed artifact is affected.",
+          "next": "fix",
+          "verdict": "best",
+          "outcome": "Tie the report to the workload's exact digest",
+          "explain": "Compare the finding's artifact identity with the digest used by the workload and the release record before deciding that production is affected."
+        }
+      ]
+    },
+    "fix": {
+      "prompt": "The digest is affected and a supported fix is available. What should be retained after remediation?",
+      "choices": [
+        {
+          "label": "Update the package or base input through review, rebuild, retest, rescan, and record the new digest with its source revision and results.",
+          "verdict": "best",
+          "outcome": "Rebuild and rescan the corrected package content",
+          "explain": "A new tag alone leaves the component unchanged. Record the rebuilt digest with its reviewed source revision, tests, and scan result."
+        },
+        {
+          "label": "Delete the scanner metadata and keep deploying the same digest under a new tag.",
+          "verdict": "avoid",
+          "outcome": "Keep the vulnerable digest and report intact for review",
+          "explain": "Deleting scanner metadata hides evidence rather than fixing the package. Preserve the report and remediate the underlying input or document an owned exception."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated container image remediation exercise."
+}
+```
+
+:::predict The deployed digest matches the scanner report for a critical library, and the container runs as non-root. Is that enough to accept the image without remediation?
+No. Non-root execution is a runtime control, not a package update. Identify the package source and available fix, rebuild from reviewed inputs, retest and rescan the new digest. If no fix exists, document a narrow, owned exception with mitigations and a review date.
+:::
+
+:::warning Common pitfalls
 - **Equating a non-root process with a patched image.** Privilege limits reduce impact but do not update vulnerable components.
 - **Comparing findings by tag only.** Resolve the digest used by the workload and match reports to that digest.
 - **Assuming a clean scan proves security.** Scanners only report what their databases and detectors can identify.
 - **Pinning a base forever.** Keep pins under scheduled review and update them through a tested change process.
 - **Suppressing findings without an owner or deadline.** Record a narrow exception, controls, and review date.
 - **Deleting scanner metadata instead of fixing code.** Upgrade or replace the affected component and rescan the rebuilt image.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the purpose and limits of image vulnerability scanners.
 - Identify how base selection, minimal runtime contents, and secret handling reduce image risk.
 - Distinguish build controls from runtime controls such as user and capability restrictions.
 - Choose evidence tied to an image digest for a remediation decision.
 - Describe a controlled response when no immediate fix exists.
+:::
 
 ## Summary
 

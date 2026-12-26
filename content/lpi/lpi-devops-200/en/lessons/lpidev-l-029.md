@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor runs a stock-check API on several Pods. During each deployment the Pod names and addresses change, and a warehouse application configured with one Pod address begins failing after a rollout. The platform team needs a stable in-cluster endpoint and must decide whether warehouse users outside the cluster should connect through a load balancer or a different entry point.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,90 @@ From a temporary diagnostic Pod in the same namespace, test the DNS name and the
 
 Suppose the warehouse portal needs browser access from a corporate network. The team should confirm whether its platform uses an Ingress controller, Gateway API implementation, or a LoadBalancer Service. Then configure routing, TLS, firewall policy, and health checks through that supported path. Keep the application Service internal when the controller can route to it. This separates public or corporate entry concerns from backend replica discovery.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The warehouse client resolves `stock-api` and connects to the Service IP, but requests time out. The Service's EndpointSlices list the expected ready Pods, and the selector matches their labels. That evidence makes a missing backend less likely. Compare Service `port` and `targetPort` with the named container port and actual listening socket, then inspect applicable NetworkPolicies and the client-to-Pod path. Test from an approved diagnostic Pod on the same network path. If internal calls succeed but corporate clients fail, keep the ClusterIP backend unchanged and investigate the platform's supported Gateway, Ingress, or load balancer path. Record which path failed and which succeeded before altering exposure.
+
+:::predict The Service has matching ready EndpointSlice backends, but warehouse requests time out. Which checks distinguish a port or network problem from an empty-selector problem?
+Compare Service port, targetPort, named container port, process listener, and applicable network rules from the client path. Ready matching endpoints show the selector found backends. If only off-cluster access fails, inspect the supported external route and retain the internal Service boundary.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-029-trace-the-stock-api-serv",
+  "type": "branch",
+  "title": "Trace the stock API Service path",
+  "prompt": "Use endpoint and port evidence to separate backend selection from client routing.",
+  "trademark": "Illustrative Kubernetes, Helm, or Prometheus administration exercise based on public project documentation. OpenCert Academy is independent of these projects.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The warehouse client times out. The Service selector matches ready Pods and EndpointSlices list those backends. What should be checked next?",
+      "choices": [
+        {
+          "label": "Compare Service port, targetPort, named container port, process listener, and applicable network rules from the client path.",
+          "verdict": "best",
+          "outcome": "The check follows the path beyond backend selection.",
+          "explain": "Matching ready endpoints make an empty selector less likely.",
+          "next": "second"
+        },
+        {
+          "label": "Change the Service selector to every Pod in the namespace.",
+          "verdict": "avoid",
+          "outcome": "The broad selector may route to unrelated workloads.",
+          "explain": "Keep the intended app label and diagnose the actual port or network path."
+        },
+        {
+          "label": "Expose the backend directly as a public load balancer.",
+          "verdict": "avoid",
+          "outcome": "The change bypasses the intended internal and external routing design.",
+          "explain": "First identify whether failure is internal or only off-cluster."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Internal requests succeed but corporate clients still fail. What should the platform team inspect?",
+      "choices": [
+        {
+          "label": "Replace Pod labels even though EndpointSlices are correct.",
+          "verdict": "avoid",
+          "outcome": "The selector path is already producing expected backends.",
+          "explain": "Avoid changing a healthy boundary without evidence."
+        },
+        {
+          "label": "Inspect the supported Gateway, Ingress, or load balancer route, TLS, firewall, and health check while keeping the backend Service internal.",
+          "verdict": "best",
+          "outcome": "The check stays at the failing external boundary.",
+          "explain": "Preserve the Service-to-Pod mapping that already works internally."
+        },
+        {
+          "label": "Set the Service to NodePort on every node without reviewing access policy.",
+          "verdict": "avoid",
+          "outcome": "The exposure expands without confirming the supported platform entry path.",
+          "explain": "Use the documented corporate ingress mechanism and verify its controls."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Putting a Pod IP in client configuration.** Pod addresses are not stable service identities. Use a Service name and let the platform update backend membership.
 - **Assuming the Service creates Pods.** It only selects backends. Verify that a Deployment or other controller maintains the workload.
 - **Using a label selector copied from another application.** A wrong selector can result in no backends or unintended backends. Compare labels on live Pods with the Service selector.
 - **Confusing `port` and `targetPort`.** Clients connect to the Service port; traffic is sent to the selected backend port. Check both values and the process listener.
 - **Expecting an Ingress resource to work without a controller.** Confirm the implementation is installed and healthy, then inspect its routing configuration.
 - **Treating external reachability as authorization.** Add the appropriate identity, TLS, and network protections for the actual client boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Services decouple clients from changing Pod addresses.
 - Read selectors and labels to determine which Pods receive traffic.
 - Distinguish Service `port` from `targetPort` and container ports.
 - Compare ClusterIP, NodePort, LoadBalancer, and HTTP ingress responsibilities.
 - Diagnose an empty backend set by checking selectors and Pod readiness.
+:::
 
 ## Summary
 

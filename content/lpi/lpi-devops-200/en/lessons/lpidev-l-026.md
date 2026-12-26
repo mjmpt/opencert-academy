@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company deploys a new API version before a scheduled event. The deployment reports fewer ready replicas than desired, and users receive intermittent errors. The incident lead asks the operator to gather evidence without restarting Pods or editing the workload while the application team checks the release.
+:::
 
 ## What you need to know
 
@@ -95,21 +95,89 @@ Use field selection and label selection carefully. A label selector matches obje
 | `logs` | Application process output | Does not explain all scheduling or control-plane decisions |
 | `exec` | Targeted inspection inside a running container | Can change live state and may be unavailable in minimal images |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The Deployment has four desired replicas but only two ready Pods. Both unready Pods show `ImagePullBackOff`, while healthy replicas run the prior image digest. The node list shows available capacity, so scaling the Deployment or draining a node would not address the evidence. Record the exact image reference and Pod event, then ask the release owner to confirm that the tag exists and that the workload's pull credentials can read it. Compare the failed Pods' timestamps and revisions with the release record. If one container has restarted, inspect its previous logs separately; an image pull failure occurs before that container can produce application logs. Keep the incident read-only until the approved owner confirms the corrective manifest.
+
+:::predict The Deployment has four desired replicas, two ready Pods, and two new Pods with `ImagePullBackOff`; nodes show capacity. What should the operator verify next, and why is node maintenance not the first response?
+Capture the failed image reference, Pod events, and release revision, then verify registry availability and pull access with the release owner. Capacity is present and the evidence points to image retrieval, so draining a node adds risk without addressing the failure.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-026-gather-read-only-workloa",
+  "type": "branch",
+  "title": "Gather read-only workload evidence",
+  "prompt": "Follow the incident evidence before proposing a workload change.",
+  "trademark": "Illustrative Kubernetes, Helm, or Prometheus administration exercise based on public project documentation. OpenCert Academy is independent of these projects.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The Deployment has four desired replicas, two ready, and two Pods report ImagePullBackOff. What should the operator do first?",
+      "choices": [
+        {
+          "label": "Capture the exact failed image reference and Pod events, then ask the release owner to verify tag and registry access.",
+          "verdict": "best",
+          "outcome": "The investigation follows evidence at image retrieval and does not mutate the workload.",
+          "explain": "An image pull failure occurs before application logs. Preserve event details and revision.",
+          "next": "second"
+        },
+        {
+          "label": "Drain a node to force the Pods onto different capacity.",
+          "verdict": "avoid",
+          "outcome": "The action changes placement without evidence of a node capacity issue.",
+          "explain": "Nodes have capacity and the event identifies image retrieval as the current failure."
+        },
+        {
+          "label": "Delete both Pods repeatedly until the rollout becomes ready.",
+          "verdict": "avoid",
+          "outcome": "The controller recreates Pods with the same image reference.",
+          "explain": "Find and correct the pull cause through the approved release path."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Registry access is confirmed and the referenced tag is missing from the approved repository. What is the safe next step?",
+      "choices": [
+        {
+          "label": "Point the Deployment at an arbitrary public image with a similar name.",
+          "verdict": "avoid",
+          "outcome": "The substitute is unreviewed and may not be the intended artifact.",
+          "explain": "Use the approved artifact identity and release workflow."
+        },
+        {
+          "label": "Increase replicas to six so two more attempts might succeed.",
+          "verdict": "avoid",
+          "outcome": "Scaling does not make an unavailable image retrievable.",
+          "explain": "Resolve the image reference before changing desired capacity."
+        },
+        {
+          "label": "Ask the release owner to correct the image reference in the reviewed manifest, then observe the new rollout and capture readiness evidence.",
+          "verdict": "best",
+          "outcome": "The fix changes the declared release input and verifies convergence.",
+          "explain": "Do not hand-edit a running Pod. Compare the new revision and ready replicas after the approved deployment."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Reading only the Pod phase.** Inspect conditions, events, container state, and timestamps for a useful cause.
 - **Assuming the first container.** Name the container when a Pod has sidecars or init containers.
 - **Ignoring previous-instance logs.** Use `--previous` when the current process has restarted and prior output is available.
 - **Deleting a failing Pod as diagnosis.** A controller may recreate it while the underlying cause remains.
 - **Treating a Ready node as proof of capacity.** Check requests, allocatable capacity, taints, and placement rules.
 - **Using `exec` as an automatic remedy.** Gather evidence first and preserve the application owner's state.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `get`, `describe`, and `logs` for the evidence each provides.
 - Interpret the relationship between Deployment, ReplicaSet, Pod, node, and container.
 - Distinguish application failures from scheduling and node symptoms.
 - Use namespaces, labels, and container names to scope observations precisely.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small payment processor runs tests in separate Linux and Windows jobs. The Linux job builds a command line tool, but the Windows job cannot find the executable because each job receives a separate workspace. An engineer “fixes” the issue by rebuilding in every job, while the release job later downloads an unlabelled file from an old run. The team needs an explicit way to pass the intended output and its test evidence through the workflow.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,92 @@ When a job fails to find a file, inspect its working directory, artifact upload 
 | Test report artifact | Preserves diagnostic evidence | Does not itself prove all tests passed |
 | Dependency cache | Reduces repeated download or compile work | Build must remain correct when cache misses |
 
-## Common pitfalls
 
+### Worked diagnostic: a passing report is paired with the wrong package
+
+The release job reports that Linux and Windows checks passed, but the package manifest identifies commit `a42f91e` while the test report names `a42f90b`. The archive checksum is stable across two downloads, so the transfer is repeatable; the source relationship is still unclear. A file with a valid checksum is not necessarily the file that the passing job tested. Do not repair this by renaming the archive or attaching the passing report to it.
+
+Pause publication and preserve the workflow run identifiers, both commit IDs, artifact name, digest, upload and download paths, and test report. Inspect the build job's checked-out revision and whether the artifact was uploaded by that same run. Confirm the deployment job depends on the intended build job and consumes that artifact by an unambiguous name. If the artifact came from another run, identify how that reference was selected and correct the workflow so the consumer fails when the required current-run output is missing. Keep the original artifacts and logs for the incident record.
+
+After the pipeline change, rerun against one commit and verify the evidence chain: the checked-out revision, test report, package metadata, and artifact digest all belong to the same run. Then confirm a missing artifact or mismatched run cannot proceed to publication. This tests both the expected path and the failure gate. Retain the report and package according to their separate roles, and avoid placing credentials or private test data in either artifact.
+:::predict Evidence: the package metadata names commit `a42f91e`, but the passing test report names `a42f90b`. What should be preserved and checked before release?
+Hold publication. Preserve the run IDs, commits, artifact name and digest, and report. Verify which revision produced the package and make the consumer require the artifact from that validated run.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-011-match-artifact-to-test",
+  "type": "branch",
+  "title": "Match a package to its test evidence",
+  "prompt": "Follow the artifact identity evidence before allowing publication.",
+  "start": "mismatch",
+  "nodes": {
+    "mismatch": {
+      "prompt": "The passing report names commit `a42f90b`, while package metadata names `a42f91e`. What should the release owner do first?",
+      "choices": [
+        {
+          "label": "Rename the package and attach the passing report so the release record is complete.",
+          "verdict": "avoid",
+          "outcome": "The source mismatch is hidden rather than explained.",
+          "explain": "A report must not be assigned to an artifact built from another revision."
+        },
+        {
+          "label": "Download the package again and publish it if the checksum matches.",
+          "verdict": "avoid",
+          "outcome": "A stable digest proves repeatable bytes, not that those bytes passed the named tests.",
+          "explain": "Keep artifact identity and test evidence linked to the same run and revision."
+        },
+        {
+          "label": "Hold publication and preserve run IDs, commits, digest, upload path, and report while tracing the producing job.",
+          "verdict": "best",
+          "outcome": "The release remains blocked until its evidence chain is known.",
+          "explain": "Establish which checked-out revision produced the artifact and report before correcting workflow references.",
+          "next": "gate"
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "The mismatch came from a stale artifact reference. What should the revised pipeline prove before publication?",
+      "choices": [
+        {
+          "label": "That the package consumer can use any artifact with the expected filename.",
+          "verdict": "avoid",
+          "outcome": "A stale artifact could still be selected.",
+          "explain": "A filename is not a unique run or source identity."
+        },
+        {
+          "label": "That the consumer downloads the named output from the current validated run and blocks when it is missing.",
+          "verdict": "best",
+          "outcome": "The dependency is explicit and absence prevents publication.",
+          "explain": "Verify the checked-out commit, report, package metadata, and digest together."
+        },
+        {
+          "label": "That the cache contains a package from a recent run.",
+          "verdict": "avoid",
+          "outcome": "A cache is not authoritative release evidence.",
+          "explain": "Use a named artifact produced and validated by the intended workflow run."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the next job inherits files.** Explicitly upload and download outputs or rebuild under controlled inputs.
 - **Deploying a cache entry.** Use an artifact produced by the current validated run as the release input.
 - **Using ambiguous artifact names.** Include a meaningful component and target when multiple outputs exist.
 - **Publishing broad directory globs.** Enumerate release files and inspect archives for secrets and unrelated data.
 - **Rebuilding after approval.** Promote the tested package or make the later build a separately validated result.
 - **Keeping outputs indefinitely.** Set retention according to whether the file is diagnostic, intermediate, or an official release.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how jobs exchange build outputs and reports.
 - Distinguish an artifact from a dependency cache.
 - Identify the provenance needed to connect a release to its source.
 - Choose checks that provide evidence beyond compilation.
+:::
 
 ## Summary
 

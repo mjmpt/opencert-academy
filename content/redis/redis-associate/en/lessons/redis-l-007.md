@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional support team has a small dispatch service that accepts repair tickets. Dispatchers need to see tickets in arrival order, while the service must also answer whether a ticket is already assigned to a particular response group. The team currently stores both views in Python lists, so each worker downloads a growing collection and performs duplicate checks locally. You will choose Redis collections that fit each operation and use redis-py to maintain them.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,30 @@ For bounded recent history, trim older items after appending and choose the cap 
 | Find overlap between groups | Not the natural operation | `SINTER` | Use Sets when overlap is a real query |
 | Recover work after consumer failure | A plain pop does not provide acknowledgement | Not a queue | Choose a reliable queue design when required |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A worker removes a ticket from the queue, then crashes before updating assignment membership. The ticket is absent from the List but the Set still indicates assignment, and a basic pop has no acknowledgement or automatic recovery in this design. Correlate queue state, set membership, and the ticket's durable job record before deciding whether to requeue it. Use a documented recovery procedure for the specific ticket and ensure operators can detect duplicate processing. For a service that requires recovery after consumer failure, adopt a reliable delivery pattern rather than wrapping ad hoc retries around a destructive pop. Verify the resulting state in both structures after remediation.
+
+:::predict A worker crashes after popping a ticket but before updating assignment state. Which records should be compared before requeueing, and what design limitation must be addressed?
+Compare the ticket's durable record, queue membership, assignment Set, and any processing evidence before requeueing. A destructive pop has no acknowledgement or automatic recovery here. Use a documented per-ticket recovery path and a reliable delivery design if worker failure must not lose work.
+:::
+
+:::warning Common pitfalls
 - **Pushing and popping from the same end by accident.** That creates last-in-first-out behavior. State the producer and consumer ends in code review.
 - **Using `SMEMBERS` as a routine membership check.** It transfers the whole set. Use `SISMEMBER` for one identifier.
 - **Assuming Set results have a stable order.** Sort in the application only when a complete, suitably small result needs display order.
 - **Treating a List pop as acknowledged delivery.** A popped item is removed. Use a recoverable workflow when worker failure must not lose work.
 - **Mixing bytes and strings.** Configure response decoding consistently and test boundaries with real Redis values.
 - **Updating duplicate views without considering partial state.** Two commands are not automatically one atomic unit. Choose transaction or script semantics when readers need all-or-nothing visibility.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an ordered sequence from a unique membership collection.
 - Select List ends to implement FIFO or LIFO behavior intentionally.
 - Choose membership and set-algebra operations for group relationships.
 - Recognize that full collection reads can be expensive and Set order is undefined.
 - Identify when a basic List does not meet delivery and recovery requirements.
+:::
 
 ## Summary
 

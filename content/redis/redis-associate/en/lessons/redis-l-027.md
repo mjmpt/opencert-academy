@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clinic's appointment service keeps a daily count of available walk-in slots in Redis. Two intake workers read a count of 12, each admit one patient, and each writes 11. The service now reports 11 slots although only 10 remain. The team needs an update pattern that makes each admission visible as one indivisible change.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,80 @@ The read happens after `WATCH` and before `MULTI`. Calling `MULTI` switches the 
 
 For a true application, key initialization and the reservation endpoint need a consistent policy. If the key is absent, decide whether absence means zero, a configuration error, or an uninitialized day. Do not silently interpret a missing count as unlimited capacity. Also consider what happens when the process loses its response after Redis executed `EXEC`: a retry from the caller could reserve twice. Idempotency tokens or a request record may be needed for that separate failure mode. Atomicity at Redis does not automatically make a network request exactly once.
 
-## Common pitfalls
+### Worked case: preserving a capacity floor
 
+A clinic's daily appointment counter is 12 at the start of a shift. Two intake workers each admit one patient. The audit stream contains two accepted admission events, but a later `GET` shows 11. One explanation is a lost update from two client-side read and write sequences. Another is that one admission was rejected after the counter changed. The request logs show both workers read 12, each calculated 11, and each issued `SET`; both received success. The two audit events confirm that both admissions were accepted. This is direct evidence of a lost update, not a Redis command executing partially.
+
+Changing the update to `DECR` would preserve both decrements because the mutation occurs on the current server value. However, the business invariant is that available slots must not become negative. A blind decrement alone does not enforce that threshold. The team uses a short `WATCH` transaction: watch the counter, read it, verify it is positive, queue the decrement, and execute. If another worker changes the watched key before `EXEC`, the attempt conflicts and must reread the current value. The retry count is bounded and contention is recorded.
+
+During a test with one slot left, two requests race. One transaction succeeds and the other receives `WatchError`, rereads zero, and declines the reservation. The audit trail contains one acceptance and one rejection, and the final counter is zero. This demonstrates both the conflict check and the business rule. The test also reveals a separate boundary: if the successful response is lost, the caller cannot infer that the decrement failed. An idempotency record or reconciliation rule is needed for retries at the request layer. Redis transaction isolation alone does not promise exactly-once delivery.
+
+:::predict Case evidence: two accepted requests both read 12 and both write 11. The counter must never go below zero. What should the team use for the next implementation?
+Use a watched conditional update with bounded conflict handling. A plain `DECR` fixes the lost update but cannot enforce the zero floor. `WATCH` makes each decision depend on a value that remains unchanged through `EXEC`, or forces a reread after conflict.
+:::
+
+```oca-lab
+{
+  "id": "redis-associate-027-counter-floor",
+  "type": "branch",
+  "start": "race",
+  "nodes": {
+    "race": {
+      "prompt": "Evidence: two accepted requests each read 12 and each wrote 11. The counter must stay at or above zero. Choose the correction.",
+      "choices": [
+        {
+          "label": "Keep GET followed by SET but add a short sleep",
+          "outcome": "The race remains possible and the delay increases latency.",
+          "verdict": "avoid",
+          "explain": "Timing does not make a client-side read and write atomic."
+        },
+        {
+          "label": "Use WATCH, reread, check the floor, then execute a bounded transaction",
+          "next": "timeout",
+          "outcome": "Concurrent changes abort stale decisions and the floor is checked on current data.",
+          "verdict": "best",
+          "explain": "The operation is conditional, so the checked value must be protected until execution."
+        }
+      ]
+    },
+    "timeout": {
+      "prompt": "A transaction was dispatched but the client timed out before receiving the result. What should the caller do before repeating the reservation?",
+      "choices": [
+        {
+          "label": "Reconcile the reservation using an idempotency record or approved state check",
+          "outcome": "The retry decision accounts for the uncertain first attempt.",
+          "verdict": "best",
+          "explain": "Atomic execution does not provide exactly-once behavior across a lost network response."
+        },
+        {
+          "label": "Repeat the decrement immediately",
+          "outcome": "A reservation that already succeeded may be counted twice.",
+          "verdict": "avoid",
+          "explain": "The timeout leaves execution uncertain; it does not prove the transaction failed."
+        }
+      ]
+    }
+  },
+  "title": "Prevent lost reservations"
+}
+```
+
+:::warning Common pitfalls
 - **Reading then writing a counter.** Use an atomic numeric command for an unconditional adjustment.
 - **Assuming decrement enforces a lower bound.** Add a conditional check that is protected against concurrent changes.
 - **Treating a transaction as rollback-capable.** Redis transactions serialize execution but do not undo successful commands after a runtime error.
 - **Retrying every conflict forever.** Bound retries, measure contention, and return a clear service response.
 - **Watching too few keys.** Watch every key that affects the conditional decision.
 - **Ignoring a lost response.** Add request idempotency when clients may retry after an uncertain result.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an atomic Redis command from a multi-command client-side read-modify-write sequence.
 - Select `INCRBY` or `DECRBY` when a numeric mutation is unconditional.
 - Explain how `WATCH` detects concurrent changes before `EXEC`.
 - Recognize that a `WatchError` requires rereading and retrying or returning a conflict.
 - Do not infer rollback or exactly-once network behavior from transaction isolation.
+:::
 
 ## Summary
 

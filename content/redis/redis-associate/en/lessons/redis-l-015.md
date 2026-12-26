@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing service caches a customer's active reservation view in Redis. During a busy event, staff correct a reservation in the database, but the cached page still shows the old seat. The team needs a bounded freshness window and a way to confirm that every cache write receives that lifetime. The application uses the Python track of Redis Associate Developer, with redis-py; the exam itself is in English, and this lesson covers only the Python client track plus Redis core behavior.
+:::
 
 ## What you need to know
 
@@ -123,20 +123,33 @@ Check the redis-py version and API reference used by the application before adop
 | Inspect finer remaining time | `PTTL key` | Millisecond unit, same negative meanings |
 | Replace while retaining deadline | `SET key value KEEPTTL` | Existing timeout is carried forward |
 
-## Common pitfalls
+### Worked incident: reservation freshness regression
 
+At 14:05, support reports one confirmed reservation still displaying its former seat. The database row says B14, the cached JSON also says B14, and `TTL` returns `-1`. A sampled key for another reservation returns 214 seconds. The deployment diff shows that one refresh worker changed from `SET` with expiration to plain replacement `SET`. Competing explanations include a stale database read and deadline loss. The corrected payload weakens the stale-read explanation for this sample. The persistent TTL and changed writer are consistent with deadline loss, but do not establish that all reservation keys are affected.
+
+The operator checks the exact key and writer path in the approved environment. The team restores an atomic value-plus-expiration write for this cache family. It avoids applying a blanket expiration command because keys with other lifecycles may share the database. A targeted test writes a known reservation value, observes a positive TTL, refreshes the value, and confirms a bounded lifetime again. The owner separately verifies that a database correction invalidates or refreshes the relevant key promptly. Expiration remains a backstop, while the update path addresses immediate freshness.
+
+The incident record includes key family, observation time, deployment change, before and after TTL readings, and verification result. It excludes customer payloads. A persistent-entry diagnostic is added for this family. One `-1` establishes that the observed key had no expiration at that moment. It does not prove that all cache writes share the defect.
+
+:::predict A reservation cache key returns the corrected payload, but `TTL` now returns `-1`. The writer uses ordinary `SET` after refresh. What explains this evidence, and what should the next write do?
+The replacement `SET` cleared the old timeout. Use a value write that supplies the intended expiration in the same command, such as `set(key, payload, ex=300)` when each refresh starts a new five-minute window. Verify a nonnegative TTL on a controlled key, and keep reads ready for misses because expiration can occur after any check. A correct payload does not prove that the lifetime policy is intact.
+:::
+
+
+:::warning Common pitfalls
 - **Setting then expiring in separate application calls.** A crash between calls leaves an immortal cache value. Attach the lifetime to the initial `SET` when possible.
 - **Assuming ordinary `SET` preserves the old timeout.** Replacement clears the timeout unless the write uses `KEEPTTL` or includes a new expiration.
 - **Confusing `-1` and `-2`.** One points to an existing persistent key; the other means no key exists.
 - **Treating TTL as an exact availability guarantee.** The key can disappear during the next request, so every read path handles misses.
 - **Using a long TTL to solve immediate invalidation.** Add a deliberate invalidation or refresh mechanism when changes must appear sooner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish seconds from milliseconds and relative from absolute expiration commands.
 - Interpret `TTL` values `-1` and `-2` correctly.
 - Predict whether a value update preserves, clears, or replaces an expiration.
 - Choose an atomic value-plus-expiration write for a cache fill.
+:::
 
 ## Summary
 

@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A community health platform stores one compact profile per clinic. A nightly import adds a new `region_code` field, while the live portal updates `contact_phone` throughout the day. A support engineer has also found that two portal workers sometimes overwrite each other's update after reading the same old profile. The team needs a safe field update pattern and a deliberate migration plan that keeps older and newer application instances compatible.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,90 @@ The sorted keys help confirm the expected shape without relying on the order of 
 
 If a field is renamed, the migration should document which process writes each name and which application versions read them. During the transition, a compatibility layer may write both names from one validated input. Once old readers are gone and the backfill is complete, remove the old field explicitly. The sequence should be rehearsed on representative records, with a rollback plan for the application release. Redis stores the fields you send; it does not coordinate deployment order or infer migration intent.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+Two portal workers read `contact_changes` as 7 and each computes 8 in Python before writing. The final value may be 8 even though two approved changes occurred. Compare the write path with the importer: separate `HSET` calls to distinct fields preserve one another, but read-modify-write of the same counter can lose an increment. Use `HINCRBY` for an integer counter and verify that the stored value is numeric. For the new `region_code`, keep readers tolerant of absence until backfill and old writers are gone. Do not make a new field mandatory in every reader before the migration has populated existing records.
+
+:::predict Two workers each read a counter of 7 and both write 8 after separate updates. What should change, and what should be verified before the migration makes a new field required?
+Use `HINCRBY` so Redis performs the increment without an application-side read-modify-write. Confirm the field contains an integer-compatible value. Keep `region_code` optional until the importer/backfill coverage is measured and old application versions no longer require compatibility.
+:::
+
+```oca-lab
+{
+  "id": "redis-l-004-protect-field-updates-dur",
+  "type": "branch",
+  "title": "Protect field updates during schema evolution",
+  "prompt": "Use atomic numeric updates and staged reader compatibility.",
+  "trademark": "Illustrative Redis administration exercise based on Redis documentation. OpenCert Academy is independent of Redis.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Two portal workers read counter 7 and each saves 8. What should replace this operation?",
+      "choices": [
+        {
+          "label": "Add a short delay between each Python write.",
+          "verdict": "avoid",
+          "outcome": "Timing delays do not make competing read-modify-write operations safe.",
+          "explain": "Use the numeric Redis command for the counter."
+        },
+        {
+          "label": "Have each worker replace the entire hash with its copy.",
+          "verdict": "avoid",
+          "outcome": "Whole-record replacement can overwrite other fields.",
+          "explain": "Use a field-level operation with the right numeric semantics."
+        },
+        {
+          "label": "Use HINCRBY for the integer field and verify the stored value is numeric.",
+          "verdict": "best",
+          "outcome": "Redis performs the increment without a client-side read-modify-write race.",
+          "explain": "The command returns the new count.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The new `region_code` field is absent from some existing clinic hashes. When can readers safely require it?",
+      "choices": [
+        {
+          "label": "After the importer/backfill coverage is verified and old application readers are retired, with a staged compatibility plan.",
+          "verdict": "best",
+          "outcome": "The requirement follows measured migration completion.",
+          "explain": "Until then, handle absence intentionally and avoid breaking mixed-version deployments."
+        },
+        {
+          "label": "Immediately after deploying code that reads the field.",
+          "verdict": "avoid",
+          "outcome": "Existing records and older writers may not yet contain it.",
+          "explain": "Deploy tolerant readers before writing and backfilling."
+        },
+        {
+          "label": "After one sample hash contains the field.",
+          "verdict": "avoid",
+          "outcome": "One record does not establish fleet-wide coverage.",
+          "explain": "Measure the remaining population before changing the contract."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Rewriting the whole hash from a stale object.** Update only the fields owned by the current operation.
 - **Assuming omitted mapping entries are deleted.** Remove obsolete fields explicitly after checking readers and ownership.
 - **Incrementing with Python read, add, write logic.** Use `HINCRBY` for integer counters that can be changed concurrently.
 - **Storing text in a numeric counter.** Validate writes and investigate numeric command errors instead of resetting data.
 - **Changing a field's meaning in place.** Add a new field, migrate readers and data, then remove the old field deliberately.
 - **Treating missing and empty as equivalent.** Specify how the application handles each state.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `HSET` for field-level creation and replacement while preserving other fields.
 - Recognize why one numeric Redis command is safer than client-side read-modify-write for a counter.
 - Distinguish an absent hash field from an empty string value.
 - Explain a staged field migration that keeps older records readable.
 - Identify when a multi-command workflow needs transaction or optimistic concurrency controls.
+:::
 
 ## Summary
 

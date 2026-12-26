@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has added a checkout service to its production cluster. The service exposes metrics on an internal HTTP endpoint, but the on-call dashboard has no checkout series. The platform operator needs to determine whether Prometheus can reach the endpoint, whether the target belongs to the intended job, and whether the resulting labels support useful queries.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,90 @@ For a discovered fleet, retain the job and labels but replace the static target 
 
 Record the job name, target address, current labels, last scrape time, and exact scrape error in the ticket. Also record the endpoint path and the result of a direct request from the Prometheus network. This evidence prevents another operator from treating a discovery problem as a query problem. If the target is up but the metric is absent, inspect the endpoint response and the instrumentation release. If the metric exists under unexpected labels, correct the source of those labels before building dashboards around an accidental schema.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The Prometheus Targets page shows all checkout targets `UP`, but the dashboard has no `checkout_requests_total` series. A successful scrape establishes collection from the configured endpoint, not that the application exposes this metric name or that the query uses its actual labels. Inspect the raw `/metrics` response from the Prometheus network path, search for the metric family, and compare the job and instance labels with the dashboard selector. If the endpoint lacks the series, ask the instrumentation owner to verify the deployed version. If the series exists under different labels, correct the query or the intended bounded label mapping. Do not change scrape intervals or discovery rules without evidence that target collection is faulty.
+
+:::predict Every checkout target is `UP`, but the dashboard query returns no `checkout_requests_total` series. What should be checked before changing scrape configuration?
+Inspect the raw endpoint response from Prometheus's network path and verify the metric name and labels. `UP` confirms a successful scrape, not the presence of a specific application metric. Compare the dashboard selector with the actual series before changing discovery or cadence.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-035-trace-a-missing-promethe",
+  "type": "branch",
+  "title": "Trace a missing Prometheus series",
+  "prompt": "Separate scrape health from metric presence and query selection.",
+  "trademark": "Illustrative Kubernetes, Helm, or Prometheus administration exercise based on public project documentation. OpenCert Academy is independent of these projects.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "All checkout targets are UP, but the dashboard series is absent. What should be checked first?",
+      "choices": [
+        {
+          "label": "Shorten the scrape interval before inspecting the endpoint.",
+          "verdict": "avoid",
+          "outcome": "Collection cadence does not create a missing metric family.",
+          "explain": "Find whether the endpoint exposes the series first."
+        },
+        {
+          "label": "Inspect the raw metrics response from the Prometheus network path and compare the metric name and labels with the query.",
+          "verdict": "best",
+          "outcome": "The check distinguishes instrumentation from query selection.",
+          "explain": "UP only confirms a successful scrape.",
+          "next": "second"
+        },
+        {
+          "label": "Remove relabel rules and restart the entire monitoring stack.",
+          "verdict": "avoid",
+          "outcome": "The action is broader than the evidence supports.",
+          "explain": "Inspect target and series labels before changing configuration."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The metric exists in the endpoint but has label `environment=prod`, while the dashboard selects `environment=production`. What should change?",
+      "choices": [
+        {
+          "label": "Add a request ID label to make each series unique.",
+          "verdict": "avoid",
+          "outcome": "Per-request labels create unbounded cardinality.",
+          "explain": "Use bounded dimensions such as environment and region."
+        },
+        {
+          "label": "Change the target address because the endpoint already exposes the metric.",
+          "verdict": "avoid",
+          "outcome": "Target reachability is established and does not explain the selector mismatch.",
+          "explain": "Fix the query or label contract instead."
+        },
+        {
+          "label": "Correct the query or an approved bounded label mapping, then verify the series and target labels after reload.",
+          "verdict": "best",
+          "outcome": "The change addresses the evidenced mismatch and checks resulting data.",
+          "explain": "Keep label dimensions bounded and document the intended schema."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating `UP` as proof that requests succeed.** It only shows that collection worked; inspect request metrics and service objectives separately.
 - **Testing an endpoint from a laptop only.** Repeat the reachability test from the Prometheus network path.
 - **Adding user or request identifiers as labels.** Prefer bounded dimensions such as region, role, or environment.
 - **Using a too-short interval everywhere.** Tune collection cadence to the signal and the load it creates.
 - **Changing relabel rules without checking targets.** Review the resulting target list after reload.
 - **Assuming the metric is missing because the query is wrong.** Check target health, endpoint output, and labels before editing PromQL.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how scrape jobs group targets and attach a job label.
 - Distinguish target reachability from application health.
 - Choose static configuration or discovery based on target lifecycle.
 - Diagnose a missing time series using target status, scrape errors, endpoint path, and labels.
 - Recognize that label cardinality grows with distinct label combinations.
+:::
 
 ## Summary
 

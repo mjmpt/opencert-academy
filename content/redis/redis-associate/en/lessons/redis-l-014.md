@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing service calculates a costly availability summary for the current event. The summary is cached for one minute, but when it expires, a burst of requests all miss together and overloads the source database. The Python team needs a coordination pattern that lets one request rebuild the value, keeps waiting bounded, and still serves a correct result if Redis cannot be reached.
+:::
 
 ## What you need to know
 
@@ -131,22 +131,73 @@ The `finally` block attempts release whether the loader succeeds or raises. The 
 
 Handle Redis connection exceptions around `GET`, lock acquisition, cache population, and release. A direct database fallback can preserve availability but needs rate limits or a concurrency semaphore. Record hit, miss, lock-wait, lock-timeout, loader-duration, and cache-write-failure metrics to see whether coordination helps.
 
-## Common pitfalls
+:::predict At 12:00 the event-summary key expires. The database records 18 identical aggregate queries in one second; Redis metrics show one lock acquisition, 17 failed acquisitions, and waiters stop after 1.5 seconds. The loader’s measured p95 is 900 ms, but one call ran 2.4 seconds. What does the evidence show, and which control should be reviewed first?
+The single lock acquisition and failed attempts show coordination was active, but one loader exceeded the waiter window and the remaining fallback path allowed duplicate database work. The evidence does not show that the lock was ignored. Review the endpoint deadline, bounded waiter behavior, and fallback concurrency together. A 1.5-second wait is longer than the measured p95 but shorter than the observed slow call, so some waiters can time out while the owner is still working. Consider a permitted stale response or a constrained fallback instead of allowing every waiter to issue the same expensive query. Also confirm the lock lease exceeds the expected loader duration with margin and that release checks its unique owner token. Do not simply make the wait unbounded or lengthen every timeout without checking worker capacity and the service deadline.
+:::
 
+```oca-lab
+{
+  "id": "redis-associate-014-stampede-response",
+  "type": "branch",
+  "title": "Contain an aggregate cache stampede",
+  "prompt": "Interpret lock and loader evidence, then choose a bounded response for concurrent readers.",
+  "start": "burst",
+  "nodes": {
+    "burst": {
+      "prompt": "After expiry, 18 identical database queries appear in one second. Metrics show one lock acquisition, 17 failed acquisitions, a 1.5-second waiter limit, and one 2.4-second loader. What is the first operational conclusion?",
+      "choices": [
+        {
+          "label": "Coordination worked for one owner, but timed-out waiters fell through to duplicate loads while that owner was still running.",
+          "next": "contain",
+          "verdict": "best",
+          "outcome": "The query burst is tied to the measured timeout path",
+          "explain": "The lock metrics show a winner and waiters. The slow loader outlasted the waiter bound, so inspect what waiters do at timeout."
+        },
+        {
+          "label": "The lock key should be deleted manually so all 18 callers can retry immediately.",
+          "verdict": "avoid",
+          "outcome": "The active loader may lose its coordination",
+          "explain": "Manual deletion can permit another owner while the original loader remains active and does not address the duplicate-load fallback."
+        }
+      ]
+    },
+    "contain": {
+      "prompt": "The endpoint permits serving a previous summary for up to three minutes. The primary is near its concurrency limit. Which response best protects it while keeping the request bounded?",
+      "choices": [
+        {
+          "label": "Serve the permitted stale summary to waiters during refresh, bound the loader lease and request wait, and measure refresh duration and stale serves.",
+          "verdict": "best",
+          "outcome": "Users receive an allowed response without a duplicate query surge",
+          "explain": "The endpoint contract permits bounded staleness. A controlled stale path reduces pressure while explicit lease and wait limits preserve resource bounds."
+        },
+        {
+          "label": "Let each timed-out waiter run the aggregate query, since a database result is always fresher than a cached result.",
+          "verdict": "avoid",
+          "outcome": "Database saturation is likely to worsen",
+          "explain": "The primary is already near its concurrency limit. Freshness does not justify unbounded duplicate work when the service contract permits stale serving."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using a lock with no expiration.** A process crash can block future loaders; set a bounded lease.
 - **Deleting a lock without checking its token.** A stale owner can remove a newer caller’s lock; compare and delete atomically.
 - **Assuming the lock stops every duplicate query.** A loader that exceeds the lease can overlap a later owner.
 - **Letting waiters poll indefinitely.** Bound the wait by the request deadline and worker capacity.
 - **Retrying every Redis failure aggressively.** Use a controlled fallback and avoid retry storms.
 - **Applying locks to every cold key without measurement.** Coordination adds Redis calls and code paths; prioritize expensive hot queries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how simultaneous misses on a popular expired key overload the primary database.
 - Select `SET NX` with expiry as the basic lock-acquisition shape.
 - Explain why a unique token and atomic ownership check are needed at release.
 - Distinguish a Redis cache-read fallback from a cache-write failure policy.
 - Choose bounded waiting, stale serving, or a controlled fallback using the endpoint’s latency and freshness requirements.
+:::
 
 ## Summary
 

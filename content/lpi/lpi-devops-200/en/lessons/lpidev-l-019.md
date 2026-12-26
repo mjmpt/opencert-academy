@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional property company runs a small maintenance portal with a web process and a PostgreSQL database. The current runbook starts containers by hand, so a replacement host comes up with different names and the web process points at a stale database address. The operations team wants one project definition that describes the services and the connections between them.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,30 @@ docker compose logs --tail=50 web db
 
 During a rehearsal, the team recreates only the database container in a test environment and confirms that the named volume still contains the expected records. The test also confirms that the application reconnects after the database address changes. This validates two different properties: persistent storage preserves data, and service discovery gives the web process a stable target name. Neither test proves that backups can restore a lost volume, so that remains a separate recovery exercise.
 
-## Common pitfalls
+### Worked diagnostic: decide whether the dependency is ready
 
+Compose reports that the web and database containers started, but the web logs show a connection failure immediately after startup. The database's health check is still failing. A created container and a started process do not prove that the database is ready for requests. Inspect the database logs and health state, verify both services share the project network, and confirm the web configuration uses the service name and container port. After the database health check succeeds, retry a bounded application request and inspect the web logs. If records are missing after a container recreation, verify the named volume mount rather than recreating the database with an empty volume. Do not infer successful backup recovery from persistence alone.
+
+:::predict Compose shows both services started, but the database health check is failing and the web logs show connection errors. Should the team publish the database port or treat startup as successful?
+Neither. Check database logs and health, network membership, and the web service's name and port settings. Startup order does not establish readiness. Once the health check passes, test an approved application request; inspect the named volume separately if data is missing.
+:::
+
+:::warning Common pitfalls
 - **Configuring a peer with a container IP.** Use the service name because replacement can assign a different address.
 - **Publishing every service port.** Publish only the host access paths that users or operators need.
 - **Putting database files in the container layer.** Mount an intentional persistent volume and test its backup and restore process.
 - **Assuming `depends_on` means the application can never race.** Use a real health check where appropriate and keep application retries.
 - **Treating a volume as a backup.** Preserve independent, tested backups for data recovery.
 - **Assuming Compose builds an image from any service definition.** Use `build` for a build context or `image` for an image reference, and understand which one the service uses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a service definition from the container instance created from it.
 - Select service-name communication for services on a Compose network.
 - Separate host-published ports from container ports used between services.
 - Choose persistent storage for state that must survive container recreation.
 - Explain why startup ordering and application retry behavior solve different problems.
+:::
 
 ## Summary
 

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small software company receives application logs from two Kubernetes clusters and three virtual machines. During an incident, the on-call engineer needs to find failed requests across both environments, while the security lead needs access records retained under a separate policy. The team has limited operations capacity and must decide which parts of an open source log stack to run and own.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,29 @@ Next, the team decides that the security lead needs an indexed search over selec
 
 For either path, the change ticket records source locations, excluded sensitive fields, expected daily volume, retention period, failure alerts, and a rollback plan. Operators test with synthetic records that contain no secrets. They stop the test and inspect collector errors if events disappear, instead of widening permissions blindly. After deployment, they compare incoming event counts with source counts and search known examples from both clusters.
 
-## Common pitfalls
+### Worked diagnostic: locate the missing segment of a log route
 
+Application source counts continue increasing, but the central store's newest event time is ten minutes old. Fluent Bit input counts rise while output retries and destination errors rise as well. This evidence points to delivery after collection, not a lack of application events. Check destination reachability, authentication, and backpressure before changing parsers or widening label selection. If input is healthy and destination writes later succeed but searches remain empty, inspect the stored record shape, timestamp, query time range, and bounded labels. Compare one synthetic record at each stage and stop if it contains sensitive fields. A collector process being healthy is not proof that the destination accepted and indexed the intended records.
+
+:::predict Source event counts and Fluent Bit input counts rise, but output retries rise and the central store's newest event time is ten minutes old. Which pipeline segment should be investigated first, and what should wait?
+Investigate collector-to-destination delivery: verify reachability, authentication, retry errors, and backlog. Do not change parsing or labels until records are accepted. If destination writes later succeed but search still misses the event, inspect timestamp, stored fields, query range, and label selection.
+:::
+
+:::warning Common pitfalls
 - **Treating a collector as the storage system.** A collector forwards and may process records, but you still need to verify destination durability and retention.
 - **Making every field a Loki label.** High-cardinality values can create excessive streams. Keep variable identifiers in structured metadata or the event body.
 - **Adding a processing tier without an operational reason.** Each tier needs health checks, capacity, credentials, upgrades, and a recovery plan.
 - **Assuming indexed search means every field should be indexed.** Select fields based on actual query needs and validate schema and storage impact.
 - **Confusing dashboard time range with data expiry.** Configure and test retention at the storage layer.
 - **Sending sensitive records to a broad audience.** Minimize fields, restrict access, and audit searches where policy requires it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a log record through collection, processing, storage, and query stages.
 - Compare label-based stream selection with indexed document search.
 - Identify when a processing tier adds a useful transformation or routing function.
 - Recognize that retention, access, and failure handling are part of log management.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer updates its checkout release before a busy weekend. The new chart version changes a readiness probe, and new pods never become ready. The on-call administrator must identify the active release revision, restore service, and preserve enough evidence for the application team to correct the chart.
+:::
 
 ## What you need to know
 
@@ -98,20 +98,88 @@ The history now includes the rollback operation as a later revision. Verify pod 
 
 Once service is stable, preserve the failed chart version, effective values, and relevant events. Reproduce the issue in a nonproduction namespace. Fix the probe or application startup behavior, review the rendered output, and deploy a newly versioned chart through the normal approval path. A rollback is containment. It does not repair the defective chart or establish that a future upgrade is safe.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+Helm history shows revision 12 failed after a readiness change. The release values and rendered manifest show the new probe path, while revision 11 used the prior path. Before rollback, verify that the application owner confirms no incompatible data migration or external side effect occurred. Then choose the known-good revision explicitly and wait for the rollback operation. A new successful Helm status is still not sufficient: inspect readiness, Service endpoints, and a synthetic checkout transaction. If the transaction still fails, preserve the current evidence and investigate dependencies rather than repeating rollback. Record the failed revision and the later rollback revision so the chart correction can reproduce the problem in a safe environment.
+
+:::predict Revision 12 is failed after a readiness change, and revision 11 is the last deployed release. What should be confirmed before rollback, and what proves service recovery afterward?
+Confirm data and external side-effect compatibility with the application owner, then select revision 11 explicitly. Verify Pods, endpoints, and a representative checkout transaction after rollback. Helm status alone does not establish user-facing health.
+:::
+
+```oca-lab
+{
+  "id": "lpidev-l-031-recover-a-failed-helm-re",
+  "type": "branch",
+  "title": "Recover a failed Helm release",
+  "prompt": "Use revision and health evidence to make a controlled recovery decision.",
+  "trademark": "Illustrative Kubernetes, Helm, or Prometheus administration exercise based on public project documentation. OpenCert Academy is independent of these projects.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Revision 12 failed after a readiness change; revision 11 is the previous deployed revision. What must be established before rollback?",
+      "choices": [
+        {
+          "label": "Assume the prior revision is safe because Helm lists it as deployed.",
+          "verdict": "avoid",
+          "outcome": "Release history does not prove data compatibility.",
+          "explain": "Verify state changes with the application and data owners."
+        },
+        {
+          "label": "Delete the failed Pods before reviewing history.",
+          "verdict": "avoid",
+          "outcome": "Deleting Pods does not resolve a broken release template.",
+          "explain": "Keep revision and failure evidence for an informed recovery."
+        },
+        {
+          "label": "Confirm with the application owner whether revision 12 performed an incompatible data migration or external side effect.",
+          "verdict": "best",
+          "outcome": "The check evaluates rollback compatibility before changing release state.",
+          "explain": "A manifest rollback cannot reverse database or external changes.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Compatibility is confirmed and rollback to revision 11 completes. What evidence closes the service recovery check?",
+      "choices": [
+        {
+          "label": "Verify ready Pods, Service endpoints, and a synthetic checkout transaction; record the rollback as a new release operation.",
+          "verdict": "best",
+          "outcome": "The check combines control-plane state with user-facing behavior.",
+          "explain": "Helm completion alone is not application health."
+        },
+        {
+          "label": "Stop when Helm reports the rollback command succeeded.",
+          "verdict": "avoid",
+          "outcome": "Command completion does not prove traffic is healthy.",
+          "explain": "Check workload and application behavior."
+        },
+        {
+          "label": "Repeat rollback to revision 11 until the history no longer changes.",
+          "verdict": "avoid",
+          "outcome": "Rollback creates another managed operation and repetition obscures state.",
+          "explain": "Use one evidence-based rollback and diagnose remaining failures."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Rolling back to the assumed prior revision.** Read history and choose the known good revision explicitly.
 - **Treating a Helm success status as service health.** Check readiness and a representative application transaction.
 - **Ignoring database compatibility.** Confirm whether the failed version performed a migration before restoring an older application.
 - **Repeating an unpinned chart reference.** Record and specify the chart version used in production.
 - **Forgetting values precedence.** Review every values file and override in order, because later inputs can replace earlier ones.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a chart from an installed release and its revisions.
 - Select `helm history` to identify revision numbers before recovery.
 - Explain what `helm rollback` changes and why external data may need separate handling.
 - Recognize that chart deployment status and application health are separate checks.
+:::
 
 ## Summary
 
