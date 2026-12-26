@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A trainee technician is handed a subnet plan written in mixed formats: one document shows a mask as 255.255.255.0, another shows the same mask in binary, and a vendor sheet lists a port number in hexadecimal. The trainee is told to verify all three by hand before configuring anything, because one wrong bit turns a usable address into a network address. The task is pure numbering work, and it must be right before a single cable is tested.
+:::
 
 ## What you need to know
 
@@ -77,20 +77,71 @@ All three documents agree after conversion, so configuration can proceed. The ma
 
 Convert to binary whenever a mask or boundary is involved. Decimal and hex are reading formats; binary is the working format.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Reading 255.255.255.0 as four unrelated numbers instead of 24 one bits plus 8 zero bits.
 - Computing a subnet step from the wrong octet when the mask crosses an octet boundary.
 - Treating hex letters as variables instead of values 10 to 15.
 - Accepting an octet above 255 or a mask with a zero bit before a one bit.
 - Doing conversions mentally under time pressure instead of writing the bit row.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Convert decimal octets to binary and back using bit weights.
 - Translate masks between dotted decimal and slash prefix forms.
 - Read MAC addresses in hex and convert single octets between bases.
 - Compute subnet step size as 256 minus the interesting mask octet.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "hpe3u01-14-subnet-boundary-branch",
+  "title": "Validate a subnet allocation",
+  "prompt": "Use binary block size and host evidence to resolve the address assignment.",
+  "start": "mask",
+  "nodes": {
+    "mask": {
+      "prompt": "A ticket requests 172.16.4.130/25. The current subnet record says 172.16.4.0/25. Is the requested address in that recorded subnet?",
+      "choices": [
+        {
+          "label": "Yes, because the first three octets match and the requested host ends in 130.",
+          "verdict": "avoid",
+          "outcome": "The prefix boundary is skipped",
+          "explain": "A /25 divides the last octet into blocks 0 to 127 and 128 to 255. Matching the first three octets is insufficient; .130 belongs to the second block."
+        },
+        {
+          "label": "No. The address belongs to 172.16.4.128/25, so check the allocation record before assigning it.",
+          "verdict": "best",
+          "next": "capacity",
+          "outcome": "The address is matched to its actual block",
+          "explain": "The /25 block size is 128. Since 130 falls in the 128 to 255 block, the network address is 172.16.4.128 and the original record does not cover it."
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "The corrected 172.16.4.128/25 block has 126 usable IPv4 host addresses. The inventory shows 124 assigned hosts and the request needs three. What should the administrator do?",
+      "choices": [
+        {
+          "label": "Assign all three immediately because the subnet contains 128 total addresses.",
+          "verdict": "avoid",
+          "outcome": "Network and broadcast addresses are counted as hosts",
+          "explain": "The 128 addresses include the subnet identifier and directed broadcast address, leaving 126 usable host addresses. With 124 already assigned, only two remain."
+        },
+        {
+          "label": "Do not allocate all three in this block. Reserve the two remaining usable addresses and request an approved larger or separate subnet for the third host.",
+          "verdict": "best",
+          "outcome": "Capacity is respected and the plan remains traceable",
+          "explain": "The usable range is .129 through .254, which provides 126 addresses. After 124 assignments, three new hosts exceed the remaining capacity by one."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A technician must verify that 172.16.4.128 belongs to the correct /25 subnet. What is the subnet boundary and usable host range?
+A /25 has a 128-address block in the last octet. The subnet is 172.16.4.128, the broadcast is 172.16.4.255, and usable hosts are 172.16.4.129 through 172.16.4.254.
+:::
 
 ## Summary
 

@@ -21,9 +21,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An AP mounted high in a warehouse corner serves the nearby office beautifully while aisle ends fifty metres away see one bar. The installer proposes raising transmit power to maximum. The designer instead changes the antenna to a directional model aimed down the aisle and lowers power, achieving better coverage with less interference. Antenna choice and power together shape the cell, and either one alone misleads.
+:::
+
+:::predict Antenna decision prompt: A ceiling AP has a directional panel aimed at the corridor, but the adjacent meeting room has a coverage hole. What should the technician verify first?
+Verify the panel orientation and its intended coverage footprint against the floor plan and client locations before increasing transmit power.
+:::
+
 
 ## What you need to know
 
@@ -76,20 +81,48 @@ Directional gain put energy where clients stand, so power could drop while aisle
 
 Gain redirects energy; power creates it. Both are quoted in decibel terms and combine by addition.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating antenna gain as amplification of transmit power.
 - Raising AP power to fix a pattern gap in another direction.
 - Mounting a ceiling omni beside metal that shadows half the room.
 - Ignoring that clients transmit weaker than APs in oversized cells.
 - Misaligning antennas on an outdoor directional bridge link.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match omni and directional patterns to placements.
 - Explain gain as concentration, not created power.
 - Use power to size cells for reuse and capacity.
 - Combine power, gain and loss in simple link budgets.
+:::
+
+### Evidence review: directional coverage
+The walk test records −54 dBm in the corridor and −76 dBm inside a room behind a concrete partition. A directional panel is installed above the corridor, and its marked front points toward the far end rather than the room. One explanation is attenuation through the partition. Another is that the antenna pattern excludes the room. Compare the room reading with the panel orientation and the documented pattern before changing power. A temporary survey from the intended mounting position can distinguish a pattern issue from material loss. If the required room is outside the designed footprint, repositioning or selecting an appropriate antenna is a design correction. If it is within the intended footprint but attenuated by the partition, evaluate placement and additional coverage using a survey. Do not infer success from the corridor reading alone.
+
+```oca-lab
+{
+  "id": "hpe-u01-63-antenna-room-branch",
+  "type": "branch",
+  "title": "Resolve the meeting room coverage gap",
+  "start": "orient",
+  "nodes": {
+    "orient": {
+      "prompt": "A directional panel faces down a corridor. The room behind a concrete partition reads −76 dBm, while the corridor reads −54 dBm. What is the first useful check?",
+      "choices": [
+        {"label": "Compare the panel orientation and documented pattern with the room location, then verify with a walk test.", "next": "verify", "verdict": "best", "outcome": "The first check targets the measured coverage geometry.", "explain": "The readings differ by location and the panel faces along the corridor. Confirming pattern and orientation separates an antenna footprint issue from attenuation."},
+        {"label": "Raise transmit power across all APs before checking the antenna footprint.", "verdict": "avoid", "outcome": "The change could enlarge cells without proving the cause.", "explain": "Higher power may increase interference and does not correct a panel pointed away from the required room."}
+      ]
+    },
+    "verify": {
+      "prompt": "The panel is correctly aimed, but the concrete partition still attenuates the signal. How should the design be closed?",
+      "choices": [
+        {"label": "Accept the corridor reading as proof that the room is covered.", "verdict": "avoid", "outcome": "The required client area remains unverified.", "explain": "A strong reading in the corridor says nothing conclusive about the room behind the partition."},
+        {"label": "Evaluate a suitable placement or additional coverage, then survey the room at client height.", "verdict": "best", "outcome": "The decision is measured at the location that needs service.", "explain": "A post-placement survey tests the actual requirement and accounts for partition loss."}
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

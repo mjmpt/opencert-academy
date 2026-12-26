@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A clinic adds a wing and the cabling contractor offers three choices for the backbone between the old building and the new wing: copper Ethernet, fiber optic cable, or a wireless bridge between rooftops. The clinic manager asks why fiber costs more per metre yet the contractor recommends it for the longest run, and why the wireless option worries the technician during thunderstorm season. The technician must justify each media choice with distance, speed, interference and cost, and pick one for the inter building link.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,71 @@ The backbone becomes fiber because 320 metres exceeds the copper channel limit a
 
 Read the factor column named in the stem first. Distance stems, interference stems and PoE stems each select a different row winner.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Specifying copper for a run longer than the 100 metre channel limit.
 - Expecting fiber to power an access point, when PoE only works over copper.
 - Treating wireless range as fixed, ignoring walls, band and interference.
 - Choosing fiber for a single desk drop where copper with PoE is cheaper and simpler.
 - Forgetting that bending or dirty fiber connectors cause faults that look like switch problems.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match distance, interference and PoE requirements to copper, fiber or radio.
 - State the deciding factor behind a media choice, not only its name.
 - Recall the 100 metre copper channel limit and why fiber suits backbones.
 - Describe radio weakness as shared spectrum and obstacle loss.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "hpe3u01-12-clinic-backbone-branch",
+  "title": "Choose the clinic wing backbone",
+  "prompt": "Use the measured route and service constraints to select a medium and validate the handoff.",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "The clinic wing is 128 m from the network room. The path runs beside imaging equipment, and the design requires a stable 1 Gb/s link. What should the technician recommend?",
+      "choices": [
+        {
+          "label": "Use a fiber backbone with compatible optics, then verify the actual installed path and link budget against the selected equipment specifications.",
+          "verdict": "best",
+          "next": "handoff",
+          "outcome": "Distance and interference constraints are addressed",
+          "explain": "The measured path exceeds the standard copper channel distance and the nearby equipment makes copper noise susceptibility a concern. Fiber is a defensible backbone choice, subject to confirming optics and the installed path."
+        },
+        {
+          "label": "Use one continuous copper Ethernet run and rely on the nominal port speed to meet the distance requirement.",
+          "verdict": "avoid",
+          "outcome": "The physical channel limit is ignored",
+          "explain": "A 128 m channel exceeds the usual 100 m Ethernet twisted-pair channel limit. Port speed does not extend the documented channel distance."
+        }
+      ]
+    },
+    "handoff": {
+      "prompt": "The fiber option is approved, but the existing switch inventory lists two different connector types and only one optic model. What is the next action?",
+      "choices": [
+        {
+          "label": "Install the available optic and use a passive coupler to make the connector fit, then troubleshoot if the link stays down.",
+          "verdict": "avoid",
+          "outcome": "The interface compatibility is assumed",
+          "explain": "Connector fit does not establish optical compatibility. Wavelength, fiber type, connector, and supported optic must match at both ends before installation."
+        },
+        {
+          "label": "Confirm both endpoint optic support, fiber type, connector, and required distance, then procure a matching pair and record the interface plan.",
+          "verdict": "best",
+          "outcome": "The complete optical path is checked before work",
+          "explain": "The handoff must be compatible at both endpoints. Checking supported optics and the fiber plant prevents a no-link event and gives the change record a verifiable design."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The new wing is beyond the documented copper Ethernet channel distance and has electrical equipment near the route. Which medium best fits the backbone, and which remaining check could still block deployment?
+Fiber is the best fit because the run exceeds the copper channel limit and electrical noise is present. Verify compatible transceivers and connector type at both ends before ordering or installing the link.
+:::
 
 ## Summary
 

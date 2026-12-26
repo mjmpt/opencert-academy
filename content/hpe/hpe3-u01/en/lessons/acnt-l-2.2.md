@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A packet capture exercise lands on the trainee desk: one HTTP request shown as raw bytes, and the task is to explain why the message grows by a header at every layer on the sender and sheds them in reverse on the receiver. The same messages appear on an exam style capture with IP header, TCP header and Ethernet trailer questions. Understanding who adds what, and in which order, converts a confusing byte dump into a labelled diagram.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,81 @@ Once the capture is labelled, the exam style questions answer themselves. The Et
 
 Per hop change is the favourite exam discriminator. MAC fields and TTL change; IP and port fields normally do not.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Reversing the order and unwrapping the TCP header before the Ethernet frame.
 - Expecting MAC addresses to survive a router unchanged.
 - Forgetting the frame check sequence sits in the trailer after the payload.
 - Confusing the IP protocol field with a port number when identifying TCP or UDP.
 - Ignoring overhead when judging whether a packet fits a link MTU.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State the wrap order from application data to bits on the wire.
 - Name the key fields in Ethernet, IP, TCP and UDP headers.
 - Explain which fields a router rewrites and which it preserves.
 - Use EtherType and protocol fields to identify payload types in a capture.
+:::
+
+### Case review: follow the fields across a routed path
+
+A branch user reports intermittent uploads to a file service. The capture from the laptop shows an Ethernet frame with the laptop MAC as source, the local gateway MAC as destination, an IPv4 packet addressed to the file server, and a TCP segment addressed to the service port. At the branch router’s other interface, the source and destination MAC addresses differ, while the IP source and destination remain the same and TTL is one lower. That is expected forwarding behavior. It is not evidence that the router substituted the wrong endpoint.
+
+A competing explanation is that the changing MAC address proves a man-in-the-middle condition. The two captures do not support that claim: the branch router is the next hop on one link and builds a new frame for the next link. Confirm the router interface identities and compare the packet fields at the same point in the route. Another explanation is an MTU mismatch. Here, small requests succeed while larger uploads stall, which raises that possibility. Compare packet sizes, fragmentation indicators, retransmissions, and any path MTU messages. If the TCP handshake succeeds but larger packets repeatedly fail at a specific size, the evidence points toward a path-size issue. If no TCP connection opens at all, focus first on service reachability and policy rather than payload overhead.
+
+The frame check sequence protects the frame on its local link. It is recalculated when a new frame is built, so it should not be compared as an end-to-end identifier. The IP header provides network-layer addressing and protocol identification; the transport header identifies the conversation using ports and, for TCP, sequence and acknowledgement fields. A capture tool may display a checksum warning because of network-interface checksum offload, where hardware fills the checksum after the capture point. Before declaring corruption, compare a capture taken at a suitable point or inspect receiver counters. Evidence must account for where the observation was made.
+
+A reliable field-reading routine is to name the wrapper, identify the field owner, and then ask whether a router should change it. MAC addresses are link-local and normally change at each routed hop. TTL or hop limit decreases as the packet is forwarded. IP addresses and transport ports ordinarily remain end to end, except when an explicitly configured translation function changes them. The protocol or next-header field indicates what follows at the network layer. This sequence prevents a common support error: treating every changing value as a fault, or every stable value as proof that the entire path is healthy.
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "hpe3u01-22-header-path-branch",
+  "title": "Read the routed capture pair",
+  "prompt": "Compare captures from adjacent interfaces and identify expected forwarding changes.",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "At the client, the frame is source MAC A to gateway MAC B, IP source 10.20.4.8 to 10.40.8.9, TTL 64. At the router egress, MACs are C to D and TTL is 63. What is the best interpretation?",
+      "choices": [
+        {
+          "label": "The router rebuilt the layer 2 frame and decremented TTL while forwarding the packet.",
+          "verdict": "best",
+          "next": "size",
+          "outcome": "The observations match normal routed forwarding",
+          "explain": "MAC addresses identify the local link and are replaced for the next link. IPv4 TTL decreases as a router forwards the packet."
+        },
+        {
+          "label": "The changed MAC addresses prove the destination IP was rewritten by the router.",
+          "verdict": "avoid",
+          "outcome": "Link addressing is confused with network addressing",
+          "explain": "A MAC change is expected at a routed hop and does not show IP translation. Compare source and destination IP fields directly; they remain unchanged in the supplied evidence."
+        }
+      ]
+    },
+    "size": {
+      "prompt": "A small TCP request completes, but a large transfer stalls. A capture shows repeated retransmissions near the path MTU and no smaller-segment retry. What evidence should guide the next administrative check?",
+      "choices": [
+        {
+          "label": "Treat the TCP port as closed because any transfer stall means no listener exists.",
+          "verdict": "avoid",
+          "outcome": "Successful connection evidence is discarded",
+          "explain": "The completed request indicates a TCP connection existed. A size-dependent stall points toward packet sizing or path handling, so inspect MTU settings, fragmentation evidence, and path MTU messages."
+        },
+        {
+          "label": "Compare packet sizes and MTU configuration at each approved path boundary, and inspect fragmentation and path MTU signals before changing settings.",
+          "verdict": "best",
+          "outcome": "The size-dependent symptom is tested at the relevant layer",
+          "explain": "Small traffic succeeds while larger packets fail, which makes a path MTU issue plausible. Captures and interface configuration can confirm the cause before a controlled change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A router-side capture shows new Ethernet MAC addresses and an IPv4 TTL reduced by one, while source and destination IP addresses stay the same. Is this expected, and which layer rebuilt the frame?
+Yes. A router forwards the IP packet and builds a new layer 2 frame for the outgoing link, so MAC addresses change and TTL decreases.
+:::
 
 ## Summary
 

@@ -37,9 +37,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A technician is handed a factory fresh AOS-CX switch and a change ticket with three tasks: create a staff VLAN, put two ports in it, and prove the result with show output. The switch answers with a restricted prompt that rejects half the commands the trainee types from memory of other vendors. The missing fact is context: AOS-CX commands only exist inside the right mode, and show commands per mode are the verification tool.
+:::
 
 ## What you need to know
 
@@ -103,20 +103,56 @@ Check that `show vlan 20` lists both ports as untagged members. Connect the test
 
 Commands live in contexts. If a stem shows a rejection, check the context before the spelling.
 
-## Common pitfalls
+### Change record: prove the intended port state
+A scheduled change creates VLAN 30 for a facilities controller and moves interface 1/1/12 from the general user VLAN. The technician can enter configuration context and apply the access VLAN command, but the ticket remains open until interface state and neighbor evidence agree. The first explanation for a failed controller check is a bad VLAN command. A second is a disconnected endpoint. The running configuration shows VLAN 30 on the interface, link state is up, and the LLDP neighbor table reports the expected controller identity. The controller still has an old address from its prior subnet. The switch configuration is present and the physical neighbor is visible; the remaining issue is client address renewal or DHCP service for VLAN 30.
 
+A reliable CLI workflow separates command context from proof. Configuration commands change state according to the platform workflow. `show` commands inspect resulting state and should answer the ticket's claim. A VLAN listing proves that the VLAN exists. Interface detail proves port mode and operational link. LLDP neighbor output helps connect a port to a device identity, although a missing LLDP entry alone does not prove a cable fault because the endpoint may not advertise LLDP. A ping can test reachability after addressing is valid, but cannot prove the access VLAN assignment by itself.
+
+Before saving, compare interface configuration with the approved change and verify that no neighboring port was touched. Record before and after values and exact device name. If the controller still uses its old lease, coordinate a supported renewal or reboot with the service owner, then verify address, gateway, and application check. Do not broaden the change to a trunk or alter routing to compensate for an endpoint retaining stale settings. Accepted syntax is not proof of correct operational outcome. Each show command should answer one explicit question, and the ticket should retain that evidence for the next administrator.
+
+```oca-lab
+{
+  "id": "hpe3-u01-3-2-branch-cli-proof",
+  "type": "branch",
+  "title": "Prove the AOS-CX port change",
+  "start": "inspect-port",
+  "nodes": {
+    "inspect-port": {
+      "prompt": "Interface 1/1/12 was assigned to VLAN 30. The controller is still unreachable, LLDP shows the expected neighbor, and the controller reports an address from its former subnet. What should the technician do?",
+      "choices": [
+        {"label": "Use show output to verify operational VLAN and link, then coordinate a supported endpoint lease renewal.", "next": "close-ticket", "verdict": "best", "outcome": "Switch state and endpoint addressing are checked as separate facts.", "explain": "LLDP identifies the neighbor but does not prove its IP settings. Confirm the configured port behavior before asking the service owner to refresh the old lease."},
+        {"label": "Convert the interface to a trunk and add every VLAN used by the facility.", "verdict": "avoid", "outcome": "The port scope would expand without evidence.", "explain": "The ticket specifies an endpoint access port. A stale endpoint address does not justify broadening the port into a multi-VLAN trunk."}
+      ]
+    },
+    "close-ticket": {
+      "prompt": "The controller renews its lease, now has the approved VLAN 30 subnet and gateway, and responds to the service check. What closes the change safely?",
+      "choices": [
+        {"label": "Record the before and after interface evidence, endpoint address, neighbor, and successful service check, then save according to procedure.", "verdict": "best", "outcome": "The ticket contains proof of both configuration and service.", "explain": "The interface state demonstrates the network change, while the lease and service check demonstrate the endpoint outcome. Keep device identity and timing in the record."},
+        {"label": "Save immediately without capturing output because the command was accepted and the service now answers.", "verdict": "avoid", "outcome": "The result cannot be audited from the change record.", "explain": "Command acceptance is not evidence of final configuration. Preserve the relevant show output and endpoint result before closing the work."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Typing configuration commands while still in manager context.
 - Saving the configuration before any show command proves the change.
 - Assigning ports to a VLAN that was never created.
 - Trusting typed intent instead of show output as evidence.
 - Skipping port descriptions, then hunting blindly during the next fault.
+:::
 
-## Exam focus
+:::predict AOS-CX accepts the access VLAN command on interface 1/1/12, but the endpoint remains unreachable and its neighbor entry shows the expected device while its address is still from the old subnet. What should the technician verify next?
+Verify the interface operational VLAN and link state with show output, then coordinate a supported address renewal on the endpoint and confirm its new address, mask, and gateway. LLDP establishes a neighbor identity, not correct IP configuration. Accepted command syntax alone does not prove the operational state or refresh a client lease.
+:::
 
+:::exam-lens Exam focus
 - Name the CLI contexts and which commands each accepts.
 - Select show commands that verify VLANs, MACs, routes and neighbours.
 - Order a basic configuration from identity to VLANs to ports to save.
 - Spot context and verification errors in command sequences.
+:::
 
 ## Summary
 

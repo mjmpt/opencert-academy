@@ -21,9 +21,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A nurse carries a VoIP handset through three hospital wards and calls drop at each doorway, although coverage surveys show signal everywhere. The handset reassociates late and the call cannot survive the gap. Fixing the experience needs roaming literacy: how clients scan, which frames negotiate the move, and how fast the target AP can take over from the old one.
+:::
+
+:::predict Roaming prompt: A handheld remains associated to the distant AP at −79 dBm while a nearer AP is available at −58 dBm. What evidence should be checked first?
+Check client roaming behavior and the transition evidence, then verify overlap and AP reachability. The client commonly makes the roam decision.
+:::
+
 
 ## What you need to know
 
@@ -75,20 +80,23 @@ The hospital fix combined overlapping cell design at doorways with fast transiti
 
 Family by job, address by direction. Draw client, AP and distribution system before mapping header fields.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Blaming coverage for drops that happen between two good coverage areas.
 - Forgetting the wired switch must relearn the client MAC after a move.
 - Expecting the infrastructure to force a sticky client to roam promptly.
 - Confusing RTS and CTS control frames with data exchange.
 - Mapping 802.11 addresses without fixing travel direction first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Sequence scan, authentication, reassociation and relearn.
 - Classify management, control and data frame jobs.
 - Map header addresses by direction of travel.
 - Diagnose sticky clients and slow handoff gaps.
+:::
+
+### Evidence review: sticky client roaming
+A support ticket reports dropped calls while a scanner remains attached to AP-East. At the same timestamp, the client log shows −79 dBm from AP-East and −58 dBm from AP-West. Both APs are operational, and a stationary test beside AP-West associates normally. These facts weaken the outage and authentication explanations. They point toward client roaming behavior, insufficient overlap at the travel path, or a transition issue. Check the client capability and roam log, then walk the route while recording signal and association changes. If another client roams correctly over the same route, focus on the scanner configuration and supported roaming behavior. If several clients hesitate at the same doorway, revisit cell overlap and placement. Avoid changing frame handling or forcing a roam based only on one signal sample.
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A clinic adds a second subnet for imaging devices, and the new PCs reach the file server but never the internet. The gateway device answers pings, yet its routing table lacks a path beyond the local networks. Adding one static default route pointed at the provider fixes the clinic in minutes. The lesson is the routing table itself: routers know only what their tables say, and every entry is a claim about where a network lives.
+:::
 
 ## What you need to know
 
@@ -77,20 +77,26 @@ One static default route completed the table, and internet access followed for b
 
 Longest prefix match first, preference values second. The default route wins only when nothing longer matches.
 
-## Common pitfalls
+A routing table is evaluated against the destination, not the source subnet or the order in which entries appear on a screen. The address 192.168.40.200 lies inside both listed prefixes, so the more specific /25 wins. An address such as 192.168.40.50 matches the /24 but not the /25 and uses the connected route. Check the actual forwarding table after a route change because a configured route may be rejected when its next hop is unresolved. Also confirm return routing. A successful one-way trace does not prove that the destination can send replies back through a valid path.
 
+:::predict A router has routes for 192.168.40.0/24 and 192.168.40.128/25. The latter uses a verified tunnel next hop. Where does traffic for 192.168.40.200 go?
+It follows 192.168.40.128/25 because that is the longest matching prefix. The connected /24 is less specific.
+:::
+
+:::warning Common pitfalls
 - Configuring local routes and forgetting the default route to the provider.
 - Pointing a static route at a next hop outside the connected subnet.
 - Summarising a static prefix too broadly and stealing another exit path.
 - Testing only the forward path and ignoring return reachability.
 - Reading the first table row instead of applying longest match.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply longest prefix match to a given routing table.
 - Distinguish connected, static, default and learned routes.
 - Read next hop and exit interface from an entry.
 - Diagnose missing default and wrong next hop faults.
+:::
 
 ## Summary
 

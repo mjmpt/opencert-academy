@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A user reports that the browser shows a certificate error, yet email works and a ping to the server succeeds. A junior tech wants to start replacing cables. The senior tech stops the swap and walks the OSI layers aloud: physical link is up, frames arrive, routing works, the session establishes, so the fault lives at the presentation or application layer, exactly where certificate validation sits. The layer walk turns a vague symptom into a short fault list.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,24 @@ The walk cleared physical, link, network and transport layers with four cheap te
 
 Unit names and device types are the fastest layer clues in a stem. Match the clue first, then confirm with the job description.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Starting at the application when the link light is dark, which skips layer 1 evidence.
 - Calling switches layer 3 devices because they forward quickly.
 - Blaming routing for a certificate name mismatch that lives at layers 6 and 7.
 - Reciting layer names without linking each one to its unit and devices.
 - Forgetting that a multilayer switch works at layer 2 and layer 3 at once.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name each layer job, unit and typical device or protocol.
 - Map a symptom to the lowest failing layer.
 - Distinguish layer 2 forwarding by MAC from layer 3 forwarding by IP.
 - Place TLS, ports and sessions at their model layers.
+:::
+
+:::predict A laptop has link, reaches its default gateway, and completes TCP to a web server, but the browser rejects the certificate name. Which OSI area should be investigated first, and why?
+Investigate presentation and application behavior first. Link, network reachability, and transport setup have succeeded, while certificate identity validation occurs above transport.
+:::
 
 ## Summary
 

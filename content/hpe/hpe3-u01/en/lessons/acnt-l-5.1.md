@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A small law firm grows from one network of 30 hosts to four departments that must not share broadcast space. The technician must carve the existing 192.168.10.0/24 into four subnets, leave room to grow, and document network, gateway and broadcast addresses for each department. One arithmetic slip here assigns the network address to a PC and breaks the whole plan.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,26 @@ Each department of 30 hosts fits inside 62 usable addresses with growth room to 
 
 Host count halves with each borrowed bit. Choose the prefix from required hosts plus growth, then verify boundaries.
 
-## Common pitfalls
+Keep the calculation visible in the ticket. A /26 leaves six host bits, so each block contains 64 addresses. In the last octet, boundaries occur at 0, 64, 128, and 192. The two addresses therefore share the 128 block. The all-zero host value is the network identifier and the all-one value is the broadcast, so the endpoints cited are usable. A route would not repair a local layer 2 or neighbor-resolution problem. If the switch table places the endpoints in different VLANs, compare that membership with the address plan before moving a port.
 
+:::predict A host at 10.44.18.130/26 cannot reach 10.44.18.190/26. Neither address is duplicated and the plan confirms both values. Are these hosts in different subnets?
+No. Both addresses fall in 10.44.18.128/26, with usable hosts .129 through .190. Check local VLAN membership, link state, and neighbor resolution rather than adding a route.
+:::
+
+:::warning Common pitfalls
 - Assigning the network or broadcast address to a host interface.
 - Forgetting to subtract network and broadcast when counting usable hosts.
 - Borrowing bits without recomputing step size in the interesting octet.
 - Treating 172.20.x.x and 172.40.x.x as equally private.
 - Placing a gateway outside the subnet it serves.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Split addresses into network and host parts using the mask.
 - Compute subnet size, step, network and broadcast boundaries.
 - Classify private, loopback and link local ranges.
 - Verify a host address against usable ranges in a plan.
+:::
 
 ## Summary
 

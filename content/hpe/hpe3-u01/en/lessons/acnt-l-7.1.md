@@ -25,9 +25,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 After a storm of broadcast traffic slows a campus, engineers can still reach every switch CLI yet user traffic crawls. The management plane stayed responsive while forwarding suffered, which surprises the junior tech. Explaining the three planes separates the symptom layers: control decisions, forwarding work and administrative access fail independently, and each needs its own evidence during an outage.
+:::
+
+:::predict Plane diagnosis prompt: Users can pass traffic through a switch, but an approved management session fails and the switch does not respond to control requests. Which plane is the strongest initial focus?
+The management plane is the strongest initial focus because user data forwarding is working while administrative access and control interaction are impaired.
+:::
+
 
 ## What you need to know
 
@@ -81,20 +86,48 @@ Sorting evidence by plane prevented a reload of healthy core switches during the
 
 Symptom accents identify planes. Evidence tables confirm the plane before fixes are chosen.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Rebooting a switch whose management plane answers perfectly during a forwarding storm.
 - Blaming hardware forwarding for wrong paths caused by control decisions.
 - Treating a management lockout as a user traffic outage.
 - Forgetting planes share CPU resources under extreme load.
 - Answering plane questions with product names instead of plane jobs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define management, control and user plane jobs.
 - Map symptoms and evidence to the owning plane.
 - Explain hardware forwarding versus software decisions.
 - Sequence diagnosis by plane during incidents.
+:::
+
+### Evidence review: separate the planes
+During a branch incident, a workstation can reach a file server through the switch, while the administrator cannot establish the expected management session. The forwarding table contains current entries, interface counters rise with user traffic, and the control process log reports missed responses. A failed cable is less likely because user traffic continues. A broad data plane outage is also inconsistent with successful file access. Check the management interface path, addressing, access policy, and management service health. Then inspect control plane health and logs using the approved local console if remote access remains unavailable. Preserve the working forwarding path while gathering evidence. Changing VLANs or restarting the device before recording state could erase useful clues and interrupt users. Plane labels help narrow the component; they do not prove a specific root cause without supporting observations.
+
+```oca-lab
+{
+  "id": "hpe-u01-71-plane-isolation-branch",
+  "type": "branch",
+  "title": "Identify the affected switch plane",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "Users can reach the file server and forwarding counters advance, but the approved management session fails. What is the best initial focus?",
+      "choices": [
+        {"label": "Replace the uplink because every management failure indicates a physical data path fault.", "verdict": "avoid", "outcome": "The proposed action conflicts with the working user path evidence.", "explain": "Successful forwarding makes a complete uplink failure an inconsistent first explanation."},
+        {"label": "Check management path addressing, access policy and service health while preserving forwarding state.", "next": "confirm", "verdict": "best", "outcome": "The investigation follows the failing administrative function.", "explain": "Working user traffic narrows the initial focus toward management access without proving a specific root cause."}
+      ]
+    },
+    "confirm": {
+      "prompt": "Management path checks pass, but local logs show missed control responses. What evidence should guide the next step?",
+      "choices": [
+        {"label": "Review control process health and logs through the approved console, recording state before changes.", "verdict": "best", "outcome": "The next check follows the remaining control evidence.", "explain": "The control symptoms justify focused inspection, and recording state preserves useful diagnostic context."},
+        {"label": "Restart the switch immediately and infer the cause from whether it returns.", "verdict": "avoid", "outcome": "A restart risks interrupting working service and losing evidence.", "explain": "The data path remains useful and the control issue is not yet isolated. Capture evidence before disruptive action."}
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 During a morning outage, three tickets arrive together. A user cannot reach one printer, a training video stalls for forty staff at once, and the help desk hears that every PC on a floor suddenly shows a settings prompt. The technician suspects three different delivery problems, not one network fault. Sorting the tickets requires knowing whether each flow is unicast, multicast or broadcast, and how far each type is allowed to travel.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,34 @@ The sort sends each ticket to a different owner and tool. The printer ticket bec
 
 Receiver set decides the row. Scope across a router confirms it. Most stems give away both facts in the first two sentences.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling a stream to forty viewers broadcast when they joined a multicast group.
 - Assuming broadcasts cross a router like unicast packets do.
 - Blaming a switch for a unicast fault that sits on one host or one port.
 - Forgetting that IPv6 has no broadcast address and uses multicast instead.
 - Flooding a VLAN with multicast because IGMP snooping was never enabled.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify delivery type from the receiver set in the stem.
 - State which types cross routers and under what conditions.
 - Link ARP to broadcast and streaming to multicast.
 - Explain why large broadcast domains waste host and switch resources.
+:::
+
+### Case review: identify the receiver set before the address type
+
+A help desk reports that every workstation in one classroom displays a duplicate address warning after a device is connected. The switch log shows one broadcast ARP request from the affected VLAN, and a capture shows a response associated with the disputed address. The first tempting explanation is that the switch is forwarding the request beyond the classroom. That is not established by the capture: an Ethernet broadcast is normally delivered throughout its local broadcast domain, and a router does not forward it as an ordinary broadcast to other networks. A second possibility is a stale client cache. That may explain an old display, but it does not explain a newly observed response on the wire.
+
+The technician should record the source and destination MAC addresses, sender protocol address, VLAN, and timestamp for the request and response. Then check the switch MAC table to locate the responding interface and ask the device owner whether the address is statically configured or leased. Do not clear every cache first, since that removes useful evidence and may create a burst of new address requests. If the responding MAC belongs to a known printer with a manually assigned address inside the active DHCP pool, the conflict is a configuration overlap. If it maps to a workstation whose lease differs from its configured address, the endpoint configuration is the stronger lead. The same address symptom can therefore have distinct causes, and the receiver scope plus ownership evidence resolves them.
+
+Traffic class describes who is intended to receive a packet. Unicast has one destination. Broadcast targets all eligible members of a local broadcast domain. Multicast targets receivers that joined a group, with membership and forwarding behavior determining which links carry it. A switch may flood an unknown unicast frame while learning a destination, but that forwarding behavior does not change the packet’s intended unicast destination. Do not label every frame seen on several ports as broadcast. On IPv6, Neighbor Discovery uses multicast groups and solicited-node behavior instead of IPv4-style broadcast. A support engineer should therefore check the protocol and address family before applying an IPv4 broadcast assumption.
+
+When documenting a suspected storm, distinguish rate from type. A high count of broadcast frames can indicate a loop or excessive discovery traffic, but the count alone does not prove which. Compare the rate across ports and VLANs, identify the originating systems, and correlate with topology changes. LLDP provides neighboring-device information that can help administrators understand physical adjacency, but it is link-local discovery and does not replace a routed path inventory. Preserve the capture interval and interface counters so another technician can reproduce the conclusion.
+
+:::predict A capture shows an IPv4 ARP request delivered across one VLAN and no routed interface forwards it. What traffic class is this, and what evidence identifies the likely source of a duplicate-address reply?
+It is a local broadcast. Map the reply’s source MAC address to the switch MAC table and then verify the owning device’s address configuration or lease.
+:::
 
 ## Summary
 

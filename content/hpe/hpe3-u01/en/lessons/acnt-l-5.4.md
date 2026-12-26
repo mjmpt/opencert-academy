@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Staff in VLAN 10 must reach the file server in VLAN 30, yet pings between the VLANs fail while pings inside each VLAN succeed. The switches forward frames correctly and the trunks carry both VLANs. The missing piece is a layer 3 path between the subnets: no router interface or routed VLAN interface exists for either network. Inter VLAN routing supplies that missing hop.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,73 @@ No switch ports changed membership and no trunk settings moved. Adding routed in
 
 Trunks move VLANs; routed interfaces move packets between VLANs. Exam stems test that verb distinction.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "hpe-u01-54-vlan-path",
+  "type": "branch",
+  "title": "Trace an inter-VLAN path",
+  "start": "initial",
+  "nodes": {
+    "initial": {
+      "prompt": "A server at 192.168.30.20/24 reaches VLAN 30 peers but not VLAN 10. Its gateway is 192.168.30.254; the active routed VLAN interface is 192.168.30.1. What should be fixed first?",
+      "choices": [
+        {
+          "label": "Add another trunk and leave server settings unchanged.",
+          "verdict": "avoid",
+          "outcome": "The host still uses the wrong gateway.",
+          "explain": "A trunk does not correct an invalid host gateway."
+        },
+        {
+          "label": "Correct the server gateway to the active interface and test the flow.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The server can deliver off-subnet traffic to its router.",
+          "explain": "The server reaches local peers, but its off-subnet next hop is not the active gateway."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The client reaches the service port, but ping is blocked by documented policy. What should close the ticket?",
+      "choices": [
+        {
+          "label": "Remove the policy so every protocol is allowed.",
+          "verdict": "avoid",
+          "outcome": "The exception permits more traffic than the ticket requires.",
+          "explain": "Broadening access is unnecessary and conflicts with the documented restriction."
+        },
+        {
+          "label": "Confirm the application works and record the expected ping restriction.",
+          "verdict": "best",
+          "outcome": "The record distinguishes service access from ICMP policy.",
+          "explain": "The service path works under the intended policy."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative network administration exercise. OpenCert Academy is not affiliated with any network equipment vendor."
+}
+```
 
+The successful peer test shows that the server interface and local switching can carry at least some traffic. It does not validate off-subnet delivery. A host sends replies for VLAN 10 toward its configured next hop, so an incorrect gateway can produce an asymmetric symptom: a client request may arrive through the routed interface, while the server response goes nowhere useful. Verify the approved address before changing it, then test the service port from a representative VLAN 10 client. If the gateway is correct and the service still fails, inspect the trunk, routed interface state, route table, and policy in that order. Keep a ping result separate from the application result because policy may treat them differently.
+
+:::predict A server at 192.168.30.20/24 reaches VLAN 30 peers but not VLAN 10. Its gateway is 192.168.30.254, while the active routed VLAN interface is 192.168.30.1. What should be fixed first?
+Set the server gateway to the approved active gateway, 192.168.30.1, then verify its return path and the intended application flow.
+:::
+
+:::warning Common pitfalls
 - Expecting a trunk alone to route between the VLANs it carries.
 - Configuring gateway addresses on access ports instead of routed interfaces.
 - Forgetting no shutdown on a routed VLAN interface.
 - Letting host gateway values drift from the VLAN plan.
 - Adding policy blocks before basic reachability works.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why different VLANs need a layer 3 hop.
 - Contrast router on a stick with routed VLAN interfaces.
 - Verify host triples, gateway state and connected routes.
 - Separate reachability faults from policy faults.
+:::
 
 ## Summary
 

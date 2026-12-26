@@ -21,9 +21,14 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retailer group runs 40 small shops, each with a switch and two APs configured by hand over years. Passwords differ, firmware drifts, and one shop outage waits for a technician drive of three hours. Headquarters asks whether local logins per box or a central management server fits the estate. The answer compares reach, consistency, cost and failure behaviour across both management styles.
+:::
+
+:::predict Management model prompt: Four branch switches need a consistent approved configuration, while one isolated lab switch must remain independently operable during a WAN outage. What model best fits?
+Use central or server based management for the branch fleet and retain local management for the isolated lab device, with documented configuration ownership.
+:::
+
 
 ## What you need to know
 
@@ -77,20 +82,23 @@ Headquarters accepted the hybrid because it solved consistency without creating 
 
 Criteria in the stem select the model. Mature answers keep a local fallback under central control.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Recommending hand configuration as the sole model for a forty site estate.
 - Choosing central management with no fallback for WAN isolated sites.
 - Ignoring credential rotation when comparing management models.
 - Forgetting that controllers also coordinate WLAN behaviour centrally.
 - Treating break glass local access as everyday practice instead of monitored fallback.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Contrast direct device access with central server control.
 - Score scale, distance, audit and resilience criteria.
 - Name the hybrid fallback pattern used in production.
 - Link controllers and cloud platforms to server based management.
+:::
+
+### Evidence review: mixed management estate
+A change request covers four branch switches and one lab switch. The branches share an approved baseline and are reachable from the management server. The lab has no dependable WAN path and its owner needs console access during experiments. One proposal is to manage everything locally for simplicity. That creates repeated work and configuration drift across the branches. Another is to place every device under central control, which leaves the lab dependent on an unavailable path. The evidence supports a mixed model with explicit ownership boundaries. Central management can distribute and report the branch baseline; local administration remains appropriate for the isolated lab. Define which source is authoritative for each setting, how conflicts are resolved, and how the lab rejoins the baseline if it becomes connected. Verify an approved branch change on one device before expanding scope.
 
 ## Summary
 
