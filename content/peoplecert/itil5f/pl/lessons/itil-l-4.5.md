@@ -1,14 +1,38 @@
 ---
 id: itil-l-4.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.5]
 lang: pl
 title: Praktyki zarządzania i przewodniki po praktykach
 summary: Wyjaśnij praktyki zarządzania, przewodniki po praktykach i ich lokalne wdrażanie.
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Standaryzacja operacji w wielu magazynach
+Krajowa organizacja zarządzania obiektami obsługuje awarie, analizę przyczyn i zmiany utrzymania według niepisanych nawyków przekazywanych przez doświadczonych koordynatorów magazynów. Po odejściu jednego weterana jakość reakcji gwałtownie spada, nowi pracownicy wymyślają sprzeczne kroki obsługi zgłoszeń, a audytorzy zgodności nie znajdują żadnych spójnych dowodów między magazynami. Przejście od kruchego nawyku osobistego do niezawodnej zdolności organizacyjnej wymaga przyjęcia **Praktyk zarządczych ITIL** z użyciem **oficjalnych przewodników praktyk**, rozsądnie dostosowanych do lokalnej rzeczywistości.
+:::
 
-Zespół obsługi obiektów prowadzi obsługę incydentów, przeglądy problemów i zatwierdzanie zmian zgodnie z cenionymi lokalnymi zwyczajami, których nikt nie opisał. Gdy odchodzi starszy koordynator, jakość reakcji różni się między oddziałami, nowi pracownicy wymyślają własne kroki, a audytorzy pytają, jakiej sprawdzonej praktyki przestrzega każdy zespół. Kierownik operacyjny chce wdrożyć praktyki zarządzania za pomocą oficjalnych przewodników, dostosować je do lokalnego kontekstu i mierzyć rezultaty, a nie samo posiadanie dokumentów.
+
+
+
+:::predict Przed sprawdzeniem: Firma kupuje wszystkie 34 przewodniki praktyk ITIL i w 90 dni wdraża każdą praktykę, mierząc sukces podpisanymi instrukcjami w SharePoint. Podaj dwa powody, dla których plan zawiedzie.
+**Po pierwsze, masowe wdrożenie bez priorytetów przeciąży dokumentacją** zamiast zaczynać od najbardziej dotkliwych problemów. **Po drugie, posiadanie dokumentów nie dowodzi stosowania praktyki.** Dowodem są lepsze wyniki operacyjne, na przykład szybsze przywracanie i mniej powtórnych incydentów.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -50,11 +74,12 @@ Wdróż trzy podstawowe praktyki w zespole obsługi obiektów, korzystając z pr
 6. Co miesiąc przeglądaj rezultaty i zmieniaj lokalne procedury tam, gdzie kroki z przewodnika nie sprawdzają się w warunkach oddziałów.
 
 ```text
-wdrożone praktyki: obsługa incydentów, zarządzanie problemami, zarządzanie zmianami
-właściciel każdej praktyki: wyznaczony główny koordynator
-odnośnik do przewodnika: połączono z oficjalnymi przewodnikami po praktykach
-lokalna procedura: tylko wymagane kroki, standard dowodów
-miary: powodzenie rezultatów, usunięte powtórzenia, powodzenie zmian
+plan etapowego wdrażania praktyk w obiektach:
+- Fala 1 (od problemu): zarządzanie incydentami, zarządzanie problemami, zarządzanie zmianami
+- Własność:             jeden wskazany właściciel praktyki dla każdej praktyki, powiązany z oficjalnymi przewodnikami
+- Procedura lokalna:    zwięzłe, 1-stronicowe kroki w magazynie + obowiązkowe pola dowodów w zgłoszeniu
+- Miary wyników:        czas przywrócenia usługi | eliminacja powtarzających się incydentów | skuteczność zmian
+- Rytm przeglądu:       comiesięczny przegląd wyników i korekta procedur lokalnych przy zmianie warunków w magazynie
 ```
 
 Wdrożenie przekształca indywidualne rzemiosło w zdolność organizacji. Oddziały zachowują lokalne dostosowania tam, gdzie są potrzebne, a dowody i miary stają się porównywalne. Odejście eksperta przestaje zagrażać usłudze, ponieważ procedury, szkolenia i miary utrwalają praktykę. Audytorzy otrzymują ścieżkę od przewodnika, przez lokalną procedurę, po zapis rezultatu.
@@ -66,20 +91,18 @@ Wdrożenie przekształca indywidualne rzemiosło w zdolność organizacji. Oddzi
 | Lokalna procedura | Krótkie kroki dla oddziału, zasady dotyczące dowodów | Skopiowany podręcznik, którego nikt nie używa |
 | Miary | Powodzenie rezultatów dla każdej praktyki | Same liczby zgłoszeń |
 
-## Częste błędy
+:::warning Antywzorce wdrażania praktyk
+- **Mylenie bohaterskich działań pojedynczych osób z praktyką**: niepisane umiejętności są kruche i znikają przy zmianie personelu.
+- **Przyjmowanie wszystkich praktyk naraz**: zacznij od największego bólu operacyjnego, potwierdź mierzalną wartość, potem rozszerzaj.
+- **Kopiowanie przewodników bez lokalnego dostosowania**: zachowaj wymagane kontrole, a usuń kroki, które w danym kontekście nie dają wartości.
+- **Ocenianie wdrożenia liczbą dokumentów**: ożywioną praktykę potwierdzają wyniki i zapisy operacyjne gotowe do audytu, a nie nietknięte segregatory.
+:::
 
-- **Zastępowanie praktyki zwyczajem.** Nieudokumentowane umiejętności odchodzą wraz z osobą, która je posiada.
-- **Sztywne kopiowanie przewodników.** Niedostosowane wdrożenie tworzy pracę, której małe zespoły nie są w stanie utrzymać.
-- **Wymyślanie każdej praktyki od nowa.** Lokalne wynalazki marnują sprawdzone wskazówki i spowalniają naukę.
-- **Mierzenie posiadanych dokumentów.** O wdrożeniu świadczą rezultaty, a nie dokumenty na półce.
-- **Brak mapowania praktyk.** Powielone procedury i zadania bez właściciela wynikają z braku odpowiedzialności.
-
-## Na egzaminie
-
-- Definiuj praktykę przez rezultat, który niezawodnie zapewnia.
-- Wykorzystuj oficjalne przewodniki jako podstawę wdrożenia, a następnie dostosowuj lokalne procedury.
-- Wyznaczaj właściciela i miary rezultatów dla każdej wdrożonej praktyki.
-- Odwzorowuj praktyki na przepływ łańcucha wartości, aby zamykać luki w odpowiedzialności.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-4.5
+- Zdefiniuj **praktykę zarządczą** jako kompletny zestaw zasobów organizacyjnych (ludzi, procedur, narzędzi, partnerów i miar) służący powtarzalnemu wynikowi.
+- Preferuj etapowe wdrażanie **zaczynające się od bólu operacyjnego**, korzystaj z **oficjalnych przewodników praktyk** dostosowanych do zwięzłych procedur lokalnych, ze wskazanymi **właścicielami praktyk** i **miarami wyników**.
+- Rozumiej, jak wiele praktyk współdziała w działaniach **łańcucha wartości**, by eliminować powielone procedury i powtarzalne zadania bez właściciela.
+:::
 
 ## Podsumowanie
 

@@ -1,14 +1,38 @@
 ---
 id: itil-l-3.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: pl
 title: "Działania związane z eksploatacją, dostarczaniem i wsparciem"
 summary: "Wyjaśnij eksploatację, dostarczanie i wspieranie usług po ich przekazaniu."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Przegląd usługi wodociągowej w tygodniu burzowym
+Regionalny zakład wodociągowy obsługuje alerty wycieków, powiadomienia SMS dla mieszkańców i wysyłanie ekip naprawczych na jednej platformie cyfrowej. Podczas tygodnia silnych burz ruch alertów potraja się. Serwery platformy utrzymują dostępność 99.98%, ale dwie nieskoordynowane kolejki wysyłkowe kierują do ekip terenowych zduplikowane naprawy, a niejasne szablony SMS wywołują falę ponownych telefonów od mieszkańców. Wyjaśnienie, dlaczego „zielony pulpit serwera 100%” współistniał ze złością klientów, wymaga rozdzielenia działań **Eksploatuj**, **Dostarczaj** i **Wspieraj**.
+:::
 
-Zakład wodociągowy obsługuje alerty o wyciekach, komunikaty dla klientów i koordynację ekip terenowych za pośrednictwem jednej platformy. W tygodniu burzowym liczba alertów potraja się, szablony wiadomości dezorientują mieszkańców, a ekipy otrzymują zduplikowane zlecenia z dwóch kolejek. Sama platforma pozostaje dostępna, lecz klienci oceniają usługę na podstawie pominiętych wizyt i niejasnych wiadomości. Kierownik dyżurny musi oddzielić eksploatację platformy od dostarczania wyniku i wspierania osób zależnych od obu tych działań.
+
+
+
+:::predict Przed sprawdzeniem: Podczas zimowej awarii zespół przywraca bazę danych w 20 minut, lecz mieszkańcy przez dwie godziny nie dostają informacji i przeciążają infolinię. Które dwie czynności na żywej usłudze rozeszły się?
+**Działanie operacyjne** szybko przywróciło komponent techniczny, lecz **wsparcie i komunikacja z odbiorcami** nie pomogły osobom dotkniętym awarią. Przywracanie technologii i wspieranie użytkowników to odrębne obowiązki, które muszą działać równolegle.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -42,7 +66,6 @@ Wsparcie pomaga odbiorcom odzyskać wartość, gdy coś zawodzi lub ich dezorien
 
 W scenariuszach oddziel usunięcie technicznej przyczyny od wsparcia osób, których dotyczy problem. Właściwa odpowiedź często obejmuje oba działania, w kolejności widocznej dla odbiorcy.
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wprowadzonej zmianie. Otwórz ponownie rekord zgłoszenia dotyczący przeglądu usługi w tygodniu burzowym i porównaj poprzednią wartość, podjęte działanie oraz nową wartość w tych samych polach. Sprawdź również trwałość zmiany, nie tylko jej natychmiastowy skutek: ustawienie zapisane w niewłaściwym miejscu, rola przyznana niewłaściwej grupie lub dokument podłączony do niewłaściwego rekordu usługi mogą przejść pobieżną kontrolę, a zawieść podczas kolejnego audytu lub incydentu. Sprawdź także powiązane rekordy. Jeśli zmienił się rekord dostawcy, potwierdź, że rekord odbiorcy usługi nadal wskazuje obowiązującą umowę. Jeśli zmieniła się mapa strumienia wartości, potwierdź, że właściciel i aktualna liczba kroków nadal odpowiadają tablicy zespołu. Jeśli zaktualizowano przewodnik praktyki, potwierdź, że lokalna procedura wskazuje nową wersję, a nie pobraną kopię, za którą nikt już nie odpowiada. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, by osoba kontrolująca mogła powtórzyć sprawdzenie bez proszenia o ponowne logowanie. Dzięki temu wiarygodna odpowiedź staje się dowodem. To dowody są nagradzane w pytaniach egzaminacyjnych, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, zakresowi i ograniczeniom.
 
 ## Jak to działa w praktyce
 
@@ -56,11 +79,11 @@ Przeprowadź przegląd tygodnia burzowego dla eksploatacji, dostarczania i wspar
 6. Ustal progi trybu szczytowego, tak aby przed kolejną burzą równocześnie zmieniały obsadę, szablony i zasady kolejek.
 
 ```text
-eksploatacja: platforma dostępna, utrzymana przepustowość
-dostarczanie: zduplikowane zlecenia, niejasne szablony, pominięte wizyty
-wsparcie: czas oczekiwania, aktualizacje, ponowne kontakty
-naprawa: jedna kolejka zleceń, szablony burzowe, progi szczytowe
-dowód: wizyty wykonane raz, zrozumiałe wiadomości
+wyzwalacz trybu burzowego dla zakładu wodociągowego (liczba alertów > 2x bazowej):
+- Eksploatuj: sprawdź pojemność automatycznego skalowania i przepustowość bramki SMS dostawcy
+- Dostarczaj: wymuś jedną połączoną kolejkę wysyłkową ekip z regułą usuwania duplikatów
+- Wspieraj: włącz proste szablony SMS o burzy (następny krok + ETA) + dodatkowy grafik telefoniczny
+- Dowód: dokładność napraw przy pierwszej wizycie utrzymana; liczba telefonów o status spada o połowę
 ```
 
 Przegląd uwzględnia eksploatację, nie pozwalając jej przesądzić o pełnej ocenie. Dowody dostarczania wskazują szkody dla odbiorców, a dowody wsparcia ujawniają szkody dla zaufania. Jednoczesna poprawa kolejek i szablonów pokazuje, dlaczego podczas szczytowych zdarzeń te trzy działania wymagają jednego kierownika dyżurnego zamiast trzech osobnych raportów.
@@ -71,20 +94,18 @@ Przegląd uwzględnia eksploatację, nie pozwalając jej przesądzić o pełnej 
 | Dostarczanie | Czy wynik dociera do ludzi? | Zduplikowane zlecenia i pominięte wizyty |
 | Wsparcie | Czy ludzie otrzymują pomoc w odzyskaniu sprawności? | Niejasne szablony i ponowne telefony |
 
-## Częste błędy
+:::warning Antywzorce bieżącej eksploatacji
+- **Raportowanie dostępności serwera jako pełnego sukcesu usługi**: klienci doświadczają wykonanych wizyt i jasnych informacji, a nie zielonych wykresów CPU.
+- **Uznawanie zajętości za dostawę**: wysyłanie zduplikowanych zadań ekipom zwiększa aktywność, ale pogarsza rzeczywiste wyniki.
+- **Naprawianie przyczyn technicznych bez aktualizacji komunikatów wsparcia**: jasne szablony dla mieszkańców podtrzymują zaufanie, gdy ekipy są jeszcze w drodze.
+- **Traktowanie wsparcia jak ślepej uliczki dla zgłoszeń**: powtarzające się incydenty i obejścia muszą zasilać zarządzanie problemami i backlog projektu.
+:::
 
-- **Uznawanie dostępności za sukces usługi.** Klienci oceniają wizyty i komunikaty, a nie tylko kondycję serwerów.
-- **Liczenie działań wewnętrznych jako dostarczania.** Dwukrotne utworzenie zlecenia wygląda na aktywność, ale wynik zawodzi.
-- **Naprawa technologii bez szablonów.** Mieszkańcy potrzebują wskazówek, gdy ekipy jadą naprawiać awarie.
-- **Uruchamianie trybu szczytowego nawykowo.** Progi burzowe muszą wspólnie zmieniać obsadę, kolejki i komunikaty.
-- **Przeoczenie zduplikowanych kolejek.** Dwie pozornie poprawne kolejki nadal mogą zepsuć jeden wynik.
-
-## Na egzaminie
-
-- W przeglądach incydentów rozdzielaj miary eksploatacji, dostarczania i wsparcia.
-- Oceniaj dostarczanie według terminowości, dokładności i doświadczenia odbiorców.
-- Traktuj jakość komunikacji jako pracę wsparcia wymagającą przygotowania.
-- Stosuj progi szczytowe, które wspólnie dostosowują eksploatację, dostarczanie i wsparcie.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne usługi na żywo dla celu itil-3.4
+- Rozdziel **Eksploatację** (zdrowie i pojemność działającej zdolności), **Dostarczanie** (dokładne i terminowe przekazanie wyniku konsumentowi) oraz **Wsparcie** (przywracanie działania i prowadzenie ludzi przez incydenty i wnioski).
+- Oceniaj **Dostarczanie** według dokładności i terminowości wyniku konsumenta, nigdy wyłącznie według wewnętrznej liczby działań lub dostępności serwera.
+- Powtarzające się tematy **Wsparcia** i obejścia kieruj z powrotem do backlogów **Zarządzania problemami** oraz **Projektowania/Budowy** jako stałe dane wejściowe cyklu życia.
+:::
 
 ## Podsumowanie
 
@@ -93,4 +114,3 @@ Przegląd uwzględnia eksploatację, nie pozwalając jej przesądzić o pełnej 
 - **Granice między eksploatacją, dostarczaniem i wsparciem**: Eksploatacja utrzymuje zdolność, dostarczanie przekazuje wartość odbiorcom, a wsparcie pomaga ludziom i przywraca im sprawność.
 - **Wnioski ze wsparcia muszą trafiać do projektowania**: Zespoły wsparcia jako pierwsze słyszą szczerą wersję każdej historii o usłudze.
 - **Wsparcie przywraca sprawność i udziela wskazówek**: Pomaga odbiorcom odzyskać wartość, gdy coś zawodzi lub ich dezorientuje.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

@@ -1,14 +1,38 @@
 ---
 id: itil-l-2.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.2]
 lang: pl
 title: "Czynniki wewnętrzne i zewnętrzne w czterech wymiarach"
 summary: "Analizuj czynniki wewnętrzne i zewnętrzne wpływające na cztery wymiary."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Przegląd planowania wieczornego wsparcia banku
+Bank regionalny chce uruchomić wydłużone wsparcie wieczorne dla małych firm po tym, jak konkurent wprowadził natychmiastowe zakładanie konta w aplikacji mobilnej. Wewnątrz banku brakuje personelu na wieczorne zmiany, ekrany weryfikacji tożsamości są przestarzałe, a polityka ryzyka dopuszcza obsługę działalności tylko w godzinach pracy oddziałów. Z zewnątrz oddziałują nowe przepisy bankowe dla małych firm, podwyżka rocznej opłaty głównego dostawcy o 18% oraz oczekiwanie przedsiębiorców na obsługę zorientowaną na urządzenia mobilne. Przed finansowaniem wdrożenia kierownictwo musi oddzielić **czynniki wewnętrzne** od **zewnętrznych** i przypisać każdy nacisk do **czterech wymiarów**.
+:::
 
-Bank regionalny planuje wieczorną obsługę małych firm po tym, jak konkurent uruchomił szybki proces wdrażania klientów. Wewnątrz banku występują braki kadrowe, przestarzałe kontrole tożsamości i polityka ryzyka opracowana z myślą o godzinach pracy oddziałów. Z zewnątrz napływają zmiany regulacyjne dotyczące małych firm, kluczowy dostawca oprogramowania podnosi ceny, a klienci oczekują przede wszystkim obsługi mobilnej. Osoba kierująca planowaniem musi oddzielić to, na co bank ma wpływ, od tego, co na niego oddziałuje, a następnie pokazać, jak każdy czynnik wpływa na ludzi, procesy, technologię i partnerów, zanim zostaną przydzielone środki.
+
+
+
+:::predict Przed sprawdzeniem: Kierownik twierdzi, że przestarzała wewnętrzna polityka ryzyka ograniczająca godziny pracy oddziału jest czynnikiem zewnętrznym, którego nie można zmienić przed uruchomieniem wieczornej bankowości. Jak ją sklasyfikować?
+**Jako czynnik wewnętrzny.** Politykę opracowano i nadzoruje się w organizacji. Wewnętrzny właściciel ryzyka może ją przejrzeć, zmienić albo dopuścić ograniczony wyjątek. Inaczej jest z ustawą ustanowioną przez regulatora.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -36,7 +60,6 @@ Każdy istotny czynnik wpływa na co najmniej jeden wymiar, a często na kilka. 
 
 W scenariuszach egzaminacyjnych wybierz odpowiedź, która łączy czynnik z wymiarem i decyzją. Ogólne deklaracje świadomości wypadają słabiej niż opcje zmieniające obsadę, proces, technologię lub ustalenia z partnerami.
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wprowadzonej zmianie. Otwórz ponownie rekord zgłoszenia dotyczący mapy czynników dla wieczornej obsługi i porównaj poprzednią wartość, podjęte działanie oraz nową wartość w tych samych polach. Sprawdź również trwałość zmiany, nie tylko jej natychmiastowy skutek: ustawienie zapisane w niewłaściwym miejscu, rola przyznana niewłaściwej grupie lub dokument podłączony do niewłaściwego rekordu usługi mogą przejść pobieżną kontrolę, a zawieść podczas kolejnego audytu lub incydentu. Sprawdź także powiązane rekordy. Jeśli zmienił się rekord dostawcy, potwierdź, że rekord odbiorcy usługi nadal wskazuje obowiązującą umowę. Jeśli zmieniła się mapa strumienia wartości, potwierdź, że właściciel i aktualna liczba kroków nadal odpowiadają tablicy zespołu. Jeśli zaktualizowano przewodnik praktyki, potwierdź, że lokalna procedura wskazuje nową wersję, a nie pobraną kopię, za którą nikt już nie odpowiada. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, by osoba kontrolująca mogła powtórzyć sprawdzenie bez proszenia o ponowne logowanie. Dzięki temu wiarygodna odpowiedź staje się dowodem. To dowody są nagradzane w pytaniach egzaminacyjnych, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, zakresowi i ograniczeniom.
 
 ## Jak to działa w praktyce
 
@@ -50,11 +73,10 @@ Przygotuj mapę czynników dla decyzji o wieczornej obsłudze i przekształć j�
 6. Przeglądaj mapę co kwartał, aby nowe naciski zewnętrzne trafiały do planowania, zanim przerodzą się w incydent.
 
 ```text
-wewnętrzne: braki kadrowe, przestarzałe kontrole, godziny polityki
-właściciele wewnętrzni: kierownicy operacji, ryzyka i technologii
-zewnętrzne: uruchomienie usługi konkurenta, podwyżka cen dostawcy, regulacje
-reakcje: plan zatrudnienia, przeprojektowanie procesu, warunki współpracy
-przegląd: kwartalna kontrola czynników i wymiarów
+wyciąg z rejestru czynników dotyczących bankowości wieczornej:
+- Wewnętrzne, pod kontrolą: obsada zmian (kierownik operacji), stara weryfikacja tożsamości (kierownik technologii), godziny polityki (kierownik ryzyka)
+- Zewnętrzne, monitorowane: zawiadomienie regulacyjne (dział prawny, przegląd Q3), odnowienie umowy dostawcy +18% (kierownik dostawcy, T-120d)
+- Zasada: data uruchomienia jest zablokowana do czasu sfinansowania odpowiedzi wewnętrznych we wszystkich czterech wymiarach
 ```
 
 Mapa zamienia niepokój w działania z przypisanymi właścicielami. Presja zewnętrzna pozostaje widoczna, bez udawania, że bank nią steruje. Wewnętrzni właściciele otrzymują finansowane działania powiązane z wymiarami. Właśnie takiej analizy oczekuje scenariusz egzaminacyjny, gdy pyta o następny krok.
@@ -66,20 +88,18 @@ Mapa zamienia niepokój w działania z przypisanymi właścicielami. Presja zewn
 | Uruchomienie usługi konkurenta | Zewnętrzne | Strumienie wartości i oczekiwania klientów |
 | Podwyżka cen dostawcy | Zewnętrzne | Partnerzy i dostawcy |
 
-## Częste błędy
+:::warning Pułapki analizy czynników podczas przeglądów zarządczych
+- **Nazywanie trudnych nawyków wewnętrznych „zewnętrznymi”**: systemy starszego typu i dawne polityki mają wewnętrznych właścicieli, którzy mogą je zmienić.
+- **Traktowanie przepisów lub cen rynkowych jak czynników pod kontrolą**: organizacja reaguje na czynniki zewnętrzne przez własne działania, ale nie kieruje regulatorami ani konkurentami.
+- **Wymienianie trendów PESTLE bez wpływu na wymiary**: trendy bez mapowania prowadzą do komentarzy, a nie do konkretnych decyzji o personelu, przepływie pracy, technologii lub dostawcach.
+- **Skanowanie otoczenia tylko przy uruchomieniu**: bez cyklicznego wyzwalacza zmiany regulacyjne i dostawcy stają się nagłymi awariami.
+:::
 
-- **Uznawanie wszystkiego za zewnętrzne.** Wewnętrzna polityka i wybory dotyczące starszych systemów mają właścicieli, którzy mogą działać.
-- **Uznawanie regulacji za wewnętrzne.** Bank reaguje na regulacje, ale ich nie tworzy.
-- **Wymienianie czynników bez wskazania wymiaru.** Presja bez przypisanego wymiaru prowadzi do komentarzy, nie decyzji.
-- **Obwinianie dostawców za skutki wewnętrzne.** Cena jest czynnikiem zewnętrznym, a zmiana procesu zatwierdzania jest pracą wewnętrzną.
-- **Zamrażanie mapy na etapie planowania.** Czynniki zewnętrzne się zmieniają, więc rejestr wymaga regularnych przeglądów.
-
-## Na egzaminie
-
-- Klasyfikuj każdy czynnik jako wewnętrzny lub zewnętrzny, zależnie od tego, kto może go zmienić.
-- Przypisuj każdy czynnik do wymiaru, na który wpływa, i zagrożonego wyniku.
-- Na presję zewnętrzną odpowiadaj przypisanymi reakcjami wewnętrznymi i planami awaryjnymi.
-- Aktualizuj mapę czynników regularnie, a nie tylko po incydentach.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-2.2
+- Prawidłowo klasyfikuj czynniki jako **wewnętrzne** (kontrolowane w organizacji) lub **zewnętrzne** (zewnętrzne siły PESTLE).
+- Odróżniaj **czynnik zewnętrzny** (np. podwyżkę dostawcy lub nowe prawo) od **reakcji wewnętrznej** (zmiany przepływu pracy, finansowania personelu lub renegocjacji warunków).
+- Preferuj odpowiedzi mapujące każdy istotny czynnik bezpośrednio na dotknięte **cztery wymiary**, odpowiedzialnego właściciela i cykliczny rytm przeglądu.
+:::
 
 ## Podsumowanie
 
@@ -87,4 +107,3 @@ Mapa zamienia niepokój w działania z przypisanymi właścicielami. Presja zewn
 - **Czynniki zewnętrzne oddziałują z zewnątrz**: Obejmują regulacje, konkurencję, ceny dostawców, oczekiwania klientów, warunki gospodarcze i szersze zmiany technologiczne.
 - **Analiza otoczenia powinna być stałą praktyką**: Czynniki stale się zmieniają, więc jednorazowe warsztaty PESTLE szybko tracą aktualność.
 - **Czynniki wpływają na konkretne wymiary**: Każdy istotny czynnik wpływa na co najmniej jeden wymiar, a często na kilka.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

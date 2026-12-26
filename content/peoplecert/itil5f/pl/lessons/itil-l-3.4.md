@@ -1,14 +1,38 @@
 ---
 id: itil-l-3.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: pl
 title: "Działania związane z przekazaniem"
 summary: "Wyjaśnij prace związane z bezpiecznym przekazaniem ofert do użycia na żywo."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Awaria przejścia na system planowania egzaminów
+Sieć szkół przenosi usługę planowania egzaminów na nową platformę podczas letniej przerwy. Testy funkcjonalne oprogramowania przeszły w maju, webinaria dla nauczycieli zakończyły się w czerwcu, a dostawca oznaczył system jako „Gotowy” w lipcu. W sierpniu, rano podczas rejestracji, w przeniesionych danych brakuje dziesiątek sal egzaminacyjnych, dostępność dla kandydatów korzystających z czytników ekranu zawodzi, a service desk nadal czyta skrypty rozwiązywania problemów dla wycofanego systemu. **Przejście** zawiodło, bo zaliczenie testów funkcji to tylko jeden element bezpiecznego przeniesienia całej usługi do eksploatacji.
+:::
 
-Grupa szkół przenosi planowanie egzaminów na nową platformę podczas wakacji. Kompilacja przeszła testy w maju, szkolenia personelu zakończyły się w czerwcu, a dostawca ogłosił gotowość w lipcu. Sierpniowe zapisy ujawniły brakujące dane o salach, nieprzetestowane kontrole dostępności i skrypt pomocy technicznej przygotowany dla starego systemu. Kierownik przekazania musi wyjaśnić, dlaczego testowanie funkcji nie było równoznaczne z przekazaniem usługi, oraz jakie dowody gotowości powinny warunkować datę uruchomienia.
+
+
+
+:::predict Przed sprawdzeniem: Dostawca zaliczył 100% testów funkcjonalnych, więc sponsor uważa, że service desk nie potrzebuje nowych skryptów ani prób wycofania przed uruchomieniem. Jakich dwóch obszarów gotowości brakuje?
+**Gotowości ludzi i procesu oraz kontroli ryzyka przejścia.** Trzeba zaktualizować skrypty i przećwiczyć obsługę stanowiska oraz sprawdzić właściciela i warunek uruchomienia wycofania. Testy funkcjonalne nie dowodzą, że wsparcie odzyska użytkowników ani że można bezpiecznie wrócić.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -36,7 +60,6 @@ Wsparcie w początkowym okresie zapewnia wzmożoną uwagę po przekazaniu: dodat
 
 Dopasuj intensywność wczesnego wsparcia do ryzyka i nowości. Platforma używana raz w roku podczas zapisów wymaga w tym okresie intensywnej obsady, a później można ją zmniejszyć.
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wprowadzonej zmianie. Otwórz ponownie rekord zgłoszenia dotyczący bramki gotowości przekazania w szkole i porównaj poprzednią wartość, podjęte działanie oraz nową wartość w tych samych polach. Sprawdź również trwałość zmiany, nie tylko jej natychmiastowy skutek: ustawienie zapisane w niewłaściwym miejscu, rola przyznana niewłaściwej grupie lub dokument podłączony do niewłaściwego rekordu usługi mogą przejść pobieżną kontrolę, a zawieść podczas kolejnego audytu lub incydentu. Sprawdź także powiązane rekordy. Jeśli zmienił się rekord dostawcy, potwierdź, że rekord odbiorcy usługi nadal wskazuje obowiązującą umowę. Jeśli zmieniła się mapa strumienia wartości, potwierdź, że właściciel i aktualna liczba kroków nadal odpowiadają tablicy zespołu. Jeśli zaktualizowano przewodnik praktyki, potwierdź, że lokalna procedura wskazuje nową wersję, a nie pobraną kopię, za którą nikt już nie odpowiada. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, by osoba kontrolująca mogła powtórzyć sprawdzenie bez proszenia o ponowne logowanie. Dzięki temu wiarygodna odpowiedź staje się dowodem. To dowody są nagradzane w pytaniach egzaminacyjnych, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, zakresowi i ograniczeniom.
 
 ## Jak to działa w praktyce
 
@@ -50,11 +73,12 @@ Odtwórz plan przekazania w szkole, stosując bramki gotowości, które wykryły
 6. Zapewnij codzienną obsadę wsparcia w początkowym okresie zapisów, a potem zmniejsz ją w oparciu o miary wyników.
 
 ```text
-dowody bramki: uzgodnione dane, zaliczona dostępność, przeszkolone wsparcie
-test szczytowy: wolumeny zapisów i skrypty
-wycofanie: przećwiczony warunek i właściciel
-obsada dostawcy: potwierdzona na okres zapisów
-wczesne wsparcie: codzienne kontrole do stabilizacji wyników
+odtworzona lista gotowości do przejścia (planowanie egzaminów):
+- Bramka danych:      uzgodniono 100% tabel sal i kandydatów, podpisali je sekretarze szkół
+- Szczyt i dostęp:    test obciążenia przy 2x szczytowej rejestracji + zaliczony czytnik ekranu
+- Bramka wsparcia:    nowe skrypty help desk aktywne; przećwiczono 10 najczęstszych incydentów
+- Bramka wycofania:   przećwiczony wyzwalacz powrotu + właściciel usługi uprawniony do decyzji go/no-go
+- Wczesne życie:     codzienna odprawa ELS podczas tygodnia rejestracji; ograniczenie dopiero po 5 stabilnych dniach
 ```
 
 Odtworzony plan traktuje gotowość jako dowody z różnych wymiarów. Dane, ludzie, procesy, technologia i obsługa partnerów warunkują termin. Wsparcie w początkowym okresie zamienia pierwszy tydzień zapisów w nadzorowaną naukę zamiast publicznej porażki, chroniąc zaufanie do usługi używanej przez szkoły w najbardziej wymagającym czasie.
@@ -66,20 +90,19 @@ Odtworzony plan traktuje gotowość jako dowody z różnych wymiarów. Dane, lud
 | Proces | Aktualne skrypty i wycofanie | Powrót do starych obejść |
 | Partnerzy | Potwierdzona obsada szczytowa | Opóźnienia eskalacji do dostawcy |
 
-## Częste błędy
+:::warning Antywzorce przejścia, które psują tydzień uruchomienia
+- **Mylenie testów oprogramowania z gotowością usługi**: nieprzetestowana migracja danych, nieaktualne skrypty wsparcia i niepotwierdzone obciążenie dostawcy pogrążają działające technicznie wydania.
+- **Pozwalanie, by data uruchomienia przeważyła nad niezaliczonymi bramkami**: termin kalendarzowy bez dowodów gotowości zamienia nadzieję w publiczną awarię.
+- **Szkolenie użytkowników końcowych z pominięciem service desk**: pracownicy z wczorajszymi skryptami tracą zaufanie użytkowników w pierwszej godzinie.
+- **Pisanie planów wycofania bez przećwiczenia wyzwalaczy**: nieprzetestowane wycofanie staje się zgadywaniem pod presją szczytu.
+- **Kończenie uwagi przy go-live**: pominięcie wsparcia wczesnego życia pozostawia początkowe tarcia bez reakcji, aż personel wróci do ukrytych arkuszy.
+:::
 
-- **Utożsamianie testów funkcji z gotowością.** Użycie na żywo wymaga również dowodów dotyczących danych, ludzi, procesów i partnerów.
-- **Podporządkowanie bramek kalendarzowi.** Daty bez dowodów zamieniają optymizm w ryzyko operacyjne.
-- **Szkolenie użytkowników bez szkolenia wsparcia.** Pomoc techniczna zawodzi publicznie, gdy skrypty nie nadążają za nową usługą.
-- **Pomijanie próby wycofania.** Nieprzećwiczony powrót staje się improwizacją w okresie szczytowym.
-- **Kończenie uwagi w chwili uruchomienia.** Wsparcie w początkowym okresie wychwytuje zakłócenia, zanim podważą zaufanie.
-
-## Na egzaminie
-
-- W każdym scenariuszu oddziel gotowość przekazania od testów budowy.
-- Uzależniaj termin uruchomienia od dowodów dotyczących ludzi, procesów, informacji, technologii i partnerów.
-- Ćwicz wycofanie i określaj jego warunek oraz właściciela.
-- Finansuj wsparcie w początkowym okresie odpowiednio do ryzyka i szczytów użycia.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne przejścia dla celu itil-3.4
+- Odróżniaj **testy budowy/funkcji** od **gotowości do przejścia** obejmującej ludzi, procesy, przeniesione dane, technologię i partnerów.
+- Uzależniaj go-live od **obiektywnych dowodów gotowości**, a nie samej presji kalendarza; wymagaj też **przećwiczonego planu wycofania** ze wskazanym wyzwalaczem i właścicielem.
+- Stosuj **wsparcie wczesnego życia (ELS)** dopasowane do ryzyka i szczytowego użycia, by ustabilizować usługę i przekazać dowody operacyjne do projektu oraz ciągłego doskonalenia.
+:::
 
 ## Podsumowanie
 
@@ -87,4 +110,3 @@ Odtworzony plan traktuje gotowość jako dowody z różnych wymiarów. Dane, lud
 - **Bramki gotowości chronią termin uruchomienia**: Przed wydaniem sprawdzają dowody względem uzgodnionych kryteriów.
 - **Przekazanie uczy się z wczesnych danych z eksploatacji**: Warunki rzeczywiste ujawniają coś, czego nie wykryły środowiska testowe.
 - **Wsparcie w początkowym okresie zamyka pętlę**: Zapewnia wzmożoną uwagę po przekazaniu, dodatkową obsadę, szybkie ustalanie priorytetów usterek, codzienne kontrole wyników i eskalację do zespołów budujących.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

@@ -1,14 +1,38 @@
 ---
 id: itil-l-2.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.1]
 lang: pl
 title: "Cztery wymiary i holistyczne zarządzanie"
 summary: "Wyjaśnij cztery wymiary zarządzania produktami i usługami oraz podejście holistyczne."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Przegląd awarii kas w sklepach
+Sieć sklepów wdraża nową aplikację mobilną do zgłaszania awarii sprzętu kas samoobsługowych. Aplikacja przechodzi wszystkie testy inżynieryjne, ale po dwóch tygodniach kierownicy sklepów znów używają papierowych formularzy, technicy terenowi przyjeżdżają bez skanerów na wymianę, a zewnętrzny serwis odrzuca zgłoszenia, bo jego help desk używa innych kodów usterek. Naprawa samej aplikacji nie rozwiąże kolejek w sklepach; problem obejmuje jednocześnie wszystkie **cztery wymiary** zarządzania produktami i usługami.
+:::
 
-Sieć sklepów wprowadza naprawy kas samoobsługowych przez nową aplikację, ale sklepy nadal wypełniają papierowe formularze, technikom brakuje części, a help desk dostawcy używa innych kodów zgłoszeń. Sprzedaż poprawiła się przez tydzień, po czym skargi wróciły. Dyrektor operacyjny pyta, dlaczego sprawna aplikacja zawiodła w sklepach, a lider doskonalenia podkreśla, że rozwiązanie dotyczy łącznie ludzi, przepływu pracy, technologii i partnerów, a nie kolejnej poprawki aplikacji. Przegląd ma wykorzystać cztery wymiary jako praktyczną listę kontrolną przy następnym incydencie.
+
+
+
+:::predict Przed sprawdzeniem: Nowe uwierzytelnianie aplikacji naprawczej podnosi zgodność bezpieczeństwa o 100%, ale dodaje cztery ręczne ekrany logowania w godzinach szczytu i podwaja kolejki przy kasach. Czy to zrównoważone zarządzanie czterema wymiarami?
+**Nie.** To lokalna optymalizacja informacji i technologii kosztem ludzi oraz strumieni wartości. Zrównoważony projekt zapewnia kontrolę, na przykład przez logowanie kartą SSO, bez przenoszenia nadmiernego opóźnienia na pracowników sklepu.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -50,11 +74,12 @@ Przeprowadź przegląd incydentu w sklepach przez wszystkie cztery wymiary i prz
 6. Uzgodnij wspólną poprawkę dla każdego słabego wymiaru, miarę wyniku i termin przeglądu.
 
 ```text
-outcome: repair completed at first visit
-people: store cover and technician skills
-process: ticket codes and parts flow aligned
-technology: app records visible to technicians
-partners: parts and help desk commitments checked
+zapis przywrócenia kas według czterech wymiarów:
+- Organizacje i ludzie: odświeżające szkolenie 15 minut na zmianie szczytowej + wskazany lider segregacji zgłoszeń w każdym sklepie
+- Informacje i technologia: mobilny widok technika pokazuje 3 ostatnie usterki sklepu + bieżący identyfikator zasobu
+- Partnerzy i dostawcy: wspólne mapowanie 12 kodów usterek + zapasowe skanery w regionalnych punktach
+- Strumienie wartości i procesy: jedno zgłoszenie uruchamia wysłanie części po wstępnej kwalifikacji
+- Wspólny dowód wyniku: skuteczność naprawy przy pierwszej wizycie >= 85% i wycofane papierowe formularze obejściowe
 ```
 
 Przegląd przestaje przedstawiać aplikację jako jedyne wyjaśnienie. Każdy wymiar wnosi jedną sprawdzalną słabość i jedną poprawkę powiązaną z naprawą podczas pierwszej wizyty. Wspólny wynik nie pozwala właścicielowi pojedynczego wymiaru ogłosić zwycięstwa, gdy kolejki w sklepach nadal trwają.
@@ -66,21 +91,6 @@ Przegląd przestaje przedstawiać aplikację jako jedyne wyjaśnienie. Każdy wy
 | Informacje i technologia | Technicy nie widzą rekordów | Wspólne, dokładne dane |
 | Partnerzy i dostawcy | Niezgodność części i kodów | Uzgodnione zobowiązania |
 
-## Częste pułapki
-
-- **Poprawianie wyłącznie aplikacji.** Sprawna technologia nie naprawi braków kadrowych, procesowych ani partnerskich.
-- **Tworzenie silosów czterech wymiarów.** Trwałe imperia wymiarów odtwarzają problem, któremu model zapobiega.
-- **Optymalizacja jednej miary.** Szybszy krok wydłużający kolejki pogarsza cały wynik.
-- **Obwinianie sklepów za opór.** Opór często ujawnia rzeczywistą słabość któregoś wymiaru.
-- **Odrębne przeglądanie wymiarów.** Wzajemne oddziaływania wymiarów powodują wiele awarii usług.
-
-## Na egzaminie
-
-- Wskaż wszystkie cztery wymiary i umiejsców problem w każdym z nich przed wyborem poprawki.
-- Oceniaj odpowiedzi według całego wyniku, a nie pojedynczej miary wymiaru.
-- Zachowaj odpowiedzialność za wynik po stronie właściciela usługi, niezależnie od wymiaru.
-- Traktuj silosy wymiarów jako wzorzec błędnej odpowiedzi.
-
 ## Podsumowanie
 
 - **Przegląd czterech wymiarów w sieci sklepów**: Zacznij od wskazanego wyniku, wskaż właściciela i sprawdź rekord potwierdzający rezultat.
@@ -89,3 +99,59 @@ Przegląd przestaje przedstawiać aplikację jako jedyne wyjaśnienie. Każdy wy
 - **Kompromisy między wymiarami trzeba jawnie rozstrzygać**: Holistyczne zarządzanie sprawdza się, gdy wymiary ciągną w różne strony.
 - **Wymiary pomagają diagnozować, a nie tworzyć silosy**: Są pomocą w myśleniu, a nie czterema nowymi imperiami działów.
 - Zamknij zgłoszenie dopiero, gdy nowa kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.
+
+
+```oca-lab
+{
+  "id": "itil-l-2-1-four-dim-branch",
+  "type": "branch",
+  "title": "Zrównoważ cztery wymiary przy przywracaniu działania kas",
+  "prompt": "Podejmij dwie kolejne decyzje zarządcze, aby naprawić serwis kas samoobsługowych jako jeden połączony system.",
+  "trademark": "Illustrative service management exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "d1",
+  "nodes": {
+    "d1": {
+      "prompt": "Krok 1: Po fali skarg zespół aplikacji proponuje w przyszłym tygodniu wydać szybszy interfejs mobilny, dzięki któremu pracownicy sklepu zgłoszą usterkę o 30 sekund szybciej. Technikom nadal brakuje części, a zgłoszenia z kodami dostawcy nadal są odrzucane. Jak powinien zareagować dyrektor operacyjny?",
+      "choices": [
+        {
+          "label": "Zbierz operacje sklepów, inżynierię aplikacji, właścicieli przepływu wysyłek i dostawcę części wokół jednego wyniku (naprawa podczas pierwszej wizyty) i razem napraw słabe ogniwo we wszystkich czterech wymiarach",
+          "outcome": "Zrównoważone przywrócenie działania we wszystkich wymiarach",
+          "verdict": "best",
+          "explain": "Optymalizacja jednego wymiaru (szybszego interfejsu) przy pominięciu obsady, przepływu wysyłek i niezgodnych kodów dostawcy to optymalizacja lokalna. Wspólna poprawa wszystkich czterech wymiarów przywraca rzeczywisty wynik dla sklepu.",
+          "next": "d2"
+        },
+        {
+          "label": "Najpierw sfinansuj szybsze wydanie interfejsu mobilnego i natychmiast nakaż sklepom zaprzestać używania papierowych formularzy",
+          "outcome": "Lokalna optymalizacja technologii",
+          "verdict": "avoid",
+          "explain": "Skrócenie wpisywania zgłoszenia o 30 sekund nic nie zmienia, gdy części przychodzą za późno, a kody dostawcy są odrzucane. Sklepy nadal będą korzystać z obejść, dopóki nie zostaną poprawione pozostałe trzy wymiary."
+        }
+      ]
+    },
+    "d2": {
+      "prompt": "Krok 2: Ktoś proponuje stałych kierowników wyższego szczebla dla czterech oddzielnych „działów wymiarów”, tak aby każdy dział niezależnie optymalizował swój wymiar. Czy dyrektor powinien przyjąć tę strukturę?",
+      "choices": [
+        {
+          "label": "Tak. Oddzielne, stałe działy wymiarów zapewnią każdemu wymiarowi własne cele KPI",
+          "outcome": "Odtwarza silosy organizacyjne",
+          "verdict": "avoid",
+          "explain": "Cztery wymiary są narzędziem diagnostycznym, a nie czterema nowymi silosami. Oddzielne imperia wymiarów optymalizowałyby lokalne miary kosztem wyniku dla konsumenta."
+        },
+        {
+          "label": "Nie. Pozostaw odpowiedzialność za wynik właścicielowi usługi i używaj czterech wymiarów jako wspólnej perspektywy przeglądu między zespołami. Zapisuj jawne kompromisy, gdy wymiary ciągną w różne strony",
+          "outcome": "Zachowuje zarządzanie całym systemem",
+          "verdict": "best",
+          "explain": "Jedna odpowiedzialność za wynik i wspólne sprawdzanie czterech wymiarów sprawiają, że kompromisy (np. bezpieczeństwo wobec szybkości lub koszt dostawcy wobec kontroli) są jawnie rozstrzygane z myślą o całkowitej wartości."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-2.1
+- Zapamiętaj wszystkie **cztery wymiary**: **Organizacje i ludzie**, **Informacje i technologia**, **Partnerzy i dostawcy**, **Strumienie wartości i procesy**.
+- Odrzucaj naprawy ograniczone do jednego wymiaru, zwłaszcza poprawki wyłącznie technologiczne, gdy objawy wskazują braki kadrowe, przepływu pracy lub dostawców.
+- Traktuj cztery wymiary jako **wspólną perspektywę przeglądu**, a nie cztery stałe silosy działów.
+- Oceniaj kompromisy na podstawie **łącznego wyniku od początku do końca** i zapisuj decyzje, gdy wymiary ciągną w różne strony.
+:::

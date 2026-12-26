@@ -1,15 +1,38 @@
 ---
 id: itil-l-7.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
 objective_ids: [itil-7.1]
 lang: pl
 title: "ITIL i DevOps"
 summary: "Wyjaśnij, jak ITIL i DevOps wzajemnie się uzupełniają w całym cyklu życia produktu i usługi."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Impas między potokiem wydań a radą zmian
+Zespół inżynierii produktu cyfrowego buduje i testuje oprogramowanie kilka razy dziennie przez zautomatyzowane potoki CI/CD, ale wydania czekają bezczynnie trzy tygodnie na comiesięczny ręczny podpis Change Advisory Board (CAB). Operacje sprzeciwiają się szybszym wdrożeniom, bo inżynieria wysyła wydania bez pulpitów monitoringu, runbooków wsparcia ani przetestowanych planów wycofania. Impas można zakończyć, uznając, że **ITIL i DevOps wzajemnie się uzupełniają** w jednym wspólnym cyklu życia produktu i usługi.
+:::
 
-Zespół programistyczny wdraża codzienne kompilacje, podczas gdy dział operacyjny usługi nadal organizuje comiesięczne rady ds. zmian i wymaga papierowych zatwierdzeń. Wydania sprawnie przechodzą przez etap rozwoju, po czym zatrzymują się przy wprowadzaniu usługi, ponieważ monitoring, instrukcje wsparcia i plany wycofania pojawiają się z opóźnieniem. Obaj liderzy przestają spierać się o to, który proces ma zwyciężyć. Mapują jeden cykl życia, w którym praktyki DevOps zasilają praktyki ITIL: potoki dostarczają dowody, operacje ustalają cele usługi, a incydenty prowadzą do poprawek produktu zamiast do szukania winnych.
+
+
+
+:::predict Przed sprawdzeniem: Zespół automatyzuje ciągłe wdrażanie do 20 publikacji tygodniowo, ale awarie zakupów klientów się podwajają, bo pominięto budżety błędów i pulpity monitorowania. Której części partnerstwa DevOps i ITIL zabrakło?
+**Ładu usługi ITIL i celów niezawodności.** SLO, budżety błędów, standardy operacyjności i informacja zwrotna z zarządzania problemami definiują progi, które pipeline musi potwierdzić. Automatyzacja przyspiesza powtarzalną budowę i wdrożenie, ale sama nie określa akceptowalnego ryzyka.
+:::
+
 
 ## Co musisz wiedzieć
 
@@ -51,11 +74,11 @@ Połącz potok DevOps z praktykami ITIL dla jednej usługi cyfrowej.
 6. Wyznacz właściciela usługi odpowiedzialnego za wyniki w obszarach budowania, eksploatacji i współpracy z dostawcami.
 
 ```text
-cele usługi: dostępność, czas odpowiedzi, budżet błędów
-dowody z potoku: testy, przegląd, historia wdrożeń
-decyzja o zmianie: dowody plus poziom ryzyka
-informacje zwrotne: incydenty i problemy do rejestru prac
-przegląd: wskaźniki dostarczania wraz z wynikami usługi
+uzgodnienie wydania łączące DevOps i ITIL:
+- Cel usługi:   SLO płatności 99.9% + miesięczny budżet błędów określony przez właściciela usługi
+- Dowód potoku: testy automatyczne + skan bezpieczeństwa + przegląd współpracownika + sprawdzone wycofanie
+- Zasada zmian: standardowy poziom autoryzuje się automatycznie po przejściu potoku i budżecie błędów > 20%
+- Pętla zwrotna: incydenty P1/P2 i rekordy problemów automatycznie łączą się z backlogiem następnego sprintu
 ```
 
 Przyjrzyj się ponownie temu wzorcowi: DevOps zapewnia szybkie informacje zwrotne poparte dowodami w całym cyklu życia. ITIL zapewnia cele, nadzór i praktyki, które przekształcają te informacje w wiarygodne wyniki usługi. W scenariuszach liczą się punkty połączenia: dowody przekazywane do decyzji o zmianie, awarie do rejestru prac, cele do testów. Scenariusze piętnują bariery przy przekazywaniu pracy i rywalizację procesów, ponieważ oba te zjawiska spowalniają uczenie się, podczas gdy konsumenci odczuwają opóźnienie.
@@ -66,20 +89,18 @@ Przyjrzyj się ponownie temu wzorcowi: DevOps zapewnia szybkie informacje zwrotn
 | Niezawodność | Obserwowalność i szybkie wycofanie zmian | Cele usługi i budżety błędów |
 | Pętle uczenia się | Bezobwiniające przeglądy i szybkie informacje zwrotne | Zarządzanie problemami i ciągłe doskonalenie |
 
-## Częste pułapki
+:::warning Typowe antywzorce ITIL i DevOps
+- **Traktowanie ITIL i DevOps jako wzajemnie wykluczających się**: żadne nie zastępuje drugiego; obie metody wzmacniają jeden cykl życia.
+- **Wymaganie comiesięcznego ręcznego podpisu dla automatycznych wdrożeń o niskim ryzyku**: zamiast tego używaj dowodów z potoku do autoryzacji według poziomu ryzyka.
+- **Mierzenie wyłącznie liczby wdrożeń**: wysoka częstotliwość wydań bez miar wyniku konsumenta i stabilności mierzy ruch, a nie wartość.
+- **Pozostawianie powtarzających się incydentów w kolejce service desk**: bezpośrednio łącz zarządzanie problemami z backlogami inżynierii produktu.
+:::
 
-- **Przedstawianie ITIL lub DevOps jako zwycięzcy.** Cykl życia wymaga jednocześnie szybkiego przekazywania informacji zwrotnych i dyscypliny usługowej.
-- **Papierowe rady ds. zmian zamiast dowodów z potoku.** Decyzje oparte na dowodach są szybsze i łatwiejsze do audytu.
-- **Przekazywanie gotowych kompilacji przez bariery.** Odpowiedzialność musi obejmować zdolność do eksploatacji od pierwszego sprintu.
-- **Mierzenie wyłącznie liczby wdrożeń.** Łącz wskaźniki dostarczania z wynikami usługi i doświadczeniami użytkowników.
-- **Pozostawianie incydentów w zgłoszeniach.** Powtarzające się awarie muszą, dzięki zarządzaniu problemami, prowadzić do poprawek w rejestrze prac.
-
-## Zakres egzaminu
-
-- Wyjaśnij, jak te podejścia się uzupełniają: DevOps zapewnia szybkie informacje zwrotne, a ITIL dyscyplinę usługową.
-- Wskaż konkretne punkty połączenia: dowody przekazywane do decyzji o zmianie, incydenty do rejestru prac, cele do testów.
-- Wybieraj wspólną odpowiedzialność i wspólne cele zamiast barier przy przekazywaniu pracy.
-- Łącz automatyzację z nadzorowanymi wynikami i progami.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-7.1
+- Zawsze wybieraj **komplementarność** (wspólne działanie ITIL i DevOps w jednym cyklu życia), a nie zastępowanie jednego drugim.
+- Rozpoznawaj konkretne powiązania: **dowody potoku CI/CD zasilają zarządzanie zmianami**, **SLO/budżety błędów sterują wydaniami**, a dane incydentów/problemów trafiają do backlogów produktu.
+- Preferuj **wspólną odpowiedzialność** z wbudowaną operacyjnością (monitoring, runbooki, wycofanie) zamiast murów przekazania między budową a eksploatacją.
+:::
 
 ## Podsumowanie
 

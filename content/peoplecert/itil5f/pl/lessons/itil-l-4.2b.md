@@ -1,14 +1,38 @@
 ---
 id: itil-l-4.2b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: pl
 title: "Stosowanie zasad przewodnich w sytuacjach konfliktu"
 summary: "Stosuj zasady przewodnie, gdy kierują decyzję w różnych kierunkach."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Konflikt kanałów rejestracji w społecznej ochronie zdrowia
+Regionalna służba zdrowia chce ograniczyć błędy rezerwacji wizyt w 14 dzielnicach, w tym w obszarach słabo obsługiwanych z niestabilnym łączem szerokopasmowym oraz wśród starszych mieszkańców zależnych od rezerwacji telefonicznej. Dostawca oprogramowania namawia do pełnej automatyzacji cyfrowej i natychmiastowego zamknięcia stanowiska telefonicznego, aby zmaksymalizować oszczędności. Klinicyści powołują się na **Zacznij od tego, co już istnieje** i **Zachowuj prostotę**, kierownicy na **Koncentruj się na wartości**, a rzecznicy pacjentów żądają **Współpracuj i promuj widoczność**. Rozwiązanie rzeczywistego konfliktu zasad wymaga zamiany sporów o slogany na ograniczone, widoczne eksperymenty z jawnym zapisem kompromisów.
+:::
 
-Środowiskowa służba zdrowia musi ograniczyć błędy przy rezerwacji wizyt, nie tracąc zaufania mieszkańców ubogich dzielnic, gdzie dostęp do usług cyfrowych jest nierówny. Dostawca proponuje pełną automatyzację i zamknięcie kanału telefonicznego. Klinicyści powołują się na rozpoczęcie od tego, co jest, i prostotę, kierownicy na wartość i widoczność, a grupy pacjentów żądają współpracy przed zamknięciem jakiegokolwiek kanału. Właściciel usługi musi publicznie rozwiązać napięcie między zasadami za pomocą pilotażu, który potwierdzi postęp, zamiast powtarzającej się debaty o hasłach.
+
+
+
+:::predict Przed sprawdzeniem: Cyfrowa rezerwacja obniża średni koszt o 25%, ale liczba nieobecności podwaja się w dwóch dzielnicach o niskich dochodach, gdzie brak niezawodnego dostępu do smartfonów. Dlaczego średnia miejska nie wystarcza?
+Średnia ukrywa wykluczone grupy i koszty przeniesione na dalsze części systemu. Zgodnie z zasadami **myśl i pracuj holistycznie** oraz **skup się na wartości** trzeba badać osobno dotknięte grupy, by lokalna oszczędność nie szkodziła odbiorcom i nie przeciążała przychodni.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -42,7 +66,6 @@ Holistyczne podejście pyta, kto ponosi koszty, gdy zwycięża lokalnie wydajny 
 
 W poprawnych odpowiedziach szukaj analizy dotkniętych grup. Opcje liczące wyłącznie średnie oszczędności i ignorujące wykluczonych użytkowników nie spełniają kryterium holistycznego.
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wprowadzonej zmianie. Otwórz ponownie rekord zgłoszenia dotyczący pilotażu rezerwacji wizyt i porównaj poprzednią wartość, podjęte działanie oraz nową wartość w tych samych polach. Sprawdź również trwałość zmiany, nie tylko jej natychmiastowy skutek: ustawienie zapisane w niewłaściwym miejscu, rola przyznana niewłaściwej grupie lub dokument podłączony do niewłaściwego rekordu usługi mogą przejść pobieżną kontrolę, a zawieść podczas kolejnego audytu lub incydentu. Sprawdź także powiązane rekordy. Jeśli zmienił się rekord dostawcy, potwierdź, że rekord odbiorcy usługi nadal wskazuje obowiązującą umowę. Jeśli zmieniła się mapa strumienia wartości, potwierdź, że właściciel i aktualna liczba kroków nadal odpowiadają tablicy zespołu. Jeśli zaktualizowano przewodnik praktyki, potwierdź, że lokalna procedura wskazuje nową wersję, a nie pobraną kopię, za którą nikt już nie odpowiada. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, by osoba kontrolująca mogła powtórzyć sprawdzenie bez proszenia o ponowne logowanie. Dzięki temu wiarygodna odpowiedź staje się dowodem. To dowody są nagradzane w pytaniach egzaminacyjnych, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, zakresowi i ograniczeniom.
 
 ## Jak to działa w praktyce
 
@@ -56,11 +79,12 @@ Rozstrzygnij decyzję o kanałach rezerwacji przez widoczny pilotaż z zabezpiec
 6. O przyszłości kanałów zdecyduj dopiero wtedy, gdy wyniki pilotażu potwierdzą wartość dla wszystkich dotkniętych grup.
 
 ```text
-mapa stanu: dostęp, błędy, nakład pracy według dzielnicy
-pilotaż: cyfrowe podpowiedzi, zachowany telefon
-miary ochronne: błędy, luki w dostępie, zaufanie, obciążenie personelu
-najpierw uprość: formularz rezerwacji przed automatyzacją
-decyzja: opublikowane dowody, uwzględnione grupy
+zapis rozstrzygnięcia rejestracji w służbie zdrowia:
+- Rozwiązany konflikt: automatyczna rezerwacja WWW kontra telefoniczny dostęp w 14 dzielnicach
+- Dowody pilotażu:  błędy WWW spadły o 60%; 2 dzielnice ze słabym łączem nadal w 65% polegają na telefonie
+- Przyjęty kompromis: uproszczony formularz WWW jako główny + zachowane dedykowane stanowisko telefoniczne dla 2 dzielnic
+- Właściciel odpowiedzialny: właściciel usługi dostępu do społecznej ochrony zdrowia
+- Warunek ponownego otwarcia: dostęp szerokopasmowy > 85% lub luka nieodbytych wizyt < 2% przez 2 kwartały
 ```
 
 Pilotaż uwzględnia konkurujące zasady, nie podporządkowując się bezwarunkowo żadnej z nich. Obawy o prostotę i punkt wyjścia kształtują projekt. Wartość i widoczność kształtują miary. Analiza holistyczna chroni mieszkańców, których ukrywają średnie. Automatyzacja zyskuje uzasadnienie dopiero wtedy, gdy uproszczona ścieżka sprawdzi się w rzeczywistych rezerwacjach.
@@ -71,20 +95,60 @@ Pilotaż uwzględnia konkurujące zasady, nie podporządkowując się bezwarunko
 | Szybkość a zaufanie | Postępuj iteracyjnie | Widoczna informacja zwrotna i liczba błędów |
 | Prostota a kontrole | Zaczynaj od tego, co jest | Inwentaryzacja obecnego procesu |
 
-## Częste błędy
 
-- **Ogłaszanie jednej zasady zwycięzcą.** Niezrównoważone zwycięstwo prowadzi do awarii przewidzianych przez pozostałe zasady.
-- **Zamykanie kanałów na podstawie prognoz oszczędności.** Wykluczeni użytkownicy ponoszą koszty ukryte przez średnie.
-- **Pilotaż bez opublikowanych miar.** Ukryty pilotaż przekonuje tylko jego sponsorów.
-- **Automatyzacja niezrozumiałego formularza.** Zastosowanie szybkości do chaosu zwiększa liczbę rezygnacji.
-- **Konsultacje po podjęciu decyzji.** Współpraca przed zobowiązaniem poprawia jakość projektu.
+```oca-lab
+{
+  "id": "itil-l-4-2b-conflict-branch",
+  "type": "branch",
+  "title": "Rozstrzygaj konflikty zasad przewodnich przy rezerwacji usług zdrowotnych",
+  "prompt": "Podejmij dwie kolejne decyzje zarządcze, równoważąc efektywność, równy dostęp, dowody z iteracji i zamknięcie decyzji.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "Krok 1: Dostawca przedstawia arkusz z prognozą oszczędności 32%, jeśli telefoniczne stanowisko rezerwacji zostanie zamknięte w dniu uruchomienia, a wszyscy pacjenci przejdą na automatyczny formularz internetowy. Rzecznicy pacjentów ostrzegają, że mieszkańcy dzielnic ze słabym łączem będą opuszczać wizyty. Jaką decyzję powinien podjąć właściciel usługi?",
+      "choices": [
+        {
+          "label": "Uruchom ograniczony, jawny pilotaż z pacjentami i klinicystami: najpierw uprość formularz internetowy, pozostaw telefon czynny, publikuj błędy rezerwacji, odsetek opuszczonych wizyt i luki dostępu według dzielnicy",
+          "outcome": "Równoważy dostęp dla wszystkich, iterację, widoczność i prostotę",
+          "verdict": "best",
+          "explain": "Myślenie całościowe ujawnia, kto ponosi ukryty koszt zamknięcia telefonu: opuszczone wizyty i wzrost liczby pacjentów zgłaszających się bez rezerwacji. Iteracyjny pilotaż z jawnymi danymi dzielnicowymi rozstrzyga spór dowodami, nie średnią prognozą.",
+          "next": "c2"
+        },
+        {
+          "label": "Zamknij kanał telefoniczny od razu na podstawie prognozowanej przez dostawcę średniej oszczędności 32%, by szybciej wdrożyć automatyzację na pełną skalę",
+          "outcome": "Obniża koszt lokalny kosztem wykluczonych pacjentów",
+          "verdict": "avoid",
+          "explain": "Średnia oszczędność ukrywa poważne szkody dla wykluczonych grup i przenosi większe koszty na opuszczone wizyty i zgłoszenia bez rezerwacji, wbrew zasadom Koncentruj się na wartości oraz Myśl i pracuj całościowo."
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "Krok 2: Po sześciu tygodniach pilotażu uproszczone podpowiedzi internetowe zmniejszają błędy online o 60%, ale dwie dzielnice nadal często korzystają z telefonu. Klinicyści i kierownicy uzgadniają kompromis: ograniczona obsługa telefoniczna pozostaje obok uproszczonych przypomnień online. Jak właściciel usługi powinien zamknąć konflikt zasad?",
+      "choices": [
+        {
+          "label": "Pozostaw kompromis w nieformalnych notatkach ze spotkania, by zespoły zachowały elastyczność bez dodatkowej dokumentacji",
+          "outcome": "Nieudokumentowane uzgodnienia wracają jako spory",
+          "verdict": "avoid",
+          "explain": "Nieformalne uzgodnienia rozpływają się w sprzecznych wspomnieniach i wracają podczas następnego przeglądu budżetu lub incydentu."
+        },
+        {
+          "label": "Zapisz przyjęty kompromis, dowody z pilotażu w dzielnicach, właściciela decyzji i konkretny warunek przeglądu, który może ponownie otworzyć wybór kanałów",
+          "outcome": "Rozstrzygnięcie możliwe do audytu",
+          "verdict": "best",
+          "explain": "Konflikt zasad jest zamknięty dopiero po zapisaniu kompromisu, dowodów, wskazanego właściciela i warunku ponownego otwarcia. Dzięki temu realizacja przebiega sprawnie, a Ciągłe doskonalenie może później sprawdzić decyzję."
+        }
+      ]
+    }
+  }
+}
+```
 
-## Na egzaminie
-
-- Opisuj konflikty jako konkurujące wartości z nazwanymi ryzykami.
-- Rozwiązuj napięcia za pomocą ograniczonych pilotaży i wcześniej uzgodnionych, widocznych miar.
-- Sprawdzaj sytuację grup narażonych na wykluczenie przed zaakceptowaniem argumentów o wydajności.
-- Przed automatyzacją upraszczaj rozwiązanie i uwzględniaj sprawdzony punkt wyjścia.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne konfliktów dla celu itil-4.2
+- Przekładaj sprzeczne stanowiska na **konkretne zasady przewodnie i ryzyka**, których broni każda strona.
+- Rozstrzygaj spory o prognozy za pomocą **ograniczonych pilotaży**, **wcześniej uzgodnionych widocznych miar** i **analizy dotkniętych grup**.
+- Trwale zamykaj konflikty zasad, zapisując **kompromis**, **dowody**, **wskazanego właściciela** i **warunek ponownego otwarcia**.
+:::
 
 ## Podsumowanie
 
@@ -93,4 +157,3 @@ Pilotaż uwzględnia konkurujące zasady, nie podporządkowując się bezwarunko
 - **Zapisuj kompromis, gdy zasady są sprzeczne**: Dojrzałe zespoły zapisują konflikt, kompromis, właściciela decyzji i dowody wymagające ponownego rozpatrzenia.
 - **Zamykaj konflikty udokumentowaną decyzją**: Osoba decyzyjna zapisuje kompromis, dowody oraz datę lub sygnał przeglądu.
 - **Holistyczne myślenie chroni osoby pomijane**: Pyta, kto ponosi koszty, gdy zwycięża lokalnie wydajny wybór.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

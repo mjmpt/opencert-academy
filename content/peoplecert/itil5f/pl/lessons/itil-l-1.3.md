@@ -1,14 +1,38 @@
 ---
 id: itil-l-1.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.3]
 lang: pl
 title: "Oferty usługowe i interakcje usługowe"
 summary: "Wyjaśnij oferty usługowe oraz interakcje łączące dostawcę, konsumenta i partnerów."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Eskalacja operacji w miejscu pracy
+Kierownicy biur regionalnych eskalują powracający problem z tygodnia wypłat: pracownicy nie mogą zalogować się do współdzielonych drukarek, zgłoszenia krążą między działem administracji obiektów, zespołem tożsamości IT i zewnętrznym dostawcą druku, a dostawca twierdzi, że umowa obejmuje wyłącznie naprawę sprzętu. Każda grupa twierdzi, że obsłużyła własną kolejkę, ale pracownicy regionalni nadal nie mogą na czas wydrukować dokumentów płacowych. Twoim zadaniem jest określić jasną **ofertę usługi** i naprawić wadliwe **interakcje usługowe** między zespołami.
+:::
 
-Zespół ds. obiektów i IT obsługuje wspólną usługę drukowania i tożsamości dla regionalnych biur. Kierownicy biur skarżą się, że zgłoszenia krążą między zespołami, a dostawca twierdzi, że jego umowa obejmuje wyłącznie urządzenia. Użytkownicy doświadczają problemów z logowaniem, blokad kont i awarii drukarek w tygodniu naliczania płac. Właściciel usługi musi opisać ofertę w języku zrozumiałym dla każdej strony, wskazując, kto co dostarcza, kto z czego korzysta i gdzie przekazanie może powodować opóźnienie lub utratę odpowiedzialności.
+
+
+
+:::predict Przed sprawdzeniem: Dostawca drukarek naprawia urządzenie w cztery godziny, zgodnie z SLA, ale regionalny pracownik czeka dwa dni, bo zgłoszenie krąży między IT i administracją bez identyfikatora drukarki. Kto odpowiada za poprawę całego doświadczenia?
+**Wewnętrzny dostawca usługi i wskazany właściciel usługi.** Dostawca zewnętrzny zrealizował swój zakres. Koordynacja zdolności, przekazań i wyniku użytkownika należy do organizacji oferującej usługę miejsca pracy.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -50,11 +74,12 @@ Przygotuj opis oferty i ścieżkę interakcji dla wspólnej usługi biurowej, a 
 6. Opublikuj opis w miejscu dostępnym dla zgłaszających i dostawców oraz połącz go z rekordem usługi.
 
 ```text
-offering: workplace sign in and printing for regional offices
-consumer outcome: staff work without access delay
-included: identity support, print repair, guided requests
-excluded: personal device repair (separate offering)
-handoff owner: service desk for user facing path
+Opublikowany zapis oferty (logowanie i druk w biurach regionalnych):
+- Konsument:         pracownicy biur regionalnych
+- Wynik:             pracownicy logują się i drukują dokumenty płacowe bez opóźnień
+- W zakresie:        diagnozowanie tożsamości, dostęp do kolejki druku, wysłanie serwisu sprzętu dostawcy
+- Poza zakresem:     prywatne drukarki domowe (poza zakresem usługi)
+- Właściciel przekazania: Service Desk odpowiada za komunikację z użytkownikiem i zegary eskalacji od początku do końca
 ```
 
 Opis rozstrzyga spór z dostawcą, oddzielając naprawę urządzeń od szerszego wyniku dotyczącego miejsca pracy. Właściciel przekazania odpowiada za ścieżkę użytkownika, nawet gdy naprawę wykonują zespoły specjalistyczne. Scenariusze egzaminacyjne nagradzają takie rozdzielenie, bo pokazuje ono, gdzie spoczywa odpowiedzialność, nie negując pracy partnerów.
@@ -65,20 +90,111 @@ Opis rozstrzyga spór z dostawcą, oddzielając naprawę urządzeń od szerszego
 | Ścieżka interakcji | Jak przepływa wartość? | Utrata dowodów i czasu przy przekazaniach |
 | Perspektywa ról | Kto tutaj dostarcza, a kto konsumuje? | Odpowiedzialność przypisana do budynków |
 
-## Częste pułapki
+:::warning Typowe błędy dotyczące oferty usługi i interakcji
+- **Publikowanie ofert bez jawnych wykluczeń**: niejasne granice zamieniają każdy przypadek brzegowy w spór między działami.
+- **Rysowanie bloków bez przekazań**: nawet szybkie zespoły zawodzą konsumentów, gdy zgłoszenia krążą między kolejkami i tracą kontekst.
+- **Mylenie nazw z organigramu z rolami w interakcji**: zespół może świadczyć usługę dla innego zespołu, a jednocześnie korzystać z usług sieciowych lub tożsamości.
+- **Pozwalanie, by wąska umowa dostawcy określała wynik konsumenta**: zapisy o sprzęcie nie zastępują odpowiedzialności za usługę od początku do końca.
+:::
 
-- **Opis oferty bez wyłączeń.** Wszystko wydaje się objęte, więc każdy zrzuca odpowiedzialność za awarię.
-- **Mapowanie zespołów bez przekazań.** Zespoły mogą wyglądać na kompletne, podczas gdy ścieżka użytkownika między nimi się załamuje.
-- **Traktowanie działów jak ról.** Zespół może w tym samym tygodniu dostarczać jedną usługę i konsumować inną.
-- **Pozwalanie dostawcy definiować wynik użytkownika.** Zapis o urządzeniu nie obejmuje doświadczenia logowania ani presji okresu płacowego.
-- **Przechowywanie opisu wyłącznie w prezentacji.** Opublikuj go w rekordzie usługi, gdzie zgłaszający podejmują działania.
 
-## Na egzaminie
+```oca-walkthrough
+{
+  "id": "itil-l-1-3-interactions",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Service Interactions",
+  "title": "Eliminuj krążące zgłoszenia dzięki odpowiedzialnej ścieżce interakcji usługowej",
+  "caption": "Wartość przepływa, gdy role, dowody przekazania i jeden właściciel ścieżki użytkownika łączą dostawcę, zespoły wewnętrzne i zakontraktowanych dostawców.",
+  "trademark": "Illustrative service management schematic. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "nodes": [
+    {
+      "id": "user",
+      "role": "Konsument",
+      "label": "Personel regionalny"
+    },
+    {
+      "id": "desk",
+      "role": "Właściciel przekazania",
+      "label": "Service Desk"
+    },
+    {
+      "id": "idteam",
+      "role": "Dostawca wewnętrzny",
+      "label": "Zespół tożsamości"
+    },
+    {
+      "id": "vendor",
+      "role": "Dostawca zewnętrzny",
+      "label": "Dostawca drukarek"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "desk",
+      "label": "jedno przyjęcie zgłoszenia"
+    },
+    {
+      "from": "desk",
+      "to": "idteam",
+      "label": "kontrola uwierzytelnienia"
+    },
+    {
+      "from": "idteam",
+      "to": "vendor",
+      "label": "wysłanie serwisu urządzenia"
+    }
+  ],
+  "steps": [
+    {
+      "label": "1. Konsument korzysta z jasno określonej oferty",
+      "note": "Pracownicy regionalni zgłaszają problem z logowaniem do drukarki w tygodniu wypłat przez jedną opublikowaną ofertę miejsca pracy, zamiast zgadywać, czy kontaktować się z IT czy administracją obiektów.",
+      "activeNodes": [
+        "user",
+        "desk"
+      ],
+      "activeEdge": "user->desk",
+      "states": {
+        "user": "Obsługa wypłat zablokowana",
+        "desk": "Odpowiada za ścieżkę użytkownika"
+      },
+      "badge": "Service Desk odpowiada za ścieżkę konsumenta od początku do końca"
+    },
+    {
+      "label": "2. Ustrukturyzowane dowody przechodzą przez przekazanie wewnętrzne",
+      "note": "Service Desk raz zapisuje identyfikator użytkownika, drukarki i kod błędu logowania, a następnie przekazuje je zespołowi tożsamości z określonym czasem eskalacji.",
+      "activeNodes": [
+        "desk",
+        "idteam"
+      ],
+      "activeEdge": "desk->idteam",
+      "states": {
+        "idteam": "Weryfikuje identyfikator/SSO"
+      },
+      "badge": "Jasne dowody przekazania zapobiegają ponownemu zadawaniu pytań sfrustrowanym pracownikom"
+    },
+    {
+      "label": "3. Zakontraktowany dostawca naprawia sprzęt w określonym zakresie",
+      "note": "Po potwierdzeniu przez zespół tożsamości poprawności danych dostępowych usterka urządzenia trafia do naprawy zgodnie z umową, a Service Desk śledzi całkowity czas przywrócenia pracy biura.",
+      "activeNodes": [
+        "idteam",
+        "vendor"
+      ],
+      "activeEdge": "idteam->vendor",
+      "states": {
+        "vendor": "Naprawia sprzęt"
+      },
+      "badge": "Umowa dotycząca urządzenia wspiera ofertę; dostawca usługi odpowiada za wynik konsumenta"
+    }
+  ]
+}
+```
 
-- Przed oceną zakresu wskaż konsumenta, wynik, elementy objęte i wyłączenia.
-- Śledź ścieżkę interakcji, gdy scenariusz opisuje krążące zgłoszenia lub utracone dowody.
-- Ustal role dostawcy i konsumenta dla konkretnej interakcji, zanim przypiszesz obowiązki.
-- Preferuj jeden wskazany punkt odpowiedzialności za ścieżkę użytkownika, nawet gdy prace wykonuje wiele zespołów.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-1.3
+- Określ **ofertę usługi** z jasnym wskazaniem konsumenta, wyniku, objętych możliwości i **jawnych wykluczeń**.
+- Pamiętaj, że **wartość powstaje podczas interakcji usługowych**; krążenie zgłoszeń i utrata dowodów przy przekazaniu to błędy interakcji wymagające odpowiedzialnego właściciela.
+- Przypisuj role **dostawcy**, **konsumenta** i **partnera** do konkretnej interakcji, zamiast traktować je jako stałe nazwy działów.
+:::
 
 ## Podsumowanie
 

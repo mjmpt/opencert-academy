@@ -1,14 +1,38 @@
 ---
 id: itil-l-1.5b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.5]
 lang: pl
 title: "Klienci, użytkownicy, sponsorzy i partnerzy"
 summary: "Rozróżnij klienta, użytkownika, sponsora i partnera przy podejmowaniu decyzji dotyczących relacji usługowych."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Spór o zasoby obliczeniowe na uczelni
+Uczelnia prowadzi usługę obliczeń wysokiej wydajności używaną codziennie przez doktorantów, finansowaną z budżetów wydziałów, sponsorowaną przez zastępcę rektora i współprowadzoną z zewnętrznym partnerem chmurowym. Aby ograniczyć wydatki kwartalne, kierownictwo z dnia na dzień zmniejsza limity przestrzeni. Sponsor chwali oszczędność, doktoranci tracą aktywne zadania symulacyjne i kupują niezatwierdzoną prywatną przestrzeń chmurową, a partner chmurowy zgłasza naruszenie klauzuli minimalnego zobowiązania. Przed podjęciem kompromisu dotyczącego usługi trzeba oddzielić głosy **klienta**, **użytkownika**, **sponsora** i **partnera**.
+:::
 
-Uniwersytet wprowadza usługę obliczeniową dla badań naukowych, z której korzystają doktoranci, którą kupiono z budżetów wydziałów, której sponsorem jest prorektor, a którą obsługuje zewnętrzny partner chmurowy. Zmiana limitu przestrzeni zachwyca sponsora, złości intensywnie korzystających użytkowników i narusza klauzulę wsparcia partnera, której nikt nie odczytał na głos. Właściciel usługi musi rozdzielić, kto płaci, kto korzysta, kto decyduje i kto dostarcza, ponieważ podczas przeglądu incydentu te głosy zlewają się w jedno gniewne spotkanie bez osoby odpowiedzialnej za decyzję.
+
+
+
+:::predict Przed sprawdzeniem: Dysponent budżetu wydziału, czyli klient, usuwa wieczorny czat wsparcia bez konsultacji z doktorantami, czyli użytkownikami pracującymi nocą na klastrze. Po dwóch miesiącach badacze kupują nieautoryzowaną moc obliczeniową z kart laboratoryjnych. Jaki błąd popełniono?
+Decyzja budżetowa przeważyła nad doświadczeniem użytkownika bez jawnej oceny kompromisu ani planu ograniczenia skutków. Klient ma uprawnienia budżetowe, lecz pominięcie rzeczywistych zadań użytkowników prowadzi do obejść, które osłabiają kontrolę kosztów i ład.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -50,11 +74,12 @@ Przygotuj zapis decyzji interesariuszy dotyczącej zmiany limitu przestrzeni, ta
 6. Opublikuj zapis, aby późniejsze przeglądy pokazały, która ocena danej roli wpłynęła na decyzję.
 
 ```text
-users: doctoral candidates, task impact listed
-customer: faculties, cost effect listed
-sponsor: deputy vice chancellor, rationale recorded
-partner: cloud provider, clause checked
-decision owner: research service owner
+Zapis kompromisu interesariuszy (zmiana limitu przestrzeni badawczej):
+- Użytkownicy (doktoranci): przerwane aktywne zadania -> potrzebna ścieżka migracji archiwum w ciągu 30 dni
+- Klient (wydziały):      potrzebne przewidywalne poziomy refakturowania przestrzeni dla laboratoriów
+- Sponsor (zastępca rektora): wymaga redukcji kwartalnych kosztów przestrzeni o 12%
+- Partner (dostawca chmury): klauzula minimalnego zobowiązania wymaga powiadomienia 45 dni przed obniżeniem poziomu
+- Właściciel odpowiedzialny: właściciel usługi badawczej koordynuje etapowe wdrożenie bez utraty zadań
 ```
 
 Zapis zapobiega mieszaniu ról podczas napiętego przeglądu. Zadowolenie sponsora jest prawdziwym dowodem, ale nie unieważnia porażki użytkowników przy wykonywaniu zadań. Warunki partnera sprawdza się, zanim zobowiązania staną się nieodwracalne. Odpowiedzialny właściciel może jawnie rozstrzygnąć kompromis i sfinansować ograniczenie skutków, póki użytkownicy ufają usłudze.
@@ -66,20 +91,18 @@ Zapis zapobiega mieszaniu ról podczas napiętego przeglądu. Zadowolenie sponso
 | Sponsor | Dopasowanie strategiczne i odpowiedzialność | Wspiera inwestycję |
 | Partner | Warunki wspólnego wyniku | Udziela zgody zgodnie z warunkami partnerstwa |
 
-## Częste pułapki
+:::warning Pułapki mieszania ról w decyzjach zarządczych
+- **Pozwalanie płatnikowi mówić w imieniu codziennych użytkowników**: zgoda kierownictwa lub budżetu nie dowodzi, że zadania użytkowników nadal się udają.
+- **Pozwalanie użytkownikom samodzielnie zobowiązywać budżet instytucji**: frustracja użytkownika jest ważnym dowodem, ale za finansowanie odpowiada klient i sponsor.
+- **Ignorowanie wiążących klauzul partnera**: współpraca nadal podlega umownym zasadom powiadamiania, pojemności i zgody, które trzeba sprawdzić przed ogłoszeniem terminów.
+- **Łączenie sponsora z właścicielem usługi**: sponsor wspiera finansowanie, a właściciel usługi zarządza ryzykiem operacyjnym i kompromisami.
+:::
 
-- **Pozwalanie płatnikowi wypowiadać się za użytkowników.** Zatwierdzenie budżetu nie dowodzi, że codzienne zadania są wykonywane prawidłowo.
-- **Pozwalanie użytkownikom samodzielnie ustalać kompromisy budżetowe.** Doświadczenie ma znaczenie, ale decyzje o finansowaniu należą do klienta.
-- **Pomijanie klauzul partnera.** Współpraca nadal podlega wiążącym zasadom powiadamiania i zgody.
-- **Zlewanie sponsora i właściciela.** Sponsor wspiera finansowanie decyzji, a właściciel usługi odpowiada za ryzyko operacyjne.
-- **Ukrywanie konfliktów.** Niezapisane kompromisy wracają później jako porażka adopcji i niejawne wydatki.
-
-## Na egzaminie
-
-- Przed oceną dowodów rozdziel użytkownika, klienta, sponsora i dostawcę lub partnera.
-- Przypisz każdą ocenę ze scenariusza do roli uprawnionej do jej przedstawienia.
-- Jawnie pokaż konflikt między sponsorem a użytkownikiem i wskaż właściciela kompromisu.
-- Sprawdź warunki partnerstwa lub umowy z dostawcą przed obiecaniem terminu zmiany.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne interesariuszy dla celu itil-1.5
+- Odróżniaj **użytkownika** (korzysta codziennie), **klienta** (określa wymagania i płaci) oraz **sponsora** (zatwierdza budżet i wspiera inwestycję strategiczną).
+- Oddzielaj **dostawcę** (realizuje określone świadczenia umowne) od **partnera** (wspólne planowanie i współodpowiedzialność za wynik).
+- Gdy cele kosztowe sponsora kolidują z doświadczeniem użytkownika, wybierz odpowiedź ujawniającą oba rodzaje dowodów, sprawdzającą klauzule partnera i przypisującą kompromis oraz działania łagodzące odpowiedzialnemu właścicielowi.
+:::
 
 ## Podsumowanie
 

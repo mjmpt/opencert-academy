@@ -1,14 +1,38 @@
 ---
 id: itil-l-1.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: pl
 title: "Wartość i współtworzenie wartości"
 summary: "Wyjaśnij wartość, jej składniki oraz sposób wspólnego tworzenia wartości przez dostawcę i konsumenta."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Comiesięczny przegląd raportowania
+Zespół analityczny dostarczył pulpit raportowania finansowego zgodny z każdym wierszem pierwotnej specyfikacji. Trzy miesiące później kierownicy działów nadal eksportują surowe dane do prywatnych arkuszy, ręcznie poprawiają sumy i wysyłają dyrektorowi finansowemu sprzeczne liczby wiele godzin po terminie. Budowa przeszła wszystkie testy techniczne, ale organizacja prawie nie uzyskuje wartości. Twoim zadaniem jest wyjaśnić, dlaczego zgodność ze specyfikacją nie zapewniła wartości oraz jak dostawca i konsument wspólnie tworzą lub osłabiają wartość podczas bieżącego użycia.
+:::
 
-Właściciel usługi raportowej prezentuje pulpit nawigacyjny zbudowany przez zespół analityczny zgodnie ze szczegółową specyfikacją. Kierownicy nadal eksportują dane do arkuszy, ręcznie poprawiają sumy i wysyłają własne wersje dyrektorowi finansowemu. Wdrożenie spełniło wszystkie zapisane wymagania, a mimo to miesięczny pakiet dla zarządu dociera z opóźnieniem i nikt nie ufa, że liczby są takie same. Właściciel musi wyjaśnić, dlaczego prawidłowo dostarczone rozwiązanie przyniosło niewielką wartość oraz jak praktyki konsumenta podczas korzystania chronią albo niszczą korzyść zamierzoną przez dostawcę.
+
+
+
+:::predict Przed sprawdzeniem: Nowe narzędzie wydatkowe osiąga 98% logowań pracowników i obniża koszt licencji o 15%, ale księgowi poświęcają dodatkowe 40 godzin miesięcznie na poprawianie błędnie sklasyfikowanych paragonów. Czy całkowita wartość wyraźnie wzrosła?
+**Nie.** Niższy koszt licencji i obowiązkowe logowania to tylko część miar. Po uwzględnieniu ręcznej pracy, opóźnionych akceptacji i słabego doświadczenia wartość netto prawdopodobnie spadła, dopóki nie poprawią się instrukcje i praktyka użytkowników.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -50,11 +74,11 @@ Przeprowadź przegląd wartości usługi raportowej, rozdzielając jakość wyko
 6. Po jednym cyklu miesięcznym ponownie zmierz terminowość wyniku i wycofanie arkuszy jako dowód.
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+Diagnoza wartości raportowania (wspólny zapis dostawcy i konsumenta):
+- Docelowy wynik:       jeden wiarygodny miesięczny pakiet dla zarządu dostarczony na czas
+- Działania dostawcy:   publikacja pochodzenia formuł, korekta zaokrągleń eksportu, wsparcie w tygodniu zamknięcia
+- Działania konsumenta: termin graniczny danych T-2, wycofanie prywatnych arkuszy korekt
+- Dowód wartości:       brak sprzecznych sum i brak równoległych pakietów arkuszy przez 2 cykle
 ```
 
 Przegląd przenosi rozmowę od obwiniania do wspólnej listy praktyk. Jakość wykonania nadal ma znaczenie, ale jest tylko jednym ze składników wkładu. Wycofanie arkusza staje się wspólnym punktem dowodowym, bo pokazuje, że konsumenci ufają ścieżce pod rzeczywistą presją, a dostawca usunął przyczynę obejścia.
@@ -65,20 +89,18 @@ Przegląd przenosi rozmowę od obwiniania do wspólnej listy praktyk. Jakość w
 | Koszt | Wysiłek związany z budową i wsparciem | Czas pracowników i zmiana nawyków |
 | Ryzyko | Usterki i opóźnienie dostawcy | Opóźnione lub słabej jakości dane wejściowe |
 
-## Częste pułapki
+:::warning Typowe antywzorce oceny wartości
+- **Mylenie zgodności ze specyfikacją z wartością**: dostarczenie wszystkich funkcji na czas nie daje wartości, jeśli konsument nadal nie ufa wynikowi.
+- **Przypisywanie całej odpowiedzialności dostawcy**: zignorowanie jakości danych wejściowych, terminów i zwyczajów użytkowania po stronie konsumenta psuje współtworzenie wartości.
+- **Ukrywanie kosztów pracy konsumenta**: ręczne poprawki w arkuszach są rzeczywistym kosztem organizacji, nawet jeśli nie widać ich na fakturze IT.
+- **Świętowanie obowiązkowych statystyk użycia**: zestawiaj liczbę użyć z terminowością wyników, liczbą błędów i eliminacją obejść.
+:::
 
-- **Utożsamianie dostarczenia z wartością.** Spełnienie specyfikacji może nadal prowadzić do opóźnionego i budzącego nieufność wyniku.
-- **Świętowanie samego użycia.** Logowania mogą wynikać z obowiązku, a prywatne arkusze sygnalizować utratę zaufania.
-- **Obwinianie wyłącznie dostawcy.** Opóźnione dane konsumenta mogą zniweczyć wartość sprawnej platformy.
-- **Pomijanie kosztu konsumenta.** Ręczne korekty mają rzeczywistą cenę, nawet gdy licencje są tanie.
-- **Pomijanie pętli informacji zwrotnej.** Bez wspólnego przeglądu strony powtarzają zachowania powodujące obejście.
-
-## Na egzaminie
-
-- Oceniaj korzyść względem kosztu i ryzyka po obu stronach relacji.
-- Przed przypisaniem winy ustal wkład dostawcy i konsumenta.
-- Traktuj obejścia jako dowody zrealizowanej wartości, a nie upór użytkowników.
-- Wymagaj dowodów wyników pod zwykłą presją, a nie entuzjazmu z dnia uruchomienia.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-1.4
+- Oceniaj **wartość**, równoważąc postrzegane **korzyści i wyniki** z **kosztem**, **ryzykiem** i **doświadczeniem** po stronie dostawcy i konsumenta.
+- Wyraźnie rozpoznawaj **współtworzenie wartości**: szukaj aktywnych wkładów wymaganych od dostawcy i konsumenta podczas bieżącego użycia.
+- Odrzucaj odpowiedzi uznające techniczne dostarczenie w dniu uruchomienia lub samą liczbę logowań za dowód trwałej wartości.
+:::
 
 ## Podsumowanie
 

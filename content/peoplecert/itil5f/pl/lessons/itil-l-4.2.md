@@ -1,14 +1,38 @@
 ---
 id: itil-l-4.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: pl
 title: "Siedem zasad przewodnich"
 summary: "Wyjaśnij siedem zasad przewodnich i ich wzajemne oddziaływanie na decyzje."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Przegląd automatyzacji dopasowania faktur
+Centrum usług wspólnych finansów planuje zautomatyzować dopasowywanie faktur dostawców. Na spotkaniu inauguracyjnym operacje powołują się na zasadę „koncentracji na wartości”, by wymusić natychmiastową szybkość, księgowi na „prostotę”, by bronić starych ręcznych podpisów, a audyt wewnętrzny nalega, by nic się nie zmieniło bez przejrzystych dowodów. Gdy zespoły używają pojedynczych Zasad Przewodnich ITIL jak odizolowanych sloganów, decyzje stają w miejscu. Skuteczne zarządzanie stosuje łącznie wszystkie **siedem zasad przewodnich** jako współdziałający zestaw.
+:::
 
-Wspólne centrum finansowe wprowadza automatyczne dopasowywanie faktur. Jeden zespół przywołuje zasadę koncentrowania się na wartości, by uzasadnić szybszy proces, inny powołuje się na prostotę, by bronić dotychczasowych kontroli ręcznych, a trzeci ostrzega, że postęp musi być widoczny, zanim audytorzy zaakceptują oszczędności. Właściciel usługi potrzebuje jasnego przedstawienia wszystkich siedmiu zasad i wskazówek, która zasada powinna kierować decyzją w danej sytuacji oraz jak rozwiązywać konflikty bez sprowadzania zasad do haseł uzasadniających ulubione projekty.
+
+
+
+:::predict Przed sprawdzeniem: Lider chce od razu wdrożyć RPA w 19-etapowym ręcznym procesie akceptacji faktur z 35% poprawek i trzema zbędnymi podpisami kierowników. Które dwa zasady pokazują, że to zła kolejność?
+**Upraszczaj i bądź praktyczny** oraz **Optymalizuj i automatyzuj**. Najpierw uprość przepływ, usuń zbędne akceptacje i ustabilizuj przyczyny 35% poprawek. Automatyzacja niesprawnego procesu tylko szybciej powiela błędy.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -36,7 +60,6 @@ Zasady stoją ponad ładem organizacyjnym i praktykami jako wskazówki podejmowa
 
 Traktuj działanie wynikające z zasady jako ukierunkowanie, a nie wykonanie. Wybór pilotażu z informacją zwrotną to kierowanie pracą zgodnie z zasadą, a samo przeprowadzenie pilotażu jest działaniem łańcucha wartości.
 
-Weryfikacja wymaga świeżej obserwacji, a nie pamięci o właśnie wprowadzonej zmianie. Otwórz ponownie rekord zgłoszenia dotyczący kolejności zastosowania zasad przy dopasowywaniu faktur i porównaj poprzednią wartość, podjęte działanie oraz nową wartość w tych samych polach. Sprawdź również trwałość zmiany, nie tylko jej natychmiastowy skutek: ustawienie zapisane w niewłaściwym miejscu, rola przyznana niewłaściwej grupie lub dokument podłączony do niewłaściwego rekordu usługi mogą przejść pobieżną kontrolę, a zawieść podczas kolejnego audytu lub incydentu. Sprawdź także powiązane rekordy. Jeśli zmienił się rekord dostawcy, potwierdź, że rekord odbiorcy usługi nadal wskazuje obowiązującą umowę. Jeśli zmieniła się mapa strumienia wartości, potwierdź, że właściciel i aktualna liczba kroków nadal odpowiadają tablicy zespołu. Jeśli zaktualizowano przewodnik praktyki, potwierdź, że lokalna procedura wskazuje nową wersję, a nie pobraną kopię, za którą nikt już nie odpowiada. Zapisz dokładne źródło, datę i pole potwierdzające powodzenie, by osoba kontrolująca mogła powtórzyć sprawdzenie bez proszenia o ponowne logowanie. Dzięki temu wiarygodna odpowiedź staje się dowodem. To dowody są nagradzane w pytaniach egzaminacyjnych, gdy dwie opcje brzmią pomocnie, lecz tylko jedna odpowiada wskazanemu celowi, zakresowi i ograniczeniom.
 
 ## Jak to działa w praktyce
 
@@ -50,12 +73,11 @@ Zastosuj wszystkie siedem zasad do decyzji o dopasowywaniu faktur i zapisz uzasa
 6. Dbaj o prostotę i praktyczność, a następnie optymalizuj i automatyzuj wyłącznie sprawdzone, stabilne kroki.
 
 ```text
-koncentracja na wartości: zaufane oszczędności nakładu pracy
-punkt wyjścia: zinwentaryzowane bieżące kontrole
-iteracja: pilotaż jednej rodziny, najpierw informacja zwrotna
-widoczność: miary udostępnione audytowi i dostawcom
-holistycznie: uwzględnione ryzyko płatności i koniec miesiąca
-prostota, potem automatyzacja: tylko stabilne kroki
+zapis pilotażu dopasowania faktur (zastosowano 7 zasad):
+- Koncentracja na wartości: cel = krótszy cykl płatności dostawcom + zero wyjątków audytowych
+- Zacznij od tego, co już istnieje: zaobserwowano 19 kroków -> zachowano 6 kontroli ustawowych, usunięto 7 zbędnych podpisów
+- Iteruj + zapewniaj widoczność: pilotaż 1 kategorii dostawców przez 14 dni; dziennik wyjątków codziennie dostępny audytowi
+- Holistycznie + optymalizuj: ustandaryzowano przyjmowanie PDF od dostawców przed konfiguracją reguł dopasowania RPA
 ```
 
 Uzasadnienie pokazuje kolejność, a nie rywalizację haseł. Koncentracja na wartości nie może wymazać wymogów kontroli, dlatego pilotaż jest widoczny dla audytu. Automatyzacja zaczyna się dopiero po potwierdzeniu stabilności uproszczonego procesu. Taka kolejność respektuje wszystkie zasady, a jednocześnie pozwala iteracji prowadzić wdrożenie w warunkach niepewności.
@@ -70,20 +92,18 @@ Uzasadnienie pokazuje kolejność, a nie rywalizację haseł. Koncentracja na wa
 | Dbaj o prostotę i praktyczność | Usuwaj zbędne kroki | Automatyzuj stabilną pracę |
 | Optymalizuj i automatyzuj | Automatyzuj sprawdzone kroki | Sprawdzaj efekt po zmianie |
 
-## Częste błędy
+:::warning Typowe błędy dotyczące zasad przewodnich
+- **Traktowanie zasad jak konkurujących sloganów**: absolutyzowanie jednej zasady pomija ograniczenia wprowadzane przez pozostałe sześć.
+- **Automatyzowanie chaotycznych przepływów pracy**: przed automatyzacją zawsze uprość i ustabilizuj proces.
+- **Odrzucanie działających kontroli**: „Zacznij od tego, co już istnieje” wymaga bezpośredniej obserwacji tego, co działa i dlaczego obowiązują kontrole prawne.
+- **Traktowanie zasad jak skryptów wykonawczych**: zasady kierują systemem wartości; pracę wykonują działania łańcucha wartości i praktyki zarządcze.
+:::
 
-- **Zapamiętywanie haseł bez zachowań.** Scenariusze egzaminacyjne sprawdzają obserwowalne działania, nie recytowanie.
-- **Pozwalanie jednej zasadzie unieważniać pozostałe.** Zasady współdziałają, dlatego ustalenie kolejności zwykle jest lepsze od skrajności.
-- **Automatyzacja przed uproszczeniem.** Automatyzacja chaotycznego procesu zachowuje chaos, tylko przyspiesza jego przebieg.
-- **Ukrywanie wyników pilotażu.** Widoczność pozwala audytorom i partnerom ufać iteracjom.
-- **Ignorowanie punktu wyjścia.** Bieżące kontrole mogą istnieć z przyczyn prawnych, które projekt musi uwzględnić.
-
-## Na egzaminie
-
-- Wymień dokładnie siedem zasad i przypisz każdej obserwowalne zachowanie.
-- Zacznij od zasady odpowiadającej dominującemu ryzyku, a pozostałe zastosuj jako kontrole.
-- W scenariuszach dotyczących wydajności uproszczenie poprzedza automatyzację.
-- Rozwiązuj konflikty zasad za pomocą widoczności i informacji zwrotnej.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne dla celu itil-4.2
+- Rozpoznawaj wszystkie **siedem zasad przewodnich** po dokładnych nazwach i łącz każdą z konkretnym zachowaniem operacyjnym.
+- Zawsze stosuj kolejno **Zachowuj prostotę i praktyczność**, **Optymalizuj**, a dopiero potem **Automatyzuj**.
+- Szukaj odpowiedzi łączących **kilka zasad** (np. iterowanie z widoczną informacją zwrotną przy jednoczesnym rozpoczęciu od obserwacji rzeczywistości), zamiast pozwalać jednej zasadzie unieważnić pozostałe.
+:::
 
 ## Podsumowanie
 
@@ -91,4 +111,3 @@ Uzasadnienie pokazuje kolejność, a nie rywalizację haseł. Koncentracja na wa
 - **Zasady oddziałują na siebie jako zestaw**: Rzeczywiste decyzje rzadko uwzględniają tylko jedną zasadę.
 - **Rutyny zmieniają zasady w nawyki**: Same plakaty mają niewielki wpływ, zasady zmieniają zachowania, gdy rutyny do nich odwołują.
 - **Zasady łączą się z systemem wartości**: Są wskazówkami podejmowania decyzji ponad ładem organizacyjnym i praktykami.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

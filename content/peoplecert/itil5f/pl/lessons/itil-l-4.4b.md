@@ -22,9 +22,17 @@ review:
 status: draft
 ---
 
-## Scenariusz
+:::brief Wąskie gardło 40-dniowego procesu hipotecznego
+Kredytodawca hipoteczny mierzy każdy dział według lokalnej produkcji: pracownicy przyjęć liczą zapisane wnioski, analitycy kredytowi liczą sprawdzone akta, a agenci telefoniczni odebrane rozmowy. Każdy zespół realizuje zielony cel miesięczny, lecz nabywcy domów nadal czekają **40 dni kalendarzowych** na ofertę kredytu, niekompletne akta wielokrotnie krążą między zespołami, a wnioskodawcy rezygnują po tygodniach ciszy. Prawidłowy pomiar łańcucha wartości wymaga **zrównoważonych par mierników przepływu od początku do końca, jakości, wyniku, kosztu i doświadczenia**.
+:::
 
-Kredytodawca hipoteczny mierzy każdy zespół na podstawie lokalnych wyników: liczby rozpatrzonych wniosków, odebranych telefonów i monitów o dokumenty. Cały czas od złożenia wniosku do przedstawienia oferty nadal wynosi czterdzieści dni, praca krąży między zespołami z powodu poprawek, a wnioskodawcy rezygnują z procesu, który opisują jako pozbawiony informacji. Lider ds. jakości proponuje mierniki łańcucha śledzące pojedynczy wniosek od początku do końca: czas przepływu, poprawność za pierwszym razem, opóźnienie przekazań, powodzenie rezultatu i koszt każdej skutecznej oferty. Mierniki mają być wspólnie przeglądane co miesiąc.
+
+
+
+:::predict Przed sprawdzeniem: Czterech dodatkowych analityków skraca aktywną analizę kredytu z dwóch dni do jednego, lecz całkowity czas kredytu hipotecznego spada tylko z 40 do 39 dni. Jaka miara zapobiegłaby finansowaniu niewłaściwego wąskiego gardła?
+**Czas przepływu od początku do końca, rozbity na opóźnienia przekazań i wskaźnik poprawek.** Ponad 30 dni upływało w kolejkach i na odsyłaniu niekompletnych wniosków. Większa obsada etapu trwającego dwa dni niewiele zmienia 40-dniowe oczekiwanie klienta.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -72,11 +80,11 @@ Zbuduj zestaw mierników łańcucha kredytodawcy i przeprowadź pierwszy comiesi
 6. Przeprowadzaj comiesięczny przegląd i sfinansuj poprawę największego opóźnienia przekazania przed zwiększeniem lokalnej przepustowości.
 
 ```text
-flow time: application to offer elapsed days
-handoff delay: waiting between activities
-first time correctness: pass without return
-outcome cost: total cost per successful offer
-experience: abandonment and silence complaints
+zrównoważona karta wyników łańcucha wartości kredytu hipotecznego (przegląd co miesiąc):
+- Przepływ:      dni od początku do końca (cel <= 15d) | udział oczekiwania na przekazanie (cel < 35%)
+- Jakość:        odsetek wniosków poprawnych za pierwszym razem -> pozytywna ocena (cel >= 90%)
+- Wynik:         koszt na zakończoną ofertę (z poprawkami + ponownymi telefonami)
+- Doświadczenie: odsetek porzuconych wniosków + luki bez aktualizacji > 3 dni robocze
 ```
 
 Zestaw mierników zmienia rozmowę o wysiłku zespołów w rozmowę o działaniu łańcucha. Wnioskodawcy doświadczają jednego przepływu, więc kredytodawca zarządza teraz jednym przepływem. Największa poprawa opóźnienia otrzymuje finansowanie przed lokalnym zwiększeniem zatrudnienia, ponieważ dowody pokazują, że dominującym składnikiem czterdziestu dni jest oczekiwanie, a nie praca. Koszt każdej skutecznej oferty nie pozwala przedstawiać tanich poprawek jako wydajności.
@@ -88,20 +96,18 @@ Zestaw mierników zmienia rozmowę o wysiłku zespołów w rozmowę o działaniu
 | Rezultat i koszt | Co kończy się powodzeniem i ile kosztuje? | Koszt każdej skutecznej oferty |
 | Doświadczenie | Jak odbierany jest proces? | Rezygnacje i skargi na brak informacji |
 
-## Częste pułapki
+:::warning Pułapki projektowania miar łańcucha wartości
+- **Sumowanie lokalnych czasów zadań jako całkowitej szybkości**: oczekiwanie między działami znika, jeśli nie mierzysz rzeczywistego czasu przepływu.
+- **Zarządzanie jednym głównym KPI**: każda nieograniczona pojedyncza liczba jest optymalizowana kosztem jakości, kosztu lub zaufania użytkowników.
+- **Finansowanie lokalnego zatrudnienia przed mapowaniem przekazań**: zwiększenie obsady kroku niebędącego wąskim gardłem podnosi koszt bez przyspieszenia wyniku konsumenta.
+- **Przegląd miar bez właścicieli i wyzwalaczy działania**: wykresy bez właściciela stają się comiesięcznym komentarzem zamiast paliwem do doskonalenia.
+:::
 
-- **Sumowanie lokalnych czasów przetwarzania.** Takie obliczenie pomija kolejki między działaniami.
-- **Świętowanie samej przepustowości.** Przesuwanie elementów między działami nadal może nie doprowadzić do rezultatu.
-- **Używanie jednego głównego miernika.** Pojedyncze miary zachęcają do manipulowania wynikami i ukrywają spadek jakości.
-- **Przeglądanie mierników bez właścicieli.** Nieprzypisane odchylenia stają się comiesięcznym tematem do dyskusji bez działania.
-- **Ignorowanie rezygnacji.** Wnioskodawcy oceniają doświadczenie swoim zachowaniem, zanim menedżerowie przeczytają ankiety.
-
-## Zakres egzaminu
-
-- Mierz łącznie czas przepływu, opóźnienie przekazań i poprawność za pierwszym razem.
-- Łącz przepustowość z rezultatami i kosztem każdego skutecznego rezultatu.
-- Równoważ przepływ, jakość, koszt i doświadczenie, wskazując właścicieli mierników.
-- Sfinansuj usunięcie największego opóźnienia łańcucha przed dodaniem lokalnej przepustowości.
+:::exam-lens ITIL Foundation (Version 5), punkty kontrolne miar dla celu itil-4.4
+- Mierz **całkowity czas przepływu**, **opóźnienie przekazań** i **poprawność za pierwszym razem**, aby ujawnić ukryte kolejki i poprawki.
+- Zawsze zestawiaj **przepustowość/szybkość** z **jakością, wynikiem, kosztem na pomyślny wynik i doświadczeniem**, aby nie dopuścić do gry pod miary.
+- Śledź lokalne KPI w górę przez **drzewo miar** do wyników konsumenta i przypisuj **wskazanych właścicieli** do każdej miary.
+:::
 
 ## Podsumowanie
 
@@ -111,4 +117,3 @@ Zestaw mierników zmienia rozmowę o wysiłku zespołów w rozmowę o działaniu
 - **Drzewa mierników łączą miary zespołów z rezultatami:** Indywidualne mierniki działań wprowadzają w błąd, gdy nie są powiązane z rezultatami.
 - **Przeglądaj mierniki parami, nigdy w pojedynkę:** Przegląd parami zapobiega typowym zniekształceniom.
 - **Zestawy mierników wymagają równowagi i właścicieli:** Przydatny zestaw mierników łańcucha równoważy przepływ, jakość, rezultaty, koszty i doświadczenia, a każdy miernik ma właściciela i rytm przeglądów oparty na dowodach.
-- Zamknij zgłoszenie dopiero wtedy, gdy świeża kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.

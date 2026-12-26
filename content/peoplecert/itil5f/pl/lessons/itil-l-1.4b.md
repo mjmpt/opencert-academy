@@ -1,14 +1,38 @@
 ---
 id: itil-l-1.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: pl
 title: "Współtworzenie wartości w praktyce"
 summary: "Zastosuj współtworzenie wartości do korzystania z usług, informacji zwrotnej i wspólnych decyzji o doskonaleniu."
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation", "Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Scenariusz
+:::brief Kryzys corocznej rejestracji świadczeń
+Co roku w pierwszym tygodniu rejestracji świadczeń rośnie liczba błędów potrąceń z pensji. Koordynatorzy HR wklejają nieaktualne listy pracowników ze starych arkuszy, kierownicy zatwierdzają zmiany ubezpieczenia po terminie, a pracownicy dostają trzy niejasne wiadomości e-mail i z obawy ponownie składają te same wybory. Dostawca IT dwukrotnie poprawiał wydajność bazy, ale liczba błędów prawie się nie zmieniła. Współtworzenie wartości wymaga wspólnego rytmu pracy, widocznych zobowiązań konsumenta, jednoznacznych potwierdzeń i szybkich wspólnych pętli informacji zwrotnej.
+:::
 
-Usługa obsługi świadczeń pracowniczych zajmuje się zapisami i potrąceniami z wynagrodzeń dla dużego pracodawcy. Błędy skupiają się w pierwszym tygodniu każdej kampanii, gdy pracownicy HR wklejają stare dane, kierownicy zatwierdzają je z opóźnieniem, a zatrudnieni nie wiedzą, które potwierdzenie jest ostateczne. Dostawca co miesiąc dostosowuje aplikację, lecz odsetek błędów prawie się nie zmienia. Właściciel usługi proponuje zamiast tego wspólny rytm operacyjny: uzgodnione terminy przekazania danych, jaśniejsze potwierdzenia, cotygodniowe spotkanie o usterkach i jedną wspólną miarę zapisów poprawnych za pierwszym razem.
+
+
+
+:::predict Przed sprawdzeniem: Dlaczego osobny pomiar szybkości rozwiązywania zgłoszeń IT i poprawności danych HR może utrwalać błędy zapisów do świadczeń?
+Oddzielne miary nagradzają lokalną optymalizację: IT szybko zamyka zgłoszenia, a HR terminowo kończy import. Nie pokazują skutków przekazań, późnych akceptacji i niejasnych potwierdzeń. **Wspólna miara poprawnych zapisów za pierwszym razem** skłania obie strony do usunięcia przyczyn.
+:::
+
 
 ## Co trzeba wiedzieć
 
@@ -50,11 +74,12 @@ Ustal wspólny rytm operacyjny dla jednej kampanii zapisów i sprawdź go na zna
 6. Po kampanii wycofaj obejście w arkuszu, które zastępuje nowy rytm.
 
 ```text
-shared measure: first time correct enrolments
-consumer practice: cutoff, checker, on time approvals
-provider practice: clear final confirmation, same day fixes
-weekly review: top defect causes, joint actions
-proof: error rate falls, duplicates retire
+Dziennik operacyjny współtworzenia podczas rejestracji (kontrola w tygodniu 1):
+- Wspólny wynik:        poprawne za pierwszym razem rejestracje wzrosły z 86% do 97%
+- Poprawka dostawcy:    pojedyncze potwierdzenie końcowe i data wejścia w życie dostępne przed dniem 3
+- Poprawka konsumenta:  kontrola HR T-48h wykryła 22 nieaktualne wiersze arkusza przed importem
+- Wskaźnik zaufania:    ponowne zgłoszenia pracowników spadły o 70%
+- Następny przegląd:    retrospektywa po kampanii w ciągu 5 dni roboczych od zamknięcia
 ```
 
 Rytm uwidacznia współtworzenie. Każda strona odpowiada za działania obserwowalne dla drugiej, a wspólna miara zapobiega ogłoszeniu sukcesu na podstawie szybszego przetwarzania błędnych danych. Przeredagowane potwierdzenie chroni zaufanie w chwili, gdy pracownicy oceniają całą usługę.
@@ -65,21 +90,6 @@ Rytm uwidacznia współtworzenie. Każda strona odpowiada za działania obserwow
 | Dostawca | Jasne potwierdzenie stanu ostatecznego | Pracownicy ufają wynikowi |
 | Wspólny | Cotygodniowy przegląd usterek | Obie strony naprawiają rzeczywiste przyczyny |
 
-## Częste pułapki
-
-- **Dostosowywanie tylko aplikacji.** Poprawki dostawcy nie naprawią spóźnionych lub niepoprawnych danych konsumenta.
-- **Obwinianie tylko konsumenta.** Niejasne potwierdzenia powodują duplikaty nawet przy starannych użytkownikach.
-- **Mierzenie zgłoszeń zamiast wyników.** Liczba działań może się poprawiać, gdy poprawność zapisów stoi w miejscu.
-- **Czekanie na kwartalny przegląd.** Cotygodniowe pętle wykrywają błędy kampanii, gdy korekta jest jeszcze tania.
-- **Brak zapisanych praktyk.** W intensywnych tygodniach ludzie stosują zapisany rytm albo stare nawyki, rzadko dobre intencje.
-
-## Na egzaminie
-
-- W każdym scenariuszu współtworzenia wskaż obserwowalny wkład dostawcy i konsumenta.
-- Zastosuj jedną wspólną miarę wyniku, aby wymusić wspólne uczenie się.
-- Chroń zaufanie w chwili otrzymania potwierdzenia, które pracownicy rzeczywiście oceniają.
-- Zmieniaj działania obu stron na podstawie tych samych dowodów dotyczących usterek.
-
 ## Podsumowanie
 
 - **Rytm operacyjny kampanii zapisów**: Zacznij od wskazanego wyniku, wskaż właściciela i sprawdź rekord potwierdzający rezultat.
@@ -88,3 +98,58 @@ Rytm uwidacznia współtworzenie. Każda strona odpowiada za działania obserwow
 - **Utrata wartości ujawnia się w obejściach**: Arkusze, duplikaty i kontakt z ulubionym technikiem zamiast oficjalnej ścieżki sygnalizują utratę wartości.
 - **Zaufanie jest składnikiem wartości**: Rośnie, gdy potwierdzenia są jasne, błędy szybko przejmowane, a obietnice zgodne z obserwowanym działaniem.
 - Zamknij zgłoszenie dopiero, gdy nowa kontrola potwierdzi cel, a dowód zostanie zapisany w rekordzie.
+
+
+```oca-lab
+{
+  "id": "itil-l-1-4b-cocreation-branch",
+  "type": "branch",
+  "title": "Wprowadź współtworzenie wartości do rejestracji świadczeń",
+  "prompt": "Podejmij dwie kolejne decyzje dotyczące zarządzania usługą, aby zastąpić jednostronne dostrajanie techniczne skutecznym współtworzeniem wartości przez dostawcę i konsumenta.",
+  "trademark": "Illustrative governance exercise. ITIL is a registered trademark of PeopleCert. OpenCert Academy is not affiliated with or endorsed by PeopleCert.",
+  "start": "s1",
+  "nodes": {
+    "s1": {
+      "prompt": "Krok 1: Po dwóch miesiącach dostrajania serwerów IT liczba błędów w pierwszym tygodniu rejestracji nadal wynosi 14%. Dzienniki usterek wskazują, że połowa wynika ze starych arkuszy HR i spóźnionych akceptacji kierowników, a połowa z niejasnych ekranów potwierdzenia. Co powinien zaproponować właściciel usługi?",
+      "choices": [
+        {
+          "label": "Ustal wspólny rytm kampanii: pisemne terminy danych HR z nazwanym kontrolerem, poprawione potwierdzenia końcowe i cotygodniowy wspólny przegląd poprawnych rejestracji za pierwszym razem",
+          "outcome": "Rzeczywisty wspólny rytm współtworzenia",
+          "verdict": "best",
+          "explain": "Współtworzenie wartości wymaga widocznego wkładu zarówno dostawcy, jak i konsumenta, jednego wspólnego miernika wyniku oraz szybkiej pętli informacji zwrotnej.",
+          "next": "s2"
+        },
+        {
+          "label": "Poproś inżynierię IT o zwiększenie mocy serwerów i zaostrzenie SLA zamknięcia zgłoszeń IT z 8 godzin do 4 godzin",
+          "outcome": "Jednostronna optymalizacja lokalna",
+          "verdict": "avoid",
+          "explain": "Szybsze serwery i zamykanie zgłoszeń nie zapobiegną przesyłaniu nieaktualnych danych ani niejasnym potwierdzeniom dla pracowników; dokładność rejestracji się nie poprawi."
+        }
+      ]
+    },
+    "s2": {
+      "prompt": "Krok 2: W tygodniu kampanii programista proponuje usunąć końcowe podsumowanie potwierdzenia, by skrócić przetwarzanie wsadowe na zapleczu o 90 sekund, choć pracownicy nie będą już wiedzieć, które zgłoszenie jest ostateczne. Jak powinien zdecydować właściciel usługi?",
+      "choices": [
+        {
+          "label": "Zatwierdź usunięcie, aby zwiększyć przepustowość przetwarzania na zapleczu",
+          "outcome": "Osłabia zaufanie konsumentów i powoduje powielanie pracy",
+          "verdict": "avoid",
+          "explain": "Zaufanie jest częścią postrzeganej wartości. Niejasne potwierdzenia w stresującym tygodniu wypłat powodują ponowne wysyłanie zgłoszeń i kontakt z pomocą techniczną."
+        },
+        {
+          "label": "Pozostaw pracownikom widoczny, jednoznaczny stan końcowego potwierdzenia i zmierz, czy spadnie liczba duplikatów",
+          "outcome": "Chroni zaufanie podczas korzystania z usługi",
+          "verdict": "best",
+          "explain": "W sytuacji wysokiej stawki jasny, wiarygodny stan końcowy chroni postrzeganą wartość i ogranicza duplikaty zgłoszeń skuteczniej niż skrócenie zadania w tle o 90 sekund."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens ITIL Foundation (Version 5), praktyczne punkty kontrolne dla celu itil-1.4
+- Przekładaj współtworzenie wartości na **obserwowalne działania konsumenta** (terminy graniczne, kontrole, akceptacje) połączone z działaniami dostawcy (jasne potwierdzenia, szybka diagnoza błędów).
+- Preferuj **krótkie wspólne pętle informacji zwrotnej** sterowane jednym wspólnym miernikiem wyniku zamiast odrębnych, powolnych raportów działów.
+- Traktuj **obejścia** i **utratę zaufania** (niejasny stan końcowy) jako użyteczną informację projektową, a nie błąd użytkownika.
+:::
