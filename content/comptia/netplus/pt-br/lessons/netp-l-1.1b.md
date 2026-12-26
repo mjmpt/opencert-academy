@@ -150,9 +150,9 @@ O TCP inicia uma conexão com SYN, SYN-ACK, ACK. O cliente envia um SYN com um n
 }
 ```
 
-## Inspect headers, flags, and MTU boundaries on the wire
+## Inspecione cabeçalhos, sinalizadores e limites de MTU na rede
 
-Here is a simplified capture of a client opening a web page, shown the way a tool such as `tcpdump` prints it:
+Veja uma captura simplificada de um cliente abrindo uma página da Web, exibida no formato usado por ferramentas como `tcpdump`:
 
 ```
 10:02:11.104 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [S],  seq 1000, win 64240, length 0
@@ -160,11 +160,11 @@ Here is a simplified capture of a client opening a web page, shown the way a too
 10:02:11.131 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [.],  ack 7001, win 64240, length 0
 ```
 
-Reading it: the client uses an ephemeral source port (51514) and the well-known destination port 443. `[S]` is SYN, `[S.]` is SYN-ACK and `[.]` is ACK. The client's ACK number is the server's sequence number plus one.
+Interpretação: o cliente usa a porta de origem efêmera (51514) e a conhecida porta de destino 443. `[S]` é SYN, `[S.]` é SYN-ACK e `[.]` é ACK. O número de ACK do cliente é o número de sequência do servidor mais um.
 
-To see the encapsulation on a Windows host you can use `pktmon`, or in Wireshark expand the packet tree. It lists Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol and then the application protocol, exactly in encapsulation order.
+Para ver o encapsulamento em um host Windows, use `pktmon` ou expanda a árvore do pacote no Wireshark. Ela lista Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol e, em seguida, o protocolo da aplicação, exatamente na ordem do encapsulamento.
 
-To check the MTU on the path, use a do-not-fragment ping. On Windows the payload is 28 bytes smaller than the MTU (20 IP plus 8 ICMP):
+Para verificar a MTU no caminho, use um ping com a opção de não fragmentar. No Windows, a carga útil é 28 bytes menor que a MTU (20 de IP mais 8 de ICMP):
 
 ```
 C:\> ping -f -l 1472 www.example.com

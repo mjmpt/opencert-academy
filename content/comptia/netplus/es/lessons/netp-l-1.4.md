@@ -184,20 +184,20 @@ Puede preguntar al sistema operativo qué está escuchando. En Windows use `nets
 }
 ```
 
-## Harden services by replacing insecure protocols
+## Refuerza los servicios sustituyendo protocolos inseguros
 
-Build the firewall rule table for the list the security team supplied.
+Crea la tabla de reglas del firewall para la lista que proporcionó el equipo de seguridad.
 
-| Application | Allow from | To | Protocol/port |
+| Aplicación | Permitir desde | Destino | Protocolo/puerto |
 |---|---|---|---|
-| Web portal | Internet | web servers | TCP 443 |
-| Supplier SFTP | Supplier IPs | SFTP server | TCP 22 |
-| Mail relay | Internet | mail gateway | TCP 25 |
-| Monitoring | Monitoring server | all devices | UDP 161 (SNMP), ICMP |
-| Directory | Servers | Domain controllers | TCP/UDP 389, TCP 636 |
-| Database | App servers | DB server | TCP 1433 |
+| Portal web | Internet | servidores web | TCP 443 |
+| SFTP del proveedor | IP del proveedor | servidor SFTP | TCP 22 |
+| Retransmisión de correo | Internet | puerta de enlace de correo | TCP 25 |
+| Monitorización | servidor de monitorización | todos los dispositivos | UDP 161 (SNMP), ICMP |
+| Directorio | servidores | controladores de dominio | TCP/UDP 389, TCP 636 |
+| Base de datos | servidores de aplicaciones | servidor de base de datos | TCP 1433 |
 
-Then verify what each server actually listens on. On a Windows web server:
+Después, verifica en qué puertos escucha realmente cada servidor. En un servidor web Windows:
 
 ```
 C:\> netstat -ano | findstr LISTENING
@@ -206,7 +206,7 @@ C:\> netstat -ano | findstr LISTENING
   TCP    0.0.0.0:445     0.0.0.0:0   LISTENING   4
 ```
 
-Port 3389 and 445 are open on all interfaces. Neither is on the list for this server, so they should be restricted or closed. On Linux:
+Los puertos 3389 y 445 están abiertos en todas las interfaces. Ninguno figura en la lista de este servidor, así que deben restringirse o cerrarse. En Linux:
 
 ```
 $ ss -tuln
@@ -216,7 +216,7 @@ tcp   LISTEN 0.0.0.0:443
 udp   UNCONN 0.0.0.0:123
 ```
 
-To test reachability from another machine without an application client:
+Para probar la conectividad desde otra máquina sin un cliente de aplicación:
 
 ```
 $ nc -zv 10.30.4.20 1433

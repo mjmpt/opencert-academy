@@ -127,12 +127,12 @@ La metodología de resolución de problemas de CompTIA para redes sigue estos pa
 }
 ```
 
-## Establish theories, isolate variables, and document fixes
+## Formular teorías, aislar variables y documentar las soluciones
 
-The senior engineer's walk-through of Monday's outage:
+Análisis de la interrupción del lunes a cargo del ingeniero sénior:
 
-1. **Identify**: tickets come from users in all VLANs. Users say web pages do not load but Teams calls work. Monitoring shows the internet link at normal utilization. The change log shows nothing for the weekend, but the DNS server's disk alert fired at 03:12.
-2. **Theory**: since calls (which use IP addresses learned earlier) work and web browsing fails, name resolution is a likely cause. Divide and conquer at layer 3 and 7:
+1. **Identificar**: llegan tickets de usuarios de todas las VLAN. Dicen que las páginas web no cargan, pero las llamadas de Teams funcionan. La supervisión muestra un uso normal del enlace a Internet. El registro de cambios no muestra nada durante el fin de semana, pero la alerta de disco del servidor DNS se activó a las 03:12.
+2. **Teoría**: como funcionan las llamadas (que usan direcciones IP obtenidas anteriormente) y falla la navegación web, es probable que la causa sea la resolución de nombres. Aísle el problema en las capas 3 y 7 mediante el método de dividir y conquistar:
 
 ```
 C:\> ping 8.8.8.8

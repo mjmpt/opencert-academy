@@ -119,20 +119,20 @@ Para encontrar a rede, o broadcast e a faixa de um host como `192.168.10.77/26`:
 }
 ```
 
-## Verify network IDs, broadcast addresses, and host ranges
+## Verificar IDs de rede, endereços de broadcast e faixas de hosts
 
-Sort the requirements from largest to smallest and give each the smallest block that fits (variable length subnet masking, VLSM).
+Ordene os requisitos do maior para o menor e atribua a cada um o menor bloco que comporte os hosts necessários (máscara de sub-rede de tamanho variável, VLSM).
 
-| Network | Hosts needed | Prefix | Block | Subnet |
+| Rede | Hosts necessários | Prefixo | Bloco | Sub-rede |
 |---|---|---|---|---|
-| Staff | 50 | /26 (62 usable) | 64 | 192.168.10.0/26 |
-| Servers | 25 | /27 (30 usable) | 32 | 192.168.10.64/27 |
-| Guests | 12 | /28 (14 usable) | 16 | 192.168.10.96/28 |
-| Management | 6 | /29 (6 usable) | 8 | 192.168.10.112/29 |
+| Funcionários | 50 | /26 (62 utilizáveis) | 64 | 192.168.10.0/26 |
+| Servidores | 25 | /27 (30 utilizáveis) | 32 | 192.168.10.64/27 |
+| Visitantes | 12 | /28 (14 utilizáveis) | 16 | 192.168.10.96/28 |
+| Gerenciamento | 6 | /29 (6 utilizáveis) | 8 | 192.168.10.112/29 |
 
-Verify there is no overlap: Staff covers .0 to .63, servers .64 to .95, guests .96 to .111, management .112 to .119. The remaining `192.168.10.120` to `.255` is free for growth. Note the management network needs exactly 6 hosts plus a gateway address, so 6 usable hosts is not enough once the gateway is counted. A careful engineer would choose /28 instead, giving 14 usable.
+Confirme que não há sobreposição: a rede de funcionários cobre .0 a .63, servidores .64 a .95, visitantes .96 a .111 e gerenciamento .112 a .119. O intervalo restante, de `192.168.10.120` a `.255`, fica livre para crescimento. Observe que a rede de gerenciamento precisa de exatamente 6 hosts mais um endereço de gateway, portanto 6 hosts utilizáveis não bastam quando o gateway é contado. Um engenheiro cuidadoso escolheria /28, que oferece 14 endereços utilizáveis.
 
-Now check the result on a host. On Windows:
+Agora confira o resultado em um host. No Windows:
 
 ```
 C:\> ipconfig
@@ -142,9 +142,9 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : 192.168.10.1
 ```
 
-`192.168.10.37` with mask `.192` is in the block starting at 0, so the network is `192.168.10.0` and the gateway `.1` is in the same subnet. If the gateway were `192.168.10.65`, the host would not be able to reach it directly.
+O endereço `192.168.10.37` com a máscara `.192` está no bloco que começa em 0, portanto a rede é `192.168.10.0` e o gateway `.1` está na mesma sub-rede. Se o gateway fosse `192.168.10.65`, o host não conseguiria alcançá-lo diretamente.
 
-On Linux the same information appears with:
+No Linux, as mesmas informações aparecem com:
 
 ```
 $ ip -br addr

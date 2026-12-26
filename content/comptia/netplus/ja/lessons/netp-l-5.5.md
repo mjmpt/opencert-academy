@@ -142,11 +142,11 @@ status: draft
 }
 ```
 
-## Interpret CLI outputs accurately during active incidents
+## インシデント対応中にCLI出力を正確に解釈する
 
-The junior technician's first tickets, solved with the right tool:
+新人技術者が最初に担当したチケットを、適切なツールで解決します。
 
-1. **"Can't reach the partner site"**:
+1. **「取引先サイトに接続できない」**：
 
 ```
 C:\> tracert -d 198.51.100.20
@@ -156,9 +156,9 @@ C:\> tracert -d 198.51.100.20
   4    *        *        *     Request timed out.
 ```
 
-The path stops after the provider's router. `pathping` confirms 100 percent loss at hop 4. She opens a ticket with the provider, with the traceroute attached.
+経路はプロバイダーのルーターの先で途切れています。`pathping`でホップ4の損失が100パーセントと確認できます。彼女はtracerouteを添付して、プロバイダーにチケットを起票します。
 
-2. **"Is port 443 open on the new firewall?"**:
+2. **「新しいファイアウォールでポート443は開いていますか」**：
 
 ```
 PS> Test-NetConnection portal.example.com -Port 443

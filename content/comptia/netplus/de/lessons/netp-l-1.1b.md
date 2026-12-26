@@ -150,9 +150,9 @@ TCP startet eine Verbindung mit SYN, SYN-ACK, ACK. Der Client sendet SYN mit ein
 }
 ```
 
-## Inspect headers, flags, and MTU boundaries on the wire
+## Header, Flags und MTU-Grenzen im Mitschnitt untersuchen
 
-Here is a simplified capture of a client opening a web page, shown the way a tool such as `tcpdump` prints it:
+Hier sehen Sie einen vereinfachten Mitschnitt beim Aufruf einer Webseite, dargestellt wie in einem Werkzeug wie `tcpdump`:
 
 ```
 10:02:11.104 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [S],  seq 1000, win 64240, length 0
@@ -160,11 +160,11 @@ Here is a simplified capture of a client opening a web page, shown the way a too
 10:02:11.131 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [.],  ack 7001, win 64240, length 0
 ```
 
-Reading it: the client uses an ephemeral source port (51514) and the well-known destination port 443. `[S]` is SYN, `[S.]` is SYN-ACK and `[.]` is ACK. The client's ACK number is the server's sequence number plus one.
+So lesen Sie den Mitschnitt: Der Client verwendet den ephemeren Quellport 51514 und den bekannten Zielport 443. `[S]` steht für SYN, `[S.]` für SYN-ACK und `[.]` für ACK. Die ACK-Nummer des Clients ist die Sequenznummer des Servers plus eins.
 
-To see the encapsulation on a Windows host you can use `pktmon`, or in Wireshark expand the packet tree. It lists Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol and then the application protocol, exactly in encapsulation order.
+Für die Kapselung auf einem Windows-Host können Sie `pktmon` verwenden oder in Wireshark die Paketstruktur aufklappen. Sie führt Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol und dann das Anwendungsprotokoll auf, genau in der Reihenfolge der Kapselung.
 
-To check the MTU on the path, use a do-not-fragment ping. On Windows the payload is 28 bytes smaller than the MTU (20 IP plus 8 ICMP):
+Prüfen Sie die MTU auf dem Pfad mit einem Ping, der die Fragmentierung verbietet. Unter Windows ist die Nutzlast 28 Byte kleiner als die MTU (20 Byte IP plus 8 Byte ICMP):
 
 ```
 C:\> ping -f -l 1472 www.example.com

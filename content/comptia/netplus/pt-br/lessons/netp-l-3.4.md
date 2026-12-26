@@ -147,12 +147,12 @@ O **Network Time Protocol** (UDP **123**) sincroniza os relógios. O **stratum**
 }
 ```
 
-## Deploy relay agents and redundant service infrastructure
+## Implantar agentes de relay e infraestrutura redundante de serviços
 
-The technician sets up services for the new floor (VLAN 10 users, VLAN 20 phones, VLAN 30 printers, VLAN 40 guests):
+O técnico configura os serviços para o novo andar (VLAN 10 para usuários, VLAN 20 para telefones, VLAN 30 para impressoras, VLAN 40 para visitantes):
 
-1. **DHCP scopes** on the central server, one per VLAN, with exclusions for the first 20 addresses. Lease 8 days for users, 4 hours for guests. Printer reservations by MAC address. Phone scope with the call server option.
-2. **Relay** on the layer 3 switch, because the DHCP server is in the data center:
+1. **Escopos DHCP** no servidor central, um por VLAN, com exclusão dos primeiros 20 endereços. Lease de 8 dias para usuários e 4 horas para visitantes. Reservas de impressora pelo endereço MAC. Escopo de telefones com a opção do servidor de chamadas.
+2. **Relay** no switch de camada 3, pois o servidor DHCP fica no data center:
 
 ```
 interface Vlan10
@@ -163,11 +163,11 @@ interface Vlan20
  ip helper-address 10.0.5.10
 ```
 
-The missing relay on VLAN 10 was the cause of the 169.254 addresses.
+A falta do relay na VLAN 10 causou os endereços 169.254.
 
-3. **IPv6**: Router Advertisements with the prefix `2001:db8:10:10::/64`, the O flag set, and stateless DHCPv6 handing out DNS servers.
-4. **DNS**: internal zone `corp.example` with A and AAAA records for servers, PTR records in the reverse zones, SRV records created by Active Directory. The guest VLAN uses public resolvers only.
-5. **NTP**: two internal NTP servers sync to public stratum 1 and 2 sources; all switches and servers point to them:
+3. **IPv6**: anúncios de roteador com o prefixo `2001:db8:10:10::/64`, flag O ativada e DHCPv6 stateless fornecendo servidores DNS.
+4. **DNS**: zona interna `corp.example` com registros A e AAAA para servidores, registros PTR nas zonas reversas e registros SRV criados pelo Active Directory. A VLAN de visitantes usa apenas resolvedores públicos.
+5. **NTP**: dois servidores NTP internos sincronizam com fontes públicas stratum 1 e 2; todos os switches e servidores apontam para eles:
 
 ```
 ntp server 10.0.5.20
@@ -175,7 +175,7 @@ ntp server 10.0.5.21
 clock timezone UTC 0
 ```
 
-Testing from a client:
+Teste a partir de um cliente:
 
 ```
 ipconfig /all          (endereço, gateway, DNS vindos do DHCP)
@@ -184,7 +184,7 @@ nslookup 10.0.5.30     (consulta reversa)
 w32tm /query /status   (fonte de tempo e deslocamento)
 ```
 
-Configure relay DHCP (`ip helper-address`) nos roteadores remotos para converter broadcasts em unicast.
+Configure o relay DHCP (`ip helper-address`) nos roteadores remotos para converter broadcasts em unicast.
 
 :::predict Quais quatro mensagens concluem em ordem uma concessão DHCPv4 padrão?
 Discover, Offer, Request e Acknowledge (DORA).

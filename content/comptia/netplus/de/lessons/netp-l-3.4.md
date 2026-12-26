@@ -147,12 +147,12 @@ Wenn Netzwerke wachsen, veralten Tabellenkalkulationen mit Adresslisten schnell.
 }
 ```
 
-## Deploy relay agents and redundant service infrastructure
+## Relay-Agents und redundante Dienstinfrastruktur einrichten
 
-The technician sets up services for the new floor (VLAN 10 users, VLAN 20 phones, VLAN 30 printers, VLAN 40 guests):
+Der Techniker richtet die Dienste für die neue Etage ein (VLAN 10 für Benutzer, VLAN 20 für Telefone, VLAN 30 für Drucker, VLAN 40 für Gäste):
 
-1. **DHCP scopes** on the central server, one per VLAN, with exclusions for the first 20 addresses. Lease 8 days for users, 4 hours for guests. Printer reservations by MAC address. Phone scope with the call server option.
-2. **Relay** on the layer 3 switch, because the DHCP server is in the data center:
+1. **DHCP-Scopes** auf dem zentralen Server, eines pro VLAN, mit Ausschlüssen für die ersten 20 Adressen. Lease-Dauer: 8 Tage für Benutzer und 4 Stunden für Gäste. Druckerreservierungen anhand der MAC-Adresse. Telefon-Scope mit der Option für den Call-Server.
+2. **Relay** auf dem Layer-3-Switch, da sich der DHCP-Server im Rechenzentrum befindet:
 
 ```
 interface Vlan10
@@ -163,11 +163,11 @@ interface Vlan20
  ip helper-address 10.0.5.10
 ```
 
-The missing relay on VLAN 10 was the cause of the 169.254 addresses.
+Das fehlende Relay in VLAN 10 verursachte die 169.254-Adressen.
 
-3. **IPv6**: Router Advertisements with the prefix `2001:db8:10:10::/64`, the O flag set, and stateless DHCPv6 handing out DNS servers.
-4. **DNS**: internal zone `corp.example` with A and AAAA records for servers, PTR records in the reverse zones, SRV records created by Active Directory. The guest VLAN uses public resolvers only.
-5. **NTP**: two internal NTP servers sync to public stratum 1 and 2 sources; all switches and servers point to them:
+3. **IPv6**: Router Advertisements mit dem Präfix `2001:db8:10:10::/64`, gesetztem O-Flag und Stateless DHCPv6 zur Zuweisung der DNS-Server.
+4. **DNS**: interne Zone `corp.example` mit A- und AAAA-Einträgen für Server, PTR-Einträgen in den Reverse-Zonen und von Active Directory erstellten SRV-Einträgen. Das Gäste-VLAN verwendet ausschließlich öffentliche Resolver.
+5. **NTP**: Zwei interne NTP-Server synchronisieren sich mit öffentlichen Stratum-1- und Stratum-2-Quellen; alle Switches und Server verwenden diese Zeitserver:
 
 ```
 ntp server 10.0.5.20
@@ -175,7 +175,7 @@ ntp server 10.0.5.21
 clock timezone UTC 0
 ```
 
-Testing from a client:
+Von einem Client aus testen:
 
 ```
 ipconfig /all          (Adresse, Gateway, DNS über DHCP)

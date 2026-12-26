@@ -117,7 +117,7 @@ The senior analyst walks through the alert:
 ```text
 Alert: outbound TCP 23 from 10.20.4.17 -> 203.0.113.50
 Layer 3: 10.20.4.17 is private (10.0.0.0/8), internal workstation
-         203.0.113.50 is public, external
+         203.0.113.50 represents the external destination in this example
 Layer 4: TCP port 23 = Telnet, plain text remote login
 Assessment: workstations should never Telnet to the internet;
             possible malware or misuse

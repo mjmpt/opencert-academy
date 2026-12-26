@@ -69,17 +69,17 @@ status: draft
 端口在传输层标识服务。知名端口（Well-known ports）范围为 0 至 1023。
 
 ```text
-Insecure / plain text            Secure alternative
-FTP      20/21                   SFTP 22 (over SSH) or FTPS 990
+不安全或明文传输            更安全的方案
+FTP      20/21                   SFTP 22 (通过 SSH) 或 FTPS 990
 Telnet   23                      SSH 22
 HTTP     80                      HTTPS 443
-SMTP     25 (server to server)   SMTP with STARTTLS 587 (submission)
+SMTP     25 (服务器之间)   SMTP 启用 STARTTLS 587（提交邮件）
 POP3     110                     POP3S 995
 IMAP     143                     IMAPS 993
 SNMP v1/v2c 161                  SNMPv3
 LDAP     389                     LDAPS 636
 DNS      53                      DNS over TLS 853 / DNS over HTTPS 443
-RDP      3389                    RDP behind VPN or gateway, with MFA
+RDP      3389                    通过 VPN 或网关访问 RDP，启用 MFA
 ```
 
 端口 23 上的 Telnet 会以明文传输包括密码在内的所有内容。工作站发起的出站 Telnet 连接非常可疑，应当展开调查。
@@ -115,17 +115,15 @@ RDP      3389                    RDP behind VPN or gateway, with MFA
 资深分析师逐步拆解这条告警：
 
 ```text
-Alert: outbound TCP 23 from 10.20.4.17 -> 203.0.113.50
-Layer 3: 10.20.4.17 is private (10.0.0.0/8), internal workstation
-         203.0.113.50 is public, external
-Layer 4: TCP port 23 = Telnet, plain text remote login
-Assessment: workstations should never Telnet to the internet;
-            possible malware or misuse
-Actions:
-  1. Check firewall logs: was it allowed? (stateful rule set)
-  2. Isolate 10.20.4.17 if unexplained; ask the endpoint team
-  3. Rule change: deny outbound 23 by default; allow SSH 22 only
-     from the admin jump host
+告警：出站 TCP 23，10.20.4.17 -> 203.0.113.50
+第 3 层：10.20.4.17 是内部工作站的私有地址（10.0.0.0/8）
+         203.0.113.50 在本例中代表外部目标
+第 4 层：TCP 端口 23 通常用于 Telnet 明文远程登录
+评估：工作站不应通过 Telnet 连接互联网，需排查恶意软件或违规使用
+处置：
+  1. 查看防火墙日志，确认有状态规则是否放行了连接。
+  2. 若无法解释该流量，隔离 10.20.4.17 并请终端团队协查。
+  3. 调整规则，默认拒绝出站端口 23，仅允许管理跳板机使用 SSH 端口 22。
 ```
 
 ### 防火墙规则审查的发现

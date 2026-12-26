@@ -116,9 +116,9 @@ Der Maßnahmenplan des Dienstleisters für die Kanzlei:
 Beispielhafter Firewall-Regelsatz zwischen den Zonen (vereinfacht):
 
 ```
-Allow  STAFF   -> SERVERS   TCP 445, 443      (file shares, web apps)
+Allow  STAFF   -> SERVERS   TCP 445, 443      (Dateifreigaben, Webanwendungen)
 Allow  STAFF   -> PRINTERS  TCP 9100, 631
-Allow  MGMT    -> ALL       TCP 22, 443       (admins only)
+Allow  MGMT    -> ALL       TCP 22, 443       (nur Administratoren)
 Allow  GUEST   -> INTERNET  any
 Deny   GUEST   -> any internal
 Deny   any     -> any       (log)

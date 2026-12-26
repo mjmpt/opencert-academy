@@ -152,14 +152,14 @@ status: draft
 }
 ```
 
-## Distinguish reachability failures from name-resolution failures
+## 到達性の障害と名前解決の障害を区別する
 
-The technician's shift:
+技術者が勤務中に対応した事例:
 
-1. **Guest "no internet"**: the laptop shows `169.254.33.7`. Other guests are fine. The guest DHCP scope shows 250 of 250 addresses leased with a 7-day lease. **Cause**: scope exhaustion. **Fix**: lease time reduced to 4 hours and the scope widened to a /22.
-2. **Front desk printer**: the new laptop was configured with the printer's static IP. `arp -a` on the switch's gateway shows the printer's IP flipping between two MAC addresses. **Cause**: IP conflict. **Fix**: laptop moved to DHCP, printer given a reservation and the address excluded from the scope.
-3. **Conference room 192.168.0.x**: a guest plugged in a travel router. `show ip dhcp snooping binding` is empty because snooping is off on that switch. **Fix**: travel router removed, DHCP snooping enabled with only the uplink trusted.
-4. **Smart TV VLAN**: the VLAN exists on the access switch, but:
+1. **ゲストの「インターネットにつながらない」**：ノートPCには`169.254.33.7`と表示されています。他のゲストは正常です。ゲスト用DHCPスコープでは、250個のうち250個すべてのアドレスが7日間のリースで貸し出されています。**原因**：スコープの枯渇。**修正**：リース期間を4時間に短縮し、スコープを/22に拡張します。
+2. **受付のプリンター**：新しいノートPCにプリンターの静的IPアドレスが設定されています。スイッチのゲートウェイで`arp -a`を実行すると、プリンターのIPアドレスに二つのMACアドレスが交互に対応しています。**原因**：IPアドレスの競合。**修正**：ノートPCをDHCPに切り替え、プリンターに予約を設定して、そのアドレスをスコープから除外します。
+3. **会議室の192.168.0.x**：ゲストがトラベルルーターを接続しました。そのスイッチではスヌーピングが無効なため、`show ip dhcp snooping binding`の結果は空です。**修正**：トラベルルーターを取り外し、アップリンクだけを信頼ポートにしてDHCPスヌーピングを有効にします。
+4. **スマートTVのVLAN**：アクセススイッチにはVLANが存在しますが、
 
 ```
 switch# show interfaces trunk
@@ -167,9 +167,9 @@ Port      Vlans allowed on trunk
 Gi1/0/48  10,20,30
 ```
 
-VLAN 40 is missing from the trunk to the core. **Fix**: `switchport trunk allowed vlan add 40`.
+コアへのトランクでVLAN 40が許可されていません。**修正**：`switchport trunk allowed vlan add 40`を実行します。
 
-5. **Remote staff by name**: on a remote laptop:
+5. **リモート勤務者が名前でアクセスできない**：リモートのノートPCで次の結果が表示されます:
 
 ```
 C:\> nslookup booking.hotel.example

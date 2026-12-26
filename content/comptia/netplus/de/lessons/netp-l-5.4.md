@@ -126,12 +126,12 @@ Vergleiche danach Latenz in ruhigen und ausgelasteten Zeiträumen, Interface-Aus
 }
 ```
 
-## Separate wireless airtime contention from WAN bottlenecks
+## WLAN-Sendezeitkonkurrenz von WAN-Engpässen unterscheiden
 
-The engineer measures for one week:
+Der Ingenieur misst eine Woche lang:
 
-1. **WAN utilization**: graphs show the 300 Mbps internet link at 98 percent from 14:00 to 17:00. Flow data shows the cause: cloud backup of the render server, scheduled at 14:00 after the move.
-2. **Latency under load**:
+1. **WAN-Auslastung**: Diagramme zeigen die 300-Mbit/s-Internetverbindung von 14:00 bis 17:00 Uhr zu 98 Prozent ausgelastet. Flow-Daten zeigen die Ursache: ein Cloud-Backup des Render-Servers, das nach dem Umzug für 14:00 Uhr geplant wurde.
+2. **Latenz unter Last**:
 
 ```
 Idle:   ping 1.1.1.1  avg 9 ms   mdev 1 ms
@@ -140,7 +140,7 @@ Idle:   ping 1.1.1.1  avg 9 ms   mdev 1 ms
 
 Linux `ping` meldet `mdev`, eine Zusammenfassung der Schwankungen seiner Round-Trip-Samples. Das ist ein nützliches Symptom, aber nicht dieselbe Messung wie RTP-Jitter auf Anwendungsebene. Videotelefonate frieren ein, weil Sprach- und Videopakete hinter dem Backup-Verkehr warten.
 
-3. **MTU**: uploads to the storage provider hang on large files. A test with the don't-fragment bit:
+3. **MTU**: Uploads zum Speicheranbieter hängen bei großen Dateien. Ein Test mit gesetztem „Nicht fragmentieren“-Bit:
 
 ```
 C:\> ping -f -l 1472 storage.example.net

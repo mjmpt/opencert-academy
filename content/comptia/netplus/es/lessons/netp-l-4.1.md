@@ -116,12 +116,12 @@ El plan del contratista para el despacho:
 Ejemplo de conjunto de reglas de cortafuegos entre zonas (simplificado):
 
 ```
-Allow  STAFF   -> SERVERS   TCP 445, 443      (file shares, web apps)
+Allow  STAFF   -> SERVERS   TCP 445, 443      (recursos compartidos y aplicaciones web)
 Allow  STAFF   -> PRINTERS  TCP 9100, 631
-Allow  MGMT    -> ALL       TCP 22, 443       (admins only)
+Allow  MGMT    -> ALL       TCP 22, 443       (solo administradores)
 Allow  GUEST   -> INTERNET  any
 Deny   GUEST   -> any internal
-Deny   any     -> any       (log)
+Deny   any     -> any       (registrar)
 ```
 
 Las respuestas de la auditoría se vuelven concretas: la segmentación y los grupos de acceso protegen la confidencialidad, el registro y el control de cambios protegen la integridad, y la redundancia y las copias de seguridad protegen la disponibilidad.

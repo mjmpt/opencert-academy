@@ -178,17 +178,17 @@ status: draft
 The security officer's redesign:
 
 ```text
-Finance (RBAC + SoD):
-  Roles: Supplier Maintainer, AP Clerk, Payment Approver, Treasury Releaser
-  SoD rule: no user may hold two of these roles
-  Payments > 10,000 EUR: dual approval (two Payment Approvers)
-  Mandatory 2-week vacation per year for finance staff; duties covered by others
-Engineering files (from DAC to RBAC/ABAC):
-  Remove "Everyone" permissions; shares only through groups
-  Group per project, owner approves membership
-  Files labelled Confidential readable only from managed devices (ABAC rule)
-Admins: separate admin accounts, just-in-time elevation, MFA, quarterly review
-Quarterly access review: managers confirm role membership
+财务部门（RBAC + SoD）
+  角色：供应商资料维护员、应付账款专员、付款审批人、资金放行人
+  职责分离规则：任何人不得兼任上述两个角色
+  金额 > 10,000 EUR 的付款：须经两名付款审批人批准
+  财务人员每年必须休假 2 周，期间由其他人接管工作
+工程文件（从 DAC 转为 RBAC/ABAC）
+  删除 Everyone 的权限，只通过组授予共享访问权限
+  每个项目建立一个组，由项目负责人批准成员资格
+  只能从受管设备读取标为 Confidential 的文件（ABAC 规则）
+管理员：使用独立管理账号、即时提权和 MFA，每季度复审
+季度访问复审：由经理核实角色成员资格
 ```
 
 ### 欺诈如何被阻止

@@ -152,14 +152,14 @@ Neste chamado simulado do hotel, `198.51.100.10` é o destino de teste em outra 
 }
 ```
 
-## Distinguish reachability failures from name-resolution failures
+## Diferencie falhas de conectividade de falhas de resolução de nomes
 
 The technician's shift:
 
-1. **Guest "no internet"**: the laptop shows `169.254.33.7`. Other guests are fine. The guest DHCP scope shows 250 of 250 addresses leased with a 7-day lease. **Cause**: scope exhaustion. **Fix**: lease time reduced to 4 hours and the scope widened to a /22.
-2. **Front desk printer**: the new laptop was configured with the printer's static IP. `arp -a` on the switch's gateway shows the printer's IP flipping between two MAC addresses. **Cause**: IP conflict. **Fix**: laptop moved to DHCP, printer given a reservation and the address excluded from the scope.
-3. **Conference room 192.168.0.x**: a guest plugged in a travel router. `show ip dhcp snooping binding` is empty because snooping is off on that switch. **Fix**: travel router removed, DHCP snooping enabled with only the uplink trusted.
-4. **Smart TV VLAN**: the VLAN exists on the access switch, but:
+1. **Hóspede sem Internet**: o notebook mostra `169.254.33.7`. Os outros hóspedes estão bem. O escopo DHCP dos hóspedes mostra 250 de 250 endereços concedidos, com concessão de 7 dias. **Causa**: esgotamento do escopo. **Correção**: reduzir a concessão para 4 horas e ampliar o escopo para /22.
+2. **Impressora da recepção**: o notebook novo foi configurado com o IP estático da impressora. `arp -a` no gateway do switch mostra o IP da impressora alternando entre dois endereços MAC. **Causa**: conflito de IP. **Correção**: configurar o notebook para usar DHCP, criar uma reserva para a impressora e excluir o endereço do escopo.
+3. **Sala de conferências 192.168.0.x**: um hóspede conectou um roteador de viagem. `show ip dhcp snooping binding` não retorna entradas porque o snooping está desativado nesse switch. **Correção**: remover o roteador de viagem e ativar DHCP snooping, confiando apenas no uplink.
+4. **VLAN das smart TVs**: a VLAN existe no switch de acesso, mas:
 
 ```
 switch# show interfaces trunk
@@ -167,9 +167,9 @@ Port      Vlans allowed on trunk
 Gi1/0/48  10,20,30
 ```
 
-VLAN 40 is missing from the trunk to the core. **Fix**: `switchport trunk allowed vlan add 40`.
+A VLAN 40 não está permitida no trunk até o núcleo. **Correção**: `switchport trunk allowed vlan add 40`.
 
-5. **Remote staff by name**: on a remote laptop:
+5. **Acesso da equipe remota por nome**: em um notebook remoto:
 
 ```
 C:\> nslookup booking.hotel.example

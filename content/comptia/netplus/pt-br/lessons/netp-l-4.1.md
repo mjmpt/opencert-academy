@@ -116,12 +116,12 @@ O plano do consultor para o escritório:
 Exemplo de conjunto de regras de firewall entre zonas (simplificado):
 
 ```
-Allow  STAFF   -> SERVERS   TCP 445, 443      (file shares, web apps)
+Allow  STAFF   -> SERVERS   TCP 445, 443      (compartilhamentos de arquivos, aplicações web)
 Allow  STAFF   -> PRINTERS  TCP 9100, 631
-Allow  MGMT    -> ALL       TCP 22, 443       (admins only)
+Allow  MGMT    -> ALL       TCP 22, 443       (somente administradores)
 Allow  GUEST   -> INTERNET  any
 Deny   GUEST   -> any internal
-Deny   any     -> any       (log)
+Deny   any     -> any       (registrar)
 ```
 
 As respostas da auditoria ficam concretas: a segmentação e os grupos de acesso protegem a confidencialidade, o registro de logs e o controle de mudanças protegem a integridade, e a redundância e os backups protegem a disponibilidade.

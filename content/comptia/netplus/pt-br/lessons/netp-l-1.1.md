@@ -155,12 +155,12 @@ Uma camada do remetente monta uma protocol data unit (PDU), e a camada correspon
 }
 ```
 
-## Isolate faults layer by layer during an outage
+## Isole falhas camada por camada durante uma interrupção
 
-Use the model as a bottom-up checklist. Start with the branch office from the scenario.
+Use o modelo como uma lista de verificação de baixo para cima. Comece pelo escritório remoto do cenário.
 
-1. **User 1: no link light.** Check Layer 1. Swap the patch cable, try another wall port, look at the switch port LED. A replaced cable restores link.
-2. **User 2: `https://10.20.0.5` works, `https://intranet` does not.** The IP path (Layers 1 to 4) clearly works, because the page loads by address. The failure is name resolution at Layer 7. Confirm with:
+1. **Usuário 1: sem luz de link.** Verifique a Camada 1. Troque o cabo de conexão, tente outra tomada de rede e observe o LED da porta do switch. A troca do cabo restabelece o link.
+2. **Usuário 2: `https://10.20.0.5` funciona, `https://intranet` não.** O caminho IP (Camadas 1 a 4) está funcionando, pois a página carrega pelo endereço. A falha está na resolução de nomes da Camada 7. Confirme com:
 
 ```
 C:\> nslookup intranet
@@ -170,9 +170,9 @@ Address:  10.20.0.2
 *** UnKnown can't find intranet: Non-existent domain
 ```
 
-The internal DNS server has no record, or the client has the wrong DNS suffix. The fix is a DNS record, not a cable.
+O servidor DNS interno não tem um registro, ou o cliente está com o sufixo DNS incorreto. A correção é um registro DNS, não um cabo.
 
-3. **User 3: can ping the gateway, web app times out.** Layers 1 to 3 work as far as the gateway. Test the transport port directly:
+3. **Usuário 3: consegue executar ping no gateway, mas o aplicativo web expira.** As Camadas 1 a 3 funcionam até o gateway. Teste diretamente a porta de transporte:
 
 ```
 PS C:\> Test-NetConnection app.example.internal -Port 443

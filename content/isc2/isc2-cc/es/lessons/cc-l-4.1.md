@@ -115,7 +115,7 @@ El analista senior recorre la alerta:
 ```text
 Alerta: TCP saliente 23 desde 10.20.4.17 -> 203.0.113.50
 Capa 3: 10.20.4.17 es privada (10.0.0.0/8), estación de trabajo interna
-        203.0.113.50 es pública, externa
+        203.0.113.50 representa el destino externo del ejemplo
 Capa 4: TCP puerto 23 = Telnet, inicio de sesión remoto en texto plano
 Evaluación: las estaciones de trabajo nunca deberían hacer Telnet a internet;
             posible malware o uso indebido

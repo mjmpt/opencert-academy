@@ -111,22 +111,22 @@ status: draft
 身份管理团队制定的整改方案如下：
 
 ```text
-Joiner
-  - HR system is the source of truth; new hire event creates account
-  - Identity proofing at onboarding desk (photo ID checked, recorded)
-  - Role-based access packages: "ED nurse", "Radiology nurse", "Lab tech"
-Mover
-  - HR job change event: add new role package, remove old one after 14 days
-Leaver
-  - HR termination event: disable account, VPN and badge within 1 hour
-  - Contractors: end date mandatory; accounts expire automatically
-Privileged
-  - Separate admin accounts, MFA, PAM vault, quarterly review
-Service accounts
-  - Inventory; owner assigned; svc_lab_export reduced from domain admin
-    to read access on the lab export share
-Access reviews
-  - Quarterly for clinical systems and admins; yearly for others
+入职
+  - 以人力资源系统为准，入职事件触发账号创建
+  - 在入职服务台核验带照片的身份证件并记录核验结果
+  - 按角色分配权限包，如急诊护士、放射科护士、检验技师
+调岗
+  - 人力资源系统发出调岗通知后，分配新角色的权限包，14 天后撤销旧权限包
+离职
+  - 收到离职通知后，在 1 小时内停用账号、VPN 和门禁卡
+  - 承包商必须填写合同结束日期，账号届时自动失效
+特权访问
+  - 单独的管理员账号、MFA、PAM 凭据保管库，每季度复审
+服务账号
+  - 建立清单，指定负责人。撤销 svc_lab_export 的域管理员权限，
+    只保留对检验数据导出共享目录的读取权限
+访问复审
+  - 临床系统和管理员账号每季度复审，其他账号每年复审
 ```
 
 ### 清理历史遗留问题

@@ -184,20 +184,20 @@ Sie können das Betriebssystem fragen, welche Dienste lauschen. Unter Windows nu
 }
 ```
 
-## Harden services by replacing insecure protocols
+## Dienste durch Ersetzen unsicherer Protokolle absichern
 
-Build the firewall rule table for the list the security team supplied.
+Erstellen Sie anhand der vom Sicherheitsteam bereitgestellten Liste die Firewall-Regeltabelle.
 
-| Application | Allow from | To | Protocol/port |
+| Anwendung | Erlauben von | Ziel | Protokoll/Port |
 |---|---|---|---|
-| Web portal | Internet | web servers | TCP 443 |
-| Supplier SFTP | Supplier IPs | SFTP server | TCP 22 |
-| Mail relay | Internet | mail gateway | TCP 25 |
-| Monitoring | Monitoring server | all devices | UDP 161 (SNMP), ICMP |
-| Directory | Servers | Domain controllers | TCP/UDP 389, TCP 636 |
-| Database | App servers | DB server | TCP 1433 |
+| Webportal | Internet | Webserver | TCP 443 |
+| SFTP für Lieferanten | Lieferanten-IPs | SFTP-Server | TCP 22 |
+| Mail-Relay | Internet | Mail-Gateway | TCP 25 |
+| Überwachung | Überwachungsserver | alle Geräte | UDP 161 (SNMP), ICMP |
+| Verzeichnisdienst | Server | Domänencontroller | TCP/UDP 389, TCP 636 |
+| Datenbank | Anwendungsserver | Datenbankserver | TCP 1433 |
 
-Then verify what each server actually listens on. On a Windows web server:
+Prüfen Sie anschließend, auf welchen Ports die einzelnen Server tatsächlich lauschen. Auf einem Windows-Webserver:
 
 ```
 C:\> netstat -ano | findstr LISTENING
@@ -206,7 +206,7 @@ C:\> netstat -ano | findstr LISTENING
   TCP    0.0.0.0:445     0.0.0.0:0   LISTENING   4
 ```
 
-Port 3389 and 445 are open on all interfaces. Neither is on the list for this server, so they should be restricted or closed. On Linux:
+Die Ports 3389 und 445 sind auf allen Schnittstellen geöffnet. Keiner davon steht für diesen Server auf der Liste. Beschränken oder schließen Sie sie daher. Unter Linux:
 
 ```
 $ ss -tuln
@@ -216,7 +216,7 @@ tcp   LISTEN 0.0.0.0:443
 udp   UNCONN 0.0.0.0:123
 ```
 
-To test reachability from another machine without an application client:
+So prüfen Sie die Erreichbarkeit von einem anderen Rechner ohne Anwendungsclient:
 
 ```
 $ nc -zv 10.30.4.20 1433

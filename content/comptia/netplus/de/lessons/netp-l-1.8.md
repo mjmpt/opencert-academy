@@ -124,15 +124,15 @@ stores:
 Speichern Sie das Playbook als `check.yml` und die kurze IOS-XE-Konfiguration als `templates/store.j2`. Das Beispiel ändert eine Beschreibung. Die vorhandene VLAN-Zuweisung des Ports bleibt erhalten.
 
 ```yaml
-- name: Review the POS access port configuration
+- name: POS-Zugriffskonfiguration des Ports prüfen
   hosts: stores
   gather_facts: false
   tasks:
-    - name: Compare intended template to the device configuration
+    - name: Sollvorlage mit der Gerätekonfiguration vergleichen
       cisco.ios.ios_config:
         content: "{{ lookup('ansible.builtin.template', 'templates/store.j2') }}"
       register: proposed
-    - name: Show proposed commands in check mode
+    - name: Vorgeschlagene Befehle im Prüfmodus anzeigen
       ansible.builtin.debug:
         var: proposed.commands
       when: ansible_check_mode

@@ -138,11 +138,11 @@ Neighbor Discovery (que usa ICMPv6) sustituye a ARP: un Neighbor Solicitation pr
 }
 ```
 
-## Compare private ranges, PAT, and IPv6 prefix structure
+## Comparar rangos privados, PAT y estructura de prefijos IPv6
 
-**Solving the overlap.** Both branches use `192.168.1.0/24`. The permanent fix is to renumber one branch to `192.168.2.0/24`. If renumbering is not possible, the head office can run NAT between them, so branch B appears as `10.99.2.0/24` to branch A. The engineer picks renumbering and plans a change window.
+**Resolver el solapamiento.** Ambas sucursales usan `192.168.1.0/24`. La solución permanente es renumerar una sucursal como `192.168.2.0/24`. Si no es posible renumerar, la sede central puede ejecutar NAT entre ellas, de modo que la sucursal B aparezca como `10.99.2.0/24` para la sucursal A. El ingeniero elige renumerar y planifica una ventana de cambios.
 
-**Showing IPv6 on a client.** After the ISP delegates `2001:db8:a100::/48`, the engineer assigns `2001:db8:a100:10::/64` to the staff VLAN. A host on that VLAN shows:
+**Mostrar IPv6 en un cliente.** Después de que el ISP delega `2001:db8:a100::/48`, el ingeniero asigna `2001:db8:a100:10::/64` a la VLAN del personal. Un host de esa VLAN muestra:
 
 ```
 C:\> ipconfig
@@ -153,7 +153,7 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : fe80::1%7
 ```
 
-Observations. The global address shares the `/64` prefix. The temporary address is a privacy address that changes and is used for outgoing connections. The link-local address begins with `fe80` and the zone `%7` identifies the interface. The default gateway is a link-local address, which is normal.
+Observaciones: la dirección global comparte el prefijo `/64`. La dirección temporal es una dirección de privacidad que cambia y es used for outgoing connections. The link-local address begins with `fe80` and the zone `%7` identifies the interface. The default gateway is a link-local address, which is normal.
 
 On Linux:
 

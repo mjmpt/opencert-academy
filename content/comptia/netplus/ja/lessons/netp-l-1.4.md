@@ -186,18 +186,18 @@ OS にどのポートで待機しているか問い合わせることができ�
 
 ## 安全性の低いプロトコルを置き換えてサービスを保護する
 
-Build the firewall rule table for the list the security team supplied.
+セキュリティチームから提供された一覧を基に、ファイアウォールルール表を作成します。
 
-| Application | Allow from | To | Protocol/port |
+| 用途 | 許可元 | 宛先 | プロトコル/ポート |
 |---|---|---|---|
-| Web portal | Internet | web servers | TCP 443 |
-| Supplier SFTP | Supplier IPs | SFTP server | TCP 22 |
-| Mail relay | Internet | mail gateway | TCP 25 |
-| Monitoring | Monitoring server | all devices | UDP 161 (SNMP), ICMP |
-| Directory | Servers | Domain controllers | TCP/UDP 389, TCP 636 |
-| Database | App servers | DB server | TCP 1433 |
+| Webポータル | インターネット | Webサーバー | TCP 443 |
+| 取引先SFTP | 取引先IPアドレス | SFTPサーバー | TCP 22 |
+| メール中継 | インターネット | メールゲートウェイ | TCP 25 |
+| 監視 | 監視サーバー | 全デバイス | UDP 161 (SNMP), ICMP |
+| ディレクトリ | サーバー | ドメインコントローラー | TCP/UDP 389, TCP 636 |
+| データベース | アプリケーションサーバー | DBサーバー | TCP 1433 |
 
-Then verify what each server actually listens on. On a Windows web server:
+次に、各サーバーが実際に待ち受けているポートを確認します。Windows Webサーバーでは:
 
 ```
 C:\> netstat -ano | findstr LISTENING
@@ -206,7 +206,7 @@ C:\> netstat -ano | findstr LISTENING
   TCP    0.0.0.0:445     0.0.0.0:0   LISTENING   4
 ```
 
-Port 3389 and 445 are open on all interfaces. Neither is on the list for this server, so they should be restricted or closed. On Linux:
+ポート3389と445はすべてのインターフェースで開いています。このサーバーでどちらも必要ないため、アクセスを制限するか閉じます。Linuxでは:
 
 ```
 $ ss -tuln
@@ -216,7 +216,7 @@ tcp   LISTEN 0.0.0.0:443
 udp   UNCONN 0.0.0.0:123
 ```
 
-To test reachability from another machine without an application client:
+アプリケーションクライアントを使わずに、別のマシンから到達性を確認します:
 
 ```
 $ nc -zv 10.30.4.20 1433

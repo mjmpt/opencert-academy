@@ -152,14 +152,14 @@ En este ticket simulado del hotel, `198.51.100.10` es un destino de prueba en ot
 }
 ```
 
-## Distinguish reachability failures from name-resolution failures
+## Distinguir fallos de conectividad de fallos de resolución de nombres
 
-The technician's shift:
+El turno del técnico:
 
-1. **Guest "no internet"**: the laptop shows `169.254.33.7`. Other guests are fine. The guest DHCP scope shows 250 of 250 addresses leased with a 7-day lease. **Cause**: scope exhaustion. **Fix**: lease time reduced to 4 hours and the scope widened to a /22.
-2. **Front desk printer**: the new laptop was configured with the printer's static IP. `arp -a` on the switch's gateway shows the printer's IP flipping between two MAC addresses. **Cause**: IP conflict. **Fix**: laptop moved to DHCP, printer given a reservation and the address excluded from the scope.
-3. **Conference room 192.168.0.x**: a guest plugged in a travel router. `show ip dhcp snooping binding` is empty because snooping is off on that switch. **Fix**: travel router removed, DHCP snooping enabled with only the uplink trusted.
-4. **Smart TV VLAN**: the VLAN exists on the access switch, but:
+1. **Huésped: «sin internet»**: la laptop muestra `169.254.33.7`. Los demás huéspedes están bien. El ámbito DHCP de huéspedes muestra 250 de 250 direcciones arrendadas, con concesiones de 7 días. **Causa**: agotamiento del ámbito. **Solución**: reducir la concesión a 4 horas y ampliar el ámbito a /22.
+2. **Impresora de recepción**: la laptop nueva se configuró con la IP estática de la impresora. `arp -a` en la puerta de enlace del conmutador muestra que la IP de la impresora alterna entre dos direcciones MAC. **Causa**: conflicto de IP. **Solución**: pasar la laptop a DHCP, asignar una reserva a la impresora y excluir esa dirección del ámbito.
+3. **Sala de conferencias 192.168.0.x**: un huésped conectó un router de viaje. `show ip dhcp snooping binding` no muestra entradas porque DHCP snooping está desactivado en ese conmutador. **Solución**: retirar el router de viaje, activar DHCP snooping y marcar como confiable solo el enlace ascendente.
+4. **VLAN de televisores inteligentes**: la VLAN existe en el conmutador de acceso, pero:
 
 ```
 switch# show interfaces trunk
@@ -167,9 +167,9 @@ Port      Vlans allowed on trunk
 Gi1/0/48  10,20,30
 ```
 
-VLAN 40 is missing from the trunk to the core. **Fix**: `switchport trunk allowed vlan add 40`.
+La VLAN 40 no está permitida en el troncal hacia el núcleo. **Solución**: `switchport trunk allowed vlan add 40`.
 
-5. **Remote staff by name**: on a remote laptop:
+5. **Personal remoto por nombre**: en una laptop remota:
 
 ```
 C:\> nslookup booking.hotel.example

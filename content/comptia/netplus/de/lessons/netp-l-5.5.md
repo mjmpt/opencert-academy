@@ -142,11 +142,11 @@ Führen Sie eine persönliche Liste der am häufigsten genutzten Befehle samt Be
 }
 ```
 
-## Interpret CLI outputs accurately during active incidents
+## CLI-Ausgaben bei laufenden Störungen richtig auswerten
 
-The junior technician's first tickets, solved with the right tool:
+Die ersten Tickets der Junior-Technikerin und die passenden Werkzeuge zur Lösung:
 
-1. **"Can't reach the partner site"**:
+1. **„Partnerstandort nicht erreichbar“**:
 
 ```
 C:\> tracert -d 198.51.100.20
@@ -156,9 +156,9 @@ C:\> tracert -d 198.51.100.20
   4    *        *        *     Request timed out.
 ```
 
-The path stops after the provider's router. `pathping` confirms 100 percent loss at hop 4. She opens a ticket with the provider, with the traceroute attached.
+Der Pfad endet hinter dem Router des Anbieters. `pathping` bestätigt an Hop 4 einen Verlust von 100 Prozent. Sie eröffnet beim Anbieter ein Ticket und fügt die Traceroute-Ausgabe bei.
 
-2. **"Is port 443 open on the new firewall?"**:
+2. **„Ist Port 443 auf der neuen Firewall offen?“**:
 
 ```
 PS> Test-NetConnection portal.example.com -Port 443

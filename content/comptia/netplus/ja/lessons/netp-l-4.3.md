@@ -165,12 +165,12 @@ status: draft
 }
 ```
 
-## Evaluate first-match rules and explicit deny placement
+## 最初に一致したルールが適用される仕組みと明示的な拒否ルールの配置を評価する
 
-The provider's rollout, clinic by clinic:
+医療法人が各クリニックで段階的に実施する対策:
 
-1. **Hardening**: new baseline for switches and firewalls, local admin accounts removed except one emergency account in a vault, TACACS+ for engineers, SSH only, SNMPv3, unused ports shut and moved to VLAN 999.
-2. **802.1X on wall ports** with RADIUS, in **monitor mode** for two weeks to see which devices fail, then enforcement. Medical devices that cannot do 802.1X use MAB with profiling and land in a restricted VLAN.
+1. **ハードニング**：スイッチとファイアウォールの新しいベースラインを適用します。保管庫に置く緊急用アカウントを除き、ローカル管理者アカウントを削除します。エンジニアにはTACACS+を使用し、SSHのみを許可します。SNMPv3を使用し、未使用ポートを停止してVLAN 999へ移します。
+2. 壁面ポートでRADIUSを使った**802.1X**を有効にします。どの機器が認証に失敗するか確認するため、二週間は**監視モード**で運用してから強制モードにします。802.1Xに対応しない医療機器にはプロファイリング付きMABを使い、制限付きVLANへ割り当てます。
 
 ```
 aaa new-model
@@ -183,13 +183,13 @@ interface range GigabitEthernet1/0/1 - 40
  dot1x pae authenticator
 ```
 
-3. **Screened subnet**: the patient portal moves to a separate firewall zone. Rules:
+3. **スクリーンドサブネット**：患者向けポータルを別のファイアウォールゾーンへ移します。ルール:
 
 ```
 Allow  INTERNET -> PORTAL     TCP 443
-Allow  PORTAL   -> APP-DB     TCP 5432 (one database host only)
-Deny   PORTAL   -> INTERNAL   any (log)
-Deny   INTERNET -> INTERNAL   any (log)
+Allow  PORTAL   -> APP-DB     TCP 5432 (データベースホスト 1 台のみ)
+Deny   PORTAL   -> INTERNAL   any (ログに記録)
+Deny   INTERNET -> INTERNAL   any (ログに記録)
 ```
 
 4. **IPS**：ポータルを発着するトラフィックに対してNGFW上でIPSを有効化し、アラートをSIEMへ送信します。

@@ -81,15 +81,15 @@ Windows には毎月の品質（セキュリティ）更新プログラムと、
 保険代理店の 5 台のノート PC への対応手順は次のとおりです。
 
 ```text
-1. Check edition: Settings > System > About -> "Windows 11 Home"
-   or: winver
-2. Buy Windows 11 Pro upgrade licenses (or use volume licensing)
-3. Settings > System > Activation > Change product key -> enter Pro key
-4. Restart; confirm "Windows 11 Pro" in Settings > System > About
-5. Join the domain: Settings > Accounts > Access work or school > Connect,
-   or System Properties (sysdm.cpl) > Computer Name > Change
-6. Enable BitLocker; store recovery keys in the directory
-7. Enable Remote Desktop for IT support where policy allows
+1. Settings > System > About で「Windows 11 Home」と表示されるか確認する。
+   winver でも確認できる。
+2. Windows 11 Pro のアップグレードライセンスを購入するか、ボリュームライセンスを利用する。
+3. Settings > System > Activation > Change product key で Pro のキーを入力する。
+4. 再起動後、Settings > System > About で「Windows 11 Pro」と表示されることを確認する。
+5. Settings > Accounts > Access work or school > Connect からドメインに参加する。
+   System Properties (sysdm.cpl) > Computer Name > Change からでも操作できる。
+6. BitLocker を有効にし、回復キーをディレクトリに保管する。
+7. ポリシーで許可されている場合は、IT サポート用の Remote Desktop を有効にする。
 ```
 
 PowerShell からエディションを確認するコマンドは次のとおりです。

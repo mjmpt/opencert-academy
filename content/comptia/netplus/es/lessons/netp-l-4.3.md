@@ -165,12 +165,12 @@ Las bases de reglas de los cortafuegos crecen con los años. Revise las bases de
 }
 ```
 
-## Evaluate first-match rules and explicit deny placement
+## Evaluar reglas de primera coincidencia y la ubicación de la denegación explícita
 
-The provider's rollout, clinic by clinic:
+Implementación del proveedor, clínica por clínica:
 
-1. **Hardening**: new baseline for switches and firewalls, local admin accounts removed except one emergency account in a vault, TACACS+ for engineers, SSH only, SNMPv3, unused ports shut and moved to VLAN 999.
-2. **802.1X on wall ports** with RADIUS, in **monitor mode** for two weeks to see which devices fail, then enforcement. Medical devices that cannot do 802.1X use MAB with profiling and land in a restricted VLAN.
+1. **Endurecimiento**: nueva configuración base para switches y cortafuegos; se eliminan las cuentas de administrador locales, salvo una cuenta de emergencia guardada en una bóveda; TACACS+ para el personal de ingeniería; solo SSH; SNMPv3; los puertos sin uso se desactivan y se trasladan a la VLAN 999.
+2. **802.1X en los puertos de pared** con RADIUS, en **modo de supervisión** durante dos semanas para ver qué dispositivos fallan y después aplicar la autenticación. Los dispositivos médicos que no admiten 802.1X usan MAB con perfilado y se asignan a una VLAN restringida.
 
 ```
 aaa new-model
@@ -183,7 +183,7 @@ interface range GigabitEthernet1/0/1 - 40
  dot1x pae authenticator
 ```
 
-3. **Screened subnet**: the patient portal moves to a separate firewall zone. Rules:
+3. **Subred filtrada**: el portal de pacientes se traslada a una zona separada del cortafuegos. Reglas:
 
 ```
 Allow  INTERNET -> PORTAL     TCP 443
