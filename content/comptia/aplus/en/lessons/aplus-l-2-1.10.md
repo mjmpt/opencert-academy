@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An architecture firm that ran only Windows hires two designers who will use MacBooks. The help desk, used to Windows, gets the first macOS tickets: set up backups, turn on disk encryption, install the design apps, find a missing file, and fix a Mac that keeps asking for the Wi-Fi password. Most Windows concepts have a macOS counterpart; the trick is knowing where Apple puts them.
+:::
 
 ## What you need to know
 
@@ -120,24 +120,36 @@ $ df -h
 $ top -o cpu
 ```
 
+### Triage common Mac support reports
+
+Use the symptom to choose the next check instead of changing several settings at once. If a Mac repeatedly asks for the Wi-Fi password, confirm the user is joining the intended network and using its current credentials. Remove the stale network password from Keychain Access, forget the network in Wi-Fi settings, and rejoin. If the prompt returns, check whether a managed Wi-Fi profile or the access point is supplying different settings before deleting more credentials. Record the network name and result, but never put the password in the ticket.
+
+When a user cannot find a file, check Finder's location and the signed-in account before assuming that Spotlight is broken. Determine whether the file should be local, on a network share, or in iCloud Drive. Confirm the network connection and sync status, then search the expected location. A synced item and a backup serve different purposes: iCloud can make files available across devices, while Time Machine provides a separate recovery path. Confirm that the backup destination is connected and that a recent backup completed before erasing or reassigning a Mac.
+
+For an application that will not open, note whether it came from the App Store, a vendor DMG, or a PKG installer. Verify the source and expected signing or notarization status. Use the vendor uninstaller for apps that install drivers or background services. Before repair or removal, check whether the application stores user data locally and where that data is protected. On a company Mac, confirm MDM enrollment and FileVault recovery-key escrow as part of the device handoff, not after the user has left.
+
 ### Recovering a Mac
 
 **macOS Recovery** (hold the power button on Apple silicon; Command + R on Intel) offers Disk Utility, restoring from Time Machine, reinstalling macOS and Terminal. Use it when a Mac will not start normally or must be erased before reassignment. On company Macs, MDM can also lock or erase the device remotely.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Leaving FileVault keys only with the user.** Escrow them in MDM.
 - **Dragging apps to Trash** that installed background services or drivers; use the vendor's uninstaller.
 - **Bypassing Gatekeeper** for unknown apps.
 - **Relying on iCloud as a backup.** Sync is not backup; use Time Machine or a managed backup.
 - **Personal Apple Accounts on company devices** without MDM, which complicates reassignment.
+:::
 
-## Exam focus
+:::predict A designer's Mac keeps asking for a Wi-Fi password after every restart. The network name is correct, and Keychain Access contains an older password entry for that SSID. Should you reinstall macOS first?
+No. Remove the stale Wi-Fi credential, forget the network in Wi-Fi settings, and rejoin with the current password. If the prompt returns, check managed network settings and the access point before broader changes. Verify the Mac reconnects after restart and record the result without exposing the password.
+:::
 
+:::exam-lens Exam focus
 - Install and remove apps with the App Store, DMG and PKG files.
 - Use Time Machine for backups and FileVault for encryption.
 - Use Finder, Spotlight, Mission Control, Dock, Terminal, Disk Utility, Activity Monitor, Keychain and Force Quit.
 - Configure System Settings for displays, network, printers, privacy, users and updates.
+:::
 
 ## Summary
 

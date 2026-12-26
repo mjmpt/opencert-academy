@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-1.5
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.5]
 lang: ja
 title: "Windows設定アプリ：技術者が使用する設定ページ"
 summary: "Windows 10および11の設定アプリを使い、システム、デバイス、ネットワーク、個人用設定、アプリ、アカウント、時刻と言語、ゲーム、アクセシビリティ、プライバシーとセキュリティ、Windows Updateを設定する方法と、従来ツールとの対応関係を学びます。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/deployment/update/waas-quick-start
+    title: "Windows Update quick start (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows update"]
+  - url: https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/
+    title: "Windows Hello for Business (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows hello"]
+  - url: https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements
+    title: "Windows 11 requirements (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows 11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 新入社員のWindows 11ノートPCで初日からいくつかの問題が発生しています。時計が1時間ずれており、キーボードから誤った記号が入力され、大きな更新プログラムが保留中で会議中に何度も再起動を求めてきます。さらに、ビデオ会議アプリでカメラが動作せず、本人は顔認証でサインインしたいと希望しています。これらはいずれも設定アプリのページで解決できるため、各設定がどこにあるかを把握しておくとデスク対応の時間を大きく短縮できます。
+:::
 
 ## 押さえておくべきこと
 
@@ -84,20 +104,24 @@ Windows Helloでは**PIN**、**顔認識**（IRカメラが必要）、または
 
 席を離れる前に各修正が機能することをユーザーと一緒に確認し、変更した設定をチケットに記録して、次の新入社員用端末セットアップ手順書にも反映できるようにします。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **設定アプリへ移動した項目をコントロールパネルで探し続けること。** 設定アプリの検索ボックスを活用してください。
 - **更新を無期限に止められると思い込むこと。** 一時停止期間が終わると更新は自動再開され、長期間の停止は未修正の脆弱性を残します。
 - **1つのアプリだけでデバイスが動かないときにアプリのアクセス許可を見落とすこと。**
 - **事前警告なしでNetwork resetを実行すること。** VPNアダプターと保存済みネットワーク設定が消去されます。
 - **ポリシー管理下の設定をローカルで変更しようとすること。** ポリシーによって元の設定に戻されます。
+:::
 
-## 試験のポイント
+:::predict ビデオアプリでカメラを使えません。Windows全体のカメラアクセスはオンで、組み込みのカメラアプリでは映像が表示されますが、対象アプリはカメラアクセスの一覧でオフです。最初にカメラドライバーを再インストールすべきでしょうか？
+いいえ。別の承認済みアプリでハードウェアとシステム全体の許可が機能しています。組織ポリシーで許可されていれば対象アプリのカメラアクセスを有効にし、物理シャッターが開いていることを確認して再テストします。それでも動作しない場合は、ドライバーを変更する前にアプリ内で選択されているカメラとアプリ固有の権限を調べます。
+:::
 
+:::exam-lens 試験のポイント
 - 設定アプリの各カテゴリを操作し、システム、デバイス、ネットワーク、個人用設定、アプリ、アカウント、時刻と言語、ゲーム、アクセシビリティ、プライバシーとセキュリティ、Windows Updateを構成する。
 - Windows Updateのオプション設定（アクティブ時間、一時停止、履歴、オプションの更新プログラム）。
 - Windows HelloやPINを含むサインインオプションの構成。
 - カメラ、マイク、位置情報に対するアプリのアクセス許可問題の修正。
+:::
 
 ## まとめ
 

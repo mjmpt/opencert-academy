@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-3.3
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.3]
 lang: de
 title: "Speichergeräte: HDD, SSD, NVMe, RAID und Wechselmedien"
 summary: "Wie Sie Festplatten, SATA- und NVMe-Solid-State-Laufwerke sowie Wechselspeicher auswählen und einbauen, wie RAID-Level Kapazität gegen Redundanz abwägen und wie Sie ein neues Laufwerk unter Windows vorbereiten."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview
+    title: "Storage Spaces overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["storage spaces"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/diskpart
+    title: "diskpart (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["diskpart"]
+  - url: https://www.man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk(8) Linux manual page"
+    checked: 2026-11-24
+    expect: ["lsblk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein kleines Ingenieurbüro hat drei Speicheranfragen. Eine CAD-Workstation startet nur langsam von einer 2-TB-Festplatte. Der Büro-Dateiserver benötigt mehr Speicherplatz und soll den Ausfall eines einzelnen Laufwerks überstehen. Und ein Projektleiter möchte ein externes Laufwerk, um Projektarchive zu einem Kundenstandort mitzunehmen. Sie müssen die richtigen Laufwerkstypen auswählen, über ein RAID-Level entscheiden sowie die Laufwerke einbauen und vorbereiten.
+:::
 
 ## Was Sie wissen müssen
 
@@ -78,6 +98,18 @@ nvme0n1     1.8T disk
 sda         7.3T disk
 ```
 
+### Diagnose vor dem Austausch eines Laufwerks
+
+Nutzen Sie die zum Symptom passenden Hinweise, statt jede Verlangsamung oder fehlende Datei als Laufwerksausfall zu behandeln. Erfassen Sie bei der CAD-Workstation Modell, Schnittstelle, Zustandsbericht und aktuelle Ereignisse des Startlaufwerks. Hohe Auslastung einer HDD spricht für ein SSD-Upgrade. Zunehmende neu zugewiesene Sektoren oder zeitweiliges Verschwinden bedeuten: Daten schützen und Austausch planen. Ein Klon eines ausfallenden Laufwerks darf nicht die einzige Kopie sein.
+
+Prüfen Sie beim Dateiserver zuerst den Array-Zustand in der Verwaltung und vergleichen Sie ihn mit den erfassten Seriennummern. „Degraded“ bedeutet, dass die Redundanz bereits beansprucht ist. Bestätigen Sie vor dem Ausbau das ausgefallene Mitglied und die Kompatibilität des Ersatzlaufwerks. Prüfen Sie, ob ein Backup lesbar ist. Ein gesundes RAID belegt nicht, dass ein Backup verfügbar ist. Überwachen Sie Rebuild und Warnmeldungen. Ein verfügbarer Share beweist keinen abgeschlossenen Rebuild.
+
+Vergleichen Sie vor der Initialisierung eines Windows-Datenlaufwerks die Größe aus `list disk` mit Etikett und Ticket, da sich Datenträgernummern ändern können. Wird ein vorhandenes Volume erwartet, halten Sie an und prüfen Sie es: Initialisierung und Formatierung verändern Datenträgerstrukturen. Bestätigen Sie danach in der Datenträgerverwaltung Bezeichnung, Kapazität, Buchstaben und Dateisystem und erstellen sowie öffnen Sie eine kleine Testdatei.
+
+:::predict Der Serveralarm zeigt `Array state: Degraded`, Schacht 3 ist als ausgefallen markiert und der letzte Backupauftrag war erfolgreich, wurde aber noch nicht auf Wiederherstellung getestet. Was muss der Techniker vor dem Ausbau prüfen?
+Ordnen Sie Schacht 3 dem erfassten Laufwerk zu und bestätigen Sie das unterstützte Austauschverfahren des Arrays sowie die Wiederherstellbarkeit des Backups. Ein erfolgreicher Auftragsstatus beweist keine Wiederherstellbarkeit. Dokumentieren Sie den aktuellen Systemzustand und entfernen Sie kein anderes Mitglied allein aufgrund der Datenträgerreihenfolge.
+:::
+
 ### Partitionsstile und Dateisysteme
 
 Neue Laufwerke müssen mit einem Partitionsstil **initialisiert** werden. **GPT** (GUID Partition Table) ist der moderne Standard, unterstützt Laufwerke größer als 2 TB sowie zahlreiche Partitionen und ist erforderlich, um Windows im UEFI-Modus zu starten. **MBR** (Master Boot Record) ist der ältere Stil und auf 2 TB sowie vier primäre Partitionen begrenzt. Die Wahl des Dateisystems hängt vom Betriebssystem und Einsatzzweck ab: **NTFS** für interne Windows-Laufwerke (Berechtigungen, Verschlüsselung, große Dateien), **exFAT** für Wechsellaufwerke, die zwischen Windows und macOS ausgetauscht werden, **FAT32** für kleine oder sehr alte Geräte (4-GB-Dateigrößenlimit), **ext4** oder **XFS** unter Linux und **APFS** unter macOS.
@@ -88,21 +120,21 @@ Prüfen Sie vor der Weiterverwendung oder Inbetriebnahme eines Laufwerks dessen 
 
 Erfassen Sie Laufwerksmodelle, Seriennummern und das RAID-Layout im Inventarsystem, damit ein ausgefallenes Laufwerk im Ernstfall schnell zugeordnet und ersetzt werden kann.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Eine SATA-M.2-SSD in einen reinen NVMe-Steckplatz einbauen** (oder umgekehrt). Prüfen Sie das Handbuch.
 - **RAID als Backup betrachten.** Löschungen und Ransomware übertragen sich sofort über das gesamte Array.
 - **RAID 5 für große Laufwerke wählen**, ohne die Rebuild-Dauer und das Risiko zu berücksichtigen.
 - **In diskpart den falschen Datenträger auswählen.** Prüfen Sie Größe und Nummer immer zuerst mit `list disk`.
 - **MBR auf Laufwerken über 2 TB nutzen.** MBR kann die volle Kapazität nicht adressieren; nutzen Sie GPT.
 - **Unverschlüsselte Kundendaten auf Wechsellaufwerken transportieren.** Setzen Sie Verschlüsselung ein.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - HDDs, SATA-SSDs und NVMe-SSDs vergleichen und passend zum Anwendungsfall auswählen.
 - Formfaktoren erkennen: 2,5 Zoll, 3,5 Zoll, M.2 (Kerbe und Länge), mSATA.
 - Ein RAID-Level (0, 1, 5, 6, 10) nach Kapazität und Ausfalltoleranz auswählen.
 - Wechselmedien passend zur Aufgabe wählen und ein Laufwerk vorbereiten (initialisieren, partitionieren, formatieren).
+:::
 
 ## Zusammenfassung
 

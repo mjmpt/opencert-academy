@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-5.6
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.6]
 lang: de
 title: "Fehlerbehebung bei Druckern: Druckqualität, Papierstaus, Konnektivität und Warteschlangen"
 summary: "Wie Sie häufige Druckerprobleme lösen: Streifen, blasse oder Geisterbilder, nicht fixierter Toner, Papierstaus, Mehrfacheinzüge, unleserliche Zeichen, Offline-Drucker und blockierte Druckwarteschlangen."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/
+    title: "Printing (Windows drivers, Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["print"]
+  - url: https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-whatis
+    title: "What is Universal Print (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["universal print"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+    title: "ping (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ping"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine vielbeschäftigte Anwaltskanzlei meldet den ganzen Morgen Druckerprobleme. Verträge aus dem Laserdrucker weisen senkrechte schwarze Linien und Toner auf, der bei Berührung verschmiert. Die Dokumente einer Rechtsanwaltsfachangestellten kommen als Seiten voller zufälliger Symbole heraus. Die Druckaufträge einer weiteren Person hängen mit „Fehler: Wird gedruckt“ in der Warteschlange und blockieren alle anderen. Und der Drucker im zweiten Stock wird auf jedem PC als „Offline“ angezeigt, obwohl sein Display normal aussieht. Jedes Symptom weist auf einen anderen Teil des Druckers oder des Druckpfads hin.
+:::
 
 ## Was Sie wissen müssen
 
@@ -96,20 +116,33 @@ Senden Sie anschließend den Auftrag des Benutzers erneut. Führen Sie dies auf 
 
 Eine hilfreiche Gewohnheit ist es, den Druckpfad in drei Teile zu zerlegen und jeden einzeln zu testen. Drucken Sie eine **Konfigurations- oder Testseite direkt aus dem eigenen Menü des Druckers**: Ist sie fehlerhaft, liegt der Fehler bei der Druckerhardware oder den Verbrauchsmaterialien. Ist sie einwandfrei, drucken Sie eine **Testseite aus Windows** (Druckereigenschaften): Schlägt diese fehl, prüfen Sie Treiber, Port und Netzwerk. Funktioniert die Windows-Testseite, scheitert aber eine bestimmte Anwendung, liegt das Problem in der Anwendung oder im Dokument. Diese Reihenfolge verhindert, dass Sie Toner tauschen, um ein Treiberproblem zu lösen, oder Treiber neu installieren, um eine verschlissene Fixiereinheit zu beheben. Notieren Sie das Ergebnis jedes Tests im Ticket.
 
-## Häufige Fehler
+### Den gesamten Druckpfad diagnostizieren
 
+Trennen Sie Druckwerk, Verbindung, Treiber und Anwendung voneinander. Beginnen Sie mit der Konfigurationsseite des Druckers. Sind dieselben Linien oder Schmierer darauf zu sehen, prüfen Sie Verbrauchsmaterialien und Druckmechanik. Ist sie sauber, senden Sie eine Windows-Testseite. Schlägt diese fehl, kommen Treiber, Port oder Netzwerkpfad infrage. Druckt sie korrekt, aber ein einzelnes Dokument ist unleserlich, vergleichen Sie den Druck aus einer anderen Anwendung, bevor Sie gemeinsam genutzte Einstellungen ändern.
+
+Nutzen Sie das Ereignisprotokoll des Druckers und die dort angezeigte Adresse als Nachweis. Eine erreichbare IP-Adresse belegt nicht, dass der konfigurierte Windows-Port auf dieselbe Adresse zeigt. Auch ein erfolgreicher Ping beweist nicht, dass der Druckdienst einen Auftrag annimmt. Vergleichen Sie die Druckeranzeige mit dem konfigurierten Port und senden Sie eine Testseite. Ist nur ein Client betroffen, liegt die Ursache eher in dessen Warteschlange, Treiber oder Anwendung.
+
+:::predict Die interne Konfigurationsseite des Druckers ist sauber und eine Windows-Testseite wird korrekt gedruckt. Nur das PDF eines Benutzers gibt zufällige Symbole aus. Welchen Teil des Pfads sollten Sie zuerst untersuchen?
+Untersuchen Sie den Dokument- oder Anwendungspfad dieses Benutzers und vergleichen Sie ihn mit einem anderen einfachen Dokument. Die saubere interne Seite spricht gegen einen Fehler des Druckwerks. Die erfolgreiche Windows-Testseite zeigt, dass der grundlegende Treiber- und Verbindungspfad funktionieren kann. Prüfen Sie für diesen Benutzer den ausgewählten Treiber und das Verhalten des Dokuments, bevor Sie Einstellungen für alle ändern.
+:::
+
+Vergleichen Sie bei einem Offline-Drucker dessen aktuelle Adresse mit dem Port, der auf dem Client oder Server konfiguriert ist. Hat sich die Adresse nach einem Stromereignis geändert, korrigieren Sie den Port oder richten Sie eine Reservierung ein. Testen Sie den Druck von einem betroffenen Arbeitsplatz und dokumentieren Sie abschließend Adresse und Port.
+
+:::warning Häufige Fehler
+- **Einen erfolgreichen Ping als erfolgreichen Drucktest behandeln.** Senden Sie eine Testseite von einem betroffenen Client.
 - **Bei jedem Qualitätsproblem den Toner tauschen.** Viele Probleme stammen von Bildtrommel, Fixiereinheit oder Rollen.
 - **Den Spooler-Ordner auf einem Druckserver während der Geschäftszeiten leeren**, ohne die Benutzer zu warnen.
 - **Treiber neu installieren, wenn schon die eigene Testseite des Druckers den Defekt zeigt.** Das ist ein Hardwareproblem.
 - **IP-Adressänderungen ignorieren.** Verwenden Sie DHCP-Reservierungen für Drucker.
 - **Vergessen, die Transportsicherung (Schutzstreifen) von einer neuen Tonerkartusche zu entfernen**, was leere Seiten verursacht.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Diagnostizieren Sie Druckqualitätsprobleme bei Laser-, Tintenstrahl- und Thermodruckern anhand der Symptome.
 - Beheben Sie Papierstaus, Mehrfacheinzüge und fehlenden Papiereinzug.
 - Erkennen Sie unleserliche Ausgaben als Treiberproblem.
 - Beheben Sie Offline-Drucker und blockierte Warteschlangen, einschließlich Neustart des Druckerspoolers.
+:::
 
 ## Zusammenfassung
 

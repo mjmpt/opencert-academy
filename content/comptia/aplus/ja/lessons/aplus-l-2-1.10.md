@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-1.10
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.10]
 lang: ja
 title: "サポート技術者のための macOS 機能とツール"
 summary: "macOS でのアプリのインストールと削除、設定管理、Time Machine でのバックアップ、FileVault での暗号化、Spotlight・Finder・ターミナル・ディスクユーティリティ・キーチェーン・Mission Control・iCloud の使い方、および一般的なサポート作業を解説します。"
+origin: ai-draft
+sources:
+  - url: https://support.apple.com/guide/mac-help/back-up-your-mac-with-time-machine-mh35860/mac
+    title: "Back up your Mac with Time Machine (Apple Support)"
+    checked: 2026-11-24
+    expect: ["time machine"]
+  - url: https://support.apple.com/guide/mac-help/protect-data-on-your-mac-with-filevault-mh11785/mac
+    title: "Protect data on your Mac with FileVault (Apple Support)"
+    checked: 2026-11-24
+    expect: ["filevault"]
+  - url: https://support.apple.com/guide/terminal/welcome/mac
+    title: "Terminal User Guide (Apple Support)"
+    checked: 2026-11-24
+    expect: ["terminal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Windows のみを運用していた建築設計事務所が、MacBook を使用するデザイナーを 2 名採用しました。Windows に慣れたヘルプデスクのもとへ、バックアップの設定、ディスク暗号化の有効化、デザインアプリのインストール、見当たらないファイルの検索、Wi-Fi パスワードを何度も尋ねてくる Mac の修復といった最初の macOS チケットが届きました。Windows のほとんどの概念には macOS 側に対応する機能があり、重要なのは Apple がそれをどこに配置しているかを知ることです。
+:::
 
 ## 押さえておくべきこと
 
@@ -100,24 +120,36 @@ $ df -h
 $ top -o cpu
 ```
 
+### Mac の一般的なサポート報告を切り分ける
+
+一度に複数の設定を変えず、症状に応じて次の確認項目を選びます。Mac が Wi-Fi パスワードを繰り返し要求する場合、ユーザーが正しいネットワークに接続し、現在の資格情報を使っているか確認します。Keychain Access から古い Wi-Fi パスワードを削除し、Wi-Fi 設定でそのネットワークを削除してから、現在のパスワードで再接続します。再び要求される場合は、さらに資格情報を消す前に、管理対象 Wi-Fi プロファイルやアクセスポイントが異なる設定を配布していないか確認します。ネットワーク名と結果を記録し、パスワードはチケットに書かないでください。
+
+ユーザーがファイルを見つけられない場合、Spotlight の故障と決めつける前に Finder の場所とサインイン中のアカウントを確認します。ファイルがローカル、ネットワーク共有、iCloud Drive のどこにあるはずかを特定します。ネットワーク接続と同期状態を確認してから、想定される場所を検索します。同期とバックアップの目的は異なります。iCloud は複数端末でファイルを利用可能にしますが、Time Machine は別の復元手段です。Mac を消去または再割り当てする前に、バックアップ先が接続され、最近のバックアップが完了していることを確認します。
+
+アプリケーションが開かない場合、App Store、ベンダーの DMG、または PKG インストーラのどれから入手したかを記録します。配布元と想定される署名または公証の状態を確認します。ドライバーやバックグラウンドサービスを入れるアプリには、ベンダー提供のアンインストーラを使います。修復または削除の前に、ユーザーデータがローカル保存されるか、どこで保護されるかを確認してください。会社の Mac では、ユーザー退職後ではなく、引き継ぎの一環として MDM 登録と FileVault 復旧キーのエスクローを確認します。
+
 ### Mac のリカバリ
 
 **macOS 復旧（macOS Recovery）**（Apple シリコンでは電源ボタン長押し、Intel では Command + R）では、ディスクユーティリティ、Time Machine からの復元、macOS の再インストール、ターミナルを利用できます。Mac が正常に起動しない場合や、再割り当ての前に初期化する必要がある場合に使用します。社用 Mac では、MDM からリモートでロックや消去を行うことも可能です。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **FileVault 復旧キーをユーザーの手元だけに置くこと。** MDM にエスクロー保管してください。
 - **バックグラウンドサービスやドライバを導入したアプリをゴミ箱へドラッグして削除すること。** ベンダーのアンインストーラを使用してください。
 - **出所不明のアプリに対して Gatekeeper を迂回すること。**
 - **iCloud をバックアップとして頼ること。** 同期はバックアップではないため、Time Machine または管理されたバックアップを使用してください。
 - **MDM なしで会社端末に個人の Apple Account を使わせること。** 再割り当てが困難になります。
+:::
 
-## 試験のポイント
+:::predict デザイナーの Mac は再起動のたびに Wi-Fi パスワードを要求します。ネットワーク名は正しく、Keychain Access にはその SSID の古いパスワードが保存されています。最初に macOS を再インストールすべきでしょうか。
+いいえ。古い Wi-Fi 資格情報を削除し、Wi-Fi 設定からネットワークを削除して、現在のパスワードで再接続します。再び要求される場合は、大きな変更をする前に管理対象ネットワーク設定とアクセスポイントを確認します。再起動後に Mac が再接続できることを確かめ、パスワードを漏らさず結果を記録してください。
+:::
 
+:::exam-lens 試験のポイント
 - App Store、DMG、PKG ファイルを使ったアプリのインストールと削除方法を理解する。
 - バックアップには Time Machine、暗号化には FileVault を使用する。
 - Finder、Spotlight、Mission Control、Dock、ターミナル、ディスクユーティリティ、アクティビティモニタ、キーチェーン、強制終了の用途を把握する。
 - ディスプレイ、ネットワーク、プリンタ、プライバシー、ユーザー、アップデートのためのシステム設定を構成する。
+:::
 
 ## まとめ
 

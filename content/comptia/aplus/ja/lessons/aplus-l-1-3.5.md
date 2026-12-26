@@ -1,14 +1,38 @@
 ---
 id: aplus-l-1-3.5
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.5]
 lang: ja
 title: "電源ユニット: PC 電源の選定、交換、保護"
 summary: "ワット数、コネクタ、フォームファクタ、効率から電源ユニットを選定する方法、安全に交換する手順、およびサージプロテクタや UPS 装置で機器を保護する方法を解説します。"
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/glossary/term/uninterruptible_power_supply
+    title: "Uninterruptible power supply (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["uninterruptible power supply"]
+  - url: https://www.usb.org/usb-charger-pd
+    title: "USB Charger (USB Power Delivery), USB-IF"
+    checked: 2026-11-24
+    expect: ["power delivery"]
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart
+    title: "Troubleshooting Event ID 41 (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["Event ID 41", "power supply"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるゲームスタジオのテスト用 PC が、ベンチマークを開始するたびに警告なしで電源が落ちます。その後は正常に起動しますが、イベントログには「Kernel-Power 41: システムは正常にシャットダウンせずに再起動しました」と記録されています。先月、チームは同じケース内の従来の 450 W 電源ユニットを残したまま、はるかに高速な新しいグラフィックスカードを取り付けました。2 つ隣のデスクでは、一瞬の瞬断時にプリントサーバが再起動しました。電源ユニットの容量を計算して交換し、サーバ向けの保護対策を提案する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,48 +85,62 @@ PSU は絶対に分解しないでください。電源プラグを抜いた後�
 **スタジオ PC 用交換電源のサイズ選定:**
 
 ```text
-CPU maximum power:            125 W
-GPU board power:              320 W (vendor recommends a 750 W PSU)
-Board, RAM, SSDs, fans:       ~100 W
-Total estimate:               ~545 W
-With 30 percent headroom:     ~710 W -> choose 750 to 850 W, 80 PLUS Gold,
-                              with native 12V-2x6 or 2 x 8-pin PCIe cables
+CPU の最大消費電力:      125 W
+GPU ボードの消費電力:    320 W（メーカー推奨電源は 750 W）
+基板、RAM、SSD、ファン:  約 100 W
+合計の見積もり:          約 545 W
+30% の余裕を加えた場合:  約 710 W。750～850 W の 80 PLUS Gold 製品を選択
+                         純正の 12V-2x6 または 8 ピン PCIe ケーブル 2 本を使用
 ```
 
 **PSU の交換手順:**
 
 ```text
-1. Shut down, switch PSU off, unplug the cord; press power button to drain
-2. ESD strap on; photograph cable routing
-3. Disconnect 24-pin, CPU 8-pin, PCIe, SATA power
-4. Unscrew PSU from the case back, remove
-5. Fit new PSU, fan facing the correct direction for the case's vent
-6. Connect cables; use separate PCIe cables for each GPU input rather than one split cable
-7. Power on, run the benchmark, watch temperatures and stability
+1. シャットダウンし、電源ユニットのスイッチを切り、電源コードを抜いて手順書どおりに電源ボタンを押す
+2. ESD リストストラップを着用し、配線を撮影
+3. 24 ピン、CPU 用 8 ピン、PCIe、SATA の電源ケーブルを外す
+4. ケース背面の固定ねじを外して電源ユニットを取り出す
+5. ケースの通気口にファンを合わせ、新しい電源ユニットを取り付ける
+6. 対応が確認されたケーブルを使い、GPU の各入力に個別の PCIe 電源ケーブルを接続
+7. 起動してベンチマークを実行し、温度と安定性を確認
 ```
 
 交換後にイベントログを確認し、高負荷時に新たな Kernel-Power 41 イベントが記録されなければ修正は完了です。
 
 **プリントサーバの保護:** サーバとそのスイッチに見合う容量のラインインタラクティブ型 UPS を導入し、シャットダウンエージェントをインストールしてシャットダウンシーケンスをテストします。UPS のバッテリー設置日を記録しておきます。通常、バッテリーは数年ごとの交換が必要です。
 
+### 負荷時に電源が落ちる場合の診断
+
+Kernel-Power 41 は Windows が正常に終了しなかったことを記録します。再起動の結果を示すもので、PSU 故障の特定にはなりません。ここではベンチマーク中というタイミングと GPU 更新が電源供給を疑う手掛かりですが、温度保護、接続の緩み、別の故障でも同様の症状が起こります。イベント時刻、負荷、GPU 型番、PSU ラベル、コネクタ、温度を集めます。GPU ベンダーの推奨値と搭載 PSU の出力およびコネクタを比べます。アイドル時に安定しても負荷時の容量は証明されません。
+
+部品仕様からシステム全体の負荷を見積もります。例では CPU 125 W、GPU 320 W、その他約 100 W で合計約 545 W です。30% の余裕を加えると計画値は約 710 W となり、GPU ベンダーの 750 W 推奨を踏まえて適切な 750 から 850 W の PSU を選べます。推奨値には他の部品分も含まれます。注文前にフォームファクタと GPU 用の純正コネクタを確認します。ケーブル形状とワット数だけでは互換性を判断できません。
+
+交換後はその PSU 型番に付属または承認されたケーブルを使います。モジュラーケーブルは PSU 側の配線が共通とは限りません。コネクタを確実に差し、通常起動した後、問題が起きた負荷を再現して温度、安定性、イベント記録を確認します。一度起動しただけでは負荷時の問題は解決したと判断できません。
+
+プリントサーバーには、サーバーとスイッチに合うラインインタラクティブ UPS を用意し、シャットダウンエージェントを設定して停止手順をテストします。バッテリーの設置日を記録します。サージプロテクターは電圧サージを抑えますが停電時の稼働時間は提供しません。VA と W の負荷を確認し、必要なネットワーク機器も含め、計画時間内に停止と復旧を試します。レーザープリンタは定着器の大きな負荷があるため、PC 用 UPS 出力につながないでください。
+
+:::predict PC はアイドル時には動作し、ベンチマーク開始直後に再起動します。温度は正常で、新しい GPU には電源ソケットが 2 つありますが、PSU は分岐ケーブル 1 本で両方につないでいます。GPU ベンダーの推奨 PSU 容量は搭載品より大きい値です。最初に何を確認しますか？
+搭載 PSU の容量と承認済みコネクタ要件を GPU ベンダーの仕様と照合し、必要な純正配線を備えた適正容量の PSU を計画します。温度が正常なので過熱の可能性は低く、電源容量の不一致と分岐ケーブルが直接の証拠です。Kernel-Power 41 は症状の記録であり、部品の診断結果ではありません。
+:::
+
 ### PSU のテスト
 
 **PSU テスター**は 24 ピンやその他のコネクタに接続し、各レールが許容範囲内かどうかを表示します。**マルチメータ**を使えば個々の電圧を測定できます。現場で最も簡単なテストは代替機による切り分けです。正常動作が確認されている PSU を試してシステムが安定すれば、元の電源ユニットが原因でした。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **PSU を確認せずに GPU をアップグレードすること。** 高負荷時のシャットダウンが発生します。
 - **不足している PCIe コネクタを変換アダプタで補うこと。** ケーブルが過負荷になるおそれがあるため、適切なコネクタを備えた PSU を選んでください。
 - **修理目的で PSU を開けること。** コンデンサに致死的な電荷が残っている場合があります。
 - **レーザープリンタを UPS に接続すること。** 定着器（フューザ）の消費電流によって UPS が過負荷になるため、代わりにサージプロテクタを使用してください。
 - **UPS バッテリーの経年劣化を無視すること。** 古いバッテリーは最初の実際の停電時に機能しないことがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ワット数、コネクタ、フォームファクタ、効率、入力電圧に基づいて PSU を選定できるようにする。
 - 容量不足または故障した PSU の症状を見分けられるようにする。
 - 安全に PSU を交換し、適切なケーブルを接続できるようにする。
 - サージプロテクタ、ラインコンディショナ、UPS の各方式を比較し、冗長 PSU を理解する。
+:::
 
 ## まとめ
 

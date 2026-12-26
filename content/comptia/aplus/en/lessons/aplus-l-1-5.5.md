@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A field service company issues tablets and rugged phones to 60 technicians. This week the help desk logs: a tablet whose case no longer closes because the back is bulging, two phones that charge only when the cable is held at an angle, a laptop that runs very hot and shuts down on the user's lap, a phone with a cracked screen that registers phantom touches, and a phone dropped in a puddle. Mobile hardware faults combine safety risks, data risks and warranty rules, so the order of actions matters.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,64 @@ A company with many mobile devices benefits from a simple process: a pool of spa
 
 Note the outcome of each repair against the device's asset record, including the battery health percentage or the part replaced, so trends across the fleet become visible.
 
-## Common pitfalls
+### Triage by safety, then isolate the cause
 
+Do not treat every mobile-device ticket as an ordinary troubleshooting session. A bulging battery changes the priority: stop charging and using the device, avoid pressure on the case, and follow the organization's handling and vendor process. Arrange a spare so the technician can continue work without asking the user to keep a suspect device running. Record the visible condition and the action taken. A swollen battery should not be tested by charging it again to see whether it still works.
+
+For routine charging failures, keep the test controlled. Inspect the port with the device powered off, then try a known-good cable and suitable adapter. If one cable fails on several devices while another works, the cable is the likely shared cause. If known-good accessories fail on one phone and the connector is visibly damaged, the port or charging circuit needs service.
+
+:::predict In the field ticket, one phone charges normally with the spare cable, while the user's cable fails on two compatible phones. Which item should be replaced first, and what does this test tell you?
+Replace the user's cable first. The same cable fails across two devices, while the spare cable works on the reported phone. That comparison points to the shared cable rather than the phone port. Retest the original phone with the replacement cable and record whether charging remains stable without bending or holding the connector.
+:::
+
+Screen symptoms need their own separation. If touch problems began after a drop and the glass is cracked, phantom touches or dead areas support a display and digitizer repair. If the screen is physically intact, restart the device, remove a protector that may interfere, clean the surface, and check software updates before ordering a panel. For a laptop with a hot shutdown, compare the user's report with vent condition and workload. A blocked vent and dust support a cooling problem; a battery report showing reduced capacity is separate evidence that the battery may also need replacement.
+
+Liquid exposure requires restraint. Power the device off and do not connect a charger while moisture may remain. Record the exposure and visible condition, and follow the vendor's repair guidance. Before repair or replacement, confirm the managed backup state. After service, verify the original task, such as charging without an angle or registering touch across the screen.
+
+```oca-lab
+{
+  "id": "aplus-l-1-5-5-mobile-charge-triage",
+  "type": "branch",
+  "title": "Triage a mobile charging complaint",
+  "prompt": "Use the comparison evidence to choose the next repair action.",
+  "trademark": "Original troubleshooting exercise. USB-C is a trademark of USB Implementers Forum. OpenCert Academy is independent of USB-IF.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A phone charges with the spare cable. The user's cable fails on this phone and on a second compatible phone.",
+      "choices": [
+        {
+          "label": "Replace the user's cable and repeat the phone test.",
+          "verdict": "best",
+          "outcome": "A shared accessory is isolated.",
+          "explain": "The spare cable works on the reported phone, while the user's cable fails across devices. Retest after replacement."
+        },
+        {
+          "label": "Order a replacement phone immediately.",
+          "verdict": "avoid",
+          "outcome": "The fault may remain with the cable.",
+          "explain": "The phone accepted charge from the spare cable. The cross-device comparison points first to the shared accessory."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Charging or pressing a swollen battery.** Stop using it and isolate it.
 - **Using metal tools in charging ports.** They can short contacts.
 - **Drying wet devices with heat.** It can damage components and seals.
 - **Replacing a battery when an app is the drain.** Check battery usage by app first.
 - **Sending devices for repair without a backup** or without removing activation locks where required.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Troubleshoot poor battery health, swollen batteries, charging failures and overheating.
 - Diagnose broken screens, unresponsive touch and digitizer issues.
 - Handle liquid and physical damage safely.
 - Recognize port, button, speaker, camera and GPS faults.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A dental group opens a new branch with eight PCs. Each PC must join the company domain, map the shared "Patients" drive as P:, use the branch's static DNS servers, and connect to head office over VPN when staff work from home. One PC at reception must share a label printer with two others. On the first test, a PC cannot find the domain and another says "Windows cannot access \\fs01\patients". This lesson covers the client-side network settings behind these tasks.
+:::
 
 ## What you need to know
 
@@ -73,6 +73,20 @@ Windows Defender Firewall has separate settings per profile. Allow an app throug
 
 Share permissions apply only when the folder is reached over the network; NTFS permissions apply both locally and over the network. Share permissions are simple: Read, Change and Full Control. NTFS permissions are more detailed: Read, Read & execute, List folder contents, Write, Modify and Full Control, plus special permissions. A common, manageable design gives the share "Full Control" or "Change" to authenticated users and does the real control with NTFS groups, so there is one place to manage access. Permissions inherit from parent folders by default; breaking inheritance on many subfolders makes access hard to audit. Assign permissions to groups, not individual users, so a new hire needs only a group membership. When a user reports access denied, check the effective access on the folder's **Security > Advanced > Effective Access** tab, which shows the combined result of all groups.
 
+### Troubleshoot in layers before changing access
+
+When a PC cannot find a domain, begin with basic connectivity and name resolution. Check the adapter's address, gateway, and DNS servers, then query the domain name using the configured DNS. A public resolver can answer public names while knowing nothing about a private directory. Do not change several values at once: correct the internal DNS path, renew or validate the address if needed, and repeat the lookup before attempting a join. If name resolution works but the join fails, check time, credentials, permissions, and whether the computer account already exists.
+
+A successful ping is not proof that a file share is reachable, and a failed ping does not always prove that SMB is down. Check the name and route, then test the required service port and attempt the share with the user's approved identity. If the SMB connection succeeds but Windows reports access denied, investigate the user or group membership and both share and NTFS permissions. Do not open the firewall or grant Full Control as a first response. Change only the permission layer that blocks the intended task and verify effective access.
+
+Mapped-drive failures can also come from stale credentials or a drive letter already in use. Record the exact UNC path, account context, error, and whether the user is on-site or connected over VPN. A mapping made under an administrator account may not appear in the user's session. Remove only the conflicting mapping or saved credential identified during diagnosis, then reconnect as the intended user. Test access to the actual folder, not only whether the drive letter appears.
+
+### Set network profiles and remote access deliberately
+
+A Public profile is a safer default for untrusted networks, while Private is appropriate only for a trusted location where the organization permits discovery or sharing. Do not change a profile merely to make a connection work. Confirm the network identity and apply the organization's intended policy. DomainAuthenticated is detected when Windows can recognize the domain network; it is not a profile to force manually to repair DNS.
+
+A VPN can provide a route to internal resources, but its connection status alone does not confirm that DNS, authorization, or the target service works. Check the VPN client state, assigned routes and DNS behavior using approved diagnostics, then test the specific internal name and service. Proxy settings affect web requests and may not apply to every application. Avoid disabling a proxy or firewall to work around one failure; compare a known working path and make a scoped, approved change. Record the old and new values so the change can be reversed.
+
 ## How it works in practice
 
 **PC cannot find the domain.**
@@ -116,20 +130,72 @@ If it shows Public on the office network, the PC cannot reach a domain controlle
 
 Record each PC's join date, IP settings and mapped drives in the branch documentation.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "aplus-l-2-1-6-network-triage",
+  "type": "branch",
+  "title": "ネットワーク接続の証拠から切り分ける",
+  "prompt": "2つのチケットを順に診断し、証拠に合う次の対応を選んでください。",
+  "start": "domain",
+  "nodes": {
+    "domain": {
+      "prompt": "PCはドメインに参加できません。`ipconfig /all`ではDNSサーバーが`8.8.8.8`で、`nslookup dental.local`は`Non-existent domain`を返します。最初に何を確認しますか？",
+      "choices": [
+        {
+          "label": "DHCPオプションまたはアダプター設定を確認し、分院の承認済み内部DNSを設定してから名前解決を再テストします。",
+          "next": "share",
+          "verdict": "best",
+          "outcome": "ドメインの名前解決経路を修正",
+          "explain": "公開DNSはインターネット上の名前を解決できても、社内ドメインを知らない場合があります。ドメイン参加前に内部DNSへ到達できることを確認します。"
+        },
+        {
+          "label": "ドメイン参加を何度も再試行し、ファイアウォールで全受信通信を許可します。",
+          "verdict": "avoid",
+          "outcome": "原因を切り分けずに広い変更を加える",
+          "explain": "表示された証拠は名前解決の失敗を示しており、全受信通信の許可は不要で危険な範囲まで広げます。まず内部DNSを修正して照会をやり直します。"
+        }
+      ]
+    },
+    "share": {
+      "prompt": "`fs01`は名前解決でき、`Test-NetConnection fs01 -Port 445`は`TcpTestSucceeded : True`です。しかし`net use P: \\\\fs01\\patients`は`System error 5: Access is denied`を返します。次に何を調べますか？",
+      "choices": [
+        {
+          "label": "利用者の承認済みアカウントとグループ所属を確認し、共有権限とNTFS権限の両方で有効アクセスを調べます。",
+          "verdict": "best",
+          "outcome": "到達性ではなくアクセス権を調査",
+          "explain": "名前解決とSMBポートの到達性は確認できています。アクセス拒否はユーザーまたはアクセス権の確認を促します。必要な作業を許可する範囲だけを修正し、同じユーザーで再テストします。"
+        },
+        {
+          "label": "共有と全サブネット間の通信を許可するためファイアウォールを無効にします。",
+          "verdict": "avoid",
+          "outcome": "証拠なしにセキュリティ制御を外す",
+          "explain": "SMBポートに到達できているため、ファイアウォール無効化は証拠に基づかず、範囲が広すぎます。共有とNTFSのアクセス権を調べてください。"
+        }
+      ]
+    }
+  },
+  "trademark": "例示的なネットワークトラブルシューティング演習。WindowsはMicrosoft Corporationの商標です。OpenCert AcademyはMicrosoftと提携または推奨関係にありません。"
+}
+```
 
+:::warning Common pitfalls
 - **Public DNS on domain clients.** Domain join and sign-in fail; use internal DNS.
 - **Public network profile in the office.** Sharing and discovery stop working.
 - **Share permissions and NTFS permissions out of step.** Users get less access than expected.
 - **Mapping drives with a user's saved credentials** for another account. Clear with `net use * /delete` and map again.
 - **Sharing printers from a user's PC.** It goes offline whenever that PC sleeps.
+:::
 
-## Exam focus
+:::predict The PC resolves `fs01` and `Test-NetConnection fs01 -Port 445` returns `TcpTestSucceeded : True`. Mapping `\\fs01\patients` returns `System error 5: Access is denied`. Should you change DNS or open port 445 in the firewall?
+No. Name resolution works and the SMB service port is reachable. Check the user's approved account, group membership, and both share and NTFS permissions. Correct only the permission that blocks the intended access, then test the share again as that user. The evidence does not justify a broader firewall change.
+:::
 
+:::exam-lens Exam focus
 - Join a PC to a domain or workgroup and know the requirements.
 - Share files and printers and map network drives.
 - Configure IP addressing, DNS, gateways, network profiles, proxy, VPN and metered connections.
 - Allow applications through the Windows firewall.
+:::
 
 ## Summary
 

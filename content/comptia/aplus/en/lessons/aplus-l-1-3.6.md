@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical practice leases a new multifunction printer (MFP) for the reception area. It prints, copies, scans to email and to a shared folder, and faxes referrals. The practice manager wants every staff member to print from their PCs, patient documents to stay in the tray only until the right person collects them, and scans to go straight into the patient records folder. The old printer was a USB device attached to one PC, which had to stay on for others to print.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,82 @@ Record the device serial number, IP address, driver version and lease end date. 
 
 After deployment, ask two or three staff members to test every function from their own PCs and phones, and keep the test results with the device record so the next technician knows what was working on day one.
 
-## Common pitfalls
+### Diagnose a scan or print failure
 
+Separate the printer's network path, queue, and destination workflow. Record the client, queue, time, exact error and whether other clients can submit jobs. If all fail, check device address and status; if one fails, compare its connection, driver and permissions. A successful ping does not prove that the queue accepts the job or that tray and paper settings match.
+
+For the practice's scan-to-folder request, verify the destination path and service account using the MFP's own status or test result. Confirm that the account is limited to the intended folder and that the share and file permissions permit the required write operation. Do not solve an authentication error by putting a domain administrator credential into the device. If a scan reaches the share but is not visible in the expected patient folder, compare the configured path with the folder staff actually use and capture the file name and time. The diagnosis must follow the document's path end to end.
+
+For scan-to-email, record the SMTP host, port, TLS setting, authentication mode and device error. A laptop test does not prove the MFP can authenticate. Confirm the service accepts the submission method and the device clock and credentials are current. If the server accepts the message but it is not delivered, inspect mail-side status instead of changing printer networking.
+
+Test secure release with a non-sensitive page. Confirm the job is held, the intended user can release it, and another user cannot. Check queue configuration as well as panel behavior. Record queue, user, result and time without patient content.
+
+:::predict The MFP reports `Scan completed`, but the file is absent from the patient share. Its configured destination is `\\fs01\scans\patients\incoming`; the MFP test shows authentication success, while the test account can create a file in `\\fs01\scans\patients`. What is the next useful check?
+Compare the configured subfolder path and effective write access to `incoming` with the actual destination expected by staff. Authentication to the share root does not prove access to a nested folder. Use a harmless test file and confirm where it lands before adjusting permissions broadly.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-1-3-6-mfp-triage",
+  "type": "branch",
+  "title": "Trace the missing scan",
+  "prompt": "Follow evidence from the MFP to the intended folder before changing permissions.",
+  "trademark": "Original troubleshooting exercise. Windows is a trademark of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "submit",
+  "nodes": {
+    "submit": {
+      "prompt": "A test scan says completed. The MFP log shows authentication succeeded to \\\\fs01\\scans\\patients, but no file appears in incoming.",
+      "choices": [
+        {
+          "label": "Check the configured subfolder and test a harmless file there.",
+          "verdict": "best",
+          "outcome": "The failure boundary is narrowed to the requested folder.",
+          "explain": "Share-level authentication does not establish that the nested destination is correct or writable.",
+          "next": "result"
+        },
+        {
+          "label": "Replace the MFP network cable immediately.",
+          "verdict": "avoid",
+          "outcome": "The existing evidence is not explained.",
+          "explain": "The device has reached the share and authenticated. Check the folder path and write operation first."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "A harmless test file appears in an adjacent folder, not incoming.",
+      "choices": [
+        {
+          "label": "Correct the destination to the approved folder and repeat the test.",
+          "verdict": "best",
+          "outcome": "The test now checks the intended delivery path.",
+          "explain": "Verify the actual folder and access scope, then have staff confirm the file is visible where expected."
+        },
+        {
+          "label": "Grant the service account full control over the file server.",
+          "verdict": "avoid",
+          "outcome": "The permission change is broader than the evidence supports.",
+          "explain": "A path mismatch does not justify expanding the account's privileges."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Leaving printers on DHCP without a reservation.** Clients lose them after a lease change.
 - **Using a domain admin account for scan to folder.** Use a dedicated account with write access to one share only.
 - **Mismatched drivers.** A 32-bit driver will not load on 64-bit Windows; vendor-specific drivers for each model complicate updates.
 - **Default passwords and open protocols.** Printers are common footholds for attackers.
 - **Forgetting the hard drive at lease end.** Copies of documents can leave the building.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Install and connect printers over USB, Ethernet and wireless, and share them with a print server or cloud print.
 - Choose and update drivers (PCL, PostScript, 64-bit).
 - Configure device settings: duplex, trays, quality, orientation, scan destinations.
 - Secure printers: authentication, secure release, audit logs, firmware and protocols.
+:::
 
 ## Summary
 

@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-5.3
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.3]
 lang: ja
 title: "ストレージドライブと RAID アレイのトラブルシューティング"
 summary: "認識されないドライブ、起動デバイスエラー、低速または異音を発するドライブ、S.M.A.R.T. 警告、データ消失、デグレード状態の RAID アレイを診断し、安全に復旧する方法を解説します。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/chkdsk
+    title: "chkdsk (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["chkdsk"]
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/storage-spaces/overview
+    title: "Storage Spaces overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["storage spaces"]
+  - url: https://www.man7.org/linux/man-pages/man8/lsblk.8.html
+    title: "lsblk(8) Linux manual page"
+    checked: 2026-11-24
+    expect: ["lsblk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 週末の停電後、ある建築家のデスクトップ PC に「No bootable device found」と表示されました。オフィスの NAS からは RAID 5 アレイが「degraded（縮退）」になったというアラートメールが届きました。さらに別のユーザーからは、ノート PC が非常に遅くなり、タスクマネージャーでディスク使用率が 100 パーセントに張り付き、かすかなカチカチ音が聞こえるという苦情が入りました。ストレージ障害はデータ消失のリスクを伴うため、修復内容と同じくらい作業の順番が重要になります。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,20 +78,20 @@ summary: "認識されないドライブ、起動デバイスエラー、低速�
 **デスクトップ PC: 「No bootable device」。**
 
 ```text
-1. Enter firmware: is the SSD listed? -> yes, but boot order shows USB first and
-   boot mode changed to Legacy after the power cut reset settings (CMOS battery weak)
-2. Set boot mode UEFI, SSD first, save -> Windows boots
-3. Replace CMOS battery; record settings in the ticket
+1. ファームウェアを開き、SSD が一覧にあるか確認する。表示されているが、起動順序では USB が先になっている。
+   停電で設定がリセットされた後、起動モードが Legacy に変わっている（CMOS 電池が弱い）
+2. 起動モードを UEFI にし、SSD を先頭にして保存する。Windows が起動する
+3. CMOS 電池を交換し、設定をチケットに記録する
 ```
 
 **NAS: デグレード状態の RAID 5。**
 
 ```text
-1. Dashboard: drive 3 status "Failed", array "Degraded"
-2. Confirm last night's backup completed
-3. Order identical-capacity NAS-rated drive; hot-swap drive 3
-4. Rebuild starts: estimated 14 hours; avoid heavy jobs; watch for errors
-5. Check S.M.A.R.T. of the other drives; plan replacement if any show warnings
+1. ダッシュボードでドライブ 3 の状態が "Failed"、アレイが "Degraded" と表示されている
+2. 昨夜のバックアップが完了したことを確認する
+3. 同容量で NAS 向けのドライブを注文し、ドライブ 3 をホットスワップする
+4. リビルド開始。推定 14 時間。重い処理を避け、エラーを監視する
+5. 他のドライブの S.M.A.R.T. を確認し、警告があれば交換を計画する
 ```
 
 **ノート PC: 低速でカチカチ音がする。**
@@ -82,7 +102,7 @@ FriendlyName   MediaType HealthStatus
 ST1000LM035    HDD       Warning
 ```
 
-直ちにユーザープロファイルをファイルサーバへバックアップします。HDD を SSD に交換し、標準イメージから OS を復元してデータを書き戻します。寿命が尽きかけているドライブに負荷をかけるため、最初に `chkdsk /r` を実行してはいけません。
+ディスクからさらに読み取る前に、検証済みバックアップがあるか確認します。重要データの唯一のコピーがこのディスクにある場合は作業を止め、復旧チームに相談します。ガリガリ音がする場合は電源を切ります。機械故障が疑われるディスクでは、再起動を繰り返したり `chkdsk /r` のような長時間スキャンを実行したりしないでください。承認された復旧の後、ドライブを交換して OS とファイルを復元し、ユーザーと一緒にファイルを確認します。
 
 Linux システムでは、`lsblk` でカーネルが認識しているディスクとパーティションを確認でき、`dmesg` で故障しつつあるドライブの I/O エラーを確認できます。
 
@@ -92,20 +112,32 @@ Linux システムでは、`lsblk` でカーネルが認識しているディス
 
 すべてのストレージ修理の後は、そのシステムのバックアップジョブが当日の夜に正常完了することを確認してください。ドライブ交換、アレイのリビルド、OS の再インストールによって、気づかないうちにバックアップエージェントが壊れたり保護対象パスが変わったりすることがあり、次の障害時に気づいたのでは手遅れになります。
 
-## よくある落とし穴
+### ストレージの証拠を文脈に沿って読む
 
+ツールごとに答えられる質問は異なります。ファームウェアでの検出は、OS 起動前にデバイスが見えるかを示します。ディスクの管理や `Get-PhysicalDisk` は、起動後に Windows が何を認識したかを示します。Linux の `lsblk` はブロックデバイスとパーティションを一覧表示し、カーネルメッセージは I/O エラーを示すことがあります。どれも単独ではユーザーファイルの完全性やバックアップからの復元可能性を確認できません。ディスクが見えないのか、使えるボリュームがない状態で見えるのか、認識されているが異常なのか、ディスクは正常で起動構成だけが誤っているのかを明確にします。
+
+:::predict ノート PC では HDD のクリック音が聞こえ、正常性状態は `Warning` です。最初の対応として安全なのは、`chkdsk /r` を実行することですか。それとも読み取り可能なユーザーデータを保護してドライブ交換を計画することですか。
+読み取り可能なデータを保護し、交換を計画します。音と警告の両方が、デバイスの故障が迫っていることを示します。修復スキャンは機械故障中のディスクに多くの読み取り負荷をかける可能性があり、バックアップの代わりにはなりません。交換と復元の後、必要なファイルをユーザーが開けることと、予定されたバックアップが成功することを確認します。
+:::
+
+デグレード状態の RAID アレイでは、ドライブに触れる前にベイ番号を確認します。管理画面の表示を物理インジケーターや、可能であればシリアル番号と照合します。誤って取り外すと、稼働中のアレイが許容障害数を超えるおそれがあります。直近のバックアップを確認し、特定した故障メンバーだけを交換して、リビルド完了まで監視します。完了予定時刻は完了の証拠ではありません。通常の負荷に戻す前に、アレイが正常状態と表示されることを確認します。
+
+チケットには確認したバックアップセットと時刻、対象ドライブまたはベイ、修理後の状態を記載します。RAID はメンバー障害後もサービスを継続できる場合がありますが、誤削除やランサムウェアの前の状態を保持しません。バックアップには、独立して確認された復元手順が必要です。
+
+:::warning よくある落とし穴
 - **バックアップ前に修復ツールを実行すること。** 修復処理が故障しかけたドライブにとどめを刺すことがあります。
 - **RAID ドライブを容量の小さいモデルや非互換モデルと交換すること。** リビルドに失敗します。
 - **デグレード状態のアレイから誤ったドライブを引き抜くこと。** デグレード状態から完全な障害（フェイル）に陥ります。ベイ番号と LED を必ず確認してください。
 - **S.M.A.R.T. 警告を無視すること。** 故障の早期警告です。
 - **RAID が誤削除やランサムウェアから守ってくれると思い込むこと。** RAID はそれらを防げません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 起動デバイスエラー、認識されないドライブ、異音、低速動作、S.M.A.R.T. 警告を診断できるようにする。
 - `chkdsk`、復旧ツール、ファームウェア設定を適切に使い分ける。
 - デグレード状態とフェイル状態の RAID を認識し、故障ドライブを安全に交換する。
 - 修復を試みる前にデータを保護する。
+:::
 
 ## まとめ
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Three PCs come to the bench in one morning. The first shows no lights and no fans. The second powers on, its fans spin at full speed, but the screen stays black and the board emits three long beeps. The third boots into Windows but restarts several times a day with a blue screen, and it feels hot near the exhaust. Each needs a different diagnostic path through power, memory, CPU and motherboard faults.
+:::
 
 ## What you need to know
 
@@ -113,20 +113,30 @@ When a PC restarts without warning, Windows logs **Kernel-Power event 41** in th
 
 Whatever the cause, close the ticket with the evidence: the code you saw, the part you replaced, and the result of a load test or overnight memory test after the repair.
 
-## Common pitfalls
+### Separate a symptom from a component
 
+Treat the first visible clue as a direction for the next test, not as a verdict. A DRAM light that remains lit after a memory change makes memory or its seating worth checking. It does not prove that the module itself is defective. Reseat it with power disconnected, use the board manual for the supported slot, and compare modules one at a time. If the same module fails in more than one supported slot while another module starts the machine, the evidence is stronger for a bad module. If every module fails in one slot but works elsewhere, investigate the slot or board.
+
+:::predict Given the evidence above, which observation most strongly supports replacing the second RAM module: the three-beep pattern alone, or the repeatable result that module two fails while module one boots in the same supported slot?
+The repeatable comparison supports the replacement. The beep pattern identifies a memory-related POST failure, but it does not name a particular module. Testing each module under the same slot and configuration narrows the cause. Record the board's documented beep meaning and the individual test results before replacing parts.
+:::
+
+After the repair, repeat the condition that exposed the fault. A machine that boots once after reseating memory has not yet demonstrated stable operation. Run the planned diagnostic or workload and compare before and after evidence.
+
+:::warning Common pitfalls
 - **Ignoring the codes.** Beeps and LEDs point straight at the failing area.
 - **Replacing the motherboard first.** It is the most expensive and slowest part to swap; test PSU and memory first.
 - **Blowing compressed air without holding the fan.** An overspinning fan can generate current or break.
 - **Forgetting the CMOS battery** when the clock resets and settings are lost.
 - **Running a PC with swollen capacitors or a burning smell.** Stop and replace the part.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagnose no power, no POST, beeps, LED codes and POST card codes.
 - Identify overheating, failing fans, bad RAM, failing PSU and dead CMOS battery from symptoms.
 - Use memory diagnostics and stop codes to find causes of blue screens.
 - Apply substitution with known-good parts.
+:::
 
 ## Summary
 

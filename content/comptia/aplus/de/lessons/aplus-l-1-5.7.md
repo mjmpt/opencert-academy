@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-5.7
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.7]
 lang: de
 title: "Fehlerbehebung in kabelgebundenen und drahtlosen Netzwerken"
 summary: "So diagnostizieren Sie fehlende oder eingeschränkte Konnektivität, langsame Geschwindigkeiten, sporadische Verbindungsabbrüche, IP-Konflikte, Port Flapping, hohe Latenz und Probleme mit der WLAN-Abdeckung mithilfe eines schichtweisen Ansatzes und Standardtools."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+    title: "ipconfig (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["ipconfig"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/pathping
+    title: "pathping (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["pathping"]
+  - url: https://www.ieee802.org/11/
+    title: "IEEE 802.11 Wireless LAN Working Group"
+    checked: 2026-11-24
+    expect: ["802.11"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 In einem Callcenter gibt es drei Netzwerktickets. Eine Reihe von sechs PCs hat keinen Netzwerkzugang mehr, nachdem Reinigungskräfte über Nacht Schreibtische verschoben haben. Der Laptop einer Teamleitung meldet im WLAN „Kein Internet, gesichert“ und hat eine Adresse, die mit 169.254 beginnt. Außerdem beschweren sich Mitarbeitende auf der gesamten Fläche, dass Gespräche jeden Nachmittag abbrechen. Netzwerkprobleme fühlen sich für Benutzende oft gleich an („das Internet geht nicht“), daher benötigen Sie ein strukturiertes Vorgehen, um Verkabelungs-, Adressierungs-, WLAN- und Kapazitätsprobleme voneinander zu trennen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -112,20 +132,34 @@ Der Paketverlust beginnt außerhalb des Büros am Übergabepunkt des ISP währen
 
 Bitten Sie vor dem Schließen des Tickets eine betroffene Person, die ursprüngliche Aufgabe zu testen, etwa einen Anruf oder eine Dateikopie, und dokumentieren Sie das Ergebnis. So stellen Sie sicher, dass die Lösung aus Sicht der Benutzenden funktioniert und nicht nur bei Ihrem eigenen Test.
 
-## Häufige Fehler
+### Betroffene und funktionierende Clients vergleichen
 
+Vergleichen Sie den betroffenen Client mit einem Gerät in der Nähe, das noch funktioniert. Prüfen Sie, ob beide dieselbe SSID oder dasselbe kabelgebundene VLAN verwenden, eine erwartete Adresse haben und denselben Dienst erreichen. Ein starkes WLAN-Signal bei einer Adresse mit dem Anfang `169.254` zeigt, dass die Funkverbindung bestehen kann, während die Adresszuweisung fehlgeschlagen ist. Vergleichen Sie einen weiteren Client und prüfen Sie DHCP-Nachweise, bevor Sie dem Laptop eine statische Adresse zuweisen.
+
+Mit Netzwerkwerkzeugen können Sie die Fehlergrenze ermitteln. `ipconfig /all` zeigt lokale Adressen und konfigurierte Server. Ein Ping an das Gateway prüft die lokale Erreichbarkeit, sofern das Gateway antwortet. `nslookup` testet die Namensauflösung, während `pathping` zeigen kann, an welcher Stelle einer Route Paketverlust auftritt. Ein Gerät kann Diagnoseverkehr filtern. Eine ausbleibende Ping-Antwort allein beweist daher nicht, dass ein Dienst ausgefallen ist. Testen Sie die Anwendung und dokumentieren Sie Quelle, Ziel und Zeitpunkt.
+
+:::predict Der betroffene Laptop hat ein starkes WLAN-Signal und die Adresse `169.254.87.12`. Zwei andere Laptops mit derselben SSID haben normale Adressen und können im Web surfen. Welche Nachweise sollten Sie prüfen, bevor Sie WLAN-Einstellungen ändern?
+Prüfen Sie den DHCP-Austausch des betroffenen Clients sowie Nachweise zu Bereich und Leases für diese SSID. Das Signal und die funktionierenden Vergleichsgeräte machen einen allgemeinen Funkausfall weniger wahrscheinlich. Die selbst zugewiesene Adresse zeigt, dass der Client keine normale Lease erhalten hat. Prüfen Sie, ob die DHCP-Anfrage den Server erreicht hat und ob im Bereich noch Adressen verfügbar waren, bevor Sie AP-Einstellungen ändern.
+:::
+
+Bei sporadischen Sprachproblemen sind zeitlich korrelierte Nachweise nötig. Notieren Sie, wann Gespräche schlechter werden, welche Benutzer oder Access Points betroffen sind, und vergleichen Sie die AP-Auslastung mit den Meldungen. Beginnt der Verlust hinter dem Büro-Gateway, bewahren Sie Routentests samt Zeitstempeln für den ISP auf. Ist ein AP ungewöhnlich stark ausgelastet, prüfen Sie Abdeckung und Verteilung der Clients. QoS kann Datenverkehr auf einem verwalteten Pfad priorisieren, schafft aber keine Bandbreite und repariert keine Verbindung außerhalb des Standorts.
+
+Schließen Sie Netzwerktickets mit einer Bestätigung des Benutzers. Eine Link-LED, eine erneuerte Adresse oder ein erfolgreicher Gateway-Ping sind Zwischennachweise. Bitten Sie die betroffene Person, die fehlgeschlagene Aufgabe erneut zu testen, etwa die Verbindung mit dem Firmennetz oder einen Sprachanruf. Dokumentieren Sie Adresse, Standort und Zeitpunkt vor und nach der Maßnahme sowie Änderungen an gemeinsam genutzter Konfiguration.
+
+:::warning Häufige Fehler
 - **Bei den Einstellungen beginnen, obwohl das Kabel ausgesteckt ist.** Prüfen Sie zuerst die Link-LEDs.
 - **Statische IPs vergeben, um APIPA zu „beheben“.** Beheben Sie stattdessen das DHCP-Problem, sonst erzeugen Sie später IP-Konflikte.
 - **Dem WLAN die Schuld für ISP-Probleme geben.** Nutzen Sie `pathping` oder `tracert`, um zu sehen, wo der Verlust beginnt.
 - **Tageszeitabhängige Muster ignorieren.** Probleme nur am Nachmittag weisen auf Überlastung hin.
 - **Dokumentation nicht aktualisieren**, nachdem Ports neu gepatcht wurden.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Diagnostizieren Sie fehlende Konnektivität, eingeschränkte Konnektivität, sporadische Konnektivität, langsame Geschwindigkeiten und hohe Latenz.
 - Erkennen Sie APIPA, IP-Konflikte, Port Flapping, Jitter und Probleme mit der WLAN-Abdeckung.
 - Setzen Sie `ipconfig`, `ping`, `tracert`, `pathping`, `nslookup` und WLAN-Werkzeuge in logischer Reihenfolge ein.
 - Empfehlen Sie Maßnahmen wie Reservierungen, QoS, AP-Platzierung und Kabeltausch.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-5.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.2]
 lang: de
 title: "Fehlerbehebung bei Mainboards, RAM, CPU und Stromversorgung"
 summary: "Wie Sie PCs diagnostizieren, die sich nicht einschalten lassen, den POST nicht bestehen, überhitzen, neu starten oder Bluescreens anzeigen, mithilfe von Signal- und LED-Codes, POST-Karten, Temperaturprüfungen, Speichertests und Komponententausch."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-or-blue-screen-error-troubleshooting
+    title: "Advanced troubleshooting for stop or blue screen errors (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["stop error"]
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2
+    title: "Bug check code reference (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["bug check"]
+  - url: https://csrc.nist.gov/glossary/term/uninterruptible_power_supply
+    title: "Uninterruptible power supply (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["uninterruptible power supply"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 An einem Vormittag landen drei PCs auf der Werkbank. Beim ersten leuchten weder LEDs noch drehen sich Lüfter. Der zweite schaltet sich ein, seine Lüfter laufen auf voller Drehzahl, doch der Bildschirm bleibt schwarz und das Board gibt drei lange Signaltöne aus. Der dritte startet bis Windows, führt aber mehrmals am Tag mit einem Bluescreen einen Neustart durch und fühlt sich am Luftauslass heiß an. Jeder Fall erfordert einen eigenen Diagnosepfad durch Stromversorgung, Arbeitsspeicher, CPU und Mainboard.
+:::
 
 ## Was Sie wissen müssen
 
@@ -93,20 +113,30 @@ Wenn ein PC ohne Vorwarnung neu startet, protokolliert Windows nach dem nächste
 
 Unabhängig von der Ursache schließen Sie das Ticket mit Nachweisen: dem beobachteten Code, dem ersetzten Teil und dem Ergebnis eines Lasttests oder Speichertests über Nacht nach der Reparatur.
 
-## Häufige Fehler
+### Ein Symptom von einem Bauteil unterscheiden
 
+Behandeln Sie den ersten sichtbaren Hinweis als Anhaltspunkt für den nächsten Test, nicht als abschließende Diagnose. Eine DRAM-LED, die nach einem Speichertausch weiterleuchtet, macht den Arbeitsspeicher oder seinen Sitz prüfenswert. Sie beweist nicht, dass das Modul selbst defekt ist. Setzen Sie es bei getrennter Stromversorgung neu ein, verwenden Sie den laut Boardhandbuch unterstützten Steckplatz und vergleichen Sie die Module einzeln. Fällt dasselbe Modul in mehreren unterstützten Steckplätzen aus, während ein anderes Modul den Rechner startet, spricht das stärker für ein defektes Modul. Fallen alle Module in einem Steckplatz aus, funktionieren aber in anderen, prüfen Sie den Steckplatz oder das Board.
+
+:::predict Welche Beobachtung spricht am stärksten dafür, das zweite RAM-Modul zu ersetzen: allein das Muster aus drei Signaltönen oder das wiederholbare Ergebnis, dass Modul zwei ausfällt, während Modul eins im selben unterstützten Steckplatz startet?
+Der wiederholte Vergleich spricht für den Austausch. Das Signaltonmuster weist auf einen speicherbezogenen POST-Fehler hin, nennt aber kein bestimmtes Modul. Wenn Sie jedes Modul im selben Steckplatz und mit derselben Konfiguration testen, grenzen Sie die Ursache ein. Notieren Sie die dokumentierte Bedeutung der Signaltöne des Boards und die einzelnen Testergebnisse, bevor Sie Teile ersetzen.
+:::
+
+Prüfen Sie nach der Reparatur erneut unter den Bedingungen, unter denen der Fehler auftrat. Ein Rechner, der nach dem Neueinsetzen des Speichers einmal startet, läuft damit noch nicht nachweislich stabil. Führen Sie die geplante Diagnose oder Arbeitslast aus und vergleichen Sie die Nachweise vor und nach der Reparatur.
+
+:::warning Häufige Fehler
 - **Die Codes ignorieren.** Signaltöne und LEDs weisen direkt auf den fehlerhaften Bereich hin.
 - **Zuerst das Mainboard tauschen.** Es ist das teuerste und zeitaufwendigste Teil; testen Sie zuerst Netzteil und Arbeitsspeicher.
 - **Mit Druckluft ausblasen, ohne den Lüfter festzuhalten.** Ein überdrehender Lüfter kann Spannung erzeugen oder beschädigt werden.
 - **Die CMOS-Batterie vergessen**, wenn sich Uhrzeit zurücksetzt und Einstellungen verloren gehen.
 - **Einen PC mit aufgeblähten Kondensatoren oder verbranntem Geruch weiterbetreiben.** Schalten Sie ihn ab und ersetzen Sie das Teil.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Diagnostizieren Sie fehlende Stromversorgung, fehlenden POST, Signaltöne, LED-Codes und POST-Karten-Codes.
 - Erkennen Sie Überhitzung, defekte Lüfter, fehlerhaften RAM, ein ausfallendes Netzteil und eine leere CMOS-Batterie anhand der Symptome.
 - Nutzen Sie Speicherdiagnosen und Stoppcodes, um Ursachen von Bluescreens zu finden.
 - Wenden Sie den Austausch mit bekanntermaßen funktionierenden Teilen an.
+:::
 
 ## Zusammenfassung
 

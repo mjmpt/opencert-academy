@@ -20,15 +20,19 @@ sources:
     title: "CompTIA A+ Core 1 (V15) exam page"
     checked: 2026-11-24
     expect: ["220-1201"]
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/event-id-41-restart
+    title: "Troubleshooting Event ID 41 (Microsoft Learn)"
+    checked: 2026-12-26
+    expect: ["Event ID 41", "power supply"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A games studio's test PC shuts off without warning whenever a benchmark starts. It boots normally afterward, and event logs show "Kernel-Power 41: the system has rebooted without cleanly shutting down first". Last month the team installed a new, much faster graphics card in the same case, keeping the original 450 W power supply. Two desks away, a print server rebooted during a brief power flicker. You need to size and replace the power supply and recommend protection for the server.
+:::
 
 ## What you need to know
 
@@ -105,24 +109,38 @@ Check the event log afterward: no new Kernel-Power 41 events during load means t
 
 **Protect the print server:** a line-interactive UPS sized for the server and its switch, with the shutdown agent installed and a test of the shutdown sequence. Record the UPS battery install date; batteries usually need replacing every few years.
 
+### Diagnose the load-related shutdown
+
+Kernel-Power 41 records that Windows did not shut down cleanly. It describes the restart outcome; by itself it does not identify a failed PSU. Here, the timing during a benchmark and the recent GPU change make power delivery a strong lead, but thermal shutdown, a loose connection or another fault can produce similar symptoms. Gather event time, workload, GPU model, PSU label, connectors and temperature evidence. Compare the GPU vendor recommendation with installed output and connectors; idle stability does not establish capacity under load.
+
+Estimate the complete system load from component specifications. The example's 125 W CPU, 320 W GPU and approximately 100 W remainder total about 545 W. Thirty percent headroom brings the planning figure close to 710 W, and the GPU vendor's 750 W recommendation supports choosing a suitable 750 to 850 W unit. The vendor recommendation already accounts for the rest of the system. Verify the unit's form factor and native GPU connectors before ordering. Cable shape and wattage alone do not prove compatibility.
+
+After replacement, use cables supplied or approved for that PSU model; modular cables are not universal at the PSU end. Confirm connectors are seated, boot normally, then repeat the failing workload while observing temperatures, stability and event records. One successful boot does not close a load-related fault.
+
+For the print server, a surge protector limits spikes but provides no outage runtime. A configured and tested UPS can support orderly shutdown. Check load in VA and watts, include necessary network equipment, and test shutdown and recovery in a planned window. Keep the laser printer off computer UPS outlets because its fuser can impose a heavy load.
+
+:::predict The PC stays on at idle and restarts as soon as the benchmark starts. Temperatures stay normal, the new GPU has two power sockets, and the PSU uses one split cable for both. The GPU vendor lists a higher PSU capacity than the installed unit. What should be checked first?
+Compare the installed PSU's capacity and approved connector requirements with the GPU vendor's specification, then plan a correctly sized unit with the required native cabling. Normal temperatures make overheating less likely, while the power mismatch and shared split cable are direct evidence. Kernel-Power 41 remains a symptom record, not a component diagnosis.
+:::
+
 ### Testing a PSU
 
-A **PSU tester** plugs into the 24-pin and other connectors and shows whether each rail is within tolerance. A **multimeter** can check individual voltages. The simplest field test is substitution: try a known-good PSU. If the system is stable with the replacement, the original unit was the problem.
+A **PSU tester** plugs into the 24-pin and other connectors and shows whether each rail is within tolerance. A **multimeter** can check individual voltages. The simplest field test is substitution: try a known-good PSU. If the same workload now runs reliably, the original supply or its cabling becomes a likely cause. Keep the enclosure sealed. Follow the service procedure and leave electrical measurements to qualified staff.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Upgrading the GPU without checking the PSU.** Load-triggered shutdowns follow.
 - **Using adapters to create missing PCIe connectors.** They can overload cables; get a PSU with the right connectors.
 - **Opening a PSU to repair it.** Capacitors can hold a lethal charge.
 - **Plugging a laser printer into a UPS.** The fuser's current draw can overload the UPS; use a surge protector instead.
 - **Ignoring UPS battery age.** An old battery may fail during the first real outage.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a PSU by wattage, connectors, form factor, efficiency and input voltage.
 - Recognize symptoms of an undersized or failing PSU.
 - Replace a PSU safely and connect the right cables.
 - Compare surge protectors, line conditioners and UPS types; know redundant PSUs.
+:::
 
 ## Summary
 

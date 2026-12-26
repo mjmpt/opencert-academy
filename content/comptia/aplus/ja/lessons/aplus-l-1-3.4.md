@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-3.4
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.4]
 lang: ja
 title: "マザーボード、CPU、拡張カード: 選定と取り付け"
 summary: "マザーボードのフォームファクタ、ソケット、チップセット、拡張スロットの組み合わせ方、冷却を伴う CPU の取り付け、拡張カードの追加、および技術者が構成するファームウェア設定（UEFI、Secure Boot、TPM、仮想化）を解説します。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-uefi
+    title: "UEFI firmware requirements (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["uefi"]
+  - url: https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot
+    title: "Secure Boot (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["secure boot"]
+  - url: https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview
+    title: "Trusted Platform Module overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["trusted platform module"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるデザインスタジオが、3D レンダリングプロジェクト向けに古いデスクトップ PC 2 台を再構築しようとしています。計画では、電源ユニットとドライブはそのまま流用し、既存のケースに新しいマザーボード、CPU、クーラー、グラフィックスカードを取り付けます。最初のテスト起動で Windows 11 のセットアップが「この PC は要件を満たしていません」と表示し、仮想化ソフトウェアはハードウェア仮想化が無効になっていると報告しました。部品の互換性を確認し、正しく取り付けて、適切なファームウェアオプションを設定する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,25 +83,25 @@ CPU には**ヒートシンク**と**ファン**、または**液冷クーラー
 スタジオ用 PC 各台の組み立て手順は次のとおりです。
 
 ```text
-1. Confirm compatibility: case supports ATX; PSU wattage covers CPU + GPU; PSU has the GPU power cables
-2. ESD strap, board on its antistatic bag
-3. Install CPU: lift socket lever, align triangle marker, lower gently, close lever
-4. Install memory and M.2 SSD on the board before mounting it
-5. Mount cooler (check paste), connect CPU fan to CPU_FAN header
-6. Fit I/O shield and standoffs, mount board, connect 24-pin and 8-pin CPU power
-7. Connect front-panel headers per the manual
-8. Install GPU in the top x16 slot, connect PCIe power cables
-9. First boot into firmware setup
+1. ケースの ATX 対応、CPU と GPU に必要な電源容量、GPU 用ケーブルを確認
+2. ESD リストストラップを着用し、基板を静電気対策用マットの上に置く
+3. ソケットのレバーを上げ、三角印を合わせて CPU を静かに下ろし、レバーを閉じる
+4. 基板の取り付け前にメモリと M.2 SSD を装着
+5. 熱伝導グリスを確認してクーラーを取り付け、ファンを CPU_FAN に接続
+6. I/O シールドとスペーサーを取り付けて基板を固定し、24 ピン電源と CPU 用 8 ピン電源を接続
+7. マニュアルどおりに前面パネル端子を接続
+8. 上段の x16 スロットに GPU を装着し、PCIe 電源ケーブルを接続
+9. 初回起動時にファームウェア設定を開く
 ```
 
 UEFI セットアップでは次のように変更します。
 
 ```text
-Boot mode:            UEFI (CSM disabled)
-Secure Boot:          Enabled
-TPM / PTT / fTPM:     Enabled
-Intel VT-x / AMD SVM: Enabled
-XMP/EXPO:             Profile 1 (after confirming stability)
+起動モード:           UEFI（CSM 無効）
+Secure Boot:          有効
+TPM / PTT / fTPM:     有効
+Intel VT-x / AMD SVM: 有効
+XMP/EXPO:             安定性確認後にプロファイル 1 を選択
 ```
 
 Windows では、`tpm.msc`（TPM の状態）および **システム情報**（`msinfo32`）で確認します。`msinfo32` には BIOS モードが UEFI、セキュア ブートの状態が有効、および仮想化のサポートが表示されます。タスクマネージャーの「パフォーマンス」タブには「仮想化: 有効」と表示されます。
@@ -90,26 +110,40 @@ Windows では、`tpm.msc`（TPM の状態）および **システム情報**（
 
 レンダリングや AI ワークロードでは、十分な**ビデオメモリ（VRAM）**を備えた専用 GPU が効果的です。注文前に、カードの長さがケースに収まるか、スロット幅（2 スロットまたは 3 スロットを占有する製品が多い）、および推奨 PSU 容量を確認します。CPU の消費電力、GPU の消費電力、その他システム全体の約 100 W を合計し、20 から 30 パーセントの余裕を見込みます。既存の PSU で容量が不足している場合や適切なコネクタがない場合は、変換アダプタを使うのではなく PSU を交換します。
 
+### 初回起動失敗の診断
+
+スタジオで起きた 2 つの症状は分けて確認します。Windows の要件エラーでは、正確なメッセージを記録し、UEFI 起動、Secure Boot の対応状況と状態、TPM の利用可否を調べます。`msinfo32` で BIOS モードと Secure Boot の状態を確認し、`tpm.msc` で TPM 状態を確認します。既存 OS が Legacy モードでインストールされている場合、起動構成を調べずにファームウェアを切り替えると起動不能になることがあります。移行を計画し、重要データをバックアップして、無作為に設定を切り替えずサポートされた手順に従います。
+
+仮想化の問題では、タスク マネージャーの状態と Intel VT-x または AMD SVM の設定を確認します。有効なのに利用できない場合は、アプリのメッセージを記録し、CPU 型番とマザーボードの対応表を調べます。CPU のシリーズ名だけでは、その基板ファームウェアの対応は確認できません。
+
+交換後に POST しない場合は、基板の LED またはビープコード、ファン、映像出力、ファームウェア画面へのアクセスを確認します。部品を挿し直す前に電源を切ります。24 ピンと CPU 電源を別々に確認します。GPU が装着されていても補助電源が未接続の場合があります。基板の映像出力を使う前に CPU 内蔵グラフィックスの有無を確認します。
+
+組み立て前に CPU と対応表、メモリ、ケース寸法、クーラーマウント、カードのクリアランス、PSU コネクタを照合します。対応状況はファームウェア版に左右される場合があります。CPU は向きを示す印に合わせ、無理に押さず取り付けます。クーラーの説明に従い、ファンを指定ヘッダーに接続します。安定後に負荷時の温度を確認します。
+
+:::predict セットアップに `TPM not detected` と表示され、`tpm.msc` は互換性のある TPM がないと示します。基板マニュアルにはファームウェア TPM の記載があり、設定画面では無効です。次に確認すべきことを示す証拠はどれですか？
+無効になっているファームウェア TPM 設定が直接の手掛かりです。正確な基板とファームウェアの手順を確認し、記載された TPM オプションを有効にして保存し、Windows で再確認します。このメッセージだけでは物理 TPM モジュールの購入が必要とは判断できません。
+:::
+
 ### 組み立て後の作業
 
 マザーボードおよび GPU ベンダーからチップセット、グラフィックス、ネットワークのドライバをインストールし、Windows Update を実行します。ベンダーユーティリティや監視ツールを使って高負荷時の温度を確認します。数分で CPU が温度上限に達する場合は、クーラーがしっかり固定されていないか、ファンが誤ったヘッダに接続されている可能性があります。BIOS バージョン、部品、シリアル番号を資産管理システムに記録し、次にケースを開ける技術者のためにケーブル配線の写真を保存しておきます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **CPU とソケットの不一致**、または新しい CPU に対応するための BIOS アップデートが必要なマザーボード。
 - **ソケットのピン曲がり。** LGA ソケットは慎重に扱い、取り付け直前まで保護カバーを外さないでください。
 - **8 ピン CPU 電源の接続忘れ。** 接続しないと POST が通りません。
 - **サーマルペーストの塗りすぎ、または塗り忘れ。** どちらも過熱の原因になります。
 - **Legacy/CSM モードを有効のままにすること。** Secure Boot と Windows 11 の要件チェックに失敗します。
 - **ファームウェアで仮想化が無効になっていること。** ハイパーバイザがハードウェアサポートなしと報告します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - マザーボードのフォームファクタ、ソケット、チップセット、スロット、コネクタを識別できるようにする。
 - ソケット、コア数、アーキテクチャ（x86-64 または ARM）、仮想化サポートに基づいて CPU を選定する。
 - 拡張カードを取り付け、電力要件を確認する。
 - ファームウェア設定を構成する: ブートオプション、UEFI、Secure Boot、TPM、仮想化、パスワード、アップデート。
 - 冷却方式とサーマルペーストの役割を説明できるようにする。
+:::
 
 ## まとめ
 
