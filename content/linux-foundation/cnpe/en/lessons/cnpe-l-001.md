@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software team reports intermittent failures between its checkout API and a pricing service after a rollout. The pricing Pods received new labels, while the Service still selects the old label. The platform operator must trace the request path, restore service discovery, and keep the pricing endpoint internal.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,61 @@ For an external web endpoint, inspect the Gateway or Ingress route and its contr
 | HTTP routing for several backends | Gateway API or Ingress | Does the controller implement the selected API and policy? |
 | Pod-level traffic restriction | NetworkPolicy | Does the installed network plugin enforce this policy? |
 
-## Common pitfalls
+### Diagnostic follow-up: separate Gateway routing from backend health
 
+A public request reaches the Gateway listener, but the client receives an unavailable response. The route status is accepted and names the `pricing` Service, while the Service has a ready EndpointSlice and the in-cluster request succeeds. The remaining evidence should be collected at the external route: confirm the host rule, listener, certificate, selected backend, and controller status. Do not expose the backend Service as a LoadBalancer just to make the public request work. That could bypass the host-based routing and controls intended at the Gateway layer.
+
+If the route points to a different namespace or Service port than expected, compare the rendered route with the reviewed manifest and the Service port-to-targetPort mapping. If the route and backend match but the public path still fails, inspect the controller's events and service telemetry before changing the Pod selector. Keep internal service health, Gateway routing, and client-side name resolution as separate checks. Record which request path succeeded and which failed, including the host and port, so the team does not repeat a successful in-cluster test as proof that external routing works.
+
+:::predict The `pricing` Service has ready endpoints and an in-cluster request succeeds, but a public request to the intended hostname fails. What should the operator verify next, and why should the Service not be made public as a shortcut?
+Verify the Gateway or Ingress listener, host rule, selected backend Service and port, certificate, and controller status. Keep the backend internal because direct exposure could bypass the host-based route or controls; external and in-cluster paths are different tests.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-001-route-diagnostic",
+  "type": "branch",
+  "title": "Trace the public request boundary",
+  "prompt": "Follow evidence from the external listener to the internal Service.",
+  "trademark": "Illustrative Kubernetes administration exercise based on Kubernetes documentation. OpenCert Academy is independent of the Kubernetes project.",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "A public request fails. The Gateway route is accepted, the pricing Service has ready endpoints, and an in-cluster request succeeds. What should be checked first?",
+      "choices": [
+        {"label": "Change the Pod selector and recreate all pricing Pods.", "verdict": "avoid", "outcome": "The action changes a path that already works inside the cluster.", "explain": "Ready endpoints and a successful in-cluster request make the public route the next boundary to inspect."},
+        {"label": "Make the backend Service a public LoadBalancer so the client can reach it directly.", "verdict": "avoid", "outcome": "The shortcut may bypass the intended Gateway route and controls.", "explain": "Keep the backend internal unless the design explicitly requires direct exposure. Trace the external listener and route instead."},
+        {"label": "Check the listener, host rule, certificate, selected Service and port, and controller status.", "verdict": "best", "outcome": "The check follows the failing external path while preserving the internal boundary.", "explain": "The internal Service path is healthy. Verify the Gateway or Ingress mapping and record the successful and failing request paths.", "next": "backend"}
+      ]
+    },
+    "backend": {
+      "prompt": "The host rule selects pricing, but the route backend port is 8443 while the Service exposes port 443 and maps to targetPort 8443. What is the next safe action?",
+      "choices": [
+        {"label": "Compare the reviewed route, Service port, and targetPort, then correct only the approved mapping and retest both paths.", "verdict": "best", "outcome": "The mismatch is corrected at the specific boundary and both paths are verified.", "explain": "A Service can map a client-facing port to a different backend port. Validate the mapping and use the reviewed manifest instead of editing an unrelated selector."},
+        {"label": "Allow all traffic to every backend in the namespace.", "verdict": "avoid", "outcome": "The change broadens access beyond the route requirement.", "explain": "The evidence identifies a port mapping mismatch, not a need for namespace-wide access."},
+        {"label": "Assume the accepted route proves the application is healthy and close the incident.", "verdict": "avoid", "outcome": "Route acceptance is not an application health check.", "explain": "Verify the external request and backend health separately. A controller accepting a route does not prove a user request succeeds."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a Service as a process health check.** Verify readiness and application behavior on the selected Pods.
 - **Assuming the Service port equals the container listener.** Compare `port`, `targetPort`, and the actual process bind address.
 - **Using a public Service to fix internal discovery.** Keep internal APIs on ClusterIP unless external exposure is a documented requirement.
 - **Assuming every NetworkPolicy is enforced.** Confirm the CNI supports policy and test traffic from representative namespaces.
 - **Allocating overlapping address ranges.** Review Pod, Service, Node, VPN, and peered network ranges before provisioning.
 - **Debugging all network layers at once.** Test DNS, endpoints, Pod reachability, policy, and ingress as distinct boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Pod communication, Service discovery, and external access paths.
 - Select a Service type that matches the required exposure boundary.
 - Diagnose empty endpoints by comparing labels, selectors, readiness, and ports.
 - Explain why NetworkPolicy depends on implementation support.
 - Include non-overlapping Pod, Service, and Node ranges in cluster architecture decisions.
+:::
 
 ## Summary
 

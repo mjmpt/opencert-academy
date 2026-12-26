@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling platform is replacing a request-routing component used by clinics in several regions. A full cutover would affect every appointment search at once, while an internal-only test would miss differences in real request volume and dependency behavior. The platform team plans to expose a small cohort first, evaluate latency and error signals, then increase exposure only while the evidence remains acceptable.
+:::
 
 ## What you need to know
 
@@ -128,22 +128,61 @@ kubectl get events --sort-by=.lastTimestamp
 
 These commands help inspect Kubernetes objects and events; they do not prove that the configured traffic percentage is functioning. Verify traffic through the router’s own metrics or access logs. Once the candidate reaches the final stage, continue observing it for the agreed period. Completion should include the rollout status, the final stable revision, and evidence that old replicas were handled as intended.
 
-## Common pitfalls
+### Diagnostic follow-up: do not advance on an empty sample
 
+The canary has received a five percent traffic weight, but only two candidate requests arrived in the observation window and neither failed. The zero-error observation is too small to establish that the candidate meets its threshold. Hold the rollout, verify the traffic router's metrics or access logs, and compare the candidate's sample count with the pre-agreed minimum. Do not increase weight just because the observed error count is zero.
+
+If enough requests arrive and the error ratio exceeds the agreed threshold in one region, stop advancement even if global metrics remain normal. Capture weight, revision, region, query window, sample count, error ratio, and the failure signature. Use the documented abort or stable-version path and verify traffic returns to the stable version. Continue observation only after the service owner agrees that the candidate is safe to evaluate again.
+
+:::predict At five percent weight, the candidate has two requests and zero errors, below the agreed sample minimum. What is the correct rollout decision, and what should be verified before the next step?
+Hold the rollout. Verify router metrics or access logs and wait for the agreed minimum sample; a zero-error result from two requests is not sufficient evidence to increase weight.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-016-canary-sample-gate",
+  "type": "branch",
+  "title": "Make the next canary decision",
+  "prompt": "Evaluate sample sufficiency and regional results before changing traffic weight.",
+  "trademark": "Illustrative Kubernetes rollout administration exercise based on Kubernetes documentation. OpenCert Academy is independent of the Kubernetes project.",
+  "start": "sample",
+  "nodes": {
+    "sample": {
+      "prompt": "At five percent weight, the candidate receives two requests and zero errors, below the pre-agreed sample minimum. What should the operator do?",
+      "choices": [
+        {"label": "Increase the weight because the observed error count is zero.", "verdict": "avoid", "outcome": "The decision treats an insufficient sample as proof of health.", "explain": "Wait for the pre-agreed minimum sample and verify the router's measurements before advancing."},
+        {"label": "Abort immediately without checking whether the traffic router sent candidate requests.", "verdict": "avoid", "outcome": "The action skips the measurement-path check.", "explain": "First verify candidate sample count in router metrics or access logs. Hold advancement while the sample is insufficient."},
+        {"label": "Hold the rollout and verify candidate request counts in router metrics or access logs.", "verdict": "best", "outcome": "The next decision waits for sufficient evidence.", "explain": "A zero-error result from two requests is not enough to establish the candidate meets its threshold.", "next": "region"}
+      ]
+    },
+    "region": {
+      "prompt": "The sample reaches the minimum, but the candidate error ratio exceeds threshold in one region while the global metric is normal. What should happen?",
+      "choices": [
+        {"label": "Advance globally because the overall metric is within threshold.", "verdict": "avoid", "outcome": "The regional regression would be hidden by the aggregate.", "explain": "A failed regional signal is a reason to stop advancement even when the global view looks normal."},
+        {"label": "Stop advancement, record region, weight, revision, window, sample and failure signature, then use the documented abort or stable-version path.", "verdict": "best", "outcome": "The candidate is contained and the evidence supports recovery.", "explain": "Record the failing slice and verify traffic returns to the stable version after the approved action."},
+        {"label": "Raise the weight to see whether more traffic clears the regional error.", "verdict": "avoid", "outcome": "The rollout increases exposure while a threshold is failing.", "explain": "Do not increase candidate exposure after an agreed regional threshold fails."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using replica count as a precise traffic weight.** Request distribution can be uneven. Use a traffic router when precise splitting is a requirement.
 - **Advancing before the metric window is representative.** Wait for an adequate sample and include the relevant regions or request classes.
 - **Watching only cluster-wide averages.** Segment signals where a localized regression could harm users.
 - **Treating missing metrics as a pass.** Define missing-data behavior and hold promotion when the signal cannot support a decision.
 - **Confusing pause with rollback.** Pause progression for review; abort or roll back when the candidate must stop receiving traffic.
 - **Ignoring dependencies and side effects.** Traffic control does not reverse database writes, emitted events, or incompatible schema changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how canary stages limit initial exposure and expand it after evaluation.
 - Distinguish traffic weights from replica proportions and identify when a router is needed.
 - Choose metrics and analysis windows that can support a promotion decision.
 - Recognize the operational difference between pausing progression and aborting a rollout.
 - Compare staged canary exposure with a blue-green preview and switch.
+:::
 
 ## Summary
 

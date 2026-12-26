@@ -31,9 +31,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital adds a worker pool for its appointment service. Pods start, but a subset remains pending after the node pool reaches its address allocation limit. The on-call administrator needs to identify which Cilium component owns each step and whether changing IPAM in place is a safe response.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,32 @@ The operator's health is relevant when the selected IPAM mode relies on its coor
 
 Treat an IPAM mode change as a migration. The Cilium documentation warns that changing the mode of an existing cluster outside a documented migration can cause persistent connectivity disruption. The documented online migration path is specifically cluster-scope to multi-pool. For other changes, plan a fresh cluster or a vendor-documented procedure, test workload movement and rollback, and preserve the old cluster's connectivity until the new configuration is proven.
 
-## Common pitfalls
+### Diagnostic follow-up: confirm whether IPAM is actually exhausted
 
+A Pod stays Pending during a rolling deployment. Its event reports that the node allocation range is full. The Cilium agent is Ready, and other nodes continue to allocate addresses. Compare the node's assigned range with addresses already allocated and the temporary overlap between old and new replicas. The Pending state alone would not have established exhaustion; the event and allocation data provide the relevant evidence. If the configured pool has free addresses but the node still cannot allocate, inspect the node's reconciliation and provider attachment rather than expanding every pool.
+
+If the same event appears on several nodes, check the shared pool or provider integration. For a cloud-backed allocation, review provider-side limits and allocation health. For a custom resource pool, confirm that free addresses exist and that the allocator is reconciling it. Use the resource names and Cilium CLI commands appropriate to the installed release. Do not copy a resource name from a different IPAM mode without confirming it exists in this cluster.
+
+Record the Pod, namespace, node, event time, selected IPAM mode, node range, allocated addresses, and operator health. If a change to capacity is justified, plan it using the documented mode-specific procedure and retest a new Pod on the affected node. Treat the migration warning as a separate constraint: an existing-cluster IPAM mode change needs a documented migration path. The online path described here is cluster-scope to multi-pool; other mode changes need a documented procedure or a fresh cluster plan.
+
+:::predict Only one node reports a full allocation range during a rolling deployment, while other nodes and the operator are healthy. What should be compared before changing the shared pool or IPAM mode?
+Compare that node's assigned range, allocated addresses, temporary replica overlap, and provider or pool attachment with a working node. The evidence is node-specific, so investigate its allocation path before changing shared capacity or planning a mode migration.
+:::
+
+:::warning Common pitfalls
 - **Blaming scheduling for every pending Pod.** Read events and distinguish scheduling from CNI setup and address allocation.
 - **Treating the operator as the packet path.** The node agent configures local datapath behavior; the operator coordinates selected cluster tasks.
 - **Assuming Pod IP is a durable identity.** Use labels and Cilium security identity for policy reasoning.
 - **Changing IPAM mode to relieve pressure immediately.** Check pool capacity and use a documented migration plan.
 - **Using a single address-capacity calculation for all modes.** Allocation units and provider constraints differ.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign node agent, operator, CNI integration, and datapath responsibilities correctly.
 - Distinguish workload address allocation from policy identity.
 - Select an IPAM mode based on address ownership, routing, and platform constraints.
 - Recognize that IPAM mode changes require documented migration planning.
+:::
 
 ## Summary
 

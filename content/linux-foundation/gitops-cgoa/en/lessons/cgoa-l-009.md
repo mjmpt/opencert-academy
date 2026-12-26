@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network changes the replica count and resource limits for its appointment service during a scheduled release. The new pods repeatedly fail readiness checks, and clinics report slow page loads. The on-call operator needs to restore the previous working configuration without losing the audit trail or fighting the reconciler.
+:::
 
 ## What you need to know
 
@@ -73,17 +73,33 @@ Also check whether another change is already queued for the same application. A 
 
 The rollback record should connect the incident ticket, the failed release, the selected recovery point, the source change, and the post-change evidence. Record any follow-up work that remains, such as a forward fix or data repair. This is useful during handoff because a recovered service may still have an underlying defect. If the previous version is restored temporarily, state the condition that permits a forward deployment.
 
-## Common pitfalls
+### Worked case: recovery meets a database migration
 
+At 14:06, the appointment service begins returning errors after release `r184`. The deployment record shows a new application image and a manifest change to its database endpoint. The prior release `r183` had normal request latency, but the release note also records a schema migration that ran once after deployment. The on-call engineer has two plausible explanations: the new application configuration is wrong, or the database schema is now incompatible with the older application. The fact that pods are failing readiness does not distinguish them.
+
+The engineer first freezes further promotion for this service, preserving the incident scope, and compares the rendered configuration for `r184` with `r183`. Events show that the new pods can resolve and reach the database endpoint, but application logs report a missing column. The migration record confirms that the column was renamed after `r183`. This evidence weakens the endpoint explanation and makes a blind rollback unsafe. Returning only the image to the earlier version could create more errors if that version expects the old schema.
+
+The service owner and database owner review the supported recovery options. They choose a forward-compatible application fix that accepts the current schema, tested in a nonproduction environment with representative data. If that path had been unavailable, the team would need an approved database recovery plan, including data preservation and write impact. Git cannot reverse a schema migration by itself. The desired-state correction is committed and reviewed; reconciliation applies it, then the operator verifies pod readiness, database errors, and request success. The incident record links the failed release, migration evidence, decision, source revision, and health checks.
+
+A different outcome would apply if evidence showed that only a stateless environment variable was wrong and the older application remained compatible. In that case, a reviewed revert or corrective commit could restore the known-good configuration. The important decision is not “always revert” or “never revert.” It is to match the recovery action to the dependency boundary that changed. Keep the failed revision in history, select a coherent desired state, and verify convergence. An emergency live patch can reduce immediate impact, but it does not repair the authoritative source and may be overwritten by reconciliation.
+
+The recovery checklist therefore begins with service identity and revision, then asks what changed, which stateful effects occurred, what the older version expects, and which evidence supports the chosen recovery. It also distinguishes a controller pause from a rollback: a pause can stop further reconciliation within its scope, but it does not select or restore a version. If a pause is needed, name the authorizer, affected resources, monitoring owner, and resume condition in the incident record. Resume only after the source and live state have a deliberate relationship.
+
+:::predict At 14:06, release `r184` fails readiness. Events show database connectivity succeeds, logs report a missing column, and the release record confirms a schema rename ran after `r183`. Should the on-call operator immediately restore the old image from `r183`?
+No. The evidence says the endpoint is reachable and the schema changed, so the old image may be incompatible. Pause promotion for this service, involve the application and database owners, and choose a tested forward fix or an explicitly approved data recovery plan. Preserve the release history and use a reviewed desired-state change. Verify readiness and request behavior after reconciliation; an image-only revert is not established as safe by the available evidence.
+:::
+
+:::warning Common pitfalls
 - **Reverting only the image.** A new configuration or schema dependency may still make the old image fail.
 - **Treating a live patch as durable.** A controller can replace an unrecorded change during its next reconciliation.
 - **Reverting the wrong commit.** Later commits may contain required fixes. Inspect the complete diff and dependency chain.
 - **Expecting a controller to reverse external effects.** Reconciliation manages declared resources, not arbitrary business transactions or deleted data.
 - **Confusing suspension with rollback.** Suspension stops or pauses reconciliation according to controller behavior. It does not choose a prior state.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Recognize rollback as restoring a prior desired configuration through a versioned source and reconciliation. Distinguish that workflow from a direct live patch, a Git history rewrite, or a manual recovery of data. Be ready to explain why an operator must verify the target revision, application compatibility, controller status, and resulting health. Tool commands differ, but the decision remains the same: select a valid desired state, record it through the controlled workflow, and observe convergence.
+:::
 
 ## Summary
 

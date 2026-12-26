@@ -31,9 +31,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company has six product teams sharing a Cilium cluster. Each team submits changes to one centrally managed Ingress, and reviews are delayed because listener ownership and application routing are mixed together. The platform group is evaluating Gateway API for a staged migration while keeping the existing customer endpoints stable.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,30 @@ For production, migrate one hostname or a controlled subset at a time. Keep the 
 | Migration concern | Shared prefix conflicts and mode changes can affect traffic | CRD version, controller support, attachment, and feature channel must align |
 | Good selection signal | Existing workflow is simple and fits its needs | Teams need a clearer role split or extensible routing model |
 
-## Common pitfalls
+### Worked diagnostic: follow the route condition that is failing
 
+Suppose a migrated HTTPRoute exists and the Gateway is programmed, but traffic does not reach the application. Read the route's parent status and separate `Accepted` from `ResolvedRefs`. If the route is not accepted, check that it references the intended Gateway and listener and that the listener permits the route's namespace and kind. If it is accepted but references are unresolved, check the exact backend Service name, namespace, and port, and review whether a cross-namespace reference requires an approved ReferenceGrant.
+
+Only after the controller accepts the route and resolves its references should you move to address, DNS, TLS, and client-path checks. Compare one known positive path and one negative path with the old Ingress behavior. Keep the old route available during the agreed rollback window when the traffic mapping allows it. This sequence identifies the failing handoff without deleting unrelated Gateway resources or loosening attachment policy.
+
+:::predict The new HTTPRoute reports `Accepted=True` but `ResolvedRefs=False`. Its backend reference names `pricing-api`, while the Service in the application namespace is named `pricing`. Should you widen `allowedRoutes` or recreate the Gateway?
+No. The condition and object names point to an unresolved backend reference. Confirm the intended Service name, namespace, and port, correct the route reference through review, and recheck `ResolvedRefs`. Do not change listener attachment permissions or Gateway infrastructure to address a backend reference mismatch.
+:::
+
+:::warning Common pitfalls
 - **Migrating every hostname at once.** Move a low-risk route first and verify behavior before expanding the change.
 - **Assuming route acceptance proves client reachability.** Check the service address, DNS, TLS, backend endpoints, and real requests.
 - **Ignoring Ingress path overlap.** Inventory prefixes and test their precedence before consolidating or splitting routes.
 - **Changing load balancer mode without a traffic plan.** Address reassignment or connection termination may occur during reconfiguration.
 - **Using a Gateway API field without checking its channel.** Confirm the installed CRDs and Cilium support for that field.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain when a compact Ingress resource meets a straightforward routing requirement.
 - Identify Gateway API's role-oriented separation of shared Gateway and application route.
 - Compare the APIs using ownership, extensibility, existing workflow, and controller support.
 - Recognize migration checks for CRDs, exposure, route attachment, DNS, TLS, and backend health.
+:::
 
 ## Summary
 

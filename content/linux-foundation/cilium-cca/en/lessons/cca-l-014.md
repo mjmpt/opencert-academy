@@ -39,9 +39,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team moves two Kubernetes worker nodes into separate network zones after an infrastructure audit. The application owner needs pod traffic between those nodes protected in transit, while the security team separately asks how one service proves its identity to another. The team must select controls that match each boundary and validate the actual packet path without treating encryption as a substitute for authorization.
+:::
 
 ## What you need to know
 
@@ -91,8 +91,8 @@ Validation should mirror the threat model. For inter-node encryption, verify Cil
 For the inter-node audit, the operator first checks that the cluster version and Cilium installation support the selected WireGuard configuration. The operator verifies node firewall policy permits UDP 51871 between cluster nodes, then enables encryption through the documented Helm or Cilium CLI settings in a staged environment. A CLI installation example uses:
 
 ```bash
-cilium install \\
-  --set encryption.enabled=true \\
+cilium install \
+  --set encryption.enabled=true \
   --set encryption.type=wireguard
 ```
 
@@ -106,22 +106,32 @@ The result should report WireGuard and its peer information. The number of peers
 
 The security team tracks service identity as a separate review. If evaluating Cilium mutual authentication, it checks the beta status and limitations, tests the SPIFFE/SPIRE workflow, and confirms that the supported deployment matches the cluster design. If maturity does not meet the control, the team selects an approved alternative. The audit record separates path encryption from identity and authorization evidence.
 
-## Common pitfalls
+### Worked diagnostic: choose a test that crosses the protected boundary
 
+A same-node pod test can confirm that workloads communicate, but it cannot demonstrate Cilium WireGuard protection across the underlay. Record the node placement of both test endpoints first. For the encryption requirement, use a controlled pair on different nodes, confirm the Cilium agents report WireGuard peer information, and verify node-to-node reachability on UDP 51871. If the peer is absent, investigate firewall reachability and CiliumNode public-key distribution before changing application TLS or network policy.
+
+Keep the same-node result as a separate expected behavior: the documented node tunnel does not encrypt packets destined to the same node. Then evaluate workload identity and authorization independently. A successful cross-node request supports reachability, while tunnel status and path evidence support the encryption claim. Neither alone proves that the calling service is authorized for every application action.
+
+:::predict Two test pods communicate successfully, but both are scheduled on the same Kubernetes node. The audit asks whether Cilium WireGuard encrypts pod traffic across the underlay. Is this test enough to close the finding?
+No. The documented behavior is that packets destined to the same node are not encrypted through the WireGuard node tunnel. Repeat the controlled test with endpoints on different nodes, verify peer status and the UDP 51871 path, and record the same-node result separately. Do not treat application reachability as encryption evidence.
+:::
+
+:::warning Common pitfalls
 - **Expecting same-node WireGuard encryption.** Validate inter-node traffic because same-node packets are intentionally not sent through the node tunnel.
 - **Forgetting the node firewall.** Allow the documented UDP tunnel port between nodes and confirm peer establishment.
 - **Treating a successful request as proof of encryption.** Check tunnel status and the path, not only application reachability.
 - **Calling encryption mutual authentication.** Encryption and peer identity are separate properties.
 - **Assuming an authenticated workload is authorized for every action.** Retain explicit policy and application-level access checks.
 - **Skipping the beta and limitation review.** Cilium mutual authentication is documented as beta, with stated constraints that affect production suitability.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match WireGuard transparent encryption to inter-node traffic protection.
 - Recall that Cilium WireGuard does not encrypt same-node traffic through its node tunnel.
 - Distinguish confidentiality, peer authentication, network authorization, and L7 inspection.
 - Compare sidecar proxy placement with Cilium’s datapath plus shared proxy model.
 - Treat feature maturity and documented limitations as part of an operational decision.
+:::
 
 ## Summary
 

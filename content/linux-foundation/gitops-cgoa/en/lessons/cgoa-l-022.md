@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public-sector platform team notices that a merged configuration change takes several minutes to appear in a test cluster. The security team rejects a design that lets the CI runner hold broad cluster credentials, but asks whether a webhook can make updates immediate. The team must compare source polling with event-triggered reconciliation without weakening the pull-based trust boundary or making event delivery a single point of failure.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,73 @@ Useful service indicators include event acceptance and rejection counts, time fr
 
 A direct CI push changes the architecture. The runner now needs target credentials and must handle cluster connectivity, retries, and access boundaries. A team may choose that approach for a constrained workflow, but it should label the trade-off accurately and limit credentials to the required scope. The CGOA comparison asks you to identify whether the target-side agent initiates retrieval or an external pipeline initiates changes.
 
-## Common pitfalls
+:::predict The platform team records three facts: the reconciler fetched revision `7f31a2` at 10:04, the configuration commit `9c82d1` merged at 10:06, and the next successful fetch occurred at 10:10. CI has no cluster credentials, and the Git source is reachable. Is this evidence of a broken webhook, or normal polling delay?
+The evidence supports normal polling delay. The reconciler fetched before the commit existed and fetched again afterward. The timeline does not show a webhook failure because no webhook delivery evidence is provided. Keep the pull model and verify its configured interval and last fetched revision. If faster detection is required, add a narrowly scoped event trigger as an acceleration path while retaining polling and continuous observation as recovery paths. Do not grant CI cluster write access to hide a timing gap.
+:::
 
+```oca-lab
+{
+  "id": "gitops-cgoa-022-pull-trigger-branch",
+  "type": "branch",
+  "title": "Diagnose delayed reconciliation",
+  "prompt": "Use the recorded revisions and event evidence to choose a safe diagnosis and recovery path.",
+  "start": "timeline",
+  "nodes": {
+    "timeline": {
+      "prompt": "At 10:04 the controller fetched revision 7f31a2. Commit 9c82d1 merged at 10:06. The controller fetched 9c82d1 at 10:10 and applied it successfully. No webhook delivery record exists. What best explains the four minute gap after merge?",
+      "choices": [
+        {
+          "label": "The fetch schedule explains the delay. Confirm the configured interval and observed fetch time before changing event delivery.",
+          "next": "resilience",
+          "verdict": "best",
+          "outcome": "The observed sequence matches polling",
+          "explain": "The pre-merge fetch could not contain the new commit. The later fetch found and applied it. Missing webhook evidence does not establish a failed webhook when polling already explains the timeline."
+        },
+        {
+          "label": "Give the CI runner cluster write credentials so it can apply every merge immediately.",
+          "verdict": "avoid",
+          "outcome": "A timing question expands deployment authority",
+          "explain": "The controller successfully pulled and applied the commit. Direct CI access is unnecessary and weakens the separation between publishing desired state and applying it."
+        }
+      ]
+    },
+    "resilience": {
+      "prompt": "The team wants faster detection, but a test webhook endpoint was unavailable for 12 minutes while the Git source remained reachable. Which design preserves recovery?",
+      "choices": [
+        {
+          "label": "Keep periodic source observation enabled, configure a restricted webhook trigger, and verify a later fetch can recover when event delivery is unavailable.",
+          "verdict": "best",
+          "outcome": "Events accelerate a resilient pull loop",
+          "explain": "A webhook can prompt earlier reconciliation, while the regular source check provides a recovery path when the event endpoint or delivery path is unavailable. Scope the receiver and its secret to the intended resources."
+        },
+        {
+          "label": "Disable periodic checks and treat successful webhook delivery as proof that the cluster reached the requested state.",
+          "verdict": "avoid",
+          "outcome": "A trigger is confused with reconciliation evidence",
+          "explain": "Delivery indicates that an event reached a receiver, not that source retrieval, rendering, application, or workload health succeeded. Removing periodic checks also removes a useful fallback."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a webhook as the source of truth.** Use it as a wake-up signal and fetch reviewed desired state from the configured source.
 - **Removing polling after enabling events.** Keep a tested recovery path for missed notifications.
 - **Exposing an unauthenticated receiver.** Validate requests, use TLS, and restrict reachability.
 - **Giving CI broad cluster credentials for a pull design.** Keep deployment authority with a scoped reconciler when the architecture calls for pull.
 - **Assuming every event is delivered once.** Make repeated reconcile requests safe and monitor delivery gaps.
 - **Equating notification acceptance with rollout success.** Confirm the fetched revision and resulting resource health.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that pull reconciliation has an agent obtain desired state and apply it toward actual state.
 - Recognize webhooks as optional triggers that can prompt a pull reconciler to check sooner.
 - Compare event-triggered latency with polling's simple catch-up behavior.
 - Distinguish a pull agent from CI that directly pushes changes using target credentials.
 - Include authentication, source validation, observability, and missed-event recovery in the design.
+:::
 
 ## Summary
 

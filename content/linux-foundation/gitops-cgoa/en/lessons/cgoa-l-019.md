@@ -36,9 +36,9 @@ status: draft
 exam_version: Current public CGOA outline checked 2026-12-13
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software team must ship a patch before a scheduled maintenance window. Its CI job compiles the service, runs tests, scans the image, and publishes it. A developer proposes adding cluster credentials to that job so it can also run deployment commands. The platform team needs a safer division of work that preserves fast feedback while ensuring production changes remain reviewable and recoverable.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,72 @@ Before enabling automated reconciliation, the platform team checks repository ac
 
 For rollback, an authorized change restores a previously accepted image reference or configuration revision. The reconciler then converges toward that declared version. Rolling back source code alone may not undo a database migration or external side effect, so teams document compatibility and recovery steps separately. Git history supplies a record of declared intent; application telemetry supplies evidence about service behavior.
 
-## Common pitfalls
+:::predict CI passed and published an image digest. The environment controller has the current source revision but reports that its identity cannot update a resource; a developer suspects image corruption. Which evidence separates these explanations, and what should happen next?
+The current source revision rules out a stale checkout, while an authorization denial directly supports the permissions hypothesis. A successful build and immutable digest make image corruption less likely, but do not prove runtime startup. Inspect the denied resource, controller identity, namespace scope, and access changes. Restore only required permission through the environment owner, then let reconciliation retry. After apply, inspect pod events and readiness to assess the image independently. Keep build workers away from broad cluster credentials.
+:::
 
+```oca-lab
+{
+  "id": "gitops-cgoa-019-pipeline-branch",
+  "type": "branch",
+  "title": "Trace a blocked artifact promotion",
+  "prompt": "Follow evidence across build, environment configuration, reconciliation, and runtime health.",
+  "start": "failure",
+  "nodes": {
+    "failure": {
+      "prompt": "CI passed and published a digest. The reviewed environment change references it. Controller sees the merged revision but reports a denied Deployment update. A developer proposes cluster-admin for the build runner. What next?",
+      "choices": [
+        {
+          "label": "Grant CI cluster-admin and rerun the build so it can push the Deployment.",
+          "verdict": "avoid",
+          "outcome": "The delivery boundary is bypassed.",
+          "explain": "CI passed and the environment controller identified the blocker. Broad access hides the issue and increases impact."
+        },
+        {
+          "label": "Inspect the denied operation, controller identity, target namespace, and access change; have the environment owner restore narrow required permission.",
+          "next": "runtime",
+          "verdict": "best",
+          "outcome": "The failure is investigated at the evidenced stage.",
+          "explain": "The controller has current source and its event identifies authorization. Fix scoped access rather than expanding build credentials."
+        }
+      ]
+    },
+    "runtime": {
+      "prompt": "The owner restores scoped permission and reconciliation applies the change, but the pod reports an image pull failure naming an unavailable digest. What now?",
+      "choices": [
+        {
+          "label": "Compare the exact environment digest with registry publication and pull events; correct the source reference or restore the artifact through the approved pipeline.",
+          "verdict": "best",
+          "outcome": "The remaining failure is isolated to artifact identity or availability.",
+          "explain": "Authorization is resolved and resource applied. The pull event points to artifact delivery. Verify immutable identity before changing source. "
+        },
+        {
+          "label": "Increase controller permissions again and repeatedly restart the pod.",
+          "verdict": "avoid",
+          "outcome": "Retries cannot make an unavailable artifact appear.",
+          "explain": "This is no longer an API authorization error. Correct artifact publication or reviewed reference, then verify readiness."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a green build as production approval.** Tests establish evidence about the artifact, while environment approval is a separate control.
 - **Giving branch builds broad cluster credentials.** Use a controlled reconciliation identity with narrowly scoped permissions.
 - **Rebuilding an image during promotion.** Promote the artifact that passed checks and record its digest.
 - **Calling every automated release continuous deployment.** Check whether a human or policy still gates production.
 - **Assuming successful sync means the service is healthy.** Check readiness, logs, metrics, and user-facing behavior.
 - **Reverting only the application image.** Confirm database and external changes can safely follow the rollback.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish source validation and artifact creation from deployment into an environment.
 - Recognize that delivery can include a deliberate approval gate, while continuous deployment removes that release decision after controls pass.
 - Explain how a GitOps reconciler pulls approved configuration and applies desired state.
 - Identify why separating build credentials from environment permissions reduces operational risk.
+:::
 
 ## Summary
 

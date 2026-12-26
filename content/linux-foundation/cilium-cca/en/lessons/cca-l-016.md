@@ -37,9 +37,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team is replacing an aging edge proxy in a maintenance window. Its current Cilium Ingress routes work, but annotations differ across namespaces and no one can identify who may change shared listeners. The change request proposes moving every Ingress to Gateway API at once. The on-call engineer must decide whether to migrate now, what dependencies to prove first, and how to contain a failure.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,80 @@ Only then send a request through the expected address with the intended hostname
 
 Record the result, assigned address, applied manifest revision, conditions, and rollback mapping in the change ticket. Then migrate a second hostname only after the first has completed its observation period. The ticket should name a stop condition, such as unresolved references, a certificate mismatch, or unexpected backend responses. This reduces the chance that a conversion error becomes a multi-service outage.
 
-## Common pitfalls
+### Worked diagnostic: use readiness gates before moving traffic
 
+During migration, separate API availability, controller readiness, and external exposure. First confirm the Gateway API CRDs exist and the deployed Cilium version supports the route types and fields being used. Next verify controller health and Gateway conditions. A `GatewayClass` object alone does not prove that the Gateway is programmed. Then inspect the generated LoadBalancer Service and assigned address. If the address is absent, do not change DNS or retire the working Ingress.
+
+After the platform path is ready, compare each legacy route's hostname, path, backend, TLS behavior, and controller-specific annotations with a tested Gateway API route. Include a positive request and a path expected not to match. Keep a low-risk hostname for the first migration and preserve a documented rollback mapping. If a route condition or client request fails, return to the specific gate that did not pass rather than applying a broad policy or controller change.
+
+```oca-lab
+{
+  "id": "cca-l-016-ingress-migration-gates",
+  "type": "branch",
+  "title": "Gate the Ingress migration on evidence",
+  "prompt": "Decide whether the platform is ready, then respond to a concrete exposure failure without disturbing the live route.",
+  "start": "readiness",
+  "nodes": {
+    "readiness": {
+      "prompt": "The team proposes converting every production Ingress in one maintenance window. CRDs, Cilium Gateway support, address allocation, and annotation behavior have not been inventoried. What should the on-call engineer recommend?",
+      "choices": [
+        {
+          "label": "Convert all routes and update DNS first; validate the route objects after the old Ingress resources are removed.",
+          "verdict": "avoid",
+          "outcome": "The live path is removed before readiness is proven",
+          "explain": "The proposal has unresolved platform and behavior dependencies. Removing the known-good route first makes rollback harder and can create an avoidable outage."
+        },
+        {
+          "label": "Inventory routes and annotations, prove CRDs and Cilium prerequisites, then stage one low-risk hostname with positive, negative, and rollback tests.",
+          "next": "address",
+          "verdict": "best",
+          "outcome": "Migration proceeds through explicit evidence gates",
+          "explain": "The staged path tests API, controller, feature, and traffic behavior while preserving a known-good route for rollback."
+        }
+      ]
+    },
+    "address": {
+      "prompt": "The staged Gateway is accepted, but its LoadBalancer Service has no address. The old Ingress still serves users. What should happen next?",
+      "choices": [
+        {
+          "label": "Keep the old route active and investigate the cluster's LoadBalancer implementation or documented exposure alternative before DNS changes.",
+          "verdict": "best",
+          "outcome": "The exposure dependency is resolved before traffic cutover",
+          "explain": "Route acceptance is not external reachability. Retaining the old route protects users while the address allocation gate is investigated."
+        },
+        {
+          "label": "Point DNS at a worker node and delete the Ingress so the Gateway becomes the only route.",
+          "verdict": "avoid",
+          "outcome": "Traffic is redirected without a verified edge address",
+          "explain": "A worker address is not evidence of a supported or stable Gateway exposure path. Do not cut over until address, TLS, and request checks pass."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Gateway API migration exercise based on public Cilium and Kubernetes documentation. OpenCert Academy is not affiliated with or endorsed by their maintainers."
+}
+```
+
+:::predict The staged Gateway reports `Accepted=True`, but the LoadBalancer Service has no address. The existing Ingress still serves the hostname. Should the team update DNS to a worker node so the migration can finish in the maintenance window?
+No. Acceptance does not establish external reachability or a supported address. Keep the known-good Ingress active, verify the cluster's LoadBalancer implementation or documented exposure alternative, and test address, TLS, and request behavior before DNS cutover. Record the rollback mapping and do not remove the old route until the new path passes its gates.
+:::
+
+:::warning Common pitfalls
 - **Bulk-converting annotations mechanically.** Inventory their behavior and map each one to a supported field or an explicit design decision.
 - **Assuming CRDs enable the controller.** Check Cilium's feature configuration and prerequisites separately.
 - **Ignoring address management.** Confirm the Gateway Service receives an address and understand DNS or upstream changes.
 - **Testing only from inside the cluster.** Validate the client path, TLS certificate, hostname, and intended backend externally.
 - **Changing shared and dedicated exposure modes during the same migration.** Separate changes so an address or connection interruption has a clear cause.
 - **Removing the old route before proving the new one.** Keep a tested rollback mapping until the route is stable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Gateway API when role separation or richer typed routing addresses a stated requirement.
 - Recognize that Ingress remains suitable for basic HTTP and HTTPS routes.
 - Explain why controller support, CRDs, L7 proxy configuration, and address allocation affect the choice.
 - Interpret Gateway and HTTPRoute conditions as separate evidence during troubleshooting.
 - Identify migration risks around annotations, listener attachment, load balancer addresses, TLS, and rollback.
+:::
 
 ## Summary
 

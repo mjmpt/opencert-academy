@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment platform runs new services with Istio sidecars, while a settlement adapter still runs outside the mesh. An audit finds that internal requests can arrive as plaintext at several services. The platform team needs to encrypt service traffic and authenticate mesh peers without taking the legacy adapter down during a single change window.
+:::
 
 ## What you need to know
 
@@ -102,21 +102,29 @@ After onboarding the adapter, the team tests peer identity and access policy. It
 
 Verification should cover both positive and negative cases. A meshed, authorized caller should connect. A plaintext caller should fail after strict enforcement. A meshed but unauthorized identity should be denied by authorization policy. These checks test different controls. Use the same DNS name, service port, and request method for controlled comparisons, and record timestamps so the mesh configuration and proxy logs can be correlated.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+During a migration check, the ledger request succeeds and packet inspection shows TLS, but the client log has no authenticated peer principal. The receiver is still `PERMISSIVE`, and the caller is an external adapter without an Istio sidecar. These observations show that some traffic is encrypted, not that this request used mutual TLS or supplied an identity for authorization. Compare the receiver's effective `PeerAuthentication` scope with the caller's proxy status, then test a controlled plaintext request and a meshed request. If policy requires an authenticated principal, stage `STRICT` on the intended workload after confirming the adapter's migration path. Do not infer identity from source IP or successful application response.
+
+:::predict The ledger request succeeds and TLS is visible, but no peer principal appears in the proxy record. What should the operator verify before claiming mTLS identity is established?
+Check the effective peer-authentication policy, caller proxy and certificate path, and observed connection mode. TLS alone does not prove mutual authentication. Test the intended meshed caller and controlled plaintext client, then separate authentication evidence from authorization results.
+:::
+
+:::warning Common pitfalls
 - **Treating `PERMISSIVE` as encrypted-only.** It accepts plaintext too. Use it as a migration state with an owner and exit condition.
 - **Applying mesh-wide strict mode before inventory.** Legacy clients and unmeshed probes can fail. Test scope first, then expand.
 - **Confusing Service and workload ports.** Port-level mTLS configuration uses the workload port. Compare the pod specification with the Service mapping.
 - **Assuming mTLS grants authorization.** It authenticates a peer and protects transport. Add an authorization rule for the required operation.
 - **Using principal rules with plaintext accepted.** Identity-based authorization depends on mTLS. Prefer strict peer authentication for those rules.
 - **Skipping negative tests.** A passing meshed request does not prove that plaintext or unauthorized requests are rejected.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose `STRICT` when a receiving workload must reject non-mTLS connections.
 - Distinguish mesh, namespace, workload, and workload-port policy scope.
 - Explain why legacy non-mesh callers can fail when strict mTLS is introduced.
 - Separate transport authentication from authorization and network reachability.
+:::
 
 ## Summary
 

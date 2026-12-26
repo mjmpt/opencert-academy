@@ -33,9 +33,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team is introducing Cilium policy to a cluster that already hosts several services. The security team wants a phased rollout that measures impact before the application teams rely on restrictive rules. A change request also asks what `always` and `never` mean, and whether a policy can enforce ingress while leaving egress open.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,31 @@ For a broad change to `always`, inventory endpoints without explicit policies an
 6. Monitor drops and application health during the rollout.
 7. Keep a scoped rollback that restores the prior configuration and policy revision.
 
-## Common pitfalls
+### Diagnostic follow-up: reason about the selected direction
 
+A policy selects the billing database and contains an ingress rule for the application. In `default` mode, that selection restricts ingress for the selected endpoints; it does not, by itself, make egress restrictive. Check the active mode and rule direction before interpreting a successful outbound connection as a policy bypass. Another applicable policy may also allow traffic because allow rules are additive. Review the policies selecting the endpoint and their direction-specific effects.
+
+For a pilot, write the expected flow matrix before changing the agent mode: application to database allowed, unapproved peer to database denied, and database egress behavior recorded separately. Test the same cases after the change and observe policy verdicts and application health. If the setting is `always`, all endpoints are subject to enforcement and the team must review endpoints without explicit policies. If it is `never`, policy rules are not acting as controls. Do not use either mode as a quick way to fix one missing flow.
+
+:::predict A selected database endpoint has an ingress allow rule, and an operator assumes its egress is also denied in `default` mode. What should be checked before relying on that assumption?
+Check the active enforcement mode and the policy's egress section, then review other policies selecting the endpoint. Enforcement is direction-specific, and allow rules from applicable policies are additive.
+:::
+
+:::warning Common pitfalls
 - **Assuming `default` means default-deny everywhere.** It starts unrestricted and changes per selected endpoint and direction.
 - **Treating `always` as equivalent to `default`.** `always` enables enforcement even on endpoints without selecting rules.
 - **Assuming `never` merely logs policy decisions.** It disables policy enforcement and permits traffic.
 - **Forgetting the other policies.** Review every rule selecting the endpoint because matching allows combine.
 - **Ignoring health traffic.** Check the documented cluster health requirements before broad enforcement changes.
 - **Applying the default-deny exception to Layer 7 rules.** The documented exception does not neutralize Layer 7 drops.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare the baseline behavior of `default`, `always`, and `never`.
 - Determine which traffic direction changes when a selected rule has ingress or egress content.
 - Explain why multiple allow rules must be reviewed together.
 - Recognize the Layer 7 limitation of the default-deny control.
+:::
 
 ## Summary
 

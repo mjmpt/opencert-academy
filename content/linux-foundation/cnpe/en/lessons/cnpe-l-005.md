@@ -29,9 +29,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling platform has frequent pending Pods during a weekday peak. The cluster team finds that several services request far more CPU than their typical daytime use, but one service also runs a nightly reconciliation job. The team needs to reduce over-reservation without causing peak failures or disrupting the batch window.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,59 @@ Suppose the canary Pods schedule successfully, but their HPA utilization stays a
 
 After the test, the engineer compares four outcomes: application reliability, HPA behavior, scheduler placement, and total node demand. If one fails its agreed threshold, the operator restores the previous manifest and confirms that the rollback itself has completed. If the change meets the service objective, the team updates its baseline with the measurement window and evidence. It then repeats the process for the next workload class. This staged approach keeps a single service's effects visible and avoids applying one service's resource profile to workloads with different peak or batch behavior.
 
-## Common pitfalls
+### Diagnostic follow-up: interpret a canary that scales out
 
+The request change passes admission and the canary Pods become Ready, but HPA utilization stays above target and replica count increases. Compare traffic, request values, the HPA target, and the baseline on the unchanged replicas over the same observation window. Check whether added replicas improve latency and whether the node pool can place them. If scheduling is blocked, inspect events and eligible-node capacity. If application latency worsens as replicas rise, check downstream pressure before increasing the ceiling.
+
+A request that becomes smaller can increase CPU utilization relative to that request even when observed CPU use is unchanged. Therefore, a change can alter HPA behavior and offset packing gains. If the agreed service threshold fails, restore the previous manifest through the normal delivery process, verify rollback completion, and record the evidence. Do not keep lowering requests to make the utilization graph look better.
+
+:::predict The canary is Ready, but HPA utilization rises and creates more replicas. What should be compared before deciding that the smaller request reduced capacity cost?
+Compare HPA target and replica behavior, latency, throttling, scheduler placement, node demand, and traffic against the same baseline window. A lower request can raise utilization relative to the request and increase replicas, so readiness alone does not establish a cost reduction.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-005-request-hpa-canary",
+  "type": "branch",
+  "title": "Evaluate a request change safely",
+  "prompt": "Use the canary and autoscaler evidence before keeping the new request.",
+  "trademark": "Illustrative Kubernetes administration exercise based on Kubernetes documentation. OpenCert Academy is independent of the Kubernetes project.",
+  "start": "canary",
+  "nodes": {
+    "canary": {
+      "prompt": "The canary Pods are Ready after a request reduction. HPA utilization rises above target and replica count increases. What is the first useful comparison?",
+      "choices": [
+        {"label": "Compare the HPA target, same-window baseline, latency, throttling, replicas, and node demand.", "verdict": "best", "outcome": "The team can tell whether the request change altered scaling or service behavior.", "explain": "CPU utilization is relative to the request. Readiness alone does not establish lower cost or safe performance.", "next": "decision"},
+        {"label": "Lower the request again until HPA utilization falls.", "verdict": "avoid", "outcome": "Repeated reductions may increase scaling pressure without resolving the cause.", "explain": "Measure the current change against the baseline and service thresholds before making another adjustment."},
+        {"label": "Increase the node ceiling immediately and leave the manifest unchanged.", "verdict": "avoid", "outcome": "The action may add capacity without identifying the bottleneck.", "explain": "Check whether replicas are Pending and what their events say before changing node capacity."}
+      ]
+    },
+    "decision": {
+      "prompt": "The same-window comparison shows the replica count doubled, latency worsened, and added Pods are Pending for lack of eligible-node capacity. What should the operator do?",
+      "choices": [
+        {"label": "Keep the smaller request because the Pods that started are Ready.", "verdict": "avoid", "outcome": "The service and scheduling thresholds are not met.", "explain": "Readiness of some Pods does not outweigh worse latency and unschedulable replicas."},
+        {"label": "Restore the previous manifest through the normal delivery path, verify rollback, and investigate the scaling and capacity evidence.", "verdict": "best", "outcome": "The canary is bounded and the known-good configuration is restored.", "explain": "When agreed thresholds fail, restore the prior request and preserve the measurements before planning another test."},
+        {"label": "Set the request equal to the container limit so utilization is predictable.", "verdict": "avoid", "outcome": "The change is not supported by the observed workload profile.", "explain": "Requests and limits have different purposes. Do not set them equal merely for simplicity."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Using a quiet-hour average. Include scheduled and seasonal peaks.
 - Reducing memory based on CPU graphs. Track memory independently.
 - Ignoring autoscaler math. Requests can change utilization percentages.
 - Setting a CPU limit without checking throttling. Measure latency during the trial.
 - Changing every service at once. Isolate effects with a controlled rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how requests affect scheduling and autoscaling calculations.
 - Distinguish CPU throttling from memory termination behavior.
 - Select evidence that supports a right-sizing change.
 - Define rollback signals before changing production resources.
+:::
 
 ## Summary
 

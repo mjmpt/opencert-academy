@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has a Kubernetes platform shared by six product teams. Its build job pushes an image tagged `latest`, then a deployment job runs `kubectl set image` against production. The team cannot reliably connect a running Pod to a reviewed commit, and a rollback sometimes pulls the newer image behind the same tag. The platform group needs a controlled pipeline handoff that leaves an auditable release record.
+:::
 
 ## What you need to know
 
@@ -129,21 +129,33 @@ After the configuration change reaches the watched revision, Argo CD compares th
 
 For a failed release, first determine the configuration revision and digest currently declared. Compare that with the Deployment's Pod template and the image IDs reported by the running Pods. Then review rollout status and events. If the image fails to start or readiness never succeeds, stop promotion and restore the prior known-good configuration revision. Reverting Git is usually clearer than editing the live object by hand, because the controller would otherwise restore the committed desired state. Record any emergency manual repair and reconcile it back into source.
 
-## Common pitfalls
+### Diagnostic follow-up: verify artifact identity at each handoff
 
+A production Deployment reports the new configuration revision, but one running Pod still reports the prior image ID. Compare the approved source commit, the digest captured from the registry push, the image reference in the rendered environment configuration, the Deployment Pod template, and each running Pod's image ID. Do not infer the running artifact from a mutable tag or from a green CI job. The handoff has separate build, publication, configuration, reconciliation, and runtime evidence.
+
+If the environment repository has the correct digest but a Pod is still old, inspect rollout status, events, and readiness to determine whether replacement is still in progress or blocked. If the Pod template uses an older digest, check whether the intended configuration change reached the watched revision. If the digest differs from the CI push result, stop promotion and investigate repository, tag, or pipeline mapping. Restore the prior known-good configuration revision through Git when the candidate cannot be validated; record any emergency live repair and reconcile it back into source.
+
+A release record should link the change ticket, source commit, build and scan result, registry digest, environment commit, controller revision, and runtime image IDs. The record should also note which health checks passed. This enables an operator to locate a mismatch without rebuilding or republishing an image unnecessarily.
+
+:::predict CI succeeded and the environment repository contains the intended digest, but a running Pod reports a different image ID. Which handoff records should be compared before deciding whether to republish or roll back?
+Compare the registry push digest, environment commit and rendered Pod template, controller revision, rollout events, and running Pod image IDs. The mismatch could be in reconciliation or rollout, so do not republish until the handoff boundary is identified.
+:::
+
+:::warning Common pitfalls
 - **Building and deploying from different commits.** Pass the source revision through the build metadata and release record.
 - **Reusing `latest` for production.** Pin the approved content with a digest or enforce unique protected release tags.
 - **Assuming a successful push is a successful release.** Observe synchronization, rollout health, and application behavior.
 - **Giving every CI job cluster-admin access.** Scope identities to their actual registry or namespace duties.
 - **Scanning a tag and deploying a different artifact.** Scan and promote the same digest.
 - **Editing the live Deployment during a GitOps incident.** Reconcile the repair into the watched source to prevent it being overwritten.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace source revision, build output, image reference, and cluster state as separate pipeline evidence.
 - Choose where approval belongs before production promotion.
 - Recognize why immutable artifact identity improves rollback and auditability.
 - Distinguish controller synchronization from application health.
+:::
 
 ## Summary
 

@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform team receives an alert that dozens of managed cache resources have not changed status for an hour. The operator Deployment is running, but a recent release changed a watched API version and expanded its permissions. Teams have also reported that deleting a cache request leaves cloud resources behind. The incident lead needs to restore reconciliation, protect data, and plan a safe operator upgrade.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,57 @@ For the upgrade, the team stages the CRD and controller changes in a test cluste
 
 At closeout, the incident record includes the affected object names, failed permission, corrected policy revision, operator image digest, CRD revision, external cleanup outcome, and verification signals. It does not include credentials. This record lets the next on-call engineer distinguish a controller outage from an application problem and provides a specific rollback point if the same failure returns.
 
-## Common pitfalls
+### Worked diagnostic: repair the loop before handling deletion
 
+Several cache resources remain unchanged, while the operator process is Running. Logs show a forbidden error on a status update, and a terminating resource still carries the operator's finalizer. Process health alone does not explain either symptom. First restore the least-privilege permission required for status reconciliation and confirm that a current generation is processed. Then inspect the terminating object's finalizer and the external cache record. If cleanup is still blocked by provider authentication, restore the approved identity and let the responsible controller finish cleanup. Do not remove the finalizer just to make the Kubernetes object disappear: that can leave the external cache behind. Keep upgrade and cleanup evidence tied to the controller version and CRD schema used during the incident.
+
+```oca-lab
+{
+  "id": "cnpe-l-022-controller-recovery",
+  "type": "branch",
+  "title": "Restore controller reconciliation safely",
+  "prompt": "Use status, logs, and deletion state to select the next controlled action.",
+  "start": "reconcile",
+  "nodes": {
+    "reconcile": {
+      "prompt": "The operator is Running, cache objects have stale observed generations, and logs show `forbidden` on a status update. What should happen first?",
+      "choices": [
+        {"label": "Grant the service account cluster-admin so every reconciliation can proceed.", "verdict": "avoid", "outcome": "Overgrant controller authority", "explain": "The evidence identifies a missing status permission. Broad administrator access exceeds the supported need and increases blast radius."},
+        {"label": "Compare the service account's current Role and RoleBinding with the required status permission, then apply the narrow correction through the release owner.", "next": "deletion", "verdict": "best", "outcome": "Repair the specific reconciliation dependency", "explain": "A scoped permission correction addresses the logged failure while preserving least privilege and the change record."}
+      ]
+    },
+    "deletion": {
+      "prompt": "Reconciliation resumes, but a deleting cache object remains with the operator's finalizer and the provider call still fails authentication. What is the safe next step?",
+      "choices": [
+        {"label": "Restore the approved provider identity, confirm the external cache and retention state, and let the responsible controller complete its documented cleanup.", "verdict": "best", "outcome": "Complete owner-managed cleanup", "explain": "A finalizer represents pending cleanup. Restoring the dependency lets the controller finish while the operator verifies any external resource."},
+        {"label": "Remove the finalizer immediately so the Kubernetes object disappears and the alert clears.", "verdict": "avoid", "outcome": "Risk leaving an external resource orphaned", "explain": "Removing a finalizer can delete the API record while the external cache remains. Confirm cleanup consequences before any authorized manual removal."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Kubernetes operator operations exercise."
+}
+```
+
+:::predict Cache objects have stale observed generations, the controller logs show `forbidden` on status writes, and a deleting object still has its finalizer. What should be repaired before deciding whether finalizer removal is safe?
+Restore the controller's narrowly scoped status permission and confirm reconciliation resumes. Then identify what the finalizer owns, verify the external cache state and provider access, and use the documented cleanup process. Do not manually remove the finalizer until an authorized owner has confirmed the orphan and data-retention consequences.
+:::
+
+:::warning Common pitfalls
 - **Equating Running with healthy reconciliation.** Check errors, conditions, permissions, and dependency access.
 - **Granting broad RBAC to clear a forbidden error.** Add only the needed verbs and resource types at the narrowest scope.
 - **Deleting a finalizer to clear a stuck object.** Determine and complete the external cleanup obligation first.
 - **Upgrading controller code without compatible CRDs.** Test schema and controller versions together against existing resources.
 - **Rolling back only the container image.** Verify that the old controller can read stored objects and tolerate completed external changes.
 - **Treating a vanished custom resource as proof of data cleanup.** Confirm the provider-side outcome independently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagnose a controller that is running but cannot make progress.
 - Relate service accounts and RBAC scope to operator actions.
 - Explain why finalizers delay deletion and what risk manual removal creates.
 - Plan a CRD and controller rollout that preserves compatibility.
 - Distinguish Kubernetes object deletion from external resource cleanup.
+:::
 
 ## Summary
 

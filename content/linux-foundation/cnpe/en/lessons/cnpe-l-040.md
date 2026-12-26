@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company publishes a Kubernetes service several times each day. Its build job produces an image, but the team scans only the source repository and has no record of which packages were inside the released artifact. An audit also found that an old base image and an overly permissive deployment setting reached production. The platform engineer must place checks at artifact boundaries and make the result part of release evidence.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,30 @@ At release time, compare the deployed image digest with the digest that passed c
 
 For each artifact, collect the commit, immutable image reference, scan job result, scanner configuration, report, SBOM if required, exception record, and promotion event. Restrict write permissions on reports and registry promotion. Separate the identity that scans from the identity that deploys when the organization needs independent approvals. Make the release job depend on successful checks so the order is enforced by the pipeline graph rather than by a note in a runbook.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The pipeline shows a passing vulnerability scan, but the report names a build tag and the deployment record contains a digest promoted from another pipeline run. A mutable tag can point to different content over time, so the passing result may not describe the deployed image. Compare report subject, build provenance, promotion record, and deployed digest. If they do not match, scan the exact digest scheduled for release and attach that result to release evidence. Keep configuration compliance results separate from artifact findings, and record policy and scan time. Do not waive the mismatch because tag strings look similar. Hold the evidence claim until artifact identity is proven.
+
+:::predict The scan passed for a build tag, but production references a different image digest. What must match before the scan can support the release decision?
+Trace build and promotion records and verify the scan subject is the exact deployed digest. If not, scan the release digest and attach the result with policy and timestamp; keep configuration evidence separate.
+:::
+
+:::warning Common pitfalls
 - **Scanning source but not the final image.** Scan the built artifact that will be promoted.
 - **Assuming detections fail the job automatically.** Configure and test the scanner's exit behavior for the selected threshold.
 - **Rebuilding after the scan.** Promote the same digest that produced the passing evidence.
 - **Calling an SBOM a compliance certificate.** Treat it as component inventory and evaluate policy separately.
 - **Ignoring scan errors as clean results.** Distinguish tool or database failures from a completed scan with no findings.
 - **Keeping only an aggregate pass badge.** Retain the report, policy, tool context, revision, and artifact identifier.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a scanner to source, dependencies, images, or deployment configuration.
 - Place artifact scanning before publication or deployment.
 - Configure a result threshold and verify that it blocks promotion as intended.
 - Explain what an SBOM documents and what it does not prove.
 - Connect the deployed digest to the artifact that passed the pipeline checks.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A health provider deploys tenant monitoring stacks through Argo CD. A cleanup commit accidentally removes a directory from the repository, and the team discovers that some applications automatically synchronize changes. Engineers want routine updates to deploy without a CI system holding cluster credentials, but they must prevent a mistaken empty render from deleting tenant resources.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,31 @@ An application can be out of sync after successful apply if a field is mutated b
 | Self-heal | Reapplies Git state after live drift | Could it undo an incident response action? |
 | Allow empty | Permits pruning when output contains no resources | Is an empty target set explicitly intended? |
 
-## Common pitfalls
+### Diagnostic follow-up: treat an empty render as a deletion event
 
+A tenant generator changes from 24 rendered objects to an empty output after a directory rename. Automated sync is enabled, pruning is disabled, and the Application is out of sync. The first job is to confirm the watched path, branch, revision, generator inputs, and rendered object count. Compare the output with the last known-good revision. Do not enable pruning or `allowEmpty` to make the sync status green. The empty render is evidence of a source or generator problem until the owning team confirms that all resources should be removed.
+
+If the output is accidental, restore the intended path through a reviewed source change and confirm the corrected objects are rendered before allowing reconciliation. If deletion is intentional, get an explicit impact review that covers data-bearing objects and deletion order. Check whether a field that appears different is owned by an autoscaler or admission controller before changing self-heal or adding an ignore rule. Keep the controller's desired state, the live state, and the generated output as separate evidence in the incident record.
+
+:::predict A rename leaves the generator with zero objects, and the application becomes out of sync. What should the operator verify before allowing any deletion, and what must not be used as a shortcut?
+Verify the source path, branch, revision, generator inputs, intended target set, and rendered output with the owner. Do not enable pruning or allowEmpty merely to clear the sync status; first establish whether the empty output is intentional and safe.
+:::
+
+:::warning Common pitfalls
 - **Assuming automated sync includes pruning.** Confirm each policy field and its default.
 - **Granting CI cluster credentials unnecessarily.** Let a cluster-side controller pull approved desired state where practical.
 - **Enabling empty output without validation.** Check generated object counts and guard unexpected deletions.
 - **Expecting a failed sync to retry forever.** Configure bounded retries and alert on persistent failure.
 - **Using manual rollback without considering automation.** Revert through the tracked source or the documented compatible workflow.
 - **Treating self-heal as a substitute for incident procedure.** Record temporary interventions and reconcile them intentionally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish automated sync, pruning, self-healing, and allow-empty behavior.
 - Select safeguards for deletion-sensitive resources.
 - Explain how pull-based delivery reduces direct CI cluster access.
 - Diagnose why a change may remain out of sync after an attempted deployment.
+:::
 
 ## Summary
 

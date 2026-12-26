@@ -33,8 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A healthcare analytics provider runs a reporting cluster in one region and a recovery cluster in another. A change request asks the platform team to share selected services while keeping cluster administration independent. The team must decide what Cluster Mesh provides, what it does not, and which trust and network conditions must be satisfied before connection.
+:::
 
 ## What you need to know
 
@@ -90,21 +91,29 @@ If a connection fails, it checks local Cilium health, Cluster Mesh status, node 
 
 For a new cluster, choose its name and ID at install time. Confirm the peer version and datapath settings first. Prepare the certificate trust and stable API-server reachability according to the chosen deployment method. Then enable Cluster Mesh on each side, connect the contexts, wait for status, and run the multi-cluster connectivity test. Treat changes to cluster identity as a workload-impacting migration because existing workload identities need recreation.
 
-## Common pitfalls
+### Worked diagnostic: distinguish mesh control state from an application path
 
+Both clusters report healthy local Cilium status, but a consumer in `west` cannot reach a selected endpoint in `east`. A healthy local status does not establish a working mesh path. Compare Cluster Mesh status in both contexts, verify that the intended clusters are connected, and check that PodCIDRs and node addresses do not conflict. Confirm node reachability and, for native-routing deployments, that the required pod routes exist. Then verify that the service was intentionally shared and that policy permits the consumer. Do not respond by broadening firewall access or changing cluster identity until the failing boundary is known. Mesh membership is a shared trust decision, so keep the two cluster owners involved and document which cluster and service are intended to communicate.
+
+:::predict Each cluster reports healthy Cilium agents, but the multi-cluster connectivity test fails. The cluster inventory shows that one peer node address is unreachable from the other cluster. Is the service policy the first item to change?
+No. The evidence points first to a node-reachability prerequisite for the mesh. Confirm the documented network path with the network owner and inspect Cluster Mesh status in both contexts. Check address overlap and routing before evaluating policy. Change policy only after the control-plane and datapath prerequisites are established.
+:::
+
+:::warning Common pitfalls
 - **Treating a mesh as one Kubernetes cluster.** API servers and workload ownership remain separate. Use explicit deployment and access workflows for each cluster.
 - **Assuming the control plane carries application packets.** Pod traffic is forwarded between nodes through the datapath. Verify node and, where required, pod routing.
 - **Ignoring address overlap.** Unique, non-conflicting PodCIDRs are a prerequisite. Resolve IPAM planning before connecting the clusters.
 - **Joining clusters with different trust postures.** Membership creates a shared trust domain. Review control-plane security and incident response first.
 - **Changing cluster IDs casually.** IDs affect security identities. Plan a controlled workload restart if an identity change is unavoidable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Cluster Mesh extends Cilium networking across independent Kubernetes clusters.
 - Distinguish shared networking from shared Kubernetes control-plane ownership.
 - Identify the trust-domain consequence of joining clusters.
 - Recognize datapath, version, CIDR, and node reachability prerequisites.
 - Select full or partial membership based on intended connectivity and trust boundaries.
+:::
 
 ## Summary
 

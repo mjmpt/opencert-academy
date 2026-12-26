@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retail platform reports a rise in checkout errors after a routine deployment. Some replicas respond while others fail, and the on-call engineer has a short change window before the morning traffic peak. The platform operator must decide whether the fault belongs to the application, its dependencies, or the Kubernetes cluster before restarting or rolling back anything.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,57 @@ A useful incident note links each conclusion to evidence. “One application rev
 
 No single row is decisive in isolation. Use correlated timestamps and the ownership chain to support the diagnosis.
 
-## Common pitfalls
+### Worked diagnostic: let impact scope drive the first branch
 
+One checkout Pod has restarted twice and reports liveness failures. Other applications on its node are healthy, and the expected nodes are Ready. The available evidence favors a workload or configuration investigation over a node restart. Capture the Pod description, events, current and previous container logs, owner reference, and rollout revision before changing anything. If the logs identify a missing configuration key, compare the Deployment template with the approved revision and correct the reference through the owning controller. If instead unrelated Pods on the same node are failing, widen the investigation to node conditions and scheduling. Do not delete the child Pod as a permanent repair: its controller can recreate the same failing template.
+
+```oca-lab
+{
+  "id": "cnpe-l-029-workload-cluster-triage",
+  "type": "branch",
+  "title": "Scope a Kubernetes incident from evidence",
+  "prompt": "Choose the next inspection based on the number and placement of affected workloads.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "One Deployment-managed checkout Pod has restarted twice. Other applications on its node are healthy and all expected nodes are Ready. What should be inspected first?",
+      "choices": [
+        {"label": "Reboot the node because a restart count increased on a Pod scheduled there.", "verdict": "avoid", "outcome": "Escalate beyond the evidence", "explain": "One workload's restart count does not establish a node fault. Peer workloads and node state do not support a cluster-wide action."},
+        {"label": "Capture the Pod's events and current or previous logs, then trace its owner to the Deployment template and revision.", "next": "remediation", "verdict": "best", "outcome": "Keep the investigation at workload scope", "explain": "The impact is isolated to one application, so inspect its lifecycle and configuration before widening scope."}
+      ]
+    },
+    "remediation": {
+      "prompt": "The previous log reports a missing configuration key in the active revision. Which remediation and confirmation fit the evidence?",
+      "choices": [
+        {"label": "Correct the owning template through the reviewed release path, then verify rollout, ready endpoints, and a representative request.", "verdict": "best", "outcome": "Fix the supported workload cause and verify recovery", "explain": "The log and revision support a configuration correction. Endpoint and request checks confirm the original service path recovers."},
+        {"label": "Delete the child Pod and close the incident if the replacement shows Running once.", "verdict": "avoid", "outcome": "Leave the controller template unchanged", "explain": "The controller can recreate the same faulty template, and Running alone does not establish readiness or user-facing recovery."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Kubernetes incident triage exercise."
+}
+```
+
+:::predict One checkout Pod has liveness failures and a previous log names a missing configuration key. Other workloads on its node are healthy and nodes are Ready. Should the team restart the node or inspect the workload owner and revision?
+Inspect the workload owner, Deployment template, configuration reference, events, and previous logs first. The evidence is isolated to one workload and points to a configuration boundary. Use the reviewed deployment path for a scoped correction, then verify rollout, endpoints, and a representative request.
+:::
+
+:::warning Common pitfalls
 - Restarting every Pod before collecting logs destroys useful transient evidence. Capture current and previous logs first, then make a scoped change.
 - Treating Running as equivalent to Ready can hide a traffic exclusion. Inspect readiness and Service endpoints as well as phase.
 - Treating every restart as an application crash ignores probe failures, resource pressure, and node conditions. Correlate the Pod's events with node status.
 - Deleting a Deployment-managed Pod as a permanent fix leaves its template unchanged. Find and correct the controller configuration or roll back the faulty revision.
 - Running a cluster dump for a narrow application fault can create unnecessary sensitive output. Use targeted inspection first and handle broad bundles under policy.
 - Declaring a node fault because one Pod fails ignores application-specific evidence. Compare other workloads and the node's conditions before escalating.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use impact scope to form, and then test, a workload or cluster hypothesis.
 - Select `describe`, `get`, and `logs` commands that expose the relevant object state and event history.
 - Recognize why a Pod's controller owner is important before changing the child object.
 - Distinguish node readiness evidence from application process and probe evidence.
 - Choose a scoped, reversible remediation and define how to verify recovery.
+:::
 
 ## Summary
 

@@ -38,9 +38,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs a Kubernetes platform shared by editorial, streaming, and analytics teams. The monthly infrastructure bill rose, yet streaming requests still have high tail latency during evening peaks. The platform group needs to decide whether to right-size requests, change autoscaling, or add capacity without sacrificing the service objective.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,30 @@ Record changed request values, the observation window, the service objective, an
 | Pending pods and events | Scheduling could not place requested replicas | Is node capacity or a placement constraint blocking progress? |
 | Latency and error percentiles | User-facing behavior across request distributions | Did the capacity change preserve the service objective? |
 
-## Common pitfalls
+### Worked diagnostic: don't lower requests from an average alone
 
+The streaming API usually uses less CPU than its request, but the evening peak approaches that request while tail latency breaches the service objective and some new replicas remain Pending. These signals point to at least two questions: whether the workload can use more replicas, and whether the cluster can schedule them. Check that the HPA has current metrics and that every relevant container defines the request used for utilization. Inspect Pending pod events and retained peak-period measurements before right-sizing. If scaling adds replicas but the database connection wait increases, do not continue scaling blindly; investigate the downstream constraint. Any canary change should preserve a rollback condition tied to latency, errors, and scheduling, not merely lower average CPU.
+
+:::predict The streaming service's typical CPU use is below its request, but peak use approaches it, p99 latency breaches the objective, and three replicas are Pending. Is reducing the request alone a supported fix?
+No. The measurements show peak demand and a scheduling-capacity issue as well as a scaling question. Confirm metric freshness and HPA requests, inspect Pending pod events and peak history, then test a scoped reversible change while watching tail latency, errors, replicas, and node capacity.
+:::
+
+:::warning Common pitfalls
 - Treating current CPU use as a complete efficiency history ignores peaks and workload seasonality. Review retained metrics across a representative interval.
 - Lowering requests based only on average use can cause contention during bursts. Include peak demand, latency, and scheduling behavior.
 - Assuming HPA creates compute capacity confuses replica count with cluster capacity. Check for pending pods and node autoscaling behavior.
 - Reading utilization percentages without checking requests ignores the denominator. Confirm requests exist for the resource metric being used.
 - Using average latency can hide a poor tail. Inspect percentiles and service objectives for user-facing impact.
 - Reducing node count before checking resilience and peak headroom can turn a cost change into an outage. Test the change against recovery and peak conditions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate declared requests and observed usage when evaluating resource allocation.
 - Interpret autoscaling metrics in light of requests, metric availability, and replica limits.
 - Separate a workload replica bottleneck from insufficient node capacity or a downstream bottleneck.
 - Evaluate efficiency with service performance, including latency distributions and errors.
 - Use a representative before-and-after window and define a rollback condition for capacity changes.
+:::
 
 ## Summary
 

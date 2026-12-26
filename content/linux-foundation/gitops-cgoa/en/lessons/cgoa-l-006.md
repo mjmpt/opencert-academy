@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team merges a reviewed configuration change that points a service to a new internal endpoint. The repository shows the new commit, but the production dashboard still reports the old endpoint and the service cannot reach its dependency. The on-call engineer needs to determine whether the controller has not fetched the revision, has failed to apply it, or has applied it while the workload remains unhealthy.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,72 @@ After a correction, verify each stage again. Confirm the new revision, selected 
 
 Use read-only inspection first. Avoid deleting controller state or forcing broad synchronization during an incident unless the failure mode and recovery procedure are known. A forced action can apply unrelated pending changes or remove resources if deletion behavior is enabled. For changes that affect service availability, use a small reviewed patch and observe the outcome. Keep secrets out of diagnostic transcripts, and record only the identity and status needed to explain the failure.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gitops-cgoa-006-stage-branch",
+  "type": "branch",
+  "title": "Locate the endpoint failure",
+  "prompt": "Follow revision, apply, and health evidence in order before changing production.",
+  "start": "revision-check",
+  "nodes": {
+    "revision-check": {
+      "prompt": "A reviewed endpoint change is merged. Production still shows the old endpoint. The source status names the prior commit, while the repository contains the new commit. What is the best first investigation?",
+      "choices": [
+        {
+          "label": "Confirm the production target and watched reference, then inspect source retrieval status, events, and access evidence for the new commit.",
+          "next": "health-check",
+          "verdict": "best",
+          "outcome": "The earliest unverified stage is investigated",
+          "explain": "The target reports the prior revision, so apply and workload health are downstream questions. Establish whether the correct production reconciler can see and fetch the intended reference before changing the endpoint again."
+        },
+        {
+          "label": "Restart the application pods and force an apply before checking which revision production watches.",
+          "verdict": "avoid",
+          "outcome": "A downstream action is taken without revision evidence",
+          "explain": "A restart cannot make an old source revision contain the merged change. Confirm target identity and source retrieval first."
+        }
+      ]
+    },
+    "health-check": {
+      "prompt": "Production now reports the new revision and successful apply. The live endpoint is correct, readiness is true, but the dependency probe shows DNS resolution followed by a denied TCP connection. What should the responder do?",
+      "choices": [
+        {
+          "label": "Keep the endpoint change, inspect the responsible network policy and service telemetry, and submit a scoped correction to its owning team.",
+          "verdict": "best",
+          "outcome": "The remaining failure is handled at the dependency layer",
+          "explain": "Source retrieval and apply succeeded, and the endpoint is present. The denied connection points beyond GitOps application to a dependency path. Preserve the stage evidence and route a focused change to the policy owner."
+        },
+        {
+          "label": "Revert the endpoint immediately because the service probe failed, without checking policy ownership.",
+          "verdict": "avoid",
+          "outcome": "A correct configuration may be rolled back while the cause persists",
+          "explain": "The current evidence shows the new endpoint was applied and the connection is denied. Reverting can hide the network cause and restore an obsolete target."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict gitops-cgoa-006: Production reports the new revision and successful apply. The live endpoint is correct and readiness is true, but a dependency probe resolves DNS then gets a denied TCP connection. Which layer should the engineer investigate?
+Investigate the dependency network path, including the policy and its owner, while retaining the evidence that source retrieval and apply succeeded. Readiness is not proof that the dependency is reachable. A scoped correction should go through the owning network configuration path, followed by checks of the reconciled policy, connection probe, and application behavior. Reverting a correct endpoint without investigating the denied connection can restore stale configuration and leave the underlying access failure unresolved.
+:::
+
+:::warning Common pitfalls
 - **Treating a merged commit as a completed deployment.** Confirm the revision observed by the target controller and the applied object.
 - **Restarting controllers before reading conditions.** Preserve the first failure evidence and correct its cause.
 - **Stopping at a successful apply.** Verify workload readiness and a service-level signal separately.
 - **Using the wrong target context.** Confirm cluster, namespace, source reference, and reconciler scope before remediation.
 - **Ignoring suspension or ownership policy.** These controls may intentionally pause or delegate parts of the loop.
 - **Forcing a broad sync to clear a warning.** Understand its impact and scope before triggering changes during production response.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the feedback path from source retrieval through observation and attempted correction.
 - Distinguish source, render, apply, and health failures using evidence.
 - Explain why successful reconciliation does not guarantee application health.
 - Recognize suspension, scope, and competing ownership as relevant context.
+:::
 
 ## Summary
 

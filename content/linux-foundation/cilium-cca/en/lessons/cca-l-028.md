@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company runs a Kubernetes cluster on its own rack servers. External applications must reach selected services, and the network team wants the ToR routers to learn the relevant cluster routes dynamically. The cluster currently has working pod-to-pod traffic, but no reliable path from the corporate network to service addresses. The change needs a clear boundary between Cilium's BGP control plane, the packet datapath, and the routers that carry traffic.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,30 @@ Finally, have the network team confirm that the router accepted and installed th
 
 For peer auto-discovery, the documented `DefaultGateway` mode can discover a default gateway and form a BGP session, typically to a ToR switch. The switch must support dynamic neighbors with a listen range, and its configuration must match the Cilium peer assumptions. In a multihomed setup, this mode establishes one session per address family using the lower-metric default route; it does not create multiple sessions for that same family. Configure peer addresses manually when the design requires multiple concurrent peers for one family.
 
-## Common pitfalls
+### Worked diagnostic: an established peer is not route acceptance
 
+The Cilium BGP peer is `established`, but the external client still cannot reach the selected service. This proves that a BGP session exists; it does not prove that the right prefix was selected, advertised, accepted by the router, or usable along the return path. Check the node selector and advertisement resource status, compare Cilium's available and advertised routes with the approved prefix list, then ask the network team whether the router installed the route. Finally test from an authorized external host and verify the service response. Keep these records separated in the change ticket so a healthy session cannot mask an empty advertisement or an external route-filter issue.
+
+:::predict `cilium bgp peers` shows the expected peer as established, but the route view contains no expected service prefix. Should the team restart agents or ask the router team to change filters immediately?
+Neither action is supported yet. Inspect the selected nodes, advertisement resource and Cilium's available and advertised routes first. Confirm which prefix the change intended to announce. Only after Cilium advertises the expected route should the network team check router acceptance, filters, and the return path.
+:::
+
+:::warning Common pitfalls
 - **Expecting BGP to fix internal forwarding.** It advertises routes externally but does not program the datapath or create cluster reachability.
 - **Advertising an unapproved prefix.** Review the advertisement scope and router filters before enabling a speaker.
 - **Checking only the session.** Compare advertised routes, router-installed routes, and end-to-end traffic.
 - **Ignoring node selection.** Verify that labels select the intended nodes and that no conflicting configuration selects them.
 - **Mixing address families.** Align agent capability, peer transport, and route advertisements for IPv4 or IPv6.
 - **Assuming auto-discovery creates all peers.** Understand its default-route and multihoming limits before relying on it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what Cilium BGP advertises and what it does not configure.
 - Identify the roles of cluster configuration, peer configuration, and advertisement resources.
 - Choose between BGP, static routing, native routing, and egress-specific designs from the connectivity requirement.
 - Confirm matching address families and node selectors.
 - Use peer and route inspection to distinguish session health from route correctness.
+:::
 
 ## Summary
 

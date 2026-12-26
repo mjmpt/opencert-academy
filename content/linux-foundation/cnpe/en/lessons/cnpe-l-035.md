@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare platform team receives an incident ticket after a temporary administrator changed a production Secret and restored it minutes later. The current cluster can show the Secret now, but the security lead needs evidence of who issued the API request, when it occurred, and whether it succeeded. You must define an audit trail that captures useful events without routinely copying sensitive request bodies into broadly accessible logs.
+:::
 
 ## What you need to know
 
@@ -99,21 +99,89 @@ For incident response, query by cluster, time range, resource, namespace, and ac
 
 Before declaring readiness, confirm the policy covers each relevant control plane, rules match intended resources, the backend is durable, and delivery errors reach an operator. Confirm record permissions, retention, and backup with the owner. Save the policy version and a sanitized sample event so a reviewer can reproduce the query without credentials or unnecessary Secret contents.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A harmless ConfigMap update appears in local API server audit output, but the central security query returns no record for the test window. The policy match proves only that the API server generated an event. Check backend configuration, forwarding health, destination authentication, export and error metrics, and the retention query's time range. Compare another controlled event by identifier and timestamp before changing audit level. Raising detail to `RequestResponse` would not repair a delivery gap and could expose data unnecessarily. If forwarding is unavailable, preserve local evidence under the approved procedure, open an evidence-gap incident, and verify recovery with another harmless request. Record the affected interval and avoid claiming continuous audit coverage until the central destination confirms receipt.
+
+:::predict A test event is visible on the API server but absent from the central audit query. What should be collected before changing policy detail?
+Check backend and forwarder health, destination authentication, export and error metrics, event time or identifier, and query range. Policy matching does not prove durable receipt. Escalate the uncovered interval and confirm a harmless event reaches protected storage after repair.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-035-first",
+  "type": "branch",
+  "title": "Restore an auditable delivery path",
+  "prompt": "Separate event generation from durable receipt and verify the evidence gap.",
+  "trademark": "Illustrative Kubernetes platform administration exercise based on public project documentation. OpenCert Academy is independent of the projects.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A harmless ConfigMap update appears in local audit output but not central storage. What should be checked before changing audit level?",
+      "choices": [
+        {
+          "label": "Check backend, forwarder, export and error metrics, destination authentication, and query time range.",
+          "verdict": "best",
+          "outcome": "The investigation tests delivery without raising data exposure.",
+          "explain": "Local generation does not establish durable receipt.",
+          "next": "second"
+        },
+        {
+          "label": "Increase every request to RequestResponse.",
+          "verdict": "avoid",
+          "outcome": "Sensitive data may be recorded without fixing delivery.",
+          "explain": "First locate the delivery failure."
+        },
+        {
+          "label": "Close the incident because local output proves durability.",
+          "verdict": "avoid",
+          "outcome": "Local generation does not prove central persistence.",
+          "explain": "Verify receipt at the protected destination."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Forwarding is restored. How should the team verify recovery and report the gap?",
+      "choices": [
+        {
+          "label": "Submit a harmless change, confirm its destination event, check metrics, and record the affected interval.",
+          "verdict": "best",
+          "outcome": "Recovery is tested end to end and the gap remains visible.",
+          "explain": "Retain event identifier, policy revision, query, and delivery result."
+        },
+        {
+          "label": "Delete local records and leave the dashboard green.",
+          "verdict": "avoid",
+          "outcome": "Evidence is destroyed and the gap hidden.",
+          "explain": "Preserve records and report the uncovered period."
+        },
+        {
+          "label": "Use a current policy report as historical proof.",
+          "verdict": "avoid",
+          "outcome": "Current posture does not establish past API activity.",
+          "explain": "Keep compliance state distinct from historical audit events."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the API server logs requests by default.** Verify that an audit policy and backend are configured and active.
 - **Using a catch-all rule too early.** Put specific rules before broad matches because the first matching rule sets the level.
 - **Capturing every request and response body.** Scope body capture to an approved need and restrict the resulting data.
 - **Writing only to an ephemeral node path.** Forward or persist records to a protected destination and test recovery.
 - **Treating a policy report as historical proof.** Pair current posture with timestamped audit events when investigating past actions.
 - **Ignoring dropped-event metrics.** Alert on export errors and describe gaps in any audit response.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose an audit level based on required evidence and sensitive-data exposure.
 - Explain why the audit policy and backend both matter for a usable trail.
 - Distinguish Kubernetes API audit events from current policy compliance reports.
 - Identify rule ordering and delivery monitoring as parts of the control.
+:::
 
 ## Summary
 

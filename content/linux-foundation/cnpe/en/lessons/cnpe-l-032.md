@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare platform has separate `orders`, `billing`, and `reports` services. The reports service should read billing summaries, but it must not call billing write endpoints. A recent network rule reduced exposure, yet the security review still asks how the platform identifies callers and limits access to specific operations.
+:::
 
 ## What you need to know
 
@@ -136,21 +136,89 @@ Here the peer namespace is implicit because `namespaceSelector` is absent, so th
 
 For incident response, inspect the path in layers. First confirm DNS resolution and pod reachability. Next inspect network policy selection and plugin enforcement. Then check whether TLS negotiation succeeds and the expected peer identity appears. Finally inspect authorization decisions and application logs. This order prevents a blocked packet from being mistaken for a bad permission rule. Record the source workload, destination workload, protocol, port, method, and policy revision in the ticket.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A `GET /api/summary` from reports times out. The destination proxy records no authorization denial, while billing Pods are ingress-isolated. A developer proposes removing the mesh policy because the route is unreachable. The evidence points to the network boundary first: inspect selected billing Pods, namespace selectors, port mapping, and CNI enforcement. If the packet reaches the proxy after a narrow network correction but is denied, compare authenticated source principal, method, and path against the AuthorizationPolicy. Keep the two findings separate. A network allow makes a path reachable; it does not permit the operation. An authorization allow cannot repair a packet dropped before the proxy.
+
+:::predict Billing has no proxy authorization decision for a reports GET, and selected destination Pods are ingress-isolated. What evidence should be checked first, and what follows if the request later reaches the proxy but is denied?
+Inspect NetworkPolicy selection, matching ingress rules, port mapping, and CNI enforcement first. If the proxy then records a denial, compare authenticated principal, method, and path with AuthorizationPolicy. Reachability and identity authorization are independent decisions.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-032-first",
+  "type": "branch",
+  "title": "Trace the billing request across policy layers",
+  "prompt": "Follow evidence from network reachability to authenticated operation authorization.",
+  "trademark": "Illustrative Kubernetes platform administration exercise based on public project documentation. OpenCert Academy is independent of the projects.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A reports GET times out. Billing Pods are ingress-isolated, and no authorization decision appears in proxy logs. What comes first?",
+      "choices": [
+        {
+          "label": "Inspect selected Pods, NetworkPolicy ingress rules, port mapping, and CNI enforcement.",
+          "verdict": "best",
+          "outcome": "The check targets the evidenced network boundary.",
+          "explain": "No proxy decision suggests the request may not have reached mesh authorization.",
+          "next": "second"
+        },
+        {
+          "label": "Remove every AuthorizationPolicy in finance.",
+          "verdict": "avoid",
+          "outcome": "Operation controls are removed without fixing reachability.",
+          "explain": "Preserve authorization rules while tracing the path."
+        },
+        {
+          "label": "Allow all ingress ports from every namespace.",
+          "verdict": "avoid",
+          "outcome": "Exposure expands beyond the reports path.",
+          "explain": "Use only the source and port supported by the design."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The narrow network path now reaches the billing proxy, which denies the request. What evidence comes next?",
+      "choices": [
+        {
+          "label": "Compare authenticated reports principal, GET method, path, selector, and applicable ALLOW rules.",
+          "verdict": "best",
+          "outcome": "The review follows request identity and operation against target policy.",
+          "explain": "Correct only the evidenced mismatch, then test intended GET and a denied case."
+        },
+        {
+          "label": "Make the service public to avoid mesh authorization.",
+          "verdict": "avoid",
+          "outcome": "The workaround bypasses intended controls.",
+          "explain": "Keep the service private and diagnose the policy decision."
+        },
+        {
+          "label": "Assume the billing application is down.",
+          "verdict": "avoid",
+          "outcome": "Authorization denial is not an application health result.",
+          "explain": "Use proxy evidence to distinguish policy from application failure."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using IP addresses as caller identity.** Pod addresses are not stable identities. Match a verified workload principal.
 - **Writing an operation-only ALLOW rule.** Without a source condition, any reachable source may match it. Add the intended principal.
 - **Expecting NetworkPolicy to restrict URL paths.** It filters network flows, not HTTP routes. Use an application-aware policy for methods and paths.
 - **Assuming policy enforcement without checking the CNI.** A NetworkPolicy object has no effect if the network implementation does not enforce it.
 - **Forgetting additive rules.** Another matching NetworkPolicy can permit traffic. Review all policies selecting the pod.
 - **Testing only the happy path.** Exercise wrong identity, wrong method, and blocked network cases to find which layer makes each decision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select mTLS when a policy needs authenticated service identity.
 - Restrict a workload by principal and operation rather than by network location alone.
 - Explain why NetworkPolicy cannot replace service identity authorization.
 - Diagnose the difference between a network block, TLS failure, authorization denial, and application error.
+:::
 
 ## Summary
 

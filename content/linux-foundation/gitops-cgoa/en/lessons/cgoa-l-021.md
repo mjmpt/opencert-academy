@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional credit union is replacing the statement service before a monthly billing run. The current version is stable, but the new build changes database access and must be observed under representative traffic. The platform team needs a release pattern that exposes the build gradually, defines who may promote it, and gives operators a clear abort path if service indicators worsen.
+:::
 
 ## What you need to know
 
@@ -95,21 +95,72 @@ During the change window, the on-call engineer checks that the stable and candid
 
 If a blue-green switch is selected instead, the team deploys the candidate to preview, runs compatibility checks, and confirms the preview endpoint does not expose customer data. It then promotes the candidate by changing active service selection. After promotion it retains the previous environment only as long as capacity and data safety permit. A rollback plan must identify whether the old application can safely operate against data written by the new one.
 
-## Common pitfalls
+:::predict During a statement-service canary, candidate HTTP success and duration are worse than stable. The controller reports its traffic step completed, the statement dashboard is delayed, and the database team reports no saturation. A release manager proposes promotion because the controller is green. What should the on-call engineer conclude and verify?
+The completed step means the controller executed the exposure action, not that the candidate met its release objective. Worse request success and duration are adverse signals; delayed business data leaves an important outcome unknown. No database saturation weakens one explanation but does not clear the candidate. Pause or abort under the agreed gate, preserve stable routing, and compare version-attributed measurements over the same window. Verify source, sample size, and attribution. Do not promote until service and business checks meet approved criteria. Assess candidate writes separately before calling rollback complete.
+:::
 
+```oca-lab
+{
+  "id": "gitops-cgoa-021-release-branch",
+  "type": "branch",
+  "title": "Decide whether a canary is ready to advance",
+  "prompt": "Use version-attributed service signals and business evidence to decide promotion.",
+  "start": "signals",
+  "nodes": {
+    "signals": {
+      "prompt": "Candidate HTTP success is 97.8 percent versus stable 99.6 percent; candidate p95 is 840 ms versus stable 510 ms. Statement completion data is delayed. Database saturation is absent. Controller says the traffic step completed. Decide.",
+      "choices": [
+        {
+          "label": "Promote because database saturation is absent and controller reports success.",
+          "verdict": "avoid",
+          "outcome": "Release advances despite adverse signals and missing evidence.",
+          "explain": "A green controller status is not a quality gate. Worse success and latency plus delayed business data require a hold."
+        },
+        {
+          "label": "Pause or abort under the agreed gate, preserve stable traffic, verify attribution and time window, and retrieve statement evidence before promotion.",
+          "next": "recovery",
+          "verdict": "best",
+          "outcome": "Exposure is held while adverse and missing evidence is resolved.",
+          "explain": "Controller completion confirms the step, not service success. Both candidate indicators are worse and business outcome is unknown."
+        }
+      ]
+    },
+    "recovery": {
+      "prompt": "Metrics are correctly attributed and sustained across the approved window. Statement completion is also below baseline for candidate requests. What next?",
+      "choices": [
+        {
+          "label": "Switch to blue-green and remove candidate from observation without checking writes or side effects.",
+          "verdict": "avoid",
+          "outcome": "A pattern change is mistaken for recovery evidence.",
+          "explain": "Blue-green changes traffic mechanics. It does not repair behavior or reverse data effects. Contain exposure and assess writes."
+        },
+        {
+          "label": "Keep candidate paused or route it back to zero, capture version-specific evidence, notify release owner, and investigate before a reviewed promotion attempt.",
+          "verdict": "best",
+          "outcome": "Release stops on corroborated customer-impact evidence.",
+          "explain": "Independent service and business signals support a candidate regression. Follow abort path and require a corrected candidate with renewed checks."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a weight as an exact user percentage.** Replica-based approximation can be coarse. Use supported traffic routing when precise splitting matters.
 - **Promoting on a single short health check.** Select signals and an observation period that cover meaningful workload behavior.
 - **Assuming rollback reverses data changes.** Plan schema compatibility and external side effects independently.
 - **Running duplicate background consumers.** Decide whether both versions may process jobs during overlap.
 - **Using automatic promotion without a reliable gate.** Test analysis and alert paths, or require a human checkpoint.
 - **Calling a completed rollout a successful service release.** Verify business outcomes after the controller reports completion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a canary when exposure should rise in stages while a stable version remains available.
 - Choose blue-green when a separately validated candidate and a clear traffic switch fit the capacity and data constraints.
 - Distinguish application deployment from user release and recognize feature flags as a separate control.
 - Identify traffic routing, health evidence, and rollback limitations as part of the pattern design.
+:::
 
 ## Summary
 

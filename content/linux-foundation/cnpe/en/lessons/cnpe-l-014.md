@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling service deploys to Kubernetes from a GitOps repository. A pipeline updates the image successfully, and Argo CD reports the new revision as synchronized. However, the application returns errors because new Pods pass process startup but cannot reach a required database. The on-call team needs to understand what a Deployment rollout guarantees, what health signals mean, and how to recover without creating configuration drift.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,60 @@ If the release is failing, the incident lead records the active Git revision, De
 
 When a rollout completes normally, continue observing error rate, latency, saturation, and key user actions through the agreed observation window. A release can be technically available and still degrade service quality under load. A capacity test in a staging environment reduces uncertainty but cannot perfectly reproduce production traffic. Treat a rollback threshold as a policy decision based on service indicators, and make the decision path clear before a change window starts.
 
-## Common pitfalls
+### Diagnostic follow-up: stop on a failed readiness gate
 
+A new ReplicaSet is created and the Deployment reports available replicas, but the service-owned read-only health check returns errors for the candidate version. Treat the application check as a failed promotion gate even if Kubernetes reports availability. Capture the active Git revision, Deployment generation, image IDs, probe or endpoint result, and time window. Compare the candidate response with the previous stable version and inspect events and prior container logs. Do not expose secrets or internal topology while collecting health evidence.
+
+If the candidate's readiness probes fail, examine startup, configuration references, image pull state, and resource placement. If probes pass but the read-only request returns errors, inspect application and dependency signals. Before restoring the previous version, check whether any data migration or worker change makes old and new versions incompatible. Use the incident lead's approved rollback or forward-fix decision, then verify the active revision and that the previous version is actually serving. Preserve failed release logs and reconciliation evidence.
+
+:::predict The Deployment reports available replicas, but a safe service-owned check returns errors for the new version. Should promotion continue, and what evidence should be captured before recovery?
+Do not continue promotion. Capture the Git revision, Deployment generation, image IDs, check result and time window, plus rollout events and relevant logs. Assess compatibility constraints and follow the approved rollback or forward-fix path, then verify the serving version.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-014-release-health-gate",
+  "type": "branch",
+  "title": "Apply the release health gate",
+  "prompt": "Choose the next action from rollout and service evidence.",
+  "trademark": "Illustrative Kubernetes release administration exercise based on Kubernetes documentation. OpenCert Academy is independent of the Kubernetes project.",
+  "start": "health",
+  "nodes": {
+    "health": {
+      "prompt": "A new ReplicaSet is available, but a service-owned read-only check returns errors for the candidate. What should the operator do?",
+      "choices": [
+        {"label": "Continue promotion because Kubernetes reports available replicas.", "verdict": "avoid", "outcome": "The user-facing health gate is ignored.", "explain": "Workload availability does not prove that the service behavior meets its release check."},
+        {"label": "Stop promotion and capture revision, generation, image IDs, check output, time window, events, and relevant logs.", "verdict": "best", "outcome": "The failed gate is preserved for a controlled recovery decision.", "explain": "Keep Kubernetes readiness and the service-owned check as distinct evidence.", "next": "recovery"},
+        {"label": "Expose internal topology and credentials in a public health response for easier debugging.", "verdict": "avoid", "outcome": "The diagnostic response could disclose sensitive information.", "explain": "Collect internal evidence in approved logs and tickets. Health endpoints should not expose secrets or topology."}
+      ]
+    },
+    "recovery": {
+      "prompt": "The candidate check still fails. A data migration may have changed compatibility. What must be established before choosing a rollback?",
+      "choices": [
+        {"label": "Whether the previous version remains compatible with the current data and worker state, then use the incident lead's approved recovery path.", "verdict": "best", "outcome": "Recovery accounts for state compatibility and has an owner.", "explain": "Check migration and worker compatibility before restoring the previous revision. Verify which version serves after the recovery action."},
+        {"label": "Rollback immediately without checking state, then close when the controller is green.", "verdict": "avoid", "outcome": "The recovery may conflict with a data or worker change.", "explain": "A green reconciliation state does not establish application compatibility or user-facing health."},
+        {"label": "Edit the live Pod image and leave Git unchanged.", "verdict": "avoid", "outcome": "The controller may restore the declared desired state and the change is not traceable.", "explain": "Use the approved Git or incident recovery path and record any emergency manual repair back into source."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating sync as success for users.** Check rollout conditions and an application-level signal.
 - **Using liveness to detect every dependency failure.** Avoid restart storms when an external service is down.
 - **Assuming rollback reverses data changes.** Plan database compatibility and recovery separately.
 - **Ignoring rollout capacity.** Check `maxUnavailable`, `maxSurge`, requests, and cluster headroom together.
 - **Undoing only the live object in GitOps.** Change the declared source so reconciliation preserves the recovery.
 - **Retrying a stalled pipeline without diagnosis.** Capture events and controller status to identify the failure mode.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain when a Deployment creates a new rollout and how ReplicaSets participate.
 - Choose readiness, liveness, and startup checks based on their distinct purposes.
 - Diagnose the difference between source synchronization and workload or service health.
 - Select a recovery action that restores both the cluster and its declared source.
+:::
 
 ## Summary
 

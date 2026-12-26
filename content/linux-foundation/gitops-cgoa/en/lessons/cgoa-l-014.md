@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company deploys customer billing services to a private Kubernetes cluster. Its security review finds that the external CI runner holds credentials that can change production resources. The platform team wants CI to validate and publish reviewed configuration while an agent inside the cluster retrieves approved desired state and performs delivery.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,37 @@ For a real rollout, verify the chain in order. Confirm the pull request passed r
 
 A direct CI deployment may remain in use for a system that has not adopted an in-cluster reconciler. Treat the migration as a credential and ownership change. First establish the repository structure, controller permissions, and drift policy. Test against a nonproduction namespace. Remove obsolete write credentials only after the new path is proven and its emergency procedures are documented. Do not run two independent deployment authorities against the same resources without defining which one owns the desired state.
 
-## Common pitfalls
+### Worked case: separate source access from target authority
 
+A security review finds that a shared CI runner can update production workloads in a private billing cluster. The platform team proposes moving reconciliation to an in-cluster agent. Before migration, they map the existing identities: CI can write manifests and use a deployment credential; the cluster agent will need source read access and target permissions; reviewers approve production changes. The team also records the current resource owner and an emergency path. Without that map, removing one credential could leave an outage path or create two controllers with overlapping authority.
+
+During the pilot, CI validates a proposed manifest and publishes an image. Reviewers approve the repository change. The in-cluster agent can resolve the repository host and establish TLS, but source status reports an authentication failure. One explanation is a bad credential; another is a repository path that denies the agent identity. The repository audit shows that the identity is valid but has read access only to the development project. The team narrows the needed scope and grants read access to the billing configuration repository. It does not reuse CI’s write credential.
+
+After retrieval succeeds, the controller reports that the desired revision is current, but an attempted update is denied by target authorization. This evidence shows that source access and cluster permissions are separate controls. The platform owner reviews the target role against the resources the agent is expected to manage, grants only the required scope, and tests in the pilot namespace. The operator then checks synchronization status, resource readiness, and billing telemetry. CI’s old deployment credential is removed only after the pilot path is proven and ownership is clear.
+
+The migration also checks failure behavior. If the source becomes unavailable, existing workloads may continue while the agent cannot retrieve newer intent. The on-call team needs a stale-revision alert and a documented way to determine the last applied revision. If the agent is healthy but a rollout fails, its status and target events should distinguish admission, quota, scheduling, image retrieval, and readiness. These signals make the pull model supportable instead of merely changing where credentials live.
+
+The final review records which identity reads source, which identity can update target resources, who approves the repository change, and who can authorize emergency action. It also confirms there is one declared owner for the managed resources. Removing CI’s direct target credential reduces one path to production, but does not make the system secure by itself. Repository protection, agent scope, source trust, target authorization, observability, and recovery procedures remain part of the design.
+
+:::predict In a pilot, the in-cluster agent reaches the repository but is denied because its identity has access only to the development project. After read access is corrected, it fetches the approved revision but target updates are denied. Which permissions should be changed?
+Treat these as two separate authorization boundaries. Grant the agent the required read access to the billing configuration source, then review and narrowly scope its target permissions for the managed resources. Do not copy CI’s broad deployment credential into the agent. Verify fetch status after the first change and reconciliation plus resource health after the second.
+:::
+
+:::warning Common pitfalls
 - **Equating pull with approval.** Protect the source with review and policy checks before the agent can consume production changes.
 - **Giving the agent broad permissions by default.** Scope its source access and cluster role to the resources it manages.
 - **Assuming CI has no credentials in a pull model.** CI may still need repository or artifact-publishing access; limit each identity.
 - **Treating a successful fetch as a healthy deployment.** Check reconciliation, resource readiness, and application signals.
 - **Ignoring source staleness during an outage.** Alert on repeated fetch failures and old observed revisions.
 - **Running competing deployment controllers.** Define ownership and migration sequencing before enabling reconciliation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the agent as the component that automatically retrieves desired declarations.
 - Explain how pull-based delivery changes credential placement and network initiation.
 - Separate CI validation and source updates from controller reconciliation.
 - Diagnose source-fetch success separately from application convergence.
+:::
 
 ## Summary
 

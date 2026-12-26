@@ -31,9 +31,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company moves a Kubernetes workload from a lab network to a production network shared with managed routers. The platform team must choose whether Cilium should encapsulate traffic between nodes or use the existing routed fabric, and explain what changes in the packet path and operational requirements.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,32 @@ The addresses above are an example plan, not a universal Cilium default. Apply t
 
 If the router team cannot carry PodCIDRs or route tables are constrained, the overlay may better fit the boundary. Validate tunnel transport, MTU, and firewall behavior before rollout. Conversely, if the cloud or network already routes Pod addresses as first-class destinations, native routing can use that integration without an overlay. Neither model removes the need to test policy and return traffic.
 
-## Common pitfalls
+### Diagnostic follow-up: interpret an asymmetric route test
 
+A staged native-routing test reaches the remote Pod from the source node, but the response never returns. The forward route alone is not enough to call native routing ready. Confirm that the return route exists from the destination side and that the production fabric advertises and filters the intended per-node PodCIDRs. Capture the route evidence at both sides during the change window. If the reverse path is missing, correct the route advertisement or return path through the network team's approved process, then repeat both directions.
+
+For an overlay test, use the configured encapsulation protocol and verify node-to-node reachability through that transport. A firewall rule for VXLAN does not validate a cluster configured for Geneve, and permitting both by default adds unnecessary exposure. Check effective MTU along the path when large transfers stall but small requests work; also keep application and congestion causes in scope. Test direct Pod connectivity separately from Service traffic because the latter exercises service forwarding as well as routing.
+
+Before approval, record the mode, PodCIDR plan, protocol, effective MTU, route ownership, return path, and rollback trigger. If the network cannot carry PodCIDRs or route tables are constrained, compare the overlay path against those constraints. If Pod addresses are already routed as destinations, verify that integration rather than assuming it. The decision should identify the tested path and its limits, not claim that one model is universally better.
+
+:::predict A native-routing test reaches the remote Pod, but replies do not return. Which evidence is missing before the change can be approved, and which two directions must be tested?
+The destination-side return route and its route or filtering evidence are missing. Test source-to-destination and destination-to-source paths before approval; a one-way route does not establish working connectivity.
+:::
+
+:::warning Common pitfalls
 - **Assuming native mode distributes routes.** Confirm the router or provider integration that makes PodCIDRs reachable.
 - **Allowing the wrong tunnel protocol.** Match the active VXLAN or Geneve setting and its UDP transport.
 - **Ignoring return routes.** Validate both directions across all involved subnets.
 - **Treating a Service test as a pure route test.** Check direct Pod reachability and Service behavior separately.
 - **Ignoring encapsulation overhead.** Include effective MTU in throughput and large-packet testing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how overlay mode carries inter-node packets without underlay PodCIDR routes.
 - Identify native routing's dependency on reachable Pod addresses and Linux routing.
 - Compare the operational simplicity of tunnels with native routing integration requirements.
 - Trace where the node datapath can apply policy and service handling.
+:::
 
 ## Summary
 

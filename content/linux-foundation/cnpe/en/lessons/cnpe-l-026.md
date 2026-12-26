@@ -34,9 +34,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments platform wakes its on-call engineer for every short CPU spike, but a sustained rise in failed checkout requests generated no notification. The platform group needs alerts that represent service impact, include enough diagnostic context, and route to the team that owns the affected service. The immediate task is to correct the signal and notification path without hiding real failures behind a long delay.
+:::
 
 ## What you need to know
 
@@ -98,20 +98,55 @@ During an incident, open the alert and note its labels and firing time. Compare 
 
 After recovery, confirm the symptom returns below the threshold and remains stable. Review whether the notification was timely, whether several alerts represented one incident, and whether the annotations helped. If a signal was noisy, determine whether the threshold, window, labels, or service objective was wrong. Avoid simply increasing the `for` duration, since that can trade noise for delayed detection. Record a rule change and verify it through the same review path as other production configuration.
 
-## Common pitfalls
+### Worked diagnostic: separate detection from notification
 
+A checkout error-ratio rule is active in the rule evaluator, but the payments on-call received no page. The expression detected a condition; that does not prove the notification route matched or a receiver delivered it. Inspect the active alert labels, routing configuration, receiver health, and delivery record before changing the threshold or adding a longer `for` duration. Then test the full notification path with an approved sample. A separate scrape target is also absent, so preserve that as a monitoring-availability issue rather than reading a missing error series as zero failures. Add or verify an independent expected-target availability alert, and confirm the owner knows which condition is user impact and which condition is telemetry loss.
+
+```oca-lab
+{
+  "id": "cnpe-l-026-alert-delivery",
+  "type": "branch",
+  "title": "Trace an alert from rule to responder",
+  "prompt": "Identify whether the failure is detection, routing, or missing telemetry.",
+  "start": "firing",
+  "nodes": {
+    "firing": {
+      "prompt": "The rule evaluator shows a firing checkout error-ratio alert, but the on-call received no page. What should be checked next?",
+      "choices": [
+        {"label": "Increase the `for` duration so the alert is less likely to be noisy.", "verdict": "avoid", "outcome": "Change detection before locating delivery failure", "explain": "The rule is already firing. A longer pending period can delay detection and does not repair routing or the receiver."},
+        {"label": "Compare alert labels with routing rules, inspect receiver health and delivery records, then send an approved test notification.", "next": "missing", "verdict": "best", "outcome": "Trace the delivery path", "explain": "The evidence shows detection occurred. Routing and receiver delivery are separate stages that need independent verification."}
+      ]
+    },
+    "missing": {
+      "prompt": "A separate expected metrics target is absent, so the error-ratio series is missing. How should the team interpret that absence?",
+      "choices": [
+        {"label": "Treat missing telemetry as a monitoring condition and verify an independent target-availability alert; do not read it as zero errors.", "verdict": "best", "outcome": "Expose the observability gap", "explain": "A missing series can mean scraping or discovery failed, not that the service has no errors. Availability needs its own condition."},
+        {"label": "Close the incident because the error-ratio query no longer returns a firing series.", "verdict": "avoid", "outcome": "Mistake missing data for recovery", "explain": "No series is not evidence that the service recovered. Confirm expected target availability and user-facing health."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Prometheus alert operations exercise."
+}
+```
+
+:::predict The Prometheus rule shows `CheckoutHighServerErrorRatio` firing with `team=payments`, but no page arrived and the expected metrics target is absent. Did the alert expression fail, and what should be checked next?
+The active rule shows detection succeeded. Check whether the routing labels match, whether the receiver is available, and whether delivery was recorded. Treat the absent target as a separate monitoring failure; do not interpret a missing error series as zero errors. Test the notification route and expected-target alert independently.
+:::
+
+:::warning Common pitfalls
 - **Paging on every brief utilization spike.** Tie urgency to user impact or credible exhaustion risk.
 - **Using a long pending period without calculating detection delay.** Include query windows and delivery time.
 - **Assuming a missing series means zero errors.** Alert on expected target availability separately.
 - **Putting dynamic text in labels.** Keep alert identity stable and place details in annotations.
 - **Testing only the expression.** Verify routing, receiver delivery, ownership, and recovery behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the rule condition from notification routing and delivery.
 - Choose persistence windows and thresholds with service objectives in mind.
 - Identify missing telemetry as a monitoring failure condition.
 - Use labels for stable routing and annotations for responder guidance.
+:::
 
 ## Summary
 

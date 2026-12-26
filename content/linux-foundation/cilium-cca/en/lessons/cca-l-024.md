@@ -33,8 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A retail company runs the same checkout service in two Kubernetes clusters. During a regional maintenance, the on-call engineer wants consumers in the first cluster to reach approved backends in the second, while preserving clear service ownership and a predictable DNS name. The team must choose between Cilium Global Services and the Multi-Cluster Services API, then verify which endpoints are actually available.
+:::
 
 ## What you need to know
 
@@ -89,21 +90,56 @@ The operator records a baseline with one healthy local backend and one healthy r
 
 For incident diagnosis, follow the request path in order. Confirm that the consumer resolves the intended name. Confirm that the imported service or global-service state reflects the expected source. Check whether endpoints are present and healthy. Finally check reachability and policy. This sequence prevents a DNS workaround from hiding a missing export or a routing failure. Capture the cluster contexts and resource names in the ticket so another operator can reproduce the inspection.
 
-## Common pitfalls
+### Worked diagnostic: follow the publication path in order
 
+The source cluster has a `ServiceExport` for `checkout`, and the consumer sees a `ServiceImport`, but the expected `clusterset.local` name does not resolve. This points to a discovery step that should be checked before endpoint reachability. Verify the supported MCS resources and the documented CoreDNS configuration in the consumer cluster. Do not switch publication models solely because the lookup failed. Once the name resolves, check that the imported service has the intended endpoints, then verify route and policy, and finally make a controlled application request. This ordering keeps a DNS issue from being confused with an unavailable remote backend or a denied flow.
+
+```oca-lab
+{
+  "id": "cca-l-024-mcs-discovery-triage",
+  "type": "branch",
+  "title": "Trace a cross-cluster service failure",
+  "prompt": "Separate name discovery from endpoint reachability.",
+  "start": "dns",
+  "nodes": {
+    "dns": {
+      "prompt": "The source cluster has a ServiceExport and the consumer has a ServiceImport, but the expected clusterset.local name does not resolve. What should be checked first?",
+      "choices": [
+        {"label": "Verify the supported MCS resources and the documented CoreDNS configuration in the consumer cluster.", "next": "path", "verdict": "best", "outcome": "Check the discovery dependency", "explain": "MCS-API uses the clusterset.local domain, which depends on the documented CoreDNS setup. Export and import objects alone do not prove resolution."},
+        {"label": "Replace the MCS resources with Global Services without checking DNS or the service contract.", "verdict": "avoid", "outcome": "Switch models before locating the fault", "explain": "The evidence points to name resolution. Global Services is a different publication model and does not fix a missing DNS dependency by itself."}
+      ]
+    },
+    "path": {
+      "prompt": "The service name now resolves, but the controlled request still fails. Which sequence best narrows the next fault?",
+      "choices": [
+        {"label": "Change affinity first, then export every service in both clusters so a backend is likely to answer.", "verdict": "avoid", "outcome": "Broaden publication without diagnosis", "explain": "Affinity and broad export do not identify whether endpoints, routing, policy, or application health is failing."},
+        {"label": "Check imported endpoint readiness, then mesh routing and policy, then the application response.", "verdict": "best", "outcome": "Continue along the request path", "explain": "After DNS succeeds, endpoint, reachability, policy, and application checks distinguish separate failure layers."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated cross-cluster service troubleshooting exercise."
+}
+```
+
+:::predict `ServiceExport` and `ServiceImport` are present, but a consumer lookup for the expected `clusterset.local` service name fails. Which dependency should be checked first? If the name later resolves but the request still fails, where should diagnosis continue?
+First verify the required CoreDNS configuration and the MCS resource state in the consumer cluster. After successful resolution, inspect endpoint availability, then mesh routing and policy, followed by application response. Do not treat export or import presence as proof of end-to-end readiness.
+:::
+
+:::warning Common pitfalls
 - **Treating MCS-API and Global Services as identical.** Compare their resource and annotation models, then select the model that fits ownership and service requirements.
 - **Assuming export means healthy.** Verify status, DNS, endpoint readiness, routing, policy, and application response separately.
 - **Forgetting CoreDNS configuration.** The `clusterset.local` domain requires the documented DNS setup.
 - **Publishing every service by default.** Export only intended services and document consumers and ownership.
 - **Confusing affinity with health checking.** A local or remote preference does not replace endpoint and application health validation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match MCS-API with `ServiceExport`, `ServiceImport`, status conditions, and `clusterset.local`.
 - Match Global Services with Cilium Service annotations and finer backend-sharing control.
 - Explain that either option or both may be used depending on needs and environment.
 - Separate service discovery from datapath reachability, policy, and application readiness.
 - Choose an appropriate validation sequence for DNS, endpoints, routing, and policy.
+:::
 
 ## Summary
 

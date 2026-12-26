@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer keeps Kubernetes deployment settings in a Git repository and reviews every change through a pull request. The platform team calls this Configuration as Code, but different clusters still require an operator to run deployment commands manually. A new audit asks how the team can make the approved configuration arrive consistently and how it can detect later changes made directly to a cluster.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,26 @@ For production, retain the pull request and CI results as evidence of validation
 | Drift correction policy | A response to live changes outside desired state | That every correction is safe or authorized |
 | Runtime health monitoring | Evidence about application behavior | That configuration history and approvals are complete |
 
-## Common pitfalls
+:::predict A retailer’s repository has a reviewed manifest and green syntax checks. An operator still applies it manually. A later live edit persists because automated sync is enabled but self-healing is not. Which part is configuration as code, which part is GitOps delivery, and what evidence establishes whether drift correction is configured?
+The files and review history are configuration as code. The controller pulling an approved revision and applying it is the GitOps delivery path. A persistent live edit is consistent with automated sync that does not self-heal live drift. Verify the installed policy and controller status instead of inferring behavior from a green sync. Change drift correction through review, then make a controlled non-production edit and observe the response. Retain the source revision and controller condition as delivery evidence, and check runtime health separately.
+:::
 
+:::warning Common pitfalls
 - **Calling any configuration repository GitOps.** Check whether an agent pulls state and reconciles the managed target.
 - **Assuming version control applies files.** Identify the delivery actor and the evidence that confirms application.
 - **Treating CI and reconciliation as the same job.** CI validates or prepares revisions; a reconciler applies desired state and reports target status.
 - **Assuming pull means no credentials.** The controller still needs protected source access and narrowly scoped target permissions.
 - **Enabling self-heal and prune as one undifferentiated switch.** Drift correction and deletion of removed objects are distinct policy decisions.
 - **Using a green sync as a service health guarantee.** Confirm rollout conditions and user-facing service checks separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that CaC stores configuration as reviewable files, while GitOps adds an agent-driven operating loop.
 - Identify automatic pull, continuous reconciliation, and feedback as core distinctions.
 - Separate CI validation from a reconciler’s application of desired state.
 - Understand that product settings for auto-sync, self-heal, and pruning express different behaviors.
 - Evaluate the source, target ownership, credentials, and runtime evidence in a proposed workflow.
+:::
 
 ## Summary
 

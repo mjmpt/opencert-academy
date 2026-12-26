@@ -31,11 +31,11 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team supports a Kubernetes cluster where a checkout service scales from a few replicas to dozens during business hours. An outage review finds that one replica could reach an internal reporting endpoint even though the team intended to allow that traffic only from a billing workload. The security team also asks why an IP address in an old packet capture no longer identifies the same application after a rollout.
 
 The team needs to understand the network enforcement point, how Cilium can associate traffic with workload attributes, and where telemetry comes from. It does not need an application rewrite or a manually updated firewall rule every time a Pod changes address. The platform operator uses Cilium's eBPF-based datapath, Kubernetes labels, and Hubble flow records to trace the traffic and validate the policy.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,28 @@ This fragment communicates the selection intent; a complete policy must use the 
 
 For an incident report, capture the policy revision, selected endpoint labels, observed source and destination identities, and the flow verdict. If the verdict conflicts with the expected rule, verify whether the traffic traverses the Cilium-managed path, whether policy state reached the endpoint, and whether the selector matched the intended labels. Avoid manually editing kernel state. Correct the declarative policy or supported configuration, then let the agent reconcile the datapath.
 
-## Common pitfalls
+### Worked diagnostic: compare selector intent with endpoint identity
 
+A policy object selects `app=reporting`, but Hubble records a flow from a checkout endpoint that the change owner expected to be excluded. Start by reading the actual labels on the source and destination Pods and the identities reported for the observed flow. Compare those values with the policy selector and namespace scope. Then inspect whether the endpoint's policy state has converged and whether the traffic traverses the Cilium-managed path. Do not edit kernel maps or infer that the YAML object alone proves the datapath decision. If the selector is too broad or a label is misplaced, correct the declarative policy through the reviewed deployment process, then test one authorized connection from each intended source class. Record the selected endpoints and observed verdicts.
+
+:::predict A policy is intended to allow `app=billing` to reach reporting, but a Hubble event shows a checkout source identity reaching the reporting endpoint. What should be checked before revising the policy?
+Compare the actual Pod labels, namespace scope, and Cilium identities with the policy selector. Confirm endpoint policy state has converged and the flow used the Cilium-managed path. Only then correct the reviewed declarative policy or its labels and validate representative allowed and denied connections.
+:::
+
+:::warning Common pitfalls
 - **Treating eBPF as a standalone network protocol.** It is a kernel program mechanism used by Cilium and other software.
 - **Writing policies against ephemeral Pod IPs by habit.** Prefer stable workload selectors where the policy model supports them.
 - **Assuming the policy object proves the datapath is ready.** Check endpoint and agent state and validate a representative flow.
 - **Expecting L7 details from every flow record.** Confirm the protocol visibility and relevant configuration first.
 - **Assuming eBPF removes all host networking dependencies.** Routing mode, hooks, kernel features, and external infrastructure remain relevant.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how eBPF lets Cilium place networking and security logic in the Linux kernel.
 - Relate agent-managed policy and identity state to kernel datapath decisions.
 - Explain why identity-based selection handles Pod address churn better than fixed per-Pod IP rules.
 - Connect Hubble flow visibility to observed behavior without confusing telemetry with policy intent.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving a stateful rendering queue onto a Kubernetes cluster spanning two zones. A claim stays Pending in one environment, while another environment deletes its cloud disk after a test namespace is removed. The platform engineer must explain the binding delay and make retention behavior explicit before migrating production workloads.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,63 @@ If the test namespace is removed, a retained PV can remain released for manual h
 | Larger capacity later | Expansion-enabled class and driver | Test a PVC growth request in a safe environment |
 | Shared files across replicas | Driver that supports the required mounts | Test concurrent application behavior and permissions |
 
-## Common pitfalls
+### Diagnostic follow-up: decide why a claim is still Pending
 
+A PVC for the render cache remains Pending after the team creates a consumer Pod. The claim names `render-retained`, requests 80Gi, and uses `ReadWriteOnce`. The StorageClass uses delayed binding. Read the PVC and Pod events together, then inspect the Pod's node constraints and the driver's accessible topology. If the Pod is unschedulable because its affinity excludes nodes in the volume's zone, changing the StorageClass binding mode could create a disk that the Pod still cannot use. If events instead identify a missing provisioner, confirm that the installed CSI driver and its provisioner name match the class before changing capacity.
+
+After provisioning, verify more than the Bound status. Confirm that the PV topology is compatible with the scheduled node, the claim is mounted at the intended path, and the application can write and read a test object. A successful mount does not prove backup recovery, so retain the separate restore exercise. For retained data, review the claim reference and backing volume before any deletion. For scratch data, confirm with the workload owner that it can be recreated before selecting a deletion-oriented reclaim policy.
+
+Record the PVC, Pod, node, StorageClass, event message, binding mode, and PV identity in the change ticket. This lets the storage and application teams distinguish provisioning, scheduling, mount, and application failures. Do not make a class change from the word `Pending` alone; delayed binding may be waiting for a consumer by design.
+
+:::predict The claim remains Pending after its consumer Pod is created. Pod events show the Pod cannot run on nodes compatible with the volume's accessible topology. What should the operator compare before changing the StorageClass?
+Compare the Pod's node and affinity constraints with the volume's accessible topology and the driver's binding events. Delayed binding may be working as designed; changing it blindly can place storage where the workload cannot run.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-002-pvc-topology-diagnosis",
+  "type": "branch",
+  "title": "Diagnose a Pending storage claim",
+  "prompt": "Use PVC, Pod, and StorageClass evidence before changing storage policy.",
+  "trademark": "Illustrative Kubernetes storage administration exercise based on Kubernetes documentation. OpenCert Academy is independent of the Kubernetes project.",
+  "start": "events",
+  "nodes": {
+    "events": {
+      "prompt": "The PVC is Pending, the StorageClass uses WaitForFirstConsumer, and the consumer Pod is unschedulable because its node affinity excludes the volume's accessible zone. What should be checked next?",
+      "choices": [
+        {"label": "Delete the PVC and recreate it with a different reclaim policy.", "verdict": "avoid", "outcome": "The action risks changing data behavior without addressing placement.", "explain": "The evidence points to a Pod and volume topology mismatch. Confirm the workload placement requirement and driver topology first."},
+        {"label": "Compare Pod affinity, eligible nodes, volume topology, and the driver's events.", "verdict": "best", "outcome": "The diagnosis follows the scheduling and provisioning boundary.", "explain": "Delayed binding waits for a consumer, but the Pod must still be schedulable where the storage can be provisioned.", "next": "decision"},
+        {"label": "Remove WaitForFirstConsumer immediately so the claim binds before scheduling.", "verdict": "avoid", "outcome": "The disk could be provisioned where the workload cannot run.", "explain": "Changing binding mode is not a blind fix. Validate the driver's topology and Pod constraints first."}
+      ]
+    },
+    "decision": {
+      "prompt": "The team confirms the workload may run in either of two zones, but the claim is bound to a volume in only one. What should the change plan do?",
+      "choices": [
+        {"label": "Document the supported topology, test a representative claim and Pod in nonproduction, and change the class only through the reviewed driver-specific process.", "verdict": "best", "outcome": "The storage placement change is tested without risking production data.", "explain": "Use the installed CSI driver's documented parameters, verify Pod placement and mount behavior, and keep recovery and reclaim behavior explicit."},
+        {"label": "Force-delete the backing volume and hope the next claim lands correctly.", "verdict": "avoid", "outcome": "The action risks data loss and does not validate scheduling.", "explain": "Check the claim reference and backing storage before any deletion. A placement issue needs a tested topology plan."},
+        {"label": "Apply the same driver parameters from an unrelated cluster release.", "verdict": "avoid", "outcome": "The provisioner-specific configuration is unverified.", "explain": "Provisioner and parameter values depend on the installed driver. Confirm them against that driver's documentation."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a PVC as a backup.** Define and test backup, restore, and retention separately.
 - **Assuming `ReadWriteOnce` means one Pod.** Check the exact access-mode semantics and driver behavior.
 - **Using immediate binding with zonal storage.** Consider delayed binding when Pod placement determines the correct zone.
 - **Omitting the reclaim policy.** A dynamically provisioned class defaults to `Delete` when unspecified.
 - **Expecting a volume to shrink.** Expansion supports growth, not reduction.
 - **Deleting a Pending claim repeatedly.** Read events first and preserve evidence about the binding failure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the relationship between PV, PVC, and StorageClass.
 - Select binding behavior for topology-constrained storage.
 - Distinguish volume access modes from application-level locking.
 - Predict data lifecycle from reclaim policy.
 - Diagnose Pending claims with events, class configuration, capacity, and topology.
+:::
 
 ## Summary
 

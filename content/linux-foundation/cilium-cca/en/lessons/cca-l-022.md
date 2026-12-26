@@ -32,9 +32,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A software team is bringing a new Kubernetes cluster into service for a customer portal. The infrastructure group created the control plane and nodes, but no network plugin has been installed. The release manager requires a repeatable installation, clear evidence that agents are healthy on every node, and a connectivity check before application teams receive access.
+:::
 
 ## What you need to know
 
@@ -62,10 +62,12 @@ Connectivity tests are active probes. Run them in a permitted maintenance or sta
 
 For a generic cluster, confirm the Kubernetes context and prerequisites, then install a pinned chart using the documented OCI path. The current stable guide may change, so use the version approved for the organization rather than copying an older version number blindly:
 
+Set `CHART_VERSION` to the exact version from the approved release plan in this shell.
+
 ```sh
 kubectl config current-context
-helm install cilium oci://quay.io/cilium/charts/cilium \\
-  --version <approved-chart-version> \\
+helm install cilium oci://quay.io/cilium/charts/cilium \
+  --version "${CHART_VERSION:?Set CHART_VERSION first}" \
   --namespace kube-system
 ```
 
@@ -101,22 +103,57 @@ Acceptance should include a record of the intended network model, successful age
 | Connectivity | Version-matched Cilium test completes | Test failure or uncleaned test resources |
 | Acceptance | Application-specific path is verified | Required service path remains untested |
 
-## Common pitfalls
+### Worked diagnostic: installation exit status is only one checkpoint
 
+Helm reports that the approved chart release was submitted, but one expected Cilium agent is not ready while its peers are ready. The rollout is not accepted yet. Save the cluster context and release record, inspect the affected pod's events and agent logs, and compare its node's kernel and CNI prerequisites with a healthy node. Do not repeat installation as a substitute for diagnosis: that can change the evidence without resolving a node-specific prerequisite. After the issue is corrected through the release owner, verify an agent on every expected node, read Cilium status, and run the version-matched connectivity test in the approved environment. The test only supports the paths it exercises; keep the application owner's DNS and service request checks as a separate acceptance step.
+
+```oca-lab
+{
+  "id": "cca-l-022-install-acceptance",
+  "type": "branch",
+  "title": "Decide whether an installation is ready",
+  "prompt": "Use rollout evidence to choose the next safe acceptance step.",
+  "start": "rollout",
+  "nodes": {
+    "rollout": {
+      "prompt": "Helm reports success, but one expected Cilium agent is restarting while its peers are ready. What should happen next?",
+      "choices": [
+        {"label": "Repeat the install immediately so Helm can recreate all agents.", "verdict": "avoid", "outcome": "Discard useful failure context", "explain": "A repeated install is not a diagnosis and may obscure the node-specific evidence. Preserve the release and inspect the affected pod first."},
+        {"label": "Keep the workload handoff paused, inspect the affected pod's events and logs, and compare its node prerequisites with a healthy peer.", "next": "acceptance", "verdict": "best", "outcome": "Diagnose the incomplete rollout", "explain": "The one-node discrepancy supports a scoped investigation before changing or repeating the release."}
+      ]
+    },
+    "acceptance": {
+      "prompt": "The issue is corrected through the release owner. Agents are ready on every expected node and Cilium status is healthy. What completes the acceptance evidence?",
+      "choices": [
+        {"label": "Run the approved, version-matched connectivity test, record its outcome and cleanup, then have the application owner verify the required DNS and service path.", "verdict": "best", "outcome": "Verify tested paths before handoff", "explain": "Agent health and status are separate from active connectivity and application acceptance. Keep the test's scope and temporary resources documented."},
+        {"label": "Hand the cluster to application teams because the Helm command already returned success.", "verdict": "avoid", "outcome": "Skip active acceptance checks", "explain": "The install command and healthy agents do not prove the application's required path works. Complete the approved connectivity and application checks."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Cilium installation acceptance exercise."
+}
+```
+
+:::predict Helm returns success, five expected Cilium agents are ready, and the sixth is still restarting. The release manager asks whether the cluster can be handed to workloads. What should the operator do before acceptance?
+Do not accept it yet. Preserve the context and release details, inspect the affected pod's events and timestamped logs, and compare its node prerequisites with a healthy peer. After correcting the specific issue through the installation owner, verify agents and Cilium status again, then run the approved, version-matched connectivity test and application-level checks.
+:::
+
+:::warning Common pitfalls
 - **Using an unpinned chart version.** Record the approved version so the installation can be reproduced.
 - **Applying generic defaults to a managed platform.** Follow the platform-specific guide and validate its network assumptions.
 - **Treating a successful Helm command as a healthy cluster.** Inspect every agent and Cilium status.
 - **Skipping connectivity testing.** Run the appropriate supported test and record its outcome.
 - **Running tests without checking their impact.** Confirm temporary resources and cleanup behavior first.
 - **Mixing release managers.** Keep Helm or Cilium CLI as the documented owner of configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the prerequisites for a Cilium installation.
 - Recognize the generic documented datapath, IPAM, and datastore defaults.
 - Describe a repeatable installation using a pinned chart release.
 - Select pod status, Cilium status, and connectivity testing as separate verification steps.
 - Troubleshoot an unhealthy agent at node scope before changing the full cluster.
+:::
 
 ## Summary
 

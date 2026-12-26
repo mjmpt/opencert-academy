@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed hosting provider operates clusters for customers with strict separation requirements. Today, teams store Kubernetes configuration in Git, but a new platform team proposes publishing signed configuration bundles to an OCI registry for promotion between environments. Operations also has an object storage bucket containing generated manifests. The change board needs to decide which system is authoritative and how a cluster can prove which exact configuration it applied.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,72 @@ If the team uses object storage instead, it should require immutable version ide
 | OCI registry | Distributable, addressable packaged artifacts | Immutable digest, signing, retention, pull access | Artifact digest and verification result |
 | Object storage | Simple storage for files and generated bundles | Versioning, write policy, validation, promotion workflow | Object version ID or checksum |
 
-## Common pitfalls
+:::predict Staging and production both report the same OCI digest, but production cannot retrieve the artifact after a registry retention change. The Git commit still contains the source definitions and review record. Does the matching digest prove that production can recover without changing the state source?
+No. A digest identifies artifact content, but it does not ensure the registry still retains or serves that content. The Git record preserves the source and review trail, while the packaged artifact remains a separate availability dependency. Confirm the registry retention policy, access path, and whether the artifact can be rebuilt from the recorded source and inputs. Restore the approved artifact or its availability through the controlled release process, then verify the reconciler's observed revision and status. Avoid silently switching production to a mutable tag or an unreviewed rebuild, because that would weaken the evidence linking the deployed state to its approved inputs.
+:::
 
+```oca-lab
+{
+  "id": "gitops-cgoa-026-source-artifact-branch",
+  "type": "branch",
+  "title": "Trace the production source",
+  "prompt": "Use revision, digest, and access evidence to select a recoverable source path.",
+  "start": "provenance",
+  "nodes": {
+    "provenance": {
+      "prompt": "The release ticket approves Git commit d28b11. Staging and production both reference OCI digest sha256:ab44. Production status says it last applied d28b11, but the registry now returns not found for that digest. What should the operator establish first?",
+      "choices": [
+        {
+          "label": "Check registry retention and access evidence, then determine whether the exact artifact can be restored or reproducibly rebuilt from the approved recorded inputs.",
+          "next": "recovery",
+          "verdict": "best",
+          "outcome": "The missing dependency is investigated with provenance intact",
+          "explain": "A digest identifies content but does not guarantee availability. The approved Git revision and release records are evidence for restoration or controlled rebuild."
+        },
+        {
+          "label": "Change production to the latest tag and consider the incident closed because staging used the same digest previously.",
+          "verdict": "avoid",
+          "outcome": "A mutable reference breaks release traceability",
+          "explain": "The latest tag may resolve to different content. Prior staging success does not restore the unavailable artifact or verify what production will fetch now."
+        }
+      ]
+    },
+    "recovery": {
+      "prompt": "The registry audit confirms cleanup removed the digest. A reproducible build from commit d28b11 and the recorded build inputs produces digest sha256:ab44. What is the safe next step?",
+      "choices": [
+        {
+          "label": "Publish the verified artifact through the approved release path, confirm registry retrieval by digest, and observe production reconciliation status.",
+          "verdict": "best",
+          "outcome": "Availability and reconciliation are checked separately",
+          "explain": "Restoring the exact content and confirming it can be fetched addresses the dependency. Reconciler status then shows whether the configured state was processed."
+        },
+        {
+          "label": "Edit the live workload to use a locally cached image and leave Git and the registry unchanged.",
+          "verdict": "avoid",
+          "outcome": "An untracked live edit creates drift",
+          "explain": "The change would not repair the declared source or artifact availability and may be overwritten by reconciliation. Keep the recovery in the reviewed source and artifact path."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Recording only a branch name.** Capture the resolved commit or immutable artifact identity for each production reconciliation.
 - **Treating a registry tag as immutable.** Use digests and enforce publication policy when exact artifact identity matters.
 - **Putting credentials in Git URLs or manifests.** Use controller-supported secret references and narrowly scoped identities.
 - **Assuming object versioning provides code review.** Add a review and promotion process before an object version can become production state.
 - **Confusing fetched artifacts with the authoritative source.** Record both the reviewed source revision and the artifact used by the controller.
 - **Ignoring source outages.** Test cached behavior, access recovery, and rollback while respecting the controller's documented behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare Git history and review workflows with artifact-oriented registries and file stores.
 - Identify why immutable revision identity improves reproducibility and audit evidence.
 - Relate source authentication and network reachability to reconciliation reliability.
 - Distinguish an authoritative desired-state store from a controller's fetched or rendered artifact.
+:::
 
 ## Summary
 

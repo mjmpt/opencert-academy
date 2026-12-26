@@ -29,9 +29,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer sees its monthly Kubernetes bill rise after a product launch. Finance has a cloud invoice, while the platform team has namespace usage charts. Neither view identifies which service owners should review the increase. The platform engineer must build a cost view that supports a careful right-sizing proposal without confusing allocated capacity with actual consumption.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,30 @@ Shared costs are handled in a second pass. The team lists cluster management, in
 
 Finally, the analyst validates the model by summing allocated amounts plus central overhead and comparing them with the reconciled invoice. The result should equal the source total within known rounding and excluded-charge rules. The owner report includes both dollars and a unit measure, such as dollars per thousand successful orders. If total spend rises while unit cost falls, the launch may have increased demand efficiently. If both rise, the service owner can investigate infrastructure growth and application behavior separately. The review produces a measured question and an owner, rather than a blanket request to lower every resource request.
 
-## Common pitfalls
+### Diagnostic follow-up: reconcile allocation with the invoice
 
+The report's allocated total is $27,600, but the reconciled invoice is $28,100. Do not distribute the difference silently across namespaces. First check whether the windows, currency, excluded charges, and shared-cost rules match. Then inspect unmatched node identifiers, storage and network charges, and costs whose ownership mapping changed during the period. Put unresolved amounts in a visible central or unallocated bucket and open an ownership ticket. Correct the model only from an authoritative history and record the effective date.
+
+A team also reports that its request-share allocation increased while its actual CPU use remained steady. That is not necessarily a billing error: request share answers who reserved capacity, while usage share answers who consumed measured CPU. Keep the two measures separately labeled and explain which financial question each one supports. Before proposing a workload change, inspect peak windows, memory, throttling, pending Pods, and service indicators. A lower request may change placement or autoscaler behavior and should be tested under representative load.
+
+:::predict The allocated worksheet is $500 below the reconciled invoice total. What should be checked before assigning the difference to teams, and how should unresolved charges appear in the report?
+Check matching time windows, currency, excluded charges, shared-cost rules, node IDs, and ownership mappings. Keep unresolved amounts in a visible central or unallocated bucket until authoritative ownership evidence is available; do not spread the difference silently.
+:::
+
+:::warning Common pitfalls
 - Treating invoice totals as workload costs. Add a documented allocation method.
 - Calling requests actual usage. Display both values and their time windows.
 - Ignoring shared infrastructure. Show overhead separately or explain how it is allocated.
 - Using mutable names as ownership keys. Prefer controlled labels and a catalog.
 - Reducing requests from averages alone. Inspect peaks and scheduling events first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish billed cost, allocated capacity, and observed resource use.
 - Explain why requests affect scheduling and cost attribution.
 - Identify metadata needed to assign costs to service owners.
 - Choose unit measures that connect spend with platform output.
+:::
 
 ## Summary
 

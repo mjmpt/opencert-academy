@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider uses Git to define the deployment and service settings for its appointment API. During an incident, an operator raises the live replica count with a manual command, but the repository still declares two replicas. The service recovers, then the platform controller returns the workload to two replicas. The team needs to understand this behavior and establish a safe path for emergency changes.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,73 @@ After the correction, verify both controller status and application health. Conf
 | Resource removed from source | Delete only under the tool’s configured pruning behavior | Review ownership and deletion effects before enabling prune |
 | Controller paused | Stop or limit reconciliation according to tool policy | Track the pause, perform bounded work, then resume and verify |
 
-## Common pitfalls
+:::predict A deployment is at four replicas in Git, but the live object shows three. The reconciler reports the expected source revision, a successful apply, and a healthy workload; an operator says the third replica is intentional capacity relief. Which evidence should you inspect before deciding whether this is drift or an authorized temporary change?
+The source and live replica count disagree, so the object is drifted relative to the declared state. A healthy apply shows convergence to that revision, not that the declaration is operationally correct. Check the incident record, change approval, controller ownership, and timestamped events. If relief was approved, record its intended count through the emergency source path and make live state converge to it. If it was not approved, restore declared state through reconciliation and investigate the manual edit. Avoid repeated live patches because they obscure evidence. Confirm the final observed revision, replica count, readiness, and service health.
+:::
 
+```oca-lab
+{
+  "id": "gitops-cgoa-015-drift-branch",
+  "type": "branch",
+  "title": "Resolve a replica drift incident",
+  "prompt": "Use source, live state, controller status, and change evidence to choose a response.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Git declares four replicas; live state has three. Controller status says the expected revision applied and is healthy. An operator reports an incident reduction, but no approved change is recorded yet. What first?",
+      "choices": [
+        {
+          "label": "Patch live state to four immediately and close the incident because Git is authoritative.",
+          "verdict": "avoid",
+          "outcome": "The mismatch is hidden before the incident decision is understood.",
+          "explain": "Immediate correction may undo an authorized capacity action while evidence is incomplete. Confirm service risk and approval first."
+        },
+        {
+          "label": "Capture live state and controller status, check the incident timeline and authorization, and route any approved temporary change through the emergency source workflow.",
+          "next": "reconcile",
+          "verdict": "best",
+          "outcome": "Evidence and authority are established before changing desired state.",
+          "explain": "A healthy apply only confirms convergence to the declared revision. The operator statement does not establish approval. Gather evidence, confirm ownership, then make durable intent explicit."
+        }
+      ]
+    },
+    "reconcile": {
+      "prompt": "The lead confirms the reduction was approved and temporary. The window has ended and Git still declares four replicas. What completes the loop?",
+      "choices": [
+        {
+          "label": "Record the temporary action and end condition, restore the approved count in Git, allow reconciliation, then verify revision, readiness, and service checks.",
+          "verdict": "best",
+          "outcome": "Declared state and operational evidence agree again.",
+          "explain": "The temporary action had authority and an end. Updating source and checking controller plus application health closes the loop."
+        },
+        {
+          "label": "Leave three replicas and silence the drift alert because the workload is healthy.",
+          "verdict": "avoid",
+          "outcome": "Source and live system remain inconsistent.",
+          "explain": "Alert suppression removes feedback but does not resolve drift or preserve the approved decision."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a successful Git merge as a healthy deployment.** Check controller status and application health after the change.
 - **Assuming reconciliation is an atomic transaction.** A set of objects can apply partially or fail health checks; inspect each reported condition.
 - **Editing managed objects as a permanent workflow.** Put durable intent in the source, or the controller may undo the live edit.
 - **Assuming every tool auto-corrects drift by default.** Verify its sync and self-heal configuration before an incident.
 - **Enabling pruning without reviewing removals.** A missing manifest can represent an intended deletion or an accidental source omission.
 - **Pausing the controller without a resumption owner.** Record scope and duration, then verify the source is applied after resumption.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how an agent compares actual state with declarative desired state and continuously attempts correction.
 - Recognize drift as a difference between the managed live system and its declared source.
 - Distinguish source revision handling from periodic inspection.
 - Identify status, events, and health signals as feedback about a reconciliation loop.
 - Account for ownership boundaries, failed applies, and deletion policy when predicting controller behavior.
+:::
 
 ## Summary
 

@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer operates the same checkout service in development, staging, and production. An engineer has copied a production manifest into staging and changed several values by hand. A later sync applied the production ingress hostname to staging, while an emergency replica adjustment made directly in production is now at risk of being reversed. The release manager asks the platform team to make each environment's desired state explicit and to explain what the controller may change.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,85 @@ Before removing an obsolete ingress, reviewers inspect the rendered diff and the
 
 After sync, operators examine the controller's application status and relevant Kubernetes conditions. They verify the endpoint from the correct network, check logs and metrics, and confirm the artifact version. If the controller reports an error, they correct the source, authorization, dependency, or build problem and wait for another reconciliation. They do not repeatedly apply an older local copy while a newer source revision is authoritative.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gitops-cgoa-012-branch",
+  "type": "branch",
+  "title": "Restore pull access safely",
+  "prompt": "The billing cluster is healthy but has not fetched a waiting security update. DNS and TLS reachability to the repository work. Source status reports authorization rejection. Repository audit records show the active read key was removed during rotation. After fetch resumes, a policy admission denial appears for one object. Choose the correct sequence.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "What should be repaired first?",
+      "choices": [
+        {
+          "label": "Update the source credential reference through the approved secret process, then confirm the waiting revision is fetched.",
+          "verdict": "best",
+          "outcome": "Evidence-led next step",
+          "explain": "The network path works and the audit record explains the authorization failure. Repair source authentication narrowly and verify source freshness.",
+          "next": "second"
+        },
+        {
+          "label": "Change cluster egress rules and restart all controllers.",
+          "verdict": "avoid",
+          "outcome": "Misdiagnosis or unsafe action",
+          "explain": "DNS and TLS show reachability. This broad action is unsupported by the evidence and may affect unrelated services."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Fetch resumes, but one object is denied by target policy. What next?",
+      "choices": [
+        {
+          "label": "Rotate the repository credential again because the object did not apply.",
+          "verdict": "avoid",
+          "outcome": "Misdiagnosis or unsafe action",
+          "explain": "A fetched revision proves source authentication recovered. Credential rotation will not resolve a target policy denial."
+        },
+        {
+          "label": "Send the denial and object details to the policy owner, then verify apply and workload health after an approved correction.",
+          "verdict": "best",
+          "outcome": "Evidence-led next step",
+          "explain": "Retrieval succeeded, so the remaining failure is at target admission. Handle it at that boundary and verify later stages independently."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked case: prove a source outage before changing credentials
+
+During a weekend change window, a cluster stops reporting new desired-state revisions. The currently running checkout service remains healthy, but an approved security update is waiting in the repository. The source status shows repeated authentication failures. A ticket proposes rotating the repository credential and restarting every GitOps component. A second operator suspects an egress rule changed during firewall maintenance. Both explanations fit the initial symptom, and a broad restart could erase useful evidence or affect unrelated workloads.
+
+The incident lead records the last successful revision, the time the failures began, the source host, and the exact controller error. Read-only checks show that DNS resolves and the TLS connection reaches the repository host. The error is an authorization rejection for the controller’s existing read identity. Audit records show that the repository team rotated a deploy key during the same window and removed the previous key. The network path remains available, so changing egress rules is not supported by the evidence.
+
+The repository owner verifies the intended source path and creates a replacement read-only credential under the established secret handling process. The platform operator updates only the source credential reference, not the controller’s cluster permissions. The source controller then authenticates and fetches the waiting revision. The reconciler reports a separate admission denial for one policy object. That second error is handled by the policy owner; successful retrieval is not mistaken for full convergence. After an approved correction, the policy object applies and service health remains normal.
+
+This incident has two sequential failures at different boundaries. First, authentication blocked source retrieval. Later, target policy blocked application. A broad controller restart would not have fixed either condition on its own. The useful sequence is to compare last-known revision and error stage, test the specific dependency using approved read-only diagnostics, restore the narrow credential or network condition, then inspect rendering, apply, and health separately. Operators should avoid exposing credential values in logs or incident notes. Record the identity name and rotation event, not the secret itself.
+
+The team updates the rotation checklist so repository owners notify the platform service owner before removing an active read credential. It also adds a post-rotation check that confirms source freshness and a harmless reconciliation status. That improvement responds to the actual cause. It does not grant the controller write access to the repository or expand its cluster role. Access remains divided: source read capability, target resource permissions, and human approval each have a separate purpose and owner.
+
+:::predict During a change window, the running service is healthy but the source controller reports an authorization rejection. DNS and TLS reachability succeed. Repository audit records show the active read key was removed during rotation. What should be repaired first, and what should be checked after fetch resumes?
+Repair the source authentication reference through the approved credential process because connectivity works and the repository audit explains the rejection. Then confirm the expected revision was fetched, and separately inspect render, apply, and target health. In this case a later policy denial is a different failure boundary. A successful fetch does not establish that the waiting change converged.
+:::
+
+:::warning Common pitfalls
 - **Copying a production manifest and changing it ad hoc.** Use explicit paths or overlays and inspect rendered output.
 - **Using a mutable artifact reference without policy.** Prefer a traceable version or digest where the release process supports it.
 - **Treating every drift correction as safe.** Investigate the field and ownership before automation overwrites an emergency change.
 - **Leaving reconciliation suspended.** Assign an owner and a clear condition for resuming it.
 - **Assuming all tools prune by default or never prune.** Check the configured controller's documented behavior.
 - **Reviewing only the source diff.** Inspect the environment-specific rendered target and the live result after sync.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply declarative desired state to more than one environment without hiding meaningful differences.
 - Explain why version history and stable artifact references support repeatable operations.
 - Recognize drift as a discrepancy that needs ownership and intent review.
 - Distinguish pausing reconciliation from changing the authoritative desired state.
 - Compare how controller-specific pruning settings affect removed resources.
+:::
 
 ## Summary
 

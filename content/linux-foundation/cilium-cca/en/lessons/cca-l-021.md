@@ -31,9 +31,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer reports intermittent DNS failures after a maintenance window. The platform operator suspects a recent Cilium configuration change, but several nodes look healthy and the change record is incomplete. Before editing anything, the operator needs a cluster-wide view and node-level evidence that can be compared with the approved settings.
+:::
 
 ## What you need to know
 
@@ -89,21 +89,29 @@ Before modifying a value, capture the owning release and its current values usin
 | `cilium-dbg status` in an agent | Detailed state on one node | A single node view may not represent the cluster |
 | Agent logs | Timeline and error details | High volume; correlate with a specific incident |
 
-## Common pitfalls
+### Worked diagnostic: localize one agent disagreement
 
+A pod listing shows the Cilium agents scheduled, but one node has a recent restart and its `cilium-dbg status` reports an API connectivity error. Peer nodes report healthy API access. This is a node-specific discrepancy, not evidence that the cluster-wide datapath setting should change. Preserve timestamps, inspect the affected agent's recent logs, and compare the node's condition with the maintenance record and a healthy peer. If the status becomes healthy but the DNS request still fails, move to the workload path and check the relevant policy, service, and application response. Keep each claim tied to the view that supports it: Kubernetes shows pod placement and restart state; agent status shows that agent's subsystem view; an authorized DNS test shows the tested query outcome.
+
+:::predict All Cilium pods are listed as Running. On one node, `cilium-dbg status` reports that Kubernetes API access is failing; agents on peer nodes report it as healthy. Should the operator change a cluster-wide IPAM value first? What should be compared?
+No. The evidence isolates a disagreement on one node and does not point to IPAM. Preserve the affected agent's status and timestamped logs, compare them with a healthy peer and the control-plane record, then investigate that node's API path. Revisit cluster-wide configuration only if broader evidence supports it.
+:::
+
+:::warning Common pitfalls
 - **Treating Running as healthy networking.** Check Cilium status and a scoped traffic test as well.
 - **Changing the wrong cluster.** Confirm the active Kubernetes context before every read or change.
 - **Assuming generic defaults fit every platform.** Check the platform-specific installation guide and current cluster design.
 - **Editing generated objects directly.** Change the owning Helm or Cilium CLI configuration so reconciliation preserves intent.
 - **Using cluster-wide changes to address one node.** Compare the affected agent with a healthy peer first.
 - **Saving broad diagnostic output in an open ticket.** Limit evidence to relevant status and logs, and protect sensitive configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Kubernetes pod health from Cilium component status.
 - Select a node-specific status inspection when one agent behaves differently.
 - Recognize datapath and IPAM as environment-dependent installation choices.
 - Explain why the installation's source of truth should own configuration changes.
+:::
 
 ## Summary
 

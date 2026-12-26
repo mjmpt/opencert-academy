@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs the same PostgreSQL service for internal product teams. Each request requires a database, credentials, backup policy, and a service endpoint. The platform team has a runbook, but manual execution creates inconsistent backup settings and leaves teams waiting during on-call rotations. The team wants reviewable requests that reconcile into Kubernetes resources.
+:::
 
 ## What you need to know
 
@@ -123,22 +123,30 @@ If the resource remains Pending, the team checks whether the controller is runni
 
 Before offering this API broadly, test a create, update, controller restart, and delete in a non-production namespace. Confirm that a repeated reconcile is safe, that status accurately reflects readiness, and that a rejected value produces a useful API error. Exercise a controller outage and verify that requests remain observable and are processed after recovery. Keep the custom resource, CRD version, controller release, and operational documentation associated in the platform's delivery record.
 
-## Common pitfalls
+### Worked diagnostic: verify that status belongs to the current request
 
+A `DatabaseService` shows `metadata.generation: 5`, but `status.observedGeneration` is still 4 and its Ready condition describes the prior request. The controller log shows a forbidden response when writing `databaseservices/status`. Do not report the database as ready for generation 5, and do not patch the status by hand. Compare the service account and its Role or RoleBinding with the controller's documented status permission. Restore only the needed permission through the reviewed deployment configuration, then watch a fresh reconcile and confirm that the observed generation advances before using the endpoint. If status advances but the service remains unavailable, continue with the reported condition and child-resource evidence. This separates a stale report caused by failed reconciliation from a storage or database failure.
+
+:::predict A `DatabaseService` is at generation 5, but `observedGeneration` is 4 and the controller reports `forbidden` on the status update. Should the operator declare Ready or edit status manually?
+No. Keep the latest request unaccepted, correct the narrowly scoped status permission through the controller's owning configuration, and observe a new reconcile. Confirm `observedGeneration` reaches 5 and the current Ready condition reflects that request before checking the endpoint.
+:::
+
+:::warning Common pitfalls
 - **Assuming the CRD performs provisioning.** The CRD defines and validates an API type; the controller implements behavior.
 - **Treating reconciliation as a single event handler.** Controllers must observe changes and safely retry after interruptions.
 - **Allowing users and the controller to edit the same status fields.** Separate requested `spec` from observed `status` and use the status subresource where appropriate.
 - **Exposing implementation knobs as self-service fields.** Offer supported outcomes and retain platform control of internal details.
 - **Reporting Ready before evaluating the latest request.** Track the observed generation and update readiness only for the evaluated state.
 - **Using an operator for a simple built-in workload.** Prefer Kubernetes primitives when they already express the lifecycle.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a CRD, a custom resource instance, and the controller that acts on it.
 - Explain how an operator applies application-specific knowledge through a reconciliation loop.
 - Separate desired fields in `spec` from observed results in `status`.
 - Identify the API schema's role in accepting or rejecting requests.
 - Choose an operator when lifecycle automation adds value beyond built-in controllers.
+:::
 
 ## Summary
 

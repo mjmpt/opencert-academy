@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment company reports intermittent failures when its checkout pods call an internal pricing service. The deployment team needs to distinguish an application error from a network policy drop without changing traffic controls. They use Hubble to inspect observed flows around a controlled reproduction.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,32 @@ For a visual overview, an operator can enable the Hubble UI using the supported 
 
 This process avoids a common operational mistake: changing policy while the evidence actually points to application behavior or an incomplete observation path.
 
-## Common pitfalls
+### Worked diagnostic: distinguish a missing flow from a dropped flow
 
+A query that returns no events is not equivalent to a `DROPPED` verdict. First confirm the request was generated, then verify the exact pod, namespace, protocol, and time window. Determine whether the CLI is querying one node's agent or Hubble Relay. If the source and destination are on different nodes and the local agent does not observe the source, repeat the query through Relay before changing policy. Also confirm that the relevant agent data and API access are available.
+
+When a flow is present, compare its source and destination identity, direction, protocol, and verdict with the ticket. A dropped record narrows the issue to a datapath decision but does not state the organizational reason by itself. A forwarded record shifts attention toward the service or application response. Correlate timestamps with application logs and record the observation scope. This preserves the distinction between an actual policy drop and an incomplete view of the cluster.
+
+:::predict A checkout request is known to have run from a pod on node A to `pricing-api` on node B. A node-local Hubble query on node A returns no matching event, and there is no `DROPPED` record. Should you loosen the Cilium policy because Hubble found no flow?
+No. An empty local query is not evidence of a policy drop or a cluster-wide absence. Confirm the pod, namespace, protocol, and time window, then query through Hubble Relay and verify the observation path. Change policy only if a flow and the intended access requirement support that action.
+:::
+
+:::warning Common pitfalls
 - **Assuming the local API covers every node.** Establish whether the CLI reaches a local agent or Relay before drawing cluster-wide conclusions.
 - **Treating a missing flow as proof of a blocked flow.** Confirm the request was generated and query scope, namespace, and time range.
 - **Equating a dropped event with a complete root cause.** Inspect the matching policy and endpoint identities before changing controls.
 - **Reading a service map as a full dependency specification.** It summarizes observed traffic and depends on activity and available scope.
 - **Expecting full application detail for every protocol.** Layer 7 visibility depends on protocol support and configuration, and encryption can limit what is visible.
 - **Sharing flow details without considering sensitivity.** Request paths and workload names can expose operational data, so use approved access and handling practices.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that Hubble observes communication and behavior across node, cluster, and multi-cluster scopes.
 - Distinguish the default node-level API from cluster visibility provided through Relay.
 - Interpret a flow verdict alongside endpoint and protocol metadata.
 - Describe how Layer 7 observations add protocol-aware information such as HTTP details.
 - Explain why a service map reflects observed dependencies rather than every possible network path.
+:::
 
 ## Summary
 

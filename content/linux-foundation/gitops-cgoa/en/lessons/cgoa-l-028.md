@@ -47,9 +47,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company deploys routing services to Kubernetes through GitOps. The release manager sees a green CI job, but the reconciler later reports that an image update failed in one region. Operators need a reliable signal that connects the commit, reconciliation result, and cluster health. The team also wants to avoid turning the build runner into a production cluster administrator.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,73 @@ A webhook can make source changes prompt a quicker reconcile, but it does not re
 
 For a multi-region rollout, the team emits one notification per meaningful regional state transition and groups repeated failures. The message links the Git revision, reconciliation resource, and service dashboard. The responder can tell whether a failure is isolated to one region or shared across all clusters. A weekly review compares noisy alerts with incidents and removes events that have no action owner. This keeps the channel usable without suppressing a real error category.
 
-## Common pitfalls
+:::predict CI reports a passing build for revision `e713aa`. The Flux event says the production Kustomization cannot apply because the API returned `forbidden`; the notification reached the on-call channel. The service dashboard still shows healthy metrics from the previous release. What does the combined evidence establish, and what should the responder inspect next?
+The build passed, the selected notification was delivered, and the new desired state did not apply. Healthy service metrics describe the currently running service and do not prove that revision `e713aa` reached production. Inspect the Kustomization condition and event context, then verify the controller identity and its permission for the denied operation. Correlate the intended source revision with the applied revision before deciding whether runtime health changed. Do not rerun CI or broaden controller privileges without identifying the specific denied resource and ownership boundary.
+:::
 
+```oca-lab
+{
+  "id": "gitops-cgoa-028-release-signal-branch",
+  "type": "branch",
+  "title": "Follow a release signal to its owner",
+  "prompt": "Separate build, reconciliation, notification, and runtime evidence before selecting an action.",
+  "start": "signals",
+  "nodes": {
+    "signals": {
+      "prompt": "CI passed for revision e713aa. Flux reports an API forbidden error for the production Kustomization. The notification arrived, while the service dashboard shows healthy metrics from the prior release. Which conclusion is supported?",
+      "choices": [
+        {
+          "label": "The build passed and the alert was delivered, but reconciliation failed. Inspect the object condition, denied operation, and controller identity.",
+          "verdict": "best",
+          "next": "ownership",
+          "outcome": "Each signal is assigned to its own stage",
+          "explain": "CI, notification delivery, reconciliation status, and runtime telemetry answer different questions. The forbidden response is direct evidence of an apply authorization failure."
+        },
+        {
+          "label": "Treat healthy service metrics as proof that the new revision is deployed and close the alert.",
+          "verdict": "avoid",
+          "outcome": "Previous runtime health is mistaken for release evidence",
+          "explain": "The dashboard describes observed service behavior, and the controller reports that the new desired state did not apply. Confirm the applied revision before declaring release success."
+        }
+      ]
+    },
+    "ownership": {
+      "prompt": "The event identifies one Deployment in the Kustomization namespace. The controller can update other resources there, but its role lacks permission for this Deployment operation. What is the proportionate correction?",
+      "choices": [
+        {
+          "label": "Grant cluster-admin to the notification controller so future events can repair failed deployments automatically.",
+          "verdict": "avoid",
+          "outcome": "Alert delivery is confused with deployment authority",
+          "explain": "The notification controller delivered the event and is not the reconciler that received the forbidden response. Broad privilege does not address the identified ownership boundary."
+        },
+        {
+          "label": "Review the resource ownership and intended controller scope, grant only the required permission if approved, then verify reconciliation and runtime signals for e713aa.",
+          "verdict": "best",
+          "outcome": "The authorization defect and release outcome are both verified",
+          "explain": "A narrowly justified permission change follows the evidence. Reconciliation status confirms processing, and application telemetry separately checks the service outcome."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a green build as a green deployment.** Read reconciler and application health separately.
 - **Giving CI direct production cluster credentials by default.** Let CI update reviewed source and let the reconciler apply it where that model fits.
 - **Sending every event to one channel.** Select actionable resources and severities, then name a response owner.
 - **Putting credentials or full manifest contents in notifications.** Send references and safe identifiers instead.
 - **Assuming a webhook is the source of truth.** Treat it as a reconcile prompt; declared source and controller state remain authoritative.
 - **Alerting only on controller process uptime.** Include per-resource reconciliation state and workload health.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish CI validation and artifact work from continuous delivery performed by a reconciler.
 - Relate Flux events, Alerts, Providers, and Receivers to notification paths.
 - Explain why reconciliation status and application observability answer different questions.
 - Identify the value and security limits of webhook-triggered reconciliation.
 - Trace a release using commit, source revision, controller status, and runtime evidence.
+:::
 
 ## Summary
 

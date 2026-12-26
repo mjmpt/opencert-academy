@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare platform team reports that a newly deployed checkout service reaches Pods on the same node but times out when a backend Pod runs elsewhere. The cluster uses Cilium, and the change included a move from an overlay to native routing. The on-call engineer needs a mental model of Cilium's components and datapath to select useful checks before changing routes or policy.
+:::
 
 ## What you need to know
 
@@ -84,20 +84,61 @@ The worked example separates service selection from node routing. If the Service
 
 Keep the change record precise. Note the routing mode, node pair, destination prefix, observed flow verdict, and policy identities. A statement such as “opened networking” is not actionable for the next operator. A narrow record lets the team determine whether a later regression comes from route advertisement, tunnel reachability, service endpoints, or a policy update.
 
-## Common pitfalls
+### Diagnostic follow-up: use the node pair to narrow the timeout
 
+A same-node checkout request succeeds, but the equivalent request from a checkout Pod on another node times out. The destination Service has a ready endpoint. Hubble records the remote flow as dropped before it reaches the destination policy verdict. This evidence shifts attention toward node-to-node routing or transport. Check the active mode first: native routing needs the Pod prefix and return path through the expected network; overlay mode needs node reachability and its configured tunnel transport. Do not apply a native-route fix to an overlay cluster.
+
+A different result changes the next step. If Hubble reports a policy drop at the destination, compare the source identity and destination ingress rule. If the flow is absent, confirm that Hubble is observing the relevant nodes and that the query matches the actual endpoints and incident time. If same-node and cross-node requests both fail, return to Service endpoints, DNS, and application health before changing the underlay. Keep a small test matrix: same-node allowed, cross-node allowed, and a deliberately denied peer. Run the tests after one reviewed correction and record the verdict for each path.
+
+The next operator needs the mode, source and destination nodes, Service and backend ports, endpoint identities, and Hubble verdict. “Networking fixed” cannot distinguish an endpoint issue from routing, tunnel, or policy behavior. Preserve the baseline so any later regression can be compared with the failing path rather than tested by broadening access.
+
+:::predict Same-node traffic succeeds, cross-node traffic fails, and Hubble shows no policy drop at the destination. What should the operator verify next, and why should the fix depend on the active routing mode?
+Verify node-to-node reachability and the expected Pod-prefix route or overlay tunnel, including the return path. Native and overlay modes use different transport assumptions, so the active mode determines which path evidence is relevant.
+:::
+
+```oca-lab
+{
+  "id": "cca-l-002-cross-node-diagnostic",
+  "type": "branch",
+  "title": "Narrow a cross-node timeout",
+  "prompt": "Follow the observed path before changing policy or routing.",
+  "trademark": "Illustrative troubleshooting exercise based on Cilium documentation. OpenCert Academy is independent of the Cilium project.",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "The same-node checkout request succeeds, the cross-node request times out, and the Service has a ready backend. What should you compare first?",
+      "choices": [
+        {"label": "Add a cluster-wide allow rule so the checkout can retry.", "verdict": "avoid", "outcome": "The test bypasses the path evidence and broadens access.", "explain": "The evidence has not identified a policy denial. Keep the existing policy boundary while locating the failed path."},
+        {"label": "Check the active routing mode, node pair, Pod-prefix or tunnel reachability, and return path.", "verdict": "best", "outcome": "The comparison targets the cross-node difference without changing policy scope.", "explain": "Same-node success and a ready endpoint narrow the fault. Native routing and overlay mode require different path checks, so confirm the configured mode first.", "next": "verdict"},
+        {"label": "Change the Service target port without checking the endpoint mapping.", "verdict": "avoid", "outcome": "A port change could break the working same-node path.", "explain": "The Service has a ready endpoint. Compare Service port, target port, and actual flow before changing them."}
+      ]
+    },
+    "verdict": {
+      "prompt": "The route or tunnel path is verified, but a new Hubble query now shows a destination policy drop for the observed source identity. What is the next scoped check?",
+      "choices": [
+        {"label": "Disable policy enforcement cluster-wide and retest.", "verdict": "avoid", "outcome": "The check removes the boundary and does not isolate the selector mismatch.", "explain": "Do not disable enforcement as a diagnostic shortcut. Compare the observed identities and ports with the applicable rule."},
+        {"label": "Replace the Cilium agent on every node before reviewing the rule.", "verdict": "avoid", "outcome": "The action is broader than the evidence supports.", "explain": "A destination policy verdict is evidence to inspect the specific selector and direction first."},
+        {"label": "Compare the Hubble identities and backend port with the destination ingress rule, then test allowed and denied paths.", "verdict": "best", "outcome": "The policy correction can stay tied to the observed flow.", "explain": "Use the recorded identities and port to justify a narrow rule change. Retest the intended flow and confirm an unapproved peer remains denied."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming all traffic traverses the same hooks.** Packet location, routing mode, and enabled features affect the path.
 - **Blaming policy before checking routing.** Remote-node failures can result from missing routes or blocked tunnel transport.
 - **Changing routes when the Service has no endpoints.** Verify selectors and ready backends first.
 - **Treating an observed flow as proof of application success.** Confirm the request and response at the application layer.
 - **Using a broad allow rule as a diagnostic.** Match the exact endpoint identities, direction, protocol, and port.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how eBPF hooks let Cilium implement networking functions in the kernel datapath.
 - Distinguish endpoint policy processing from Service backend selection.
 - Compare the underlay requirements of overlay and native routing.
 - Use symptoms such as same-node success and cross-node failure to guide investigation.
+:::
 
 ## Summary
 

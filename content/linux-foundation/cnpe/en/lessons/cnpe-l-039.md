@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team supports 40 product repositories and one shared Kubernetes delivery workflow. An application pull request upgrades a library and changes an authentication handler. The release manager needs evidence that newly introduced dependency risks and source defects were checked before the merge, with a clear path for a maintainer to resolve findings.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,30 @@ For a real finding, the reviewer records its package or source location, affecte
 
 Retain a compact record for audits: repository and commit, workflow run, scanner identity and version, policy version, report location, finding disposition, approver, and any exception expiry. For a centralized platform, publish the workflow as a maintained template and monitor repositories for drift. A template does not guarantee adoption if teams can remove it or make its status optional. Branch protection and periodic configuration checks close that gap.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A pull request is marked green, but the dependency change was pushed after the displayed scan completed. The green status belongs to an earlier revision and is not evidence that the current patch passed. Compare the check's commit SHA with the PR head, confirm the changed manifest or lockfile is within scanner paths, and inspect report timestamp and policy version. If stale or excluded, rerun the required check against the current revision and block merge until the expected result is attached. Do not treat a local scan as equivalent to the required gate unless workflow records the same inputs and policy. Preserve the report alongside the commit identity.
+
+:::predict The PR status is green, but its latest dependency commit was pushed after the scan completed. What should the reviewer verify before approving merge?
+Compare scanned commit SHA with current PR head, inspect path coverage and report time, and confirm active policy version. Require a completed result for the current revision, then retain the report with that commit.
+:::
+
+:::warning Common pitfalls
 - **Scanning only after deployment.** Run introduction checks on the pull request so authors can fix a change before it merges.
 - **Treating a green test suite as dependency evidence.** Tests do not establish that a newly added package has no known advisory.
 - **Ignoring lock files.** Review the resolved transitive dependency changes, not just the top-level manifest edit.
 - **Making every finding an unreviewed hard block.** Define severity and scope rules, assign backlog owners, and document exceptions with expiry.
 - **Swallowing scanner failures.** Preserve nonzero exit behavior for required checks and report infrastructure errors as failures.
 - **Uploading ambiguous reports.** Associate results with the scanned commit and give distinct analyses unique categories.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place vulnerability and compliance checks before a change is merged or released.
 - Distinguish dependency review from source analysis, testing, and runtime monitoring.
 - Explain how a policy threshold turns a scan result into a delivery gate.
 - Identify the least privilege needed to upload a scan report.
 - Preserve enough metadata to connect a finding and its resolution to a specific revision.
+:::
 
 ## Summary
 

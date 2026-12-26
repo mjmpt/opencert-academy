@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company deploys a routing service to three Kubernetes clusters. During a release review, operators find that two clusters use the same Git repository but different paths, while the third consumes a packaged chart. The on-call team needs to determine which record controls each cluster and how to prove that a change reached the intended target.
+:::
 
 ## What you need to know
 
@@ -95,21 +95,84 @@ Pausing reconciliation can be a valid controlled response when continued changes
 
 After the incident, reconcile source and target deliberately. Confirm the selected revision, check controller status, and verify target health. If the desired configuration is unchanged, remove the manual divergence under an approved plan. If intent changed, submit and review the new source. Close the incident only when operators can explain why the current target matches the chosen desired state.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gitops-cgoa-008-branch",
+  "type": "branch",
+  "title": "Trace the three cluster results",
+  "prompt": "The ticket says release-candidate is deployed everywhere. West resolved commit 7c31a2 and is healthy. Central resolved 7c31a2 but its selected overlay sets three replicas. East fetched and rendered 7c31a2, then the API rejected the resource because namespace quota was exceeded. Choose the next evidence-led action at each stage.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "West is healthy. What should the responder record?",
+      "choices": [
+        {
+          "label": "Record its resolved revision and target health, then leave it out of the failure remediation.",
+          "verdict": "best",
+          "outcome": "Evidence-led next step",
+          "explain": "West already meets the expected health observation. Recording the exact revision and target state preserves useful comparison evidence without creating an unnecessary change.",
+          "next": "second"
+        },
+        {
+          "label": "Restart its controller and redeploy all regions to make the revision uniform.",
+          "verdict": "avoid",
+          "outcome": "Misdiagnosis or unsafe action",
+          "explain": "The evidence shows no west failure. A broad restart would add risk and does not address central overlay intent or east quota."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "What should happen next for east?",
+      "choices": [
+        {
+          "label": "Change the Git source reference because a successful fetch proves the repository revision is corrupt.",
+          "verdict": "avoid",
+          "outcome": "Misdiagnosis or unsafe action",
+          "explain": "Successful fetch and rendering contradict a source retrieval diagnosis. The event names quota, which requires target-side investigation."
+        },
+        {
+          "label": "Ask the quota owner to review current consumption and the rejected request, then retry only after an approved capacity change.",
+          "verdict": "best",
+          "outcome": "Evidence-led next step",
+          "explain": "Fetch and render succeeded. The API rejection identifies target quota as the current blocker, so investigate that boundary and keep the retry scoped."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked case: three clusters, one misleading release label
+
+At 09:12, the logistics change ticket says revision `route-2026.04` is live in all three regions. The west cluster reports a healthy routing deployment, the central cluster shows an older source revision, and the east cluster reports a successful fetch but a failed apply. The label in the ticket is not enough to explain these different observations. The responder collects the controller application record, source revision, selected path, artifact identity, and target events for each cluster before editing anything.
+
+The west record resolves the label to commit `7c31a2` and path `clusters/west/routes`; its deployment has five ready replicas. Central resolves the same label to `7c31a2` but selects `clusters/central/routes`, where a regional overlay still sets three replicas. East fetched `7c31a2` and rendered the selected path, but its event says the API rejected a resource because the requested namespace quota was exceeded. These observations support three different stages: desired configuration selection, source freshness, and target admission. A single “deployment failed” label would hide the distinction.
+
+The team considers three explanations. Perhaps the repository server cached an old branch tip. Perhaps a regional overlay intentionally keeps central smaller. Perhaps east has a controller defect. The resolved revision rules out the first explanation for central, while the path and overlay explain its value. East’s successful fetch and render, followed by a quota rejection, rule out source retrieval as the immediate cause. The operator checks the quota owner and current resource consumption under the change procedure. The platform owner approves a quota adjustment for east, while the application owner reviews whether central should move to five replicas. Neither decision is inferred from the west cluster’s health.
+
+The release record is corrected to list each cluster’s resolved revision and path. The central overlay receives a reviewed change only after capacity evidence supports it. East is retried after the approved quota change, then the team checks readiness and service metrics. This case shows why a useful trace has multiple linked identifiers: a human label, a source revision, a selected configuration path, an artifact if applicable, and observed target evidence. Each answers a different question.
+
+For the next incident, the on-call runbook records the minimal read-only collection: controller condition and timestamp, resolved revision, source and path, render result, target events, and current workload health. The sequence prevents premature retries. If the revision is stale, investigate source access or polling. If rendering fails, inspect the selected inputs and syntax. If apply is rejected, read the target’s reason and authorization boundary. If resources apply but remain unhealthy, move to scheduling, probes, dependencies, and application telemetry. The operator can then route the issue to the owner of the failing boundary instead of asking every team to redeploy.
+
+:::predict At 09:12, west resolves commit `7c31a2` and is healthy, central resolves the same commit but selects an overlay with three replicas, and east fetched and rendered that commit but the API rejected its resource for quota. Which evidence should guide the first response in each region?
+West needs a health observation, not a source change, because its target is already ready. Central needs review of the selected overlay and capacity intent, since its revision is current and its path explains the replica value. East needs quota and admission investigation because fetch and rendering succeeded. Treating all three as a stale-source incident would send the team toward the wrong boundary. Record the distinct evidence before retrying or changing desired state.
+:::
+
+:::warning Common pitfalls
 - **Using a branch label as the full audit reference.** Record the resolved commit or artifact identity.
 - **Checking only the repository root.** Include selected paths, overlays, values, and referenced packages.
 - **Treating a successful fetch as a successful rollout.** Inspect rendering, application, and workload health stages.
 - **Assuming the manifest identifies the exact running image.** Verify image immutability or resolved digest when required.
 - **Confusing a custom resource with its provisioned service.** Identify the controller that owns each layer.
 - **Leaving an incident pause undocumented.** Assign an owner and an explicit resume condition.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a desired configuration from its source to a managed target.
 - Distinguish source history, artifacts, controller status, and observed state.
 - Explain why paths, overlays, and package references affect the effective desired state.
 - Recognize that downstream operators can manage resources created from GitOps declarations.
+:::
 
 ## Summary
 

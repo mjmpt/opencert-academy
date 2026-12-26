@@ -32,9 +32,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer runs an API, a worker service, and a database in Kubernetes. During a rollout, worker pods receive new IP addresses, and a firewall rule tied to the old worker subnet briefly blocks order processing. The platform team needs the database to accept connections from the approved worker workload regardless of pod replacement, while keeping unrelated pods out.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,33 @@ During a rollout, compare the old and new pod labels rather than expecting the I
 | IP or CIDR | External ranges and address-defined boundaries | Pod address changes can make rules stale |
 | Namespace and endpoint labels | Separating same-named roles across teams | Namespace label must be included correctly |
 
-## Common pitfalls
+### Diagnostic follow-up: check identity after a workload replacement
 
+A replacement worker Pod has a new IP address and its database connection fails. The database policy selects `app=orders-db`; its ingress rule expects `app=orders-worker` and the `commerce` namespace. First compare the replacement Pod's rendered labels and namespace with the rule, then inspect the observed identity and port. A changed Pod address is expected in a dynamic cluster and is not by itself a reason to edit an identity-based policy. A missing or changed label is a stronger lead because the selector depends on those labels.
+
+If the labels and identity match, verify that the database endpoint is ready, the application is listening on TCP 5432, and the flow reaches the destination. If Hubble reports a policy drop, compare the observed peer with the ingress rule. If no policy drop appears, continue through service selection, routing, and application health. Test from a representative worker and from a deliberately unapproved workload. Keep the policy narrow and record the release that produced the replacement labels.
+
+The review should include the Deployment template, namespace, endpoint selector, port and direction. This lets the application team fix a release-label error without replacing the network boundary with a broad CIDR allowance. If a label change is intentional, update the reviewed policy and test both the new worker path and the denied path during the rollout window.
+
+:::predict The replacement worker's IP changed, but its namespace and policy-relevant labels match the previous Pod. What should be checked before changing the policy, and what evidence would justify a selector update?
+Check the endpoint identity, ready database endpoint, protocol and destination port, then inspect the flow verdict. A selector update needs evidence that the intended workload's labels or namespace changed; an IP change alone does not justify replacing identity-based policy with an address rule.
+:::
+
+:::warning Common pitfalls
 - **Writing policy around a transient pod IP.** Select the workload role by labels for dynamic pod communication.
 - **Using a generic label as a security boundary.** Confirm every selected pod has the same intended access role.
 - **Forgetting the namespace.** Include namespace context where duplicate application labels may exist.
 - **Confusing source and destination selectors.** Read the selected endpoint first, then interpret `fromEndpoints` or `toEndpoints` relative to it.
 - **Assuming one allow rule overrides another.** Review the union of rules selecting the endpoint.
 - **Treating a network identity as authentication.** Use application authentication and authorization for users and service credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why workload labels and Cilium identities are more stable policy selectors than pod IPs.
 - Identify when CIDR rules remain appropriate, especially for external address ranges.
 - Interpret which endpoint a policy selects and which peer identity it permits.
 - Describe why label governance affects the security boundary.
+:::
 
 ## Summary
 
