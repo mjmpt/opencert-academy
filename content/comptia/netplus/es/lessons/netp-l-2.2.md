@@ -113,9 +113,9 @@ Los enlaces redundantes entre conmutadores crean **bucles**. Las tramas Ethernet
 }
 ```
 
-## Prevent switching loops and unauthorized access-port swaps
+## Evitar bucles de conmutación e intercambios no autorizados de puertos de acceso
 
-**Fixing the loop.** The desk switch connected two wall ports, which created a loop through the floor switch. The floor switch had spanning tree disabled "to save time at boot". The team enables RSTP on all switches, sets the core switch as root, and turns on PortFast and BPDU guard on classroom ports:
+**Corregir el bucle.** El conmutador de escritorio conectaba dos puertos de pared, lo que creó un bucle a través del conmutador de planta. El spanning tree estaba deshabilitado en el conmutador de planta «para ahorrar tiempo durante el arranque». El equipo habilita RSTP en todos los conmutadores, establece el conmutador central como raíz y activa PortFast y BPDU Guard en los puertos de las aulas:
 
 ```
 spanning-tree mode rapid-pvst
@@ -125,9 +125,9 @@ interface range GigabitEthernet1/0/1 - 44
  spanning-tree bpduguard enable
 ```
 
-If anyone plugs in a switch again, the port goes into an error-disabled state instead of taking down the floor.
+Si alguien vuelve a conectar un conmutador, el puerto pasa al estado error-disabled en vez de dejar sin servicio a toda la planta.
 
-**Separating traffic with VLANs.** The plan: VLAN 10 staff, VLAN 20 students, VLAN 30 voice, VLAN 99 management. Classroom ports become access ports with a voice VLAN; the uplink becomes a trunk:
+**Separar el tráfico con VLAN.** El plan: VLAN 10 para el personal, VLAN 20 para los alumnos, VLAN 30 para voz y VLAN 99 para gestión. Los puertos de las aulas pasan a ser puertos de acceso con una VLAN de voz; el enlace ascendente pasa a ser un troncal:
 
 ```
 vlan 10

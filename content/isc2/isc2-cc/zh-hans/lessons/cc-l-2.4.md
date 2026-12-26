@@ -107,19 +107,19 @@ NIST 将度量分为以下三类：
 安全经理设计的新版一页纸报告如下：
 
 ```text
-Board security report, October
-KRIs (risk exposure)
-  Internet-facing criticals > 30 days old     3   (target 0)   trend down
-  Admin accounts without MFA                   0   (target 0)   steady
-  Approved risk exceptions past review date    2   (target 0)   new
-KPIs (control performance)
-  Critical patches installed within 15 days   91% (target 95%) trend up
-  Laptops with full-disk encryption           99% (target 100%)
-  Phishing report rate                         52% (target 50%) trend up
-  Mean time to detect incidents               3.2 h (target < 4 h)
-Incidents: 1 medium (phished account, contained in 40 min)
-Decisions needed: approve budget for second vulnerability engineer
-Detailed metrics: appendix for managers
+董事会安全报告，十月
+关键风险指标 KRI（风险敞口）
+  面向互联网、超过 30 天未修复的严重漏洞     3 项（目标 0），下降
+  未启用 MFA 的管理员账号                    0 个（目标 0），持平
+  已批准但逾期未复审的风险例外               2 项（目标 0），新增
+关键绩效指标 KPI（控制措施的执行效果）
+  15 天内安装严重漏洞补丁的比例             91%（目标 95%），上升
+  启用全盘加密的笔记本电脑比例             99%（目标 100%）
+  钓鱼邮件报告率                           52%（目标 50%），上升
+  发现事件的平均时间                       3.2 小时（目标 < 4 小时）
+事件：1 起中等严重程度事件（账号遭钓鱼攻击，40 分钟内控制住影响）
+待决策事项：批准增聘第二名漏洞管理工程师的预算
+详细指标见管理人员附录
 ```
 
 ### 董事会如今看到的信息

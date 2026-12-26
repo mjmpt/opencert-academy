@@ -126,12 +126,12 @@ Después compara la latencia en periodos tranquilos y ocupados, la utilización 
 }
 ```
 
-## Separate wireless airtime contention from WAN bottlenecks
+## Distinguir la contención del tiempo de aire inalámbrico de los cuellos de botella de la WAN
 
-The engineer measures for one week:
+El ingeniero mide durante una semana:
 
-1. **WAN utilization**: graphs show the 300 Mbps internet link at 98 percent from 14:00 to 17:00. Flow data shows the cause: cloud backup of the render server, scheduled at 14:00 after the move.
-2. **Latency under load**:
+1. **Utilización de la WAN**: las gráficas muestran que el enlace de internet de 300 Mbps llega al 98 por ciento entre las 14:00 y las 17:00. Los datos de flujo revelan la causa: la copia de seguridad en la nube del servidor de renderizado, programada a las 14:00 después de la mudanza.
+2. **Latencia bajo carga**:
 
 ```
 Reposo:  ping 1.1.1.1  avg 9 ms   mdev 1 ms
@@ -140,7 +140,7 @@ Reposo:  ping 1.1.1.1  avg 9 ms   mdev 1 ms
 
 El `ping` de Linux muestra `mdev`, un resumen de la variación entre muestras de ida y vuelta. Es un síntoma útil, pero no equivale a la medición del jitter RTP a nivel de aplicación. Las videollamadas se congelan porque los paquetes de voz y vídeo esperan detrás del tráfico de backup.
 
-3. **MTU**: uploads to the storage provider hang on large files. A test with the don't-fragment bit:
+3. **MTU**: las cargas de archivos grandes al proveedor de almacenamiento se quedan colgadas. Una prueba con el bit «no fragmentar» muestra:
 
 ```
 C:\> ping -f -l 1472 storage.example.net
@@ -151,8 +151,8 @@ Reply from 203.0.113.50: bytes=1400 time=22ms
 
 El enlace del nuevo proveedor tiene una MTU menor (PPPoE), y el firewall bloquea los mensajes ICMP "fragmentation needed", lo que rompe el descubrimiento de MTU de la ruta (path MTU discovery). **Solución**: permitir ese tipo de ICMP y configurar TCP MSS clamping en el firewall.
 
-4. **Wi-Fi en el otro extremo**: un estudio muestra -79 dBm y dos APs de la oficina vecina en el mismo canal de 5 GHz. **Solución**: agregar un AP, mover otro lejos de un gabinete metálico, usar canales de 40 MHz en frecuencias que no se solapen, y bajar la potencia de transmisión del AP cercano a la entrada para mejorar el roaming.
-5. **QoS**: el firewall marca el tráfico de medios de Teams y Zoom con DSCP EF y le da una cola prioritaria en la WAN; el respaldo se limita con shaping a 150 Mbps durante el horario laboral y se traslada a las 20:00.
+4. **Wi-Fi en el otro extremo**: un estudio muestra -79 dBm y dos puntos de acceso de la oficina vecina en el mismo canal de 5 GHz. **Solución**: agregar un punto de acceso, alejar otro de un gabinete metálico, usar canales de 40 MHz en frecuencias que no se solapen y reducir la potencia de transmisión del punto de acceso cercano a la entrada para mejorar el roaming.
+5. **QoS**: el firewall marca el tráfico multimedia de Teams y Zoom con DSCP EF y le asigna una cola prioritaria en la WAN; limita el tráfico de respaldo a 150 Mbps durante el horario laboral y lo traslada a las 20:00.
 
 Después de los cambios, la latencia de la tarde se mantiene por debajo de 25 ms, las llamadas son limpias, y la directora conserva el plan de internet actual.
 

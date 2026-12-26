@@ -155,12 +155,12 @@ Eine Schicht auf dem Sender erstellt eine Protocol Data Unit (PDU), und die ents
 }
 ```
 
-## Isolate faults layer by layer during an outage
+## Fehler während eines Ausfalls Schicht für Schicht eingrenzen
 
-Use the model as a bottom-up checklist. Start with the branch office from the scenario.
+Nutzen Sie das Modell als Checkliste von unten nach oben. Beginnen Sie mit der Außenstelle aus dem Szenario.
 
-1. **User 1: no link light.** Check Layer 1. Swap the patch cable, try another wall port, look at the switch port LED. A replaced cable restores link.
-2. **User 2: `https://10.20.0.5` works, `https://intranet` does not.** The IP path (Layers 1 to 4) clearly works, because the page loads by address. The failure is name resolution at Layer 7. Confirm with:
+1. **Benutzer 1: Keine Link-LED.** Prüfen Sie Layer 1. Tauschen Sie das Patchkabel aus, versuchen Sie eine andere Wanddose und prüfen Sie die LED am Switch-Port. Ein ausgetauschtes Kabel stellt die Verbindung wieder her.
+2. **Benutzer 2: `https://10.20.0.5` funktioniert, `https://intranet` nicht.** Der IP-Pfad (Layer 1 bis 4) funktioniert eindeutig, denn die Seite wird über die Adresse geladen. Der Fehler liegt bei der Namensauflösung auf Layer 7. Prüfen Sie dies mit:
 
 ```
 C:\> nslookup intranet
@@ -170,9 +170,9 @@ Address:  10.20.0.2
 *** UnKnown can't find intranet: Non-existent domain
 ```
 
-The internal DNS server has no record, or the client has the wrong DNS suffix. The fix is a DNS record, not a cable.
+Auf dem internen DNS-Server fehlt ein Eintrag, oder der Client hat das falsche DNS-Suffix. Die Lösung ist ein DNS-Eintrag, kein Kabel.
 
-3. **User 3: can ping the gateway, web app times out.** Layers 1 to 3 work as far as the gateway. Test the transport port directly:
+3. **Benutzer 3: Das Gateway lässt sich anpingen, die Webanwendung läuft in einen Timeout.** Layer 1 bis 3 funktionieren bis zum Gateway. Prüfen Sie den Transportport direkt:
 
 ```
 PS C:\> Test-NetConnection app.example.internal -Port 443

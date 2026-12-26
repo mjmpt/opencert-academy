@@ -113,9 +113,9 @@ Redundante Verbindungen zwischen Switches erzeugen **Schleifen**. Ethernet-Frame
 }
 ```
 
-## Prevent switching loops and unauthorized access-port swaps
+## Switching-Schleifen und unbefugte Änderungen an Access-Ports verhindern
 
-**Fixing the loop.** The desk switch connected two wall ports, which created a loop through the floor switch. The floor switch had spanning tree disabled "to save time at boot". The team enables RSTP on all switches, sets the core switch as root, and turns on PortFast and BPDU guard on classroom ports:
+**Die Schleife beheben.** Der Tisch-Switch war mit zwei Wanddosen verbunden und erzeugte dadurch eine Schleife über den Etagen-Switch. Auf dem Etagen-Switch war Spanning Tree deaktiviert, „um den Start zu beschleunigen“. Das Team aktiviert RSTP auf allen Switches, legt den Core-Switch als Root fest und aktiviert PortFast sowie BPDU Guard an den Klassenraum-Ports:
 
 ```
 spanning-tree mode rapid-pvst
@@ -125,9 +125,9 @@ interface range GigabitEthernet1/0/1 - 44
  spanning-tree bpduguard enable
 ```
 
-If anyone plugs in a switch again, the port goes into an error-disabled state instead of taking down the floor.
+Wenn erneut jemand einen Switch anschließt, wechselt der Port in den Error-Disabled-Zustand, statt die gesamte Etage lahmzulegen.
 
-**Separating traffic with VLANs.** The plan: VLAN 10 staff, VLAN 20 students, VLAN 30 voice, VLAN 99 management. Classroom ports become access ports with a voice VLAN; the uplink becomes a trunk:
+**Datenverkehr mit VLANs trennen.** Der Plan: VLAN 10 für Mitarbeitende, VLAN 20 für Schüler, VLAN 30 für Sprache und VLAN 99 für die Verwaltung. Klassenraum-Ports werden als Access-Ports mit Voice VLAN eingerichtet, der Uplink wird zum Trunk:
 
 ```
 vlan 10

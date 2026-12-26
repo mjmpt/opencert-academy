@@ -124,15 +124,15 @@ stores:
 Salve o playbook como `check.yml` e a configuração curta do IOS XE abaixo como `templates/store.j2`. O exemplo altera uma descrição. Mantenha a atribuição de VLAN existente na porta.
 
 ```yaml
-- name: Review the POS access port configuration
+- name: Revisar a configuração da porta de acesso do ponto de venda
   hosts: stores
   gather_facts: false
   tasks:
-    - name: Compare intended template to the device configuration
+    - name: Comparar o modelo pretendido com a configuração do dispositivo
       cisco.ios.ios_config:
         content: "{{ lookup('ansible.builtin.template', 'templates/store.j2') }}"
       register: proposed
-    - name: Show proposed commands in check mode
+    - name: Exibir os comandos propostos no modo de verificação
       ansible.builtin.debug:
         var: proposed.commands
       when: ansible_check_mode
@@ -170,7 +170,7 @@ Versione templates IaC, teste em laboratório e exija revisão por pares antes d
 Para cada implantação em lojas, o chamado de mudança deve identificar a revisão do modelo, os locais afetados, a pessoa responsável, a janela de manutenção, as VLANs esperadas e o commit de recuperação. Uma pessoa revisora confere a configuração renderizada antes de ela chegar à produção. Execute `ansible-playbook -i inventory.yml check.yml --syntax-check` e depois use o modo check em uma única loja canário. Limite as mudanças à interface prevista e revise os comandos apresentados antes de aplicá-los. A execução em modo check não deve ser a única verificação. Após a aprovação, aplique a mudança no canário. Confirme que o segmento POS alcança o gateway de pagamento na TCP 443, que as câmeras alcançam somente o gravador e que as duas zonas não conseguem se comunicar entre si. Depois do envio, confira a saúde do controlador e a configuração do dispositivo. Se surgir uma rota inesperada ou uma regra de permissão ampla, interrompa o lote e restaure o último modelo revisado pelo processo normal de mudança. Amplie a implantação em pequenos grupos somente depois que o canário passar. Anexe o diff, os resultados dos testes, a aprovação e a revisão de reversão ao chamado para que as próximas lojas usem a mesma base validada.
 
 :::predict Qual mudança arquitetural separa plano de controle e plano de dados para programação central?
-Software-defined networking (SDN) centraliza o plano de controle enquanto os equipamentos encaminham pacotes.
+A rede definida por software (SDN) centraliza o plano de controle enquanto os equipamentos encaminham pacotes.
 :::
 
 :::warning Evitar ligar sensores IoT sem gerência diretamente em VLANs de usuários ou servidores

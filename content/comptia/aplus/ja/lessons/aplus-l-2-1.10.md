@@ -96,21 +96,21 @@ Apple は各 macOS バージョンに対して一定期間セキュリティア�
 デザイナー用 MacBook の初期セットアップ手順は次のとおりです。
 
 ```text
-1. Enroll in the company MDM (automated enrollment or profile install)
-2. System Settings > General > Software Update: install updates
-3. Privacy & Security > FileVault: turn on; recovery key escrowed to MDM
-4. Install design apps from the vendor PKG pushed by MDM; check Gatekeeper accepts them
-5. Connect the external SSD; Time Machine: Add Backup Disk, encrypt backups
-6. Add printers in Printers & Scanners; map the file server: Finder > Go > Connect to Server
+1. 自動登録かプロファイルのインストールで社内の MDM に登録する。
+2. System Settings > General > Software Update で更新を適用する。
+3. Privacy & Security > FileVault で暗号化を有効にし、回復キーが MDM に保管されたことを確認する。
+4. MDM で配信されたベンダーの PKG からデザイン用アプリをインストールし、Gatekeeper が許可することを確認する。
+5. 外付け SSD を接続し、Time Machine の Add Backup Disk で追加してバックアップを暗号化する。
+6. Printers & Scanners でプリンターを追加する。Finder > Go > Connect to Server で次の共有に接続する。
    smb://fs01.firm.local/projects
-7. Test Spotlight: Command + Space, type a project name
+7. Command + Space で Spotlight を開き、プロジェクト名を入力して検索を試す。
 ```
 
 繰り返される Wi-Fi パスワード要求の修復手順は次のとおりです。
 
 ```text
-- Keychain Access > search the SSID > delete the old entry
-- System Settings > Wi-Fi > forget the network > rejoin with the current password
+- Keychain Access で SSID を検索し、古い項目を削除する。
+- System Settings > Wi-Fi でネットワークの登録を解除し、現在のパスワードで再接続する。
 ```
 
 ターミナルでディスク空き容量と実行中プロセスを確認します。

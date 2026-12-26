@@ -126,12 +126,12 @@ Depois, compare latência em horário tranquilo e movimentado, utilização das 
 }
 ```
 
-## Separate wireless airtime contention from WAN bottlenecks
+## Diferencie contenção do tempo de transmissão sem fio de gargalos na WAN
 
-The engineer measures for one week:
+O engenheiro faz medições durante uma semana:
 
-1. **WAN utilization**: graphs show the 300 Mbps internet link at 98 percent from 14:00 to 17:00. Flow data shows the cause: cloud backup of the render server, scheduled at 14:00 after the move.
-2. **Latency under load**:
+1. **Utilização da WAN**: os gráficos mostram o link de Internet de 300 Mbps em 98 por cento, das 14:00 às 17:00. Os dados de fluxo revelam a causa: o backup em nuvem do servidor de renderização, agendado para as 14:00 após a mudança.
+2. **Latência sob carga**:
 
 ```
 Idle:   ping 1.1.1.1  avg 9 ms   mdev 1 ms
@@ -140,7 +140,7 @@ Idle:   ping 1.1.1.1  avg 9 ms   mdev 1 ms
 
 O `ping` do Linux informa `mdev`, um resumo da variação entre as amostras de ida e volta. É um sintoma útil, mas não é a mesma medição que o jitter RTP no nível da aplicação. As chamadas de vídeo congelam porque os pacotes de voz e vídeo esperam atrás do tráfego de backup.
 
-3. **MTU**: uploads to the storage provider hang on large files. A test with the don't-fragment bit:
+3. **MTU**: os envios ao provedor de armazenamento travam com arquivos grandes. Um teste com o bit don't-fragment:
 
 ```
 C:\> ping -f -l 1472 storage.example.net

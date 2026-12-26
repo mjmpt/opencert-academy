@@ -155,12 +155,12 @@ status: draft
 }
 ```
 
-## Isolate faults layer by layer during an outage
+## 障害発生時にレイヤーごとに原因を切り分ける
 
-Use the model as a bottom-up checklist. Start with the branch office from the scenario.
+このモデルを下位層から確認するチェックリストとして使います。シナリオにある支社から始めましょう。
 
-1. **User 1: no link light.** Check Layer 1. Swap the patch cable, try another wall port, look at the switch port LED. A replaced cable restores link.
-2. **User 2: `https://10.20.0.5` works, `https://intranet` does not.** The IP path (Layers 1 to 4) clearly works, because the page loads by address. The failure is name resolution at Layer 7. Confirm with:
+1. **ユーザー1: リンクランプが消灯。** レイヤー1を確認します。パッチケーブルを交換し、別の壁面ポートを試し、スイッチポートのLEDを確認します。ケーブル交換でリンクが復旧します。
+2. **ユーザー2: `https://10.20.0.5` は開くが、`https://intranet` は開かない。** IPアドレスでページを開けるため、IP経路（レイヤー1から4）は動作しています。原因はレイヤー7の名前解決です。次のコマンドで確認します:
 
 ```
 C:\> nslookup intranet
@@ -170,9 +170,9 @@ Address:  10.20.0.2
 *** UnKnown can't find intranet: Non-existent domain
 ```
 
-The internal DNS server has no record, or the client has the wrong DNS suffix. The fix is a DNS record, not a cable.
+内部DNSサーバーにレコードがないか、クライアントのDNSサフィックスが誤っています。必要なのはケーブル交換ではなく、DNSレコードの修正です。
 
-3. **User 3: can ping the gateway, web app times out.** Layers 1 to 3 work as far as the gateway. Test the transport port directly:
+3. **ユーザー3: ゲートウェイへpingできるが、Webアプリがタイムアウトする。** ゲートウェイまではレイヤー1から3が動作しています。トランスポートポートを直接確認します:
 
 ```
 PS C:\> Test-NetConnection app.example.internal -Port 443

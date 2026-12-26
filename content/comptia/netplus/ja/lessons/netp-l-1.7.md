@@ -119,20 +119,20 @@ IPv4 アドレスは 32 ビットで構成され、`192.168.10.37` のように 
 }
 ```
 
-## Verify network IDs, broadcast addresses, and host ranges
+## ネットワークID、ブロードキャストアドレス、ホスト範囲を確認する
 
-Sort the requirements from largest to smallest and give each the smallest block that fits (variable length subnet masking, VLSM).
+要件を大きい順に並べ、それぞれに適合する最小のブロックを割り当てます（可変長サブネットマスク、VLSM）。
 
-| Network | Hosts needed | Prefix | Block | Subnet |
+| ネットワーク | 必要なホスト数 | プレフィックス | ブロック | サブネット |
 |---|---|---|---|---|
-| Staff | 50 | /26 (62 usable) | 64 | 192.168.10.0/26 |
-| Servers | 25 | /27 (30 usable) | 32 | 192.168.10.64/27 |
-| Guests | 12 | /28 (14 usable) | 16 | 192.168.10.96/28 |
-| Management | 6 | /29 (6 usable) | 8 | 192.168.10.112/29 |
+| 従業員 | 50 | /26（62台使用可能） | 64 | 192.168.10.0/26 |
+| サーバー | 25 | /27（30台使用可能） | 32 | 192.168.10.64/27 |
+| ゲスト | 12 | /28（14台使用可能） | 16 | 192.168.10.96/28 |
+| 管理 | 6 | /29（6台使用可能） | 8 | 192.168.10.112/29 |
 
-Verify there is no overlap: Staff covers .0 to .63, servers .64 to .95, guests .96 to .111, management .112 to .119. The remaining `192.168.10.120` to `.255` is free for growth. Note the management network needs exactly 6 hosts plus a gateway address, so 6 usable hosts is not enough once the gateway is counted. A careful engineer would choose /28 instead, giving 14 usable.
+重複がないことを確認します。従業員は .0 から .63、サーバーは .64 から .95、ゲストは .96 から .111、管理は .112 から .119 を使います。残りの `192.168.10.120` から `.255` は拡張用に確保できます。管理ネットワークには6台のホストに加えてゲートウェイアドレスが必要です。そのため、使用可能ホスト数が6台では足りません。慎重に設計するなら /28 を選び、14台分を確保します。
 
-Now check the result on a host. On Windows:
+次に、ホスト上で結果を確認します。Windowsでは:
 
 ```
 C:\> ipconfig
@@ -142,9 +142,9 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : 192.168.10.1
 ```
 
-`192.168.10.37` with mask `.192` is in the block starting at 0, so the network is `192.168.10.0` and the gateway `.1` is in the same subnet. If the gateway were `192.168.10.65`, the host would not be able to reach it directly.
+`192.168.10.37` はマスク `.192` の場合、0から始まるブロックに属します。ネットワークは `192.168.10.0` で、ゲートウェイ `.1` は同じサブネット内です。ゲートウェイが `192.168.10.65` なら、このホストから直接到達できません。
 
-On Linux the same information appears with:
+Linuxでは次のコマンドで同じ情報を確認できます:
 
 ```
 $ ip -br addr

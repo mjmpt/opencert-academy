@@ -147,12 +147,12 @@ A medida que las redes crecen, las hojas de cálculo de direcciones quedan obsol
 }
 ```
 
-## Deploy relay agents and redundant service infrastructure
+## Implementar agentes de retransmisión e infraestructura de servicios redundante
 
-The technician sets up services for the new floor (VLAN 10 users, VLAN 20 phones, VLAN 30 printers, VLAN 40 guests):
+El técnico configura los servicios para la nueva planta (VLAN 10 para usuarios, VLAN 20 para teléfonos, VLAN 30 para impresoras y VLAN 40 para invitados):
 
-1. **DHCP scopes** on the central server, one per VLAN, with exclusions for the first 20 addresses. Lease 8 days for users, 4 hours for guests. Printer reservations by MAC address. Phone scope with the call server option.
-2. **Relay** on the layer 3 switch, because the DHCP server is in the data center:
+1. **Ámbitos DHCP** en el servidor central, uno por VLAN, con exclusiones para las primeras 20 direcciones. Concesiones de 8 días para usuarios y 4 horas para invitados. Reservas de impresoras por dirección MAC. Ámbito para teléfonos con la opción del servidor de llamadas.
+2. **Agente de retransmisión** en el conmutador de capa 3, porque el servidor DHCP está en el centro de datos:
 
 ```
 interface Vlan10
@@ -163,11 +163,11 @@ interface Vlan20
  ip helper-address 10.0.5.10
 ```
 
-The missing relay on VLAN 10 was the cause of the 169.254 addresses.
+La falta del agente de retransmisión en la VLAN 10 causaba las direcciones 169.254.
 
-3. **IPv6**: Router Advertisements with the prefix `2001:db8:10:10::/64`, the O flag set, and stateless DHCPv6 handing out DNS servers.
-4. **DNS**: internal zone `corp.example` with A and AAAA records for servers, PTR records in the reverse zones, SRV records created by Active Directory. The guest VLAN uses public resolvers only.
-5. **NTP**: two internal NTP servers sync to public stratum 1 and 2 sources; all switches and servers point to them:
+3. **IPv6**: anuncios de router con el prefijo `2001:db8:10:10::/64`, la bandera O activada y DHCPv6 sin estado para entregar los servidores DNS.
+4. **DNS**: zona interna `corp.example` con registros A y AAAA para los servidores, registros PTR en las zonas inversas y registros SRV creados por Active Directory. La VLAN de invitados usa únicamente resolutores públicos.
+5. **NTP**: dos servidores NTP internos se sincronizan con fuentes públicas de estrato 1 y 2; todos los conmutadores y servidores los utilizan:
 
 ```
 ntp server 10.0.5.20
@@ -175,7 +175,7 @@ ntp server 10.0.5.21
 clock timezone UTC 0
 ```
 
-Testing from a client:
+Pruebas desde un cliente:
 
 ```
 ipconfig /all          (dirección, puerta de enlace y DNS desde DHCP)

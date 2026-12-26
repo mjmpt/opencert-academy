@@ -142,11 +142,11 @@ Mantenha uma lista pessoal dos comandos que você mais usa, com exemplos de saí
 }
 ```
 
-## Interpret CLI outputs accurately during active incidents
+## Interprete corretamente as saídas da CLI durante incidentes em andamento
 
-The junior technician's first tickets, solved with the right tool:
+Os primeiros chamados da técnica júnior, resolvidos com a ferramenta certa:
 
-1. **"Can't reach the partner site"**:
+1. **"Não consigo acessar o site do parceiro"**:
 
 ```
 C:\> tracert -d 198.51.100.20
@@ -156,9 +156,9 @@ C:\> tracert -d 198.51.100.20
   4    *        *        *     Request timed out.
 ```
 
-The path stops after the provider's router. `pathping` confirms 100 percent loss at hop 4. She opens a ticket with the provider, with the traceroute attached.
+O caminho termina depois do roteador do provedor. `pathping` confirma perda de 100 por cento no salto 4. Ela abre um chamado com o provedor e anexa o traceroute.
 
-2. **"Is port 443 open on the new firewall?"**:
+2. **"A porta 443 está aberta no firewall novo?"**:
 
 ```
 PS> Test-NetConnection portal.example.com -Port 443

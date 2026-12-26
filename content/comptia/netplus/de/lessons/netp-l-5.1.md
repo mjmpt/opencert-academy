@@ -127,12 +127,12 @@ Auf „Hat sich etwas geändert?“ lautet die Antwort oft „Nein“. Gezielter
 }
 ```
 
-## Establish theories, isolate variables, and document fixes
+## Theorien aufstellen, Variablen isolieren und Fehlerbehebungen dokumentieren
 
-The senior engineer's walk-through of Monday's outage:
+Der Senior-Ingenieur geht den Ausfall vom Montag Schritt für Schritt durch:
 
-1. **Identify**: tickets come from users in all VLANs. Users say web pages do not load but Teams calls work. Monitoring shows the internet link at normal utilization. The change log shows nothing for the weekend, but the DNS server's disk alert fired at 03:12.
-2. **Theory**: since calls (which use IP addresses learned earlier) work and web browsing fails, name resolution is a likely cause. Divide and conquer at layer 3 and 7:
+1. **Identifizieren**: Tickets kommen von Benutzern in allen VLANs. Laut ihren Angaben laden Webseiten nicht, Teams-Anrufe funktionieren jedoch. Das Monitoring zeigt eine normale Auslastung der Internetverbindung. Im Änderungsprotokoll gibt es für das Wochenende keinen Eintrag, doch um 03:12 Uhr löste der Festplattenalarm des DNS-Servers aus.
+2. **Theorie**: Da Anrufe funktionieren, die zuvor ermittelte IP-Adressen verwenden, und das Surfen im Web scheitert, ist die Namensauflösung eine wahrscheinliche Ursache. Die Eingrenzung erfolgt auf Layer 3 und 7:
 
 ```
 C:\> ping 8.8.8.8

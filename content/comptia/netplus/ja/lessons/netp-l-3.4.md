@@ -147,12 +147,12 @@ status: draft
 }
 ```
 
-## Deploy relay agents and redundant service infrastructure
+## リレーエージェントと冗長なサービス基盤を導入する
 
-The technician sets up services for the new floor (VLAN 10 users, VLAN 20 phones, VLAN 30 printers, VLAN 40 guests):
+技術者は新しいフロア向けにサービスを設定します（VLAN 10はユーザー、VLAN 20は電話、VLAN 30はプリンター、VLAN 40はゲスト）。
 
-1. **DHCP scopes** on the central server, one per VLAN, with exclusions for the first 20 addresses. Lease 8 days for users, 4 hours for guests. Printer reservations by MAC address. Phone scope with the call server option.
-2. **Relay** on the layer 3 switch, because the DHCP server is in the data center:
+1. 中央サーバーにVLANごとの**DHCPスコープ**を作成し、先頭の20アドレスを除外します。ユーザーのリース期間は8日、ゲストは4時間にします。プリンターはMACアドレスで予約し、電話用スコープにはコールサーバーのオプションを設定します。
+2. DHCPサーバーはデータセンターにあるため、レイヤー3スイッチで**リレー**を設定します。
 
 ```
 interface Vlan10
@@ -163,11 +163,11 @@ interface Vlan20
  ip helper-address 10.0.5.10
 ```
 
-The missing relay on VLAN 10 was the cause of the 169.254 addresses.
+VLAN 10にリレーが設定されていなかったため、169.254のアドレスが割り当てられていました。
 
-3. **IPv6**: Router Advertisements with the prefix `2001:db8:10:10::/64`, the O flag set, and stateless DHCPv6 handing out DNS servers.
-4. **DNS**: internal zone `corp.example` with A and AAAA records for servers, PTR records in the reverse zones, SRV records created by Active Directory. The guest VLAN uses public resolvers only.
-5. **NTP**: two internal NTP servers sync to public stratum 1 and 2 sources; all switches and servers point to them:
+3. **IPv6**: プレフィックス `2001:db8:10:10::/64` を含むルーター広告を使用し、Oフラグを設定して、ステートレスDHCPv6からDNSサーバー情報を配布します。
+4. **DNS**: 内部ゾーン `corp.example` にサーバーのAおよびAAAAレコードを登録し、逆引きゾーンにPTRレコードを設定します。SRVレコードはActive Directoryによって作成されます。ゲストVLANではパブリックリゾルバーのみを使用します。
+5. **NTP**: 二台の内部NTPサーバーをパブリックのストラタム1および2の時刻ソースと同期させ、すべてのスイッチとサーバーからそれらを参照します。
 
 ```
 ntp server 10.0.5.20
@@ -175,13 +175,13 @@ ntp server 10.0.5.21
 clock timezone UTC 0
 ```
 
-Testing from a client:
+クライアントから次のコマンドを実行して確認します。
 
 ```
-ipconfig /all          (address, gateway, DNS from DHCP)
+ipconfig /all          (DHCP から取得したアドレス、ゲートウェイ、DNS)
 nslookup fileserver.corp.example
-nslookup 10.0.5.30     (reverse lookup)
-w32tm /query /status   (time source and offset)
+nslookup 10.0.5.30     (逆引き)
+w32tm /query /status   (時刻の同期元とオフセット)
 ```
 
 別セグメントのDHCPサーバーへ届けるためルーターにリレー（`ip helper-address`）を設定してください。

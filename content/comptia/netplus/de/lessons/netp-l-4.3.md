@@ -165,12 +165,12 @@ Firewall-Regelwerke wachsen über die Jahre an. Überprüfen Sie sie mindestens 
 }
 ```
 
-## Evaluate first-match rules and explicit deny placement
+## Regeln nach dem Prinzip „erster Treffer“ und die Platzierung expliziter Deny-Regeln bewerten
 
-The provider's rollout, clinic by clinic:
+Der Dienstleister führt die Maßnahmen Praxis für Praxis ein:
 
-1. **Hardening**: new baseline for switches and firewalls, local admin accounts removed except one emergency account in a vault, TACACS+ for engineers, SSH only, SNMPv3, unused ports shut and moved to VLAN 999.
-2. **802.1X on wall ports** with RADIUS, in **monitor mode** for two weeks to see which devices fail, then enforcement. Medical devices that cannot do 802.1X use MAB with profiling and land in a restricted VLAN.
+1. **Härtung**: neue Basiskonfiguration für Switches und Firewalls; lokale Administratorkonten bis auf ein Notfallkonto in einem Tresor entfernen; TACACS+ für Techniker, ausschließlich SSH, SNMPv3; ungenutzte Ports deaktivieren und VLAN 999 zuweisen.
+2. **802.1X an Wandanschlüssen** mit RADIUS zunächst zwei Wochen im **Überwachungsmodus** betreiben, um festzustellen, welche Geräte scheitern, danach die Zugriffskontrolle erzwingen. Medizinische Geräte ohne 802.1X nutzen MAB mit Geräteprofilierung und gelangen in ein eingeschränktes VLAN.
 
 ```
 aaa new-model
@@ -183,7 +183,7 @@ interface range GigabitEthernet1/0/1 - 40
  dot1x pae authenticator
 ```
 
-3. **Screened subnet**: the patient portal moves to a separate firewall zone. Rules:
+3. **Screened Subnet**: Das Patientenportal in eine separate Firewall-Zone verschieben. Regeln:
 
 ```
 Allow  INTERNET -> PORTAL     TCP 443

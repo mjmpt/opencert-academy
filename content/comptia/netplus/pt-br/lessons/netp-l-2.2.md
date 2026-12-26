@@ -113,9 +113,9 @@ Links redundantes entre switches criam **loops**. Os quadros Ethernet não têm 
 }
 ```
 
-## Prevent switching loops and unauthorized access-port swaps
+## Evitar loops de comutação e conexões não autorizadas em portas de acesso
 
-**Fixing the loop.** The desk switch connected two wall ports, which created a loop through the floor switch. The floor switch had spanning tree disabled "to save time at boot". The team enables RSTP on all switches, sets the core switch as root, and turns on PortFast and BPDU guard on classroom ports:
+**Corrigir o loop.** O switch de mesa foi conectado a duas tomadas de parede, criando um loop pelo switch do andar. O spanning tree do switch do andar estava desabilitado “para economizar tempo na inicialização”. A equipe habilita RSTP em todos os switches, define o switch core como raiz e ativa PortFast e BPDU Guard nas portas das salas de aula:
 
 ```
 spanning-tree mode rapid-pvst
@@ -125,9 +125,9 @@ interface range GigabitEthernet1/0/1 - 44
  spanning-tree bpduguard enable
 ```
 
-If anyone plugs in a switch again, the port goes into an error-disabled state instead of taking down the floor.
+Se alguém conectar um switch novamente, a porta entrará no estado error-disabled em vez de derrubar o andar.
 
-**Separating traffic with VLANs.** The plan: VLAN 10 staff, VLAN 20 students, VLAN 30 voice, VLAN 99 management. Classroom ports become access ports with a voice VLAN; the uplink becomes a trunk:
+**Separar o tráfego com VLANs.** O plano: VLAN 10 para funcionários, VLAN 20 para alunos, VLAN 30 para voz e VLAN 99 para gerenciamento. As portas das salas de aula passam a ser portas de acesso com uma VLAN de voz; o uplink passa a ser um trunk:
 
 ```
 vlan 10

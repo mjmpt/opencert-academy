@@ -154,9 +154,9 @@ BGP establece sesiones sobre el puerto TCP 179. **eBGP** conecta sistemas autón
 }
 ```
 
-## Trace route selection with longest prefix match and AD
+## Seguir la selección de rutas con coincidencia de prefijo más largo y AD
 
-For the company the engineer reviews the routing table before making a decision:
+Para la empresa, el ingeniero revisa la tabla de enrutamiento antes de decidir:
 
 ```
 R-HQ# show ip route
@@ -166,7 +166,7 @@ C    10.1.0.0/24 is directly connected, GigabitEthernet0/1
 S*   0.0.0.0/0 [1/0] via 198.51.100.1
 ```
 
-With a new link the engineer would need several more static routes on every router, plus a plan to remove them if a link fails. Instead OSPF is enabled on all five routers:
+Con un enlace nuevo, el ingeniero tendría que añadir varias rutas estáticas más en cada router, además de planificar cómo quitarlas si falla un enlace. En su lugar, habilita OSPF en los cinco routers:
 
 ```
 router ospf 1
@@ -176,14 +176,14 @@ router ospf 1
  passive-interface GigabitEthernet0/1
 ```
 
-`passive-interface` stops Hellos on the user LAN while still advertising the network. After convergence the table shows learned routes:
+`passive-interface` detiene los mensajes Hello en la LAN de usuarios y sigue anunciando la red. Tras la convergencia, la tabla muestra las rutas aprendidas:
 
 ```
 O    10.2.0.0/24 [110/20] via 192.0.2.2, 00:02:14, GigabitEthernet0/0
 O    10.3.0.0/24 [110/30] via 192.0.2.6, 00:02:14, GigabitEthernet0/2
 ```
 
-`O` marks OSPF routes, `110` is the administrative distance and `20` the cost. The engineer corrects the slow path by setting the interface cost so the direct link has the lower total. On Linux hosts and servers you verify the same logic:
+`O` identifica las rutas OSPF, `110` es la distancia administrativa y `20` el coste. El ingeniero corrige la ruta lenta configurando el coste de la interfaz para que el enlace directo tenga un coste total menor. En los hosts y servidores Linux se verifica la misma lógica:
 
 ```
 $ ip route
@@ -193,7 +193,7 @@ $ ip route get 10.3.0.15
 10.3.0.15 via 10.1.0.1 dev eth0 src 10.1.0.25
 ```
 
-For a backup default route to a secondary ISP the engineer adds a floating static route with AD 250:
+Para una ruta predeterminada de respaldo hacia un ISP secundario, el ingeniero añade una ruta estática flotante con AD 250:
 
 ```
 ip route 0.0.0.0 0.0.0.0 203.0.113.1 250

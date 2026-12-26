@@ -140,11 +140,11 @@ status: draft
 }
 ```
 
-## Use cable testers, OTDRs, loopbacks, and interface counters
+## ケーブルテスター、OTDR、ループバック、インターフェースカウンターを使う
 
-The technician's investigation:
+技術者による調査:
 
-1. **Interface counters** on the three PC ports:
+1. 三台のPCポートの**インターフェースカウンター**を確認します:
 
 ```
 switch# show interfaces GigabitEthernet1/0/14 counters errors
@@ -155,12 +155,12 @@ switch# show logging | include 1/0/14
 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/14, changed state to up
 ```
 
-High FCS errors and flaps on all three ports, which share one cable tray.
+同じケーブルトレイを通る三つのポートすべてで、FCSエラーが多発し、リンクのアップダウンが発生しています。
 
-2. **Walk the path**: the tray now runs alongside the new conveyor motor's power cable for 8 meters. The cables are unshielded Cat 5e.
-3. **Test**: a cable certifier shows failing NEXT values on two of the three runs. A TDR test on the third shows a fault at 63 m, where a forklift crushed the tray.
-4. **Fix**: reroute the cables in a separate tray at least 30 cm from the motor power line, replace the damaged run with Cat 6A, re-terminate following T568B at both ends, then recertify all three.
-5. **Camera**: `show power inline` shows the port giving 15.4 W (802.3af class), but the camera needs PoE+ at about 25 W. The port is moved to a PoE+ capable switch.
+2. **配線経路をたどる**：トレイは新しいコンベヤーモーターの電源ケーブルに沿って8メートル敷設されています。ケーブルはシールドなしのCat 5eです。
+3. **テストする**：ケーブル認証テスターでは、三本のうち二本でNEXT値が不合格です。残る一本をTDRで検査すると、フォークリフトがトレイを潰した地点の63 mで障害が見つかります。
+4. **修正する**：モーターの電源線から少なくとも30 cm離れた別のトレイにケーブルを敷き直します。損傷した配線をCat 6Aに交換し、両端をT568Bで再成端してから、三本すべてを再認証します。
+5. **カメラ**：`show power inline`ではポートの給電が15.4 W（802.3afクラス）と表示されていますが、カメラには約25 WのPoE+が必要です。ポートをPoE+対応スイッチへ移します。
 
 ```
 switch# show power inline GigabitEthernet1/0/22

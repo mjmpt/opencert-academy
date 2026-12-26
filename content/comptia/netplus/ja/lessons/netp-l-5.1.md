@@ -127,12 +127,12 @@ CompTIAのネットワーク向けトラブルシューティング手法は、�
 }
 ```
 
-## Establish theories, isolate variables, and document fixes
+## 仮説を立て、変数を切り分け、修正内容を記録する
 
-The senior engineer's walk-through of Monday's outage:
+月曜日の障害について、上級エンジニアが切り分けた手順:
 
-1. **Identify**: tickets come from users in all VLANs. Users say web pages do not load but Teams calls work. Monitoring shows the internet link at normal utilization. The change log shows nothing for the weekend, but the DNS server's disk alert fired at 03:12.
-2. **Theory**: since calls (which use IP addresses learned earlier) work and web browsing fails, name resolution is a likely cause. Divide and conquer at layer 3 and 7:
+1. **特定**：すべてのVLANのユーザーからチケットが届いています。Webページを開けない一方でTeams通話は使えるとのことです。監視ではインターネット回線の利用率は通常どおりです。変更ログに週末の作業はありませんが、03:12にDNSサーバーのディスク警告が記録されています。
+2. **仮説**：通話（事前に取得したIPアドレスを使う）はできる一方でWeb閲覧に失敗するため、名前解決が原因と考えられます。レイヤー3とレイヤー7で切り分けます:
 
 ```
 C:\> ping 8.8.8.8

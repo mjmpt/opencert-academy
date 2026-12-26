@@ -152,14 +152,14 @@ Für dieses simulierte Hotel-Ticket liegt `198.51.100.10` in einem anderen Subne
 }
 ```
 
-## Distinguish reachability failures from name-resolution failures
+## Erreichbarkeitsfehler von Namensauflösungsfehlern unterscheiden
 
-The technician's shift:
+Die Schicht des Technikers:
 
-1. **Guest "no internet"**: the laptop shows `169.254.33.7`. Other guests are fine. The guest DHCP scope shows 250 of 250 addresses leased with a 7-day lease. **Cause**: scope exhaustion. **Fix**: lease time reduced to 4 hours and the scope widened to a /22.
-2. **Front desk printer**: the new laptop was configured with the printer's static IP. `arp -a` on the switch's gateway shows the printer's IP flipping between two MAC addresses. **Cause**: IP conflict. **Fix**: laptop moved to DHCP, printer given a reservation and the address excluded from the scope.
-3. **Conference room 192.168.0.x**: a guest plugged in a travel router. `show ip dhcp snooping binding` is empty because snooping is off on that switch. **Fix**: travel router removed, DHCP snooping enabled with only the uplink trusted.
-4. **Smart TV VLAN**: the VLAN exists on the access switch, but:
+1. **Gast meldet „kein Internet“**: Der Laptop zeigt `169.254.33.7`. Bei den anderen Gästen funktioniert es. Im DHCP-Bereich für Gäste sind bei einer Lease-Dauer von 7 Tagen alle 250 von 250 Adressen vergeben. **Ursache**: Der Bereich ist ausgeschöpft. **Behebung**: Lease-Dauer auf 4 Stunden senken und den Bereich auf /22 erweitern.
+2. **Drucker am Empfang**: Der neue Laptop wurde mit der statischen IP-Adresse des Druckers konfiguriert. `arp -a` auf dem Gateway des Switches zeigt, dass die Drucker-IP zwischen zwei MAC-Adressen wechselt. **Ursache**: IP-Adresskonflikt. **Behebung**: Laptop auf DHCP umstellen, dem Drucker eine Reservierung zuweisen und die Adresse aus dem Bereich ausschließen.
+3. **Konferenzraum 192.168.0.x**: Ein Gast hat einen Reiserouter angeschlossen. `show ip dhcp snooping binding` ist leer, weil DHCP Snooping auf diesem Switch deaktiviert ist. **Behebung**: Reiserouter entfernen, DHCP Snooping aktivieren und nur den Uplink als vertrauenswürdig konfigurieren.
+4. **VLAN des Smart-TV**: Das VLAN ist auf dem Access-Switch vorhanden, aber:
 
 ```
 switch# show interfaces trunk
@@ -167,9 +167,9 @@ Port      Vlans allowed on trunk
 Gi1/0/48  10,20,30
 ```
 
-VLAN 40 is missing from the trunk to the core. **Fix**: `switchport trunk allowed vlan add 40`.
+VLAN 40 fehlt auf dem Trunk zum Core. **Behebung**: `switchport trunk allowed vlan add 40`.
 
-5. **Remote staff by name**: on a remote laptop:
+5. **Remote-Mitarbeiter per Namen**: Auf einem Remote-Laptop:
 
 ```
 C:\> nslookup booking.hotel.example

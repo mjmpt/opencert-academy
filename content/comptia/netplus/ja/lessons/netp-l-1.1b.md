@@ -150,9 +150,9 @@ TCP は SYN、SYN-ACK、ACK で接続を開始します。クライアントは�
 }
 ```
 
-## Inspect headers, flags, and MTU boundaries on the wire
+## パケット上のヘッダー、フラグ、MTU境界を確認する
 
-Here is a simplified capture of a client opening a web page, shown the way a tool such as `tcpdump` prints it:
+クライアントがWebページを開くときの簡略化したキャプチャを示します。`tcpdump` などのツールでは次のように表示されます:
 
 ```
 10:02:11.104 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [S],  seq 1000, win 64240, length 0
@@ -160,11 +160,11 @@ Here is a simplified capture of a client opening a web page, shown the way a too
 10:02:11.131 IP 192.168.1.50.51514 > 93.184.216.34.443: Flags [.],  ack 7001, win 64240, length 0
 ```
 
-Reading it: the client uses an ephemeral source port (51514) and the well-known destination port 443. `[S]` is SYN, `[S.]` is SYN-ACK and `[.]` is ACK. The client's ACK number is the server's sequence number plus one.
+読み取り方: クライアントは一時送信元ポート (51514) と既知の宛先ポート443を使います。`[S]` はSYN、`[S.]` はSYN-ACK、`[.]` はACKです。クライアントのACK番号は、サーバーのシーケンス番号の次の値です。
 
-To see the encapsulation on a Windows host you can use `pktmon`, or in Wireshark expand the packet tree. It lists Frame, Ethernet II, Internet Protocol Version 4, Transmission Control Protocol and then the application protocol, exactly in encapsulation order.
+Windowsホスト上のカプセル化を確認するには `pktmon` を使うか、Wiresharkでパケットツリーを展開します。Frame、Ethernet II、Internet Protocol Version 4、Transmission Control Protocol、アプリケーションプロトコルの順に表示され、カプセル化の順序を確認できます。
 
-To check the MTU on the path, use a do-not-fragment ping. On Windows the payload is 28 bytes smaller than the MTU (20 IP plus 8 ICMP):
+経路上のMTUを確認するには、フラグメント禁止のpingを使います。WindowsではペイロードはMTUより28バイト小さくなります（IPヘッダー20バイトとICMPヘッダー8バイト）。
 
 ```
 C:\> ping -f -l 1472 www.example.com

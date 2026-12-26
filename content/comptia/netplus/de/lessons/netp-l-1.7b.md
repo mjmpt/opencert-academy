@@ -138,11 +138,11 @@ Neighbor Discovery (über ICMPv6) ersetzt ARP: Eine Neighbor Solicitation fragt 
 }
 ```
 
-## Compare private ranges, PAT, and IPv6 prefix structure
+## Private Bereiche, PAT und IPv6-Präfixstruktur vergleichen
 
-**Solving the overlap.** Both branches use `192.168.1.0/24`. The permanent fix is to renumber one branch to `192.168.2.0/24`. If renumbering is not possible, the head office can run NAT between them, so branch B appears as `10.99.2.0/24` to branch A. The engineer picks renumbering and plans a change window.
+**Überlappungen beheben.** Beide Zweigstellen verwenden `192.168.1.0/24`. Dauerhaft lässt sich das Problem lösen, indem eine Zweigstelle auf `192.168.2.0/24` umnummeriert wird. Ist eine Umnummerierung nicht möglich, kann die Zentrale NAT zwischen den Netzen einsetzen. Dadurch erscheint Zweigstelle B für Zweigstelle A als `10.99.2.0/24`. Die Netzwerktechnik entscheidet sich für die Umnummerierung und plant ein Wartungsfenster.
 
-**Showing IPv6 on a client.** After the ISP delegates `2001:db8:a100::/48`, the engineer assigns `2001:db8:a100:10::/64` to the staff VLAN. A host on that VLAN shows:
+**IPv6 auf einem Client anzeigen.** Nachdem der ISP `2001:db8:a100::/48` delegiert hat, weist die Netzwerktechnik dem VLAN der Mitarbeitenden `2001:db8:a100:10::/64` zu. Ein Host in diesem VLAN zeigt Folgendes an:
 
 ```
 C:\> ipconfig
@@ -153,9 +153,9 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : fe80::1%7
 ```
 
-Observations. The global address shares the `/64` prefix. The temporary address is a privacy address that changes and is used for outgoing connections. The link-local address begins with `fe80` and the zone `%7` identifies the interface. The default gateway is a link-local address, which is normal.
+Beobachtungen: Die globale Adresse verwendet dasselbe `/64`-Präfix. Die temporäre Adresse dient dem Datenschutz, ändert sich regelmäßig und wird für ausgehende Verbindungen verwendet. Die Link-Local-Adresse beginnt mit `fe80`; die Zone `%7` bezeichnet die Schnittstelle. Das Standard-Gateway ist eine Link-Local-Adresse, was normal ist.
 
-On Linux:
+Unter Linux:
 
 ```
 $ ip -6 addr show dev eth0

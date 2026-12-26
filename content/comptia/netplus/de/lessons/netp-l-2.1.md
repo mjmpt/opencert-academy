@@ -154,9 +154,9 @@ BGP baut Peerings über TCP-Port 179 auf. **eBGP** verbindet unterschiedliche au
 }
 ```
 
-## Trace route selection with longest prefix match and AD
+## Routenauswahl mit Longest Prefix Match und AD nachvollziehen
 
-For the company the engineer reviews the routing table before making a decision:
+Für das Unternehmen prüft die Netzwerktechnik vor der Entscheidung die Routing-Tabelle:
 
 ```
 R-HQ# show ip route
@@ -166,7 +166,7 @@ C    10.1.0.0/24 is directly connected, GigabitEthernet0/1
 S*   0.0.0.0/0 [1/0] via 198.51.100.1
 ```
 
-With a new link the engineer would need several more static routes on every router, plus a plan to remove them if a link fails. Instead OSPF is enabled on all five routers:
+Bei einer neuen Verbindung wären auf jedem Router mehrere weitere statische Routen nötig. Zusätzlich bräuchte es einen Plan, um sie bei einem Ausfall der Verbindung zu entfernen. Stattdessen wird OSPF auf allen fünf Routern aktiviert:
 
 ```
 router ospf 1
@@ -176,14 +176,14 @@ router ospf 1
  passive-interface GigabitEthernet0/1
 ```
 
-`passive-interface` stops Hellos on the user LAN while still advertising the network. After convergence the table shows learned routes:
+`passive-interface` unterbindet Hello-Pakete im Benutzer-LAN, kündigt das Netz aber weiterhin an. Nach der Konvergenz zeigt die Tabelle die gelernten Routen:
 
 ```
 O    10.2.0.0/24 [110/20] via 192.0.2.2, 00:02:14, GigabitEthernet0/0
 O    10.3.0.0/24 [110/30] via 192.0.2.6, 00:02:14, GigabitEthernet0/2
 ```
 
-`O` marks OSPF routes, `110` is the administrative distance and `20` the cost. The engineer corrects the slow path by setting the interface cost so the direct link has the lower total. On Linux hosts and servers you verify the same logic:
+`O` kennzeichnet OSPF-Routen, `110` ist die Administrative Distance und `20` die Metrik. Die Netzwerktechnik korrigiert den langsameren Pfad, indem sie die Schnittstellenkosten so festlegt, dass die direkte Verbindung insgesamt niedrigere Kosten hat. Auf Linux-Hosts und -Servern lässt sich dieselbe Logik prüfen:
 
 ```
 $ ip route
@@ -193,7 +193,7 @@ $ ip route get 10.3.0.15
 10.3.0.15 via 10.1.0.1 dev eth0 src 10.1.0.25
 ```
 
-For a backup default route to a secondary ISP the engineer adds a floating static route with AD 250:
+Für eine Backup-Standardroute zu einem zweiten ISP fügt die Netzwerktechnik eine Floating Static Route mit AD 250 hinzu:
 
 ```
 ip route 0.0.0.0 0.0.0.0 203.0.113.1 250

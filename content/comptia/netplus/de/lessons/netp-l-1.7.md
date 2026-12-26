@@ -119,20 +119,20 @@ So bestimmen Sie Netz, Broadcast und nutzbaren Bereich für einen Host wie `192.
 }
 ```
 
-## Verify network IDs, broadcast addresses, and host ranges
+## Netzwerk-IDs, Broadcast-Adressen und Hostbereiche überprüfen
 
-Sort the requirements from largest to smallest and give each the smallest block that fits (variable length subnet masking, VLSM).
+Sortieren Sie die Anforderungen von der größten zur kleinsten und weisen Sie jeder den kleinsten passenden Block zu (Variable Length Subnet Masking, VLSM).
 
-| Network | Hosts needed | Prefix | Block | Subnet |
+| Netz | Benötigte Hosts | Präfix | Block | Subnetz |
 |---|---|---|---|---|
-| Staff | 50 | /26 (62 usable) | 64 | 192.168.10.0/26 |
-| Servers | 25 | /27 (30 usable) | 32 | 192.168.10.64/27 |
-| Guests | 12 | /28 (14 usable) | 16 | 192.168.10.96/28 |
-| Management | 6 | /29 (6 usable) | 8 | 192.168.10.112/29 |
+| Mitarbeitende | 50 | /26 (62 nutzbar) | 64 | 192.168.10.0/26 |
+| Server | 25 | /27 (30 nutzbar) | 32 | 192.168.10.64/27 |
+| Gäste | 12 | /28 (14 nutzbar) | 16 | 192.168.10.96/28 |
+| Verwaltung | 6 | /29 (6 nutzbar) | 8 | 192.168.10.112/29 |
 
-Verify there is no overlap: Staff covers .0 to .63, servers .64 to .95, guests .96 to .111, management .112 to .119. The remaining `192.168.10.120` to `.255` is free for growth. Note the management network needs exactly 6 hosts plus a gateway address, so 6 usable hosts is not enough once the gateway is counted. A careful engineer would choose /28 instead, giving 14 usable.
+Prüfen Sie, dass sich die Bereiche nicht überschneiden: Das Mitarbeitendennetz umfasst .0 bis .63, Server .64 bis .95, Gäste .96 bis .111 und Verwaltung .112 bis .119. Der verbleibende Bereich `192.168.10.120` bis `.255` steht für Wachstum zur Verfügung. Beachten Sie, dass das Verwaltungsnetz genau 6 Hosts plus eine Gateway-Adresse benötigt. Daher reichen 6 nutzbare Hosts nach Einrechnung des Gateways nicht aus. Eine sorgfältige Fachkraft würde stattdessen /28 mit 14 nutzbaren Hosts wählen.
 
-Now check the result on a host. On Windows:
+Prüfen Sie das Ergebnis nun auf einem Host. Unter Windows:
 
 ```
 C:\> ipconfig
@@ -142,9 +142,9 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : 192.168.10.1
 ```
 
-`192.168.10.37` with mask `.192` is in the block starting at 0, so the network is `192.168.10.0` and the gateway `.1` is in the same subnet. If the gateway were `192.168.10.65`, the host would not be able to reach it directly.
+`192.168.10.37` mit der Maske `.192` liegt im Block ab 0. Das Netz ist daher `192.168.10.0`, und das Gateway `.1` befindet sich im selben Subnetz. Wäre das Gateway `192.168.10.65`, könnte der Host es nicht direkt erreichen.
 
-On Linux the same information appears with:
+Unter Linux sehen Sie dieselben Informationen mit:
 
 ```
 $ ip -br addr
@@ -164,7 +164,7 @@ Eine schnelle Formel für die Anzahl der Subnetze: Das Ausleihen von `b` Bits au
 | 172.16.5.10 | 172.16.6.10 | /23 | Nein (172.16.4.0 bis 172.16.5.255 ist ein /23, 6.10 liegt außerhalb) |
 | 192.168.1.200 | 192.168.1.250 | /26 | Ja (beide in .192 bis .255) |
 
-Achten Sie auf die zweite Zeile: Bei /23 sind die Blöcke 4.0 bis 5.255 sowie 6.0 bis 7.255, sodass 5.10 und 6.10 in verschiedenen Subnetzen liegen, obwohl sie nah beieinander wirken. Berechnen Sie immer den Block und raten Sie niemals.
+Achten Sie auf die zweite Zeile: Bei /23 reichen die Blöcke von 4.0 bis 5.255 und von 6.0 bis 7.255. Daher liegen 5.10 und 6.10 trotz ihrer scheinbaren Nähe in verschiedenen Subnetzen. Berechnen Sie den Block immer, statt zu raten.
 
 Prüfen Sie Blockgröße und Maskengrenze vor dem Anlegen neuer DHCP-Scopes, um Überlappungen zu vermeiden.
 

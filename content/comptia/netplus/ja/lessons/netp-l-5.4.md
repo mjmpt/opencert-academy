@@ -126,23 +126,23 @@ status: draft
 }
 ```
 
-## Separate wireless airtime contention from WAN bottlenecks
+## 無線のエアタイム競合とWANのボトルネックを切り分ける
 
-The engineer measures for one week:
+担当エンジニアは一週間にわたり測定します。
 
-1. **WAN utilization**: graphs show the 300 Mbps internet link at 98 percent from 14:00 to 17:00. Flow data shows the cause: cloud backup of the render server, scheduled at 14:00 after the move.
-2. **Latency under load**:
+1. **WAN使用率**：グラフでは、300 Mbpsのインターネット回線が14:00から17:00まで98パーセントに達しています。フローデータから原因が分かります。移転後、レンダーサーバーのクラウドバックアップが14:00に実行されるようスケジュールされていました。
+2. **負荷時の遅延**：
 
 ```
 Idle:   ping 1.1.1.1  avg 9 ms   jitter 1 ms
 14:30:  ping 1.1.1.1  avg 212 ms jitter 65 ms  loss 3 %
 ```
 
-Video calls freeze because voice and video packets wait behind the backup traffic.
+音声と映像のパケットがバックアップ通信の後ろで待たされるため、ビデオ通話が停止します。
 
 Linuxの `ping` は `mdev` として往復時間サンプルのばらつきを要約します。症状を把握するには役立ちますが、アプリケーション層のRTPジッターと同じ測定値ではありません。バックアップ通信が音声・動画パケットより先にキューへ入り、ビデオ通話が停止します。
 
-3. **MTU**: uploads to the storage provider hang on large files. A test with the don't-fragment bit:
+3. **MTU**：ストレージプロバイダーへの大容量ファイルのアップロードが停止します。DF（フラグメント禁止）ビットを指定したテスト：
 
 ```
 C:\> ping -f -l 1472 storage.example.net

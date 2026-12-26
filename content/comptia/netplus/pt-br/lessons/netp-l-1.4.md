@@ -186,18 +186,18 @@ Você pode perguntar ao sistema operacional o que está escutando. No Windows, u
 
 ## Proteja serviços substituindo protocolos inseguros
 
-Build the firewall rule table for the list the security team supplied.
+Monte a tabela de regras do firewall com base na lista fornecida pela equipe de segurança.
 
-| Application | Allow from | To | Protocol/port |
+| Aplicação | Permitir de | Destino | Protocolo/porta |
 |---|---|---|---|
-| Web portal | Internet | web servers | TCP 443 |
-| Supplier SFTP | Supplier IPs | SFTP server | TCP 22 |
-| Mail relay | Internet | mail gateway | TCP 25 |
-| Monitoring | Monitoring server | all devices | UDP 161 (SNMP), ICMP |
-| Directory | Servers | Domain controllers | TCP/UDP 389, TCP 636 |
-| Database | App servers | DB server | TCP 1433 |
+| Portal Web | Internet | servidores Web | TCP 443 |
+| SFTP do fornecedor | IPs do fornecedor | servidor SFTP | TCP 22 |
+| Retransmissão de e-mail | Internet | gateway de e-mail | TCP 25 |
+| Monitoramento | servidor de monitoramento | todos os dispositivos | UDP 161 (SNMP), ICMP |
+| Diretório | servidores | controladores de domínio | TCP/UDP 389, TCP 636 |
+| Banco de dados | servidores de aplicativos | servidor de banco de dados | TCP 1433 |
 
-Then verify what each server actually listens on. On a Windows web server:
+Em seguida, verifique em quais portas cada servidor está realmente escutando. Em um servidor Web Windows:
 
 ```
 C:\> netstat -ano | findstr LISTENING
@@ -206,7 +206,7 @@ C:\> netstat -ano | findstr LISTENING
   TCP    0.0.0.0:445     0.0.0.0:0   LISTENING   4
 ```
 
-Port 3389 and 445 are open on all interfaces. Neither is on the list for this server, so they should be restricted or closed. On Linux:
+As portas 3389 e 445 estão abertas em todas as interfaces. Nenhuma delas consta na lista deste servidor, portanto devem ser restringidas ou fechadas. No Linux:
 
 ```
 $ ss -tuln
@@ -216,7 +216,7 @@ tcp   LISTEN 0.0.0.0:443
 udp   UNCONN 0.0.0.0:123
 ```
 
-To test reachability from another machine without an application client:
+Para testar a conectividade de outra máquina sem um cliente de aplicação:
 
 ```
 $ nc -zv 10.30.4.20 1433

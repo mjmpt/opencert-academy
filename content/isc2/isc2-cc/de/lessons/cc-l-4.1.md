@@ -115,7 +115,7 @@ Die erfahrene Analystin geht die Warnmeldung Schritt für Schritt durch:
 ```text
 Meldung: ausgehendes TCP 23 von 10.20.4.17 -> 203.0.113.50
 Schicht 3: 10.20.4.17 ist privat (10.0.0.0/8), interne Arbeitsstation
-           203.0.113.50 ist öffentlich, extern
+           203.0.113.50 steht im Beispiel für das externe Ziel
 Schicht 4: TCP-Port 23 = Telnet, unverschlüsselte Fernanmeldung
 Bewertung: Arbeitsstationen sollten niemals Telnet ins Internet nutzen;
            mögliche Schadsoftware oder Fehlgebrauch

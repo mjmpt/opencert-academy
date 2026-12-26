@@ -138,11 +138,11 @@ Neighbor Discovery（ICMPv6 を使用）が ARP を置き換えます。Neighbor
 }
 ```
 
-## Compare private ranges, PAT, and IPv6 prefix structure
+## プライベートアドレス範囲、PAT、IPv6プレフィックス構造を比較する
 
-**Solving the overlap.** Both branches use `192.168.1.0/24`. The permanent fix is to renumber one branch to `192.168.2.0/24`. If renumbering is not possible, the head office can run NAT between them, so branch B appears as `10.99.2.0/24` to branch A. The engineer picks renumbering and plans a change window.
+**アドレス重複を解消する。** 両方の支店で `192.168.1.0/24` を使用しています。恒久的な解決策は、一方の支店を `192.168.2.0/24` に再アドレス化することです。再アドレス化できない場合は、本社で両者の間にNATを設定し、支店Aからは支店Bが `10.99.2.0/24` として見えるようにできます。担当者は再アドレス化を選び、変更時間帯を計画します。
 
-**Showing IPv6 on a client.** After the ISP delegates `2001:db8:a100::/48`, the engineer assigns `2001:db8:a100:10::/64` to the staff VLAN. A host on that VLAN shows:
+**クライアントでIPv6を確認する。** ISPから `2001:db8:a100::/48` の委譲を受けた後、担当者はスタッフVLANに `2001:db8:a100:10::/64` を割り当てます。そのVLAN上のホストには次のように表示されます。
 
 ```
 C:\> ipconfig
@@ -153,7 +153,7 @@ Ethernet adapter Ethernet:
    Default Gateway . . . . . . . . . : fe80::1%7
 ```
 
-Observations. The global address shares the `/64` prefix. The temporary address is a privacy address that changes and is used for outgoing connections. The link-local address begins with `fe80` and the zone `%7` identifies the interface. The default gateway is a link-local address, which is normal.
+確認事項。グローバルアドレスは `/64` プレフィックスを共有しています。一時アドレスは変化するプライバシーアドレスで、外向きの接続に使われます。リンクローカルアドレスは `fe80` で始まり、ゾーン `%7` がインターフェースを識別します。デフォルトゲートウェイがリンクローカルアドレスなのは通常の状態です。
 
 On Linux:
 

@@ -69,8 +69,8 @@ Die Ethernet-Broadcast-Adresse lautet `ff:ff:ff:ff:ff:ff`. Eine Multicast-Gruppe
 **Sprache und Echtzeit**
 - **SIP** (5060/5061) baut Gespräche auf, **RTP** transportiert Audio und Video. Beide reagieren empfindlich auf Jitter.
 
-### Häufige Datenbank-Ports
-Microsoft SQL Server 1433, Oracle 1521, MySQL 3306, PostgreSQL 5432.
+### Häufige Datenbankports
+Microsoft SQL Server 1433, Oracle 1521, MySQL 3306 und PostgreSQL 5432.
 
 ### Layer-3-Dienste und Erkennung
 ICMP liefert Diagnosefunktionen (Echo Request und Reply, Destination Unreachable, Time Exceeded). ARP ordnet IPv4-Adressen MAC-Adressen zu. In IPv6 ersetzt Neighbor Discovery (ICMPv6) ARP und kündigt außerdem Router an.

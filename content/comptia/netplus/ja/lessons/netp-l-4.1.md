@@ -116,12 +116,12 @@ IT担当業者が作成した事務所向けの計画は次のとおりです。
 ゾーン間のファイアウォールルール例（簡略版）は次のとおりです。
 
 ```
-Allow  STAFF   -> SERVERS   TCP 445, 443      (file shares, web apps)
+Allow  STAFF   -> SERVERS   TCP 445, 443      (ファイル共有、Web アプリ)
 Allow  STAFF   -> PRINTERS  TCP 9100, 631
-Allow  MGMT    -> ALL       TCP 22, 443       (admins only)
+Allow  MGMT    -> ALL       TCP 22, 443       (管理者のみ)
 Allow  GUEST   -> INTERNET  any
 Deny   GUEST   -> any internal
-Deny   any     -> any       (log)
+Deny   any     -> any       (ログに記録)
 ```
 
 これにより監査への回答が具体的になります。セグメンテーションとアクセスグループが機密性を守り、ログ記録と変更管理が完全性を守り、冗長化とバックアップが可用性を守ります。

@@ -140,11 +140,11 @@ Vor tiefergehenden Tests: Link-LED und Port-Status prüfen; beide Stecker neu ei
 }
 ```
 
-## Use cable testers, OTDRs, loopbacks, and interface counters
+## Kabeltester, OTDRs, Loopbacks und Schnittstellenzähler einsetzen
 
-The technician's investigation:
+Die Untersuchung des Technikers:
 
-1. **Interface counters** on the three PC ports:
+1. **Schnittstellenzähler** an den drei PC-Ports:
 
 ```
 switch# show interfaces GigabitEthernet1/0/14 counters errors
@@ -155,12 +155,12 @@ switch# show logging | include 1/0/14
 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/14, changed state to up
 ```
 
-High FCS errors and flaps on all three ports, which share one cable tray.
+Auf allen drei Ports, die dieselbe Kabeltrasse nutzen, treten viele FCS-Fehler und Link-Flaps auf.
 
-2. **Walk the path**: the tray now runs alongside the new conveyor motor's power cable for 8 meters. The cables are unshielded Cat 5e.
-3. **Test**: a cable certifier shows failing NEXT values on two of the three runs. A TDR test on the third shows a fault at 63 m, where a forklift crushed the tray.
-4. **Fix**: reroute the cables in a separate tray at least 30 cm from the motor power line, replace the damaged run with Cat 6A, re-terminate following T568B at both ends, then recertify all three.
-5. **Camera**: `show power inline` shows the port giving 15.4 W (802.3af class), but the camera needs PoE+ at about 25 W. The port is moved to a PoE+ capable switch.
+2. **Streckenverlauf prüfen**: Die Trasse verläuft nun über 8 Meter parallel zum Stromkabel des neuen Förderbandmotors. Die Kabel sind ungeschirmte Cat-5e-Kabel.
+3. **Testen**: Ein Kabelzertifizierer meldet bei zwei der drei Strecken nicht bestandene NEXT-Werte. Der TDR-Test der dritten Strecke zeigt bei 63 m eine Fehlerstelle, an der ein Gabelstapler die Trasse gequetscht hat.
+4. **Beheben**: Die Kabel in einer separaten Trasse mit mindestens 30 cm Abstand zur Stromleitung des Motors verlegen, die beschädigte Strecke durch Cat 6A ersetzen, beide Enden nach T568B neu auflegen und anschließend alle drei Strecken erneut zertifizieren.
+5. **Kamera**: `show power inline` zeigt, dass der Port 15.4 W (Klasse 802.3af) liefert. Die Kamera benötigt jedoch PoE+ mit etwa 25 W. Der Port wird auf einen PoE+-fähigen Switch umgelegt.
 
 ```
 switch# show power inline GigabitEthernet1/0/22

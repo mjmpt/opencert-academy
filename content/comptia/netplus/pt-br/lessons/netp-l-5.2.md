@@ -140,11 +140,11 @@ Antes de testes mais profundos: verifique a luz de link e o status da porta; rec
 }
 ```
 
-## Use cable testers, OTDRs, loopbacks, and interface counters
+## Usar testadores de cabos, OTDRs, loopbacks e contadores de interface
 
-The technician's investigation:
+Investigação do técnico:
 
-1. **Interface counters** on the three PC ports:
+1. **Contadores de interface** nas portas dos três PCs:
 
 ```
 switch# show interfaces GigabitEthernet1/0/14 counters errors
@@ -155,12 +155,12 @@ switch# show logging | include 1/0/14
 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/14, changed state to up
 ```
 
-High FCS errors and flaps on all three ports, which share one cable tray.
+Há muitos erros FCS e oscilações de link nas três portas, que compartilham a mesma bandeja de cabos.
 
-2. **Walk the path**: the tray now runs alongside the new conveyor motor's power cable for 8 meters. The cables are unshielded Cat 5e.
-3. **Test**: a cable certifier shows failing NEXT values on two of the three runs. A TDR test on the third shows a fault at 63 m, where a forklift crushed the tray.
-4. **Fix**: reroute the cables in a separate tray at least 30 cm from the motor power line, replace the damaged run with Cat 6A, re-terminate following T568B at both ends, then recertify all three.
-5. **Camera**: `show power inline` shows the port giving 15.4 W (802.3af class), but the camera needs PoE+ at about 25 W. The port is moved to a PoE+ capable switch.
+2. **Percorrer o trajeto**: agora a bandeja passa ao lado do cabo de alimentação do novo motor da esteira por 8 metros. Os cabos são Cat 5e sem blindagem.
+3. **Testar**: um certificador de cabos mostra valores de NEXT reprovados em dois dos três trechos. Um teste TDR no terceiro indica uma falha a 63 m, onde uma empilhadeira esmagou a bandeja.
+4. **Corrigir**: redirecionar os cabos por uma bandeja separada, a pelo menos 30 cm da linha de alimentação do motor; substituir o trecho danificado por Cat 6A; refazer as terminações seguindo T568B nas duas pontas; depois, recertificar os três trechos.
+5. **Câmera**: `show power inline` mostra que a porta fornece 15.4 W (classe 802.3af), mas a câmera precisa de PoE+ com cerca de 25 W. A porta é movida para um switch compatível com PoE+.
 
 ```
 switch# show power inline GigabitEthernet1/0/22
