@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The campus HA design enters its change window: bundle uplinks with LACP, promote a Virtual Chassis pair, hand host gateways to VRRP, enable BFD on routed links, and prove GRES with NSR readiness before the next software upgrade. The engineer must configure and verify each layer in dependency order and leave evidence a reviewer can audit.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,20 @@ Active LACP on ae0 lets this side propose the bundle while the far side agrees k
 | BFD | show bfd session | Session up, intervals agreed |
 | Switchover | show system switchover | GRES and NSR ready |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Proving HA with end to end ping only.** Each layer needs its own state word.
 - **Bundling before checking member speed and key match.** Suspended members explain most LAG tickets.
 - **Setting VRRP priority without tracking impaired uplinks.** A master with a dead uplink keeps the gateway.
 - **Assuming GRES ready means NSR ready.** Read both fields in switchover output.
 - **Running ISSU before readiness checks.** Backup synchronisation faults then surface mid upgrade.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Bundle first, carry list second.
 - Use the evidence field that proves the step you changed: Priority, preempt, tracking prove mastership.
 - Reject options that fix the wrong layer when the output points here: GRES prerequisite, then NSR or NSB.
 - Sequence observation, one change, commit, and fresh verification: Detection upward, one proof per layer.
+:::
 
 ## Summary
 
@@ -114,3 +114,7 @@ Active LACP on ae0 lets this side propose the bundle while the far side agrees k
 - Graceful mechanisms configuration: GRES prerequisite, then NSR or NSB.
 - BFD configuration: Intervals negotiated, state up, then react.
 - Troubleshooting order: Detection upward, one proof per layer.
+
+:::predict In a change review, show lacp interfaces reports ae3 synchronized, show vrrp detail reports the local router master, and show system switchover reports NSR not ready. The upgrade checklist requires redundant control-plane readiness. Which result blocks the upgrade, and why do the first two not clear it?
+NSR not ready blocks the upgrade prerequisite. LACP synchronization proves member negotiation, and VRRP master proves gateway election, but neither proves backup Routing Engine protocol-state synchronization. Record the failed switchover readiness check and resolve that layer before the software change.
+:::

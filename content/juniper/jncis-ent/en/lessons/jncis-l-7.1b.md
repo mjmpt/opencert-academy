@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two provider links advertise the same prefixes and traffic keeps leaving through the expensive link despite a shorter AS path on the preferred link, while a third path with a low MED loses unexpectedly. The engineer must walk the best path algorithm step by step for the received routes and show which attribute actually decided each prefix.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,20 @@ Local preference 200 beats the default 100 at every internal router that receive
 | Origin | ORIGIN code | IGP, then EGP, then incomplete |
 | MED | Multi exit discriminator | Lower, same neighbour AS |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Comparing MED across different provider ASs.** By default MED only decides within one neighbouring AS.
 - **Setting local pref on export to a provider.** It is non transitive and never leaves the AS.
 - **Blaming AS path length for a local pref decision.** Local pref is compared first.
 - **Expecting Junos weight to steer BGP.** Weight is not the Junos lever; local pref is.
 - **Reading only the best path.** Received routes and detail reasons prove the algorithm steps.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Higher local pref wins inside the AS.
 - Use the evidence field that proves the step you changed: Origin ranks source; MED compares within one neighbour AS.
 - Reject options that fix the wrong layer when the output points here: EBGP first, then IGP cost to next hop.
 - Sequence observation, one change, commit, and fresh verification: Set attributes at borders, consistently.
+:::
 
 ## Summary
 
@@ -97,3 +97,7 @@ Local preference 200 beats the default 100 at every internal router that receive
 - EBGP over IBGP and IGP metric: EBGP first, then IGP cost to next hop.
 - Next hop and attributes in detail: Detail output is the selection receipt.
 - Policy setting attributes: Set attributes at borders, consistently.
+
+:::predict Two border routers receive 203.0.113.0/24 from the same provider. Router A shows local preference 180 and AS path 64520 64530; router B shows local preference 120 and AS path 64520. The ticket says outbound traffic must use A. Which route wins inside the AS, and what evidence settles the AS-path objection?
+Router A wins because local preference is compared before AS path length, and 180 exceeds 120. Verify both paths in the same router’s BGP detail output and confirm the import policy set the intended local preference. The shorter AS path on B matters only if earlier attributes tie.
+:::

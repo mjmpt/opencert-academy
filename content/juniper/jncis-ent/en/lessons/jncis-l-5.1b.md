@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A growing campus runs one flat OSPF area and reconvergence is slow after every access change, while a branch must not receive thousands of external routes from headquarters. The engineer must explain area types, internal, backbone, ASBR and boundary router roles, the LSA types each area carries, and which stub option fits the branch without breaking its default route.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,24 @@ The backbone interface joins area 0, which makes this router an ABR once the stu
 | NSSA | Type 7 accepted and translated | Type 7 to type 5 at ABR |
 | Totally stubby | Type 5 and type 3 blocked | Default only |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Running a flat area for a large campus.** Every change floods everywhere and SPF scope grows without bound.
 - **Disconnecting an area from area 0.** No virtual link or backbone path means no inter area routes.
 - **Making a stub area the only exit for a multi exit site.** The summary default then strands traffic.
 - **Using NSSA without an internal ASBR need.** Plain stub is simpler and smaller.
 - **Summarising so coarsely that black holes form.** The summary attracts traffic nothing specific can deliver.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Backbone area 0 connects all areas.
 - Use the evidence field that proves the step you changed: Type numbers name origin and scope.
 - Reject options that fix the wrong layer when the output points here: Stub stops externals; NSSA translates its own.
 - Sequence observation, one change, commit, and fresh verification: Virtual links repair contiguity at a cost.
+:::
+
+:::predict The link is physically up and both endpoints have IPv4 addresses, but show ospf neighbor has no entry after a change. The interface is assigned to area 0.0.0.1 on one router and 0.0.0.2 on the other. What is the first correction to investigate?
+Compare and correct the intended OSPF area assignment on the two ends of the link, then verify that compatible Hellos produce a neighbour. The physical link and IP addresses establish transport reachability, but they do not establish OSPF neighbour eligibility. Do not start by tuning DR priority: election happens only after compatible Hello parameters identify a neighbour.
+:::
 
 ## Summary
 

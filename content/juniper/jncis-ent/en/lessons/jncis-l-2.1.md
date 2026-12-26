@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A wiring change creates a second path between two access switches and the network floods with broadcast traffic until spanning tree blocks one link. The ticket asks the engineer to explain loop danger, root bridge election, and why voice calls survive a link failure with RSTP but stalled under classic STP. The answer must walk through port roles, states, timers, and the proposal agreement handshake in work terms.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,71 @@ show spanning-tree bridge reports the local bridge ID, the root ID it believes i
 | Backup readiness | Blocked port waits out timers | Alternate port ready in discarding |
 | Default on Junos EX | RSTP capable | RSTP enabled by default |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jncis-ent-21-rstp-recovery",
+  "type": "branch",
+  "title": "Read the RSTP recovery sequence",
+  "prompt": "Choose the next evidence-based administrative action at each stage.",
+  "start": "rstp-recovery",
+  "nodes": {
+    "rstp-recovery": {
+      "prompt": "After uplink failure, root ID remains unchanged, alternate enters forwarding, and topology change count increments once. Choose the interpretation.",
+      "choices": [
+        {
+          "label": "Raise bridge priority so another switch becomes root.",
+          "verdict": "avoid",
+          "outcome": "Root election not implicated",
+          "explain": "Stable root ID is direct evidence against a root election fault. The alternate transition indicates local reconvergence."
+        },
+        {
+          "label": "Confirm forwarding and MAC relearning, then compare interruption with the service target.",
+          "next": "rstp-recovery-confirm",
+          "verdict": "best",
+          "outcome": "Validate forwarding after convergence",
+          "explain": "The tree retained its root and activated a prepared alternate. Confirm user traffic before tuning."
+        }
+      ]
+    },
+    "rstp-recovery-confirm": {
+      "prompt": "The alternate forwards, root stays stable, and the endpoint MAC is learned on the new path. What belongs in the incident record?",
+      "choices": [
+        {
+          "label": "Record successful reconvergence and measured interruption; investigate further only if it exceeds target.",
+          "verdict": "best",
+          "outcome": "Recovery demonstrated",
+          "explain": "Role, root, and MAC evidence agree. Measured pause determines whether further service action is needed."
+        },
+        {
+          "label": "Change root priority because any interruption proves election failure.",
+          "verdict": "avoid",
+          "outcome": "Evidence contradicts diagnosis",
+          "explain": "Root identity did not change. Priority adjustment would introduce a topology change without explaining this recovery."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Expecting the highest priority to win.** The lowest bridge priority value wins the root role.
 - **Confusing role with state.** Alternate is a role; discarding is its usual state.
 - **Treating edge ports as trunks.** Edge ports face end devices and forward immediately.
 - **Blaming STP for a slow trunk.** Shared media links cannot use the rapid handshake.
 - **Forgetting table flush on topology change.** Stale MAC entries misdeliver until relearned.
+:::
 
-## Exam focus
+:::predict During a link failure, voice traffic pauses briefly. The bridge output retains its root, an alternate port changes from discarding to forwarding, and topology change count rises once. Is root election failure the best diagnosis?
+No. The unchanged root and one alternate transition show that the tree retained its root and reconverged through the backup path. The pause can reflect MAC relearning after topology change. Confirm the endpoint MAC on the new port and compare measured recovery with the service target before changing priority.
+:::
 
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Tree keeps redundancy without forwarding loops.
 - Use the evidence field that proves the step you changed: Role tells direction; state tells forwarding.
 - Reject options that fix the wrong layer when the output points here: Learning before forwarding protects the table from loops.
 - Sequence observation, one change, commit, and fresh verification: Handshake speeds reconvergence after a failure.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A branch must reach headquarters servers across the public internet and a partner network must exchange routing over a link with no physical path. The engineer must choose between GRE and IPIP, explain what each tunnel does to packet size and headers, and name the limits: no encryption, MTU and fragmentation behaviour, and the need for routing over the tunnel.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,20 @@ The gr-0/0/0 logical interface exists only when the tunnel source address is val
 | Junos interface | gr- tunnel interface | Logical tunnel interface |
 | Encryption | None by itself | None by itself |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Expecting GRE or IPIP to encrypt.** Both expose inner payloads on the underlay path.
 - **Forgetting MTU headroom.** Large inner packets fragment or drop while small pings pass.
 - **Routing before tunnel endpoints resolve.** Inner adjacencies cannot form over an unreachable tunnel.
 - **Confusing protocol 47 with protocol 4.** GRE is 47; IPIP encapsulation is 4.
 - **Leaving keepalives off GRE where dead peers matter.** The interface stays up into a silent far end.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: GRE adds GRE header plus outer IP, protocol 47.
 - Use the evidence field that proves the step you changed: Tunnel endpoints first, inner routing second.
 - Reject options that fix the wrong layer when the output points here: Overhead eats inner MTU; budget it.
 - Sequence observation, one change, commit, and fresh verification: Address the tunnel, then route over it.
+:::
 
 ## Summary
 
@@ -101,3 +101,7 @@ The gr-0/0/0 logical interface exists only when the tunnel source address is val
 - MTU and fragmentation: Overhead eats inner MTU; budget it.
 - Security considerations: Tunnels encapsulate; they do not encrypt.
 - Routing over tunnels: Address the tunnel, then route over it.
+
+:::predict An IP payload of 1472 bytes crosses the underlay, but the same payload stalls inside a GRE tunnel. The outer path MTU is 1500, the outer IPv4 header is 20 bytes, and the GRE header is 4 bytes with no options. What is the tunnel payload ceiling, and what evidence distinguishes this from a missing inner route?
+The nominal inner packet ceiling is 1476 bytes, so a 1500 byte inner packet cannot fit without fragmentation or a smaller configured tunnel MTU. Check route installation separately, then use a DF sized probe and interface counters or ICMP fragmentation-needed evidence. A valid route does not remove encapsulation overhead.
+:::

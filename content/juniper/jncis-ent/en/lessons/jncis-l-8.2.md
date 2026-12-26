@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After the branch tunnel is built, headquarters traffic passes small tests but large transfers stall, and a second tunnel stays up after the far router is powered off. The engineer must configure both tunnel types cleanly, add routing over the tunnels, enable GRE keepalives, and work the fault order from underlay reachability to MTU to route installation.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,20 @@ Keepalive time 5 with hold time 15 satisfies the hold at least twice keepalive r
 | MTU | Small pass, large stall | Sized ping across tunnel |
 | Dead peer | Up with no traffic | GRE keepalive status |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Debugging inner routing while endpoints are unreachable.** Underlay first, always.
 - **Testing tunnels with default ping size only.** MTU faults hide under small packets.
 - **Enabling keepalive hold below twice keepalive time.** Junos rejects the relationship by design guidance.
 - **Expecting IPIP keepalives.** IPIP failure detection comes from routing hellos over the tunnel.
 - **Adding tunnel routes with no underlay protection.** Endpoint loss then recurses into the tunnel itself.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Source valid, destination reachable, interface up.
 - Use the evidence field that proves the step you changed: GRE keepalives detect dead peers; routing hellos detect IPIP loss.
 - Reject options that fix the wrong layer when the output points here: Size the test to the application packet.
 - Sequence observation, one change, commit, and fresh verification: Counters, routes, sized pings close it.
+:::
 
 ## Summary
 
@@ -103,3 +103,55 @@ Keepalive time 5 with hold time 15 satisfies the hold at least twice keepalive r
 - MTU troubleshooting: Size the test to the application packet.
 - Routing over tunnels: Routes over tunnels need underlay endpoints first.
 - Monitoring commands: Counters, routes, sized pings close it.
+
+:::predict A branch can reach the GRE endpoint and the gr interface is up, yet a 1480 byte inner DF probe fails while a 1200 byte probe succeeds. The route table contains the headquarters subnet through gr-0/0/0. What should the operator test before changing routing?
+Treat MTU or path-MTU handling as the leading explanation. Keep the route unchanged while checking tunnel and underlay MTUs, counters, and any ICMP fragmentation-needed response with progressively sized DF probes. The endpoint and installed route evidence already make a missing route less likely.
+:::
+
+```oca-lab
+{
+  "id": "jncis-ent-tunnel-mtu-proof",
+  "type": "branch",
+  "title": "Separate tunnel MTU from routing",
+  "prompt": "Small packets pass through the branch tunnel, but a large application transfer stalls. Use the existing route and probe evidence to isolate the fault.",
+  "start": "evidence-first",
+  "nodes": {
+    "evidence-first": {
+      "prompt": "The headquarters route points through gr-0/0/0. A 1200 byte DF probe succeeds, while a 1480 byte DF probe fails and increments tunnel output drops. What should be checked first?",
+      "choices": [
+        {
+          "label": "Replace the headquarters route with a static route to the remote endpoint.",
+          "verdict": "avoid",
+          "outcome": "The replacement can bypass the intended tunnel.",
+          "explain": "A different next hop changes the path under test. It gives no measurement of the effective payload size."
+        },
+        {
+          "label": "Compare inner tunnel MTU and underlay path MTU, then use sized DF probes and counters to set a supported payload size.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "You can locate the packet-size threshold.",
+          "explain": "The working small probe and failing large probe follow the same route. Compare measured limits with the extra outer headers."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The path MTU is 1476 bytes after outer IPv4 and GRE overhead. The application requires 1480 byte inner packets. What is the safe operational resolution?",
+      "choices": [
+        {
+          "label": "Coordinate a supported MTU or application packet-size adjustment, account for encapsulation overhead, then repeat the same sized probe and verify counters.",
+          "verdict": "best",
+          "outcome": "You can verify a corrected size at the application boundary.",
+          "explain": "The required packet is four bytes too large. Test both sides of the measured threshold after the approved adjustment."
+        },
+        {
+          "label": "Enable GRE keepalives because they increase the tunnel payload ceiling.",
+          "verdict": "avoid",
+          "outcome": "The 1480-byte packet still exceeds the limit.",
+          "explain": "A keepalive tests reachability and adds no room for payload inside a GRE packet."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Junos administration exercise. Juniper and Junos are trademarks of Juniper Networks, Inc. OpenCert Academy is not affiliated with or endorsed by Juniper Networks."
+}
+```

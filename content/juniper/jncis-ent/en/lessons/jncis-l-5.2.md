@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data centre migration adds a new OSPF area and two routers form neighbours but routes arrive with the wrong type and cost, while a third neighbour stays below Full. The engineer must configure areas and interfaces, apply an export policy for redistributed routes, and work the troubleshooting order from neighbour state to database to route to forwarding.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,71 @@ The explicit cost 10 on ge-0/0/1.0 overrides the bandwidth derived cost and stee
 | Database | show ospf database | Flooding or area type fault |
 | Route | show route protocol ospf | Policy or cost fault |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Changing hello timers to fix an Init neighbour.** Area, mask, or authentication mismatch is the usual cause.
 - **Calling 2-Way a fault on a broadcast segment.** Non DR pairs stop there by design.
 - **Editing cost before reading SPF inputs.** One cost change moves paths for the whole area.
 - **Redistributing without a restrictive export policy.** Every static route then floods as an external.
 - **Proving OSPF with ping alone.** Neighbour, database, route, and forwarding each need their own read.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Area plus interface enables OSPF.
 - Use the evidence field that proves the step you changed: LSA present plus route absent means policy.
 - Reject options that fix the wrong layer when the output points here: Cost steers SPF; policy shapes redistribution.
 - Sequence observation, one change, commit, and fresh verification: Five commands cover neighbour to forwarding.
+:::
+
+:::predict After a planned link change, the neighbor reaches Full and the LSDB contains the expected LSA, but the destination is absent from the forwarding table. What evidence should you collect before changing OSPF timers?
+Read the route entry and its active or inactive reason, then compare the computed route and next hop with the forwarding-table entry. Full adjacency and an LSA establish database exchange, but they do not prove route selection or next-hop resolution. If the route is inactive because a competing route has better preference, changing Hello or dead timers cannot fix that selection result.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "jncis-ent-5-2-ospf-area-triage",
+  "title": "Restore OSPF area consistency safely",
+  "prompt": "Follow the Hello and route evidence in order. Select a bounded correction and verify each resulting layer.",
+  "start": "hello",
+  "nodes": {
+    "hello": {
+      "prompt": "A point-to-point link is up, but no OSPF neighbor appears. The change record shows area 0.0.0.1 at one endpoint and area 0.0.0.2 at the other. What should happen first?",
+      "choices": [
+        {
+          "label": "Align both interfaces to the area specified by the approved topology, then check for a neighbor and record its state.",
+          "verdict": "best",
+          "next": "install",
+          "outcome": "The first mismatch is corrected at the OSPF interface level",
+          "explain": "Area compatibility is required for Hello-based neighbour formation. The approved topology decides the intended area. Verify that a neighbour appears before investigating later database or route behavior."
+        },
+        {
+          "label": "Increase the dead interval on both routers and wait for the next Hello cycle.",
+          "verdict": "avoid",
+          "outcome": "Timer tuning leaves the area mismatch in place",
+          "explain": "The routers still disagree on area, so waiting longer cannot make their Hello parameters compatible. Keep the change narrow and correct the documented area assignment before evaluating timers."
+        }
+      ]
+    },
+    "install": {
+      "prompt": "The neighbor is now Full and the expected LSA is visible, but the route is inactive due to an unresolved next hop. What evidence-led follow-up is appropriate?",
+      "choices": [
+        {
+          "label": "Check route detail and next-hop resolution, then verify the resulting forwarding entry after correcting the underlying reachability if approved.",
+          "verdict": "best",
+          "outcome": "Database exchange and route installation are verified as separate steps",
+          "explain": "Full state and the LSA confirm exchange. The inactive reason identifies next-hop resolution as the remaining dependency, so inspect that dependency before claiming service recovery."
+        },
+        {
+          "label": "Reset the neighbor repeatedly until the route becomes active.",
+          "verdict": "avoid",
+          "outcome": "Repeated resets disrupt a healthy adjacency without addressing resolution",
+          "explain": "The neighbor is already Full and the LSA is present. Repeated resets repeat successful synchronization but do not make an unresolved next hop reachable."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

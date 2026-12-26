@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two customers share one provider edge router but must never see each other routes, a third traffic class needs equal cost paths spread across two links, and a fourth class must exit through a specific forwarding table regardless of the main table best route. The ticket asks the engineer to explain routing instances, RIB groups, load balancing, and filter-based forwarding as four separate tools before any configuration is written.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,24 @@ The rib-group import is what makes the steering instance usable: without importe
 | Load balancing | How equal next hops split | Forwarding table unilist |
 | Filter-based forwarding | How packets change tables | Filter term and counter |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Placing customer interfaces in the default instance.** Tables then share routes the design meant to isolate.
 - **Steering into a forwarding instance with no rib-group import.** Its next hops fail to resolve.
 - **Reading show route as proof of load balancing.** The forwarding table unilist is the proof.
 - **Expecting one flow to spread across paths.** Hashing pins a flow to one member.
 - **Applying an FBF filter on the wrong interface or direction.** Packets never meet the term that steers them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Instance means a separate table set on the same device.
 - Use the evidence field that proves the step you changed: Load-balance export installs equal next hops together.
 - Reject options that fix the wrong layer when the output points here: One flow, one path; many flows, spread load.
 - Sequence observation, one change, commit, and fresh verification: Type decides interfaces, protocols, and steering role.
+:::
+
+:::predict Packets from the designated source reach the forwarding instance, but its default route is inactive with an unresolved next hop; the main table has a connected route for that next hop. What table evidence separates a steering-filter fault from a route-sharing fault?
+The packet has already reached the forwarding instance, so the filter match is working for this case. Inspect the forwarding instance table for the connected interface route needed to resolve the static next hop, then check whether the relevant RIB group imports that route and is attached at the proper protocol or interface. A main-table route alone does not make the next hop resolvable in another table.
+:::
 
 ## Summary
 

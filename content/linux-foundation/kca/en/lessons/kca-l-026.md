@@ -121,7 +121,7 @@ If the team sees an `error`, it checks policy evaluation details and Kyverno hea
           "label": "Treat the missing report item as proof that the request passed.",
           "verdict": "avoid",
           "outcome": "The failed admission is omitted from the investigation.",
-          "explain": "Reports describe current persisted resources. Admission Events and retained telemetry are better evidence for a denied create."
+          "explain": "A rejected Pod never becomes a stored object. Absence from the current report cannot establish that the API admitted it."
         }
       ]
     },
@@ -138,7 +138,7 @@ If the team sees an `error`, it checks policy evaluation details and Kyverno hea
           "label": "Disable the policy cluster-wide because the aggregate latency increased.",
           "verdict": "avoid",
           "outcome": "Every namespace loses the control before the slow rule is identified.",
-          "explain": "The signals isolate admission work but do not justify broad disablement. A targeted reproduction can confirm the cause and the corrected path."
+          "explain": "Aggregate duration combines many requests. Reproduce the affected rule in a controlled scope before changing enforcement for other workloads."
         }
       ]
     }

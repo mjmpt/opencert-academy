@@ -126,7 +126,7 @@ For a ConfigMap key, a path might be `/data/maintenance-window`. Use `add` if th
           "label": "Assume the generated rule must exist and repeatedly restart Kyverno without checking policy status.",
           "verdict": "avoid",
           "outcome": "Restarts leave the generated rule unverified.",
-          "explain": "The different results map to mutation method support. Policy status and a controlled admission test distinguish generation from controller health."
+          "explain": "A restart cannot change whether a Pod mutation supports automatic rule generation. Read the generated rules in policy status before investigating the controller."
         },
         {
           "label": "Inspect rule matching and generated rule status, then test the strategic merge rule against a fresh Deployment template and verify admission output.",
@@ -150,7 +150,7 @@ For a ConfigMap key, a path might be `/data/maintenance-window`. Use `add` if th
           "label": "Replace the policy with a broad cluster mutation and assume it updates all existing Deployments.",
           "verdict": "avoid",
           "outcome": "The change affects unrelated workloads and still leaves existing templates unverified.",
-          "explain": "JSON Patch Pod rules are not auto-generated. Explicit kinds provide coverage, while existing objects still need a supported reconciliation or resubmission path."
+          "explain": "Changing the match scope can affect future admissions across the cluster. Existing Deployment templates need a separate, reviewed update."
         }
       ]
     }

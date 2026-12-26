@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two new routers come up with OSPF enabled but never exchange routes, and a third router on the same broadcast segment keeps becoming designated router after every reload. The ticket asks the engineer to explain what each OSPF packet does, how neighbours progress to full adjacency, how the router ID is chosen, and how DR and BDR election is actually decided on a multiaccess segment.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,71 @@ The configured router-id 192.0.2.1 ends loopback guessing and gives every LSA a 
 | Link State Request | Pull missing LSAs | Stuck in Loading |
 | Link State Update | Flood LSAs | Routes missing across area |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Expecting adjacencies to reach Full with every neighbour.** On broadcast segments non DR pairs stop at 2-Way by design.
 - **Blaming DR election for a stuck Exchange.** That state is a database exchange problem, not an election problem.
 - **Letting router IDs float on interface addresses.** An interface flap then renumbers the router and churns LSAs.
 - **Setting DR priority without checking router ID ties.** Equal priorities fall back to router ID.
 - **Reading routes to prove synchronisation.** Compare database headers router by router instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Same area, same LSDB, same tree.
 - Use the evidence field that proves the step you changed: Configured, then loopback, then interface address.
 - Reject options that fix the wrong layer when the output points here: 2-Way is talk; Full is database sync.
 - Sequence observation, one change, commit, and fresh verification: Age forces refresh; sequence decides freshness.
+:::
+
+:::predict A router receives the expected OSPF Hellos on a broadcast VLAN. The peer is 2-Way, while the elected DR and BDR are Full with this router. Is the 2-Way state evidence of a failed adjacency?
+No. On a broadcast segment, two routers that are both DROther form 2-Way state with each other by design. They form Full adjacencies with the DR and BDR, which exchange the LSDB on their behalf. Verify the local DR and BDR roles and confirm Full state to those routers before treating the state as a fault. A missing neighbour entirely would point earlier in the Hello checks.
+:::
+
+```oca-lab
+{
+  "type": "branch",
+  "id": "jncis-ent-5-1-ospf-broadcast-state",
+  "title": "Triage OSPF broadcast adjacency evidence",
+  "prompt": "Use the recorded neighbor roles and packet evidence to choose the next read-only check, then resolve the route symptom.",
+  "start": "roles",
+  "nodes": {
+    "roles": {
+      "prompt": "On VLAN 40, router A is DROther and router B is DROther. Both are Full with DR 192.0.2.10 and BDR 192.0.2.11, but A and B show 2-Way with each other. What should the operator record?",
+      "choices": [
+        {
+          "label": "Record expected DROther-to-DROther 2-Way state and verify Full adjacency to the DR and BDR.",
+          "next": "route",
+          "verdict": "best",
+          "outcome": "The broadcast adjacency pattern matches the elected roles",
+          "explain": "On a broadcast network, DROther routers need not form Full adjacency with one another. Their Full sessions with the DR and BDR provide the database exchange path. The observed roles and states agree, so proceed to the actual route symptom."
+        },
+        {
+          "label": "Raise router A priority and clear all adjacencies so A becomes DR.",
+          "verdict": "avoid",
+          "outcome": "An unnecessary role change adds churn without fixing evidence",
+          "explain": "The recorded Full sessions to the existing DR and BDR show the expected database relationships. Changing priority does not improve a healthy DROther pattern and would trigger an avoidable election and adjacency reset."
+        }
+      ]
+    },
+    "route": {
+      "prompt": "The destination LSA is present and the neighbor to the DR is Full, but the route is inactive because a static route has better preference. What is the next safe action?",
+      "choices": [
+        {
+          "label": "Change OSPF dead interval so the LSA is refreshed sooner.",
+          "verdict": "avoid",
+          "outcome": "A healthy adjacency timer is being changed for a route selection issue",
+          "explain": "The LSA is already present and the adjacency is Full. Timer changes do not override route preference, so first assess the intended static route and routing policy under the change procedure."
+        },
+        {
+          "label": "Review the static route ownership and route preference with the service owner, then verify the selected route and forwarding entry after an approved change.",
+          "verdict": "best",
+          "outcome": "The route selection cause is addressed at its owning layer",
+          "explain": "The inactive reason identifies a competing route, not a database synchronization fault. Confirm which path the service design requires, make only the approved route selection change, and verify both active route and forwarding entry."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

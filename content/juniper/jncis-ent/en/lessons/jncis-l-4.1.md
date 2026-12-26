@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A branch router loses its dynamic route to a partner network during a maintenance window, and the engineer must add a small set of static routes, summarise two partner prefixes into one aggregate, and stop traffic for a reserved range from leaking toward the partner. The ticket asks which of static, aggregate and generated routes fits each case, what happens to packets that match only the summary, and which addresses a router should never forward.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,72 @@ The first static route forwards the partner prefix through 192.0.2.2 as long as 
 | Generated | Policy condition | Policy accepts |
 | Martian handling | Built in and configured ranges | Always for listed ranges |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Leaving a static route after the path moves.** Its low preference value shadows the corrected dynamic route.
 - **Summarising with a forwarding next hop by habit.** Unmatched traffic then leaks down a default instead of dropping at the summary.
 - **Expecting an aggregate to survive loss of all contributors.** The summary withdraws with the last contributor.
 - **Using reject where silence is required.** ICMP feedback can expose internal ranges to scanners.
 - **Debugging forwarding from configuration alone.** Inactive routes forward nothing, whatever the candidate says.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which Junos hierarchy owns the symptom in this ticket: Static means operator written and always present while its next hop resolves.
 - Use the evidence field that proves the step you changed: Generated means policy condition decides existence.
 - Reject options that fix the wrong layer when the output points here: Martians are addresses a router must refuse, not forward.
 - Sequence observation, one change, commit, and fresh verification: Preference decides which installed route forwards.
+:::
+
+```oca-lab
+{
+  "id": "jncis-ent-41-aggregate-contributor-branch",
+  "type": "branch",
+  "title": "Diagnose an active discard aggregate",
+  "prompt": "Use route detail to determine why one subnet is unreachable.",
+  "start": "summary",
+  "nodes": {
+    "summary": {
+      "prompt": "A /22 discard aggregate remains active after one /24 route disappears. Three other /24 routes are active, and only the missing /24 is unreachable. What evidence should direct the next step?",
+      "choices": [
+        {
+          "label": "Inspect the exact destination lookup and the active more-specific routes, then verify which /24 contributor withdrew.",
+          "next": "repair",
+          "verdict": "best",
+          "outcome": "The failure is scoped to the missing more-specific route",
+          "explain": "Remaining contributors keep the aggregate active. A packet for the uncovered /24 can therefore match the summary’s discard next hop while the other active /24s use longer matches."
+        },
+        {
+          "label": "Delete the aggregate immediately because any active discard route means all four subnets are being dropped.",
+          "verdict": "avoid",
+          "outcome": "A working summary and covered prefixes may be disrupted",
+          "explain": "Longest prefix matching allows active /24 routes to take precedence over the /22. The observed loss is limited to the uncovered subnet and does not establish a summary-wide failure."
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "Route detail confirms the missing /24 is absent because its upstream static route was removed during a change. The summary is intended to remain. What is the bounded corrective action?",
+      "choices": [
+        {
+          "label": "Replace the discard next hop on the aggregate with a default forwarding next hop to hide the missing route.",
+          "verdict": "avoid",
+          "outcome": "Unmatched destinations inside the summary could be forwarded elsewhere",
+          "explain": "Changing summary behavior can leak traffic for unused addresses and does not restore the intended /24 route. Correct the missing route at its source."
+        },
+        {
+          "label": "Restore the approved specific route with its documented next hop, verify that it becomes active, and repeat the destination lookup.",
+          "verdict": "best",
+          "outcome": "The intended more-specific forwarding path is restored",
+          "explain": "The missing contributor explains why that subnet falls through to the discard summary. Restoring and checking the specific route tests the diagnosed cause without changing the other prefixes."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Junos administration exercise. Juniper Networks and Junos are trademarks of Juniper Networks, Inc. OpenCert Academy is not affiliated with or endorsed by Juniper Networks."
+}
+```
+
+:::predict A discard aggregate for 198.51.100.0/22 is active, one /24 contributor has withdrawn, and a packet to that withdrawn /24 is dropped while the other three /24 routes still forward. Is the aggregate failure the best explanation?
+No. The active aggregate is expected while at least one contributor remains, and its discard next hop can catch traffic for uncovered addresses inside the summary. Confirm the exact destination lookup and the remaining contributing routes. More-specific active routes should still win for the three covered /24s, while the withdrawn /24 now matches only the discard summary. Restore the missing specific route if that subnet should be reachable.
+:::
 
 ## Summary
 
