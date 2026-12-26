@@ -100,8 +100,8 @@ resource "google_storage_bucket" "raw_landing" {
 
 環境再構築に人がステップを思い出す必要があるなら、スクリプト数にかかわらず自動化が欠けています。
 
-:::predict Terraform planは、命名変数の変更後にproduction bucketを置き換えると提案しています。そこには保持対象のsource fileがあり、別のapplyがstate lockを保持中です。エンジニアは今このplanを承認すべきですか？
-いいえ。lockの所有者と調整し、命名変更によって置換が提案される理由を調べ、保持対象データを保護します。ラベルだけを変える意図と置換アクションは矛盾しています。レビュー済みplanは調査の証拠として扱い、bucketを破棄する許可とはみなしません。
+:::predict Terraform planは、命名変数の変更後に本番バケットを置き換えると提案しています。そこには保持対象のソースファイルがあり、別のapplyがstate lockを保持中です。エンジニアは今このplanを承認すべきですか？
+いいえ。lockの所有者と調整し、命名変更によって置換が提案される理由を調べ、保持対象データを保護します。ラベルだけを変える意図と置換アクションは矛盾しています。レビュー済みplanは調査の証拠として扱い、バケットを破棄する許可とはみなしません。
 :::
 
 ```oca-lab
@@ -109,7 +109,7 @@ resource "google_storage_bucket" "raw_landing" {
   "id": "pde52-state-lock-plan",
   "type": "branch",
   "title": "Terraform stateと保持対象データを保護する",
-  "prompt": "production planは、naming variableの編集後にsource bucketを置き換えると提案しています。bucketには保持対象ファイルがあり、別のapplyがremote state lockを所有しています。",
+  "prompt": "本番環境 planは、命名変数の編集後にソース バケットを置き換えると提案しています。バケットには保持対象ファイルがあり、別のapplyがリモートstate lockを所有しています。",
   "start": "review",
   "nodes": {
     "review": {
@@ -123,7 +123,7 @@ resource "google_storage_bucket" "raw_landing" {
           "next": "confirm"
         },
         {
-          "label": "force-unlockして、close windowの前にapplyする。",
+          "label": "force-unlockして、締め処理時間帯の前にapplyする。",
           "verdict": "avoid",
           "outcome": "stateを同時に変更すると破損のリスクがあります。",
           "explain": "有効なlockは、state操作が進行中であることを示す場合があります。命名変更はlockを回避する理由になりません。"
@@ -134,13 +134,13 @@ resource "google_storage_bucket" "raw_landing" {
       "prompt": "applyが終了しても、新しいplanはラベルだけを変える意図に反して置換を提案しています。次に何をすべきですか？",
       "choices": [
         {
-          "label": "state backupを確認済みなので承認する。",
+          "label": "stateバックアップを確認済みなので承認する。",
           "verdict": "avoid",
-          "outcome": "backupを承認の代わりに扱っています。",
-          "explain": "backupは復旧に役立ちますが、意図しない置換を許容可能にはしません。"
+          "outcome": "バックアップを承認の代わりに扱っています。",
+          "explain": "バックアップは復旧に役立ちますが、意図しない置換を許容可能にはしません。"
         },
         {
-          "label": "resource identityまたはconfigurationを修正し、apply前にplanを再生成する。",
+          "label": "リソースIDまたは設定を修正し、apply前にplanを再生成する。",
           "verdict": "best",
           "outcome": "提案されるアクションを意図に合わせられます。",
           "explain": "置換はラベルだけを変える意図と矛盾しています。依頼の説明だけから安全だと判断しません。"
