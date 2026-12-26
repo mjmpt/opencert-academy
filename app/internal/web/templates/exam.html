@@ -129,6 +129,10 @@
             <button class="btn ghost" name="mode" value="learn">{{template "icon" "book"}}{{.T "sim.start_learn"}}</button>
             <p class="muted small">{{.T "sim.mode_learn_p"}}</p>
           </div>
+          {{if .Static}}<div class="mode">
+            <button class="btn ghost" name="mode" value="review">{{template "icon" "target"}}{{.T "adapt.title"}}</button>
+            <p class="muted small">{{.T "adapt.intro"}}</p>
+          </div>{{end}}
         </form>
         {{else}}
         <p><a class="btn" href="{{.L "/login/"}}?next={{.L .Path}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a></p>

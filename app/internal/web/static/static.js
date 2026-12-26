@@ -58,6 +58,7 @@
   var day = function (ts) { return new Date(ts).toISOString().slice(0, 10); };
 
   // ---------- the progress record ----------
+  var reviewKinds = ["smart", "diagnostic", "due", "weak", "mistakes", "unseen", "custom"];
   var fresh = function () { return { v: 1, done: {}, att: [], at: Date.now() }; };
   var load = function () {
     var p = store && parse(store.getItem(KEY));
@@ -142,6 +143,21 @@
         n++;
       });
     });
+    // Review history outlives the 40 full attempts. Merge per question,
+    // preferring the latest completed review, including when restoring twice.
+    Object.keys(src.review || {}).forEach(function (exam) {
+      var records = src.review[exam];
+      if (!good(exam) || !records || typeof records !== "object" || Array.isArray(records)) return;
+      Object.keys(records).forEach(function (id) {
+        var row = records[id];
+        if (!good(id) || !Array.isArray(row) || row.length !== 3 || !num(row[0]) ||
+            row[0] > Date.now() + DAY || !Number.isInteger(row[1]) || row[1] < 0 || row[1] > 5 ||
+            ![0, 1, 2].includes(row[2])) return;
+        P.review = P.review || {};
+        var dest = P.review[exam] = P.review[exam] || {};
+        if (!dest[id] || dest[id][0] < row[0]) dest[id] = row.slice();
+      });
+    });
     var have = {};
     P.att.forEach(function (a) { have[a.id] = true; });
     (Array.isArray(src.att) ? src.att : []).forEach(function (a) {
@@ -150,6 +166,8 @@
       if (!questions.length || questions.length !== a.ids.length || new Set(questions).size !== questions.length) return;
       P.att.push({
         id: String(a.id), e: String(a.e), m: a.m === "learn" ? "learn" : "exam", ql: typeof a.ql === "string" && good(a.ql) ? a.ql : "en",
+        focus: a.m === "learn" && reviewKinds.includes(a.focus) ? a.focus : undefined,
+        unsure: ids(a.unsure).filter(function (id) { return questions.includes(id); }),
         s: num(a.s), dl: num(a.dl), min: num(a.min), ids: questions, ord: lists(a.ord), ans: lists(a.ans), c: Math.min(num(a.c), questions.length), fin: num(a.fin), late: a.late === true
       });
       have[a.id] = true;
@@ -602,7 +620,7 @@
           link.href = idx[a.e].h + "practice/?a=" + encodeURIComponent(a.id);
           tr2.appendChild(el("td", null, day(a.s || Date.now())));
           tr2.appendChild(el("td", null, idx[a.e].n));
-          tr2.appendChild(el("td", null, tr(MT, a.m === "learn" ? "sim.mode_learn" : "sim.mode_exam")));
+          tr2.appendChild(el("td", null, tr(MT, a.focus ? "adapt." + a.focus : a.m === "learn" ? "sim.mode_learn" : "sim.mode_exam")));
           var td = el("td");
           td.appendChild(link);
           tr2.appendChild(td);
@@ -777,6 +795,10 @@
     if (picked.length < size) Object.keys(groups).sort().forEach(function (d) { take(d, size - picked.length); });
     shuffle(picked);
     if (!full) minutes = Math.max(5, Math.ceil(minutes * picked.length / ex.size));
+    return makeAttempt(ex, mode, ql, picked, minutes, pool);
+  }
+
+  function makeAttempt(ex, mode, ql, picked, minutes, pool) {
     var byId = Object.create(null);
     pool.forEach(function (q) { byId[q.id] = q; });
     var ord = {};
@@ -794,6 +816,241 @@
     return a.length === b.length && a.every(function (x, i) { return x === b[i]; });
   }
 
+  // BEGIN adaptive engine
+  // Each record stores the finish time, interval index and latest outcome
+  // (0 missed, 1 correct but uncertain, 2 correct). Keep it after attempts expire.
+  function reviewDue(row) {
+    return row ? row[0] + [0, 1, 3, 7, 14, 30][row[1]] * DAY : 0;
+  }
+
+  function reviewState(F, progress) {
+    var exam = F.exam.id, known = new Map(), out = Object.create(null);
+    F.questions.forEach(function (q) { known.set(q.id, q); });
+    Object.assign(out, (progress.review || {})[exam]);
+    // Replay legacy attempts and imports in completion order. Reloading a
+    // result must never advance a question or overwrite a newer backup.
+    progress.att.filter(function (a) {
+      return a.e === exam && a.fin && a.fin <= Date.now() + DAY;
+    }).sort(function (a, b) { return a.fin - b.fin; }).forEach(function (a) {
+      a.ids.forEach(function (id) {
+        var q = known.get(id), prev = out[id];
+        if (!q || (prev && prev[0] >= a.fin)) return;
+        var correct = sameSet((a.ans || {})[id], q.a);
+        var outcome = !correct ? 0 : (a.unsure || []).includes(id) ? 1 : 2;
+        var stage = outcome;
+        if (outcome === 2) {
+          stage = prev ? prev[1] : 0;
+          if (a.fin >= reviewDue(prev)) stage = Math.min(5, stage + 1);
+        }
+        out[id] = [a.fin, stage, outcome];
+      });
+    });
+    return out;
+  }
+
+  function reviewPool(F, state, kind, domain, objective, now) {
+    var weak = new Set();
+    F.questions.forEach(function (q) {
+      if (state[q.id] && state[q.id][2] < 2) weak.add(q.o);
+    });
+    function due(q) { return state[q.id] && reviewDue(state[q.id]) <= now; }
+    var pool = F.questions.filter(function (q) {
+      if ((domain && q.d !== domain) || (objective && q.o !== objective)) return false;
+      if (kind === "smart") return due(q) || !state[q.id];
+      if (kind === "weak") return weak.has(q.o);
+      if (kind === "due") return due(q);
+      if (kind === "mistakes") return state[q.id] && state[q.id][2] === 0;
+      if (kind === "unseen") return !state[q.id];
+      return true;
+    });
+    if (kind === "diagnostic") {
+      // Interleave objectives within domains, then domains within the session.
+      function alternate(items, field) {
+        var groups = new Map(), result = [];
+        items.forEach(function (q) {
+          if (!groups.has(q[field])) groups.set(q[field], []);
+          groups.get(q[field]).push(q);
+        });
+        var queues = Array.from(groups.values());
+        if (field === "d") queues = queues.map(function (group) { return alternate(group, "o"); });
+        for (var i = 0; result.length < items.length; i++) {
+          queues.forEach(function (group) { if (group[i]) result.push(group[i]); });
+        }
+        return result;
+      }
+      // Prefer fresh examples within each topic on a repeat assessment.
+      pool.sort(function (a, b) { return reviewDue(state[a.id]) - reviewDue(state[b.id]); });
+      return alternate(pool, "d");
+    }
+    function rank(q) {
+      if (due(q)) return 0;
+      if (!state[q.id]) return weak.has(q.o) ? 1 : 2;
+      return weak.has(q.o) ? 3 : 4;
+    }
+    return pool.sort(function (a, b) {
+      return rank(a) - rank(b) || reviewDue(state[a.id]) - reviewDue(state[b.id]);
+    });
+  }
+  // END adaptive engine
+
+  function showReview(body, F, state, t, start) {
+    var now = Date.now(), groups = new Map(), seen = 0, correct = 0, due = 0, next = Infinity;
+    var lessons = F.lessons || {};
+    F.questions.forEach(function (q) {
+      if (!groups.has(q.o)) groups.set(q.o, { domain: q.d, total: 0, seen: 0, correct: 0, due: 0 });
+      var g = groups.get(q.o), record = state[q.id];
+      g.total++;
+      if (!record) return;
+      seen++;
+      g.seen++;
+      if (record[2] !== 0) { correct++; g.correct++; }
+      if (reviewDue(record) <= now) { due++; g.due++; }
+      next = Math.min(next, reviewDue(record));
+    });
+    body.textContent = "";
+    var wrap = el("section", "adapt-dashboard"), head = el("header", "adapt-head");
+    head.appendChild(el("p", "adapt-kicker", F.exam.name));
+    head.appendChild(el("h1", null, t("adapt.title")));
+    head.appendChild(el("p", null, t("adapt.intro")));
+    wrap.appendChild(head);
+
+    if (seen) {
+      var stats = el("div", "adapt-stats");
+      [["seen", seen + "/" + F.questions.length], ["retained", correct + "/" + seen], ["due", due]].forEach(function (x) {
+        var stat = el("div", "adapt-stat");
+        stat.appendChild(el("span", null, t("adapt." + x[0])));
+        stat.appendChild(el("strong", null, x[1]));
+        stats.appendChild(stat);
+      });
+      wrap.appendChild(stats);
+      var schedule = el("div", "adapt-next");
+      schedule.appendChild(el("strong", null, t("adapt.next") + " · " + (due ? t("adapt.now") : new Date(next).toLocaleString(html.lang))));
+      schedule.appendChild(el("div", "adapt-note", t("adapt.schedule")));
+      wrap.appendChild(schedule);
+    }
+
+    var top = el("div", "adapt-grid");
+    ["diagnostic", "smart"].forEach(function (kind) {
+      var primary = kind === (seen ? "smart" : "diagnostic");
+      var card = el("article", "adapt-card" + (primary ? " is-recommended" : ""));
+      card.appendChild(el("h2", null, t("adapt." + kind)));
+      card.appendChild(el("p", null, t("adapt." + kind + "_p")));
+      var n = Math.min(10, reviewPool(F, state, kind, "", "", now).length);
+      var b = el("button", "btn" + (primary ? "" : " ghost"), t("adapt.start") + " · " + n);
+      b.type = "button";
+      b.disabled = !n;
+      if (!n) b.textContent = t("adapt.next") + " · " + new Date(next).toLocaleDateString(html.lang);
+      b.setAttribute("aria-label", t("adapt." + kind) + " · " + b.textContent);
+      b.addEventListener("click", function () {
+        start(kind, reviewPool(F, state, kind, "", "", Date.now()).slice(0, n));
+      });
+      card.appendChild(b);
+      top.appendChild(card);
+    });
+    wrap.appendChild(top);
+
+    var custom = el("section", "adapt-panel"), form = el("div", "adapt-controls");
+    custom.appendChild(el("h2", null, t("adapt.custom")));
+    function field(key) {
+      var label = el("label", "adapt-field"), select = el("select", "adapt-select");
+      label.appendChild(el("span", null, t("adapt." + key)));
+      label.appendChild(select);
+      form.appendChild(label);
+      return select;
+    }
+    function option(select, value, text) {
+      var op = el("option", null, text);
+      op.value = value;
+      select.appendChild(op);
+    }
+    var mode = field("session"), domain = field("domain"), objective = field("objective"), size = field("questions");
+    ["custom", "weak", "due", "mistakes", "unseen"].forEach(function (kind) {
+      option(mode, kind, t("adapt." + kind));
+    });
+    option(domain, "", t("adapt.all"));
+    F.exam.domains.forEach(function (d) { option(domain, d.id, d.name); });
+    function topic(id) { return lessons[id] ? id + " · " + lessons[id][0] : id; }
+    function topics() {
+      objective.textContent = "";
+      option(objective, "", t("adapt.all"));
+      groups.forEach(function (g, id) {
+        if (!domain.value || domain.value === g.domain) option(objective, id, topic(id));
+      });
+    }
+    topics();
+    var count = el("p", "adapt-count"), go = el("button", "btn", t("adapt.start"));
+    count.setAttribute("aria-live", "polite");
+    go.type = "button";
+    function matches() { return reviewPool(F, state, mode.value, domain.value, objective.value, Date.now()); }
+    function update() {
+      var n = matches().length, wanted = Number(size.value) || 10;
+      count.textContent = n ? t("adapt.available") + " · " + n : t("adapt.empty");
+      go.disabled = size.disabled = !n;
+      size.textContent = "";
+      for (var i = 1; i <= n; i++) option(size, i, i);
+      size.value = String(Math.min(n, wanted));
+    }
+    domain.addEventListener("change", topics);
+    [mode, domain, objective].forEach(function (select) { select.addEventListener("change", update); });
+    update();
+    go.addEventListener("click", function () {
+      var pool = matches();
+      if (mode.value === "custom" || mode.value === "unseen") shuffle(pool);
+      start(mode.value, pool.slice(0, Number(size.value)));
+    });
+    form.appendChild(count);
+    form.appendChild(go);
+    custom.appendChild(form);
+    wrap.appendChild(custom);
+
+    var errors = reviewPool(F, state, "mistakes", "", "", now);
+    var notebook = el("details", "adapt-panel adapt-notebook");
+    notebook.appendChild(el("summary", null, t("adapt.mistakes") + " · " + errors.length));
+    errors.forEach(function (q) {
+      var item = el("article", "adapt-mistake");
+      if (q.s) item.appendChild(tagLang(el("p", "scenario", q.s), q.lang));
+      item.appendChild(tagLang(el("h3", null, q.q), q.lang));
+      var detail = el("details", "adapt-explanation");
+      detail.appendChild(el("summary", null, t("adapt.reveal")));
+      detail.appendChild(el("b", null, t("sim.answer_is")));
+      q.opts.forEach(function (o) {
+        if (q.a.includes(o[0])) detail.appendChild(tagLang(el("p", "ans", o[1]), q.lang));
+      });
+      detail.appendChild(tagLang(el("p", null, q.ec), q.lang));
+      item.appendChild(detail);
+      if (lessons[q.o]) {
+        var link = el("a", "adapt-link", t("adapt.lesson") + " · " + lessons[q.o][0]);
+        link.href = lessons[q.o][1];
+        item.appendChild(link);
+      }
+      notebook.appendChild(item);
+    });
+    if (errors.length) wrap.appendChild(notebook);
+
+    var breakdown = el("section", "adapt-panel");
+    breakdown.appendChild(el("h2", null, t("adapt.progress")));
+    breakdown.appendChild(el("p", "adapt-note", t("adapt.saved") + " " + t("adapt.note")));
+    groups.forEach(function (g, id) {
+      var row = el("div", "adapt-objective"), name = el(lessons[id] ? "a" : "strong", null, topic(id));
+      if (lessons[id]) name.href = lessons[id][1];
+      row.appendChild(name);
+      row.appendChild(el("span", null, t("adapt.seen") + " " + g.seen + "/" + g.total + " · " + t("adapt.due") + " " + g.due));
+      if (g.seen) {
+        row.appendChild(el("span", null, t("adapt.retained") + " " + g.correct + "/" + g.seen));
+        var meter = el("meter");
+        meter.max = g.seen;
+        meter.value = g.correct;
+        meter.setAttribute("aria-label", t("adapt.retained") + " · " + topic(id));
+        meter.setAttribute("aria-valuetext", g.correct + "/" + g.seen);
+        row.appendChild(meter);
+      }
+      breakdown.appendChild(row);
+    });
+    wrap.appendChild(breakdown);
+    body.appendChild(wrap);
+  }
+
+
   function practice(root) {
     var D = T;
     var t = function (k) { return tr(D, k); };
@@ -806,7 +1063,7 @@
     // Only the mode buttons start an attempt. A bare link (a bookmark, the
     // language menu) goes back to the mode choice instead of starting a new
     // attempt each time, which would push older results out of the list.
-    if (!qs.get("a") && qs.get("mode") !== "exam" && qs.get("mode") !== "learn") {
+    if (!qs.get("a") && qs.get("mode") !== "exam" && qs.get("mode") !== "learn" && qs.get("mode") !== "review") {
       location.replace(root.getAttribute("data-href") + "#practice");
       return;
     }
@@ -818,22 +1075,43 @@
       var byId = Object.create(null);
       F.questions.forEach(function (q) { byId[q.id] = q; });
       var A = null, aid = qs.get("a");
+      function begin(attempt) {
+        P.att.push(attempt);
+        trim();
+        save();
+        history.replaceState(null, "", location.pathname + "?a=" + attempt.id);
+        display(attempt);
+      }
       if (aid) {
         A = P.att.filter(function (a) { return a.id === aid && a.e === F.exam.id; })[0];
         if (!A || A.ids.some(function (id) { return !byId[id]; })) { msg(t("static.no_attempt")); return; }
       } else {
         if (!F.questions.length) { msg(t("exam.empty_pool")); return; }
-        A = build(F, qs.get("mode") === "learn" ? "learn" : "exam", ql);
-        P.att.push(A);
-        trim();
-        save();
-        history.replaceState(null, "", location.pathname + "?a=" + A.id);
+        if (qs.get("mode") === "review") {
+          setLanguageLinks("?mode=review");
+          showReview(body, F, reviewState(F, P), t, function (kind, questions) {
+            if (!questions.length) return;
+            var attempt = makeAttempt(F.exam, "learn", ql, questions.map(function (q) { return q.id; }), 0, questions);
+            attempt.focus = kind;
+            begin(attempt);
+            window.scrollTo(0, 0);
+          });
+          return;
+        }
+        begin(build(F, qs.get("mode") === "learn" ? "learn" : "exam", ql));
+        return;
       }
-      // The language menu keeps this attempt open in the other language.
-      doc.querySelectorAll(".langlist a[href*='/practice/']").forEach(function (a) {
-        a.setAttribute("href", a.getAttribute("href").split("?")[0] + "?a=" + encodeURIComponent(A.id));
-      });
-      if (A.fin) showResult(F, byId, A); else showSim(F, byId, A);
+      display(A);
+
+      function setLanguageLinks(query) {
+        doc.querySelectorAll(".langlist a[href*='/practice/']").forEach(function (a) {
+          a.setAttribute("href", a.getAttribute("href").split("?")[0] + query);
+        });
+      }
+      function display(attempt) {
+        setLanguageLinks("?a=" + encodeURIComponent(attempt.id));
+        if (attempt.fin) showResult(F, byId, attempt); else showSim(F, byId, attempt);
+      }
     }).catch(function () { msg(t("static.load_fail")); });
 
     var aidNode = function () {
@@ -842,7 +1120,7 @@
     };
     var head = function (A, F, title, sub) {
       var wrap = el("div", "simhead"), inner = el("div"), eb = el("p", "eyebrow");
-      eb.appendChild(el("span", A.m === "learn" ? "tag brand" : "tag", t(A.m === "learn" ? "sim.mode_learn" : "sim.mode_exam")));
+      eb.appendChild(el("span", A.m === "learn" ? "tag brand" : "tag", t(A.focus ? "adapt." + A.focus : A.m === "learn" ? "sim.mode_learn" : "sim.mode_exam")));
       eb.appendChild(el("span", null, F.exam.name));
       inner.appendChild(eb);
       inner.appendChild(el("h1", null, title));
@@ -962,6 +1240,23 @@
           fs.appendChild(box);
         } else fs.appendChild(opts);
         if (learn) {
+          var unsure = el("button", "btn small ghost", t("adapt.unsure"));
+          unsure.type = "button";
+          A.unsure = A.unsure || [];
+          function paintConfidence() {
+            var selected = A.unsure.includes(id);
+            unsure.setAttribute("aria-pressed", String(selected));
+            unsure.classList.toggle("ghost", !selected);
+            unsure.textContent = (selected ? "✓ " : "") + t("adapt.unsure");
+          }
+          paintConfidence();
+          unsure.addEventListener("click", function () {
+            if (A.unsure.includes(id)) A.unsure = A.unsure.filter(function (x) { return x !== id; });
+            else A.unsure.push(id);
+            paintConfidence();
+            save();
+          });
+          fs.appendChild(unsure);
           var det = el("details", "reveal");
           det.setAttribute("data-reveal", "");
           det.appendChild(el("summary", null, t("sim.show_answer")));
@@ -1021,6 +1316,8 @@
         A.c = c;
         A.fin = Date.now();
         A.late = !!(A.dl && A.fin > A.dl + 60e3);
+        P.review = P.review || {};
+        P.review[A.e] = reviewState(F, P);
         P.last = { e: A.e, ts: A.fin };
         save();
         try { store.removeItem("oca:sim:" + A.id); } catch (e) { /* storage off */ }
@@ -1034,27 +1331,35 @@
       var score = Math.round(ex.min + (total ? c / total : 0) * (ex.max - ex.min)), passed = score >= ex.pass;
       body.textContent = "";
       var h1 = el("h1", null, t("result.title") + " ");
-      h1.appendChild(el("span", A.m === "learn" ? "tag brand" : "tag", t(A.m === "learn" ? "sim.mode_learn" : "sim.mode_exam")));
+      h1.appendChild(el("span", A.m === "learn" ? "tag brand" : "tag", t(A.focus ? "adapt." + A.focus : A.m === "learn" ? "sim.mode_learn" : "sim.mode_exam")));
       body.appendChild(h1);
-      var sec = el("section", "verdict " + (passed ? "pass" : "fail")), vs = el("div", "vscore");
-      vs.appendChild(el("span", "big", score + (ex.pct ? "%" : "")));
-      vs.appendChild(el("span", "muted", ex.pct ? t("result.scale_pct") : fmt(t("result.scale"), ex.min, ex.max)));
-      sec.appendChild(vs);
-      var right = el("div"), vline = el("p", "vline");
-      vline.appendChild(el("strong", null, t(passed ? "result.pass" : "result.fail")));
-      vline.appendChild(doc.createTextNode(" · " + fmt(t(ex.pct ? "result.pass_mark_pct" : "result.pass_mark"), ex.pass) + (ex.passEst ? " (" + t("result.estimate") + ")" : "")));
-      right.appendChild(vline);
-      right.appendChild(el("p", "score", fmt(t("result.score"), c, total, pct(c, total)) + " · " + fmt(t("result.wrong_n"), total - c)));
-      var tg = el("p", "target");
-      tg.appendChild(icon("target"));
-      tg.appendChild(doc.createTextNode(" " + fmt(t(ex.pct ? "result.target_pct" : "result.target"), ex.target)));
-      if (score >= ex.target) { tg.appendChild(doc.createTextNode(" ")); tg.appendChild(el("b", null, t("result.target_met"))); }
-      right.appendChild(tg);
-      right.appendChild(el("p", "muted small", t("result.target_why")));
-      sec.appendChild(right);
-      body.appendChild(sec);
-      if (A.late) body.appendChild(el("p", "notice warn", t("result.late")));
-      body.appendChild(el("p", "muted", t("result.note") + " " + t("result.scale_note")));
+      if (A.focus) {
+        body.appendChild(el("p", "score", fmt(t("result.score"), c, total, pct(c, total))));
+        body.appendChild(el("p", "muted", t("adapt.note")));
+      } else {
+        var sec = el("section", "verdict " + (passed ? "pass" : "fail")), vs = el("div", "vscore");
+        vs.appendChild(el("span", "big", score + (ex.pct ? "%" : "")));
+        vs.appendChild(el("span", "muted", ex.pct ? t("result.scale_pct") : fmt(t("result.scale"), ex.min, ex.max)));
+        sec.appendChild(vs);
+        var right = el("div"), vline = el("p", "vline");
+        vline.appendChild(el("strong", null, t(passed ? "result.pass" : "result.fail")));
+        vline.appendChild(doc.createTextNode(" · " + fmt(t(ex.pct ? "result.pass_mark_pct" : "result.pass_mark"), ex.pass) + (ex.passEst ? " (" + t("result.estimate") + ")" : "")));
+        right.appendChild(vline);
+        right.appendChild(el("p", "score", fmt(t("result.score"), c, total, pct(c, total)) + " · " + fmt(t("result.wrong_n"), total - c)));
+        var tg = el("p", "target");
+        tg.appendChild(icon("target"));
+        tg.appendChild(doc.createTextNode(" " + fmt(t(ex.pct ? "result.target_pct" : "result.target"), ex.target)));
+        if (score >= ex.target) { tg.appendChild(doc.createTextNode(" ")); tg.appendChild(el("b", null, t("result.target_met"))); }
+        right.appendChild(tg);
+        right.appendChild(el("p", "muted small", t("result.target_why")));
+        sec.appendChild(right);
+        body.appendChild(sec);
+        if (A.late) body.appendChild(el("p", "notice warn", t("result.late")));
+        body.appendChild(el("p", "muted", t("result.note") + " " + t("result.scale_note")));
+      }
+      var reviewLink = el("a", "btn", t(A.focus ? "adapt.again" : "adapt.title"));
+      reviewLink.href = "?mode=review";
+      body.appendChild(reviewLink);
       body.appendChild(aidNode());
 
       body.appendChild(el("h2", null, t("result.by_domain")));
@@ -1143,6 +1448,11 @@
           var wl = tagLang(el("ul", "small"), q.lang);
           q.opts.forEach(function (o) { if (q.ew[o[0]]) wl.appendChild(el("li", null, o[1] + ": " + q.ew[o[0]])); });
           exp.appendChild(wl);
+        }
+        if (!ok && F.lessons && F.lessons[q.o]) {
+          var lesson = F.lessons[q.o], link = el("a", "textlink", t("adapt.lesson") + " · " + lesson[0]);
+          link.href = lesson[1];
+          exp.appendChild(link);
         }
         exp.appendChild(sources(q));
         art.appendChild(exp);

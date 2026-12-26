@@ -26,6 +26,7 @@ import (
 	"strings"
 	"time"
 
+	"opencertacademy.com/oca/internal/content"
 	"opencertacademy.com/oca/internal/i18n"
 	"opencertacademy.com/oca/internal/sim"
 )
@@ -108,6 +109,14 @@ func (p *Page) StaticCSP() string { return staticCSP }
 
 // staticKeys are the shared labels in each browser dictionary.
 var staticKeys = []string{
+	"adapt.title", "adapt.intro", "adapt.smart", "adapt.smart_p",
+	"adapt.diagnostic", "adapt.diagnostic_p", "adapt.weak", "adapt.due",
+	"adapt.mistakes", "adapt.unseen", "adapt.custom", "adapt.questions",
+	"adapt.domain", "adapt.objective", "adapt.all", "adapt.start",
+	"adapt.empty", "adapt.unsure", "adapt.lesson", "adapt.next",
+	"adapt.now", "adapt.schedule", "adapt.seen", "adapt.retained",
+	"adapt.progress", "adapt.available", "adapt.note", "adapt.again",
+	"adapt.saved", "adapt.reveal", "adapt.session",
 	"static.remind_h", "static.remind_p", "static.save", "static.later", "static.saved",
 	"static.nostore_h", "static.nostore_p", "static.risk_h", "static.risk_p", "static.progress",
 	"static.offline_save", "static.offline_busy", "static.offline_done", "static.offline_fail",
@@ -257,8 +266,29 @@ type staticExam struct {
 }
 
 type staticQuestionFile struct {
-	Exam      staticExam       `json:"exam"`
-	Questions []staticQuestion `json:"questions"`
+	Exam      staticExam           `json:"exam"`
+	Lessons   map[string][2]string `json:"lessons"`
+	Questions []staticQuestion     `json:"questions"`
+}
+
+// objectiveLessonLinks returns the first exported lesson for each objective
+// represented in the course language. LessonsFor supplies English where a
+// translation is missing, so the link language always matches the lesson.
+func objectiveLessonLinks(lib *content.Library, exam, lang, base string) map[string][2]string {
+	links := map[string][2]string{}
+	for _, lesson := range lib.Course(exam, lang).Lessons {
+		for _, id := range lesson.ObjectiveIDs {
+			objective := lib.ObjectiveOf(id)
+			if objective == "" {
+				objective = id
+			}
+			if _, exists := links[objective]; exists {
+				continue
+			}
+			links[objective] = [2]string{lesson.Title, base + "/" + lesson.Lang + "/exams/" + exam + "/lessons/" + lesson.ID + "/"}
+		}
+	}
+	return links
 }
 
 // staticCourse is one course in a course index (data/c/<lang>.json): what
@@ -435,7 +465,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 			langs = append(langs, "en")
 		}
 		for _, l := range langs {
-			f := staticQuestionFile{Exam: head}
+			f := staticQuestionFile{Exam: head, Lessons: objectiveLessonLinks(s.lib, e.ID, l, base)}
 			for _, d := range e.Domains {
 				f.Exam.Domains = append(f.Exam.Domains, staticDomain{ID: d.ID, Name: s.lib.DomainName(e.ID, l, d.ID, d.Name), Weight: d.WeightValue()})
 			}

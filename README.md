@@ -27,6 +27,14 @@ Open **https://opencertacademy.org/** in any current browser (Chrome, Edge, Fire
 - **Your progress stays in your browser.** Lessons you mark as done and your practice results are stored on your device (browser storage), never sent anywhere. The site asks the browser to keep this storage permanently.
 - **Keep a backup file.** On **My progress**, save your progress to a small file and load it back on another browser or computer. The site reminds you every week if you have not saved, and warns you when the browser may not keep your data (private windows, storage turned off, low space). Clearing your browser data removes the progress, so keep the file.
 
+### Personalized practice
+
+Open a course and choose **Personalized practice** in the practice section. Start with a short assessment or choose a domain, objective and question count. Recommended review puts due questions first, then unseen questions from weaker objectives, followed by other unseen questions. You can also practice only your mistakes or browse the mistake notebook for explanations and related lessons.
+
+After you finish a session, missed and skipped questions are due immediately. A correct answer marked unsure returns in one day. Confident answers at scheduled reviews move through intervals of 1, 3, 7, 14 and 30 days. The counts describe your practice history, not your chances of passing an exam.
+
+Your browser keeps each question's latest review state even when older full attempts leave the 40-attempt history. Progress backups include these records and confidence choices. Older backups can still supply results from the attempts they contain.
+
 ### Save a course for offline study
 
 1. While online, open the course in your preferred language and choose **Save this course for offline use**.
