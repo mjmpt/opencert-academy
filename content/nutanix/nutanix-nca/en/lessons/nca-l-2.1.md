@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company asks for a test VM for a new build pipeline. The request names a CPU and memory target but does not state the network, storage, or owner. After the VM is created, the build team says it is slow and asks for twice as many virtual CPUs. You need to make the request complete, apply the change through the appropriate Prism workflow, and verify whether the actual bottleneck is compute capacity.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,25 @@ The build team requests a larger VM. You use the ticket as the start of the inve
 
 This process leaves an auditable reason for the change. It also avoids masking the original issue with a larger configuration that consumes more cluster capacity.
 
-## Common pitfalls
+:::predict The build VM has 4 vCPU and 8 GB memory. During the reported slow build, CPU is not consistently busy, storage response time is high, and a second VM on the same network is also slow. Should you double the VM’s vCPU allocation as the first change?
+No. The observed CPU data does not support a compute increase, while longer storage response times and a second affected VM point toward a shared storage or platform path that needs investigation. Confirm the time window, cluster context, and workload evidence with the application owner. Make a scoped change only when evidence identifies its cause, then compare the same build and metrics after the approved action.
+:::
 
+:::warning Common pitfalls
 - **Creating a VM from an incomplete request.** Get the owner, environment, network, storage, and recovery needs before deployment.
 - **Selecting a VM by display name alone.** Confirm its identifier and cluster context before making a change.
 - **Increasing CPU without checking the bottleneck.** Compare performance evidence across compute, memory, storage, and network.
 - **Assuming a successful task means the application works.** Verify reachability and the service with its owner.
 - **Treating high availability as an application recovery plan.** A VM restart does not prove that the application is healthy or consistent.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify AHV as the virtualization layer and Prism as the management interface.
 - Recognize the planning details needed for VM creation and changes.
 - Use workload and capacity evidence before selecting a resource adjustment.
 - Verify VM state and application behavior after an operation.
 - Distinguish VM availability features from application-level validation.
+:::
 
 ## Summary
 

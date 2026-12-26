@@ -1,14 +1,41 @@
 ---
 id: nca-l-2.3b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-2.3
 lang: ja
-title: "クラスタ容量からゲスト利用までストレージ要求を追う"
-summary: "VMディスクやストレージコンテナを変更する前に、生容量、利用可能容量、割当容量、ゲスト可視容量を区別します。"
+title: クラスタ容量からゲスト利用までストレージ要求を追う
+summary: VMディスクやストレージコンテナを変更する前に、生容量、利用可能容量、割当容量、ゲスト可視容量を区別します。
+scenario: A database team says a volume is nearly full and asks for a larger virtual disk. The administrator must confirm where capacity is consumed
+  and whether the VM, guest file system, or cluster needs action.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure (NCI)
+  checked: 2026-12-18
+  expect:
+  - 'Nutanix AOS: scale-out storage technology'
+  - compute, storage, and networking resources
+- url: https://www.nutanix.com/library/datasheets/nus
+  title: Nutanix Unified Storage (NUS)
+  checked: 2026-12-18
+  expect:
+  - block, file, and object storage
+  - software-defined data services platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 データベースチームはボリュームの空きが少ないとして、より大きな仮想ディスクを要求しました。VMのディスク構成には十分な容量があるように見えますが、クラスタストレージ画面の空きはアプリチームの想定より少ない状態です。変更前に、制約がゲストファイルシステム、仮想ディスク、ストレージ割当、クラスタのどこにあるか特定します。
+:::
 
 ## 知っておくべきこと
 
@@ -64,20 +91,24 @@ NCIのAOSストレージ層はVMストレージなどの基盤ワークロード
 
 共有ファイル、オブジェクト、ブロック要求では、サービス固有の要件を集めてNUS設計担当へ回します。VMディスク手順ですべてのストレージサービスを作れるわけではありません。適切な製品機能と設計を評価できるよう、アクセスモデル、クライアント範囲、容量、保護、復旧要件を記録します。
 
-## よくある誤り
+:::predict ゲストではマウント先の使用率が98パーセントです。構成済み仮想ディスク内には40 GBの未割り当て容量があり、クラスタでは容量アラートが出ています。サイズ変更を選ぶ前に何を解決すべきですか？
+ゲスト、仮想ディスク、クラスタの証拠を照合し、容量を割り当てる前にストレージ責任者とクラスタ容量アラートを解決します。ゲストの使用率だけでは、クラスタが安全に容量を追加提供できるとは判断できません。
+:::
 
+:::warning よくある誤り
 - **生容量をワークロード利用可能容量とみなす。** 現在のクラスタ画面と保護状態を確認します。
 - **ゲストファイルシステムだけでよいのに仮想ディスクを拡張する。** 変更前に容量境界を比較します。
 - **識別やデータを確認せずディスクをフォーマットする。** デバイスと保持計画を確認します。
 - **クラスタ健全性が劣化した状態でストレージ増設を承認する。** 準備状態と容量を再評価します。
 - **すべてのストレージ要求をVMディスク操作にする。** VMストレージとNUSのファイル、オブジェクト、ブロックサービスを区別します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - AOSストレージの役割とゲストファイルシステム管理を区別する。
 - 生、割当、構成、ゲスト可視容量を別々の指標として解釈する。
 - 観察された容量境界に応じて操作対象のレイヤーを選ぶ。
 - VMディスク管理ではなくNUSに属する要求を見分ける。
+:::
 
 ## まとめ
 

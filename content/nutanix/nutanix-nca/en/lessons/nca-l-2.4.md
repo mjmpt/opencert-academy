@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A company is adding nodes to its production cluster and retiring a smaller cluster at a remote office. The change ticket asks the administrator to confirm the new capacity is covered by the right license and to return unused licenses from the cluster being removed. The team also has Prism Central add-ons. Applying every license in one place without checking scope could leave a product unlicensed or create a mismatch between the cluster and its entitlement.
+:::
 
 ## What you need to know
 
@@ -77,21 +77,71 @@ The remote office cluster will be removed after its VMs move to production. One 
 
 This sequencing avoids losing access to a cluster's management interface before its licenses are returned. It also keeps product entitlement work linked to the infrastructure change that caused it.
 
-## Common pitfalls
+:::predict The production cluster expansion is covered by a license record with the right product name, but the console shows that record under a Prism Central add-on while the old cluster is still serving recovery workloads; what should the administrator do?
+Verify cluster-level entitlement for the expanded cluster in its correct management scope, and defer reclaiming the old cluster’s license until service owners confirm retirement dependencies are complete.
+:::
 
+```oca-lab
+{
+  "id": "nca-24-expansion-and-cluster-retirement-branch",
+  "title": "Reconcile entitlement before expansion and retirement",
+  "type": "branch",
+  "start": "scope-check",
+  "nodes": {
+    "scope-check": {
+      "prompt": "The production cluster is adding nodes. The only matching product record appears in the Prism Central add-on view, while the request is for cluster coverage. Which action resolves the scope evidence?",
+      "choices": [
+        {
+          "label": "Apply the visible record to the cluster because its product name matches.",
+          "verdict": "avoid",
+          "outcome": "The assignment would be made from a scope that the evidence identifies as an add-on view.",
+          "explain": "A product name match does not establish that an entitlement is valid for this cluster. Verify product and management scope before applying it."
+        },
+        {
+          "label": "Check the cluster entitlement in the documented cluster licensing workflow and confirm the add-on separately in Prism Central.",
+          "verdict": "best",
+          "outcome": "Cluster coverage and add-on status are reconciled as separate licensing facts.",
+          "explain": "The ticket asks for cluster coverage, and the record is explicitly shown in an add-on view. The supported scope for each item must be verified independently.",
+          "next": "retirement-order"
+        }
+      ]
+    },
+    "retirement-order": {
+      "prompt": "The remote cluster is planned for retirement, but its recovery workload has not yet been accepted by the service owner. When should its applicable license be reclaimed?",
+      "choices": [
+        {
+          "label": "After workload and recovery dependencies are accepted as complete, and before the cluster is destroyed, follow the current reclamation procedure and verify inventory.",
+          "verdict": "best",
+          "outcome": "The entitlement is reclaimed while the cluster is still manageable and after service dependencies are cleared.",
+          "explain": "The unresolved owner acceptance is evidence that retirement is not ready. Reclamation belongs after dependency clearance and before destroying the management target."
+        },
+        {
+          "label": "Reclaim it now because the decommission ticket has been approved.",
+          "verdict": "avoid",
+          "outcome": "The recovery workload still has an unresolved owner handoff.",
+          "explain": "Approval of a plan does not demonstrate completion of each retirement dependency. Keep the existing assignment until the recovery service is accepted and the reclamation step is authorized."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Applying a cluster license to a Prism Central add-on scope.** Confirm which product and management instance the entitlement covers.
 - **Ignoring term and capacity.** Check renewal status and cluster capacity, not just the license tier name.
 - **Destroying a cluster before reclaiming licenses.** Return applicable entitlements while the cluster can still be managed.
 - **Assuming a successful UI action proves correct assignment.** Verify product, tier, status, and capacity afterward.
 - **Confusing license status with feature readiness.** Check prerequisites and configuration before using a licensed capability.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the product, license scope, and management interface for a licensing task.
 - Recognize that NCI edition is applied at cluster scope and license terms must remain current.
 - Understand when to apply, review, rebalance, or reclaim licenses.
 - Place license reclamation before cluster destruction in a decommission workflow.
 - Verify the resulting entitlement state after each operation.
+:::
 
 ## Summary
 

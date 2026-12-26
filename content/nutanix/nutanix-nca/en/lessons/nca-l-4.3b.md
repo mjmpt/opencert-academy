@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An overnight storage incident recurs after a temporary workaround. The team already has a vendor support case, but the latest symptoms occurred on a different node and the old log bundle covers an earlier time range. The operator must update the existing case with current evidence, collect diagnostics for the correct scope, and coordinate follow-up without exposing sensitive data.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,34 @@ If support asks the team to reproduce the issue, agree on a controlled test wind
 
 When a case changes hands, summarize what support has requested and which internal team owns the response. A case number alone is not a handoff. Include the expected response time if one was agreed, the next operator, and any access or data collection approval still pending. If the vendor asks for a configuration change, verify its scope and impact with the change owner before implementing it. Keep the support recommendation attached to the change record so the reason for the action remains traceable.
 
-## Common pitfalls
+### Keep the recurrence attached to its evidence
 
+The existing support case concerns an overnight storage symptom. Its last bundle covers node 1 through 01:00. At 02:17 the same application reports delays, but the alert now names node 3 and the temporary workaround remains enabled. One explanation is recurrence of the original platform condition. Another is that the workaround changed the path and created a distinct symptom. A third is an application-side delay with a coincidental alert. The shared case history is useful, but it does not make these events identical.
+
+Update the current case with the new onset, end time if known, affected service and objects, workaround state, alerts, tasks, and material differences from the earlier occurrence. Refer to the old bundle and its interval so support can see why it does not cover the new event. Ask the case owner whether the new evidence belongs in the existing case or whether support directs a separate case. Do not create a duplicate silently, since that splits investigation history.
+
+Collect current diagnostics for the correct cluster, node scope, and incident interval. Record the collection task, completion state, and any gaps. Then track download and transfer as separate actions, using the authenticated support channel and the organization's handling rules. If the workaround is changed, obtain change-owner approval, record the before state, and connect the action to the case request. Do not disable it merely to reproduce the issue; preserve service safety and the authorized plan.
+
+The update should say what is known, what differs, and what remains uncertain. If the same alert and object pattern recur, that strengthens continuity but still does not establish cause. If node 3 shows a different pattern, explicitly request support to assess whether the earlier hypothesis applies. On handoff, name the internal owner, vendor case owner, requested response time if agreed, and pending approvals. Close only after service recovery is checked by the application owner and support follow-up is captured. Case closure and operational recovery are separate milestones.
+
+:::predict The previous case bundle covers node 1 until 01:00, but the recurrence began on node 3 at 02:17 and the temporary workaround is still enabled. What must the case update state?
+Describe the new 02:17 occurrence on node 3, whether the workaround remains active, the changed symptoms and timeline, and that the old bundle does not cover this event. Collect fresh scoped diagnostics through the approved procedure and track transfer separately before claiming support has the evidence.
+:::
+
+:::warning Common pitfalls
 - **Opening a second case for the same recurrence without a link.** Update the case history unless support directs otherwise.
 - **Sending an old or mismatched log bundle as current evidence.** State its interval and collect the new one.
 - **Confusing local collection success with support receipt.** Track collection, download, and transfer status separately.
 - **Sharing diagnostic output through an unapproved channel.** Use the authenticated support workflow.
 - **Closing the internal incident when the vendor case closes.** Confirm service recovery with the application owner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assemble a scoped, reproducible support case update.
 - Collect and track diagnostics for the affected cluster and incident interval.
 - Protect diagnostic data during transfer and retention.
 - Keep vendor support status separate from application recovery acceptance.
+:::
 
 ## Summary
 

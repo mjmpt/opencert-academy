@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A database team reports slower transactions after a demand increase. The administrator sees that cluster CPU use is higher than last week and proposes adding vCPUs to every database VM. Before changing resources, you need to compare workload behavior with a baseline and determine whether the constraint is compute, storage, network, or inside the guest.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,81 @@ When you lack a baseline, create one from a known normal period and label its li
 
 Close the investigation with a concise finding: the affected workload, measured symptom, interval, correlated platform evidence, hypothesis tested, and outcome. If no cause is confirmed, say so and list the next owner and check. This prevents a performance chart from being treated as an explanation when it only shows correlation.
 
-## Common pitfalls
+### Test competing causes against the same interval
 
+The database owner reports slower transactions from 10:05 to 10:22 after a demand increase. Cluster CPU rises briefly from 10:04 to 10:07, storage latency increases from 10:11 to 10:20, and a peer VM remains normal. The first explanation is compute pressure because demand and CPU both increased. A second is a storage path or object issue because its timing covers more of the slow period. A third is a query plan, lock, or guest-level change that affects only this database. No single chart resolves the alternatives.
+
+Define the user operation and compare like periods. A quiet weekend is a poor baseline for a weekday with a reporting job. Record transaction duration, volume, concurrency, and any scheduled batch work. Use aligned sampling windows for VM, host, and cluster views. The brief CPU peak is evidence, but its short duration weakens the claim that it explains a delay lasting seventeen minutes. Storage latency overlaps more of the interval, but correlation still does not establish that the database waited on the affected path.
+
+Check whether other VMs using the same storage object or path show a similar rise. Compare a healthy peer on another path if available. Ask the database owner whether query waits or locks rose at 10:11. Review recent tasks and alerts for changes that coincide with the start. If only one VM and one database operation are affected while peers remain normal, application or guest evidence deserves priority. If multiple unrelated VMs on a shared path show matching latency, escalate the shared dependency with those examples.
+
+The proposed vCPU increase has a competing rationale: added demand might make a larger allocation useful for future growth. That is a capacity planning question and should use longer-term trends, peak demand, and reserve. It does not answer the current incident. Keep those decisions separate. If an approved mitigation is needed, change one relevant variable, record the prior configuration, and measure the same transaction and interval afterward. If the result improves, state what changed and what else changed at the same time. Do not claim proof if an application query was also optimized.
+
+:::predict Database transactions slow from 10:05 to 10:22; CPU usage is high only from 10:04 to 10:07, while storage latency rises from 10:11 to 10:20 and a peer VM is normal. What should be tested before adding vCPU?
+Compare the database VM’s storage and application timing during the slow interval with an unaffected peer and a comparable baseline, then ask the database owner to inspect query or lock evidence. The short CPU peak does not cover most of the delay, so it does not support a cluster-wide vCPU change by itself.
+:::
+
+```oca-lab
+{
+  "id": "nca44-db-performance-review",
+  "title": "Choose the next database performance check",
+  "type": "branch",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Transactions slow from 10:05 to 10:22. CPU peaks only until 10:07, storage latency rises from 10:11 to 10:20, and a peer VM is normal. What is the best next check?",
+      "choices": [
+        {
+          "label": "Compare storage object and peer timelines, then request database wait or lock evidence for 10:11 to 10:20",
+          "verdict": "best",
+          "outcome": "The leading alternatives are testable",
+          "explain": "This checks the longer overlapping storage signal and the VM-specific application explanation in the same interval.",
+          "next": "decision"
+        },
+        {
+          "label": "Resize every database VM because cluster CPU was briefly high",
+          "verdict": "avoid",
+          "outcome": "The change scope exceeds the evidence",
+          "explain": "A short cluster peak does not explain the full delay or show that every database VM is constrained."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "The storage peer shows normal latency, while database wait data shows query locks beginning at 10:11. What is the appropriate handoff?",
+      "choices": [
+        {
+          "label": "Send the interval and query-lock evidence to the database owner, keeping platform causation unconfirmed",
+          "verdict": "best",
+          "outcome": "The next action follows the strongest scoped evidence",
+          "explain": "The peer comparison weakens a shared storage explanation, while query locks give the application owner a concrete lead to validate."
+        },
+        {
+          "label": "Declare the cluster storage path defective because its latency rose",
+          "verdict": "avoid",
+          "outcome": "The conclusion conflicts with the peer comparison",
+          "explain": "The unaffected peer and query-lock timing do not support declaring a shared storage fault."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Increasing VM resources from one utilization number.** Check the workload and dependency evidence first.
 - **Comparing different time windows or units.** Align periods and metric definitions before interpretation.
 - **Using a quiet-period baseline for peak demand.** Compare workloads under similar conditions.
 - **Blaming the platform when only one application is affected.** Include guest and application evidence.
 - **Changing multiple variables at once.** Test one approved change and measure its effect.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Review performance at workload, host, and cluster scope as appropriate.
 - Compare affected behavior with a meaningful baseline and time window.
 - Distinguish utilization and capacity from actual service performance.
 - Correlate metrics with alerts, events, tasks, and application observations.
 - Select a targeted next check instead of assuming a cause from one metric.
+:::
 
 ## Summary
 

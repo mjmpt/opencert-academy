@@ -1,14 +1,41 @@
 ---
 id: nca-l-3.2b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.2
 lang: ja
-title: "基盤チームと設備チームでハードウェア作業を調整する"
-summary: "ハードウェア作業チケットを、ホスト遷移、物理作業計画、復帰検証に分けて安全に実施します。"
+title: 基盤チームと設備チームでハードウェア作業を調整する
+summary: ハードウェア作業チケットを、ホスト遷移、物理作業計画、復帰検証に分けて安全に実施します。
+scenario: A datacenter team plans to replace a failed storage controller and one network cable during the same window. The administrator must
+  decide whether to combine the work, protect workloads, and verify every dependency before returning the host.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: 2026-12-18
+  expect:
+  - VMs can be moved between hosts in a cluster
+  - If a physical host fails, its VMs are automatically restarted
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: 2026-12-18
+  expect:
+  - automates pre-upgrade health checks
+  - preserve availability during the upgrade process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 データセンター担当者は、障害が起きたストレージコントローラーとネットワークケーブルを同じ保守時間帯に交換する予定です。ホスト上ではワークロードが稼働し、クラスタには未解決の警告があります。技術者はどちらも短時間で終わると言います。作業をまとめられるか判断し、ワークロード移動を準備し、物理作業を調整し、ホスト復帰前の証拠を定めます。
+:::
 
 ## 知っておくべきこと
 
@@ -66,20 +93,70 @@ AHVはホスト間のVM移動を支援し、物理ホスト障害後は正常ホ
 
 物理作業を予期せず止める場合、どこで停止したか、ケーブルや部品を外したままにしたか記録します。ベンダー手順で指定されたサポート状態を保ちます。保守表示を消すためだけにスケジュール対象へ戻さないでください。変更責任者とサポート担当へ連絡し、別ホストでワークロードを継続するか、承認済み復旧作業が必要か決めます。部分作業を正確に記録すると、次の技術者が未作業状態だと誤解しません。
 
-## よくある誤り
+:::predict 修理は完了しましたが、クラスタにはまだヘルス検出事項があり、交換したコンポーネントがインベントリに反映されたことも確認できていません。ノードをサービスに戻せますか？
+まだ戻せません。物理コンポーネントと現在のプラットフォーム状態を確認し、ヘルス検出事項を解消するか影響を評価します。必要なチェックに合格してからノードを復帰させます。
+:::
 
+```oca-lab
+{
+  "id": "nca-l-3.2b-branch",
+  "type": "branch",
+  "title": "修理したノードを復帰できるか判断する",
+  "start": "readiness",
+  "nodes": {
+    "readiness": {
+      "prompt": "ホストの修理が完了しました。Prismには実行中タスクが表示され、ヘルス上の指摘が残っており、交換部品は記録で確認できていません。担当者はどうすべきですか？",
+      "choices": [
+        {
+          "label": "ホストをサービス対象外のままにし、部品とタスク状態を確認して、修理計画に照らして指摘事項を評価する。",
+          "verdict": "best",
+          "outcome": "証拠の確認に進みます。",
+          "explain": "現時点の証拠では、状態が把握され正常な修理後状態であると確認できません。サービスに戻す前に物理状態とプラットフォーム状態を検証します。",
+          "next": "return"
+        },
+        {
+          "label": "物理的な修理が完了したため、ホストをサービスに戻す。",
+          "verdict": "avoid",
+          "outcome": "一時停止して判断を修正します。",
+          "explain": "物理的な作業の完了だけでは、部品の識別、クラスタの健全性、安全なワークロード配置を確認できません。"
+        }
+      ]
+    },
+    "return": {
+      "prompt": "コンポーネントを確認し、タスクが完了し、関連するヘルスチェックに合格しました。安全に作業を完了するには何をしますか？",
+      "choices": [
+        {
+          "label": "ベンダー部品番号だけを証拠としてチケットを完了する。",
+          "verdict": "avoid",
+          "outcome": "一時停止して判断を修正します。",
+          "explain": "部品記録だけでは、クラスタの健全性、インベントリ状態、ワークロードの動作を確認できません。"
+        },
+        {
+          "label": "インベントリとクラスタ状態を計画と比較し、完了前にワークロードの動作を検証する。",
+          "verdict": "best",
+          "outcome": "証拠の確認に進みます。",
+          "explain": "変更後の検証により、修理とサービスの結果を期待状態と照合できます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - **影響を切り分けず修理をまとめる。** 作業と確認を別々に順序立てます。
 - **耐障害性を下げる可能性がある警告を残して進める。** 評価するか作業を延期します。
 - **保守状態が確定する前に部品を外す。** サポートされた状態遷移を待ちます。
 - **1経路を戻すため複数リンクを変更する。** 先に物理対応と承認済み設計を比較します。
 - **オンライン状態だけでホストを復帰させる。** 経路、ワークロード、アラート、責任者確認を検証します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - 物理作業前にクラスタ容量と現在の耐障害性を評価する。
 - 保守状態を部品交換や外部チームと調整する。
 - 修理後にストレージ、ネットワーク、ホスト、ワークロードを個別に確認する。
 - 保守記録向けにタスクと作業指示の証拠を保存する。
+:::
 
 ## まとめ
 

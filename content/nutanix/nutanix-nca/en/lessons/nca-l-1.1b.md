@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application team asks for a database VM. The VM appears in inventory and powers on, but the application owner cannot reach its service network. The change ticket also requested a separate data disk, and the operations team needs to confirm which layer handles each part. Trace the request through compute, storage, virtual networking, and management before changing settings.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,70 @@ For a failed task, preserve its identifier and result before retrying. Confirm w
 
 At handoff, write a short outcome table in the ticket. Mark compute, storage, and network separately. Include the evidence and responsible owner for any open item. The application team can then see whether it is waiting for a VM operation, a disk check, or a network path investigation. This is more useful than recording only “VM deployed” when the application is still unreachable.
 
-## Common pitfalls
+:::predict The change record says a VM is running on AHV, has a data disk, and is attached to “Prod-App.” The service owner reports that the application cannot connect, while Prism shows the VM powered on. What should the administrator verify before altering compute or storage?
+Check that “Prod-App” is the intended network for this VM and that the guest has the expected network configuration. A running VM and attached disk are evidence about compute and storage objects, not proof of end-to-end connectivity. If the assignment is correct, follow the approved network and guest troubleshooting path and record the result. Avoid changing CPU or disk settings without evidence tying either resource to the symptom.
+:::
 
+```oca-lab
+{
+  "id": "nca-l-1-1b-layer-triage",
+  "title": "Trace the unreachable database VM",
+  "start": "assignment",
+  "nodes": {
+    "assignment": {
+      "prompt": "The database VM is powered on, its data disk is attached, and Prism shows the “Prod-App” network. The ticket requires “DB-Service.” What is the best first check?",
+      "choices": [
+        {
+          "label": "Compare the VM network assignment with the approved DB-Service design, then verify the guest network details.",
+          "verdict": "best",
+          "next": "evidence",
+          "outcome": "The first check targets the layer implicated by the mismatch.",
+          "explain": "The ticket and inventory name different networks. Confirm the intended assignment and guest settings before changing compute or storage."
+        },
+        {
+          "label": "Increase vCPU because the application is unreachable.",
+          "verdict": "avoid",
+          "outcome": "The proposed change has no supporting compute evidence.",
+          "explain": "Reachability does not establish CPU pressure. The explicit network-name discrepancy is the stronger lead, so preserve the current resource allocation while checking network evidence."
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "The assignment is corrected to DB-Service, but the owner still cannot connect. The VM remains powered on and its disk is attached. What should the administrator record and investigate next?",
+      "choices": [
+        {
+          "label": "Recreate the data disk because the service port is unreachable.",
+          "verdict": "avoid",
+          "outcome": "Storage recreation would not test the remaining network path.",
+          "explain": "The disk is attached and the symptom is connectivity. Recreating storage adds risk without evidence that the disk caused the reported failure."
+        },
+        {
+          "label": "Record the corrected assignment and guest address evidence, then follow the approved connectivity checks with the network and application owners.",
+          "verdict": "best",
+          "outcome": "The next investigation follows the unresolved service path.",
+          "explain": "The assignment now matches the ticket, but that alone does not prove guest configuration or application reachability. Capture results and continue at those layers."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - **Treating a powered-on VM as proof that the service is ready.** Verify disk, network, guest, and application outcomes separately.
 - **Changing the wrong layer to fix a symptom.** Use the observed evidence to select compute, storage, network, guest, or application checks.
 - **Assuming the selected network name proves end-to-end connectivity.** Check the guest and path beyond the virtual assignment.
 - **Retrying a failed task before checking partial state.** Inspect the task and current inventory first.
 - **Using a global management overview for a cluster-specific incident.** Confirm the target cluster and object identity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match AHV, AOS, and Prism to compute, storage, and management responsibilities.
 - Follow a VM request across its resource assignments and platform dependencies.
 - Distinguish VM operation status from guest and application health.
 - Use scope and evidence to select the next layer to inspect.
+:::
 
 ## Summary
 

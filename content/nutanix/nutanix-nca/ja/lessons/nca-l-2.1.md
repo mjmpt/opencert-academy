@@ -1,14 +1,42 @@
 ---
 id: nca-l-2.1
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-2.1
 lang: ja
-title: "一般的な仮想マシンタスクを実行し、結果を確認する"
-summary: "Prism で VM 作成と日常的な変更を計画し、VM の状態、リソース、アプリケーションアクセスを確認します。"
+title: 一般的な仮想マシンタスクを実行し、結果を確認する
+summary: Prism で VM 作成と日常的な変更を計画し、VM の状態、リソース、アプリケーションアクセスを確認します。
+scenario: An application team requests a test VM, then reports that a later resize did not improve response time. The administrator must review
+  the request, use the Prism management workflow, and validate both the VM configuration and the service result.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: 2026-12-18
+  expect:
+  - creating and managing virtual machines (VMs)
+  - High Availability (HA)
+  - Live Migration
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: 2026-12-18
+  expect:
+  - Prism Element is for single cluster operations
+  - Prism Central management plane
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ソフトウェア会社から、新しいビルドパイプライン用のテスト VM を依頼されました。依頼には CPU とメモリの目標値はありますが、ネットワーク、ストレージ、所有者が記載されていません。VM 作成後、ビルドチームは応答が遅いと報告し、仮想 CPU を 2 倍にするよう求めました。依頼内容を整え、Prism の管理ワークフローで変更を行い、実際のボトルネックがコンピュート容量か確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,21 +94,25 @@ Nutanix によると、AHV の高可用性機能は物理ホスト障害後に V
 
 この手順は変更理由を監査可能な形で残します。また、元の問題を大きな構成で覆い隠し、クラスター容量を余分に消費することを避けられます。
 
-## よくある誤り
+:::predict ビルド VM は 4 vCPU、メモリ 8 GB です。ビルドが遅いと報告された時間帯に CPU は継続的に高負荷ではなく、ストレージ応答は遅く、同じネットワーク上の別 VM も遅くなっています。最初の変更として VM の vCPU 割り当てを 2 倍にすべきですか？
+いいえ。観測された CPU 情報はコンピュート増強を裏付けていません。一方、ストレージ応答の遅延と別 VM にも影響があることは、共有ストレージまたはプラットフォーム経路の調査を示唆します。アプリケーション所有者と時間帯、クラスターの状況、ワークロードの証拠を確認してください。原因を証拠で特定してから範囲を限定した変更を行い、承認済みの作業後に同じビルドと指標を比較します。
+:::
 
+:::warning よくある誤り
 - **不完全な依頼で VM を作成する。** 展開前に所有者、環境、ネットワーク、ストレージ、復旧要件を確認します。
 - **表示名だけで VM を選ぶ。** 変更前に識別子とクラスターのコンテキストを確認します。
 - **ボトルネックを確認せず CPU を増やす。** コンピュート、メモリ、ストレージ、ネットワークの証拠を比較します。
 - **タスク成功をアプリケーション動作の保証とみなす。** 依頼者と接続性およびサービスを確認します。
 - **高可用性をアプリケーション復旧計画とみなす。** VM 再起動だけではアプリケーションの健全性や整合性は確認できません。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - AHV を仮想化層、Prism を管理インターフェースとして特定します。
 - VM 作成や変更に必要な計画情報を認識します。
 - リソース変更を選ぶ前にワークロードと容量の証拠を確認します。
 - 操作後に VM の状態とアプリケーション動作を検証します。
 - VM 可用性機能とアプリケーションレベルの検証を区別します。
+:::
 
 ## まとめ
 

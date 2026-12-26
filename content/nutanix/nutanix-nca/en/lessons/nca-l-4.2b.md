@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a busy shift, Prism reports alerts on several VMs and one host. Users report intermittent failures in a business application. The operator must identify what is active, determine whether alerts share a cause, and hand the case to the next shift with a clear timeline. Clearing messages to reduce dashboard noise would remove useful evidence.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,34 @@ For example, the night shift may see a host alert clear after a link returns, wh
 
 If the next operator must choose between a health check and an immediate mitigation, use the impact and evidence already collected. During active service impact, the incident lead may authorize a low-risk mitigation before the full diagnostic review. Record the pre-change alert state and task details, make one change, then repeat the same service test. Keep the investigation open until the service owner confirms recovery and any remaining alert has been assessed.
 
-## Common pitfalls
+### A shift handoff must preserve uncertainty
 
+At 02:32 the overnight operator sees an earlier storage warning cleared at 02:10 and two VM warnings still active. The service desk says errors stopped around 02:25, but the payroll owner has not tested a normal transaction. One interpretation is that the storage condition triggered the VM warnings and has now recovered. Another is that the warnings are residual signals while the application remains impaired. A third is that the VM warnings are unrelated to the reported errors. The evidence does not yet choose among them.
+
+Record the exact object, state, and timestamp for each alert. Align those with the user report, relevant tasks, and any maintenance activity. If timestamps come from different systems, state the time zones and do not infer order until they are normalized. Identify whether the VMs serve the affected application and whether the warnings share a host or storage path. An alert on an unrelated development VM should not be grouped merely because it appeared during the same shift.
+
+Acknowledgement is useful when it records that an operator reviewed an alert, but it does not resolve the underlying condition. Clearing a message for dashboard cleanliness destroys context for the next shift. If the interface exposes a supported health check, confirm the cluster and target first, then record the task outcome separately from the service result. A successful task is evidence about the checks performed, not proof that payroll is healthy.
+
+The next operator should receive a short timeline, affected service and objects, active versus cleared state, observed user impact, checks completed, and unresolved questions. Assign the application owner to run or confirm a representative transaction. Assign the platform owner to assess the active VM warnings and shared dependencies. If the transaction succeeds and the owner confirms expected behavior, document recovery while preserving any remaining alert for its own follow-up. If it fails, update the timeline with fresh evidence rather than reusing the old conclusion. This approach supports continuity without converting a plausible story into a confirmed cause.
+
+:::predict Which items belong in the shift handoff when the storage alert cleared at 02:10, VM warnings remain active at 02:32, and users say errors stopped at 02:25 but have not yet confirmed normal service?
+Record the alert objects and states with timestamps, the user report and its uncertainty, related tasks or changes, and the next validation owner. Keep the cleared storage alert in the timeline without calling it the cause, and do not close the incident until the application owner confirms recovery.
+:::
+
+:::warning Common pitfalls
 - **Sorting only by severity.** Use service impact, object scope, and event time as well.
 - **Treating each child alert as an independent outage.** Group related objects and times first.
 - **Clearing an alert before preserving its details.** Retain IDs, timestamps, state, and output.
 - **Confusing acknowledgement with repair.** Verify the underlying condition and user impact.
 - **Writing a root cause from timing alone.** Label hypotheses and identify the next test.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Prioritize alerts using impact, scope, severity, and time.
 - Correlate task and event records without assuming causation.
 - Distinguish acknowledgement, clearing, and remediation.
 - Produce a factual handoff with owners and next checks.
+:::
 
 ## Summary
 

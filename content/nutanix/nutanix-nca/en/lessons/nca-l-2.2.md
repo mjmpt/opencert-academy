@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll application is moving to a Nutanix AHV cluster. The production VM must reach an existing application network and approved services. A test VM must use a separate network so that test traffic cannot reach production systems. The administrator needs to map each VM to the intended virtual network and verify the result before the application owner begins testing.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,70 @@ The payroll production VM is attached to a virtual network, but the service owne
 
 Do not solve a reachability problem by moving the VM into a broad network without checking the security impact. If the correct network still cannot reach the service, continue tracing routing and policy rather than making an unrelated interface change.
 
-## Common pitfalls
+:::predict The production VM is assigned to the approved application network and has the expected address, but the service owner’s test to the API fails while the gateway responds; what is the best next administrative check?
+Compare the intended source, destination, and service path with routing, policy, and destination availability, using the existing approved network design. A working gateway proves only local reachability, not end-to-end application access.
+:::
 
+```oca-lab
+{
+  "id": "nca-22-prod-test-network-routing-branch",
+  "title": "Separate production and test network decisions",
+  "type": "branch",
+  "start": "prod-assignment",
+  "nodes": {
+    "prod-assignment": {
+      "prompt": "The production VM needs the approved application service. The test VM must remain isolated. The change sheet lists the production virtual network but omits the test VM assignment. What do you do before the test begins?",
+      "choices": [
+        {
+          "label": "Confirm the test network and isolation requirement with its owner, then compare both VM assignments with the approved change sheet.",
+          "verdict": "best",
+          "outcome": "Both VM attachments can be checked against named production and test requirements before validation.",
+          "explain": "The evidence identifies one approved production network and an explicit test isolation requirement, but no test attachment. Establish the missing intended target before applying a change.",
+          "next": "verify-path"
+        },
+        {
+          "label": "Attach the test VM to the production network because the production VM needs service access.",
+          "verdict": "avoid",
+          "outcome": "The test VM crosses the stated isolation boundary without an approved reason.",
+          "explain": "The production connectivity requirement applies to the production VM. It does not authorize placing the test VM on that network."
+        }
+      ]
+    },
+    "verify-path": {
+      "prompt": "After confirming the intended attachments, the production VM has its expected address and reaches its gateway, but the API check still fails. Which result closes the connectivity investigation responsibly?",
+      "choices": [
+        {
+          "label": "Treat gateway success as proof that the API path works and close the ticket.",
+          "verdict": "avoid",
+          "outcome": "The required application service remains unverified.",
+          "explain": "The recorded test proves reachability to the gateway only. The ticket requires the API service, so the destination path and service response still need review."
+        },
+        {
+          "label": "Compare the approved route and policy for the API path, and ask the service owner to confirm destination health before recording the result.",
+          "verdict": "best",
+          "outcome": "The remaining checks target the failed segment and preserve the documented isolation boundary.",
+          "explain": "Address and gateway evidence narrow the issue beyond basic guest attachment. Route, policy, and destination health are the relevant next boundaries."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a network label as a full network design.** Confirm the actual scope, addressing, routing, and policy.
 - **Changing a VM's network without coordinating with the network owner.** The virtual interface and physical path must agree.
 - **Confusing connectivity with authorization.** A working route does not mean every communication should be allowed.
 - **Using a broad network to bypass a missing route or policy.** Diagnose the path and apply the approved change.
 - **Changing several network layers at once.** Make a controlled change and preserve the original values for rollback.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret the application requirement before selecting a VM virtual network.
 - Distinguish a network attachment from addressing, routing, and security policy.
 - Recognize when shared network access and isolation require different designs.
 - Verify a network change from the VM interface through the guest and application endpoint.
+:::
 
 ## Summary
 

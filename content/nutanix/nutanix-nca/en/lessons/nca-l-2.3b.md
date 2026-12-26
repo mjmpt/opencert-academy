@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A database team reports that a volume is nearly full and asks for a larger virtual disk. The VM's configured disk size appears adequate, while the cluster storage view shows less free capacity than the application team expected. You need to determine whether the constraint is in the guest file system, the virtual disk, the storage allocation, or the cluster before making a change.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,24 @@ After the platform task completes, keep the platform and guest results separate.
 
 For shared file, object, or block requests, capture service-specific requirements and route them to the team responsible for NUS design. The VM disk workflow does not provision every storage service. Record access model, client scope, capacity, protection, and recovery requirements so the design can be reviewed against the appropriate product capabilities.
 
-## Common pitfalls
+:::predict The guest reports 98 percent use on a mount, the virtual disk has 40 GB unallocated within its configured size, and the cluster reports a capacity alert; what must be resolved before choosing a resize?
+Reconcile guest, virtual disk, and cluster evidence, then resolve the cluster capacity alert with the storage owner before any allocation change. The guest percentage alone does not establish that the cluster can safely provide more capacity.
+:::
 
+:::warning Common pitfalls
 - **Treating raw capacity as usable workload capacity.** Check the current cluster view and protection state.
 - **Resizing a virtual disk when only the guest file system needs work.** Compare all capacity boundaries first.
 - **Formatting a disk before verifying its identity and data.** Confirm the device and preservation plan.
 - **Approving a storage increase during degraded health without review.** Reassess cluster readiness and capacity.
 - **Routing every storage request through VM disk operations.** Distinguish VM storage from NUS file, object, and block services.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the AOS storage role and distinguish it from guest file system management.
 - Interpret raw, allocated, configured, and guest-visible capacity as separate measures.
 - Select the layer that needs action based on the observed capacity boundary.
 - Recognize when a request belongs to NUS rather than VM disk administration.
+:::
 
 ## Summary
 

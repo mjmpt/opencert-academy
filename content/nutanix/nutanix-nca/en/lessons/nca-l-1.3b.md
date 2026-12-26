@@ -27,9 +27,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An operations queue contains four tickets: deploy a new site, add a node to an existing cluster, apply an approved software update, and run diagnostics before a maintenance window. A new administrator sees Foundation, Prism, LCM, Move, and NCC in the runbook. Before assigning work, the lead must separate the lifecycle stage for each ticket and decide which evidence is needed between steps.
+:::
 
 ## What you need to know
 
@@ -84,20 +84,70 @@ Suppose NCC reports an issue that appears unrelated to the requested work. Recor
 
 This sequencing gives each operation a clear input and output. The operator knows what state was assessed, what action was approved, and what evidence closes the task. It also makes handoff easier because another administrator can tell whether a ticket is waiting on a health decision, a deployment, an update, or service acceptance.
 
-## Common pitfalls
+:::predict The change queue shows a blank new site, a node intended for an already operating cluster, a scoped LCM update, and a migration project. Which lifecycle distinction prevents the deployment ticket from being confused with expansion, and what should happen when a precheck result no longer reflects the current cluster?
+Treat first deployment and expansion as separate states. Foundation supports initial deployment; the existing cluster’s supported expansion workflow applies to adding capacity to that cluster. LCM owns supported update orchestration and Move supports workload migration. If the cluster changes after a precheck, refresh the relevant health or inventory evidence and reassess approval before execution.
+:::
 
+```oca-lab
+{
+  "id": "nca-l-1-3b-lifecycle-sequence",
+  "title": "Sequence deployment and maintenance work",
+  "start": "node-state",
+  "nodes": {
+    "node-state": {
+      "prompt": "One ticket is for blank nodes at a new site. Another adds a node to a running cluster. Which plan respects the different lifecycle states?",
+      "choices": [
+        {
+          "label": "Use Foundation for initial deployment at the new site and the supported Prism expansion workflow for the existing cluster.",
+          "verdict": "best",
+          "next": "stale-check",
+          "outcome": "The tools follow the state of each target.",
+          "explain": "A blank new deployment and an operating cluster expansion are different tasks. Confirm node identity and compatibility before either workflow."
+        },
+        {
+          "label": "Run Foundation against both targets because both tickets mention nodes.",
+          "verdict": "avoid",
+          "outcome": "The operating cluster task is being treated as first deployment.",
+          "explain": "The second ticket explicitly targets a running cluster. Follow its supported expansion workflow instead of selecting a tool from the shared word “node.”"
+        }
+      ]
+    },
+    "stale-check": {
+      "prompt": "NCC and LCM inventory were reviewed, then a separate approved change altered the cluster before the update window. What should happen before the update proceeds?",
+      "choices": [
+        {
+          "label": "Proceed from the old green results because the earlier check completed successfully.",
+          "verdict": "avoid",
+          "outcome": "The update decision relies on evidence for a previous state.",
+          "explain": "A completed check cannot describe changes made afterward. Recheck the current state and preserve the decision trail."
+        },
+        {
+          "label": "Refresh the relevant health checks and inventory, compare the LCM plan with approved scope, and reassess the window.",
+          "verdict": "best",
+          "outcome": "The update decision uses evidence from the current state.",
+          "explain": "The earlier evidence predates a material cluster change. Refresh it and review any changed findings or components before proceeding."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - **Using Foundation for a routine expansion without confirming node state.** Distinguish initial deployment from joining an existing cluster.
 - **Treating a check or inventory as change approval.** The owner still approves scope and timing.
 - **Using stale evidence after another operation changed the cluster.** Refresh assessments when state changes materially.
 - **Retrying a failed task without understanding partial state.** Preserve output and follow the supported recovery path.
 - **Closing a task at the tool level only.** Verify the resulting cluster, workload, or application state.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Foundation, Prism, LCM, Move, and NCC to their lifecycle roles.
 - Distinguish initial deployment from expansion of an operating cluster.
 - Sequence health review, inventory, approval, execution, and validation.
 - Recognize when to refresh evidence, stop, or escalate.
+:::
 
 ## Summary
 

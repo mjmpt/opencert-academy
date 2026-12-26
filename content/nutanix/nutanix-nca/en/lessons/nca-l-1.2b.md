@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform review combines three requests. A department needs shared file storage, developers want an approved self service VM catalog, and a database team needs a repeatable refresh process. The infrastructure manager asks you to route each request to the correct Nutanix capability and explain which team owns the work after initial deployment.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,70 @@ For the file request, avoid translating “shared storage” directly into a pro
 
 At review close, document four things for each request: product capability, confirmed entitlement, operational owner, and acceptance test. If the entitlement or design is unresolved, make it an explicit dependency. This gives procurement, platform, security, and application teams a concrete next step and avoids promising a capability that is not enabled in the target environment.
 
-## Common pitfalls
+:::predict A service review lists a file share requirement, a self service VM catalog, and a database refresh workflow. Which solution areas should own initial discovery, and what evidence keeps the routing decision from becoming a product-name guess?
+Route shared file storage discovery to Nutanix Unified Storage, catalog and cost or self service workflow discovery to the relevant Nutanix Cloud Manager capability, and repeatable database lifecycle work to Nutanix Database Service. Validate the required protocol or workflow, deployment scope, licensing, and operating owner against the customer environment. A product name alone does not confirm that a feature is licensed or configured.
+:::
 
+```oca-lab
+{
+  "id": "nca-l-1-2b-service-routing",
+  "title": "Route three platform service requests",
+  "start": "requests",
+  "nodes": {
+    "requests": {
+      "prompt": "A reviewed request specifies shared files, a self service VM catalog, and repeatable database refresh. Which routing is the strongest initial product match?",
+      "choices": [
+        {
+          "label": "Assign all three to NCI because each service uses infrastructure.",
+          "verdict": "avoid",
+          "outcome": "The broad platform label hides distinct service ownership.",
+          "explain": "NCI is core infrastructure, but the ticket asks for differentiated storage, self service, and database capabilities. Route each requirement to the relevant solution area."
+        },
+        {
+          "label": "Explore NUS for shared storage, NCM for self service workflows, and NDB for database lifecycle provisioning.",
+          "verdict": "best",
+          "next": "validate",
+          "outcome": "Each request is routed by its service capability.",
+          "explain": "The mapping follows the requested outcome. It is an initial discovery route and still needs confirmation against the deployed environment."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The environment owner confirms the product areas but has not confirmed entitlements or supported deployment scope. What belongs in the ticket before implementation is scheduled?",
+      "choices": [
+        {
+          "label": "Schedule all three implementations because the product names match the requests.",
+          "verdict": "avoid",
+          "outcome": "The plan assumes availability that has not been established.",
+          "explain": "The owner explicitly has not confirmed entitlement or scope. Resolve those facts before promising implementation dates."
+        },
+        {
+          "label": "Record the required workflow, product availability and licensing checks, supported scope, service owner, and acceptance evidence.",
+          "verdict": "best",
+          "outcome": "Discovery is complete enough to assign accountable follow-up.",
+          "explain": "Capability fit does not prove licensing or support in this environment. Record those checks and who will accept the delivered service."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
+
+:::warning Common pitfalls
 - **Selecting a product before understanding the service requirement.** Capture protocol, workflow, scale, and ownership first.
 - **Assuming adjacent products are included in every environment.** Confirm the edition, license, and deployment.
 - **Using Prism as a synonym for NCM.** Separate infrastructure management from added governance and service workflows.
 - **Closing migration when a VM boots.** Validate the application and assign steady state ownership.
 - **Treating a test database refresh as purely technical.** Confirm data approval, access, and application checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match non-NCI products to their broad operational use cases.
 - Distinguish Prism infrastructure tasks from NCM management workflows.
 - Recognize that storage, database, container, and migration requests need different requirements.
 - Identify entitlement, compatibility, and ownership questions before implementation.
+:::
 
 ## Summary
 

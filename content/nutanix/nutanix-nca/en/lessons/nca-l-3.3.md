@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An administrator receives a security maintenance ticket for a Nutanix cluster. LCM reports updates for several software components. The requestor assumes that selecting all of them and choosing update will be sufficient, but the ticket does not mention prerequisites, sequencing, health checks, or a recovery plan. You need to review the system state, select a supported plan, and verify the cluster after the maintenance window.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,25 @@ During a partial failure, preserve the task identifier, component name, stage, a
 
 After the maintenance window, validate services that exercise different parts of the stack. A VM boot check does not verify application login, storage access, or network paths. Ask the service owner to perform an agreed transaction or health check. Compare the results with the pre-change baseline and include any expected restart or alert behavior in the closure notes. If the cluster is healthy but one service fails, keep the infrastructure change and application incident linked while the fault is isolated.
 
-## Common pitfalls
+:::predict LCM inventory lists an update, but its compatibility check reports an unresolved dependency. What should the operator do before the window?
+Resolve and review the dependency, then rerun the supported pre-checks and confirm cluster health. Do not apply the update from the inventory listing alone.
+:::
 
+:::warning Common pitfalls
 - **Selecting every available update without checking scope.** Match the selected components to the approved objective.
 - **Skipping inventory or compatibility review.** Confirm current versions, prerequisites, and dependencies.
 - **Ignoring failed pre-checks.** Investigate findings and document approved exceptions before applying changes.
 - **Assuming every component update is non-disruptive.** Review release notes, restart needs, and workload impact.
 - **Retrying a failed update without diagnosis.** Preserve output and follow the supported recovery path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish inventory from the update operation.
 - Use LCM compatibility and dependency information to review an update plan.
 - Interpret pre-check and cluster health results before maintenance.
 - Monitor the update and stop when the task or cluster state differs from the plan.
 - Validate versions and workload health after the change.
+:::
 
 ## Summary
 

@@ -1,14 +1,44 @@
 ---
 id: nca-l-1.1
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-1.1
 lang: ja
-title: "Nutanix Cloud Infrastructure のコンポーネントと役割を理解する"
-summary: "NCI がコンピュート、ストレージ、ネットワーク、仮想化、管理をどのように統合するかを説明し、運用タスクに合うコンポーネントを選びます。"
+title: Nutanix Cloud Infrastructure のコンポーネントと役割を理解する
+summary: NCI がコンピュート、ストレージ、ネットワーク、仮想化、管理をどのように統合するかを説明し、運用タスクに合うコンポーネントを選びます。
+scenario: An IT team is reviewing a proposed Nutanix cluster for a new business application. The service owner asks which layer runs virtual machines,
+  which layer provides distributed storage, and where operators monitor the system. You need to describe the roles without confusing the platform
+  components with optional products.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure (NCI)
+  checked: 2026-12-18
+  expect:
+  - 'Nutanix AOS: scale-out storage technology'
+  - 'Nutanix AHV: lightweight cloud hypervisor built into NCI'
+  - 'Prism: management UI including Prism Element and Prism Central'
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: 2026-12-18
+  expect:
+  - built directly into the Nutanix Cloud Infrastructure (NCI) platform
+  - managed entirely through Nutanix Prism
+  - modern, enterprise-grade hypervisor developed by Nutanix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域物流会社が、コンピュート、ストレージ、仮想化を別々に管理する三つのシステムを置き換えます。調達チームは Nutanix Cloud Infrastructure を提案しましたが、運用チームは導入後に何を管理するのか知りたいと考えています。最初のワークロードを移行する前に、変更チケットで各プラットフォームコンポーネントの役割を整理することになりました。
+:::
 
 ## 知っておくべきこと
 
@@ -65,20 +95,24 @@ NCI には運用やライフサイクル作業を支援する機能も含まれ�
 
 変更に失敗した場合も、同じ区分で調査を続けます。どの層が失敗を報告しているかを特定し、再試行の前に関連する証拠を集めます。
 
-## よくある誤り
+:::predict データベース VM は起動して Prism に表示されていますが、所有者はサービスネットワークに接続できません。VM にはデータディスクが接続され、クラスターのダッシュボードでは容量が正常です。仮想ネットワークの割り当て問題と AHV のコンピュートまたは AOS ストレージの問題を切り分けるため、最初にどの証拠を確認しますか？
+VM に割り当てられた仮想ネットワークを確認し、承認済みのサービスネットワークと照合してから、ゲストのアドレスと関連する接続確認の結果を調べます。VM が起動しディスクが接続されていることは、基本的なコンピュートおよびストレージオブジェクトが存在する証拠ですが、ネットワーク経路が正しい証明にはなりません。ネットワーク割り当てが一致する場合は、ゲスト設定と文書化されたネットワーク確認を続けます。到達性の症状を根拠に CPU のサイズ変更やストレージ変更を行わないでください。
+:::
 
+:::warning よくある誤り
 - **Prism をハイパーバイザーと呼ぶ。** Prism は管理インターフェースです。AHV 環境では AHV がハイパーバイザーです。
 - **ローカルディスク容量をすべて未使用のワークロード容量とみなす。** 冗長性と既存の割り当てによって利用可能容量は変わります。クラスター画面と保護要件を確認します。
 - **すべての環境で製品バンドルが同じと考える。** 機能を約束する前に、ライセンスされた NCI エディションと展開設計を確認します。
 - **VM のゲスト OS だけで問題を調査する。** Prism で VM の状態と関連するクラスター健全性も確認します。
 - **更新が一覧にあるという理由だけでアップグレードを始める。** 適用前に互換性、前提条件、健全性を確認します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - AOS をソフトウェアストレージの役割、AHV をネイティブ仮想化の役割と結び付けます。
 - NCI が統合インフラストラクチャプラットフォームと呼ばれる理由を説明します。
 - Prism を管理インターフェースとして特定し、管理対象コンポーネントと区別します。
 - Insights と Life Cycle Manager の運用上の役割の違いを理解します。
+:::
 
 ## まとめ
 

@@ -1,14 +1,44 @@
 ---
 id: nca-l-1.2
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-1.2
 lang: ja
-title: "コアインフラストラクチャ以外の Nutanix ソリューションを理解する"
-summary: "インフラストラクチャ管理、データサービス、Kubernetes、移行の各ソリューションを、対応する運用上の課題と関連付けます。"
+title: コアインフラストラクチャ以外の Nutanix ソリューションを理解する
+summary: インフラストラクチャ管理、データサービス、Kubernetes、移行の各ソリューションを、対応する運用上の課題と関連付けます。
+scenario: An infrastructure manager receives requests for cost reporting, database provisioning, and migration from another hypervisor. The team
+  needs to identify which Nutanix solution addresses each request and which work remains part of core infrastructure operations.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/cloud-platform
+  title: Nutanix Cloud Platform
+  checked: 2026-12-18
+  expect:
+  - Nutanix Cloud Manager (NCM)
+  - Nutanix Unified Storage (NUS)
+  - Nutanix Database Service (NDB)
+- url: https://www.nutanix.com/library/datasheets/ncm
+  title: Nutanix Cloud Manager (NCM)
+  checked: 2026-12-18
+  expect:
+  - Intelligent Operations
+  - Self-Service
+  - Cost Governance
+  - Security Central
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療機関が Nutanix 環境を拡張し、複数の運用依頼を検討しています。財務部門はコスト配賦を必要とし、データベースチームは再現可能なデータベースのプロビジョニングを希望し、アプリケーション所有者は別のハイパーバイザーから VM を移行する必要があります。インフラストラクチャ管理者は作業を割り当てる前に、各依頼に適した Nutanix ソリューションを整理するよう求めました。
+:::
 
 ## 知っておくべきこと
 
@@ -61,20 +91,24 @@ Nutanix Move は、対応するソースと移行先の間でワークロード�
 
 この手順は、一度だけ行うプラットフォーム移行と、継続的なサービス管理を分けます。引き継ぎも明確になります。移行した VM が起動しただけでは移行成功とは言えません。アプリケーション所有者がサービスを検証し、運用担当者は監視、変更、復旧の方法を理解する必要があります。
 
-## よくある誤り
+:::predict 財務部門は部門別の showback を求め、データベースチームは再現可能なデータベースプロビジョニングを依頼し、アプリケーション所有者は別のハイパーバイザーから VM を移行したいと考えています。それぞれの依頼に最も合う製品機能は何ですか。また、実装担当を割り当てる前に何を確認する必要がありますか？
+コストガバナンスと showback は該当する Nutanix Cloud Manager 機能へ、データベースのライフサイクルプロビジョニングは Nutanix Database Service へ、ワークロード移行は Nutanix Move へ振り分けます。そのうえで、実環境における製品の利用可否、ライセンス、対応する移行元と移行先、責任を持つサービス所有者を確認します。製品機能との適合は有力な作業領域を示しますが、利用権、互換性、アプリケーション受け入れを確定するものではありません。
+:::
 
+:::warning よくある誤り
 - **すべての Nutanix 製品を NCI の中核コンポーネントとみなす。** ツールを説明された機能に対応付け、エディションとライセンスを確認します。
 - **ワークロード要件よりもブランド名で製品を選ぶ。** ファイル、オブジェクト、ブロック、データベース、VM、コンテナーの要件を該当するソリューションに合わせます。
 - **NCM を Prism と同じ意味で使う。** Prism は管理インターフェースです。NCM は運用、セルフサービス、コスト、ガバナンスの機能を追加します。
 - **移行で運用作業が終わると考える。** 移行後にアプリケーションを検証し、定常運用の責任者を割り当てます。
 - **すべての Kubernetes 依頼を VM の依頼と考える。** ワークロードにコンテナーオーケストレーションが必要か、どのチームが管理するか確認します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - NCM、NUS、NDB、NKP、Nutanix Move のユースケースを認識します。
 - 管理、ストレージ、データベース、Kubernetes、移行の役割を区別します。
 - バンドル内容を決めつけず、具体的な運用依頼に製品機能を対応付けます。
 - 別途ライセンス、リリース、互換性の文書を確認すべき状況を特定します。
+:::
 
 ## まとめ
 

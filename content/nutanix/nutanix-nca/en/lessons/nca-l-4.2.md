@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application team reports intermittent latency, while Prism shows alerts on several cluster objects. Some alerts are active and others have cleared. Your task is to determine whether the events share a cause, identify the affected scope, and give the application owner a useful update without prematurely changing infrastructure.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,80 @@ When alerts are noisy, group them by object and time rather than resolving them 
 
 If the event history is incomplete, record that limitation. Ask the relevant owner for application logs, network observations, or change records. Preserve exact timestamps and object names so teams can compare evidence. Escalate with the cluster identity, release, symptoms, alert details, timeline, checks performed, and any collected diagnostic output. This makes the case actionable without asserting a cause that has not been demonstrated.
 
-## Common pitfalls
+### Resolve a timeline with competing alerts
 
+In this case the service desk reports slow payroll screens from 09:14 to 09:26 UTC. Prism shows a host condition beginning at 09:11 and three affected VMs on that host. A storage warning cleared at 08:40. An unrelated test VM has a higher-severity alert at 09:16. Severity alone cannot rank causality. The host timing and shared placement make it the strongest initial lead, while the storage warning and test alert remain alternatives to test.
+
+Build one timeline using a common time zone. Preserve the service desk's report, alert state, affected object, start time, and any associated task. Check whether each payroll VM was actually on the flagged host during the interval. If placement changed at 09:10, that task becomes relevant, but sequence alone still does not prove that the move caused latency. Compare an unaffected VM on the same host and an affected service peer on another host. This separates a host-wide pattern from an application or user-path issue.
+
+One explanation is shared host pressure because the affected VMs overlap on that host. A second is a storage condition because a storage warning occurred earlier. A third is an application-side delay because payroll may have a common database or external dependency. Resolve these by looking for overlap in object, duration, and independent measurements. If the host alert remains active and same-host workloads show matching symptoms while the peer elsewhere does not, escalate the host evidence to the platform owner. If only payroll is affected across hosts, hand the application timing and dependency data to its owner. Do not clear alerts to make the view tidy.
+
+Acknowledgement records review, not repair. If a health check is available from the alert view, verify the cluster and scope before running it, then record the task result. A successful check can narrow the investigation but cannot confirm that users recovered. Keep the incident open until the service owner validates recovery or the next owner accepts the investigation. The update should distinguish the confirmed timeline from the current hypothesis and name the next observation needed.
+
+:::predict At 09:14 UTC, three payroll VMs report latency; a host alert began at 09:11, while a storage warning cleared at 08:40. Which evidence should guide the first escalation?
+Correlate the three VM symptoms with the host alert over the same UTC interval and verify whether the VMs share that host. Keep the earlier cleared storage warning as a competing lead, but do not treat it as the current cause without matching object and timing evidence.
+:::
+
+```oca-lab
+{
+  "id": "nca42-payroll-alert-triage",
+  "title": "Triage the payroll latency timeline",
+  "type": "branch",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Three payroll VMs report latency from 09:14 to 09:26 UTC. A host alert began at 09:11 UTC and the VMs share that host. What is the next safe evidence check?",
+      "choices": [
+        {
+          "label": "Compare same-host and peer workload timelines, then correlate the active host alert",
+          "verdict": "best",
+          "outcome": "A shared-host hypothesis is testable",
+          "explain": "The placement and overlapping times make a same-host comparison directly relevant while preserving the application peer as a control.",
+          "next": "route"
+        },
+        {
+          "label": "Close the incident because the storage warning cleared at 08:40 UTC",
+          "verdict": "avoid",
+          "outcome": "The current user impact remains unexplained",
+          "explain": "The earlier cleared storage warning neither matches the host alert time nor confirms payroll recovery."
+        }
+      ]
+    },
+    "route": {
+      "prompt": "The affected VMs share the flagged host, an unaffected peer on another host stayed normal, and the host alert is still active. What should the handoff say?",
+      "choices": [
+        {
+          "label": "Report the overlap and escalate the host evidence to the platform owner, with recovery still pending",
+          "verdict": "best",
+          "outcome": "The evidence is routed with its limits",
+          "explain": "The comparison supports a shared-host lead, while the service owner still needs to confirm recovery."
+        },
+        {
+          "label": "State that the alert proves root cause and mark the service restored",
+          "verdict": "avoid",
+          "outcome": "The record overstates what was observed",
+          "explain": "A matching pattern supports escalation but does not prove causation or user recovery."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a cleared alert as proof the incident is over.** Confirm current service behavior with the owner.
 - **Assuming the highest severity alert caused the symptom.** Correlate object, time, and workload evidence.
 - **Ignoring time zones and clock differences.** Normalize timestamps before building the event sequence.
 - **Changing configuration before documenting the baseline.** Gather evidence first unless immediate mitigation is required.
 - **Closing alerts without checking the condition.** Follow the supported alert workflow and verify recovery.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read alert state, severity, object, time, and details.
 - Use events and tasks to build a useful sequence around a reported symptom.
 - Distinguish an observed symptom from a platform alert and a confirmed cause.
 - Choose a targeted health check or escalation based on evidence.
+:::
 
 ## Summary
 

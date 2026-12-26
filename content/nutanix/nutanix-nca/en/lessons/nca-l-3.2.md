@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A datacenter technician needs to replace a failed network adapter in one AHV host. The cluster also runs a payroll application and several internal services. Before the technician starts work, you must determine whether workloads can run on the remaining hosts, confirm cluster health, and coordinate the work with the maintenance window. After the adapter is replaced, you need to verify the node and the applications that depend on it.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,24 @@ If a port remains down after the adapter replacement, avoid changing several bon
 
 The host should return to normal service only after the hardware work is complete and the change owner agrees that the next step is safe. Once the host resumes scheduling, validate representative VMs on that host and confirm no new alerts appeared. Keep an exception list for any workload that remained powered off or moved to another host. Its application owner should confirm when it is back in service.
 
-## Common pitfalls
+:::predict A host is ready for hardware work, but one VM is marked non-migratable and the remaining hosts lack its required headroom. Should maintenance begin?
+No. Resolve the VM placement or maintenance plan and confirm capacity before taking the host out of service. Proceed only when the supported workflow and workload impact are understood.
+:::
 
+:::warning Common pitfalls
 - **Starting hardware work before checking cluster health.** A second failure during degraded operation can increase service impact.
 - **Assuming every VM will migrate automatically.** Review placement limits and exceptions first.
 - **Forgetting network dependencies during adapter replacement.** Verify interface mapping, cabling, switch configuration, and link state.
 - **Treating a completed maintenance task as application validation.** Confirm the affected services with their owners.
 - **Forcing the node offline when the maintenance workflow fails.** Diagnose the blocking condition and follow the approved procedure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify cluster health, capacity, and workload placement checks before a hardware task.
 - Recognize that live migration and high availability support maintenance but do not replace validation.
 - Coordinate component replacement with the physical network and hardware support teams.
 - Verify the node and workloads after maintenance, and stop if the host has not entered the expected state.
+:::
 
 ## Summary
 

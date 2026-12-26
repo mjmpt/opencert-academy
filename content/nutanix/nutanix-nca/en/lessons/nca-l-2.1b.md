@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An application owner requests more memory and a new data disk for a reporting VM. The ticket gives a deadline but does not state the current guest memory use, disk size, storage location, or maintenance impact. You need to make the request specific, check the target cluster, apply the supported VM changes, and confirm the application can use the result.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,24 @@ For a temporary clone, use a separate ticket section for identity and access che
 
 At closure, compare the requested and actual configuration and note any difference. Attach the task outcome, guest confirmation, application test, and follow-up owner. If the application test fails, keep the change open or link an incident. A completed VM task is evidence that the platform operation completed, not proof that the service requirement was met.
 
-## Common pitfalls
+:::predict The VM change ticket requests 8 GB more memory and a new 200 GB data disk, but its evidence shows guest memory pressure only during month-end reporting and no disk alert; what should you confirm before changing either resource?
+Confirm the owner’s expected workload outcome and review VM and cluster state, guest disk use, and capacity separately. The memory symptom does not establish a disk need, and the requested disk does not prove a storage constraint.
+:::
 
+:::warning Common pitfalls
 - **Approving a resource increase without a measurable reason.** Record the symptom and acceptance test first.
 - **Confusing a virtual disk with guest usable space.** Verify the device and guest file system separately.
 - **Applying more than the ticket authorizes.** Keep memory, disk, clone, and network changes distinct.
 - **Assuming a clone is safe to run on the production network.** Review identity, access, and data handling.
 - **Closing after the Prism task succeeds.** Confirm the guest and application outcomes with their owners.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe VM tasks by the object and desired outcome, not vague ticket wording.
 - Check VM identity, cluster state, capacity, and current tasks before editing.
 - Distinguish platform disk assignment from guest use of that disk.
 - Validate guest and application behavior after a VM change.
+:::
 
 ## Summary
 

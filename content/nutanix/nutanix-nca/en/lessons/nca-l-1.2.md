@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare provider is expanding a Nutanix environment and reviewing several operational requests. The finance group needs cost allocation, a database team wants repeatable database provisioning, and an application owner needs to move VMs from a different platform. The infrastructure manager asks you to map each request to the right Nutanix solution before assigning implementation work.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,24 @@ Suppose the provider has a project to migrate an application and then offer it t
 
 This process separates a one-time platform transition from recurring service management. It also makes handoff explicit. Migration success is not only the moment a VM boots. The application owner must validate the service, and operations must know how it will be monitored, changed, and recovered.
 
-## Common pitfalls
+:::predict Finance requests showback by department, a database team requests repeatable database provisioning, and an application owner asks to migrate VMs from another hypervisor. Which product capability best matches each request, and what must still be confirmed before assigning implementation?
+Route cost governance and showback to the relevant Nutanix Cloud Manager capability, database lifecycle provisioning to Nutanix Database Service, and workload migration to Nutanix Move. Then confirm product availability, licensing, supported source and destination, and the accountable service owner in the actual environment. Product fit identifies a likely workstream; it does not establish entitlement, compatibility, or application acceptance.
+:::
 
+:::warning Common pitfalls
 - **Treating all Nutanix products as core NCI components.** Map each tool to the stated capability and verify edition and licensing details.
 - **Choosing a product by brand name instead of workload need.** Match file, object, block, database, VM, or container requirements to the relevant solution.
 - **Using NCM as a synonym for Prism.** Prism is the management interface. NCM adds capabilities for operations, self-service, costs, and governance.
 - **Assuming migration ends the operational work.** Validate the application and assign steady-state ownership after the move.
 - **Assuming every Kubernetes request is a VM request.** Confirm whether the workload needs a container orchestration platform and which team manages it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize the use cases for NCM, NUS, NDB, NKP, and Nutanix Move.
 - Distinguish management, storage, database, Kubernetes, and migration roles.
 - Match a concrete operational request to a product capability without assuming bundle details.
 - Identify when separate licensing, release, or compatibility documentation must be checked.
+:::
 
 ## Summary
 

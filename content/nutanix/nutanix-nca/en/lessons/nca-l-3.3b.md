@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An LCM update fails while applying a component package. The maintenance window is nearly over, and the application owner asks whether the team should retry before users return. The task view shows an error but does not make it clear whether the component changed. You need to establish the actual state, understand the recovery options, and choose a safe stopping point.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,70 @@ After the final state is stable, update the change record with the failed task a
 
 If the maintenance window ends while support is reviewing the output, define who owns the cluster state until the next window. Record whether workloads remain available, whether alerts need active monitoring, and which actions are prohibited before recovery is complete. Inform the application owner about any service limitation. This interim state is part of the change, not an informal pause. The next operator should receive the task output, current inventory, and explicit restart criteria.
 
-## Common pitfalls
+:::predict An LCM task failed during a component action, and a fresh inventory shows one version changed from the original plan. Is retrying the same task justified?
+No. Preserve the task output, compare actual versions with the plan, and follow recovery guidance for the partial state. Retry only after confirming the supported next step.
+:::
 
+```oca-lab
+{
+  "id": "nca-l-3.3b-branch",
+  "type": "branch",
+  "title": "Recover from the interrupted update",
+  "start": "state",
+  "nodes": {
+    "state": {
+      "prompt": "The update failed during a component action. Fresh inventory shows one component at the target version and another unchanged. What is the next step?",
+      "choices": [
+        {
+          "label": "Retry the original update immediately because one component is unchanged.",
+          "verdict": "avoid",
+          "outcome": "Pause and correct the decision.",
+          "explain": "A blind retry ignores the changed component state and may use an invalid sequence."
+        },
+        {
+          "label": "Preserve task output, review dependencies, and follow recovery guidance for the actual mixed state.",
+          "verdict": "best",
+          "outcome": "Proceed to evidence review.",
+          "explain": "The operation partially changed the system, so the original plan may be stale. Recovery must use current evidence.",
+          "next": "window"
+        }
+      ]
+    },
+    "window": {
+      "prompt": "Inventory is current, but the supported recovery procedure cannot finish with post-checks before the window closes. What should happen?",
+      "choices": [
+        {
+          "label": "Continue the update and omit post-checks to meet the window.",
+          "verdict": "avoid",
+          "outcome": "Pause and correct the decision.",
+          "explain": "Without validation, the team cannot establish a safe final state or service impact."
+        },
+        {
+          "label": "Stop at a safe state, document versions and alerts, assign monitoring, and schedule the remaining work.",
+          "verdict": "best",
+          "outcome": "Proceed to evidence review.",
+          "explain": "The time limit does not remove the need for supported recovery and validation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming a failed task made no changes.** Compare a fresh inventory with the original plan.
 - **Retrying before identifying the failure stage.** Read the task output and recovery guidance first.
 - **Using stale inventory after a partial operation.** Refresh versions and dependencies.
 - **Continuing because the maintenance window is almost over.** Stop if safe recovery and validation cannot finish.
 - **Overwriting the failed task record after recovery.** Preserve both failure and final outcome in the change history.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish task status from actual installed component state.
 - Use a fresh inventory to check versions after an interrupted update.
 - Review dependencies and recovery guidance before retrying.
 - Stop or escalate when the state is uncertain or the window cannot support safe validation.
+:::
 
 ## Summary
 

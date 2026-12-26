@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A database team reports that a VM is running out of disk space. At the same time, a media group asks for a shared archive that can be accessed by several applications. The requests both mention storage, but they describe different access patterns. Before changing capacity, you need to confirm the workload interface, review available capacity and data protection needs, and assign each request to the right storage service.
+:::
 
 ## What you need to know
 
@@ -76,21 +76,71 @@ The database team requests an additional 200 GB for its service. You first deter
 
 For the media archive request, do not add another VM disk by default. Confirm whether the applications need file sharing, object API access, or block storage. Choose the supported service and document access controls and recovery expectations before provisioning it.
 
-## Common pitfalls
+:::predict A database VM reports a full mount while its configured virtual disk still has unused capacity, and a separate team asks for shared archive access from four hosts; which two storage paths should be investigated?
+Check the guest file system and its capacity visibility for the database, and assess a file service for the shared archive requirement. A VM disk resize does not directly create a shared file service.
+:::
 
+```oca-lab
+{
+  "id": "nca-23-database-and-archive-service-branch",
+  "title": "Route database capacity and shared archive requests",
+  "type": "branch",
+  "start": "identify-interface",
+  "nodes": {
+    "identify-interface": {
+      "prompt": "The database owner reports a full guest mount while the virtual disk has unused configured capacity. A media team separately needs the same archive files from four hosts. What is the correct first split?",
+      "choices": [
+        {
+          "label": "Check the database guest file system and its capacity visibility; assess a file service for the archive’s multi-host access pattern.",
+          "verdict": "best",
+          "outcome": "The two tickets are routed by their actual access and capacity boundaries.",
+          "explain": "The database evidence points to a guest mount despite remaining virtual disk capacity. Four hosts sharing files calls for a shared file access design, not an individual VM disk.",
+          "next": "capacity-review"
+        },
+        {
+          "label": "Resize the database disk and attach a separate virtual disk to each archive host.",
+          "verdict": "avoid",
+          "outcome": "The proposed changes skip the guest evidence and create separate archive copies or administration points.",
+          "explain": "Unused configured capacity means the database disk size alone is not yet shown as the limit. Individual disks do not provide the requested shared file namespace."
+        }
+      ]
+    },
+    "capacity-review": {
+      "prompt": "The guest owner confirms the mount has not been extended to use the available disk capacity. The cluster view also shows a storage health alert. What is the safe next sequence?",
+      "choices": [
+        {
+          "label": "Extend the guest mount immediately because the virtual disk has unused configured capacity.",
+          "verdict": "avoid",
+          "outcome": "The storage health alert remains unresolved while the guest is changed.",
+          "explain": "The guest file system is a plausible boundary, but a platform health alert needs review before an operation that depends on cluster storage readiness."
+        },
+        {
+          "label": "Have the storage owner assess the cluster alert, confirm the platform is healthy, then schedule the approved guest file system expansion and validate the mount.",
+          "verdict": "best",
+          "outcome": "The platform condition is addressed before the guest change, with a specific post-change check.",
+          "explain": "The evidence distinguishes unused virtual disk capacity from guest-visible capacity and introduces a separate cluster warning. Resolve the warning, then verify the mount reports the expected usable space."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a VM disk, file share, and object bucket as the same thing.** Identify the application interface and protocol first.
 - **Expanding capacity before identifying the full layer.** Check the guest, database, storage service, and cluster views.
 - **Treating a snapshot as a full backup plan.** Confirm retention, recovery location, and the tested restore process.
 - **Assuming the requested protocol is supported in every deployed edition.** Verify the current product, license, and release scope.
 - **Closing a capacity ticket when the console change completes.** Confirm the guest and application can use the new capacity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish block, file, and object access patterns.
 - Recognize AOS as the core software storage layer and NUS as a unified storage service.
 - Diagnose which storage layer is under pressure before changing capacity.
 - Separate capacity expansion from performance, access, and protection requirements.
 - Verify the application after a storage operation.
+:::
 
 ## Summary
 

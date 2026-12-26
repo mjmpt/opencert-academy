@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A systems team has four tickets for a Nutanix environment: configure newly delivered nodes, assess a software update, migrate a group of VMs, and check cluster health before a maintenance window. A new administrator sees several tools in the runbook and asks which one applies to each ticket. The senior operator needs a clear task map before any changes are made.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,24 @@ For a planned maintenance window, use a sequence that preserves evidence and sep
 
 If the ticket instead concerns migration, use Move's preparation and validation flow, then schedule the cutover. If the task is initial cluster deployment, follow Foundation documentation. This routing prevents a common mistake: choosing a tool by familiarity instead of by the lifecycle operation required.
 
-## Common pitfalls
+:::predict A ticket covers newly delivered nodes, an approved software update, VMs moving from another platform, and a health review before maintenance. Which tool should be matched to each lifecycle task, and what evidence must be refreshed if the cluster changes after the review?
+Use Foundation or Foundation Central for initial deployment, LCM for supported software and firmware updates, Nutanix Move for workload migration, and NCC for cluster health diagnostics. If expansion, migration, or another change alters the environment after the health review, refresh the evidence relevant to the next operation. A completed check describes the observed state and selected checks, not a guarantee about a later state.
+:::
 
+:::warning Common pitfalls
 - **Using Foundation to add a node to a running cluster.** Use the documented Prism expansion workflow for an existing cluster.
 - **Applying every update shown by LCM immediately.** Check compatibility, dependencies, health, and the approved maintenance plan.
 - **Treating an NCC pass as a complete readiness guarantee.** Read the checks that ran and review their warnings and limitations.
 - **Assuming Move validates the business application.** The application owner must validate service behavior and approve cutover.
 - **Skipping post-change checks.** Compare VM state, alerts, health, and application access with the change plan.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Foundation to initial deployment, LCM to upgrades, Move to migration, and NCC to health checks.
 - Distinguish initial deployment from expansion of an existing cluster.
 - Explain why LCM inventory, compatibility checks, and upgrade planning precede applying changes.
 - Interpret health-check output as operational evidence that requires review.
+:::
 
 ## Summary
 

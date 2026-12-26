@@ -1,14 +1,42 @@
 ---
 id: nca-l-2.4
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-2.4
 lang: ja
-title: "Nutanix ライセンスを確認、適用、回収する"
-summary: "ライセンス対象製品とクラスター範囲を確認し、適切なライセンスを適用して、クラスター廃止前にライセンスを回収します。"
+title: Nutanix ライセンスを確認、適用、回収する
+summary: ライセンス対象製品とクラスター範囲を確認し、適切なライセンスを適用して、クラスター廃止前にライセンスを回収します。
+scenario: An infrastructure team is adding capacity to one cluster and decommissioning another. The administrator must confirm license coverage
+  and tier, apply licenses to the correct management scope, and return unused licenses before destroying the old cluster.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure (NCI)
+  checked: 2026-12-18
+  expect:
+  - NCI editions are determined at the cluster level
+  - All SKUs deliver term licenses
+  - Licenses must be renewed for continued access to software and support
+- url: https://www.nutanix.com/go/customer-checklist
+  title: Nutanix Customer Checklist
+  checked: 2026-12-18
+  expect:
+  - To license an Acropolis cluster
+  - To license Prism Central add-ons
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある会社は本番クラスターにノードを追加し、遠隔拠点の小規模クラスターを廃止します。変更チケットでは、新しい容量が適切なライセンスでカバーされることと、削除するクラスターから未使用ライセンスを戻すことを求めています。チームには Prism Central のアドオンもあります。範囲を確認せずにすべてのライセンスを同じ場所で処理すると、製品が未ライセンスになったり、クラスターと利用権が一致しなくなったりする可能性があります。
+:::
 
 ## 知っておくべきこと
 
@@ -60,21 +88,71 @@ VM を本番環境へ移行した後、遠隔拠点のクラスターを削除�
 
 この順序にすれば、ライセンスを戻す前にクラスターの管理インターフェースへアクセスできなくなることを避けられます。また、インフラ変更をきっかけとするライセンス作業を同じ変更記録で管理できます。
 
-## よくある誤り
+:::predict 本番クラスタの拡張は、製品名が正しいライセンス記録でカバーされているように見えます。しかし、管理画面ではその記録がPrism Centralアドオンとして表示され、旧クラスタでは復旧ワークロードがまだ稼働しています。管理者はどうすべきですか？
+拡張対象クラスタについて、正しい管理範囲でクラスタレベルの権利を確認します。サービス責任者が廃止依存関係の解消を確認するまで、旧クラスタのライセンス回収を保留します。
+:::
 
+```oca-lab
+{
+  "id": "nca-24-expansion-and-cluster-retirement-branch",
+  "title": "拡張と廃止の前に利用権を照合する",
+  "type": "branch",
+  "start": "scope-check",
+  "nodes": {
+    "scope-check": {
+      "prompt": "本番クラスターにノードを追加します。該当する唯一の製品記録は Prism Central のアドオン画面に表示されていますが、依頼されているのはクラスターのライセンス範囲です。範囲に関する証拠をどう確認しますか？",
+      "choices": [
+        {
+          "label": "製品名が一致するため、表示中の記録をクラスターに適用する。",
+          "verdict": "avoid",
+          "outcome": "証拠上アドオン画面の範囲にある記録を使って割り当てることになります。",
+          "explain": "製品名が一致しても、その利用権がこのクラスターに有効とは限りません。適用前に製品と管理範囲を確認します。"
+        },
+        {
+          "label": "文書化されたクラスターライセンス手順でクラスターの利用権を確認し、Prism Central ではアドオンを個別に確認する。",
+          "verdict": "best",
+          "outcome": "クラスターの適用範囲とアドオンの状態を、別々のライセンス情報として照合できます。",
+          "explain": "チケットではクラスターの適用範囲が求められていますが、記録は明示的にアドオン画面に表示されています。それぞれの項目で対応する範囲を個別に確認します。",
+          "next": "retirement-order"
+        }
+      ]
+    },
+    "retirement-order": {
+      "prompt": "遠隔クラスターは廃止予定ですが、復旧ワークロードについてサービス担当者の受け入れ確認がまだありません。該当するライセンスはいつ回収しますか？",
+      "choices": [
+        {
+          "label": "ワークロードと復旧の依存関係が解消済みと確認されてから、クラスターを破棄する前に、現行の回収手順に従ってインベントリを確認する。",
+          "verdict": "best",
+          "outcome": "サービス依存関係を解消した後、クラスターを管理できる間に利用権を回収できます。",
+          "explain": "担当者の受け入れ確認が未完了であることは、廃止準備が整っていない証拠です。依存関係の解消後、管理対象を破棄する前に回収します。"
+        },
+        {
+          "label": "廃止チケットが承認済みなので、今すぐ回収する。",
+          "verdict": "avoid",
+          "outcome": "復旧ワークロードの担当者引き継ぎが未解決のままです。",
+          "explain": "計画の承認は、廃止に関わる各依存関係が解消した証拠にはなりません。復旧サービスが受け入れられ、回収手順が承認されるまで、既存の割り当てを維持します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - **クラスターライセンスを Prism Central アドオンの範囲に適用する。** 利用権の対象製品と管理インスタンスを確認します。
 - **契約期間や容量を無視する。** エディション名だけでなく更新状態とクラスター容量も確認します。
 - **ライセンス回収前にクラスターを破棄する。** 管理可能な状態で該当利用権を戻します。
 - **UI 操作の成功だけで正しい割り当てと判断する。** 製品、エディション、状態、容量を確認します。
 - **ライセンス状態を機能利用準備と混同する。** ライセンス機能を使う前に前提条件と構成も確認します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - ライセンス作業の対象製品、ライセンス範囲、管理インターフェースを特定します。
 - NCI エディションがクラスター単位で適用され、ライセンス期間を有効に保つ必要があると理解します。
 - ライセンスの適用、確認、再調整、回収が必要な場面を認識します。
 - クラスター廃止の手順では、破棄より前にライセンスを回収します。
 - 各操作後に利用権の状態を検証します。
+:::
 
 ## まとめ
 

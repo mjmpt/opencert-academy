@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A datacenter team plans to replace a failed storage controller and a network cable during one maintenance window. The host still runs workloads, and the cluster has an unresolved warning. The technician says both tasks are short. You must decide whether the work can be combined, prepare workload movement, coordinate physical access, and define the evidence required before the host returns to service.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,70 @@ At handoff, reconcile platform tasks and the facility work order. Note replaced 
 
 If physical work must stop unexpectedly, record the exact stopping point and whether any cable or component was left disconnected. Keep the host in the supported state required by the vendor procedure. Do not return it to scheduling just to clear a maintenance indicator. Contact the change owner and support contact, then decide whether workloads remain on other hosts or whether an approved recovery action is needed. A precise partial-work record prevents the next technician from assuming the chassis is untouched.
 
-## Common pitfalls
+:::predict A repair is complete, but the cluster still reports a health finding and the replaced component is not confirmed in inventory. Can the node return to service?
+Not yet. Verify the physical component and current platform state, then resolve or assess the health finding. Return the node only after the required checks pass.
+:::
 
+```oca-lab
+{
+  "id": "nca-l-3.2b-branch",
+  "type": "branch",
+  "title": "Decide whether a repaired node can return",
+  "start": "readiness",
+  "nodes": {
+    "readiness": {
+      "prompt": "A host repair is complete. Prism shows an active task, a health finding remains, and the replacement part is not confirmed in the record. What should the operator do?",
+      "choices": [
+        {
+          "label": "Keep the host out of service, verify the part and task state, and assess the finding against the repair plan.",
+          "verdict": "best",
+          "outcome": "Proceed to evidence review.",
+          "explain": "The evidence does not yet establish a known, healthy post-repair state. Verify physical and platform state before service return.",
+          "next": "return"
+        },
+        {
+          "label": "Return the host to service because the physical repair is finished.",
+          "verdict": "avoid",
+          "outcome": "Pause and correct the decision.",
+          "explain": "Physical completion alone does not confirm component identity, cluster health, or safe workload placement."
+        }
+      ]
+    },
+    "return": {
+      "prompt": "The component is verified, the task is complete, and relevant health checks pass. What closes the work safely?",
+      "choices": [
+        {
+          "label": "Close the ticket using the vendor part number as the only evidence.",
+          "verdict": "avoid",
+          "outcome": "Pause and correct the decision.",
+          "explain": "A part record does not show cluster health, inventory state, or workload behavior."
+        },
+        {
+          "label": "Compare inventory and cluster state with the plan, then validate workload behavior before closure.",
+          "verdict": "best",
+          "outcome": "Proceed to evidence review.",
+          "explain": "Post-change verification confirms the repair and service outcome against expected state."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Combining repairs without isolating their effects.** Sequence actions and checks separately.
 - **Proceeding while an unresolved finding may reduce resilience.** Assess it or defer the window.
 - **Disconnecting components before host maintenance is confirmed.** Wait for the supported transition.
 - **Changing multiple links to recover one path.** Compare physical mapping and approved network design first.
 - **Returning the host based only on an online status.** Validate paths, workloads, alerts, and service owner results.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assess cluster capacity and current resilience before physical service.
 - Coordinate maintenance state with component replacement and external teams.
 - Verify storage, network, host, and workload state separately after repair.
 - Preserve task and work order evidence for the maintenance record.
+:::
 
 ## Summary
 

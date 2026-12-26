@@ -27,9 +27,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A production cluster has a recurring service issue. The operations team has a short description but no cluster identifier, timeline, or diagnostic output. You need to collect useful evidence, protect sensitive information, and open or update a support case that explains what the team has already checked.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,59 @@ Before a handoff, check that the case narrative and collected data describe the 
 
 If diagnostics include information your organization classifies as sensitive, consult the designated data owner before transfer. Use approved encryption and access controls. Never add passwords or secrets to the narrative. If a case requires remote access or a support session, follow the organization's access approval and monitoring process.
 
-## Common pitfalls
+### Make the evidence match the outage
 
+The incident record says users lost access to a service backed by Cluster B between 13:12 and 13:18 UTC. The operator finds a successful log collection task from Cluster A covering 13:00 to 13:20. A second possible explanation is that the cluster label in the ticket is wrong. A third is that the service failed in the guest or an upstream dependency while the platform remained healthy. Do not send the existing bundle simply because its time range overlaps. Confirm the production cluster identity with the service owner and compare it with the console, ticket, and support entitlement record.
+
+Once the target is confirmed, describe the symptom in operational terms: affected service and users, expected behavior, observed result, onset, duration, recurrence, and current status. Include relevant software versions and recent changes when available. Preserve observations separately from theories. “Connection attempts failed for six minutes” is a reportable observation when supported by service monitoring. “The cluster caused the outage” is not established by that observation.
+
+Choose diagnostics that match the issue and follow the current vendor collection procedure. State the cluster, affected nodes or objects, requested time interval, task identifier, and collection result. Include enough lead-in to examine the event without expanding scope unnecessarily. If support needs a broader bundle, document who requested it and why. Diagnostic material can contain sensitive operational details, so use the authenticated support workflow, limit access, and follow retention requirements. Do not paste raw bundles into ordinary chat or attach them to a broadly visible ticket.
+
+There are three separate outcomes: the platform generated the collection, the operator obtained the file, and the approved support channel accepted the upload. Track each stage. A task marked successful does not prove that the file downloaded completely or reached the case. If collection fails, report the failure and preserve the task details rather than silently retrying with a different target. When support replies, attach the request and expected next action to the internal incident. The application owner still validates recovery independently of case progress.
+
+:::predict A support bundle task completed successfully for Cluster A from 13:00 to 13:20, but the outage affected Cluster B from 13:12 to 13:18. What should the administrator do before telling support the evidence is ready?
+Verify Cluster B identity and the incident interval, collect or request diagnostics for the affected cluster and relevant scope using the supported procedure, and track collection, download, and authenticated transfer separately. A successful task for Cluster A is not evidence for Cluster B.
+:::
+
+```oca-lab
+{
+  "id": "nca43-support-bundle-scope",
+  "title": "Prepare a support case evidence handoff",
+  "type": "branch",
+  "start": "target",
+  "nodes": {
+    "target": {
+      "prompt": "The outage affected Cluster B from 13:12 to 13:18 UTC, but a successful collection task covers Cluster A from 13:00 to 13:20. What is the next action?",
+      "choices": [
+        {"label": "Confirm Cluster B with the service owner, then collect diagnostics for its affected scope and interval", "verdict": "best", "outcome": "Collection is aligned to the incident", "explain": "The cluster identity mismatch means the successful Cluster A task cannot support this case; confirmation prevents a second scope error.", "next": "transfer"},
+        {"label": "Upload the Cluster A bundle because its time range overlaps the outage", "verdict": "avoid", "outcome": "The case receives unrelated diagnostic data", "explain": "Time overlap does not correct the wrong cluster target and can mislead support."}
+      ]
+    },
+    "transfer": {
+      "prompt": "The Cluster B collection completed and downloaded. The authenticated support portal has not yet shown an accepted upload. What should the case note say?",
+      "choices": [
+        {"label": "Support has the evidence and can close the investigation", "verdict": "avoid", "outcome": "Transfer and recovery are falsely claimed", "explain": "A local download does not demonstrate portal receipt, and case progress does not confirm service recovery."},
+        {"label": "Record collection and download as complete, transfer as pending, then verify portal receipt and service recovery separately", "verdict": "best", "outcome": "Each evidence stage remains traceable", "explain": "The note preserves the actual task state and assigns the remaining upload and user validation checks."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Opening a case with only a broad symptom.** Include impact, object, time window, and observed behavior.
 - **Collecting logs from the wrong cluster or period.** Confirm the target and incident timestamps first.
 - **Assuming a started task means collection completed.** Verify its final status and output.
 - **Sharing diagnostic data through an unapproved channel.** Use authenticated vendor support workflows.
 - **Presenting a hypothesis as confirmed root cause.** Label observations and hypotheses separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify support case details that help reproduce and scope an issue.
 - Use health checks and log collection to gather relevant evidence.
 - Verify collection task status before reporting that output is ready.
 - Protect diagnostic data and use the approved support channel.
+:::
 
 ## Summary
 

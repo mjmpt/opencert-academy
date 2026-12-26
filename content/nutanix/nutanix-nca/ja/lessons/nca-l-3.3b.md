@@ -1,14 +1,42 @@
 ---
 id: nca-l-3.3b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.3
 lang: ja
-title: "LCM更新の部分失敗から安全に復旧する"
-summary: "計画状態に達する前に更新が停止した場合、タスク証拠、新しいインベントリ、サポートされた復旧手順を使います。"
+title: LCM更新の部分失敗から安全に復旧する
+summary: 計画状態に達する前に更新が停止した場合、タスク証拠、新しいインベントリ、サポートされた復旧手順を使います。
+scenario: An LCM update fails while applying a component package. The change window is nearly over, and the application owner asks whether the
+  team should retry. The administrator must establish the actual component state before choosing recovery.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: 2026-12-18
+  expect:
+  - automatically identifies available updates
+  - automated dependency management
+  - automates pre-upgrade health checks
+- url: https://www.nutanix.com/library/datasheets/nutanix-life-cycle-manager
+  title: Nutanix Life Cycle Manager Datasheet
+  checked: 2026-12-18
+  expect:
+  - Upgrade Pre-Checks
+  - health, capacity, and version compatibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 コンポーネントパッケージ適用中にLCM更新が失敗しました。保守時間帯は終わりに近づき、アプリ責任者は利用者が戻る前に再試行すべきか尋ねています。タスク画面にはエラーが表示されますが、コンポーネントが変更されたかは明確ではありません。実際の状態を調べ、復旧方法を理解し、安全な停止点を決めます。
+:::
 
 ## 知っておくべきこと
 
@@ -65,20 +93,70 @@ LCMインベントリはコンポーネントバージョンと利用可能な�
 
 サポートが出力を確認中に保守時間帯が終わる場合、次の時間帯までクラスタ状態を誰が管理するか決めます。ワークロードが利用可能か、アラートを継続監視するか、復旧完了前に禁止する操作を記録します。サービス制限があればアプリ責任者に伝えます。この中間状態も変更の一部であり、非公式な一時停止ではありません。次の担当者へタスク出力、現在インベントリ、再開条件を引き継ぎます。
 
-## よくある誤り
+:::predict コンポーネント操作中にLCMタスクが失敗し、新しいインベントリでは元の計画から1つのバージョンが変わっていました。同じタスクを再試行してよいですか？
+いいえ。タスク出力を保存し、実際のバージョンと計画を比較して、部分状態に対する復旧手順に従います。サポート対象の次の手順を確認してから再試行します。
+:::
 
+```oca-lab
+{
+  "id": "nca-l-3.3b-branch",
+  "type": "branch",
+  "title": "中断した更新から復旧する",
+  "start": "state",
+  "nodes": {
+    "state": {
+      "prompt": "コンポーネント操作中に更新が失敗しました。新しいインベントリでは、1つのコンポーネントが目標バージョンで、もう1つは未変更です。次に何をしますか？",
+      "choices": [
+        {
+          "label": "1つのコンポーネントが未変更なので、元の更新をすぐ再試行する。",
+          "verdict": "avoid",
+          "outcome": "一時停止して判断を修正します。",
+          "explain": "何も確認せず再試行すると、変更済みコンポーネントの状態を無視し、無効な順序で操作するおそれがあります。"
+        },
+        {
+          "label": "タスク出力を保存し、依存関係を確認して、混在した現在状態に対する復旧手順に従う。",
+          "verdict": "best",
+          "outcome": "証拠の確認に進みます。",
+          "explain": "操作によりシステムの一部が変更されたため、元の計画は古くなっている可能性があります。現在の証拠に基づいて復旧します。",
+          "next": "window"
+        }
+      ]
+    },
+    "window": {
+      "prompt": "インベントリは最新ですが、サポートされた復旧手順と事後確認を保守時間帯の終了前に完了できません。どうすべきですか？",
+      "choices": [
+        {
+          "label": "時間帯に間に合わせるため更新を続け、事後確認を省略する。",
+          "verdict": "avoid",
+          "outcome": "一時停止して判断を修正します。",
+          "explain": "検証しなければ、安全な最終状態やサービスへの影響を確認できません。"
+        },
+        {
+          "label": "安全な状態で停止し、バージョンとアラートを記録して監視担当を割り当て、残作業の日程を調整する。",
+          "verdict": "best",
+          "outcome": "証拠の確認に進みます。",
+          "explain": "時間制限があっても、サポートされた復旧と検証は必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - **失敗タスクでは何も変わらなかったと考える。** 新しいインベントリと元計画を比較します。
 - **失敗段階を特定せず再試行する。** 先にタスク出力と復旧手順を確認します。
 - **部分操作後に古いインベントリを使う。** バージョンと依存関係を更新します。
 - **時間帯終了が近いため続行する。** 安全な復旧と検証を完了できないなら停止します。
 - **復旧後に失敗記録を上書きする。** 変更履歴に失敗と最終結果の両方を残します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - タスク状態と実際の導入済みコンポーネント状態を区別する。
 - 中断後のバージョン確認に新しいインベントリを使う。
 - 再試行前に依存関係と復旧手順を確認する。
 - 状態が不明、または安全な検証時間がない場合に停止またはエスカレーションする。
+:::
 
 ## まとめ
 

@@ -1,14 +1,41 @@
 ---
 id: nca-l-2.2b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-2.2
 lang: ja
-title: "仮想ネットワーク経路を通してVM接続を追跡する"
-summary: "ゲスト、仮想ネットワーク割当、ホストアップリンク、上流経路を順番に確認してVMの接続問題を切り分けます。"
+title: 仮想ネットワーク経路を通してVM接続を追跡する
+summary: ゲスト、仮想ネットワーク割当、ホストアップリンク、上流経路を順番に確認してVMの接続問題を切り分けます。
+scenario: A newly deployed application VM reaches its gateway but cannot connect to an internal API. The operator must identify whether the issue
+  is in the guest, virtual network, host uplink, or upstream route.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: 2026-12-18
+  expect:
+  - Overlay Networking
+  - VPCs, subnets, and other virtual components
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: 2026-12-18
+  expect:
+  - VMs can be moved between hosts in a cluster
+  - managed entirely through Nutanix Prism
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 新しく配備されたアプリVMはデフォルトゲートウェイには到達できますが、社内APIに接続できません。クラスタの他サービスは正常に見えます。チケットには仮想スイッチを変更するとありますが、ゲストインターフェース、VMネットワーク割当、上流経路はまだ確認されていません。構成変更を提案する前に障害区間を絞り込みます。
+:::
 
 ## 知っておくべきこと
 
@@ -62,20 +89,24 @@ API接続問題では、共有ネットワーク変更の前に経路を短く�
 
 構成を修正した後、同じ順序で再テストします。アプリケーションが異なるポートやプロトコルを使う場合、ping成功だけで判断しないでください。アプリ責任者に実際のAPI処理を実行してもらい、期待した応答を検証します。影響VMだけか、想定した全クライアントで解消したかを記録します。
 
-## よくある誤り
+:::predict VMはゲートウェイに到達し、承認済みアドレスを持ち、API名を文書に記載されたアドレスへ名前解決できますが、API接続は失敗します。次の変更はどの証拠に基づいて判断すべきですか？
+VMネットワークとAPI間の承認済みルートおよびサービスのポリシーを確認し、宛先サービスの稼働状況を責任者に確認します。ゲートウェイへの到達だけを根拠に仮想ネットワークを変更してはいけません。
+:::
 
+:::warning よくある誤り
 - **ゲスト確認前に共有仮想スイッチを変更する。** 先にローカルアドレスとネットワーク割当を確認します。
 - **ゲートウェイ到達をAPI経路成功とみなす。** 名前解決と実際のサービス先をテストします。
 - **比較せずVM1台のためにホストボンドを変更する。** アップリンクを共有するワークロードを確認します。
 - **直近の移行を原因と決めつける。** 移行元と移行先のホスト経路を比較し、障害区間を確認します。
 - **ネットワークテストが1回成功した時点で閉じる。** サービス責任者に実際のアプリ処理を検証してもらいます。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - ゲストから仮想割当、外部経路までネットワーク問題を追う。
 - 影響VMと正常な同等VMを比べ、共有原因とローカル原因を切り分ける。
 - Prism管理のネットワークオブジェクトと物理ネットワークの境界を認識する。
 - 共有ネットワークを変える前に対象を絞った確認を選ぶ。
+:::
 
 ## まとめ
 

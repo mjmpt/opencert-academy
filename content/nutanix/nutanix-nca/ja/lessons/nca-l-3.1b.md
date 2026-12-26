@@ -1,14 +1,41 @@
 ---
 id: nca-l-3.1b
 exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.1
 lang: ja
-title: "ワークロードと障害要件からクラスタ設計を選ぶ"
-summary: "ハードウェア承認前に、サイトの役割、容量、耐障害性、配置を比較します。"
+title: ワークロードと障害要件からクラスタ設計を選ぶ
+summary: ハードウェア承認前に、サイトの役割、容量、耐障害性、配置を比較します。
+scenario: A company wants to add a small cluster at a remote office and expand a production cluster at the same time. The administrator must distinguish
+  their workload needs and verify the failure design before approving hardware.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/library/datasheets/nci
+  title: Nutanix Cloud Infrastructure (NCI)
+  checked: 2026-12-18
+  expect:
+  - NCI editions are determined at the cluster level
+  - compute, storage, and networking resources
+- url: https://www.nutanix.com/library/datasheets/nci-edge
+  title: Nutanix Cloud Infrastructure (NCI) Edge
+  checked: 2026-12-18
+  expect:
+  - Tunable Redundancy Factor with choice of RF2 or RF3
+  - Built-in data replication and recovery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある企業は、リモートオフィスに小規模クラスタを追加し、同時に本番環境を拡張します。リモートオフィスではWAN障害中も業務アプリケーションをローカル実行します。本番では、復旧要件が決められた大規模サービスをホストします。計画にはハードウェアモデルしか記載されず、ワークロード増加、許容する障害、復旧を担当するサイトが不明です。これらをクラスタ設計の確認事項に変えます。
+:::
 
 ## 知っておくべきこと
 
@@ -66,20 +93,70 @@ Nutanixは調整可能な冗長性と組み込みのデータ複製、復旧機�
 
 設計表の版を変更チケットと一緒に保存します。調達中にハードウェアモデルやソフトウェアリリースが変わったら、古い承認に頼らず互換性レビューを更新します。誰が改訂を確認したか、容量や障害ドメイン配置が変わるか記録します。最終導入インベントリは承認済み設計に一致する必要があります。調達上同等に見える代替品でも、異なる部品やファームウェアの組み合わせでサポート可否が変わる場合があります。
 
-## よくある誤り
+:::predict WAN障害中もリモートオフィスのローカルサービスを利用可能にする必要がありますが、提案書にはノード数とレプリケーションしか記載されていません。ほかにどの根拠が必要ですか？
+ローカルのワークロード需要と障害耐性に加え、WAN障害中のサービス復旧経路を確認します。レプリケーションだけでは、ローカルサービスを継続できることは証明できません。
+:::
 
+```oca-lab
+{
+  "id": "nca-l-3.1b-branch",
+  "type": "branch",
+  "title": "2つのクラスタ提案を確認する",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "リモート拠点ではWAN断中もローカルサービスを稼働させる必要があります。本番環境の拡張ではCPUが増えますが、保護対象ストレージの見込み容量がサービス需要を下回っています。最初にどの確認を行いますか？",
+      "choices": [
+        {
+          "label": "ローカル継続性と本番環境の余力について拠点ごとのワークシートを作成し、保護と互換性を確認する。",
+          "verdict": "best",
+          "outcome": "証拠の確認に進みます。",
+          "explain": "各拠点ではワークロードと障害要件が異なります。個別に証拠を確認すれば、ハードウェア承認前に両方の設計を検証できます。",
+          "next": "validation"
+        },
+        {
+          "label": "ノード数とクラスタ全体の合算容量を基に、両方を承認する。",
+          "verdict": "avoid",
+          "outcome": "一時停止して判断を修正します。",
+          "explain": "合算容量とノード数だけでは、どちらのサービスについてもローカル継続性や保護後の容量を確認できません。"
+        }
+      ]
+    },
+    "validation": {
+      "prompt": "本番ノードのモデルはサポート対象ですが、計画されたラックがワークシートの障害ドメインと異なります。次に何をしますか？",
+      "choices": [
+        {
+          "label": "ノードモデルが互換性確認に合格したため、そのまま進める。",
+          "verdict": "avoid",
+          "outcome": "一時停止して判断を修正します。",
+          "explain": "モデルの互換性確認だけでは、配置が耐障害性設計を満たすことを確認できません。"
+        },
+        {
+          "label": "配置計画を修正するか障害ドメイン設計を再評価し、サポート対象構成を検証する。",
+          "verdict": "best",
+          "outcome": "証拠の確認に進みます。",
+          "explain": "承認前に、物理的な配置を障害ドメインの前提に一致させる必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - **ワークロード確認なしに本番設計をリモートサイトへ複製する。** 現地動作と復旧要件を確認します。
 - **平均需要だけで容量を判断する。** ピーク、成長、保守余力を含めます。
 - **冗長性設定を完全な災害復旧とみなす。** サイトとアプリの復旧を別途確認します。
 - **拡張前にサーバーファミリーだけ調べる。** 部品、ファームウェア、ソフトウェア、配置を検証します。
 - **集計容量だけを使う。** コンピュート、メモリ、ストレージ、ネットワークを個別に確認します。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - ワークロード、サイト、障害要件とクラスタ選択を比較する。
 - 冗長性と障害ドメインが設計や利用可能容量に与える影響を説明する。
 - 部品互換性とクラスタ単位のライセンス範囲を確認する。
 - 拡張後の期待状態と検証根拠を特定する。
+:::
 
 ## まとめ
 
