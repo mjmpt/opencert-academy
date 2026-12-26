@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer is opening a distribution site. Its platform team uses Terraform to create networks and Kubernetes clusters, while application teams deploy services. A console-created firewall rule disappeared during an infrastructure run, and a manually changed image was overwritten during reconciliation. The change manager asks how infrastructure as code (IaC) relates to GitOps and where each system should own desired state.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,26 @@ The example shows a desired replica count and an immutable image reference. It i
 
 If the live deployment is edited manually, the controller reports a difference if it observes the changed field. A self-healing policy may restore the repository value. The operator should not keep repeating console edits, because the controller will continue to restore declared state. Instead, investigate why the manifest is wrong, make a reviewed repository change, and observe the reconciliation result. If the production change was an emergency workaround, record its reason and convert or revert it through the source repository.
 
-## Common pitfalls
+:::predict A team has an infrastructure plan proposing three network changes and a GitOps controller managing application manifests. After the infrastructure job succeeds, the controller reports its source is current, but one service endpoint cannot connect. Does healthy GitOps status establish that the infrastructure change completed correctly?
+No. The controller status covers the resources and source it manages. It does not validate an independent infrastructure job or end-to-end connectivity. Compare the approved plan with the job result and actual network state, then inspect the endpoint path and service checks. A successful plan is not an applied change, and an applied infrastructure change is not a healthy application path. Keep ownership and evidence clear across infrastructure delivery and application reconciliation.
+:::
 
+:::warning Common pitfalls
 - **Calling every configuration repository GitOps.** Git storage alone is insufficient. Identify the agent that pulls state and continuously compares it with the managed system.
 - **Letting two controllers own the same field.** Assign ownership by resource or field, then review provider and controller behavior where boundaries meet.
 - **Expecting Terraform plans to reconcile continuously.** Plans are workflow actions. They do not become a persistent controller unless another system schedules and operates them.
 - **Assuming GitOps provisions every dependency.** A controller cannot reconcile a cluster that does not exist. Keep bootstrap responsibilities explicit.
 - **Treating a live change as the new desired state automatically.** Decide whether the change was approved, codify it when appropriate, and preserve the incident record.
 - **Using a mutable artifact reference.** Prefer an immutable version or digest where reproducible deployment matters, then track the source commit that selected it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how IaC gives infrastructure resources declarative, reviewable definitions.
 - Distinguish a plan and apply workflow from continuous agent reconciliation.
 - Identify when IaC and GitOps can complement each other in one delivery path.
 - Recognize the risk of overlapping ownership and unmanaged drift.
 - Describe why source history and immutable inputs support controlled change.
+:::
 
 ## Summary
 

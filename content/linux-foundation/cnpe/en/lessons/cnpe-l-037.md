@@ -31,9 +31,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company lets product teams create Deployments in shared clusters. An audit finds that one service requested 40 replicas and consumed the capacity reserved for other tenants. The platform team needs a cluster-side rule that rejects oversized requests, applies only to selected namespaces, and remains reviewable with ordinary Kubernetes manifests.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,90 @@ During rollout, the platform team can use warning or audit actions where support
 
 For every deployment incident, capture the rejected object, namespace, policy name, expression message, and change revision. This evidence distinguishes a policy rejection from a scheduling failure or quota exhaustion. It also helps the platform team refine the rule without weakening unrelated controls. Keep the error message actionable. A message that says which limit was exceeded is more useful than a generic denial.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A manifest with a prohibited hostPath is admitted, and the ValidatingAdmissionPolicy evaluation record reports a matching violation. The policy object exists, but that does not prove it blocks admission. Inspect the binding connecting the policy to requests, its validation actions, parameter reference if used, and resource match scope. If the current action is `Audit` or `Warn`, admission may be expected. Stage an enforcement change in a test namespace, check valid and invalid manifests, and confirm the binding target before broadening it. Keep the test artifact and decision record. Do not disable admission controls or apply an unreviewed cluster-wide rule.
+
+:::predict A prohibited hostPath is admitted while evaluation reports a violation. Which objects and settings should be checked before concluding that policy is ineffective?
+Inspect the policy binding, validation action, match scope, and referenced parameters. Audit or Warn can report without rejecting admission. Test intended enforcement in a controlled scope with valid and invalid requests.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-037-first",
+  "type": "branch",
+  "title": "Move a validation rule into controlled enforcement",
+  "prompt": "Use policy and binding evidence to choose a safe enforcement change.",
+  "trademark": "Illustrative Kubernetes platform administration exercise based on public project documentation. OpenCert Academy is independent of the projects.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A hostPath Pod is admitted while evaluation reports a violation. What evidence matters first?",
+      "choices": [
+        {
+          "label": "Inspect policy binding, validation action, match scope, and referenced parameters.",
+          "verdict": "best",
+          "outcome": "The review tests whether policy is attached and configured to reject.",
+          "explain": "Audit or Warn can report without blocking admission.",
+          "next": "second"
+        },
+        {
+          "label": "Disable admission control and retry.",
+          "verdict": "avoid",
+          "outcome": "Protection is removed without diagnosing the decision.",
+          "explain": "Inspect binding and action first."
+        },
+        {
+          "label": "Assume the policy object alone enforces every request.",
+          "verdict": "avoid",
+          "outcome": "The binding and action may not reject admission.",
+          "explain": "Check how the policy is attached and applied."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The binding targets the test namespace and currently uses Audit. How should enforcement be validated?",
+      "choices": [
+        {
+          "label": "Apply a reviewed enforcing action in test scope, test valid and prohibited manifests, and inspect decisions.",
+          "verdict": "best",
+          "outcome": "Rejection and valid admission are verified before broader rollout.",
+          "explain": "Record policy and binding revisions, outcomes, and compatibility findings."
+        },
+        {
+          "label": "Change every binding to cluster-wide enforcement immediately.",
+          "verdict": "avoid",
+          "outcome": "Impact expands before compatibility is known.",
+          "explain": "Keep test scope until both cases are checked."
+        },
+        {
+          "label": "Delete the policy because Audit did not reject.",
+          "verdict": "avoid",
+          "outcome": "Useful validation is discarded without testing enforcement.",
+          "explain": "Use a reviewed test binding and observe its decision."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Creating a policy without a binding.** The policy definition alone has no effect. Review the binding name and scope in the same change.
 - **Deploying denial before measuring violations.** Existing workloads may be blocked during routine updates. Start in a non-blocking mode and remediate known violations.
 - **Using a broad resource match.** A selector that unintentionally covers critical namespaces can interrupt platform operations. Test included and excluded namespaces.
 - **Ignoring optional fields.** CEL evaluation can fail when an expression assumes a field exists. Add presence checks and test absent values.
 - **Allowing tenants to edit parameters or selector labels.** Protect the governance inputs with RBAC and ownership controls.
 - **Assuming policy replaces RBAC.** A valid object from an unauthorized identity must still be rejected by authorization.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish authorization decisions from admission validation.
 - Identify the roles of a ValidatingAdmissionPolicy and its binding.
 - Read CEL validation logic and determine which objects it accepts.
 - Evaluate resource rules, selectors, and validation actions as a combined scope.
 - Choose native policy, webhook, or controller-based enforcement based on the requirement and operational cost.
+:::
 
 ## Summary
 

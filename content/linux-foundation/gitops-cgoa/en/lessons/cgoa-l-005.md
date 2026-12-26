@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer receives an alert that a production payment service has lost two replicas after a capacity incident. An operator scales the workload in the cluster to restore service, but the Git repository still declares the old replica count. The platform team must decide whether to retain the emergency value, restore the declared value, or investigate why the controller has not converged.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,71 @@ For a persistent mismatch, compare the live object with the rendered desired obj
 
 Capture the source revision, reconciliation condition, relevant event, resource identity, and observed field values. Avoid copying secret-bearing object output into a ticket. Record whether the discrepancy was accepted, corrected, or escalated. If a human must perform a break-glass action, record the expiry or follow-up that returns ownership to the normal workflow. This makes feedback operationally useful rather than merely automatic.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gitops-cgoa-005-ownership-branch",
+  "type": "branch",
+  "title": "Resolve replica ownership",
+  "prompt": "Use controller and workload evidence to restore a clear, safe ownership path.",
+  "start": "capacity-incident",
+  "nodes": {
+    "capacity-incident": {
+      "prompt": "A retailer's payment service lost two replicas during a capacity incident. An operator scaled it up directly. The controller then returned the count to the repository value, and service latency rose again. What should the responder check first?",
+      "choices": [
+        {
+          "label": "Scale the live workload higher again and suspend every controller managing the namespace.",
+          "verdict": "avoid",
+          "outcome": "The intervention is broad and likely temporary",
+          "explain": "A live edit may be reversed again, while suspending all namespace controllers can affect unrelated services. First identify the specific owner and the evidence for the capacity limit."
+        },
+        {
+          "label": "Confirm the target, declared replica value, controller owner and status, then compare workload and dependency signals around both changes.",
+          "next": "durable-change",
+          "verdict": "best",
+          "outcome": "Ownership and impact are grounded in evidence",
+          "explain": "The repeated change suggests the controller is enforcing its declared value, but it does not prove that value is suitable. Verify ownership and correlate replica count with service and dependency health before selecting a durable setting."
+        }
+      ]
+    },
+    "durable-change": {
+      "prompt": "The workload and dependency metrics show that the higher count reduced latency. The owning team confirms the repository value is stale and approves a permanent increase. What should happen next?",
+      "choices": [
+        {
+          "label": "Leave the source unchanged and schedule a script to patch the live count after every reconciliation.",
+          "verdict": "avoid",
+          "outcome": "Competing writers conceal the intended state",
+          "explain": "A repeated script creates an avoidable fight with the reconciler and makes ownership unclear. Put the approved value in the source that owns the workload."
+        },
+        {
+          "label": "Submit the replica change to the owning source for review, then verify the applied revision, replica count, readiness, and latency.",
+          "verdict": "best",
+          "outcome": "The approved intent and observed service result can be audited",
+          "explain": "The evidence supports a lasting source change. Reviewing it in the owning repository makes the controller's desired value durable, and checking workload plus service signals confirms the result."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict gitops-cgoa-005: The payment service's live replica increase improved latency, but reconciliation restored the lower repository value and latency rose. The owning team has confirmed the source value is stale and approved a permanent increase. What is the durable correction?
+Change the replica declaration in the owning repository through its normal review path. Then correlate the applied revision and live replica count with readiness, latency, and dependency health. The evidence supports a permanent desired-state change, not a recurring direct patch. Avoid adding a script that fights the reconciler, since that creates competing writers and obscures which value is authoritative.
+:::
+
+:::warning Common pitfalls
 - **Calling every mismatch an incident.** A short interval between a commit and controller application is normal. Check status and the expected reconciliation path.
 - **Assuming the controller understands intent.** It acts on declarations and policy, not on the operator’s unwritten reason for an emergency edit.
 - **Changing Git to copy an unexplained live value.** Verify the actor, field owner, and service requirement before making the value authoritative.
 - **Ignoring another controller.** Autoscalers and admission systems can write fields. Resolve ownership before expecting stable convergence.
 - **Confusing application health with configuration drift.** Matching objects can still run an unhealthy service. Use health signals as separate evidence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define state drift as a discrepancy between declared desired state and observed actual state.
 - Explain reconciliation as repeated observation and attempted correction.
 - Distinguish an approved source change from a direct system edit.
 - Identify competing controllers and failed reconciliation as different causes of persistent mismatch.
+:::
 
 ## Summary
 

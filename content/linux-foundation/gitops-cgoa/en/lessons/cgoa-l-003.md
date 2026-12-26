@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network operates a patient portal in three Kubernetes clusters. During a scheduled maintenance window, a team member manually scales the production deployment from four replicas to two to reduce pressure on a saturated database. The immediate incident resolves, but the platform team needs a safe way to preserve that decision and make the intended replica count clear to every cluster operator.
+:::
 
 ## What you need to know
 
@@ -110,21 +110,25 @@ The emergency reduction requires a deliberate follow-up. If two replicas are sti
 | Declarative | Keep four replicas in the approved configuration | Source revision, controller status, and field ownership |
 | Mixed with unclear ownership | Command sets two while source says four | Which action is temporary and which target is authoritative |
 
-## Common pitfalls
+:::predict gitops-cgoa-003: During the maintenance window, production was manually scaled from four replicas to two and database pressure fell. The committed manifest still declares four, and the next reconciliation restores four. Which action makes the operational intent durable?
+Treat the manual scale as a useful incident intervention and verify that the improvement is supported by database and application evidence. If two replicas are the approved steady state, update the declarative source through review and observe its rollout. If the reduction is temporary, document its scope and expiry and restore the approved declaration deliberately. The live value alone is not a durable statement of intent because the controller continues to apply the declared value.
+:::
 
+:::warning Common pitfalls
 - **Treating a manifest as self-applying.** A file does nothing until a controller or operator reads it and has permission to act.
 - **Assuming the format determines the model.** YAML can contain imperative steps. Inspect what the tool interprets, not only the syntax.
 - **Using vague intent.** A statement such as “keep the service healthy” cannot be compared directly with observed fields.
 - **Editing production by hand without a follow-up.** Record whether the change becomes the lasting target or is only an emergency exception.
 - **Assuming merge equals convergence.** Check the target cluster, controller status, and workload events after a revision is accepted.
 - **Letting two owners manage the same field.** Assign ownership or define a clear boundary before enabling correction.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify a declarative description as a record of intended outcomes or properties.
 - Distinguish that description from the sequence of operations used to achieve it.
 - Explain that desired and observed state are different until some process compares them.
 - Recognize that versioned declarations can change through reviewed revisions.
+:::
 
 ## Summary
 

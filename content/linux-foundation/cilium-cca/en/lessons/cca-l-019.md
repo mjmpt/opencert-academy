@@ -32,9 +32,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer receives a ticket that checkout requests from the payment namespace time out after a policy change. The service owner says only some client pods are affected, while the dashboard reports that the payment deployment is healthy. The platform operator needs to determine whether Cilium observed allowed, dropped, or unanswered flows before anyone changes policy.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,55 @@ The team saves a small evidence extract with timestamps and the query context. S
 
 For a longer investigation, repeat the same narrow query after a controlled request and compare the results. Record whether the request came from the affected client identity, because a healthy peer may follow a different policy path. If events differ by node, compare the affected pods' placement and labels before changing enforcement. This keeps the investigation tied to a testable hypothesis and gives the change reviewer a concise reason for the next action.
 
-## Common pitfalls
+### Worked diagnostic: distinguish a quiet node from a quiet cluster
 
+The affected checkout replicas run on two nodes. `hubble status` confirms that the operator's client reaches an API, but the query `hubble observe --pod checkout-api-7c9f --protocol http` is empty when run against a node-local agent on only one of those nodes. This evidence does not establish that no checkout traffic occurred. First record which agent or Relay endpoint served the query, then use an approved cluster-wide view if the incident spans nodes. Broaden one filter at a time and generate only a controlled request. If the wider view contains a dropped flow, record its endpoint, timestamp, and verdict before reviewing policy. If it contains a forwarded flow, correlate it with application evidence instead of calling the transaction successful.
+
+```oca-lab
+{
+  "id": "cca-l-019-hubble-scope-triage",
+  "type": "branch",
+  "title": "Triage an empty Hubble query",
+  "prompt": "Follow the evidence from API scope to flow verdict.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A node-local Hubble API is reachable. A filtered query is empty, while affected replicas run on two nodes. What is the next useful check?",
+      "choices": [
+        {"label": "Treat the empty result as proof that no traffic occurred and relax the policy for the whole namespace.", "verdict": "avoid", "outcome": "Change policy without evidence", "explain": "The local API may not cover both nodes, and an empty filtered result is not proof that no traffic occurred. A broad policy change is unsupported."},
+        {"label": "Record the API endpoint and filters, then use the approved Relay-backed scope or inspect the other affected node with a controlled request.", "next": "verdict", "verdict": "best", "outcome": "Expand the observation scope carefully", "explain": "This checks whether the missing event is caused by node-local scope or filters without changing enforcement."}
+      ]
+    },
+    "verdict": {
+      "prompt": "The broader query shows one dropped flow from a checkout identity and a forwarded flow from another client. What should the operator do next?",
+      "choices": [
+        {"label": "Record endpoint identities, timestamps, and verdicts, then compare the dropped path with the approved policy intent and application evidence.", "verdict": "best", "outcome": "Correlate the observed outcomes", "explain": "The two verdicts describe observed flows in scope. They do not prove all replicas behave the same or that the forwarded request succeeded at the application layer."},
+        {"label": "Conclude that all checkout requests are blocked and replace the namespace policy.", "verdict": "avoid", "outcome": "Overgeneralize from two flow records", "explain": "A small set of flow records does not establish the outcome for every endpoint. Compare the selected identities and the intended policy first."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Hubble troubleshooting exercise."
+}
+```
+
+:::predict The CLI reports a reachable local Hubble API, but an HTTP query for a checkout pod returns no rows. The reported replicas span multiple nodes. Does this show that Cilium saw no checkout traffic, and what is the next diagnostic step?
+No. The query may cover only one agent or may have filters that exclude the relevant event. Record the endpoint and filters, then query through the approved Relay-backed scope or inspect the agent for the affected node. Confirm with a small authorized request and compare the resulting flow evidence with application logs.
+:::
+
+:::warning Common pitfalls
 - **Treating a local API as a cluster-wide view.** Confirm whether the query is local to one agent or routed through Relay.
 - **Interpreting no matching output as proof of no traffic.** Check API access, time window, names, filters, and scope before drawing a conclusion.
 - **Reading a forwarded flow as proof that the service worked.** Correlate with application response logs and a service-level check.
 - **Assuming Layer 7 fields exist for every flow.** Check protocol visibility and encryption context before expecting HTTP details.
 - **Changing a policy as soon as a dropped event appears.** Record the endpoints and intent, then determine whether the drop matches the approved security design.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Verify Hubble and its API path before trusting a query result.
 - Distinguish node-level observation from Relay-backed cluster visibility.
 - Select CLI filters that isolate an endpoint, protocol, or verdict.
 - Interpret flow evidence without overstating what it proves about application health.
+:::
 
 ## Summary
 

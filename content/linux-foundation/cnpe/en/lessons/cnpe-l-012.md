@@ -33,9 +33,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company sees its production application reported as out of sync minutes after each successful deployment. The Deployment's replica field changes when autoscaling reacts to load, and a mutating admission webhook adds a security context default. The release team is considering ignoring all differences to clear the dashboard. The platform engineer must identify which fields are owned by other controllers and preserve visibility into real configuration drift.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,62 @@ Finally, they verify determinism by rendering the same revision twice with the s
 | Nondeterministic render | Repeated render outputs and tool versions | Make rendering stable before changing diff policy |
 | Invalid manifest field | API response and desired/live schema | Correct the source rather than hiding the symptom |
 
-## Common pitfalls
+### Diagnostic follow-up: preserve visibility beside an ignored field
 
+The Argo CD diff repeatedly shows a replica count that changes after the HorizontalPodAutoscaler runs. Managed-field evidence confirms that `spec.replicas` is the only HPA-owned field. A narrow comparison rule for that one Deployment and JSON pointer can remove this expected difference from comparison. It must not hide a changed image, service account, or security context on the same Pod template. Review the rendered and live objects after the rule is applied and confirm that the image and security fields still appear in a test diff.
+
+A separate admission webhook injects a security setting. Before ignoring it, verify the webhook owner and exact field, and decide whether the setting belongs in source. If a narrow ignore is justified, document why it is controller-owned and test an adjacent security-field change to make sure it remains visible. Repeat the render with the same revision, tool versions, and inputs. If outputs differ, fix nondeterministic rendering before broadening diff rules.
+
+A good review record includes resource identity, field path, owner, expected mutation, and the test showing adjacent fields remain compared. This lets a future reviewer tell an expected HPA change from genuine drift. Do not ignore the entire Pod template or all differences for the resource to quiet one alert.
+
+:::predict The only recurring diff is `/spec/replicas` on the HPA-managed Deployment, while an image change must remain visible. What is the narrowest comparison adjustment, and which check proves it did not hide unrelated drift?
+Scope ignoreDifferences to the named Deployment and the replica JSON pointer only. Afterward verify that an image or security-context change still appears in the diff and that the expected replica mutation is the only suppressed field.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-012-diff-ownership-review",
+  "type": "branch",
+  "title": "Review a controller-owned diff",
+  "prompt": "Determine whether the difference is expected and keep unrelated drift visible.",
+  "trademark": "Illustrative GitOps administration exercise based on Kubernetes manifests. OpenCert Academy is independent of the product owners.",
+  "start": "replicas",
+  "nodes": {
+    "replicas": {
+      "prompt": "Argo CD shows a replica count difference. Managed-field evidence says the HPA changes only `spec.replicas` on `media-api`. What should the team do?",
+      "choices": [
+        {"label": "Ignore every difference on the Deployment so the application reports in sync.", "verdict": "avoid", "outcome": "The broad rule hides image and security changes as well as scale changes.", "explain": "The evidence identifies one controller-owned field. Scope any comparison rule to that resource and field only."},
+        {"label": "Replace the HPA with manual replica edits in Git.", "verdict": "avoid", "outcome": "The response changes ownership instead of documenting the observed field owner.", "explain": "Confirm the scale subresource and field-management behavior. Keep the autoscaler as owner of the expected scale field."},
+        {"label": "Scope the comparison exception to the named Deployment and `/spec/replicas`, then test adjacent fields.", "verdict": "best", "outcome": "The expected difference is narrowed while meaningful drift remains reviewable.", "explain": "A narrow field path preserves visibility of image, security context, and other Pod-template changes.", "next": "security"}
+      ]
+    },
+    "security": {
+      "prompt": "A webhook also injects a security setting into the Pod template. What is required before deciding whether to ignore that difference?",
+      "choices": [
+        {"label": "Ignore the whole Pod template because an admission webhook changes it.", "verdict": "avoid", "outcome": "The rule could conceal unrelated security drift.", "explain": "Confirm the webhook owner and exact field. Model the setting in source or use a narrow documented exception only when ownership is understood."},
+        {"label": "Confirm the webhook owner and field, then test that a change to an adjacent security field remains visible.", "verdict": "best", "outcome": "The expected mutation is separated from other security changes.", "explain": "Document the exact controller-owned field and preserve a test that demonstrates neighboring fields remain compared."},
+        {"label": "Disable reconciliation until the diff disappears.", "verdict": "avoid", "outcome": "The change hides the symptom without clarifying desired-state ownership.", "explain": "Keep the controller state observable and resolve the narrow ownership difference through the reviewed configuration."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Ignoring every difference to silence alerts.** Suppress only known, justified fields.
 - **Confusing status with specification.** Identify the exact object path that differs.
 - **Assuming a diff ignore changes apply ownership.** Verify sync behavior for the installed version.
 - **Fixing a live value without updating Git.** Later reconciliation can restore the old declaration.
 - **Syncing before collecting evidence.** Preserve values and audit context during incident triage.
 - **Using a local render as definitive proof.** Match controller versions, inputs, and source revision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify causes of persistent out-of-sync status.
 - Identify field ownership conflicts between GitOps, autoscalers, and admission controllers.
 - Choose a narrow diff rule and explain its visibility tradeoff.
 - Sequence drift investigation before remediation.
+:::
 
 ## Summary
 

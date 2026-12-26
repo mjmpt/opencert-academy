@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs an internal release controller in Kubernetes. It watches a custom resource, updates Deployments, and reads a configuration Secret for one integration. The controller's Pod currently uses the namespace's default ServiceAccount, which also serves several unrelated jobs. During a security review, the team finds a cluster-wide binding that lets the account list Secrets everywhere. The remediation must preserve the controller's needed API calls while reducing credential sharing and scope.
+:::
 
 ## What you need to know
 
@@ -148,22 +148,30 @@ kubectl get clusterrolebinding -o yaml
 
 Expected checks follow the approved contract: watch the custom resource and patch Deployments may be allowed; listing Secrets and Nodes should be denied unless a documented requirement exists. A `can-i` check evaluates the specified identity and verb, but it does not prove that the controller works. Run a safe reconciliation in a test namespace, inspect audit events and application logs, and remove temporary permissions after diagnosis. Repeat the access review after controller upgrades because new features can add API calls.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+An API-free frontend Pod has a mounted ServiceAccount token, while the release controller reports failed API calls after a credential cleanup. These are separate workloads with different needs. For the frontend, inspect the rendered Pod template and ServiceAccount setting, then disable automatic token mounting if the application has no Kubernetes API contract. For the controller, verify its dedicated `serviceAccountName`, intended token delivery, and effective RBAC before restoring credentials. Do not re-enable a broad default account to suppress the error. Check controller audit and application logs to identify the denied verb and resource, then add only a reviewed permission for that requirement. Validate controller reconciliation and the frontend's lack of API credentials.
+
+:::predict The frontend has an unnecessary token mount, while the controller fails after cleanup. What two independent checks should precede changes to either workload?
+Confirm whether the frontend calls the Kubernetes API and inspect its rendered token-mount setting. Separately verify the controller ServiceAccount, credential delivery, denied API verb/resource, and effective bindings. Disable the unused frontend token and restore only the controller permission supported by its API contract.
+:::
+
+:::warning Common pitfalls
 - **Leaving every workload on `default`.** Unrelated Pods then share the same identity and any grants attached to it. Assign separate accounts when access needs differ.
 - **Disabling token mounting without checking the client.** A controller that depends on API credentials will fail to reconcile. Test its configured authentication path.
 - **Assuming the RoleBinding removes other grants.** Grants are additive. Search for ClusterRoleBindings and other bindings that name the same ServiceAccount.
 - **Granting all Secret access to solve one missing lookup.** Broad Secret reads can expose unrelated credentials. Verify the integration's exact access requirement.
 - **Treating a namespace as a complete isolation boundary.** Pod creation and service-account selection can create indirect privilege paths. Review admission and workload permissions too.
 - **Testing only as an administrator.** An administrator's successful API request says nothing about the controller's effective privileges. Test as the workload identity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a Pod obtains its ServiceAccount identity and why dedicated accounts help.
 - Decide when automatic ServiceAccount token mounting is unnecessary.
 - Map controller API calls to API groups, resources, subresources, and verbs.
 - Identify broad Secret access and privileged workload placement as risks.
 - Review bindings and Pod-creation controls for indirect privilege escalation.
+:::
 
 ## Summary
 

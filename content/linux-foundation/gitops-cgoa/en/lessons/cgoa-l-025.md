@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network operates a patient portal in three Kubernetes clusters. The service uses the same Deployment structure everywhere, but production has a stricter replica count and a different ingress hostname. The platform team needs to choose whether to maintain copied YAML, use Kustomize overlays, or package the application as a Helm chart without obscuring what each cluster will receive.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,24 @@ After the change merges, the delivery controller reports source revision and rec
 | Kustomize | Shared resources with explicit overlays | Base plus rendered overlay diff | Patches can become hard to follow |
 | Helm chart | Reusable package with configurable inputs | Chart version, templates, values, rendered output | Template logic can hide effective values |
 
-## Common pitfalls
+:::predict A production overlay renders three replicas and an image digest that matches the approved release. The staging overlay renders correctly, but production reports an unknown field after a patch change. The base YAML validates by itself. Which evidence should the reviewer compare before changing the base or reverting the release?
+Compare the rendered production output, the patch target and schema expectations, and the exact source revision used by the reconciler. A valid base does not prove that an overlay patch is valid or that it targets the intended resource. The staging result narrows the likely difference to environment-specific inputs, but does not identify which input is wrong. Review the rendered result for production and test the patch against the same revision and resource identity. Keep the shared base intact unless evidence shows the defect is there. Record the correction in the overlay so the environment difference remains reviewable.
+:::
 
+:::warning Common pitfalls
 - **Treating a values file as the complete manifest.** Render the chart with the exact version and values used by the controller.
 - **Copying whole environments.** Prefer a shared base when most resources are identical, then review the small environment-specific delta.
 - **Using broad patches without checking their target.** Confirm the rendered object and ensure the patch did not affect unrelated workloads.
 - **Assuming successful rendering means a safe rollout.** Inspect deletion, replacement, availability, and application health separately.
 - **Using different local and controller tool versions.** Match relevant versions and inputs so a local diff is meaningful.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare raw manifests, Kustomize composition, and Helm packaging by how they express reuse and environment variation.
 - Identify the actual resources produced after rendering, rather than judging a values or overlay file alone.
 - Relate source revision and configuration path to the controller's rendered desired state.
 - Recognize that packaging choice does not itself supply approval, health validation, or rollout safety.
+:::
 
 ## Summary
 

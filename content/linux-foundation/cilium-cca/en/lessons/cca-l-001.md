@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company moves a payment API from virtual machines to Kubernetes. Pods receive addresses, but the operations team needs a clear owner for pod-to-pod connectivity, service traffic, and network policy. The team must explain where Cilium fits without confusing it with the Kubernetes control plane or the application itself.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,30 @@ The source and destination labels are important because policy intent should fol
 
 During a migration, keep a known-good baseline and change one variable at a time. First confirm that the target Pod is healthy and selected by the Service. Then check whether the flow is denied by policy. Do not widen a policy to all namespaces as a diagnostic shortcut on a production cluster. A temporary broad allowance can become permanent and conceal a selector error. If a controlled test is needed, use a test namespace or narrowly scoped identity and remove the test rule after evidence is collected.
 
-## Common pitfalls
+### Diagnostic follow-up: distinguish service selection from policy
 
+A frontend Pod resolves the billing Service name, but the request times out. The Service has a ready endpoint and maps client TCP 443 to backend TCP 8443. A Hubble observation for the frontend identity and billing identity shows a policy drop on TCP 8443. These facts point to a policy or identity mismatch after service resolution, not to an absent endpoint or failed DNS lookup. Compare the observed identities and destination port with the rule, then change only the reviewed selector or port if the evidence supports it.
+
+If Hubble shows no matching flow, do not conclude that policy allowed or dropped the request. Confirm the query's time range and identities, then check whether the request reached the expected node and whether the client used the Service address and port in the ticket. After a scoped change, retest the permitted frontend-to-billing flow and a deliberately unapproved source. Confirm that the permitted flow succeeds and the unapproved flow remains denied. Record the two results with the policy revision and endpoint labels so a later operator can repeat the check.
+
+:::predict The Service has a ready backend and DNS succeeds, but Hubble reports a policy drop for the frontend identity to billing on TCP 8443. Which part should be compared first, and what should remain unchanged until the evidence supports a change?
+Compare the observed source and destination identities and backend port with the policy selector and rule. Do not widen unrelated namespaces or change routing while the evidence points to policy evaluation.
+:::
+
+:::warning Common pitfalls
 - **Treating Cilium as the Kubernetes control plane.** It supplies networking behavior, while Kubernetes schedules and manages API objects.
 - **Assuming a running Pod proves connectivity.** Readiness, DNS, Service endpoints, routes, and policy can still fail.
 - **Writing policy around Pod IPs.** Prefer stable workload identity and labels where the policy model supports them.
 - **Using Hubble as an application health check.** Flow evidence shows network events, not whether the application returned the correct result.
 - **Opening broad access to troubleshoot.** Narrow the source, destination, protocol, and scope before testing a policy change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why a Kubernetes cluster needs a networking implementation in addition to workload APIs.
 - Identify Cilium's role as a CNI and network policy implementation.
 - Distinguish Kubernetes control-plane responsibilities from Cilium datapath behavior.
 - Explain how Hubble supports network observation without replacing enforcement.
+:::
 
 ## Summary
 

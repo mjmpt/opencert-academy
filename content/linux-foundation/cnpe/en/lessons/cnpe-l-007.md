@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company hosts six product teams on one Kubernetes cluster. A batch indexing job from one team consumed most of the schedulable CPU requests, and two unrelated deployments could not scale during a release. The platform group needs enforceable namespace budgets and a process that lets teams see their remaining capacity before submitting changes.
+:::
 
 ## What you need to know
 
@@ -104,20 +104,59 @@ After a controlled change, the team checks the quota's `Used` and `Hard` values 
 | Pod count quota | Number of counted Pods | Can a controller create unbounded Pod objects? | Rollout overlap can use extra slots |
 | Namespace boundary | Namespaced object scope | Where do names and quota accounting apply? | Does not isolate cluster-scoped resources or network traffic |
 
-## Common pitfalls
+### Diagnostic follow-up: distinguish quota rejection from scheduling failure
 
+A Deployment requests four additional replicas at 500 millicores each. The namespace already uses 11 of its 12 CPU cores, so the additional requests would exceed the quota by 1 core. The API server rejects Pod creation. This is an admission result, not a scheduler decision. First confirm that the reported quota and namespace are the intended ones, then check whether stale workloads can be removed or whether the service owner needs the extra replicas. Compare cluster allocatable capacity and the application's measured usage before proposing a quota change.
+
+If the API admits a Pod but it remains Pending, quota is no longer the immediate blocker. Read its scheduler events and compare requests with allocatable resources on eligible nodes, plus selectors, taints, affinity, topology, and storage constraints. A quota increase does not reserve a node or guarantee scheduling. Record the admission result separately from Pod readiness and application health.
+
+:::predict The API server rejects four additional replicas because aggregate CPU requests would exceed the namespace quota. What should be confirmed before changing the quota, and what would an increased quota still not guarantee?
+Confirm the namespace and quota, ownership and need for the replicas, cluster capacity, and measured workload behavior. A larger quota permits the declared aggregate request but does not reserve a node or guarantee that Pods can be scheduled.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-007-quota-admission-review",
+  "type": "branch",
+  "title": "Review a quota rejection",
+  "prompt": "Separate API admission from node scheduling before changing a namespace budget.",
+  "trademark": "Illustrative Kubernetes administration exercise based on Kubernetes documentation. OpenCert Academy is independent of the Kubernetes project.",
+  "start": "quota",
+  "nodes": {
+    "quota": {
+      "prompt": "The namespace uses 11 of 12 CPU cores in requests. A Deployment asks for four more replicas at 500 millicores each, and Pod creation is rejected. What should be checked first?",
+      "choices": [
+        {"label": "Increase every namespace quota so the Deployment can proceed.", "verdict": "avoid", "outcome": "The change exceeds the documented workload need and skips capacity review.", "explain": "Confirm the namespace, quota, owner need, measured behavior, and cluster capacity before proposing a scoped budget change."},
+        {"label": "Check the intended quota and namespace, replica need, existing requests, and cluster allocatable capacity with the owner.", "verdict": "best", "outcome": "The admission rejection is reviewed as a quota and ownership decision.", "explain": "Four replicas at 500 millicores add 2 CPU cores to an aggregate request already at 11 of 12. A quota change needs a reviewed capacity and ownership basis.", "next": "placement"},
+        {"label": "Drain a worker because a quota rejection means no node is available.", "verdict": "avoid", "outcome": "The response confuses API admission with scheduler placement.", "explain": "The API server rejected Pod creation against the namespace quota. No Pod reached the scheduler in this event."}
+      ]
+    },
+    "placement": {
+      "prompt": "The owner approves a scoped quota increase, and the Pod is now admitted but remains Pending. What should be investigated next?",
+      "choices": [
+        {"label": "Assume the quota is still too low and keep increasing it.", "verdict": "avoid", "outcome": "The new symptom is a scheduling issue, not another admission rejection.", "explain": "Quota permits aggregate requests; it does not provide free capacity on eligible nodes."},
+        {"label": "Delete the Pod repeatedly until it lands on a node.", "verdict": "avoid", "outcome": "Repeated recreation does not identify the placement constraint.", "explain": "Read the Pod events and inspect eligible capacity, selectors, taints, affinity, topology, and storage constraints."},
+        {"label": "Read scheduler events and compare requests with allocatable capacity and placement constraints.", "verdict": "best", "outcome": "The operator investigates the separate scheduling boundary.", "explain": "A Pod can pass quota admission and still be unschedulable. Diagnose the reported node-fit or constraint reason before another change."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a namespace as complete isolation.** Add authorization, network, and cluster-scoped controls where the threat model needs them.
 - **Setting a quota without checking requests.** Verify that workloads declare the resources the budget counts and that defaults are intentional.
 - **Assuming the cap is reserved capacity.** Compare all tenant budgets with allocatable cluster capacity and actual demand.
 - **Forgetting rollout overlap.** Include surge Pods and batch jobs in the operating calculation.
 - **Raising a quota on every rejection.** Inspect usage and the requesting controller first, then approve a change against capacity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish namespace organization from stronger isolation controls.
 - Choose quota dimensions that match the intended fairness or safety control.
 - Explain why an over-quota object request is rejected without evicting existing Pods.
 - Interpret `Used` and `Hard` values as accounting, not as a capacity reservation.
+:::
 
 ## Summary
 

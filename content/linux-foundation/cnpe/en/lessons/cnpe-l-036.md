@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services platform is preparing a quarterly control review for a Kubernetes service. The auditor asks which software components were present in the image deployed on a named date, whether required image policies passed, and where the evidence was retained. The team has a vulnerability dashboard and a current Kyverno policy report, but neither item is tied clearly to the exact image digest and release revision.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,29 @@ A second operator should use the release manifest to identify the artifact, inve
 
 If a report is absent, check whether evaluation did not occur, the resource was deleted, export failed, or policy did not match. These causes need different remediation. Do not substitute an unrelated current result. State the evidence scope, time range, and known gaps so a reviewer can distinguish missing evidence from a passing control.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A release review includes an SBOM generated from the repository's main branch, but the deployed image digest came from a later release commit. The report may help source review, yet it does not establish components in the running artifact. Trace the release record to exact source revision, build, image digest, and SBOM subject. Confirm the report describes the artifact selected for deployment and records its generation time and tool. If the digest differs, retrieve or generate inventory for the shipped digest and retain both records with clear labels. Do not silently substitute the newer source SBOM in the compliance packet. Explain which artifact each report describes and note unavailable provenance evidence.
+
+:::predict The compliance packet has an SBOM for main, while production runs a later release image digest. What should be verified before treating that SBOM as release evidence?
+Trace release revision and build to the deployed image digest, then verify the SBOM subject matches that artifact. Retrieve or generate inventory for the shipped digest and label source and artifact reports distinctly.
+:::
+
+:::warning Common pitfalls
 - **Treating an SBOM as a security verdict.** Run vulnerability, license, and policy checks as separate controls.
 - **Associating evidence with a mutable image tag only.** Record the artifact digest and verify it against the deployed workload.
 - **Assuming a policy report is permanent history.** Export it when needed because it represents current state and may be removed with the resource.
 - **Calling an empty scan clean.** Verify that the scanner processed the intended artifact and produced a parseable inventory.
 - **Ignoring changing scanner data.** Retain scan time and database context so later results can be compared honestly.
 - **Keeping only screenshots.** Preserve machine-readable reports, hashes, identifiers, and retrieval instructions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish component inventory, vulnerability findings, policy results, and API audit events.
 - Trace an SBOM and report to the exact artifact and release that produced them.
 - Explain why current policy results do not replace historical audit evidence.
 - Identify retention, integrity, access, and reproducibility controls for compliance artifacts.
+:::
 
 ## Summary
 

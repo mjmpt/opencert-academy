@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital runs a claims processor in Kubernetes. A partner firewall allows requests only from a registered source address, and recent node replacement changed the address the partner sees. The network ticket asks for stable outbound identity while keeping ordinary pod communication intact. Before selecting a Cilium feature, the operator needs to trace the packet and clarify who owns routing and address translation.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,57 @@ Check Cilium status and relevant policy state after rollout. Test an existing po
 
 If the requirement is merely access to an internal VPC service, first determine whether that destination is natively routed and should preserve pod source identity. Applying a fixed egress path to all destinations can add unnecessary translation and operational dependencies. If the partner requires one source address, ordinary masquerading may not meet the durability requirement. The design decision follows from the observed remote source and return route, not from the feature name.
 
-## Common pitfalls
+### Worked diagnostic: verify the source seen beyond the cluster
 
+A partner firewall log shows the claims processor arriving from a node address that changed after node replacement. The egress ticket requires a stable, approved source address for one workload and one destination. First verify the actual source seen at the partner and the return path, then compare it with the workload selector and destination scope. Ordinary masquerading can present a node address; it does not reserve a durable partner-facing address. Before considering Egress Gateway, confirm the documented prerequisites and ensure the address is provisioned on the chosen gateway node and routed back correctly. Keep network policy separate from the gateway path, and test a new pod as well as an existing one because policy enforcement has a documented startup interval. Verify an unrelated destination does not use the partner path.
+
+```oca-lab
+{
+  "id": "cca-l-027-egress-source-triage",
+  "type": "branch",
+  "title": "Plan a narrow predictable egress path",
+  "prompt": "Confirm the remote identity and return path before changing cluster behavior.",
+  "start": "requirement",
+  "nodes": {
+    "requirement": {
+      "prompt": "The partner log shows a changed node source address for the claims processor. The approved destination is known, but the return route is undocumented. What comes first?",
+      "choices": [
+        {"label": "Apply an egress policy to every pod and destination so all outbound sessions use the same path.", "verdict": "avoid", "outcome": "Expand scope beyond the request", "explain": "The ticket names one workload and destination. A broad selector adds unrelated traffic and does not establish the return route."},
+        {"label": "Confirm the observed source and return path with the network owner, then verify gateway prerequisites and address ownership.", "next": "validation", "verdict": "best", "outcome": "Resolve infrastructure ownership first", "explain": "Predictable egress depends on address provisioning and routing beyond Kubernetes, not only on a policy object."}
+      ]
+    },
+    "validation": {
+      "prompt": "The approved address and return route are confirmed and prerequisites are met. How should the policy and test be scoped?",
+      "choices": [
+        {"label": "Select the approved workload and destination CIDR, then test existing and new pods and verify the source in the partner log plus an unrelated destination.", "verdict": "best", "outcome": "Validate only the intended flow and boundaries", "explain": "A narrow selector and destination scope preserve unrelated traffic. Testing a new pod checks the documented startup behavior, while the partner log confirms the translated source."},
+        {"label": "Select the namespace without a destination limit and rely on a successful in-cluster flow record to prove the partner saw the expected address.", "verdict": "avoid", "outcome": "Over-scope and use incomplete evidence", "explain": "A broad destination scope exceeds the request, and an in-cluster record does not prove the remote system saw the expected translated source."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Cilium egress planning exercise."
+}
+```
+
+:::predict The partner log shows a changed node source address for `app=processor` traffic to the approved partner CIDR. The workload and destination are known, but the return path has not been checked. What must be established before an egress-gateway rollout?
+Confirm the observed source and the return route with the network owner. Then verify Egress Gateway prerequisites, provision the approved address and route on the gateway node, and use a narrow workload selector and destination CIDR. Test existing and newly started pods, plus traffic outside the selected destination.
+:::
+
+:::warning Common pitfalls
 - **Allowing a changing node address at the partner.** Confirm the real source seen remotely and arrange stable address ownership when the requirement demands it.
 - **Treating a policy as a route.** Verify next hops and return routes separately from network policy enforcement.
 - **Selecting every pod or every destination.** Narrow the selector and destination CIDRs to the approved application flow.
 - **Forgetting startup behavior.** Test newly created pods and account for the interval before the egress policy applies.
 - **Ignoring prerequisites.** Check BPF masquerading, kube-proxy replacement, identity allocation mode, and incompatibilities first.
 - **Assuming the example fragment is universal.** Confirm API fields and address provisioning against the installed release and infrastructure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish workload selection, routing, and source NAT in an egress design.
 - Identify when ordinary masquerading may expose a variable node address.
 - Choose an egress gateway when selected workloads need a predictable external source address.
 - Recognize the role of native routing CIDRs and return routes.
 - Check documented feature prerequisites and operational limits before deployment.
+:::
 
 ## Summary
 

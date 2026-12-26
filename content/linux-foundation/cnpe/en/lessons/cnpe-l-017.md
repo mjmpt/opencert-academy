@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company has three teams requesting the same managed Redis service. Each team files a ticket with a size, a backup window, and an owning application. The platform group wants those requests represented as Kubernetes objects, so users can review them in Git and operators can process them consistently. The team must define an API that captures a supported request without exposing provider-specific knobs.
+:::
 
 ## What you need to know
 
@@ -138,22 +138,34 @@ A client can then query it with `kubectl get cacheservices -n catalog`. That con
 
 A production rollout begins with the CRD and controller, followed by test requests. Monitor controller errors and API rejections before advertising the type for self-service. This keeps an incomplete API from becoming a dependency for every application team.
 
-## Common pitfalls
+### Diagnostic follow-up: distinguish an API object from a ready service
 
+A user submits a valid `CacheService` object and `kubectl get` shows it exists, but status remains empty and no endpoint is reported. The object was accepted by the API server; that does not prove the controller provisioned Redis. Check whether the CRD and controller are installed, whether the controller watches the object's namespace and API version, and whether its events or logs show reconciliation errors. Confirm that the controller can perform the required work and write the status subresource.
+
+If the controller reports a missing owner group or unsupported tier, correct the request through the documented API contract rather than editing status manually. If it reports Ready but the application cannot connect, inspect the endpoint and workload connectivity separately. The status reason should help support act without revealing secrets. Keep the request owner, object name, condition, reason, and controller revision in the ticket.
+
+Before advertising the type for self-service, test a valid request, an invalid enum, and a missing required field in a disposable environment. Confirm that invalid requests are rejected and a valid request reaches the expected status. A successful API create is only the first checkpoint in the workflow.
+
+:::predict `kubectl get cacheservices` shows the request object, but no Ready condition or endpoint appears. What has been proven, and what should support inspect before reporting that provisioning succeeded?
+Only API acceptance and object existence have been proven. Check controller installation and watch scope, reconciliation events or logs, status updates, and the resulting service endpoint before reporting readiness.
+:::
+
+:::warning Common pitfalls
 - **Expecting a CRD to provision infrastructure by itself.** Install a controller or operator for reconciliation, then test its behavior.
 - **Mirroring a provider API field for field.** Expose stable platform decisions and keep implementation details behind the contract.
 - **Putting desired input under `status`.** Keep user intent in `spec` and observed facts in controller-managed status.
 - **Using labels for typed service configuration.** Put fields that drive behavior in a schema-backed `spec`.
 - **Treating schema validation as authorization.** Restrict create, update, and delete verbs with RBAC.
 - **Ignoring deletion semantics.** Decide whether deletion removes an external service and document retention behavior before users depend on the API.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a CRD definition from a custom resource instance.
 - Select group, scope, names, and version fields for a platform API.
 - Use an OpenAPI schema to define types, required fields, and bounded values.
 - Separate desired state in `spec` from observed state in `status`.
 - Explain why a controller is needed for external reconciliation.
+:::
 
 ## Summary
 

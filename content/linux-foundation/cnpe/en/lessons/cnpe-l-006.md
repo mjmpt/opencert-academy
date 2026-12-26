@@ -29,9 +29,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A media platform launches a live event and expects a sharp traffic spike. Its application can add replicas, and the cloud cluster can add nodes, but both actions take time. After the event, capacity must contract without evicting critical work or leaving costly nodes idle. The platform engineer must plan scaling as a chain of workload demand, scheduling, and infrastructure response.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,32 @@ During the event, the dashboard shows request rate, latency, replica count, Pend
 
 After the event, the engineer does not immediately remove every idle node. They confirm that demand has fallen, that workload replicas have stabilized, and that remaining Pods can be moved without violating the service's availability plan. The node autoscaler may consolidate or remove nodes only when its configured rules and cluster state allow it. Operators review disruption constraints and workload placement before any manual drain. They compare forecast and actual peak, duration, node provisioning delay, and total cost. The next event plan can then adjust its buffer based on evidence rather than an arbitrary percentage.
 
-## Common pitfalls
+### Diagnostic follow-up: locate the event bottleneck before scaling another layer
 
+During the event, request rate rises and API replicas increase. Some replicas remain Pending while node count has not changed. Inspect the Pending events, eligible-node capacity, node-pool quota, and compatibility of the requested node shape. This is evidence that workload scaling is ahead of placement capacity, but it does not prove that more nodes will solve every latency issue. Check whether selectors, zone-bound storage, taints, or affinity exclude otherwise available nodes before raising the node maximum.
+
+If nodes are added and the Pods become Ready but latency remains high, compare database and external dependency signals, network path, and request queue behavior. More API replicas can add pressure to a downstream system. If neither replicas nor nodes increase but latency rises, inspect the application and dependency signals before making scaling limits larger. Keep the dashboard's timestamps aligned so the team can compare requests, scale actions, pending state, latency, and node changes.
+
+After the event, compare forecast and actual peak, duration, node provisioning delay, and total cost. Save the test workload profile and the assumptions used for the replica estimate. Update the next event envelope only through the normal review process, and keep the resilience allowance tied to measured service behavior rather than an arbitrary universal value.
+
+:::predict API replicas increase, several remain Pending, and node count is unchanged during a traffic spike. What should be checked before raising the node maximum, and what different cause should be considered if new nodes arrive but latency does not improve?
+Check Pending events, eligible capacity, quota, node shape, selectors, taints, affinity, and storage topology first. If new nodes arrive but latency remains high, investigate the database, external dependency, network, or application bottleneck rather than repeatedly increasing node capacity.
+:::
+
+:::warning Common pitfalls
 - Treating Pod autoscaling as infrastructure scaling. Check both control loops.
 - Assuming nominal node capacity is schedulable capacity. Account for requests and constraints.
 - Scaling on a metric unrelated to the bottleneck. Validate it under load.
 - Removing all spare capacity after a peak. Preserve the baseline needed for recovery.
 - Raising node limits without checking quotas and cost controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish workload replica scaling from node scaling.
 - Explain why unschedulable Pods can trigger additional node capacity.
 - Identify constraints that prevent a new node from fitting a workload.
 - Balance cost, recovery time, and baseline availability.
+:::
 
 ## Summary
 

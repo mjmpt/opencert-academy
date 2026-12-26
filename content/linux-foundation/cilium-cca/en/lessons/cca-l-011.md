@@ -31,9 +31,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs a web storefront and an order API in one Kubernetes cluster. The operations ticket asks for HTTPS at the edge and path routing for `/shop` and `/orders`. The platform team already uses Cilium and wants to choose a resource that fits this small, centrally operated entry point.
+:::
 
 ## What you need to know
 
@@ -111,20 +111,78 @@ For either resource, distinguish configuration acceptance from successful applic
 | Prerequisite check | Cilium Ingress controller and exposure mode | Gateway API CRDs, Cilium support, and exposure mode |
 | Behavioral scope | Standard Ingress routing and TLS termination | Resource set designed for more extensible service networking |
 
-## Common pitfalls
+### Worked diagnostic: separate route matching from edge exposure
 
+When the retailer reports that `/orders` is unavailable, test the path with the expected hostname and inspect the Ingress object before changing the controller. Confirm `ingressClassName` selects Cilium, the rule contains the intended host and prefix, and the backend Service and port match objects in the `retail` namespace. Then inspect whether the controller service has a reachable address. If the path rule is accepted but the edge address is missing, rewriting the HTTP route cannot solve the exposure problem.
+
+If `/shop` works and `/orders` does not through the same address, compare the two backend references and verify that the order Service has ready endpoints. If both paths fail, check Cilium Ingress enablement and the cluster's LoadBalancer exposure model. Keep DNS, controller programming, route matching, and backend health as separate checkpoints. This reduces the risk of changing a healthy listener when the fault is a backend reference or an unallocated address.
+
+```oca-lab
+{
+  "id": "cca-l-011-ingress-gateway-decision",
+  "type": "branch",
+  "title": "Choose and validate the retailer edge route",
+  "prompt": "Match the API to the ownership model, then use route and exposure evidence to choose the next check.",
+  "start": "api",
+  "nodes": {
+    "api": {
+      "prompt": "One platform group centrally owns the edge. The request is a small host and path map for `/shop` and `/orders`; no separate listener ownership or richer route behavior is requested. Which resource is the best fit?",
+      "choices": [
+        {
+          "label": "Adopt Gateway API only because it is newer, then split the listener and paths across new resources without changing ownership requirements.",
+          "verdict": "avoid",
+          "outcome": "A migration adds objects without solving a stated need",
+          "explain": "The current request is a conventional host and path map with one owner. A newer API is not itself a requirement; assess Gateway API when role separation or a supported richer feature is needed."
+        },
+        {
+          "label": "Use Cilium Ingress for the compact centrally owned host and path rules, after confirming the controller and exposure mode are enabled.",
+          "next": "exposure",
+          "verdict": "best",
+          "outcome": "The resource matches the current route and ownership scope",
+          "explain": "Ingress is a direct fit for a small host and path map. Controller support and a reachable exposure service still need separate validation."
+        }
+      ]
+    },
+    "exposure": {
+      "prompt": "The `/orders` rule names the correct Service and port, but the Cilium LoadBalancer Service has no assigned address. What should the operator check next?",
+      "choices": [
+        {
+          "label": "Check whether the cluster provides a LoadBalancer implementation or whether a documented alternative exposure mode is configured, then verify address assignment before DNS.",
+          "verdict": "best",
+          "outcome": "The missing edge address is investigated at the exposure layer",
+          "explain": "A route can be valid while its controller service has no reachable address. Confirm exposure and allocation before changing path rules or DNS."
+        },
+        {
+          "label": "Rewrite `/orders` to another path and point public DNS at an arbitrary node address.",
+          "verdict": "avoid",
+          "outcome": "Route and address evidence are bypassed",
+          "explain": "The reported evidence is a missing LoadBalancer address, not a path mismatch. An arbitrary address does not establish a supported or stable edge path."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes routing exercise based on public Cilium and Kubernetes documentation. Cilium and Kubernetes are referenced for educational identification; OpenCert Academy is not affiliated with or endorsed by their maintainers."
+}
+```
+
+:::predict The Ingress has `ingressClassName: cilium`, and its host and `/orders` rule match the intended Service. The Cilium LoadBalancer Service shows no assigned address. Should you rewrite the path before checking the cluster's LoadBalancer support?
+No. The evidence points to edge exposure or address allocation, not route matching. Confirm the controller's configured exposure mode and whether the cluster can provide the LoadBalancer Service. Verify an address before changing DNS. Keep the route and exposure checks separate so a path change does not hide the actual dependency.
+:::
+
+:::warning Common pitfalls
 - **Leaving the controller class implicit.** Set `ingressClassName` so the intended controller owns the resource.
 - **Assuming the resource creates public reachability by itself.** Confirm the LoadBalancer, NodePort, or configured exposure path and DNS separately.
 - **Confusing controller readiness with backend health.** Check service endpoints and perform a request after the controller accepts the rule.
 - **Applying Gateway resources before installing their CRDs.** Verify the API types exist in the target cluster first.
 - **Copying an experimental Gateway API example into a stable environment.** Confirm the release channel and controller support for each field.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose Ingress for straightforward host and path routing managed through the standard Ingress resource.
 - Recognize Gateway API's split among GatewayClass, Gateway, and route resources.
 - Relate the API choice to controller ownership, team boundaries, and feature requirements.
 - Check controller prerequisites and external service exposure before diagnosing a route failure.
+:::
 
 ## Summary
 

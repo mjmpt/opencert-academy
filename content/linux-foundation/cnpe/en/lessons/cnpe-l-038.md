@@ -31,9 +31,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team installs an admission webhook to require signed image metadata on production workloads. During a certificate rotation, the webhook service becomes unreachable and deployments stop across the cluster. The platform lead must restore delivery safely, preserve the security requirement, and redesign the webhook so a single outage cannot block unrelated cluster operations.
+:::
 
 ## What you need to know
 
@@ -121,22 +121,30 @@ For rollout, the team deploys the service and certificates, verifies API-server 
 
 An incident runbook should include commands and owners, but not assume that `kubectl` remains available to the same identity when admission blocks its API request. Keep emergency access independent from the policy service, store the approved recovery configuration, and test the rollback process periodically. After recovery, compare the live configuration with version control and investigate any temporary exception or bypass.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A deployment request is rejected during an API server timeout, while unrelated reads succeed. The webhook configuration matches the deployment's namespace and operation, and its endpoint reports high latency. Determine whether the request matched, inspect endpoint and TLS health, and correlate the API server response with webhook logs. Then review configured failure policy and timeout as part of the availability decision. Do not widen namespace exclusions to conceal the outage, because that can create an admission blind spot. Restore the webhook service or dependency through the approved change path, then submit a harmless matching request and verify its decision. Record any interval in which the configured failure behavior allowed requests to proceed without the expected check.
+
+:::predict A matching Deployment request times out at admission, while reads work and webhook latency is high. What should be verified before changing failure policy or exclusions?
+Confirm the request matched the webhook, inspect endpoint availability and TLS, and correlate API server and webhook logs. Review current failure policy and timeout, repair the dependency through change control, and test a harmless matching request.
+:::
+
+:::warning Common pitfalls
 - **Failing open without a risk decision.** A transient outage may become an unreviewed policy bypass. Document the accepted exposure and constrain the matching scope.
 - **Failing closed on every resource.** A narrow policy can become a control-plane outage if it blocks recovery operations. Exclude unrelated resources and test failure behavior.
 - **Confusing explicit denial with call failure.** `Ignore` does not override an intentional webhook rejection. Inspect the response and API event.
 - **Rotating a certificate without checking trust.** The API server may reject the endpoint even while pod health checks pass. Test from the control-plane path.
 - **Using broad namespace exemptions.** Unrestricted labels can bypass enforcement. Protect selector labels and assign exception ownership.
 - **Relying only on the delivery pipeline.** Alternate API clients can bypass pipeline checks. Keep admission as the enforcement point when the risk requires it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how mutating and validating webhooks differ and their order in admission.
 - Predict the effect of `failurePolicy` when a webhook errors versus explicitly denies a request.
 - Reduce outage risk by narrowing rules, selectors, timeouts, and dependencies.
 - Identify when native CEL policy can replace a network webhook.
 - Include certificate lifecycle, audit evidence, exception ownership, and recovery in governance design.
+:::
 
 ## Summary
 

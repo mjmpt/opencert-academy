@@ -33,9 +33,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer runs checkout, inventory, and payment workloads in a Kubernetes cluster. An audit finds that teams have copied retry logic into several services, while operators cannot explain which workload may call the payment API. The platform team must decide which behavior belongs in the network layer, which needs application protocol awareness, and whether every workload needs a proxy container.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,32 @@ The engineer then checks whether the existing Cilium policy expresses the worklo
 
 For deployment planning, the team compares the current pod specifications with the desired architecture. Under a sidecar model, it would inspect injection labels, resource requests, container health, and proxy version rollout. Under the Cilium sidecarless approach, it inspects Cilium configuration, the relevant policy, and shared proxy health for the selected L7 path. A controlled rollout starts with a noncritical service pair, records baseline latency and error rates, then expands only after policy and application tests pass.
 
-## Common pitfalls
+### Worked diagnostic: locate where application-aware handling occurs
 
+A service pair can pass a basic connectivity check while an HTTP method restriction remains unenforced. First identify the required decision layer: endpoint identity and port, HTTP method or path, peer authentication, or traffic confidentiality. For an HTTP rule, confirm the relevant Cilium L7 proxy capability is enabled and supported for the protocol. Then inspect the policy and shared proxy path for the selected workloads. Sidecarless architecture avoids a proxy container per pod, but it does not mean that no proxy component participates.
+
+If the observed request is forwarded at the network layer but the application operation is still allowed, verify which component performs the HTTP decision and whether the rule is attached to the intended endpoints. If the requirement is only workload connectivity, keep the policy at L3/L4. Record the source identity, destination, policy layer, and test result so that a later change does not confuse connectivity, application authorization, and encryption.
+
+:::predict A staging test shows TCP connectivity between two services, but an HTTP `DELETE` request is still accepted even though the requirement allows only `GET`. The pods have no per-pod proxy containers. Does the sidecarless design prove that the Layer 7 rule is active?
+No. Sidecarless describes proxy placement, not the absence of shared proxy processing. Confirm the supported Cilium L7 proxy path, inspect the policy selecting the destination, and test both methods against the effective configuration. A successful TCP check alone does not demonstrate HTTP method enforcement.
+:::
+
+:::warning Common pitfalls
 - **Assuming sidecarless means proxyless.** Cilium can use Envoy for L7 processing. Identify the proxy path for each selected feature.
 - **Using an IP address as durable workload identity.** Pod addresses change. Base security intent on the supported identity and policy model.
 - **Treating encryption as authorization.** Encryption protects traffic contents on a path; it does not decide which application operation a caller may invoke.
 - **Adding L7 policy without an L7 requirement.** Keep policy at the simplest layer that satisfies the stated control objective.
 - **Ignoring shared component scope.** A centralized or node-level proxy can create a larger operational blast radius than one proxy per pod.
 - **Copying application retry behavior into infrastructure without review.** Retry safety depends on operation semantics and can amplify outages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish shared mesh responsibilities from behavior embedded in application code.
 - Explain why Cilium combines eBPF datapath processing with a proxy for application-layer features.
 - Compare the operational placement and tradeoffs of sidecar and sidecarless designs.
 - Match network policy, L7 processing, observability, and encryption to separate requirements.
 - Recognize that sidecarless architecture can still use shared proxy components.
+:::
 
 ## Summary
 

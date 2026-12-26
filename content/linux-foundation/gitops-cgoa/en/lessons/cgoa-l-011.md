@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital group runs a patient scheduling service in Kubernetes. A change ticket asks the team to keep two application replicas available, expose the service only through the internal gateway, and use a particular container image. Previous operators followed a runbook of imperative commands. One missed a step during an overnight repair, leaving the live deployment with three replicas and an unreviewed public ingress. The platform team needs a description that states the approved outcome clearly enough for a controller and a reviewer to evaluate.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,37 @@ For a manual repair, the responder first records what changed and why. If the re
 
 The team also plans for failed reconciliation. If the controller reports a build or permission error, the operator reads its conditions and events, fixes the source or access issue, then observes another reconciliation. Repeatedly applying commands by hand may hide the original cause and create a second source of intent. A controlled repair keeps the desired-state record and the live system aligned.
 
-## Common pitfalls
+### Worked case: a drift alert with two plausible owners
 
+A finance team receives an alert that a production namespace differs from its declared configuration. The dashboard highlights a changed service account annotation and a replica count that is lower than the repository value. The application owner says no release occurred. The platform engineer notes that a maintenance controller ran overnight. The security analyst suspects an unauthorized manual edit. Each explanation is plausible, and the diff alone does not identify who or what changed the live objects.
+
+The incident lead captures the alert timestamp, managed resource names, current values, controller status, audit events available to the organization, and the source revision. The source revision is current and renders the expected annotation and replica count. An audit event attributes the annotation update to the approved maintenance identity. A separate event shows the replica reduction came from an autoscaling controller within its configured range. The observed difference has two causes, not one. Neither event currently supports the unauthorized-edit explanation.
+
+The team checks ownership boundaries before forcing reconciliation. The annotation is managed by the platform policy and should return to its declared value. The replica count is intentionally adjusted by the scaling controller, so treating the live count as a simple unmanaged edit could cause repeated conflict. The application and platform owners verify how the GitOps controller handles that field and the scaling controller’s ownership. They correct the ownership configuration through the normal review process, then observe whether the alert clears without suppressing unrelated drift detection.
+
+The case demonstrates that “drift” describes a difference, not a root cause. A direct human change, another controller, admission mutation, or an incomplete render can produce similar symptoms. Before applying a force or prune operation, identify the field manager or event source where available, compare source and live state, and establish which controller is authorized to own the field. Forceful correction can remove a legitimate controller-managed value or cause disruption. A narrow, evidence-based action is safer than treating every difference as unauthorized.
+
+The incident ticket records the two field-level findings separately, the owners who approved the correction, the source commit, and the post-change status. The team retains the alert history because it shows when the mismatch appeared and whether the resolution was effective. If later events show a human identity changed another field without an approved ticket, that becomes a distinct security investigation. The evidence threshold should be the same: identify the actor or controller, establish the intended ownership, and preserve the relevant records before remediation.
+
+:::predict At 02:10, the source revision is current. Audit records attribute an annotation change to the approved maintenance identity, while a scaling controller reduced replicas within its configured range. What is the safest first response to the drift alert?
+Separate the two field changes and confirm ownership before forcing reconciliation. The annotation is platform managed, while the replica count is being managed by a scaling controller. Review field ownership and controller behavior, then correct only the configuration that has an approved owner and verify the resulting status. The available evidence does not support treating both differences as a single unauthorized manual edit.
+:::
+
+:::warning Common pitfalls
 - **Writing only a sequence of commands.** Record the target properties so another operator can inspect the intended result.
 - **Treating a manifest as a complete service specification.** Review policy, dependencies, probes, and network boundaries separately.
 - **Assuming the controller succeeded because a commit merged.** Check reconciliation conditions and service health after applying.
 - **Sharing ownership of the same fields.** Assign a clear controller or team owner to each managed boundary.
 - **Editing live state without an incident record.** Capture the reason and reconcile the source promptly.
 - **Assuming removal is harmless.** Check pruning and deletion behavior before removing a managed object from source.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify declarative state as a description of the intended outcome.
 - Distinguish an authoritative target from a sequence of manual operations.
 - Evaluate whether a declaration is scoped to the correct managed objects.
 - Recognize that reconciliation attempts convergence but can fail or remain incomplete.
+:::
 
 ## Summary
 

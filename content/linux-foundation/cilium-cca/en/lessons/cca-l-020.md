@@ -33,9 +33,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team is preparing a controlled rollout of a new reporting service. During the change window, its readiness probe succeeds, but users report intermittent failures when the reporting pods call an internal API. The operator needs a visual way to inspect observed dependencies and individual flow events, then provide evidence to the change lead without exposing the UI broadly.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,28 @@ If the UI cannot connect, troubleshoot the access chain in order: Cilium status,
 
 When a dependency edge is present, inspect its associated events rather than relying on graph appearance alone. A relationship may include successful and failed exchanges over the displayed period. The event details help identify which endpoint initiated traffic and whether Cilium forwarded or dropped it. Keep the diagnostic statement precise: report that events were observed with a particular verdict, then ask the application owner to correlate request identifiers or timestamps with application behavior.
 
-## Common pitfalls
+### Worked diagnostic: separate an observed edge from a successful request
 
+During the change window, the service map shows a reporting-to-internal-API edge, and one selected flow event has a forwarded verdict. The user still reports an error. The edge proves that communication was observed in the selected data scope; the forwarded event proves that Cilium forwarded that exchange. Neither shows that the API returned the expected application result. Record the selected namespace and time interval, then correlate the event timestamp with the application request log and the reporting service's response. If the user failure occurred outside the displayed interval, repeat the observation for a bounded, approved test. Keep the port-forward open only for the inspection and stop it once the evidence is captured.
+
+:::predict The Hubble map contains an edge from `reporting` to `internal-api`, and a selected event is marked forwarded. The reporting application still records a failed request at the same time. What can you conclude, and which evidence should you inspect next?
+You can conclude that Cilium observed and forwarded a matching network exchange in the selected scope. You cannot conclude that the application operation succeeded. Correlate the timestamp and request with application logs or a service-level check, and inspect any related flow events before proposing a network-policy change.
+:::
+
+:::warning Common pitfalls
 - **Treating the graph as the full service architecture.** It depicts observed dependencies in the available flow data.
 - **Assuming the UI sees every node automatically.** Confirm Relay-backed cluster visibility and its health.
 - **Leaving the local forward running after the incident.** Stop it when observation ends and keep evidence in approved channels.
 - **Enabling components with an unmanaged configuration change.** Follow the cluster's Cilium or Helm change process.
 - **Using a green readiness probe as evidence that all calls succeed.** Inspect flow events and application behavior for the reported path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize the service map as a view of observed, not intended, dependencies.
 - Know how the UI is enabled and opened with the Cilium CLI.
 - Select a namespace and inspect recent flow events relevant to an incident.
 - Understand why Relay and generated traffic affect what appears in the UI.
+:::
 
 ## Summary
 

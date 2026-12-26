@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional software company receives repeated requests for short-lived Kubernetes worker environments. Each request needs the same baseline packages, monitoring agent, and access configuration, but teams currently follow a runbook by hand. The platform group wants an automation entry point that is repeatable, reviewable, and limited to the requested environment.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,30 @@ The platform operator reviews the proposed target set and output. If a node is u
 
 For a new service capability, begin with a small role interface. Write down required inputs, allowed values, target groups, permissions, and expected outputs. The role should own the implementation details and provide useful task names. Handlers can group follow-up actions such as restarting a service when its configuration changes. A platform engineer can then review a role change independently from a requester’s data-only change.
 
-## Common pitfalls
+### Worked diagnostic: find where a self-service boundary widened
 
+A monitoring-agent request passes syntax validation, but the resolved host list includes production workers even though the request was approved for staging. The playbook parses correctly; the target scope is still wrong. Compare the inventory group and platform-owned host pattern with the request data, then stop before execution. Do not rely on the role's environment variable to contain the blast radius if the play itself selects production hosts. After the fixed inventory is reviewed, verify the resolved list, source revision, role input, and runner identity as one request record. Keep the role implementation separate from ordinary request data so a requester cannot replace privileged tasks or alter inventory. A successful run should report per-host outcomes and preserve enough detail to distinguish changed, failed, and unreachable hosts.
+
+:::predict `ansible-playbook --syntax-check workers.yml` passes, but `--list-hosts` for an approved staging request includes production workers. Should the operator trust the request's `environment: staging` value and run it?
+No. Stop before execution. Correct the platform-owned inventory or host pattern, review the resolved target set, and bind the preview to the same source revision and inventory used for the approved run. A variable does not override an unsafe target selection.
+:::
+
+:::warning Common pitfalls
 - **Using an unrestricted host pattern.** A self-service job can touch more nodes than expected. Fix inventory groups and display the resolved host list before applying.
 - **Assuming every task is idempotent.** Shell and command operations may repeat side effects. Prefer state-aware modules and test a second run.
 - **Exposing implementation variables as requester inputs.** Limit the contract to approved values and keep privileged choices in platform-owned code.
 - **Treating check mode as a complete rehearsal.** Unsupported modules and registered-variable conditionals can make its report incomplete. Validate normal behavior in a disposable environment.
 - **Putting secrets in diffs or logs.** Protect output and suppress diff for sensitive files or values.
 - **Retrying a partially failed play without inspecting results.** Identify completed and failed hosts, then retry only when repeated tasks are safe.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an ordered playbook workflow from reusable role content.
 - Explain why state-aware modules make repeated provisioning safer.
 - Choose bounded inputs and target patterns for self-service requests.
 - Describe what syntax checking, host listing, check mode, and diff mode can reveal.
 - Identify execution identity, review, and audit evidence as parts of the platform workflow.
+:::
 
 ## Summary
 

@@ -35,9 +35,9 @@ status: draft
 exam_version: Current public CGOA outline checked 2026-12-13
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer is replacing the checkout service during a busy quarter. The platform team can roll new pods gradually, run old and new versions side by side, or direct a small share of traffic to a canary. The product owner also wants the code deployed before a feature appears to customers. The team must choose how to change the running workload and separately decide how to release the capability.
+:::
 
 ## What you need to know
 
@@ -102,21 +102,25 @@ For a rolling alternative, the team could update one Deployment's image and moni
 
 In any pattern, rollback is an operation that needs authorization and verification. Reverting the Git change can restore the prior declared image or routing configuration, and the reconciler can apply that state. If the system has already written data in a new format, reverting manifests may not safely reverse those writes. Keep recovery procedures, data migration strategy, and feature-flag behavior in the change plan.
 
-## Common pitfalls
+:::predict Checkout pods complete a rolling replacement, but the new payment option remains disabled for customers. Error rates are stable and the feature owner asks whether the service is already released. Which state changed, which state did not, and what evidence remains necessary?
+The workload deployment changed because candidate instances replaced the prior ones. The user-facing capability remains unreleased while its feature flag is disabled. Stable error rates support service health but do not prove the option works when enabled. Verify the intended cohort, flag authorization and default, then use an approved limited release with business transaction checks. Keep deployment status and feature exposure as separate facts in the change record.
+:::
 
+:::warning Common pitfalls
 - **Treating deployment and release as synonyms.** Ask whether the question concerns running instances or user access to a capability.
 - **Assuming blue-green guarantees rollback.** Verify that data and external side effects remain compatible.
 - **Using pod count as a proxy for canary traffic.** Confirm the routing layer and actual traffic distribution.
 - **Promoting on controller status alone.** Include application level health and business transaction signals.
 - **Making a canary too narrow to measure.** Ensure the selected traffic reflects the behavior the team needs to evaluate.
 - **Leaving flags without owners.** Assign cleanup responsibility and track the flag's expected removal condition.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare the mechanics and tradeoffs of rolling, blue-green, and canary deployments.
 - Distinguish deployment of software from release of a feature to users.
 - Recognize the role of traffic routing, health signals, and approval gates in progressive rollout.
 - Explain why rollback plans must account for data and external side effects.
+:::
 
 ## Summary
 

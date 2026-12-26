@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital group runs separate Kubernetes clusters for its patient portal and internal scheduling service. An audit finds that engineers apply some changes from a laptop while a Flux installation updates other resources from a Git repository. The platform lead asks the team to document which systems are GitOps managed and which records define their intended configuration.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,25 @@ Suppose a scheduling deployment was scaled from two to five replicas through a d
 
 Do not copy the live object wholesale into Git without review. Live objects can contain generated fields, defaults, and status that are not desired configuration. Use the repository's established authoring format and examine a rendered result where appropriate. This keeps the source concise and prevents generated data from becoming accidental policy.
 
-## Common pitfalls
+:::predict gitops-cgoa-007: The hospital audit finds a patient portal deployment in a Flux managed path and a scheduling service changed only by direct laptop commands. The portal controller reports a current revision; the scheduling cluster has no reconciler record for that service. Which system can the team currently identify as GitOps managed?
+The evidence supports identifying the patient portal resources in the Flux path as GitOps managed, subject to confirming the target boundary and ownership. The scheduling service has evidence of manual administration, but no identified reconciler or desired-state source. Do not call the whole cluster GitOps managed based on the portal. Document the scheduling service as an ownership gap and establish an approved source, scope, and reconciler before claiming that it is under GitOps control.
+:::
 
+:::warning Common pitfalls
 - **Calling every cluster resource GitOps managed.** Verify that a reconciler owns the object and identify its source path.
 - **Treating Git as proof of deployment.** Check the target controller status and the applied revision.
 - **Using “state store” without context.** Specify whether you mean desired configuration, fetched artifacts, or observed runtime data.
 - **Ignoring overlapping ownership.** Assign one clear writer for each object or field where controllers can conflict.
 - **Committing raw credentials because a repository is private.** Use controlled secret references and narrowly scoped access.
 - **Assuming a manual change will persist.** Reconcile the incident decision with the declared source and controller behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the managed target from the repository that contains desired configuration.
 - Explain why actual runtime state and desired state are separate records.
 - Identify the source, path, reconciler, and target boundary in a GitOps arrangement.
 - Recognize that controller status complements, but does not replace, version history.
+:::
 
 ## Summary
 

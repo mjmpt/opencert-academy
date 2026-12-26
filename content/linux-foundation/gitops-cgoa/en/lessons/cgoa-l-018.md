@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health insurer has a Kubernetes service for internal policy documents. A release changed an access-control manifest and introduced an application dependency with a known vulnerability. Operations wants faster deployments, while security requires evidence of review and scans before production. The platform lead must map DevOps and DevSecOps onto GitOps without turning each commit into an unchecked production change.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,26 @@ source change
 
 Each arrow has a decision or evidence point. A failed scanner blocks only when policy requires it and the job is configured correctly. An approved merge does not imply a healthy service. Successful reconciliation does not prove that the application behaves securely. Monitoring and incident response remain necessary after the controller reports the desired resources as applied.
 
-## Common pitfalls
+:::predict A production change passes policy checks and is merged. The reconciler applies it, but errors rise only for requests handled by the new version. The deployment dashboard is green and a reviewer suspects unrelated traffic. What should the incident lead compare before expanding exposure?
+Compare version-attributed request success, duration, and business outcomes over the same interval. Confirm candidate and stable populations are measured consistently. A green deployment dashboard establishes rollout status, not application correctness. Test the unrelated-traffic hypothesis against request labels and timing. Hold or reverse exposure under the release gate if the candidate is implicated, preserve evidence, and link the source change to the runtime response.
+:::
 
+:::warning Common pitfalls
 - **Calling DevOps a tool choice.** A pipeline or controller supports practices; teams still need shared service ownership and useful feedback.
 - **Moving all security review to the end.** Add appropriate checks during change development, then retain risk-based review for production exposure.
 - **Treating a green pipeline as a security guarantee.** Confirm which scanners ran, what they cover, and how findings and exceptions are handled.
 - **Letting CI write directly to production without a clear boundary.** Prefer a controlled promotion path and narrowly scoped credentials that match the operating model.
 - **Promoting mutable image tags.** Record an immutable artifact identity so reviewers and incident responders know what was deployed.
 - **Blindly reverting after an incident.** Consider vulnerability status, data migrations, and current security conditions before restoring an earlier revision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate collaboration, automation, and operational feedback to DevOps.
 - Identify how security scans and policy checks can run during the software lifecycle.
 - Distinguish testing and artifact creation in CI from delivery and reconciliation responsibilities.
 - Explain why immutable artifacts and reviewed environment changes improve traceability.
 - Choose recovery actions using service health and security context.
+:::
 
 ## Summary
 

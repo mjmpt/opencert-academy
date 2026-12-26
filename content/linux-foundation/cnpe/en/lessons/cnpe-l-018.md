@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform team introduced a `TenantEnvironment` custom resource for development namespaces. Six months later, teams need a maintenance policy and the platform wants to rename one field for clarity. Some clusters still run clients that submit the original API version. The team must evolve the CRD without losing stored objects or surprising those clients.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,63 @@ When clients have migrated, plan storage migration separately. Inspect the CRD's
 
 The team also handles a validation change: `maintenance.timeZone` becomes required. Before changing the schema, it checks current objects and populates an explicit value where needed. It tests updates from older clients, because an older client might send a full object without the new field. If a safe default exists and is part of the product contract, the team can define one. Otherwise, it should update clients before making the field mandatory.
 
-## Common pitfalls
+### Diagnostic follow-up: protect meaning during a version migration
 
+A `v1alpha1` object stores `maintenanceWindow: 02:00-03:00 UTC`. The new `v1beta1` structure requires `timeZone` and `start`. Before switching the storage version, verify that the conversion strategy can represent every existing value and round-trip it without loss. Test reads in both served versions and check conversion webhook health and admission errors. If an old value cannot be represented, do not silently invent a timezone or discard information; define an approved mapping or keep the migration blocked until owners resolve it.
+
+After conversion and controller tests pass, inspect `status.storedVersions` and follow the supported process for rewriting persisted objects. Confirm reads through the new storage version and verify the old stored version is no longer listed before marking it unserved. Track old-version client requests and notify owners with a migration date. Repository searches are useful evidence but do not prove that no manually maintained client exists.
+
+A validation change that makes a new field required needs its own compatibility review. Check existing objects and older clients that may send full objects without the field. Use a default only if it is part of the product contract. Keep a recoverable backup and rollback plan for the migration window.
+
+:::predict An old `maintenanceWindow` value cannot be converted to the new `timeZone` and `start` fields without guessing. What should the team do before changing the storage version?
+Stop the migration and obtain an approved mapping or resolve the value with its owner. Test conversion and round-trip behavior for existing objects first; do not invent a timezone or accept a lossy conversion.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-018-crd-version-migration",
+  "type": "branch",
+  "title": "Review a custom resource version migration",
+  "prompt": "Protect existing object meaning before changing the stored API version.",
+  "trademark": "Illustrative Kubernetes API administration exercise based on Kubernetes documentation. OpenCert Academy is independent of the Kubernetes project.",
+  "start": "conversion",
+  "nodes": {
+    "conversion": {
+      "prompt": "An existing `v1alpha1` object has a maintenance-window string that cannot be mapped to the new timezone and start fields without guessing. What should the team do?",
+      "choices": [
+        {"label": "Block the migration and agree an explicit mapping with the object owner, then test round-trip conversion.", "verdict": "best", "outcome": "The old value is preserved until its meaning can be represented safely.", "explain": "Do not invent a timezone or perform a lossy conversion. Validate every stored value before changing storage behavior.", "next": "storage"},
+        {"label": "Set a default timezone for all old objects and continue without owner review.", "verdict": "avoid", "outcome": "The default may change the meaning of existing requests.", "explain": "A default must be part of the product contract, not an unreviewed assumption about stored data."},
+        {"label": "Remove `v1alpha1` immediately so clients must use the new version.", "verdict": "avoid", "outcome": "Existing data and clients may become unreadable or incompatible.", "explain": "Keep the old version served while conversion, storage rewrite, and client migration are verified."}
+      ]
+    },
+    "storage": {
+      "prompt": "The mapping is approved and conversion tests pass. What evidence is needed before marking the old version unserved?",
+      "choices": [
+        {"label": "A repository search showing no `v1alpha1` references.", "verdict": "avoid", "outcome": "The search cannot prove that no manually maintained client exists.", "explain": "Also review API usage evidence, owner migration status, stored versions, and successful reads through the new storage version."},
+        {"label": "Inspect `status.storedVersions`, rewrite persisted objects using the supported process, and confirm the old stored version is gone and new-version reads succeed.", "verdict": "best", "outcome": "Storage migration is demonstrated before serving behavior changes.", "explain": "Track client requests and complete the supported storage rewrite before marking the old API version unserved."},
+        {"label": "Change `storage: true` and delete the conversion webhook immediately.", "verdict": "avoid", "outcome": "The change skips persisted-object and conversion validation.", "explain": "Keep conversion behavior available until stored data and clients are verified through the new version."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the storage flag migrates existing objects.** Inspect stored versions and perform a deliberate migration.
 - **Removing an old served version as soon as new manifests ship.** Inventory clients and provide a transition period.
 - **Treating a renamed field as a cosmetic edit.** Decide how old and new representations map and test round trips.
 - **Installing a conversion webhook after enabling conversion.** Deploy and validate its service and certificates before the CRD depends on it.
 - **Adding a required field without examining existing objects.** Populate or default values before tightening validation.
 - **Preserving every unknown field for convenience.** Prefer explicit schema fields for data that drives platform behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret `served` and `storage` independently.
 - Identify when a conversion webhook is needed to preserve meaning between API versions.
 - Recognize why changing a schema can break manifests and clients.
 - Plan a version migration that accounts for stored objects as well as requests.
 - Compare additive, semantic, and removal changes by their compatibility effects.
+:::
 
 ## Summary
 

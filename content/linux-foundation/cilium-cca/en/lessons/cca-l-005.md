@@ -36,9 +36,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider runs an API in the `records` namespace and a user interface in `portal`. A security review finds that any pod can reach the API on its application port. The platform team needs to express a narrow access contract and predict which traffic the change will affect before applying it.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,59 @@ A safe change process includes a manifest diff, selection review, and a connecti
 
 Do not start with a cluster-wide selector to save typing. A selector that matches every endpoint can change enforcement across system workloads and create an outage. Keep the scope tied to the ticket, use labels owned by the application team, and record why each allowed peer exists. If a necessary peer is not known, investigate the traffic first rather than adding an unrestricted allow as a temporary fix.
 
-## Common pitfalls
+### Diagnostic follow-up: validate both sides of the access contract
 
+The API owner confirms that the UI is the only expected application peer, but monitoring also probes the API and a migration job runs during a change window. Add each required peer to the flow inventory before treating the sample policy as complete. Confirm the actual labels and namespace for UI, monitoring, and migration workloads, then decide whether each source needs access and on which port. The policy's endpoint selector chooses the API pods; the ingress peer selector should match only an approved identity. Do not add a peer merely because its name sounds familiar.
+
+In a non-production namespace, test from one approved UI Pod and one unapproved source. Verify the UI flow reaches TCP 8443 and the unapproved flow remains denied. Test monitoring and migration separately if they are approved dependencies. Observe policy verdicts and application health, and record which endpoint labels matched. If an approved peer is blocked, compare its actual identity and port with the policy before changing the rule. A successful UI request does not prove that every required dependency works, and one denied test does not prove the policy is narrowly scoped.
+
+:::predict The UI request succeeds after the policy is staged, but the approved monitoring probe fails. What evidence should be collected before adding another ingress peer?
+Capture the probe's source endpoint identity and labels, namespace, destination endpoint, protocol, port, and policy verdict. Confirm the probe is an approved dependency with the service owner, then add only the matching scoped peer if the evidence supports it.
+:::
+
+```oca-lab
+{
+  "id": "cca-l-005-policy-contract-review",
+  "type": "branch",
+  "title": "Validate a policy access contract",
+  "prompt": "Review selected endpoints and required peers before approving the policy.",
+  "trademark": "Illustrative Cilium policy exercise. OpenCert Academy is independent of the Cilium project.",
+  "start": "selection",
+  "nodes": {
+    "selection": {
+      "prompt": "A namespaced policy selects `app=records-api` and permits the portal namespace and app label on TCP 8443. The UI test succeeds, but a monitoring probe is blocked. What should be checked first?",
+      "choices": [
+        {"label": "Check the probe's observed identity, namespace, destination port, verdict, and approved dependency with its owner.", "verdict": "best", "outcome": "The missing flow is investigated without broadening the API boundary.", "explain": "The endpoint selector and current UI peer are already working. Verify the probe identity and requirement before deciding whether it belongs in the contract.", "next": "decision"},
+        {"label": "Change the endpoint selector to match every pod in the cluster.", "verdict": "avoid", "outcome": "The change expands the policy to unrelated endpoints.", "explain": "A broad selector can alter enforcement for system and application workloads. Keep the API selector tied to its reviewed labels."},
+        {"label": "Remove all ingress rules so the probe can connect.", "verdict": "avoid", "outcome": "The rule no longer expresses the intended access contract.", "explain": "Removing the scoped rules can leave required traffic denied or widen access depending on applicable policies. Inspect the observed flow and policy first."}
+      ]
+    },
+    "decision": {
+      "prompt": "The service owner confirms the probe is required. Hubble shows its source identity and TCP destination port, and the labels do not match any current peer rule. What is the appropriate change?",
+      "choices": [
+        {"label": "Add a narrowly scoped peer matching the verified monitoring identity and required port, then retest the probe and an unapproved source.", "verdict": "best", "outcome": "The approved dependency is added while the negative boundary is checked.", "explain": "Use the observed identity and owner-confirmed requirement. Verify the permitted probe succeeds and an unapproved peer remains blocked."},
+        {"label": "Allow all namespaces on every port to avoid another monitoring outage.", "verdict": "avoid", "outcome": "The temporary allowance exceeds the documented dependency.", "explain": "The evidence supports one peer and port, not a cluster-wide allowance. Keep the contract narrow and record why the peer is allowed."},
+        {"label": "Change the API Service port even though the observed destination port is correct.", "verdict": "avoid", "outcome": "The adjustment does not address the source identity mismatch.", "explain": "The observed port already matches. Compare the peer selector and preserve the verified service mapping."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Reading the peer as the selected endpoint.** The top-level selector chooses governed endpoints. In ingress, peers are sources; in egress, peers are destinations.
 - **Assuming policy means deny by default everywhere.** In default mode, the first policy changes only the directions it defines for selected endpoints.
 - **Forgetting additive allows.** Review every policy that selects the endpoint because a broader matching rule also grants access.
 - **Using labels that do not exist.** Compare selectors with live workload labels and namespace identity before rollout.
 - **Treating a Service as a peer identity.** Select the actual endpoints and validate the source identities seen by Cilium.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine which endpoints a selector governs from its labels and namespace scope.
 - Interpret ingress as traffic entering selected endpoints and egress as traffic leaving them.
 - Predict which direction enters default deny when a policy selects an endpoint.
 - Combine overlapping allow rules instead of treating each policy as an isolated firewall list.
+:::
 
 ## Summary
 

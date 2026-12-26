@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payroll provider must release a new calculation service before a month-end processing window. The existing version is stable, while the candidate changes tax rounding and needs a full preview check against a production-like dataset. The platform team wants the candidate reachable for tests without sending ordinary employee traffic to it, then wants an explicit health decision before the live endpoint changes.
+:::
 
 ## What you need to know
 
@@ -122,22 +122,32 @@ The analysis template should return success only when its defined checks satisfy
 
 If the checks fail before promotion, production continues through the old active Service while the team investigates the candidate. If post-promotion monitoring detects a regression, the team can abort the rollout or select the previous stable version, depending on the rollout state and operational procedure. They also pause any data migration or worker change that would make old and new versions incompatible. Recovery instructions should identify the exact rollback action and the point at which a database restore is required.
 
-## Common pitfalls
+### Diagnostic follow-up: keep candidate analysis separate from promotion
 
+The preview Service is reachable from the test runner, but its analysis fails one approved payroll fixture. The active Service still points to the stable version. Keep production exposure unchanged while the team inspects the candidate result, fixture revision, and dependency checks. Confirm that the preview Service selects only candidate Pods and is not reachable by ordinary user traffic. A reachable preview is not a reason to promote; the analysis template is a gate only when its configured checks pass and the authorized owner approves.
+
+If the failed fixture is an input problem, correct it through the reviewed test process and rerun analysis. If the candidate calculation is wrong, stop promotion and investigate the release. Before any recovery, determine whether a data migration or worker change makes the previous version incompatible. After a successful promotion, observe errors, latency, and representative payroll actions. If post-promotion signals regress, use the documented abort or stable-version selection procedure and verify which version serves.
+
+:::predict Preview analysis fails an approved payroll fixture while the active Service still routes to the stable version. What should remain unchanged while the team investigates, and what evidence is needed before promotion?
+Keep the active Service on the stable version and verify preview isolation. Review the failed fixture, candidate result, dependency checks, and analysis status; promote only after the configured checks pass and the authorized owner approves.
+:::
+
+:::warning Common pitfalls
 - **Treating a ready Pod as a validated release.** Readiness confirms the configured probe, not the business behavior. Run representative preview checks.
 - **Sharing selectors between active and preview accidentally.** Verify labels and EndpointSlices before promotion, especially after changing the Pod template.
 - **Making preview public for convenience.** Limit its route and credentials, and check whether candidate requests can cause real side effects.
 - **Assuming the traffic switch reverses data changes.** Plan schema compatibility and data recovery separately from routing rollback.
 - **Using weak analysis criteria.** A passing process check may coexist with incorrect results. Define user-visible metrics and functional checks.
 - **Allowing a timeout to imply success by accident.** Review the configured promotion behavior and decide how inconclusive checks should be handled.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose blue-green when both versions must coexist and the candidate needs preview validation before a discrete traffic switch.
 - Distinguish the role of the active Service from the preview Service.
 - Explain how pre-promotion analysis can gate the selector change.
 - Recognize that routing rollback does not automatically reverse external side effects or database changes.
 - Compare blue-green capacity needs with canary exposure and traffic-shaping requirements.
+:::
 
 ## Summary
 

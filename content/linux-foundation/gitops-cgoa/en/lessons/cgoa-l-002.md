@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company operates a customer portal in two Kubernetes clusters. A developer changes a service image with a direct patch to diagnose a release issue. One cluster returns to the repository version after a few minutes; the other remains on the patched image and is marked out of sync. The on-call engineer must explain the difference without disabling the controls that protect production.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,73 @@ If the failure is an authorization error, inspect the service account and its ro
 | Live edit is reverted | Managed field differs from desired state | Submit intended value to source |
 | One cluster differs from another | Target or revision configuration | Compare cluster destination and source revision |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gitops-cgoa-002-reconcile-branch",
+  "type": "branch",
+  "title": "Trace the patched image",
+  "prompt": "Use the recorded cluster evidence to identify the cause and choose a safe correction.",
+  "start": "compare-clusters",
+  "nodes": {
+    "compare-clusters": {
+      "prompt": "The customer portal image was patched directly. Cluster A returned to the repository image after reconciliation. Cluster B still runs the patched image and reports OutOfSync. What should the on-call engineer establish first?",
+      "choices": [
+        {
+          "label": "Compare each cluster's reconciler scope, source revision, suspension state, and latest conditions before changing either target.",
+          "next": "resolve-drift",
+          "verdict": "best",
+          "outcome": "The differing control-loop evidence is preserved",
+          "explain": "The clusters have different observed behavior, so establish which source and controller govern each target. Suspension, scope, revision, or a failed operation can explain the difference. Read-only evidence avoids masking the cause."
+        },
+        {
+          "label": "Disable reconciliation in both clusters so the patched image cannot be changed again.",
+          "verdict": "avoid",
+          "outcome": "A production control is disabled without diagnosis",
+          "explain": "This prevents the intended controller from correcting drift and does not explain why the clusters differ. Identify the governing configuration and conditions before considering a scoped, approved pause."
+        }
+      ]
+    },
+    "resolve-drift": {
+      "prompt": "Cluster B is active, watches the expected production path, and reports a successful source fetch but an apply error for the patched resource. The patch is not approved as the steady state. What is the safest next action?",
+      "choices": [
+        {
+          "label": "Read the first apply error and relevant events, then correct the declared configuration or the specific apply cause through the reviewed change path.",
+          "verdict": "best",
+          "outcome": "The cause is addressed while desired state remains authoritative",
+          "explain": "A successful fetch narrows the failure to a later stage. The first apply error is more useful than repeatedly forcing a sync. Since the patch is not approved, do not encode it as desired state."
+        },
+        {
+          "label": "Force a broad synchronization and delete controller status so both clusters start over.",
+          "verdict": "avoid",
+          "outcome": "Evidence is discarded and unrelated resources may be affected",
+          "explain": "The recorded apply error already provides a focused investigation path. A broad action can affect more resources and remove useful diagnostic context."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict gitops-cgoa-002: Cluster A restored the declared image, while Cluster B remains patched and reports OutOfSync. In B, the source fetch succeeded but apply reports an error. What should the engineer inspect next?
+The failure is after retrieval, so compare the first apply error and related events with the resource and controller scope. Confirm that the controller is active and that the expected path includes the resource. Do not infer that the successful source fetch means the desired object was applied. Keep the unapproved direct patch from becoming the desired state. Once the specific cause is understood, correct it through the reviewed configuration or an approved, narrowly scoped operational procedure, then verify the reported revision and live image.
+:::
+
+:::warning Common pitfalls
 - **Treating detected drift as proof of successful correction.** Read the later condition and compare live state again.
 - **Changing controller permissions broadly to clear an error.** Find the denied resource and action, then scope the grant.
 - **Assuming identical repository URLs mean identical deployments.** Compare revision selectors, paths, overlays, destinations, and credentials.
 - **Confusing pruning with self-healing.** One concerns removal of resources absent from source; the other concerns live divergence, and configuration may differ.
 - **Leaving a reconciler suspended after an incident.** Record an owner and resume only after the source and live state are ready to converge.
 - **Using controller readiness as the only release signal.** Check application health and the user-facing service objective too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a feedback loop from source observation through apply and later verification.
 - Distinguish reconciliation failure from an application health failure.
 - Explain how direct edits interact with continuous correction.
 - Recognize the separate roles of automated sync, self-heal, and pruning.
 - Identify the source, target, status, and permissions to inspect when convergence stops.
+:::
 
 ## Summary
 

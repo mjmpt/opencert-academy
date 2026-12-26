@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company deploys a new payment gateway configuration through its GitOps repository. Checkout errors rise, and an engineer temporarily changes a live Service selector to route traffic to the stable deployment. The controller soon restores the repository value, bringing the errors back. The incident lead must make the recovery durable and preserve a clear record of the temporary containment.
+:::
 
 ## What you need to know
 
@@ -73,17 +73,80 @@ Access controls matter during this work. Limit who can merge the emergency corre
 
 After traffic stabilizes, preserve evidence and plan the forward correction. Identify whether the rollback will remain in place or whether a corrected deployment is required. Test the forward fix in an appropriate lower environment, and verify compatibility with the current data state. Document any manual action that is still present in the cluster and either codify or remove it. Compare the live state with the declaration after the controller resumes. Close the incident only when both the service owner and platform operator understand the residual risk.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gitops-cgoa-010-branch",
+  "type": "branch",
+  "title": "Resolve the pending rollout",
+  "prompt": "The service source controller fetched the new revision. The reconciler applied six replicas. Four pods are ready and two are pending; scheduler events say insufficient memory. Existing pods are healthy. A node maintenance drain began shortly before the change. Choose the next safe action.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "What evidence should guide the first step?",
+      "choices": [
+        {
+          "label": "Compare requested memory for six replicas with eligible capacity during the drain and confirm the finding with the capacity owner.",
+          "verdict": "best",
+          "outcome": "Evidence-led next step",
+          "explain": "Pending pods and scheduler events identify placement capacity as the immediate boundary. Validate that evidence before changing the desired replica count.",
+          "next": "second"
+        },
+        {
+          "label": "Retry source retrieval and ask CI to rebuild the manifest.",
+          "verdict": "avoid",
+          "outcome": "Misdiagnosis or unsafe action",
+          "explain": "Source retrieval and apply already succeeded. Repeating earlier stages cannot add eligible node memory."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The capacity owner confirms the pool cannot support six replicas during the window. What is the next action?",
+      "choices": [
+        {
+          "label": "Submit a reviewed source correction to the approved temporary replica count, then verify desired and ready counts plus service signals.",
+          "verdict": "best",
+          "outcome": "Evidence-led next step",
+          "explain": "The temporary capacity decision becomes traceable desired state. Verify reconciliation and runtime behavior after the controller applies it."
+        },
+        {
+          "label": "Delete the two pending pods manually and leave six replicas declared.",
+          "verdict": "avoid",
+          "outcome": "Misdiagnosis or unsafe action",
+          "explain": "The controller can recreate them, while the declared demand remains unresolved. The source must reflect the approved capacity decision."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked case: a “successful” deployment that never converges
+
+A campus platform team changes a service’s replica count from four to six during a scheduled enrollment window. CI reports that the manifest validation passed, the Git change merged, and the deployment job completed. Ten minutes later, the service still has four ready replicas and the dashboard shows intermittent errors. The incident channel has competing claims: the controller did not apply the revision, the cluster lacks capacity, or the application cannot start with the new setting. The team must locate the first stage where observed evidence diverges.
+
+The responder reads the source controller status and finds that it fetched the new commit and produced an artifact. The reconciler reports that it selected the expected path and applied the Deployment update. The live Deployment now specifies six replicas, but two new pods remain pending. Scheduler events report insufficient memory on eligible nodes. Existing pods are ready, and application logs show no startup error for the pending pods because they have not been scheduled. These facts eliminate a stale source as the immediate cause and do not support changing application configuration.
+
+The team checks the capacity report and confirms that a separate maintenance drain reduced available node capacity shortly before the rollout. A capacity engineer validates the node condition and the approved recovery choice. The service owner decides to restore four replicas through a reviewed source change until capacity returns. The controller applies that revision. The operator confirms four desired replicas, four ready replicas, and normalized request latency. The incident is not closed on the green controller status alone; target health and customer signals are also checked.
+
+This resolution preserves the operational distinction between the requested change and its runtime feasibility. CI validation can establish that a manifest is structurally acceptable. It cannot prove that the target has enough memory, that admission policy will accept every object, or that the application will be healthy. Similarly, a successful apply means the API accepted an update, not that every replica became ready. A reliable report names the source revision, rendered result, apply condition, workload events, and service outcome.
+
+The team also records the maintenance drain as a contributing condition and updates the next change review to include capacity evidence during node maintenance. It does not add a blanket rule that replica increases are unsafe. It adds a concrete check: compare requested resources for the additional replicas with allocatable capacity in the target pool and account for nodes unavailable in the approved window. That check addresses the evidence found in this incident while leaving unrelated services under their normal process.
+
+:::predict The source controller fetched the new revision, the reconciler applied six replicas, and the Deployment shows six desired pods. Two pods are pending with scheduler events reporting insufficient memory; existing pods are healthy. What should the operator investigate first?
+Investigate target capacity and the maintenance drain, because source retrieval, rendering, and API application have already succeeded. Pending pods have not started, so application logs cannot explain their scheduling state. Check requested resources against eligible node capacity, then follow the approved capacity or rollback decision. A source retry would repeat a successful stage and would not create memory on the target.
+:::
+
+:::warning Common pitfalls
 - **Editing production repeatedly.** A reconciler may restore the source value, creating a loop between the operator and controller.
 - **Suspending too broadly.** A broad pause removes automation from unrelated workloads and can hide further drift.
 - **Assuming the source update was consumed.** Confirm the observed revision and reconciliation condition before diagnosing application behavior.
 - **Using an old release without compatibility checks.** Schema, secrets, and external APIs may have advanced since that release.
 - **Leaving emergency state undocumented.** The next operator needs to know which changes were temporary and how to return to managed operation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 The objective is terminology, so focus on the meaning of rollback in a reconciled system. Identify which part of the desired state must change and how the controller will respond. Distinguish correction of the source from pausing automation or patching a live object. A safe response also checks whether the controller observed the new revision and whether the application recovered. Exam scenarios may describe symptoms rather than name a GitOps tool, so reason from source, observed state, reconciliation, and health.
+:::
 
 ## Summary
 

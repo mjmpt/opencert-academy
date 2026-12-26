@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software platform offers teams a workflow to provision approved Linux build workers. A recent run reported success, but one worker missed a configuration update because its automation task relied on an unsupported simulation path. The operations lead needs a validation and evidence process that catches scope errors, exposes incomplete previews, and makes production runs auditable.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,57 @@ Test the workflow with at least four cases before publishing it: a valid staging
 
 Finally, define who owns the role, inventory, credentials, and approval policy. Route alerts for repeated failures to the platform team. Remove access to obsolete credentials when ownership changes. Review execution logs for sensitive output and unexpected target patterns. A self-service workflow remains operational software, so its dependencies, tests, and permission model need maintenance as the platform evolves.
 
-## Common pitfalls
+### Worked diagnostic: a quiet preview can hide an unsupported task
 
+A playbook's check-mode output reports no changes, but one task calls a module whose documentation says it does not support check mode. A later conditional also uses a value registered by that task. The preview is incomplete, not evidence that the worker already matches the request. Identify the unsupported task and dependent condition, then use a disposable representative target to observe normal behavior. Separately inspect the resolved host list and ensure the preview and execution share the same inventory and revision. If diff mode is enabled, verify that the output does not expose a credential or private configuration. Only after these checks should a reviewer use the preview as one input to approval; the normal run still needs per-host results and an explicit verification step.
+
+```oca-lab
+{
+  "id": "cnpe-l-024-automation-validation",
+  "type": "branch",
+  "title": "Interpret validation evidence before execution",
+  "prompt": "Separate preview limitations from target-scope errors.",
+  "start": "preview",
+  "nodes": {
+    "preview": {
+      "prompt": "Check mode reports no change for a task that uses an unsupported module, and a later condition reads a registered result. What does the preview establish?",
+      "choices": [
+        {"label": "The worker is already correct because check mode is clean.", "verdict": "avoid", "outcome": "Overstate simulation evidence", "explain": "Unsupported modules may do nothing in check mode, and a dependent condition may differ in a normal run. The report is incomplete."},
+        {"label": "The preview is partial. Verify module support and the dependent behavior on a disposable representative target.", "next": "scope", "verdict": "best", "outcome": "Validate what the simulation cannot show", "explain": "Check mode is useful only within module support and task dependencies. A safe normal-run test supplies the missing evidence."}
+      ]
+    },
+    "scope": {
+      "prompt": "The staging request's host list now includes production workers. What should the reviewer do before considering the preview?",
+      "choices": [
+        {"label": "Stop execution, correct the platform-owned inventory or host pattern, and regenerate the preview against the reviewed revision and fixed target list.", "verdict": "best", "outcome": "Restore a bounded target scope", "explain": "A passing syntax check cannot make an unsafe host selection acceptable. Preview and execution must use the reviewed inputs."},
+        {"label": "Proceed because the role variable still says `staging` and the playbook passed syntax validation.", "verdict": "avoid", "outcome": "Ignore the resolved target set", "explain": "The actual host list controls execution scope. A variable and successful parse do not override the production hosts selected by inventory."}
+      ]
+    }
+  },
+  "trademark": "Illustrative, simulated Ansible automation review exercise."
+}
+```
+
+:::predict Check mode reports no changes, but the role contains an unsupported module and a conditional that depends on its registered result. Does this prove the worker is already configured?
+No. The simulation cannot report behavior for that unsupported task, and the dependent condition may differ in a normal run. Review module support and test the complete behavior on a disposable target. Keep the target list and reviewed revision bound to the preview and execution, and protect any sensitive diff output.
+:::
+
+:::warning Common pitfalls
 - **Treating a successful syntax check as operational validation.** Check scope, permissions, module support, and runtime behavior separately.
 - **Reading an empty check-mode report as proof of no change.** Verify module support and any conditions that depend on registered values.
 - **Sharing unrestricted diff logs.** Diff output can expose confidential configuration. Suppress sensitive diffs and restrict log access.
 - **Approving a preview for a different revision or inventory.** Bind preview and execution to the same reviewed inputs.
 - **Hiding partial failure behind a single job status.** Preserve per-host changed, failed, skipped, and unreachable outcomes.
 - **Granting the runner broad administrative credentials.** Scope identities to the capability and environment they serve.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare syntax, host-list, check-mode, and diff-mode validation.
 - Recognize the limitations of simulations and unsupported modules.
 - Select evidence that supports safe approval and post-run investigation.
 - Explain how inventories, role ownership, and runner permissions constrain scope.
 - Plan recovery for partial execution while considering idempotency.
+:::
 
 ## Summary
 

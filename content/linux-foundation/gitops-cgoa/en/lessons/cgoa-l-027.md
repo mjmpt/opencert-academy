@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company is standardizing deployments across three Kubernetes clusters. One team wants a visible application inventory and a central approval view. Another wants reconciliation resources managed alongside the platform configuration and operated through Kubernetes APIs. The platform lead must compare Argo CD, Flux, and other engines by control loop and team fit, not by assuming that one product name defines GitOps.
+:::
 
 ## What you need to know
 
@@ -107,22 +107,26 @@ For the Flux-managed platform area, the team separates source retrieval from app
 
 Before expanding either tool, the lead documents ownership by namespace, source path, and object set. A policy review identifies which controller service account can write each resource type. A change to a source URL or destination receives the same scrutiny as a change to the workload because it can redirect a controller’s authority. The team also tests controller outage behavior: existing workloads continue according to Kubernetes behavior, while new repository changes wait until the controller can resume. Recovery should not require an undocumented manual push.
 
-## Common pitfalls
+:::predict The application dashboard shows an Argo CD application as OutOfSync. The repository server rendered the expected revision, and the application controller event records a forbidden response when updating a resource in the `payments` namespace. A Flux controller manages a separate `platform` namespace. Is changing engines the evidence-based first response?
+No. The evidence points to an authorization boundary in the Argo CD application controller's target namespace. Confirm the intended destination, service identity, and narrowly scoped permission for the reported resource operation. The healthy render makes a source rendering defect less likely, while the Flux controller's separate namespace is not implicated by this event. Switching engines would not by itself correct a denied API request and could add competing ownership. Resolve the ownership and access policy, then observe the same application revision and resource status. Use engine selection to fit operational needs, not as a substitute for locating the failed reconciliation stage.
+:::
 
+:::warning Common pitfalls
 - **Treating a familiar interface as the definition of GitOps.** Compare reconciliation behavior and ownership, not dashboard appearance.
 - **Assuming automated sync means pruning.** Check the separate settings for deletion and live-edit correction.
 - **Giving a controller broad cluster-admin rights for convenience.** Match write privileges to the resources and namespaces it owns.
 - **Having two engines manage the same fields.** Assign exclusive ownership or define a safe handoff before enabling both controllers.
 - **Debugging only the final apply object.** In component-based systems, locate the failed source, render, dependency, or apply stage.
 - **Calling a commit-triggered job a reconciler.** Confirm that some controller continues to observe and report drift after the job exits.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the roles of the Argo CD API server, repository server, and application controller.
 - Describe Flux as cooperating controllers that reconcile Kubernetes resources from sources.
 - Compare application-oriented and composable-resource operating models.
 - Distinguish a continuous reconciler from a one-time CI deployment job.
 - Evaluate controller scope, source trust, and ownership when selecting a tool.
+:::
 
 ## Summary
 

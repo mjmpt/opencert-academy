@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company has three Kubernetes environments and several product teams. An audit finds that production manifests are edited in a shared repository without a clear review trail, while developers cannot tell which configuration revision is running in each cluster. The platform team needs a state-store design that supports review, controlled promotion, and a reliable answer to “what should this cluster run?”
+:::
 
 ## What you need to know
 
@@ -89,7 +89,7 @@ spec:
     name: prod-config-read-key
 ```
 
-The commit shown is a placeholder for a real revision. The source controller can report which revision it fetched. The deployment team records that revision with the change request and checks that the expected artifact is ready before investigating downstream reconciliation. If a team instead consumes a release artifact from an OCI registry, its source object should select the intended artifact and expose the observed revision or digest for the deployment record.
+The commit identifier in this example is illustrative. The source controller can report which revision it fetched. The deployment team records that revision with the change request and checks that the expected artifact is ready before investigating downstream reconciliation. If a team instead consumes a release artifact from an OCI registry, its source object should select the intended artifact and expose the observed revision or digest for the deployment record.
 
 Promotion should move an approved revision, not rebuild configuration differently for each environment without a reason. If environment-specific values are required, keep the differences explicit and reviewed. Avoid editing live objects as a hidden promotion mechanism. A reconciler may restore the declared value, leaving no durable history of the manual change.
 
@@ -108,22 +108,26 @@ The runbook names the repository owner, the reviewers who can approve production
 
 These options can be combined. For example, each environment repository can point to an application repository, and a release pipeline can publish a packaged artifact. The key is to retain a reviewable chain from source change through selected revision to the state observed by the reconciler.
 
-## Common pitfalls
+:::predict Production reports revision `c41e90`, but the release ticket approves `d28b11`. The configured source follows the production branch, and a later unreviewed commit is now at its head. Staging and production also use different directory paths in one repository. Which fact should be investigated first to explain the mismatch?
+Compare the revision actually observed by the reconciler with the approved revision, then inspect the production source reference and its history. A branch is a moving reference, so a branch name alone cannot establish what production consumed. The different paths may be intentional environment overlays and do not by themselves prove an error. Preserve the observed commit identifier and determine how the unreviewed commit became reachable by the production reference. Correct the promotion and review boundary in the source workflow, then verify the controller selects the intended revision. Do not edit the live cluster to conceal the source discrepancy.
+:::
 
+:::warning Common pitfalls
 - **Calling the cluster the state store.** The cluster contains live state; the source holds the declared target used for comparison.
 - **Assuming a directory is an access boundary.** Check actual repository permissions and policy enforcement.
 - **Promoting by copying files manually.** Use a reviewed, traceable revision change so the tested configuration is the one promoted.
 - **Following a moving reference without recording what was applied.** Capture the observed commit or digest in deployment records.
 - **Putting credentials in ordinary manifests.** Use the approved secret workflow and restrict access to keys and decryption authority.
 - **Keeping a backup without testing restoration.** Rehearse recovery and verify that the controller can fetch the restored source.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that the state store supplies desired configuration while the cluster holds observed live resources.
 - Compare repository layouts by access, ownership, and promotion requirements.
 - Select a moving or fixed revision reference according to update and traceability needs.
 - Recognize Git and OCI as possible source and distribution choices in supported tooling.
 - Include secret handling, source availability, retention, and recovery in state-store operations.
+:::
 
 ## Summary
 

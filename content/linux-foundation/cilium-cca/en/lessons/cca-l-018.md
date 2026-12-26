@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling platform sees failed requests from its appointment frontend to a backend API after a policy rollout. TCP checks appear healthy, but users receive inconsistent results. The operations team needs to determine whether HTTP requests are being forwarded, rejected by policy, or answered by the application, while avoiding a broad policy rollback.
+:::
 
 ## What you need to know
 
@@ -90,23 +90,81 @@ The team writes a short incident note with the scope, reproduction, and result. 
 
 For a policy drop, the note should identify the observed source and destination, the protocol event, and the policy under review. It should not include unnecessary request parameters or patient data. This keeps the investigation reproducible while limiting exposure.
 
-## Common pitfalls
+### Worked diagnostic: follow the request and response separately
 
+For the scheduling incident, capture one controlled request with a timestamp and known source workload. Query Hubble for HTTP traffic and compare the request and response events. If the request is `FORWARDED` and the response carries an application error status, the datapath permitted the observed request; correlate the timestamp with the API's application logs instead of broadening policy. If the request is `DROPPED`, inspect the endpoint identities, direction, and active L7 rule before proposing a narrowly scoped policy change.
+
+If only TCP drops appear, the connection may fail before an HTTP request exists. If no event appears, verify Relay or node-local scope, workload identity, time window, and visibility configuration. Keep request paths and other sensitive values in a restricted incident record. The useful conclusion states exactly what the flow proves and what remains unknown, such as backend health or business completion.
+
+```oca-lab
+{
+  "id": "cca-l-018-http-flow-triage",
+  "type": "branch",
+  "title": "Interpret an HTTP flow without overclaiming",
+  "prompt": "Use the request verdict and response evidence to choose the next diagnostic step and handle sensitive details safely.",
+  "start": "flow",
+  "nodes": {
+    "flow": {
+      "prompt": "Hubble Relay records a frontend HTTP POST as `FORWARDED` and a response with status 503. Users report failure. What is the best next step?",
+      "choices": [
+        {
+          "label": "Broaden the Cilium policy to allow every method and destination, then see whether the error disappears.",
+          "verdict": "avoid",
+          "outcome": "A forwarded request is misread as a policy denial",
+          "explain": "The flow shows the request was forwarded and an application error response followed. Broadening policy is unsupported by this evidence and would increase access."
+        },
+        {
+          "label": "Record the timestamp and workload identities, correlate the 503 with the API application logs, and leave the policy unchanged unless separate evidence shows a drop.",
+          "next": "handling",
+          "verdict": "best",
+          "outcome": "Network and application evidence are separated",
+          "explain": "A forwarded request and 503 response point toward application handling for the next check. Application logs can establish backend behavior that Hubble alone cannot prove."
+        }
+      ]
+    },
+    "handling": {
+      "prompt": "The flow URL contains a customer identifier. How should the operator record and share the evidence?",
+      "choices": [
+        {
+          "label": "Keep the necessary flow details in an access-controlled incident record and share a reference to it with the approved team.",
+          "verdict": "best",
+          "outcome": "The diagnosis remains useful while limiting data exposure",
+          "explain": "Hubble paths and workload names can be sensitive. Store only needed evidence in an approved restricted record rather than copying the identifier into broad channels."
+        },
+        {
+          "label": "Paste the complete URL and flow output into a public team chat so all responders can inspect it.",
+          "verdict": "avoid",
+          "outcome": "Sensitive request data is exposed beyond the required audience",
+          "explain": "Broad sharing can create a second data exposure. Use the approved access-controlled record and include only details needed for the investigation."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Hubble investigation exercise based on public Cilium documentation. Cilium is referenced for educational identification; OpenCert Academy is not affiliated with or endorsed by the Cilium project."
+}
+```
+
+:::predict Hubble Relay records a frontend HTTP POST as `FORWARDED` and a response with status 503. The request reached the datapath's forwarding decision, but users still report failure. Should you relax the policy or correlate this event with the API logs first?
+Correlate the timestamp and workload identities with the API logs first. `FORWARDED` shows that this observed request proceeded through the datapath; the 503 is an application response, not proof of a policy denial. Keep the policy unchanged unless separate flow evidence shows a drop, and limit any sensitive URL details to an approved incident record.
+:::
+
+:::warning Common pitfalls
 - **Treating a forwarded request as a successful transaction.** Check response details and application logs for the result after network forwarding.
 - **Treating a dropped TCP packet as an HTTP rejection.** A connection can be blocked before any Layer 7 request exists.
 - **Assuming all HTTP metadata is always available.** Verify protocol visibility, encryption context, and the selected observation scope.
 - **Using an empty query as proof that no traffic occurred.** Verify endpoints, Relay connectivity, time window, and visibility configuration.
 - **Using the service map as a transaction trace.** Inspect the individual flow and use application tracing for code-level execution.
 - **Copying sensitive paths into broad incident channels.** Share only the fields needed and use access-controlled records for details.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish L3/L4 flow information from Layer 7 protocol-aware information.
 - Interpret HTTP request and response events with their flow verdicts.
 - Recognize that forwarded network traffic can still receive an application error.
 - Explain why dropped transport traffic may prevent an HTTP event from appearing.
 - Describe the roles of the service map and individual Hubble flow records.
 - Identify visibility scope and data handling as part of a sound observation workflow.
+:::
 
 ## Summary
 

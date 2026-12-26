@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A digital services group offers self-service namespaces to application teams. One team deploys containers without resource requests, while another sets a memory limit far above its normal need. The platform wants safe per-container defaults and guardrails, while preserving a namespace-wide budget that reflects actual shared capacity.
+:::
 
 ## What you need to know
 
@@ -125,20 +125,32 @@ When a rollout fails, inspect the event and the namespace's quota usage. An erro
 | ResourceQuota | Aggregate namespace usage | Bounding total requests, limits, or object counts | Per-container tuning guidance |
 | Pod template or platform class | Workload conventions | Giving teams a supported starting configuration | Enforcement unless admission and quota policies back it |
 
-## Common pitfalls
+### Diagnostic follow-up: interpret an admission result correctly
 
+A test Pod omits requests and limits. After admission, its stored specification shows the LimitRange defaults. A second Pod asks for memory above the configured maximum and is rejected. These are separate LimitRange results: defaulting supplies values that were omitted, while the maximum rejects a value outside the allowed individual-container range. Neither result describes the namespace's aggregate budget. Check ResourceQuota separately to understand total requests, limits, and object counts.
+
+If a Pod passes admission but is Pending, read scheduler events and compare its effective requests with allocatable capacity on eligible nodes. A LimitRange default can change the request used for placement, but it does not make capacity available on a node. If the Pod is admitted and Ready but the application performs poorly, inspect application signals and workload metrics instead of raising the quota. Preserve the submitted manifest, admitted Pod spec, rejection event, and quota usage in the ticket so the platform owner can identify which control acted.
+
+A useful review record includes the namespace, submitted manifest, admitted Pod values, relevant LimitRange and ResourceQuota names, and the event that explains rejection or scheduling failure. Capture the effective object after admission rather than assuming the manifest was stored unchanged. When the team changes a default or maximum, repeat both the omitted-value and over-maximum tests. Then remove the test objects and confirm quota usage falls as expected. Keep this evidence with the policy revision so a future operator can distinguish a changed admission default from a workload-specific update.
+
+:::predict The API rejects a container whose memory limit is above the LimitRange maximum, while another Pod with omitted values is admitted with defaults. Which control handled each result, and what must be checked separately for namespace totals?
+The LimitRange maximum rejected the oversized individual value, and LimitRange defaults filled omitted values. Check ResourceQuota separately for aggregate namespace requests, limits, and object counts.
+:::
+
+:::warning Common pitfalls
 - **Using only a quota.** Workloads can still have unsuitable per-container values; add validated defaults and bounds where needed.
 - **Assuming defaults are harmless.** A default request affects scheduling and quota use, so test admitted manifests.
 - **Confusing admission rejection with scheduling failure.** Read events and policy usage before changing the workload.
 - **Giving every workload the same profile.** Use a small set of evidence-based classes for genuinely different demand patterns.
 - **Treating labels as enforcement.** A label records metadata unless an admission policy or controller acts on it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare per-container LimitRange controls with namespace ResourceQuota accounting.
 - Predict how omitted requests or limits can affect the admitted Pod and budget.
 - Select the relevant evidence for an admission error versus a scheduling failure.
 - Explain why defaults and ceilings need workload measurements and review.
+:::
 
 ## Summary
 

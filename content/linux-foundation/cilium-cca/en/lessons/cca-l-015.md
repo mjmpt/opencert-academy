@@ -37,9 +37,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer has one public Cilium entry point for its storefront and account services. The network team owns addresses, TLS certificates, and listener exposure, while each application team owns its hostname and path rules. The current Ingress objects mix both responsibilities, so an application change can request a shared edge change. The platform lead must decide whether Gateway API better represents these ownership boundaries.
+:::
 
 ## What you need to know
 
@@ -141,24 +141,34 @@ kubectl describe httproute storefront -n storefront
 kubectl get service -n edge-system
 ```
 
-Remove the stray `a` if copying commands: the intended first line is `kubectl get gatewayclass`. During a real change, run commands separately and verify output at each stage. On the Gateway, check that the class is `cilium`, the configuration is accepted and programmed, and the listener reports attached routes. On the HTTPRoute, inspect parent conditions. `Accepted` indicates that the route configuration was accepted. `ResolvedRefs` indicates whether referenced objects such as the backend Service were found and valid. A route can be syntactically valid but unusable because the Gateway is absent, a namespace is not allowed, or the backend reference is unresolved.
+During a real change, run commands separately and verify output at each stage. On the Gateway, check that the class is `cilium`, the configuration is accepted and programmed, and the listener reports attached routes. On the HTTPRoute, inspect parent conditions. `Accepted` indicates that the route configuration was accepted. `ResolvedRefs` indicates whether referenced objects such as the backend Service were found and valid. A route can be syntactically valid but unusable because the Gateway is absent, a namespace is not allowed, or the backend reference is unresolved.
 
 Finally test the public hostname through the expected load balancer address and confirm TLS behavior. Cilium's Gateway controller creates a LoadBalancer Service by default, so the environment must provide a load-balancer implementation or use another documented exposure model. DNS must point to the assigned address. A healthy route status does not establish that external DNS, firewall policy, or the client path is correct.
 
-## Common pitfalls
+### Worked diagnostic: identify the owner of a rejected route
 
+When an application route fails to attach, compare the route namespace and kind with the Gateway listener's `allowedRoutes` rules. If the listener uses a namespace selector, confirm the namespace has the platform-controlled label and that application teams cannot grant that label to themselves outside the approved process. If the route references a backend in another namespace, inspect the reference and any required ReferenceGrant separately. Do not respond to a rejected route by allowing every namespace to attach to the public listener.
+
+Once attachment is accepted, check that the backend reference resolves and that the route hostname fits the listener. Then test the expected address and hostname and inspect the response. This preserves the role split: platform owners manage the listener and attachment gate; application owners manage permitted routes. Record which team owns each correction, because a route rejection may be the intended result of the boundary rather than a controller failure.
+
+:::predict An HTTPRoute is rejected by a shared HTTPS Gateway. The listener allows routes only from namespaces labeled `edge-access=public`, and the application namespace lacks that label. Should the application team add the label itself or ask for cluster-wide attachment permission?
+No. The label is a platform-controlled attachment gate. Ask the platform owner to review the route request and apply the label only if the namespace is approved. Then recheck route acceptance and backend references. Do not broaden listener permissions to work around one rejected attachment.
+:::
+
+:::warning Common pitfalls
 - **Treating Gateway API as automatically portable.** Check the controller's supported versions, route types, and fields before relying on a feature.
 - **Assuming the Gateway owns every application rule.** Put route rules with their application owner and retain listener controls with the infrastructure owner.
 - **Applying routes before installing CRDs.** Confirm the API resources exist before debugging controller behavior.
 - **Granting every namespace attachment permission.** Use a deliberate namespace policy and protect the labels that satisfy it.
 - **Reading `Accepted` as proof of end-to-end reachability.** Check `ResolvedRefs`, listener status, address assignment, DNS, and a client request.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the GatewayClass, Gateway, and route responsibilities.
 - Explain how Gateway API separates infrastructure configuration from application routing.
 - Compare that separation with Ingress, which places host, path, backend, and TLS intent in an Ingress resource.
 - Recognize that controller support, CRDs, attachment policy, and environment requirements still matter.
+:::
 
 ## Summary
 

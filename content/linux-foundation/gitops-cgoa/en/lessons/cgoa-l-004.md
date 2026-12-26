@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company runs an order API for retail customers. Its staging cluster has a manually created Service that routes requests to the order pods, but the Git repository contains only the Deployment. A rebuild of the cluster leaves the API running with no stable service address. The platform team must decide what belongs in the desired state description and how to keep that description meaningful across environments.
+:::
 
 ## What you need to know
 
@@ -105,21 +105,25 @@ A useful change review describes the desired outcome, the resource boundary, and
 | Deployment and Service with matching labels | Yes for stated objects and fields | Runtime health and external dependencies still need checks |
 | Ad hoc console procedure | Only if separately recorded | The durable target may remain unclear |
 
-## Common pitfalls
+:::predict gitops-cgoa-004: The order API Deployment is present in Git and its pods are running, but after a staging cluster rebuild the stable Service address is missing. What evidence best explains the failure and what belongs in the source?
+The Deployment proves that the workload declaration is present; running pods do not prove that a stable Service exists. Inspect the rendered resources and the managed path for a Service, then verify its selector matches the workload labels and its port configuration. If the Service is intended to be reproducible infrastructure, add its reviewed declaration to the appropriate source path and verify it after reconciliation. Avoid changing the Deployment image or restarting healthy pods without evidence connecting those actions to the missing address.
+:::
 
+:::warning Common pitfalls
 - **Declaring only the most visible object.** Include all resources within the stated management boundary, including service discovery where required.
 - **Confusing valid syntax with a valid design.** Check labels, selectors, ports, namespaces, and environment mappings.
 - **Expecting Git to infer missing intent.** A repository cannot express a requirement that the team has not specified.
 - **Treating a successful apply as proof of application health.** Verify endpoints and a suitable request path after reconciliation.
 - **Assuming shared configuration means identical environments.** Inspect overlays and rendered output for every target.
 - **Accepting drift without investigation.** Determine whether the change is intentional, temporary, or evidence of a fault before updating the source.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize concrete resource properties as part of a declarative desired state.
 - Identify when a stored description is incomplete for the intended managed outcome.
 - Distinguish a source revision from evidence that the runtime system works.
 - Explain why scope, ownership, and relationships between resources affect correctness.
+:::
 
 ## Summary
 

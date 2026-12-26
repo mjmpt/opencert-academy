@@ -37,11 +37,11 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs thousands of short-lived Kubernetes Pods across several worker pools. During a traffic spike, the operations team sees connection delays and frequent updates to host networking rules as replicas scale. A change proposal recommends enabling Cilium's eBPF host-routing and removing an iptables dependency used by a node-local security product. The security team asks whether the proposal is simply a faster replacement, while the platform team wants a safe migration plan.
 
 The right review compares the mechanisms and their integration points. iptables is a mature Linux packet filtering and NAT framework. Cilium's eBPF datapath uses kernel programs and maps for functions such as policy and service handling. Moving traffic handling into eBPF can reduce dependence on particular iptables paths, but it can also bypass netfilter hooks that another component expects. The operator must establish which features rely on those hooks, inspect the active Cilium mode, and test the actual workload before changing production.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,28 @@ In staging, they deploy the intended configuration on a disposable pool with the
 
 They compare the results with the baseline. If p95 latency improves but a required host firewall no longer sees a class of traffic, the change is not ready. They can evaluate a documented compatibility setting, revise the security design, or keep the current routing mode. Any alternative must be tested for its security and performance effect. The final change record names the supported Cilium and kernel configuration, expected packet paths, validation signals, and rollback steps. This allows on-call staff to recognize whether a later symptom reflects an application issue, policy decision, or datapath change.
 
-## Common pitfalls
+### Worked diagnostic: treat a missing host signal as a compatibility finding
 
+After a controlled host-routing change, application latency improves in the test pool, but a node-local security product no longer reports a class of host-originated traffic. The successful application test is not enough to accept the change. Compare the traffic path before and after the change, establish whether the component depends on a host-namespace netfilter hook, and check the active Cilium routing configuration. Preserve both performance measurements and the missing telemetry as separate findings. If the dependency is confirmed, evaluate a documented compatible configuration or keep the current mode while the security design is reviewed. Do not claim that eBPF is universally faster or universally replaces iptables; measure the representative workload and validate every required enforcement and monitoring integration.
+
+:::predict In a test pool, p95 latency improves after enabling eBPF host-routing, but the host security agent stops observing a traffic class it previously monitored. Is the change ready for production based on latency alone?
+No. The missing host signal is a compatibility finding. Confirm whether the agent depends on netfilter hooks that the new path bypasses, then test a supported alternative or retain the existing mode. Compare performance and required security telemetry before approval.
+:::
+
+:::warning Common pitfalls
 - **Calling eBPF a universal replacement for iptables.** Compare required features and hook dependencies in the actual deployment.
 - **Assuming lower latency without measurement.** Benchmark the target kernel, traffic pattern, and enabled policy set.
 - **Ignoring netfilter consumers.** Host-routing can bypass host-namespace netfilter tables for relevant traffic.
 - **Changing datapath settings without a migration plan.** Check version requirements and effects on existing Pods and nodes.
 - **Treating a healthy status as proof of application connectivity.** Run end-to-end checks and validate policy and telemetry behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Contrast netfilter rules with eBPF programs and maps at a high level.
 - Explain why dynamic Pod addresses can make address-centered rule updates operationally demanding.
 - Identify compatibility risks when a datapath bypasses netfilter hooks.
 - Choose evidence needed to compare performance and validate a migration safely.
+:::
 
 ## Summary
 

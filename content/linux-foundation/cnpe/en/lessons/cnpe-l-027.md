@@ -33,9 +33,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services platform has a monthly release review after a checkout change caused a burst of failed deployments. Leaders see that deployment frequency increased and conclude that the platform is improving. The platform team needs a service-level view that pairs delivery throughput with deployment instability and helps identify where a safe improvement is possible.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,30 @@ A useful review asks whether the service improved for its users, which part of t
 | Recovery | Failed deployment recovery time | How long does recovery take after a failed deployment? | Whether failures are becoming less frequent |
 | Runtime health | Latency, errors, saturation, SLO status | What does the service experience look like? | Whether delivery process changes caused it |
 
-## Common pitfalls
+### Worked diagnostic: interpret throughput with instability and runtime
 
+The service completed more production deployments this month and its median change lead time fell, but change fail rate and incident-driven rework both rose. This is mixed evidence, not an automatic improvement or failure verdict. Confirm the production-completion event and intervention definition are unchanged, then inspect the incident-linked deployments and runtime service signals for the same window. In the example review, several rework deployments share a configuration change; that association is a lead to investigate, not proof that the change caused every failure. Propose a small validation experiment and compare the same service, definitions, and observation windows afterward. Include sample size and user-facing health so a small number of events is not presented as a stable trend.
+
+:::predict For `catalog-api`, production deployments rose from 12 to 20 and median lead time fell, while change fail rate rose from 8% to 15% and rework deployments rose from 2 to 5. Is the delivery process clearly healthier?
+No. Throughput improved on those measures, but instability and incident-driven work also increased. Verify that event definitions are consistent, inspect the incident-linked changes and runtime health, and treat the figures as evidence for a focused experiment rather than a score or root-cause claim.
+:::
+
+:::warning Common pitfalls
 - Combining unrelated services hides a service that is getting worse. Report measures per application or service before any broader summary.
 - Counting pipeline starts as production deployments includes changes that never reached users. Define a production completion event and use it consistently.
 - Calling higher deployment frequency an improvement ignores failure and rework. Review throughput and instability together.
 - Comparing a small number of events as if it were a stable rate creates false confidence. Include the sample size and widen the observation window when appropriate.
 - Setting a quota encourages gaming and weakens the evidence. Use the measure to choose an experiment, then review the outcome.
 - Treating a metric change as a root cause skips investigation. Inspect release records, service health, and the actual change before acting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish change lead time and deployment frequency from failure and rework indicators.
 - Recognize why metrics should be scoped to an application or service and interpreted in context.
 - Pair delivery measures with runtime evidence when evaluating platform efficiency.
 - Use before-and-after observations to evaluate a change, while checking definitions and sample size.
 - Treat metrics as input to improvement work rather than a team quota or a diagnosis by themselves.
+:::
 
 ## Summary
 

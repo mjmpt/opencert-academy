@@ -33,9 +33,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer runs checkout in two Kubernetes clusters. A release engineer merged a memory limit change after review, but one cluster still shows the previous value. During the same window, an on-call operator raised replicas manually to protect a traffic spike. The platform team needs to determine which state is authoritative and how to preserve the temporary capacity safely.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,32 @@ When a cluster lags, check repository access, the source revision, controller ev
 | Workload health | Whether Kubernetes reports workload readiness | That the running image matches the approved artifact |
 | Incident ticket | Why an exception was made and who owns follow-up | That the repository now reflects the intended state |
 
-## Common pitfalls
+### Diagnostic follow-up: locate the reconciliation boundary
 
+A pull request changes the checkout image digest and memory request, then merges successfully. The application remains out of sync. First compare the controller's reported source revision with the merged commit and confirm that the configured source identity and path point to the intended repository content. Then inspect source access, controller events, render or build status, and the target namespace. A merge proves that Git contains the reviewed desired change; it does not prove that the controller fetched, rendered, or applied it.
+
+If the reported revision is current but rendering fails, investigate the manifest or build output. If synchronization is blocked, inspect the controller's reason and the relevant policy. If the resource applied but became unhealthy, separate reconciliation from workload readiness and application health. Do not rerun sync blindly if the change could replace a stateful object. Preserve controller events and logs before they expire, and verify any restoration through the same declared source and review path.
+
+A temporary replica increase is a different case. Confirm whether an HPA owns the field before editing it. If the exception must be time-bound, record owner, start time, restoration action, and follow-up. For a permanent change, update the correct declarative source and verify the applied revision. This prevents a live patch from silently diverging from the repository and being reverted by reconciliation.
+
+:::predict The pull request is merged, but the controller still reports the application out of sync. What should be compared before retrying reconciliation, and what does the merged commit not prove?
+Compare the controller's source revision, repository and path, source access, render status, events, and target destination with the merged commit. The merge does not prove the controller fetched, rendered, or applied the change, nor that the workload is healthy.
+:::
+
+:::warning Common pitfalls
 - **Treating a merged commit as a completed deployment.** Confirm the controller revision and target cluster.
 - **Treating sync status as service health.** Check readiness, probes, and user-facing signals separately.
 - **Leaving console changes undocumented.** Decide whether to codify or reverse every emergency edit.
 - **Allowing two controllers to own the same field.** Assign ownership and inspect repeated diffs.
 - **Using broad controller credentials.** Scope repository and cluster access to the application boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace desired configuration from Git to a Kubernetes reconciliation controller.
 - Distinguish source, synchronization, and workload health evidence.
 - Explain why out-of-band changes need an explicit resolution.
 - Identify field ownership conflicts between automation controllers.
+:::
 
 ## Summary
 

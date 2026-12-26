@@ -31,9 +31,9 @@ status: draft
 exam_version: Not stated on the current public exam page or exam-language guide
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has a payment namespace with an API and a PostgreSQL service. A security ticket says only the API pods may reach the database, on its database port, and only the database pods should accept that traffic. An engineer has drafted a Cilium policy, but the reviewer needs to confirm which endpoints it selects and whether the peer and port constraints express the ticket.
+:::
 
 ## What you need to know
 
@@ -122,20 +122,32 @@ The same selector review applies to a deny investigation. If the API label was m
 | Ingress or egress section | Which direction can become restricted |
 | Allow rule | Which matching traffic remains permitted |
 
-## Common pitfalls
+### Diagnostic follow-up: read a rule from selector to peer and port
 
+A policy in `commerce` selects `orders-db` endpoints. Its ingress peer requires both the `orders-worker` application label and the `commerce` namespace label, and its port rule allows TCP 5432. When a worker cannot connect, inspect these elements in sequence: confirm the selected database labels, confirm the worker labels and namespace, confirm the destination port and protocol, then review the observed flow verdict. This sequence tests the policy contract without changing addresses or adding a wider peer.
+
+If the worker is selected correctly but the actual source is in another namespace, the namespace condition intentionally prevents a match. Confirm with the workload owner whether that source is approved before editing the peer. If the labels match but the flow is denied, inspect the direction, applicable policies and service mapping. If the policy allows the flow but the connection still fails, investigate routing, endpoint readiness and whether the application is listening. The rule structure narrows the question; it does not establish that the full application path is healthy.
+
+For the negative check, use a test workload that is not an approved peer and confirm it remains blocked. Record its namespace, labels, port and verdict. This verifies the boundary alongside the worker's successful path and helps detect an accidental broad selector.
+
+:::predict A worker in another namespace uses the same `app=orders-worker` label, but the policy requires the `commerce` namespace. Should the technician add the worker label alone to the policy, and what must be confirmed first?
+No. Confirm with the workload owner that the other namespace is an approved peer and inspect its identity, required port, and direction. Preserve the namespace boundary unless the documented dependency and evidence justify a scoped change.
+:::
+
+:::warning Common pitfalls
 - **Treating `endpointSelector` as the source.** It selects the local endpoints governed by the policy. For ingress, use a peer selector to identify the source.
 - **Ignoring namespace scope.** A namespaced policy’s endpoint selector is local to its resource namespace. Put namespace identity in a peer selector when selecting a cross-namespace workload.
 - **Allowing a whole workload on every port.** Add a port constraint when the ticket names a service port, and verify whether the policy sees the Service or pod port.
 - **Assuming the manifest proves endpoint coverage.** Compare selectors with live labels and confirm selected endpoints after the resource is accepted.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the endpoints governed by `endpointSelector` and distinguish them from rule peers.
 - Read ingress and egress rules from the perspective of the selected endpoint.
 - Interpret namespace labels, endpoint labels, and port constraints together.
 - Explain when a namespaced Cilium policy and a clusterwide policy differ in scope.
 - Recognize that label verification and observed behavior are part of policy validation.
+:::
 
 ## Summary
 

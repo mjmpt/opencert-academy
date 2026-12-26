@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network operates a production Kubernetes cluster in a restricted data center. Its security team will not permit inbound connections from a central management network, but the platform team still needs Git-managed deployments and drift correction. The team must choose where to run the reconciler and decide how it will reach both the configuration source and the Kubernetes API.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,26 @@ Before selecting either design, draw the data and control paths: controller to s
 
 No row decides every deployment. A regulated site may prefer local control because the target API is not exposed to management networks. A platform team managing many clusters may accept the external connectivity and credential work to centralize operations. Both designs still need source availability, trustworthy identity, observability, and a tested recovery process.
 
-## Common pitfalls
+:::predict A restricted cluster has no inbound route from the management network. Its controller reports `Ready` for the source, but the target API endpoint times out from the controller pod. A central host can reach the API only through a temporary firewall exception. Which placement evidence should guide the incident response?
+The source condition and target API path are separate dependencies. The controller has obtained its configuration, but it cannot reach the managed API from its current network location. First confirm the target endpoint, DNS resolution, route, and approved egress policy from the controller's actual network context. Do not infer that the source is corrupt or move the controller solely because the central host has a route. The placement decision should account for the restricted cluster's inbound boundary, the controller's outbound paths, and recovery ownership. If the in-cluster design cannot reach its API through the supported local path, document the network or placement change and validate its credential scope before production use.
+:::
 
+:::warning Common pitfalls
 - **Treating a running controller as proof of healthy reconciliation.** Check source readiness, API access, controller events, and observed resource status separately.
 - **Assuming external placement automatically improves availability.** A disconnected target API still prevents the controller from observing or applying changes.
 - **Giving a central controller broad cluster-admin access by default.** Map each managed namespace and resource type, then scope access to that boundary where the platform supports it.
 - **Forgetting how an in-cluster controller is restored.** Keep an independent bootstrap procedure and validate it after cluster loss scenarios.
 - **Confusing source location with controller location.** A repository can be remote while its reconciler runs inside the managed cluster.
 - **Opening inbound API access without a threat review.** Prefer a deliberate network design with authenticated and encrypted API access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the reconciler by its observe, compare, and act responsibilities.
 - Distinguish controller placement from the location or format of its desired-state source.
 - Compare in-cluster access to local APIs with external access to remote APIs.
 - Trace failure domains, credential boundaries, and network direction before choosing a placement.
 - Include bootstrap and recovery requirements when the reconciler depends on the system it manages.
+:::
 
 ## Summary
 

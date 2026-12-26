@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health services company has a developer portal, but new application teams still open infrastructure tickets. The platform team wants a portal template that creates a repository, records ownership in the service catalog, and requests a Kubernetes environment. The change must preserve a review step, use the caller's authorized identity, and make failures visible to both the requester and platform support.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,33 @@ During a rollout, test a failed run deliberately in a nonproduction environment.
 
 For production, add an approval gate before the provisioning API accepts a high-impact request. Bind approval to the exact normalized inputs, not merely to a mutable form session. If values change, require a new review. When an API request is accepted, return an identifier and an explicit pending state. The portal should display that state rather than claiming success before the controller reports readiness. Timeouts should produce an actionable “still processing” or failure result, not an assumed successful environment.
 
-## Common pitfalls
+### Diagnostic follow-up: report the actual workflow state
 
+The portal task creates a repository, submits a `WorkspaceRequest`, and then times out while the controller is still reconciling. The API returned an identifier and Pending state. The portal should display that state and link the repository and request record, not claim that the environment is ready. Support can use the identifier to inspect controller status and the latest condition. If the task failed before submission, inspect the failed action and its dependencies; do not assume the API request exists.
+
+If the controller reports Failed, capture the reason without exposing credentials. Verify the owner group, quota, environment policy, and exact normalized request inputs that were approved. If the user changed values after approval, repeat validation and approval. Retry only after determining whether prior output exists, so the workflow does not create duplicate resources. Confirm that the retry uses the same request identity or a documented new revision and that the controller recognizes existing output.
+
+Test cancellation and failure in nonproduction. Confirm that dependent actions stop when an earlier action fails, logs omit secrets, and cancellation is attempted only for actions that support it. Record task ID, request ID, repository URL, source revision, status, and owner in the support ticket. A timeout means the result is unknown until state is checked; it does not mean success or failure by itself.
+
+:::predict The portal times out after the API returns a request ID and Pending state. What should it show, and what should support inspect before retrying?
+Show an explicit pending or still-processing state with the request ID. Support should inspect the controller condition, prior output, exact approved inputs, and task status before retrying to avoid duplicate resources or an unapproved changed request.
+:::
+
+:::warning Common pitfalls
 - **Treating the portal review page as approval.** Add a separate authorization or approval control for consequential changes.
 - **Trusting UI validation alone.** Enforce the same constraints at the provisioning API and Kubernetes boundaries.
 - **Reusing one broad credential.** Scope credentials by action and separate repository and cluster responsibilities.
 - **Calling a completed task the source of truth.** Link it to the persistent desired-state object and its current status.
 - **Ignoring partial completion.** Record completed steps and make retry behavior safe.
 - **Putting secrets in catalog metadata.** Store references to managed secrets only when necessary, not secret values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish catalog metadata, template execution, source review, and infrastructure desired state.
 - Choose an appropriate system for ownership discovery versus resource reconciliation.
 - Identify where caller identity and authorization must be enforced.
 - Explain how review, task status, and idempotent retry improve self-service operations.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team supports twelve product namespaces in a Kubernetes cluster. Application operators need to inspect pod health and restart Deployments during an incident, but they must not read Secrets or alter cluster-wide networking. A support engineer has proposed binding the built-in `cluster-admin` role to the group for convenience. You need a repeatable access design that meets the ticket while keeping the blast radius small.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,90 @@ The desired result is `yes` for listing Pods and `no` for reading Secrets or lis
 
 For repeated tenant access, define a ClusterRole with the same narrow namespaced-resource rules, then create one RoleBinding in each approved namespace. This reduces rule drift. Do not replace those individual bindings with a ClusterRoleBinding unless the request explicitly requires access across namespaces. A cluster-wide binding would widen the scope for all named subjects at once.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A support engineer can list Pods in every namespace, although the reviewed `workload-inspector` Role exists only in `payments`. That Role's rules are narrow, and its RoleBinding names the support group in `payments`. Inspect every ClusterRoleBinding and the engineer's effective group membership, then trace each matching binding to its role rules. Do not edit the payments Role to remove a permission it never granted. If a ClusterRoleBinding grants broad access, replace it through a reviewed change with namespace-specific RoleBindings where the support task requires them. Confirm expected access in `payments` and denial in a second namespace using the actual identity. Preserve any independently required cluster-scoped access as a separate justified grant.
+
+:::predict A support identity can list Pods in several namespaces, but the inspected RoleBinding exists only in `payments`. What should be examined before editing that Role?
+Review group membership and all matching RoleBindings and ClusterRoleBindings, then follow each binding to its rules. A RoleBinding in one namespace cannot explain access elsewhere. Verify access in approved and unapproved namespaces after the scoped correction.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-033-first",
+  "type": "branch",
+  "title": "Find and correct an RBAC scope leak",
+  "prompt": "Use effective access evidence to locate the grant, then make the smallest reviewed correction.",
+  "trademark": "Illustrative Kubernetes platform administration exercise based on public project documentation. OpenCert Academy is independent of the projects.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The support group can list Pods in several namespaces. Its payments Role is narrow. What should be inspected?",
+      "choices": [
+        {
+          "label": "Inspect matching ClusterRoleBindings, RoleBindings, group membership, and referenced rules.",
+          "verdict": "best",
+          "outcome": "The reviewer traces every path that grants the observed access.",
+          "explain": "A payments RoleBinding cannot explain access elsewhere.",
+          "next": "second"
+        },
+        {
+          "label": "Add a deny rule for every other namespace.",
+          "verdict": "avoid",
+          "outcome": "RBAC has no deny rule to cancel another grant.",
+          "explain": "Trace the additive grants instead."
+        },
+        {
+          "label": "Replace the Role with wildcard permissions.",
+          "verdict": "avoid",
+          "outcome": "The local grant expands and hides the source.",
+          "explain": "Keep the narrow Role while locating the broader binding."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A ClusterRoleBinding gives the group namespaced Pod permissions cluster-wide, but only three named namespaces are approved. What is the smallest correction?",
+      "choices": [
+        {
+          "label": "Remove the broad binding through change control and create namespace RoleBindings only in the three approved namespaces.",
+          "verdict": "best",
+          "outcome": "Access remains limited to explicit approved namespaces.",
+          "explain": "Test access in approved namespaces and denial in an unapproved namespace."
+        },
+        {
+          "label": "Keep the binding and document that the group should avoid other namespaces.",
+          "verdict": "avoid",
+          "outcome": "Documentation does not narrow effective access.",
+          "explain": "Correct the binding and verify the grant."
+        },
+        {
+          "label": "Delete the ClusterRole without checking its other consumers.",
+          "verdict": "avoid",
+          "outcome": "Unrelated access can break without fixing scope safely.",
+          "explain": "Trace consumers and make a scoped approved change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a ClusterRole as automatically cluster-wide access.** The ClusterRole is a reusable rule set. A RoleBinding can grant it only in its own namespace.
 - **Using ClusterRoleBinding for convenience.** This expands the grant across the cluster. Use a RoleBinding for each namespace when tenant scope is intended.
 - **Granting `*` across resources and verbs.** Future API types can inherit wildcard access. Enumerate what the operator needs.
 - **Assuming RBAC has deny rules.** Grants are additive. Remove or narrow every path that contributes excessive permission.
 - **Granting Secret read to make troubleshooting easier.** Secret contents can expose external credentials. Provide a safer diagnostic path when possible.
 - **Testing the wrong identity or context.** Verify the current cluster and the principal being impersonated before interpreting `can-i` output.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a Role's namespace from a ClusterRole's cluster-scoped definition.
 - Determine whether a binding grants access in one namespace or cluster-wide.
 - Select API groups, resources, and verbs that match an administrative task.
 - Recognize why additive permissions and wildcard rules complicate access reviews.
 - Limit human and workload subjects to the permissions required for their operation.
+:::
 
 ## Summary
 

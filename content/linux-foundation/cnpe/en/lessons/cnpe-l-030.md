@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company deploys a new API version before a scheduled content release. Its Pods alternate between restarting and appearing healthy, while the Service has too few ready backends. The incident commander asks the platform engineer to identify whether the process, its configuration, or its health checks are responsible, and to restore capacity without discarding useful evidence.
+:::
 
 ## What you need to know
 
@@ -106,22 +106,30 @@ Recovery is a set of converging signals, not one green status. Controller counts
 
 Combine these signals with controller state and a real service check before declaring the incident resolved.
 
-## Common pitfalls
+### Worked diagnostic: distinguish readiness loss from restart cause
 
+The catalog Deployment has four desired replicas: one container is in `CrashLoopBackOff`, one is Running but unready, and two are available. Previous logs from the restarting container report a missing configuration key. The unready container's probe failure is consistent with incomplete initialization, but it is not the root cause by itself. Compare the active Deployment template and referenced ConfigMap name with the approved manifest, and avoid printing Secret data. Correct the owning template through the normal release process, then watch the controller replace Pods. Recovery requires converging replica counts, stable restart counts, ready Service endpoints, and a representative request. If the same log error returns, keep the incident open and revise the diagnosis rather than treating one successful request as resolution.
+
+:::predict The Deployment has two of four replicas available. One Pod is in `CrashLoopBackOff`; its previous log reports a missing config key. Another Pod is Running but fails readiness. What is the best first correction and how should recovery be verified?
+Compare the Deployment template's configuration reference with the approved manifest, then correct it through the controller's release path. Verify all desired replicas become available, restarts stop increasing, the Service has ready endpoints, and a representative request succeeds. The readiness symptom alone does not justify bypassing the probe.
+:::
+
+:::warning Common pitfalls
 - Reading only the current log stream after a restart can miss the failure. Query the previous instance and align its output with restart events.
 - Treating a running container as a serving backend ignores readiness. Check the Pod's readiness and the Service's ready endpoints.
 - Increasing probe delays without measuring startup behavior can hide a broken process. Confirm the probe target and application response first.
 - Editing a generated Pod does not correct its controller template. Locate the owner and make the reviewed change at the source of truth.
 - Changing several settings in one emergency patch weakens causal evidence. Make one scoped correction and compare the expected signal.
 - Assuming Kubernetes retains all logs indefinitely can leave an incident without history. Use the organization's cluster-level logging service for durable retention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the correct command and container to inspect current or prior logs.
 - Explain how readiness and liveness affect traffic and restart behavior.
 - Trace a failing Pod to its controller and inspect the desired template.
 - Distinguish application, configuration, dependency, and probe symptoms.
 - Verify recovery through controller health, ready endpoints, and a representative request.
+:::
 
 ## Summary
 

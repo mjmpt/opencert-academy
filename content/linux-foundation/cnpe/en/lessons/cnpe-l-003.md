@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll provider plans a kernel update across its Kubernetes worker fleet. The change ticket asks the platform team to drain one node at a time, but the cluster has little spare CPU and a critical service has only two replicas. The operator must assess capacity, protect availability, and distinguish a scheduling problem from a node agent failure.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,63 @@ A useful maintenance record captures node identity, start and end times, drain r
 | Drain and disruption budget | Can existing Pods leave safely? | Preserve availability during voluntary change |
 | Node Ready condition | Is the node reporting healthy status? | Separate node health from application health |
 
-## Common pitfalls
+### Diagnostic follow-up: decide whether the drain is safe
 
+The drain reports that a Pod cannot be evicted because its disruption budget would be violated. Before trying another command, identify the affected workload, its desired and available replicas, and the budget status. Confirm that other eligible nodes have allocatable CPU and memory and satisfy the Pod's selectors, taints, affinity, and storage constraints. If only one healthy replica exists, moving the node forward without a safe replacement can cause an outage. Coordinate with the workload owner to restore a healthy replica or adjust the maintenance plan through the approved process.
+
+A different blocker may be a Pod using local data or a Pod not managed by a controller. Review the error and the workload's ownership before considering any additional drain option. Do not add force options reflexively. If the workload cannot be safely moved, stop and document the blocker, owner, and revised window. Once the drain succeeds, observe the replacement Pod become Ready elsewhere, update the node, and verify node and workload health before uncordoning.
+
+The maintenance record should connect the original capacity snapshot, the drain error, the approved response, replacement readiness, and post-update state. This makes the decision reviewable and helps distinguish a maintenance failure from an application problem that was already present.
+
+:::predict A drain is blocked because evicting a Pod would violate its disruption budget, and no replacement replica is Ready. What should happen before the operator retries the drain?
+Stop and check the workload's healthy replicas, budget, and eligible-node capacity with its owner. Restore or plan a safe replacement and revise the approved maintenance window before retrying; do not force eviction around the availability constraint.
+:::
+
+```oca-lab
+{
+  "id": "cnpe-l-003-safe-node-drain",
+  "type": "branch",
+  "title": "Choose a safe node maintenance step",
+  "prompt": "Use disruption and capacity evidence to decide whether to continue the drain.",
+  "trademark": "Illustrative Kubernetes administration exercise based on Kubernetes documentation. OpenCert Academy is independent of the Kubernetes project.",
+  "start": "drain",
+  "nodes": {
+    "drain": {
+      "prompt": "A worker drain is blocked because eviction would violate a workload disruption budget. No replacement replica is Ready. What is the next safe action?",
+      "choices": [
+        {"label": "Add force options and continue the drain to meet the maintenance window.", "verdict": "avoid", "outcome": "The operation ignores the availability signal and may disrupt the workload.", "explain": "A failed drain can identify a PodDisruptionBudget or rescheduling blocker. Review it rather than forcing eviction reflexively."},
+        {"label": "Check healthy replicas, budget status, eligible-node capacity, and the workload owner's recovery plan.", "verdict": "best", "outcome": "The operator resolves the availability blocker before retrying.", "explain": "Confirm that a replacement can become Ready and that eligible nodes can place it. If not, revise the approved window.", "next": "capacity"},
+        {"label": "Cordon every worker so no further scheduling changes during the drain.", "verdict": "avoid", "outcome": "The action reduces placement options while capacity is already in question.", "explain": "Keep the operation scoped to the node under maintenance and verify where replacement Pods can run."}
+      ]
+    },
+    "capacity": {
+      "prompt": "A healthy replica is now Ready on an eligible node, and the workload owner confirms the budget permits one more voluntary eviction. What should the operator do?",
+      "choices": [
+        {"label": "Restart the original node before observing the replacement.", "verdict": "avoid", "outcome": "The replacement's readiness and application health are not yet established.", "explain": "Observe the replacement Pod and workload state before proceeding with the node update."},
+        {"label": "Increase the disruption budget without owner review, then drain all workers.", "verdict": "avoid", "outcome": "The action changes availability policy and expands the maintenance scope.", "explain": "Use the approved workload plan and keep one node unavailable at a time unless capacity explicitly supports more."},
+        {"label": "Retry the scoped drain, observe replacement readiness, update worker-a, then verify health before uncordoning.", "verdict": "best", "outcome": "The maintenance follows the approved sequence with a readiness check.", "explain": "Cordon and drain only the planned node, verify replacement Pods, update and inspect node health, then return it to scheduling."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a node's CPU total as schedulable capacity.** Compare Pod requests with node allocatable resources.
 - **Assuming cordon moves existing Pods.** Cordon only prevents new ordinary placement; drain handles eviction.
 - **Forcing a blocked drain without diagnosis.** Check disruption budgets, local data, and replacement capacity first.
 - **Using labels as access control.** Restrict who can change labels and add authorization or policy for isolation.
 - **Assuming spare measured CPU guarantees scheduling.** Scheduler filters also consider requests and placement constraints.
 - **Updating several nodes at once without headroom.** Validate replica spread and recovery capacity before each maintenance step.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the scheduler, kubelet, API server, controllers, and runtime roles.
 - Explain how requests and allocatable capacity affect scheduling.
 - Diagnose Pending Pods using events and placement constraints.
 - Distinguish cordon from drain and account for disruption budgets.
 - Include topology, failure domains, and storage access in compute architecture decisions.
+:::
 
 ## Summary
 

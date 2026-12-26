@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider runs a patient scheduling service on Kubernetes. During a night shift, an operator raises the Deployment replica count from three to six with a direct command to handle a traffic spike. The dashboard looks better, but the next controller cycle returns the count to three. The platform team needs to explain why this happened and establish a safe path for future changes.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,26 @@ Argo CD presents a related model. It compares manifests in Git with live cluster
 | API unavailable | Controller cannot complete an action | Restore dependency, then observe retry |
 | Workload applied but unhealthy | Resource exists, health check fails | Troubleshoot application health separately |
 
-## Common pitfalls
+:::predict gitops-cgoa-001: The scheduling Deployment was manually raised from three to six replicas, traffic improved, then the controller restored three. The repository still declares three and the controller reports a successful apply of that revision. What is the evidence-led interpretation and next action?
+The observed return to three is consistent with the controller applying the declared value. The successful apply and matching repository revision make a broken reconciliation loop less likely. The traffic improvement does not by itself establish that six is the correct steady state. Check workload and database capacity evidence, then propose a reviewed change to the desired replica count if the higher value is approved. If six was only an incident measure, record the temporary action and its expiry. Do not repeatedly scale the live object because the controller will continue restoring the declared value.
+:::
 
+:::warning Common pitfalls
 - **Treating a one-time apply as continuous reconciliation.** A command may finish and exit. Confirm a controller continues observing the target.
 - **Calling every discrepancy a failed deployment.** Drift can arise after a successful deployment. Inspect the revision and the subsequent live change.
 - **Editing Git-owned fields during an incident without recording intent.** The controller may reverse the change. Use the approved source workflow or a documented suspension procedure.
 - **Assuming an event is the only trigger.** Events speed reaction, while a configured interval can provide another observation opportunity.
 - **Assuming apply means healthy.** Check readiness or application telemetry required by the service objective.
 - **Enabling automatic pruning without reviewing ownership.** Deletion behavior can affect resources removed from a source. Confirm the intended inventory and policy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain reconciliation as repeated compare-and-correct work.
 - Distinguish a source revision, an applied resource, and a healthy workload.
 - Identify drift as a difference between desired and observed state.
 - Explain why a direct edit to a managed field can be reverted.
 - Recognize that controllers need source access and permissions to converge.
+:::
 
 ## Summary
 

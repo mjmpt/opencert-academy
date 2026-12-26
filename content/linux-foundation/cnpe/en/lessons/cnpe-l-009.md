@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs customer-facing services and data preparation jobs on one cluster. The monthly review shows a few namespaces with large memory requests and low observed use, while a nightly job regularly queues during the same period that a service scales out. The platform team must improve utilization without creating unpredictable contention or weakening tenant safeguards.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,30 @@ A quota spreadsheet can make proposed budgets visible, but it must not be the on
 | Time-series utilization | Observed demand across a period | Safe request reduction without workload context |
 | Pending and scheduling events | Why a Pod has not been placed | Whether the service has sufficient application capacity |
 
-## Common pitfalls
+### Diagnostic follow-up: decide whether a lower request is supported
 
+The batch-reports team sees low average CPU use but also records throttling during the month-end transform. Those signals do not support an immediate request reduction. Compare usage and throttling across representative peak windows, the Job's completion time, Pending events, and application latency. If the workload uses bursty CPU, a low monthly average can hide a short period that matters to service objectives. The observation window and statistic must accompany the value.
+
+Separate namespace quota usage from node capacity. A quota with remaining headroom does not show that an eligible node can fit the Pod. A Pending event identifies a placement constraint; an HPA or Job behavior may also change after a request update. Change one workload through the reviewed manifest, define a rollback value and observation window, then compare reliability, scheduling, and efficiency with the baseline. If a signal crosses its agreed threshold, restore the prior request and investigate the reason.
+
+:::predict Average CPU use is below the request, but the month-end Job shows throttling and its completion time is near the service limit. What evidence should be compared before lowering the request?
+Compare representative peak time-series use, throttling, completion time, latency, Pending events, and node placement with the baseline. The average alone does not show whether the request is safe to reduce.
+:::
+
+:::warning Common pitfalls
 - **Right-sizing from a single sample.** Use representative retained data and include peaks, startup, and seasonal events.
 - **Equating quota headroom with free cluster capacity.** Check node allocatable resources and system workloads.
 - **Confusing requests and limits.** Requests affect scheduler fit; limits constrain runtime behavior.
 - **Optimizing utilization as the only target.** Pair efficiency measures with latency, errors, restarts, and queue outcomes.
 - **Changing several controls at once.** Use bounded changes so their effect and rollback remain clear.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how requests influence scheduling and why observed usage is a separate signal.
 - Distinguish quota accounting, node capacity, and runtime limits.
 - Choose a safe evidence-based process for revising a tenant budget.
 - Recognize tradeoffs between fixed allocations, shared pools, and workload separation.
+:::
 
 ## Summary
 

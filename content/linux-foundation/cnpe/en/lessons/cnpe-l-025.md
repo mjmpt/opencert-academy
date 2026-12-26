@@ -34,9 +34,9 @@ status: draft
 exam_version: Current CNCF CNPE curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing company reports that checkout requests sometimes take six seconds, while the deployment dashboard remains green. The platform team has request counters and container logs, but neither shows which dependency is slow. You will build a small, linked signal set that lets the on-call engineer distinguish application delay from a downstream call or a Kubernetes resource problem.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,28 @@ For one slow request, open its trace and follow the parent-child span relationsh
 
 A practical incident note should preserve query time range, affected service and version, trace ID if permitted, relevant Pod events, and the action taken. Redact credentials and personal information. After remediation, verify the error ratio and latency return toward their baseline. Also verify telemetry freshness, since a quiet dashboard caused by a broken collector is not recovery.
 
-## Common pitfalls
+### Worked diagnostic: follow one slow trace without losing the fleet view
 
+The checkout error ratio is stable, but the latency histogram shows a longer tail in one cluster. A representative trace places most of the delay in the inventory client span, while a structured log with the same trace ID reports a retry. This supports investigating the inventory dependency and its retry behavior; it does not prove that every slow request followed the same path. Compare another trace from the same service version, inspect the matching time window and workload state, and check telemetry freshness before changing a timeout. Keep request identifiers in logs or traces rather than adding them as metric labels. This preserves a fleet-level metric view while allowing an authorized operator to examine specific requests.
+
+:::predict The checkout histogram's tail grows only in one cluster. A representative trace spends most of its time in the inventory client span, and a matching log records a retry. What does this support, and what should be checked before changing a timeout?
+It supports investigating the inventory call and its retry path, but it does not establish a cause for every request. Compare traces from the same version, inspect the matching logs and workload state, and verify telemetry freshness before proposing a timeout change.
+:::
+
+:::warning Common pitfalls
 - **Treating a Running Pod as healthy.** Check readiness, application metrics, and user-facing results.
 - **Using raw counters for an incident rate.** Apply a rate over a stated window and account for resets.
 - **Adding request IDs as metric labels.** Keep unbounded identifiers in logs or traces instead.
 - **Searching logs without a time boundary.** Narrow by incident window, workload, and stable fields.
 - **Assuming the trace contains every request.** Sampling may omit data, so use aggregate metrics too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select metrics, logs, traces, and Kubernetes state for the question each can answer.
 - Correlate signals using service identity, time, workload, and trace context.
 - Recognize cardinality and sampling as limits on visibility.
 - Investigate the failing dependency before applying a disruptive remediation.
+:::
 
 ## Summary
 

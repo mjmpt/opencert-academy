@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company has 18 product teams, each asking the platform group for a namespace, standard resource quota, and an application service account. Requests arrive in tickets, so required fields are omitted and changes are hard to audit. The platform lead wants teams to submit a bounded request through the Kubernetes API while keeping quota, naming, and ownership rules under central control.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,31 @@ Use a dry-run or preview step where the implementation supports it. A preview ca
 | CRD plus controller | Ongoing desired state and repeatable reconciliation | RBAC, schema, controller policy, and status |
 | Portal directly creates resources | Narrow, synchronous tasks | Portal authorization and API credentials |
 
-## Common pitfalls
+### Diagnostic follow-up: read the request condition before retrying
 
+A `WorkspaceRequest` is accepted, but its status condition is Failed with a reason that the owner group is not recognized. The API server has validated the schema; the controller's authorization and ownership check failed. Confirm the request identity and owner group with the platform owner. Do not change the target namespace or create resources manually to bypass that check. If the group is valid but the controller has stale directory information, follow the approved reconciliation or support process and retry only after the input is verified.
+
+A different failure reason may identify quota exhaustion. Compare the request's resource fields with tenant allocation and current usage, then route the decision to the allocation owner. A Ready condition is not the same as a healthy application; after provisioning, verify the resulting namespace objects and service health. Keep request ID, revision, condition, reason, approver, and cleanup policy in the ticket. If inputs changed after approval, require the request to be revalidated or approved again before reconciliation.
+
+:::predict The controller marks a valid request Failed because the owner group is unknown. What should support verify before retrying, and why should it not create the target resources manually?
+Verify the request identity and owner group with the platform owner, then follow the approved directory or controller recovery process. Manual creation bypasses the controller's authorization, quota, and lifecycle checks and would leave the request state inconsistent.
+:::
+
+:::warning Common pitfalls
 - **Treating a CRD as automation.** A CRD registers and validates a type. A controller performs provisioning.
 - **Accepting arbitrary manifests.** Offer task-oriented fields and keep privileged implementation choices inside the platform boundary.
 - **Trusting caller-supplied ownership.** Verify group identity and authorization independently.
 - **Giving the controller cluster-admin.** Scope its permissions to the resources and API groups it must manage.
 - **Ignoring retries.** Reconciliation can run more than once, so create and update operations need safe repeat behavior.
 - **Leaving deletion undefined.** State the cleanup and retention policy before enabling deletion from the request API.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an API schema from the controller that acts on an API object.
 - Identify which request fields belong to consumers and which decisions stay platform controlled.
 - Explain how validation, authorization, reconciliation, and status fit into self-service provisioning.
 - Select a workflow pattern based on approval, lifecycle, and operational ownership.
+:::
 
 ## Summary
 
