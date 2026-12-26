@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise datacenter team is onboarding a multi-tier customer portal onto an AHV cluster. The change ticket specifies dedicated uplink bonding for redundancy, strict VLAN separation for management and production workloads, and a new Flow Virtual Networking VPC with isolated subnets so developers can test routing without waiting for core switch VLAN changes. One incorrect bond setting or trunk mismatch can isolate a host and disconnect running VMs, so every network modification must follow a validated plan.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,61 @@ Use this workflow to reconfigure uplinks and deploy a Flow Virtual Networking VP
 
 Capture post-change screenshots or CLI summaries of bond states and routing tables in the change ticket for future audits.
 
-## Common pitfalls
+### Resolve a network change with layered evidence
 
+The customer portal change combines physical uplinks, traditional VLANs, and an overlay VPC. Treat these as separate layers with dependencies. First preserve the current state: record which NICs carry management and CVM traffic, the switch port descriptions, bond mode, VLAN list, link state, and MTU. A diagram that labels two links as redundant does not establish that the switch ports land on independent paths or that their configurations match. Confirm the physical topology with the network team before editing the AHV switch.
+
+Bond symptoms can look similar while having different causes. Balance-TCP relies on matching LACP configuration upstream. If one side is not in the expected port channel, link state may look healthy while traffic is dropped or distributed unexpectedly. Active-Backup and Balance-SLB have different switch requirements. Compare the configured AHV mode with the actual switch settings and the change record. Do not select Balance-TCP solely because links are 25 GbE; a throughput goal does not substitute for compatible switch configuration. If only one VM fails on a VLAN, a host-port trunk omission is more plausible than a cluster-wide LACP fault, but check the scope rather than assuming.
+
+For a VLAN-backed subnet, verify the VM attachment, guest IP and gateway, and VLAN allowance on each host path used by the workload. A workload that succeeds on three hosts and fails only on the fourth is valuable comparative evidence. Confirm the destination port's live configuration and compare it with the working ports. Then test a controlled migration and retain the result. If every host fails, investigate shared gateway, address assignment, or upstream routing before changing a single host port. Managed IPAM also requires an address pool that does not overlap another DHCP service. Duplicate addresses can present as intermittent reachability, so compare leases and reservations with the approved pool.
+
+Overlay diagnosis needs another distinction. East-west communication between VPC subnets and north-south access through an external subnet are different paths. If tier VMs can communicate within the VPC but cannot reach an external service, inspect the external subnet, gateway, and routing policy. If large transfers fail while small probes succeed, verify underlay MTU end to end, including encapsulation overhead. A successful ping alone does not prove that larger packets traverse the overlay. Avoid changing the guest MTU until the physical underlay and overlay requirements have been checked.
+
+Apply the smallest approved correction at the layer supported by evidence, then retest VM connectivity, CVM and host management reachability, the relevant route, and migration behavior. Save before and after state in the ticket. This gives the next operator a way to distinguish a repaired trunk from a bond, IPAM, or overlay issue and avoids broad changes that could disrupt unrelated traffic.
+
+:::predict Network change evidence: after a VM is migrated to Host 4, its VLAN-backed interface loses connectivity. The VM works on Hosts 1 through 3. Prism reports the VM subnet and guest gateway unchanged, and the physical switch inventory shows the VLAN on the first three host ports but has no entry for Host 4. What is the leading cause and the safest next verification?
+The leading cause is inconsistent VLAN trunking on Host 4's physical switch port. Compare the live allowed-VLAN configuration on that port with the other three, then confirm the VM's vNIC and subnet assignment before making a scoped correction. The stable guest address and failure only after migration point toward the destination host's path, but the inventory omission is not proof of live switch state. If the VLAN is absent, update the approved port configuration and retest a controlled migration. If it is present, continue with uplink health, bond state, and guest ARP or gateway reachability rather than changing the VM address without evidence.
+:::
+
+```oca-lab
+{
+  "id": "ncpmci-13-host4-vlan-branch",
+  "type": "branch",
+  "title": "Trace the Host 4 migration outage",
+  "start": "isolate",
+  "nodes": {
+    "isolate": {
+      "prompt": "A VLAN-backed portal VM works on Hosts 1 to 3 and fails only after moving to Host 4. Its subnet and guest gateway are unchanged. The inventory omits Host 4's VLAN entry. What should you verify first?",
+      "choices": [
+        {"label": "Compare the live allowed-VLAN list on Host 4's switch port with the working host ports", "verdict": "best", "outcome": "The check tests the destination-specific gap indicated by the migration evidence.", "explain": "The failure follows the VM to one destination host and the inventory has a specific gap there. Live switch state confirms whether a scoped trunk correction is warranted.", "next": "retest"},
+        {"label": "Change the VM address and gateway to values from a different subnet", "verdict": "avoid", "outcome": "This alters working guest configuration without explaining the host-specific failure.", "explain": "The guest settings remain stable and the same VM works on three hosts. Preserve its addressing while validating the destination path."}
+      ]
+    },
+    "retest": {
+      "prompt": "The live switch check confirms the portal VLAN is absent from Host 4's port. After the approved trunk correction, which evidence best confirms resolution?",
+      "choices": [
+        {"label": "Retest VM connectivity on Host 4 and complete a controlled migration between a working host and Host 4", "verdict": "best", "outcome": "Both destination access and the migration path are checked after the scoped repair.", "explain": "A successful guest check on Host 4 verifies the immediate VLAN path. A controlled migration confirms the corrected port works when the VM changes hosts again."},
+        {"label": "Enable LACP on every rack port because the links are 25 GbE", "verdict": "avoid", "outcome": "A broad bond change adds risk and is unsupported by the VLAN-specific finding.", "explain": "The confirmed defect is a missing VLAN on one switch port. LACP alignment matters only if the selected AHV bond mode requires it; link speed alone does not establish that requirement."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Enabling Balance-TCP without LACP on the physical switches.** Mismatched link aggregation causes dropped frames or intermittent host isolation.
 - **Using overlapping IPAM and external DHCP ranges.** Two systems assigning the same IP address creates unpredictable application failures.
 - **Forgetting to trunk a new VLAN on every host port.** A VM may work on one host and lose network connectivity immediately after live migration to another host.
 - **Ignoring encapsulation MTU overhead for VPC overlays.** Undersized underlay MTUs cause packet fragmentation or silent timeouts on large transfers.
 - **Removing the active uplink carrying CVM traffic.** Disrupting CVM networking impacts storage access and cluster stability.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare Active-Backup, Balance-SLB, and Balance-TCP (LACP) bond modes and their physical switch dependencies.
 - Distinguish managed IPAM subnets from unmanaged VLAN subnets.
 - Explain when to use Flow Virtual Networking overlay VPCs instead of traditional VLAN-backed subnets.
 - Know how to verify uplink health, VLAN trunking, and MTU requirements during network changes and troubleshooting.
+:::
 
 ## Summary
 

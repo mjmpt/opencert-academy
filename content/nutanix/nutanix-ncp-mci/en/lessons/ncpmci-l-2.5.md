@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Following a penetration test, leadership discovers that any compromised web VM inside the datacenter can reach every database server and internal management subnet over the flat VLAN. Re-architecting every application onto separate VLANs with hairpinning firewalls would take months. Instead, your team will deploy Nutanix Flow Network Security in Prism Central, label workloads with categories, observe real traffic in Monitor mode, and enforce least-privilege distributed firewall policies directly at each AHV host.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,34 @@ Implement microsegmentation for the three-tier payments application safely using
 6. During a scheduled change window, transition the policy from Monitor mode to **Enforce mode**.
 7. Test application functionality and verify that prohibited lateral traffic (such as Web directly reaching DB) is actively blocked. Document the policy baseline and confirm incident responders know how to apply the Quarantine policy if an alert triggers.
 
-## Common pitfalls
+### Review flows before tightening policy
 
+Use the policy review as an evidence exercise. A flow that appears in Monitor mode is not automatically a required business dependency. Confirm the source and destination categories, protocol, port, time, and owning service with the application or platform owner. A weekly backup connection may be legitimate even when it is absent from a short daytime observation. A repeated connection from a web tier directly to a database tier may instead be an application defect or an overly broad client configuration. The distinction comes from workload purpose and change records, not from volume alone.
+
+Suppose a proposed policy records a web VM reaching a database service on TCP 5432 during a scheduled reporting window. One explanation is that the application uses a documented reporting path. Another is that the web VM has an old job or unintended credentials. Before allowing it, ask the owner to identify the process, compare the time with the batch schedule, and check whether an application tier is expected to broker the request. If the owner confirms the web node is an obsolete client, remediate that client rather than expanding the rule. If the path is approved, scope the rule to the appropriate source category, destination category, and service, then observe the updated policy again.
+
+Category accuracy deserves the same care as rule syntax. A correct policy cannot protect a VM that is missing its production category, and a VM assigned an overly broad category can inherit permissions intended for another service. Compare the inventory with Prism Central membership before enforcement. Include newly built instances, recovery copies, and VMs moved between environments. Establish an owner for category changes so the label remains part of the workload lifecycle instead of a one-time migration task.
+
+Change enforcement in a window with an agreed validation plan. Check user-facing transactions, health probes, DNS, NTP, backup, monitoring, and management access. Keep the prior policy state and the rollback authority clear. If a necessary flow is denied, use the event details to identify the exact source, destination, and service. Restore service through a narrowly scoped, reviewed rule or return to the last approved mode while investigating. Do not solve an isolated denial with a broad allow rule that hides the cause and opens unrelated paths.
+
+:::predict During Monitor review, a web category member reaches a database on TCP 5432 only during a weekly report. The service owner cannot identify the process, and the documented design says database access comes from the application tier. Should the operator add a permanent web-to-database allow rule?
+No. Keep the flow under investigation and have the owner identify or remove the unexpected client. The observed schedule alone does not establish a valid dependency, while the documented tier design assigns database access to the application category. Add a scoped rule only if the owner confirms a required exception and its source is corrected in the policy record.
+:::
+
+:::warning Common pitfalls
 - **Switching directly to Enforce mode in production.** Skipping Monitor mode almost always breaks undocumented dependencies like backup agents, log shippers, or directory lookups.
 - **Using static IP addresses instead of categories.** IP-based rules break whenever VMs rebuild, scale out, or change subnets; categories follow the workload.
 - **Forgetting shared infrastructure services.** Allow DNS, NTP, Active Directory, backup, and monitoring paths explicitly before tightening application tiers.
 - **Putting unrelated workloads under an overly broad category.** Over-generic tags accidentally expose sensitive services or block valid traffic across apps.
 - **Ignoring Flow policy RBAC.** Restrict edit and disable rights to authorized security engineers to prevent accidental policy removal.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Flow Network Security delivers distributed stateful firewalling directly on AHV hosts without hairpinning or guest agents.
 - Distinguish Application Security, Isolation, and Quarantine policies and know their operational intent.
 - Always recommend Monitor mode before Enforce mode to discover real dependencies safely.
 - Understand how Prism Central categories allow security rules to follow VMs across live migrations and scaling events.
+:::
 
 ## Summary
 

@@ -1,14 +1,43 @@
 ---
 id: ncpmci-l-2.5
 exam: nutanix-ncp-mci
+exam_version: NCP-MCI 7.5
+objective_ids:
+- ncpmci-2.5
 lang: ja
-title: "ワークロードを保護する"
-summary: "Flow Network Security のマイクロセグメンテーション、Categories、セキュリティポリシー、監視モードを使い、横方向移動や不正アクセスから VM とアプリを保護します。"
+title: ワークロードを保護する
+summary: Flow Network Security のマイクロセグメンテーション、Categories、セキュリティポリシー、監視モードを使い、横方向移動や不正アクセスから VM とアプリを保護します。
+scenario: A security team asks you to isolate a three-tier payment application on AHV so compromised web servers cannot scan database ports directly
+  or communicate with unrelated development VMs.
+origin: ai-draft
+sources:
+- url: https://www.nutanix.com/products/flow
+  title: Nutanix Flow
+  checked: 2026-12-18
+  expect:
+  - flow network security
+  - microsegmentation
+  - distributed firewall
+  - prism central
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: 2026-12-18
+  expect:
+  - software-defined firewalls, microsegmentation
+  - managed entirely through nutanix prism
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ペネトレーションテストの結果、フラットな VLAN 上で侵害された Web VM がすべてのデータベースサーバーや内部管理サブネットへ到達できることが判明しました。全アプリを別 VLAN と物理ファイアウォール経由へ再設計すると数か月かかります。代わりに Prism Central で Nutanix Flow Network Security を有効化し、Categories でワークロードを分類し、Monitor モードで実通信を観察してから AHV ホスト上で最小権限の分散ファイアウォールポリシーを強制します。
+:::
 
 ## 知っておくべきこと
 
@@ -71,20 +100,34 @@ Flow は運用目的に応じた複数ポリシー種別を提供します。
 6. 計画変更ウィンドウでポリシーを Monitor モードから **Enforce モード** へ切り替えます。
 7. アプリ動作を確認し、禁止された横方向通信（Web から DB への直接接続など）が実際に遮断されることを検証します。ベースラインを記録し、アラート時の Quarantine 適用手順を共有します。
 
-## よくある誤り
+### ポリシーを強化する前にフローを確認する
 
+ポリシー確認は証拠に基づく作業です。Monitor モードで見えるフローが、必ず業務上必要とは限りません。送信元と宛先の Category、プロトコル、ポート、時刻、担当サービスをアプリまたは基盤の所有者と確認します。短時間の昼間観測では見つからなくても、週次バックアップ通信は正当な場合があります。Web 層から DB 層への反復通信は、アプリの不具合や広すぎるクライアント設定かもしれません。通信量だけでなく、用途と変更記録で判断します。
+
+提案ポリシーに、週次レポート時間帯だけ Web VM から TCP 5432 の DB サービスへ接続する記録があるとします。文書化されたレポート経路の可能性も、古いジョブや意図しない資格情報の可能性もあります。許可する前に所有者へプロセスを特定してもらい、バッチ予定と時刻を照合し、App 層が要求を仲介する設計か確認します。Web ノードが古いクライアントなら、ルールを広げずそのクライアントを修正します。経路が承認済みなら、送信元 Category、宛先 Category、サービスを適切に限定し、更新したポリシーを再度観察します。
+
+Category の正確さもルール構文と同じように重要です。本番 Category がない VM は正しいポリシーでも保護できず、広すぎる Category の VM は別サービス向けの権限を継承することがあります。適用前に台帳と Prism Central の所属を照合し、新規 VM、復旧用コピー、環境間を移動した VM も含めます。Category 変更の担当者を定め、ラベルを一度きりの移行作業でなくワークロードのライフサイクルに組み込みます。
+
+合意済みの検証計画を伴う変更ウィンドウで Enforce に切り替えます。利用者向け処理、ヘルスチェック、DNS、NTP、バックアップ、監視、管理アクセスを確認します。直前のポリシー状態と切り戻し承認者を明確にします。必要な通信が拒否されたら、イベント詳細から正確な送信元、宛先、サービスを特定します。原因を調査しながら、範囲を絞ってレビューしたルールを追加するか、最後に承認されたモードへ戻して復旧します。広い許可ルールで原因を隠し、無関係な経路を開かないでください。
+
+:::predict Monitor の確認中、Web Category の VM が週次レポート時だけ TCP 5432 で DB に接続しています。サービス所有者はプロセスを特定できず、文書化された設計では DB アクセス元は App 層です。恒久的な Web から DB への許可ルールを追加すべきですか？
+いいえ。フローは調査中のままにし、所有者に予期しないクライアントを特定または削除してもらいます。時刻が定期的というだけでは正当な依存関係の証明にならず、文書化された階層設計では DB アクセスは App Category の役割です。所有者が必要な例外を確認し、ポリシー記録上の送信元を修正した場合に限り、範囲を絞ったルールを追加します。
+:::
+
+:::warning よくある誤り
 - **本番環境で最初から Enforce モードにする。** Monitor モードを省略すると、バックアップエージェント、ログ転送、ディレクトリ参照など未文書化依存が停止しがちです。
 - **Categories の代わりに静的 IP アドレスを使う。** IP ベースルールは VM 再構築やサブネット変更で壊れますが、Categories はワークロードに追従します。
 - **共有インフラサービスを忘れる。** 通信を絞る前に DNS、NTP、Active Directory、バックアップ、監視経路を明示許可してください。
 - **広すぎる Category に無関係なワークロードを入れる。** 汎用タグは意図しない露出や通信遮断を起こします。
 - **Flow ポリシーの RBAC を管理しない。** 編集・無効化権限をセキュリティ担当に限定し、誤削除を防ぎます。
+:::
 
-## 試験で注目する点
-
+:::exam-lens 試験で注目する点
 - Flow Network Security がヘアピンやゲストエージェントなしで AHV ホスト上に分散ステートフルファイアウォールを提供する仕組みを説明します。
 - Application Security、Isolation、Quarantine 各ポリシーの目的を区別します。
 - 依存関係を安全に発見するため、常に Enforce モード前に Monitor モードを推奨します。
 - Categories によりセキュリティルールがライブマイグレーションやスケールアウト後も VM に追従する仕組みを理解します。
+:::
 
 ## まとめ
 

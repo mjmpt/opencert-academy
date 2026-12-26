@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An infrastructure team initially managed a single production cluster through Prism Element. Two new clusters have been deployed for branch workloads and disaster recovery. Separate browser tabs, duplicate alerts, and inconsistent tagging rules now slow down incident response. A project ticket instructs you to deploy Prism Central, size it appropriately for growth, register all three clusters, and configure shared directory authentication and governance before enabling policy-based DR and Flow security.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,36 @@ Follow this sequence to deploy and prepare Prism Central for three production cl
 
 Once these steps finish, record the Prism Central VIP, version, registered cluster list, and RBAC group mappings in the operations runbook.
 
-## Common pitfalls
+### Separate management plane symptoms from cluster symptoms
 
+In the three-cluster rollout, keep local Prism Element checks available while Prism Central is being established. A central console failure can make inventory, policy, or cross-cluster workflows unavailable without proving that the underlying cluster has stopped serving its workloads. Conversely, a local cluster health issue can remain hidden behind an incomplete central inventory. Capture both views and identify the affected management boundary before escalating.
+
+A useful comparison is the same operation across all three sites. If Clusters A and B register using the same Prism Central instance while C does not, a global credential or appliance failure becomes less likely, but the comparison does not eliminate per-site routing, DNS, version, or firewall differences. Confirm that the registration identity and target endpoint are correct for C. Then compare the actual AOS release and the Prism Central support matrix for that combination. Do not infer compatibility from a successful registration on a different release.
+
+Scale-out placement introduces another evidence trail. Three VMs should have the planned static addresses and DNS records, and the hosting cluster must have the resources for the selected deployment. If one VM is missing or unhealthy, compare its address and host placement with the deployment plan and inspect the reported service state. Anti-affinity intent is useful, but a configuration entry alone does not prove that the VMs occupy separate physical hosts. Verify their actual placement after deployment. A small environment may justify single-VM sizing, while growth, enabled services, and management-plane resiliency can justify scale-out. The ticket should state which factors drove the selected size.
+
+Authentication problems should be tested independently from network registration. Validate the directory endpoint, certificate trust, group mapping, and role assignment with a designated test account. A successful login as a local administrator does not demonstrate that directory users have the intended least-privilege permissions. If a test user can sign in but cannot perform an approved task, inspect the role mapping before granting a broader role. Record the tested identity class and the exact operation.
+
+Finally, Prism Central is an important dependency, so recovery planning belongs in the rollout. Confirm that the team knows which cluster-local tasks remain available through Prism Element and that the Prism Central protection and restore procedure is documented for the deployed topology. This is a continuity check, not a reason to assume the appliance is already protected. Close the ticket with cluster registration states, versions, deployment size, service health, directory test evidence, and any unresolved route or compatibility issue.
+
+:::predict Three clusters register to a newly deployed Prism Central instance. Cluster A and Cluster B appear healthy, but Cluster C remains unreachable. Its address resolves to the expected static IP from an administrator workstation, while the Prism Central subnet has no confirmed route to Cluster C's management VLAN. Which explanation should lead the investigation, and what evidence should be collected before changing registration?
+Start with reachability from the Prism Central network to Cluster C's management endpoint, including the route and required firewall path. Workstation DNS success only proves that the workstation can resolve the name; it does not prove that Prism Central can route to or reach the endpoint. Collect the resolved address as seen from the relevant network, the route and firewall evidence, and the registration error with its timestamp. If that path is blocked, correct the approved network path and retry registration. If connectivity is confirmed, compare AOS and Prism Central compatibility and inspect the specific registration error. Rebuilding Prism Central is not justified by one unreachable cluster when two registrations are healthy.
+:::
+
+:::warning Common pitfalls
 - **Ignoring version compatibility before deployment.** Deploying a Prism Central version incompatible with a registered cluster's AOS release blocks registration or feature enablement.
 - **Sizing Prism Central for day one only.** Enabling Flow, DR, and analytics later can exhaust memory or CPU on an undersized instance.
 - **Placing scale-out Prism Central VMs on the same host.** Without host separation, a single hardware failure can interrupt the entire management plane.
 - **Skipping directory integration and RBAC.** Relying on a single shared admin account removes audit accountability and increases blast radius during human error.
 - **Creating inconsistent category keys.** Overlapping keys make it difficult to audit which VMs receive DR protection or security policies.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Prism Element (single-cluster operations) from Prism Central (multi-cluster management plane and advanced services).
 - Know the difference between single-VM and three-VM scale-out Prism Central deployments, including IP requirements and resiliency.
 - Verify prerequisites: DNS, NTP, firewall ports, static IPs, and AOS compatibility.
 - Understand how RBAC, directory integration, and categories support scalable multicloud governance.
+:::
 
 ## Summary
 

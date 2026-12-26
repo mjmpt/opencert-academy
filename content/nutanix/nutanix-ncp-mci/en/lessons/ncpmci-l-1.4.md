@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a quarterly review, a storage administrator notices usable capacity dropping faster than projected. The cluster hosts transactional SQL databases, virtual desktop clones, and long-term compliance archives. Every workload currently uses the same storage container defaults, and an upcoming project will add external iSCSI clients via Nutanix Volumes and SMB shares via Nutanix Files. You need to explain how AOS organizes storage, choose appropriate optimization settings, and keep enough reserve capacity for safe rebuilds.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,38 @@ Use this structured approach to configure and optimize cluster storage for mixed
 
 Review space-reduction metrics one week after migration to confirm that observed compression, deduplication, and EC-X ratios match design expectations.
 
-## Common pitfalls
+### Match a capacity symptom to its cause
 
+The quarterly report combines three workloads, so a single utilization number is not enough to justify a cluster-wide policy. Break down the trend by container and workload owner. Compare raw and usable capacity, replica overhead, snapshot growth, thin provisioning commitments, and observed data reduction. Capacity can rise because the business added data, because snapshots are retained longer, because a workload changed its write pattern, or because a feature is not producing the expected savings. These explanations lead to different actions. Record the interval and baseline for every comparison.
+
+For the SQL database, examine latency alongside write volume, hot working set, and the cluster's current health. A database may be unique and write-heavy, making deduplication a poor capacity bet. EC-X is intended for cold data and is not the first response to a latency increase on hot random writes. If the application team reports a new query pattern at the same time storage latency rose, preserve that correlation and compare the affected period with earlier measurements. Do not promise that changing a container option will fix a query or a saturated resource.
+
+VDI clones provide a different case. Similar base images and repeated blocks can make deduplication more useful, but actual savings depend on workload data and configuration. Measure the result after a controlled evaluation and include metadata or resource costs in the review. If the desktops have diverged through unique user data or encryption, expected savings may be lower. A large estimate from the number of desktops is not a measured reduction.
+
+Cold compliance archives are a plausible EC-X candidate because their data is retained and less frequently modified. First confirm that the data is genuinely cold, identify retention and recovery requirements, and check that the platform version and current configuration support the planned operation. A frequently accessed archive index or active ingest stream may behave differently from the older objects beside it. Separate those characteristics in the design instead of assigning a policy from the container name alone.
+
+Resiliency and reserve capacity constrain every optimization decision. RF2 or RF3 affects usable capacity, and physical free space is needed for repair after a node or disk fault. Keep the cluster's supported redundancy configuration and required reserve in view when forecasting. Do not describe raw disk totals as available application capacity. For new Nutanix Volumes clients, validate the Data Services IP, network reachability, initiator authorization, and expected capacity before onboarding. SMB shares have their own ownership, quota, and access needs. External block and file services should have planned capacity so their growth does not silently consume the space reserved for VM workloads.
+
+A defensible review ends with a small number of explicit decisions: retain current SQL settings pending latency analysis, evaluate deduplication on representative VDI data, assess EC-X for confirmed cold archive data, and track capacity reserve against the recovery requirement. Assign owners and dates for measurements. This keeps the optimization discussion tied to observed behavior and gives operations a clear signal if the next report differs from the baseline.
+
+:::predict Storage review evidence: a four-node cluster hosts a busy SQL database, VDI clones, and cold compliance archives. Utilization is rising, but the archive container reports substantial cold data while the SQL workload shows increased write latency. An administrator proposes enabling deduplication and erasure coding on every container. What is the better first decision, and what evidence should determine whether any setting changes?
+Keep the proposed optimizations workload-specific. Review per-container data temperature, read and write patterns, existing savings, latency, and available rebuild headroom first. The archive's cold data is the strongest candidate for EC-X evaluation, while the similar VDI clones are the clearest deduplication candidate. The SQL latency is evidence to investigate, not proof that storage reduction will help. Avoid enabling both features everywhere. Compare a controlled, supported change against baseline metrics and keep the SQL workload's latency and cluster reserve visible during the review.
+:::
+
+:::warning Common pitfalls
 - **Enabling erasure coding on write-heavy transactional databases.** EC-X delivers value on cold data; using it on hot random writes adds unnecessary overhead.
 - **Turning on deduplication for encrypted or already compressed files.** Random or compressed payloads rarely deduplicate well and waste metadata overhead.
 - **Promising raw disk capacity as usable workload capacity.** RF2/RF3 replicas and rebuild headroom reduce usable capacity significantly.
 - **Forgetting to configure the Data Services IP before deploying Volumes.** External iSCSI clients require a reachable DSIP to connect reliably.
 - **Running the cluster past safe utilization thresholds.** Low free space compromises automatic self-healing during a node failure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Understand the relationship between cluster redundancy factor and container replication factor.
 - Match compression, deduplication, and erasure coding (EC-X) to the right workload types.
 - Explain how Nutanix Unified Storage delivers block (iSCSI), file (SMB/NFS), and object (S3-compatible) storage.
 - Know the role of the Data Services IP and why rebuild reserve space is essential.
+:::
 
 ## Summary
 

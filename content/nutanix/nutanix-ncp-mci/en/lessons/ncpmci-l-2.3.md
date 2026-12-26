@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two enterprise applications need storage changes during the weekend window. First, a web analytics VM is running low on its data volume and requires online vDisk expansion without downtime. Second, a Microsoft SQL Server Always On Failover Cluster Instance (FCI) requires shared block storage visible simultaneously to both cluster nodes. Choosing the wrong attachment type or forgetting iSCSI security controls can break cluster failover or prevent the guest OS from recognizing expanded disks.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,36 @@ Use this workflow to expand a VM disk and provision a shared Volume Group for a 
 6. Inside both SQL nodes, connect the iSCSI initiator to the cluster DSIP, verify persistent targets are configured, and bring the shared disks online within the cluster manager only.
 7. Run a failover test moving the cluster role from Node 1 to Node 2 to validate continuous read/write access across the shared Volume Group.
 
-## Common pitfalls
+### Separate a disk-size symptom from a shared-storage requirement
 
+The weekend request contains two independent tickets. The analytics VM needs more capacity on a disk it owns. The SQL failover pair needs a shared block device that both authorized cluster nodes can access under cluster control. Reusing the same attachment pattern for both tasks would add complexity to the first and create risk for the second. Begin by confirming the application owner, maintenance window, current free capacity, guest operating system, and rollback plan for each request.
+
+For the analytics VM, collect the current virtual disk size and the guest's partition and filesystem layout. A larger value in Prism proves only that the virtual device was expanded. If the guest still reports the old filesystem size, likely explanations include a missing device rescan, an intervening partition, or a filesystem-specific extension step that has not been completed. The evidence that resolves the question is a guest-side device and filesystem view after the rescan, compared with the Prism disk capacity. Preserve the existing data and do not attempt an in-place shrink as a cleanup shortcut. If the guest cannot extend online, schedule the supported guest procedure rather than claiming the Prism edit alone completed the request.
+
+For SQL, record both node IQNs, the target Data Services IP, network reachability, and the cluster's supported shared-disk configuration. If only one node sees the target, check authorization and the initiator path on the missing node before rebuilding the Volume Group. If both discover it but the cluster cannot use it, discovery is not the same as safe concurrent ownership. Confirm shared attachment and cluster-aware disk handling. A standalone filesystem mounted read-write by two unrelated guests can corrupt data. Conversely, if the application only needs ordinary shared folders, a file service may fit better than raw block storage.
+
+Security checks must be part of the storage change. Restrict initiators to approved IQNs or attachment entries, apply CHAP where policy requires it, and verify that TCP 3260 is allowed only across the intended network path. A broad firewall opening may make a test pass while exposing discovery to systems that have no business access. Keep credentials out of tickets and capture only the evidence needed to prove authorization and connectivity.
+
+After the disk expansion, confirm the guest sees the expected capacity and the application can write to the intended mount point. After Volume Group provisioning, confirm both nodes see the expected disks and perform a controlled role failover with application-owner approval. Monitor latency and errors during the test. Close each ticket with its own before-and-after evidence because a successful guest resize says nothing about shared-storage failover, and a successful failover says nothing about the analytics filesystem.
+
+:::predict Prism shows the analytics vDisk at its new size, but the guest filesystem still shows the old capacity after the change. Which completion step is missing?
+Rescan storage inside the guest, then extend the partition and filesystem using the supported procedure for that OS. Prism changed the virtual device size only. Verify the guest filesystem reports the new capacity and the application can use it.
+:::
+
+:::warning Common pitfalls
 - **Attaching a single block Volume Group to two standalone non-clustered VMs.** Without a cluster-aware filesystem (like WSFC/CSV), simultaneous writes corrupt data immediately.
 - **Expanding a vDisk in Prism and forgetting the guest OS.** The extra capacity stays unallocated until the guest rescans and extends its partition and filesystem.
 - **Skipping IQN or CHAP authorization for iSCSI Volume Groups.** Leaving discovery unrestricted lets unauthorized hosts mount or overwrite production block storage.
 - **Using IDE for production database disks.** Always prefer SCSI (with VirtIO drivers on Windows) for modern performance and hot-add support.
 - **Expecting to shrink a vDisk directly inside Prism.** Disk shrinking is unsafe in place; migrate data to a smaller newly attached disk instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare SCSI, PCI, and IDE disk bus types on AHV.
 - Know when to use standard vDisks versus Volume Groups (direct attach or iSCSI) versus Nutanix Files/Objects.
 - Understand the role of the Data Services IP, IQN authorization, and CHAP authentication for Nutanix Volumes.
 - Remember that vDisk expansion requires both a Prism change and a guest OS partition/filesystem extension.
+:::
 
 ## Summary
 

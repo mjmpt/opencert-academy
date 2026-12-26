@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An ERP service owner escalates a ticket stating that order-entry screens freeze for several seconds every afternoon between 14:00 and 15:00. Restarting the web VM temporarily clears nothing, and no hard outage alert paged the on-call engineer. Rather than blindly adding vCPUs or rebooting hosts, you need to correlate Prism Central alerts, performance charts, health checks, and task logs to identify the root layer accurately.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,84 @@ Investigate the recurring afternoon ERP slowdown methodically:
 6. Apply the matching fix: adjust the noisy batch job schedule, migrate the conflicting VM, right-size overprovisioned vCPUs, or rebalance host placement.
 7. If an unexpected platform error appears, collect a targeted **Log Collector** bundle covering the incident window and attach it to a Nutanix Support case with AOS/AHV versions and serial numbers.
 
-## Common pitfalls
+:::predict The ERP ticket identifies 14:17 to 14:31 as slow. The VM's CPU Ready and host CPU remain near baseline, storage latency is unchanged, and the host uplink chart shows a burst of dropped packets during the same interval. A backup task ran from 14:00 to 14:40. Which lead should the administrator investigate first?
+Investigate the uplink path and packet-drop evidence first, because it is the only measured signal aligned with the user impact. Keep the backup task as a competing hypothesis and test whether it shares the affected path, but its time overlap alone does not establish storage contention.
+:::
 
+```oca-lab
+{
+  "id": "ncpmci-4-2-erp-afternoon-triage",
+  "type": "branch",
+  "title": "Triage the ERP afternoon slowdown",
+  "prompt": "Use the incident window and correlated Prism evidence to select a safe diagnostic path.",
+  "start": "first-signal",
+  "nodes": {
+    "first-signal": {
+      "prompt": "From 14:17 to 14:31, ERP response slows. CPU Ready, host CPU, and storage latency stay near baseline. Uplink drops rise in the same interval; a backup task overlaps. Which lead should come first?",
+      "choices": [
+        {
+          "label": "Inspect the uplink path, switch and bond counters, then compare the affected VM path with the recorded drop interval.",
+          "next": "corroborate",
+          "verdict": "best",
+          "outcome": "The only measured symptom-aligned signal guides the first check.",
+          "explain": "Packet drops rise during the user impact while CPU and storage remain at baseline. This makes the uplink path the strongest initial lead, while the overlapping task remains a hypothesis to test."
+        },
+        {
+          "label": "Move the ERP VM immediately because the backup task overlapped the complaint.",
+          "verdict": "avoid",
+          "outcome": "A disruptive change is proposed without evidence that storage or placement caused the delay.",
+          "explain": "Time overlap does not establish causation, and unchanged storage latency weakens the backup contention theory. Preserve the chart interval and test the packet-drop path before changing placement."
+        }
+      ]
+    },
+    "corroborate": {
+      "prompt": "The uplink counters show drops on the host's active physical path, but no matching CRC increase appears on the standby path. What is the next useful action?",
+      "choices": [
+        {
+          "label": "Treat the missing CRC increase as proof the application caused the issue and close the infrastructure ticket.",
+          "verdict": "avoid",
+          "outcome": "One absent counter does not invalidate the observed active-path drops.",
+          "explain": "The active path has a time-aligned drop signal. A stable standby CRC counter says little about packets lost on the active path, so compare switch and host counters and preserve the time window."
+        },
+        {
+          "label": "Correlate host and switch counters for the active path during 14:17 to 14:31, then capture events and tasks before any approved corrective change.",
+          "verdict": "best",
+          "outcome": "The suspected network path is checked with evidence from both ends.",
+          "explain": "Matching counters and timestamps can locate whether drops are observed at the host, switch, or both. Capturing the existing timeline retains evidence and avoids masking the cause with an unmeasured change."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Nutanix performance triage exercise. Nutanix is a trademark of Nutanix, Inc. OpenCert Academy is not affiliated with or endorsed by Nutanix."
+}
+```
+
+:::warning Common pitfalls
 - **Looking only at "right now" metrics for an intermittent problem.** Always align chart ranges to the exact window users reported slowness.
 - **Adding more vCPUs when CPU Ready is already high.** Extra vCPUs worsen scheduling waits on a contended host instead of speeding up the VM.
 - **Treating all warnings as noise.** Unresolved WARN alerts often precede critical failures during upgrades or node outages.
 - **Forgetting to check scheduled tasks.** Backups, replication bursts, and reporting exports routinely explain predictable daily spikes.
 - **Opening support cases without versions, timestamps, or Log Collector bundles.** Missing baseline evidence slows resolution significantly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how to run NCC health checks from Prism and interpret PASS, WARN, and FAIL results.
 - Correlate Alerts, Events, and Tasks to reconstruct incident timelines.
 - Diagnose CPU Ready, memory pressure, storage latency, and network errors accurately using Prism analysis charts.
 - Understand what information and logs (Log Collector, serial number, AOS/AHV version) to gather when escalating to Nutanix Support.
+:::
+
+### Building a timeline that separates cause from coincidence
+
+A useful performance investigation begins with the user-visible interval and preserves enough context to compare repeated days. Ask the service owner for the first and last affected transaction, time zone, affected users, and whether the same operation is slow from another application tier. A report that says “afternoons” is too broad to correlate reliably. Mark the exact interval on a chart and compare it with a healthy period from the same weekday. Keep the chart range wide enough to show whether the symptom starts abruptly, grows gradually, or follows a scheduled task.
+
+A storage explanation and a network explanation can produce similar user reports. If application response time rises while VM storage latency rises, inspect host and cluster storage indicators and the task timeline. If storage remains near its baseline but packet drops or uplink errors increase at the same time, investigate the virtual switch, bond, and physical path. Do not infer a network fault solely because users are remote. Likewise, a storage task that overlaps the complaint may be incidental. Check whether its start and stop align with the observed latency and whether the affected VM shares the impacted resources.
+
+CPU evidence also needs two levels. High guest CPU utilization can reflect useful work, while high CPU Ready indicates that runnable work is waiting for host scheduling. Compare both against the hosting node and neighboring VM demand. A single VM with high utilization and normal Ready may need application-level review. Several VMs with high CPU Ready on one host point toward placement contention or excessive vCPU allocation. Moving a VM may test the placement hypothesis, but capture before and after charts so the team can tell whether the result changed the symptom. Avoid changing vCPU count and placement simultaneously because that makes the outcome difficult to interpret.
+
+Memory pressure can be local or cluster-wide. Review host utilization, reclaim or ballooning behavior where available, and whether the affected VM's working set changed. A host-level pressure event that begins at 14:00 alongside a new reporting workload supports contention. A stable host with one guest showing an application-specific pause supports a different path. Check alerts and events for host state changes, but treat the absence of an alert as limited evidence. Thresholds may not capture brief spikes or a VM-level problem.
+
+NCC helps validate health and configuration, but a passing check does not prove that the application is healthy or that every short performance event was captured. A warning should be tied to the component and timestamp it describes. Before making a platform change, preserve chart ranges, relevant alerts, tasks, event times, and the exact affected VM and host. If escalation is warranted, generate a Log Collector bundle for the incident window and record AOS and AHV versions, cluster serial, and recent changes. That packet lets another engineer test the same hypothesis without relying on memory from the incident call.
 
 ## Summary
 

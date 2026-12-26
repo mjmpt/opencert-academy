@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional warehouse operates a three-node Nutanix cluster running local inventory VMs. Corporate policy requires hourly off-site replication directly to the headquarters cluster over a constrained WAN link. Because this branch uses a straightforward cluster-to-cluster topology without complex multi-tier boot runbooks, the team uses Prism Element-based Data Protection (Remote Sites and Protection Domains). You must configure the remote site pairing, protect the required VMs and Volume Groups, verify snapshots, and prepare a clean failback checklist.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,84 @@ Set up direct cluster-to-cluster Async DR between the branch cluster and headqua
 6. Configure the replication schedule (for example, every 60 minutes) and define local and remote retention counts aligned with available container capacity.
 7. Monitor the initial replication task until it completes, then verify that recent snapshots appear cleanly on the headquarters cluster. Document step-by-step **Activate** and **Migrate** failback instructions in the branch runbook.
 
-## Common pitfalls
+:::predict The warehouse domain is scheduled hourly. At 13:00 the source snapshot starts, its remote replication finishes at 13:53, and the 14:00 task is already queued. The WAN team confirms there was no outage, and the same long transfer appears on three ordinary weekdays. What should the administrator verify before changing the schedule?
+Check whether the repeated delta volume and transfer duration exceed the available WAN throughput, then compare the measured remote snapshot age with the accepted RPO. The evidence describes sustained queueing, so verify workload change rate and throttling with the link owner before selecting a new interval or bandwidth window.
+:::
 
+```oca-lab
+{
+  "id": "ncpmci-3-3-warehouse-replication-review",
+  "type": "branch",
+  "title": "Review the warehouse replication queue",
+  "prompt": "Use the recorded transfer timings and recovery requirement to choose the next administrative check.",
+  "start": "timing",
+  "nodes": {
+    "timing": {
+      "prompt": "Three ordinary weekdays show a 13:00 snapshot transfer finishing at 13:53, with the 14:00 run queued. The WAN team reports no outage. Which evidence should you inspect next?",
+      "choices": [
+        {
+          "label": "Compare repeated delta sizes and transfer duration with link throughput and the accepted RPO.",
+          "next": "membership",
+          "verdict": "best",
+          "outcome": "A sustained capacity mismatch is tested against the actual recovery target.",
+          "explain": "The same long transfer recurs without an outage, which supports queue pressure as a working explanation. Delta volume and usable throughput establish whether throttling, workload growth, or the interval needs attention."
+        },
+        {
+          "label": "Increase the interval immediately because any queue proves the hourly schedule is wrong.",
+          "verdict": "avoid",
+          "outcome": "The change could silently increase the recoverable data gap.",
+          "explain": "A queued task is evidence to investigate, but changing the interval before measuring the delta and accepted RPO can make recovery less current without addressing the limiting transfer rate."
+        }
+      ]
+    },
+    "membership": {
+      "prompt": "The application inventory lists a database Volume Group added last week, but the Protection Domain entity list does not. What should the operator do before declaring recovery coverage complete?",
+      "choices": [
+        {
+          "label": "Add or explicitly account for the Volume Group under the approved change, then verify a remote snapshot contains the intended recovery set.",
+          "verdict": "avoid",
+          "outcome": "Coverage remains unresolved until membership and snapshot evidence are checked.",
+          "explain": "The missing Volume Group is concrete evidence of a protection gap. Follow the domain change process and verify the resulting remote point rather than assuming the VM entry includes separately managed data."
+        },
+        {
+          "label": "Confirm the Volume Group is included or document an approved exclusion, then check a completed remote snapshot against the application recovery inventory.",
+          "verdict": "best",
+          "outcome": "The recovery set is reconciled with explicit domain membership.",
+          "explain": "Protection Domains use explicit entity membership. Matching the application inventory to a completed remote snapshot tests both configuration and actual recoverability for the newly added data."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Nutanix cluster protection exercise. Nutanix is a trademark of Nutanix, Inc. OpenCert Academy is not affiliated with or endorsed by Nutanix."
+}
+```
+
+:::warning Common pitfalls
 - **Forgetting the reverse Remote Site definition.** Configuring only one direction delays failback until an outage forces manual setup under pressure.
 - **Omitting new VMs from a manual Protection Domain.** Unlike category-based policies, Protection Domains do not automatically protect newly deployed VMs.
 - **Ignoring replication lag against WAN throughput.** Scheduling 15-minute snapshots over a link that needs 40 minutes to transfer delta blocks silently breaks RPO.
 - **Deploying Metro Availability without an external Witness.** Placing the Witness inside one of the two sites defeats split-brain protection.
 - **Powering VMs back on at the source site after an unplanned Activate.** Starting stale source VMs causes conflicting writes and duplicate IPs unless the old site is properly fenced and resynced first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the architectural differences between Prism Element Protection Domains and Prism Central Protection Policies / Recovery Plans.
 - Distinguish **Migrate** (planned, final sync, zero data loss) from **Activate** (unplanned, promotes latest remote snapshot).
 - Understand the role of Remote Sites, container mappings, Consistency Groups, and WAN throttling.
 - Remember the purpose of a third-site Witness for Metro Availability split-brain prevention.
+:::
+
+### Reading replication evidence before changing protection
+
+A healthy Protection Domain status is not by itself proof that the warehouse meets its recovery point objective. The administrator should compare the schedule, the age of the newest remote snapshot, and the completion time of the replication task. A schedule says when work is intended to start. A completed remote snapshot shows what data is actually available at the destination. If a replication task remains active when the next interval begins, the displayed schedule can look compliant while the recoverable point grows older. Check several cycles, including a busy business period, before accepting the design.
+
+Suppose the branch records a local snapshot at 13:00, starts transferring it at 13:04, and reports completion at 13:53. The next hourly run begins at 14:00. That leaves little room for a larger delta or a brief WAN interruption. The first explanation might be that the interval is too short. Another possibility is that a large first synchronization is still in progress, or that a one-time backup created an unusually large change set. Compare the initial seed with later deltas and inspect task durations before changing the recurring schedule. If later deltas consistently finish quickly, the seed event should not be mistaken for normal steady-state behavior. If each delta takes nearly the full interval, the RPO target and available throughput are misaligned.
+
+Use a measured response. Confirm the protected entities and their change rate, inspect replication history, then coordinate a bandwidth window or adjust throttling only when the link owner agrees. Extending an interval can reduce queue pressure but also increases the maximum amount of data lost during an outage. Shortening it without increasing usable transfer capacity can make the queue worse. Document the expected remote snapshot age, the observed worst case, and the owner who accepts the gap.
+
+Protection membership also needs routine review. Because the domain uses explicit membership, a VM created after the last review may never be protected. Compare the current application inventory with the entities listed in the domain and verify any associated Volume Groups. A new database VM without its data Volume Group can produce a bootable but unusable recovery. A newly added reporting VM may be intentionally excluded, but that decision belongs in the application recovery record. Recheck membership after migrations, renames, and application changes rather than assuming the protection construct follows business ownership automatically.
+
+During recovery, record the decision boundary between planned migration and unplanned activation. Planned work allows the source to stop cleanly and send a final delta. An outage may make that final transfer impossible, so activation uses the newest available remote point. Before restarting the original site after activation, establish which site is authoritative and prevent both copies from accepting writes. The old site may have continued processing locally during a network partition. Reconcile those writes through the approved recovery procedure before returning service. A reverse Remote Site definition makes the path available, but it does not decide which copy contains the valid business record.
 
 ## Summary
 
