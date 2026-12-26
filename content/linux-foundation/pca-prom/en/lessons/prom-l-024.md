@@ -32,9 +32,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A national parcel company combines metrics from three independently developed tracking services. One service reports request duration in milliseconds, another uses seconds, and all three call the counter `requests`. A new incident dashboard sums the series and produces a figure that appears plausible but is wrong because the names do not describe consistent measurements.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,30 @@ Before removing old names, expose the new contract alongside the old one for a s
 
 Use a metric review checklist at design time: what is measured, what type is it, what unit is stored, which label values are bounded, and which aggregations have a useful interpretation? This catches semantic defects before dashboards make them harder to spot. For an exporter, apply the same review to translated source fields and optional collectors. Confirm that generated names remain stable when source versions or configuration change.
 
-## Common pitfalls
+## Worked incident: evidence before action
 
+Three parcel services feed a shared latency panel. One reports seconds, another milliseconds, and a third uses a name with no unit. Raw samples differ by roughly a factor of one thousand. One operator suspects a regional slowdown, another a query grouping bug, and another a metric contract mismatch. Inspecting exposition and instrumentation confirms inconsistent units. PromQL can combine values without detecting this semantic error. The team standardizes on seconds, introduces a correctly named metric, and migrates dashboards with an explicit overlap. Historical values are not relabeled as if they had always used seconds. Labels are limited to service, region, and bounded route class; request IDs stay in logs or traces. The old and new series appear separately during migration. The apparent regional gap disappears once comparable series are plotted. Metric naming is therefore an interface contract for queries, dashboards, and alerts, not a cosmetic preference.
+
+:::predict Three services expose duration names with seconds, milliseconds, and no unit, and raw samples confirm different scales. Does a shared region label make the combined latency panel comparable?
+No. A shared region groups observations but cannot convert units. Confirm the unit of the unlabeled series, convert durations to one documented base unit and check that all three services measure the same operation before aggregating.
+:::
+
+:::warning Common pitfalls
 - **Mixing units under a shared name.** Convert values to one base unit before exposure and keep the unit suffix accurate.
 - **Naming a gauge like a counter.** Match the suffix and help text to whether the value accumulates or can fall.
 - **Embedding dimensions in names.** Use bounded labels for characteristics that should be filtered or grouped.
 - **Using IDs as labels.** Avoid unbounded values such as user IDs, email addresses, and request identifiers.
 - **Combining different quantities.** Split queue capacity, queue depth, bytes, and durations into separate metric families.
 - **Renaming without migrating consumers.** Update rules and dashboards in a coordinated release and verify queries before deleting old series.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select names that communicate the application, quantity, unit, and counter behavior.
 - Decide when a characteristic belongs in a bounded label.
 - Identify label values that create high cardinality.
 - Recognize when two measurements require separate metric families.
 - Explain why a metric schema change can break alerts and dashboards.
+:::
 
 ## Summary
 

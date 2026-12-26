@@ -36,9 +36,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software provider has a planned database maintenance window followed by a rise in API errors. The service owner asks whether the maintenance caused the errors and needs an incident timeline for an audit. Prometheus shows an higher error rate, application logs contain connection failures, and the change system records a maintenance event. The operator must correlate these sources carefully while preserving the distinction between an observed occurrence and a numerical measure of impact.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,72 @@ Before the next maintenance window, the operator tests that a controlled failure
 
 This workflow also helps when records disagree. If the metric rises but no matching log exists, the responder checks logging configuration, collector queues, filters, and retention. If a log records repeated connection errors but the metric count does not rise, the counter may be missing from one code path or may count only completed requests. If the change record time differs from the application event, the owner verifies clock synchronization and whether the two systems record start, completion, or ingestion time. The team fixes the evidence pipeline instead of silently adjusting the narrative.
 
-## Common pitfalls
+:::predict During an API incident, the request counter rises normally, p99 latency jumps from 250 ms to 3 seconds, and structured logs show timeouts only for requests routed to shard-b. A deploy event exists at 10:03, but the latency change began at 10:11. Which evidence should you correlate next to distinguish a deployment effect from a shard-specific fault?
+Compare the request path and error details for shard-b with other shards, then inspect shard-b health and its contemporaneous events. The eight-minute gap means the deployment is relevant but does not establish cause. Check whether the affected requests share a trace or span path, whether other shards remain healthy, and whether the same symptom began on any instance that received the deployment. Align clocks and use the same interval across metrics, logs, traces, and event records. A trace can show where time accumulated in an individual request; it cannot by itself establish fleet-wide frequency. Keep the incident timeline explicit about observed facts and hypotheses.
+:::
 
+```oca-lab
+{
+  "id": "pca-prom-004-incident-timeline",
+  "type": "branch",
+  "title": "Trace the shard incident",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "The API release finished at 10:03. At 10:11 p99 rose from 250 ms to 3 seconds. Logs name shard-b. Which evidence would you collect?",
+      "choices": [
+        {
+          "label": "Compare shard-b and other shards on the same release before and after 10:11.",
+          "verdict": "best",
+          "outcome": "Only shard-b has a sharp increase in timeouts.",
+          "explain": "Matching the release and time window reduces the chance of mistaking a deployment-wide problem for a shard fault.",
+          "next": "resolve"
+        },
+        {
+          "label": "Blame the release because it came before the first timeout.",
+          "verdict": "avoid",
+          "outcome": "The eight-minute gap remains unexplained.",
+          "explain": "The deployment time provides a lead. It cannot explain why the other shards remain healthy."
+        }
+      ]
+    },
+    "resolve": {
+      "prompt": "A connection pool change for shard-b was recorded at 10:10. What would test that explanation?",
+      "choices": [
+        {
+          "label": "Restart all shards and change the pool size together.",
+          "verdict": "avoid",
+          "outcome": "Several conditions change at once.",
+          "explain": "Even if latency falls, the team cannot tell which intervention mattered."
+        },
+        {
+          "label": "Restore the approved prior pool setting in a controlled trial and compare timeouts.",
+          "verdict": "best",
+          "outcome": "Requests to shard-b recover under similar load.",
+          "explain": "Changing one setting and comparing the affected shard with its peers gives a useful test of the suspected cause."
+        }
+      ]
+    }
+  },
+  "trademark": "Prometheus is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Calling a nearby event the cause.** State the timing relationship and gather supporting evidence before asserting causation.
 - **Sorting records by arrival time without checking timestamps.** Identify event time and observation time, then account for delivery delay.
 - **Using message text as the only searchable field.** Prefer stable structured attributes and retain readable body text for human diagnosis.
 - **Treating service logs as change approval evidence.** Link to the authoritative deployment or maintenance record.
 - **Adding unique event IDs to metric labels.** Keep metrics aggregatable and place identifiers in records or links.
 - **Assuming absent records mean nothing happened.** Check pipeline health, filters, clocks, and retention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how logs and events preserve occurrence-specific context.
 - Use metrics to quantify a trend or impact around an event.
 - Distinguish correlation in a timeline from proof of causation.
 - Recognize why timestamp semantics and ingestion delays affect investigations.
+:::
 
 ## Summary
 

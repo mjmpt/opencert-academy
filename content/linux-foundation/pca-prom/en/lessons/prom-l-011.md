@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer is reviewing its monitoring after a database outage. Its team wants one system for request rates, latency, queue depth, and host health, but also proposes storing audit records and keeping years of detailed history on a single Prometheus server. The platform engineer must separate useful numeric monitoring from workloads that need a different storage or collection design.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,26 @@ Third, map the data-retention requirement. The operations team needs detailed me
 
 Fourth, assign each diagnostic question to a data source. “Did checkout errors rise?” is a metrics query. “What exception occurred for order 829401?” belongs in a protected log system with appropriate access controls. “Which downstream call delayed this trace?” belongs in tracing. Link dashboards or incident runbooks so an operator can pivot from aggregate symptom to detailed evidence without copying sensitive data into metric labels.
 
-## Common pitfalls
+:::predict A target returns HTTP 200 to a request from the Prometheus host. The body contains valid-looking samples, but Prometheus reports a scrape parse error after a proxy rollout. The response header is `Content-Type: application/json`; the same endpoint checked directly on the application host returns a Prometheus text content type. Is this primarily a discovery failure, a proxy response contract issue, or proof that the application has stopped exporting metrics?
+This is a response contract issue on the proxy path. The target is reachable and returns a body, while the proxied content type conflicts with the text exposition. Compare exact headers and body on both paths, then correct the proxy behavior so the declared format matches the payload. Keep discovery unchanged unless separate evidence shows a target selection problem.
+:::
 
+:::warning Common pitfalls
 - **Treating a standalone server as a cluster.** The server is autonomous, but this does not distribute its local storage. Design replicas or remote storage explicitly.
 - **Using labels for individual events.** High-cardinality identifiers multiply series. Keep labels bounded and move event details to logs or traces.
 - **Expecting a short job to be scraped reliably.** A process can start and finish between scrapes. Use the documented intermediary pattern for selected job metrics.
 - **Using Pushgateway as a general queue.** It exposes metrics for scraping; it is not intended to retain arbitrary events or request payloads.
 - **Promising unlimited retention.** Local disk has finite capacity. Set a retention target and test disk and recovery behavior.
 - **Assuming scrape health explains the cause.** A failed scrape signals missing collection. Investigate reachability, discovery, endpoint health, and configuration separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize numeric time series as Prometheus's primary data model.
 - Explain why the normal collection path is pull over HTTP and identify reachability implications.
 - Distinguish standalone reliability from distributed storage or automatic clustering.
 - Select Pushgateway for appropriate short-lived job metrics, not as a general event store.
 - Match metrics, logs, and traces to the diagnostic question being asked.
+:::
 
 ## Summary
 

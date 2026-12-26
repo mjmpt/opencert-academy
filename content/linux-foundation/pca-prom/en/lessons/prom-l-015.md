@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription service gets a ticket that its checkout API is returning more errors after a deployment. The on-call engineer sees a rising `http_requests_total` graph, but a rising counter alone does not show whether errors are accelerating. The team needs a per-second failure rate for an alert panel and a separate view of memory growth, which is a gauge. This lesson builds both queries and explains what their results mean during a restart.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,73 @@ The first expression returns bytes. The second returns bytes per second as a fit
 | Estimated increase in a period | `increase(counter[window])` | Approximate total counter increase for the window | Human-readable dashboard total |
 | Gauge trend | `deriv(gauge[window])` | Linear-regression slope per second | Memory or queue trend investigation |
 
-## Common pitfalls
+:::predict Checkout instance a falls from 500 server errors to 20 after a restart; instance b rises from 900 to 960, so the raw aggregate falls from 1,400 to 980. Logs show b kept serving traffic. What query distinguishes a counter reset from a real fleet-wide improvement?
 
+The reset-aware result is per-instance `rate(http_requests_total{service="checkout",status="500"}[5m])`, followed by summing those rates. A reset on a is then interpreted within its own series instead of being hidden by b. Compare the output with the restart event before assigning cause. For memory, inspect raw gauge samples alongside `deriv`; one positive slope is a clue, not proof of a leak. The evidence supports a reset plus continuing errors on b, not a negative error burst.
+:::
+
+```oca-lab
+{
+  "id": "pca-prom-015-case-branch",
+  "type": "branch",
+  "title": "Investigate the 015 incident evidence",
+  "start": "reset",
+  "nodes": {
+    "reset": {
+      "prompt": "Instance a falls from 500 to 20 after restart; instance b rises from 900 to 960. The raw aggregate falls. Choose the next diagnostic.",
+      "choices": [
+        {
+          "label": "Apply deriv to the summed raw counter",
+          "outcome": "The result mixes counter reset behavior with a fitted slope.",
+          "verdict": "avoid",
+          "explain": "A derivative is for gauge trend analysis and does not restore hidden counter resets."
+        },
+        {
+          "label": "Calculate rate for each labeled counter over [5m], then aggregate those rates",
+          "next": "memory",
+          "outcome": "Per-series reset-aware rates retain each instance identity.",
+          "verdict": "best",
+          "explain": "A counter reset must be interpreted before combining instances."
+        }
+      ]
+    },
+    "memory": {
+      "prompt": "The reset-aware error rate is stable, but memory on instance a rose during a traffic burst and then fell after traffic eased. Choose the next step.",
+      "choices": [
+        {
+          "label": "Compare raw gauge samples and deriv across comparable workload intervals",
+          "outcome": "The slope is treated as evidence to investigate, not proof of a leak.",
+          "verdict": "best",
+          "explain": "A gauge can rise and fall; workload context and repeated behavior matter."
+        },
+        {
+          "label": "Page for a confirmed memory leak from one positive derivative",
+          "outcome": "No leak has been established from a single fitted interval.",
+          "verdict": "avoid",
+          "explain": "A derivative describes a window trend and does not forecast or diagnose cause."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a counter as a current value.** A cumulative total only rises with activity. Use `rate` or `increase` to describe recent activity.
 - **Applying `rate` to a gauge.** A gauge may decrease by design. Use `deriv` for a fitted gauge trend, or inspect its raw values.
 - **Summing counters before applying `rate`.** A reset can be obscured. Calculate per-series rates and aggregate those outputs.
 - **Using `irate` for a sustained alert.** Its last-pair behavior is noisy. Prefer `rate` for alert conditions that must remain true.
 - **Calling `increase` an exact event count.** Boundary extrapolation can produce a fractional estimate. Use it as a range estimate, not an audit ledger.
 - **Interpreting no result as zero.** A series may be absent, stale, or missing enough samples. Check target health and labels.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify counters and gauges from their semantics, not only their names.
 - Choose `rate` for an average per-second counter increase and `increase` for a window total estimate.
 - Explain why `irate` is responsive but can be noisy.
 - Use `deriv` for the per-second linear-regression slope of a gauge.
 - Apply the counter function before aggregation so resets remain detectable.
+:::
 
 ## Summary
 

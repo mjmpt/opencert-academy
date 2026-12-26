@@ -38,9 +38,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing service reports that customers see slow page loads, but its dashboard shows only request counts and averages. The platform team already exposes a classic request-duration histogram and has begun testing native histograms on a canary. The on-call engineer needs a percentile view that combines instances without losing the bucket structure required by the query.
+:::
 
 ## What you need to know
 
@@ -128,22 +128,73 @@ sum by (service) (rate(http_request_duration_seconds_count[5m]))
 
 Compare volume and latency together. A percentile calculated during a period with almost no requests can be unstable and may not represent customer experience. Use dashboards and alerts that show enough context to judge the volume behind a distribution estimate.
 
-## Common pitfalls
+:::predict Classic histogram bucket rates exist for west `/checkout`, but the query removed `le`. A panel averaging per-instance p95 looks normal. Stable and canary data use separate metric families. What query shape supports a defensible regional route percentile?
 
+Apply `rate` to classic buckets, sum by region, route, and `le`, then pass the result to `histogram_quantile(0.95, ...)`. The evidence shows a longer west `/checkout` tail, not a fleet-wide shift. Averaging instance percentiles does not produce a fleet percentile. Keep native histogram data separate unless the exact operation supports the representation, and interpret the result with bucket layout and traffic volume.
+:::
+
+```oca-lab
+{
+  "id": "pca-prom-019-case-branch",
+  "type": "branch",
+  "title": "Investigate the 019 incident evidence",
+  "start": "buckets",
+  "nodes": {
+    "buckets": {
+      "prompt": "Classic histogram bucket rates are present for west /checkout, but the query removed le. An instance p95 average looks normal. Choose the next diagnostic.",
+      "choices": [
+        {
+          "label": "Average the per-instance p95 results and call it fleet p95",
+          "outcome": "The average of local percentiles does not equal a fleet percentile.",
+          "verdict": "avoid",
+          "explain": "Combine distribution buckets first, then calculate the quantile."
+        },
+        {
+          "label": "Retain le while summing bucket rates by region, route, and le",
+          "next": "percentile",
+          "outcome": "The grouped classic bucket distribution remains available for quantile calculation.",
+          "verdict": "best",
+          "explain": "Classic histogram quantiles require the bucket boundary label."
+        }
+      ]
+    },
+    "percentile": {
+      "prompt": "The bucket series now retain le, region, and route. Stable and canary data use separate metric families. Choose the final query review.",
+      "choices": [
+        {
+          "label": "Run histogram_quantile on the rate and grouped classic buckets, then inspect west /checkout and traffic volume",
+          "outcome": "The west route tail is longer than usual in the bucket-derived estimate.",
+          "verdict": "best",
+          "explain": "The quantile is interpretable with its retained distribution and scoped labels."
+        },
+        {
+          "label": "Merge native and classic samples blindly into one vector and trust the output",
+          "outcome": "Mixed representations can make the query semantics invalid or misleading.",
+          "verdict": "avoid",
+          "explain": "Keep formats distinct unless the documented operation supports the combination."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Dropping `le` too early.** Keep it in classic histogram aggregation until after `histogram_quantile()` consumes the buckets.
 - **Applying the quantile to raw cumulative counters.** Rate counters over a range first so the result describes recent observations per second.
 - **Confusing classic and native naming.** Confirm the exposed series before choosing `_bucket` or the composite metric name.
 - **Aggregating every service together by default.** Choose grouping labels that match the operational question and preserve relevant failure domains.
 - **Treating a percentile as an exact observation.** It is an estimate derived from bucket data, with interpolation between boundaries.
 - **Ignoring query annotations.** Investigate histogram layout or monotonicity warnings rather than hiding them in a dashboard.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the classic histogram’s bucket, sum, and count series and the purpose of `le`.
 - Construct a classic histogram quantile query that applies `rate()` before aggregation.
 - Preserve the `le` label when aggregating classic buckets.
 - Distinguish the classic bucket query shape from native histogram samples.
 - Choose grouping labels and quantiles that answer the stated monitoring question.
+:::
 
 ## Summary
 

@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health-services company runs workloads from a private OCI registry. During a routine image rollout, an operator discovers that the deployment uses a mutable tag and that the build signing key is not documented in the cluster change record. The platform team needs an admission rule that accepts only images from the application registry when Kyverno can verify a trusted signature, while recording exactly which policy behavior depends on its installed Kyverno version.
+:::
 
 ## What you need to know
 
@@ -78,7 +78,7 @@ Verification caches can reduce repeated remote lookups. A cached success is stil
 
 ## How it works in practice
 
-The security team publishes application images under `registry.example.net/payments/`. Its build pipeline signs each image with a protected Cosign key. The cluster administrator first checks that the installed Kyverno version supports the fields below and that the ClusterPolicy CRD is installed. The example uses the legacy ClusterPolicy schema and an illustrative public key placeholder; it is not a production key.
+The security team publishes application images under `registry.example.net/payments/`. Its build pipeline signs each image with a protected Cosign key. The cluster administrator first checks that the installed Kyverno version supports the fields below and that the ClusterPolicy CRD is installed. The example uses the legacy ClusterPolicy schema. Supply the organization approved public key through its reviewed policy configuration; key material is intentionally omitted here.
 
 ```yaml
 apiVersion: kyverno.io/v1
@@ -106,7 +106,6 @@ spec:
                 - keys:
                     publicKeys: |-
                       -----BEGIN PUBLIC KEY-----
-                      REPLACE_WITH_APPROVED_PUBLIC_KEY
                       -----END PUBLIC KEY-----
 ```
 
@@ -123,21 +122,25 @@ For a failed admission, inspect the Kyverno policy report and controller logs us
 | Attestation condition | Signed metadata has required claims | Claims are independently correct | Verify predicate and build identity |
 | Registry credentials | Kyverno can retrieve private artifacts | Retrieved artifacts are trustworthy | Test least-privilege read access |
 
-## Common pitfalls
+:::predict A Deployment references `registry.example.net/payments/api:stable`. Admission reports that verification failed. The build record says the image was signed, but it does not include the digest or signing identity; a known-good image from another repository is admitted; the registry is reachable; and the policy's image pattern covers only `registry.example.net/payments/*`. Which evidence should the administrator collect before changing policy scope?
+Keep the scope narrow while collecting the exact submitted image reference and resolved digest, the signature or attestation associated with that digest, the configured attestor identity, and the Kyverno verification result. A build record that merely says signed does not establish that the specific digest was signed by an identity trusted by this policy. The other repository's admission is consistent with the pattern and does not test the payments rule. Registry reachability makes a general outage less likely, though credentials and access to signature material still need checking for this repository. Compare the policy and signing configuration with the installed Kyverno API version. Test a known signed digest and an intentionally untrusted digest in a controlled namespace. Do not widen the image pattern or weaken required verification to make the tag pass.
+:::
 
+:::warning Common pitfalls
 - **Trusting a registry namespace as proof of signature.** Registry location is a match condition, not cryptographic evidence. Configure and test an attestor.
 - **Using a mutable tag as the release identity.** Tags can move. Enable digest mutation and require digest validation when that matches the release design.
 - **Accepting any certificate from a popular issuer.** Constrain the identity and issuer to the approved build workflow.
 - **Confusing an image signature with an attestation condition.** Verify the signer and inspect the specific metadata claim separately.
 - **Copying legacy fields into the newer policy API.** Confirm the resource kind and installed schema before adapting examples.
 - **Enforcing before observing real workloads.** Inventory images and test both expected success and failure paths before a production rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how `verifyImages` relates image patterns, attestors, signatures, and attestations.
 - Distinguish mutable tags from content-addressed digests and identify digest-related settings.
 - Select a key-based or identity-based trust model from the signing workflow described.
 - Diagnose whether a failure concerns trust, scope, registry access, or policy version.
+:::
 
 ## Summary
 

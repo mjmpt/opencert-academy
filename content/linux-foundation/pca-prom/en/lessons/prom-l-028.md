@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has a weekly review of monitoring pages. The team finds that a disk-usage alert fires during routine batch processing, while customers have reported slow checkout without a corresponding page. The operations lead asks you to redesign the alerts around user impact and clear responder actions.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,30 @@ This example illustrates expression shape, not a universal service threshold. Ve
 
 Use a maintenance window to observe expected behavior before enabling a page. Compare the alert with a dashboard view during ordinary peaks, deploys, and a known test condition. If the rule fires too often, first determine whether the signal, threshold, scope, or persistence is wrong. Do not merely silence the alert indefinitely. If it misses user impact, check whether the expression matches the service objective and whether missing data is being misread as healthy data. Record the owner and runbook so the next team can maintain the rule when service behavior changes.
 
-## Common pitfalls
+## Worked incident: evidence before action
 
+Disk usage crossed 85 percent during four scheduled batches and recovered each time without exhaustion. Checkout complaints began Tuesday; the regional error ratio stayed above its service target for 12 minutes and confirmation latency rose. Some responders want to page earlier on disk percentage; others say checkout is the meaningful symptom. A third claims latency proves database failure. Comparing metric history with batch timing shows the disk condition is predictable in this observed window. It remains a capacity signal, with investigation tied to remaining headroom. Error ratio and latency support user impact but do not identify its cause. The team proposes a sustained error-ratio rule with service and region labels, a duration tied to response needs, and an annotation that states measured symptoms. The rule is tested against ordinary peaks and a controlled scenario before routing. An owner and review date keep the threshold current. Responders receive a reason to act while retaining uncertainty about root cause.
+
+:::predict Disk usage crosses 85 percent during four scheduled batches and recovers; checkout errors exceed the service target for 12 minutes with higher latency. Which condition has stronger evidence for a user-impact page?
+Investigate checkout first. Sustained errors above the user-facing target and higher latency support an immediate response. Review disk headroom and the batch growth trend separately to decide whether capacity work is due before the next batch.
+:::
+
+:::warning Common pitfalls
 - **Paging on every metric movement:** connect the condition to a response decision, then use an appropriate persistence interval.
 - **Alerting only on infrastructure causes:** include service symptoms so the team can detect impact even when the cause is uncertain.
 - **Using a threshold without a service reason:** derive it from a target or operational limit and validate it against normal behavior.
 - **Putting volatile values in labels:** keep identity dimensions stable and place changing detail in annotations.
 - **Treating missing data as zero or healthy by assumption:** inspect target health and series behavior explicitly.
 - **Leaving a noisy rule silenced indefinitely:** fix the rule or route, and use only bounded, documented silences for temporary work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide whether a condition merits interruption or belongs on a dashboard.
 - Distinguish a user-visible symptom from a possible underlying cause.
 - Explain how `for` affects pending and firing states, and how `keep_firing_for` affects resolution.
 - Choose useful labels for identity and routing, and annotations for descriptive context.
 - Recognize that Alertmanager adds notification behavior after Prometheus evaluates a rule.
+:::
 
 ## Summary
 

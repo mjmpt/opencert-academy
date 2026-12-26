@@ -37,9 +37,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team installs a Kyverno update in its staging cluster. The deployment becomes ready, but a policy manifest fails with “no matches for kind.” The on-call administrator needs to determine whether the policy API is missing, whether its definition is registered, and how to verify the change before production.
+:::
+
+:::predict KCA case: A staging apply fails with “no matches for kind ValidatingPolicy.” Evidence: the manifest names policies.kyverno.io/v1, API discovery does not list ValidatingPolicy, and the similarly named CRD is present but its Established condition is False. What is the safest next diagnostic step?
+Inspect the CRD conditions, events, and installed Kyverno release instructions to learn why the definition is not established. Presence of a CRD object is not proof that the API server serves the resource. Since discovery lacks the kind and Established is False, focus on API registration and version compatibility before editing the policy. Avoid deleting the CRD or applying a definition copied from an unrelated release. Recheck discovery after correcting the documented installation state.
+:::
 
 ## What you need to know
 
@@ -80,7 +84,7 @@ The team has approved an update in staging, but a `ValidatingPolicy` manifest is
 ```sh
 kubectl api-resources --api-group=policies.kyverno.io
 kubectl get crd validatingpolicies.policies.kyverno.io -o yaml
-kubectl get crd validatingpolicies.policies.kyverno.io \\
+kubectl get crd validatingpolicies.policies.kyverno.io \
   -o jsonpath='{.status.conditions[?(@.type=="Established")].status}'
 ```
 
@@ -109,22 +113,22 @@ The verification order can be summarized as follows:
 
 Keep production verification read-only until the missing API layer is understood. If staging lacks a definition, repair the release process through its documented installation path and repeat the checks. This keeps policy objects and their definitions under controlled change management.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Confusing a policy object with its CRD.** The policy is an instance. The CRD registers its kind and schema.
 - **Assuming the controller pod creates every API definition automatically.** Confirm the installation method and version-specific CRD procedure.
 - **Treating a listed CRD as proof of policy execution.** Check controller health, status, and a representative test resource.
 - **Using an API version from another Kyverno release.** Compare manifests with the served versions in the cluster and the matching documentation.
 - **Deleting a CRD to clear an error.** First inventory stored resources and follow the release upgrade or migration instructions.
 - **Assuming server-side dry run is a functional policy test.** It checks API acceptance, not every runtime outcome.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a CRD from a custom resource instance.
 - Explain how CRDs make a custom kind available through the Kubernetes API.
 - Identify API group, version, kind, and scope as separate manifest details.
 - Separate API server validation from Kyverno controller evaluation.
 - Choose discovery and CRD inspection as safe first steps for an unknown-kind error.
+:::
 
 ## Summary
 

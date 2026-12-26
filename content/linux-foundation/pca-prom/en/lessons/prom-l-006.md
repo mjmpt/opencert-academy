@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university runs long-lived web services and nightly reconciliation jobs. Prometheus discovers the web targets, but a completed job exits before the next scrape. An administrator proposes that every service push metrics to a shared endpoint. The monitoring lead needs to select a collection pattern that preserves target health visibility and avoids turning the intermediary into a permanent metrics store.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,25 @@ For the nightly job, the team first decides which service-level facts need monit
 
 During a test, the engineer stops one web target and confirms that the target becomes unavailable in Prometheus while the other instance remains visible. The engineer then executes a short test job, checks that the gateway has the expected service-level result, and confirms that Prometheus scrapes the gateway. Finally, the team tests cleanup and failure reporting. A green scrape of the gateway alone is not treated as proof that the batch run succeeded; the published job result must be inspected.
 
-## Common pitfalls
+:::predict A nightly report job finishes in 20 seconds, while Prometheus scrapes every minute. The job output says success, but the metrics target list has no job endpoint. A long-running API in the same environment is scrapeable. Which collection pattern fits each workload, and what should be verified before closing the alert?
+Keep the long-running API on direct scraping. For the short-lived service-level report job, consider a Pushgateway bridge if its completion and duration are useful monitoring signals. Prometheus still has to scrape the gateway, so verify both the job publication and gateway target scrape. Use stable grouping identity, define cleanup ownership, and avoid run IDs as labels. Confirm that the published result reflects the completed run rather than merely a successful push. If reliable per-run history is required, use a job ledger or event system designed for that purpose. The absent target is expected for a process that exits before a scrape; it is not evidence that the API needs to push its metrics.
+:::
 
+:::warning Common pitfalls
 - **Pushing every application's metrics to one gateway.** Keep long-lived services directly scrapeable where possible.
 - **Assuming the job's push means Prometheus has collected the data.** Prometheus still needs to scrape the gateway.
 - **Using run IDs as grouping labels.** Prefer stable identity to prevent accumulating one series per execution.
 - **Treating Pushgateway as durable event storage.** Use a system designed to retain individual events or job records.
 - **Ignoring endpoint reachability.** Check routing, firewall rules, discovery, and endpoint response for pull failures.
 - **Equating scrape success with application success.** Monitor user-facing behavior and job outcomes separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe Prometheus's normal pull-based collection over HTTP.
 - Explain that the Pushgateway is an intermediary for short-lived service-level batch jobs.
 - Distinguish the job's push to the gateway from Prometheus's scrape of the gateway.
 - Select a collection pattern based on target lifetime, reachability, and lifecycle ownership.
+:::
 
 ## Summary
 

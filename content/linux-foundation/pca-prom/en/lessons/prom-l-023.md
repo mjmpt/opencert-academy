@@ -37,9 +37,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital group runs a legacy database appliance that cannot load a Prometheus client library. During the monthly patch window, the database team reports slow queries, but the monitoring team sees only host CPU and disk use. The change ticket asks for database health metrics without modifying the vendor-managed appliance.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,30 @@ After validation, review time series count and query cost. If the exporter expos
 | Host agent metrics | The question concerns the host operating system | Host health does not establish application health |
 | Vendor dashboard only | Metrics cannot be safely or reliably exported | Data remains outside Prometheus queries and alerts |
 
-## Common pitfalls
+## Worked incident: evidence before action
 
+During a patch window, database collection time becomes stale and the exporter logs authentication failures after a credential rotation. Prometheus still shows the target as up. Host CPU is 38 percent, disk latency is stable, and the database status page responds. One explanation is database overload; another is a broken exporter credential; a third is network failure. Target up proves the scrape endpoint responded, not that it collected fresh source data. The timestamp and logs support an authentication problem, while host metrics do not establish database health. The safe action is to restore the exporter service account through the approved secret process and verify fresh collection time and expected metric families. The team does not install software on the vendor-managed appliance or grant broad administrator access. It monitors scrape availability separately from data freshness and keeps dimensions bounded. Only after freshness is confirmed should the queue metric guide an incident decision.
+
+:::predict The Prometheus target is up, exporter logs show authentication failures after a credential rotation, and the exposed database collection timestamp is stale. Host CPU is 38 percent with stable disk latency. Does target up status establish that the database metrics are fresh?
+No. Prometheus can scrape the exporter while the exporter cannot authenticate to the database. Verify its configured credential reference after the rotation and confirm that the collection timestamp advances on the next successful read.
+:::
+
+:::warning Common pitfalls
 - **Treating a listed exporter as approved.** Check maintenance, supported versions, source code, and permissions before deployment.
 - **Using a privileged source account.** Create a dedicated read-only identity and grant only the views needed for selected metrics.
 - **Assuming `up` means the appliance is healthy.** It only shows whether Prometheus scraped the exporter successfully. Inspect source collection status too.
 - **Scraping too frequently without checking query cost.** Confirm whether each scrape triggers upstream work, and reduce or cache expensive collectors.
 - **Enabling every metric.** Select measurements that support operational questions and remove high-cardinality or costly collectors.
 - **Upgrading without checking metric changes.** Compare exposition and run dependent rules against the new release before fleet rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize when an exporter is appropriate because direct instrumentation is not feasible.
 - Distinguish the exporter scrape endpoint from the monitored system’s own interface.
 - Evaluate exporter provenance, support, configuration, and upstream permissions.
 - Explain why scrape success alone may not prove source-system health.
 - Identify metric filtering and staged validation as controls for cost and reliability.
+:::
 
 ## Summary
 

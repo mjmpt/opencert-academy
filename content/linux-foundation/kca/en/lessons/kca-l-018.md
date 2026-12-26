@@ -32,9 +32,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company allows teams to create Kubernetes Services, but only `NodePort` Services require a specific external traffic policy. A broad validation would block unrelated ClusterIP services during a release. The cluster administrator needs a rule that first selects Service resources, then checks the relevant field only when the Service type makes the requirement applicable.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,74 @@ Read a rule in order: what matches, what is excluded, whether preconditions perm
 
 For conditional checks involving context data, keep the source and failure mode clear. A precondition can use variables and JMESPath expressions, and may draw from data retrieved through context. Such a dependency increases the information the rule needs at evaluation time. Confirm the data source access and behavior before relying on it in an admission control path. A validation that cannot evaluate reliably can disrupt writes even when the submitted resource is valid.
 
-## Common pitfalls
+:::predict A validation rule should require `spec.containers[*].image` to be present and end in an approved registry path. The policy author reports that a Pod with no containers was denied, while a Pod with one container and an unapproved image passed. The rule has a precondition checking that `request.object.spec.containers` exists; its pattern is nested below `spec.template`; and the manifest is a Pod, not a controller. What should the reviewer inspect first?
+The evidence points to two separate logical problems. A Pod's container list is under `spec.containers`, while `spec.template` belongs to workload controller templates. The reviewer should map the rule structure to the actual Pod object and inspect whether the precondition evaluates as intended for an empty or missing list. Then verify that the pattern checks each container image at the right path and that the image value is constrained to the approved registry. Test a compliant Pod, a Pod with a disallowed image, and a Pod with the field absent in a nonproduction namespace. The outcomes should distinguish selection, precondition, and validation rather than infer all three from a denial. Do not broaden the match or add an exception to mask a schema-path error.
+:::
 
+```oca-lab
+{
+  "id": "kca-l-018-validation-logic-branch",
+  "type": "branch",
+  "title": "Review validation paths and conditions",
+  "prompt": "Use the object shape and observed results to separate selection, preconditions, and validation logic.",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "Evidence: the rule targets Pods. One Pod with no containers was denied. A Pod with one container and a disallowed image passed. The precondition checks whether `request.object.spec.containers` exists, but the pattern is nested under `spec.template`. What is the best first review action?",
+      "choices": [
+        {
+          "label": "Map the pattern to the Pod schema and inspect how the precondition treats missing or empty containers, then test each case separately.",
+          "next": "results",
+          "verdict": "best",
+          "outcome": "The reviewer isolates schema path and condition behavior.",
+          "explain": "Pods place containers under spec.containers. A template path may not inspect the Pod being validated. Testing missing, empty, and populated lists distinguishes precondition behavior from the pattern result."
+        },
+        {
+          "label": "Change the policy to audit and assume the disallowed image will be found on the next scan.",
+          "verdict": "avoid",
+          "outcome": "The incorrect field path remains and the image may still pass.",
+          "explain": "Changing the action does not correct a pattern that reads the wrong object path. Audit mode also does not establish that the rule tests the intended value."
+        }
+      ]
+    },
+    "results": {
+      "prompt": "Evidence: the pattern now checks each Pod container image at `spec.containers[*].image`. A compliant registry image passes, an unapproved registry image fails, and an absent image field fails. What should be confirmed before rollout?",
+      "choices": [
+        {
+          "label": "Confirm the rule's match and precondition behavior for the intended resource set, then retain these positive and negative cases as controlled rollout evidence.",
+          "verdict": "best",
+          "outcome": "The validation behavior is tied to scope and repeatable cases.",
+          "explain": "Correct value checks still need the intended match and condition semantics. The three outcomes demonstrate accepted, rejected, and missing-field behavior for later comparison."
+        },
+        {
+          "label": "Remove the absent-field test because real workloads are expected to include an image.",
+          "verdict": "avoid",
+          "outcome": "A relevant edge case is discarded without evidence.",
+          "explain": "A required field must be tested when absent. Assuming every submitted object is complete can leave a validation gap."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes validation exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation or Kyverno."
+}
+```
+
+:::warning Common pitfalls
 - **Using `match` for a field deep in `spec`.** Match broad resources, then use a precondition for content-dependent selection.
 - **Putting required conditions under `any`.** If every condition is mandatory, use an `all` group.
 - **Confusing a false precondition with a failed validation.** A false precondition skips the body; it does not mean the resource violated the validation.
 - **Ignoring absent fields.** Test missing and null values, and provide safe expression handling where needed.
 - **Using a pattern for every comparison.** Use `deny` conditions when the requirement is conditional logic that a structure pattern does not express clearly.
 - **Writing an unhelpful message.** Tell the resource owner which field to change and the accepted value.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the order of match, exclude, preconditions, and rule-body evaluation.
 - Choose `all` or `any` based on whether conditions are jointly required or alternatives.
 - Distinguish pattern-based validation from conditional deny logic.
 - Predict the effect of a precondition for matching and nonmatching resources.
 - Separate validation criteria from the Audit or Enforce failure response.
+:::
 
 ## Summary
 

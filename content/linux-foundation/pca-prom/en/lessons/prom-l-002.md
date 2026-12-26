@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital scheduling vendor is preparing a release for its appointment API. The operations lead has dashboards for CPU but cannot tell whether users are waiting on slow requests, receiving errors, or facing a growing work queue. The release team asks application developers to add a small, durable set of service metrics that will remain useful during an incident.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,25 @@ For a batch import, a successful-run timestamp helps detect missed execution. It
 
 When a metric is difficult to explain in one sentence, pause before exposing it. The team should write down its unit, update condition, and intended use in an alert or dashboard. This short contract catches cases where one component reports seconds and another reports milliseconds. It also gives the next on-call operator enough context to tell whether a value is a count, a duration, or a point-in-time state.
 
-## Common pitfalls
+:::predict At 09:14 a batch endpoint reports 300 requests per second, 18 seconds of queue time, and 12% failures. A teammate proposes a metric named request_total_seconds with one label containing each customer ID. Which measurement design best supports capacity and reliability diagnosis while keeping the series set controlled?
+Separate the questions. Count requests with a counter and label only by stable, bounded dimensions such as route and outcome. Measure current queue depth with a gauge, and represent request duration with an appropriate histogram when the instrumentation supports it. A counter answers how many events accumulated; a gauge answers the current level; a duration distribution supports percentile analysis. Customer IDs create a new series for every identity and can make storage and query costs grow without bound. Keep customer-specific investigation in access-controlled logs or traces where appropriate. Validate metric names, units, labels, and reset behavior before rollout, then compare the resulting series count and queries against the operational questions.
+:::
 
+:::warning Common pitfalls
 - **Starting from available host metrics only.** Add service-level measurements that describe requests, errors, and latency.
 - **Using a gauge for cumulative requests.** Use a counter when events accumulate over process lifetime.
 - **Publishing a single latency average.** Preserve distribution information when tail delay matters.
 - **Putting identifiers in labels.** Use stable route templates and bounded categories.
 - **Naming a metric without its unit.** Use a consistent base unit and encode it in the name.
 - **Assuming one batch timestamp proves end-to-end health.** Measure important stages or pass a heartbeat through the workflow.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map online-serving questions to request count, errors, latency, and in-progress work.
 - Distinguish batch job signals from continuously scraped service measurements.
 - Choose bounded labels that support diagnosis without creating unbounded series.
 - Explain why unit conventions and histogram boundaries affect interpretation.
+:::
 
 ## Summary
 

@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company runs shared Kubernetes clusters for development, quality assurance, and production. A new rule should validate Deployments in namespaces labeled `environment=production`, but must not affect batch Jobs or resources in developer namespaces. An overly broad match could delay releases; an overly narrow match could leave production workloads outside the control.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,74 @@ Use namespace-level tests when the policy relies on namespace labels. Kubernetes
 
 Choose the field based on where the distinguishing data lives. Similar-looking label keys can exist on a Namespace and on a Deployment, but Kyverno evaluates each selector against its stated object.
 
-## Common pitfalls
+:::predict Only namespaces labeled `team=payments` qualify. Both `payments-prod` and `payments-test` qualify, while `shared-prod` does not. The rule also requires `tier=api` on each Pod. The production Pod has `tier=worker`, and the other two have `tier=api`. Which Pod matches, and how do you check the omitted worker?
+The Pod in `payments-test` is the only candidate satisfying the stated namespace and resource criteria. The production worker Pod fails the resource label criterion even though its namespace qualifies. The Pod in `shared-prod` fails the namespace criterion. Inspect the actual labels on both the Namespace and Pod, then read the rule's `match` and `exclude` blocks as separate filters. A namespace selector does not supply or override a Pod label. Also confirm the policy type's scope and the resource kind and API group expressed by the rule. Use a minimal test set that varies one label at a time; otherwise a result can be attributed to the wrong criterion. Record the expected selected set in the change review so application owners can see why a resource is included or omitted.
+:::
 
+```oca-lab
+{
+  "id": "kca-l-016-resource-selection-branch",
+  "type": "branch",
+  "title": "Trace a policy match from namespace to Pod",
+  "prompt": "Use the supplied namespace and Pod labels to identify the selected resource and the next verification step.",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "Evidence: the rule requires namespace label `team=payments` and Pod label `tier=api`. Pod A is in `payments-prod` with `team=payments,tier=worker`. Pod B is in `payments-test` with `team=payments,tier=api`. Pod C is in `shared-prod` with `team=platform,tier=api`. Both payments namespaces carry `team=payments`. Which resource matches?",
+      "choices": [
+        {
+          "label": "Select Pod B only, then verify the rule's resource kind and exclusions against the live object.",
+          "next": "confirm",
+          "verdict": "best",
+          "outcome": "The resource and namespace criteria both hold for Pod B.",
+          "explain": "Pod B meets both label conditions. Pod A fails the Pod label test and Pod C fails the namespace label test. Checking kind and exclusions confirms the remaining parts of the rule."
+        },
+        {
+          "label": "Select Pods A and B because their namespaces have the required team label.",
+          "verdict": "avoid",
+          "outcome": "A namespace label was mistaken for a Pod label.",
+          "explain": "The criteria apply at different levels. Pod A has tier=worker and does not satisfy the Pod-level tier=api criterion."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "Evidence: the live Pod B has the expected labels and kind. The policy object exists, but an operator still reports that a nearby Pod was not evaluated. What should the operator compare next?",
+      "choices": [
+        {
+          "label": "Remove namespace and label filters so every Pod is selected, then decide later which results matter.",
+          "verdict": "avoid",
+          "outcome": "The rule scope is widened without evidence.",
+          "explain": "Broadening selection can affect unrelated workloads. Diagnose the existing criteria and confirm intended scope before a reviewed policy change."
+        },
+        {
+          "label": "Compare the nearby Pod's namespace and resource labels separately with match and exclude criteria, then reproduce with one-label-at-a-time test objects.",
+          "verdict": "best",
+          "outcome": "The omitted resource can be classified against each filter.",
+          "explain": "Separate comparisons identify the exact criterion that excludes the resource and reduce ambiguity in the test. The policy object's existence alone does not establish a match."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kubernetes policy selection exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation or Kyverno."
+}
+```
+
+:::warning Common pitfalls
 - Selecting `Pod` when the requirement concerns fields on a Deployment. Match the API object that owns the field.
 - Putting namespace labels under a resource selector. Use `namespaceSelector` for labels on Namespace objects.
 - Assuming peer filters are alternatives. Kinds and namespaceSelector must both match when placed together.
 - Using `any` where every listed match block must apply, or `all` where one alternative is sufficient. Trace the boolean grouping.
 - Treating `exclude` as an additional target. It removes resources from the matched set.
 - Using wildcard kinds for convenience. A rule must make sense for every selected type, and broad matching increases work and risk.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate a requirement into kind, namespace, label, name, and operation criteria.
 - Distinguish labels on a Namespace from labels on a workload resource.
 - Evaluate AND behavior among peer selectors and OR behavior within `any` alternatives.
 - Explain how exclusions narrow a positive match and why broad exclusions need scrutiny.
 - Separate the policy object's namespace scope from rule-level resource selection.
+:::
 
 ## Summary
 

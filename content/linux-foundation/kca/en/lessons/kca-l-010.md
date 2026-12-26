@@ -38,9 +38,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer runs admission policies that block workloads with unsigned images. During a node maintenance event, its single Kyverno admission replica becomes unavailable and new deployments stall. The platform team needs a design that keeps admission available and understands which other Kyverno functions need their own replica decisions.
+:::
 
 ## What you need to know
 
@@ -99,21 +99,26 @@ During a node drain exercise, verify that remaining nodes can schedule the contr
 
 Capacity reviews should include policy scope and operation mix. A policy matching every resource and operation can drive much more webhook work than one matching only a specific kind. Measure under representative conditions, including deployment bursts and background workloads. Increase resource requests or replicas based on evidence, then repeat the test. Avoid copying benchmark numbers from another cluster as a forecast for your own workload.
 
-## Common pitfalls
+:::predict During a maintenance window, one Kyverno controller replica is unavailable after a node drain. Evidence: admission requests still complete, one controller has a healthy replica, and reports are delayed; no evidence yet shows a second replica or disruption budget. Is this an admission outage, a reporting backlog, or proof that the installation is highly available?
 
+The evidence supports a reporting delay and continued admission for the observed requests. It does not prove high availability. Controller responsibilities differ, so a healthy admission path cannot establish that background reporting is caught up or that every controller can tolerate another disruption. Check each controller deployment, replica readiness, placement, and pending work. Review disruption controls and resource pressure before declaring the installation resilient. Keep the change window open until the delayed reporting is reconciled and the team has evidence that the planned replica and placement settings match the availability objective. Do not infer safety from a single successful request.
+:::
+
+:::warning Common pitfalls
 - **Scaling only the admission Deployment while expecting report availability.** Select replicas for each controller capability in use.
 - **Assuming the admission controller is optional when reports are the main goal.** Admission remains required.
 - **Using two replicas as the documented HA minimum for admission.** Follow the current release documentation, which states a minimum of three.
 - **Assuming more replicas always improve every controller's performance.** Effects differ by controller and must be measured.
 - **Sizing from cluster Pod count alone.** Policy matches and request activity determine processing load.
 - **Changing a chart without checking chart and application versions.** Match the selected chart's values and app version.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe Kyverno's separate controller Deployments and their responsibilities.
 - Explain why HA requires controller-specific replica configuration.
 - Recognize admission as required and distinguish its role from reporting and background work.
 - Choose an operational scaling approach based on workload and observed behavior.
+:::
 
 ## Summary
 

@@ -31,9 +31,13 @@ sources:
 
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software team has received an audit finding: new workloads sometimes arrive without the required owner label, while a separate set of workloads must remain unchanged during a migration. The platform administrator needs to explain how Kyverno policies and rules express these controls, and how the team can scope evaluation before enforcement. The example uses a cluster-wide policy to validate an owner label on selected Pods.
+:::
+
+:::predict KCA case: A Deployment request is rejected after a team adds a rule intended only for Pods. Evidence: the rule matches kind Pod, the request kind is Deployment, and the rule has a validate action with a deny condition. Which part of the rule explains why this request is outside its scope?
+The match declaration is the first explanation to test. It selects Pods, while the rejected request is a Deployment. A validate action describes what happens to a matching request when the condition is evaluated. It does not expand the selected resource set. Check the admission event and the complete rule before changing the condition. If another rule matches Deployments, that rule may explain the denial. The observed message alone does not establish that the Pod rule caused it.
+:::
 
 ## What you need to know
 
@@ -108,22 +112,22 @@ For example, the team can test one Pod with `metadata.labels.owner: payments` an
 | Action declaration | Validates, mutates, generates, or verifies | What happens to a matching resource? |
 | Failure behavior | Determines the effect of an unsuccessful validation | Does the request report or get rejected? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a policy and a rule as synonyms.** The policy groups rules. Read the nested rule fields to understand the behavior.
 - **Assuming every validation blocks admission.** Check the configured failure behavior and whether evaluation occurs during admission or a background scan.
 - **Combining several action types in one rule.** A rule has one action declaration. Separate behaviors into clear rules and test their ordering needs.
 - **Assuming a namespaced Policy overrides a ClusterPolicy.** It does not cancel cluster-wide behavior. Use the approved exception or policy-owner workflow.
 - **Copying syntax across API generations.** Confirm the kind, API group, CRDs, and version-specific docs before reuse.
 - **Reviewing behavior but not scope.** Test both selected and unselected resources. Broad matching can cause a valid rule to affect unrelated teams.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that policies are logical collections of rules, and each rule has a selection and an action.
 - Distinguish `match` and optional `exclude` from the rule's validate, mutate, generate, or image verification behavior.
 - Identify the difference between namespaced and cluster-wide policy scope.
 - Recognize that API group, kind, and Kyverno release determine which syntax applies.
 - Explain why validation failure behavior must be checked before calling a policy an admission gate.
+:::
 
 ## Summary
 

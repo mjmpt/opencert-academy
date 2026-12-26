@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment company adds and removes API instances several times each day during deployments. The monitoring team currently edits a static target list by hand, so a newly started instance can run without being scraped and a terminated instance can remain as a failed target. The on-call engineer needs a discovery method that tracks the service inventory and preserves useful labels for dashboards.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,73 @@ During a rollout, compare target membership before and after the inventory updat
 
 For a configuration change, review the complete resulting target set in a staging environment or a controlled window. Keep a rollback copy of the prior configuration and retain the independent service inventory. This approach supports defensive administration: it reduces stale targets while making unexpected removals visible before they affect incident response.
 
-## Common pitfalls
+:::predict Production has three API instances. Two discovered targets use env=production. The third supplies only environment=production. The keep rule reads env. Why does one target disappear?
+The third instance lacks the label read by the keep rule. Compare discovered labels with the configured source label before changing scrape settings. Standardize the inventory field and the rule together, then verify both included and excluded targets.
+:::
 
+```oca-lab
+{
+  "id": "pca-prom-007-target-discovery",
+  "type": "branch",
+  "title": "Repair the discovery filter",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "Production has three API instances. Two discovered targets use env=production. The third supplies only environment=production. The keep rule reads env. Why does one target disappear?",
+      "choices": [
+        {
+          "label": "Increase the scrape timeout for all three instances.",
+          "verdict": "avoid",
+          "outcome": "The missing target is still absent.",
+          "explain": "Relabeling drops it before the scraper attempts a request."
+        },
+        {
+          "label": "Compare discovered labels with the exact source_labels entry.",
+          "verdict": "best",
+          "outcome": "The third target has no env value.",
+          "explain": "The keep expression expects production. A missing source label does not supply that value.",
+          "next": "resolve"
+        }
+      ]
+    },
+    "resolve": {
+      "prompt": "The inventory team has standardized all three production entries on environment. The file also includes staging. What should the revised job do?",
+      "choices": [
+        {
+          "label": "Read environment, keep production and verify all three expected addresses.",
+          "verdict": "best",
+          "outcome": "All three production targets remain and staging is excluded.",
+          "explain": "Compare the selected set with the inventory and check scrape health separately."
+        },
+        {
+          "label": "Remove the keep rule and count every discovered address.",
+          "verdict": "avoid",
+          "outcome": "Staging now appears in the production job.",
+          "explain": "A larger target count conceals a scope error. The job still needs the environment filter."
+        }
+      ]
+    }
+  },
+  "trademark": "Prometheus is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a discovered target as a healthy endpoint.** Check scrape status and endpoint response separately.
 - **Using static targets for an ephemeral fleet.** Choose an inventory-backed mechanism when addresses change often.
 - **Confusing target relabeling with metric relabeling.** Filter candidates before scraping when the endpoint itself is out of scope.
 - **Dropping metadata too early.** Keep labels required by dashboards and alert rules, and verify final labels after relabeling.
 - **Granting broad inventory permissions.** Limit credentials and network access to the resources Prometheus must discover.
 - **Assuming the visible list is the complete inventory.** Compare it with an independent source when missing targets would create risk.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a discovery mechanism supplies candidate scrape targets.
 - Distinguish discovering endpoints from collecting the metrics they expose.
 - Identify when static, file-based, or control-plane discovery fits an environment.
 - Describe how target relabeling filters candidates and modifies target labels.
 - Trace failures through inventory access, relabeling, target presence, and scrape status.
+:::
 
 ## Summary
 

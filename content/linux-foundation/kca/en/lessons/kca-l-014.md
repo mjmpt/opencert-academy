@@ -33,9 +33,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company wants policy checks to run in its developer workstations and pull request pipeline. The platform team already operates Kyverno in Kubernetes, but developers need a local command without cluster-wide access. An engineer must select an installation method, control the version used in automation, and confirm that the installed executable is the CLI rather than the cluster controller image.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,27 @@ A local policy workflow then calls the installed executable. For example, a deve
 
 Upgrades should follow the same discipline. First choose the target release from official project release information and confirm compatibility requirements for the cluster deployment if relevant. Update the CLI version in the workstation management configuration or CI workflow. Run the existing test corpus and inspect differences in outcomes. Then approve the binary change in the normal software review process. This makes the command-line dependency visible and prevents an unnoticed upgrade from being confused with a policy change.
 
-## Common pitfalls
+:::predict A workstation reports the expected Kyverno CLI version, but the CI job invokes a different version. Evidence: the workstation uses `kyverno version`; CI installs through a release action with a floating version input; the cluster controller image is pinned separately. What should the administrator correct first?
 
+Make the CI installation input explicit and verify the resolved command and version in the job log. The workstation output confirms only that workstation binary. The cluster image is a separate artifact and does not determine the CI CLI version. A floating installer input can change independently of the repository, so pin the intended release and keep the version check in the workflow. Then compare `command -v kyverno` and version output in the job to catch a stale earlier binary on PATH. Do not alter the cluster image to fix a workstation or CI executable mismatch. Track CLI and controller versions as distinct operational choices.
+:::
+
+:::warning Common pitfalls
 - **Installing the Kyverno container image for workstation use.** Install the CLI binary or plugin; the container image runs Kyverno as a cluster Pod.
 - **Assuming the CLI deploys enforcement.** A local command evaluates policies, while cluster installation configures controllers and admission webhooks.
 - **Using an unpinned version in CI.** Select a release explicitly so changes in tooling are reviewed separately from policy edits.
 - **Downloading an artifact for the wrong operating system or architecture.** Match the release asset to the host before placing it on PATH.
 - **Trusting the package manager output without checking the executable.** Run the CLI version command and inspect command resolution when results do not match expectations.
 - **Using a stale binary earlier in PATH.** Remove or update the stale installation using its original package management method.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the Kyverno CLI binary from the container image used for cluster components.
 - Select among documented CLI installation methods for a workstation or CI environment.
 - Verify the installed executable and version after installation.
 - Recognize why operating system and CPU architecture must match a downloaded artifact.
 - Explain why a CI workflow should make CLI version changes explicit.
+:::
 
 ## Summary
 

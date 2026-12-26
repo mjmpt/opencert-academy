@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer is adding monitoring to its Java order API before a seasonal traffic increase. The service team needs application metrics at its existing HTTP scrape endpoint, but a proposed custom metrics format would add maintenance work. You need to choose an appropriate client approach and confirm what Prometheus will read.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,26 @@ The response must be encoded and terminated according to the exposition format. 
 
 During rollout, compare application logs, request traffic, and scraped counter changes. If requests continue but the counter remains flat, verify that the handler updates the same registered metric that the endpoint exposes. If a target is missing, inspect reachability and scrape discovery before changing instrumentation code. Keep the application endpoint limited to the monitoring network and apply the service's normal access controls.
 
-## Common pitfalls
+:::predict The Java order API target is healthy and its exposition contains a counter, but the queried counter stays flat while access logs record completed requests. The endpoint exposes a differently named counter; a proposed label is raw order ID. Which checks distinguish scrape reachability from instrumentation correctness?
 
+`up` and a reachable endpoint weaken the discovery failure explanation. Compare exposed names with the query, then inspect the handler update path and registration. The code updated one metric while the endpoint exposed another registered instance. Use the chosen Java client consistently and update the exposed counter on completion. Replace raw order ID with bounded dimensions such as route template and response class. Verify endpoint exposition and queried samples separately. A healthy scrape proves transport, not semantic correctness.
+:::
+
+:::warning Common pitfalls
 - Choosing an unofficial library as if it were maintained by the Prometheus project. Check its ownership and release history.
 - Assuming the library automatically makes the service a scrape target. Configure Prometheus discovery or targets separately.
 - Using a counter for a value that rises and falls. Use a gauge for current in-progress work or queue depth.
 - Putting IDs or raw URLs in labels. Use bounded dimensions such as route templates.
 - Hand-writing exposition without escaping values or terminating the last line correctly. Prefer a library unless there is a concrete reason not to.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match client-library choice to the application language and distinguish official from third-party implementations.
 - Explain that the application exposes metrics and Prometheus scrapes the instance endpoint.
 - Recognize that a scrape returns current tracked metric state rather than a stream of individual events.
 - Select counters, gauges, and distribution metrics based on the behavior being measured.
 - Identify when direct exposition is justified and the formatting responsibilities it creates.
+:::
 
 ## Summary
 

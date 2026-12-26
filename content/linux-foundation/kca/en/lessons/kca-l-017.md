@@ -31,9 +31,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital platform team must require an ownership label on newly created namespaces. Existing namespaces lack the label, and teams have different remediation windows. The platform lead wants immediate visibility into existing gaps while preventing new noncompliant namespaces only after the rule has been observed in audit mode.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,26 @@ Check more than the YAML parse. Confirm the policy resource is accepted by the A
 
 When moving to enforcement, use a controlled change window if teams depend on automated deployments. Monitor admission denials and the owning teams' rollout signals. If the policy blocks a critical deployment, follow the approved incident and rollback procedure. Removing a policy immediately may stop future evaluation, but it does not correct a workload or explain why the denial occurred. Keep the report and event evidence with the incident record.
 
-## Common pitfalls
+:::predict A validation rule is configured for audit, and a matching new Pod missing `owner` is admitted. An existing Pod missing `owner` appears in a report as failed. The team says the policy is broken because one path allowed the object and another marked it noncompliant. Which distinction resolves the report?
+The evidence is consistent with audit behavior. Admission evaluation can report a failed validation without rejecting the request, while background evaluation can assess an already stored resource and record a report result. The report is not an admission denial and does not change the stored Pod. Check the policy's validation action and confirm that the admission request matched the intended rule. Then inspect background configuration and report freshness for the existing object. Keep the two outcomes separate in the rollout record: one describes the request path, and one describes the resource's later assessment. If enforcement is required, change it through a reviewed rollout after owners have had a chance to remediate findings and after a controlled negative admission test demonstrates the intended denial.
+:::
 
+:::warning Common pitfalls
 - **Treating Audit as enforcement.** Audit records violations but permits the request. Verify the action before claiming a control blocks creation.
 - **Assuming Enforce fixes old objects.** Enforcement applies to matching admission requests. Remediate existing objects through an owned change.
 - **Disabling background checks without understanding the loss.** This can remove visibility into existing resources. Decide whether admission-only inputs justify the setting.
 - **Combining multiple rule bodies in one rule.** Use separate rules, each with its own single rule body.
 - **Relying on policy ordering.** Policies have no general ordering contract. Express dependencies explicitly and test outcomes.
 - **Changing to enforcement after only checking syntax.** Test both allowed and denied examples and inspect scope first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the cluster scope of `ClusterPolicy` from namespaced `Policy` scope.
 - Explain what `Audit` and `Enforce` do when validation fails.
 - Separate admission checks from background scans of existing resources.
 - Recognize the single rule body constraint and mutation-before-validation behavior.
 - Choose settings based on whether the requirement is discovery, enforcement, or both.
+:::
 
 ## Summary
 

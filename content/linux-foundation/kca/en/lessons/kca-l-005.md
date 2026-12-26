@@ -30,9 +30,13 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team maintains admission policies in a reviewed Git repository. Three Kubernetes clusters need the same approved policy set, but operators have been copying YAML files by hand. A platform engineer proposes publishing the set as an OCI image in the company registry so each cluster team can retrieve and validate the same named artifact.
+:::
+
+:::predict KCA case: A release pipeline publishes a Kyverno policy bundle, but staging reports that the expected policy content is absent. Evidence: the push command completed, the registry reference points to the new tag, and the source directory contains policy.yaml while the bundle inspection output lists a different directory path. Which evidence should be reconciled before changing registry permissions?
+Compare the bundle build input and the inspected bundle contents with the intended source directory. The push result establishes that an artifact was sent, not that it contains the expected files. Verify the image reference, tag, and directory or file passed to the CLI, then inspect or pull the exact artifact using the documented Kyverno CLI workflow. Registry permissions are a weaker explanation when the push succeeded and the retrieved artifact is readable.
+:::
 
 ## What you need to know
 
@@ -89,21 +93,67 @@ The optional `kyverno-bundle.yaml` is a root-level file that gives a bundle a na
 For a rollout, the operator first tests retrieval and validation in a nonproduction registry path. Then the team checks access control and confirms the approved image reference. Deployment automation consumes that exact artifact, applies the policies through its established procedure, and watches for admission or policy-report effects. If content is unexpected, the operator stops promotion, revokes or corrects the publication as appropriate, and traces the source commit. Do not repair a supply-chain issue by silently copying local YAML over the artifact because that breaks traceability.
 
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kca-005-branch",
+  "type": "branch",
+  "title": "Trace the policy bundle from source directory to registry artifact",
+  "start": "bundle-input",
+  "nodes": {
+    "bundle-input": {
+      "prompt": "The push succeeded, but inspection of the exact registry tag shows another directory and omits policy.yaml. Which next check best isolates the cause?",
+      "choices": [
+        {
+          "label": "Rotate registry credentials and push the same reference again.",
+          "outcome": "This does not address the observed contents.",
+          "verdict": "avoid",
+          "explain": "The push succeeded and the artifact is readable, so first inspect what the command packaged."
+        },
+        {
+          "label": "Compare the CLI push input and bundle inspection path with the intended source directory.",
+          "outcome": "The source-to-artifact boundary is checked first.",
+          "verdict": "best",
+          "explain": "A successful push proves transport, not that the intended files were packaged.",
+          "next": "bundle-verify"
+        }
+      ]
+    },
+    "bundle-verify": {
+      "prompt": "The command input points to a sibling directory, while the registry tag and pull are correct. A corrected local bundle inspection now lists policy.yaml. What is the strongest next verification?",
+      "choices": [
+        {
+          "label": "Treat the local inspection as proof and ask staging to retry the unchanged tag.",
+          "outcome": "The destination artifact remains unverified.",
+          "verdict": "avoid",
+          "explain": "Local contents do not prove that the registry tag was updated with the corrected input."
+        },
+        {
+          "label": "Push the corrected input to the reviewed staging reference, then inspect that exact artifact and confirm policy.yaml is present.",
+          "outcome": "The corrected bundle is verified at the destination.",
+          "verdict": "best",
+          "explain": "Verify contents after publication using the exact reference that staging will consume."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating a policy image as a Kyverno installation.** The artifact distributes policy content. The cluster still needs Kyverno controllers installed and configured.
 - **Assuming a successful push means policies are active.** A separate consumer must retrieve and apply the intended content.
 - **Using a broad registry credential.** Scope publishing and reading identities to the repositories and tasks they need.
 - **Relying only on a mutable tag.** Record the artifact identity used for promotion and validate the retrieved content.
 - **Skipping source review because the image is in a trusted registry.** Review policy and bundle changes before publishing.
 - **Assuming bundle metadata syntax is universal.** Check the CLI and Kyverno documentation version used by the pipeline.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize an OCI registry as a distribution location for Kyverno policy bundles.
 - Distinguish pushing a policy bundle from installing Kyverno controllers.
 - Identify `kyverno oci push` and its image reference as the publishing operation.
 - Explain why the source directory, bundle metadata, registry access, and artifact identity matter.
+:::
 
 ## Summary
 

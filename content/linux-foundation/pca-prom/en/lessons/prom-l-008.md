@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll provider receives tickets that its reporting API feels unreliable, but the infrastructure team’s CPU graphs look normal. The service owner needs a shared way to describe reliability, measure whether users receive a usable response, and decide when the team must investigate. The service also has a customer contract with a response process, so engineers must keep the internal engineering target distinct from the external commitment.
+:::
 
 ## What you need to know
 
@@ -82,22 +82,72 @@ Next, the owner compares the internal target with the signed SLA. The agreement 
 
 Finally, the team reviews whether the indicator leads to useful action. If an alert fires when one backend shard slows but the overall API remains within its target, the alert may be too low in the stack. If a low-volume report class is obscured by a large fast class, the team may define a separate indicator for that request class. Each refinement is documented with its population and rationale so that historical comparisons remain interpretable.
 
-## Common pitfalls
+:::predict At 10:05 the checkout SLI shows 96.8% successful requests over the agreed 30-day window, while the SLO target is 99.9%. The alert page also shows a brief five-minute drop to 92%, followed by recovery. A manager asks whether the service is currently failing and whether the monthly objective is still met. Which evidence should drive the answer?
+The five-minute dip describes a short interval, while the SLI and SLO comparison uses the stated 30-day window. At 96.8%, the measured result is below the 99.9% objective for that window. Report both facts separately: the service recovered in the short interval, but the accumulated objective is currently missed. Do not infer the remaining error budget without the SLO calculation and exact accounting policy.
+:::
 
+```oca-lab
+{
+  "id": "pca-prom-008-decision",
+  "type": "branch",
+  "title": "Review the checkout objective",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The 30-day checkout SLI is 96.8% against a 99.9% SLO. The service recovered after a five-minute 92% interval. What should the incident update say?",
+      "choices": [
+        {
+          "label": "State that the measured 30-day result is below target and note that the short interval recovered.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "Monthly result is below target",
+          "explain": "The windowed SLI is below its objective. Reporting the interval separately preserves the time-window distinction."
+        },
+        {
+          "label": "Declare the monthly objective met because the service recovered within five minutes.",
+          "verdict": "avoid",
+          "outcome": "Short recovery treated as monthly success",
+          "explain": "The brief recovery does not erase the measured 30-day result below target."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The on-call asks for an immediate remediation decision. The evidence contains no error-budget policy, cause analysis, or current error rate beyond the two stated windows. What is the safe next action?",
+      "choices": [
+        {
+          "label": "Deploy a timeout increase immediately because every checkout SLO breach is caused by timeouts.",
+          "verdict": "avoid",
+          "outcome": "Speculative change is rejected",
+          "explain": "The evidence does not establish a timeout cause. A speculative change can add risk and obscure diagnosis."
+        },
+        {
+          "label": "Record the breach, verify the SLI calculation and agreed window, then investigate causes before proposing a change.",
+          "verdict": "best",
+          "outcome": "Evidence and cause remain explicit",
+          "explain": "This preserves evidence and avoids an ungrounded production change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling a target an indicator.** The indicator is the measurement; the objective is the desired value or range.
 - **Treating an SLO as a contract.** Read the SLA for external commitments, exclusions, and remedies.
 - **Using infrastructure health as a proxy for user success.** Measure a behavior users actually need where possible.
 - **Changing the denominator to hide failures.** Define exclusions before incidents and keep them stable.
 - **Alerting on every cause.** Prefer actionable user symptoms, then use dashboards to locate causes.
 - **Publishing a percentage without its window.** Include the population, time period, and calculation method.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define an SLI as a quantitative measure of service behavior.
 - Distinguish an SLO target from an SLA commitment.
 - Identify the numerator, denominator, population, and measurement window in a reliability objective.
 - Explain how an error budget follows from a target below 100%.
 - Connect Prometheus metrics and alerts to measurement while keeping policy and contracts with service owners.
+:::
 
 ## Summary
 

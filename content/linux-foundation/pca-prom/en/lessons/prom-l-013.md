@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer is adding a checkout latency metric to a small Go service. Prometheus discovers the service, but the first scrape fails after a deployment changed the response header and generated malformed sample lines. The on-call administrator needs to recognize valid exposition, correct the endpoint, and distinguish format errors from a service discovery problem.
+:::
 
 ## What you need to know
 
@@ -104,21 +104,25 @@ An operational validation sequence is:
 
 If the body is correct but the target remains down, stop changing exposition and investigate reachability, TLS, authentication, and scrape path configuration. If parsing fails, retain the exact response and compare it with the format rules. This split avoids a common incident pattern where an administrator changes service discovery to compensate for a parser error.
 
-## Common pitfalls
+:::predict A metric explorer shows `queue_depth{team="billing"}` at 7 before a deployment and `queue_depth{team="payments"}` at 7 afterward. The numeric value and metric name are identical, but the label changed. An engineer wants to join the two as one continuous series. How should the operator interpret this data model evidence?
+A time series identity includes the metric name and its complete label set. Changing `team` creates a different series identity even when the value is unchanged. Investigate whether the deployment changed instrumentation or ownership metadata, and handle the two series explicitly in analysis. Do not silently treat the label change as continuity of one series.
+:::
 
+:::warning Common pitfalls
 - **Treating every comment as metadata.** Only `HELP` and `TYPE` have defined metadata meaning in the text format. Other comments are ignored.
 - **Putting `TYPE` after the first sample.** Move it before samples for that metric so parsers can interpret the family correctly.
 - **Repeating a sample with identical labels.** Make the producer emit one value per unique series identity.
 - **Using a valid body with the wrong response header.** Check content type as well as bytes, especially through proxies.
 - **Hand-writing histogram buckets inconsistently.** Keep bounds ordered and make the `+Inf` bucket equal the count.
 - **Encoding changing request IDs as labels.** Use bounded dimensions; put event-specific investigation data in logs or traces.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the parts of a text sample line and the role of optional labels and timestamps.
 - Explain what `HELP` and `TYPE` metadata communicate and where `TYPE` belongs.
 - Diagnose a scrape parse failure by checking payload syntax and content type.
 - Recognize the bucket, sum, and count samples in a classic histogram exposition.
+:::
 
 ## Summary
 

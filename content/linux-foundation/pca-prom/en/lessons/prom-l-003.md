@@ -36,9 +36,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer receives a ticket after checkout latency rises during a promotion. The on-call engineer sees a rise in failed requests but cannot tell whether one dependency, a specific request, or a broad capacity issue caused it. The team has application logs and Prometheus metrics, but engineers have been treating both as interchangeable records. The incident review asks the platform team to define which signal answers which question and how to correlate them without turning every log line into a metric label.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,24 @@ The team validates the instrumentation with a test release. It confirms the coun
 
 When a metric alert fires but log search is empty, the responder checks each pipeline independently. The application might have emitted the metric but not a log, the collector may have dropped records, or the query may use the wrong service field. When logs show many errors but the metric remains flat, the instrumentation could count only one branch, or the log stream could include repeated messages unrelated to completed requests. The discrepancy itself is evidence to investigate, not a reason to discard one signal.
 
-## Common pitfalls
+:::predict A release review has three evidence items: an application log says “upstream timeout” at 14:02:11, a metric shows the failure counter increased during the same minute, and an operator claims the database restarted at 14:02. Which record can establish the restart claim, and how should the three signals be combined?
+The log entry establishes that the application recorded an upstream timeout, and the metric indicates failures increased in the measured interval. Neither alone proves that the database restarted. Confirm the restart using an authoritative event or database service log, then align timestamps and time zones across systems. Use metrics to locate when and how broadly the symptom changed, logs for detailed messages and request context, and event records for discrete actions. Consider clock skew and aggregation windows before claiming exact ordering. If the restart record is absent, mark that hypothesis unconfirmed rather than treating correlation as proof. Preserve query ranges and source identifiers so another responder can reproduce the timeline.
+:::
 
+:::warning Common pitfalls
 - **Treating a metric as a per-request history.** Use metrics to see aggregate behavior, then inspect records for individual context.
 - **Treating every event as a Prometheus metric.** Decide whether the operational question needs a count or the details of one occurrence.
 - **Putting unique identifiers in labels.** Keep metric dimensions bounded and place request-specific values in protected logs or traces.
 - **Assuming the metric and log pipelines fail together.** Check scrape health and record ingestion separately.
 - **Assuming a log proves a metric threshold.** Verify counts and time windows with numerical series designed for aggregation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish numeric time-series measurements from detailed occurrence records.
 - Select metrics for trends, rates, and aggregate comparisons.
 - Select logs or event records when an operator needs occurrence-specific context.
 - Explain why unbounded identifiers belong outside metric labels.
+:::
 
 ## Summary
 

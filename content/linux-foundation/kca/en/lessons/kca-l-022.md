@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SaaS operator has a namespace label that records the owning service tier. A policy must compare each incoming Pod's requested memory with a limit stored in a central ConfigMap, and a second rule must reject a new Service when the namespace already has too many public load balancers. The platform administrator wants reusable policy data, a safe Kubernetes API lookup, and clear behavior when the source data is absent or stale.
+:::
 
 ## What you need to know
 
@@ -127,21 +127,25 @@ A ConfigMap lookup is better for stable policy settings such as a per-team thres
 | Kubernetes API call | Current cluster inventory or authorization result | Extra request on admission path | Kyverno RBAC and API availability |
 | External service call | Data owned by another service | Network and service dependency | URL, TLS, credentials, response contract |
 
-## Common pitfalls
+:::predict At 09:14 the `services` API call returns HTTP 403 for namespace `checkout`; the request is a third LoadBalancer Service. The JMESPath expression returns zero only when given an empty `items` array. The policy currently defaults every lookup error to zero. What should the administrator conclude, and what is the safe next check?
+A 403 is an authorization failure, not evidence that the namespace has zero LoadBalancer Services. Do not let the rule interpret the failed lookup as an empty result. Check the Kyverno service account permissions for the narrow namespaced Service read, inspect controller logs for the denied request, and test the exact API path using an authorized read-only identity. Then define and verify the policy behavior for lookup failure before changing enforcement. Preserve the request evidence and compare the result with a successful response shape.
+:::
 
+:::warning Common pitfalls
 - **Using a request variable in a background scan.** Request identity may not exist for stored objects. Check background behavior and disable it when required.
 - **Putting variables in match selectors.** Legacy matching happens before context substitution. Use supported fields or a precondition instead.
 - **Forgetting RBAC for API lookups.** A correct JMESPath query still fails when Kyverno cannot read the resource.
 - **Counting the wrong JSON field.** Confirm the API response shape and test the query with zero and multiple matches.
 - **Calling a cluster-wide list for a namespaced decision.** Use the narrowest path and permissions that meet the requirement.
 - **Defaulting lookup errors to a permissive value.** Distinguish a missing optional field from an unavailable or unauthorized data source.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the source of a variable and the rule stages where it can be evaluated.
 - Read a context `apiCall` and explain the purpose of `urlPath`, `jmesPath`, and the variable name.
 - Determine the RBAC and availability dependencies introduced by an API lookup.
 - Choose between request data, a ConfigMap, and an API call based on freshness and scope.
+:::
 
 ## Summary
 

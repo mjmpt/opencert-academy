@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payment platform has a latency dashboard with separate series for each service, region, and response class. During a deployment, an operator needs to isolate production checkout traffic without accidentally including staging or unrelated jobs. The existing query returns too many lines, so the operator must choose selectors that express the intended scope before building aggregations or alerts.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,72 @@ For exploratory work, evaluate the exact selector in the Prometheus expression b
 
 When a selector is invalid, narrow it with a non-empty constraint. For instance, `{job=~".*"}` does not establish a meaningful non-empty match. If the intent is any non-empty job, `{job=~".+"}` is valid. If the metric is known, adding its name is clearer: `up{job=~".*"}` selects `up` series and avoids the metricless-selector restriction. These are different intents, so choose the expression that matches the actual diagnostic question.
 
-## Common pitfalls
+:::predict A dashboard selector `checkout_requests_total{environment="production",region=~"eu-west"}` returns no series. The metric browser shows `environment="production"` and region values `eu-west-1` and `eu-west-2`. Regex matchers are fully anchored, and a separate legacy series has no environment label. Which selector correction best tests the intended production scope without including the legacy series?
+Use an explicitly matching region family, for example `checkout_requests_total{environment="production",region=~"eu-west-.*"}`. The exact regex `eu-west` does not match values with suffixes because the match is anchored. Keeping the exact production matcher excludes the absent-environment legacy series. Validate returned labels before adopting the selector.
+:::
 
+```oca-lab
+{
+  "id": "pca-prom-014-decision",
+  "type": "branch",
+  "title": "Narrow the checkout selector",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The metric browser shows production checkout series in `eu-west-1` and `eu-west-2`. The selector uses `region=~\"eu-west\"` and returns none. A legacy series has no environment label. What exact change tests the intended production regions while excluding the legacy series?",
+      "choices": [
+        {
+          "label": "Keep `environment=\"production\"` and use `region=~\"eu-west-.*\"`.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "Observed production regions match",
+          "explain": "The suffix pattern matches observed region values, and the exact environment constraint excludes the absent label."
+        },
+        {
+          "label": "Remove the environment matcher and use `{region=~\".*eu-west.*\"}` to catch all related series.",
+          "verdict": "avoid",
+          "outcome": "Production boundary is preserved",
+          "explain": "This broad expression can include legacy or unrelated series and loses the stated production boundary."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The revised selector returns exactly the two expected production series. A teammate proposes adding `or checkout_requests_total{environment=\"\"}` so missing labels are included “for completeness.” What is the best response for this dashboard?",
+      "choices": [
+        {
+          "label": "Keep the production selector scoped, and investigate missing-environment series separately as a labeling issue.",
+          "verdict": "best",
+          "outcome": "Missing metadata remains distinct",
+          "explain": "An empty matcher can select absent labels. Mixing them into a production panel would assert an environment the evidence does not establish."
+        },
+        {
+          "label": "Add the empty matcher because absent environment labels mean production by default.",
+          "verdict": "avoid",
+          "outcome": "Unsupported environment assumption rejected",
+          "explain": "Absence does not establish production. Preserve the distinction until ownership and labeling are confirmed."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming a bare metric name means one series.** Inspect its labels and add dimensions that express the desired scope.
 - **Treating regex matching as substring matching.** Prometheus anchors regex matches to the whole label value.
 - **Assuming missing labels never match.** Empty-string matchers also select series where the label is absent.
 - **Writing only a matcher that can match an empty string.** Add a metric name or a matcher such as `.+` that requires a value.
 - **Using selectors to perform arithmetic.** Selection filters series; use the relevant PromQL function or aggregation for transformations.
 - **Guessing label values from naming habits.** Confirm the stored label set in the expression browser before relying on it operationally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between exact, negative, regex, and negative-regex label matchers.
 - Predict how multiple matchers combine and what a selector returns.
 - Recognize the special behavior of absent labels and empty-string matches.
 - Identify why a metricless selector needs a matcher that cannot match empty values.
 - Separate selecting input series from transforming or aggregating them.
+:::
 
 ## Summary
 

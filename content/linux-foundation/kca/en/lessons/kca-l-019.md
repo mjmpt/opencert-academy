@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare group turns on a rule requiring a `cost-center` label on Pods. The admission policy now rejects new noncompliant Pods, but teams still see older workloads without the label. The platform lead needs an inventory of existing violations before opening remediation tickets. The key question is how to evaluate what already exists without confusing a report with enforcement.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,74 @@ This query is a triage aid, not a complete compliance export. It covers namespac
 
 The rollout proceeds in stages. First, confirm that the resource selector covers the intended workloads. Second, enable background evaluation and wait for the reporting interval. Third, group findings by owning team and workload controller. Fourth, remediate through normal change control. Fifth, inspect the next results and compare outstanding failures. Only after the team understands impact should it consider stricter admission behavior for new requests. A report does not automatically make that policy change safe; the owner still reviews exceptions and operational impact.
 
-## Common pitfalls
+:::predict At 10:00 a background scan shows one failed `PolicyReport` result for `billing/api-7`, while a newly created matching Pod is admitted. The policy uses audit behavior, background evaluation is enabled, and the report timestamp predates a manifest change that added the required label. A teammate proposes deleting the report to clear the dashboard. What evidence and action best resolve the ticket?
+The report describes an earlier evaluation of a persisted resource; it is not proof that the current manifest change failed and it is not a historical ledger. Confirm the resource identity, current labels, policy revision, and report evaluation time. Check whether the background controller has run since the change, then wait for or initiate an approved fresh evaluation and inspect the resulting status. Preserve the finding in the ticket as stale until fresh evidence is available. Deleting the report would remove a symptom without establishing compliance, and the report may be recreated by evaluation. The admitted Pod is separate evidence about an admission request under audit behavior. Verify that request's match and result independently. If the fresh report remains failed, inspect the exact rule result and field path before asking the application owner to change the manifest.
+:::
 
+```oca-lab
+{
+  "id": "kca-l-019-background-report-branch",
+  "type": "branch",
+  "title": "Triage a stale background finding",
+  "prompt": "Use report freshness and admission evidence to choose a safe follow-up.",
+  "start": "freshness",
+  "nodes": {
+    "freshness": {
+      "prompt": "Evidence: `billing/api-7` has one failed PolicyReport result from 10:00. At 10:20 its manifest was updated with the required label. Audit admission is enabled, background evaluation is enabled, and a new matching Pod was admitted. What is the best next step?",
+      "choices": [
+        {
+          "label": "Delete the report so the dashboard is clear and close the ticket as fixed.",
+          "verdict": "avoid",
+          "outcome": "The evidence is removed without confirming the resource state.",
+          "explain": "Deleting a report does not prove compliance and a later evaluation may recreate the finding. Preserve timestamps and get current evidence."
+        },
+        {
+          "label": "Record the report timestamp and policy revision, then obtain a fresh background evaluation and inspect the new result for the same resource.",
+          "next": "interpret",
+          "verdict": "best",
+          "outcome": "The finding is checked against current state.",
+          "explain": "The existing report predates the manifest change. Fresh evaluation can determine whether the current resource complies; admission under audit is separate evidence."
+        }
+      ]
+    },
+    "interpret": {
+      "prompt": "Evidence: the fresh result for `billing/api-7` is pass, the resource still has the required label, and the report timestamp is later than the manifest update. What should the ticket state?",
+      "choices": [
+        {
+          "label": "Document the policy revision, resource identity, and fresh pass result, then close the finding with the evidence attached.",
+          "verdict": "best",
+          "outcome": "Closure is supported by current resource and evaluation evidence.",
+          "explain": "The current resource and a later evaluation agree. Recording identity, revision, and timestamp makes the resolution reviewable."
+        },
+        {
+          "label": "Treat the original failed result as permanent history and keep the finding open despite the fresh pass.",
+          "verdict": "avoid",
+          "outcome": "A stale result is given precedence over current evidence.",
+          "explain": "Policy reports describe current evaluation results rather than an immutable history. Retain the old timestamp in the audit trail, but use the fresh result to assess present compliance."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative policy reporting exercise. Kubernetes is a trademark of The Linux Foundation. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation or Kyverno."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a scan as retroactive denial.** Background results inform remediation; they do not stop or remove stored objects.
 - **Assuming the report is a historical audit log.** Reports describe current state and are removed with deleted resources. Export evidence when retention is required.
 - **Using requester identity in a background rule.** A scan lacks the original AdmissionReview user. Disable background evaluation or redesign the condition around resource data.
 - **Reading no report as a pass.** Check policy matching, enablement, controller health, and scan timing before drawing that conclusion.
 - **Using reports to explain rejected requests.** Rejected objects may not exist. Inspect Events and metrics for admission failures.
 - **Fixing a generated Pod directly.** Change the owning workload template so the desired correction survives replacement.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish admission evaluation from periodic evaluation of existing resources.
 - Explain why a deny action does not make background scans destructive.
 - Identify when a policy must disable background evaluation because it needs request identity.
 - Interpret `pass`, `fail`, `skip`, `warn`, and `error` as separate outcomes.
 - Choose reports for existing resources and Events or metrics for blocked requests.
+:::
 
 ## Summary
 

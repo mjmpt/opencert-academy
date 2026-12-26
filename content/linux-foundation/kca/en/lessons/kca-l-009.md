@@ -32,9 +32,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare platform adds a Kyverno policy that generates a ConfigMap for each new application namespace. Admission still succeeds, but the generated resources never appear, and the background controller logs authorization errors. The platform team must identify the controller identity and grant only the permissions needed for this function.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,73 @@ Suppose logs report that a request to create a ConfigMap in namespace `apps` was
 
 If the log instead reports that a PolicyReport update is forbidden, granting ConfigMap creation to the background controller would be irrelevant. Determine whether the report controller issued the request and investigate that controller's own identity and permissions. This avoids treating all Kyverno authorization failures as one generic installation problem.
 
-## Common pitfalls
+:::predict In the `payments` namespace, a policy controller reports `forbidden` while reading Deployments. Evidence: the denied request names service account `kyverno-reports`; the RoleBinding in `payments` points to `kyverno-admission`; a similarly named ClusterRoleBinding exists but targets a different service account. Is the strongest explanation missing permissions, wrong identity binding, or an API outage?
 
+The strongest explanation is an identity mismatch in the RoleBinding. The error names the requesting service account, while the namespaced binding grants its role to another account. The similarly named cluster binding does not help unless its subject exactly matches the requesting identity and its permissions cover the request. An API outage is a weaker explanation because the API returned an authorization denial for a specific authenticated principal. Confirm the full subject tuple, including namespace, in the binding and compare it with the denied request. Then inspect the referenced Role rules for the exact verb and resource. Do not respond by granting broad cluster permissions. Correct only the binding or role proven wrong, and retest the same read in the intended namespace.
+:::
+
+```oca-lab
+{
+  "id": "kca-009-decision",
+  "type": "branch",
+  "title": "Trace the denied identity",
+  "prompt": "Use the denial and binding evidence to choose a least-privilege RBAC investigation.",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "Use the denial and binding evidence to choose a least-privilege RBAC investigation. Evidence: In the `payments` namespace, a policy controller reports `forbidden` while reading Deployments. Evidence: the denied request names service account `kyverno-reports`; the RoleBinding in `payments` points to `kyverno-admission`; a similarly named ClusterRoleBinding exists but targets a different service account. Is the strongest explanation missing permissions, wrong identity binding, or an API outage?",
+      "choices": [
+        {
+          "label": "Grant the controller a broad ClusterRole and retry until the error disappears.",
+          "verdict": "avoid",
+          "outcome": "The cause is masked by excess privilege",
+          "explain": "A broad grant can conceal an identity or namespaced binding error and expands access beyond the denied operation. Diagnose the exact subject and rule first."
+        },
+        {
+          "label": "Compare the denied service account tuple with the RoleBinding subject, then inspect only the referenced Role rules for the denied verb and resource.",
+          "next": "binding_check",
+          "verdict": "best",
+          "outcome": "The investigation follows the principal named by the API",
+          "explain": "The denial identifies the requesting identity. Matching the complete subject and the narrow permission rules tests the evidence without granting unrelated access."
+        }
+      ]
+    },
+    "binding_check": {
+      "prompt": "The subject and Role are now being checked. Which next action preserves least privilege?",
+      "choices": [
+        {
+          "label": "Make the binding subject match the denied service account in `payments`, retain the narrow Role, and repeat the same read.",
+          "verdict": "avoid",
+          "outcome": "A change is made before the referenced Role rules are checked",
+          "explain": "The subject mismatch is strong evidence, but first verify that the Role grants the specific denied request. Change only the proven defect and keep the test tied to that request."
+        },
+        {
+          "label": "Check the Role rules for the exact denied verb and resource, then correct only the subject or rule that fails evidence review.",
+          "verdict": "best",
+          "outcome": "The repair is limited to the demonstrated authorization gap",
+          "explain": "A binding can identify the right principal while its Role still lacks a required rule. Checking both links avoids a blind edit and preserves least privilege."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Granting permissions to the wrong service account.** Identify the controller from the failing operation and Pod first.
 - **Binding a ClusterRole cluster-wide for a namespace problem.** A RoleBinding can scope a ClusterRole to one namespace.
 - **Using `*` for verbs and resources.** Translate the observed operation into specific RBAC rules.
 - **Editing generated objects directly.** Use the installation's supported configuration so upgrades retain the intent.
 - **Treating `can-i` as an end-to-end policy test.** It checks authorization only, not policy matching or controller health.
 - **Confusing authentication with authorization.** A recognized service-account identity can still lack permission.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the controller service account that makes an API request.
 - Explain how Roles and bindings connect identities to permissions.
 - Select namespaced or cluster-wide scope based on the resource and required reach.
 - Troubleshoot a forbidden response using its verb, resource, namespace, and user.
+:::
 
 ## Summary
 

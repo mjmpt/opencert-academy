@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has a checkout latency incident during a traffic increase. Its dashboard lists hundreds of request series because each pod, route, method, and status code has its own labels. The on-call engineer needs one request-rate panel per service and a second view by service and response class, while retaining enough detail to identify a failing region.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,26 @@ This produces at most five service series at an instant. If two services tie or 
 
 During review, inspect the expression in the Prometheus expression browser as an instant query and examine the returned labels. Then compare a few values to known pod-level rates or a controlled test. Verify that the selector excludes non-production traffic and that the range passed to `rate` is appropriate for the scrape cadence. A syntactically valid query can still answer the wrong operational question if its label selection or unit is misunderstood.
 
-## Common pitfalls
+:::predict At 14:05, three west checkout pods serve the same route and one has a concentration of 500 responses. East traffic is healthy, while a global total rises only modestly. Which grouping preserves the evidence needed to assess the regional route incident?
 
+Start with `sum by (service, region, route, code) (rate(http_requests_total[5m]))`. Compare west with east, then remove `code` only for a separate total request panel. The evidence shows west checkout 500 responses above normal while east remains at baseline. A global rollup would hide the affected slice. Broader aggregation is useful only when its title makes the removed dimensions clear.
+:::
+
+:::warning Common pitfalls
 - **Summing raw counter values.** A counter's accumulated lifetime value is not current throughput. Apply `rate` to each counter series before summing its rate.
 - **Averaging when a total is required.** `avg` reports the mean series value, not the combined service load. Use `sum` for disjoint contributions.
 - **Grouping by every label.** Retaining pod and instance identities recreates a high-cardinality panel and makes replica churn look like service churn.
 - **Removing region without checking the purpose.** A global total can conceal one region's failure. Keep the region dimension for regional operations.
 - **Treating `count` as an event count.** It counts vector elements at evaluation time. Use a counter and a rate or increase calculation for event volume.
 - **Reading top-k as a total.** It omits all series outside the selected subset. Use it for ranking, not complete accounting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which labels must remain to answer an operational question and which can be collapsed.
 - Distinguish `by` output labels from `without` retained labels.
 - Select `sum`, `avg`, `count`, extrema, or top-k based on metric meaning.
 - Recognize that aggregation reduces an instant vector across dimensions, while a range query repeats evaluation over time.
+:::
 
 ## Summary
 

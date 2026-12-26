@@ -32,9 +32,9 @@ exam_version: Current PCA outline on Linux Foundation certification page, checke
   stated.
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed hosting team receives a report that one node exporter appears frozen. The dashboard query still returns a memory value, so the operator needs to determine whether that sample is recent or merely the most recent value within Prometheus’s lookback behavior. A second dashboard panel uses `time()` as if it were the timestamp of the metric, producing misleading comparisons during a range query.
+:::
 
 ## What you need to know
 
@@ -116,22 +116,27 @@ node_memory_MemAvailable_bytes{job="node"} @ 1710000000
 
 That asks for the selector evaluated at the specified time. It does not reveal the timestamp of the sample selected at that point. Use `timestamp()` around an instant vector selector when you need the sample timestamp itself.
 
-## Common pitfalls
+:::predict At 09:00 a node exporter begins failing; its last memory sample is timestamped 08:58. At 09:04 the panel still shows the value, while a peer node has fresh data. Which comparison shows whether the selected sample is old?
 
+Compare `time()-timestamp(node_memory_MemAvailable_bytes{instance="node-a"})` with `up` and the peer. During range evaluation `time()` advances while the selected sample timestamp remains old, so age grows. The fresh peer weakens a query-wide outage explanation. Scrape logs and the target health evidence point to a failed scrape path with lookback returning an earlier eligible sample. Age is diagnostic, not root cause by itself.
+:::
+
+:::warning Common pitfalls
 - **Calling `time()` the scrape time.** It is the expression evaluation time; use `timestamp()` for the selected sample time.
 - **Assuming the selector returns a sample exactly at evaluation time.** It may select a recent earlier sample within the lookback period.
 - **Passing a range vector to `timestamp()`.** The function expects an instant vector; use a range function for historical samples.
 - **Mixing seconds and milliseconds.** PromQL timestamps are seconds since the Unix epoch.
 - **Confusing `@` with a sample timestamp.** `@` fixes selector evaluation time; it does not report the selected sample’s timestamp.
 - **Relying on experimental functions without checking configuration.** Confirm the feature flag and deployment version first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the difference between sample timestamp and expression evaluation time.
 - Use `timestamp()` to inspect the timestamps of selected instant vector samples.
 - Calculate sample age in seconds with `time()-timestamp(metric)`.
 - Distinguish timestamp extraction from `@` and offset modifiers.
 - Recognize experimental range timestamp functions and their feature flag requirement.
+:::
 
 ## Summary
 

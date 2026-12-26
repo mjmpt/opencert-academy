@@ -36,9 +36,9 @@ status: draft
 exam_version: Current public KCA domains and competencies; no outline revision date stated
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform team receives reports that Kubernetes deployments are taking longer after a new Kyverno policy rollout. The dashboard shows an increase in admission latency, while application teams report a few rejected requests. The on-call administrator needs to determine whether policy evaluation load is rising, whether the issue is isolated to one controller, and which evidence to collect before changing policy enforcement.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,74 @@ Before exposing metrics outside the cluster, the administrator records which Pro
 | Kubernetes Event or admission response | Why was this request accepted or blocked? | Investigate a rejected create request | May be short-lived unless collected centrally |
 | Controller logs or traces | What execution path or error occurred? | Diagnose controller errors or latency contributors | Requires appropriate collection and correlation |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "kca-l-028-evidence-branch",
+  "type": "branch",
+  "title": "Diagnose the metrics evidence",
+  "prompt": "Use the supplied evidence to choose a narrow, verifiable administrative response.",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "Admission duration rose after rollout; background duration stayed flat, scrape targets are healthy, and Events tie three denials to `public-service-limit`. What should the on-call administrator inspect?",
+      "choices": [
+        {
+          "label": "Correlate admission metrics with the rollout and inspect the named rule, its context lookup, and the denied request evidence.",
+          "verdict": "best",
+          "outcome": "The investigation narrows to the controller and rule implicated by the evidence.",
+          "explain": "Metrics identify a trend and scope, while Events and rule details provide request-level evidence.",
+          "next": "step2"
+        },
+        {
+          "label": "Expose the metrics endpoint publicly and assume the dashboard aggregate identifies the faulty request.",
+          "verdict": "avoid",
+          "outcome": "The endpoint is exposed while the slow rule remains unknown.",
+          "explain": "Metrics identify a trend and scope, while Events and rule details provide request-level evidence."
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "The rule context performs a Service API lookup. Its metrics rose with request volume and Events show intermittent lookup errors. What response is appropriate before changing enforcement?",
+      "choices": [
+        {
+          "label": "Default failed API lookups to zero and increase the threshold to stop denials.",
+          "verdict": "avoid",
+          "outcome": "Lookup failures now appear to be valid zero counts.",
+          "explain": "A failed lookup is not an empty Service list. Confirm permissions and response shape before selecting safe failure behavior."
+        },
+        {
+          "label": "Verify the exact API response and Kyverno read permissions, then test timeout and authorization failure behavior with a controlled request.",
+          "verdict": "best",
+          "outcome": "Lookup correctness and failure behavior are established without making errors permissive.",
+          "explain": "A failed lookup is not an empty Service list. Confirm permissions and response shape before selecting safe failure behavior."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Kyverno administration exercise. Kyverno is a trademark of the Kyverno project. OpenCert Academy is not affiliated with or endorsed by the project."
+}
+```
 
+:::predict After a policy rollout, dashboard latency rises. Admission controller request duration increases, background controller duration stays flat, scrape targets are healthy, and Events show three denials from one rule. The current PolicyReport has no entry for the denied objects. Which evidence should drive the first investigation?
+Start with the admission path and the named rule, because the changed duration and denials are isolated there while background duration is stable. Correlate the rollout time with the rule and policy metrics, inspect the Events and policy evaluation details for the rejected requests, and compare the policy change with representative request fields. Reports describe current persisted resources and need not contain denied objects. Check whether the rule introduced an extra lookup or expensive evaluation before changing enforcement. Confirm the metrics labels and time window rather than treating an aggregate latency signal as proof of a single cause.
+:::
+
+:::warning Common pitfalls
 - Assuming a missing dashboard series means there was no policy activity. Check target health, service configuration, and query version.
 - Exposing the metrics endpoint publicly for convenience. Prefer a private scrape path and deliberate network controls.
 - Treating a PolicyReport as an audit log. It describes current cluster state and can disappear with its resource.
 - Using reports alone to explain a denied create. Correlate admission responses or Kubernetes Events with metrics.
 - Copying metric names or Helm values across versions without checking current references. Verify against the deployed release.
 - Alerting on every short-lived spike. Tune alerts around sustained conditions that an operator can investigate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that Kyverno metrics support monitoring and alerting on policy and controller behavior.
 - Recognize the metrics service location and documented default Service type.
 - Distinguish metric trends from resource-specific PolicyReport results.
 - Use events and admission evidence when diagnosing blocked requests.
 - Verify scrape health, version-specific metric definitions, and safe endpoint access.
+:::
 
 ## Summary
 
