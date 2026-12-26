@@ -434,6 +434,7 @@
     };
 
     var promptForCwd = function () {
+      if (spec.guidedCLI) return tasks[curIdx].promptText;
       if (cwd === home) return userHost;
       var shortCwd = cwd.split("/").pop() || "/";
       return userHost.replace(/~(?=\]?\$\s*$)/, function () { return shortCwd; });
@@ -795,26 +796,31 @@
         return;
       }
 
-      // Execute the real command pipeline first so the learner always sees authentic Linux behavior
-      var toks = tokenizeShell(rawCmd);
-      var stages = [[]];
-      toks.forEach(function (t) {
-        if (t === "|") stages.push([]);
-        else stages[stages.length - 1].push(t);
-      });
-
       var task = tasks[curIdx];
       var accepted = task && matchesTask(task, rawCmd);
-      var taskOutput = accepted && stages.length === 1 ? task.output : undefined;
-      var pipeData = null;
-      var lastRes = null;
-      for (var s = 0; s < stages.length; s++) {
-        if (!stages[s].length) continue;
-        lastRes = execStage(stages[s], pipeData, taskOutput);
-        if (lastRes.stderr) appendLine(lastRes.stderr, "is-err");
-        pipeData = lastRes.stdout;
+      if (spec.guidedCLI) {
+        // A device command can contain its own filters, such as show | compare.
+        if (accepted) appendLine(task.output, "is-out");
+        else appendLine("command not found in this lab step", "is-err");
+      } else {
+        var toks = tokenizeShell(rawCmd);
+        var stages = [[]];
+        toks.forEach(function (t) {
+          if (t === "|") stages.push([]);
+          else stages[stages.length - 1].push(t);
+        });
+
+        var taskOutput = accepted && stages.length === 1 ? task.output : undefined;
+        var pipeData = null;
+        var lastRes = null;
+        for (var s = 0; s < stages.length; s++) {
+          if (!stages[s].length) continue;
+          lastRes = execStage(stages[s], pipeData, taskOutput);
+          if (lastRes.stderr) appendLine(lastRes.stderr, "is-err");
+          pipeData = lastRes.stdout;
+        }
+        if (pipeData) appendLine(pipeData, "is-out");
       }
-      if (pipeData) appendLine(pipeData, "is-out");
 
       // Check active task objective against the real command & resulting state
       if (accepted) {

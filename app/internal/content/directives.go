@@ -63,6 +63,9 @@ type diagRuleSpec struct {
 }
 
 type termTaskSpec struct {
+	PromptText    string            `json:"promptText,omitempty"`
+	Hint          string            `json:"hint,omitempty"`
+	Output        string            `json:"output,omitempty"`
 	AfterCommands map[string]string `json:"afterCommands,omitempty"`
 	ID            string            `json:"id"`
 	Prompt        string            `json:"prompt"`
@@ -102,6 +105,7 @@ type branchNodeSpec struct {
 }
 
 type labSpec struct {
+	GuidedCLI   bool                      `json:"guidedCLI,omitempty"`
 	Commands    map[string]string         `json:"commands,omitempty"`
 	ID          string                    `json:"id"`
 	Type        string                    `json:"type"` // "terminal", "code", "policy", "subnet", "branch"
@@ -561,6 +565,20 @@ func buildLab(raw string) (string, string, string, []string) {
 			probs = append(probs, fmt.Sprintf("oca-lab %q terminal needs at least one task", spec.ID))
 		}
 		for i, t := range spec.Tasks {
+			if spec.GuidedCLI {
+				if strings.TrimSpace(t.PromptText) == "" || strings.TrimSpace(t.Output) == "" || strings.TrimSpace(t.Hint) == "" {
+					probs = append(probs, fmt.Sprintf("oca-lab %q guided CLI task %d needs promptText, output and hint", spec.ID, i+1))
+				}
+				matched := false
+				for _, pat := range t.Accept {
+					if ok, _ := regexp.MatchString(pat, t.Hint); ok {
+						matched = true
+					}
+				}
+				if !matched {
+					probs = append(probs, fmt.Sprintf("oca-lab %q guided CLI task %d hint must be an accepted command", spec.ID, i+1))
+				}
+			}
 			for command, output := range t.AfterCommands {
 				if _, ok := spec.Commands[command]; !ok || strings.TrimSpace(output) == "" {
 					probs = append(probs, fmt.Sprintf("oca-lab %q task %d invalid replacement output for %q", spec.ID, i+1, command))
