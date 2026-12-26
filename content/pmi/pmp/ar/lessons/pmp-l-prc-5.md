@@ -66,12 +66,12 @@ status: draft
 6. صمّموا حل تسليم (delivery): جدول تعبئة ودور مدير عقد ومقاييس خدمة وتقارير وتدخل وخروج منظم.
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+استراتيجية المشتريات (مقتطف)
+المركبات: توريد بسعر ثابت وفق المواصفات، ومخاطر عيوب المورد على المورد
+الرحلات الأساسية: سعر ثابت لكل رحلة مكتملة، وائتمانات خدمة عند خرق الاستجابة
+تغطية الذروة: استرداد التكاليف المدققة، مع الاتفاق على جدول الأسعار
+التنظيف: معيار قابل للقياس، وتدقيق شهري، ونظام ائتمان
+أساس الترسية: درجة القيمة الإجمالية، ومشغل قائم، والاحتفاظ بسجل التقييم
 ```
 
 يرفض استراتيجية شكلا عقديا واحدا لمخاطرات غير متشابهة. توريد مركبات يمكن تثبيته لأن مواصفة مستقرة، بينما طلب طفرة يبقى تعويضيا لأن لا أحد يستطيع توقع ذرى شتاء بصدق. تسعير رحلات باعتمادات خدمة يحول وعود استجابة حوافز مسلوَكة. حماية تسجيل محفوظ قرار مجلس خسر فيه عرض أرخص على مرونة وأدلة تدقيق (audit)، وهو نوع قرار توجد تدقيقات لاختباره.

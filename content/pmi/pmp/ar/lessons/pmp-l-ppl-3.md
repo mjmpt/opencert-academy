@@ -66,12 +66,12 @@ status: draft
 6. راجعوا المخطط والتوقعات مع المنضمين الجدد في الأسبوع الثاني وعدّلوا الأسماء، لا المعايير.
 
 ```text
-team expectations (drafted by team, day 5)
-no silent rework: flag overlap in standup same day
-blockers raised within 1 hour, reviews within 1 working day
-decision owners: schema, release, incident, vendor (chart v1 posted)
-team decides alone: sprint sequencing, implementation approach
-gated: schema change and production release (regulatory)
+توقعات الفريق (صاغها الفريق، اليوم 5)
+لا لإعادة العمل الصامتة: الإبلاغ عن التداخل في الاجتماع اليومي في اليوم نفسه
+رفع العوائق خلال 1 ساعة، وإجراء المراجعات خلال 1 يوم عمل
+مالكو القرارات: المخطط، والإصدار، والحوادث، والمورد (نُشر المخطط v1)
+يقرر الفريق وحده: تسلسل السبرنت، ونهج التنفيذ
+خاضع للبوابة: تغيير المخطط وإصدار الإنتاج (تنظيمي)
 ```
 
 يجعل المخرج الهيكل غير المرئي مرئيا. التوقعات المصيغة من الفريق تحول شكوى إعادة العمل قاعدة يفرضها الفريق ذاته. ينهي مخطط المسؤولية حلقة إعادة القائدين بتسمية مالك واحد لكل قرار قبل تكرار العمل. تحمي حدود السلطة الاستقلالية حيث تكون آمنة وتبقي بوابات تنظيمية صريحة، فلا أحد يخطئ الحرية بغياب الضبط.

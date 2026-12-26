@@ -66,12 +66,15 @@ status: draft
 6. أعيدوا إصدارا لمستشفيات مع أدلة بوابات مرتبطة إصدار إطلاق (go-live) لقبول فعلي.
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+أدلة بوابة خطة الجودة (مقتطف)
+قاعدة العلامات: توقيع مراجعة التصميم، وإصلاح عيبَي اللون (2) قبل البناء
+مسار التدقيق: تتبع اختبار إعادة الإنشاء 40 من 40 تعديلاً، وربط الأدلة بالإصدار 2.1
+المعايرة: سجل بوابة لكل أداة، وحظر الإصدار حتى الاكتمال
+زمن الإنجاز: مخطط رقابة حسب الساعة، وتتبع الانحراف إلى توظيف الوردية الليلية
+القبول: تقبل المستشفيات الإصدار مع حزمة الأدلة
+
+
+
 ```
 
 يبين دليل بوابة جودة منفذة أثناء بناء بدلا من ادعائها بعده. أمسكت مراجعة أعلام اتفاقية لون مرحلة تصميم، حيث تصحيح كلف ساعات بدلا من رفض مستشفى. يثبت اختبار إعادة بناء متطلب تدقيق بعدد، لا رأي. ربط أدلة بإصدار 2.1 يمكّن استفسار مستشفى لاحق إجابته مقابل بناء دقيق أنتج نتيجة متنازعا عليها.

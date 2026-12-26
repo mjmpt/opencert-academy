@@ -66,12 +66,14 @@ status: draft
 6. أرشفوا سجلات، وعقدوا استرجاعا، وانقلوا دروسا أصول عمليات تنظيمية (organisational process assets) لاحقة فعليا.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+قائمة تحقق الإغلاق (مقتطف، المرحلة 1)
+المعايير المتحققة: قُبلت أحجام المسح، والبوابة مباشرة، والعيوب دون العتبة
+الشروط: شاغران لموظفي التشغيل (2) يُملآن بحلول الشهر 2، والاتفاق على تنسيق البيانات الوصفية في اليوم 30
+الموافقة: وقّع الراعي، ووقّعت العمليات بشرط التوظيف، وقبل المستخدمون
+تجربة الانتقال: تشغيل دليل الدعم، واستهلاك فريق المرحلة 2 عينة البيانات الوصفية
+الاختتام: تسوية المورد، ومطابقة الحسابات، وأرشفة السجلات، وعقد مراجعة لاحقة
+
+
 ```
 
 تبين قائمة إغلاق تحققا بدلا من احتفال. شروط صريحة مؤرّخة، فخطر توظيف (staffing) عمليات مملوك قبل ذروة ضغط إطلاق (go-live). بروفا انتقال تثبت مستقبلين يستطيعون تشغيل واستهلاك، وهو ما لا تثبته مستندات وحدها أبدا. إنهاء مالي ومشتريات يجلس بجانب اعتماد، مانعا ذيلا شائعا مشروع مغلق يستمر توليد فواتير وطلبات سجلات سنوات لاحقا كثيرة.

@@ -66,12 +66,15 @@ status: draft
 6. راجعوا أول ثلاثة طلبات إضافة مقابل خط الأساس وسجّلوا نتائجها في سجل النطاق.
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+خط أساس النطاق v1 (مقتطف)
+مشمول: التسجيل، والجدولة، وملاحظات العيادة، وواجهتين محددتين (2) بالاسم
+مستبعد: شاشات غرفة الانتظار، ومطالبات الفوترة، ورسائل الإحالة، والتذكيرات النصية
+الافتراضات: جاهزية محطات عمل العيادة، وسعة الشبكة وفقاً للمسح المؤرخ في مارس
+القبول: الراعي، و4 قادة عيادات، والمورد، والتاريخ في الأسبوع 7
+اختبار الحدود: تصنيف 10 عناصر، ونقل 3 من المفترض أنها مشمولة إلى المستبعدة
+
+
+
 ```
 
 يحول خط الأساس جدال الشهر التاسع بحثا في الأسبوع السابع. قائمة المستبعدات نواة الحماية: كل إضافة شعبية سميت وسعّرت خارجا مسبقا، فتدخل الطلبات الآن تغييرات (changes) صادقة بخيارات. يبين عدد اختبار الحدود أن الاتفاق اختبر على عناصر ملموسة بدلا من افتراضه من عرض. يجعل قبول مسجل من ثلاثة أنواع حقوق قرار خط الأساس قابلا للإنفاذ والإحالة.

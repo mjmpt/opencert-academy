@@ -66,12 +66,15 @@ status: draft
 6. عيّنوا إغلاق (closure) الحلقة في المراجعة الأسبوعية وانشروا معدل الإجابة وأي تغييرات (changes) قالب.
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+مصفوفة التواصل (مقتطف)
+ممثلو النقابة: أنماط المناوبات، قبل 4 أسابيع، حزمة رسمية، جلسة شهرية، والإجابة في المحضر
+مديرو المستودعات: حزمة المناوبات، قبل أسبوعين (2)، النظام والبريد الإلكتروني، والتعليق في النظام، والإجابة خلال يومين (2)
+السائقون: إشعار تغيير شخصي، قبل 48 ساعة، رسالة نصية، ورد برمز مختصر، والإجابة في المناوبة نفسها
+حزمة التوجيه: شهرياً، قالب ثابت، وصفحة القرارات أولاً
+عينة حلقة التغذية الراجعة في الأسبوع 6: تمت الإجابة على 94 بالمئة ضمن المعيار
+
+
+
 ```
 
 تستبدل المصفوفة ملف بي دي إف الأسبوعي غير المقروء بمنتجات موقوتة بقرارات لكل جمهور. تأتي المهلات من قرارات كل مجموعة لا من راحة المشروع. تثبت عينة الحلقة أن التغذية الراجعة تغلق ضمن معايير منصوص عليها، ويبين تصحيح صياغة السائقين الحلقة تغير محتوى علنا. تحصل الحوكمة حزمتها الشهرية الثابتة بينما تحصل المستودعات قائمة استثناءات يومية ستفتحها فعلا.

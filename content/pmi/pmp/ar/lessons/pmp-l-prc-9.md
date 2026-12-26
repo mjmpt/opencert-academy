@@ -66,12 +66,12 @@ status: draft
 6. راجعوا أي مخرجات تكسب صيانتها وقاعدوا أو أضيفوا وفقا لذلك بانضباط.
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+مقتطف المطابقة (مجموعة المحطات الشمالية)
+مذكرات التسليم: 40 مجموعة بوابات، والفواتير تشير إلى رسوم مكررة على 3
+مسح الموقع: تركيب 34، و6 في المستودع بانتظار توصيل الطاقة
+التدريب: المتتبع متأخر 3 أسابيع، و11 محطة دون عتبة 90 بالمئة
+قرار الحالة: 3 محطات حمراء، وإيقاف التفعيل، والاعتراض على الفاتورة المكررة
+إصلاحات السجلات: تسمية مالك لتحديث المتتبع أسبوعياً، ومسوح الطاقة للمحطات الـ 6
 ```
 
 يفسر توفيق (reconciliation) فشل حزمة خضراء عرضا واحدا. أجهزة موجودة لكن تجلس غير موصلة طاقة، وأدلة تدريب بالية حيث مخاطر (risks) تتمركز بالضبط، ومخرجات مالية تمسك ازدواجا تخفيه مذكرات تسليم (delivery). يحمل كل تباين مالكا وعاقبة حالة، خاصة وقفة تفعيل مرتبطة عتبة (threshold) تدريب متفق عليها أصلا. يتلقى مجلس قرارات بدلا لون، وهو غاية تقييم حالة أصلا في عمل.

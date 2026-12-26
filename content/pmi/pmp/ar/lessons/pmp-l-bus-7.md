@@ -66,12 +66,13 @@ status: draft
 6. تتبعوا زمن القرار وقنوات التغذية الراجعة بعد الانطلاق حتى يصمد النمط الجديد.
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+تقييم الثقافة والأثر (مقتطف)
+النمط القديم A: قرارات أوراق اللجنة، ومدة التأخير 10 أيام عمل
+النمط القديم B: قرارات الممرات، ومدة التأخير في اليوم نفسه، دون تسجيل
+إجراءات الأثر: تسجيل القرارات خلال 1 يوم، وإضافة هامش للجدول +5 أيام لكل بوابة، والاحتفاظ بـ 14 مستشاراً نادراً
+التواصل: نشر وقائع مراجعة الفروع كل أسبوعين، مع ذكر التواريخ
+مقياس التعزيز: مدة اتخاذ القرار أسبوعياً، والهدف يومين (2) بحلول الشهر 6
+
 ```
 
 يعامل التقييم الثقافة واقع تشغيل مقاس لا أجواء انطباعية. يفسر زمن القرار لكل مجموعة قديمة ضغط الجدول الذي عانى منه المخطط ويحجّم المخزن بصدق. تسجيل (recording) قرارات الممر يبقي السرعة بينما يخلق مسار تدقيق (audit)، محترما ثقافة باء ومصلحا ضعفها. تنافس الحقائق المؤرخة كل أسبوعين الشائعة على الجدول، وهي الطريقة الوحيدة لكسب الاتصال الرسمي. يثبت مقياس (metric) التعزيز ما إذا كان نمط تشغيل واحد ينشأ فعلا بعد الانطلاق.

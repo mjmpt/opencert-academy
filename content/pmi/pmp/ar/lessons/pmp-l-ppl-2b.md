@@ -66,12 +66,15 @@ status: draft
 6. أكّدوا الحكم عند الوقوف التالي وراجعوه عند الاجتماع الأسبوعي التالي له.
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+سجل الحل 31
+القرار: تقديم نسخة مستخرجة ومموهة للمقاول، دون سجلات خام
+حق اتخاذ القرار: تفسير مسؤول الأمن، وقبول الراعي إزاحة المهمة لمدة يومين (2)
+معالجة الخرق: تحويل النقد في مجموعة الدردشة إلى إدخال سجل التعارض 32
+موعد تحديثات الخطة: خلال يومين (2)، لمهمة المشتريات وخطة الإصدار
+المتابعة: مراجعة أسبوعية، اليوم 7
+
+
+
 ```
 
 يبين السجل ثلاث نتائج يجب أن تسافر معا: حكم، ومتابعة قاعدة مصلحة، وتغييرات خطة. يجعل قبول الراعي إزاحة اليومين المفاضلة مرئية بدلا من ظهورها لاحقا انزلاقا. إعادة توجيه انتقاد المحادثة إلى السجل تحفظ الهم بينما تزيل الهجوم الشخصي، وتاريخ المتابعة يختبر ما إذا كان الحكم ينجو من الاتصال بضغط التسليم.

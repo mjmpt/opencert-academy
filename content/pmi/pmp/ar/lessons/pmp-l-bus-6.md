@@ -66,12 +66,12 @@ status: draft
 6. أعيدوا تصميم أو تقاعدوا التحسينات الفاشلة في التحقق، وراجعوا حداثة الأصول سنويا.
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+سجل دورة التحسين (مقتطف)
+الدرس L-118: الاجتماعات التي لا تسجل الإجراءات تفقد الالتزامات، وتأثرت 3 عقود
+تحديث الأصول: بند في دليل التشغيل، والتسجيل خلال 1 يوم عمل، والإصدار 4.2
+إصلاح العملية: تسمية مالك لمراجعة الأنماط الفصلية، واختصار النموذج إلى 1 صفحة
+عينة التحقق: 6 عقود جديدة، والامتثال للتسجيل 5 من 6، وانخفضت الإجراءات الفائتة 40 بالمئة
+التالي: ترقية تغيير دليل التقدير استناداً إلى النمط P-09
 ```
 
 يتتبع السجل درسا واحدا من ألم العقد إلى أصل المحفظة إلى تغير سلوك مقاس. التجميع عبر العقود هو ما يكشف النمط؛ لا فريق منفرد ملك أدلة كافية للتصرف وحده. لغة الدليل محددة الإصدار تجعل الدرس قابلا للإرث من فرق لم تقابل العميل الأصلي أبدا. يمنع تعيين التحقق تحديثات الأصول أن تصبح زخرفة رف، ونقصان الأربعين بالمئة يعطي الحلقة مصداقيتها لترقية النمط التالي.

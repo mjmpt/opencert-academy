@@ -66,12 +66,14 @@ status: draft
 6. سجّلوا الفرص المتحققة مع أدلة إلى جانب التهديدات في منتج الحالة نفسه.
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+تقرير حالة المخاطر (مقتطف، الشهر 15)
+الفولاذ: المصدر المزدوج متأخر شهرين (2)، وقيمة EMV المتبقية ما زالت نحو 60000، وخانات البديل محفوظة
+الاندفاع: استوعب التصميم الأمر، والتكلفة +38000 ضمن الاحتياطي، وانتهى التعرض للمخاطر
+العمالة: محفّز استخدام الساحة بعد 1 شهر من التفعيل، وتكلفة البديل 55000
+ثانوي: تفاوت جودة المورد، وإضافة موارد للفحص
+قرار المجلس: اعتماد سقف البديل، وإعادة تأكيد مصداقية موعد الشتاء
+
+
 ```
 
 يرفض التقرير راحة النشاط القائمة على الجهد. مال التخفيف المنفق دون تقدم تأهيل يترك التعرض دون تغيير (change)، والحالة تقول ذلك صراحة. تحرير تعرض العاصفة يحرر مبرر طوارئ (contingency) تستطيع اللجنة إعادة توزيعه بعلم. محفز العمالة المقترب من التفعيل يبلَّغ مع تكلفة بديله قبل تحقق المحفز، فيسمع المجلس سؤال مصداقية الشتاء بينما الخيارات ما تزال قائمة. تنضم مخاطرة التوريد المزدوج الثانوية إلى السجل فورا، مبقية آثار الاستجابة الجانبية محكومة ومرئية.

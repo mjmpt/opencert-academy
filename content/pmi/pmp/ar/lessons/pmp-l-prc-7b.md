@@ -66,12 +66,12 @@ status: draft
 6. أعيدوا قياس دفتر ربعا تاليا وقاعدوا أنشطة جودة توقفت تدفع تكلفتها بنفسها.
 
 ```text
-cost of quality ledger (extract, annual)
-prevention 20000, appraisal 30000, internal failure 45000, external failure 60000
-total 155000, external failure is 39 percent of total
-decision: add 15000 prevention, automated flag and reconstruction checks
-sustainability: avoided repeat runs and clinician hours logged per release
-compliance: change history migrated, gate filing check live
+دفتر تكلفة الجودة (مقتطف، سنوي)
+الوقاية 20000، والتقييم 30000، والفشل الداخلي 45000، والفشل الخارجي 60000
+الإجمالي 155000، والفشل الخارجي 39 بالمئة من الإجمالي
+القرار: إضافة 15000 للوقاية، وعلامة آلية وفحوص إعادة الإنشاء
+الاستدامة: تسجيل عمليات إعادة التشغيل وساعات الأطباء التي تم تجنبها لكل إصدار
+الامتثال: ترحيل سجل التغيير، وفحص تقديم البوابة مباشر
 ```
 
 يجعل دفتر جدال تحسين حسابا بدلا من خطابة. إخفاق خارجي ستين ألفا مقابل خمسين ألف وقاية وتقييم يثبت توازن حالي يشتري فشلا مكلفا. يبرر تحول خمسة عشر ألفا فئة يهاجمها، وإعادة قياس ربع تال ستختبر ادعاء. إغلاق (closure) ترحيل تاريخ تغيير نتيجة تدقيق (audit) جذره منظومي بدلا من اعتذار حفظ بريد.

@@ -66,13 +66,15 @@ status: draft
 6. أغلقوا المشكلات فقط على دليل انتهاء الأثر، وحدّثوا سجل المخاطر بالعواقب الفعلية المتعلمة.
 
 ```text
-impediment and issue board (extract)
-P1 environment access 9 days: standard environments pre approved, wait under 1 day
-driver: vendor analyser spec, escalation via account manager, date day 10
-P1 integration engineer leave: borrowed capacity 3 days weekly, cross training started
-issue I-07 consumables: split order placed, second supplier qualifying
-issue I-08 engineer absence: workstream replanned around cover roster
-weekly reassessment: flow impact ranked, 2 interventions replaced
+لوحة العوائق والمشكلات (مقتطف)
+P1 الوصول إلى البيئة 9 أيام: البيئات القياسية معتمدة مسبقاً، والانتظار أقل من 1 يوم
+المسبب: مواصفات محلل المورد، والتصعيد عبر مدير الحساب، والموعد اليوم 10
+P1 إجازة مهندس التكامل: استعارة السعة 3 أيام أسبوعياً، وبدأ التدريب المتبادل
+المشكلة I-07 المواد الاستهلاكية: تم تقديم طلب مجزأ، ويجري تأهيل المورد الثاني
+المشكلة I-08 غياب المهندس: أعيد تخطيط مسار العمل حول جدول التغطية
+إعادة التقييم الأسبوعية: ترتيب أثر التدفق، واستبدال تدخلين (2)
+
+
 ```
 
 تبين اللوحة الإدارة بأثر التدفق لا بحجم الشكوى. يهاجم إصلاح البيئة العائق المضاعف بتغيير عملية، منهيا بطولات كل طلب منفرد. يتصعد عنصر المورد عبر رافعة تجارية بتاريخ محدد، مطابقا نوع تبعيته الخارجية. تصبح المخاطر المتحققة مشكلات بحلول بديلة متفق عليها من أصحاب المصلحة (stakeholders) الذين يجب أن يعيشوا معها، وينتظر الإغلاق الأدلة. يبقي التقييم الأسبوعي التدخلات الفاشلة من التحول طقوسا دائمة حول العوائق نفسها.

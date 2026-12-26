@@ -66,12 +66,12 @@ status: draft
 6. غذّوا تغييرات (changes) القائمة المعتمدة عبر ضبط التغيير (change control) وحدّثوا توقعات (expectations) الفوائد.
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+مسح البيئة وإعادة ترتيب الأولويات (مقتطف)
+التنظيم: قاعدة انبعاثات الميناء، ومهلة 18 شهراً، وتسريع مسارات الميناء
+الإمداد: نقص خلايا البطاريات، وتجديد المسارات الأقصر أولاً، وحزم أصغر
+السوق: هبوط الديزل يضعف مبرر توفير المسارات البعيدة
+المنافسة: دعم هجين للمنافس، والإبقاء مؤقتاً على الهجين للمسار 5
+قائمة الأعمال المتأخرة v9: الميناء 1 إلى 3 أولاً، وميزات الراحة إلى المرحلة 2، وإلغاء تجديد المسار 6
 ```
 
 يبين الخلط أدلة بيئية تحكم ترتيب القائمة بدلا من تفضيلات الراحة الأصلية. تكسب اللوائح الأولوية لأن تواريخ الامتثال تفوق وسائل الراحة، بينما ندرة البطاريات تشكل الترحيل بحسب طول المسار. يسجل التجديد الملغى قرارا بيئيا مع أدلة الدعم، حاميا الفريق من اتهامات الانحراف. تحول العواقب المتتبعة عبر ضبط التغيير المسح تسلسلا ممولا لا تعليقا استراتيجيا مجردا.

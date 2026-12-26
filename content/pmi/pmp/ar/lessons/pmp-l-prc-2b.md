@@ -66,12 +66,13 @@ status: draft
 6. سعّروا ميزة خطاب إحالة مستبعد خيار مرحلة ثانية بتكلفة وأثر جدول زمني (schedule) واضحين.
 
 ```text
-work breakdown roll up (extract)
-1.1 registration: matching, consent, check in, owner clinic ops, milestone week 20
-1.2 clinic notes: triage record, prescribing support, typed letters, owner clinical lead
- dictionary fixes boundary, estimate revised from 3 team totals to 1
-control account 1: budget 1.4m, gate at notes acceptance week 26
-excluded dependency: referral templates out of scope, phase 2 priced option 180k
+تجميع هيكل تقسيم العمل (مقتطف)
+1.1 التسجيل: المطابقة، والموافقة، وتسجيل الوصول، والمالك عمليات العيادة، والمعلم الأسبوع 20
+1.2 ملاحظات العيادة: سجل الفرز، ودعم وصف الأدوية، والرسائل المكتوبة، والمالك القائد السريري
+إصلاحات القاموس حدّدت النطاق، وعُدّل التقدير من إجمالي 3 فرق إلى 1
+حساب الرقابة 1: ميزانية 1.4m، والبوابة عند قبول الملاحظات في الأسبوع 26
+اعتماد مستبعد: قوالب الإحالة خارج النطاق، وخيار مسعّر للمرحلة 2 بقيمة 180k
+
 ```
 
 يكشف التفكيك تبعية خفية بين ملاحظات وقوالب إحالة مستبعدة قبل التزام بناء بها. حد قاموس واحد يستبدل ثلاثة تقديرات (estimates) غير متوافقة، وهو عائد عملي للتفكيك. يربط سطر حساب ضبط نطاقا بمال وبوابة مؤرخة، فيرى الراعي ما يلتزم قبول حزمة ملاحظات ميزانية حتى. يبقي خيار مرحلة ثانية مسعّر ميزة مستبعدة حية بصدق بدلا من تهريبها داخل نطاق.

@@ -66,12 +66,15 @@ status: draft
 6. احصلوا التزامات (commitments) توفر (availability) مكتوبة من رؤساء أقسام لكل مورد داخلي مسمى في خطة.
 
 ```text
-resource plan (extract, month 4 peak)
-studio fit out: 3 engineers demanded weeks 15 to 20
-transmission links: same 3 engineers demanded weeks 15 to 20
-resolution: studio snagging moved weeks 21 to 22, owner programme manager
-archive: 2 specialists contracted month 1, start month 5, successors paired from month 1
-deputy named: transmission commissioning, deputy starts month 2
+خطة الموارد (مقتطف، ذروة الشهر 4)
+تجهيز الاستوديو: الطلب على 3 مهندسين في الأسابيع 15 إلى 20
+روابط الإرسال: الطلب على المهندسين الـ 3 أنفسهم في الأسابيع 15 إلى 20
+الحل: نقل معالجة ملاحظات الاستوديو إلى الأسابيع 21 إلى 22 ضمن الهامش، والمالك مدير البرنامج
+الأرشيف: التعاقد مع اختصاصيين اثنين (2) في الشهر 1، والبدء في الشهر 5، وإقران الخلفاء منذ الشهر 1
+تسمية نائب: تشغيل الإرسال، ويبدأ النائب في الشهر 2
+
+
+
 ```
 
 يحول مستخرج تصادما خفيا قرارا مؤرخا. حماية معلم (milestone) نقل بتسلسل إصلاح لاحقا، وهو حامل عاقبة تنظيمية. تعاقد أرشيفيين قبل أربعة أشهر يحترم قيود إشعار وإعطاء إشعار، بينما إقران خلفاء من شهر أول ينقل معرفة متقاعدين قبل مغادرتها. ينهي نائب مسمى نقطة فشل (failure) وحيدة كان مخطط عدد رؤوس سيخفيها تماما.

@@ -66,12 +66,12 @@ status: draft
 6. سجّلوا تخصيصات منقحة ومالكين وتواريخ مراجعة، وأعلموا جهة تنظيمية أي تغيير (change) معلم (milestone) مبكرا.
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+سجل إعادة التحسين (مقتطف، الأسبوع 17)
+مهندس رئيسي: تغطية الحادث في الأسابيع 17 إلى 19، وحماية التشغيل التجريبي في الأسبوع 20
+معالجة الملاحظات: إعادة التسلسل إلى الأسابيع 20 إلى 22 ضمن الهامش، والمالك قائد الاستوديو
+إنتاجية الأرشيف: إعادة خط الأساس من 800 إلى 520 عنصراً أسبوعياً استناداً إلى أدلة المسح
+خيارات نقص أمناء الأرشيف: عقد بعلاوة، أو استشارة متقاعد، أو إعادة التسلسل مع إشعار الجهة التنظيمية
+موعد قرار الحوكمة: الأسبوع 18، وإصدار ورقة الخيارات
 ```
 
 يبين سجل تحسين إعادة تخطيط قائمة على أدلة بدلا من حث. تهبط إنتاجية معدل ممسوح، ما يجعل محادثة معلم تالية صادقة. إقران وخانات محمية يضاعفان مهندسا نادرا بدلا من تحريك نقص فقط حول خطة. تضع ورقة خيارات عاقبة استقالة أمام حوكمة (governance) بينما ثلاث استجابات ما تزال متاحة، وهي آخر لحظة اختيار ما يزال رخيصا.
