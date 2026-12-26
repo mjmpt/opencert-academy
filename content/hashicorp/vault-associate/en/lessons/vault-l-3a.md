@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail platform runs two Vault clients. A nightly reconciliation task lasts several minutes and can authenticate again on its next scheduled run. A pricing daemon stays active through deployments and needs a credential that can be renewed under controlled limits. The platform team must select token types from each process's lifecycle and recovery behavior.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,36 @@ A short outage drill adds another useful outcome. Delay Vault access while the s
 | Workload fit | Resident client needing lifecycle management | Bounded task that can obtain a fresh token |
 | Recovery after expiry | Renew before limits or authenticate for replacement | Authenticate for a new token |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: the job cannot finish within its token window
+
+A reconciliation job's safe metadata shows a batch token with a 20-minute TTL. Recent run records show the job needs about 35 minutes when the downstream report service is slow. The client logs a renewal failure at minute 19 and exits before writing its completion marker. Since batch tokens cannot renew, repeating the renewal call is not a recovery path. The current evidence points to a mismatch between the credential lifecycle and the measured runtime.
+
+Preserve the job duration distribution, token type and effective TTL, renewal response category, auth method, and completion state. Keep the token secret out of logs. Determine whether the job can safely authenticate again on a later run or whether one run must retain a renewable service token. If it is redesigned for a service token, define renewal margin and maximum-lifetime replacement behavior; do not extend policy scope just to solve duration. If it remains a batch job, set its issuance and scheduling policy around a validated maximum runtime and fail or reschedule safely when Vault is unavailable. Test the chosen path in a non-production environment with a simulated slow dependency and controlled expiry.
+
+After the test, verify that a completed job writes its completion marker once and that a failed run does not leave partial work mistaken for success. Record the token type and effective metadata from the test, not only the requested role settings. Recheck authorization separately with a harmless allowed read and a prohibited path. The lifecycle choice should be based on runtime and recovery evidence while policies remain narrow.
+:::predict Evidence: the batch token has a 20-minute TTL, the measured job can take 35 minutes, and renewal fails at minute 19. What design decision should be tested?
+Do not retry renewal on the batch token. Either make the job finish within its bounded token window and reauthenticate on a later run, or use an appropriately scoped service-token design with tested renewal and replacement behavior.
+:::
+
+:::warning Common pitfalls
 - **Choosing batch solely because the client has many requests.** Check runtime, renewal, and feature requirements alongside issuance characteristics.
 - **Assuming every service token renews indefinitely.** Check TTL, periodic settings, and maximum lifetime behavior.
 - **Building renewal into a batch client.** A batch token cannot renew; design fresh authentication instead.
 - **Inferring type from AppRole or another login method.** Inspect the issued token metadata and role configuration.
 - **Treating a short TTL as a substitute for policy limits.** Keep path grants narrow for either token type.
 - **Leaving expiry recovery undefined.** Exercise renewal denial and fresh login in a safe environment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare service and batch token persistence and lifecycle capabilities.
 - Select a token type from process duration, renewal needs, and reauthentication ability.
 - Distinguish token type from the authentication method and attached policies.
 - Explain why service-token renewability still depends on configured limits.
 - Choose an appropriate recovery path when a token expires or renewal fails.
+:::
 
 ## Summary
 

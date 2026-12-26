@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hosting team receives a request to add a subnet to a production network during Friday's change window. The pull request is approved, but the operator must confirm which resources Terraform proposes to change and whether the plan targets the production state. A previous change was reviewed against staging by mistake, so this time the operator needs a repeatable planning command and a saved artifact for the apply job.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,74 @@ For automation, the review stage should pass the saved plan artifact from the pl
 
 A refresh-only review has a different purpose. Suppose a network operator temporarily changed a route in the provider console during an outage. Run `terraform plan -refresh-only`, inspect the remote value that Terraform proposes to record, and decide whether the change is accepted. If accepted, applying the refresh-only plan updates state. Then make the corresponding decision in configuration. A subsequent normal plan can show whether Terraform will preserve the route or restore the declared configuration.
 
-## Common pitfalls
+:::predict The saved plan shows one in-place update to the intended service, but its output also shows a replacement for a separately managed database. The ticket only authorizes the service update. Should the operator apply the saved plan?
+No. The database replacement is outside the ticket and has a material impact. Stop, verify workspace and configuration inputs, and identify why the database action appears. Prepare a plan whose complete action set matches the approved change, then obtain review of that exact plan.
+:::
 
+```oca-lab
+{
+  "id": "terraform-advanced-003-case-branch",
+  "type": "branch",
+  "title": "Review a mixed execution plan",
+  "prompt": "A saved plan contains a requested service update and an unrelated replacement. Decide how to handle it.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Given the evidence below, what is the best next action?\n• The plan updates the service named in the ticket.\n• The plan replaces a database outside the ticket scope.\n• The saved plan was created for the intended workspace.",
+      "choices": [
+        {
+          "label": "Stop and investigate the database replacement, then create and review a plan matching the approved scope.",
+          "next": "result",
+          "verdict": "best",
+          "outcome": "The database replacement blocks the release.",
+          "explain": "A plan is reviewed as a whole. The out-of-scope replacement must be explained and removed or separately approved before applying."
+        },
+        {
+          "label": "Apply the saved plan because the intended service update is present.",
+          "verdict": "avoid",
+          "outcome": "The database would be replaced along with the intended service update.",
+          "explain": "The saved plan also carries a database replacement. Applying it would exceed the ticket scope."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "The database replacement is traced to an unrelated variable change in the saved plan inputs. How should the team proceed?",
+      "choices": [
+        {
+          "label": "Use the same saved plan because its service update was already reviewed.",
+          "verdict": "avoid",
+          "outcome": "The saved plan still contains the original replacement.",
+          "explain": "The plan still contains the unrelated replacement and must not be applied."
+        },
+        {
+          "label": "Correct the input source, create a fresh plan, and review its entire action set against the service ticket.",
+          "verdict": "best",
+          "outcome": "The new plan reflects the corrected input.",
+          "explain": "A fresh plan with corrected inputs provides evidence that the unrelated replacement is gone and the requested service change remains."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Planning from the wrong root directory.** Confirm the configuration directory and backend before trusting resource addresses.
 - **Assuming a successful plan means a safe change.** Review replacements, deletion effects and data-bearing resources individually.
 - **Using `-refresh=false` to hide drift.** Keep normal refresh for ordinary review unless stale observations are an explicit constraint.
 - **Treating refresh-only as a repair.** It records observed reality in state; it does not edit the remote object.
 - **Applying a newly recalculated plan after approving an earlier file.** Apply the approved saved plan or stop for a new review.
 - **Sharing plan artifacts broadly.** Restrict access because plans may expose sensitive values and infrastructure details.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose normal planning or refresh-only planning based on whether the task evaluates configuration or records remote drift.
 - Explain why a plan is a proposal and why `terraform plan` alone does not apply its actions.
 - Select `-out` and `terraform show` when a reviewed plan must be carried into a later apply step.
 - Identify the risks of targeting and skipping refresh in routine operations.
 - Verify workspace, variable and backend context before interpreting the proposed actions.
+:::
 
 ## Summary
 

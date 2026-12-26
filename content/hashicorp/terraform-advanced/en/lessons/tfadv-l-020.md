@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform group has moved database and application-network creation into child modules. The deployment pipeline needs stable endpoint and subnet data, while service teams need enough detail to configure their applications without reading the modules' internal resource names.
+:::
 
 ## What you need to know
 
@@ -123,21 +123,33 @@ output "service_endpoint" {
 
 Only include this if the rule is genuinely needed before the output is considered ready. Most outputs already depend on the resources referenced by their values. An unnecessary edge can delay work without adding safety. Review the dependency graph and explain any edge that is not evident from the expression.
 
-## Common pitfalls
+### Incident: a redacted output still exposed through state access
 
+In incident INC-311, a pipeline log does not show a bootstrap token because the output is marked sensitive. The security review nevertheless finds that the token is present in the workspace state, which is accessible to a broader operator group than the deployment pipeline. The first response claims that the sensitive flag should have removed the value. The output reference explains the behavior: sensitivity redacts routine display, while Terraform still records sensitive output values in state. The incident is an access-control problem, not a failed redaction.
+
+The team removes the token from the general connection object and reviews which consumers truly need it. The normal connection output remains a typed object with endpoint, subnet identifiers, and port. The bootstrap process is moved to a controlled secret delivery path, and state access is narrowed to the roles that require it. The team tests pipeline behavior with nonsecret fields and checks that logs do not print the complete output object. This preserves a stable interface for application teams without turning a routine output into a secret transport mechanism.
+
+Output structure is a contract, so publish only fields consumers need. Named object fields are easier to understand than undocumented tuple positions, and explicit type constraints show what callers may rely on. A sensitive output can still be appropriate when a consumer genuinely needs the value, but the state backend and every retrieval path must be protected. `depends_on` should describe a real readiness dependency, not serve as a security control. Review output access alongside state access and avoid exposing provider internals wholesale.
+
+:::predict INC-311 confirms the token is hidden in ordinary output but visible to a broad group with state access. What control addresses the exposure?
+Restrict state access to authorized roles and remove the token from the general connection output, using a controlled secret delivery path for the consumer that needs it. The sensitive flag changes normal display behavior but does not remove the recorded value from state.
+:::
+
+:::warning Common pitfalls
 - **Returning provider internals wholesale.** Publish only fields the caller needs and intends to support.
 - **Using untyped structured output.** Declare an object or collection type to make the contract visible.
 - **Assuming sensitivity hides a value from state.** Protect state and treat explicit retrieval as privileged.
 - **Putting secrets in root outputs by convenience.** Prefer a controlled secret delivery path where possible.
 - **Using tuple positions as undocumented field names.** Prefer a named object for a record with distinct attributes.
 - **Adding `depends_on` without a missing dependency.** Rely on expression references unless an additional ordering requirement exists.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the consumer-facing role of child and root outputs.
 - Choose an appropriate map, object, list, or tuple type for a returned value.
 - Explain what `sensitive` changes in display and what it does not change in state.
 - Distinguish inferred output dependencies from explicit `depends_on` relationships.
+:::
 
 ## Summary
 

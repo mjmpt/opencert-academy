@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance service requests database credentials during a month-end job. The response includes a username, password, lease duration, renewability, and a lease ID. The operator must connect that opaque identifier to the credential instance without confusing it with the database username or a token accessor.
+:::
 
 ## What you need to know
 
@@ -97,21 +97,35 @@ The key verification is that the identifier came from the issuance response and 
 | Token accessor | A Vault token record | Inspect or manage a token |
 | Credential value | The issued secret | Authenticate to the target system |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: a role name was recorded instead of the lease ID
+
+A reporting service asks to retire one expired database credential. Its inventory records the role path `database/creds/reporting`, but the issuance response contained a full lease ID and a 45-minute duration. Three services use that role, so the role path identifies a class of credentials rather than the one instance. A prefix operation could affect active consumers that are unrelated to the ticket.
+
+Ask the service owner to locate the exact server-returned lease ID associated with the retired instance and match it with issuance time, workload, and safe metadata. Preserve the role path, lease ID, owner, response duration, and lifecycle history in the controlled record; do not log the database password. If the exact ID cannot be found, pause the individual revocation and reconcile application records or approved Vault metadata. Do not construct an ID from the role path or infer its suffix. If the request really concerns every lease for a retired role, expand it into a reviewed group cleanup with the expected population and dependent owners identified.
+
+After exact identification, use the lease operation for that ID and verify the corresponding lifecycle result through authorized metadata or target-system evidence. A lease ID is an opaque handle for one leased instance; it is not the secret, role path, or token accessor. Keeping those objects distinct lets an operator target cleanup without accidentally invalidating unrelated credentials.
+:::predict Evidence: the ticket identifies only a role path used by three services, while the issuance record contains a full lease ID. What should be confirmed before cleanup?
+Map the exact lease ID to the retired workload using issuance time and safe metadata. Use the exact returned ID for one credential; treat any broader prefix cleanup as a separate reviewed action.
+:::
+
+:::warning Common pitfalls
 - **Treating the ID as a credential.** It is a lifecycle reference, while username and password are the secret values. Protect both appropriately.
 - **Parsing an opaque ID.** Pass back the exact server-returned value. Do not derive semantics from its suffix.
 - **Using a role path as an exact lease.** A role can have many issued credentials. Track each returned ID.
 - **Confusing lease ID with token accessor.** Use the command family for the object being managed.
 - **Assuming every response is renewable.** Check the returned renewable flag and duration.
 - **Discarding the ID after delivery.** The owner needs it to clean up or renew the credential.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what a lease ID identifies.
 - Distinguish an ID from a secret path, token accessor, and credential.
 - Explain how the ID supports precise renewal and revocation.
 - Use returned metadata rather than parsing the identifier.
+:::
 
 ## Summary
 

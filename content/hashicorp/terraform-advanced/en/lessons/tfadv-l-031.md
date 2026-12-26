@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team uses a shared network module in six Terraform roots. A pull request proposes a newer module release that adds a route table option and changes a default tag. The team needs reproducible deployments and a safe way to test the upgrade before all six environments adopt it.
+:::
 
 ## What you need to know
 
@@ -110,21 +110,79 @@ This source form does not use a registry `version` argument. The team records ho
 | Git module | `ref` query in the source URL | Prefer a controlled tag or commit when repeatability matters |
 | Local module | Relative filesystem path | Review the module code changes with the caller |
 
-## Common pitfalls
+### Change review record for the six roots
 
+The module upgrade request should carry evidence that separates an interface change from an infrastructure consequence. In the network team's review, the candidate release adds an optional route-table input and changes a tag default. The first explanation for a proposed route replacement is that the new release changed the default. A competing explanation is that the root input or provider selection changed at the same time. The reviewer compares the old and new module source, the module's documented input defaults, provider constraints, and the saved plan. A focused diff showing only the module constraint change narrows the cause. The plan then shows whether the route table is updated in place or replaced, and which outputs feed dependent resources.
+
+The team tests one staging root with production-shaped inputs, records the selected module version, and compares plan actions with the baseline. A clean initialization is not a pass because it only establishes that dependencies can be installed. If the candidate changes a default that production must retain, the root should set that input explicitly after confirming the supported input name and meaning from the module documentation. If an address changes, the reviewer pauses and checks the module's migration guidance before interpreting destroy and create actions as ordinary drift. The approval packet names the six roots, tested versions, expected plan differences, and rollout order. Each root adopts the same reviewed selection in a separate run so a failure remains attributable to one environment. Rollback means restoring the prior source constraint and reviewing a fresh plan, not assuming state can be reversed by changing a version string.
+
+```oca-lab
+{
+  "id": "terraform-advanced-l-031-case-branch",
+  "type": "branch",
+  "title": "Review the module upgrade",
+  "prompt": "Evidence: a registry module update changes a route default; staging has the only replacement in its plan; the module call label and provider selection are unchanged.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Evidence: a registry module update changes a route default; staging has the only replacement in its plan; the module call label and provider selection are unchanged.",
+      "choices": [
+        {
+          "label": "Compare the documented default and route replacement reason, then test the explicit supported input in staging.",
+          "next": "resolve",
+          "verdict": "best",
+          "outcome": "Default change isolated and tested",
+          "explain": "This uses the changed default and plan evidence while containing the test in staging."
+        },
+        {
+          "label": "Approve because initialization succeeded and the call label did not change.",
+          "verdict": "avoid",
+          "outcome": "Infrastructure effect remains unexplained",
+          "explain": "Initialization and a stable call label do not explain or authorize the route replacement."
+        }
+      ]
+    },
+    "resolve": {
+      "prompt": "Evidence: staging plan confirms the default change is the only replacement; the documented input can preserve the required route behavior. What is the release decision?",
+      "choices": [
+        {
+          "label": "Merge the upgrade to all six roots without individual plans.",
+          "verdict": "avoid",
+          "outcome": "Environment differences are hidden",
+          "explain": "Separate root plans expose differences and keep failures attributable."
+        },
+        {
+          "label": "Set the documented input, review the new staging plan, and approve production only after route effects are understood.",
+          "verdict": "best",
+          "outcome": "Production remains gated on reviewed behavior",
+          "explain": "An explicit supported value can preserve intended behavior, but production still needs its own plan review."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Terraform administration exercise. Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::predict The candidate registry release changes a route default, and the plan proposes replacing one route table. The root's module call label is unchanged, and no provider constraint changed. Which evidence should decide whether this is an expected default change or an unsafe migration?
+Compare the candidate module's documented default and release notes with the prior release, then inspect the planned route arguments and replacement reason. The unchanged call label and provider constraint make an address refactor or provider upgrade less likely, but do not prove the replacement is safe. If the new default accounts for the changed argument, set the intended value explicitly only when the module documents that input, test a new plan in staging, and keep production blocked until its route effects are reviewed.
+:::
+
+:::warning Common pitfalls
 - Adding `version` to a Git or local module source is invalid. Use the source mechanism that belongs to that source type.
 - Using a mutable branch for a production Git source makes it harder to reproduce the exact module code later. Pin a reviewed tag or commit when repeatability is required.
 - Running `terraform init -upgrade` and applying immediately skips review of changed defaults and resource actions. Inspect the plan first.
 - Treating module and provider constraints as the same setting hides which dependency changed. Review each independently.
 - Assuming a compatible version range guarantees harmless behavior overlooks changed defaults and implementation defects. Read release notes and compare plans.
 - Reverting a version without a plan can introduce another configuration change. Reinitialize and inspect the rollback plan before applying.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the valid version mechanism for registry, Git, and local module sources.
 - Explain how a version constraint limits registry module selection.
 - Distinguish module upgrades from provider upgrades.
 - Review a changed plan and identify when an upgrade needs migration guidance.
+:::
 
 ## Summary
 

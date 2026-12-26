@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team issues a child token to a deployment controller during a migration. The controller token is revoked at the end of the change, but a separate service still needs a short observation window. The operator must know whether the child token disappears with its parent or was created as an orphan, then decide what to revoke and how to prove the result.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,34 @@ A safe verification sequence avoids exposing secrets: inspect the creation respo
 | Orphan token | Credential must outlive its creator | No parent cascade; explicit cleanup is needed |
 | Token role | Issuance must follow reusable constraints | Role limits requested token parameters |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: parent revocation would interrupt an active child
+
+The release controller’s parent token is scheduled for retirement tonight. Its lifecycle inventory shows two child accessors: one for a completed deployment and one for a monitoring task that remains active until the next business morning. The monitoring token is not marked orphaned. Revoking the parent would cascade to both descendants, regardless of whether the monitoring owner expected that credential to continue. The decision must account for the relationship and the dependency, not just the parent’s age.
+
+Confirm the accessor-to-owner mapping, child status, policies, and expected end time using authorized metadata and audit evidence. Keep bearer token values out of the inventory. For the completed deployment child, document whether it can be revoked with the parent. For monitoring, coordinate a replacement or a planned stop with its owner before the scheduled parent revocation. If the parent is suspected compromised, incident containment may require immediate revocation; escalate the availability impact and execute the approved response rather than delaying informally. An orphan token, if deliberately created, would need its own explicit cleanup owner and would not be covered by this parent cascade.
+
+After the lifecycle action, verify the expected child credentials are invalid or replaced and check the monitoring task’s service-level result. Update the inventory and run record with accessor, owner, action, and audit reference. Policies and parentage remain separate: a child may have a narrow policy and still inherit the parent’s lifecycle. Review both before choosing a cleanup time.
+:::predict Evidence: a parent token has two child accessors; one belongs to a completed job and one to an active monitor. What should the operator establish before planned parent revocation?
+Confirm each child owner and dependency, then coordinate a replacement or stop for the active monitor. Parent revocation cascades to its children; if compromise is suspected, use the approved incident-containment path.
+:::
+
+:::warning Common pitfalls
 - **Assuming policy inheritance and parentage are the same.** They are separate properties. Check both authorization and lifecycle requirements.
 - **Orphaning every automation token.** That discards useful cascading cleanup. Keep child relationships when the parent should own the workload lifetime.
 - **Revoking a parent without dependency review.** Descendants may serve active jobs. Map accessors and owners first unless incident containment requires immediate action.
 - **Treating an orphan as permanent.** It still needs an expiry or a documented revocation owner.
 - **Recording the token secret in a ticket.** Store an accessor and metadata, never a bearer credential.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how parent revocation affects descendants.
 - Identify when orphaning is appropriate and what cleanup it removes.
 - Distinguish token policy from token parentage.
 - Recognize CLI and API orphan creation controls.
+:::
 
 ## Summary
 

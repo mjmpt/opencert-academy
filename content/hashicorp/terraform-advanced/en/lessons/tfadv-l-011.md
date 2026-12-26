@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team adds a module that creates a private service network. The pull request passes a text review, but its first plan fails because a resource argument is misspelled. The team needs a repeatable local and CI sequence that catches language and module wiring errors before anyone reviews proposed infrastructure actions.
+:::
 
 ## What you need to know
 
@@ -111,21 +111,33 @@ When a provider or module cannot be downloaded, validation may stop during initi
 
 For editor feedback, run formatting and validation after a focused edit. In CI, keep the module check separate from plan and apply jobs. The validation job can run with limited permissions, while a later planning job receives only the credentials necessary for its target environment. This separation narrows the impact of a compromised validation runner and makes logs easier to interpret.
 
-## Common pitfalls
+### Change ticket: a clean validation is not a safe change
 
+A network team opened change CHG-4821 to add a subnet to a shared module. The pull request shows a clean `terraform fmt` diff and `terraform validate` succeeds after initialization. The plan nevertheless proposes replacing a route table association. Reviewers initially disagree: one suspects a provider defect, another suspects an accidental edit to the module call. The evidence resolves the disagreement. The configuration diff changes only the subnet input, while the plan identifies an old association key that no longer appears in the configuration. Validation confirms that the configuration is internally well formed. It does not compare the desired infrastructure with remote objects or prove that the proposed replacement is acceptable.
+
+The reviewer asks the author to confirm the selected workspace and variable file, then inspect the planned address and values. The author finds that the intended subnet map key was renamed in a separate commit. Because instance identity is tied to the key, Terraform treats the old address as removed and the new address as added. The plan is therefore consistent with the configuration, even though the ticket expected an additive change. The team restores the established key and regenerates the plan. The revised plan adds the intended subnet and contains no association replacement. This sequence separates syntax and configuration checks from change review. A green validation result is useful evidence, but it answers a narrower question than a plan review.
+
+Use the output as evidence rather than as a ceremonial pass. A formatting change should be explainable in the diff. Initialization should select the intended providers and modules for the working directory. Validation should be run after initialization and against the same directory that will be planned. The plan should be saved or reviewed under the same inputs that the apply process will use. If a plan contains an unexpected replacement, identify its address and the configuration or state relationship before proceeding. Re-running a command without changing evidence does not explain the replacement.
+
+:::predict CHG-4821 has a clean format diff and validation passes, but the plan replaces a route table association after a subnet map key changed. What evidence should decide whether the change is ready?
+The changed map key and the planned old and new instance addresses explain the replacement. Restore the stable key if the ticket requires an additive subnet change, then regenerate and review the plan. Validation cannot approve the remote effect because it checks configuration structure, not whether the infrastructure change matches the ticket.
+:::
+
+:::warning Common pitfalls
 - **Treating `validate` as a cloud API test.** It does not contact remote services. Follow it with a plan or service-specific test when remote behavior matters.
 - **Running validation before initialization.** Provider and module schemas may be missing. Initialize dependencies first, and disable backend access when the check does not need state.
 - **Assuming successful validation means a safe change.** Validation does not evaluate the production plan. Review the plan in the correct workspace with intended inputs.
 - **Using `fmt` as a semantic check.** Formatting only changes layout. Keep validation as a separate gate.
 - **Giving every CI stage broad credentials.** Static checks usually do not need production state access. Reserve access for context-dependent jobs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify what syntax and internal consistency checks can establish.
 - Distinguish formatting, validation, and plan behavior.
 - Explain why initialization is needed before validation.
 - Select `init -backend=false` when validation should avoid backend access.
 - Recognize that provider API behavior and remote state are outside ordinary validation.
+:::
 
 ## Summary
 
@@ -135,3 +147,51 @@ For editor feedback, run formatting and validation after a focused edit. In CI, 
 - Formatting, validation, and planning answer different questions.
 - A successful validation does not prove remote APIs, credentials, or a proposed change are safe.
 - Keep static checks low privilege and review a contextual plan separately.
+
+```oca-lab
+{
+  "id": "terraform-advanced-011-validation-review-branch",
+  "type": "branch",
+  "title": "Review the subnet change evidence",
+  "prompt": "Use the ticket and plan evidence before choosing each action.",
+  "start": "plan",
+  "nodes": {
+    "plan": {
+      "prompt": "CHG-4821 changes only the subnet input, but the plan replaces an association after its map key changed. What should the reviewer do?",
+      "choices": [
+        {
+          "label": "Restore the established key and regenerate the plan, then confirm the association replacement disappears.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The plan matches the additive ticket intent",
+          "explain": "The changed key explains the old and new instance addresses. A regenerated plan tests whether the replacement was caused by the identity change."
+        },
+        {
+          "label": "Approve because format and validation passed.",
+          "verdict": "avoid",
+          "outcome": "Remote effects remain unexplained",
+          "explain": "Formatting and validation do not establish that the plan matches the ticket. The replacement needs address-level review."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "After restoring the key, the new plan adds the subnet and shows no association replacement. What is the right disposition?",
+      "choices": [
+        {
+          "label": "Apply the earlier plan because it was generated first.",
+          "verdict": "avoid",
+          "outcome": "The known replacement is retained",
+          "explain": "The earlier plan contains the unexplained replacement. The corrected configuration requires reviewing its newly generated plan."
+        },
+        {
+          "label": "Approve the reviewed plan only after confirming its workspace and variable file match the change record.",
+          "verdict": "best",
+          "outcome": "The exact planned inputs are traceable",
+          "explain": "The revised actions fit the ticket, and confirming execution context ensures the reviewed evidence applies to the intended environment."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```

@@ -45,9 +45,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team moves an AWS configuration from an engineer's laptop into a controlled build runner. The provider initializes, but its first refresh receives an authorization error. A second repository reports a provider checksum mismatch after a mirror migration. The team needs a repeatable way to distinguish missing credentials, insufficient cloud permissions, provider installation problems, and provider defects without putting secrets in source control.
+:::
 
 ## What you need to know
 
@@ -122,22 +122,80 @@ Suppose the plan reports `AccessDenied` for reading a subnet. The provider has l
 
 When a provider error begins after a planned upgrade, compare the lock-file diff and reproduce using the team's reviewed version. A version constraint permits a range; the lock file captures the current selection. Updating the lock file should be a reviewed change with a tested plan, not an incidental cleanup. If the provider crashes with the same locked package and a minimal configuration, capture Terraform version, provider source and version, operating system, architecture, and redacted logs for a focused defect report.
 
-## Common pitfalls
+### Identity incident evidence and resolution
 
+An apply in the `billing-prod` root fails after the provider authentication change. The same configuration planned successfully in `billing-stage`, so operators initially suspect a transient cloud outage. The audit record for the failed production run instead names a role associated with the staging workspace. A competing explanation is that the production role was assumed but lacks one required permission. The team compares the run's workspace identity, provider alias mapping, cloud principal in the audit event, and the role policy. The principal belongs to staging, so missing permissions in the intended production role cannot explain this event. The provider configuration was passed from the shared child module using the wrong alias.
+
+The correction changes the provider mapping at the module boundary and repeats a plan in the non-production environment. The reviewer checks the cloud audit event again and confirms the expected staging principal, then performs the corresponding production review during an approved window. No credentials are copied into configuration or logs. If a separate run instead showed the correct production principal and a denied API action, the team would examine role permissions and the resource scope before changing alias wiring. This distinction prevents a broad permission grant from concealing an identity-routing error. The final change record links the failed run, the relevant redacted audit evidence, the corrected provider mapping, and the successful post-change identity check. It includes a test for both aliases so a later refactor cannot silently cross environments.
+
+```oca-lab
+{
+  "id": "terraform-advanced-l-035-case-branch",
+  "type": "branch",
+  "title": "Resolve the provider identity",
+  "prompt": "Evidence: production apply audit event names a staging role; the module call passes the secondary alias; a permission denial followed.",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "Evidence: production apply audit event names a staging role; the module call passes the secondary alias; a permission denial followed.",
+      "choices": [
+        {
+          "label": "Correct and verify the provider alias mapping, then confirm the production principal in audit evidence before reviewing permissions.",
+          "next": "permissions",
+          "verdict": "best",
+          "outcome": "Identity routing is corrected first",
+          "explain": "The audit principal proves the wrong role was selected. Permission review is meaningful only after identity is correct."
+        },
+        {
+          "label": "Add broad permissions to the intended production role immediately.",
+          "verdict": "avoid",
+          "outcome": "The observed run still uses staging identity",
+          "explain": "The failed run did not use the production role, so its permissions cannot fix the alias mismatch."
+        }
+      ]
+    },
+    "permissions": {
+      "prompt": "Evidence: a controlled production plan now reports the production principal, and the cloud audit event shows the intended role, but one required API action is denied. What next?",
+      "choices": [
+        {
+          "label": "Switch back to the staging alias because it previously completed a plan.",
+          "verdict": "avoid",
+          "outcome": "Environment identity becomes incorrect again",
+          "explain": "A successful staging plan does not authorize production operations under staging identity."
+        },
+        {
+          "label": "Review the denied action against the production role policy and grant only the required scoped permission if approved.",
+          "verdict": "best",
+          "outcome": "Identity is correct; permission is the remaining question",
+          "explain": "The principal now matches the target, so the specific denied action can be assessed against least privilege."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Terraform administration exercise. Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::predict The production run's cloud audit event identifies a staging role, and the module call passes the secondary provider alias. A permission denial follows. Should the team expand production role permissions first?
+No. The observed principal is already the wrong identity, so expanding the production role cannot correct the run's alias routing. Verify the root and module provider mapping, then confirm the expected production principal in a controlled run. Review permissions only after the correct principal is shown in audit evidence.
+:::
+
+:::warning Common pitfalls
 - **Embedding keys in provider blocks.** Use provider-supported environment, profile, identity, or dynamic credential mechanisms instead.
 - **Assuming `sensitive` removes a value from state or logs.** Restrict access and avoid unnecessary secret handling in Terraform.
 - **Changing provider versions to fix authorization.** First identify whether the error is package installation, provider configuration, or cloud API authorization.
 - **Deleting the lock file after a checksum failure.** Verify the source artifact and mirror integrity before accepting a new selection.
 - **Treating a successful validation as proof of access.** Validation checks configuration; a plan exercises provider configuration and API calls.
 - **Sharing raw trace logs.** Review and redact them because detailed diagnostics can expose infrastructure identifiers or sensitive request data.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a credential source supported by the provider and appropriate to local or automated execution.
 - Recognize why credentials in version-controlled provider arguments create exposure.
 - Separate initialization and checksum errors from provider authentication and API permission failures.
 - Explain how the dependency lock file and `terraform init -upgrade` affect provider selection.
 - Use Terraform logging variables to gather bounded evidence while protecting it.
+:::
 
 ## Summary
 

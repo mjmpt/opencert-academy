@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance company separates a nightly ledger export from the service that writes transaction secrets. An access review finds the exporter can update and delete records because both jobs use the same policy. The change request must reduce the exporter's authority without interrupting the writer.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,90 @@ A safe migration has four observable checkpoints. First, the writer still reads 
 | Change one owned value | `kv/data/ledger/current` | `create`, `update` | The writer's API operation needs write capabilities |
 | Remove a value | `kv/data/ledger/current` | `delete` | Include only when deletion is an approved duty |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The exporter can read `kv/data/ledger/current`, but a capability check also shows `update` on that path and access to a neighboring team. Compare its effective policy set with the intended `read` on the ledger value and `list` on the ledger metadata directory. Determine which shared or identity-group policy supplies the extra grants before editing the new exporter policy; a narrow policy does not cancel other attached policies. In a test namespace, verify the writer still has its required write capabilities, the exporter can read and list only its approved routes, and the exporter cannot update or read a neighbor. Detach the old shared policy only after both replacement identities pass their checks.
+
+:::predict The exporter has required read access but also effective update and neighboring-team access. What should be traced before detaching the shared policy?
+Inspect every policy attached through the token, role, entity, and groups to find the source of extra grants. Validate writer and exporter separately in a test namespace, including expected write, read, and list plus denied update and neighboring path, before removing the old shared attachment.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-2d-remove-shared-exporter",
+  "type": "branch",
+  "title": "Remove shared exporter authority safely",
+  "prompt": "Trace inherited grants before replacing the shared policy.",
+  "trademark": "Illustrative Vault access administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The exporter has read access but also update on its value and access to a neighboring team. What should be inspected first?",
+      "choices": [
+        {
+          "label": "Delete the exporter policy immediately.",
+          "verdict": "avoid",
+          "outcome": "The required read could be lost while the extra grant remains elsewhere.",
+          "explain": "Identify all grant sources first."
+        },
+        {
+          "label": "Grant the writer the exporter token so both jobs use the same identity.",
+          "verdict": "avoid",
+          "outcome": "Sharing identity increases privilege and hides duty separation.",
+          "explain": "Keep writer and exporter principals distinct."
+        },
+        {
+          "label": "Trace every policy attached through the token, auth role, entity, and groups to identify the source of extra capabilities.",
+          "verdict": "best",
+          "outcome": "The review locates inherited grants instead of assuming the new policy caused them.",
+          "explain": "A narrow policy does not cancel other attached permissions.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The extra update comes from the old shared policy. Both replacement policies are ready. What validates safe retirement?",
+      "choices": [
+        {
+          "label": "In test, verify writer write, exporter read/list only on approved routes, and exporter denial for update and neighboring paths; then detach the shared policy after both identities pass.",
+          "verdict": "best",
+          "outcome": "Each job retains its required duty while excess exporter access is removed.",
+          "explain": "Record safe capability results and application checks without tokens or values."
+        },
+        {
+          "label": "Detach the shared policy first and wait to see which job fails in production.",
+          "verdict": "avoid",
+          "outcome": "This makes production the test and can interrupt required duties.",
+          "explain": "Validate both identities in a controlled environment before detach."
+        },
+        {
+          "label": "Keep the shared policy and rely on the exporter not to use update.",
+          "verdict": "avoid",
+          "outcome": "Unused effective authority remains available and does not meet least privilege.",
+          "explain": "Remove the verified source after replacement checks pass."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using the UI path as the policy path.** Check the API path for the mounted engine and version, especially KV v2's `data` and `metadata` routes.
 - **Assuming list returns secret contents.** Grant `list` for discovery and `read` for values as separate needs.
 - **Removing a capability from only one policy.** Inspect token and identity policy names because another grant may preserve it.
 - **Adding a wildcard to fix a path typo.** Reproduce the client's request and repair the specific rule instead.
 - **Testing with a privileged token.** Use the workload's authentication method and a synthetic record.
 - **Leaving the old shared policy attached after migration.** Confirm detachment, or its grants remain effective.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive a policy path from the engine mount, version, and API operation.
 - Distinguish `read` from `list` and select write capabilities only when required.
 - Reason about the combined grants from token and identity policies.
 - Choose separate policy scopes for workloads with different duties.
 - Interpret capability checks without confusing them with a successful application request.
+:::
 
 ## Summary
 

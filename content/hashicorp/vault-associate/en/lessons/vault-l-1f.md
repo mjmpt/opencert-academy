@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is adding Kubernetes authentication for a new build namespace. The administrator must mount the method, configure how Vault validates service account tokens, and expose only the intended role to the workload. The change must be repeatable from the CLI or API and easy to inspect in the UI.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,60 @@ An automation client sends the request to the Vault address, checks for a succes
 
 The final change record includes the mount path, method type, role identifier, allowed namespace and service account, policy name, and a safe login test result. It omits the Kubernetes token, CA private material, and Vault administrative token. The test workload can log in at the custom mount and read its build configuration. A service account from another namespace fails the role constraints. That negative result checks the trust boundary rather than merely proving that the endpoint responds.
 
-## Common pitfalls
+### Worked diagnostic: a configured mount with the wrong policy result
 
+A reviewed Kubernetes role is configured beneath `auth/build-k8s`, and the workload's login request uses that mount. Authentication succeeds, but a subsequent read of `kv/data/build/config` returns 403. The role read-back names `build-config-read`; the policy read-back grants `read` on `kv/data/build/config`; the token's safe metadata shows only `default`. These observations point to different layers. The mount is reachable and the method role may be working, but the token did not receive the expected policy. Check the role's bound service account and namespace, the role's policy assignment, and the exact mount path used by the login. Then verify the policy name exists and read back its path rules. Do not solve the mismatch by granting a broad policy or changing unrelated auth mounts. After a reviewed correction, repeat the intended read and a neighboring-path denial with a representative test identity.
+
+:::predict A login through `auth/build-k8s` succeeds, but safe token metadata lists only `default`; the role read-back says `build-config-read`. What should be checked before editing the policy document?
+Trace the actual login mount and matched role, then compare that role's assigned policy names with the token metadata and confirm the named policy exists. The evidence indicates a role-to-token assignment mismatch, not yet a policy path defect. Verify the intended read and an out-of-scope denial after a narrow correction.
+:::
+
+
+```oca-lab
+{
+  "id": "vault-l-1f-trace-auth-policy-evidence",
+  "type": "branch",
+  "title": "Trace the auth role to its policy result",
+  "prompt": "Use safe read-back evidence to find the narrow configuration layer that differs.",
+  "trademark": "Illustrative Vault access administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Login at `auth/build-k8s` succeeds. The matched role read-back assigns `build-config-read`, but safe token metadata lists only `default`. What should be compared first?",
+      "choices": [
+        {"label": "Compare the matched role's policy assignment and the actual login mount with the token's safe policy metadata.", "verdict": "best", "outcome": "This locates the mismatch between role configuration and the issued token.", "explain": "A successful login does not prove that the expected policy was attached.", "next": "second"},
+        {"label": "Replace the policy with a wildcard grant so the read can proceed.", "verdict": "avoid", "outcome": "A broad grant hides the assignment defect and expands access.", "explain": "Establish the failing layer before changing authorization scope."},
+        {"label": "Disable and recreate the auth mount immediately.", "verdict": "avoid", "outcome": "Recreating the mount can disrupt clients and erase useful configuration evidence.", "explain": "Inspect the role and token result before considering a mount lifecycle change."}
+      ]
+    },
+    "second": {
+      "prompt": "The policy exists and grants only the required path. What validation closes the change?",
+      "choices": [
+        {"label": "Check only that the policy appears in the UI list.", "verdict": "avoid", "outcome": "A listed policy does not prove the workload received it or can use the intended path.", "explain": "Verify effective behavior with a representative identity."},
+        {"label": "Test the intended read and a neighboring-path denial, then record the safe result and role path.", "verdict": "best", "outcome": "Both outcomes verify required access and the boundary around it.", "explain": "Keep tokens and secret values out of the evidence record."},
+        {"label": "Add the policy directly to a long-lived operator token for the workload.", "verdict": "avoid", "outcome": "The workaround breaks the workload's intended authentication and policy lifecycle.", "explain": "Correct the method role mapping and validate a fresh workload login."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the method's default path.** A custom mount must be reflected in client login URLs and CLI `-path` values.
 - **Enabling a method without configuring its trust source.** Mount creation and backend setup are separate operations.
 - **Copying settings from a different auth method.** Consult the selected backend's API reference for field names and behavior.
 - **Leaving workload roles broad.** Restrict service account, namespace, issuer, or directory groups as the method supports.
 - **Disabling a mount as a quick diagnostic.** Disablement removes configuration and logs out its authenticated users.
 - **Treating a successful configuration write as a tested login.** Authenticate with the intended principal and check both allowed and denied outcomes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how an auth method is mounted and addressed.
 - Distinguish system mount configuration from method-specific configuration and role mapping.
 - Choose CLI, API, or UI operations for enabling and configuring a backend.
 - Recognize that custom mount paths affect later login requests.
 - Verify both intended authentication and the returned token's access scope.
+:::
 
 ## Summary
 

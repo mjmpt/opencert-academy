@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional logistics company has three engineers maintaining the same production network. Each laptop currently has a local `terraform.tfstate`, so plans differ depending on who last applied a change. The platform team has an approved S3 bucket and wants a single state object, protected against simultaneous writes and recoverable after an accidental overwrite. You must configure the root module and define the operational checks that make the shared location safe.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,26 @@ Before enabling automation, test the permissions with the intended service ident
 
 The team records the bucket, key, workspace, owning group, and recovery contact in its runbook. It excludes credentials and state contents. A backend location change is a state migration, not a routine string refactor.
 
-## Common pitfalls
+:::predict Two engineers plan the same root from separate local state files. One plan proposes creating a subnet that the other engineer created yesterday. The approved S3 bucket has versioning enabled, but the backend configuration omits state locking. Is versioning enough to make concurrent operations safe?
+No. Versioning gives the team recovery history for object versions, but it does not serialize concurrent Terraform state operations. Separate local state copies explain why each plan has a different view, and the missing lock configuration leaves simultaneous writes uncontrolled. Move the root to the shared backend through the documented initialization workflow, enable the S3 backend lock file option, and verify that the team uses the same backend configuration. Keep bucket versioning for recovery, and restrict bucket access because state can contain sensitive attributes. Before apply, compare the state lineage and reviewed plan against the authoritative shared state. The subnet proposal is a warning that one state copy is stale, not evidence that the subnet should be recreated.
+:::
 
+:::warning Common pitfalls
 - **Assuming remote storage automatically prevents races.** Check the backend's locking support and explicitly enable the feature when required.
 - **Sharing one object across unrelated roots.** Give each independently managed root a deliberate state key or workspace design.
 - **Putting access keys in the backend block.** Use the approved credential chain and a scoped identity instead.
 - **Treating a workspace as an access boundary.** Confirm the backend's path model and cloud policy. A name alone does not grant or restrict permissions.
 - **Using `-lock=false` to clear a blockage.** Identify active runs and follow the lock recovery process before attempting another operation.
 - **Assuming state is safe because outputs are hidden.** Restrict state access and use the backend's storage protections because state can contain sensitive attributes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the purpose of a backend and distinguish it from a provider.
 - Recognize the one-backend-per-configuration constraint and the static nature of backend arguments.
 - Explain why shared state requires controlled access and writer coordination.
 - Configure an S3 state object with a clear key and enabled lockfile.
 - Pair remote state with recovery controls such as bucket versioning.
+:::
 
 ## Summary
 

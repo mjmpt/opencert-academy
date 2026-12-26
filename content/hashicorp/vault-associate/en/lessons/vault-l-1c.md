@@ -24,9 +24,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An internal audit finds that a deployment runner and its operator both use a shared username and password to reach Vault. When the employee changes teams, the service owner cannot tell whether the job still depends on that password. The remediation must preserve user accountability while allowing the workload to run unattended.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,30 @@ The command configures the role, but the team must separately provision its logi
 
 The runbook includes a user departure procedure and a workload retirement procedure. The first follows the human identity's owner and checks existing Vault access. The second disables or rotates the workload evidence, checks issued tokens, and confirms the retired job cannot authenticate again. Clear ownership makes an urgent revocation actionable instead of an investigation into who created the credential.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A departing operator is disabled in the identity provider, but an unattended runner continues to authenticate with its own workload role. The two identities should have independent lifecycles. Verify that the operator's OIDC login is denied and that the runner's intended workload login still succeeds with only `release-read`. Then separately test the runner retirement procedure by disabling its role or evidence in a test environment and confirming new login is rejected. Review issued-token handling because disabling a login path and revoking already issued tokens are separate controls. Record the identity owner and revocation boundary without placing passwords, JWTs, SecretIDs, or tokens in the handoff.
+
+:::predict The operator is disabled, but the release runner should continue working independently. What two outcomes verify lifecycle separation?
+Confirm the operator's OIDC login is denied while the runner's separate role can still obtain only its intended policy. Separately test runner retirement and review issued-token revocation. Disabling one authentication path does not automatically revoke every token already issued.
+:::
+
+:::warning Common pitfalls
 - Sharing a token between an employee and a job. Activity and revocation become ambiguous.
 - Using a person's password in unattended automation. Human lifecycle events can interrupt the service.
 - Assuming a machine identity needs no rotation because no person owns it. A workload credential can be copied or exposed.
 - Treating identity aliases as permissions. Authorization still depends on token policies.
 - Disabling only the upstream account and ignoring issued tokens. Review the token lifecycle as part of offboarding.
 - Using one generic workload identity for unrelated services. Preserve attribution with distinct roles or constraints.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish user sign-in from workload authentication by interaction and evidence.
 - Explain how separate identities improve attribution and independent revocation.
 - Recognize that both types of login produce Vault tokens.
 - Separate identity correlation from authorization policy.
 - Include issued-token review in a lifecycle or incident response.
+:::
 
 ## Summary
 

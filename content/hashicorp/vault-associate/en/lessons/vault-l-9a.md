@@ -40,9 +40,9 @@ sources:
   - The template stanza configures the Vault Agent for rendering secrets
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional billing service runs on a virtual machine and needs a database password that changes on a schedule. Its application team currently reads a long-lived Vault token from a shared file, then writes credentials into a deployment script. During an incident, the token was copied into a support bundle. The platform team proposes a local Vault Agent that authenticates as the workload, renders only the required fields into a protected runtime file, and lets the application read that file.
+:::
 
 ## What you need to know
 
@@ -139,22 +139,60 @@ First, the host service manager launches Agent with the intended configuration a
 
 Review the complete path, rather than only the HCL syntax. Confirm TLS validation and name resolution, the auth mount path, role binding, least-privilege policy, network reachability, sink directory ownership, template destination permissions, and application reload behavior. A successful Agent startup is not proof that the application can use the database or safely refresh a connection pool. Validate those outcomes in a non-production environment with representative renewal and failure cases.
 
-## Common pitfalls
+### Worked diagnostic: Agent authenticates but the application reads stale output
 
+Vault Agent logs show successful auto-authentication, and the token sink is present with restrictive permissions. The application still reports that it uses an expired database credential. The template destination's modification time has not changed since the previous lease cycle, and the Agent log records a template render error for the configured secret path. Separate the stages: authentication and sink creation succeeded, but template retrieval or rendering may not have. Check the configured path, the token's effective policy, the documented response fields, and the destination directory permissions without printing secret values. Then determine whether Agent refreshed the file and whether the application reloads it. A file update and a process adopting the new value are distinct checks. Avoid widening policy or exposing rendered contents as a shortcut; capture status and error category only.
+
+:::predict Agent authentication succeeds, but its template destination is unchanged and the log reports a render error for the configured path. Which checks distinguish the likely fault from an application reload problem?
+First verify the configured secret path, the token's effective read permission, response field names, and destination write access using redacted evidence. Then check whether the file timestamp/content version advanced and whether the application reloads changed files. Authentication success alone does not prove template retrieval, rendering, or adoption.
+:::
+
+
+```oca-lab
+{
+  "id": "vault-l-9a-trace-agent-template-refresh",
+  "type": "branch",
+  "title": "Trace an Agent template refresh safely",
+  "prompt": "Separate authentication, template rendering, and application adoption using redacted evidence.",
+  "trademark": "Illustrative Vault access administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Agent auto-auth succeeded and the sink file exists. The template destination is unchanged, with a render error naming the configured secret path. What should be checked first?",
+      "choices": [
+        {"label": "Print the rendered file and token into the incident log to see what was returned.", "verdict": "avoid", "outcome": "The log would expose credentials and still would not isolate the configuration layer safely.", "explain": "Use redacted status, path, policy, and error evidence."},
+        {"label": "Check the configured path, token's effective read permission, documented response fields, and destination write access without revealing values.", "verdict": "best", "outcome": "These checks distinguish retrieval or rendering faults from successful authentication.", "explain": "A token sink does not prove a template read succeeded.", "next": "second"},
+        {"label": "Grant the Agent token broad access to every secret path and restart the application.", "verdict": "avoid", "outcome": "Broad access increases exposure and does not address a possible path or template mismatch.", "explain": "Identify the failing stage before a least-privilege correction."}
+      ]
+    },
+    "second": {
+      "prompt": "The path and policy are correct, the destination updates, but the application continues using the old credential. What should the service team verify?",
+      "choices": [
+        {"label": "Check the application's documented reload or connection-pool behavior and validate adoption in a controlled environment.", "verdict": "best", "outcome": "This tests the remaining handoff from rendered file to running process.", "explain": "Agent can update output without forcing every application to reload it."},
+        {"label": "Assume any file timestamp change proves the database connection pool adopted the new value.", "verdict": "avoid", "outcome": "The process may retain old in-memory configuration.", "explain": "Verify the application's own reload and health behavior."},
+        {"label": "Copy the new file into a ticket and ask the application team to compare values.", "verdict": "avoid", "outcome": "The ticket would disclose secret-bearing output.", "explain": "Compare redacted versions or generation metadata instead."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating auto-auth as authorization. The login method establishes identity; policies attached to the resulting token still govern access.
 - Treating a sink as secret protection. A token file is sensitive and requires restrictive ownership, permissions, and lifecycle handling.
 - Assuming every token renews forever. Revocation, expiry, use limits, or wrapped-token behavior can require a new login or client action.
 - Assuming caching guarantees offline service. Cacheability and freshness depend on the request type, lease, and configuration.
 - Rendering a file without planning application reload. Agent can update output, but the application may keep old values in memory or in a connection pool.
 - Putting secrets in environment variables without reviewing local exposure. Privileged process inspection and diagnostics can expose them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the auto-auth method from the token sink and identify the role of each.
 - Recognize Agent functions: authentication, token and lease management, eligible caching, templates, and process supervision.
 - Match template rendering to file delivery and supervisor mode to environment delivery for a child process.
 - Separate Agent capabilities from Vault server authorization and from the related Vault Proxy tool.
 - Evaluate token, lease, file, and application refresh behavior instead of assuming credentials remain valid indefinitely.
+:::
 
 ## Summary
 

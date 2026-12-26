@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll service needs one database configuration value during startup, while an operator needs to inspect a Transit key's metadata during an incident review. The team wants a repeatable rule for choosing the CLI, UI, or API, and for distinguishing a returned secret from a value that the engine itself stores.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,28 @@ When a dynamic database credential is requested, capture its lease ID securely a
 
 A practical access review should trace the whole request. Identify the authentication method that produced the client token, inspect the token's attached policies, and compare the requested path with the mounted engine. Then decide whether the action needs `read`, `update`, or another capability. A successful login proves only that Vault issued a token. It does not prove that the token can read a particular secret. Similarly, a policy stanza that looks correct can still refer to the wrong mount or namespace. Reproduce the request with the service identity and a harmless test value, then record the request path and result without retaining sensitive response fields. This process keeps troubleshooting focused on routing and authorization rather than widening access speculatively.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The payroll service's CLI helper reads `payroll-kv` successfully, but the raw API client receives 403 on `/v1/payroll-kv/metadata/benefits`. The service only needs the current value at startup. Compare the request method and path with the KV v2 data route, then inspect the service token's effective capability on that route. Do not grant metadata listing or read access merely because a different endpoint failed. If the application does not need version history, keep its policy focused on the data read. Test the exact request with a harmless value and the service identity, and record the path and result without retaining plaintext. The CLI helper and raw API call are different routes even when they refer to the same human-facing secret name.
+
+:::predict The CLI helper reads the current value, but the raw API request to `/v1/payroll-kv/metadata/benefits` gets 403 and the service only needs startup data. What should be checked before changing the policy?
+Confirm the raw request's method and path, then check the service token's capability on `/v1/payroll-kv/data/benefits`, the KV v2 data route. If that is the required operation, preserve the narrow data-read policy and correct the client route; do not add metadata access for an unused history operation.
+:::
+
+:::warning Common pitfalls
 - Omitting `data/` from a raw KV v2 API policy or request. Match the path to the engine version.
 - Assuming all engine reads are passive. A database credential read can create a new lease.
 - Treating Transit ciphertext as a secret stored in Vault. The application or its storage layer retains the result.
 - Using a broad human token to test an application's access. Test with the intended identity.
 - Printing returned secret values in CI logs or shell transcripts. Limit output and protect the execution environment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish CLI convenience paths from raw API paths.
 - Recognize that UI, CLI, and API requests are all subject to policy and namespace.
 - Compare KV retrieval, dynamic credential issuance, and Transit operations.
 - Identify where KV v2 data and metadata endpoints differ.
+:::
 
 ## Summary
 

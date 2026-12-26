@@ -32,9 +32,9 @@ status: draft
 id: tfadv-l-017
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software company operates separate application nodes for billing, records, and reporting. The infrastructure team currently creates three nearly identical virtual machines with `count`, but a change in list order shifted an index and proposed replacing the wrong node. The team needs addresses that follow each service role through additions and removals.
+:::
 
 ## What you need to know
 
@@ -111,21 +111,33 @@ Consider a proposed refactor from `count` to `for_each`. First inventory current
 
 After planning, compare the proposed add, change, move, and destroy actions with the ticket. Ensure an added key does not accidentally use a key that was recently removed for a different real object. Keep naming conventions stable across environments, but include environment in the map key only when it represents a distinct instance identity within the same state.
 
-## Common pitfalls
+### Change ticket: map keys preserve fleet identity
 
+A fleet module currently creates three workers with `count`. The request removes the middle worker and adds a replacement with a different role. The proposed plan destroys the instance at index 1 and changes the instance at index 2 to take the old index 1 position. The service owner fears that the whole fleet will be replaced. The plan shows only index-based address shifts and one requested removal, not a replacement of every instance. Still, the address model makes it difficult to express the requested intent because the positions do not describe the workers.
+
+The team changes the configuration to a map keyed by stable roles: `api-a`, `api-b`, and `batch-a`. Each value contains the worker settings. The plan is reviewed for address movement before apply. With stable keys, removing `api-b` targets that address while `api-a` and `batch-a` retain their identities. The team checks that the `for_each` collection is known before remote operations, because Terraform must know the instance keys while planning. A key derived from an attribute that is only known after resource creation would not provide that plan-time identity.
+
+Use `count` for nearly identical instances where their index is an acceptable identity. Use `for_each` when each instance has a meaningful stable key or distinct settings. The choice affects state addresses, so moving from one model to another deserves a deliberate migration plan and review. Do not infer identity from display order or sort behavior when a role name is available. Before applying, read each planned address and action against the service inventory. This evidence catches a mismatch between the intended worker and the object Terraform associates with an address.
+
+:::predict The worker plan shifts index addresses after removing one middle entry, but the request names workers by role and requires the others to retain identity. Which model fits the request?
+Use `for_each` over a map keyed by stable role names, with each key known during planning. Then verify that only the removed role is destroyed and the other role addresses remain. Those planned addresses directly test the request's identity requirement.
+:::
+
+:::warning Common pitfalls
 - **Using a list of role names with `count`.** Inserting one item can shift indexes. Use a map keyed by stable roles when identity matters.
 - **Passing a list directly to `for_each`.** Convert string collections explicitly with `toset`, or use a map when values differ.
 - **Deriving keys from newly created remote IDs.** Those IDs are unknown before apply. Keep keys in known configuration data.
 - **Renaming a key casually.** Terraform sees a new address. Review a state move and confirm the plan has no unexpected replacement.
 - **Putting sensitive data in a key.** Instance addresses are visible. Iterate over non-sensitive names and read secrets separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose `for_each` for distinct instances with meaningful stable identities.
 - Recognize `each.key` and `each.value` and the keyed resource address form.
 - Identify when values are not known early enough for planning.
 - Compare index-based `count` addresses with key-based `for_each` addresses.
 - Evaluate a refactor as a state-address change that needs an explicit plan review.
+:::
 
 ## Summary
 
@@ -135,3 +147,51 @@ After planning, compare the proposed add, change, move, and destroy actions with
 - A key rename changes the resource address and may require a deliberate state move.
 - Sensitive values must not be used as instance keys.
 - Review addresses and planned actions before applying collection changes.
+
+```oca-lab
+{
+  "id": "terraform-advanced-017-fleet-identity-branch",
+  "type": "branch",
+  "title": "Preserve worker identity in the plan",
+  "prompt": "Read the worker addresses and request before deciding.",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "The request removes one worker by role. A count-based plan shifts index addresses for the remaining workers. What should the team do?",
+      "choices": [
+        {
+          "label": "Model workers with for_each using stable role keys known during planning, then inspect address actions.",
+          "next": "review",
+          "verdict": "best",
+          "outcome": "Configuration identity matches service identity",
+          "explain": "Stable role keys keep the surviving worker addresses tied to their roles instead of list positions."
+        },
+        {
+          "label": "Keep count and reorder the list until the plan appears smaller.",
+          "verdict": "avoid",
+          "outcome": "Index identity remains fragile",
+          "explain": "Reordering can change which object an index represents. It does not give the requested workers stable identity."
+        }
+      ]
+    },
+    "review": {
+      "prompt": "The for_each plan destroys only api-b and retains api-a and batch-a. What should authorize the next step?",
+      "choices": [
+        {
+          "label": "Proceed because for_each always prevents replacement.",
+          "verdict": "avoid",
+          "outcome": "The plan's actual actions go unreviewed",
+          "explain": "for_each does not guarantee a safe change. Keys, value changes, and planned actions still require review."
+        },
+        {
+          "label": "Compare each address and action with the approved role inventory and confirm all keys are known before planning.",
+          "verdict": "best",
+          "outcome": "The plan is checked against the requested fleet",
+          "explain": "The actions now match the removal request, and known keys establish stable addresses during planning."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```

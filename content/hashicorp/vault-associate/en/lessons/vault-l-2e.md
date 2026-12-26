@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team receives approval to add a read policy for a deployment controller. The change must be reproducible, and the on-call operator needs to distinguish a saved policy from one that the controller actually uses. The team compares the CLI, UI, and HTTP API as authoring paths to the same ACL policy store.
+:::
 
 ## What you need to know
 
@@ -105,22 +105,30 @@ A rollback also needs a defined boundary. Restoring a previous file can restore 
 | UI | Interactive administration | Reopened saved policy and approved change reference | Browser edits may be difficult to reproduce |
 | HTTP API | Controlled provisioning automation | Request revision and server read-back | Credential leakage or wrong namespace |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The policy file is correct locally, but the controller still cannot read the deployment credential after rollout. Read the stored policy back from the target Vault namespace and compare it with the approved artifact. Then confirm the controller's auth role actually assigns that policy and obtain a fresh representative token for capability checks. A saved ACL is not effective access until assigned to the identity, and an older issued token may retain its previous policy set. Verify the approved positive read and a sibling denial without exposing authorization headers. Do not delete the old policy until the replacement attachment and application behavior are confirmed.
+
+:::predict The local policy file is correct, but the controller still lacks access after rollout. What three layers should be checked before retiring the old policy?
+Compare the server read-back with the approved file, confirm the auth role assigns the policy in the intended namespace, and test a fresh representative token's capabilities and safe request. Publication, assignment, and effective behavior are separate states; retain the old policy until the replacement works.
+:::
+
+:::warning Common pitfalls
 - **Treating a write as a merge.** A named policy write replaces its document, so review the entire resulting file.
 - **Assuming policy creation assigns it.** Check the auth role or identity that supplies the policy name.
 - **Checking only the command response.** Read back the policy and test with a representative client token.
 - **Editing a shared name casually.** Identify all consumers because one edit changes authorization for each.
 - **Using the administrator identity for a workload test.** Authenticate through the same method the application uses.
 - **Leaving secrets in shell history or API logs.** Use protected credentials and redact request headers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a suitable interface for interactive, repeatable, or automated policy authoring.
 - Use policy write and read operations to publish and inspect a named ACL policy.
 - Distinguish storing policy text from attaching a policy to an identity.
 - Explain why editing an existing name can affect multiple token holders.
 - Verify the policy document and the client’s effective access independently.
+:::
 
 ## Summary
 

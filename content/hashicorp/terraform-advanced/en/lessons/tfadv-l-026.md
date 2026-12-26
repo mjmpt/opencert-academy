@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company is moving a production Terraform root from a build server's local disk to an approved remote backend. The server has applied changes for two years, and the state maps critical database and network objects. A first attempt to edit the backend block caused `terraform init` to request a migration decision. The change manager needs a safe sequence that preserves the state history, stops concurrent writers, and provides evidence that the new location is authoritative.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,26 @@ If the run instead targeted a new, empty destination that already contains the c
 
 After the reviewed plan matches expectations, the change manager records the destination path and recovery procedure, then resumes automation. The platform group removes temporary migration access according to its access review. The previous state copy is retained or disposed of under the organization's data policy. This sequence gives the team a clear point to stop if the state identity is wrong.
 
-## Common pitfalls
+:::predict During a backend migration, the old local state lists 42 managed objects and the destination backend shows no state. A teammate ran initialization with reconfiguration on their workstation and now sees a plan proposing many creations. Another person says the migration is complete because initialization succeeded. Which evidence is more important?
+The empty destination and creation-heavy plan show that the authoritative state has not been established there. Successful initialization alone confirms backend setup, not that the existing state was copied. Reconfiguration changes which backend a working directory uses; it is not evidence of state migration. Stop all writers, preserve the old state and its backup, then repeat initialization with the explicit state migration path and review the prompts and result. Confirm the destination state contains the expected resource addresses before planning again. A plan that proposes recreating 42 known objects is a stop signal. Do not apply it to make the destination look populated, because that can create duplicates or disturb existing infrastructure.
+:::
 
+:::warning Common pitfalls
 - **Choosing a migration option from the prompt without checking intent.** Decide whether state must move or whether the working directory should only be reconnected.
 - **Migrating while a scheduled apply is running.** Pause writers and verify that no operation is active before changing the backend.
 - **Reconfiguring to an empty destination and assuming state moved.** Confirm the destination's resource mappings before planning.
 - **Applying a large plan after the move.** Treat unexpected creates and deletes as evidence of a wrong state selection, then investigate.
 - **Assuming provider login proves backend access.** Test the backend identity and its specific read, write, and lock permissions.
 - **Removing a lock because it looks old.** Identify and stop its owner through the run system before using the documented stale-lock process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why a backend change requires a deliberate initialization action.
 - Select `-migrate-state` when moving existing state and `-reconfigure` when intentionally reconnecting without migration.
 - Identify the risks of concurrent operations and an incorrect destination state.
 - Diagnose authentication and storage permission failures separately from provider failures.
 - Use a post-migration plan as validation and stop when it indicates a different or empty state.
+:::
 
 ## Summary
 

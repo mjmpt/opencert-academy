@@ -29,9 +29,9 @@ review:
     date: ''
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A case-management service stores encrypted customer identifiers in PostgreSQL. The security review rejects key material in container images, but the service must continue storing records in its existing schema. The team considers Transit and must show how encryption, decryption, authorization, rotation, and database recovery fit together.
+:::
 
 ## What you need to know
 
@@ -76,22 +76,30 @@ For rotation, create a test value before rotating the key, then create another v
 
 For disaster recovery, restore a test database snapshot and establish its application identity against the recovery Vault cluster. Verify access to the named key and all required versions, then decrypt a canary record. A missing key, missing version, wrong mount path, or denied policy should stop recovery rather than produce empty or corrupted data. Document the order of recovery actions and who can approve any key lifecycle change.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A database restore succeeds, but the service cannot decrypt one canary row in the recovery environment. Compare the row's recorded Transit mount and key name with the recovery cluster, then inspect key metadata and the required historical version availability. Confirm the application identity has the specific decrypt capability and that the client sends the stored ciphertext in the expected API format. Do not replace the row with an empty value or log plaintext as a workaround. Stop recovery when key or policy evidence is missing, and involve the key owner before changing retention or version settings. Record the non-sensitive row identifier and failure class only.
+
+:::predict A restored database canary fails to decrypt in the recovery cluster. Which dependencies should be checked before changing the stored record?
+Verify the recorded mount/key name, recovery key metadata and required version, caller's decrypt capability, and request encoding. Missing key/version or denied policy should stop recovery. Preserve the row and avoid logging plaintext or substituting an empty value.
+:::
+
+:::warning Common pitfalls
 - Treating Transit as encrypted database storage. The application stores ciphertext and maintains the record relationship.
 - Assuming centralized keys eliminate plaintext exposure. Plaintext still exists in caller processes and API exchanges.
 - Allowing every encrypting service to decrypt. Separate permissions where duties and data sensitivity justify it.
 - Expecting rotation to rewrite old ciphertext. Plan and test an application migration when required.
 - Removing old key versions before checking backups and retained records. Validate recovery dependencies first.
 - Logging request or response bodies to debug an API problem. Keep payloads out of logs, traces, and tickets.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify when Transit fits an application that needs cryptographic operations while retaining its own data store.
 - Distinguish key custody from application data ownership and authorization.
 - Explain why rotation does not itself re-encrypt existing records.
 - Recognize the dependency on Vault for authorized cryptographic requests.
 - Include key versions and policy access in a recovery scenario.
+:::
 
 ## Summary
 

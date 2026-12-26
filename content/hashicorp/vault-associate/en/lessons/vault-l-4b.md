@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A reporting service is running longer than planned during quarter close. Its database credential remains valid for 12 minutes, and the lease response marks it renewable. The operator must decide whether to renew the existing lease, replace the credential, or let it expire based on the workload and policy.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,95 @@ If the reporting job completes early, revoke the lease rather than renewing it t
 | Replace | Fresh credential or nonrenewable lease required | New secret instance is issued |
 | Revoke | Consumer no longer needs the secret | Lease is invalidated and cleanup is requested |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: the lease is nonrenewable near expiry
+
+A reporting job needs its database credential for another 25 minutes. The stored lease metadata shows 12 minutes remaining and `renewable: false`. The job’s Vault token is still valid, so authentication to Vault is not the limiting factor. Repeating renewal will not convert this lease into a renewable one. The service owner must choose between an approved replacement and stopping the job before the credential expires.
+
+Check the exact lease ID, owner, current duration, renewable flag, job checkpoint, and the token’s remaining validity. Keep the database password out of the record. If the job can safely accept a replacement, request a new credential through the authorized role, test it with a harmless connection, switch the client, and verify the new lease metadata. Only after the service uses the replacement should the old lease be revoked. If the job cannot switch safely within the remaining interval, stop or checkpoint it according to the service runbook and coordinate a later restart. Do not broadly renew every credential under the role or suppress the denial.
+
+Record whether the failure was a nonrenewable lease, an expired caller token, an authorization denial, or Vault unavailability; those require different owner actions. Schedule future renewal based on returned duration and leave margin for bounded retries. The response to a renewal request should update the next schedule, but a successful renewal extends the lease and does not change the secret contents.
+:::predict Evidence: the reporting job needs 25 more minutes, its lease has 12 minutes left and `renewable: false`, while its Vault token is valid. What is the safe next step?
+Do not retry renewal. If the owner can switch safely, issue and verify a replacement, switch the client, then revoke the old lease; otherwise stop or checkpoint by the service runbook before expiry.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-4b-nonrenewable-lease-recovery",
+  "type": "branch",
+  "title": "Choose a recovery for a nonrenewable lease",
+  "prompt": "Use lease and token metadata to distinguish renewal from replacement.",
+  "start": "lease",
+  "nodes": {
+    "lease": {
+      "prompt": "A job needs 25 more minutes. Its lease has 12 minutes left and `renewable: false`; the Vault token is valid. What should happen?",
+      "choices": [
+        {
+          "label": "Retry the same renewal request repeatedly until the lease extends.",
+          "verdict": "avoid",
+          "outcome": "The lease’s nonrenewable property does not change through repeated attempts.",
+          "explain": "Separate a nonrenewable lease from authentication or connectivity failures."
+        },
+        {
+          "label": "Revoke the lease immediately before confirming whether the job can switch or stop.",
+          "verdict": "avoid",
+          "outcome": "The action may interrupt an active job without a recovery plan.",
+          "explain": "Coordinate replacement or a safe stop unless incident containment requires immediate revocation."
+        },
+        {
+          "label": "Have the owner choose a safe replacement path or checkpoint/stop path before the lease expires.",
+          "verdict": "best",
+          "outcome": "The service does not depend on an impossible renewal operation.",
+          "explain": "Use the remaining interval to coordinate an authorized, verified action.",
+          "next": "replace"
+        }
+      ]
+    },
+    "replace": {
+      "prompt": "The owner can switch to a new credential. What sequence should be verified?",
+      "choices": [
+        {
+          "label": "Issue through the authorized role, test safely, switch the client, then revoke the exact old lease ID.",
+          "verdict": "best",
+          "outcome": "The service confirms the replacement before old access is removed.",
+          "explain": "Record new lease metadata and avoid logging either credential value."
+        },
+        {
+          "label": "Revoke every lease under the reporting role, then issue one replacement.",
+          "verdict": "avoid",
+          "outcome": "Other consumers may lose active credentials.",
+          "explain": "Use the exact old lease ID for an individual cleanup."
+        },
+        {
+          "label": "Renew the old lease after switching so both credentials remain valid indefinitely.",
+          "verdict": "avoid",
+          "outcome": "Renewal is unsupported and creates unnecessary overlap.",
+          "explain": "End the old lease after verifying the new credential works."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming the increment is guaranteed.** Use the duration returned by Vault.
 - **Waiting until expiry.** Schedule with recovery margin and bounded retries.
 - **Using renewal as rotation.** Renewal does not change the secret contents.
 - **Renewing a completed job's credential.** Revoke it when use ends.
 - **Ignoring token expiry.** The caller must still authenticate to Vault to renew the secret lease.
 - **Retrying a permanent denial.** Decide on replacement or shutdown instead of looping.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine whether continued use justifies renewal.
 - Interpret the renewable flag and response duration.
 - Distinguish secret lease renewal from token renewal.
 - Know that requested increments may not be granted.
 - Select replacement or revocation when renewal is unsuitable.
+:::
 
 ## Summary
 

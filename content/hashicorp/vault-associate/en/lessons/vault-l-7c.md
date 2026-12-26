@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release engineer runs Vault CLI commands from a laptop, a build runner, and a production support container. Each environment points to a different Vault address, and one runner silently uses a token left in its environment. A support ticket shows a certificate error because the container lacks the organization’s CA bundle. The platform owner needs a repeatable way to configure the client without confusing client settings with server configuration.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,30 @@ For a server whose Raft data path appears unexpected, compare the storage stanza
 
 After troubleshooting, clean up temporary settings and credentials using the approved credential workflow. Close the shell if it was dedicated to a sensitive task. Update the runbook with non-secret observations: Vault endpoint, CA bundle version, namespace, process manager, and the setting precedence that explained the behavior. Never include a raw token or private CA key in the ticket.
 
-## Common pitfalls
+### Worked diagnostic: the shell and service target different clusters
 
+A support engineer runs `vault status` and sees the staging cluster, but the Vault service on the same host reports a Raft path associated with production. The command transcript shows `VAULT_ADDR` in the shell; the service unit uses a separate environment file with `VAULT_RAFT_PATH`. These are different processes and settings. Confirm the command's explicit address flags and shell environment for the CLI, then inspect the service manager's effective environment through the approved administrative method. Record only non-sensitive target and path evidence. Do not copy the CLI token into the service environment or move a live Raft directory to make the two values match. Correct the setting in the owning scope through review, then verify the CLI target and service configuration independently.
+
+:::predict `vault status` in a shell points to staging, while the local Vault service reads a Raft path configured by its service environment. What should be verified before changing either setting?
+Check the CLI's explicit address flag and shell variables separately from the service unit's effective environment and documented Raft override. The values belong to different processes and need not match. Confirm both intended targets without exposing tokens or moving live data.
+:::
+
+:::warning Common pitfalls
 - **Assuming a shell export configures the server service.** It affects child processes of that shell. Inspect the service manager’s environment separately.
 - **Using `VAULT_SKIP_VERIFY` to fix a certificate mismatch.** That bypasses verification. Repair the CA trust or certificate name.
 - **Leaving `VAULT_TOKEN` in a shared runner.** Inherited processes may reuse it. Scope credentials to a job and use the approved short-lived method.
 - **Assuming `VAULT_ADDR` grants access.** It selects a target. Authentication and policy authorization remain separate.
 - **Treating a namespace as an access policy.** Namespace selection changes request context, not the identity’s capabilities.
 - **Generalizing configuration precedence.** Follow the exact setting documentation and distinguish a CLI flag from server configuration overrides.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of common CLI environment variables such as `VAULT_ADDR` and `VAULT_TOKEN`.
 - Explain how CA configuration affects certificate verification and why skipping verification is unsafe as a normal fix.
 - Distinguish client process variables from server process configuration.
 - Recognize that documented environment inputs can override matching configuration-file values.
 - Keep endpoint selection, authentication, namespace, and policy authorization distinct.
+:::
 
 ## Summary
 

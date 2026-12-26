@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A monitoring workflow must inspect token metadata and revoke a credential after an alert, but its operator must avoid collecting raw token values. Accessors provide a management handle with deliberately limited powers.
+:::
 
 ## What you need to know
 
@@ -89,19 +89,33 @@ Record the accessor owner, environment, lookup outcome, and revocation result un
 | Token value | Yes, as bearer credential | Avoid exposing it |
 | Accessor | No | Lookup or revoke where authorized |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: an accessor maps to a different environment
+
+An alert for a production worker includes an accessor value, but the controlled inventory maps that accessor to a staging report service. The alert's workload identifier and the inventory owner do not match. The accessor could still identify a real token, but the mapping is not enough to justify revoking it. A mistaken accessor action can interrupt a separate workload even though no bearer value was exposed.
+
+Pause revocation and preserve the alert ID, accessor, inventory version, environment, owner fields, and permitted token metadata. Use the authorized management identity to perform the documented accessor lookup in a controlled environment and compare nonsecret metadata with the service owner and Vault audit events. Do not send the accessor as an application Authorization credential or place a token value in the ticket. If lookup confirms staging ownership, update the alert mapping and notify the production responder that the target remains unresolved. If the inventory is stale, reconcile it through the ownership process before taking an action. For an immediate exposure concern, escalate to the incident lead with the mismatch and use the approved containment procedure.
+
+Once the target is unambiguous, document the reason and expected child-token impact before revocation. Afterward, use an authorized harmless check to confirm the intended credential is no longer usable and attach the audit event reference. Update the inventory with the new state and owner. Keep lookup evidence and revocation evidence distinct: metadata is a point-in-time view, while a revoke is a disruptive state change.
+:::predict Evidence: a production alert’s accessor maps to a staging owner, and workload identifiers disagree. What should happen before any revoke?
+Pause the action. Verify the accessor through authorized metadata lookup and audit evidence, resolve environment ownership, and escalate the mismatch if containment is urgent. Revoke only after the target is confirmed.
+:::
+
+:::warning Common pitfalls
 - Treating an accessor as a bearer token. Use it only for supported management operations.
 - Storing accessors beside raw token values. Keep the inventory separate.
 - Revoking before confirming owner and environment. Map the identifier first.
 - Ignoring child-token impact when revoking a parent.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what an accessor identifies and what it cannot do.
 - Select accessor lookup or revocation for a management task.
 - Protect accessor inventories and confirm target ownership.
 - Consider the effect on child tokens.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company is replacing a failed node in a noncritical cluster while also reconciling a console edit made during an incident. The operations ticket calls for one replacement and a separate review of the external edit. A junior operator suggests applying with a target address to make the output shorter. The change lead needs to choose options that express the actual intent without hiding related consequences.
+:::
 
 ## What you need to know
 
@@ -110,21 +110,25 @@ Record the observed throttling and the chosen value. A lower limit changes execu
 
 Targeting requires special care. If an incident requires a narrowly scoped recovery, the engineer may use `-target` after documenting why normal planning is unsuitable. They inspect dependency actions and then run a normal plan after recovery. If that follow-up shows deferred configuration changes, those changes receive their own review. A targeted apply should not become the recurring deployment method because it can leave declared configuration only partially realized.
 
-## Common pitfalls
+:::predict A plan includes a replacement that the operator added with a replace option, although the ticket asks only for a routine tag correction. What evidence should determine whether to continue?
+The ticket and the plan disagree. Verify the exact address, the reason replacement was requested, and whether the resource documentation says the changed field forces replacement. Do not apply solely because the option was supplied. Remove the unintended replacement request or obtain explicit approval for the replacement and its impact.
+:::
 
+:::warning Common pitfalls
 - **Treating `-target` as a routine way to shorten reviews.** It can omit unrelated configuration changes, so reserve it for exceptional recovery.
 - **Assuming refresh-only updates HCL.** It records observed remote values in state; configuration requires a separate edit.
 - **Using replacement to clear any difference.** Establish why the difference exists and inspect downtime and data consequences first.
 - **Disabling state locking to bypass a wait.** Coordinate with the lock holder and preserve single-writer behavior.
 - **Raising parallelism without evidence.** Higher concurrency can increase API pressure and throttling.
 - **Passing plan options alongside a saved plan.** Create a new plan when planning intent must change, then review that artifact.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate planning modes and planning options from execution controls.
 - Explain why resource targeting is exceptional and requires a later full plan.
 - Choose refresh-only when state should record an intentional external change.
 - Identify replacement, locking, and concurrency consequences before applying.
+:::
 
 ## Summary
 

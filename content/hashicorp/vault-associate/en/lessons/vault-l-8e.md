@@ -31,9 +31,9 @@ sources:
     - The storage stanza configures the storage backend, which represents the location for the durable storage of Vault's information.
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company is opening a second region and reviewing its secrets platform. One team proposes HCP Vault Dedicated because the infrastructure group has limited capacity to operate a consensus cluster. Another team needs a hardware security module, a nonstandard storage backend, and a tightly controlled upgrade schedule. The architecture board must compare hosted and self-managed Vault in terms of who runs the service, what control the customer retains, and what recovery obligations remain.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,30 @@ This record does not assert that every option is available. It states what the t
 
 Finally, assign operating tasks in a responsibility matrix. Name who approves policy changes, rotates administrative credentials, reviews audit logs, handles provider notices, schedules self-managed upgrades if applicable, and tests restores. A managed service can shift infrastructure tasks to the provider while leaving meaningful security and application duties with the customer. A self-managed service keeps more controls local while requiring more specialist time. The selection is complete only when the team can operate the chosen model through ordinary changes and a recovery event.
 
-## Common pitfalls
+### Worked diagnostic: a model comparison has an unresolved control requirement
 
+An architecture review favors a managed service for reduced infrastructure work, but the requirement list includes a specific change window, regional recovery, and a customer-visible key boundary. The selected tier's service material has not yet been checked for those capabilities. A self-managed proposal lists an external seal integration but has no named operator for restore testing or patching. Neither proposal has enough evidence for approval. Assign an owner to verify each requirement against current service or deployment documentation, then record the operational procedure and test evidence. Compare customer and provider responsibilities explicitly. Do not infer that a managed service supports every control, or that self-management automatically gives a team a tested recovery process.
+
+:::predict The managed proposal has not verified the required tier features, while the self-managed proposal names a seal integration but no owner for patching or restore tests. What should happen before selection?
+Keep both proposals unresolved until each requirement has documented capability evidence and an accountable operator. Verify the managed tier's documented controls and assign self-managed lifecycle and recovery owners, then test the relevant paths. Hosting preference alone does not establish support or operational readiness.
+:::
+
+:::warning Common pitfalls
 - Equating managed with zero customer responsibility. Identity, policies, secret engines, network access, and application integration still need owners.
 - Assuming HCP and self-managed feature lists are identical. Verify the chosen tier, edition, version, and current service documentation.
 - Treating flexibility as free. A custom self-managed topology increases the customer’s testing, patching, monitoring, and recovery work.
 - Assuming automatic upgrades follow an organization’s preferred maintenance window. Confirm the service’s documented controls and process.
 - Confusing availability with disaster recovery. Identify the failure domain, replication mode, restore path, and recovery objective separately.
 - Selecting a model before checking key custody or storage requirements. Record those requirements and confirm supported options first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that HCP Vault Dedicated is hosted Vault Enterprise operated by HashiCorp, while self-managed operators own their deployment lifecycle.
 - Compare service-managed upgrades and integrated storage with customer-controlled upgrades and backend selection.
 - Recognize that feature availability can depend on service tier, edition, version, and license.
 - Keep customer duties visible in either model, especially identity, policy, networking, audit, and application integration.
 - Compare recovery, key custody, and infrastructure control against concrete requirements instead of assuming one model is always superior.
+:::
 
 ## Summary
 

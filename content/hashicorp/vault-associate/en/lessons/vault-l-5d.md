@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team is moving a service from a shared KV mount to a team-owned path. The service stores a deployment endpoint and reads it during startup. The change ticket proposes disabling the old mount as soon as the new path exists. Before approving it, the Vault administrator must explain which engine receives each request, what the mount operation changes, and what data removal means.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,90 @@ For cutover, publish the new path in the service configuration and deploy to a s
 | Move an existing mount | Serve an engine at a new route | Client paths change and active leases are revoked |
 | Disable a mount | Remove its routes and stored engine data | Data loss and supported credential revocation |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The new `apps-prod/` KV v2 path returns the test value, but telemetry still shows supported clients requesting the old mount. A mount's existence does not migrate values or prove consumers have switched. Compare the old and new request counts, client configuration revisions, policy paths, and data-transfer verification. Keep the old mount active until owners confirm migration and supported clients are accounted for. Before any disable, review its destructive data and lease effects and the approved backup or migration record. Do not broaden the new policy across both mounts as a substitute for tracing stale callers.
+
+:::predict The new mount serves a test value, but telemetry shows clients still using the old path. What evidence is required before disabling the old mount?
+Compare client revisions and request telemetry for both paths, confirm data transfer and owner sign-off, and review the approved backup/migration record and destructive disable effects. A working new mount does not prove consumer cutover.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-5d-cut-over-a-kv-mount-wi",
+  "type": "branch",
+  "title": "Cut over a KV mount with evidence",
+  "prompt": "Verify clients and data before any destructive mount change.",
+  "trademark": "Illustrative Vault administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The new KV v2 mount returns a test value, but telemetry shows requests to the old mount. What is the next check?",
+      "choices": [
+        {
+          "label": "Compare client revisions, request telemetry, policy paths, and verified data transfer for both mounts.",
+          "verdict": "best",
+          "outcome": "The evidence tests actual consumer cutover rather than mount availability.",
+          "explain": "Keep old clients supported until owners confirm migration.",
+          "next": "second"
+        },
+        {
+          "label": "Disable the old mount now because the new test passed.",
+          "verdict": "avoid",
+          "outcome": "A test value does not prove all consumers moved; disable can delete data and revoke supported secrets.",
+          "explain": "Trace clients and migration evidence first."
+        },
+        {
+          "label": "Grant every service access to both mount prefixes indefinitely.",
+          "verdict": "avoid",
+          "outcome": "This broadens access and hides which clients remain stale.",
+          "explain": "Keep scoped access and identify old callers."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Owners confirm clients moved and data transfer is verified. What must be reviewed before disabling the old mount?",
+      "choices": [
+        {
+          "label": "Run disable first and create a backup if an outage appears.",
+          "verdict": "avoid",
+          "outcome": "This reverses safe sequencing and may destroy data before recovery is available.",
+          "explain": "Complete the approved backup or migration beforehand."
+        },
+        {
+          "label": "Delete the old policy only and assume the mount data is safe.",
+          "verdict": "avoid",
+          "outcome": "Policy removal does not perform the planned data transfer or explain mount lifecycle.",
+          "explain": "Validate mount and policy retirement as distinct steps."
+        },
+        {
+          "label": "Review destructive data and lease effects, approved backup/migration evidence, and rollback owner, then disable through change control.",
+          "verdict": "best",
+          "outcome": "The action follows documented recovery and lifecycle review.",
+          "explain": "Record the outcome without tokens or secret values."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a mount path as a display label.** Clients and policies call that prefix. Inventory references before changing it.
 - **Assuming enablement migrates values.** A new engine instance has its own data root. Plan and verify the transfer separately.
 - **Disabling to clean up an unused path too early.** Confirm consumers have stopped using it and preserve required data first.
 - **Using a broad policy to mask a route typo.** Verify the exact mount, endpoint, and operation before changing capabilities.
 - **Assuming all engines share KV behavior.** Read the engine API contract and document dependencies, lease behavior, and recovery.
 - **Forgetting case sensitivity.** Compare mount names exactly across client config, policies, and inventory.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose an engine by whether the workload stores values, generates credentials, or performs cryptographic operations.
 - Explain how a mount prefix routes a request and how the engine defines its endpoints.
 - Distinguish enabling, tuning, moving, and disabling by their effects on configuration, leases, and data.
 - Identify the policy and authentication layers separately from the mount itself.
 - Diagnose a failing call by checking route, capability, engine configuration, and external dependency.
+:::
 
 ## Summary
 

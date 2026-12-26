@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company is consolidating infrastructure for a primary region and a disaster recovery region. The root module currently has one cloud provider configuration, and a new resource must be created in the recovery region without changing existing resources. The team also wants a provider update to include only in a separate reviewed change, so region selection and dependency selection must be explicit.
+:::
 
 ## What you need to know
 
@@ -148,22 +148,32 @@ The team separates the region change from the provider upgrade. One pull request
 
 If the changes must be combined, identify whether plan differences come from new provider code, a changed configuration, or both. Keep the lock file diff and upgrade reason in the review. Do not copy a lock file from another root module.
 
-## Common pitfalls
+### Review a provider change with two aliases
 
+A production root uses one provider configuration for the primary region and an alias for a secondary region. A proposed provider upgrade coincides with a resource moving between those regions. The reviewer sees a diff and must distinguish a provider behavior change from an alias wiring mistake. They inspect each resource's `provider` association, the root provider blocks, and any provider configurations passed into child modules. They also compare the lock file and the exact version constraint change. If only resources using the secondary alias show unexpected changes, alias selection is stronger evidence than a global provider defect. If both aliases show the same schema-driven change, the upgrade becomes a more plausible cause.
+
+The change is split so the provider selection can be tested without also moving resources. The team initializes the branch, inspects the selected provider version, and runs a plan for each affected root. A module that declares its own provider requirements still depends on the caller to pass the intended configuration where required; the module call is reviewed alongside the child module's provider references. The acceptance record identifies the intended account and region for each alias and checks plan addresses against that map. The reviewer does not infer a provider's source from its local name alone. Source address, version constraint, and lock selection together identify the dependency. If the plan implies an object will be replaced, the team checks the provider's documented argument behavior and the remote object's intended location before approving that action.
+
+:::predict Only resources assigned to the secondary provider alias show a wrong-region plan after a refactor. The provider version and lock selection are unchanged. What should the reviewer inspect first?
+Inspect the secondary alias configuration and the provider mapping passed at the affected module call. The region-specific symptom and unchanged version selection point to wiring or alias configuration more strongly than an upgrade regression. Confirm the intended account and region for each resource, correct the mapping, and run a fresh plan. Do not accept replacement until the plan aligns with the approved region map.
+:::
+
+:::warning Common pitfalls
 - **Confusing local names with source addresses.** A local name is a configuration label. The source address identifies the provider package.
 - **Assuming the constraint automatically upgrades on every init.** A lock file preserves a selected version until requirements change or an intentional upgrade occurs.
 - **Using `-upgrade` as routine CI behavior.** It can change provider selections. Use it in a reviewed dependency update.
 - **Thinking an alias is a separate provider binary.** Aliases create additional configurations for one selected provider source.
 - **Forgetting to map an alias into a child module.** Pass the intended configuration explicitly through the module `providers` map.
 - **Changing a resource provider without inspecting the plan.** A different account or region can change the remote object that Terraform observes and manages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read a provider source address and distinguish it from a local provider name.
 - Explain how constraints and the lock file work together during initialization.
 - Select a provider alias for resources in a second region or account.
 - Identify when a child module needs explicit provider mappings.
 - Recognize `terraform init -upgrade` as an intentional dependency refresh that changes lock selections.
+:::
 
 ## Summary
 

@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An incident review finds an old initial root token in a sealed envelope inventory. The team must understand why root is exceptional, how initial use differs from routine administration, and how to contain exposure.
+:::
 
 ## What you need to know
 
@@ -92,19 +92,92 @@ Record the business reason, approver, participants, and revocation evidence for 
 | Generated root token | Controlled exceptional operation | No |
 | Scoped admin token | Named daily administration | Only when policy requires it |
 
-## Common pitfalls
 
+### Diagnostic review
+
+### Worked diagnostic: an inventory lists an initial root token
+
+A custody review finds an envelope labeled “initial root” with no recent use record. The inventory does not establish whether the token is still active, who last handled it, or whether bootstrap controls were completed. The correct response is not to paste the value into a routine administrator session to find out. First establish custody and use the organization’s approved root-token lifecycle procedure, which should preserve auditability without distributing the bearer value.
+
+Record the inventory entry, envelope seal condition, custody history, approved bootstrap or recovery records, and available audit-event references. Keep any token or recovery material out of the ticket. Ask the designated Vault owner to determine whether the initial token was revoked after bootstrap and whether scoped administrative identities are available for the required tasks. If there is a specific authorized recovery need that cannot be met through scoped access, follow the configured ceremony and approval path. Use the minimum authorized participants, protect the temporary result, review the audit trail, and revoke temporary root access after the task. If the evidence suggests exposure, use the incident response process to assess possible access and related credentials; revocation does not undo completed actions.
+
+Close the inventory gap by recording the responsible owner, bootstrap status, review date, and nonsecret revocation evidence. Routine administration should continue through named scoped identities. A sealed envelope is a custody control, not proof that the token is needed or safe to use. The operator’s decision should come from the approved runbook and current evidence, not from urgency or convenience.
+:::predict Evidence: an envelope is labeled “initial root,” but the inventory has no revocation record and routine scoped administrators are available. What should the operator do before considering root use?
+Keep the secret protected and ask the designated Vault owner to verify bootstrap status and revocation evidence through the approved lifecycle procedure. Use scoped access for routine tasks; reserve root for an approved exceptional need.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-3b-root-token-custody-review",
+  "type": "branch",
+  "title": "Review an unverified root-token inventory item",
+  "prompt": "Use custody and lifecycle evidence to choose the next administrative action.",
+  "start": "inventory",
+  "nodes": {
+    "inventory": {
+      "prompt": "An envelope is labeled “initial root,” but there is no revocation record. Named scoped administrators can perform the requested routine task. What is the correct next step?",
+      "choices": [
+        {
+          "label": "Use the envelope token for the task, then decide later whether it is still needed.",
+          "verdict": "avoid",
+          "outcome": "Routine work would use unrestricted access without establishing a need.",
+          "explain": "Keep root exceptional and use the scoped identity that covers the task."
+        },
+        {
+          "label": "Keep the material protected and have the designated Vault owner verify bootstrap and revocation evidence through the approved procedure.",
+          "verdict": "best",
+          "outcome": "The team resolves the inventory gap without exposing the bearer credential.",
+          "explain": "The envelope label and custody record do not establish current token state or need.",
+          "next": "evidence"
+        },
+        {
+          "label": "Copy the token into the ticket so the incident team can test it.",
+          "verdict": "avoid",
+          "outcome": "The ticket becomes an uncontrolled store of unrestricted credential material.",
+          "explain": "Keep tokens and recovery shares out of general records."
+        }
+      ]
+    },
+    "evidence": {
+      "prompt": "A separate, approved recovery task is later confirmed to require exceptional root access. Which control should close that task?",
+      "choices": [
+        {
+          "label": "Follow the configured authorized ceremony, preserve nonsecret audit references, and verify temporary access is revoked after use.",
+          "verdict": "best",
+          "outcome": "The operation is attributable and bounded by the approved lifecycle process.",
+          "explain": "Record the reason, approver, participants, times, and revocation evidence without recording secret values."
+        },
+        {
+          "label": "Keep the generated root credential in the application configuration for the next incident.",
+          "verdict": "avoid",
+          "outcome": "Exceptional access becomes a persistent routine credential.",
+          "explain": "Use scoped identities for ongoing work and revoke temporary root access after its approved purpose."
+        },
+        {
+          "label": "Assume revocation means all actions performed during the session are undone.",
+          "verdict": "avoid",
+          "outcome": "Completed changes may remain in place.",
+          "explain": "Review audit events and assess actions separately from token revocation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Keeping the initial root token for routine work. Establish scoped identities and revoke it.
 - Using root to bypass an application policy denial. Test the actual client.
 - Recording key shares or token values in tickets. Keep ceremony evidence non-sensitive.
 - Assuming revocation reverses actions already performed. Review audit records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why root access is unrestricted and exceptional.
 - Distinguish bootstrap access from routine scoped administration.
 - Describe secure generation, use, and revocation at a high level.
 - Identify what revocation does not undo.
+:::
 
 ## Summary
 

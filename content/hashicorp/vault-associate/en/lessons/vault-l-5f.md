@@ -25,9 +25,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance reporting service uses a shared database password stored in its deployment variables. An audit finds that the value has not changed in fourteen months, and the same credential appears in two staging jobs. The platform team can replace that static secret with credentials generated for a Vault role, then let each client hold an individual, time-bounded lease.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,28 @@ The response includes the generated data and lease metadata. An application shou
 | Typical use | Short-lived app database access | Supplied API key or config | Existing fixed account rotation |
 | Main dependency | Database plugin and privileged connection | KV mount and policy | Database plugin and mapped identity |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A test database credential expires and the Vault lease is revoked, but the database account remains active. Check the dynamic role's configured cleanup statements, the database identity used by the Vault connection, and the cleanup result for the disposable lease. Confirm the plugin can reach the database and has only the reviewed account-management privileges required for the lifecycle. Do not respond by granting broad administrator rights or extending every lease. If cleanup failed, preserve the lease identifier and error metadata without the password, then coordinate a controlled removal of the test account and correct the role before production use.
+
+:::predict A disposable credential lease expires, but its database account remains active. What should be verified before enabling production issuance?
+Inspect role cleanup statements, plugin connection identity and reachability, and the recorded cleanup result for the test lease. Ensure the connection identity has only reviewed lifecycle privileges. Preserve safe lease/error metadata, remediate the test account, and repeat the lifecycle test before production.
+:::
+
+:::warning Common pitfalls
 - Treating a dynamic credential as safe to expose because it expires. It can still be used until revoked or expired, so protect responses and logs.
 - Granting broad database privileges because the account is temporary. Put least privilege in the database role's creation statements.
 - Choosing a TTL without testing connection pool refresh. Validate how the application acquires new connections before rollout.
 - Assuming lease expiry proves the database account was deleted. Check Vault cleanup results and remote account state.
 - Giving the application policy access to database configuration paths. Permit only the role credential endpoint it needs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how per-request credentials reduce reuse and bound exposure.
 - Distinguish dynamic roles from KV values and database static roles.
 - Connect a returned lease to renewal, expiry, and revocation behavior.
 - Recognize that engine configuration, database privileges, and Vault policy are separate controls.
+:::
 
 ## Summary
 

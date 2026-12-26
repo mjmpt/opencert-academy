@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments company stores application credentials in Vault and deploys a managed database with Terraform. A security review finds that the pipeline token is long-lived and the Vault result is passed through a Terraform data source. The team needs a safer authentication path and an honest account of where the retrieved password can persist.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,26 @@ For troubleshooting, separate failures into categories. A connection error point
 
 If a token or password reaches an unrestricted log, restrict access to the log, rotate the exposed credential, and review retention and downstream copies. Removing a secret from the current configuration does not erase it from prior state versions, saved plans, backups, or build artifacts. Vault versioning can help manage secret updates, but it does not retroactively revoke copies Terraform already recorded.
 
-## Common pitfalls
+:::predict A Vault KV v2 path returns the expected database credential during a deployment. The pipeline log contains no password, but the Terraform state review shows the value in an attribute for the managed database. The service owner argues that Vault integration means Terraform never stores the secret. Which evidence should decide the review?
+The state attribute is decisive. Vault can centralize secret ownership and provide a controlled retrieval path, but passing a retrieved value into an ordinary managed resource can make it part of Terraform state. A clean pipeline log only proves that this log did not display the password. It does not establish that state, saved plans, or provider responses omit it. The team should identify whether the receiving argument supports an ephemeral value in the configuration and Terraform version in use. If not, restrict state and plan access, use a short-lived authenticated pipeline identity, and document the persistence boundary. Rotate the credential if the reviewed state was available beyond the authorized group. The finding is not evidence that Vault failed; it is evidence that retrieval and downstream persistence are separate controls.
+:::
 
+:::warning Common pitfalls
 - **Assuming Vault means Terraform never sees the value.** A data source explicitly returns data to Terraform.
 - **Using a broad Vault policy for convenience.** Scope access to the narrow path and workload identity.
 - **Hard-coding a Vault token in provider configuration.** Use the deployment system’s supported identity or secret injection.
 - **Printing the secret as an output.** Return nonsecret identifiers and let the consuming workload retrieve its own runtime credential.
 - **Ignoring state history and saved plans.** Include backups and artifacts in the exposure review.
 - **Assuming KV v2 paths are interchangeable with UI paths.** Confirm the mount, API path, and provider schema for the pinned version.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Vault can centralize secret access without eliminating Terraform persistence risks.
 - Choose workload identities and policies with narrow access to the required secret path.
 - Compare Terraform-time retrieval with application-time retrieval.
 - Treat data sources, plans, state, logs, and outputs as possible exposure points.
 - Check the exact Terraform and provider version before relying on ephemeral behavior.
+:::
 
 ## Summary
 

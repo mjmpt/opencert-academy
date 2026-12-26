@@ -25,9 +25,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A release engineer can reach the Vault server but receives a denial when reading an application setting. The support ticket does not say whether login failed or whether an issued token lacks permission. The responder reproduces the flow using a browser, the CLI, and an HTTP client, while keeping credentials and token output out of the ticket.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,30 @@ For the browser reproduction, the engineer opens the Vault UI at the same addres
 
 The test account authenticates successfully in all three clients. The token lookup shows the expected workload identity, while the target API read returns a permission denial. The responder compares the token's policy names with the approved deployment design and finds that the policy covers `secret/data/build/config`, but the application requests `secret/data/release/config`. The policy owner corrects the scope through change control. Repeating the same request succeeds; an adjacent `secret/data/payroll/config` request remains denied. The final evidence identifies an authorization path mismatch, not a login defect.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The CLI login completes and token lookup shows the expected method, but a browser attempt reports that the AppRole mount is unavailable. The application API read also returns 403. Separate the client-surface issue from the authorization issue: verify the configured auth mount path and namespace used by the UI, then inspect the policy route for the CLI token. Confirm whether the browser offers the configured method rather than assuming UI visibility from CLI configuration. Do not place SecretIDs or bearer tokens in browser diagnostics or a support ticket. Repeat a low-risk request with a controlled identity and record only the mount, safe error, path, and outcome.
+
+:::predict CLI login succeeds but the UI reports an unavailable AppRole mount, while the CLI's read returns 403. What should be diagnosed separately?
+Check UI mount visibility, namespace, and configured login method separately from the CLI token's attached policy, exact request path, and effective capability. Keep credentials out of evidence. A UI mount issue and a post-login policy denial are different failures.
+:::
+
+:::warning Common pitfalls
 - **Using a default auth path after the mount was renamed.** Check `vault auth list` or the server configuration for the actual mount.
 - **Sending credentials to a secret read endpoint.** First call the login operation for the selected method.
 - **Treating token issuance as proof of secret access.** Test the requested operation using the issued token.
 - **Calling every 403 a bad credential.** A permission denial after login usually requires policy and path analysis.
 - **Putting a SecretID or token directly in a shared command.** Use protected input and redact outputs from transcripts.
 - **Assuming an upstream account disable revokes every issued token immediately.** Inspect the method and token lifecycle during offboarding.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace method-specific credentials to a successful token response.
 - Select CLI flags and mount path for a non-default auth mount.
 - Explain how an API client presents a token on later requests.
 - Compare browser login with CLI and API while preserving the same authorization model.
 - Distinguish authentication errors from permission failures on a requested path.
+:::
 
 ## Summary
 

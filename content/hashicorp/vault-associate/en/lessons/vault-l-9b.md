@@ -44,11 +44,11 @@ sources:
     of the supported resources upon Vault Secret rotation.
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments team is moving a service from virtual machines to Kubernetes. The application already reads credentials from a Kubernetes Secret mounted as a file, and the platform team wants Vault to remain the source of truth. A database password rotates in Vault, but the application cannot reload its configuration without a pod restart. During a pilot, an engineer edits the destination Kubernetes Secret by hand to recover a failed deployment. The cluster now has a value that does not match Vault, and nobody knows whether the application has the old password or the new one.
 
 The platform team can use Vault Secrets Operator (VSO) to watch a declared secret resource, retrieve the configured value from Vault, and reconcile a destination Kubernetes Secret. The design must account for the full path: workload authentication, Vault policy, operator reconciliation, Kubernetes API access, Secret storage and access, and application reload. VSO automates synchronization. It does not erase the security and lifecycle decisions at either end.
+:::
 
 ## What you need to know
 
@@ -122,22 +122,31 @@ For example, the source may initially contain a username and password. A later V
 
 During an outage, inspect operator status, its logs with secret values redacted, Vault authentication and policy errors, source path correctness, Kubernetes events, and destination Secret metadata. If a human edits the destination Secret, treat the edit as temporary troubleshooting state and restore the declared source relationship. Otherwise, reconciliation may overwrite the edit, and the team can lose track of which value is authoritative. Record the observed source version or update time without recording the secret itself.
 
-## Common pitfalls
+### Worked diagnostic: the source changed but the Kubernetes object did not
 
+A Vault administrator confirms that a source secret was updated through the approved change. A workload still sees the previous Kubernetes Secret version. The VSO custom resource status reports a synchronization error, while the destination object remains present. Do not copy secret values manually or assume the source update automatically proves the controller can authenticate and reconcile. Review the resource's Vault source reference, authentication configuration, Kubernetes namespace and destination mapping, and the controller's redacted status conditions. Check the relevant permissions and supported refresh behavior for the deployed VSO version. After a narrow correction, verify the resource condition and the destination object's update metadata without logging its data. Then confirm that the consuming workload has adopted the new object according to its own reload behavior.
+
+:::predict The Vault source update is confirmed, but the VSO resource reports a sync error and the Kubernetes object has not advanced. What evidence should guide the next check?
+Inspect the resource's source reference, auth configuration, namespace/destination mapping, and redacted controller condition, then check documented permission and refresh behavior. Do not copy values manually. Verify reconciliation and workload adoption separately after correcting the identified layer.
+:::
+
+
+:::warning Common pitfalls
 - Assuming VSO removes secrets from Kubernetes. Standard synchronization writes the source data into a Kubernetes Secret, so secure Kubernetes API access and cluster storage.
 - Treating Vault ACLs as the only access boundary. Kubernetes RBAC and workload namespace access govern who can read the destination object.
 - Assuming a Secret update rotates an application’s live connections. Verify file reload or environment refresh behavior, and use supported rollout restart targets when needed.
 - Treating event notifications as guaranteed delivery. Keep a scheduled refresh strategy appropriate to the secret engine and lease behavior.
 - Setting `refreshAfter` without checking the source lease. A positive lease duration takes precedence according to the API reference, and static engines may need an explicit refresh interval.
 - Fixing drift by hand in the destination. Correct the Vault source or resource configuration, then let reconciliation restore the declared state.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that VSO watches custom resources and synchronizes Vault secret data into Kubernetes Secrets.
 - Trace authentication and Vault policy separately from Kubernetes RBAC and workload access.
 - Distinguish VSO synchronization from CSI volume delivery and Agent-rendered file delivery.
 - Reason about refresh schedules, leases, event-based updates, drift remediation, and application reload.
 - Identify the Kubernetes Secret as an additional sensitive copy that requires access and storage controls.
+:::
 
 ## Summary
 

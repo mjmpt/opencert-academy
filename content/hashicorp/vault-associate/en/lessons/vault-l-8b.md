@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is consolidating several Vault servers after a storage review. One proposal uses integrated Raft storage on each Vault node. Another keeps the organization’s existing external storage service. A third suggestion enables the KV secrets engine and calls that “the storage backend.” The architecture owner must separate persistence from secret access and choose a backend based on availability, operations, and recovery requirements.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,31 @@ For an external backend proposal, build a dependency list from that backend’s 
 
 For the “KV is storage” proposal, draw two layers. The first is a KV mount such as `secret/`, where policies govern API access to versioned values. The second is the server storage stanza, such as `storage "raft"`, where Vault persists encrypted internal state. If an application receives a permission denied response from a KV path, inspect authentication, mount path, and policy capabilities. If the Vault service cannot start because its Raft path is inaccessible, inspect server configuration and storage health. The layers produce different evidence and require different owners.
 
-## Common pitfalls
+### Worked diagnostic: the configured backend differs from the runbook
 
+A runbook describes an external storage backend, but the reviewed server configuration and status evidence identify integrated Raft storage. The cluster dashboard also shows a leadership or quorum symptom. First establish which backend is actually configured and whether the symptom concerns storage membership, quorum, or client access. Do not assume that a secret engine mount is a storage backend, and do not start a migration or remove a node based on an outdated runbook. Compare the active configuration with the approved deployment record, then use the backend-specific health and recovery guidance for the observed state. For integrated storage, cluster membership and quorum matter to availability; for an external backend, its own service health and connectivity are also dependencies. Record the mismatch and route any configuration change through a reviewed plan.
+
+:::predict The runbook says external storage, but the approved active configuration identifies integrated Raft and the cluster reports a quorum warning. What should be checked before any backend change?
+Confirm cluster identity and the active storage configuration, then investigate Raft membership and quorum using the documented operational evidence. The runbook mismatch should be corrected, but it does not justify a migration or node removal. Keep storage health distinct from secret-engine paths and application authorization.
+:::
+
+
+:::warning Common pitfalls
 - **Calling a secrets engine the storage backend.** Engines expose secret operations; the storage stanza persists Vault data. Document the two layers separately.
 - **Assuming Raft removes operational work.** Integrated storage removes an external database dependency but still requires quorum, node, disk, snapshot, and recovery management.
 - **Treating a backend HA label as complete Vault HA.** Seal, network, policy, identity, and application dependencies also affect service availability.
 - **Ignoring environment overrides.** A process can use a Raft path different from the configuration file. Inspect its effective environment safely.
 - **Using a live data directory as a test fixture.** Moving or deleting it can cause an outage or loss. Validate procedures in an isolated environment.
 - **Assuming encryption eliminates backend governance.** Restrict read, write, and delete access, and protect backups against both disclosure and destruction.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Vault storage backends from secrets engines and mount paths.
 - Explain that integrated storage uses Raft to replicate persistent data among nodes.
 - Compare integrated and external backends using documented HA, backup, restore, and operational trade-offs.
 - Recognize quorum, node communication, and storage health as parts of an integrated-storage design.
 - Identify the need to protect and test backend backups and recovery procedures.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team runs Terraform plans for dozens of application repositories. The current automation treats every nonzero exit as a failure, so an ordinary plan containing changes pages an on-call engineer. Another pipeline parses terminal text and breaks when formatting changes. The team needs to distinguish an error from a valid plan with changes, while preserving a human review step for production.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,26 @@ If a plan repeatedly returns API throttling errors, a team may test lower `-para
 
 When a recovery requires a narrow change, first understand why a full plan is unsuitable. If the team uses `-target`, record the selected address, dependencies, expected omitted actions and a follow-up full plan. The follow-up matters because targeted execution can leave configuration and state temporarily out of alignment. For routine releases, prefer a complete plan and explicit configuration boundaries.
 
-## Common pitfalls
+:::predict A plan uses a targeting option and shows no changes for the rest of the application. The operator concludes the full configuration is healthy. Is that conclusion supported?
+No. Targeting narrows the planning scope, so a quiet result says nothing conclusive about excluded resources. Use the targeted plan only for its documented operational need, inspect dependencies, and follow it with a full plan before treating the whole configuration as reconciled.
+:::
 
+:::warning Common pitfalls
 - **Treating a changes-present exit code as an error.** Handle the documented statuses separately and preserve genuine error handling.
 - **Treating the changes-present status as approval.** Route the plan through the normal review and authorization process.
 - **Parsing terminal text for durable automation.** Use documented JSON output and make the parser resilient to format version changes.
 - **Publishing JSON because values look redacted in terminal output.** Protect machine-readable files because sensitive values can be represented there.
 - **Using targeting as a permanent deployment design.** Use it only for exceptional recovery and follow with a complete plan.
 - **Raising parallelism to cure throttling.** Diagnose provider and API limits before changing concurrency.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how `-detailed-exitcode` distinguishes changes, no changes and errors.
 - Select JSON output when automation needs structured plan data, and recognize its sensitivity.
 - Identify targeting as an exceptional scope control with incomplete-plan risk.
 - Use replacement and parallelism options only for the operational purpose they address.
 - Preserve a human decision between detecting a plan and applying its changes.
+:::
 
 ## Summary
 

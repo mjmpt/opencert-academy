@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national retailer is selecting Vault for a new secrets program. The infrastructure group can run Linux services and already operates production databases, but it has a small on-call rotation. The security team wants a managed service if it leaves control of authentication, policies, and identity with the retailer. The architecture review compares a self-managed Vault cluster with HCP Vault Dedicated and needs to decide who owns each operational task.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,31 @@ For a self-managed proof of concept, use non-production secrets. Verify that the
 
 Finally, record the choice as an operating model. A design review should say who patches the server, who can approve a policy change, who handles a failed application login, and who declares service recovery. Revisit the decision if workload geography, staff coverage, compliance obligations, or the provider’s documented responsibilities change. The operational owner is part of the cluster strategy, not an administrative detail to fill in later.
 
-## Common pitfalls
+### Worked diagnostic: service ownership does not settle client readiness
 
+A team compares a managed Vault Dedicated deployment with a self-managed cluster. The managed service dashboard reports healthy, but an application still cannot connect from its private network. The dashboard is evidence about the service's reported state, not proof that the application's route, DNS, TLS trust, identity, or policy path is correct. Identify which operational responsibilities belong to the service provider and which remain with the customer for the selected deployment. Then trace the client request from its runtime to the Vault endpoint using non-secret connection evidence, and check the intended auth method and policy separately. A self-managed design adds responsibility for server infrastructure and operational lifecycle; it does not remove client integration work. Compare the documented service boundaries and the actual workload path before attributing the incident to either hosting model.
+
+:::predict The managed Vault service reports healthy, while one workload's connection check fails and another client can connect. What should be established before changing the hosting design?
+Compare the failing workload's DNS, network route, TLS trust, auth configuration, and policy path with the working client, while confirming the provider/customer responsibility boundary. A healthy service indicator does not establish that this client's path is ready. Change the hosting choice only if the evidence points to a requirement the current model cannot meet.
+:::
+
+
+:::warning Common pitfalls
 - **Treating a hosted service as a finished security design.** Customers still own configuration, policies, authentication, and identity management. Assign those owners explicitly.
 - **Assuming HA means disaster recovery.** HA addresses node availability under its design assumptions. Backups, recovery, and failure domains need separate plans.
 - **Choosing self-managed because it offers more control without staffing the work.** Control creates patching, monitoring, storage, and on-call duties. Confirm capacity.
 - **Inferring provider topology from a product name.** Use current service documentation for supported deployment and recovery details.
 - **Counting nodes without considering storage.** HA behavior depends on storage coordination and network design. Evaluate the complete architecture.
 - **Leaving application validation to the provider.** The customer must verify identity, policy, and application behavior after service recovery.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare the operational responsibilities in managed and self-managed deployments.
 - Identify customer responsibilities that remain with a hosted Vault service.
 - Explain what HA addresses and why it is not the same as backup or disaster recovery.
 - Choose a cluster model based on operational capacity, control needs, connectivity, and failure requirements.
 - Evaluate storage and recovery as part of cluster design rather than counting servers alone.
+:::
 
 ## Summary
 

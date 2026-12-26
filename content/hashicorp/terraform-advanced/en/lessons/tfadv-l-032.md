@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health services company manages a production application network from one large root configuration. A maintenance ticket asks the team to standardize that network for two additional regions, but the original resources are already tracked in the production state. The team wants to extract the network definitions into a child module without recreating live infrastructure.
+:::
 
 ## What you need to know
 
@@ -132,21 +132,31 @@ The review sequence is deliberate. Inspect the active workspace and backend. Con
 
 After a successful apply, verify the state addresses and the remote service through the team's normal operational checks. Keep the `moved` declarations in source control while supported states may still need them. Repeat the migration in a non-production environment first when possible. A clean plan there is useful evidence, but production still requires the correct backend, workspace, and reviewed state. Preserve the backend’s normal locking and backup process.
 
-## Common pitfalls
+### Evidence from an extraction review
 
+A service team has four root resources for a shared queue and wants a child module. The pull request moves the resource blocks and adds a module call. The plan proposes replacement of the queue, while the team expected no remote change. One explanation is that the extraction altered an argument such as the queue name. Another is that the resource address changed from a root address to one beneath the module call. The reviewer compares the before and after configuration, provider selection, and full resource addresses in the plan. Unchanged arguments alongside a new module-qualified address support the state-address explanation, but do not alone authorize an apply.
+
+The module author checks Terraform's documented refactoring guidance and determines whether a `moved` block can represent the address transition for this configuration. They add the mapping, run a new plan, and require the queue to remain managed without replacement. If the plan still shows replacement, they inspect the remaining changed attributes and provider context rather than broadening the move speculatively. A second reviewer checks each moved address against the actual resource and confirms that no unrelated queue is mapped. The module interface then exposes only the input values callers need and outputs used by the root. This evidence-based review protects the remote object while keeping the extraction understandable. The merge record includes the original address, destination address, plan action before correction, and final plan action. It also notes any behavior that intentionally differs after extraction.
+
+:::predict The extraction plan shows an unchanged queue name and arguments but changes the address from `aws_sqs_queue.jobs` to `module.queue.aws_sqs_queue.jobs`, with replacement proposed. What is the best next diagnosis?
+Treat the address transition as the leading explanation and review Terraform's documented resource move mechanism for the exact old and new addresses. Do not apply the replacement or alter queue arguments without evidence. Add a precise address mapping when supported, then require a fresh plan to show the queue remains managed without replacement. If replacement remains, inspect the remaining plan differences before proceeding.
+:::
+
+:::warning Common pitfalls
 - Moving resource files without adding a module call leaves the child configuration unused. Add a root `module` block with its source and inputs.
 - Assuming Terraform follows a resource by its cloud name can cause destructive plans. Map the prior and new Terraform addresses explicitly.
 - Changing resource labels and infrastructure settings together obscures why a replacement appears. Make the address migration first, then plan behavior changes separately.
 - Leaving root references pointed at internal child resources couples callers to implementation details. Publish outputs for values the root needs.
 - Forgetting `count` or `for_each` instance keys can move only part of a resource collection. Map the actual addresses that exist in state.
 - Removing a migration block too early can strand callers on old state addresses. Retain the migration according to the module's supported upgrade path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the root and child module relationship and how values cross the boundary.
 - Recognize that resource addresses change when resources move into a module.
 - Use a `moved` block to associate existing state with a new address.
 - Interpret an unexpected create or destroy action as a signal to stop and inspect the migration.
+:::
 
 ## Summary
 

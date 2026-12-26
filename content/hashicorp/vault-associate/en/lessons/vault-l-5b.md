@@ -30,9 +30,9 @@ review:
     date: ''
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A finance application currently reads a shared database password from a KV path. Deployments copy it into several environments, and a rotation requires a coordinated restart. The database supports separate accounts. The team is considering dynamic credentials, but must decide whether its client can handle leases and what the database role should permit.
+:::
 
 ## What you need to know
 
@@ -76,22 +76,30 @@ For a static fallback, document the target-side change first. During a scheduled
 
 Use a small acceptance table in the ticket: issuance succeeds, grants match the intended query, renewal or replacement works, expiry triggers cleanup, and Vault or database outage produces a bounded error rather than an uncontrolled retry storm. These observations distinguish a functioning lifecycle from a credential that was merely returned once.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A reporting service receives a database credential and can run the approved read, but its pool still uses the credential after the lease deadline. The issuance test alone is incomplete. Check lease metadata, client refresh behavior, connection pool replacement, and the database plugin's cleanup result for a disposable credential. Determine whether renewal is supported and whether the client can establish a new pool before closing the old one. Do not print the password to diagnose a stale connection. If the client cannot manage the lease lifecycle reliably, compare a staged refresh design or a reviewed static-credential rotation with explicit target-side activation and retirement steps.
+
+:::predict A read succeeds with a generated credential, but the pool continues using it after lease expiry. What evidence should determine whether dynamic credentials fit this client?
+Check lease expiry and renewal metadata, client refresh and pool replacement behavior, and cleanup of a disposable account. Test a new pool before closing the old one. Keep passwords out of logs; compare a controlled static rotation if the client cannot honor leases.
+:::
+
+:::warning Common pitfalls
 - Equating secret lease duration with the Vault token lifetime. Track both separately.
 - Assuming dynamic credentials are automatically safe. Review the grants and generated account naming behavior.
 - Forgetting connection pools. A password refresh is useless if all clients keep using connections authenticated with the old identity.
 - Treating KV version history as source-system rollback. Validate the external account before restoring a stored version.
 - Designing renewal without a replacement path. Handle nonrenewable leases and Vault outages explicitly.
 - Ignoring cleanup errors. Alert on database users that survive beyond the expected lease lifecycle.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish operator-maintained values from credentials created by a secrets engine.
 - Select dynamic issuance when the target supports distinct identities and the client can manage lease lifecycle.
 - Compare lease metadata with token authorization and lifetime.
 - Recognize that generated credentials inherit the configured database role's privileges.
 - Choose controlled static rotation when the target or application cannot support dynamic behavior.
+:::
 
 ## Summary
 

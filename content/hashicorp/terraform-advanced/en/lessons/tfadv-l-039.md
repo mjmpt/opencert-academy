@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs Terraform plans and applies from HCP Terraform. The cloud access key is stored as a sensitive workspace variable, but it is long lived and shared by several environments. Security asks the platform team to remove static keys and restrict each run to the resources its workspace owns.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,32 @@ For a migration, first identify every workspace using a static credential and th
 
 Dynamic credentials reduce manual secret handling. They do not remove the need to review permissions, protect workspace configuration, or investigate cloud audit events.
 
-## Common pitfalls
+### Migrate a workspace without widening trust
 
+The security team moves one staging workspace from a static key to dynamic credentials. After configuration, the plan fails before reading resources. The first theory is that the cloud role lacks read permissions. A second is that the cloud rejected the workload identity token. The run diagnostic indicates that the trust relationship did not accept the workspace claim. The audit system contains no successful role assumption for that run, which supports the trust failure explanation. Granting broader resource permissions would not fix a token rejected before the role is assumed.
+
+The operator compares the HCP Terraform organization and workspace identity with the cloud trust conditions, then checks the configured issuer and audience against the provider's documented setup. They correct only the mismatched condition and rerun the staging plan. The cloud audit event now names the expected role and workspace context. A controlled denied action confirms the role does not have unrelated authority. Only after these checks does the team remove the old static variable from the workspace. It separately revokes the old key at the cloud provider because deleting the HCP Terraform value does not invalidate a credential already issued. The change record tracks the workspace, role, trust claim, run identity, and key revocation status. Production migration follows the same evidence sequence, but its access policy remains independently scoped. If a future run identifies the expected principal and then receives an authorization denial, that is a role policy issue and should be handled separately from token trust.
+
+:::predict A staging run fails before role assumption, and the cloud audit log records no successful assumption. The diagnostic identifies a workspace claim mismatch. Should the team grant the role more resource permissions?
+No. The token is rejected before the role policy governs resource access. Compare the actual workspace identity with the cloud trust condition and correct the specific mismatch. Confirm a subsequent audit event shows the intended role and workspace, then test least privilege. Change role permissions only if a later request by the correct principal is denied.
+:::
+
+:::warning Common pitfalls
 - Treating the HCP Terraform sensitive checkbox as encryption or rotation. It controls how the value is exposed in the UI and API, not its lifetime in the cloud.
 - Trusting every workspace from an organization. Constrain claims to the intended workspace and run phase where the cloud supports it.
 - Giving a plan role write permissions because apply uses the same provider. Separate roles when the documented provider integration supports that separation.
 - Removing a workspace variable before verifying identity trust. A claim or audience mismatch can stop runs from reaching provider operations.
 - Assuming variable removal revokes the underlying cloud key. Revoke or rotate that key with the cloud provider.
 - Checking only that a plan succeeds. Review the cloud role policy and audit principal to confirm both least privilege and expected identity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why dynamic provider credentials reduce reliance on long-lived static keys.
 - Trace the token exchange from HCP Terraform through cloud validation to temporary credentials.
 - Identify the trust relationship, cloud role policy, and workspace configuration as separate setup steps.
 - Distinguish plan and apply permissions when the provider integration supports separate roles.
 - Recognize the limits of marking a workspace variable sensitive.
+:::
 
 ## Summary
 

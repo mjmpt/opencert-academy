@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company separates its shared network foundation from application deployments. The network configuration creates a private subnet, and several application configurations need its identifier. A security review finds that the application team's remote-state permission also permits access to the foundation state snapshot, which contains unrelated infrastructure details.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,26 @@ If the team uses `terraform_remote_state` with an appropriate backend, the produ
 | Provider data source or DNS | Specific external resource values | Many Terraform or non-Terraform consumers | Scope access to the published object |
 | CLI workspace selection | A different state for the same configuration | Related environments sharing configuration | Verify selection; it is not team isolation |
 
-## Common pitfalls
+:::predict An application state reads a network identifier through terraform_remote_state. The application team can read the required output, but an audit notes the data source receives the latest snapshot and the underlying state includes unrelated subnet and service attributes. The team claims that requesting one output limits access to that output. Is that claim supported?
+No. The output expression controls what the configuration references, but the remote state data source requires access to the state snapshot and exposes its outputs from that snapshot. The audit concern is therefore valid even if the application code reads only one named value. If the access boundary must expose only a network identifier, publish that value through a purpose-built store or a narrowly scoped interface supported by the organization rather than granting broad state access. Keep the consumer dependency explicit and document how the value is refreshed. The evidence distinguishes data use from authorization scope: selecting a single output in an expression does not itself narrow the underlying permission to read state.
+:::
 
+:::warning Common pitfalls
 - **Assuming remote-state outputs hide other state values.** Assess access as if the consumer can read the full snapshot.
 - **Trying to read a child module output directly.** Add an explicit root output that passes through the needed value.
 - **Publishing an overly broad object.** Expose the smallest stable interface that meets the consumer's requirement.
 - **Using state as a general configuration database.** Prefer a purpose-built store when other systems also need the value.
 - **Confusing CLI and HCP Terraform workspaces.** Check which model is in use before reasoning about state, configuration, and permissions.
 - **Assuming a run trigger grants data access.** Configure an authorized output or data-source path separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify root module outputs as the interface for remote-state consumers.
 - Explain why `terraform_remote_state` access can expose the entire producer state snapshot.
 - Select `tfe_outputs` for HCP output access when full state access is unnecessary.
 - Compare state outputs with provider data sources and external configuration stores.
 - Distinguish a CLI workspace's separate state from an HCP Terraform workspace's broader configuration boundary.
+:::
 
 ## Summary
 

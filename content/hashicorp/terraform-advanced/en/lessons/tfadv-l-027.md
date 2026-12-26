@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare software team deploys network and application changes through pull requests. A recent pipeline paused for a terminal prompt, then a different runner generated a fresh plan at apply time. The platform lead needs a predictable workflow that stops for human review and applies only the reviewed proposal.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,74 @@ For a small noncritical test stack, the team may instead use `terraform apply -i
 | Automatic approval | Removes interactive approval | Restrict to accepted low-impact environments |
 | HCP Terraform remote run | Centralizes runs, state, and approvals | Review the remote run and its workspace context |
 
-## Common pitfalls
+:::predict A pull request pipeline saves a plan artifact after review. The apply job starts on another runner, checks out the same commit, and creates a new plan immediately before applying. The second plan differs because a shared network changed during the approval wait. The team says the commit identity guarantees the approved change. What does the evidence show?
+The commit identity does not guarantee plan identity. A saved plan captures the proposal produced from the configuration and observed infrastructure at planning time, while a later planning run observes a changed network and creates a different proposal. The apply job should apply the reviewed saved plan when the workflow requires approval of that exact proposal, with the artifact protected because it can contain sensitive data. If the environment has changed enough to invalidate the review, stop and generate a new plan for approval. Retain the commit, plan artifact identity, review record, and apply result together. The changed network is evidence that re-planning altered the proposed operation, so the second plan cannot inherit approval merely because source control stayed on the same commit.
+:::
 
+```oca-lab
+{
+  "id": "terraform-advanced-027-branch",
+  "type": "branch",
+  "title": "Preserve the reviewed plan",
+  "prompt": "The approved saved plan was created from commit abc123. Before apply, the shared network changes. The apply job checks out abc123 but generates a new plan with different actions. What is the correct decision?",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "The approved saved plan was created from commit abc123. Before apply, the shared network changes. The apply job checks out abc123 but generates a new plan with different actions. What is the correct decision?",
+      "choices": [
+        {
+          "label": "Stop for renewed review because the new plan is not the approved saved proposal.",
+          "verdict": "best",
+          "outcome": "Evidence-based response selected",
+          "explain": "Infrastructure changed between planning and apply, so identical source does not mean identical proposal.",
+          "next": "followup"
+        },
+        {
+          "label": "Apply the new plan because its source commit matches the reviewed commit.",
+          "verdict": "avoid",
+          "outcome": "The operational risk remains",
+          "explain": "Source identity cannot make a newly generated proposal equal to the approved plan."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The new proposal is reviewed and approved, and its saved plan artifact is access restricted. What should apply consume?",
+      "choices": [
+        {
+          "label": "Run plan again during apply and use the fresh result without review.",
+          "verdict": "avoid",
+          "outcome": "The operational risk remains",
+          "explain": "A fresh plan could contain actions that were never reviewed."
+        },
+        {
+          "label": "Apply the newly approved saved plan artifact and retain its review and run identity.",
+          "verdict": "best",
+          "outcome": "Applying the saved reviewed plan preserves proposal identity.",
+          "explain": "A fresh plan could differ from the artifact the reviewer approved."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Leaving prompts enabled in CI.** Use `-input=false` and provide required inputs through controlled channels.
 - **Approving a summary, then applying a different plan.** Tie approval to the plan artifact and source revision.
 - **Publishing raw plans to broad audiences.** Restrict artifacts because they can contain state and variable data.
 - **Planning and applying with different provider packages.** Preserve the initialized directory and dependency selections.
 - **Switching accounts between plan and apply without checking.** Confirm both identities target the same intended account and resources.
 - **Using `-auto-approve` to avoid pipeline design.** Keep it for isolated environments where unintended changes and downtime are accepted.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select noninteractive flags and input sources for an automated run.
 - Distinguish plan generation from applying a saved plan.
 - Identify why plan artifacts and initialized directories need restricted, reproducible handling.
 - Recognize the effects of changing Terraform, provider plugins, platform, or working directory between stages.
 - Choose manual review or automatic approval based on environment impact and accepted risk.
+:::
 
 ## Summary
 

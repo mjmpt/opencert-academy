@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance company has many HCP Terraform workspaces managed by separate application teams. A recent review found production resources being created outside approved regions. The platform group needs a policy check during runs, a clear exception path for an urgent migration, and visibility into which workspaces receive each rule.
+:::
 
 ## What you need to know
 
@@ -105,22 +105,32 @@ If the organization has existing Rego policies used elsewhere, OPA may reduce du
 
 Framework availability and mode details are product features. Check the relevant documentation for the specific workspace or Stack configuration.
 
-## Common pitfalls
+### Observe before enforcing a regional rule
 
+The finance team introduces a policy for production region selection. Its first advisory runs show three violations. One resource is intentionally in an approved recovery region, one belongs to a non-production workspace that was targeted by mistake, and one is genuinely outside the approved list. These results create competing explanations for the apparent violation count: the rule may be wrong, or its target scope may be too broad. The team checks each run's workspace, resource address, and planned region against the policy's intended production boundary. That evidence confirms both a targeting error and a real configuration issue.
+
+The policy owner narrows the target set and updates the documented approved-region rule to account for the explicitly authorized recovery region. They rerun representative compliant and non-compliant plans in a safe workspace. The expected result is an advisory pass for the compliant case and a clear failure for the disallowed region. Only after owners review the results does the organization decide whether stronger enforcement is appropriate. The exception workflow names the approver, reason, affected workspace, and remediation deadline; an override does not erase the policy result. The team checks whether every target workspace uses a supported policy framework and whether the intended plan data is available. It keeps Sentinel and OPA scope assumptions separate from Terraform policy support for Stacks. The final inventory records policy set, framework, target, enforcement mode, owner, and review date so that a later workspace move does not silently remove governance.
+
+:::predict Advisory policy results show one disallowed production region and two findings from an out-of-scope non-production workspace and an approved recovery region. What should the policy owner do before enabling blocking enforcement?
+Correct the target scope and the documented exception for the approved recovery region, then rerun representative compliant and deliberately non-compliant plans. The genuine disallowed production resource remains a violation to remediate. Review clear results with workspace owners before raising enforcement, and preserve an authorized exception path for urgent changes.
+:::
+
+:::warning Common pitfalls
 - Assuming a successful plan means policy passed. Read the policy results attached to the run and understand which sets were evaluated.
 - Attaching a Sentinel or OPA policy set to a Stack and assuming workspace behavior carries over. Confirm framework support for the target object type.
 - Enabling a blocking rule before observing existing plans. Test representative plans and communicate the remediation path first.
 - Treating soft-mandatory overrides as policy success. Track the reason and follow-up as an exception requiring review.
 - Writing a policy that treats unknown planned values as compliant. Handle computed or unavailable attributes explicitly.
 - Targeting every workspace without validating scope. Keep an inventory and test that intended teams are included while unrelated workspaces remain unaffected.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe where policy checks fit in the HCP Terraform run lifecycle.
 - Distinguish Terraform policy, Sentinel, and OPA by language and supported scope.
 - Select enforcement strength based on whether violations should block, permit an override, or only report.
 - Explain why policy sets need deliberate workspace or project targeting.
 - Recognize version and plan-data constraints before adopting a framework.
+:::
 
 ## Summary
 

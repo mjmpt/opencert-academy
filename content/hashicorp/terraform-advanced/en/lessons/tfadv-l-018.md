@@ -38,9 +38,9 @@ status: draft
 id: tfadv-l-018
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving a public API to a new TLS certificate and listener configuration. The certificate object can be created independently, but the listener must not update until a separate access policy exists. The team also wants the replacement certificate ready before retiring the old one, while keeping accidental destruction of a production database visible as a hard failure.
+:::
 
 ## What you need to know
 
@@ -118,21 +118,33 @@ The production runbook should capture the chosen workspace, configuration revisi
 
 Run a plan after each lifecycle change. Compare the planned action sequence with the intended change window. If the plan fails because the safeguard correctly blocks a replacement, treat that as a design signal. Decide whether to retain protection, split the migration, or approve a documented exception. Do not silently remove the lifecycle setting simply to make the pipeline green.
 
-## Common pitfalls
+### Outage review: ordering must reflect a real dependency
 
+During outage review INC-298, an application endpoint became available before a separately managed access rule was ready. The endpoint output references the application resource, but the access rule is managed by another resource and is not referenced in the output expression. Operators observed a short period where automation consumed an endpoint that was not reachable. A proposal adds `depends_on` to the output. The team checks the graph and confirms the rule must complete before the endpoint is published. This is a hidden ordering dependency, so the additional edge expresses a real readiness requirement.
+
+The review also finds `create_before_destroy` on a resource whose provider cannot have two objects with the same unique name. The setting does not guarantee a safe replacement when the remote service rejects the temporary duplicate. The team removes that assumption and plans a controlled replacement using an available name transition. It does not add `prevent_destroy` as a permanent answer because that can block legitimate replacement or removal and does not replace change control. The plan is inspected for create and destroy ordering and compared with the service's uniqueness constraint.
+
+Lifecycle settings influence how Terraform plans and orders actions, but they do not override remote service rules. `depends_on` can model an ordering relationship Terraform cannot infer from references. `create_before_destroy` is useful only when coexistence is possible and the resulting order meets the service constraints. `prevent_destroy` can guard against accidental destruction while the resource remains configured, but removing the resource block also removes that protection. Treat each setting as a specific statement about behavior and test it against a representative plan.
+
+:::predict INC-298 shows that an endpoint output references the application, while a separate access rule has no expression reference and must be ready first. What dependency is justified?
+Add an explicit dependency on the access rule to the endpoint output because the required ordering is hidden from the output expression. Confirm the plan places the rule before the output is considered ready. The existing application reference already supplies its own dependency and does not express access-rule readiness.
+:::
+
+:::warning Common pitfalls
 - **Adding broad `depends_on` to force a desired order.** Use value references where possible and keep explicit dependencies narrow.
 - **Assuming dependency completion means service health.** Add a real readiness check when API completion is insufficient.
 - **Enabling create-before-destroy without checking naming rules.** Confirm both generations can coexist and update downstream attachments safely.
 - **Treating prevent-destroy as a permanent lock.** Removing the resource block removes that protection from the configuration.
 - **Using ignore-changes to hide unexplained drift.** Limit it to attributes with a documented external owner.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish inferred dependencies from dependencies declared with `depends_on`.
 - Explain that explicit dependencies include dependency read operations and may reduce parallelism.
 - Predict replacement ordering under `create_before_destroy` and check for overlap constraints.
 - Understand when `prevent_destroy` blocks plans and what happens if the resource block is removed.
 - Evaluate whether `ignore_changes` represents intentional shared ownership or masks drift.
+:::
 
 ## Summary
 

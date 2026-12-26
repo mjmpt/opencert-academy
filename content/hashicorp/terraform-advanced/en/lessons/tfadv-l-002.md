@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional operations team is moving a service configuration into a shared repository. The root module now calls a versioned network module, and the team plans to move its state from a local file to an approved remote backend. Operators need to initialize dependencies and handle the backend transition without losing track of which state is authoritative.
+:::
 
 ## What you need to know
 
@@ -125,22 +125,74 @@ This selects the configured backend without migration. The operator must indepen
 
 The change record should identify the root directory, source revision, module source and version, backend target, migration decision, and resulting plan. It should not include secret values. For incident response, this record lets another operator tell whether a problem came from module retrieval, backend initialization, provider installation, or API authorization.
 
-## Common pitfalls
+:::predict A module source was changed and the backend block now points to a different state location. The directory already has initialization metadata from the old backend. What must the operator establish before reinitializing?
+Verify the intended backend destination and the state currently stored there, then choose the documented migration or reconfiguration path for this change. A changed module source requires initialization to retrieve the module, while a changed backend can alter which state Terraform reads. Treating both as routine cache refresh could direct later plans at the wrong environment.
+:::
 
+```oca-lab
+{
+  "id": "terraform-advanced-002-case-branch",
+  "type": "branch",
+  "title": "Reinitialize after source and backend evidence",
+  "prompt": "The module source and backend settings changed. Inspect the evidence before choosing the initialization sequence.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Given the evidence below, what is the best next action?\n• The module source changed in configuration.\n• The backend destination is different from the one recorded in the existing initialization metadata.\n• The change request says the destination state has been provisioned and reviewed.",
+      "choices": [
+        {
+          "label": "Run terraform init and verify the initialized module and backend match the reviewed change.",
+          "next": "result",
+          "verdict": "best",
+          "outcome": "The initialized backend and module are checked before planning.",
+          "explain": "Initialization retrieves modules and configures the backend. The destination evidence is already reviewed, so verify both results before planning."
+        },
+        {
+          "label": "Run terraform apply immediately because init applies the new module.",
+          "verdict": "avoid",
+          "outcome": "The backend change remains unresolved.",
+          "explain": "Initialization prepares dependencies and backend configuration. It does not apply resource changes."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "The reviewed destination is correct, but the next plan reports a resource action not explained by the module change. What should happen before any apply?",
+      "choices": [
+        {
+          "label": "Apply the plan because the backend check succeeded, then investigate the extra action.",
+          "verdict": "avoid",
+          "outcome": "The plan can change a resource outside the ticket.",
+          "explain": "The unexplained action could affect unrelated infrastructure, so the complete plan needs investigation."
+        },
+        {
+          "label": "Treat initialization as successful preparation only, then resolve the unexplained plan action and obtain review of the corrected plan.",
+          "verdict": "best",
+          "outcome": "The unexplained action goes back to review.",
+          "explain": "Initialization does not authorize or apply resource actions. The unexpected action must be resolved against the approved scope."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Editing a module source without reinitializing.** Run init again so the working copy matches the declared source.
 - **Assuming a module version is harmless.** Review the changed module code and generate a new plan.
 - **Using `-reconfigure` to move state.** Reconfigure does not migrate state; select migration when moving existing mappings.
 - **Migrating before validating the destination.** Confirm access, target identity, and current state before the change window.
 - **Treating `.terraform` as shared state.** It is local working metadata; use the configured backend for state.
 - **Combining backend migration and dependency upgrades without a reason.** Separate decisions to make the plan and any failure easier to review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how init retrieves referenced module sources for the root configuration.
 - Recognize that source or version changes require reinitialization and a fresh plan.
 - Distinguish backend reconfiguration from migration of existing state.
 - Identify the risks of skipping backend initialization in a shared deployment workflow.
 - Separate backend access failures from provider installation and provider API errors.
+:::
 
 ## Summary
 

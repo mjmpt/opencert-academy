@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data engineering group has finished a short-lived performance test in a dedicated cloud account. The cleanup ticket names the test workspace, but its state also includes a shared log bucket that the team must retain. You need to inspect the proposed removals, confirm the target context, and execute cleanup only after the owner accepts the impact.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,73 @@ When a small local lab has no separate approval stage, a maintainer can run `ter
 
 A checklist should confirm the target account, authorized objects, retention and dependencies, plus an auditable execution path. These checks matter when environments share accounts.
 
-## Common pitfalls
+:::predict The temporary environment plan lists destruction of its test network and one shared DNS object used by another environment. Which evidence resolves whether the destroy is safe?
+The shared DNS object is a scope conflict. Confirm ownership and dependencies from the configuration, state address, and service inventory, then exclude it from the temporary environment teardown through a corrected ownership or configuration plan. Do not approve the destroy while the plan includes a shared object without its owner’s authorization.
+:::
 
+```oca-lab
+{
+  "id": "terraform-advanced-007-case-branch",
+  "type": "branch",
+  "title": "Resolve a destroy scope conflict",
+  "prompt": "A temporary environment is approved for teardown, but the destroy plan includes a shared object.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Given the evidence below, what is the best next action?\n• The target workspace is the temporary environment.\n• The plan includes its test network.\n• The plan also destroys a DNS object recorded as shared by a second environment.",
+      "choices": [
+        {
+          "label": "Pause and confirm ownership, then correct the plan so shared DNS is outside this teardown.",
+          "next": "result",
+          "verdict": "best",
+          "outcome": "The team identifies a shared DNS record in the teardown scope.",
+          "explain": "Workspace identity alone does not establish ownership of every object. The shared DNS evidence conflicts with the approved temporary scope."
+        },
+        {
+          "label": "Proceed because destroy mode is intended to remove every listed object.",
+          "verdict": "avoid",
+          "outcome": "Other environments could lose their DNS record.",
+          "explain": "Destroy mode does not grant authorization for shared resources. The conflict requires owner review and corrected scope."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "The DNS owner confirms that the object serves both environments and is not approved for removal. What should the operator do?",
+      "choices": [
+        {
+          "label": "Keep the destroy plan unchanged and rely on the owner to restore DNS afterward.",
+          "verdict": "avoid",
+          "outcome": "The recovery plan still allows an avoidable DNS outage.",
+          "explain": "Restoration after destruction is not equivalent to excluding a shared dependency from the authorized teardown."
+        },
+        {
+          "label": "Revise the ownership or teardown configuration so the shared DNS object is not in scope, then inspect a new destroy plan.",
+          "verdict": "best",
+          "outcome": "A revised plan leaves the shared record intact.",
+          "explain": "The new plan must reflect the confirmed ownership boundary before approval."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Treating destroy as account-wide deletion.** It operates on objects managed by the selected configuration and state. Verify ownership and context first.
 - **Assuming the plan command deletes objects.** `terraform plan -destroy` is a preview. Applying a plan or approving destroy performs operations.
 - **Using state deletion as cleanup.** Removing state can orphan resources. Use a provider-backed destroy workflow.
 - **Adding `-auto-approve` to solve an approval problem.** The flag removes the prompt. It does not verify authorization, scope, or target.
 - **Using `-target` as a regular teardown selector.** Targeting can omit related changes and leave configuration inconsistent. Model lifecycle boundaries explicitly.
 - **Retrying after partial failure without inspection.** Refresh and review a new plan to see which objects remain before another execution.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the non-executing `terraform plan -destroy` preview from a destroy apply.
 - Recognize `terraform destroy` as a convenience alias for `terraform apply -destroy`.
 - Select saved-plan execution when a reviewed proposal must be applied later.
 - Identify workspace, backend, state, and credential context as part of destructive scope.
+:::
 
 ## Summary
 

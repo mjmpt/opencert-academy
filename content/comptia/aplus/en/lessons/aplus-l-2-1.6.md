@@ -134,47 +134,47 @@ Record each PC's join date, IP settings and mapped drives in the branch document
 {
   "id": "aplus-l-2-1-6-network-triage",
   "type": "branch",
-  "title": "ネットワーク接続の証拠から切り分ける",
-  "prompt": "2つのチケットを順に診断し、証拠に合う次の対応を選んでください。",
+  "title": "Troubleshoot two branch office connections",
+  "prompt": "Choose the next check for each ticket using the evidence provided.",
   "start": "domain",
   "nodes": {
     "domain": {
-      "prompt": "PCはドメインに参加できません。`ipconfig /all`ではDNSサーバーが`8.8.8.8`で、`nslookup dental.local`は`Non-existent domain`を返します。最初に何を確認しますか？",
+      "prompt": "A PC cannot join the domain. `ipconfig /all` lists DNS server `8.8.8.8`. The command `nslookup dental.local` returns `Non-existent domain`. What should you check first?",
       "choices": [
         {
-          "label": "DHCPオプションまたはアダプター設定を確認し、分院の承認済み内部DNSを設定してから名前解決を再テストします。",
+          "label": "Check DHCP options or the adapter settings, configure the approved internal DNS server and retest the lookup.",
           "next": "share",
           "verdict": "best",
-          "outcome": "ドメインの名前解決経路を修正",
-          "explain": "公開DNSはインターネット上の名前を解決できても、社内ドメインを知らない場合があります。ドメイン参加前に内部DNSへ到達できることを確認します。"
+          "outcome": "The PC can query the internal DNS service.",
+          "explain": "A public resolver may answer internet queries without knowing the private domain. Confirm internal resolution before retrying the join."
         },
         {
-          "label": "ドメイン参加を何度も再試行し、ファイアウォールで全受信通信を許可します。",
+          "label": "Retry the join repeatedly and allow all inbound traffic.",
           "verdict": "avoid",
-          "outcome": "原因を切り分けずに広い変更を加える",
-          "explain": "表示された証拠は名前解決の失敗を示しており、全受信通信の許可は不要で危険な範囲まで広げます。まず内部DNSを修正して照会をやり直します。"
+          "outcome": "The DNS failure remains unresolved.",
+          "explain": "The lookup failed. Opening inbound traffic adds exposure without correcting the resolver configuration."
         }
       ]
     },
     "share": {
-      "prompt": "`fs01`は名前解決でき、`Test-NetConnection fs01 -Port 445`は`TcpTestSucceeded : True`です。しかし`net use P: \\\\fs01\\patients`は`System error 5: Access is denied`を返します。次に何を調べますか？",
+      "prompt": "`fs01` resolves and `Test-NetConnection fs01 -Port 445` returns `TcpTestSucceeded : True`. The command `net use P: \\\\fs01\\patients` reports `System error 5: Access is denied`. What should you check next?",
       "choices": [
         {
-          "label": "利用者の承認済みアカウントとグループ所属を確認し、共有権限とNTFS権限の両方で有効アクセスを調べます。",
+          "label": "Confirm the approved account and group memberships, then inspect effective share and NTFS permissions.",
           "verdict": "best",
-          "outcome": "到達性ではなくアクセス権を調査",
-          "explain": "名前解決とSMBポートの到達性は確認できています。アクセス拒否はユーザーまたはアクセス権の確認を促します。必要な作業を許可する範囲だけを修正し、同じユーザーで再テストします。"
+          "outcome": "The investigation moves to authorization.",
+          "explain": "Name resolution and TCP connectivity succeeded. Check both permission layers and retest the approved task with the same account."
         },
         {
-          "label": "共有と全サブネット間の通信を許可するためファイアウォールを無効にします。",
+          "label": "Disable the firewall to enable access from every subnet.",
           "verdict": "avoid",
-          "outcome": "証拠なしにセキュリティ制御を外す",
-          "explain": "SMBポートに到達できているため、ファイアウォール無効化は証拠に基づかず、範囲が広すぎます。共有とNTFSのアクセス権を調べてください。"
+          "outcome": "The change removes protection without evidence.",
+          "explain": "The SMB port is reachable. Review the share and NTFS permissions before proposing any network change."
         }
       ]
     }
   },
-  "trademark": "例示的なネットワークトラブルシューティング演習。WindowsはMicrosoft Corporationの商標です。OpenCert AcademyはMicrosoftと提携または推奨関係にありません。"
+  "trademark": "Illustrative troubleshooting exercise. Windows is a trademark of Microsoft Corporation. OpenCert Academy is not affiliated with or endorsed by Microsoft."
 }
 ```
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SaaS operations team is adding a second Key/Value mount for a payroll integration. The default `secret/` mount already contains unrelated application configuration, and the access policy review requires a clear boundary. The operator must enable the engine at a documented path, verify the mount, and ensure the UI and API users see the same resulting configuration.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,88 @@ A deployment pipeline should encode the same desired type and path in its config
 | HTTP API | Repeatable integration and configuration management | Inspect the response and query `/sys/mounts` |
 | Web UI | Guided human administration | Return to the mount list and inspect type and path |
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The CLI reports success enabling `payroll-kv`, but the mount listing shows a different type or path than the deployment pipeline's desired configuration. Read back the exact system mount entry and compare type, options, and path with the reviewed change. Check for an existing mount or a second owner that could have changed the configuration. Do not write real payroll values until the mount and policy boundary are verified. Resolve ownership between manual and automated configuration, then test with a disposable value and least-privilege identity. Capture only mount metadata and test outcome in the ticket.
+
+:::predict Enable reports success, but mount read-back shows a different type or path than intended. What should be checked before storing values?
+Compare the exact `/sys/mounts` read-back, mount listing, desired type/options/path, and ownership of manual or automated configuration. Resolve the drift, then verify with a disposable value and least-privilege identity before storing real data.
+:::
+
+```oca-lab
+{
+  "id": "vault-l-5g-verify-a-new-mount-bef",
+  "type": "branch",
+  "title": "Verify a new mount before use",
+  "prompt": "Reconcile the mount read-back with the approved desired state.",
+  "trademark": "Illustrative Vault administration exercise based on HashiCorp Vault documentation. OpenCert Academy is independent of HashiCorp.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The enable command succeeds, but read-back shows the wrong type or path. What should be checked first?",
+      "choices": [
+        {
+          "label": "Write payroll values and see which engine accepts them.",
+          "verdict": "avoid",
+          "outcome": "Real data should not be used to diagnose unverified mount configuration.",
+          "explain": "Use mount metadata and a disposable test value."
+        },
+        {
+          "label": "Compare mount listing and exact system mount read-back with approved path, type, and options.",
+          "verdict": "best",
+          "outcome": "The review uses server state as evidence rather than the success message.",
+          "explain": "Check whether another owner or automation changed the mount.",
+          "next": "second"
+        },
+        {
+          "label": "Change policies to grant all paths access to the requested identity.",
+          "verdict": "avoid",
+          "outcome": "Authorization broadening cannot correct the wrong mount type or path.",
+          "explain": "Resolve mount configuration first."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The mount is corrected and read-back matches the approved spec. What confirms the boundary before real use?",
+      "choices": [
+        {
+          "label": "Trust the UI success toast and skip read-back.",
+          "verdict": "avoid",
+          "outcome": "A transient message does not establish persisted mount state.",
+          "explain": "Check the mount listing and system entry."
+        },
+        {
+          "label": "Store a real payroll secret and print it for confirmation.",
+          "verdict": "avoid",
+          "outcome": "This exposes sensitive data and is unnecessary for mount verification.",
+          "explain": "Use synthetic data and safe response evidence."
+        },
+        {
+          "label": "Use a disposable value and least-privilege identity, verify the expected route and denied unrelated route, then retain mount metadata and outcome.",
+          "verdict": "best",
+          "outcome": "The test checks both intended behavior and scope.",
+          "explain": "Do not store tokens or real values in the ticket."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming enabling an engine also configures it. Follow the engine-specific setup after mount creation.
 - Using a path in policy that differs from the mount's actual path. Read back the configured mount and test a narrow token.
 - Treating a mount path as a cosmetic label. It is an API namespace used by clients and policies.
 - Testing only with a root token. Verify with the role intended to own the administration task.
 - Disabling a mount to hide it temporarily. Confirm the data and dependency impact first because disabling can remove stored engine data.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the difference between engine type and mount path.
 - Recognize the CLI, UI, and API as interfaces to the same Vault system operation.
 - Understand that token capabilities govern mount administration.
 - Separate mounting an engine from configuring it or writing a secret.
+:::
 
 ## Summary
 

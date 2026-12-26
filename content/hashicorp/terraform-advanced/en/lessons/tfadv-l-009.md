@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment provider has a Terraform-managed firewall rule protecting its production API. During an incident, the network on-call engineer widened the allowlist through the cloud console to restore traffic from a partner. The service is stable, but the next normal Terraform plan proposes removing that emergency address. The platform team needs to record what happened, decide whether to retain the change, and produce a reviewed configuration that will not silently undo the incident response.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,73 @@ The team also records the exact resource address, account, workspace, ticket, op
 
 If the normal plan continues to show no change after an expected HCL edit, verify that the edited directory and workspace are the ones used by the run. Confirm the provider identity and configuration variables as well. If the provider cannot read the changed property, use the provider's documented behavior and the cloud control plane's audit trail to investigate. Do not infer success solely because a plan is empty.
 
-## Common pitfalls
+:::predict The normal plan proposes narrowing a firewall rule. The incident ticket documents a temporary widening, and the provider refresh reports the wider value. What operation records the current observation without applying the narrowing?
+Use a reviewed refresh-only plan and apply that saved refresh-only plan after confirming the resource, workspace, and observed address range. That updates state to record the provider observation while leaving HCL and remote infrastructure unchanged. The later decision to keep or remove the range needs a separate configuration decision and normal plan.
+:::
 
+```oca-lab
+{
+  "id": "terraform-advanced-009-case-branch",
+  "type": "branch",
+  "title": "Record emergency drift safely",
+  "prompt": "A firewall allowlist was widened during an incident and the configuration still has the old range.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Given the evidence below, what is the best next action?\n• The incident ticket records the emergency address.\n• Provider refresh reports the wider remote value.\n• The service owner has not yet decided whether the change is permanent.",
+      "choices": [
+        {
+          "label": "Create and review a refresh-only plan, then apply that exact plan to record the observed value in state.",
+          "next": "result",
+          "verdict": "best",
+          "outcome": "The review isolates the observed change from infrastructure updates.",
+          "explain": "Refresh-only records remote observations without changing HCL or infrastructure. The later disposition remains a separate decision."
+        },
+        {
+          "label": "Apply a normal plan to make the remote rule match the old configuration immediately.",
+          "verdict": "avoid",
+          "outcome": "The emergency rule may be removed prematurely.",
+          "explain": "That would narrow the rule before the service owner decides whether the emergency range is still needed."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "The refresh-only plan shows the expected wider address and no other drift. What does applying it accomplish?",
+      "choices": [
+        {
+          "label": "It records the provider-observed value in state while leaving configuration and remote infrastructure unchanged.",
+          "verdict": "best",
+          "outcome": "State records the observed rule while the configuration remains unchanged.",
+          "explain": "That is the defined refresh-only purpose. The owner can then decide whether to update configuration or restore the prior value."
+        },
+        {
+          "label": "It updates configuration and permanently approves the emergency address.",
+          "verdict": "avoid",
+          "outcome": "The next normal plan can still propose reversing the change.",
+          "explain": "Refresh-only does not edit HCL or make the business decision that the change is permanent."
+        }
+      ]
+    }
+  },
+  "trademark": "Terraform is a trademark of HashiCorp, Inc. OpenCert Academy is not affiliated with or endorsed by HashiCorp."
+}
+```
+
+:::warning Common pitfalls
 - **Applying refresh-only and assuming configuration changed.** It only records observed values. Make a separate reviewed HCL change when the requirement changes.
 - **Using refresh-only to fix unwanted drift.** A refresh-only plan accepts the observed remote value into state. Use normal planning to reconcile toward configuration.
 - **Ignoring workspace identity.** Verify the current workspace and backend before reading or writing state.
 - **Treating all drift as an attack.** Correlate differences with tickets, audit logs, provider normalization, and computed attributes.
 - **Committing a saved plan.** Plan files can contain sensitive values. Handle them like restricted operational artifacts.
 - **Editing state JSON directly.** Use Terraform's state commands and preserve a recoverable state backup according to the backend process.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish state refresh from a normal plan that reconciles infrastructure to configuration.
 - Explain when refresh-only mode is appropriate after an intentional out-of-band change.
 - Identify why remote state and configuration can represent different stages of an incident.
 - Review workspace identity and proposed actions before applying state changes.
+:::
 
 ## Summary
 

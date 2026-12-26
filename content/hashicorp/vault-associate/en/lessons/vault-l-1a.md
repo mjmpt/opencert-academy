@@ -24,9 +24,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A regional operations team has employees, a Kubernetes workload, and an automation runner. Each was given a long-lived Vault token by hand. During a review, the team must explain what happens at login and what a later policy denial means. The answer determines whether to repair identity validation or authorization.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,29 @@ The login response contains a token. The runner presents that token in a separat
 
 The change record captures mount name, role name, policy name, intended runner identity, and the safe test result. It also names who rotates or revokes the SecretID and what event triggers that action. A reviewer can evaluate the design without receiving the secret itself.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The runner's login succeeds, and the token lookup shows the expected workload identity, but the read to `kv/data/build/config` returns 403. This evidence places the failure after authentication. Check the token's policy names and the policy's exact API path, including the mount and engine version. Compare the requested route with the saved policy rather than changing the auth role first. Then inspect effective capabilities as the representative workload identity and repeat a safe read in a non-production namespace. Keep the token out of command output, tickets, and logs. A successful login proves credential validation, not authorization to every secret path.
+
+:::predict The runner logs in successfully with the expected identity, but its `kv/data/build/config` request returns 403. Which evidence separates an authentication defect from an authorization mismatch?
+Check the successful login result and safe token identity metadata, then compare attached policy names, exact KV API path, and effective capability on that route. Repeat only a safe test read. Login validates the principal; policy evaluation decides access to the requested path.
+:::
+
+:::warning Common pitfalls
 - Treating a successful login as proof of data access. Check the token's policy evaluation on the requested path.
 - Editing policies to fix a rejected credential. Diagnose the method and its trust configuration first.
 - Assuming a mount name grants permissions. It routes the login request and nothing more.
 - Confusing auth mounts with secrets engine mounts. Identify whether the client is logging in or requesting a resource.
 - Recording tokens in support tickets. Preserve useful metadata and redact credential values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain that an auth method validates credentials and obtains a Vault token.
 - Trace the token from login to a later authorized request.
 - Distinguish auth method configuration from policy evaluation.
 - Recognize token auth as acceptance of an existing Vault token.
 - Identify whether a failure belongs to authentication, routing, or authorization.
+:::
 
 ## Summary
 
