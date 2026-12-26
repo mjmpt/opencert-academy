@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer sees its trace backend reject traffic during a maintenance window. Checkout requests still complete, but application logs show repeated exporter errors and the Collector queue grows. The operations lead needs a response that protects customer transactions, limits telemetry loss, and gives responders evidence about which stage is failing.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,80 @@ An operational sequence is:
 | Debug exporter | Controlled test to inspect received or processed telemetry | Diagnostic output is not a production delivery guarantee |
 | Drop telemetry under pressure | Protect application and Collector when capacity is exhausted | Creates an observability gap that must be visible to operators |
 
-## Common pitfalls
+### Export outage: protect requests while measuring loss risk
 
+An online retailer sees a temporary rise in telemetry export failures during a backend maintenance window. Customer request latency and application error rate remain within their usual range. The Collector exporter reports retryable failures, the sending queue grows from 22 to 68 percent, and the configured persistent queue volume has ample free space. Operators consider whether to increase retries, restart the service, or block application traffic until telemetry returns.
+
+The team compares request health with telemetry health and confirms that the application SDK exports asynchronously. Receiver counts remain stable, and failures begin only at the Collector exporter. Backend responses identify temporary unavailability rather than rejected credentials. A deployment review shows no change to endpoint or authentication. Those observations support a transient destination outage and weaken both the invalid-credentials and source-instrumentation explanations. Queue growth is measured over successive intervals, allowing the on-call engineer to estimate whether existing capacity can cover the maintenance window without assuming that a queue is unlimited.
+
+The operator keeps customer traffic flowing, retains bounded retry and queue behavior, and alerts the backend owner with the observed response and queue slope. They do not restart healthy application services or make a synchronous telemetry dependency. When the destination recovers, the exporter begins draining backlog; queue occupancy falls, and newly generated telemetry is also accepted. The team checks for dropped-data indicators and documents any gap if present. This resolution treats observability delivery as a separately monitored service and bases the decision on error classification, queue headroom, and recovery evidence rather than the presence of an exporter error alone.
+
+```oca-lab
+{
+  "id": "otca-l-027-export-resilience-branch",
+  "type": "branch",
+  "start": "error-class",
+  "nodes": {
+    "error-class": {
+      "prompt": "Requests are healthy, the exporter reports temporary destination unavailability, and its queue is growing. What is the best next action?",
+      "choices": [
+        {
+          "label": "Make customer requests wait until telemetry export succeeds",
+          "outcome": "This couples application availability to a telemetry backend outage.",
+          "verdict": "avoid",
+          "explain": "The evidence shows a downstream telemetry failure while application health remains normal."
+        },
+        {
+          "label": "Measure queue slope, configured capacity, storage health, and dropped-data indicators",
+          "next": "recovery-check",
+          "outcome": "Correct. This determines the real time and loss budget.",
+          "verdict": "best",
+          "explain": "A bounded queue can bridge some outages, but its usable capacity must be measured."
+        }
+      ]
+    },
+    "recovery-check": {
+      "prompt": "The destination recovers and queue occupancy begins falling. Which check confirms safe recovery?",
+      "choices": [
+        {
+          "label": "Confirm backlog drains, fresh telemetry arrives, and dropped-data indicators are reviewed",
+          "outcome": "Correct. Recovery includes both backlog progress and current delivery.",
+          "verdict": "best",
+          "explain": "A falling queue alone does not confirm fresh data or reveal earlier loss."
+        },
+        {
+          "label": "Disable retries because the backend is responding now",
+          "outcome": "This removes resilience without proving the path is stable.",
+          "verdict": "avoid",
+          "explain": "Keep the bounded policy and verify sustained delivery before closing the incident."
+        }
+      ]
+    }
+  },
+  "title": "Assess an exporter interruption"
+}
+```
+
+:::predict Application health is normal, exporter retries rise, and the destination reports temporary unavailability. Which evidence determines whether the bounded queue can bridge the interruption?
+Measure queue growth and available configured capacity, including persistent storage health, while tracking dropped data. Do not infer unlimited buffering from a retry policy.
+:::
+
+:::warning Common pitfalls
 - **Making application requests wait for a remote telemetry backend.** Keep exporter work asynchronous and bounded so backend latency does not become customer latency.
 - **Treating a queue as infinite storage.** Calculate how long it can absorb the measured input rate, and alert before it fills.
 - **Retrying every failure indefinitely.** Correct endpoint and authentication defects directly, and keep transient retries bounded.
 - **Restarting the whole service before locating the failing stage.** Inspect receiver, processor, exporter, and destination evidence first.
 - **Equating an application health check with telemetry health.** Track delivery and dropped-data indicators independently.
 - **Leaving verbose debug output on.** Limit its scope and duration, and account for sensitive attributes in the output.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why telemetry exporter errors should not cause unhandled application runtime failures.
 - Distinguish application availability from successful telemetry delivery.
 - Choose retries and queues for temporary failures while recognizing their finite capacity.
 - Trace a missing-data symptom to SDK, receiver, processor, exporter, network, or backend.
 - Use logs, self-observability, and a controlled local exporter to isolate a pipeline stage.
+:::
 
 ## Summary
 

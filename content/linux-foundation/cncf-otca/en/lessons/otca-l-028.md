@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company upgrades its HTTP instrumentation across several services. The new release emits updated semantic convention attributes, while dashboards, alerts, and data lake jobs still query the previous names. The observability lead needs to identify the schema in each stream, preserve useful queries during rollout, and avoid silently combining incompatible fields.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,34 @@ Use this sequence for a convention update:
 | Custom attribute renamed without a published schema | Define an explicit local mapping or retain distinct fields | The standard schema cannot infer organization-specific intent |
 | Mixed producer versions during rollout | Make consumers handle both forms and tag versions | Prevents missing series while keeping provenance visible |
 
-## Common pitfalls
+### Schema rollout: keep a dashboard truthful through mixed versions
 
+A service group upgrades HTTP instrumentation in two deployment waves. After the first wave, a latency dashboard shows fewer series, and one alert reports no matching data for the upgraded service. The team considers a backend ingestion delay, a query regression, or a convention change in the emitted attributes. Application latency remains stable, so the dashboard symptom is not evidence that requests stopped.
+
+The telemetry owner captures sanitized records from one old producer and one upgraded producer. Both reach storage within the expected interval. The old record carries the attribute name used by the dashboard; the upgraded record has a different convention shape and includes schema metadata. That evidence weakens an ingestion delay theory. The owner checks the cited HTTP migration guidance and compares field meaning and units before treating any names as aliases. The existing query assumes only the old form, which explains the missing upgraded series. A simple rename is acceptable only for the documented mapping; fields with changed meaning remain separate during comparison.
+
+The team updates a staging query to handle the documented old and new forms, then tests old-only, new-only, and mixed records. They compare values and units, not just row counts, and verify that the alert evaluates correctly for each producer version. The query change rolls out before the second producer wave. During the mixed period, the dashboard exposes the source form in its grouping so responders can see provenance. Once old producers and required retained data are no longer in scope, the team removes compatibility logic in a separate reviewed change. This avoids both a silent gap and a false claim that unlike values are continuous.
+
+:::predict A dashboard loses one service series immediately after an instrumentation rollout, while storage ingestion remains steady. What should be compared before labeling this a backend outage?
+Inspect old and new producer attributes, schema metadata, query predicates, and field meaning. Test each version separately and mixed before mapping values together.
+:::
+
+:::warning Common pitfalls
 - **Assuming the field name is the whole schema.** Confirm meaning, type, unit, and status before treating values as equivalent.
 - **Believing every backend applies schema transformations automatically.** Verify support and configuration in the deployed components.
 - **Changing producers before checking alerts and dashboards.** A query can stop matching without generating a visible application error.
 - **Deleting the old form immediately.** Mixed deployments and retained historical data may still depend on it.
 - **Combining incompatible values into one series.** Keep separate series when a valid transformation is unavailable.
 - **Ignoring schema URL scope.** Check resource and instrumentation scope metadata and apply the documented precedence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what a schema URL communicates about telemetry conventions.
 - Describe the roles of producers, consumers, and schema transformations.
 - Distinguish a compatible rename from a change that alters meaning.
 - Select a staged migration that accounts for mixed versions and downstream queries.
 - Recognize that schema metadata does not fully define every telemetry value.
+:::
 
 ## Summary
 

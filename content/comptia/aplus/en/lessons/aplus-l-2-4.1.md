@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A growing marketing agency's IT support has been "whoever is free answers the phone". Nobody knows how many laptops the company owns, the same Wi-Fi problem has been solved four times by four people, and a former employee still has a laptop at home. The new IT coordinator wants a ticketing system, an asset list and a knowledge base set up this month. This lesson explains what each one is for and how to use them well.
+:::
 
 ## What you need to know
 
@@ -127,19 +127,56 @@ Ticket data shows where time goes: the most common categories, repeat issues, ti
 
 Review the checklists every year with HR and team leads.
 
-## Common pitfalls
+### Worked example: turn a recurring Wi-Fi report into useful records
 
+The sample ticket says laptop LT-0231 joins Agency-Staff but receives an APIPA address while other users are online. Keep the report as an incident because this user's service is currently impaired. Link the device by asset tag and hostname, preserve the user's start time and exact message, and add each diagnostic action with its time. The note already shows that the DHCP scope was full, the lease was shortened, the scope was extended, and browsing worked after renewal. Record the user's confirmation and link KB-014. Do not write a password, MFA code or unrelated personal details into the ticket.
+
+Four similar Wi-Fi tickets were resolved by four technicians. Keep each user-impacting event as an incident, then create or update a problem record for the shared cause. Link the related tickets and compare the affected access point, time, firmware and client symptoms. If the records support the AP firmware as the root cause, route the problem to the team that owns the access points and plan a controlled change. Do not label every new outage as a request or close repeat tickets without recording their relationship. A knowledge article can help support apply the approved workaround consistently, but it does not replace tracking and resolving the underlying problem.
+
+The asset inventory gives that investigation context. Use the laptop's tag and assigned user to confirm the correct device, and record the access point or related configuration in the CMDB when those relationships are maintained there. At monthly review, compare ticket categories, repeat incidents, resolution time and SLA performance. If many tickets concern the same model or location, use that evidence to guide replacement planning or a targeted investigation. Asset warranty dates support the budget discussion, but do not by themselves prove that replacement is the right fix.
+
+Use the same discipline for onboarding and offboarding. HR triggers the checklist; the ticket records the owner and completion evidence for account, group, license, device, MFA, badge and file-transfer steps. A device marked “collected” should match the asset record's status and assigned-user field. If a laptop is not returned, record the gap, responsible owner and next action instead of changing the inventory to “in stock.” Review the procedure with HR and team leads each year, then update the KB article when the approved process changes.
+
+At the review meeting, compare the ticket record with the asset status and the linked article. If the article describes a workaround, label it as such and keep the problem record open until the recurring cause is addressed. A closure note should say what the user confirmed, not claim that every device in the office is fixed when only one laptop was tested. Assign an owner and review date to the article so the next technician knows whether the steps are still current.
+
+:::predict Four users report Wi-Fi drops, and each incident ticket was closed after service returned. What record should connect the repeated incidents, and what evidence should the technician compare before proposing a root-cause change?
+Create or update a problem record and link the incidents. Compare affected access points, timing, firmware and symptoms. Use the evidence to identify a shared cause, then route a planned change to the access-point owner. A repeated symptom alone does not prove a specific cause.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-2-4-1-ticket-triage",
+  "type": "branch",
+  "title": "Classify and document the support work",
+  "prompt": "Choose the record type and next step that preserve the user's impact and the recurring cause.",
+  "trademark": "Windows is a trademark of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "wifi",
+  "nodes": {
+    "wifi": {
+      "prompt": "Four users report Wi-Fi drops at the same office. Service returns after separate fixes, but the access-point cause is not yet confirmed. What should the coordinator do?",
+      "choices": [
+        {"label": "Keep each outage as an incident, link them to a problem record, and compare access-point evidence before proposing a controlled change.", "verdict": "best", "outcome": "Individual impact and the possible shared cause remain visible.", "explain": "Incidents record service impact. A problem record tracks a possible root cause across repeat incidents. Compare evidence before treating AP firmware as confirmed cause."},
+        {"label": "Replace the access-point firmware immediately and close all tickets as service requests.", "verdict": "avoid", "outcome": "The classification and change skip the evidence review.", "explain": "The cause is not confirmed, and a planned firmware update is a change. Keep the incidents linked to a problem investigation and follow the approved change process."},
+        {"label": "Close each ticket with “fixed” and do not link the cases.", "verdict": "avoid", "outcome": "The repeat pattern and troubleshooting history are lost.", "explain": "A ticket needs progress, cause, resolution and user confirmation. Linking repeat incidents helps the team find a problem worth resolving at its root."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Tickets with only "fixed it".** Record the cause and steps.
 - **Phone fixes with no ticket.** Work done but invisible, and no history for next time.
 - **Inventory updated once a year.** Use discovery tools and checklists so it stays current.
 - **Knowledge articles that never get updated.** Give each an owner and review date.
 - **No offboarding checklist.** Devices and access go missing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe ticketing system elements: user and device information, description, categories, severity, escalation, progress notes, resolution and closure.
 - Explain asset management: inventory, asset tags, procurement life cycle, warranty, assigned users, CMDB.
 - Know document types: KB articles, SOPs, network diagrams, incident reports, AUPs, new user and termination checklists, regulatory compliance documents.
+:::
 
 ## Summary
 

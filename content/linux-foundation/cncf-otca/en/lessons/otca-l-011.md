@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has three Java services that each construct telemetry objects during startup. One service sends traces to the shared gateway, another records metrics only to a local console, and the third creates a tracer inside each request handler. The operations team needs consistent behavior and a safe way to add a second exporter during a migration.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ Finally, operators verify each boundary. Confirm the application installed the i
 | Resource | Identifies the producing entity | Which service and environment emitted it? |
 | Instrumentation scope | Identifies the emitting instrumentation | Which library created this span? |
 
-## Common pitfalls
+:::predict A library creates spans after an application installs an SDK, but the application team wants to choose exporters and processors centrally. Which layer should own that composition?
+The application configures and composes the SDK at its boundary. The reusable library can depend on the API and emit telemetry without choosing an application-specific exporter or processor.
+:::
 
+:::warning Common pitfalls
 - **Creating providers in request handlers.** Build providers at process setup so requests share a controlled pipeline.
 - **Putting `service.name` in the instrumentation scope.** Keep service identity on the resource and library identity on the scope.
 - **Expecting an API call to export by itself.** Confirm an SDK and exporter pipeline are configured.
 - **Making each library choose its backend.** Let the application compose SDK implementations and destinations.
 - **Assuming traces and metrics share identical pipeline components.** Configure each signal according to its SDK model.
 - **Treating a second exporter as a code-neutral change in every case.** Check processor ordering, duplicate delivery, failures, and privacy before rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how providers connect API instruments to SDK implementations.
 - Distinguish application instrumentation from SDK and exporter configuration.
 - Describe why an application should compose providers centrally.
 - Separate resource identity from instrumentation scope identity.
 - Recognize that API instrumentation can exist without an active exporting SDK.
+:::
 
 ## Summary
 

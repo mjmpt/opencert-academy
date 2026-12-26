@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer receives tickets that checkout sometimes takes six seconds, while its service dashboard reports a normal average. An operator follows one slow request and finds that the browser-facing API, inventory service, and payment adapter each handled part of it. The team needs to determine which operation consumed time and whether the recorded operations belong to the same request.
+:::
 
 ## What you need to know
 
@@ -92,21 +92,86 @@ Instrument meaningful operations at service boundaries and around work whose lat
 
 For asynchronous work, preserve the causal context when handing work to a queue or worker. If a message batch combines unrelated inputs, a single parent may misrepresent the relationships; links can represent associations when supported by the instrumentation model. Confirm how the language library handles context and asynchronous execution instead of assuming thread-local state follows every task.
 
-## Common pitfalls
+### Incident review: one slow trace, three plausible causes
 
+At 14:07 the checkout dashboard shows a six second p95 for one region, while the global average remains near its usual value. The support ticket includes a request timestamp and a route template, but no customer identifier. The on-call engineer samples a slow trace and records the root span interval, child intervals, span IDs, parent IDs, status, and service names before proposing a fix. That evidence matters because a slow parent does not establish that its longest-looking child caused the delay.
+
+The first explanation is a slow database call. The trace shows `POST /checkout` lasting 5.8 seconds and a child `inventory.reserve` span lasting 4.9 seconds. That child is a strong lead, but its interval overlaps another child that waits on a remote dependency. The engineer checks start and end times instead of summing child durations. A timeline shows the inventory operation began early and returned at 14:07:05.4, while `payment.authorize` began at 14:07:03.8 and did not finish until 14:07:06.0. The root ends at 14:07:06.2. The inventory span accounts for none of the final 0.8 seconds.
+
+The second explanation is an unusually slow payment dependency. The payment child carries a retry event and an error status on its first attempt, followed by a successful completion. A neighboring log record has the same trace ID and records a connection timeout followed by retry. This makes the payment path a candidate for the delay after inventory returned. The operator still avoids claiming that every slow checkout has the same cause. One trace is an example, not a population-wide measurement. A latency histogram grouped by region and route can establish whether the tail is concentrated there.
+
+The third explanation is broken context propagation. Some traces have a checkout root but no payment child. The team compares trace IDs at the API boundary and payment adapter. In the slow sample, the IDs match and the payment span's parent ID points to the checkout operation. In a separate request, the outbound message lacks propagated context, so the worker span starts a new trace. That explains a missing relationship in that request, but it does not explain the measured 5.8 second trace where parentage is intact.
+
+The resolution is to separate two findings in the incident record. Payment retry latency warrants investigation during the final interval. A propagation gap explains a different incomplete trace. The team keeps the instrumentation correction separate from the dependency investigation and checks both with controlled requests. It does not rename spans with request IDs or attach raw customer values to make searches easier. Stable route and service attributes support grouping; trace and span identifiers support correlation. This distinction keeps sensitive values out of telemetry while preserving useful evidence.
+
+A reviewer should be able to reproduce the conclusion from the saved trace view and the associated timestamped event, without relying on a dramatic span name or an unverified dashboard screenshot. If the root and child clocks appear inconsistent, check timestamp source and instrumentation boundaries before inferring negative or impossible durations. If a span has no child, consider sampling, export loss, and missing instrumentation as well as the possibility that no child operation occurred. The trace describes recorded work and relationships, not every hidden action in the system.
+
+:::predict The trace has a 5.8 second checkout root and a 4.9 second inventory child. A payment child overlaps inventory, has a retry event, and ends just before the root. Which conclusion is best supported?
+The payment retry is the strongest explanation for the remaining delay in this sampled request. The long inventory child is relevant, but its duration overlaps the request and it completed before the final wait. Confirm prevalence with an aggregate latency view before generalizing. Preserve the separate context-propagation finding for requests whose worker spans have a different trace ID.
+:::
+
+```oca-lab
+{
+  "id": "otca-l-015-trace-evidence-branch",
+  "type": "branch",
+  "title": "Resolve a slow checkout trace",
+  "prompt": "Use interval timing and correlation evidence to separate request delay from an unrelated trace gap.",
+  "start": "timing",
+  "nodes": {
+    "timing": {
+      "prompt": "The root lasts 5.8 seconds. Inventory lasts 4.9 seconds and ends before a payment child that retries and ends just before the root. What should the incident lead conclude first?",
+      "choices": [
+        {
+          "label": "Add the inventory and payment durations and report that their sum is the request duration.",
+          "verdict": "avoid",
+          "outcome": "The sum can count overlapping time twice",
+          "explain": "Child intervals can overlap and need not partition the parent. Compare start and end timestamps on the trace timeline."
+        },
+        {
+          "label": "Treat the payment retry as the strongest explanation for the remaining delay in this sampled request, then compare more requests before generalizing.",
+          "next": "correlation",
+          "verdict": "best",
+          "outcome": "A supported request-level cause is recorded",
+          "explain": "The payment child overlaps the end of the root after inventory has returned. Its retry is direct evidence for the remaining wait. A sample does not establish population prevalence."
+        }
+      ]
+    },
+    "correlation": {
+      "prompt": "A different worker span has a new trace ID, while the slow sample's payment span has the checkout trace ID and correct parent ID. What is the next action?",
+      "choices": [
+        {
+          "label": "Keep the slow payment finding and investigate propagation for the separate worker request as a distinct issue.",
+          "verdict": "best",
+          "outcome": "Two evidence-backed findings remain distinct",
+          "explain": "The slow sample has intact parentage. The separate trace ID indicates a correlation gap elsewhere and does not invalidate the measured payment retry."
+        },
+        {
+          "label": "Treat the worker's new trace ID as proof that the payment retry did not happen.",
+          "verdict": "avoid",
+          "outcome": "Evidence from separate requests is conflated",
+          "explain": "The worker gap and the sampled slow trace describe different requests. Preserve their separate trace IDs and investigate each boundary."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a trace as a single span.** Inspect the hierarchy and identify which operation each span represents.
 - **Adding nested durations together.** Check intervals because child work can overlap with other activity.
 - **Putting unique or sensitive values in attributes.** Use stable, necessary fields and follow data handling policy.
 - **Assuming an event is a child span.** Use a child span when work needs its own duration and status.
 - **Treating missing spans as proof that no work occurred.** Check instrumentation, context propagation, sampling, and export health.
 - **Expecting a trace to replace metrics and logs.** Use each signal for its own evidence and correlate them when possible.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of a trace ID, span ID, parent relationship, and root span.
 - Distinguish attributes, events, links, timing, and status within a span.
 - Select traces for request paths, metrics for aggregate behavior, and logs for event records.
 - Recognize that context, sampling, and export affect which spans appear together.
+:::
 
 ## Summary
 

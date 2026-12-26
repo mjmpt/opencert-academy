@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A project manager calls because "something is wrong with my PC". The browser opens to a strange search page, Windows Security says protection is managed by an unknown app, files on her desktop have a new extension ".lockd", and colleagues say they got emails from her about an "overdue invoice". She asks if she should restart and carry on. Recognizing security symptoms quickly, and responding in the right order, limits the damage.
+:::
 
 ## What you need to know
 
@@ -106,19 +106,19 @@ Record the agreed changes, each with an owner and a due date, and check them at 
 
 Share a short, non-technical summary with staff afterward.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Restarting or "carrying on"** after ransomware signs.
 - **Cleaning instead of reimaging** a PC with ransomware or remote access tools.
 - **Forgetting the user's cloud account and mailbox rules.**
 - **Ignoring the shares** a compromised account could reach.
 - **Treating every certificate warning as an attack** without checking the clock first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize symptoms: redirects, pop-ups, certificate warnings, disabled security, renamed files, ransom notes, update failures, hijacked email, desktop alerts.
 - Respond in the right order: contain, report, protect accounts, scope, remediate, recover, learn.
 - Apply specific fixes for browser hijacks, rogue certificates, disabled protection, ransomware and email compromise.
+:::
 
 ## Summary
 
@@ -127,3 +127,15 @@ Share a short, non-technical summary with staff afterward.
 - Protect accounts from a clean device.
 - Reimage after ransomware or remote access compromise.
 - Restore from clean backups and train the user.
+
+## Worked incident: correlate the endpoint and account evidence
+
+The project manager's report has several independent indicators: an unfamiliar browser search page, protection controlled by an unknown app, renamed files, and messages she did not send. The renamed files and mail activity make this an incident even if the browser change alone could have been an unwanted extension. Ask the user to stop interacting with the PC. Follow the organization's containment process, isolate its network connection, and contact the security team. Record the time the changes were first noticed and preserve the ransom note and visible error details. Do not delete the renamed files or run an improvised cleanup that could destroy evidence.
+
+The mail activity means the investigation must include the identity account, not only the endpoint. From a clean administrative device, authorized responders should review active sessions and mailbox rules, then protect the account according to the incident procedure. Check whether the account sent messages to internal or external recipients and whether shared folders were reachable. If files on a network share also changed, note the share and first observed time, then coordinate containment with its owner. The objective is to stop continued harm while preserving enough information to determine scope.
+
+For this scenario, the evidence is consistent with endpoint compromise plus possible account misuse. It does not by itself identify the initial entry point or prove which files were accessed. Do not label a specific malware family from a filename extension. The security team can use preserved logs, endpoint records, and account activity to establish those facts. The help-desk ticket should state what was observed, what action was taken, who received the escalation, and what remains unknown. After containment, the organization can decide whether to reimage, restore clean data, and notify affected people. Do not return the PC to service merely because the desktop appears normal.
+
+:::predict Which evidence makes this ticket an incident requiring escalation even before the cause is known?
+Evidence: files have a new extension, the user did not send the observed messages, and protection is controlled by an unfamiliar app. These independent signs indicate possible file and account compromise. Preserve the details and follow incident containment; they do not prove a particular attacker or malware family.
+:::

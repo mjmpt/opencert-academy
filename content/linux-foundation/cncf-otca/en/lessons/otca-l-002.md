@@ -37,9 +37,9 @@ status: draft
 exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
 ---
 
-## Scenario
-
+:::brief Scenario
 A health scheduling platform receives reports that appointment confirmations sometimes arrive late. Its operations team already has a request-rate dashboard, but that chart cannot distinguish queue delays from notification-provider failures. A scheduled maintenance review asks the team to explain what each telemetry record says, how records relate, and where the evidence is incomplete.
+:::
 
 ## What you need to know
 
@@ -101,20 +101,80 @@ The conclusion is limited: the queue grew after release, sampled traces show del
 
 When reading telemetry, identify its producer, operation, and whether it is aggregate or individual. Check resource identity, version, correlation context, and whether sampling or missing spans limit the conclusion.
 
-## Common pitfalls
+:::predict A timeout log and a long child span have nearly identical timestamps, but no trace identifier is present. Can you claim they describe the same request?
+No. The timing makes the log a lead, not a correlation. Seek a shared trace or request identifier, or label the association as unconfirmed and compare a controlled request.
+:::
 
+### Worked case: correlate before attributing a timeout
+
+A report says that invoice previews time out after a deployment. The API error counter rises slightly, but the overall request rate is stable. The team considers three explanations: the new application version is slow, the document service is unavailable, or retries are amplifying a short transient delay. The metric establishes that failures increased, yet its service-wide aggregation cannot separate preview requests from unrelated API calls.
+
+The engineer narrows the query by operation and deployment. Preview failures cluster on the new version. Traces from failed requests share a root request span and show repeated child calls to the document service. However, elapsed time is split between child calls and a wait before the second attempt. A comparison trace from an older deployment shows one short call. The trace supports a retry-path difference, but it does not prove that the document service is the initiating cause. Correlated logs show the first call ended in a timeout and the next attempt began after a backoff. The log message has the same trace identifier, so it belongs to this request rather than a nearby concurrent request.
+
+The team reproduces the comparison with a controlled preview request against both versions in staging. The new version enters retry handling after the first timeout; the old version returns a failure promptly. The document service timing is similar in both tests. The resolution is to pause expansion of the new version and inspect its retry configuration. The finding is bounded: the new path increases time spent handling a timeout. It does not claim that the downstream service caused the deployment regression.
+
+For correlation, retain the resource identity, operation, deployment, trace context, and event timestamp. Check each field’s meaning before joining records. A shared service name does not mean two records came from the same instance, and close timestamps do not establish that a log belongs to a trace. If identifiers are absent, state that the records are only temporally associated. Compare both a failed case and a successful control so common background work is not mistaken for the differentiating behavior.
+
+```oca-lab
+{
+  "id": "otca-branch-002",
+  "type": "branch",
+  "title": "Correlate the invoice timeout",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A deployment is followed by invoice preview timeouts. The metric shows a small increase, but the population is mixed. What is the best first check?",
+      "choices": [
+        {
+          "label": "Filter the metric by preview operation and deployment, then compare affected and healthy traces.",
+          "next": "second",
+          "outcome": "The evidence is narrowed to the relevant operation and configuration boundary.",
+          "verdict": "best",
+          "explain": "This check tests the leading distinction without assigning an unsupported cause."
+        },
+        {
+          "label": "Restart every service and treat any improvement as proof the document service failed.",
+          "outcome": "The original evidence remains ambiguous and the investigation gains risk or noise.",
+          "verdict": "avoid",
+          "explain": "This action either changes several variables or mistakes a signal boundary for end-to-end proof."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The filtered traces show repeated downstream calls and a timeout log with matching trace context. What is the best resolution check?",
+      "choices": [
+        {
+          "label": "Declare the downstream service the root cause from the slow child span alone.",
+          "outcome": "The conclusion is not supported by the available evidence.",
+          "verdict": "avoid",
+          "explain": "Duration location, mismatched operation outcomes, and span naming each have limits that this choice ignores."
+        },
+        {
+          "label": "Compare both versions with a controlled staging request and inspect retry behavior before naming the cause.",
+          "outcome": "The finding stays bounded to tested behavior and a verified telemetry path.",
+          "verdict": "best",
+          "explain": "A controlled comparison distinguishes competing explanations and validates what the signal can establish."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Putting request attributes on the resource.** Keep producer identity separate from operation-specific details.
 - **Assuming every log automatically belongs to a trace.** Correlation requires trace context to be recorded or otherwise linked.
 - **Forcing asynchronous work into a false parent-child tree.** Model real causality and use links when they fit the relationship.
 - **Reading an aggregate metric as an individual event.** Use traces or safe logs to inspect a particular operation.
 - **Treating profile support as universal.** Confirm the language SDK, collector, and backend capabilities in the actual deployment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish resource identity, instrumentation scope, and span attributes.
 - Explain how trace context supports cross-signal investigation.
 - Select counters, gauges, or histograms for the measurement question.
 - Identify limits caused by aggregation, sampling, or missing instrumentation.
+:::
 
 ## Summary
 

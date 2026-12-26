@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A law office's Wi-Fi uses one password, set five years ago and known by every former employee, intern and visitor. A partner's laptop also connected automatically to a coffee-shop network named like the office's. The managing partner wants Wi-Fi that only current staff can join, with access removed the moment someone leaves. You need to compare wireless security options and the authentication systems behind them.
+:::
 
 ## What you need to know
 
@@ -125,20 +125,36 @@ Test the new design before switching everyone over: join a staff laptop, a phone
 
 Keep the RADIUS server's certificate renewal date in the team calendar. An expired certificate stops every enterprise Wi-Fi client from connecting at once, usually on a Monday morning, and the fix is much faster when the renewal steps are already written down.
 
-## Common pitfalls
+### Worked example: move staff to individual wireless authentication
 
+The shared staff password has been known by people who no longer work at the office. Before changing the network, inventory the staff devices and confirm which ones support the chosen WPA3-Enterprise or transition configuration. Keep a separate guest design with client isolation and internet access only. Do not treat a hidden SSID or MAC filter as a replacement for encryption and individual authentication. The purpose of the new design is to issue staff access through the directory-backed 802.1X and RADIUS path and make access removable for one person.
+
+Pilot the change with a managed laptop and a test account. Confirm that the client validates the RADIUS server certificate before it sends credentials. Check the RADIUS record for the test user, time and device, then disable the test account and verify that a new connection is refused. Also test the guest device: it should reach the internet but not the office network. Record the authentication type and cipher shown by `netsh wlan show interfaces`, and compare that result with the approved design. A successful connection by itself does not show that the device used the intended authentication method.
+
+Plan a transition for older clients instead of leaving mixed settings indefinitely. Announce the change date, move staff in groups, and keep the old shared-password network only for the approved transition window. At the end of that window, retire it and confirm that the staff SSID uses the intended enterprise configuration. If one older device cannot connect, identify its owner and support requirement, then choose an approved replacement or temporary exception with a review date. Do not weaken the staff network for every user to accommodate one undocumented device.
+
+Track certificate renewal as an operational dependency. Record the responsible owner and renewal date for the RADIUS server certificate, and keep the approved renewal steps with the network record. If several clients fail together, compare the timing and RADIUS logs before changing individual laptop settings. This distinguishes a shared authentication service problem from a single client profile issue and avoids broad changes that could disrupt working connections.
+
+Keep the test results with the change record, including which client profile and authentication mode were checked. If the expected RADIUS event is missing, pause the wider rollout and assign the investigation before changing more clients. A bounded pilot makes the result easier to compare and limits the scope of a mistaken configuration.
+
+:::predict A staff laptop connects to the office SSID, but its connection details show WPA2-Personal rather than the approved WPA3-Enterprise configuration. What should be checked before calling the rollout successful?
+Check the laptop's assigned Wi-Fi profile and the RADIUS authentication record, then confirm the approved certificate validation and enterprise authentication path. Association to the SSID alone does not prove the intended security mode was used.
+:::
+
+:::warning Common pitfalls
 - **WEP or WPA/TKIP still enabled** for an old device. Replace the device.
 - **Shared passphrase for staff.** Use 802.1X so access follows the account.
 - **Clients not validating the RADIUS certificate.** They can be tricked by rogue access points.
 - **Clock drift** breaking Kerberos sign-in.
 - **WPS left on.** Its PIN method can be brute forced.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare WEP, WPA, WPA2 and WPA3, including TKIP, AES and SAE.
 - Choose personal versus enterprise mode for a scenario.
 - Explain RADIUS, TACACS+, Kerberos and 802.1X roles.
 - Apply MFA and other hardening to wireless and network access.
+:::
 
 ## Summary
 

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription service begins returning more errors than usual after a database maintenance window. Its on-call dashboard shows request rate, error rate, and latency, while customer support supplies a timestamp and an affected operation. The operator needs a broad signal to establish the incident's scope, then enough detail to explain the behavior of an individual request without confusing aggregate data with event records.
+:::
 
 ## What you need to know
 
@@ -110,21 +110,39 @@ Start with a decision the metric must support. If an operator needs to distingui
 
 For log schemas, decide field meaning and type before creating dashboards that depend on them. Use a consistent event name and severity mapping. Preserve timestamps and trace context where available. When changing a schema, plan queries and consumers that depend on the old form. These practices make it possible to connect an aggregate symptom to an individual event without relying on informal text searches alone.
 
-## Common pitfalls
+### Incident review: an error-rate rise with a normal mean
 
+At 09:20 a subscription service begins returning intermittent failures after a database maintenance window. The request counter is steady, the error ratio rises from its normal baseline, and average latency changes very little. Support provides a timestamp and an operation name. The on-call engineer first checks metric definitions and grouping: the counter is a request count, the error ratio uses a bounded status-class attribute, and the latency chart is an average over the affected service. Those facts establish scope, but none identifies the event that caused an individual failure.
+
+Three explanations compete. The first is that request volume increased and made the error count look larger. The counter grouped by service and response class shows approximately the same request volume as the prior interval, while the proportion in the error class increases. The second is that one slow dependency raised the average. The average barely moves, but a latency distribution shows a change in the upper tail. This is compatible with a smaller group of requests waiting much longer while most remain fast. It does not prove a database cause.
+
+The third explanation is that a deployment changed database behavior. The operator selects one failed request from the affected interval and follows its trace. The trace shows the API span, a database client span, and a failed completion. A correlated log event at the same timestamp contains a timeout category and the operation name, with the trace context attached. A second failed trace contains the same dependency boundary. This pairing is stronger evidence than searching free-form logs for a customer identifier. A successful request in the same interval has a database span with shorter duration and no failure event.
+
+The team compares these examples with the deployment record and finds that the database maintenance window overlaps the increase. This is temporal alignment, not causal proof. The operator checks whether the failures are isolated to the affected service, whether the database span failures precede API errors, and whether a control service using the same database shows the same pattern. The control remains stable. The incident lead can now state that errors are concentrated in the subscription service's database operation during the window, while still keeping the deployment as a candidate cause pending the database team's evidence.
+
+The metric supports detection and scope. The trace shows the operation sequence and where the request failed. The log preserves the event details needed to distinguish timeout from validation failure. These signals complement each other because their data shapes answer different questions. A metric point is an aggregation, so it cannot identify the exact request. A trace may be sampled or incomplete, so it cannot be treated as a complete request census. A log record may be missing context or have inconsistent fields, so correlation should be checked rather than assumed.
+
+For follow-up, the team records the metric query window, dimensions, and aggregation; the trace IDs for the representative examples; and the log event names and timestamps. It avoids putting arbitrary exception strings or user values into metric attributes, where every distinct value could create a new series. It also checks that log timestamps represent event time and that trace context is preserved through the service boundary. The decision to roll back or adjust the database is made from the combined evidence and the responsible team's change record, not from one signal alone.
+
+:::predict Request volume stays flat, the error ratio rises, average latency stays nearly flat, and the upper latency tail expands. A failed trace contains a slow database child and a correlated timeout log. What does the metric evidence establish, and what does it not establish?
+It establishes that the affected population has more errors and a worse latency tail despite stable volume. It does not identify a specific failed request or prove the database change caused the incident. The trace and log support the database-operation explanation for sampled requests; compare additional examples and the change timeline before assigning cause.
+:::
+
+:::warning Common pitfalls
 - **Treating a metric value as an individual request record.** Use a trace or log to inspect a specific operation.
 - **Using averages as the only latency view.** Inspect the distribution and the time window.
 - **Adding unique identifiers as metric attributes.** Keep dimensions bounded and operationally meaningful.
 - **Assuming valid JSON is a stable log schema.** Define consistent field names, types, and meanings.
 - **Assuming trace and log correlation happens without context.** Verify instrumentation and preservation of IDs.
 - **Storing sensitive values in telemetry.** Minimize data and apply redaction and access controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match metric instruments and aggregation to the measurement question.
 - Distinguish metric cardinality and aggregate data from individual trace or log detail.
 - Recognize stable structured logs and the role of trace context in correlation.
 - Combine signals to investigate an incident and confirm broad recovery.
+:::
 
 ## Summary
 

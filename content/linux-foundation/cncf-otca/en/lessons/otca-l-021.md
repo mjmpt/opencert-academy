@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital group has applications on virtual machines and Kubernetes nodes. Its security team wants credentials and filtering managed centrally, while application teams need telemetry to keep flowing during brief network interruptions. The platform team must select Collector deployment patterns that fit both requirements without placing one central process on every application host.
+:::
 
 ## What you need to know
 
@@ -110,21 +110,41 @@ Use a staged rollout. Start with a canary node or noncritical workload. Compare 
 
 Plan for process restarts and node replacement. Reproduce agent configuration as hosts or pods are recreated. Monitor gateway replica health and capacity. Confirm whether a local queue survives process or node loss, and describe outage behavior accurately.
 
-## Common pitfalls
+### Incident review: choose placement from observed failure boundaries
 
+A hospital group has VM applications and Kubernetes workloads. It wants backend credentials held centrally, while short network interruptions should not immediately interrupt application requests. The team compares three designs: every application exports directly to a gateway, each host or node runs an agent that forwards to a gateway, or each workload pod receives a sidecar. A diagram alone cannot settle the choice. The decision depends on telemetry origin, ownership, local collection needs, queue behavior, and the failure domains the team can operate.
+
+The VM pilot provides evidence. Applications export to a host agent over a local endpoint. During a brief gateway maintenance interval, request latency remains stable, while the agent's export queue grows and later drains. This shows that the tested configuration decouples the application from that short interruption. It does not establish durable buffering through a host reboot, and it does not predict behavior during a longer outage. The platform team checks queue type, limits, and restart behavior before documenting the boundary. The central gateway retains backend credentials, which matches the security requirement.
+
+For Kubernetes, a node agent can serve multiple local workloads and collect node-level signals. A sidecar would isolate one application's Collector configuration and lifecycle, but it adds a container and resource needs to every pod. The pilot shows that the workloads share the same receiver policy and export path, so a node-level agent is easier to operate. If one application later requires unique processing or a different trust boundary, the team can evaluate a sidecar for that workload rather than changing every service.
+
+A competing concern is gateway availability. The gateway tier is a shared dependency, so the platform team checks replica health, capacity, and client traffic distribution. A generic connection-level balancer may leave a long-lived OTLP gRPC connection attached to one backend; the team verifies that the chosen distribution behavior suits its protocol and traffic pattern. A readiness probe alone does not demonstrate that telemetry reaches the backend. The canary test follows a trace from the local receiver through the gateway to backend arrival.
+
+Another explanation for apparent loss is missing resource context. The first pilot trace reaches the gateway but lacks the expected node identity. The team verifies that processors and exporters preserve the required resource attributes through both tiers. The second canary includes the expected host or workload identity and is queryable at the backend. This finding is separate from network delivery. A trace can arrive and still be difficult to attribute if context or resource data is lost.
+
+The selected design uses host agents for VM workloads, node agents for the shared Kubernetes path, and a gateway pool for central processing and backend credentials. The team explicitly declines to promise survival through node loss because the tested queues are not demonstrated as durable across that event. It defines separate alerts for local receiver inactivity, agent export failures, gateway capacity, and backend ingestion. These indicators identify the failed boundary faster than one end-to-end red status.
+
+The design remains reviewable as conditions change. If a service needs pod-specific isolation, a sidecar may become appropriate. If the backend safely accepts direct traffic and credential distribution is solved, a small environment might omit a gateway. Such changes require new evidence about operational ownership and failure behavior. Deployment patterns are choices about placement and responsibility, not guarantees that telemetry is complete or available.
+
+:::predict In a pilot, VM applications continue responding during a short gateway interruption, and the local agent queue later drains. The team has not tested host restart or a long outage. What can it safely claim?
+It can claim that the tested agent configuration buffered and later exported data during the observed short interruption. It cannot claim durable delivery through host loss or an extended outage. Verify queue storage and restart behavior before promising those guarantees, and retain gateway health and backend arrival checks.
+:::
+
+:::warning Common pitfalls
 - **Treating a gateway as automatically highly available.** Run multiple instances or provide a documented recovery plan, and verify traffic distribution.
 - **Putting every function in one central tier.** Local host collection may require agents even when processing is centralized.
 - **Adding sidecars without sizing pods.** Include Collector CPU and memory in workload requests and capacity review.
 - **Assuming queues are durable.** Verify queue type and storage behavior before promising delivery through restarts.
 - **Using a load balancer without checking protocol behavior.** Confirm how it handles long-lived OTLP gRPC connections.
 - **Exposing an agent receiver broadly.** Restrict who can send telemetry and protect credentials at each placement boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an agent's near-workload role from a gateway's shared-service role.
 - Select node, sidecar, or central placement based on collection scope and ownership.
 - Recognize that combining agents and gateways is a valid architecture.
 - Identify availability, network, credentials, and resource consequences of placement.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The MDM dashboard flags two devices as non-compliant: an Android phone reported as "rooted" and an iPhone running an old OS. A third user says her phone has used 8 GB of mobile data in a week although she "barely uses it", and a fourth received a pop-up saying her phone is infected and she must install a cleaning app. Each case needs a security-focused response, not just a performance fix.
+:::
 
 ## What you need to know
 
@@ -110,19 +110,19 @@ Review blocked-app lists and compliance rules every quarter so they keep up with
 
 Keep the user informed throughout, and confirm with them once the device is clean and back in use.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Allowing an exception for a rooted device** "just this once".
 - **Treating high data use as a billing issue** without checking which app used it.
 - **Installing the "cleaner" app** the fake warning suggests.
 - **Forgetting to reset passwords** after possible data theft.
 - **Full wiping a personal device** when a selective wipe was appropriate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify security concerns: spoofed apps, sideloading, rooting and jailbreaking, excessive permissions, developer mode, outdated OS.
 - Recognize symptoms: high data use, sluggishness, limited internet, unexpected apps, fake warnings, leaked data.
 - Apply fixes: remove apps, revoke permissions, check profiles, update, scan, reset passwords, factory reset or MDM wipe.
+:::
 
 ## Summary
 
@@ -131,3 +131,15 @@ Keep the user informed throughout, and confirm with them once the device is clea
 - Fake security warnings come from websites; do not install the suggested app.
 - Use MDM compliance to block risky devices automatically.
 - Selective wipe for BYOD; full wipe for corporate devices.
+
+## Worked diagnostic: unexplained mobile data use
+
+A user reports unusually high data use and receives a full-screen warning that claims the phone is infected. Treat the warning as untrusted content. Do not install its suggested cleaner or call a number shown on screen. Ask whether it appeared in a browser or in a managed security app, and have the user close the page without following its links. Record the app or site name and the time. This avoids turning a scare message into an installation event.
+
+Next, review the device's per-app data and battery usage with the user. Here, one unfamiliar flashlight app accounts for most of the reported data and requests contacts and SMS access that do not fit its stated purpose. The app came from an advertisement rather than the organization's approved channel. Those are relevant indicators, but they do not alone prove what information was transmitted. Preserve the app name, installation source, permission list, and usage evidence for the security contact. Follow the organization's process for removing the app and checking the device. Revoke unnecessary permissions, assess whether accounts used on the phone may be exposed, and reset credentials from a trusted device if the response team advises it.
+
+Then check the management state. If the device is corporate owned, use the authorized management process to contain or wipe it when required. For a personally owned device, discuss a selective removal of company data and access block with the owner and follow BYOD policy. A full factory reset can erase personal information, so confirm scope and backup needs before anyone starts one. After remediation, verify the device's compliance state and confirm that the user can access approved work resources. A restored connection is not proof that the original app or its access has been fully understood.
+
+:::predict Which evidence justifies treating the flashlight app as suspicious, and what does it not establish?
+Evidence: the app came from an advertisement, used most of the reported mobile data, and requested contacts and SMS access unrelated to its purpose. This supports investigation and removal under policy, but does not prove which data left the device or identify a specific threat.
+:::

@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-2.7
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.7]
 lang: de
 title: "Mobile und eingebettete Geräte absichern"
 summary: "So schützen Sie Smartphones, Tablets und IoT-Geräte: Bildschirmsperren und Biometrie, Verschlüsselung, Fernortung und Fernlöschung, Betriebssystem- und App-Updates, MDM-Richtlinien für Firmen- und BYOD-Geräte sowie die Grenzen der Sicherheit bei eingebetteten Systemen und IoT."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices"
+    checked: 2026-11-24
+    expect: ["mobile devices"]
+  - url: https://source.android.com/docs/security/features/encryption
+    title: "Android encryption (Android Open Source Project)"
+    checked: 2026-11-24
+    expect: ["encryption"]
+  - url: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune
+    title: "What is Microsoft Intune (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["intune"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Vertriebsleiterin lässt ihr Smartphone im Taxi liegen. Darauf befinden sich geschäftliche E-Mails, die CRM-App, Kundenkontakte und gespeicherte WLAN-Zugangsdaten. In derselben Woche installiert das Haustechnik-Team intelligente Thermostate und IP-Kameras, die „einfach nur das Büro-WLAN-Passwort“ brauchen sollen. Die Sicherheitsleitung fragt den Helpdesk, was für das verlorene Smartphone sofort getan werden kann und welche Regeln künftig für Mobiltelefone und smarte Geräte gelten sollen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -102,20 +122,20 @@ Mobile Sicherheit hängt vom Verhalten der Nutzenden ab: verlorene Geräte sofor
 
 Prüfen Sie den MDM-Compliance-Bericht wöchentlich. Er führt Geräte auf, die veraltet sind, keinen Sperrcode haben, gerootet bzw. gejailbreakt sind oder sich kürzlich nicht gemeldet haben. Jedes davon bedeutet entweder eine Erinnerung an die nutzende Person oder eine Sperrung des Geräts bis zur Behebung. Geräte, die sich seit Wochen nicht gemeldet haben, sind möglicherweise verloren gegangen, ohne dass jemand es gemeldet hat.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Geräte ohne Sperrcode.** Verschlüsselungsschlüssel sind dann nur unzureichend geschützt.
 - **Vollständiges Löschen auf einem privaten Gerät.** Verwenden Sie bei BYOD das selektive Löschen.
 - **Tagelanges Warten vor Maßnahmen bei einem verlorenen Gerät.** Sperren und widerrufen Sie den Zugriff sofort.
 - **IoT-Geräte im Mitarbeitenden-WLAN.** Isolieren Sie sie in einem eigenen Netzwerk.
 - **Zulassen von Geräten mit Jailbreak oder Root-Zugriff.** Blockieren Sie diese über Compliance-Regeln.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Bildschirmsperren, Biometrie, Begrenzung von Fehlversuchen und Verschlüsselung auf mobilen Geräten konfigurieren.
 - Ortungs-Apps, Fernsperre, Fernlöschung und Aktivierungssperre einsetzen.
 - MDM-Richtlinien anwenden, einschließlich der Unterschiede zwischen Firmengeräten und BYOD.
 - Eingebettete und IoT-Geräte durch Updates, Segmentierung und Inventarisierung absichern.
+:::
 
 ## Zusammenfassung
 
@@ -124,3 +144,17 @@ Prüfen Sie den MDM-Compliance-Bericht wöchentlich. Er führt Geräte auf, die 
 - Firmengeräte erhalten eine vollständige Verwaltung; BYOD erhält Arbeitsprofile und selektives Löschen.
 - Halten Sie Betriebssystem und Apps aktuell; blockieren Sie Geräte mit Jailbreak.
 - Isolieren Sie IoT-Geräte und ändern Sie deren Standardeinstellungen.
+
+## Reaktion auf mobile Geräte und laufende Kontrollen
+
+Bei einem verlorenen Gerät erfassen Sie Zeitpunkt, Ort, Eigentümerschaft, letzte bekannte Verbindung und vorhandene Verwaltungsfunktionen. Sperren oder orten Sie es über den genehmigten MDM-Prozess. Prüfen Sie, ob geschäftliche Daten verschlüsselt und geschützt sind, und lassen Sie bei Bedarf Unternehmensdaten selektiv entfernen. Eine vollständige Fernlöschung kann persönliche Daten auf BYOD-Geräten vernichten. Stimmen Sie die Maßnahme mit Richtlinie und Eigentümer ab und dokumentieren Sie sie.
+
+Testen Sie Richtlinien an einer repräsentativen Gerätegruppe, bevor Sie sie breit ausrollen. Prüfen Sie Updates, Verschlüsselung, Bildschirmsperre, App-Zugriff und Meldestatus. Ein MDM-Befehl beweist nicht, dass das Gerät ihn erhalten oder umgesetzt hat. Erfassen Sie Ausnahmen und nicht erreichbare Geräte und legen Sie Nachverfolgung fest.
+
+### Worked Example: verlorenes Verkaufstelefon
+
+Eine Vertriebsmitarbeiterin meldet ein verlorenes, verwaltetes Smartphone. Prüfen Sie den letzten Kontakt, Gerätestatus und ob Unternehmensdaten in einem verwalteten Arbeitsprofil liegen. Sperren und orten Sie das Gerät nach Richtlinie. Bestätigen Sie, welche Daten durch selektives Entfernen gelöscht werden und welche privaten Fotos bei einer vollständigen Löschung betroffen wären. Fordern Richtlinie oder Risikolage einen vollständigen Wipe, informieren Sie die Eigentümerin und dokumentieren Sie Freigabe und Ergebnis. Ändern Sie betroffene Zugangsdaten nach dem vorgesehenen Verfahren.
+
+:::predict Ein verlorenes Telefon ist privat, hat ein verwaltetes Arbeitsprofil und enthält persönliche Fotos. Welche Belege sollten entscheiden, ob Support eine vollständige Löschung oder das selektive Entfernen von Unternehmensdaten anfordert?
+Prüfen Sie MDM-Status und Richtlinie, Verschlüsselung und Schutz der Unternehmensdaten, letzte Verbindung sowie Umfang der verwalteten Daten. Berücksichtigen Sie die Auswirkungen auf persönliche Daten und holen Sie die vorgeschriebene Freigabe ein.
+:::

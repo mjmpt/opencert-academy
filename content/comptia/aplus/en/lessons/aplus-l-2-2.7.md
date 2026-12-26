@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A sales manager leaves her phone in a taxi. It holds company email, the CRM app, client contacts and saved Wi-Fi credentials. The same week, the facilities team installs smart thermostats and IP cameras that "just need the office Wi-Fi password". The security lead asks the help desk what can be done for the lost phone right now, and what rules should apply to phones and smart devices from now on.
+:::
 
 ## What you need to know
 
@@ -122,20 +122,20 @@ Mobile security depends on user behavior: report lost devices immediately, do no
 
 Review the MDM compliance report weekly. It lists devices that are out of date, missing a passcode, jailbroken or not checked in recently, and each one is either a reminder to the user or a device to block until it is fixed. Devices that have not checked in for weeks may be lost without anyone reporting it.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Devices without passcodes.** Encryption keys are then poorly protected.
 - **Full wipe on a personal device.** Use selective wipe for BYOD.
 - **Waiting days before acting on a lost device.** Lock and revoke access at once.
 - **IoT devices on the staff Wi-Fi.** Isolate them on their own network.
 - **Allowing jailbroken or rooted devices.** Block them through compliance rules.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure screen locks, biometrics, failed-attempt limits and encryption on mobile devices.
 - Use locator apps, remote lock, remote wipe and activation lock.
 - Apply MDM policies, including corporate versus BYOD differences.
 - Secure embedded and IoT devices with updates, segmentation and inventory.
+:::
 
 ## Summary
 
@@ -144,3 +144,23 @@ Review the MDM compliance report weekly. It lists devices that are out of date, 
 - Corporate devices get full management; BYOD gets work profiles and selective wipe.
 - Keep OS and apps updated; block jailbroken devices.
 - Isolate IoT devices and change their defaults.
+
+## Mobile device response and ongoing controls
+
+For a lost phone, establish the facts before choosing a response: who owns it, whether it is personally or organization owned, when it was last seen, what data and accounts it can reach, and whether it is enrolled in device management. Ask the user to report the loss through the approved channel. Notify the responsible security or management team promptly, because the user may not have authority to remove company data or sessions. Record the device identifier and timeline in the ticket, but avoid putting sensitive client details there.
+
+The next step depends on ownership and available management controls. A company-owned phone may support a full wipe under policy. A personally owned phone may support removal of a managed work profile or company applications while preserving personal data. Confirm enrollment and policy before issuing a wipe action. If location is available, use it only through the approved service and follow organizational privacy rules. A location result can be stale or imprecise, so treat it as response evidence, not a reason to confront someone.
+
+Protect accounts as well as the handset. The organization may revoke sessions, remove the device from trusted access, or require new authentication. Follow its identity process and consider which email, CRM, VPN, and Wi-Fi credentials were stored or accessible. Do not assume remote wipe completes instantly while a device is offline. Track the command state and confirm the management console reports completion when possible. If it remains pending, keep the incident open and use approved account-side protections. Explain how the user can enroll a replacement and restore managed data.
+
+For newly installed thermostats and cameras, separate convenience from authorization. Devices should not receive staff Wi-Fi credentials just because that is the fastest setup. Ask the facilities owner for an inventory, vendor support requirements, and intended network access. Place the devices on an appropriate guest or IoT network when supported. Confirm they cannot access staff workstations or shared files. Change default credentials, update firmware through the supported process, and document who owns maintenance. If the router cannot provide separation, record the limitation and plan a supported improvement. A different SSID alone does not prove isolation.
+
+### Worked diagnostic: lost sales phone
+
+The ticket says the manager lost a phone in a taxi at 09:10. The device is enrolled in management, last checked in at 08:42, and is personally owned with a managed work profile. The manager confirms company email and CRM use, and that personal photos are also on the device. These details indicate that a full wipe could affect personal data. Follow the BYOD response policy, notify the designated security contact, use supported selective removal or profile retirement if authorized, and request relevant account session protections. The check-in time does not prove the device is online now. Track pending management action and verify resulting status. Tell the manager how to report the loss under policy without delaying company account protections.
+
+After the incident, review whether the phone had a strong screen lock, current encryption status, and supported management enrollment. Use the review to improve training and configuration, not to blame the user. Confirm that replacement and access removal steps are documented. An after-action note should identify the timeline, controls applied, unresolved status, and follow-up owner.
+
+:::predict A lost phone is personally owned, has a managed work profile, and contains personal photos. What evidence should determine whether support requests a full wipe or selective company-data removal?
+Check ownership, enrollment, organizational policy, and available management options. The managed profile and personal data make authorized selective removal a safer fit when policy and tooling support it. Do not assume a full wipe is acceptable.
+:::

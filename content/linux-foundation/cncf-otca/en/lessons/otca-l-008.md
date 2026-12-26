@@ -39,9 +39,9 @@ status: draft
 exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
 ---
 
-## Scenario
-
+:::brief Scenario
 A public library’s digital services team receives complaints that patrons cannot renew books during the evening rush. Infrastructure dashboards show all web instances running and CPU below its alert threshold. The service owner asks whether the service met its reliability target and what evidence should guide a change window. The analyst must choose measures that reflect patron experience, not just machine activity.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,76 @@ An incident summary can state: “Evening renewal completion declined compared w
 
 This approach also guides alert design. Alert on a user-impacting symptom when enough events exist to make the signal meaningful. Pair it with a diagnostic view that can explain likely location. For low-volume services, a percentage alone can be noisy because a small number of attempts changes the ratio substantially. Show the count and choose a window that gives responders actionable evidence. A dashboard should identify its time range, filters, numerator, denominator, and data delay so a reviewer can interpret it correctly.
 
-## Common pitfalls
+### Evidence review and decision
 
+During the next evening shift, the analyst compares 120 eligible renewals with the prior comparable shift. The dashboard reports 111 successes now and 118 previously, while CPU remains similar. Before opening a change, check whether the denominator and collection coverage stayed stable. The leading explanations are a catalog slowdown, a changed eligibility rule, or missing telemetry. A trace sample with slow catalog writes and matching timeout logs supports the first explanation; the unchanged request count weakens the collection-gap explanation. The maintenance schedule change is accepted only after the next comparable shift shows recovery in completed renewals, with request volume still present.
+
+```oca-lab
+{
+  "id": "otca-008-evidence-branch",
+  "type": "branch",
+  "title": "Evaluate the renewal reliability incident",
+  "prompt": "Use the incident evidence to select the best next operational decision at each step.",
+  "start": "step-one",
+  "nodes": {
+    "step-one": {
+      "prompt": "Patrons report failed evening renewals. The latest window has 120 eligible attempts and 111 confirmed completions; the comparable prior window had 120 and 118. Host CPU is unchanged. Choose the next investigation step.",
+      "choices": [
+        {
+          "label": "Compare the renewal definition and ingestion counts, then inspect slow renewal traces and catalog write logs for the affected window.",
+          "explain": "The stable denominator and present events make an outcome regression credible. Traces and logs can distinguish a catalog delay from a changed rule or a collection gap.",
+          "next": "outcome-check",
+          "verdict": "best",
+          "outcome": "Evidence based decision selected"
+        },
+        {
+          "label": "Raise CPU capacity because every reliability incident is caused by host saturation.",
+          "explain": "CPU is unchanged and does not identify the failing user operation. Capacity changes without evidence could leave the catalog path untouched.",
+          "verdict": "avoid",
+          "outcome": "Unsupported decision avoided"
+        }
+      ]
+    },
+    "outcome-check": {
+      "prompt": "Evidence shows slow catalog writes and lock-wait timeouts, while counts remain stable. What should the change window test?",
+      "choices": [
+        {
+          "label": "Declare success when CPU drops, even if renewal confirmations remain low.",
+          "explain": "Resource use is diagnostic evidence. The ticket concerns completed renewals, so an unchanged user outcome means the issue remains.",
+          "verdict": "avoid",
+          "outcome": "Unsupported decision avoided"
+        },
+        {
+          "label": "Move index maintenance outside the evening rush, then compare completion ratio, latency distribution, and ingestion volume in the next comparable window.",
+          "explain": "This tests the supported explanation and keeps the user outcome as acceptance evidence. Stable ingestion helps rule out a telemetry-only improvement.",
+          "verdict": "best",
+          "outcome": "Evidence based decision selected"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The renewal rate fell while CPU stayed steady, and catalog latency rose. What evidence best separates a real user impact from a changed denominator or telemetry gap?
+Check eligible attempt counts and collection coverage first, then compare completed renewals with slow traces and catalog timeout logs. This tests the outcome and the two competing explanations before the team changes capacity.
+:::
+
+:::warning Common pitfalls
 - **Using host health as a proxy for user success.** Measure the completed action that patrons need.
 - **Leaving the denominator undefined.** Specify eligible attempts, exclusions, and handling of ambiguous outcomes.
 - **Relying on averages.** Inspect distributions and threshold counts to find slow subsets.
 - **Treating a target as a diagnostic cause.** Objectives describe desired performance; traces, logs, and component metrics help investigate causes.
 - **Ignoring traffic and collection changes.** Compare counts and verify telemetry ingestion before interpreting a rate shift.
 - **Adding personal identifiers to telemetry.** Use bounded operational attributes and follow privacy controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a service indicator from an objective applied to that indicator.
 - Select user-centered success and latency measures for a stated service operation.
 - Explain why infrastructure health alone does not demonstrate user-visible reliability.
 - Combine outcome measures with traces, logs, and diagnostic metrics while preserving uncertainty.
+:::
 
 ## Summary
 

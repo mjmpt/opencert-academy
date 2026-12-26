@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional billing service has complete spans in local debug output but gaps in its central trace backend during traffic bursts. The platform team needs to distinguish SDK processing and export stages, then choose checks that do not hide dropped data. The service runs continuously, so a change that blocks request threads or loses queued spans during shutdown needs a controlled rollout.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,40 @@ For a continuously running service, do not flush after each span. Let the batch 
 
 A practical incident record should state the tested SDK version, processor type, effective queue and delay settings, exporter target, observed drop or failure counters, and the time window. Avoid recording credentials or sensitive span attributes in the incident. Change one stage at a time in a controlled rollout, and compare the same traffic pattern before and after.
 
-## Common pitfalls
+### Incident review: spans visible locally but absent centrally
 
+A billing service emits complete spans to a local debug exporter, yet the central backend shows gaps during a burst. The first tempting explanation is that instrumentation failed to create spans. The local output argues against that for the inspected process and interval, but it does not prove every request was instrumented. The team writes down the exact time range, SDK version, process instance, and a few trace IDs, then compares local creation with the configured processor and exporter path.
+
+A second explanation is exporter connectivity. The SDK's batch processor can hold spans before export, so a remote endpoint outage may produce exporter errors or a growing queue even while application code creates spans successfully. The operator checks exporter failure counters, queue occupancy and the timestamps of connection errors. In this case, errors begin at the same time as the backend gaps, while the local debug output remains complete. This supports an export-path issue, but the team also checks whether the backend rejected data after accepting the connection.
+
+A third explanation is overload or queue pressure. During the burst, the queue reaches its configured capacity and drop counters increase. The exporter error rate also rises. A short test with lower traffic shows successful exports, but this alone cannot distinguish capacity limits from an intermittent network path. The team compares a stable interval, the burst interval, and a controlled replay with the same service version. It avoids forcing flushes on every request because that would add synchronous work to the request path and could conceal the normal batching behavior being investigated.
+
+The resolution is staged. First the platform owner verifies the endpoint and backend acceptance records for the matching timestamps. Then the application owner checks processor and exporter settings, including the effective queue configuration and shutdown behavior. A canary with a measured traffic profile is observed for queue growth, export failures, and backend arrivals. Only after the evidence points to sustained throughput pressure does the team adjust capacity or queue behavior. If network errors dominate instead, changing queue size would only delay the symptom and could increase memory use.
+
+Shutdown is part of the same operational story. A process restart can end with spans waiting in memory. The service should invoke SDK shutdown as part of orderly termination and respect the environment's termination deadline. A force flush is for cases that require it, not a substitute for a normal lifecycle. The team tests termination under a representative queue load and checks whether the configured shutdown window allows the processor to export pending spans. It does not promise durability when the queue is in memory or when the process is killed before shutdown completes.
+
+The incident record distinguishes three quantities: spans ended by the application, spans accepted by the processor, and spans confirmed by the backend. These are not interchangeable. An increase at the first stage with a decline at the last narrows the fault to processing, export, transport, or backend ingestion. A single successful trace proves only that one item traversed the path. Counters and repeated samples are needed to judge a burst.
+
+:::predict Local debug output contains the expected trace IDs. During the same burst, the batch queue reaches capacity, drop counters increase, and the exporter reports connection failures. What should the operator verify before changing the queue size?
+Correlate exporter errors with backend acceptance and network evidence, then confirm the effective queue settings and reproduce the traffic pattern on a canary. Queue pressure is real, but a larger in-memory queue may only postpone loss if the endpoint remains unreachable. Preserve the normal request path and test graceful shutdown separately.
+:::
+
+:::warning Common pitfalls
 - Blaming the collector before checking whether spans were recorded and passed to a processor. Verify the in-process stages first.
 - Treating a batch queue as durable storage. It is a finite in-memory buffer and can drop data when full.
 - Increasing queue size without measuring memory or exporter drain rate. This can delay the failure while increasing resource pressure.
 - Using a simple processor in a high-volume service without considering synchronous export overhead. Match processor behavior to workload and SDK guidance.
 - Calling flush for every request. Reserve it for lifecycle boundaries where pending data might otherwise be lost.
 - Assuming a successful flush means the backend query interface already displays every record. Separate export completion from backend processing and indexing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the processor as the bridge between span lifecycle events and exporter work.
 - Distinguish immediate simple processing from batch collection and export.
 - Recognize that a full batch queue can drop spans and that buffering cannot repair sustained downstream failure.
 - Trace missing data through recording, processing, export, and receiving stages.
 - Choose flush or shutdown at an appropriate lifecycle boundary rather than on every request.
+:::
 
 ## Summary
 

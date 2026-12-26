@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-3.4
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-3.4]
 lang: de
 title: "Sicherheitsprobleme bei mobilen Betriebssystemen und Apps beheben"
 summary: "So erkennen und beheben Sie Sicherheitsprobleme auf Smartphones und Tablets: Apps aus inoffiziellen Quellen, gerootete oder gejailbreakte Geräte, hoher Datenverbrauch, unerwartete Berechtigungen, gefälschte Sicherheitswarnungen, abgeflossene persönliche Daten sowie Geräte, die gegen die MDM-Compliance verstoßen."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices"
+    checked: 2026-11-24
+    expect: ["mobile devices"]
+  - url: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune
+    title: "What is Microsoft Intune (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["intune"]
+  - url: https://source.android.com/docs/security/features/encryption
+    title: "Android encryption (Android Open Source Project)"
+    checked: 2026-11-24
+    expect: ["encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Das MDM-Dashboard markiert zwei Geräte als nicht konform: ein Android-Smartphone wird als „rooted“ gemeldet und ein iPhone läuft mit einem veralteten Betriebssystem. Eine dritte Mitarbeiterin berichtet, ihr Smartphone habe in einer Woche 8 GB mobile Daten verbraucht, obwohl sie es „kaum nutzt“, und eine vierte erhielt ein Pop-up mit der Meldung, ihr Telefon sei infiziert und sie müsse eine Bereinigungs-App installieren. Jeder Fall erfordert eine sicherheitsorientierte Reaktion und nicht nur eine Leistungsoptimierung.
+:::
 
 ## Was Sie wissen müssen
 
@@ -90,19 +110,19 @@ Prüfen Sie Sperrlisten für Apps und Compliance-Regeln vierteljährlich, damit 
 
 Halten Sie die betroffene Person durchgehend auf dem Laufenden und bestätigen Sie gemeinsam, wenn das Gerät wieder sauber und einsatzbereit ist.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Eine Ausnahme für ein gerootetes Gerät gewähren**, „nur dieses eine Mal“.
 - **Hohen Datenverbrauch als reines Abrechnungsproblem behandeln**, ohne zu prüfen, welche App ihn verursacht hat.
 - **Die in der gefälschten Warnung vorgeschlagene „Cleaner“-App installieren.**
 - **Nach einem möglichen Datenabfluss das Zurücksetzen der Passwörter vergessen.**
 - **Ein privates Gerät vollständig löschen**, obwohl ein selektives Löschen angebracht war.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Sicherheitsrisiken erkennen: gefälschte Apps (Spoofing), Sideloading, Rooting und Jailbreaking, übermäßige Berechtigungen, Entwicklermodus, veraltetes Betriebssystem.
 - Symptome erkennen: hoher Datenverbrauch, Trägheit, eingeschränktes Internet, unerwartete Apps, gefälschte Warnungen, abgeflossene Daten.
 - Maßnahmen anwenden: Apps entfernen, Berechtigungen entziehen, Profile prüfen, aktualisieren, scannen, Passwörter zurücksetzen, Werkseinstellungen oder MDM-Löschung.
+:::
 
 ## Zusammenfassung
 
@@ -111,3 +131,15 @@ Halten Sie die betroffene Person durchgehend auf dem Laufenden und bestätigen S
 - Gefälschte Sicherheitswarnungen stammen von Websites; installieren Sie die vorgeschlagene App nicht.
 - Nutzen Sie MDM-Compliance, um riskante Geräte automatisch zu blockieren.
 - Selektives Löschen für BYOD; vollständiges Löschen für Firmengeräte.
+
+## Diagnosebeispiel: unerklärlich hoher mobiler Datenverbrauch
+
+Eine Person meldet ungewöhnlich hohen Datenverbrauch und sieht eine bildschirmfüllende Warnung, das Telefon sei infiziert. Behandeln Sie die Warnung als nicht vertrauenswürdigen Inhalt. Installieren Sie weder das vorgeschlagene Bereinigungsprogramm noch rufen Sie eine angezeigte Nummer an. Fragen Sie, ob die Warnung im Browser oder in einer verwalteten Sicherheits-App erschien. Lassen Sie die Person die Seite schließen, ohne Links zu öffnen. Notieren Sie App- oder Seitennamen und Zeitpunkt. So wird aus einer Schreckmeldung kein Installationsvorgang.
+
+Prüfen Sie danach gemeinsam den Daten- und Akkuverbrauch je App. Hier verursacht eine unbekannte Taschenlampen-App den größten Teil des Datenverbrauchs und fordert Zugriff auf Kontakte und SMS an, was nicht zu ihrem Zweck passt. Die App stammt aus einer Werbeanzeige statt aus dem genehmigten Kanal der Organisation. Das sind relevante Hinweise, beweisen aber nicht, welche Informationen übertragen wurden. Sichern Sie App-Name, Installationsquelle, Berechtigungsliste und Nutzungsdaten für die Sicherheitsstelle. Folgen Sie dem Organisationsprozess, um die App zu entfernen und das Gerät zu prüfen. Entziehen Sie unnötige Berechtigungen, bewerten Sie eine mögliche Gefährdung der auf dem Telefon verwendeten Konten und setzen Sie Zugangsdaten von einem vertrauenswürdigen Gerät aus zurück, falls das Einsatzteam dazu rät.
+
+Prüfen Sie anschließend den Verwaltungsstatus. Bei einem Firmengerät nutzen Sie den autorisierten Verwaltungsprozess zur Eindämmung oder Löschung, wenn erforderlich. Bei einem privaten Gerät besprechen Sie mit der Besitzerin oder dem Besitzer die selektive Entfernung von Firmendaten und die Sperre des Zugriffs und folgen der BYOD-Richtlinie. Ein vollständiges Zurücksetzen kann private Informationen löschen. Klären Sie daher Umfang und Sicherungsbedarf, bevor jemand damit beginnt. Prüfen Sie nach der Behebung den Compliance-Status und bestätigen Sie, dass die Person auf genehmigte Arbeitsressourcen zugreifen kann. Eine wiederhergestellte Verbindung beweist nicht, dass die ursprüngliche App oder ihr Zugriff vollständig aufgeklärt wurde.
+
+:::predict Welche Belege rechtfertigen es, die Taschenlampen-App als verdächtig zu behandeln, und was beweisen sie nicht?
+Belege: Die App stammt aus einer Werbeanzeige, verbrauchte den größten Teil des gemeldeten mobilen Datenvolumens und forderte Kontakte- und SMS-Zugriff an, der nicht zu ihrem Zweck passt. Das rechtfertigt eine Prüfung und Entfernung nach Richtlinie, beweist aber weder, welche Daten das Gerät verlassen haben, noch eine konkrete Bedrohung.
+:::

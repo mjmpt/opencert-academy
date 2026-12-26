@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer sees a slow checkout request in its API trace, but the inventory lookup and payment job appear as separate traces. The API publishes a message to a queue, and a worker handles it several seconds later. The incident lead asks the observability engineer to retain causal trace links without putting customer data into message headers.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,34 @@ During the incident, compare the checkout span’s trace ID with the inventory a
 
 The operational record should identify where context was lost: producer injection, transport preservation, consumer extraction, or span creation. A proxy or broker can remove metadata even when application code is correct. Capture a sanitized header or message-property sample and the component configuration. Do not copy production trace values into a public ticket.
 
-## Common pitfalls
+### Trace break: separate missing context from a new root
 
+A checkout request crosses an API gateway, an order service, and a payment adapter. The dashboard shows gateway and order spans, but payment spans appear as unrelated roots. The payment team suspects sampling because only some requests show the break. The gateway team suspects a proxy is removing headers. A third possibility is that the payment adapter creates a new trace because its instrumentation extracts a different propagation format.
+
+For one controlled request, the incident lead records the trace identifier at gateway ingress, at the order service outbound boundary, and at payment ingress. The gateway and order service identifiers match. The outbound request contains the configured trace context header, but payment ingress records no extracted parent. The request path traverses a proxy that preserves the header in its access log, weakening the proxy-removal theory. A separate payment test with the same header format creates a child span, showing the adapter can extract that format when configured. The deployed payment process, however, lists a different propagator configuration than staging.
+
+The team aligns the payment propagator with the agreed service boundary configuration and replays the controlled request. The resulting payment span shares the trace identifier and has the order span as its parent. They then test a request without incoming context to confirm that creating a new root remains expected in that case. No sampling change is made because the break occurred before trace assembly, not at retention. The incident notes preserve only synthetic identifiers and timestamps, avoiding business payload data. This resolution uses boundary evidence to distinguish context loss from legitimate new traces and from sampling gaps.
+
+:::predict A downstream span is a new root, but the upstream request log contains a trace header. What boundary evidence should you inspect before changing sampling?
+Compare the serialized context at the outbound boundary with extraction at downstream ingress, then verify propagator configuration. Sampling does not explain a parent that was never extracted.
+:::
+
+:::warning Common pitfalls
 - **Creating a new root span in every service.** Confirm the active context is extracted before starting server work.
 - **Assuming thread-local state follows queued work.** Inject into message metadata and extract in the consumer.
 - **Copying only a trace identifier.** Use the supported propagator so the complete trace context is handled.
 - **Putting private values in baggage.** Keep baggage minimal because downstream services may receive it.
 - **Treating a missing backend span as proof of broken propagation.** Check sampling, export, and backend ingestion separately.
 - **Using one message as the parent for a mixed batch.** Consider links when one operation relates to several independent contexts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Context carries execution-scoped state within a process.
 - Distinguish in-process Context from serialized propagation across a boundary.
 - Identify where injection and extraction belong for HTTP and message workflows.
 - Recognize the privacy implications of baggage forwarding.
 - Distinguish missing spans caused by sampling or export from a context break.
+:::
 
 ## Summary
 

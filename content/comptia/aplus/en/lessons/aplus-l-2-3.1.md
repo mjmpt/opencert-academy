@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After a weekend of updates, the help desk queue fills up: one PC shows a blue screen loop, another takes 15 minutes to sign in, a third reports "The User Profile Service failed the sign-in", an accounting app crashes on launch, and several users see the wrong time, which breaks their access to the intranet. Each problem has a typical cause and a standard set of tools to fix it.
+:::
 
 ## What you need to know
 
@@ -108,19 +108,19 @@ After a wave of update-related tickets, write a short note in the knowledge base
 
 Link it from the ticket.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Jumping to Reset this PC** before trying driver rollback, update uninstall or System Restore.
 - **Deleting profile folders without a backup.**
 - **Ignoring the stop code.** It narrows the search immediately.
 - **Leaving Safe Mode boot set in msconfig.**
 - **Fixing time on each PC manually** instead of correcting the time source.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagnose blue screens, slowness, boot problems, shutdowns, service failures, app crashes, low memory, USB problems, profile failures, time drift and update failures.
 - Choose fixes in a sensible order: restart, Safe Mode, rollback, System Restore, repair tools, Startup Repair, reset, reimage.
 - Use WinRE, Event Viewer, Reliability Monitor, sfc, DISM and w32tm.
+:::
 
 ## Summary
 
@@ -129,3 +129,63 @@ Link it from the ticket.
 - Safe Mode isolates drivers and startup items.
 - Profiles, time sync and stale mappings cause many sign-in problems.
 - WinRE provides repair options when Windows will not start.
+
+## Diagnose the sign-in delay from evidence
+
+Use a ticket that reports a long sign-in after the user enters a password. First record whether the delay happens before or after the desktop appears. Ask whether it affects one account or every account on the same PC. Those two observations separate a profile or user-policy issue from a device-wide startup issue. Do not remove a profile or disable security software just to see whether sign-in improves.
+
+In this case, the user reports a blank desktop for several minutes, then a desktop with a disconnected project drive. A policy result identifies a drive mapping to a retired file server, while the System log has no repeated boot failure and the same PC starts promptly with a test account. The evidence points to user policy processing and the stale mapping. Capture the policy result and the mapping name in the ticket. Ask the policy owner to remove or correct that mapping, then sign in again and compare the elapsed time. If the delay remains, keep the old evidence and investigate another cause rather than claiming success from the policy change alone.
+
+This is a diagnostic sequence, not a command to alter every slow PC. Compare affected and unaffected users and record when the symptom began. If it started after a driver or Windows update, check whether other machines with the same change show it too. A pattern across devices supports a shared cause.
+
+For a blue-screen ticket, collect the stop code, named driver if present, crash time, and whether Safe Mode starts. A repeatable stop code after a driver update gives a rollback candidate, but a driver filename alone does not prove fault. Preserve dump and event details for escalation.
+
+:::predict Which finding most strongly supports a user policy delay in this case?
+Evidence: one account waits several minutes at sign-in, a test account signs in promptly on the same PC, and the affected account's policy report lists a drive mapping to a retired server. The explanation is that the mapping can delay user policy processing; compare sign-in again after the policy owner removes or corrects it, and retain the result in the ticket.
+:::
+
+```oca-lab
+{
+  "id": "aplus-c2-3-1-signin-triage",
+  "type": "branch",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A user reports a long sign-in. What do you compare first?",
+      "choices": [
+        {
+          "label": "Try a test account on this PC and the user's account on another PC",
+          "next": "compare",
+          "outcome": "You have evidence about whether the symptom follows the account or the device.",
+          "verdict": "best",
+          "explain": "A controlled comparison narrows scope before a disruptive repair."
+        },
+        {
+          "label": "Reset the user's profile immediately",
+          "outcome": "Potential profile data and the original evidence may be lost.",
+          "verdict": "avoid",
+          "explain": "Record scope and protect the existing profile before considering profile repair."
+        }
+      ]
+    },
+    "compare": {
+      "prompt": "The delay follows one user, and the policy report names a retired mapped-drive server. What next?",
+      "choices": [
+        {
+          "label": "Reimage the PC",
+          "outcome": "A device-wide repair does not fit an account-specific symptom.",
+          "verdict": "avoid",
+          "explain": "Choose a fix that matches the observed scope."
+        },
+        {
+          "label": "Document the mapping and ask its policy owner to correct it, then retest",
+          "outcome": "The cause is tested with a before-and-after sign-in observation.",
+          "verdict": "best",
+          "explain": "Use the evidence to make a scoped correction and verify the result."
+        }
+      ]
+    }
+  },
+  "title": "Isolate a sign-in delay"
+}
+```

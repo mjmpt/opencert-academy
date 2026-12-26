@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-2.8
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.8]
 lang: de
 title: "Methoden zur Datenvernichtung und Entsorgung"
 summary: "So wählen Sie zwischen Löschen, Überschreiben, kryptografischem Löschen, Entmagnetisieren und physischer Zerstörung für Laufwerke und Geräte, wie die Bereinigungsstufen nach NIST SP 800-88 angewendet werden und warum Vernichtungszertifikate und eine lückenlose Nachweiskette wichtig sind."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+    title: "NIST SP 800-88 Rev. 1 Guidelines for Media Sanitization"
+    checked: 2026-11-24
+    expect: ["sanitization"]
+  - url: https://environment.ec.europa.eu/topics/waste-and-recycling/waste-electrical-and-electronic-equipment-weee_en
+    title: "Waste from electrical and electronic equipment (European Commission)"
+    checked: 2026-11-24
+    expect: ["weee"]
+  - url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/format
+    title: "format (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["format"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Praxis ersetzt 30 PCs, 4 Laptops, ein NAS mit acht Laufwerken, zwei Multifunktionsdrucker aus einem auslaufenden Leasingvertrag und eine Kiste voller alter USB-Sticks. Einige PCs sollen an eine Schule gespendet werden, die geleasten Drucker gehen an die Leasinggesellschaft zurück und der Rest geht in das Recycling. Auf allen Geräten können Patientendaten liegen. Die Praxisleitung fragt: „Reicht es, sie zu formatieren?“ Das reicht nicht, und die richtige Methode hängt davon ab, was als Nächstes mit dem jeweiligen Gerät geschieht.
+:::
 
 ## Was Sie wissen müssen
 
@@ -93,20 +113,20 @@ Stellen Sie zwei Fragen: Wie vertraulich sind die Daten, und wohin geht das Ger�
 
 Bewahren Sie Zertifikate und die Bestandsliste gemeinsam für den in der Richtlinie festgelegten Zeitraum auf.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Schnellformatieren und anschließend spenden.** Die Daten lassen sich leicht wiederherstellen.
 - **SSDs entmagnetisieren.** Bei Flash-Speicher bewirkt das nichts.
 - **Drucker, Telefone und Netzwerkgeräte vergessen.** Auch diese speichern Daten.
 - **Keine Aufzeichnungen auf Seriennummernebene.** Ein Zertifikat ohne Seriennummern beweist wenig.
 - **Geräte über den Restmüll entsorgen.** Befolgen Sie die Vorschriften für Elektroschrott und Batterien.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Für ein Szenario zwischen Clear, Purge und Destroy wählen.
 - Physische Zerstörungsmethoden kennen: Schreddern, Bohren, Entmagnetisieren, Verbrennen.
 - Überschreiben, Secure Erase und kryptografisches Löschen kennen sowie wissen, welche Verfahren auf HDDs und SSDs funktionieren.
 - Vernichtungszertifikate, Nachweiskette (Chain of Custody) und Auslagerung erläutern.
+:::
 
 ## Zusammenfassung
 
@@ -115,3 +135,19 @@ Bewahren Sie Zertifikate und die Bestandsliste gemeinsam für den in der Richtli
 - Entmagnetisieren funktioniert nur auf magnetischen Medien.
 - Kryptografisches Löschen ist auf verschlüsselten Laufwerken schnell und wirksam.
 - Führen Sie Aufzeichnungen auf Seriennummernebene und bewahren Sie Vernichtungszertifikate auf.
+
+## Sanitization auf das nächste Ziel abstimmen
+
+Wählen Sie das Verfahren anhand von Datenträgertyp, Sensibilität und nächstem Ziel. Löschen oder Schnellformatieren genügt nicht als Nachweis, wenn das Medium weitergegeben wird. Clear kann für interne Wiederverwendung passen. Purge oder Destroy kann nötig sein, wenn Datenträger das Unternehmen verlassen oder besonders sensible Daten enthielten. Entmagnetisieren funktioniert nur bei geeigneten magnetischen Medien.
+
+Verschlüsselung ist nicht automatisch ein Löschverfahren. Cryptographic erase setzt voraus, dass das Medium verschlüsselt war und die relevanten Schlüssel sicher vernichtet werden. Bestätigen Sie Abdeckung, Schlüsselkopien und das genehmigte Verfahren. Erfassen Sie Drucker, Multifunktionsgeräte, NAS und USB-Medien ebenfalls. Bei Leasing stimmen Sie das Verfahren mit Anbieter und Leasingfirma ab.
+
+### Worked Example: Ausmusterung in einer Klinik
+
+Die Klinik plant 30 PCs zur Spende, vier verschlüsselte Laptops zur internen Neuzuweisung, acht NAS-Laufwerke zum Recycling, zwei geleaste Drucker zur Rückgabe und eine Kiste USB-Sticks. Erfassen Sie Seriennummer und Ziel jedes Geräts. Für Spenden wählen Sie ein genehmigtes, zum Medium passendes Verfahren und prüfen anschließend Neuinstallation und Ergebnis. Bei internen Laptops bestätigen Sie Verschlüsselung und genehmigtes Cryptographic Erase oder Reimaging. Lassen Sie NAS-Laufwerke und USB-Sticks bei Bedarf dokumentiert vernichten. Verwenden Sie für geleaste Drucker das unterstützte Löschverfahren und gleichen Sie den Rückgabenachweis mit jedem Gerät ab. Schließen Sie keinen Vorgang ohne Methode und Nachweis.
+
+Vergleichen Sie beim Übergang Zertifikat oder Löschbericht mit Inventar, Seriennummern und Datum. Fehlende Medien oder Abweichungen bleiben offene Punkte. Bewahren Sie wartende Geräte kontrolliert auf. Der Datensatz nennt Methode, Ziel, verwahrende Person und Nachweisreferenz.
+
+:::predict Ein Laptop wird intern einer anderen Person zugewiesen, ein ähnlicher Laptop wird gespendet. Warum kann dasselbe Sanitization-Verfahren ungeeignet sein?
+Ziel und spätere Verwahrung unterscheiden sich. Für interne Wiederverwendung kann ein Clear-Verfahren nach Richtlinie genügen. Eine Spende überträgt die Kontrolle und kann je nach Sensibilität und Medium ein stärkeres genehmigtes Verfahren erfordern.
+:::

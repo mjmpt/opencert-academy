@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-2.6
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.6]
 lang: de
 title: "Best Practices für die Arbeitsplatzsicherheit"
 summary: "So härten Sie eine Arbeitsstation: Verschlüsselung ruhender Daten, starke Passwort- und Kontorichtlinien, Bildschirmsperren, Deaktivieren von AutoRun, Entfernen von Standardkonten, Patching, Endpunktschutz sowie die Gewohnheiten der Endbenutzer, die einen PC sicher halten."
+origin: ai-draft
+sources:
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Critical Security Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+  - url: https://www.cisa.gov/secure-our-world/use-strong-passwords
+    title: "Use strong passwords (CISA)"
+    checked: 2026-11-24
+    expect: ["password"]
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "NIST SP 800-63-4 Digital Identity Guidelines"
+    checked: 2026-11-24
+    expect: ["digital identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine gemeinnützige Organisation erhält eine Förderung, die innerhalb von 60 Tagen „Arbeitsplatzsicherheit nach guter Praxis“ voraussetzt. Ihre 25 PCs haben keine Bildschirmsperre, ein geteiltes „office“-Konto auf drei Empfangs-PCs, Passwörter auf Haftnotizen, aktiviertes AutoPlay und mehrere PCs, die seit Monaten keine Updates mehr erhalten haben. Die Geschäftsführung bittet Sie um eine Checkliste, die Sie auf jeden PC anwenden und dem Team erklären können. Diese Lektion erstellt diese Checkliste.
+:::
 
 ## Was Sie wissen müssen
 
@@ -103,20 +123,20 @@ Fassen Sie die Checkliste als einseitiges Dokument zusammen, fügen Sie es dem F
 
 Bewahren Sie jede jährliche Fassung auf, damit Änderungen nachvollziehbar bleiben.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Geteilte Konten am Empfang oder an Verkaufstheken.** Nutzen Sie persönliche Konten mit schneller Umschaltung.
 - **Lange Bildschirmsperrzeiten „aus Bequemlichkeit“.** Unbeaufsichtigte, angemeldete PCs sind leichte Ziele.
 - **Erzwungene Passwortwechsel alle 30 Tage**, die zu vorhersagbaren Mustern führen. Bevorzugen Sie lange Passphrasen plus MFA.
 - **Identisches lokales Admin-Passwort auf allen PCs.** Ein einziges Leck öffnet jedes Gerät; verwenden Sie LAPS.
 - **Härtung ohne Information der Benutzer.** Erklären Sie Änderungen, sonst suchen sich Benutzer Umgehungswege.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Wenden Sie Verschlüsselung ruhender Daten und Datensicherungsverfahren an.
 - Konfigurieren Sie Passwortrichtlinien, Kontosperrung, MFA, Änderungen an Standardkonten und Least Privilege.
 - Konfigurieren Sie Bildschirmsperren, Timeouts sowie AutoRun/AutoPlay-Einstellungen.
 - Halten Sie Systeme gepatcht, geschützt und mit deaktivierten unnötigen Diensten.
+:::
 
 ## Zusammenfassung
 
@@ -125,3 +145,21 @@ Bewahren Sie jede jährliche Fassung auf, damit Änderungen nachvollziehbar blei
 - Sperren Sie Bildschirme schnell; vermitteln Sie Win + L.
 - Deaktivieren Sie AutoPlay und ungenutzte Dienste.
 - Patchen Sie nach Zeitplan und messen Sie die Einhaltung.
+
+## Baseline wiederholbar anwenden
+
+Erstellen Sie ein Inventar mit Gerät, zugewiesener Person, Betriebssystem, Verwaltungsmethode und Geschäftszweck. Ähnliche Systeme können dieselbe Baseline verwenden, Ausnahmen brauchen jedoch Belege. Auch an einem Empfangs-PC braucht jede Person ein eigenes Konto. Benennen Sie für jeden Punkt eine zuständige Person. Die Endpoint-Administration verfolgt Updates und Schutzstatus, Nutzende bestätigen die Funktion ihrer Aufgaben, Führungskräfte genehmigen Ausnahmen. Halten Sie Gerät, Einstellung, Grund, Gegenmaßnahme, Zuständigkeit und Prüftermin fest. „Die App braucht es“ reicht nicht: Fragen Sie nach Anwendung, Ablauf und Beleg.
+
+Führen Sie Updates gestuft ein. Testen Sie sie zunächst auf einer repräsentativen Gerätegruppe, einschließlich Anmeldung, Druck, Netzwerk und wichtiger Anwendungen. Planen Sie dann den breiteren Rollout und verfolgen Sie Geräte, die das Wartungsfenster verpasst haben. Ein versendeter Auftrag beweist nicht, dass ein Offline-Gerät aktuell ist. Bestätigen Sie den installierten Stand mit der zugewiesenen Person. Erfassen Sie bei Fehlern Gerät, Update, Symptome und Wiederherstellung für die Administration.
+
+Richten Sie automatische Sperren über die unterstützte Verwaltung ein. Zeigen Sie, wie der Bildschirm beim Verlassen des Platzes gesperrt wird, und wie verlorene Geräte oder vermutete Passwortoffenlegung gemeldet werden. Verwenden Sie eindeutige Zugangsdaten im genehmigten Passwortmanager. Fragen Sie niemals nach einem Passwort im Ticket.
+
+### Worked Example: verspätete Updates
+
+Drei PCs haben alte Update-Daten. Zwei waren während der Wartung ausgeschaltet. Der dritte wird täglich verwendet; dort erscheinen wiederholt Neustartaufforderungen, und nach dem letzten Update fiel die Buchhaltungsanwendung aus. Kontaktieren Sie die zwei abwesenden Nutzenden, vereinbaren Sie ein Wartungsfenster und bestätigen Sie anschließend den installierten Stand. Erfassen Sie beim dritten PC den Updateverlauf und das genaue Anwendungssymptom. Prüfen Sie dokumentierte Kompatibilitätsprobleme und stimmen Sie einen Test oder eine Korrektur ab. Fassen Sie nicht alle drei als „Update blockiert“ zusammen und schalten Sie Updates nicht geräteweit ab. Eine Ausnahme braucht Zuständigkeit, Belege und Prüftermin.
+
+Überprüfen Sie die Baseline nach wesentlichen Änderungen. Vergleichen Sie tatsächliche Geräteberichte mit dem Sollzustand. Eine zugewiesene Richtlinie ist kein Beleg dafür, dass sie angewendet wurde. Prüfen Sie ein Gerät direkt, wenn Verwaltungsdaten unklar sind. Halten Sie offene Geräte und zuständige Personen fest.
+
+:::predict Drei PCs haben Updates verpasst. Zwei waren während des Rollouts ausgeschaltet, bei einem tritt nach einem Update ein Anwendungsfehler auf. Warum sind das getrennte Fälle?
+Für die ersten beiden braucht es ein Wartungsfenster und eine Prüfung des installierten Stands. Beim dritten sind beleggestützte Kompatibilitätsdiagnose und Abstimmung mit der Anwendungsverantwortung nötig. Eine gemeinsame Fehlerkategorie würde Ursache und nächsten Schritt verdecken.
+:::

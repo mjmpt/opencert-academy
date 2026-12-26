@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health service has moved its checkout API to containers. The platform team receives OTLP traces, metrics, and logs, but its first Collector configuration exports traces only. A change request asks for all three signals to reach the central gateway, while keeping a separate diagnostic path available during rollout.
+:::
 
 ## What you need to know
 
@@ -123,21 +123,79 @@ A safe rollout also separates configuration correctness from service behavior. T
 
 When a pipeline has several processors, write down the data dependency between them. For example, enrichment may add a region attribute that a later filter uses. Reversing those processors changes the filter's input and can change which records leave the Collector. Likewise, a batch processor groups records for export, but it does not route data to another signal. The component list describes execution order; it is not merely an unordered inventory.
 
-## Common pitfalls
+### Route review: an apparently healthy receiver with missing logs
 
+At a retail service gateway, application teams say traces and metrics appear in the backend but log records from the same deployment do not. Collector process health is green. The change ticket says the OTLP receiver was enabled for all signal types, so one early explanation is that the application is not sending logs. A second is that an exporter rejects the log payload. A third is that the Collector has no active logs route.
+
+The operator checks sanitized application SDK diagnostics and sees log export attempts to the configured OTLP endpoint. On the Collector, receiver accepted-log counts rise during a controlled request, but the backend log-ingest count remains flat. Trace and metric pipeline counters advance normally. The configuration has a receiver that supports OTLP logs, and a configured exporter, but `service.pipelines` contains only `traces` and `metrics`. The declarations therefore do not create an active logs path. This is stronger evidence than the green process check or the comment claiming all signals are enabled.
+
+The team adds an explicit logs pipeline referencing the same receiver and the intended exporter, then validates the assembled configuration against the deployed distribution. In staging, it sends one synthetic log record with a unique, non-sensitive marker. Collector pipeline counters and backend search both show the marker. It then removes the marker and checks that no debug exporter or temporary route remains. The incident is resolved by wiring the missing signal path, not by changing application retries or replacing the receiver. The ticket captures the exact pipeline reference and the two checks that prove both Collector routing and backend acceptance.
+
+```oca-lab
+{
+  "id": "otca-l-023-signal-route-branch",
+  "type": "branch",
+  "start": "route-evidence",
+  "nodes": {
+    "route-evidence": {
+      "prompt": "Synthetic logs reach the OTLP receiver, but backend log counts stay flat. Which check best identifies the next boundary?",
+      "choices": [
+        {
+          "label": "Increase the application retry interval",
+          "outcome": "This changes client timing without showing whether the Collector routes logs.",
+          "verdict": "avoid",
+          "explain": "Receiver counters already show arrival. Establish the configured route before changing client behavior."
+        },
+        {
+          "label": "Inspect service.pipelines for a logs pipeline referencing the receiver and exporter",
+          "next": "route-resolution",
+          "outcome": "Correct. Receiver acceptance does not prove that a signal route is active.",
+          "verdict": "best",
+          "explain": "A pipeline declaration is required for the logs signal to traverse configured processors and exporter."
+        }
+      ]
+    },
+    "route-resolution": {
+      "prompt": "The logs pipeline is absent, while traces and metrics pipelines are present. What is the strongest resolution check after adding it?",
+      "choices": [
+        {
+          "label": "Validate configuration, then send a uniquely marked synthetic log and find it in backend search",
+          "outcome": "Correct. This checks both route validity and final destination acceptance.",
+          "verdict": "best",
+          "explain": "A valid configuration and a backend-visible marker provide evidence at distinct boundaries."
+        },
+        {
+          "label": "Treat a green Collector process check as proof of delivery",
+          "outcome": "The process can be healthy while a signal pipeline is missing.",
+          "verdict": "avoid",
+          "explain": "Process health does not prove signal wiring or backend ingestion."
+        }
+      ]
+    }
+  },
+  "title": "Follow logs through a Collector pipeline"
+}
+```
+
+:::predict The receiver reports accepted logs and the backend has no new log records. What configuration evidence separates a missing pipeline from an exporter rejection?
+Inspect `service.pipelines` for an explicit logs route referencing the receiver and exporter, then compare pipeline and exporter counters. Receiver support alone does not activate a signal route.
+:::
+
+:::warning Common pitfalls
 - **Configuring a component but not enabling it.** Reference it from the correct `service` pipeline or extension list.
 - **Assuming one pipeline covers every signal.** Declare each required signal route explicitly.
 - **Using a component missing from the deployed distribution.** Check the binary's component inventory before release.
 - **Typing a different identifier in the pipeline.** Match the configured type/name identifier exactly.
 - **Treating a valid config as a delivery test.** Verify connectivity, credentials, and backend acceptance separately.
 - **Putting extensions in pipeline lists.** Enable extensions through `service.extensions`, since they do not carry signal data.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the receiver, processor, exporter, connector, and extension roles.
 - Trace each signal through its own service pipeline.
 - Recognize that configured components require explicit activation.
 - Explain why component availability depends on the Collector distribution.
+:::
 
 ## Summary
 

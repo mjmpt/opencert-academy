@@ -1,14 +1,38 @@
 ---
 id: aplus-l-2-2.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.2]
 lang: de
 title: "Drahtlose Sicherheitsprotokolle und Authentifizierungsmethoden"
 summary: "Wie sich WPA2 und WPA3 vergleichen, worin der Unterschied zwischen Personal-Modus (Pre-Shared Key) und Enterprise-Modus (802.1X mit RADIUS) liegt und wie RADIUS, TACACS+, Kerberos und MFA in der Netzwerkauthentifizierung zusammenspielen."
+origin: ai-draft
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security, WPA3 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+  - url: https://www.rfc-editor.org/rfc/rfc2865
+    title: "RFC 2865 Remote Authentication Dial In User Service (RADIUS)"
+    checked: 2026-11-24
+    expect: ["radius"]
+  - url: https://www.rfc-editor.org/rfc/rfc4120
+    title: "RFC 4120 The Kerberos Network Authentication Service (V5)"
+    checked: 2026-11-24
+    expect: ["kerberos"]
+  - url: https://csrc.nist.gov/pubs/sp/800/153/final
+    title: "NIST SP 800-153 Guidelines for Securing Wireless Local Area Networks"
+    checked: 2026-11-24
+    expect: ["wireless"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Das WLAN einer Anwaltskanzlei nutzt ein einziges Passwort, das vor fünf Jahren festgelegt wurde und jedem ehemaligen Mitarbeiter, Praktikanten und Besucher bekannt ist. Der Laptop eines Partners verband sich zudem automatisch mit einem Café-Netzwerk, das genauso hieß wie das Kanzlei-WLAN. Der geschäftsführende Partner möchte ein WLAN, dem nur aktuelle Mitarbeitende beitreten können und bei dem der Zugriff sofort endet, sobald jemand ausscheidet. Sie müssen Optionen für die WLAN-Sicherheit und die dahinterliegenden Authentifizierungssysteme vergleichen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -101,20 +125,36 @@ Testen Sie das neue Konzept vor der Umstellung aller Nutzer: Verbinden Sie einen
 
 Tragen Sie das Ablaufdatum des RADIUS-Serverzertifikats in den Teamkalender ein. Ein abgelaufenes Zertifikat hindert alle Enterprise-WLAN-Clients gleichzeitig am Verbinden, meist an einem Montagmorgen, und die Behebung gelingt deutlich schneller, wenn die Erneuerungsschritte bereits schriftlich vorliegen.
 
-## Häufige Fehler
+### Durchgearbeitetes Beispiel: Mitarbeitende auf individuelle WLAN-Authentifizierung umstellen
 
+Das gemeinsame WLAN-Passwort war früheren Mitarbeitenden bekannt. Erfassen Sie vor der Änderung die Dienstgeräte und bestätigen Sie, welche WPA3-Enterprise- oder Übergangskonfiguration sie unterstützen. Planen Sie ein getrenntes Gastnetz mit Client-Isolation und ausschließlich Internetzugriff. Versteckte SSIDs und MAC-Filter ersetzen weder Verschlüsselung noch individuelle Authentifizierung. Das neue Konzept soll Mitarbeitenden Zugriff über den Verzeichnis- und 802.1X/RADIUS-Pfad geben und den Zugang für einzelne Personen entziehbar machen.
+
+Testen Sie die Änderung mit einem verwalteten Laptop und einem Testkonto. Bestätigen Sie, dass der Client das RADIUS-Serverzertifikat prüft, bevor er Zugangsdaten sendet. Prüfen Sie den RADIUS-Eintrag für Testbenutzer, Uhrzeit und Gerät. Deaktivieren Sie anschließend das Testkonto und bestätigen Sie, dass eine neue Verbindung abgelehnt wird. Testen Sie auch das Gastgerät: Es soll Internet erreichen, aber nicht das Büronetz. Erfassen Sie den von `netsh wlan show interfaces` angezeigten Authentifizierungstyp und Cipher und vergleichen Sie ihn mit dem freigegebenen Design. Eine erfolgreiche Verbindung allein belegt nicht, dass die vorgesehene Authentifizierung verwendet wurde.
+
+Planen Sie den Übergang für ältere Clients, statt gemischte Einstellungen dauerhaft bestehen zu lassen. Kündigen Sie den Stichtag an, stellen Sie Mitarbeitende gruppenweise um und lassen Sie das alte Netz mit geteiltem Passwort nur während des genehmigten Übergangszeitraums aktiv. Schalten Sie es danach ab und bestätigen Sie die Enterprise-Konfiguration des Mitarbeiter-SSID. Kann ein älteres Gerät keine Verbindung herstellen, ermitteln Sie Eigentümer und Supportbedarf. Wählen Sie anschließend ein genehmigtes Ersatzgerät oder eine befristete Ausnahme mit Prüftermin. Schwächen Sie das Mitarbeiternetz nicht für alle, um ein nicht dokumentiertes Gerät zu unterstützen.
+
+Erfassen Sie die Zertifikatserneuerung als betriebliche Abhängigkeit. Notieren Sie Verantwortlichen und Ablaufdatum des RADIUS-Serverzertifikats und bewahren Sie genehmigte Erneuerungsschritte beim Netzwerknachweis auf. Fallen mehrere Clients gleichzeitig aus, vergleichen Sie Zeitpunkt und RADIUS-Protokolle, bevor Sie einzelne Laptop-Einstellungen ändern. So lässt sich ein gemeinsames Authentifizierungsproblem von einem einzelnen Clientprofil unterscheiden.
+
+Bewahren Sie Testergebnisse mit dem Änderungsnachweis auf, einschließlich geprüftem Clientprofil und Authentifizierungsmodus. Fehlt das erwartete RADIUS-Ereignis, pausieren Sie den breiten Rollout und weisen Sie die Untersuchung zu, bevor weitere Clients geändert werden. Ein klar begrenzter Pilot erleichtert den Vergleich und hält den Umfang einer fehlerhaften Konfiguration klein.
+
+:::predict Ein Mitarbeiter-Laptop verbindet sich mit dem Büro-SSID, aber die Verbindungsdetails zeigen WPA2-Personal statt der genehmigten WPA3-Enterprise-Konfiguration. Was sollten Sie prüfen, bevor Sie den Rollout als erfolgreich einstufen?
+Prüfen Sie das zugewiesene WLAN-Profil und den RADIUS-Authentifizierungsdatensatz. Bestätigen Sie außerdem die genehmigte Zertifikatsprüfung und den Enterprise-Authentifizierungspfad. Die Verbindung mit dem SSID allein belegt nicht den vorgesehenen Sicherheitsmodus.
+:::
+
+:::warning Häufige Fehler
 - **WEP oder WPA/TKIP noch aktiviert lassen** für ein Altgerät. Ersetzen Sie das Gerät.
 - **Geteilte Passphrase für Mitarbeitende.** Nutzen Sie 802.1X, damit der Zugriff dem Konto folgt.
 - **Clients prüfen das RADIUS-Zertifikat nicht.** Sie können von Rogue Access Points getäuscht werden.
 - **Zeitabweichung**, die Kerberos-Anmeldungen scheitern lässt.
 - **WPS eingeschaltet lassen.** Die PIN-Methode lässt sich per Brute-Force knacken.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Vergleichen Sie WEP, WPA, WPA2 und WPA3 einschließlich TKIP, AES und SAE.
 - Wählen Sie je nach Szenario zwischen Personal- und Enterprise-Modus.
 - Erklären Sie RADIUS, TACACS+, Kerberos und die Rollen bei 802.1X.
 - Wenden Sie MFA und weitere Härtungsmaßnahmen auf drahtlose Netze und Netzwerkzugriffe an.
+:::
 
 ## Zusammenfassung
 

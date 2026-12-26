@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 While moving a user's files to a new laptop, a technician notices a folder of images that appear to violate company policy and possibly the law. The same week, another technician finds a spreadsheet of customer card numbers on a shared desktop, and a manager asks the help desk to install a copy of a design application "from the CD we used at my old job". Each situation has rules about what to do, what not to do, and who to tell.
+:::
 
 ## What you need to know
 
@@ -77,6 +77,14 @@ Acceptable use policies (AUP), data handling policies, BYOD policies and privacy
 
 Vendors may audit how their software is used. Keep proof of purchase, license keys in a secure system, and an accurate software inventory, ideally collected by a discovery tool. Remove software from devices that no longer need it so licenses are freed for others.
 
+### Limit access and contain accidental exposure
+
+When regulated data appears in the wrong place, keep the response narrow. Do not send the file to yourself, another technician, or the user's manager as a convenient way to move it. Stop the activity that could spread the data, note the location and time, and report through the approved security channel. The data owner or incident lead should direct any move, deletion, backup review, or evidence collection. Use a restricted incident record for necessary facts and keep ordinary ticket notes free of card numbers, health details, or unrelated personal information.
+
+The type of data changes which team and process may be involved, but it does not authorize a technician to investigate beyond the assigned task. A spreadsheet with card numbers may require a PCI response; a folder containing health information may require the privacy or compliance lead. Follow the organization's policy and applicable retention instructions. Do not assume that deleting one visible copy removes synchronized or backed-up copies, and do not search those copies without direction.
+
+Apply the same discipline to software licensing. Before installing, verify that the license covers the intended user or device and the organization's business use. Keep keys in the approved secure system, not in tickets or shared documents. If an audit question arrives, provide the inventory and proof of purchase through the designated owner. Do not install an old employer's copy or use cracked software to avoid a purchase request.
+
 ## How it works in practice
 
 ```text
@@ -106,20 +114,72 @@ When in doubt about what to do with sensitive data or content you come across, s
 
 Keep policies, contacts and the reporting form easy to find for every technician.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "aplus-l-2-4-6-prohibited-content-response",
+  "type": "branch",
+  "title": "Respond to a prohibited-content finding",
+  "prompt": "Choose actions that protect people, preserve evidence, and keep the response within the technician's role.",
+  "start": "found",
+  "nodes": {
+    "found": {
+      "prompt": "While transferring a user's files, a folder appears to contain prohibited material. The copy is still running. What should you do first?",
+      "choices": [
+        {
+          "label": "Stop the transfer without exploring the files, note the folder path and time, and report through the designated incident channel.",
+          "next": "preserve",
+          "verdict": "best",
+          "outcome": "The technician limits exposure and escalates the finding",
+          "explain": "The technician should not investigate. Stopping further transfer, recording basic facts, and reporting through policy reduces spread while leaving the incident lead to direct evidence handling."
+        },
+        {
+          "label": "Open more files to confirm the content, then delete the folder so the user cannot access it.",
+          "verdict": "avoid",
+          "outcome": "Evidence and privacy may be altered",
+          "explain": "Opening additional material exceeds the task, and deletion can alter evidence or violate retention instructions. Report the finding and wait for direction."
+        }
+      ]
+    },
+    "preserve": {
+      "prompt": "The security lead asks you to hand over the laptop. What should the handoff record contain?",
+      "choices": [
+        {
+          "label": "Record the device identifier, who transferred it to whom, date and time, and the action taken, using the approved restricted incident form.",
+          "verdict": "best",
+          "outcome": "Custody is documented with factual details",
+          "explain": "A chain-of-custody record identifies the item and each handoff so later reviewers can see who handled it and when. Keep the notes factual and access-restricted."
+        },
+        {
+          "label": "Email screenshots and a copy of the folder to the whole IT team so everyone knows what was found.",
+          "verdict": "avoid",
+          "outcome": "Sensitive material is spread beyond the response team",
+          "explain": "Copying or broadly sharing the content can expose more people and alter evidence. Use the approved incident channel and let the incident lead control access."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative incident-response exercise based on public guidance. OpenCert Academy is not affiliated with or endorsed by NIST or CompTIA."
+}
+```
 
+:::warning Common pitfalls
 - **Investigating on your own** or showing colleagues what you found.
 - **Deleting or moving evidence.**
 - **Missing chain of custody records** for devices handed to investigators.
 - **Installing software without a valid license**, or using personal licenses for business.
 - **Emailing sensitive data** to "move it somewhere safe".
+:::
 
-## Exam focus
+:::predict During a file transfer, you see a folder that appears to contain prohibited images. The transfer is still running, and no incident lead has contacted you. Should you open several files to confirm what they contain before reporting?
+No. Stop the transfer if you can do so without altering the source, avoid opening more files, and note the path and time. Report through the policy's designated channel and preserve the device as instructed. Do not copy, delete, or discuss the material. The incident lead directs evidence handling and any next inspection.
+:::
 
+:::exam-lens Exam focus
 - Apply the prohibited content response: identify, report through proper channels, preserve evidence, chain of custody, document.
 - Explain licensing types, EULAs, DRM, open source, personal versus corporate use and license tracking.
 - Identify regulated data: PII, PHI, PCI, government data, and retention requirements.
 - Follow policies such as AUPs and privacy rules during support.
+:::
 
 ## Summary
 

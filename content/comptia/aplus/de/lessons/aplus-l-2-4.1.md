@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-4.1
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-4.1]
 lang: de
 title: "Dokumentation und Supportsysteme: Tickets, Asset-Management und Wissensdatenbanken"
 summary: "Wie Ticketsysteme, Asset-Inventare, Wissensdatenbanken, Netzwerkdiagramme, Standardarbeitsanweisungen und Richtlinien zur akzeptablen Nutzung die IT-Arbeit unterstützen und was ein gutes Ticket von der Erfassung bis zum Abschluss enthält."
+origin: ai-draft
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/final
+    title: "NIST SP 800-128 Guide for Security-Focused Configuration Management"
+    checked: 2026-11-24
+    expect: ["configuration management"]
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Critical Security Controls"
+    checked: 2026-11-24
+    expect: ["cis controls"]
+  - url: https://www.comptia.org/en-us/certifications/a/core-2-v15/
+    title: "CompTIA A+ Core 2 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1202"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Der IT-Support einer wachsenden Marketingagentur funktionierte bislang nach dem Prinzip „wer gerade Zeit hat, geht ans Telefon“. Niemand weiß, wie viele Laptops dem Unternehmen gehören, dasselbe WLAN-Problem wurde viermal von vier verschiedenen Personen gelöst und ein ehemaliger Mitarbeiter hat noch immer einen Laptop zu Hause. Die neue IT-Koordination möchte noch diesen Monat ein Ticketsystem, eine Bestandsliste und eine Wissensdatenbank einführen. Diese Lektion erklärt, wofür jedes Instrument dient und wie man es sinnvoll einsetzt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -107,19 +127,56 @@ Ticketdaten zeigen, wohin die Zeit fließt: die häufigsten Kategorien, wiederke
 
 Überprüfen Sie die Checklisten jedes Jahr gemeinsam mit der Personalabteilung und den Teamleitungen.
 
-## Häufige Fehler
+### Durchgearbeitetes Beispiel: Wiederholte WLAN-Meldungen sinnvoll dokumentieren
 
+Das Beispielticket meldet, dass Laptop LT-0231 mit Agency-Staff verbunden ist, aber eine APIPA-Adresse erhält, während andere Nutzende online sind. Erfassen Sie einen Vorfall, weil der Dienst dieser Person aktuell beeinträchtigt ist. Verknüpfen Sie das Gerät über Asset Tag und Hostname, dokumentieren Sie Beginn und genaue Meldung der anfragenden Person und halten Sie jede Diagnose mit Uhrzeit fest. Die Notiz zeigt bereits, dass der DHCP-Bereich voll war, die Lease verkürzt, der Bereich erweitert und das Surfen nach der Erneuerung wieder möglich wurde. Erfassen Sie die Bestätigung der nutzenden Person und verknüpfen Sie KB-014. Passwörter, MFA-Codes und nicht benötigte persönliche Angaben gehören nicht in das Ticket.
+
+Vier ähnliche WLAN-Tickets wurden von vier Technikern gelöst. Halten Sie jedes Ereignis mit Auswirkungen auf die Nutzenden als Vorfall fest. Erstellen oder aktualisieren Sie zusätzlich einen Problem-Datensatz für die gemeinsame Ursache. Verknüpfen Sie die zusammengehörigen Tickets und vergleichen Sie betroffenen Access Point, Zeitpunkt, Firmware und Symptome. Stützen die Nachweise eine AP-Firmware als Grundursache, leiten Sie das Problem an das zuständige Team weiter und planen eine kontrollierte Änderung. Bezeichnen Sie nicht jede neue Störung als Anfrage und schließen Sie wiederkehrende Tickets nicht ohne ihren Zusammenhang zu dokumentieren. Ein Wissensartikel hilft, eine genehmigte Behelfslösung einheitlich anzuwenden. Er ersetzt aber nicht die Erfassung und Behebung des Grundproblems.
+
+Das Asset-Inventar liefert Kontext für die Untersuchung. Nutzen Sie Asset Tag und zugewiesene Person, um das richtige Gerät zu bestätigen. Erfassen Sie Access Point oder Konfiguration in der CMDB, wenn solche Beziehungen dort verwaltet werden. Prüfen Sie monatlich Kategorien, wiederkehrende Vorfälle, Lösungszeit und SLA-Leistung. Betreffen viele Tickets dasselbe Modell oder denselben Standort, kann dieser Nachweis eine Ersatzplanung oder gezielte Untersuchung unterstützen. Garantiefristen helfen bei der Budgetplanung, beweisen für sich genommen aber nicht, dass ein Ersatz die richtige Lösung ist.
+
+Wenden Sie dieselbe Sorgfalt auf Onboarding und Offboarding an. Die Personalabteilung löst die Checkliste aus; das Ticket dokumentiert Verantwortliche und Abschlussnachweise für Konto, Gruppen, Lizenz, Gerät, MFA, Ausweis und Dateiübertragung. Ein Gerät mit Status „eingesammelt“ muss zum Asset-Datensatz mit Status und zugewiesener Person passen. Wird ein Laptop nicht zurückgegeben, dokumentieren Sie Lücke, Verantwortliche und nächsten Schritt, statt den Bestand auf „auf Lager“ zu setzen. Prüfen Sie die Prozedur jährlich mit HR und Teamleitungen und aktualisieren Sie den KB-Artikel, wenn sich der freigegebene Ablauf ändert.
+
+Vergleichen Sie in der Überprüfung den Ticketdatensatz mit Asset-Status und verknüpftem Artikel. Beschreibt der Artikel eine Behelfslösung, kennzeichnen Sie sie entsprechend und lassen Sie den Problem-Datensatz offen, bis die wiederkehrende Ursache behoben ist. Eine Abschlussnotiz nennt, was die nutzende Person bestätigt hat. Sie behauptet nicht, alle Geräte im Büro seien repariert, wenn nur ein Laptop getestet wurde. Weisen Sie dem Artikel Verantwortliche und Prüftermin zu, damit die nächste Fachkraft die Aktualität der Schritte einordnen kann.
+
+:::predict Vier Nutzende melden WLAN-Abbrüche, und jedes Vorfallticket wurde nach Wiederherstellung des Dienstes geschlossen. Welcher Datensatz sollte die wiederholten Vorfälle verbinden, und welche Nachweise sollte der Techniker vor einem Vorschlag zur Grundursache vergleichen?
+Erstellen oder aktualisieren Sie einen Problem-Datensatz und verknüpfen Sie die Vorfälle. Vergleichen Sie betroffene Access Points, Zeitpunkt, Firmware und Symptome. Nutzen Sie die Nachweise zur Suche nach einer gemeinsamen Ursache und leiten Sie danach eine geplante Änderung an das zuständige Access-Point-Team. Ein wiederholtes Symptom beweist allein keine bestimmte Ursache.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-2-4-1-ticket-triage",
+  "type": "branch",
+  "title": "Supportarbeit klassifizieren und dokumentieren",
+  "prompt": "Wählen Sie Datensatztyp und nächsten Schritt, damit Nutzerwirkung und wiederkehrende Ursache nachvollziehbar bleiben.",
+  "trademark": "Windows ist eine Marke der Microsoft Corporation. OpenCert Academy ist unabhängig von Microsoft.",
+  "start": "wifi",
+  "nodes": {
+    "wifi": {
+      "prompt": "Vier Nutzende melden WLAN-Abbrüche im selben Büro. Nach einzelnen Korrekturen kehrt der Dienst zurück, aber die Ursache am Access Point ist noch nicht bestätigt. Was sollte die Koordination tun?",
+      "choices": [
+        {"label": "Jeden Ausfall als Vorfall erfassen, mit einem Problem-Datensatz verknüpfen und Access-Point-Nachweise vergleichen, bevor eine kontrollierte Änderung vorgeschlagen wird.", "verdict": "best", "outcome": "Individuelle Auswirkungen und eine mögliche gemeinsame Ursache bleiben sichtbar.", "explain": "Vorfälle dokumentieren die Auswirkungen auf den Dienst. Ein Problem-Datensatz verfolgt eine mögliche Grundursache über wiederholte Vorfälle hinweg. Vergleichen Sie Nachweise, bevor AP-Firmware als bestätigte Ursache gilt."},
+        {"label": "Die Access-Point-Firmware sofort ersetzen und alle Tickets als Serviceanfragen schließen.", "verdict": "avoid", "outcome": "Klassifizierung und Änderung überspringen die Belegprüfung.", "explain": "Die Ursache ist nicht bestätigt, und ein geplantes Firmwareupdate ist eine Änderung. Verknüpfen Sie Vorfälle mit einer Problemprüfung und folgen Sie dem genehmigten Änderungsprozess."},
+        {"label": "Jedes Ticket mit „behoben“ schließen und die Fälle nicht verknüpfen.", "verdict": "avoid", "outcome": "Wiederholungsmuster und Fehlerbehebungshistorie gehen verloren.", "explain": "Ein Ticket braucht Verlaufsnotizen, Ursache, Lösung und Bestätigung durch die nutzende Person. Verknüpfte Vorfälle helfen, ein Problem zu erkennen, das an der Wurzel gelöst werden sollte."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Tickets mit lediglich „behoben“.** Dokumentieren Sie Ursache und Schritte.
 - **Telefonische Lösungen ohne Ticket.** Geleistete Arbeit bleibt unsichtbar und für das nächste Mal fehlt die Historie.
 - **Inventar nur einmal im Jahr aktualisieren.** Nutzen Sie Discovery-Werkzeuge und Checklisten, damit es aktuell bleibt.
 - **Wissensartikel, die nie aktualisiert werden.** Weisen Sie jedem Artikel eine verantwortliche Person und ein Prüfdatum zu.
 - **Keine Offboarding-Checkliste.** Geräte und Zugriffsrechte gehen verloren.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Elemente eines Ticketsystems beschreiben: Benutzer- und Geräteinformationen, Beschreibung, Kategorien, Schweregrad, Eskalation, Verlaufsnotizen, Lösung und Abschluss.
 - Asset-Management erklären: Inventar, Asset Tags, Beschaffungslebenszyklus, Garantie, zugewiesene Personen, CMDB.
 - Dokumenttypen kennen: KB-Artikel, SOPs, Netzwerkdiagramme, Vorfallberichte, AUPs, Checklisten für neue Nutzende und Austritte sowie Dokumente zur regulatorischen Compliance.
+:::
 
 ## Zusammenfassung
 

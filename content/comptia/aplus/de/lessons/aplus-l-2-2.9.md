@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-2.9
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-2.9]
 lang: de
 title: "SOHO-Netzwerke absichern"
 summary: "So konfigurieren Sie einen Router und das WLAN für ein kleines Büro oder Homeoffice sicher: Firmware, Administrator-Anmeldedaten, Verschlüsselung, Gastnetzwerke, Firewall- und Porteinstellungen, UPnP, DHCP- und DNS-Auswahl, Inhaltsfilterung und physische Aufstellung."
+origin: ai-draft
+sources:
+  - url: https://www.wi-fi.org/discover-wi-fi/security
+    title: "Wi-Fi security, WPA3 (Wi-Fi Alliance)"
+    checked: 2026-11-24
+    expect: ["wpa3"]
+  - url: https://www.nist.gov/itl/smallbusinesscyber
+    title: "Small Business Cybersecurity Corner (NIST)"
+    checked: 2026-11-24
+    expect: ["small business"]
+  - url: https://www.rfc-editor.org/rfc/rfc3022
+    title: "RFC 3022 Traditional IP Network Address Translator (NAT)"
+    checked: 2026-11-24
+    expect: ["nat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein familiengeführtes Reisebüro arbeitet aus einem umgebauten Wohnhaus. Der Internetrouter stammt von vor vier Jahren vom Internetanbieter: Das Admin-Passwort steht auf einem Aufkleber, das WLAN-Passwort wurde nie geändert, WPS ist eingeschaltet, die Fernverwaltung ist aktiv und eine Portweiterleitung leitet Datenverkehr an eine alte Webcam weiter. Ein Sicherheitsscan der Versicherung hat den Router beanstandet. Die Geschäftsleitung möchte das Problem heute beheben, ohne teure neue Hardware zu kaufen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -99,20 +119,20 @@ Notieren Sie im Dokument außerdem die Support-Telefonnummer und die Kundennumme
 
 Bewahren Sie es neben der Router-Dokumentation auf.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **Standard-Admin-Passwörter.** Angreifer probieren sie automatisiert aus.
 - **Fernverwaltung aktiviert lassen.** Dadurch wird die Administrationsoberfläche im Internet sichtbar.
 - **Alte Portweiterleitungen.** Jede ist eine offene Angriffsfläche; prüfen Sie sie regelmäßig.
 - **WPS aktiviert lassen.**
 - **Sich auf MAC-Filterung oder versteckte SSIDs als Sicherheit verlassen.**
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Einen SOHO-Router absichern: Firmware, Administrator-Anmeldedaten, Fernverwaltung, physische Aufstellung.
 - WLAN-Sicherheit konfigurieren: Verschlüsselung, Passphrase, SSID, WPS, Gastnetzwerk.
 - Firewall, Portweiterleitung, DMZ, UPnP und Inhaltsfilterung verwalten.
 - DHCP-Reservierungen, statische IP-Adressen und DNS-Einstellungen konfigurieren.
+:::
 
 ## Zusammenfassung
 
@@ -121,3 +141,21 @@ Bewahren Sie es neben der Router-Dokumentation auf.
 - Entfernen Sie Portweiterleitungen und UPnP; nutzen Sie für den Fernzugriff ein VPN.
 - Isolieren Sie Gäste und IoT-Geräte.
 - Ersetzen Sie Router, die keine Updates mehr erhalten.
+
+## Routeränderung planen und prüfen
+
+Notieren Sie vor Änderungen Modell, Firmware, Netzwerknamen, DHCP-Reservierungen und dokumentierte Weiterleitungen. Stellen Sie sicher, dass der ISP erreichbar ist, falls die Verbindung ausfällt. Sichern Sie eine Konfiguration nur geschützt, da sie Anmeldedaten enthalten kann. Vereinbaren Sie ein kurzes Wartungsfenster und informieren Sie Mitarbeitende über mögliche WLAN-Neuanmeldungen.
+
+Entfernen Sie die alte Webcam-Weiterleitung nach Bestätigung mit der Eigentümerschaft. Deaktivieren Sie Fernverwaltung aus dem Internet, ändern Sie das Admin-Passwort und aktualisieren Sie die Firmware über das unterstützte Verfahren. Richten Sie passende WLAN-Verschlüsselung und eine neue Passphrase ein, deaktivieren Sie WPS und nutzen Sie bei Verfügbarkeit ein getrenntes Gastnetz mit Client-Isolation. Ändern Sie schrittweise und testen Sie nach jedem Abschnitt die erwartete Aufgabe. Prüfen Sie Abhängigkeiten, bevor Sie UPnP oder DHCP ändern.
+
+Prüfen Sie Firmware und WLAN-Sicherheit in der Routerübersicht. Kontrollieren Sie Fernverwaltung und Weiterleitungen. Testen Sie mit einem Gastgerät Internetzugriff und die vorgesehene Isolation sowie mit einem Bürogerät Internet und Druck. Verwenden Sie für externe Prüfungen nur den genehmigten Scan im autorisierten Umfang.
+
+### Worked Example: von der Versicherung gemeldete Webcam
+
+Der Bericht nennt einen exponierten Dienst an der öffentlichen Adresse. In der Weiterleitungsliste steht die alte Webcam; die Eigentümerschaft bestätigt, dass sie ersetzt wurde. Dokumentieren Sie den vorherigen Zustand, entfernen Sie die überholte Weiterleitung und bestätigen Sie, dass Fernverwaltung deaktiviert ist. Nutzen Sie danach den genehmigten erneuten Scan der Versicherung. Bleibt der Befund bestehen, vergleichen Sie Dienst und Adresse mit der aktuellen Routerkonfiguration und wenden Sie sich an ISP oder Security-Kontakt. Richten Sie nicht auf Verdacht eine andere Weiterleitung ein.
+
+Halten Sie Firmware, Netzwerknamen, Routerverantwortung, genehmigten Fernzugriff, Reservierungen und Prüftermin für die Übergabe fest. Planen Sie regelmäßige Kontrolle von Firmware, Geräten, Gastisolation und Weiterleitungen.
+
+:::predict Die alte Webcam-Weiterleitung ist entfernt, der erneute Versicherungs-Scan meldet aber weiter einen exponierten Dienst. Welche Belege vergleichen Sie, bevor Sie eine weitere Routereinstellung ändern?
+Vergleichen Sie gemeldete Adresse und Dienst mit aktuellen Weiterleitungen und Fernverwaltung. Bestätigen Sie, dass der Scan die aktuelle öffentliche Adresse des Büros prüft. Bei Abweichungen nutzen Sie autorisierten Support und raten keine neue Regel.
+:::

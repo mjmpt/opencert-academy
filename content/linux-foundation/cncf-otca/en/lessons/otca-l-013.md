@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company has added OpenTelemetry SDKs to its checkout and billing services. The services run in separate Kubernetes deployments, but their telemetry arrives with the same generic service name and traces are sampled differently between environments. The on-call team needs a consistent configuration that operations can change through deployment manifests without rebuilding application images.
+:::
 
 ## What you need to know
 
@@ -109,21 +109,76 @@ When the company adds a staging cluster, copy the stable service identity patter
 
 Configuration review should also account for deployment ownership. The application team owns instrumentation and service identity, while the platform team usually owns the Collector address and secret distribution. Write down who can change each setting and how a rollback restores the previous value. This avoids an unreviewed emergency edit that changes sampling or routes telemetry to an unintended destination. After deployment, compare observed service names and export volume with the change record.
 
-## Common pitfalls
+### Evidence review and decision
 
+In the payments rollout, checkout and billing both appear as `unknown_service` in the backend, although their manifests contain distinct `OTEL_SERVICE_NAME` values. A second dashboard shows fewer traces after a sampler change. Candidate causes include variables not reaching the process, SDK-specific support differences, and an intentional reduction in recorded traces. The operator checks effective process configuration and SDK documentation, then verifies service labels in newly received telemetry. Only after identity is correct does the team compare canary trace volume and completeness with the prior setting. It rolls back if the change removes evidence needed for active error investigations.
+
+```oca-lab
+{
+  "id": "otca-013-evidence-branch",
+  "type": "branch",
+  "title": "Resolve SDK deployment configuration evidence",
+  "prompt": "Use the incident evidence to select the best next operational decision at each step.",
+  "start": "step-one",
+  "nodes": {
+    "step-one": {
+      "prompt": "Two workloads have distinct `OTEL_SERVICE_NAME` entries in deployment manifests, but newly received telemetry is labeled `unknown_service`. What evidence should the operator gather first?",
+      "choices": [
+        {
+          "label": "Change the Collector to rename every `unknown_service` stream to checkout.",
+          "explain": "Collector relabeling would merge or misidentify billing data and hide the source of the configuration problem.",
+          "verdict": "avoid",
+          "outcome": "Unsupported decision avoided"
+        },
+        {
+          "label": "Inspect the effective environment inside each process and confirm the installed SDK reads the variable, then check newly received resource labels.",
+          "explain": "The manifest alone does not establish process configuration or implementation support. Process and received-data checks test both likely failure points.",
+          "next": "identity",
+          "verdict": "best",
+          "outcome": "Evidence based decision selected"
+        }
+      ]
+    },
+    "identity": {
+      "prompt": "After fixing service identity, a canary sampler change reduces exported trace volume. What is the correct decision check?",
+      "choices": [
+        {
+          "label": "Compare volume and trace completeness against the investigation need, then retain or roll back the canary based on that evidence.",
+          "explain": "Sampling is an operational tradeoff. A lower volume is not automatically success if the traces needed to diagnose failures disappear.",
+          "verdict": "best",
+          "outcome": "Evidence based decision selected"
+        },
+        {
+          "label": "Treat any reduction in trace volume as proof that the sampler is configured correctly.",
+          "explain": "Lower volume does not prove correct sampling behavior or preserve useful error traces.",
+          "verdict": "avoid",
+          "outcome": "Unsupported decision avoided"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict Two manifests set different service names, but both workloads arrive as `unknown_service`. Should the team edit the Collector mapping before checking the running processes?
+No. Inspect effective process variables and verify support in each installed SDK, then inspect newly received resource labels. A blanket Collector rename could conceal the cause and assign billing telemetry to the wrong service.
+:::
+
+:::warning Common pitfalls
 - **Using one global service name.** Set `OTEL_SERVICE_NAME` per application so telemetry remains attributable.
 - **Assuming every SDK implements every variable.** Check the language compliance matrix and implementation docs.
 - **Putting service identity in two places with conflicting values.** Remember that `OTEL_SERVICE_NAME` takes precedence for `service.name`.
 - **Mixing endpoint and protocol conventions.** Verify both against the installed language SDK and exporter.
 - **Treating a sampler change as a harmless volume toggle.** Measure its effect on trace completeness and investigations.
 - **Disabling telemetry to fix export errors.** Diagnose endpoint, protocol, and Collector health before turning off SDK signals.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the role of `OTEL_SERVICE_NAME` and resource attributes.
 - Recognize that environment-variable support differs among language implementations.
 - Distinguish general OTLP endpoints from signal-specific endpoint configuration.
 - Explain why sampling changes require an operational review.
+:::
 
 ## Summary
 

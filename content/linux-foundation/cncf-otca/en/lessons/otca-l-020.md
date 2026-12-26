@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company is consolidating telemetry from a new checkout service. The Collector process starts, but no traces reach the observability backend after a configuration change. The change added an OTLP receiver and exporter, yet the service section contains no trace pipeline. You need to inspect component definitions, pipeline wiring, and validation before the next rollout.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,87 @@ Do not broaden receiver exposure as a quick diagnostic unless the security desig
 | `exporters` | Destination component settings | That any data is routed to it |
 | `service.pipelines` | Signal-specific component flow | That endpoints, credentials, or remote systems work |
 
-## Common pitfalls
+### Incident review: configuration accepted, no trace delivery
 
+A checkout Collector restart succeeds after a change, yet the backend receives no new traces. The ticket says the receiver and exporter were added to the file. The operator keeps the last known working revision and compares the effective configuration, not just the edited fragment. Three explanations are plausible: the service pipeline does not connect the components, the endpoint is unreachable, or a processor removes the data. A successful process start narrows the problem but does not prove a complete telemetry path.
+
+The component sections contain an OTLP receiver and an exporter named `otlp/central`. The service section defines a metrics pipeline but no traces pipeline. This is the first concrete mismatch because the ticket concerns traces. The operator adds a trace pipeline that references the configured receiver, the intended processor, and the exporter, then runs the Collector's documented validation command with the same binary and configuration providers used by the deployment. Validation succeeds. That result supports structural acceptance; it does not establish backend reachability or ingestion.
+
+The first competing explanation, an invalid endpoint, remains possible. The operator checks the Collector's exporter errors and backend arrival records during a controlled request. The backend endpoint is reachable and reports an accepted trace after the pipeline is wired. The second competing explanation is filtering. The processor configuration contains no rule that drops the test service, and a temporary canary path with the processor enabled exports the representative trace. This does not justify removing the processor globally; it shows that this specific test is not excluded by its current conditions.
+
+A later review finds that production merges a base file with an environment-specific fragment. The fragment overrides the exporter endpoint for one region. The local single-file validation had checked only the base file, so it could not catch the effective production target. The team validates the same provider set used in deployment and captures the resolved, non-secret configuration identity. It then rolls the corrected regional configuration to a canary and confirms a trace at the intended backend before expanding.
+
+The resolution keeps the distinction among declaration, wiring, and operation clear. A component definition declares settings. A service pipeline enables and connects components for a signal. Validation checks configuration acceptance for the chosen distribution. A controlled trace checks actual delivery. These are four separate pieces of evidence, and none should be substituted for another. When multiple exporters are listed, each receives data reaching that stage, so an accidental extra exporter can duplicate telemetry or expose it to an unintended destination. Review the full effective pipeline before adding another destination.
+
+The change record includes the configuration source list, binary distribution, validation result, canary trace ID, receiver and exporter observations, and rollback reference. It excludes credentials and resolved secret values. If an endpoint is supplied through environment variables, the record names the variable source without printing its secret content. This gives another operator enough information to reproduce the check while keeping sensitive values out of a ticket.
+
+:::predict Validation succeeds, but no trace appears. The effective deployment merges two config sources, and the local check used only the base file. What is the next diagnostic action?
+Validate the same merged provider set and binary used in deployment, then send a controlled trace and inspect exporter errors and backend arrival. A successful base-file validation cannot establish the effective endpoint or pipeline. Keep processor filtering as a separate hypothesis and inspect its rules against the test resource.
+:::
+
+```oca-lab
+{
+  "id": "otca-l-020-effective-config-branch",
+  "type": "branch",
+  "title": "Validate the deployed trace pipeline",
+  "prompt": "Use the effective configuration and delivery evidence to locate why a valid Collector has no incoming traces.",
+  "start": "pipeline",
+  "nodes": {
+    "pipeline": {
+      "prompt": "The receiver and exporter are defined, but the service section contains only a metrics pipeline. The incident concerns traces. What change should be evaluated?",
+      "choices": [
+        {
+          "label": "Add a traces pipeline that references configured trace-capable components, then validate with the deployed Collector distribution.",
+          "next": "providers",
+          "verdict": "best",
+          "outcome": "Trace routing is explicitly wired and checked",
+          "explain": "Definitions alone do not enable a component. A signal-specific pipeline must connect the receiver, optional processors, and exporter."
+        },
+        {
+          "label": "Change the exporter endpoint first because every missing signal is an endpoint failure.",
+          "verdict": "avoid",
+          "outcome": "The missing pipeline remains",
+          "explain": "The current service configuration has no trace route. Endpoint investigation follows once the relevant pipeline exists."
+        }
+      ]
+    },
+    "providers": {
+      "prompt": "Single-file validation succeeds, but deployment merges a regional fragment that overrides the endpoint. What is the next verification?",
+      "choices": [
+        {
+          "label": "Treat base-file validation as proof that the regional backend received data.",
+          "verdict": "avoid",
+          "outcome": "The override and delivery path remain untested",
+          "explain": "A successful parse of one source does not establish the merged target or remote ingestion."
+        },
+        {
+          "label": "Validate the same provider set and binary as deployment, then send a controlled trace and inspect exporter and backend evidence.",
+          "verdict": "best",
+          "outcome": "Configuration acceptance and delivery are both checked",
+          "explain": "The effective endpoint comes from merged inputs. Validation checks acceptance; a controlled trace checks the remote path."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Defining components but omitting them from `service.pipelines`. Configure and wire each component.
 - Listing a component that the chosen Collector distribution does not include. Verify the binary's component inventory.
 - Putting a metrics-only component in a trace pipeline or otherwise mixing unsupported signal types. Check component signal support.
 - Assuming validation proves backend connectivity. Test telemetry delivery through the full path.
 - Editing one file while production merges several providers. Validate the same complete configuration sources.
 - Opening a receiver to every network interface during debugging without checking exposure and access policy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish component definitions from the service section that enables and connects them.
 - Read a pipeline in receiver, processor, exporter order and identify its signal type.
 - Predict configuration errors when a component is missing or does not support a pipeline's signal.
 - Use the Collector validation command as a configuration check, then distinguish it from an end-to-end delivery test.
 - Recognize that multiple configuration providers can be merged, and required components must be explicitly supplied.
+:::
 
 ## Summary
 
