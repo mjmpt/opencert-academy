@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software engineering team deploys an internal DevOps AI agent that helps developers look up Kubernetes pod logs and restart failing staging workloads. During an access review, you find that every user shares a single static API key to invoke the hosted model, the agent's service account holds cluster-admin rights across both staging and production namespaces, and the vector database storing runbooks is reachable over a public subnet with no authentication. You need to redesign access controls across four distinct surfaces: model access, data access, agent access, and network/API access.
+:::
 
 ## What you need to know
 
@@ -128,20 +128,78 @@ def authorize_tool_call(user_role: str, namespace: str, tool_name: str) -> bool:
 
 Third, move the vector store into a private subnet accessible only from the orchestrator security group over TLS with OIDC service authentication, and disable public IP assignment. Even if a prompt injection tells the agent to restart a production pod or query another team's runbooks, the deterministic tool dispatcher and private vector filter deny both actions.
 
-## Common pitfalls
+:::predict The agent only needs to restart staging workloads, but its service identity can restart production workloads too. Which change best addresses the demonstrated excess permission?
+Restrict the tool identity and deterministic authorization policy to the staging namespace and the required restart action. Verify that staging requests succeed and production requests are denied, with both decisions logged. A system prompt asking the agent to avoid production is not an authorization control, and replacing credentials without narrowing their scope would leave the excess permission intact.
+:::
 
+```oca-lab
+{
+  "id": "secaiplus-2-3-devops-access",
+  "type": "branch",
+  "title": "Scope the DevOps agent",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "A shared model key is used by all engineers. What is the first access improvement?",
+      "choices": [
+        {
+          "label": "Move to attributable identities and scoped credentials, then verify invocation records.",
+          "verdict": "best",
+          "outcome": "Access can be reviewed and revoked by identity.",
+          "explain": "Scoped identity improves attribution and bounds each caller's permitted model access.",
+          "next": "tool"
+        },
+        {
+          "label": "Keep the key and add a note asking users not to share it.",
+          "verdict": "avoid",
+          "outcome": "Attribution and individual revocation remain unavailable.",
+          "explain": "A note does not create per-user identity or limit the credential's scope."
+        }
+      ]
+    },
+    "tool": {
+      "prompt": "The agent is approved to restart staging workloads. Which policy should govern the action?",
+      "choices": [
+        {
+          "label": "Permit the restart tool only for staging and verify production denial in logs.",
+          "verdict": "best",
+          "outcome": "The approved task is bounded and auditable.",
+          "explain": "A deterministic policy checks the namespace and action before the tool executes."
+        },
+        {
+          "label": "Allow the model to infer whether a production restart is appropriate.",
+          "verdict": "avoid",
+          "outcome": "Model output becomes a substitute for authorization.",
+          "explain": "A natural-language instruction cannot enforce namespace permissions at execution time."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Giving an AI agent a shared superuser service account.** When an agent executes tools under global admin credentials instead of scoped user-delegated permissions, any user can trick the agent into crossing privilege boundaries.
 - **Relying on prompt instructions to enforce authorization.** Telling an agent "Only restart staging pods" in the system prompt is not a security boundary; a prompt injection can override it unless code or an external policy engine enforces the restriction.
 - **Sharing a single static API key across teams and environments.** Shared keys destroy audit attribution, make key rotation painful, and prevent per-team quota enforcement.
 - **Leaving vector databases open inside internal networks without authentication.** Lateral movement or SSRF from another microservice can dump all indexed embeddings and document chunks if the vector store trusts all local traffic.
 - **Granting fine-tuning or model-export permissions to runtime inference roles.** Compromising a web tier should never allow an attacker to alter training jobs or download proprietary model weights.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply least privilege across all four surfaces: **model access**, **data access**, **agent access**, and **network/API access**.
 - Recognize **excessive agency** (excessive tools, excessive permissions, excessive autonomy) and select deterministic mitigations such as scoped user-delegated tokens, read-only tool separation, external policy enforcement, and human confirmation for high-impact calls.
 - Know why RAG systems must propagate user identity/ACL claims into vector queries rather than running retrieval under an unrestricted service credential.
 - Identify private network controls (private endpoints, mTLS, API gateway mediation, short-lived workload tokens) that protect internal AI components.
+:::
+
+### Resolve the DevOps access review
+
+The access review has three concrete findings: a shared model key prevents attribution, a cluster-admin agent identity spans staging and production, and the runbook index is public and unauthenticated. The team says the model is internal, so the shared key is low risk. That explanation does not address who invoked it or how to revoke one user's access. Another engineer argues that broad cluster rights are needed because the agent must restart workloads. That does not justify production scope when the stated task is staging support. A third suggests that a private subnet alone protects the vector database. Network location cannot establish user authorization or service identity.
+
+Separate the human caller, application workload, model endpoint, data retriever, and tool identity. Replace the shared key with attributable identities and short-lived scoped credentials where supported. Limit model permissions to approved inference endpoints, with administrative and weight-export rights separated. Pass caller authorization into retrieval and filter records by document ACL and tenant or team. Keep index writes restricted to the ingestion service. Split read-only log tools from restart tools and require a deterministic policy check before any state change. Restrict the restart permission to the staging namespace and the named action. Put the index behind authenticated private connectivity, and verify that the application cannot reach it through an unintended public route.
+
+Resolve uncertainty with evidence: inspect identity policy, token claims, vector query filters, network exposure, tool logs, and successful or denied action records. A failed request could reflect a missing role assignment rather than a network problem; a successful retrieval could still violate document ACLs. Test both. Remove the shared key only after the replacement path is verified and monitored. Maintain a rollback plan that does not reintroduce a permanent shared credential. Document the owner of each boundary and review permissions when the agent's task changes.
 
 ## Summary
 

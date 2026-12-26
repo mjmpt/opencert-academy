@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Over a 48-hour span, your incident response team handles two connected escalations. First, a treasury clerk receives an urgent video-call request from someone who looks and sounds exactly like the CFO asking for an out-of-band wire transfer, accompanied by clean, unaccented emails tailored to the clerk's recent conference travel. Second, web firewall logs show an automated scanner probing obscure API parameter combinations and mutating payload encodings every few seconds until one variant slips past a static regex rule. You are asked to brief leadership on how AI lowers the barrier for attackers across social engineering, reconnaissance, evasion, and automated payload generation, and how defensive controls must adapt.
+:::
 
 ## What you need to know
 
@@ -109,19 +109,31 @@ def detect_adaptive_probing(events: list[dict], threshold_unique_blocks: int = 1
 
 Third, inspect endpoint script-block telemetry (such as PowerShell or shell audit logs) for behavioral sequences (unusual parent-child process spawning, memory injection, outbound C2 beacons) rather than relying solely on file hashes that AI obfuscators regenerate for every victim.
 
-## Common pitfalls
+### Interpreting the two escalations without trusting appearances
 
+The CFO call is high consequence because it requests a transfer outside the ordinary workflow. A familiar face, accurate voice, and travel-specific language are weak identity evidence when the request arrives through an unexpected channel. A compromised executive account or a legitimate urgent request could also account for the message, so label the event as an unverified high-risk request rather than asserting a deepfake before confirmation. Use the existing finance approval record, call back through a directory number already on file, and require the established second approver. Preserve the call time, recipient, message headers, and approval trail for the incident record. Do not use contact details supplied in the request to verify it.
+
+The firewall sequence has different evidence. Repeated parameter variation from one session and a change in response after each request can indicate automated probing. A newly released client, health-check defect, or integration test can also produce repetitive traffic. Compare the source identity, service account, change calendar, request rate, endpoint distribution, and API validation logs. The key question is whether requests match an approved workload and whether the service accepted inputs outside its documented schema. Apply proportionate throttling or a temporary block when the service owner confirms the source is unauthorized, and preserve aggregate telemetry for review. Keep schema validation and application-level monitoring in place even if a static pattern rule is updated.
+
+The two incidents should not be collapsed into one AI attribution. The call's urgency and identity claims require process verification. The API evidence requires traffic and application validation. AI may have made either event easier to produce, but attribution requires evidence beyond the presence of fluent text or unusual requests. For leadership, report verified observations, plausible explanations, unresolved questions, and controls already applied as separate items. That format supports a timely decision without overstating certainty.
+
+:::predict A purported CFO requests an urgent wire transfer by video, while firewall logs show one session changing API parameters repeatedly and receiving different responses; what should the response team verify before treating either event as confirmed AI-enabled activity?
+For the transfer, verify the request through the pre-registered directory callback and the normal second approver. For the API traffic, compare the source identity and change calendar with schema-validation and application logs, then apply proportionate throttling if the workload is unauthorized. A familiar face and unusual requests are observations, not proof of synthetic media or malicious automation; the two evidence trails need separate resolutions.
+:::
+
+:::warning Common pitfalls
 - **Training employees to spot phishing solely by typos or poor grammar.** Modern generative models write fluent business prose in every major language; training must emphasize channel verification, unexpected urgency, and phishing-resistant MFA.
 - **Relying on deepfake-detection software as a primary gate.** Synthetic media detectors lag behind new generators and produce false negatives under noisy compression. Treat any unverified audio/video call as untrusted until verified out of band.
 - **Assuming static WAF regexes stop automated payload mutation.** Adaptive scanners iterate variations until a rule misses; pair WAFs with strict API schema allowlists and behavioral IP/session throttling.
 - **Ignoring software supply-chain risks from hallucinated or malicious packages.** Attackers register package names frequently invented by coding assistants (slopsquatting) to gain initial execution on developer workstations.
 - **Deploying obvious, static honeypots.** Unmaintained decoy servers with stale timestamps are quickly fingerprinted by automated reconnaissance classifiers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish **misinformation** (unintentional falsehoods such as unverified hallucinations) from **disinformation** (intentional deception campaigns) and **impersonation** (deepfake audio/video spoofing).
 - Explain how AI accelerates **reconnaissance**, **automated data correlation**, and **social engineering** across breach dumps and public OSINT.
 - Recognize **obfuscation**, **adversarial networks**, and **automated attack generation** (attack vector discovery, adaptive payloads, polymorphic malware, honeypot evasion/lures, application-layer DDoS) and map each to behavioral and cryptographic defenses rather than brittle static signatures.
+:::
 
 ## Summary
 

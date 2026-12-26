@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform engineering group wants to shrink mean time to remediate (MTTR) across three bottlenecks: Tier-1 analysts spend 20 minutes manually enriching every incident ticket, change-board reviewers face a backlog of routine firewall and IAM pull requests, and ML engineers deploy updated fraud models without automated safety tests. Management asks you to design AI-driven automation across SOAR playbooks, change management, and the CI/CD pipeline while ensuring a buggy agent or hallucinated approval never pushes broken code or cuts off production traffic.
+:::
 
 ## What you need to know
 
@@ -135,20 +135,78 @@ def run_triage_agent(alert_id: str, planner):
 
 Notice how deterministic code enforces both the tool allowlist and the six-step execution ceiling regardless of what text the agent encounters in SIEM logs.
 
-## Common pitfalls
+:::predict A signed model artifact passed its fixed offline set, but the canary shows timeouts rising from 0.4% to 3.2% while the model's quality score is unchanged; what evidence should the release owner inspect before attributing the incident to model quality?
+Inspect the release and serving traces for dependency latency, input mix, and timeout timing, compare them with the prior canary under the same window, and preserve the artifact and evaluator versions. The unchanged quality score does not rule out a serving regression, and the timeout increase alone does not identify the model as its cause.
+:::
 
+```oca-lab
+{
+  "id": "secaiplus-3-3-canary-triage",
+  "type": "branch",
+  "title": "Triage an AI release canary",
+  "start": "canary",
+  "nodes": {
+    "canary": {
+      "prompt": "The fraud model canary shows timeouts at 3.2%, up from a 0.4% baseline, while the fixed quality score is unchanged. What should the on-call owner do first?",
+      "choices": [
+        {
+          "label": "Declare the model unsafe from the timeout metric and replace it with the previous artifact immediately",
+          "verdict": "avoid",
+          "outcome": "A rollback may hide the cause and discard useful comparison evidence.",
+          "explain": "The reported quality score did not change. Capture trace and dependency evidence and follow the approved rollback threshold before assigning a model-quality cause."
+        },
+        {
+          "label": "Compare release-tagged traces, dependency latency, and input mix against the same baseline window",
+          "next": "cause",
+          "verdict": "best",
+          "outcome": "The team has evidence to distinguish serving delay from a model quality change.",
+          "explain": "The quality score is unchanged, and the timeout metric does not identify its source. Release-aligned traces and dependency measurements narrow the cause before rollback."
+        }
+      ]
+    },
+    "cause": {
+      "prompt": "The traces show timeouts began after a retrieval service latency increase; model evaluation inputs and quality remain stable. What is the appropriate next step?",
+      "choices": [
+        {
+          "label": "Apply the documented canary health threshold, coordinate with the retrieval owner, and record the evidence and release decision",
+          "verdict": "best",
+          "outcome": "The response follows the health control while preserving evidence for the service and model owners.",
+          "explain": "A dependency correlation does not waive the release threshold. Coordinated action protects availability and records why the artifact was retained or reverted."
+        },
+        {
+          "label": "Route the dependency issue to its owner, retain canary monitoring, and document the correlation in the release ticket",
+          "verdict": "avoid",
+          "outcome": "The dependency evidence is recorded, but the response skips the approved health gate.",
+          "explain": "The service latency is a strong competing explanation. The release owner still needs the documented canary policy to decide whether traffic should remain or be rolled back."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Letting an AI change-approval assistant bypass branch protection or policy-as-code.** AI should summarize diffs and surface risks for reviewers, while deterministic policy engines (like OPA) and required status checks enforce hard merge blocks.
 - **Skipping model testing in CI/CD while testing only application code.** Updating a system prompt, retriever chunk size, or foundation model version can break safety refusals or accuracy even when Python unit tests pass 100%.
 - **Deploying autonomous remediation agents without iteration limits or write gates.** An unconstrained agent stuck in a retry loop can rack up massive token bills or lock out legitimate users based on an indirect prompt injection in an alert field.
 - **Trusting AI-generated unit tests without checking assertions.** AI sometimes writes weak tests that mock away the real vulnerability or assert trivial return types. Review generated tests during PR inspection.
 - **Using no-code connectors with broad admin OAuth scopes.** Even a simple no-code ticket-sync workflow becomes a lateral-movement bridge if its connector holds tenant-wide read/write tokens.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how **low-code** and **no-code** scripting tools support rapid security workflow automation, and what permission risks they carry.
 - Describe AI roles in **document synthesis**, **incident response ticket management**, and **change management** (**AI-assisted approvals**, **automated deployment and rollback**).
 - Explain **AI agents** in security automation and identify essential guardrails: step budgets, sandboxed read-only tool scopes, and human approval before destructive actions.
 - List and distinguish the six **CI/CD** automation elements: **code scanning**, **software composition analysis (SCA)**, **unit testing**, **regression testing**, **model testing**, and **automated deployment/rollback**.
+:::
+
+### Release evidence and decision sequence
+
+Consider a model update whose offline evaluation passes, while a canary produces a higher timeout rate and the incident queue shows a sudden rise in duplicate alerts. These observations support different explanations. The model may have regressed, the serving dependency may be slow, or an upstream alert source may now be sending repeated events. Treating the first visible metric as proof of a model defect can trigger an unnecessary rollback; treating a passing offline score as proof of safety can leave a live service degraded. Compare the release identifier, input mix, dependency health, and baseline by the same time window. Preserve the relevant traces and evaluation artifacts before changing the deployment.
+
+The operator should separate evidence collection from state changes. A ticket summarizer can attach source records and label uncertain fields, but a generated summary is not the authoritative incident record. A change assistant can explain which policy check failed, but the signed change record and deterministic check result remain the approval evidence. If an automated rollback fires, record the threshold, metric window, artifact version, and resulting health. Those details let the next reviewer determine whether the rollback corrected the cause or merely coincided with recovery.
+
+The same discipline applies to generated tests. A test that passes because it mocks the authorization check does not establish that the real permission boundary works. Review whether assertions exercise the protected behavior, whether fixtures represent the ticket's stated conditions, and whether a failing case would actually stop promotion. When a model evaluator returns a score, retain its dataset version and configuration. Comparing scores from different sets or thresholds can create a false trend. Security automation is useful when it shortens a verified workflow, not when it hides the source of a decision.
 
 ## Summary
 

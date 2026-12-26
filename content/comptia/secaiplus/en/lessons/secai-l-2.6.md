@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a busy Monday shift, three separate AI incidents land in your incident queue. First, a web-browsing sales assistant begins rendering clickable markdown images that exfiltrate conversation variables to an external attacker domain whenever a specific vendor brochure is summarized. Second, an internal fraud classifier starts approving high-risk wire transfers from a new region right after last week's automated retraining job pulled crowd-sourced feedback labels. Third, cloud telemetry shows a single external API key issuing 18,000 structured boundary-probing queries per hour against your proprietary scoring model. You must analyze the evidence behind each attack pattern and prescribe targeted compensating controls.
+:::
 
 ## What you need to know
 
@@ -120,19 +120,33 @@ def sanitize_llm_markdown(output_text: str, allowed_domains: set[str]) -> str:
     return cleaned
 ```
 
-## Common pitfalls
+### Resolve the three evidence trails separately
 
+The sales assistant's clickable image behavior is consistent with indirect prompt injection, but the event record should show how the external brochure entered retrieval, which content was returned to the model, and whether the renderer accepted active markup. A benign document-format change or a renderer regression can also explain a new image request. Compare the affected document version with a known-good version, inspect the sanitized model output and browser network record, and identify whether the image request included conversation state. Do not fetch the external destination during routine triage. The immediate defensive response is to disable active rendering for that content path, limit the assistant's access to conversation variables, and retain the document and audit metadata for controlled analysis.
+
+The fraud approvals after retraining raise a poisoning concern because the job consumed crowd-sourced labels, yet timing by itself is not proof of poisoning. A regional business change, seasonal shift, or feature pipeline defect can also change the approval mix. Compare label provenance, approval rates, feature distributions, model version, and independently adjudicated outcomes before and after the retraining boundary. Check whether the labels were authenticated and whether a small contributor group dominated them. Preserve the model artifact and training manifest. If the risk is active, revert to the last validated model or add a conservative review threshold for high-risk transfers while the team validates the data. Do not treat a new model's aggregate accuracy as sufficient evidence when the operational harm is concentrated in a subgroup.
+
+The 18,000 structured queries are consistent with model extraction, but a legitimate integration test or an incorrectly configured client could create a similar request pattern. Establish the key owner, approved test window, request distribution, and response fields. The combination of regular boundary-oriented inputs and repeated access to detailed scores is more informative than volume alone. Revoke or rotate the exposed key if ownership cannot be promptly established, cap request rates, and reduce unnecessary confidence detail in responses. Keep an audit trail so an approved test can be distinguished from unexplained use.
+
+These workstreams require different owners and evidence. Renderer controls address the first case, training-data provenance and rollback address the second, and identity plus API response minimization address the third. A shared incident ticket can coordinate them, but a single root-cause label would overstate what the evidence proves. Record each hypothesis, the observation that would disconfirm it, and the containment decision. Reassess after independent evidence arrives, then remove temporary controls only through the normal change process.
+
+:::predict A retrained fraud model changed approval rates after crowd-sourced labels were added, but no label provenance review exists and a regional business expansion began at the same time; what is the defensible immediate response?
+Preserve the model and training manifest, compare label provenance and independently adjudicated outcomes, and use the last validated model or a conservative human-review threshold for high-risk transfers while the cause is tested. The business expansion is a competing explanation, so timing alone cannot establish poisoning. The temporary control limits potential harm while evidence distinguishes a data-integrity problem from legitimate distribution change.
+:::
+
+:::warning Common pitfalls
 - **Treating every AI anomaly as prompt injection.** A drop in accuracy after retraining points to data poisoning or model skewing, not prompt injection; high-volume uniform probing points to model theft or inversion, not jailbreaking.
 - **Fixing insecure output handling with a prompt rule.** Telling the LLM "Never output HTML or SQL" fails under injection. Encode and sanitize model outputs using standard deterministic application security controls (DOMPurify, parameterized SQL, allowlisted schemas).
 - **Leaving raw confidence scores in public inference responses.** Returning exact 8-decimal probabilities makes membership inference and model extraction dramatically easier; return only the necessary class label or coarse band when possible.
 - **Retraining on tainted data to "patch" a poisoned model.** Retraining without purging poisoned samples and verifying data provenance leaves the backdoor intact. Roll back to a verified clean checkpoint first.
 - **Applying rate limits globally instead of per caller.** A single attacker hitting a global rate limit causes a self-inflicted denial of service for legitimate users. Scope rate limits per identity, tenant, and IP.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match **attack evidence** to the **specific AI attack**: hidden text triggering unexpected behavior (indirect prompt injection), XSS/SQLi from model text (insecure output handling), mass probing queries (model theft/inversion/membership inference), silent accuracy drift on triggers after retraining (data/model poisoning or transfer learning attack), unapproved agent actions (excessive agency / insecure plug-in), and runaway resource burn (model DoS / unbounded consumption).
 - Select the right **compensating controls**: prompt firewalls, model guardrails, access controls, data integrity controls, encryption, prompt templates, rate limiting, and least privilege.
 - Remember that deterministic software controls (output encoding, IAM least privilege, signed artifacts, rate limits) backstop probabilistic model defenses.
+:::
 
 ## Summary
 

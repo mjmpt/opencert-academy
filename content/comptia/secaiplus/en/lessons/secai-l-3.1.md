@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your security team supports 40 developers and a six-person SOC handling alerts across cloud, endpoint, and identity logs. Leadership asks you to evaluate where AI-enabled tools can safely accelerate daily work without introducing shadow data leaks or blind trust in tool output. Specifically, developers want assistance catching insecure code before pull requests open, Tier-1 analysts struggle to translate foreign-language phishing lures and summarize multi-hour incident timelines, and the compliance lead wants faster threat modeling for new microservices. You need to map each task to the right AI tool form factor and define verification guardrails.
+:::
 
 ## What you need to know
 
@@ -103,19 +103,80 @@ pytest tests/security/
 
 Third, configure browser plug-in policies via MDM/GPO so only the vetted security-translation extension is permitted, and disable its access on internal HR, finance, and password-vault domains.
 
-## Common pitfalls
+### Selecting a tool for the stated work
 
+For the 40 developers, an IDE assistant can help identify a missing authorization check while the code is open, but the repository's data classification and the plug-in's processing path determine whether that use is permitted. A claim that a plug-in “runs locally” is not enough if telemetry or prompts leave the device. Confirm the approved tenant, retention terms, file exclusions, and secret-scanning behavior. Developers should review a suggested change, run the established static checks, and have the normal reviewer approve the pull request. The model's explanation is a lead for inspection, not evidence that a defect is fixed.
+
+For Tier-1 analysts, a sanctioned chatbot with read-only SIEM and EDR connections suits incident timeline assembly. A browser extension may be appropriate for translating a quarantined message, but its access to active tabs can expose unrelated internal pages. Keep the suspicious artifact in a controlled workflow, treat embedded instructions as data, and compare extracted sender, timestamp, and indicator fields against the original record. Translation can alter nuance, so preserve the source text and mark uncertain phrases. A CLI assistant can help draft a query, but the analyst should inspect the query and run it with read-only permissions before using its results in a ticket.
+
+For the microservice threat model, an assistant can turn an architecture description into a first-pass component and data-flow inventory. It cannot certify that the inventory is complete. The service owner must confirm trust boundaries, authentication paths, sensitive data stores, and external dependencies. Compare the draft against deployment configuration and the service's actual identity and network settings. Record omissions and assumptions so the next review can tell which parts came from diagrams and which were verified in operation.
+
+A useful selection process starts with the task and data, then chooses the narrowest interface and permission set that can complete it. Check whether the tool sees source code, email, incident data, or only a redacted summary. Identify the accountable human reviewer and the authoritative system used to confirm the result. If the proposed tool cannot meet the data boundary, use a sanitized sample or an approved non-AI workflow. That decision is a normal control outcome, not a reason to copy sensitive material into a different assistant.
+
+:::predict The analyst needs to translate a quarantined email, but the available browser extension reads every open tab and has no documented domain restriction; what workflow should the analyst use?
+Use the sanctioned enterprise workflow with the quarantined artifact, keep the source message available, and verify translated fields against its headers and body. The broad extension permission could expose the internal incident console, while translation may lose nuance. Read-only access and source comparison keep the task bounded and the resulting ticket auditable.
+:::
+
+```oca-lab
+{
+  "id": "secaiplus-3-1-soc-tool-selection-branch",
+  "type": "branch",
+  "title": "Choose an approved workflow for the alert",
+  "prompt": "Select the interface and checks that fit the case evidence and data boundary.",
+  "start": "translation",
+  "nodes": {
+    "translation": {
+      "prompt": "A Tier-1 analyst must translate a quarantined message. The approved enterprise chatbot has read-only SIEM access, while the browser extension can read every open tab and has no documented domain restriction. What is the best first choice?",
+      "choices": [
+        {
+          "label": "Paste the message into the browser extension while keeping the internal incident console open.",
+          "verdict": "avoid",
+          "outcome": "The message may be translated, but unrelated incident data is exposed to an extension with broad page access.",
+          "explain": "The extension's tab permissions exceed the task boundary, and the scenario provides no approved restriction that would contain that access."
+        },
+        {
+          "label": "Use the sanctioned read-only workflow with a quarantined artifact, preserve the source, and verify extracted fields against the original.",
+          "verdict": "best",
+          "outcome": "The analyst gets a usable translation while retaining a verifiable source record.",
+          "explain": "The approved workflow has a defined enterprise boundary. Comparing sender, timestamp, and indicators with the original limits harm from translation errors.",
+          "next": "code-review"
+        }
+      ]
+    },
+    "code-review": {
+      "prompt": "A developer receives an AI suggestion to add an authorization check. The patch passes a model-generated explanation, but the standard static check has not run and the pull request lacks its usual reviewer. What closes the review gap?",
+      "choices": [
+        {
+          "label": "Inspect the diff, run the established static checks, and obtain the normal independent pull-request review.",
+          "verdict": "best",
+          "outcome": "The suggested change is evaluated through the repository's existing evidence and approval process.",
+          "explain": "A plausible explanation does not prove the authorization path is correct. Static checks and an accountable reviewer can assess the actual code and its context."
+        },
+        {
+          "label": "Merge because the assistant says the authorization issue is resolved and the code compiles.",
+          "verdict": "avoid",
+          "outcome": "The change bypasses security checks that compilation and generated commentary cannot replace.",
+          "explain": "Compilation establishes syntax and build compatibility, not authorization correctness. The missing scanner result and reviewer leave the claimed fix unverified."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Pasting live incident logs or proprietary source code into unsanctioned consumer chatbots.** Free public chat apps often retain inputs for model training and expose secrets outside organizational compliance boundaries.
 - **Replacing deterministic SAST, SCA, or signature scanners with an LLM.** Generative models are probabilistic and can miss known vulnerabilities on one run that they catch on another. Use AI tools alongside deterministic analyzers, never instead of them.
 - **Executing AI-generated shell or remediation commands directly in production.** A hallucinated flag or overly broad wildcard in a cleanup script can delete legitimate files or lock out administrators.
 - **Accepting AI-generated CVE numbers, threat-actor attributions, or IOCs without checking raw logs.** Language models smoothly fabricate plausible-sounding identifiers when evidence is incomplete.
 - **Granting security chatbots write permissions on ticketing or firewall APIs by default.** Keep assistant plug-ins read-only during triage and require human review for containment actions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match each **tool form factor** (**IDE plug-in**, **browser plug-in**, **CLI plug-in**, **chatbot**, **personal assistant**) to its primary security workflow and unique risk boundary.
 - Recognize all eleven exam **use cases**: signature matching, code quality and linting, vulnerability analysis, automated penetration testing, anomaly detection, pattern recognition, incident management, threat modeling, fraud detection, translation, and summarization.
 - Know when to prefer ML-based **anomaly detection** and **pattern recognition** (high-volume behavioral logs and clustering) versus LLM-based **summarization**, **translation**, and **incident management** (unstructured text and analyst workflows).
+:::
 
 ## Summary
 

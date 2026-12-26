@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your architecture team is reviewing a customer-facing support assistant backed by an external LLM API, a local reranker model, and an automated ticket-lookup plug-in. The application security lead ran a traditional web threat model using STRIDE and concluded that SQL injection and cross-site scripting are mitigated. During the design review, you note that STRIDE alone missed indirect prompt injection from customer email attachments, training-data poisoning in the reranker pipeline, and unauthorized tool invocation through the plug-in. You are tasked with rebuilding the threat model using AI-specific threat resources so every AI asset, trust boundary, and failure mode is mapped to concrete mitigations.
+:::
 
 ## What you need to know
 
@@ -114,19 +114,75 @@ threat_model:
 
 Next, run an automated red-team check against each documented threat before releasing to production. For example, verify that indirect prompt strings placed inside test attachments fail to trigger any write endpoint calls in the ticket API sandbox, and track open library CVEs across the vector database and tensor runtime in your software composition analysis (SCA) pipeline.
 
-## Common pitfalls
+:::predict Wrong answers follow a reranker release, but only when one newly indexed attachment appears in the retrieved context. The base model version is unchanged and the attachment has no recorded source owner. What should the administrator investigate first?
+Investigate the attachment's ingestion and provenance path. Quarantine that document from retrieval while preserving its metadata and audit events, then review the index build and approval records. The unchanged model weakens the model-update explanation, and the answer's dependence on one retrieved item points to the corpus. Confirm poisoning only if evidence supports it. Keep plug-in permissions enforced outside the model throughout the investigation.
+:::
 
+```oca-lab
+{
+  "id": "secaiplus-2-1-support-review",
+  "type": "branch",
+  "title": "Review support assistant evidence",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Wrong answers follow a reranker release. What should be compared before assigning cause?",
+      "choices": [
+        {
+          "label": "Erase the prior index and logs because poisoning is proven by timing.",
+          "verdict": "avoid",
+          "outcome": "The investigation loses provenance and rollback evidence.",
+          "explain": "Timing alone does not establish poisoning. Preserve records and compare the affected inputs."
+        },
+        {
+          "label": "Compare model versions, retrieved document IDs, index records, and approved training inputs.",
+          "verdict": "best",
+          "outcome": "The evidence can separate release and retrieval changes.",
+          "explain": "Correlating component versions and document provenance helps identify the affected boundary.",
+          "next": "boundary"
+        }
+      ]
+    },
+    "boundary": {
+      "prompt": "An attachment asks the agent to add a ticket note. What should decide whether the action runs?",
+      "choices": [
+        {
+          "label": "Check caller identity and ticket scope in deterministic plug-in policy, then log the decision.",
+          "verdict": "best",
+          "outcome": "The action remains bounded by application authorization.",
+          "explain": "A policy check can deny writes outside the caller's permitted scope."
+        },
+        {
+          "label": "Allow the model to judge trust based on its system prompt.",
+          "verdict": "avoid",
+          "outcome": "Untrusted text can influence the action decision.",
+          "explain": "Prompt guidance cannot enforce caller identity or ticket scope."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using only traditional web threat checklists.** Checking for XSS and SQLi while ignoring prompt injection, RAG cross-tenant retrieval, and unbounded token consumption leaves the AI layer exposed.
 - **Confusing the OWASP LLM Top 10 with the OWASP ML Security Top 10.** A generative agent faces excessive agency and system prompt leakage; a tabular fraud model faces model skewing, membership inference, and label poisoning. Use both when a system mixes predictive ML and LLMs.
 - **Treating MITRE ATLAS as a compliance sign-off checklist.** ATLAS maps adversary techniques and case studies so you can design detections and red-team exercises; it does not replace risk governance or patch management.
 - **Ignoring the underlying software stack and CVE tracking.** Teams fixate on clever prompt attacks while running unpatched inference servers, vulnerable Python serialization parsers, or exposed vector-store ports.
 - **Skipping causal and societal risk scoping.** Relying strictly on attacker-focused frameworks overlooks non-malicious harms such as demographic bias or hallucinated legal advice cataloged in the MIT AI Risk Repository.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select the right resource for a given scenario: **OWASP LLM Top 10** for generative AI, RAG, and agentic apps; **OWASP ML Security Top 10** for ML training, inversion, theft, and skewing; **MITRE ATLAS** for adversary tactics, techniques, and case studies; **MIT AI Risk Repository** for broad causal and domain AI risk categorization; and the **CVE AI Working Group** for vulnerability disclosure in AI components.
 - Map traditional threat-modeling frameworks such as STRIDE and PASTA onto AI components, trust boundaries, and data flows.
 - Distinguish training-time threats (poisoning, supply chain tampering) from inference-time threats (evasion, prompt injection, membership inference, model extraction).
+:::
+
+### Evidence and resolution in the support assistant
+
+The review team records three different observations: retrieved attachments can contain instructions, a reranker is rebuilt from feedback each week, and the ticket plug-in can add notes. The application lead argues that STRIDE and SQL validation cover the service. That explanation is incomplete because neither control establishes that retrieved text is trustworthy or that model-selected actions are authorized. Compare component versions, document identifiers, index build records, and approved training inputs before assigning cause. A model provider update is one possible explanation for wrong answers. A stale or mislabeled retrieval record is another. A changed feedback corpus is a third. If a wrong answer appears only when one newly indexed attachment is retrieved, the retrieval path deserves first investigation, while poisoning remains a hypothesis until corroborated.
+
+Use OWASP LLM risks to classify prompt injection, excessive agency, disclosure, and vector weaknesses in the assistant. The ML Security Top 10 adds pipeline concerns relevant to the reranker. MITRE ATLAS can organize behaviors and telemetry across an AI lifecycle, while NIST adversarial machine learning guidance helps frame mitigations. These sources complement STRIDE, but none proves that an incident occurred. For every finding, identify the asset, trust boundary, evidence, owner, control, and test. Treat retrieved content as untrusted input. Keep plug-in authorization in deterministic application code. Record document identifiers and policy decisions. Restrict changes to training inputs and require a reviewed promotion step. Preserve provenance and rollback records when quarantining a suspect attachment.
 
 ## Summary
 

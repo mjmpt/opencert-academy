@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital network builds an internal clinical-notes summarization service using a cloud-hosted LLM. During a privacy impact review, legal counsel raises three objections: patient names and medical record numbers appear in raw prompts sent to the API, cloud-provider retention settings are still at default (storing prompts temporarily for abuse review), and internal "Confidential" sensitivity labels on source documents disappear once text is extracted into the RAG vector index. You must design the cryptographic and data-safety controls so protected health information (PHI) stays protected in transit, at rest, and in use, while minimizing what ever leaves the hospital enclave.
+:::
 
 ## What you need to know
 
@@ -117,19 +117,31 @@ def unmask_response(response_text: str, reverse_map: dict) -> str:
 
 Third, pair this gateway with cloud sensitive-information filters (such as Amazon Bedrock Guardrails PII redaction or Microsoft Purview DLP policies) configured in block-or-redact mode on both inputs and outputs as a safety net in case a clinician pastes unmasked identifiers directly into the chat box.
 
-## Common pitfalls
+:::predict A RAG test shows that a source document is labeled Restricted, but its extracted vector chunks have no label and are returned to an external summarization request. What should the administrator correct first?
+Restore label propagation during ingestion and enforce the destination policy at retrieval or before inference. Block the affected Restricted chunks from the external request, then rebuild or repair the index with classification metadata and test the authorization path. Encryption does not restore missing labels, and masking identifiers alone would not authorize disclosure of Restricted content.
+:::
 
+:::warning Common pitfalls
 - **Assuming "encryption at rest" prevents model memorization or API leakage.** Encryption at rest protects disks if stolen, not plaintext data processed inside a training batch or returned to an unauthorized prompt. Combine encryption with minimization, redaction, and access controls.
 - **Dropping classification labels during document chunking.** Extracting plain text from labeled Word or PDF files into a vector database strips document protections unless your ingestion pipeline copies sensitivity labels into vector metadata and enforces DLP at query time.
 - **Confusing reversible masking with irreversible anonymization.** Replacing a patient ID with a deterministic hash or lookup token is pseudonymization (reversible if the key or table leaks), not full anonymization under standards like NIST SP 800-188.
 - **Leaving vendor prompt-logging or training opt-outs enabled.** Even over TLS, sending unredacted customer records to a third-party endpoint that retains prompts for human abuse review or future model training violates strict data minimization.
 - **Ignoring confidential computing for highly regulated workloads.** When policy prohibits the cloud provider from accessing plaintext memory on shared GPU hosts, standard TLS and disk encryption leave the in-use memory state exposed unless confidential VMs or GPUs are used.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish **encryption in transit** (TLS/mTLS), **encryption at rest** (AES-256, KMS/CMEK key control), and **encryption in use** (confidential computing / TEEs protecting active memory).
 - Contrast **anonymization** (irreversible removal of re-identification risk), **redaction** (permanent removal/replacement in text/logs), **masking** (obscuring or token-swapping values while preserving format/context), **classification labels** (sensitivity metadata driving DLP), and **minimization** (sending minimum fields and disabling unnecessary retention).
 - Identify how CMEK gives customers cryptographic control and revocation power over stored training datasets, fine-tuned weights, and vector indexes.
+:::
+
+### Trace the clinical summary data path
+
+The privacy review identifies three different exposures: direct patient identifiers in prompts, provider retention settings that are still at a default, and source labels missing from extracted vector chunks. The engineering team says encryption covers the service. Encryption is important, but it does not minimize what an authorized request sends, preserve a label that was dropped during ingestion, or determine how long a provider retains a prompt. Another proposal is to replace names with stable tokens and call the result anonymous. If a local mapping can restore the names, that is reversible masking or pseudonymization, not irreversible anonymization.
+
+Trace one record from source document to chunk, embedding, prompt, response, and audit log. Verify that the source classification is copied to each chunk and that retrieval applies the caller's permissions. Before external inference, block records whose label policy forbids the destination, remove fields not needed for summarization, and mask identifiers when the task can work with placeholders. Keep any token map inside the approved boundary with restricted access and a defined deletion schedule. Redact values from stored diagnostics when restoration is not required. Use appropriate encryption in transit and at rest, and assess encryption in use when the threat model includes access to active memory. Customer-managed keys can support control over stored resources, but key ownership does not replace authorization or minimization.
+
+Retention requires its own verification. Read the selected service configuration and applicable provider terms, record the approved setting, and confirm the operational behavior through supported controls. Do not infer zero retention merely because transport is encrypted. If a provider setting cannot satisfy policy, route the workload to an approved environment or keep the data local. Test the complete path with synthetic records containing representative labels and identifiers. Confirm that forbidden records are blocked, allowed summaries do not expose raw values, and generated outputs inherit the appropriate classification. Record exceptions and review them when the model endpoint, index, or data policy changes.
 
 ## Summary
 

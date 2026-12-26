@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your SOC manager opens a project ticket to reduce alert fatigue in the phishing triage queue. A vendor proposes three options: a statistical classifier that flags anomalous sender domains, a small language model running locally on a GPU server to summarize email headers, and a hosted large language model accessed over an API. During the architecture review, an engineer asks whether the team should fine-tune a base model on past phishing tickets or write a structured system prompt with three labeled examples. Before anyone signs off on budget or security controls, you need to classify each AI component, choose the right training or prompting method, and document the security trade-offs of each choice.
+:::
 
 ## What you need to know
 
@@ -140,20 +140,39 @@ def evaluate_triage(predictions, ground_truth):
 
 If multi-shot prompting reaches 95% recall with acceptable precision, you skip fine-tuning and avoid retraining overhead. If internal ticket formatting still causes errors, you fine-tune the SLM on sanitized records for 2 to 3 epochs, validate on a held-out split to confirm no memorization, and apply 4-bit quantization so the model runs on a single internal GPU node.
 
-## Common pitfalls
+:::predict The SOC validation sheet shows that a quantized SLM reduced false positives, but its false negatives rose on messages with newly observed payroll terminology. Should the team declare the model safer because the overall accuracy increased?
+No. Review the false negatives by category and compare recall against the phishing risk the queue is meant to control. The aggregate accuracy can hide a material regression in the high-risk class. Keep the change out of broad deployment until analysts inspect the missed messages and the team tests a revised prompt, features, or model against a held-out sample.
+:::
 
+:::warning Common pitfalls
 - **Fine-tuning before testing prompt engineering.** Teams often spend weeks preparing training data when a clear system prompt with two or three examples solves the formatting or classification problem in an afternoon.
 - **Ignoring class imbalance during supervised validation.** Reporting 99% accuracy on a dataset that is 99% benign traffic hides a model that misses every real attack. Always inspect precision, recall, and false-negative counts.
 - **Concatenating untrusted user text directly into the system prompt.** Blending instructions and untrusted payloads makes prompt injection trivial. Keep system roles separate and wrap external data in explicit delimiters inside templates.
 - **Over-training across too many epochs.** Running excessive fine-tuning epochs degrades generalization and increases the risk that the model reproduces confidential training strings verbatim.
 - **Deploying unquantized LLMs on constrained edge hardware or over-quantizing sensitive classifiers.** Verify memory budgets and re-run validation metrics after pruning or quantization so compression does not silently degrade detection recall.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match the AI type to the security problem: statistical or traditional ML for tabular telemetry, deep learning and NLP for unstructured logs or text, SLMs for constrained local deployments, LLMs for broad reasoning, and GANs for synthetic sample generation.
 - Distinguish supervised learning (labeled threat classes), unsupervised learning (anomaly clustering on unlabeled logs), and reinforcement learning (reward-driven policy optimization).
 - Explain fine-tuning parameters and model compression terms: epochs (full training passes), pruning (removing weights or nodes), and quantization (lowering numeric weight precision).
 - Contrast zero-shot, one-shot, and multi-shot prompting, and recognize why system prompts, system roles, and prompt templates establish clearer boundaries than raw user strings.
+:::
+
+
+### Choosing a method from the ticket evidence
+
+The phishing queue contains two different information problems. Sender age, authentication results, message size, and the number of recipients are fields with stable meanings. A supervised classifier can learn a useful score from these fields, provided the labels are reviewed and the evaluation set represents current mail. The message body is different. It contains variable language, quoted conversations, signatures, and occasionally multiple languages. A language model can summarize that context, but its fluent output does not establish that the message is malicious. Keep the model's role to extraction and triage support, and let analysts use the original message and telemetry as evidence.
+
+The options in the project proposal answer different needs. A statistical or traditional machine-learning model is a reasonable first stage when the inputs are tabular and the team needs a fast, measurable score. A local SLM can keep message text inside a controlled environment and produce a compact explanation. A hosted LLM can offer broader language capability, but it adds a data-flow decision: which headers or body fields leave the organization, under what retention terms, and through which approved endpoint? A decision record should name the data classes sent, the service boundary, the owner, and the fallback if the service is unavailable.
+
+Do not treat model size as a direct measure of fitness. A larger model may produce a better summary while still making unsupported claims. A smaller model may be adequate for extracting sender, requested action, and suspicious indicators, yet miss unusual context. Compare both against a held-out sample and inspect false negatives and false positives by category. If the SLM misses an internal ticket code, first test whether a glossary or clearer few-shot examples solve the problem. Fine-tuning is justified only when the prompt and retrieval context do not reliably produce the needed behavior and the team can curate, protect, and maintain training data.
+
+The evidence in a validation report should include the date and source of the labeled sample, label-review process, class distribution, and threshold used to route a message. Report precision and recall together. High recall can reduce missed phishing, but may send too many legitimate messages to analysts. High precision can reduce queue load, but may leave a dangerous number of malicious messages unflagged. Sample the errors with analysts and determine whether they come from stale labels, a shifted mail pattern, poor feature selection, or a threshold that does not match staffing. Do not silently change a threshold during an incident without recording the change and its expected impact.
+
+Prompt structure is a separate control from model training. The system message can define the allowed task and output shape, while delimiters mark the email as untrusted evidence. Delimiters help the model distinguish content, but they do not enforce authorization or make hostile text harmless. The application should still parse the returned JSON, reject unexpected fields, cap input size, and prevent the model from opening links or taking mailbox actions. If the result is malformed, route it to a safe fallback instead of treating a partial answer as a clean verdict.
+
+Compression choices also require measured follow-up. Quantization can reduce memory and make local inference practical, while pruning can reduce redundant parameters. Neither guarantees that a security classifier keeps the same recall. Re-run the same held-out evaluation after compression and compare results by important categories, not only one aggregate score. Keep the uncompressed artifact and the evaluation report available for rollback. This gives the team an auditable reason for selecting a deployment format and a known recovery path if performance changes.
 
 ## Summary
 
