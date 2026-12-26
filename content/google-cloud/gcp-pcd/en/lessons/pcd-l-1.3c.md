@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A home inspection application accepts high-resolution photos from contractors. The API currently downloads each photo from a mobile client and then uploads it to Cloud Storage, doubling bandwidth through the service. Engineers want clients to transfer files directly, but the security lead will not grant them bucket credentials. The design must provide narrow, temporary access and validate uploaded content before the application uses it.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,79 @@ The upload API should also defend against request replay. It can bind a single-u
 
 For downloads, use a separate authorization check each time a URL is minted. A user who loses access to a claim should not receive a new URL. Short expiration limits exposure but does not revoke a URL already issued, so avoid creating URLs far before use. If the object is replaced, confirm that the signed request references the intended generation or object version where that distinction matters.
 
-## Common pitfalls
 
+```oca-lab
+{
+  "id": "gpcd-13c-signed-object",
+  "type": "branch",
+  "title": "Issue a narrow temporary object capability",
+  "prompt": "Use the upload evidence to select a safe transfer path.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A mobile client uploads one invoice. The API currently proxies the full file and times out on larger invoices.",
+      "choices": [
+        {
+          "label": "Make the bucket readable and writable by all authenticated project users.",
+          "verdict": "avoid",
+          "outcome": "Other invoices could be modified by unrelated users.",
+          "explain": "This grants access far beyond one invoice and changes the bucket security boundary. Fix the single-object transfer path with a narrowly scoped capability."
+        },
+        {
+          "label": "After authorizing the invoice record, issue a short-lived signed upload URL for the single expected object and validate the uploaded object.",
+          "next": "decision",
+          "verdict": "best",
+          "outcome": "The link covers a specific authorized invoice.",
+          "explain": "The evidence points to proxy transfer limits. A narrow, temporary capability lets the client transfer bytes directly while application authorization remains in front."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "Support finds signed URLs in request logs, and a user reports that a copied URL worked after logout.",
+      "choices": [
+        {
+          "label": "Disable application logout and increase the URL expiry so transfers finish reliably.",
+          "verdict": "avoid",
+          "outcome": "The exposed link stays usable for longer.",
+          "explain": "Logout is unrelated to the URL lifetime, and extending expiry increases exposure. Keep expiry aligned to the task and protect URL handling."
+        },
+        {
+          "label": "Redact capability URLs from logs, reduce exposure, and set an appropriate expiry. Explain that logout does not necessarily revoke an already issued bearer URL.",
+          "verdict": "best",
+          "outcome": "The logs no longer retain usable download links.",
+          "explain": "A signed URL remains usable by a holder until its expiry. Protect it as a credential and do not treat session logout as revocation."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with Google."
+}
+```
+
+:::warning Common pitfalls
 - **Treating a signed URL as harmless metadata.** It is a bearer credential until it expires.
 - **Issuing a URL before checking record authorization.** Authenticate and authorize before signing.
 - **Allowing clients to choose arbitrary object names.** Bind generated paths to an authorized record.
 - **Trusting content type supplied by the uploader.** Inspect the stored object before processing it.
 - **Logging complete URLs.** Exclude query credentials from logs and support tickets.
 - **Using a long expiration for convenience.** Match expiry to the actual transfer window.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a signed URL provides temporary access without broad bucket credentials.
 - Identify why URL possession must be protected like a bearer token.
 - Distinguish application authorization from storage IAM and URL signing.
 - Design a direct upload path with object verification and safe naming.
 - Select signed transfer or API proxying based on validation needs and file behavior.
+:::
+
+### Evidence review
+
+Treat a signed URL as a temporary bearer capability. A recipient who obtains the URL can use its permitted operation until expiry, so the URL should be delivered through an appropriate channel and excluded from routine logs, analytics parameters, and support screenshots. Keep the requested method and object narrow, set an expiry consistent with the task, and avoid granting bucket-wide access to solve a single-object transfer. The signing identity must have the permissions required for the operation, and the URL does not erase the underlying storage policy. A signed URL is useful when a client transfers a large object directly and the application should not proxy its bytes. It is not a substitute for application authorization: the application must decide whether the requester is allowed to receive a capability for that object. For sensitive uploads, validate the resulting object and record an audit reference without recording the URL itself.
+
+:::predict A customer can still download a private report using a copied URL after signing out of the application. The link was created with a 20 minute expiry and is still within that window. Is this evidence that application logout failed?
+The evidence is consistent with the bearer URL remaining valid until expiry. Logout ends the application session but does not necessarily revoke an already issued signed URL. Use a short appropriate expiry, protect URL handling, and avoid issuing it before application authorization succeeds.
+:::
 
 ## Summary
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company processes uploaded video metadata after each file arrives in Cloud Storage. The upload API should return immediately, while a worker validates metadata, updates a catalog, and sends a notification. A direct synchronous call made the upload request slow and failed when the catalog service was unavailable. The platform team moves the work to an event-driven flow and secures the receiver.
+:::
 
 ## What you need to know
 
@@ -76,22 +76,32 @@ Choose the receiver's request deadline and task duration together. A long-runnin
 
 Schema changes need a compatibility plan. The producer may add an optional field while old consumers are still deployed, but removing or changing a required field can break them. Include a schema version and test old and new consumers against the transition. If events can be replayed, preserve enough version context to process historical messages correctly. A consumer should reject unsupported versions with an operational signal, not silently ignore required business data.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+A push endpoint records the same event identifier twice after a timeout. Duplicate publication and retry after a lost acknowledgment are competing explanations. Compare publisher records, delivery attempts, and endpoint response timing. Delivery can repeat, so make the durable business action idempotent with a stable event key and acknowledge only after success. If a write commits before the response times out, retry is expected. Track delivery age and failure responses. Keep receiver authentication distinct from the service identity used for Google Cloud API calls; they protect different trust relationships.
+
+The event key must represent the business operation, not merely a transient delivery attempt. Store completion state atomically where possible, and define how a later retry observes that state. Monitor repeated failures without logging sensitive payload contents.
+
+:::warning Common pitfalls
 - **Using synchronous HTTP for long background tasks.** Return promptly and process through events or jobs.
 - **Making the receiver public to simplify delivery.** Configure an authenticated invoker identity.
 - **Confusing caller identity with runtime identity.** Grant invocation and resource access separately.
 - **Assuming an event is delivered once.** Deduplicate using a stable event identifier.
 - **Acknowledging before durable processing.** Persist work before acknowledging according to the delivery contract.
 - **Retrying malformed messages forever.** Define bounded failure handling and an investigation path.
+:::
 
-## Exam focus
+:::predict The same event arrives twice and the first may have committed before timing out. What is safe?
+Make the durable action idempotent by stable identifier and acknowledge after success.
+:::
 
+:::exam-lens Exam focus
 - Select Eventarc, Pub/Sub push, or pull based on source and consumer behavior.
 - Explain how event-driven work reduces synchronous coupling.
 - Distinguish event invoker identity from the Cloud Run runtime identity.
 - Design idempotent handlers that tolerate redelivery.
 - Monitor receiver latency, failures, retries, and message processing.
+:::
 
 ## Summary
 

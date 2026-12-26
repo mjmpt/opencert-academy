@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional media company moves a containerized image processor from a single VM to Google Kubernetes Engine. The team needs rolling updates, stable service discovery, and separate configuration for testing and production. Developers have Kubernetes manifests, but they have not defined resource requests or decided how much node management they want to own.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,32 @@ Configuration should also be separated from the image. Use environment-specific 
 
 Before production, review the Kubernetes identity and admission controls that govern the image. An image from a public registry may not have the same scanning or provenance evidence as an image built internally. Use Artifact Registry and the organization's approved build path where required. Restrict who can update the Deployment and who can alter the service account association, since either permission can change the code or authority running in the cluster.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+A team chooses a GKE mode based on its current small node count, then finds a required agent needs specific node-level control. Reduced administration and required customization are competing criteria. List documented needs: node access, supported add-ons, isolation, maintenance ownership, and expected capacity. Compare them with current operating-mode capabilities and validate in a nonproduction cluster. Fewer visible nodes do not remove quota, regional availability, or workload request constraints. Record who owns upgrades, repair, and workload policy. Revisit the choice when requirements change, not simply when a dashboard shows more replicas.
+
+Document cluster and workload boundaries together. Namespace organization helps teams manage objects, but access control, network policy, and workload identity each need explicit configuration. A successful scheduling test does not prove these separate controls are correct.
+
+:::warning Common pitfalls
 - **Choosing Standard or Autopilot without considering operations.** Match control needs to team capacity.
 - **Using mutable image tags in release manifests.** Pin the image digest.
 - **Leaving requests and limits unset.** Measure and declare workload resource needs.
 - **Treating a namespace as a network boundary.** Use explicit network and IAM controls.
 - **Storing durable state in a Pod filesystem.** Use durable managed storage or volumes as required.
 - **Assuming the manifest update means the rollout succeeded.** Check readiness, events, and application behavior.
+:::
 
-## Exam focus
+:::predict A reduced-operations mode lacks node control required by an agent. What should drive selection?
+Compare documented capabilities with requirements and validate in nonproduction, rather than using node count.
+:::
 
+:::exam-lens Exam focus
 - Select GKE when Kubernetes workload control is required.
 - Distinguish Autopilot and Standard operational responsibilities.
 - Explain Deployment, Pod, Service, and namespace roles.
 - Set resource requests and limits from measured behavior.
 - Verify a rollout by readiness and application telemetry.
+:::
 
 ## Summary
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A fleet application writes delivery events throughout the day. Analysts need daily performance reports, and a forecasting team needs historical data for model training. The application team is concerned that analytical scans will slow down customer-facing reads. The data architect must move records to analytics and AI consumers while preserving a clear source of truth and preventing duplicate processing.
+:::
 
 ## What you need to know
 
@@ -79,22 +79,30 @@ The analytics pipeline should distinguish event time from ingestion time. A vehi
 
 Data sharing with AI workloads also requires access and lineage controls. Grant the training job access to a curated dataset rather than broad raw operational tables. Record transformations and label windows so a model can be traced to the source events. Before exporting data to a separate project, review residency, retention, and identity boundaries. A model training requirement is not by itself a reason to create an unmanaged copy.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Running heavy analytics on the application database.** Separate transactional and analytical load where appropriate.
 - **Treating an ingestion job as exactly once by default.** Design idempotency and verify API guarantees.
 - **Loading files without schema checks.** Validate types, required columns, and producer version.
 - **Building training data from an unbounded “latest” query.** Record a reproducible snapshot and time range.
 - **Ignoring late or rejected records.** Monitor freshness, completeness, and malformed rows.
 - **Granting broad bucket or dataset access for convenience.** Use governed, role-scoped access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose batch or streaming ingestion based on latency and workload needs.
 - Distinguish Cloud Storage file loads from continuous write paths.
 - Explain why analytical scans should not compete with transactional application reads.
 - Apply idempotency, schema validation, and reconciliation to data pipelines.
 - Preserve lineage and time boundaries for AI or machine learning consumers.
+:::
+
+### Evidence review
+
+Operational and analytical systems have different service goals. The application database supports the request path and its correctness constraints. Analytics supports aggregation, exploration, and model preparation over larger histories. A team should define whether the analytical destination can be eventually consistent and how it detects missing or duplicate records. For batch loads, retain a stable source window and record its completion status. For streaming, choose a documented write path and define retry and deduplication behavior. Exactly-once language must be interpreted within the API and configuration boundaries; it does not mean every downstream transformation is automatically duplicate-free. Reconcile counts or business totals across a known interval, and alert on lag separately from application availability. Limit access to analytical datasets because exported operational records can contain personal or confidential fields. Apply retention and governance rules before creating broad copies.
+
+:::predict The source system contains 48,210 completed events for a closed hour. The analytical table contains 48,210 rows, but a dashboard total is lower because a filter excludes records with a null region. Is the ingestion count evidence of lost events?
+No. The matching row count weakens the missing-ingestion explanation. Inspect the dashboard filter and null-region handling, then compare business aggregates across the same time window. Keep ingestion completeness and reporting semantics as separate checks.
+:::
 
 ## Summary
 

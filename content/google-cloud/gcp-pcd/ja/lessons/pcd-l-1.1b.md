@@ -1,14 +1,45 @@
 ---
 id: pcd-l-1.1b
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
 lang: ja
 title: APIと非同期処理を設計する
 summary: 利用者に返す応答と後続の処理を分け、依存先の障害が注文の受け付けに及ぼす影響を抑えます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/api-gateway/docs/about-api-gateway
+  title: About API Gateway (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - well-defined REST API
+  - traffic management, authorization, and monitoring
+- url: https://cloud.google.com/pubsub/docs/pubsub_overview
+  title: What is Pub/Sub (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - asynchronous and scalable messaging service
+  - decouples services
+- url: https://cloud.google.com/workflows/docs/overview
+  title: Workflows overview (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - fully managed orchestration platform
+  - a series of steps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の電力会社は、モバイルアプリと複数のパートナーシステムに停電予測を提供しています。モバイルからのリクエスト急増で、パートナーのAPIアクセスが妨げられてはいけません。新しい停電報告を受け取ったら、購読者への通知、検索インデックスの更新、顧客メッセージの送信も必要です。チームは、明確なリクエスト制御と独立したバックグラウンド処理を設計します。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,22 +96,79 @@ Cloud Schedulerは時刻に基づいて処理を開始します。Eventarcはイ
 
 この確認では、単一の正常リクエストだけでなくシステム境界を検証します。また、呼び出し元の上限超過と依存先の障害を区別します。両方ともエラーになりますが、必要な対応は異なります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 独立して処理できる作業を同期呼び出しで連鎖させることです。通知プロバイダーの遅延で停電APIを待たせないようにします。
 - Pub/SubとCloud Tasksの配信契約が同じだと思うことです。イベント配信か、制御されたタスクdispatchかで選びます。
 - Eventarcを任意のメッセージバスとして使うことです。イベントソースと宛先が対応しているかを確認します。
 - 複雑な計算をWorkflowsに実装することです。サービスとして実装するほうが容易にテストできる場合があります。
 - 正当なピーク、顧客区分、バックエンド処理能力を考慮せず割り当てを設定することです。
 - 認証だけで認可も済むと思うことです。呼び出し元が要求された操作を実行できるか判定します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - API gatewayの役割をアプリケーションロジックおよびID認可と区別します。
 - 配信方式と結合度に応じて、同期呼び出し、Pub/Sub、Eventarc、Cloud Tasksを選択します。
 - 複数段階の処理を明確かつ観測可能にするWorkflowsの用途を見極めます。
 - 再試行、重複イベント、冪等性、下流システム容量を考慮します。
 - サービスを保護しながら、正当な呼び出し元が回復できる頻度 limitとエラー動作を選びます。
+:::
+
+:::predict 注文APIは成功を返しますが、倉庫通知が二重に届き、一部の支払い更新が欠落しています。ログにはゲートウェイタイムアウト後のクライアント再試行と、下流停止中のワーカー再起動があります。リスクを抑え原因を切り分ける、証拠に基づく解釈と次の管理作業は何ですか？
+gateway timeoutだけではpaymentの副作用が確定したか分からないため、request IDとevent IDをdelivery attempt、acknowledgement、永続化されたpayment recordと照合します。安定したbusiness keyとtransactional deduplicationでretryを安全にし、retry自体を無効にせずredeliveryの処理を確認します。
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-api-branch",
+  "type": "branch",
+  "title": "管理上の対応を選ぶ: API",
+  "prompt": "APIタイムアウトとワーカー再起動後にフルフィルメントイベントが重複しています。リクエスト受付、イベント配信、順序制御を切り分けます。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "重複publishと再配信を区別する最初の確認は何ですか？",
+      "choices": [
+        {
+          "label": "ゲートウェイですべての再試行を無効にする。",
+          "verdict": "avoid",
+          "outcome": "再試行を無効にするとワーカー再起動を見えにくくし、注文のフルフィルメント記録が永続化されないおそれがあります。",
+          "explain": "一時的障害を隠し、発生源を証明せずに処理を失うおそれがあります。"
+        },
+        {
+          "label": "再試行を変える前にリクエストID、イベントID、確認応答、永続化されたフルフィルメント記録を照合する。",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "リクエストと永続化されたフルフィルメント記録を照合すると、重複がpublish前に発生したか再配信中に発生したかを判別できます。",
+          "explain": "照合により経路のどこで重複したかを特定できます。"
+        }
+      ]
+    },
+    "action": {
+      "prompt": "再起動後にイベントが再配信される可能性があります。次の安全な変更は何ですか？",
+      "choices": [
+        {
+          "label": "安定した注文キーでコンシューマーを冪等にし、確認応答と失敗時の処理を検証する。",
+          "verdict": "best",
+          "outcome": "冪等な処理なら、ワーカー再起動後にイベントが再配信されても注文への反映は1回に保てます。",
+          "explain": "再配信は起こり得るため、反復配信で業務効果を重複させない設計が必要です。"
+        },
+        {
+          "label": "すべての処理をゲートウェイハンドラーに移し、タイムアウトを延長する。",
+          "verdict": "avoid",
+          "outcome": "下流サービスが遅いとAPIリクエストが待たされ、部分完了への対応も残ります。",
+          "explain": "リクエスト経路が下流可用性に依存し、部分完了の問題も残ります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## ケースの証拠と解決
+
+リクエスト受付、非同期配信、複数ステップの制御を区別します。API Gatewayは公開API境界を管理しますが、下流の副作用を厳密に1回だけにしません。Pub/Subは疎結合なイベント配信、Workflowsは各ステップの結果を扱う明示的な順序に適します。メッセージID、確認応答、再試行ポリシー、支払いサービスの冪等性記録を調べます。ゲートウェイのタイムアウトだけではバックエンド未処理とは判断できません。
+
+APIハンドラーによるpublish重複と、確認応答前にワーカーが失敗した後の再配信を、リクエストID、イベントID、配信試行、永続化された支払い記録で区別します。安定した業務キーとアプリケーション境界のトランザクション的重複排除で、再試行に安全なコンシューマーにします。確認応答とデッドレターまたは実行失敗時の処理も検証します。再試行を全体的に止めると、重複が気付かれないデータ損失に変わるおそれがあります。
 
 ## まとめ
 

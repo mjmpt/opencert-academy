@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional utility exposes outage estimates to its mobile application and several partner systems. A spike in mobile requests should not prevent partners from accessing the API. When a new outage report arrives, the system must notify subscribers, update a search index, and send a customer message. The teams need clear request controls and independent background processing.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,79 @@ Before enabling production traffic, test the contract and failure behavior:
 
 The test checks the system boundary rather than a single happy-path request. It also distinguishes a caller limit from a dependency outage. Both can cause errors, but the remediation differs.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Using synchronous fan-out for work that can be processed independently. A slow notification provider should not hold the outage API open.
 - Assuming Pub/Sub and Cloud Tasks have the same delivery contract. Select based on event distribution or controlled task dispatch.
 - Treating Eventarc as an arbitrary message bus. Verify that the source event and destination are supported.
 - Using Workflows for complex computation that is easier to implement and test in a service.
 - Setting quotas without considering legitimate bursts, customer tiers, or backend capacity.
 - Assuming authentication provides authorization. Check the caller's permitted action on the requested resource.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish API gateway duties from application logic and identity authorization.
 - Choose synchronous calls, Pub/Sub, Eventarc, or Cloud Tasks from the required delivery and coupling model.
 - Use Workflows to make a multi-step service process explicit and observable.
 - Account for retries, duplicate messages, idempotency, and the capacity limits of downstream systems.
 - Select rate limits and error behavior that protect a service while allowing legitimate callers to recover.
+:::
+
+:::predict The incident ticket reports: An order API returns successfully, but warehouse notifications arrive twice and some payment updates are missing. Logs show a client retry after a gateway timeout and a worker restart during a downstream outage. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+A gateway timeout cannot show whether the payment side effect committed; correlate request and event IDs with delivery attempts, acknowledgements, and the durable payment record. Make retries safe with a stable business key and transactional deduplication, then verify redelivery handling instead of disabling retries.
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-api-branch",
+  "type": "branch",
+  "title": "Choose an administrative response: api",
+  "prompt": "A retailer sees duplicate fulfillment events after an API timeout and a worker restart. Decide how to separate request entry, event delivery, and sequence coordination.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "Which first check best distinguishes a duplicate publish from redelivery?",
+      "choices": [
+        {
+          "label": "Disable all retries at the gateway.",
+          "verdict": "avoid",
+          "outcome": "Disabling retries could hide the worker restart and leave an order without a durable fulfillment record.",
+          "explain": "This can hide transient failures and lose work without proving the source."
+        },
+        {
+          "label": "Correlate request ID, event ID, acknowledgement, and durable fulfillment record before changing retries.",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "The request and durable fulfillment record show whether the duplicate appeared before publish or during redelivery.",
+          "explain": "The correlation identifies where duplication entered the path."
+        }
+      ]
+    },
+    "action": {
+      "prompt": "The consumer can receive an event again after a restart. What is the next safe change?",
+      "choices": [
+        {
+          "label": "Make the consumer idempotent on a stable order key and verify acknowledgement and failure handling.",
+          "verdict": "best",
+          "outcome": "A redelivered event can update the order once even when the worker restarts.",
+          "explain": "Redelivery is expected in resilient processing, so repeated delivery must not repeat the business effect."
+        },
+        {
+          "label": "Move every step into the gateway handler and increase its timeout.",
+          "verdict": "avoid",
+          "outcome": "A slow downstream service would now hold the API request open, and partial completion would still need handling.",
+          "explain": "This couples the request path to downstream availability and does not resolve partial completion."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Case evidence and resolution
+
+The team must distinguish request entry, asynchronous delivery, and multi-step coordination. API Gateway can manage the public API boundary, but it does not make downstream side effects exactly once. Pub/Sub is suitable for decoupled event delivery, while Workflows fits an explicit sequence that calls services and handles step outcomes. The engineers inspect message identifiers, acknowledgements, retry policy, and the payment service idempotency record. A gateway timeout alone cannot establish that the backend did no work.
+
+One explanation is duplicate publication by the API handler. Another is redelivery after the worker failed before acknowledgement. The evidence resolves these by correlating request ID, event ID, delivery attempt, and durable payment record. The team first makes the consumer safe to retry using a stable business key and transactional deduplication at the application boundary. It then verifies acknowledgement behavior and monitors dead-letter or failed execution handling. It does not suppress retries globally, since that could convert visible duplicates into silent data loss. The selected service addresses transport and coordination separately.
 
 ## Summary
 

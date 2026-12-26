@@ -1,13 +1,38 @@
 ---
 id: pcd-l-4.1c
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.1
 lang: ja
 title: アプリケーションからCloud Storageのオブジェクトを読み書きする
 summary: 世代番号を使った事前条件で意図しない上書きを防ぎ、アップロードを安全に再試行します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/storage/docs/objects
+  title: Objects in Cloud Storage
+  checked: 2026-12-19
+  expect:
+  - Objects are immutable
+  - object name
+- url: https://cloud.google.com/storage/docs/access-control/iam
+  title: Cloud Storage IAM
+  checked: 2026-12-19
+  expect:
+  - uniform bucket-level access
+  - IAM roles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 保険金請求アプリケーションは、顧客から受け取った書類のスキャン画像をCloud Storageに保存しています。最初のアップロードが終わる前に利用者が送信ボタンを二度押し、異なる名前のオブジェクトが2つ作られました。サポート担当者は、どちらの画像が請求に対応するのか特定できません。読み取りエラーを直すため、アプリケーションにはバケット全体を扱える広い権限も付与されています。チームは、再試行に耐える命名方法とメタデータを定め、実行環境のIDに必要最小限のアクセス権を与えます。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,22 +88,28 @@ blob.upload_from_filename("claim.pdf", if_generation_match=0)
 
 Cloud Storageの通知や後続イベントは遅延または重複する場合があります。処理対象を識別するため、オブジェクトgenerationも使います。オブジェクトが置き換わってgenerationが変わった場合、ワーカーは古いファイルに対する結果を新しいファイルに誤適用しないようにします。大容量オブジェクトは全体をアプリケーションのメモリに読み込まず、使用量を制限しながらストリームまたは一時ファイルから処理します。
 
-## よくある落とし穴
+:::predict オブジェクト名は変わっていませんが、重複したスケジューラー実行後にgenerationとチェックサムが変わり、読み取り側は現在の名前を参照しています。上書きとストレージ破損を区別するには、どの証拠を確認しますか？
+generation、チェックサム、生成元の実行ID、コンシューマーの読み取り時刻を比較します。2回目の実行と一致する新しいgenerationがあれば、正規の上書き経路を示す証拠になります。ストレージ破損と判断する前に、テスト用オブジェクトで再現を試みます。
+:::
 
+監査記録にはオブジェクトの世代番号と操作時刻を含めます。オブジェクト名だけでは、利用側がどのバージョンを読み取ったのかを特定できません。
+
+:::warning よくある落とし穴
 - **スラッシュ付きのプレフィックスを実際のディレクトリとみなす。** オブジェクト名を識別子とプレフィックスとして設計します。
 - **再試行ごとにランダムな名前を使う。** 1つの論理アップロードで同じ名前を使います。
 - **アップロード先をクライアントに自由に選ばせる。** 認可済みのアプリケーション記録から名前を作ります。
 - **プロジェクト全体に広いStorageロールを付与する。** バケット単位の最小権限と用途別のIDを使います。
 - **クライアント申告のコンテンツタイプを信頼する。** オブジェクトのバイト列と検証状態を確認します。
 - **generationの確認なしに上書きする。** 前提条件またはバージョン管理した更新を使います。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - Cloud Storageのバケットとオブジェクトの仕組みを説明する。
 - Uniform bucket-level accessと最小権限IAMを適用する。
 - 一貫した名前、generation前提条件、チェックサムで再試行を制御する。
 - アップロードの受信、内容の検証、利用可能化を分ける。
 - アップロード、処理、クリーンアップに必要なIDを使い分ける。
+:::
 
 ## まとめ
 

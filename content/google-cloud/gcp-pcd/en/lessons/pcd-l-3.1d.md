@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A booking provider changes its checkout service to calculate a new fee. Unit tests pass, but the new revision changes a response field used by an older mobile client. The release manager wants to send a small share of production traffic to the new revision, compare behavior, and return traffic to the old revision quickly if the error rate rises.
+:::
 
 ## What you need to know
 
@@ -76,22 +76,78 @@ Set an observation period that covers a representative demand pattern. A few qui
 
 Traffic management also affects stateful clients. Session affinity can route sequential requests from a client to the same revision instance when configured, but it is not a substitute for shared session storage or durable state. A revision rollout may still send a client to another instance or the affinity may not apply in every situation. Keep session state external and test client behavior during a traffic change.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+After shifting traffic to a new revision, errors rise for requests reading a new database column. Routing back may restore service, but an incompatible schema change remains a competing cause. Compare traffic, request logs, and migration history. Route stable traffic to the known-good revision, then verify compatibility with the current schema. Traffic rollback does not reverse database changes or undo processed messages. Prefer expand-and-contract migrations when revisions overlap. Preserve logs for diagnosis and decide from user impact and health evidence, not deployment completion alone.
+
+```oca-lab
+{
+  "id": "gcp-pcd-rollback-schema-check",
+  "type": "branch",
+  "title": "Assess rollback after migration",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "A new revision fails after a database column migration.",
+      "choices": [
+        {
+          "label": "Verify the previous revision against the current schema before directing traffic back to it.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Recovery is checked against current data shape.",
+          "explain": "Traffic rollback can restore code behavior, but schema changes and committed side effects need separate checks."
+        },
+        {
+          "label": "Route traffic back and assume the database change was also undone.",
+          "verdict": "avoid",
+          "outcome": "Old code may still fail against the changed schema.",
+          "explain": "Revision traffic changes do not reverse database migrations."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The previous revision reads existing rows but cannot save a new row under the current schema. How should the recovery lead proceed?",
+      "choices": [
+        {
+          "label": "Keep the incompatible revision out of service and coordinate a tested application or schema correction.",
+          "verdict": "best",
+          "outcome": "The recovery plan accounts for failed writes.",
+          "explain": "Read-only tests missed the incompatible write path. Both operations matter for this service."
+        },
+        {
+          "label": "Restore all traffic because the read check passed.",
+          "verdict": "avoid",
+          "outcome": "New records could still fail to save.",
+          "explain": "Traffic routing cannot restore the database schema expected by the previous code."
+        }
+      ]
+    }
+  }
+}
+```
+
+Keep rollback readiness current by retaining the prior image or source build, configuration, and observability links. A rollback plan should name the operator and decision signal. Practice it in a safe environment before relying on it during an outage.
+
+:::warning Common pitfalls
 - **Sending all traffic before measuring.** Use a controlled exposure plan when risk warrants it.
 - **Setting percentages that do not total 100.** Validate the full traffic allocation.
 - **Treating a healthy probe as proof of correct API behavior.** Use synthetic and user-facing checks.
 - **Making probes depend on fragile downstream operations.** Keep restart checks focused and lightweight.
 - **Assuming traffic rollback reverses a database migration.** Plan schema compatibility separately.
 - **Increasing traffic with too few observations.** Wait for volume or state that evidence is inconclusive.
+:::
 
-## Exam focus
+:::predict Traffic rollback restores the old revision, but migration already ran. What confirms recovery?
+Check old code compatibility with the current schema and inspect committed side effects.
+:::
 
+:::exam-lens Exam focus
 - Explain how revision traffic splitting supports gradual release and rollback.
 - Calculate and verify traffic percentages.
 - Distinguish startup and liveness probes from application quality checks.
 - Monitor by revision and define stop conditions before rollout.
 - Identify data compatibility risks that survive a traffic rollback.
+:::
 
 ## Summary
 

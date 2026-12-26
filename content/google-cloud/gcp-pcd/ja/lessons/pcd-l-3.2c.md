@@ -1,14 +1,39 @@
 ---
 id: pcd-l-3.2c
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
 lang: ja
 title: リソースの使用状況に応じてGKEを自動で拡張する
 summary: Podのレプリカ数を増やす仕組みと、Podを配置するノードの容量を増やす仕組みを区別します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler
+  title: Horizontal Pod Autoscaling in GKE
+  checked: 2026-12-19
+  expect:
+  - Horizontal Pod Autoscaling
+  - resource requests
+- url: https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale/
+  title: Horizontal Pod Autoscaling
+  checked: 2026-12-19
+  expect:
+  - HorizontalPodAutoscaler
+  - CPU utilization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売在庫APIは平日の予測可能なトラフィックと、セール時の大きな急増を受け取ります。デプロイのレプリカ数が固定され、夜間は容量が余る一方、販促期間中はリクエストがキューに残ります。プラットフォーム teamはHorizontal Pod 自動スケーリングを追加しますが、コンテナ CPU要求がなく初回設定は拡張しません。Teamはリソース定義を直し、Podとノードの両容量を確認します。
+:::
 
 ## 押さえておくべきこと
 
@@ -69,22 +94,32 @@ spec:
 
 トラフィック低下時にはスケールダウン動作を観察し、処理中リクエストが安全に完了するか確認します。滞留があるワークロードではCPU低下だけでなくキュー滞留時間が減ることを確認します。Podが配置できない場合、HPA 対象を盲目的に上げずノードリソースと割り当て上限を調べます。
 
-## よくある落とし穴
+### 食い違う証拠を突き合わせる
 
+目標レプリカ数は6から12に増えましたが、4つのPodがpendingのままで、データベース接続数も上限に近づいています。HPAは需要に応答していますが、schedulerと依存先の容量は別の制約です。pendingのイベント、ノードの割り当て可能リソース、quota、メトリクスの鮮度を調べます。最大レプリカ数における接続プールの合計を計算します。配置容量が制約なら容量またはresource requestを見直します。maxReplicasを上げるだけではPodを配置できません。データベースが制約ならレプリカ数に上限を設けるか、Podごとの接続プールを小さくし、受付量を制御します。queueの経過時間とレイテンシを、レプリカの準備完了までの時間と比較します。レプリカ数だけでは、容量が処理に役立っているか、負荷を増やしているか分かりません。
+
+スケールテストでは急増と緩やかな減少の両方を試します。目標レプリカ数とready数、pending Pod、queueの経過時間、レイテンシ、下流の飽和を観察します。この証拠から、選んだメトリクスと上限が実際のサービス動作に合っているか判断できます。
+
+:::warning よくある落とし穴
 - **CPU要求を省略する。** 使用率対象算出用にリクエストを設定します。
 - **HPAがノードを増やすと思う。** クラスタ容量とオートスケーラーを別に確認します。
 - **レプリカ最大を無制限または過大にする。** データベースとAPIをaggregate demandから保護します。
 - **キュー待ちworkをCPUでscaleする。** 実bottleneckを示すメトリクスを選びます。
 - **準備完了状態と起動時間を無視する。** 新レプリカはトラフィック前に準備完了にします。
 - **レプリカ数だけを確認する。** 保留中 Pod、レイテンシ、滞留、依存先負荷も含めます。
+:::
 
-## 試験で問われる観点
+:::predict HPAがレプリカを増やしましたが、Podはpendingでデータベース接続も上限に近づいています。maxReplicasを増やしますか？
+配置上限、メトリクス、依存先への合計負荷を確認してから判断します。
+:::
 
+:::exam-lens 試験で問われる観点
 - HPAがメトリクスとリソース要求からPod数を変える仕組みを説明する。
 - Pod 自動スケーリングとクラスタ容量 scalingを区別する。
 - 上限のあるレプリカ範囲と対象メトリクスを選択する。
 - 下流接続とリクエスト予算を考慮する。
 - スケジューラと準備完了状態シグナルから保留中 Podや遅いスケールアップを診断する。
+:::
 
 ## まとめ
 

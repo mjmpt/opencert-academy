@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments company adds a service that writes audit records to a Google Cloud API. The code works in a developer project but fails in staging with a service-disabled error. Another engineer proposes copying a raw REST request from a browser session into production code. The team must enable the right API and choose a maintainable client and authentication path.
+:::
 
 ## What you need to know
 
@@ -76,22 +76,77 @@ Local development credentials and production credentials should exercise the sam
 
 If an API supports long-running operations, the client should distinguish operation creation from completion. Persist the operation name if processing continues asynchronously and poll at the documented interval or use an event mechanism if offered. Apply a deadline and handle cancellation. A network timeout while waiting does not necessarily mean the operation failed; query its state before starting another operation that could duplicate work.
 
-## Common pitfalls
+## Case evidence: Client library rollout
 
+A service begins returning intermittent failures after a client library update. The error rate rises only in one region, while request volume and server-side latency remain normal elsewhere. The updated client is present in that region, but a regional configuration change occurred in the same deployment window. Treat both as competing explanations. Compare exact library versions, endpoint configuration, retry settings, and status codes across regions. A library defect should follow the version or request pattern; a regional configuration issue should follow the endpoint or policy boundary. Check release artifacts and structured logs before reverting globally. If rollback is selected, use a staged change and preserve the prior package reference. A successful request from another region is useful only if its input and downstream path are comparable. Do not call a transient error a library bug solely because the timing overlaps.
+
+:::predict Only the region with both a new client version and a changed endpoint has failures; other regions remain normal. What comparison resolves the competing causes?
+Compare the same request and status patterns across version and endpoint combinations. The evidence is confounded while both changed together. Use a controlled rollback or staged region comparison, then attribute the failure only when one factor tracks it.
+:::
+
+```oca-lab
+{
+  "id": "client-rollout-triage",
+  "type": "branch",
+  "title": "Triage a client rollout",
+  "prompt": "Choose the safest evidence-led response at each stage.",
+  "start": "version",
+  "nodes": {
+    "version": {
+      "prompt": "One region has failures after both a library update and endpoint configuration change. What comparison should come first?",
+      "choices": [
+        {
+          "label": "Compare matched requests across library versions and endpoint settings in a staged region.",
+          "verdict": "best",
+          "outcome": "The changed factors are isolated",
+          "explain": "Both factors changed together, so timing cannot assign cause. A controlled comparison tests which factor tracks the response pattern without a global rollback.",
+          "next": "endpoint"
+        },
+        {
+          "label": "Revert the library in every region before checking endpoint settings.",
+          "verdict": "avoid",
+          "outcome": "The response could be unrelated to the library",
+          "explain": "A global change increases blast radius and leaves the concurrent endpoint change unexamined."
+        }
+      ]
+    },
+    "endpoint": {
+      "prompt": "The same library succeeds at the old endpoint and fails at the changed endpoint. What is next?",
+      "choices": [
+        {
+          "label": "Correct or restore the endpoint through the approved regional change process, then monitor matched status and latency.",
+          "verdict": "best",
+          "outcome": "Configuration now tracks the failure",
+          "explain": "The staged comparison isolates endpoint behavior. Correct the specific change and monitor the same signals."
+        },
+        {
+          "label": "Increase retries until requests succeed.",
+          "verdict": "avoid",
+          "outcome": "Retries can mask the endpoint defect and increase load",
+          "explain": "The failure follows endpoint configuration. Repeated requests add traffic without correcting the route or service target."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Enabling an API in the wrong project.** Verify project context and automate environment setup.
 - **Assuming enablement grants access.** Apply IAM authorization separately.
 - **Copying an undocumented browser request.** Use a documented API or supported client library.
 - **Ignoring client version changes.** Pin dependencies and review API compatibility.
 - **Treating a successful HTTP status as complete operation success.** Inspect response fields and operation state.
 - **Logging access tokens for debugging.** Record request IDs and sanitized error details instead.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Enable the correct API in the project where the workload runs.
 - Choose client libraries, REST, or gRPC based on supported interfaces.
 - Distinguish API enablement from IAM permission.
 - Validate request and response schemas and operation status.
 - Use Application Default Credentials with the intended runtime identity.
+:::
 
 ## Summary
 

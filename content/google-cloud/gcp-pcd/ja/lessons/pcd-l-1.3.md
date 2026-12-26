@@ -1,14 +1,50 @@
 ---
 id: pcd-l-1.3
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
 lang: ja
 title: データの保存先とアクセス方法を選ぶ
 summary: 一貫性、検索方法、分析処理の要件からデータストアを選びます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/bigquery/docs/introduction
+  title: BigQuery overview (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - cloud-based data warehouse
+- url: https://cloud.google.com/spanner/docs/transactions
+  title: Transactions overview (Spanner, Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - all operations in a transaction are atomic
+  - external consistency
+- url: https://cloud.google.com/firestore/native/docs/understand-reads-writes-scale
+  title: Understand reads and writes at scale (Firestore, Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - strong consistency
+  - latest version of the data
+- url: https://cloud.google.com/storage/docs/access-control/signed-urls
+  title: Signed URLs (Cloud Storage, Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - time-limited access
+  - Anyone in possession of the signed URL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社は、配送アプリケーションをマネージドサービスに分割しています。注文サービスでは注文と支払い状態を一貫して更新する必要があります。配車担当者は柔軟な配送ドキュメントへ低遅延でアクセスします。分析担当者は数年分のスキャン情報を集計し、顧客には配達証明画像への一時アクセスを提供します。単一のデータベースですべてのアクセスパターンを効率よく処理できるとは限りません。
+:::
 
 ## 押さえておくべきこと
 
@@ -66,22 +102,78 @@ Proof-of-delivery image: Cloud Storage object, time-limited customer access
 
 公開前に障害時の動作も確認します。イベントコンシューマーが停止しても注文の書き込みが失われないことを確認します。署名付きURLが期限切れなら、認可を再確認した後で新しいURLを発行します。派生分析viewに遅れがあれば、利用者にデータ時刻を示します。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gpcd-13-store-boundary",
+  "type": "branch",
+  "title": "障害の証拠からデータ経路を選ぶ",
+  "prompt": "観測されたワークロードに基づいて、ストレージとアクセスの境界を選びます。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "チェックアウトサービスは注文と在庫のレコードを書き込みます。週次レポートが2年分の履歴をスキャンし、バッチ処理中にチェックアウトが遅くなります。",
+      "choices": [
+        {
+          "label": "レポートのスキャンを、鮮度基準と照合確認を定めた分析経路へ移します。",
+          "next": "decision",
+          "verdict": "best",
+          "outcome": "レポートの鮮度目標が明確になります。",
+          "explain": "レポートのワークロードが運用経路で競合を起こしています。チェックアウトの不変条件はトランザクションストアで維持し、分析用途を分離します。"
+        },
+        {
+          "label": "運用データベースを拡張し、週次レポートのクエリは変更しません。",
+          "verdict": "avoid",
+          "outcome": "集計処理とトランザクションの競合が続きます。",
+          "explain": "容量の増加で影響を先送りできても、競合するアクセスパターンには対処できません。レポートクエリを測定し、分析ワークロードを分離します。"
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "製品レコードに任意項目があるため、チームはドキュメントストアを提案しています。在庫引き当ては2拠点間でアトミックに維持する必要があります。",
+      "choices": [
+        {
+          "label": "各拠点を個別のドキュメントに格納し、順番に更新します。",
+          "verdict": "avoid",
+          "outcome": "最初の書き込みだけが成功する可能性があります。",
+          "explain": "順次書き込みでは、一部失敗後に在庫の整合性が崩れる可能性があります。任意項目があってもアトミック性の要件はなくなりません。"
+        },
+        {
+          "label": "必要な複数レコードのアトミック操作をサポートするストアとトランザクション範囲で不変条件を維持します。",
+          "verdict": "best",
+          "outcome": "両方の変更を一括で確定または取り消せます。",
+          "explain": "項目の柔軟性だけでなく、不変条件とサポートされるトランザクション境界に基づいてデータベースを選びます。"
+        }
+      ]
+    }
+  },
+  "trademark": "Google Cloudの管理演習の例です。Google CloudはGoogle LLCの商標です。OpenCert AcademyはGoogleと提携していません。"
+}
+```
 
+:::warning よくある落とし穴
 - 実際の読み書きを列挙せずにデータベースを選ぶことです。クエリ形状、データ量、遅延、一貫性を先に整理します。
 - BigQueryに記録があるからと、すべてのオンライン要求で使うことです。トランザクション処理と分析処理を分けます。
 - 複製されたDBならすべてのコピーが即時に最新になると思うことです。公表された一貫性とフェイルオーバー動作を確認します。
 - 推測しにくいから署名付きURLは非公開だと考えることです。URLの取得者は期限または無効化まで使用できます。
 - 増え続ける子レコードを1つのアプリケーションドキュメントに保存することです。履歴専用のアクセスと保持要件をモデル化します。
 - 派生ストアを計画せずに元DBだけ更新することです。イベント配信、重複処理、スキーマ変更、削除反映を設計します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - アクセスパターン、データ形状、量、性能、一貫性要件から保存先を選択します。
 - トランザクション型リレーショナルサービス、ドキュメント、ワイドカラム、分析、オブジェクト保存を区別します。
 - 複製と一貫性の動作を、直近の書き込みを確認するユーザー要件に合わせます。
 - BigQueryを分析に使い、すべてのトランザクション要求をBigQueryに送らないようにします。
 - 署名付きURLでオブジェクトの一時アクセスを提供し、bearer権限として保護します。
+:::
+
+### 証拠の確認
+
+データ移行後にダッシュボードの合計が遅れて表示される場合、運用データベースの正しさと分析パイプラインの遅延を分けて確認します。注文レコードが正しく、バッチ読み込みが通常の時間枠より遅れて完了したなら、まず読み込み時刻とレポート更新時刻を比較します。運用データベースが不整合だと結論付ける前に、分析ストアへの転送と集計の遅延を調べます。
+
+:::predict 分析用ストアへの移行後、ダッシュボードの合計表示が遅れています。トランザクション上の注文レコードは正しく、バッチ読み込みは通常の時間枠より遅れて完了しました。運用データベースに不整合がありますか。それともレポートパイプラインが遅れていますか？
+レポートパイプラインの遅延を示す証拠です。注文レコードが正しく、遅れたバッチ読み込みが確認されているためです。読み込みと集計の完了時刻を調べ、運用データベースの不整合と判断する前に分析側の遅延を切り分けます。
+:::
 
 ## まとめ
 

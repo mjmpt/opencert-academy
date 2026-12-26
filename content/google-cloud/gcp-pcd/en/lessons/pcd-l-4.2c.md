@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel application calls a destination metadata API for every page view. The upstream service imposes quotas, and a brief outage causes all clients to retry immediately. The retry storm increases load and makes recovery slower. The team caches stable responses, distinguishes retryable failures, and uses bounded backoff for operations that can safely repeat.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,30 @@ Backoff should include randomness because many clients may fail at once after a 
 
 A cache also needs an access and invalidation owner. Document which component may populate, update, and evict each key. If a user revokes access, a cached authorization result should not outlive the policy's allowed freshness window. For sensitive data, consider whether an in-memory cache inside one instance is safer than a shared cache, or whether caching is justified at all. Measure cache hit and miss latency separately from the upstream API.
 
-## Common pitfalls
+## Case evidence: Retry amplification
 
+A client reports high latency and a burst of repeated requests. The downstream API returns rate-limit responses, and the client retries immediately with no delay. A network interruption is plausible, but packet loss alone does not explain the repeated rate-limit status pattern. Check request IDs, attempt timestamps, response codes, and quota metrics. If retries align with rate-limit responses, use the documented backoff behavior and bounded attempts, and ensure the operation is safe to repeat. Do not retry non-idempotent operations automatically without an idempotency mechanism. If latency persists after retry correction, inspect network and service metrics as a separate cause. Keep retry budgets observable so a future incident can distinguish original demand from retry traffic. Coordinate changes with the API owner and test under a low-volume staging workload.
+
+:::predict Requests arrive at 0, 20, and 40 milliseconds; the first two responses are rate-limit errors and quota is exhausted. What is the safe client-side correction?
+Use bounded backoff for the documented transient response and confirm the operation is idempotent or protected by an idempotency key. Immediate retries amplify quota pressure. Continue to inspect network evidence if errors remain after retry behavior is corrected.
+:::
+
+:::warning Common pitfalls
 - **Caching without a freshness requirement.** Set TTL from data change and user impact.
 - **Using an incomplete cache key.** Include all request dimensions and authorization scope.
 - **Retrying permission or validation failures.** Retry only documented transient conditions.
 - **Retrying immediately.** Use bounded exponential backoff and jitter.
 - **Repeating a non-idempotent write after timeout.** Use an idempotency mechanism or check status.
 - **Layering independent retry loops.** Calculate the maximum total attempt count.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide which API responses are safe to cache and for how long.
 - Identify when cache keys must include user or request context.
 - Distinguish transient and permanent API failures.
 - Apply bounded exponential backoff, jitter, and service retry guidance.
 - Evaluate idempotency before retrying writes.
+:::
 
 ## Summary
 

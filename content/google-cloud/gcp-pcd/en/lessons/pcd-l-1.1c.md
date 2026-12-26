@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing company sees slow page loads before major event releases. The product team wants to add instances, keep repeat reads fast, and ship a new checkout revision without exposing every buyer to an untested change. The change review also requires a documented way to return traffic to the previous version and evidence that growth will not overload the database.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,32 @@ gcloud run services update-traffic checkout \
 
 Before using these commands, confirm the actual revision names from the deployment output and console. Traffic percentages must sum to 100. If the service uses session affinity, account for cookie-based routing when interpreting the split. Finally, test the database connection budget at maximum instance count. A gradual release does not prevent every instance from opening connections when the candidate revision scales.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Adding instances before proving the application tier is the bottleneck. Use latency and saturation data to locate the constrained dependency.
 - Treating a cache as durable storage. Keep authoritative data in the appropriate datastore and define cache invalidation.
 - Expecting session affinity to preserve session state after an instance stops. Store important session data in a shared durable service.
 - Ignoring the connection multiplication caused by application autoscaling. Set instance caps from the downstream budget.
 - Assuming a global load balancer makes a single-region datastore resilient. Design and test data replication and failover separately.
 - Shifting traffic back without checking schema compatibility. Rollback code may not understand data written by the new revision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify whether latency is caused by network placement, compute saturation, or a dependent service.
 - Choose global, regional, external, and internal load balancing from client access and routing requirements.
 - Explain cache value and consistency trade-offs, and distinguish affinity from durable session storage.
 - Set instance and resource bounds from load testing and downstream capacity.
 - Use gradual traffic assignment and a tested rollback plan while monitoring service signals.
+:::
+
+:::predict The incident ticket reports: After a release, p95 latency rises from 220 ms to 1.4 seconds for one endpoint. The load balancer reports healthy backends, cache hit rate falls, and database query duration remains near its prior baseline. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+The drop in cache hits is a stronger lead than the healthy load balancer or unchanged database query time, but the release is not proven to be the cause. Compare route and revision latency, inspect cache keys and session behavior, then shift a small amount of traffic to the prior revision and use the measured result to decide on rollback.
+:::
+
+## Case evidence and resolution
+
+The evidence points toward a request path or release-specific behavior, but it does not prove a load balancer fault. The on-call compares latency by revision, route, region, and dependency, then checks whether the affected code changed cache keys or session handling. Healthy backend checks only establish that configured health criteria pass. A lower cache hit rate can increase application work even when database query duration is stable, for example if more requests execute several individually fast queries.
+
+A competing explanation is that affinity loss sends users to different instances. The team verifies whether the application relies on local session state and whether session affinity is configured. It treats affinity as a routing behavior, not durable session storage. A small traffic shift to the prior revision provides a controlled comparison. If latency follows the new revision, rollback is justified; if it follows a region or dependency instead, the incident owner investigates that boundary. The team records route-level latency, cache behavior, error rate, and rollback criteria so the next change can be judged against the same evidence.
 
 ## Summary
 

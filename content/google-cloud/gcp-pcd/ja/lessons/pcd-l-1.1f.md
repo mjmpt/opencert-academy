@@ -1,13 +1,38 @@
 ---
 id: pcd-l-1.1f
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
 lang: ja
 title: Workflowsで複数のサービスを順番に呼び出す
 summary: 各処理の結果を次の処理に渡し、途中で失敗した場合の再試行や復旧方法を決めます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/workflows/docs/overview
+  title: Workflows overview
+  checked: 2026-12-19
+  expect:
+  - fully managed orchestration platform
+  - a series of steps
+- url: https://cloud.google.com/workflows/docs/http-requests
+  title: Make HTTP requests from Workflows
+  checked: 2026-12-19
+  expect:
+  - HTTP request
+  - authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## シナリオ
-
+:::brief シナリオ
 商業不動産サービスでは、署名済みの賃貸契約を複数のシステムで処理しています。契約書をストレージに保存し、不正利用の審査を依頼し、入居者の記録を更新したうえで確認通知を送ります。現在は、1つのCloud Runハンドラーがすべての呼び出しを同期的に実行しています。そのため、一時的な障害が起きると、利用者は最初から処理をやり直さなければなりません。アーキテクチャチームは、各手順、再試行の方針、実行状態を確認できるようにしたいと考えています。
+:::
 
 ## 押さえておくべきこと
 
@@ -74,22 +99,32 @@ Workflowsの実行履歴を使うと、失敗した手順とその応答を調�
 
 副作用のある各手順には、必要に応じて補償処理を定義します。たとえば、入居者記録の更新後に確認通知を送る場合、その後の分析呼び出しが失敗して再実行されても、通知を二重送信しないようにします。処理を前に進めるだけの業務では、自動ロールバックではなく手動確認が必要な場合もあります。判断と手順をワークフロー定義および運用手順書に記録します。重要な処理が失敗した後に成功を返さず、未完了であることを明確に報告します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **重い計算処理をワークフローの手順に入れる。** サービスやジョブに処理を任せ、Workflowsでは結果と順序を調整します。
 - **副作用を考慮せず、すべての操作を再試行する。** 冪等性キーや状態確認を使います。
 - **複数段階の処理をSchedulerで表現する。** Schedulerでワークフローを起動し、手順の調整にはWorkflowsを使います。
 - **ワークフローにプロジェクト全体の権限を与える。** 実行IDの権限を呼び出し先の操作に限定します。
 - **実行引数に機密情報を含める。** 識別子と保護された参照を渡します。
 - **手順の失敗を業務上の成功として扱う。** 補償処理と手動確認の経路を明示します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - マネージドな複数手順のオーケストレーションにWorkflowsを選ぶ。
 - Workflows、Cloud Scheduler、Pub/Subの役割を区別する。
 - 認証付きHTTP呼び出しと、最小権限のワークフローIDを設定する。
 - 副作用のある操作を安全に再試行する。
 - 実行履歴を使って業務処理の障害を調べ、適切に再開する。
+:::
+
+:::predict 夜間のprovisioningフローはプロジェクトを作成し、policyを適用して承認依頼を送信します。policy呼び出しがtimeoutして実行失敗となりましたが、対象システムではpolicyが適用済みの可能性があります。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
+timeoutではpolicyの適用結果が不明なため、再実行の前にworkflow step、request ID、audit record、対象の実際のstateを確認します。state checkと、APIが対応する安定したoperation keyを追加し、nonproductionで部分失敗とretryを試します。実行結果を適用済み、未開始、不確定に分類します。
+:::
+
+## ケースの証拠と解決
+
+Workflowsは定義済み手順の実行記録を提供しますが、timeoutは呼び出し先が変更を行わなかった証拠ではありません。再実行前に実行ステップ、リクエストID、対象リソース状態、再試行動作を調べます。操作が安全に反復できれば再試行できます。そうでなければ再度実行する前に状態照会または照合が必要です。
+
+別の仮説はworkflow IDの権限喪失です。timeoutから認可失敗を推測せず、実際のエラー種別と監査記録を確認します。workflow service accountが対象APIに必要最小限の権限を持つことを検証します。非本番環境で明示的な状態確認と、対象APIが対応する場合は安定した操作キーを試し、成功と部分失敗の両方を検証します。スケジュールやイベントtriggerは作業を開始しますが、実行状態の管理に代わりません。runbookには未開始、適用済み、不確定の結果を区別する方法を記録します。
 
 ## まとめ
 

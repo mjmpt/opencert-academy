@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small nonprofit maintains a Python enrollment API. The service is currently copied from a developer's laptop to a virtual machine, and no one knows which dependency version is running. The team wants managed HTTPS, automatic scaling, and a deployment that can be repeated from a source revision without hand-maintaining a cluster.
+:::
 
 ## What you need to know
 
@@ -79,22 +79,78 @@ If the organization needs source provenance, connect source deployment to a revi
 
 When a service depends on a VPC, database, or secret, test those paths before routing user traffic. A deployment can be healthy while every request fails on the first downstream call. Use a staged environment with comparable IAM and network configuration. Record the service URL and revision identifier in the release log, then compare the deployed configuration with the intended template after rollout.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+A source build succeeds, but requests still show an old configuration marker. The build may have used another branch, or traffic may still target an older revision. Compare source commit and build logs with revision details, service configuration, and traffic allocation. A green build proves an artifact was produced, not that intended traffic reaches it. Record source commit and build identity for source deployment, or image digest for a supplied image. Verify the active revision with a harmless request and expected version marker. Change one variable at a time to locate build, configuration, or routing errors.
+
+```oca-lab
+{
+  "id": "gcp-pcd-source-revision-check",
+  "type": "branch",
+  "title": "Trace a Cloud Run revision",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "Build succeeded, but the live response has the old version marker.",
+      "choices": [
+        {
+          "label": "Compare source commit and build output with active revision and traffic allocation.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The live revision can be tied to the intended source.",
+          "explain": "Build evidence and live revision evidence identify whether the fault is input, configuration, or routing."
+        },
+        {
+          "label": "Rerun the same build repeatedly and assume success means production is updated.",
+          "verdict": "avoid",
+          "outcome": "Production may still route to the earlier revision.",
+          "explain": "Repeated builds can create more artifacts without proving which revision receives requests."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The new revision exists but has no traffic. Release approval covers a small pilot. What should the operator verify?",
+      "choices": [
+        {
+          "label": "Use the build completion time as proof of pilot traffic.",
+          "verdict": "avoid",
+          "outcome": "The pilot could still have zero requests.",
+          "explain": "Build completion does not assign requests to a revision."
+        },
+        {
+          "label": "Send the approved share to the new revision and compare its version marker and error rate with the previous revision.",
+          "verdict": "best",
+          "outcome": "The pilot checks the revision that actually served requests.",
+          "explain": "The traffic split explains why the build succeeded while responses stayed unchanged."
+        }
+      ]
+    }
+  }
+}
+```
+
+A revision can exist without receiving requests. Include the revision identifier in the change record and verify an observable response after traffic moves. If configuration contains secret references, confirm the revision can resolve them without exposing values in logs.
+
+:::warning Common pitfalls
 - **Assuming source deployment avoids a build artifact.** Trace and validate the generated image and revision.
 - **Using a developer's identity at runtime.** Attach a dedicated service account.
 - **Storing state in the container filesystem.** Use durable external storage.
 - **Leaving an API public by default.** Choose ingress and invoker policy deliberately.
 - **Deploying without a smoke test.** Verify dependency access and real request behavior.
 - **Changing production only in the console.** Reconcile approved configuration into source control.
+:::
 
-## Exam focus
+:::predict A Cloud Run build succeeds, but requests show the old version marker. What evidence comes first?
+Compare source revision, build output, service configuration, active revision and traffic allocation.
+:::
 
+:::exam-lens Exam focus
 - Choose source deployment or a container image based on runtime control needs.
 - Explain revisions as deployed configuration snapshots.
 - Set a runtime identity distinct from the deployer.
 - Configure region, port, authentication, and resource limits deliberately.
 - Validate the service after deployment with a real request and telemetry.
+:::
 
 ## Summary
 

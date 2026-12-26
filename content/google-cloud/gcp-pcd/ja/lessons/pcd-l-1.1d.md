@@ -1,14 +1,39 @@
 ---
 id: pcd-l-1.1d
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
 lang: ja
 title: リクエストを処理しながら負荷に上限を設ける
 summary: 同時実行数や最大インスタンス数を調整し、待ち時間と接続先の負荷を測定します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/run/docs/about-instance-autoscaling
+  title: About instance autoscaling for Cloud Run services
+  checked: 2026-12-19
+  expect:
+  - maximum number of instances
+  - maximum concurrent requests
+- url: https://cloud.google.com/run/docs/configuring/max-instances
+  title: Set maximum instances for services
+  checked: 2026-12-19
+  expect:
+  - maximum number of instances
+  - limit the scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の薬局は、顧客と処方箋データを管理データベースから読むCloud Run APIを運用しています。マーケティング施策により、2時間にわたりリクエストが通常の3倍になる見込みです。サービスの最大インスタンス数を増やせますが、データベース接続プールは夕方のピーク時にすでに上限近くです。変更担当者は安全な上限を見積もり、応答時間を守り、使わない容量への支払いを避ける必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -59,22 +84,79 @@ gcloud run services update pharmacy-api \
 
 施策開始前に、本番相当のリクエスト頻度でテストし、下流使用量を観察します。施策中はサービスが上限に近づいているか、遅延やエラー頻度が変化しているかを運用担当者が確認します。上限に達した場合、施策を一時停止する、対話型でない処理にキューを使う、レビュー済みの容量変更を行う方法があります。データベースが制約要因のときに、考えず上限を引き上げてはいけません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Web tierだけを拡張する。** インスタンス上限を上げる前にデータベース、キャッシュ、API 容量を確認します。
 - **平均値を掛け合わせて保証値とみなす。** 代表的な負荷テストを使い、変動に備えた余裕を残します。
 - **CPU負荷の高いhandlerに高い同時実行数を設定する。** 実リクエスト構成で遅延とメモリを測定します。
 - **デプロイ中の重複稼働を無視する。** 旧・新リビジョンと他クライアントを接続見積もりに含めます。
 - **上限だけで費用急増を防げると考える。** minimum インスタンス、リクエスト量、billing動作も確認します。
 - **インスタンス数だけを健全性 signalにする。** 遅延、エラー、依存先の飽和も監視します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - maximum インスタンスが費用制御と下流サービス保護にどう役立つか説明する。
 - インスタンス数とプール上限から依存先接続数を見積もる。
 - 同時実行数調整と水平拡張を区別する。
 - 遅延、需要、費用に基づきminimumとmaximum インスタンスを選ぶ。
 - サービス容量を上げるよりキューやワークロード分割が安全な場合を判断する。
+:::
+
+:::predict Cloud Runサービスがパートナー取込中にタイムアウトします。インスタンス数は設定上限に達し、CPUは中程度で、パートナーAPIのキューが増えています。リスクを抑えて原因を切り分ける証拠と次の管理作業は何ですか？
+partner queueの増加と中程度のCPUから、requestがnetwork I/O待ちになっている可能性があります。instance上限だけを上げるとpartnerへの負荷をさらに増やすおそれがあります。request duration、concurrency、pending request、partner response timeを比較し、partner quotaを確認してから、capacity変更の前にimportの分離または並列度の引き下げを試します。
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-capacity-branch",
+  "type": "branch",
+  "title": "管理上の対応を選ぶ: 容量",
+  "prompt": "取込サービスはCPU中程度でインスタンス上限に達しました。パートナー応答時間とキューがともに増えています。証拠に基づく容量対応を選びます。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "上限を上げる前にどの証拠を比較しますか？",
+      "choices": [
+        {
+          "label": "CPUが100 percent未満なので直ちに上限を上げる。",
+          "verdict": "avoid",
+          "outcome": "instanceを増やすと、キューを解消できないままquota制限中のパートナーへの呼び出しが増えるおそれがあります。",
+          "explain": "CPUだけではI/O待ちが分からず、遅いパートナーへの負荷を増やすおそれがあります。"
+        },
+        {
+          "label": "同じ時間帯のリクエスト時間、同時実行数、保留数、パートナー遅延、パートナーquotaを照合する。",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "同じ時間帯の推移を照合すると、パートナーの遅延やquota制限中にinstanceが占有されているか分かります。",
+          "explain": "コンピューティング制限、占有された同時実行枠、下流のthrottlingを区別できます。"
+        }
+      ]
+    },
+    "action": {
+      "prompt": "パートナーが厳格なリクエストquotaを確認しました。対話型トラフィックを守る変更は何ですか？",
+      "choices": [
+        {
+          "label": "キューを速く減らすため同時実行数と再試行を同時に増やす。",
+          "verdict": "avoid",
+          "outcome": "同時実行数と再試行を増やすと、パートナーへの並列呼び出しと反復呼び出しが増え、確認済みのquota制約を悪化させます。",
+          "explain": "並列呼び出しと再試行の増加で制約された依存先を過負荷にするおそれがあります。"
+        },
+        {
+          "label": "取込の並列度を制限するかワークロードを分離し、quota内で遅延とキューを試験する。",
+          "verdict": "best",
+          "outcome": "取込の並列度を制限すれば、対話型トラフィック向けの同時実行枠を残し、パートナーquota内で呼び出せます。",
+          "explain": "依存先が制約資源なので呼び出しを増やすと競合が強まります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+## ケースの証拠と解決
+
+最大インスタンス数が下流負荷を制限している可能性はありますが、遅いリクエストが同時実行枠を占有しても同じ症状になります。同じ時間帯のリクエスト時間、同時実行数、保留リクエスト、インスタンス数、CPU、パートナー応答時間を比較します。ネットワークI/O待ちではCPUが中程度でも飽和し得ます。上限を上げれば容量は増える一方、キューがあるパートナーへの同時呼び出しも増える可能性があります。
+
+顧客トラフィックと依存先の両方を守ります。取込と対話型処理がサービスやリソース上限を共有するか調べ、取込経路の分離または並列度低下を検討します。容量増加前にパートナーquotaを確認します。同時実行数または最大インスタンス数を個別に変える制御試験で、キュー、遅延、エラー率を比較し、ロールバック地点を保ちます。スケール設定は最も遅い依存先の把握に代わるものではありません。
 
 ## まとめ
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A photo marketplace sends image thumbnails to a processor after each purchase. The synchronous checkout request sometimes exceeds its deadline because the image processor is slow. The accounting team also needs a nightly reconciliation at a fixed time. The platform lead must separate deferred per-request work from recurring scheduled work and choose a compute target that runs to completion.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,79 @@ Choose task dispatch rate from the target's measured throughput. If a queue rele
 
 For recurring work, make the schedule's timezone and daylight-saving behavior explicit in the operational runbook. A local business-day schedule may not mean the same thing as a fixed UTC interval. The target should record which scheduled period it processed so an operator can safely rerun one period without affecting others. Monitor missed or overlapping runs rather than assuming a scheduler invocation completed the business task.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Keeping slow background work in the user request.** Enqueue or schedule it and return promptly.
 - **Using Scheduler as a durable queue per user action.** Use Cloud Tasks for deferred application tasks.
 - **Assuming scheduled targets run exactly once.** Make invocations idempotent.
 - **Using a service for finite batch processing by default.** Consider a Cloud Run job.
 - **Launching too many parallel tasks for a limited database.** Bound concurrency from downstream capacity.
 - **Ignoring queue age and retries.** Monitor delay and repeated failures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Scheduler, Tasks, Pub/Sub, and Cloud Run jobs.
 - Match each service to schedule, deferred task, event fan-out, or finite execution.
 - Configure authenticated targets with separate caller and runtime identities.
 - Design idempotent handlers for retried invocations.
 - Bound parallelism and monitor completion and backlog.
+:::
+
+:::predict The incident ticket reports: A scheduled report is sometimes late, while an urgent customer refresh is occasionally submitted twice. Scheduler logs show successful dispatch, and the target endpoint returns intermittent 503 responses. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+The dispatch log confirms only that Scheduler started the target request. Correlate each refresh business ID with Cloud Tasks delivery attempts and worker completion records, then check the reconciliation job duration and overlap. Make refresh handling idempotent and bound retries while the endpoint returns 503. Keep the nightly schedule as the trigger for finite reconciliation, and run that work in a Cloud Run job with per-period completion records.
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-scheduled-work-branch",
+  "type": "branch",
+  "title": "Triage deferred and scheduled work",
+  "prompt": "A nightly report is late and customer refreshes are sometimes duplicated. Scheduler reports successful dispatch, while the target returns intermittent 503 responses.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "What should the administrator inspect first?",
+      "choices": [
+        {
+          "label": "Increase retry volume and run more report workers immediately.",
+          "verdict": "avoid",
+          "outcome": "The change can add load while the target is already failing.",
+          "explain": "Intermittent 503 responses do not show whether overload, duplicate delivery, or job duration caused the symptoms."
+        },
+        {
+          "label": "Correlate refresh business IDs with task delivery attempts and worker completion, then inspect the report job duration and overlap.",
+          "next": "mitigation",
+          "verdict": "best",
+          "outcome": "The records distinguish delivery, duplicate handling, and slow batch execution.",
+          "explain": "Scheduler dispatch success does not establish that the work completed. Correlation identifies the failing boundary before changing retry or concurrency settings."
+        }
+      ]
+    },
+    "mitigation": {
+      "prompt": "The records show task redelivery after 503 responses and a finite nightly reconciliation. What is the safer service design?",
+      "choices": [
+        {
+          "label": "Make refresh processing idempotent with bounded retries, and let the schedule start a Cloud Run job that records completion for each period.",
+          "verdict": "best",
+          "outcome": "Repeated delivery converges safely, and the report has an observable completion record.",
+          "explain": "Cloud Tasks fits deferred request work, while a Cloud Run job fits finite processing started on a recurring schedule."
+        },
+        {
+          "label": "Keep the full reconciliation inside a short Scheduler HTTP request and treat dispatch success as completion.",
+          "verdict": "avoid",
+          "outcome": "Long work can time out and remain untracked despite successful dispatch.",
+          "explain": "The target must report actual work completion, and finite batch processing should not depend on a short request remaining open."
+        }
+      ]
+    }
+  }
+}
+```
+
+## Case evidence and resolution
+
+The team separates recurring initiation from deferred task delivery and finite execution. Cloud Scheduler can invoke a target on a schedule. Cloud Tasks can deliver an HTTP task later with retry controls. Cloud Run jobs suit finite work that runs to completion. The logs show dispatch success, not completion of the report. The worker needs an observable completion record and a retry-safe operation.
+
+The duplicate refresh could come from a caller retry, task redelivery, or a second schedule run. Correlating a stable business request ID with task name and execution record resolves which path occurred. The team makes repeated refresh requests converge on one result, bounds retries, and monitors exhausted attempts. It avoids increasing retry volume while the endpoint is returning 503, because that can intensify overload. For the recurring report, it checks schedule timezone and duration overlap. It chooses the trigger by timing requirement, then designs processing and idempotency around the observed failure mode.
 
 ## Summary
 

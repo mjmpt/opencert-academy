@@ -1,14 +1,39 @@
 ---
 id: pcd-l-1.2b
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
 lang: ja
 title: シークレットと暗号鍵を管理する
 summary: Secret ManagerとCloud KMSの役割を区別し、認証情報の更新や鍵へのアクセスを管理します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/secret-manager/docs/overview
+  title: Secret Manager overview
+  checked: 2026-12-19
+  expect:
+  - secret version
+  - Manage access to secrets
+- url: https://cloud.google.com/kms/docs/envelope-encryption
+  title: Envelope encryption
+  checked: 2026-12-19
+  expect:
+  - data encryption key
+  - key encryption key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 配送アプリケーションは外部住所サービスに接続し、エクスポートした顧客ファイルを暗号化しています。Code レビューで、長期間有効なAPI キーがコンテナビルド argumentに含まれていることが分かりました。チームはイメージをすべて再ビルドせずに認証情報をローテーションし、データ暗号化キーをGoogle管理にするか自社で制御するか決める必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,22 +88,48 @@ Export ファイルでは、チームはストレージサービスが対応す�
 
 ローテーション時に外部住所プロバイダーが置換認証情報を発行します。Administratorは新しいシークレットバージョンを追加します。サービスをそのバージョンで試験し、認証情報を見せずにcallが成功することをログで確認します。すべてのレプリカが新認証情報に移行してから、承認計画に従って旧バージョンをdisableします。アクセスログをレビューし、一時権限を削除します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **認証情報をコンテナイメージに埋め込む。** 認証済みIDを通じて実行環境に取得します。
 - **すべての開発者へ本番環境シークレットアクセスを与える。** デプロイ、開発、実行環境のアクセスを分離します。
 - **Debug中にシークレットペイロードをログへ出す。** 値ではなくバージョン IDやエラー種別を記録します。
 - **シークレットと暗号化キーを混同する。** 認証情報にはSecret Manager、キー操作にはCloud KMSを使います。
 - **データ確認前に旧キーバージョンをdisableする。** 過去データが復号できることを先に確認します。
 - **キーローテーションですべてのデータが再暗号化されると考える。** 利用サービスの動作を確認します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - シークレット値にはSecret Manager、キー管理にはCloud KMSを選ぶ。
 - 実行環境サービスアカウントがシークレットにアクセスする方法を説明する。
 - プロバイダー管理暗号化とCMEKの責任を比較する。
 - Envelope 暗号化におけるキーとデータの分離を説明する。
 - 認証情報ライフサイクルにローテーション、logging、復旧を含める。
+:::
+
+:::predict address serviceのcredential rotation後、配送アプリケーションが失敗します。新しいinstanceは認証エラーを報告しますが、古いinstanceは動作します。別のexportチームは同じAPI keyでarchive fileを暗号化すべきか尋ねています。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
+oldとnewのinstanceが使ったsecret version、providerの認証結果、期待するruntime identityのaccess logを比較し、secret値は表示しません。承認済みのversion手順で復旧し、archive encryptionはAPI credentialと分けて判断します。CMEKが必要なら、先にpermissionと復旧を検証します。
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-secret-branch", "type": "branch", "title": "管理上の対応を選ぶ: secret",
+  "prompt": "secret rotation後、新しいアプリケーションinstanceは失敗し、古いinstanceは動作します。providerは一部の呼び出しを拒否し、secret値をログへ出せません。",
+  "start": "triage",
+  "nodes": {
+    "triage": {"prompt": "古いversionの利用とIAMアクセス不足を区別する証拠は何ですか？", "choices": [
+      {"label": "参照したversion IDとSecret Manager認可エラーを調べ、provider応答と照合する。", "next": "action", "verdict": "best", "outcome": "version IDと認可記録を確認すると、providerへの呼び出し前に新instanceが意図したsecretを取得できたか分かります。", "explain": "version metadataとエラー境界から取得失敗と下流credential拒否を区別します。"},
+      {"label": "各instanceのsecret payloadをdebug logへ出力する。", "verdict": "avoid", "outcome": "secret値がログに漏れる一方で、取得時とprovider呼び出し時のどちらで失敗したかは不明なままです。", "explain": "credentialを露出し、永続的な証拠としても不適切です。"}]},
+    "action": {"prompt": "新credentialが有効でアクセス可能と確認できました。安全にrotationを完了するには？", "choices": [
+      {"label": "全consumerが新versionを使うことと成功呼び出しを確認後、rotation計画に従い旧versionを無効化する。", "verdict": "best", "outcome": "consumerで新versionの利用成功を確認してから旧versionを無効化すれば、rotationの影響を管理できます。", "explain": "consumerの証拠で影響を抑え、制御されたrollback期間を維持できます。"},
+      {"label": "残りのinstanceを再起動する前に旧versionをすべて削除する。", "verdict": "avoid", "outcome": "移行を確認する前に旧versionを削除すると、それを使い続けているinstanceがcredentialを失います。", "explain": "未確認consumerが旧versionに依存していると、回避可能な停止を招きます。"}]}
+  }
+}
+```
+
+## ケースの証拠と解決
+
+観測結果はversionの適用状況またはcredentialの有効性を示唆し、Cloud KMS障害とは限りません。各instanceが取得したsecret version、providerが新credentialを受理したか、access logに想定runtime identityがあるかを確認します。Secret Managerはsecret payloadのversionを管理し、Cloud KMSは暗号鍵と操作を管理します。用途は異なります。
+
+新instanceにsecretアクセス権がない可能性もあります。secret値を出力せず、IAMとaccess errorを第三者の認証応答とは別に確認します。rollout時刻とcache期間を調べ、承認済みversion手順で復旧します。アプリケーションkeyをarchive fileの暗号鍵に転用しません。顧客が鍵のライフサイクルを制御すべきかに基づき暗号化方式を選びます。CMEKを選ぶ場合はservice identity権限、rotation動作、復旧を展開前に試験します。consumer確認まで旧versionを保持し、payloadをログへ出しません。
 
 ## まとめ
 

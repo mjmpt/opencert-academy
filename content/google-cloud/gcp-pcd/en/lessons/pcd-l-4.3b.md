@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clinic scheduling system reports intermittent failures after a dependency update. The team sees hundreds of log entries but cannot tell whether they are separate errors or one recurring exception. The incident lead needs to find the affected release, identify a representative request, and determine whether failures share a downstream trace pattern.
+:::
 
 ## What you need to know
 
@@ -79,22 +79,77 @@ After mitigation, confirm recovery with the same signals that identified the inc
 
 The incident lead assigns an owner and due date to each unresolved follow-up so evidence leads to a concrete repair.
 
-## Common pitfalls
+## Case evidence: Error group investigation
 
+A new error group appears after a release, but its stack trace is shared by two routes. In one route, the dependency span shows deadline exceeded; in the other, the request completes quickly with a validation response. Group membership alone cannot establish one root cause. Filter occurrences by route, release, error class, and trace ID, then compare a failed request with a successful request from the same interval. Check whether generic exception text or stack normalization has combined distinct events. If the dependency deadline aligns only with the first route, investigate that dependency path and preserve the other route’s expected validation behavior. A release correlation is useful but does not prove the release introduced the problem; compare deployment history and dependency changes. Keep trace IDs and sanitized summaries in the ticket, not request payloads.
+
+:::predict One error group spans two routes; only one route has a slow dependency span, while the other returns a fast validation response. What should the incident lead do?
+Split the investigation by route and inspect representative logs and traces. The shared group is not sufficient proof of a shared cause. Correlate deadline errors with the dependency path and retain the expected validation outcome separately.
+:::
+
+```oca-lab
+{
+  "id": "error-group-trace-review",
+  "type": "branch",
+  "title": "Separate grouped errors by evidence",
+  "prompt": "Follow the evidence from an error group to a scoped incident action.",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "One error group spans two routes. Only one has a slow dependency span; the other returns a fast validation response. What should the lead do?",
+      "choices": [
+        {
+          "label": "Filter occurrences by route and compare representative logs and traces before assigning a shared cause.",
+          "verdict": "best",
+          "outcome": "The investigation follows distinct request paths",
+          "explain": "A grouped stack trace is a useful index, not proof of one cause. Route and span evidence separates the dependency delay from expected validation behavior.",
+          "next": "mitigation"
+        },
+        {
+          "label": "Treat every occurrence as a dependency outage and restart all service instances.",
+          "verdict": "avoid",
+          "outcome": "Expected responses and unrelated requests are disrupted",
+          "explain": "The fast validation route does not show the same dependency delay. A broad restart is not supported by this evidence and removes useful operating context."
+        }
+      ]
+    },
+    "mitigation": {
+      "prompt": "The slow route began after release 2026.12.19.2, but the dependency also changed its timeout policy in the same window. What is the next safe step?",
+      "choices": [
+        {
+          "label": "Compare matched traces and deployment records, then test the suspected timeout change with the dependency owner before a bounded mitigation.",
+          "verdict": "best",
+          "outcome": "Competing changes are checked before action",
+          "explain": "Release timing alone cannot distinguish application behavior from dependency policy. Matched traces and a controlled, owned test can resolve the cause while preserving rollback and monitoring."
+        },
+        {
+          "label": "Increase the application timeout globally and close the incident if errors fall.",
+          "verdict": "avoid",
+          "outcome": "A broad change may hide the dependency behavior",
+          "explain": "A global timeout change can increase resource occupancy and does not isolate the concurrent dependency change. Confirm the cause and define recovery signals first."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating an error group as a complete root cause.** Inspect request context and dependencies.
 - **Suppressing exceptions without diagnostic fields.** Preserve useful stack traces and operation context.
 - **Logging sensitive values in error messages.** Redact payloads and credentials.
 - **Assuming no trace means no request.** Sampling can omit trace details.
 - **Investigating only a failed trace.** Compare with a successful request from the same release.
 - **Changing code before checking deployment and dependency history.** Correlate incident timing with changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Error Reporting groups recurring exceptions.
 - Use trace IDs to connect logs and distributed request spans.
 - Distinguish an error location from an underlying root cause.
 - Combine error trends, logs, traces, and metrics during diagnosis.
 - Protect sensitive data while preserving actionable incident context.
+:::
 
 ## Summary
 

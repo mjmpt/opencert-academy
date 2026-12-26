@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company is splitting a monolithic delivery application into managed services. The order service needs atomic updates to an order and its payment status. Dispatchers need low-latency access to flexible shipment documents. Analysts need to run wide aggregations over years of scans, and customers need temporary access to proof-of-delivery images. One database cannot serve all four access patterns efficiently.
+:::
 
 ## What you need to know
 
@@ -90,22 +90,79 @@ Proof-of-delivery image: Cloud Storage object, time-limited customer access
 
 Before launch, test the failure path too. If the event consumer is unavailable, the order write should not silently disappear. If a signed URL expires, the application should issue a new one only after checking authorization again. If a derived analytics view is behind, users should know its data time.
 
-## Common pitfalls
 
+```oca-lab
+{
+  "id": "gpcd-13-store-boundary",
+  "type": "branch",
+  "title": "Choose the data path from the failure evidence",
+  "prompt": "Choose storage and access boundaries from the observed workload.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A checkout service writes order and stock records. The weekly report scans two years of history and slows checkout during the batch window.",
+      "choices": [
+        {
+          "label": "Move reporting scans to an analytical path with a defined freshness and reconciliation check.",
+          "next": "decision",
+          "verdict": "best",
+          "outcome": "Reports have an explicit freshness target.",
+          "explain": "The report workload is causing contention on the operational path. Separate analytical consumption while retaining the transactional store for checkout invariants."
+        },
+        {
+          "label": "Increase the operational database size and keep the weekly report query unchanged.",
+          "verdict": "avoid",
+          "outcome": "Reporting scans still compete with transactions.",
+          "explain": "Capacity may postpone impact but does not address the competing access pattern. Measure the report query and separate its analytical workload."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "The team proposes a document store because product records have optional fields. Inventory reservation must remain atomic across two locations.",
+      "choices": [
+        {
+          "label": "Put each location in an independent document and update them sequentially.",
+          "verdict": "avoid",
+          "outcome": "The second write can fail after the first succeeds.",
+          "explain": "Sequential writes can leave inventory inconsistent after a partial failure. Optional fields do not remove the atomicity requirement."
+        },
+        {
+          "label": "Keep the invariant in a store and transaction scope that supports the required multi-record atomic operation.",
+          "verdict": "best",
+          "outcome": "Both changes can succeed or fail together.",
+          "explain": "Choose the database from the invariant and supported transaction boundary, not from field flexibility alone."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Google Cloud administration exercise. Google Cloud is a trademark of Google LLC. OpenCert Academy is not affiliated with Google."
+}
+```
+
+:::warning Common pitfalls
 - Selecting a database before listing the real reads and writes. Map query shape, volume, latency, and consistency first.
 - Using BigQuery for every online request because it contains the records. Keep transactional serving and analytics workloads distinct.
 - Assuming a replicated database means every copy is immediately current. Verify the documented consistency and failover model.
 - Treating a signed URL as private because it is hard to guess. Anyone who obtains it can use it until its access expires or is invalidated.
 - Storing unbounded child records in one application document. Model high-volume history for its own access and retention needs.
 - Updating a source database without planning derived stores. Define event delivery, duplicate handling, schema evolution, and deletion propagation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select storage by access pattern, data shape, volume, performance, and consistency requirements.
 - Distinguish transactional relational services from document, wide-column, analytical, and object storage.
 - Match replication and consistency behavior to the user's need to observe recent writes.
 - Use BigQuery for analytical workloads and avoid placing every transactional request on it.
 - Use signed URLs for controlled temporary object access and protect them as bearer capabilities.
+:::
+
+### Evidence review
+
+A storage decision should begin with the operation that must remain correct during a failure. In an order workflow, the application may need to reserve inventory and write an order as one unit. That requirement is different from generating a weekly revenue report. A warehouse is designed for analytical queries, but moving each transactional write there does not make it the right operational system of record. Conversely, keeping every historical event in the transactional database can increase cost and complicate analytical scans. Separate the write path from the reporting path when their access patterns differ, and define how data moves between them. The transfer needs an owner, freshness expectation, and reconciliation method. Compare candidate stores using actual query shapes, record growth, consistency expectations, and recovery objectives. A product name alone does not establish suitability.
+
+:::predict A team sees delayed dashboard totals after moving events to an analytical store. The transactional order record is correct, and a batch load completed later than its normal window. Is the operational database inconsistent, or is the reporting pipeline late?
+The evidence points to a late reporting pipeline, not an inconsistent order transaction. Compare source commit time, load completion time, and dashboard freshness before changing the operational store. Preserve the transactional system for order invariants and investigate the load schedule and lag.
+:::
 
 ## Summary
 

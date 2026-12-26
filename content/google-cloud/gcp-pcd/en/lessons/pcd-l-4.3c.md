@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a payment outage, an engineer asks an AI-assisted operations tool to explain a Cloud Monitoring alert. The tool suggests increasing the service's maximum instances. The database is already saturated, so following that suggestion would make the outage worse. The incident commander wants to use assistance to find relevant signals while keeping operational decisions grounded in verified evidence.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,30 @@ An assistant's query can have cost and privacy implications. A broad log query o
 
 During a live incident, one person should coordinate changes while others gather evidence. AI-assisted explanations can help parallelize investigation, but they should not create multiple uncoordinated production actions. Share verified findings with the incident lead and identify any uncertainty. A recommendation that cannot be confirmed should remain a hypothesis until a safe test or additional telemetry resolves it.
 
-## Common pitfalls
+## Case evidence: Assisted diagnosis review
 
+An observability assistant recommends raising maximum instances after a latency alert. The metric timeline shows database connection use at 96 percent of its limit, application CPU below 40 percent, and latency concentrated in database spans. These observations conflict with an application-capacity hypothesis. A regional network issue remains possible, so compare database span timing and connection metrics by region before acting. The assistant may have summarized the alert correctly while proposing an unsafe remedy because it lacked dependency capacity context. Keep the recommendation as a hypothesis, inspect the underlying signals, and ask an authorized operator to approve a bounded mitigation with rollback and monitoring. Do not share raw customer payloads in the prompt. After recovery, record the metrics and traces that support the decision, not the assistant’s confidence wording. A later model summary is not a substitute for the incident evidence.
+
+:::predict The assistant suggests more instances, but CPU is below 40 percent and database connections are at 96 percent of the limit; slow traces cluster in database spans. Should the team scale out?
+Not until the dependency capacity and regional evidence are checked. The observed bottleneck is database connection pressure, so scaling can amplify it. Verify with metrics and traces, then choose an authorized bounded action and monitor rollback criteria.
+:::
+
+:::warning Common pitfalls
 - **Treating a generated explanation as verified fact.** Confirm it against telemetry and docs.
 - **Running a suggested scale-up without checking dependencies.** Review the full capacity chain.
 - **Pasting sensitive logs into an unapproved tool.** Redact or use approved data access.
 - **Executing a mutating command without checking target context.** Verify project, region, and resource.
 - **Using one signal to claim root cause.** Correlate metrics, logs, traces, and changes.
 - **Documenting the assistant output instead of the evidence.** Record the verified diagnosis and action.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the role and limits of AI-assisted observability.
 - Validate suggested causes using metrics, logs, traces, and configuration.
 - Preserve human approval for production changes.
 - Protect sensitive telemetry and credentials.
 - Use hypotheses and safe tests to guide incident response.
+:::
 
 ## Summary
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software team adopts an IDE extension that can generate code and explain Kubernetes manifests. A developer accepts a generated retry loop that retries every error, including invalid credentials, and the service begins hammering a downstream API. The engineering manager wants developers to use assistance productively while preserving security review, tests, and clear responsibility for generated changes.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,30 @@ The team also reviews generated changes for licensing and dependency implication
 
 AI assistance may produce a test that mirrors the implementation rather than the user requirement. Reviewers should derive test cases from the acceptance criteria and failure modes, then compare the generated assertions with those expectations. Keep a test that would fail if the original bug returns. This makes AI-assisted changes accountable to observable behavior instead of the plausibility of the generated explanation.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Accepting generated code without understanding it.** Review assumptions and failure behavior before merge.
 - **Retrying every error.** Separate transient from permanent failures and cap attempts.
 - **Pasting secrets or private customer data into prompts.** Use approved settings and synthetic examples.
 - **Relying on IDE-only deployment state.** Reproduce the workflow in CI from source control.
 - **Letting an extension deploy with broad user rights.** Confirm target and reduce permissions.
 - **Treating generated tests as complete.** Verify that they assert the required behavior and edge cases.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify how IDE integrations support cloud-native development.
 - Explain why generated code still requires review and testing.
 - Apply privacy and least-privilege practices to developer tools.
 - Distinguish transient retry behavior from permanent errors.
 - Keep builds and deployments reproducible outside an individual IDE.
+:::
+
+### Evidence review
+
+AI assistance belongs inside the same review boundary as other code changes. A plausible completion can still use a deprecated API, mishandle an error, or assume a permission that production does not grant. Ask the tool for a narrow change, inspect the diff, and compare the result with official product documentation and repository conventions. Do not treat generated tests as independent evidence when they merely repeat the implementation assumption. Derive tests from user-visible acceptance criteria and failure cases. Keep prompts free of credentials, customer records, and internal material not approved for the configured service. Review any suggested dependency for licensing, maintenance, and deployment impact. IDE assistance can accelerate exploration, but production changes should remain traceable to a source revision, reviewer, and reproducible build.
+
+:::predict A generated client call compiles and its test passes, but the official API reference shows the method returns a long-running operation. What should the reviewer verify before accepting the change?
+Check that the code handles operation completion, errors, and timeouts according to the documented API behavior. Compilation and a narrow generated test do not verify asynchronous semantics. Add requirement-based tests and retain human review.
+:::
 
 ## Summary
 

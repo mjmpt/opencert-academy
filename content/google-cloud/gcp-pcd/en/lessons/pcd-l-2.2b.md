@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical scheduling team receives a container image from a build pipeline and wants to deploy it to Cloud Run. The image tag matches the release ticket, but the security reviewer cannot determine which source revision produced it or whether the approved builder created it. The team adds provenance validation and checks vulnerability results before allowing the digest into production.
+:::
 
 ## What you need to know
 
@@ -78,22 +78,30 @@ Policy should define what happens when provenance is present but does not meet t
 
 The team should validate provenance with a clean test artifact before connecting policy to production. It can build a known commit, inspect the generated metadata, and intentionally test a disallowed source. This confirms both the allow and deny paths. Keep verifier configuration and builder permissions under code review because a policy update can change which artifacts reach production.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming an image tag proves its source.** Verify provenance against the digest.
 - **Using an explicit push path that omits provenance generation.** Follow the supported build output configuration.
 - **Treating a scan as proof of application correctness.** Combine scanning with tests and code review.
 - **Checking evidence for one digest and deploying another.** Bind the gate to the immutable artifact reference.
 - **Ignoring scanner coverage or freshness.** Review scan status and evidence timestamp.
 - **Allowing exceptions without owners or expiry.** Record approval, scope, and expiration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define build provenance and explain how it ties source and builder to an artifact.
 - Identify the build path required to generate Cloud Build provenance for images.
 - Distinguish provenance, vulnerability scanning, and functional testing.
 - Validate immutable digests before deployment.
 - Explain how a deployment policy uses trusted evidence.
+:::
+
+### Evidence review
+
+Evidence checks should be tied to the exact deployment artifact. A provenance record for a nearby build or the same source commit is not sufficient if the digest differs. Compare the recorded image digest, source repository and revision, builder identity, and policy requirements. Then evaluate vulnerability information separately, including whether scanning has completed and whether the relevant packages are detectable. A clean scan does not establish source trust, and valid provenance does not establish that the application is free of defects. Treat missing evidence as a distinct state from evidence that fails a policy comparison. The first calls for checking build configuration and supported provenance generation. The second calls for investigating the mismatched field. Preserve the failed decision and evidence for audit. Exceptions should specify the digest, approver, reason, and expiry so the gate cannot silently become an allow rule.
+
+:::predict The deployed digest has a valid provenance record for the approved repository and builder, but the record names a different commit from the release ticket. Can the team accept it because the repository and builder match?
+No. The revision is a required link in the chain. Hold promotion, compare the ticket revision with build metadata, and identify whether the wrong artifact was selected or the ticket is stale. Repository and builder agreement do not prove the intended source was built.
+:::
 
 ## Summary
 

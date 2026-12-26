@@ -1,14 +1,39 @@
 ---
 id: pcd-l-3.2a
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
 lang: ja
 title: リソースを指定してコンテナをGKEにデプロイする
 summary: Podの実行に必要なCPUとメモリを指定し、DeploymentとServiceの関係を確認します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview
+  title: GKE overview
+  checked: 2026-12-19
+  expect:
+  - GKE overview
+  - containerized applications at scale
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/deployment
+  title: GKE Deployments
+  checked: 2026-12-19
+  expect:
+  - Deployment
+  - Pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域media会社はコンテナ化したイメージ処理系を単一VMからGoogle Kubernetes Engineへ移行します。Teamはローリングアップデート、安定サービス discovery、テストと本番環境で分離した構成を必要としています。DeveloperはKubernetes マニフェストを用意しましたが、リソース要求を定義せず、ノード管理をどこまで担うかも決めていません。
+:::
 
 ## 押さえておくべきこと
 
@@ -70,22 +95,32 @@ spec:
 
 Teamはキューの滞留数とエラー率を監視しながらrolling リリースを試します。新Podの準備完了状態が失敗すればトラフィックは経路されません。Pipelineはリリースポリシーに従いpauseまたはロールバックします。旧イメージダイジェストが利用可能で、データ形式変更に後方互換性があることを確認します。
 
-## よくある落とし穴
+### 食い違う証拠を突き合わせる
 
+現在のノード数が少ないことを基準にGKEの運用モードを選んだところ、必要なagentには特定のノード制御が必要だと分かりました。管理作業の削減と、必要なカスタマイズが競合する条件です。ノードアクセス、対応するadd-on、分離、メンテナンスの担当、想定容量など、文書化された要件を列挙します。現在の運用モードの機能と照合し、非本番クラスタで検証します。画面上のノード数が少なくても、quota、リージョンの可用性、workloadのリソース要求に関する制約はなくなりません。upgrade、修復、workloadポリシーの担当者を記録します。要件が変わったときに選択を見直し、レプリカ数が増えたというだけで変更しないようにします。
+
+クラスタとworkloadの境界を合わせて文書化します。namespaceの整理はチームによるオブジェクト管理に役立ちますが、アクセス制御、network policy、workload identityはそれぞれ明示的に設定する必要があります。スケジューリングテストの成功だけでは、これらの制御が正しいとは確認できません。
+
+:::warning よくある落とし穴
 - **運用を考えずStandardまたはAutopilotを選ぶ。** Team能力と制御要件を合わせます。
 - **リリースマニフェストでmutable イメージ tagを使う。** Digestを固定します。
 - **リクエストと上限を設定しない。** ワークロードのリソース需要を測定して宣言します。
 - **Namespaceをネットワーク boundaryとみなす。** 明示的ネットワークとIAM 制御を使います。
 - **Pod filesystemにdurable 状態を保存する。** 必要に応じてマネージドストレージまたはボリュームを使います。
 - **マニフェスト更新だけでロールアウト成功と思う。** 準備完了状態、イベント、アプリケーション動作を確認します。
+:::
 
-## 試験で問われる観点
+:::predict 運用作業を減らすモードでは、agentに必要なノード制御ができません。何を基準に選択しますか？
+ノード数ではなく、文書化された機能と要件を照合し、非本番環境で検証します。
+:::
 
+:::exam-lens 試験で問われる観点
 - Kubernetes ワークロード制御が必要な場合にGKEを選択する。
 - AutopilotとStandardの運用責任を区別する。
 - デプロイ、Pod、サービス、Namespaceの役割を説明する。
 - 測定動作からリソース要求と上限を設定する。
 - 準備完了状態とアプリケーションテレメトリーでロールアウトを検証する。
+:::
 
 ## まとめ
 

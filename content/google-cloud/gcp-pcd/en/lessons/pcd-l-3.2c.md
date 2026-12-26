@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail inventory API receives predictable weekday traffic and large bursts during sales. The Deployment has a fixed replica count, so capacity is wasted overnight and requests queue during a promotion. The platform team adds Horizontal Pod Autoscaling, but its first configuration never scales because container CPU requests are missing. The team corrects resource declarations and checks both Pod and node capacity.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,32 @@ Coordinate HPA with Deployment rollout settings and disruption constraints. Duri
 
 For a queue consumer, scaling should consider queue age and processing time. A backlog of many tiny tasks differs from a few large tasks. If each Pod takes a long time to start, scaling only after a large backlog forms can miss the service objective. Use load tests to estimate how quickly replicas become ready and how much throughput each replica sustains. Keep the target achievable without saturating the downstream database.
 
-## Common pitfalls
+### Resolve the competing evidence
 
+Desired replicas rise from six to twelve, but four Pods remain pending and database connections near their ceiling. HPA responds to demand, while scheduler and dependency capacity remain separate constraints. Inspect pending events, node allocatable resources, quotas, and metric freshness. Calculate aggregate connection pools at the maximum. If placement is constrained, address capacity or requests; raising replica maximum alone cannot schedule Pods. If the database is constrained, cap replicas or reduce per-Pod pools and control intake. Compare queue age and latency with replica readiness time. Replica count alone cannot show whether capacity serves work or adds pressure.
+
+Scale tests should include a sudden increase and a gradual decline. Observe desired and ready replicas, pending Pods, queue age, latency, and downstream saturation. This evidence reveals whether the chosen metric and limits match actual service behavior.
+
+:::warning Common pitfalls
 - **Omitting CPU requests.** Set requests so utilization targets can be calculated.
 - **Assuming HPA adds nodes.** Check cluster capacity and autoscaler behavior separately.
 - **Setting an unlimited or excessive replica maximum.** Protect databases and APIs from aggregate demand.
 - **Scaling on CPU when work is queue-bound.** Select metrics that reflect the real bottleneck.
 - **Ignoring readiness and startup time.** New replicas must be ready before carrying traffic.
 - **Reviewing replica count alone.** Include pending Pods, latency, backlog, and dependency pressure.
+:::
 
-## Exam focus
+:::predict HPA raises replicas, but Pods are pending and database connections near capacity. Increase maxReplicas?
+Not before checking placement limits, metrics and aggregate dependency pressure.
+:::
 
+:::exam-lens Exam focus
 - Explain how HPA uses metrics and resource requests to change Pod count.
 - Distinguish Pod autoscaling from cluster capacity scaling.
 - Select a bounded replica range and target metric.
 - Account for downstream connection and request budgets.
 - Diagnose pending Pods and slow scale-up using scheduler and readiness signals.
+:::
 
 ## Summary
 

@@ -1,14 +1,39 @@
 ---
 id: pcd-l-1.2c
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
 lang: ja
 title: ワークロードのIDでサービス間の呼び出しを認証する
 summary: 長期間有効な鍵の配布を避け、デプロイと実行時の権限を分けます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/iam/docs/service-account-overview
+  title: Service accounts overview
+  checked: 2026-12-19
+  expect:
+  - identities for workloads
+  - access to Google Cloud resources
+- url: https://cloud.google.com/iam/docs/workload-identity-federation
+  title: Workload Identity Federation
+  checked: 2026-12-19
+  expect:
+  - Workload Identity Federation
+  - short-lived credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Google Cloudの外部で動くビルドシステムがコンテナをCloud Runへデプロイしています。現在のパイプラインはリポジトリシークレットにサービスアカウント JSON キーを保存し、四半期ごとにローテーションしています。セキュリティチームは長期キーを廃止し、本番サービスが1つのバケットを読み、1つのトピックにメッセージを公開できる一方でプロジェクト管理権限は持たないようにしたいと考えています。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,22 +89,48 @@ Cloud Run runtime identity
 
 セキュリティ所有者はフェデレーションされたプリンシパルとサービスアカウントの監査ログをレビューします。プロバイダーへの信頼設定、属性マッピング、サービスアカウントロール、リソース範囲、失効方法を記録します。ビルドIDが侵害された場合、すべてのシステムで長期非公開キーをローテーションするのではなく、プロバイダー設定または偽装権限を削除できます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **本番で人間の認証情報を使う。** ワークロード専用のサービス IDを使います。
 - **管理された実行環境用にサービスアカウントキーを作る。** サービスアカウントを割り当てます。
 - **外部IDプロバイダーのすべてのsubjectを信頼する。** 厳格な属性条件を追加します。
 - **デプロイを簡単にするためプロジェクト全体のEditorを付与する。** 必要なリソースと操作だけに限定します。
 - **認証成功をAPI アクセス許可とみなす。** IAM 認可を別途確認します。
 - **リポジトリの履歴にキーを残す。** 侵害キーを失効・交換し、今後の露出も除去します。
+:::
 
-## 試験で問われる観点
-
+:::exam-lens 試験で問われる観点
 - Google Cloud上のワークロードには割り当て済みサービスアカウントを選ぶ。
 - Workload Identity Federationが長期外部キーをどう避けるか説明する。
 - デプロイ用IDとアプリケーションの実行時IDを分ける。
 - 最も狭いリソース範囲に最小権限を適用する。
 - 無関係な外部ワークロードの認証を防ぐ信頼条件を特定する。
+:::
+
+:::predict 外部build runnerはCloud Run revisionをdeployできますが、実行中サービスはbucket読み取りでpermission deniedになります。pipelineはrepository secretにservice account keyを保存しています。リスクを抑えて原因を区別する証拠と次の管理作業は何ですか？
+deploy成功が確認するのはbuild identityのdeploy権限であり、実行中サービスのbucketアクセスではありません。Cloud Run revisionに割り当てたservice accountとbucketでの実効IAMを確認し、runtime requestを試験します。不足分だけを専用runtime identityへ付与します。外部runnerは厳格なissuer、audience、repository条件付きWorkload Identity Federationへ移行し、信頼されないbranchが拒否されることを確認してから変更手順で保存済みkeyを失効させます。
+:::
+
+```oca-lab
+{
+  "id": "gcppcd-identity-branch", "type": "branch", "title": "管理上の対応を選ぶ: identity",
+  "prompt": "Federated build runnerはdeployに成功しますがruntimeはbucketを読めません。pipelineには長期keyも保存されています。",
+  "start": "triage",
+  "nodes": {
+    "triage": {"prompt": "最初に何を確認しますか？", "choices": [
+      {"label": "revisionに割り当てたservice accountと実効bucket IAMをdeployer権限と分けて確認する。", "next": "action", "verdict": "best", "outcome": "revisionのruntime principalとbucket policyを照合すると、deploy権限とは別にdata-planeの拒否を切り分けられます。", "explain": "deployとruntimeは別principalで、それぞれ認可判断が必要です。"},
+      {"label": "build identityにproject全体のEditor権限を付与する。", "verdict": "avoid", "outcome": "build principalのproject権限は広がりますが、runtimeのアクセス経路は未確認のままです。", "explain": "deploy権限を広げてもruntime identity経路は確認できません。"}]},
+    "action": {"prompt": "runtime identityは正しいものの必要なbucket権限がありません。限定的な修正は何ですか？", "choices": [
+      {"label": "runtime service accountへ必要なbucket accessを付与し、許可されるruntime requestと拒否されるrequestを検証する。", "verdict": "best", "outcome": "必要なbucket requestをruntimeで許可し、関係のないrequestは引き続き拒否されることを確認できます。", "explain": "アプリケーションに必要なdata-plane権限だけを付与し、その範囲を確認できます。"},
+      {"label": "runtime service account用keyを外部runnerへ渡す。", "verdict": "avoid", "outcome": "長期keyはcredential露出を増やし、runtime principalのアクセス経路も不明なままにします。", "explain": "配布された長期keyはidentity境界を曖昧にしcredential露出を増やします。"}]}
+  }
+}
+```
+
+## ケースの証拠と解決
+
+外部deployerとruntime service accountの少なくとも2つのidentityがあります。deploy成功が証明するのはdeployerがserviceを更新できることだけで、runtime identityのbucket accessではありません。revisionに割り当てたidentity、bucketの実効IAM、runtime errorを調べます。外部runnerには承認済みrelease経路に限ったissuer、audience、repositoryまたはenvironment条件付きWorkload Identity Federationを計画します。
+
+アプリケーションを動かすためdeployerへ広範なproject権限を付けるのは危険な近道です。認証と認可を混同し影響範囲を拡大します。deployment identityにはdeploy権限、専用runtime identityには必要なbucket accessだけを付与します。信頼されないbranchと承認済みbranchからpipelineを試し、前者はfederation条件で拒否されることを確認します。runtime試験では許可されたbucket操作と無関係な管理操作の拒否を確認します。federated経路の検証後、変更手順で長期keyを失効できます。監査記録では外部principal、impersonation chain、resource accessを区別できるようにします。
 
 ## まとめ
 

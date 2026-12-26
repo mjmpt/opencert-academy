@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A mobile backend team has a slow integration test that creates test records in a shared development project. Engineers sometimes overwrite one another's fixtures, and a network outage blocks local work. The team wants faster development feedback without granting every laptop broad project permissions. It evaluates service emulators for local tests and documents which behaviors still require a real cloud integration test.
+:::
 
 ## What you need to know
 
@@ -79,22 +79,30 @@ Emulators are particularly useful for testing serialization and control flow, su
 
 When parallel tests run in CI, give each test process an isolated namespace or emulator instance where possible. If one process resets shared state while another is reading it, failures become intermittent. Keep the emulator version pinned in the build environment and update it deliberately. After an emulator upgrade, compare the affected integration assumptions with the managed service behavior.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating an emulator as a complete service replica.** Keep cloud integration tests for IAM and managed behavior.
 - **Allowing tests to fall back to production.** Make local endpoint selection explicit and fail closed.
 - **Using customer data in local fixtures.** Generate synthetic data with representative edge cases.
 - **Sharing one mutable emulator across unrelated test jobs.** Isolate state and process lifetime.
 - **Assuming successful local auth proves production IAM.** Test using the actual workload identity.
 - **Testing only successful requests.** Exercise retries, malformed data, and failure paths.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain when service emulators improve local development and unit testing.
 - Distinguish emulator, cloud integration, and end-to-end coverage.
 - Identify production behaviors that require tests against real Google Cloud services.
 - Keep local test endpoints and data isolated from production.
 - Use synthetic fixtures and application-configurable clients for repeatable tests.
+:::
+
+### Evidence review
+
+An emulator shortens feedback time for supported behavior, but it is not a miniature production environment. State which API behaviors the local test exercises and which require a deployed integration test. For a Pub/Sub consumer, local tests can check message parsing, acknowledgment decisions, and application handling. They do not prove production IAM, network reachability, service quotas, or all delivery timing behavior. For Firestore, tests can check application data access logic against the emulator, but production security rules and deployment configuration still need suitable validation. Keep emulator setup deterministic: use an isolated project identifier, reset state between cases, and avoid accidentally pointing a developer command at a live project. CI should make the selected endpoint visible and fail if a required emulator is unavailable instead of silently switching to production. Maintain a small set of staging checks for cloud-only behavior.
+
+:::predict A Pub/Sub test passes locally, but the deployed subscription shows growing backlog. The handler test confirms valid messages are processed when delivered. Does the emulator result rule out a production subscription or IAM issue?
+No. The local result supports handler behavior only. Check the deployed subscription, consumer identity permissions, runtime connectivity, and acknowledgment metrics. The emulator does not establish that production resources are configured or reachable.
+:::
 
 ## Summary
 

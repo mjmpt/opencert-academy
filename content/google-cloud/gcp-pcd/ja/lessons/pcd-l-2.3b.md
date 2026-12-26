@@ -1,14 +1,39 @@
 ---
 id: pcd-l-2.3b
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.3
 lang: ja
 title: クラウドの結合テストを独立した工程で実行する
 summary: テスト用の認証情報とリソースを分離し、成功時も失敗時も後処理を実行します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/build/docs/overview
+  title: Cloud Build overview
+  checked: 2026-12-19
+  expect:
+  - build config file
+  - Cloud Build executes your build
+- url: https://cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts
+  title: Configure a user-specified service account
+  checked: 2026-12-19
+  expect:
+  - service account
+  - least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 予約サービスは単体テストに合格しますが、デプロイ後、サービスアカウントに設定済みのPub/Subトピックへメッセージを送信する権限がなく、処理に失敗します。チームはリリース前に実際のサービス境界を確認する自動テストを必要としています。専用のテストプロジェクトと権限を絞ったIDを使い、リソース名を実行ごとに分け、テストが失敗した場合にも動く後片付け処理を備えたCloud Buildの統合テスト工程を追加します。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,22 +83,32 @@ steps:
 
 パイプラインはsanitized テストログを保存しリソース名を報告します。テスト失敗後も後処理工程で一時的なリソースを削除します。期限切れビルド IDの残存リソースをscheduled janitor ジョブで削除できますが、テスト管理リソースと確実に特定できないものは消しません。チームはテストプロジェクト費用とリソース数も監視します。
 
-## よくある落とし穴
+### 食い違う証拠を突き合わせる
 
+接続テストではpublishの確認応答を受け取りますが、subscriberのアサーションがタイムアウトします。ハンドラーの不具合、古いsubscription設定、配信IDの問題が考えられます。subscription、ID権限、デプロイ済みrevision、publish確認応答、配信ログを確認します。publishの成功が示すのはpublish APIによる受け付けであり、consumerによる処理ではありません。誤ったIDバインディングを覆い隠すおそれがあるため、最初にプロジェクト権限を広げないでください。破棄可能なテストリソースを使い、後片付けの範囲を限定します。環境設定とアプリケーション動作を区別できるログを保持します。
+
+統合テストの証拠には、プロジェクト、リソース名、テストID、時間範囲を含めます。失敗の説明に必要なログを収集してから一時リソースを削除します。壊れた設定を何度も再試行すると、最初の有用なエラーが見えにくくなります。
+
+:::warning よくある落とし穴
 - **本番リソースに対してテストする。** 分離したテストプロジェクトと合成データを使います。
 - **並行ビルドで変更可能なトピックを共有する。** ビルド単位に名前を分けるかクリーンなエミュレータを使います。
 - **Cloud Buildへ広いプロジェクトロールを与える。** 専用の最小権限IDを使います。
 - **リソース作成だけをテストする。** 実リクエストを実行して結果をassertします。
 - **失敗後の後処理を省く。** Cleanup ロジックと範囲限定janitorを使います。
 - **ビルド IDをアプリケーション IDにする。** 実行時アカウントを別にテストします。
+:::
 
-## 試験で問われる観点
+:::predict publishは成功しましたが、consumerのアサーションがタイムアウトしました。これはハンドラーの不具合を証明しますか？
+いいえ。ハンドラーの動作を切り分ける前に、subscriptionの接続、配信ID、ログを確認します。
+:::
 
+:::exam-lens 試験で問われる観点
 - 統合テストが単体テストを超えて何を検証するか説明する。
 - Cloud Buildに単体と統合段階を配置する。
 - エミュレータと実クラウドテストリソースを選択する。
 - ビルドおよび実行時IDに最小権限を適用する。
 - テストデータを隔離しリソースを確実に後処理する。
+:::
 
 ## まとめ
 

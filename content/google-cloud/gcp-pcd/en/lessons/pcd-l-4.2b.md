@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A property management service lists thousands of tenant records through a Google Cloud API. The first implementation requests a very large page and times out, while another implementation fetches only the first page and silently misses older records. The API owner adds paginated iteration, bounds each batch, and stores progress so an interrupted job can resume.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,30 @@ If the job needs to export a large stable dataset, evaluate a managed export or 
 
 If the API's data can change during pagination, use a high-water mark where the API supports it. For example, record an upper timestamp at job start and read only resources up to that boundary, then process later changes in a subsequent run. This does not create snapshot consistency unless the API guarantees it, but it can make incremental synchronization more manageable. Periodic full reconciliation remains useful for detecting missed updates or deletions.
 
-## Common pitfalls
+## Case evidence: Pagination gap
 
+A data export contains the first 500 records and then silently stops. The API response included a nextPageToken, but the scheduled worker marked the job complete after the first response. A separate hypothesis is that the query filter matched only 500 records, so inspect the returned count and filter independently. If the token is present and the worker never requests it, pagination handling is the leading cause. Follow the API’s documented token sequence; do not synthesize offsets unless the API defines them. Log page count, records processed, and completion state without logging record contents. Test an empty final page, a one-page response, and a multi-page response. The job should report incomplete when a page fetch fails and resume according to its checkpoint policy. A total count from a separate query can help validate completeness but does not replace correct token handling.
+
+:::predict The first response returns 500 records and a nextPageToken; the worker exits successfully without another request. Is the filter the leading cause?
+No. The token and missing follow-up request directly support a pagination control-flow defect. Verify the filter separately, then test token progression and final-page completion with a bounded dataset.
+:::
+
+:::warning Common pitfalls
 - **Reading only the first page.** Continue until the API returns no next-page token.
 - **Treating a token as an offset.** Pass opaque tokens back unchanged.
 - **Assuming a requested page size is always returned.** Process the actual response and continuation token.
 - **Retrying every batch operation after partial success.** Inspect per-item results and retry safely.
 - **Assuming a long scan is a snapshot.** Check consistency guarantees or use an export snapshot.
 - **Keeping progress only in memory.** Persist checkpoints for resumable jobs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how `nextPageToken` and `pageToken` support pagination.
 - Choose page sizes based on latency, quotas, and memory.
 - Distinguish batch-level and per-item success.
 - Make paginated exports resumable and idempotent.
 - Account for source changes during long-running scans.
+:::
 
 ## Summary
 

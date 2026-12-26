@@ -1,14 +1,39 @@
 ---
 id: pcd-l-3.1c
 exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
 lang: ja
 title: Cloud RunのAPIを安全に公開する
 summary: APIのバージョン管理、呼び出し元の認証、個別のデータに対する認可を分けて設計します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/run/docs/authenticating/overview
+  title: Cloud Run authentication overview
+  checked: 2026-12-19
+  expect:
+  - Cloud Run Invoker role
+  - authentication
+- url: https://cloud.google.com/api-gateway/docs/about-api-gateway
+  title: About API Gateway
+  checked: 2026-12-19
+  expect:
+  - well-defined REST API
+  - traffic management, authorization, and monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Transit agencyは配置データ用Cloud Run サービスをデプロイしています。Mobile appには一部経路への公開アクセスが必要ですが、内部 fare reconciliation クライアントは認証済み呼び出しを使います。現在すべての経路で認証なし呼び出しを許可しています。API 担当者は安定インターフェースを定め、認証、割り当て上限、リクエスト監視の場所を決める必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -54,22 +79,32 @@ gcloud run services add-iam-policy-binding schedule-api \
 
 API 確認ではリクエストスキーマ validation、率ポリシー、バージョン管理、ログ、エラー応答を確認します。負荷テストで通常および急増トラフィックを試します。安全な範囲で経路とクライアントを示すラベルを付け、エラー率とレイテンシにアラートを設定します。認可ヘッダーや利用者データ全体を記録しません。
 
-## よくある落とし穴
+### 食い違う証拠を突き合わせる
 
+API Gatewayを公開入口にする設計ですが、モバイルクライアントがCloud RunのURLへ直接アクセスできます。バックエンドが未認証呼び出しを許可しているか、クライアントがキャッシュ済みendpointを使っている可能性があります。gatewayのrouteとバックエンドのinvokerポリシーを別々に調べ、想定するIDで両方の経路をテストします。gatewayの認証とquotaは、バックエンドへの直接アクセスを自動的に制限しません。gatewayでの呼び出し元認証と、サービスを呼び出すgateway IDを区別します。直接リクエストに期待する応答を文書化します。アクセスを制限する前にgatewayのサービスIDを確認し、正規のトラフィックを止めないようにします。
+
+テスト表には、想定するgateway route、バックエンドへの直接リクエスト、認可済みサービス呼び出しを含めます。認証情報を記録せず、status codeとIDのコンテキストを記録します。どの層が判定を適用したかが分かります。
+
+:::warning よくある落とし穴
 - **トークン設定を避けるため非公開サービスを公開にする。** 意図した呼び出し元へInvoker アクセスを付与します。
 - **実行時IDがサービスを呼び出すすると考える。** 呼び出し元と実行時IDは別役割です。
 - **割り当て上限を認証とみなす。** 呼び出し元を認証し各操作を認可します。
 - **データベーススキーマをAPI仕様として公開する。** 安定した外部リクエスト/応答モデルを定義します。
 - **認可ヘッダーをログに記録する。** 認証情報を含めずリクエストIDと状態を記録します。
 - **ゲートウェイがバックエンド認可も代替すると考える。** アプリケーションでリソース-level 権限を強制します。
+:::
 
-## 試験で問われる観点
+:::predict gatewayの認証は機能していますが、未認証のバックエンド直接リクエストも成功します。gatewayのポリシーだけで十分ですか？
+いいえ。バックエンドのinvokerポリシーとgateway IDを個別に確認し、両方の経路をテストします。
+:::
 
+:::exam-lens 試験で問われる観点
 - Cloud Run Invokerで認証済みサービス呼び出しを設定する。
 - 呼び出し元 IDと実行時サービスアカウントを区別する。
 - 対応REST 入口にはAPI ゲートウェイを選ぶ。
 - 認証、認可、割り当て上限、オブザーバビリティを別制御として適用する。
 - 安定API仕様を設計し内部実装を露出しない。
+:::
 
 ## まとめ
 

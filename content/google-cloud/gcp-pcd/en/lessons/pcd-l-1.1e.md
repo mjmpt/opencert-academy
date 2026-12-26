@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel company runs a booking service in two regions because a regional outage would block ticket sales. A global load balancer can direct users to healthy backends, but the booking database currently has a single-region primary. The operations review identifies a gap: compute can fail over faster than data can be served consistently. The team must align routing, storage, and recovery objectives before advertising multi-region resilience.
+:::
 
 ## What you need to know
 
@@ -77,22 +77,32 @@ For a canary release, the team uses a separate change plan. It sends a small per
 
 Before the recovery exercise, the product owner lists requests that can be replayed and those that cannot. A booking create call uses a unique idempotency key and records which region accepted it. This matters when a client times out during a routing change and retries through the other region. The operators compare the event log with durable database records before closing the incident. They also document whether a user may see a temporary stale read and how the application communicates that state.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming global routing provides global data.** Verify every dependency's replication and recovery model.
 - **Calling traffic splitting failover.** Release canaries and outage routing serve different purposes.
 - **Using a liveness probe as a full service health test.** Check whether the app can serve its critical request path.
 - **Failing over before confirming the data authority.** Follow the database's documented promotion process.
 - **Testing only compute restart.** Exercise region loss, identity, network, data, and reconciliation together.
 - **Assuming a successful response means no lost writes.** Validate RPO and compare durable records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a global load balancer directs traffic and what it cannot provide.
 - Distinguish release traffic splits from health-based failover.
 - Compare regional and multi-region data designs using consistency and recovery needs.
 - Apply RTO and RPO to a stated failure scenario.
 - Include application dependencies and data validation in a failover plan.
+:::
+
+:::predict The incident ticket reports: A regional outage leaves the public endpoint reachable, but customers in the affected area cannot complete checkout. The load balancer health view is green, while the database write path reports an increase in errors. Which evidence-led interpretation and next administrative action best separates the competing causes while limiting operational risk?
+A green load balancer probe does not establish that the database write path is available; confirm regional write health and replication state before moving traffic. Follow the documented failover procedure, verify destination capacity and idempotent retry behavior, and judge recovery by successful writes and stable errors.
+:::
+
+## Case evidence and resolution
+
+A global frontend can route requests, but availability depends on every required backend and data path. The incident team checks which regions serve traffic, where writes are accepted, and whether the database configuration supports the intended regional failure behavior. A healthy frontend probe can pass while a business-critical write dependency fails. The team inspects recent routing changes and database health signals before moving traffic.
+
+One proposal is to send all traffic to another region. That is only safe if the destination has capacity and the database replication and write behavior meet the application contract. Another proposal is to retry every failed write. That can duplicate a transaction if the first attempt committed but its response was lost. The resolution uses the documented failover procedure, checks replication state and application idempotency, and communicates any reduced function. Traffic splitting supports a gradual release; it is not the same as disaster failover. Recovery evidence includes successful writes, replication status, and a stable error rate.
 
 ## Summary
 
