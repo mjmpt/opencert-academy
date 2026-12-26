@@ -82,50 +82,50 @@ echo "DAG import and contract tests passed"
 
 経路を自動化し、その上を移動するものを標準化してください。標準なしの速度は、より速くインシデントを製造します。
 
-:::predict DAGはunit testに合格しましたが、deploy済みimageがテスト時より新しいprovider packageを解決したため、productionで05:00のtaskが実行されませんでした。source commitは変わっていません。チームが最初に修正すべきことは何ですか？
-providerとdependencyのversionを固定し、CIでテストしたものと同じimmutable environmentをdeployしてから、render済みscheduleとtask実行を確認します。package解決が変われば、source commitが同じでも再現性は保証されません。別の説明である可能性も考慮し、scheduleの値も調べます。
+:::predict DAGは単体テストに合格しましたが、デプロイ済みイメージがテスト時より新しいプロバイダーパッケージを解決したため、本番環境で05:00のタスクが実行されませんでした。ソースコミットは変わっていません。チームが最初に修正すべきことは何ですか？
+プロバイダーと依存関係のバージョンを固定し、CIでテストしたものと同じ変更不可の環境をデプロイしてから、反映後のスケジュールとタスク実行を確認します。パッケージ解決が変われば、ソースコミットが同じでも再現性は保証されません。別の原因である可能性も考慮し、スケジュールの値も調べます。
 :::
 
 ```oca-lab
 {
   "id": "pde52b-dag-environment-promotion",
   "type": "branch",
-  "title": "再現可能なDAG environmentを昇格する",
-  "prompt": "DAGはunit testに合格しますが、productionで05:00のtaskが実行されません。source commitは変わらない一方、deploy済みimageはテスト時より新しいprovider packageを解決しました。",
+  "title": "再現可能なDAG 環境を昇格する",
+  "prompt": "DAGは単体テストに合格しますが、本番環境で05:00のタスクが実行されません。ソースコミットは変わらない一方、デプロイ済みイメージはテスト時より新しいプロバイダーパッケージを解決しました。",
   "start": "compare",
   "nodes": {
     "compare": {
-      "prompt": "次のpromotionまでに、チームは何を修正すべきですか？",
+      "prompt": "次の昇格までに、チームは何を修正すべきですか？",
       "choices": [
         {
-          "label": "provider dependencyを固定し、CIに合格したものと同じimmutable environment buildを昇格する。",
+          "label": "プロバイダーの依存関係を固定し、CIに合格したものと同じ変更不可の環境ビルドを昇格する。",
           "verdict": "best",
-          "outcome": "テスト済みのdependency setがproductionに届き、結果を再現できます。",
-          "explain": "source commitが変わらなくてもpackage解決が変化したため、テスト環境とdeploy環境が異なります。",
+          "outcome": "テスト済みの依存関係セットが本番環境に届き、結果を再現できます。",
+          "explain": "ソースコミットが変わらなくてもパッケージ解決が変化したため、テスト環境とデプロイ環境が異なります。",
           "next": "verify"
         },
         {
-          "label": "最新providerでテストを再実行し、DAG fileを手動コピーしてdeployする。",
+          "label": "最新のプロバイダーでテストを再実行し、DAGファイルを手動コピーしてデプロイする。",
           "verdict": "avoid",
-          "outcome": "テストからproductionへの昇格中にenvironmentが変わる可能性が残ります。",
-          "explain": "fileの手動コピーでは、テスト済みdependency buildも、gateを通したpromotion記録も保持できません。"
+          "outcome": "テストから本番環境への昇格中に環境が変わる可能性が残ります。",
+          "explain": "ファイルの手動コピーでは、テスト済み依存関係 ビルドも、ゲートを通した昇格記録も保持できません。"
         }
       ]
     },
     "verify": {
-      "prompt": "versionを固定して再buildした後、どの証拠をpromotionのgateにすべきですか？",
+      "prompt": "バージョンを固定して再ビルドした後、どの証拠を昇格のゲートにすべきですか？",
       "choices": [
         {
-          "label": "固定済みbuildでimport、contract、scheduleをチェックし、そのbuildを昇格してversionを記録する。",
+          "label": "固定済みビルドでインポート、コントラクト、スケジュールをチェックし、そのビルドを昇格してバージョンを記録する。",
           "verdict": "best",
-          "outcome": "昇格するartifactに、テスト結果とenvironment identityが記録されます。",
-          "explain": "CI checkでDAGの動作を確認し、buildを記録することでproduction実行をテスト済みdependencyに結び付けます。"
+          "outcome": "昇格する成果物に、テスト結果と環境 識別子が記録されます。",
+          "explain": "CI 確認でDAGの動作を確認し、ビルドを記録することで本番環境実行をテスト済み依存関係に結び付けます。"
         },
         {
-          "label": "source commitが一致したら昇格し、再びtaskが抜けた場合に調査する。",
+          "label": "ソースコミットが一致したら昇格し、再びタスクが抜けた場合に調査する。",
           "verdict": "avoid",
-          "outcome": "commitが同じでも、異なるprovider packageで実行される可能性があります。",
-          "explain": "source revisionだけでは、解決済みexecution environmentを識別できず、scheduleの動作も証明できません。"
+          "outcome": "コミットが同じでも、異なるプロバイダーパッケージで実行される可能性があります。",
+          "explain": "ソースリビジョンだけでは、解決済み実行環境を識別できず、スケジュールの動作も証明できません。"
         }
       ]
     }

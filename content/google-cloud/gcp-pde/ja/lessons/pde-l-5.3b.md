@@ -89,8 +89,8 @@ ORDER BY tb_billed DESC
 ティアのない帰属は平坦な期待を招き、帰属のないティアは論争を招きます。両方を構造と一緒にシップしてください。
 
 
-:::predict 月次project billのBigQuery bytesの28%にowner labelがありません。また、1つのshared service accountが3部門のjobを実行しています。chargeback導入前に、どの証拠を整えるべきですか？
-shared accountのjobを各部門に対応付け、labelとbilling exportで信頼できるowner dimensionを確立して、cost attributionを修正します。所有者不明のbytesに基づくchargebackは恣意的になります。帰属の問題を修正する間、欠落を開示したうえでproject単位のshowbackを継続できます。
+:::predict 月次プロジェクト請求のBigQuery処理バイト数の28%に所有者ラベルがありません。また、1つの共有サービスアカウントが3部門のジョブを実行しています。部門別請求を導入する前に、どの証拠を整えるべきですか？
+共有アカウントのジョブを各部門に対応付け、ラベルと請求エクスポートで信頼できる所有者ディメンションを確立して、コスト帰属を修正します。所有者不明のバイト数に基づく部門別請求は恣意的になります。帰属の問題を修正する間、欠落を開示したうえでプロジェクト単位の費用の可視化を継続できます。
 :::
 
 :::warning よくある落とし穴
