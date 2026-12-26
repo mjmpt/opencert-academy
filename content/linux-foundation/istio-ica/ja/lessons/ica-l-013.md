@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-013
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-3
+lang: ja
 title: DestinationRule のサブセットでサービスのトラフィックを制御する
 summary: サービス全体およびバージョン固有の宛先ポリシーを定義し、サブセットをルーティングルールに接続します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/destination-rule/
+  title: DestinationRule reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - outlier detection
+- url: https://istio.io/latest/docs/concepts/traffic-management/
+  title: Traffic management concepts (Istio)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+  - routing rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域のオンライン小売業者は、Kubernetes で `catalog` サービスを運用しています。安定版ビルドと並行して新しいビルドがデプロイされ、リリースチームは少人数の社内テストグループ向けのルートを設定したいと考えています。また、チームにはサービス全体に適用する負荷分散ポリシーと、候補バージョン用の個別の接続制限も必要です。ルートと宛先ポリシーでは、サービス名とサブセット名を一致させる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -110,21 +134,71 @@ spec:
 
 最初に制限値を引き上げないでください。制限値の変更で症状が隠れても、ルートが誤ったサブセットを指したままになる可能性があります。同様に、`kubectl apply` が成功したとしても、Kubernetes がオブジェクトを受け付けたことしか確認できません。ルートがそのオブジェクトを選択すること、エンドポイントのラベルが一致すること、プロキシが意図した設定を受信したことの証明にはなりません。
 
-## よくある落とし穴
+:::predict catalog DestinationRule には version: candidate ラベルの subset candidate と40接続の上限があります。Ready な candidate Pod にそのラベルが付いていますが、preview リクエストは stable エンドポイントを使い、プロキシには candidate クラスターがありません。次の修正を決めるため何を確認しますか？
+VirtualService と DestinationRule のホスト名および subset 名が一致すること、DestinationRule が呼び出し元の名前空間から見えること、プロキシに candidate クラスターが配信されていることを確認します。これらの証拠で、ルート参照またはポリシー可視性の問題かを切り分けます。接続上限はクラスターが存在しない原因ではありません。
+:::
 
+```oca-lab
+{
+  "id": "ica-l-013-decision-lab",
+  "title": "サービス変更を追跡して検証する",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "candidate Pod は準備完了で正しいラベルが付いていますが、プレビュートラフィックは stable を使い、プロキシには candidate クラスターがありません。まず何を比較しますか？",
+      "choices": [
+        {
+          "label": "VirtualService のホスト名とサブセットを DestinationRule のホスト名とサブセットと比較し、可視性も確認する。",
+          "verdict": "best",
+          "next": "second",
+          "outcome": "ルートの参照先とサブセットを照合できます。",
+          "explain": "ラベルだけではサブセットは選択されません。ルート名とポリシーの可視性が正しく解決される必要があります。"
+        },
+        {
+          "label": "candidate の接続上限を引き上げる。",
+          "verdict": "avoid",
+          "outcome": "見つからないサブセットは利用できないままです。",
+          "explain": "容量上限を変更しても、存在しないクラスターは作成されません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "名前は一致していますが、呼び出し元の名前空間からルールが見えません。次に何をしますか？",
+      "choices": [
+        {
+          "label": "レプリカを追加し、可視性も変わると考える。",
+          "verdict": "avoid",
+          "outcome": "レプリカを増やしても同じ可視性の問題が残ります。",
+          "explain": "レプリカ数を変えても、名前空間の可視性は変わりません。"
+        },
+        {
+          "label": "ポリシーに従って配置またはエクスポートの可視性を調整し、設定を反映した後、プロキシのクラスターと応答を確認する。",
+          "verdict": "best",
+          "outcome": "対象の呼び出し元がサブセットを解決できます。",
+          "explain": "可視性によってポリシーの解決が決まります。再反映後に設定が届いたことを確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **サブセットをトラフィック分割として扱う。** VirtualService でルーティングを定義し、そこで名前付きサブセットを参照します。
 - **誤った名前空間から短縮ホスト名を使用する。** 名前空間の解決が曖昧になる可能性がある場合は、完全修飾サービスホスト名を使用します。
 - **準備完了状態の Pod にないラベルを定義する。** ポリシーフィールドを診断する前に、実際のエンドポイントラベルと準備状態を確認します。
 - **宛先ポリシーがルートを選択すると考える。** DestinationRule は、ルートが宛先を選択した後の動作を制御します。
 - **ポート上書きがすべての親フィールドをマージすると想定する。** 文書化された上書きの意味を確認し、必要なポート設定を明示します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - VirtualService でのリクエストルーティングと、DestinationRule での宛先ポリシーを区別する。
 - サブセット名とラベルセレクターが、バージョン固有のエンドポイントをどのように記述するかを理解する。
 - サブセット固有のポリシーを適用するには、ルートでサブセットを明示的に参照する必要があると認識する。
 - ポリシーが確認できない場合に、ホスト名の名前空間解決とルールの可視性を評価する。
 - サービスレベル、サブセットレベル、ポートレベルのトラフィックポリシーを比較する。
+:::
 
 ## まとめ
 

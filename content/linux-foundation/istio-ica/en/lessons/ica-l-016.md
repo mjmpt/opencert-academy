@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll provider is releasing a replacement calculation service ahead of a monthly close. The team first wants employee requests from an internal test group to reach the candidate, then plans a small general canary after validation. A broad catch-all route was added during a prior release and now appears before the test route. The change owner must reason about route order and weights so that the special test traffic does not silently bypass its intended destination.
+:::
 
 ## What you need to know
 
@@ -114,21 +114,72 @@ For each promotion, change one planned stage, review the diff, and observe the s
 | One destination in selected route | All selected traffic has one destination | No percentage split is needed |
 | Multiple weighted destinations | Selected traffic is divided proportionally | Shares are calculated within that rule |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "istio-ica-016-route-scope",
+  "type": "branch",
+  "title": "Validate a canary route match",
+  "prompt": "A change ticket reports zero canary traffic. Use the request and route evidence to decide what to verify before shifting weights.",
+  "start": "match",
+  "nodes": {
+    "match": {
+      "prompt": "Canary traffic is zero despite a nonzero weight. Only requests with the pilot header should qualify. What do you check first?",
+      "choices": [
+        {
+          "label": "Confirm host and gateway, then inspect received headers and effective ordered routes.",
+          "verdict": "best",
+          "outcome": "You identify the route that actually handled the request.",
+          "explain": "Check the host and gateway binding, then compare the header observed by the proxy with the effective route order. This distinguishes a request mismatch from a weight problem.",
+          "next": "weights"
+        },
+        {
+          "label": "Increase the canary destination weight immediately.",
+          "verdict": "avoid",
+          "outcome": "More users could reach the canary without resolving the mismatch.",
+          "explain": "A larger weight applies only after route selection. It cannot make a request satisfy a missing header match."
+        }
+      ]
+    },
+    "weights": {
+      "prompt": "The marked request now matches the canary route, but the proxy reports no healthy upstream. What next?",
+      "choices": [
+        {
+          "label": "Remove the header match and send all traffic to the named subset.",
+          "verdict": "avoid",
+          "outcome": "Other users may now reach the same empty subset.",
+          "explain": "Removing the match widens exposure and does not populate an empty subset. Keep the cohort constraint while correcting endpoint selection."
+        },
+        {
+          "label": "Check subset labels against canary workload labels and confirm ready endpoints.",
+          "verdict": "best",
+          "outcome": "You can distinguish a label mismatch from a readiness failure.",
+          "explain": "The route is selected, so inspect whether the named subset has ready endpoints and whether its labels match the canary pods."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Putting a catch-all first.** Earlier matching rules take precedence. Put narrower rules before a broad fallback and inspect the whole ordered list.
 - **Assuming the canary weight is global.** Weights belong to a route's destination list. Calculate the proportions only among destinations in the selected rule.
 - **Using a caller-controlled header as authorization.** A match chooses routing behavior but does not authenticate the caller. Protect sensitive test access separately.
 - **Promoting based on configuration alone.** A manifest does not prove proxies received it or that traffic reached the candidate. Check route state and version-specific telemetry.
 - **Expecting a route rollback to undo writes.** Returning new traffic to stable does not reverse data mutations or schema changes. Include compatibility in release planning.
+:::
 
-## Exam focus
+:::predict A route has an exact header match for x-release: canary before a catch-all route. The canary receives no requests, while header-free requests still reach stable. What evidence should you inspect before changing route weights?
+Inspect the actual request headers at the proxy, the VirtualService host and gateway binding, and the deployed route order. The stable result for header-free traffic is expected under the catch-all and does not prove the canary route is broken. A missing or differently cased header, a host mismatch, or a request entering another gateway can explain zero canary traffic. Change weights only after a matching request is observed.
+:::
 
+:::exam-lens Exam focus
 - Determine which ordered HTTP route matches a request.
 - Distinguish route matching conditions from weighted destination selection.
 - Calculate traffic proportions within one selected route.
 - Explain how targeted testing and a general canary can coexist.
 - Choose verification evidence after promotion or rollback.
+:::
 
 ## Summary
 

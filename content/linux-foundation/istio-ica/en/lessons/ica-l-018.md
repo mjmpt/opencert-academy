@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company is moving its dispatch API into Kubernetes, but a warehouse scheduler must remain on two managed virtual machines for another quarter. The scheduler needs to call the API by the same service identity as other clients, and an audit requires outbound calls from the mesh to a tax provider to use a known egress point. The team must represent the VM endpoints accurately without confusing service discovery with the gateway path.
+:::
 
 ## What you need to know
 
@@ -123,20 +123,71 @@ For the tax provider, first register its DNS hostname as a separate external ser
 
 During migration, preserve a clear ownership boundary. The platform team can own the service entry and route, while the VM team owns endpoint changes and service health. A change to a VM address should update the workload entry before traffic is shifted. If the API migrates fully to Kubernetes, remove the external endpoint records only after clients resolve the intended service and tests confirm the new endpoints. This staged approach avoids having a stale VM compete with healthy pods or deleting endpoint data while a dependent client still uses it.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "istio-ica-018-vm-visibility",
+  "type": "branch",
+  "title": "Trace VM endpoint visibility",
+  "prompt": "A legacy VM works for one mesh namespace but not another. Follow the evidence to locate the scope boundary.",
+  "start": "caller",
+  "nodes": {
+    "caller": {
+      "prompt": "Only one namespace fails to reach the VM. Another still receives HTTP 200. Which comparison isolates the difference?",
+      "choices": [
+        {
+          "label": "Restart the VM because any mesh connection failure means the process is down.",
+          "verdict": "avoid",
+          "outcome": "The healthy caller loses service during the restart.",
+          "explain": "Restarting a VM that already serves another namespace can interrupt a healthy service while leaving the failing caller scope unchanged."
+        },
+        {
+          "label": "Compare effective ServiceEntry visibility and the failing proxy endpoint list.",
+          "verdict": "best",
+          "outcome": "You establish whether the caller can discover the VM.",
+          "explain": "Namespace-specific success points to scope or selection. Compare the failing proxy endpoint list with the ServiceEntry export and visibility settings.",
+          "next": "scope"
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The VM is absent from the failing proxy. The ServiceEntry is exported only to the working namespace. Both callers are approved. What should change?",
+      "choices": [
+        {
+          "label": "Adjust export or registration scope narrowly, then verify the failing proxy endpoint list.",
+          "verdict": "best",
+          "outcome": "The second caller can discover the approved service.",
+          "explain": "The endpoint absence and namespace restriction identify visibility as the issue. Grant only the required scope and confirm endpoint discovery."
+        },
+        {
+          "label": "Replace the VM address and export every service to all namespaces.",
+          "verdict": "avoid",
+          "outcome": "Unrelated services become visible across the mesh.",
+          "explain": "Changing the address is unsupported by the evidence, and exporting every service is broader than necessary. Preserve the known endpoint."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Assuming a VM endpoint is discovered from Kubernetes.** Register it explicitly or use the documented integration that owns its discovery.
 - **Writing a selector that matches no workload labels.** Compare labels literally and inspect proxy endpoints after applying.
 - **Treating an accepted manifest as an online service.** Test the VM listener and network path from a real mesh client.
 - **Believing an egress gateway is selected automatically.** Add and verify route configuration for the required host.
 - **Allowing direct egress when policy requires centralization.** Pair route configuration with network controls that make bypass impossible.
+:::
 
-## Exam focus
+:::predict A VM service appears in endpoint inventory, but calls from one namespace fail while another namespace succeeds. The VM health check is green. Which evidence should guide the first correction?
+Compare the ServiceEntry and WorkloadEntry visibility, namespace export settings, selectors, and the failing caller’s effective route and endpoint list. A green VM health check argues against a general process outage, and success from another namespace points toward scope or selection differences. Do not change the VM address until you establish that the failing proxy has the intended endpoint and can reach it.
+:::
 
+:::exam-lens Exam focus
 - Use `WorkloadEntry` for a concrete VM or other non-Kubernetes endpoint.
 - Combine workload endpoint data with a service identity that clients address.
 - Distinguish external host registration from routing through an egress gateway.
 - Verify endpoint selection, reachability, and gateway path as separate checks.
+:::
 
 ## Summary
 

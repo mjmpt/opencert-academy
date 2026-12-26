@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A claims platform in a regional insurer calls a vendor-hosted fraud scoring API at `risk.example.net`. The call works from a developer laptop but times out from a meshed production namespace after a mesh policy change. The platform team needs a stable service name that mesh routing and telemetry can recognize, while keeping the vendor endpoint outside Kubernetes.
+:::
 
 ## What you need to know
 
@@ -101,20 +101,24 @@ The team should avoid using a raw IP when the vendor publishes a DNS endpoint th
 
 For tighter egress, the security team may require all vendor traffic to traverse a dedicated egress gateway. That is a separate design: install or select the gateway, define routing to it, and confirm the gateway's outbound network path. A service entry names the external destination; gateway routing selects the path. Validate both with a test request and evidence from gateway telemetry. Do not claim that a service entry alone creates an egress allowlist.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a service entry as a firewall rule.** It registers service identity. Check Kubernetes network policy, cloud firewall, and external routing separately.
 - **Assuming unknown hosts are always blocked.** Inspect the mesh outbound traffic policy and data plane mode.
 - **Using an IP that changes behind a vendor hostname.** Prefer DNS resolution for a dynamic public endpoint and verify proxy resolution behavior.
 - **Creating a workload entry for a SaaS service.** Use explicit workload endpoints for actual external instances such as VMs, not as a generic external-service requirement.
 - **Testing only from outside the mesh.** Run a controlled test from the affected workload because capture and proxy configuration alter the path.
+:::
 
-## Exam focus
+:::predict A registered SaaS hostname resolves from a workstation but requests from an in-mesh workload fail, and proxy telemetry shows no upstream connection attempt. Is the vendor endpoint necessarily unavailable?
+No. First verify the ServiceEntry host, resolution mode, ports, export scope, and the calling workload’s sidecar visibility. Workstation DNS success does not establish that the mesh has a registry entry or that the proxy can resolve and route the destination. If the registry and outbound policy are correct, then compare proxy DNS and connection evidence with a controlled request before assigning the fault to the SaaS provider.
+:::
 
+:::exam-lens Exam focus
 - Decide when an external host needs a `ServiceEntry` to become a known mesh service.
 - Distinguish a DNS-backed external service from a specific non-Kubernetes workload endpoint.
 - Separate registry configuration from DNS, network reachability, and firewall controls.
 - Recognize that gateway routing is additional configuration when centralized egress is required.
+:::
 
 ## Summary
 

@@ -1,14 +1,45 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-003
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-2
+lang: zh-hans
 title: 为工作负载组选择数据平面
 summary: 根据工作负载行为、功能需求、发布边界和运维职责比较 sidecar 与 ambient 数据平面。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/overview/dataplane-modes/
+  title: Istio data plane modes
+  checked: '2026-12-13'
+  expect:
+  - sidecar mode
+  - ambient mode
+- url: https://istio.io/latest/docs/ambient/overview/
+  title: Ambient mode overview
+  checked: '2026-12-13'
+  expect:
+  - At the base, the ztunnel secure overlay
+  - Waypoint proxies run outside of application pods
+- url: https://istio.io/latest/docs/ambient/usage/add-workloads/
+  title: Add workloads to the mesh
+  checked: '2026-12-13'
+  expect:
+  - there is no need to restart applications
+  - istio.io/dataplane-mode=ambient
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商运行着数百个小型 Kubernetes 服务，希望在不更改每个应用部署的情况下启用网格加密。少数结账服务还依赖 HTTP 路由规则和请求级授权。平台团队必须选择一个支持这两组服务的数据平面，同时确保发布可以回退。
+:::
 
 ## 需要了解的内容
 
@@ -66,22 +97,26 @@ kubectl get pods -n catalog
 
 在评审期间，变更请求应列明目标命名空间、所选模式、所需的 Layer 7 功能、策略测试、健康信号和回滚触发条件。这样可以审计决策，也能揭示常见的隐性依赖：团队可能会说自己需要“网格”，但实际需求却是特定的 HTTP 策略或扩展。明确这项需求可以避免资源配置过多和迁移失败。
 
-## 常见问题
-
+:::warning 常见问题
 - 因为 ambient 可以移除每个 Pod 的代理就选择它，随后却假设无需 waypoint 即可使用 HTTP 路由。在启用网格前，应将每项所需功能映射到对应的数据平面组件。
 - 将 ztunnel 视为所有 Envoy 功能的替代品。ztunnel 处理 Layer 3 和 Layer 4 职责，不负责应用 HTTP 终止或标头解析。
 - 为命名空间启用加入网格后跳过验证。应用标签后，应确认实际流量路径和工作负载运行状况。
 - 认为安装了 Istio 控制平面就代表每个 Pod 都已加入网格。加入网格状态以及注入或 ambient 标签决定哪些工作负载参与其中。
 - 在一次变更中迁移所有服务。从低风险组开始，测试策略和遥测，并在回滚路径明确后再逐步扩大范围。
 - 只根据代理数量比较模式。在设计评审中，还应考虑 CNI 流量重定向、节点代理、可选 waypoint、资源请求和运维职责。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 sidecar 模式中每个 Pod 的 Envoy 部署方式与 ambient 的节点代理模型。
 - 将 ztunnel 与安全的 Layer 4 流量处理相关联，将 waypoint 与 Layer 7 能力相关联。
 - 认识到在支持 ambient 模式的网格中，sidecar 和 ambient 工作负载可以共存。
 - 根据具体的应用需求和运维约束选择模式，而不是笼统地认为某种模式总是更好。
 - 在安装决策中纳入加入网格、组件运行状况、策略行为和回滚计划。
+:::
+
+:::predict 已加入 ambient 模式的命名空间，其服务连接加密正常，但需求要求基于 HTTP header 的授权。团队提议立即将命名空间标签改为 sidecar 模式。下一步设计应依据哪些证据？
+先确认需求确实属于 Layer 7，并明确工作负载范围；然后评估为该范围配置 ambient waypoint，或根据当前版本支持的功能规划 sidecar 迁移。ztunnel 提供 Layer 4 安全覆盖，无法检查 HTTP header。Layer 4 已正常工作，并不能满足独立的 HTTP 策略需求。
+:::
 
 ## 总结
 

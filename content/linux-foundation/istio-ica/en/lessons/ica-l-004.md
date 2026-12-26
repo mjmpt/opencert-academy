@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company is enabling ambient mode for a new staging cluster before a production rollout. The change ticket requires an installation sequence, an explicit workload enrollment step, and evidence that traffic is being handled by the intended data plane. The operator must also preserve a safe removal path because the staging cluster hosts integration tests.
+:::
 
 ## What you need to know
 
@@ -119,22 +119,73 @@ If the test fails, the team checks the namespace label, the workload's pod state
 
 For cleanup, the operator removes the namespace or pod enrollment labels using the documented process, verifies application connectivity, and only then considers removing ambient charts. The platform team retains the CRDs unless its change explicitly includes their removal and all dependent resources are understood. Chart uninstall alone does not remove CRDs by design. This distinction prevents a cleanup task from unexpectedly deleting API definitions used by other teams.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Installing charts in an arbitrary order. Install base before other components and follow the documented dependency sequence.
 - Assuming installation enrolls every application. Ambient support and workload enrollment are separate operations.
 - Declaring success from Helm status alone. Check pods, node coverage, workload readiness, and real service traffic.
 - Installing a waypoint for every workload. Add one when Layer 7 requirements need it; ztunnel covers the baseline Layer 4 overlay.
 - Removing CNI or ztunnel while workloads remain enrolled. Unenroll workloads and verify their traffic path first.
 - Deleting Istio CRDs during routine chart removal. Helm chart deletion does not remove them automatically, and their removal can affect custom resources.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the roles of base, istiod, CNI, ztunnel, and optional waypoint components.
 - Recognize the documented ambient Helm sequence and that base components are installed first.
 - Separate cluster capability installation from namespace or pod enrollment.
 - Verify control plane, node data plane, and workload traffic before expanding rollout scope.
 - Apply safe cleanup ordering so redirection dependencies do not disappear beneath enrolled workloads.
+:::
+
+```oca-lab
+{
+  "id": "ica-l-004-ambient-enrollment-branch",
+  "type": "branch",
+  "title": "Validate ambient installation and enrollment",
+  "prompt": "Use the recorded release, namespace, and readiness evidence to choose the next controlled administration step.",
+  "start": "ready",
+  "nodes": {
+    "ready": {
+      "prompt": "Helm reports the ambient component releases deployed, but the ztunnel DaemonSet has one unavailable pod on a node hosting the pilot. Should the operator enroll the production namespace?",
+      "choices": [
+        {
+          "label": "Enroll production and rely on the remaining ztunnel pods to cover the node.",
+          "verdict": "avoid",
+          "outcome": "Enrollment would expand before node coverage is healthy",
+          "explain": "Ambient readiness must be checked across the nodes relevant to the workload. Resolve the unavailable pod and inspect its events before expanding the change."
+        },
+        {
+          "label": "Hold enrollment, inspect the affected pod and node events, and verify ztunnel readiness across the pilot nodes.",
+          "verdict": "best",
+          "outcome": "The data plane is checked before workloads enter it",
+          "explain": "A release-level deployed status can coexist with a node-level problem. Establish healthy ztunnel coverage before enrolling workloads.",
+          "next": "enroll"
+        }
+      ]
+    },
+    "enroll": {
+      "prompt": "The pilot nodes are healthy. A namespace has no `istio.io/dataplane-mode=ambient` label, and its application needs only Layer 4 connectivity. What is the next safe action?",
+      "choices": [
+        {
+          "label": "Apply the documented ambient enrollment label to the pilot namespace and verify a representative workload’s traffic path.",
+          "verdict": "best",
+          "outcome": "Enrollment is explicit and validated at workload level",
+          "explain": "The label opts the namespace into ambient mode. Validate actual workload behavior after enrollment; node proxy readiness alone does not prove that the namespace joined."
+        },
+        {
+          "label": "Install a waypoint first because every ambient workload requires one for basic connectivity.",
+          "verdict": "avoid",
+          "outcome": "An optional Layer 7 component is treated as mandatory",
+          "explain": "Ambient workloads can use the Layer 4 secure overlay without a waypoint. Add a waypoint when Layer 7 features are required by the workload."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict After ambient installation, the ztunnel DaemonSet is ready on every node, but a test namespace has no ambient enrollment label and its traffic does not appear in mesh observations. Is this evidence of a failed ztunnel installation?
+No. The DaemonSet readiness proves the node proxy is present, while the missing namespace enrollment explains why the workload is outside ambient mode. Check the namespace and pod state, apply the documented ambient enrollment label to the intended namespace, and verify a representative workload’s traffic and proxy path. Add a waypoint only if the workload requires Layer 7 behavior.
+:::
 
 ## Summary
 

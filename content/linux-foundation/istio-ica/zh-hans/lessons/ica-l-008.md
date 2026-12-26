@@ -1,14 +1,41 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-008
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-4
+lang: zh-hans
 title: 运行并验证 Istio 升级，并设置回滚关卡
 summary: 准备受控升级，比较原地升级与带版本修订的发布决策，并在移除旧控制平面前验证恢复情况。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/setup/upgrade/
+  title: Upgrade Istio
+  checked: '2026-12-13'
+  expect:
+  - Upgrade, downgrade, and manage Istio across multiple control plane revisions
+  - Upgrading across more than two minor versions
+  - Upgrade or downgrade Istio in place
+- url: https://istio.io/latest/docs/setup/install/helm/
+  title: Install Istio with Helm
+  checked: '2026-12-13'
+  expect:
+  - helm install <release> <chart> --namespace <namespace>
+  - helm upgrade workflow
+  - helm status istiod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗软件运营商管理着独立的生产集群和灾难恢复集群。生产网格使用 Helm 安装，变更委员会要求团队在关闭维护工单前提供发布已健康运行的证据。此前一次升级遗留了旧网关，因此当前计划必须涵盖所有权、验证、回滚和清理。
+:::
 
 ## 需要了解的内容
 
@@ -71,22 +98,26 @@ kubectl get deployments,pods -n istio-system
 
 所有工作负载组通过检查后，变更负责人会等待约定的观察期结束。关闭变更前，他们会检查命名空间中是否留有过期的修订版本标签，检查 Helm 发布中是否存在非预期组件或孤立组件，并确认网关仍在提供预期端点。只有按照对应升级路径的清理步骤，才能移除旧控制平面或发布。工单会记录最终版本、验证结果、例外情况，以及批准清理的人员。
 
-## 常见问题
+:::predict 金丝雀升级后，Helm 报告新的 istiod 发布已部署且 Pod 为 Ready，但测试命名空间中的代理仍连接到旧修订版本，网关请求也仅间歇性成功。移除旧控制平面前必须通过哪些证据？
+保留旧修订版本。确认测试命名空间已关联到预期的新修订版本，按文档流程要求重启或重新连接工作负载，验证代理连接状态，并在整个观察期内重复基线中的相同应用和网关检查。Helm 状态和 Pod 就绪状态只能证明控制平面发布健康，不能证明数据平面已采用新版本或用户流量正确。只有工作负载关卡和回滚窗口都通过后，才能移除旧修订版本。
+:::
 
+:::warning 常见问题
 - **只用 Helm 状态判断是否成功。** Helm 只报告发布状态，因此还应检查代理、网关和应用。
 - **遗漏之前提供的 Helm 值。** 重用经过审核的值，并确认 chart 名称、发布名称和命名空间。
 - **混淆 Helm 修订编号与 Istio 修订版本。** 前者是发布历史概念，后者用于标识控制平面修订版本。
 - **把渲染后的 YAML 当作由 Helm 应用的内容。** 渲染和直接使用 `kubectl` 应用存在操作顺序和清理方面的注意事项。
 - **清理时未检查依赖项就删除 CRD。** 自定义资源可能会随其类型一同被删除，因此应先清点资源，再遵循专门的卸载指南。
 - **未设置独立关卡就同时变更网格和应用。** 在实际可行时分开进行变更，以便判断故障原因并明确恢复方式。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据安装方式和源版本到目标版本的升级路径，选择相应的升级流程。
 - 说明为什么金丝雀升级会保留旧控制平面，同时评估选定的工作负载。
 - 区分 Helm chart 生命周期中的修订版本与 Istio 控制平面修订版本标识。
 - 在清理前验证控制平面健康状态以及数据平面和应用行为。
 - 保留针对具体发行版的回滚路径，避免过早删除旧资源。
+:::
 
 ## 总结
 

@@ -1,14 +1,37 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-027
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-troubleshooting-2
+lang: zh-hans
 title: 追踪控制平面配置从源头到代理的过程
 summary: 诊断 Istiod 是否健康、是否接受了网格资源，以及代理是否收到了预期配置。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze (Istio)
+  checked: '2026-12-13'
+  expect:
+  - istioctl analyze
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod (Istio)
+  checked: '2026-12-13'
+  expect:
+  - SYNCED
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性支付公司报告，生产环境的请求中缺少一条新的 `VirtualService` 规则。Kubernetes 资源确实存在，但变更窗口结束后，仍有一个副本将流量路由到之前的子集。平台运维人员必须确定清单是否无效、Istiod 是否尚未分发更新，或者受影响的代理是否存在单独的连接问题。
+:::
 
 ## 需要了解的内容
 
@@ -67,20 +90,72 @@ istioctl analyze ./manifests/shop-routing.yaml
 | Istiod Pod 就绪状态和日志 | 控制平面进程是否就绪，以及它报告了什么？ | 每个数据平面代理都接受了特定更新 |
 | Kubernetes 对象检查 | API 中存储了哪些预期资源？ | Istiod 已转换并分发这些资源 |
 
-## 常见误区
+```oca-lab
+{
+  "id": "ica-l-027-proxy-sync-branch",
+  "type": "branch",
+  "title": "安全追踪过期代理",
+  "prompt": "根据已保存的代次和代理证据，定位控制平面的配置分发问题。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "代次 18 已存储，分析未发现问题，两个代理在 v2 上处于 SYNCED 状态，一个代理在 v1 上处于 STALE 状态。",
+      "choices": [
+        {
+          "label": "将 VirtualService 改回 v1，让所有副本看起来一致。",
+          "verdict": "avoid",
+          "outcome": "两个已同步的代理也会失去目标路由。",
+          "explain": "回退共享路由会掩盖单个代理的同步问题。先比较连接状态与实际配置。"
+        },
+        {
+          "label": "保存状态详情，并将过期 Pod 的路由和控制平面连接证据与一个已同步的同级代理进行比较。",
+          "verdict": "best",
+          "outcome": "差异已定位到一个代理。",
+          "explain": "为了适应一个过期实例而更改预期路由，会推翻对健康同级代理已审核的意图。与同级代理比较可以在保留已批准资源的同时检查分发情况。",
+          "next": "recheck"
+        }
+      ]
+    },
+    "recheck": {
+      "prompt": "过期 Pod 重新连接，现在显示 v2。需要做什么才能结束事件？",
+      "choices": [
+        {
+          "label": "在该 Pod 上重新运行 proxy-status 和 proxy-config，发送受控请求，并附上带时间戳的前后证据。",
+          "verdict": "best",
+          "outcome": "受影响代理已收敛，请求路径也已验证。",
+          "explain": "现已验证具体代理和请求。没有共享控制平面故障的证据时，重启整个网格只会扩大影响。"
+        },
+        {
+          "label": "重启每个 Istiod Pod，以证明控制平面健康。",
+          "verdict": "avoid",
+          "outcome": "所有代理都需要进行不必要的重连。",
+          "explain": "受影响的 Pod 已重新连接。采取更大范围的措施前，先发送请求验证其 v2 路由。"
+        }
+      ]
+    }
+  },
+  "trademark": "Istio 是 Linux Foundation 的商标。OpenCert Academy 与 Linux Foundation 无关联，也未获其认可。"
+}
+```
 
+:::warning 常见误区
 - **将已存储的资源视为已生效的配置。** 应用资源后，确认分析结果和代理同步状态。
 - **未收集证据就重启 Istiod。** 先收集状态和日志，确保原始故障仍可诊断。
 - **将 `SYNCED` 视为路由正确的证明。** 还要检查选定的主机、网关和生成的代理路由。
 - **对不完整的资源包运行仅本地分析。** 加入被引用的资源，或针对在线集群进行分析。
 - **使用来自无关版本的客户端。** 记录版本，并使用适合该发行版本的诊断二进制文件。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 Kubernetes 中的预期资源与分发给代理的配置。
 - 对已知配置验证问题，选择 `istioctl analyze`。
 - 使用 `istioctl proxy-status` 定位代理同步问题。
 - 结合受影响的命名空间和变更时间，关联 Istiod 健康状态与日志。
+:::
+
+:::predict Generation 18 已存储，实时 istioctl analyze 没有报告问题。两个 shop 代理处于 SYNCED 状态并路由到子集 v2。代理 shop/reviews-6c8d9f-7m2kq 处于 STALE 状态，仍路由到 v1；其他副本正常提供请求。证据支持哪个故障阶段？编辑 VirtualService 或重启 Istiod 前应比较什么？
+证据指向单个过期代理的配置分发或确认阶段，而非普遍的验证失败。已存储的 generation 和干净的分析结果确立了期望状态及已知检查结果，而旧的已安装路由表明数据平面存在差异。比较该 Pod 的身份、代理状态详情、其路由与健康对等代理的差异，以及控制平面连接和 Istiod 日志。保留时间戳。在隔离的分发原因查明前，不要更改有效路由，也不要重启所有 Istiod 副本。
+:::
 
 ## 总结
 

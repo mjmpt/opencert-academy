@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network has approved a service mesh for a staging cluster. The platform ticket names the cluster, release, profile, and one required mesh setting. A previous change installed a test profile into the wrong context, so the change manager now requires the operator to prove the target and inspect the rendered configuration before touching the API server.
+:::
 
 ## What you need to know
 
@@ -120,22 +120,26 @@ istioctl install --set profile=demo
 
 This compact form is useful when exploring the profile. It is not a substitute for saving production choices in the reviewed file. For a review-only rendering path, `istioctl manifest generate` can produce Kubernetes YAML, but the operator must plan namespace creation and lifecycle handling separately. The command should not be confused with the direct installer.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Trusting a context name without checking the endpoint.** Confirm the active context and cluster identity against the change record before a write.
 - **Choosing demo for a production cluster.** Match the selected profile to the architecture and avoid adding evaluation components without a requirement.
 - **Mixing an `istioctl` binary and external charts from different releases.** Use the release-matched artifacts and verify the client version.
 - **Putting many settings in an undocumented command line.** Use a reviewed file so the change can be repeated and audited.
 - **Treating generated manifests like a direct installation.** Plan validation, ordering, namespace, and pruning behavior when using offline rendering.
 - **Stopping at a successful installer message.** Check control-plane resources and readiness before closing the change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify that `istioctl install` targets the cluster selected by Kubernetes configuration.
 - Distinguish the default, demo, and minimal profiles by intended use.
 - Choose a configuration file for a repeatable, reviewable installation.
 - Recognize that manifest generation is a separate, offline workflow with additional lifecycle responsibilities.
 - Verify the control plane after installation rather than relying only on command completion.
+:::
+
+:::predict The ticket says staging, but `kubectl config current-context` prints `prod-west`; `cluster-info` also shows the production API endpoint. The saved Istio configuration and profile have passed review. What must the operator do before rendering or installing?
+Stop before any cluster-changing command, select the approved staging context, and verify its identity with the team’s trusted cluster inventory. Then render and inspect the reviewed configuration using the pinned Istio release. A valid configuration does not neutralize a wrong destination, and a context name alone is not sufficient proof.
+:::
 
 ## Summary
 

@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer is preparing a new checkout service before a seasonal release. The service calls an inventory API, and a short inventory slowdown currently causes checkout requests to wait until their clients time out. The reliability team wants to measure the effect of a controlled delay and an upstream error on a test cohort before approving a fallback design.
+:::
 
 ## What you need to know
 
@@ -119,21 +119,25 @@ For an error exercise, replace the `fault` block with an abort. Do not retain bo
 
 The team captures the deployed object and test timestamps. It verifies the client-side status and proxy telemetry, and checks whether retries occurred. Next it removes the fault block or deletes the test resource, then repeats the baseline request. Finally, it verifies that the test header does not enter ordinary application traffic through a public gateway or shared client path.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Matching every request.** Add a distinctive test header or other narrow criterion and verify an unmatched request.
 - **Treating a percentage as an exact count.** Use an adequate sample and interpret it statistically.
 - **Blaming the upstream for an injected abort.** Inspect the active route configuration and proxy observations first.
 - **Ignoring retries.** A retry policy can multiply requests during a failure experiment. Bound rate and duration.
 - **Leaving the rule deployed.** Give the test an owner and remove or disable the fault after collecting evidence.
 - **Claiming broad resilience from one fault.** A delay or HTTP abort does not model every network or process failure.
+:::
 
-## Exam focus
+:::predict A test header matches the fault route, and sampled requests receive injected 503 responses while header-free requests remain normal. Checkout logs show retries doubled inventory calls. What should the test owner change before extending the window?
+Keep the cohort narrow and shorten or stop the experiment while setting a bounded retry and request budget for the test. The contrasting matched and unmatched results support that the fault scope is working, and the doubled calls show retries amplify load. Do not interpret injected 503s as inventory-originated failures. Record the proxy evidence and remove the fault after the planned observation.
+:::
 
+:::exam-lens Exam focus
 - Identify the `VirtualService` HTTP route as the place to configure HTTP fault injection.
 - Distinguish delayed responses from configured abort responses.
 - Explain why match scope is more important than a low percentage alone.
 - Recognize that timeout and retry behavior affect the observed result.
+:::
 
 ## Summary
 

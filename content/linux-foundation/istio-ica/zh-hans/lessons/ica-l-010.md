@@ -1,14 +1,39 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-010
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-1
+lang: zh-hans
 title: 控制工作负载对外部服务的访问
 summary: 注册外部目的地，并根据策略选择直接出站流量或出站网关。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/egress/egress-control/
+  title: Accessing External Services
+  checked: '2026-12-13'
+  expect:
+  - external services
+  - ServiceEntry
+- url: https://istio.io/latest/docs/tasks/traffic-management/egress/egress-gateway/
+  title: Egress Gateways
+  checked: '2026-12-13'
+  expect:
+  - egress gateway
+  - route traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司在 Kubernetes 网格中运行一项货运服务。该服务会调用获得许可的地理编码 API 和公共软件包仓库。安全团队批准了这些目的地，但希望清点外部依赖项，并为合作伙伴的允许列表提供稳定的源地址。目前，Pod 可以建立任意出站连接，网络团队无法区分获批的 API 调用和意外引入的依赖项。
+:::
 
 ## 需要了解的内容
 
@@ -71,21 +96,25 @@ spec:
 
 有用的运维记录应包括 ServiceAccount 或工作负载标签、外部主机名、协议、负责人、审批参考、网络路径和测试证据。如果合作伙伴更改主机名或允许列表，应协调更新注册条目和网络规则。定期检查是否仍需要该依赖项。过时的 ServiceEntry 本身可能不会允许连接，但可能保留路由和策略假设，从而使后续审查产生混淆。
 
-## 常见问题
+:::predict shipment Pod 可以解析 geocode.vendor.example，且 ServiceEntry 已存在，但请求超时；获批的 egress gateway 没有匹配的访问日志记录，而集群防火墙阻止 Pod 直接出站。更改防火墙前，运维人员应验证什么？
+验证工作负载路由确实将该主机和端口的流量发送到 egress gateway，然后检查 gateway Service 端点、listener 和目标配置，以及 ServiceEntry 的解析方式和端口。ServiceEntry 会让网格识别外部主机，但不会自动把流量路由到 gateway，也不会授权供应商账户。gateway 没有匹配记录且直接出站被阻止，因此最有力的解释是网格路由缺失或不匹配。在证明预期路径之前，应保持防火墙边界不变。
+:::
 
+:::warning 常见问题
 - **将 ServiceEntry 当作防火墙规则。** 应单独确认出站策略和网络强制执行措施。
 - **假设网关会提供静态 IP。** 应验证决定源身份的 NAT 或外部负载均衡路径。
 - **将所有目的地都发送到同一个网关。** 仅匹配获批的主机，并监控网关容量。
 - **对不透明的 TLS 路径使用 HTTP 路由。** 应匹配代理可见的主机名和协议特征。
 - **只从笔记本电脑进行测试。** 应从实际工作负载进行测试，并验证网关路径的两段连接。
 - **忽略 DNS 行为。** 外部供应商可能会更改地址；应使用合适的解析模式，并及时更新防火墙规则。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 ServiceEntry 如何在网格注册表中表示外部目的地。
 - 根据控制需求、源身份和运维需求选择直接出站流量或网关。
 - 跟踪从工作负载经由出站网关到外部端点的路由。
 - 区分网格路由、防火墙、DNS 和供应商允许列表各自的职责。
+:::
 
 ## 总结
 

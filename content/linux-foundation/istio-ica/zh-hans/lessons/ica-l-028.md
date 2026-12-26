@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-028
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-troubleshooting-3
+lang: zh-hans
 title: 沿着数据平面追踪请求
 summary: 使用代理状态和 Envoy 配置，定位请求偏离预期路由的位置。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod (Istio)
+  checked: '2026-12-13'
+  expect:
+  - SYNCED
+- url: https://istio.io/latest/docs/ops/common-problems/
+  title: Common Problems (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Common Problems
+  - troubleshooting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司为其目录服务部署了一个新的 `DestinationRule`。来自一个客户端部署的请求返回连接错误，而来自第二个命名空间的请求则成功。操作员需要确定流量是否到达预期代理、Envoy 是否具有匹配的路由和集群，以及是否存在可用端点。
+:::
 
 ## 你需要了解的内容
 
@@ -67,20 +91,24 @@ istioctl proxy-config endpoints catalog-ui-7d9c8b7f5d-q2m8n -n storefront \
 | 集群存在，端点为空 | 端点视图、标签和服务发现 | 符合条件的工作负载是否匹配该子集？ |
 | 端点健康，但错误仍持续 | 目标代理和应用日志 | 请求是否到达应用，应用返回了什么？ |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **检查任意副本。** 使用发生故障的请求所对应的确切源 Pod，并与健康的对等 Pod 进行比较。
 - **发现路由后就停止检查。** 继续检查所选集群及其端点列表。
 - **认为集群没有端点就意味着 Istiod 已停止。** 应先检查服务成员关系和子集标签。
 - **将直接调用 Pod 当作网格成功的证明。** 这种调用可能绕过正在调查的路由或策略。
 - **未形成假设就转储所有代理状态。** 按顺序检查监听器、路由、集群和端点证据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 Envoy 配置中监听器、路由、集群和端点的作用。
 - 使用 `proxy-status` 查找同步问题，并使用 `proxy-config` 检查已安装状态。
 - 沿着子集路由追踪到对应集群和可用端点地址。
 - 区分控制平面配置分发、代理路由、网络可达性和应用响应问题。
+:::
+
+:::predict storefront Pod catalog-ui-7d9c8b7f5d-q2m8n 发出的目录请求失败。其代理路由选择 outbound|8080|v2|catalog.inventory.svc.cluster.local，集群存在，但端点视图为空。DestinationRule 子集要求 version=v2，而所有就绪的 catalog Pod 都带有 track=v2 标签。另一个命名空间通过不同路由请求成功。这主要属于路由、集群、端点还是应用故障？更改标签前应验证什么？
+端点成员资格是最可能的故障阶段。客户端有匹配的路由和集群，但子集选择器要求 version=v2，而就绪 Pod 带有 track=v2，因此这些 Pod 不符合条件。修正经审查的源配置前，应与服务负责人一起核实实时 DestinationRule、Service 选择器、Pod 标签和预期子集约定。另一个命名空间成功并不能证明此路径健康，因为它选择了不同路由。修正后重新检查端点列表并发送受控请求。
+:::
 
 ## 总结
 

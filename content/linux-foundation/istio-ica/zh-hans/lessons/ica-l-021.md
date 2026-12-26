@@ -1,14 +1,44 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-021
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-7
+lang: zh-hans
 title: 将 HTTP 故障注入限定到测试群组
 summary: 使用 VirtualService 匹配项、延迟、中止和百分比来测试一组范围受限的请求。
+origin: ai-draft
+sources:
+- url: https://istio.io/v1.26/docs/tasks/traffic-management/fault-injection/
+  title: Fault Injection (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - delay
+  - abort
+- url: https://istio.io/v1.26/docs/reference/config/networking/virtual-service/
+  title: VirtualService reference (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+- url: https://istio.io/v1.26/docs/concepts/traffic-management/
+  title: Traffic Management concepts (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+  - routing rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性在线零售商正在为季节性发布准备新的结账服务。该服务会调用库存 API，而库存服务短暂变慢目前会导致结账请求一直等待，直到客户端超时。可靠性团队希望在批准回退设计之前，测量受控延迟和上游错误对测试群组的影响。
+:::
 
 ## 需要了解的内容
 
@@ -88,21 +118,25 @@ spec:
 
 团队会保存已部署对象和测试时间戳。团队会验证客户端状态和代理遥测数据，并检查是否发生重试。接下来，团队会移除故障块或删除测试资源，然后再次执行基准请求。最后，团队会确认测试标头不会通过公共网关或共享客户端路径进入普通应用流量。
 
-## 常见问题
-
+:::warning 常见问题
 - **匹配所有请求。** 添加独特的测试标头或其他范围狭窄的条件，并验证不匹配的请求。
 - **将百分比视为精确数量。** 使用足够大的样本，并从统计角度解读结果。
 - **将注入的中止归咎于上游。** 首先检查生效的路由配置和代理观测数据。
 - **忽略重试。** 重试策略可能会在故障演练期间使请求量成倍增加。应限制速率和时长。
 - **部署后未移除规则。** 为测试指定负责人，并在收集证据后移除或停用故障。
 - **根据单一故障声称具备广泛弹性。** 延迟或 HTTP 中止无法模拟所有网络或进程故障。
+:::
 
-## 考试重点
+:::predict 测试标头匹配故障路由，抽样请求收到注入的 503 响应，而不带标头的请求保持正常。结账日志显示重试使库存调用次数翻倍。延长测试窗口前，测试负责人应如何调整？
+保持测试群组范围狭窄，并缩短或停止演练，同时为测试设置有界的重试次数和请求预算。匹配与不匹配请求的差异表明故障范围生效；调用次数翻倍说明重试会放大负载。不要把注入的 503 解读为库存服务自身产生的故障。记录代理证据，并在计划的观察结束后移除故障配置。
+:::
 
+:::exam-lens 考试重点
 - 确认 `VirtualService` HTTP 路由是配置 HTTP 故障注入的位置。
 - 区分延迟响应和指定的中止响应。
 - 说明为什么匹配范围比单独设置较低百分比更重要。
 - 了解超时和重试行为会影响观测结果。
+:::
 
 ## 总结
 

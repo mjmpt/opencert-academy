@@ -1,14 +1,45 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-004
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-2
+lang: zh-hans
 title: 安装 ambient 组件并为工作负载启用 ambient 模式
 summary: 按顺序安装 ambient 控制平面和数据平面组件，验证其就绪状态，然后安全地为工作负载命名空间启用 ambient 模式。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/ambient/install/helm/
+  title: Install ambient mode with Helm
+  checked: '2026-12-13'
+  expect:
+  - base chart
+  - ztunnel chart
+- url: https://istio.io/latest/docs/ambient/overview/
+  title: Ambient mode overview
+  checked: '2026-12-13'
+  expect:
+  - The ztunnel (Zero Trust tunnel) component is a purpose-built, per-node proxy
+  - Waypoint proxies run outside of application pods
+- url: https://istio.io/latest/docs/ambient/usage/add-workloads/
+  title: Add workloads to the mesh
+  checked: '2026-12-13'
+  expect:
+  - there is no need to restart applications
+  - istio.io/dataplane-mode=ambient
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司准备在新建的暂存集群中启用 ambient 模式，为生产环境上线做准备。变更单要求明确安装顺序、显式的工作负载启用步骤，以及证明流量由预期数据平面处理的证据。由于暂存集群承载集成测试，运维人员还必须保留安全的移除路径。
+:::
 
 ## 需要了解的内容
 
@@ -87,22 +118,73 @@ kubectl get pods -n integration
 
 清理时，运维人员按照文档流程移除命名空间或 Pod 的启用标签，验证应用连接，然后才考虑移除 ambient chart。平台团队会保留 CRD，除非变更明确包含移除 CRD，且已了解所有依赖资源。Chart 卸载本身按设计不会移除 CRD。区分这两种操作，可以避免清理任务意外删除其他团队使用的 API 定义。
 
-## 常见问题
+```oca-lab
+{
+  "id": "ica-l-004-ambient-enrollment-branch",
+  "type": "branch",
+  "title": "验证 ambient 安装和工作负载加入",
+  "prompt": "根据记录的 release、命名空间和就绪状态证据，选择下一步受控管理操作。",
+  "start": "ready",
+  "nodes": {
+    "ready": {
+      "prompt": "Helm 报告 ambient 组件 release 均已部署，但承载试点工作负载的一个节点上，ztunnel DaemonSet 有一个不可用 pod。运维人员是否应将生产命名空间加入 ambient？",
+      "choices": [
+        {
+          "label": "将生产环境加入 ambient，并依赖其余 ztunnel pod 覆盖该节点。",
+          "verdict": "avoid",
+          "outcome": "节点覆盖尚未健康，工作负载加入范围却将扩大",
+          "explain": "必须检查与工作负载相关节点上的 ambient 就绪情况。扩大变更前，先解决不可用 pod，并检查其事件。"
+        },
+        {
+          "label": "暂缓加入，检查受影响的 pod 和节点事件，并验证所有试点节点上的 ztunnel 就绪情况。",
+          "verdict": "best",
+          "outcome": "工作负载加入前先检查数据平面",
+          "explain": "Release 级别的已部署状态可能与节点级问题同时存在。先确认 ztunnel 覆盖健康，再加入工作负载。",
+          "next": "enroll"
+        }
+      ]
+    },
+    "enroll": {
+      "prompt": "试点节点状态健康。某命名空间没有 `istio.io/dataplane-mode=ambient` 标签，其应用只需要 Layer 4 连通性。下一步安全操作是什么？",
+      "choices": [
+        {
+          "label": "为试点命名空间添加文档规定的 ambient 加入标签，并验证一个代表性工作负载的流量路径。",
+          "verdict": "best",
+          "outcome": "明确启用加入，并在工作负载层面验证",
+          "explain": "该标签会将命名空间加入 ambient 模式。加入后验证实际工作负载行为；节点代理就绪本身不能证明命名空间已加入。"
+        },
+        {
+          "label": "先安装 waypoint，因为每个 ambient 工作负载都需要它才能进行基本连通。",
+          "verdict": "avoid",
+          "outcome": "把可选的 Layer 7 组件误当成必需组件",
+          "explain": "Ambient 工作负载无需 waypoint 也可使用 Layer 4 安全覆盖。只有工作负载需要 Layer 7 功能时才添加 waypoint。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见问题
 - 以任意顺序安装 chart。应先安装基础组件，并遵循文档规定的依赖顺序。
 - 认为安装会自动启用所有应用。支持 ambient 模式与为工作负载启用 ambient 模式是两个不同的操作。
 - 仅凭 Helm 状态就判定成功。应检查 Pod、节点覆盖范围、工作负载就绪状态和实际服务流量。
 - 为每个工作负载都安装 waypoint。仅在第 7 层需求需要时添加；ztunnel 可提供基础第 4 层覆盖网络。
 - 在工作负载仍处于启用状态时移除 CNI 或 ztunnel。应先取消工作负载的启用状态，并验证其流量路径。
 - 在常规 chart 移除过程中删除 Istio CRD。Helm chart 删除不会自动移除 CRD，移除 CRD 还可能影响自定义资源。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解 base、istiod、CNI、ztunnel 和可选 waypoint 组件的职责。
 - 识别文档规定的 ambient Helm 安装顺序，并牢记基础组件最先安装。
 - 区分集群能力组件的安装与命名空间或 Pod 的启用操作。
 - 在扩大推出范围前，验证控制平面、节点数据平面和工作负载流量。
 - 安全安排清理顺序，避免在已启用工作负载仍依赖流量重定向时移除相关组件。
+:::
+
+:::predict 安装 ambient 后，ztunnel DaemonSet 在每个节点都已就绪，但测试命名空间没有 ambient 启用标签，其流量也未出现在网格观测中。这能证明 ztunnel 安装失败吗？
+不能。DaemonSet 就绪证明节点代理已运行，而命名空间缺少启用配置说明工作负载尚未加入 ambient 模式。检查命名空间和 Pod 状态，为目标命名空间应用文档规定的 ambient 启用标签，并验证有代表性的工作负载流量和代理路径。仅当工作负载需要 Layer 7 功能时才添加 waypoint。
+:::
 
 ## 总结
 

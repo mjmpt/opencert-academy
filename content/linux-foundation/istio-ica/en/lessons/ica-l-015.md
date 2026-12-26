@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing company is replacing the inventory API behind `inventory.shop.svc.cluster.local`. Version 1 handles checkout reliably, while version 2 adds a new reservation path. The team wants a limited production exposure during a staffed change window, with a quick route change available if errors rise. It must keep both versions independently scalable and avoid treating pod counts as the traffic control.
+:::
 
 ## What you need to know
 
@@ -116,21 +116,25 @@ When a route uses weights 80 and 20, the intended distribution is four-fifths an
 | DestinationRule subset | Which labeled endpoints represent a version | The share assigned to that version |
 | Application rollback | Code or data behavior, depending on deployment process | Immediate proxy route distribution unless route is changed |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Scaling pods instead of shifting requests.** More replicas affect available capacity, not the configured version share. Change the route weights for distribution.
 - **Assuming the sum must equal 100.** Weights are relative. A total of 100 is clearer for people, but proportions come from each value divided by the sum.
 - **Routing to a nonexistent subset.** Check the `DestinationRule` subset name and matching pod labels before the change window.
 - **Treating a small sample as an exact ratio.** A percentage is a distribution target across requests, not a fixed sequence. Inspect a sufficient sample and per-version metrics.
 - **Calling a route rollback a complete release rollback.** It changes where new matching requests go. Handle database changes, in-flight work, and candidate capacity separately.
+:::
 
-## Exam focus
+:::predict During a checkout release, a 20 percent canary shows 6 percent 5xx responses while the stable subset remains at 0.2 percent; request volume is balanced and the new pods pass readiness. What should the change owner do next?
+Pause the weight increase and compare canary logs, dependency calls, and version-specific configuration with stable before deciding to roll back. The evidence shows a higher error rate specific to the new subset, but readiness only proves the configured probe passes. A broad rollback is a reasonable protection if impact is active, while the diagnosis should still test whether a dependency or canary-only setting explains the difference. Do not shift more traffic based on readiness alone.
+:::
 
+:::exam-lens Exam focus
 - Identify `VirtualService` as the resource that assigns traffic shares to destinations.
 - Calculate a relative share from the configured weights.
 - Distinguish route weight from deployment replica scaling.
 - Match subset references to `DestinationRule` definitions and workload labels.
 - Describe a canary progression and the limits of a routing rollback.
+:::
 
 ## Summary
 

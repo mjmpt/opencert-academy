@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company reports that a new `VirtualService` rule is absent from requests in production. The Kubernetes resource exists, but one replica still routes to the previous subset after a change window. The platform operator must determine whether the manifest is invalid, Istiod has not distributed an update, or the affected proxy has a separate connection problem.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,72 @@ The command combines the supplied resources with live cluster context unless loc
 | Istiod pod readiness and logs | Is the control-plane process ready, and what did it report? | That every data-plane proxy accepted a specific update |
 | Kubernetes object inspection | What desired resource is stored in the API? | That Istiod translated and delivered it |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "ica-l-027-proxy-sync-branch",
+  "type": "branch",
+  "title": "Trace a stale proxy safely",
+  "prompt": "Use the saved generation and proxy evidence to isolate a control-plane delivery issue.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Generation 18 is stored, analysis is clean, two proxies are SYNCED on v2, and one proxy is STALE on v1.",
+      "choices": [
+        {
+          "label": "Change the VirtualService back to v1 so all replicas appear consistent.",
+          "verdict": "avoid",
+          "outcome": "Two synchronized proxies lose the intended route.",
+          "explain": "Rolling back the shared route hides the single stale proxy. Compare its connection and effective config first."
+        },
+        {
+          "label": "Capture status details and compare the stale pod route and control-plane connection evidence with a synchronized peer.",
+          "verdict": "best",
+          "outcome": "The divergence is localized to one proxy.",
+          "explain": "Changing desired routing to accommodate one stale instance reverses the reviewed intent for healthy peers. Peer comparison tests delivery while preserving the approved resource.",
+          "next": "recheck"
+        }
+      ]
+    },
+    "recheck": {
+      "prompt": "The stale pod reconnects and now shows v2. What closes the incident?",
+      "choices": [
+        {
+          "label": "Repeat proxy-status and proxy-config on that pod, send a controlled request, and attach timestamped before and after evidence.",
+          "verdict": "best",
+          "outcome": "The affected proxy converged and the request path is verified.",
+          "explain": "The specific proxy and request are now verified. A mesh-wide restart adds impact without evidence of a shared control-plane fault."
+        },
+        {
+          "label": "Restart every Istiod pod to prove the control plane is healthy.",
+          "verdict": "avoid",
+          "outcome": "Every proxy must reconnect unnecessarily.",
+          "explain": "The affected pod has already reconnected. Verify its v2 route with a request before considering any wider intervention."
+        }
+      ]
+    }
+  },
+  "trademark": "Istio is a trademark of the Linux Foundation. OpenCert Academy is not affiliated with or endorsed by the Linux Foundation."
+}
+```
 
+:::warning Common pitfalls
 - **Treating a stored resource as active configuration.** Confirm analysis and proxy synchronization after applying it.
 - **Restarting Istiod before collecting evidence.** Capture status and logs first so the original failure remains diagnosable.
 - **Reading `SYNCED` as proof of correct routing.** Inspect the selected host, gateway, and generated proxy route too.
 - **Running local-only analysis on an incomplete bundle.** Include referenced resources or analyze against a live cluster.
 - **Using a client from an unrelated release.** Record the version and use a release-appropriate diagnostic binary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Kubernetes desired resources from configuration distributed to proxies.
 - Choose `istioctl analyze` for known configuration validation issues.
 - Use `istioctl proxy-status` to locate proxy synchronization problems.
 - Correlate Istiod health and logs with the affected namespace and change time.
+:::
+
+:::predict Generation 18 is stored and live istioctl analyze reports no findings. Two shop proxies are SYNCED and route to subset v2. Proxy shop/reviews-6c8d9f-7m2kq is STALE and still routes to v1; other replicas serve requests normally. Which failure stage is supported, and what should be compared before editing the VirtualService or restarting Istiod?
+The evidence points to delivery or acknowledgement for one stale proxy, not a general validation failure. The stored generation and clean analysis establish desired state and known checks, while the old installed route shows data-plane divergence. Compare that pod identity, proxy status details, its route against a healthy peer, and its control-plane connection and Istiod logs. Preserve timestamps. Do not change the valid route or restart every Istiod replica until the isolated delivery cause is understood.
+:::
 
 ## Summary
 

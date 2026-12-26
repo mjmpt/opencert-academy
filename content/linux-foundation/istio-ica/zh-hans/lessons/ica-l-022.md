@@ -1,14 +1,44 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-022
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-7
+lang: zh-hans
 title: 运行并评估受控故障演练
 summary: 规划、观察并清理范围有限的故障注入测试，避免将其与流量迁移混淆。
+origin: ai-draft
+sources:
+- url: https://istio.io/v1.26/docs/tasks/traffic-management/fault-injection/
+  title: Fault Injection (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - delay
+  - abort
+- url: https://istio.io/v1.26/docs/reference/config/networking/virtual-service/
+  title: VirtualService reference (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+- url: https://istio.io/v1.26/docs/concepts/traffic-management/
+  title: Traffic Management concepts (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+  - routing rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗预约平台正在用新的 API 替换旧版预约服务。迁移团队为内部测试客户端配置了一条暂存环境路由，但尚未验证当 API 返回错误或响应缓慢时，预约工作流会如何表现。他们需要一项可重复的演练，用于测试一个操作，同时不影响正常搜索流量。
+:::
 
 ## 需要了解的内容
 
@@ -92,21 +122,25 @@ spec:
 
 了解响应处理方式后，操作人员移除故障配置，并验证同一请求不再收到注入的状态码。检查差异，确认只有测试资源发生了变化。如果测试结果与基线结果有意外差异，团队会先调查路由选择和客户端行为，再对应用的弹性得出结论。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **无意中测试了宽泛路径。** 在可行时匹配方法、URI 和标记，然后证明对照请求不受影响。
 - **将标记用作访问控制。** 单独实施调用方权限控制；标头只用于选择路由行为。
 - **同时更改多个弹性设置。** 隔离延迟、中止、超时或重试更改，以便解释结果。
 - **忽略重试的副作用。** 使用合成数据，并验证重复请求是否安全。
 - **假定错误由后端发出。** 将客户端结果与代理和后端证据关联起来。
 - **实验结束后仍让配置保持生效。** 移除配置，并在关闭变更前运行清理后的对照测试。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 测试延迟处理时选择延迟；测试 HTTP 错误处理时选择中止。
 - 分析精确的请求匹配条件、路由顺序以及未匹配时的对照路径。
 - 区分故障注入与加权流量迁移。
 - 解读结果时考虑重试、截止时间和应用副作用。
+:::
+
+:::predict 预约测试仅限于暂存环境。14:05，带标记的 POST 请求返回 503，不带标记的 POST 请求返回 201，GET 搜索请求仍然成功。代理遥测记录了带标记请求的中止事件，而预约服务没有对应的请求 ID。503 是 API 还是代理生成的？结束演练前，操作人员应验证什么？
+代理正在为带标记的 POST 流量组注入已配置的中止响应。后端没有请求 ID，说明这些调用可能在应用处理前就已由代理响应；不带标记的 POST 和 GET 对照请求成功，则表明匹配范围较窄。确认活动的 VirtualService，并在客户端与代理遥测中关联请求 ID。移除故障后重新执行两种对照请求，并记录带标记请求已恢复正常后端路径。单凭 503 无法区分注入的中止和应用响应；代理事件及缺失的后端跟踪可以消除歧义。
+:::
 
 ## 总结
 

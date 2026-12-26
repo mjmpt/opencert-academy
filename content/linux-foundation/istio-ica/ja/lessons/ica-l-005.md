@@ -1,14 +1,39 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-005
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-3
+lang: ja
 title: レビュー済みの構成で Istio のインストールをカスタマイズする
 summary: バージョン管理されたインストール構成を使用して、Istio コントロールプレーン、メッシュ、コンポーネントに意図的な変更を加えます。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/setup/install/istioctl/
+  title: Install with Istioctl (Istio)
+  checked: '2026-12-13'
+  expect:
+  - strongly recommended for production
+  - manifest generate
+- url: https://istio.io/latest/docs/reference/config/istio.operator.v1alpha1/
+  title: IstioOperator Options (Istio)
+  checked: '2026-12-13'
+  expect:
+  - desired installed state of Istio components
+  - customization of the default profile values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療ネットワークが、Istio 導入に向けて本番クラスターを準備しています。プラットフォームチームは、アクセスログを標準出力に送信し、同じレビュー済み変更でイングレスゲートウェイを有効にしたいと考えています。運用担当者は一連のコマンドライン上書きを提案していますが、変更審査委員会は、インストール前に確認できる再現可能な構成アーティファクトを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -79,20 +104,20 @@ istioctl install -f istio-install.yaml
 
 組織がアップグレードを比較する必要がある場合は、生成された出力をバージョン管理された証拠として扱います。差分を確認すると、小さなオーバーレイには現れない、新しいクラスター全体に適用されるリソースやコンテナー引数の変更が見つかることがあります。選択したプロファイルや同梱チャートがリリース間で変わる場合、差分は特に有用です。差分だけでは運用上の影響を説明できないため、重要なリソース変更をリリースノートとサービス所有者のメンテナンス計画に関連付けます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **未確認のコンテキストに適用する。** インストールコマンドを実行する前に、アクティブなクラスターを確認します。
 - **プロファイルを本番環境での保証とみなす。** プロファイルはベースラインです。コンポーネントを確認し、ワークロードに必要なものだけをカスタマイズします。
 - **すべての値を `values` の下に置く。** 直接指定できるインストール API フィールドがある場合はそちらを優先し、上位レベルのフィールドがないチャート設定に限ってパススルーを使います。
 - **異なる入力で生成したマニフェストをレビューする。** レンダリングコマンドに、意図したすべてのプロファイル値と上書きを含めます。
 - **コマンド履歴だけを残す。** 他の運用担当者が再現できるよう、本番環境の選択内容をレビュー済みファイルに保存します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 要求されたインストール変更を、プロファイル、メッシュ構成、コンポーネント構成のいずれかのレイヤーに対応付ける。
 - 本番インストールで、散在するコマンドライン上書きより構成ファイルが有用な理由を説明する。
 - ユーザー構成とレンダリング済み Kubernetes マニフェストを区別する。
 - 変更を適用する前に、対象コンテキストを確認し、生成された出力を調べる。
+:::
 
 ## まとめ
 
@@ -100,3 +125,7 @@ istioctl install -f istio-install.yaml
 - 設定の目的に合った構成フィールドを使用します。
 - `istioctl manifest generate` は、インストール前にレンダリング済みリソースを確認し、追跡するのに役立ちます。
 - プロファイル、上書き、コンテキスト、レンダリング済みの証拠を、レビュー済みの変更と整合させます。
+
+:::predict レビュー済みのIstioOperatorファイルではingress gatewayを有効にしていますが、生成マニフェストに期待するgateway Deploymentがありません。現在のプロファイルは`minimal`で、ファイルでは無関係なアクセスログ項目に対して`spec.values`を設定しています。最初にどの情報を確認すべきですか？
+レンダリングされたコンポーネント設定を確認し、`components`セクションでgatewayを明示的に有効にします。minimalプロファイルはすべてのコンポーネントをインストールするわけではなく、無関係なvalues設定でgatewayが有効になることもありません。アクセスログ設定は適切なmesh設定レイヤーに置いたまま再生成し、適用前に目的のリソースと比較します。
+:::

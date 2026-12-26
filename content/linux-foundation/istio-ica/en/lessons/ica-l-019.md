@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment platform reports that checkout requests sometimes remain open for several seconds when its tax service is slow. The application already has a caller deadline, but calls from one service to another have no mesh-level bound. The on-call team needs to limit waiting and retry only a small number of transient failures without multiplying load during an incident.
+:::
 
 ## What you need to know
 
@@ -98,21 +98,25 @@ Apply the object through the normal reviewed deployment path, then inspect it an
 | Connection pool | Limits concurrent connections or pending work | Can one caller overwhelm endpoint capacity? |
 | Outlier detection | Temporarily ejects unhealthy endpoints | Is one endpoint repeatedly failing while peers work? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Setting the timeout higher than the caller's deadline wastes capacity. Start from the end-to-end budget and reserve time for error handling.
 - Retrying a non-idempotent write can create duplicate effects. Require idempotency keys or application safeguards before enabling repetition.
 - Applying retries at every layer multiplies attempts. Inventory application, gateway, and mesh retry behavior before changing one layer.
 - Treating a timeout as proof that the backend is slow hides routing and network faults. Compare proxy timing with server traces and health signals.
 - Copying a tutorial's duration ignores workload latency. Measure a representative baseline and test tail behavior under a controlled change.
+:::
 
-## Exam focus
+:::predict A route timeout is 800 ms, the application deadline is 600 ms, and logs show two backend attempts totaling about 1.1 seconds. Which deadline behavior needs correction first?
+Align the caller’s overall deadline and retry budget with the downstream route budget, then verify whether retries are configured by the application, the mesh, or both. The 800 ms route limit cannot make a 600 ms caller wait longer, and two attempts indicate that retry behavior contributes to the total. Preserve enough budget for response handling and test an idempotent request before rollout.
+:::
 
+:::exam-lens Exam focus
 - Distinguish a request timeout from a retry policy and a connection limit.
 - Identify the route-level setting that bounds HTTP request waiting.
 - Explain why the default route timeout should not be assumed to provide a finite deadline.
 - Evaluate whether retrying a request is safe and whether the attempts fit the caller's budget.
 - Predict how application retries can affect the total observed response time.
+:::
 
 ## Summary
 

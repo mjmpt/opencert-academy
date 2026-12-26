@@ -1,14 +1,39 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-019
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-6
+lang: zh-hans
 title: 限制请求时间和重试行为
 summary: 设置请求截止时间和有界重试，避免缓慢的依赖项无限期占用调用方容量。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/request-timeouts/
+  title: Request Timeouts
+  checked: '2026-12-13'
+  expect:
+  - request timeout is disabled
+  - 'timeout: 0.5s'
+- url: https://istio.io/latest/docs/concepts/traffic-management/
+  title: Traffic Management
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+  - routing rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域支付平台报告称，税务服务响应缓慢时，结账请求有时会持续数秒才结束。应用已经设置了调用方截止时间，但服务之间的调用没有网格级限制。值班团队需要限制等待时间，并且只对少量瞬时故障进行重试，以免在故障期间放大负载。
+:::
 
 ## 需要了解的内容
 
@@ -72,21 +97,25 @@ spec:
 | 连接池 | 限制并发连接数或待处理工作量 | 单个调用方是否可能压垮端点容量？ |
 | 异常点检测 | 暂时移除不健康的端点 | 某个端点是否反复故障，而其他同级端点正常工作？ |
 
-## 常见问题
-
+:::warning 常见问题
 - 超时时间长于调用方截止时间会浪费容量。应从端到端预算出发，并为错误处理预留时间。
 - 重试非幂等写入可能造成重复影响。启用重复操作前，必须使用幂等键或应用保护措施。
 - 在每个层级都应用重试会放大尝试次数。更改某一层前，应盘点应用、网关和网格的重试行为。
 - 将超时视为后端缓慢的证明，会掩盖路由和网络故障。应将代理计时与服务器跟踪数据和运行状况信号进行比较。
 - 照搬教程中的时长会忽视工作负载的延迟。应测量有代表性的基线，并在受控变更下测试尾部行为。
+:::
 
-## 考试重点
+:::predict 路由超时为 800 ms，应用截止时间为 600 ms，日志显示两次后端尝试总计约 1.1 秒。应首先修正哪种截止时间行为？
+使调用方总截止时间和重试预算与下游路由预算一致，然后确认重试由应用、网格还是两者共同配置。800 ms 的路由限制不能让 600 ms 截止时间的调用方等待更久；两次尝试则说明重试行为也增加了总耗时。为响应处理保留足够预算，并在推出前测试幂等请求。
+:::
 
+:::exam-lens 考试重点
 - 区分请求超时、重试策略和连接限制。
 - 找出用于限制 HTTP 请求等待时间的路由级设置。
 - 说明为什么不能假定默认路由超时会提供有限的截止时间。
 - 判断重试请求是否安全，以及各次尝试是否符合调用方的预算。
 - 预测应用重试如何影响实际观察到的总响应时间。
+:::
 
 ## 总结
 

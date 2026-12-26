@@ -1,14 +1,40 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-006
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-installation-3
+lang: ja
 title: カスタマイズ chart settings with Helm values
 summary: サポートされている chart values を確認し、オーバーライドを values ファイルに保持して、リリースをアップグレードする前にレンダリングされたリソースを調べます。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/setup/install/helm/
+  title: Install with Helm (Istio)
+  checked: '2026-12-13'
+  expect:
+  - custom values file
+  - helm show values
+  - helm template
+- url: https://istio.io/latest/docs/setup/additional-setup/customize-installation/
+  title: Customizing the installation configuration (Istio)
+  checked: '2026-12-13'
+  expect:
+  - complete API for customizing the configuration
+  - Customize Kubernetes settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は Helm を通じて Istio を運用しており、容量レビュー後に `istiod` CPU リクエストを増やす必要があります。以前のオペレーターはコマンドラインで値を設定しましたが、そのコマンドはチームのデプロイリポジトリに記録されていませんでした。次回のメンテナンス時間には、永続的なオーバーライド、レビュー可能なレンダリング、および手作業でインストールを置き換えることなく既存の Helm リリースを更新することが必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -82,20 +108,20 @@ helm upgrade istiod istio/istiod \
 
 リソースリクエストについても容量確認が必要です。CPU リクエストを増やすとコントロールプレーンのスケジューリングの予測可能性が高まりますが、クラスタノードに割り当て可能な容量が不足している場合、Pod が Pending 状態になる可能性があります。提案されたリクエストを現在のノード容量および既存のワークロードと比較します。アップグレード後は Deployment のロールアウトと Pod イベントの両方を確認します。Helm 操作の完了は Helm が処理を終えた証拠であり、Kubernetes の準備状況を確認することで、ワークロードが期待どおりにサービスを提供しているかがわかります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **chart のキーを推測する。** オーバーライドを作成する前に、正確な chart とリリースの values を調べます。
 - **誤ったリリースに values を適用する。** アップグレードを実行する前に、Helm で名前と namespace を確認します。
 - **アップグレードと異なる入力でレンダリングする。** どちらの手順でも同じ namespace、chart、values ファイルを使います。
 - **すべてのデフォルト値をオーバーライドファイルにコピーする。** デフォルト値を固定することが明確なポリシーでない限り、意図した変更だけを残します。
 - **レンダリングが成功すればコントロールプレーンは健全だと考える。** 操作後に、アップグレードしたリリースと Kubernetes ワークロードの準備状況を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 繰り返し適用する chart のカスタマイズには values ファイルを選び、有効なキーを見つけるには chart のデフォルト値を使用します。
 - レビューおよびアップグレード時に chart バージョン、リリース名、namespace を一致させる必要がある理由を特定します。
 - コンポーネントおよび Kubernetes 設定の `IstioOperator` フィールドと Helm chart values を区別します。
 - ローカルレンダリングを使用して、稼働中のインストールを変更する前にリソースを調べます。
+:::
 
 ## 要約
 
@@ -103,3 +129,33 @@ helm upgrade istiod istio/istiod \
 - 値のオーバーライドを記述する前に、対象 chart のデフォルト値を確認します。
 - リリース更新で予定しているものと同じ入力でレンダリングします。
 - カスタマイズの適用後に、Helm リリースのステータスとワークロードの準備状況を確認します。
+
+```oca-lab
+{
+  "id": "ica-l-006-helm-values-branch",
+  "type": "branch",
+  "title": "istiodのアップグレード前にHelm valuesを確認する",
+  "prompt": "記録されたリリース、名前空間、準備状態の証拠を使い、次に行う管理手順を選択してください。",
+  "start": "key",
+  "nodes": {
+    "key": {
+      "prompt": "チケットではCPU requestの変更が求められています。固定したchartに対する`helm show values`にはサポート対象のリソースパスが示されていますが、古いチームファイルは別のキーを使っています。レビュー担当者はどうすべきですか？",
+      "choices": [
+        {"label": "以前のリリースでファイルが受け付けられたため、古いキーを維持する。", "verdict": "avoid", "outcome": "過去に受け付けられたことは現在のchartでサポートされる証拠ではない", "explain": "chartのスキーマとバージョンが重要です。レンダリング前に、上書き値を正確に固定したchartのvaluesと現在のリリース設定に照らして確認します。"},
+        {"label": "固定したchartで示されたサポート対象のパスに小さな上書き設定を直し、正確なリリース入力でレンダリングする。", "verdict": "best", "outcome": "レビュー対象のchartに上書き設定を合わせる", "explain": "chartバージョンがサポート対象valuesの根拠です。必要最小限に修正すれば意図した変更をレビューでき、古いキーの持ち越しを避けられます。", "next": "render"}
+      ]
+    },
+    "render": {
+      "prompt": "修正後のレンダリングでは要求したCPU値が反映されていますが、2つ目のvaluesファイルが含まれたため、無関係なgateway項目も変わっています。変更時間の前に何をすべきですか？",
+      "choices": [
+        {"label": "意図しない上書きを削除または正当化し、最終的なvaluesファイルの正確な順序で再レンダリングして差分を確認する。", "verdict": "best", "outcome": "レビュー済み成果物を意図した変更に一致させる", "explain": "Helmはvalues入力を統合するため、ファイル順とすべての入力ファイルが有効設定に影響します。元を修正して再レンダリングし、承認済みの変更だけが残ることを確認します。"},
+        {"label": "レンダリングしたDeploymentに要求したCPU値があるため、そのまま進める。", "verdict": "avoid", "outcome": "1つの値が正しくても無関係な変更は安全にならない", "explain": "レンダリング結果に未承認の差分があります。指定リリースをアップグレードする前に解決し、変更後に状態と準備状況を確認します。"}
+      ]
+    }
+  }
+}
+```
+
+:::predict レンダリングしたHelmマニフェストには意図したCPU requestがありますが、既存の`istiod`リリースは`istio-system`名前空間にあり、提案されたアップグレードコマンドは`mesh-system`を対象にしています。レンダリングが正しければ実行してよいですか？
+いいえ。リソース値のレンダリングは証拠の一部にすぎません。Helmで既存のリリース名と名前空間を確認し、アップグレードに使う正確な入力で再レンダリングします。別の名前空間を対象にすると別のリリースを作成または操作し、意図したコントロールプレーンが変更されない可能性があります。
+:::

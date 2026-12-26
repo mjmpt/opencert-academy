@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team reports that one service route returns an unexpected response after a configuration release. Other namespaces remain healthy, and the control plane is running. The on-call engineer needs to determine whether the manifest is invalid, references a missing service, or was accepted but not delivered to the affected proxy before making another change.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,25 @@ Command output varies with Istio release and resource types. Use the command's h
 
 Once the source defect is corrected, rerun analysis and apply through the normal change process. Recheck `proxy-status` for the target workload and inspect the specific route or endpoint view that was wrong. Then send a controlled request and confirm the intended response. Close the ticket with the root cause and evidence, not merely a record that a pod restart cleared the symptom.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating successful apply as runtime proof.** Check analyzer output and the proxy's loaded configuration.
 - **Using an outdated istioctl binary.** Match its version to the control plane when diagnosing current behavior.
 - **Restarting before collecting evidence.** A restart can erase useful timing and proxy state clues.
 - **Reading only aggregate status.** Compare the affected pod with a healthy peer for the same workload.
 - **Confusing route presence with endpoint health.** Inspect routes, clusters, and endpoints as separate layers.
 - **Fixing generated Envoy state by hand.** Correct the source resource and allow Istiod to distribute it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the right diagnostic tool for local manifest analysis versus live cluster analysis.
 - Interpret absent, `SYNCED`, `STALE`, and `NOT SENT` proxy status carefully.
 - Select proxy configuration views that distinguish route, cluster, and endpoint causes.
 - Follow a narrow evidence path before changing or restarting components.
+:::
+
+:::predict A route change was applied at 10:12. Live analysis at 10:14 reports no finding; the VirtualService generation is 18. The affected proxy is SYNCED but its route table still names subset v1, while a healthy peer names v2. The Kubernetes object contains v2 and the destination has matching endpoints. Is validation, delivery, or route intent the strongest explanation, and which observation resolves the disagreement?
+The proxy installed view is the unresolved stage. Analysis and the stored object support valid desired state, and matching destination endpoints weaken the missing-subset explanation. SYNCED reports acknowledgement of delivered configuration, not that the intended route is correct or freshly inspected. Compare the exact route on the affected proxy with its peer, check timestamps and the proxy status details, then examine whether the inspected pod is the one handling the failing request. This avoids changing a valid resource based on an unverified proxy identity.
+:::
 
 ## Summary
 

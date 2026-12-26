@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling platform is replacing a legacy appointment service with a new API. The migration team has a staging route for internal test clients, but they have not verified how the booking workflow behaves when the API returns an error or responds slowly. They need a repeatable exercise that tests one operation and leaves normal search traffic untouched.
+:::
 
 ## What you need to know
 
@@ -123,21 +123,25 @@ If the client retries a 503, the observed number of requests may exceed the numb
 
 Once the response handling is understood, the operator removes the fault configuration and verifies that the same request no longer receives the injected status. A review of the diff confirms that only the test resource changed. If test and baseline results differ unexpectedly, the team investigates route selection and client behavior before drawing conclusions about application resilience.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Testing a broad path unintentionally.** Match method, URI, and marker where practical, then prove a control request is unaffected.
 - **Using a marker as access control.** Enforce caller permissions separately; headers only select routing behavior.
 - **Changing several resilience settings together.** Isolate delay, abort, timeout, or retry changes to make results interpretable.
 - **Ignoring side effects on retries.** Use synthetic data and verify whether repeated requests are safe.
 - **Assuming the backend emitted the error.** Correlate client results with proxy and backend evidence.
 - **Leaving an experiment active.** Remove it and run post-cleanup controls before closing the change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose delay when testing latency handling and abort when testing HTTP error handling.
 - Reason about exact request matches, route ordering, and the unmatched control path.
 - Separate fault injection from weighted traffic shifting.
 - Account for retries, deadlines, and application side effects when interpreting results.
+:::
+
+:::predict The booking test is limited to staging. At 14:05, marked POST requests return 503, unmarked POST requests return 201, and GET search requests remain successful. Proxy telemetry records an abort for marked requests, while the appointment service has no corresponding request IDs. Is the API or the proxy generating the 503, and what should the operator verify before ending the exercise?
+The proxy is injecting the configured abort for the marked POST cohort. Missing backend request IDs support a response generated before the application handled those calls, while successful unmarked POST and GET controls show the match is narrow. Confirm the active VirtualService and correlate a request ID across client and proxy telemetry. Remove the fault, repeat both controls, and record that marked requests return to the normal backend path. A 503 alone cannot distinguish an injected abort from an application response; the proxy event and absent backend trace resolve that ambiguity.
+:::
 
 ## Summary
 

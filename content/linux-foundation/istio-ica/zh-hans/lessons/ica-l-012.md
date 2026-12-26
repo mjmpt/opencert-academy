@@ -1,14 +1,44 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-012
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-2
+lang: zh-hans
 title: 组合有序匹配项并安全地路由到目标
 summary: 设计精确的网格路由规则，并验证匹配项如何选择目标。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/request-routing/
+  title: Request Routing (Istio)
+  checked: '2026-12-13'
+  expect:
+  - PathPrefix
+- url: https://istio.io/latest/docs/concepts/traffic-management/
+  title: Traffic Management Concepts (Istio)
+  checked: '2026-12-13'
+  expect:
+  - VirtualService
+  - routing rules
+- url: https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/
+  title: Traffic Shifting (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Apply weight-based routing
+  - approximately 50% of the time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗软件团队运行一个内部 `records` API，该 API 使用稳定的工作负载，并新部署了一个 `v2` 工作负载。在计划的变更窗口期间，团队必须将带有新客户端标记的请求发送到 `v2`，让旧客户端继续使用稳定工作负载，并为所有其他请求保留安全的默认行为。只需编辑一个路由资源即可撤销此变更。
+:::
 
 ## 需要了解的内容
 
@@ -94,21 +124,25 @@ kubectl get destinationrule,virtualservice -n health
 
 如果资源包含多个匹配块，应分别测试每个可选条件。如果单个匹配块包含多个字段，则发送满足所有必需字段的请求。测试失败可能是因为路由范围过窄，而不是代理故障。对于加权路由，观察少量请求可能无法显示预期比例。应生成足够的代表性流量，并使用能识别目标版本的遥测数据。
 
-## 常见陷阱
+:::predict records API 变更期间，带有 x-client-ring: preview 且路径为 /v2/search 的请求到达稳定工作负载；VirtualService 将未限定的 /v2 前缀路由放在标头专用路由之前，而且回滚请求必须只影响路由。最安全的修正是什么？
+调整路由顺序，使同时匹配 preview 标头和 /v2/search 的规则先执行，并将其指向 v2 目标，之后保留稳定版默认路由。然后分别测试 preview、旧版客户端和不匹配的请求。观察到稳定版响应符合前面的宽泛匹配，不一定代表 v2 部署失败。只修改 VirtualService 即可回滚路由变更，避免更改工作负载标签或 Kubernetes Service。
+:::
 
+:::warning 常见陷阱
 - **将宽泛路由写在专用路由之前。** 特定流量可能会落入错误的决策路径。应有意安排规则顺序。
 - **混淆可选条件与组合条件。** 检查条件是在同一个匹配块中，还是分布在不同块中。
 - **引用未定义的子集。** 创建 `DestinationRule` 子集，并确保 Pod 标签满足其选择器。
 - **认为权重代表短时间内的精确数量。** 应将其视为分配目标，并使用有代表性的流量量验证。
 - **将调用方标头用作安全边界。** 授权决策应使用身份和策略控制。
 - **在移除路由之前删除某个版本。** 先更新路由，并确认没有活动规则指向即将退役的子集。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据给定的主机、路径、标头和方法，确定匹配的有序路由。
 - 说明匹配块如何表示组合条件或可选条件。
 - 区分定向请求路由与加权流量迁移。
 - 将子集目标追溯到其 `DestinationRule` 选择器和工作负载标签。
+:::
 
 ## 总结
 

@@ -1,14 +1,37 @@
 ---
-exam: istio-ica
-lang: zh-hans
 id: ica-l-018
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-traffic-5
+lang: zh-hans
 title: 通过服务条目和工作负载条目接入旧版工作负载
 summary: 在网格中表示虚拟机端点，并选择何时通过网关路由出口流量。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/workload-entry/
+  title: Workload Entry
+  checked: '2026-12-13'
+  expect:
+  - address
+- url: https://istio.io/latest/docs/tasks/traffic-management/egress/egress-gateway/
+  title: Egress Gateways
+  checked: '2026-12-13'
+  expect:
+  - edition.cnn.com
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司正将其调度 API 迁移到 Kubernetes，但仓库调度器还必须在两台受管虚拟机上运行一个季度。调度器需要使用与其他客户端相同的服务身份调用 API，并且审计要求网格发往税务服务提供商的出站调用经过一个已知的出口点。团队必须准确表示虚拟机端点，同时避免混淆服务发现与网关路径。
+:::
 
 ## 需要了解的内容
 
@@ -99,20 +122,71 @@ istioctl proxy-config endpoints deploy/scheduler.logistics
 
 迁移期间，应明确划分责任边界。平台团队可以负责服务条目和路由，虚拟机团队则负责端点变更和服务运行状况。虚拟机地址变更时，应先更新工作负载条目，再切换流量。如果 API 完全迁移到 Kubernetes，只有在客户端已解析到预期服务且测试确认新端点正常后，才能移除外部端点记录。这种分阶段的方法可以避免过时的虚拟机与健康的 Pod 争用流量，也能避免依赖客户端仍在使用时就删除端点数据。
 
-## 常见问题
-
+:::warning 常见问题
 - **假设 Kubernetes 能发现虚拟机端点。** 请显式注册端点，或使用负责发现端点的文档化集成方式。
 - **编写的选择器与任何工作负载标签都不匹配。** 逐字比较标签，并在应用配置后检查代理端点。
 - **把已接受的清单当作在线服务。** 从实际的网格客户端测试虚拟机监听器和网络路径。
 - **认为系统会自动选择出口网关。** 为所需主机添加路由配置并验证其生效。
 - **策略要求集中出口时仍允许直接出站。** 将路由配置与网络控制结合起来，确保无法绕过网关。
+:::
 
-## 考试重点
+```oca-lab
+{
+  "id": "istio-ica-018-vm-visibility",
+  "type": "branch",
+  "title": "追踪 VM 端点可见性",
+  "prompt": "一台旧版 VM 对一个网格命名空间可用，对另一个不可用。根据证据找出范围边界。",
+  "start": "caller",
+  "nodes": {
+    "caller": {
+      "prompt": "只有一个命名空间无法访问虚拟机，另一个仍收到 HTTP 200。比较什么能找出差异？",
+      "choices": [
+        {
+          "label": "重启 VM，因为任何网格连接故障都表示进程已停止。",
+          "verdict": "avoid",
+          "outcome": "重启期间原本正常的调用方也会中断。",
+          "explain": "这台 VM 已经能为另一个命名空间提供服务。重启可能中断正常服务，却无法修正故障调用方的可见范围。"
+        },
+        {
+          "label": "比较生效的 ServiceEntry 可见性和故障代理的端点列表。",
+          "verdict": "best",
+          "outcome": "可确认调用方能否发现虚拟机。",
+          "explain": "按命名空间区分的成功情况指向范围或选择问题。将故障代理的端点列表与 ServiceEntry 的导出和可见性设置进行比较。",
+          "next": "scope"
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "出错的代理看不到虚拟机。ServiceEntry 仅向正常的命名空间导出。两个调用方都已获准访问。应修改什么？",
+      "choices": [
+        {
+          "label": "谨慎调整导出或注册范围，然后验证故障代理的端点列表。",
+          "verdict": "best",
+          "outcome": "第二个调用方可以发现获准使用的服务。",
+          "explain": "端点缺失和命名空间限制表明问题在可见性。只授予所需范围，并确认端点发现结果。"
+        },
+        {
+          "label": "替换 VM 地址，并向所有命名空间导出所有服务。",
+          "verdict": "avoid",
+          "outcome": "整个网格都能发现无关的服务。",
+          "explain": "现有证据不支持更改地址，而导出所有服务的范围过宽。保留已知端点。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict VM 服务出现在端点清单中，但一个命名空间的调用失败，另一个命名空间的调用成功。VM 健康检查为绿色。首次修正应依据哪些证据？
+比较 ServiceEntry 和 WorkloadEntry 的可见性、命名空间导出设置、选择器，以及故障调用方生效的路由和端点列表。VM 健康检查为绿色，不支持进程整体故障的判断；另一个命名空间调用成功，则提示范围或选择可能不同。确认故障代理具有预期端点且能够访问它之前，不要更改 VM 地址。
+:::
+
+:::exam-lens 考试重点
 - 使用 `WorkloadEntry` 表示具体的虚拟机或其他非 Kubernetes 端点。
 - 将工作负载端点数据与客户端访问的服务身份结合起来。
 - 区分外部主机注册与通过出口网关路由。
 - 分别验证端点选择、可达性和网关路径。
+:::
 
 ## 总结
 

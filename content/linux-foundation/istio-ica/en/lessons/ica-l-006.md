@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs Istio through Helm and needs to increase the `istiod` CPU request after a capacity review. A previous operator set the value on the command line, but the command was not recorded in the team's deployment repository. The next maintenance window needs a durable override, a reviewable rendering, and an update to the existing Helm release without replacing the installation by hand.
+:::
 
 ## What you need to know
 
@@ -109,20 +109,71 @@ When multiple clusters use the same release pattern, keep environment difference
 
 Resource requests also need a capacity check. Raising a CPU request can make scheduling more predictable for the control plane, but it can leave a pod pending if cluster nodes lack allocatable capacity. Compare the proposed request with current node capacity and existing workloads. After the upgrade, inspect both the Deployment rollout and pod events. A completed Helm operation is evidence that Helm finished its action; Kubernetes readiness confirms whether the workload is serving as expected.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Guessing a chart key.** Inspect the values for the exact chart and release before creating an override.
 - **Applying values to the wrong release.** Confirm the name and namespace with Helm before running an upgrade.
 - **Rendering with different inputs from the upgrade.** Use the same namespace, chart, and values file in both steps.
 - **Copying every default into an override file.** Keep only intended changes unless pinning defaults is a deliberate policy.
 - **Assuming a successful render means a healthy control plane.** Verify the upgraded release and Kubernetes workload readiness after the operation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a values file for repeatable chart customization and use chart defaults to find valid keys.
 - Identify why chart version, release name, and namespace must match during review and upgrade.
 - Distinguish Helm chart values from `IstioOperator` fields for component and Kubernetes settings.
 - Use local rendering to inspect resources before changing a running installation.
+:::
+
+```oca-lab
+{
+  "id": "ica-l-006-helm-values-branch",
+  "type": "branch",
+  "title": "Review Helm values before upgrading istiod",
+  "prompt": "Use the recorded release, namespace, and readiness evidence to choose the next controlled administration step.",
+  "start": "key",
+  "nodes": {
+    "key": {
+      "prompt": "The ticket requests a CPU request change. `helm show values` for the pinned chart shows the supported resource path, but an older team file uses a different key. What should the reviewer do?",
+      "choices": [
+        {
+          "label": "Keep the old key because the release previously accepted the file.",
+          "verdict": "avoid",
+          "outcome": "Historical acceptance does not prove the current chart supports that key",
+          "explain": "Chart schemas and versions matter. Compare the override against the exact pinned chart values and current release configuration before rendering."
+        },
+        {
+          "label": "Update the small override to the supported path shown for the pinned chart, then render with the exact release inputs.",
+          "verdict": "best",
+          "outcome": "The override is aligned to the chart under review",
+          "explain": "The chart version is the authority for its supported values. A corrected, minimal override makes the intended change reviewable and avoids carrying an obsolete key.",
+          "next": "render"
+        }
+      ]
+    },
+    "render": {
+      "prompt": "The corrected render shows the requested CPU value, but also changes an unrelated gateway field because a second values file was included. What should happen before the change window?",
+      "choices": [
+        {
+          "label": "Remove or justify the unintended override, render again with the exact final values-file order, and review the diff.",
+          "verdict": "best",
+          "outcome": "The reviewed artifact matches the intended change",
+          "explain": "Helm combines values inputs, so file order and all supplied files affect effective settings. Re-render after correcting the source and verify only approved changes remain."
+        },
+        {
+          "label": "Proceed because the requested CPU value is present in the rendered Deployment.",
+          "verdict": "avoid",
+          "outcome": "One correct field does not make unrelated changes safe",
+          "explain": "The render exposed an unapproved difference. Resolve it before upgrading the named release, then verify status and readiness after the change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A rendered Helm manifest contains the intended CPU request, but the existing `istiod` release is in namespace `istio-system` and the proposed upgrade command targets `mesh-system`. Should the operator run the upgrade because the render looks correct?
+No. The rendered resource value is only one part of the evidence. Confirm the existing release name and namespace with Helm, then render again with the exact inputs intended for the upgrade. Targeting a different namespace can create or address a different release, leaving the intended control plane unchanged.
+:::
 
 ## Summary
 

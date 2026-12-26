@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company runs a shipment service in a Kubernetes mesh. The service calls a licensed geocoding API and a public package repository. Security approves those destinations but wants an inventory of external dependencies and a stable source address for partner allowlisting. Today, pods can make arbitrary outbound connections, and the network team cannot tell an approved API call from an accidental dependency.
+:::
 
 ## What you need to know
 
@@ -96,21 +96,25 @@ Use a staged rollout. First deploy the registry and verify the service's connect
 
 A useful operational record includes the service account or workload labels, external hostname, protocol, owner, approval reference, network path, and test evidence. When the partner changes its hostname or allowlist, update the registration and network rule as one coordinated change. Periodically review whether the dependency remains required. An obsolete ServiceEntry may not itself allow a connection, but it can preserve routing and policy assumptions that confuse later reviews.
 
-## Common pitfalls
+:::predict A shipment pod resolves geocode.vendor.example and its ServiceEntry exists, but requests time out; the approved egress gateway has no matching access-log entry, while direct pod egress is blocked by the cluster firewall. What should the operator verify before changing the firewall?
+Verify the workload route actually sends that host and port through the egress gateway, then inspect gateway service endpoints, listener and destination configuration, and the ServiceEntry resolution and port. A ServiceEntry makes the external host known to the mesh but does not route traffic to a gateway or authorize the vendor account. Since the gateway has no matching entry and direct egress is blocked, the strongest explanation is a missing or mismatched mesh route. Preserve the firewall boundary until the intended path is demonstrated.
+:::
 
+:::warning Common pitfalls
 - **Treating ServiceEntry as a firewall rule.** Confirm outbound policy and network enforcement separately.
 - **Assuming a gateway provides a static IP.** Verify the NAT or external load balancing path that determines source identity.
 - **Sending every destination through one gateway.** Match only approved hosts and monitor gateway capacity.
 - **Using an HTTP route for opaque TLS paths.** Match the hostname and protocol features visible to the proxy.
 - **Testing only from a laptop.** Test from the real workload and verify both gateway legs.
 - **Ignoring DNS behavior.** External providers can change addresses; use a suitable resolution mode and keep firewall rules current.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how ServiceEntry represents an external destination in the mesh registry.
 - Choose direct egress or a gateway based on control, source identity, and operational needs.
 - Trace the route from workload through an egress gateway to the external endpoint.
 - Separate mesh routing from firewall, DNS, and provider allowlisting responsibilities.
+:::
 
 ## Summary
 

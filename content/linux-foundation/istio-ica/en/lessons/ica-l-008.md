@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software operator manages separate production and disaster-recovery clusters. The production mesh was installed with Helm, and its change board requires evidence that a release is healthy before the team closes the maintenance ticket. A prior upgrade left an old gateway behind, so the current plan must cover ownership, validation, rollback, and cleanup.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,26 @@ If the test fails in canary mode, the team returns the test namespace to the old
 
 After all workload groups pass, the change owner waits through the agreed observation period. Before closure, they check namespaces for stale revision labels, check Helm releases for unexpected or orphaned components, and confirm the gateway still serves the expected endpoints. They remove the old control plane or release only by the cleanup steps for that upgrade path. The ticket records the final versions, validation results, exceptions, and the person who approved cleanup.
 
-## Common pitfalls
+:::predict After a canary upgrade, Helm reports the new istiod release deployed and its pods are Ready, but a test namespace still shows proxies connected to the old revision and gateway requests succeed only intermittently; what evidence must pass before the team removes the old control plane?
+Keep the old revision. Confirm the test namespace is associated with the intended new revision, restart or reconnect workloads as required by the documented procedure, verify proxy connection state, and repeat the same application and gateway checks used for the baseline through the observation window. Helm state and pod readiness establish control-plane release health, not data-plane adoption or correct user traffic. Remove the prior revision only after the workload gate and rollback window both pass.
+:::
 
+:::warning Common pitfalls
 - **Using Helm status as the only success test.** It reports release state, so pair it with proxy, gateway, and application checks.
 - **Dropping previously supplied Helm values.** Reuse the reviewed values and confirm chart names, release names, and namespaces.
 - **Confusing Helm revision numbers with Istio revisions.** One is a release history concept; the other identifies a control-plane revision.
 - **Applying rendered YAML as though Helm had applied it.** Rendering and direct `kubectl` application have sequencing and cleanup caveats.
 - **Deleting CRDs during cleanup without checking dependents.** Custom resources can be removed with their types, so follow the specific uninstall guidance and inventory first.
 - **Combining mesh and application changes without separate gates.** Separate changes where practical so failures can be attributed and recovery is clear.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match the upgrade procedure to the installation method and source-to-target versions.
 - Explain why canary retains an old control plane while selected workloads are evaluated.
 - Distinguish Helm chart lifecycle revisions from Istio control-plane revision identifiers.
 - Validate both control-plane health and data-plane/application behavior before cleanup.
 - Preserve a release-specific rollback path and avoid premature deletion of old resources.
+:::
 
 ## Summary
 

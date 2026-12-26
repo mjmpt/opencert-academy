@@ -1,14 +1,38 @@
 ---
-exam: istio-ica
-lang: ja
 id: ica-l-028
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12
+objective_ids:
+- istio-ica-troubleshooting-3
+lang: ja
 title: データプレーン上でリクエストを追跡する
 summary: プロキシのステータスと Envoy の設定を使って、リクエストが意図したルートから外れる地点を特定します。
+origin: ai-draft
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod (Istio)
+  checked: '2026-12-13'
+  expect:
+  - SYNCED
+- url: https://istio.io/latest/docs/ops/common-problems/
+  title: Common Problems (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Common Problems
+  - troubleshooting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業が、カタログサービス用の新しい `DestinationRule` をデプロイします。あるクライアントデプロイメントからのリクエストは接続エラーになりますが、別の名前空間からのリクエストは成功します。オペレーターは、トラフィックが想定されるプロキシに到達しているか、Envoy に一致するルートとクラスターがあるか、利用可能なエンドポイントが存在するかを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -67,20 +91,24 @@ istioctl proxy-config endpoints catalog-ui-7d9c8b7f5d-q2m8n -n storefront \
 | クラスターはあるが、エンドポイントが空 | エンドポイント表示、ラベル、サービスディスカバリー | 条件を満たすワークロードはサブセットに一致するか？ |
 | 正常なエンドポイントがあるのに、エラーが続く | 宛先プロキシとアプリケーションログ | リクエストはアプリに到達したか？アプリは何を返したか？ |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **任意のレプリカを調べる。** 失敗したリクエストの正確な送信元 Pod を使い、正常なピアと比較してください。
 - **ルートを見つけた時点で調査を終える。** 選択されたクラスターとそのエンドポイント一覧まで確認してください。
 - **エンドポイントのないクラスターは Istiod の停止を意味すると考える。** まずサービスの所属関係とサブセットラベルを確認してください。
 - **直接 Pod にリクエストして、メッシュの成功を証明しようとする。** 調査対象のルートやポリシーを迂回する可能性があります。
 - **仮説を立てずにプロキシの状態をすべて出力する。** リスナー、ルート、クラスター、エンドポイントの順に証拠を追ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Envoy 設定におけるリスナー、ルート、クラスター、エンドポイントの役割を特定する。
 - 同期の問題を見つけるには `proxy-status` を、インストール済みの状態を調べるには `proxy-config` を選択する。
 - サブセットルートから、そのクラスターと利用可能なエンドポイントアドレスまで追跡する。
 - コントロールプレーンからの配信、プロキシのルーティング、ネットワーク到達性、アプリケーションの応答の問題を切り分ける。
+:::
+
+:::predict storefront の catalog-ui-7d9c8b7f5d-q2m8n からの catalog request が失敗します。proxy route は outbound|8080|v2|catalog.inventory.svc.cluster.local を選択し、cluster は存在しますが endpoint view は空です。DestinationRule subset は version=v2 を要求しますが、Ready な catalog Pod はすべて track=v2 です。別 namespace からは異なる route 経由で成功します。主な障害段階は route、cluster、endpoint、application のどれですか。label を変える前に何を確認しますか？
+主な障害段階は endpoint membership です。クライアントには一致する route と cluster がありますが、subset selector は version=v2 を要求する一方、Ready な Pod は track=v2 なので対象になりません。レビュー済みの設定を修正する前に、実際の DestinationRule、service selector、Pod label、意図した subset の契約をサービス担当者と確認します。別 namespace の成功は異なる route を使うため、この経路が正常である証拠にはなりません。修正後に endpoint list と制御された request を再確認します。
+:::
 
 ## まとめ
 
