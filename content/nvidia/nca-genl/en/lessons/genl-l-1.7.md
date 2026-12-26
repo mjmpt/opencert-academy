@@ -78,7 +78,7 @@ Decision: [prototype now | watchlist | ignore]
 - Confusing one result with a trend: A single striking score is a claim, not a trend. Look for independent convergence before committing budget.
 - Ignoring compute cost: A result needing ten times the hardware may be scientifically real and commercially useless. Note scale beside every claim.
 - Skipping the limitations section: Authors state their own weaknesses there. Summaries rarely do. The limitations section defines what the result cannot support.
-- Collecting papers without decisions: A reading list changes nothing. Each trend needs a brief, a cheapest test, and a قرار explicit decision.
+- Collecting papers without decisions: A reading list changes nothing. Each trend needs a brief, a low-cost test, and an explicit decision.
 :::
 
 :::exam-lens Exam focus
