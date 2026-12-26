@@ -1,14 +1,39 @@
 ---
 id: encor-l-6.2
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-6.2
 lang: ja
-title: "自動化ペイロード向け有効な JSON エンコード ファイルの構築"
-summary: "JSON オブジェクトは波括弧内部で二重引用符付き名と値を組み合わせます。配列、ネスト、カンマは末尾カンマなしの厳格な区切り規則に従います。ブールはワイヤ上で true と false の綴りを使います。Python 辞書はライブラリ エンコーダーにより確実に JSON へ直列化されます。パーサー検証は構文障害とモデル妥当性障害を分けます。"
+title: 自動化ペイロード向け有効な JSON エンコード ファイルの構築
+summary: JSON オブジェクトは波括弧内部で二重引用符付き名と値を組み合わせます。配列、ネスト、カンマは末尾カンマなしの厳格な区切り規則に従います。ブールはワイヤ上で true と false の綴りを使います。Python 辞書はライブラリ エンコーダーにより確実に JSON
+  へ直列化されます。パーサー検証は構文障害とモデル妥当性障害を分けます。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8259.txt
+  title: RFC 8259, The JavaScript Object Notation Data Interchange Format (IETF)
+  checked: 2026-12-10
+  expect:
+  - JavaScript Object Notation
+- url: https://docs.python.org/3/library/json.html
+  title: Python json module documentation
+  checked: 2026-12-10
+  expect:
+  - JSON
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 自動化スクリプトが、インターフェイス変更をコントローラー API へ投稿するときに失敗します。エラー応答はペイロードを指し、検査により末尾カンマ、引用符なし文字列、誤った括弧で閉じられたネスト オブジェクトが示されます。エンジニアは要求本文を、正しい文字列引用、数形式、ブール、ネストを持つ有効な JSON として再構築しなければなりません。このレッスンは、API サーバーがデバイス ロジックを一切実行する前に強制する文法規則を教えます。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,20 +88,71 @@ API ペイロードはリソースを映すためオブジェクトと配列を�
 | 数 | 先行プラスなしの10進数字 | 数値フィールドとして提示された引用符付き数 |
 | ブールと null | true、false、null 綴り | JSON テキスト内の Python True、False、None 綴り |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 別のプログラミング言語が許すため、最後のメンバー後に末尾カンマを加えること。
 - Python の True と False リテラルを手書き JSON ペイロードへコピーすること。
 - Python コードからコピーされたシェル例でオブジェクト名を一重引用符で引用すること。
 - ネスト オブジェクトを括弧で閉じ、後続メンバーを誤った親へ移動させること。
 - パーサー確認を実行せず、視覚検査後にペイロード正しいと宣言すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 厳格 JSON 文法でオブジェクト、配列、文字列、数、ブール、null を構築すること。
 - 視覚インデントだけではなく構造でネスト括弧を一致させること。
 - 正しいリテラル綴りで Python 辞書と JSON テキスト間を変換すること。
 - API モデル エラーをペイロード障害として扱う前に、ローカルで構文を検証すること。
+:::
+
+:::predict APIが変更を適用する前にペイロードを拒否しました。本文にはデバイス名を表す引用符なしの単語と、最後のオブジェクト メンバーの後ろに余分なカンマがあります。再試行する前に何を修正しますか？
+デバイス名をJSON文字列として引用符で囲み、末尾のカンマを削除します。次の要求を送る前にJSON全体の構造を検証します。
+:::
+
+```oca-lab
+{
+  "id": "encor-l-6.2-branch",
+  "type": "branch",
+  "title": "JSONペイロードを修正して検証する",
+  "prompt": "運用証拠が裏付ける対応を選び、続く事実を確認した後にもう一度判断してください。",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "引用符のないデバイス名と末尾のカンマを含む要求本文を、コントローラーが拒否しました。次に何をしますか？",
+      "choices": [
+        {
+          "label": "別の試行なら受け付けられるかもしれないので、同じ要求を再送する。",
+          "verdict": "avoid",
+          "outcome": "無効なペイロードを再送",
+          "explain": "構文エラーは決定的であり、再試行しても解消しません。"
+        },
+        {
+          "label": "名前を文字列として引用符で囲み、末尾のカンマを削除してからJSONを検証する。",
+          "verdict": "best",
+          "outcome": "ペイロードを修正",
+          "explain": "報告された2つの問題はいずれもJSON構文に違反しています。検証すれば、次のAPI呼び出し前に検出できます。",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "修正したペイロードは解析できましたが、APIは必須フィールドがないと報告しました。エンジニアは何を確認しますか？",
+      "choices": [
+        {
+          "label": "ペイロードのフィールドを文書化されたAPIモデルと照合し、正しい型で必須フィールドを追加する。",
+          "verdict": "best",
+          "outcome": "モデルに適合したペイロード",
+          "explain": "APIモデルで必須フィールドと期待される型が定義されています。"
+        },
+        {
+          "label": "サーバーが本文を受け付けるまで句読点を変更し続ける。",
+          "verdict": "avoid",
+          "outcome": "スキーマの問題を誤分類",
+          "explain": "構文検証後に必須フィールドが欠けている場合は、ペイロードの完全性の問題です。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

@@ -1,14 +1,38 @@
 ---
 id: encor-l-4.6
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-4.6
 lang: ja
-title: "NETCONF と RESTCONF の設定と検証"
-summary: "NETCONF は SSH 上の RPC 操作を名前付きデータストアに対して使います。RESTCONF は同じ YANG モデル上で HTTPS 動詞と URI パスを使います。候補検証とロックは同時設定ライターを保護します。エラー返信とステータス コードは失敗モデル要素に名前を付けます。実行中データストア読み取りにより、意図がライブ状態になったことが証明されます。"
+title: NETCONF と RESTCONF の設定と検証
+summary: NETCONF は SSH 上の RPC 操作を名前付きデータストアに対して使います。RESTCONF は同じ YANG モデル上で HTTPS 動詞と URI パスを使います。候補検証とロックは同時設定ライターを保護します。エラー返信とステータス コードは失敗モデル要素に名前を付けます。実行中データストア読み取りにより、意図がライブ状態になったことが証明されます。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc6241.txt
+  title: RFC 6241, Network Configuration Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Network Configuration Protocol
+- url: https://www.rfc-editor.org/rfc/rfc8040.txt
+  title: RFC 8040, RESTCONF Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - RESTCONF
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サービス プロバイダー形式の自動化チームは、CLI 出力をスクレイピングせずに 40 台のルーターへインターフェイス記述をプッシュしなければなりません。チームは、設定トランザクション向け YANG モデルを伴う SSH 上の NETCONF と、読みやすい API テスト向け HTTPS 上の RESTCONF を選びます。エンジニアは候補データストアと実行中データストアの違いを説明し、コミット前に変更を検証し、RESTCONF 要求が意図したインターフェイスだけを変えたことを証明しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,20 +88,28 @@ interface GigabitEthernet0/0/1
 | 意図検証 | 候補データに対する validate 操作 | 無効書込み試行後のエラー応答 |
 | 成功信号 | rpc-reply 内の ok 要素 | 使われた動詞向け 2xx HTTP ステータス |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - コミットされなかった候補データを編集した後に、本番が変わったと宣言すること。
 - RESTCONF 成功ステータスを、後に実行中リソースを読まずに証明として扱うこと。
 - 正確な無効モデル要素に名前を付ける NETCONF エラー タグを無視すること。
 - 資産プッシュ中にロック規律なしに、1 デバイスに対して 2 ライターを実行すること。
 - デバイス RESTCONF リソースと Catalyst Center コントローラー API リソースを混同すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - すべての検証ステップで候補、実行中、運用データストア読み取りを分けること。
 - NETCONF 操作と RESTCONF 動詞を、読み取り、作成、置換、削除の意図へ対応させること。
 - コミット完了前に無効モデル データを拒否するため validate とエラー返信を使うこと。
 - トランザクション成功後にデバイス状態読み取りで API 変更を確認すること。
+:::
+
+:::predict NETCONF が RPC エラーを返し、running configuration には古い説明が残っています。変更を再試行する前に、何を確認しますか？
+RPC エラーの詳細、candidate の状態、モデルの namespace、leaf の型、デバイス機能を確認します。
+:::
+
+## ケースレビューと判断根拠
+
+エンジニアが説明とルーティング ポリシーの leaf を変更した後、NETCONF の edit-config 要求は RPC エラーを返しました。running configuration には古い説明が残っています。namespace またはデータ型の誤りも考えられます。また、ポリシー leaf の検証で拒否され、トランザクション全体が適用されなかった可能性もあります。再試行前に RPC エラー全体を読み、candidate datastore を調べます。YANG モジュールのリビジョン、namespace、leaf の型、親パスをデバイスの capabilities と照合します。TCP 接続や HTTP ステータスだけで成功と判断しません。デバイスが candidate configuration に対応する場合は、必要に応じてロックを取得し、意図した変更をステージングして検証、commit し、running state を確認します。RESTCONF を使う場合は、リソース URI と応答コードを確認し、操作対象が単一リソースか、より広い構成かを把握します。構文が正しくても、同時編集で前提が無効になることがあります。ロック競合は別セッションの存在を示すものであり、必ずしも構成の誤りではありません。変更前後の状態、トランザクション結果、サービス レベルの確認を記録します。ロールバックが必要な場合は、記録した意図状態を同じ統制された方法で復元します。通信の成功は、モデル化された変更が受理または commit されたことを保証しません。通信、モデル検証、トランザクション状態、運用確認を分けて扱います。
 
 ## まとめ
 

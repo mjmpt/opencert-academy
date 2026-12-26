@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A manufacturing group operates one company wide routing protocol today and is evaluating whether to standardize on EIGRP everywhere or move the largest plant to OSPF. The operations lead asks for a fair comparison: convergence behavior, address family support, summarization control, scaling boundaries and operational familiarity. The design board needs a recommendation based on protocol mechanics rather than personal preference, and the lesson must give students a reliable way to answer compare questions without memorizing slogans.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,70 @@ The design board uses the same contrast for policy. The plant keeps OSPF because
 | Backup path | Recalculate after database change | Feasible successor can switch instantly |
 | Exam vocabulary | LSA, area ID, cost, Full adjacency | Reported distance, feasible distance, successor |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling an OSPF backup path a feasible successor, which imports DUAL vocabulary into a link state protocol.
 - Assuming EIGRP always queries during failure and ignoring feasibility condition checks.
 - Changing OSPF reference bandwidth on one router and expecting local path effects only.
 - Summarizing EIGRP inside a query region so broadly that DUAL queries scope across the enterprise.
 - Choosing a route by metric alone while administrative distance decides between protocols.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare OSPF link state areas with EIGRP DUAL feasibility in vocabulary and behavior.
 - Read neighbor and topology output for each protocol and name the backup mechanism.
 - Use administrative distance when OSPF and EIGRP routes compete for one prefix.
 - Match scale, hierarchy or vendor hints to the protocol pattern a stem describes.
+:::
+
+:::predict An OSPF neighbor stays in ExStart after a link migration. Both routers can ping each other, and the adjacency is stable at other sites. What evidence should guide the first configuration comparison?
+Compare the two interfaces for MTU and OSPF network and area parameters, then inspect the database description exchange. Successful ping proves basic reachability but not compatible database exchange; an MTU mismatch is a leading explanation for this state.
+:::
+
+```oca-lab
+{
+  "id": "encor32-ospf-adjacency",
+  "type": "branch",
+  "title": "OSPF adjacency evidence decision",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "Two wired neighbors exchange small pings but stall during OSPF database exchange. The interface MTUs differ. What should change first?",
+      "choices": [
+        {
+          "label": "Match the documented interface MTU after validating both ends and retest adjacency.",
+          "outcome": "The two interfaces have different MTU values and database description exchange stalls.",
+          "verdict": "best",
+          "explain": "Align the intended MTU under change control and verify the neighbor reaches Full.",
+          "next": "step2"
+        },
+        {
+          "label": "Raise transmit power because ping succeeds.",
+          "outcome": "The database exchange still encounters different packet size limits.",
+          "verdict": "avoid",
+          "explain": "Transmit power does not reconcile the MTU values advertised by OSPF neighbors."
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "The MTUs now match. Another adjacency on the same site still fails after a template change. What should the engineer compare?",
+      "choices": [
+        {
+          "label": "Compare area and network type on the two ends of this adjacency.",
+          "outcome": "Both ends share the area, but their network types differ.",
+          "verdict": "best",
+          "explain": "Correct the unintended interface setting and observe this neighbor without disrupting unrelated adjacencies."
+        },
+        {
+          "label": "Clear all routing processes across the site immediately.",
+          "outcome": "Healthy adjacencies also have to form again.",
+          "verdict": "avoid",
+          "explain": "A site-wide reset interrupts working routes and leaves any template mismatch in place."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

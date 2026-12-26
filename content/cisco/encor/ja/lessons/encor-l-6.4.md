@@ -1,14 +1,39 @@
 ---
 id: encor-l-6.4
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-6.4
 lang: ja
-title: "インベントリ、テンプレート、assurance 自動化向け Catalyst Center API"
-summary: "Catalyst Center API は HTTPS 上でインベントリ、テンプレート、assurance リソースを露出します。トークンは期限と役割ベース認可とともに API 呼び出しを認証します。ページネーション規律により、大規模コレクションの黙った切り捨てが防がれます。レポート アイデンティティは展開権限ではなく読み取り役割を受け取ります。リソース、メソッド、出所言明により、統合が監査可能になります。"
+title: インベントリ、テンプレート、assurance 自動化向け Catalyst Center API
+summary: Catalyst Center API は HTTPS 上でインベントリ、テンプレート、assurance リソースを露出します。トークンは期限と役割ベース認可とともに API 呼び出しを認証します。ページネーション規律により、大規模コレクションの黙った切り捨てが防がれます。レポート
+  アイデンティティは展開権限ではなく読み取り役割を受け取ります。リソース、メソッド、出所言明により、統合が監査可能になります。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8040.txt
+  title: RFC 8040, RESTCONF Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - RESTCONF
+- url: https://www.rfc-editor.org/rfc/rfc6241.txt
+  title: RFC 6241, Network Configuration Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Network Configuration Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 運用チームは、スイッチ 900 台へログインせずに週次コンプライアンス レポートを望んでいます。データはすでに Cisco Catalyst Center インベントリ、テンプレート結果、assurance ヘルス ビューに存在します。チームは、デバイスを列挙し、コンプライアンス状態を取得し、問題要約をチケット システムへエクスポートする読み取り中心統合を構築します。エンジニアは、統合を信頼できるものにする API リソース ファミリー、認証トークン、ページネーション振る舞いを説明しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -62,20 +87,24 @@ HTTP/1.1 200 OK
 | ページネーション | フィルタ記録とともにコレクション枯渇までページする | 成長後に最初のページだけをカバーするレポート |
 | リソース意図 | 読み取りまたはワークフロー目的に一致するメソッドとパス | 展開アクションとして扱われる GET コレクション |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - チーム共有レポート スクリプトにコントローラー トークンをハードコードすること。
 - 最初のインベントリ ページだけを読み、不完全なコンプライアンス レポートを公表すること。
 - 読み取り専用レポート アイデンティティにテンプレート展開権限を付与すること。
 - コントローラー API リソースをデバイス RESTCONF YANG パスとして扱うこと。
 - クエリ時刻とフィルタを記録せずに inventory と assurance エクスポートを結合すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Catalyst Center リソース ファミリーを説明すること: デバイス、テンプレート、コンプライアンス、assurance。
 - トークン取得、期限更新、最小権限コントローラー役割を説明すること。
 - 大規模コレクションを完全にページし、エクスポート証拠とともにフィルタを記録すること。
 - 読み取り統合リスクとテンプレート展開変更リスクを分けること。
+:::
+
+:::predict Catalyst Centerのインベントリ クエリはデバイス レコードを返しました。一方、テンプレート展開は一部完了と報告し、assuranceには1件のクライアント ヘルス変化が表示されています。展開を再実行する前に、オペレーターはどの証拠を集めるべきですか？
+展開タスクとデバイスごとの結果を確認し、現在のデバイス設定と関連するassurance状態を検証します。一部完了という結果だけでは、すべてのデバイスで再試行が必要とは判断できません。
+:::
 
 ## まとめ
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An audit of core routers finds telnet enabled on VTY lines, three shared local accounts with no owner and one dormant contractor account from a project two years earlier. The security office requires SSH only management, named local accounts during migration and centralized AAA authentication with a survivable fallback. The engineer must configure line security, local user records and AAA method lists in an order that never locks operators out of the estate.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,30 @@ Verification uses three separate logins. A normal login proves RADIUS authentica
 | Authentication method list | Ordered identity sources for login | Server group first, local only if fallback intended |
 | Server group | Radius or TACACS+ servers with dead time behavior | Reachable servers and tested failover |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Pointing VTY lines at AAA with no local fallback before testing named local accounts.
 - Leaving transport input all on VTY lines while hardening passwords elsewhere.
 - Defining a server group that no login method list references.
 - Swapping device administration method lists with 802.1X network access lists.
 - Keeping shared dormant accounts because removing them feels risky without an owner review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure VTY transport, timeout, access class and login binding in line blocks.
 - Create named local users and place local fallback deliberately in method order.
 - Build RADIUS or TACACS+ server groups and apply login authentication lists.
 - Verify with normal login, server outage fallback and failed attempt records.
+:::
+
+:::predict SSH through the VTY times out on the remote AAA method, while console login with the named local account succeeds. What should be checked before changing fallback?
+Verify server reachability, method-list semantics, and that the intended method list is bound to the VTY lines.
+:::
+
+## Case review and decision evidence
+
+During a planned AAA server upgrade, SSH logins from the jump host fail, while console login with the named local account still works. The device log shows the configured remote method timing out, and the method list names local as a later method. A competing explanation is an invalid local password, but the console success disproves that for this account. Check server reachability, shared configuration, and timeout behavior from the device, then confirm the exact method list applied to the VTY lines. Fallback only occurs according to the configured method semantics; a server rejection is not equivalent to an unavailable server in every policy. A broad fallback can also unintentionally accept local credentials when remote authorization is expected. Keep a tested console path and a uniquely named emergency account with controlled custody. Verify login from an approved source, privilege assignment, and accounting records before declaring recovery. Change one AAA dependency at a time and preserve a rollback path. The evidence supports a remote service timeout, not a need to disable AAA globally or grant shared credentials.
+
+The local console success establishes that a named local credential works, while the VTY timeout points to the remote method path. Confirm line binding and failure semantics before changing fallback policy.
 
 ## Summary
 

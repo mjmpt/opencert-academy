@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A branch router loses its primary uplink several times a month. Each time an operator manually enables a backup enabling configuration through a secondary path and records the outage. The team wants the router itself to react to a specific interface event: when the primary link goes down, log the event, send a message and apply a prepared backup route change for a bounded period. The engineer builds an Embedded Event Manager applet with a clear trigger, actions, persistence limits and a test plan.
+:::
 
 ## What you need to know
 
@@ -71,20 +71,71 @@ The deployment record then scopes the applet to branch routers with the same dua
 | Safety limits | Bound run time and recursive triggering | Applet actions retrigger the same event in a loop |
 | Verification | History, counters and resulting device state | Trigger tested without rollback commands written |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Writing actions with no event detector and expecting the applet to run on a schedule by default.
 - Matching every interface link event when the design only concerns one primary uplink.
 - Applying broad configuration actions without a tested rollback path for the recovery state.
 - Letting applet actions retrigger the same event without run limits or state guards.
 - Deploying a branch survivability applet to core devices where central control should own the reaction.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Construct event clause, ordered actions and applet name as one structural unit.
 - Narrow triggers by interface, state or syslog pattern from the scenario sentence.
 - Test with a controlled trigger, history output and written rollback commands.
 - Place EEM where local reaction must survive controller unreachability.
+:::
+
+:::predict A branch EEM history shows one run for the primary uplink down event and the backup route appears in running configuration. The applet is scoped to branch routers, but a core router has a similar interface name. What does the evidence support and what should deployment scope remain?
+The evidence supports one intended branch trigger and route action. Keep the applet scoped to the tested branch role; the similar core interface name does not establish matching failure behavior.
+:::
+
+```oca-lab
+{
+  "id": "encor-l-6.6-branch",
+  "type": "branch",
+  "title": "Test a bounded local response",
+  "prompt": "Choose the response supported by the operational evidence, then reassess after the follow-up fact.",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "During an approved window, the primary branch uplink goes down. EEM history records one applet run and the backup route appears. What should the operator confirm next?",
+      "choices": [
+        {
+          "label": "Deploy the applet to core routers because their interface names are similar.",
+          "verdict": "avoid",
+          "outcome": "Role scope ignored",
+          "explain": "Similar names do not prove the same trigger semantics or recovery design on core devices."
+        },
+        {
+          "label": "Confirm the prepared route and recovery behavior on the branch, then retain branch-only scope.",
+          "verdict": "best",
+          "outcome": "Controlled branch result",
+          "explain": "History and route state support the intended local action; role scope matches the tested design.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The primary link returns, but the backup route remains configured. What is the next operational step?",
+      "choices": [
+        {
+          "label": "Follow the documented recovery procedure, verify the intended route state, and record the result.",
+          "verdict": "best",
+          "outcome": "Recovery verified",
+          "explain": "A read back after the paired recovery step confirms the device returned to the planned state."
+        },
+        {
+          "label": "Assume the route will disappear automatically and close the change.",
+          "verdict": "avoid",
+          "outcome": "Recovery unverified",
+          "explain": "The evidence shows the route remains. The recovery action must be confirmed or applied according to the approved plan."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

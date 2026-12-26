@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A junior engineer inherits a script that logs in to switches, collects interface status and prints one line per port. The team wants the script explained before it is modified for a larger rollout. The lead reviews variables, data structures, loops, functions, imports and error handling in plain language. The lesson teaches students to read a short automation script the way an exam stem presents one: predict output, spot the failing line and name the component that controls behavior.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,24 @@ The operator review then attaches production concerns to the traced script. Hard
 | Function definition and call | What arguments enter and what returns | Defined but never called, or no return |
 | Import and library call | Which external capability is invoked here | Missing import name at call time |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Guessing output from the intended purpose instead of tracing values in execution order.
 - Missing that a line dedented out of a loop executes once after all iterations.
 - Assuming a defined function runs by itself without a call site.
 - Comparing a string collected value with an integer threshold without conversion.
 - Hardcoding device passwords in a script that will be copied across the team.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace variables, loops, conditionals and function returns to predict exact output.
 - Name list and dictionary access patterns for device and interface data.
 - Recognize imports, function calls and exception handling structure in short scripts.
 - Separate basic interpretation from production hardening concerns such as secrets and timeouts.
+:::
+
+:::predict A script loops over interfaces with statuses `up` and `down`, appending only `up` names to a list, then prints the list length. A supplied run records three `up` statuses and one `down`. What value prints, and which operation determines it?
+It prints `3`. The conditional controls which loop iterations append to the list, and the final length reflects only those matching interfaces.
+:::
 
 ## Summary
 

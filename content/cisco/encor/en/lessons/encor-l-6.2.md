@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An automation script fails when it posts an interface change to a controller API. The error response points at the payload, and inspection shows trailing commas, unquoted strings and a nested object closed with the wrong bracket. The engineer must rebuild the request body as valid JSON, with correct string quoting, number formats, booleans and nesting. The lesson teaches the grammar rules that API servers enforce before any device logic runs.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,71 @@ The script repair then serializes a Python dictionary through the json library d
 | Number | Decimal digits without leading plus | Quoted number presented as a numeric field |
 | Boolean and null | true, false, null spellings | Python True, False, None spellings in JSON text |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Adding trailing commas after the last member because another programming language allows them.
 - Copying Python True and False literals into a handwritten JSON payload.
 - Quoting object names with single quotes in shell examples copied from Python code.
 - Closing a nested object with a bracket and shifting later members to the wrong parent.
 - Declaring a payload correct after visual inspection without running a parser check.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build objects, arrays, strings, numbers, booleans and null with strict JSON grammar.
 - Match nested brackets by structure rather than by visual indentation alone.
 - Convert between Python dictionaries and JSON text with correct literal spellings.
 - Validate syntax locally before treating an API model error as a payload fault.
+:::
+
+:::predict An API rejects a payload before applying any change. The body contains a bare word for a device name and a trailing comma after the final object member. What should be corrected before retrying?
+Quote the device name as a JSON string and remove the trailing comma. Validate the complete JSON structure before sending another request.
+:::
+
+```oca-lab
+{
+  "id": "encor-l-6.2-branch",
+  "type": "branch",
+  "title": "Repair and verify a JSON payload",
+  "prompt": "Choose the response supported by the operational evidence, then reassess after the follow-up fact.",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "A controller rejects a request body containing an unquoted device name and a trailing comma. What is the next step?",
+      "choices": [
+        {
+          "label": "Retry the same request because the controller may accept it on another attempt.",
+          "verdict": "avoid",
+          "outcome": "Invalid payload repeated",
+          "explain": "Syntax errors are deterministic and do not recover through retries."
+        },
+        {
+          "label": "Quote the name as a string, remove the trailing comma, and validate the JSON before sending.",
+          "verdict": "best",
+          "outcome": "Payload corrected",
+          "explain": "Both reported issues violate JSON syntax; validation catches them before another API call.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The corrected payload parses, but the API reports a missing required field. What should the engineer inspect?",
+      "choices": [
+        {
+          "label": "Compare the payload fields with the documented API model and add the required field with the correct type.",
+          "verdict": "best",
+          "outcome": "Model-aligned payload",
+          "explain": "The API model defines required fields and their expected types."
+        },
+        {
+          "label": "Keep changing punctuation until the server accepts the body.",
+          "verdict": "avoid",
+          "outcome": "Schema issue misclassified",
+          "explain": "A missing required field is a payload completeness issue after syntax validation."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

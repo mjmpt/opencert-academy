@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A voice gateway intermittently drops registration packets that never appear in syslog and SNMP shows clean interfaces. The engineer needs wire evidence at the access switch without disconnecting users or installing a hardware tap during business hours. The plan uses a local SPAN session to a monitor port for initial capture, then considers RSPAN across trunks and ERSPAN toward a remote analyzer for a follow up window. The lesson must state what mirroring cannot fix and how session filters keep capture files readable.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,30 @@ The follow up plan chooses ERSPAN for the next window because the analyzer team 
 | ERSPAN | Copies encapsulated in GRE over routed paths | Analyzer is across Layer 3 boundaries |
 | Flow export | Conversation records sent to a collector | Volume and top talker evidence is enough |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Connecting a user workstation to the SPAN destination port and expecting normal endpoint service.
 - Building an RSPAN session while the RSPAN VLAN is blocked on an intervening trunk.
 - Concluding that production packets are missing when only destination copies were dropped.
 - Capturing both directions on a busy trunk with no filter and producing an unusable file.
 - Leaving sessions active indefinitely and exporting sensitive mirrored traffic without a ticket reason.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select SPAN, RSPAN or ERSPAN from same switch, trunk domain or routed analyzer placement.
 - Configure source, filter, destination and session verification on IOS XE.
 - State destination saturation as a capture validity limit separate from production forwarding.
 - Reserve the RSPAN VLAN for mirrored traffic and carry it consistently on trunks.
+:::
+
+:::predict SPAN counters rise on Gi1/0/12, but the analyzer capture is empty and its NIC runs at 1 Gb/s while the source uplink is 10 Gb/s. What should the technician check before deciding the endpoint sent no packets?
+Compare source and destination rates and analyzer drop or buffer counters, then verify the monitor path.
+:::
+
+## Case review and decision evidence
+
+SPAN session shows source Gi1/0/12 and destination Gi1/0/48, but the capture contains no DHCP exchange for the affected workstation. The switch counters show the source port is up and carries the expected VLAN. A competing explanation is that the workstation never sent DHCP; the capture alone cannot establish that because the monitor destination is connected to an analyzer that negotiates at 1 Gb/s while the source uplink is 10 Gb/s. Compare mirrored packet counts with ingress counters and verify the monitor NIC and capture buffer before concluding the client is silent. If the source and destination are on the same switch, local SPAN is the narrowest path. RSPAN is justified only when the analyzer is remote across a Layer 2 domain, and ERSPAN only when routed transport is required. Each added transport stage introduces VLAN or tunnel dependencies and can drop or reorder evidence. Record the session source, direction, filters, destination, and analyzer interface state in the ticket. Remove the session after the maintenance window because monitoring destinations can affect normal port use.
+
+SPAN can omit packets when the destination cannot accept the aggregate mirrored rate. A quiet capture is therefore not proof of quiet source traffic. Check both ends of the observation path before narrowing the fault to an endpoint.
 
 ## Summary
 

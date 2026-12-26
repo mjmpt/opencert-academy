@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A security audit finds three unrelated findings in one week. Switch logs carry timestamps three minutes apart, an outside partner cannot reach a published test server behind the edge router and a closet gateway failure requires readdressing forty hosts by hand. The network lead must interpret NTP and PTP from device output, configure NAT and PAT with a clear inside and outside view and set HSRP or VRRP so hosts survive a gateway failure without changing their addressing. Each finding looks administrative and each one can stop an investigation or a customer connection.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,24 @@ Verification traffic is planned per mechanism instead of one generic ping. The t
 | Static NAT | Publish one inside host at one outside address | Translation tuple after inbound test |
 | HSRP or VRRP | Keep one virtual gateway across routers | Active and standby state with virtual IP |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Reading NTP output for the word synchronized while ignoring a large offset value.
 - Recommending PAT overload as the clean answer for a dedicated published server.
 - Reversing inside local and inside global when reading a translation table.
 - Installing a gateway protocol on access switches that own no Layer 3 VLAN interface.
 - Testing NAT with no generated flow and concluding that an empty table proves failure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret NTP associations, offsets and strata, and contrast PTP grandmaster synchronization.
 - Configure static NAT, dynamic NAT and PAT with correct inside and outside direction.
 - Configure HSRP or VRRP groups with priority, timers, tracking and preempt knowledge.
 - Verify each service with its own output: associations, translations and standby state.
+:::
+
+:::predict A branch application works by IP address but fails by hostname following a network change. NTP is synchronized and the default route is present. Which targeted evidence should be gathered before modifying NAT?
+Compare resolver configuration and query results from the affected client with a working client, including the returned address and search suffix. A correct direct-IP path with failed or incorrect name resolution isolates the issue above forwarding and does not justify a NAT change.
+:::
 
 ## Summary
 

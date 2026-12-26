@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A cloud operations group runs tenant networks across four data center rooms. The rooms share a routed IP underlay, yet tenant broadcast domains must remain separate and virtual machines must move between rooms. The team evaluates VXLAN with a 24 bit segment identifier and asks how endpoint learning works without a control plane, what changes when EVPN carries reachability and how loop prevention differs from spanning tree in a routed fabric.
+:::
 
 ## What you need to know
 
@@ -73,20 +73,24 @@ The team also verifies MTU with a large tenant frame test before declaring succe
 | Underlay routing | VTEP to VTEP IP reachability | Encapsulation overhead and MTU symptoms |
 | Tenant segment | VNI separates Layer 2 domains | Same MAC address valid in two VNIs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating the VNI as a VLAN value limited to 4096 instead of a 24 bit segment identifier.
 - Calling VXLAN encapsulation encryption because tenant frames are not visible in plain form.
 - Blaming spanning tree in the routed underlay for a VTEP reachability fault.
 - Ignoring encapsulation overhead until large tenant frames fragment across rooms.
 - Declaring a MAC conflict when the same address legitimately exists in two VNIs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe VTEP encapsulation, VNI segmentation and underlay VTEP reachability.
 - Contrast flood and learn discovery with EVPN control plane advertisements.
 - Budget MTU for VXLAN and UDP overhead across the underlay.
 - Keep tenant segment state separate from underlay routing state during verification.
+:::
+
+:::predict A remote site reports that one VLAN cannot reach a shared service after an EVPN change. Route-type output shows the MAC route at one leaf, while the affected host remains silent. Which evidence should you compare next to distinguish a missing remote MAC advertisement from a local access-port learning issue?
+Compare the affected leaf MAC table and EVPN MAC/IP route for the exact VLAN and MAC, then check the remote VTEP and route-target import state. A local MAC entry without the remote EVPN route points toward advertisement or import; absence of both points first toward local learning.
+:::
 
 ## Summary
 

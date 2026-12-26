@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A university replaces a flat campus network where every incoming cable could reach the finance VLAN. The security office needs per user policy that follows a student from a dormitory jack to a library wireless connection. The network team proposes Cisco SD-Access with a fabric control plane, virtual networks and scalable group tags. The project lead must explain how the fabric differs from a traditional campus, how traditional devices remain connected during migration and why the control plane matters more than another VLAN design.
+:::
+
+:::predict The campus pilot shows the endpoint in the correct virtual network but packets are denied because its group policy class differs from the server group; which fabric concept is evidenced?
+The virtual network provides segmentation, while scalable group policy expresses the group based access decision. Correcting a route or VLAN alone would not resolve a policy classification mismatch.
+:::
 
 ## What you need to know
 
@@ -75,20 +79,68 @@ Migration testing then connects a traditional finance server VLAN through the bo
 | Endpoint movement | New MAC learned at new switch | Mapping updated, address can stay stable |
 | Legacy connection | Direct trunk or routed link | Border node handoff to traditional networks |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "encor-13-fabric-policy-check",
+  "title": "Separate fabric location from group policy",
+  "type": "branch",
+  "start": "classification",
+  "nodes": {
+    "classification": {
+      "prompt": "The moved endpoint is visible in the correct virtual network, but the server denies its session because the endpoint group differs from the server group. What should the operator inspect?",
+      "choices": [
+        {
+          "label": "Change the underlay route to the server subnet",
+          "verdict": "avoid",
+          "outcome": "A route change does not correct a group based policy mismatch.",
+          "explain": "The endpoint is already visible in its virtual network and the denial names group difference. Routing is not the first unresolved decision."
+        },
+        {
+          "label": "Verify endpoint group assignment and the group policy rule for the server",
+          "next": "location",
+          "verdict": "best",
+          "outcome": "The evidence points to policy classification, not missing endpoint location.",
+          "explain": "Reachability within the virtual network is established. Compare the observed source group and destination group with the intended access rule."
+        }
+      ]
+    },
+    "location": {
+      "prompt": "After correcting the group, the moved endpoint is still intermittently sent to its previous site; what evidence distinguishes this from the policy issue?",
+      "choices": [
+        {
+          "label": "Compare current endpoint registration and cached location at the ingress edge",
+          "verdict": "best",
+          "outcome": "Stale location state can direct traffic to an old attachment even after policy is correct.",
+          "explain": "The intermittent old-site path is a location symptom. Check control plane registration and edge cache timestamps separately from the group rule."
+        },
+        {
+          "label": "Broaden the group policy to permit all destinations",
+          "verdict": "avoid",
+          "outcome": "A broad permit hides the original policy boundary and cannot update location state.",
+          "explain": "The symptom is now a stale path to the previous site. Expanding access would neither refresh the endpoint map nor preserve least privilege."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Describing SGT values as VLAN numbers or VXLAN identifiers instead of policy labels.
 - Answering an SD-Access stem with spanning tree root election as the main mechanism.
 - Forgetting the border node when a stem asks how a traditional server VLAN reaches fabric endpoints.
 - Assuming fabric policy removes the need for routed borders to data centers and the wide area.
 - Confusing the SD-Access control plane mapping with a DNS lookup performed by the host.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign edge, border and control roles to the data plane, control plane and policy questions.
 - Explain virtual networks for segmentation and SGTs for group based policy.
 - Describe identity to location mapping as the fabric answer to endpoint mobility.
 - Name border nodes as the interoperation point with a traditional campus.
+:::
+
+## Case decision lab
 
 ## Summary
 

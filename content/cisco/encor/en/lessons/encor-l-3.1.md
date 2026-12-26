@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 After a wiring closet refresh, users on VLAN 30 cannot reach servers while VLAN 20 works normally. The new access switch shows its uplink as a trunk, yet the server VLAN is missing from the trunk and one EtherChannel member sits suspended. Spanning tree reports a recent topology change on the same ports. The engineer must isolate trunk allowed VLAN faults, EtherChannel negotiation faults and RSTP port role issues in an order that proves each layer before changing the next one.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,70 @@ Cleared counters and a fresh spanning tree check confirm the repair. VLAN 30 fra
 | RSTP role and state | Forwarding with intended root path | Discarding role on the only path |
 | Native VLAN | Same value on both trunk ends | Untagged frames land in different VLANs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Checking the VLAN database and declaring the trunk healthy without reading allowed VLAN lists.
 - Fixing one EtherChannel member and leaving the other member with mismatched trunk settings.
 - Expecting LACP active to bundle with a statically configured on peer.
 - Calling a discarding spanning tree port broken when it is blocking a redundant loop path by design.
 - Testing IP reachability before confirming that VLAN frames can cross the uplink at all.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read trunk output for mode, native VLAN and allowed VLANs on both ends.
 - Match LACP and PAgP modes and name suspended member causes.
 - Name RSTP roles and states from show spanning tree output.
 - Apply the troubleshooting order: link, trunk, bundle, spanning tree, then IP.
+:::
+
+:::predict After a maintenance window, one access switch reports rising FCS errors on a single uplink. The interface is up and traffic still passes, while a second port on the same switch is clean. Which next check best separates a physical-path fault from a general switch load issue?
+Correlate the affected interface counters and link events with the far-end interface, optics or cable checks, and error timing. Errors isolated to that link support a path problem; broad utilization alone does not explain interface-specific FCS growth.
+:::
+
+```oca-lab
+{
+  "id": "encor31-link-evidence",
+  "type": "branch",
+  "title": "Ethernet uplink evidence decision",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "Only one uplink shows increasing FCS errors over the same five minutes. It stays up. Where should the investigation begin?",
+      "choices": [
+        {
+          "label": "Treat isolated FCS growth on this link as physical-path evidence.",
+          "outcome": "Matched interface counters show errors only on this link.",
+          "verdict": "best",
+          "explain": "Keep the change scoped to supported cable or optic checks and record before and after counters.",
+          "next": "step2"
+        },
+        {
+          "label": "Change routing policy because the link remains up.",
+          "outcome": "The link still receives damaged frames.",
+          "verdict": "avoid",
+          "explain": "Changing a route does not repair errors detected on the Ethernet frame."
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "The far end reports receive errors after an unsupported optic was fitted. What should the technician do in the change window?",
+      "choices": [
+        {
+          "label": "Record optical and error readings, correct the mismatched component, and verify the counter rate.",
+          "outcome": "The far end reports receive errors and the replacement optic is unsupported.",
+          "verdict": "best",
+          "explain": "Correct the media mismatch through the approved window and confirm the error delta stops increasing."
+        },
+        {
+          "label": "Replace all access switches to remove a possible load problem.",
+          "outcome": "Working access switches are taken offline unnecessarily.",
+          "verdict": "avoid",
+          "explain": "The errors are confined to the link with the replacement optic. A fleet replacement would obscure the effect of correcting that component."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

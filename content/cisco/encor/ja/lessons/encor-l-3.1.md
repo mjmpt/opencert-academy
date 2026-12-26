@@ -1,14 +1,39 @@
 ---
 id: encor-l-3.1
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-3.1
 lang: ja
-title: "レイヤ2 トラブルシューティング: トランク、EtherChannel、RSTP"
-summary: "802.1Q トランクは native VLAN、許可リスト、カプセル化の判断を分けます。EtherChannel メンバーはバンドルするために設定とネゴシエーション モードを一致させる必要があります。RSTP は高速ハンドシェイクとともに root、designated、alternate、backup の役割を使います。スパニングツリー出力は意図したブロックと実際の障害を区別します。すべてのチケットで、レイヤ2 確認がゲートウェイやルーティングの結論に先行します。"
+title: 'レイヤ2 トラブルシューティング: トランク、EtherChannel、RSTP'
+summary: 802.1Q トランクは native VLAN、許可リスト、カプセル化の判断を分けます。EtherChannel メンバーはバンドルするために設定とネゴシエーション モードを一致させる必要があります。RSTP は高速ハンドシェイクとともに root、designated、alternate、backup
+  の役割を使います。スパニングツリー出力は意図したブロックと実際の障害を区別します。すべてのチケットで、レイヤ2 確認がゲートウェイやルーティングの結論に先行します。
+origin: ai-draft
+sources:
+- url: https://standards.ieee.org/ieee/802.1Q/10323
+  title: IEEE 802.1Q-2022, Bridges and Bridged Networks (IEEE)
+  checked: 2026-12-10
+  expect:
+  - 802.1Q-2022
+- url: https://standards.ieee.org/ieee/802.3/6047/
+  title: IEEE 802.3, Ethernet (IEEE)
+  checked: 2026-12-10
+  expect:
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 配線クローゼットのリフレッシュ後、VLAN 30 のユーザーはサーバーに到達できませんが、VLAN 20 は正常に動作しています。新しいアクセス スイッチはアップリンクをトランクとして表示しますが、サーバー VLAN はトランクに欠けており、EtherChannel メンバーが 1 つサスペンドされています。スパニングツリーは同じポートで最近のトポロジ変更を報告しています。エンジニアは、各レイヤを証明してから次のレイヤを変える順序で、トランク許可 VLAN 障害、EtherChannel ネゴシエーション障害、RSTP ポート役割の問題を分離しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -60,20 +85,70 @@ ACCESS2# show spanning-tree vlan 30 | include Root
 | RSTP 役割と状態 | 意図した root 経路で forwarding | 唯一の経路上で discarding 役割 |
 | Native VLAN | トランク両端で同じ値 | タグなしフレームが異なる VLAN に着地する |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - VLAN データベースを確認し、許可 VLAN リストを読まずにトランク健全と宣言すること。
 - EtherChannel メンバーを 1 つ直し、別のメンバーを不一致トランク設定のままにすること。
 - 静的に設定された on ピアと LACP active がバンドルすると期待すること。
 - 設計上冗長ループ経路をブロックしている discarding スパニングツリー ポートが壊れていると呼ぶこと。
 - VLAN フレームがアップリンクを横切れるか確認する前に、IP 到達性をテストすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トランク出力で、両端のモード、native VLAN、許可 VLAN を読むこと。
 - LACP と PAgP モードを一致させ、サスペンド メンバーの原因に名前を付けること。
 - show spanning tree 出力から RSTP 役割と状態に名前を付けること。
 - トラブルシューティング順序を適用すること: リンク、トランク、バンドル、スパニングツリー、その後 IP。
+:::
+
+:::predict メンテナンス後、あるアクセススイッチで単一アップリンクの FCS エラーが増加しています。インターフェイスは up で通信も続いていますが、同じスイッチの別ポートにはエラーがありません。物理経路の障害とスイッチ全体の負荷問題を最もよく区別する次の確認は何ですか？
+対象インターフェイスのカウンターとリンクイベントを、対向インターフェイス、光トランシーバーまたはケーブルの確認結果、エラー発生時刻と照合します。そのリンクだけでエラーが増えるなら経路の問題を支持します。全体の利用率だけでは、特定インターフェイスの FCS 増加を説明できません。
+:::
+
+```oca-lab
+{
+  "id": "encor31-link-evidence",
+  "type": "branch",
+  "title": "Ethernet アップリンクの証拠判断",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "同じ五分間で一つのアップリンクだけ FCS エラーが増えました。リンクは稼働中です。どこから調べますか。",
+      "choices": [
+        {
+          "label": "このリンクだけで増える FCS を物理経路の証拠として扱う。",
+          "outcome": "このリンクだけでエラーが発生していることを、両端のインターフェイスカウンターが示しています。",
+          "verdict": "best",
+          "explain": "サポート対象のケーブルまたは光トランシーバーの確認に変更範囲を限定し、作業前後のカウンターを記録します。",
+          "next": "step2"
+        },
+        {
+          "label": "リンクが up なのでルーティングポリシーを変更する。",
+          "outcome": "破損したフレームの受信が続きます。",
+          "verdict": "avoid",
+          "explain": "経路を変えてもイーサネットフレームの破損は直りません。"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "未対応の光モジュールを取り付けた後、対向側に受信エラーが出ました。作業時間内に何をしますか。",
+      "choices": [
+        {
+          "label": "光レベルとエラー値を記録し、不一致の部品を修正してカウンター増加率を確認する。",
+          "outcome": "対向側で受信エラーが報告され、交換後の光トランシーバーはサポート対象外です。",
+          "verdict": "best",
+          "explain": "承認済みの作業時間内に媒体の不一致を修正し、エラー差分の増加が止まったことを確認します。"
+        },
+        {
+          "label": "負荷問題の可能性をなくすため、すべてのアクセススイッチを交換する。",
+          "outcome": "正常なアクセススイッチまで停止させてしまいます。",
+          "verdict": "avoid",
+          "explain": "エラーは光モジュールを交換したリンクに限られます。全台交換すると、その部品の修正だけで改善したか分からなくなります。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A branch WAN link saturates every afternoon and the team cannot tell whether payroll traffic, backups or a misbehaving host is responsible. Traditional NetFlow captures fixed fields, yet engineers need custom keys such as VLAN, interface direction and application related values for this investigation. The team deploys Flexible NetFlow with a tailored record, active timeout settings and a collector export check. The lesson shows how to configure the monitor, attach it in the right direction and prove that flow records actually reach the collector.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,24 @@ The team leaves the monitor in place with a documented purpose and retention exp
 | Flow monitor | Bind record, cache and exporter with timeouts | No entries on the monitored interface |
 | Interface application | Select monitored interface and direction | Other direction shows traffic, this cache empty |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Creating a record and exporter but never applying the monitor to the WAN interface.
 - Monitoring the input direction and concluding that egress saturation traffic is absent.
 - Checking only the collector when local cache entries would have isolated the exporter fault.
 - Setting active timeout so long that a day long transfer looks like one silent flow.
 - Exporting production flow records to a temporary troubleshooting host and forgetting to remove it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order exporter, record and monitor construction, then interface application and direction.
 - Separate key fields, non key fields, active timeout and inactive timeout effects.
 - Verify cache creation locally and collector receipt remotely as separate proofs.
 - Name a missing chain block from the symptom family a stem describes.
+:::
+
+:::predict The collector dashboard shows no new records for the branch uplink, but the local flow monitor cache contains active entries. Which chain element should be investigated first?
+Inspect exporter destination, export statistics, reachability and collector protocol compatibility. A populated cache proves the record and interface monitor are seeing traffic; it shifts the leading explanation to export delivery rather than flow creation.
+:::
 
 ## Summary
 

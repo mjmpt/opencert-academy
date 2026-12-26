@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A core router intermittently resets an OSPF adjacency for thirty seconds at unpredictable times. Normal logs show the neighbor going down and up, routing tables reconverge and users notice a brief application stall. The engineer needs packet and protocol detail without flooding the control plane with an unrestricted debug. The change plan uses conditional debugs tied to an access list and a specific neighbor, time boxed collection and a rollback note for every debug command.
+:::
 
 ## What you need to know
 
@@ -77,20 +77,70 @@ The ticket closes with the administrative evidence included. It lists the debug 
 | SNMP polling | Are counters growing during the symptom window | Management reachability to the collector |
 | Packet capture | What frames actually crossed this point | Authorized capture point and limited duration |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Enabling debug ip packet on a busy core router without a filter or stop plan.
 - Leaving a debug active after the window and causing a later processor incident.
 - Filtering so narrowly that the evidence cannot confirm or reject the hypothesis.
 - Using a broad protocol debug when syslog already answers a timeline question.
 - Forgetting to verify processor utilization and debug state after collection ends.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose conditional neighbor or ACL filtered debugs over unrestricted packet debugs.
 - Match the diagnostic tool scope to timeline, counter, wire or internal state questions.
 - State time boxing, buffer awareness and explicit undebug closeout.
 - Read targeted debug lines for the named mismatch event.
+:::
+
+:::predict A WAN complaint includes a longer response time than usual but no clear packet loss. SNMP interface counters show no errors, and the event log has no link transitions. Which measurement should be collected to distinguish path delay from a local interface fault?
+Collect bounded, timestamped active measurements between representative endpoints and compare delay and loss across the same window. Clean interface counters weaken the local physical-fault explanation, while repeated path measurements test the user-visible network metric.
+:::
+
+```oca-lab
+{
+  "id": "encor41b-path-measurement",
+  "type": "branch",
+  "title": "Path measurement decision",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "Two offices report different call quality during the same hour. WAN error counters are clean. Which measurements will narrow the fault?",
+      "choices": [
+        {
+          "label": "Compare path measurements across the same complaint window.",
+          "outcome": "Affected path delay rises while the control path remains stable.",
+          "verdict": "best",
+          "explain": "Correlate the time window with path telemetry and escalate the measured segment for a scoped investigation.",
+          "next": "step2"
+        },
+        {
+          "label": "Replace the WAN interface because counters are clean.",
+          "outcome": "The interface is disrupted without evidence of a hardware fault.",
+          "verdict": "avoid",
+          "explain": "Clean counters do not measure end-to-end voice delay or packet loss along the rest of the path."
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "One probe saw a spike. The comparison probe ran ten minutes later. What should the engineer do before attributing the incident to routing?",
+      "choices": [
+        {
+          "label": "Treat one isolated reading as proof of a routing loop.",
+          "outcome": "The report names a loop without showing a repeating path.",
+          "verdict": "avoid",
+          "explain": "A single delay sample cannot distinguish transient congestion from a persistent path problem."
+        },
+        {
+          "label": "Repeat bounded measurements from both endpoints and compare the same interval.",
+          "outcome": "The single endpoint reading is inconsistent and the known-good control was omitted.",
+          "verdict": "best",
+          "explain": "Collect comparable samples before assigning cause; preserve the uncertainty in the incident record."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

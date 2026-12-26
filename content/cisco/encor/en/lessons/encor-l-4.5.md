@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An enterprise with nine hundred switches applies configuration changes by logging in to each device. Audits find three different SSH settings, two SNMP community patterns and one dormant local account on a closet switch. The operations director adopts Cisco Catalyst Center, formerly Cisco DNA Center, to inventory devices, push templates, monitor health and automate recurring wireless and wired workflows. The engineer must explain which tasks move to the controller, which device functions remain local and how traditional CLI work coexists during adoption.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,30 @@ The rollout plan keeps emergency CLI access documented as an exception path. An 
 | Assurance monitoring | Health views, issues and client correlation | Generating counters, logs and telemetry locally |
 | Compliance audit | Drift reports against golden intent | Retaining the actual command state on disk |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Pushing an untested template to the full estate and scaling one typo to every access switch.
 - Claiming the controller forwards user traffic when devices forward from local configuration.
 - Treating a dashboard health score as proof of a Layer 2 or routing mechanism.
 - Letting emergency CLI changes drift away from template intent with no reconciliation step.
 - Assuming every legacy device joins the controller scope without inventory or credential checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name Catalyst Center roles in inventory, provisioning, monitoring and compliance.
 - Separate controller template intent from device running configuration proof.
 - Describe traditional CLI coexistence with scoped ownership and reconciliation.
 - State the availability limit: local forwarding continues, changes and visibility depend on reachability.
+:::
+
+:::predict A template reports success for 18 switches, but the ticket covers 20 and two inventory records are stale. What evidence separates execution failure from omitted targets?
+Compare the intended target set with task logs, last-seen status, and device configuration for reachable targets.
+:::
+
+## Case review and decision evidence
+
+A scheduled template reports success on 18 distribution switches, but the change ticket lists 20. The dashboard shows two devices with stale inventory timestamps and no current task result. One explanation is that the template failed on those two devices; another is that they were unreachable or excluded before execution. Distinguish these by checking the workflow target set, task log, device last-seen time, and resulting configuration on a reachable sample. A green workflow summary describes completed tasks, not automatically the complete intended fleet. Validate rendered variables and device role before expanding a template across sites. A shared template can reduce drift, but an incorrect interface value can also replicate consistently. Compare intended values with a known-good device and use a staged group. Confirm change records, rollback steps, and post-change operational state, including routing adjacency and interface errors where relevant. Traditional CLI remains useful for a bounded diagnostic or an emergency, but unrecorded edits create divergence from the controller source of truth. Reconcile such edits through the approved workflow after service is stable.
+
+A controller task status is evidence about execution, not evidence that every intended device was included or that the resulting service works. Tie the target inventory to post-change device state.
 
 ## Summary
 

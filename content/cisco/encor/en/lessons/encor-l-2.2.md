@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A logistics company shares one pair of distribution routers between warehouse scanners, office users and a guest wireless network. Overlapping address plans cause route leaks: scanner traffic occasionally follows the office default route and guest clients can suddenly reach an internal test server. The team wants separate routing and forwarding tables on the same devices, with clear interface assignment and leak free defaults. The change introduces VRF instances per traffic type and a verification plan that proves isolation before scanners rely on it in production.
+:::
+
+:::predict The scanner and office VRFs both contain 10.44.8.0/24, and a scanner packet follows its VRF default route instead of the office route; what is the most direct explanation?
+Route lookup is scoped to the scanner VRF, where the more specific destination route is absent. The duplicate prefix in the office VRF is not considered unless an explicit route leak or shared forwarding path exists.
+:::
 
 ## What you need to know
 
@@ -76,20 +80,20 @@ The team deliberately leaks only the DNS server route into OPS and GUEST, and re
 | Route target import | Control which routes enter a VRF | Leak between sites or tenants mentioned |
 | Per VRF default route | Give one tenant its own exit path | Local traffic works, internet fails in one VRF |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assigning the same physical interface to two VRFs and expecting the router to choose per packet.
 - Creating VRFs but leaving the static default route only in the global table.
 - Leaking a full table between tenants to reach one DNS server.
 - Testing reachability with a global ping and declaring a tenant VRF broken.
 - Confusing a route distinguisher with a route target during a VPN sharing question.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign interfaces, routes and defaults to a named VRF and predict reachability per tenant.
 - Separate route distinguisher uniqueness from route target sharing control.
 - Verify with per VRF route and ping output rather than global table checks.
 - State leaks explicitly and test both the leaked prefix and a forbidden prefix.
+:::
 
 ## Summary
 

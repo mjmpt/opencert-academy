@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Users in a branch report that a payroll application times out every afternoon, while morning access works and the WAN router shows no interface errors. The help desk has already rebooted the branch switch twice. The network engineer starts from evidence instead: ICMP probes to separate reachability layers, traceroute to locate the path break, SNMP counters for interface health and syslog timestamps for change correlation. The ticket must end with a located fault, not another reboot.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,24 @@ The engineer records the negative results as carefully as the positive ones. No 
 | SNMP | What are counters, objects and event notifications | Management reachability is separate from forwarding |
 | Syslog | What changed, when and at what severity | Buffers rotate and clocks must align first |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Declaring a destination down from one filtered ping while traceroute later reaches it.
 - Treating traceroute stars as a proven outage hop without checking later replies.
 - Rebooting devices before reading SNMP counters that would have shown queue drops.
 - Reading syslog newest first and mistaking an effect for the initiating change.
 - Testing only during a quiet window and closing a load dependent fault as unreproducible.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select ping for reachability quality and traceroute for path location in a stem.
 - Read SNMP counters and traps for mechanism evidence beyond connectivity.
 - Match syslog severity and message family to the failing layer.
 - State probe limits: filtering, silent hops and load dependent timing.
+:::
+
+:::predict A short outage is reported at 09:14, but the router event log uses a different time from the monitoring system. What is the safest first evidence step before enabling a debug?
+Establish the device clock, timezone and log timestamp basis, then correlate existing syslog and interface counters around the reported window. Misaligned timestamps can create a false causal sequence, while existing telemetry may already answer the question without debug overhead.
+:::
 
 ## Summary
 

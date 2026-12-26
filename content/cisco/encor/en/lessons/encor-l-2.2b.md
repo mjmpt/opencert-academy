@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A manufacturer must carry a private operations segment between two plants over a provider network that the company does not control. A VRF alone cannot cross the provider, and a leased circuit for the segment is too slow to approve. The engineer proposes a GRE tunnel for encapsulation inside an operations VRF, protected where required by IPsec, with keepalive and MTU settings documented for both plants. The review asks how GRE differs from IPsec, how routing runs over the tunnel and what breaks when packet size and fragmentation are ignored.
+:::
+
+:::predict Plant A reaches Plant B tunnel source in the underlay and Tunnel10 is up, but a 1470 byte operations packet fails while small pings and the tenant route succeed; which fault domain is best supported?
+The tunnel MTU and encapsulation overhead are the leading explanation. Test the effective path MTU and adjust tunnel MTU or TCP MSS deliberately. The working underlay, tunnel state and tenant route make basic reachability a weaker explanation.
+:::
 
 ## What you need to know
 
@@ -77,20 +81,68 @@ The rollback note records the dependency chain for the next operator. Removing t
 | Routing protocol | Exchange of operations prefixes | Tunnel up with no remote routes |
 | VRF attachment | Tenant separation inside the router | Operations routes leak to office users |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "encor-22b-tunnel-mtu-triage",
+  "title": "Triage the plant tunnel packet-size fault",
+  "type": "branch",
+  "start": "path",
+  "nodes": {
+    "path": {
+      "prompt": "Plant A reaches the remote tunnel source, Tunnel10 is up, and the operations route is present. Small pings pass but a 1470 byte packet fails. What should be tested next?",
+      "choices": [
+        {
+          "label": "Reset the tenant routing adjacency",
+          "verdict": "avoid",
+          "outcome": "An adjacency reset does not explain why only larger packets fail.",
+          "explain": "The tenant route is already present and small traffic passes. Preserve routing state while measuring the packet-size limit."
+        },
+        {
+          "label": "Measure the usable tunnel path MTU with controlled packet sizes",
+          "next": "adjustment",
+          "verdict": "best",
+          "outcome": "The evidence isolates packet size across an encapsulated path.",
+          "explain": "Underlay reachability, tunnel state and route presence reduce the likelihood of a basic routing failure. Controlled sizing tests confirm the MTU boundary."
+        }
+      ]
+    },
+    "adjustment": {
+      "prompt": "The measured path limit is below the current tunnel MTU after GRE and IPsec overhead. Which change best addresses the evidence?",
+      "choices": [
+        {
+          "label": "Set a validated lower tunnel MTU and suitable TCP MSS, then repeat large-packet tests",
+          "verdict": "best",
+          "outcome": "The configured payload budget now accounts for encapsulation overhead.",
+          "explain": "Validate with application-relevant packet sizes and confirm that the adjustment works in both directions before the change closes."
+        },
+        {
+          "label": "Raise the tunnel MTU to match the Ethernet interface",
+          "verdict": "avoid",
+          "outcome": "A larger inner MTU increases the chance of fragmentation or drops.",
+          "explain": "The measured path is already below the configured value. Raising it widens the mismatch that produced the observed failure."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Describing GRE as encryption because the outer packet hides inner addresses from casual inspection.
 - Pointing the tunnel source into the same VRF and creating recursive route resolution.
 - Leaving tunnel MTU at the physical value and blaming OSPF for large packet failures.
 - Running routing over the provider without a tunnel when the inner protocol needs multicast adjacency.
 - Verifying only a small ping and never testing a full size packet across the protected tunnel.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign GRE to carriage, IPsec to protection, routing to reachability and VRF to separation.
 - Place tunnel interfaces in a VRF while resolving sources in the underlay.
 - Recognize MTU symptoms: small packets pass and large packets fail.
 - Verify underlay reachability, tunnel state, tenant routes and large packet delivery in order.
+:::
+
+## Case decision lab
 
 ## Summary
 

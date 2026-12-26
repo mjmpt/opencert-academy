@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An overnight automation run reports partial success across forty routers. The operator opens the log and finds a mixture of 200, 201, 204, 400, 401, 404 and 500 responses carrying JSON error bodies. Several devices changed correctly while others failed for unrelated reasons. The engineer must classify each outcome from status code and payload, decide which failures need code fixes, which need credentials and which need device investigation. The lesson turns raw HTTP evidence into an actionable triage table.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,24 @@ The overnight report is then rewritten from raw codes into device outcomes. Devi
 | 404 missing resource | Addressed path did not resolve | Correct URI against current model documentation |
 | 5xx server fault | Server failed to complete the request | Check state, backoff retry where safe, escalate |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Debugging device configuration logic for a 401 token expiry response.
 - Retrying a 400 invalid value payload unchanged until the estate log fills with copies.
 - Repeating a mutating POST after a timeout without reading back current state first.
 - Treating every 2xx code as identical when verb and created resource details matter.
 - Discarding error bodies that name the exact model path at fault.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify outcomes by status family before reading payload details.
 - Pair success codes with HTTP verbs and created or empty response bodies.
 - Extract cause from error type, tag, path and message fields in JSON bodies.
 - Apply retry only where failure family and idempotency make repetition safe.
+:::
+
+:::predict A POST returns 201 for one router. Another returns 401, and a third times out after a PUT that may have applied. What is the safe next action for each outcome?
+Record the 201 as successful creation. Renew or verify authorization for the 401. Read back the third router state before repeating the PUT because the timeout leaves the mutation outcome uncertain.
+:::
 
 ## Summary
 

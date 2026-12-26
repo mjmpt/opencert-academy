@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A plant network grows from one OSPF area into five areas, and route tables at the core begin to carry every branch subnet from every other branch. At the same time the border team adds a directly connected eBGP session to a provider and experiments with policy based routing for a legacy application. The engineer must configure multiple normal areas, summarize inside the design, filter what should not propagate, verify an eBGP adjacency between connected neighbors and describe where policy based routing changes forwarding decisions.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,24 @@ Validation during the change window reads receiving tables rather than originati
 | eBGP session | Inter autonomous system prefix exchange | Neighbor Established with prefix counts |
 | Policy based routing | Per packet next hop by match clause | Route map counter increments for matching source |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Placing two nonzero OSPF areas adjacent with no backbone path and expecting direct inter area routes.
 - Filtering a component prefix without creating the intended summary, leaving a reachability hole.
 - Debugging BGP policy for a session stuck in Active when TCP reachability is the first fault.
 - Advertising a summary range that is broader than the allocated branch block.
 - Applying PBR without checking that the chosen next hop is reachable in the forwarding table.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure and verify OSPFv2 or OSPFv3 interfaces in multiple normal areas with backbone transit.
 - Summarize at area borders and filter selected prefixes with receiving table proof.
 - Verify directly connected eBGP adjacency, advertised prefixes and prefix policy.
 - Describe PBR match and set actions as an override to destination based forwarding.
+:::
+
+:::predict A route disappears from one region after a policy update. The prefix is still present in the originating BGP table, but the receiving router has no usable path. Which evidence distinguishes policy filtering from transport failure?
+Check the BGP session state and received route details, then inspect the inbound policy and route attributes for that prefix. An established session with the prefix absent after policy processing supports filtering; a down session points to transport or neighbor reachability.
+:::
 
 ## Summary
 

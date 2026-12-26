@@ -1,14 +1,39 @@
 ---
 id: encor-l-4.2
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-4.2
 lang: ja
-title: "Flexible NetFlow の設定と検証"
-summary: "Flexible NetFlow はインターフェイス適用前に exporter、record、monitor をチェーンします。キー フィールドは会話を集約し、非キー フィールドは測定を加えます。Active timeout は長いフローを分割し、inactive timeout はアイドル フローを期限切れにします。コレクター沈黙とともにキャッシュが成長すると exporter 経路が示されます。トップ トーカー レコードは飽和インターフェイス、方向、ウィンドウに一致しなければなりません。"
+title: Flexible NetFlow の設定と検証
+summary: Flexible NetFlow はインターフェイス適用前に exporter、record、monitor をチェーンします。キー フィールドは会話を集約し、非キー フィールドは測定を加えます。Active timeout は長いフローを分割し、inactive
+  timeout はアイドル フローを期限切れにします。コレクター沈黙とともにキャッシュが成長すると exporter 経路が示されます。トップ トーカー レコードは飽和インターフェイス、方向、ウィンドウに一致しなければなりません。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc3954.txt
+  title: RFC 3954, Cisco Systems NetFlow Services Export Version 9 (IETF)
+  checked: 2026-12-10
+  expect:
+  - NetFlow Services Export Version 9
+- url: https://www.rfc-editor.org/rfc/rfc7011.txt
+  title: RFC 7011, IP Flow Information Export (IETF)
+  checked: 2026-12-10
+  expect:
+  - IP Flow Information eXport
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 支店 WAN リンクが毎午後飽和し、チームは給与トラフィックか、バックアップか、誤動作ホストか責任を判別できません。従来 NetFlow は固定フィールドを捕捉しますが、エンジニアはこの調査向けに VLAN、インターフェイス方向、アプリケーション関連値のようなカスタム キーを必要とします。チームは、調整されたレコード、アクティブ タイムアウト設定、コレクター エクスポート確認を持つ Flexible NetFlow を展開します。このレッスンは monitor の設定方法、正しい方向での接続方法、フローレコードが実際にコレクターに到達することの証明方法を示します。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,20 +90,24 @@ Cache type: Normal  Size: 2048  Current entries: 613
 | フロー モニター | レコード、キャッシュ、エクスポーターをタイムアウトとともに結び付ける | 監視インターフェイスにエントリがない |
 | インターフェイス適用 | 監視インターフェイスと方向を選ぶ | 他方向はトラフィックを示し、このキャッシュは空 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - レコードとエクスポーターを作るが、モニターを WAN インターフェイスに適用しないこと。
 - 入力方向を監視し、出口飽和トラフィックがないと結論すること。
 - ローカル キャッシュ エントリがエクスポーター障害を分離していたのに、コレクターだけを確認すること。
 - 1 日にわたる転送が 1 つの沈黙フローに見えるほどアクティブ タイムアウトを長く設定すること。
 - 本番フローレコードを一時トラブルシューティング ホストへエクスポートし、取り除くことを忘れること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - エクスポーター、レコード、モニター構築の順序、その後インターフェイス適用と方向を述べること。
 - キー フィールド、非キー フィールド、アクティブ タイムアウト、非アクティブ タイムアウトの影響を分けること。
 - ローカルでのキャッシュ作成とリモートでのコレクター受信を別々の証明として検証すること。
 - 問題文が表す症状ファミリーから、欠けたチェーン ブロックに名前を付けること。
+:::
+
+:::predict コレクターのダッシュボードに支店アップリンクの新しいレコードがありませんが、ローカルの flow monitor cache には有効なエントリがあります。最初に調べるべきチェーン要素は何ですか？
+exporter の宛先、エクスポート統計、到達性、コレクタープロトコルとの互換性を確認します。cache にエントリがあるなら、レコードとインターフェイス monitor はトラフィックを認識しています。主な疑いは flow 生成ではなくエクスポート配送に移ります。
+:::
 
 ## まとめ
 

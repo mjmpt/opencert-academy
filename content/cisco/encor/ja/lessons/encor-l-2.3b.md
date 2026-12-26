@@ -1,14 +1,39 @@
 ---
 id: encor-l-2.3b
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-2.3
 lang: ja
-title: "VXLAN オーバーレイ: セグメント、flood and learn、コントロール プレーン"
-summary: "VXLAN はテナント Ethernet フレームを IP アンダーレイ上の UDP 内で運びます。24 ビット VNI は VLAN スケールを超えてテナント セグメントを分けます。flood and learn はデータ プレーン トラフィックからエンドポイントを発見します。EVPN は BGP ルートを通じて MAC と IP の到達性を通知します。MTU とアンダーレイ到達性は設計の前提条件として残ります。"
+title: 'VXLAN オーバーレイ: セグメント、flood and learn、コントロール プレーン'
+summary: VXLAN はテナント Ethernet フレームを IP アンダーレイ上の UDP 内で運びます。24 ビット VNI は VLAN スケールを超えてテナント セグメントを分けます。flood and learn はデータ プレーン トラフィックからエンドポイントを発見します。EVPN
+  は BGP ルートを通じて MAC と IP の到達性を通知します。MTU とアンダーレイ到達性は設計の前提条件として残ります。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc7348.txt
+  title: RFC 7348, VXLAN (IETF)
+  checked: 2026-12-10
+  expect:
+  - Virtual eXtensible Local Area Network
+- url: https://www.rfc-editor.org/rfc/rfc7432.txt
+  title: RFC 7432, BGP MPLS-Based Ethernet VPN (IETF)
+  checked: 2026-12-10
+  expect:
+  - BGP MPLS-Based Ethernet VPN
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 クラウド運用グループは、4 つのデータセンター ルームにわたってテナント ネットワークを運営しています。ルームはルーティングされた IP アンダーレイを共有しますが、テナント ブロードキャスト ドメインは分離されたままとなり、仮想マシンはルーム間を移動しなければなりません。チームは 24 ビット セグメント識別子を持つ VXLAN を評価し、コントロール プレーンなしでエンドポイント学習がどう働くか、EVPN が到達性を運ぶと何が変わるか、ルーティング ファブリックにおけるループ防止がスパニングツリーとどう違うかを尋ねます。
+:::
 
 ## 押さえておくべきこと
 
@@ -58,20 +83,24 @@ VTEP-B1# show mac address-table | include 0050.5698.3a10
 | アンダーレイ ルーティング | VTEP 間の IP 到達性 | カプセル化オーバーヘッドと MTU 症状 |
 | テナント セグメント | VNI がレイヤ2 ドメインを分ける | 同じ MAC アドレスが 2 つの VNI で有効 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - VNI を 4096 に制限された VLAN 値として扱い、24 ビット セグメント識別子であることを見逃すこと。
 - テナント フレームが平文形式で見えないため、VXLAN カプセル化を暗号化と呼ぶこと。
 - ルーティングされたアンダーレイにおける VTEP 到達性障害をスパニングツリーのせいにすること。
 - テナント フレームがルームを横切って断片化するまで、カプセル化オーバーヘッドを無視すること。
 - 同じアドレスが 2 つの VNI に正当に存在するときに MAC 競合と宣言すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - VTEP カプセル化、VNI セグメンテーション、アンダーレイ VTEP 到達性を説明すること。
 - Flood and learn 発見と EVPN コントロール プレーン通知を対比すること。
 - アンダーレイを横切る VXLAN と UDP オーバーヘッド向けに MTU を見積もること。
 - 検証中はテナント セグメント状態とアンダーレイ ルーティング状態を分けておくこと。
+:::
+
+:::predict リモート拠点で EVPN 変更後に、ある VLAN から共有サービスへ到達できなくなりました。route-type 出力では一方の leaf に MAC ルートが表示されますが、影響を受けたホストからは応答がありません。リモート MAC 広告の欠落とローカル access port の学習問題を区別するには、次にどの証拠を比較しますか？
+対象の VLAN と MAC について、影響を受けた leaf の MAC テーブルと EVPN MAC/IP ルートを比較し、リモート VTEP と route-target のインポート状態を確認します。ローカル MAC エントリがあり、リモート EVPN ルートがない場合は、広告またはインポートが疑われます。どちらもない場合は、まずローカル学習を調べます。
+:::
 
 ## まとめ
 

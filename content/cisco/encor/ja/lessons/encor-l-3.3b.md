@@ -1,14 +1,54 @@
 ---
 id: encor-l-3.3b
 exam: encor
+exam_version: v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network
+  Core Technologies')
+objective_ids:
+- encor-3.3
 lang: ja
-title: "マルチキャスト サービス: RPF 確認、PIM、IGMP、SSM、BIDIR、MSDP"
-summary: "RPF 転送には、送信元へ向かうインターフェイスからの到着が必要です。PIM スパース モードは RP で共有ツリーを構築し、ソース ツリーへ切り替えることができます。IGMPv3 はソース固有マルチキャストに必要な送信元リストを加えます。SSM は既知送信元アプリケーションから RP を取り除きます。MSDP は独立した PIM ドメイン間でアクティブ送信元を共有します。"
+title: 'マルチキャスト サービス: RPF 確認、PIM、IGMP、SSM、BIDIR、MSDP'
+summary: RPF 転送には、送信元へ向かうインターフェイスからの到着が必要です。PIM スパース モードは RP で共有ツリーを構築し、ソース ツリーへ切り替えることができます。IGMPv3 はソース固有マルチキャストに必要な送信元リストを加えます。SSM は既知送信元アプリケーションから
+  RP を取り除きます。MSDP は独立した PIM ドメイン間でアクティブ送信元を共有します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc7761.txt
+  title: RFC 7761, Protocol Independent Multicast (IETF)
+  checked: 2026-12-10
+  expect:
+  - Protocol Independent Multicast
+- url: https://www.rfc-editor.org/rfc/rfc3376.txt
+  title: RFC 3376, Internet Group Management Protocol Version 3 (IETF)
+  checked: 2026-12-10
+  expect:
+  - Group Management Protocol
+- url: https://www.rfc-editor.org/rfc/rfc4607.txt
+  title: RFC 4607, Source-Specific Multicast for IP (IETF)
+  checked: 2026-12-10
+  expect:
+  - Source-Specific Multicast
+- url: https://www.rfc-editor.org/rfc/rfc5015.txt
+  title: RFC 5015, Bidirectional Protocol Independent Multicast (IETF)
+  checked: 2026-12-10
+  expect:
+  - Bidirectional Protocol Independent Multicast
+- url: https://www.rfc-editor.org/rfc/rfc3618.txt
+  title: RFC 3618, Multicast Source Discovery Protocol (IETF)
+  checked: 2026-12-10
+  expect:
+  - Multicast Source Discovery Protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 訓練部門は、3 建物の部屋へライブ クラスをストリーミングします。受信者は 1 建物ではストリームに正しく参加しますが、別の建物では何も見えません。ユニキャスト ルーティング テストはどこでも成功しています。マルチキャスト設計は、本館に rendezvous point を持つ PIM スパース モード、アクセス スイッチ上の IGMP、パートナー向け別々の送信元固有フィードを使います。エンジニアはリバース パス フォワーディング確認を証明し、欠けた join の場所を特定し、SSM と BIDIR が特定アプリケーション向けツリー モデルをどう変えるかを説明しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,20 +101,70 @@ Routing entry for 203.0.113.10/32
 | BIDIR PIM | Designated forwarder を通じる共有双方向ツリー | 多数送信元から多数受信者へ |
 | MSDP | PIM ドメイン間のアクティブ送信元交換 | 別ドメイン、独立 RP |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - mroute エントリが RPF 失敗で入力インターフェイス Null を示すのに、受信者 join をデバッグすること。
 - SSM グループに RP を期待し、そのモデルが決して使わない登録を探すこと。
 - バージョン3 送信元リストが必要なのに、IGMPv2 グループ join を送信元固有として扱うこと。
 - 最短経路が単独では速く聞こえるため、多数送信者アプリケーションを SSM へ切り替えること。
 - マルチキャスト RIB だけに送信元経路が欠けているのに、ユニキャスト ルーティング全体を責めること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - mroute 出力で入力インターフェイス、RPF 隣接機器、出力リスト状態を読むこと。
 - 送信者とドメイン形状から PIM スパース モード、SSM、BIDIR、MSDP を選ぶこと。
 - IGMP バージョンの違いを使うこと: グループ join 対送信元固有 join。
 - 上流で RPF 正しさを下流で join を別々に証明すること。
+:::
+
+:::predict あるビルのユーザーは multicast 研修ストリームに参加できませんが、別のビルでは利用できます。送信元への unicast アクセスは成功します。multicast 配信の欠落箇所を特定するため、運用チームは何を比較すべきですか？
+影響を受けたアクセスセグメントの IGMP membership と、送信元に向かう multicast route 状態を調べ、正常なセグメントと比較します。membership がなければ受信側のシグナリングが疑われます。membership があるのに上流 multicast 状態がなければ、ルーティングまたは送信元ツリーの問題が疑われます。
+:::
+
+```oca-lab
+{
+  "id": "encor33b-multicast-membership",
+  "type": "branch",
+  "title": "multicast membership の判断",
+  "start": "step1",
+  "nodes": {
+    "step1": {
+      "prompt": "一方の建物にはマルチキャスト映像が届きます。もう一方ではユニキャストは正常ですが映像が届きません。最初にどのローカル情報を調べますか。",
+      "choices": [
+        {
+          "label": "受信側 VLAN にデフォルトルートを追加する。",
+          "outcome": "経路を追加しても受信端末がグループに参加したかは分かりません。",
+          "verdict": "avoid",
+          "explain": "ユニキャストのデフォルト経路は対象 VLAN のグループ参加情報の代わりにはなりません。"
+        },
+        {
+          "label": "受信側が想定した multicast group に参加したか確認する。",
+          "outcome": "受信側は参加したと報告していますが、影響を受けた VLAN に group membership がありません。",
+          "verdict": "best",
+          "explain": "ホストからの報告とセグメント上の IGMP 処理を確認し、membership が現れることを確かめます。",
+          "next": "step2"
+        }
+      ]
+    },
+    "step2": {
+      "prompt": "IGMP の参加情報に正しいグループがありますが、受信端末にパケットが届きません。正常な建物と何を比較しますか。",
+      "choices": [
+        {
+          "label": "配信を強制するため multicast filtering を全体で無効にする。",
+          "outcome": "ほかの区間にも不要なマルチキャスト通信が届くおそれがあります。",
+          "verdict": "avoid",
+          "explain": "フィルタリングを解除しても上流のツリーがこの送信元とグループの通信を運んでいるかは分かりません。"
+        },
+        {
+          "label": "この group の上流 multicast 経路と source-tree 状態を確認する。",
+          "outcome": "group はローカルにありますが、上流 multicast route がインストールされていません。",
+          "verdict": "best",
+          "explain": "承認済みの multicast routing 設定を追跡し、チケットを完了する前に group route を確認します。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

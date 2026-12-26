@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 After markings are fixed at the campus boundary, the call center still reports choppy audio at the branch where a file server saturates the outbound WAN link. The wide area router shows the voice class counting packets, yet the priority queue drops grow during backup windows. The team must decide between policing, shaping and queueing actions, set sensible rates for voice and bulk classes and explain why average queue depth based dropping can protect interactive traffic. The change window allows one policy revision, so the reasoning has to be correct the first time.
+:::
+
+:::predict At the branch WAN egress, voice priority queue drops rise only during backup transfers and voice packets already match the intended class; which policy behavior should be checked first?
+Check the priority queue rate and congestion scheduling at that egress. A shaper can pace aggregate traffic to the WAN rate, while a bounded priority queue serves voice within its configured budget. Increasing a policer would not create queue service.
+:::
 
 ## What you need to know
 
@@ -77,20 +81,20 @@ The change record also states what was deliberately not done. The team did not r
 | Priority queue | Served before other classes within budget | Outbound congestion point for voice |
 | WRED | Probabilistic early drop by marking | Outbound queues carrying TCP bulk traffic |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Policing outbound bulk traffic to the WAN rate and expecting queues to pace senders smoothly.
 - Shaping to the physical interface speed when the provider service rate is much lower.
 - Giving voice a priority queue with no policer so a marking error can starve all other classes.
 - Expecting WRED to fix non responsive UDP floods without policing or shaping support.
 - Raising bandwidth shares while the real bottleneck remains an unshaped provider policer upstream.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide policer versus shaper by the fate of excess packets and by direction.
 - Pair a priority queue for voice with a policer that protects that queue.
 - Explain WRED as early probabilistic drop that avoids synchronized tail drop loss.
 - Shape bulk classes to the service rate at the outbound congestion point.
+:::
 
 ## Summary
 

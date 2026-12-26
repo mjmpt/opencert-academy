@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An operations group must standardize configuration pushes to four hundred devices. One vendor proposal installs a management agent on every server and device. Another proposal connects from a central controller over SSH and APIs with no endpoint software. The lead asks for a fair comparison of agent and agentless orchestration, including reachability prerequisites, credential handling, failure behavior and suitability for network devices that may not host a general purpose agent.
+:::
 
 ## What you need to know
 
@@ -75,20 +75,24 @@ Server teams retain endpoint agents for host posture and local detection tasks w
 | Lifecycle burden | Install, upgrade and secure every endpoint copy | Maintain controller, credentials and reachability |
 | Partition behavior | Cached intent can execute while controller is away | Execution waits for a reachable management path |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Proposing a server style agent install on access switches that expose APIs instead of agent runtimes.
 - Distributing agentless SSH keys without rotation and scope per device group.
 - Expecting an agentless push to repair a device whose management path is the failed component.
 - Ignoring agent version drift clusters during an estate rollout and blaming device configuration.
 - Forcing one pattern across servers and network devices instead of scoping by device class.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify a scenario by installed endpoint software versus standard management channels.
 - Match Ansible SSH and API pushes to the agentless pattern for network devices.
 - State credential, reachability and lifecycle tradeoffs for each pattern.
 - Scope the comparison by device class before recommending a tool pattern.
+:::
+
+:::predict A rollout log shows SSH connection timeouts clustered on routers behind one unreachable management segment. Server targets using installed agents report normally. Which orchestration pattern explains each result, and what should be checked first?
+The routers use agentless connections and depend on management path reachability, so check that segment and controller path first. The servers use agents, so their normal reports are evidence that their agent channel is functioning.
+:::
 
 ## Summary
 

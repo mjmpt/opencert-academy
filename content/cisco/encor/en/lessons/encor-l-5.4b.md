@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A financial campus needs investment banking workstations isolated from general office access even when both groups plug in to ports in the same wiring closets. Address based rules keep multiplying as laptops move rooms. The architect proposes identity based segmentation with TrustSec scalable group tags, MACsec protection on sensitive links and NGFW inspection at zone borders. The review must explain what travels with each packet, what encrypts each link and what inspects flows between zones.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,71 @@ The rollout record lists non participating legacy switches as an explicit covera
 | NGFW | Application and threat inspection at zone borders | Label every endpoint inside the campus fabric |
 | Endpoint control | Host posture and local behavior detection | Enforce group policy on transit switch links |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Calling an SGT a VLAN number because both are numeric labels near access ports.
 - Installing MACsec capable hardware on one end and expecting link encryption without negotiation.
 - Assuming encrypted links authorize traffic that group policy should deny.
 - Claiming campus wide TrustSec coverage while legacy switches strip tags silently.
 - Replacing zone NGFW inspection with link encryption and losing application awareness.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate SGT labeling, MACsec link protection and NGFW zone inspection jobs.
 - Read matrix style output as group to group permit or deny decisions.
 - Activate verification for tag trust, MACsec key state and cipher policy.
 - State coverage gaps for non participating devices instead of claiming estate wide labels.
+:::
+
+:::predict Two access switches carry SGT 0010 and 0020, the matrix permits 0010 to 0020, and MACsec is active only on the distribution uplink. A legacy switch between two closets does not propagate tags. What does the evidence establish, and where does coverage remain incomplete?
+The matrix permits the labeled 0010 to 0020 traffic, and MACsec protects the participating uplink. The legacy switch is a tag propagation gap, so do not claim campus wide SGT enforcement; retain an explicit boundary policy there.
+:::
+
+```oca-lab
+{
+  "id": "encor-l-5.4b-branch",
+  "type": "branch",
+  "title": "Validate campus security coverage",
+  "prompt": "Choose the response supported by the operational evidence, then reassess after the follow-up fact.",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "The distribution uplink shows active MACsec. A legacy closet switch is documented as not propagating SGTs. What should the change review conclude?",
+      "choices": [
+        {
+          "label": "Claim SGT enforcement across all closets because the uplink is encrypted.",
+          "verdict": "avoid",
+          "outcome": "Coverage overclaimed",
+          "explain": "MACsec protects a participating link. It does not carry or enforce SGT policy through a nonparticipating switch."
+        },
+        {
+          "label": "Record the uplink MACsec state and retain an explicit policy boundary for the legacy switch.",
+          "verdict": "best",
+          "outcome": "Coverage matched to evidence",
+          "explain": "This separates link protection from group policy and documents the known tag propagation gap.",
+          "next": "followup"
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "A refreshed pilot switch now propagates tags, and its matrix permits group 0010 to reach group 0020. What evidence is still needed before broad rollout?",
+      "choices": [
+        {
+          "label": "Verify tag propagation and matrix behavior on the scoped participating path, then expand by the approved device role.",
+          "verdict": "best",
+          "outcome": "Scoped validation",
+          "explain": "Path and role checks establish where the policy applies before a broader deployment."
+        },
+        {
+          "label": "Treat the single pilot as proof that all legacy paths now propagate tags.",
+          "verdict": "avoid",
+          "outcome": "Pilot scope exceeded",
+          "explain": "One device does not establish estate wide participation. Verify the intended path and device coverage."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 
