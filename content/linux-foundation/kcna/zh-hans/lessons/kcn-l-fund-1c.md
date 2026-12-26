@@ -147,15 +147,15 @@ kubectl describe deployment dashboard-api -n retail-analytics
 
 ## 对比
 
-| Resource | Primary use | Typical lifetime or relationship |
+| 资源 | 主要用途 | 典型的生命周期或关联关系 |
 |---|---|---|
-| Deployment | Replicated stateless workload and rollout | Manages ReplicaSets and Pods |
-| StatefulSet | Workload needing stable identity or storage association | Maintains ordinal identity and claim relationships |
-| DaemonSet | Node-level workload on selected nodes | Places Pods according to node selection |
-| Job | Run-to-completion work | Tracks completion of Pods |
-| Service | Stable network endpoint and Pod selection | Tracks eligible matching endpoints |
-| ConfigMap | Non-confidential settings | Referenced by Pods in the same namespace |
-| Secret | Sensitive configuration representation | Access and storage protection remain necessary |
+| Deployment | 部署和更新有多个副本的无状态工作负载 | 管理 ReplicaSet 和 Pod |
+| StatefulSet | 运行需要稳定标识或存储关联的工作负载 | 保留序号标识及其与存储卷声明的关联 |
+| DaemonSet | 在指定节点上运行节点级工作负载 | 根据节点选择条件放置 Pod |
+| Job | 运行有明确结束条件的任务 | 跟踪 Pod 的完成情况 |
+| Service | 提供稳定的网络访问入口并选择 Pod | 跟踪符合条件的匹配端点 |
+| ConfigMap | 保存非机密设置 | 同一命名空间中的 Pod 可引用这些设置 |
+| Secret | 表示敏感配置 | 仍需限制访问并保护存储的数据 |
 
 ```oca-lab
 {

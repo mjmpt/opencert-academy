@@ -67,12 +67,12 @@ GitHub Copilot は、test pyramid の3つのレベルで testing をサポート
 
 Copilot は **test-driven development** と特に相性がよく、実装を書く前に、期待する inputs、outputs、exceptions を記述した unit tests を作成（または生成して検証）します。assertions をレビューして確定したら、それらの tests を満たす function を実装するよう Copilot に依頼し、suite を実行してすべての case が pass することを確認します。tests が実行可能な few-shot specifications として機能するため、実装は edge cases にもはるかに正確に対応します。
 
-| Test goal | Recommended Copilot approach | Prompt detail required | Verification check |
+| テストの目的 | 推奨する Copilot の使い方 | プロンプトに含める情報 | 検証方法 |
 | --- | --- | --- | --- |
-| 純粋な logic の unit tests | `/tests` または `#file` を使った Chat | 対象 framework と success、failure、boundary cases | assertions を確認し、mutation によって test が fail することを検証 |
-| DB / API calls の分離 | `#file:existing.test.ts` を使った Chat | mocking library（`vitest`、`unittest.mock`）の名前と failure mode | mocks が reset され、error branches が test されていることを確認 |
-| E2E web UI flow | Chat / Agent mode | tool（Playwright）と loading / success / error UI states を指定 | mocked / staging API に対して headless browser tests を実行 |
-| Test-driven development | 最初に tests を生成 -> 次に実装 | code を生成する前に assertions をレビューして確定 | test が最初に red で fail し、その後 green で pass することを確認 |
+| 純粋なロジックの単体テスト | `/tests` または `#file` を使った Chat | 対象のフレームワークと正常系、異常系、境界値の例 | アサーションを確認し、ロジックに誤りを加えたときにテストが失敗することを確かめる |
+| DB や API 呼び出しの分離 | `#file:existing.test.ts` を使った Chat | モック用のライブラリ名（`vitest`、`unittest.mock`）と想定する障害 | モックがリセットされ、エラー処理の分岐もテストされることを確認する |
+| Web UI の E2E テスト | Chat または Agent mode | Playwright を指定し、読み込み中、成功時、エラー時の画面状態を示す | モックまたはステージング環境の API に対してヘッドレスブラウザーでテストする |
+| テスト駆動開発 | テストを生成してから実装する | 実装コードを生成する前にアサーションをレビューして確定する | 実装前にテストが失敗し、実装後に成功することを確認する |
 
 ## 実際の使用例
 
