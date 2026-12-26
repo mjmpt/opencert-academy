@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An online travel agency stores passport numbers, card numbers and travel histories. Developers want production data in test environments "to reproduce bugs", the analytics team wants five years of bookings for demand forecasting, and the payment team must reduce the scope of its card compliance audit. Last month, an employee emailed a spreadsheet of 2,000 customers' passport numbers to a personal address. The cloud security lead must design obfuscation, tokenization and DLP controls.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,26 @@ The spreadsheet incident would now be blocked and reported.
 
 Ask what the data will be used for. If no one ever needs the real value (test data), mask it irreversibly. If a trusted process needs to link records but not see identities (analytics), pseudonymize with a separately held key. If a business process needs the real value occasionally (refunds), tokenize and restrict detokenization. If the data must not leave, use DLP to watch the exits.
 
-## Common pitfalls
+:::predict The analytics team requests five years of bookings, including rare combinations of region and birth year; what must be assessed before calling the export anonymous?
 
+Assess re-identification risk using the combinations of quasi-identifiers and the likely auxiliary data available to recipients. Rare combinations may identify people even when direct identifiers have been removed. Reduce detail, suppress risky records, aggregate results, or keep the export pseudonymized with appropriate access and retention controls. Record the method and assumptions, and repeat the assessment when fields, recipients, or external data sources change. For production troubleshooting, create masked test data separately rather than exporting live identifiers. A label such as anonymous is a conclusion that needs evidence, not a substitute for assessing linkage risk. The data owner should state the intended audience and the decisions the analysis must support. That helps determine whether exact dates and fine-grained locations are necessary or whether grouped values are sufficient. Keep the assessment with the export approval, include the transformation version, and limit access to the recipients covered by the review. If the dataset is refreshed, reassess it because new records can change which combinations are rare.
+:::
+
+:::warning Common pitfalls
 - **Copying production data to test.** Test environments are less protected. Mask first.
 - **Calling pseudonymized data anonymous.** It remains personal data; keep it protected.
 - **Weak anonymization.** Combinations of attributes re-identify people. Assess re-identification risk.
 - **Tokenization systems that many apps can call to detokenize.** Scope reduction is lost. Restrict detokenization.
 - **DLP rules without checksums or context.** False positives frustrate users. Validate patterns.
 - **DLP only on email.** Data leaves through web uploads, SaaS sharing and endpoints too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish masking, anonymization, pseudonymization and generalization.
 - Explain vault-based and format-preserving tokenization and their effect on compliance scope.
 - Design DLP for data in motion, at rest and in use, with detection and actions.
 - Choose the technique by the data's purpose.
+:::
 
 ## Summary
 

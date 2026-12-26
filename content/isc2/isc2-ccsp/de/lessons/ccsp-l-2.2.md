@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-2.2
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.2
 lang: de
-title: "Cloud-Datenspeicherarchitekturen und ihre Bedrohungen"
-summary: "Wie Sie Cloud-Speicher sicher gestalten: Langzeit-, ephemerer, Raw-, Objekt- und Volume-Speicher, wie jeder Typ in IaaS, PaaS und SaaS eingesetzt wird sowie die Bedrohungen je Typ mit den passenden Kontrollen."
+title: Cloud-Datenspeicherarchitekturen und ihre Bedrohungen
+summary: 'Wie Sie Cloud-Speicher sicher gestalten: Langzeit-, ephemerer, Raw-, Objekt- und Volume-Speicher, wie jeder Typ in IaaS, PaaS und SaaS
+  eingesetzt wird sowie die Bedrohungen je Typ mit den passenden Kontrollen.'
+origin: ai-draft
+sources:
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+- url: https://csrc.nist.gov/pubs/sp/800/144/final
+  title: NIST SP 800-144, Guidelines on Security and Privacy in Public Cloud Computing
+  checked: 2026-11-24
+  expect:
+  - privacy
+- url: https://attack.mitre.org/matrices/enterprise/cloud/
+  title: MITRE ATT&CK Cloud Matrix
+  checked: 2026-11-24
+  expect:
+  - cloud
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Das Sicherheitsteam eines Medienunternehmens führt einen Cloud-Posture-Scan durch und findet: zwei Object-Storage-Buckets, die von jedem im Internet gelesen werden können, unverschlüsselte Volume-Snapshots, die mit einem anderen Konto geteilt wurden, sensible Dateien auf temporären Festplatten automatisch skalierter VMs sowie ein Raw-Storage-Gerät an einem Datenbankserver ohne Zugriffsprotokollierung. Jeder Befund betrifft einen anderen Speichertyp. Die Cloud-Sicherheitsleitung muss die Speichertypen, ihre Bedrohungen und die Kontrollen erklären, die das Unternehmen standardmäßig anwenden sollte.
+:::
 
 ## Was Sie wissen müssen
 
@@ -78,8 +107,12 @@ Nach einem Monat zeigt der Scan null kritische Speicherbefunde.
 
 Fragen Sie beim Entwurf eines neuen Systems, welchen Speichertyp die Daten benötigen, und wenden Sie anschließend die strengsten Kontrollen an, die die Datenklassifizierung verlangt: streng vertrauliche Daten in Object Storage mit vom Kunden verwalteten Schlüsseln, privaten Endpunkten und Zugriffsprotokollen; niemals unverschlüsselt auf ephemerem Speicher; Backups in einem separaten Konto mit Unveränderlichkeit.
 
-## Häufige Fehler
+:::predict Eine Sicherheitsprüfung findet einen unverschlüsselten Snapshot, der für ein nicht genehmigtes Konto freigegeben ist. Was sollte die verantwortliche Person vor dem Entzug des Zugriffs feststellen?
 
+Stellen Sie fest, wem der Snapshot gehört, welchem Wiederherstellungszweck er dient, wer ihn erhalten hat und ob das Konto bereits darauf zugegriffen oder ihn kopiert hat. Sichern Sie relevante Prüfprotokolle, entziehen Sie dann die nicht genehmigte Freigabe und setzen Sie Verschlüsselung sowie genehmigte Zugriffskontrollen für Sicherungen durch. Bestätigen Sie, dass die Wiederherstellung von einer freigegebenen Kopie weiterhin möglich ist, bevor Sie den ursprünglichen Snapshot löschen. Eine schnelle Berechtigungsänderung ohne diese Prüfung kann die Wiederherstellung stören. Bleibt die Freigabe bestehen, dauert die Offenlegung an. Aktualisieren Sie das Inventar und richten Sie Warnmeldungen für künftige kontenübergreifende Freigaben ein. Aussagen zur Dauerhaftigkeit ersetzen keine Sicherungskontrollen. Ein Snapshot sollte die Klassifizierung und Aufbewahrungsanforderungen der kopierten Datenträger übernehmen. Der Reaktionsbericht sollte Snapshot-Kennung, verantwortliche Person, Klassifizierung, Freigabezeitraum und Entscheidungsbefugnis festhalten. Die Sicherheitsabteilung kann dann Zugriffsereignisse mit dem genehmigten Wiederherstellungszweck vergleichen und klären, ob eine Benachrichtigung oder weitere Prüfung nötig ist. Die Speichergrundkonfiguration sollte Freigabeeinstellung und Verschlüsselungsstatus testen, denn jede einzelne Kontrolle lässt für sich eine Lücke. Prüfen Sie Ausnahmen mit Ablaufdatum und benannter freigebender Person, damit ein vorübergehender Wiederherstellungsbedarf nicht zur dauerhaften Offenlegung wird.
+:::
+
+:::warning Häufige Fehler
 - **Versehentlich öffentlicher Object Storage.** Blockieren Sie öffentlichen Zugriff auf der höchsten Ebene und erlauben Sie Ausnahmen nur dort, wo sie genehmigt sind.
 - **Snapshots und Images vergessen.** Sie kopieren vollständige Festplatten, oft inklusive Geheimnissen. Verschlüsseln und kontrollieren Sie Freigaben.
 - **Sensible Daten auf ephemeren Festplatten.** Sie können dort verbleiben, bis der Anbieter die Festplatte bereinigt. Vermeiden oder verschlüsseln Sie sie.
@@ -88,12 +121,13 @@ Fragen Sie beim Entwurf eines neuen Systems, welchen Speichertyp die Daten benö
 - **Kein Inventar.** Unbekannter Speicher lässt sich nicht schützen. Taggen und inventarisieren Sie kontinuierlich.
 
 - **Standardmäßig unbegrenzte Aufbewahrung.** Alte Daten erhöhen Risiko und Kosten. Wenden Sie Lebenszyklusregeln an.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Langzeit-, ephemeren, Raw-, Objekt- und Volume-Speicher sowie deren Einsatz in IaaS, PaaS und SaaS beschreiben.
 - Bedrohungen für jeden Speichertyp benennen.
 - Kontrollen anwenden: Zugriffsrichtlinien, Verschlüsselung, Protokollierung, Versionierung, Unveränderlichkeit, Standortregeln und Posture-Monitoring.
+:::
 
 ## Zusammenfassung
 

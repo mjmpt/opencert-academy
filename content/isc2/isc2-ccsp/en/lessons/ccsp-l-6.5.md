@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A mid-sized bank is about to sign a five-year contract with a SaaS provider for loan origination. The provider's standard terms offer 99.5 percent availability "excluding maintenance", no audit rights, data return "on request" without a format, and liability capped at one month of fees. The procurement lead asks the cloud security manager which terms the bank must negotiate, how to assess the vendor, and how to avoid being locked in.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,26 @@ within 60 days after export confirmation and issue a written deletion certificat
 
 Large providers rarely change standard terms for small customers, but they often offer addenda for regulated industries, enterprise tiers with stronger SLAs, and documentation that satisfies audit requirements. Where terms cannot change, record the gap as a risk, add compensating controls (own backups, customer-held keys, exit tests) and get the risk accepted at the right level.
 
-## Common pitfalls
+:::predict Evidence check: A renewal draft promises prompt incident notice, but it does not define the notice channel, required details, or the provider contact outside business hours. What should the vendor manager resolve before renewal?
 
+Ask legal, security, and service owners to define the notice trigger, delivery channel, required facts, escalation contact, and update cadence in the contract or an incorporated procedure. Confirm the terms match the incident workflow and the customer obligations. Then verify that named contacts and escalation routes are maintained during the contract term. A general promise of prompt notice is hard to operate if teams cannot tell when the clock starts or where the notice must go.
+:::
+
+:::warning Common pitfalls
 - **Signing standard terms unread.** Critical protections are missing. Review against a checklist.
 - **Availability defined vaguely.** Exclusions make the SLA meaningless. Define measurement and exclusions.
 - **No right to audit.** Regulators may require it. Negotiate audit or information rights.
 - **Data return without format or timeline.** Exit becomes impossible. Specify both.
 - **Ignoring fourth parties.** Subprocessors carry your data. Require disclosure and approval.
 - **No exit plan.** Lock-in grows unnoticed. Document and test the exit.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish MSA, SOW, SLA and data processing agreements.
 - Manage vendors: assessment, lock-in, viability, escrow.
 - Negotiate key clauses: audit rights, metrics, termination, data ownership, security, insurance.
 - Apply supply-chain management guidance such as ISO/IEC 27036.
+:::
 
 ## Summary
 

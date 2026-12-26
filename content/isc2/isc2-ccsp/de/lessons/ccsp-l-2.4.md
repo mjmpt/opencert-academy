@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-2.4
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.4
 lang: de
-title: "Datenermittlung: strukturierte, unstrukturierte und semistrukturierte Daten"
-summary: "Wie Sie sensible Daten in Cloud-Umgebungen auffinden: Ermittlungsansätze für strukturierte, semistrukturierte und unstrukturierte Daten, Metadaten- und Inhaltsanalyse, Kenntnis des Speicherorts sowie Nutzung der Ermittlungsergebnisse."
+title: 'Datenermittlung: strukturierte, unstrukturierte und semistrukturierte Daten'
+summary: 'Wie Sie sensible Daten in Cloud-Umgebungen auffinden: Ermittlungsansätze für strukturierte, semistrukturierte und unstrukturierte Daten,
+  Metadaten- und Inhaltsanalyse, Kenntnis des Speicherorts sowie Nutzung der Ermittlungsergebnisse.'
+origin: ai-draft
+sources:
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122, Guide to Protecting the Confidentiality of PII
+  checked: 2026-11-24
+  expect:
+  - personally identifiable information
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+  title: NIST SP 800-53 Rev. 5
+  checked: 2026-11-24
+  expect:
+  - security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Nach einer Übernahme übernimmt ein Gesundheitsunternehmen 40 Cloud-Konten, 900 Speicher-Buckets, 120 Datenbanken und drei SaaS-Dateifreigabe-Mandanten. Niemand weiß, wo Patientendaten liegen. Die Datenschutzbeauftragte muss der Aufsichtsbehörde innerhalb von 90 Tagen melden, welche Systeme Gesundheitsinformationen enthalten, und der CISO möchte Kontrollen nur dort anwenden, wo sie benötigt werden. Die Cloud-Sicherheitsleitung muss eine Datenermittlung über die gesamte Umgebung durchführen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -76,8 +105,19 @@ Der Bericht an die Aufsichtsbehörde führt die 18 Datenbanken, 41 Buckets und d
 
 Inhalts-Scans großer Bestände kosten Geld und Zeit. Priorisieren Sie nach Risiko: Scannen Sie zuerst Speicher mit breitem Zugriff, externer Freigabe oder ohne Eigentümer; nehmen Sie bei großen Speichern mit geringem Risiko Stichproben; und scannen Sie Speicher mit bestätigten sensiblen Daten vollständig. Messen Sie Fehlalarme und passen Sie Muster an, insbesondere bei Kennungen, die anderen Zahlen ähneln.
 
-## Häufige Fehler
+### Praxisbeispiel: Einen Kundendatenexport eingrenzen
 
+Ein Abrechnungsteam fordert eine wöchentliche Datei an, um fehlgeschlagene Zahlungen abzugleichen. Im Antrag wird der Abgleich als Zweck genannt, zunächst aber das vollständige Kundenprofil angefordert. Die Datenschutzverantwortliche vergleicht jedes angeforderte Feld mit diesem Zweck. Eine Transaktionsreferenz, ein Betrag, ein Zeitstempel und ein Status können den Abgleich unterstützen. Eine Privatanschrift, ein Geburtsdatum und Supportnotizen helfen nicht dabei, den Zahlungsstatus zu klären. Werden diese Angaben entfernt, sinkt das Risiko, ohne dass die Aufgabe beeinträchtigt wird.
+
+Anschließend prüft die Verantwortliche den Zielort. Ein freigegebener Ordner mit weitreichendem Zugriff für die Abteilung ist nicht allein deshalb geeignet, weil er praktisch ist. Die Datei sollte an einen geschützten Speicherort gehen, auf den die namentlich festgelegten Mitglieder des Abrechnungsteams zugreifen können. Für die Übertragung ist der von der Organisation genehmigte Schutz zu verwenden. Erhält ein Partner die Datei, müssen die Vereinbarung und die dokumentierten Anweisungen die zulässige Nutzung, die Weitergabe, die Löschung und die Meldung von Vorfällen festlegen. Eine technische Maßnahme kann weder einen unklaren Zweck noch einen nicht autorisierten Empfänger ausgleichen.
+
+Bevor der wiederkehrende Export aktiviert wird, sind eine verantwortliche Person und ein Ablauf- oder Prüftermin festzulegen. Die verantwortliche Person bestätigt, dass die Felder weiterhin erforderlich sind, wenn sich der Abgleichsprozess ändert. Zugriffsprotokolle und ein Beispielsexport belegen, dass die tatsächliche Ausgabe dem genehmigten Entwurf entspricht. Wird ein neues Feld hinzugefügt, wiederholt das Team die Prüfung, statt anzunehmen, dass die frühere Entscheidung auch dafür gilt. So werden Datenminimierung, Zugriffskontrolle und Lebenszyklussteuerung in einem regelmäßigen Arbeitsablauf verbunden.
+
+:::predict Ein Supportexport enthält Kundennamen, Kontokennungen und ein Freitextfeld. Was sollte die Datenschutzverantwortliche verlangen, bevor der Export weitergegeben wird?
+Die Verantwortliche sollte jedes Feld klassifizieren, Empfänger und Zweck bestätigen, nicht erforderliche Felder entfernen und eine genehmigte geschützte Übertragung mit festgelegter Aufbewahrungsfrist nutzen. Das Freitextfeld muss besonders geprüft werden, weil Mitarbeitende dort vertrauliche Angaben eingetragen haben könnten, die das Schema nicht erkennt. Die Entscheidung ist zu dokumentieren und es ist sicherzustellen, dass der Zugriff endet, sobald der geschäftliche Bedarf entfällt.
+:::
+
+:::warning Häufige Fehler
 - **Sich nur auf Namen und Tags verlassen.** Sensible Daten verbergen sich in „temp“- und „export“-Buckets. Prüfen Sie den Inhalt.
 - **Semistrukturierte Protokolle ignorieren.** Personenbezogene Daten in Protokollen verbreiten sich stark. Scannen Sie Protokollspeicher.
 - **Einmalige Ermittlung.** Täglich entstehen neue Daten. Machen Sie die Ermittlung kontinuierlich.
@@ -89,13 +129,14 @@ Inhalts-Scans großer Bestände kosten Geld und Zeit. Priorisieren Sie nach Risi
 - **Ermittlungswerkzeuge mit weitreichenden Schreibrechten.** Ein kompromittierter Scanner könnte Daten verändern oder löschen. Geben Sie der Ermittlung nur Lesezugriff.
 
 - **Backups und Snapshots ignorieren.** Sie enthalten Kopien sensibler Daten, die bei Scans produktiver Speicher übersehen werden. Beziehen Sie diese in den Umfang ein oder verlassen Sie sich auf deren Ablauf.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Strukturierte, semistrukturierte und unstrukturierte Daten sowie deren Ermittlungsansätze unterscheiden.
 - Metadaten-, Inhalts-, Label- und Stichprobenmethoden angemessen einsetzen.
 - Den Datenstandort für Datenresidenz und rechtliche Zuständigkeit erfassen.
 - Ermittlungsergebnisse in Klassifizierung, Schutz und Behebung überführen.
+:::
 
 ## Zusammenfassung
 

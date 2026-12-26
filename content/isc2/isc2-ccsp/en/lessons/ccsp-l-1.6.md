@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail bank's security operations center receives 40,000 alerts a day from its cloud environments. The vendor of its new cloud security platform promises "AI that finds every attack automatically". The CISO is interested but cautious: how reliable is the AI, what data does it learn from, can it take actions on its own, and what do regulators expect when AI is used in security decisions? The cloud security manager must recommend how to adopt AI in security operations responsibly.
+:::
 
 ## What you need to know
 
@@ -87,8 +87,12 @@ After the pilot, analysts handle 35 percent fewer duplicate alerts, and two play
 
 Track the measures that matter: precision and recall on labeled incidents, mean time to triage before and after, number of automated actions reversed by analysts, and analyst feedback on summaries. Review them monthly with the vendor, and keep the right to turn features off.
 
-## Common pitfalls
+:::predict A cloud service reports a successful configuration change, but its audit record has a timestamp outside the approved window; what should the manager verify?
 
+Compare the event with the change request, the authorized identity, the resource state, and the service’s time source. A success message proves that an operation completed, not that it was approved or correct. Preserve the event and related records, ask the change owner to confirm the action, and follow the incident process if the evidence does not reconcile. For a recurring control, define the expected window and resource scope so monitoring can flag deviations consistently. Keep the decision and supporting evidence together, since auditability depends on showing who acted, what changed, and how the organization assessed the result.
+:::
+
+:::warning Common pitfalls
 - **Trusting AI output blindly.** Models make mistakes. Keep humans in the loop for high-impact decisions.
 - **Unvalidated data sources.** Missing or poisoned logs produce wrong detections. Monitor source health and integrity.
 - **Automation without rollback.** A wrong automated block can cause an outage. Design reversible playbooks.
@@ -97,13 +101,14 @@ Track the measures that matter: precision and recall on labeled incidents, mean 
 - **Forgetting to secure AI tools.** Assistants with broad access become a new attack path.
 
 - **Training models on data without permission.** Using customer or employee data for AI training may break privacy rules. Check purpose and legal basis.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how AI and ML support cloud threat detection and analysis, and their limits.
 - Validate and verify data sources used by AI.
 - Use SOAR with appropriate human oversight.
 - Identify ethical concerns and regulatory expectations for AI, including the NIST AI RMF.
+:::
 
 ## Summary
 

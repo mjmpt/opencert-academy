@@ -1,14 +1,47 @@
 ---
 id: ccsp-l-4.5
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.5
 lang: zh-hans
-title: "使用经过验证的安全软件：API、供应链与第三方软件"
-summary: "如何在云中使用值得信赖的软件：保护 API、通过供应商评估开展供应链管理、完整性与真实性及许可证检查、SBOM，以及管理第三方和开源软件。"
+title: 使用经过验证的安全软件：API、供应链与第三方软件
+summary: 如何在云中使用值得信赖的软件：保护 API、通过供应商评估开展供应链管理、完整性与真实性及许可证检查、SBOM，以及管理第三方和开源软件。
+origin: ai-draft
+sources:
+- url: https://owasp.org/API-Security/
+  title: OWASP API Security Project
+  checked: 2026-11-24
+  expect:
+  - api security
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management
+  checked: 2026-11-24
+  expect:
+  - supply chain
+- url: https://www.cisa.gov/sbom
+  title: CISA Software Bill of Materials
+  checked: 2026-11-24
+  expect:
+  - software bill of materials
+- url: https://www.rfc-editor.org/rfc/rfc6749
+  title: RFC 6749, The OAuth 2.0 Authorization Framework
+  checked: 2026-11-24
+  expect:
+  - oauth
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流 SaaS 公司通过 API 与 200 个客户系统集成，运行在基于公共基础镜像构建的容器之上，使用了 1,400 个开源软件包，并将多个第三方 SaaS 工具（监控、邮件、支付）连接到生产环境。某流行构建工具发生的一起供应链攻击，加上合作伙伴泄露的一个被用于拉取货运数据的 API 密钥，让董事会确信必须将“使用经过验证的安全软件”上升为一项正式计划。云安全经理负责设计该计划。
+:::
 
 ## 核心知识
 
@@ -80,8 +113,11 @@ NIST SP 800-161 描述了网络安全供应链风险管理（C-SCRM）。针对�
 
 跟踪已部署镜像中经过签名验证的比例、未打补丁严重依赖项的最长存在时长、缺乏明确维护者的组件数量，以及从漏洞披露到修复的耗时。这些指标能够反映该计划是否有效运转。
 
-## 常见误区
+:::predict 云团队提出一项控制措施，阻止所有非托管设备上传，包括已批准的现场工作流程。安全经理应如何评估该提案？
+在广泛启用之前，根据数据分类、用户任务和已记录的例外流程评估该控制措施。阻止上传可能降低暴露风险，但如果现场工作流程没有受支持的路径，也可能中断合法工作并诱发未经批准的变通做法。确认该流程处理哪些数据、是否有托管设备或批准的替代方案，以及哪些监控可以发现违规。与有代表性的用户试点该规则，审查被阻止的事件，并确认例外有负责人、范围和到期时间。对高风险数据保留默认保护；只有在业务需求得到验证时，才授予范围狭窄且有记录的例外。衡量策略覆盖率和运营影响，再依据观察到的证据调整。
+:::
 
+:::warning 常见误区
 - **将 API 密钥作为唯一的身份认证方式。** 它们容易泄露且不会过期。应使用 OAuth 令牌和双向 TLS。
 - **缺少对象级检查。** 调用方可通过修改 ID 读取他人数据。应对每个对象执行授权校验。
 - **在构建时直接从互联网拉取软件包。** 恶意或被篡改的软件包会进入构建产物。应使用带扫描功能的代理仓库。
@@ -90,12 +126,13 @@ NIST SP 800-161 描述了网络安全供应链风险管理（C-SCRM）。针对�
 - **忽视许可证。** 法律义务会在后期带来意想不到的风险。应在流水线中检查许可证。
 
 - **只验证签名而不核查签名者。** 来自未知密钥的有效签名毫无证明力。应使用您为该发布方信任的密钥进行验证。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 通过强身份认证、对象级授权、输入验证、速率限制和清单管理保护 API。
 - 管理软件供应链：供应商评估、完整性、真实性、许可证管理与 SBOM。
 - 通过清单、受信任仓库和最小权限集成来管理第三方和开源软件。
+:::
 
 ## 总结
 

@@ -1,14 +1,42 @@
 ---
 id: ccsp-l-4.7b
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.7
 lang: zh-hans
-title: "云应用中的授权模型、密钥与特权访问"
-summary: "如何在云应用中对用户与服务进行授权：基于角色和基于属性的访问控制、最小权限、服务身份与密钥管理、特权访问管理以及即时访问。"
+title: 云应用中的授权模型、密钥与特权访问
+summary: 如何在云应用中对用户与服务进行授权：基于角色和基于属性的访问控制、最小权限、服务身份与密钥管理、特权访问管理以及即时访问。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/210/final
+  title: NIST SP 800-210, General Access Control Guidance for Cloud Systems
+  checked: 2026-11-24
+  expect:
+  - access control
+- url: https://csrc.nist.gov/glossary/term/least_privilege
+  title: Least privilege (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - least privilege
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: 2026-11-24
+  expect:
+  - zero trust
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家保险公司的理赔应用已运行十年并不断膨胀。它拥有 140 个角色，其中许多权限互相重叠；客服人员可以查看每位客户的理赔信息；批处理作业使用拥有完全权限的数据库账户运行；云管理员则保留着常驻所有者权限“以备不时之需”。一次审计将过度授权标记为高风险。身份架构师必须为用户、服务和管理员重新设计授权体系。
+:::
 
 ## 核心知识
 
@@ -88,8 +116,57 @@ Deny export of claims > 100 records unless user.role == data_steward
 
 跟踪特权身份数量、常驻权限与 JIT 权限比例、存在 90 天未使用权限的账户数、超出轮换周期的密钥数量，以及离职人员权限回收耗时，并将趋势报告提交给风险委员会。
 
-## 常见误区
+:::predict 支持人员目前可以查看所有理赔记录，批处理作业使用具有全部权限的数据库身份。哪种重新设计能最有效地立即减少日常暴露？
+用绑定工单的规则替换广泛的支持访问，仅在存在相关客户联系工单时允许查看；同时为每个批处理作业配置独立的工作负载身份，并仅授予所需表的权限。这两项变更解决的是不同路径，应分别跟踪。工单条件需要明确负责人、审计记录，并在工单关闭时到期。作业身份需要清单、经过测试的作业与数据需求映射，以及部署后的有效权限审查。只有确认每项作业都能使用其限定角色成功运行后，才移除长期存在的全权限账户。为特殊维护保留受监控的紧急流程。衡量仍可广泛访问理赔记录的人数，并检查被拒请求是否符合预期边界。
+:::
 
+```oca-lab
+{
+  "id": "ccsp-access-decision-v1",
+  "type": "branch",
+  "title": "审查访问决策",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "理赔员可以查看所有区域的理赔记录。架构师应首先验证哪项变更？",
+      "choices": [
+        {
+          "label": "为每位理赔员再创建一个广泛权限角色。",
+          "verdict": "avoid",
+          "outcome": "广泛访问和角色膨胀依然存在。",
+          "explain": "单独新增角色无法表达资源边界。"
+        },
+        {
+          "label": "添加区域条件，并测试允许和拒绝的案例。",
+          "verdict": "best",
+          "outcome": "日常访问受理赔记录所属区域限制。",
+          "explain": "根据真实分配情况检查有效授权。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "批处理作业仍只有使用全权限数据库账户才能运行。下一步应怎么做？",
+      "choices": [
+        {
+          "label": "不检查依赖项就立即停用该账户。",
+          "verdict": "avoid",
+          "outcome": "变更可能中断未经测试的作业。",
+          "explain": "移除旧身份前，先验证所需表。"
+        },
+        {
+          "label": "测试仅具有所需表权限的逐作业工作负载身份。",
+          "verdict": "best",
+          "outcome": "作业获得了权限受限且可归属的身份。",
+          "explain": "确认工作负载成功运行后，再移除广泛访问。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **角色爆炸。** 数百个角色将变得难以管理。应减少角色数量并结合属性控制。
 - **仅在用户界面做授权。** API 仍然敞开。必须在每个服务中强制执行。
 - **共享宽泛权限的服务账户。** 单点失陷就会暴露全部数据。应为每个工作负载分配独立身份。
@@ -99,13 +176,14 @@ Deny export of claims > 100 records unless user.role == data_steward
 
 - **策略分散写在代码里。** 各服务间规则不一致且无法审计。应集中定义策略并加以测试。
 - **无法提供有效权限报告。** 审计人员无法了解谁能读取哪些数据。应通过策略引擎或工具输出访问报告。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 对比 RBAC、ABAC 与基于关系的访问控制模型。
 - 应用最小权限、职责分离和按需知悉原则。
 - 为服务使用工作负载身份与密钥管理。
 - 通过 JIT、独立管理员账户和应急备用流程落实特权访问管理。
+:::
 
 ## 总结
 

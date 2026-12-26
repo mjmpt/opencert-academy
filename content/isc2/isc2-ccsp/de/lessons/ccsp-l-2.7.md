@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-2.7
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.7
 lang: de
-title: "Datenaufbewahrung, Löschung, Archivierung und Legal Hold"
-summary: "Wie Sie Richtlinien zur Datenaufbewahrung in der Cloud planen und umsetzen, Löschverfahren und -mechanismen einschließlich Cryptographic Erase einsetzen, Archivierungsprozesse und Wiederauffindbarkeit sicherstellen sowie Legal Holds anwenden."
+title: Datenaufbewahrung, Löschung, Archivierung und Legal Hold
+summary: Wie Sie Richtlinien zur Datenaufbewahrung in der Cloud planen und umsetzen, Löschverfahren und -mechanismen einschließlich Cryptographic
+  Erase einsetzen, Archivierungsprozesse und Wiederauffindbarkeit sicherstellen sowie Legal Holds anwenden.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization
+  checked: 2026-11-24
+  expect:
+  - sanitization
+- url: https://csrc.nist.gov/glossary/term/cryptographic_erase
+  title: Cryptographic erase (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - cryptographic erase
+- url: https://commission.europa.eu/law/law-topic/data-protection_en
+  title: Data protection (European Commission)
+  checked: 2026-11-24
+  expect:
+  - data protection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Telekommunikationsunternehmen speichert Verbindungsdaten, Kundenverträge, Support-Aufzeichnungen und Marketingdaten in mehreren Cloud-Diensten. Einige Datensätze werden „für alle Fälle“ unbegrenzt aufbewahrt, andere werden nach 30 Tagen gelöscht, obwohl das Steuerrecht sieben Jahre verlangt, und als im vergangenen Jahr ein Rechtsstreit begann, stellte die Rechtsabteilung fest, dass Support-Aufzeichnungen bereits durch eine automatische Regel gelöscht worden waren. Die neue Leitung für Data Governance bittet den Cloud-Sicherheitsmanager, Aufbewahrung, Löschung, Archivierung und Legal Hold sauber zu gestalten.
+:::
 
 ## Was Sie wissen müssen
 
@@ -87,8 +116,62 @@ Im nächsten Rechtsstreit bleiben die Aufzeichnungen erhalten, obwohl die zweij�
 
 Datenschutzgesetze gewähren Betroffenen in vielen Fällen ein Recht auf Löschung. Löschanträge müssen innerhalb gesetzlicher Fristen alle Kopien erreichen, außer soweit eine gesetzliche Aufbewahrungspflicht oder ein Legal Hold besteht. Erläutern Sie die Handhabung von Backups in den Datenschutzhinweisen (Daten in Backups laufen gemäß dem Backup-Zeitplan ab und werden nicht in Produktivsysteme zurückgespielt).
 
-## Häufige Fehler
+### Praxisbeispiel: Datenträger aussondern
 
+Ein Speichergerät wird außer Betrieb genommen, nachdem darauf regulierte Datensätze gespeichert waren. Die Anlagenverantwortliche prüft zuerst die Datenklassifizierung, Aufbewahrungspflichten und ob das Gerät wiederverwendet, zurückgegeben oder vernichtet wird. Das Bereinigungsverfahren muss zum Medium und zum Ziel passen. Eine gewöhnliche Dateilöschung belegt nicht, dass verbliebene Daten unwiederbringlich sind. Bei einem vom Anbieter verwalteten Gerät sind vertraglich vorgesehene Bereinigungsnachweise einzuholen und dem Anlagendatensatz zuzuordnen. Bei einem intern kontrollierten Gerät dokumentiert eine autorisierte Person das Verfahren, die Gerätekennung, das Datum und das Prüfergebnis. Lässt sich das Verfahren nicht verifizieren, bleibt das Gerät unter kontrollierter Verwahrung und wird eine genehmigte Alternative angefordert. Eine Wiederverwendung setzt die Gewissheit voraus, dass die vorherigen Informationen der nächsten autorisierten Person nicht mehr zugänglich sind. Aus dem Datensatz sollte außerdem hervorgehen, wer die Aussonderung genehmigt hat und wohin der Datenträger gelangt ist. So entsteht eine nachvollziehbare Entscheidung, ohne die Daten bei der Entsorgung offenzulegen.
+
+:::predict Ein Archiv erreicht den festgelegten Ablaufzeitpunkt, während eine rechtliche Aufbewahrungssperre mehrere Datensätze betrifft. Wie sollte das Speicherteam mit dem Entsorgungsauftrag umgehen?
+Die Entsorgung der betroffenen Datensätze aussetzen, den Umfang der Sperre mit der Rechtsberatung bestätigen und die einschlägigen Kopien samt Zugriffshistorie aufbewahren. Nicht betroffene Datensätze für die reguläre Aufbewahrungsprüfung getrennt behandeln. Vor Aufnahme des geschützten Materials in die Vernichtungsliste eine dokumentierte Aufhebung der Sperre verlangen.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-2-7-review",
+  "type": "branch",
+  "title": "Einen Auftrag zur Archiventsorgung prüfen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Ein Entsorgungsauftrag umfasst ein in einer Aufbewahrungssperre genanntes Archiv. Was sollte die verwahrende Person zuerst tun?",
+      "choices": [
+        {
+          "label": "Den Auftrag ausführen, weil die Aufbewahrungsfrist abgelaufen ist.",
+          "verdict": "avoid",
+          "outcome": "Erforderliche Belege könnten verloren gehen.",
+          "explain": "Der Fristablauf hebt eine Sperre nicht auf."
+        },
+        {
+          "label": "Die Entsorgung dieses Archivs anhalten und den Umfang mit der Rechtsberatung bestätigen.",
+          "verdict": "best",
+          "outcome": "Die relevanten Datensätze bleiben verfügbar.",
+          "explain": "Für betroffene Inhalte kann die Sperre die planmäßige Entsorgung verhindern.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Die Rechtsberatung hebt die Sperre auf. Welche Belege sind erforderlich, bevor der Entsorgungsauftrag geschlossen wird?",
+      "choices": [
+        {
+          "label": "Weitere Pflichten prüfen und anschließend Genehmigungs- und Bereinigungsnachweise für zulässige Datenträger aufbewahren.",
+          "verdict": "best",
+          "outcome": "Die Entsorgungsentscheidung ist nachvollziehbar dokumentiert.",
+          "explain": "Mit der Aufhebung entfällt eine Einschränkung. Andere Aufbewahrungspflichten und Regeln zum Umgang mit Datenträgern gelten weiterhin."
+        },
+        {
+          "label": "Das Gerät als vernichtet kennzeichnen, sobald die Sperre aufgehoben ist.",
+          "verdict": "avoid",
+          "outcome": "Der Datensatz würde eine nicht überprüfte Handlung behaupten.",
+          "explain": "Die rechtliche Freigabe belegt nicht, was mit dem Datenträger geschehen ist."
+        }
+      ]
+    }
+  },
+  "prompt": "Ein Archiv erreicht den festgelegten Ablaufzeitpunkt, während eine rechtliche Aufbewahrungssperre mehrere Datensätze betrifft. Wie sollte das Speicherteam mit dem Entsorgungsauftrag umgehen?"
+}
+```
+
+:::warning Häufige Fehler
 - **Alles für immer aufbewahren.** Das erhöht die Folgen von Sicherheitsvorfällen und verstößt gegen Datenschutzregeln. Legen Sie Fristen je Kategorie fest.
 - **Vor gesetzlichen Mindestfristen löschen.** Das kann gegen Steuer- oder Branchenvorschriften verstoßen. Klären Sie Pflichten mit der Rechtsabteilung.
 - **Backups und Replikate vergessen.** Gelöschte Daten überleben an anderer Stelle. Planen Sie deren Ablauf oder Crypto-Erase.
@@ -97,13 +180,14 @@ Datenschutzgesetze gewähren Betroffenen in vielen Fällen ein Recht auf Löschu
 - **Keine Löschnachweise.** Sie können Compliance nicht belegen. Protokollieren Sie Löschjobs.
 
 - **Legal Holds nur per E-Mail anweisen.** Menschen vergessen es und Systeme löschen weiter. Setzen Sie Holds technisch in jedem System um.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Aufbewahrungsrichtlinien erstellen, die rechtliche Anforderungen und Datenschutzprinzipien ausbalancieren.
 - Löschmechanismen einschließlich Lebenszyklusregeln und Cryptographic Erase auswählen und überprüfen.
 - Archive so gestalten, dass sie integer, lesbar und abrufbar bleiben.
 - Legal Holds umsetzen, die reguläre Löschungen außer Kraft setzen.
+:::
 
 ## Zusammenfassung
 

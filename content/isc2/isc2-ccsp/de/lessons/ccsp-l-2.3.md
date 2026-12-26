@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-2.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.3
 lang: de
-title: "Datensicherheitstechnologien: Verschlüsselung, Schlüsselverwaltung und Hashing"
-summary: "Wie Sie Verschlüsselung und Schlüsselverwaltung auf Cloud-Daten at rest, in transit und in use anwenden, Schlüsselbesitzmodelle auswählen, Hashing für Integrität und Nichtabstreitbarkeit nutzen sowie Schlüssel, Secrets und Zertifikate verwalten."
+title: 'Datensicherheitstechnologien: Verschlüsselung, Schlüsselverwaltung und Hashing'
+summary: Wie Sie Verschlüsselung und Schlüsselverwaltung auf Cloud-Daten at rest, in transit und in use anwenden, Schlüsselbesitzmodelle auswählen,
+  Hashing für Integrität und Nichtabstreitbarkeit nutzen sowie Schlüssel, Secrets und Zertifikate verwalten.
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management
+  checked: 2026-11-24
+  expect:
+  - key management
+- url: https://csrc.nist.gov/pubs/fips/140-3/final
+  title: FIPS 140-3, Security Requirements for Cryptographic Modules
+  checked: 2026-11-24
+  expect:
+  - cryptographic module
+- url: https://csrc.nist.gov/glossary/term/non_repudiation
+  title: Non-repudiation (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - non-repudiation
+- url: https://www.rfc-editor.org/rfc/rfc8446
+  title: RFC 8446, TLS 1.3
+  checked: 2026-11-24
+  expect:
+  - transport layer security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Zahlungsabwickler verlagert sein Transaktionsarchiv (acht Jahre an Datensätzen) und seine Live-API in eine Public Cloud. Regulierungsbehörden verlangen starke Verschlüsselung, der Risikoausschuss des Unternehmens möchte die Zusicherung, dass Anbieterpersonal keine Daten lesen kann, Prüfer benötigen den Nachweis, dass archivierte Datensätze nicht verändert wurden, und Entwickler fügen weiterhin Datenbankpasswörter in Chat-Kanäle ein. Der Cloud-Sicherheitsarchitekt muss das Konzept für Verschlüsselung, Schlüssel, Hashing und Secrets entwerfen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -76,8 +110,58 @@ Prüfer können nun jeden archivierten Batch unabhängig verifizieren.
 
 Algorithmen werden mit der Zeit schwächer, und Quantencomputer bedrohen künftig einige Public-Key-Algorithmen. Planen Sie für **Krypto-Agilität**: Halten Sie fest, wo welcher Algorithmus eingesetzt wird (ein kryptografisches Inventar), nutzen Sie Bibliotheken und Dienste, die einen Wechsel von Algorithmen und Schlüssellängen erlauben, und folgen Sie den NIST-Leitlinien zu Übergängen, einschließlich Post-Quanten-Algorithmen, sobald diese standardisiert und von Anbietern unterstützt werden.
 
-## Häufige Fehler
+:::predict Prüfer benötigen einen Nachweis, dass archivierte Datenpakete nicht verändert wurden. Zugleich bereitet der Zugriff des Anbieters auf besonders schützenswerte Datensätze Sorgen. Welche Entwurfsnachweise beantworten beides?
 
+Verwenden Sie einen kontrollierten Integritätsprozess: Bilden Sie für jedes Datenpaket einen Hash und signieren Sie den Hashwert mit einem geschützten Signaturschlüssel. Bewahren Sie Signatur und Prüfmaterial getrennt vom Archiv auf. Wählen Sie für den eingeschränkten Datensatz eine externe Schlüsselverwaltung nur dann, wenn Bedrohungslage und Richtlinie eine vom Anbieter unabhängige Schlüsselkontrolle verlangen, und testen Sie die dadurch entstehende Verfügbarkeitsabhängigkeit. Ein einfacher Hash kann eine Abweichung erkennen, wenn er mit einem vertrauenswürdigen gespeicherten Wert verglichen wird. Er weist jedoch nicht nach, wer diesen Wert bestätigt hat. Dokumentieren Sie Schlüsselverantwortliche, Wechsel, Wiederherstellung und Prüfschritte, damit Prüfer die Kontrolle nachvollziehen können, ohne Zugriff auf die Daten zu erhalten.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-231-branch",
+  "type": "branch",
+  "title": "Archivierte Nachweise schützen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Ein Prüfer benötigt einen Nachweis, dass archivierte Datenpakete unverändert bleiben. Was sollte der Architekt festlegen?",
+      "choices": [
+        {
+          "label": "Bilden Sie für jedes Datenpaket einen Hash und signieren Sie den Hashwert mit einem geschützten Signaturschlüssel.",
+          "verdict": "best",
+          "outcome": "Integrität und Nachweis der Unterzeichnung lassen sich später prüfen.",
+          "explain": "Ein Hash allein belegt nicht, wer ihn bestätigt hat.",
+          "next": "second"
+        },
+        {
+          "label": "Speichern Sie neben jedem Datenpaket nur eine Prüfsumme.",
+          "verdict": "avoid",
+          "outcome": "Die Prüfsumme könnte zusammen mit dem Datenpaket ausgetauscht werden.",
+          "explain": "Der erwartete Hashwert braucht eine geschützte und vertrauenswürdige Herkunft."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Für einen eingeschränkten Datensatz ist eine vom Anbieter unabhängige Schlüsselkontrolle vorgeschrieben. Was ist als Nächstes zu prüfen?",
+      "choices": [
+        {
+          "label": "Testen Sie die Abhängigkeit vom externen Schlüsseldienst und den Wiederherstellungsprozess.",
+          "verdict": "best",
+          "outcome": "Die Kontrolle lässt sich zusammen mit ihrem Verfügbarkeitsnachteil bewerten.",
+          "explain": "Durch externe Schlüsselkontrolle wird der Schlüsseldienst des Kunden kritisch."
+        },
+        {
+          "label": "Stellen Sie sofort jede Arbeitslast auf externe Schlüssel um.",
+          "verdict": "avoid",
+          "outcome": "Verfügbarkeit und Betriebskosten können unnötige Risiken schaffen.",
+          "explain": "Schlüsselmodelle sollten sich nach Datenrisiko und Richtlinie richten."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Sich auf die Standardverschlüsselung des Anbieters verlassen, wenn Kontrolle gefordert ist.** Verwenden Sie kundenseitig verwaltete oder externe Schlüssel, wo Richtlinien dies verlangen.
 - **Hashes ohne Signaturen für Nichtabstreitbarkeit einsetzen.** Jeder kann einen Hash neu berechnen. Signieren Sie ihn.
 - **Schnelle Hashes für Passwörter verwenden.** Sie lassen sich schnell knacken. Nutzen Sie gesalzene, langsame Passwort-Hash-Verfahren.
@@ -86,14 +170,15 @@ Algorithmen werden mit der Zeit schwächer, und Quantencomputer bedrohen künfti
 - **Fehlendes kryptografisches Inventar.** Algorithmuswechsel lassen sich nicht mehr planen.
 
 - **Rotation, die nie stattfindet.** Die Schlüsselrotation ist geplant, aber nicht automatisiert, sodass Schlüssel jahrelang im Einsatz bleiben. Automatisieren Sie die Rotation und überwachen Sie das Schlüsselalter.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Verschlüsselung at rest, in transit und in use anwenden, einschließlich Confidential Computing.
 - Schlüsselbesitzmodelle (anbieterverwaltet, kundenseitig verwaltet, BYOK, HYOK) und HSMs auswählen.
 - Den Schlüssellebenszyklus mit Funktionstrennung und Dual Control steuern.
 - Hashing für Integrität und Signaturen für Nichtabstreitbarkeit nutzen.
 - Schlüssel, Secrets und Zertifikate sicher verwalten.
+:::
 
 ## Zusammenfassung
 

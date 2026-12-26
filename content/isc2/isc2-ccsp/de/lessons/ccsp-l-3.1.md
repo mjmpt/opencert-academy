@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-3.1
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-3.1
 lang: de
-title: "Komponenten der Cloud-Infrastruktur und -Plattform"
-summary: "Die Komponenten der Cloud-Infrastruktur und ihre Sicherheit: physische Umgebung, Netzwerk und Kommunikation, Compute, Virtualisierung, Speicher und die Management-Ebene sowie die Aufteilung der Verantwortung."
+title: Komponenten der Cloud-Infrastruktur und -Plattform
+summary: 'Die Komponenten der Cloud-Infrastruktur und ihre Sicherheit: physische Umgebung, Netzwerk und Kommunikation, Compute, Virtualisierung,
+  Speicher und die Management-Ebene sowie die Aufteilung der Verantwortung.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/146/final
+  title: NIST SP 800-146, Cloud Computing Synopsis and Recommendations
+  checked: 2026-11-24
+  expect:
+  - cloud computing
+- url: https://csrc.nist.gov/pubs/sp/800/125/final
+  title: NIST SP 800-125, Guide to Security for Full Virtualization Technologies
+  checked: 2026-11-24
+  expect:
+  - virtualization
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Die interne Revision einer Regionalbank bittet das Cloud-Team, die Infrastruktur hinter der neuen Cloud-Kernbankenplattform zu beschreiben: wo sich die physischen Server befinden, wie Netzwerke getrennt sind, was die Workloads ausführt, wer die Hypervisoren kontrolliert, wo Daten gespeichert werden und wie die Cloud-Konsole und APIs geschützt sind. Das Team kennt die genutzten Dienste im Detail, hat die Schichten jedoch noch nie durchgängig beschrieben. Die Cloud-Security-Leitung erstellt eine schichtweise Beschreibung mit Sicherheitskontrollen und Verantwortlichkeiten.
+:::
 
 ## Was Sie wissen müssen
 
@@ -74,21 +103,76 @@ Der Prüfungsausschuss erhält ein einseitiges Diagramm und eine Verantwortungst
 
 Viele Cloud-Sicherheitsvorfälle beginnen nicht mit dem Ausnutzen einer Infrastruktur-Schwachstelle, sondern mit gestohlenen Zugangsdaten, die gegen die Management-Ebene eingesetzt werden. Ein einziges kompromittiertes Administratorkonto kann die Protokollierung deaktivieren, Daten kopieren und Backups löschen. Behandeln Sie den Zugriff auf die Management-Ebene wie die Schlüssel zum Rechenzentrum: wenige Berechtigte, starke Authentifizierung, zeitlich begrenzte Rechteerweiterung und vollständige Protokollierung.
 
-## Häufige Fehler
+### Praxisbeispiel: Grenze der Virtualisierung
 
+Ein Team plant, eine sensible Anwendung von dedizierten Servern auf eine gemeinsam genutzte virtuelle Plattform zu verlagern. Die Architekturfachkraft ermittelt, welche Kontrollen auf den Anbieter übergehen und welche beim Kunden verbleiben. Die Zuständigkeit des Anbieters für den physischen Host entbindet den Kunden nicht von der Verantwortung für Gastkonfiguration, Identitäten, Daten und Netzwerkrichtlinien. Bei der Entwurfsprüfung sind Annahmen zur Isolation, administrative Zugriffswege, Herkunft der Images, Patchzuständigkeiten und Wiederherstellungsabhängigkeiten zu untersuchen. Ein Workload-Verzeichnis verknüpft jede virtuelle Maschine mit ihrer verantwortlichen Person und Informationsklassifizierung. Standardimages verringern Abweichungen. Ein kontrollierter Ausnahmeprozess berücksichtigt Software, die den Standard nicht verwenden kann. Bei Kapazitäts- und Verfügbarkeitsentscheidungen sind die Auswirkungen von Hostwartung und Servicegrenzen des Anbieters einzubeziehen. Das Team überprüft die Wiederherstellung anhand der tatsächlichen Bereitstellung und Datenabhängigkeiten, nicht nur anhand eines erfolgreichen Sicherungsauftrags. Diese gemeinsame Zuständigkeitsübersicht verhindert Lücken, bei denen jede Partei annimmt, die andere konfiguriere eine Kontrolle.
+
+:::predict Ein Anbieter einer gemeinsam genutzten Virtualisierungsplattform wartet den Hypervisor. Die Anwendungsverantwortung nimmt an, dass damit auch das Patchen der Gäste abgedeckt ist. Welche Belege sollten die Zuständigkeitsübergabe klären?
+Den Servicevertrag und die Zuständigkeitsmatrix für das konkrete Angebot virtueller Maschinen prüfen. Für jedes Gastimage und jede laufende Instanz eine verantwortliche Person benennen und anschließend die bereitgestellte Version mit Patchnachweisen abgleichen. Den Prüfbericht des Anbieters zur zugrunde liegenden Plattform als separaten Datensatz aufbewahren.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-3-1-review",
+  "type": "branch",
+  "title": "Gastwartung überprüfen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Ein aktueller Bericht zur Verwaltung des Hypervisors liegt vor. Für das Gastbetriebssystem gibt es keinen aktuellen Patchnachweis. Was sollte das Team prüfen?",
+      "choices": [
+        {
+          "label": "Den Hypervisorbericht als Nachweis ansehen, dass alle Gäste aktuell sind.",
+          "verdict": "avoid",
+          "outcome": "Die Versionen der Gäste bleiben unbekannt.",
+          "explain": "Für Hostwartung und installierte Gastpakete sind getrennte Belege erforderlich."
+        },
+        {
+          "label": "Die Zuständigkeit für die Gastwartung und das Verzeichnis laufender Images prüfen.",
+          "verdict": "best",
+          "outcome": "Die fehlende Zuständigkeit kann zugewiesen werden.",
+          "explain": "Der Plattformprüfbericht deckt die Hypervisorebene ab. Die Gastwartung hängt vom gewählten Service ab.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Der Kunde ist für Gastaktualisierungen zuständig. Ein Ersatzimage wurde genehmigt. Wie sollte die verantwortliche Person den Abschluss überprüfen?",
+      "choices": [
+        {
+          "label": "Die laufende Flotte mit der genehmigten Version abgleichen und ältere Instanzen untersuchen.",
+          "verdict": "best",
+          "outcome": "Die Prüfung umfasst die bereitgestellten Workloads.",
+          "explain": "Die Aktualisierung einer Vorlage aktualisiert nicht jede bestehende Gastinstanz."
+        },
+        {
+          "label": "Den Auftrag schließen, sobald die neue Vorlage im Katalog erscheint.",
+          "verdict": "avoid",
+          "outcome": "Ältere Instanzen könnten weiterhin in Betrieb sein.",
+          "explain": "Die Veröffentlichung im Katalog belegt nur, dass der Ersatz verfügbar ist."
+        }
+      ]
+    }
+  },
+  "prompt": "Ein Anbieter einer gemeinsam genutzten Virtualisierungsplattform wartet den Hypervisor. Die Anwendungsverantwortung nimmt an, dass damit auch das Patchen der Gäste abgedeckt ist. Welche Belege sollten die Zuständigkeitsübergabe klären?"
+}
+```
+
+:::warning Häufige Fehler
 - **Annahme, der Provider sichere Ihre virtuelle Netzwerkkonfiguration.** Kunden konfigurieren ihre eigenen Netzwerke in IaaS selbst.
 - **Schwacher Schutz der Management-Ebene.** Ein einziger gestohlener Admin-Zugang kompromittiert alles. Nutzen Sie MFA, JIT und Protokollierung.
 - **Container als starke Isolierung betrachten.** Sie teilen sich einen Kernel. Härten Sie sie und nutzen Sie bei Bedarf Sandboxing.
 - **Provider-Nachweise für physische Schichten ignorieren.** Fordern und lesen Sie die Berichte für Ihre genutzten Regionen.
 - **Ungepatchte IaaS-Images.** Der Kunde patcht das Betriebssystem in IaaS. Automatisieren Sie Image-Aktualisierungen.
 - **Kein Schichtdiagramm.** Prüfer und Incident-Responder erkennen Abhängigkeiten sonst nicht. Dokumentieren Sie den Stack.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Beschreiben der Komponenten für physische Umgebung, Netzwerk, Compute, Virtualisierung, Speicher und Management-Ebene.
 - Identifizieren von Sicherheitskontrollen und Bedrohungen für jede Komponente.
 - Zuordnen der Verantwortlichkeiten pro Schicht für IaaS, PaaS und SaaS.
 - Erläutern, warum die Management-Ebene den stärksten Schutz benötigt.
+:::
 
 ## Zusammenfassung
 

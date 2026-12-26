@@ -1,14 +1,47 @@
 ---
 id: ccsp-l-6.2
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-6.2
 lang: zh-hans
-title: "云中的隐私问题"
-summary: "隐私如何适用于云计算：合同约定的私密数据与受监管私密数据、各国特定立法、司法管辖区差异、ISO/IEC 27018 与 GDPR 原则等隐私原则与标准，以及隐私影响评估。"
+title: 云中的隐私问题
+summary: 隐私如何适用于云计算：合同约定的私密数据与受监管私密数据、各国特定立法、司法管辖区差异、ISO/IEC 27018 与 GDPR 原则等隐私原则与标准，以及隐私影响评估。
+origin: ai-draft
+sources:
+- url: https://commission.europa.eu/law/law-topic/data-protection_en
+  title: Data protection (European Commission)
+  checked: 2026-11-24
+  expect:
+  - data protection
+- url: https://www.iso.org/standard/27018
+  title: ISO/IEC 27018:2025, Guidelines for protection of PII in public clouds acting as PII processors
+  checked: 2026-11-27
+  expect:
+  - '27018'
+- url: https://www.nist.gov/privacy-framework
+  title: NIST Privacy Framework
+  checked: 2026-11-24
+  expect:
+  - privacy framework
+- url: https://csrc.nist.gov/pubs/sp/800/122/final
+  title: NIST SP 800-122
+  checked: 2026-11-24
+  expect:
+  - personally identifiable information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家健康与健身应用公司将用户的锻炼记录、心率数据和支付信息存储在公有云中，并使用了一项数据分析 SaaS。该公司正从欧洲拓展至巴西和美国。隐私官必须回答以下问题：哪些数据属于受监管数据、哪些仅受合同保护、各个市场适用哪些法律、云服务提供商作为处理者必须履行什么职责，以及新的“心率洞察”功能是否需要开展隐私影响评估。
+:::
 
 ## 核心知识
 
@@ -86,22 +119,73 @@ DPIA 风险条目示例：
 
 从系统设计之初就内置隐私保护：少采集、缩短保留期、尽早假名化、向用户提供控制选项，并将默认设置设为最高隐私保护级别。这些做法远比在监管问询后再事后补救容易得多。
 
-## 常见误区
+:::predict 证据检查：产品团队想把客户支持记录复制到新的分析工作区。记录包含联系方式和自由文本备注，拟用工作区的用户范围更广。隐私审查人员应要求什么？
 
+在批准复制前，要求团队说明用途、数据字段、用户、保留期限和传输路径。删除不需要的字段，将访问限制给获批的分析团队，并规定删除和复查日期。评估新的用途和存放位置是否符合原始告知内容及适用义务。如果用途或保障措施不明确，应暂停传输并完成隐私影响审查。安全控制有助于保护隐私，但不能提供正当用途。
+:::
+
+```oca-lab
+{
+  "id": "ccsp-6-2-privacy-review",
+  "type": "branch",
+  "title": "审查拟议的数据用途",
+  "start": "purpose",
+  "nodes": {
+    "purpose": {
+      "prompt": "团队提议将支持记录复制到用户范围更广的分析工作区。审查人员应首先确认什么？",
+      "choices": [
+        {
+          "label": "批准，因为源系统已经存储了这些记录。",
+          "verdict": "avoid",
+          "outcome": "新的用途仍未经过评估。",
+          "explain": "现有存储并不授权扩大访问范围或改变用途。"
+        },
+        {
+          "label": "用途、所需字段、用户、保留期限和传输路径。",
+          "verdict": "best",
+          "outcome": "可以结合具体情境评估拟议的数据处理。",
+          "explain": "这些事实界定了用途和暴露面。",
+          "next": "safeguards"
+        }
+      ]
+    },
+    "safeguards": {
+      "prompt": "用途已获批准，但分析不需要自由文本备注。传输前应怎么做？",
+      "choices": [
+        {
+          "label": "排除不需要的备注，并将访问限制给获批团队。",
+          "verdict": "best",
+          "outcome": "传输范围得到最小化，访问范围也受到限制。",
+          "explain": "数据最小化和访问控制分别应对不同风险。"
+        },
+        {
+          "label": "复制所有字段，并依赖工作区登录来保护数据。",
+          "verdict": "avoid",
+          "outcome": "不需要的个人数据暴露了。",
+          "explain": "身份验证无法减少不必要的数据收集。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **对所有私密数据一视同仁。** 受监管数据与合同约定的私密数据具有不同义务。
 - **未与提供商签署数据处理协议。** 许多地区法律对此有强制要求。务必签署。
 - **忽视司法管辖区差异。** 同意与泄露通知规则因地而异。应按市场进行适配。
 - **将完整个人数据发送给分析服务。** 应先做最小化和假名化处理。
 - **针对健康或画像功能跳过 DPIA。** 监管机构对此有明确预期。应在上线前完成评估。
 - **删除操作未能触达处理者。** 数据主体权利请求将处于未完成状态。务必将删除操作向下游传播。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分合同约定的私密数据与受监管私密数据。
 - 应用隐私原则及数据主体权利。
 - 说明控制者、处理者与次级处理者的职责。
 - 比较不同国家的隐私法律与跨境传输规则。
 - 运用 ISO/IEC 27018 以及 PIA 或 DPIA。
+:::
 
 ## 总结
 

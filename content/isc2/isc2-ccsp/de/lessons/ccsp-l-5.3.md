@@ -1,14 +1,44 @@
 ---
 id: ccsp-l-5.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-5.3
 lang: de
-title: "Betriebliche Kontrollen und Standards umsetzen"
-summary: "Wie Betriebsstandards für den Cloud-Betrieb greifen: ITIL- und ISO/IEC-20000-1-Service-Management-Prozesse (Change-, Incident-, Problem-, Release-, Configuration-, Service-Level-, Availability-, Capacity-, Continuity- und Information-Security-Management) sowie Rahmenwerke wie NIST, ISO, COBIT, COSO, CIS Controls und HIPAA."
+title: Betriebliche Kontrollen und Standards umsetzen
+summary: 'Wie Betriebsstandards für den Cloud-Betrieb greifen: ITIL- und ISO/IEC-20000-1-Service-Management-Prozesse (Change-, Incident-, Problem-,
+  Release-, Configuration-, Service-Level-, Availability-, Capacity-, Continuity- und Information-Security-Management) sowie Rahmenwerke wie NIST,
+  ISO, COBIT, COSO, CIS Controls und HIPAA.'
+origin: ai-draft
+sources:
+- url: https://www.iso.org/standard/70636.html
+  title: ISO/IEC 20000-1 Service management
+  checked: 2026-11-24
+  expect:
+  - 20000-1
+- url: https://www.cisecurity.org/controls
+  title: CIS Critical Security Controls
+  checked: 2026-11-24
+  expect:
+  - cis controls
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+  title: NIST SP 800-53 Rev. 5
+  checked: 2026-11-24
+  expect:
+  - security and privacy controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Managed Service Provider betreibt Cloud-Plattformen für 40 Kunden. Kunden fordern Nachweise für einen reifen Betrieb: wie Änderungen gesteuert werden, wie Vorfälle und Probleme behandelt werden, wie Service Levels gemessen werden und welchen Rahmenwerken der Anbieter folgt. Einige Kunden stammen aus dem Gesundheitswesen und fragen nach HIPAA; ein börsennotierter Kunde fragt nach Kontrollen für die Finanzberichterstattung. Der Sicherheitsmanager des Anbieters muss belegen, dass der Betrieb anerkannten Standards folgt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -83,8 +113,58 @@ Nachweis: monatlicher JIT-Bericht, Export der MFA-Richtlinie
 
 Kunden beurteilen den Betrieb nach Ergebnissen: Änderungserfolgsquote, mittlere Wiederherstellungszeit, wiederkehrende Vorfälle, SLA-Einhaltung und Audit-Befunde. Verfolgen und teilen Sie diese Kennzahlen und nutzen Sie kontinuierliche Verbesserung, um sie über die Zeit zu steigern.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: Ein Anbieter verwalteter Dienste meldet eine hohe Verfügbarkeit, doch seine Erfolgsquote bei Änderungen ist gesunken und derselbe Vorfall ist zweimal erneut aufgetreten. Welche betrieblichen Nachweise sollte die Sicherheitsleitung anfordern?
 
+Die verknüpften Änderungsnachweise, Vorfallchronologien, Problemprüfungen und den Status der Korrekturmaßnahmen für den wiederholten Fehler anfordern. Die Verfügbarkeit allein kann eine riskante Verschlechterung des Betriebs verdecken, solange Benutzer noch keinen längeren Ausfall erlebt haben. Der Anbieter sollte belegen, ob die Änderungen genehmigt waren, ob die Konfigurationsnachweise mit den bereitgestellten Ressourcen übereinstimmten und ob eine Ursachenanalyse zu einer überprüften Verbesserung geführt hat. Die Nachweise den einschlägigen Dienstverwaltungs- und Sicherheitskontrollen zuordnen, statt für jedes Rahmenwerk eine eigene unbelegte Behauptung aufzustellen. Der Anbieter soll im nächsten Wartungsfenster eine korrigierte Änderung vorführen und die Vorfallrate mit der des vorherigen Wartungsfensters vergleichen.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-5-3-service-evidence",
+  "type": "branch",
+  "title": "Nachweise zum Dienst prüfen",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Ein Kunde fragt, ob die betrieblichen Kontrollen des Anbieters einen wiederholten Änderungsfehler abdecken. Was prüfen Sie zuerst?",
+      "choices": [
+        {
+          "label": "Die Änderung, den Vorfall, den Problembericht und die zugeordneten Kontrollenachweise nachverfolgen.",
+          "verdict": "best",
+          "outcome": "Die Prüfung verknüpft den Fehler mit verantworteten Prozessen.",
+          "explain": "Verknüpfte Nachweise zeigen Genehmigung, Auswirkungen, Wiederholung und Korrekturmaßnahmen.",
+          "next": "improve"
+        },
+        {
+          "label": "Dem Kunden die Namen der Rahmenwerke ohne Nachweise senden.",
+          "verdict": "avoid",
+          "outcome": "Der Kunde kann die Umsetzung der Kontrolle nicht überprüfen.",
+          "explain": "Die Bezeichnung eines Rahmenwerks belegt nicht, dass dieser Vorfall bearbeitet wurde."
+        }
+      ]
+    },
+    "improve": {
+      "prompt": "In der Problemprüfung ist eine Maßnahme zur Aktualisierung der Änderungsprüfliste vermerkt. Wie wird die Nachweislücke geschlossen?",
+      "choices": [
+        {
+          "label": "Die Maßnahme als abgeschlossen markieren, sobald die Prüfliste veröffentlicht ist.",
+          "verdict": "avoid",
+          "outcome": "Die Maßnahme verändert den Betrieb möglicherweise nicht.",
+          "explain": "Die Veröffentlichung allein belegt weder Anwendung noch Wirksamkeit."
+        },
+        {
+          "label": "Eine verantwortliche Person benennen und die Anwendung sowie Ergebnisse bei späteren Änderungen überprüfen.",
+          "verdict": "best",
+          "outcome": "Die Verbesserung wird verantwortlich nachverfolgt.",
+          "explain": "Eine spätere Stichprobe kann zeigen, ob das Wiederholungsrisiko gesunken ist."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Sicherheit außerhalb des Change-Prozesses.** Riskante Änderungen schlüpfen durch. Binden Sie die Sicherheitsprüfung ins Change Management ein.
 - **Vorfälle ohne Problem Management geschlossen.** Derselbe Fehler wiederholt sich. Ermitteln Sie Grundursachen.
 - **Veraltete CMDB.** Schwachstellen und Abhängigkeiten werden übersehen. Befüllen Sie sie automatisch.
@@ -94,13 +174,14 @@ Kunden beurteilen den Betrieb nach Ergebnissen: Änderungserfolgsquote, mittlere
 
 - **Schweregrad nur nach Dienstauswirkung festlegen.** Ein stiller Datendiebstahl wirkt geringfügig. Beziehen Sie Sicherheitsauswirkungen in Schweregraddefinitionen ein.
 - **Rahmenwerke ohne Grund übernehmen.** Aufwand fließt in irrelevante Nachweise. Wählen Sie Rahmenwerke nach Pflichten und Zielgruppe.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Erklären Sie ITIL- und ISO/IEC-20000-1-Prozesse und deren Sicherheitsrelevanz.
 - Ordnen Sie NIST, ISO, COBIT, COSO, CIS Controls und HIPAA richtig ein und erkennen Sie, was jedes adressiert.
 - Integrieren Sie Sicherheit in Service-Management-Prozesse.
 - Ordnen Sie Kontrollen mehreren Rahmenwerken für effiziente Compliance zu.
+:::
 
 ## Zusammenfassung
 

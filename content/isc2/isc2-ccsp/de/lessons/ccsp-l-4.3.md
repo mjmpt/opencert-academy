@@ -1,14 +1,44 @@
 ---
 id: ccsp-l-4.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.3
 lang: de
-title: "Anwendung des sicheren SDLC in der Cloud: Bedrohungsmodellierung, sichere Programmierung und Konfigurationsmanagement"
-summary: "Wie der sichere SDLC auf Cloud-Anwendungen angewendet wird: cloudspezifische Risiken, Bedrohungsmodellierung mit STRIDE, DREAD, ATASM und PASTA, Vermeidung häufiger Schwachstellen, Standards für sichere Programmierung wie ASVS und SAFECode sowie Software-Konfigurationsmanagement und Versionierung."
+title: 'Anwendung des sicheren SDLC in der Cloud: Bedrohungsmodellierung, sichere Programmierung und Konfigurationsmanagement'
+summary: 'Wie der sichere SDLC auf Cloud-Anwendungen angewendet wird: cloudspezifische Risiken, Bedrohungsmodellierung mit STRIDE, DREAD, ATASM
+  und PASTA, Vermeidung häufiger Schwachstellen, Standards für sichere Programmierung wie ASVS und SAFECode sowie Software-Konfigurationsmanagement
+  und Versionierung.'
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-community/Threat_Modeling
+  title: OWASP Threat Modeling
+  checked: 2026-11-24
+  expect:
+  - threat model
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: OWASP ASVS
+  checked: 2026-11-24
+  expect:
+  - asvs
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, SSDF
+  checked: 2026-11-24
+  expect:
+  - secure software development framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Healthcare-Startup entwickelt eine Telemedizin-Plattform in einer Public Cloud: Videoanrufe, Rezepte und Patientenakten. Vor der ersten Zeile Produktionscode möchte die Sicherheitsleitung, dass das Team die cloudspezifischen Risiken versteht, eine Bedrohungsmodellierung durchführt, sich auf Standards für sichere Programmierung einigt und ein Konfigurationsmanagement einrichtet, damit jede Änderung nachvollziehbar bleibt. Die Entwickler fragen, welche Methode zur Bedrohungsmodellierung verwendet werden soll und wie viel Prozess ausreichend ist.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,8 +111,57 @@ Der Ansatz des Startups:
 
 Aktualisieren Sie das Bedrohungsmodell, wenn sich Datenflüsse ändern, neue Integrationen hinzukommen, sich Vertrauensgrenzen verschieben (ein neuer Drittanbieter, eine neue Region) oder nach Vorfällen. Halten Sie es kurz und lebendig statt lang und veraltet.
 
-## Häufige Fehler
+:::predict Ein Anbietervorschlag verspricht Verschlüsselung, nennt aber nicht, wer die Schlüssel kontrolliert, worauf Supportmitarbeitende zugreifen können oder wie die Löschung nachgewiesen wird. Was sollte der Einkauf vor der Genehmigung tun?
+Lassen Sie den Vorschlag in Prüfung und wandeln Sie jede offene Frage in eine dokumentierte Anforderung und eine Bitte um Nachweise um. Bitten Sie den Anbieter, Schlüsselverantwortung und -verwaltung, Supportzugriff und Genehmigung, Datenspeicherorte, Aufbewahrung, Löschverfahren, Benachrichtigung bei Vorfällen, Unterauftragnehmer und Prüfungsnachweise zu beschreiben. Ordnen Sie die Antworten der Datenklassifizierung, den rechtlichen Pflichten und der Risikobewertung der Organisation zu. Ein allgemeines Verschlüsselungsversprechen beantwortet nicht, wer entschlüsseln kann oder wie der betriebliche Zugriff eingeschränkt wird. Kann der Anbieter einen erforderlichen Nachweis nicht erbringen, dokumentieren Sie die Lücke, ihre geschäftlichen Auswirkungen und die risikoverantwortliche Person, die sie akzeptieren kann. Eine Genehmigung sollte davon abhängen, dass erforderliche Lücken geschlossen werden oder ein Dienst gewählt wird, dessen Schutzmaßnahmen und Vertragsbedingungen den Bedarf erfüllen. Prüfen Sie wesentliche Änderungen während der Geschäftsbeziehung erneut.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-vendor-review-v1",
+  "type": "branch",
+  "title": "Cloudanbieter prüfen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Ein Anbieter erklärt, Kundendaten seien verschlüsselt, kann aber nicht nennen, wer die Schlüssel kontrolliert oder den Supportzugriff beschreiben. Welche Nachweise sollte der Einkauf anfordern?",
+      "choices": [
+        {
+          "label": "Schlüsselverwaltung, Kontrollen für Supportzugriffe und Nachweise zu jeder Anforderung dokumentieren.",
+          "verdict": "best",
+          "outcome": "Die Prüfung kann tatsächliche Verantwortung und Gefährdung bewerten.",
+          "explain": "Eine allgemeine Aussage zur Verschlüsselung beantwortet diese betrieblichen Fragen nicht.",
+          "next": "second"
+        },
+        {
+          "label": "Allein aufgrund der Aussage zur Verschlüsselung genehmigen.",
+          "verdict": "avoid",
+          "outcome": "Wichtige Lücken bei Zugriff und Verantwortlichkeit bleiben ungeklärt.",
+          "explain": "Die Formulierung zur Verschlüsselung allein klärt nicht, wer die Schlüssel verwenden kann."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Der Anbieter kann für eine erforderliche Schutzmaßnahme keinen Nachweis vorlegen. Was ist der nächste Schritt?",
+      "choices": [
+        {
+          "label": "Die Lücke, ihre Auswirkungen und die risikoverantwortliche Person dokumentieren und sie schließen oder eine befugte Entscheidung einholen.",
+          "verdict": "best",
+          "outcome": "Die Genehmigung folgt einer verantworteten Risikoentscheidung.",
+          "explain": "Für ungeprüfte Anforderungen braucht es Nachweise oder eine ausdrückliche Entscheidung."
+        },
+        {
+          "label": "Annehmen, dass die Schutzmaßnahme besteht, weil der Dienst weit verbreitet ist.",
+          "verdict": "avoid",
+          "outcome": "Der Organisation fehlen Nachweise für ihre Entscheidung.",
+          "explain": "Beliebtheit belegt keine wirksame Schutzmaßnahme."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Bedrohungsmodellierung nur einmal, ganz am Anfang.** Systeme verändern sich. Aktualisieren Sie bei größeren Änderungen.
 - **Cloudspezifische Risiken ignorieren.** Jurisdiktion, Provider-Insider und Sichtbarkeitslücken erfordern ausdrückliche Entscheidungen.
 - **Eine aufwendige Methode für alles wählen.** Nutzen Sie STRIDE für die meisten Systeme; behalten Sie PASTA kritischen Systemen vor.
@@ -92,13 +171,14 @@ Aktualisieren Sie das Bedrohungsmodell, wenn sich Datenflüsse ändern, neue Int
 
 - **Bedrohungsmodelle an Orten abgelegt, wo niemand hinschaut.** Ein Dokument in einem vergessenen Ordner hilft niemandem. Bewahren Sie das Modell beim Code auf und prüfen Sie es in Design-Diskussionen.
 - **Gegenmaßnahmen ohne Verantwortliche.** Bedrohungen werden aufgelistet, aber nie behoben. Machen Sie Gegenmaßnahmen zu Backlog-Einträgen mit Verantwortlichen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Identifizieren cloudspezifischer Risiken: geteilte Technologien, CSP-Insider, mangelnde Sichtbarkeit und Kontrolle, rechtliche und Jurisdiktionsfragen.
 - Angemessenes Anwenden von STRIDE, DREAD, ATASM und PASTA.
 - Vermeiden häufiger Schwachstellen durch Standards für sichere Programmierung wie ASVS und SAFECode.
 - Nutzen von Software-Konfigurationsmanagement und Versionierung zur Nachvollziehbarkeit.
+:::
 
 ## Zusammenfassung
 

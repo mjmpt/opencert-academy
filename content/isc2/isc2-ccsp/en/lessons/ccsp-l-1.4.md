@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance company is designing a new claims platform on a public cloud. The project sponsor wants "security handled later by the security team". The CISO insists that security is designed in: data protection across its whole life, continuity requirements set by the business, a clear split of responsibilities with the provider, and secure delivery practices for the DevOps team. The cloud security architect must turn these principles into concrete design decisions.
+:::
 
 ## What you need to know
 
@@ -104,8 +104,58 @@ Backup configuration         X (feature)  X (retention, restore tests)
 Query-level auditing                    X (enable, review)
 ```
 
-## Common pitfalls
+:::predict The claims platform has a one-hour RTO and a fifteen-minute RPO; what should the team validate before selecting cross-region replication?
 
+Validate that the business approved those targets through a BIA, then measure whether the proposed replication and recovery process can meet them during a realistic regional disruption. Replication alone does not prove recovery: the team needs tested access to infrastructure definitions, identity services, keys, dependencies, and current backups. It should also check data residency, consistency, failover authority, and the cost of the second region. If recovery depends on a provider service unavailable in the alternate region, the design misses its objective. Record test evidence and the conditions under which the business accepts residual risk. Assign an owner to each recovery dependency and review it after material service changes.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-141-branch",
+  "type": "branch",
+  "title": "Validate recovery objectives",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The claims service requires a one-hour RTO and fifteen-minute RPO. What should the team do first?",
+      "choices": [
+        {
+          "label": "Buy a second region before checking recovery needs.",
+          "verdict": "avoid",
+          "outcome": "The design may spend without meeting the required outcome.",
+          "explain": "A control choice follows the BIA and cost-benefit review."
+        },
+        {
+          "label": "Confirm the targets and dependencies through a business impact analysis.",
+          "verdict": "best",
+          "outcome": "Recovery design is tied to approved business impact.",
+          "explain": "RTO and RPO must reflect business priorities and dependencies.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A replication test meets the data-loss target but recovery takes three hours. What should change?",
+      "choices": [
+        {
+          "label": "Test and improve the full recovery path, including identity and keys.",
+          "verdict": "best",
+          "outcome": "The test measures the service against both objectives.",
+          "explain": "Recovery dependencies and timing must be exercised together."
+        },
+        {
+          "label": "Declare success because the data replicated.",
+          "verdict": "avoid",
+          "outcome": "The one-hour availability target remains unmet.",
+          "explain": "Replication does not prove service recovery."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Security added after design.** Retrofitting costs more and leaves gaps. Design it in.
 - **Ignoring the destroy phase.** Data lingers in backups and exports. Plan deletion and key destruction.
 - **DR designed without a BIA.** Spending does not match business impact. Start with the BIA.
@@ -114,14 +164,15 @@ Query-level auditing                    X (enable, review)
 - **DevOps speed without security gates.** Vulnerabilities ship fast. Automate security tests in pipelines.
 
 - **One DR design for all systems.** Critical and minor systems get the same, expensive protection or the same weak one. Tier systems by BIA results.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply controls to each phase of the cloud secure data life cycle.
 - Use BIA, CBA and ROI to justify BC and DR designs.
 - Address portability, interoperability and vendor lock-in as functional requirements.
 - Assign security responsibilities for IaaS, PaaS and SaaS.
 - Recognize design pattern sources and DevOps security practices.
+:::
 
 ## Summary
 

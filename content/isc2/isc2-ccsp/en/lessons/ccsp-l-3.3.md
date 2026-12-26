@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An online retailer's risk committee asks for a risk assessment of its cloud platform before peak season. The previous assessment was a spreadsheet of generic risks copied from a template. The new CISO wants an assessment that identifies the cloud-specific threats that matter for this company, estimates their likelihood and impact, and recommends treatments with owners and costs. The cloud security lead must run it.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,76 @@ The committee approves the mitigations, buys additional cyber insurance for DDoS
 
 Cloud environments change weekly. Update the risk register when major architecture changes, new services, new threats (such as a newly exploited vulnerability class) or incidents occur, and review it at least quarterly. Link risks to the controls and monitoring that track them, so the committee sees whether risk is going up or down.
 
-## Common pitfalls
+### Worked example: risk decision
 
+A cloud risk entry should describe a plausible event in the context of a particular asset and business process. For example, an overly broad role may allow a routine operator account to change a production storage policy. The assessment records the exposed data, existing safeguards, likelihood reasoning, and operational or regulatory impact. It should distinguish confirmed facts from assumptions. A severity score from a technical source can inform the analysis, but it does not determine the organization’s business risk by itself. The owner compares treatment options, estimates residual risk, and obtains acceptance from a person with suitable authority when accepting is appropriate. Treatment work needs a deadline and a measure that can show whether exposure fell. The register is revisited after architecture changes, incidents, or material provider changes. This makes the assessment a decision record that supports funding and accountability instead of a static catalog of generic threats.
+
+:::predict A storage operator can change a production access policy even though the role only needs inventory access. Which risk belongs in the register?
+Record the possibility of an unauthorized policy change exposing customer data. Identify the affected business process, current approval controls, plausible impact and accountable owner. Test a narrower role against the inventory workflow, then reassess the exposure and document who can approve any remaining risk.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-3-3-review",
+  "type": "branch",
+  "title": "Treat excessive storage permissions",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "An inventory role can edit a production storage policy. Which treatment directly reduces this exposure?",
+      "choices": [
+        {
+          "label": "Test a read-only role against the required inventory tasks.",
+          "verdict": "best",
+          "outcome": "The unnecessary change permission can be removed.",
+          "explain": "A successful inventory test supports narrowing access while preserving the job.",
+          "next": "second"
+        },
+        {
+          "label": "Raise the risk score and leave the permission in place.",
+          "verdict": "avoid",
+          "outcome": "The ability to change policy remains.",
+          "explain": "A score records an assessment without changing the access grant."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After the role change, a support exception still permits edits for a limited period. Who should decide whether the remaining exposure is acceptable?",
+      "choices": [
+        {
+          "label": "Let the engineer who filed the request approve permanent access.",
+          "verdict": "avoid",
+          "outcome": "The temporary scope and accountability are lost.",
+          "explain": "Requesting an exception does not confer authority to accept the risk."
+        },
+        {
+          "label": "Submit the scope, expiry and control evidence to the authorized risk owner.",
+          "verdict": "best",
+          "outcome": "A bounded decision can be recorded.",
+          "explain": "The accountable owner needs the residual impact and duration to judge the exception."
+        }
+      ]
+    }
+  },
+  "prompt": "A storage operator can change a production access policy even though the role only needs inventory access. Which risk belongs in the register?"
+}
+```
+
+:::warning Common pitfalls
 - **Generic risk lists.** They miss what matters for the company. Base risks on actual assets and threats.
 - **Ignoring the management plane and identity.** They are the most common attack paths. Assess them first.
 - **CVSS as the only measure.** Severity is not risk. Include exposure and business impact.
 - **Accepting risk without an authorized owner.** Nobody is accountable. Record who accepted and why.
 - **No review.** The register becomes outdated. Review regularly and after changes.
 - **Treating insurance as a replacement for controls.** Insurance covers money, not reputation or data. Combine with mitigation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Conduct risk identification and analysis, qualitatively and quantitatively (SLE, ARO, ALE).
 - Recognize cloud-specific vulnerabilities, threats and attacks.
 - Choose risk treatment: avoid, mitigate, transfer or share, accept.
 - Maintain the risk register with owners and reviews.
+:::
 
 ## Summary
 

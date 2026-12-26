@@ -1,14 +1,43 @@
 ---
 id: ccsp-l-2.9
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.9
 lang: de
-title: "Schutz von KI- und ML-Daten sowie -Modellen"
-summary: "Wie Sie Daten und Modelle in KI- und ML-Systemen in der Cloud schützen: Datenschutz für Datensätze und Modelle, Governance für Trainingsdaten, Modellsicherheit durch Validierung und Verifizierung, Bedrohungen durch Poisoning und Extraktion sowie Kontrollen für KI-Pipelines."
+title: Schutz von KI- und ML-Daten sowie -Modellen
+summary: 'Wie Sie Daten und Modelle in KI- und ML-Systemen in der Cloud schützen: Datenschutz für Datensätze und Modelle, Governance für Trainingsdaten,
+  Modellsicherheit durch Validierung und Verifizierung, Bedrohungen durch Poisoning und Extraktion sowie Kontrollen für KI-Pipelines.'
+origin: ai-draft
+sources:
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: NIST AI Risk Management Framework
+  checked: 2026-11-24
+  expect:
+  - ai risk management framework
+- url: https://genai.owasp.org/llm-top-10/
+  title: OWASP Top 10 for LLM Applications
+  checked: 2026-11-24
+  expect:
+  - llm
+- url: https://csrc.nist.gov/pubs/sp/800/188/final
+  title: NIST SP 800-188, De-Identifying Government Data Sets
+  checked: 2026-11-24
+  expect:
+  - de-identif
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Krankenversicherer trainiert ein Modell zur Betrugserkennung bei Leistungsanträgen auf fünf Jahren Antragsdaten in einer Cloud-ML-Plattform und passt ein Sprachmodell mithilfe von Transkripten aus dem Kundenservice an, um Mitarbeitende zu unterstützen. Die Datenschutzbeauftragte fragt, ob Kundendaten aus den Modellen extrahiert werden können, das Sicherheitsteam befürchtet Manipulationen der Trainingsdaten, um Betrug unsichtbar zu machen, und Prüfer wollen wissen, wie Modelle vor dem Einsatz validiert werden. Der Cloud-Sicherheitsmanager muss Schutzmaßnahmen für KI-Datensätze und -Modelle entwerfen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -85,21 +114,29 @@ Die fehlgeschlagene Prüfung deckt einen Fehler auf, durch den der Import bestä
 
 Wenn Modelle Entscheidungen über Menschen unterstützen (Leistungsanträge, Kreditvergabe, Einstellungen), können Vorschriften Erklärungen, menschliche Überprüfung und Nachweise verlangen. Bewahren Sie die Verknüpfung zwischen jeder Entscheidung, der Modellversion, ihren Eingaben und dem menschlichen Prüfer auf und testen Sie regelmäßig auf unfaire Ergebnisse über Gruppen hinweg.
 
-## Häufige Fehler
+### Praxisbeispiel: Steuerung eines KI-Service
 
+Eine Abteilung schlägt ein gehostetes Sprachmodell vor, um Supporttickets zusammenzufassen. Vor der Genehmigung dokumentiert die Serviceverantwortung, welche Daten in das Modell eingehen, ob Eingaben oder Ausgaben aufbewahrt werden, wer darauf zugreifen kann und ob der Anbieter sie für weitere Zwecke nutzt. Das Team bewertet die geschäftliche Aufgabe und entscheidet, ob ein kleinerer Datensatz genügt. Namen, Kontonummern und Geheimnisse dürfen nicht allein deshalb übermittelt werden, weil die Oberfläche sie annimmt. Vertragsbedingungen, regionale Verarbeitung, Löschverhalten und Zuständigkeiten bei Vorfällen müssen von den zuständigen Personen geprüft werden. Für den Service sind eine namentlich festgelegte geschäftlich verantwortliche Person, ein technischer Kontakt und ein Meldeweg für unerwartete Ausgaben oder Offenlegungen erforderlich. Die Bewertung sollte repräsentative, aber genehmigte Daten verwenden und bei folgenreichen Entscheidungen eine menschliche Prüfung vorsehen. Zur Überwachung gehören Änderungen an den Anbieterbedingungen und am Modellverhalten. Ein Pilotversuch ist durch Zweck, Nutzende, Dauer und messbare Abbruchkriterien begrenzt, damit aus einem praktischen Versuch kein unkontrollierter Datenweg wird.
+
+:::predict Ein Supportteam entfernt Namen, bevor es Tickettext an einen KI-Service übermittelt, doch Anhänge enthalten Kundennummern. Was muss vor dem Pilotversuch geändert werden?
+Die Anhänge ausschließen, bis das Team ihre Felder erfasst und genehmigt hat. Die tatsächliche Anfrage mit synthetischen Tickets testen, die entstehenden Protokolle prüfen und die Aufbewahrungs- und Zugriffsbedingungen des Anbieters kontrollieren. Ein bereinigtes Textfeld sagt nichts darüber aus, welche Dateien es begleiten.
+:::
+
+:::warning Häufige Fehler
 - **Standardmäßig auf rohen personenbezogenen Daten trainieren.** Modelle können sie sich merken und preisgeben. Minimieren und de-identifizieren Sie zuerst.
 - **Keine Lineage.** Manipulierte oder fehlerhafte Daten lassen sich nicht zurückverfolgen. Versionieren Sie Datensätze und erfassen Sie die Lineage.
 - **Modelle ohne Integritätskontrollen speichern.** Manipulierte Modelle können bereitgestellt werden. Nutzen Sie signierte Modelle in Registries.
 - **Öffentliche Endpunkte ohne Ratenbegrenzung.** Extraktions- und Inferenzangriffe werden leicht möglich. Begrenzen und überwachen Sie Abfragen.
 - **Drittanbieter-Modellen blind vertrauen.** Daraus folgen Lieferkettenrisiken. Prüfen Sie Quellen und scannen Sie Artefakte.
 - **Validierung nur auf Genauigkeit.** Probleme bei Bias und Robustheit bleiben bestehen. Testen Sie breit.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Datenschutz von KI-Datensätzen schützen: Minimierung, De-Identifizierung, Zweckbindung.
 - Bedrohungen für den Modelldatenschutz erkennen: Membership Inference, Inversion, Extraktion, Memorization.
 - Vor Poisoning und Manipulation durch Lineage, Validierung, Registries und Signaturen schützen.
 - Kontrollen entlang der KI-Pipeline anwenden sowie Modelle vor der Nutzung validieren und verifizieren.
+:::
 
 ## Zusammenfassung
 

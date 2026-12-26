@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An e-commerce company deploys to production 30 times a day. Its last penetration test, six months ago, found an injection flaw that had been in production for weeks, and a vulnerable open-source library was exploited at a competitor. The CTO wants security testing that keeps up with continuous delivery without blocking every release. The cloud security manager must design the testing approach.
+:::
 
 ## What you need to know
 
@@ -110,8 +110,11 @@ Within three months, the median time from a vulnerable library disclosure to a f
 
 Automated tools produce noise. Assign owners to tune rules, suppress confirmed false positives with justification, and review trends. Developers trust tools that are accurate; inaccurate ones are bypassed.
 
-## Common pitfalls
+:::predict The service owner finds that a shared admin account made a production change, but the ticket names no individual and the log retains only seven days. What is the next control decision?
+The owner should require individual accountable identities for routine administration and preserve the change record in the central audit system for the approved retention period. The current record cannot reliably attribute the action or support later review. First correlate the change window, deployment record and available provider logs to determine what changed and whether it was authorized. Then remove shared routine access, define a monitored emergency path, and ensure the log captures actor, time, target, action and result. Test retrieval with the people who investigate incidents, and confirm the store is protected from the same administrators whose activity it records. Do not claim attribution beyond the evidence available; document the retention gap and remediation owner.
+:::
 
+:::warning Common pitfalls
 - **Only annual penetration tests.** Vulnerabilities live for months. Add continuous automated testing.
 - **Only SAST.** It misses runtime and configuration issues. Combine SAST, DAST, IAST and SCA.
 - **Ignoring open-source components.** Known vulnerabilities in libraries are a common attack path. Use SCA.
@@ -120,13 +123,14 @@ Automated tools produce noise. Assign owners to tune rules, suppress confirmed f
 - **No tuning.** False positives erode trust. Tune and track.
 
 - **Testing the application but not the infrastructure.** Misconfigured storage and permissions bypass secure code. Scan templates and running environments too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Combine functional and non-functional testing in CI/CD.
 - Compare black box, white box, SAST, DAST, IAST, SCA and penetration testing.
 - Apply QA practices and severity-based fix times to security defects.
 - Use abuse case testing derived from threat models.
+:::
 
 ## Summary
 

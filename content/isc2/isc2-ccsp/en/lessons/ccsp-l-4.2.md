@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public sector agency is commissioning a citizen portal from a contractor, while its own team builds internal cloud services in two-week sprints. The audit office asks how security is built into software development for both. The agency's secure development standard is ten years old and assumes a waterfall project with a single security test before go-live. The cloud security manager must describe a secure SDLC that works for contracted and agile work.
+:::
 
 ## What you need to know
 
@@ -108,8 +108,11 @@ Acceptance criteria:
 
 Defects found in design cost far less to fix than defects found in production, where fixes need emergency releases, data clean-up and sometimes breach notification. This is the business case for investing in threat modeling and automated checks early.
 
-## Common pitfalls
+:::predict The agency uses two-week sprints, but its contractor is still governed by a ten-year waterfall standard. What evidence should the agency require at release?
+Require evidence gathered throughout development: approved security requirements with testable acceptance criteria, a current threat model for changed data flows, peer review and pipeline results for code, dependencies, secrets and infrastructure, and security test results against the selected ASVS level. The contractor should provide the agreed scan reports and remediation status, while the agency retains its independent pre-release test and formal approval for the public portal. A final report cannot replace missing design or operational evidence. The agency should also verify that critical findings are resolved or formally accepted by the right risk owner, and that operations has an owner, monitoring and vulnerability response plan before deployment. This gives iterative teams a release record without pretending their work followed sequential phases.
+:::
 
+:::warning Common pitfalls
 - **Security only at the end.** Late findings delay launch or are accepted unfixed. Build in from requirements.
 - **Untestable security requirements.** "Must be secure" cannot be verified. Use specific requirements such as ASVS items.
 - **Agile without security in the definition of done.** Security debt accumulates.
@@ -118,13 +121,14 @@ Defects found in design cost far less to fix than defects found in production, w
 - **Forgetting disposal.** Old services keep credentials and data. Decommission properly.
 
 - **Same rigor for every application.** Low-risk tools get heavy process and high-risk ones get too little. Set the level by classification and exposure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate business requirements into testable security requirements, using standards like ASVS.
 - Place security activities in each SDLC phase.
 - Compare waterfall, agile and DevOps approaches and adapt security to each.
 - Apply secure SDLC requirements to contracted development.
+:::
 
 ## Summary
 

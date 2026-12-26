@@ -1,14 +1,44 @@
 ---
 id: ccsp-l-3.2
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-3.2
 lang: de
-title: "Entwurf eines sicheren Rechenzentrums"
-summary: "Wie sichere Rechenzentren für Cloud-Dienste entworfen werden: logischer Entwurf mit Mandantentrennung und Zugriffskontrolle, physischer Entwurf mit Standortwahl sowie Build-or-Buy-Entscheidungen, Umgebungsdesign (HVAC, Multi-Vendor-Konnektivität) und Ausfallsicherheit bei Stromversorgung, Kühlung und Anbindung."
+title: Entwurf eines sicheren Rechenzentrums
+summary: 'Wie sichere Rechenzentren für Cloud-Dienste entworfen werden: logischer Entwurf mit Mandantentrennung und Zugriffskontrolle, physischer
+  Entwurf mit Standortwahl sowie Build-or-Buy-Entscheidungen, Umgebungsdesign (HVAC, Multi-Vendor-Konnektivität) und Ausfallsicherheit bei Stromversorgung,
+  Kühlung und Anbindung.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+  title: NIST SP 800-53 Rev. 5 (physical and environmental protection)
+  checked: 2026-11-24
+  expect:
+  - security and privacy controls
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: 2026-11-24
+  expect:
+  - contingency planning
+- url: https://www.iso.org/standard/27001
+  title: ISO/IEC 27001
+  checked: 2026-11-24
+  expect:
+  - '27001'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Regierungsbehörde beschließt, eine Private Cloud für eingestufte Workloads aufzubauen, die nicht an Public-Cloud-Provider ausgelagert werden dürfen, und ein regionaler Cloud-Provider möchte in ein neues Land expandieren. Beide benötigen sichere und ausfallsichere Rechenzentrumsdesigns. Der CISO der Behörde beauftragt die Cloud-Security-Architektur damit, Anforderungen an die Anlage, den Standort, die Umgebungssysteme und die logische Trennung von Mandanten zu definieren sowie zu erläutern, wann es besser ist, selbst zu bauen, Colocation-Flächen anzumieten oder bei einem Provider einzukaufen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -70,8 +100,15 @@ Für den regionalen Provider wird dieselbe Struktur Teil seines Compliance-Progr
 
 Kunden von Colocation- und Cloud-Providern können nicht jede Kontrolle selbst prüfen. Verträge sollten Prüfungsrechte oder den Zugang zu Berichten Dritter gewähren, Benachrichtigungen über Vorfälle und Änderungen bei Anlagenereignissen definieren sowie Wartungsfenster festlegen. Für besonders sensible Workloads können Kunden innerhalb der gemeinsam genutzten Anlage eigene Cages, eigene Schlösser und eigene Kameras verlangen.
 
-## Häufige Fehler
+### Praxisbeispiel: Widerstandsfähigkeit der Betriebsstätte
 
+Ein Dienst ist von einem kleinen Netzwerkraum vor Ort abhängig, der mit Cloud-Workloads verbunden ist. Bei der Risikoprüfung sollten Zutrittsberechtigungen, Umgebungsüberwachung, Stromversorgung, Konnektivität und Wiederherstellungsmaßnahmen berücksichtigt werden. Eine zweite Leitung ist nur dann nützlich, wenn ihr physischer Verlauf und die Abhängigkeiten vom Anbieter für das betrachtete Ereignis ausreichend unabhängig sind. Die Kapazität der UPS sollte den vorgesehenen Übergang abdecken. Für Generator- oder Failover-Verfahren müssen Verantwortliche benannt und Ergebnisse dokumentiert werden. Wassersensoren und Temperaturwarnungen sind nur dann sinnvoll, wenn jemand sie empfängt und darauf reagiert. Zutrittsprotokolle der Betriebsstätte sollten mit den aktuellen Zuordnungen von Beschäftigten und Auftragnehmern abgeglichen werden. Im Wiederherstellungsplan sind die Dienste aufgeführt, die zuerst wiederhergestellt werden müssen, sowie die Abhängigkeiten, die dafür erforderlich sind. Eine Planspielübung kann unklare Entscheidungsbefugnisse aufdecken. Eine kontrollierte technische Übung kann bestätigen, dass die dokumentierte Reihenfolge funktioniert. Halten Sie Feststellungen, Verantwortliche und Fälligkeitstermine fest, damit Aussagen zur Widerstandsfähigkeit weiterhin durch Belege gestützt werden.
+
+:::predict Eine Betriebsstätte hat zwei Cloud-Verbindungen von unterschiedlichen Netzbetreibern. Beide Kabel verlaufen durch denselben Gebäudeeingang. Welchen Ausfall sollte die Kontinuitätsübung abdecken?
+Simulieren Sie den Ausfall dieses Eingangs, ermitteln Sie, welche Dienste beide Wege verlieren würden, und testen Sie während eines kontrollierten Zeitfensters den genehmigten Ausweichweg. Verlangen Sie Belege für unterschiedliche physische Leitungswege, bevor Sie die Verbindungen als unabhängig einstufen. Zwei Verträge mit Netzbetreibern können den Ausfall eines gemeinsam genutzten Kabelkanals nicht verhindern.
+:::
+
+:::warning Häufige Fehler
 - **Standortwahl allein nach Kosten.** Naturgefahren und Rechtsraum sind entscheidend. Bewerten Sie Standortrisiken.
 - **Zwei Carrier im selben Kabelkanal.** Ein einziger Bagger isoliert den Standort. Fordern Sie physisch getrennte Trassen.
 - **Generatoren nie unter Last getestet.** Sie versagen im Ernstfall. Testen Sie regelmäßig.
@@ -80,13 +117,14 @@ Kunden von Colocation- und Cloud-Providern können nicht jede Kontrolle selbst p
 - **Keine Besucherkontrolle.** Auftragnehmer und Besucher werden zum Risiko. Begleiten und protokollieren Sie Besuche.
 - **Verlassen auf Zertifikate ohne Prüfung des Geltungsbereichs.** Ein Anlagenzertifikat deckt möglicherweise nicht das von Ihnen genutzte Gebäude oder die Dienste ab. Prüfen Sie Geltungsbereich und Laufzeit.
 - **Kein Entzug physischer Zutrittsrechte am selben Tag.** Ehemalige Beschäftigte behalten Ausweise. Verknüpfen Sie den physischen Zutritt mit den HR-Austrittsprozessen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Entwerfen der logischen Trennung: Mandantentrennung, Zugriffskontrolle, Management-Netzwerke.
 - Auswählen von Standorten und Entscheiden zwischen Eigenbau (Build), Colocation und Einkauf (Buy).
 - Spezifizieren von Umgebungskontrollen (HVAC, Brand, Wasser) und Multi-Vendor-Konnektivität.
 - Entwerfen ausfallsicherer Stromversorgung, Kühlung und Konnektivität sowie deren Überprüfung durch Tests.
+:::
 
 ## Zusammenfassung
 

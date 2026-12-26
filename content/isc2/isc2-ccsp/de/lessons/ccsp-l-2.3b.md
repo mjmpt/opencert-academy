@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-2.3b
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.3
 lang: de
-title: "Datenverschleierung, Tokenisierung und Data Loss Prevention"
-summary: "Wie Sie die Exposition sensibler Daten in der Cloud reduzieren: Maskierung, Anonymisierung und Pseudonymisierung, Tokenisierung mit Vaults oder formatwahrender Verschlüsselung sowie DLP für Daten in motion, at rest und in use."
+title: Datenverschleierung, Tokenisierung und Data Loss Prevention
+summary: 'Wie Sie die Exposition sensibler Daten in der Cloud reduzieren: Maskierung, Anonymisierung und Pseudonymisierung, Tokenisierung mit
+  Vaults oder formatwahrender Verschlüsselung sowie DLP für Daten in motion, at rest und in use.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/188/final
+  title: NIST SP 800-188, De-Identifying Government Data Sets
+  checked: 2026-11-24
+  expect:
+  - de-identif
+- url: https://csrc.nist.gov/pubs/sp/800/38/g/upd1/final
+  title: NIST SP 800-38G, Format-Preserving Encryption
+  checked: 2026-11-24
+  expect:
+  - format-preserving
+- url: https://csrc.nist.gov/glossary/term/data_loss_prevention
+  title: Data loss prevention (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - data loss
+- url: https://www.pcisecuritystandards.org/standards/
+  title: PCI Security Standards
+  checked: 2026-11-24
+  expect:
+  - pci dss
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Online-Reisebüro speichert Reisepassnummern, Kartennummern und Reisehistorien. Entwickler möchten Produktionsdaten in Testumgebungen haben, „um Fehler zu reproduzieren“, das Analyseteam benötigt fünf Jahre Buchungsdaten für Bedarfsprognosen, und das Zahlungsteam muss den Umfang seines Karten-Compliance-Audits reduzieren. Im letzten Monat hat ein Mitarbeiter eine Tabelle mit Reisepassnummern von 2.000 Kunden per E-Mail an eine private Adresse gesendet. Die Cloud-Sicherheitsleitung muss Kontrollen für Verschleierung, Tokenisierung und DLP entwerfen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -77,21 +111,26 @@ Der Vorfall mit der Tabelle würde nun blockiert und gemeldet.
 
 Fragen Sie, wofür die Daten verwendet werden sollen. Wenn niemand jemals den echten Wert benötigt (Testdaten), maskieren Sie ihn unumkehrbar. Wenn ein vertrauenswürdiger Prozess Datensätze verknüpfen muss, aber keine Identitäten sehen darf (Analysen), pseudonymisieren Sie mit einem getrennt verwalteten Schlüssel. Wenn ein Geschäftsprozess gelegentlich den echten Wert benötigt (Rückerstattungen), tokenisieren Sie und schränken Sie die Detokenisierung ein. Wenn die Daten nicht abfließen dürfen, überwachen Sie die Ausgänge mit DLP.
 
-## Häufige Fehler
+:::predict Das Analyseteam fordert Buchungsdaten aus fünf Jahren an, darunter seltene Kombinationen aus Region und Geburtsjahr. Was muss geprüft werden, bevor der Export als anonym bezeichnet wird?
 
+Bewerten Sie das Risiko einer Reidentifizierung anhand der Kombinationen indirekter Kennzeichen und der wahrscheinlich verfügbaren Zusatzdaten der Empfänger. Seltene Kombinationen können Personen identifizieren, selbst wenn direkte Kennungen entfernt wurden. Verringern Sie den Detailgrad, unterdrücken Sie riskante Datensätze, fassen Sie Ergebnisse zusammen oder behandeln Sie den Export mit passenden Zugriffs- und Aufbewahrungskontrollen als pseudonymisiert. Dokumentieren Sie Methode und Annahmen und wiederholen Sie die Bewertung, wenn sich Felder, Empfänger oder externe Datenquellen ändern. Erstellen Sie für die Fehlersuche in Produktionsumgebungen separat maskierte Testdaten, statt echte Kennungen zu exportieren. Die Bezeichnung „anonym“ ist eine Schlussfolgerung, die Nachweise braucht, und ersetzt keine Bewertung des Verknüpfungsrisikos. Die für die Daten verantwortliche Person sollte Zielgruppe und erforderliche Analyseentscheidungen benennen. So lässt sich feststellen, ob genaue Datumsangaben und detaillierte Standorte nötig sind oder gruppierte Werte genügen. Bewahren Sie die Bewertung mit der Exportfreigabe auf, geben Sie die Transformationsversion an und beschränken Sie den Zugriff auf die geprüften Empfänger. Wird der Datensatz aktualisiert, bewerten Sie ihn erneut, denn neue Einträge können verändern, welche Kombinationen selten sind.
+:::
+
+:::warning Häufige Fehler
 - **Produktionsdaten in Testumgebungen kopieren.** Testumgebungen sind schwächer geschützt. Maskieren Sie zuerst.
 - **Pseudonymisierte Daten als anonym bezeichnen.** Sie bleiben personenbezogene Daten; schützen Sie sie weiterhin.
 - **Schwache Anonymisierung.** Kombinationen von Merkmalen ermöglichen die Re-Identifizierung von Personen. Bewerten Sie das Re-Identifizierungsrisiko.
 - **Tokenisierungssysteme, die viele Apps zur Detokenisierung aufrufen können.** Die Reduzierung des Geltungsbereichs geht verloren. Beschränken Sie die Detokenisierung.
 - **DLP-Regeln ohne Prüfsummen oder Kontext.** Fehlalarme frustrieren Benutzer. Validieren Sie Muster.
 - **DLP nur bei E-Mails einsetzen.** Daten fließen auch über Web-Uploads, SaaS-Freigaben und Endpoints ab.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Maskierung, Anonymisierung, Pseudonymisierung und Generalisierung unterscheiden.
 - Vault-basierte und formatwahrende Tokenisierung sowie deren Auswirkung auf den Compliance-Geltungsbereich erklären.
 - DLP für Data in motion, at rest und in use mit Erkennung und Aktionen gestalten.
 - Die Technik anhand des Verwendungszwecks der Daten auswählen.
+:::
 
 ## Zusammenfassung
 

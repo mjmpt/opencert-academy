@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An e-commerce company suspects that an attacker accessed a production VM, created new cloud credentials and copied customer data to an external storage bucket. Law enforcement may become involved and the company's lawyers want evidence that will stand up in court. The VMs autoscale and are replaced every few hours, logs from some services are only kept for seven days, and the provider will not let anyone inspect its physical servers. The cloud security manager must lead the forensic response.
+:::
 
 ## What you need to know
 
@@ -101,8 +101,12 @@ The investigation reconstructs the timeline from a phishing email to a stolen ad
 
 Providers usually cooperate through defined channels: support cases, abuse reports and law enforcement processes. They rarely give customers access to shared infrastructure logs, but may preserve data on request. Agree in advance, in the contract, what logs and assistance are available and how quickly, and test the process in an exercise.
 
-## Common pitfalls
+:::predict Evidence check: A provider confirms a storage service fault that may affect one customer account. The customer has an approved preservation request, while the platform team is preparing routine cleanup. What should the incident lead do first?
 
+Coordinate with the provider and legal contact to preserve the relevant records and snapshots before routine cleanup proceeds. Limit collection to the approved account, time range, and evidence sources. Record who authorized each action, when it occurred, how the evidence was transferred, and where the original is protected. A hash can help show that a collected copy has not changed, but it does not by itself establish that the collection was complete or legally authorized.
+:::
+
+:::warning Common pitfalls
 - **Terminating instances before capture.** Volatile evidence disappears. Isolate first, capture, then decide.
 - **Letting autoscaling replace compromised hosts.** Evidence is destroyed automatically. Suspend scaling for affected groups.
 - **Short log retention.** The intrusion started before the retained window. Keep audit logs long enough.
@@ -112,13 +116,14 @@ Providers usually cooperate through defined channels: support cases, abuse repor
 
 - **No forensic tooling ready.** Responders lose hours setting up accounts and tools. Prepare a forensic account, roles and tools in advance and test them in exercises.
 - **Analysts working on original evidence.** Changes cannot be undone. Work on verified copies.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply the forensic process: collection, examination, analysis and reporting.
 - Explain cloud forensic challenges: multi-tenancy, ephemerality, jurisdiction and provider dependence.
 - Choose collection methods for disks, memory, containers, logs and SaaS.
 - Maintain evidence integrity and chain of custody, and prepare for forensics in advance.
+:::
 
 ## Summary
 

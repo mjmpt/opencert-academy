@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A European engineering company wants to use a US-based SaaS provider for product data and a cloud region in Asia for a new factory. Its legal counsel raises three concerns: foreign authorities might demand access to the data, export control rules apply to some designs, and a pending lawsuit in another country could require producing documents stored in the cloud. The cloud security manager must explain the legal risks and the controls that reduce them, working closely with legal.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,26 @@ Security professionals translate legal requirements into controls and evidence; 
 
 Laws change often. Assign someone to follow changes in privacy, localization and AI rules in the countries where you operate, and review cloud arrangements when they change.
 
-## Common pitfalls
+:::predict Evidence check: A company stores a support record in one region, uses a provider in another, and receives a legal request routed through a third jurisdiction. What should the privacy and legal teams establish before responding?
 
+Identify the record locations, the provider roles, the applicable contract terms, and the legal authority behind the request. Ask counsel to assess the request and any conflicting obligations before data is disclosed. Document the decision, scope, approvals, and any required customer or regulator communication. A region label alone does not answer who can access a record or which legal process applies. Keep the response limited to authorized records and preserve the decision trail.
+:::
+
+:::warning Common pitfalls
 - **Assuming one law applies.** Several jurisdictions may claim the data. Map them.
 - **Ignoring support access.** Data stored locally may be accessed from abroad by support staff. Check and restrict.
 - **No clause on government requests.** You learn of disclosures too late. Negotiate notification and challenge terms.
 - **Storing export-controlled data in general SaaS.** Access by foreign staff may break export rules. Isolate it.
 - **eDiscovery not tested.** Production deadlines are missed. Test searches and exports.
 - **Security deciding legal questions alone.** Involve legal counsel.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize conflicting international laws and cloud-specific legal risks.
 - Use legal frameworks and guidelines to shape cloud decisions.
 - Plan eDiscovery and lawful forensic collection in the cloud.
 - Apply data sovereignty controls: location, sovereign offerings, customer-held keys, contracts.
+:::
 
 ## Summary
 

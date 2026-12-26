@@ -1,14 +1,52 @@
 ---
 id: ccsp-l-1.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-1.3
 lang: zh-hans
-title: "云端安全概念：密码学、身份、清理、网络与虚拟化安全"
-summary: "应用于云计算的核心安全概念：密码学与密钥管理，用户、特权及服务访问的身份与访问控制，包含加密擦除在内的数据清理，网络安全，虚拟化与容器安全，常见威胁与安全卫生。"
+title: 云端安全概念：密码学、身份、清理、网络与虚拟化安全
+summary: 应用于云计算的核心安全概念：密码学与密钥管理，用户、特权及服务访问的身份与访问控制，包含加密擦除在内的数据清理，网络安全，虚拟化与容器安全，常见威胁与安全卫生。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management
+  checked: 2026-11-24
+  expect:
+  - key management
+- url: https://csrc.nist.gov/pubs/sp/800/88/r1/final
+  title: NIST SP 800-88 Rev. 1, Guidelines for Media Sanitization
+  checked: 2026-11-24
+  expect:
+  - sanitization
+- url: https://csrc.nist.gov/pubs/sp/800/125/final
+  title: NIST SP 800-125, Guide to Security for Full Virtualization Technologies
+  checked: 2026-11-24
+  expect:
+  - virtualization
+- url: https://csrc.nist.gov/pubs/sp/800/190/final
+  title: NIST SP 800-190, Application Container Security Guide
+  checked: 2026-11-24
+  expect:
+  - container
+- url: https://csrc.nist.gov/glossary/term/cryptographic_erase
+  title: Cryptographic erase (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - cryptographic erase
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司的审计员就其云平台提出了四个问题：加密密钥如何受到保护，谁有权使用它们？您如何控制管理员账户与服务账户？当您在并不归自己所有的共享云存储上删除客户数据时，如何证明数据已被彻底清除？您如何保护工作负载所运行的虚拟机管理程序和容器？安全负责人对平台非常熟悉，但必须使用 CCSP 审计员所期望的术语予以解答。
+:::
 
 ## 核心知识
 
@@ -81,22 +119,27 @@ NIST SP 800-57 描述了密钥生命周期管理：生成、分发、存储、�
 
 在备份过期之前销毁密钥会使备份无法读取，这有时正是预期效果；但若在法律保留解除之前过早销毁密钥，则会构成合规失败。因此，通过销毁密钥实现的清理必须与数据保留计划及法律保留要求协调一致。
 
-## 常见误区
+:::predict 客户的备份保留期在法律保全解除后结束。销毁租户密钥前必须完成什么？
 
+确认法律保全已正式解除，并且所有副本的已批准保留期限均已届满，包括快照和备份。然后核实删除范围，取得所需的双人批准，并记录密钥销毁操作及其证据。过早销毁密钥可能导致所需记录无法访问。如果仍有未删除的副本，销毁密钥也可能使数据清理声明缺乏明确依据。只有在相关数据均已加密且不存在可用密钥副本时，销毁密钥才构成有效的加密擦除。供应商的介质处理流程与客户的逻辑删除是两项不同的证据，因此退场记录应分别说明二者。
+:::
+
+:::warning 常见误区
 - **由同一批人同时控制密钥与数据。** 这会丧失职责分离，应将密钥管理与数据管理分开。
 - **在代码中保留长期服务凭据。** 这类凭据容易泄露且极少轮换，应改用工作负载身份。
 - **期望物理销毁提供商磁盘。** 应使用加密擦除，并依托提供商对介质处理的保证。
 - **仅将日志保存在临时实例上。** 实例销毁时日志会随之消失，必须立即将日志外传。
 - **手动为可变服务器打补丁。** 配置漂移会不断累积，应优先采用不可变重建。
 - **在托管服务中把虚拟机管理程序视为客户的职责。** 这属于提供商职责，客户通过保证机制进行验证。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 解释云环境中的密钥管理选项、HSM 与密钥生命周期。
 - 区分用户、特权与服务访问及其各自的控制措施。
 - 在云环境中应用数据清理方法，尤其是加密擦除。
 - 描述网络、虚拟化、容器、临时计算与无服务器安全概念。
 - 识别常见云威胁以及基线配置、不可变架构等安全卫生实践。
+:::
 
 ## 总结
 

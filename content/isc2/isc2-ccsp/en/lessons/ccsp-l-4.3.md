@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare startup is building a telemedicine platform on a public cloud: video calls, prescriptions and patient records. Before the first line of production code, the security lead wants the team to understand the cloud-specific risks, run a threat model, agree on secure coding standards and set up configuration management so every change is traceable. The developers ask which threat modeling method to use and how much process is enough.
+:::
 
 ## What you need to know
 
@@ -101,8 +101,57 @@ The startup's approach:
 
 Update the threat model when data flows change, new integrations are added, the trust boundaries move (a new third party, a new region), or after incidents. Keep it short and living rather than long and outdated.
 
-## Common pitfalls
+:::predict One vendor proposal promises encryption, but does not state who controls keys, what support staff can access, or how deletion is verified. What should procurement do before approval?
+Keep the proposal in review and convert each uncertainty into a documented requirement and evidence request. Ask the vendor to describe key ownership and administration, support access and approval, data locations, retention, deletion process, incident notice, subcontractors and audit evidence. Map the answers to the organization's classification, legal duties and risk assessment. A broad promise of encryption does not answer who can decrypt or how operational access is constrained. If the vendor cannot provide evidence for a requirement, record the gap, its business impact and the risk owner who can accept it. Approval should depend on closing required gaps or choosing a service whose controls and contract terms meet the need. Recheck material changes during the relationship.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-vendor-review-v1",
+  "type": "branch",
+  "title": "Review a cloud provider",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A vendor says customer data is encrypted but cannot identify who controls keys or describe support access. What should procurement request?",
+      "choices": [
+        {
+          "label": "Document key administration, support access controls and evidence for each requirement.",
+          "verdict": "best",
+          "outcome": "The review can assess actual responsibility and exposure.",
+          "explain": "A general encryption claim does not answer these operational questions.",
+          "next": "second"
+        },
+        {
+          "label": "Approve based on the encryption statement alone.",
+          "verdict": "avoid",
+          "outcome": "Important access and accountability gaps remain unknown.",
+          "explain": "Encryption wording alone does not establish who can use the keys."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The vendor cannot provide evidence for one required control. What is the next step?",
+      "choices": [
+        {
+          "label": "Record the gap, impact and risk owner, then close it or obtain an authorized decision.",
+          "verdict": "best",
+          "outcome": "Approval follows an accountable risk decision.",
+          "explain": "Unverified requirements need evidence or explicit disposition."
+        },
+        {
+          "label": "Assume the control exists because the service is widely used.",
+          "verdict": "avoid",
+          "outcome": "The organization has no evidence for its decision.",
+          "explain": "Popularity is not control assurance."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Threat modeling once, at the start.** Systems change. Update with major changes.
 - **Ignoring cloud-specific risks.** Jurisdiction, provider insiders and visibility gaps need explicit decisions.
 - **Choosing a heavy method for everything.** Use STRIDE for most systems; reserve PASTA for critical ones.
@@ -112,13 +161,14 @@ Update the threat model when data flows change, new integrations are added, the 
 
 - **Threat models stored where nobody looks.** A document in a forgotten folder helps no one. Keep the model next to the code and review it in design discussions.
 - **Mitigations without owners.** Threats are listed but never fixed. Turn mitigations into backlog items with owners.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify cloud-specific risks: shared technology, CSP insiders, lack of visibility and control, legal and jurisdiction issues.
 - Apply STRIDE, DREAD, ATASM and PASTA appropriately.
 - Avoid common vulnerabilities with secure coding standards such as ASVS and SAFECode.
 - Use software configuration management and versioning for traceability.
+:::
 
 ## Summary
 

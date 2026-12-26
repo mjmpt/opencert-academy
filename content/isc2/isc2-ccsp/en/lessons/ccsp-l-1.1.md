@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital group's board approves "a move to the cloud" and asks the new cloud security manager to brief them. In the first meeting, the CFO calls the colocation contract "our private cloud", the CIO says the payroll SaaS is "not really cloud" because HR manages it, and the legal counsel asks who is responsible when a cloud provider is breached. The security manager realizes the board needs a shared vocabulary before any risk discussion makes sense. CCSP questions assume this vocabulary, usually from NIST SP 800-145 and ISO/IEC 17788, and test whether you can apply it to situations like this one. ISO/IEC 17788:2014 was withdrawn and replaced by ISO/IEC 22123-1:2023 (vocabulary) and ISO/IEC 22123-2:2023 (concepts); older study material still cites 17788.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,26 @@ Security requirements attach to these terms. A contract that calls a hosting dea
 
 Each essential characteristic suggests questions for a risk review. Self-service: who can create resources, and what stops them from creating insecure ones? Broad access: from which networks and devices can the service be used? Pooling: what evidence shows tenants are isolated? Elasticity: does monitoring keep up when the estate doubles in a day? Measured service: would anyone notice if an attacker used the account to mine cryptocurrency? Using the characteristics this way turns a definition into a checklist the board can understand.
 
-## Common pitfalls
+:::predict The hospital labels its fixed colocation racks a private cloud; what evidence would change that classification?
 
+The label alone does not. Ask whether users can provision pooled resources on demand, whether capacity scales rapidly, and whether usage is measured. If the hospital only leases fixed racks and staff install each server through a manual request, classify it as hosting. If an internal platform adds self-service, pooling, elasticity, and metering, assess that service against the cloud definition. This answer also keeps the role discussion precise: the hospital remains the customer and accountable for its information, while the facility operator is responsible for controls it operates. Record the evidence and the service boundary before applying cloud-specific assurance questions.
+:::
+
+:::warning Common pitfalls
 - **Calling hosting or virtualization "cloud".** Without the essential characteristics, cloud-specific controls and benefits do not apply.
 - **Treating SaaS as outside security's scope.** SaaS holds company data; it needs vendor review and configuration controls.
 - **Assuming the provider is accountable for customer data.** The customer remains accountable to regulators and data subjects.
 - **Ignoring the partner and broker roles.** Integrators and brokers may have privileged access and need contracts and oversight.
 - **Overlooking multi-tenancy risk.** Shared infrastructure requires trust in isolation, backed by assurance evidence.
 - **Forgetting the building blocks.** Each layer (hypervisor, storage, network, orchestration) has its own threats.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply the NIST SP 800-145 and ISO/IEC 17788 definitions to decide whether a service is cloud.
 - Identify cloud roles and who remains accountable for data.
 - Explain each essential characteristic and its security implications.
 - Recognize the building block technologies and their attack surfaces.
+:::
 
 ## Summary
 

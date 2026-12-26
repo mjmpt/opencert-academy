@@ -1,14 +1,53 @@
 ---
 id: ccsp-l-1.5
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-1.5
 lang: de
-title: "Cloud-Dienstanbieter bewerten: Kriterien, Zertifizierungen und Nachweise"
-summary: "Wie Sie einen Cloud-Anbieter vor und während eines Vertrags bewerten: Überprüfung anhand von Kriterien wie ISO/IEC 27001, 27017, 27018 und SOC-Berichten, CSA STAR und Cloud Controls Matrix sowie Produktzertifizierungen wie Common Criteria und FIPS 140."
+title: 'Cloud-Dienstanbieter bewerten: Kriterien, Zertifizierungen und Nachweise'
+summary: 'Wie Sie einen Cloud-Anbieter vor und während eines Vertrags bewerten: Überprüfung anhand von Kriterien wie ISO/IEC 27001, 27017, 27018
+  und SOC-Berichten, CSA STAR und Cloud Controls Matrix sowie Produktzertifizierungen wie Common Criteria und FIPS 140.'
+origin: ai-draft
+sources:
+- url: https://www.iso.org/standard/27001
+  title: ISO/IEC 27001 Information security management systems
+  checked: 2026-11-24
+  expect:
+  - '27001'
+- url: https://www.iso.org/standard/27017
+  title: ISO/IEC 27017:2026, Information security controls based on ISO/IEC 27002 for cloud services
+  checked: 2026-11-27
+  expect:
+  - '27017'
+- url: https://cloudsecurityalliance.org/star
+  title: CSA Security, Trust, Assurance and Risk (STAR)
+  checked: 2026-11-24
+  expect:
+  - star
+- url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+  title: CSA Cloud Controls Matrix
+  checked: 2026-11-24
+  expect:
+  - cloud controls matrix
+- url: https://csrc.nist.gov/pubs/fips/140-3/final
+  title: FIPS 140-3, Security Requirements for Cryptographic Modules
+  checked: 2026-11-24
+  expect:
+  - cryptographic module
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Pharmaunternehmen plant den Kauf einer SaaS-Plattform für klinische Studiendaten sowie das Hosting von Analysen bei einem Hyperscaler. Der Einkauf hat drei SaaS-Kandidaten in der Auswahl. In der Vertriebspräsentation jedes Anbieters steht „Sicherheit auf Bankenniveau“ und „vollständig konform“. Der Cloud-Sicherheitsmanager muss die Anbieter anhand belastbarer Nachweise bewerten: Welche Zertifizierungen und Berichte gelten, was decken sie ab, was nicht, und wie prüft das Unternehmen auch nach Vertragsunterzeichnung weiter?
+:::
 
 ## Was Sie wissen müssen
 
@@ -77,8 +116,12 @@ Der Vertrag umfasst die jährliche Bereitstellung von Berichten, die Meldung wes
 
 Standardfragebögen (wie der CAIQ) sparen Zeit, aber Antworten müssen verifiziert werden: Fordern Sie Nachweise für die Kontrollen an, die für Ihr Risiko am wichtigsten sind (Verschlüsselung, Zugriff durch Anbieterpersonal, Protokollierung, Vorfallsreaktion, Datenstandort). Dokumentieren Sie offene Fragen und klären Sie sie vor der Unterschrift; ungelöste Punkte werden zu Vertragsklauseln oder zu akzeptierten Risiken mit einem Verantwortlichen.
 
-## Häufige Fehler
+:::predict Analysten sehen plötzlich deutlich mehr Warnmeldungen mit hohem Schweregrad, aber ein Cloud-Konto sendet keine Prüfereignisse mehr. Was ist die erste betriebliche Sorge?
 
+Behandeln Sie die fehlenden Telemetriedaten als Sichtbarkeitsstörung. Prüfen Sie Erfassungsweg, Kontoumfang, Zeitstempel und Berechtigungen, bevor Sie dem Warntrend vertrauen. Stellen Sie Quelle oder Weiterleitung wieder her, bewahren Sie verfügbare Protokolle auf und vergleichen Sie den betroffenen Zeitraum mit anderen Nachweisen wie Anbieter-Prüfprotokollen und Änderungsanfragen. Solange die Abdeckung unvollständig ist, sind weniger oder mehr Warnmeldungen kein verlässlicher Messwert. Im Bankszenario sollte die Zustandswarnung zur Protokollquelle unabhängig vom Erkennungsmodell ausgelöst werden. Analysten können dann bestätigte Signale untersuchen, die Lücke dokumentieren und entscheiden, ob eine Reaktion menschlich freigegeben werden muss. Der Betriebsbericht muss ein bestätigtes Ereignis von einer Schlussfolgerung unterscheiden, den Zeitraum mit fehlenden Nachweisen angeben und die für die Wiederherstellung der Abdeckung verantwortliche Person nennen. So kann die Einsatzleitung Unsicherheit genau vermitteln und verhindert, dass ein Dashboard als vollständiger Beleg gilt. Der Betriebsbericht muss ein bestätigtes Ereignis von einer Schlussfolgerung unterscheiden, den Zeitraum mit fehlenden Nachweisen angeben und die für die Wiederherstellung der Abdeckung verantwortliche Person nennen. So kann die Einsatzleitung Unsicherheit genau vermitteln und verhindert, dass ein Dashboard als vollständiger Beleg gilt.
+:::
+
+:::warning Häufige Fehler
 - **„Konform“ ohne Nachweise akzeptieren.** Fordern Sie Zertifikate, Berichte und Geltungsbereiche an.
 - **Den Berichts-Scope ignorieren.** Der von Ihnen genutzte Dienst oder die Region kann ausgeschlossen sein.
 - **Ausnahmen und CUECs überspringen.** Sie übersehen Schwachstellen und Ihre eigenen Pflichten.
@@ -88,13 +131,14 @@ Standardfragebögen (wie der CAIQ) sparen Zeit, aber Antworten müssen verifizie
 
 - **Nur den Hauptanbieter bewerten.** Auch die Unterauftragnehmer des Anbieters verarbeiten Ihre Daten. Prüfen Sie die Liste und deren Nachweise.
 - **Kein Verantwortlicher für die Anbieterbeziehung.** Berichte treffen ein und niemand liest sie. Benennen Sie eine verantwortliche Person, die die Nachweise jedes Jahr prüft.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Geeignete Nachweise auswählen: ISO/IEC 27001, 27017, 27018, SOC 1, 2 und 3, CSA STAR und CCM.
 - Nachweisberichte im Hinblick auf Scope, Zeitraum, Ausnahmen, CUECs und Subservice-Organisationen lesen.
 - Produktzertifizierungen (Common Criteria, FIPS 140) von Anbieter-Testierungen unterscheiden.
 - Kontinuierliche Anbieterbewertung und vertragliche Prüfungsrechte planen.
+:::
 
 ## Zusammenfassung
 

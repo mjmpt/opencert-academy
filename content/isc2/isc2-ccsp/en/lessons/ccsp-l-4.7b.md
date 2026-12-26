@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance company's claims application has grown over ten years. It has 140 roles, many with overlapping permissions, support staff can see every customer's claims, batch jobs run with a database account that has full rights, and cloud administrators keep standing owner access "in case of emergencies". An audit flags excessive access as a high risk. The identity architect must redesign authorization for users, services and administrators.
+:::
 
 ## What you need to know
 
@@ -108,8 +108,57 @@ Enforce authorization in every service, not only at the front end. Pass the user
 
 Track the number of privileged identities, standing versus JIT privilege, accounts with permissions unused for 90 days, secrets older than their rotation period, and time to remove access for leavers. Report trends to the risk committee.
 
-## Common pitfalls
+:::predict Support staff currently see every claim, and batch jobs use a full-rights database identity. Which redesign gives the strongest immediate reduction in routine exposure?
+Replace broad support access with a case-bound rule that permits viewing only when a relevant customer contact ticket is open, and give each batch job its own workload identity with permissions limited to required tables. These changes address two different paths and should be tracked separately. The case condition needs a clear owner, audit record and expiry when the ticket closes. The job identities need an inventory, a tested mapping from job to data needs, and review of effective permissions after deployment. Remove the standing full-rights account only after confirming every job succeeds with its scoped role. Preserve a monitored emergency process for exceptional maintenance. Measure how many people retain broad claim access and whether denied requests match expected boundaries.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-access-decision-v1",
+  "type": "branch",
+  "title": "Review an access decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "An adjuster can view claims across regions. What change should the architect validate first?",
+      "choices": [
+        {
+          "label": "Create another broad role for every adjuster.",
+          "verdict": "avoid",
+          "outcome": "Broad access and role sprawl remain.",
+          "explain": "A new role alone does not express the resource boundary."
+        },
+        {
+          "label": "Add a region condition and test allowed and denied cases.",
+          "verdict": "best",
+          "outcome": "Routine access is limited by the claim's region.",
+          "explain": "Check effective authorization against realistic assignments.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The batch job still works only with its full-rights database account. What should happen next?",
+      "choices": [
+        {
+          "label": "Retire the account immediately without checking dependencies.",
+          "verdict": "avoid",
+          "outcome": "The change may interrupt an untested job.",
+          "explain": "Validate the required tables before removing the old identity."
+        },
+        {
+          "label": "Test a per-job workload identity with only required table rights.",
+          "verdict": "best",
+          "outcome": "The job gains a scoped, attributable identity.",
+          "explain": "Confirm the workload succeeds before retiring broad access."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Role explosion.** Hundreds of roles become unmanageable. Use fewer roles with attributes.
 - **Authorization only in the user interface.** APIs remain open. Enforce in every service.
 - **Shared service accounts with broad rights.** One compromise exposes everything. One identity per workload.
@@ -119,13 +168,14 @@ Track the number of privileged identities, standing versus JIT privilege, accoun
 
 - **Policies scattered in code.** Rules differ between services and cannot be audited. Centralize policy definitions and test them.
 - **No report of effective access.** Auditors cannot see who can read what. Provide access reports from the policy engine or tooling.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare RBAC, ABAC and relationship-based models.
 - Apply least privilege, separation of duties and need to know.
 - Use workload identities and secrets management for services.
 - Implement privileged access management with JIT, separate accounts and break-glass procedures.
+:::
 
 ## Summary
 

@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-1.4
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-1.4
 lang: de
-title: "Designprinzipien für sicheres Cloud Computing"
-summary: "Wie man sicher für die Cloud plant: der sichere Datenlebenszyklus, cloudbasierte BC- und DR-Planung, Business Impact Analysis mit Kosten-Nutzen-Analyse und ROI, funktionale Anforderungen wie Portabilität und Lock-in, Verantwortlichkeiten je Dienstkategorie, Designmuster und DevOps-Sicherheit."
+title: Designprinzipien für sicheres Cloud Computing
+summary: 'Wie man sicher für die Cloud plant: der sichere Datenlebenszyklus, cloudbasierte BC- und DR-Planung, Business Impact Analysis mit Kosten-Nutzen-Analyse
+  und ROI, funktionale Anforderungen wie Portabilität und Lock-in, Verantwortlichkeiten je Dienstkategorie, Designmuster und DevOps-Sicherheit.'
+origin: ai-draft
+sources:
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: 2026-11-24
+  expect:
+  - contingency planning
+- url: https://csrc.nist.gov/glossary/term/business_impact_analysis
+  title: Business impact analysis (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - business impact analysis
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework
+  checked: 2026-11-24
+  expect:
+  - secure software development framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Versicherungsunternehmen entwirft eine neue Schadenplattform in einer Public Cloud. Der Projektsponsor möchte, dass „Sicherheit später vom Sicherheitsteam erledigt wird“. Der CISO besteht darauf, dass Sicherheit von Grund auf mitgedacht wird: Datenschutz über den gesamten Lebenszyklus, durch das Geschäft vorgegebene Kontinuitätsanforderungen, eine klare Aufgabenteilung mit dem Anbieter sowie sichere Bereitstellungspraktiken für das DevOps-Team. Der Cloud-Sicherheitsarchitekt muss diese Prinzipien in konkrete Designentscheidungen übersetzen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -80,8 +114,58 @@ Backup-Konfiguration             X (Funktion) X (Aufbewahrung, Wiederherstellung
 Auditierung auf Abfrageebene                  X (Aktivierung, Prüfung)
 ```
 
-## Häufige Fehler
+:::predict Die Schadensplattform hat ein RTO von einer Stunde und ein RPO von fünfzehn Minuten. Was sollte das Team vor der Auswahl einer regionsübergreifenden Replikation prüfen?
 
+Bestätigen Sie, dass das Unternehmen diese Ziele durch eine BIA genehmigt hat. Messen Sie dann, ob die geplante Replikation und Wiederherstellung sie bei einer realistischen regionalen Störung erreichen können. Replikation allein belegt keine Wiederherstellbarkeit: Das Team braucht getesteten Zugriff auf Infrastrukturdefinitionen, Identitätsdienste, Schlüssel, Abhängigkeiten und aktuelle Sicherungen. Prüfen Sie auch Datenresidenz, Konsistenz, Zuständigkeit für den Wechselbetrieb und die Kosten der zweiten Region. Hängt die Wiederherstellung von einem Anbieterdienst ab, der in der Ausweichregion nicht verfügbar ist, verfehlt der Entwurf sein Ziel. Dokumentieren Sie Testergebnisse und Bedingungen, unter denen das Unternehmen das verbleibende Risiko akzeptiert. Weisen Sie jeder Wiederherstellungsabhängigkeit eine verantwortliche Person zu und prüfen Sie sie nach wesentlichen Änderungen am Dienst erneut.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-141-branch",
+  "type": "branch",
+  "title": "Wiederherstellungsziele überprüfen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Für den Schadensdienst gelten ein RTO von einer Stunde und ein RPO von fünfzehn Minuten. Was sollte das Team zuerst tun?",
+      "choices": [
+        {
+          "label": "Kaufen Sie eine zweite Region, bevor Sie den Wiederherstellungsbedarf prüfen.",
+          "verdict": "avoid",
+          "outcome": "Der Entwurf könnte Geld kosten, ohne das erforderliche Ergebnis zu erreichen.",
+          "explain": "Die Wahl einer Kontrolle folgt auf BIA und Kosten-Nutzen-Prüfung."
+        },
+        {
+          "label": "Bestätigen Sie Ziele und Abhängigkeiten anhand einer Geschäftsauswirkungsanalyse.",
+          "verdict": "best",
+          "outcome": "Der Wiederherstellungsentwurf richtet sich nach genehmigten Geschäftsauswirkungen.",
+          "explain": "RTO und RPO müssen geschäftliche Prioritäten und Abhängigkeiten widerspiegeln.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Ein Replikationstest erfüllt das Datenverlustziel, doch die Wiederherstellung dauert drei Stunden. Was sollte geändert werden?",
+      "choices": [
+        {
+          "label": "Testen und verbessern Sie den gesamten Wiederherstellungsweg einschließlich Identität und Schlüsseln.",
+          "verdict": "best",
+          "outcome": "Der Test misst den Dienst anhand beider Ziele.",
+          "explain": "Wiederherstellungsabhängigkeiten und Zeitabläufe müssen gemeinsam erprobt werden."
+        },
+        {
+          "label": "Erklären Sie den Erfolg, weil die Daten repliziert wurden.",
+          "verdict": "avoid",
+          "outcome": "Das Verfügbarkeitsziel von einer Stunde wird weiterhin verfehlt.",
+          "explain": "Replikation belegt nicht die Wiederherstellung des Dienstes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Sicherheit erst nach dem Design hinzufügen.** Nachbessern kostet mehr und hinterlässt Lücken. Planen Sie Sicherheit direkt mit ein.
 - **Die Vernichtungsphase ignorieren.** Daten verbleiben in Backups und Exporten. Planen Sie Löschung und Schlüsselvernichtung.
 - **DR ohne BIA entwerfen.** Die Ausgaben passen nicht zum geschäftlichen Schaden. Beginnen Sie mit der BIA.
@@ -90,14 +174,15 @@ Auditierung auf Abfrageebene                  X (Aktivierung, Prüfung)
 - **DevOps-Geschwindigkeit ohne Sicherheits-Gates.** Schwachstellen werden schnell ausgerollt. Automatisieren Sie Sicherheitstests in Pipelines.
 
 - **Ein einziges DR-Design für alle Systeme.** Kritische und nachrangige Systeme erhalten denselben teuren oder denselben schwachen Schutz. Stufen Sie Systeme anhand der BIA-Ergebnisse ab.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Kontrollen auf jede Phase des sicheren Datenlebenszyklus in der Cloud anwenden.
 - BIA, CBA und ROI zur Begründung von BC- und DR-Designs nutzen.
 - Portabilität, Interoperabilität und Vendor Lock-in als funktionale Anforderungen behandeln.
 - Sicherheitsverantwortlichkeiten für IaaS, PaaS und SaaS zuordnen.
 - Quellen für Designmuster und DevOps-Sicherheitspraktiken erkennen.
+:::
 
 ## Zusammenfassung
 

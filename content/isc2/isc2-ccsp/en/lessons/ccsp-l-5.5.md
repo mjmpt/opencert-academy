@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A SaaS provider for dental clinics suffers a ransomware attack on a supporting service. Within an hour, clinics are calling, the cloud provider's support asks for details, a journalist emails the CEO, the data protection authority's 72-hour clock may already be running, and the cyber insurer requires notification before engaging forensic firms. The communications in the first day go badly: different staff tell clinics different things, and a tweet from an engineer is quoted in the press. The security manager is asked to build a communication plan for the future.
+:::
 
 ## What you need to know
 
@@ -100,8 +100,58 @@ Next update: 12:00 UTC on status.example-dental.com
 
 When a provider (processor) suffers a breach affecting customers' personal data, it must inform its customers (controllers) without undue delay so they can meet their own notification duties. Contracts should define timelines and the information the processor will provide.
 
-## Common pitfalls
+:::predict Evidence check: A cloud service incident affects a shared platform, but only one tenant has confirmed possible exposure. The provider has a technical status update and the customer has a separate privacy contact. Who should communicate what next?
 
+The incident coordinator should align the provider, customer security lead, privacy contact, and legal team on verified facts and the next update time. The provider can report platform scope and containment status. The customer decides its own obligations and approved messages using confirmed tenant impact. Keep technical findings, uncertainty, and pending decisions distinct. Do not promise that no data was affected while the evidence review is still open. Record the owner and audience for each message. Keep a time-stamped decision log so later updates can distinguish newly confirmed facts from earlier estimates. If the provider cannot yet establish tenant scope, state what evidence is being checked and when the customer will hear the result. This gives each party a clear next action without implying that an unresolved question has been answered.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-5-5-incident-communications",
+  "type": "branch",
+  "title": "Coordinate incident updates",
+  "start": "facts",
+  "nodes": {
+    "facts": {
+      "prompt": "A provider confirms a platform fault, while tenant impact is still being assessed. What belongs in the first customer update?",
+      "choices": [
+        {
+          "label": "State that no customer data was affected.",
+          "verdict": "avoid",
+          "outcome": "The message makes an unsupported assurance.",
+          "explain": "Tenant impact is still under assessment."
+        },
+        {
+          "label": "Confirmed platform facts, known uncertainty, owner, and next update time.",
+          "verdict": "best",
+          "outcome": "The customer receives a bounded and useful update.",
+          "explain": "Clear uncertainty avoids presenting an unverified impact as fact.",
+          "next": "audience"
+        }
+      ]
+    },
+    "audience": {
+      "prompt": "The privacy contact asks whether the same technical notice can be sent to every audience. What is the right next step?",
+      "choices": [
+        {
+          "label": "Reuse it unchanged for customers, regulators, and internal teams.",
+          "verdict": "avoid",
+          "outcome": "Different decisions and duties may be missed.",
+          "explain": "Each audience needs approved, relevant information."
+        },
+        {
+          "label": "Coordinate audience-specific messages with legal and privacy owners.",
+          "verdict": "best",
+          "outcome": "Messages follow the right approval path.",
+          "explain": "Owners can validate scope, obligations, and timing."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Inconsistent messages from different staff.** Trust collapses. Use one source of truth and approved spokespeople.
 - **Waiting for full facts before saying anything.** Customers hear from others first. Communicate early with what is known.
 - **Missing regulatory deadlines.** Fines and reputational harm follow. Keep a regulatory matrix.
@@ -111,13 +161,14 @@ When a provider (processor) suffers a breach affecting customers' personal data,
 
 - **No owner for provider notices.** Important changes and security bulletins go unread. Assign a relationship owner per provider.
 - **Promising timelines you cannot meet.** Missed commitments damage trust. Give realistic update times.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify relevant parties and their information needs: customers, providers, vendors, partners, regulators.
 - Plan communication before, during and after incidents with roles, channels and templates.
 - Meet notification obligations, including controller and processor duties.
 - Coordinate with providers and vendors on shared responsibilities.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing company is splitting its monolith into microservices on a public cloud: a web front end, a public API, services for events, orders and payments, a serverless function that generates PDF tickets, and a managed database. During design review, the architect asks which security components belong in front of and between these pieces, where cryptography is applied, and how services are isolated from each other. The cloud security lead answers with a reference architecture.
+:::
 
 ## What you need to know
 
@@ -113,8 +113,57 @@ Each added component adds operations work and possible failure points. Choose co
 
 Verify that components actually protect: run WAF tests with known attack payloads in staging, confirm that a service without the right identity is denied by the mesh, and check that DAM alerts fire on simulated bulk exports. Untested controls create false confidence.
 
-## Common pitfalls
+:::predict The university requires passkeys for staff, yet a contractor still has a local password in one federated SaaS app and a manager reports that a leaver remained active overnight. Which identity lifecycle issue should be closed first?
+Close the leaver access path first by making the authoritative HR status change disable the federated identity and revoke active sessions within the required window. Then verify that the SaaS application receives deprovisioning and that its local password path is disabled or controlled. The local account is a bypass, but the known leaver account is already an active access risk. Test the complete joiner, mover and leaver flow with a named application owner, capture timestamps from the source event through provider deactivation, and review external identities as well as employees. If the app cannot support automated deprovisioning, assign a tracked manual control with a short deadline and evidence. Do not treat successful SSO as proof that lifecycle removal works.
+:::
 
+```oca-lab
+{
+  "id": "ccsp-identity-decision-v1",
+  "type": "branch",
+  "title": "Review an access decision",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A contractor's HR end date passed, but the federated SaaS account still signs in. What is the first response?",
+      "choices": [
+        {
+          "label": "Disable the source identity, revoke sessions, and verify SaaS deprovisioning.",
+          "verdict": "best",
+          "outcome": "The known leaver path is closed and checked.",
+          "explain": "Use the authoritative lifecycle event, then confirm downstream removal.",
+          "next": "second"
+        },
+        {
+          "label": "Wait for the next quarterly access review.",
+          "verdict": "avoid",
+          "outcome": "The account remains active during the review gap.",
+          "explain": "Periodic review does not replace timely deprovisioning."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The SaaS app cannot automate removal. What control should the owner put in place?",
+      "choices": [
+        {
+          "label": "Track a prompt manual disable with owner, deadline and evidence.",
+          "verdict": "best",
+          "outcome": "Removal is accountable and verifiable.",
+          "explain": "Use a time-bounded manual process and reassess the integration."
+        },
+        {
+          "label": "Keep the account active until the vendor adds support.",
+          "verdict": "avoid",
+          "outcome": "The known gap has no compensating control.",
+          "explain": "Documented limitations still need an owner and action."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating the WAF as a fix for insecure code.** It reduces risk but attackers bypass rules. Fix the code too.
 - **Plain HTTP between internal services.** Attackers inside the network read and change traffic. Use mutual TLS.
 - **One identity for all services.** A compromise spreads. Give each service its own identity and permissions.
@@ -124,12 +173,13 @@ Verify that components actually protect: run WAF tests with known attack payload
 
 - **Gateways that log full request bodies.** Logs fill with tokens and personal data. Log metadata and mask sensitive fields.
 - **No owner for security components.** WAF rules and mesh policies go stale. Assign owners and review them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the purpose and placement of WAF, API gateway, XML gateway, DAM and service mesh.
 - Apply cryptography in applications: TLS, field-level encryption, signing, key management.
 - Use sandboxing, container orchestration security and microservice and serverless patterns.
+:::
 
 ## Summary
 

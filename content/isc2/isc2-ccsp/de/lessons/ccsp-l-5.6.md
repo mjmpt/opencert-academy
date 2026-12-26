@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-5.6
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-5.6
 lang: de
-title: "Steuerung des Sicherheitsbetriebs: SOC, Monitoring, Incident Management und Schwachstellenbewertung"
-summary: "Wie der Sicherheitsbetrieb für die Cloud geführt wird: das Security Operations Center, intelligentes Monitoring von Sicherheitskontrollen (Firewalls, IDS, IPS, Honeypots, Network Security Groups), Protokollerfassung und -analyse mit SIEM, Incident Management und Schwachstellenbewertungen."
+title: 'Steuerung des Sicherheitsbetriebs: SOC, Monitoring, Incident Management und Schwachstellenbewertung'
+summary: 'Wie der Sicherheitsbetrieb für die Cloud geführt wird: das Security Operations Center, intelligentes Monitoring von Sicherheitskontrollen
+  (Firewalls, IDS, IPS, Honeypots, Network Security Groups), Protokollerfassung und -analyse mit SIEM, Incident Management und Schwachstellenbewertungen.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: NIST SP 800-61 Rev. 3, Incident Response Recommendations
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://csrc.nist.gov/glossary/term/honeypot
+  title: Honeypot (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - honeypot
+- url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
+  title: SIEM (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - security information and event management
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115
+  checked: 2026-11-24
+  expect:
+  - security testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein wachsendes Fintech-Unternehmen hat in jedem Cloud-Konto Sicherheitstools aktiviert, aber niemand überwacht sie konsistent. Warnmeldungen landen in einem gemeinsamen Postfach, zwei Analysten arbeiten zu regulären Bürozeiten, Änderungen an Firewalls und Security Groups werden nicht überwacht, und der letzte Schwachstellenscan fand vor einem größeren Plattformumbau statt. Die Geschäftsleitung genehmigt den Aufbau einer Security-Operations-Funktion. Der Cloud Security Manager muss das SOC, das Monitoring, die Vorfallbearbeitung und das Schwachstellenmanagement entwerfen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,8 +115,12 @@ Im ersten Quartal sinkt die mittlere Erkennungszeit (Mean Time to Detect) von Ta
 
 Messen Sie die mittlere Erkennungszeit (MTTD), die mittlere Reaktionszeit (MTTR), das Alarmvolumen und die Falsch-Positiv-Rate pro Anwendungsfall, die Abdeckung kritischer Protokollquellen sowie die Einhaltung von Schwachstellen-SLAs. Nutzen Sie diese Kennzahlen, um Regeln zu optimieren, Anwendungsfälle zu ergänzen und Investitionen zu begründen.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: Das Security Operations Center erhält eine Warnung zu einer ungewöhnlichen Änderung an einer Identitätsrichtlinie in der Produktionsumgebung. Der Dienst ist weiterhin verfügbar, und im Änderungsticket ist keine verantwortliche Person eingetragen. Wie sollte die Warnung eingestuft werden?
 
+Die Änderung der nicht zugeordneten Richtlinie als Sicherheitsereignis behandeln, das zeitnah überprüft werden muss, auch wenn der Dienst normal verfügbar ist. Die Warnung mit genehmigten Änderungsnachweisen, Identitätsprüfprotokollen und der verantwortlichen Person für den Dienst abgleichen. Relevante Nachweise gemäß dem Vorfallverfahren sichern und eskalieren, falls sich die Genehmigung nicht bestätigen lässt. Das SOC sollte seine Entscheidung dokumentieren, eine für den Vorfall verantwortliche Person benennen und prüfen, ob die Überwachung den betroffenen Kontrollbereich abdeckt. Der Zustand des Dienstes allein bestimmt nicht den Schweregrad für die Sicherheit.
+:::
+
+:::warning Häufige Fehler
 - **Alarme in ein gemeinsames Postfach leiten.** Niemand fühlt sich verantwortlich. Leiten Sie Meldungen an ein SOC mit Triage und Eskalation.
 - **Tools ohne Feinabstimmung.** Rauschen verdeckt echte Angriffe. Stimmen Sie Regeln ab und entfernen Sie unbrauchbare Regeln.
 - **Die Kontrollen selbst nicht überwachen.** Deaktivierte Protokollierung oder geöffnete Regeln bleiben unbemerkt. Alarmieren Sie bei Änderungen an Kontrollen.
@@ -90,13 +128,14 @@ Messen Sie die mittlere Erkennungszeit (MTTD), die mittlere Reaktionszeit (MTTR)
 - **Schwachstellenbefunde ohne Verantwortliche.** Sie werden nie behoben. Weisen Sie Eigentümer und SLAs zu.
 - **Honeytokens ignorieren.** Sie sind kostengünstige, hochpräzise Detektoren. Setzen Sie sie ein.
 - **Unklarer MDR-Umfang.** Alarme fallen zwischen Anbieter und internes Team. Vereinbaren Sie Zuständigkeiten und Befugnisse schriftlich.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Ein SOC-Modell mit Menschen, Prozessen und Technologie entwerfen.
 - Sicherheitskontrollen (Firewalls, IDS, IPS, Honeypots, Security Groups) intelligent überwachen.
 - Protokolle mit einem SIEM erfassen und über Korrelations-Anwendungsfälle analysieren.
 - Incident Management und Schwachstellenbewertungen mit klarer Verantwortlichkeit betreiben.
+:::
 
 ## Zusammenfassung
 

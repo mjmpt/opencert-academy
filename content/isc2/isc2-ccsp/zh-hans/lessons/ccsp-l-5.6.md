@@ -1,14 +1,47 @@
 ---
 id: ccsp-l-5.6
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-5.6
 lang: zh-hans
-title: "管理安全运营：SOC、监控、事件管理与漏洞评估"
-summary: "如何在云环境中开展安全运营：安全运营中心、对安全控制措施（防火墙、IDS、IPS、蜜罐、网络安全组）的智能监控、使用 SIEM 进行日志采集与分析、事件管理以及漏洞评估。"
+title: 管理安全运营：SOC、监控、事件管理与漏洞评估
+summary: 如何在云环境中开展安全运营：安全运营中心、对安全控制措施（防火墙、IDS、IPS、蜜罐、网络安全组）的智能监控、使用 SIEM 进行日志采集与分析、事件管理以及漏洞评估。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+  title: NIST SP 800-61 Rev. 3, Incident Response Recommendations
+  checked: 2026-11-24
+  expect:
+  - incident response
+- url: https://csrc.nist.gov/glossary/term/honeypot
+  title: Honeypot (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - honeypot
+- url: https://csrc.nist.gov/glossary/term/security_information_and_event_management
+  title: SIEM (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - security information and event management
+- url: https://csrc.nist.gov/pubs/sp/800/115/final
+  title: NIST SP 800-115
+  checked: 2026-11-24
+  expect:
+  - security testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家快速成长的金融科技公司在每个云账户中都部署了安全工具，但没有任何人持续关注这些工具。告警被发送到共享邮箱，两名分析人员只在办公时间工作，防火墙和安全组的变更未受到监控，而上一次漏洞扫描还是在重大平台重构之前进行的。董事会批准设立安全运营职能。云安全经理必须设计 SOC 及其监控、事件处置和漏洞管理体系。
+:::
 
 ## 核心知识
 
@@ -81,8 +114,12 @@ NIST SP 800-61 Rev. 3 将事件响应与 NIST Cybersecurity Framework 的各项�
 
 衡量平均检测时间、平均响应时间、各用例的告警量与误报率、关键日志源的覆盖率以及漏洞 SLA 合规率。利用这些指标调优规则、增加用例并证明安全投入的合理性。
 
-## 常见误区
+:::predict 证据检查：安全运营中心发现生产环境中的身份策略发生了异常变更告警。服务仍然可用，但变更工单没有负责人。应如何分级处理该告警？
 
+将这项无人负责的策略变更视为需要及时核实的安全事件，即使服务可用性正常。将告警与已批准的变更记录、身份审计日志及相关服务负责人信息进行关联。按照事件流程保留相关记录；如果无法确认是否获授权，则升级处理。SOC 应记录决定、指定事件负责人，并检查监控范围是否包含受影响的控制。服务健康状况本身不能决定安全严重程度。
+:::
+
+:::warning 常见误区
 - **将告警发送到共享邮箱。** 无人认领责任。应路由至具备分诊与升级机制的 SOC。
 - **部署工具却不进行调优。** 噪声会掩盖真实攻击。应持续调优并淘汰无用规则。
 - **不监控控制措施本身。** 日志被禁用或规则被放开会无人察觉。应对控制措施的变更配置告警。
@@ -90,13 +127,14 @@ NIST SP 800-61 Rev. 3 将事件响应与 NIST Cybersecurity Framework 的各项�
 - **漏洞发现结果没有明确负责人。** 问题永远得不到修复。应指定负责人并设定 SLA。
 - **忽视蜜标。** 蜜标成本低廉且保真度极高。应积极部署。
 - **MDR 范围界定不清。** 告警会落入提供商与内部团队之间的真空地带。应以书面形式明确约定职责与可采取的行动。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 设计包含人员、流程与技术的 SOC 模式。
 - 智能监控安全控制措施（防火墙、IDS、IPS、蜜罐、安全组）。
 - 使用 SIEM 及关联分析用例采集与分析日志。
 - 以明确的所有权开展事件管理与漏洞评估。
+:::
 
 ## 总结
 

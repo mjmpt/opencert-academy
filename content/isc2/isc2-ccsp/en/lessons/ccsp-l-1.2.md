@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company wants to move its customer portal, its warehouse system and its email. The CIO's slide says "everything to public cloud SaaS", but the warehouse system is custom code, the portal handles regulated customs data that must stay in the country, and a competitor in the same industry association offers to share a "community cloud" for customs processing. The cloud security architect must explain which service categories and deployment models fit each workload, and what security considerations come with each choice.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,72 @@ For the community cloud, the architect lists questions for the association: who 
 
 Every deployment choice creates some dependency. Measure it: how much code uses provider-specific services, how much data would need to move, and how long an exit would take. Reduce unnecessary lock-in with open formats, containers and infrastructure as code, but accept it where a managed service brings clear security or cost benefits. Document an exit plan for critical services, even if it is never used, because regulators and auditors increasingly ask for one.
 
-## Common pitfalls
+:::predict Customs records must remain in-country, and the warehouse app is custom code; which design should the architect evaluate first?
 
+Evaluate an in-country IaaS or PaaS deployment for the warehouse application, then validate the location and service terms for the customs records. A community cloud is an option only if its members share the relevant regulatory concerns and its governance, tenant separation, audit rights, incident process, and exit terms are acceptable. SaaS is not a fit merely because it is convenient. The team must also test interoperability with the portal and email, define how records will be exported at contract end, and identify any provider-specific dependencies. The decision record should connect each workload to its category, deployment model, data location, and accountable owner.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-121-branch",
+  "type": "branch",
+  "title": "Select a service boundary",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The customs application is custom code and records must stay in-country. What do you check before choosing a service?",
+      "choices": [
+        {
+          "label": "Map data location, customer tasks, and provider controls.",
+          "verdict": "best",
+          "outcome": "The category and region can be evaluated against requirements.",
+          "explain": "IaaS, PaaS, and SaaS divide customer and provider responsibilities differently.",
+          "next": "second"
+        },
+        {
+          "label": "Choose SaaS because it is the fastest move.",
+          "verdict": "avoid",
+          "outcome": "Location and custom application needs may not be met.",
+          "explain": "Convenience does not establish fit or compliance."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The association offers a community cloud. What evidence should determine whether it is acceptable?",
+      "choices": [
+        {
+          "label": "Review tenant separation, audit rights, incident duties, and exit terms.",
+          "verdict": "best",
+          "outcome": "The team can compare evidence with its regulatory needs.",
+          "explain": "Shared governance, assurance, and reversibility must be explicit."
+        },
+        {
+          "label": "Accept the association label as sufficient assurance.",
+          "verdict": "avoid",
+          "outcome": "Shared governance and tenant protections remain unknown.",
+          "explain": "A community model needs defined controls and oversight."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Choosing SaaS for custom applications.** SaaS is the provider's application; custom code needs IaaS or PaaS.
 - **Treating a community cloud as private.** Other members share it; governance and segregation must be agreed.
 - **No reversibility clause.** Leaving a provider becomes slow and expensive. Define exit terms before signing.
 - **Ignoring portability in design.** Heavy use of proprietary services increases lock-in. Decide deliberately.
 - **Assuming the same controls for every category.** Responsibilities shift by category; adjust the control set.
 - **Forgetting related technologies.** IoT, edge and AI workloads add new data flows and attack surfaces.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map workloads to IaaS, PaaS and SaaS and to public, private, community, hybrid and multi-cloud models.
 - Explain customer and provider activities and control boundaries per category.
 - Apply shared considerations: interoperability, portability, reversibility, SLAs, auditability and regulation.
 - Recognize the security impact of related technologies such as confidential computing, edge and containers.
+:::
 
 ## Summary
 

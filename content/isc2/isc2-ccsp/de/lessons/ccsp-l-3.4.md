@@ -1,14 +1,48 @@
 ---
 id: ccsp-l-3.4
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-3.4
 lang: de
-title: "Planung und Implementierung von Sicherheitskontrollen für Cloud-Infrastruktur"
-summary: "Wie Cloud-Infrastrukturkontrollen geplant werden: physischer und Umgebungsschutz für On-Premises-Anteile, System-, Speicher- und Kommunikationsschutz, Identifikation, Authentifizierung und Autorisierung in Cloud-Umgebungen sowie Audit-Mechanismen wie Protokollerfassung, Korrelation und Paketmitschnitt."
+title: Planung und Implementierung von Sicherheitskontrollen für Cloud-Infrastruktur
+summary: 'Wie Cloud-Infrastrukturkontrollen geplant werden: physischer und Umgebungsschutz für On-Premises-Anteile, System-, Speicher- und Kommunikationsschutz,
+  Identifikation, Authentifizierung und Autorisierung in Cloud-Umgebungen sowie Audit-Mechanismen wie Protokollerfassung, Korrelation und Paketmitschnitt.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/final
+  title: NIST SP 800-53 Rev. 5
+  checked: 2026-11-24
+  expect:
+  - security and privacy controls
+- url: https://csrc.nist.gov/pubs/sp/800/210/final
+  title: NIST SP 800-210, General Access Control Guidance for Cloud Systems
+  checked: 2026-11-24
+  expect:
+  - access control
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: NIST SP 800-63-4, Digital Identity Guidelines
+  checked: 2026-11-24
+  expect:
+  - digital identity
+- url: https://cloudsecurityalliance.org/research/cloud-controls-matrix
+  title: CSA Cloud Controls Matrix
+  checked: 2026-11-24
+  expect:
+  - cloud controls matrix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Logistikunternehmen hat seine Cloud-Risikobewertung abgeschlossen und muss die Maßnahmen nun in einen Kontrollplan für seine Hybrid-Umgebung umsetzen: einen On-Premises-Serverraum im Lager, zwei Cloud-Provider und ein SaaS-ERP. Der Prüfer verlangt Kontrollen, die einem Framework zugeordnet sind, das Betriebsteam will wissen, was zuerst umzusetzen ist, und der CFO möchte sehen, dass das Budget in die größten Risiken fließt. Die Cloud-Security-Leitung erstellt den Kontrollplan.
+:::
 
 ## Was Sie wissen müssen
 
@@ -85,22 +119,30 @@ Jede Kontrolle hat eine verantwortliche Person, ein Umsetzungsdatum und einen Na
 
 Kontrollen müssen überprüft und nicht nur eingeführt werden: Prozentsatz der Benutzer mit Phishing-resistenter MFA, Anzahl von Befunden zu öffentlichem Speicher, mittlere Zeit bis zum Entzug von Zugriffsrechten bei Austritten, Abdeckung der Protokollquellen und Reaktionszeiten auf Alarme. Berichten Sie diese Kennzahlen an den Risikoausschuss, damit der Kontrollplan eine echte Risikominderung belegt.
 
-## Häufige Fehler
+### Praxisbeispiel: Kontrollnachweise
 
+Ein Kontrollplan wird dann nützlich, wenn für jede Anforderung eine umsetzungsverantwortliche Person und eine Nachweisquelle festgelegt sind. Bei einer Kontrolle privilegierter Zugriffe könnten die Nachweise etwa die genehmigte Rollendefinition, die aktuelle Mitgliedschaft, Genehmigungsprotokolle für Berechtigungserhöhungen und das Ergebnis einer regelmäßigen Prüfung umfassen. Ein Richtliniendokument allein belegt nicht, dass die Konfiguration der Produktionsumgebung dieser Richtlinie entspricht. Das Team legt außerdem fest, was bei einem Kontrollversagen geschieht, wer die Warnmeldung erhält und wie schnell der Zugriff entzogen wird. Für vom Anbieter übernommene Kontrollen sind Nachweise erforderlich, die den geprüften Dienst und Zeitraum abdecken. Bei gemeinsam verantworteten Kontrollen muss die Aufgabenteilung eindeutig sein: Der Anbieter kann die Plattformfunktion betreiben, während der Kunde die Richtlinie für seinen Mandanten konfiguriert. Kennzahlen sollten Abdeckung und Betrieb messen, etwa den Anteil privilegierter Benutzerkonten, die für das vorgeschriebene Authentifizierungsverfahren registriert sind, sowie die Zeit bis zum Entzug des Zugriffs einer ausgeschiedenen Arbeitskraft. Stichproben sollten risikobasiert und reproduzierbar sein. Feststellungen werden mit Verantwortlichen und Terminen als nachzuverfolgende Behebungsmaßnahmen erfasst. Bei der nächsten Prüfung wird anhand von Nachweisen bestätigt, dass sie abgeschlossen sind.
+
+:::predict Ein Prüfungsdashboard meldet eine vollständige Abdeckung privilegierter Konten, doch vorübergehende Supportkonten fehlen im Verzeichnis. Was sollte die Kontrollverantwortliche prüfen?
+Gleichen Sie die Zuweisungen privilegierter Rollen mit den Listen der Support- und Notfallkonten ab. Prüfen Sie für jede ausgelassene Identität die Nachweise zu Genehmigung, Authentifizierung und Ablaufzeitpunkt. Berechnen Sie die Abdeckung anhand des vollständigen Bestands neu und planen Sie eine Folgeprüfung, nachdem die fehlenden Konten aufgenommen oder deaktiviert wurden.
+:::
+
+:::warning Häufige Fehler
 - **Kontrollen ohne Framework-Zuordnung.** Audits werden zu endlosen Diskussionen. Ordnen Sie Kontrollen Standards zu.
 - **Geteilte Identitäten und langlebige Schlüssel.** Nachvollziehbarkeit und Sicherheit leiden. Nutzen Sie eindeutige, föderierte Identitäten ohne statische Schlüssel.
 - **Protokollierung ohne Korrelation.** Signale bleiben isoliert. Nutzen Sie ein SIEM mit Korrelationsregeln.
 - **Unbefristete Aufbewahrung von Paketmitschnitten.** Sie enthalten sensible Daten. Bewahren Sie sie nur kurz auf und schützen Sie sie.
 - **On-Premises-Anteile hybrider Umgebungen vergessen.** Ein schwacher Serverraum untergräbt Cloud-Kontrollen. Beziehen Sie sie ein.
 - **Kontrollen eingeführt, aber nie gemessen.** Lücken bleiben unbemerkt. Verfolgen Sie Wirksamkeitskennzahlen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Planen physischer und Umgebungskontrollen für On-Premises-Anteile von Cloud-Umgebungen.
 - Implementieren von System-, Speicher- und Kommunikationsschutz.
 - Entwerfen von Identifikation, Authentifizierung und Autorisierung für Cloud-Umgebungen.
 - Nutzen von Audit-Mechanismen: Protokollerfassung, Korrelation, Paketmitschnitt.
 - Zuordnen von Kontrollen zu Frameworks und Priorisieren nach Risiko.
+:::
 
 ## Zusammenfassung
 

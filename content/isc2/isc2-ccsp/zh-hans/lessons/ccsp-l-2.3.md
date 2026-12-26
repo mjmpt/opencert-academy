@@ -1,14 +1,47 @@
 ---
 id: ccsp-l-2.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-2.3
 lang: zh-hans
-title: "数据安全技术：加密、密钥管理与哈希"
-summary: "如何在云端静态、传输中和处理中数据上应用加密与密钥管理，选择密钥所有权模型，使用哈希实现完整性与不可否认性，以及管理密钥、机密和证书。"
+title: 数据安全技术：加密、密钥管理与哈希
+summary: 如何在云端静态、传输中和处理中数据上应用加密与密钥管理，选择密钥所有权模型，使用哈希实现完整性与不可否认性，以及管理密钥、机密和证书。
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+  title: NIST SP 800-57 Part 1 Rev. 5, Recommendation for Key Management
+  checked: 2026-11-24
+  expect:
+  - key management
+- url: https://csrc.nist.gov/pubs/fips/140-3/final
+  title: FIPS 140-3, Security Requirements for Cryptographic Modules
+  checked: 2026-11-24
+  expect:
+  - cryptographic module
+- url: https://csrc.nist.gov/glossary/term/non_repudiation
+  title: Non-repudiation (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - non-repudiation
+- url: https://www.rfc-editor.org/rfc/rfc8446
+  title: RFC 8446, TLS 1.3
+  checked: 2026-11-24
+  expect:
+  - transport layer security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家支付处理机构正将其交易归档（八年的记录）和实时 API 迁移到公有云。监管机构要求采用强加密，公司风险委员会希望确保云提供商工作人员无法读取数据，审计人员需要证明归档记录未被篡改，而工程师却不断将数据库密码粘贴到聊天频道中。云安全架构师必须设计加密、密钥、哈希和机密管理方案。
+:::
 
 ## 核心知识
 
@@ -76,8 +109,58 @@ openssl dgst -sha256 -verify archive-signing-pub.pem \
 
 算法会随着时间推移而变弱，未来量子计算也将威胁部分公钥算法。应针对**加密敏捷性**进行设计：了解每种算法的使用位置（密码学清单），使用允许更换算法和密钥长度的库与服务，并遵循 NIST 关于算法过渡的指南，包括在后量子算法完成标准化并获得云提供商支持后逐步采用。
 
-## 常见误区
+:::predict 审计人员需要证明归档批次未被更改，同时团队担心供应商能够访问最敏感的记录。哪些设计证据可以同时回应这两项要求？
 
+采用受控完整性流程，为每个批次计算哈希值，并使用受保护的签名密钥对摘要签名；随后将签名和验证材料与归档数据分开保存。对于受限制的数据集，只有在威胁情况和策略要求供应商无法独立控制密钥时，才选择外部密钥方案，并测试由此产生的可用性依赖。仅有普通哈希值，在与可信的记录值比较时可以发现不匹配，但无法证明是谁对该值作出认可。记录密钥保管人、轮换、恢复和验证步骤，让审计人员能够重复检查，而无需获得数据访问权。
+:::
+
+```oca-lab
+{
+  "id": "ccsp-231-branch",
+  "type": "branch",
+  "title": "保护归档证据",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "审计人员需要证据证明归档批次未发生变化。架构师应建立什么机制？",
+      "choices": [
+        {
+          "label": "为每个批次计算哈希值，并使用受保护的签名密钥对摘要签名。",
+          "verdict": "best",
+          "outcome": "之后可以核验完整性和签名者证据。",
+          "explain": "仅有哈希值无法证明是谁对它作出认可。",
+          "next": "second"
+        },
+        {
+          "label": "只在每个批次旁边保存校验和。",
+          "verdict": "avoid",
+          "outcome": "批次和校验和可能被一并替换。",
+          "explain": "预期摘要需要受到保护，并具有可信的来源记录。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "某个受限制数据集要求密钥由供应商之外的主体控制。下一步应检查什么设计事项？",
+      "choices": [
+        {
+          "label": "测试外部密钥服务的依赖和恢复流程。",
+          "verdict": "best",
+          "outcome": "可以结合其可用性权衡来评估该控制措施。",
+          "explain": "外部密钥控制使客户的密钥服务成为关键依赖。"
+        },
+        {
+          "label": "立即将所有工作负载都迁移到外部密钥。",
+          "verdict": "avoid",
+          "outcome": "可用性和运营成本可能带来不必要的风险。",
+          "explain": "应根据数据风险和策略选择密钥模型。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **在需要控制权时依赖云提供商默认加密。** 当策略要求时，应使用客户管理密钥或外部密钥。
 - **使用不带签名的哈希来实现不可否认性。** 任何人都可以重新计算哈希。请对其签名。
 - **使用快速哈希存储密码。** 它们很容易被破解。请使用加盐的慢速密码哈希。
@@ -86,14 +169,15 @@ openssl dgst -sha256 -verify archive-signing-pub.pem \
 - **缺少密码学清单。** 这会导致算法变更无法规划。
 
 - **从未真正执行的轮换。** 密钥轮换虽然列入计划但未实现自动化，导致密钥连续使用多年。请自动化轮换并监控密钥使用年限。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将加密应用于静态、传输中和处理中数据，包括机密计算。
 - 选择密钥所有权模型（提供商管理、客户管理、BYOK、HYOK）和 HSM。
 - 结合职责分离与双重控制来管理密钥生命周期。
 - 使用哈希保证完整性，使用签名实现不可否认性。
 - 安全地管理密钥、机密和证书。
+:::
 
 ## 总结
 

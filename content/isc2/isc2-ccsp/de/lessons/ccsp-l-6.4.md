@@ -1,14 +1,44 @@
 ---
 id: ccsp-l-6.4
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-6.4
 lang: de
-title: "Cloud- und Unternehmensrisikomanagement"
-summary: "Wie die Cloud in das Unternehmensrisikomanagement eingebettet wird: Bewertung der Risikoprogramme von Anbietern, Datenrollen (Owner, Controller, Custodian, Processor, Steward), regulatorische Transparenzanforderungen, Risikobehandlung, Risiko-Frameworks, Risikokennzahlen sowie Bewertung des Risikoumfelds."
+title: Cloud- und Unternehmensrisikomanagement
+summary: 'Wie die Cloud in das Unternehmensrisikomanagement eingebettet wird: Bewertung der Risikoprogramme von Anbietern, Datenrollen (Owner,
+  Controller, Custodian, Processor, Steward), regulatorische Transparenzanforderungen, Risikobehandlung, Risiko-Frameworks, Risikokennzahlen sowie
+  Bewertung des Risikoumfelds.'
+origin: ai-draft
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+  title: NIST SP 800-37 Rev. 2, Risk Management Framework
+  checked: 2026-11-24
+  expect:
+  - risk management framework
+- url: https://csrc.nist.gov/pubs/sp/800/30/r1/final
+  title: NIST SP 800-30 Rev. 1
+  checked: 2026-11-24
+  expect:
+  - risk assessment
+- url: https://www.iso.org/standard/27001
+  title: ISO/IEC 27001
+  checked: 2026-11-24
+  expect:
+  - '27001'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Der Enterprise-Risk-Ausschuss einer Bank prüft Cloud-Risiken erstmals als eines der zehn größten Unternehmensrisiken. Die Mitglieder fragen: Wie risikobehaftet sind unsere Anbieter, wer trägt die Verantwortung für Cloud-Datenrisiken, was müssen wir gegenüber Aufsichtsbehörden und Investoren offenlegen, wie messen wir Cloud-Risiken und bewegen wir uns innerhalb unseres Risikoappetits? Der Cloud Security Manager bereitet die Unterlagen für den Ausschuss vor.
+:::
 
 ## Was Sie wissen müssen
 
@@ -91,22 +121,73 @@ Anteil kritischer Dienste beim Hauptanbieter     88 %     90 %           Gelb
 
 Cloud-Risiken dürfen nicht isoliert im Register des Sicherheitsteams verbleiben. Verknüpfen Sie Cloud-Risiken mit Unternehmensrisiken (operative Resilienz, Datenschutz, Drittparteienrisiko), berichten Sie im selben Format und verwenden Sie dieselben Appetit-Aussagen, damit der Vorstand Cloud-Risiken in geschäftlichen Kategorien erkennt.
 
-## Häufige Fehler
+:::predict Nachweis prüfen: Für einen kritischen Cloud-Anbieter liegt ein aktueller Prüfbericht vor. Die verantwortliche Person für den Dienst meldet jedoch, dass ein Ersatzanbieter die Arbeitslast mehrere Monate lang nicht übernehmen kann. Was sollte die für das Risiko verantwortliche Person dokumentieren?
 
+Das Konzentrations- und Ausstiegsrisiko, die geschäftlichen Auswirkungen der Verzögerung, aktuelle Gegenmaßnahmen, die verantwortliche Person und eine datierte Behandlungsentscheidung dokumentieren. Der Prüfbericht unterstützt die Bewertung der Kontrollen für seinen angegebenen Umfang und Zeitraum. Er beseitigt weder das Abhängigkeitsrisiko noch belegt er, dass ein Ausstieg praktisch möglich ist. Wiederherstellungsannahmen mit der verantwortlichen Person für den Dienst prüfen und Maßnahmen wie getestete Exportverfahren oder einen genehmigten Kontinuitätsplan nachverfolgen. Das verbleibende Risiko in dem für seine Stufe vorgesehenen Rhythmus melden.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-6-4-provider-risk",
+  "type": "branch",
+  "title": "Abhängigkeit vom Anbieter bewerten",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Ein aktueller Prüfbericht zum Anbieter liegt vor, doch ein Ersatzanbieter kann die Arbeitslast monatelang nicht übernehmen. Was sollte die für das Risiko verantwortliche Person bewerten?",
+      "choices": [
+        {
+          "label": "Das Risiko schließen, weil der Prüfbericht aktuell ist.",
+          "verdict": "avoid",
+          "outcome": "Die Abhängigkeit bleibt unbehandelt.",
+          "explain": "Der Geltungsbereich der Prüfung beseitigt kein Konzentrationsrisiko."
+        },
+        {
+          "label": "Geltungsbereich und Zeitraum des Berichts sowie Auswirkungen von Konzentration und Ausstieg dokumentieren.",
+          "verdict": "best",
+          "outcome": "Die Kontrollenprüfung und das Abhängigkeitsrisiko sind beide sichtbar.",
+          "explain": "Der Bericht belegt nicht, dass ein Umzug der Arbeitslast praktisch möglich ist.",
+          "next": "treatment"
+        }
+      ]
+    },
+    "treatment": {
+      "prompt": "Die verantwortliche Person für den Dienst bestätigt, dass die Exportschritte undokumentiert sind. Welche Behandlungsmaßnahme ist sinnvoll?",
+      "choices": [
+        {
+          "label": "Eine verantwortliche Person damit beauftragen, einen genehmigten Exportplan zu dokumentieren und zu testen.",
+          "verdict": "best",
+          "outcome": "Die Ausstiegsbereitschaft wird messbar.",
+          "explain": "Ein Test kann praktische Lücken vor einer Störung aufdecken."
+        },
+        {
+          "label": "Das Risiko ohne verantwortliche Person oder Prüftermin als akzeptiert dokumentieren.",
+          "verdict": "avoid",
+          "outcome": "Niemand ist für die Neubewertung verantwortlich.",
+          "explain": "Die Behandlung braucht klare Verantwortung und Nachverfolgung."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Cloud-Risiken allein durch die IT steuern lassen.** Fachbereichsverantwortliche müssen Risiken tragen.
 - **Unklare Datenrollen.** Niemand ist rechenschaftspflichtig. Definieren Sie Owner, Controller, Custodian, Processor und Steward.
 - **Keine Aussage zum Risikoappetit.** Entscheidungen werden uneinheitlich. Stimmen Sie den Appetit mit dem Vorstand ab.
 - **KRIs ohne Schwellenwerte.** Zahlen bleiben folgenlos. Legen Sie Schwellenwerte und Maßnahmen fest.
 - **Konzentrationsrisiko ignorieren.** Der Ausfall eines Anbieters trifft alles. Messen und planen Sie vor.
 - **Risiken ohne Überprüfung akzeptieren.** Rahmenbedingungen ändern sich. Überprüfen Sie akzeptierte Risiken regelmäßig.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Risikomanagementprogramme von Anbietern bewerten.
 - Data Owner, Controller, Custodian, Processor und Steward unterscheiden.
 - Transparenzanforderungen (Meldepflicht bei Datenschutzverletzungen, SOX, DSGVO) kennen.
 - Risikobehandlung innerhalb des Appetits mithilfe anerkannter Frameworks anwenden.
 - Risikokennzahlen nutzen und Risiken nach Dienst, Anbieter, Infrastruktur und Geschäft bewerten.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,42 @@
 ---
 id: ccsp-l-4.3
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.3
 lang: zh-hans
-title: "在云中应用安全 SDLC：威胁建模、安全编码与配置管理"
-summary: "如何将安全 SDLC 应用于云应用：云特有风险、使用 STRIDE、DREAD、ATASM 和 PASTA 进行威胁建模、规避常见漏洞、ASVS 和 SAFECode 等安全编码标准，以及软件配置管理与版本控制。"
+title: 在云中应用安全 SDLC：威胁建模、安全编码与配置管理
+summary: 如何将安全 SDLC 应用于云应用：云特有风险、使用 STRIDE、DREAD、ATASM 和 PASTA 进行威胁建模、规避常见漏洞、ASVS 和 SAFECode 等安全编码标准，以及软件配置管理与版本控制。
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-community/Threat_Modeling
+  title: OWASP Threat Modeling
+  checked: 2026-11-24
+  expect:
+  - threat model
+- url: https://owasp.org/www-project-application-security-verification-standard/
+  title: OWASP ASVS
+  checked: 2026-11-24
+  expect:
+  - asvs
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, SSDF
+  checked: 2026-11-24
+  expect:
+  - secure software development framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗科技初创公司正在公有云上构建远程医疗平台，涵盖视频问诊、电子处方和患者病历。在编写第一行生产代码之前，安全负责人希望团队了解云特有的风险、开展一次威胁建模、就安全编码标准达成一致，并建立配置管理使每次变更都可追溯。开发人员询问应当使用哪种威胁建模方法，以及需要做到什么程度才算合适。
+:::
 
 ## 核心知识
 
@@ -81,8 +109,57 @@ summary: "如何将安全 SDLC 应用于云应用：云特有风险、使用 STR
 
 当数据流发生变化、新增集成、信任边界移动（引入新第三方或启用新区域）或发生安全事件之后，应更新威胁模型。保持其简短并处于动态更新状态，而不要做成又长又过时的文档。
 
-## 常见误区
+:::predict 一家供应商的提案承诺提供加密，但没有说明谁控制密钥、支持人员能访问什么，或如何验证删除。采购部门在批准前应怎么做？
+让提案继续处于审查状态，并将每项不确定事项转化为书面要求和证据请求。要求供应商说明密钥所有权与管理、支持访问与审批、数据位置、保留期限、删除流程、事件通知、分包商和审计证据。将答复对应到组织的数据分类、法律义务和风险评估。笼统的加密承诺没有说明谁能解密，也没有说明如何限制运维访问。如果供应商无法为某项要求提供证据，记录缺口、业务影响以及有权接受该风险的负责人。只有在必要缺口已关闭，或选择了控制措施和合同条款符合需求的服务后，才能批准。在合作期间重新检查重大变更。
+:::
 
+```oca-lab
+{
+  "id": "ccsp-vendor-review-v1",
+  "type": "branch",
+  "title": "审查云服务提供商",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "供应商称客户数据已加密，但无法说明谁控制密钥，也无法描述支持访问。采购部门应索取什么？",
+      "choices": [
+        {
+          "label": "记录密钥管理、支持访问控制，以及每项要求对应的证据。",
+          "verdict": "best",
+          "outcome": "审查人员可以评估实际责任和暴露情况。",
+          "explain": "笼统的加密声明没有回答这些运维问题。",
+          "next": "second"
+        },
+        {
+          "label": "仅凭加密声明批准。",
+          "verdict": "avoid",
+          "outcome": "重要的访问和问责缺口仍不明确。",
+          "explain": "仅有加密措辞无法确定谁能使用密钥。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "供应商无法为一项必要控制提供证据。下一步应做什么？",
+      "choices": [
+        {
+          "label": "记录缺口、影响和风险负责人，然后关闭缺口或取得授权决定。",
+          "verdict": "best",
+          "outcome": "批准应建立在有责任人承担的风险决定之上。",
+          "explain": "未经验证的要求需要证据或明确处置。"
+        },
+        {
+          "label": "因为该服务广泛使用，就假定控制措施存在。",
+          "verdict": "avoid",
+          "outcome": "组织没有支持其决定的证据。",
+          "explain": "受欢迎程度不能证明控制措施有效。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **只在开始时做一次威胁建模。** 系统会持续演进。重大变更时务必更新。
 - **忽视云特有风险。** 管辖权、提供商内部人员和可见性缺口都需要明确决策。
 - **凡事都选最重的方法。** 大多数系统使用 STRIDE 即可；把 PASTA 留给核心关键系统。
@@ -92,13 +169,14 @@ summary: "如何将安全 SDLC 应用于云应用：云特有风险、使用 STR
 
 - **把威胁模型存放在无人查看的地方。** 遗忘在角落文件夹里的文档毫无价值。请将模型放在代码旁边并在设计讨论中评审。
 - **只有缓解措施而没有责任人。** 威胁被列出来了却从未修复。请将缓解措施转化为带有责任人的待办事项。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别云特有风险：共享技术、CSP 内部人员、缺乏可见性与控制、法律与管辖权问题。
 - 合理应用 STRIDE、DREAD、ATASM 和 PASTA。
 - 借助 ASVS 和 SAFECode 等安全编码标准规避常见漏洞。
 - 利用软件配置管理和版本控制实现可追溯性。
+:::
 
 ## 总结
 

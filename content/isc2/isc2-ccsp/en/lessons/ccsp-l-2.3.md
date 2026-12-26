@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payments processor is moving its transaction archive (eight years of records) and its live API to a public cloud. Regulators require strong encryption, the company's risk committee wants assurance that provider staff cannot read data, auditors need proof that archived records have not been changed, and engineers keep pasting database passwords into chat channels. The cloud security architect must design the encryption, key, hashing and secrets approach.
+:::
 
 ## What you need to know
 
@@ -100,8 +100,58 @@ Auditors can now verify any archived batch independently.
 
 Algorithms weaken over time, and quantum computing threatens some public-key algorithms in the future. Design for **crypto agility**: know where each algorithm is used (a cryptographic inventory), use libraries and services that allow changing algorithms and key sizes, and follow NIST guidance on transitions, including post-quantum algorithms as they are standardized and supported by providers.
 
-## Common pitfalls
+:::predict Auditors need proof that archived batches were not changed, while provider access to the most sensitive records is a concern; what design evidence answers both?
 
+Use a controlled integrity process that hashes each batch and signs the digest with a protected signing key, then retain the signature and verification material separately from the archive. For the restricted dataset, select an external key arrangement only if the threat and policy require provider-independent key control, and test the availability dependency it creates. A plain hash can detect a mismatch when compared with a trusted recorded value, but it does not identify who attested to that value. Document key custodians, rotation, recovery, and verification steps so auditors can reproduce the check without gaining data access.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-231-branch",
+  "type": "branch",
+  "title": "Protect archived evidence",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "An auditor needs evidence that archived batches remain unchanged. What should the architect establish?",
+      "choices": [
+        {
+          "label": "Hash each batch and sign the digest with a protected signing key.",
+          "verdict": "best",
+          "outcome": "Integrity and signer evidence can be checked later.",
+          "explain": "A hash alone does not establish who attested to it.",
+          "next": "second"
+        },
+        {
+          "label": "Store only a checksum beside each batch.",
+          "verdict": "avoid",
+          "outcome": "The checksum can be replaced with the batch.",
+          "explain": "The expected digest needs protected, trustworthy provenance."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Provider-independent key control is required for one restricted dataset. What is the next design check?",
+      "choices": [
+        {
+          "label": "Test the external key service dependency and recovery process.",
+          "verdict": "best",
+          "outcome": "The control can be assessed with its availability trade-off.",
+          "explain": "External key control makes the customer key service critical."
+        },
+        {
+          "label": "Move every workload to external keys immediately.",
+          "verdict": "avoid",
+          "outcome": "Availability and operational costs may create unnecessary risk.",
+          "explain": "Key models should be selected by data risk and policy."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Relying on default provider encryption when control is required.** Use customer-managed or external keys where policy needs it.
 - **Hashes without signatures for non-repudiation.** Anyone can recompute a hash. Sign it.
 - **Fast hashes for passwords.** They are cracked quickly. Use salted, slow password hashing.
@@ -110,14 +160,15 @@ Algorithms weaken over time, and quantum computing threatens some public-key alg
 - **No cryptographic inventory.** Algorithm changes become impossible to plan.
 
 - **Rotation that never happens.** Key rotation is planned but not automated, and keys stay in use for years. Automate rotation and monitor key age.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply encryption at rest, in transit and in use, including confidential computing.
 - Choose key ownership models (provider-managed, customer-managed, BYOK, HYOK) and HSMs.
 - Manage the key life cycle with separation of duties and dual control.
 - Use hashing for integrity and signatures for non-repudiation.
 - Manage keys, secrets and certificates securely.
+:::
 
 ## Summary
 

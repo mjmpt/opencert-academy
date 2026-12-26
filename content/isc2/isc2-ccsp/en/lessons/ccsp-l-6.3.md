@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A listed insurance company runs claims in the cloud. Its external financial auditor needs assurance over IT general controls, the internal audit team plans a cloud security audit, and a regulator asks how the company audits a provider it cannot visit. The cloud security manager must help plan audits that work in the cloud: what evidence to use, how to read provider reports, and how to close gaps.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,27 @@ Status: implemented for 2 of 3 SaaS services -> gap G-07, owner: IAM lead, due 2
 
 Instead of a yearly scramble, keep evidence flowing: dashboards of control status, automated exports stored in an evidence repository, and regular self-assessments. Auditors then test samples rather than chase screenshots.
 
-## Common pitfalls
+:::predict Evidence check: An auditor receives a control report that covers the provider platform, but the customer operates identity approvals and key rotation. The report period ended before a recent service change. What evidence should the auditor seek?
 
+Confirm the report scope, period, exceptions, and complementary customer controls, then request evidence for the customer responsibilities and the recent change. A provider report cannot establish that the customer completed its own approvals or that a later change remained within scope. Reconcile control owners across the shared responsibility model and inspect dated records for the gap after the report period. Document which conclusions are supported and which require additional assurance.
+:::
+
+:::warning Common pitfalls
 - **Relying on a provider report without reading scope.** Your services or regions may be excluded.
 - **Ignoring CUECs.** Provider controls depend on your controls. Implement them.
 - **Point-in-time evidence only.** Cloud changes constantly. Use evidence over time.
 - **Wrong report for the purpose.** Financial auditors need SOC 1; security reviews need SOC 2 or ISO.
 - **No stakeholder involvement.** Audits stall. Engage owners early.
 - **Forgetting sector rules.** Regulated industries add specific requirements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish internal and external audits and their use of cloud evidence.
 - Explain assurance challenges of virtualization and cloud.
 - Know SOC 1, 2, 3, Type I and II, SSAE, ISAE, scope restrictions and CUECs.
 - Perform gap analysis and plan audits, using ISMS and policies.
 - Recognize regulated-industry requirements such as NERC CIP, HIPAA, HITECH and PCI.
+:::
 
 ## Summary
 

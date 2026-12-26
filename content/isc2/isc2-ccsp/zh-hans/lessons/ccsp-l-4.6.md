@@ -1,14 +1,42 @@
 ---
 id: ccsp-l-4.6
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-4.6
 lang: zh-hans
-title: "云应用架构：补充安全组件与密码学"
-summary: "如何通过架构保护云应用：Web 应用防火墙、数据库活动监控、XML 与 API 网关、应用中的密码学、沙箱隔离、应用虚拟化与编排，以及微服务和无服务器模式。"
+title: 云应用架构：补充安全组件与密码学
+summary: 如何通过架构保护云应用：Web 应用防火墙、数据库活动监控、XML 与 API 网关、应用中的密码学、沙箱隔离、应用虚拟化与编排，以及微服务和无服务器模式。
+origin: ai-draft
+sources:
+- url: https://owasp.org/www-project-top-ten/
+  title: OWASP Top 10
+  checked: 2026-11-24
+  expect:
+  - web application security risks
+- url: https://csrc.nist.gov/pubs/sp/800/190/final
+  title: NIST SP 800-190, Application Container Security Guide
+  checked: 2026-11-24
+  expect:
+  - container
+- url: https://cloudsecurityalliance.org/research/guidance
+  title: CSA Security Guidance
+  checked: 2026-11-24
+  expect:
+  - security guidance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家票务公司正在公有云上将其单体应用拆分为微服务：包括 Web 前端、公共 API、活动与订单及支付服务、生成 PDF 门票的无服务器函数，以及托管数据库。在设计评审中，架构师询问这些组件前方及彼此之间应部署哪些安全组件、密码学应如何应用，以及服务之间应如何隔离。云安全负责人用一套参考架构作出了回答。
+:::
 
 ## 核心知识
 
@@ -93,8 +121,57 @@ spec:
 
 验证组件是否真正起到保护作用：在预发布环境中使用已知攻击载荷测试 WAF，确认未持有正确身份的服务会被服务网格拒绝，并检查模拟批量导出时 DAM 是否触发告警。未经测试的控制措施只会带来虚假的安全感。
 
-## 常见误区
+:::predict 该大学要求员工使用通行密钥，但某承包商在一个采用联合身份验证的SaaS应用中仍有本地密码，且经理报告一名离职人员的账户过了一夜仍处于活动状态。应首先关闭哪项身份生命周期问题？
+首先关闭离职人员的访问路径：确保权威 HR 状态变更会在规定时限内停用联合身份并撤销活动会话。然后确认 SaaS 应用程序收到取消配置请求，并且其本地密码路径已停用或受到控制。本地账户是绕过路径，但已知离职账户目前构成活动访问风险。由指定的应用负责人测试完整的入职、岗位变动和离职流程，记录从源事件到服务提供商停用的时间戳，并审查外部身份及员工身份。如果应用不支持自动取消配置，则分配有跟踪记录的手动控制，设定较短期限并保留证据。不要把 SSO 成功视为生命周期移除有效的证明。
+:::
 
+```oca-lab
+{
+  "id": "ccsp-identity-decision-v1",
+  "type": "branch",
+  "title": "审查访问决策",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "承包商的 HR 离职日期已过，但采用联合身份验证的SaaS 账户仍可登录。首先应如何响应？",
+      "choices": [
+        {
+          "label": "停用源身份、撤销会话，并验证 SaaS 取消配置。",
+          "verdict": "best",
+          "outcome": "已知离职人员的访问路径已关闭并经过检查。",
+          "explain": "使用权威生命周期事件，然后确认下游移除。",
+          "next": "second"
+        },
+        {
+          "label": "等到下一次季度访问权限审查。",
+          "verdict": "avoid",
+          "outcome": "该账户在审查间隔期间仍处于活动状态。",
+          "explain": "定期审查不能替代及时取消配置。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "SaaS 应用无法自动移除账户。负责人应设置什么控制措施？",
+      "choices": [
+        {
+          "label": "跟踪及时的手动停用，并指定负责人、截止日期和证据。",
+          "verdict": "best",
+          "outcome": "移除操作有负责人且可验证。",
+          "explain": "采用有时限的手动流程，并重新评估集成。"
+        },
+        {
+          "label": "等供应商增加支持后再停用账户。",
+          "verdict": "avoid",
+          "outcome": "已知缺口没有补偿性控制措施。",
+          "explain": "已记录的限制仍需要负责人和行动。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **把 WAF 当作修复不安全代码的替代品。** 它能降低风险，但攻击者会绕过规则。代码本身也必须修复。
 - **内部服务之间使用明文 HTTP。** 进入内网的攻击者可以窃听并篡改流量。应使用双向 TLS。
 - **所有服务共用同一个身份。** 一旦失陷便会横向扩散。应为每个服务赋予独立的身份与权限。
@@ -104,12 +181,13 @@ spec:
 
 - **网关记录完整的请求体。** 日志中会充斥令牌和个人数据。应仅记录元数据并对敏感字段进行脱敏。
 - **安全组件缺乏负责人。** WAF 规则和服务网格策略会逐渐过时。应指定负责人并定期评审。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掌握 WAF、API 网关、XML 网关、DAM 和服务网格的用途与部署位置。
 - 在应用中运用密码学：TLS、字段级加密、签名与密钥管理。
 - 运用沙箱隔离、容器编排安全以及微服务和无服务器安全模式。
+:::
 
 ## 总结
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company's security team runs a cloud posture scan and finds: two object storage buckets readable by anyone on the internet, unencrypted volume snapshots shared with another account, sensitive files written to the temporary disks of autoscaled VMs, and a raw storage device attached to a database server without access logging. Each finding involves a different storage type. The cloud security lead must explain the storage types, their threats and the controls the company should apply by default.
+:::
 
 ## What you need to know
 
@@ -98,8 +98,12 @@ After a month, the scan shows zero critical storage findings.
 
 When designing a new system, ask which storage type the data needs, then apply the strictest controls the data classification requires: restricted data in object storage with customer-managed keys, private endpoints and access logs; never in ephemeral storage without encryption; backups in a separate account with immutability.
 
-## Common pitfalls
+:::predict A posture scan finds an unencrypted snapshot shared with an unapproved account; what should the owner establish before removing access?
 
+Establish the snapshot owner, intended recovery purpose, recipients, and whether the account has already accessed or copied it. Preserve relevant audit evidence, then revoke the unauthorized sharing and apply encryption and approved backup access controls. Validate that recovery remains possible from an authorized copy before deleting the original snapshot. A fast permission change without this check can disrupt recovery, while leaving the sharing active extends exposure. Update the inventory and alert on future cross-account shares. Durability claims do not replace backup controls, and a snapshot should inherit the data classification and retention requirements of the volume it copies. The response record should capture the snapshot identifier, owner, classification, sharing interval, and decision authority. Security can then compare access events with the approved recovery purpose and determine whether notification or further review is needed. The storage baseline should test both the sharing setting and encryption state, because either control alone leaves a gap. Review exceptions with an expiry date and named approver so temporary recovery needs do not become permanent exposure.
+:::
+
+:::warning Common pitfalls
 - **Public object storage by mistake.** Block public access at the highest level and allow exceptions only where approved.
 - **Forgetting snapshots and images.** They copy full disks, often with secrets. Encrypt and control sharing.
 - **Sensitive data on ephemeral disks.** It may remain until the provider wipes the disk. Avoid or encrypt.
@@ -108,12 +112,13 @@ When designing a new system, ask which storage type the data needs, then apply t
 - **No inventory.** Unknown storage cannot be protected. Tag and inventory continuously.
 
 - **Unlimited retention by default.** Old data adds risk and cost. Apply lifecycle rules.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe long-term, ephemeral, raw, object and volume storage and their use in IaaS, PaaS and SaaS.
 - Identify threats to each storage type.
 - Apply controls: access policies, encryption, logging, versioning, immutability, location rules and posture monitoring.
+:::
 
 ## Summary
 

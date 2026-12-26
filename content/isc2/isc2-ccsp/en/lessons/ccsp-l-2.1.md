@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A marketing technology company stores customer profiles for European retailers. A data protection authority asks one of its clients where a specific shopper's data is stored, which systems process it and which other companies receive it. The company's architects find the answer harder than expected: profile data sits in a database, copies are in a data lake, cached in a CDN, replicated across zones, sent to an email provider and to an analytics partner, and kept in backups in another region. The cloud security lead must map the data properly.
+:::
 
 ## What you need to know
 
@@ -108,8 +108,58 @@ The lead can now answer the authority's question in a day, with the list of loca
 
 Data maps go stale as engineers add features. Tie updates to change management: any new data store, export or third-party integration needs a data flow update before release. Automated data discovery tools can find personal data in unexpected stores and alert the team.
 
-## Common pitfalls
+:::predict The profile map shows email addresses in application logs and authenticated profile responses cached at the CDN; which correction should come first?
 
+Stop the unintended exposure paths: update logging to mask direct identifiers and prevent the CDN from caching authenticated profile endpoints. Then inspect access and cache evidence to determine the affected period and records, and update the data map with the actual copies and recipients. The database location alone is not a complete answer to the authority. Logs, caches, backups, analytics exports, and processors all belong in the map. Assign owners and retention periods to each, and require a data-flow review when a service or destination changes. This makes future subject requests and incident scoping answerable from maintained evidence. The inventory should also name the system owner who can answer questions about each copy. For the CDN, confirm cache invalidation and expiry behavior rather than assuming a configuration change removes content immediately. For logs, verify that masking is applied before records reach downstream analysis tools. Keep evidence of those checks with the data map so the response team can state what was corrected and what period may still require review.
+:::
+
+```oca-lab
+{
+  "id": "ccsp-211-branch",
+  "type": "branch",
+  "title": "Close a data-map gap",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A data subject request arrives, and the profile map omits logs and CDN caches. What should the lead do?",
+      "choices": [
+        {
+          "label": "Inventory the copies, flows, locations, recipients, and retention.",
+          "verdict": "best",
+          "outcome": "The map can now support a complete response and scope.",
+          "explain": "A database-only view misses dispersed copies and processors.",
+          "next": "second"
+        },
+        {
+          "label": "Answer from the primary database record alone.",
+          "verdict": "avoid",
+          "outcome": "The response can omit additional personal data copies.",
+          "explain": "Caches, logs, backups, and exports are part of the flow."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A new analytics partner is added next month. When should the map be updated?",
+      "choices": [
+        {
+          "label": "Before release, document purpose, fields, region, safeguards, and retention.",
+          "verdict": "best",
+          "outcome": "The change has an owner and traceable data flow.",
+          "explain": "Change management keeps data maps current."
+        },
+        {
+          "label": "After the first annual audit.",
+          "verdict": "avoid",
+          "outcome": "The map will be stale during the intervening period.",
+          "explain": "New destinations need review before data flows begin."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Mapping only primary databases.** Copies in caches, logs, backups and analytics are missed.
 - **Ignoring dispersion and replication.** Data may be in more places, and regions, than expected.
 - **No trust boundaries.** Controls are missing where data leaves your control.
@@ -118,13 +168,14 @@ Data maps go stale as engineers add features. Tie updates to change management: 
 - **Assuming deletion is simple.** Every copy and fragment must be covered.
 
 - **Maps kept only by the security team.** Engineers do not know they exist and do not update them. Make data owners responsible for their entries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply the data life cycle phases to cloud data.
 - Explain data dispersion and its impact on location, durability and deletion.
 - Map data flows, trust boundaries and parties.
 - Use data maps for compliance, incident response and retention.
+:::
 
 ## Summary
 

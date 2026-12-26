@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university uses 60 SaaS applications, three cloud providers and its own student portal. Students and staff have separate passwords for many services, alumni accounts are never removed, researchers share accounts on lab cloud subscriptions, and a phishing campaign compromised 40 staff mailboxes last term despite SMS codes. The new identity architect is asked to design IAM that gives one identity per person, strong authentication, and visibility of SaaS use.
+:::
 
 ## What you need to know
 
@@ -109,8 +109,11 @@ The next phishing campaign gets credentials from a few users, but the passkey re
 
 Because the IdP controls access to everything, protect it like critical infrastructure: few administrators with phishing-resistant MFA and just-in-time elevation, monitoring of configuration changes (new federation trusts, MFA policy changes), break-glass accounts stored offline, and a tested plan for IdP outages.
 
-## Common pitfalls
+:::predict A security review sees a new federation trust and a changed MFA policy in the identity provider, but no linked change record. What should the response team do?
+Treat the events as high-priority configuration changes and verify them against an approved change record and the administrators who made them. If authorization cannot be established promptly, follow the incident process to contain the affected trust or policy safely, preserving logs and avoiding an unreviewed change that could lock out legitimate users. Review sign-in and administrative activity for the period, assess which applications relied on the trust, and confirm whether session revocation is needed. The identity provider is a control point for many services, so its own monitoring, protected break-glass access and outage plan matter. Record the decision, evidence and owner, then test alert routing so future changes reach responders while there is time to act.
+:::
 
+:::warning Common pitfalls
 - **Local accounts alongside SSO.** They bypass MFA and deprovisioning. Disable them in federated apps.
 - **SMS as the main MFA for staff.** It is phishable and vulnerable to SIM swaps. Move to phishing-resistant methods.
 - **Accepting tokens without validating audience and issuer.** Tokens for other apps are accepted. Validate all claims.
@@ -119,13 +122,14 @@ Because the IdP controls access to everything, protect it like critical infrastr
 - **Ignoring shadow IT.** Data flows to unknown SaaS. Use CASB discovery and policies.
 
 - **Long sessions without re-authentication.** A stolen session token works for days. Limit session lifetime and step up for sensitive actions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain identity providers, federation and protocols (SAML, OIDC, OAuth 2.0, SCIM).
 - Design SSO and protect the IdP.
 - Choose MFA methods and recognize phishing-resistant options.
 - Use CASBs for SaaS visibility and control, and manage the identity life cycle.
+:::
 
 ## Summary
 

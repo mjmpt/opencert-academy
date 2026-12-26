@@ -1,14 +1,42 @@
 ---
 id: ccsp-l-1.6
 exam: isc2-ccsp
+exam_version: Exam outline effective 2026-08-01
+objective_ids:
+- ccsp-1.6
 lang: zh-hans
-title: "人工智能与机器学习在云安全中的应用"
-summary: "AI 与 ML 如何应用于云安全：威胁检测与分析、数据源验证、SOAR 自动化、伦理关切及新兴监管要求，并以 NIST AI 风险管理框架作为参考。"
+title: 人工智能与机器学习在云安全中的应用
+summary: AI 与 ML 如何应用于云安全：威胁检测与分析、数据源验证、SOAR 自动化、伦理关切及新兴监管要求，并以 NIST AI 风险管理框架作为参考。
+origin: ai-draft
+sources:
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: NIST AI Risk Management Framework
+  checked: 2026-11-24
+  expect:
+  - ai risk management framework
+- url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+  title: SOAR (NIST CSRC glossary)
+  checked: 2026-11-24
+  expect:
+  - orchestration
+- url: https://genai.owasp.org/llm-top-10/
+  title: OWASP Top 10 for Large Language Model Applications
+  checked: 2026-11-24
+  expect:
+  - llm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售银行的安全运营中心每天从其云环境中收到 40,000 条告警。其新引入的云安全平台供应商宣称“AI 可自动发现每一场攻击”。首席信息安全官对此既感兴趣又保持谨慎：这套 AI 的可靠性如何、它从哪些数据中学习、它能否自主采取行动，以及监管机构对在安全决策中使用 AI 有何要求？云安全经理必须就如何在安全运营中负责任地采用 AI 提出建议。
+:::
 
 ## 核心知识
 
@@ -67,8 +95,12 @@ AI 的能力上限取决于其输入数据。必须验证日志源是否完整�
 
 跟踪真正关键的指标：在已标注事件上的精确率与召回率、启用前后的平均分诊时间、被分析人员撤销的自动化操作数量，以及分析人员对摘要质量的反馈。每月与供应商共同复核这些指标，并保留随时关闭相关功能的权利。
 
-## 常见误区
+:::predict 云服务报告配置更改成功，但审计记录中的时间戳不在获批时段内。经理应核实什么？
 
+将该事件与变更请求、获授权的身份、资源状态和服务的时间源进行比对。成功消息只能证明操作已完成，不能证明操作经过批准或结果正确。保留该事件及相关记录，请变更负责人确认操作；如果证据无法吻合，则遵循事件处理流程。对于重复执行的控制措施，应明确预期时段和资源范围，以便监控持续一致地标记偏差。将决策和支持证据一并保存，因为可审计性取决于能否说明谁执行了操作、发生了什么变化，以及组织如何评估结果。
+:::
+
+:::warning 常见误区
 - **盲目信任 AI 输出。** 模型会出错，高影响决策必须保留人工把关。
 - **未验证数据源。** 缺失或被投毒的日志会导致错误检测，必须监控数据源的健康状态与完整性。
 - **缺少回滚机制的自动化。** 错误的自动封禁可能引发业务中断，应设计可逆的剧本。
@@ -76,13 +108,14 @@ AI 的能力上限取决于其输入数据。必须验证日志源是否完整�
 - **缺少 AI 使用文档。** 监管机构与审计员会要求查验，应维护使用登记册与风险评估记录。
 - **忘记保护 AI 工具本身。** 拥有广泛权限的助手会演变为新的攻击路径。
 - **未经许可使用数据训练模型。** 将客户或员工数据用于 AI 训练可能违反隐私法规，务必核查目的与合法依据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 AI 与 ML 如何支持云威胁检测与分析，以及各自的局限性。
 - 验证并核实 AI 所使用的数据源。
 - 在恰当的人工监督下运用 SOAR。
 - 识别 AI 的伦理关切及监管期望，包括 NIST AI RMF。
+:::
 
 ## 总结
 
