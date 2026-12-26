@@ -144,13 +144,13 @@ Restore target health in the affected zone and validate the health check path an
       ]
     },
     "database-evidence": {
-      "prompt": "Zone B targets now pass health checks, but checkout errors remain elevated. RDS events still show no failover. Which evidence should guide the next step?",
+      "prompt": "Zone B targets now pass health checks, but checkout errors persist. RDS events still show no failover. Which evidence should guide the next step?",
       "choices": [
         {
-          "label": "Review application and database connection metrics around the configuration change, then compare successful requests by zone.",
+          "label": "Close the incident as soon as the zone B targets pass health checks.",
           "verdict": "avoid",
-          "outcome": "The team checks correlated application evidence before another change",
-          "explain": "Healthy targets remove one known fault, but persistent errors need a fresh comparison of application responses and connection metrics."
+          "outcome": "Customers may still be unable to complete checkout.",
+          "explain": "A target health check does not exercise the entire checkout transaction. The continuing errors require investigation."
         },
         {
           "label": "Compare checkout success and database connection metrics after target recovery, then keep the incident open until user impact is verified.",

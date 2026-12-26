@@ -99,18 +99,18 @@ Investigate application-side connection reuse and pool sizing first. Correlate s
   "start": "pcdb012-a",
   "nodes": {
     "pcdb012-a": {
-      "prompt": "Order API reports elevated DB connection count. Requests rose 20 percent, but logs show 140 new sessions per minute and median query time is unchanged. What is the first diagnostic action?",
+      "prompt": "The order API reports a rise in database connections. Requests rose 20 percent, but logs show 140 new sessions per minute and median query time is unchanged. What is the first diagnostic action?",
       "choices": [
         {
           "label": "Increase the database connection ceiling immediately",
           "verdict": "avoid",
-          "outcome": "Order API reports elevated DB connection count. Requests rose 20 percent, but logs show 140 new sessions per minute and median query time is unchanged. What is the first diagnostic action?: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "A higher limit leaves the session growth unexplained.",
           "explain": "A higher ceiling can postpone saturation without correcting excess session creation. Preserve current evidence and inspect pool reuse before changing capacity."
         },
         {
           "label": "Compare session creation and close rates with application pool metrics",
           "verdict": "best",
-          "outcome": "Order API reports elevated DB connection count. Requests rose 20 percent, but logs show 140 new sessions per minute and median query time is unchanged. What is the first diagnostic action?: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "Connection churn can be compared with demand.",
           "explain": "The unchanged query time and disproportionate session churn point to client connection lifecycle. Check pool reuse and bounded limits, then trace one request through the pool.",
           "next": "pcdb012-b"
         }
@@ -122,13 +122,13 @@ Investigate application-side connection reuse and pool sizing first. Correlate s
         {
           "label": "Set bounded reuse in staging and compare session rate at the same request load",
           "verdict": "best",
-          "outcome": "Choose the next controlled test: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The staging test isolates the effect of connection reuse.",
           "explain": "Holding request load steady isolates the pool change. Compare open sessions, creation rate, latency, and errors before proposing production settings."
         },
         {
           "label": "Rewrite the slowest SQL statement first",
           "verdict": "avoid",
-          "outcome": "Choose the next controlled test: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The query rewrite leaves the connection pattern untested.",
           "explain": "The provided median query time is unchanged and no query regression is shown. Query tuning may be useful later, but it does not explain the jump in session creation."
         }
       ]

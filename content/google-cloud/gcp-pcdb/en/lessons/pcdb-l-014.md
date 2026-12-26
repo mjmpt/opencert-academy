@@ -103,14 +103,14 @@ The decision hinges on the transaction boundary, consistency requirement, geogra
         {
           "label": "Define the transaction invariant, placement needs, recovery target, and latency budget",
           "verdict": "best",
-          "outcome": "Booking conflicts appear during a regional outage. Traces show reservation and inventory writes must commit together, with callers in three regions. What should architecture document first?: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The team can evaluate consistency and availability against a defined booking rule.",
           "explain": "These facts establish whether distributed relational consistency and availability justify the added topology and cost. Use the invariant as the testable decision criterion.",
           "next": "pcdb014-b"
         },
         {
           "label": "Add read replicas to the current regional database",
           "verdict": "avoid",
-          "outcome": "Booking conflicts appear during a regional outage. Traces show reservation and inventory writes must commit together, with callers in three regions. What should architecture document first?: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "Extra read capacity leaves conflicting writes unresolved.",
           "explain": "Read replicas may distribute reads but do not establish atomicity for the two writes in the incident. First document the write transaction and consistency requirement."
         }
       ]
@@ -121,13 +121,13 @@ The decision hinges on the transaction boundary, consistency requirement, geogra
         {
           "label": "Choose the largest edition because global usage is forecast",
           "verdict": "avoid",
-          "outcome": "Select discriminating validation: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The larger configuration lacks evidence for the required failure behavior.",
           "explain": "A broad forecast does not establish capacity or edition fit. Size the candidate using measured workload and documented edition capabilities."
         },
         {
           "label": "Prototype the reservation transaction and failure cases against a candidate Spanner topology",
           "verdict": "best",
-          "outcome": "Select discriminating validation: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The reservation test measures correctness and latency during a failure.",
           "explain": "A representative transaction and failure test can measure correctness and latency under the actual placement requirement. Compare results and operating cost with the current design."
         }
       ]

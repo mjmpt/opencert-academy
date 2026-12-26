@@ -120,13 +120,13 @@ First verify private endpoint reachability and the workload network path, includ
         {
           "label": "Add broader SQL table privileges",
           "verdict": "avoid",
-          "outcome": "Cloud Run cannot reach a Cloud SQL private address after a route update. Cloud SQL Client is present and an SQL SELECT grant is documented. Which evidence comes first?: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "Additional SQL privileges leave network reachability unchanged.",
           "explain": "SQL privileges apply after a database session exists. Broadening them cannot resolve a connection timeout to the private endpoint."
         },
         {
           "label": "Inspect the workload network path and private endpoint reachability",
           "verdict": "best",
-          "outcome": "Cloud Run cannot reach a Cloud SQL private address after a route update. Cloud SQL Client is present and an SQL SELECT grant is documented. Which evidence comes first?: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The route change can be checked against the actual private connection path.",
           "explain": "The reported failure is before database authorization. Verify the route and connectivity path first; the two grants do not create network reachability.",
           "next": "pcdb017-b"
         }
@@ -138,13 +138,13 @@ First verify private endpoint reachability and the workload network path, includ
         {
           "label": "Replace the database user password",
           "verdict": "avoid",
-          "outcome": "Route works, proxy still rejects connection: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "Changing a database password leaves the proxy rejection unresolved.",
           "explain": "The proxy rejection occurs before SQL password validation in this path. Preserve the staged evidence and inspect connection IAM first."
         },
         {
           "label": "Check the runtime principal and Cloud SQL connection IAM binding for the target instance",
           "verdict": "best",
-          "outcome": "Route works, proxy still rejects connection: record the selected diagnostic and evidence in the change or incident record.",
+          "outcome": "The proxy authorization check now uses the workload identity.",
           "explain": "Once reachability is proven, the proxy authorization stage is the next boundary. Confirm the identity actually used by Cloud Run and its connection permission."
         }
       ]

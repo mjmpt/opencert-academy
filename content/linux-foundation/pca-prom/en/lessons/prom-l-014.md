@@ -122,7 +122,7 @@ Use an explicitly matching region family, for example `checkout_requests_total{e
         {
           "label": "Remove the environment matcher and use `{region=~\".*eu-west.*\"}` to catch all related series.",
           "verdict": "avoid",
-          "outcome": "Production boundary is preserved",
+          "outcome": "The query can now include nonproduction series",
           "explain": "This broad expression can include legacy or unrelated series and loses the stated production boundary."
         }
       ]
@@ -139,7 +139,7 @@ Use an explicitly matching region family, for example `checkout_requests_total{e
         {
           "label": "Add the empty matcher because absent environment labels mean production by default.",
           "verdict": "avoid",
-          "outcome": "Unsupported environment assumption rejected",
+          "outcome": "Series without an environment label can enter the result",
           "explain": "Absence does not establish production. Preserve the distinction until ownership and labeling are confirmed."
         }
       ]
