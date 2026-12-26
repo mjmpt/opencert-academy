@@ -30,8 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional health analytics company has twelve production projects created by individual engineers. An audit finds that two projects have broad Editor grants and an inherited policy is difficult to trace. The platform team needs a hierarchy that keeps ownership with the company, separates regulated workloads, and makes access review predictable.
+:::
 
 ## What you need to know
 
@@ -89,20 +90,28 @@ For IAM review, follow a principal from its direct project binding up through pa
 
 Keep a simple decision record with the policy owner, target folder, affected projects, test result, exception process, and review date. This reduces the chance that an emergency exception becomes a permanent undocumented rule. Make project creators use approved folders so new projects receive the intended baseline from the start.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting all projects in one folder.** This makes broad inheritance convenient but can combine workloads with different administrators or controls. Split at meaningful policy boundaries.
 - **Assuming a project-level IAM view is complete.** Parent grants can provide access. Inspect inherited policies and the hierarchy.
 - **Using IAM as a residency control.** IAM grants or denies principals access. Use the supported location constraint for creation restrictions and verify service-specific data handling separately.
 - **Expecting a new constraint to repair old resources.** Existing resources remain. Inventory and remediate them with service owners.
 - **Treating labels as guardrails.** Labels help identify resources but do not enforce policy inheritance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose organization, folder, or project scope based on the intended administrative boundary.
 - Trace inherited access from parent nodes before changing a project binding.
 - Distinguish IAM authorization from Organization Policy constraints.
 - Recognize that location constraints govern supported resource creation behavior, not every data processing or storage commitment.
+:::
+
+### Case review: Hierarchy review
+
+During a quarterly access review, a project-level IAM page shows no direct Editor binding for a contractor, yet the contractor can still edit resources. The project is under `analytics-prod`, which inherits a group grant from its parent folder. A second explanation is that the user has a direct role through another group, or that a service-specific permission is being mistaken for broad editing. Compare the effective policy and group membership before changing anything. The folder binding is the strongest lead because inheritance is expected in the resource tree, but confirm the principal and role at each ancestor. If the folder grant is broader than its stated purpose, narrow the grant at that parent or move the project only through an approved governance change. Removing a nonexistent project binding cannot fix inherited access. Record affected descendants and retest a representative user after the correction.
+
+:::predict The project page has no direct Editor binding, but a user can edit resources. What evidence should determine whether the folder grant is responsible?
+Inspect effective IAM and ancestor bindings for the principal and groups, then verify the exact granted role.
+:::
 
 ## Summary
 

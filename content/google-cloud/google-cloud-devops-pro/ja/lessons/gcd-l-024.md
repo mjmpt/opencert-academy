@@ -1,13 +1,44 @@
 ---
 exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-024
 title: エラーバジェットと消費速度アラートを運用に組み込む
+lang: ja
+level: Professional
+objective_ids:
+- gcd-3.1
 summary: ユーザー向けのSLIとSLOを、リリース判断と信頼性向上の取り組みに活用できるエラーバジェットポリシーに落とし込みます。
+audience: Cloud engineers and SREs preparing for the Professional Cloud DevOps Engineer exam.
+goal: Evaluate service objectives, budget consumption, and delivery risk using consistent measurement and explicit operating rules.
+topics:
+- gcd-3.1
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring
+  title: Concepts in service monitoring
+  checked: '2026-12-13'
+  expect:
+  - Request-based SLIs, where good service is measured by counting atomic units of service
+  - Windows-based SLIs, where good service is measured by counting the number of time periods
+  - rolling window-based compliance periods
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/ui/create-slo
+  title: Creating an SLO
+  checked: '2026-12-13'
+  expect:
+  - A rolling window is a sliding period
+  - compliance and remaining error budget are recomputed
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/alerting-on-budget-burn-rate
+  title: Alerting on your burn rate
+  checked: '2026-12-13'
+  expect:
+  - monitor how quickly a service consumes the error budget
+  - respond before an SLO is missed
+status: draft
+exam_version: Exam guide live November 23, 2026
 ---
 
-## シナリオ
+:::brief シナリオ
 あるオンライン旅行会社は、休暇キャンペーン中に高トラフィックとなる予約サービスを運営しています。月間可用性目標は範囲内に収まっていますが、最近のデプロイによって予約失敗が短時間に急増し、通常よりもはるかに速く予算を消費しました。リリースマネージャーは、ユーザーへの影響に早期に対応しつつ、小さな変動をすべてエンジニアリング作業全体の停止理由としないルールを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -56,22 +87,73 @@ SLOはエンジニアリングの取り組みに集中する助けにもなり�
 
 緩和後に、影響と原因を確認します。測定上の欠陥とサービス上の欠陥を分けます。リクエストが二重計上されていたり、ヘルスチェックが分母に含まれていたりした場合は、SLIの定義を透明性を保って修正し、データが裏付ける範囲に限って再計算します。指標が実際の予約失敗を捉えていた場合は、その結果を保持して原因に対処します。SLOまたはウィンドウを調整する場合は、比較が分かりやすいよう適用日を記録します。目的は判断を改善することであり、都合の悪い期間を消すことではありません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ユーザーの成功の代わりにインフラの健全性を使う。** 目標がリクエストまたはワークフローの結果を約束するなら、その結果を測定する。
 - **分母を曖昧なままにする。** 対象イベント、除外項目、測定境界を文書化する。
 - **暦期間とローリング期間を混同する。** 判断に合った期間を選び、予算が時間とともにどう変化するかを説明する。
 - **SLO未達まで対応を待つ。** 定義済みの対応ポリシーのもとで、消費速度アラートを早期警告として使う。
 - **すべての変更を一律に凍結する。** 一時停止する機能変更と、継続する信頼性向上または緩和作業を定める。
 - **ダッシュボードを整えるためにインシデント中にSLOを変更する。** 証拠を保持し、測定変更は別途見直す。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 明示されたユーザーの成果に合うリクエストベースまたはウィンドウベースのSLIを選ぶ。
 - 目標値と対象イベント数から、名目上のエラーバジェットを計算する。
 - SLO適合性、消費速度による警告、SLAの約束を区別する。
 - 予算の急速な消費が信頼性を脅かす場合に、運用上の対応を選ぶ。
 - 暦期間とローリング期間が適合性の解釈にどう影響するかを説明する。
+:::
+
+```oca-lab
+{
+  "id": "gcd-l-024-burn-branch",
+  "type": "branch",
+  "title": "予約バジェットの消費に対応する",
+  "prompt": "証拠に基づく最も安全な運用対応を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "予約エラーの10分間のウィンドウで、持続可能な速度の12倍のバジェットを消費し、新しいリビジョンが失敗の大半を占めています。最初の対応を導く証拠は何ですか？",
+      "choices": [
+        {
+          "label": "月間 SLO がしきい値を超えるまで対応を待つ。",
+          "verdict": "avoid",
+          "outcome": "早期警告を破棄",
+          "explain": "バーンレートは、全期間で未達となる前に持続不可能な消費を検出するためのものです。"
+        },
+        {
+          "label": "リビジョン単位のユーザー SLI を比較し、事前定義された急速消費の封じ込めポリシーを適用する。",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "ユーザー影響に基づく対応",
+          "explain": "正規化した消費速度とリビジョン別の内訳を照らし、アラートを顧客影響に結び付けます。期間とサンプルの状況を保持します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "以前のリビジョンは健全で、トラフィックを処理できます。リリースマネージャーは何をすべきですか？",
+      "choices": [
+        {
+          "label": "キャンペーントラフィックで合計値がノイジーになるため、バーンアラートを無効にする。",
+          "verdict": "avoid",
+          "outcome": "診断せずシグナルを削除",
+          "explain": "エラーバジェットで正規化し、リクエスト結果を調べます。アラート無効化はノイズを解決せず、早期警告を取り除きます。"
+        },
+        {
+          "label": "カナリアのトラフィックを減らすかロールバックし、ロールアウト再開前にエラーとレイテンシの回復を確認する。",
+          "verdict": "best",
+          "outcome": "公開範囲を縮小して検証",
+          "explain": "証拠に合った封じ込めです。回復確認により、サービスを復旧できなかった制御操作に頼ることを防ぎます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict 予約サービスは月間エラーバジェット内ですが、ロールアウト後の10分間で持続可能な速度の12倍のバジェットを消費し、予約失敗は新しいリビジョンに集中しています。月間 SLO の未達を待つべきですか？
+いいえ。バーンレートはバジェットの消費速度を示すため、短時間の高い消費率は月間目標に届く前でも対応可能です。リビジョン別のユーザー結果を比較し、定義済みの急速消費アラートポリシーを使ってロールアウトを封じ込めます。トラフィック急増で絶対的なエラー数が増えた可能性はありますが、正規化したバーンレートとリビジョンとの相関から、デプロイの影響と判断できます。対応を状況に見合う範囲に保ち、証拠を保持します。
+:::
 
 ## まとめ
 

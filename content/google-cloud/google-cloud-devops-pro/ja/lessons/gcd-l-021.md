@@ -1,13 +1,49 @@
 ---
 exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-021
 title: セキュアな Cloud Build パイプラインとデプロイの証跡
+lang: ja
+level: Professional
+objective_ids:
+- gcd-2.4
 summary: 限定的な権限の ID、イメージ分析、来歴、証明書、およびデプロイ時の強制によって Cloud Build パイプラインを保護します。
+audience: Cloud engineers and SREs preparing for the Professional Cloud DevOps Engineer exam.
+goal: Secure Cloud Build pipelines with narrow identities, image analysis, provenance, attestations, and deploy-time enforcement.
+topics:
+- gcd-2.4
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/build/docs/shared-responsibility
+  title: Cloud Build shared responsibility
+  checked: '2026-12-13'
+  expect:
+  - you, the customer, are responsible for security in how Cloud Build is used
+  - principle of least privilege
+- url: https://docs.cloud.google.com/artifact-analysis/docs/container-scanning-overview
+  title: Artifact Analysis container scanning overview
+  checked: '2026-12-13'
+  expect:
+  - Artifact Analysis supports vulnerability and malicious package scanning
+  - image vulnerabilities and image metadata
+- url: https://docs.cloud.google.com/binary-authorization/docs/overview
+  title: Binary Authorization overview
+  checked: '2026-12-13'
+  expect:
+  - deploy-time enforcer
+  - attestation
+- url: https://docs.cloud.google.com/build/docs/securing-builds/generate-validate-build-provenance
+  title: Generate and validate build provenance
+  checked: '2026-12-13'
+  expect:
+  - Build provenance is a collection of verifiable data about a build
+  - input source locations
+status: draft
+exam_version: Exam guide live November 23, 2026
 ---
 
-## シナリオ
+:::brief シナリオ
 ある地域小売業者は、Cloud Run でチェックアウト API を運用しています。リリース候補は単体テストに合格しましたが、セキュリティチームは、ビルド ID が本番環境の IAM を変更でき、リリースプロセスが変更可能なイメージタグをデプロイしていることを発見しました。プラットフォームグループは、ビルド権限を制限し、イメージの検出結果を評価し、本番環境でレビューに合格した正確なアーティファクトの証跡を検証するパイプラインを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -61,22 +97,26 @@ serviceAccount: 'projects/PROJECT/serviceAccounts/checkout-build@PROJECT.iam.gse
 
 両方のデプロイ経路をテストします。承認済みのダイジェストはデプロイされ、必須の証跡がないイメージは拒否されることを確認してください。ポリシーの変更、署名者のアクセス、デプロイの判断を監査します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **変更可能なタグを信頼する。** ダイジェストを解決して承認し、その同じダイジェストをデプロイします。
 - **スキャン完了を合格とみなす。** 結果を明文化されたポリシーに照らして評価します。保留中または利用できない結果は、クリーンな結果ではありません。
 - **ビルド ID に本番管理権限を与える。** ビルド権限とデプロイ権限を分け、必要な権限のみを付与します。
 - **来歴を承認だと思い込む。** デプロイで承認の証拠を必須にする場合は、ポリシーの判断と信頼できる証明書を追加します。
 - **署名者に制限のないビルド権限を与える。** 署名を保護し、署名を要求できるユーザーを制限します。
 - **否定テストを省略する。** 証明書がない、または無効な場合に、本番デプロイがブロックされることを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - デフォルトの権限が広すぎる場合は、専用のユーザー管理ビルド ID を選択します。
 - 脆弱性の検出結果、来歴、証明書、デプロイ時の強制を区別します。
 - イメージ ダイジェストによってスキャンと承認の証跡が不変のアーティファクトに紐付く理由を説明します。
 - ビルド、署名、デプロイの各ステージにおける最小権限の IAM 境界を選択します。
 - スキャンによってアーティファクトについて何を確認でき、何を確認できないかを評価します。
+:::
+
+:::predict スキャン記録にはチェックアウトリリースのダイジェスト sha256:7ac9 がある一方、本番リビジョンは可変タグを sha256:91bd に解決しています。ビルドログにはソースリビジョン 4f2c とテスト成功が記録されています。本番イメージはスキャンとテストの証拠でカバーされていますか？
+いいえ。ダイジェストが一致しないため、同じタグであってもデプロイされたバイト列はレビュー済みアーティファクトと異なります。デプロイを保留またはロールバックし、不変のダイジェストを解決して、そのダイジェストに対する来歴と必須の証明書を要求します。タグが安全な昇格後に移動しただけという説明も考えられますが、それでも証拠の連鎖は切れています。ビルド成功ログが示すのは以前のダイジェストであり、現在のものではありません。
+:::
 
 ## まとめ
 

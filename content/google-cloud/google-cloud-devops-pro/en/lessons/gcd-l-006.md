@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A customer support company runs an agent that drafts answers from internal knowledge. During weekday peaks, response latency rises and some requests spill into a less predictable capacity path. The reliability team needs to decide whether Provisioned Throughput (PT) fits, estimate demand from actual request shapes, and automate safe capacity reviews without assuming the reservation covers every agent dependency.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,29 @@ The automation can produce a dashboard and a change proposal when observed deman
 
 For a release that switches a model version, validate PT support and capacity assumptions for that exact version before deploying. An alias can move independently, while the supported path requires the specific version identifier. Test the fallback path too. If the agent sends dedicated-only traffic, excess requests may not take the same route as shared traffic. The chosen request mode must align with the reliability design and user expectations.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Sizing only from queries per minute.** Include input and output size, modality, and peak rate.
 - **Assuming PT covers grounding or agent tools.** Verify and monitor each dependency's quota separately.
 - **Using a model alias for a PT workflow.** Confirm the supported exact model version ID.
 - **Treating idle capacity as banked capacity.** Plan for the peak interval because unused throughput does not carry forward.
 - **Automating changes from a brief spike.** Use a measurement window, documented recommendation, approval, and post-change validation.
 - **Using average latency as the sole SLO signal.** Include tail latency, errors, spillover, and successful task completion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish PT capacity from request count and other service quotas.
 - Identify the model-specific inputs needed to estimate throughput.
 - Recognize that an agent's dependencies can limit reliability even when model capacity is available.
 - Use operational data and reviewed recommendations to guide automation.
+:::
+
+### Case review: SLO and capacity evidence
+
+A checkout service breaches its latency objective during a promotion. The request count is flat, CPU is below its alert threshold, and the error budget burn alert fires. The on-call team suspects a regional capacity shortage, while the release owner suspects a slow downstream dependency. Compare latency by route, region, and dependency, then align those charts with the rollout timestamp. Flat request count weakens a simple demand-spike explanation but does not rule out uneven traffic or saturation in a narrower resource. Low CPU also does not rule out connection pool exhaustion, storage latency, or dependency queuing. The error budget alert tells the team that reliability is being consumed faster than the objective allows; it does not identify a root cause. Pause further rollout if the change is implicated, preserve the current telemetry window, and compare the affected revision with the prior healthy one. Choose mitigation from the signal that distinguishes the competing causes, not from a single aggregate dashboard.
+
+:::predict Latency rises after promotion while request volume and aggregate CPU stay flat. Which evidence best separates a dependency regression from regional capacity pressure?
+Break down latency by route, region and dependency, aligned to the rollout, and compare the affected revision with the prior one.
+:::
 
 ## Summary
 

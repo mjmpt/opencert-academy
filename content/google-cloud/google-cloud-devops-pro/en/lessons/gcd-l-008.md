@@ -29,8 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A healthcare software team deploys a service to development, staging, and production. Developers currently run separate commands in each environment, and production sometimes receives a different image from the one tested in staging. The release manager wants an ordered promotion path, an approval boundary before production, and an audit trail that identifies the artifact used at every step.
+:::
 
 ## What you need to know
 
@@ -81,21 +82,29 @@ Before enabling the production sequence, test the pipeline with a noncritical se
 
 For an emergency rollback, identify the last successful release for that target and the consequences of redeploying it. Use the Cloud Deploy rollback operation rather than creating a new release from uncertain source. Then verify service indicators and document any data repair separately. A rollback restores application deployment state as supported by the target, but does not undo external actions such as messages already processed or records already transformed.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Rebuilding for every environment.** Promote the release that passed earlier stages.
 - **Treating approval as a health check.** Require evidence and inspect rollout telemetry.
 - **Mixing runtime types in one pipeline.** Split incompatible target progressions.
 - **Assuming rollback reverses data changes.** Plan backward compatibility and data recovery separately.
 - **Leaving approval implicit.** Set and test the production target's approval requirement.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how pipeline sequence, targets, releases, and rollouts relate.
 - Select Cloud Deploy for managed promotion across supported environments.
 - Identify the runtime consistency requirement within a pipeline.
 - Apply approval at a target boundary and distinguish it from IAM authorization.
 - Understand that rollback uses a previously successful release.
+:::
+
+### Case review: Cloud Deploy promotion
+
+A staging rollout succeeded, but production promotion remains blocked. The production target has an approval requirement, the release uses the same image digest, and the approver reports no pending request in their queue. One explanation is a missing rollout approval request; another is that the approver lacks permission to approve for this target. Inspect the rollout status and target configuration first, then verify the exact principal and approval permission. A pipeline sequence defines promotion order, while target configuration defines destination behavior. The release’s artifact identity being unchanged rules out a rebuild as the immediate cause, but it does not prove production readiness. Do not bypass approval by editing the target during an incident. If the approval request was never created, correct the promotion workflow. If it exists but is not actionable, route it to an authorized approver and retain the change ticket. Rollback remains a deployment action and does not reverse database or other external side effects.
+
+:::predict The production target requires approval, but no request appears for the authorized approver. What should be inspected first?
+Check rollout status and target approval configuration to determine whether the promotion created an approval request.
+:::
 
 ## Summary
 

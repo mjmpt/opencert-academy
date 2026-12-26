@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional online retailer has a checkout service backed by Cloud Run, Cloud SQL, and a payment API. After a release, support sees intermittent complaints, but the service dashboard shows only request counts and average latency. The on-call engineer needs one view that narrows the issue by region and revision without confusing a symptom with its cause.
+:::
 
 ## What you need to know
 
@@ -73,22 +74,26 @@ A useful review record includes the question answered by each widget, the source
 | Metrics Explorer | Exploring a metric or testing a chart idea | A temporary exploration is not automatically an operational dashboard |
 | Log panel | Seeing examples of events near a metric change | Logs may be sampled, delayed, or filtered differently from metrics |
 
-## Common pitfalls
+:::predict The release dashboard shows normal request volume but rising p95 latency; its single mean-latency chart is flat and the deployment event is outside the visible time range. Which dashboard correction best supports triage?
+Add a percentile latency view and a deployment event timeline, then align the time range and service filters so responders can compare the change window.
+:::
 
+:::warning Common pitfalls
 - Putting every available metric on one screen makes the important signal harder to find. Start from an incident decision and add only supporting evidence.
 - Showing an average alone can hide a small population of very slow requests. Pair it with a percentile or distribution view when tail behavior matters.
 - Comparing charts with different time windows can create a false causal story. Keep a shared range unless the exception is explicit.
 - Treating a managed dashboard as editable leads to wasted time. Copy the charts needed into a custom dashboard.
 - Using a dashboard as an alerting mechanism delays response. Configure an alerting policy for conditions that require notification.
 - Accepting AI-generated interpretation without checking source charts can turn correlation into a false diagnosis. Verify metric definitions and event timing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a custom dashboard when the task requires correlating signals across services or data types.
 - Distinguish managed service dashboards from team-maintained custom dashboards.
 - Choose charts, tables, logs, and time windows based on the operational question.
 - Use labels and grouping to expose affected regions or revisions while controlling clutter.
 - Validate an AI-assisted explanation against observed telemetry before acting.
+:::
 
 ## Summary
 

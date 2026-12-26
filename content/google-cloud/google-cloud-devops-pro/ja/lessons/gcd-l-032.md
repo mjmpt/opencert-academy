@@ -1,14 +1,51 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-032
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.2
+lang: ja
 title: 分散トレースを関連付け、診断証拠を保護する
 summary: 分散トレースを関連付け、診断証拠を保護する。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/logging/docs/routing/overview
+  title: Route log entries (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cloud Logging uses log sinks to route log entries
+  - Each log sink contains one inclusion filter
+- url: https://docs.cloud.google.com/logging/docs/buckets
+  title: Configure log buckets (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - between 1 day and 3650 days
+  - You can’t change the retention period of the _Required log bucket
+- url: https://docs.cloud.google.com/logging/docs/log-analytics
+  title: Analyze logs using Logs Explorer and Observability Analytics (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - use the Logs Explorer
+  - Observability Analytics
+- url: https://docs.cloud.google.com/trace/docs/trace-sampling
+  title: Trace sampling (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cloud Trace doesn’t support tail-based sampling
+  - sampling decisions must be made in the components that send data to Cloud Trace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売プラットフォームで、フロントエンド、在庫 API、決済サービスにまたがる断続的なチェックアウト遅延が発生しています。各サービスのログは個別に保存されており、運用チームは遅延が特定の依存関係で始まるのか、リクエスト全体で蓄積するのかを判断できません。チームにはトレースの関連付けと、機密性の高い診断データの露出を抑える保持設計が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -55,20 +92,70 @@ Cloud Trace はテールベース サンプリングをサポートしていま�
 
 プライバシー レビューでは、合成データを使用してスパン属性とログ ペイロードを確認します。チームはロールの割り当てにより、インシデント対応グループにトレースとログへのアクセスを付与します。監査証拠用のログバケットのルーティングと保持期間は個別に設定します。レビュー記録には、テレメトリーの担当者、データ分類、サンプリング ポリシー、アクセス経路を含めます。定期テストで、サンプル リクエストをトレースできることと、ポリシーで定められた期間にわたってログをクエリできることを確認します。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "gcd-032-trace-boundary",
+  "title": "checkout トレースの引き継ぎ",
+  "type": "branch",
+  "start": "node-1",
+  "nodes": {
+    "node-1": {
+      "prompt": "checkout の境界で、フロントエンドログにはトレース ID tr-7f2 があり、決済ログにはリクエストキー pay-91 があり、タイムアウトは 2.4 秒です。安全な相関確認手順を選んでください。",
+      "choices": [
+        {
+          "label": "決済スパンが現れるまで、全体のトレースサンプリング率を変更する。",
+          "verdict": "avoid",
+          "outcome": "サンプルが増えても、途切れたトレースのつながりは復旧しません。",
+          "explain": "サンプリングを変更しても欠落したトレースコンテキストは復元できません。境界の障害を解決せず、量だけが増える可能性があります。"
+        },
+        {
+          "label": "タイムスタンプ付きの境界ログを調べ、担当を決める前に tr-7f2 のトレースコンテキスト伝播を検証する。",
+          "verdict": "best",
+          "outcome": "決済要求でトレースコンテキストが維持されたかログから確認できます。",
+          "explain": "境界の証拠で伝播と相関を直接検証できます。サンプリングを増やしても欠落したコンテキストは修復されず、テレメトリー量が変わるだけです。",
+          "next": "node-2"
+        }
+      ]
+    },
+    "node-2": {
+      "prompt": "境界の記録では、同じ時刻に決済側が pay-91 を受信していますが、トレースコンテキストはありません。次にチームは何をすべきですか？",
+      "choices": [
+        {
+          "label": "顧客がタイムアウトを経験したため、決済インスタンス数を増やす。",
+          "verdict": "avoid",
+          "outcome": "インスタンスを追加しても失われたコンテキストは戻りません。",
+          "explain": "タイムアウトだけでは決済サービスの容量不足を示せません。"
+        },
+        {
+          "label": "checkout から決済へのクライアントで伝播を修正し、既知のリクエストが両サービスを通ることを検証する。",
+          "verdict": "best",
+          "outcome": "新しいテスト要求を両サービスにまたがって追跡できます。",
+          "explain": "相関した境界の記録からコンテキスト欠落が分かります。トレースで裏付けられていない容量変更を行う前に、計装経路を検証します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict 決済サービスでトレースが終わり、顧客リクエストはタイムアウトしました。フロントエンドのログにはトレース ID がありますが、決済ログでは別のリクエストフィールドが使われています。次にどの診断を行うべきですか？
+サービス境界のタイムスタンプ付きログを調べ、tr-7f2 のトレースコンテキスト伝播を確認します。その後、決済ログをトレース ID と関連付けてから、決済サービスが原因だと判断します。
+:::
+
+:::warning よくある落とし穴
 - **不完全なトレースを、依存先が呼び出されなかった証拠とみなす。** サンプリング、伝播、インストルメンテーションの対象範囲を確認します。
 - **Cloud Trace がテール サンプリングを提供していると思い込む。** 判断を遅らせる必要がある場合は、コレクター アーキテクチャを使用します。
 - **単一のトレースでサービス全体のパーセンタイルを推定する。** 集計分布には指標を使用し、事例にはトレースを使用します。
 - **サンプリングをマスキングとみなす。** テレメトリーがサービスの外部に出る前に、機密属性を削除します。
 - **中央へのルーティングで安全なアクセスが得られると思い込む。** 宛先とクエリ インターフェースで最小権限の IAM を適用します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - スパンと伝播されたコンテキストによって、サービス間の処理がどのように結び付くかを説明する。
 - ヘッドベース サンプリングとテールベース サンプリングを区別し、Cloud Trace の制限を特定する。
 - レイテンシの調査では、指標、ログ、トレース、合成チェックを組み合わせて使用する。
 - インストルメンテーションの選択、ルーティング、保持、IAM によって診断データを保護する。
+:::
 
 ## まとめ
 

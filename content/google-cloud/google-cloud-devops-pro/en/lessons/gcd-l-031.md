@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare SaaS operator has production projects in several folders. An audit requires centralized review of selected activity logs, while engineers need searchable application logs and a longer retention period for a defined evidence set. The current setup stores most entries in project-local buckets with inconsistent retention.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,24 @@ The compliance owner chooses a retention period based on the organization’s po
 
 Before disabling any route, the team checks `_Required`, `_Default`, custom sinks, and aggregated sinks along the hierarchy. It compares current filters and destinations with the audit requirement. A staged change in a non-production project verifies that the inclusion and exclusions behave as intended. Monitoring the sink error reports after deployment helps catch missing permissions or invalid destinations before a retention gap grows.
 
-## Common pitfalls
+:::predict The audit team sees a missing service event in its central bucket; the source project has the log, the sink filter excludes that resource type, and the bucket retention is already at its approved limit. Which evidence should you check first?
+Compare the sink inclusion filter and destination permissions with the source entry, then verify the required retention and query scope before changing routing.
+:::
 
+:::warning Common pitfalls
 - **Expecting a sink to copy old entries.** Sinks route new incoming entries; handle historical data separately.
 - **Assuming exclusions save write quota.** Exclusions apply after receipt by the Logging or Telemetry API.
 - **Disabling `_Default` without checking other routes.** Confirm which entries each sink receives and where they go.
 - **Using Logs Explorer for aggregation.** Use Observability Analytics for grouped or aggregate analysis.
 - **Setting organization-level retention as if it were project-level.** Check bucket scope and route to a project bucket if custom retention is required.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a log entry through source-level and aggregated sinks.
 - Distinguish required and default sinks and their change controls.
 - Select a destination and analysis interface based on query and retention needs.
 - Explain why sink creation and exclusions do not behave as historical backfill or write-quota controls.
+:::
 
 ## Summary
 

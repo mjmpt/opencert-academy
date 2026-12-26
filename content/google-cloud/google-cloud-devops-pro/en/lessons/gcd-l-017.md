@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payments company receives a change ticket after its checkout service latency rises during a release. The deployment reached production, but the ticket contains only a green pipeline badge and no evidence that customers experienced a healthy service. The release manager needs an audit trail that connects the deployed revision, verification result, and observed service behavior.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,74 @@ Before approving promotion, ask whether the tested artifact is the same artifact
 
 If a rollout shows healthy infrastructure but degraded business behavior, stop promotion. The right response is not to redefine success as a green deploy job. Identify the changed dependency or behavior, restore service according to the incident plan, and retain evidence for the follow-up. This makes audit evidence operationally useful rather than a checkbox collected after the change.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a green deployment as a healthy release.** Require checks and telemetry tied to user-visible behavior.
 - **Using a shallow smoke test.** Exercise the risky route without creating real customer side effects.
 - **Comparing mismatched time windows.** Align measurements with rollout times and note traffic changes.
 - **Discarding failed rollout data.** Retain revision, logs, and verification outcomes for investigation.
 - **Ignoring low sample counts.** Mark results inconclusive when the service had too little traffic.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate deployment completion from application verification.
 - Identify what Cloud Deploy verification uses to report success or failure.
 - Combine rollout records with production telemetry to support a defensible decision.
 - Preserve evidence when a rollout fails or is overridden.
+:::
+
+### Rollout audit
+
+A rollout is marked complete, but support reports intermittent checkout failures. The release manager initially trusts a successful verification job. The check confirms only its configured assertions. Comparing timestamps, target, and traffic shows errors began after the new revision received traffic. Another possible cause is a database outage; database health remains stable, while application errors reference a newly changed response field. A targeted request through the new revision reproduces the defect. The team pauses promotion and follows its approved recovery path while preserving evidence. Verification is useful when it names behavior, input, expected result, timeout, and failure action. A smoke check that only confirms process response can miss a transaction defect. Confirm the check hit the new revision rather than an older path. Align metrics with rollout events and include baseline and post-change intervals. Long rolling aggregates may conceal a short incident; low request counts can make rates noisy. Record pipeline, rollout, target, artifact or revision, check result, metric interval, and decision. A green check and a real regression can both be true when the check has narrower coverage than the customer path. Review coverage before treating telemetry disagreement as a dashboard fault.
+
+:::predict Verification exits successfully, but checkout errors rise on the new revision and a targeted request reproduces a response-field defect. What is the release decision?
+Stop promotion and use the approved recovery path while retaining evidence. The passing check did not cover the failing customer behavior.
+:::
+
+```oca-lab
+{
+  "id": "gcd-devops-017-rollout-evidence",
+  "type": "branch",
+  "title": "Decide from rollout verification evidence",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Verification succeeds, but checkout errors rise on the new revision and a targeted request reproduces a defect. What is the release action?",
+      "choices": [
+        {
+          "label": "Pause promotion and follow the approved recovery path while retaining evidence.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Customer impact is contained.",
+          "explain": "The reproduced customer path outweighs a passing check that did not cover it."
+        },
+        {
+          "label": "Promote because the check returned success.",
+          "verdict": "avoid",
+          "outcome": "The known regression reaches more traffic.",
+          "explain": "A successful exit proves configured assertions passed, not uncovered behavior."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The prior revision is healthy and recovery is ready. What should the record preserve?",
+      "choices": [
+        {
+          "label": "Link rollout, target, artifact or revision, check, metric interval, and decision.",
+          "verdict": "best",
+          "outcome": "The decision is reconstructable.",
+          "explain": "Identifiers and timestamps connect the signal to the exact change and response."
+        },
+        {
+          "label": "Keep only the green verification badge.",
+          "verdict": "avoid",
+          "outcome": "The evidence has no scope or cause.",
+          "explain": "A badge omits tested behavior, target, metric window, revision, and recovery reason."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

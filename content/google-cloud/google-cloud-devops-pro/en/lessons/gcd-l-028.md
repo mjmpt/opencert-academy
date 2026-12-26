@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A claims processing service experiences higher failure rates after a release. Cloud Deploy shows the production rollout completed, while the incident dashboard shows failures in a newly activated code path. The release manager must return to a known-good release, ensure traffic has actually recovered, and preserve a safe route forward for the next deployment.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,25 @@ After stability returns, keep the faulty release and its telemetry for analysis.
 The team should preserve the rollback evidence while the incident is active. Capture the release identifier, rollout state, target, traffic distribution, and relevant metric window. This allows responders to distinguish a rollback effect from a simultaneous dependency recovery. Keep access narrowly scoped, since incident records can include customer identifiers or operational details. Link the record to the approved change and follow the organization’s retention rules.
 
 A rehearsed rollback also identifies hidden prerequisites. The team can use a nonproduction target to verify that the release remains available, the pipeline identity has permission, and alerting recognizes the restored version. Rehearsal should test the decision path and verification steps, not only the CLI syntax. Record how long each step takes and whether the intended operator can perform it under the team’s access controls. Update the runbook when a release process or schema policy changes.
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming rollback reverses data.** Check writes and schema changes, and use an approved compensation plan where needed.
 - **Selecting the wrong target or release.** Verify environment and successful history before execution.
 - **Declaring recovery from rollout status alone.** Confirm user-facing SLIs and a real transaction.
 - **Scaling a defective version.** Establish correctness before adding capacity.
 - **Skipping the post-incident action.** Convert findings into owned changes with measurable outcomes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a managed delivery rollback creates a rollout from a prior release.
 - Verify target, release, state compatibility, and post-deploy health.
 - Separate rollback from traffic shifting and capacity expansion.
 - Recognize data and dependency conditions that a code rollback will not undo.
 - Use incident evidence to improve release controls and recovery time.
+:::
+
+:::predict Cloud Deploy marks a rollout complete, but the new production release has more payment timeouts than usual and the prior release remains available. Does the completion status establish that the rollout is healthy?
+No. Completion describes rollout progression, not application health. Use the service indicators and release-specific evidence, then roll back to the known-good release through the deployment process and verify traffic actually returns and timeouts fall. A transient dependency slowdown is plausible, so compare dependency telemetry and unaffected revisions; the concentration on the new release still supports containment while investigating. Record the rollback and retain the failed release for diagnosis.
+:::
 
 ## Summary
 

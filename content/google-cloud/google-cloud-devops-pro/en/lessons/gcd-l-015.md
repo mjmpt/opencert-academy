@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company deploys a container service from a developer’s workstation after each release. The process depends on undocumented commands and sometimes uses a different source revision than the one reviewed. The platform team wants repository events to start consistent builds, run checks before packaging, and clearly separate validation from production deployment.
+:::
 
 ## What you need to know
 
@@ -82,22 +82,30 @@ For production, the release trigger requires approval. Before approving, the rel
 
 The operations team then monitors trigger history and build results. If a trigger does not fire, they inspect the repository connection, branch or tag conditions, path filters, and region settings. If image upload fails, they check repository existence and the service account’s permissions. Diagnosis follows the boundary that failed rather than granting broader project access as a first response.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using one trigger for both validation and production deployment.** Separate event conditions and permissions by risk.
 - **Assuming the build configuration chooses when it runs.** Trigger rules select the event; configuration defines build steps.
 - **Publishing to a cross-project repository without granting Writer.** Grant the build identity access in the repository project.
 - **Promoting a mutable tag without recording the tested artifact.** Track a digest or other immutable reference.
 - **Treating approval as a test result.** Require checks before the human authorization step.
 - **Filtering paths without testing overlaps.** Verify that included and ignored patterns produce the intended events.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match repository, Pub/Sub, or webhook events to the delivery requirement.
 - Distinguish trigger conditions from build steps and build identity.
 - Configure a pipeline that validates source before publishing artifacts.
 - Diagnose Artifact Registry permission failures using the build service account boundary.
 - Apply approval gates to release execution while keeping validation automated.
+:::
+
+### Trigger investigation
+
+A team expects a build after merging a change but sees no Cloud Build record. The build file is suspected, yet a build configuration cannot explain an event that never started a build. Trigger history shows a successful event from the configured release branch; the missing merge updated the default branch. A broken repository connection is another possible cause, but successful delivery history makes a general outage unlikely. The team confirms the intended branch policy with the repository owner, reviews the trigger filter, and tests a low-risk commit. The resulting build identifies the expected source revision. If an event appears and a step fails, then inspect build steps, substitutions, permissions, and logs. Triggers express explicit event and branch selection; they do not infer what “release branch” means. Narrow filters can omit intended changes, while broad filters may run delivery work on unreviewed changes. Test an event that should match and one that should not. Once a build starts, keep steps understandable and record commit, trigger, configuration file, and artifact reference. A successful trigger that produces an untraceable output still leaves a delivery gap. Distinguish no build, failed step, and failed publication in incident notes.
+
+:::predict Trigger history shows that a release-branch test starts a build, but a merge to the default branch creates no build. What should be corrected first?
+Review and correct the trigger event or branch filter to match the approved repository workflow. The build configuration is not the first suspect because no build started.
+:::
 
 ## Summary
 

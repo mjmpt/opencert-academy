@@ -1,14 +1,46 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-005
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.2
+lang: ja
 title: 管理対象の Terraform デプロイを運用する
 summary: Infrastructure Manager のデプロイ、リビジョン、入力値、プレビューを使用して、Google Cloud インフラストラクチャの変更を制御します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/infrastructure-manager/docs/overview
+  title: Infrastructure Manager overview
+  checked: '2026-12-13'
+  expect:
+  - preview planned changes before applying them
+  - For each revision, Infra Manager stores the following
+  - ephemeral Cloud Build environment
+- url: https://docs.cloud.google.com/infrastructure-manager/docs/infra-manager-terraform
+  title: Terraform and Infrastructure Manager
+  checked: '2026-12-13'
+  expect:
+  - You can specify the version of Terraform
+  - Don't include personally identifiable or sensitive information
+- url: https://docs.cloud.google.com/infrastructure-manager/docs/preview-deployment-update?hl=en
+  title: Preview an update to a deployment
+  checked: '2026-12-17'
+  expect:
+  - a preview runs the Terraform plan command without applying the configuration
+  - --git-source-repo
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社は、開発、品質保証、本番用に Google Cloud プロジェクトを分けています。エンジニアは Terraform をローカルで管理していますが、入力値の指定漏れにより、本番デプロイで誤ったネットワークが使用されました。プラットフォームチームは、プレビュー、リビジョン、監査可能な実行経路を備えた、管理対象のデプロイ記録を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -58,20 +90,28 @@ gcloud infra-manager previews create projects/PROJECT_ID/locations/us-central1/p
 
 運用引き継ぎには、デプロイ名とロケーション、ソースリビジョン、入力セットの識別子、プレビュー結果、承認記録、実行 ID、適用後のリビジョン、デプロイ後の確認項目を含めます。機密値を引き継ぎ資料に埋め込まないでください。この記録は監査に役立ち、オンコール担当者がプレビューの失敗と部分的に完了した適用を区別するために必要な情報を提供します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Infra Manager をアプリケーションのロールアウト調整に使う。** インフラストラクチャのライフサイクルと、アプリケーションのトラフィックおよび健全性の管理を分けてください。
 - **マネージド実行環境が永続的だと想定する。** Cloud Build 環境は一時的なものとして扱い、ドキュメントに記載された実行機能を使ってください。
 - **検証していない本番用入力値を別の環境で再利用する。** プレビューと適用の前に、プロジェクト、リージョン、ポリシーの境界を確認してください。
 - **変更される可能性があるソース参照先のプレビューを承認する。** 適用する構成がレビュー済みの内容と一致するように、ソースリビジョンを固定してください。
 - **再試行を適用が完全に成功した証拠とみなす。** ログ、デプロイのステータス、状態、実際のサービスの健全性を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Infra Manager が Terraform 構成を実行し、リビジョンを追跡する方法を説明する。
 - マネージドなインフラストラクチャ実行が Google Cloud のデプロイワークフローに適している状況を判断する。
 - プレビュー結果をレビューと承認判断の材料として使う。
 - インフラストラクチャリソースの管理とアプリケーションデリバリーを区別する。
+:::
+
+### ケースレビュー: Infrastructure Manager の更新
+
+Infrastructure Manager のデプロイプレビューは成功しましたが、その後の更新はリソース変更前に失敗しました。プレビューでは想定した Terraform 構成と固定されたプロバイダーを使っていたため、当初レビュー担当者は一時的なサービス障害を疑いました。しかし操作記録には、デプロイ実行環境が入力バケット内の参照オブジェクトを読み取れなかったとあります。リソース計画の形式不備や、宛先プロジェクトの権限不足も別の候補です。段階を分けてください。プレビューは Terraform plan を検証しますが、実行には入力や API への実行時アクセスも必要です。デプロイ ID、バケット内の正確なオブジェクトパス、アクセス範囲を確認し、更新操作の状態を調べます。失敗した読み取りを特定する前に、プロジェクト全体の権限を広げないでください。権限に問題がなければ、プレビューと更新の間にオブジェクトの世代番号やパスが変わっていないか確認します。デプロイ記録を保存し、入力が安定してから再実行します。プレビュー成功は plan に関する証拠であり、実行時の依存関係すべてが動作する証明ではありません。
+
+:::predict プレビューは完了しましたが、更新操作では宣言済みの入力オブジェクトの読み取りが拒否されています。再試行前にどの証拠を確認しますか？
+デプロイ ID、正確なオブジェクトパス、そのオブジェクトへのアクセスを確認し、参照先の世代が変わっていないか調べます。
+:::
 
 ## まとめ
 

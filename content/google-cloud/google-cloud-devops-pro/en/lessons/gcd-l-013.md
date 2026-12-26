@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial software team has developers working from unmanaged laptops with different compiler versions and locally stored credentials. A production audit also found that workstation setup steps vary between teams. The platform group needs consistent development environments, controlled network placement, and a way to update the baseline without treating developer workstations as production runtimes.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,30 @@ When a base image update is ready, the platform team updates the configuration a
 
 For an AI-assisted code change, configure only the MCP server needed for the development task. Review its documentation and permissions. Test it using a non-production account and a repository without credentials. Developers inspect generated code and run the same tests and review process as for manually written code. Deployment credentials remain in the delivery pipeline, outside the workstation session.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Confusing Workstations clusters with GKE clusters.** They are separate resources with different purposes. Design network placement using the Workstations cluster model.
 - **Assuming the whole workstation persists.** Runtime VMs are ephemeral. Confirm which home-directory data is retained.
 - **Expecting configuration edits to change a live session immediately.** Changes apply after restart. Plan a clear restart process.
 - **Giving every developer configuration-admin access.** Separate platform ownership from individual workstation access.
 - **Treating an MCP server as harmless editor metadata.** It can run with user permissions. Review code, identity, and allowed operations.
 - **Placing development workstations on production networks by convenience.** Approve explicit paths and restrict access to the minimum needed services.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish clusters, configurations, workstations, and persistent home storage.
 - Select Cloud Workstations when teams need managed, repeatable development environments.
 - Recognize that configuration changes take effect when workstations restart.
 - Apply IAM and network boundaries to developer environments.
 - Treat Gemini Code Assist and MCP integrations as governed tools with reviewed permissions.
+:::
+
+### Workstation network diagnosis
+
+One developer workstation cannot fetch dependencies while peers can. The shared workstation configuration is suspected, but comparison shows the failing instance is attached to a different cluster and restricted subnet. DNS resolves, yet a fresh connection times out at the egress boundary. A stale package cache is another plausible explanation because existing dependencies still work. Testing a new dependency rules that out as the primary cause: only uncached downloads fail. The team checks the approved route and egress policy with the network owner, then corrects the intended attachment rather than weakening network restrictions for every workstation. A configuration is a reusable template; an individual workstation also depends on its cluster and network. Capture configuration revision, cluster, region, network attachment, creation time, endpoint, and error category. Do not copy credentials into the ticket. Compare a clean session on a working peer. If the defect follows a template revision across clusters, inspect the baseline. If it follows one cluster, investigate connectivity. Reproducible tools do not imply identical connectivity when environments attach to different surrounding infrastructure. Verify a fresh download after the correction, not only a cached build.
+
+:::predict One workstation fails only on uncached downloads; DNS works, egress times out, and a peer on another cluster succeeds. What is the strongest next step?
+Treat cluster egress as the leading cause. Confirm the approved route and policy with the network owner, then test a fresh download after correcting the intended path.
+:::
 
 ## Summary
 

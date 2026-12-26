@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription platform deploys a new checkout revision before a large renewal window. Error reports increase in one region, but the prior revision remains healthy and the data schema is backward compatible. The incident commander needs to reduce exposure, protect remaining capacity, and decide whether a traffic shift or a full rollback is the safest next action.
+:::
 
 ## What you need to know
 
@@ -76,21 +76,72 @@ After containment, compare the candidate's logs, traces, and dependency calls wi
 The operator should also preserve a before-and-after view of routing. Record the traffic percentages and revision identifiers before acting, then confirm the resulting configuration after the change. If an automated controller or a second operator can update traffic, coordinate ownership to avoid a race. A route change that is immediately overwritten creates confusion during the incident and may send more users to the suspect revision. The incident log should show each adjustment and its observed effect.
 
 When the incident spans regions, compare regional health before moving traffic. A healthy application revision may still depend on a regional database, cache, or endpoint that is failing. Cross-region routing can increase latency or cause stale reads. The safest target is the one whose full request path is healthy, not merely the one with a green container health check. Set an expiry or review time for temporary routing changes so the emergency configuration is revisited after recovery.
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Promoting by elapsed time alone.** Require healthy metrics and adequate sample size at each stage.
 - **Treating a traffic split as capacity.** Verify instance and dependency headroom for every serving revision.
 - **Changing traffic and configuration simultaneously.** Make one controlled adjustment and observe its effect.
 - **Using aggregate metrics only.** Break results down by revision, route, region, and customer cohort where useful.
 - **Deleting the candidate immediately.** Preserve evidence and keep it available for controlled diagnosis when safe.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a traffic action that limits exposure while preserving a healthy path.
 - Distinguish a capacity problem from a correctness problem.
 - Define evidence and guardrails for canary progression.
 - Account for per-revision limits and downstream capacity during splits.
 - Confirm compatibility before routing back to an older version.
+:::
+
+```oca-lab
+{
+  "id": "gcd-l-027-canary-branch",
+  "type": "branch",
+  "title": "Contain a failing canary",
+  "prompt": "Choose the safest evidence-led operational response.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Across 2,100 requests, canary failures are 4.8% versus 0.4% on the prior revision, with database errors concentrated on the canary. What is the safest immediate step?",
+      "choices": [
+        {
+          "label": "Shift traffic back toward the known-good revision while retaining the canary for investigation.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Customer exposure reduced",
+          "explain": "The revision comparison and error class provide actionable evidence. Preserve logs and avoid deleting diagnostic context."
+        },
+        {
+          "label": "Increase canary traffic to gather a larger sample before changing exposure.",
+          "verdict": "avoid",
+          "outcome": "Known failure amplified",
+          "explain": "The existing sample and error gap are already material. More exposure raises user harm without being needed to justify containment."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Traffic has shifted back. Which check establishes whether containment worked?",
+      "choices": [
+        {
+          "label": "Close the incident because the traffic command returned success.",
+          "verdict": "avoid",
+          "outcome": "Control action mistaken for outcome",
+          "explain": "Routing success does not prove requests recovered or that the canary stopped receiving traffic."
+        },
+        {
+          "label": "Compare user-facing errors and latency by revision, confirm traffic share, and check database error volume.",
+          "verdict": "best",
+          "outcome": "Recovery measured",
+          "explain": "A completed traffic command is not proof of recovery. Validate both routing state and the original symptom."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A Cloud Run canary has 4.8% failed requests against 0.4% on the previous revision over 2,100 requests; database errors are concentrated on the canary, and the schema remains backward compatible. Should the incident commander move traffic back to the known-good revision?
+Yes. The sample is meaningful, the failure gap is material, and the errors correlate with the canary while the prior revision can serve the compatible schema. Reduce canary traffic or roll back, then verify user-facing error and latency metrics recover. A regional network issue is a competing explanation, but the healthy previous revision and canary-specific database errors make rollback the lower-risk containment action. Preserve logs and revision details.
+:::
 
 ## Summary
 

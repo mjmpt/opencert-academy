@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticket review at a regional ticketing company finds that its order API has predictable weekday peaks, a nightly quiet period, and frequent cold-start complaints after long idle windows. The service owner wants to reduce latency without paying for a permanently oversized fleet. The team must connect lifecycle signals to capacity settings and define how it will know whether the change helped.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,25 @@ For a GKE workload, the team can use a HorizontalPodAutoscaler (HPA) for replica
 
 A useful review packet includes a graph of the SLI, the saturation signal, the workload configuration, the tested load profile, and the downstream limit. It states the expected direction of change and a threshold that triggers reversal. For example, the team might stop a trial if database connection use crosses its approved ceiling or the error ratio rises above the SLO guardrail. After the change, compare equal time windows and similar traffic conditions. Do not claim success from a lower average latency if the worst user requests or errors became worse.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a minimum as guaranteed uptime capacity.** It is a best-effort warm target. Keep health checks and redundancy appropriate to the service.
 - **Increasing the maximum without checking dependencies.** More instances can amplify database or API pressure. Validate downstream limits first.
 - **Using CPU as the only signal.** Include concurrency, queue age, latency, errors, and dependency saturation where relevant.
 - **Confusing Pod and node scaling.** HPA changes workload replicas. Cluster autoscaling addresses node pools in Standard clusters.
 - **Leaving test revision tags active.** Review tags and revision-level minimums after experiments to avoid unintended active capacity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish warm minimum capacity from a maximum safety bound.
 - Select scaling signals that represent the actual bottleneck.
 - Explain why autoscaling does not remove the need to test quotas and dependencies.
 - Separate GKE Pod replica scaling from cluster node scaling.
 - Use observed service outcomes to feed the next capacity decision.
+:::
+
+:::predict After a Cloud Run minimum-instance change, p95 latency improves at morning peak but cost rises overnight; request volume is unchanged and cold-start complaints fall. Should the owner revert immediately based only on the cost increase?
+No. Compare the full service objective, cold-start frequency, instance utilization, and cost over representative peak and idle periods. The cost rise is real, but the improved latency and reduced cold starts are also measured outcomes. Confirm whether the selected minimum is needed for the agreed response target, then tune it against a documented cost and latency tradeoff. A coincident traffic explanation is weakened by unchanged request volume.
+:::
 
 ## Summary
 

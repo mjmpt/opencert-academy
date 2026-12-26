@@ -38,8 +38,9 @@ status: draft
 exam_version: Exam guide live November 23, 2026
 ---
 
-## Scenario
+:::brief Scenario
 An online travel company has a booking service with high traffic during holiday campaigns. Its monthly availability target remains within bounds, but a recent deployment caused a short burst of failed reservations and consumed budget much faster than normal. The release manager needs a rule that responds to user impact early without treating every small fluctuation as a reason to stop all engineering work.
+:::
 
 ## What you need to know
 
@@ -88,22 +89,73 @@ The rules should name an owner and escalation path. A policy that says “stop r
 
 After mitigation, review the impact and causes. Separate measurement defects from service defects. If requests were double-counted or health checks entered the denominator, correct the SLI definition transparently and recalculate only where the data supports it. If the indicator captured real failed bookings, preserve that result and address the cause. Record any SLO or window adjustment with an effective date so comparisons remain understandable. The purpose is to improve decisions, not to erase an uncomfortable period.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Choosing infrastructure health as a proxy for user success.** Measure the request or workflow outcome when that is what the objective promises.
 - **Leaving the denominator vague.** Document eligible events, exclusions, and measurement boundary.
 - **Confusing calendar and rolling periods.** Select the period that matches the decision and explain how budget changes over time.
 - **Waiting for an SLO miss before acting.** Use burn-rate alerts as early warning under a defined response policy.
 - **Freezing every change indiscriminately.** Define which feature changes pause and which reliability or mitigation work continues.
 - **Changing the SLO during an incident to clear the dashboard.** Preserve evidence and review measurement changes separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a request-based or windows-based SLI that matches a stated user outcome.
 - Calculate the nominal error budget from a target and eligible-event count.
 - Distinguish SLO compliance from burn-rate warning and from an SLA commitment.
 - Choose an operational response when rapid budget consumption threatens reliability.
 - Explain how calendar and rolling compliance periods affect interpretation.
+:::
+
+```oca-lab
+{
+  "id": "gcd-l-024-burn-branch",
+  "type": "branch",
+  "title": "Respond to booking budget burn",
+  "prompt": "Choose the safest evidence-led operational response.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A 10-minute booking error window burns budget twelve times faster than sustainable, and the new revision owns most failures. What evidence should guide the first response?",
+      "choices": [
+        {
+          "label": "Wait for the monthly SLO to cross its threshold before acting.",
+          "verdict": "avoid",
+          "outcome": "Early warning discarded",
+          "explain": "Burn rate is intended to expose unsustainable consumption before the full window fails."
+        },
+        {
+          "label": "Compare revision-level user SLIs and apply the predefined fast-burn containment policy.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "User impact drives response",
+          "explain": "The normalized burn and revision split connect the alert to customer impact. Preserve the window and sample context."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The prior revision is healthy and can serve traffic. What should the release manager do?",
+      "choices": [
+        {
+          "label": "Disable the burn alert because campaign traffic creates noisy totals.",
+          "verdict": "avoid",
+          "outcome": "Signal removed without diagnosis",
+          "explain": "Normalize by the error budget and inspect request outcomes; disabling the alert removes early warning rather than resolving noise."
+        },
+        {
+          "label": "Reduce or roll back the canary, then confirm errors and latency recover before resuming rollout.",
+          "verdict": "best",
+          "outcome": "Exposure reduced and verified",
+          "explain": "Containment matches the evidence. A recovery check prevents relying on a control action that did not restore service."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A booking service stays within its monthly error budget, but a 10-minute window after rollout consumes budget at twelve times the sustainable rate and reservation failures cluster on the new revision. Should the team wait for the monthly SLO to fail?
+No. Burn rate expresses how quickly the budget is being consumed, so the short high-rate window is actionable before the monthly objective is breached. Compare revision-level user outcomes and use the defined fast-burn alert policy to contain the rollout. A traffic spike could explain more absolute errors, but the normalized budget burn and revision correlation resolve that uncertainty toward deployment impact. Keep the response proportional and preserve evidence.
+:::
 
 ## Summary
 

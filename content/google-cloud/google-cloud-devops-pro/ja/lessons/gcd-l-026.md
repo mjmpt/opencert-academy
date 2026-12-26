@@ -1,14 +1,47 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-026
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.2
+lang: ja
 title: 自動スケーリングと継続的なサービス改善
 summary: 自動スケーリングと継続的なサービス改善。証拠に基づき、変更範囲を限定し、測定したフィードバックを通じて運用管理を適用します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler
+  title: Horizontal Pod autoscaling
+  checked: '2026-12-13'
+  expect:
+  - Horizontal Pod autoscaling doesn’t change the number of nodes
+  - custom metrics
+  - external metrics
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/horizontal-pod-autoscaling
+  title: Configuring horizontal Pod autoscaling
+  checked: '2026-12-13'
+  expect:
+  - automatically scale workload replicas
+  - custom and external metrics
+- url: https://docs.cloud.google.com/run/docs/about-instance-autoscaling
+  title: About instance autoscaling in Cloud Run services
+  checked: '2026-12-13'
+  expect:
+  - Cloud Run autoscaling adjusts the number of container instances
+  - custom CPU and concurrency targets
+  - maximum instances limit is a limit for each revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア処理チームは、GKE 上で画像メタデータ API を運用しています。朝のインポートでは負荷が急増しますが、通常のトラフィックでも、Pod がサードパーティのメタデータエンドポイントからの応答を待つため、サービスの処理が遅くなります。オンコールチームは、自動スケーリングのシグナルを選び、サービスの安定性を保ち、各インシデントをより良い容量モデルにつなげる必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -71,20 +104,24 @@ spec:
 
 ライフサイクル計画には、計画的な廃止も含まれます。ワークロードの削除やスケーリングポリシーの変更の前に、所有者、呼び出し元、データフロー、ダッシュボード、アラート、ロールバック手順を特定します。最近トラフィックがないサービスでも、定期ジョブや緊急用ルートに使われている場合があります。観測した使用状況と依存関係マップを使って、ライフサイクルの判断を確認します。廃止する場合は日付を伝え、利用者が移行したことを検証し、サービスが不要になった後でのみ、古い権限とアラートを削除します。これにより、コスト最適化が気付かれない障害につながることを防げます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ボトルネックではなく、都合のよいメトリクスでスケーリングする。** メトリクスをレイテンシ、キューの経過時間、依存先の動作と照らして検証します。
 - **HPA がノードを作成すると考える。** Pending の Pod とノードプール容量を別々のシグナルとして追跡します。
 - **メトリクスの利用可能性を無視する。** カスタムメトリクスや外部メトリクスに依存する前に、現在値とアダプターを確認します。
 - **上限を設けない。** クォータと依存先の処理能力に基づいて安全な上限を設定します。
 - **一度の負荷テスト成功を予測として扱う。** リクエスト構成や依存先が変わったら、モデルを見直します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - CPU、カスタム、外部メトリクスをワークロードの動作に合わせて選ぶ。
 - アプリケーションのレプリカスケーリングとインフラストラクチャの容量スケーリングを区別する。
 - 自動スケーリングを制約するスケジューリング、クォータ、依存先の制限を特定する。
 - インシデント後の測定値を使ってスケーリングモデルを見直す。
+:::
+
+:::predict GKE の CPU 使用率は目標未満ですが、サードパーティのメタデータエンドポイントが遅くなるたびにキューの経過時間とリクエストレイテンシが上昇します。Pod は CPU バウンドではなく、レプリカ数は設定済みの上限です。レプリカを増やすため CPU 目標を下げるべきですか？
+いいえ。CPU目標を下げても、設定済みのレプリカ上限や遅い依存先は解決しません。依存先のレイテンシ、キューの経過時間、Pod の需要指標、スケーリングと上限設定を確認します。依存先の容量とクォータを確認し、承認された変更として上限を調整するか、依存先の遅延に対する適切な緩和策を検討します。CPU不足という説明は観測結果と合いません。依存先との時間的な相関が強い根拠です。
+:::
 
 ## まとめ
 

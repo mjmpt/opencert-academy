@@ -1,13 +1,43 @@
 ---
 exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-023
 title: コンテナダイジェストにセキュリティ証拠を紐付ける
+lang: ja
+level: Professional
+objective_ids:
+- gcd-2.4
 summary: スキャン結果、ビルドの来歴、デプロイの証明書を変更不可能なイメージダイジェストに紐付け、必要な証拠を強制します。
+audience: Cloud engineers and SREs preparing for the Professional Cloud DevOps Engineer exam.
+goal: Design a release gate that can distinguish a scanned artifact from an artifact authorized for deployment.
+topics:
+- gcd-2.4
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/artifact-analysis/docs/container-scanning-overview
+  title: Artifact Analysis container scanning overview
+  checked: '2026-12-13'
+  expect:
+  - images are scanned only once, based on the image's digest
+  - prevent container images with known security issues from running
+- url: https://docs.cloud.google.com/binary-authorization/docs/overview
+  title: Binary Authorization overview
+  checked: '2026-12-13'
+  expect:
+  - the attestation is a record that contains the registry path and digest of the image
+  - Binary Authorization checks the policy and enforces any rule it finds
+- url: https://docs.cloud.google.com/build/docs/securing-builds/generate-validate-build-provenance
+  title: Generate and validate build provenance
+  checked: '2026-12-13'
+  expect:
+  - Build provenance is a collection of verifiable data about a build
+  - input source locations
+status: draft
+exam_version: Exam guide live November 23, 2026
 ---
 
-## シナリオ
+:::brief シナリオ
 医療ソフトウェアチームが、スキャナーで重大な問題が検出されなかったことを確認した後、コンテナをテスト環境から本番環境に昇格させます。リリースエンジニアは、スキャン完了後に付け替えられたタグをデプロイで使用していることに気付きます。チームには、レビュー中に同じイメージを追跡する証拠と、必要な証拠が欠けている場合にイメージを拒否する制御が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -61,21 +91,25 @@ us-central1-docker.pkg.dev/acme-prod/apps/checkout@sha256:4d8c...e91a
 
 ビルドの成功がスキャンの成功を意味するとも、スキャンの成功がデプロイの承認を意味するとも考えないでください。各ステージにはそれぞれ独自の出力と失敗条件があります。遅延やステージの失敗を通知し、実際の検出結果、データ不足、ポリシー設定のどれがリリースをブロックしているかを運用担当者が把握できるようにします。チェックは取得済みのダイジェストに対してのみ再実行してください。再ビルドするとアーティファクトが変わり、新しい証拠が必要になります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **スキャン後に変更可能なタグをデプロイする。** スキャンからデプロイまでダイジェストを引き継ぎ、証明書のダイジェストと照合します。
 - **検出結果がないことを安全の証明とみなす。** スキャンが完了していることを確認し、対象範囲とポリシーのしきい値を理解します。
 - **来歴を承認として使う。** 来歴はビルドを記述します。リリースを許可するには、別の信頼された判断が必要です。
 - **チェック完了前に署名する。** 必要な証拠をすべて評価するステージだけが署名できるよう制限します。
 - **ビルド自身に強制適用ポリシーを編集させる。** ポリシー管理をビルド ID とデプロイ ID から分離します。
 - **再ビルド後に証拠を再利用する。** ソースリビジョンが変わっていないように見える場合でも、新しいダイジェストの証拠を要求します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 脆弱性の検出結果、ビルドの来歴、証明書、デプロイポリシーを区別します。
 - スキャン、署名、デプロイを通じてダイジェストでアーティファクトを追跡します。
 - デプロイ時にリリース条件を強制する制御を選択します。
 - スキャン保留中やダイジェスト不一致では、証拠要件を満たせない理由を特定します。
+:::
+
+:::predict スキャン済みコンテナのダイジェストに重大な検出結果はありませんが、来歴には想定外のソースリポジトリと、本番 IAM 管理権限を持つビルド ID が記録されています。スキャンがクリーンなら昇格を承認できますか？
+いいえ。脆弱性スキャンが対象とするのは、サポート対象の既知のパッケージ検出結果であり、ソースの真正性やビルド権限ではありません。ソースの不一致と過剰なビルド権限は、それぞれ独立した昇格保留の理由です。ソースリビジョンとビルド来歴を検証し、ビルド ID の権限を絞り込んだうえで、管理された署名者にレビュー済みダイジェストの証明書を作成させます。スキャナーに問題が見つからなかったという説明では、誰がイメージをビルドしたかは解決しません。
+:::
 
 ## まとめ
 

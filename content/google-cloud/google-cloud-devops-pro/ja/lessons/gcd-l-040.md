@@ -1,14 +1,58 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-040
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.2
+lang: ja
 title: 本番環境でのトークン消費量を測定し、削減する
 summary: モデルのトークン使用量を正しく割り当て、繰り返されるコンテキストを減らし、品質やレイテンシのトレードオフを見えなくすることなく、キャッシュまたは非同期推論を選択します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-observability
+  title: Monitor model usage and token metrics
+  checked: '2026-12-13'
+  expect:
+  - If you chart input tokens or compute a prompt cache hit rate for a model that uses prompt caching
+  - The way input is counted affects only metrics
+- url: https://docs.cloud.google.com/gemini/platform/models/capabilities/get-token-count
+  title: Use the Count Tokens API
+  checked: '2026-12-13'
+  expect:
+  - Token counts for multimodal inputs (images, video, audio) are an estimation
+  - The accurate usage for billing is only available after execution within the response's usage_metadata
+- url: https://docs.cloud.google.com/gemini/platform/models/capabilities/context-caching
+  title: Context caching overview
+  checked: '2026-12-13'
+  expect:
+  - Context caching helps reduce the cost and latency of requests to Gemini that contain repeated content
+  - Explicit caching offers more control and ensures a discount on input tokens that reference an existing context cache
+  - There are also storage costs based on how long caches are stored
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/batch-inference
+  title: Batch inference with Gemini
+  checked: '2026-12-13'
+  expect:
+  - Batch jobs are processed asynchronously and are not designed for real-time applications
+  - Optimize for Cost
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options
+  title: Consumption options
+  checked: '2026-12-13'
+  expect:
+  - Reduce prompt size
+  - Limit output tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるプロダクトチームは、Gemini モデルを使ったサポートアシスタントを運用しています。エンジニアがポリシープロンプトを長くし、会話履歴全体を含め、ツールの使用を有効にした後、請求額が増加しました。プロジェクトダッシュボードでは入力トークンの推移は横ばいですが、キャッシュトークンの指標は上昇し、あるモデルの出力が大幅に長くなっています。財務部門は予測を求めていますが、サービスオーナーは回答品質と応答時間を目標内に保つ必要があります。プロンプトやトラフィック経路を変更する前に、チームはトークンレポートの意味を理解する必要があります。
+:::
 
 ## 理解しておくべきこと
 
@@ -58,22 +102,26 @@ summary: モデルのトークン使用量を正しく割り当て、繰り返�
 
 最後に、オーナーはリクエストの増加、観測されたトークン分布、キャッシュヒットの想定、再試行率を使って翌月の使用量を予測します。最近の平均だけでなく、需要の高いシナリオも予測に含めます。展開後に実際の使用量を照合します。解決済みケースあたりのトークン使用量が減っても、再試行やサポートへのエスカレーションが増えた場合、チームはプロンプト変更を元に戻すか調整します。これにより、FinOps の意思決定を有用な成果に結び付けます。
 
-## よくある落とし穴
+:::predict Gemini ダッシュボードでは入力トークンは横ばいですが、キャッシュ読み取りトークンと出力トークンが増えています。モデル指標の定義では入力にキャッシュ読み取りが含まれ、レスポンスの使用量メタデータでも出力の長期化が確認されます。財務部門は何を計上すべきですか？
+実際の消費量にはレスポンスの使用量メタデータと請求エクスポートを使います。文書化された指標の意味に従い、キャッシュ読み取りを二重加算せず、出力増加は別途調査します。
+:::
 
+:::warning よくある落とし穴
 - **トークンの推定値を最終的な請求対象数として扱う。** 実際のリクエスト消費量には、レスポンスの使用量メタデータを使用します。
 - **モデルの意味を確認せずにキャッシュトークンを入力に加える。** 一部の指標にはすでに含まれているため、二重計上になります。
 - **回答を評価せずにプロンプトの長さだけを最適化する。** 代表的なタスクで品質、安全性、再試行、レイテンシを比較します。
 - **再利用と有効期間を計算せずにコンテンツをキャッシュする。** キャッシュの作成、保存期間、予想されるヒット数を含めます。
 - **テナント固有の情報を共通キャッシュで共有する。** キャッシュ済みコンテキストにも、元データと同じアクセス境界を適用します。
 - **コスト削減を目的にインタラクティブな作業をバッチへ移す。** そのタスクが非同期完了の目標を満たせることを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 推定トークン数と実際のレスポンス使用量メタデータを区別する。
 - モデル固有の意味に従って、入力、出力、キャッシュトークンの指標を解釈する。
 - 適切なワークロードに対して、プロンプト削減、コンテキストキャッシュ、モデル選択、バッチ推論を選ぶ。
 - タスク量、使用量の分布、キャッシュの動作、再試行からトークン消費量を予測する。
 - 品質、安全性、レイテンシ、成功した作業の指標を使ってトークン最適化を検証する。
+:::
 
 ## まとめ
 

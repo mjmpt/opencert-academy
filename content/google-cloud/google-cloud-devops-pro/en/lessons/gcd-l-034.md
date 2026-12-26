@@ -31,8 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A subscription platform’s checkout team receives repeated pages for brief CPU spikes on application instances. Most spikes resolve without customer impact, while a sustained increase in failed payments is sometimes discovered from customer reports. The team must replace noisy host-only alerts with policies that identify service impact, reach the right responders, and provide context for diagnosis.
+:::
 
 ## What you need to know
 
@@ -70,22 +71,72 @@ After the first week, review alert history. Count repeated openings that produce
 | Metric absence | Expected time series stops reporting | Check service, agent, or telemetry pipeline |
 | Forecasted value | A metric is predicted to cross a threshold | Plan capacity or intervene before impact |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcd-034-alert-action",
+  "title": "latency alert review",
+  "type": "branch",
+  "start": "node-1",
+  "nodes": {
+    "node-1": {
+      "prompt": "The alert fires on a 20-second CPU spike while latency and errors remain within objectives. Select the most useful policy review.",
+      "choices": [
+        {
+          "label": "Check whether CPU alone has a defined response, then use a sustained condition tied to capacity risk or user impact.",
+          "verdict": "best",
+          "outcome": "The page now corresponds to a documented response.",
+          "explain": "A signal should trigger a documented action and duration. Removing delivery hides future actionable incidents.",
+          "next": "node-2"
+        },
+        {
+          "label": "Remove all notification channels so the on-call stops receiving pages.",
+          "verdict": "avoid",
+          "outcome": "A prolonged outage could go unreported.",
+          "explain": "Removing notification delivery hides a sustained incident instead of improving its signal."
+        }
+      ]
+    },
+    "node-2": {
+      "prompt": "After tuning, p95 latency breaches its objective for seven minutes and error rate rises in the same service. What response path fits?",
+      "choices": [
+        {
+          "label": "Keep the alert informational because CPU returned to normal.",
+          "verdict": "avoid",
+          "outcome": "Users still experience failures without an active response.",
+          "explain": "CPU recovery does not clear a continuing breach of the service target."
+        },
+        {
+          "label": "Route the sustained user-impact alert to the owning on-call with the service runbook attached.",
+          "verdict": "best",
+          "outcome": "The owner receives the latency and error evidence.",
+          "explain": "The measured latency and errors establish sustained user impact even after CPU recovers; route to the owner who can act."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict An alert fires on a brief CPU spike, but user latency and error rate remain within their service objectives; the condition has no sustained duration and pages the on-call every time. What should the owner change?
+Tie the condition to a user-relevant symptom or documented capacity action, set an appropriate duration, and route it to a notification channel with a clear response.
+:::
+
+:::warning Common pitfalls
 - Paging on CPU alone can create noise without user impact. Use it as diagnostic or capacity evidence unless it directly represents a response need.
 - Setting a threshold without reviewing historical data guesses at normal behavior. Test the condition across normal and incident periods.
 - Filtering only by an old revision can silently miss a newly deployed revision. Review filters during release changes.
 - Forgetting notification channels creates an alert that nobody sees. Validate both the policy condition and delivery route.
 - Treating a metric’s absence as a good value misses collection failures. Use a suitable absence condition where reporting is expected.
 - Creating multiple near-identical policies fragments ownership and duplicates pages. Consolidate only after checking whether conditions and responders truly match.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the metric, aggregation, threshold, and retest window that match the operational risk.
 - Choose between metric threshold, log based, absence, and forecast conditions.
 - Route notifications to the responsible group and provide actionable documentation.
 - Distinguish a supporting metric from a user-impact signal.
 - Evaluate alert history to reduce noise without hiding real failures.
+:::
 
 ## Summary
 

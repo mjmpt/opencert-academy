@@ -1,14 +1,51 @@
 ---
-exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-031
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.2
+lang: ja
 title: インシデント対応と監査に利用するログをルーティング、分析、保持する
 summary: インシデント対応と監査に利用するログをルーティング、分析、保持する。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/logging/docs/routing/overview
+  title: Route log entries (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cloud Logging uses log sinks to route log entries
+  - Each log sink contains one inclusion filter
+- url: https://docs.cloud.google.com/logging/docs/buckets
+  title: Configure log buckets (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - between 1 day and 3650 days
+  - You can’t change the retention period of the _Required log bucket
+- url: https://docs.cloud.google.com/logging/docs/log-analytics
+  title: Analyze logs using Logs Explorer and Observability Analytics (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - use the Logs Explorer
+  - Observability Analytics
+- url: https://docs.cloud.google.com/trace/docs/trace-sampling
+  title: Trace sampling (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cloud Trace doesn’t support tail-based sampling
+  - sampling decisions must be made in the components that send data to Cloud Trace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療系SaaS事業者は、複数のフォルダに本番環境のプロジェクトを持っています。監査では、選択したアクティビティログを一元的に確認する必要があります。一方、エンジニアは検索可能なアプリケーションログと、定義済みの証拠セットをより長期間保持することを必要としています。現在の構成では、ほとんどのログエントリがプロジェクトごとのバケットに保存され、保持期間も統一されていません。
+:::
 
 ## 知っておくべきこと
 
@@ -54,20 +91,24 @@ Logs Explorer は、トラブルシューティングと調査向けに設計さ
 
 ルートを無効にする前に、チームは階層内の `_Required`、`_Default`、カスタムシンク、集約シンクを確認します。現在のフィルタと宛先を監査要件と照合します。本番以外のプロジェクトで段階的に変更し、包含フィルタと除外フィルタが意図どおりに動作することを検証します。デプロイ後にシンクのエラーレポートを監視すると、権限不足や無効な宛先を、保持に欠落が広がる前に検出できます。
 
-## よくある落とし穴
+:::predict 監査チームは中央バケットでサービスイベントが見つからないことに気づきました。ソースプロジェクトにはログがありますが、シンクのフィルタがそのリソース種別を除外しており、バケットの保持期間は承認済みの上限に達しています。最初にどの証拠を確認すべきですか？
+ソースエントリとシンクの包含フィルタおよび宛先の権限を照合し、ルーティングを変更する前に必要な保持期間とクエリ範囲を確認します。
+:::
 
+:::warning よくある落とし穴
 - **シンクが古いエントリをコピーすると期待する。** シンクは新たに受信したエントリをルーティングします。過去のデータは別途処理してください。
 - **除外によって書き込みクォータを節約できると思い込む。** 除外は Logging API または Telemetry API が受信した後に適用されます。
 - **他のルートを確認せずに `_Default` を無効にする。** 各シンクがどのエントリを受信し、どこに送るのか確認してください。
 - **Logs Explorer で集計しようとする。** グループ化または集計分析には Observability Analytics を使用してください。
 - **組織レベルの保持期間をプロジェクトレベルと同じように設定する。** バケットのスコープを確認し、カスタム保持期間が必要ならプロジェクトバケットにルーティングしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ソースレベルのシンクと集約シンクを通じてログエントリを追跡する。
 - 必須シンクとデフォルトシンク、およびそれぞれの変更制御を区別する。
 - クエリと保持期間のニーズに基づいて、宛先と分析インターフェースを選ぶ。
 - シンクの作成と除外が、過去データの取り込みや書き込みクォータの制御として機能しない理由を説明する。
+:::
 
 ## まとめ
 

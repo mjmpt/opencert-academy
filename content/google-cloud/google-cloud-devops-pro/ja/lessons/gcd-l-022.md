@@ -1,13 +1,43 @@
 ---
 exam: google-cloud-devops-pro
-lang: ja
 id: gcd-l-022
 title: SLI、SLO、SLA、エラーバジェット
+lang: ja
+level: Professional
+objective_ids:
+- gcd-3.1
 summary: ユーザーに関係するSLIとSLOを定義し、SLAとの違いを明確にして、エラーバジェットをデリバリーリスクの判断に活用します。
+audience: Cloud engineers and SREs preparing for the Professional Cloud DevOps Engineer exam.
+goal: Define user-relevant SLIs and SLOs, distinguish SLAs, and use error budgets to guide delivery risk.
+topics:
+- gcd-3.1
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring
+  title: Concepts in service monitoring
+  checked: '2026-12-13'
+  expect:
+  - 'Service-level indicator (SLI): a measurement of performance.'
+  - An SLO is a target value for an SLI
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/ui/create-slo
+  title: Creating an SLO
+  checked: '2026-12-13'
+  expect:
+  - The SLOs encapsulate your performance goals
+  - rolling window
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring/alerting-on-budget-burn-rate
+  title: Alerting on your burn rate
+  checked: '2026-12-13'
+  expect:
+  - how quickly the error budget is consumed
+  - before an SLO is missed
+status: draft
+exam_version: Exam guide live November 23, 2026
 ---
 
-## シナリオ
+:::brief シナリオ
 給与計算プラットフォームには、直近30日間の稼働率を99.9%とする目標があります。障害率が高かった月の後にインフラ変更が予定されていますが、顧客との契約ではこれより低い稼働率が認められています。プロダクトリーダーは、チームが変更をリリースすべきか、リリースを一時停止すべきか、目標を変更すべきかを尋ねています。SREチームは、ユーザーに関係する指標、測定可能な目標、残りのエラーバジェットに基づいて判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -49,22 +79,52 @@ SLOはユーザーにとって意味があり、運用上達成可能である�
 
 SLI、目標、期間、残りのバジェット、バーンレート、変更判断、フォローアップ担当者を記録します。未達が繰り返される場合は、調査とシステム改善が必要です。報告を緑色にするために目標を引き下げても、信頼性は向上しません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **インフラ指標をユーザーの成功の代用にする。** SLIがユーザーの気付く結果を追跡していることを確認します。
 - **インシデント中に分母を変える。** 対象イベントのルールを一定に保ち、承認された変更があれば説明します。
 - **SLOとSLAを混同する。** 外部のコミットメントには契約を確認し、運用管理にはSLOを使います。
 - **バジェットを固定された分数として扱う。** SLI、目標、トラフィック、適合期間から計算します。
 - **バジェットが少ないときにすべての変更を凍結する。** 機能開発と信頼性の緩和策を区別するリスクポリシーを定義します。
 - **目標を100%に設定する。** 100%のSLOではエラーバジェットがなくなり、合理的な変更判断ができなくなる場合があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ユーザー要件に合うリクエストベースまたはウィンドウベースのSLI測定方法を選ぶ。
 - SLOを定義するSLI、目標、適合期間を特定する。
 - 対象イベント数と目標パーセンテージから単純なエラーバジェットを計算する。
 - 内部の信頼性目標と外部の契約上のコミットメントを区別する。
 - 緩和策やロールバックを含め、バジェットとバーンレートのシグナルを変更判断に適用する。
+:::
+
+```oca-lab
+{
+  "id": "gcd-l-022-budget-branch",
+  "type": "branch",
+  "title": "給与計算の信頼性を守る",
+  "prompt": "証拠に基づく最も安全な運用対応を選択してください。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "給与計算の SLI は30日目標を満たしていますが、直近のリクエスト失敗は送信時に集中しています。インフラ変更を承認する前に、SRE は何をすべきですか？",
+      "choices": [
+        {"label": "SLI の定義と直近のリクエスト単位の失敗を調べ、現在のバジェット消費を評価する間は変更を保留する。", "next": "second", "verdict": "best", "outcome": "現在の影響を評価", "explain": "集計期間が長いと、新たに集中している障害が隠れる場合があります。変更リスクを加える前に、分母、ユーザーワークフロー、消費速度を確認します。"},
+        {"label": "ローリング月間値が目標を上回っているため、変更を進める。", "verdict": "avoid", "outcome": "直近の失敗を無視", "explain": "集計値が合格していても、現在の健全性が証明されたことにはなりません。送信経路ではすでにユーザー影響が出ています。"}
+      ]
+    },
+    "second": {
+      "prompt": "リクエスト SLI で急速なバジェット消費が確認され、候補の変更は復旧に必要ありません。次に何をしますか？",
+      "choices": [
+        {"label": "変更を延期し、サービスを安定状態に戻す。合意済みの指標とバジェットポリシーが支持した後にのみ再開する。", "verdict": "best", "outcome": "変更リスクを封じ込め", "explain": "目標と測定を維持したままユーザーを保護できます。復旧後にサービスオーナーと再評価します。"},
+        {"label": "失敗している送信経路を除外するよう、対象リクエストを再定義する。", "verdict": "avoid", "outcome": "測定がユーザーの実態を失う", "explain": "失敗を隠すために分母を変えると指標が損なわれ、給与計算の送信も復旧しません。"}
+      ]
+    }
+  }
+}
+```
+
+:::predict 給与計算の稼働率 SLI はローリング期間で 99.94% ですが、直近40分では従業員の送信の18%が失敗し、ヘルスチェックは正常です。月間 SLI を、予定された変更が安全である証拠として扱うべきですか？
+いいえ。SLIはより長い期間で集計されており、現在に集中した障害を隠している可能性があります。判断する前に、リクエストベースの指標、対象リクエストの分母、影響を受けたワークフローを検証します。プロセスチェックが正常という情報もありますが、従業員の送信成功を示さないため、より弱いシグナルです。直近の消費速度を調査してサービスの信頼性を回復する間、リスクのある変更を一時停止します。
+:::
 
 ## まとめ
 

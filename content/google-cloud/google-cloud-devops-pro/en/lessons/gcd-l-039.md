@@ -47,9 +47,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A support agent begins taking longer to answer after a new knowledge connector and tool were enabled. The monthly application dashboard still shows a healthy average response time, but customers report pauses and occasional duplicate actions. The on-call team must determine whether the delay comes from model calls, tool calls, or the agent runtime, and check whether any diagnostic data contains customer prompts.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,72 @@ During the investigation, the engineer confirms that standard traces contain ope
 
 A short operational dashboard presents traffic, p95 latency, error rate, model and tool latency, calls per request, and runtime utilization. Alerts use the aggregate metrics with a defined evaluation window. The runbook says to move from the alert to a trace, then to correlated logs and the owning dependency. It also documents that telemetry export and sampling can delay or omit individual traces, so responders verify coverage before using an absent trace as evidence.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcd-039-agent-tool-latency",
+  "title": "agent search regression",
+  "type": "branch",
+  "start": "node-1",
+  "nodes": {
+    "node-1": {
+      "prompt": "Agent request volume is stable, p95 is higher after a search connector change, and traces show repeated search spans. Which investigation is best?",
+      "choices": [
+        {
+          "label": "Enable prompt and response content capture for every agent request.",
+          "verdict": "avoid",
+          "outcome": "The investigation collects unnecessary message content.",
+          "explain": "Broad content capture is unnecessary for this operational comparison and expands sensitive data exposure."
+        },
+        {
+          "label": "Compare search span duration and empty-result logs by connector version using request IDs.",
+          "verdict": "best",
+          "outcome": "The team can locate delays by connector without collecting message text.",
+          "explain": "Operational spans and logs can test the connector hypothesis while preserving the existing content-capture boundary.",
+          "next": "node-2"
+        }
+      ]
+    },
+    "node-2": {
+      "prompt": "The new connector version returns empty results that trigger retries; model spans are unchanged. What should the owner do?",
+      "choices": [
+        {
+          "label": "Correct retry handling or connector behavior in a test deployment and compare calls per request, latency, and quality.",
+          "verdict": "best",
+          "outcome": "The test shows whether fewer tool retries shorten the request.",
+          "explain": "Repeated tool spans explain the added time while unchanged model spans weaken the capacity hypothesis. Validate the connector fix against quality too."
+        },
+        {
+          "label": "Increase model capacity because the whole agent response is slower.",
+          "verdict": "avoid",
+          "outcome": "Search calls still repeat after the capacity change.",
+          "explain": "Additional model capacity does not change the connector's retry behavior."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Agent p95 latency increased after a search tool change; request count is steady, traces show repeated search spans, and prompt content capture is disabled. What evidence should guide the first fix?
+Compare tool-call count, tool latency, empty-result logs, and version timing using request IDs; keep prompt capture disabled unless a separate data review authorizes it.
+:::
+
+:::warning Common pitfalls
 - **Treating a single average as agent performance.** Compare percentiles, failures, and work performed per request.
 - **Increasing model or runtime capacity before locating the delay.** Use traces to distinguish inference, tools, and application code.
 - **Assuming built-in metrics include all framework telemetry.** Verify the current runtime and SDK configuration.
 - **Treating a missing trace as proof that no slow request occurred.** Consider sampling, export delay, scope, and instrumentation.
 - **Capturing prompts by default for troubleshooting.** Review the separate content-capture controls and data handling before enabling them.
 - **Using operational health as a proxy for response quality.** Monitor supported evaluation measures separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Combine metrics, traces, and logs to isolate the source of agent latency or failure.
 - Distinguish model, tool, runtime, and end-to-end performance indicators.
 - Verify telemetry prerequisites and interpret gaps caused by sampling or export delay.
 - Separate operational metadata from sensitive prompt and response capture.
 - Validate an optimization with comparable traffic, latency, errors, and quality measures.
+:::
 
 ## Summary
 

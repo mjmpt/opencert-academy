@@ -30,8 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A logistics company operates a customer API on Cloud Run, a processing service on GKE, and a reporting workload on an on-premises Kubernetes cluster attached to its Google Cloud fleet. A single release must pass the same checks and retain a consistent artifact identity. The existing pipeline has separate scripts owned by three teams, each with a different image tag and deployment credential.
+:::
 
 ## What you need to know
 
@@ -74,21 +75,54 @@ The release manager uses the same approval criteria across environments where po
 
 During a failure, locate the exact boundary: source trigger, build step, artifact publication, release creation, target rollout, or application health. Each boundary has a different owner and evidence source. A build success does not prove deployment success, and a rollout success does not prove business correctness. Use telemetry and end-to-end checks after rollout. If rollback is needed, identify whether the target supports restoring a previous release and whether the data layer remains compatible.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Building once per cloud target.** This can produce different artifacts from the same commit.
 - **Assuming a successful build proves rollout health.** Verify deployment and service telemetry separately.
 - **Treating private networking as authorization.** Grant and audit IAM independently.
 - **Expecting native support for every cloud.** Confirm target support or define a custom integration contract.
 - **Sharing production credentials with tests.** Separate identities and restrict permissions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design a CI-to-CD handoff around an immutable artifact.
 - Choose private pools when builds require private network resources.
 - Recognize supported Cloud Deploy destinations and the role of custom targets.
 - Separate network connectivity, artifact access, and deployment IAM.
 - Identify the correct pipeline boundary when a hybrid deployment fails.
+:::
+
+### Case review: Hybrid delivery boundary
+
+A Cloud Deploy rollout to an attached cluster is marked failed, while the same release completed on Cloud Run. Both targets reference the same image digest. The attached cluster status is healthy, and the build log confirms image publication. Competing explanations include registry reachability from the cluster, deployment identity authorization, or a target-specific manifest problem. Inspect the rollout’s target events and the cluster-side status before rebuilding. A common digest reduces the likelihood of an artifact-content difference, but target-specific configuration can still be wrong. If events show image pull timeouts, validate the cluster path to Artifact Registry and its credentials. If the API rejects a resource, compare the rendered manifest with the attached cluster’s supported configuration. A healthy cluster membership signal does not prove that the workload rollout succeeded. Keep the Cloud Run result and attached-cluster result distinct in the release record so a partial deployment is not reported as full success.
+
+:::predict Cloud Run succeeds with the release digest, but the attached-cluster rollout reports image pull timeout. What is the next focused check?
+Validate registry reachability and image-pull authorization from the attached cluster path.
+:::
+
+```oca-lab
+{
+  "id": "gcd-devops-009-attached-rollout-branch",
+  "type": "branch",
+  "title": "Triage an attached cluster rollout",
+  "start": "rollout",
+  "nodes": {
+    "rollout": {
+      "prompt": "Cloud Run succeeded with digest sha256:7ab3, while the attached-cluster rollout using the same digest reports image pull timeout. Cluster membership is healthy. What should you check?",
+      "choices": [
+        {"label": "Check the attached cluster's registry route and image-pull authorization for that repository.", "next": "evidence", "verdict": "best", "outcome": "The failure is investigated at the target-specific artifact access boundary.", "explain": "The digest is shared and the event is an image pull timeout. Cluster membership health does not prove registry access from the workload nodes."},
+        {"label": "Rebuild the image and promote the new tag to both targets.", "verdict": "avoid", "outcome": "A rebuild changes artifact identity without addressing the reported timeout.", "explain": "Cloud Run already consumed the referenced digest. First determine whether the attached target can reach and authenticate to the registry."}
+      ]
+    },
+    "evidence": {
+      "prompt": "The cluster can reach the registry, but its pull identity receives a denied response for the image repository. What is the focused correction?",
+      "choices": [
+        {"label": "Grant the workload's image-pull identity the required repository read access, then retry the same digest.", "verdict": "best", "outcome": "Authorization is corrected at the identified repository boundary.", "explain": "Reachability is established and the registry returns denial. A scoped repository permission tests the remaining cause while preserving artifact identity."},
+        {"label": "Grant cluster-wide administrator access to the deployment identity.", "verdict": "avoid", "outcome": "The remedy exceeds the demonstrated repository access need.", "explain": "A denied image read calls for repository access, not broad cluster administration. Keep deployment and workload permissions separate."}
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

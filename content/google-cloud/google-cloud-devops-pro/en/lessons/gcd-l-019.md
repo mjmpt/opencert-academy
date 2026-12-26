@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company rotates a database credential after an access review finds the same password in several deployment files. The team must remove the exposed value, grant production only the access it needs, and avoid restarting every service against an untested credential at once. The platform engineer designs a versioned rollout with a reversible recovery step.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,41 @@ Plan for peak secret access during restarts and autoscaling. A fleet restart can
 ### Keep the audit trail useful
 Record which secret resource and version a release used, but do not record its payload. Link the deployment to the change request and rotation event. Review access logs and IAM bindings periodically. For an incident, identify whether exposure came from source control, build output, overbroad access, or a compromised runtime. Rotate every copy or dependent integration that might still trust the old value.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting the value in CI variables or source files without need.** Prefer a managed secret reference and authorized runtime access.
 - **Using `latest` for a production rollout without a staged plan.** Pin the version so it can be validated and rolled back.
 - **Assuming a rotation notification changes the external system.** Ensure a subscriber performs and verifies the actual rotation.
 - **Deleting the old version immediately.** Disable it first, observe for lingering consumers, then destroy after confirmation.
 - **Granting project-wide access to every service.** Scope access and separate environment identities.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish secret resources from immutable secret versions.
 - Choose version pinning when production requires controlled rollout and rollback.
 - Explain why rotation includes external systems and consumer deployment.
 - Apply least privilege to runtime secret access and preserve audit evidence.
+:::
+
+### Rotation rollout diagnosis
+
+A team creates Secret Manager version 42 and deploys a revision pinned to it. Most instances connect, but a few report authentication failures. The team tests the new credential through an approved path and confirms it works. Inventory shows the affected instances still use a revision pinned to version 41. Another theory is denied access to version 42, but access records show successful reads by those instances. Stale consumers explain the evidence. Finish the rollout, verify every active revision and connection, then disable the old version and observe through the recovery window before destruction. Secret payloads are immutable, so rotation coordinates external credential change, new version creation, deployment, adoption evidence, and retirement. A schedule or notification prompts work but does not itself rotate a database password. Different delivery methods have different refresh behavior; a successful read does not prove a running process or connection pool adopted the value. Record resource and version references, revisions, access decisions, and event times, never payloads. Scope each runtime identity to its intended secret. In triage, separate denied access, invalid credentials, stale processes, and external database policy using their own evidence. Deleting a source file does not invalidate a credential already copied elsewhere. Keep a rollback path until consumers are proven current.
+
+:::predict Version 42 authenticates in a test and affected instances read it, but inventory shows they still run revisions pinned to version 41. What should happen next?
+Complete and verify deployment of the revision pinned to version 42, then observe all consumers before disabling the former credential. Evidence indicates stale instances.
+:::
+
+```oca-lab
+{
+  "id": "gcd-devops-019-secret-version-rollout",
+  "type": "branch",
+  "title": "Complete a versioned secret rotation",
+  "start": "first",
+  "nodes": {
+    "first": {"prompt":"Version 42 works in a test and affected instances read it, but they still run revisions pinned to version 41. What does this show?","choices":[{"label":"Complete rollout to the revision pinned to version 42.","next":"second","verdict":"best","outcome":"The team resolves stale consumers.","explain":"Successful authentication and reads rule out invalid payload and denied access; inventory identifies old revisions."},{"label":"Publish version 43 and immediately destroy version 41.","verdict":"avoid","outcome":"The consumer gap remains.","explain":"Another version does not update pinned revisions, and destruction removes recovery."}]},
+    "second": {"prompt":"All instances use version 42 and connection health is stable. What is next?","choices":[{"label":"Delete the secret resource.","verdict":"avoid","outcome":"Active service access is disrupted.","explain":"The service still depends on the resource and version 42; retire only the obsolete version."},{"label":"Disable version 41, observe through the recovery interval, then destroy after confirming no dependency.","verdict":"best","outcome":"Retirement is evidence based and reversible for a period.","explain":"Disabling first can reveal overlooked consumers before permanent destruction."}]}
+  }
+}
+```
 
 ## Summary
 
