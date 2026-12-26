@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Six months after a clean review, a regulator asks a harder question: prove who read the customer dataset last quarter, prove the pipeline could not write to a personal bucket, and prove that access removed for a departed employee actually stopped. The data platform keeps no such evidence in one place. Logs expire quickly, three teams granted access by chat message, and nobody can list which organization policies apply. The lead engineer must build evidence by design so the next audit becomes a collection exercise instead of an investigation.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,24 @@ Building the evidence store, the engineer creates a locked bucket in the securit
 
 Match the control kind to the stem verb: prevent, prove, or remove. Offering proof when the stem asks for prevention, or the reverse, loses the mark.
 
-## Common pitfalls
+:::predict An auditor asks who changed a BigQuery dataset policy last month. Data Access logs are enabled, but the team cannot find the event in its central review project. The project audit shows an export sink filter that excludes that dataset. What should the administrator do?
+Correct the sink filter to include the relevant dataset events, verify the destination permissions and retention, then generate a harmless test policy change in an approved test environment and confirm it arrives. Existing log enablement does not prove central collection. Preserve the source audit records and document the gap rather than claiming the missing event never occurred.
+:::
 
+:::warning Common pitfalls
 - Assuming Data Access logs exist by default for every regulated dataset.
 - Keeping audit logs in the same project the dataset owners can delete or alter.
 - Relying on a one time spreadsheet instead of a scheduled binding export.
 - Removing an organization policy for everyone when a scoped folder exception would do.
 - Shortening log retention below the period an auditor may request.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name which audit log type records reads versus administration changes.
 - Choose organization policies for prevention and audit logs for proof.
 - Design log sinks and retention around the audit period, not the default period.
 - Close drift with scheduled access reviews and change alerts.
+:::
 
 ## Summary
 

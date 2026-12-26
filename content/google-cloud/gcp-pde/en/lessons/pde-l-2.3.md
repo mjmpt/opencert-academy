@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A data team deploys pipeline changes straight from laptops into production. A typo in a test run overwrites the curated table on a Friday afternoon, and nobody can say which code version produced Tuesday numbers. Leadership requires environments, versioned artifacts, and promotion gates. The engineer must separate development, test, and production, package pipelines so the tested artifact is the shipped artifact, and prove each promotion with checks that run before business users see new logic.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,24 @@ Auditing promotions after the redesign, the team finds three pipelines sharing o
 
 Traceability is the tell. If the team cannot name the artifact that produced a partition, deployment control is missing.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Running test jobs with production credentials or datasets.
 - Editing production pipelines directly with no recorded version.
 - Committing secrets or production bucket names into repositories.
 - Promoting by rebuilding from a dirty working copy instead of the tested artifact.
 - Collecting approvals without running contract or reconciliation tests.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Isolate environments with separate identities and permissions.
 - Build once and promote the identical artifact across environments.
 - Inject configuration and secret references at deploy time.
 - Gate promotions on executed tests, sized to the change risk.
+:::
+
+:::predict A streaming aggregate is short by 1.8 percent only for events whose producer clock differs by up to 12 minutes; Pub/Sub backlog is zero and event IDs are unique. Which diagnosis and correction should lead?
+Treat the gap as late event-time arrival and set an allowed lateness and trigger strategy that retains the relevant window long enough, then reconcile late updates. Zero backlog weakens the transport-delay explanation, while producer clock skew supports a windowing issue.
+:::
 
 ## Summary
 

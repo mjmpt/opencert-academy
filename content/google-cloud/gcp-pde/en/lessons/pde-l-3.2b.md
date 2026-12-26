@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The finance warehouse grows past a petabyte. Month end reports scan the entire journal history because queries filter by account in one place and by date in another, and the bill triples while nobody can explain which queries waste bytes. The engineer must redesign the core tables with partitioning and clustering matched to real filters, teach query writers to prune, and instrument cost reporting so wasteful patterns get fixed instead of merely paid for every month.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,24 @@ Profiling finance usage, the engineer finds the close pack recomputing the same 
 
 Ask which two filters dominate real queries. Assign one mechanism to each, then require the partition filter so the design holds.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Partitioning by a column no query filters on.
 - Using a high cardinality identifier as the partition key.
 - Selecting star over wide tables in scheduled jobs.
 - Buying more slots to pay for preventable full scans.
 - Optimising without job history evidence of bytes per query.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Partition by the dominant range filter and cluster by the selective key.
 - Require partition filters on production partitioned tables.
 - Fix query habits: bounded filters and explicit column lists.
 - Measure bytes and slots per job before changing capacity.
+:::
+
+:::predict A monthly query bills 9 TB although it returns one account for 30 days; job text has an account predicate but no posting_date predicate, and the table is date partitioned and account clustered. What table/query control addresses the main waste?
+Add a bounded posting_date predicate and require partition filters on the table; clustering can then narrow account blocks inside the selected dates. The account filter alone cannot prune date partitions, so resizing capacity would leave the root cause intact.
+:::
 
 ## Summary
 

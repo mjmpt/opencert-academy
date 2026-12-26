@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A logistics company built its entire lake on a proprietary file layout inside one vendor tool. The tool is being retired, and the company discovers that reading three years of history requires the old licenses, the schema lives only in application code, and every source change breaks a hardcoded query. Leadership asks for a rebuild that can move between engines and clouds later. The data engineer must choose portable formats and schemas, decouple jobs from addresses and credentials, and parameterize the pipeline so the next migration is a configuration change rather than a rescue project.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,24 @@ The logistics rebuild publishes schema v2 with a new nullable depot code while k
 
 Ask what a new engine would need on day one. If the answer is reverse engineering, the design is locked in, whatever the diagrams claim.
 
-## Common pitfalls
+:::predict A downstream team reports that a daily Parquet export changed its nested field from an integer to a string. The file path and table name are unchanged, and the producer says its deployment passed. Which evidence should settle whether this is compatible?
+Compare the published schema contract and the actual field type, then identify the producer version and affected partitions. An unchanged path does not imply an unchanged interface. If the contract permits only an integer, restore that representation or publish a versioned compatible schema and coordinate consumers. Validate representative old and new records before switching readers.
+:::
 
+:::warning Common pitfalls
 - Inferring schema at read time with no versioned contract.
 - Choosing a format for write convenience that no other engine can read.
 - Hardcoding project, region, and bucket values inside transform code.
 - Treating a breaking schema change as a routine load instead of a migration.
 - Many tiny files that make every engine slow regardless of portability.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Prefer open, documented formats with explicit schemas for stored data.
 - Treat schema changes as versioned contracts with compatibility rules.
 - Isolate change behind topics, datasets, and parameters.
 - Externalize environment facts so one artifact promotes everywhere.
+:::
 
 ## Summary
 

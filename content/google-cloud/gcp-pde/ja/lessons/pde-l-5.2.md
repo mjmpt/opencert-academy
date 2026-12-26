@@ -1,14 +1,37 @@
 ---
 id: pde-l-5.2
 exam: gcp-pde
+exam_version: standard exam guide v4.2 (version taken from the PDF title; no date printed)
+objective_ids:
+- pde-5.2
 lang: ja
-title: "自動化と再現性の設計: TerraformによるInfrastructure as Code"
-summary: "宣言的設定により環境は再現可能になります。リモートでロックされた状態は、保護を必要とする本番データです。バージョン管理モジュールは、プロジェクト間でパターンを収束させます。変数は環境の事実を運び、モジュールはパターンを運びます。レビュー済み計画とドリフトチェックにより、現実は正直に保たれます。"
+title: '自動化と再現性の設計: TerraformによるInfrastructure as Code'
+summary: 宣言的設定により環境は再現可能になります。リモートでロックされた状態は、保護を必要とする本番データです。バージョン管理モジュールは、プロジェクト間でパターンを収束させます。変数は環境の事実を運び、モジュールはパターンを運びます。レビュー済み計画とドリフトチェックにより、現実は正直に保たれます。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/docs/terraform/terraform-overview
+  title: Terraform on Google Cloud overview
+  checked: 2026-12-10
+  expect:
+  - Terraform
+- url: https://cloud.google.com/build/docs/overview
+  title: Cloud Build overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Build
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 プラットフォームチームは、6か月にわたってコンソールクリックで、プロジェクト、バケット、データセット、パイプラインをプロビジョニングします。誰もテスト環境を再構築できず、本番は文書からずれ、クリック順序を覚えた1人のエンジニアを新しいリージョンローンチが待ちます。リーダーは再現可能なインフラを要求します。エンジニアはリソースを、バージョン管理状態、環境ごとの変数、レビュー規律付きTerraformモジュールに移し、環境が再現可能製品になるようにしなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -77,20 +100,71 @@ resource "google_storage_bucket" "raw_landing" {
 
 環境再構築に人がステップを思い出す必要があるなら、スクリプト数にかかわらず自動化が欠けています。
 
-## よくある落とし穴
+:::predict Terraform planは、命名変数の変更後にproduction bucketを置き換えると提案しています。そこには保持対象のsource fileがあり、別のapplyがstate lockを保持中です。エンジニアは今このplanを承認すべきですか？
+いいえ。lockの所有者と調整し、命名変更によって置換が提案される理由を調べ、保持対象データを保護します。ラベルだけを変える意図と置換アクションは矛盾しています。レビュー済みplanは調査の証拠として扱い、bucketを破棄する許可とはみなしません。
+:::
 
+```oca-lab
+{
+  "id": "pde52-state-lock-plan",
+  "type": "branch",
+  "title": "Terraform stateと保持対象データを保護する",
+  "prompt": "production planは、naming variableの編集後にsource bucketを置き換えると提案しています。bucketには保持対象ファイルがあり、別のapplyがremote state lockを所有しています。",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "lockが保持されている間に、何をすべきですか？",
+      "choices": [
+        {
+          "label": "実行中のapplyの所有者と調整し、置換の原因とデータ保護を調べる。",
+          "verdict": "best",
+          "outcome": "同時実行とデータのリスクに対処できます。",
+          "explain": "置換により保持対象の入力を失う可能性があります。操作が完了したことを確認し、実際のplanを調べます。",
+          "next": "confirm"
+        },
+        {
+          "label": "force-unlockして、close windowの前にapplyする。",
+          "verdict": "avoid",
+          "outcome": "stateを同時に変更すると破損のリスクがあります。",
+          "explain": "有効なlockは、state操作が進行中であることを示す場合があります。命名変更はlockを回避する理由になりません。"
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "applyが終了しても、新しいplanはラベルだけを変える意図に反して置換を提案しています。次に何をすべきですか？",
+      "choices": [
+        {
+          "label": "state backupを確認済みなので承認する。",
+          "verdict": "avoid",
+          "outcome": "backupを承認の代わりに扱っています。",
+          "explain": "backupは復旧に役立ちますが、意図しない置換を許容可能にはしません。"
+        },
+        {
+          "label": "resource identityまたはconfigurationを修正し、apply前にplanを再生成する。",
+          "verdict": "best",
+          "outcome": "提案されるアクションを意図に合わせられます。",
+          "explain": "置換はラベルだけを変える意図と矛盾しています。依頼の説明だけから安全だと判断しません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 機密値を含むTerraform状態ファイルをgitにコミットすること。
 - 衝突とリソース喪失を引き起こす開発者ごとのローカル状態。
 - モジュール修正が伝播しなくなるまで、プロジェクトごとに設定をコピーすること。
 - レビュー済み設定の外で本番リソースを手作業パッチすること。
 - 共有モジュールでバージョン管理を無効化したり、バケットを強制破壊したりすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インフラを宣言的に記述し、レビュー済み設定を適用する。
 - ロックと制限アクセスで、状態をリモートに保存する。
 - 環境変数付きバージョン管理モジュールとしてパターンをパッケージ化する。
 - スケジュール計画でドリフトを検出し、コードを通して訂正する。
+:::
 
 ## まとめ
 

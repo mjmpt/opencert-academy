@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Twenty Composer DAGs grow organically: naming varies, retries are copy pasted, tests run only in production, and deploys happen by uploading files to the environment bucket during incidents. Every release is a small gamble and every rollback is manual. The platform lead must standardise DAG structure, add automated tests for parsing, contracts, and scheduling rules, and automate deployment through versioned promotion so a DAG change reaches production through the same gate as application code.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,71 @@ Pinning dependencies after an upgrade incident, the platform records Airflow and
 
 Automate the path and standardise what travels along it. Speed without standards manufactures incidents faster.
 
-## Common pitfalls
+:::predict A DAG passed unit tests, but production skipped the 05:00 task because the deployed image resolved a newer provider package than the tested image; the source commit is unchanged. What should the team correct first?
+Pin providers and dependencies, deploy the same immutable environment tested in CI, then verify the rendered schedule and task execution. A source commit alone does not ensure repeatability when package resolution changes. Inspect the schedule value too, since it is a competing explanation.
+:::
 
+```oca-lab
+{
+  "id": "pde52b-dag-environment-promotion",
+  "type": "branch",
+  "title": "Promote a repeatable DAG environment",
+  "prompt": "A DAG passes unit tests, but production skips its 05:00 task. The deployed image resolved a newer provider package than the tested image, while the source commit is unchanged.",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "What should the team correct before the next promotion?",
+      "choices": [
+        {
+          "label": "Pin provider dependencies and promote the same immutable environment build that passed CI.",
+          "verdict": "best",
+          "outcome": "Production receives the tested dependency set, making the result reproducible.",
+          "explain": "The package resolution changed despite an unchanged source commit, so the tested and deployed environments differ.",
+          "next": "verify"
+        },
+        {
+          "label": "Re-run tests against the latest provider and deploy by manually copying the DAG file.",
+          "verdict": "avoid",
+          "outcome": "The environment can still change between test and production promotion.",
+          "explain": "Manual file copying does not preserve the tested dependency build or provide a gated promotion record."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "After pinning and rebuilding, what evidence should gate promotion?",
+      "choices": [
+        {
+          "label": "Run import, contract, and schedule checks in the pinned build, then promote that build and record its version.",
+          "verdict": "best",
+          "outcome": "The promoted artifact has a recorded test result and environment identity.",
+          "explain": "CI checks cover DAG behaviour, while recording the build ties production execution to the tested dependencies."
+        },
+        {
+          "label": "Promote when the source commit matches, then investigate if the task skips again.",
+          "verdict": "avoid",
+          "outcome": "A matching commit can still run with different provider packages.",
+          "explain": "Source revision alone does not identify the resolved execution environment or prove its schedule behaviour."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Uploading DAG files by hand during incidents with no test record.
 - Copying retry and timeout settings until every DAG differs.
 - Testing DAGs only against the production scheduler.
 - Promoting untested dependency upgrades to shared environments.
 - Shipping DAGs with no owner, alerts, or runbook metadata.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Template DAG structure with shared defaults and owners.
 - Test imports, contracts, and schedules in continuous integration.
 - Promote DAG versions through automated gated deployment.
 - Standardise alerting, SLA, and rollback defaults per DAG.
+:::
 
 ## Summary
 

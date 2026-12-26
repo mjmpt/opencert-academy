@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform team inherits four workloads and one vague instruction to use the cloud database. A session store serves lookups by user key millions of times a day, an order system needs transactions across accounts, a sensor archive answers analytical scans over years, and an application shares files among workers. The architect must assign each workload a storage system with reasons tied to access pattern, consistency, and query shape, because a single store stretched across all four fails at least two of them expensively.
+:::
 
 ## What you need to know
 
@@ -77,20 +77,71 @@ Writing decision records for the four inherited workloads, the architect notes t
 
 When two products both seem plausible, return to the verbs and budgets. The stem usually contains the deciding phrase.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde-pde-store-split-checkout",
+  "type": "branch",
+  "title": "Separate checkout and analytics workloads",
+  "prompt": "Checkout needs conditional customer updates under 20 ms; analysts run multi-year scans and the operational database is near its CPU limit.",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "Checkout needs conditional customer updates under 20 ms; analysts run multi-year scans and the operational database is near its CPU limit.",
+      "choices": [
+        {
+          "label": "Send analyst scans to the checkout database because it already contains the newest records.",
+          "verdict": "avoid",
+          "outcome": "Evidence remains unresolved",
+          "explain": "Freshness does not justify adding multi-year scans to a constrained transactional primary. A governed analytical copy fits the scan workload."
+        },
+        {
+          "label": "Keep transactional records in an operational store selected for key reads and conditional writes, then publish governed analytical history to BigQuery.",
+          "verdict": "best",
+          "outcome": "Controlled repair selected",
+          "explain": "This preserves the checkout access pattern and isolates large scans from a primary already near its CPU limit.",
+          "next": "repair"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "A review finds product descriptions tolerate brief staleness, but inventory decrements must preserve a no-oversell invariant. How should the consistency decision be documented?",
+      "choices": [
+        {
+          "label": "Choose eventual consistency for every operation to maximize throughput.",
+          "verdict": "avoid",
+          "outcome": "Release evidence is insufficient",
+          "explain": "Throughput does not outweigh the stated inventory invariant. A single relaxed choice could permit incorrect stock outcomes."
+        },
+        {
+          "label": "Record separate consistency requirements by operation: staleness tolerance for catalog reads and invariant-preserving transactional updates for inventory.",
+          "verdict": "best",
+          "outcome": "Verification protects release",
+          "explain": "The two operations have different correctness costs, so the record must state each workload’s requirement."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Picking one database for every workload because the team knows it well.
 - Using the warehouse for high frequency transactional single row updates.
 - Using a key value store for ad hoc relational joins by analysts.
 - Buying global strong consistency for data that tolerates eventual freshness.
 - Treating object storage as a query engine without an external table or engine.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select storage from access verbs: lookup, transact, scan, mount.
 - Separate transactional, key value, analytical, and file shapes.
 - Let consistency and latency budgets eliminate families early.
 - Match Cloud SQL, Spanner, Bigtable, Firestore, and BigQuery to workload shape.
+:::
+
+:::predict A checkout service needs conditional updates to one customer record and a 99th percentile read target below 20 ms; analysts also need multi-year scans, while the operational database is already near its CPU limit. Which storage split fits?
+Keep key-based transactional reads and conditional writes in an operational store suited to that access pattern, and send analytical history to BigQuery through a governed pipeline. The evidence rules out putting scans on the CPU-constrained primary or forcing transactional updates into an analytical warehouse.
+:::
 
 ## Summary
 

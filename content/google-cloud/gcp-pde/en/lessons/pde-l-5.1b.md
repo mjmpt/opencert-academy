@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The warehouse bill doubles in a quarter with no new data sources. Investigation shows a scheduled query scanning full history hourly, a dashboard extracting the same wide table daily, and a lake bucket holding intermediates at hot storage rates for a year. The platform lead must bring spend under control with slot management for capacity based editions, query fixes driven by job history, serving aggregates for repeat questions, and lifecycle rules that cool or delete storage on schedule.
+:::
 
 ## What you need to know
 
@@ -81,20 +81,71 @@ After waste removal halves honest peak demand, the platform sizes its slot commi
 
 Rank first, fix top offenders, then size capacity for what remains. Reversing that order locks waste into commitments.
 
-## Common pitfalls
+:::predict BigQuery cost rose 41%, bytes per scheduled dashboard query doubled after a view change, slot utilization remains below 55%, and storage grew only 3%. Which investigation should come first?
+Inspect the changed view and query plans for repeated scans. Bytes per query is stronger evidence than slot pressure or storage growth. Consider a serving aggregate after validating output equivalence, then measure bytes billed and freshness.
+:::
 
+```oca-lab
+{
+  "id": "pde51b-query-cost-investigation",
+  "type": "branch",
+  "title": "Investigate a query cost increase",
+  "prompt": "BigQuery cost rose 41%. Bytes per scheduled dashboard query doubled after a view change, slot utilization is below 55%, and storage grew 3%.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "What should the platform engineer inspect first?",
+      "choices": [
+        {
+          "label": "Compare the changed view and query plan for repeated or wider scans.",
+          "verdict": "best",
+          "outcome": "The investigation follows the strongest measured cost signal.",
+          "explain": "Bytes per scheduled query doubled after the view change, while slot use and storage changed little.",
+          "next": "remedy"
+        },
+        {
+          "label": "Increase the slot reservation before inspecting query history.",
+          "verdict": "avoid",
+          "outcome": "Capacity spend may grow while the query continues wasting bytes.",
+          "explain": "Slot utilization is below 55%, and the evidence points to bytes scanned rather than capacity pressure."
+        }
+      ]
+    },
+    "remedy": {
+      "prompt": "The view scans repeated raw history for each dashboard refresh. What should the team evaluate next?",
+      "choices": [
+        {
+          "label": "Delete older source partitions immediately to reduce scanned history.",
+          "verdict": "avoid",
+          "outcome": "Required historical data may be lost without resolving the view design.",
+          "explain": "Retention changes need an approved data requirement. The observed query regression should be fixed and measured first."
+        },
+        {
+          "label": "Test a serving aggregate, verify output equivalence and freshness, then measure bytes billed.",
+          "verdict": "best",
+          "outcome": "Repeated work can be reduced with measured impact and a freshness check.",
+          "explain": "A serving aggregate can avoid repeated raw scans when its refresh behaviour meets the dashboard promise."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Buying larger reservations before removing full scan waste.
 - Letting scheduled queries scan full history for trailing windows.
 - Re-aggregating raw history per dashboard viewer daily.
 - Keeping scratch tables and intermediates with no expiration.
 - Reporting savings without before and after bytes per job.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the pricing model, then pull its matching lever.
 - Rank jobs by bytes and slots from INFORMATION_SCHEMA.
 - Materialise repeated questions into serving aggregates.
 - Expire and cool storage by class with lifecycle rules.
+:::
 
 ## Summary
 

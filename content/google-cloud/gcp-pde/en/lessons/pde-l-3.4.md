@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A bank group runs forty data projects built at different times by different teams. Definitions of customer differ by region, each project lands copies of the same feeds, and regulators ask for one lineage trail across the group. Leadership funds a shared data platform with landing, integration, and serving layers, common contracts, and central governance. The platform architect must draw the layers, assign ownership per layer, and explain how departmental teams build on shared foundations without forking them.
+:::
+
+:::predict A regional team reports that a serving dashboard broke after an upstream feed added a field. Landing still contains the original files, integration has the validated shared customer definition, and only the serving view changed unexpectedly. Where should the team correct the consumer contract?
+Repair the serving view or mart contract while retaining landing evidence and the integration definition. The source addition is not proof that the shared customer model is wrong; the break is at the consumer boundary.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,20 @@ After launch, the bank platform publishes self service templates for landing new
 
 When definitions diverge, fix meaning in integration. When dashboards break on source changes, fix contracts in serving.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Letting every team land private copies of the same feeds.
 - Defining customer independently in each departmental project.
 - Pointing dashboards at raw landing tables with no serving contract.
 - Centralising domain logic so teams cannot extend shared foundations.
 - Building layers without catalog, lineage, and cost services around them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Land each source once with immutable evidence and manifests.
 - Conform shared entities in integration with named stewards.
 - Serve consumers through contracted views and marts.
 - Provide catalog, quality, access, and cost as shared services.
+:::
 
 ## Summary
 

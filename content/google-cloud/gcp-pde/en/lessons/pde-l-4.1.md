@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retail group launches one dashboard for 200 store managers, each filtering by region, category, and week. The first version points Looker at raw order lines and every filter change scans billions of rows, while two teams define gross margin differently in custom SQL. The analytics engineer must build dashboard ready datasets with agreed measures, a semantic model in LookML that centralises definitions, and serving tables sized for interactive response instead of hero queries over raw history.
+:::
+
+:::predict Two teams report different gross margin for the same store and week. Query timings are both under two seconds, and the underlying order counts match, but one model subtracts discounts before returns and the other reverses that order. What should the analytics engineer standardize first?
+Define the business measure and its calculation once in the semantic model, then point both dashboards at it. Since performance and row counts agree, caching or more capacity would not resolve the meaning conflict.
+:::
 
 ## What you need to know
 
@@ -87,20 +91,20 @@ Validating the retail mart, the analytics engineer reconciles daily totals again
 
 Speed and agreement are separate defects. Prepared tables fix speed, semantic models fix agreement.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Pointing interactive dashboards straight at raw order lines.
 - Letting each dashboard author define margin in private SQL.
 - Summing distinct counts across days as if they were additive.
 - Hiding refresh timing so users cannot judge staleness.
 - Joining through many to many paths with no cardinality rules.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Prepare serving aggregates at the grain dashboards actually view.
 - Centralise metric definitions in a semantic model such as LookML.
 - Respect grain and additivity rules for measures.
 - Label freshness and match refresh cadence to decisions.
+:::
 
 ## Summary
 

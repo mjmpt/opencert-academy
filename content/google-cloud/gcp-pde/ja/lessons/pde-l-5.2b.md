@@ -1,14 +1,37 @@
 ---
 id: pde-l-5.2b
 exam: gcp-pde
+exam_version: standard exam guide v4.2 (version taken from the PDF title; no date printed)
+objective_ids:
+- pde-5.2
 lang: ja
-title: "再現可能な運用: DAG標準、テスト、デプロイ自動化"
-summary: "DAG標準により、フリートは職人的ではなくレビュー可能になります。インポートと契約テストにより、本番前に失敗を捕捉します。自動昇格が、インシデント時のファイルアップロードに取って代わります。記録されたバージョンにより、ロールバックは救出ではなく再デプロイになります。運用既定値は後付けではなくテンプレートの一部です。"
+title: '再現可能な運用: DAG標準、テスト、デプロイ自動化'
+summary: DAG標準により、フリートは職人的ではなくレビュー可能になります。インポートと契約テストにより、本番前に失敗を捕捉します。自動昇格が、インシデント時のファイルアップロードに取って代わります。記録されたバージョンにより、ロールバックは救出ではなく再デプロイになります。運用既定値は後付けではなくテンプレートの一部です。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/composer/docs/composer-3/composer-overview
+  title: Cloud Composer overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Composer
+- url: https://cloud.google.com/build/docs/overview
+  title: Cloud Build overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Build
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Composer DAG20件が有機的に成長しています。命名は様々で、再試行はコピー＆ペーストされ、テストは本番でのみ実行され、デプロイはインシデント中に環境バケットへファイルをアップロードすることで起きます。すべてのリリースは小さな賭けであり、すべてのロールバックは手作業です。プラットフォームリーダーは、DAG構造を標準化し、解析、契約、スケジューリングルール向け自動テストを加え、バージョン管理昇格を通してデプロイを自動化し、DAG変更がアプリケーションコードと同じゲートを通して本番に届くようにしなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -59,20 +82,71 @@ echo "DAG import and contract tests passed"
 
 経路を自動化し、その上を移動するものを標準化してください。標準なしの速度は、より速くインシデントを製造します。
 
-## よくある落とし穴
+:::predict DAGはunit testに合格しましたが、deploy済みimageがテスト時より新しいprovider packageを解決したため、productionで05:00のtaskが実行されませんでした。source commitは変わっていません。チームが最初に修正すべきことは何ですか？
+providerとdependencyのversionを固定し、CIでテストしたものと同じimmutable environmentをdeployしてから、render済みscheduleとtask実行を確認します。package解決が変われば、source commitが同じでも再現性は保証されません。別の説明である可能性も考慮し、scheduleの値も調べます。
+:::
 
+```oca-lab
+{
+  "id": "pde52b-dag-environment-promotion",
+  "type": "branch",
+  "title": "再現可能なDAG environmentを昇格する",
+  "prompt": "DAGはunit testに合格しますが、productionで05:00のtaskが実行されません。source commitは変わらない一方、deploy済みimageはテスト時より新しいprovider packageを解決しました。",
+  "start": "compare",
+  "nodes": {
+    "compare": {
+      "prompt": "次のpromotionまでに、チームは何を修正すべきですか？",
+      "choices": [
+        {
+          "label": "provider dependencyを固定し、CIに合格したものと同じimmutable environment buildを昇格する。",
+          "verdict": "best",
+          "outcome": "テスト済みのdependency setがproductionに届き、結果を再現できます。",
+          "explain": "source commitが変わらなくてもpackage解決が変化したため、テスト環境とdeploy環境が異なります。",
+          "next": "verify"
+        },
+        {
+          "label": "最新providerでテストを再実行し、DAG fileを手動コピーしてdeployする。",
+          "verdict": "avoid",
+          "outcome": "テストからproductionへの昇格中にenvironmentが変わる可能性が残ります。",
+          "explain": "fileの手動コピーでは、テスト済みdependency buildも、gateを通したpromotion記録も保持できません。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "versionを固定して再buildした後、どの証拠をpromotionのgateにすべきですか？",
+      "choices": [
+        {
+          "label": "固定済みbuildでimport、contract、scheduleをチェックし、そのbuildを昇格してversionを記録する。",
+          "verdict": "best",
+          "outcome": "昇格するartifactに、テスト結果とenvironment identityが記録されます。",
+          "explain": "CI checkでDAGの動作を確認し、buildを記録することでproduction実行をテスト済みdependencyに結び付けます。"
+        },
+        {
+          "label": "source commitが一致したら昇格し、再びtaskが抜けた場合に調査する。",
+          "verdict": "avoid",
+          "outcome": "commitが同じでも、異なるprovider packageで実行される可能性があります。",
+          "explain": "source revisionだけでは、解決済みexecution environmentを識別できず、scheduleの動作も証明できません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - テスト記録なしにインシデント中に手でDAGファイルをアップロードすること。
 - すべてのDAGが異なるまで、再試行とタイムアウト設定をコピーすること。
 - 本番スケジューラに対してのみDAGをテストすること。
 - 未テスト依存アップグレードを共有環境に昇格すること。
 - 所有者、アラート、ランブックメタデータなしにDAGを出荷すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 共有既定値と所有者でDAG構造をテンプレート化する。
 - 継続的インテグレーションで、インポート、契約、スケジュールをテストする。
 - 自動ゲート付きデプロイを通してDAGバージョンを昇格する。
 - DAGごとに、アラート、SLA、ロールバック既定値を標準化する。
+:::
 
 ## まとめ
 

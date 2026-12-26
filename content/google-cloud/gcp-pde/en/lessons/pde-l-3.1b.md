@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A marketplace grows from one region to nine countries. Product catalogue reads explode, seller payouts must never double pay, and the analytics team wants joins the operational database cannot serve. The old single database now shows every trade off at once: strong consistency where money moves, eventual reads where catalogue staleness is acceptable, and analytical load hurting transactional latency when both share one box. The architect must split stores by trade off and explain each split in terms of query shape, scale ceiling, and cost pattern.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,24 @@ Analysing marketplace hot spots, the team finds one seller generating forty perc
 
 Place each workload on all four rows before choosing a product. Disagreement between rows signals a split design.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Buying global strong consistency for staleness tolerant catalogue reads.
 - Accepting eventual consistency for money movement and invariants.
 - Designing row keys that concentrate load on one hot range.
 - Ignoring the billing unit until the invoice arrives.
 - Running analytical scans against the transactional primary at peak hours.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Price consistency against correctness risk per workload.
 - Choose stores by which query shapes must stay cheap.
 - Name the first scale ceiling and the mechanism that raises it.
 - Match billing units to workload rhythm at selection time.
+:::
+
+:::predict The catalog accepts occasional stale product descriptions, but inventory decrement must never oversell and the current key design shows a single hot range during launches. Which consistency and key decision should the design record?
+Use a consistency choice appropriate to the catalog’s staleness tolerance, preserve strong invariant protection for inventory, and review key distribution to spread launch traffic. One global consistency setting does not satisfy both workloads, and the hot-range evidence calls for key redesign.
+:::
 
 ## Summary
 

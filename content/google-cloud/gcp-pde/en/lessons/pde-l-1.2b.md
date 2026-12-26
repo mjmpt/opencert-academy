@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A clickstream pipeline publishes events to Pub/Sub and a Dataflow job writes aggregates into BigQuery. After a worker restart the finance dashboard shows revenue events counted twice, and support finds the raw topic also contains a burst of malformed records with no home. The team lead asks for two things: processing that survives restarts without double counting, and a visible place where bad records wait for repair instead of vanishing or blocking the stream for everyone.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,71 @@ Measuring real device behaviour, the team finds p99 offline buffering at six hou
 
 When a stem promises exactly once into an external sink with no idempotency mentioned, treat the promise as the trap and look for the deduplication design.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde12b-idempotent-replay",
+  "type": "branch",
+  "title": "Handle a replayed payment event",
+  "prompt": "A restarted worker delivered a payment event twice. Both deliveries contain transaction key txn-8841, and the sink has a unique constraint on that key. Choose the recovery behavior and then confirm replay safety.",
+  "start": "write",
+  "nodes": {
+    "write": {
+      "prompt": "A restarted worker delivered a payment event twice. Both deliveries contain transaction key txn-8841, and the sink has a unique constraint on that key. Choose the recovery behavior and then confirm replay safety.",
+      "choices": [
+        {
+          "label": "Discard every event with an amount and timestamp matching a previous event.",
+          "verdict": "avoid",
+          "outcome": "A weak fingerprint can merge distinct payments",
+          "explain": "Two valid payments can share amount and timestamp. The supplied stable transaction key is stronger evidence and should define identity."
+        },
+        {
+          "label": "Write using txn-8841 as an idempotency key, treating a matching existing record as the same logical event.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The repeated delivery converges safely",
+          "explain": "The stable transaction key distinguishes a replay from a new payment. A conflict-safe write lets retries complete without creating a second logical record."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The replay completes without a second row. What should the operator verify before closing the incident?",
+      "choices": [
+        {
+          "label": "Mark the incident resolved from the worker success metric alone.",
+          "verdict": "avoid",
+          "outcome": "A successful retry does not prove sink correctness",
+          "explain": "The metric reports processing progress, not the final business invariant. Confirm the stored key and a distinct event before closing."
+        },
+        {
+          "label": "Check the sink has one row for txn-8841, inspect the worker checkpoint and retry outcome, and confirm a separate valid transaction is still accepted.",
+          "verdict": "best",
+          "outcome": "Replay and new-event behavior are both evidenced",
+          "explain": "One row confirms the duplicate did not create a second logical payment. A distinct transaction check guards against overbroad deduplication."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict A payment event was delivered twice after a worker restart. Both copies carry the same stable transaction identifier, and the destination has a unique key on that identifier. What should the pipeline do on replay?
+Use the stable identifier as the idempotency key and make the destination write an upsert or conflict-safe operation. Replaying the event should converge on one logical transaction. A checkpoint alone cannot guarantee that an external side effect happened exactly once, and dropping every repeated payload without comparing identifiers could discard a legitimate later transaction.
+:::
+
+:::warning Common pitfalls
 - Holding deduplication state only in worker memory, which resets on restart.
 - Setting a dedupe window shorter than the real late arrival horizon.
 - Retrying a poison record forever until it blocks its ordering key or partition.
 - Quarantining bad records with no alert, turning repair into silent loss.
 - Believing a runner setting alone makes external writes exactly once.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assume at least once delivery and design idempotent sinks.
 - Keep streaming state durable so restarts resume cleanly.
 - Choose dedupe keys and windows from the producer contract.
 - Route poison records to a monitored, replayable dead letter destination.
+:::
 
 ## Summary
 

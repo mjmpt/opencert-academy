@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A new streaming parser is ready, but the last parser change silently dropped a field and downstream billing undercounted for a week. Release anxiety now blocks every fix. The lead engineer proposes a calm rollout discipline: shadow the new logic against the old on live traffic, compare outputs, switch readers gradually, and keep a runbook that tells the night operator exactly how to backfill, pause, or roll back without phoning the author. Deployment becomes a rehearsed procedure instead of a personal favour.
+:::
 
 ## What you need to know
 
@@ -78,20 +78,24 @@ Adding retention checks to the release checklist, the parser team extends landin
 
 Each stage names its exit before it starts. A stage without an exit is a commitment the team cannot safely reverse.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Switching all readers at once with no shadow comparison.
 - Promising rollback after discarding the raw inputs needed to replay.
 - Keeping runbooks in personal notes instead of the team repository.
 - Backfilling directly over published partitions with no validation swap.
 - Rewriting closed finance periods without explicit approval.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Shadow new logic on live inputs and classify every difference.
 - Pair rollout stages with triggers, mechanisms, and retained inputs.
 - Write runbooks that let an operator act without the author.
 - Run backfills into scratch partitions with reconciliation before swap.
+:::
+
+:::predict A streaming job’s CPU and throughput are steady, but one customer key accounts for 72 percent of records and its window lags while other keys stay current. What should be investigated first?
+Inspect key distribution and hot-key behavior, then redesign the aggregation key or use a supported hot-key mitigation while preserving the required result. Uniform CPU does not explain the per-key lag; the measured concentration does.
+:::
 
 ## Summary
 

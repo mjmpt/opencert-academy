@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 After the platform launch, a regulator asks three precise questions about one dashboard number: which source rows produced it, who was allowed to see the sensitive columns behind it, and which team owns fixing it when it breaks. The bank can answer with heroics and three days of archaeology. The governance lead must make those answers routine with catalog entries, column lineage, policy tags for sensitive fields, and named ownership per asset, so evidence is a by product of daily operations.
+:::
+
+:::predict An auditor sees a dashboard total derived from a sensitive customer field. The catalog names a steward, lineage shows the source and transform, and query history confirms the dashboard audience, but the field has no policy tag. Which control gap must be fixed first?
+Apply and test the appropriate policy tag and access policy on the sensitive column, then preserve the lineage and query evidence. Ownership and lineage answer who and where; they do not enforce who can read the field.
+:::
 
 ## What you need to know
 
@@ -74,20 +78,67 @@ Aligning retention schedules, the bank keeps catalog and lineage records seven y
 
 If any row must be reconstructed by memory during an audit, governance is still by patrol. Move that row into the publish path.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "bank-governance-branch",
+  "type": "branch",
+  "title": "Close the sensitive field audit gap",
+  "prompt": "Use the case evidence to select the next administrative action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A dashboard total traces to a customer income column. The catalog has an owner and lineage, but the column lacks a policy tag; authorized viewers are not documented. What control should the governance lead prioritize?",
+      "choices": [
+        {
+          "label": "Rely on the dashboard being in a restricted project and close the audit finding.",
+          "verdict": "avoid",
+          "outcome": "The column remains untested outside the dashboard.",
+          "explain": "A project restriction alone cannot show what another client can read from the table."
+        },
+        {
+          "label": "Classify the column, apply the matching policy tag and access rule, then test with approved and unapproved identities.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The audit now has results for both permitted and denied reads.",
+          "explain": "Project boundaries do not demonstrate column-level enforcement for every query path. Tagging and identity tests produce direct control evidence."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The tag is applied and an unapproved test identity is denied, but the audit packet still lacks an owner for quarterly access review. What closes the remaining gap?",
+      "choices": [
+        {
+          "label": "Assign a named data steward and review cadence, then attach the test result and lineage evidence to the asset record.",
+          "verdict": "best",
+          "outcome": "A named steward can repeat the check at the next review.",
+          "explain": "A successful denial verifies enforcement at test time; it does not assign ongoing review responsibility or preserve the evidence with the governed asset."
+        },
+        {
+          "label": "Remove the policy tag because the test already proved the current dashboard is restricted.",
+          "verdict": "avoid",
+          "outcome": "The previous denial no longer describes the active configuration.",
+          "explain": "Removing the tag changes the control that produced the test evidence."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Leaving curated assets ownerless in the catalog.
 - Answering impact questions with keyword search instead of lineage.
 - Classifying sensitive columns without attaching access policies.
 - Splitting tables per audience until copies drift apart.
 - Running governance as quarterly manual patrols over a growing estate.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign named ownership to every curated and serving asset.
 - Use lineage for impact analysis and source tracing questions.
 - Enforce sensitivity with policy tags and column policies.
 - Generate governance evidence inside the publish path by default.
+:::
 
 ## Summary
 

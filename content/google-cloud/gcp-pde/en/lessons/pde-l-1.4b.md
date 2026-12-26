@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The manufacturer migration is ready for its weekend window. Replication lag is near zero, yet the team argues about readiness: one engineer trusts the job metrics, another wants row counts, and operations asks what happens if application tests fail at 02:00 on Sunday with stores opening Monday. The lead engineer schedules a full rehearsal a week ahead, defines reconciliation checks with pass thresholds, runs the old and new systems side by side, and writes rollback criteria before anyone is tired enough to improvise them.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,71 @@ The rehearsal includes switching readers back to the source copy and replaying t
 
 A migration plan without rehearsal evidence and rollback criteria is a hope with a schedule attached.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde14b-invoice-reconciliation",
+  "type": "branch",
+  "title": "Resolve the invoice mismatch before cutover",
+  "prompt": "The rehearsed migration has zero replica lag and matching row counts, but target invoice totals are 2.8 percent lower than source. The agreed tolerance is zero and target writes remain closed. Choose the cutover decision and then decide what evidence permits a switch.",
+  "start": "decision",
+  "nodes": {
+    "decision": {
+      "prompt": "The rehearsed migration has zero replica lag and matching row counts, but target invoice totals are 2.8 percent lower than source. The agreed tolerance is zero and target writes remain closed. Choose the cutover decision and then decide what evidence permits a switch.",
+      "choices": [
+        {
+          "label": "Hold the switch, keep the source authoritative, and investigate the amount difference before rerunning reconciliation.",
+          "next": "proof",
+          "verdict": "best",
+          "outcome": "The failed value check blocks cutover",
+          "explain": "Equal counts cannot establish equal values. With a zero tolerance, the mismatch fails the stated gate, and closed target writes keep rollback straightforward."
+        },
+        {
+          "label": "Switch readers because zero lag and matching counts show the replica is complete.",
+          "verdict": "avoid",
+          "outcome": "Completeness is confused with value agreement",
+          "explain": "The invoice total is direct evidence of a mismatch. The agreed gate requires exact reconciliation, so switching would knowingly accept unresolved divergence."
+        }
+      ]
+    },
+    "proof": {
+      "prompt": "After repair, counts match and invoice totals agree exactly. Which final step supports a controlled switch?",
+      "choices": [
+        {
+          "label": "Allow new target writes while the team finishes documenting the earlier mismatch.",
+          "verdict": "avoid",
+          "outcome": "Opening writes weakens the rollback path before approval",
+          "explain": "The plan keeps the source authoritative until checks pass. New target writes create additional state that may not be recoverable on rollback."
+        },
+        {
+          "label": "Record the repeated reconciliation results, run the agreed application smoke tests, and have the named decision owner authorize the reader switch before the deadline.",
+          "verdict": "best",
+          "outcome": "Data and application gates are documented",
+          "explain": "The repair must be demonstrated by fresh results. Smoke tests cover application behavior, and named authorization follows the rehearsed decision process."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict During a rehearsed cutover, replica lag reaches zero and table counts match, but the total of the target invoice amounts is 2.8 percent lower than the source. The agreed tolerance is zero, and no new target writes have opened. What is the decision?
+Do not switch readers. Investigate the amount discrepancy, reconcile affected records, and repeat the checks before the decision deadline. Matching row counts do not prove values match. Since target writes remain closed, the source can remain authoritative and rollback is simple. Record the discrepancy and the resolution evidence in the cutover log.
+:::
+
+:::warning Common pitfalls
 - Treating green job metrics as proof the data matches.
 - Switching readers before replication lag drains and checks pass.
 - Accepting new writes on the target before rollback is ruled out.
 - Rehearsing once without timing the steps or naming step owners.
 - Comparing only row counts when updated amounts also need agreement.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Rehearse the full cutover on a copy with a timed runbook.
 - Reconcile counts, sums, and samples against thresholds before switching.
 - Use dual run to compare old and new outputs under real conditions.
 - Write rollback triggers and a decision deadline before the window.
+:::
 
 ## Summary
 

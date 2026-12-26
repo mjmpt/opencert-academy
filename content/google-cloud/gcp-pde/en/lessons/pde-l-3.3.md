@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A sports media group lands clickstream files, broadcast logs, and partner feeds into one bucket with names like final_v2_REAL.csv. Analysts cannot find authoritative data, engineers cannot tell test files from production, and storage bills grow because nothing expires. The lake engineer must impose a layout with raw, cleaned, and curated zones, naming conventions that encode date and source, columnar formats for analytical reads, and lifecycle rules matched to each zone until the bucket behaves like a governed lake instead of a shared drive.
+:::
+
+:::predict The raw zone contains 18 months of immutable partner files, the cleaned zone is queried daily by two engines, and the curated zone contains a weekly report snapshot. Storage spend rose 31 percent after the daily query job started scanning raw CSV. Which first change addresses the measured scan cost while preserving replay evidence?
+Compact validated cleaned records into a columnar format and keep raw objects for replay under their own lifecycle policy. The daily scan points to format and zone choice, while deleting raw files would remove source evidence.
+:::
 
 ## What you need to know
 
@@ -74,20 +78,20 @@ Adding manifests to every landing prefix, the media lake now reconciles file cou
 
 If a human cannot tell which zone a prefix belongs to, the layout has already failed. Convention plus enforcement beats intention.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Landing production and test files under the same undocumented prefixes.
 - Keeping raw dumps as the consumer dataset because cleanup never happened.
 - Millions of tiny text files read by analytical engines nightly.
 - No lifecycle rules, so intermediates bill at hot storage rates forever.
 - Hand copying files between zones with no validation record.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Organise buckets by zone, source, and event date prefixes.
 - Promote through jobs from raw to cleaned to curated zones.
 - Compact analytical zones into columnar files with date partitions.
 - Attach lifecycle cooling and expiry rules per zone.
+:::
 
 ## Summary
 

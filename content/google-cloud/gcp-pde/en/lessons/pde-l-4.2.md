@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A churn model team receives a warehouse table and trains proudly for a week, then discovers leakage: a feature encodes the cancellation reason recorded after churn, the training rows include customers from the future sales period, and production scoring cannot reproduce the offline features because they were computed in a notebook. The ML lead asks the data engineer to rebuild preparation with time aware splits, point in time correct features, and a pipeline that produces training data and serving features from one definition.
+:::
+
+:::predict A feature called “days since last support contact” is computed from an event table containing a contact logged two days after the prediction timestamp. Training scores are unusually strong, while production cannot know that future event. Which dataset correction is essential?
+Build the feature as of each prediction timestamp and exclude events recorded later, then evaluate with a time-based holdout. The high score could reflect model skill, but the future-dated event is direct leakage evidence.
+:::
 
 ## What you need to know
 
@@ -87,20 +91,67 @@ Documenting the churn dataset, the team records a two percent positive rate, cap
 
 When offline metrics look too good, hunt leakage before tuning the model. The data engineer owns that hunt.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "churn-feature-branch",
+  "type": "branch",
+  "title": "Repair temporal feature leakage",
+  "prompt": "Use the case evidence to select the next administrative action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A churn feature uses support contacts recorded up to seven days after each prediction timestamp. Offline metrics are strong, but production scores are lower. Which diagnosis fits the evidence?",
+      "choices": [
+        {
+          "label": "Rebuild the feature point in time so each row uses only events available by its prediction timestamp, then rerun a time-based evaluation.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The new score uses only information available at prediction time.",
+          "explain": "The future events are direct leakage evidence. More capacity could deepen reliance on unavailable information rather than fix the training-serving mismatch."
+        },
+        {
+          "label": "Increase model capacity first because the lower production score proves underfitting.",
+          "verdict": "avoid",
+          "outcome": "Future events still influence the offline score.",
+          "explain": "A larger model can learn the leaked signal without improving live predictions."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "The point-in-time feature is corrected, and a later evaluation still differs from production. The training sample also includes customers from a later calendar period than the deployment simulation. What should be corrected next?",
+      "choices": [
+        {
+          "label": "Use chronological train and evaluation windows that reproduce deployment, and compare the same feature definitions and cutoffs in training and serving.",
+          "verdict": "best",
+          "outcome": "The comparison now follows deployment order.",
+          "explain": "A random split can mix future patterns into training. A deployment-like chronological holdout tests temporal generalization and keeps the feature contract aligned."
+        },
+        {
+          "label": "Randomly shuffle all dates again to make the training and evaluation groups equal in size.",
+          "verdict": "avoid",
+          "outcome": "Training can still include events later than evaluation examples.",
+          "explain": "Balancing row counts cannot enforce the time boundary between training and evaluation."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Including post outcome fields such as cancellation reason as features.
 - Random row splits that train on the future.
 - Joining latest feature values onto historical training rows.
 - Labelling recent customers before their observation window closes.
 - Keeping training data as unversioned notebook exports.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define prediction moment, label window, and eligible features first.
 - Split by time and entity group to prevent future leakage.
 - Use point in time joins so training matches serving reality.
 - Version datasets, features, and splits as reproducible pipeline outputs.
+:::
 
 ## Summary
 

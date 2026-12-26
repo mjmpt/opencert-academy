@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A card processor outage begins at 09:00 with finance close at 11:00. The revenue pipeline retries aggressively, exhausting quotas, then fails completely and publishes nothing, leaving the close meeting blind. The lead engineer must redesign failure behaviour: bounded retries with backoff, retained inputs for replay, a last good dataset fallback with honest labelling, and degradation messages consumers can plan around, so an upstream outage becomes a managed delay instead of a credibility collapse.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,24 @@ Negotiating fallback contracts with consumers, the team records three levels per
 
 Mitigation is designed before failure across all four layers. Retries alone mitigate only the retry layer.
 
-## Common pitfalls
+:::predict The processor feed failed for 24 minutes; retries consumed most project quota, raw files remain retained, and finance is viewing yesterday’s revenue without a stale-data banner. What should the responder do first?
+Declare degraded data, show finance an as-of timestamp and stale-data banner, and stop quota-consuming retries under bounded backoff or a breaker. Retained inputs permit controlled replay. Quota exhaustion is the technical risk and silent stale data the immediate consumer risk; communicate the next update time.
+:::
 
+:::warning Common pitfalls
 - Retrying without budgets until quotas needed for recovery are exhausted.
 - Discarding raw inputs that replay would need after the outage.
 - Falling back to stale data silently under a fresh label.
 - Publishing nothing and telling consumers nothing until recovery.
 - Replaying directly over published partitions without reconciliation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Bound retries with backoff, jitter, budgets, and breaker pauses.
 - Retain inputs long enough for outage windows plus repair time.
 - Serve labelled last good data where contracts allow degradation.
 - Communicate degradation scope and update times to consumers.
+:::
 
 ## Summary
 

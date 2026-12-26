@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The retail dashboards now run on prepared marts, yet Monday trading hits a wall. Two hundred managers open the same tiles over a slow warehouse link, several tiles time out, and a regional director overrides the numbers in the meeting with a spreadsheet extract from Friday. The analytics lead must add sensible caching, govern extracts so official numbers come from certified metrics, and make trust visible through data freshness, owners, and drill rules that keep executives on the same numbers as store managers.
+:::
+
+:::predict Monday opens generate 180 identical tile queries within three minutes; warehouse utilization remains below its alert threshold, and the same tiles run quickly after the opening surge. What evidence supports the first remediation?
+Use an appropriate result cache or governed extract for repeated identical requests, then verify freshness behavior. The short synchronized spike with low sustained utilization supports duplicate demand, not a general capacity shortage.
+:::
 
 ## What you need to know
 
@@ -82,20 +86,20 @@ Reviewing dashboard usage, the analytics lead finds sixty certified tiles with f
 
 Treat timeout complaints, definition complaints, and security complaints as three different defects with three different fixes.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Caching without aligning invalidation to data refresh timing.
 - Banning extracts outright, which drives shadow copies instead.
 - Certifying visuals while underlying definitions stay duplicated.
 - Exposing customer identifiers through manager drill paths.
 - Buying peak capacity for a fifteen minute weekly open rush.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Align cache lifetime with refresh cadence and decision rhythm.
 - Govern extracts as certified, stamped, owned artefacts.
 - Mark certified metrics with owners, freshness, and lineage.
 - Restrict sensitive columns and drill paths at the serving layer.
+:::
 
 ## Summary
 

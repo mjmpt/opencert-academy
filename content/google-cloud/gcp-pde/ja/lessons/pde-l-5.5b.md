@@ -1,14 +1,37 @@
 ---
 id: pde-l-5.5b
 exam: gcp-pde
+exam_version: standard exam guide v4.2 (version taken from the PDF title; no date printed)
+objective_ids:
+- pde-5.5
 lang: ja
-title: "失敗影響の緩和: 再試行、フォールバック、再実行、優雅な劣化"
-summary: "境界付き再試行により、障害がクォータ嵐になることが防がれます。保持された入力により、回復は管理された再実行になります。最後の良好フォールバックには正直な新鮮さラベルが必要です。劣化レベルは利用者契約に属します。連絡は技術的層と並んで人間の影響を緩和します。"
+title: '失敗影響の緩和: 再試行、フォールバック、再実行、優雅な劣化'
+summary: 境界付き再試行により、障害がクォータ嵐になることが防がれます。保持された入力により、回復は管理された再実行になります。最後の良好フォールバックには正直な新鮮さラベルが必要です。劣化レベルは利用者契約に属します。連絡は技術的層と並んで人間の影響を緩和します。
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/architecture/framework/reliability
+  title: 'Well-Architected Framework: reliability pillar (Google Cloud)'
+  checked: 2026-12-10
+  expect:
+  - reliability
+- url: https://cloud.google.com/pubsub/docs/overview
+  title: Pub/Sub overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Pub/Sub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 カードプロセッサの障害は09:00に始まり、財務締めは11:00です。収益パイプラインは積極的に再試行し、クォータを使い果たし、次に完全に失敗して何も公表せず、締め会議を盲目にします。リードエンジニアは失敗動作を再設計しなければなりません。バックオフ付き境界付き再試行、再実行向け保持入力、正直ラベリング付き最後の良好データセットフォールバック、利用者が計画できる劣化メッセージです。そのため、上流障害は信頼性崩壊ではなく管理された遅延になります。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,20 +88,24 @@ FROM `finance-prod-01.curated.revenue_daily_last_good`
 
 緩和は、4層すべてで失敗前に設計されます。再試行だけで緩和されるのは再試行層だけです。
 
-## よくある落とし穴
+:::predict processor feedが24分間失敗し、retryがproject quotaの大半を消費しました。raw fileは保持されていますが、financeはstale-data bannerなしで前日のrevenueを見ています。responderはまず何をすべきですか？
+dataが劣化していることを宣言し、as-of timestampとstale-data bannerをfinanceに表示します。bounded backoffまたはcircuit breakerでquotaを消費するretryを止めます。保持された入力は制御されたreplayに使えます。quota枯渇は技術的リスクで、古いデータを黙って表示することは直ちに利用者へ影響するリスクです。次回の更新時刻も伝えます。
+:::
 
+:::warning よくある落とし穴
 - 回復に必要なクォータを使い果たすまで、予算なしに再試行すること。
 - 障害後に再実行が必要とする元の入力を破棄すること。
 - 新鮮ラベル配下に静かに陳腐データへフォールバックすること。
 - 何も公表せず、回復まで利用者に何も伝えないこと。
 - 調整なしに公表済みパーティションを直接再実行すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - バックオフ、ジッター、予算、ブレーカー一時停止で再試行を境界付ける。
 - 障害ウィンドウに修復時間を加えた分だけ入力を保持する。
 - 契約が劣化を許す場所で、ラベル済み最後の良好データを提供する。
 - 劣化範囲と更新時刻を利用者に連絡する。
+:::
 
 ## まとめ
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A revenue pipeline fails silently for six hours. Jobs show green on infrastructure dashboards because workers stayed healthy, while no data landed and finance presented yesterday numbers as today. The on call engineer learns about the failure from the CFO. The platform lead must design monitoring around data promises: freshness and completeness metrics per pipeline, log based signals for quality gates, absent data alerts, and notification routing that reaches the owning team with a runbook link instead of a generic infrastructure alarm.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,72 @@ Rebuilding the operations dashboard around incident tasks, the team leads with m
 
 For every promise, name the metric that proves it and the alert that fires when proof stops. Unmonitored promises are wishes.
 
-## Common pitfalls
+:::predict The worker dashboard is green, but the 07:00 partition has not published and the last success is 96 minutes old; the supplier normally lands between 05:20 and 05:50. What monitoring response best addresses this evidence?
+Create a freshness or absent-success alert against the 07:00 promise, with a supplier-informed grace window and routing to the pipeline owner. Green worker health does not prove a publish occurred. Check source arrival and run records to distinguish supplier delay from downstream stall.
+:::
 
+```oca-lab
+{
+  "id": "pde54-freshness-signal",
+  "type": "branch",
+  "title": "Detect a missing data publish",
+  "prompt": "At 07:00 the expected partition is absent. Worker health is green, last success is 96 minutes old, and the supplier usually lands between 05:20 and 05:50.",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "What should the team alert on?",
+      "choices": [
+        {
+          "label": "Page on worker CPU above 80%, treating green CPU as proof of health.",
+          "verdict": "avoid",
+          "outcome": "Infrastructure health obscures missing output.",
+          "explain": "CPU can be normal when a source is absent or schedule fails. It does not show whether the partition published."
+        },
+        {
+          "label": "Alert on missing successful publish against the deadline, allowing supplier-informed grace.",
+          "verdict": "best",
+          "outcome": "Silence is detectable without paging on ordinary variance.",
+          "explain": "Freshness and absent-success evidence directly represent the 07:00 promise.",
+          "next": "classify"
+        }
+      ]
+    },
+    "classify": {
+      "prompt": "The source landed at 05:42, but the partition is absent at 06:50. Where should the alert go?",
+      "choices": [
+        {
+          "label": "Send “pipeline unhealthy” to every engineering channel.",
+          "verdict": "avoid",
+          "outcome": "Noise grows without actionable ownership.",
+          "explain": "Broad routing lacks context and obscures whether arrival or processing is delayed."
+        },
+        {
+          "label": "Route to the pipeline owner with logical date, last success, run ID, and runbook link.",
+          "verdict": "best",
+          "outcome": "The owner can distinguish downstream delay from source lateness.",
+          "explain": "Arrival was within normal range. Include evidence and the next diagnostic path."
+        }
+      ]
+    }
+  }
+}
+```
+
+
+:::warning Common pitfalls
 - Alerting on worker health while data stops landing.
 - Watching events without absent data detection.
 - Logging free text that alerting cannot filter reliably.
 - Broadcasting alerts to everyone with no owning team routing.
 - Setting freshness thresholds without supplier variance grace windows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive metrics from freshness, completeness, and gate promises.
 - Alert explicitly on absent successes beyond schedule tolerance.
 - Emit structured run logs that feed log based metrics.
 - Route tiered alerts to owners with dashboard and runbook links.
+:::
 
 ## Summary
 

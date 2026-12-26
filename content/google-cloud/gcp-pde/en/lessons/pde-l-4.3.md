@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three business units need the same customer aggregate, each with different column permissions, and legal requires that sharing never copy sensitive tables into personal projects. The old pattern emails extracts landing in everyone personal drives. The data platform lead must design internal sharing with BigQuery sharing exchanges and listings, authorised views that expose only safe columns, and expiry and ownership rules so shared assets remain governed after the first successful handover.
+:::
+
+:::predict A business unit needs only regional customer counts and risk segments. The publisher can create an authorised aggregate view; an older proposal grants direct access to the base table, while an emailed extract cannot be revoked. Which option best matches the stated need?
+Publish the aggregate authorised view through a governed listing and approve a subscription. It limits the shared shape and preserves publisher control; the base grant is broader and the extract survives revocation.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,67 @@ Adding purpose and expiry to subscription approvals, the platform flags forty do
 
 If revocation must work, the subscriber must hold a reference rather than a copy. That single property decides most sharing questions.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "internal-sharing-branch",
+  "type": "branch",
+  "title": "Choose a governed internal share",
+  "prompt": "Use the case evidence to select the next administrative action.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A department requests regional counts and risk segments, not customer identifiers. A publisher-owned authorised view can provide both fields, while direct table access would expose names and account details. What should the platform publish?",
+      "choices": [
+        {
+          "label": "List the authorised aggregate view in the governed exchange and approve the department subscription for that purpose.",
+          "next": "followup",
+          "verdict": "best",
+          "outcome": "The department can query the approved aggregate.",
+          "explain": "The view limits available columns by construction. A usage request is not an enforcement boundary, and referenced subscription remains revocable."
+        },
+        {
+          "label": "Grant the department direct base-table access and ask analysts to avoid selecting identifiers.",
+          "verdict": "avoid",
+          "outcome": "The grant also exposes identifiers.",
+          "explain": "A request to omit columns leaves the base table readable by the department."
+        }
+      ]
+    },
+    "followup": {
+      "prompt": "A project ends and its owner confirms there is no continuing need. The department still has an active listing subscription, and no extract was created. What action ends access cleanly?",
+      "choices": [
+        {
+          "label": "Leave access in place because the data was never copied into the department project.",
+          "verdict": "avoid",
+          "outcome": "The department can continue querying after the agreed end date.",
+          "explain": "A live subscription permits reads without a local copy."
+        },
+        {
+          "label": "Revoke the subscription and verify that subsequent access is denied in the publisher audit evidence.",
+          "verdict": "best",
+          "outcome": "The publisher can demonstrate when access ended.",
+          "explain": "A reference is still an active grant. Revocation ends the authorization; absence of a local copy does not end an active subscription."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Emailing table extracts that go stale and leak uncontrolled copies.
 - Granting direct table access when a safe view would answer.
 - Sharing ownerless assets with no steward for access questions.
 - Forgetting expiry and reviews until projects outlive their purpose.
 - Publishing raw identifiers where aggregates would satisfy the need.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Share referenced assets through exchanges instead of copies.
 - Use authorised views to expose safe shapes with owner permissions.
 - Curate listings with owners, terms, and freshness promises.
 - Revoke centrally and review expiry to close sharing lifecycles.
+:::
 
 ## Summary
 

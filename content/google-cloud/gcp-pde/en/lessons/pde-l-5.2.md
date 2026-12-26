@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform team provisions projects, buckets, datasets, and pipelines through console clicks spread across six months. Nobody can rebuild the test environment, production drifted from documentation, and a new region launch waits on one engineer who remembers the click order. Leadership requires repeatable infrastructure. The engineer must move resources into Terraform modules with versioned state, variables per environment, and review discipline so environments become reproducible products.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,72 @@ Standardising variables across environments, the platform encodes naming and lab
 
 If rebuilding an environment needs a person to remember steps, automation is missing regardless of script count.
 
-## Common pitfalls
+:::predict A Terraform plan proposes replacing a production bucket after a naming variable change; it holds retained source files, and another apply owns the state lock. Should the engineer approve this plan now?
+No. Resolve the active lock through its owner, inspect why a naming edit proposes replacement, and protect retained data. A label-only intent conflicts with a replacement action. Treat the reviewed plan as evidence to inspect, not permission to destroy the bucket.
+:::
 
+```oca-lab
+{
+  "id": "pde52-state-lock-plan",
+  "type": "branch",
+  "title": "Protect Terraform state and retained data",
+  "prompt": "A production plan proposes replacing a source bucket after a naming-variable edit. It holds retained files, and another apply owns the remote state lock.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "What should happen while the lock is held?",
+      "choices": [
+        {
+          "label": "Coordinate with the active apply owner, then inspect replacement cause and data protection.",
+          "verdict": "best",
+          "outcome": "Concurrency and data risk are addressed.",
+          "explain": "A replacement can lose retained inputs. Confirm operation completion and examine the actual plan.",
+          "next": "confirm"
+        },
+        {
+          "label": "Force-unlock and apply before the close window.",
+          "verdict": "avoid",
+          "outcome": "Concurrent state mutation risks corruption.",
+          "explain": "A live lock may indicate an active state operation. The naming change does not justify bypassing it."
+        }
+      ]
+    },
+    "confirm": {
+      "prompt": "The apply ends, but a fresh plan still proposes replacement although only a label was intended. What next?",
+      "choices": [
+        {
+          "label": "Approve because state backup is verified.",
+          "verdict": "avoid",
+          "outcome": "Backup is mistaken for authorization.",
+          "explain": "A backup aids recovery but does not make an unintended replacement acceptable."
+        },
+        {
+          "label": "Correct resource identity or configuration and regenerate the plan before apply.",
+          "verdict": "best",
+          "outcome": "The proposed action can be aligned with intent.",
+          "explain": "Replacement conflicts with label-only intent. Do not infer safety from the request description."
+        }
+      ]
+    }
+  }
+}
+```
+
+
+:::warning Common pitfalls
 - Committing Terraform state files, which contain sensitive values, to git.
 - Per developer local state causing collisions and lost resources.
 - Copying configuration per project until module fixes stop propagating.
 - Hand patching production resources outside the reviewed configuration.
 - Disabling versioning or force destroying buckets in shared modules.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe infrastructure declaratively and apply reviewed configurations.
 - Store state remotely with locking and restricted access.
 - Package patterns as versioned modules with environment variables.
 - Detect drift with scheduled plans and correct through code.
+:::
 
 ## Summary
 

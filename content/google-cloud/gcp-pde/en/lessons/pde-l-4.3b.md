@@ -21,9 +21,13 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A logistics platform must share live shipment events with carrier partners in other clouds, give an auditor read access for one quarter, and stop sharing yesterday with a partner whose contract ended. File drops arrive late and break downstream planning, while direct database access from partners is forbidden by policy. The architect must combine BigQuery sharing exchanges for governed datasets, stream sharing over Pub/Sub for live events, de-identification before anything leaves, and contractual expiry enforced by revocation rather than by trusting partners to delete copies.
+:::
+
+:::predict A carrier contract ended yesterday. Audit records show its subscription still active, and the partner has queried the publisher-owned shipment view; the stream also carries current status events. Which immediate action enforces the end date?
+Revoke the partner subscription and verify access cessation in the audit record, then review any separately authorized stream subscription. Contract notice alone does not remove a still-active technical grant.
+:::
 
 ## What you need to know
 
@@ -81,20 +85,20 @@ Onboarding a carrier in another cloud, the logistics platform grants subscriptio
 
 Encode contract clauses as listing scope, view shape, expiry, and audit logs. Promises alone expire unenforced.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Granting partners direct access to production tables for convenience.
 - Sharing raw identifiers where tokenised or aggregated shapes suffice.
 - Depending on partners to delete copies after contract termination.
 - Sending hourly files for a live operational decision.
 - Letting auditor subscriptions renew by inertia past their purpose.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Publish external assets as referenced listings under publisher control.
 - De-identify and minimise fields before anything leaves.
 - Use stream sharing for live partner events instead of files.
 - Translate contract clauses into technical controls and expiry.
+:::
 
 ## Summary
 

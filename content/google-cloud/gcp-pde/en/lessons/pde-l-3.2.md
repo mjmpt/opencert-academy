@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A finance team is replacing a rack server warehouse with BigQuery. Three years of journal lines must land with an auditable schema, daily loads must finish before the close meeting, and auditors need to trace any number back to the source row. The engineer must lay out datasets, projects, and locations, define schemas with the right modes, choose load methods per feed, and set quotas so month end volume cannot break the daily promise. The warehouse plan is written before the first table is created.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,71 @@ Setting dataset defaults for the finance warehouse, the engineer applies thirty 
 
 Layers separate evidence from interpretation. Auditors start at raw landing and walk forward, so immutability there matters most.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pde-pde-manifest-partition-repair",
+  "type": "branch",
+  "title": "Reconcile the finance load before release",
+  "prompt": "The immutable manifest lists 8,420,000 rows; the curated partition has 8,417,912 and the load log reports skipped malformed records.",
+  "start": "diagnose",
+  "nodes": {
+    "diagnose": {
+      "prompt": "The immutable manifest lists 8,420,000 rows; the curated partition has 8,417,912 and the load log reports skipped malformed records.",
+      "choices": [
+        {
+          "label": "Accept the partition because the BigQuery load job returned success.",
+          "verdict": "avoid",
+          "outcome": "Evidence remains unresolved",
+          "explain": "Job completion and business completeness are different signals. The manifest mismatch is concrete evidence that records are missing."
+        },
+        {
+          "label": "Hold the partition from finance use, quarantine and inspect rejected rows, then repair and reconcile counts before release.",
+          "verdict": "best",
+          "outcome": "Controlled repair selected",
+          "explain": "The measured 2,088-row gap is explained by skipped records. Release requires a complete, traceable repair.",
+          "next": "repair"
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "After correcting the schema mapping, what should the operator verify?",
+      "choices": [
+        {
+          "label": "Reload or merge the affected partition from the immutable input and compare accepted plus quarantined counts to the manifest.",
+          "verdict": "best",
+          "outcome": "Verification protects release",
+          "explain": "This proves both the repaired output and the disposition of every source row."
+        },
+        {
+          "label": "Compare only the total table size with yesterday and close the ticket if it increased.",
+          "verdict": "avoid",
+          "outcome": "Release evidence is insufficient",
+          "explain": "Table growth cannot prove this date is complete or that rows were not duplicated. Use source-specific counts and partition evidence."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Accepting autodetected schemas for regulated curated tables.
 - Making every field nullable so broken feeds load quietly.
 - Streaming huge batch files through per row inserts instead of load jobs.
 - Placing datasets without regard to residency or query location.
 - Skipping manifest reconciliation after each load.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Structure projects, datasets, and locations for residency and duties.
 - Use schema modes as explicit contracts with evolution rules.
 - Match load methods to feed volume, latency, and failure shape.
 - Reconcile every load against manifests with job history retained.
+:::
+
+:::predict A month-end load completed, yet the manifest lists 8,420,000 rows and the curated partition contains 8,417,912; the job log reports skipped malformed rows. What must happen before finance uses the partition?
+Quarantine and inspect the rejected rows, reconcile the discrepancy with the source owner, then reload or repair the partition and verify manifest counts. Job success does not establish completeness when the explicit counts differ.
+:::
 
 ## Summary
 

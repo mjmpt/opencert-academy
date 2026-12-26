@@ -1,14 +1,37 @@
 ---
 id: pde-l-5.3
 exam: gcp-pde
+exam_version: standard exam guide v4.2 (version taken from the PDF title; no date printed)
+objective_ids:
+- pde-5.3
 lang: ja
-title: "ビジネス要件によるワークロード組織: 優先度、SLA、クォータ"
-summary: "帰結クラスは、ツールが選ばれる前にサービスレベルを定義します。予約は、期限作業を探索バーストから隔離します。カレンダーは、遅らせうる負荷を営業ピークから遠ざけます。クォータは各クラスを境界付け、競合を封じ込めます。コスト帰属は、時間とともに重要なラベルを正直に保ちます。"
+title: 'ビジネス要件によるワークロード組織: 優先度、SLA、クォータ'
+summary: 帰結クラスは、ツールが選ばれる前にサービスレベルを定義します。予約は、期限作業を探索バーストから隔離します。カレンダーは、遅らせうる負荷を営業ピークから遠ざけます。クォータは各クラスを境界付け、競合を封じ込めます。コスト帰属は、時間とともに重要なラベルを正直に保ちます。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/slots
+  title: Understand slots in BigQuery (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - slot
+- url: https://cloud.google.com/scheduler/docs/overview
+  title: Cloud Scheduler overview (Google Cloud)
+  checked: 2026-12-10
+  expect:
+  - Cloud Scheduler
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 月末が来て、すべてのワークロードが同じウェアハウス容量を争います。財務締めクエリは探索分析の後ろにキューに入り、マーケティングバックフィルは朝ダッシュボードを枯渇させ、どのジョブがビジネス重要か誰も言えません。プラットフォームリーダーは、ワークロードをクラスごとのサービスレベルを持つ優先度クラスに組織し、期限作業向け容量を予約し、クォータで探索負荷をスロットルし、容量が到着順ではなく価値に従うようビジネスカレンダーでスケジュールしなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -66,20 +89,24 @@ LIMIT 20
 
 すべてが重要なら、何も重要ではありません。所有者とカレンダー証拠で分類会話を強制してください。
 
-## よくある落とし穴
+:::predict 月末にfinance close queryが38分待機しました。その間、exploratory notebookが共有slotの大半を使用していました。closeの期限は固定で、notebookには納期の約束がありません。プラットフォームは容量と優先度をどう割り当てるべきですか？
+適切なreservationまたは保証されたcapacity classでfinance closeを保護し、可能であればexploratory workをclose window外にスケジュールします。固定期限と任意のworkloadがキューの原因を説明しており、全般的な容量不足とは限りません。capacityを購入する前に実使用量を確認します。
+:::
 
+:::warning よくある落とし穴
 - すべてのクラスに1つの無差別容量プールを共有すること。
 - 財務締め中に探索バックフィルを実行させること。
 - 測定ピークではなく推測から期限容量を予約すること。
 - クォータ争いが政治化するまでコスト帰属を飛ばすこと。
 - ビジネスカレンダーを無視する固定時間でスケジュールすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 明示的サービスレベル付きで、帰結によりワークロードを分類する。
 - 期限クラス向け容量を予約し、探索シェアを上限化する。
 - 締めや市場オープンなどの営業ピークを中心にスケジュールする。
 - 優先度を正直に保つため、クラスとチームごとに支出を帰属させる。
+:::
 
 ## まとめ
 
