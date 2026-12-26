@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has three teams deploying the same checkout service to separate clusters. One team edits replicas from the console during a traffic spike, while another commits a manifest that still requests the old count. The platform lead needs each environment to have an auditable desired configuration and a repeatable way to apply it.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,35 @@ For multiple environments, use an explicit overlay or other controlled configura
 
 Choose a workflow that leaves the team with both an understandable desired configuration and evidence of the resulting state. In an emergency, a direct action may be necessary. Follow it by recording the intended lasting configuration and reviewing the reconciliation plan before normal delivery resumes.
 
-## Common pitfalls
+### Read the diff as operational evidence
 
+In the checkout case, the manifest, live Deployment, ReplicaSet, Pods, and Service answer different questions. The manifest shows the reviewed target. The Deployment spec shows the currently stored request. Its status reports controller observations. The ReplicaSet and Pods show how that request has been realized, while Service endpoints help establish whether ready backends are available to callers. A mismatch between any two is a clue, not a diagnosis by itself.
+
+Suppose the diff shows only `replicas: 3` changing to `replicas: 5`, and the incident ticket documents a temporary scale-up. That supports the explanation that the console action was deliberate, but it does not establish that five is still needed. If the Service has healthy endpoints and traffic has returned to its normal range, the team can compare the current value with the incident's expiry condition. If two Pods are Pending with insufficient-capacity events, the problem is not solved by submitting the same desired count again. The cluster needs the capacity or placement issue addressed through its owner.
+
+A useful review records the target cluster, namespace, object name, changed fields, reason, approver, and expected observation. After apply, capture the new revision or change identifier and inspect status and application health. If the manifest applied but endpoints remain short, report that distinction accurately. The configuration change succeeded at the API boundary, while the service outcome remains unresolved. This wording keeps responders from closing a customer-impacting ticket on the basis of a green command exit alone.
+
+For this retailer, the final resolution is a reviewed manifest change to the chosen steady-state replica count, followed by observation of available replicas and working checkout requests. The temporary console value is either carried into source control with approval or intentionally removed. That closes the gap between declared intent and the configuration the next operator will review.
+:::predict Which evidence would best distinguish an accepted replica change from a checkout service that is actually healthy?
+Compare the Deployment's desired and available counts with Pod readiness, Service endpoints, and a representative checkout request. API acceptance establishes that the object update was processed, not that customers can use the service. A Pending Pod with insufficient-capacity events points toward scheduling or capacity, while ready Pods without working endpoints require checking selectors and service behavior.
+:::
+
+:::warning Common pitfalls
 - **Treating a successful apply as proof of health.** API acceptance confirms that the request was processed. Check readiness and application behavior separately.
 - **Reading only `spec`.** The requested state may be correct while status shows an unresolved rollout or scheduling problem.
 - **Editing live objects without updating the source of truth.** Record any persistent change in the reviewed configuration so it does not disappear in a later apply.
 - **Applying to an unchecked context.** Verify cluster and namespace before every production operation, especially in terminals that retain prior context.
 - **Changing selectors and labels independently.** Check the Deployment selector, Pod template labels, and any Service selectors as a connected set.
 - **Assuming YAML validity guarantees policy acceptance.** Schema validation, authorization, admission policy, and controller behavior are separate checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a manifest describes desired object configuration.
 - Distinguish an object’s spec from its controller-reported status.
 - Identify when declarative management improves repeatability and review.
 - Recognize that API acceptance does not guarantee workload readiness.
 - Evaluate the risk of live changes that are absent from managed configuration.
+:::
 
 ## Summary
 

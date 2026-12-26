@@ -32,9 +32,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has hundreds of services across several source control organizations. The portal shows teams different inventories because each plugin keeps its own list, and a deployment dashboard cannot reliably identify the service owner. The platform group needs an API-driven catalog that provides consistent entity records and supports useful queries without turning the catalog into a second, manually maintained database.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,74 @@ The integration should use an identity authorized to read the needed catalog dat
 
 For adoption, start with one team and compare three views: the repository descriptor, the entity returned by the API, and the service shown in the portal. Confirm the owner, lifecycle, system, links, and relations agree. Then add a second team to test namespaces and group references. Record the update owner and the expected sync delay. Finally, test a rename and a deleted repository to learn whether the integration updates or removes records as expected. This controlled rollout catches mapping defects before downstream systems depend on them.
 
-## Common pitfalls
+The catalog incident has three concrete clues: the request succeeded with HTTP 200, the first response contains 50 items, and the response includes a cursor. The portal shows 137 matching entities. One engineer suspects that the source integration stopped ingesting records; another suspects that the dashboard identity cannot read the rest. The response metadata means pagination is the immediate explanation for the partial list. Fetch the next page, then check whether the combined result matches the UI under the same filter and identity. The exercise keeps the diagnosis focused on observable API behavior.
 
+```oca-lab
+{
+  "id": "cnpa-024-catalog-pagination-triage",
+  "type": "branch",
+  "title": "Resolve an incomplete service catalog result",
+  "start": "page",
+  "nodes": {
+    "page": {
+      "prompt": "The API returned 50 matching entities and a next cursor with HTTP 200. What is the next diagnostic action?",
+      "choices": [
+        {
+          "label": "Rebuild the source integration and reimport every repository",
+          "outcome": "The team risks duplicate or disruptive ingestion work before checking the response's continuation mechanism.",
+          "verdict": "avoid",
+          "explain": "The successful response and cursor do not establish an ingestion failure."
+        },
+        {
+          "label": "Follow the cursor with the same filter and identity, then compare the combined count",
+          "next": "compare",
+          "outcome": "The client tests whether ordinary pagination explains the dashboard's short list.",
+          "verdict": "best",
+          "explain": "A next cursor is direct evidence that the first page is not the complete result."
+        }
+      ]
+    },
+    "compare": {
+      "prompt": "The second page raises the combined count to 137, matching the catalog UI for the same filter. What should the dashboard change?",
+      "choices": [
+        {
+          "label": "Increase the first-page limit and treat any successful response as complete",
+          "outcome": "A larger limit may still truncate results and hides the API's explicit continuation contract.",
+          "verdict": "avoid",
+          "explain": "Correct clients follow paging metadata rather than assuming a fixed inventory size."
+        },
+        {
+          "label": "Implement cursor traversal and show refresh time or partial status when a page fetch fails",
+          "outcome": "The dashboard can represent the complete inventory and disclose an interrupted refresh.",
+          "verdict": "best",
+          "explain": "The observed mismatch came from consuming one page only. Failure state must remain distinct from an empty result."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A dashboard query returns only 50 services although the catalog UI shows more. The API response includes a next-page cursor and the request has no error. Is the strongest explanation an incomplete query, a missing catalog source, or an authorization failure?
+The query stopped after the first page. Follow the returned cursor until the API indicates completion. Compare the resulting entity IDs with the UI using the same scope, filters and identity before investigating access or missing sources.
+:::
+
+:::warning Common pitfalls
 - **Scraping portal HTML instead of querying the API.** HTML is a user interface and can change. Use the supported catalog API for integrations.
 - **Treating a descriptor as the final API entity.** Processing and relation stitching can add or change information in the returned view.
 - **Combining filters incorrectly.** Conditions in one filter set are ANDed; multiple sets are ORed. Check the intended logic with a small query.
 - **Ignoring pagination.** A limited first response may omit entities. Follow cursors when building full inventories.
 - **Using display names as identifiers.** Titles can change. Use stable entity references with kind, namespace, and name.
 - **Duplicating authoritative metadata.** Establish which system owns each field and how conflicts or removals are handled.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe why a service catalog uses consistent entity kinds, identity, metadata, and relationships.
 - Explain how source descriptors and API representations relate.
 - Identify when a REST API lets another platform tool consume normalized catalog data.
 - Apply AND and OR semantics to filter sets in an entity query.
 - Account for authorization, pagination, stale data, and ownership when integrating clients.
+:::
 
 ## Summary
 

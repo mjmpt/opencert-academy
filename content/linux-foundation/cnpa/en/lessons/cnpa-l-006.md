@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company has several product teams that each maintain their own deployment scripts, cluster credentials, and monitoring dashboards. New services take weeks to launch, and a routine node upgrade has different procedures in each team. The platform group proposes a shared platform that offers approved capabilities through a supported interface while keeping application ownership with product teams.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,61 @@ The platform group then tests a node upgrade in a representative environment. It
 
 For each offered capability, the team creates a short contract: eligible users, required inputs, resulting resources, limits, data handling, expected completion signal, and support owner. It adds telemetry for request success, failure, and duration. If developers repeatedly abandon a request because they cannot understand an error, the team improves the interface and error message instead of instructing users to bypass it. If a capability is rarely used, the team checks whether it solves a real need before adding more infrastructure.
 
-## Common pitfalls
+### Trace a failed request across ownership boundaries
 
+The media platform can diagnose a pending deployment by following one request identifier through its layers. The catalog says request `media-418` passed validation and names the source revision. The pipeline record shows that the image was built and scanned, then the deployment controller reports the same image reference in the selected cluster. This evidence makes a catalog validation failure and an image-build failure less likely. The Deployment has three desired replicas, but the Pod listing shows two assigned and ready and one Pending. Events for the Pending Pod report that no node satisfies its resource request. The best-supported immediate issue is scheduling capacity or placement constraints, not a portal rendering defect.
+
+There are still competing explanations inside that boundary. The node pool may lack free capacity, or a taint and workload toleration mismatch may exclude otherwise available nodes. The operator checks node allocatable resources, current requests, and Pod scheduling constraints before asking the platform team to add capacity. If capacity exists on a node that the Pod cannot use, adding more machines may waste time and cost. The product owner confirms whether the request's resource profile is accurate, and the platform owner checks whether the profile is an approved template value.
+
+The interface should return the exact status and link it to actionable evidence. “Deployment failed” does not tell a developer whether to edit source, wait for a pipeline, or contact the runtime owner. A useful result includes the request ID, target environment, object name, recent condition, and the support team responsible for that boundary, while avoiding exposure of credentials or sensitive configuration. The developer can then report a specific symptom instead of opening a duplicate ticket.
+
+The team resolves the case by correcting the verified constraint or capacity issue through its owned change process, then observes the controller schedule the Pod and checks a representative service request. It records request duration and the reason for the delay. That measurement can inform capacity planning, but a single incident does not justify a universal infrastructure expansion. Platform architecture is valuable when its layers make both action and ownership legible during normal delivery and failure.
+
+
+```oca-lab
+{
+  "id": "cnpa-006-trace-branch",
+  "type": "branch",
+  "title": "Trace the pending platform request",
+  "start": "layer",
+  "nodes": {
+    "layer": {
+      "prompt": "Request media-418 evidence: catalog validation passed; pipeline built and scanned the image; the Deployment uses that image; two of three Pods are Ready; the last Pod is Pending with an event that no node satisfies its resource request. Where should investigation go next?",
+      "choices": [
+        {"label": "Inspect allocatable capacity and the Pending Pod's resource requests, placement rules, taints, and tolerations with the runtime owner.", "next": "finding", "outcome": "The investigation follows the layer identified by the scheduler event.", "verdict": "best", "explain": "The request, build, and image evidence have passed. The Pending Pod event narrows the immediate issue to scheduling eligibility or capacity."},
+        {"label": "Rebuild the image and change the developer portal because every pending deployment starts at the interface.", "outcome": "Two already-cleared layers are changed without evidence.", "verdict": "avoid", "explain": "The catalog and pipeline records passed, and the event identifies a scheduling boundary. Rebuilding adds variables without testing the observed cause."}
+      ]
+    },
+    "finding": {
+      "prompt": "Runtime evidence: nodes have free allocatable capacity, but the Pod has a node selector that matches none of them; the approved service profile does not require that selector. What is the best resolution and verification?",
+      "choices": [
+        {"label": "Add more nodes immediately, then report success when the Pod is created.", "outcome": "Capacity is expanded without addressing the selector mismatch or proving service health.", "verdict": "avoid", "explain": "The nodes already have available capacity. More machines do not make a nonmatching selector eligible, and Pod creation alone is not a user outcome."},
+        {"label": "Have the profile owner correct the unsupported selector through the managed configuration, then verify scheduling, readiness, and a representative service request.", "outcome": "The verified scheduling mismatch is corrected and the user path is checked.", "verdict": "best", "explain": "The evidence identifies a profile constraint rather than a capacity shortage. Correct it at its owner and verify both Kubernetes state and service behavior."}
+      ]
+    }
+  }
+}
+```
+:::predict A platform request passed catalog validation and image build, but one Pod is Pending with an event that no node satisfies its resource request. Which owner and evidence should be consulted next?
+Follow the scheduler evidence with the runtime owner. Compare node allocatable resources with Pod requests and placement constraints such as selectors, taints, and tolerations. The successful catalog and pipeline records make those earlier layers less likely as the immediate cause. Verify application behavior after the Pod becomes Ready.
+:::
+
+:::warning Common pitfalls
 - **Calling the portal the platform.** Trace the workflow through APIs, automation, runtime, and operations.
 - **Giving every developer cluster-admin credentials for self-service.** Expose scoped capabilities through a controlled interface.
 - **Assuming Kubernetes performs every delivery task.** Image building, approval, secrets integration, and release policy usually involve other systems.
 - **Ignoring shared-service failure modes.** Define what existing workloads and new requests can do when dependencies fail.
 - **Optimizing for component count.** Evaluate whether each capability improves delivery, reliability, or supportability.
 - **Changing templates without compatibility planning.** Version interfaces and communicate migrations that affect downstream teams.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the relationship between a developer interface, automation, Kubernetes, and underlying infrastructure.
 - Distinguish control-plane functions from node functions and application delivery work.
 - Identify common platform capabilities and the controls needed for safe self-service.
 - Explain why shared integrations, ownership, failure modes, and feedback signals matter.
 - Evaluate architecture through developer outcomes and operational responsibilities.
+:::
 
 ## Summary
 

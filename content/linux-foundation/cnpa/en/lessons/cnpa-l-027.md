@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health software company has a platform team of six supporting forty application teams. Leadership says the internal platform should make routine work easier, but the only dashboard reports cluster uptime and monthly cloud spend. Developers still wait several days for a test namespace, and teams create their own deployment scripts. The platform lead needs measures that reveal where the service helps, where work is blocked, and whether a change improved delivery without hiding reliability problems.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,26 @@ The team then runs a two-week pilot with a clear owner field and a maintained te
 
 This workflow turns measurement into a learning loop. The platform team picks a bottleneck, makes a limited change, and observes several outcomes. It publishes the definition with the chart so consumers can challenge the calculation. When an instrumentation gap is found, the team records it and avoids presenting an incomplete number as exact. A measure is useful when it helps a named group choose a next action.
 
-## Common pitfalls
+:::predict Median preview readiness improved from 42 to 31 minutes, while support tickets rose from 8 to 19. Queue age fell, but tickets mention repeated cleanup failures. What evidence should the platform lead examine before calling the change an efficiency improvement?
+Compare the number of previews in each period, the proportion that failed cleanup and the time users and support staff spent resolving them. A faster median can coexist with more cleanup work. Trace a sample of tickets back to the affected previews to measure that cost.
+:::
 
+:::warning Common pitfalls
 - **Counting portal visits as adoption.** Track completed tasks and ask whether users return to manual paths.
 - **Using ticket closure time without a stable start event.** Define when the clock begins and what counts as completion.
 - **Publishing one average for every workload.** Segment unlike services and preserve their operating context.
 - **Optimizing speed alone.** Pair flow time with reliability, security, cost, and developer experience.
 - **Turning a diagnostic into an individual quota.** Use measures to improve the system, not rank people by activity counts.
 - **Building a large telemetry system before checking the question.** Start with data that supports the next decision and improve instrumentation as needed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a platform activity count from a measure of developer or service outcome.
 - Define a metric with a consistent event boundary, population, and reporting window.
 - Pair efficiency measures with quality and reliability signals.
 - Use qualitative evidence to explain a metric change before selecting an intervention.
 - Interpret results at a level where the team can act, retaining context across service types.
+:::
 
 ## Summary
 

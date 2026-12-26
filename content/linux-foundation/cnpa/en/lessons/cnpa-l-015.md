@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer sees checkout errors shortly after a platform team changes a shared ingress configuration. Application owners report timeouts, while the cluster dashboard shows healthy nodes. The incident lead must restore service without letting several teams make conflicting changes. The platform team needs a response structure that contains the impact, preserves useful evidence, and produces a controlled recovery.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,84 @@ A compact incident log might look like this:
 
 This timeline avoids speculation. The later review can connect the change request, configuration revision, observed symptoms, mitigation, and verification. If the facts change, add a correction with its timestamp rather than silently editing history.
 
-## Common pitfalls
+### Worked case: contain the ingress regression
 
+At 14:02, the checkout alert reports a 19 percent server error ratio in the east region. The previous hour held below 1 percent. The cluster dashboard shows all worker nodes Ready, and the payment service reports no database saturation. A shared ingress configuration revision was applied at 13:56. These facts make the revision a strong lead, but timing alone does not establish cause. The commander asks for three separate evidence checks and assigns owners, keeping mitigation decisions in the incident channel.
+
+The first operator compares the active ingress configuration with the last known good revision. The timeout changed from 60 seconds to 8 seconds. The application owner checks traces for failed checkout requests and finds upstream work lasting 11 to 14 seconds before the ingress returns a timeout. A second operator checks another route through the same ingress and finds that catalog requests, which finish in under 2 seconds, remain healthy. The evidence supports a timeout mismatch affecting slower checkout work. It does not support a cluster-wide node failure. A database explanation is also less likely because database saturation is absent and traces show requests are terminated at the ingress boundary.
+
+The commander asks whether reverting is safe. The change record shows no dependent release, and the prior configuration is still available in the delivery repository. The technical lead proposes restoring that revision, predicts checkout errors will fall, and names the error ratio and a synthetic purchase as verification. The commander authorizes a single operator to apply the reviewed revision. Other responders pause edits to the shared ingress until the result is known. This avoids changing the timeout and scaling the application at the same time, which would make the outcome harder to interpret.
+
+After reconciliation, the error ratio drops to 2 percent, then below 1 percent. A synthetic purchase with test data succeeds. The team watches latency and errors through the agreed observation period. Recovery is recorded only after the application owner confirms the customer path. The investigation remains open for follow-up because the configuration review failed to compare timeout values with the checkout request duration. The team assigns an owner to add a representative slow-path check and another to update the shared ingress review checklist. The timeline records the configuration revision, trace durations, revert, and signals. It does not claim that an individual caused the incident.
+
+Competing explanations were useful because each produced a testable prediction. If node health were responsible, failures might span unrelated workloads or correlate with unavailable nodes. If the database were saturated, traces and database metrics would show pressure downstream. Instead, the short ingress timeout aligned with the trace duration and the affected route. The team chose a reversible correction with a customer-facing success criterion, then preserved the remaining uncertainty as follow-up work.
+
+:::predict Before the team changes production, which evidence most directly supports reverting the ingress revision, and what signal should confirm the action worked?
+The changed timeout is shorter than observed checkout work, and traces show requests timing out at that boundary. Restore the reviewed prior revision alone, then verify the checkout error ratio and a synthetic purchase. Node health does not explain the route-specific trace timing, and changing several components together would weaken the diagnosis.
+:::
+
+
+```oca-lab
+{
+  "id": "cnpa-l-015-incident-branch-v1",
+  "type": "branch",
+  "title": "Coordinate the checkout incident",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Evidence is visible before this decision: checkout errors rose to 19 percent after an ingress revision; nodes are Ready; database saturation is absent; traces show 11 to 14 second checkout work while the ingress timeout is 8 seconds. What should the incident lead do?",
+      "choices": [
+        {
+          "label": "Assign owners to verify the changed timeout against traces, then propose one reviewed revert with an error ratio and synthetic purchase as success signals.",
+          "next": "recover",
+          "verdict": "best",
+          "outcome": "A reversible, evidence-linked mitigation is prepared",
+          "explain": "The trace duration exceeds the changed timeout, and the other signals weaken node and database explanations. Separate investigation and command, then change one factor and name verification signals."
+        },
+        {
+          "label": "Scale every checkout component and edit the ingress timeout at the same time.",
+          "verdict": "avoid",
+          "outcome": "The incident gains several unmeasured changes",
+          "explain": "Concurrent edits obscure which action affected errors and may add risk. The evidence points to a specific boundary that can be checked and reverted."
+        }
+      ]
+    },
+    "recover": {
+      "prompt": "The reviewed prior ingress revision is restored. Evidence is now visible: checkout errors fall from 19 percent to 2 percent, the synthetic purchase succeeds, and traces no longer end at the 8 second boundary. What closes the incident response?",
+      "choices": [
+        {
+          "label": "Close immediately because the configuration apply succeeded and delete the incident timeline.",
+          "verdict": "avoid",
+          "outcome": "Customer recovery and useful evidence remain unverified",
+          "explain": "An apply result is not a user outcome. Preserve factual timestamps and verify service signals before announcing recovery."
+        },
+        {
+          "label": "Keep the incident in monitoring through the agreed observation period, confirm customer signals with the service owner, and assign owned follow-up actions.",
+          "verdict": "best",
+          "outcome": "Recovery is verified and the remaining cause is tracked",
+          "explain": "The change has a positive signal, but sustained health and owner confirmation establish recovery. Follow-up work addresses the review gap without confusing mitigation with prevention."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Letting the most senior engineer command and debug at once.** Assign coordination separately so the technical investigation has a clear owner.
 - **Making several uncoordinated production changes.** Route proposals through the commander and record the expected signal for each action.
 - **Declaring recovery from a green deployment.** Verify the customer-facing function and the signals tied to the incident.
 - **Treating a mitigation as a root-cause fix.** Track follow-up work with owners and completion criteria.
 - **Writing blame into the timeline.** Record observable actions and system conditions, then improve processes and safeguards.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify incident command as coordination of people, priorities, and communication.
 - Distinguish the incident commander from technical investigation ownership.
 - Choose stabilizing actions based on impact, evidence, and reversibility.
 - Verify recovery with service-level signals that reflect user outcomes.
 - Explain why a post-incident review should produce tracked learning actions.
+:::
 
 ## Summary
 

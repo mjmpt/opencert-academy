@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team receives repeated tickets asking for the same managed database configuration. Each request needs an environment name, a supported engine version, and a storage size within a team limit. The team wants application owners to submit a Kubernetes object that can be reviewed and processed consistently, without granting them access to edit the underlying cloud resources.
+:::
 
 ## What you need to know
 
@@ -134,21 +134,84 @@ The schema rejects an unlisted engine or missing required field, but does not cr
 
 The choice follows the shape and lifecycle of the request. For this example, a small declarative request and Kubernetes-native access justify a CRD. The external database remains in its proper backing service; the custom resource records the platform request and its observable status.
 
-## Common pitfalls
+### Worked case: define a database request contract
 
+A finance team repeatedly asks for reporting databases. Tickets arrive with inconsistent engine names, storage values, and environment labels. The platform group proposes a namespaced `DatabaseRequest` resource with a small contract: engine, size class, and backup tier. The provider account, network identifiers, credentials, and internal subnet selection stay inside the platform implementation. The API should validate what can be checked at admission and expose a clear status once a controller is added.
+
+During review, a sample request uses `engine: postgres`, `sizeClass: medium`, and `backupTier: standard`. The CRD schema requires those fields and restricts values to the supported options. A second request uses `sizeClass: huge`. The API rejects it before storage because the enum does not include that value. This is a useful contract failure: the caller gets fast feedback and no controller has to interpret an unsupported request. A third request passes schema validation but asks for a region where the provider account has no remaining quota. That request is structurally valid but cannot be fulfilled now.
+
+The platform team compares two explanations for the third request's delay. One is malformed input that escaped schema checks. The stored object shows valid fields and a current API version. The other is a runtime constraint. The controller status reports a quota failure from its provisioning path. That evidence means changing the CRD schema would be the wrong response. The team reports the quota condition in status and gives the requester a retry or approved alternative path. Schema rules handle stable shape; runtime reconciliation handles external capacity and service conditions.
+
+The group also tests access boundaries. Finance users can create and read requests in their namespace but cannot edit provider configuration or read provider credentials. The controller identity has only the external permissions needed for the supported database operations. The team confirms that the custom resource alone does not create infrastructure: without a controller, it is only validated API data. A development instance of the controller processes a request and reports observed status. The service owner defines what deletion means, including whether the external database is deleted and how backup retention is honored.
+
+Before rollout, the team reviews naming and versioning because clients will depend on the group, kind, plural resource name, and field semantics. A narrow `v1` contract can hide internal implementation changes, but it still needs compatibility discipline. The schema is tested with valid and invalid examples, RBAC is checked for the new resource, and the controller reports conditions that distinguish pending, ready, and blocked states. This design makes self-service consistent without exposing provider internals or promising that API acceptance equals provisioning completion.
+
+:::predict A request passes the CRD schema, is stored by the API server, and then the controller reports that the provider quota is exhausted. Should the schema reject the request, or should the platform report a runtime condition?
+Keep the schema focused on stable, structural constraints and report quota exhaustion as a runtime condition in the request status. The object is valid intent, though it is not currently fulfilled. A CRD defines and validates the API shape; a controller handles external availability and communicates progress or failure.
+:::
+
+
+```oca-lab
+{
+  "id": "cnpa-l-020-crd-branch-v1",
+  "type": "branch",
+  "title": "Triage a DatabaseRequest contract",
+  "start": "validate",
+  "nodes": {
+    "validate": {
+      "prompt": "Evidence is visible: the CRD requires engine, sizeClass, and backupTier; huge is not an allowed sizeClass; a separate medium request passes schema but its controller reports provider quota exhaustion. What should the platform team do?",
+      "choices": [
+        {
+          "label": "Keep the unsupported huge value rejected and report quota exhaustion as a runtime status on the valid request.",
+          "next": "access",
+          "verdict": "best",
+          "outcome": "Structural and runtime failures remain distinguishable",
+          "explain": "The enum violation is invalid input. Quota is an external runtime condition and does not make the API shape invalid."
+        },
+        {
+          "label": "Add huge to the enum and change the schema to reject all requests whenever quota is exhausted.",
+          "verdict": "avoid",
+          "outcome": "The contract now promises unsupported capacity",
+          "explain": "A schema change cannot create quota, and current provider capacity is not a stable structural rule for every request."
+        }
+      ]
+    },
+    "access": {
+      "prompt": "Evidence is visible: finance can create requests only in its namespace, cannot read provider credentials, and the controller identity can provision only approved database operations. A valid request remains quota-blocked. What is the next safe step?",
+      "choices": [
+        {
+          "label": "Give finance the provider credential so requesters can retry directly in the cloud console.",
+          "verdict": "avoid",
+          "outcome": "The abstraction's security boundary is bypassed",
+          "explain": "The provider identity is controlled platform authority. Quota remediation belongs with its owner and should not expose credentials to requesters."
+        },
+        {
+          "label": "Keep the access boundaries, expose the quota condition and an approved retry or alternative, and verify status after capacity is available.",
+          "verdict": "best",
+          "outcome": "The requester gets an actionable condition without broader authority",
+          "explain": "Kubernetes request permissions and provider cloud permissions are separate controls. A runtime constraint should be communicated without granting users provider access."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming a CRD provisions infrastructure by itself. Install or identify the controller that consumes its instances.
 - Putting provider credentials and account-specific implementation details in the user-facing `spec`. Keep the contract narrow and protect credentials separately.
 - Treating schema validation as proof of runtime availability. A valid object can still fail because of quota, capacity, or provider errors.
 - Forgetting RBAC for the new API group and plural resource. Grant only the actions and namespaces that each role needs.
 - Storing application records or telemetry as custom resources. Use the Kubernetes API for compact configuration and workflow objects, not bulk operational data.
 - Adding a finalizer without a documented cleanup owner or recovery path. A missing controller can leave deletion blocked.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the CRD, which defines a resource type, from a custom resource instance and its controller.
 - Select a CRD for a small declarative API that benefits from Kubernetes tooling and object conventions.
 - Identify how schema validation, scope, version, and RBAC shape a safe self-service API.
 - Recognize when an aggregated API or separate service better fits specialized behavior or data needs.
+:::
 
 ## Summary
 

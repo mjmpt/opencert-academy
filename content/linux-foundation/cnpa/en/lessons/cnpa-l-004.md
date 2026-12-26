@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public-sector payments provider has repeated deployment failures after teams copy pipeline files from an old repository. A failed release requires operations staff to run manual recovery commands, while developers wait for a separate weekly release window. The platform and application leads need a delivery model that gives teams fast feedback, keeps production changes reviewable, and turns incidents into improvements rather than blame.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,35 @@ This path keeps teams responsible for their work while providing shared automati
 
 After several releases, the pilot team compares evidence with its baseline. It checks whether test feedback arrived sooner, whether manual recovery decreased, and whether the production service remained within its reliability targets. It also asks whether approvals and pipeline messages are understandable. If deployment time improved but incidents increased, the workflow needs adjustment. The team may add a missing check or improve staged rollout behavior before offering the template to more services.
 
-## Common pitfalls
+### Use the incident to test the delivery contract
 
+The payments incident has competing explanations at first. The restart pattern could indicate an application defect, a missing configuration value, an unhealthy dependency, or a pipeline that promoted an artifact different from the one tested. The responder preserves the rollout identifier and compares deployment events, container logs, the secret reference metadata, and the versioned artifact record. The logs show the worker exits while parsing configuration. The deployment record points to the expected image digest, and the secret object exists, but the referenced key is absent. This evidence makes a code regression less likely and identifies the configuration contract as the immediate failure boundary.
+
+Recovery and prevention are separate decisions. The on-call team follows the approved rollback or mitigation procedure to restore payment processing, then checks the service's user-facing health indicators. It avoids printing secret values into the incident channel. After service is stable, the product owner confirms which key the application expects, while the platform owner checks why the shared template accepted a reference that could not be resolved. Each team records evidence from its layer rather than assuming ownership based on where the alert appeared.
+
+The corrective change adds a safe validation that confirms required references exist without exposing their contents. A test deployment exercises the same configuration path used in production. The team then verifies the template change against a controlled missing-key case and a valid reference before closing the follow-up. A successful pipeline run is not enough if the test bypasses the production configuration mechanism.
+
+The before-and-after review uses the baseline measures already collected: feedback time, release lead time, manual recoveries, and service reliability. It also checks whether responders can find the rollback owner and whether teams understand a failed check. If the number of releases rises but the same configuration incident recurs, the delivery contract has not improved. The useful outcome is a reliable, explainable path that catches this class of mismatch earlier and leaves a clear human decision for production approval.
+:::predict Payment workers restart after a release. The image digest matches the tested artifact, logs show configuration parsing failure, and the referenced secret object exists. Which boundary should be checked next?
+Inspect the required key reference and its metadata without exposing secret contents, then compare it with the application's expected configuration. The evidence lowers the likelihood of an artifact mismatch and points toward the configuration contract. Confirm recovery with service health, not just a successful redeployment.
+:::
+
+:::warning Common pitfalls
 - **Calling a weekly integration event CI.** Integrate frequently and run automated checks as changes arrive.
 - **Treating CI as the whole delivery system.** Add deployable artifacts, promotion, operational checks, and feedback from production.
 - **Confusing continuous delivery with automatic production deployment.** Teams may retain deliberate release approval while keeping changes ready to deploy.
 - **Measuring only deployment frequency.** Pair speed measures with reliability, failure recovery, and user impact.
 - **Assigning every production issue to operations.** Bring the service team into diagnosis and follow-up while platform owners handle shared services.
 - **Writing incident reviews that blame an individual.** Examine system conditions and assign concrete, verifiable corrective work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish CI from continuous delivery and continuous deployment.
 - Explain how platform capabilities support, but do not replace, product team ownership.
 - Identify small batches, automated checks, visible feedback, and fixing a broken build as collaborative practices.
 - Describe an incident response that coordinates platform and product expertise.
 - Explain how a blameless review converts operational learning into changes to tests, automation, and documentation.
+:::
 
 ## Summary
 

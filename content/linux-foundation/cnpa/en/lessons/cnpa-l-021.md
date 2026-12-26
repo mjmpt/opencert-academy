@@ -37,9 +37,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company asks its platform team for a private object store and an application identity. Developers should request these through the Kubernetes API without receiving direct cloud console access. The team must decide how Kubernetes objects cause external resources to be provisioned, where credentials belong, and how deletion affects the cloud account.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,38 @@ For a higher-level API, a Composition can combine several managed resources as o
 | Manual cloud console | Provider's native console or API | Human identity and account permissions | Harder to review and reproduce through Git |
 | Observe-only managed resource | Kubernetes representation of existing external object | Provider observes without changing it | It does not imply ownership or safe deletion |
 
-## Common pitfalls
+### Worked case: diagnose a managed bucket request
 
+An application team submits a managed bucket object for a media archive. The Kubernetes API accepts it, but after several reconciliation intervals the object is not Ready. The requester assumes the bucket exists because the manifest applied cleanly. The platform operator captures the resource conditions, events, provider controller logs, and the relevant cloud-side object listing before changing credentials or deleting the request.
+
+The object condition says the provider cannot create the bucket because its configured identity lacks permission for the requested operation. The provider pod is running and the resource schema matches the installed API version. These observations weaken two competing explanations: a controller crash and a manifest rejected by an incompatible schema. A cloud audit record shows the attempted request was denied. The team checks the provider identity's role and confirms the needed action is absent. It does not grant broad administrator access. The cloud owner proposes a narrowly scoped permission for the target account and operation, then reviews the change under the normal access process.
+
+After the permission is corrected, the provider reconciles the same managed resource. Its conditions progress to Ready and Synced, and the cloud-side listing shows the expected object. The team still checks the external properties required by the ticket, rather than treating a condition alone as proof that all business requirements were met. The platform engineer records the resource name, provider revision, observed condition, and verification result. The application team receives the namespace-level status without receiving cloud credentials.
+
+Before accepting the request as complete, the team reviews lifecycle authority. The resource uses management settings that allow creation and updates, while deletion behavior is explicitly considered. If the Kubernetes object is removed, a finalizer may keep it present while the provider handles external cleanup. If deletion is prohibited or the provider cannot complete it, the external object may remain and continue to incur cost. The ticket therefore states whether the archive is disposable, how retention is handled, and who approves deletion. A finalizer is not removed merely to make a terminating object disappear.
+
+The case also clarifies the difference between direct managed resources and a platform composite API. A direct bucket resource exposes provider-specific fields and is appropriate for a controlled platform operator. For general application teams, a composition could expose a smaller request with approved retention and access settings, then create the required lower-level resources. In either design, Kubernetes RBAC limits who can submit requests, while cloud permissions limit what the provider identity can do. Readiness, authority, and lifecycle evidence must all agree before a request is declared complete.
+
+:::predict The managed resource is accepted by the API, the provider is running, and its condition reports an authorization denial. Which evidence should guide the next change?
+Inspect the denied operation and provider identity permissions, then request the narrow required permission through the cloud access process. Confirm the same object reconciles to Ready and Synced and verify the external resource. Reinstalling the provider or deleting the resource does not address a demonstrated authorization boundary.
+:::
+
+:::warning Common pitfalls
 - Assuming Kubernetes provisions external infrastructure by itself. Install and configure a controller or provider that supports the resource kind.
 - Treating a custom resource as proof that the external object is ready. Inspect conditions and provider events.
 - Copying a manifest from another provider version without checking the installed schema. Validate the API version and fields against the package in use.
 - Giving the provider broad cloud administrator privileges. Scope the external identity and restrict who can submit provisioning requests.
 - Assuming deletion of a Kubernetes object is harmless. Establish external deletion, retention, backup, and finalizer behavior first.
 - Treating an observe-only policy as import into full management. Observation does not itself grant update authority or establish the desired lifecycle contract.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the provider or controller that translates a Kubernetes API request into an external infrastructure action.
 - Distinguish the in-cluster custom resource from the external resource it represents.
 - Explain why a provider needs external credentials and why Kubernetes RBAC alone does not constrain cloud permissions.
 - Select direct managed resources for provider-level control and a composite API when a platform needs a smaller consumer contract.
 - Evaluate readiness, synchronization, deletion, and management policy before declaring a provisioning request complete.
+:::
 
 ## Summary
 

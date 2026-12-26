@@ -33,9 +33,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company maintains a service that assigns delivery routes. Developers merge large batches near the end of each week, and a production issue recently came from a change that passed a local build but failed an integration test. The team needs a repeatable check for every shared change, with results visible to reviewers before they approve a merge.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,83 @@ A pull request changes how a route handles a road closure. The unit test fails a
 
 For broader teams, define the expected checks in repository policy and document who owns the workflow. Review failed runs for patterns. A test that fails only on one worker may indicate environment assumptions. A test that fails intermittently may be nondeterministic or rely on an external service. Stabilize the check or isolate the dependency; otherwise contributors learn to distrust the status and may repeatedly rerun without understanding the cause.
 
-## Common pitfalls
 
+### Worked case: a green check with an incomplete signal
+
+At 09:12, a route-service pull request shows a passing compile job and a failed integration job. The compile log records commit `4f82c1a`; the integration report is empty, and its runner log ends before the test command. The author says the change is safe because the unit tests passed. The release coordinator sees a red required status and asks whether to retry, merge, or repair the test.
+
+There are at least three explanations. The code may have broken the route behavior. The integration environment may have failed before the test ran. Or the report upload may have failed after a completed test. Separate these using the available evidence. The runner log ending before command execution supports an infrastructure interruption. It does not show a passing integration test. The empty report alone is ambiguous, since a test could fail before writing it. Compare job timestamps, runner allocation events, command start markers, and the commit SHA shown in both jobs. Here the integration job never starts its command, while a second run on the same SHA completes and reports a route assertion failure for a closed-road fixture. The first run was infrastructure failure; the reproducible second result is a code defect.
+
+The team keeps the merge blocked, assigns the assertion to the route author, and records the first run separately as runner availability data. It does not label both failures flaky or let a retry erase the evidence. After the fix, the same fixture passes on the same source revision, and the required status becomes green. This sequence shows why a useful CI loop preserves logs and reports, ties results to a revision, and distinguishes “not executed” from “executed and passed.” A reviewer can now explain exactly what the green status establishes: the configured checks ran against the reviewed commit and produced successful results.
+
+:::predict Given the timestamps, missing report, and second run’s assertion failure, what should the reviewer conclude before approving this change?
+
+The first attempt is an infrastructure failure because its command never started. The second is an executed test failure, so the change remains blocked until the route assertion is fixed and the required check passes on the reviewed revision.
+:::
+
+```oca-lab
+{
+  "id": "cnpa-008-ci-diagnosis",
+  "type": "branch",
+  "title": "Classify the CI failure",
+  "prompt": "Use the job timeline and test evidence to decide whether the route change is ready to merge.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Evidence: compile passed on 4f82c1a. The first integration job ended before the test command and has no report. A second run on the same revision started the test and failed the closed-road assertion. What should happen now?",
+      "choices": [
+        {
+          "label": "Merge because compile passed and the first integration report is empty.",
+          "verdict": "avoid",
+          "outcome": "Required behavior remains unvalidated",
+          "explain": "Compile success does not establish route behavior. The second run provides a real failing test result."
+        },
+        {
+          "label": "Keep the required check blocked and fix the reproducible route assertion.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "The code defect remains visible",
+          "explain": "The second run executed and failed on the same revision. A retry does not erase a reproducible assertion failure."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After a code change, the closed-road test passes on revision 4f82c1b. The required integration job ran to completion and uploaded its report. What is the appropriate release evidence?",
+      "choices": [
+        {
+          "label": "Record the completed pass on 4f82c1b and retain the first attempt as runner failure evidence.",
+          "verdict": "best",
+          "outcome": "The tested revision and failure categories are clear",
+          "explain": "The final pass is tied to the reviewed revision. Keeping the initial runner failure preserves operational evidence."
+        },
+        {
+          "label": "Delete earlier records and mark the whole sequence as flaky.",
+          "verdict": "avoid",
+          "outcome": "Useful diagnostic history is lost",
+          "explain": "The first attempt never ran the test, while the next run exposed a reproducible defect. Those are distinct outcomes."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Integrating only at release time.** Merge small changes regularly and run checks against the shared result.
 - **Treating a green badge as proof of correctness.** Confirm the workflow includes meaningful tests for the changed behavior.
 - **Running unrelated jobs serially.** Use dependency relationships so independent checks can provide feedback concurrently.
 - **Hiding flaky failures with retries alone.** Find the nondeterminism or dependency problem and make the result dependable.
 - **Putting deployment credentials in every job.** Limit permissions to the task and separate validation from release authority.
 - **Calling a test pipeline a production release.** CI validates changes; CD and release controls govern delivery and deployment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe how frequent commits and automated checks support integration.
 - Identify triggers, jobs, runners, tests, results, and artifacts in a pipeline.
 - Decide which jobs can run concurrently and which need an earlier result.
 - Explain why actionable feedback and reliable tests matter to team trust.
 - Distinguish CI checks from continuous delivery and production deployment.
+:::
 
 ## Summary
 

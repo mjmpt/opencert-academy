@@ -31,9 +31,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A platform team supports six application squads that run tests differently and discover failures late in release week. The team wants a common pipeline that gives quick feedback, preserves evidence, and blocks deployment when required checks fail. It must remain understandable when a job fails or a runner is unavailable.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,82 @@ When a pipeline reports a failed unit test, retain the report and mark the requi
 
 A useful rollout begins with one service. Compare its old manual steps with pipeline jobs, verify artifact contents, and test failure behavior deliberately in a nonproduction branch. Confirm that a failing test blocks packaging, that the deployment job receives only the intended variable, and that artifact access is limited. Then publish the shared template and migration guidance for other squads. Keep an escape path for emergencies, but log its use and follow it with a review.
 
-## Common pitfalls
 
+### Worked case: separating a failed test from a lost runner
+
+A release candidate has three validation jobs. Lint and unit tests pass on revision `b71d2e0`. The integration job is marked failed, but its log contains only runner allocation and cleanup messages. A later manual retry passes, and the release manager asks to proceed. The team also has a queue-time alert showing that the runner pool was saturated during the first attempt. Two interpretations remain: the test exposed a defect that disappeared, or the test never ran during the first attempt.
+
+The team checks the job timeline, command markers, report artifact, and retry’s source revision. The first attempt never records test process startup and has no test report. The retry uses the same revision and records all test cases as passed. Queue time and runner events align with the first attempt. This supports an infrastructure failure for the original job, not a test failure. It still does not establish whether the integration test is a required gate or whether the retry used equivalent configuration. The team confirms the job is required and compares environment variables and service image references between attempts. They match.
+
+The release record retains both attempts, classifying the first as runner unavailable and the second as completed successfully. The team adds runner capacity review to the release follow-up rather than suppressing the failure. If the first log had shown test startup followed by an assertion failure, the retry would not erase that result; the code and test evidence would need review. If the attempts used different service images, the pass would not validate the same conditions. This case separates execution evidence from status labels and demonstrates why retries need context. The release can proceed because a required, equivalent check completed successfully on the candidate revision, while the infrastructure incident remains visible for capacity work.
+
+:::predict Which evidence makes the retry meaningful for this release decision?
+
+The first attempt never started tests, the retry used the same revision and equivalent environment, and the required job completed with a report. Retain the infrastructure failure record and pass based on the completed required check.
+:::
+
+```oca-lab
+{
+  "id": "cnpa-014-pipeline-diagnosis",
+  "type": "branch",
+  "title": "Decide from pipeline execution evidence",
+  "prompt": "Classify the failed attempt and verify the release candidate checks.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Evidence: lint and unit tests passed on b71d2e0. Integration shows runner allocation and cleanup only, no test start or report. Queue saturation occurred then. A retry passed. What is the first classification?",
+      "choices": [
+        {
+          "label": "Treat the first attempt as a code failure because its status is red.",
+          "verdict": "avoid",
+          "outcome": "A runner failure is mislabeled as a test defect",
+          "explain": "The log contains no test process or assertion. Status alone does not identify cause."
+        },
+        {
+          "label": "Classify the first attempt as infrastructure failure and compare retry revision and environment.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "The status is interpreted from execution evidence",
+          "explain": "There is no evidence the test ran. The retry must be checked for equivalence."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The retry ran the required suite on b71d2e0 with the same service image and configuration, and uploaded a passing report. What is the decision?",
+      "choices": [
+        {
+          "label": "Accept the completed required check and retain the first attempt as runner-capacity evidence.",
+          "verdict": "best",
+          "outcome": "Release and infrastructure evidence stay distinct",
+          "explain": "The retry validates the same revision under equivalent conditions."
+        },
+        {
+          "label": "Ignore the retry because any earlier red status permanently invalidates the revision.",
+          "verdict": "avoid",
+          "outcome": "Equivalent completed validation is discarded",
+          "explain": "The failed attempt never ran the test. The required check completed successfully on the same candidate."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Putting all work in one long job.** Split clear tasks so independent checks can run concurrently and failures are easier to diagnose.
 - **Deploying after a skipped check.** Require the correct statuses and treat unavailable checks as unvalidated.
 - **Rebuilding an artifact downstream.** Pass the tested artifact forward and associate it with its source revision.
 - **Caching sensitive or stale files.** Use deliberate cache keys and keep secrets out of caches.
 - **Retrying every failure.** Distinguish transient runner problems from reproducible code defects.
 - **Measuring only duration.** Track queue time, failure causes, and reliability alongside speed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish pipelines, jobs, stages, and runners.
 - Select triggers and dependencies that provide useful feedback without unsafe release paths.
 - Explain how failed checks should gate packaging and deployment.
 - Describe artifact and cache roles in repeatable delivery.
+:::
 
 ## Summary
 

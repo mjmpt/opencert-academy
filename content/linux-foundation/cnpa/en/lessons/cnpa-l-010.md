@@ -37,9 +37,9 @@ status: draft
 exam_version: Current CNCF CNPA curriculum, unversioned
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software company runs a patient scheduling API and a billing service in Kubernetes. A security review finds that traffic is encrypted at the external gateway, but east-west service calls rely on namespace boundaries and rotating shared credentials. The platform team needs to establish which workloads may communicate, verify their identities, and constrain network reachability during a staged rollout.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,36 @@ During rollout, deploy enforcement in a way that preserves a recovery path. Firs
 
 An incident response should distinguish identity failure from reachability failure. A connection timeout may indicate network policy, routing, or an unavailable endpoint. A TLS alert may point to trust or certificate validation. An application 403 after a successful handshake points toward authorization. Logs should avoid private key material and tokens. Record identity names, policy decisions, and correlation identifiers that help operators diagnose the issue without exposing secrets.
 
-## Common pitfalls
 
+### Worked case: a service-to-service request times out
+
+A billing Pod can resolve the hostname of a reporting service, but requests to its API time out. The deployment ticket says the new service identity was granted access yesterday. The application log shows repeated connection timeouts, not authorization denials. DNS lookup returns the expected service address. A teammate proposes widening the reporting service account role, while another proposes allowing all egress from the billing namespace.
+
+Those changes target different layers and neither is justified by the current evidence. Identity authorization controls what an authenticated principal may do. Network policy controls permitted traffic paths. A timeout can indicate a blocked path, a listener problem, an incorrect port, or a destination that is not ready. An authorization failure usually has a response or audit evidence that identifies the denied operation, though the exact signal depends on the application. The operator checks the reporting service endpoints and finds ready endpoints on the expected port. A controlled connection from an approved diagnostic workload in the same namespace succeeds, while the billing Pod cannot establish the connection. The billing Pod’s labels match an egress policy selector that permits DNS but omits the reporting destination.
+
+The team narrows the fix to the intended destination and port, then tests from the billing workload. It leaves the role unchanged because no denied API action was observed. It also avoids opening all egress, which would mask the missing policy path and grant unrelated reachability. If the narrow rule does not resolve the timeout, the next checks are the effective Pod labels, policy selection, destination port, and service endpoints. This order makes each change answer a question. The case demonstrates that “identity was changed recently” is temporal evidence, not proof of an authorization fault. Check the symptom at the layer that can produce it, then use a scoped correction and verify the same request again.
+
+:::predict Given successful DNS, ready endpoints, and a timeout isolated to one workload, which layer should be checked first?
+
+Inspect the billing Pod’s effective egress policy selection and permitted destination and port. The evidence points to reachability. Leave identity permissions unchanged unless an authorization denial is observed.
+:::
+
+:::warning Common pitfalls
 - **Treating a namespace as an authenticated identity.** A namespace is a useful organizational boundary, but peer authentication still requires a trustworthy identity mechanism.
 - **Assuming NetworkPolicy always enforces itself.** Confirm the network plugin supports it and validate allowed and blocked flows.
 - **Using broad workload selectors.** Review which processes could satisfy each selector and scope registration to the intended service.
 - **Confusing encryption with authorization.** TLS protects and authenticates a connection; application rules still decide permitted actions.
 - **Embedding long-lived credentials in images.** Obtain short-lived identity at runtime and verify renewal and trust configuration.
 - **Testing only the successful request.** Negative tests reveal whether unintended sources or identities are also accepted.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish workload identity, transport encryption, network reachability, and application authorization.
 - Explain how SPIFFE IDs and SVIDs support service authentication across changing infrastructure.
 - Describe SPIRE registration and attestation at a conceptual level.
 - Recognize that Kubernetes NetworkPolicy enforcement depends on a supporting network plugin.
 - Choose layered controls and test both permitted and denied communication paths.
+:::
 
 ## Summary
 
