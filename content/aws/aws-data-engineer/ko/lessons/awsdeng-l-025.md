@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-025
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-2
+lang: ko
 title: KMS 암호화 및 개인정보 보호 제어로 데이터 보호
 summary: S3 데이터 레이크의 암호화 설정을 선택하고, 데이터를 쓰고 읽는 서비스가 선택한 키를 사용할 수 있는지 확인합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/encryption-at-rest.html
+  title: Encryption at Rest in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - Lake Formation supports data encryption with AWS Key Management Service (AWS KMS)
+  - The AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys
+  - every KMS key must have a key policy
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/storage-permissions.html
+  title: Storage access management
+  checked: '2026-12-13'
+  expect:
+  - The registered IAM role must have all required access to the Amazon S3 location including AWS KMS keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 분석팀이 매일 수신하는 청구 데이터를 S3 데이터 레이크로 옮기고 있습니다. 보안 요구 사항은 고객 관리형 KMS 키를 사용한 저장 데이터 암호화와 전송 중 암호화 연결입니다. 변경 후 테스트 계정에서는 Glue 쓰기가 성공하지만, 프로덕션에서는 Athena 역할이 새 객체를 읽지 못합니다. 팀은 등록된 위치에 대해 Lake Formation이 사용하는 키 정책과 역할을 포함하여 전체 암호화 경로를 확인해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -51,20 +81,20 @@ S3 콘솔에서 버킷의 기본 암호화 구성과 객체의 암호화 속성�
 다음은 검토 체크리스트이며 완전한 정책 템플릿은 아닙니다.
 
 ```text
-Producer identity: claims-export-role
-Glue job role: claims-curation-role
-S3 location: s3://analytics-prod/claims/curated/
-Lake Formation registration role: lakeformation-claims-location-role
-KMS key: alias/claims-lake-prod
-Query path: Athena through Lake Formation
+생산자 자격 증명: claims-export-role
+Glue 작업 역할: claims-curation-role
+S3 위치: s3://analytics-prod/claims/curated/
+Lake Formation 등록 역할: lakeformation-claims-location-role
+KMS 키: alias/claims-lake-prod
+쿼리 경로: Lake Formation을 통한 Athena
 
-Verify:
-  each writer uses the intended encryption configuration
-  the registered-location role can access the prefix and use the key
-  the query principal has catalog and Lake Formation permissions
-  the query service path can decrypt the object as designed
-  direct S3 access is limited to approved operations roles
-  transport uses the approved TLS endpoint
+확인 사항:
+  각 쓰기 주체가 지정된 암호화 구성을 사용하는지 확인
+  등록된 위치의 역할이 접두사에 접근하고 키를 사용할 수 있는지 확인
+  쿼리 주체에 카탈로그 및 Lake Formation 권한이 있는지 확인
+  쿼리 서비스 경로에서 설계대로 객체를 복호화할 수 있는지 확인
+  S3 직접 접근이 승인된 운영 역할로 제한되는지 확인
+  전송에 승인된 TLS 엔드포인트를 사용하는지 확인
 ```
 
 Glue는 암호화된 객체를 쓰지만 Athena에서 실패하더라도 지름길로 암호화를 비활성화하지 마세요. 실패한 보안 주체가 Athena 실행 경로, Lake Formation 서비스 역할, 등록된 위치의 역할 중 무엇인지 파악합니다. 해당 보안 주체의 키 정책과 IAM 권한을 확인합니다. 키 또는 버킷 구성을 변경한 뒤 문제가 시작되었다면 새 객체와 기존 객체를 각각 테스트합니다. 감사 추적을 위해 정확한 요청, 키 ARN, 역할 세션, 타임스탬프를 기록합니다.
@@ -77,22 +107,26 @@ Glue는 암호화된 객체를 쓰지만 Athena에서 실패하더라도 지름�
 | Glue Data Catalog 암호화 | 카탈로그 메타데이터 | Glue 보안 구성 및 메타데이터 접근 경로 |
 | 개인정보 필터링 또는 최소화 | 사용자가 확인할 수 있는 민감한 값 | 데이터 분류, 쿼리 권한 및 출력 처리 |
 
-## 일반적인 실수
+:::predict 클레임 작성자는 새 객체를 저장할 수 있다. 테이블 읽기 권한이 있는 독자는 객체를 복호화할 수 없다. 업로드 성공으로 독자에게 필요한 키 액세스 권한이 입증되는가?
+실제 읽기 ID, 객체 암호화 메타데이터 및 적용되는 키 권한을 추적한다. 의도된 서비스 경로에서 승인된 읽기를 확인한다. 객체를 쓰는 ID와 읽는 ID는 다를 수 있다.
+:::
 
+:::warning 일반적인 실수
 - 저장 데이터 암호화를 TLS의 대체 수단으로 취급합니다. 스토리지와 전송을 각각 확인합니다.
 - S3 암호화 설정이 Glue Data Catalog 메타데이터도 보호한다고 가정합니다. 각 스토리지 영역을 확인합니다.
 - 분석가 역할에 광범위한 KMS 권한을 추가합니다. 암호화 요청을 하는 서비스 역할을 찾아 해당 역할에 권한 범위를 제한합니다.
 - 개발 키와 역할만 테스트합니다. 프로덕션 계정과 정확한 워크로드 자격 증명을 사용해 검증을 반복합니다.
 - 암호화된 데이터는 권한이 있는 사용자에게도 비공개라고 가정합니다. 데이터 최소화와 쿼리 수준 제한을 별도의 제어로 적용합니다.
 - 종속성 분석 없이 키를 비활성화하거나 삭제를 예약합니다. 먼저 소비자를 파악하고 복구 계획을 수립합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 저장 데이터 암호화와 전송 중 암호화를 구분합니다.
 - S3 레이크 객체와 Glue Data Catalog 메타데이터의 암호화 범위가 별개임을 이해합니다.
 - KMS 키 정책이 키 권한 부여의 핵심이며 IAM 권한 및 권한 부여와 함께 적용됨을 이해합니다.
 - Glue, Lake Formation 등록 위치 역할, 쿼리 서비스를 통한 키 사용 경로를 추적합니다.
 - 암호화가 개인정보 최소화나 세분화된 권한 부여를 대체하지 않는 이유를 설명합니다.
+:::
 
 ## 요약
 

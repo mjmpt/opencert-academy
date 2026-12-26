@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-008
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+lang: ko
 title: Python SDK 페이지네이션과 제한된 처리
 summary: 대규모 결과 집합을 완전히 가져오고 명시적인 체크포인트와 실패 처리를 적용해 처리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 1.4: Apply programming concepts.'
+- url: https://docs.aws.amazon.com/boto3/latest/guide/paginators.html
+  title: Paginators in Boto3
+  checked: '2026-12-13'
+  expect:
+  - Paginators are a feature of boto3 that act as an abstraction over the process of iterating over an entire result set of a truncated API operation.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/invocation-retries.html
+  title: Understanding retry behavior in Lambda Event Functions
+  checked: '2026-12-13'
+  expect:
+  - retry behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 데이터 플랫폼 팀은 수천 개의 고객 프리픽스 아래에 있는 객체를 나열하고 누락된 파티션을 복구 대상으로 예약하는 Python 유지 관리 작업을 작성합니다. 첫 버전은 AWS API를 한 번 호출하고 정상적으로 완료된 것으로 보고하지만, 첫 번째 응답 페이지 이후의 항목을 조용히 무시합니다. 작업 시간이 초과되어 중간에 중단되면 수동 재실행 시 일부 복구 작업이 반복됩니다. 팀에는 완전한 페이지네이션, 제한된 작업량, 체크포인트 전략이 필요합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -73,22 +101,72 @@ s3 = boto3.client("s3")
 
 마지막으로 결과를 독립적으로 검증하세요. 예상 파티션 집합을 완료로 표시된 집합과 비교하고 복구된 출력의 일부를 살펴보세요. 예외 없이 API 호출이 반환되었다고 해서 비즈니스 목표가 달성된 것은 아닙니다. 의미 있는 성공 조건은 모든 적격 작업 단위에 기록된 결과가 있고, 실패가 확인 가능하며 재실행 가능하다는 것입니다.
 
-## 흔히 발생하는 문제
+:::predict Python 작업이 페이지 단위로 접두사를 나열한다. 페이지 절반을 쓴 뒤 프로세스가 중지되지만 저장된 체크포인트는 다음 페이지를 가리킨다. 다시 시작하면 무엇을 놓치는가?
+쓰지 못한 절반을 건너뛸 수 있다. 페이지가 내구성 있게 처리된 후에만 체크포인트를 진행하거나 완료 항목을 신뢰할 수 있게 기록한다. 마지막 쓰기와 체크포인트 업데이트 사이에 장애가 나는 경우도 테스트한다. 이 경우 같은 페이지가 다시 반환될 수 있으므로 반복 처리가 안전해야 한다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-008-review",
+  "type": "branch",
+  "title": "페이지 나열 작업 재개",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "작업에 두 초가 남았고 전체 페이지가 하나 더 있다. 해당 페이지를 안전하게 끝낼 수 없다. 무엇을 저장해야 하는가?",
+      "choices": [
+        {
+          "label": "새 페이지 다음 위치를 저장한다.",
+          "verdict": "avoid",
+          "outcome": "다음 실행이 대기 중인 객체를 건너뛸 수 있다.",
+          "explain": "체크포인트가 끝나지 않은 작업을 완료된 것으로 표시하게 된다."
+        },
+        {
+          "label": "마지막으로 확인한 이어쓰기 위치를 유지한다.",
+          "verdict": "best",
+          "outcome": "다음 실행에서 처리되지 않은 페이지를 가져올 수 있다.",
+          "explain": "페이지를 가져오는 것과 그 내용을 커밋하는 것은 다르다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "재시도에서 대상에 이미 기록된 객체를 발견한다. 다시 쓸지 여부는 무엇을 기준으로 정해야 하는가?",
+      "choices": [
+        {
+          "label": "첫 번째 일치 항목에서 전체 페이지를 버린다.",
+          "verdict": "avoid",
+          "outcome": "아직 쓰지 않은 항목을 잃을 수 있다.",
+          "explain": "일치 항목 하나는 해당 항목 하나만 완료되었음을 입증한다."
+        },
+        {
+          "label": "각 변경 불가 항목 ID를 커밋된 결과와 비교한다.",
+          "verdict": "best",
+          "outcome": "완료된 항목을 각각 식별할 수 있다.",
+          "explain": "일부만 처리된 페이지에는 상태가 혼합되어 있다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **응답 하나만 읽습니다.** 지원되는 작업에는 페이지네이터나 명시적인 계속 진행 루프를 사용하세요.
 - **요청한 페이지 크기가 보장된다고 가정합니다.** 페이지네이터가 끝날 때까지 순회하세요.
 - **모든 결과를 메모리에 보관합니다.** 제한된 작업 집합으로 각 페이지를 처리하세요.
 - **부수 효과가 끝나기 전에 체크포인트를 설정합니다.** 작업 단위가 영구 저장된 후에만 진행 상황을 기록하세요.
 - **일시적이지 않은 오류를 무한히 재시도합니다.** 실패를 분류하고 재시도 횟수를 제한하세요.
 - **측정 없이 동시 실행을 늘립니다.** 제한에 따른 오류, 지연 시간, 메모리, 다운스트림 용량을 확인하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 잘린 API 결과를 파악하고 페이지네이션으로 전체 집합을 처리합니다.
 - 데이터 양이 메모리나 런타임 한도를 초과할 때 처리를 제한된 규모로 유지합니다.
 - 페이지네이션 진행 상황과 영구적인 비즈니스 작업 완료 상태를 구분합니다.
 - 재시도 작업을 멱등하게 설계하고 일시적 오류와 영구 오류를 구분합니다.
 - 항목 수와 다운스트림 데이터 검사를 통해 결과를 검증합니다.
+:::
 
 ## 요약
 

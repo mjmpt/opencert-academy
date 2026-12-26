@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-013
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-3
+lang: ko
 title: 액세스 패턴을 중심으로 DynamoDB 모델 설계
 summary: 애플리케이션이 처리해야 하는 읽기 작업을 바탕으로 키, 항목 컬렉션, 인덱스를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html
+  title: Data modeling for DynamoDB tables
+  checked: '2026-12-13'
+  expect:
+  - high cardinality and horizontally scalable attribute as a partition key
+  - secondary indexes are often needed to support additional query patterns
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-data-modeling/best-practices.html
+  title: Best practices for DynamoDB data modeling
+  checked: '2026-12-13'
+  expect:
+  - Use a high-cardinality partition key to distribute load evenly
+  - Store only metadata inside the table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 식품 유통업체가 관계형 데이터베이스에서 배송 상태를 읽는 서비스를 교체하고 있습니다. 배차 담당자는 배송의 최신 상태가 필요하고, 고객 지원 담당자는 이벤트 기록이 필요하며, 감사 담당자는 운송업체 참조값으로 배송을 찾아야 합니다. 팀은 DynamoDB를 검토 중이며 키를 선택하거나 인덱스를 추가하기 전에 이러한 읽기 작업을 중심으로 설계해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -40,7 +65,7 @@ DynamoDB에서는 항목마다 키가 아닌 속성이 달라도 됩니다. 이�
 유통업체는 세 가지 읽기 작업을 문서화합니다. 배송 ID로 배송 메타데이터 가져오기, 해당 배송의 두 타임스탬프 사이 이벤트 조회, 운송업체 참조값으로 배송 찾기입니다. 팀은 처음 두 패턴에 복합 기본 키를 선택하고 세 번째 패턴에 GSI를 선택합니다. 다음 레코드는 키 형태를 보여줍니다. 속성 이름과 값은 애플리케이션 규칙이며 DynamoDB의 예약 구문이 아닙니다.
 
 ```text
-Base table
+기본 테이블
 PK                  SK                                      itemType
 SHIPMENT#s-1048     META                                    Shipment
 SHIPMENT#s-1048     EVENT#2026-12-13T09:10:00Z#e-391        Event
@@ -71,22 +96,26 @@ CARRIER#c-77        SHIPMENT#s-1048                          Shipment
 
 프로덕션 적용 전에 팀은 필요한 화면 중 테이블 스캔에 의존하는 것이 없는지 확인합니다. 스캔은 제어된 관리 작업이나 드물게 수행하는 분석에는 적합할 수 있지만, 넓은 범위의 데이터를 읽으므로 키 쿼리로 나타낼 수 있는 지연 시간 민감 조회에는 적합하지 않습니다. 또한 GSI는 강력한 일관성 읽기를 제공하지 않으므로 지원 워크플로에서 GSI의 최종적 일관성 동작이 허용되는지 확인합니다. 지원 담당자에게 쓰기 직후의 즉시 읽기 동작이 필요하다면 기본 항목을 읽거나 다른 설계를 사용해야 할 수 있습니다.
 
-## 흔한 문제
+:::predict 발송 담당자는 배송 상태를 확인할 때 배송 ID를 알고 있다. 새 화면은 한 창고의 모든 미결 배송을 출발 순서로 보여 달라고 한다. 직접 배송 조회가 새 화면을 효율적으로 지원하는가?
+창고 화면은 다른 정보로 시작한다. 창고 및 상태 액세스 패턴을 정의한 다음 일치하는 출발 항목을 정렬하는 키 또는 인덱스 설계를 테스트한다. 출시 전에 가장 바쁜 창고의 트래픽을 측정한다.
+:::
 
+:::warning 흔한 문제
 - **액세스 패턴을 고려하지 않고 정규화된 테이블을 복사합니다.** 필요한 읽기 작업을 먼저 작성한 다음 엔터티 유형을 한 테이블에 둘지 결정합니다.
 - **부하가 많은 워크로드에 카디널리티가 낮은 파티션 키를 사용합니다.** 키별 빈도를 추정하고 여러 키에 요청을 분산할 수 있는 값을 선택합니다.
 - **정렬 키가 테이블 전체 검색을 지원한다고 기대합니다.** 쿼리에는 여전히 파티션 키가 필요합니다. 대체 조회에는 적절한 인덱스를 추가합니다.
 - **모든 보고서에 GSI를 추가합니다.** 읽기가 운영상 필요한지 확인하고 인덱스 쓰기 작업, 스토리지, 프로젝션을 고려합니다.
 - **유연한 항목 형태를 계약으로 간주합니다.** 항목 유형, 속성 유형, 값 누락의 의미, 생산자의 책임을 정의합니다.
 - **큰 파일이나 제한 없이 늘어나는 기록을 한 항목에 넣습니다.** 큰 객체는 S3에 저장하고 이벤트 기록은 제한된 크기의 쿼리 가능한 레코드로 표현합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 읽기 패턴을 파티션 키와 정렬 키 선택으로 변환합니다.
 - 기본 테이블 키와 보조 인덱스가 제공하는 대체 액세스 경로를 구분합니다.
 - 카디널리티가 높은 파티션 키가 워크로드 분산에 도움이 되는 이유를 파악합니다.
 - 함께 조회하는 일대다 데이터를 위한 항목 컬렉션을 선택합니다.
 - 대용량 데이터나 스캔보다 S3 객체 참조 또는 인덱스가 적합한 경우를 식별합니다.
+:::
 
 ## 요약
 

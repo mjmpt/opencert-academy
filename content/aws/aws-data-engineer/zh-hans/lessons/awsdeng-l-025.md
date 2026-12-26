@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-025
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-2
+lang: zh-hans
 title: 使用 KMS 加密和隐私控制保护数据
 summary: 为 S3 数据湖选择加密设置，并验证写入和读取数据的服务能够使用所选密钥。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/encryption-at-rest.html
+  title: Encryption at Rest in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - Lake Formation supports data encryption with AWS Key Management Service (AWS KMS)
+  - The AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys
+  - every KMS key must have a key policy
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/storage-permissions.html
+  title: Storage access management
+  checked: '2026-12-13'
+  expect:
+  - The registered IAM role must have all required access to the Amazon S3 location including AWS KMS keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗保健分析团队正在将每日理赔数据馈送迁移到 S3 数据湖。安全要求规定，静态数据必须使用客户管理的 KMS 密钥加密，传输中的连接也必须加密。完成更改后，Glue 在测试账户中可以成功写入，但 Athena 角色无法读取生产环境中的新对象。团队必须检查完整的加密路径，包括密钥策略，以及 Lake Formation 用于已注册位置的角色。
+:::
 
 ## 你需要了解的内容
 
@@ -51,20 +81,20 @@ KMS 密钥策略是附加到密钥的资源策略，也是控制密钥访问权�
 以下内容是审查清单，不是完整的策略模板：
 
 ```text
-Producer identity: claims-export-role
-Glue job role: claims-curation-role
-S3 location: s3://analytics-prod/claims/curated/
-Lake Formation registration role: lakeformation-claims-location-role
-KMS key: alias/claims-lake-prod
-Query path: Athena through Lake Formation
+生产者身份: claims-export-role
+Glue 作业角色: claims-curation-role
+S3 位置: s3://analytics-prod/claims/curated/
+Lake Formation 注册角色: lakeformation-claims-location-role
+KMS 密钥: alias/claims-lake-prod
+查询路径: Athena 通过 Lake Formation 查询
 
-Verify:
-  each writer uses the intended encryption configuration
-  the registered-location role can access the prefix and use the key
-  the query principal has catalog and Lake Formation permissions
-  the query service path can decrypt the object as designed
-  direct S3 access is limited to approved operations roles
-  transport uses the approved TLS endpoint
+核对事项:
+  每个写入方都使用指定的加密配置
+  注册位置的角色能够访问相应前缀并使用密钥
+  查询主体具有目录及 Lake Formation 权限
+  查询服务路径能按设计解密对象
+  只有获批的运维角色可以直接访问 S3
+  传输使用获批的 TLS 端点
 ```
 
 如果 Glue 可以写入加密对象，但 Athena 失败，不要为了省事而禁用加密。确定失败的主体是 Athena 执行路径、Lake Formation 服务角色，还是已注册位置角色。验证该主体的密钥策略和 IAM 权限。如果故障是在密钥或存储桶配置更改后出现的，请分别测试新对象和现有对象。为审计记录保留确切的请求、密钥 ARN、角色会话和时间戳。
@@ -77,22 +107,26 @@ Verify:
 | Glue Data Catalog 加密 | 目录元数据 | Glue 安全配置和元数据访问路径 |
 | 隐私筛选或最小化 | 用户可以检查的敏感值 | 数据分类、查询权限和输出处理 |
 
-## 常见陷阱
+:::predict 索赔写入程序可以存储新对象。有权访问该表的读取器却无法解密该对象。成功上传是否证明读取器拥有所需的密钥访问权限？
+追踪实际读取身份、对象加密元数据和适用的密钥权限。通过预期的服务路径验证获批读取。写入对象的身份可能与读取对象的身份不同。
+:::
 
+:::warning 常见陷阱
 - 将静态加密当作 TLS 的替代措施。应分别检查存储和传输。
 - 假设 S3 加密设置也涵盖 Glue Data Catalog 元数据。应分别验证每个存储区域。
 - 向分析师角色添加宽泛的 KMS 权限。应找出执行加密操作请求的服务角色，并在该角色上限定权限范围。
 - 只使用开发密钥和角色进行测试。应使用生产账户和确切的工作负载身份重新验证。
 - 假设加密数据对获授权用户也是私密的。应将数据最小化和查询级限制作为独立控制措施实施。
 - 在未分析依赖关系的情况下禁用或安排删除密钥。应先盘点使用方并制定恢复计划。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分静态加密和传输中加密。
 - 识别 S3 数据湖对象和 Glue Data Catalog 元数据的加密范围各不相同。
 - 理解 KMS 密钥策略是密钥授权的核心，并且与 IAM 权限和授权共同发挥作用。
 - 追踪密钥在 Glue、Lake Formation 已注册位置角色和查询服务中的使用路径。
 - 说明为什么加密不能替代隐私最小化或精细授权。
+:::
 
 ## 总结
 

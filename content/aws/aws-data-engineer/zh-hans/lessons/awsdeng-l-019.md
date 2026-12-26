@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-019
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+lang: zh-hans
 title: 使用 Athena 工作组分析 S3 中的数据
 summary: 使用 Athena 工作组、查询结果和范围限定的 SQL，通过运维控制分析 S3 中的数据。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html
+  title: Use workgroups to control query access and costs
+  checked: '2026-12-13'
+  expect:
+  - query results location in Amazon S3
+  - per-query and per-workgroup data usage controls
+- url: https://docs.aws.amazon.com/athena/latest/ug/specify-wkgroup-to-athena-in-which-to-run-queries.html
+  title: Specify a workgroup for queries
+  checked: '2026-12-13'
+  expect:
+  - you must have permissions to the workgroup
+  - specify the workgroup name in the API action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 零售分析团队需要对存储在 S3 分区文件中的延迟配送数据进行一次性分析。分析人员共用默认 Athena 工作组，因此结果被写入意料之外的存储桶，平台团队也无法将查询活动归属到具体人员。团队需要可重复的分析方式，并明确选择工作组和限定运维范围。
+:::
 
 ## 需要了解的内容
 
@@ -68,20 +93,24 @@ ORDER BY event_date;
 
 当工作组与所有权明确不同的团队或工作负载相对应时，工作组控制最为有效。如果分析人员的探索性查询和计划报表需要不同的结果保留期限、访问权限或用量限制，应将二者分开。不要将工作组用作表权限的替代方案；查询授权和底层数据访问仍需要有明确的策略。在将查询移至生产工作组之前，应验证主体是否可以访问数据库、目录元数据、源对象和结果位置。任何一个环节失败，对分析人员来说都可能像是一般性的查询问题。
 
-## 常见问题
+:::predict 一天的 Athena 报表扫描的数据量几乎与月度版本相同。查询筛选时间戳，而表按另一个交付日期字段分区。分析人员应测试什么？
+为所需报表窗口添加兼容的分区谓词。在相同工作组设置下，将扫描字节数和交付 ID 与原始查询进行比较。还要考虑跨越日期边界的交付。
+:::
 
+:::warning 常见问题
 - **假设始终选择了主要工作组。** 运行前验证工作组和数据库。
 - **将 LIMIT 当作扫描成本控制措施。** 筛选分区和列以减少输入数据。
 - **分享结果前未检查 S3 输出位置的权限。** 与源文件分开保护结果对象。
 - **近期数据缺失时忽略分区注册。** 确认目录元数据和分区布局。
 - **比较使用不同配送定义或报告周期的聚合结果。** 明确指标语义和时间边界。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明工作组如何控制查询访问权限和设置。
 - 通过控制台或 API 请求选择预期工作组。
 - 区分 S3 中的源数据和查询结果输出。
 - 使用分区和选择性投影分析所需的数据范围。
+:::
 
 ## 总结
 - Athena 通过目录表查询 S3 数据；应确认数据库、表、工作组、数据位置和分区注册情况。

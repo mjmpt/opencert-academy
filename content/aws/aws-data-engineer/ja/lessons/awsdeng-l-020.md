@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-020
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+lang: ja
 title: Redshift Query Editor v2 でウェアハウスクエリを調査する
 summary: Query Editor v2 を使用して、クエリ結果、実行計画、履歴、接続の動作を確認します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-open.html
+  title: Opening query editor v2
+  checked: '2026-12-13'
+  expect:
+  - execute SQL queries against your data warehouse cluster
+  - The maximum query result size is 100 MB
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-query-run.html
+  title: Authoring queries with Amazon Redshift
+  checked: '2026-12-13'
+  expect:
+  - By default, Limit 100 is set
+  - turn on Explain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サブスクリプション企業で、日次収益レポートの実行時間が急に長くなりました。アナリストが Redshift Query Editor v2 でクエリを実行すると、結果タブには最初のページしか表示されず、別のタブで作成した一時テーブルを同僚が確認できません。チームは、表示上の動作、SQL のパフォーマンスに関する証拠、セッションの分離を区別する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,20 +91,70 @@ GROUP BY customer_segment;
 
 エディターのクエリ保存機能と履歴機能は分析の継続に役立ちますが、それだけでは変更承認が確認されたことにはなりません。業務レポートを作成する SQL は、レビュー済みの状態でバージョン管理またはチームの管理対象クエリリポジトリに保管してください。パラメーター値と意図する接続先を記録します。クエリが一時オブジェクトを作成する場合は、別のアナリストが再現できるよう、必要なセッション条件を記録してください。これにより、探索的な結果と再現可能な本番計算を区別でき、後の調査が特定の人のブラウザータブに依存しにくくなります。
 
-## よくある落とし穴
+:::predict 今日の売上レポートは20分。クエリ詳細は18分待機、2分実行です。書き換え前にどの診断をしますか？
+通常実行とキュー待機時間および並行ワークロードを比較します。実際の処理時間も増えた場合は実行変更を別に調査します。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-020-review",
+  "type": "branch",
+  "title": "遅いレポートを調べる",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "新しいバッチの読み込みとレポートが重なります。競合が原因かどうかをどう検証しますか？",
+      "choices": [
+        {
+          "label": "重複あり/なしで待機時間と実行時間を比較する。",
+          "verdict": "best",
+          "outcome": "キュー遅延とクエリ作業を区別できます。",
+          "explain": "経過時間だけでは両期間が合算されます。",
+          "next": "second"
+        },
+        {
+          "label": "売上計算式を変える。",
+          "verdict": "avoid",
+          "outcome": "待機を減らさず結果だけ変わる可能性があります。",
+          "explain": "業務規則はキュー配置と無関係です。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "スケジュール変更で待機は短縮しましたが読み込み完了前にレポートが走ります。何がスケジュールを決めるべきですか？",
+      "choices": [
+        {
+          "label": "レポート実行前に対象日の読み込み成功を必須にする。",
+          "verdict": "best",
+          "outcome": "レポートは完全な入力期間を使います。",
+          "explain": "待機短縮は最新データがある場合にのみ有用です。"
+        },
+        {
+          "label": "読み込み状態に関係なく最速開始時刻を保つ。",
+          "verdict": "avoid",
+          "outcome": "直近売上がレポートから抜ける可能性があります。",
+          "explain": "時刻変更でクエリが入力より先に動きました。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **エディターでの行表示をクエリ全体の出力と混同する。** SQL の制限と結果のコントロールを個別に確認します。
 - **Explain を実際の経過時間の証明として扱う。** プランの形状をクエリ実行の詳細と比較します。
 - **一時オブジェクトが分離されたセッション間で共有されると期待する。** タブが同じセッションコンテキストを共有していることを確認します。
 - **エディターの履歴にウェアハウスのすべてのクエリが含まれると思い込む。** アカウント全体のレビューには、より広範な監査情報を使用します。
 - **保存済みクエリを未確認のデータベースに対して再度開く。** 実行前に対象の接続を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Query Editor v2 を使って SQL を実行し、結果とクエリ詳細を確認する。
 - エディターの結果表示制限を SQL の意味やクエリ処理と区別する。
 - Explain の出力を実行計画の証拠として使い、実行時の観測結果と組み合わせる。
 - エディタータブ間の分離セッションと共有セッションの動作を理解する。
+:::
 
 ## まとめ
 - Query Editor v2 は Redshift のクライアントであり、ウェアハウスエンジンではありません。結果表示の制御と SQL の意味や実行を区別します。

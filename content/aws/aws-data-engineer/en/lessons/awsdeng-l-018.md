@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has a daily pipeline that validates manifests, runs a Glue transformation, and checks whether the output meets a row-count threshold. Today, a Lambda function starts the job and polls its status with custom retry code. The team wants explicit workflow state, readable failures, and a controlled path to validation.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,70 @@ The deployment should version the state machine definition alongside the Glue jo
 
 For a long-running job, establish an operator procedure for checking both the Step Functions execution and the Glue run. If the execution appears stalled, compare their timestamps and states before restarting. Avoid launching a second execution until the first run’s output and cancellation state are understood. A run identifier passed to the job can help correlate logs and prevent two attempts from writing the same partition concurrently. These checks turn workflow visibility into a recovery tool instead of a dashboard that merely shows green or red.
 
-## Common pitfalls
+:::predict A workflow starts a transformation and immediately publishes the previous day's manifest. The start request succeeded. What should control the transition to publication?
+Wait for the intended run to complete successfully and verify its dated output. Carry the run identity through the state transitions. Acceptance of a start request cannot establish completion.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-018-review",
+  "type": "branch",
+  "title": "Advance a manifest workflow",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The transform is still running. Yesterday's output prefix exists. What evidence should the workflow wait for?",
+      "choices": [
+        {
+          "label": "Any nonempty output directory.",
+          "verdict": "avoid",
+          "outcome": "The workflow can publish yesterday's data.",
+          "explain": "Existing files are unrelated to the active run unless reconciled."
+        },
+        {
+          "label": "A successful result for today's run and its expected files.",
+          "verdict": "best",
+          "outcome": "The decision follows the active execution.",
+          "explain": "A reused prefix may contain older results.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The transform finishes but the validation report rejects a shipment. What should happen?",
+      "choices": [
+        {
+          "label": "Hold publication under the agreed quality rule.",
+          "verdict": "best",
+          "outcome": "The rejected shipment can be investigated.",
+          "explain": "Technical completion and business acceptance are separate checks."
+        },
+        {
+          "label": "Mark the report valid because the job finished.",
+          "verdict": "avoid",
+          "outcome": "Consumers receive an unresolved discrepancy.",
+          "explain": "The job reported a quality failure."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using the non-sync task when later states require job completion.** Model completion explicitly or use the supported .sync integration.
 - **Granting StartJobRun but omitting status polling permissions.** Check the execution role for monitoring actions.
 - **Assuming a Step Functions timeout necessarily cancels Glue work.** Verify the downstream run and define cleanup.
 - **Retrying deterministic data errors as if they were transient.** Route malformed input to a review path.
 - **Passing entire records through workflow state.** Pass object references and small control values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize the optimized Glue StartJobRun integration and .sync behavior.
 - Use PascalCase fields in Step Functions service task parameters.
 - Identify the additional IAM permissions needed to monitor a synchronous Glue job.
 - Separate orchestration decisions from ETL transformation logic.
+:::
 
 ## Summary
 - Use Step Functions to coordinate workflow state and AWS Glue to perform ETL; the optimized `glue:startJobRun.sync` task waits for job completion.

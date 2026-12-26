@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer receives claim extracts from several partner systems at unpredictable times. The on-call team currently checks an S3 prefix by hand and starts a crawler and ETL job, so late files delay the morning report. The data platform team needs arrival-driven processing with a clear duplicate-handling plan.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,24 @@ Keep the rule and workflow in the same Region as the intended resources unless t
 
 A controlled replay should use an explicit manifest or object version, not an unbounded prefix scan. The replay should invoke validation and transformation with the same code and parameters used by normal arrivals. Record whether the replay replaces an existing output or creates a new revision. For customer-visible reporting, publish only after validation confirms the expected date range and row-count checks. This makes an event workflow operationally useful during both ordinary delivery and recovery.
 
-## Common pitfalls
+:::predict Three notifications arrive for one claim file while a second expected file is absent. Does the notification count justify starting a complete batch?
+Reconcile distinct delivery identities with the required manifest. Record repeated notifications against the same input and wait for the missing delivery or an approved exception.
+:::
 
+:::warning Common pitfalls
 - **Treating an EventBridge event as proof that the object is complete.** Require a producer completion marker or validate the object before transformation.
 - **Matching every S3 event in an account.** Narrow the event pattern to the intended bucket and operation.
 - **Assuming Glue removes duplicate events.** Build idempotency into output writes and run records.
 - **Batching without accounting for idle feeds.** Include the maximum wait in the freshness objective.
 - **Replaying a whole workflow after a late-stage failure without checking earlier outputs.** Define stage recovery behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose event, schedule, or on-demand starts based on when data becomes available.
 - Trace S3 data events through CloudTrail, EventBridge, a Glue trigger, and workflow actions.
 - Explain why duplicate handling belongs in the application and data design.
 - Relate event batching and workflow concurrency to latency and capacity.
+:::
 
 ## Summary
 - Use CloudTrail S3 data events and a narrowly scoped EventBridge rule to start a Glue workflow when finalized data arrives.

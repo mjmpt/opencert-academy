@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-020
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+lang: zh-hans
 title: 在 Redshift Query Editor v2 中调查数据仓库查询
 summary: 使用 Query Editor v2 检查查询结果、解释计划、历史记录和连接行为。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-open.html
+  title: Opening query editor v2
+  checked: '2026-12-13'
+  expect:
+  - execute SQL queries against your data warehouse cluster
+  - The maximum query result size is 100 MB
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-query-run.html
+  title: Authoring queries with Amazon Redshift
+  checked: '2026-12-13'
+  expect:
+  - By default, Limit 100 is set
+  - turn on Explain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家订阅服务公司发现其每日收入报告的运行时间突然增加。分析师在 Redshift Query Editor v2 中运行查询，但结果选项卡只显示第一页，同事也无法看到在另一个选项卡中创建的临时表。团队需要区分显示行为、SQL 性能证据和会话隔离。
+:::
 
 ## 需要了解的内容
 
@@ -66,20 +91,70 @@ GROUP BY customer_segment;
 
 编辑器的已保存查询和历史记录功能有助于保持分析的连续性，但它们本身并不能证明变更已获批准。如果查询用于生成业务报告，请将经过评审的 SQL 保存在版本控制系统或团队受治理的查询库中。记录参数值和预期连接目标。如果查询会创建临时对象，请记录所需的会话条件，以便其他分析师能够重现。这有助于区分有用的探索性结果和可重复的生产计算，也让后续调查不再过度依赖某个人浏览器中的选项卡。
 
-## 常见误区
+:::predict 今天收入报表用了二十分钟。查询详情显示等待了十八分钟，执行了两分钟。重写查询前应先诊断什么？
+将排队时间和并发工作负载与正常运行进行比较。如果实际处理时间也变长，再单独调查执行变化。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-020-review",
+  "type": "branch",
+  "title": "调查缓慢的报表",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "报表与一个新的批量加载任务重叠。负责人如何测试争用假设？",
+      "choices": [
+        {
+          "label": "比较重叠时段和非重叠时段的等待时间与执行时间。",
+          "verdict": "best",
+          "outcome": "这种比较能区分排队延迟与查询工作。",
+          "explain": "仅看总耗时会混合这两个时间段。",
+          "next": "second"
+        },
+        {
+          "label": "更改报表的收入公式。",
+          "verdict": "avoid",
+          "outcome": "结果可能变化，但等待时间不会因此缩短。",
+          "explain": "业务规则与排队位置无关。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "调整计划后等待时间缩短了。现在报表会在加载完成前运行。应由什么控制计划？",
+      "choices": [
+        {
+          "label": "要求报表日期对应的加载成功后再运行报表。",
+          "verdict": "best",
+          "outcome": "报表使用完整的输入窗口。",
+          "explain": "等待时间短只有在数据最新时才有价值。"
+        },
+        {
+          "label": "无论加载状态如何，都保持最早的启动时间。",
+          "verdict": "avoid",
+          "outcome": "报表可能遗漏最新销售数据。",
+          "explain": "时间调整让查询早于其输入数据运行。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - **混淆编辑器显示的行数与查询的全部输出。** 分别检查 SQL 限制和结果控件。
 - **将 Explain 视为实际耗时的证明。** 将计划形态与查询执行详情进行比较。
 - **认为临时对象可以跨越隔离会话。** 确认选项卡共享同一会话上下文。
 - **假设编辑器历史记录包含数据仓库中的所有查询。** 使用更广泛的审计来源进行账户级审查。
 - **针对未经验证的数据库重新打开已保存的查询。** 执行前确认目标连接。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 使用 Query Editor v2 运行 SQL 并检查结果和查询详情。
 - 区分编辑器结果显示限制、SQL 语义和查询工作量。
 - 将 Explain 输出用作计划证据，并结合运行时观测结果。
 - 理解编辑器选项卡之间的隔离会话和共享会话行为。
+:::
 
 ## 总结
 - Query Editor v2 是 Redshift 的客户端而非数据仓库引擎；应区分结果显示控件、SQL 语义和实际执行。

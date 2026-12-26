@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer finds that a sensitive sales table was queried by an unfamiliar role shortly before an export job failed. The security team needs to establish which identity made the request, what AWS API changes occurred, and what the application logged during the failure. Your task is to design a usable audit trail and a query path that preserves enough context for later review.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,72 @@ The pipeline owner separately reviews the application's CloudWatch Logs stream f
 
 The team links the CloudTrail event, Lake Formation access record, and pipeline run in the incident record. They note the query window, account, Region, principal, and source log locations. If an event is absent, they test the configuration against a controlled non-sensitive action, confirm selector coverage, and verify delivery. They do not infer that no activity occurred merely because one console view returned no match.
 
-## Common pitfalls
+:::predict An unfamiliar role appears in a report query. The role is shared by several approved jobs. What evidence could connect the query to a specific run?
+Correlate the role session, query identifier, timestamps and job execution records. Check the time zone and account before drawing conclusions. A shared role name alone cannot identify the originating workload.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-027-review",
+  "type": "branch",
+  "title": "Reconstruct a report run",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Two jobs used the role in the same hour. Only one execution log contains the query ID. Which record should the reviewer examine first?",
+      "choices": [
+        {
+          "label": "Assign the query to whichever job started first.",
+          "verdict": "avoid",
+          "outcome": "The attribution depends on schedule order.",
+          "explain": "Both jobs could issue queries during the overlap."
+        },
+        {
+          "label": "Match the query ID with the session and execution time.",
+          "verdict": "best",
+          "outcome": "The review starts with a specific correlation.",
+          "explain": "A shared hour is weaker evidence than a matching identifier.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The query is accounted for. A separate export has no matching run record. How should the reviewer close the finding?",
+      "choices": [
+        {
+          "label": "Document the verified query and investigate the export separately.",
+          "verdict": "best",
+          "outcome": "The unresolved operation remains visible.",
+          "explain": "A query match cannot account for another operation."
+        },
+        {
+          "label": "Mark every action by that role as explained.",
+          "verdict": "avoid",
+          "outcome": "The export loses its review trail.",
+          "explain": "Role reuse requires evidence for each disputed action."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Relying only on Event history.** It is a useful recent view, not a complete long-term archive. Configure trail delivery or an event data store for required retention.
 - **Logging management events while expecting object-level evidence.** Review whether the relevant data events are selected for the resource and account.
 - **Assuming CloudTrail includes application details.** Add safe structured application logs and correlate with a job or request identifier.
 - **Letting workload administrators control the only copy of their logs.** Place the archive in a separately administered account and restrict deletion.
 - **Treating a green trail status as proof of coverage.** Check selectors, destinations, permissions, and recent delivery evidence.
 - **Writing full payloads into logs.** Record the minimum useful context and keep credentials and sensitive data out of routine diagnostics.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select CloudTrail to track AWS API activity and identify principals, actions, and resources.
 - Distinguish Event history, trails, and CloudTrail Lake by retention and analysis needs.
 - Use CloudWatch Logs for application logs, not as a substitute for account API history.
 - Recognize why data events and management events have different coverage.
 - Combine Lake Formation access auditing with workload logs when an investigation needs both authorization context and processing details.
+:::
 
 ## Summary
 

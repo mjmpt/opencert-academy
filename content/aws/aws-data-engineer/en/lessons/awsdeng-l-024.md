@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer gives its finance analysts access to a shared sales lake through Athena. An analyst can open the query editor but receives an access denied error when selecting a Data Catalog table. The platform team needs to determine whether the missing permission belongs to IAM, Lake Formation, or the role that reads the registered S3 location.
+:::
 
 ## What you need to know
 
@@ -111,22 +111,72 @@ When using the console, inspect **Lake Formation, Data permissions** for the sel
 | Registered-location role | Service access to the backing S3 location | Does the role cover the correct prefix and encryption key? |
 | S3 policy and IAM S3 access | Direct object API access | Can the user bypass the intended analytics path? |
 
-## Common pitfalls
+:::predict An analyst can see a table in the catalog but cannot read approved rows through Athena. What should the administrator compare before granting any additional rights?
+Identify the active principal, failed operation and resource. Compare IAM permissions, Lake Formation grants and the query result location with a working authorized path. Seeing metadata does not prove access to the data.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-024-review",
+  "type": "branch",
+  "title": "Trace an analyst denial",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The query reads the source but fails while writing results. Where should the owner look?",
+      "choices": [
+        {
+          "label": "Grant access to more source columns.",
+          "verdict": "avoid",
+          "outcome": "Result writes still fail.",
+          "explain": "Additional columns do not change destination access."
+        },
+        {
+          "label": "Check the configured result location and its write permissions.",
+          "verdict": "best",
+          "outcome": "The review targets the failed operation.",
+          "explain": "The source read already succeeded.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A scoped fix allows the approved report to run. Which verification completes the review?",
+      "choices": [
+        {
+          "label": "Test again using an administrator account.",
+          "verdict": "avoid",
+          "outcome": "The analyst's restrictions remain untested.",
+          "explain": "A different identity has different permissions."
+        },
+        {
+          "label": "Check that excluded data remains unavailable to the same principal.",
+          "verdict": "best",
+          "outcome": "The test verifies the intended boundary.",
+          "explain": "A successful report establishes only the allowed operation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Adding `s3:GetObject` to the analyst role as the first fix. This can create a direct path around Lake Formation controls. Diagnose the integrated-service path first.
 - Assuming a successful console login implies data authorization. Authentication establishes identity; IAM and Lake Formation still evaluate the operation.
 - Giving a user `AdministratorAccess` because a query failed. This obscures the missing permission and creates unnecessary access.
 - Granting database access but overlooking a table grant or data filter. Review the exact catalog resource and permission type.
 - Treating the registration role and analyst role as one identity. They perform different jobs and should be reviewed separately.
 - Assuming all analysts use Lake Formation. Confirm the S3 bucket policy and direct IAM permissions because those can create another access route.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate authentication from authorization. A principal can be correctly authenticated and still be denied a data operation.
 - Distinguish IAM API permissions from Lake Formation data permissions.
 - Trace integrated access through the catalog, Lake Formation, and the registered S3 location role.
 - Use least privilege for analyst, engineer, and administrator responsibilities.
 - Recognize that direct S3 access is a separate route that Lake Formation table grants do not automatically eliminate.
+:::
 
 ## Summary
 

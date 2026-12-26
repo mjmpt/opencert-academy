@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-024
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-1
+lang: zh-hans
 title: 将 IAM 身份访问与 Lake Formation 数据授权分开
 summary: 追踪分析师的请求经过 IAM、Lake Formation、Data Catalog 和已注册的 S3 位置的过程。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/permissions-reference.html
+  title: Lake Formation personas and IAM permissions reference
+  checked: '2026-12-13'
+  expect:
+  - Data analyst
+  - Has only enough permissions to run queries
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/access-control-underlying-data.html
+  title: Underlying data access control
+  checked: '2026-12-13'
+  expect:
+  - permissions always work in combination with AWS Identity and Access Management (IAM) permissions
+  - lakeformation:GetDataAccess
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html
+  title: 'Content Domain 4: Data Security and Governance'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 4.1: Apply authentication mechanisms'
+  - 'Task 4.2: Apply authorization mechanisms'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商通过 Athena 向财务分析师开放共享销售数据湖。分析师可以打开查询编辑器，但在选择 Data Catalog 表时收到拒绝访问错误。平台团队需要确定缺少的权限属于 IAM、Lake Formation，还是读取已注册 S3 位置的角色。
+:::
 
 ## 你需要了解的内容
 
@@ -80,22 +111,72 @@ Lake Formation 通过受支持的集成服务控制访问。其权限模型不�
 | 已注册位置角色 | 服务对后端 S3 位置的访问 | 该角色是否涵盖正确的前缀和加密密钥？ |
 | S3 策略和 IAM S3 访问权限 | 直接对象 API 访问 | 用户能否绕过预期的分析路径？ |
 
-## 常见陷阱
+:::predict 分析人员在目录中能看到一张表，但无法通过 Athena 读取获批的行。在授予任何额外权限前，管理员应比较什么？
+确认当前主体、失败操作和资源。将 IAM 权限、Lake Formation 授权以及查询结果位置与一条有效的授权路径进行比较。能看到元数据不代表有权访问数据。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-024-review",
+  "type": "branch",
+  "title": "追踪分析人员的访问拒绝",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "查询可以读取源数据，但在写入结果时失败。负责人应检查哪里？",
+      "choices": [
+        {
+          "label": "授予对更多源列的访问权限。",
+          "verdict": "avoid",
+          "outcome": "结果写入仍然失败。",
+          "explain": "增加列权限不会改变目标位置的访问权限。"
+        },
+        {
+          "label": "检查已配置的结果位置及其写入权限。",
+          "verdict": "best",
+          "outcome": "审查针对的是失败的操作。",
+          "explain": "源数据读取已经成功。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "限定范围的修正允许获批报表运行。哪项验证可以完成审查？",
+      "choices": [
+        {
+          "label": "使用管理员账户再次测试。",
+          "verdict": "avoid",
+          "outcome": "分析人员的访问限制仍未经过测试。",
+          "explain": "不同身份具有不同权限。"
+        },
+        {
+          "label": "检查同一主体是否仍无法访问被排除的数据。",
+          "verdict": "best",
+          "outcome": "该测试验证了预期边界。",
+          "explain": "报表成功只能证明获准的操作可以执行。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - 将 `s3:GetObject` 添加到分析师角色作为第一步修复。这可能会创建绕过 Lake Formation 控制的直接路径。应先诊断集成服务路径。
 - 认为成功登录控制台就意味着获得数据授权。身份验证用于建立身份；IAM 和 Lake Formation 仍会评估操作。
 - 因查询失败而向用户授予 `AdministratorAccess`。这会掩盖缺少的权限，并造成不必要的访问。
 - 授予数据库访问权限，却忽略表授权或数据筛选条件。检查确切的目录资源和权限类型。
 - 将注册角色和分析师角色视为同一身份。它们承担不同工作，应分别审查。
 - 假定所有分析师都通过 Lake Formation 访问。应确认 S3 存储桶策略和直接 IAM 权限，因为它们可能形成另一条访问途径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分身份验证与授权。主体即使通过了身份验证，仍可能被拒绝执行数据操作。
 - 区分 IAM API 权限与 Lake Formation 数据权限。
 - 追踪集成访问经过目录、Lake Formation 和已注册 S3 位置角色的过程。
 - 对分析师、工程师和管理员职责采用最低权限原则。
 - 认识到直接 S3 访问是单独的途径，Lake Formation 表授权不会自动消除该途径。
+:::
 
 ## 总结
 

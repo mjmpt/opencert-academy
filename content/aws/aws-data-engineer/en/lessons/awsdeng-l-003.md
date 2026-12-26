@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retailer is replacing a reporting database but cannot pause order entry during the migration. The analytics team needs a copy of existing tables and a continuing feed of inserts, updates, and deletes while the source remains active. A nightly export would leave a growing gap, and a one-time bulk copy would be stale before cutover. The data engineer must land the migration safely in Amazon S3 and give downstream transforms enough context to form a current table.
+:::
 
 ## What you need to know
 
@@ -75,8 +75,11 @@ The initial load writes table files. The downstream job waits for an explicit co
 
 Before cutover, the team compares source and target counts for a controlled set of tables, checks representative keys and recent changes, reviews task latency and errors, and verifies that ongoing changes are reaching the target. It schedules a short write freeze or another reconciliation procedure if the application requires a precise cutover boundary. It does not declare success from a green task state alone. After application traffic switches, operators monitor replication lag, bucket delivery, transformation freshness, and error counts. The source remains available until the agreed rollback period ends.
 
-## Common pitfalls
+:::predict The initial order export matches the source count. A customer cancelled an order during the copy, and the lake still shows it as active. What must be checked before cutover?
+Follow the cancellation through change capture and the downstream apply step. Compare the final state at a common cutoff. Matching counts can hide an update to an existing order.
+:::
 
+:::warning Common pitfalls
 - Treating DMS S3 output as a current-state table without applying CDC operations.
 - Configuring an insert-only feed for a table whose updates and deletes matter.
 - Assuming arrival timestamp or file name alone safely orders every business change.
@@ -85,12 +88,13 @@ Before cutover, the team compares source and target counts for a controlled set 
 - Granting a replication task unrestricted write access to the data lake.
 - Discarding raw files immediately, leaving no practical replay path.
 - Trusting task status without checking target delivery, lag, and source-to-target reconciliation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a full load, ongoing replication or both from the target freshness requirement.
 - Distinguish a snapshot row from a change record when applying updates and deletes.
 - Explain how a consumer recognizes replayed changes before building a current-state view.
+:::
 
 ## Summary
 

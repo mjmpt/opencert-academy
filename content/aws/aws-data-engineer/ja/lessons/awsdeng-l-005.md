@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-005
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+lang: ja
 title: Step Functions によるバッチパイプラインのオーケストレーション
 summary: 抽出、変換、検証、公開を、状態を確認できるワークフローの各ステージとして調整します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 1.3: Orchestrate data pipelines.'
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: What is AWS Step Functions?
+  checked: '2026-12-13'
+  expect:
+  - a series of event-driven steps
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: AWS Glue workflows overview
+  checked: '2026-12-13'
+  expect:
+  - The static view indicates the design of the workflow.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の小売業者は、毎晩、各店舗から圧縮された売上ファイルを受け取ります。Glue ジョブがファイルをパーティション化された Parquet に変換しますが、品質チェックが終わる前にアナリストがパーティションをクエリすることがあります。データチームは、各ステージの完了を待ち、失敗時には公開を停止し、配信漏れの原因を特定するのに十分な実行履歴を残す、明示的なワークフローを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -76,22 +104,26 @@ Amazon States Language の例示的な断片で、制御フローを表現でき
 
 イベントトリガーを有効にする前に、有効なファイル、必須フィールドの欠落、Glue 実行の失敗、重複イベントを使ってワークフローを試します。無効なケースが `PublishReady` に到達できないことを確認します。実行履歴で、どの状態が失敗したか、どのようなサニタイズ済み入力が渡されたかを確認します。顧客レコードや認証情報を状態データに埋め込まず、参照情報と運用メタデータを渡します。
 
-## よくある落とし穴
+:::predict 予定された処理はすべて成功しましたが、一覧表の店舗数が公開レポートより1店舗多いです。公開を許可する条件は何ですか？
+公開前に、予定された店舗IDと検証済み入力・出力を突き合わせます。欠けた店舗は別に報告します。届いたファイルの処理成功だけでは、全店舗から報告があったとは言えません。
+:::
 
+:::warning よくある落とし穴
 - **変換の完了をデータの検証済み状態とみなす。** データセットの契約とビジネス上の制約を別途確認します。
 - **依存先を待たずに後続処理を開始する。** 完了を認識できる統合、または明示的な状態確認を使います。
 - **すべての失敗を再試行する。** 一過性の障害は再試行し、無効な入力は終端の失敗パスに送ります。
 - **大きなレコードを状態データとして渡す。** ファイルはストレージに置いたままにし、オブジェクト識別子と小さなメタデータを渡します。
 - **カタログや品質チェックの準備が整う前にパーティションを公開する。** 必要なすべてのゲートの後に公開処理を配置します。
 - **トリガーがイベントを必ず 1 回だけ配信すると仮定する。** タスクで重複した開始を許容するか、処理済みバッチを検出できるようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 依存するステージの調整にワークフローサービスが必要なケースを特定する。
 - 広範なサービスオーケストレーションと、Glue 中心の ETL ワークフロー調整を区別する。
 - 変換の成功後に検証と公開を配置する。
 - 一過性の障害に合わせて再試行の動作を選び、繰り返される副作用を安全にする。
 - 実行履歴と実行 ID を使って、失敗したステージを追跡する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-019
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+lang: ko
 title: S3의 데이터를 Athena 작업 그룹으로 분석
 summary: Athena 작업 그룹, 쿼리 결과 및 범위를 제한한 SQL을 사용하여 운영 제어와 함께 S3의 데이터를 분석합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html
+  title: Use workgroups to control query access and costs
+  checked: '2026-12-13'
+  expect:
+  - query results location in Amazon S3
+  - per-query and per-workgroup data usage controls
+- url: https://docs.aws.amazon.com/athena/latest/ug/specify-wkgroup-to-athena-in-which-to-run-queries.html
+  title: Specify a workgroup for queries
+  checked: '2026-12-13'
+  expect:
+  - you must have permissions to the workgroup
+  - specify the workgroup name in the API action
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 분석팀은 S3에 파티션 파일로 저장된 배송 지연 데이터를 한 번 분석해야 합니다. 분석가들은 기본 Athena 작업 그룹을 공유하므로 결과가 예상하지 못한 버킷에 저장되고, 플랫폼 팀은 쿼리 활동을 담당자별로 파악할 수 없습니다. 팀에는 작업 그룹을 명확히 선택하고 운영 범위를 제한하여 반복 가능한 분석을 수행할 방법이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -68,20 +93,24 @@ ORDER BY event_date;
 
 작업 그룹 제어는 소유권이 서로 다른 팀이나 워크로드에 맞게 구성할 때 가장 유용합니다. 결과 보존, 액세스 또는 사용량 제한이 서로 다르게 필요하다면 분석가의 탐색 작업과 예약 보고를 분리하세요. 작업 그룹을 테이블 권한의 대체 수단으로 사용하지 마세요. 쿼리 권한 부여와 기반 데이터 액세스에는 여전히 신중한 정책 설정이 필요합니다. 쿼리를 프로덕션 작업 그룹으로 옮기기 전에 보안 주체가 데이터베이스, 카탈로그 메타데이터, 소스 객체 및 결과 위치에 액세스할 수 있는지 검증하세요. 이 계층 중 하나라도 실패하면 분석가에게 일반적인 쿼리 문제처럼 보일 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 하루짜리 Athena 보고서가 월간 버전과 거의 같은 양의 데이터를 스캔한다. 쿼리는 타임스탬프를 필터링하고 테이블은 별도의 전달 날짜로 파티션된다. 분석가는 무엇을 테스트해야 하는가?
+필요한 보고 기간에 맞는 파티션 조건을 추가한다. 동일한 워크그룹 설정에서 스캔 바이트와 전달 ID를 원래 쿼리와 비교한다. 날짜 경계를 넘는 전달도 고려한다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **기본 작업 그룹이 항상 선택되어 있다고 가정합니다.** 실행 전에 작업 그룹과 데이터베이스를 확인하세요.
 - **LIMIT을 스캔 비용 제어로 취급합니다.** 입력을 줄이려면 파티션과 열을 필터링하세요.
 - **S3 출력 위치 권한을 확인하지 않고 결과를 공유합니다.** 결과 객체를 소스 파일과 별도로 보호하세요.
 - **최근 데이터가 누락되었을 때 파티션 등록을 무시합니다.** 카탈로그 메타데이터와 파티션 레이아웃을 확인하세요.
 - **배송 또는 보고 기간 정의가 서로 다른 집계 결과를 비교합니다.** 지표의 의미와 시간 경계를 명시하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 작업 그룹이 쿼리 액세스와 설정을 제어하는 방식을 설명합니다.
 - 콘솔 또는 API 요청을 통해 지정된 작업 그룹을 선택합니다.
 - S3의 소스 데이터와 쿼리 결과 출력을 구분합니다.
 - 필요한 데이터 범위를 분석할 때 파티션과 필요한 열만 선택하는 방법을 사용합니다.
+:::
 
 ## 요약
 - Athena는 카탈로그 테이블을 통해 S3 데이터를 쿼리합니다. 데이터베이스, 테이블, 작업 그룹, 위치, 파티션 등록을 확인합니다.

@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional utility receives hourly meter files in Amazon S3 and prepares a daily customer usage table. A new job currently scans every historical file each run, so processing time grows and reruns append duplicate rows. The team needs incremental processing, a safe way to correct a bad day, and evidence about what each run consumed.
+:::
 
 ## What you need to know
 
@@ -105,22 +105,72 @@ For a one-day correction, the data owner records the affected date and expected 
 
 When a source path changes, the team reviews the bookmark context before deploying. It can assign a new context or a new job identity and explicitly define the initial input boundary. The release record captures the old and new paths, bookmark behavior, and rollback plan. This prevents a stored state for one source from being accidentally reused against another source.
 
-## Common pitfalls
+:::predict A utility resets its read checkpoint and runs the same hourly file again. The customer total doubles. Which state did the reset fail to undo?
+The destination retained the first write. Reconcile meter and interval keys at the sink before replaying. Restoring the reader's position leaves committed output in place.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-002-review",
+  "type": "branch",
+  "title": "Repair the meter totals",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The raw hour has one row per meter. The target has two rows with identical readings and interval keys. What should the operator scope?",
+      "choices": [
+        {
+          "label": "Isolate the affected hour and compare complete meter keys.",
+          "verdict": "best",
+          "outcome": "The duplicate set can be measured.",
+          "explain": "The same meter legitimately reports in other hours.",
+          "next": "second"
+        },
+        {
+          "label": "Keep only one row per meter for the day.",
+          "verdict": "avoid",
+          "outcome": "Valid hours disappear.",
+          "explain": "A meter identifier alone omits the reading interval."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A corrected hour is staged. How should the operator publish it?",
+      "choices": [
+        {
+          "label": "Replace the affected slice after checking counts and totals.",
+          "verdict": "best",
+          "outcome": "The corrected hour takes the place of the duplicate output.",
+          "explain": "A scoped replacement preserves neighboring intervals."
+        },
+        {
+          "label": "Append the corrected rows to the same target.",
+          "verdict": "avoid",
+          "outcome": "The total increases again.",
+          "explain": "An append leaves both earlier copies in place."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming bookmarks delete or replace target rows.** They track supported source state; design output cleanup or replacement separately.
 - **Reusing a context after changing its source.** Old state can affect the new source; treat the change as a state migration.
 - **Selecting a non-monotonic JDBC key.** Repeated or decreasing key values can make incremental boundaries unreliable.
 - **Treating object bookmarks as row-level change capture.** Rewritten files can be processed again, so target writes must handle repeats.
 - **Resetting state during an incident without a replay plan.** First isolate output and define how corrected records become authoritative.
 - **Using job success as the only quality check.** Validate counts, key uniqueness, schema, and business totals before publishing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what Glue bookmarks track and which source patterns they support.
 - Distinguish source progress state from target cleanup or transaction guarantees.
 - Choose monotonic bookmark keys for JDBC inputs.
 - Plan a replay or backfill without duplicating live output.
 - Identify when source path or transformation-context changes require state handling.
+:::
 
 ## Summary
 

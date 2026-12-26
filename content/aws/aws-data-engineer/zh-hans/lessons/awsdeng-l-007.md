@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-007
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+lang: zh-hans
 title: 为数据事件编写可靠的 Python 处理程序
 summary: 解析事件记录、验证输入，并确保 Python 数据摄取处理程序可以安全重试。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - Apply programming concepts.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html
+  title: Defining Lambda function handlers in Python
+  checked: '2026-12-13'
+  expect:
+  - 'handler function Parameters: event: Dict containing the Lambda function event data context'
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html
+  title: Using Lambda with Amazon S3
+  checked: '2026-12-13'
+  expect:
+  - Amazon S3 can send an event to a Lambda Event Function when an object is created or deleted.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司在 S3 暂存存储桶中接收合作伙伴导出文件。一个小型 Lambda 函数会验证每个新对象，并将一条记录写入处理队列。假设每个事件都只有一条记录的处理程序，在收到批量通知时会失败；未处理的重复事件则可能将同一对象重复加入队列。团队需要能够验证事件结构，并将重复投递视为正常情况的代码。
+:::
 
 ## 你需要了解的内容
 
@@ -74,22 +102,26 @@ def lambda_handler(event, context):
 
 使用一条记录、多条记录、缺失字段、包含空格的编码键、意外的存储桶以及重复事件进行测试。确认函数会拒绝未经授权的前缀，为重复投递只创建一个持久化工作项，并且不会将敏感对象内容写入日志。监控错误和限流情况，将其作为运维信号；同时对未处理对象的存留时间设置告警，确保已接受的事件不会在停滞的下游队列中消失。
 
-## 常见问题
+:::predict 合作方使用昨天的对象键上传了一份更正文件。处理程序因该键已标记为完成而忽略了它。团队应如何区分重试和新交付？
+与合作方定义交付标识。如果存储桶保留版本，则使用存储桶、键和对象版本标识确切输入。否则要求使用每次更正都会变化的不可变交付引用。只有在持久化输出可用后才记录完成状态。通过连续发送两次原始通知，再发送一份键相同的更正文件来测试。前两次通知应只产生一个结果。更正文件应进入双方约定的替换流程，并记录它取代了哪个先前结果。
+:::
 
+:::warning 常见问题
 - **假设事件只有一条记录。** 遍历文档规定的列表，并测试多记录输入。
 - **直接使用经过编码的 S3 键。** 查找对象前，应先解码事件键。
 - **使用进程内存去重。** 使用具有原子幂等操作的持久化存储。
 - **捕获所有错误并返回成功。** 让可重试或需要处理的失败清晰可见。
 - **将整个大型文件读入内存。** 将对象引用传递给专为该工作负载设计的服务。
 - **记录完整事件。** 仅记录安全标识符和关联数据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 使代码假设与事件源的文档化架构一致。
 - 在触发下游处理前验证输入。
 - 使用持久化幂等性应对重试和重复事件。
 - 将大型数据处理与轻量级事件协调分开。
 - 使用执行角色和安全日志保护数据访问。
+:::
 
 ## 总结
 

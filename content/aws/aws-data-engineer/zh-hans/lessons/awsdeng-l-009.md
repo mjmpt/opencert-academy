@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-009
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+lang: zh-hans
 title: 根据工作负载需求选择数据存储
 summary: 将分析型和运营型数据访问模式与适当的 AWS 存储服务相匹配。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes
+  checked: '2026-12-13'
+  expect:
+  - Each object in Amazon S3 has a storage class associated with it
+  - S3 Intelligent-Tiering
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+  title: What is Amazon DynamoDB?
+  checked: '2026-12-13'
+  expect:
+  - serverless, fully managed, distributed NoSQL database
+  - DynamoDB doesn't support a JOIN operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域零售商正在用 AWS 数据平台取代每日销售数据导出流程。销售点系统生成交易记录，分析师运行临时历史查询，欺诈检测服务则读取每个账户的一条小型当前状态记录。团队提议将这三种工作负载全部放入一个数据库，因为每个数据集都包含客户标识符。你需要根据访问模式、延迟、一致性、结构、保留期限和运维责任来选择存储服务。
+:::
 
 ## 你需要了解的内容
 
@@ -56,22 +81,26 @@ Amazon DynamoDB 是一种托管式 NoSQL 数据库，支持键值和文档数据
 
 最后，明确每个边界上的所有权。数据接入团队负责不可变的原始数据存储和重放流程。数据平台团队负责整理转换和数据仓库加载。应用程序团队负责运营记录及其写入语义。定义迟到事件、重复批次和架构变更如何影响每个存储。如果缺少这些规则，技术上有效的设计仍可能导致总数不一致或面向用户的决策过时。
 
-## 常见陷阱
+:::predict 收银员需要在严格的延迟目标内按 ID 获取当前订单。财务部门每月扫描三年的订单。哪个基准测试应指导运营存储？
+在结账流量高峰时测量查找和更新延迟。另行在分析副本上评估历史扫描，并约定新鲜度目标。将两种工作负载合并求平均会掩盖结账延迟。
+:::
 
+:::warning 常见陷阱
 - **仅根据文件格式进行选择。** Parquet 文件也可能支持不同的访问模式。应根据工作负载需求选择存储服务和查询路径。
 - **将数据仓库当作应用程序数据库。** 大范围分析扫描和键控事务请求有不同的需求。两种需求都存在时，应分开处理。
 - **未采用面向键的模型就使用 DynamoDB。** 创建表之前，应定义确切的访问模式和索引。
 - **归档需要立即检索的数据。** 启用归档层前，应确认还原行为和延迟。
 - **假设托管式服务无需恢复设计。** 应验证备份、重放、保留和区域恢复责任。
 - **将所有副本交给同一方负责。** 应记录每个派生存储的权威写入路径和刷新约定。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据访问模式、延迟、数据模型以及分析型或运营型行为选择数据存储。
 - 区分 S3 对象存储与关系型、NoSQL 和数据仓库服务。
 - 根据访问频率、检索和韧性需求比较 S3 存储类。
 - 理解 DynamoDB 为何需要基于键的访问设计，以及为何不提供关系型联接。
 - 识别何时分离原始数据、整理后数据和运营数据可以减少工作负载冲突。
+:::
 
 ## 总结
 

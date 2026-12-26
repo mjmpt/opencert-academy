@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-002
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+lang: ko
 title: 상태를 제어하며 증분 데이터셋 처리
 summary: 재시도와 백필을 포함해 AWS Glue 변환 및 북마크를 신중하게 사용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html
+  title: Tracking processed data using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS Glue tracks data that has already been processed
+  - The job bookmark option is passed as a parameter when the job is started
+- url: https://docs.aws.amazon.com/glue/latest/dg/programming-etl-connect-bookmarks.html
+  title: Using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Always call job.init in the beginning
+  - job.commit in the end
+- url: https://docs.aws.amazon.com/glue/latest/dg/author-job-glue.html
+  title: Building visual ETL jobs (AWS)
+  checked: '2026-12-13'
+  expect:
+  - business logic that performs extract, transform, and load
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 전력 회사는 Amazon S3에서 시간별 계량기 파일을 받아 일일 고객 사용량 테이블을 준비합니다. 현재 새 작업은 실행할 때마다 모든 과거 파일을 검색하므로 처리 시간이 늘어나고, 재실행하면 중복 행이 추가됩니다. 팀에는 증분 처리, 잘못된 날짜의 데이터를 안전하게 수정하는 방법, 각 실행에서 무엇을 처리했는지 보여 주는 증거가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -75,22 +105,72 @@ job.commit()
 
 소스 경로가 변경되면 팀은 배포 전에 북마크 컨텍스트를 검토합니다. 새 컨텍스트나 작업 ID를 지정하고 초기 입력 경계를 명시적으로 정의할 수 있습니다. 릴리스 기록에는 이전 및 새 경로, 북마크 동작, 롤백 계획이 포함됩니다. 이를 통해 한 소스에 대한 저장 상태가 실수로 다른 소스에 재사용되는 일을 방지합니다.
 
-## 흔히 발생하는 문제
+:::predict 유틸리티가 읽기 체크포인트를 초기화하고 같은 시간별 파일을 다시 실행한다. 고객 합계가 두 배가 된다. 초기화로 되돌리지 못한 상태는 무엇인가?
+대상에는 첫 번째 쓰기가 남아 있었다. 재생하기 전에 싱크에서 미터 및 구간 키를 조정한다. 리더의 위치를 복원해도 커밋된 출력은 그대로 남는다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-002-review",
+  "type": "branch",
+  "title": "미터 합계 복구",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "원시 시간별 데이터에는 미터별 행이 하나씩 있다. 대상에는 판독값과 구간 키가 동일한 행이 두 개 있다. 작업자는 범위를 어떻게 지정해야 하는가?",
+      "choices": [
+        {
+          "label": "영향을 받은 시간 구간을 분리하고 전체 미터 키를 비교한다.",
+          "verdict": "best",
+          "outcome": "중복된 집합의 수를 측정할 수 있다.",
+          "explain": "같은 미터가 다른 시간 구간에 정상적으로 보고될 수 있다.",
+          "next": "second"
+        },
+        {
+          "label": "하루 동안 미터별로 행 하나만 남긴다.",
+          "verdict": "avoid",
+          "outcome": "유효한 시간 구간이 사라진다.",
+          "explain": "미터 식별자만으로는 판독 구간을 식별할 수 없다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "수정된 시간 구간이 준비되었다. 작업자는 이를 어떻게 게시해야 하는가?",
+      "choices": [
+        {
+          "label": "개수와 합계를 확인한 후 영향받은 슬라이스를 교체한다.",
+          "verdict": "best",
+          "outcome": "수정된 시간 구간이 중복 출력을 대체한다.",
+          "explain": "범위를 지정해 교체하면 인접한 구간은 유지된다."
+        },
+        {
+          "label": "수정된 행을 같은 대상에 추가한다.",
+          "verdict": "avoid",
+          "outcome": "합계가 다시 증가한다.",
+          "explain": "추가하면 이전 사본이 모두 남는다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **북마크가 대상 행을 삭제하거나 교체한다고 가정합니다.** 북마크는 지원되는 소스 상태를 추적하므로 출력 정리나 교체는 별도로 설계합니다.
 - **소스를 변경한 뒤 컨텍스트를 재사용합니다.** 이전 상태가 새 소스에 영향을 줄 수 있으므로 변경을 상태 마이그레이션으로 취급합니다.
 - **단조 증가하지 않는 JDBC 키를 선택합니다.** 키 값이 반복되거나 감소하면 증분 경계의 신뢰성이 떨어질 수 있습니다.
 - **객체 북마크를 행 수준 변경 캡처로 취급합니다.** 다시 쓴 파일이 재처리될 수 있으므로 대상 쓰기에서 반복을 처리해야 합니다.
 - **재처리 계획 없이 장애 중에 상태를 재설정합니다.** 먼저 출력을 격리하고 수정된 레코드를 정식 데이터로 만드는 방법을 정합니다.
 - **작업 성공만을 유일한 품질 검사로 사용합니다.** 게시 전에 수량, 키의 고유성, 스키마, 비즈니스 합계를 검증합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - Glue 북마크가 추적하는 정보와 지원되는 소스 패턴을 설명합니다.
 - 소스 진행 상태와 대상 정리 또는 트랜잭션 보장을 구분합니다.
 - JDBC 입력에 단조 증가 북마크 키를 선택합니다.
 - 라이브 출력을 중복하지 않는 재처리 또는 백필을 계획합니다.
 - 소스 경로나 변환 컨텍스트 변경 시 상태 처리가 필요한 경우를 파악합니다.
+:::
 
 ## 요약
 

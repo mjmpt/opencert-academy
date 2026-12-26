@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company has video event logs in Amazon S3, relational extracts from a licensing system, and a new dataset from a partner. Analysts cannot agree on table names, field meanings, or which files represent the approved production feed. The data platform lead asks you to provide a searchable metadata layer and a controlled way to discover schema without treating discovery as data validation.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,72 @@ For access, define the analyst role and the intended table scope. Confirm that i
 Finally, establish the update process. A crawler can run on a schedule or as part of a workflow, but a successful run does not mean every inferred change is safe. Route schema changes to an owner. Alert on crawler failures and unexpected table-count changes. Keep the previous interface stable when downstream consumers depend on it. If the source format changes, publish the new contract deliberately and test affected ETL jobs and queries before directing production consumers to it.
 
 
-## Common pitfalls
+:::predict The crawler finds a new video prefix, but an analyst's query returns null for the duration field. Is discovery enough to accept the new partition?
+Compare the physical record, inferred column type and expected unit for that partition. Query a known event and reconcile its duration with the source before opening the partition to reports.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-010-review",
+  "type": "branch",
+  "title": "Check a catalog entry",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The source changed duration from an integer to a string with a unit. What needs review?",
+      "choices": [
+        {
+          "label": "Run the same query more often.",
+          "verdict": "avoid",
+          "outcome": "The parsed value remains unreliable.",
+          "explain": "Query frequency cannot reconcile the types."
+        },
+        {
+          "label": "Compare the producer contract with the catalog type.",
+          "verdict": "best",
+          "outcome": "The team can identify the incompatible change.",
+          "explain": "The stored representation now includes text.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The team normalizes the new files to seconds. What should the acceptance test include?",
+      "choices": [
+        {
+          "label": "Count the new files only.",
+          "verdict": "avoid",
+          "outcome": "The units remain unverified.",
+          "explain": "A file count contains no duration evidence."
+        },
+        {
+          "label": "Check known events from old and new partitions.",
+          "verdict": "best",
+          "outcome": "The test covers the transition in representation.",
+          "explain": "Both periods feed one report."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a catalog table as the data itself.** It describes a source. Confirm the location and access path separately.
 - **Assuming inferred schema is a business contract.** Validate types, meaning, null behavior, and units with the producer.
 - **Pointing a crawler at an entire bucket.** Scope targets to stable prefixes and review role permissions.
 - **Publishing every crawler change automatically.** Add review for unexpected schema or table changes.
 - **Granting IAM access and assuming Lake Formation is irrelevant.** Check both authorization layers when Lake Formation governs the resource.
 - **Ignoring Region placement.** A Data Catalog is regional, so confirm that consumers use the intended Region.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Glue Data Catalog databases and tables represent metadata for underlying datasets.
 - Select crawlers for repeatable schema discovery while recognizing their limits.
 - Distinguish metadata discovery from data quality and business definition.
 - Identify the role of IAM and Lake Formation in catalog and data access.
 - Apply naming, ownership, and schema-change practices to make assets discoverable and dependable.
+:::
 
 ## Summary
 

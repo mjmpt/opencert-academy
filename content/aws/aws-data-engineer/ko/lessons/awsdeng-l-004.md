@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-004
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+lang: ko
 title: 파티션 인식 변환으로 AWS Glue ETL 스캔 줄이기
 summary: 파티션 인식 레이아웃으로 분석 스캔 작업을 줄이고, 측정한 쿼리 동작으로 효과를 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-partitions.html
+  title: Managing partitions for ETL output in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - loads only the partitions in the Data Catalog that satisfy the predicate expression
+  - catalogPartitionPredicate option that uses partition indexes
+- url: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-pushdown.html
+  title: Optimizing reads with pushdown in AWS Glue ETL
+  checked: '2026-12-13'
+  expect:
+  - push_down_predicate
+  - DynamicFrame methods do not perform Amazon S3 projection pushdown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 여행 회사가 Amazon S3에 여러 해의 여행 이벤트를 `year`, `month`, `day` 파티션으로 저장합니다. AWS Glue 작업은 어제의 사기 탐지 피처를 생성하지만 전체 기록을 읽은 다음 필터링합니다. 데이터 양이 증가하면서 작업 비용이 커지고 보고 기한을 놓칩니다. 엔지니어는 어떤 레코드가 조건을 충족하는지 바꾸지 않고 입력 작업량을 줄인 다음, 다운스트림 쿼리에서 효율적으로 사용할 수 있는 출력을 게시해야 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -51,8 +76,57 @@ AWS Glue DynamicFrame 싱크는 `partitionKeys`을 사용한 기본 출력 파�
 
 런북은 사고 담당자의 승인 없이 재시도 중 요청된 비즈니스 날짜를 변경하지 못하도록 합니다. 문서화된 대체 방식을 사용하여 재시도는 동일한 날짜별 대상에 씁니다. 팀은 출력 테이블에 새 파티션이 표시되는지 검증하고, 파일 수와 크기를 확인하며, 대표적인 다운스트림 쿼리에서 해당 날짜 버전이 하나만 조회되는지 확인합니다. 파티션 레이아웃이 변경되면 카탈로그와 소비자 측 기대 사항을 함께 업데이트합니다.
 
-## 흔히 발생하는 문제
+:::predict 하루 작업은 올바른 이동 기록을 만들지만 일 년치 데이터를 읽는다. 변환은 소스를 로드한 뒤 날짜를 필터링한다. 스캔 문제와 느린 변환을 구분하려면 어떤 실험을 해야 하는가?
+소스에서 대상 날짜 파티션을 선택한 다음 같은 날짜에 대해 입력 파일, 바이트 및 출력 키를 비교한다. 결과가 동일하면서 입력 바이트가 줄면 스캔 문제라는 진단을 뒷받침한다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-004-review",
+  "type": "branch",
+  "title": "파티션 변경 확인",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "소스 경로에 연도, 월, 일이 포함된다. 제안된 조건은 12일만 선택한다. 어떤 테스트가 중요한가?",
+      "choices": [
+        {
+          "label": "여러 달에 걸쳐 선택된 경로를 살펴본다.",
+          "verdict": "best",
+          "outcome": "반복되는 날짜 숫자를 확인할 수 있다.",
+          "explain": "날짜 숫자만으로는 특정 달력을 식별할 수 없다.",
+          "next": "second"
+        },
+        {
+          "label": "작업에 할당된 워커 수를 센다.",
+          "verdict": "avoid",
+          "outcome": "선택된 날짜는 여전히 알 수 없다.",
+          "explain": "워커 수는 실행 용량에 영향을 준다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "전체 날짜를 사용하면 파일 수가 줄지만 늦게 도착한 이동 기록 하나가 누락된다. 담당자는 무엇을 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "도착 파티션과 이동 시간 스탬프를 비교한다.",
+          "verdict": "best",
+          "outcome": "팀이 늦게 도착한 데이터를 처리할 기간을 확인할 수 있다.",
+          "explain": "스토리지 날짜와 업무 날짜는 다를 수 있다."
+        },
+        {
+          "label": "스캔 절감만으로 변경을 승인한다.",
+          "verdict": "avoid",
+          "outcome": "보고서에서 유효한 이동 기록이 빠진다.",
+          "explain": "스캔 비용이 낮아도 결과의 완전성을 확인해야 한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 전체 데이터를 읽은 뒤 Spark 필터를 적용하고 이를 파티션 프루닝이라고 부르는 경우.
 - 늦은 레코드를 고려하지 않은 채 수집 시간 파티션에 이벤트 날짜 조건자를 사용하는 경우.
 - `push_down_predicate`의 Spark SQL 구문을 `catalogPartitionPredicate`에 그대로 복사하는 경우.
@@ -61,12 +135,13 @@ AWS Glue DynamicFrame 싱크는 `partitionKeys`을 사용한 기본 출력 파�
 - 파티션을 게시했지만 쿼리 소비자에게 메타데이터를 표시하지 못하는 경우.
 - 추가 방식의 쓰기를 재시도하여 그날의 출력이 조용히 중복되는 경우.
 - 카탈로그 나열, 파일 입력, 변환, 쓰기 단계를 구분하지 않고 전체 작업 시간만 측정하는 경우.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 흔히 사용하는 조건자에 맞고 파티션 수가 지나치게 많아지지 않는 파티션 키를 선택합니다.
 - 읽기 중 파티션을 필터링하는 것과 스캔 후 행을 필터링하는 것을 구분합니다.
 - 바이트 읽기, 행 수, 경과 시간을 사용해 기존 작업과 수정된 작업을 비교합니다.
+:::
 
 ## 요약
 

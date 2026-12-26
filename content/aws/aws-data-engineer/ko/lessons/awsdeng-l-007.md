@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-007
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+lang: ko
 title: 데이터 이벤트를 위한 신뢰할 수 있는 Python 핸들러 작성
 summary: 이벤트 레코드를 파싱하고, 입력을 검증하며, Python 수집 핸들러를 안전하게 재시도할 수 있도록 만듭니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - Apply programming concepts.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html
+  title: Defining Lambda function handlers in Python
+  checked: '2026-12-13'
+  expect:
+  - 'handler function Parameters: event: Dict containing the Lambda function event data context'
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html
+  title: Using Lambda with Amazon S3
+  checked: '2026-12-13'
+  expect:
+  - Amazon S3 can send an event to a Lambda Event Function when an object is created or deleted.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 미디어 회사가 S3 랜딩 버킷에서 파트너가 내보낸 데이터를 받습니다. 소규모 Lambda 함수가 새 객체를 검증하고 처리 대기열에 레코드를 씁니다. 모든 이벤트에 레코드가 하나만 있다고 가정하는 핸들러는 배치 알림에서 실패하고, 중복을 처리하지 않으면 같은 객체가 대기열에 두 번 들어갈 수 있습니다. 팀은 이벤트 형식을 검증하고 반복 전달을 정상적인 상황으로 처리하는 코드가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -74,22 +102,26 @@ def lambda_handler(event, context):
 
 레코드 하나, 여러 레코드, 필드 누락, 공백이 포함된 인코딩 키, 예상하지 못한 버킷, 반복 이벤트로 테스트하세요. 함수가 승인되지 않은 접두사를 거부하고, 중복 전달에 대해 하나의 영구 작업 항목만 생성하며, 민감한 객체 내용을 로그에 기록하지 않는지 확인하세요. 오류와 제한 초과를 운영 신호로 모니터링하고, 처리되지 않은 객체의 경과 시간을 기준으로 경보를 설정해 수락된 이벤트가 정체된 다운스트림 대기열에서 사라지지 않도록 하세요.
 
-## 흔히 발생하는 문제
+:::predict 파트너가 어제의 객체 키에 수정본을 업로드한다. 해당 키가 완료로 표시되어 핸들러가 이를 무시한다. 팀은 재시도와 새 전달을 어떻게 구분해야 하는가?
+파트너와 전달 식별 방식을 정한다. 버킷이 버전을 보존한다면 버킷, 키 및 객체 버전을 사용해 정확한 입력을 식별한다. 그렇지 않으면 수정할 때마다 달라지는 변경 불가 전달 참조를 요구한다. 내구성 있는 출력이 준비된 후에만 완료를 기록한다. 원래 알림을 두 번 보낸 다음 같은 키로 수정본을 전송해 테스트한다. 처음 두 알림은 결과 하나만 만들어야 한다. 수정본은 이전 결과 중 무엇을 대체하는지 기록하면서 합의된 교체 절차로 들어가야 한다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **이벤트에 레코드가 하나만 있다고 가정합니다.** 문서화된 목록을 반복 처리하고 여러 레코드 입력을 테스트하세요.
 - **인코딩된 S3 키를 그대로 사용합니다.** 객체를 조회하기 전에 이벤트 키를 디코딩하세요.
 - **프로세스 메모리로 중복을 제거합니다.** 원자적 멱등성 작업이 가능한 영구 저장소를 사용하세요.
 - **모든 오류를 포착하고 성공을 반환합니다.** 재시도 가능하거나 조치가 필요한 실패를 드러내세요.
 - **대용량 파일 전체를 메모리에 읽어 들입니다.** 해당 작업량에 맞게 설계된 서비스에 객체 참조를 전달하세요.
 - **전체 이벤트를 로그에 남깁니다.** 안전한 식별자와 상관관계 데이터만 기록하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 코드의 가정을 이벤트 소스의 문서화된 스키마에 맞추세요.
 - 다운스트림 처리를 시작하기 전에 입력을 검증하세요.
 - 영구 멱등성을 사용해 재시도와 중복에 대비하세요.
 - 대용량 데이터 처리를 가벼운 이벤트 조정 작업과 분리하세요.
 - 실행 역할과 안전한 로그를 사용해 데이터 접근을 보호하세요.
+:::
 
 ## 요약
 

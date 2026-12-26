@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-018
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+lang: ko
 title: Step Functions로 ETL 작업 조정
 summary: Step Functions 서비스 통합을 사용해 Glue 작업을 순차적으로 실행하고 오케스트레이션 상태를 관찰할 수 있도록 합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  title: Start an AWS Glue job with Step Functions
+  checked: '2026-12-13'
+  expect:
+  - The Run a Job (.sync) integration pattern is available
+  - glue:GetJobRun
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/service-integration-iam-templates.html
+  title: IAM policies for integrated services
+  checked: '2026-12-13'
+  expect:
+  - Additional permissions for tasks using .sync
+  - glue:GetJobRun
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 물류 회사에서 매일 매니페스트를 검증하고, Glue 변환을 실행한 뒤, 출력이 행 수 임계값을 충족하는지 확인하는 파이프라인을 운영합니다. 현재는 Lambda 함수가 작업을 시작하고 사용자 지정 재시도 코드로 상태를 폴링합니다. 팀은 명시적인 워크플로 상태와 이해하기 쉬운 실패 정보, 검증으로 이어지는 통제된 경로를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -67,20 +92,70 @@ Glue 통합은 StartJobRun API를 사용합니다. Step Functions 정의에서 �
 
 장시간 실행되는 작업의 경우 Step Functions 실행과 Glue 실행을 모두 확인하는 운영 절차를 마련합니다. 실행이 멈춘 것처럼 보이면 재시작하기 전에 두 실행의 타임스탬프와 상태를 비교합니다. 첫 실행의 출력과 취소 상태를 파악하기 전에는 두 번째 실행을 시작하지 마세요. 작업에 전달되는 실행 식별자는 로그를 상호 연관시키고 두 번의 시도가 같은 파티션에 동시에 쓰는 일을 방지하는 데 도움이 됩니다. 이러한 확인 절차를 통해 워크플로 가시성은 단순히 초록색이나 빨간색만 보여 주는 대시보드가 아니라 복구 도구로 기능합니다.
 
-## 일반적인 실수
+:::predict 워크플로가 변환 작업을 시작하고 이전 날짜의 매니페스트를 즉시 게시한다. 시작 요청은 성공했다. 게시로 넘어갈 시점은 무엇이 결정해야 하는가?
+대상 실행이 성공적으로 끝날 때까지 기다리고 날짜가 지정된 출력을 확인한다. 상태 전환 전반에 실행 ID를 유지한다. 시작 요청이 접수되었다는 사실로 완료를 입증할 수는 없다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-018-review",
+  "type": "branch",
+  "title": "매니페스트 워크플로 진행",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "변환이 아직 실행 중이다. 어제의 출력 접두사는 존재한다. 워크플로는 어떤 증거를 기다려야 하는가?",
+      "choices": [
+        {
+          "label": "비어 있지 않은 출력 디렉터리라면 무엇이든 인정한다.",
+          "verdict": "avoid",
+          "outcome": "워크플로가 어제의 데이터를 게시할 수 있다.",
+          "explain": "기존 파일은 대조하지 않는 한 현재 실행과 무관하다."
+        },
+        {
+          "label": "오늘 실행이 성공했고 예상 파일이 생성되었다는 결과.",
+          "verdict": "best",
+          "outcome": "결정은 현재 실행 결과를 따른다.",
+          "explain": "재사용된 접두사에 이전 결과가 있을 수 있다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "변환은 끝났지만 검증 보고서에서 배송 하나를 거부한다. 어떻게 해야 하는가?",
+      "choices": [
+        {
+          "label": "합의된 품질 규칙에 따라 게시를 보류한다.",
+          "verdict": "best",
+          "outcome": "거부된 배송을 조사할 수 있다.",
+          "explain": "기술적 완료와 업무상 승인은 별도 확인 사항이다."
+        },
+        {
+          "label": "작업이 끝났으므로 보고서를 유효한 것으로 표시한다.",
+          "verdict": "avoid",
+          "outcome": "소비자가 해결되지 않은 불일치를 받게 된다.",
+          "explain": "작업이 품질 실패를 보고했다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **후속 상태에 작업 완료가 필요한데 동기화되지 않는 작업을 사용합니다.** 완료 여부를 명시적으로 모델링하거나 지원되는 .sync 통합을 사용합니다.
 - **StartJobRun 권한만 부여하고 상태 폴링 권한을 누락합니다.** 실행 역할의 모니터링 작업 권한을 확인합니다.
 - **Step Functions 시간 초과가 반드시 Glue 작업을 취소한다고 가정합니다.** 후속 실행을 확인하고 정리 절차를 정의합니다.
 - **결정적 데이터 오류를 일시적 오류처럼 재시도합니다.** 형식이 잘못된 입력은 검토 경로로 보냅니다.
 - **전체 레코드를 워크플로 상태에 전달합니다.** 객체 참조와 작은 제어 값만 전달합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 최적화된 Glue StartJobRun 통합과 .sync 동작을 파악합니다.
 - Step Functions 서비스 작업 매개변수에 PascalCase 필드를 사용합니다.
 - 동기식 Glue 작업을 모니터링하는 데 필요한 추가 IAM 권한을 식별합니다.
 - 오케스트레이션 결정과 ETL 변환 로직을 분리합니다.
+:::
 
 ## 요약
 - Step Functions로 워크플로 상태를 조정하고 AWS Glue로 ETL을 수행합니다. 최적화된 `glue:startJobRun.sync` 작업은 작업이 끝날 때까지 기다립니다.

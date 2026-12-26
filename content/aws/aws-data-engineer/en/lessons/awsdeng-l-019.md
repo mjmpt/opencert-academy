@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail analytics team needs a one-time analysis of late deliveries stored as partitioned files in S3. Analysts share the default Athena workgroup, so results land in an unexpected bucket and the platform team cannot attribute query activity. The team needs repeatable analysis with clear workgroup selection and bounded operational scope.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,24 @@ Inspect a small sample before trusting a large aggregate. Confirm that identifie
 
 Workgroup controls are most useful when they align to teams or workloads with distinct ownership. Separate analyst exploration from scheduled reporting if they need different result retention, access, or usage limits. Avoid using workgroups as a substitute for table permissions; query authorization and underlying data access still need deliberate policy. Before moving a query to a production workgroup, validate that the principal can access the database, catalog metadata, source objects, and result location. A failure at any one of these layers can look like a generic query problem to the analyst.
 
-## Common pitfalls
+:::predict A one-day Athena report scans nearly as much data as the monthly version. The query filters a timestamp, and the table is partitioned by a separate delivery date. What should the analyst test?
+Add a compatible partition predicate for the required reporting window. Compare scanned bytes and delivery IDs with the original query under the same workgroup settings. Account for deliveries crossing the date boundary.
+:::
 
+:::warning Common pitfalls
 - **Assuming the primary workgroup is always selected.** Verify workgroup and database before running.
 - **Treating LIMIT as a scan-cost control.** Filter partitions and columns to reduce input.
 - **Sharing results without checking the S3 output location permissions.** Protect result objects separately from source files.
 - **Ignoring partition registration when recent data is missing.** Confirm catalog metadata and partition layout.
 - **Comparing aggregates that use different definitions of a delivery or reporting period.** State metric semantics and time boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a workgroup controls query access and settings.
 - Select the intended workgroup through the console or API request.
 - Distinguish source data from query result output in S3.
 - Use partitions and selective projections to analyze the required data scope.
+:::
 
 ## Summary
 - Athena queries data in S3 through catalog tables; verify the database, table, workgroup, location, and partition registration.

@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A national delivery company has an orders table used by local dispatch teams and a central fraud group. Dispatchers should see orders for their assigned region, but must not see customer phone numbers. Fraud analysts need broader regional coverage, while access to phone numbers requires separate approval. The data engineer must provide these views without creating a collection of manually filtered extracts that can fall out of sync.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,26 @@ Validate the read path using a test role that matches the real principal. Run qu
 | Transformation-time masking | Yes, in the output copy | Publish a durable reduced or transformed dataset | Creates lineage, retention, and access duties for another copy |
 | Encryption | No semantic data change | Protect stored bytes and key-controlled use | Authorized readers can still see permitted plaintext |
 
-## Common pitfalls
+:::predict A local dispatcher sees only the correct region but can still see complete customer phone numbers. Which part of the approval remains unmet?
+The row restriction is working for the tested region. Verify the permitted columns and the approved masked representation separately. Test the dispatcher role against representative rows before closing the ticket.
+:::
 
+:::warning Common pitfalls
 - Treating row filters as object-level S3 controls. Review direct S3 routes and restrict them when the query view is the policy boundary.
 - Calling a column exclusion permanent masking. The underlying data remains unchanged.
 - Forgetting a sensitive field inside a nested structure. Inspect the schema recursively and test nested access.
 - Granting broad `SELECT` and expecting users to add safe predicates. Enforce the filter with the permission grant.
 - Assuming a filter applies to writes or exports. It governs supported reads, so review downstream copies separately.
 - Failing to revisit filters after schema evolution. A newly added field can change the sensitivity of the table.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish row-level, column-level, and cell-level filtering.
 - Recognize that Lake Formation data filters are associated with catalog tables and used with `SELECT` grants.
 - Separate query-time visibility controls from transformations that create masked output data.
 - Identify direct S3 access as a potential path around query-time filtering.
 - Validate supported engine behavior and schema limitations before relying on fine-grained controls.
+:::
 
 ## Summary
 

@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-016
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-4
+lang: ja
 title: 前提を見直さずにレイクテーブルのスキーマを進化させる
 summary: Icebergのスキーマ変更を計画し、テーブルのメタデータ更新とファイルの書き換えを区別する。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-evolving-table-schema.html
+  title: Evolving the Iceberg table schema
+  checked: '2026-12-13'
+  expect:
+  - Iceberg schema updates are metadata-only changes.
+  - The Iceberg format supports the following schema evolution changes
+- url: https://docs.aws.amazon.com/athena/latest/ug/handling-schema-updates-chapter.html
+  title: Handling schema updates in Athena
+  checked: '2026-12-13'
+  expect:
+  - Supported schema update operations by data format
+  - SerDe properties are not automatically propagated to each partition.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある公益事業会社は、Amazon Athena経由でクエリするApache Icebergテーブルに、1時間ごとのメーター読み取り値を保存しています。新しい取り込みフィードで品質指標が追加され、アナリストは共有データコントラクトに合わせて読み取り時刻の名前も変更したいと考えています。データエンジニアは、履歴レコードの解釈可能性を保ち、メタデータの変更によって古いファイルが書き換えられるという誤った前提を避けながら、変更を段階的に進める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -67,22 +92,72 @@ ADD COLUMNS (quality_code string);
 
 移行時のスキーマ変換にも、同じ慎重さが必要です。ソーススキーマをターゲットに変換する場合は、精度の損失、未サポートの型、NULL許容性、生成されるデフォルト値に関するマッピングを確認します。代表的なレコードを変換ツールに通して、ソース値とターゲット値を比較し、拒否された行は調査用に保持します。技術的には成功した変換でも、業務上の意味が変わることがあります。
 
-## よくある落とし穴
+:::predict 新しいメーター列はテーブル定義に見えますが、古い行には値がありません。列追加で履歴修正は完了ですか？
+読み手が過去行をどう扱うか、業務上過去分の補完が必要か確認します。旧・新パーティションを試験します。スキーマ変更で列を表示できても、過去計測値は復元されません。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-016-review",
+  "type": "branch",
+  "title": "テーブル変更を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "旧メーター行に校正値がありません。ゼロは補正値実測0を意味します。履歴欠落をレポートでどう扱いますか？",
+      "choices": [
+        {
+          "label": "欠損値すべてをゼロで置き換える。",
+          "verdict": "avoid",
+          "outcome": "レポートは計測済みだと誤って示します。",
+          "explain": "過去の元データにその主張の根拠はありません。"
+        },
+        {
+          "label": "校正値不明を明示して表す。",
+          "verdict": "best",
+          "outcome": "利用者は欠落と計測値を区別できます。",
+          "explain": "ゼロには固有の業務上の意味があります。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "責任者から日付付き校正台帳が届きました。過去分の補完をどう試験しますか？",
+      "choices": [
+        {
+          "label": "最新設定を全日付へコピーする。",
+          "verdict": "avoid",
+          "outcome": "過去計測値に今日の設定を適用します。",
+          "explain": "現在値は計測後に更新された可能性があります。"
+        },
+        {
+          "label": "変更をまたぐサンプルでメーターと適用期間を照合する。",
+          "verdict": "best",
+          "outcome": "サンプルで過去への適用可否を確認します。",
+          "explain": "メーターの使用期間中に校正が変わる場合があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **メタデータの更新で既存ファイルが編集されると思い込む。** 履歴レコードに別途バックフィルが必要かを判断し、フィールドが存在しない場合にリーダーがどう解釈するかを文書化します。
 - **名前変更を無害な変更として扱う。** 移行期間中は両方の名前を保持し、実際のテーブル形式とリーダーの動作を古いファイルで検証します。
 - **コントラクトを変えずに意味を変更する。** 新しいフィールドまたは文書化された変換を使い、古い値と新しい値を混同できないようにします。
 - **類推で形式をまたいでDDLを適用する。** 正確なテーブル形式について文書化されたAthenaの操作を確認し、本番以外のテーブルでテストします。
 - **パーティションメタデータを忘れる。** パーティションごとのカタログプロパティを持つ形式では、テーブルレベルの変更が反映されると思い込まず、影響を受けるパーティションを検証します。
 - **根拠のないルールでバックフィルする。** ソースの証拠から履歴値を確定できない場合は、NULLまたは不明のままにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - スキーマメタデータと、既存データファイルの内容の違いを見分ける。
 - 追加、削除、名前変更、型変更、意味の変更に基づいて、適切な進化方法を選ぶ。
 - 想定するクエリエンジンとカタログ経路を通じて、古いレコードと新しいレコードを検証する。
 - DDLのサポートがストレージ形式やパーティション表現によって異なることを認識する。
 - 明示的な検証手順と復旧手順を含めて、スキーマ変換と履歴データのバックフィルを計画する。
+:::
 
 ## まとめ
 

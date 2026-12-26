@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-014
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-4
+lang: ko
 title: 생산자와 소비자 전반의 스키마 변경 관리
 summary: 버전 관리와 호환성 규칙을 사용해 데이터 계약 변경을 안전하게 배포합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html
+  title: AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - Requests to register new schema versions are checked against this rule
+  - This compatibility choice is recommended because it allows consumers to read both the current and the previous schema version.
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry-integrations.html
+  title: Integrating with AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - Review the differences between the current and new schema
+  - When the schema in the AWS Glue Schema Registry changes, you need to restart
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 유틸리티 회사가 Amazon Kinesis Data Streams를 통해 계량기 측정값을 받습니다. 한 생산자 팀은 nullable `quality_code` 필드를 추가하려고 하고, 두 번째 팀은 레코드를 선별된 테이블로 변환하는 소비자를 관리합니다. 이전에 예고 없이 필드 이름을 바꿔 작업이 실패한 적이 있어, 데이터 플랫폼 팀은 통제된 버전 관리 및 배포 프로세스가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -74,22 +99,72 @@ AWS Glue Data Catalog는 Schema Registry 스키마를 참조할 수 있습니다
 
 승인 체크리스트에는 필드 의미, 담당자, 보존 기간, 개인정보 분류 및 과거 데이터 백필 여부가 기록됩니다. 표현 방식이 안정적이어도 비즈니스 의미의 안정성이 보장되는 것은 아닙니다.
 
-## 일반적인 문제
+:::predict 프로듀서가 미터 판독값에 필수 단위 필드를 추가한다. 새 메시지는 파싱되지만 어제의 스트림을 재생하면 실패한다. 어떤 테스트가 빠졌는가?
+새 소비자에서 필드가 없는 보존 레코드를 대상으로 테스트한다. 단위를 만들어내지 않고 이전 형식을 처리하는 방법을 정의한다. 프로덕션 리더를 변경하기 전에 두 버전을 모두 확인한다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-014-review",
+  "type": "branch",
+  "title": "혼합 스트림 읽기",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "일부 구형 미터는 다른 단위를 보고한다. 이전 이벤트에는 단위가 없다. 청구 계산을 보호하려면 어떤 응답이 필요한가?",
+      "choices": [
+        {
+          "label": "누락된 모든 단위가 최신 기본값이라고 가정한다.",
+          "verdict": "avoid",
+          "outcome": "이전 판독값의 가격이 잘못 계산될 수 있다.",
+          "explain": "과거 장비는 두 가지 이상의 단위를 사용했다."
+        },
+        {
+          "label": "검증된 미터 매핑을 사용하거나 이벤트를 검토 대상으로 보류한다.",
+          "verdict": "best",
+          "outcome": "해결되지 않은 값은 청구에서 제외된다.",
+          "explain": "변환이 유효한지는 장치 이력으로 결정된다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "매핑 검토가 끝났다. 재생으로 무엇을 입증해야 하는가?",
+      "choices": [
+        {
+          "label": "프로세스가 시작되는지 확인한다.",
+          "verdict": "avoid",
+          "outcome": "보존된 판독값은 하나도 확인되지 않았다.",
+          "explain": "시작만으로는 과거 형식을 테스트할 수 없다."
+        },
+        {
+          "label": "두 형식의 알려진 판독값을 예상 합계와 조정한다.",
+          "verdict": "best",
+          "outcome": "테스트가 파싱과 변환을 다룬다.",
+          "explain": "파싱된 값이 여전히 잘못된 수량을 나타낼 수 있다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 문제
 - **스키마 등록 성공을 모든 소비자가 정상 작동한다는 증거로 여깁니다.** 통합 테스트를 실행하고 해당 버전을 참조하는 카탈로그 테이블과 작업을 업데이트하세요.
 - **하위 호환성과 상위 호환성을 혼동합니다.** 모드를 어느 쪽이 먼저 배포하는지, 실행 중인 소비자가 어떤 스키마를 이해하는지에 맞춰 판단하세요.
 - **필드 이름을 즉시 변경합니다.** 제거와 추가를 함께 수행하는 변경으로 계획하고, 소비자가 서로 다른 시점에 배포되는 경우 단계적 전환을 유지하세요.
 - **배포 경로 없이 필수 필드를 추가합니다.** 선택성과 기본값을 고려한 다음 이전 버전과 새 버전의 생산자 및 소비자를 테스트하세요.
 - **카탈로그나 스트리밍 작업이 자동으로 업데이트된다고 가정합니다.** 카탈로그 버전을 검토하고 통합에 따라 필요한 경우 Glue 스트리밍 작업을 다시 시작하세요.
 - **필드의 이름과 유형을 유지하면서 의미를 변경합니다.** 단위와 의미를 추적하고 명시적인 변환이나 새 필드 이름을 사용하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 생산자가 새 버전을 제출할 때 스키마 레지스트리가 확인하는 내용을 설명합니다.
 - 생산자와 소비자의 배포 순서에 따라 하위, 상위 또는 완전 호환성을 선택합니다.
 - 필수 필드, 제거, 이름 변경 및 의미 변경의 위험을 파악합니다.
 - 레지스트리 버전과 Glue Data Catalog 테이블 버전 및 실행 중인 작업 구성을 구분합니다.
 - 스키마 진화 계획에 통합 테스트, 배포 순서, 모니터링 및 롤백을 포함합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,38 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-021
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+lang: zh-hans
 title: 通过可观测信号运维数据管道
 summary: 使用运行状态、服务指标、日志和新鲜度信号检测管道故障，并指导安全恢复。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-profile-glue-job-cloudwatch-metrics.html
+  title: Job monitoring and debugging (AWS Glue)
+  checked: '2026-12-13'
+  expect:
+  - You can collect metrics about AWS Glue jobs and visualize them on the AWS Glue and Amazon CloudWatch consoles to identify and fix issues
+  - Narrow down the root cause using the identified metric
+- url: https://docs.aws.amazon.com/firehose/latest/dev/monitoring-with-cloudwatch-metrics.html
+  title: Monitor Amazon Data Firehose with CloudWatch metrics
+  checked: '2026-12-13'
+  expect:
+  - monitor the IncomingBytes and IncomingRecords metrics to keep track of data ingested into Amazon Data Firehose
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区食品分销商将订单文件接收到 Amazon S3 中，使用 AWS Glue 对其进行转换，并将整理后的数据源交付到分析存储桶。周一，仪表板显示的是前一天的分区，尽管 Glue 作业报告成功。数据运营工程师必须判断是摄取已停止、处理出现延迟，还是交付失败，然后在不掩盖缺失时间段的情况下恢复服务。
+:::
 
 ## 需要了解的内容
 
@@ -57,22 +81,26 @@ Glue 分析的运维流程很直接：
 
 对于 Firehose，请打开 CloudWatch Metrics，选择 Firehose 命名空间，然后选择流或目标位置指标。查看传入流量，并同时检查目标位置交付和新鲜度指标。如果流中有传入记录，但交付新鲜度持续上升，则需要调查目标位置。如果流中没有传入记录，则需要检查生产者或源。`ThrottledRecords` 持续增加时，应先检查已配置的吞吐量和实际流量模式，再更改容量。
 
-## 常见误区
+:::predict 所有转换作业都显示绿色。调度人员看到的最新订单却有六个小时前的时间戳。应设置什么信号来通知操作员？
+将最新已发布的业务时间戳与交付目标进行比较。追踪该时间段的到达、转换和发布。仅看作业状态会漏掉上游缺口或过时的已发布指针。
+:::
 
+:::warning 常见误区
 - **将作业状态为绿色视为数据产品完整。** 检查业务数据的新鲜度、预期分区和有意义的输出指标。
 - **使用聚合指标调查单个事件。** 按作业名称、运行 ID、流和目标位置进行筛选，避免无关流量掩盖故障。
 - **针对指标发出警报却没有后续操作。** 明确由谁响应、要检查哪些证据，以及安全的恢复路径。
 - **假设短暂的流量突增一定会显示在一分钟粒度的图表中。** 如果指标聚合可能掩盖短暂时间段，请检查源记录或日志。
 - **检查部分输出之前就重试。** 重放前应了解覆盖、追加、书签和检查点的行为。
 - **在清理过程中删除证据。** 保留运行历史记录、日志、时间戳和受影响的分区，以便诊断和审计。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分管道服务状态与数据新鲜度和完整性。
 - 选择能够隔离 Glue 运行或 Firehose 目标位置的指标和日志。
 - 使用生产者和交付信号定位故障的管道边界。
 - 选择与明确运维响应相对应的警报。
 - 只有在检查管道如何处理重复或部分输出后，才规划重放。
+:::
 
 ## 总结
 

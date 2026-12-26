@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-024
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-1
+lang: ko
 title: IAM 자격 증명 액세스와 Lake Formation 데이터 권한 분리
 summary: 분석가의 요청이 IAM, Lake Formation, Data Catalog, 등록된 S3 위치를 거치는 과정을 추적합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/permissions-reference.html
+  title: Lake Formation personas and IAM permissions reference
+  checked: '2026-12-13'
+  expect:
+  - Data analyst
+  - Has only enough permissions to run queries
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/access-control-underlying-data.html
+  title: Underlying data access control
+  checked: '2026-12-13'
+  expect:
+  - permissions always work in combination with AWS Identity and Access Management (IAM) permissions
+  - lakeformation:GetDataAccess
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html
+  title: 'Content Domain 4: Data Security and Governance'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 4.1: Apply authentication mechanisms'
+  - 'Task 4.2: Apply authorization mechanisms'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 소매업체는 Athena를 통해 공유 판매 데이터 레이크에 재무 분석가의 액세스를 제공합니다. 한 분석가는 쿼리 편집기를 열 수 있지만 Data Catalog 테이블을 선택하면 액세스 거부 오류가 발생합니다. 플랫폼 팀은 누락된 권한이 IAM, Lake Formation 또는 등록된 S3 위치를 읽는 역할 중 어디에 해당하는지 확인해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -80,22 +111,72 @@ IAM 권한만으로는 테이블 권한이 부여되지 않습니다. Lake Forma
 | 등록된 위치 역할 | 기본 S3 위치에 대한 서비스 액세스 | 역할이 올바른 접두사와 암호화 키를 포함하나요? |
 | S3 정책 및 IAM S3 액세스 | 객체 API 직접 액세스 | 사용자가 의도한 분석 경로를 우회할 수 있나요? |
 
-## 흔히 발생하는 문제
+:::predict 분석가가 카탈로그에서 테이블을 볼 수 있지만 Athena를 통해 승인된 행을 읽지 못한다. 추가 권한을 부여하기 전에 관리자가 무엇을 비교해야 하는가?
+활성 주체, 실패한 작업 및 리소스를 확인한다. IAM 권한, Lake Formation 권한 부여와 쿼리 결과 위치를 정상적으로 승인된 경로와 비교한다. 메타데이터가 보인다고 데이터 접근이 입증되는 것은 아니다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-024-review",
+  "type": "branch",
+  "title": "분석가의 액세스 거부 추적",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "쿼리가 소스를 읽었지만 결과를 쓰는 동안 실패한다. 담당자는 어디를 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "소스 열에 대한 액세스 권한을 더 부여한다.",
+          "verdict": "avoid",
+          "outcome": "결과 쓰기는 여전히 실패한다.",
+          "explain": "열을 더 허용해도 대상 위치의 액세스는 바뀌지 않는다."
+        },
+        {
+          "label": "구성된 결과 위치와 해당 위치의 쓰기 권한을 확인한다.",
+          "verdict": "best",
+          "outcome": "검토가 실패한 작업을 대상으로 한다.",
+          "explain": "소스 읽기는 이미 성공했다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "범위를 제한한 수정으로 승인된 보고서를 실행할 수 있게 되었다. 검토를 마치는 검증은 무엇인가?",
+      "choices": [
+        {
+          "label": "관리자 계정으로 다시 테스트한다.",
+          "verdict": "avoid",
+          "outcome": "분석가의 제한은 테스트되지 않은 상태로 남는다.",
+          "explain": "다른 ID는 권한이 다르다."
+        },
+        {
+          "label": "같은 주체로 제외된 데이터에 계속 접근할 수 없는지 확인한다.",
+          "verdict": "best",
+          "outcome": "테스트가 의도한 경계를 검증한다.",
+          "explain": "보고서가 성공했다는 사실은 허용된 작업만 입증한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 첫 번째 해결책으로 분석가 역할에 `s3:GetObject`를 추가합니다. 그러면 Lake Formation 제어를 우회하는 직접 경로가 생길 수 있습니다. 먼저 통합 서비스 경로를 진단하세요.
 - 콘솔 로그인에 성공하면 데이터 액세스 권한도 있다고 가정합니다. 인증은 자격 증명을 확인하며, IAM과 Lake Formation은 여전히 작업 권한을 평가합니다.
 - 쿼리 실패를 이유로 사용자에게 `AdministratorAccess`를 부여합니다. 이는 누락된 권한을 알아보기 어렵게 만들고 불필요한 액세스를 생성합니다.
 - 데이터베이스 액세스 권한만 부여하고 테이블 권한이나 데이터 필터를 놓칩니다. 정확한 카탈로그 리소스와 권한 유형을 검토하세요.
 - 등록 역할과 분석가 역할을 같은 자격 증명으로 취급합니다. 두 역할은 서로 다른 작업을 수행하므로 별도로 검토해야 합니다.
 - 모든 분석가가 Lake Formation을 사용한다고 가정합니다. S3 버킷 정책과 직접 IAM 권한을 확인하세요. 이들이 또 다른 액세스 경로를 만들 수 있습니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 인증과 권한 부여를 구분합니다. 보안 주체가 올바르게 인증되었어도 데이터 작업은 거부될 수 있습니다.
 - IAM API 권한과 Lake Formation 데이터 권한을 구분합니다.
 - 카탈로그, Lake Formation, 등록된 S3 위치 역할을 거치는 통합 액세스 경로를 추적합니다.
 - 분석가, 엔지니어, 관리자 책임에 최소 권한 원칙을 적용합니다.
 - 직접 S3 액세스는 별도의 경로이며 Lake Formation 테이블 권한이 이를 자동으로 제거하지 않는다는 점을 파악합니다.
+:::
 
 ## 요약
 

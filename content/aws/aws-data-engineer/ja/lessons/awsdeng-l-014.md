@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-014
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-4
+lang: ja
 title: プロデューサーとコンシューマー間のスキーマ変更を管理する
 summary: バージョニングと互換性ルールを使用して、データ契約の変更を安全にリリースします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html
+  title: AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - Requests to register new schema versions are checked against this rule
+  - This compatibility choice is recommended because it allows consumers to read both the current and the previous schema version.
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry-integrations.html
+  title: Integrating with AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - Review the differences between the current and new schema
+  - When the schema in the AWS Glue Schema Registry changes, you need to restart
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある公益事業会社は、Amazon Kinesis Data Streams を通じてメーターの測定値を受信しています。あるプロデューサーチームは nullable な `quality_code` フィールドを追加したいと考えています。一方、別のチームはレコードを加工してキュレーション済みテーブルに書き込むコンシューマーを保守しています。以前、事前通知なしにフィールド名を変更した結果、ジョブが失敗したため、データプラットフォームチームは管理されたバージョニングとロールアウトのプロセスを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -74,22 +99,72 @@ AWS Glue Data Catalog は Schema Registry のスキーマを参照できます�
 
 受け入れチェックリストには、フィールドの意味、所有者、保持期間、プライバシー分類、過去データのバックフィルの有無を記録します。表現が安定していても、ビジネス上の意味が安定しているとは限りません。
 
-## よくある落とし穴
+:::predict データ生成側がメーター計測に必須の単位列を追加しました。新しいメッセージは解析できますが、昨日のストリーム再生に失敗します。欠けていた試験は？
+列のない保存済みレコードを新利用側に読み込ませます。単位を捏造せず旧形式をどう扱うか定義します。本番読み取り側変更前に両バージョンを確認します。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-014-review",
+  "type": "branch",
+  "title": "混在ストリームを読む",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "古いメーターには別単位があります。旧イベントには単位がありません。請求計算を守る対応は？",
+      "choices": [
+        {
+          "label": "単位がないものはすべて最新既定値とみなす。",
+          "verdict": "avoid",
+          "outcome": "古い計測値の請求額を誤る恐れがあります。",
+          "explain": "過去の機器には複数単位が使われています。"
+        },
+        {
+          "label": "検証済みメーター対応表を使うか、イベントを確認待ちにする。",
+          "verdict": "best",
+          "outcome": "未解決値は請求に含めません。",
+          "explain": "換算の妥当性は機器履歴で決まります。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "対応表を確認しました。再生試験で何を示しますか？",
+      "choices": [
+        {
+          "label": "処理が起動することだけ確認する。",
+          "verdict": "avoid",
+          "outcome": "保存済み計測値は未確認です。",
+          "explain": "起動だけでは過去形式を試せません。"
+        },
+        {
+          "label": "両形式の既知計測値を期待合計と照合する。",
+          "verdict": "best",
+          "outcome": "解析と換算の両方を試験します。",
+          "explain": "解析できても数量が誤っている場合があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **スキーマ登録が成功すれば、すべてのコンシューマーが動作すると思い込む。** 統合テストを実行し、そのバージョンを参照するカタログテーブルとジョブを更新してください。
 - **後方互換性と前方互換性を混同する。** モードを、どちらを先にデプロイするか、および稼働中の各コンシューマーがどのスキーマを理解しているかに対応付けてください。
 - **フィールド名をその場で変更する。** 削除と追加として計画し、コンシューマーのデプロイ時期が異なる場合は段階的な移行を維持してください。
 - **ロールアウト手順を用意せずに必須フィールドを追加する。** オプションにすることやデフォルト値を検討し、古いプロデューサーと新しいプロデューサー、古いコンシューマーと新しいコンシューマーをテストしてください。
 - **カタログやストリーミングジョブが自動で更新されると思い込む。** 統合で必要な場合は、カタログのバージョンを確認し、Glue ストリーミングジョブを再起動してください。
 - **フィールドの名前と型を維持したまま意味を変更する。** 単位と意味を追跡し、明示的な変換または新しいフィールド名を使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プロデューサーが新しいバージョンを送信した際に、スキーマレジストリが何をチェックするかを説明する。
 - プロデューサーとコンシューマーのロールアウト順序に基づいて、後方、前方、完全のいずれかの互換性を選択する。
 - 必須フィールド、削除、名前変更、意味の変更に伴うリスクを認識する。
 - レジストリのバージョンと、Glue Data Catalog テーブルのバージョン、稼働中のジョブ設定を区別する。
 - 進化計画に統合テスト、デプロイ順序、モニタリング、ロールバックを含める。
+:::
 
 ## まとめ
 

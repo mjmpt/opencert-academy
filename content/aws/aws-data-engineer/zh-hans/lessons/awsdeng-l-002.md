@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-002
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+lang: zh-hans
 title: 以受控状态处理增量数据集
 summary: 谨慎使用 AWS Glue 转换和书签，包括重试和回填。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html
+  title: Tracking processed data using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS Glue tracks data that has already been processed
+  - The job bookmark option is passed as a parameter when the job is started
+- url: https://docs.aws.amazon.com/glue/latest/dg/programming-etl-connect-bookmarks.html
+  title: Using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Always call job.init in the beginning
+  - job.commit in the end
+- url: https://docs.aws.amazon.com/glue/latest/dg/author-job-glue.html
+  title: Building visual ETL jobs (AWS)
+  checked: '2026-12-13'
+  expect:
+  - business logic that performs extract, transform, and load
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域公用事业公司每小时将电表文件接收到 Amazon S3，并准备每日客户用量表。目前，每次运行时，新作业都会扫描所有历史文件，因此处理时间不断增加，重跑还会追加重复行。团队需要增量处理、安全地更正错误日期，并掌握每次运行读取了哪些数据。
+:::
 
 ## 需要了解的内容
 
@@ -75,22 +105,72 @@ job.commit()
 
 当源路径发生变化时，团队会在部署之前检查书签上下文。团队可以分配新的上下文或新的作业标识，并明确规定初始输入边界。发布记录会记录旧路径和新路径、书签行为以及回滚计划。这样可以避免某个源的存储状态被意外用于另一个源。
 
-## 常见陷阱
+:::predict 一个实用程序重置其读取检查点，并再次运行同一个每小时文件。客户总数翻倍了。重置没有撤销哪种状态？
+目标端保留了第一次写入的内容。重放前，先在接收端核对计量表和时间间隔键。恢复读取器的位置不会删除已提交的输出。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-002-review",
+  "type": "branch",
+  "title": "修复计量表总数",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "原始小时文件中每个计量表只有一行。目标端有两行，读数和时间间隔键完全相同。操作员应限定什么范围？",
+      "choices": [
+        {
+          "label": "隔离受影响的小时，并比较完整的计量表键。",
+          "verdict": "best",
+          "outcome": "可以量化重复记录集合。",
+          "explain": "同一个计量表在其他小时合法地报告数据。",
+          "next": "second"
+        },
+        {
+          "label": "每天每个计量表只保留一行。",
+          "verdict": "avoid",
+          "outcome": "有效小时的数据会消失。",
+          "explain": "仅计量表标识符不包含读数时间间隔。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "已暂存修正后的小时数据。操作员应如何发布？",
+      "choices": [
+        {
+          "label": "检查计数和总数后，替换受影响的数据切片。",
+          "verdict": "best",
+          "outcome": "修正后的小时数据会取代重复输出。",
+          "explain": "限定范围的替换会保留相邻时间间隔。"
+        },
+        {
+          "label": "将修正后的行追加到同一个目标。",
+          "verdict": "avoid",
+          "outcome": "总数会再次增加。",
+          "explain": "追加操作会让先前的两份副本继续保留。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **认为书签会删除或替换目标行。** 书签跟踪受支持的数据源状态；应单独设计输出清理或替换机制。
 - **更改源后沿用相同的上下文。** 旧状态可能影响新数据源；应将此更改变更视为状态迁移。
 - **选择非单调的 JDBC 键。** 重复或递减的键值会导致增量边界不可靠。
 - **将对象书签视为行级变更捕获。** 被重写的文件可能会再次处理，因此目标写入必须能够处理重复数据。
 - **在事件期间没有重放计划就重置状态。** 首先隔离输出，并明确如何将更正后的记录设为权威数据。
 - **仅以作业成功作为质量检查。** 发布前验证计数、键唯一性、架构和业务总额。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 Glue 书签跟踪的内容以及支持的数据源模式。
 - 区分源处理进度状态与目标清理或事务保证。
 - 为 JDBC 输入选择单调书签键。
 - 规划重放或回填，同时避免复制实时输出。
 - 识别源路径或转换上下文发生变化时需要进行的状态处理。
+:::
 
 ## 总结
 

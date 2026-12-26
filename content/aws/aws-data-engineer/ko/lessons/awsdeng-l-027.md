@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-027
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-4
+lang: ko
 title: 데이터 플랫폼 활동에 대한 감사 추적을 구축하세요
 summary: 조사자가 계정 작업, 데이터 액세스 및 애플리케이션 이벤트를 추적할 수 있도록 AWS 로깅 서비스를 선택하고 연결하세요.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What Is AWS CloudTrail?
+  checked: '2026-12-13'
+  expect:
+  - Actions taken by a user, role, or an AWS service are recorded as events
+  - Trails capture a record of AWS activities
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html
+  title: What is AWS Lake Formation?
+  checked: '2026-12-13'
+  expect:
+  - Lake Formation permissions are enforced using granular controls at the column, row, and cell-levels across AWS analytics and machine learning
+    services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 소매업체에서 민감한 판매 테이블이 익숙하지 않은 역할에 의해 조회된 직후 내보내기 작업이 실패한 사실을 발견합니다. 보안 팀은 어떤 자격 증명이 요청을 보냈는지, 어떤 AWS API 변경이 발생했는지, 실패 중 애플리케이션에 무엇이 기록되었는지 확인해야 합니다. 여러분의 과제는 나중에 검토할 수 있도록 충분한 맥락을 보존하는 실용적인 감사 추적과 쿼리 경로를 설계하는 것입니다.
+:::
 
 ## 알아야 할 내용
 
@@ -74,22 +99,72 @@ ORDER BY eventTime;
 
 팀은 CloudTrail 이벤트, Lake Formation 액세스 레코드 및 파이프라인 실행을 인시던트 레코드에서 연결합니다. 쿼리 시간 범위, 계정, 리전, 보안 주체 및 소스 로그 위치를 기록합니다. 이벤트가 없으면 통제된 비민감 작업으로 구성을 테스트하고 선택기 범위를 확인하며 전달 여부를 검증합니다. 한 콘솔 화면에서 일치하는 결과가 없다는 이유만으로 활동이 없었다고 추론하지 않습니다.
 
-## 흔한 문제
+:::predict 보고서 쿼리에 익숙하지 않은 역할이 나타난다. 이 역할은 승인된 여러 작업에서 공유된다. 어떤 증거로 쿼리를 특정 실행과 연결할 수 있는가?
+역할 세션, 쿼리 식별자, 타임스탬프 및 작업 실행 기록을 연관시킨다. 결론을 내리기 전에 시간대와 계정을 확인한다. 공유 역할 이름만으로는 시작 워크로드를 알아낼 수 없다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-027-review",
+  "type": "branch",
+  "title": "보고서 실행 재구성",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "두 작업이 같은 시간대에 역할을 사용했다. 실행 로그 하나에만 쿼리 ID가 있다. 검토자가 먼저 살펴볼 기록은 무엇인가?",
+      "choices": [
+        {
+          "label": "먼저 시작된 작업에 쿼리를 할당한다.",
+          "verdict": "avoid",
+          "outcome": "귀속이 일정 순서에 좌우된다.",
+          "explain": "겹치는 시간에 두 작업 모두 쿼리를 실행했을 수 있다."
+        },
+        {
+          "label": "쿼리 ID를 세션 및 실행 시간과 일치시킨다.",
+          "verdict": "best",
+          "outcome": "검토가 구체적인 연관성에서 시작된다.",
+          "explain": "같은 시간대라는 증거는 일치하는 식별자보다 약하다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "쿼리 기록은 확인되었다. 별도의 내보내기 작업에는 일치하는 실행 기록이 없다. 검토자는 어떻게 발견 사항을 종결해야 하는가?",
+      "choices": [
+        {
+          "label": "확인된 쿼리를 기록하고 내보내기 작업은 별도로 조사한다.",
+          "verdict": "best",
+          "outcome": "해결되지 않은 작업이 계속 표시된다.",
+          "explain": "쿼리가 일치해도 다른 작업까지 설명되지는 않는다."
+        },
+        {
+          "label": "해당 역할의 모든 작업을 설명된 것으로 표시한다.",
+          "verdict": "avoid",
+          "outcome": "내보내기의 검토 추적이 사라진다.",
+          "explain": "역할 재사용 시에는 각 이의 제기 작업마다 별도의 증거가 필요하다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **이벤트 기록에만 의존하기.** 최근 활동을 확인하는 데 유용하지만 완전한 장기 아카이브는 아닙니다. 필요한 보존 기간에 맞게 추적 전달 또는 이벤트 데이터 스토어를 구성하세요.
 - **객체 수준 증거를 기대하면서 관리 이벤트만 기록하기.** 해당 리소스와 계정에 관련 데이터 이벤트가 선택되어 있는지 검토하세요.
 - **CloudTrail에 애플리케이션 세부 정보가 포함된다고 가정하기.** 안전한 구조화 애플리케이션 로그를 추가하고 작업 또는 요청 식별자로 연관 지으세요.
 - **워크로드 관리자가 로그의 유일한 사본을 관리하게 두기.** 별도로 관리되는 계정에 아카이브를 두고 삭제를 제한하세요.
 - **추적 상태가 정상인 것을 범위가 충족되었다는 증거로 여기기.** 선택기, 대상, 권한 및 최근 전달 증거를 확인하세요.
 - **전체 페이로드를 로그에 기록하기.** 유용한 최소한의 맥락을 기록하고 일반 진단 로그에 자격 증명과 민감한 데이터를 넣지 마세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - CloudTrail을 선택해 AWS API 활동을 추적하고 보안 주체, 작업 및 리소스를 식별합니다.
 - 보존 및 분석 요구에 따라 이벤트 기록, 추적 및 CloudTrail Lake를 구분합니다.
 - 애플리케이션 로그에는 CloudWatch Logs를 사용하고 계정 API 기록을 대체하는 용도로 사용하지 않습니다.
 - 데이터 이벤트와 관리 이벤트의 범위가 다른 이유를 파악합니다.
 - 조사에 권한 부여 맥락과 처리 세부 정보가 모두 필요한 경우 Lake Formation 액세스 감사와 워크로드 로그를 결합합니다.
+:::
 
 ## 요약
 

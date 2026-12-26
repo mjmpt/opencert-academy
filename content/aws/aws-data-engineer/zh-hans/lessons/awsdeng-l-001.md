@@ -1,14 +1,43 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-001
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+lang: zh-hans
 title: 为实时遥测选择可靠的摄取路径
 summary: 比较直接消费数据流与托管式交付，并针对重试、重复记录和重放进行设计。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+  title: What is Amazon Kinesis Data Streams? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - collect and process large streams of data records in real time
+- url: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html
+  title: Handle duplicate records (AWS)
+  checked: '2026-12-13'
+  expect:
+  - producer retries and consumer retries
+  - Your application must anticipate and appropriately handle processing individual records multiple times
+- url: https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html
+  title: Understand data delivery in Amazon Data Firehose (AWS)
+  checked: '2026-12-13'
+  expect:
+  - automatically delivered to your chosen destination
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性生鲜配送公司接收来自移动应用和结账服务的订单事件。运营团队需要近乎实时地统计延迟订单，而分析团队需要持久的历史记录，以便日后更正和报告。当前服务会写入本地文件并每小时上传一次，因此主机故障可能造成难以发现的数据缺口。
+:::
 
 ## 需要了解的内容
 
@@ -70,22 +99,26 @@ Firehose 会在交付前进行缓冲。更大或更长的缓冲可以生成数�
 
 上线前，应在非生产账户中测试使用方中断和目标服务中断。确认重试行为不会造成重复业务影响、原始数据在预期的恢复时段内仍然可用，并且告警能够区分来源没有新数据和目标交付受阻这两种情况。记录谁有权重放数据，以及如何避免重放污染当前汇总。
 
-## 常见误区
+:::predict 一个结账事件会在几秒内到达订单仪表板。新的消费者需要昨天的事件来重建投影。仪表板延迟能证明可以重放吗？
+检查保留的数据流或归档能追溯多远，以及消费者如何选择起始位置。跨越该边界测试一个已知订单。快速交付本身无法说明恢复历史。
+:::
 
+:::warning 常见误区
 - **把频繁到达的文件馈送都称为流处理。** 应根据数据新鲜度、重放和读取方需求进行选择，而不是根据文件到达频率。
 - **认为成功摄取就代表成功交付。** 应分别监控生产者写入、使用方进度和目标数据新鲜度。
 - **构建非幂等的副作用。** 重试可能重复执行工作；应使用稳定的业务标识符作为写入键。
 - **每次重试都使用唯一的输出名称。** 这可能保留重复结果；应定义替换或去重行为。
 - **未检查分析影响就缩短缓冲时间。** 较小的对象可能降低延迟，但会增加文件数量和扫描开销。
 - **将数据流视为永久归档存储。** 应明确设置保留期，并制定原始数据落地计划，以满足重放和审计需求。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据数据新鲜度要求和来源特征，选择批量或流式摄取。
 - 区分共享事件流和面向目标的托管式交付。
 - 理解生产者和使用方重试为何会导致重复处理。
 - 选择稳定事件键和幂等的目标行为。
 - 根据延迟、对象大小和目标容量评估缓冲配置。
+:::
 
 ## 总结
 

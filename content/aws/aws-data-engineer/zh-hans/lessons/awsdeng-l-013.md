@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-013
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-3
+lang: zh-hans
 title: 围绕访问模式设计 DynamoDB 数据模型
 summary: 根据应用必须支持的读取操作选择键、项目集合和索引。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html
+  title: Data modeling for DynamoDB tables
+  checked: '2026-12-13'
+  expect:
+  - high cardinality and horizontally scalable attribute as a partition key
+  - secondary indexes are often needed to support additional query patterns
+- url: https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-data-modeling/best-practices.html
+  title: Best practices for DynamoDB data modeling
+  checked: '2026-12-13'
+  expect:
+  - Use a high-cardinality partition key to distribute load evenly
+  - Store only metadata inside the table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域食品经销商正在替换一项服务，该服务从关系数据库读取货运状态。调度人员需要查看货运的最新状态，支持人员需要查看事件历史记录，审计人员则需要通过承运商参考号查找货运。团队正在考虑使用 DynamoDB，并且必须先围绕这些读取操作进行设计，再选择键或添加索引。
+:::
 
 ## 需要了解的内容
 
@@ -40,7 +65,7 @@ DynamoDB 允许不同项目使用不同的非键属性。这种灵活性并不�
 经销商记录了三种读取操作：按货运 ID 获取货运元数据、检索该货运在两个时间戳之间的事件，以及按承运商参考号查找货运。团队为前两种模式选择复合主键，并为第三种模式选择 GSI。以下记录展示了键的结构。属性名称和值属于应用约定，并非 DynamoDB 保留语法。
 
 ```text
-Base table
+基表
 PK                  SK                                      itemType
 SHIPMENT#s-1048     META                                    Shipment
 SHIPMENT#s-1048     EVENT#2026-12-13T09:10:00Z#e-391        Event
@@ -71,22 +96,26 @@ CARRIER#c-77        SHIPMENT#s-1048                          Shipment
 
 投入生产前，团队会确认没有任何必需界面依赖表扫描。扫描可能适用于受控管理或不频繁的分析，但它会广泛读取数据，不适合对延迟敏感且可以用键查询表示的查找操作。他们还会确认 GSI 的最终一致性行为适用于支持工作流，因为 GSI 不支持强一致性读取。如果支持流程要求立即读取刚写入的数据，该工作流可能需要读取基表项目或采用其他设计。
 
-## 常见陷阱
+:::predict 调度员查询状态时知道 shipment ID。新界面要求按出发顺序列出某个仓库的所有未完成货件。直接按货件查询能高效支持这个新界面吗？
+仓库界面从不同信息开始。定义仓库和状态访问模式，然后测试一种能按顺序排列匹配出发记录的键或索引设计。上线前测量最繁忙仓库的流量。
+:::
 
+:::warning 常见陷阱
 - **在没有访问模式的情况下复制规范化表。** 先写出必需的读取操作，再决定实体类型是否应共用一个表。
 - **为繁忙的工作负载使用低基数分区键。** 估算键的使用频率，并选择能将请求分布到多个键上的值。
 - **认为排序键支持全表搜索。** 查询仍需要分区键；对于备用查找，应添加合适的索引。
 - **为每份报告都添加一个 GSI。** 确认该读取在运行中确有需要，并考虑索引的写入工作、存储和投影。
 - **将灵活的项目结构视为数据契约。** 明确项目类型、属性类型、缺失值的含义以及生产者的责任。
 - **在单个项目中嵌入大型文件或无界历史记录。** 将大型对象存放在 S3 中，并将事件历史表示为有界且可查询的记录。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将读取模式转化为分区键和排序键的选择。
 - 区分基表键与辅助索引提供的备用访问路径。
 - 理解高基数分区键有助于分布工作负载的原因。
 - 为需要一并检索的一对多数据选择项目集合。
 - 判断何时使用 S3 对象引用或索引比存储过大的数据或扫描数据更合适。
+:::
 
 ## 总结
 

@@ -1,14 +1,38 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-006
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+lang: ko
 title: ETL 워크플로의 종속성 및 복구 관리
 summary: 워크플로 트리거와 실행 메타데이터를 사용해 종속 ETL 작업을 제어하고 실패한 배치를 복구합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - Use orchestration services to build workflows for data ETL pipelines
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: AWS Glue workflows overview
+  checked: '2026-12-13'
+  expect:
+  - The dynamic view is a runtime view that includes the latest run information
+  - Upon successful completion of both jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 급여 처리 시스템은 매일 아침 두 개의 소스 추출 파일, 즉 직원 변경 사항과 근무 시간 항목을 수집합니다. 최종 급여 데이터 세트는 두 변환 작업이 모두 성공적으로 완료된 후에만 유효합니다. 지난주 한 운영자가 근무 시간 작업만 다시 시작한 뒤, 실수로 전날 직원 파일이 포함된 혼합 배치를 게시했습니다. 팀에는 모든 실행이 하나의 업무 날짜와 연결되도록 하는 종속성 규칙과 복구 절차가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +80,72 @@ ETL 워크플로는 다른 작업이 시작되기 전에 어떤 상위 작업이
 
 팀이 과거 날짜의 데이터를 다시 구축해야 할 때는 명시적인 재생 매개변수와 격리된 출력 위치를 사용합니다. 프로덕션 파티션을 교체하기 전에 다운스트림 보존 및 소비자 동작을 검증합니다. 백필은 정기 일일 일정과 겹칠 수 있으므로 동시성을 제한하거나 서로 겹치지 않는 날짜 파티션을 사용합니다. 정기 실행 상태를 계속 표시하고 백필로 인해 지연되면 알립니다. 이러한 제어를 통해 일회성 수정을 반복 가능한 운영 절차로 바꿀 수 있습니다.
 
-## 일반적인 실수
+:::predict 직원 추출은 성공했다. 수정된 급여 날짜가 있는 시간 파일은 나중에 도착했다. 각 폴더의 최신 파일로 급여 조인을 재개해야 하는가?
+두 입력의 업무 기간과 승인된 수정 버전을 확인한다. 실행을 일치하는 쌍에 고정하고 검증이 통과할 때까지 이전에 게시된 결과를 사용할 수 있게 유지한다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-006-review",
+  "type": "branch",
+  "title": "급여 조인 복구",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "직원 변경 데이터는 금요일 기준이다. 근무 시간 항목은 여전히 목요일 기준이다. 어떻게 해야 하는가?",
+      "choices": [
+        {
+          "label": "직원 ID만으로 조인한다.",
+          "verdict": "avoid",
+          "outcome": "서로 다른 기간의 행이 일치한다.",
+          "explain": "직원이 두 날짜 모두에 나타날 수 있다."
+        },
+        {
+          "label": "일치하는 추출 파일을 기다리고 입력 담당자에게 알린다.",
+          "verdict": "best",
+          "outcome": "조인 결과는 게시되지 않는다.",
+          "explain": "두 입력은 모두 승인된 급여 기간을 나타내야 한다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "실패한 시도가 일부 출력을 기록한 후 금요일 파일이 도착했다. 재시도는 무엇을 사용해야 하는가?",
+      "choices": [
+        {
+          "label": "금요일 실행을 위해 새 결과를 준비하고 조정한다.",
+          "verdict": "best",
+          "outcome": "일부 행은 게시 대상에서 제외된다.",
+          "explain": "완전한 결과는 교체 전에 검증할 수 있다."
+        },
+        {
+          "label": "재시도 결과를 부분 파일에 추가한다.",
+          "verdict": "avoid",
+          "outcome": "일부 직원이 두 번 나타날 수 있다.",
+          "explain": "첫 번째 시도가 이미 행을 만들었다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **과거의 임의 성공을 기준으로 트리거하기.** 상위 작업 결과를 현재 배치 식별자와 연관시킵니다.
 - **부분 입력을 알리지 않고 게시하기.** 늦게 도착하는 소스에 대한 정책을 정의하고 조건이 충족될 때까지 파티션을 보류합니다.
 - **모든 단계를 자동으로 재생하기.** 멱등하지 않은 부작용을 파악하고 출력을 격리합니다.
 - **여러 날짜에 변경 가능한 공유 출력 경로 사용하기.** 출력을 배치별로 분할하고 겹치는 쓰기를 제어합니다.
 - **일정이 파일 도착의 증거라고 여기기.** 비용이 많이 드는 변환을 시작하기 전에 필수 객체를 검증합니다.
 - **워크플로 수준의 성공 알림에만 의존하기.** 기한, 데이터 품질, 소비자 준비 상태도 모니터링합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 일정, 상위 이벤트, 선행 조건을 나타내는 트리거를 선택합니다.
 - 독립 작업과 종속 작업 전체에서 실행 컨텍스트를 유지합니다.
 - 안전한 단일 작업 재시도와 부작용이 있는 워크플로 재생을 구분합니다.
 - 워크플로 실행 및 작업 세부 정보를 사용해 실패 단계를 진단합니다.
 - 불완전하거나 혼합된 배치가 소비자에게 전달되지 않도록 합니다.
+:::
 
 ## 요약
 

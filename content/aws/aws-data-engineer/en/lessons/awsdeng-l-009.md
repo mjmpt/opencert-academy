@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer is replacing a daily sales export with an AWS data platform. Point-of-sale systems produce transaction records, analysts run ad hoc historical queries, and a fraud service reads a small current-state record for each account. The team has proposed putting all three workloads into one database because every dataset contains customer identifiers. You need to select stores based on access pattern, latency, consistency, structure, retention, and operational responsibility.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,26 @@ Before implementation, estimate object access. If analysts query recent and old 
 
 Finally, assign ownership at each boundary. The ingestion team owns the immutable raw landing and replay procedure. The data platform team owns curated transformations and warehouse loading. The application team owns the operational record and its write semantics. Define how late arriving events, duplicate batches, and schema changes affect each store. Without these rules, a technically valid design can produce inconsistent totals or stale user-facing decisions.
 
-## Common pitfalls
+:::predict Cashiers need the current order by ID within a tight latency target. Finance scans three years of orders once a month. Which benchmark should guide the operational store?
+Measure lookup and update latency under peak checkout traffic. Evaluate the historical scan separately on an analytical copy with an agreed freshness target. An average across both workloads obscures checkout delays.
+:::
 
+:::warning Common pitfalls
 - **Choosing by file format alone.** A Parquet file can still serve different access patterns. Select the store and query path from workload requirements.
 - **Treating a warehouse as an application database.** Broad analytical scans and keyed transactional requests have different needs. Separate the paths when both exist.
 - **Using DynamoDB without a key-oriented model.** Define the exact access patterns and indexes before creating the table.
 - **Archiving data with an immediate retrieval requirement.** Confirm restore behavior and latency before activating archive tiers.
 - **Assuming managed means no recovery design.** Verify backup, replay, retention, and regional recovery responsibilities.
 - **Putting all copies under one owner.** Document the authoritative write path and refresh contract for each derived store.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a data store by access pattern, latency, data model, and analytical versus operational behavior.
 - Distinguish S3 object storage from relational, NoSQL, and warehouse services.
 - Compare S3 classes using access frequency, retrieval, and resilience requirements.
 - Recognize why DynamoDB requires key-based access design and does not provide relational joins.
 - Identify when separating raw, curated, and operational data reduces workload conflict.
+:::
 
 ## Summary
 

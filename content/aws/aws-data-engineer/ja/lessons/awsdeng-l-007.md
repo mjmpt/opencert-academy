@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-007
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+lang: ja
 title: データイベントに対応する信頼性の高い Python ハンドラーの作成
 summary: イベントレコードを解析し、入力を検証して、Python の取り込みハンドラーを安全に再試行できるようにします。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - Apply programming concepts.
+- url: https://docs.aws.amazon.com/lambda/latest/dg/python-handler.html
+  title: Defining Lambda function handlers in Python
+  checked: '2026-12-13'
+  expect:
+  - 'handler function Parameters: event: Dict containing the Lambda function event data context'
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html
+  title: Using Lambda with Amazon S3
+  checked: '2026-12-13'
+  expect:
+  - Amazon S3 can send an event to a Lambda Event Function when an object is created or deleted.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、パートナーからのエクスポートデータを S3 ランディングバケットで受け取っています。小規模な Lambda 関数が新しいオブジェクトを検証し、処理キューにレコードを書き込みます。イベントにレコードが 1 件だけ含まれると想定したハンドラーは、バッチ通知で失敗します。また、重複を処理しないと、同じオブジェクトがキューに 2 回登録される可能性があります。チームには、イベントの構造を検証し、配信の重複を通常の状態として扱うコードが必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -74,22 +102,26 @@ def lambda_handler(event, context):
 
 レコード 1 件、複数のレコード、フィールドの欠落、空白を含むエンコード済みキー、想定外のバケット、イベントの重複を使ってテストします。関数が許可されていないプレフィックスを拒否し、配信が重複しても永続的な処理項目を 1 件だけ作成し、機密性の高いオブジェクトの内容をログに出力しないことを確認します。エラーとスロットリングを運用上のシグナルとして監視し、未処理オブジェクトの経過時間に基づいてアラートを設定します。これにより、受理したイベントが下流キューの停滞によって処理されないままになる事態を防げます。
 
-## よくある落とし穴
+:::predict 取引先が昨日のオブジェクトキーを使って訂正版をアップロードしました。処理済みキーとして無視されました。再試行と新しい納品をどう区別しますか？
+取引先と納品識別方法を決めます。バケットで版を保持するなら、バケット、キー、オブジェクト版で入力を特定します。そうでなければ訂正版ごとに変わる不変の納品参照番号を求めます。永続的な出力ができてから完了を記録します。同じ通知を2回送った後、同じキーの訂正版を送って試験します。最初の2通知は結果1件、訂正版はどの結果を置き換えるかを記録して合意済み手順へ回します。
+:::
 
+:::warning よくある落とし穴
 - **イベントにレコードが 1 件だけ含まれると想定する。** 仕様で定められたリストを順に処理し、複数レコードの入力をテストします。
 - **エンコード済みの S3 キーをそのまま使う。** オブジェクトを検索する前に、イベントのキーをデコードします。
 - **重複排除にプロセスメモリを使う。** アトミックな冪等性操作が可能な永続ストレージを使います。
 - **すべてのエラーを捕捉して成功を返す。** 再試行が必要な失敗や、対応が必要な失敗が見える状態にします。
 - **大きなファイル全体をメモリに読み込む。** オブジェクトへの参照を、その処理に適したサービスに渡します。
 - **イベント全体をログに記録する。** 安全な識別子と相関データだけを記録します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コードの前提を、イベントソースで仕様として定められたスキーマに合わせる。
 - 下流処理を開始する前に入力を検証する。
 - 永続的な冪等性によって再試行と重複に対応する。
 - 大規模なデータ処理は、軽量なイベント調整処理と分ける。
 - 実行ロールと安全なログ記録を使ってデータアクセスを保護する。
+:::
 
 ## まとめ
 

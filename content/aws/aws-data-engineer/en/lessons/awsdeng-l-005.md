@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer receives a compressed sales file from each store every night. A Glue job converts the files to partitioned Parquet, but analysts sometimes query a partition before its quality check finishes. The data team needs an explicit workflow that waits for each stage, stops publication on failure, and leaves enough execution history to diagnose a missed delivery.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,26 @@ In deployment, replace the illustrative Lambda ARN with the actual function ARN 
 
 Before enabling the event trigger, exercise the workflow with a valid file, a missing expected field, a failed Glue run, and a duplicate event. Confirm that the invalid cases cannot reach `PublishReady`. Check the execution history to see which state failed and what sanitized input was passed. Avoid embedding customer records or credentials in state data; pass references and operational metadata instead.
 
-## Common pitfalls
+:::predict Every scheduled job finished successfully, but the manifest names one more store than the published report. Which condition should control publication?
+Reconcile expected store IDs with validated input and output before publishing. Report the missing store separately. Successful processing of received files does not establish that all stores reported.
+:::
 
+:::warning Common pitfalls
 - **Treating a completed transform as validated data.** Add a separate check for the dataset's contract and business constraints.
 - **Starting downstream work without waiting for the dependency.** Use a completion-aware integration or an explicit status check.
 - **Retrying every failure.** Retry transient faults and route invalid input to a terminal failure path.
 - **Passing large records through state data.** Keep files in storage and pass object identifiers and small metadata.
 - **Publishing a partition before the catalog or quality stage is ready.** Put publication after all required gates.
 - **Assuming the trigger delivers an event exactly once.** Make tasks tolerate duplicate starts or detect an already processed batch.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify when a workflow service is needed to coordinate dependent stages.
 - Distinguish broad service orchestration from Glue-centered ETL workflow coordination.
 - Place validation and publication after successful transformation.
 - Match retry behavior to transient failures and make repeated side effects safe.
 - Use execution history and run identifiers to trace a failed stage.
+:::
 
 ## Summary
 

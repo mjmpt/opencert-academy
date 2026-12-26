@@ -1,14 +1,44 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-002
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+lang: ja
 title: 増分データセットを制御された状態で処理する
 summary: 再試行やバックフィルを含め、AWS Glue の変換とブックマークを慎重に使用します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html
+  title: Tracking processed data using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS Glue tracks data that has already been processed
+  - The job bookmark option is passed as a parameter when the job is started
+- url: https://docs.aws.amazon.com/glue/latest/dg/programming-etl-connect-bookmarks.html
+  title: Using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Always call job.init in the beginning
+  - job.commit in the end
+- url: https://docs.aws.amazon.com/glue/latest/dg/author-job-glue.html
+  title: Building visual ETL jobs (AWS)
+  checked: '2026-12-13'
+  expect:
+  - business logic that performs extract, transform, and load
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の電力会社は、Amazon S3 で毎時のメーターファイルを受け取り、顧客の日次使用量テーブルを作成しています。現在、新しいジョブは実行のたびに過去のすべてのファイルをスキャンするため、処理時間が増加し、再実行すると重複行が追加されます。チームには、増分処理、不正なデータがあった日の安全な修正方法、各実行で何を取り込んだかを示す証跡が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -75,22 +105,72 @@ job.commit()
 
 ソースパスを変更する際、チームはデプロイ前にブックマークコンテキストを確認します。新しいコンテキストまたはジョブ ID を割り当て、初期入力の境界を明示的に定義できます。リリース記録には、変更前と変更後のパス、ブックマークの動作、ロールバック計画を記録します。これにより、あるソースの保存状態が別のソースに誤って再利用されるのを防ぎます。
 
-## よくある落とし穴
+:::predict 電力会社の処理が読み取り位置をリセットし、同じ時間帯のファイルを再実行しました。顧客の合計値が倍になりました。リセットで元に戻らなかった状態は何ですか？
+書き込み先には最初の書き込みが残っています。再生前に保存先のメーター番号と計測時間のキーを照合します。読み取り位置を戻しても、確定済みの出力は消えません。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-002-review",
+  "type": "branch",
+  "title": "メーター集計を修正する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "元の1時間分にはメーターごとに1行あります。出力先には計測値と時間帯キーが同じ行が2つあります。どの範囲を調べますか？",
+      "choices": [
+        {
+          "label": "該当する時間帯を切り分け、完全なメーターキーを比較する。",
+          "verdict": "best",
+          "outcome": "重複した範囲を測定できます。",
+          "explain": "同じメーターは別の時間帯にも正しく記録されています。",
+          "next": "second"
+        },
+        {
+          "label": "その日のメーターごとに1行だけ残す。",
+          "verdict": "avoid",
+          "outcome": "正しい時間帯の記録まで消えます。",
+          "explain": "メーター番号だけでは計測時間を区別できません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "修正した時間帯を一時領域に用意しました。どう公開しますか？",
+      "choices": [
+        {
+          "label": "件数と合計値を確認し、該当範囲を置き換える。",
+          "verdict": "best",
+          "outcome": "重複した出力が修正後の時間帯に置き換わります。",
+          "explain": "範囲を限定して置換すれば、隣の時間帯を保てます。"
+        },
+        {
+          "label": "修正行を同じ出力先に追加する。",
+          "verdict": "avoid",
+          "outcome": "合計値がまた増えます。",
+          "explain": "追加しても、それまでの2組の記録が残ります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **ブックマークがターゲット行を削除または置換すると考える。** ブックマークが追跡するのはサポート対象のソース状態です。出力のクリーンアップや置換は別途設計します。
 - **ソースを変更した後も同じコンテキストを再利用する。** 古い状態が新しいソースに影響することがあります。この変更は状態の移行として扱います。
 - **単調でない JDBC キーを選択する。** キー値の繰り返しや減少により、増分処理の境界が不確かになることがあります。
 - **オブジェクトブックマークを行単位の変更キャプチャとして扱う。** 書き換えられたファイルが再処理されることがあるため、ターゲットへの書き込みで再処理に対応する必要があります。
 - **再処理計画なしにインシデント中に状態をリセットする。** まず出力を分離し、修正レコードをどのように正として扱うかを定義します。
 - **ジョブの成功だけを唯一の品質チェックにする。** 公開前に件数、キーの一意性、スキーマ、業務上の合計値を検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Glue ブックマークが何を追跡し、どのソースパターンをサポートするかを説明する。
 - ソースの進捗状態と、ターゲットのクリーンアップやトランザクション保証を区別する。
 - JDBC 入力には単調なブックマークキーを選択する。
 - 稼働中の出力を重複させずに再処理またはバックフィルを計画する。
 - ソースパスや変換コンテキストの変更で状態管理が必要になる場合を特定する。
+:::
 
 ## まとめ
 

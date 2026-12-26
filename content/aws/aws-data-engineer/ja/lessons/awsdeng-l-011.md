@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-011
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+lang: ja
 title: 運用ストレージと分析ストレージを分ける
 summary: データプラットフォームにおけるトランザクション、キー値、データウェアハウス、オブジェクトストレージの役割を区別する。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/dg/welcome.html
+  title: Introduction to Amazon Redshift
+  checked: '2026-12-13'
+  expect:
+  - fully managed, petabyte-scale data warehouse service
+  - create and manage a data warehouse
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+  title: What is Amazon DynamoDB?
+  checked: '2026-12-13'
+  expect:
+  - operational workloads
+  - DynamoDB doesn't support a JOIN operator
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes
+  checked: '2026-12-13'
+  expect:
+  - By default, objects in S3 are stored in the S3 Standard storage class
+  - first need to restore
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは、圧縮された診療ファイル、運用中の予約更新データ、規制報告用の定期的な抽出データを受け取っています。アーキテクトはすべてのデータセットに Amazon S3 を選択しましたが、予約アプリケーションはオブジェクト全体を読み込んで書き戻す際に、応答目標を達成できなくなりました。一方、アナリストは定型的な質問に答えるために、何年分ものファイルをスキャンしています。レコードアクセス、分析クエリ、耐久性のあるソースデータの保持を軸に、ストア設計を見直す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,22 +86,26 @@ DynamoDB はリレーショナルな JOIN 演算子を提供しません。ア�
 
 ストレージクラスは、アクセスと取得の条件に基づいて選びます。頻繁にクエリされる新しいソースオブジェクトは、最新データである間は Standard に保持できます。古いオブジェクトを移行するのは、アクセスを測定し、取得可能な時間枠を確認してからにします。アーカイブされたオブジェクトを規制当局からの要請に使う場合は、復元を実行し監視する担当者を割り当てます。インシデント手順に想定されるアクセス遅延を記載してください。法的な要請で即時取得が必要な場合、保存料金が低くてもアーカイブは適しません。
 
-## よくある落とし穴
+:::predict ダッシュボードは昨日の予約スナップショットを読みます。受付担当者は枠が今も空いているか確認したいです。このスナップショットで判断できますか？
+最新の予約システムと予約制御を使います。日付付きコピーは傾向分析に残します。正しい過去スナップショットでも数分前の予約は含まれません。
+:::
 
+:::warning よくある落とし穴
 - **すべてのデータを1つのサービスに格納する。** アクセスパターンや障害時の影響が異なる場合は、責任範囲を分けます。
 - **SQL が使えることを理由に、ワークロードがデータウェアハウス向けだと判断する。** 行単位のトランザクションと広範な分析スキャンを比較します。
 - **クエリを書き出す前に DynamoDB を選ぶ。** エンティティ図だけを頼りにせず、必要な処理からキー設計を導きます。
 - **派生データの鮮度を無視する。** 更新条件を明示し、ソースと出力の合計を照合します。
 - **復元担当者を決めずにレコードをアーカイブ階層へ移行する。** 取得遅延をコンプライアンス要件や運用上の約束に合わせます。
 - **マネージドサービスなら運用上の責任がすべてなくなると考える。** チームにはスキーマ、アクセス、復旧、監視、コストに関する責任が残ります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トランザクション、キー値、分析、オブジェクトストレージの各ワークロードを区別する。
 - 必要な処理と関係性に基づいて、リレーショナルパターンまたは NoSQL パターンを選択する。
 - データウェアハウスが大規模な分析クエリに適し、すべてのアプリケーションリクエストに適するわけではない理由を理解する。
 - 保存コストだけでなく、取得動作と耐障害性を基準に S3 クラスを比較する。
 - raw、運用、分析の表現を分けることが妥当な状況を特定する。
+:::
 
 ## まとめ
 

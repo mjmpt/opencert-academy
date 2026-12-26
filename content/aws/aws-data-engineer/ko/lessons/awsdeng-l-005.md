@@ -1,14 +1,42 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-005
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+lang: ko
 title: Step Functions로 배치 파이프라인 오케스트레이션
 summary: 추출, 변환, 검증, 게시를 관찰 가능한 워크플로 단계로 조정합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+  title: 'DEA-C01 Domain 1: Data Ingestion and Transformation'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 1.3: Orchestrate data pipelines.'
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: What is AWS Step Functions?
+  checked: '2026-12-13'
+  expect:
+  - a series of event-driven steps
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: AWS Glue workflows overview
+  checked: '2026-12-13'
+  expect:
+  - The static view indicates the design of the workflow.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 소매업체는 매일 밤 각 매장에서 압축된 판매 파일을 받습니다. Glue 작업이 파일을 파티션으로 나눈 Parquet 형식으로 변환하지만, 분석가가 품질 검사가 끝나기 전에 파티션을 조회하는 경우가 있습니다. 데이터 팀은 각 단계가 완료될 때까지 기다리고, 실패 시 게시를 중단하며, 전달 누락을 진단할 수 있도록 충분한 실행 기록을 남기는 명시적 워크플로가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -76,22 +104,26 @@ AWS Glue 워크플로는 Glue ETL 활동과 관련된 Glue 작업, 크롤러, �
 
 이벤트 트리거를 활성화하기 전에 유효한 파일, 필수 필드 누락, Glue 실행 실패, 중복 이벤트로 워크플로를 시험하세요. 잘못된 사례가 `PublishReady`에 도달하지 않는지 확인하세요. 실행 기록에서 어떤 상태가 실패했는지, 어떤 정제된 입력이 전달되었는지 확인하세요. 고객 레코드나 자격 증명을 상태 데이터에 포함하지 말고 참조 정보와 운영 메타데이터를 전달하세요.
 
-## 흔히 발생하는 문제
+:::predict 예약된 모든 작업은 성공적으로 끝났지만 매니페스트에는 게시된 보고서보다 매장이 하나 더 있다. 게시를 좌우해야 하는 조건은 무엇인가?
+게시 전에 예상 매장 ID를 검증된 입력 및 출력과 대조한다. 누락된 매장은 별도로 보고한다. 수신한 파일이 모두 성공적으로 처리되었다고 해서 모든 매장이 보고했다는 뜻은 아니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **변환 완료를 데이터 검증 완료로 간주.** 데이터 세트의 계약과 비즈니스 제약 조건을 별도로 확인하세요.
 - **종속 작업이 끝나기 전에 후속 작업 시작.** 완료 여부를 인식하는 통합 또는 명시적 상태 확인을 사용하세요.
 - **모든 실패에 재시도 적용.** 일시적 오류는 재시도하고 잘못된 입력은 종료 실패 경로로 전달하세요.
 - **큰 레코드를 상태 데이터로 전달.** 파일은 스토리지에 두고 객체 식별자와 소량의 메타데이터를 전달하세요.
 - **카탈로그 또는 품질 단계가 준비되기 전에 파티션 게시.** 필요한 모든 게이트 뒤에 게시 단계를 배치하세요.
 - **트리거가 이벤트를 정확히 한 번 전달한다고 가정.** 중복 시작을 견딜 수 있도록 작업을 설계하거나 이미 처리된 배치를 감지하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 종속 단계 조정에 워크플로 서비스가 필요한 경우를 파악합니다.
 - 폭넓은 서비스 오케스트레이션과 Glue 중심의 ETL 워크플로 조정을 구분합니다.
 - 변환이 성공한 뒤에 검증과 게시를 배치합니다.
 - 재시도 동작을 일시적 오류에 맞추고 반복되는 부수 효과를 안전하게 처리합니다.
 - 실행 기록과 실행 식별자를 사용해 실패한 단계를 추적합니다.
+:::
 
 ## 요약
 

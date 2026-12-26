@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-004
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+lang: zh-hans
 title: 使用分区感知转换减少 AWS Glue ETL 扫描
 summary: 使用分区感知布局减少分析扫描工作量，并通过测量查询行为验证效果。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-etl-partitions.html
+  title: Managing partitions for ETL output in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - loads only the partitions in the Data Catalog that satisfy the predicate expression
+  - catalogPartitionPredicate option that uses partition indexes
+- url: https://docs.aws.amazon.com/glue/latest/dg/aws-glue-programming-pushdown.html
+  title: Optimizing reads with pushdown in AWS Glue ETL
+  checked: '2026-12-13'
+  expect:
+  - push_down_predicate
+  - DynamicFrame methods do not perform Amazon S3 projection pushdown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家旅游公司在 Amazon S3 中存储了多年的行程事件，按 `year`、`month` 和 `day` 分区。一个 AWS Glue 作业会构建昨天的欺诈检测特征，但它读取了全部历史数据，并在加载后才进行筛选。随着数据量增长，该作业成本高昂，而且无法在报告时限内完成。工程师需要在不改变符合条件的记录的前提下减少输入工作，然后发布下游查询可以高效使用的输出。
+:::
 
 ## 需要了解的内容
 
@@ -51,8 +76,57 @@ AWS Glue DynamicFrame 接收器支持使用 `partitionKeys` 进行原生输出�
 
 操作手册规定，除非事件负责人批准回填，否则操作员不得在重试时更改请求的业务日期。重试会使用有文档说明的替换方法，写入同一日期对应的目标位置。团队会验证输出表是否显示新分区，检查文件数量和大小，并确认具有代表性的下游查询只会看到当天的一个版本。如果分区布局发生变化，目录和使用者的预期也会同步更新。
 
-## 常见问题
+:::predict 一个为期一天的作业生成了正确的行程，但读取了一整年的数据。转换是在加载源数据后才筛选日期。什么实验可以区分扫描问题和转换缓慢？
+在源端选择所需的日期分区，然后比较同一天的输入文件、字节数和输出键。输入字节更少且结果相同，支持扫描问题的判断。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-004-review",
+  "type": "branch",
+  "title": "检查分区变更",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "源路径包含年、月和日。一个建议的谓词只选择第 12 天。哪项测试很关键？",
+      "choices": [
+        {
+          "label": "检查跨多个不同月份所选中的路径。",
+          "verdict": "best",
+          "outcome": "重复的日号会显现出来。",
+          "explain": "单独的日号无法标识一个唯一日历日期。",
+          "next": "second"
+        },
+        {
+          "label": "统计分配给作业的工作线程数。",
+          "verdict": "avoid",
+          "outcome": "所选日期仍然未知。",
+          "explain": "工作线程数会影响执行容量。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "完整日期筛选减少了文件数量，但一条较晚的行程丢失了。负责人必须确定什么？",
+      "choices": [
+        {
+          "label": "比较到达分区与行程时间戳。",
+          "verdict": "best",
+          "outcome": "团队可以确定较晚到达数据所需的时间窗口。",
+          "explain": "存储日期和业务日期可能不同。"
+        },
+        {
+          "label": "仅凭扫描节省就批准该变更。",
+          "verdict": "avoid",
+          "outcome": "报告遗漏了一条有效行程。",
+          "explain": "扫描成本更低仍需保证结果完整。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见问题
 - 在完整读取后应用 Spark 筛选器，并将其称为分区裁剪。
 - 针对数据接收时间分区使用事件日期谓词，却未考虑延迟记录。
 - 将 `push_down_predicate` 中的 Spark SQL 语法原样复制到 `catalogPartitionPredicate` 中。
@@ -61,12 +135,13 @@ AWS Glue DynamicFrame 接收器支持使用 `partitionKeys` 进行原生输出�
 - 发布分区，却未让查询使用者能够看到其元数据。
 - 重试追加式写入时，悄无声息地重复写入当天的输出。
 - 只测量作业总时长，而不区分目录列表、文件输入、转换和写入阶段。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择与常见谓词相符的分区键，并避免分区数量过多。
 - 区分读取期间筛选分区与扫描后筛选行。
 - 使用读取字节数、行数和耗时比较原始作业与修改后的作业。
+:::
 
 ## 总结
 

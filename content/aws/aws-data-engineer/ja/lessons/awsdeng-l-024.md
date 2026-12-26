@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-024
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-1
+lang: ja
 title: IAMのアイデンティティアクセスとLake Formationのデータ許可を分ける
 summary: アナリストのリクエストをIAM、Lake Formation、Data Catalog、登録済みS3ロケーションに沿って追跡します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/permissions-reference.html
+  title: Lake Formation personas and IAM permissions reference
+  checked: '2026-12-13'
+  expect:
+  - Data analyst
+  - Has only enough permissions to run queries
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/access-control-underlying-data.html
+  title: Underlying data access control
+  checked: '2026-12-13'
+  expect:
+  - permissions always work in combination with AWS Identity and Access Management (IAM) permissions
+  - lakeformation:GetDataAccess
+- url: https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html
+  title: 'Content Domain 4: Data Security and Governance'
+  checked: '2026-12-13'
+  expect:
+  - 'Task 4.1: Apply authentication mechanisms'
+  - 'Task 4.2: Apply authorization mechanisms'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者は、Athenaを通じて共有セールスデータレイクへのアクセスを財務アナリストに提供しています。アナリストはクエリエディタを開けますが、Data Catalogのテーブルを選択するとアクセス拒否エラーが発生します。プラットフォームチームは、不足している権限がIAM、Lake Formation、または登録済みS3ロケーションを読み取るロールのどれに属するかを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -80,22 +111,72 @@ IAM権限だけではテーブル許可になりません。Lake Formationで、
 | 登録済みロケーションのロール | 基盤となるS3ロケーションへのサービスアクセス | このロールは正しいプレフィックスと暗号化キーを対象にしていますか？ |
 | S3ポリシーとIAMのS3アクセス | オブジェクトAPIへの直接アクセス | ユーザーは意図した分析経路を迂回できますか？ |
 
-## よくある落とし穴
+:::predict 分析担当者はカタログでテーブルを確認できますが、Athena 経由で許可された行を読み取れません。追加の権限を与える前に何を比較しますか。
+実際のプリンシパル、失敗した操作、対象リソースを特定します。IAM 権限、Lake Formation の付与内容、クエリ結果の保存先を、正常に動く承認済み経路と比べます。メタデータを閲覧できてもデータを読めるとは限りません。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-024-review",
+  "type": "branch",
+  "title": "分析担当者のアクセス拒否を追跡する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "クエリで元データを読み取れますが、結果の書き込みに失敗します。責任者はどこを確認しますか。",
+      "choices": [
+        {
+          "label": "元テーブルで閲覧できる列を増やす。",
+          "verdict": "avoid",
+          "outcome": "結果の書き込みは依然として失敗します。",
+          "explain": "列を追加しても出力先への権限は変わりません。"
+        },
+        {
+          "label": "設定された結果の保存先と書き込み権限を確認する。",
+          "verdict": "best",
+          "outcome": "失敗した操作に絞って確認できます。",
+          "explain": "元データの読み取りは成功しています。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "必要な範囲の修正により承認済みレポートを実行できました。最後に何を確認しますか。",
+      "choices": [
+        {
+          "label": "管理者アカウントで再試験する。",
+          "verdict": "avoid",
+          "outcome": "分析担当者への制限は未検証のままです。",
+          "explain": "別の ID には別の権限が適用されます。"
+        },
+        {
+          "label": "同じプリンシパルで対象外のデータに引き続きアクセスできないことを確認する。",
+          "verdict": "best",
+          "outcome": "意図した権限の境界を検証できます。",
+          "explain": "レポートの成功で分かるのは許可された操作ができることだけです。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 最初の修正として、アナリストのロールに`s3:GetObject`を追加する。Lake Formationの制御を迂回する直接経路が作られる可能性があります。まず統合サービスの経路を診断してください。
 - コンソールへのログインに成功すればデータアクセスも認可されると考える。認証によってアイデンティティは確立しますが、操作は引き続きIAMとLake Formationで評価されます。
 - クエリが失敗したからといって、ユーザーに`AdministratorAccess`を付与する。不足している権限が分かりにくくなり、不要なアクセスが生じます。
 - データベースアクセスを許可しても、テーブル許可やデータフィルターを見落とす。該当するカタログリソースと権限の種類を正確に確認してください。
 - 登録ロールとアナリストロールを同じアイデンティティとして扱う。この2つは役割が異なるため、個別にレビューする必要があります。
 - すべてのアナリストがLake Formationを利用していると仮定する。S3バケットポリシーと直接のIAM権限を確認してください。別のアクセス経路が作られている場合があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 認証と認可を区別する。プリンシパルは正しく認証されていても、データ操作を拒否されることがあります。
 - IAM API権限とLake Formationのデータ権限を区別する。
 - カタログ、Lake Formation、登録済みS3ロケーションのロールを通じた統合アクセスを追跡する。
 - アナリスト、エンジニア、管理者の役割に最小権限を適用する。
 - Lake Formationのテーブル許可で直接S3アクセスが自動的に排除されるわけではなく、直接アクセスは別の経路であることを認識する。
+:::
 
 ## まとめ
 

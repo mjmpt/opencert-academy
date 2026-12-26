@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-011
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-1
+lang: zh-hans
 title: 分离运营型与分析型存储
 summary: 区分数据平台中事务型、键值型、数据仓库和对象存储的作用。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/dg/welcome.html
+  title: Introduction to Amazon Redshift
+  checked: '2026-12-13'
+  expect:
+  - fully managed, petabyte-scale data warehouse service
+  - create and manage a data warehouse
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html
+  title: What is Amazon DynamoDB?
+  checked: '2026-12-13'
+  expect:
+  - operational workloads
+  - DynamoDB doesn't support a JOIN operator
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+  title: Understanding and managing Amazon S3 storage classes
+  checked: '2026-12-13'
+  expect:
+  - By default, objects in S3 are stored in the S3 Standard storage class
+  - first need to restore
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗分析团队接收压缩的就诊记录文件、运营预约更新以及用于监管报告的定期数据提取文件。架构师为所有数据集都选择了 Amazon S3，但预约应用在读取和重写整个对象时，现在无法达到响应时间目标。同时，分析人员需要扫描多年的文件才能回答常见问题。你需要根据记录访问、分析查询和可靠的源数据保留需求，改进存储设计。
+:::
 
 ## 你需要了解的内容
 
@@ -55,22 +86,26 @@ DynamoDB 不提供关系型 JOIN 运算符。应用程序通常会对相关值�
 
 存储类别的选择应遵循访问和检索约定。新近且经常查询的源对象，可以在当前阶段保留在 Standard 中。较旧的对象只有在测量访问情况并确认检索时限后才能转换。如果归档对象会用于监管机构的请求，应指派负责人执行和监控还原操作。在事件处理流程中记录预期的访问延迟。如果法律请求要求立即检索，低存储费率并不意味着归档存储适用。
 
-## 常见陷阱
+:::predict 仪表板读取昨天的预约快照。接待员需要确认某个时段目前是否仍开放。这个快照能支持该决定吗？
+使用当前排期系统及其预订控制。保留带日期的副本用于趋势分析。正确的历史快照也可能遗漏几分钟前创建的预约。
+:::
 
+:::warning 常见陷阱
 - **将所有数据放在一种服务中。** 当访问模式和故障后果不同时，应拆分职责。
 - **把使用 SQL 当作工作负载应放入数据仓库的证明。** 比较逐行事务与广泛的分析扫描。
 - **未写明查询就选择 DynamoDB。** 根据所需操作构建键模型，而不能只依赖实体关系图。
 - **忽略派生数据的新鲜度。** 明确刷新约定，并核对源数据和输出总量。
 - **将记录移入归档层却未指定还原负责人。** 使检索延迟符合合规要求和运营承诺。
 - **假设托管式服务会免除所有运营职责。** 团队仍需负责架构、访问、恢复、监控和成本决策。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分事务型、键值型、分析型和对象存储工作负载。
 - 根据所需操作和数据关系选择关系型或 NoSQL 模式。
 - 理解数据仓库为何适合大型分析查询，却不适合所有应用程序请求。
 - 根据检索行为和韧性比较 S3 存储类别，而不能只看存储成本。
 - 识别何时需要分别维护原始、运营型和分析型数据表示。
+:::
 
 ## 总结
 

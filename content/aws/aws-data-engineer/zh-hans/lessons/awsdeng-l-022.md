@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-022
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-4
+lang: zh-hans
 title: 将数据质量期望转化为受控检查
 summary: 在目录或 ETL 阶段定义质量规则，评估这些规则，并将失败结果送交调查。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+  title: AWS Glue Data Quality
+  checked: '2026-12-13'
+  expect:
+  - Data Quality Definition Language (DQDL)
+  - The percentage of data quality rules that pass (result in true)
+- url: https://docs.aws.amazon.com/glue/latest/dg/data-quality-getting-started.html
+  title: Getting started with AWS Glue Data Quality for the Data Catalog
+  checked: '2026-12-13'
+  expect:
+  - calculates a data quality score
+  - Publish metrics to Amazon CloudWatch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗服务分析团队每天接收来自多家诊所的预约数据提取文件。一个新数据源开始发送空白的诊所标识符和重复的预约键，但这些数据仍被载入数据湖。数据管理员需要在分析师使用表之前检测出这些缺陷的检查，平台工程师则需要一个失败处理路径，在问题修正期间保留源数据。
+:::
 
 ## 需要了解的内容
 
@@ -58,22 +83,72 @@ Rules = [
 
 对于必须在写入前分离无效记录的转换流程，请在 Glue ETL 工作流中添加数据质量评估。将失败记录路由到受限的隔离位置，将有效记录路由到精选目标。添加一个对账步骤，记录输入数量、接受数量、拒绝数量和评估运行标识符。根据转换中记录的筛选规则，各项数量应能对账。这些数量有助于运营人员区分真实的质量问题与代码造成的意外数据丢失。
 
-## 常见陷阱
+:::predict 某诊所的每日文件满足行数阈值，但所有预约时间都为空。哪项检查应阻止该文件进入排期报告？
+检查必须有预约时间的预约记录中，该必需时间字段是否完整。按诊所和日期记录失败情况。另行验证任何已记录的例外。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-022-review",
+  "type": "branch",
+  "title": "定义质量门槛",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "取消的就诊可以没有时间。仍有效的就诊则不可以。哪种检查符合这条规则？",
+      "choices": [
+        {
+          "label": "将每个空值都填为午夜。",
+          "verdict": "avoid",
+          "outcome": "虚构的预约会进入报告。",
+          "explain": "占位值看起来像真实时间。"
+        },
+        {
+          "label": "检查仍有效就诊的时间完整性，并单独统计取消记录。",
+          "verdict": "best",
+          "outcome": "结果可以识别可采取行动的问题。",
+          "explain": "要求取决于就诊状态。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "一家诊所未通过有效就诊检查，其他诊所通过了。需要完整的每日报告。应如何处理？",
+      "choices": [
+        {
+          "label": "将通过检查的诊所发布为完整的一天。",
+          "verdict": "avoid",
+          "outcome": "报告总数会漏掉一家诊所。",
+          "explain": "报告承诺覆盖当天所有内容。"
+        },
+        {
+          "label": "暂缓完整报告，并要求该诊所更正提取文件。",
+          "verdict": "best",
+          "outcome": "所有必需输入齐备后再发布。",
+          "explain": "通过检查的诊所无法补上缺失的预约。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **将建议当作策略。** 与数据所有者和使用者确认每项建议的约束。
 - **将分数理解为行准确率百分比。** 检查单条规则及其影响。
 - **将所有检查都放在发布之后。** 在使用者能够读取未获准的分区之前运行关键检查。
 - **在没有沿袭信息的情况下丢弃失败记录。** 保留源引用、规则结果和受控的修正路径。
 - **在需要逐行拒绝时使用目录评估。** 当管道必须识别或路由不良记录时，选择 ETL 评估。
 - **假定评估权限会自动具备。** 验证所提供 IAM 角色对表、S3、CloudWatch 和加密资源的访问权限。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将业务期望转化为明确的 DQDL 检查。
 - 根据必须何时以及如何处理失败数据，选择目录评估或 ETL 评估。
 - 将质量分数解读为规则通过率，并检查各项结果。
 - 使用最低权限访问设计警报、结果存储和隔离操作。
 - 将发现的建议视为候选项，并要求所有者验证。
+:::
 
 ## 总结
 

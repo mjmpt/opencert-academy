@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-017
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+lang: zh-hans
 title: 从可靠的到达事件启动数据处理
 summary: 使用 AWS Glue 工作流和 EventBridge 响应到达的数据，同时设计重复事件和遗漏事件的处理方案。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/starting-workflow-eventbridge.html
+  title: Starting a workflow with an EventBridge event
+  checked: '2026-12-13'
+  expect:
+  - AWS Glue does not provide guaranteed delivery of EventBridge messages
+  - You must manage idempotency based on your use case
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: Overview of workflows in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - Any EventBridge event type can start a workflow
+  - maximum number of concurrent workflow runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性保险公司会在不可预测的时间收到来自多个合作伙伴系统的理赔数据提取文件。目前，值班团队需要手动检查 S3 前缀并启动爬网程序和 ETL 作业，因此文件延迟会拖慢晨间报告。数据平台团队需要实现由数据到达驱动的处理，并制定明确的重复事件处理方案。
+:::
 
 ## 需要了解的内容
 
@@ -70,20 +95,24 @@ AWS 明确警告，Glue 不保证 EventBridge 消息一定投递，也不会对�
 
 受控重放应使用明确的清单或对象版本，而不是无范围限制地扫描前缀。重放应使用正常数据到达时采用的相同代码和参数来调用验证和转换。应记录重放是替换现有输出还是创建新版本。对于面向客户的报告，只有在验证确认预期日期范围并通过行数检查后，才能发布。这样，事件工作流在日常交付和故障恢复期间都能发挥实际作用。
 
-## 常见问题
+:::predict 一个索赔文件收到三条通知，但另一个预期文件缺失。通知数量能证明可以开始完整批次处理吗？
+根据所需清单核对不同的交付标识。将重复通知记录到同一输入上，并等待缺失文件或获批例外。
+:::
 
+:::warning 常见问题
 - **将 EventBridge 事件视为对象已完成的证明。** 要求生产方提供完成标记，或在转换前验证对象。
 - **匹配账户中的所有 S3 事件。** 将事件模式限制为目标存储桶和操作。
 - **假设 Glue 会移除重复事件。** 在输出写入和运行记录中实现幂等性。
 - **批处理时未考虑数据流闲置的情况。** 将最大等待时间纳入时效目标。
 - **后期阶段失败后，未检查先前输出就重放整个工作流。** 明确各阶段的恢复行为。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据数据何时可用，选择事件、计划或按需启动方式。
 - 跟踪 S3 数据事件经过 CloudTrail、EventBridge、Glue 触发器和工作流操作的路径。
 - 说明为什么重复事件处理应纳入应用程序和数据设计。
 - 说明事件批处理和工作流并发与延迟及容量之间的关系。
+:::
 
 ## 总结
 - 使用 CloudTrail S3 数据事件和范围明确的 EventBridge 规则，在确认数据到达后启动 Glue 工作流。

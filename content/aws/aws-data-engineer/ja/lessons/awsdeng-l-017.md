@@ -1,14 +1,39 @@
 ---
-exam: aws-data-engineer
-lang: ja
 id: awsdeng-l-017
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+lang: ja
 title: 信頼できる到着イベントを起点にデータ処理を開始する
 summary: AWS Glue ワークフローと EventBridge を使用して、到着するデータに応答しながら、重複イベントとイベントの欠落に備えて設計します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/starting-workflow-eventbridge.html
+  title: Starting a workflow with an EventBridge event
+  checked: '2026-12-13'
+  expect:
+  - AWS Glue does not provide guaranteed delivery of EventBridge messages
+  - You must manage idempotency based on your use case
+- url: https://docs.aws.amazon.com/glue/latest/dg/workflows_overview.html
+  title: Overview of workflows in AWS Glue
+  checked: '2026-12-13'
+  expect:
+  - Any EventBridge event type can start a workflow
+  - maximum number of concurrent workflow runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の保険会社は、複数のパートナーシステムから予測できない時刻に保険金請求データを受け取ります。オンコールチームは現在、S3 のプレフィックスを手作業で確認してクローラーと ETL ジョブを開始しているため、ファイルの到着が遅れると朝のレポートも遅れます。データプラットフォームチームは、重複処理の明確な計画を含む、到着を起点とした処理を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -70,20 +95,24 @@ AWS は、Glue が EventBridge メッセージの配信を保証せず、重複�
 
 管理された再生では、範囲の限定されていないプレフィックスの走査ではなく、明示的なマニフェストまたはオブジェクトバージョンを使用してください。再生では、通常の到着処理と同じコードおよびパラメーターを使って検証と変換を呼び出します。再生が既存の出力を置き換えるのか、新しいリビジョンを作成するのかを記録します。顧客向けのレポートでは、検証で想定される日付範囲と行数チェックが確認された後にのみ公開してください。これにより、通常の配信時にも復旧時にも、イベントワークフローを運用に役立てられます。
 
-## よくある落とし穴
+:::predict 1つの請求ファイルに通知が3件届き、別の予定ファイルは未着です。通知件数だけで完全なバッチ開始を正当化できますか？
+異なる納品識別子を必須マニフェストと照合します。同じ入力への重複通知を記録し、不足納品または承認済み例外を待ちます。
+:::
 
+:::warning よくある落とし穴
 - **EventBridge イベントをオブジェクトの完成を示す証拠として扱う。** データ提供元の完了マーカーを必須にするか、変換前にオブジェクトを検証します。
 - **アカウント内のすべての S3 イベントを照合する。** イベントパターンを対象のバケットと操作に絞ります。
 - **Glue が重複イベントを削除すると想定する。** 出力の書き込みと実行記録に冪等性を組み込みます。
 - **到着の少ないデータフィードを考慮せずにバッチ処理する。** 鮮度目標に最大待機時間を含めます。
 - **後半のステージの失敗後、先行する出力を確認せずにワークフロー全体を再実行する。** ステージごとの復旧動作を定義します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - データが利用可能になるタイミングに基づいて、イベント、スケジュール、オンデマンドの開始方法を選択する。
 - S3 データイベントから CloudTrail、EventBridge、Glue トリガー、ワークフローアクションまでの流れを追う。
 - 重複への対応をアプリケーション設計とデータ設計に含める理由を説明する。
 - イベントのバッチ処理とワークフローの同時実行数を、レイテンシーと容量に関連付ける。
+:::
 
 ## まとめ
 - CloudTrail の S3 データイベントと範囲を絞った EventBridge ルールを使い、確定済みデータの到着時に Glue ワークフローを開始します。

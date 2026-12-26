@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data platform team writes a Python maintenance task that lists objects under thousands of customer prefixes and schedules missing partitions for repair. The first version calls an AWS API once and reports a clean run, but it silently ignores items beyond the first response page. When the task times out midway, a manual rerun repeats some repairs. The team needs complete pagination, bounded work, and a checkpoint strategy.
+:::
 
 ## What you need to know
 
@@ -102,22 +102,72 @@ The `PageSize` configuration is a request hint where supported. The service can 
 
 Finally, verify the result independently. Compare the expected set of partitions with the set marked complete, and inspect a sample of repaired outputs. An API call returning without an exception does not prove that the business objective was achieved. A meaningful success condition is that every eligible work unit has a recorded outcome, with failures visible and replayable.
 
-## Common pitfalls
+:::predict A Python task lists a prefix in pages. The process stops after writing half a page, but the saved checkpoint points to the next page. What will a restart miss?
+It can skip the unwritten half. Advance the checkpoint only after the page is durably handled, or maintain a reliable record of completed items. Test a failure between the last write and the checkpoint update as well. In that case the same page can return, so repeated processing must be safe.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-008-review",
+  "type": "branch",
+  "title": "Resume a paginated scan",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The job has two seconds left and another full page is available. It cannot safely finish that page. What should it save?",
+      "choices": [
+        {
+          "label": "Save the position after the new page.",
+          "verdict": "avoid",
+          "outcome": "The next run can skip pending objects.",
+          "explain": "The checkpoint would claim unfinished work."
+        },
+        {
+          "label": "Keep the last confirmed continuation position.",
+          "verdict": "best",
+          "outcome": "The next run can fetch the unprocessed page.",
+          "explain": "Fetching a page does not commit its contents.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A retry sees objects already recorded in the destination. What should determine whether to write again?",
+      "choices": [
+        {
+          "label": "Discard the entire page on the first match.",
+          "verdict": "avoid",
+          "outcome": "Unwritten items may be lost.",
+          "explain": "One match proves only that one item completed."
+        },
+        {
+          "label": "Compare each immutable item identity with committed results.",
+          "verdict": "best",
+          "outcome": "Completed items can be recognized individually.",
+          "explain": "A partially handled page contains mixed states."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Reading only one response.** Use a paginator or explicit continuation loop for supported operations.
 - **Assuming the requested page size is guaranteed.** Iterate until the paginator is exhausted.
 - **Keeping all results in memory.** Process each page with a bounded working set.
 - **Checkpointing before side effects finish.** Record progress only after the work unit is durable.
 - **Retrying non-transient errors indefinitely.** Classify failures and bound retries.
 - **Increasing concurrency without measurement.** Watch throttling, latency, memory, and downstream capacity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize truncated API results and use pagination to process the full set.
 - Keep processing bounded when data volume exceeds memory or runtime limits.
 - Separate pagination progress from durable business completion.
 - Design retried work to be idempotent and distinguish transient from permanent errors.
 - Verify outcomes with counts and a downstream data check.
+:::
 
 ## Summary
 

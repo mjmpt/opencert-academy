@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: ko
 id: awsdeng-l-012
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+lang: ko
 title: 관리형 데이터 카탈로그 운영
 summary: 리전 전반에서 Glue 탐색, 안정적인 메타데이터 인터페이스, 카탈로그 액세스를 관리합니다.
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/add-crawler.html
+  title: Using crawlers to populate the Data Catalog
+  checked: '2026-12-13'
+  expect:
+  - populate the AWS Glue Data Catalog with databases and tables
+  - determines the root of a table
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/lf-permissions-overview.html
+  title: Overview of Lake Formation permissions
+  checked: '2026-12-13'
+  expect:
+  - pass permission checks by both IAM and Lake Formation
+  - apply only in the Region in which they were granted
+- url: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html
+  title: AWS Glue components
+  checked: '2026-12-13'
+  expect:
+  - one AWS Glue Data Catalog per AWS Region
+  - Amazon Athena
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 전국적인 소매업체의 여러 분석 팀이 AWS Glue, Athena, Amazon Redshift Spectrum을 사용합니다. 계절별 크롤러가 디렉터리 이름 변경 후 중복 테이블을 만들었고, 새 분석가는 테이블 이름은 볼 수 있지만 데이터를 쿼리할 수 없습니다. 플랫폼 팀은 메타데이터를 안정적으로 유지하고, 탐색 범위를 제한하며, 권한 부여 실패를 진단할 수 있는 카탈로그 운영 모델이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +87,72 @@ AWS Glue Data Catalog는 데이터 소비자가 데이터 세트의 기술적 �
 크롤러 실패와 예상치 못한 출력 변경을 운영 알림으로 설정합니다. 테이블 수, 스키마 차이, 파티션 탐색을 추적합니다. 호환성을 깨는 변경은 데이터 소유자의 승인을 받고 공유 인터페이스를 수정하기 전에 소비자에게 알립니다. 데이터를 다른 리전으로 복사할 때는 해당 리전에서 메타데이터와 권한 부여를 생성하는 방법을 정의합니다. 한 리전에서 크롤러가 성공적으로 실행되어도 전역에서 볼 수 있는 테이블이 생성되거나 다른 리전에 권한이 부여되지는 않습니다.
 
 
-## 흔히 발생하는 문제
+:::predict 두 팀이 일일 매출이라는 이름의 테이블을 게시한다. 한 테이블은 환불을 제외하고 다른 테이블은 포함한다. 재무팀에 추천하기 전에 어떤 카탈로그 증거를 확인해야 하는가?
+정의, 소유자, 소스 계보, 새로 고침 날짜 및 환불 처리를 요청된 지표와 비교한다. 선택한 테이블에서 알려진 환불 하나를 확인하고 두 설명에 차이를 명시한다.
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-012-review",
+  "type": "branch",
+  "title": "매출 정의 조정",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "재무팀은 순매출을 원한다. 한 테이블은 인기가 높다고 표시되고 다른 테이블에는 검토된 환불 규칙이 있다. 데이터 스튜어드는 무엇을 테스트해야 하는가?",
+      "choices": [
+        {
+          "label": "검토된 규칙에 따라 환불된 주문 하나를 조정한다.",
+          "verdict": "best",
+          "outcome": "이 예시는 요청된 지표를 테스트한다.",
+          "explain": "인기는 여러 목적의 사용량을 반영한다.",
+          "next": "second"
+        },
+        {
+          "label": "가장 자주 쿼리되는 테이블을 선택한다.",
+          "verdict": "avoid",
+          "outcome": "환불 처리는 여전히 불확실하다.",
+          "explain": "쿼리 횟수만으로는 업무 정의를 정할 수 없다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "기존 보고서가 두 테이블 모두 필요로 한다. 추가 혼란을 방지하려면 스튜어드는 어떻게 해야 하는가?",
+      "choices": [
+        {
+          "label": "총매출 테이블을 즉시 삭제한다.",
+          "verdict": "avoid",
+          "outcome": "기존 보고서가 실패할 수 있다.",
+          "explain": "사용 중단 전에 소비자 의존성을 검토해야 한다."
+        },
+        {
+          "label": "총매출 및 순매출 정의를 소유자와 계보 정보와 함께 문서화한다.",
+          "verdict": "best",
+          "outcome": "독자가 필요한 지표를 선택할 수 있다.",
+          "explain": "두 제품은 서로 다른 보고 요구를 충족한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **크롤러를 게시 권한자로 취급.** 크롤러로 메타데이터를 탐색한 다음 계약과 소비자를 검증합니다.
 - **지나치게 넓은 대상을 사용.** 크롤러 범위와 실행 권한을 의도된 소스로 제한합니다.
 - **카탈로그가 전역이라고 가정.** 리전별로 메타데이터와 권한 부여를 계획합니다.
 - **테이블 가시성을 데이터 액세스와 동일시.** 서비스 IAM, Lake Formation, S3, 암호화 경로를 확인합니다.
 - **쿼리 문제를 해결하려고 광범위한 직접 S3 액세스를 부여.** 테이블 거버넌스 모델을 유지하고 거부된 계층을 찾습니다.
 - **영향 분석 없이 중복 테이블 삭제.** 정리 전에 소비자를 검색하고 소유권을 확인합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - Glue 데이터베이스, 테이블, 크롤러, 파티션이 어떻게 연결되는지 설명합니다.
 - 크롤러의 범위 경계와 추론된 메타데이터를 검토해야 하는 이유를 파악합니다.
 - 카탈로그 가시성과 기본 데이터 액세스의 차이를 진단합니다.
 - 데이터 탐색 및 쿼리에서 IAM과 Lake Formation의 책임을 적용합니다.
 - 카탈로그와 권한 부여를 계획할 때 리전 범위를 고려합니다.
+:::
 
 ## 요약
 

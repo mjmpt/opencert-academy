@@ -1,14 +1,45 @@
 ---
-exam: aws-data-engineer
-lang: zh-hans
 id: awsdeng-l-010
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+lang: zh-hans
 title: 包含 AWS Glue 元数据的目录数据
 summary: 使用 AWS Glue Data Catalog 和爬网程序发现并治理元数据。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html
+  title: AWS Glue components
+  checked: '2026-12-13'
+  expect:
+  - persistent technical metadata store
+  - Each AWS account has one AWS Glue Data Catalog per AWS Region
+- url: https://docs.aws.amazon.com/glue/latest/dg/define-crawler.html
+  title: Configuring a crawler
+  checked: '2026-12-13'
+  expect:
+  - identifies metadata
+  - creates table definitions in the AWS Glue Data Catalog
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/granting-catalog-permissions.html
+  title: Granting permissions on Data Catalog resources
+  checked: '2026-12-13'
+  expect:
+  - grant Data permissions to principals
+  - columns or rows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司在 Amazon S3 中存储视频事件日志、来自许可系统的关系型数据提取文件，以及合作伙伴提供的新数据集。分析师无法就表名、字段含义，或哪些文件代表获准的生产数据源达成一致。数据平台负责人要求你提供一个可搜索的元数据层，以及一种受控的架构发现方式，同时避免把发现结果当作数据验证。
+:::
 
 ## 需要了解的内容
 
@@ -56,22 +87,72 @@ Lake Formation 权限在每种旧版配置中并不会自动生效。AWS 文档�
 最后，建立更新流程。爬网程序可以按计划运行，也可以作为工作流的一部分运行，但成功运行并不意味着推断出的每项变更都是安全的。将架构变更提交给所有者处理。对爬网程序失败和表数量异常变化发出警报。当下游使用者依赖现有接口时，应保持该接口稳定。如果源格式发生变化，应有计划地发布新契约，并在将生产使用者切换到该契约之前测试受影响的 ETL 作业和查询。
 
 
-## 常见陷阱
+:::predict 爬虫发现了一个新的视频前缀，但分析人员查询时，duration 字段返回 null。发现分区就足以接受它吗？
+比较该分区的物理记录、推断出的列类型和预期单位。查询一个已知事件，并在开放该分区供报表使用前，将其时长与源数据核对。
+:::
 
+```oca-lab
+{
+  "id": "awsdeng-010-review",
+  "type": "branch",
+  "title": "检查目录条目",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "源数据将 duration 从整数改成了带单位的字符串。需要审查什么？",
+      "choices": [
+        {
+          "label": "更频繁地运行同一查询。",
+          "verdict": "avoid",
+          "outcome": "解析后的值仍然不可靠。",
+          "explain": "查询频率无法协调类型差异。"
+        },
+        {
+          "label": "将生产者约定与目录中的类型进行比较。",
+          "verdict": "best",
+          "outcome": "团队可以识别不兼容的变更。",
+          "explain": "现在存储的表示形式包含文本。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "团队将新文件规范化为秒。验收测试应包括什么？",
+      "choices": [
+        {
+          "label": "只统计新文件。",
+          "verdict": "avoid",
+          "outcome": "单位仍未验证。",
+          "explain": "文件数不包含任何时长证据。"
+        },
+        {
+          "label": "检查旧分区和新分区中的已知事件。",
+          "verdict": "best",
+          "outcome": "测试覆盖了表示形式的变更。",
+          "explain": "两个期间都会进入同一份报表。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **把目录表当作数据本身。**目录表描述的是数据源。应另外确认数据位置和访问路径。
 - **假设推断出的架构就是业务契约。**与生产方一起验证类型、含义、空值行为和单位。
 - **将爬网程序指向整个存储桶。**将目标限定在稳定前缀，并检查角色权限。
 - **自动发布每项爬网程序变更。**对意外的架构或表变更增加审核流程。
 - **授予 IAM 访问权限后，便假设 Lake Formation 无关紧要。**当 Lake Formation 管理该资源时，应检查这两个授权层。
 - **忽略区域位置。**Data Catalog 是区域性的，因此应确认使用者使用的是预期区域。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明 Glue Data Catalog 数据库和表如何表示底层数据集的元数据。
 - 选择爬网程序进行可重复的架构发现，同时了解其局限。
 - 区分元数据发现、数据质量和业务定义。
 - 识别 IAM 和 Lake Formation 在目录访问和数据访问中的作用。
 - 运用命名、所有权和架构变更实践，使数据资产易于发现且值得信赖。
+:::
 
 ## 总结
 
