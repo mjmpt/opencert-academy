@@ -65,12 +65,12 @@ Planen Sie Beschaffungsstrategie, Vertragsmix und Lieferantenbewertung für die 
 6. Entwerfen Sie die Lieferlösung: Mobilisierung, Vertragsleitung, Kennzahlen, Berichte, Eintritts- und Ausstiegsregeln.
 
 ```text
-procurement strategy (extract)
-vehicles: fixed price supply to specification, risk on supplier defects
-core trips: fixed price per completed trip, service credits for response breaches
-surge cover: reimbursable against audited costs, rate card agreed
-cleaning: measurable standard, monthly audit, credit regime
-award basis: total value score, established operator, scoring record retained
+Beschaffungsstrategie (Auszug)
+Fahrzeuge: Lieferung zum Festpreis nach Spezifikation, Lieferant trägt Risiko für Lieferantenmängel
+Kernfahrten: Festpreis je abgeschlossener Fahrt, Servicegutschriften bei Reaktionszeitverstößen
+Spitzenabdeckung: Erstattung geprüfter Kosten, Preisliste vereinbart
+Reinigung: messbarer Standard, monatliches Audit, Gutschriftenregelung
+Vergabegrundlage: Gesamtwertbewertung, etablierter Betreiber, Bewertungsprotokoll aufbewahrt
 ```
 
 Die Strategie lehnt ein einheitliches Vertragsmodell für ungleiche Risiken ab. Fahrzeuglieferung bleibt zum Festpreis, weil die Spezifikation stabil ist; Spitzenlast bleibt erstattungsfähig, weil niemand Winterspitzen verlässlich vorhersagen kann. Fahrtenpreise mit Service-Credits verwandeln Zusagen in Verhaltensanreize.

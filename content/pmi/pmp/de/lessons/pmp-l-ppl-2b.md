@@ -65,12 +65,12 @@ Führen Sie den Dashboard-Datenstreit durch die vereinbarte Strategie und kläre
 6. Bestätigen Sie die Entscheidung im nächsten Standup und überprüfen Sie sie in der folgenden Wochenbesprechung.
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+Lösungsprotokoll 31
+Entscheidung: maskierter Auszug an den Auftragnehmer, keine Rohdaten
+Entscheidungsrecht: Auslegung durch Sicherheitsleitung, Sponsor akzeptiert eine Verschiebung der Aufgabe um 2 Tage
+Verstoß behandelt: Kritik im Gruppenchat zum Konfliktregistereintrag 32 umgeleitet
+Planaktualisierungen fällig: Beschaffungsaufgabe und Releaseplan innerhalb von 2 Tagen
+Nachverfolgung: wöchentliche Prüfung, Tag 7
 ```
 
 Behandeln Sie das nächste Release als Abnahmeprüfung für Eintrag 31. Vor dem Zugriff des Auftragnehmers bestätigt die Sicherheitsleitung, dass der Auszug maskiert ist und Rohdaten ausgeschlossen sind; die Projektleitung prüft, ob Beschaffungspaket und Releaseplan die genehmigte Verschiebung um zwei Tage abbilden. Das technische Bedenken bleibt in Konfliktprotokoll Eintrag 32, während das persönliche Coaching-Protokoll vertraulich bleibt. Bei der Prüfung an Tag sieben wird kontrolliert, ob der Auftragnehmer nur den genehmigten Auszug nutzte, beide Planupdates fristgerecht erfolgten und Bedenken zurück ins Protokoll fanden.

@@ -63,12 +63,12 @@ Costruisca il piano finanziario dell'estensione laboratorio: bisogni, riserve, c
 6. Definisca tre prodotti di reporting per team, comitato finanza ed ente erogante con modelli e date.
 
 ```text
-financial plan (extract)
-construction baseline: 6.2m across 3 funding streams, conditions mapped per stream
-contingency: 420k quantified from risk register, held inside baseline, release by project board
-management reserve: 250k held by finance committee, release by decision only
-operating costs from month 31: excluded from grant, university budget paper due month 18
-tracking: weekly commitments, monthly earned value, quarterly grant checks
+piano finanziario (estratto)
+baseline costruzione: 6.2m tra 3 flussi di funding, condizioni mappate per flusso
+contingency: 420k quantificati da risk register, mantenuti nella baseline, release dal project board
+management reserve: 250k trattenuti dal finance committee, release solo su decisione
+costi operation dal mese 31: esclusi dal grant, paper budget università dovuto mese 18
+tracking: impegni settimanali, earned value mensile, controlli grant trimestrali
 ```
 
 Il piano rende visibile la protezione. La contingenza quantificata da rischi valutati può essere difesa riga per riga, mentre la riserva di gestione trattenuta fuori dall'autorità di progetto impedisce razzie silenziose. La riga dei costi operativi previene la trappola classica del giorno di apertura in cui un edificio finanziato manca tecnici finanziati. Sovrapporre la tempistica di spesa alla scadenza della sovvenzione converte un calendario finanziario in un vincolo di consegna che il team può gestire.

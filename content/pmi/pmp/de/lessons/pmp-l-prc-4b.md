@@ -65,12 +65,12 @@ Optimieren Sie die Senderressourcen für Störungsausfall und Archivkündigung u
 6. Protokollieren Sie geänderte Zuteilungen, Verantwortliche und Prüfdaten und informieren Sie die Aufsichtsbehörde früh bei Terminänderungen.
 
 ```text
-reoptimisation record (extract, week 17)
-lead engineer: incident cover weeks 17 to 19, protected commissioning week 20
-snagging: resequenced to weeks 20 to 22 inside float, owner studio lead
-archive throughput: rebaselined from 800 to 520 items per week on survey evidence
-archivist shortfall options: premium contract, retiree consultancy, resequence with regulator notice
-governance decision due: week 18, options paper issued
+Neuoptimierungsprotokoll (Auszug, Woche 17)
+Leitender Ingenieur: Incident-Vertretung in Wochen 17 bis 19, Inbetriebnahme in Woche 20 geschützt
+Mängelbeseitigung: auf Wochen 20 bis 22 neu sequenziert, innerhalb des Puffers, Owner Studioleitung
+Archivdurchsatz: anhand der Erhebung von 800 auf 520 Einheiten pro Woche neu baselined
+Optionen bei Archivkräftemangel: Premiumvertrag, Beratung durch Ruheständler, Neuplanung mit Aufsichtsmitteilung
+Governance-Entscheidung fällig: Woche 18, Optionenpapier ausgegeben
 ```
 
 Der Eintrag zeigt Optimierung als belegte Neuplanung statt Durchhalteparolen. Der Durchsatz sinkt auf den gemessenen Wert, wodurch die folgende Meilensteindiskussion ehrlich wird. Pairing und geschützte Zeitfenster vervielfachen knappe Kapazität. Die Optionsvorlage bringt die Kündigungsfolge vor die Governance, solange noch drei tragfähige Wege offen sind.

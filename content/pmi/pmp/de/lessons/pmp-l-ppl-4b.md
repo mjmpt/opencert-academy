@@ -65,12 +65,12 @@ Führen Sie das Hochwasserprogramm vor dem Förder-Gate von umstrittenen Optione
 6. Analysieren Sie Macht und Bedarf am Gate neu und dokumentieren Sie Planänderungen mit Verantwortlichen und Daten.
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+Abstimmungstabelle (Auszug, Finanzierungsgate)
+Option A Deich: Hochwasserziel erreicht, Habitatvorgabe verfehlt, Kosten hoch
+Option B günstigere Mauer: Hochwasserziel für 2 Hofgruppen verfehlt, Kosten niedrig
+Option C verschobene Trasse: Hochwasserziel erreicht, Habitatwirkung gemindert, Kosten mittel
+Versprechen eingehalten: Entschädigungsfragen fristgerecht beantwortet, zweimal
+Als Nächstes: Sponsorentscheidung zum Zielkonflikt bei Option C, Tag 10
 ```
 
 Die Tabelle zwingt eine einzige gemeinsame Datenbasis in drei Räume, sodass alle Gruppen über dieselben Fakten verhandeln. Option C entsteht nicht durch Überredungslautstärke, sondern aus Kriterien, denen jede Gruppe bereits zustimmte. Die Zeile zu eingehaltenen Zusagen erinnert den Sponsor daran, warum Landwirte und Versorger noch mitarbeiten.

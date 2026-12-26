@@ -65,12 +65,12 @@ Esaminare l'ambiente dell'operatore di traghetti e riprioritizzare su evidenze i
 6. Inoltrare le modifiche approvate del backlog tramite controllo delle modifiche e aggiornare le previsioni dei benefici.
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+indagine ambiente e reprioritizzazione (estratto)
+regolamento: regola emissioni porto, anticipo 18 mesi, accelerare rotte portuali
+supply: celle batteria scarse, refit fase iniziale sulle rotte più corte, pacchi più piccoli
+mercato: calo diesel indebolisce il business case del risparmio sulle rotte lontane
+concorrenza: sussidio ibrido rivale, soluzione ibrida provvisoria mantenuta per la rotta 5
+backlog v9: prima le rotte portuali da 1 a 3, funzionalità di comfort rinviate alla fase 2, ammodernamento della rotta 6 annullato
 ```
 
 La riorganizzazione mostra le evidenze ambientali che governano l'ordine del backlog al posto delle originarie preferenze di comfort. La normativa ottiene la priorità perché le scadenze di conformità prevalgono sulle dotazioni aggiuntive, mentre la scarsità di batterie guida lo scaglionamento per lunghezza di rotta. Il refitting annullato viene registrato come decisione ambientale supportata da evidenza sui sussidi, proteggendo il team da accuse di deriva. Le conseguenze tracciate tramite controllo delle modifiche trasformano l'indagine in una sequenza finanziata anziché in un commento strategico.

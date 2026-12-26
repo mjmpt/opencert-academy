@@ -69,12 +69,12 @@ Richten Sie die Governance des Eisenbahnsignalprogramms ein: Struktur, Regeln, B
 6. Führen Sie den ersten Vorstandszyklus unter der neuen Struktur durch und protokollieren Sie Entscheidungen auf der richtigen Ebene.
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+Governance-Paket (Auszug)
+Vorstandsentscheidungen: Baselines, Gates, Budgetabweichung über 2 Prozent, Annahme der Sicherheitsnachweise
+Regionale Delegation: Reihenfolge und lokale Ressourcen innerhalb der Baseline
+Berichtswesen: ein Paket, Regionen als Anlagen, Entscheidungsseite zuerst
+Erfolgskennzahlen: Gate-Nachweise vollständig, Meilensteine eingehalten, Kostenabweichung, durchgerutschte Fehler
+Eskalation: bei Schwellenwertüberschreitung innerhalb von 5 Arbeitstagen von der Region an das Programm
 ```
 
 Die Struktur beendet vier unvereinbare Berichtsdialekte, indem sie ein einziges Paket zur Vorstandssprache und regionale Details zum Anhang macht. Delegationsgrenzen schützen die regionale Umsetzungsgeschwindigkeit bei Reihenfolgeentscheidungen, während Basislinien und Sicherheitsabnahmen auf Programmebene bleiben, wo die regulatorische Verantwortung liegt. Auf Vorstandsebene definierte Erfolgskennzahlen verhindern, dass eine Region lokal durch reduzierte Nachweise glänzt, weil die Vollständigkeit der Gate-Nachweise überall identisch gemessen wird. Die Fünftagesregel für Eskalationen gibt entstehenden regionalen Problemen einen datierten Weg nach oben.

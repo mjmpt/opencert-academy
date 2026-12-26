@@ -65,12 +65,12 @@ Beobachten Sie das Umfeld des Fährbetreibers und priorisieren Sie das Umrüstun
 6. Steuern Sie genehmigte Backlog-Änderungen über die Änderungssteuerung ein und aktualisieren Sie Nutzenprognosen.
 
 ```text
-environment survey and reprioritisation (extract)
-regulation: harbour emissions rule, 18 months lead, harbour routes accelerate
-supply: battery cells short, phase refits shortest routes first, smaller packs
-market: diesel plunge weakens distant route savings case
-competition: rival hybrid subsidy, interim hybrid retained for route 5
-backlog v9: harbour 1 to 3 first, comfort features to phase 2, route 6 refit cancelled
+Umfelderhebung und Neugewichtung (Auszug)
+Regulierung: Emissionsvorgabe für den Hafen, Vorlauf 18 Monate, Hafenrouten beschleunigen
+Lieferung: Batteriezellen knapp, kürzeste Routen zuerst umrüsten, kleinere Pakete
+Markt: sinkender Dieselpreis schwächt den Einsparungsfall für entfernte Routen
+Wettbewerb: Hybridförderung des Konkurrenten, Hybrid für Route 5 vorläufig beibehalten
+Backlog v9: Hafen 1 bis 3 zuerst, Komfortfunktionen in Phase 2, Umrüstung von Route 6 gestrichen
 ```
 
 Die Umstellung zeigt, wie Umfeldnachweise die Backlog-Reihenfolge statt alter Komfortwünsche bestimmen. Regulierung gewinnt Vorrang, weil Compliance-Fristen vor Ausstattung gehen, während Batterieknappheit die Stufung nach Streckenlänge formt. Die gestrichene Umrüstung wird als Umfeldentscheidung mit Subventionsnachweis dokumentiert und schützt das Team vor Driftvorwürfen. Nachverfolgte Folgen über die Änderungssteuerung verwandeln die Beobachtung in eine finanzierte Reihenfolge.

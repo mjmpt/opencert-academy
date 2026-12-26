@@ -1,14 +1,30 @@
 ---
 id: itil-l-3.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.2]
 lang: ja
 title: "発見と設計の活動"
 summary: "需要の発見と、アウトカムに適合するプロダクトとサービスの設計を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 市議会は、住民が日常的なライセンスのために6つのウェブサイト、メール受信箱、電話待ち列を使っている後、単一の許可ポータルを望んでいます。開発業者は数日以内に構築価格を見積もりしますが、ビジネスチームは法的ルールが許可タイプによって異なり、現場職員は選挙後に需要の急増を予想すると警告しています。スポンサーは、調達前に発見と設計が何を決着させなければならないかを尋ねています。そのため議会は、最初に直面する法定期限を壊す、洗練されたフォームシステムを買うことはなくなります。
+:::
 
 ## 知っておくべきこと
 
@@ -56,11 +72,12 @@ summary: "需要の発見と、アウトカムに適合するプロダクトと�
 6. スポンサーのために、指標、所有者、未解決リスクを備えた設計決定レコードを公開します。
 
 ```text
-discovery evidence: volumes, failures, legal duties, workarounds
-design scope: outcomes, inclusions, exclusions
-constraints: statute, accessibility, staffing, suppliers
-prototype: two hardest permit journeys
-decision record: measures, owners, risks
+調達前Discover & Designの決定記録:
+- discovery証拠: 12か月の許可件数、失敗原因、選挙後のピークプロファイル
+- 証拠の確度: 法定期限は高 (Legal確認済み)、online移行率は中
+- design範囲: 建築、イベント、駐車許可を含む。文化財 appealは対象外 (phase 2)
+- prototypeの証明: 最も難しい許可フロー2件を住民、職員、screen reader利用者とテスト
+- Acquireへのgate: 指名責任者、運用モデル、accessibility合格、未解決リスクを記録
 ```
 
 このスプリントは、見積もり先行の習慣を逆転させます。調達は次に、推測ではなく定義された提供物の価格を付けます。現場の回避策は設計の投入となり、移行中にそれらを再発見することから構築を守ります。スポンサーは、各主張が観察された需要または責務にたどれるとき、自信をもって発見知見に資金を付けることができます。
@@ -71,20 +88,24 @@ decision record: measures, owners, risks
 | 設計 | 提供物の形と境界 | 構築中の範囲拡大 |
 | プロトタイプ | テスト済みの難しいジャーニー | 法定期限の驚き |
 
-## よくある落とし穴
+:::predict vendorが20%割引を提示し、職員のshadowingや法定期限確認前の金曜に固定scope契約を求めます。なぜsponsorは調達を止めるべきですか？
+DiscoveryとDesign前の見積と契約は、未検証の問題に価格を固定します。法定clock、accessibility要件、繁忙週の職員制約がbuild途中で見つかり、高額change orderや初日からcomplianceに失敗するportalにつながります。
+:::
 
+:::warning よくある落とし穴
 - **発見より前に構築を見積もること。** 間違った問題に対する正確な価格も、依然として浪費です。
 - **画面だけを設計すること。** 役割、法律、データ、パートナーは、インターフェースと同じくらい成功を決めます。
 - **調達後に相談すること。** 遅い関与は決定を改善するのではなく、決定を告知します。
 - **回避策を無視すること。** 職員の近道は、設計が尊重しなければならない実際の制約を符号化していることがよくあります。
 - **除外事項を省くこと。** 境界のない範囲は、紛争のある構築労力とタイムラインを保証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 発見の質問では、ソリューション選択の前に需要証拠を配置します。
 - 設計を、アウトカム、制約、境界、運用モデルと共に判断します。
 - 影響を受ける役割を早期に関与させ、反対意見をレコードに保持します。
 - 調達資金を投入する前に、プロトタイプを難しいジャーニーに使います。
+:::
 
 ## まとめ
 

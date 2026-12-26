@@ -65,11 +65,12 @@ Erstellen Sie die gemeinsame Visionsaufzeichnung für die Klinik-Terminplanung u
 6. Protokollieren Sie die Entscheidung zum Vorschlag gegen die Vision, damit der Filter öffentlich sichtbar wirkt.
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+Vision: Patientinnen und Patienten erhalten in jeder Klinik schneller einen passenden Termin
+Kennzahl: unbesetzte Termine um 50 Prozent senken, Zielzeitraum 6 Monate
+Owner: Projektleitung, Prüfung bei jeder Lenkungsausschusssitzung
+Test des Vorschlags: Self-Service-Buchung für Personen, die telefonisch Schwierigkeiten haben
+Entscheidungsregel: nur genehmigen, wenn sich die Termin-Kennzahl verbessert
+
 ```
 
 Vergleichen Sie bei jeder Lenkungssitzung die Kennzahl für leere Zeitfenster mit derselben Basislinie und berichten Sie sie über alle neun Kliniken hinweg, nicht nur als Gesamtwert. Eine regionale Verbesserung kann eine Klinik verdecken, in der sich der Zugang verschlechterte; die Verantwortung sollte daher sowohl Gesamtwert als auch Klinikebene zeigen, bevor Self-Service skaliert wird. Der Vorschlag ist nicht schon erfolgreich, weil die Funktion ausgeliefert wurde oder Buchungen online liefen. Das Entscheidungsprotokoll hält fest, ob sich die vereinbarte Kennzahl bewegte, welche Patientengruppen profitierten und welche Barrierefreiheits- oder Telefonnachweise noch offen sind.

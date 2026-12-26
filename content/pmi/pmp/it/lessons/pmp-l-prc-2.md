@@ -63,12 +63,12 @@ Definisca l'ambito della cartella clinica, ne verifichi il confine con gli stake
 6. Riesamini le prime tre richieste di aggiunta rispetto alla baseline e registri gli esiti nel registro di ambito.
 
 ```text
-scope baseline v1 (extract)
-included: registration, scheduling, clinic notes, 2 named interfaces
- excluded: waiting room displays, billing prompts, referral letters, text reminders
-assumptions: clinic workstations ready, network capacity per survey dated March
-acceptance: sponsor, 4 clinic leads, supplier, dated week 7
-borderline test: 10 items classified, 3 moved from assumed included to excluded
+scope baseline v1 (estratto)
+incluso: registrazione, pianificazione, note cliniche, 2 interfacce nominate
+escluso: display sala attesa, prompt billing, lettere referral, promemoria SMS
+assunzioni: workstation cliniche pronte, capacità rete secondo survey datata marzo
+accettazione: sponsor, 4 clinic lead, supplier, datazione settimana 7
+test borderline: 10 elementi classificati, 3 spostati da assunto incluso a escluso
 ```
 
 La baseline trasforma l'argomento del mese nove in una consultazione della settimana sette. La lista delle esclusioni è il nucleo protettivo: ciascuna aggiunta popolare fu nominata e esclusa per prezzo in anticipo, così le richieste ora entrano come modifiche oneste con opzioni. Il conteggio della verifica di confine mostra che l'accordo fu verificato su elementi concreti invece che assunto da una presentazione. L'accettazione registrata da tre tipi di detentori di diritti decisionali rende applicabile la baseline.

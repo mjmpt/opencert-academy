@@ -65,11 +65,11 @@ Chiudere le lacune di comunicazione e documentazione nel controllo delle modific
 6. Verificare trimestralmente le modifiche chiuse end-to-end, includendo la ricerca di ambito ombra non registrato.
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+bollettino change (estratto, settimana 34)
+CR-014 reporting esami con scope ridotto: approvato, delivery settimana 37, training v3 distribuito
+CR-016 caricamento storico timetable: candidato rinviato alla phase 2, review al mese 2
+CR-017 elemento promesso nel corridoio: nessun record trovato, il manager lo ha reinserito nel log
+audit di chiusura: 2 change erano in ritardo rispetto al training, applicata correzione checklist
 ```
 
 Il bollettino rende lo stato reperibile più rapidamente della voce di corridoio, che è il test operativo della comunicazione. La promessa di corridoio viene nominata e ricondotta alla governance senza drammi, insegnando al team dove risiede l'ambito. La verifica formativa entra nella checklist di chiusura dopo che l'audit ne ha rilevato il ritardo, dimostrando che il sistema di controllo si migliora da solo. Ogni modifica approvata arriva ora costruita, documentata e insegnata, che è l'unica forma percepita dagli utenti.

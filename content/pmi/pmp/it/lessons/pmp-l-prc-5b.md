@@ -63,12 +63,12 @@ Gestisca il fornitore di trasporto durante il primo trimestre diseguale e negozi
 6. Registri piani di rimedio con date di riaudit e alimenti la cronologia delle prestazioni nelle decisioni future di sourcing.
 
 ```text
-supplier performance record (extract, quarter 1)
-response: weekday 94 percent in target, weekend evenings 71 percent, credits applied
-cleaning: 7 sites pass, 2 sites fail repeat audit, remedial plan day 30
-negotiation outcome: discharge ready notification protocol, midday service trimmed to fund weekend premium
-verification: sampled 120 trips, objective met at 7 of 9 sites
-next gate: re audit failed sites, contract review month 6
+record prestazioni supplier (estratto, trimestre 1)
+risposta: giorni feriali 94 percento entro target, sere weekend 71 percento, credit applicati
+pulizia: 7 siti superano, 2 siti falliscono audit ripetuto, piano correttivo giorno 30
+esito negoziazione: protocollo notifica dimissione pronta, servizio di mezzogiorno ridotto per finanziare premium weekend
+verifica: campione 120 viaggi, obiettivo raggiunto in 7 dei 9 siti
+prossimo gate: re-audit siti falliti, contract review mese 6
 ```
 
 Il record segmenta le prestazioni così che il fallimento weekend non possa nascondersi dentro le medie infrasettimanali. I crediti applicati come scritto dimostrano che l'accordo ha denti senza eseguire escalation al conflitto. La negoziazione scambia interessi invece di posizioni incuneate: l'operatore guadagna finanziamento weekend, il comitato guadagna copertura ed entrambi correggono l'interfaccia di dimissione che ha causato parte del modello di violazione. La verifica con viaggi campionati mantiene il giudizio del comitato ancorato agli esiti in ciascun sito.

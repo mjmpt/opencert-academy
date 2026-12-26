@@ -63,12 +63,12 @@ Pianifichi la qualità per la dashboard per requisiti stakeholder, selezione pro
 6. Riemetta agli ospedali con prove di gate collegate alla versione release per accettazione.
 
 ```text
-quality plan gate evidence (extract)
-flag convention: design review signed, 2 colour faults fixed before build
-audit trail: reconstruction test 40 of 40 amendments traced, evidence linked release 2.1
-calibration: gate record per instrument, release blocked until complete
-turnaround: control chart by hour, variance traced to night shift staffing
-acceptance: hospitals accept release with evidence pack
+evidenze gate quality plan (estratto)
+convenzione flag: design review firmata, 2 difetti colore corretti prima del build
+audit trail: test ricostruzione 40 su 40 modifiche tracciate, evidenza collegata a release 2.1
+calibrazione: record gate per strumento, release bloccata fino al completamento
+turnaround: control chart per ora, varianza ricondotta al personale turno notte
+accettazione: ospedali accettano la release con evidence pack
 ```
 
 Le prove di gate mostrano qualità eseguita durante la costruzione invece che asserita dopo. La review dei flag ha catturato la convenzione colore in fase di progettazione, dove la correzione è costata ore invece di un rifiuto ospedaliero. Il collaudo di ricostruzione dimostra il requisito di audit con un conteggio, non un'opinione. Collegare le prove alla release 2.1 permette che dopo una query ospedaliera sia data risposta rispetto alla build esatta che ha prodotto il risultato contestato.

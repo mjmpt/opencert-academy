@@ -65,12 +65,12 @@ Identifizieren Sie die Wertkomponenten der Spendenplattform und erstellen Sie di
 6. Setzen Sie eine monatliche Neupriorisierung anhand von Conversion-, Vertrauens- und Abstimmungsdaten fest.
 
 ```text
-value components (extract)
-trust restored: fraud loss rate and chargeback count, owner finance lead
-conversion recovered: checkout completion percent, owner product lead
-recurring giving: new monthly donors per month, owner fundraising lead
-priority 1: fraud fixes, trust value high, unblocks appeal
-priority 2: checkout speed slice, conversion proof in 3 weeks
+Wertkomponenten (Auszug)
+Vertrauen wiederhergestellt: Betrugsverlustrate und Chargeback-Anzahl, Owner Finanzleitung
+Conversion wiederhergestellt: Abschlussrate des Checkouts, Owner Produktleitung
+Wiederkehrende Spenden: neue monatliche Spender pro Monat, Owner Fundraising-Leitung
+Priorität 1: Betrugsbehebung, hoher Vertrauenswert, ermöglicht die Kampagne
+Priorität 2: Checkout-Beschleunigungsscheibe, Conversion-Nachweis in 3 Wochen
 ```
 
 Die Reihenfolge für den Vorstand ruht nun auf verantworteten Ergebnissen statt auf Präsentationsvorlieben. Betrugskorrektur führt, weil wiederhergestelltes Vertrauen jede spätere Spende der Kampagne schützt. Der Checkout-Schnitt ist so bemessen, dass er binnen drei Wochen Conversion-Bewegung beweist, bevor größere Mittel in Dauerspenden fließen.

@@ -67,21 +67,21 @@ Analizzi la variazione di programmazione del terminale alla settimana trenta e p
 6. Registri il recupero scelto, aggiorni settimanalmente le previsioni e mantenga intatto il record di varianza baseline.
 
 ```text
-critical path check (worked extract)
-status date: end of week 30; approved commissioning gate: week 48
-calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
-crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
-quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
-erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
-commissioning: 2 weeks; current controlling finish week 46
-baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
-baseline gate margin: 48 - 44 = 4 weeks = 20 working days
-current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
-additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
-shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
-berth path: baseline week 42 + 3 working days = week 42.6 forecast
-berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
-berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
+verifica critical path (estratto di calcolo)
+data stato: fine settimana 30; commissioning gate approvato: settimana 48
+calendario: 5 giorni lavorativi/settimana; link finish-to-start; nessun lead/lag; nessun resource leveling
+fabbricazione gru: fine settimana 30; spedizione: 6 settimane, fine settimana 36
+rinforzo/readiness quay: baseline fine settimana 36; previsione corrente settimana 38, 2 settimane in ritardo
+montaggio attende spedizione e readiness quay; 6 settimane dalla settimana 38 alla settimana 44
+commissioning: 2 settimane; fine controlling corrente settimana 46
+percorso controlling baseline: 30 + max(6 spedizione, 6 readiness quay) + 6 montaggio + 2 commissioning = 44 settimane
+margine gate baseline: 48 - 44 = 4 settimane = 20 giorni lavorativi
+margine gate corrente: 48 - 46 = 2 settimane = 10 giorni lavorativi; il ritardo esistente ha consumato 10 dei 20 giorni
+altri 10 giorni lavorativi portano alla settimana 48; ogni ritardo ulteriore viola il gate senza recovery/change
+float relativo ramo spedizione: settimana 38 - settimana 36 = 2 settimane = 10 giorni lavorativi
+percorso berth: baseline settimana 42 + 3 giorni lavorativi = previsione settimana 42.6
+float gate berth: 48 - 42.6 = 5.4 settimane = 27 giorni lavorativi
+float berth relativo: 46 - 42.6 = 3.4 settimane = 17 giorni lavorativi
 ```
 
 Il calcolo mostra che il ritardo banchina consuma metà del margine originale del gate lasciando intatta la milestone esterna della settimana 48. Spedizione e prontezza banchina sono predecessori paralleli, quindi la differenza di due settimane tra le loro previsioni di fine correnti è float relativo alla rete sulla spedizione. Il percorso banchina ha 27 giorni lavorativi al gate e 17 giorni lavorativi rispetto alla fine corrente della settimana 46. Questi valori consentono al comitato operativo di testare quale ritardo diventerebbe controllante dopo. Qualunque proposta di recupero necessita comunque di una review di risorse e qualità prima dell'impegno.

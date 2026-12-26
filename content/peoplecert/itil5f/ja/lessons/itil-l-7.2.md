@@ -1,14 +1,30 @@
 ---
 id: itil-l-7.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-7.2]
 lang: ja
 title: "PRINCE2とプロジェクトマネジメントと共にあるITIL"
 summary: "プロジェクトマネジメントがITILで重要な理由と、PRINCE2がプロダクトとサービスのライフサイクルをどう補完するか説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["works alongside frameworks such as PRINCE2", "governance, project management, and delivery frameworks", "What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 議会が、固定範囲とローンチ時のステージゲートを備えた9か月プロジェクトとして、ケース管理アップグレードに資金を提供しています。ローンチの3か月後、サービスチームは、新しいワークフローが人員配置ローテーションと衝突し、予算バランスのためにトレーニングが省かれ、便益ケースが誰も測らない効率を前提としていたことを発見します。プロジェクトは産出を期日に届けました。サービスはアウトカムを決して得ませんでした。その後のレビューは、プロジェクトの規律とサービスマネジメントを1つのライフサイクルに置きます。プロジェクトはサービスを創出するか、変更し、サービスマネジメントはその変更が価値を届けたかどうかを証明します。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,12 @@ PRINCE2用語を、その仕事に照らして照合します。許容差が例�
 6. 継続的改善を通じて、運用上の教訓を次のプロジェクト要綱に供給します。
 
 ```text
-business case: service outcomes and measures
-stage gate evidence: readiness, training, support
-tolerances: cost, time, scope, quality bounds
-closing: products and risks to service owner
-benefits review: baseline versus live outcomes
+統合PRINCE2 + ITIL governance接続点 (Case Management upgrade):
+- business case: 現行case cycle timeとcostをbaseline化し、project caseをlive service outcomeに結び付ける
+- stage gate: training、support runbook、shift rota適合を必須gate成果物にする
+- tolerance: cost/time/scopeの閾値に達する前に例外をescalateし、operabilityを削らない
+- project closure: service、未解決risk register、Benefits Review PlanをService Ownerへ正式handover
+- post-closure: 90日と180日にbaseline対比でbenefitをレビューし、学びをContinual Improvementへ送る
 ```
 
 試験のパターンは継ぎ目作業です。PRINCE2は、段階、許容差、説明責任のある役割で境界付きプロジェクト取り組みを制御します。ITILは、変更されたサービスが、所有権、指標、改善を備えたマネージドライフサイクルに着地することを保証します。ローンチで止まる回答は、そのペアリングの要点を見落とします。価値は、運用が変更を実施し、便益証拠がケースを確認するときにのみ現れるためです。
@@ -65,20 +82,24 @@ benefits review: baseline versus live outcomes
 | 変更の提供 | 段階計画と例外制御 | 設計、構築、移行活動 |
 | 価値の証明 | クロージングレポートと教訓 | 運用し、アウトカムを測り、継続的に改善する |
 
-## よくある落とし穴
+:::predict PRINCE2 projectはHR payroll platformを2週間早く、予算5%未満で納品しましたが、日程優先でService Desk訓練とrollback testを延期しました。project closeでvalue実現を宣言できますか？
+いいえ。期限と予算内のsoftware outputはproject成果の証拠にすぎません。Service Ownerが運用準備を受け入れ、post-launch benefits reviewでlive outcomeを開始baselineと比較するまではvalue未実現です。operabilityを削れば日常operationへriskを移します。
+:::
 
+:::warning よくある落とし穴
 - **ローンチ時に勝利を宣言すること。** 引き渡し準備と便益が、本当の成功を決めます。
 - **移り変わるサービスニーズを伴う固定範囲。** 段階証拠は産出だけでなく、アウトカムを検証しなければなりません。
 - **運用準備を省くこと。** トレーニング、サポート、ランブックもプロジェクト産出です。
 - **ベースラインを失うこと。** 便益レビューには、開始時に記録された変更前指標が必要です。
 - **プロジェクトガバナンスとサービスガバナンスを別々に運用すること。** 1つの投資論理が、構築と運用を対象とします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プロジェクトマネジメントがITILライフサイクル作業内部でなぜ必要か説明します。
 - 段階、許容差、役割、例外処理を通じたPRINCE2制御を表します。
 - 物語を終了の先まで完成させます。サービス所有への引き渡しと便益レビューです。
 - プロジェクトガバナンスを、サービスアウトカムと継続的改善の教訓に結び付けます。
+:::
 
 ## まとめ
 

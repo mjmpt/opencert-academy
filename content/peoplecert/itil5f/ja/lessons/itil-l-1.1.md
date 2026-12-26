@@ -1,14 +1,30 @@
 ---
 id: itil-l-1.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.1]
 lang: ja
 title: "プロダクトとサービスのマネジメントの概念"
 summary: "プロダクト、サービス、プロダクトとサービスのマネジメントを、運用上の平易な言葉で定義します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 サービスデスクマネージャーがあるレビューを開きました。3つのチームが同じプラットフォームを、それぞれ異なる言い方で説明しています。アプリケーションを構築してリリースしているチームはプロダクトと呼び、ユーザーが毎日それに依存しているためサポートチームはサービスと呼んでいます。財務部門は、ライセンス費用がプロダクトとして記録されているのに、人件費がサービスとして記録されている理由を尋ねています。マネージャーは、作られたもの、経験される価値、そして両方を時間の経過とともに有用に保つマネジメントの仕事を分ける、共有できる一組の定義を求めています。ただし、議論のたびに新たな承認チェーンを追加することは避けなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -32,6 +48,146 @@ summary: "プロダクト、サービス、プロダクトとサービスのマ�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。プロダクトとサービスのレビューに関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな学習図
+
+```oca-walkthrough
+{
+  "id": "itil-l-1-1-lifecycle",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Lifecycle",
+  "title": "給与サービスのvalue lifecycleをたどる",
+  "caption": "計画、構築、運用、評価をつなぎ、各段階の責任を見えるようにします。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "nodes": [
+    {
+      "id": "plan",
+      "role": "計画",
+      "label": "ownerと予算を決定"
+    },
+    {
+      "id": "build",
+      "role": "構築",
+      "label": "applicationをrelease"
+    },
+    {
+      "id": "run",
+      "role": "運用",
+      "label": "supportを継続"
+    },
+    {
+      "id": "eval",
+      "role": "評価",
+      "label": "四半期レビュー"
+    }
+  ],
+  "edges": [
+    {
+      "from": "plan",
+      "to": "build",
+      "label": "計画から構築"
+    },
+    {
+      "from": "build",
+      "to": "run",
+      "label": "構築から運用"
+    },
+    {
+      "from": "run",
+      "to": "eval",
+      "label": "運用から評価"
+    }
+  ],
+  "steps": [
+    {
+      "label": "ownerと予算を確定",
+      "note": "責任者と費用を先に定めます。",
+      "badge": "曖昧な責任は遅延を招きます。",
+      "activeNodes": [
+        "plan"
+      ],
+      "states": {
+        "plan": "ownerと予算を決定"
+      }
+    },
+    {
+      "label": "applicationをreleaseしsupportを開始",
+      "note": "release後のsupport体制を確認します。",
+      "badge": "運用準備もreleaseの一部です。",
+      "activeNodes": [
+        "build",
+        "run"
+      ],
+      "activeEdge": "build->run",
+      "states": {
+        "build": "applicationをrelease",
+        "run": "supportを継続"
+      }
+    },
+    {
+      "label": "四半期ごとに結果を評価",
+      "note": "給与の正確さとservice結果を確認します。",
+      "badge": "改善点を次のcycleへ戻します。",
+      "activeNodes": [
+        "run",
+        "eval"
+      ],
+      "activeEdge": "run->eval",
+      "states": {
+        "eval": "四半期レビュー"
+      }
+    }
+  ]
+}
+```
+
+```oca-lab
+{
+  "id": "itil-l-1-1-branch",
+  "type": "branch",
+  "title": "給与サービスのlifecycle判断",
+  "prompt": "value lifecycleの段階に沿って、続けて2つの運用判断を行います。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "start": "n1",
+  "nodes": {
+    "n1": {
+      "prompt": "給与platformのownerと予算が未定です。最初に何を決めますか？",
+      "choices": [
+        {
+          "label": "service ownerとbudgetを記録し、計画を確定してから構築へ進む",
+          "outcome": "責任と資源を確定",
+          "verdict": "best",
+          "next": "n2",
+          "explain": "ownerとbudgetが決まれば、次の段階と責任が明確になります。"
+        },
+        {
+          "label": "すぐ構築を始め、ownerとbudgetはrelease後に決める",
+          "outcome": "責任不在のまま着手",
+          "verdict": "avoid",
+          "explain": "未確定の責任と資源は、運用段階で遅延とriskを生みます。"
+        }
+      ]
+    },
+    "n2": {
+      "prompt": "applicationをreleaseしました。次のlifecycle判断は何ですか？",
+      "choices": [
+        {
+          "label": "releaseだけで成功とし、supportとreviewを終了する",
+          "outcome": "lifecycleを途中で切る",
+          "verdict": "avoid",
+          "explain": "release後もsupport、outcome測定、改善の責任が続きます。"
+        },
+        {
+          "label": "supportを運用し、四半期のoutcome reviewでvalueを評価する",
+          "outcome": "lifecycle責任を継続",
+          "verdict": "best",
+          "explain": "運用と評価を続けることで、valueを検証し改善へつなげます。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 実践での進め方
 
 このレビューを短いチケット演習として進めます。マネージャーは財務とサポートの両方が使える1ページを作成しなければならず、したがってすべての文には明確な主語と検証可能な主張が必要です。
@@ -44,12 +200,13 @@ summary: "プロダクト、サービス、プロダクトとサービスのマ�
 6. 最後に、そのページを現在のチケットにリンクし、次のレビュアーが意見ではなく証拠を読むようにします。
 
 ```text
-offering: payroll platform
-product: application, hosting tenant, reports
-service: pay run support, access help, incident recovery
-outcome: staff paid correctly on payday
-owner: service owner
-next review: end of quarter
+提供物: 給与プラットフォーム
+プロダクト: 給与アプリケーション、レポートモジュール、ホスティングテナント
+サービス: 給与実行サポート、アクセス管理、インシデント復旧
+アウトカム: 給与日に従業員へ正確に支払いが行われる
+リソース: サポート当番0.5 FTE、vendorライセンス料、HRフィード品質
+意思決定責任者: 給与サービスオーナー
+次回ライフサイクルレビュー: 四半期末
 ```
 
 このメモは、レビューでぼやけていた層を分けます。財務はプロダクトコストとサービスコストを異なる行で見ることができます。サポートは、自分のローテーションがどのアウトカムを守っているかを見ることができます。所有者の行は、人気のあるプロダクトを、人気だけが価値を証明するかのように扱う習慣を終わらせます。レビュアーは、コストやリスクが決定を変えるほど動いたかどうかを尋ねることができるようになります。
@@ -61,20 +218,24 @@ next review: end of quarter
 | アウトカム | 給料日の正確な支払い | 失敗した場合にユーザーが気づく価値は何か |
 | リソース | 専門家の時間、サプライヤー料金 | 引き渡しを制限する不足した投入は何か |
 
-## よくある落とし穴
+:::predict 日次10,000件のloginとuptime 99.95%がありますが、請求error回避に手作業が必要です。高uptimeはserviceの高いvalueを証明しますか？
+いいえ。uptimeはproductの技術outputを測り、login件数も必須利用を示すだけかもしれません。consumerが望むoutcomeを許容可能なcost、risk、experienceで得られるかがvalueを決めます。
+:::
 
+:::warning よくある落とし穴
 - **プロダクトをサービスと呼ぶこと。** アプリケーションが存在してもサービスが失敗することはあるため、各層をそれぞれの証拠で判断します。
 - **ローンチ時にだけ価値を判断すること。** コスト、リスク、経験はリリース後も動き続け、初期の決定を覆すことがあります。
 - **リソースを無視すること。** 人、金銭、サプライヤー容量が指名されていない計画は、マネジメントレコードではなく希望です。
 - **人気を価値として扱うこと。** 多くの利用は、良好なアウトカムではなく、依存、習慣、あるいは代替手段の欠如を示すことがあります。
 - **所有者をあいまいにすること。** 関心を共有することは問題ありませんが、継続または廃止の決定を担う指名された1人の所有者が必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 定義に関する質問では、選択肢を選ぶ前にプロダクト、サービス、アウトカム、リソースを分けます。
 - マネジメントの仕事を表す選択肢については、創出から廃止までの全期間を探します。
 - シナリオが時間を通じた価値を尋ねているのに、ローンチ、購入、人気で止まる回答は退けます。
 - 計画がコスト不要に見えるときは、所有者と不足したリソースを名指す選択肢を選びます。
+:::
 
 ## まとめ
 

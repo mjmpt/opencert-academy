@@ -65,12 +65,12 @@ Sichern Sie das Sturmsaisonwissen der beiden ausscheidenden Fachkräfte vor dem 
 6. Erfassen Sie verbleibende Lücken als verfolgtes Risiko mit vereinbarten Rückrufterminen.
 
 ```text
-critical knowledge log (extract)
-storm pump sequencing: consequence flooding, holders 2, retirement day 35
-fallback on telemetry loss: consequence service loss, drill passed by 3 successors
-oldest section valve quirks: consequence unsafe operation, partially explored
-mitigation: call back sessions booked, paired shifts through storm season
-glossary: 84 terms confirmed by both operators
+Protokoll kritischen Wissens (Auszug)
+Reihenfolge der Sturmflutpumpen: Folge Überschwemmung, Wissensinhaber 2, Ruhestand Tag 35
+Fallback bei Telemetrieverlust: Folge Serviceausfall, Übung von 3 Nachfolgern bestanden
+Eigenheiten der Ventile im ältesten Abschnitt: Folge unsicherer Betrieb, teilweise untersucht
+Maßnahme: Rückruftermine gebucht, Doppelschichten durch die Sturmsaison
+Glossar: 84 Begriffe von beiden Bedienkräften bestätigt
 ```
 
 Das Protokoll lenkt die Kraft nach Folgen, sodass Hochwasserschutzwissen zuerst und am strengsten getestet wird. Das Übungsergebnis zählt mehr als Seitenzahlen: Nachfolgende führten den Ablauf selbstständig im echten System aus. Die nur teilweise geklärte Ventilbesonderheit bleibt sichtbar als Risiko statt hinter einer abgeschlossenen Übergabe zu verschwinden.

@@ -65,13 +65,13 @@ Bauen Sie Risikoidentifikation, Analyse, Maßnahmen und Pflegerhythmus für den 
 6. Setzen Sie monatliche und ereignisgesteuerte Registerprüfungen fest und schließen Sie überholte oder eingetretene Einträge.
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+Risikoregisterauszug (neu erstellt, Monat 9)
+R-03 Ausfall des Stahllieferanten: 30 Prozent × 200000 = EMV 60000, Gegenmaßnahme: Zweitquelle
+R-07 Entwässerungsverzug: 20 Prozent × 50000 = EMV 10000, Gegenmaßnahme: Sequenzierung
+Bepreiste EMV gesamt: 70000, Grundlage für Reservegespräch
+R-11 Sturmflutstände angepasst: Auswirkung hoch, Designprüfung vor der Fertigung
+R-14 politische Risiken bei der Sperrgenehmigung: Übertragung durch Ratsvereinbarung, Sponsor ist Owner
+Prüfrhythmus: monatlich im Programm, anlassbezogen bei Lieferantenmeldungen
 ```
 
 Das neu aufgebaute Register beziffert, was der Vorstand absichern muss, und ordnet, woran das Team zuerst arbeiten sollte. Der Erwartungswert verwandelt die Stahlkonzentration von einer Sorge in eine Exposition von 60000, gegen die sich die Kosten der Minderung ehrlich vergleichen lassen. Die Ursachenformulierung macht die Hebel sichtbar: Zweitquellen mindern Konzentration, Entwurfsprüfungen korrigieren überholte Sturmflutannahmen. Monatlicher Rhythmus plus Ereignisauslöser halten das Register aktuell.

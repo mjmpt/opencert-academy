@@ -69,12 +69,12 @@ Istituire la governance del programma di segnalamento ferroviario: struttura, re
 6. Eseguire il primo ciclo del consiglio sulla nuova struttura e registrare le decisioni assunte al livello corretto.
 
 ```text
-governance pack (extract)
-board decisions: baselines, gates, budget over 2 percent, safety evidence acceptance
-regional delegation: sequencing and local resourcing inside baseline
-reporting: one pack, regions as annexes, decision page first
-success metrics: gate evidence complete, milestone adherence, cost variance, defect escapes
-escalation: region to programme within 5 working days on threshold breach
+pacchetto di governance (estratto)
+decisioni del Board: baseline, gate, budget oltre il 2 percento, accettazione delle evidenze di sicurezza
+delega regionale: sequenziamento e risorse locali entro la baseline
+reporting: un unico pacchetto, regioni in appendice, pagina decisioni all’inizio
+metriche di successo: evidenze gate complete, rispetto milestone, varianza costo, difetti sfuggiti ai controlli
+escalation: dalla regione al programma entro 5 giorni lavorativi al superamento soglia
 ```
 
 La struttura elimina quattro dialetti di reporting incompatibili rendendo un unico pacchetto il linguaggio del consiglio e il dettaglio regionale un allegato. I limiti di delega proteggono la rapidità regionale sulle decisioni di sequenziamento, mantenendo al contempo baseline e accettazione di sicurezza a livello di programma, dove risiede l'esposizione verso il regolatore. Le metriche di successo definite a livello di consiglio impediscono a una regione di vincere localmente riducendo le evidenze, perché la completezza dei gate viene misurata in modo identico ovunque. La regola di escalation entro cinque giorni assegna ai problemi regionali emergenti un percorso datato verso l'alto.

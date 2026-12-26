@@ -65,12 +65,12 @@ Führen Sie die Erwartungsangleichung für den Austausch des Lagerverwaltungssys
 6. Prüfen Sie das Register bei jeder Depoteinführung und halten Sie Drift fest, bevor Widerstand entsteht.
 
 ```text
-expectations register (extract)
-HQ standard process: core steps identical at all depots, owner process lead
-depot variation: sanctioned for layout steps only, 3 variants listed
-driver expectation: under 12 scans per pallet, no retyping of registration
-finance: licence count down by month 12, condition depot consolidation
-status: variants agreed in workshop day 4, mentoring pairs active
+Erwartungsregister (Auszug)
+Standardprozess der Zentrale: Kernschritte in allen Depots gleich, Prozessleitung als Owner
+Depotabweichung: nur für Layoutschritte genehmigt, 3 Varianten aufgeführt
+Fahrerwartung: weniger als 12 Scans pro Palette, keine erneute Eingabe der Registrierung
+Finanzen: Lizenzanzahl bis Monat 12 senken, Bedingung ist Depotkonsolidierung
+Status: Varianten an Tag 4 im Workshop abgestimmt, Mentoring-Paare aktiv
 ```
 
 Das Register verwandelt vier vernünftige, aber konkurrierende Wünsche in datierte und verantwortete Positionen. Die Formulierung zu genehmigten Varianten erlaubt Abweichung nur dort, wo das Layout sie erfordert, innerhalb eines prüfbaren Kerns. Die Fahrererwartung ist am Gerät messbar und kann in der Abnahme geprüft werden. Mentoring-Paare halten den Standard gegen saisonale Spitzen belastbar.

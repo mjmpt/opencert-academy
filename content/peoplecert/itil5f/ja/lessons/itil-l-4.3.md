@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.3]
 lang: ja
 title: "ガバナンスとその促進活動"
 summary: "ガバナンス、その目的、そしてそれを可能にする活動を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 エネルギー小売業者は、地域チームが2年間、自らのサプライヤー契約、データ保持例外、週末システム変更を承認してきたことを発見しました。各決定は局所的には理にかなっていましたが、組織は、誰が総リスクを受け入れたのか、規制当局が一貫した立場を見るかどうかを答えられません。取締役会は、あらゆる運用選択を委員会項目に変えることなく方向付けし監督するガバナンスと、方向付けを現実のものに保つ促進活動。ポリシー、決定権、パフォーマンスレビュー、監査証拠を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -56,11 +72,10 @@ summary: "ガバナンス、その目的、そしてそれを可能にする活�
 6. 留保されたすべての決定を、根拠とレビュー日とともにガバナンスレジスタに記録します。
 
 ```text
-decision rights: regional, central, board reserved
-limits: contracts, retention, weekend change
-monitoring: outcomes, exceptions, audit evidence
-risk appetite: stated, exceptions owned
-review rhythm: monthly, policy learning included
+電力小売業者のgovernance再設定:
+- 決定tier: regional (標準operation) | central (billing/vendor > $50k) | Board (法定事項/data)
+- 例外rule: 例外責任者を指名し、riskを記録、90日後の期限レビューを必須化
+- 閾値の整理: 半年ごとのauditで古い制限を廃止し、新しい規制ruleを追加
 ```
 
 このリセットは、あらゆる選択を国有化することなく方向付けを回復させます。地域は公開された制限内部で速度を保ちます。例外は所有者と証拠を得ます。反復する例外は、現実が移った場所をポリシーに教え、ガバナンスを演劇ではなく正統に保ちます。
@@ -72,20 +87,24 @@ review rhythm: monthly, policy learning included
 | 制限とポリシー | どの自由が存在するか | 隠れたリスク蓄積 |
 | 監視と保証 | 合法に機能しているか | 驚きの監査知見 |
 
-## よくある落とし穴
+:::predict 監査で無許可の地域契約が判明し、中央Boardが$500を超える全IT購入とchangeを承認する案です。ITIL governanceの観点で何が問題ですか？
+governance監督とoperation実行を混同しています。低risk判断を中央Boardに集めると承認queueが伸び、value deliveryを遅らせ、統制回避を促します。risk-based thresholdでlocal判断を許し、重要riskを中央reviewへ回します。
+:::
 
+:::warning よくある落とし穴
 - **ガバナンスと運用を混同すること。** タスクを実施する監督は、実行を遅くし、説明責任をぼかします。
 - **すべてを中央で承認すること。** 普遍的キューは、チームに決定を隠すことを教えます。
 - **所有者のない制限を設定すること。** 所有されていない例外は、数週間以内に実際のポリシーとなります。
 - **結果なき監視を実施すること。** 制限も資金も変えないレビューは演劇です。
 - **反復する例外を無視すること。** パターンは、現実が追い越したポリシーを示します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 運用実行から、ガバナンスの方向付けと監督を分けます。
 - ガバナンス回答では、決定権、ポリシー制限、例外所有者を名指します。
 - 明確な制限内部で、リスクベースのエスカレーションを使います。
 - 監視証拠からポリシー学習へのループを閉じます。
+:::
 
 ## まとめ
 

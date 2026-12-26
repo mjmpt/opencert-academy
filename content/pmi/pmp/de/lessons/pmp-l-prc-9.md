@@ -65,12 +65,12 @@ Bewerten Sie den Status des Ticketrollouts an vierzig Bahnhöfen und gleichen Si
 6. Prüfen Sie, welche Artefakte ihren Pflegeaufwand rechtfertigen, und streichen oder ergänzen Sie entsprechend.
 
 ```text
-reconciliation extract (station group north)
-delivery notes: 40 gate sets, invoices suggest duplicate charge on 3
-site survey: 34 installed, 6 in depot awaiting power connections
-training: tracker 3 weeks stale, 11 stations under 90 percent threshold
-status decision: 3 stations red, activation paused, duplicate invoice disputed
-artifact fixes: weekly tracker update owner named, power surveys for 6 stations
+Abstimmungsauszug (Stationsgruppe Nord)
+Lieferscheine: 40 Schrankenanlagen, Rechnungen deuten auf Doppelberechnung bei 3 hin
+Standorterhebung: 34 installiert, 6 im Depot und warten auf Stromanschluss
+Schulung: Tracker 3 Wochen veraltet, 11 Stationen unter dem Schwellenwert von 90 Prozent
+Statusentscheidung: 3 Stationen rot, Aktivierung pausiert, doppelte Rechnung bestritten
+Artefaktkorrekturen: Owner für wöchentliche Tracker-Aktualisierung benannt, Stromerhebungen für 6 Stationen
 ```
 
 Der Abgleich erklärt das Versagen des grünen Pakets auf einen Blick. Hardware existiert, wartet aber ohne Strom; Schulungsdaten sind genau am Risikoort veraltet; Finanzdaten fangen drei Doppelabrechnungen ab. Der Vorstand erhält konkrete Entscheidungen statt bloßer Ampelfarben.

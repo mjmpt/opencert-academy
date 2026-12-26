@@ -1,14 +1,30 @@
 ---
 id: itil-l-5.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-5.2]
 lang: ja
 title: "価値ストリームマッピングとマネジメント"
 summary: "マッピングとマネジメントの目的、それらの関係、そして有用なマップの要素を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Value Stream Mapping and Management", "identify, map, and manage value streams"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 病院の退院チームが、トロリー待ちの冬の後に流れをホワイトボードに描きます。その絵は12ステップと3つのキューを示しますが、時間、所有者、退院サマリーが修正のために跳ね返る場所を記録する者は誰もいません。2か月後、そのポスターは古くなり、待ちは別の場所に位置しています。オペレーションマネージャーは作業を正しく再起動します。測定されたステップ時間で現在状態をマッピングし、未来状態を合意し、次にそのマップが壁の装飾ではなく働く道具に留まるよう、フロー指標に対して毎週ストリームを管理します。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,123 @@ summary: "マッピングとマネジメントの目的、それらの関係、�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。病院退院ストリームに関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな学習図
+
+```oca-walkthrough
+{
+  "id": "itil-l-5-2-vsm-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value Stream Mapping & Management",
+  "title": "病院退院value streamで待ちと手戻りを可視化",
+  "caption": "作業時間、queue待ち、戻りを分け、退院の真の制約を特定します。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "nodes": [
+    {
+      "id": "trig",
+      "role": "trigger",
+      "label": "医師の退院決定"
+    },
+    {
+      "id": "ward",
+      "role": "第1段階 (ward)",
+      "label": "退院要約"
+    },
+    {
+      "id": "pharm",
+      "role": "第2段階 (pharmacy)",
+      "label": "薬剤準備"
+    },
+    {
+      "id": "trans",
+      "role": "第3段階 (supplier)",
+      "label": "患者transport"
+    },
+    {
+      "id": "bed",
+      "role": "outcome",
+      "label": "bed解放"
+    }
+  ],
+  "edges": [
+    {
+      "from": "trig",
+      "to": "ward",
+      "label": "待ち25分"
+    },
+    {
+      "from": "ward",
+      "to": "pharm",
+      "label": "38%が差し戻し"
+    },
+    {
+      "from": "pharm",
+      "to": "trans",
+      "label": "待ち95分"
+    },
+    {
+      "from": "trans",
+      "to": "bed",
+      "label": "完了して解放"
+    }
+  ],
+  "steps": [
+    {
+      "label": "triggerと現状を測定",
+      "note": "直近20件の退院をtimestampで追い、work分とwait分を分けます。",
+      "badge": "測定のないmapは意見にすぎない。",
+      "activeNodes": [
+        "trig",
+        "ward"
+      ],
+      "activeEdge": "trig->ward",
+      "states": {
+        "trig": "医師の退院決定",
+        "ward": "作業15分 / 待ち25分"
+      }
+    },
+    {
+      "label": "制約と手戻りを可視化",
+      "note": "ward要約の38%がsignature不足でpharmacyから戻り、95分超の遅延を生みます。",
+      "badge": "入力の完全性を直すとqueueが減る。",
+      "activeNodes": [
+        "ward",
+        "pharm"
+      ],
+      "activeEdge": "ward->pharm",
+      "states": {
+        "pharm": "手戻りloopを確認"
+      }
+    },
+    {
+      "label": "supplier handoffも含める",
+      "note": "患者transportのownerとwait timeもmapに含めます。",
+      "badge": "supplierを除くと実際の待ちが隠れる。",
+      "activeNodes": [
+        "pharm",
+        "trans"
+      ],
+      "activeEdge": "pharm->trans",
+      "states": {
+        "trans": "supplier SLAを追跡"
+      }
+    },
+    {
+      "label": "future stateを毎週管理",
+      "note": "Stream Ownerがflow time、差し戻し率、bed解放をレビューします。",
+      "badge": "制約の移動に合わせmapを更新。",
+      "activeNodes": [
+        "trans",
+        "bed"
+      ],
+      "activeEdge": "trans->bed",
+      "states": {
+        "bed": "毎週VSMをreview"
+      }
+    }
+  ]
+}
+```
+
 ## 実践での進め方
 
 病院退院について現在状態マップを構築し、次に未来状態を設計し、管理します。
@@ -50,11 +183,11 @@ summary: "マッピングとマネジメントの目的、それらの関係、�
 6. 各変更の後にマップを更新し、次の制約決定が新鮮な指標を使うようにします。
 
 ```text
-trigger: decision to discharge
-steps: summary, pharmacy, transport, bed release (owners recorded)
-measure per step: work minutes, queue minutes, bounce back rate
-outcome measures: total flow time, discharges per day, readmission watch
-review: weekly, stream owner accountable
+病院退院VSMの週次scorecard:
+- flow time: 医師の退院指示 -> bed解放 (baseline 265m -> 現在175m)
+- 手戻り (%C&A): ward -> pharmacyの初回通過率 (baseline 62% -> 現在91%)
+- 移動する待ち: pharmacy -> transportの待ち (16:00の交代時に95mへ増加)
+- safety guardrail: 7日以内の予定外再入院率を安定維持 (早すぎる退院なし)
 ```
 
 要素がどのようにポスターを道具に変えるかを見ます。所有者はステップを行動可能にし、待ち指標は実際の制約を露呈させ、週次マネジメントリズムは制約が移動してもマップを正直に保ちます。その関係が試験にとって重要です。マッピングは診断し、マネジメントは維持します。1回限りのマッピング演習を賞賛しながら、流れを決してレビューしないシナリオは、不完全な価値ストリームマネジメントを表しています。
@@ -74,12 +207,16 @@ review: weekly, stream owner accountable
 - **すべてを一度に再設計すること。** 測定された制約で変更をテストし、学び、次に広げます。
 - **サプライヤーをマップから外すこと。** 外部引き渡しが実際の待ちと跳ね返り率を設定します。
 
-## 試験のポイント
+:::predict Value Stream Mappingで各段階のactive work timeとqueue wait timeを分けるのはなぜですか？
+ITとservice workflowでは、handoff queueでの待ちが総経過flow timeの大半を占める場合が多いためです。workとwaitを混ぜるとidle queueが隠れ、managerはhandoff待ちや再作業ではなく入力作業だけを速めてしまいます。
+:::
 
+:::exam-lens 試験のポイント
 - 価値ストリームマッピングの目的を述べます。流れの測定された可視化です。
 - 価値ストリームマネジメントの目的を述べます。流れの持続的なレビューと調整です。
 - マップ要素を列挙し、各要素を、それが支える決定に照合します。
 - より速く働けという一般的な督励よりも、測定された制約の除去を優先します。
+:::
 
 ## まとめ
 

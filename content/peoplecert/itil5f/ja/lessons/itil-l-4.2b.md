@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.2b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.2]
 lang: ja
 title: "対立へのガイディングプリンシプルの適用"
 summary: "ガイディングプリンシプルが決定を異なる方向に引っ張るとき、それらを適用します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Guiding Principles", "make better decisions"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 地域医療サービスは、デジタルアクセスが不安定な恵まれない近隣地区で信頼を失うことなく、予約ブッキングのエラーを減らさなければなりません。サプライヤーは完全自動化と電話チャネルの閉鎖を提案しています。臨床医は現在地から始めることと物事をシンプルに保つことを引用し、マネージャーは価値と可視性を引用し、患者グループはチャネル閉鎖前に協働を求めています。サービスオーナーは、スローガンを繰り返す議論ではなく進展を証明するパイロットによって、公の場でプリンシプルの緊張を解決しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -44,6 +60,56 @@ summary: "ガイディングプリンシプルが決定を異なる方向に引�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。医療ブッキングパイロットに関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな判断演習
+
+```oca-lab
+{
+  "id": "itil-l-4-2b-conflict-branch",
+  "type": "branch",
+  "title": "地域医療の原則対立を解決する",
+  "prompt": "効率、公平なaccess、反復的evidence、決定の記録を両立する判断を2回行います。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "start": "c1",
+  "nodes": {
+    "c1": {
+      "prompt": "vendorはphone予約を終了すれば32%節約と予測します。低接続地域では診療を逃すと患者団体が警告します。どう決めますか？",
+      "choices": [
+        {
+          "label": "web formを簡素化してphoneを維持し、地区別error、欠席、access gapを公開するpilotを行う",
+          "outcome": "公平性とevidenceを両立",
+          "verdict": "best",
+          "explain": "平均予測では隠れる患者への影響を、地区ごとのデータで確認します。",
+          "next": "c2"
+        },
+        {
+          "label": "平均32%の節約を理由にphoneを即時終了する",
+          "outcome": "除外された患者に害",
+          "verdict": "avoid",
+          "explain": "平均値は欠席やwalk-in増加の下流costを隠します。"
+        }
+      ]
+    },
+    "c2": {
+      "prompt": "6週間のpilotでweb errorは60%減りましたが、2地区はphone予約に強く依存します。phoneを残す妥協をどう確定しますか？",
+      "choices": [
+        {
+          "label": "柔軟性のため会議メモだけに残す",
+          "outcome": "未記録の合意は再燃する",
+          "verdict": "avoid",
+          "explain": "記憶が分かれ、次のbudget reviewで議論が再発します。"
+        },
+        {
+          "label": "trade-off、地区pilot evidence、owner、再検討triggerを記録する",
+          "outcome": "監査可能な合意",
+          "verdict": "best",
+          "explain": "記録があれば実行を進め、後でContinual Improvementが再評価できます。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 実践での進め方
 
 アクセスセーフガードを備えた可視パイロットを通じて、ブッキングチャネル決定を解決します。
@@ -56,11 +122,12 @@ summary: "ガイディングプリンシプルが決定を異なる方向に引�
 6. パイロットのアウトカムが影響を受けるすべてのグループに価値を証明してから、チャネルの将来を決めます。
 
 ```text
-reality map: access, errors, effort by neighbourhood
-pilot: digital prompts, phones retained
-deterrence measures: errors, access gaps, trust, staff load
-simplify first: booking form before automation
-decision: evidence published, groups included
+地域医療の予約調整記録:
+- 解決する対立: 14 districtにおける自動web予約と地域電話受付の両立
+- pilot証拠: webエラーが60%減少。低帯域の2 districtでは、依然65%が電話予約に依存
+- 採用したバランス: 簡素化webフォームを主経路とし、2 districtで専用電話窓口を維持
+- 責任者: Community Health Access Service Owner
+- 再検討trigger: broadband接続 > 85%、または予約 missedの格差 < 2% が2四半期続く
 ```
 
 このパイロットは、いずれか1つに屈することなく、競合するプリンシプルを尊重します。シンプルさと出発点への関心が設計を形作ります。価値と可視性が指標を形作ります。全体的な分析は、平均が隠す住民を守ります。自動化は、簡素化された経路が実際の予約で自らを証明してから、その位置を獲得します。
@@ -79,12 +146,16 @@ decision: evidence published, groups included
 - **紛らわしいフォームを自動化すること。** 混乱への速度の適用は、中断を増幅します。
 - **決定後に相談すること。** コミットメント前の協働は、設計品質を変えます。
 
-## 試験のポイント
+:::predict city全体の平均予約costは25%下がりましたが、smartphone接続が不安定な低所得2 districtでは予約missが2倍です。全市平均が原則に反するのはなぜですか？
+平均は除外されたgroupと下流のsystem costを隠します。Think and work holistically と Focus on valueに沿い、利用者segmentごとに影響を見る必要があります。局所節約を脆弱なconsumerや混雑するwalk-in clinicの損失へ移してはいけません。
+:::
 
+:::exam-lens 試験のポイント
 - 対立を、指名されたリスクを備えた競合する善として言い直します。
 - 境界付けられたパイロットと事前合意された可視指標で緊張を決着させます。
 - 効率主張を受け入れる前に、除外されるグループを確認します。
 - 自動化の前に、簡素化と証明された出発点を順序付けます。
+:::
 
 ## まとめ
 

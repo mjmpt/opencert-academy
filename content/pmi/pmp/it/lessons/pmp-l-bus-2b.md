@@ -65,12 +65,12 @@ Rispondere alle lacune del pre-audit della linea di confezionamento con analisi 
 6. Chiudere e rieseguire il test di ogni lacuna, aggiornando il registro fino ad azzerare i residui o raggiungere una scadenza accettata.
 
 ```text
-compliance measurement (extract, pre opening)
-requirements sampled: 42, fully evidenced 35, partial with dates 5, noncompliant 2
-traceability: mock recall 6 hours to identify pallets, target 2, line held from operation
-labelling: 1 family artwork pending approval, family held from listing
-roster: 2 weeks breach calculated, pattern revised, system alert live
-residuals: 3 items under interim controls with expiry dates
+misurazione conformità (estratto, prima dell’apertura)
+requisiti campionati: 42, evidenze complete 35, parziali con date 5, non conformi 2
+tracciabilità: mock recall, pallet identificati in 6 ore, obiettivo 2, linea non ancora operativa
+etichette: artwork di 1 famiglia in attesa di approvazione, famiglia esclusa dalla listing
+turni: violazione calcolata per 2 settimane, pattern rivisto, alert di sistema attivo
+residui: 3 elementi sotto controlli provvisori con date di scadenza
 ```
 
 La misurazione sostituisce la fiducia dell'apertura con un'estensione campionata. I tempi della simulazione di richiamo rendono la tracciabilità un verdetto basato su evidenze anziché un'intenzione progettuale, e il fermo linea discende onestamente dall'analisi delle conseguenze. I controlli provvisori mantengono il rischio residuo governato e datato anziché dimenticato. Il consiglio apre a occhi aperti: trentacinque requisiti documentati, sette voci gestite con un piano ponderato per conseguenza, zero voci nascoste.

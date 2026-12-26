@@ -65,11 +65,11 @@ Costruire il registro della visione condivisa per il progetto di prenotazione os
 6. Registrare la decisione direttiva sulla proposta rispetto alla visione, così che il filtro si veda funzionare pubblicamente.
 
 ```text
-vision: patients in every clinic get a suitable appointment sooner
-measure: empty slots down 50 percent within 6 months
-owner: project manager, reviewed at each steering meeting
-proposal test: self service booking for patients who struggle by phone
-decision rule: approve only if the appointment measure improves
+vision: pazienti in ogni clinica ottengono prima un appuntamento adeguato
+misura: slot vuoti ridotti del 50 percento entro 6 mesi
+owner: project manager, review a ogni steering meeting
+verifica proposta: prenotazione self-service per pazienti che hanno difficoltà al telefono
+regola decisionale: approvare solo se migliora la misura degli appuntamenti
 ```
 
 A ogni riunione direttiva, confronti la misura degli slot vuoti con la stessa baseline e la riporti per tutte e nove le cliniche, non soltanto come totale regionale. Un miglioramento regionale può nascondere una clinica in cui l'accesso è peggiorato, quindi il proprietario deve mostrare sia il risultato aggregato sia il profilo della singola clinica prima di chiedere di scalare il self-service. La proposta non ha successo semplicemente perché la funzionalità è stata rilasciata o le prenotazioni si sono spostate online. Il verbale decisionale deve indicare se la misura concordata si è mossa, quali pazienti ne hanno beneficiato e quali evidenze di accessibilità o supporto telefonico restano aperte. Se l'obiettivo a sei mesi viene mancato, riesamini formulazione e ipotesi con i rappresentanti delle cliniche prima di cambiare la visione; non abbassi il target solo per descrivere la delivery come un successo.

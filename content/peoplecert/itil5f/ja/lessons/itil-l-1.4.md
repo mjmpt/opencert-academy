@@ -1,14 +1,30 @@
 ---
 id: itil-l-1.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.4]
 lang: ja
 title: "価値と価値の共創"
 summary: "価値、その構成要素、そしてプロバイダーと消費者がどのように共に価値を創出するか説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["A shared understanding of how value is defined and delivered", "Measurable performance and informed decision-making"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 レポートサービスのオーナーが、分析チームが正確な仕様に従って構築したダッシュボードを提示しています。マネージャーは依然としてデータをスプレッドシートにエクスポートし、合計を手で修正し、財務部長に独自のバージョンを送っています。構築は書かれた要求をすべて満たしましたが、月次ボードパックは遅れて届き、同じ数字を2回信頼する人は誰もいません。オーナーは、正しい引き渡しがなぜほとんど価値を生まなかったのか、そして利用中の消費者の実践が、プロバイダーが意図した利益をどのように守り、あるいは壊すのか説明しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,11 @@ summary: "価値、その構成要素、そしてプロバイダーと消費者�
 6. 1か月周期の後に再測定し、アウトカムの適時性とスプレッドシートの廃止を証明として使います。
 
 ```text
-outcome: trusted board pack on schedule
-provider contributes: clean data, guided checks, support
-consumer contributes: timely inputs, agreed review
-value risk: parallel spreadsheets, manual corrections
-proof: one number, on time, no private copies
+レポート価値の診断 (providerとconsumerの共有レコード):
+- 目標アウトカム: 予定どおりに届く、信頼できる月次Boardパックを単一にする
+- providerの貢献: 数式の出所を公開し、exportの丸めを修正し、締め週のサポートを配置
+- consumerの貢献: T-2の入力締切を守り、個別の調整スプレッドシートを廃止
+- 価値の証拠: 2サイクルにわたり、集計値の不一致ゼロ、並行スプレッドシートパックゼロ
 ```
 
 このレビューは、責任追及を共同の実践一覧に変えます。構築品質は依然として重要ですが、貢献の1つにすぎません。スプレッドシートの廃止が共有の証明点となります。消費者が実際のプレッシャーの下でその経路を信頼していること、そしてプロバイダーが回避策の理由を取り除いたことを示すからです。
@@ -65,20 +81,24 @@ proof: one number, on time, no private copies
 | コスト | 構築とサポートの労力 | 職員の時間と変わった習慣 |
 | リスク | 欠陥とサプライヤーの遅延 | 遅れた、あるいは低品質の投入 |
 
-## よくある落とし穴
+:::predict 新しいexpense toolの利用率は98%、license費は15%減りました。一方、分かりにくい分類画面のためfinance clerkは毎月40時間余計にreceiptを直します。全体valueは明確に増えましたか？
+いいえ。license節約とlogin率は一部の指標です。手作業の再処理、承認遅延、悪いexperienceを合わせると、案内とconsumer practiceを改善するまではnet valueが低下した可能性があります。
+:::
 
+:::warning よくある落とし穴
 - **引き渡しと価値を同一視すること。** 仕様を満たしても、アウトカムが遅れ、信頼されないままであることがあります。
 - **利用だけを祝うこと。** ログインは義務を示す一方で、私的なスプレッドシートは失われた信頼を示すことがあります。
 - **プロバイダーだけを責めること。** 消費者の遅れた投入は、健全なプラットフォームから価値を壊すことがあります。
 - **消費者のコストを無視すること。** 手作業による修正時間は、ライセンスが安くても実際の価格です。
 - **フィードバックループを省くこと。** 共同レビューがなければ、各側が回避策の原因となる行動を繰り返します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 関係の両側で、利益をコストとリスクに照らして測ります。
 - 過失を割り当てる前に、プロバイダーと消費者の貢献を特定します。
 - 回避策を、ユーザーの頑固さではなく、実現された価値に関する証拠として扱います。
 - ローンチ日の熱意ではなく、通常のプレッシャーの下でのアウトカムの証拠を求めます。
+:::
 
 ## まとめ
 

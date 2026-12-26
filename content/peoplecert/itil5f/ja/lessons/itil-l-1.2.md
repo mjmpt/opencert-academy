@@ -1,14 +1,30 @@
 ---
 id: itil-l-1.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.2]
 lang: ja
 title: "エクスペリエンス、戦略、変革の用語"
 summary: "エクスペリエンス、戦略、変革を説明し、各用語がどのようにマネジメントの決定を変えるかを示します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Digital product and service management concepts", "value creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 デジタルワークプレイスのプログラムボードがポータルの再ローンチをレビューしています。利用率は上がり、トレーニングの出席率は下がり、2つの部門は新しい画面がプレッシャーのかかる状況では遅く感じられるため、こっそりと古いスプレッドシートを使い続けています。ボードの議長は、さらなる資金を承認する前に、エクスペリエンス、戦略、変革の明確な定義を求めています。ある経営者は変革をあらゆる変化という意味で使い、別の経営者は戦略を予算という意味で使い、サポート責任者は議論を、月末にタスクを完了するときに職員が実際に感じることと結び付けたいと考えています。議長は、各用語をボードが今四半期に行わなければならない決定と結び付けることも求めています。というのも、曖昧な語彙のせいで、同じポータルの作業に対して既に3つの競合するビジネスケースが生まれているためです。
+:::
 
 ## 知っておくべきこと
 
@@ -44,11 +60,12 @@ summary: "エクスペリエンス、戦略、変革を説明し、各用語が�
 6. 決定と反対の証拠を記録し、次のボードが資金が移動した理由を見ることができるようにします。
 
 ```text
-experience: month end task completed without workaround
-strategy outcome: one trusted portal path
-funded priority: guided tasks and support
-not funded: departmental starter kits
-transformation proof: retire spreadsheets, stable outcomes
+Board決定記録 (Q2 workplace review):
+- エクスペリエンスの証拠: 稼働率99.9%にもかかわらず、2部門が月末の並行スプレッドシートを継続
+- 戦略アウトカム: 2四半期以内に、月末締めを完了する信頼できるポータル経路を単一にする
+- 資金を付けた優先事項: ガイド付きタスク検証と月末のライブサポート当番
+- 明示的な除外: 中核経路が信頼されるまで、部門別のカスタム開始ポータルを延期
+- 変革の証拠: 並行スプレッドシートを廃止し、3回連続のサイクルで月末離脱をゼロにする
 ```
 
 このメモは、各用語に証拠を担わせます。エクスペリエンスは雰囲気のスコアだけではありません。完了したタスクと廃止された回避策を観察できるためです。戦略は除外の行に現れます。変革は数か月にわたる行動変化によって検証されるため、ボードがローンチ時に成功を宣言することを防げます。
@@ -59,20 +76,24 @@ transformation proof: retire spreadsheets, stable outcomes
 | 戦略 | 優先順位と除外 | 選択のない予算の一覧 |
 | 変革 | 持続的な新しい事業パターン | 古い習慣がそのままのツールの入れ替え |
 
-## よくある落とし穴
+:::predict 組織が6週間でITSM toolをcloud platformへ置き換えましたが、同じ承認待ち、部門間handoff、ticket件数KPIを維持しています。go-live日にdigital transformation完了と言えますか？
+いいえ。運用構造、skill、workflow、incentive、measureを変えないtool置換はtechnology changeまたはupgradeです。value創出のpatternが変わり、その状態が継続して初めてtransformationを証明できます。
+:::
 
+:::warning よくある落とし穴
 - **稼働率をエクスペリエンスとして使うこと。** 技術的な可用性も重要ですが、ユーザーは明確さ、信頼、復旧も判断します。
 - **予算を戦略と呼ぶこと。** 優先順位と除外のない資金では、すべてのトレードオフが未解決のままになります。
 - **ローンチ時に変革を宣言すること。** 行動と指標が動き、動き続けて初めて、その用語にふさわしくなります。
 - **回避策を無視すること。** 隠れたスプレッドシートは、新しいパターンがまだ信頼されていない証拠です。
 - **3つの用語を混同すること。** エクスペリエンスは利用を表し、戦略は選択を方向付け、変革はパターンを変えます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 各用語をそのテストで定義し、次にシナリオの証拠をそのテストに照らして照合します。
 - 意図的な除外を、選択肢の文言における戦略の強い兆候として扱います。
 - 変革の主張を受け入れる前に、持続的な行動変化を求めます。
 - 回避策とタスクの中断をエクスペリエンスの証拠として使います。
+:::
 
 ## まとめ
 

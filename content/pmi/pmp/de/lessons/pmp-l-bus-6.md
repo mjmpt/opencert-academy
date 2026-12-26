@@ -65,12 +65,12 @@ Bauen Sie den Kreislauf der kontinuierlichen Verbesserung über die vierzig Faci
 6. Überarbeiten oder streichen Sie Verbesserungen ohne Wirkung und prüfen Sie die Aktualität der Prozessvermögen jährlich.
 
 ```text
-improvement loop register (extract)
-lesson L-118: meetings without actions log lose commitments, 3 contracts affected
-asset update: playbook clause, log within 1 working day, version 4.2
-process fix: quarterly pattern review owner named, template cut to 1 page
-verification sample: 6 new contracts, log compliance 5 of 6, missed actions down 40 percent
-next: promote estimating guide change from pattern P-09
+Register für Verbesserungszyklus (Auszug)
+Erkenntnis L-118: Besprechungen ohne Aktionsprotokoll verlieren Zusagen, 3 Verträge betroffen
+Asset-Aktualisierung: Playbook-Klausel, Eintrag innerhalb von 1 Arbeitstag, Version 4.2
+Prozesskorrektur: Owner für vierteljährliche Musterprüfung benannt, Vorlage auf 1 Seite gekürzt
+Prüfstichprobe: 6 neue Verträge, Protokollkonformität 5 von 6, verpasste Maßnahmen um 40 Prozent gesunken
+Als Nächstes: Änderung des Schätzleitfadens aus Muster P-09 übernehmen
 ```
 
 Das Register verfolgt eine einzelne Erkenntnis vom Schmerzpunkt im Vertrag über das Portfoliodokument bis zur messbaren Verhaltensänderung. Erst die Bündelung über mehrere Verträge macht das Muster sichtbar; kein einzelnes Team hatte allein genügend Belege. Versionierte Handbuchsprache vererbt die Lektion an Teams, die den ursprünglichen Kunden nie trafen. Die Stichprobe verhindert, dass Dokumentenupdates zu Regalware verkommen, und der Rückgang um vierzig Prozent stützt die nächste Standardisierung.

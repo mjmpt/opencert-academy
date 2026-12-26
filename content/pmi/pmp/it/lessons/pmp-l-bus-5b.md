@@ -65,12 +65,12 @@ Monitorare i rischi del programma anti-allagamento attraverso l'avanzamento dell
 6. Registrare le opportunità realizzate con evidenza accanto alle minacce nello stesso report di stato.
 
 ```text
-risk status report (extract, month 15)
-steel: dual source 2 months behind, residual EMV still about 60000, fallback slots held
-surge: design absorbed, cost +38000 inside contingency, exposure retired
-labour: yard utilisation trigger 1 month from activation, fallback cost 55000
-secondary: supplier quality variance, inspection resource added
-board decision: approve fallback envelope, winter date credibility restated
+report stato risk (estratto, mese 15)
+acciaio: doppia fonte in ritardo di 2 mesi, EMV residuo ancora circa 60000, slot fallback riservati
+surge: assorbito dal design, costo +38000 entro contingency, esposizione ritirata
+lavoro: trigger utilizzo yard a 1 mese dall’attivazione, costo fallback 55000
+secondario: varianza qualità supplier, aggiunta risorsa inspection
+decisione Board: approvare envelope fallback, riaffermata la credibilità della data invernale
 ```
 
 Il report rifiuta il conforto basato sull'attività. Il denaro speso per la mitigazione senza progressi di qualifica lascia l'esposizione invariata, e lo stato lo dichiara. Il ritiro del rischio mareggiate libera giustificazione di contingenza che il consiglio può riallocare consapevolmente. Il trigger manodopera vicino all'attivazione viene riportato con il relativo costo di fallback prima che scatti, affinché il consiglio valuti la credibilità della data invernale finché restano opzioni. Il rischio secondario della doppia fonte entra subito nel registro, mantenendo governati gli effetti collaterali delle risposte.

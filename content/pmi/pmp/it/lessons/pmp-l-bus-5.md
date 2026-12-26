@@ -65,13 +65,13 @@ Ricostruire identificazione, analisi, risposte e cadenza di manutenzione dei ris
 6. Fissare revisioni mensili e guidate dagli eventi, ritirando le voci superate o materializzate.
 
 ```text
-risk register extract (rebuilt, month 9)
-R-03 steel supplier failure: 30 percent x 200000 = EMV 60000, mitigate dual source
-R-07 drainage delay: 20 percent x 50000 = EMV 10000, mitigate sequencing
-total priced EMV: 70000, contingency discussion basis
-R-11 surge levels revised: impact high, design review before fabrication
-R-14 closure permit politics: transfer via council agreement, owner sponsor
-review cadence: monthly programme, event driven on supplier news
+estratto risk register (ricostruito, mese 9)
+R-03 fallimento supplier acciaio: 30 percento x 200000 = EMV 60000, mitigazione con doppia fonte
+R-07 ritardo drenaggio: 20 percento x 50000 = EMV 10000, mitigazione con sequenziamento
+EMV totale valorizzato: 70000, base per discutere la contingency
+R-11 livelli di surge rivisti: impatto alto, design review prima della fabbricazione
+R-14 politica permessi chiusura: trasferimento tramite accordo con council, owner sponsor
+cadenza review: programma mensile, attivata dagli eventi sulle notizie supplier
 ```
 
 Il registro ricostruito valorizza ciò che il consiglio deve finanziare e ordina ciò su cui il team deve agire per primo. Il valore monetario atteso converte la concentrazione dell'acciaio da preoccupazione in un'esposizione di 60000 con una mitigazione il cui costo può essere confrontato onestamente. La formulazione per causa rende evidenti gli interventi: la doppia fonte colpisce la concentrazione, la revisione progettuale colpisce ipotesi superate sulle mareggiate. La cadenza mensile unita ai trigger per evento mantiene il registro aderente al progetto reale anziché alla cerimonia di approvazione.

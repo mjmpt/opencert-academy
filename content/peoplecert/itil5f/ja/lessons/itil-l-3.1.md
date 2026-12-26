@@ -1,14 +1,30 @@
 ---
 id: itil-l-3.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.1]
 lang: ja
 title: "プロダクトとサービスのライフサイクル"
 summary: "ライフサイクル、その段階、そしてマネジメント決定における反復的な使い方を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["What is ITIL Foundation (Version 5) and who is it for?", "value system and guiding principles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 運輸当局が、単一都市のパイロットとして始まった旅客情報サービスを運用しています。5年後、時刻表、アラート、チケットリンク、アクセシビリティガイダンスが異なるサプライヤーから届き、どのチームもサービスのライフサイクルのどの段階が次に来るかを言えません。大規模な時刻表変更により週次リリースが強制されますが、重大インシデントは依然として四半期計画サイクルを想定しています。サービスオーナーは、ライフサイクル全体を示し、その内部で反復がどこで起きるかを説明し、あらゆるリリースを再起動か危機かのどちらかとして扱うことを止めなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,122 @@ summary: "ライフサイクル、その段階、そしてマネジメント決�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。旅客情報ライフサイクルマップに関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな学習図
+
+```oca-walkthrough
+{
+  "id": "itil-l-3-1-lifecycle-flow",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Product and Service Lifecycle",
+  "title": "productとserviceのlifecycleを反復的に進める",
+  "caption": "feedbackとriskに合わせてstageを反復し、責任をproject終了後も維持します。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "nodes": [
+    {
+      "id": "disc",
+      "role": "発見と設計",
+      "label": "需要と設計を定義"
+    },
+    {
+      "id": "build",
+      "role": "取得と構築",
+      "label": "運用可能なincrement"
+    },
+    {
+      "id": "trans",
+      "role": "Transition",
+      "label": "readinessを確認"
+    },
+    {
+      "id": "ops",
+      "role": "運用、提供、support",
+      "label": "serviceをliveで提供"
+    },
+    {
+      "id": "ret",
+      "role": "改善または廃止",
+      "label": "反復かretireを判断"
+    }
+  ],
+  "edges": [
+    {
+      "from": "disc",
+      "to": "build",
+      "label": "範囲を確認"
+    },
+    {
+      "from": "build",
+      "to": "trans",
+      "label": "運用可能なrelease"
+    },
+    {
+      "from": "trans",
+      "to": "ops",
+      "label": "readiness gate"
+    },
+    {
+      "from": "ops",
+      "to": "ret",
+      "label": "live evidence"
+    }
+  ],
+  "steps": [
+    {
+      "label": "需要と制約を確認",
+      "note": "利用者需要、accessibility、予算を確認します。",
+      "badge": "stageに合うevidenceを使う。",
+      "activeNodes": [
+        "disc"
+      ],
+      "states": {
+        "disc": "需要と設計を定義"
+      }
+    },
+    {
+      "label": "運用可能なincrementを作る",
+      "note": "監視、runbook、rollbackを最初から含めます。",
+      "badge": "project終了後もlifecycle責任は続く。",
+      "activeNodes": [
+        "disc",
+        "build"
+      ],
+      "activeEdge": "disc->build",
+      "states": {
+        "build": "運用可能なincrement"
+      }
+    },
+    {
+      "label": "安全にTransitionする",
+      "note": "riskとrollback可能性に応じてgateを調整します。",
+      "badge": "変更速度をriskに合わせる。",
+      "activeNodes": [
+        "build",
+        "trans",
+        "ops"
+      ],
+      "activeEdge": "trans->ops",
+      "states": {
+        "trans": "readinessを確認",
+        "ops": "serviceをliveで提供"
+      }
+    },
+    {
+      "label": "live feedbackで改善またはretire",
+      "note": "運用evidenceを次の改善へ戻します。",
+      "badge": "重複channelの廃止も計画する。",
+      "activeNodes": [
+        "ops",
+        "ret"
+      ],
+      "activeEdge": "ops->ret",
+      "states": {
+        "ret": "反復かretireを判断"
+      }
+    }
+  ]
+}
+```
+
 ## 実践での進め方
 
 旅客情報サービスをライフサイクル全体にマッピングし、週次時刻表変更のための反復ルールを設定します。
@@ -50,11 +182,12 @@ summary: "ライフサイクル、その段階、そしてマネジメント決�
 6. ライフサイクルマップをサービスレコードに公開し、各四半期計画会議でレビューします。
 
 ```text
-stages: discover, design, acquire/build, transition, operate/deliver/support, improve, retire
-weekly loop: data check, small release, notice, watch
-slow loop: accessibility, supplier terms, assurance
-retire candidates: duplicate alert channels
-owner: passenger information service owner
+交通プラットフォームのライフサイクルガバナンス記録:
+- Service Owner: Passenger Information Service Owner (supplier横断の責任)
+- 迅速なループ (毎週): 時刻表feed -> schema/rollback自動確認 -> Transition -> 稼働
+- gate付きループ (大規模変更): accessibility/supplier契約変更 -> Discover/Design -> 完全な準備gate
+- feedbackループ: supportの傾向とalert見落としログを隔週で確認し、Design backlogへ反映
+- 廃止対応: 重複するlegacy SMS alert feedをQ3に、利用者通知後に廃止予定
 ```
 
 このマップは、再起動の習慣を終わらせます。週次変更は、四半期の危機ではなく、運用内部の計画された反復となります。遅い決定は保証経路を保持します。レコードが、個人的な記憶ではなく提供物の履歴を担うため、段階所有権はサプライヤー変更後も存続します。
@@ -66,20 +199,24 @@ owner: passenger information service owner
 | 移行 | 実利用へのリリース | 準備状況とロールバック計画 |
 | 運用とサポート | 運用と改善 | アウトカムとエクスペリエンス指標 |
 
-## よくある落とし穴
+:::predict transport managerが毎週のbus時刻表更新にも、数百万ドルのticketing supplier交換と同じ8週間のgovernance boardを求めました。どのlifecycle原則に反しますか？
+iteration速度をriskとreversibilityに合わせる原則です。週次の時刻表更新は頻繁で低risk、容易に戻せるため、標準化された迅速loopが適切です。重いassuranceはaccessibility変更やsupplier契約など高riskで戻しにくい変更に使います。
+:::
 
+:::warning よくある落とし穴
 - **ライフサイクルを一方通行のコンベアとして扱うこと。** フィードバックが作業を正当に早期段階へ戻すことがあります。
 - **すべてを同じ速度で反復すること。** リスクの高い変更には、時刻表データ修正よりも完全な保証が必要です。
 - **ローンチ時に所有権を解散すること。** 運用側は、構築側が防ぐのを助けなければならないコストとリスクを引き継ぎます。
 - **廃止を無視すること。** 誰かが廃止するまで、重複チャネルは資金を消費し、ユーザーを混乱させ続けます。
 - **プロジェクト日付と段階を混同すること。** カレンダーのマイルストーンは、ライフサイクルの準備状況を証明しません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - どの決定や指標が適合するかを判断する前に、提供物の段階を特定します。
 - 反復速度を、フィードバック頻度と反転コストに合わせます。
 - すべての段階を通じて、所有権と廃止基準を付着した状態に保ちます。
 - シナリオ選択肢における、1回だけの通過ライフサイクルの記述を退けます。
+:::
 
 ## まとめ
 

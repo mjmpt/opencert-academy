@@ -65,12 +65,12 @@ Schließen Sie Phase eins der Digitalisierung gegen schriftliche Kriterien samt 
 6. Archivieren Sie Unterlagen, halten Sie die Retrospektive ab und überführen Sie Lessons Learned in Prozessvermögen.
 
 ```text
-closure checklist (extract, phase 1)
-criteria met: scanning volumes accepted, portal live, defects below threshold
-conditions: 2 operator posts to fill by month 2, metadata format agreed day 30
-approval: sponsor signed, operations signed with staffing condition, users accepted
-transition rehearsal: support playbook run, metadata sample consumed by phase 2 team
-concluded: supplier settled, accounts reconciled, records archived, retrospective held
+Abschluss-Checkliste (Auszug, Phase 1)
+Kriterien erfüllt: Scanvolumen abgenommen, Portal live, Fehler unter dem Schwellenwert
+Bedingungen: 2 Operator-Stellen bis Monat 2 zu besetzen, Metadatenformat bis Tag 30 vereinbart
+Freigabe: Sponsor unterzeichnet, Betrieb unter Personalbedingung unterzeichnet, Nutzer haben akzeptiert
+Übergangsprobe: Support-Playbook durchgespielt, Metadatenstichprobe vom Team der Phase 2 genutzt
+Abgeschlossen: Lieferant abgerechnet, Konten abgestimmt, Datensätze archiviert, Retrospektive durchgeführt
 ```
 
 Die Checkliste zeigt den Abschluss als Prüfung statt bloßer Zeremonie. Auflagen sind ausdrücklich und datiert, sodass das Personalrisiko im Betrieb früh verantwortet wird. Die Übergabeprobe beweist reale Übernahmefähigkeit. Der finanzielle und vertragliche Abschluss verhindert späte Nachrechnungen.

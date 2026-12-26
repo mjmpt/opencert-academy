@@ -65,12 +65,12 @@ Führen Sie die sechs Museumsteilpläne zu einem integrierten Plan zusammen und 
 6. Setzen Sie eine monatliche Datenprüfung fest, die Ist-Werte mit dem integrierten Plan vergleicht und Maßnahmen bei Abweichungen zuweist.
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+Integrierter Plan v3 (Auszug)
+Rohbauübergabe: Monat 14, Montage der Halterungen auf Monat 13.5 vorgezogen, Owner Bauleitung
+Kuratorenbedarf: 120 Prozent von 2 Personen, Lücke 0.4 FTE, Einstellungsmaßnahme an Tag 20
+Nachhaltigkeitsbericht Monat 12: Energiemodell beauftragt, Lieferung in Monat 10
+Monatsprüfung: Ist-Werte gegen Plan, Abweichungen über 5 Prozent eskalieren
+Version: integrierter Plan v3 ersetzt für den Sponsor die Teilpläne v1 bis v6
 ```
 
 Der Auszug zeigt, wie Integration echte Arbeit leistet. Die Terminkollision bei den Halterungen wird in der konsolidierten Reihenfolge gelöst statt erst in Monat dreizehn aufzuplatzen. Die Überlastung der Kuratoren wird zu einer datierten Einstellungsmaßnahme statt zu einer Burnout-Überraschung. Die Nachhaltigkeitslücke schließt sich durch Beauftragung des Energiemodells zwei Monate vor dem Berichtstermin. Genau das unterscheidet eine erkannte von einer erlittenen Abhängigkeit.

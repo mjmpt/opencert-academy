@@ -65,12 +65,12 @@ Erstellen Sie das Compliance-Register für die Verpackungslinie: Anforderungen, 
 6. Prüfen Sie das Register an Entwurfs-Gates und aktualisieren Sie Bedrohungen, sobald Lieferanten und Schichtmodelle feststehen.
 
 ```text
-compliance register (extract)
-food safety hygiene: legal, design review by specialist, threat late equipment cleanability
-labelling and allergens: legal, artwork approval gate, threat retailer artwork later than approval
-machinery conformity: regulatory, documentation language in purchase clause
-agency working time: legal, shift pattern approval by labour advisor
-retailer audit code: contractual in effect, traceability records designed into line
+Compliance-Register (Auszug)
+Lebensmittelhygiene und -sicherheit: gesetzliche Vorgabe, Designprüfung durch Fachperson, Risiko verspäteter Reinigbarkeit der Geräte
+Kennzeichnung und Allergene: gesetzliche Vorgabe, Freigabe-Gate für Artwork, Risiko: Retailer-Artwork kommt später als die Freigabe
+Maschinenkonformität: regulatorische Vorgabe, Dokumentationssprache in der Beschaffungsklausel festlegen
+Arbeitszeiten der Agentur: gesetzliche Vorgabe, Schichtmuster durch Arbeitsrechtsberatung freigeben
+Auditkodex des Retailers: vertraglich wirksam, Rückverfolgbarkeitsnachweise in die Linienplanung integrieren
 ```
 
 Das Register behandelt den Handelskodex mit seinem wahren Gewicht. Da er faktisch als Handelslizenz wirkt, erhält er Entwurfsmaßnahmen statt Improvisation in der Auditwoche. Jede Bedrohung benennt den Mechanismus, etwa fehlende Sprachvorgaben in Kaufklauseln. Dadurch wird Prävention zu einer konkreten Beschaffungskorrektur statt zu einem Trainingsslogan. Die Klassifizierung nach Folgen lenkt Expertenzeit dorthin, wo Strafen und Umsatz wirklich liegen.

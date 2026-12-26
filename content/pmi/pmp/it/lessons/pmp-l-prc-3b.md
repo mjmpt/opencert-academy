@@ -67,12 +67,12 @@ Costruisca il sistema di misurazione dei benefici per la piattaforma dell'ente b
 6. Pilota la riprogettazione storytelling su un segmento di appello e gate il finanziamento completo sulla risposta misurata.
 
 ```text
-benefits and earned value review (extract)
-conversion: 41 to 48 percent, same traffic definition, complaints flat
-recurring: new monthly donors plus 640, label switching excluded by cohort check
+review benefit ed earned value (estratto)
+conversion: da 41 a 48 percento, stessa definizione traffic, complaint stabili
+ricorrenti: nuovi donatori mensili +640, cambio label escluso da controllo cohort
 earned value: PV 100000, EV 85000, AC 95000
 CV -10000, SV -15000, CPI 0.89, SPI 0.85
-EAC 447059 against BAC 400000, forecast overrun about 47059 at current efficiency
+EAC 447059 rispetto a BAC 400000, forecast overrun circa 47059 con efficienza attuale
 ```
 
 La review risponde onestamente alla domanda causale del comitato mantenendo le definizioni costanti e verificando le coorti. Il cambio di etichetta è escluso dai dati invece che per asserzione, il che protegge il caso di finanziamento. L'earned value mostra l'efficienza di consegna dietro il successo dei benefici, così il comitato vede entrambe le verità: esiti in miglioramento mentre l'efficienza di costo e programmazione richiede correzione prima dello scale up della fase due.

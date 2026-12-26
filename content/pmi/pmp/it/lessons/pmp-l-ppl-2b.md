@@ -65,12 +65,12 @@ Gestire la disputa sui dati della dashboard tramite la strategia concordata e tr
 6. Confermare la pronuncia allo standup successivo e riesaminarla alla riunione settimanale seguente.
 
 ```text
-resolution record 31
-decision: masked extract to contractor, no raw records
-decision right: security lead interpretation, sponsor accepts 2 day task shift
-breach handled: group chat criticism redirected to conflict log entry 32
-plan updates due: procurement task and release plan within 2 days
-follow up: weekly review, day 7
+record di risoluzione 31
+decisione: estratto mascherato al contractor, nessun record grezzo
+diritto decisionale: interpretazione security lead, sponsor accetta uno spostamento task di 2 giorni
+violazione gestita: critica nella group chat reindirizzata alla voce conflict log 32
+aggiornamenti piano entro: task procurement e release plan entro 2 giorni
+follow-up: review settimanale, giorno 7
 ```
 
 Consideri il rilascio successivo come verifica di accettazione del record 31. Prima dell'accesso dell'appaltatore, il responsabile sicurezza verifica che l'estratto sia mascherato e che i record grezzi siano esclusi; il project manager conferma che attività di acquisto e piano di rilascio riflettano lo spostamento approvato di due giorni. La preoccupazione dell'ingegnere resta nel registro conflitti alla voce 32, mentre il verbale privato di coaching rimane riservato. Alla revisione del settimo giorno, verifichi se l'appaltatore abbia usato solo l'estratto approvato, se entrambi gli aggiornamenti di piano siano arrivati entro due giorni e se i rilievi siano tornati nel registro anziché nella chat di gruppo. Se un controllo fallisce, riapra il controllo con il proprietario responsabile anziché considerare la pronuncia originale come prova di attuazione riuscita.

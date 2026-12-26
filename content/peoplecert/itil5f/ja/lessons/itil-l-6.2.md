@@ -1,14 +1,30 @@
 ---
 id: itil-l-6.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-6.2]
 lang: ja
 title: "AIガバナンスと能力"
 summary: "AIガバナンスを説明し、能力評価を使ってバリューシステム内部で責任あるAI利用を育てる方法を示します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["AI governance does not operate in isolation", "Complexity-Ready ITIL (Version 5)", "automate work, enhance decision-making", "designing, delivering, managing, and improving"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 銀行は、事業部門がAIアシスタントを速く採用することを許可しています。1四半期以内に、ある部門はレビューなしに顧客レターを起草し、別の部門は未承認ツールに契約データを供給し、第三の部門は誰も監査できない優れた時間節約を報告しています。最高リスク責任者はAIを禁止しません。代わりに銀行はAIガバナンスを設定します。承認された用途、データルール、人間の説明責任、リスクティア、部門ごとの能力証拠です。AI利用は続きますが、範囲が広がる前に、各部門は今、その用途を安全に運用する能力を示さなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,56 @@ AI制御を、そのバリューシステムの居場所にたどります。ポ
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。銀行AIガバナンス展開に関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな判断演習
+
+```oca-lab
+{
+  "id": "itil-l-6-2-aigov-branch",
+  "type": "branch",
+  "title": "AI governanceを段階化し能力を確認する",
+  "prompt": "正当なvalueを止めずにAI riskを制御する判断を2回行います。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "start": "g1",
+  "nodes": {
+    "g1": {
+      "prompt": "契約が未承認public toolへ貼られ、未reviewのAI顧客文書も送られました。Chief Risk Officerはどのmodelを導入しますか？",
+      "choices": [
+        {
+          "label": "risk tier、approved data rule、owner、sampled quality review付きのAI use-case registerを作る",
+          "outcome": "有効化する段階的governance",
+          "verdict": "best",
+          "explain": "低risk用途を進めながら、規制dataと顧客を守ります。",
+          "next": "g2"
+        },
+        {
+          "label": "全AIを無期限禁止し、別部署が全promptを承認する",
+          "outcome": "shadow AIと停滞を生む",
+          "verdict": "avoid",
+          "explain": "一律禁止は未承認tool利用を促し、安全な成果も止めます。"
+        }
+      ]
+    },
+    "g2": {
+      "prompt": "mortgage adviceへの拡大要望です。toolingとleadershipは強いが、data qualityが低くaccuracy samplingはゼロです。何を優先しますか？",
+      "choices": [
+        {
+          "label": "vendor benchmarkのaccuracy 96%を根拠に即時拡大する",
+          "outcome": "弱い能力を飛び越す",
+          "verdict": "avoid",
+          "explain": "vendor benchmarkは自社dataとsampleの代替になりません。"
+        },
+        {
+          "label": "data qualityとoutput samplingを改善し、live evidenceで安全性を確認後にscopeを広げる",
+          "outcome": "evidenceに沿う能力向上",
+          "verdict": "best",
+          "explain": "最弱capabilityを補強してから高risk use caseへ進みます。"
+        }
+      ]
+    }
+  }
+}
+```
+
 ## 実践での進め方
 
 アシスタントを採用する銀行事業部門のために、AIガバナンスと能力ベースラインを構築します。
@@ -50,11 +116,11 @@ AI制御を、そのバリューシステムの居場所にたどります。ポ
 6. レジスタを四半期レビューします。失敗した利用を廃止し、証明された利用を広げ、証拠を公開します。
 
 ```text
-register: use case, owner, data, risk tier
-rules per tier: auto-run, review, sign-off
-capability baseline: accountability, data, tooling, skills, measurement
-weakest element funded first
-evidence: quality samples, incident log, quarterly review
+地域銀行AI use-case register (Q2 governance review):
+- UC-01 内部operation要約: Tier Low | Owner Ops Lead | accuracy 96% -> access拡大
+- UC-02 procurement条項確認: Tier Med | Owner Legal Lead | approved endpointを強制 -> monitor
+- UC-03 顧客向けloan letter: Tier High | Owner Credit Dir | 人による必須sign-offを有効化
+- UC-04 mortgage advice assistant: 保留 | data不備 + samplingゼロ -> 拡大前にdata修正
 ```
 
 銀行の例は、ガバナンスをブレーキではなく促進者として示します。ティア分けルールにより、低リスク起草は速く動き、顧客に影響する利用は能力証拠を通じて信頼を獲得します。能力評価は順序を与えます。最弱要素を修正し、標本で証明し、次に範囲を広げます。その順序は継続的改善を映し、AI成長を、その横ではなくバリューシステム内部に保ちます。
@@ -73,12 +139,16 @@ evidence: quality samples, incident log, quarterly review
 - **サプライヤーAIを無視すること。** モデルプロバイダーには、他のサプライヤーと同じ契約とデータ制御が必要です。
 - **失敗した利用を決して廃止しないこと。** 継続的改善は、AI支援を止めることができなければなりません。
 
-## 試験のポイント
+:::predict third-party AI model providerを、teamの個人cardでの登録ではなく既存のSupplier ManagementとInformation Securityで統制すべきなのはなぜですか？
+model providerは組織dataを扱い、uptimeとpricing条件を持ち、retentionとcompliance obligationを生みます。既存のITIL practiceで統制すれば、機密recordを渡す前にcontract、data境界、incident経路を強制できます。
+:::
 
+:::exam-lens 試験のポイント
 - AIガバナンスを、説明責任、ポリシー、リスク制御、証拠として定義します。
 - AI利用をスケールする前に最弱要素を見つけるために、能力モデルを使います。
 - AI制御を、ガバナンス、チェーン活動、プラクティス、改善内部に配置します。
 - 信頼の証拠基盤として、レジスタ、標本、レビューを要求します。
+:::
 
 ## まとめ
 

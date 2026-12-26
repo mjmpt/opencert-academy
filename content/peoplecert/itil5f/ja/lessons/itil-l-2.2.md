@@ -1,14 +1,30 @@
 ---
 id: itil-l-2.2
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-2.2]
 lang: ja
 title: "ディメンション全体を通じた内部要因と外部要因"
 summary: "4つのディメンションに影響を与える内部要因と外部要因を分析します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["four dimensions", "Organizations and People"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["Alignment between governance, practices and continual improvement", "Holistic thinking across people, technology and partners"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 地域銀行が、競合他社が迅速なオンボーディングを開始したことを受けて、小規模ビジネスの銀行業務のための夕方サポートを計画しています。内部では、銀行は職員不足、レガシーのアイデンティティチェック、支店時間向けに書かれたリスクポリシーに直面しています。外部では、小規模企業に届く規制変更、主要ソフトウェアサプライヤーの値上げ、モバイルファーストのジャーニーへの顧客の期待があります。計画リードは、銀行が制御できるものと、銀行に圧力をかけるものを分け、次に資金が投入される前に、各要因が人、プロセス、テクノロジー、パートナーにどのように着地するかを示しなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,10 @@ summary: "4つのディメンションに影響を与える内部要因と外部
 6. 四半期ごとにそのマップをレビューし、新しい外部圧力がインシデントになる前に計画に入るようにします。
 
 ```text
-internal: staffing gaps, legacy checks, policy hours
-internal owners: operations, risk, technology leads
-external: competitor launch, supplier price rise, regulation
-responses: hiring plan, process redesign, partner terms
-review: quarterly factor and dimension check
+夜間銀行サービスの要因登録簿抜粋:
+- 内部で管理: 要員配置 (Ops Lead)、legacy ID確認 (Tech Lead)、policy時間 (Risk Lead)
+- 外部を追跡: 規制通知 (Legal、Q3レビュー)、vendor更新 +18% (Vendor Mgr、T-120d)
+- ルール: すべてのdimensionで内部対応に予算が付くまで、launch日を承認しない
 ```
 
 このマップは、不安を所有された対応に変えます。外部圧力は、銀行がそれを制御しているふりをすることなく、可視化されたままに留まります。内部所有者はディメンションに結び付けられた資金付け済みアクションを受け取り、これは、シナリオが次に何をすべきかを尋ねるときに試験が評価する分析そのものです。
@@ -66,20 +81,24 @@ review: quarterly factor and dimension check
 | 競合他社のローンチ | 外部 | 価値ストリームと顧客の期待 |
 | サプライヤーの値上げ | 外部 | パートナーとサプライヤー |
 
-## よくある落とし穴
+:::predict 運用managerは「古い支店営業時間policyは変更できない外部制約だ」と言います。planning leadはどう分類しますか？
+内部要因です。遅く政治的に固く感じても、そのpolicyは組織内で作られ管理されています。internal risk ownerが見直し、修正し、範囲を限った例外を認められます。regulatorが定めた外部法令とは異なります。
+:::
 
+:::warning よくある落とし穴
 - **すべてを外部と呼ぶこと。** 内部ポリシーとレガシーの選択には、行動できる所有者がいます。
 - **規制を内部と呼ぶこと。** 銀行は規制に対応します。規制を作成するのではありません。
 - **ディメンションのない要因を列挙すること。** マッピングされていない圧力は、決定ではなく評論を生みます。
 - **内部影響についてサプライヤーを責めること。** 価格は外部であり、承認の再設計は内部の仕事です。
 - **マップを計画時に固定すること。** 外部要因は動くため、レジスタにはレビューリズムが必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 誰が変更できるかによって、各要因を内部か外部かに分類します。
 - すべての要因を、それが圧力をかけるディメンションと、リスクにさらされるアウトカムにマッピングします。
 - 外部圧力には、所有された内部対応と偶発対応で答えます。
 - インシデントの後だけでなく、リズムに従って要因マップを更新します。
+:::
 
 ## まとめ
 

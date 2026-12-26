@@ -65,11 +65,11 @@ Schließen Sie die Kommunikations- und Dokumentationslücken in der Änderungsst
 6. Auditieren Sie geschlossene Änderungen vierteljährlich vollständig, einschließlich Suche nach unprotokolliertem Schattenumfang.
 
 ```text
-change bulletin (extract, week 34)
-CR-014 exam reporting reduced slice: approved, delivery week 37, training v3 issued
-CR-016 timetable historical load: deferred to phase 2 candidate, review month 2
-CR-017 corridor promise item: no record found, returned to log by manager
-closure audit: 2 changes lagged training, checklist fix applied
+Änderungsmitteilung (Auszug, Woche 34)
+CR-014 reduzierter Ausschnitt der Prüfungsberichte: genehmigt, Lieferung in Woche 37, Schulung v3 ausgegeben
+CR-016 historische Terminplandaten laden: als Kandidat für Phase 2 verschoben, Prüfung in Monat 2
+CR-017 mündlich zugesagter Punkt: kein Datensatz gefunden, von der Führungskraft ins Register zurückgeführt
+Abschlussaudit: 2 Änderungen hinkten der Schulung hinterher, Checklistenfehler behoben
 ```
 
 Das Bulletin macht den Status schneller auffindbar als das Gerücht. Das ist der Praxistest guter Kommunikation. Die Flurzusage wird benannt und ohne Dramatik in die Governance zurückgeführt, damit das Team sieht, wo Umfang hingehört. Die Schulungsprüfung kommt nach dem Auditfund auf die Abschlusscheckliste und zeigt, wie sich das Kontrollsystem selbst verbessert. Jede genehmigte Änderung landet nun gebaut, dokumentiert und geschult. Genau in dieser Form erleben Nutzende sie.

@@ -63,12 +63,12 @@ Consolidi i sei piani dei sottoprogetti museali in un piano integrato unico e ch
 6. Fissi la revisione mensile dei dati che confronta gli effettivi con il piano integrato, con azioni assegnate sulle varianze.
 
 ```text
-integrated plan v3 (extract)
-shell handover: month 14, mounts install pulled to month 13.5, owner build lead
-curator demand: 120 percent of 2 people, gap 0.4 FTE, hire action day 20
-sustainability report month 12: energy model commissioned, delivery month 10
-monthly review: actuals vs plan, variances over 5 percent escalated
-version: integrated plan v3 supersedes subplans v1 to v6 for sponsor use
+piano integrato v3 (estratto)
+handover involucro: mese 14, installazione supporti anticipata al mese 13.5, owner build lead
+domanda curator: 120 percento di 2 persone, gap 0.4 FTE, action assunzione giorno 20
+sustainability report mese 12: energy model commissionato, delivery mese 10
+review mensile: actual contro piano, varianze oltre 5 percento escalate
+versione: piano integrato v3 sostituisce subplan v1-v6 per uso sponsor
 ```
 
 L'estratto mostra l'integrazione che fa lavoro reale. Lo scontro sulla data dei montaggi è risolto nella sequenza consolidata invece di emergere al mese tredici. La sovraallocazione dei curatori diventa un'azione di assunzione con una data, non una sorpresa da burnout. La lacuna di sostenibilità si chiude commissionando il modello energetico due mesi prima che il report ne necessiti, che è la differenza tra una dipendenza scoperta e una dipendenza subita.

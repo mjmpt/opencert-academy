@@ -63,12 +63,12 @@ Valuti i componenti del programma del museo e bozzi la raccomandazione di approc
 6. Presenti la raccomandazione come breve documento decisionale con opzioni, ragionamento e decisione richiesta allo sponsor.
 
 ```text
-approach recommendation (extract)
-gallery build: predictive, consent + weather windows fixed, baseline schedule
-visitor exhibits: adaptive, backlog + demo every 3 weeks
-exhibit power and mounts: hybrid, predictive shell dates, adaptive fit
-critical info: sustainability report quarterly, accessibility standard EN 301 549
-integration checkpoints: shell ready month 14, exhibits fit months 15 to 20
+raccomandazione approach (estratto)
+costruzione galleria: predictive, consenso e finestre meteo fissati, schedule baseline
+mostre visitatori: adaptive, backlog e demo ogni 3 settimane
+alimentazione e supporti mostre: hybrid, date involucro predictive, adattamento fit
+dettagli critici: sustainability report trimestrale, standard accessibilità EN 301 549
+checkpoint integrazione: involucro pronto mese 14, fit mostre mesi 15 to 20
 ```
 
 La raccomandazione guadagna l'approvazione dello sponsor perché il ragionamento è visibile per componente. La giuntura ibrida su alimentazione e montaggi è dove la maggior parte dei programmi fallisce silenziosamente, poiché ciascuna parte assume che l'altra possieda l'interfaccia. Nominarla come componente proprio con entrambe le discipline assegnate previene tale lacuna. La riga di informazione critica porta sostenibilità e accessibilità nella pianificazione del mese uno invece di scoprirle in audit.

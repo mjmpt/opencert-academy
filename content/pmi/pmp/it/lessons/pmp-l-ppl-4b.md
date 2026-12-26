@@ -63,12 +63,12 @@ Porti il programma antiallagamento da opzioni contestate a una unica decisione p
 6. Rianalizzi potere e bisogno degli stakeholder al gate e registri i cambiamenti del piano con responsabili e date.
 
 ```text
-alignment table (extract, funding gate)
-option A embankment: flood objective met, habitat rule failed, cost high
-option B cheaper wall: flood objective failed for 2 farm clusters, cost low
-option C shifted alignment: flood objective met, habitat mitigated, cost medium
-promises kept: compensation answers on date, twice
-next: sponsor decision on option C trade off, day 10
+tabella di allineamento (estratto, gate funding)
+opzione A argine: obiettivo flood raggiunto, regola habitat non rispettata, costo alto
+opzione B muro più economico: obiettivo flood non raggiunto per 2 gruppi di aziende agricole, costo basso
+opzione C allineamento spostato: obiettivo flood raggiunto, habitat mitigato, costo medio
+promesse mantenute: risposte compensazione entro la data, due volte
+prossimo passo: decisione sponsor sul trade-off opzione C, giorno 10
 ```
 
 La tabella forza una unica base di prove condivisa in tre stanze, così ciascun gruppo negozia rispetto agli stessi fatti. L'opzione C emerge non dal volume di persuasione ma da criteri che ogni gruppo aveva già accettato. La riga delle promesse ricorda allo sponsor perché agricoltori e gestore idrico partecipano ancora: piccoli impegni furono mantenuti in orario, il che comprò credibilità per la unica grande decisione contestata.

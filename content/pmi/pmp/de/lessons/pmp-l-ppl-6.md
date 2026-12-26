@@ -65,12 +65,12 @@ Bauen Sie die getrennte Kundenverfolgung und den monatlichen Reaktionszyklus fü
 6. Prüfen Sie beide Dashboards monatlich und markieren Sie jede Erwartung belegt als erfüllt, gefährdet oder angepasst.
 
 ```text
-expectation tracker (extract, month 4)
-residents: decision in 15 days wanted, charter 20 days, current median 17
-measure: survey 82 percent satisfied, form abandonment 6 percent
-staff: duplicate entry removed, current status interim macro shipped
-measure: rework loops down from 31 to 19 per week
-next response: full fix in release 2, date published
+Erwartungstracker (Auszug, Monat 4)
+Einwohner: Entscheidung binnen 15 Tagen gewünscht, Charter 20 Tage, aktueller Median 17
+Kennzahl: 82 Prozent Zufriedenheit in der Umfrage, Formularabbruch 6 Prozent
+Mitarbeitende: Doppeleingabe beseitigt, aktueller Status: vorläufiges Makro ausgeliefert
+Kennzahl: Nacharbeitskreise von 31 auf 19 pro Woche gesunken
+Nächste Reaktion: vollständige Korrektur in Release 2, Termin veröffentlicht
 ```
 
 Der Tracker zeigt beide Gruppen nebeneinander statt hinter einem Mischwert versteckt. Antragstellende sehen einen ehrlichen Median neben dem Chartawert. Das Personal sieht seinen größten Engpass mit einer datierten Übergangshilfe beantwortet. Verhaltenswerte wie Abbruchquote und Nacharbeitsschleifen decken auf, was höfliche Umfragen verbergen.

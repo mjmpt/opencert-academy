@@ -65,12 +65,12 @@ Valutare la cultura da fusione nella migrazione bancaria e inserire nel piano di
 6. Monitorare latenza decisionale e canali di feedback dopo il go-live finché il nuovo schema non si consolida.
 
 ```text
-culture and impact assessment (extract)
-legacy A: committee paper decisions, latency 10 working days
-legacy B: corridor decisions, latency same day, unrecorded
-impact actions: recorded decisions within 1 day, schedule buffer +5 days per gate, retention for 14 scarce advisors
-communication: branch review facts published fortnightly, dates stated
-reinforcement metric: decision latency weekly, target 2 days by month 6
+valutazione cultura e impatto (estratto)
+legacy A: decisioni su documento di commissione, latenza 10 giorni lavorativi
+legacy B: decisioni informali, latenza nello stesso giorno, non registrate
+action impatto: registrare decisioni entro 1 giorno, buffer schedule +5 giorni per gate, retention per 14 advisor rari
+comunicazione: fatti review filiali pubblicati ogni due settimane, date dichiarate
+metrica di rinforzo: latenza decisionale settimanale, obiettivo 2 giorni entro il mese 6
 ```
 
 La valutazione tratta la cultura come realtà operativa misurabile anziché come atmosfera. La latenza decisionale per gruppo storico spiega la compressione di schedulazione subita dal piano e dimensiona onestamente il buffer. Registrare le decisioni informali preserva la velocità creando la traccia di audit, rispettando la cultura B e correggendone la debolezza. Fatti datati quindicinali competono con le voci su una cadenza fissa, l'unico modo in cui la comunicazione ufficiale prevale. La metrica di rinforzo dimostra se dopo il go-live emerga realmente un unico modello operativo.

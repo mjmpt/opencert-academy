@@ -1,14 +1,30 @@
 ---
 id: itil-l-3.4b
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-3.4]
 lang: ja
 title: "運用、提供、サポートの活動"
 summary: "移行後にサービスを運用し、提供し、サポートすることを説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["The product and service lifecycle", "operation, delivery and support", "management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (ITIL)"
+    checked: 2026-12-12
+    expect: ["product and service lifecycle"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 水道事業者は、漏水アラート、顧客メッセージング、現場クルー調整を1つのプラットフォームで運用しています。嵐の週の間、アラート量は3倍になり、メッセージテンプレートは住民を混乱させ、クルーは2つのキューから重複ジョブを受け取ります。プラットフォーム自体は利用可能に留まりましたが、顧客は、逃した訪問と曖昧なメッセージによってサービスを判断しました。当直マネージャーは、プラットフォームの運用と、アウトカムの提供と、両方に依存する人々のサポートを分けなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -56,11 +72,11 @@ summary: "移行後にサービスを運用し、提供し、サポートする�
 6. 人員配置、テンプレート、キュールールが次嵐前に共に変わるよう、ピークモードトリガーを設定します。
 
 ```text
-operation: platform available, capacity held
- delivery: duplicate jobs, vague templates, missed visits
-support: waits, updates, repeat contacts
-fix: single job queue, storm templates, peak triggers
-proof: visits completed once, messages understood
+水道事業のstorm mode trigger (alert率 > baselineの2倍):
+- Operate: auto-scaling capacityとsupplier SMS gateway throughputを確認
+- Deliver: 重複排除ルール付きの統合crew dispatch queueにまとめる
+- Support: 次の手順とETAを含む平易なstorm SMS templateと、増員call rotaを有効化
+- 証拠: 初回訪問修理の正確さを維持し、状態確認の再入電を半減
 ```
 
 このレビューは、運用を尊重しつつ、それが評決全体を主張することを許しません。提供の証拠は消費者の被害を名指し、サポートの証拠は信頼の被害を名指します。キューとテンプレートを共に修正することで、3つの活動が、ピークイベント中に3つの別レポートではなく1人の当直マネージャーを必要とする理由が分かります。
@@ -71,20 +87,24 @@ proof: visits completed once, messages understood
 | 提供 | アウトカムは人々に届いているか | 重複ジョブと逃した訪問 |
 | サポート | 人々は回復へ導かれているか | 曖昧なテンプレートと再電話 |
 
-## よくある落とし穴
+:::predict 冬のstormでengineerはbackend databaseを20分で復旧しましたが、住民には2時間更新がなく、混雑したcall centerへ電話が続き満足度が落ちました。どの2つのlive activityが分かれましたか？
+Operateは技術復旧を20分で達成しましたが、Supportとconsumer communicationは復旧中の案内に失敗しました。ITILではcomponent復旧と利用者支援は別の責務で、同時に実施する必要があります。
+:::
 
+:::warning よくある落とし穴
 - **稼働率をサービスの成功として報告すること。** 顧客は、サーバーの健全性だけでなく、訪問とメッセージを判断します。
 - **内部活動を提供として数えること。** 2回作られたジョブは、アウトカムが失敗する間も忙しそうに見えます。
 - **テンプレートを伴わずにテクノロジーを修正すること。** クルーが修理へ移動する間、住民にはガイダンスが必要です。
 - **習慣によってピークモードを運用すること。** 嵐トリガーは、人員配置、キュー、メッセージを共に変えなければなりません。
 - **重複キューを見落とすこと。** 正しく見える2つのキューでも、1つのアウトカムを壊すことがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - インシデントレビューでは、運用、提供、サポートの指標を分けます。
 - 提供を、消費者のアウトカムの適時性、正確さ、エクスペリエンスで判断します。
 - コミュニケーション品質を、準備ニーズを備えたサポート作業として扱います。
 - 運用、提供、サポートを共に調整するピークトリガーを使います。
+:::
 
 ## まとめ
 

@@ -69,21 +69,21 @@ Analysieren Sie die Terminabweichung des Terminals in Woche dreißig und bereite
 6. Protokollieren Sie die gewählte Maßnahme, aktualisieren Sie Prognosen wöchentlich und bewahren Sie die Basislinie.
 
 ```text
-critical path check (worked extract)
-status date: end of week 30; approved commissioning gate: week 48
-calendar: 5 working days/week; finish-to-start links; no leads/lags; no resource leveling
-crane manufacture: finish week 30; shipment: 6 weeks, finish week 36
-quay reinforcement/readiness: baseline finish week 36; current forecast week 38, 2 weeks late
-erection waits for shipment and quay readiness; 6 weeks from week 38 to week 44
-commissioning: 2 weeks; current controlling finish week 46
-baseline controlling path: 30 + max(6 shipment, 6 quay readiness) + 6 erection + 2 commissioning = 44 weeks
-baseline gate margin: 48 - 44 = 4 weeks = 20 working days
-current gate margin: 48 - 46 = 2 weeks = 10 working days; existing slip consumed 10 of 20 days
-additional 10 working days reaches week 48; any more delay breaches gate absent recovery/change
-shipment branch relative float: week 38 - week 36 = 2 weeks = 10 working days
-berth path: baseline week 42 + 3 working days = week 42.6 forecast
-berth gate float: 48 - 42.6 = 5.4 weeks = 27 working days
-berth relative float: 46 - 42.6 = 3.4 weeks = 17 working days
+Prüfung des kritischen Pfads (durchgerechneter Auszug)
+Statusstichtag: Ende Woche 30; genehmigtes Inbetriebnahme-Gate: Woche 48
+Kalender: 5 Arbeitstage/Woche; Ende-zu-Anfang-Verknüpfungen; keine Vorläufe oder Nachläufe; kein Ressourcenausgleich
+Kranfertigung: Ende Woche 30; Versand: 6 Wochen, Ende Woche 36
+Verstärkung/Bereitschaft Kaianlage: Baseline-Ende Woche 36; aktuelle Prognose Woche 38, 2 Wochen verspätet
+Aufrichten wartet auf Versand und Bereitschaft der Kaianlage; 6 Wochen von Woche 38 bis Woche 44
+Inbetriebnahme: 2 Wochen; aktueller maßgeblicher Abschluss Woche 46
+Maßgeblicher Baseline-Pfad: 30 + max(6 Versand, 6 Bereitschaft Kaianlage) + 6 Aufrichten + 2 Inbetriebnahme = 44 Wochen
+Baseline-Puffer bis Gate: 48 - 44 = 4 Wochen = 20 Arbeitstage
+Aktueller Puffer bis Gate: 48 - 46 = 2 Wochen = 10 Arbeitstage; bestehender Verzug hat 10 von 20 Tagen aufgebraucht
+Weitere 10 Arbeitstage führen zu Woche 48; jede weitere Verzögerung verfehlt das Gate ohne Aufholen oder Änderung
+Relativer Puffer des Versandzweigs: Woche 38 - Woche 36 = 2 Wochen = 10 Arbeitstage
+Liegeplatzpfad: Baseline Woche 42 + 3 Arbeitstage = Prognose Woche 42.6
+Puffer des Liegeplatzpfads bis Gate: 48 - 42.6 = 5.4 Wochen = 27 Arbeitstage
+Relativer Puffer des Liegeplatzpfads: 46 - 42.6 = 3.4 Wochen = 17 Arbeitstage
 ```
 
 Die Rechnung zeigt, dass die Kaiverzögerung die Hälfte der ursprünglichen Gate-Marge verbraucht, während der externe Meilenstein in Woche 48 unversehrt bleibt. Versand und Kaibereitschaft sind parallele Vorgänger; daher sind die zwei Wochen Differenz relativer Netzwerk-Puffer auf dem Versandzweig. Der Liegeplatzpfad besitzt 27 Arbeitstage bis zum Gate und 17 Arbeitstage relativ zu Woche 46.

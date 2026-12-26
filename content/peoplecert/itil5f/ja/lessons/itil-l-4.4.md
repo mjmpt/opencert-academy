@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.4
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.4]
 lang: ja
 title: "バリューチェーンの用語と活動"
 summary: "バリューチェーンの用語と、需要を価値に変える活動を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 小口配送ネットワークが夕方の容量を失っています。顧客への約束が、仕分け、輸送、配送計画よりも速く拡大しているためです。営業チームは翌日アップグレードを約束し、拠点は例外を非公式に吸収し、財務は利益がどこで漏れるかを見ることができません。オペレーションディレクターは、需要の投入、変換活動、産出、フィードバックを1つの流れにマッピングするバリューチェーン言語を求めています。そのため容量決定は、部分的な数字を持つ部門間の議論ではなくなります。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,12 @@ summary: "バリューチェーンの用語と、需要を価値に変える活�
 6. チェーンマップを公開し、営業約束が実質的に変わるたびにレビューします。
 
 ```text
-inputs: demand, capacity, partner and resource contributions
-activities: engage, design, obtain/build, deliver/support, improve
-outputs: delivered outcome, experience, feedback
-weak handoff: evening promise to depot capacity
-proof: flow time and exception cost by segment
+宅配サービスのバリューチェーンの引き継ぎ監査
+- 入力は郵便番号区域別に販売した夜間優先配送への切り替え件数。
+- Engage での販売時の約束が Deliver での集配所の仕分け能力を超える。
+- 記録に残らない夜間残業と手作業による配達経路の変更が発生する。
+- 締め切りを確約する前に、中継拠点の実際の余力を必ず確認する。
+- 期限内配送率の実績と例外対応費を毎週 Engage と Plan に戻す。
 ```
 
 このマップは、部門間の議論をフロー証拠に置き換えます。営業約束は次に、利益が漏れた引き渡しにおいて容量事実と出会います。非公式な例外作業は可視コストとなり、ディレクターは、開いた目で仕分け容量に資金を付けるか、約束を締めるかできます。届けられたアウトカムからのフィードバックは、エンゲージメント品質へ戻ります。
@@ -66,20 +83,24 @@ proof: flow time and exception cost by segment
 | 産出 | 期日に届けられた小包 | アウトカムとエクスペリエンスの証明 |
 | フィードバック | 苦情と例外 | 次サイクルに入る学び |
 
-## よくある落とし穴
+:::predict 仕分け速度はbarcode scanner導入で25%上がりましたが、18:00締切後に営業がcourier vanを過剰予約するため翌日配送率は改善しません。局所速度が効かないvalue-chain原則は何ですか？
+下流の制約や壊れたhandoffがflowを支配する場合、孤立したactivityの最適化ではend-to-end valueは改善しません。部門内速度ではなくconsumer outcomeと下流影響でvalue-chain変更を判断します。
+:::
 
+:::warning よくある落とし穴
 - **流れではなく部門をマッピングすること。** 組織の箱は、価値が実際に漏れる引き渡しを隠します。
 - **非公式な作業を無視すること。** 隠れた例外処理は、活動の真のコストを過小評価します。
 - **1つのリンクだけを最適化すること。** 局所速度は、次活動を枯渇させたり、洪水させたりすることがあります。
 - **チェーンとストリームを混同すること。** チェーンはシステムであり、ストリームはそれを通る1つの需要経路です。
 - **フィードバック産出を省くこと。** 提供経験は、エンゲージメントと設計決定へ再び入らなければなりません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 需要を、投入、活動、産出、フィードバックを通じてエンドツーエンドにたどります。
 - 各活動を、次活動への引き渡し品質で判断します。
 - システムレベルのチェーン回答と、ストリームレベルのフロー回答を区別します。
 - 非公式な補償作業を、チェーンの一部としてコスト付けします。
+:::
 
 ## まとめ
 

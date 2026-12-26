@@ -65,13 +65,13 @@ Ricostruire identificazione, analisi e coinvolgimento su misura per il programma
 6. Riesaminare l'analisi al gate progettuale registrando ogni cambio di priorità con la relativa motivazione.
 
 ```text
-stakeholder analysis (extract, gate 2)
-water utility asset manager: power high, interest high, need design data access
-tailor: engineering workshop, asset data on table, monthly
-farmers union spokesperson: power medium, interest high, need field maps and compensation
-tailor: evening sessions, plain language maps, answers before modelling
-regulator case officer: power gate, interest low, need evidence pack
-tailor: statutory submission timetable
+analisi stakeholder (estratto, gate 2)
+asset manager utility idrica: potere alto, interesse alto, serve accesso ai dati design
+adattamento: workshop engineering, dati asset disponibili, mensile
+portavoce farmers union: potere medio, interesse alto, servono mappe sul campo e compensazione
+adattamento: sessioni serali, mappe in linguaggio semplice, risposte prima del modelling
+case officer regulator: potere gate, interesse basso, serve evidence pack
+adattamento: calendario submission statutaria
 ```
 
 L'analisi separa i nomi di organizzazioni in persone responsabili con bisogni distinti. La voce del gestore idrico spiega perché la presenza junior fallisse: il canale non raggiungeva il diritto decisionale. La voce degli agricoltori abbina un bisogno elevato a un formato davvero frequentabile, mentre quella del regolatore protegge il calendario autorizzativo. La priorità segue ora insieme bisogno e potere anziché il volume di email ricevute.

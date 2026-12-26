@@ -1,14 +1,30 @@
 ---
 id: itil-l-1.3
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-1.3]
 lang: ja
 title: "サービス提供物とサービスの相互作用"
 summary: "サービス提供物と、プロバイダー、消費者、パートナーを結び付ける相互作用を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Discover how value is co-created", "Value co-creation"]
+  - url: https://www.peoplecert.org/help-and-support/faq-itil
+    title: "ITIL FAQ (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["Who is ITIL (Version 5) aimed at overall", "continual improvement"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 施設とITのチームが、地域オフィス向けの共有印刷サービスとアイデンティティサービスをサポートしています。オフィスマネージャーはチケットがチーム間を行ったり来たりすることに不満を述べており、サプライヤーは契約がデバイスのみを対象としていると言います。ユーザーは、サインインの失敗、アカウントのロック、給与週に失敗するプリンターを経験しています。サービスオーナーは、各当事者が行動できる言葉で提供物を説明しなければなりません。誰が何を提供し、誰が何を消費し、引き渡しのどこで時間や説明責任が失われうるかを示す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,100 @@ summary: "サービス提供物と、プロバイダー、消費者、パート�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。共有職場提供物の記述に関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな学習図
+
+```oca-walkthrough
+{
+  "id": "itil-l-1-3-interactions",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Service Interactions",
+  "title": "職場のservice interactionを追跡する",
+  "caption": "利用者の困りごとから専門team、hardware vendorまで、handoffと責任を示します。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "nodes": [
+    {
+      "id": "user",
+      "role": "利用者",
+      "label": "給与処理が停止"
+    },
+    {
+      "id": "desk",
+      "role": "Service Desk",
+      "label": "利用者経路を担当"
+    },
+    {
+      "id": "idteam",
+      "role": "Identity team",
+      "label": "badgeとSSOを確認"
+    },
+    {
+      "id": "vendor",
+      "role": "vendor",
+      "label": "hardwareを修理"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "desk",
+      "label": "利用者からService Desk"
+    },
+    {
+      "from": "desk",
+      "to": "idteam",
+      "label": "Service DeskからIdentity team"
+    },
+    {
+      "from": "idteam",
+      "to": "vendor",
+      "label": "Identity teamからvendor"
+    }
+  ],
+  "steps": [
+    {
+      "label": "給与処理の停止を受付",
+      "note": "Service Deskが利用者への連絡と進捗を所有します。",
+      "badge": "利用者への説明責任を引き継がない。",
+      "activeNodes": [
+        "user",
+        "desk"
+      ],
+      "activeEdge": "user->desk",
+      "states": {
+        "user": "給与処理が停止",
+        "desk": "利用者経路を担当"
+      }
+    },
+    {
+      "label": "badgeとSSOを確認",
+      "note": "Identity teamがaccessの原因を特定します。",
+      "badge": "必要な専門teamへ適切にescalate。",
+      "activeNodes": [
+        "desk",
+        "idteam"
+      ],
+      "activeEdge": "desk->idteam",
+      "states": {
+        "idteam": "badgeとSSOを確認"
+      }
+    },
+    {
+      "label": "hardwareを修理",
+      "note": "vendorが機器を修理し、Service Deskへ結果を返します。",
+      "badge": "外部handoffにもownerを置く。",
+      "activeNodes": [
+        "idteam",
+        "vendor"
+      ],
+      "activeEdge": "idteam->vendor",
+      "states": {
+        "vendor": "hardwareを修理"
+      }
+    }
+  ]
+}
+```
+
 ## 実践での進め方
 
 共有職場サービスのための提供物の記述と相互作用の経路を起草し、給与週の失敗に照らして検証します。
@@ -50,11 +160,12 @@ summary: "サービス提供物と、プロバイダー、消費者、パート�
 6. その記述を、依頼者とサプライヤーの両方が読む場所に公開し、サービスレコードからリンクします。
 
 ```text
-offering: workplace sign in and printing for regional offices
-consumer outcome: staff work without access delay
-included: identity support, print repair, guided requests
-excluded: personal device repair (separate offering)
-handoff owner: service desk for user facing path
+公開済みのサービス提供内容（地域拠点のサインインと印刷）
+- 利用者は地域拠点の従業員。
+- 目標は、従業員が遅滞なくサインインし、給与関連書類を印刷できること。
+- 認証障害の調査、印刷キューへのアクセス、機器ベンダーへの出動依頼を含む。
+- 自宅の私物プリンターは対象外。
+- Service Desk が解決まで利用者への連絡とエスカレーション期限の管理を担う。
 ```
 
 この記述は、デバイス修理をより広い職場のアウトカムから分けることで、サプライヤーの紛争を決着させます。引き渡しの所有者は、専門家チームが修理作業を行う場合でも、ユーザーの経路を所有します。試験のシナリオは、その分離を評価します。パートナーがサービスの内部で実際の仕事を行っていることを否定することなく、説明責任がどこにあるかを示すためです。
@@ -65,20 +176,24 @@ handoff owner: service desk for user facing path
 | 相互作用の経路 | 価値はどう移動するか | 引き渡しで証拠と時間が失われる |
 | 役割の見方 | ここで誰が提供し、誰が消費するか | 説明責任が建物をたどる |
 
-## よくある落とし穴
+:::predict printer supplierはhardware修理SLAを4時間で守りましたが、printer ID不足のticketがITとFacilities間を往復し、地域職員は2日待ちました。利用者体験全体を直す責任者は誰ですか？
+社内service providerと指名されたService Ownerです。supplierは契約範囲の修理を果たしましたが、capabilityとhandoffをまとめてconsumer outcomeを実現するのはworkplace service providerの責任です。
+:::
 
+:::warning よくある落とし穴
 - **除外事項のない提供物を書くこと。** すべてが含まれるように聞こえるため、すべての失敗が誰か他の人のせいになります。
 - **引き渡しではなく箱だけをマッピングすること。** チームは完全に見えても、その間のユーザーの経路が崩壊することがあります。
 - **部門を役割として扱うこと。** チームは、同じ週に1つのサービスを提供し、別のサービスを消費することがあります。
 - **サプライヤーにユーザーのアウトカムを定義させること。** デバイスの条項では、サインインのエクスペリエンスや給与週のプレッシャーはカバーされません。
 - **記述をスライドデッキに留めておくこと。** それをサービスレコードに公開し、依頼者がそこで行動できるようにします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 範囲に関する質問を判断する前に、消費者、アウトカム、含まれるもの、除外されるものを述べます。
 - シナリオでチケットの跳ね返りや証拠の喪失が述べられるときは、相互作用の経路をたどります。
 - プロバイダーと消費者の役割を、部門図ではなく相互作用ごとに固定します。
 - 最も近い専門家チームよりも、説明責任を負う引き渡しの所有者を選びます。
+:::
 
 ## まとめ
 

@@ -65,14 +65,14 @@ Richten Sie die Änderungssteuerung für die Bibliotheksmigration ein und führe
 6. Kommunizieren Sie Entscheidung und Liefertermin an die antragstellende Stelle und die betroffenen Teams.
 
 ```text
-change record CR-014 (extract)
-request: exam invigilation reporting module, examinations office, week 28
-full request estimate: +3 weeks, $42,000, analyst diverted from testing, timetable data risk
-cumulative: 9th change this phase, milestone float now 4 days
-decision: change board approves reduced scope; sponsor authority for the data commitment to be checked
-reduced-scope forecast: +1 week for analysis, revised supplier estimate pending
-authorization pending: proposed contract variation 7, revised schedule and funding decision
-reserve release: none recorded
+Änderungsdatensatz CR-014 (Auszug)
+Antrag: Modul für Prüfungsaufsichtsberichte, Prüfungsbüro, Woche 28
+Schätzung des vollständigen Antrags: +3 Wochen, $42,000, Analyst wird vom Testen abgezogen, Risiko für Terminplandaten
+Kumuliert: 9. Änderung in dieser Phase, Terminpuffer jetzt 4 Tage
+Entscheidung: Change Board genehmigt reduzierten Umfang; Befugnis des Sponsors zur Datenzusage ist zu prüfen
+Prognose des reduzierten Umfangs: +1 Woche für die Analyse, neue Lieferantenschätzung ausstehend
+Genehmigung ausstehend: vorgeschlagene Vertragsänderung 7, überarbeiteter Terminplan und Finanzierungsentscheidung
+Freigabe der Reserve: nicht dokumentiert
 ```
 
 Das Protokoll verknüpft den Antrag mit seiner Wirkung auf die Analystenkapazität und dem Risiko der Stundenplandaten. Die Betrachtung der kumulierten Änderungen macht die vier verbleibenden Puffertage sichtbar, bevor Arbeiten freigegeben werden. Einkauf, Terminplanung und Finanzen müssen Umfang, Terminplan und genehmigtes Budget abgleichen, bevor ein Arbeitsauftrag erteilt wird.

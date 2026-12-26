@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.1
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.1]
 lang: ja
 title: "ITILバリューシステム"
 summary: "ITILバリューシステムの構成要素と、その目的を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["ITIL Value System", "value chain activities"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The ITIL Value System and its role in translating opportunity and demand into value", "The four dimensions shaping digital product and service management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 全国小売業者が、店舗、eコマース、サプライチェーンシステム向けに別々の戦略を長年持った後、サポートを再構成しています。各領域は自らの指標を最適化し、サプライヤーは矛盾する変更通知を受け取り、改善プロジェクトは同じ専門家を奪い合っています。最高執行責任者は、機会と需要がどのように価値になるか、ガバナンスがどこで方向付けし、日常のバリューチェーン作業がどこで起き、プラクティスと改善が全体配置をどこで一貫させるかを示す、1つのシステム絵図を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -38,6 +54,122 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
 
 検証には、行ったばかりの変更に関する記憶ではなく、新鮮な観察が必要です。小売業のバリューシステムマップに関するチケットレコードを再度開き、変更前の値、実施したアクション、変更後の値を同じフィールドで比較します。直後の結果だけでなく、永続性も確認します。間違った場所に保存された設定、間違ったグループに付与されたロール、間違ったサービスレコードにリンクされた文書は、ざっと目にしただけでは合格してしまい、次の監査や次のインシデントで失敗します。隣接する項目も横目で確認します。サプライヤーレコードが変更されたなら、サービスの消費者レコードが現在有効な契約を指していることを確認します。価値ストリームマップが変更されたなら、所有者と現在のステップ数がチームのボードと依然として一致していることを確認します。プラクティスガイドが更新されたなら、ローカルの手順が新しいバージョンを指しており、もはや誰も所有していないダウンロード済みのコピーを指していないことを確認します。参照した正確な情報源、日付、成功を証明したフィールドを記録しておくことで、レビュアーは再度ログインを求めることなく、その確認を繰り返すことができます。その習慣によって、もっともらしい回答が証拠に変わります。証拠こそ、2つの選択肢がどちらも役立ちそうに聞こえても、提示された目標、範囲、制約に一致するのが1つだけである場合に、試験の選択肢が評価するものです。
 
+## インタラクティブな学習図
+
+```oca-walkthrough
+{
+  "id": "itil-l-4-1-value-system",
+  "mode": "flow",
+  "platform": "ITIL (Version 5) Value System",
+  "title": "5つのValue System componentでvalueを実現する",
+  "caption": "OpportunityとDemandを受け、component間の連携でValueを作り、学びを継続します。",
+  "trademark": "説明用のサービス管理演習。ITILはPeopleCertの登録商標です。OpenCert AcademyはPeopleCertと提携または承認されていません。",
+  "nodes": [
+    {
+      "id": "in",
+      "role": "input",
+      "label": "OpportunityとDemand"
+    },
+    {
+      "id": "gov",
+      "role": "方向付け",
+      "label": "PrinciplesとGovernance"
+    },
+    {
+      "id": "vc",
+      "role": "実行",
+      "label": "Value ChainとPractices"
+    },
+    {
+      "id": "ci",
+      "role": "学習",
+      "label": "Continual Improvement"
+    },
+    {
+      "id": "val",
+      "role": "outcome",
+      "label": "Value"
+    }
+  ],
+  "edges": [
+    {
+      "from": "in",
+      "to": "gov",
+      "label": "filterと優先順位"
+    },
+    {
+      "from": "gov",
+      "to": "vc",
+      "label": "方向と制限"
+    },
+    {
+      "from": "vc",
+      "to": "ci",
+      "label": "live evidence"
+    },
+    {
+      "from": "ci",
+      "to": "val",
+      "label": "持続するoutcome"
+    }
+  ],
+  "steps": [
+    {
+      "label": "OpportunityとDemandを評価",
+      "note": "価値のある需要や機会だけをworkへ進めます。",
+      "badge": "triggerのないworkはcapacityを浪費。",
+      "activeNodes": [
+        "in"
+      ],
+      "states": {
+        "in": "triggerを確認"
+      }
+    },
+    {
+      "label": "PrinciplesとGovernanceで方向付け",
+      "note": "権限、compliance、責任を定めます。",
+      "badge": "矛盾するsupplier通知を防ぐ。",
+      "activeNodes": [
+        "in",
+        "gov"
+      ],
+      "activeEdge": "in->gov",
+      "states": {
+        "gov": "制限と優先順位を決定"
+      }
+    },
+    {
+      "label": "Value ChainとPracticesで実行",
+      "note": "end-to-end flowを共通のpracticeで支えます。",
+      "badge": "practicesは複数activityを支える。",
+      "activeNodes": [
+        "gov",
+        "vc"
+      ],
+      "activeEdge": "gov->vc",
+      "states": {
+        "vc": "連携して提供"
+      }
+    },
+    {
+      "label": "Continual Improvementでvalueを高める",
+      "note": "運用evidenceを全componentの改善に戻します。",
+      "badge": "Value Systemは組織図ではない。",
+      "activeNodes": [
+        "vc",
+        "ci",
+        "val"
+      ],
+      "activeEdge": "ci->val",
+      "states": {
+        "ci": "横断学習",
+        "val": "一貫したvalue"
+      }
+    }
+  ]
+}
+```
+
 ## 実践での進め方
 
 小売業のバリューシステムを1ページに描き、矛盾する通知をその中に配置します。
@@ -50,11 +182,12 @@ ITILバリューシステムは、組織が調整された構成要素を通じ�
 6. 1ページシステムを公開し、ガバナンスを回避する矛盾する通知経路を廃止します。
 
 ```text
-triggers: demand and opportunity recorded
-governance: direction, limits, accountability
-value chain: activities that create and deliver value
-practices: proven recurring ways of work
-improvement: evidence routed to owners
+小売業者の Value System 調整記録
+- POS、Web、倉庫 DB の技術者が優先順位付きのバックログを共有する。
+- 矛盾する通知を廃止し、供給者の変更時間帯とリスク区分を統一する。
+- Engage → Plan → Obtain/Build → Transition → Deliver & Support の流れを図示する。
+- 変更、インシデント、問題、供給者の各管理手順をまとめて業務に合わせる。
+- 全販売チャネルの決済と在庫の不具合を担当者を明記して毎週検討する。
 ```
 
 この1ページシステムは、小売業者に共有マップを与えます。矛盾する通知は、人格の衝突ではなくガバナンス回避として可視化されます。改善証拠は次に、店舗、eコマース、サプライシステムを横断して移動できます。各構成要素が絵図の中に場所を持ち、所有者が付着しているためです。
@@ -66,20 +199,24 @@ improvement: evidence routed to owners
 | バリューチェーン | どの活動が価値を創出するか | エンゲージ、設計、提供、サポート |
 | プラクティスと改善 | どう働き、どう学ぶか | 共有手順、送られた証拠 |
 
-## よくある落とし穴
+:::predict supplier通知の矛盾を直すため、Governance、Value Chain、Practices、Principles、Improvementの5部署へ組織を分ける提案です。なぜValue Systemの誤解ですか？
+Value Systemは相互作用するcapabilityとflowを示し、報告組織図ではありません。5部署に分けると新たなsiloができます。Guiding Principles、practice、governance、continual improvementは全teamを横断して働きます。
+:::
 
+:::warning よくある落とし穴
 - **バリューシステムを組織図として扱うこと。** 構成要素は方向付けと流れを表し、報告ラインを表しません。
 - **各領域が単独で最適化すること。** コストを輸出する局所的勝利は、システムの目的を壊します。
 - **ガバナンスの配置を省くこと。** 所有者のいない制限は、矛盾する通知とリスクの高い変更を招きます。
 - **プラクティスとチェーン活動を混同すること。** プラクティスはチェーンの流れ内部の反復作業を導きます。
 - **改善を証拠不足にさせること。** 指標が局所レポートに留まると、領域横断学習は止まります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 5つの構成要素と、各構成要素が答える質問を名指します。
 - トリガーを、機会あるいは需要から実現された価値へたどります。
 - 局所行動を判断する前に、ガバナンス制限と説明責任を配置します。
 - パフォーマンス証拠を、構成要素全体にわたる改善へ送ります。
+:::
 
 ## まとめ
 

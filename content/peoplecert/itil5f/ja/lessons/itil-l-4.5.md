@@ -1,14 +1,30 @@
 ---
 id: itil-l-4.5
 exam: itil5f
+exam_version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
+objective_ids: [itil-4.5]
 lang: ja
 title: "マネジメントプラクティスとプラクティスガイド"
 summary: "マネジメントプラクティス、プラクティスガイド、それらのローカル採用を説明します。"
+origin: ai-draft
+sources:
+  - url: https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154
+    title: "ITIL Foundation (Version 5) (PeopleCert)"
+    checked: 2026-12-11
+    expect: ["management practices", "official practice guides support consistent"]
+  - url: https://www.itil.com/professionals/certifications/ITIL-Foundation-Version-5
+    title: "ITIL Foundation (Version 5) (itil.com)"
+    checked: 2026-12-11
+    expect: ["The guiding principles that inform practical decision-making", "The practices that enable digital product and service delivery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief ケース
 施設グループが、インシデント対応、問題レビュー、変更承認を、誰も書き留めなかった尊敬されるローカル習慣で運用しています。シニアコーディネーターが去ると、応答品質は拠点ごとに変わり、新人はステップを発明し、監査人は各チームがどの実績あるプラクティスに従うかを尋ねます。オペレーションリードは、公式ガイドを通じて採用され、ローカル文脈に適応され、文書所有ではなくアウトカムで測られるマネジメントプラクティスを求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -50,11 +66,11 @@ summary: "マネジメントプラクティス、プラクティスガイド、�
 6. 月次でアウトカムをレビューし、ガイドステップが拠点現実で失敗する場所でローカル手順を改訂します。
 
 ```text
-practices adopted: incident, problem, change
-owner per practice: named coordinator lead
-guide reference: official practice guides linked
-local procedure: required steps only, evidence standard
-measures: outcome success, repeats removed, change success
+Wave 1 (課題主導): Incident Management, Problem Management, Change Enablement
+責任: 各practiceにPractice Ownerを指定し、公式Practice Guidesに紐付ける
+現地手順: 1ページの簡潔なdepot手順と、ticket証拠の必須field
+アウトカム指標: service復旧時間 | 再発incidentの削減 | change成功率
+レビュー周期: 毎月のアウトカムレビューで、depotの実態変化に合わせて手順を更新
 ```
 
 採用は、個人的な熟練を組織的な能力に変えます。拠点は、重要な場所でローカル適応を保持し、証拠と指標は比較可能となります。1人の専門家の退任はサービスのリスクではなくなります。手順、トレーニング、指標がプラクティスを担うためです。監査人は、ガイドからローカル手順へ、次にアウトカムレコードへのトレースを得ます。
@@ -66,20 +82,24 @@ measures: outcome success, repeats removed, change success
 | ローカル手順 | 短い拠点ステップ、証拠ルール | 誰も使わないコピーされたマニュアル |
 | 指標 | プラクティスごとのアウトカム成功 | チケット数だけ |
 
-## よくある落とし穴
+:::predict 中規模企業がITIL Practice Guide 34冊すべてを購入し、90日で全practiceを一斉導入し、SharePointに全teamの署名済み手順があるかで成功を測ります。失敗する理由を2つ挙げてください。
+1) completeness主導の一斉導入は、運用上の高priority課題から進めず書類負荷を増やします。2) 文書所持はshelfwareを示すだけです。practice導入の証拠は復旧高速化、再発incident減少、change成功率向上などのoutcomeです。
+:::
 
+:::warning よくある落とし穴
 - **習慣がプラクティスの代わりに立つこと。** 文書化されていないスキルは、それを持つ人と共に去ります。
 - **ガイドを厳格にコピーすること。** 調整されていない採用は、小規模チームが維持できない作業を生みます。
 - **あらゆるプラクティスを再発明すること。** ローカルの発明は実績あるガイダンスを浪費し、学習を遅らせます。
 - **文書所有を測ること。** アウトカムが採用を証明し、棚の上の品を証明しません。
 - **プラクティスをマッピングしないこと。** 重複手順と孤立タスクは、欠けた所有権から従います。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プラクティスを、それが確実に生むアウトカムで定義します。
 - 公式ガイドを採用の土台として使い、次にローカル手順を調整します。
 - 採用されたあらゆるプラクティスに、所有者とアウトカム指標を割り当てます。
 - 所有権の欠如を閉じるために、プラクティスをバリューチェーン流れにマッピングします。
+:::
 
 ## まとめ
 

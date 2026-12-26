@@ -63,12 +63,12 @@ Progetti la strategia di comunicazione, i cicli di feedback e i prodotti di repo
 6. Campioni la chiusura dei cicli nella review settimanale e pubblichi il tasso di risposta e qualsiasi cambio di modello apportato.
 
 ```text
-communication matrix (extract)
-union representatives: duty patterns, 4 weeks ahead, formal pack, monthly session, answer in minutes
-depot managers: roster pack, 2 weeks ahead, system plus email, comment in system, answer 2 days
-drivers: personal change notice, 48 hours ahead, text message, short code reply, answer same shift
-steering pack: monthly, fixed template, decisions page first
-loop sample week 6: 94 percent answered within norm
+matrice comunicazione (estratto)
+rappresentanti sindacali: turni, 4 settimane prima, pacchetto formale, sessione mensile, risposta in minuti
+manager depot: pacchetto roster, 2 settimane prima, sistema più email, commento nel sistema, risposta 2 giorni
+driver: avviso personale change, 48 ore prima, SMS, risposta breve, risposta nello stesso turno
+steering pack: mensile, template fisso, pagina decisioni all’inizio
+campione loop settimana 6: 94 percento con risposta entro la norma
 ```
 
 La matrice sostituisce il PDF settimanale illeggibile con prodotti tempificati sulle decisioni per pubblico. Gli anticipi vengono dalle decisioni che ciascun gruppo deve prendere, non dalla convenienza del progetto. Il campione dei cicli dimostra che il feedback chiude entro le norme dichiarate e la correzione della formulazione per i conducenti mostra il ciclo che cambia il contenuto in pubblico. La governance ottiene il suo pacchetto mensile fisso mentre i depositi ottengono una lista quotidiana di eccezioni che apriranno davvero.

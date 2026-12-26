@@ -69,15 +69,15 @@ Erstellen und baselinen Sie den Terminplan der Terminalerweiterung über Tiefbau
 6. Veröffentlichen Sie den Terminplanmanagementplan mit Rhythmus, Schwellenwerten und Änderungsweg.
 
 ```text
-schedule baseline extract
-civil berth works: predictive network, tide windows, milestone week 40
-cranes: manufacture ends week 30, shipment ends week 36
-parallel quay reinforcement: ready week 36
-erect weeks 36 to 42, then commission through week 44
-commissioning gate: week 48, shared with port operations
-software: increments every 3 weeks, integration event week 44
-three point example: (10 + 4x14 + 18) / 6 = 14 weeks
-baseline version 1.0, dependent dredging project notified
+Terminplan-Baseline (Auszug)
+Bauarbeiten am Liegeplatz: prädiktives Netzwerk, Tidefenster, Meilenstein Woche 40
+Krane: Fertigung endet Woche 30, Versand endet Woche 36
+Parallelverstärkung der Kaianlage: bereit Woche 36
+Aufrichten Wochen 36 bis 42, danach Inbetriebnahme bis Woche 44
+Inbetriebnahme-Gate: Woche 48, gemeinsam mit Hafenbetrieb
+Software: Inkremente alle 3 Wochen, Integrationsereignis Woche 44
+Drei-Punkt-Beispiel: (10 + 4x14 + 18) / 6 = 14 Wochen
+Baseline-Version 1.0, abhängiges Baggerprojekt benachrichtigt
 ```
 
 Der Auszug zeigt hybride Planung in einem Artefakt. Agile Softwaredetails bleiben kurzfristig, während die Integration fest an der Krankette hängt. Die Dreipunktrechnung bleibt nachvollziehbar, und die frühe Benachrichtigung des Baggerprojekts macht Koordination zu einer gesteuerten Abhängigkeit.
