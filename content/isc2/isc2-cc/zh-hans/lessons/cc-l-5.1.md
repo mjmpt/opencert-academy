@@ -9,7 +9,7 @@ summary: "如何在数据全生命周期中实施保护：分类与标记、数�
 origin: ai-draft
 sources:
   - url: https://csrc.nist.gov/glossary/term/encryption
-    title: "Encryption (NIST CSRC glossary)"
+    title: "加密 (NIST CSRC glossary)"
     checked: 2026-12-23
     expect: ["encryption"]
   - url: https://csrc.nist.gov/glossary/term/hash_function
@@ -106,19 +106,19 @@ status: draft
 IT 安全负责人的方案如下：
 
 ```text
-Classification: Public / Internal / Confidential / Restricted
-  Client files = Confidential; bank and ID data = Restricted
-  Labels applied in the document system; defaults to Confidential
+分类：Public / Internal / Confidential / Restricted（公开 / 内部 / 机密 / 受限）
+  客户文件 = Confidential；银行和身份数据 = Restricted
+  在文档系统中应用标签；默认级别为 Confidential
 Encryption
-  At rest: full-disk encryption on all laptops and PCs (AES)
-  In transit: TLS for email between firms; secure client portal
-  Keys: escrowed recovery keys in the directory, access restricted
-Integrity: signed PDFs for court filings (digital signatures)
-DLP: block Restricted data to external email and USB; warn on Confidential
-Retention: client matters 10 years after closure; then delete; legal hold
-  process owned by the records manager
-Disposal: drives purged (cryptographic erase) or shredded by a certified
-  vendor; certificate per device recorded in the asset register
+  静态数据：所有笔记本电脑和 PC 启用全盘加密（AES）
+  传输中：公司之间的电子邮件使用 TLS；使用安全客户门户
+  密钥：恢复密钥托管在目录服务中，并限制访问
+完整性：提交法院的 PDF 使用数字签名
+DLP：阻止 Restricted 数据发送到外部邮箱或 USB；对 Confidential 数据发出警告
+保留：客户事项结案后保留 10 年，然后删除；法律保全期间除外
+  流程由记录管理人员负责
+处置：由认证服务商对硬盘执行清除（密码学擦除）或物理粉碎，
+  并将每台设备的证明记录在资产登记册中
 ```
 
 ### 旧 PC 出售为何失控

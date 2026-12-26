@@ -131,10 +131,10 @@ sources:
 簡潔な意思決定記録を使うと、ループを明確に保てます。
 
 ```text
-Observed: submission loses a saved form during an offline test.
-Impact: the Sprint Goal is still achievable, but reliability is at risk.
-Adaptation: preserve a local draft and test reconnect behavior.
-Follow-up: inspect duplicate handling with dispatch users at Review.
+観察結果：オフラインテスト中、送信時に保存済みフォームが失われる。
+影響：Sprint Goal は達成可能だが、信頼性が損なわれるおそれがある。
+適応：端末内の下書きを保持し、再接続時の動作をテストする。
+フォローアップ：レビューで配車担当者と重複処理を検査する。
 ```
 
 この記録はスクラムの成果物に取って代わるものではありません。チームが学んだことと計画を変更した理由を伝える助けになります。スプリントバックログは開発者の計画であり、理解が深まるにつれて発展します。プロダクトオーナーはプロダクトバックログの順序に責任を持ち、新たな根拠に基づいて優先順位を見直せます。その後、チームは選んだ適応がうまくいったと決めつけず、実際の結果を期待と比較します。

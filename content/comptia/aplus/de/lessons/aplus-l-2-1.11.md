@@ -1,14 +1,42 @@
 ---
 id: aplus-l-2-1.11
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.11]
 lang: de
 title: "Linux-Grundlagen für Clients: Shell-Befehle, Berechtigungen, Pakete und Dienste"
 summary: "So arbeiten Sie auf einem Linux-Desktop oder -Server über die Befehlszeile: Navigation und Dateien, Berechtigungen und Eigentümerschaft, sudo, Paketmanager, Prozesse, Dienste, Netzwerkbefehle sowie Datenträger- und Dateisystemtools."
+origin: ai-draft
+sources:
+  - url: https://www.man7.org/linux/man-pages/man1/chmod.1.html
+    title: "chmod(1) Linux manual page"
+    checked: 2026-11-24
+    expect: ["chmod"]
+  - url: https://www.man7.org/linux/man-pages/man8/sudo.8.html
+    title: "sudo(8) Linux manual page"
+    checked: 2026-11-24
+    expect: ["sudo"]
+  - url: https://documentation.ubuntu.com/server/how-to/software/package-management/
+    title: "Package management (Ubuntu Server documentation)"
+    checked: 2026-11-24
+    expect: ["apt"]
+  - url: https://www.man7.org/linux/man-pages/man1/grep.1.html
+    title: "grep(1) Linux manual page"
+    checked: 2026-11-24
+    expect: ["grep"]
+  - url: https://man7.org/linux/man-pages/man1/journalctl.1.html
+    title: "journalctl(1) Linux manual page"
+    checked: 2026-12-26
+    expect: ["--disk-usage", "--vacuum-size"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Der Entwickler-Laptop einer Webagentur läuft unter Ubuntu. Der Entwickler ist im Urlaub, und der Helpdesk muss drei Dinge für eine Kollegin beheben: Ein freigegebenes Skript lässt sich nicht ausführen („Permission denied“), die Festplatte ist fast voll, und ein lokaler Webserverdienst muss nach einer Konfigurationsänderung neu gestartet werden. Der Helpdesk hat noch nie mit Linux gearbeitet. Eine kleine Auswahl an Befehlen deckt all dies ab.
+:::
 
 ## Was Sie wissen müssen
 
@@ -86,10 +114,10 @@ Linux-Desktops nutzen Umgebungen wie GNOME oder KDE Plasma mit jeweils eigener E
 
 ```text
 $ ls -l /srv/scripts/build.sh
--rw-r--r-- 1 dev webteam 3120 Nov 20 build.sh
+-rw-r--r-- 1 dev webteam 3120 Nov 20 09:14 /srv/scripts/build.sh
 $ sudo chmod 750 /srv/scripts/build.sh
 $ ls -l /srv/scripts/build.sh
--rwxr-x--- 1 dev webteam 3120 Nov 20 build.sh
+-rwxr-x--- 1 dev webteam 3120 Nov 20 09:14 /srv/scripts/build.sh
 ```
 
 Die Kollegin gehört zur Gruppe `webteam`, sodass sie das Skript über die Lese- und Ausführungsrechte der Gruppe starten kann.
@@ -100,12 +128,53 @@ Die Kollegin gehört zur Gruppe `webteam`, sodass sie das Skript über die Lese-
 $ df -h /
 Filesystem      Size  Used Avail Use% Mounted on
 /dev/nvme0n1p2  468G  455G   13G  98% /
-$ sudo du -sh /var/log/* | sort -h | tail -3
- 22G /var/log/journal
-$ sudo journalctl --vacuum-size=2G
+$ journalctl --disk-usage
+Archived and active journals take up 22.0G in the file system.
 ```
 
-Alte Protokolle waren die Ursache. Bereinigen Sie außerdem Paket-Caches mit `sudo apt clean` und entfernen Sie nicht mehr benötigte Pakete mit `sudo apt autoremove`.
+```oca-lab
+{
+  "id": "aplus-l-2-1-11-journal",
+  "type": "terminal",
+  "cwd": "/home/tech",
+  "title": "Speicherwarnung vor einer Änderung der Aufbewahrung prüfen",
+  "prompt": "Ermitteln Sie die Belegung des Root-Dateisystems und des Journals. Die Simulation zeigt Beispieldaten und löscht keine Dateien.",
+  "promptText": "tech@studio:~$",
+  "hostTitle": "tech@studio:~",
+  "envBadge": "Simulation",
+  "welcome": "Ermitteln Sie die Belegung des Root-Dateisystems und des Journals. Die Simulation zeigt Beispieldaten und löscht keine Dateien.",
+  "tasks": [
+    {
+      "id": "root",
+      "prompt": "Zeigen Sie die Belegung des Root-Dateisystems in gut lesbaren Einheiten an.",
+      "hint": "df -h /",
+      "accept": [
+        "^df\\s+\\-h\\s+/$"
+      ]
+    },
+    {
+      "id": "logs",
+      "prompt": "Ermitteln Sie die Gesamtgröße der aktiven und archivierten Journaldateien.",
+      "hint": "journalctl --disk-usage",
+      "accept": [
+        "^journalctl\\s+\\-\\-disk\\-usage$"
+      ]
+    }
+  ],
+  "commands": {
+    "df -h /": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/nvme0n1p2  468G  455G   13G  98% /",
+    "journalctl --disk-usage": "Archived and active journals take up 22.0G in the file system."
+  }
+}
+```
+
+:::predict Ein Kollege zieht von den angezeigten 22 GB einfach 2 GB ab und verspricht sofort 20 GB freien Platz. Was fehlt in seiner Rechnung?
+Die Gesamtgröße umfasst aktive und archivierte Dateien. Die Grenze in `journalctl --vacuum-size=2G` gilt für archivierte Dateien. Aktive Dateien belegen weiterhin Platz. Klären Sie vor einer Zusage, wie viel sich gemäß den Aufbewahrungsregeln tatsächlich entfernen lässt.
+:::
+
+Auf dem Dateisystem liegen 455 GB Daten. Selbst ohne Journaldateien bliebe der größte Teil belegt. Vergleichen Sie die Werte mit der letzten Messung. Blieb das Journal bei 22 GB, während sich das Laufwerk über Nacht füllte, suchen Sie nach einer anderen Ursache. Prüfen Sie mit den Verantwortlichen etwa ein neues Build-Verzeichnis oder eine große lokale Projektkopie.
+
+Bewahren Sie Unterlagen für die Untersuchung des Vorfalls auf. Genehmigt der Verantwortliche eine kürzere Aufbewahrung, dokumentieren Sie Ausgangswerte und Maßnahme. Wiederholen Sie danach beide Abfragen. Prüfen Sie, ob der Entwickler einen neuen Build speichern kann. Messen Sie den freien Platz nach dem nächsten Lauf erneut. Sinkt er rasch, ermitteln Sie die Wachstumsrate und den schreibenden Prozess. Wer Pakete ohne Prüfung der Abhängigkeiten entfernt, riskiert eine weitere Störung.
 
 **Webserver nach einer Konfigurationsänderung neu starten.**
 
@@ -125,20 +194,20 @@ Linux hat einen einzigen Verzeichnisbaum, der bei `/` beginnt. Wichtige Ordner: 
 
 Notieren Sie jede Änderung im Ticket zusammen mit den genau verwendeten Befehlen.
 
-## Häufige Fehler
-
+:::warning Häufige Fehler
 - **`rm -rf` unachtsam verwenden.** Es gibt keinen Papierkorb; prüfen Sie zuerst den Pfad.
 - **`chmod 777` zur Behebung von Berechtigungsproblemen.** Das gibt jedem Vollzugriff; setzen Sie nur die benötigten Bits.
 - **Dauerhaft als root arbeiten.** Verwenden Sie `sudo` für einzelne Befehle.
 - **Konfigurationsdateien bearbeiten, ohne sie zu testen.** Nutzen Sie die Testoption des Dienstes, sofern verfügbar.
 - **`apt update` vor der Installation vergessen**, sodass die Paketliste veraltet ist.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Verwenden Sie gängige Befehle: ls, pwd, cd, cp, mv, rm, mkdir, cat, grep, find, nano, man, ps, top, kill, df, du, ip, ping, curl, dig, ssh.
 - Verwalten Sie Berechtigungen und Eigentümerschaft mit chmod und chown; setzen Sie sudo und su angemessen ein.
 - Installieren und aktualisieren Sie Software mit apt und dnf.
 - Verwalten Sie Dienste mit systemctl und lesen Sie Protokolle mit journalctl.
+:::
 
 ## Zusammenfassung
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 On a Tuesday at 11:00, a technician updated the firmware of the office's core switch "because the update was available". The switch rebooted, took 12 minutes to come back, and the call center lost every call during that time. Nobody had approved the change, there was no rollback plan, and the update changed a default VLAN setting that broke two printers. Change management exists to prevent exactly this.
+:::
 
 ## What you need to know
 
@@ -90,7 +90,7 @@ How the switch firmware update should have gone:
 
 ```text
 Change request CR-2026-118
-Purpose:    Firmware 17.9.4 fixes a security vulnerability on the core switch
+Purpose:    Apply the approved security update to the core switch
 Scope:      Core switch SW-CORE-01; all wired users, phones, printers
 Type:       Normal
 Risk:       Medium (reboot required; config defaults may change)
@@ -117,19 +117,78 @@ Review the change calendar each week so related changes do not collide in the sa
 
 Record conflicts and their resolution in the change log.
 
-## Common pitfalls
+### Check the recovery time before starting
 
+The team has one hour on Sunday. The rehearsal took 12 minutes to boot the previous image, 3 minutes to restore the saved configuration and 5 minutes to validate calls and printing. Those tasks run in sequence. The 06:40 decision point leaves exactly 20 minutes. There is no allowance for a second boot or a missing file.
+
+:::predict What should the change owner do if the previous image cannot be found at 05:55?
+Hold the change. Recover the approved image, verify it against the change record and confirm the revised timing with the owner. A configuration backup by itself cannot restore the earlier firmware. Starting while someone searches for the image puts the only recovery window at risk.
+:::
+
+Keep an acceptance sheet beside the change record. Name the person responsible for each test, the device to use and the evidence to attach. A link light on the phone port says little about whether an agent can place and receive a call. A printer that produces a local status page may still be unreachable from the accounting network.
+
+After the exercise, record the actual duration of each recovery step. If validation took longer than expected, move the decision point earlier in the next proposal or request a longer window. Have the service owner approve that adjustment before scheduling another attempt.
+
+```oca-lab
+{
+  "id": "aplus-l-2-4-2-window",
+  "type": "branch",
+  "title": "Decide whether to continue CR-2026-118",
+  "prompt": "Follow the approved plan as the window closes.",
+  "start": "verify",
+  "nodes": {
+    "verify": {
+      "prompt": "At 06:34 all ports are up. The test phone rings, but neither accounting printer has received a job. What should happen now?",
+      "choices": [
+        {
+          "label": "Declare success because the switch is forwarding traffic.",
+          "verdict": "avoid",
+          "outcome": "Two acceptance tests are missing.",
+          "explain": "The scope includes both printers. Switch status alone cannot prove that the queues work."
+        },
+        {
+          "label": "Run a print test from accounting and record the result before 06:40.",
+          "verdict": "best",
+          "outcome": "The test covers the affected service.",
+          "explain": "The remaining time allows a targeted check while preserving the agreed recovery period.",
+          "next": "deadline"
+        }
+      ]
+    },
+    "deadline": {
+      "prompt": "It is 06:40. Both printer tests still fail. The technician suggests another ten minutes of investigation.",
+      "choices": [
+        {
+          "label": "Start the approved rollback and notify the service owner.",
+          "verdict": "best",
+          "outcome": "The team retains the full recovery period.",
+          "explain": "Use the previous image and saved configuration. Repeat the phone and printer tests before closing the window."
+        },
+        {
+          "label": "Keep troubleshooting until 06:50.",
+          "verdict": "avoid",
+          "outcome": "Only ten minutes would remain.",
+          "explain": "The rehearsal required twenty minutes. Continuing would put the 07:00 handover at risk."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Making changes "because the update was available"** during business hours.
 - **No rollback plan**, or one that was never tested.
 - **Skipping release notes**, missing changed defaults.
 - **Not updating documentation** after the change.
 - **Treating every change as an emergency** to avoid the CAB.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the elements of change management: documented process, purpose, scope, risk analysis, test results, rollback plan, change board approval, end-user acceptance, implementation and review.
 - Distinguish standard, normal and emergency changes.
 - Explain maintenance windows, change freezes and the CAB's role.
+:::
 
 ## Summary
 

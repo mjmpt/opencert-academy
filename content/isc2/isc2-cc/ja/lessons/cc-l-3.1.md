@@ -111,22 +111,22 @@ ID 台帳にはあらゆる種類のアカウントを含める必要があり�
 ID 管理チームの計画は次のとおりです。
 
 ```text
-Joiner
-  - HR system is the source of truth; new hire event creates account
-  - Identity proofing at onboarding desk (photo ID checked, recorded)
-  - Role-based access packages: "ED nurse", "Radiology nurse", "Lab tech"
-Mover
-  - HR job change event: add new role package, remove old one after 14 days
-Leaver
-  - HR termination event: disable account, VPN and badge within 1 hour
-  - Contractors: end date mandatory; accounts expire automatically
-Privileged
-  - Separate admin accounts, MFA, PAM vault, quarterly review
-Service accounts
-  - Inventory; owner assigned; svc_lab_export reduced from domain admin
-    to read access on the lab export share
-Access reviews
-  - Quarterly for clinical systems and admins; yearly for others
+入社
+  - 人事システムを正とし、入社イベントでアカウントを作成
+  - オンボーディング窓口で身元を確認（写真付き身分証を確認して記録）
+  - ロールベースのアクセスパッケージ: "ED nurse", "Radiology nurse", "Lab tech"
+異動
+  - 人事の異動イベントで新しいロールパッケージを追加し、14日後に旧パッケージを削除
+退職
+  - 人事の退職イベントで、1時間以内にアカウント、VPN、バッジを無効化
+  - 契約者: 終了日を必須にし、アカウントは自動的に期限切れ
+特権アカウント
+  - 管理者用アカウントを分離し、MFA、PAM 保管庫、四半期レビューを適用
+サービスアカウント
+  - 一覧化して所有者を割り当て、svc_lab_export の権限をドメイン管理者から
+    ラボのエクスポート共有への読み取り権限に縮小
+アクセスレビュー
+  - 臨床システムと管理者は四半期ごと、その他は年次で実施
 ```
 
 ### 過去の整理

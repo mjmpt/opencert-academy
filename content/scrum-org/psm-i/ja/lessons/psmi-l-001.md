@@ -66,10 +66,10 @@ sources:
 観察結果と解釈を区別するには、簡潔な証拠メモが役立ちます。
 
 ```text
-Observation: 14 of 30 sampled users reached the final appointment step.
-Limit: The sample covers one clinic and two weekdays.
-Open question: Did the new search filter cause abandonment?
-Next inspection: Compare completion with the prior flow and observe users.
+観察結果：サンプルの30人中14人が予約の最終手順まで進んだ。
+制約：サンプルは1つの診療所の平日2日間を対象としている。
+未解決の問い：新しい検索フィルターが途中離脱の原因か。
+次の検査：以前のフローと完了率を比較し、利用者を観察する。
 ```
 
 このメモだけでは、ユーザーが利用をやめた理由は証明できません。観察結果とその限界を検査できるようにします。これを基に、チームは小規模な実験や追加データが必要かを判断できます。後に証拠によって説明が変わった場合は、以前の推測を擁護するのではなく、見解を更新します。

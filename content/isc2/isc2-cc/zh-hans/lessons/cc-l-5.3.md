@@ -141,24 +141,24 @@ NIST 指南（SP 800-61）如今将事件响应与网络安全框架（CSF）功
 }
 ```
 
-## Contain spread without destroying volatile forensic evidence
+## 在不破坏易失性取证证据的前提下遏制扩散
 
-The security lead's new setup:
+安全负责人制定的新方案：
 
 ```text
-IR plan approved by CEO; incident manager on call 24/7 (rota)
-Severity levels: 1 (critical, business stopped) to 4 (low)
-Playbook: ransomware
-  Detect: EDR alert or user report -> SOC triage within 15 min
-  Contain: isolate affected endpoints via EDR (do not power off);
-           disable compromised accounts; block known C2 addresses
-  Evidence: memory capture from 2 hosts; disk images; chain of custody form
-  Notify: incident manager -> CEO, legal, insurer hotline within 1 h
-  Eradicate: remove malware, reset credentials, patch entry point
-  Recover: restore from immutable backups; monitor 14 days
-  Lessons learned: meeting within 5 working days; report to board
-Exercises: tabletop every quarter; one technical drill per year
-Out-of-band: phone tree and a separate messaging workspace
+IR 计划已获 CEO 批准；事件经理按轮值表 24/7 待命
+严重级别：1（严重，业务中断）至 4（低）
+处置手册：勒索软件
+  检测：EDR 告警或用户报告 -> SOC 在 15 分钟内分诊
+  遏制：通过 EDR 隔离受影响的终端（不要断电）；
+           禁用遭攻陷的账户；阻止已知 C2 地址
+  证据：采集 2 台主机的内存；制作磁盘镜像；填写证据保管链表单
+  通报：事件经理在 1 小时内 -> 通知 CEO、法务和保险公司热线
+  根除：移除恶意软件、重置凭据、修补入侵入口
+  恢复：从不可变备份还原；监控 14 天
+  经验总结：在 5 个工作日内召开会议；向董事会报告
+演练：每季度进行一次桌面演练；每年进行一次技术演练
+带外通信：电话通知链和独立的消息工作区
 ```
 
 ### 下一次事件的表现

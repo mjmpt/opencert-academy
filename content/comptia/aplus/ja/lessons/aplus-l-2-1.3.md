@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-1.3
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.3]
 lang: ja
 title: "Windowsツール：タスクマネージャー、MMCスナップイン、システムユーティリティ"
 summary: "タスクマネージャー、イベントビューアー、デバイスマネージャー、ディスクの管理、タスクスケジューラ、サービス、パフォーマンスモニター、コンピューターの管理、システム情報、リソースモニター、レジストリエディターを使ってWindowsの問題を診断・修復する方法を学びます。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/win32/eventlog/event-logging
+    title: "Event Logging (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["event logging"]
+  - url: https://learn.microsoft.com/en-us/sysinternals/
+    title: "Sysinternals (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["sysinternals"]
+  - url: https://learn.microsoft.com/en-us/windows-hardware/manufacture/desktop/windows-recovery-environment--windows-re--technical-reference
+    title: "Windows Recovery Environment technical reference (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows re"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 経理担当者が「午後になると毎回PCが遅くなる」、さらにWindows Update後にスキャナーが動かなくなったと訴えています。また、午後3時になると誰も使っていない古いバックアップツールのポップアップとともにビープ音が鳴るとのことです。現場での対応時間は30分しかありません。Windowsには、何が動作しているか、何が失敗したか、どのデバイスにドライバーの問題があるか、何が定期実行に設定されているかを確認できる標準ツールが備わっており、追加ソフトを入れずに原因を特定できます。
+:::
 
 ## 押さえておくべきこと
 
@@ -88,19 +108,33 @@ summary: "タスクマネージャー、イベントビューアー、デバイ�
 
 現場を離れる前に、通常問題が発生する時間帯でもPCが正常に動作することをユーザーと確認し、翌日の午後にチケットを再確認するリマインダーを設定しておきます。
 
-## よくある落とし穴
+### 作業例：午後に再発する問題の調査を再現可能にする
 
+申告には時間帯の特徴があります。プロセス一覧を一度見ただけでチケットを閉じず、現地時刻を記録し、今まさに遅くなっているかをユーザーに確認します。Task ManagerでCPU、メモリ、ディスク、ネットワークの現在値を比較し、Performanceでメモリグラフと稼働時間を確認します。このケースには有力な手掛かりがあります。15時のメモリ使用率が92%、`SyncAgentOld.exe`が2.1 GBを使用しています。これはある時点の測定であり、そのプロセスだけが唯一の原因だとは証明しません。スタートアップ設定を変える前に、プロセス名、使用リソース、時刻、ユーザーへの影響を記録します。
+
+Startup appsでは`SyncAgentOld`が有効で、影響度が「高」です。スケジュールタスクは「OldBackup-Daily 15:00」です。古いバックアップツールがまだ必要か、管理者に確認します。チケットの説明に沿ってスタートアップ項目とタスクを無効にします。管理者が確認するまでは、タスクを削除したりアプリをアンインストールしたりしません。ポリシー上削除可能であれば、承認と変更を記録します。通常の午後の時間帯に端末を観察するか、Performance Monitorのデータコレクターセットで関係するカウンターを1日分取得します。次の15時の時間帯を、当初のメモリ値とユーザー申告と比較します。無効化しただけで原因が解決したと決めつけず、変更が再発症状を改善したかを確かめます。
+
+スキャナーについては、Windows Update後にDevice Managerが警告を示し、Driverタブには本日の日付が記録されています。この順序は症状と一致しますが、ドライバー変更の前に証拠を残します。スキャナー型番と現在のドライバー詳細を確認し、利用可能かつポリシーで許可されていればRoll Back Driverを実行します。ユーザーとスキャンを試し、結果を記録します。Event Viewer > Systemにはドライバーインストールイベントが表示される場合があり、Reliability Monitorでは更新とスキャナー障害を時系列で確認できます。これらの画面は経緯の証拠になりますが、実際のスキャン手順のテストに代わるものではありません。
+
+完了したチケットにはタイムスタンプ、使用したツール、関連するプロセスとドライバーの詳細、実行した操作、承認、変更後の結果を含めます。内蔵ツールで確認できる問題に対して、無関係なユーザーデータをエクスポートしたりレジストリを変更したりしないでください。翌日の午後も遅い場合は、同じ変更を繰り返すのではなく、新しいPerformance Monitorの記録とTask Managerの値を比較します。ロールバック後もスキャナーが動作しない場合は証拠を保管し、例のとおりベンダーに更新ドライバーを問い合わせます。
+
+:::predict 古いスタートアップ項目を無効にしましたが、翌日の午後にもユーザーから遅いと報告されました。最初にどの証拠を比較しますか。また「スタートアップを無効にした」だけで再発する性能問題を解決済みにできないのはなぜですか？
+新しい15時のTask ManagerまたはPerformance Monitorの値とユーザー影響を、最初のメモリ使用率92%、対象プロセス2.1 GBという観察結果と比べます。無効化は変更を行ったことを示すだけで、時間帯に依存する症状が止まった証明ではありません。通常の問題時間帯に結果を観察する必要があります。
+:::
+
+:::warning よくある落とし穴
 - **Task Managerでシステムプロセスを終了すること。** Windowsがクラッシュする恐れがあるため、自分が把握しているユーザーアプリのみを終了してください。
 - **バックアップなしでレジストリを編集すること。** 必ず先に対象キーをエクスポートしてください。
 - **スタートアップアプリを無差別にすべて無効化すること。** セキュリティツールやドライバー関連ツールが必要になる場合があります。
 - **Reliability Monitorを見落とすこと。** 何がいつ変わったのかをタイムラインで素早く把握できます。
 - **`msconfig`を診断スタートアップやセーフモードのまま放置すること。** 調査後は通常スタートアップに戻してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Task Managerの各タブを使った高負荷アプリの特定・停止とスタートアップ項目の管理。
 - タスクに応じたMMCスナップインの選択（Event Viewer、Disk Management、Task Scheduler、Device Manager、Certificate Manager、Local Users and Groups、Performance Monitor、Group Policy Editor）。
 - System Information、Resource Monitor、System Configuration、Disk Cleanup、Optimize Drives、Registry Editorの適切な使い分け。
+:::
 
 ## まとめ
 

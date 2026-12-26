@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small insurance broker bought five laptops from a retail store to save money. On setup day, the IT contractor cannot join them to the company domain, cannot turn on BitLocker from the usual menu, and cannot connect to them with Remote Desktop. All five run Windows 11 Home. The owner asks why "Windows is Windows" does not apply, and what it will cost to fix. This lesson explains the editions and how to choose.
+:::
 
 ## What you need to know
 
@@ -118,20 +118,55 @@ Finally, plan upgrades before end of support, not after. Make a list of PCs whos
 
 Keep that replacement list in the asset system and review it with the owner every quarter until it is empty.
 
-## Common pitfalls
+### Worked example: resolve the five-laptop edition gap
 
+The broker's request has three separate requirements: join the company domain, use BitLocker management, and accept Remote Desktop support. Confirm each requirement before quoting an upgrade. Start by recording the edition and version from Settings > System > About or `winver` for all five devices. The starting edition is Windows 11 Home on each laptop. The evidence matters because a support request that only needs an outbound Remote Desktop client would not, by itself, require the device to host Remote Desktop. Here the broker explicitly needs domain join, BitLocker management and inbound support, which match the Pro features listed above.
+
+Next, check the procurement record. A product key is not a substitute for proof of the license channel, and an OEM license is tied to the device it shipped with. Ask the owner or reseller to confirm the upgrade license and retain the receipt or volume licensing record with the asset. Do not promise Enterprise features or volume rights from a retail Pro key. If the broker needs Enterprise-level controls, confirm the applicable organizational licensing path before planning that change. For this five-device case, the stated need is met by Pro, so the support plan is to purchase five eligible Pro upgrades and retain evidence for each device.
+
+Use one laptop as the pilot. Record its current edition, user, asset tag and important business data. Apply the Pro key through Settings > System > Activation > Change product key, restart, and verify Windows 11 Pro in Settings > System > About. Then validate domain join, the approved BitLocker configuration and the permitted Remote Desktop host setting. Keep recovery keys in the directory as the operating procedure requires. Only after the owner accepts the pilot should the same documented sequence be scheduled for the other four laptops. If activation or a required feature fails, stop and compare the license record, edition and device policy instead of repeating the same key entry across the fleet.
+
+For handover, update the asset record with the previous and current edition, license evidence, date, technician and test result. Include whether the device can host Remote Desktop, not just whether the client can connect out. Keep the output of `winver` or the About page as evidence, but do not place a product key or BitLocker recovery key in an ordinary ticket. The owner can then see the cost, the five-device rollout status and which endpoint still needs action.
+
+:::predict The pilot now shows Windows 11 Pro, but the technician has not tested domain join or Remote Desktop host access. What evidence is still missing before the owner can approve the remaining four upgrades?
+Record successful domain join and an approved inbound Remote Desktop host test, plus the required BitLocker management check and the license evidence for the pilot. The edition label alone does not prove those operating requirements were completed.
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-2-1-1-edition-decision",
+  "type": "branch",
+  "title": "Choose the edition from the ticket evidence",
+  "prompt": "Select the edition and next check that fit the user's stated requirements.",
+  "trademark": "Windows is a trademark of Microsoft Corporation. OpenCert Academy is independent of Microsoft.",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "A business laptop must join the company domain, be managed with BitLocker, and accept Remote Desktop support. It currently runs Windows 11 Home. What should the technician recommend?",
+      "choices": [
+        {"label": "Plan an eligible in-place upgrade to Windows 11 Pro, verify the license record, then test each required feature on a pilot.", "verdict": "best", "outcome": "The recommendation matches the listed Pro capabilities and includes an evidence check.", "explain": "The lesson identifies domain join, BitLocker management and Remote Desktop host as Pro features. Confirm the upgrade license and test the pilot before scheduling the remaining devices."},
+        {"label": "Leave Home installed because every Windows edition can host Remote Desktop.", "verdict": "avoid", "outcome": "The selected edition does not meet the stated host requirement.", "explain": "Home can act as a Remote Desktop client but cannot accept host connections. It also lacks the listed domain join and full BitLocker management features."},
+        {"label": "Buy Enterprise immediately without checking the organization's licensing path.", "verdict": "avoid", "outcome": "The recommendation skips the required licensing evidence.", "explain": "Enterprise uses an organizational licensing path. Confirm that path and the actual feature requirement before quoting an edition."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Buying consumer PCs with Home for a business domain.** They cannot join and need an upgrade.
 - **Confusing Remote Desktop client and host.** Home can connect out, not accept connections.
 - **Upgrading 32-bit to 64-bit in place.** It requires a clean install.
 - **Ignoring end-of-support dates.** Unsupported versions get no security patches.
 - **Losing license records.** Keep proof of purchase and keys in a secure system.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify which features belong to Home, Pro, Pro for Workstations, Enterprise and Education.
 - Choose an edition for a business scenario (domain join, BitLocker, Group Policy, RDP host).
 - Explain upgrade paths and licensing types (retail, OEM, volume).
 - Know the 32-bit versus 64-bit limits and Windows 11 requirements.
+:::
 
 ## Summary
 

@@ -104,17 +104,16 @@ NIST 将学习过程划分为连续的三个层次：
 安全负责人设计了如下计划：
 
 ```text
-All staff (quarterly): 10-minute module on social engineering levers;
-  monthly 1-page tip; posters near printers and doors
-Finance (role training):
-  - Payment change procedure: call back on known number, second approver
-    for any new payee or amount > 5,000 EUR
-  - Session on BEC and AI voice and video fakes, with demo
-Reception: visitor sign-in, no tailgating, challenge unknown people politely
-Simulations: monthly phishing tests, varied difficulty; one vishing test
-  per quarter for finance
-Reporting: "Report phishing" button in email client; hotline; no blame
-Metrics to partners each quarter: click rate, report rate, time to report
+全体员工（每季度）：用 10 分钟学习社会工程学施压手段；
+  每月提供 1 页提示；在打印机和门附近张贴海报
+财务（岗位培训）：
+  - 付款变更流程：回拨已知号码；任何新收款方或金额超过 5,000 EUR
+    的付款都需第二位审批人批准
+  - 通过演示讲解 BEC、AI 语音和视频伪造
+前台：访客登记；禁止尾随；礼貌询问身份不明者
+模拟演练：每月开展难度不同的钓鱼测试；财务每季度进行一次语音钓鱼测试
+报告：邮件客户端中的“报告钓鱼”按钮；热线；不追责
+每季度向合伙人报告指标：点击率、报告率、报告耗时
 ```
 
 ### 最初几个月的效果

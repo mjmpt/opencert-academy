@@ -156,26 +156,26 @@ NIST SP 800-145 は、**クラウドコンピューティング（cloud computin
 }
 ```
 
-## Verify who secures data, identity, OS, and hardware
+## データ、ID、OS、ハードウェアの保護責任者を確認する
 
-The security officer's response:
+セキュリティ責任者の対応:
 
 ```text
-Immediate
-  - Block public access on the bucket; enable account-wide "block public access"
-  - Review access logs: who downloaded what, when (breach assessment)
-  - Notify the data protection officer for breach notification decisions
-Responsibility map (shared with management)
-  Booking system (IaaS VMs): agency patches OS, configures firewall, data, IAM
-  Email (SaaS): provider runs app; agency manages users, MFA, sharing settings
-  File storage (PaaS object storage): provider runs service; agency sets access
-Ongoing controls
-  - MFA for all cloud admins; remove 14 unused access keys
-  - CSPM tool: daily scan, alerts for public storage or open ports
-  - Encryption at rest with customer-managed keys for passport scans
-  - Logging of all data access to a separate security account
-  - AI policy: no passport or customer data into public AI tools
-  - Review provider SOC 2 report yearly
+直ちに実施
+  - バケットへの公開アクセスを遮断し、アカウント全体で「公開アクセスをブロック」を有効化
+  - アクセスログを確認: 誰が、いつ、何をダウンロードしたか（侵害評価）
+  - データ保護責任者へ連絡し、侵害通知の要否を判断
+責任分担表（経営陣と共有）
+  予約システム（IaaS VM）: 組織がOSにパッチを適用し、ファイアウォール、データ、IAMを設定
+  メール（SaaS）: プロバイダーがアプリを運用。組織がユーザー、MFA、共有設定を管理
+  ファイルストレージ（PaaSオブジェクトストレージ）: プロバイダーがサービスを運用。組織がアクセスを設定
+継続的な対策
+  - すべてのクラウド管理者にMFAを適用。未使用のアクセスキー14個を削除
+  - CSPMツール: 毎日スキャンし、公開ストレージや開放ポートを検知したらアラート
+  - パスポート画像は顧客管理キーを使って保存時に暗号化
+  - すべてのデータアクセスを別のセキュリティアカウントへ記録
+  - AIポリシー: パスポート情報や顧客データを公開AIツールへ入力しない
+  - プロバイダーのSOC 2レポートを年次レビュー
 ```
 
 ### 社長への説明

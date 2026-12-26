@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A help desk team wants to test a new application on Windows 10, Windows 11 and Ubuntu before rolling it out, without needing three physical PCs. A developer needs an old version of a database tool that only runs on an outdated OS. And the security team asks for a safe way to open suspicious email attachments. All three needs can be met with client-side virtualization, if the host hardware and settings are right.
+:::
 
 ## What you need to know
 
@@ -111,20 +111,32 @@ Keep a short record for each VM: its purpose, owner, guest OS and version, netwo
 
 Store ISO files and VM templates in one known folder so the team builds new VMs from the same approved sources.
 
-## Common pitfalls
+### Diagnose the host before changing the VM
 
+When a VM will not start, separate a host problem from a guest operating system problem. If Task Manager reports that virtualization is disabled, check the device's firmware settings for Intel VT-x or AMD-V before reinstalling the guest. If Hyper-V is unavailable, confirm the Windows edition and the required firmware support. A guest operating system cannot correct a host setting that prevents the hypervisor from starting.
+
+For a VM that starts but responds slowly, inspect host memory use, disk activity, storage type, and assigned virtual CPUs. The host and all running VMs share physical resources. More virtual CPUs do not guarantee better performance; an oversized allocation can make scheduling harder. If the host is paging to disk, reduce concurrent workload or review the VM allocation rather than assuming the guest application is defective. Check whether integration services or guest tools are installed when display, network, or time behavior is poor.
+
+Choose the network mode from the task. An external or bridged switch puts the VM on the physical network, which can be appropriate for a required network test but exposes the guest to that network. An internal or host-only switch limits communication to the host and other VMs. Use that isolation for legacy software when external access is not required. A checkpoint helps return a VM to an earlier state, but it remains dependent on the VM's disks and is not an independent recovery copy. Keep a separate backup when the data must be recoverable.
+
+:::warning Common pitfalls
 - **Virtualization disabled in firmware.** The hypervisor will not start or VMs fail with an error.
 - **Too little RAM on the host.** Host and VMs page to disk and become slow.
 - **Treating snapshots as backups.** They depend on the original disk and are not a copy.
 - **Bridging a legacy, unpatched VM onto the network.** Use an internal switch.
 - **Forgetting guest licensing and patching.**
+:::
 
-## Exam focus
+:::predict A Windows 11 Pro test PC has a Hyper-V VM that used to work, but the VM now fails to start. Task Manager reports “Virtualization: Disabled” after a firmware reset. Should you reinstall the guest OS first?
+No. The evidence points to the host firmware setting. Confirm the system's supported virtualization option, enable Intel VT-x or AMD-V in UEFI, save the change, and restart. Then verify that Task Manager reports virtualization as enabled and try the VM again. Reinstalling the guest would not repair a host setting that prevents the hypervisor from running.
+:::
 
+:::exam-lens Exam focus
 - Explain the purpose of client-side virtualization: testing, legacy software, labs, sandboxing, cross-platform use.
 - Compare type 1 and type 2 hypervisors.
 - List host requirements: CPU virtualization support, RAM, storage, network and OS edition.
 - Compare VMs, containers and sandboxes, and the security needs of each.
+:::
 
 ## Summary
 

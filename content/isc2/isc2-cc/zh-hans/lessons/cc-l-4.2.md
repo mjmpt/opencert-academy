@@ -161,24 +161,24 @@ status: draft
 
 ## 在网络区域之间执行明确的信任边界
 
-The architect's new design:
+架构师的新设计：
 
 ```text
-Internet
+互联网
   |
-Edge firewall (deny by default)
-  |-- DMZ: public website, mail relay       (443/25 in; web -> DB 5432 only)
+边界防火墙（默认拒绝）
+  |-- DMZ：公共网站、邮件中继       (443/25 入站；Web -> DB 仅 5432)
   |
-Core firewall between internal zones
-  |-- VLAN 10 Staff PCs          -> servers on app ports only
-  |-- VLAN 20 Student devices    -> internet only; library portal 443
-  |-- VLAN 30 Servers (payroll)  <- from staff app subnet and admin jump host
-  |-- VLAN 40 Lab instruments    <- from lab PCs only; no internet
-  |-- VLAN 50 Cameras/IoT        -> video recorder only
-  |-- VLAN 60 Management         <- admin jump host with MFA only
-  |-- VLAN 99 Quarantine (NAC)   -> remediation server only
-Remote access: ZTNA for staff apps; VPN + MFA for admins via jump host
-NAC: 802.1X for staff and student Wi-Fi; unknown devices to quarantine
+内部区域之间的核心防火墙
+  |-- VLAN 10 员工 PC          -> 仅允许使用应用端口访问服务器
+  |-- VLAN 20 学生设备          -> 仅可访问互联网；图书馆门户 443
+  |-- VLAN 30 服务器（薪资）    <- 来自员工应用子网和管理员跳板机
+  |-- VLAN 40 实验室仪器        <- 仅允许来自实验室 PC；不可访问互联网
+  |-- VLAN 50 摄像头/IoT        -> 仅可访问录像机
+  |-- VLAN 60 管理区            <- 仅允许来自启用 MFA 的管理员跳板机
+  |-- VLAN 99 隔离区（NAC）     -> 仅可访问修复服务器
+远程访问：员工应用使用 ZTNA；管理员通过跳板机使用 VPN + MFA
+NAC：员工和学生 Wi-Fi 使用 802.1X；未知设备进入隔离区
 ```
 
 ### 重演蠕虫传播场景

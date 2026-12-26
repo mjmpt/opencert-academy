@@ -139,7 +139,7 @@ status: draft
 
 ## リスク対応と残留リスクを文書化する
 
-The IT coordinator builds a short risk register for the board:
+IT コーディネーターは、理事会向けに簡潔なリスク台帳を作成します。
 
 ```text
 ID  資産                     脅威 / 脆弱性                                   L   I   リスク  対応策

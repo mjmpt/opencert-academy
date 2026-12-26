@@ -66,10 +66,10 @@ Sprint 待办列表是由开发人员制定并供其使用的计划。随着新�
 简单的证据记录有助于区分观察结果和解释：
 
 ```text
-Observation: 14 of 30 sampled users reached the final appointment step.
-Limit: The sample covers one clinic and two weekdays.
-Open question: Did the new search filter cause abandonment?
-Next inspection: Compare completion with the prior flow and observe users.
+观察结果：抽样的30名用户中，有14名到达预约的最后一步。
+局限：样本仅涵盖一家诊所的两个工作日。
+待解问题：新搜索筛选器是否导致用户中途退出？
+下一步检查：将完成率与此前流程比较，并观察用户使用情况。
 ```
 
 这份记录无法证明用户停止使用的原因。它让观察结果及其局限可供检视。随后，团队可以决定是否需要开展小型实验或收集更多数据。如果后续证据改变了原先的解释，团队应更新看法，而不是为先前的猜测辩护。

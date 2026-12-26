@@ -138,25 +138,25 @@ status: draft
 }
 ```
 
-## Match sanitization method to media sensitivity and reuse
+## メディアの機密度と再利用に応じてサニタイズ方法を選ぶ
 
-The security officer's plan:
+セキュリティ担当者の計画：
 
 ```text
-Inventory
-  - Single asset register; endpoint management feeds laptops automatically
-  - Asset tags on all hardware; monthly reconciliation: purchases vs register
-    vs devices seen on network
-  - Cloud resources listed via provider APIs; owner tag required
-Ownership: every asset has owner + user; project data classification noted
-Physical
-  - Server room: badge access for 4 named people, entry log, camera,
-    door alarm if held open > 30 s (extinguisher removed)
-  - Reception sign-in, visitor badges, escorts; clean desk checks monthly
-Devices
-  - MDM on laptops and phones: encryption, PIN, remote wipe, locate
-  - Lost device: report to IT within 1 hour; remote wipe; incident ticket
-Retirement: certified wipe or shredding; certificate linked to asset record
+インベントリ
+  - 資産台帳を一元化し、エンドポイント管理からノート PC 情報を自動登録
+  - 全ハードウェアに資産タグを付け、購入記録と台帳を毎月照合
+    し、ネットワーク上で検出されたデバイスとも突合
+  - クラウドリソースはプロバイダー API 経由で登録し、所有者タグを必須化
+所有権：すべての資産に所有者と利用者を割り当て、プロジェクトデータの分類を記録
+物理的セキュリティ
+  - サーバールーム：指定された 4 人にバッジアクセスを許可し、入室記録とカメラを設置
+    ドアが 30 秒を超えて開いたままなら警報（消火器は撤去済み）
+  - 受付での記帳、来訪者バッジ、同行を実施し、クリアデスクを毎月確認
+デバイス
+  - ノート PC とスマートフォンを MDM で管理：暗号化、PIN、遠隔消去、位置特定
+  - デバイス紛失時：1 時間以内に IT へ報告し、遠隔消去してインシデントチケットを作成
+廃棄：認証済み消去または破砕を行い、証明書を資産記録に紐付け
 ```
 
 ### 顧客への回答

@@ -160,21 +160,21 @@ status: draft
 }
 ```
 
-## Tune detection and blocking rules at the network edge
+## 调整网络边界的检测与阻止规则
 
-The team's explanation to management:
+团队向管理层作出的说明：
 
 ```text
-Black Friday slowdown: application-layer DDoS from a botnet
-  Would have helped: cloud DDoS protection + CDN, rate limits on search,
-                     WAF rules, prearranged plan with ISP
-Hotel Wi-Fi: evil twin MITM; rep logged in to a fake webmail page
-  Would have helped: always-on VPN on laptops, MFA on email, training
-Warehouse PC: ransomware (trojan from a fake invoice attachment)
-  Detected by: EDR (encryption behaviour), contained by isolating the PC
-  Would have helped more: email attachment filtering, no admin rights,
-                          segmented file shares, offline backups
-Monitoring: IDS on the internet edge, IPS mode after tuning; SIEM rules
+黑色星期五期间速度变慢：僵尸网络发起应用层 DDoS
+  可起到帮助的措施：云端 DDoS 防护 + CDN、限制搜索频率、
+                     WAF 规则、与 ISP 预先制定的方案
+酒店 Wi-Fi：伪造热点实施 MITM；员工登录了虚假的 Webmail 页面
+  可起到帮助的措施：笔记本电脑始终启用 VPN、电子邮件启用 MFA、开展培训
+仓库 PC：勒索软件（伪造发票附件中的木马）
+  检测方式：EDR（加密行为）；遏制方式：隔离该 PC
+  还可采取的措施：过滤电子邮件附件、不授予管理员权限、
+                          分段文件共享、离线备份
+监控：在互联网边界部署 IDS，调优后启用 IPS 模式；配置 SIEM 规则
 ```
 
 ### 调优 IPS

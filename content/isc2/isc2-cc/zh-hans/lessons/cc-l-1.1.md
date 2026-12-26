@@ -161,7 +161,7 @@ status: draft
 
 ## 在事件复盘中应用安全属性
 
-The contractor writes a one-page plan for the clinic, grouping fixes by goal:
+承包商按目标归类改进措施，为诊所编写一页计划：
 
 ```text
 机密性（周一误发邮件事件）

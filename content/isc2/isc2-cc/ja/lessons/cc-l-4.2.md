@@ -159,26 +159,26 @@ DMZ のサーバーが侵害されても、攻撃者はまだ内部ネットワ�
 }
 ```
 
-## Enforce explicit trust boundaries between zones
+## ゾーン間の信頼境界を明確に設定する
 
-The architect's new design:
+アーキテクトが設計した新しい構成:
 
 ```text
-Internet
+インターネット
   |
-Edge firewall (deny by default)
-  |-- DMZ: public website, mail relay       (443/25 in; web -> DB 5432 only)
+境界ファイアウォール（デフォルトで拒否）
+  |-- DMZ: 公開Webサイト、メールリレー       (443/25の受信。WebからDBへは5432のみ)
   |
-Core firewall between internal zones
-  |-- VLAN 10 Staff PCs          -> servers on app ports only
-  |-- VLAN 20 Student devices    -> internet only; library portal 443
-  |-- VLAN 30 Servers (payroll)  <- from staff app subnet and admin jump host
-  |-- VLAN 40 Lab instruments    <- from lab PCs only; no internet
-  |-- VLAN 50 Cameras/IoT        -> video recorder only
-  |-- VLAN 60 Management         <- admin jump host with MFA only
-  |-- VLAN 99 Quarantine (NAC)   -> remediation server only
-Remote access: ZTNA for staff apps; VPN + MFA for admins via jump host
-NAC: 802.1X for staff and student Wi-Fi; unknown devices to quarantine
+内部ゾーン間のコアファイアウォール
+  |-- VLAN 10 職員PC          -> アプリ用ポートのみでサーバーへ
+  |-- VLAN 20 学生デバイス    -> インターネットのみ。図書館ポータルは443
+  |-- VLAN 30 サーバー（給与計算）  <- 職員アプリ用サブネットと管理用ジャンプホストから
+  |-- VLAN 40 実験機器    <- 実験室PCからのみ。インターネット接続なし
+  |-- VLAN 50 カメラ/IoT        -> ビデオレコーダーのみ
+  |-- VLAN 60 管理         <- MFAを使用する管理用ジャンプホストからのみ
+  |-- VLAN 99 隔離（NAC）   -> 修復サーバーのみ
+リモートアクセス: 職員アプリにはZTNA。管理者はジャンプホスト経由でVPN + MFAを使用
+NAC: 職員および学生用Wi-Fiには802.1Xを適用。不明なデバイスは隔離
 ```
 
 ### ワーム感染の再現検証

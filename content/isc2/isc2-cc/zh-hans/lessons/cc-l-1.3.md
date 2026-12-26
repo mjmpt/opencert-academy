@@ -88,20 +88,20 @@ status: draft
 安全分析师起草了一套精简的文档体系：
 
 ```text
-Information Security Policy (4 pages, signed by CEO)
-  - Purpose, scope, roles, risk approach, consequences of violations
-Standards
-  - Password and MFA standard: 14+ characters, MFA on all remote and admin access
-  - Encryption standard: TLS 1.2+ in transit, full-disk encryption on laptops
-  - Acceptable use of AI standard: approved tools list; no customer data in public tools
-Procedures
-  - Account onboarding and offboarding
-  - Incident response procedure
-  - Patch management procedure
-Guidelines
-  - Choosing a passphrase; spotting phishing
-Framework mapping
-  - NIST CSF 2.0 profile: current vs target for each function
+信息安全策略（4页，由 CEO 签署）
+  - 目的、范围、角色、风险处理方法、违规后果
+标准
+  - 密码与 MFA 标准：14+ 个字符，所有远程访问和管理员访问均启用 MFA
+  - 加密标准：传输中使用 TLS 1.2+，笔记本电脑启用全盘加密
+  - AI 可接受使用标准：经批准的工具清单；不得将客户数据输入公共工具
+规程
+  - 账户开通与停用
+  - 事件响应规程
+  - 补丁管理规程
+指南
+  - 选择密码短语；识别网络钓鱼
+框架映射
+  - NIST CSF 2.0 画像：每项职能的当前状态与目标状态
 ```
 
 ### 回复客户调查问卷

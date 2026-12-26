@@ -131,10 +131,10 @@ Sprint 为检查提供固定的时间范围，但不会冻结所有学习。Spri
 简单的决策记录可以让这一循环更加清晰：
 
 ```text
-Observed: submission loses a saved form during an offline test.
-Impact: the Sprint Goal is still achievable, but reliability is at risk.
-Adaptation: preserve a local draft and test reconnect behavior.
-Follow-up: inspect duplicate handling with dispatch users at Review.
+观察结果：离线测试中，提交操作会丢失已保存的表单。
+影响：仍可实现 Sprint Goal，但可靠性面临风险。
+调整：保留本地草稿并测试重新连接时的行为。
+后续检查：在 Sprint Review 上与调度人员一起检查重复提交的处理方式。
 ```
 
 这份记录不会取代 Scrum 工件，而是帮助团队说明学到了什么，以及为何更改计划。Sprint Backlog 仍然是 Developers 的计划，并会随着理解加深而演变。Product Owner 负责 Product Backlog 的排序，并可以利用新证据重新审视优先级。之后，团队会将实际结果与预期进行比较，而不会假定所选调整已经奏效。

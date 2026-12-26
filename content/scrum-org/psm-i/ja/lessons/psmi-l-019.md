@@ -66,19 +66,19 @@ sources:
 抜粋の例を示します。
 
 ```text
-Product Goal: Riders can understand and correct a fare charge without a call.
+プロダクトゴール：乗客が電話をせずに運賃請求を理解し、訂正できる。
 
-1. Show fare calculation details on a receipt
-   Evidence: 31% of fare-related calls ask how a transfer was priced.
-   Unknown: Which transfer cases cause the most confusion?
+1. 領収書に運賃計算の詳細を表示する
+   証拠：運賃に関する問い合わせの31%は、乗り継ぎ運賃の計算方法について尋ねている。
+   不明点：どの乗り継ぎケースが最も混乱を招くのか。
 
-2. Provide an auditable correction path for duplicate charges
-   Evidence: Operations found duplicate settlement records in two depots.
-   Unknown: Which corrections require supervisor review?
+2. 二重請求を監査可能な手順で訂正できるようにする
+   証拠：運用部門が2つの車庫で重複した精算記録を発見した。
+   不明点：どの訂正に監督者の確認が必要か。
 
-3. Build an operations dashboard for fare adjustments
-   Evidence: Requested by operations leadership.
-   Unknown: Which decision would the dashboard change?
+3. 運賃訂正用の運用ダッシュボードを構築する
+   証拠：運用部門の責任者から要望があった。
+   不明点：このダッシュボードによって、どの判断が変わるのか。
 ```
 
 これは、常に最初のアイテムが優先されるという意味ではありません。プロダクトオーナーは証拠、リスク、ゴールを比較して、順序を明確にします。規制当局の期限から訂正手順が緊急だと分かれば、順序を変更できます。その変更と理由は、検証できるよう可視化します。要望の発信元と関連する証拠は記録しますが、その位置によって特定のスプリントでの提供が保証されるかのように示してはいけません。

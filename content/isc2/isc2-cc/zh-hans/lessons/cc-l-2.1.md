@@ -100,20 +100,20 @@ status: draft
 GRC 分析师制定的计划如下：
 
 ```text
-Scope (year 1): online store, prescription DB, payment flow, support desk
-Roles: CEO accountable; CISO runs program; system owners own controls;
-       internal audit tests twice a year; risk committee meets monthly
-Obligations register:
-  - Health data rules (regulator)      -> 18 requirements
-  - Card industry standard (processor) -> 40 requirements
-  - Data protection law                -> 12 requirements
-  - Client contract clauses            -> 9 requirements
-Common control set: 65 controls mapped to NIST CSF 2.0
-  Example: C-12 "MFA on all remote and admin access"
-           satisfies 6 requirements across 3 obligations
-Gap assessment: 41 in place, 15 partial, 9 missing
-Remediation: 24 items, owners and dates, tracked monthly
-Evidence: shared repository per control, refreshed each quarter
+范围（第 1 年）：在线商店、处方数据库、支付流程、支持台
+角色：CEO 负最终责任；CISO 负责计划；系统负责人负责控制措施；
+      内部审计每年测试两次；风险委员会每月开会
+义务登记册：
+  - 医疗健康数据规则（监管机构） -> 18 项要求
+  - 银行卡行业标准（支付处理商） -> 40 项要求
+  - 数据保护法                 -> 12 项要求
+  - 客户合同条款               -> 9 项要求
+通用控制集：65 项控制措施映射至 NIST CSF 2.0
+  示例：C-12“对所有远程访问和管理访问启用 MFA”
+        满足 3 项义务中的 6 项要求
+差距评估：41 项已落实，15 项部分落实，9 项缺失
+整改：24 个事项，指定负责人和日期，每月跟踪
+证据：每项控制措施设共享资料库，每季度更新
 ```
 
 ### 回应三方需求

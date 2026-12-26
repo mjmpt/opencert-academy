@@ -173,7 +173,7 @@ status: draft
 }
 ```
 
-## Evaluate role permissions before approving access changes
+## 批准访问变更前评估角色权限
 
 The security officer's redesign:
 

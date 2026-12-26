@@ -139,7 +139,7 @@ status: draft
 
 ## 记录风险处置方案与剩余风险
 
-The IT coordinator builds a short risk register for the board:
+IT协调员为董事会编制简要风险登记表：
 
 ```text
 编号 资产             威胁 / 脆弱性                                 可能性 影响 风险   处置方式

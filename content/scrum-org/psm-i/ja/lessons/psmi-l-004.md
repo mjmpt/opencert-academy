@@ -68,10 +68,10 @@ sources:
 簡潔な進行の枠組みを使えば、意見の相違を建設的に保てます。
 
 ```text
-Goal: What outcome are we trying to improve?
-Evidence: What have we observed, and what remains uncertain?
-Options: What small, safe choices could move us toward the goal?
-Accountability: Who owns the decision and the next inspection?
+目標：どの成果を改善しようとしているのか。
+証拠：何を観察し、何がまだ不確かなのか。
+選択肢：目標に近づくために、どのような小さく安全な選択肢があるか。
+説明責任：誰が判断と次の検査を担うのか。
 ```
 
 この枠組みは実践に役立つ補助手段であり、規定されたスクラムイベントや必須のテンプレートではありません。意見を成果と証拠に結び付けるよう参加者に促します。また、価値と順序付けについてプロダクトオーナーの判断が必要なのか、計画と実装について開発者の判断が必要なのかを明確にします。スクラムマスターは、その説明責任を担う人から意思決定を取り上げることなく、話し合いを進行できます。
