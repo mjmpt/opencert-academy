@@ -1,14 +1,40 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-010
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.6
+lang: es
 title: Aísle el código con dobles de prueba deliberados
 summary: Elija stubs, mocks y fakes para controlar las dependencias y conservar un comportamiento significativo.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.mock.html
+  title: unittest.mock, mock object library (Python)
+  checked: '2026-12-13'
+  expect:
+  - replace parts of your system under test with mock objects
+  - make assertions about how they have been used
+  - The patch() decorator / context manager makes it easy to mock classes
+- url: https://docs.python.org/3/library/unittest.mock-examples.html
+  title: unittest.mock, getting started (Python)
+  checked: '2026-12-13'
+  expect:
+  - assert_called_once_with()
+  - side_effect can also be set to a function or an iterable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una pequeña clínica tiene un servicio de recordatorios que da formato a un mensaje de cita y lo envía a través de una pasarela externa de mensajería. La pasarela tiene límites de frecuencia y envía mensajes reales, por lo que los desarrolladores no pueden llamarla de forma segura durante cada prueba unitaria. El equipo necesita comprobaciones deterministas del formato, la selección de destinatarios y el comportamiento de reintento sin ocultar errores en el código de recordatorios.
+:::
 
 ## Lo que necesita saber
 
@@ -88,20 +114,85 @@ La cadena de destino nombra el símbolo que se usa dentro de `reminders`. El adm
 
 Elija el doble más sencillo que proporcione control y evidencia a la prueba. Si solo importa un valor de hora, puede ser más claro inyectar un valor fijo que usar un mock. Si importan varias llamadas al repositorio, un fake puede expresar mejor el flujo de trabajo. Si el comportamiento bajo prueba es el número de llamadas y sus argumentos, un mock es adecuado. Mantenga al menos una prueba en el límite de integración para detectar suposiciones que los dobles de pruebas unitarias no pueden revelar.
 
-## Errores habituales
+:::predict La prueba unitaria de la clínica registra una llamada a `sender`, pero se aplicó el parche a `gateway.send_message` mientras `reminders.py` importó la función directamente. El registro de la pasarela real muestra un envío. ¿Qué evidencia indica que falló el límite de prueba?
 
+**Respuesta:** No se sustituyó el nombre que consulta el módulo de producción. Aplique el parche a `reminders.send_message` o inyecte el emisor; después confirme que el doble recibe la llamada y que la prueba controlada no genera un envío real.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-010-clinic-double-boundary",
+  "type": "branch",
+  "title": "Elija un límite de prueba seguro para los recordatorios de la clínica",
+  "prompt": "Use la evidencia del caso para elegir una comprobación que demuestre el comportamiento requerido sin contactar a un paciente.",
+  "trademark": "Ejercicio ilustrativo de pruebas de Python basado en la documentación de Python.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una prueba unitaria del recordatorio comprueba el texto formateado. Un mock de la pasarela registra una llamada, pero la prueba aplicó el parche al módulo original de la pasarela y el registro de la clínica muestra un envío real. ¿Qué debe hacer primero el equipo?",
+      "choices": [
+        {
+          "label": "Ejecute la misma prueba unitaria con la dirección de un paciente real para confirmar el registro.",
+          "verdict": "avoid",
+          "outcome": "La prueba crea otro efecto externo y puede exponer información del paciente.",
+          "explain": "Use un destinatario sintético y mantenga las pruebas unitarias alejadas de la pasarela real."
+        },
+        {
+          "label": "Aplique el parche a `reminders.send_message`, el nombre que consulta el módulo, y afirme el destinatario y el texto sintéticos.",
+          "verdict": "best",
+          "outcome": "La prueba unitaria ahora observa el límite previsto sin enviar un mensaje real.",
+          "explain": "El nombre importado se resuelve en `reminders`; sustituya ese nombre o inyecte el emisor.",
+          "next": "second"
+        },
+        {
+          "label": "Elimine la aserción de llamada y conserve solo el resultado del formateador.",
+          "verdict": "avoid",
+          "outcome": "La comprobación del formato sigue siendo útil, pero ya no comprueba la selección de destinatario.",
+          "explain": "Conserve una aserción para la interacción significativa en el límite externo."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La prueba con el parche ahora registra una llamada a la dirección sintética. ¿Qué evidencia adicional debe solicitar el registro del lanzamiento?",
+      "choices": [
+        {
+          "label": "Una aserción de mock más amplia para cada llamada interna a funciones auxiliares.",
+          "verdict": "avoid",
+          "outcome": "Más detalles de llamadas internas acoplan la prueba a la implementación y no aportan información sobre el contrato de la pasarela.",
+          "explain": "Afiance efectos significativos y reserve el comportamiento real del límite para la evidencia de integración."
+        },
+        {
+          "label": "Una captura del registro de envíos real de la clínica.",
+          "verdict": "avoid",
+          "outcome": "La evidencia incluye un efecto real dirigido a un paciente y no hace que la prueba sea segura ni repetible.",
+          "explain": "Use el endpoint controlado aprobado y un destinatario sintético."
+        },
+        {
+          "label": "Una comprobación de integración controlada con el endpoint de prueba de la pasarela, datos sintéticos y el contrato de respuesta documentado.",
+          "verdict": "best",
+          "outcome": "El contrato del adaptador se comprueba por separado y las pruebas unitarias habituales permanecen aisladas.",
+          "explain": "Un mock no puede demostrar cómo gestiona el adaptador real la respuesta del endpoint controlado."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - **Simular cada colaborador.** Mantenga real la lógica local útil y reemplace solo los límites costosos o arriesgados.
 - **Aplicar el parche a la definición en lugar del punto de búsqueda.** Aplique el parche al nombre al que hace referencia el módulo bajo prueba.
 - **Afirmar la secuencia de implementación.** Compruebe efectos significativos en los límites en lugar de cada llamada interna.
 - **Usar mocks permisivos para interfaces complejas.** Añada una especificación o autospec para detectar miembros mal escritos y firmas no válidas.
 - **Tratar un fake como evidencia de producción.** Pruebe los contratos de integración importantes contra un límite real controlado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga stubs, mocks, fakes y dependencias reales según su propósito.
 - Elija un doble para controlar el no determinismo, el costo o los efectos secundarios.
 - Explique los valores de retorno, las aserciones de llamadas, los efectos secundarios y la aplicación de parches con ámbito en `unittest.mock`.
 - Reconozca que las pruebas unitarias aisladas no reemplazan la evidencia de integración.
+:::
 
 ## Resumen
 

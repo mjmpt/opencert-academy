@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small online retailer is preparing a release of its Python order service. The build report says statement coverage is 92 percent, but a recent refund defect escaped. The release owner needs to identify what the number says, what it omits, and which extra tests can reduce the concrete risk.
+:::
 
 ## What you need to know
 
@@ -115,20 +115,25 @@ This example makes the distinction visible. The test runner reports whether expe
 
 When a report falls, first check whether the test suite or measured file set changed. A new module with no tests can lower a percentage, while a broader exclusion can raise it without improving safety. Use source control to review both the code and the measurement configuration. Record the command used in the team guide so another maintainer can reproduce the figure.
 
-## Common pitfalls
+:::predict Refund tests execute both returned and retained branches, producing 92% statement coverage, but no assertion checks a negative total. Which evidence gap remains?
 
+**Answer:** The invalid-total path is untested. Add a case asserting `ValueError` for a negative total; the 92% statement figure neither checks that contract nor proves correct refund amounts.
+:::
+
+:::warning Common pitfalls
 - **Treating a high percentage as proof of quality.** Inspect assertions and ask whether plausible wrong results would fail a test.
 - **Confusing executed lines with decision outcomes.** Add cases for important true and false paths, and use branch reporting when available.
 - **Comparing reports with different denominators.** Record tool, files, exclusions, and suite before interpreting a change.
 - **Testing only the happy path.** Include errors and boundaries that affect refunds, permissions, or stored data.
 - **Adding tests solely to hit a target.** Choose cases from requirements and risk, then use coverage to find remaining blind spots.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain coverage as a measure of execution during a defined test run.
 - Distinguish statement execution from branch outcomes and checked behavior.
 - Interpret uncovered code as a prompt for investigation, not an automatic defect verdict.
 - Identify why stable scope and exclusions matter when comparing percentages.
+:::
 
 ## Summary
 

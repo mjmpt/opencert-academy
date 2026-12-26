@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small clinic has a reminder service that formats an appointment message and sends it through an external messaging gateway. The gateway is rate-limited and sends real messages, so developers cannot safely call it during every unit test. The team needs deterministic checks of formatting, recipient selection, and retry behavior without hiding bugs in the reminder code.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,85 @@ The target string names the symbol used inside `reminders`. The context manager 
 
 Choose the smallest double that gives the test control and evidence. If only a time value matters, a simple injected fixed value may be clearer than a mock. If multiple repository calls matter, a fake may express the workflow better. If call count and arguments are the behavior under test, a mock is suitable. Keep at least one test at the integration boundary to detect assumptions that unit doubles cannot reveal.
 
-## Common pitfalls
+:::predict The clinic unit test reports one call to `sender`, but the test patched `gateway.send_message` while `reminders.py` imported the function directly. The real gateway log has a delivery. What evidence shows the test boundary failed?
 
+**Answer:** The production lookup name was not replaced. Patch `reminders.send_message` or inject the sender, then confirm the test double receives the call and the controlled test creates no real delivery.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-010-clinic-double-boundary",
+  "type": "branch",
+  "title": "Choose a safe clinic reminder test boundary",
+  "prompt": "Use the case evidence to select a check that proves the required behavior without contacting a patient.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A reminder unit test checks the formatted text. A gateway mock records one call, but the test patched the original gateway module and the clinic log shows one real delivery. What should the team do first?",
+      "choices": [
+        {
+          "label": "Run the same unit test with a real patient address to confirm the log.",
+          "verdict": "avoid",
+          "outcome": "The test creates another external side effect and risks exposing patient information.",
+          "explain": "Use a synthetic recipient and keep unit checks away from the real gateway."
+        },
+        {
+          "label": "Patch `reminders.send_message`, the lookup used by the module, and assert the synthetic recipient and text.",
+          "verdict": "best",
+          "outcome": "The unit test now observes the intended boundary without a real message.",
+          "explain": "The imported name is resolved in `reminders`, so replace that name or inject the sender.",
+          "next": "second"
+        },
+        {
+          "label": "Remove the call assertion and keep only the formatter result.",
+          "verdict": "avoid",
+          "outcome": "The formatting check remains useful, but it no longer checks delivery selection.",
+          "explain": "Keep an assertion for the externally meaningful boundary interaction."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The patched test now records one call to the synthetic address. Which additional evidence should the release record request?",
+      "choices": [
+        {
+          "label": "A larger mock assertion for every internal helper call.",
+          "verdict": "avoid",
+          "outcome": "More internal call detail couples the test to implementation and still says nothing about the gateway contract.",
+          "explain": "Assert meaningful effects and reserve actual boundary behavior for integration evidence."
+        },
+        {
+          "label": "A screenshot of the real clinic delivery log.",
+          "verdict": "avoid",
+          "outcome": "The evidence includes a real patient-facing side effect and does not make the test safe or repeatable.",
+          "explain": "Use the approved controlled endpoint and synthetic recipient."
+        },
+        {
+          "label": "A controlled integration check against the gateway test endpoint, with synthetic data and the documented response contract.",
+          "verdict": "best",
+          "outcome": "The adapter contract is checked separately while routine unit tests remain isolated.",
+          "explain": "A mock cannot establish how the actual adapter handles the controlled endpoint response."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Mocking every collaborator.** Keep useful local logic real and replace only costly or risky boundaries.
 - **Patching the definition instead of lookup site.** Patch the name referenced by the module under test.
 - **Asserting implementation choreography.** Check meaningful boundary effects rather than every internal call.
 - **Using permissive mocks for rich interfaces.** Add a spec or autospec to catch misspelled members and invalid signatures.
 - **Treating a fake as production evidence.** Test important integration contracts against a controlled real boundary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish stubs, mocks, fakes, and real dependencies by their purpose.
 - Select a double to control nondeterminism, cost, or side effects.
 - Explain return values, call assertions, side effects, and scoped patching in `unittest.mock`.
 - Recognize that isolated unit tests do not replace integration evidence.
+:::
 
 ## Summary
 

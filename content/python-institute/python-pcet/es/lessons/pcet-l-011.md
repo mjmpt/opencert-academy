@@ -1,15 +1,45 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-011
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.1
+lang: es
 title: Revisar el código fuente de Python antes de ejecutarlo
-summary: Use una revisión estructurada y la inspección de sintaxis para encontrar defectos antes de que se ejecute un programa,
-  y reconozca lo que las comprobaciones estáticas no pueden demostrar.
+summary: Use una revisión estructurada y la inspección de sintaxis para encontrar defectos antes de que se ejecute un programa, y reconozca lo
+  que las comprobaciones estáticas no pueden demostrar.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/ast.html
+  title: ast module documentation
+  checked: '2026-12-13'
+  expect:
+  - The ast module helps Python applications to process trees
+  - An abstract syntax tree can be compiled into a Python code object
+- url: https://docs.python.org/3/library/compileall.html
+  title: compileall module documentation
+  checked: '2026-12-13'
+  expect:
+  - This module provides some utility functions
+  - Positional arguments are files to compile or directories
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8 style guide
+  checked: '2026-12-13'
+  expect:
+  - A Foolish Consistency is the Hobgoblin of Little Minds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un pequeño equipo de facturación está preparando un cambio en Python que analiza una exportación nocturna. La solicitud de incorporación de cambios modifica varias condiciones y añade una función auxiliar, pero el entorno de pruebas habitual no está disponible temporalmente. El revisor quiere detectar errores de sintaxis, construcciones riesgosas y flujos de control poco claros antes de la ejecución, y dejar constancia de los riesgos que aún requieren pruebas en tiempo de ejecución.
+:::
 
 ## Lo que necesita saber
 
@@ -75,21 +105,26 @@ Una nota de revisión útil podría decir: «El código convierte `invoice_id` a
 
 Cuando se corrige un hallazgo, vuelva a ejecutar la misma comprobación estática y revise el nuevo diff. Una línea modificada puede introducir otro problema de sintaxis o mantenimiento. Conserve la salida del comando o el resultado de CI junto con el registro de revisión, pero no describa una comprobación estática satisfactoria como una validación completa. El cambio final aún requiere pruebas dinámicas de comportamiento, incluido el límite del servicio cuando sea seguro usar un sistema de pruebas controlado.
 
-## Errores habituales
+:::predict Una comprobación del código fuente analiza `billing/parser.py` y encuentra `parse_invoice`, pero la revisión muestra que el código convierte el ID de factura `00042` a entero. ¿Una comprobación AST correcta demuestra que se cumple el requisito del identificador?
 
+**Respuesta:** No. La comprobación AST demuestra sintaxis y presencia de la función. La revisión debe señalar la pérdida de ceros iniciales y solicitar un caso de ejecución que conserve `00042` como texto.
+:::
+
+:::warning Errores habituales
 - **Tratar un análisis sintáctico correcto como prueba de corrección.** El análisis sintáctico comprueba la gramática. Pruebe el comportamiento con entradas representativas.
 - **Revisar el estilo antes que los requisitos.** Empiece por la tarea y los resultados observables; después, comente la legibilidad.
 - **Suponer que las comprobaciones de compilación importan todas las dependencias.** La compilación no ejecuta las rutas habituales de inicialización de módulos.
 - **Ignorar la versión del intérprete.** Use las versiones compatibles de Python porque la sintaxis y los detalles del AST pueden variar.
 - **Aceptar cada advertencia de una herramienta como un defecto.** Inspeccione el contexto y registre de forma limitada las excepciones justificadas.
 - **Hacer comentarios de revisión vagos.** Indique el riesgo y la entrada o comprobación que lo demuestra.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la revisión y el análisis estáticos de las pruebas basadas en la ejecución.
 - Explique qué pueden revelar el análisis de sintaxis y la compilación de código de bytes.
 - Identifique los límites de los hallazgos automatizados y del cumplimiento del estilo.
 - Use requisitos y clases concretas de entradas para orientar una revisión del código fuente.
+:::
 
 ## Resumen
 

@@ -1,14 +1,39 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-020
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.4
+lang: es
 title: Medir la cobertura de sentencias y ramas
 summary: Use las mediciones de cobertura para encontrar rutas no probadas e interpretar los límites de los porcentajes informados.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/trace.html
+  title: trace, Trace or track Python statement execution
+  checked: '2026-12-13'
+  expect:
+  - The trace module allows you to trace program execution, generate annotated statement coverage listings
+  - popular third-party coverage tool that provides HTML output along with advanced features such as branch coverage
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - TestCase
+  - Test discovery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un pequeño servicio de facturación tiene pruebas para la creación correcta de facturas. Durante una ventana de cambios se detectó un defecto cuando un cliente no tenía ningún plan activo, aunque el informe de pruebas mostraba una cobertura alta. El equipo debe comprender qué midió el informe de cobertura, identificar la ruta de decisión que falta y agregar pruebas que ejerciten el riesgo sin tratar un porcentaje como prueba de corrección.
+:::
 
 ## Lo que necesita saber
 
@@ -95,22 +120,30 @@ Ahora las pruebas cubren la condición que genera la excepción, el resultado co
 | Informe de líneas faltantes | Qué ubicaciones no se ejecutaron en esta ejecución | Que cada línea no cubierta sea un defecto |
 | Revisión de riesgos | Qué brechas podrían causar un perjuicio significativo | Si la implementación se comporta correctamente |
 
-## Errores comunes
+### Diagnóstico resuelto: un porcentaje alto omite la rama de cuenta inactiva
 
+Un informe de cobertura muestra un 92 por ciento de cobertura de instrucciones para `amount_due`, pero no se ejecutó la rama de excepción para una cuenta inactiva. El informe también muestra que se ejercitaron los resultados de planes partner y estándar. El porcentaje no decide; la rama sin cubrir controla si se puede facturar a una cuenta inactiva. Añada una prueba específica que espere `ValueError` para una cuenta inactiva y vuelva a ejecutar el mismo comando de pruebas con la misma configuración de cobertura. Conserve los casos partner y estándar porque ejercitan resultados distintos. Si la rama de excepción es intencionalmente inalcanzable según un invariante previo documentado, registre esa evidencia y revise si la rama corresponde. No añada una prueba débil solo para subir un porcentaje ni afirme que un porcentaje alto demuestra que la facturación sea correcta.
+
+:::predict La cobertura informa un 92 por ciento de instrucciones para `amount_due`; se ejecutaron los planes partner y estándar, pero no la rama de excepción de cuenta inactiva. ¿Qué decisión de prueba se deriva del comportamiento no cubierto?
+Añada un caso específico con una cuenta inactiva y afirme el `ValueError` documentado, porque esa rama protege una regla de facturación. Vuelva a ejecutar con la misma configuración de cobertura y conserve las demás pruebas de resultados. Trate el porcentaje como señal de evidencia, no como veredicto de calidad.
+:::
+
+:::warning Errores comunes
 - Informar la cobertura de sentencias como si demostrara ambos resultados de cada condición. Habilite la medición de ramas e inspeccione las decisiones relevantes.
 - Agregar pruebas que ejecuten código pero no incluyan aserciones significativas. Compruebe resultados, excepciones o efectos secundarios vinculados al requisito.
 - Perseguir un porcentaje objetivo probando primero líneas triviales. Priorice el comportamiento no probado según su impacto y probabilidad.
 - Comparar informes de selecciones de pruebas o alcances del código fuente distintos. Mantenga la coherencia de los comandos y la configuración de medición.
 - Suponer que cada línea no cubierta necesita una prueba. Decida si representa un comportamiento significativo, código obsoleto o lógica defensiva justificada.
 - Tratar la cobertura como sustituto de los casos basados en requisitos. Combine la información estructural con el diseño de pruebas de caja negra.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la cobertura de sentencias de la cobertura de ramas.
 - Explique qué puede revelar un informe de cobertura y qué no puede establecer.
 - Use las ubicaciones no cubiertas para identificar pruebas faltantes enfocadas en el comportamiento.
 - Relacione el análisis de caja blanca con el comportamiento esperado de caja negra.
 - Interprete un porcentaje en el contexto del alcance, el riesgo y la calidad de las aserciones.
+:::
 
 ## Resumen
 

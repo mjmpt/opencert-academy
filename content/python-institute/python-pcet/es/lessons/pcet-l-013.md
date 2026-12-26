@@ -1,15 +1,38 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-013
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.3
+lang: es
 title: Convenciones de Python legibles como control de calidad
-summary: Aplique un estilo uniforme en todo el equipo para que quienes revisan puedan detectar lógica arriesgada y mantener
-  el código sin confundir los cambios de formato con los cambios de comportamiento.
+summary: Aplique un estilo uniforme en todo el equipo para que quienes revisan puedan detectar lógica arriesgada y mantener el código sin confundir
+  los cambios de formato con los cambios de comportamiento.
+origin: ai-draft
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - This document gives coding conventions for the Python code comprising the standard library
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - supports test automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un pequeño equipo de operaciones de pagos mantiene un script de Python que importa archivos diarios de liquidaciones y señala los totales que no coinciden. Un ingeniero de soporte añadió una solución rápida bajo presión, pero ahora a quienes revisan les cuesta ver qué rama gestiona los valores faltantes y qué variable contiene el importe ajustado. El equipo necesita convenciones uniformes que hagan más segura la revisión y, a la vez, conserven el comportamiento del script.
+:::
 
 ## Lo que necesita saber
 
@@ -84,21 +107,26 @@ El equipo ejecuta sus pruebas antes y después del cambio. Compara los resultado
 
 El equipo debe registrar las excepciones. Por ejemplo, un formato de archivo externo puede exigir un nombre de campo específico que difiera de las convenciones de nombres de Python. Conserve el contrato externo en el límite y luego conviértalo en nombres internos claros. Evite cambiar el nombre de una función pública sin cuidado si otros módulos la importan. Busque quiénes la utilizan y establezca un plan de compatibilidad cuando la interfaz sea compartida.
 
-## Errores comunes
+:::predict Una refactorización de liquidaciones cambia el nombre `amount` por `amount_cents` y también modifica el redondeo. Las pruebas ahora muestran una diferencia de un céntimo para una fila. ¿Qué acción de revisión separa mejor la evidencia de estilo de la de comportamiento?
 
+**Respuesta:** Trate el cambio de redondeo como un cambio funcional, compárelo con la regla de liquidación aprobada y pruébelo por separado. El nombre más claro no autoriza un cálculo nuevo.
+:::
+
+:::warning Errores comunes
 - **Cambiar nombres mientras se modifican los cálculos.** Separe el cambio de legibilidad de una regla nueva para las tarifas, de modo que los fallos de las pruebas apunten a una sola causa.
 - **Tratar un formateador como un comprobador de corrección.** El formato puede uniformar la disposición, pero no demuestra que los totales sean correctos.
 - **Usar nombres imprecisos para las unidades.** Incluya términos como `cents` o `seconds` cuando la distinción afecte a los cálculos.
 - **Añadir comentarios que repiten el código.** Documente las restricciones y los motivos de negocio que no puedan deducirse de la expresión.
 - **Aplicar una regla de estilo que rompa la compatibilidad.** Conserve las interfaces estables y registre una migración antes de cambiar quiénes las utilizan.
 - **Reformatear todo un repositorio en una corrección pequeña.** Mantenga la revisión enfocada o haga el cambio de formato por separado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo las convenciones uniformes facilitan la revisión y el mantenimiento del código.
 - Distinga una mejora de estilo de un cambio funcional.
 - Elija nombres claros y límites de funciones adecuados para un ejemplo de Python.
 - Reconozca cuándo las directrices específicas del proyecto o la compatibilidad justifican una excepción.
+:::
 
 ## Resumen
 

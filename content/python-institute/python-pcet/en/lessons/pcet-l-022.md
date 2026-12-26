@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A nonprofit deploys a Python registration service before a large event. Scripted checks cover ordinary sign-up, but staff report that some visitors with unusual names or interrupted connections cannot finish. The release manager gives a tester one hour to investigate and needs findings that another person can reproduce before deciding whether to delay deployment.
+:::
 
 ## What you need to know
 
@@ -117,21 +117,89 @@ The example assumes the owner has confirmed that trimming behavior. It does not 
 | Checklist-based testing | Known prompts or controls | Consistent repeat coverage | Checklist version and completed items |
 | Randomized probing | Generator and constraints | Broad input variation | Seed, actual failing input, runtime context |
 
-## Common pitfalls
+### Worked diagnostic: the seed helps reproduce a finding but is not the regression case
 
+An exploratory run uses `random.Random(20261213)` to choose five synthetic names from a fixed list. The run repeats the same candidate sequence in the current Python environment, including `山田`, `Zoë`, and `O'Neil`. A tester notices that a whitespace-normalization screen displays a different value for `  Zoë ` and records the exact input and observed output. The seed can help reconstruct how the candidate was selected, but the durable regression check should use that explicit failing input and an owner-confirmed expectation. Record the Python version and build as context because generator details can change. Keep Unicode normalization unresolved if the product owner has only specified trimming outer whitespace; do not broaden the requirement based on a single exploratory observation.
+
+:::predict A seeded exploration exposes a display difference for the exact input `  Zoë `, while the charter only confirms trimming outer whitespace. What should the tester preserve and what must remain undecided?
+Preserve the exact failing input, observed output, seed, Python version, and build, then ask the owner to define any Unicode-normalization expectation. Convert only the confirmed trimming rule into a regression test. The seed is reproducibility context, not a substitute for storing the explicit case.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-022-preserve-exploratory-finding",
+  "type": "branch",
+  "title": "Preserve the exploratory finding",
+  "prompt": "Use the seed to reproduce the session, then store the exact case as durable evidence.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "With Python's `random.Random(20261213)` and the lesson's fixed name list, the exploration includes `Zoë`. A tester observes a difference for the exact input `  Zoë `, but the charter only confirms trimming outer spaces. What should be recorded next?",
+      "choices": [
+        {
+          "label": "Declare that all Unicode strings must be normalized because one display differed.",
+          "verdict": "avoid",
+          "outcome": "This invents a broad product requirement from one observation.",
+          "explain": "Ask the owner to define Unicode normalization if it matters."
+        },
+        {
+          "label": "Save only the random seed and discard the actual input and output.",
+          "verdict": "avoid",
+          "outcome": "A seed alone may not preserve the case across code or runtime changes.",
+          "explain": "Store the concrete failure as well as reproduction context."
+        },
+        {
+          "label": "Record the exact input, observed output, seed, Python version, build, and the unresolved Unicode question.",
+          "verdict": "best",
+          "outcome": "The finding can be investigated without treating the seed as the specification.",
+          "explain": "Keep the exploratory observation and the confirmed contract distinct.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The owner confirms that this function must remove only leading and trailing spaces and preserve internal characters. What durable regression check follows?",
+      "choices": [
+        {
+          "label": "Keep rerunning the whole exploratory session and treat a quiet run as proof.",
+          "verdict": "avoid",
+          "outcome": "A quiet exploration is not a precise, repeatable assertion of the confirmed rule.",
+          "explain": "Turn the accepted behavior into a focused explicit-input check."
+        },
+        {
+          "label": "Add a regression test for the exact whitespace input and assert the owner-confirmed trimmed result.",
+          "verdict": "best",
+          "outcome": "The test preserves the specific finding and checks the agreed contract.",
+          "explain": "Do not assert an unapproved normalization behavior."
+        },
+        {
+          "label": "Use `random` to create a security token from the same name list.",
+          "verdict": "avoid",
+          "outcome": "A test-data generator is not suitable for security-sensitive values.",
+          "explain": "Use randomness only for the documented test purpose, not credentials."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Exploring without a question.** Write a charter that names a feature, risk, and time limit.
 - **Changing many variables at once.** Vary one condition and reset when practical.
 - **Calling an uncertain rule a defect.** Record the observation and seek an authoritative expected behavior.
 - **Keeping only a random seed.** Save the actual failing input and environment details too.
 - **Using live user data in examples.** Use synthetic accounts and redact evidence before sharing.
 - **Treating a clean session as proof of quality.** State the coverage limits and unresolved risks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish exploratory, checklist-based, and error-guessing approaches.
 - Select an appropriate charter for a time-limited investigation.
 - Identify the evidence needed to reproduce and triage an observation.
 - Explain how exploratory findings can become regression tests.
+:::
 
 ## Summary
 

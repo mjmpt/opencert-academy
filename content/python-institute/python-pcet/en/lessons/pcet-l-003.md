@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor is replacing a spreadsheet process with a Python service that calculates delivery fees. The first release works for ordinary orders, but a late change to weekend surcharges causes a production billing discrepancy. The team needs a lifecycle in which requirements, code changes, and releases each receive suitable checks, instead of reserving all testing for the release week.
+:::
 
 ## What you need to know
 
@@ -111,20 +111,28 @@ The timing should reflect feedback value and cost. A pure calculation test is fa
 
 For a sequential project, a formal test plan and final test phase may be important contractual controls. Shift-left work still helps: reviewers can examine requirements and test data before the implementation is declared complete. In an iterative project, a small feedback loop can repeat every increment. In a DevOps workflow, automated checks may be connected to change review and deployment. The same principle applies across approaches: align each check with a question, record its result, and feed discoveries into the next work item.
 
-## Common pitfalls
+### Worked diagnostic: a late surcharge change needs feedback at several points
 
+A delivery-fee change adds a weekend surcharge after the ordinary weekday examples were reviewed. The requirement says the surcharge applies only to eligible weekend routes, but the code merges the calendar check with the distance calculation. The team should review the rule and boundary examples before implementation, add focused tests for weekday and weekend inputs during the change, and run integration checks where a route record supplies the date and distance fields. A release-level workflow can confirm configuration and billing output, while monitoring can detect an unexpected post-release pattern. These checks occur at different lifecycle points and answer different questions. Moving a review earlier does not remove the need to verify the integrated release, and a late failure should feed a regression case into the next change.
+
+:::predict The weekend surcharge change passes ordinary weekday unit examples, but the integration record may supply a timezone-aware timestamp and a route distance. What evidence should be added before release?
+Review the eligibility rule and boundary examples, test weekday and weekend cases with controlled timestamps, and verify that the integration mapping supplies the intended date and distance. Then run the relevant release workflow and retain monitoring for unexpected billing results. An early unit pass alone does not establish correct field mapping or deployment configuration.
+:::
+
+:::warning Common pitfalls
 - **Waiting for a feature-complete build.** Review requirements and examples while they are still changeable, then continue testing later.
 - **Treating a passing unit suite as release proof.** Check integration, configuration, and user workflows that the unit cases do not exercise.
 - **Automating unclear requirements.** Agree on expected examples first so automation does not preserve a mistaken interpretation.
 - **Equating Agile with no planning.** Iterations still need explicit goals, test conditions, and review of results.
 - **Assuming automation replaces collaboration.** Developers, testers, operations staff, and product owners contribute different context.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare late-stage testing with continuous testing across lifecycle approaches.
 - Explain how early feedback can reduce rework without claiming that testing proves defect absence.
 - Select checks that fit requirements, implementation, integration, release, and maintenance work.
 - Describe how automation supports repeated feedback while human review remains necessary.
+:::
 
 ## Summary
 

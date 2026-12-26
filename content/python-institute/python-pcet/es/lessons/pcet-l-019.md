@@ -1,14 +1,39 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-019
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.3
+lang: es
 title: Trace el comportamiento de las pruebas con registros estructurados
 summary: Configure los registradores y capture contexto útil de ejecución mientras mantiene controlada la salida de las pruebas.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/logging.html
+  title: logging, Logging facility for Python
+  checked: '2026-12-13'
+  expect:
+  - flexible event logging system
+  - all Python modules can participate in logging
+  - The root logger is created with level WARNING
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET-30-01 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - Understand and Apply Logging for Debugging and Testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo regional de soporte tiene un trabajo de Python que reintenta las actualizaciones de inventario fallidas. Una prueba nocturna solo informa que una actualización falló, por lo que el ingeniero de guardia no puede determinar si el trabajo seleccionó el registro incorrecto, reintentó demasiadas veces o recibió un tiempo de espera agotado. El equipo necesita eventos de diagnóstico útiles sin imprimir secretos ni inundar las ejecuciones normales.
+:::
 
 ## Lo que necesita saber
 
@@ -100,22 +125,30 @@ class UpdateTests(unittest.TestCase):
 | Informar de un tiempo de espera agotado recuperable | Registro `WARNING` | Verificar el número de reintentos y el contexto de la advertencia |
 | Informar de una operación fallida | Registro `ERROR` | Verificar el resultado fallido y el registro de diagnóstico pertinente |
 
-## Errores comunes
+### Diagnóstico resuelto: dos registros de advertencia conservan el contexto de reintento
 
+Un actualizador de inventario agota el tiempo de espera dos veces para el artículo saneado `SKU-42` y después devuelve `False`. La función registra una advertencia en cada intento con `item_id` y un valor `attempt` que empieza en uno. Una prueba con `assertLogs('updater', level='WARNING')` captura dos registros, confirma que ambos campos están presentes y verifica que el resultado final sea false. Esto comprueba el comportamiento observable del registro sin configurar un controlador global ni imprimir datos secretos. Si no aparecen registros, inspeccione el nombre del logger, el nivel y la ruta de propagación. Si aparecen los intentos pero falta el identificador, revise el mapeo `extra` y los supuestos del formateador. Un registro útil del incidente puede indicar que hubo dos reintentos para el artículo sintético sin almacenar credenciales ni datos de clientes.
+
+:::predict El actualizador devuelve `False` tras dos tiempos de espera agotados para `SKU-42`, pero la prueba no captura registros del logger `updater` en nivel WARNING. ¿Qué configuración y evidencia de llamada se deben comprobar primero?
+Compruebe que la función registre mediante el logger `updater` en nivel WARNING, que la llamada realice dos intentos y que la configuración del controlador y de propagación permita la captura. Después verifique `item_id` y `attempt` en cada registro. No resuelva un problema de captura de pruebas registrando contenido sensible.
+:::
+
+:::warning Errores comunes
 - Llamar a `logging.info()` y esperar una salida con el umbral raíz predeterminado. Configure la aplicación o capture el registrador y el nivel previstos en la prueba.
 - Añadir un controlador a cada registrador de módulo. Use registradores con nombre a nivel de módulo y una configuración centralizada en la aplicación para evitar registros duplicados.
 - Probar únicamente la cadena del mensaje representado. Verifique el nivel del evento y los campos útiles del registro cuando formen parte del comportamiento bajo prueba.
 - Cambiar el registrador raíz en la configuración de la prueba sin restaurarlo. Limite el alcance de la captura o registre una tarea de limpieza para mantener la independencia de las demás pruebas.
 - Registrar objetos de solicitud completos para facilitar la reproducción de fallos. Registre un identificador seguro y redacte los campos sensibles.
 - Tratar una advertencia como prueba de que la operación falló. Verifique por separado el valor devuelto o la excepción, porque el registro no controla el flujo del programa.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccionar un nivel de gravedad que corresponda a la importancia operativa del evento.
 - Distinguir la creación de registradores, la gestión de registros, el formateo y el filtrado.
 - Explicar por qué los registros pueden propagarse y por qué los controladores en varios niveles pueden duplicar la salida.
 - Usar una captura de prueba con alcance limitado para comprobar que una ruta de código emite un evento de diagnóstico.
 - Mantener útil el contexto de los registros y excluir credenciales y cargas útiles sensibles.
+:::
 
 ## Resumen
 

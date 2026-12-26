@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small payroll provider has a Python service that calculates weekly overtime and exports approved hours to an accounting API. After a change, the build pipeline takes 24 minutes, while a defect in the exported total reached a pilot customer. The engineering lead asks for a test plan that catches calculation mistakes quickly and still checks that the accounting handoff works.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,90 @@ A practical feedback loop runs narrow tests locally and on each change, then run
 
 When a test fails, ask what contract it was meant to check. A unit failure in the overtime rule points to arithmetic or its expected rule. An integration failure might indicate a schema change between the database and exporter. An end-to-end failure could arise from authentication, approval state, deployment configuration, or the external handoff. Test names should state the behavior, and fixtures should make relevant inputs visible. This evidence helps the next on-call engineer act without reading every test helper first.
 
-## Common pitfalls
+### Worked diagnostic: a mocked export leaves the real contract untested
 
+The payroll unit suite verifies `weekly_pay(44, 20) == 920` and confirms that `export_invoice` calls a mock client once with the approved invoice. These checks provide fast evidence for the arithmetic and the caller's interaction with its substitute. They do not prove that the production serializer emits the field names or body expected by the accounting API. Add a controlled integration test with a local receiver that inspects the request body and returns a documented response. Keep one representative end-to-end path for approval through export, because that path also exercises configuration and workflow wiring. The pyramid is a planning model: place each risk at the narrowest boundary that can observe it, then keep broader checks few and representative.
+
+:::predict The unit test confirms pay of 920 for 44 hours at rate 20, and a mock confirms one exporter call with an invoice. What important claim is still untested before relying on the accounting handoff?
+The real serialization and API contract remain unverified. Use a controlled integration receiver to inspect the encoded request fields and response handling, then retain a representative end-to-end approval-to-export check for wiring. The unit and mock checks do not prove either real boundary.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-007-select-test-pyramid-boundary",
+  "type": "branch",
+  "title": "Select the next test at the useful boundary",
+  "prompt": "Use the evidence already gathered and target the remaining contract.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A unit test confirms `weekly_pay(44, 20) == 920`. Another test uses a mock and confirms `export_invoice` calls `post_invoice` once. The release still lacks evidence that the serialized body matches the accounting API. What is the next useful check?",
+      "choices": [
+        {
+          "label": "Add a controlled integration check with a local receiver that inspects the request body and response handling.",
+          "verdict": "best",
+          "outcome": "The real serializer and client behavior are exercised without calling the production service.",
+          "explain": "A mock verifies an interaction with the substitute, not the API contract.",
+          "next": "second"
+        },
+        {
+          "label": "Repeat the same unit arithmetic test with another identical input.",
+          "verdict": "avoid",
+          "outcome": "This adds little evidence about the untested serialization and external contract.",
+          "explain": "Select the boundary that contains the remaining uncertainty."
+        },
+        {
+          "label": "Replace the payroll calculation with a mock and call that an end-to-end test.",
+          "verdict": "avoid",
+          "outcome": "The central behavior is removed, and the test does not traverse the user workflow.",
+          "explain": "Classify a test by the real components and boundaries it exercises."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The local receiver confirms the expected JSON fields and response mapping. The business needs confidence in approval-to-export wiring. Which check complements the focused tests?",
+      "choices": [
+        {
+          "label": "Add one representative end-to-end scenario using synthetic employee data and approved workflow criteria.",
+          "verdict": "best",
+          "outcome": "The full path checks workflow and configuration that unit and integration boundaries do not cover.",
+          "explain": "Keep the broad check representative because it is slower and harder to diagnose."
+        },
+        {
+          "label": "Move every arithmetic boundary case into browser end-to-end tests.",
+          "verdict": "avoid",
+          "outcome": "Duplicated broad tests slow feedback and make local calculation defects harder to isolate.",
+          "explain": "Keep detailed arithmetic at the unit boundary."
+        },
+        {
+          "label": "Use production employee records so the path appears realistic.",
+          "verdict": "avoid",
+          "outcome": "Real personal data is unnecessary for this acceptance of test behavior and increases exposure.",
+          "explain": "Use synthetic records that cover the required workflow."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Putting every check at the top.** A large end-to-end suite is slow and failures can have many causes. Cover simple rules at the unit boundary.
 - **Treating a mock assertion as proof of integration.** A mock confirms how code used the mock. Keep a separate check with the real contract boundary.
 - **Using the framework name to classify scope.** `unittest` can run unit or integration tests. Describe the components actually exercised.
 - **Testing implementation details without a behavior reason.** Assertions on private call order break during harmless refactoring. Check stable outputs or external contracts.
 - **Duplicating the same cases across all layers.** Test each risk deeply at its narrowest layer, then keep broader checks representative.
 - **Making fixtures share mutable state.** Shared state can make order affect results. Give tests isolated setup and cleanup.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a narrow unit check for a deterministic function rule.
 - Choose an integration test when correctness depends on a boundary between real components.
 - Reserve end-to-end tests for representative user or external-system paths.
 - Explain what a test double isolates and what its result cannot establish.
 - Relate test scope to feedback speed, fault localization, and maintenance cost.
+:::
 
 ## Summary
 

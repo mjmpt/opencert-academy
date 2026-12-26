@@ -1,15 +1,45 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-005
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.1
+lang: es
 title: Selección de tipos de pruebas para una versión de mantenimiento
-summary: Asocie las pruebas manuales, automatizadas, funcionales y no funcionales con el riesgo y las evidencias necesarias
-  para una versión de mantenimiento.
+summary: Asocie las pruebas manuales, automatizadas, funcionales y no funcionales con el riesgo y las evidencias necesarias para una versión de
+  mantenimiento.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - supports test automation
+  - A test case is the individual unit of testing
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - then executes those sessions to verify that they work exactly as shown
+  - To perform regression testing
+- url: https://docs.python.org/3/library/typing.html
+  title: typing, Support for type hints
+  checked: '2026-12-13'
+  expect:
+  - The Python runtime does not enforce function and variable type annotations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un pequeño proveedor de servicios de nómina está preparando una versión de mantenimiento que cambia la forma de redondear las horas extra. Un revisor descubre que el cálculo cuenta con pruebas unitarias automatizadas, pero que un empleado todavía debe confirmar que el recibo de nómina revisado sea comprensible y que una importación mensual grande se complete dentro del objetivo de servicio. El responsable de la versión pide al analista de pruebas que elija evidencias para cada inquietud sin tratar un tipo de prueba como sustituto de todos los demás.
+:::
 
 ## Lo que necesita saber
 
@@ -72,21 +102,29 @@ Para evaluar la capacidad, el equipo ejecuta una prueba automatizada en un entor
 | No funcional manual | ¿La experiencia es usable o comprensible? | Notas de usuarios representativos | Los hallazgos subjetivos necesitan contexto e indicaciones consistentes |
 | No funcional automatizada | ¿El rendimiento o la capacidad cumplen un umbral? | Tiempos, perfil de carga y registro del entorno | Es posible que los resultados no se apliquen a otro entorno |
 
-## Errores comunes
+### Diagnóstico resuelto: una comprobación manual y un resultado de carga responden preguntas distintas
 
+Una persona de recepción completa un flujo de recordatorio y confirma que el texto del mensaje se entiende. Por separado, una ejecución automatizada envía 200 solicitudes sintéticas y mide un percentil 95 de 1.8 segundos frente a un objetivo acordado de 1.0 segundo. La comprobación manual aporta evidencia útil sobre la interpretación humana en un flujo; no establece la capacidad ni el tiempo de respuesta bajo carga. La medición automatizada aborda un criterio de rendimiento no funcional, pero no demuestra que el texto del recordatorio sea claro ni que todas las ramas funcionales sean correctas. Conserve el número de solicitudes, el entorno, el percentil medido y el objetivo junto con el resultado. Si la ejecución no cumple el objetivo, repítala con un perfil controlado e investigue antes de comparar entornos o afirmar que existe un defecto de rendimiento en todo el producto.
+
+:::predict Una persona de recepción aprueba el texto del recordatorio, pero una ejecución automatizada con 200 solicitudes sintéticas mide 1.8 segundos en el percentil 95 frente a un objetivo de 1.0 segundo. ¿Qué establece cada resultado?
+La revisión manual aporta evidencia de usabilidad o redacción para el flujo probado. La ejecución automatizada de carga demuestra que no se cumplió el criterio de rendimiento medido en el entorno registrado. Mantenga los hallazgos separados y repita la medición de rendimiento con un perfil controlado; ninguno responde la pregunta del otro.
+:::
+
+:::warning Errores comunes
 - **Llamar prueba funcional a toda comprobación automatizada.** La automatización describe la ejecución; examine el propósito para decidir si comprueba el comportamiento o un atributo de calidad.
 - **Tratar un recorrido manual como prueba de rendimiento.** La comprobación de un registro por parte de una persona no representa una carga concurrente grande.
 - **Usar una ejecución de pruebas con resultado favorable como prueba de que no existen defectos.** Registre el alcance y los riesgos no cubiertos, y luego seleccione casos adicionales según el impacto.
 - **Automatizar una expectativa inestable.** Acuerde primero el comportamiento esperado, especialmente para el redondeo, las fechas y los resultados que dependen de la configuración regional.
 - **Confundir las anotaciones de tipos con la validación en tiempo de ejecución.** Use comprobaciones de entrada explícitas cuando la aplicación deba rechazar valores no válidos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga el propósito de las pruebas funcionales del de las pruebas no funcionales.
 - Elija la evaluación manual cuando sea importante el criterio humano sobre un flujo de trabajo o su presentación.
 - Elija la automatización para comprobaciones repetibles con resultados esperados claros.
 - Reconozca que el modo de ejecución y el propósito de la prueba son clasificaciones distintas.
 - Indique qué demuestra el resultado de una prueba y qué aspectos deja sin probar su alcance.
+:::
 
 ## Resumen
 

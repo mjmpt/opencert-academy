@@ -1,15 +1,44 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-001
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.1
+lang: es
 title: Las pruebas aportan evidencia sobre el comportamiento, no prueban la perfección
-summary: Use requisitos, comprobaciones y riesgos para averiguar qué hace el software, reconociendo los límites de las pruebas
-  finitas.
+summary: Use requisitos, comprobaciones y riesgos para averiguar qué hace el software, reconociendo los límites de las pruebas finitas.
+origin: ai-draft
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET-30-01 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - Define software testing as the process of verifying that software meets its intended requirements
+  - impossibility of proving the absence of all defects
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - test case is the individual unit of testing
+  - test runner is a component which orchestrates the execution of tests
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - executes those sessions to verify that they work exactly as shown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un distribuidor regional de alimentos modifica el servicio Python que calcula las tarifas de entrega. Una versión superó sus ejemplos habituales, pero se cobró incorrectamente un pedido cuya distancia apenas superaba el rango probado. El responsable del servicio pide al analista de pruebas que explique qué establecen las comprobaciones existentes, qué pasaron por alto y qué evidencia debería añadirse antes de la próxima versión.
+:::
 
 ## Lo que necesita saber
 
@@ -80,20 +109,28 @@ Una secuencia de desarrollo útil consiste en identificar el requisito, elegir e
 
 Indique qué no se cubrió. Las tres comprobaciones no prueban distancias negativas, entradas no numéricas, conversión de divisas, disponibilidad de la base de datos ni pedidos simultáneos. Estos aspectos pueden ser importantes, pero su prioridad depende del contrato del sistema y de los riesgos. Un resumen como «se aprobaron tres reglas de tarifas para rutas locales numéricas» es más preciso que «el servicio no tiene defectos».
 
-## Errores comunes
+### Diagnóstico resuelto: el caso límite contradice la regla de tarifa aprobada
 
+La política aprobada indica que una ruta local de hasta 10 km, inclusive, cuesta 5 unidades. Una comprobación de la versión con 4 km pasa, pero un pedido reproducido con exactamente 10 km devuelve 8. El defecto probable es una comparación estricta como `distance < 10` cuando el criterio exige `distance <= 10`. El fallo de prueba es la discrepancia observada entre el comportamiento real y el esperado. Antes de editar el código, confirme que la redacción de la política está aprobada y que la entrada usa las mismas unidades y categoría de ruta. Después conserve el caso de exactamente 10 km como comprobación de regresión y añada un caso cercano al otro lado del límite. Ambos resultados aportan más evidencia que una ruta ordinaria, aunque aún no cubren distancias no válidas, conversión monetaria ni otras reglas de entrega.
+
+:::predict La regla aprobada asigna 5 unidades a las rutas locales de hasta 10 km inclusive. Una entrada reproducida de exactamente 10 km devuelve 8, mientras que una comprobación con 4 km pasa. ¿Qué debe verificar y probar después el analista?
+Confirme el límite inclusivo aprobado y que la entrada sea una distancia numérica local expresada en kilómetros. Conserve 10 km como caso de regresión y luego pruebe un valor apenas superior al límite, como 10.1 km, frente al resultado independiente aprobado de 8 unidades. El caso ordinario de 4 km no distingue `<` de `<=`.
+:::
+
+:::warning Errores comunes
 - **Tratar una suite aprobada como una prueba concluyente.** Indique qué comportamientos y condiciones se comprobaron e identifique las brechas importantes.
 - **Escribir los valores esperados a partir de la implementación.** Derive las expectativas de un requisito aprobado o de un cálculo independiente.
 - **Probar solo entradas habituales.** Incluya límites y entradas no válidas o inusuales representativas cuando el contrato las defina.
 - **Contar los casos como medida de calidad.** Revise su pertinencia, independencia y resultados esperados en lugar de perseguir una gran cantidad bruta.
 - **Ignorar la evidencia estática.** Revise los requisitos y el código, además de ejecutar comprobaciones, cuando cada método pueda detectar problemas distintos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo las pruebas comparan el comportamiento real u observado con un criterio.
 - Reconozca las contribuciones de las pruebas a la retroalimentación, la detección de defectos y la prevención.
 - Explique por qué las pruebas aprobadas no pueden establecer la ausencia de todos los defectos.
 - Elija casos pertinentes para los límites y los riesgos en lugar de basarse únicamente en entradas habituales.
+:::
 
 ## Resumen
 

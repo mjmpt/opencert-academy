@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor changes the Python service that calculates delivery fees. A release passed its usual examples, but an order just outside the tested distance range was charged incorrectly. The service owner asks the test analyst to explain what the existing checks establish, what they missed, and what evidence should be added before the next release.
+:::
 
 ## What you need to know
 
@@ -109,20 +109,28 @@ A useful development sequence is to identify the requirement, choose representat
 
 Note what was not covered. The three checks do not test negative distances, nonnumeric inputs, currency conversion, database availability, or concurrent orders. Those may be important, but their priority depends on the system contract and risk. A summary such as “three fee rules passed for numeric local routes” is more accurate than “the service is defect-free.”
 
-## Common pitfalls
+### Worked diagnostic: the boundary case contradicts the approved fee rule
 
+The approved policy says a local route up to and including 10 km costs 5 units. A release check for 4 km passes, but a reproduced order at exactly 10 km returns 8. The likely defect is a strict comparison such as `distance < 10` where the criterion requires `distance <= 10`. The test failure is the observed mismatch between actual and expected behavior. Before editing code, verify that the policy wording is approved and that the input uses the same units and route category. Then preserve the exact-threshold case as a regression check and add a nearby case on the other side. The two results provide stronger evidence than a single ordinary route, but they still do not cover invalid distances, currency conversion, or unrelated delivery rules.
+
+:::predict The approved rule assigns 5 units to local routes at or below 10 km. A reproduced input of exactly 10 km returns 8, while a 4 km check passes. What should the analyst verify and test next?
+Confirm the approved inclusive boundary and that the input is a numeric local distance in kilometres. Preserve 10 km as a regression case, then test just above the threshold, such as 10.1 km, against the independently stated 8-unit result. The ordinary 4 km pass does not distinguish `<` from `<=`.
+:::
+
+:::warning Common pitfalls
 - **Treating a passing suite as proof.** State which behavior and conditions were checked, then identify material gaps.
 - **Writing expected values from the implementation.** Derive expectations from an approved requirement or independent calculation.
 - **Testing only typical inputs.** Include boundaries and representative invalid or unusual inputs when the contract defines them.
 - **Counting cases as a quality score.** Review relevance, independence, and expected results instead of pursuing a large raw count.
 - **Ignoring static evidence.** Review requirements and source as well as running checks when each method can find different problems.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how testing compares actual or observed behavior with a criterion.
 - Recognize testing's feedback, defect-detection, and preventive contributions.
 - Explain why passing tests cannot establish that all defects are absent.
 - Choose boundary and risk-relevant cases rather than relying only on common inputs.
+:::
 
 ## Summary
 

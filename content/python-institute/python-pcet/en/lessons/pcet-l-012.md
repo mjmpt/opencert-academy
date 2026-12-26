@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A help desk team changed a Python function that classifies incoming service tickets by priority. The code imports cleanly, but a recent update may treat a missing impact field as “low” and allow an urgent ticket to enter the normal queue. The team needs repeatable tests that execute the function with controlled values and make failures visible in the build report.
+:::
 
 ## What you need to know
 
@@ -118,21 +118,86 @@ Review failures from the assertion outward. Confirm the test input, expected res
 
 A team can put a concise example in a docstring and verify it with `doctest`, but use examples that remain stable. For example, a small pure formatting function may document one input and output. A test suite should still cover missing and boundary inputs independently. The reporting system should retain which test command ran, the interpreter version, and whether the suite completed, failed, or was skipped. “No failures reported” is meaningful only if the intended tests actually ran.
 
-## Common pitfalls
+:::predict The ticket policy routes scores of 80 or more to `urgent` and rejects missing scores. Tests cover 79 and 80, but the recent defect was a missing score entering `normal`. Which test result is still needed?
 
+**Answer:** Add a missing-score case that asserts `ValueError` under the stated contract. The threshold tests cover the numeric boundary but provide no evidence for absent input.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-012-ticket-boundary-tests",
+  "type": "branch",
+  "title": "Select the missing ticket priority evidence",
+  "prompt": "Follow the written routing contract and choose a reproducible test sequence.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The ticket rule says 80 and above is urgent, while a missing score must be rejected. Tests pass for 79 and 80, but a recent ticket with no score entered `normal`. Which next check directly covers the failure?",
+      "choices": [
+        {
+          "label": "Add another score of 79 and assert `normal`.",
+          "verdict": "avoid",
+          "outcome": "This repeats evidence for the already covered lower side of the threshold.",
+          "explain": "Choose input that reaches the reported defect condition."
+        },
+        {
+          "label": "Call `queue_for(80)` twice and compare the results.",
+          "verdict": "avoid",
+          "outcome": "Repeatability is useful, but duplicate threshold calls do not test missing data.",
+          "explain": "The failure report points to the absent-score path."
+        },
+        {
+          "label": "Call `queue_for(None)` and assert that it raises `ValueError`.",
+          "verdict": "best",
+          "outcome": "The absent-value contract is exercised directly and the incorrect normal-queue fallback becomes visible.",
+          "explain": "Test the missing input separately from the numeric threshold.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The missing-value test now fails because the function returns `normal`. After fixing the code, what should the team do before closing the ticket?",
+      "choices": [
+        {
+          "label": "Rerun the missing-score test and relevant 79/80 boundary cases, then preserve the revision and result.",
+          "verdict": "best",
+          "outcome": "The corrected defect and neighboring routing boundary are both checked on the candidate build.",
+          "explain": "Retest the specific failure and regression-test adjacent contract behavior."
+        },
+        {
+          "label": "Change the test to accept `normal` because that is the current implementation.",
+          "verdict": "avoid",
+          "outcome": "This hides the mismatch without resolving the approved rule.",
+          "explain": "Change expected behavior only after the requirement owner approves a policy change."
+        },
+        {
+          "label": "Record only that the full suite is green, without the build identifier.",
+          "verdict": "avoid",
+          "outcome": "The result cannot be tied reliably to the candidate or reproduced later.",
+          "explain": "A useful run record includes the revision, scope, command, and outcome."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Testing only the usual input.** Include boundary and invalid classes that match the requirement's risks.
 - **Using weak assertions.** Assert the exact result or expected exception when the contract is precise.
 - **Letting tests call real services by accident.** Isolate external dependencies for unit-level checks.
 - **Sharing mutable fixture state.** Give each test a clean setup or explicit cleanup.
 - **Changing an expected result to silence failure.** Recheck the requirement before modifying the test.
 - **Treating a green run as proof of all behavior.** It establishes results only for executed cases.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how dynamic tests compare actual and expected behavior.
 - Choose boundary and invalid inputs from a stated contract.
 - Recognize `unittest` test cases, assertions, fixtures, and runner reports.
 - Select doctests for stable interactive examples and understand output matching.
+:::
 
 ## Summary
 

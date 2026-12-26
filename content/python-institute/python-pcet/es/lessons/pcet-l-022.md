@@ -1,15 +1,40 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-022
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.6
+lang: es
 title: Usar pruebas exploratorias para investigar comportamientos inciertos
-summary: Planifique la exploración con un límite de tiempo en torno a los riesgos, registre las observaciones y convierta
-  los hallazgos confirmados en comprobaciones reproducibles.
+summary: Planifique la exploración con un límite de tiempo en torno a los riesgos, registre las observaciones y convierta los hallazgos confirmados
+  en comprobaciones reproducibles.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test fixture represents the preparation needed to perform one or more tests
+  - A test runner is a component which orchestrates the execution of tests
+- url: https://docs.python.org/3/library/random.html
+  title: random, Generate pseudo-random numbers
+  checked: '2026-12-13'
+  expect:
+  - By reusing a seed value, the same sequence should be reproducible from run to run as long as multiple threads are not running
+  - The pseudo-random generators of this module should not be used for security purposes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una organización sin fines de lucro implementa un servicio de registro en Python antes de un evento multitudinario. Las comprobaciones con scripts cubren el registro habitual, pero el personal informa que algunas personas con nombres inusuales o conexiones interrumpidas no pueden finalizar el proceso. El responsable de la versión concede una hora a una persona encargada de las pruebas para investigar y necesita hallazgos que otra persona pueda reproducir antes de decidir si retrasa la implementación.
+:::
 
 ## Lo que necesita saber
 
@@ -92,21 +117,89 @@ El ejemplo supone que el responsable ha confirmado ese comportamiento de elimina
 | Pruebas basadas en listas de verificación | Indicaciones o controles conocidos | Cobertura repetida y uniforme | Versión de la lista de verificación y elementos completados |
 | Pruebas aleatorias | Generador y restricciones | Variación amplia de entradas | Semilla, entrada real que produjo el fallo, contexto de ejecución |
 
-## Errores comunes
+### Diagnóstico resuelto: la semilla ayuda a reproducir un hallazgo, pero no sustituye el caso de regresión
 
+Una exploración usa `random.Random(20261213)` para elegir cinco nombres sintéticos de una lista fija. La ejecución repite la misma secuencia candidata en el entorno Python actual, incluidos `山田`, `Zoë` y `O'Neil`. Una persona de pruebas observa que la pantalla de normalización de espacios muestra un valor distinto para `  Zoë ` y registra la entrada y el resultado exactos. La semilla puede ayudar a reconstruir cómo se eligió el candidato, pero la comprobación de regresión duradera debe usar esa entrada explícita que falló y una expectativa confirmada por una persona responsable. Registre la versión de Python y la compilación como contexto porque los detalles del generador pueden cambiar. Mantenga sin resolver la normalización Unicode si la persona responsable del producto solo especificó quitar espacios externos; no amplíe el requisito por una sola observación exploratoria.
+
+:::predict Una exploración con semilla revela una diferencia de visualización para la entrada exacta `  Zoë `, mientras que el acta solo confirma la eliminación de espacios externos. ¿Qué debe conservar la persona que prueba y qué debe quedar sin decidir?
+Conserve la entrada exacta que falló, el resultado observado, la semilla, la versión de Python y la compilación; después pida a la persona responsable que defina cualquier expectativa de normalización Unicode. Convierta solo la regla confirmada de recortar espacios en una prueba de regresión. La semilla es contexto de reproducibilidad, no sustituye el almacenamiento del caso explícito.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-022-preserve-exploratory-finding",
+  "type": "branch",
+  "title": "Conservar el hallazgo exploratorio",
+  "prompt": "Use la semilla para reproducir la sesión y luego guarde el caso exacto como evidencia duradera.",
+  "trademark": "Ejercicio ilustrativo de pruebas de Python basado en la documentación de Python.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Con `random.Random(20261213)` de Python y la lista fija de nombres de la lección, la exploración incluye `Zoë`. Una persona de pruebas observa una diferencia para la entrada exacta `  Zoë `, pero el acta solo confirma eliminar espacios externos. ¿Qué se debe registrar a continuación?",
+      "choices": [
+        {
+          "label": "Declarar que todas las cadenas Unicode deben normalizarse porque una visualización difirió.",
+          "verdict": "avoid",
+          "outcome": "Esto inventa un requisito amplio del producto a partir de una observación.",
+          "explain": "Pida a la persona responsable que defina la normalización Unicode si es necesaria."
+        },
+        {
+          "label": "Guardar solo la semilla aleatoria y descartar la entrada y el resultado reales.",
+          "verdict": "avoid",
+          "outcome": "La semilla por sí sola puede no conservar el caso entre cambios de código o de ejecución.",
+          "explain": "Guarde el fallo concreto además del contexto de reproducción."
+        },
+        {
+          "label": "Registrar la entrada exacta, el resultado observado, la semilla, la versión de Python, la compilación y la pregunta Unicode aún sin resolver.",
+          "verdict": "best",
+          "outcome": "El hallazgo puede investigarse sin tratar la semilla como especificación.",
+          "explain": "Mantenga separadas la observación exploratoria y el contrato confirmado.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La persona responsable confirma que esta función solo debe eliminar espacios iniciales y finales y conservar los caracteres internos. ¿Qué comprobación de regresión duradera corresponde?",
+      "choices": [
+        {
+          "label": "Seguir repitiendo toda la sesión exploratoria y tratar una ejecución sin hallazgos como prueba.",
+          "verdict": "avoid",
+          "outcome": "Una exploración sin hallazgos no es una aserción precisa y repetible de la regla confirmada.",
+          "explain": "Convierta el comportamiento aceptado en una comprobación específica con entrada explícita."
+        },
+        {
+          "label": "Añadir una prueba de regresión para la entrada exacta con espacios y afirmar el resultado recortado confirmado por la persona responsable.",
+          "verdict": "best",
+          "outcome": "La prueba conserva el hallazgo específico y comprueba el contrato acordado.",
+          "explain": "No afirme un comportamiento de normalización no aprobado."
+        },
+        {
+          "label": "Usar `random` para crear un token de seguridad a partir de la misma lista de nombres.",
+          "verdict": "avoid",
+          "outcome": "Un generador de datos de prueba no es adecuado para valores sensibles de seguridad.",
+          "explain": "Use la aleatoriedad solo para el propósito de prueba documentado, no para credenciales."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Explorar sin una pregunta.** Redacte un charter que indique una funcionalidad, un riesgo y un límite de tiempo.
 - **Cambiar muchas variables a la vez.** Varíe una condición y restablezca el estado cuando sea práctico.
 - **Considerar un defecto una regla incierta.** Registre la observación y solicite una definición autorizada del comportamiento esperado.
 - **Conservar solo una semilla aleatoria.** Guarde también la entrada real que produjo el fallo y los detalles del entorno.
 - **Usar datos reales de usuarios en los ejemplos.** Use cuentas sintéticas y oculte la evidencia antes de compartirla.
 - **Tratar una sesión sin hallazgos como prueba de calidad.** Indique los límites de cobertura y los riesgos sin resolver.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinguir los enfoques exploratorios, basados en listas de verificación y de predicción de errores.
 - Seleccionar un charter adecuado para una investigación con límite de tiempo.
 - Identificar la evidencia necesaria para reproducir y clasificar una observación.
 - Explicar cómo los hallazgos exploratorios pueden convertirse en pruebas de regresión.
+:::
 
 ## Resumen
 

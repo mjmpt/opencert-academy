@@ -1,15 +1,39 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-006
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.2
+lang: es
 title: Elegir el nivel de pruebas adecuado
-summary: Distinga las pruebas unitarias, de integración, del sistema y de aceptación por su alcance, dependencias y responsable
-  de la decisión.
+summary: Distinga las pruebas unitarias, de integración, del sistema y de aceptación por su alcance, dependencias y responsable de la decisión.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+  - A test suite is a collection of test cases
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - To perform regression testing
+  - This won’t display anything unless an example fails
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una clínica regional reemplaza un pequeño servicio de recordatorios de citas escrito en Python. El desarrollador ha probado la función que da formato a un recordatorio, pero el servicio también lee citas de una base de datos, envía mensajes mediante un proveedor externo y debe ajustarse a un flujo de trabajo de la clínica acordado con el personal de recepción. El coordinador de la versión necesita saber qué comprobaciones corresponden a cada nivel de pruebas y por qué una prueba satisfactoria de la función por sí sola no puede autorizar la implementación.
+:::
 
 ## Lo que necesita saber
 
@@ -79,21 +103,29 @@ Una prueba del sistema inicia el servicio configurado con la base de datos de pr
 
 Cuando una comprobación falla, clasifique las evidencias antes de asignar responsabilidades. Un fallo unitario suele apuntar a la lógica local o a una expectativa incorrecta. Un fallo de integración puede revelar una incompatibilidad de contrato. Un fallo del sistema podría implicar la configuración o varios componentes. Una objeción de aceptación puede indicar que el requisito está incompleto o que el flujo de trabajo entregado no lo satisface. Son tendencias, no reglas rígidas; investigue las evidencias reales.
 
-## Errores frecuentes
+### Diagnóstico resuelto: el límite que falla está entre la consulta y el adaptador
 
+La prueba unitaria de formato de recordatorios pasa con la fecha de cita esperada, pero una ejecución de integración controlada envía la fecha de creación de la reserva a un endpoint local simulado de mensajes. El formateador produce el resultado correcto cuando recibe la fecha adecuada, y el endpoint simulado recibe exactamente el contenido que construyó el adaptador. Esta evidencia apunta a la asignación entre la fila de la base de datos y la entrada del adaptador, no a la unidad de formato. Inspeccione la columna seleccionada y la conversión de zona horaria en ese límite; después añada una aserción de integración con fechas de creación y de cita distintas. Una prueba de sistema puede verificar más adelante la elegibilidad, el registro del intento de envío y la configuración en conjunto. La aceptación de recepción sigue respondiendo si la redacción y el horario se ajustan al flujo de la clínica. Clasifique según el límite ejercitado, no según el nombre del archivo de prueba.
+
+:::predict La prueba unitaria de formato pasa, pero una ejecución de integración envía `created_at` a un endpoint local simulado en lugar de `appointment_at`. ¿Dónde se debe investigar el defecto y qué debe afirmar la comprobación de integración?
+Inspeccione la asignación entre la base de datos y el adaptador y cualquier conversión de fecha en ese límite. Use fechas de creación y de cita distintas, y afirme que el contenido enviado incluya la fecha de cita y que el endpoint simulado registre la solicitud esperada. Una prueba unitaria de formato que pasa no demuestra que la asignación de integración sea correcta.
+:::
+
+:::warning Errores frecuentes
 - **Llamar a una prueba «prueba de integración» porque importa dos módulos.** Identifique el límite real que se ejercita y si interviene un comportamiento externo.
 - **Tratar una prueba unitaria como prueba del flujo de trabajo completo.** Añada comprobaciones de dependencias y del comportamiento de extremo a extremo cuando el riesgo lo justifique.
 - **Usar datos de producción en las comprobaciones de aceptación.** Prepare datos sintéticos que cubran casos realistas sin exponer información personal.
 - **Pedir a los usuarios que acepten criterios sin definir.** Acuerde el flujo de trabajo y los resultados esperados antes de ejecutar las pruebas de aceptación.
 - **Hacer que todas las pruebas sean de extremo a extremo.** Las pruebas amplias son más lentas y pueden fallar por varios motivos; mantenga comprobaciones específicas para agilizar el diagnóstico.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Clasifique una comprobación según el alcance y el límite que ejercita.
 - Explique qué pueden revelar las pruebas unitarias y de integración sobre una aplicación Python.
 - Distinga las pruebas del sistema integrado de la aceptación de las necesidades empresariales por parte de los usuarios.
 - Reconozca que las pruebas de regresión pueden realizarse en varios niveles.
 - Asocie las evidencias de prueba y la responsabilidad de la decisión con el propósito indicado.
+:::
 
 ## Resumen
 

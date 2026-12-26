@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small payment operations team owns a Python script that imports daily settlement files and flags mismatched totals. A support engineer has added a quick fix under pressure, but reviewers now struggle to see which branch handles missing values and which variable contains the adjusted amount. The team needs consistent conventions that make review safer while preserving the script’s behavior.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,26 @@ The team runs its tests before and after the change. It compares results for rep
 
 The team should record exceptions. For example, an external file format may require a particular field name that differs from Python naming conventions. Preserve the external contract at the boundary, then translate it into clear internal names. Avoid renaming a public function casually if other modules import it. Search its callers and use a compatibility plan when the interface is shared.
 
-## Common pitfalls
+:::predict A settlement refactor renames `amount` to `amount_cents` and also changes rounding. The tests now show a one-cent difference for one row. What review action best separates style evidence from behavior evidence?
 
+**Answer:** Treat the rounding change as a functional change, compare it with the approved settlement rule, and test it separately. The clearer name does not authorize a new calculation.
+:::
+
+:::warning Common pitfalls
 - **Renaming while changing calculations.** Separate the readability change from a new fee rule so test failures point to one cause.
 - **Treating a formatter as a correctness checker.** Formatting can standardize layout, but it does not prove that totals are correct.
 - **Using vague names for units.** Include terms such as `cents` or `seconds` when the distinction affects calculations.
 - **Adding comments that restate code.** Document business constraints and reasons that cannot be inferred from the expression.
 - **Applying a style rule that breaks compatibility.** Preserve stable interfaces and record a migration before changing callers.
 - **Reformatting an entire repository in a small fix.** Keep review focused or use a separate formatting change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how consistent conventions support code review and maintenance.
 - Distinguish style improvement from a functional change.
 - Select clear names and function boundaries for a Python example.
 - Recognize when project-specific guidance or compatibility justifies an exception.
+:::
 
 ## Summary
 

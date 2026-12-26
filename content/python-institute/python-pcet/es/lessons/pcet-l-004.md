@@ -1,15 +1,45 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-004
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.4
+lang: es
 title: Priorice las pruebas según el riesgo del producto
-summary: Compare la probabilidad y el impacto de los fallos para dirigir el esfuerzo de pruebas limitado hacia los comportamientos
-  más importantes.
+summary: Compare la probabilidad y el impacto de los fallos para dirigir el esfuerzo de pruebas limitado hacia los comportamientos más importantes.
+origin: ai-draft
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET Exam Syllabus (Python Institute)
+  checked: '2026-12-13'
+  expect:
+  - high-risk areas
+  - prioritizes early testing
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (ISTQB)
+  checked: '2026-12-13'
+  expect:
+  - Risk Management
+  - impact of risk on testing
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python)
+  checked: '2026-12-13'
+  expect:
+  - specific response to a particular set of inputs
+  - test case
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una pequeña clínica utiliza un servicio de programación de citas escrito en Python. Una actualización reciente modificó tanto el encabezado de un informe que se usa rara vez como el código que impide que dos pacientes reciban la misma sala a la misma hora. El equipo dispone de un día para realizar pruebas de regresión y debe decidir qué comportamiento examinar primero y qué evidencia es suficiente para publicar la versión de forma segura.
+:::
 
 ## Lo que necesita saber
 
@@ -83,20 +113,88 @@ Antes de la publicación, el equipo revisa qué pruebas se ejecutaron, cuáles f
 
 Priorizar los riesgos no sustituye los criterios de aceptación exigidos para el producto ni los procesos de seguridad. Es una forma de asignar deliberadamente el esfuerzo limitado de pruebas. Una lista breve de riesgos documentados, condiciones seleccionadas, resultados y brechas pendientes es más útil que afirmar sin explicación que «las pruebas de regresión pasaron». Vuelva a evaluar la lista cuando cambien los requisitos, el código, el contexto de implementación o la evidencia de incidentes.
 
-## Errores comunes
+### Diagnóstico resuelto: priorice el límite de horas extra expuesto
 
+La revisión de riesgos de nómina encuentra dos problemas. Un cálculo del pago semanal puede manejar mal las horas que superan 40, lo que afectaría a cada persona cuya semana cruce el límite. Un encabezado del informe puede contener un error tipográfico en una exportación interna poco frecuente. El primer riesgo tiene un impacto financiero y de confianza más amplio; el segundo es visible, pero menos grave. Empiece con una prueba límite de 40 horas y otra apenas por encima, y use un cálculo independiente para los resultados esperados. Por ejemplo, 44 horas a una tarifa de 20 deben producir 920 si las primeras 40 se pagan a tarifa base y las 4 siguientes a 1.5 veces esa tarifa. Confirme la política antes de tratar ese valor como oráculo. La clasificación de riesgos debe guiar la recopilación de evidencia, no justificar que se omita el problema de menor impacto.
+
+:::predict Una revisión de nómina detecta posibles errores de horas extra por encima de 40 en varios registros de empleados y un encabezado mal escrito en una exportación interna poco frecuente. ¿Qué prueba debe priorizarse y qué resultado independiente puede comprobarla?
+Priorice el límite de horas extra porque puede afectar a muchos pagos. Confirme la regla aprobada y pruebe 40 y 44 horas con una tarifa de 20; según la regla indicada de pago de horas extra a 1.5, el resultado independiente para 44 horas es 920. Registre el defecto del encabezado como una incidencia de menor prioridad en lugar de descartarlo sin anotarlo.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-004-prioritize-payroll-boundary-risk",
+  "type": "branch",
+  "title": "Priorizar el riesgo del límite de nómina",
+  "prompt": "Ordene las comprobaciones según la exposición y use un valor esperado independiente.",
+  "trademark": "Ejercicio ilustrativo de pruebas de Python basado en la documentación de Python.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un cambio de nómina puede calcular mal las horas extra por encima de 40 para muchas personas empleadas. Una exportación interna poco frecuente tiene un encabezado mal escrito. ¿Qué prueba debe atenderse primero?",
+      "choices": [
+        {
+          "label": "Priorizar el encabezado porque es fácil de reproducir y capturar en una imagen.",
+          "verdict": "avoid",
+          "outcome": "Que sea reproducible no supera el impacto financiero más amplio de un pago incorrecto.",
+          "explain": "Considere el impacto y la exposición, además de la facilidad de prueba."
+        },
+        {
+          "label": "Priorizar el umbral de horas extra y probar exactamente 40 horas y un valor apenas superior.",
+          "verdict": "best",
+          "outcome": "El límite puede revelar un error de cálculo que afecte varios registros de nómina.",
+          "explain": "Un caso normal por debajo del umbral no ejercita el cálculo de horas extra.",
+          "next": "second"
+        },
+        {
+          "label": "Omitir ambos casos hasta que una persona cliente informe de un pago incorrecto.",
+          "verdict": "avoid",
+          "outcome": "Esto espera a que un problema de alto impacto llegue a las personas usuarias antes de recopilar evidencia.",
+          "explain": "Las pruebas basadas en riesgos ayudan a seleccionar comprobaciones preventivas antes del lanzamiento."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La regla aprobada paga las primeras 40 horas a 20 y las siguientes a 1.5 veces esa tarifa. ¿Qué resultado independiente debe esperar la prueba para 44 horas?",
+      "choices": [
+        {
+          "label": "880, porque las 44 horas usan la tarifa base.",
+          "verdict": "avoid",
+          "outcome": "Esto ignora el multiplicador de horas extra indicado para las últimas 4 horas.",
+          "explain": "Calcule por separado las horas regulares y las horas extra."
+        },
+        {
+          "label": "920, calculado como 40 × 20 más 4 × 30.",
+          "verdict": "best",
+          "outcome": "El resultado esperado aplica las tarifas aprobadas a los rangos correctos de horas.",
+          "explain": "Use la política como oráculo, no el resultado actual de la función."
+        },
+        {
+          "label": "El valor actual de la función, aunque no se haya comprobado por separado.",
+          "verdict": "avoid",
+          "outcome": "Copiar el resultado de la implementación puede conservar el defecto en el valor esperado.",
+          "explain": "Calcule la expectativa a partir de la regla aprobada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Clasificar solo por el tamaño del código.** Considere las consecuencias para los usuarios y el negocio junto con la complejidad y el historial de cambios.
 - **Tratar una puntuación como una medición precisa.** Explique las suposiciones y utilice la puntuación para apoyar la conversación, no para ocultar el juicio.
 - **Probar únicamente el riesgo principal.** Mantenga las comprobaciones de aceptación obligatorias y una amplitud razonable de cobertura de regresión.
 - **Dar un riesgo por cerrado después de escribir una prueba.** Confirme su ejecución e interprete el resultado en contexto.
 - **Reutilizar automáticamente las prioridades de la versión anterior.** Revise los riesgos cuando cambien las funciones, los usuarios, los datos o las condiciones operativas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga la probabilidad de que ocurra un fallo del impacto si ocurre.
 - Convierta una preocupación general en una condición de fallo específica y sus consecuencias.
 - Priorice el esfuerzo de pruebas y registre las comprobaciones aplazadas y la incertidumbre restante.
 - Explique por qué un conjunto de pruebas seleccionadas que pasa no puede demostrar la ausencia de todos los defectos.
+:::
 
 ## Resumen
 

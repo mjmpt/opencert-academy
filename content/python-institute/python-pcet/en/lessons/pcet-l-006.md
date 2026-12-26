@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional clinic replaces a small appointment reminder service written in Python. The developer has tested the function that formats a reminder, but the service also reads appointments from a database, sends messages through an external provider, and must meet a clinic workflow agreed with reception staff. The release coordinator needs to know which checks belong at each testing level and why a passing function test alone cannot authorize rollout.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,29 @@ A system test starts the configured service with the test database and exercises
 
 When a check fails, classify the evidence before assigning ownership. A unit failure usually points to local logic or an incorrect expectation. An integration failure may expose a contract mismatch. A system failure could involve configuration or multiple components. An acceptance concern may indicate that the requirement itself is incomplete or that the delivered workflow does not satisfy it. These are tendencies, not rigid rules; investigate the actual evidence.
 
-## Common pitfalls
+### Worked diagnostic: the failing boundary sits between the query and adapter
 
+The reminder-formatting unit test passes for the expected appointment date, but a controlled integration run sends the booking-creation date to a local fake message endpoint. The formatter's output is correct when given the right date, and the fake endpoint receives exactly the payload the adapter built. This evidence points to the mapping between the database row and the adapter input, not to the formatting unit itself. Inspect the selected column and timezone conversion at that boundary, then add an integration assertion using distinct creation and appointment dates. A system test can later verify eligibility, message attempt recording, and configuration together. Reception acceptance still answers whether the wording and timing suit the clinic workflow. Classify by the exercised boundary, not by the test file name.
+
+:::predict The formatting unit passes, but an integration run sends `created_at` to a local fake message endpoint instead of the required `appointment_at`. Where should the defect be investigated, and what should the integration check assert?
+Inspect the database-to-adapter mapping and any date conversion at that boundary. Use different creation and appointment dates, then assert that the outgoing payload contains the appointment date and that the fake endpoint records the expected request. A unit formatting pass does not establish correct integration mapping.
+:::
+
+:::warning Common pitfalls
 - **Calling a test an integration test because it imports two modules.** Identify the real boundary being exercised and whether external behavior is involved.
 - **Treating a unit test as proof of the complete workflow.** Add checks for dependencies and end-to-end behavior where risk warrants them.
 - **Using production data in acceptance checks.** Prepare synthetic data that covers realistic cases without exposing personal information.
 - **Asking users to accept undefined criteria.** Agree the workflow and expected outcomes before running acceptance testing.
 - **Making every test end to end.** Broad tests are slower and can fail for several reasons; retain focused checks for faster diagnosis.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify a check by the scope and boundary it exercises.
 - Explain what unit and integration tests can reveal about a Python application.
 - Distinguish testing the integrated system from user acceptance of business needs.
 - Recognize that regression testing can be performed at several levels.
 - Match test evidence and decision ownership to the stated purpose.
+:::
 
 ## Summary
 

@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small clinic uses a Python scheduling service to assign appointments. A recent update touched both a rarely used report heading and the code that prevents two patients from receiving the same room at the same time. The team has one day for regression testing and must decide which behavior to examine first and what evidence is enough to release safely.
+:::
 
 ## What you need to know
 
@@ -113,20 +113,88 @@ Before release, the team reviews what ran, what failed, what was blocked, and wh
 
 Risk prioritization is not a substitute for the product's required acceptance criteria or safety process. It is a way to make finite test effort deliberate. A short list of documented risks, selected conditions, results, and remaining gaps is more useful than an unexplained claim that “regression passed.” Reassess the list when requirements, code, deployment context, or incident evidence changes.
 
-## Common pitfalls
+### Worked diagnostic: prioritize the exposed overtime boundary
 
+The payroll risk review has two findings. A weekly-pay calculation can mishandle hours above 40, affecting every employee whose week crosses the threshold. A report heading can be misspelled in a rare internal export. The first risk has broader financial and trust impact, while the second is visible but less consequential. Start with a boundary test at 40 hours and one just above it, then use an independent calculation for expected results. For example, 44 hours at a rate of 20 should produce 920 when the first 40 hours are paid at the base rate and the next 4 at 1.5 times the rate. Confirm the policy before treating this value as an oracle. Risk ranking should guide evidence collection, not excuse leaving the lower-impact issue unrecorded.
+
+:::predict A payroll review finds possible overtime errors above 40 hours across employee records and a misspelled heading in a rare internal export. Which test should be prioritized, and what independent result can check it?
+Prioritize the overtime boundary because it can affect pay broadly. Confirm the approved rule, then test 40 and 44 hours at a rate of 20; under the stated 1.5 overtime rule, the independent result for 44 hours is 920. Record the heading defect as a lower-priority issue rather than silently dropping it.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-004-prioritize-payroll-boundary-risk",
+  "type": "branch",
+  "title": "Prioritize the payroll boundary risk",
+  "prompt": "Rank checks by exposure and use an independent expected value.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A payroll change may miscalculate overtime above 40 hours for many employees. A rare internal export has a misspelled heading. Which test should receive first attention?",
+      "choices": [
+        {
+          "label": "Prioritize the heading because it is easy to reproduce and screenshot.",
+          "verdict": "avoid",
+          "outcome": "Reproducibility does not outweigh the broader financial impact of incorrect pay.",
+          "explain": "Use impact and exposure as well as test convenience."
+        },
+        {
+          "label": "Prioritize the overtime threshold and test at 40 hours and just above it.",
+          "verdict": "best",
+          "outcome": "The boundary can reveal a calculation error affecting multiple payroll records.",
+          "explain": "A normal case below the threshold will not exercise overtime behavior.",
+          "next": "second"
+        },
+        {
+          "label": "Skip both until a customer reports a wrong paycheck.",
+          "verdict": "avoid",
+          "outcome": "This waits for a high-impact issue to reach users before collecting evidence.",
+          "explain": "Risk-based testing helps select preventive checks before release."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The approved rule pays the first 40 hours at 20 and the next hours at 1.5 times that rate. What independent result should the test expect for 44 hours?",
+      "choices": [
+        {
+          "label": "880, because all 44 hours use the base rate.",
+          "verdict": "avoid",
+          "outcome": "This ignores the stated overtime multiplier for the final 4 hours.",
+          "explain": "Calculate regular and overtime portions separately."
+        },
+        {
+          "label": "920, calculated as 40 × 20 plus 4 × 30.",
+          "verdict": "best",
+          "outcome": "The expected result applies the approved base and overtime rates to their correct hour ranges.",
+          "explain": "Use the policy as the oracle, not the current function output."
+        },
+        {
+          "label": "The function's current value, even if it is not independently checked.",
+          "verdict": "avoid",
+          "outcome": "Copying implementation output can preserve the defect in the expected result.",
+          "explain": "Compute the expectation from the approved rule."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Ranking by code size alone.** Consider user and business consequences alongside complexity and change history.
 - **Treating a score as precise measurement.** Explain assumptions and use the score to support discussion, not hide judgment.
 - **Testing only the top risk.** Keep required acceptance checks and a sensible breadth of regression coverage.
 - **Calling a risk closed after writing a test.** Confirm execution and interpret the result in context.
 - **Reusing last release's priorities automatically.** Review risks when features, users, data, or operational conditions change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish likelihood of failure from impact if failure occurs.
 - Convert a broad concern into a specific failure condition and consequence.
 - Prioritize test effort while recording deferred checks and remaining uncertainty.
 - Explain why a passing set of selected tests cannot prove the absence of all defects.
+:::
 
 ## Summary
 

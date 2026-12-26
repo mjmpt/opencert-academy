@@ -1,15 +1,40 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-007
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.3
+lang: es
 title: Diseñe un conjunto de pruebas de Python con la pirámide de pruebas
-summary: Equilibre las pruebas unitarias específicas, las pruebas de integración y las pruebas orientadas al usuario para
-  encontrar defectos rápidamente sin que la retroalimentación sea lenta ni frágil.
+summary: Equilibre las pruebas unitarias específicas, las pruebas de integración y las pruebas orientadas al usuario para encontrar defectos rápidamente
+  sin que la retroalimentación sea lenta ni frágil.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+  - A test suite is a collection of test cases
+- url: https://docs.python.org/3/library/unittest.mock.html
+  title: unittest.mock, mock object library
+  checked: '2026-12-13'
+  expect:
+  - replace parts of your system under test with mock objects
+  - assert_called_once_with
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un pequeño proveedor de nóminas tiene un servicio de Python que calcula las horas extra semanales y exporta las horas aprobadas a una API de contabilidad. Tras un cambio, la canalización de compilación tarda 24 minutos y un defecto en el total exportado llegó a un cliente piloto. El responsable de ingeniería solicita un plan de pruebas que detecte rápidamente los errores de cálculo y que también compruebe que la transferencia a contabilidad funciona.
+:::
 
 ## Lo que necesita saber
 
@@ -83,22 +108,90 @@ Un ciclo práctico de retroalimentación ejecuta las pruebas acotadas localmente
 
 Cuando falle una prueba, pregunte qué contrato debía comprobar. Un fallo en la prueba unitaria de la regla de horas extra apunta al cálculo o a la regla esperada. Un fallo de integración podría indicar un cambio de esquema entre la base de datos y el exportador. Un fallo de extremo a extremo podría deberse a la autenticación, el estado de aprobación, la configuración de despliegue o la transferencia externa. Los nombres de las pruebas deben indicar el comportamiento, y los elementos de prueba deben mostrar las entradas pertinentes. Esta evidencia ayuda al siguiente ingeniero de guardia a actuar sin tener que leer primero todos los auxiliares de prueba.
 
-## Errores comunes
+### Diagnóstico resuelto: una exportación simulada deja sin probar el contrato real
 
+La suite unitaria de nómina verifica que `weekly_pay(44, 20) == 920` y confirma que `export_invoice` llama una vez a un cliente simulado con la factura aprobada. Estas comprobaciones aportan evidencia rápida sobre la aritmética y la interacción de quien llama con su sustituto. No demuestran que el serializador de producción emita los nombres de campo o el cuerpo que espera la API de contabilidad. Añada una prueba de integración controlada con un receptor local que inspeccione el cuerpo de la solicitud y devuelva una respuesta documentada. Mantenga una ruta representativa de extremo a extremo desde la aprobación hasta la exportación, porque también ejercita la configuración y el cableado del flujo. La pirámide es un modelo de planificación: coloque cada riesgo en el límite más estrecho que pueda observarlo y mantenga pocas comprobaciones amplias y representativas.
+
+:::predict La prueba unitaria confirma un pago de 920 por 44 horas a tarifa 20, y un mock confirma una llamada del exportador con una factura. ¿Qué afirmación importante sigue sin probarse antes de confiar en el envío a contabilidad?
+Aún no se verificó la serialización real ni el contrato de la API. Use un receptor de integración controlado para inspeccionar los campos codificados y el manejo de respuesta; después conserve una comprobación representativa de extremo a extremo desde la aprobación hasta la exportación. Las comprobaciones unitarias y con mock no demuestran ninguno de esos límites reales.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-007-select-test-pyramid-boundary",
+  "type": "branch",
+  "title": "Elegir la siguiente prueba en el límite adecuado",
+  "prompt": "Use la evidencia reunida y diríjase al contrato que aún falta comprobar.",
+  "trademark": "Ejercicio ilustrativo de pruebas de Python basado en la documentación de Python.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Una prueba unitaria confirma `weekly_pay(44, 20) == 920`. Otra prueba usa un mock y confirma que `export_invoice` llama una vez a `post_invoice`. A la versión aún le falta evidencia de que el cuerpo serializado coincida con la API de contabilidad. ¿Cuál es la siguiente comprobación útil?",
+      "choices": [
+        {
+          "label": "Añadir una comprobación de integración controlada con un receptor local que inspeccione el cuerpo de solicitud y el manejo de respuesta.",
+          "verdict": "best",
+          "outcome": "Se ejercitan el serializador real y el comportamiento del cliente sin llamar al servicio de producción.",
+          "explain": "Un mock verifica una interacción con el sustituto, no el contrato de la API.",
+          "next": "second"
+        },
+        {
+          "label": "Repetir la misma prueba unitaria de aritmética con otra entrada idéntica.",
+          "verdict": "avoid",
+          "outcome": "Esto aporta poca evidencia sobre la serialización y el contrato externo que siguen sin probarse.",
+          "explain": "Seleccione el límite que contiene la incertidumbre restante."
+        },
+        {
+          "label": "Sustituir el cálculo de nómina por un mock y llamarlo prueba de extremo a extremo.",
+          "verdict": "avoid",
+          "outcome": "Se elimina el comportamiento central y la prueba no atraviesa el flujo de usuario.",
+          "explain": "Clasifique una prueba según los componentes y límites reales que ejercita."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El receptor local confirma los campos JSON esperados y la asignación de respuesta. El negocio necesita confianza en el flujo desde la aprobación hasta la exportación. ¿Qué comprobación complementa las pruebas específicas?",
+      "choices": [
+        {
+          "label": "Añadir un escenario representativo de extremo a extremo con datos sintéticos de empleados y criterios de flujo aprobados.",
+          "verdict": "best",
+          "outcome": "La ruta completa comprueba el flujo y la configuración que no cubren los límites unitarios y de integración.",
+          "explain": "Mantenga representativa la comprobación amplia porque es más lenta y difícil de diagnosticar."
+        },
+        {
+          "label": "Trasladar todos los casos límite de aritmética a pruebas de navegador de extremo a extremo.",
+          "verdict": "avoid",
+          "outcome": "Las pruebas amplias duplicadas ralentizan los comentarios y dificultan aislar defectos de cálculo local.",
+          "explain": "Mantenga la aritmética detallada en el límite unitario."
+        },
+        {
+          "label": "Usar registros de empleados de producción para que la ruta parezca realista.",
+          "verdict": "avoid",
+          "outcome": "Los datos personales reales no son necesarios para aceptar el comportamiento de prueba y aumentan la exposición.",
+          "explain": "Use registros sintéticos que cubran el flujo requerido."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Colocar todas las comprobaciones en la parte superior.** Un conjunto amplio de pruebas de extremo a extremo es lento y los fallos pueden tener muchas causas. Cubra las reglas sencillas en el límite unitario.
 - **Tomar una afirmación sobre un objeto simulado como prueba de integración.** Un objeto simulado confirma cómo se usó ese objeto. Mantenga una comprobación aparte del límite del contrato real.
 - **Clasificar el alcance por el nombre del marco de trabajo.** `unittest` puede ejecutar pruebas unitarias o de integración. Describa los componentes que se ejercitan realmente.
 - **Probar detalles de implementación sin una razón relacionada con el comportamiento.** Las afirmaciones sobre el orden de llamadas privadas fallan durante refactorizaciones inocuas. Compruebe resultados estables o contratos externos.
 - **Duplicar los mismos casos en todas las capas.** Pruebe cada riesgo a fondo en su capa más acotada y mantenga representativas las comprobaciones más amplias.
 - **Hacer que los elementos de prueba compartan un estado mutable.** El estado compartido puede hacer que el orden afecte los resultados. Aísle la preparación y la limpieza de cada prueba.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccione una prueba unitaria acotada para una regla determinista de una función.
 - Elija una prueba de integración cuando la corrección dependa del límite entre componentes reales.
 - Reserve las pruebas de extremo a extremo para rutas representativas del usuario o del sistema externo.
 - Explique qué aísla un doble de prueba y qué no puede demostrar su resultado.
 - Relacione el alcance de las pruebas con la velocidad de retroalimentación, la localización de fallos y el costo de mantenimiento.
+:::
 
 ## Resumen
 

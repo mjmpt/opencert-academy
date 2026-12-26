@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small billing service has tests for successful invoice creation. A change window exposed a defect when a customer had no active plan, even though the test report showed high coverage. The team must understand what its coverage report measured, identify the missing decision path, and add tests that exercise the risk without treating a percentage as proof of correctness.
+:::
 
 ## What you need to know
 
@@ -120,22 +120,30 @@ The tests now cover the condition that raises, the discounted result, and the or
 | Missing-line report | Locations not executed in this run | That every uncovered line is a defect |
 | Risk review | Which gaps could cause meaningful harm | Whether the implementation behaves correctly |
 
-## Common pitfalls
+### Worked diagnostic: a high percentage misses the inactive-account branch
 
+A coverage report shows 92 percent statement coverage for `amount_due`, but the inactive-account exception branch has not run. The report also shows that partner and standard plan returns were exercised. The percentage is not the decision; the uncovered branch controls whether an inactive account can be billed. Add a focused test that expects `ValueError` for an inactive account, then rerun the same test command and coverage settings. Keep the existing partner and standard cases because they exercise separate outcomes. If the exception branch is intentionally unreachable under a documented upstream invariant, record that evidence and review whether the branch belongs. Do not add a weak test just to increase a percentage or claim that a high percentage proves the billing behavior is correct.
+
+:::predict Coverage reports 92 percent statements for `amount_due`; partner and standard plans ran, but the inactive-account exception branch did not. What test decision follows from the uncovered behavior?
+Add a focused case with an inactive account and assert the documented `ValueError`, because that branch protects a billing rule. Rerun with the same coverage configuration and retain the other outcome tests. Treat the percentage as a pointer to evidence, not as a quality verdict.
+:::
+
+:::warning Common pitfalls
 - Reporting statement coverage as if it proved both outcomes of every conditional. Enable branch measurement and inspect the decisions that matter.
 - Adding tests that execute code but make no meaningful assertions. Assert outputs, exceptions, or side effects tied to the requirement.
 - Chasing a target percentage by testing trivial lines first. Prioritize untested behavior by impact and likelihood.
 - Comparing reports from different test selections or source scopes. Keep commands and measurement configuration consistent.
 - Assuming every uncovered line needs a test. Decide whether it is meaningful behavior, obsolete code, or justified defensive logic.
 - Treating coverage as a replacement for requirement-based cases. Combine structural insight with black-box test design.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish statement coverage from branch coverage.
 - Explain what a coverage report can reveal and what it cannot establish.
 - Use uncovered locations to identify missing behavior-focused tests.
 - Relate white-box analysis to black-box expected behavior.
 - Interpret a percentage in the context of scope, risk, and assertion quality.
+:::
 
 ## Summary
 

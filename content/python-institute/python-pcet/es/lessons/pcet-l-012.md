@@ -1,15 +1,40 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-012
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.2
+lang: es
 title: Pruebe el comportamiento con pruebas específicas de Python
-summary: Ejecute pruebas controladas del comportamiento real de Python, elija aserciones que revelen fallos y use doctests
-  cuando los ejemplos ejecutables formen parte del contrato.
+summary: Ejecute pruebas controladas del comportamiento real de Python, elija aserciones que revelen fallos y use doctests cuando los ejemplos
+  ejecutables formen parte del contrato.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+  - The setUp() and tearDown() methods allow you to define instructions
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest module documentation
+  checked: '2026-12-13'
+  expect:
+  - The doctest module searches for pieces of text
+  - doctest then examines docstrings in module M
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un equipo de soporte técnico cambió una función de Python que clasifica los tickets de servicio entrantes según su prioridad. El código se importa sin problemas, pero una actualización reciente podría tratar un campo de impacto ausente como «bajo» y permitir que un ticket urgente entre en la cola normal. El equipo necesita pruebas repetibles que ejecuten la función con valores controlados y hagan visibles los fallos en el informe de compilación.
+:::
 
 ## Lo que necesita saber
 
@@ -93,21 +118,86 @@ Revise los fallos empezando por la aserción. Confirme primero la entrada de pru
 
 Un equipo puede incluir un ejemplo conciso en una cadena de documentación y verificarlo con `doctest`, pero use ejemplos que permanezcan estables. Por ejemplo, una función pequeña y pura de formato puede documentar una entrada y su salida. Una suite de pruebas también debe cubrir por separado las entradas ausentes y las de límite. El sistema de informes debe conservar qué comando de prueba se ejecutó, la versión del intérprete y si la suite finalizó, falló o se omitió. «No se informaron fallos» solo tiene sentido si las pruebas previstas se ejecutaron realmente.
 
-## Errores frecuentes
+:::predict La política del ticket envía puntuaciones de 80 o más a `urgent` y rechaza las puntuaciones ausentes. Las pruebas cubren 79 y 80, pero el defecto reciente hizo que una puntuación ausente entrara en `normal`. ¿Qué resultado de prueba sigue faltando?
 
+**Respuesta:** Añada un caso de puntuación ausente que afirme `ValueError` según el contrato. Las pruebas del umbral cubren el límite numérico, pero no aportan evidencia sobre una entrada ausente.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-012-ticket-boundary-tests",
+  "type": "branch",
+  "title": "Seleccione la evidencia que falta para la prioridad del ticket",
+  "prompt": "Siga el contrato de enrutamiento escrito y elija una secuencia de prueba reproducible.",
+  "trademark": "Ejercicio ilustrativo de pruebas de Python basado en la documentación de Python.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "La regla del ticket indica que las puntuaciones de 80 o más son urgentes y que una puntuación ausente debe rechazarse. Las pruebas pasan con 79 y 80, pero un ticket reciente sin puntuación entró en `normal`. ¿Qué comprobación cubre directamente el fallo?",
+      "choices": [
+        {
+          "label": "Añada otra puntuación de 79 y afirme `normal`.",
+          "verdict": "avoid",
+          "outcome": "Esto repite la evidencia del lado inferior del umbral, que ya está cubierto.",
+          "explain": "Elija una entrada que alcance la condición del defecto informado."
+        },
+        {
+          "label": "Llame dos veces a `queue_for(80)` y compare los resultados.",
+          "verdict": "avoid",
+          "outcome": "La repetibilidad es útil, pero las llamadas duplicadas al umbral no prueban datos ausentes.",
+          "explain": "El informe de fallo señala la ruta de puntuación ausente."
+        },
+        {
+          "label": "Llame a `queue_for(None)` y afirme que genera `ValueError`.",
+          "verdict": "best",
+          "outcome": "El contrato para valores ausentes se ejercita directamente y queda visible la derivación incorrecta a la cola normal.",
+          "explain": "Pruebe la entrada ausente por separado del umbral numérico.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La prueba del valor ausente falla porque la función devuelve `normal`. Después de corregir el código, ¿qué debe hacer el equipo antes de cerrar el ticket?",
+      "choices": [
+        {
+          "label": "Vuelva a ejecutar la prueba de puntuación ausente y los casos límite pertinentes de 79 y 80; después conserve la revisión y el resultado.",
+          "verdict": "best",
+          "outcome": "El defecto corregido y el límite de enrutamiento adyacente se comprueban en la compilación candidata.",
+          "explain": "Vuelva a probar el fallo concreto y compruebe como regresión el comportamiento contractual adyacente."
+        },
+        {
+          "label": "Cambie la prueba para aceptar `normal` porque esa es la implementación actual.",
+          "verdict": "avoid",
+          "outcome": "Esto oculta la discrepancia sin resolver la regla aprobada.",
+          "explain": "Cambie el comportamiento esperado solo después de que la persona responsable del requisito apruebe una modificación de la política."
+        },
+        {
+          "label": "Registre solo que la suite completa está en verde, sin el identificador de compilación.",
+          "verdict": "avoid",
+          "outcome": "El resultado no puede vincularse de manera fiable a la candidata ni reproducirse más adelante.",
+          "explain": "Un registro útil de ejecución incluye la revisión, el alcance, el comando y el resultado."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores frecuentes
 - **Probar solo la entrada habitual.** Incluya clases límite y no válidas que correspondan a los riesgos del requisito.
 - **Usar aserciones débiles.** Afirme el resultado exacto o la excepción esperada cuando el contrato sea preciso.
 - **Permitir que las pruebas llamen a servicios reales por accidente.** Aísle las dependencias externas en las comprobaciones unitarias.
 - **Compartir el estado mutable de los fixtures.** Proporcione a cada prueba una configuración limpia o una limpieza explícita.
 - **Cambiar el resultado esperado para silenciar un fallo.** Vuelva a comprobar el requisito antes de modificar la prueba.
 - **Tratar una ejecución correcta como prueba de todo el comportamiento.** Solo establece resultados para los casos ejecutados.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique cómo las pruebas dinámicas comparan el comportamiento real con el esperado.
 - Elija entradas límite y no válidas a partir de un contrato establecido.
 - Reconozca `unittest` casos de prueba, aserciones, fixtures e informes del ejecutor.
 - Elija doctests para ejemplos interactivos estables y comprenda la comparación de salidas.
+:::
 
 ## Resumen
 

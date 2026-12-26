@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has a Python test module that creates a database connection in every test and repeats the same shipment setup. The suite is slow to understand, and a recent cleanup changed a rounding rule without anyone noticing. The maintainer wants simpler tests and production code while keeping the behavior protected.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,7 @@ Before moving code, identify the behavior that must remain stable. Read tests, r
 
 Choose a seam around side effects. A shipment pricing calculation can accept weight and zone, then return a charge. A separate caller can load the zone rate and store the result. Tests can pass small in-memory values to the calculation without opening a database. When an external service is involved, a narrow interface or injected callable makes the dependency replaceable. Avoid building a complicated test framework for one simple function.
 
-Refactor in small steps. Rename a local variable, run focused tests, extract a calculation, run tests again, and then adjust the wider suite. If a step changes behavior unexpectedly, revert or inspect that step before layering more changes. Small diffs help identify whether a failure came from the refactor or from a new requirement. A passing test suite is evidence, not proof that every behavior was captured, so combine it with review and coverage inspection.
+Refactor in small steps. Rename a local variable, run focused tests, extract a calculation, run tests again, and then adjust the wider suite. If a step changes behavior unexpectedly, revert or inspect that step before layering more changes. Small diffs help identify whether a failure came from the refactor or from a new requirement. If `calculate_charge(2.5, 1.20)` passes, that confirms the arithmetic seam only; it does not show that `database.get_rate(zone)` returns the requested shipment-zone rate. Keep a separate integration check for that boundary.
 
 ### Choose the right amount of shared setup
 
@@ -127,20 +127,88 @@ This is reasonable for a tiny value. A large shared object or database session m
 | Use a fixture | Each test needs fresh common resources | Cleanup runs after failures and state is isolated |
 | Rename or reformat | Names or layout obscure intent | The diff avoids unrelated behavior changes |
 
-## Common pitfalls
+### Worked diagnostic: the extracted calculation passes but the wrapper selects the wrong rate
 
+A refactor moves shipment arithmetic into `calculate_charge(weight, rate)`. Its focused test passes for 2.5 units of weight at a rate of 1.20 and returns 3.0. In the application, a shipment for zone `north` still receives a charge based on the `south` rate. The evidence separates the functions: the pure calculation has the expected result for the supplied rate, while the wrapper's lookup or argument mapping remains suspect. Keep the arithmetic test focused and add an integration check with distinct rates for `north` and `south`. Assert which zone the wrapper requests and what charge it returns. A structural refactor should preserve the approved behavior; if the rate policy also changes, specify and test that requirement as a separate behavior change.
+
+:::predict `calculate_charge(2.5, 1.20)` returns 3.0, but a `north` shipment is billed using the `south` rate after refactoring. Which boundary should the next test examine?
+Keep the pure calculation check and inspect the wrapper-to-database boundary. Use distinct synthetic rates for `north` and `south`, verify the requested zone, and assert the resulting charge. The passing arithmetic test does not prove that the wrapper retrieves or passes the correct rate.
+:::
+
+```oca-lab
+{
+  "id": "pcet-l-016-preserve-shipment-behavior-refactor",
+  "type": "branch",
+  "title": "Preserve shipment behavior during refactoring",
+  "prompt": "Separate a pure calculation from its data lookup and keep each contract testable.",
+  "trademark": "Illustrative Python testing exercise based on Python documentation.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "`charge_for_shipment(database, 2.5, 'north')` looks up the rate and calculates the charge. The team extracts `calculate_charge(weight, rate)`. Where should the arithmetic test focus?",
+      "choices": [
+        {
+          "label": "Keep the calculation pure and assert `calculate_charge(2.5, 1.20) == 3.0` with an in-memory rate.",
+          "verdict": "best",
+          "outcome": "This checks the extracted arithmetic without requiring database state.",
+          "explain": "The rate lookup remains a different responsibility at the wrapper boundary.",
+          "next": "second"
+        },
+        {
+          "label": "Use a live production database so the unit test has realistic rates.",
+          "verdict": "avoid",
+          "outcome": "The test becomes dependent on external state and can change the charge for reasons unrelated to arithmetic.",
+          "explain": "Use a controlled value for the unit rule and test lookup separately."
+        },
+        {
+          "label": "Mock `calculate_charge` and assert that it returns the configured result.",
+          "verdict": "avoid",
+          "outcome": "The test replaces the behavior it is supposed to verify.",
+          "explain": "Keep the central calculation real in its unit check."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The arithmetic test passes, but a north shipment still receives the south-zone rate. What evidence should the separate integration test capture?",
+      "choices": [
+        {
+          "label": "Assert only that the wrapper returned a number.",
+          "verdict": "avoid",
+          "outcome": "A numeric result can still use the wrong zone's rate.",
+          "explain": "Check the lookup input and a distinguishable expected charge."
+        },
+        {
+          "label": "Use distinct synthetic north and south rates, verify the wrapper requests north, and assert the resulting charge.",
+          "verdict": "best",
+          "outcome": "The test distinguishes the correct zone mapping from a rate-selection defect.",
+          "explain": "Make the fixture values different so the wrong lookup cannot pass unnoticed."
+        },
+        {
+          "label": "Delete the wrapper test because the pure calculation already passed.",
+          "verdict": "avoid",
+          "outcome": "The calculation test does not exercise database lookup or argument mapping.",
+          "explain": "Retain evidence for each responsibility at its boundary."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Combining cleanup with a rule change.** Separate structural edits from corrected behavior and make the requirement explicit.
 - **Overfitting tests to private calls.** Prefer outputs and documented interactions unless an interaction is the contract.
 - **Sharing mutable fixture state.** Give each test an independent setup and reliable cleanup.
 - **Hiding key values in helpers.** Keep inputs that explain an assertion visible near the test.
 - **Extracting abstractions without a clear responsibility.** Refactor only when the new boundary makes behavior easier to understand or verify.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize refactoring as a structural improvement intended to preserve behavior.
 - Use tests to capture current or required behavior before changing organization.
 - Select setup and cleanup scope that prevents tests from affecting one another.
 - Distinguish a pure calculation from code that performs external I/O.
+:::
 
 ## Summary
 

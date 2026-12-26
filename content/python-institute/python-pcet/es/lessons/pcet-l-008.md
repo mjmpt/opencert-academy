@@ -1,15 +1,40 @@
 ---
-exam: python-pcet
-lang: es
 id: pcet-l-008
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.4
+lang: es
 title: Ejecute un proceso de pruebas estructurado, desde el riesgo hasta el informe
-summary: Convierta una solicitud de cambio en condiciones de prueba trazables, comprobaciones ejecutables, decisiones sobre
-  defectos y un informe conciso de finalización.
+summary: Convierta una solicitud de cambio en condiciones de prueba trazables, comprobaciones ejecutables, decisiones sobre defectos y un informe
+  conciso de finalización.
+origin: ai-draft
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - sharing of setup and shutdown code for tests
+  - A test runner is a component which orchestrates the execution of tests
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - executes those sessions to verify that they work exactly as shown
+  - regression testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una biblioteca municipal está modificando su tarea de Python que importa las actualizaciones nocturnas de membresía de las sucursales. El cambio añade una regla según la cual las cuentas suspendidas no deben recibir avisos de renovación, mientras que las fechas con formato incorrecto deben notificarse para su corrección. La persona responsable de la publicación necesita pruebas de que se entendió el requisito, se ejecutaron los casos correctos, se gestionaron los fallos y la decisión de publicación podrá reconstruirse más adelante.
+:::
 
 ## Lo que necesita saber
 
@@ -101,22 +126,27 @@ Una secuencia práctica para la publicación es:
 
 Un informe de finalización debe indicar el alcance en lugar de afirmar una calidad absoluta. Si una prueba sigue bloqueada, identifique el comportamiento afectado y la mitigación o la persona responsable de decidir. La decisión de publicación puede aceptar el riesgo residual, posponer la implementación o requerir otra comprobación. Conserve el razonamiento y el comando para revisarlos más adelante.
 
-## Errores frecuentes
+:::predict La regla aprobada de la biblioteca suprime los avisos para miembros suspendidos o desconocidos. En el registro de ejecución, el caso de estado desconocido figura como aprobado, pero el registro del adaptador muestra una llamada para esa persona. ¿Qué debe concluir la revisión del lanzamiento y qué debe solicitar a continuación?
 
+**Respuesta:** El caso falló aunque figure como «aprobado». Conserve el registro y la revisión, corrija el dato esperado frente al real e investigue la ruta entre el importador y el adaptador antes de aceptar el lanzamiento.
+:::
+
+:::warning Errores frecuentes
 - **Empezar con código de prueba antes de aclarar la regla.** Resuelva con la persona responsable los requisitos ausentes o contradictorios y luego registre el resultado esperado.
 - **Tratar una ejecución satisfactoria como prueba de corrección.** Informe las condiciones ejercitadas y los límites de la evidencia.
 - **Cambiar un resultado esperado después de un fallo sin revisión.** Confirme si cambió el requisito o la implementación y conserve la decisión.
 - **Registrar solo si se aprobó o falló.** Incluya la revisión, el alcance, el comando, el entorno y las referencias a los fallos necesarias para reproducir el resultado.
 - **Contar las líneas ejecutadas como cobertura de requisitos.** Asocie las pruebas con los comportamientos y riesgos y use la cobertura de código solo como diagnóstico independiente.
 - **Incluir registros personales reales en los fixtures de prueba.** Use datos sintéticos, salvo que un proceso controlado requiera explícitamente lo contrario.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Avance desde los requisitos y riesgos hasta las condiciones, los casos, la ejecución, la evaluación y los informes.
 - Distinga los resultados esperados de los observados e investigue las discrepancias.
 - Explique cómo las nuevas pruebas del defecto y las pruebas de regresión respaldan una compilación modificada.
 - Use la trazabilidad y la cobertura como ayuda y reconozca sus límites.
 - Seleccione `unittest` o `doctest` según el comportamiento que necesite evidenciar.
+:::
 
 ## Resumen
 
