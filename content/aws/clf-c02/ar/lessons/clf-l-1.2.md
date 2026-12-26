@@ -63,11 +63,11 @@ status: draft
 أداة **AWS Well-Architected Tool** داخل وحدة تحكم AWS **مجانية** وتدعم **عدسات (Lenses)** متخصصة (مثل Serverless أو SaaS أو Generative AI). المراجعة هي نقاش معماري بنّاء وليست تدقيق نجاح أو رسوب؛ إذ تكشف عن **المشكلات عالية المخاطر (HRIs)**، وتوثّق المفاضلات المقصودة بين الركائز، وتتابع التقدم عبر **المعالم (milestones)** المحفوظة.
 
 ```text
-Booking-app Well-Architected review top 3 fixes:
-1. Reliability:            Enable Multi-AZ standby DB + quarterly restore drills (trade-off: higher DB cost accepted)
-2. Operational Excellence: Replace manual console edits with reviewed Infrastructure-as-Code pipelines
-3. Cost Optimization:      Auto-stop dev/test environments outside business hours
-Next sprint (Security):    Retire shared admin login -> individual IAM Identity Center accounts + MFA
+أهم 3 إصلاحات لمراجعة Well-Architected لتطبيق الحجز:
+1. الموثوقية: تفعيل قاعدة بيانات احتياطية متعددة مناطق الإتاحة Multi-AZ وإجراء تمارين استعادة ربع سنوية (المفاضلة: قبول ارتفاع تكلفة قاعدة البيانات)
+2. التميز التشغيلي: استبدال تعديلات وحدة التحكم اليدوية بخطوط أنابيب Infrastructure-as-Code خاضعة للمراجعة
+3. تحسين التكلفة: إيقاف بيئات التطوير والاختبار تلقائياً خارج ساعات العمل
+السباق التالي (الأمن): إيقاف تسجيل دخول المدير المشترك -> حسابات فردية في IAM Identity Center مع MFA
 ```
 
 ## التحقق من مراجعة العيادة قبل ترتيب أولوية أي ملاحظة

@@ -98,11 +98,11 @@ La **AWS Well-Architected Tool** de la consola es gratuita. Define una carga de 
 
 
 ```text
-Booking-app Well-Architected review top 3 fixes:
-1. Reliability:            Enable Multi-AZ standby DB + quarterly restore drills (trade-off: higher DB cost accepted)
-2. Operational Excellence: Replace manual console edits with reviewed Infrastructure-as-Code pipelines
-3. Cost Optimization:      Auto-stop dev/test environments outside business hours
-Next sprint (Security):    Retire shared admin login -> individual IAM Identity Center accounts + MFA
+3 correcciones principales de la revisión Well-Architected de la aplicación de reservas:
+1. Fiabilidad: habilitar una base de datos en espera Multi-AZ y simulacros trimestrales de restauración (compensación: se acepta un mayor coste de la base de datos)
+2. Excelencia operativa: sustituir los cambios manuales en la consola por canalizaciones de Infrastructure-as-Code revisadas
+3. Optimización de costes: detener automáticamente los entornos de desarrollo y pruebas fuera del horario laboral
+Próximo sprint (Seguridad): retirar el inicio de sesión de administrador compartido -> cuentas individuales de IAM Identity Center + MFA
 ```
 
 ```oca-lab

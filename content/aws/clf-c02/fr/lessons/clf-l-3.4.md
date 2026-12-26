@@ -185,6 +185,6 @@ RDS Multi-AZ fournit un standby synchrone et le basculement pour la haute dispon
 - Les jointures SQL complexes conviennent à RDS ou Aurora ; DynamoDB cible les accès par clé à grande échelle.
 - ElastiCache est un cache volatil, pas une base durable. MemoryDB vise le stockage durable en mémoire compatible Valkey/Redis.
 :::
-:::exam-lens CLF-C02 Domain 3 (clf-3.4) checkpoints
+:::exam-lens CLF-C02 Domaine 3 (clf-3.4), repères d’examen
 RDS prend en charge les moteurs relationnels, Aurora est compatible MySQL/PostgreSQL, DynamoDB est NoSQL serverless, ElastiCache est un cache, MemoryDB une base en mémoire durable, Neptune une base graphe et DocumentDB des documents compatibles MongoDB. Multi-AZ assure le failover ; Read Replicas mettent les lectures à l’échelle. AWS DMS migre les bases ; utilisez la conversion de schéma quand le moteur change.
 :::

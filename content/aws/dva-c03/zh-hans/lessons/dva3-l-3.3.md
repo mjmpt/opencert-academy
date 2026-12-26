@@ -180,12 +180,12 @@ AWS Quick 桌面应用可以将编码任务委派给 Kiro。开发人员可以�
 该团队的流水线如下：
 
 ```
-Source (GitHub main via CodeConnections)
-  -> Build (CodeBuild: unit tests, sam build, sam package)
-  -> Deploy-Dev (CloudFormation: create + execute change set, stack orders-dev)
-  -> Test (CodeBuild: integration tests against orders-dev)
-  -> Approve (manual approval, SNS to product owner, link to the change set)
-  -> Deploy-Prod (CloudFormation: create change set, execute; CodeDeploy shifts Lambda traffic)
+源（GitHub main，通过 CodeConnections）
+  -> 构建（CodeBuild：单元测试、sam build、sam package）
+  -> 部署到开发环境（CloudFormation：创建并执行 change set，stack orders-dev）
+  -> 测试（CodeBuild：针对 orders-dev 运行集成测试）
+  -> 审批（人工审批，通过 SNS 通知产品负责人，并提供 change set 链接）
+  -> 部署到生产环境（CloudFormation：创建并执行 change set；CodeDeploy 切换 Lambda 流量）
 ```
 
 构建 buildspec 中将构件传递给部署操作的部分：

@@ -89,10 +89,10 @@ Qual opção é mais barata depende das licenças que você já possui e dos ter
 O gerente de TI refaz a comparação para que os dois lados contem as mesmas coisas.
 
 ```text
-Manufacturer 5-year TCO summary (planning units):
-- On-premises total (hardware + storage + power/space + contracts + hardware staff): 1,200
-- AWS right-sized total (steady compute + night-stopped dev + storage + egress + RDS): 850
-- Key actions: 4-week utilization profiling, BYOL vs RDS license-included check, monthly Compute Optimizer review
+Resumo do TCO do fabricante em 5 anos (unidades de planejamento):
+- Total local (hardware + armazenamento + energia/espaço + contratos + equipe de hardware): 1,200
+- Total AWS com dimensionamento adequado (computação contínua + desenvolvimento desligado à noite + armazenamento + saída de dados + RDS): 850
+- Ações principais: medir a utilização por 4 semanas, verificar BYOL versus licença incluída no RDS e revisar o Compute Optimizer mensalmente
 ```
 
 ## Comparar opções de compromisso de computação com o risco da carga

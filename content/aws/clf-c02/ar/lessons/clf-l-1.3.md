@@ -68,11 +68,11 @@ status: draft
 - **AWS DataSync**: نقل ملفات مؤتمت ومسرّع عبر الشبكة بين تخزين NFS/SMB المحلي وكل من **Amazon S3** و**Amazon EFS** و**Amazon FSx**.
 
 ```text
-Hospital 4-wave migration sequence:
-- Wave 1 (Retire):                Validate dependencies, retention and service-owner approvals for the 18 candidates, then retire approved workloads
-- Wave 2 (Rehost + Relocate):     AWS Transform MGN for 92 Java servers; 60 VMware VMs only if a supported relocation destination is confirmed
-- Wave 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS for 24 PostgreSQL DBs + SaaS email/HR
-- Wave 4 (Refactor + Retain):     Modernize booking API post-exit; retain 6 hardware-bound lab systems
+تسلسل هجرة المستشفى على 4 موجات:
+- الموجة 1 (Retire): التحقق من التبعيات والاحتفاظ وموافقات مالك الخدمة للمرشحين الـ 18، ثم إيقاف أحمال العمل المعتمدة
+- الموجة 2 (Rehost + Relocate): استخدام AWS Transform MGN لخوادم Java وعددها 92؛ ونقل 60 جهاز VMware افتراضياً فقط عند تأكيد وجهة نقل مدعومة
+- الموجة 3 (Replatform + Repurchase): AWS DMS -> Amazon RDS لقواعد PostgreSQL وعددها 24، بالإضافة إلى SaaS للبريد الإلكتروني والموارد البشرية
+- الموجة 4 (Refactor + Retain): تحديث API للحجوزات بعد الخروج؛ والاحتفاظ بـ 6 أنظمة مختبر مرتبطة بالأجهزة
 ```
 
 ## ضبط قطع الموجة الأولى بحيث يكون قابلاً للعكس وبأدلة قابلة للقياس

@@ -140,6 +140,6 @@ AWS Outposts fournit du matériel AWS géré dans le centre de données de l’h
 - Les workloads s’exécutent dans les AZ d’une Région ; les Edge Locations mettent en cache et accélèrent le trafic via CloudFront, Route 53 et Global Accelerator.
 - Local Zones désigne les grandes agglomérations, Wavelength le réseau périphérique 5G et Outposts les racks dans le centre du client.
 :::
-:::exam-lens CLF-C02 Domain 3 (clf-3.2) checkpoints
+:::exam-lens CLF-C02 Domaine 3 (clf-3.2), repères d’examen
 Ordre de sélection d’une Région : conformité/résidence, latence, disponibilité des services, prix. Multi-AZ est un modèle standard de haute disponibilité dans une Région. CloudFront utilise des Edge Locations ; Local Zones rapprochent le calcul des métropoles ; Wavelength vise le réseau 5G ; Outposts installe des racks AWS dans le centre du client.
 :::

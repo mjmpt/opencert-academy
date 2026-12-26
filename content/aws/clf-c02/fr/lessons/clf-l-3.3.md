@@ -304,6 +304,6 @@ AWS Fargate. ECS orchestre les tâches ; Fargate exécute leurs conteneurs sans 
 - Auto Scaling ajoute, retire ou remplace la capacité ; Elastic Load Balancing répartit les requêtes vers les cibles saines.
 - ECS et EKS orchestrent les conteneurs ; Fargate fournit le calcul serverless pour leurs conteneurs sans instances EC2.
 :::
-:::exam-lens CLF-C02 Domain 3 (clf-3.3) checkpoints
+:::exam-lens CLF-C02 Domaine 3 (clf-3.3), repères d’examen
 Retenez les cinq familles EC2 : usage général, calcul, mémoire, stockage et calcul accéléré/GPU. Distinguez ECS, EKS, Fargate, ECR et Lambda. Application Load Balancer traite HTTP/HTTPS couche 7 ; Network Load Balancer traite TCP/UDP couche 4 avec IP statiques ; Gateway Load Balancer sert aux appliances d’inspection. Beanstalk, Lightsail et AWS Batch répondent à d’autres besoins de plateforme.
 :::

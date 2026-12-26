@@ -172,6 +172,6 @@ AWS Config, si le recorder couvrait les ressources, la Région et la période. C
 - CloudTrail répond à « qui a fait quoi » ; Config décrit l’état enregistré et évalue des règles ; CloudWatch mesure l’activité opérationnelle.
 - Event history couvre au plus 90 jours d’événements de gestion par Région ; six mois exigent une conservation configurée à l’avance.
 :::
-:::exam-lens CLF-C02 Domain 2 (clf-2.2) checkpoints
+:::exam-lens CLF-C02 Domaine 2 (clf-2.2), repères d’examen
 Artifact fournit les rapports et accords AWS. KMS gère les clés, TLS protège les données en transit, CloudTrail enregistre les API, Config conserve les états et évalue des règles, CloudWatch fournit métriques, journaux et alarmes. Audit Manager aide à collecter des éléments de preuve pour les référentiels.
 :::

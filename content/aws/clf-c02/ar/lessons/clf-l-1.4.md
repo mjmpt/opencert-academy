@@ -66,10 +66,10 @@ status: draft
 3. **الخدمات المُدارة وserverless**: قارن فاتورة AWS مع حجم عمل العميل في كل خيار. يمكن لـ Amazon RDS تقليل إدارة قواعد البيانات، بينما تزيل AWS Fargate وAWS Lambda الحاجة لتشغيل خوادم ضيفة لبيئات التنفيذ المُدارة. ويظل الفريق مسؤولاً عن التحقق من الاستعادة وحساب الموارد المحتفظ بها.
 
 ```text
-Manufacturer 5-year TCO summary (planning units):
-- On-premises total (hardware + storage + power/space + contracts + hardware staff): 1,200
-- AWS right-sized total (steady compute + night-stopped dev + storage + egress + RDS): 850
-- Key actions: 4-week utilization profiling, BYOL vs RDS license-included check, monthly Compute Optimizer review
+ملخص TCO لمدة 5 سنوات للمصنّع (وحدات تخطيطية):
+- الإجمالي داخل الموقع (الأجهزة + التخزين + الطاقة/المساحة + العقود + موظفو الأجهزة): 1,200
+- إجمالي AWS بعد تحجيم الموارد (الحوسبة المستقرة + إيقاف التطوير ليلاً + التخزين + نقل البيانات للخارج + RDS): 850
+- الإجراءات الرئيسية: قياس الاستخدام لمدة 4 أسابيع، والتحقق من BYOL مقابل ترخيص RDS المشمول، ومراجعة Compute Optimizer شهرياً
 ```
 
 ## بناء تقدير حاسبة التكلفة من افتراضات صريحة

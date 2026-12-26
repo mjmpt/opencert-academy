@@ -180,12 +180,12 @@ AWS Quick 데스크톱 앱은 코딩 작업을 Kiro에 위임할 수 있습니�
 팀의 파이프라인은 다음과 같습니다.
 
 ```
-Source (GitHub main via CodeConnections)
-  -> Build (CodeBuild: unit tests, sam build, sam package)
-  -> Deploy-Dev (CloudFormation: create + execute change set, stack orders-dev)
-  -> Test (CodeBuild: integration tests against orders-dev)
-  -> Approve (manual approval, SNS to product owner, link to the change set)
-  -> Deploy-Prod (CloudFormation: create change set, execute; CodeDeploy shifts Lambda traffic)
+소스 (GitHub main, CodeConnections 사용)
+  -> 빌드 (CodeBuild: 단위 테스트, sam build, sam package)
+  -> 개발 환경 배포 (CloudFormation: change set 생성 + 실행, stack orders-dev)
+  -> 테스트 (CodeBuild: orders-dev 통합 테스트)
+  -> 승인 (수동 승인, SNS로 제품 책임자에게 알림, change set 링크)
+  -> 프로덕션 배포 (CloudFormation: change set 생성 후 실행, CodeDeploy가 Lambda 트래픽을 전환)
 ```
 
 아티팩트를 배포 작업에 넘기는 빌드 buildspec의 일부는 다음과 같습니다.
