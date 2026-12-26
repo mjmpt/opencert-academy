@@ -82,8 +82,8 @@ def choose_builder(output_shape, needs_coordination, needs_schema):
 
 インターフェイスへの親しみより出力形状が上位です。チャットウィンドウがあるからといって、抽出ジョブがチャットボットジョブになるわけではありません。
 
-:::predict サポートはマニュアル群に基づく引用付き回答、Operations はデータと文書の専門家への振り分け、Finance は数千の仕入先 PDF からスキーマ準拠フィールドを求めています。異なる出力にはどのビルダーの対応が適切ですか？
-引用付きコーパス回答には Knowledge Assistant、振り分けと専門結果の統合には Multiagent supervisor、大量文書のスキーマ準拠フィールドには Information Extraction を使います。要件が各ビルダー形状の外にあるロジックや連携を求める場合に限り、カスタムコードを検討します。
+:::predict サポートではマニュアルに基づく出典付きの回答が必要です。運用チームではデータと文書の専門エージェントへの振り分けが必要で、財務チームでは数千件の仕入先PDFからスキーマに沿った項目を抽出する必要があります。これらの異なる出力には、どのビルダーの組み合わせが適していますか？
+出典付きのコーパス回答にはKnowledge Assistantを使い、振り分けと専門エージェントの結果統合にはMultiagent supervisorを使い、大量の文書からスキーマで定義した項目を抽出するにはInformation Extractionを使います。要件に、これらのビルダーの想定範囲外のロジックや連携が必要な場合に限り、独自コードを検討します。
 :::
 
 ```oca-lab
@@ -94,34 +94,34 @@ def choose_builder(output_shape, needs_coordination, needs_schema):
   "start": "support",
   "nodes": {
     "support": {
-      "prompt": "サポートは引用付きの会話回答を、定義済みマニュアル群から求めています。Operations にはデータと文書の専門家への振り分けが必要です。サポートにはどのビルダーが適していますか？",
+      "prompt": "サポートでは、範囲を定めたマニュアルのコーパスを対象に、出典付きの対話形式の回答を求めています。一方、運用チームではデータと文書の専門エージェントへの振り分けが必要です。サポートの依頼に適したビルダーはどれですか？",
       "choices": [
         {
-          "label": "マニュアルに見出し構造があるため Information Extraction を使う。",
+          "label": "マニュアルに構造化された見出しがあるため、Information Extractionを使います。",
           "verdict": "avoid",
           "outcome": "選んだビルダーは引用付き回答の形に合いません。",
-          "explain": "Information Extraction は文書ごとの定義フィールドを対象にします。サポートには文書群に基づく会話回答と引用が必要です。"
+          "explain": "Information Extractionは、文書ごとに定義済みの項目を抽出するものです。サポートに必要なのは、出典を示し、文書コーパスに基づいて対話形式で回答することです。"
         },
         {
-          "label": "引用付きコーパス回答には Knowledge Assistant を選ぶ。",
+          "label": "出典付きの対話形式のコーパス回答にはKnowledge Assistantを選びます。",
           "verdict": "best",
           "outcome": "ビルダーがサポートの入出力形状に一致します。",
-          "explain": "要求は定義済みコーパス上の質問と引用付き回答です。この用途には Knowledge Assistant が適合します。",
+          "explain": "依頼内容は、範囲を定めたコーパスに関する質問へ出典付きで回答することです。この用途に説明されているのはKnowledge Assistantです。",
           "next": "operations"
         }
       ]
     },
     "operations": {
-      "prompt": "Operations は質問を異なるデータと文書専門家へ振り分け、結果を統合する必要があります。プラットフォームチームはどのビルダーを評価すべきですか？",
+      "prompt": "運用チームでは、質問を異なるデータおよび文書の専門エージェントに振り分け、その結果を統合する必要があります。プラットフォームチームはどのビルダーを評価すべきですか？",
       "choices": [
         {
-          "label": "各質問から固定フィールドを抽出する Information Extraction を使う。",
+          "label": "各質問から固定の項目一式を作るため、Information Extractionを使います。",
           "verdict": "avoid",
           "outcome": "フィールド抽出では要求されたエージェント調整ができません。",
-          "explain": "Operations が必要とするのは振り分けと結果統合であり、文書単位の構造化フィールドではありません。ビルダーはそのオーケストレーション要件に従うべきです。"
+          "explain": "運用チームに必要なのは振り分けと結果の統合であり、文書ごとの構造化項目の抽出ではありません。ビルダーは、このオーケストレーション要件に合わせる必要があります。"
         },
         {
-          "label": "サブエージェントの担当、ソース、権限を明確にした Multiagent supervisor を使う。",
+          "label": "サブエージェントの担当範囲、情報源、権限を明確にしたMultiagent supervisorを使います。",
           "verdict": "best",
           "outcome": "ビルダーが振り分けと専門作業の委任に対応します。",
           "explain": "異なる専門家間の調整が明示的要件です。各委任の説明とアクセス境界を明確にします。"
