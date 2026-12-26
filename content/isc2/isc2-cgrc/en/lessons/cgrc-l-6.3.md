@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A software provider wins a hospital contract requiring documented compliance status for its scheduling platform. Marketing proposes a one page attestation stating full compliance with all applicable frameworks. Operations knows two findings remain open under conditions, one inherited service changed providers last quarter, and the authorization covers one product version only. Legal asks for a status document customers and regulators can rely on without overstating scope, period or results. The provider must document compliance as it is, audience by audience.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,36 @@ Scope qualifiers are the first editing target in inherited statements. Search dr
 
 Statement review cadence belongs in the compliance calendar beside audits and authorizations. Quarterly status reviews catch provider changes, milestone slips and expired inheritances while customer documents still reflect reality. Assign the review owner, the record sources and the signature authority in advance, so updates are routine governance rather than drafting emergencies. Programs that calendar status upkeep rarely face the signature crisis the scheduling provider faced.
 
-## Common pitfalls
+## Check a status claim against its source record
 
+A status statement should identify the system, boundary, criteria, period, evidence basis, and current limitations before it uses a broad label. The hospital provider’s draft says “compliant” but refers to an assessment of version 4.2 while the customer now uses version 4.3. That may be a harmless documentation lag, or the newer release may have changed a control relevant to the customer. Compare release records, change analysis, assessment scope, and the customer’s deployment record. Until the difference is resolved, do not imply that the assessment covers the currently used version. A carefully scoped statement can say what was assessed and what review remains pending.
+
+Audience extracts can differ in detail while retaining one factual base. A customer may need service-specific findings and conditions; leadership may need aging and trend; a regulator may need obligation mapping and evidence references. Build each from the same controlled record and apply an authorized disclosure rule. If one extract omits a sensitive technical detail, it should still preserve the fact that a material limitation exists when that limitation affects reliance. Avoid tailoring the underlying status to match the audience’s expectations. A customer-facing summary that says “no exceptions” cannot coexist with an internal record showing open exceptions under a condition.
+
+A status change needs a trigger, owner, and effective date. Triggers may include a new assessment result, a material system change, a missed authorization condition, or an obligation update. Establish who can approve a revised statement and how recipients of the prior version are notified when the change affects their reliance. Keep prior versions with their issue dates and source snapshots. This protects the organization from silently rewriting history and helps explain what information was available when a decision was made. It also lets a reviewer distinguish a genuine improvement from a changed definition or a narrower scope.
+
+Evidence for a claim should be traceable and appropriately current. A report that says “all locations” should point to a population list and show how the sample or test supports that claim. If a service provider’s evidence is inherited, identify the provider, service, period, and responsibility boundary. Do not imply that a third-party attestation proves every customer-specific obligation unless the mapping supports that conclusion. Where the source evidence is partial, state the limitation and the plan to resolve it. A defensible qualification is more useful than a broad assurance that collapses under one follow-up question.
+
+Before signing, ask a second reviewer to test the statement from a reader’s perspective. Can they identify exactly what is being asserted, for what dates, under which criteria, and with which open items? Can they distinguish observed facts from management judgment? If not, revise the statement. A signature is an accountability marker, not a substitute for scope or evidence. The approval record should show who reviewed the source, which version was issued, and how exceptions were represented. This discipline supports consistent communication without exposing information beyond the reader’s authorized need.
+
+:::predict Status packet evidence: the signed assessment covers product version 4.2 through September; the customer deployment record shows version 4.3 since October; the release log shows an identity workflow change, and no impact review is attached. What may the provider accurately state now?
+State that the assessment covers version 4.2 through September and disclose that version 4.3 is in use with the identity workflow impact review pending. Do not claim the existing assessment establishes current version 4.3 compliance until the change’s impact and needed evidence are reviewed.
+:::
+
+:::warning Common pitfalls
 - Full compliance claims that erase open findings and conditions.
 - Dropping scope, version or period qualifiers in marketing.
 - Different facts for different audiences causing contradiction.
 - Annual statements left untouched through material changes.
 - Sensitive internal detail disclosed without tiered extracts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Document compliance with scope, period, criteria and open conditions stated.
 - Derive audience extracts from one authoritative record.
 - Include findings, protections and retest dates customers rely on.
 - Update status on change triggers with version control.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A transit scheduling platform receives a moderate baseline with more than two hundred control requirements. The engineering lead wants to implement every requirement literally, including settings designed for office endpoints. Drivers use shared depot terminals with gloves and fast turnarounds. A literal rollout will break operations and invite workarounds. The security architect must tailor controls to the operating context while preserving the baseline intent and recording every decision.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,29 @@ Tailor the transit baseline in the approved order. Start moderate, apply transit
 
 The table separates baseline, overlay, parameter and deviation decisions. Exam stems often offer a deviation dressed as a parameter choice, such as removing account review while calling it a frequency setting. Name the rung, check the authority, and verify the record. That three step sorting test resolves most selection questions in this domain.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+Selection decisions are strongest when the record keeps four ideas distinct: starting baseline, additions, parameter choices and deviations. Combining them into one spreadsheet column makes it hard to see whether a requirement came from impact, law, threat or local convenience. For the transit depot, a staffing shortage may explain a delayed review, but it does not erase the exposure created by unattended terminals. A competing explanation is that the service is operationally critical and therefore should receive an exception automatically. Criticality can justify careful sequencing and compensating safeguards; it does not itself authorize noncompliance. Another explanation is to copy the strictest available baseline for every depot. That may increase cost and failure risk without evidence that every setting is suitable. The selection team should map each requirement to a mission need and document why an overlay applies. If a control cannot yet be met, identify a narrow scope, interim safeguard, accountable approver and date to reassess. That treatment makes tradeoffs visible and preserves the baseline as the starting point. The record should also note what evidence would close the deviation, so progress can be measured rather than described as ongoing.
+
+:::predict A depot's unattended maintenance terminals appear in the system boundary, and a risk review identifies exposure during overnight shifts. Operations proposes excluding them because only maintenance staff use them. Should the selection record remove the access monitoring requirement?
+No. The stated use does not resolve the overnight exposure. Keep the requirement, assess an appropriate overlay or measurable parameter, and document any temporary gap with safeguards, authority and expiry. The decision must follow risk evidence, not a narrow user label.
+:::
+
+:::warning Common pitfalls
 - Starting from blank pages and missing baseline duties.
 - Treating convenience as rationale for weakening controls.
 - Selecting controls without mapping dependencies such as logging and review.
 - Changing the approved set locally after approval without change control.
 - Forgetting to revisit selection after incidents or architecture changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Begin with the impact baseline and document every tailoring step.
 - Add controls for risk and obligation, remove only by risk acceptance.
 - Set testable parameters suited to operating context.
 - Approve and version the selection as the assessment target.
+:::
 
 ## Summary
 

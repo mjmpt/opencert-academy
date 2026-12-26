@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A city transit authority must implement a new control baseline across fare, scheduling and maintenance systems. The budget covers tooling for one year. Two senior engineers support three migrations. Fare gates require new hardware before logging controls can operate. The mayor announces a public launch date before any plan exists. The program manager needs a strategy that sequences work by dependency and risk, funds sustainment and tells leadership what the date really costs.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,29 @@ Build the strategy on the whiteboard in dependency order. Map fare, identity, lo
 
 The fence style record for strategy work lists enabling work, operating cost and evidence duties per phase. Reuse that pattern in exam answers: foundations funded, operators named, effectiveness tested in production. Options that announce dates before dependencies, or count installation as effectiveness, fail the sequencing test this objective is built around.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+A strategy should distinguish dependencies that enable controls from activities that merely appear early on a calendar. In the transit program, identity inventory and reliable time synchronization may be prerequisites for meaningful access review and audit correlation. Buying a monitoring product first may produce dashboards while leaving records incomplete or unattributable. The competing explanation is that the vendor's implementation schedule provides a ready-made sequence and reduces planning effort. It may be a useful input, but it reflects product delivery, not necessarily the organization's architecture, staffing or mission priorities. Another explanation is to rank every project by estimated risk reduction alone. Risk value matters, yet a control that cannot be staffed or integrated may fail after launch. Include dependencies, procurement, workforce capacity, recurring operating cost and evidence collection in the sequence. Use effectiveness measures that show whether the control changes exposure in practice. For example, count overdue access reviews and unresolved exceptions, then confirm that sampled removals reach the authoritative identity source. Revisit priorities when risk evidence, service scope or available capacity changes. This approach gives executives a plan they can fund and operators a sequence they can sustain, while making deferral decisions visible.
+
+:::predict The transit strategy proposes buying a monitoring platform before completing the asset inventory and assigning log review staff. The vendor schedule supports the early purchase, while the risk team says coverage cannot yet be measured. Should procurement be the first milestone?
+No. Establish the inventory, ownership and operating capacity needed to define coverage and review evidence. Use the vendor schedule as an input to dependency planning, then fund procurement when the organization can configure and sustain the service. Purchase completion is not an effectiveness measure.
+:::
+
+:::warning Common pitfalls
 - Promising public dates before dependency and procurement analysis.
 - Funding licenses without staff to operate and evidence controls.
 - Sequencing detection before identity and inventory foundations exist.
 - Counting installation as effectiveness without production testing.
 - Ignoring operator workarounds as signals of unworkable design.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Sequence by dependency, then risk value and funding capacity.
 - Include sustainment staffing and total cost in strategy.
 - Reserve for assessment findings discovered during delivery.
 - Measure effectiveness in production, not purchase completion.
+:::
 
 ## Summary
 

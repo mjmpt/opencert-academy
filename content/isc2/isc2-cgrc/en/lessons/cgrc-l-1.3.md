@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A medical software firm sells to hospitals, insurers and a federal agency. The team lists obligations from memory: health privacy rules, payment card rules, a federal control catalog and two customer contracts. Nobody has confirmed which clauses apply to which product, and one contract demands a control the product cannot meet. Sales wants a single compliance badge for all offerings. The compliance lead needs an applicability analysis that separates binding duties from voluntary standards and contract promises.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,20 @@ Build the register flow by flow. For each product flow record data types, jurisd
 
 Living triggers close the lesson. A rule change during its transition window, a new federal customer, or a new data type each reopens applicability for affected flows. Version the determination and list those triggers on its cover. An applicability register without triggers ages into the same false badge the scenario started with, however accurate it was on the day it was written.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Claiming one badge covers every product and customer type. Applicability is per flow and data type.
 - Treating a framework crosswalk as proof of equivalence. Map deltas and test them.
 - Ignoring contract clauses because the law is satisfied. Stricter breach of contract still matters.
 - Skipping documented exclusions. Reasoned non applicability is evidence.
 - Waiting until a rule takes effect to assess impact. Plan during the transition window.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine applicability by jurisdiction, sector, data type and contract before selecting controls.
 - Rank obligations by legal, contractual and voluntary force.
 - Use crosswalks cautiously and surface partial coverage gaps.
 - Track regulatory change with effective dates and impact reviews.
+:::
 
 ## Summary
 
@@ -119,3 +119,7 @@ Living triggers close the lesson. A rule change during its transition window, a 
 - Crosswalks support reuse but do not prove equivalence.
 - Documented exclusions protect against scope creep and audit questions.
 - Regulatory change needs early impact assessment.
+
+:::predict A product serves hospitals, insurers and a federal buyer. Contract clauses differ and the team has not verified which legal or contractual duties apply to each offering. What is the correct first decision?
+Build an applicability register from verified legal, regulatory and contractual obligations for each product and customer context, then map applicable duties to controls.
+:::

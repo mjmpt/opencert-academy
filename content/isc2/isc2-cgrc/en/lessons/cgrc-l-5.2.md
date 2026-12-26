@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Mid assessment, an assessor finds disabled logging on a partner connection. The system owner argues the connection was temporary. The assessor asks for change records covering the period. None exist. The owner wants the point dropped as out of scope. The assessment lead needs fieldwork discipline that evaluates evidence fairly, words findings precisely and escalates scope disputes to the engagement sponsor.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,36 @@ Handle the connection dispute inside the discipline. Request boundary and change
 
 The fieldwork table separates evaluation, communication, wording and escalation duties. Exam stems often blur them, offering a friendly meeting as a substitute for evidence. Keep the four duties distinct: test claims, communicate daily, word precisely, escalate disputes. Options that collapse those duties under pressure are the failure mode being tested.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Accepting verbal explanations without supporting records.
 - Saving all findings for the final meeting. Huddle daily.
 - Writing vague findings that cannot drive corrective action.
 - Generalizing beyond sampling logic without stated basis.
 - Softening criteria under schedule or relationship pressure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Test claims against evidence, interviews and live behavior.
 - Word findings with requirement, observation and risk impact.
 - Escalate scope and pressure disputes to sponsors.
 - Stay inside authorized methods and amend plans formally.
+:::
+
+
+### Keep fieldwork fair and conclusions bounded
+
+During review of a partner connection, the assessor sees logging disabled for a period of three weeks. The owner says the connection was temporary and should not count. A change ticket shows an emergency integration, but its closure date is after the period in question and the approved boundary still lists the connection. The explanation is plausible, yet it does not establish that the connection was excluded or that logging was unnecessary. Ask for the approved boundary version, change approval, connection start and end records, and any monitoring alternative that operated during the gap. If evidence confirms a formally approved temporary exclusion, document the basis and assess whether the exclusion was authorized. If the connection remained in scope, state the observed period and missing control evidence precisely.
+
+Daily huddles protect fairness. They should identify evidence received, items still open, emerging issues and any request that needs clarification. An owner should have a reasonable opportunity to correct a factual misunderstanding. For example, a log collector may have changed names while preserving the same asset identifier. Resolving that mapping can prevent an inaccurate finding. However, an explanation that “the team normally does this” does not replace a missing record. Keep the distinction between an evidence lead and evidence that meets the criterion.
+
+A finding should give a future owner enough detail to act and a retester enough detail to verify. State the requirement or parameter, observed condition, evidence source and date range, affected population, consequence, and any limitation. Avoid broad labels such as “logging is weak.” Say which source stopped recording, what interval was observed, what expected evidence was absent, and why that matters to detection or accountability. Do not generalize one sampled host to an entire fleet unless selection and corroborating evidence support that scope.
+
+When a scope or rating dispute exceeds the assessor’s authority, preserve the evidence and escalate through the agreed sponsor path. Record each position, the requested decision and its effect on methods or timing. Do not alter the sample or soften criteria to close a meeting. Independence is a documented process: consistent criteria, evidence-based language, owner response opportunity and an escalation trail. That process helps leaders distinguish a genuine disagreement from a corrected factual error.
+
+:::predict The owner says a partner connection with disabled logging was temporary, but the approved boundary includes it and no end-date record has been found. What should the assessment lead do?
+Keep the connection in scope until approved boundary or change evidence establishes an authorized exclusion. Request the start and end records, approval and any compensating monitoring evidence, then document the observed gap and period. The owner’s explanation is a useful lead but does not by itself change scope or prove the connection ended.
+:::
+
 
 ## Summary
 

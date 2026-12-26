@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An online learning provider wants to add proctoring software that records faces, screens and room audio during exams. Marketing promises fraud prevention. Students fear constant surveillance. The security team proposes encryption and access controls. The privacy lead asks about lawful purpose, notice, retention of recordings and deletion rights. Neither set of controls alone resolves the case. The provider needs one requirement set where security measures also respect privacy duties.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,20 @@ Run the proctoring decision as an inventory exercise. List every personal data e
 
 The comparison table is the negotiation agenda. Collect, monitor, share and delete each have a security pull toward more data and a privacy pull toward less. Strong CGRC answers name both pulls and resolve each row with a documented configuration, not with seniority. When a stem offers only encryption or only a consent banner, it is offering half a requirement set. Choose the option that states both duty sets and the trade off chosen.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Buying security tools first and asking privacy questions after signature. Assess impact before procurement.
 - Keeping recordings indefinitely because storage is cheap. Retention needs a purpose and an end date.
 - Letting vendors reuse customer personal data for product training without explicit permission.
 - Treating consent banners as a complete privacy program. Rights handling and minimization still apply.
 - Resolving security versus privacy tension by seniority instead of documented risk decision.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State security and privacy requirements together and name trade offs.
 - Apply purpose, minimization, retention and rights mechanisms concretely.
 - Assess third parties for data use limits, subprocessors and deletion duties.
 - Use impact assessment results as governance evidence in the package.
+:::
 
 ## Summary
 
@@ -115,3 +115,53 @@ The comparison table is the negotiation agenda. Collect, monitor, share and dele
 - Minimization, retention and rights handling are testable controls.
 - Vendor processing needs contractual use limits and deletion proof.
 - Trade offs require documented joint decisions by accountable owners.
+
+:::predict A proctoring service records face, screen and room audio. Encryption is planned, but purpose, notice, retention and deletion are undecided. Which review is needed before deployment?
+Conduct a joint privacy and security assessment covering purpose, necessity, notice, access, retention, deletion, vendor terms and safeguards before deciding whether the processing is justified.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-privacy-proctoring-review",
+  "title": "Proctoring privacy review",
+  "type": "branch",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A vendor proposes recording faces, screens and room audio during remote assessments. What should happen before procurement approval?",
+      "choices": [
+        {
+          "label": "Assess purpose, necessity, notice, access, retention and deletion with privacy and security owners.",
+          "verdict": "best",
+          "next": "govern",
+          "outcome": "The reviewers can challenge unnecessary collection before signing.",
+          "explain": "Protection controls do not establish that collection is justified or proportionate."
+        },
+        {
+          "label": "Treat encryption as sufficient approval for collection.",
+          "verdict": "avoid",
+          "outcome": "The need to collect room audio remains unexamined.",
+          "explain": "Encryption does not resolve purpose, minimization or retention duties."
+        }
+      ]
+    },
+    "govern": {
+      "prompt": "The institution permits recording for a limited review period. What evidence should the vendor provide?",
+      "choices": [
+        {
+          "label": "Contractual use limits, access terms and verifiable deletion evidence.",
+          "verdict": "best",
+          "outcome": "The institution can check compliance with the agreed retention period.",
+          "explain": "Specific terms and evidence make vendor processing reviewable."
+        },
+        {
+          "label": "A general assurance that recordings are handled responsibly.",
+          "verdict": "avoid",
+          "outcome": "The assurance gives no way to confirm deletion.",
+          "explain": "A broad assurance cannot establish actual handling or deletion."
+        }
+      ]
+    }
+  }
+}
+```

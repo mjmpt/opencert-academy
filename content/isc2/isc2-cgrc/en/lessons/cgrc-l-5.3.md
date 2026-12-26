@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An assessor delivers a ninety page initial report with screenshots, ratings and no executive summary. Owners cannot tell which findings need action before authorization. The authorizer asks for residual risk in plain language. The report needs restructuring into an initial decision document: scope, method, ratings, traceable findings and limitations, issued for factual review before final judgments lock.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,35 @@ Restructure the initial report for decisions. Add an executive summary with scop
 
 When a stem describes a long report nobody can use, the remedy is structural, not editorial polish. Summary first, traceable findings, prominent limits, disciplined factual review. Options that add pages without adding traceability repeat the original failure at greater length.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Delivering artifact dumps with no decision summary.
 - Ratings that cannot be traced to methods or samples.
 - Hiding limitations where authorizers will miss them.
 - Letting factual review become criteria renegotiation.
 - Allowing review delays to stall authorization momentum.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Write initial reports for owner response and authorizer decision.
 - Trace ratings to evidence, methods and sample scope.
 - Surface limitations prominently in the report structure.
 - Adjudicate factual responses against fixed criteria.
+:::
+
+
+### Make limitations visible where decisions are made
+
+An initial report should let a reader move from the executive conclusion to the evidence without guessing. Suppose five of six monthly exports are available for a privileged review, and the missing month coincides with a migration to a new identity platform. The owner says the review continued but the export was lost. The assessor finds a change ticket and a current configuration, but no period record of reviewer decisions. There are at least two explanations: the process continued and evidence was lost, or the migration interrupted the review. The report should state what is established, what is not, and the assurance consequence. A current configuration can show today’s process, not prove the missing month’s operation. The gap may warrant a bounded finding or limitation under the agreed criteria, but it should not be disguised as a successful review.
+
+Organize detail so each finding names its criterion, evidence references, sample and dates, observed gap, impact and owner response status. Use stable identifiers that carry into corrective action tracking and retest. If evidence is sensitive, place access-restricted details in the authorized appendix and retain enough identifiers in the main report for entitled readers to follow the basis. Redaction should protect information, not conceal why a rating was assigned. Every summary should remain consistent with the underlying workpapers.
+
+Competing explanations belong in factual review. The owner may show that a system alias in the report points to a retired host, which could correct scope. Or the owner may simply disagree with the consequence while leaving the underlying logs unchanged. The first response can justify a factual correction after verifying the asset mapping. The second should be recorded as a response or disagreement, not used to rewrite the observation. Mark which statements changed, why they changed, and what evidence supports the decision.
+
+An initial report is not a bargaining document. It is a structured opportunity to catch factual errors, supply admissible missing evidence and start response planning. State deadlines, secure submission channels and rules for late evidence. Explain that criteria and sampling methods remain those approved in the plan. This gives owners a fair route to improve accuracy while preserving the assessor’s independence. Authorizers can then distinguish a corrected fact from a negotiated conclusion and decide with limitations in view.
+
+:::predict Five months of privileged-review exports are available, but one month is missing during a platform migration. A current configuration and change ticket exist, while the owner says reviews continued. How should the initial report present this?
+State the five months supported by period evidence, identify the missing month and migration context, and explain that current settings do not prove review activity during that interval. Invite relevant contemporaneous records through the factual review process. If none are available, preserve the assurance limitation or finding under the agreed criteria rather than treating the owner’s explanation as proof.
+:::
 
 ## Summary
 

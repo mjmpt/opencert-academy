@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A university retires its legacy admissions system after migration to a vendor platform. The budget line closes, the servers get unplugged, and six months later an auditor finds admissions records on a powered down server awaiting disposal, active accounts in the old directory, and backups still rotating under a forgotten retention job. Nobody owns the remaining data, the vendor contract destruction duties were never invoked, and the authorization record still shows an operating system. Decommissioning was treated as switching off, not as a governed closure.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,36 @@ The closure table lists proof per element and the forgotten item symptom. Exam o
 
 Retention custody after closure needs a named owner outside the project team. Archives, sanitized media logs and destruction certificates must remain retrievable through the retention period, across staff changes and vendor exits. Assign custody, storage location and retrieval duties in the closure decision itself. Auditors sample retired systems years later with exactly the same evidence standards applied to operating ones, and programs that archive closure evidence pass those samples calmly.
 
-## Common pitfalls
+## Reconcile closure evidence before releasing assets
 
+A closure review should match every disposition decision to an asset or data-copy inventory. In the university admissions case, the migration team reports that the primary database moved, but the old server and rotating backups remain. Confirm which records are subject to retention, which are under a hold, which were returned to an owner, and which may be sanitized. Do not let a general “data migrated” status stand in for these separate decisions. The registrar or other records authority should own retention decisions, while system owners provide technical inventory and execution evidence. Record the relationship between each source copy and its destination or final disposition.
+
+An apparent sanitization gap can have competing explanations. A media log may be missing even though approved sanitization occurred, or the disk may still contain data because a process was never run. Check the asset identifier against the disposal ticket, method record, verifier sign-off, and custody trail. If the documentation is incomplete, do not infer success from the asset’s absence from the rack. Locate the media through the approved inventory process and hold disposal until status is established. If sanitization cannot be verified, follow the organization’s approved response and re-sanitization path. Keep the evidence honest about what happened and when.
+
+Backup retention may explain why some copies remain after primary records are removed. That does not automatically mean closure failed, but the remaining copies need owners, protection, expiry dates, and a defined disposition method. Confirm that rotation jobs will stop or expire as planned, that legal holds are honored, and that test copies are included. A backup that cannot be mapped to a schedule is an unresolved asset. Do not delete retained records merely to make a checklist look complete. Where retention requires continued custody, the closure record should show the custodian and retrieval path after the service team disbands.
+
+Access removal needs evidence from authoritative systems. Compare the application account list with directory records, privileged account inventories, certificate and key records, vendor access, integrations, and remote support arrangements. An account disabled in the application may still be active in a directory or shared service. Confirm revocation rather than relying on an owner’s email that access “should be gone.” Review monitoring and alerting destinations too, so closure does not leave a stale owner or suppress alerts for a still-running dependency. Record exceptions and the authority that accepted the residual issue.
+
+Authorization closure is a formal governance action after operational and records duties are addressed. The closure decision should identify the system boundary, effective date, remaining retained data, residual dependencies, evidence location, and accountable custodians. Update inventories and compliance statements so they no longer claim that the retired system is operating under an active authorization. If a successor service inherits data or controls, record the transfer and confirm its own governance basis. Close lessons into the next lifecycle plan, especially where orphaned accounts, forgotten copies, or unclear ownership delayed retirement. A decommissioning project is complete when these decisions can be reconstructed and sampled later.
+
+:::predict Retirement evidence: the primary admissions database was migrated and the server is powered off; a legal hold covers one archive, backups rotate for 60 more days, the old directory still has 3 service accounts, and no media verification record exists. What must happen before authorization closure and asset disposal?
+Assign and document custody and expiry for retained copies, verify or remediate the service accounts, establish the media’s disposition and sanitization evidence, and complete the approved closure record with owners and residual dependencies. Power state and migration completion do not establish safe disposition or closure.
+:::
+
+:::warning Common pitfalls
 - Treating power off as decommissioning complete.
 - Forgetting backups, replicas and test copies in disposition.
 - Accounts, keys and partner trust left active after retirement.
 - Vendor exit and destruction clauses never invoked.
 - Authorization records still claiming an operating system.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Plan decommissioning with approved data disposition before shutdown.
 - Sanitize media and copies by sensitivity with verification evidence.
 - Revoke accounts, credentials and connections completely.
 - Close authorization and contract duties formally with records retained.
+:::
 
 ## Summary
 

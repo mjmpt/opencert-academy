@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A compliance review shows strong technical controls and weak program controls. Workstations are encrypted, yet joiner and leaver tickets lack approvals. Logs exist, yet nobody reviews them. Backups run nightly, yet restoration has never been tested. Leadership asks why the assessment still found major gaps. The answer is that control families form a system: technical settings without governance, review and recovery processes fail as a program.
+:::
 
 ## What you need to know
 
@@ -98,20 +98,29 @@ Rebalance the set by family. Map current selections, mark missing process contro
 
 When a stem lists impressive technical controls beside missing process records, resist the tool answer. The missing family is usually the finding. Strong CGRC responses fund owners, review cycles and recovery tests before additional tooling, because the assessment gap lives in the chain between tools.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+Control families work as a chain across governance and operations. Planning establishes owners and review cycles; access controls restrict actions; audit records make those actions observable; configuration management keeps approved settings in place; contingency planning tests whether essential services can recover. A weakness in one family can limit the value of the others. Encryption, for example, cannot compensate for orphan accounts that retain authorized access, while a backup inventory cannot prove that a service can be restored. The competing explanation in a constrained budget is to choose the family with the most visible technology and defer governance work. That produces devices and dashboards without a durable operating model. A more defensible sequence starts with ownership and scope, then implements foundational access, logging and configuration duties, and tests recovery with responsible staff. Evidence must cross family boundaries: a privileged change ticket should connect approval, account identity, configuration record and audit event. Metrics should expose exceptions and overdue actions, not merely count installed tools. Review the chain after organizational change or a failed recovery exercise. This teaches the assessor to evaluate a coherent operating system rather than score each family as an isolated purchase.
+
+:::predict The depot reports encrypted backups and a current backup inventory, but its last restore exercise has no result and the operator role is vacant. Can leadership claim contingency controls are effective?
+No. Inventory and encryption establish useful safeguards, but they do not demonstrate recovery capability or accountable operation. Assign an operator, run and record a scoped restore exercise, and track failures to closure before making an effectiveness claim.
+:::
+
+:::warning Common pitfalls
 - Buying technical tools while process controls stay missing.
 - Collecting logs with no named review duty or triage rules.
 - Testing backups by job success instead of restoration.
 - Measuring training attendance instead of role competence.
 - Letting incident and contingency plans contradict each other untested.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select coherent families, not isolated technical controls.
 - Name owners, metrics and review cycles for process controls.
 - Connect access, audit and configuration as one evidence chain.
 - Prove recovery objectives through restoration exercises.
+:::
 
 ## Summary
 

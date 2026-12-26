@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An insurer deploys a new claims portal. The development team enables encryption but leaves default administrator credentials active during testing. The configuration baseline exists in a document nobody applies automatically. Penetration testing finds logging disabled on two servers. The insurer needs implementation discipline that builds controls into the delivery pipeline and proves integration before production release.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,29 @@ Move the portal controls into the pipeline and the readiness gate. Replace manua
 
 The table contrasts built in form with bolt on symptoms. Document applied settings, default accounts in production adjacent environments, keys in code and isolated tests are the four symptoms to name when a stem describes them. Each maps to a pipeline remedy with an owner. That mapping is the practical skill the exam is sampling.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+Implementation evidence should connect a control's intended state to the actual release and to the team that will operate it. The insurer's baseline document is valuable as a specification, but the disabled logging on two servers shows that publication did not enforce it. A competing explanation is that the penetration test found only two exceptions, so the portal can launch while those servers are corrected later. That conclusion depends on what those servers support, whether logs can be recovered and whether the issue is isolated. Resolve those facts through authorized configuration review and release evidence, then apply the organization's defect thresholds. Do not infer low impact from a small count. Default administrator credentials require removal and verification in every environment that can reach production data. Secret handling also needs lifecycle evidence: issuance, access, rotation and retirement. Integration testing should exercise identity decisions, event forwarding and recovery together, including expected failures. A passing test run is meaningful only when inputs, build version, results and unresolved findings are retained. Before handover, operations should accept runbooks, alert routes and evidence schedules. This makes implementation a controlled transition from build team to service owner, with defects and exceptions still visible after launch.
+
+:::predict The claims portal build passes its unit checks, but the release record shows logging disabled on two servers and default administrator credentials still active in test. Should the team approve production because only two servers are listed?
+No. Verify the affected server roles and required logs, remove and test the default credentials, and run the integrated readiness checks against the release build. Apply the documented defect threshold and obtain the accountable go or no-go decision with evidence. A small count alone does not establish low impact.
+:::
+
+:::warning Common pitfalls
 - Enabling controls manually per server so drift accumulates unseen.
 - Shipping default credentials into any environment that touches production data.
 - Testing controls in isolation without identity, logging and recovery together.
 - Launching without operational runbooks, alerts or trained owners.
 - Embedding secrets in code or configuration files committed to repositories.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Integrate controls into build and deployment pipelines.
 - Enforce configuration baselines and remove default credentials.
 - Test controls as an integrated set including failure cases.
 - Complete operational handover before production release.
+:::
 
 ## Summary
 

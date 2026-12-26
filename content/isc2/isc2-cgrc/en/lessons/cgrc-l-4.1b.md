@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A hospital group merges three clinics onto one patient platform. Each clinic schedules training during different freeze periods. A vendor supplies the identity module with a two quarter backlog. Nursing leadership will release staff for training only in waves. The merged platform milestone plan must respect clinical calendars, vendor capacity and evidence needs. A single generic Gantt chart that ignores those constraints will fail on contact with reality.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,75 @@ Rebuild the roadmap around verifiable outcomes. Rewrite each milestone with its 
 
 Read every inherited plan with one question: where is the artifact? Schedules, trackers and meeting notes support management, but completion lives in tested configurations, trained rosters and accepted deliveries. Stems that praise progress percentages while artifacts are missing are testing milestone discipline. Choose the answer that defines done as evidence existing under an owner.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+The merger plan needs to expose the difference between a date and a condition for readiness. Clinic calendars constrain when staff can train, but they do not prove that a technical milestone is complete. Vendor backlog estimates are also uncertain until contract acceptance criteria, release evidence and escalation routes are clear. A competing explanation is that a fixed public launch date will focus teams and prevent drift. It can focus work, but it cannot create vendor capacity or safe training time. Treat it as a decision point with explicit scope alternatives, not as evidence that dependencies are resolved. Percent complete is similarly weak when a deliverable has not passed acceptance. Ask what artifact shows success: reconciled accounts, passed integration checks, trained shift coverage or an accepted vendor module. Build buffers where a delay would compress clinical training or test time. If a fallback manual process is proposed, name the operator, workload, safeguards, evidence and expiry. Workforce readiness should include the ability to use the new process during ordinary shifts, not just attendance at a briefing. These checks turn a Gantt chart into a governed implementation plan that can be adjusted without silently transferring risk to clinic staff.
+
+:::predict The vendor module has slipped past its planned date, and one clinic freeze window begins in two weeks. The schedule shows 90 percent complete, but there is no accepted build or trained super-user roster. Should the team keep the original cutover date?
+No. Reassess the dependency and readiness evidence, protect the clinic freeze window, and present a scoped or delayed option with consequences to the decision owner. Percent complete does not demonstrate an accepted module or trained coverage. Any temporary fallback needs an owner, evidence and expiry.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-4-1b-case-branch",
+  "type": "branch",
+  "title": "Replanning a clinic merger milestone",
+  "start": "readiness",
+  "nodes": {
+    "readiness": {
+      "prompt": "The vendor module is late, the freeze window starts in two weeks, and the dashboard says 90 percent complete. What is the first planning action?",
+      "choices": [
+        {
+          "label": "Preserve the date and ask clinic staff to absorb any remaining training after cutover.",
+          "verdict": "avoid",
+          "outcome": "Operational capacity is treated as unlimited",
+          "explain": "The freeze and wave-based release are known constraints. Moving training after cutover transfers unresolved readiness risk to staff."
+        },
+        {
+          "label": "Check accepted deliverables, training coverage and freeze constraints, then replan the affected dependency with an owner.",
+          "verdict": "best",
+          "outcome": "The plan uses readiness evidence",
+          "explain": "The percentage does not establish completion. Artifact and calendar checks reveal whether cutover can proceed safely or needs a new decision.",
+          "next": "decision"
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "The revised analysis shows the module will miss the window, while a manual access review could cover a reduced launch. What should the plan include?",
+      "choices": [
+        {
+          "label": "Label the manual review as temporary and leave the end date open until the vendor is ready.",
+          "verdict": "avoid",
+          "outcome": "The exception can become indefinite",
+          "explain": "Without an expiry and review trigger, the fallback may persist without renewed risk review or proof of capacity."
+        },
+        {
+          "label": "Define reduced scope, named reviewers, evidence, workload limits and an expiry, then seek the authorized decision.",
+          "verdict": "best",
+          "outcome": "The fallback is governable",
+          "explain": "A manual process can be considered only when its operation, limits and end point are explicit and approved."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Tracking activity instead of verifiable completion artifacts.
 - Building roadmaps that ignore clinical or operational freeze calendars.
 - Assuming vendor capacity without contractual milestones.
 - Assigning new duties with no training or coverage plan.
 - Omitting fallbacks so delays become silent risk acceptance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define milestones as evidence backed outcomes.
 - Schedule around operational calendars and vendor capacity.
 - Plan workforce waves, training and coverage explicitly.
 - Secure vendor deliverables with acceptance and evidence terms.
+:::
 
 ## Summary
 

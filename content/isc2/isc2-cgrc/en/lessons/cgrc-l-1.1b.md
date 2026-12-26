@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A logistics company runs route planning software that operations cannot lose during peak season. The risk register lists a server outage as high risk, yet there is no estimate of likelihood, no impact tied to missed deliveries and no chosen response. The operations director wants a new firewall. The finance director wants a cheaper insurance quote. The security manager wants monitoring added to the existing platform. The register needs evidence based analysis first, then a response that fits the business consequence.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,20 @@ Work the logistics register in that order. First rewrite the outage line as a fu
 
 Notice how the table separates effect on risk from ownership of risk. Transfer changes who pays, acceptance keeps risk inside appetite, and mitigation reduces likelihood or impact. A stem that praises insurance after a breach is testing whether you confuse payment with prevention. Keep the owner line intact in every option you recommend, and state residual risk in deliveries or money so the approver sees the business consequence.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Scoring technical severity without mission impact. A down system matters because deliveries, care or payments stop.
 - Presenting a control purchase as the risk response. State residual risk and who accepts it.
 - Using transfer to dodge ownership. Insurance pays money; it does not run your operation.
 - Letting the register age without review triggers. Stale analysis misleads later decisions.
 - Hiding uncertainty behind a single score. Show assumptions and data sources.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Build risk statements from threat, vulnerability, likelihood and impact before recommending a response.
 - Match accept, mitigate, transfer and avoid to residual risk and ownership.
 - Escalate acceptance decisions that exceed delegated authority.
 - Tie monitoring results and change events back into the risk register.
+:::
 
 ## Summary
 
@@ -116,3 +116,53 @@ Notice how the table separates effect on risk from ownership of risk. Transfer c
 - Residual risk always needs a named acceptor.
 - Monitoring and triggers keep assessments current.
 - Qualitative and quantitative methods both need stated assumptions.
+
+:::predict The route service has an outage risk with a documented likelihood range, missed-delivery impact, and an expiring mitigation estimate. Which next step produces a defensible risk response?
+Compare response options against the documented likelihood, mission impact, cost and residual risk, then assign an authorized owner to select and monitor the response.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-risk-route-response",
+  "title": "Route outage risk response",
+  "type": "branch",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "A route outage could halt dispatch during peak season. Operations documented the expected disruption and likelihood. How should the risk owner evaluate responses?",
+      "choices": [
+        {
+          "label": "Compare mitigation, transfer and acceptance against cost, mission impact and residual risk.",
+          "verdict": "best",
+          "next": "govern",
+          "outcome": "The owner can compare the cost and remaining exposure of each option.",
+          "explain": "This preserves the analysis and makes the response accountable."
+        },
+        {
+          "label": "Choose a control before clarifying impact, likelihood or owner.",
+          "verdict": "avoid",
+          "outcome": "The selected control has no demonstrated effect on the outage risk.",
+          "explain": "This spends resources without showing how the measure changes risk."
+        }
+      ]
+    },
+    "govern": {
+      "prompt": "Dispatch chooses a backup route. What would let the owner revisit that choice if peak volume doubles?",
+      "choices": [
+        {
+          "label": "Archive the register after approving a one-time response.",
+          "verdict": "avoid",
+          "outcome": "The register will miss a change in dispatch exposure.",
+          "explain": "An unmonitored decision cannot show whether residual risk changed."
+        },
+        {
+          "label": "Assign an owner, monitoring indicator, review date and change trigger.",
+          "verdict": "best",
+          "outcome": "A volume change can trigger a review before the next peak.",
+          "explain": "The response remains current when operating conditions shift."
+        }
+      ]
+    }
+  }
+}
+```

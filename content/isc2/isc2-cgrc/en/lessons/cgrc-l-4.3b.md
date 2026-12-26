@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An assessor samples account reviews for the past year. The team provides one perfect quarter and explains that other quarters were handled informally. Screenshots show settings but not dates. A ticket export contains comments confirming reviews were backdated. The assessor expands the sample and questions integrity. The program needs evidence standards that produce sufficient, appropriate records across the whole period.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,33 @@ Set evidence standards per control first: type, period coverage and retention. R
 
 Watch for the favorable quarter trap in exam stems. One clean sample presented for a year long claim, undated configurations and manager assurances are the standard distractors. Strong answers demand full period, reliable, retrievable evidence and expand sampling when it is missing. Integrity questions raised by backdating should be escalated, not explained away.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Presenting design documents as proof of ongoing operation.
 - Sampling one favorable quarter and hiding informal periods.
 - Backdating records or reconstructing evidence after the fact.
 - Collecting screenshots without system, date or scope context.
 - Retaining personal data in evidence beyond approved schedules.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match evidence type to design versus operating claims.
 - Cover the full assessment period with reliable records.
 - Record metadata that makes artifacts testable.
 - Drill retrieval and treat misses as corrective actions.
+:::
+
+
+### Reconcile evidence disagreements without rewriting history
+
+A quarterly access review package contains 48 signed forms, but the identity platform audit log shows that seven accounts stayed enabled after their owners left. The control owner argues that the reviewers approved removal and the delay belongs to the service desk. Both statements can be true: the review may have identified the accounts, while follow-through failed. Separate the assertions. The forms can support that review decisions were made. They do not prove that the removal action completed on time. Follow the seven account identifiers into dated tickets, disablement events and subsequent authentication logs. If tickets were created but remained pending, classify the evidence as a remediation delay and assess the control elements separately. If the forms were generated after the sample period, do not treat them as contemporaneous proof.
+
+Evidence strength depends on the claim, not on file format alone. A system export can be incomplete if query filters excluded a business unit. A signed manager form can be relevant if the question is whether a decision was authorized, but it is weaker for proving technical enforcement. Capture the query, filters, source system, export time, collector and record count. Preserve a checksum or repository version where the handling process calls for it. Minimize personal information in the working set, while retaining identifiers necessary for authorized retesting. Access controls on evidence repositories should match the sensitivity of the records.
+
+A missing quarter does not automatically mean every review failed. It does mean the available record cannot support an uninterrupted annual claim. Ask whether another independent source establishes the review and follow-up for that quarter, such as workflow history or a protected audit log. If no such source exists, record the limitation and evaluate the requirement against the available evidence. Do not fill the gap with a reconstructed spreadsheet. Future collection should use a retention schedule and monthly completeness checks so the next assessment does not depend on recollection.
+
+:::predict A manager confirms that quarterly reviews occurred, but the system export has no records for one quarter and the forms were created after the audit request. What is the defensible evidence conclusion?
+The manager’s statement is a lead, not contemporaneous proof, and the later forms cannot establish that the review operated during the missing quarter. Search independent workflow or audit records with reliable dates. If none exist, document the period limitation and rate the requirement under the agreed criteria. Do not backfill the evidence set or claim uninterrupted operation.
+:::
 
 ## Summary
 

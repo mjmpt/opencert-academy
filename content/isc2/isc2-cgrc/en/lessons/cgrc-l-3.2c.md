@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A research grants portal is ready for assessment. The tailored control set includes two deviations: delayed multifactor rollout for legacy instruments and reduced log retention for high volume telemetry. The project board wants approval to proceed. The authorizer asks for residual risk per deviation, compensating controls, milestones and the mission benefit of operating now. Approval without those elements would be a signature in search of a decision.
+:::
 
 ## What you need to know
 
@@ -98,20 +98,75 @@ Prepare the decision pack deviation by deviation. State residual risk in mission
 
 Count based approval requests are the trap in this lesson area. Percentages of controls implemented hide the two deviations that carry the risk. Reframe every approval question around residual harm per deviation, protection operating today and the authority of the signer. Options that do that reframing are the ones authorizers can defend later.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+Approval is a decision about the remaining exposure after safeguards, not a reward for completing paperwork. The approval pack should state the service affected, threat or harm, existing protections, uncertainty, alternatives and conditions. A count of open findings hides their different consequences. One unresolved access exception affecting a small test tenant is not equivalent to a recovery gap across clinical operations. The competing explanation is that a senior executive's signature settles the matter regardless of evidence. Authority is necessary, but an approver cannot make an uninformed risk decision. Provide the basis and explain what would cause the decision to be revisited. Another tempting route is to ask the project team to accept the risk because it understands the technical detail. Technical familiarity does not necessarily grant authority to accept mission or organizational risk. Present options such as delay, reduced scope, additional safeguards or a time-limited operation. State who monitors conditions and how incidents or missed milestones escalate. Approval should carry an expiry or review trigger tied to the facts, not an arbitrary promise to fix the issue later. This preserves a clear boundary between project recommendation and accountable risk acceptance.
+
+:::predict A risk pack lists two open findings but does not describe mission impact, compensating safeguards or alternatives. The project lead signs “proceed” although the risk register assigns acceptance to the business system owner. Is the approval adequate?
+No. The project lead's signature does not replace the authorized owner's decision, and the pack lacks the evidence needed to understand residual risk. Present impact, safeguards, alternatives and conditions to the system owner, then record a bounded decision and review trigger.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-3-2c-case-branch",
+  "type": "branch",
+  "title": "Preparing a residual risk decision",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "A project has two open findings, but the pack contains only a count and a project lead's recommendation. What belongs in the decision record before routing?",
+      "choices": [
+        {
+          "label": "Describe mission impact, existing safeguards, remaining exposure, alternatives and proposed conditions.",
+          "verdict": "best",
+          "outcome": "The approver can compare real choices",
+          "explain": "A count does not explain consequences. The pack must show what remains at risk and what options can reduce or avoid it.",
+          "next": "route"
+        },
+        {
+          "label": "Add the project lead's confidence rating and ask for approval on the current launch date.",
+          "verdict": "avoid",
+          "outcome": "Schedule pressure replaces risk evidence",
+          "explain": "Confidence and a date do not identify impact, protection or alternatives. The decision remains unsupported."
+        }
+      ]
+    },
+    "route": {
+      "prompt": "The business system owner is the designated risk authority. What should the project lead do with the completed pack?",
+      "choices": [
+        {
+          "label": "Sign on the owner's behalf because the project team assembled the evidence.",
+          "verdict": "avoid",
+          "outcome": "The authority boundary is crossed",
+          "explain": "Preparing evidence does not grant risk acceptance authority. Route the decision to the role assigned in governance records."
+        },
+        {
+          "label": "Route it to the owner with monitoring duties, conditions and a review trigger, then record the owner's decision.",
+          "verdict": "best",
+          "outcome": "Authority and follow-up are explicit",
+          "explain": "The project can recommend a path, while the designated owner accepts or rejects residual risk and sets conditions that can be monitored."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Presenting control counts instead of residual mission risk.
 - Approving future purchases as current compensating controls.
 - Letting schedule owners accept risks beyond their authority.
 - Hiding assessor or privacy dissent from the decision record.
 - Approving without review triggers or condition reporting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Frame approval around residual risk, benefit and alternatives.
 - Require operating compensating controls for deviations.
 - Match acceptance authority to consequence and record dissent.
 - Attach conditions, milestones and reassessment triggers.
+:::
 
 ## Summary
 

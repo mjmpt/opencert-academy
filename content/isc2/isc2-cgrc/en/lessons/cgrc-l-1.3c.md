@@ -29,9 +29,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A newly promoted compliance manager inherits audits that cite three different frameworks. The federal customer expects SP 800-53 baselines. Enterprise customers ask for ISO/IEC 27001 certification. The infrastructure team follows CIS Controls for hardening priorities. Leadership asks whether the company must choose one framework and drop the others. The useful answer separates mandatory adoption from voluntary guidance and shows how one control program can satisfy several audiences without duplicating evidence.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,20 @@ Create the adoption matrix before arguing about controls. For each obligation re
 
 Match each exam stem to its publication type before answering. Catalog questions want control text and parameters. Baseline questions want impact based selection. Assessment questions want evidence and methods. Process questions want roles and lifecycle decisions. Many wrong options are right answers to a different publication type. Naming the type in your first reasoning step removes a large class of traps in domain 1.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating voluntary guidance as law, or law as optional guidance. Record the adoption route.
 - Claiming certification beyond the stated scope in sales material.
 - Framework shopping control by control to pick the easiest option each time.
 - Rebuilding evidence separately for each framework instead of mapping once.
 - Confusing baselines, catalogs and assessment procedures. Each NIST part has a distinct job.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match the question to the publication: catalog, baseline, assessment or process.
 - State adoption route and consequence for each framework used.
 - Respect certification scope and statement of applicability logic.
 - Reuse mapped evidence while surfacing partial coverage honestly.
+:::
 
 ## Summary
 
@@ -118,3 +118,7 @@ Match each exam stem to its publication type before answering. Catalog questions
 - CIS Controls help sequence implementation inside binding duties.
 - Adoption route determines enforceability and penalties.
 - One evidence base should serve several mapped audiences.
+
+:::predict A federal buyer requests NIST controls, enterprise buyers request ISO certification, and operations uses CIS guidance. What is the sound program decision?
+Keep binding obligations distinct from voluntary guidance, map each audience to a common control and evidence set, and use each framework for its intended purpose.
+:::

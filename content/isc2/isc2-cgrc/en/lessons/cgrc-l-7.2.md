@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Eighteen months into a three year authorization, a logistics platform reviews its compliance posture. Monitoring dashboards exist but nobody reviews two of them. A regulation changed last year without entering the obligation register. Training records show completion, while interviews reveal staff bypassing a new approval workflow. Leadership asks what ongoing activities keep the authorization meaningful, and which are currently theater. The review must connect monitoring, reviews and upkeep to decisions and corrective action.
+:::
 
 ## What you need to know
 
@@ -93,20 +93,36 @@ The theater table names the symptom per activity. Exam stems that describe compl
 
 Ongoing compliance reporting to leadership should compress to decisions, not activity counts. Which thresholds breached, which reviews sampled outcomes poorly, which obligations changed and which corrective items aged beyond tolerance are the four questions leadership can act on. Monthly packs built around those questions convert monitoring expenditure into governance. Packs that list completed training sessions and dashboard screenshots convert the same expenditure into filing.
 
-## Common pitfalls
+## Follow the signal through action and review
 
+An ongoing compliance activity should produce a decision trail, not just a recurring calendar event. For the logistics platform, select a monitoring signal such as overdue privileged access reviews and identify the threshold, accountable role, escalation route, and record that proves action. A dashboard tile that turns amber is not an outcome. The reviewer should be able to trace the signal to an investigation, a disposition, and a corrective action when needed. If no one owns the threshold, assign an owner before expanding the dashboard; more data without responsibility increases noise rather than assurance.
+
+A rise in overdue reviews may mean that managers are failing to complete them, or it may reflect a changed reporting rule that now includes contractor accounts. Compare the population, due-date logic, completion evidence, and exception handling across periods. Sample actual reviews to see whether access was examined and inappropriate access removed. If the reporting definition changed, document the break in trend and compare equivalent populations. If overdue records are real and sampled approvals are superficial, raise a control issue and track correction. Do not infer success from a high completion percentage when the underlying review may be a click-through exercise.
+
+Obligation upkeep needs an owner and a repeatable intake path. A contract renewal, regulator notice, or revised internal policy can change what the program must demonstrate. Record the source, effective date, affected services, applicability decision, responsible control owner, and evidence impact. A legal team’s bulletin does not automatically tell operations which system or contract clause is affected. Conversely, technical teams should not make legal applicability decisions without the designated authority. A documented handoff lets subject matter owners assess the change and keeps the obligation register tied to actual duties.
+
+Training completion is an input, not evidence that staff can perform a process. In the logistics scenario, employees completed a course but bypassed the new approval workflow. Investigate whether the workflow is hard to access, unclear, too slow for the job, or poorly reinforced by supervisors. Review tickets and interview a sample of users. Then adjust the procedure or training based on the observed cause, and verify later work. If the system design creates a routine bypass, repeating the same course is unlikely to correct the underlying issue. Record the change and measure whether behavior improves.
+
+Periodic reviews should be risk based and should test results. A backup review can sample restore evidence, not merely confirm that jobs ran. An access review can compare approved roles with actual assignments, not just check that a manager signed. A control review should define sample selection, evidence retention, exception criteria, and corrective follow-up. When findings recur, assess whether prior actions addressed the process or only one instance. Route ongoing monitoring findings into shared corrective tracking so the same underlying problem is not split across separate registers or forgotten after the review meeting.
+
+:::predict Monthly review evidence: access review completion rose from 84% to 97% after contractor accounts were added to the report; a sample shows 6 of 20 reviews contain no access decision, and users say the approval screen is unavailable during dispatch shifts. What should the compliance owner conclude and do?
+Treat the raw percentage as noncomparable because the population changed, investigate the six non-substantive reviews and screen availability, assign corrective actions to the workflow and review process, and later sample decisions across equivalent populations. Completion alone does not demonstrate effective review.
+:::
+
+:::warning Common pitfalls
 - Collecting monitoring data with no owner, cadence or threshold.
 - Reviews that count activity instead of testing outcomes.
 - Obligation registers nobody watches for legal or contract change.
 - Training completion treated as competence proof.
 - Findings from ongoing activities never entering corrective tracking.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Operate monitoring as signal, review, threshold and action loops.
 - Prove control effectiveness through outcome sampling reviews.
 - Maintain obligation registers against legal and contract change.
 - Tie training to observed work quality and repeat findings.
+:::
 
 ## Summary
 

@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A hospital inherits a moderate baseline for its scheduling system. The baseline requires automatic session termination after a short idle period, which conflicts with clinical workflows that keep charts open during care. Clinicians propose disabling the control. Privacy rules forbid weakening access protection for records. The compliance team must tailor parameters and compensating measures openly instead of quietly deviating or forcing an unsafe workflow.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,75 @@ Resolve the timeout conflict through the steps. Keep the termination requirement
 
 Use the tailoring table as a decision ladder. Setting a parameter is normal engineering. Adding an overlay strengthens for context. Recording a deviation states non compliance honestly. Removing a control changes the compliance claim and needs senior acceptance. Exam options often place the decision on the wrong rung. Identify the rung first, then check whether the named authority matches it.
 
-## Common pitfalls
 
+### Case review and decision evidence
+
+Tailoring records need enough detail for a second administrator to reproduce the decision. A parameter such as review frequency should state the population, interval, trigger and evidence location. A phrase like reviewed regularly cannot be assessed because two teams can interpret it differently. An overlay should identify the risk or obligation that justifies additional rigor and name the system boundary where it applies. A deviation should distinguish temporary inability from a permanent design choice, identify compensating safeguards, and set a review or expiry date. The competing explanation in a busy clinic is that a uniform quarterly review is safer than maintaining separate schedules. Uniformity can reduce administration, but it does not prove that the selected interval fits every account population or staffing pattern. Conversely, reducing the interval simply because evidence is difficult to collect does not solve the underlying control gap. Compare actual workflow evidence, user turnover and risk exposure, then approve a measurable parameter. Keep the rationale beside the setting so later assessors can test whether circumstances changed.
+
+:::predict A clinic's access review record says only “regularly,” while the approved baseline requires a defined review interval and the service desk can provide monthly account-change records. Can the team mark the parameter implemented based on that phrase?
+No. Define the population, interval, responsible reviewer, evidence source and escalation for overdue reviews. Use the account-change records to support the cadence decision, then obtain the required approval and retain the rationale. The vague phrase is not a testable setting.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-2-2b-case-branch",
+  "type": "branch",
+  "title": "Tailoring a clinical access review",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "The clinic's baseline requires recurring access review. Evidence shows monthly account-change events, temporary staff turnover, and one shared scheduling role. What should the administrator do first?",
+      "choices": [
+        {
+          "label": "Change the baseline interval to “as needed” because the clinic cannot produce a complete roster today.",
+          "verdict": "avoid",
+          "outcome": "The requirement becomes untestable",
+          "explain": "Missing roster evidence is a control gap to resolve. Making the parameter vague removes the ability to assess whether reviews occurred."
+        },
+        {
+          "label": "Set a measurable review population and interval, separate shared-role ownership, and document why the cadence matches the evidence.",
+          "verdict": "best",
+          "outcome": "A testable parameter is ready for approval",
+          "explain": "The account-change record and turnover pattern inform a measurable cadence. Separating the shared role prevents a nominal review from hiding unclear accountability.",
+          "next": "approval"
+        }
+      ]
+    },
+    "approval": {
+      "prompt": "The roster is now reconciled, but two temporary accounts lack named sponsors. What is the sound disposition?",
+      "choices": [
+        {
+          "label": "Record a time-bounded deviation for those accounts, assign sponsors and compensating checks, and route approval to the authorized risk owner.",
+          "verdict": "best",
+          "outcome": "The exception is visible and controlled",
+          "explain": "The evidence identifies a narrow gap. Ownership, compensation, expiry and proper approval preserve accountability while the roster process is corrected."
+        },
+        {
+          "label": "Treat the provider's general access report as proof that the two accounts have sponsors.",
+          "verdict": "avoid",
+          "outcome": "Evidence is being stretched beyond its scope",
+          "explain": "A general report does not establish sponsorship for specific accounts. Obtain account-level evidence or record the unresolved deviation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Disabling a required control locally without a deviation record.
 - Leaving parameters undefined so assessors cannot test the claim.
 - Adding overlays by preference with no risk or obligation trace.
 - Choosing values operations cannot sustain, guaranteeing silent failure.
 - Letting tailoring fossilize while threats and workflows change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Tailor parameters and overlays with documented rationale.
 - Treat removal of required controls as risk acceptance, not editing.
 - Make every parameter testable and owned.
 - Resolve overlay conflicts by obligation force and record the result.
+:::
 
 ## Summary
 

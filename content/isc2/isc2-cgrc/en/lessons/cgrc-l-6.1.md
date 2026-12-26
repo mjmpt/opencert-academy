@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A regional transit authority finishes assessment of its fare platform. The assessment report is final, the response plan covers open findings, and the program manager prepares the authorization package. The authorizer office returns a draft package in one day: the risk response milestones ignore procurement lead times, two findings lack interim protections, and the executive summary claims a risk posture the findings do not support. The package goes back for rework, and the launch date slips behind the quality of the paperwork.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,82 @@ Run the transit package through mock authorizer questions before resubmission. C
 
 Exam stems in domain 6 reward integration over attachment. The strong answer reviews consistency, states residual risk in mission terms, presents alternatives and versions the submission. Answers that add documents without integrating claims repeat the return for rework pattern.
 
-## Common pitfalls
+## Reconcile the package before the decision meeting
 
+A package review should follow a claim from its source evidence into the assessment result, risk statement, plan of action, and requested decision. Do not assume that documents agree because they use the same system name. Compare boundary diagrams, inventory dates, control identifiers, assessment scope, open findings, and authorization period. In the transit benefits case, a service provider was added after the evidence period. That difference can explain why a control appears fully implemented in the assessment summary while the risk memo still treats the provider connection as unassessed. The discrepancy needs a resolution before submission, not a cosmetic edit to whichever page the authorizer reads first.
+
+Several causes can produce different counts of open findings. One team may have used a newer assessment snapshot, a finding may have been accepted for closure without retest, or the reports may apply different scopes. First establish which version and population each count describes. Then inspect the change history and closure evidence. If an item was closed after an operational change but before a verification result, restore it to the active list and correct every dependent document. If the difference is a legitimate scope distinction, label the scope and date so readers can see why the counts differ. The review record should identify the reconciled source of truth and retain the superseded version for an audit trail.
+
+Residual risk should be understandable to a decision maker who is accountable for mission outcomes but did not write the technical report. Translate the finding into a consequence, affected service, existing protection, uncertainty, and plausible duration. Avoid vague statements such as “moderate risk” without explaining what could be disrupted or what condition would change the judgment. The transit team can explain that a vendor connection supports enrollment during peak periods, that the review has not yet tested the new provider’s access process, and that delaying the connection has a documented service cost. This gives the authorizer a real choice among approval, conditions, narrowed scope, or delay.
+
+Review whether each proposed condition can be monitored and acted on. “Improve vendor oversight” is not a decision condition because it has no owner, evidence, deadline, or consequence. A usable condition identifies the accountable role, the proof to submit, the reporting date, and what happens if the proof is missing or fails. Likewise, a narrowed authorization needs a boundary that operations can enforce. If the package cannot state which enrollment functions remain in scope, the proposed restriction is not operationally clear. Ask the system owner to demonstrate that the boundary matches actual workflows and that excluded functions cannot be reached through an undocumented path.
+
+A final read-through should include someone who was not involved in drafting. Give that reviewer the package and ask them to explain the requested decision, the material residual risks, and the conditions that follow approval. If their explanation differs from the intended request, the package has not communicated the decision cleanly. Record unresolved dissent with its basis and disposition. Do not erase a documented concern just to make the package look unanimous. A decision record is more useful when it preserves what was known, what remained uncertain, and why the accountable official chose a course.
+
+:::predict Package review evidence: the assessment summary lists 2 open findings, the risk memo lists 3, and the third finding was marked closed in a change ticket without a retest record; the new vendor connection is absent from the dated boundary inventory. What must be resolved before submission?
+Reconcile the finding count against the source records, restore the unverified item to open status, and assess or explicitly bound the new vendor connection before the package states the residual risk and requested decision. A polished summary cannot substitute for evidence or scope reconciliation.
+:::
+
+```oca-lab
+{
+  "id": "cgrc-61-package-review",
+  "type": "branch",
+  "start": "reconcile",
+  "nodes": {
+    "reconcile": {
+      "prompt": "The assessment summary lists two open findings. The risk memo lists three. The third was marked closed in a change ticket without retest evidence. What should the reviewer do?",
+      "choices": [
+        {
+          "label": "Check the source records, restore the unverified finding to open status, and correct dependent package documents",
+          "next": "scope",
+          "outcome": "The decision package reflects the evidence and preserves the reason for the status change.",
+          "verdict": "best",
+          "explain": "Closure requires appropriate verification; the package must carry the corrected status wherever it informs risk."
+        },
+        {
+          "label": "Align the memo to the summary so the package has one count",
+          "outcome": "The package becomes internally consistent while retaining an unsupported closure.",
+          "verdict": "avoid",
+          "explain": "Changing a count does not establish that the finding was corrected or properly closed."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The same package omits a vendor connection added after the boundary inventory date. How should the team handle it?",
+      "choices": [
+        {
+          "label": "Keep the old inventory because the vendor connection is already operating",
+          "outcome": "The submitted package describes a boundary that no longer matches operations.",
+          "verdict": "avoid",
+          "explain": "Operational use does not make an undocumented boundary change disappear."
+        },
+        {
+          "label": "Update the boundary and determine assessment impact, or clearly state a defensible scope limit before presenting residual risk",
+          "outcome": "The authorizer sees what the evidence covers and what remains uncertain.",
+          "verdict": "best",
+          "explain": "A new connection can affect the system description and evidence basis, so its status must be resolved or made explicit."
+        }
+      ]
+    }
+  },
+  "title": "Review the authorization package"
+}
+```
+
+:::warning Common pitfalls
 - Submitting attachments without an integrated decision summary.
 - Letting summary numbers drift from assessment report contents.
 - Promising milestones that procurement and dependencies cannot meet.
 - Claiming interim protections that are future purchases.
 - Hiding limitations and dissent where the authorizer will miss them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assemble description, categorization, controls, results, responses and residual risk into one package.
 - Review the package for cross document consistency before submission.
 - State residual risk with alternatives and conditions for the authorizer.
 - Version the package and carry unresolved dissent into the decision record.
+:::
 
 ## Summary
 

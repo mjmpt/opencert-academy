@@ -25,9 +25,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A defense logistics agency reviews a warehouse automation system with five open findings. The program requests full authorization. The authorizer reads the posture statement and sees two findings affecting safety interlocks, interim procedures staffed by overtime that expires next month, and milestones dependent on a vendor whose last two deliveries slipped. The authorizer considers a narrowed authorization for non safety functions with monthly conditions. The program team must learn to present residual risk in a form that supports any of the four decisions honestly.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,36 @@ Prepare the warehouse presentation option by option. Price full authorization ho
 
 The options table is the presentation skeleton. Exam answers that present all four decisions with enforceable conditions and recorded assumptions beat answers that advocate one outcome without alternatives. Authorizers decide better when programs present completely.
 
-## Common pitfalls
+## Present alternatives with explicit consequences
 
+Before an authorization meeting, make the alternatives concrete enough that the decision owner can compare them. For the regional water billing service, full operation, operation with conditions, a narrower service boundary, and denial each have different effects on customers, staff, and residual exposure. A recommendation may favor one path, but the package should explain why other plausible paths are weaker. If a condition is proposed, name the role that reports progress, the evidence required, the date it is due, and the action that follows a miss. If the condition cannot be monitored, it cannot reliably constrain risk.
+
+A disagreement about scope often looks like a disagreement about risk. Operations may say the new reporting module is optional, while customer service relies on its daily export to resolve disputed bills. Determine which users, data flows, and functions depend on it. Compare workflow records, service commitments, and the system boundary rather than settling the issue by title or ownership. If the module can be separated without disrupting the core service, a narrowed authorization may be credible. If dependencies make separation impractical, describe the real boundary and assess its risk. A paper exclusion that leaves production connections active is not a meaningful restriction.
+
+Conditions should have a defined lifecycle. Record the starting evidence, due date, owner, reporting cadence, verifier, and response to failure. State whether a missed report pauses a function, triggers a new review, or requires another protective measure. Avoid conditions that rely on a future vendor promise as if it were current control performance. Where interim protection is used, explain its operating evidence and limitations. A condition should be proportionate to the risk and feasible for the organization to enforce. If it is not feasible, the honest alternatives may be narrowing or delaying authorization.
+
+Denial can be the responsible outcome when harm remains unacceptable or essential evidence is absent. Explain what would need to change before reconsideration, who is responsible, and what service alternatives are available during the delay. This keeps denial connected to a path forward without disguising it as conditional approval. Likewise, approval with conditions should not be used merely to avoid difficult discussion if the organization cannot meet the conditions. The authorizer’s job is to decide based on residual risk and mission context; the program’s job is to present a complete and credible basis for that decision.
+
+Record assumptions and dissent in a way that future reviewers can interpret. A technical lead may disagree with the likelihood estimate, while the mission owner may accept the service impact in exchange for continuity. Capture the basis of each material view, the evidence considered, the decision owner, and any conditions adopted. Do not turn disagreement into a list of names without reasoning. If an assumption later proves false, the record should show which decision depended on it and what trigger should reopen review. This is how a time-bounded decision remains governable as the system and its evidence change.
+
+:::predict Decision packet evidence: the core billing service can operate without a reporting module, but customer service depends on its export; the module has an unverified vendor access path, and the team cannot enforce the proposed weekly vendor report. Which decision options should the package compare and what must it establish?
+Compare a defensible narrowed boundary, enforceable conditional operation, delay or denial, and any full-scope option supported by evidence. Map the export dependency and vendor path, then show whether the boundary can actually be separated and whether any condition has an owner, evidence, deadline, and consequence.
+:::
+
+:::warning Common pitfalls
 - Presenting full authorization as the only option.
 - Conditions with no reporting duty or consequence.
 - Hiding expiring interim staffing from the authorizer.
 - Treating narrowed scope as failure instead of proportional control.
 - Omitting assessor dissent and vendor delivery history.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Present authorize, condition, narrow and deny options with evidence.
 - Make conditions enforceable with owners, cadence and consequences.
 - Use scope narrowing to exclude highest harm functions.
 - Record dissent and assumptions in the decision.
+:::
 
 ## Summary
 
