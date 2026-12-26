@@ -4,7 +4,7 @@ lang: ja
 scenario: "エンジニアは、どのスイッチ インターフェイスがアップしておりアドレスが割り当てられているかを最も速く要約で確認する必要があります。"
 question: "技術者はどのコマンドを実行すべきですか？"
 options:
-  - { id: a, text: "最初に show running-configuration の全出力を確認する" }
+  - { id: a, text: "最初に show running-config の全出力を確認する" }
   - { id: b, text: "show mac address-table" }
   - { id: c, text: "show ip interface brief" }
   - { id: d, text: "show version" }

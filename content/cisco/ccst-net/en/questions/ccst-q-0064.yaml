@@ -9,7 +9,7 @@ lang: en
 scenario: "An engineer needs the fastest summary of which switch interfaces are up and addressed."
 question: "Which command should the technician run?"
 options:
-  - { id: a, text: "show running-configuration full output first" }
+  - { id: a, text: "show running-config full output first" }
   - { id: b, text: "show mac address-table" }
   - { id: c, text: "show ip interface brief" }
   - { id: d, text: "show version" }
@@ -21,10 +21,10 @@ explanation:
     b: "MAC tables show learned hosts, not interface state summary."
     d: "Version output identifies the device but not port states."
 sources:
-  - url: https://www.kernel.org/doc/html/latest/networking/index.html
-    title: "Networking (Linux Kernel Documentation)"
-    checked: 2026-12-09
-    expect: ["Networking", "Ethernet"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-15/command_reference/b_1715_9200_cr/interface_and_hardware_commands.html
+    title: "Interface and Hardware Commands (Catalyst 9200, IOS XE 17.15)"
+    checked: 2026-12-26
+    expect: ["show ip interface brief", "IP-Address"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -4,7 +4,7 @@ lang: es
 scenario: "Un ingeniero necesita el resumen más rápido de qué interfaces del switch están activas y tienen dirección asignada."
 question: "¿Qué comando debe ejecutar el técnico?"
 options:
-  - { id: a, text: "show running-configuration (salida completa primero)" }
+  - { id: a, text: "show running-config (salida completa primero)" }
   - { id: b, text: "show mac address-table" }
   - { id: c, text: "show ip interface brief" }
   - { id: d, text: "show version" }

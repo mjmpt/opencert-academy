@@ -4,7 +4,7 @@ lang: zh-hans
 scenario: "工程师需要最快概览哪些交换机接口在运行并已编址。"
 question: "技术人员应运行哪个命令？"
 options:
-  - { id: a, text: "先完整输出 show running-configuration" }
+  - { id: a, text: "先完整输出 show running-config" }
   - { id: b, text: "show mac address-table" }
   - { id: c, text: "show ip interface brief" }
   - { id: d, text: "show version" }

@@ -4,7 +4,7 @@ lang: fr
 scenario: "Un ingénieur a besoin du résumé le plus rapide indiquant quelles interfaces du commutateur sont actives et adressées."
 question: "Quelle commande le technicien doit-il exécuter ?"
 options:
-  - { id: a, text: "Exécuter d'abord show running-configuration avec sortie complète" }
+  - { id: a, text: "Exécuter d'abord show running-config avec sortie complète" }
   - { id: b, text: "show mac address-table" }
   - { id: c, text: "show ip interface brief" }
   - { id: d, text: "show version" }
