@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public library has a maintenance portal with inconsistent page colors and a small set of unreadable notices. Staff copied style declarations into several pages to meet a deadline. The support team now wants one maintainable visual baseline, a focused exception for a warning panel, and a way to confirm that the design remains usable when users enlarge text or use keyboard focus.
+:::
 
 ## What you need to know
 
@@ -124,21 +124,25 @@ During review, compare the cost of each application method. If the warning appea
 
 A stylesheet can fail because of a bad path, a response error, a restrictive content security policy, or malformed CSS. Diagnose each separately. First verify that the browser requested the expected URL and received the file. Then inspect console errors and computed rules. If the stylesheet is blocked, the page still needs understandable headings, links, and form labels. This separation is useful in outage handling: restoring the style file should not be confused with repairing content or a broken server action.
 
-## Common pitfalls
+:::predict Evidence: the library has three pages, the shared `/assets/portal.css` request succeeds, copied declarations drift between pages, and keyboard focus must stay visible. Which repair should be reviewed first?
+Answer: move shared presentation into the external stylesheet, keep the warning as a semantic class-based exception, then verify computed styles, contrast, zoom, and focus in the browser.
+:::
 
+:::warning Common pitfalls
 - **Mixing property and value order.** Write `property: value;` inside a declaration block.
 - **Duplicating shared rules in page markup.** Move reusable rules to one external stylesheet.
 - **Treating comments as CSS declarations.** Enclose explanatory text in `/* ... */`.
 - **Removing keyboard outlines without a replacement.** Preserve a visible focus treatment.
 - **Using color as the only state cue.** Add text or another perceivable indicator.
 - **Assuming CSS creates semantics.** Put document structure and meaning in HTML.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize a selector, declaration block, property, value, and CSS comment.
 - Compare external, embedded, and inline application methods.
 - Explain why CSS presentation must preserve contrast and keyboard focus.
 - Diagnose a missing style by checking file loading and the browser's computed rules.
+:::
 
 ## Summary
 

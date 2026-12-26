@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional internet provider receives hundreds of installation requests through a shared mailbox. Staff cannot tell which building a request concerns, and callers often omit a usable contact method. The web team must collect only the details dispatch needs, make controls understandable to keyboard and screen reader users, and send a predictable set of named values to the server.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,25 @@ Next test the form without a mouse. Tab should reach each control in a sensible 
 
 When a request fails validation on the server, preserve safe values where practical and return concise field-level guidance. Do not silently erase the entire form. Avoid echoing raw user input into HTML without output encoding. A safe response can state that the site code is unknown and invite the user to check it, without reflecting an untrusted string as markup. If a form has sensitive fields, review how the application logs request bodies and how long those logs remain available.
 
-## Common pitfalls
+:::predict Evidence: dispatch requires a site code, contact email, exactly one installation window, and optional access notes; the current draft has placeholder-only prompts and two controls without `name`. What must be corrected before the endpoint contract can be tested?
+Answer: associate persistent labels with every control, add contract-matching `name` values, group the window radios under one shared name with distinct values, and keep server validation authoritative.
+:::
 
+:::warning Common pitfalls
 - **Using placeholder text as the only label.** Add a visible `label` associated with the control.
 - **Leaving out `name`.** Give every submitted control a name that matches the server contract.
 - **Treating `required` as server validation.** Repeat security and business checks on the server.
 - **Giving radio buttons different names.** Use one shared name for a single-choice group and different values.
 - **Putting private details in a GET request.** Use an appropriate submission design and protect the endpoint.
 - **Relying only on color for errors.** Provide text that identifies the field and the correction.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match text, email, radio, checkbox, and textarea controls to the data being collected.
 - Explain how `action`, `method`, `name`, and `value` affect a form submission.
 - Distinguish browser validation from server-side validation.
 - Use labels and fieldset legends to expose control purpose and group context.
+:::
 
 ## Summary
 

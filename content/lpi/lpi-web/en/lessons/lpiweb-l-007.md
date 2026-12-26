@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional utility posts outage notices on a public status page. After a redesign, keyboard users report that the page is hard to scan, and the support team cannot tell where one incident ends and another begins. The HTML uses generic `div` elements and bold text for every title. The web administrator will reorganize the page so its parts and heading relationships are explicit.
+:::
 
 ## What you need to know
 
@@ -118,21 +118,26 @@ Finally, the team validates a resolved incident after moving it. Its article hea
 | `aside` | Marking related but separate material | Service contact panel |
 | `div` | Grouping content without a more specific semantic role | Layout wrapper for a card grid |
 
-## Common pitfalls
+:::predict The outage titles look bold and large, but the screen reader heading list contains no incident headings and no main landmark. What should the administrator change and then verify?
 
+**Answer:** Use heading elements that follow the page’s content hierarchy and add the appropriate `main` and incident structure. Then inspect the accessibility tree or heading list and test keyboard navigation; visual styling alone does not provide those semantics.
+:::
+
+:::warning Common pitfalls
 - **Using `div` for every region.** Choose a semantic element where its meaning fits, then keep generic wrappers for layout-only groups.
 - **Using headings to control font size.** Keep the heading level tied to the content hierarchy and style its size with CSS.
 - **Skipping heading levels for appearance.** Nest headings by relationship. A peer topic after an `h2` should normally also be an `h2`.
 - **Making every link group a navigation landmark.** Reserve `nav` for significant navigation and distinguish multiple navigation purposes.
 - **Using `section` as a styled box.** Add a meaningful theme and usually a heading, or choose a generic wrapper.
 - **Treating semantic markup as a full accessibility check.** Test keyboard behavior, labels, contrast, and content independently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select `main`, `nav`, `section`, and `article` based on what content represents.
 - Explain why meaningful page regions help users orient and navigate.
 - Arrange headings according to content relationships rather than their visual size.
 - Distinguish a self-contained article from a thematic section or generic layout wrapper.
+:::
 
 ## Summary
 

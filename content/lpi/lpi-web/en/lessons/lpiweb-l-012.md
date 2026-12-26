@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public library launches a room-booking page that works on staff desktops but feels cramped on patron phones. The content team requests a wider form, readable labels, and clear separation between sections. The front-end administrator must choose properties and units that express those goals without fixing every dimension to one screen size.
+:::
 
 ## What you need to know
 
@@ -142,22 +142,26 @@ Avoid specifying fixed heights for labels or text fields unless the design has a
 
 During review, change one class at a time and inspect the effect in the browser. If a value has no effect, confirm that the selector matches and the declaration is valid. If the control is too wide, calculate the box model before reducing its width.
 
-## Common pitfalls
+:::predict Evidence: the booking input is `width: 100%` with padding and a border, and the panel keeps a 2rem gutter and caps its width at 44rem; staff also test enlarged text. Which sizing check explains overflow without sacrificing the mobile gutter?
+Answer: confirm `border-box` applies to the input and inspect its containing block and computed width; retain the `min()` cap and verify the panel and control at narrow and wide sizes with enlarged text.
+:::
 
+:::warning Common pitfalls
 - **Treating a CSS pixel as a hardware pixel.** Use `px` for controlled details, not as a guarantee about physical display pixels.
 - **Using fixed widths for responsive content.** Prefer a fluid width with a maximum constraint for common content panels.
 - **Forgetting the box model.** Check whether padding and border are inside or outside the declared width.
 - **Using `em` without checking context.** Nested font-relative sizing can compound; choose `rem` when root-relative sizing is intended.
 - **Setting fixed heights on text content.** Use natural height or a minimum height to avoid clipping enlarged or wrapped text.
 - **Communicating state only with color.** Add a clear label, message, icon, or other cue and retain readable contrast.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match common presentation goals to properties such as `color`, `font-size`, `margin`, `padding`, `border`, `width`, and `line-height`.
 - Distinguish absolute units from relative units and choose based on the intended context.
 - Explain how `content-box` and `border-box` change the rendered width and height.
 - Recognize that percentages depend on property-specific context and that viewport units refer to viewport dimensions.
 - Diagnose invalid values and competing declarations with browser developer tools.
+:::
 
 ## Summary
 

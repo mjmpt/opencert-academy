@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional clinic reports that staff see yesterday's appointment list after a release, while a newly submitted booking appears twice when a user refreshes. The web team also finds that one browser is sent back to sign-in after a proxy change. You need to trace the HTTP exchange and separate caching, request semantics, transport protection, and session state.
+:::
 
 ## What you need to know
 
@@ -105,23 +105,88 @@ The duplicate booking is a separate path. The browser sent a `POST` that created
 
 For the lost sign-in, check whether the browser sends the session cookie on the next HTTPS request. Confirm the application sees the correct scheme after the trusted proxy, and that cookie domain, path, expiration, and security attributes match the deployment. TLS protects the connection, but the server must still recognize the returned identifier.
 
-## Common pitfalls
+:::predict The browser sends `If-None-Match: "schedule-v18"`; through the proxy it receives `304` with `Age: 940`, but the approved origin returns `200` with `ETag: "schedule-v19"`. Where should diagnosis focus?
 
+**Answer:** The proxy or shared-cache path is reusing stale validation state. Compare cache keys, freshness, and revalidation behavior on that path, then verify the corrected response through the proxy without sharing session-cookie values.
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-005-trace-stale-schedule-cache",
+  "type": "branch",
+  "title": "Trace the stale appointment response",
+  "prompt": "Use the request and response evidence to isolate the delivery layer before changing cache policy.",
+  "trademark": "Original illustrative LPI Web learning exercise.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Through the proxy, a schedule request with `If-None-Match: \"schedule-v18\"` receives `304` and `Age: 940`. The approved origin returns `200` with `ETag: \"schedule-v19\"`. What is the next diagnostic step?",
+      "choices": [
+        {
+          "label": "Compare the proxy cache key and revalidation path with the origin response, using a redacted request trace.",
+          "verdict": "best",
+          "outcome": "The mismatch is isolated to the shared delivery path while cookie and authorization values stay protected.",
+          "explain": "The origin has a newer validator; inspect the intermediary that returned the old validation result.",
+          "next": "second"
+        },
+        {
+          "label": "Clear every user’s browser storage and assume the issue is resolved.",
+          "verdict": "avoid",
+          "outcome": "This does not explain why the proxy reports an older entity tag or prevent the shared response from recurring.",
+          "explain": "Use the differing proxy and origin evidence to inspect the intermediary path."
+        },
+        {
+          "label": "Change the request to `POST` to avoid cache reuse.",
+          "verdict": "avoid",
+          "outcome": "The request retrieves a schedule and should retain retrieval semantics; changing the method obscures the actual cache defect.",
+          "explain": "Diagnose cache policy and validation on the existing safe retrieval path."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The cache key is found to omit the clinic identifier, so one clinic can receive another clinic’s cached schedule. What is the safe verification after correcting the approved proxy configuration?",
+      "choices": [
+        {
+          "label": "Inspect only the origin response and declare the proxy fixed.",
+          "verdict": "avoid",
+          "outcome": "The origin response does not test the proxy cache that caused the cross-clinic reuse.",
+          "explain": "Verify through the affected intermediary after the configuration change."
+        },
+        {
+          "label": "Request two synthetic clinic schedules through the proxy and confirm each response has its own correct body and validator.",
+          "verdict": "best",
+          "outcome": "The check verifies separation across the cache key and confirms the live delivery path uses the corrected representation.",
+          "explain": "Exercise both sides of the cache-key distinction through the same path that showed the fault."
+        },
+        {
+          "label": "Copy a staff member’s session cookie into the incident ticket for comparison.",
+          "verdict": "avoid",
+          "outcome": "The cookie is a credential and is unnecessary for a synthetic cache-key check.",
+          "explain": "Redact credentials and use approved synthetic requests."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating all 2xx responses alike.** Read whether the response created a resource, returned a body, or completed without content.
 - **Assuming a `304` is a server error.** It is a cache validation result that relies on the client's stored representation.
 - **Using `GET` for an action.** Keep state changes on methods intended for submission so retrieval can be safely repeated and cached according to policy.
 - **Calling `no-cache` “do not store.”** It means revalidate before reuse. Use an appropriate directive when storage itself is disallowed.
 - **Assuming HTTPS fixes session behavior.** Check cookie scope, attributes, proxy scheme handling, and server-side session lookup.
 - **Sharing raw request captures.** Redact cookies, authorization headers, personal query values, and other credentials before escalation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the method's purpose and the risk of repeating a state-changing request.
 - Interpret status code classes and common individual response codes.
 - Distinguish freshness policy from validators and `304` revalidation.
 - Explain how cookies connect otherwise stateless HTTP requests to a session.
 - Describe what TLS protects and what it does not decide for the application.
 - Trace a response through client, proxy, cache, and origin evidence.
+:::
 
 ## Summary
 
@@ -131,4 +196,3 @@ For the lost sign-in, check whether the browser sends the session cookie on the 
 - Cookies can associate requests with server-side sessions; protect the identifier.
 - HTTPS protects transport, but authorization, cache policy, and session logic remain application concerns.
 - Compare browser, proxy, and origin evidence to isolate delivery faults.
-A cache stores a response and may reuse it later. A browser cache is private; a shared cache may serve multiple users. `Cache-Control` defines storage and reuse. An unsafe shared-cache policy can expose personalized appointment data, while public versioned assets can benefit from caching.

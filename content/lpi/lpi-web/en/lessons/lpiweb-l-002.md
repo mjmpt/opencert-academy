@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A community health nonprofit maintains a page listing appointment locations. A deployment adds a new location, but the page unexpectedly omits locations whose postal codes begin with zero. The developer needs to find the faulty assumption, prevent a recurrence, and give the reviewer a clear record of the correction.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,87 @@ For the Git review, the developer runs `git status`, then `git diff`, and stages
 
 After merge and deployment, the team checks a location with a leading-zero code in the live page. If the update causes another problem, the deployment owner follows the documented rollback process. Git history can help identify and compare the change, but rollback procedure depends on the application’s release method. A database migration, for example, may need a separate recovery plan.
 
-## Common pitfalls
+:::predict The fixture assertion preserves postal code `01234`, but the page still displays `1234` after deployment. What does the passing assertion prove, and where should the regression check run?
 
+**Answer:** It proves only that the fixture value is a string at that point. The conversion occurs later, so inspect the template or serializer and assert the rendered page or API response at the layer that drops the leading zero.
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-002-leading-zero-regression",
+  "type": "branch",
+  "title": "Protect the postal-code identifier",
+  "prompt": "Use the reported output and test evidence to choose the next focused check.",
+  "trademark": "Original illustrative LPI Web learning exercise.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A community clinic record contains postal code `01234`. A fixture assertion passes, but the deployed page shows `1234`. Which next check gives evidence at the faulty boundary?",
+      "choices": [
+        {
+          "label": "Repeat the fixture assertion with another location whose code starts with zero.",
+          "verdict": "avoid",
+          "outcome": "The fixture still proves only the source value, not what the serializer or page renders.",
+          "explain": "Follow the value through the layer where the observed difference appears."
+        },
+        {
+          "label": "Change the expected page text to `1234` so the deployment test passes.",
+          "verdict": "avoid",
+          "outcome": "This records the defect as expected behavior and discards the identifier’s formatting contract.",
+          "explain": "Keep the expected output tied to the approved meaning of the field."
+        },
+        {
+          "label": "Add a regression test at the serializer or rendered-page boundary and assert the exact text `01234`.",
+          "verdict": "best",
+          "outcome": "The check exercises the layer that converts the value and will fail if the leading zero is lost again.",
+          "explain": "The existing fixture check ends before the observed conversion. Test the actual output boundary.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The boundary test fails before the fix and passes after the serializer keeps the code as text. What should be included in the review record?",
+      "choices": [
+        {
+          "label": "The synthetic input, exact expected and actual output, focused test command, and candidate revision.",
+          "verdict": "best",
+          "outcome": "Another reviewer can reproduce the original failure and confirm which revision contains the correction.",
+          "explain": "A useful regression record connects the requirement, input, result, and source revision."
+        },
+        {
+          "label": "Only a screenshot of the passing page.",
+          "verdict": "avoid",
+          "outcome": "A screenshot does not identify the test input, build, or whether the relevant failure was exercised.",
+          "explain": "Keep a reproducible test result alongside any visual evidence."
+        },
+        {
+          "label": "A dump of real clinic location records to show production realism.",
+          "verdict": "avoid",
+          "outcome": "Real records expose unnecessary operational data and are not needed to prove zero preservation.",
+          "explain": "Use a synthetic fixture that preserves the relevant edge case."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Testing only that a page responds.** Assert the specific content or rule that failed.
 - **Treating a passing test suite as proof of no defects.** Tests cover cases that were written and executed.
 - **Converting identifiers into numbers.** Keep codes and labels as strings when formatting, including leading zeros, matters.
 - **Reviewing only unstaged changes.** Inspect the staged diff because it is the content the next commit records.
 - **Assuming a commit means approval.** Review, policy checks, and deployment are separate workflow steps.
 - **Putting real user data in fixtures or logs.** Reproduce with synthetic values and limit diagnostic details.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish testing scopes by what they exercise.
 - Relate test input and expected output to a requirement.
 - Explain working tree, staging area, commit, branch, and remote at a basic level.
 - Use version history and diffs to make changes easier to review.
 - Recognize why tests provide evidence but cannot prove every behavior correct.
+:::
 
 ## Summary
 

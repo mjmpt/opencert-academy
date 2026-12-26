@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional clinic updates its appointment portal before a busy enrollment period. The shared stylesheet changes all links to navy, but the urgent appointment link remains gray after another team adds a hover rule. The support lead needs a reliable way to identify which selector matches, why its declaration wins, and how to fix the rule without adding brittle overrides.
+:::
 
 ## What you need to know
 
@@ -136,22 +136,85 @@ Now consider a text color set on the navigation container. A child link can inhe
 
 For a real maintenance ticket, record the element, its states, and the intended reusable role. Remove obsolete rules instead of accumulating selector chains. Retest a neighboring ordinary link to ensure the focused fix did not recolor every navigation item. This keeps the shared portal predictable for the next page owner.
 
-## Common pitfalls
+:::predict Evidence: `#booking` sets `color: #8a1c24`, while `.urgent:hover` sets `#58636f`; the first selector has ID specificity and the second has only class-like specificity. Which rule controls hover, and what is the maintainable state fix?
+Answer: `#booking` still wins because specificity is compared by columns before source order. Use a consistent class-based `.urgent` rule for the resting, hover, and `:focus-visible` states, then test contrast and focus visibility.
+:::
 
+```oca-lab
+{
+  "id": "lpiweb-l-011-cascade-repair",
+  "type": "branch",
+  "title": "Keep the appointment link readable in every state",
+  "prompt": "Use selector evidence and the interaction state to choose a maintainable correction.",
+  "start": "winner",
+  "nodes": {
+    "winner": {
+      "prompt": "The link matches #booking { color: #8a1c24 } and .urgent:hover { color: #58636f }. Which declaration controls while the pointer is over it?",
+      "choices": [
+        {
+          "label": "The ID rule wins because its ID specificity column outranks class-like specificity.",
+          "verdict": "best",
+          "outcome": "The intended hover color does not take effect.",
+          "explain": "Compare specificity columns from left to right before source order.",
+          "next": "repair"
+        },
+        {
+          "label": "The hover rule wins because pseudo-classes always outrank IDs.",
+          "verdict": "avoid",
+          "outcome": "The predicted computed color is wrong.",
+          "explain": "A pseudo-class counts in the class-like column, not above an ID."
+        },
+        {
+          "label": "The later rule wins regardless of selector specificity.",
+          "verdict": "avoid",
+          "outcome": "The cascade comparison is incomplete.",
+          "explain": "Source order resolves a tie after higher cascade factors and specificity."
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "The link needs a reusable treatment and a visible keyboard state. What should the team change and verify?",
+      "choices": [
+        {
+          "label": "Add another ID selector and remove the outline to make states uniform.",
+          "verdict": "avoid",
+          "outcome": "The rule becomes harder to reuse and keyboard focus may disappear.",
+          "explain": "Do not remove the focus indicator without an equally visible replacement."
+        },
+        {
+          "label": "Set the color only on the parent navigation element.",
+          "verdict": "avoid",
+          "outcome": "A direct color declaration on the anchor can still win.",
+          "explain": "Inherited values do not outrank a declaration matched directly to a child."
+        },
+        {
+          "label": "Use a consistent .urgent rule for resting, hover, and focus-visible states, then check contrast and the focus indicator.",
+          "verdict": "best",
+          "outcome": "The state styling is understandable and supports keyboard review.",
+          "explain": "A deliberate class strategy avoids escalating specificity for one page."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Adding selectors without checking matches.** Use developer tools to confirm the element matches the expected rule before changing specificity.
 - **Adding specificity digits together.** Compare ID, class-like, and type columns from left to right.
 - **Assuming the last rule always wins.** Source order breaks ties after earlier cascade decisions, including specificity.
 - **Expecting every property to inherit.** Check the property behavior, then add a deliberate child declaration when needed.
 - **Styling only `:hover`.** Include a visible keyboard focus state and test it with the keyboard.
 - **Using `!important` for routine repairs.** Remove or revise the conflicting rule so later owners can understand the intended cascade.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose selectors that match elements by type, class, ID, attributes, relationships, and state.
 - Recognize pseudo-classes as conditions on existing elements.
 - Compare specificity by selector categories, from IDs to class-like selectors to types.
 - Explain when a child receives an inherited value and when a direct declaration overrides it.
 - Apply source order only after higher-priority cascade factors and specificity are tied.
+:::
 
 ## Summary
 

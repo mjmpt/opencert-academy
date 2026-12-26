@@ -1,14 +1,45 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-015
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.2
+lang: ja
 title: JavaScriptの値でサービスインベントリをモデル化する
 summary: 保守インベントリの一貫性を保ちながら、JavaScriptの値を選択して変換します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+  title: Grammar and types (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - JavaScript has five kinds of variable declarations
+  - Seven data types that are primitives
+  - parseInt only returns whole numbers
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array
+  title: Array (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - Reflects the number of elements in an array
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+  title: Object (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - Object.keys()
+  - own enumerable string properties
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小規模なホスティングプロバイダーが、計画メンテナンス中に使用していたスプレッドシートを置き換えようとしています。このスプレッドシートでは、サーバー名、可用性フラグ、ポート番号、メモが、構造の緩いセルに混在しています。Webページにレコードを表示し、変更作業時間帯に対応可能なシステムの数を計算します。表示される件数にテキストが誤って連結されたり、メモが未設定である状態と意図的に空欄にした状態が混同されたりしないよう、開発者は予測しやすいJavaScriptの値を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -89,22 +120,30 @@ console.log(hosts[0].note === null);
 
 レコードを更新するときは、既存のオブジェクトを変更するか、置き換え用のオブジェクトを作るかを決めます。小さなスクリプトではどちらも使えますが、1回の操作で1つのフィールドを更新する方が、予測しやすく確認もしやすい変更になります。関連のない複数箇所でコレクションを変更することは避けてください。関数で変換ルールや検証ルールを一元化すると、あるフォーム経路では受け入れられ、別の経路では拒否されるといった不整合を減らせます。
 
-## よくある落とし穴
+### 診断例: 文字列の値が件数表示を変える
 
+保守ページには2件のホストレコードがあり、準備完了のホストは1件で、入力欄の上限値は文字列の`"2"`です。状態表示は`Ready: 1 of 2`ですが、その後に`readyCount + rawLimit`で合計すると`"12"`になります。証拠から2種類の表現が分かります。レコードの準備状態はBooleanであり、フォームの上限値は変換されるまでStringです。整数の件数が契約なら、完全な値を`Number`で変換し、有限値かつ整数であることを確認してから使用します。表示には明示的なテンプレートリテラルを使います。また、`note`も確認します。最初のレコードは`null`を保存していますが、プロパティ名の誤記は`undefined`になります。最終的に画面で両方を空欄表示するとしても、データモデルではこの違いを保ってください。
+
+:::predict 2件のホストのうち1件にBooleanの`ready: true`があり、フォームは文字列の`"2"`を渡します。`readyCount + rawLimit`は`"12"`と表示されますが、意図する計算は3です。何を確認して変換しますか?
+上限値が整数の件数という契約であることを確認し、`Number`で文字列全体を変換します。加算前に`Number.isFinite`と`Number.isInteger`で検証してください。準備状態はBooleanのまま保ち、表示にはテンプレートリテラルを使います。連結結果は、生のフォーム値が文字列のままであることを示しています。
+:::
+
+:::warning よくある落とし穴
 - **変換していないフォーム値に`+`を使う。** 結果が連結されたテキストになることがあります。意図的に変換してから、数値の結果を検証してください。
 - **`const`が配列を変更不能にすると考える。** 固定されるのはバインディングだけです。周囲のアプリケーションで不変更新のパターンが必要なら、それを使ってください。
 - **ゼロが有効な値に真偽値としての評価を使う。** 意図する条件と明示的に比較してください。
 - **`null`と`undefined`を同じものとして扱う。** 意図的な空の値なのか、プロパティがないために値が欠けているのかを判断してください。
 - **`for...in`を使って配列の要素を読み取る。** プロパティ名が得られます。値には`for...of`を使ってください。
 - **関連するフィールドを別々の配列に格納する。** インデックスがずれないように、各レコードを1つの配列内のオブジェクトとして格納してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プリミティブ値とオブジェクト値を区別し、フィールドに適した型を選ぶ。
 - `const`で保護されるものと保護されないものを説明する。
 - 算術演算や比較の前に変換が必要な状況を見分ける。
 - 順序付きコレクションには配列を、名前付きプロパティにはオブジェクトを選ぶ。
 - 厳密比較、インデックス、基本的な配列反復処理の動作を予測する。
+:::
 
 ## まとめ
 

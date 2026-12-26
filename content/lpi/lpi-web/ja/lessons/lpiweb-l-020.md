@@ -1,14 +1,43 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-020
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.3
+lang: ja
 title: Node.js SQLite ステートメントを安全に使う
 summary: Node.js サービスを SQLite に接続し、単一テーブルの読み取りと書き込みにプリペアドステートメントを使用します。
+origin: ai-draft
+sources:
+- url: https://nodejs.org/api/sqlite.html
+  title: SQLite (Node.js API)
+  checked: '2026-12-13'
+  expect:
+  - database.prepare(sql[, options])
+  - Binding parameters
+- url: https://www.sqlite.org/lang_expr.html
+  title: SQL Language Expressions (SQLite)
+  checked: '2026-12-13'
+  expect:
+  - Parameters
+  - question mark
+- url: https://www.sqlite.org/lang_createtable.html
+  title: CREATE TABLE (SQLite)
+  checked: '2026-12-13'
+  expect:
+  - PRIMARY KEY
+  - NOT NULL
+- url: https://www.sqlite.org/lang_update.html
+  title: UPDATE (SQLite)
+  checked: '2026-12-13'
+  expect:
+  - WHERE clause
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域のワークショップでは、貸し出し用ノートパソコンを管理する Node.js ページを使っています。スタッフは、レコードの作成、貸し出し中の端末の一覧表示、返却日の更新、重複エントリの削除を行う必要があります。最近のバグ報告では、SQL 構文を含む検索値によってクエリが変更されたことが判明したため、チームは文字列を組み立てて SQL を作成する方法をプリペアドステートメントに置き換えています。
+:::
 
 ## 知っておくべきこと
 
@@ -111,22 +140,90 @@ function markReturned(id, returnedOn) {
 | 行を削除する | `DELETE FROM ... WHERE id = ?` | 先に認可を行い、一意な行を対象にする |
 | 列名を選択する | SQL 識別子 | ユーザーの選択を固定の許可リストに対応付け、バインドしない |
 
-## よくある落とし穴
+### 診断例: 値をbindしても行のpredicate不足は修復できない
 
+workshopでは`UPDATE loans SET returned_on = ? WHERE id = ?`をprepareし、日付とloan IDを渡します。別のwrite文は`DELETE FROM loans WHERE id = ?`としてprepareされています。どちらも変更値をSQLテキストから分離しますが、パラメーター化だけでは対象行が正しいと証明できません。更新結果が変更行数0を示す場合、指定IDが存在しない可能性があるため、成功と表示せずnot foundを返します。削除前には、認可と一意なIDの選択を確認します。有効な行、存在しない行ID、SQL句読点を含むテキスト値をテストしてください。句読点はデータのままであり、`WHERE`条件は書き込み対象を意図した行に限定する必要があります。
+
+:::predict prepare済みのupdateに日付とIDをbindしたところ、変更行数が0でした。それでもリクエストには成功メッセージが返ります。更新完了を報告する前にルートは何を確認しますか?
+データベースの変更行数を確認し、対象行がない場合はID不一致としてnot foundを返します。bindingはSQL構造を保護しますが、行に一致したことや呼び出し元に変更権限があることは確認しません。正確な`WHERE id = ?`predicateを保ち、書き込み前に認可してください。
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-020-bind-sql-values-and-check-row-result",
+  "type": "branch",
+  "title": "SQLの値をbindし、行の結果を確認する",
+  "prompt": "リクエストデータをSQLから分離し、対象行の結果を検証します。",
+  "trademark": "文書化されたAPIに基づくNode.jsとSQLiteの例題です。",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "検索欄には`O'Neil`やSQL句読点が入る場合があります。検索値によってSQL構造が変わらない形式はどれですか。",
+      "choices": [
+        {
+          "label": "アポストロフィを置換してから送信文字列をSQL文へ連結する。",
+          "verdict": "avoid",
+          "outcome": "手動のescapeは壊れやすく、入力に依存するクエリ構造が残ります。",
+          "explain": "データベースdriverのparameter bindingを使ってください。"
+        },
+        {
+          "label": "テーブル名をplaceholderでbindし、借り手値は連結する。",
+          "verdict": "avoid",
+          "outcome": "placeholderはテーブル識別子をbindできず、ユーザー値も安全になりません。",
+          "explain": "識別子は固定し、変化する値はすべてbindしてください。"
+        },
+        {
+          "label": "`SELECT id, borrower FROM loans WHERE borrower = ?`をprepareし、送信値をbindする。",
+          "verdict": "best",
+          "outcome": "値が個別に渡され、SQLiteはデータとして扱います。",
+          "explain": "placeholderは値を表し、SQL構文を表しません。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "updateは`UPDATE loans SET returned_on = ? WHERE id = ?`を使い、ID 99で変更数0を返しました。ルートは何を報告しますか。",
+      "choices": [
+        {
+          "label": "SQLエラーなしでstatementが実行されたため成功を返す。",
+          "verdict": "avoid",
+          "outcome": "実行成功はIDに一致する行があったことを意味しません。",
+          "explain": "レコードを更新したと報告する前に変更数を確認してください。"
+        },
+        {
+          "label": "not foundを返し、認可と日付検証の確認を維持する。",
+          "verdict": "best",
+          "outcome": "対象行がないことに応じた結果となり、他の保護も維持されます。",
+          "explain": "正確なpredicateと変更数0は意味のある証拠です。"
+        },
+        {
+          "label": "同じwriteを`WHERE`句なしで再試行する。",
+          "verdict": "avoid",
+          "outcome": "predicateを削除するとテーブルの全loanが更新される可能性があります。",
+          "explain": "ID不一致を隠すためにwriteの対象を広げないでください。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **検索語を SQL に連結する。** SQL を準備し、検索語を値としてバインドします。
 - **書き込みで `WHERE` を忘れる。** 実行前に、更新と削除のステートメントに条件があることを確認します。
 - **`= NULL` を使う。** NULL の確認には `IS NULL` または `IS NOT NULL` を使います。
 - **パラメーターのバインドでビジネスデータも検証されると思い込む。** 必須フィールド、形式、許可された値は別途検証します。
 - **テーブル名または列名をバインドする。** パラメーターは値に使います。識別子はアプリケーションで固定された選択肢から選びます。
 - **変更行数ゼロの結果を無視する。** 要求された識別子に一致するレコードがなかったことを報告します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 1 つのテーブルの行を作成、読み取り、更新、削除する SQL ステートメントを特定する。
 - リクエストから受け取った値にプリペアドステートメントを使う理由を説明する。
 - 更新または削除を対象の行に限定する `WHERE` 条件を選ぶ。
 - 主キーと基本的な制約が、行の識別と必須データの保護に使われることを認識する。
 - 入力の検証と SQL パラメーターのバインドを区別する。
+:::
 
 ## まとめ
 

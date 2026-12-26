@@ -1,14 +1,49 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-012
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.3
+lang: ja
 title: 読みやすいサービスページのためのCSSプロパティと単位の選択
 summary: 画面サイズが変わっても予測可能に動作する単位を使い、一般的なタイポグラフィ、色、間隔、境界線、サイズのプロパティを適用します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Values_and_units
+  title: CSS values and units (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - Relative length units
+  - Root font-relative length units
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/box-sizing
+  title: box-sizing (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - content-box
+  - border-box
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/font-size
+  title: font-size (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - Sets the size of the font
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color
+  title: color (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - sets the foreground color value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある公共図書館が、職員のデスクトップでは問題なく動作するものの、利用者のスマートフォンでは窮屈に感じられる会議室予約ページを公開しました。コンテンツチームは、フォームの幅を広げ、ラベルを読みやすくし、セクションを明確に区切ることを求めています。フロントエンド管理者は、すべての寸法を単一の画面サイズに固定せずに、これらの目標を実現するプロパティと単位を選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -106,22 +141,26 @@ bodyは前景色、システムフォントの代替候補リスト、単位の�
 
 レビューでは、一度に1つのクラスを変更し、ブラウザーで効果を確認します。値が反映されない場合は、セレクターが一致していることと宣言が有効であることを確認してください。コントロールの幅が広すぎる場合は、幅を縮める前にボックスモデルを計算します。
 
-## よくある落とし穴
+:::predict 根拠: 予約フォームの入力欄はパディングと境界線を持ち、`width: 100%` です。パネルは2remの余白を保ち、幅を44remまでに制限します。スタッフは文字の拡大も確認します。モバイルの余白を保ちながら、はみ出しの原因を説明するサイズ確認は何ですか？
+回答: 入力欄に `border-box` が適用されているか、包含ブロックと計算済み幅が何かを確認します。`min()` による上限を維持し、狭い画面と広い画面の両方で文字を拡大してパネルと入力欄を検証します。
+:::
 
+:::warning よくある落とし穴
 - **CSSピクセルをハードウェアピクセルとみなす。** `px`は制御しやすい細部に使います。物理的なディスプレイのピクセル数を保証するものではありません。
 - **レスポンシブなコンテンツに固定幅を使う。** 一般的なコンテンツパネルには、最大幅の制約を設けた可変幅を使います。
 - **ボックスモデルを忘れる。** パディングと境界線が指定幅の内側か外側かを確認します。
 - **文脈を確認せずに`em`を使う。** ネストされたフォント相対のサイズ指定は累積することがあります。ルート相対のサイズ指定を意図する場合は`rem`を選びます。
 - **テキストコンテンツに固定の高さを設定する。** 拡大または折り返されたテキストが切り取られないよう、自然な高さまたは最小の高さを使います。
 - **色だけで状態を伝える。** 明確なラベル、メッセージ、アイコン、または別の手がかりを加え、読みやすいコントラストを保ちます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `color`、`font-size`、`margin`、`padding`、`border`、`width`、`line-height`などのプロパティを、一般的な表示上の目標に対応付けます。
 - 絶対単位と相対単位を区別し、意図する文脈に基づいて選びます。
 - `content-box`と`border-box`が、描画される幅と高さをどのように変えるかを説明します。
 - パーセンテージはプロパティごとに異なる文脈に依存し、ビューポート単位はビューポートの寸法を指すことを理解します。
 - ブラウザーの開発者ツールで、無効な値や競合する宣言を診断します。
+:::
 
 ## まとめ
 

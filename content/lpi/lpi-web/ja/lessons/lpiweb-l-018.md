@@ -1,14 +1,42 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-018
+exam: lpi-web
+objective_ids:
+- lpi-web-035.1
+lang: ja
 title: npmを使ったNode.jsプロジェクトの開始
 summary: Node.jsでJavaScriptアプリケーションを実行し、npmを通じてプロジェクトのパッケージメタデータと依存関係を管理します。
+origin: ai-draft
+sources:
+- url: https://nodejs.org/learn/getting-started/introduction-to-nodejs
+  title: Introduction to Node.js (Node.js Learn)
+  checked: '2026-12-13'
+  expect:
+  - Node.js is an open-source and cross-platform JavaScript runtime environment
+- url: https://docs.npmjs.com/cli/v11/commands/npm-install/
+  title: npm install (npm Docs)
+  checked: '2026-12-13'
+  expect:
+  - Install the dependencies to the local node_modules folder
+- url: https://docs.npmjs.com/cli/v11/commands/npm-init/
+  title: npm init (npm Docs)
+  checked: '2026-12-13'
+  expect:
+  - write a package.json for you
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: 1.0 (objectives version 1.0.0)
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小規模な自治体の記録管理チームには、ブラウザーのコンソールで日次エクスポートを解析するJavaScriptスクリプトがあります。チームは毎晩Linuxサーバー上でそれを実行し、保守されている日付書式設定パッケージを追加する必要があります。別の管理者も、どのディレクトリでコマンドを実行するか、どの依存関係が必要かを推測せずに、リポジトリから同じプロジェクトをセットアップできなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -85,22 +113,30 @@ node app.js
 | `npm install --save-dev tool` | パッケージを開発依存関係として記録する | 開発や確認に使うツール |
 | グローバルパッケージのインストール | 1つのプロジェクトの外部にツールをインストールする | バージョンを別途管理する共有コマンドラインユーティリティ |
 
-## よくある落とし穴
+### 診断例: npmスクリプトと直接起動ではエントリーポイントが異なる
 
+プロジェクトのmanifestでは`start`が`node app.js`に設定されていますが、スケジューラーは共有ジョブディレクトリから`node report.js`を実行します。プロジェクトルートからの`npm run start`は成功しますが、スケジュール実行ではエントリーファイルが見つからないと報告されます。依存関係を変更する前に、コマンド、作業ディレクトリ、宣言されたスクリプトを比較してください。`npm run start`はパッケージmanifestに記録されたコマンドをプロジェクトのコンテキストで実行します。直接の`node`コマンドは、コマンドラインで指定したファイルを実行します。スケジューラーの作業ディレクトリとエントリーポイントを明示し、生成された成果物または後続処理の状態を確認してください。正しいエントリーポイントがインストール済みパッケージを読み込めない場合は、別のマシンから`node_modules`をコピーするのではなく、プロジェクトの依存関係宣言とクリーンインストールの状態を調べます。
+
+:::predict manifestの`start`スクリプトはプロジェクトルートから`node app.js`を実行して成功しますが、スケジューラーは共有ディレクトリから`node report.js`を実行し、ファイルがないと報告します。最初に何を確認しますか?
+スケジューラーの作業ディレクトリとコマンドを、manifestの`start`スクリプトおよび実際のエントリーファイルと比較します。直接の`node`はnpmスクリプトを自動選択しません。プロジェクトディレクトリと起動コマンドを明示し、プロセスの起動だけで成功とせず出力成果物も確認してください。
+:::
+
+:::warning よくある落とし穴
 - **間違ったディレクトリから実行する。** プロジェクトのルートに移動し、マニフェストとエントリーファイルがそこにあることを確認してください。
 - **ブラウザーAPIがNode.jsにもあると思い込む。** コードがブラウザー専用のオブジェクトを使っているか確認し、Node.js対応のAPIまたはブラウザーランタイムを選択してください。
 - **1つのアプリケーション用の依存関係をグローバルにインストールする。** セットアップを再現可能にするため、アプリケーションの依存関係はプロジェクト内で宣言してください。
 - **ロックファイルを無視する。** クリーンインストールで意図した解決結果が使われるよう、アプリケーションのロックファイルの変更を確認してコミットしてください。
 - **よく知らないパッケージスクリプトを無害な近道として実行する。** スクリプトは実行者の権限で動くため、まずコマンドを確認してください。
 - **対話型シェルの環境に依存する。** スケジューラーやサービスの設定で、作業ディレクトリ、ランタイム、必要な環境を明示してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Node.jsランタイムとブラウザー環境を区別する。
 - `node`を使って、コマンドラインからJavaScriptファイルを実行する。
 - `package.json`がプロジェクトのスクリプトと依存関係の宣言をどのように記録するか説明する。
 - 実行時パッケージには`dependencies`を、開発ツールには`devDependencies`を選ぶ。
 - npmのインストールとプロジェクトのロックファイルの目的を説明する。
+:::
 
 ## まとめ
 

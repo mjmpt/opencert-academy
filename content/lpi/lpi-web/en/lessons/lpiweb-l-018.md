@@ -35,9 +35,9 @@ status: draft
 exam_version: 1.0 (objectives version 1.0.0)
 ---
 
-## Scenario
-
+:::brief Scenario
 A small municipal records team has a JavaScript script that parses a daily export in a browser console. The team needs to run it on a Linux server each night and add a maintained date-formatting package. A second administrator must be able to set up the same project from its repository without guessing which directory to run commands in or which dependencies are required.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,30 @@ The scheduled job should use an explicit working directory, a known Node.js exec
 | `npm install --save-dev tool` | Records a package as a development dependency | Tools used for development and checks |
 | Global package install | Installs a tool outside one project | Shared command-line utility, with separate version management |
 
-## Common pitfalls
+### Worked diagnostic: the npm script and direct launch use different entry points
 
+The project manifest defines `start` as `node app.js`, while the scheduler runs `node report.js` from a shared jobs directory. A local `npm run start` succeeds from the project root, but the scheduled command reports that its entry file is missing. Compare the command, working directory, and declared script before changing dependencies. `npm run start` invokes the exact command recorded in the package manifest from the project context; direct `node` runs the file named on the command line. Set the scheduler's working directory and entry point deliberately, then verify the generated artifact or downstream status. If the correct entry point cannot load an installed package, inspect the project dependency declaration and clean install state rather than copying `node_modules` from another machine.
+
+:::predict The manifest's `start` script runs `node app.js` successfully from the project root, but a scheduler runs `node report.js` from a shared directory and reports a missing file. What should be verified first?
+Compare the scheduler's working directory and command with the manifest's `start` script and actual entry file. Direct `node` does not choose the npm script automatically. Set an explicit project directory and launch command, then confirm the output artifact rather than treating process startup alone as success.
+:::
+
+:::warning Common pitfalls
 - **Running from the wrong directory.** Change to the project root and confirm the manifest and entry file are there.
 - **Assuming browser APIs exist in Node.js.** Check whether the code uses browser-only objects and select a Node-compatible API or a browser runtime.
 - **Installing a dependency globally for one application.** Declare application dependencies in the project so setup is repeatable.
 - **Ignoring the lockfile.** Review and commit application lockfile changes so a clean install uses the intended resolution.
 - **Running an unfamiliar package script as a harmless shortcut.** Inspect its command first because scripts execute with the caller's permissions.
 - **Relying on an interactive shell's environment.** Set working directory, runtime, and required environment explicitly in the scheduler or service configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the Node.js runtime from a browser environment.
 - Use `node` to execute a JavaScript file from the command line.
 - Explain how `package.json` records project scripts and dependency declarations.
 - Choose `dependencies` for runtime packages and `devDependencies` for development tools.
 - Explain the purpose of npm installation and the project lockfile.
+:::
 
 ## Summary
 

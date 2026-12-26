@@ -36,9 +36,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional web agency receives maintenance requests from several departments. Each request includes an environment, a risk rating, and a list of systems that need checks before the change window. A previous script marked a test environment as production because it used a loose comparison, then continued through a switch branch after a missing `break`. The team wants a small, testable decision function that processes every request and returns a clear result.
+:::
 
 ## What you need to know
 
@@ -138,22 +138,59 @@ One test can call `summarizeRequest` with an empty array and confirm that the co
 | Reuse a decision | Function with parameters | Return a value the caller can inspect |
 | Repeat until a state changes | `while` | Ensure each path can eventually make the condition false |
 
-## Common pitfalls
+### Worked diagnostic: a missing break replaces the intended staging action
 
+The request summary receives `environment: "staging"` and `score: 5`. `riskBand(5)` correctly returns `medium`, and the system loop counts only records whose `enabled` value is Boolean `true`. However, the action is `confirm the environment` instead of `check the deployment window`. Inspect the `switch`: if the staging branch sets its action and then falls through to `default`, the later assignment overwrites the correct text. Add a `break` after the staging action and verify the production and unknown-environment branches separately. Also validate a score before comparing it; a numeric string should not be silently treated as a trusted numeric score when the function contract expects a Number.
+
+:::predict The summarized request has `environment: "staging"`, `score: 5`, and one enabled system. The risk is `medium`, the count is 1, but the action says `confirm the environment`. Which control-flow evidence explains the mismatch?
+The staging `case` likely falls through into `default`, so the default action overwrites `check the deployment window`. Add a `break` after the staging assignment, then test staging, production, and an unknown environment. The risk and system count are separate computations and already match their inputs.
+:::
+
+```oca-lab
+{
+  "id": "lpiweb-l-016-trace-switch-fallthrough",
+  "type": "branch",
+  "title": "Trace switch fall-through in a request summary",
+  "prompt": "Follow the matched branch and the next assignment, then verify all environment outcomes.",
+  "trademark": "Illustrative JavaScript exercise based on the ECMAScript language.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A request has `environment = 'staging'`, `score = 5`, and one enabled system. Its risk is medium, but its action is `confirm the environment`. In the switch, staging sets `check the deployment window` and falls through to default. What caused the final action?",
+      "choices": [
+        {"label": "The score of 5 makes the environment action invalid.", "verdict": "avoid", "outcome": "Risk scoring is computed separately and does not choose the switch action.", "explain": "The observed medium risk matches the supplied score."},
+        {"label": "The default branch runs after the staging case and overwrites the action because `break` is missing.", "verdict": "best", "outcome": "The last assignment is the default text, matching the observed output.", "explain": "Switch fall-through occurs when a matching case does not stop execution.", "next": "second"},
+        {"label": "The system loop runs zero times and resets the action.", "verdict": "avoid", "outcome": "The loop changes only `systemsChecked`; it does not assign `action`.", "explain": "Trace state changes by variable and control-flow block."}
+      ]
+    },
+    "second": {
+      "prompt": "A `break` is added after the staging action. Which checks verify the branch and its fallback without weakening the assertion?",
+      "choices": [
+        {"label": "Check staging, production, and an unknown environment against their exact returned action strings.", "verdict": "best", "outcome": "Each case verifies a different branch and the staging result cannot be overwritten by default.", "explain": "Exact output checks catch accidental fall-through and missing fallback behavior."},
+        {"label": "Check only that every result is a nonempty string.", "verdict": "avoid", "outcome": "The wrong default text would satisfy that broad condition.", "explain": "Assert the specific action required for each input."},
+        {"label": "Delete the default case and ignore unknown environments.", "verdict": "avoid", "outcome": "The summary can return an undefined action for an unrecognized environment.", "explain": "Keep an intentional default and test it explicitly."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using `=` inside a condition by mistake.** Assignment changes a binding. Use a comparison operator when the code must decide whether values match.
 - **Comparing unvalidated form strings with numbers.** Convert at the boundary, reject invalid values, and then compare.
 - **Omitting `break` from a switch branch.** Later cases may run. Add a break unless fall-through is an intentional design.
 - **Writing a loop condition that never becomes false.** Check that each iteration updates the value used by the condition.
 - **Using `for...in` to process array values.** It supplies property names. Use `for...of` when the elements themselves are needed.
 - **Logging instead of returning.** A caller cannot use console output as a function result. Return the value needed by the next step.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace the order of conditions and determine which branch executes.
 - Explain the different stopping behavior of `for`, `while`, and `do...while` loops.
 - Distinguish array value iteration from property-name iteration.
 - Identify when a switch case falls through and how `break` changes execution.
 - Read a function call by matching arguments to parameters and following its return path.
+:::
 
 ## Summary
 

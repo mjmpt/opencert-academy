@@ -1,14 +1,45 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-006
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.1
+lang: ja
 title: 完全な HTML 文書のひな形を作成する
 summary: 文書の骨組みを組み立て、言語、文字コード、ビューポート、タイトル、メタデータを正しく使用します。
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
+  title: Basic HTML syntax (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - Anatomy of an HTML document
+  - The charset attribute specifies the character encoding your document will use
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Webpage_metadata
+  title: What's in the head? Web page metadata (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - metadata information such as the page <title>
+  - handle displaying any language
+- url: https://html.spec.whatwg.org/multipage/semantics.html
+  title: HTML Living Standard, document metadata
+  checked: '2026-12-13'
+  expect:
+  - The title element represents the document's title or name
+  - actual character encoding used to encode the document must be UTF-8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の保健団体が、新しい診療所案内ページを公開します。あるワークステーションではアクセント記号付きの名前が正しく表示されず、ブラウザーのタブには「無題」と表示され、モバイル端末の訪問者はページを読むためにズームアウトする必要があります。チームがナビゲーションとスタイルを追加する前に、開発者から文書のひな形を確認するよう依頼されました。
+:::
 
 ## 知っておくべきこと
 
@@ -71,22 +102,27 @@ HTML は文書の構造と内容を記述します。信頼できるページは
 
 最後に、マークアップを検証し、幅の狭い画面でページを確認します。バリデーターは、要素の配置間違い、不正な属性、必須構造の欠落を報告できます。ブラウザーの開発者ツールでは、解析された DOM と計算済みのビューポートを確認できます。モバイル表示の幅がまだ広すぎる場合は、固定幅のコンテンツや大きすぎるリソースを探します。レイアウトの不具合を隠すためにビューポート宣言を削除せず、横方向のはみ出しの原因となるレイアウトを修正します。
 
-## よくある落とし穴
+:::predict ファイルのバイト列はWindows-1252で保存されていますが、文書は `<meta charset="utf-8">` を宣言しています。アクセント付きの名前が文字化けします。マークアップを変える前に何を確認しますか。
 
+**回答:** 保存されたバイト列の文字コードと転送時のメタデータを確認します。宣言は実際のバイト列と一致する必要があり、別の文字コードで保存されたファイルは宣言だけを変えても変換されません。
+:::
+
+:::warning よくある落とし穴
 - **表示コンテンツを `head` に置く。** ページのテキストと見出しは `body` に置き、`head` はメタデータとリソース宣言用にします。
 - **文字コード宣言がファイルを変換すると考える。** ソースは宣言した文字コードで保存します。それでも文字が正しく表示されない場合は、転送メタデータも確認します。
 - **`lang` を省略する。** ツールがテキストを適切に解釈できるよう、ルートに主要な言語を設定します。
 - **汎用的なタイトルや空のタイトルを使う。** タブやブックマークで文書を識別できるよう、文書ごとに簡潔なタイトルを付けます。
 - **ビューポートメタデータをレスポンシブ CSS とみなす。** ビューポートメタデータはビューポートを設定します。レイアウト規則と柔軟なコンテンツも適応させる必要があります。
 - **ブラウザーの修復を信頼する。** 解析中に不正な入れ子構造が黙って並べ替えられることがあるため、ソースを検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - doctype、ルート、head、body を見分け、それぞれの役割を説明する。
 - 文字コード、タイトル、ビューポート、その他のメタデータを head に配置する。
 - 宣言した文字コードとファイルの保存時の文字コードを一致させる理由を説明する。
 - `lang` を使って文書の主要な言語を指定する。
 - ブラウザーのタイトルと画面上の見出し、ビューポートメタデータとレスポンシブスタイルを区別する。
+:::
 
 ## まとめ
 

@@ -1,14 +1,39 @@
 ---
-exam: lpi-web
-lang: ja
 id: lpiweb-l-007
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.2
+lang: ja
 title: サービスページに意味のあるコンテンツ構造を与える
 summary: セマンティック要素と論理的な見出し階層を使い、インシデント更新ページを移動しやすく、保守しやすくします。
+origin: ai-draft
+sources:
+- url: https://html.spec.whatwg.org/multipage/sections.html
+  title: HTML Standard, Sections
+  checked: '2026-12-13'
+  expect:
+  - The article element represents a complete, or self-contained, composition
+  - The nav element represents a section of a page that links to other pages or to parts within the page
+- url: https://www.w3.org/WAI/tutorials/page-structure/
+  title: WAI Tutorials, Page Structure
+  checked: '2026-12-13'
+  expect:
+  - Add headings and nest them logically
+  - Page Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の公益事業者が、公開ステータスページに停電のお知らせを掲載しています。デザインを変更した後、キーボードを使うユーザーからページをざっと確認しにくいという報告があり、サポートチームはあるインシデントの終わりと次のインシデントの始まりを判別できません。HTMLでは、あらゆるタイトルに汎用的な`div`要素と太字テキストを使っています。ウェブ管理者は、ページの各部分と見出しの関係が明確になるようにページを再構成します。
+:::
 
 ## 知っておくべきこと
 
@@ -92,21 +117,26 @@ HTML要素は、見た目だけでなく構造も伝えます。`header`は、�
 | `aside` | 関連するが独立した情報を示す | サービス問い合わせパネル |
 | `div` | より具体的なセマンティック役割がないコンテンツをまとめる | カードグリッド用のレイアウトラッパー |
 
-## よくある落とし穴
+:::predict 障害タイトルは太字で大きく表示されていますが、スクリーンリーダーの見出し一覧には障害の見出しもmainランドマークもありません。管理者は何を変更し、その後何を検証しますか。
 
+**回答:** ページの内容階層に沿った見出し要素を使い、適切な `main` と障害情報の構造を追加します。その後、アクセシビリティツリーまたは見出し一覧を調べ、キーボード操作もテストします。見た目のスタイルだけでは意味的な構造を提供できません。
+:::
+
+:::warning よくある落とし穴
 - **あらゆる領域に`div`を使う。** 意味が合う場所にはセマンティック要素を選び、レイアウトだけに使うグループには汎用ラッパーを使います。
 - **フォントサイズの調整に見出しを使う。** 見出しレベルはコンテンツの階層に合わせ、サイズはCSSで調整します。
 - **見た目のために見出しレベルを飛ばす。** 関係に応じて見出しを入れ子にします。`h2`の後に同階層のトピックが続く場合、通常はそれも`h2`にします。
 - **リンクの集まりすべてをナビゲーションのランドマークにする。** 重要なナビゲーションには`nav`を使い、複数のナビゲーションの目的を区別します。
 - **`section`をスタイル付きのボックスとして使う。** 意味のあるテーマを設け、通常は見出しを付けます。そうでなければ汎用ラッパーを選びます。
 - **セマンティックなマークアップだけでアクセシビリティ確認が完了すると考える。** キーボード操作、ラベル、コントラスト、コンテンツを個別にテストします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コンテンツが何を表しているかに基づいて、`main`、`nav`、`section`、`article`を選ぶ。
 - 意味のあるページ領域が、ユーザーの位置把握や移動に役立つ理由を説明する。
 - 見出しを視覚的なサイズではなく、コンテンツ間の関係に基づいて並べる。
 - 自己完結したarticleと、テーマ別のsectionまたは汎用レイアウトラッパーを区別する。
+:::
 
 ## まとめ
 
