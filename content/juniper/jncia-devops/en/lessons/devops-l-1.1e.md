@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional IT team has a PyEZ job that updates descriptions on edge interfaces. When the job causes a mismatch, engineers make edits directly on the production runner and rerun it. Other operators cannot see which code changed or why. A change manager asks for a repeatable workflow that can accept improvements from incidents without introducing another unreviewed production error. You need to map the task to a simple DevOps cycle.
+:::
 
 ## What you need to know
 
@@ -76,20 +76,32 @@ Another engineer reviews the code and input sample. The release record points to
 
 After the window, the team reviews any exceptions. If an interface is missing because the inventory included a retired port, the team corrects the inventory validation rule and adds a test case. It does not patch the production copy without recording a version. The next release includes that tested improvement.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating DevOps as only a tool purchase. Define ownership, review, deployment, and feedback.
 - Changing the production runner directly during an incident. Record and test a versioned correction.
 - Reviewing code but not the device data that selects targets. Review both.
 - Treating a lab pass as proof that production state is correct. Verify after deployment.
 - Failing to feed recurring incidents into tests. Add a case for the observed failure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe a DevOps workflow from request through deployment and feedback.
 - Identify where automation tools and frameworks support that cycle.
 - Explain why code, data, testing, approval, and operations need clear ownership.
 - Recognize operational outcomes as input to future reviewed changes.
+:::
+
+## Evidence from the incident feedback cycle
+
+After a description update, monitoring reports that a subset of access interfaces has unexpected labels. The runner log identifies the deployed job revision, and the change record shows that the request listed device names but did not identify interface roles. The team has two plausible explanations: a regression in the automation code, or an ambiguous request that allowed the data author to map names inconsistently. Since the same job revision produced correct results on the pilot devices and the production input contains two conflicting role labels, current evidence favors an input definition gap. It does not conclusively rule out a code defect.
+
+The operational response begins by pausing further runs and collecting per-device state. Compare the requested mapping, the exact runtime data, and the observed configuration. Restore incorrect descriptions through an approved corrective change. Then make the next cycle useful: clarify the request schema so each interface has a device, name, role, and desired description; add validation for missing or duplicate mappings; and test both a normal record and a conflicting record before review. The test should fail safely on ambiguity instead of selecting whichever row happens to appear first.
+
+A DevOps cycle connects that feedback to maintained work. Request definition supplies acceptance criteria. Development implements the validation. Review checks the data and code. Testing exercises expected and invalid cases. Deployment runs the approved revision. Monitoring compares actual outcomes with the criteria, and incident findings become a new work item. Tools can support each stage, but the team must decide what counts as success. The resolution is not simply another rerun. It is to correct affected state, remove ambiguity at input, and keep the first production batch small enough to observe before continuing.
+
+:::predict The same job revision worked in the pilot, while production input has conflicting role labels and the request omitted interface roles. What evidence currently favors an input definition gap?
+The same job revision succeeded in the pilot, while production input contains conflicting role labels and the request omitted interface roles.
+:::
 
 ## Summary
 

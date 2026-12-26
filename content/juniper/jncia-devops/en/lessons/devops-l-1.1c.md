@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineer finds that a shared PyEZ job applied a description to the wrong interface because an inventory value was copied from an old spreadsheet. A second engineer is scheduled to run a production change using the same repository. The team needs to correct the script, understand what version was used, and prevent an unreviewed edit from changing the next production run. This is a workflow and collaboration problem as much as a Python problem.
+:::
 
 ## What you need to know
 
@@ -72,20 +72,32 @@ After execution, the job reads back the interface description and records status
 
 For recurring work, assign ownership for dependencies, job definitions, repository access, and run evidence. Set a process for reviewing changes when the Junos release or PyEZ version changes. Use code review to identify assumptions that need retesting, such as a changed RPC response or new interface naming pattern. Do not assume a script is permanently safe because it passed once.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Editing the production copy directly while another operator is preparing a run. Identify and review revisions.
 - Committing credentials with code or inventory. Keep secrets in an approved credential system.
 - Treating a syntax check as proof of device behavior. Use multiple test levels and live verification.
 - Reviewing only code and ignoring the inventory that selects targets. Review both.
 - Assuming review makes a broad device account harmless. Check Junos permissions and limit access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Relate version control and review to repeatable automation practices.
 - Distinguish syntax, unit, fixture, lab, peer, and post-change checks.
 - Recognize that inventory data is part of the change and needs review.
 - Explain that Junos permissions remain enforced for PyEZ actions.
+:::
+
+## Evidence from the shared job incident
+
+The incident ticket contains three artifacts: a repository revision from the prior week, a runner log naming a different working directory, and a spreadsheet export with an interface value that no longer appears in the source inventory. The affected device now has a description that belongs to a neighboring port. The immediate temptation is to edit the spreadsheet and rerun the job. That would not establish which inputs produced the earlier write, and could overwrite evidence needed to understand the incident.
+
+Two explanations remain plausible. The script may have selected the wrong interface because of a parsing defect, or the script may have operated as designed on a stale inventory value. The log shows the job loaded the spreadsheet export from the runner directory, while the reviewed repository data contains the correct interface name. This points to an execution-input mismatch rather than a demonstrated parser defect. Preserve the runner log and exact input artifact, then compare the affected device configuration with both data versions. Correct the inventory source and add a preflight check that rejects a target interface absent from an approved device record. A code edit should follow only if a reproducible test shows the script itself accepts invalid input.
+
+Version control helps answer what changed, but a commit alone does not identify runtime data or prove approval. A reliable run record links the reviewed code revision, inventory revision, job parameters, approval, and per-device outcome. Credentials remain outside the repository. The production runner should execute an approved revision with an explicit input reference, rather than mutable files copied by hand. The resolution is to repair the affected description through a reviewed change, preserve the incident artifacts, and add a test for stale or mismatched interface data. This prevents a plausible theory from being mistaken for a proven cause.
+
+:::predict The runner log names a spreadsheet export that differs from the reviewed repository inventory, and the device received a neighboring port description. Which artifact most strongly identifies why the wrong interface was targeted?
+The runner log showing it loaded a spreadsheet export that differs from the reviewed repository inventory. That directly links runtime input to the mismatch.
+:::
 
 ## Summary
 

@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An automation engineer sends a well-formed XML document to a Junos device and receives an operation error. The engineer says the request must be valid because an XML parser accepts it. A reviewer points out that the payload may not match the RPC structure, or the client may be using the wrong management protocol. You need to explain the difference between XML syntax, Junos XML APIs, and NETCONF.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,75 @@ When documenting an operation, name the client interface and the RPC separately.
 
 Keep the response format and the protocol version or device software context with test fixtures. An XML fixture from one RPC can be useful for parser tests, but it does not prove that a different operation returns the same tree. Label fixtures by operation and purpose. If a library transforms XML into Python objects, test both the raw response and the mapped object when a regression could occur in either layer.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating XML validity as proof that the Junos RPC request is valid.
 - Calling NETCONF a data format. It is the management protocol.
 - Calling XML the protocol. It represents structured request or response data.
 - Changing the response parser when the RPC itself returned an error.
 - Treating REST HTTP success as proof that the Junos operation succeeded.
+:::
 
-## Exam focus
+## Case evidence and diagnosis
 
+A practical troubleshooting record names the layer where evidence stops. If an SSH connection cannot be established, the client has not yet tested the RPC. If the NETCONF session opens but authentication is denied, transport is working while access is not. If the session accepts a request and returns an RPC error, the issue is in the operation or its input. If the RPC succeeds but the application reports an empty result, selection logic or response interpretation is a stronger candidate. A competing theory may be that all failures are caused by a device software defect. That explanation should remain open only when evidence spans the earlier layers and the same supported request fails on a controlled device. Record the client library version, device release, operation, sanitized input, and error category. Avoid placing secrets in logs. PyEZ is a client library, NETCONF is a protocol, Junos XML APIs describe device operations and data, and XML is a representation. REST is a separate HTTP access method that can expose RPC operations. These terms describe different parts of a transaction, so replacing one does not automatically repair a fault in another. A safe response is to make the smallest correction at the layer indicated by evidence and retest with a read-only operation before any configuration workflow.
+
+```oca-lab
+{
+  "id": "devops-l-2.1f-branch",
+  "type": "branch",
+  "title": "Classify the PyEZ failure",
+  "prompt": "Use the case evidence to select a safe administrative decision at each step.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The NETCONF session opens and the device returns an unknown-operation error for an inventory RPC. Which layer should the operator investigate first?",
+      "choices": [
+        {
+          "label": "Change the management firewall because the client report says the operation failed.",
+          "verdict": "avoid",
+          "outcome": "The proposed fix targets the wrong layer",
+          "explain": "An established session and device RPC error show the request reached Junos."
+        },
+        {
+          "label": "Record the session evidence and inspect the RPC name against the device release.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Diagnosis follows the last successful layer",
+          "explain": "Session success narrows the failure to operation naming or support; a read-only retest can confirm it."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The device documentation lists a different RPC name for this release. How should the operator confirm the correction?",
+      "choices": [
+        {
+          "label": "Retry the same unknown operation repeatedly until the device accepts it.",
+          "verdict": "avoid",
+          "outcome": "Retries do not correct the operation contract",
+          "explain": "Repeated requests add noise and cannot make an unsupported name valid."
+        },
+        {
+          "label": "Use the documented supported operation and verify its structured response before proceeding.",
+          "verdict": "best",
+          "outcome": "The corrected request can be checked safely",
+          "explain": "Confirm the device release and inspect the returned data before any later configuration workflow."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A PyEZ process opens SSH and NETCONF successfully, then receives a Junos RPC error for an unknown operation name; an engineer proposes changing the management firewall because the report says the request failed. Is the firewall the leading cause?
+No. The established session and device-generated RPC error show that the request reached Junos. Check the operation name and its support on the device release. Preserve the firewall evidence in the ticket, but do not change network policy to address an application-level operation error.
+:::
+
+:::exam-lens Exam focus
 - Distinguish XML, Junos XML APIs, RPCs, NETCONF, XPath, and PyEZ.
 - Explain how PyEZ uses NETCONF and Junos XML APIs.
 - Recognize REST as an HTTP interface that can submit Junos RPCs.
 - Classify failures by transport, session, operation, and response-selection layer.
+:::
 
 ## Summary
 

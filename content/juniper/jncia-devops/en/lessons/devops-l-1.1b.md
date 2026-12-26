@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed service provider receives a ticket to standardize NTP servers on 45 Junos devices. The previous engineer ran a series of manual commands and saved screenshots, but the records do not show which devices were skipped. The new change manager wants a process that can be reviewed before execution, safely resumed after a partial failure, and checked against the requested state afterward. Your job is to design that workflow using tools and framework concepts rather than a long sequence of untracked commands.
+:::
 
 ## What you need to know
 
@@ -70,20 +70,78 @@ For example, the final report could state that 42 devices were changed and verif
 
 Store the input revision, ticket identifier, approver, planned diff, execution result, and verification output together. Do not retain passwords or private keys in the evidence bundle. Ensure the records show which devices were not reached and when the data was collected. A report that omits failed devices can falsely suggest complete coverage.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a framework as proof that the task is safe. Validate desired state and review the plan.
 - Re-running a timed-out change without reading current device state. The first request may have committed.
 - Hiding partial failures behind an overall success result. Report status for every target.
 - Giving job editors unrestricted device credentials. Separate editing, approval, and secret access.
 - Keeping only screenshots. Retain machine-readable inputs, diffs, and verification results.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how an automation framework organizes repeatable device workflows.
 - Recognize idempotence as useful for safe retries, not a substitute for scope review.
 - Identify validation, approval, application, and verification as distinct stages.
 - Connect Junos device permissions to automated operations.
+:::
+
+## Evidence from the NTP rollout
+
+The pilot record contains a useful discrepancy. The framework says 45 tasks completed, but the post-run report shows 43 devices with the requested NTP servers. One host is unreachable and another has the desired values already. These are not equivalent outcomes. The compliant host may be a successful no-op, while the unreachable host has no confirmed state. A task count can also include a connection attempt or skipped task, depending on how the job reports status. Inspect the per-host results and the device state before treating the aggregate as a completion measure.
+
+The operator considers two explanations for the unreachable host. It might be a temporary management path interruption, or the inventory could point to a retired address. The available evidence is a failed connection before the job records a device identity and a current inventory entry last reviewed months ago. That evidence does not justify changing NTP values or retrying indefinitely. Ask the inventory owner to confirm the management address, then perform a bounded read check. If the device is retired, remove it from this run only through the approved inventory process. If it is active and reachable, inspect current NTP configuration and apply the reviewed desired state.
+
+For the 43 confirmed devices, retain the approved input values, code revision, target inventory, run time, per-host result, and post-run read. This answers which workflow ran and what it observed. A framework helps make these stages consistent and visible. Version-controlled data makes the target list reviewable. Idempotent logic allows a later run to converge devices that still differ, but it does not excuse a stale inventory or incorrect server value. The resolution is to distinguish changed, already compliant, and unresolved devices, and to close the change only when every in-scope device has a documented disposition.
+
+:::predict The NTP job confirms 43 devices, one already compliant, and one unreachable before device identity. What does the failed connection establish?
+It establishes that this run did not confirm device state. It does not show whether NTP was changed, already correct, or whether the inventory address is stale.
+:::
+
+```oca-lab
+{
+  "id": "jncia-devops-ntp-rollout-branch",
+  "type": "branch",
+  "title": "Triage a partial NTP rollout",
+  "start": "host-result",
+  "nodes": {
+    "host-result": {
+      "prompt": "The job reports 43 verified devices, one already compliant, and one unreachable. What is the next action for the unreachable target?",
+      "choices": [
+        {
+          "label": "Have the inventory owner confirm the address, then perform a bounded read check",
+          "verdict": "best",
+          "outcome": "The target identity and reachability are checked before any write.",
+          "explain": "A pre-identity connection failure cannot distinguish a stale address from a temporary path issue. Inventory review and a read check narrow the cause.",
+          "next": "closeout"
+        },
+        {
+          "label": "Remove it from scope and report all 45 complete",
+          "verdict": "avoid",
+          "outcome": "The report hides an unresolved in-scope device.",
+          "explain": "Changing scope requires an approved disposition. A failed connection is not evidence that the device is retired or compliant."
+        }
+      ]
+    },
+    "closeout": {
+      "prompt": "The read confirms that the device is active and still uses the old NTP values. What should happen?",
+      "choices": [
+        {
+          "label": "Repeat the entire fleet run without checking its inputs",
+          "verdict": "avoid",
+          "outcome": "A known inventory and targeting issue may recur.",
+          "explain": "The observed gap is isolated to one confirmed device. Repeating all targets adds noise and does not correct stale inventory risk."
+        },
+        {
+          "label": "Apply the reviewed desired values to this device and verify them afterward",
+          "verdict": "best",
+          "outcome": "The remaining difference is corrected with an auditable per-device result.",
+          "explain": "The host is confirmed in scope and its current state differs from the request. A scoped convergence run addresses that evidence."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

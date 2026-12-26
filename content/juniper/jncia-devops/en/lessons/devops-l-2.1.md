@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A monitoring team needs the state of physical interfaces from Junos devices. Their first script logs in over SSH, runs a display command, and searches the terminal output for the word `up`. A software update changes spacing and the script reports false failures. You need to explain how XML, XPath, and NETCONF support a more stable management workflow.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,78 @@ When a selection is empty, the script should report `interface not found` or `re
 
 Before scaling the monitor, test the query against a device with an administratively disabled interface, a device with the interface absent, and a device that cannot be reached. These cases prove that `down`, `missing`, and `unknown` remain distinct. A robust monitor does not treat every non-`up` result as the same diagnosis.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Parsing terminal spacing when Junos can provide structured XML. Use the data structure the management interface returns.
 - Treating XPath as a command that changes device configuration. It selects data from an XML document.
 - Assuming an empty query means healthy state. Check whether the target node was present.
 - Assuming Python must run on the router for remote PyEZ use. The client runs on the management host.
 - Assuming a successful session grants configuration rights. Junos permissions remain in effect.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the distinct purposes of XML, XPath, NETCONF, RPCs, and PyEZ.
 - Recognize why structured management data is more suitable for automation than screen scraping.
 - Identify remote device privileges and service availability as operational prerequisites.
 - Diagnose a missing or malformed response separately from a negative operational state.
+:::
+
+## Evidence from the interface status monitor
+
+At 09:14, a monitor reports `unknown` for `ge-0/0/7` on one router. The session log shows NETCONF connected and the RPC returned XML. The parsed response contains three physical-interface elements, but none has the requested name. A separate CLI check by an operator finds `ge-0/0/7` in a different routing context. These facts suggest several explanations: the XPath path may omit a relevant subtree, the RPC may return only the default context, or the monitor may have received data from the wrong device. A terminal display that happens to include the name is not enough to decide which.
+
+First verify device identity from the established session and record the RPC used. Then inspect the complete response root, relevant hierarchy, and any namespaces. Compare the name exactly, including punctuation and unit suffixes. If the requested element is absent from the returned document, report `not-found` only when the query's scope is known to include that interface. If the query scope is limited, report that the response did not contain the target and adjust the operation or selection based on documented behavior. Never convert an empty XPath result to `up` or `down`; neither state was observed.
+
+The final resolution for this case is to correct the request scope after confirming the router identity and response shape, then rerun the query and preserve the matching node as evidence. XML gives the response structure, XPath selects nodes in that structure, NETCONF carries the management operation, and the RPC names the operation requested. Keeping these roles separate makes the diagnosis testable. It also lets the monitor distinguish a session failure from an operation error, a valid response with no match, and a confirmed interface status.
+
+:::predict NETCONF returned valid XML with three interface nodes, but none matches the requested name and query scope is unconfirmed. What should the monitor report?
+Report that the target was absent from the returned data or that the result is unknown. Do not infer an operational state from an empty selection.
+:::
+
+```oca-lab
+{
+  "id": "jncia-devops-xml-xpath-branch",
+  "type": "branch",
+  "title": "Classify an empty interface selection",
+  "start": "empty",
+  "nodes": {
+    "empty": {
+      "prompt": "NETCONF succeeded, but XPath returns no node for the requested interface. What should be checked first?",
+      "choices": [
+        {
+          "label": "Confirm device identity and inspect response hierarchy and namespace",
+          "verdict": "best",
+          "outcome": "The query assumptions are tested against the actual structured response.",
+          "explain": "A valid response can still come from an unexpected target or use a structure the selector does not account for.",
+          "next": "scope"
+        },
+        {
+          "label": "Convert an empty result to operational up",
+          "verdict": "avoid",
+          "outcome": "The monitor invents a healthy state without evidence.",
+          "explain": "No matching node supplies no status value. Keep the result unknown until the target data is identified."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The response is from the correct router and its documented query scope excludes the interface context. What is the next step?",
+      "choices": [
+        {
+          "label": "Treat the interface as down because it was not returned",
+          "verdict": "avoid",
+          "outcome": "A data scope limitation is mistaken for device state.",
+          "explain": "Absence from a limited response does not establish operational down. The query must include the target before status can be classified."
+        },
+        {
+          "label": "Adjust the requested operation or selection to include the required context, then verify the returned node",
+          "verdict": "best",
+          "outcome": "The query is aligned with the needed data and checked against a concrete result.",
+          "explain": "The evidence identifies scope as the gap. A revised request should be validated by matching the exact interface and reading its status."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

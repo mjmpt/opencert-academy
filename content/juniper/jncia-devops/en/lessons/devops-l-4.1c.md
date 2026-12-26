@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A provider is standardizing interface descriptions and protocol membership across several Junos routers. The desired configuration shape is the same, but the interface list and description differ by device. Copying and editing a separate configuration file for each router has caused inconsistent statements. An engineer proposes a Jinja2 template rendered by Junos PyEZ. You must explain how the template and its variables work, and where to review the resulting configuration before committing it.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,75 @@ In the change window, open the target device session, enter the appropriate conf
 
 If the rendered data contains a statement that is not part of the ticket, do not edit the live candidate by hand and continue. Correct the source template or input, render again, and produce a fresh diff. This keeps the reviewed artifact aligned with the actual configuration. When a device rejects the candidate, preserve the error and rendered input for diagnosis, but redact sensitive values before sharing the record.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a Jinja template as configuration that is safe before rendering. Inspect generated output.
 - Omitting `template_vars` or required values. Validate data before creating a device session.
 - Relying on an implicit file format. Specify the format when it is not indicated clearly.
 - Loading a broad unstructured snippet for a narrow resource that could use a constrained model.
 - Committing immediately after `load()`. Review and validate the candidate diff first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain Jinja2 as a way to generate configuration from templates and variables.
 - Identify `template_path` and `template_vars` as PyEZ inputs for a template file.
 - Compare structured Tables and Views with broader Config utility changes.
 - Recognize the need to inspect rendered data and candidate changes before commit.
+:::
+
+### Case review: resolve competing explanations
+
+A template rollout on agg-04 renders correct descriptions for two interfaces but also includes ge-0/0/7, which the ticket excludes. The template loop rendered every supplied entry, and the inventory list came from an older site export. A syntax review would not catch this scope error. Stop before loading. Compare each rendered target with the approved list and record the input revision. A competing explanation is that the template itself has a broad loop or an unintended default list. Render a one-interface fixture, then compare that controlled output with the production variable set. If the fixture is correct but production adds the port, inspect input selection and provenance. If both include it, fix the template boundary. Render again and inspect the complete candidate diff. Template, variables, rendered text, and diff are distinct review artifacts and should refer to the same change revision. Correct rendering does not authorize an out-of-scope target.
+
+:::predict Rendered output includes an interface excluded by the ticket, although the template syntax is valid. What should happen before load?
+Stop and compare the rendered targets with the approved list. Trace the extra value to template or input data, correct it, then render and review the complete output again.
+:::
+
+```oca-lab
+{
+  "id": "devops-l-4.1c-branch",
+  "type": "branch",
+  "title": "Rendered-scope review",
+  "prompt": "A valid Jinja2 render contains an interface excluded by the change ticket. Trace the mismatch before loading configuration.",
+  "start": "render",
+  "nodes": {
+    "render": {
+      "prompt": "The output includes ge-0/0/7, which the approved target list excludes. What happens next?",
+      "choices": [
+        {
+          "label": "Load the candidate and rely on commit validation to remove unauthorized scope.",
+          "verdict": "avoid",
+          "outcome": "Scope mismatch remains",
+          "explain": "Syntax validation does not establish ticket scope. Stop before load."
+        },
+        {
+          "label": "Compare rendered targets with the ticket and trace the extra value to template or input data.",
+          "verdict": "best",
+          "outcome": "Mismatch source investigation begins",
+          "explain": "The rendered output exceeds approved scope. Identify provenance, correct, and render again.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A one-interface fixture renders correctly, but production data adds the excluded port. What is the best conclusion?",
+      "choices": [
+        {
+          "label": "Investigate production input selection and provenance, then review a fresh complete render.",
+          "verdict": "best",
+          "outcome": "Input path identified",
+          "explain": "The controlled fixture narrows the likely cause to production data or its selection."
+        },
+        {
+          "label": "Replace the template with manually assembled commands for each device.",
+          "verdict": "avoid",
+          "outcome": "Reproducible template retained",
+          "explain": "The fixture shows the template can render the intended shape. Investigate the production data boundary."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

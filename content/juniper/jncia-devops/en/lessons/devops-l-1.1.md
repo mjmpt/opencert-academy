@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An operations team has a change ticket to standardize interface descriptions on 80 Junos devices. The window is short, but the change must be repeatable and easy to audit. The change owner also needs evidence that routing policy did not change. You must select an automation method that handles inventory, applies a narrow edit, and captures before and after state.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,32 @@ The team should decide in advance what happens when the device is reachable but 
 
 Automation also changes how evidence is collected. Save the approved input, the plan, the candidate diff, the per-device result, and the post-change verification. Restrict report access if it includes internal hostnames or topology details. Keep secrets out of the evidence bundle. A useful audit trail answers who approved the change, which inventory version ran, what changed, and how the team confirmed the result.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a successful SSH login as proof that the intended configuration committed. Read back the target value.
 - Sending an unreviewed full configuration when the request is one interface description. Keep the edit narrow.
 - Using a personal account that may be disabled or over-privileged. Use an owned automation identity.
 - Suppressing errors so the batch exits with success after some devices failed. Report outcomes per device.
 - Logging credentials or complete sensitive configuration. Record the change result, not secrets.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish a tool, an API, and an automation framework by their role in a workflow.
 - Select structured interfaces when the automation needs reliable configuration data.
 - Recognize that Junos user permissions still govern automated access.
 - Identify validation and verification as part of the task, not optional reporting.
+:::
+
+## Evidence from the 80-device change
+
+The change owner receives three reports after the pilot. The command runner says the job completed on all 80 devices. A configuration comparison shows the requested descriptions on 78. Two devices report connection timeouts, and a policy comparison is available for only 76. These observations support different conclusions. A successful runner exit is evidence about the job process, not proof that every device accepted the edit. The 78 matching descriptions establish device state on 78 devices, and the two timeouts remain unknown until read back. The policy comparison covers 76 devices, so it cannot support a fleet-wide claim.
+
+One explanation is that the two timed-out devices never received a request. Another is that they applied the change but the reply was lost. A third is that the connection failed before authentication. Repeating the write immediately could duplicate work or hide the original result. Reconnect using the approved read operation, identify the device, and inspect its interface descriptions and routing policy. Record each result as verified, unchanged, or unknown. If the read confirms the requested descriptions and unchanged policy, close those device records as verified. If the state is different, prepare a device-specific correction under the same change control.
+
+The interface choice should support this evidence. NETCONF and Junos XML APIs return structured operation results; PyEZ can provide a Python client for these interfaces. REST is another documented interface for RPC operations over HTTP. The team should select the supported interface that fits its environment, then retain per-device outcomes and before-and-after checks. A framework can coordinate inventory and reporting, but it does not make an incomplete comparison complete. The operational resolution is to report the 78 verified descriptions separately from the two unresolved devices, and to state exactly how many policy comparisons succeeded.
+
+:::predict The runner reports 80 completions, 78 descriptions match, two devices timed out, and policy comparisons exist for only 76. What evidence is sufficient to mark a timed-out device complete?
+A fresh read confirms the requested description and the recorded policy check confirms no policy difference for that same device. A runner success line or a retry request alone does not establish device state.
+:::
 
 ## Summary
 

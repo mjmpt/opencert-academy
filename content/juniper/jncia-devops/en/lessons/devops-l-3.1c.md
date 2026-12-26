@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An automation engineer adds a YAML file for a Junos PyEZ configuration Table, then copies a device list into the same folder. A teammate assumes both files follow the same schema and changes indentation to make them look alike. The Table stops retrieving the intended configuration, while the inventory still parses but assigns an interface to the wrong router. You need to explain that YAML is a serialization format, while the application defines the meaning and structure of each file.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,28 @@ For a change run, the job selects approved devices from inventory, validates eac
 
 If the Table returns no entries, investigate the Table definition and device schema. If the inventory parser returns the wrong site group, investigate indentation and inventory validation. If the template renders unexpected configuration, inspect its variable dictionary and template. Keeping the files separate narrows the likely cause and makes each change easier to review.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming two YAML files share a schema because they share a format. Validate each for its own consumer.
 - Changing indentation without checking the parsed nesting. Render or validate the object structure.
 - Using a `set` Table when the application should retrieve data only. Understand the Table scope.
 - Treating valid YAML syntax as proof that the selected devices are approved.
 - Passing inventory values directly into a template without type and semantic checks.
+:::
 
-## Exam focus
+## Case evidence and diagnosis
 
+A useful review treats each YAML file as a contract with its consumer. In a reported failure, the inventory parser returns two devices and the Table loader returns no configuration rows. One explanation is indentation that moved the inventory interface list under the wrong host. Another is that the Table's `get` scope or View mapping does not match the device response. Both files may parse without error. Compare the parsed inventory object with the approved device list, then test the Table independently against a known read-only response. This ordering avoids changing a Table to compensate for a target selection error. It also avoids changing inventory because a retrieval mapping is wrong. Where a Table uses `set` scope, review it with additional care because the definition can participate in configuration work. Do not infer safety from a filename or folder. Enforce separate schemas and filenames, and validate the expected top-level keys for each consumer. Show a rendered plan before opening sessions, and include the Table name and target device in diagnostic output. A valid YAML parser result proves only that the serialization can be read. The consumer-specific checks establish whether it means the intended thing. Keep changes small, compare before and after results on one lab device, and retain the evidence that supports moving to a wider read or change run.
+
+:::predict A PyEZ Table returns zero rows on a pilot router, but the parsed inventory matches the approved host and interface list exactly. The Table definition uses a `get` scope and its YAML parses cleanly. Should the operator edit inventory indentation first?
+No. The evidence points to the Table retrieval scope or View mapping, because inventory selection has already matched the approved target and a `get` Table controls retrieval. Compare the definition with the router's read-only response and adjust only the mismatched mapping, then rerun the pilot.
+:::
+
+:::exam-lens Exam focus
 - Recognize YAML as a serialization format used for PyEZ Table definitions.
 - Distinguish a Table definition, inventory, template variables, and JSNAPy test file by their roles.
 - Explain why syntax validation does not replace schema validation.
 - Identify `get` and `set` as different configuration scopes for PyEZ Tables.
+:::
 
 ## Summary
 

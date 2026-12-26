@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A change ticket requires adding one syslog destination to 25 Junos devices. The first implementation sends configuration text over an interactive shell and parses the terminal response to decide whether it succeeded. The team wants a more structured method that can load a narrow change, show what the candidate configuration will do, and keep the result tied to each device. You must understand NETCONF's role and how PyEZ can use it without bypassing Junos configuration controls.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,34 @@ After the pilot commit, reconnect or use the existing session to read the active
 
 For a device with an uncertain commit result, query state before resubmitting. If the syslog destination is already present, report verified or already compliant. If the old value remains, prepare the candidate again and review it. This avoids duplicate changes and records what happened with enough detail for the change manager.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating NETCONF as a policy or safety mechanism. It only provides a structured management interface.
 - Assuming PyEZ bypasses Junos user permissions. Device account privileges remain enforced.
 - Loading a full configuration when the request is one hierarchy. Keep the candidate narrow.
 - Retrying a timed-out commit without checking active state. The first request might have succeeded.
 - Leaving sessions open or starting too many at once. Close them and bound concurrency.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe NETCONF as a protocol for structured network device configuration operations.
 - Explain how PyEZ uses NETCONF and Junos XML APIs for remote management.
 - Recognize the candidate diff as a review point before committing.
 - Distinguish an operation error, access failure, timeout, and post-change mismatch.
+:::
+
+## Evidence from the syslog change
+
+The batch report for the syslog ticket lists 25 successful connection attempts, 23 successful commits, and two commit timeouts. One timed-out router now shows the new destination in a readback. The other still shows the previous destination, but its latest read was taken before the timeout. The operator must avoid treating all three numbers as the same measure. Connections establish sessions, commit responses establish acknowledged operations, and readback establishes observed active state at a particular time.
+
+For the router with the new destination, the lost response likely followed a successful commit, but the readback is the decisive evidence. Record it as verified and do not resubmit. For the other router, there are competing possibilities: the commit failed, or it succeeded after the earlier read and a later read is needed. Take a fresh read before preparing any retry. If the old destination remains, load the narrow candidate, inspect its diff, validate, and commit under the approved change. If the new value appears, record verified. If the device is unreachable, keep it unknown and escalate through the change process.
+
+A candidate diff is a safety checkpoint because it reveals the intended change against active configuration. It does not prove that the commit completed or that the correct device was targeted. A successful commit response likewise does not replace post-change verification. PyEZ uses NETCONF and Junos XML APIs while Junos permissions remain enforced. The account should have enough access for the approved hierarchy and no broader privilege simply to suppress an authorization error. Keep session handling bounded, close sessions on failures, and attach each result to a device identity.
+
+The resolution is per-device reconciliation: verify the readback that already matches, freshly inspect the uncertain device, and apply only the remaining difference after reviewing the candidate. A fleet summary should show verified, unchanged, failed, and unknown outcomes separately. This makes the change record useful even when the network or client interrupts a reply.
+
+:::predict A syslog commit timed out, but a fresh read shows the requested destination active. Should automation submit the same change again?
+No. Record the device as verified from the readback. The timeout made the response uncertain, while the fresh active state establishes the requested result.
+:::
 
 ## Summary
 

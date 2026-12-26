@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network operations group has existing PyEZ jobs that connect to Junos devices through NETCONF. A new inventory service uses an HTTP client and proposes switching every task to REST. The change would affect device setup, error handling, and reporting. You must compare the interfaces by their role and client fit rather than treating one as universally better.
+:::
 
 ## What you need to know
 
@@ -74,20 +74,75 @@ For the service integration, enable the Junos REST API on the devices or managem
 
 If both interfaces are active, maintain one access inventory showing which jobs use which interface and account. Limit reachability to intended management hosts. Review logs to ensure neither client stores secrets. During a failure, identify which interface and request path the job used before troubleshooting the device itself.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating REST as a replacement for NETCONF in every workflow. Fit the interface to the client and operation.
 - Assuming PyEZ installs or runs on the Junos device. It is a remote Python client.
 - Assuming an HTTP interface bypasses Junos user permissions. Device access controls remain relevant.
 - Checking only HTTP success for REST. Inspect the Junos RPC response.
 - Maintaining different access policies for two interfaces without documenting which job uses each.
+:::
 
-## Exam focus
+## Case evidence and diagnosis
 
+Selection should be based on the client contract and evidence from a controlled pilot. In this case the existing PyEZ job already authenticates through the approved NETCONF service, returns structured data, and has an established review path. The proposed integration requires HTTP libraries because its scheduler already communicates with a REST gateway. Those are different constraints, not evidence that one interface is universally safer or more capable. A competing explanation for the new team's preference is familiarity with HTTP tooling. That matters for support, but does not remove the need to confirm that the Junos REST service is enabled, reachable from the management segment, and supported on the target release. Another explanation for a failed pilot is permission mismatch. Check the service account's authorized operations before attributing a denial to REST itself. Keep both clients under the same least-privilege review, inventory scope, and change ticket. Compare one read-only operation and record response shape, error reporting, authentication handling, and operational ownership. Only after those facts are known should the team settle on a standard. Preserve the existing route until the new integration demonstrates equivalent evidence and support coverage.
+
+```oca-lab
+{
+  "id": "devops-l-2.1d-branch",
+  "type": "branch",
+  "title": "NETCONF pilot path",
+  "prompt": "Use the case evidence to select a safe administrative decision at each step.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The nightly inventory read works over PyEZ and NETCONF. A proposed REST replacement has no successful read on the target release yet. Which job should supply tonight’s report?",
+      "choices": [
+        {
+          "label": "Keep the approved PyEZ NETCONF job for the current read, while the REST team validates service access and support on one pilot.",
+          "next": "second",
+          "verdict": "best",
+          "outcome": "Existing operations retain a known support path",
+          "explain": "The evidence supports continuity while the new integration proves its service prerequisites and response handling."
+        },
+        {
+          "label": "Replace every job with REST immediately because HTTP is familiar to the integration team.",
+          "verdict": "avoid",
+          "outcome": "The migration outruns the pilot evidence",
+          "explain": "Familiarity does not verify endpoint availability, authorization, error handling, or operational ownership."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The pilot now reaches the REST service but receives an authorization error for the inventory read. What should the integration owner compare?",
+      "choices": [
+        {
+          "label": "Grant the service account broad administrator access to remove the authorization error.",
+          "verdict": "avoid",
+          "outcome": "The proposed permission exceeds the task",
+          "explain": "An authorization failure calls for privilege review against the requested read, not blanket access."
+        },
+        {
+          "label": "Compare the REST operation mapping and approved account privileges, then repeat the same read-only request.",
+          "verdict": "best",
+          "outcome": "The pilot isolates the access contract",
+          "explain": "A controlled retry distinguishes an operation mapping issue from unsupported service behavior while retaining least privilege."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict During a pilot, a REST request reaches the router and returns an authorization error. The same account can read the requested value through the established PyEZ NETCONF job, and service logs show the REST endpoint is enabled. Should the team abandon REST as incompatible?
+No. The evidence isolates the difference to authorization for that operation or service path, not basic REST compatibility. Have the service owner compare the account's approved privileges and request mapping, then repeat a read-only pilot. Keep the error visible in the report and do not broaden access beyond the approved task.
+:::
+
+:::exam-lens Exam focus
 - Describe NETCONF and REST as different Junos management access methods.
 - Identify PyEZ as a Python client using NETCONF and Junos XML APIs.
 - Recognize REST as an HTTP interface for RPC operations.
 - Compare the error layers and service prerequisites for each client.
+:::
 
 ## Summary
 

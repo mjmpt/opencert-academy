@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network automation developer is testing a Junos RPC to retrieve interface statistics. The REST API Explorer sends the request, but the device returns an error because the XML body does not match the operation's expected structure. An operator has edited the XML by hand and removed a closing tag. You need to inspect the data shape, distinguish request XML from response XML, and diagnose the failure without guessing at the device state.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,28 @@ Then send the request to a lab device through the REST API Explorer. Inspect the
 
 For the production client, construct XML through a serializer or use PyEZ methods that generate RPC calls. Validate the returned data shape and only retain the fields required by the task. Test with a valid interface, an absent interface, malformed input, and a denied account. Keep the samples free of credentials and sensitive configuration.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating well-formed XML as proof that an RPC accepts the request. Validate the operation-specific structure.
 - Confusing request elements with response elements. Inspect both directions.
 - Concatenating XML strings without escaping values or balancing tags.
 - Treating an RPC error as a transport failure. Inspect the response body and layer.
 - Changing XPath when the underlying request body is malformed.
+:::
 
-## Exam focus
+## Case evidence and diagnosis
 
+A useful incident record separates four observations that are often collapsed into one vague label. The client received an HTTP response, the body parsed as XML, the device returned an RPC error naming an unsupported element, and the expected interface node was absent. Those facts point away from a broken network path and away from malformed XML. They support a request-shape or platform-support problem. A competing explanation is that the operator queried the wrong device, especially if a load balancer or inventory alias is involved. Resolve that by recording the connected hostname and software facts alongside the request. Then compare the operation name and required input elements with the device documentation for that release. Do not retry the same payload at higher frequency. A repeat can create noise without changing the device's interpretation. After correcting the request, use a read-only operation and retain both request and response with credentials removed. A successful transport exchange is evidence only that the service handled the HTTP transaction. It does not prove that the requested Junos operation succeeded.
+
+:::predict The team receives HTTP 200, but an XML response contains an RPC error saying a required interface name is missing; the submitted XML is well formed and the device hostname matches the ticket. Should the team treat this as transport success and mark the interface query complete?
+The operation is not complete. HTTP 200 and well-formed XML establish that a response arrived and can be parsed, while the RPC error establishes that Junos did not complete the requested operation. Add the required interface input, rerun the read-only request, and verify that the returned interface node matches the ticket.
+:::
+
+:::exam-lens Exam focus
 - Identify XML elements and nested relationships in a Junos API payload.
 - Distinguish XML syntax errors from invalid RPC input and returned RPC errors.
 - Explain how the REST API Explorer helps inspect input types and request or response data.
 - Recognize XML, plain text, and JSON as possible REST response representations.
+:::
 
 ## Summary
 

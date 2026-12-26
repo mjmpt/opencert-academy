@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A monitoring engineer writes an XPath query to read interface statuses from Junos XML. The report shows a down state for `ge-0/0/8`, but a direct device check shows that the interface is up. The response includes several repeated `physical-interface` elements, and the script selects the first status node in the document. You need to make the selection specific and verify that each value remains associated with the right interface.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,28 @@ When using a Table and View, keep the query definition and its consuming code in
 
 For troubleshooting, log the requested interface and number of matched parent elements. Avoid logging an entire configuration document if only one operational value is needed. A count of zero points toward missing data or selector mismatch; a count above one points toward a predicate that is too broad. This diagnostic is often enough to focus the investigation without exposing unrelated device information.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Selecting all `oper-status` nodes and assuming the first belongs to the target.
 - Flattening XML into independent lists and pairing values by position.
 - Ignoring namespaces when an XPath suddenly returns no nodes.
 - Treating an empty selection as a healthy state.
 - Changing the query based on a single response without checking the operation and platform.
+:::
 
-## Exam focus
+## Case evidence and diagnosis
 
+For a repeatable diagnosis, save a small response sample with the interface name, parent element, namespace declarations, and the query result count. A result count of zero is not enough to conclude that the interface is absent. First verify that the RPC returned the expected response family. Then inspect whether the interface name is an attribute, child element, or value in the particular response. Next check whether the query is evaluated against the document root or a subtree. A relative path can work in a test harness that starts at an interface node and fail in production code that starts at the document root. Namespace handling is another plausible cause: a path that matches unqualified names will not necessarily match elements in a default namespace. A competing explanation is stale or differently shaped device data. Resolve these possibilities by comparing the raw response from the same host and operation with a known-good fixture. Do not alter several predicates at once, because that removes the ability to identify which assumption was wrong. Once the selection is correct, test two interfaces with similar names so a prefix match cannot silently select both. Report the selected name together with status to preserve their relationship.
+
+:::predict A query for `ge-0/0/7` returns zero nodes, while the raw response from the same router visibly contains that interface under a namespaced `interface-information` element. Is the interface missing from the device?
+The evidence does not support that conclusion. The response contains the interface, so inspect the XPath namespace binding and its starting context. Bind the namespace used by the response or use the documented local-name approach where appropriate, then verify the result count and exact interface name against the raw response.
+:::
+
+:::exam-lens Exam focus
 - Describe XPath as a method for selecting XML nodes.
 - Use parent context and predicates to select one interface's data.
 - Recognize namespaces and response shape as causes of empty selections.
 - Explain when a reusable PyEZ Table or View can package data selection.
+:::
 
 ## Summary
 

@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A service operations group already uses an HTTP client for inventory reporting. It needs to query software version information from Junos devices without writing a full Python client. An engineer wants to enable the REST API on every router and send requests from the shared platform. Before rollout, the team must understand the interface, the request methods, the response data, and the security implications of adding a remote management service.
+:::
 
 ## What you need to know
 
@@ -72,20 +72,24 @@ REST access expands the device's management surface. Limit which systems can rea
 
 When generating cURL for a test, remove literal passwords before saving the command. Do not turn off certificate validation simply to silence a trust error. Fix the trust configuration or use an approved lab certificate. Keep test commands in a protected engineering environment, and rotate any credential that was accidentally placed in shell history or a shared terminal recording.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming REST is enabled by default on every device. Verify service configuration and reachability.
 - Treating HTTP 200 as proof the requested Junos operation succeeded. Inspect the response payload.
 - Using GET for an operation that needs a body or multiple RPCs. Follow the documented method behavior.
 - Reusing a copied cURL command with an embedded password or disabled certificate checks.
 - Treating REST as a lower-risk channel for a configuration change. Apply normal change review and verification.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify Junos REST API as an HTTP interface for RPC operations.
 - Distinguish GET and POST behavior, especially when request data or multiple RPCs are involved.
 - Describe the formats the REST API can return.
 - Explain how the REST API Explorer supports testing and generates equivalent cURL.
+:::
+
+:::predict The REST API Explorer returns HTTP success for a software-information request, but the response body contains an RPC error and no version field. Is the device inventory check successful?
+No. HTTP success confirms that the HTTP exchange completed, but the body reports that the Junos RPC failed. Record the transport and HTTP result separately from the RPC outcome, inspect the operation name and response details, then correct the request or account permission before accepting inventory data. A missing version field alone is not proof of a healthy device.
+:::
 
 ## Summary
 

@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional team has 60 Junos devices and needs a weekly report of model, software version, and interface inventory. The current process logs in manually and copies output into a spreadsheet. An engineer proposes a PyEZ script, but the service account has broad administrative rights and the script leaves sessions open after errors. You need to make the connection model, permissions, and cleanup behavior clear before the report becomes a scheduled job.
+:::
 
 ## What you need to know
 
@@ -82,20 +82,75 @@ If the connection is refused, check whether NETCONF over SSH is enabled before c
 
 Separate the automation host's identity from the Junos account used for the connection. The host may run as a service user with access to a credential broker. That service identity retrieves the secret, while a dedicated Junos user authenticates to each device. Rotate the device credential without changing the script. Restrict access to the report output, since inventory can reveal platform versions and internal naming even when it contains no passwords.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Installing Python on every router because the automation is written in Python. Remote PyEZ runs from the management host.
 - Assuming a reachable NETCONF port means the account can run every RPC. Junos permissions still apply.
 - Relying on an implicit runtime username in a service. Set the intended identity deliberately.
 - Opening sessions without closing them in failure paths. Use guaranteed cleanup.
 - Reporting a device with no response as healthy because it had a prior result. Label stale and unknown data.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify PyEZ as a Python library using NETCONF and Junos XML APIs.
 - Recognize that a managed device does not need Python installed for remote PyEZ.
 - Explain how Junos account class permissions constrain PyEZ operations.
 - Select reliable session cleanup and error handling for a fleet report.
+:::
+
+### Case review: resolve competing explanations
+
+The inventory session to dist-02 authenticates and retrieves facts, then receives an explicit permission denial for interface counters. A teammate proposes enabling NETCONF again because another device had connection-refused errors earlier that week. This event has different evidence: transport, service, and authentication succeeded. Confirm the account role and request only the approved operational read permission, or remove the counter query if it is outside scope. On dist-05 the connection is refused before authentication. Check management reachability, NETCONF service state, and session capacity through the approved administration path. Changing permissions there would not address the observed stage. Record stage, target, time, and sanitized response. Use a context manager or finally block to release every established session even when an RPC fails. A failed operation must not leave the next inventory task competing for an occupied session.
+
+:::predict A session authenticates and gets an explicit permission denial for an operational query. Which evidence should guide the next action?
+Treat it as authorization failure. Confirm the account role and request the narrow approved read permission. Do not change transport settings because session setup succeeded.
+:::
+
+```oca-lab
+{
+  "id": "devops-l-4.1-branch",
+  "type": "branch",
+  "title": "Session-stage triage",
+  "prompt": "Two devices report different PyEZ failures. Use the observed stage to choose a narrow next action.",
+  "start": "session",
+  "nodes": {
+    "session": {
+      "prompt": "dist-02 authenticated, then received a permission denial for interface counters. What is the next step?",
+      "choices": [
+        {
+          "label": "Grant broad configuration permissions and rerun all queries.",
+          "verdict": "avoid",
+          "outcome": "Permission scope remains unresolved",
+          "explain": "The session authenticated and the device returned an authorization response. Broad write access exceeds the need."
+        },
+        {
+          "label": "Confirm the account role and request only the approved operational read permission.",
+          "verdict": "best",
+          "outcome": "Authorization path identified",
+          "explain": "Authentication succeeded. A narrow role correction addresses the explicit denial.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "dist-05 refuses the connection before authentication. What should the operator check?",
+      "choices": [
+        {
+          "label": "Check management reachability, NETCONF service state, and session capacity through the approved path.",
+          "verdict": "best",
+          "outcome": "Transport checks selected",
+          "explain": "The failure precedes authentication, so inspect reachability and service availability."
+        },
+        {
+          "label": "Rotate the password because remote failures are credential problems.",
+          "verdict": "avoid",
+          "outcome": "Unrelated account change avoided",
+          "explain": "No authentication exchange occurred. Password rotation does not fit the evidence."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

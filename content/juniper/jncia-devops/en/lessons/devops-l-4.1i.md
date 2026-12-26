@@ -27,9 +27,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A nightly PyEZ job checks 100 Junos devices and updates a small configuration value where needed. Its report labels every failure as `login failed`. During one run, some devices reject the connection, one RPC returns an error, and another device rejects the candidate configuration because of a permission issue. The operations team cannot tell which group should investigate each failure. You need to classify exceptions by the stage and device result.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,24 @@ An operator should preserve enough context to reproduce an error without keeping
 
 Do not use `ignore_warning` as a general exception handler. Juniper provides it for specific methods and RPC invocations, but warning suppression should be tied to a known warning whose meaning the team has reviewed. Record that policy in code review. If a new warning appears, treat it as a new condition and inspect it before changing the allowlist. This keeps the job's success criteria honest.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Reporting every PyEZ exception as authentication failure. Classify the failing stage.
 - Suppressing all `RpcError` warnings. Ignore only known warnings that are safe for the operation.
 - Retrying a failed load or uncertain commit without inspecting state and exception details.
 - Logging raw exception objects that may contain credentials or request data.
 - Leaving the session open when an exception occurs. Use guaranteed cleanup.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish connection, RPC, configuration load, and commit exceptions.
 - Identify common reasons for a refused NETCONF connection.
 - Explain when `RpcError` can be raised and why warning suppression needs care.
 - Recognize that a timeout may leave the operation outcome uncertain.
+:::
+
+:::predict A scheduled job reports `ConnectError: connection refused` on one device, `RpcError` with a permission message on another, and a configuration load error before commit on a third. What should the operator classify first for each device?
+Classify the first as a connection or service-reachability failure, the second as an RPC response or authorization failure, and the third as a configuration load failure. The evidence places each failure at a different stage. Check NETCONF/service reachability for the refused connection, account rights and RPC details for the permission response, and the input format and candidate load diagnostics for the load failure. Do not label all three as login failures.
+:::
 
 ## Summary
 

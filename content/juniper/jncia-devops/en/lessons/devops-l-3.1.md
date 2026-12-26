@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A network team stores device inventory in a reviewed YAML file. A new job reads the file and applies a description to a named interface. One row contains a number where the job expects a string, and another omits the interface field. A careless script converts both values and starts connecting to devices. You must make the data format and validation rules explicit before any connection occurs.
+:::
 
 ## What you need to know
 
@@ -91,20 +91,28 @@ Review should include the rendered plan, not only the raw YAML or JSON. A plan t
 
 Generated outputs should also use a serializer. Manual string concatenation can produce invalid JSON when values contain quotes, newlines, or backslashes. A library handles escaping and encoding rules. After writing an output document, parse it again in a verification step or run it through the same schema check used by consumers. This catches serialization errors before another system consumes the file.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming valid YAML means a correct device change. Parsing and operational validation are separate steps.
 - Changing indentation while editing nested YAML. Review the parsed structure before running a job.
 - Treating numbers or booleans as strings without an explicit schema. Confirm types at the input boundary.
 - Building JSON by joining strings. Use a serializer so special characters remain valid.
 - Putting passwords into inventory because it is convenient. Keep credentials in an approved secret store.
+:::
 
-## Exam focus
+## Case evidence and diagnosis
 
+When YAML inventory and JSON API data meet, define the conversion boundary explicitly. Suppose the inventory names `edge-17` and stores a port identifier as text, while the API returns a JSON object with an integer field called `port`. A parser can accept both documents and still leave the application with values that have different types and meanings. Before combining them, map each source field to a canonical internal field, state whether conversion is permitted, and reject values that lose information. A competing explanation for a wrong target is a stale inventory entry rather than a type conversion defect. Resolve that by printing a proposed plan containing the source record, normalized target, and intended interface before opening a device session. Check the plan against the change ticket and approved device list. Syntax checks answer whether the documents parse. Schema checks answer whether required fields and types exist. Semantic checks answer whether the values make sense for this task and this device. These checks are complementary. YAML's readability does not make indentation harmless, and JSON's strict syntax does not establish correct scope. Use a schema specific to each producer, log validation failures with a field path, and keep the original input available for audit without including secrets. This makes a bad value traceable to its source rather than silently converting it into a plausible but unintended request.
+
+:::predict A YAML inventory contains `port: "007"`, while an API JSON response supplies `port: 7`; the change ticket identifies port `007` as a text-coded circuit field. Should the job normalize both values to integer 7 and continue?
+No. The ticket defines a text identifier whose leading zero is meaningful. Preserve the YAML value as text and reject or explicitly map the API field until its contract can carry the identifier without loss. Show the unresolved mapping in the rendered plan and hold the device operation.
+:::
+
+:::exam-lens Exam focus
 - Identify YAML and JSON as data serialization formats.
 - Compare YAML's human-editable structure with JSON's strict API-friendly syntax.
 - Separate parsing, schema validation, and semantic checks.
 - Recognize that a data format does not supply authorization or change safety.
+:::
 
 ## Summary
 

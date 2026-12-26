@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A provider is standardizing a description and protocol family on three Junos interfaces. An engineer has prepared the configuration as a text file and plans to load it through PyEZ. Before the operation reaches production, the team must decide how the data format will be identified, how candidate changes will be inspected, and how the job will avoid committing an unrelated change left by another workflow.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,28 @@ Configuration format can affect how the load operation interprets input. Juniper
 
 The operator should make the commit policy explicit. A read-only preparation job can generate and retain the diff without committing. A production workflow can separate plan and apply stages so an approver sees the exact target and candidate. The apply stage should consume the same input revision that was reviewed. If inputs or template variables change after approval, regenerate and review the plan before applying it.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming a file extension always identifies its format correctly. Confirm the format or set it explicitly.
 - Treating a successful load as a successful commit. Inspect the candidate and verify active state.
 - Assuming a narrow input file means a narrow candidate diff. Review the full candidate change.
 - Committing while an unexpected candidate or lock exists. Inspect session state first.
 - Treating an uncertain commit timeout as a definite failure. Read active state before retrying.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify data sources and formats accepted by the PyEZ Config utility.
 - Compare structured Tables and Views with broader Config utility loads.
 - Explain why the candidate diff is reviewed before a commit.
 - Distinguish load, commit, and post-change verification outcomes.
+:::
+
+### Case review: resolve competing explanations
+
+A reviewed file contains one interface statement for branch-02. The candidate diff also removes an unrelated routing policy. The load succeeded, so a teammate suggests committing and repairing the policy later. The complete candidate diff is the relevant evidence: it exceeds approved scope. Stop and identify the owner and origin of the pending policy change. Do not discard it without coordination because another approved session may have staged it. A competing explanation is that format selection caused the removal. Compare input bytes, selected format, candidate state before load, and the current diff. If the line existed before loading, resolve stale candidate state or lock with its owner. If it appeared after load, reproduce on a lab target using the same format and inspect parsing. Obtain a candidate containing only the approved change, review it, commit through the authorized process, then read back the active interface value. A successful load proves candidate preparation, not safe scope or correct active state.
+
+:::predict A one-line interface file loads, but the candidate diff removes an unrelated routing policy. Should the operator commit?
+No. Identify who owns the pending policy change and whether it predates the load. Coordinate cleanup or reload so the complete diff matches the approved request before commit.
+:::
 
 ## Summary
 
