@@ -31,9 +31,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer runs PostgreSQL on Cloud SQL. Its staging instance receives updates before production, but the team has no maintenance window and learned about a restart from an application alert. The database lead needs a schedule that supports testing while keeping the checkout service inside its recovery objective.
+:::
+
+:::predict A Cloud SQL maintenance event was canceled while an export operation was active. Which evidence should the operator check before attributing the incident to an engine upgrade?
+Compare the operation timeline, maintenance status, database version, and notification record. A canceled scheduled event is different from a completed upgrade regression. Confirm whether an instance operation overlapped the scheduled start, then schedule a reviewed retry and validate application behavior afterward.
+:::
 
 ## What you need to know
 
@@ -89,21 +93,68 @@ The application test should exercise both a short read and a write transaction. 
 
 Before a planned window, the on-call checklist checks for a backup, a pending export or other instance operation, adequate disk headroom, and current application health. After the event, it checks database connectivity, error rates, latency, and the maintenance operation result. If the event was canceled, the owner reschedules it and records the reason. The team closes the change only after its monitoring view shows normal service.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pcdb032-maintenance-review",
+  "type": "branch",
+  "title": "Resolve a canceled maintenance event",
+  "prompt": "An export overlapped the planned maintenance start. Review the event and set a safe retry.",
+  "start": "operation",
+  "nodes": {
+    "operation": {
+      "prompt": "Which evidence should be checked first?",
+      "choices": [
+        {
+          "label": "Retry immediately without checking status.",
+          "verdict": "avoid",
+          "outcome": "An immediate retry may collide with the active maintenance or repeat an operation whose state is not known.",
+          "explain": "The overlap is the evidence to investigate first; confirm completion and notification status before scheduling another run."
+        },
+        {
+          "label": "Compare the operation timeline, maintenance status, database version, and notification record.",
+          "verdict": "best",
+          "outcome": "The timeline can show whether the export overlapped the maintenance window and whether the operation completed or was deferred.",
+          "explain": "Compare event timing with maintenance status and the recorded version so the retry is based on the actual state, not the alert alone.",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "Then validate the new window.",
+      "choices": [
+        {
+          "label": "After the window, check the version and run an application read and write as the service role.",
+          "verdict": "best",
+          "outcome": "A read and write as the service role checks the relevant application path after the window, while the version check records the resulting state.",
+          "explain": "These checks validate both the maintenance result and user-facing behavior before closure."
+        },
+        {
+          "label": "Close the ticket when the console says available.",
+          "verdict": "avoid",
+          "outcome": "The console availability indicator does not prove that the application can use the database after maintenance.",
+          "explain": "The ticket remains open until the service-role application path is exercised."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating a one-hour window as a one-hour outage.** The setting identifies a scheduling window. Measure actual impact and prepare for connection loss.
 - **Using a deny period as a patch strategy.** A freeze delays work. Assign an owner and a date to resume the rollout.
 - **Assuming staging gets updated first by default.** Choose rollout timing deliberately and verify the scheduled events.
 - **Ignoring project time zone.** Convert the configured window to the service team's calendar before approving it.
 - **Retrying every write blindly.** A timed-out request might already have committed. Make retries safe against duplicates.
 - **Scheduling an export during maintenance.** Conflicting instance operations can cancel maintenance. Coordinate both workflows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish managed maintenance scheduling from a customer-initiated engine upgrade.
 - Choose a window, rollout timing, or deny period that meets a stated business constraint.
 - Identify why notification, application retry behavior, and post-event monitoring are needed.
 - Recognize that a maintenance schedule does not guarantee an event completes as planned.
+:::
 
 ## Summary
 

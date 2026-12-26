@@ -1,14 +1,39 @@
 ---
-exam: gcp-pcdb
-lang: ja
 id: pcdb-l-019
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+lang: ja
 title: IAMデータベース認証を安全に有効にする
 summary: Cloud SQL IAMログインを構成し、IAMプリンシパルがどのようにデータベースユーザーになるかを追跡します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/iam-authentication
+  title: IAM authentication for Cloud SQL for PostgreSQL
+  checked: '2026-12-13'
+  expect:
+  - uses IAM to authenticate a user by using an access token
+  - SSL required
+- url: https://docs.cloud.google.com/sql/docs/postgres/connect-auth-proxy
+  title: Connect using the Cloud SQL Auth Proxy
+  checked: '2026-12-13'
+  expect:
+  - the Cloud SQL Client role
+  - Wraps the connection in a SSL/TLS layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療分析チームは、デプロイ用シークレットに保存していたデータベースパスワードを、Cloud SQL for PostgreSQLインスタンスのIAMデータベース認証に置き換えています。最初のテストはエンジニアのノートパソコンから成功しますが、本番ワークロードからは失敗します。プラットフォームの管理者は、ID、機能の有効化、通信経路、ユーザー登録、SQL権限を考慮した、再現可能な設定を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -75,7 +100,57 @@ gcloud projects get-iam-policy health-prod \
 | クエリの認可 | SQL権限が必要な操作だけに一致している |
 | 通信経路 | プロキシ、コネクタ、または直接接続するクライアントがTLS要件を満たしている |
 
-## よくある落とし穴
+:::predict エンジニアはプロキシ経由で IAM トークンを使って PostgreSQL に認証できますが、本番サービスはデータベースログインを拒否されます。ランタイムのプリンシパルはエンジニアと異なり、Cloud SQL Client を持っています。管理者は次に何を確認すべきですか？
+本番サービスのサービスアカウントに IAM データベースログイン権限があること、IAM 認証が有効であること、正しいプリンシパルが PostgreSQL データベースユーザーとして登録されていることを確認します。Cloud SQL Client は接続確立の権限であり、IAM データベースログイン権限ではありません。ログイン後に SQL 権限を別途確認し、必要な暗号化通信を維持してください。
+:::
+
+```oca-lab
+{
+  "id": "pcdb-019-iam-login",
+  "type": "branch",
+  "title": "IAM データベース ログインを追跡する",
+  "start": "pcdb019-a",
+  "nodes": {
+    "pcdb019-a": {
+      "prompt": "プロキシは TLS で PostgreSQL に接続します。本番環境のログインは拒否されますが、エンジニアのログインは成功します。サービスアカウントには Cloud SQL Client があります。次に何を確認しますか？",
+      "choices": [
+        {
+          "label": "Instance User 権限と、本番サービスアカウントのデータベース ユーザー登録を確認する",
+          "verdict": "best",
+          "outcome": "プロキシは TLS で PostgreSQL に接続します。本番環境のログインは拒否されますが、エンジニアのログインは成功します。サービスアカウントには Cloud SQL Client があります。次に何を確認しますか？: 選択した診断内容と証拠を変更記録またはインシデント記録に残してください。",
+          "explain": "エンジニアとワークロードではプリンシパルが異なります。接続権限は IAM データベース ログイン権限を付与しません。ログイン認可と、エンジン固有のユーザー登録を確認します。",
+          "next": "pcdb019-b"
+        },
+        {
+          "label": "サービスアカウントに広範な SELECT 権限を付与する",
+          "verdict": "avoid",
+          "outcome": "プロキシは TLS で PostgreSQL に接続します。本番環境のログインは拒否されますが、エンジニアのログインは成功します。サービスアカウントには Cloud SQL Client があります。次に何を確認しますか？: 選択した診断内容と証拠を変更記録またはインシデント記録に残してください。",
+          "explain": "SQL オブジェクト権限が評価される前のログイン段階でエラーが発生しています。まずサービス ID とログイン設定を確認します。"
+        }
+      ]
+    },
+    "pcdb019-b": {
+      "prompt": "IAM ログインは成功しましたが、クエリが拒否されます",
+      "choices": [
+        {
+          "label": "登録済みのサービス データベース ID に対する PostgreSQL 権限付与を調べる",
+          "verdict": "best",
+          "outcome": "IAM ログインは成功しましたが、クエリが拒否されます: 選択した診断内容と証拠を変更記録またはインシデント記録に残してください。",
+          "explain": "ログイン成功は ID 認証が完了したことを示します。クエリ拒否はエンジンの認可問題なので、必要なデータベース、スキーマ、オブジェクト権限だけを付与します。"
+        },
+        {
+          "label": "プロジェクト スコープで Cloud SQL Client を再度付与する",
+          "verdict": "avoid",
+          "outcome": "IAM ログインは成功しましたが、クエリが拒否されます: 選択した診断内容と証拠を変更記録またはインシデント記録に残してください。",
+          "explain": "接続はすでに成功しています。プロジェクト全体の接続権限で PostgreSQL オブジェクトへのアクセス権は付与されません。データベース認可の層で修正します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 
 - **トークンをSQL権限とみなす。** トークンはIDを証明しますが、操作を制御するのは引き続きデータベース権限です。
 - **Cloud SQL Clientだけを付与する。** 接続権限だけでは、IAMデータベースログインは自動的に許可されません。
@@ -83,13 +158,14 @@ gcloud projects get-iam-policy health-prod \
 - **ノートパソコンの認証情報でテストする。** 本番サービスのサービスアカウントには別のポリシーが適用され、アクセスが異なる場合があります。
 - **認証のデバッグのためにTLSを無効にする。** IAMデータベース認証では暗号化通信が必要です。サポートされるコネクタの設定を確認してください。
 - **グループからの削除ですべてのアクセス経路が失効すると考える。** 個別の権限付与や他のグループへの所属も確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Cloud SQL接続IAMとIAMデータベースログインの違いを説明する。
 - ワークロードのサービスアカウントからトークン認証を経てSQL認可に至るまでのIDの流れを追跡する。
 - 管理上のニーズに応じて、組み込み認証、個別IAM認証、またはグループ認証を選択する。
 - ログインの失敗とクエリの失敗を、適切なレイヤーで診断する。
+:::
 
 ## まとめ
 

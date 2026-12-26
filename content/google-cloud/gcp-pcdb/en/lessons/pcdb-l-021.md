@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer receives a ticket that checkout responses became slow after a catalog release. The database team has CPU charts, but no shared baseline for latency, throughput, connections, or query behavior. The team needs a monitoring view that separates a database capacity problem from an application regression and gives the on-call engineer enough context to act.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,26 @@ If the p99 rise disappears when the new query is routed away, the query is a str
 | Logs | Engine events, errors, restarts, and connection failures | Confirm a specific event or failure mode |
 | Application traces | Request path and time spent across components | Separate database time from upstream or downstream delay |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating average latency as the complete user experience. Inspect a tail percentile when slow requests are the complaint.
 - Adding CPU alerts without examining workload context. A brief planned batch can be noisy without harming service.
 - Comparing different filters or time zones. Keep project, resource, and time boundaries explicit.
 - Assuming missing metric points mean zero usage. Check logs, agent health, resource pressure, and network delivery.
 - Resizing before checking query shape and connection behavior. More capacity can mask an avoidable regression.
 - Treating a simultaneous deployment as proof of causation. Validate with plans, traces, or controlled change evidence.
+:::
 
-## Exam focus
+:::predict Checkout p99 latency doubled after a catalog release. CPU rose from 38% to 44%, successful transaction throughput stayed level, and the same query fingerprint now accounts for a larger share of total database time. Which evidence should the on-call engineer inspect first, and why?
+Inspect the query fingerprint and its application context over the incident window, then compare its plan and call volume with the healthy baseline. The small CPU change does not establish a capacity shortage. A changed query path can increase database work while aggregate utilization remains moderate. Correlate the query evidence with checkout latency and the release boundary before considering instance resizing.
+:::
 
+:::exam-lens Exam focus
 - Select signals that measure both user impact and resource pressure.
 - Use percentiles and workload breakdowns to investigate tail latency.
 - Distinguish instance-level observability from query-level diagnostics.
 - Correlate metrics with logs, application traces, and change events.
 - Treat telemetry gaps as an investigation problem rather than a healthy reading.
+:::
 
 ## Summary
 

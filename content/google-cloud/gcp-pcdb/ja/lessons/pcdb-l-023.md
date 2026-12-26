@@ -1,14 +1,38 @@
 ---
-exam: gcp-pcdb
-lang: ja
 id: pcdb-l-023
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.2
+lang: ja
 title: 遅いデータベース処理をクエリの発生元まで追跡する
 summary: Query Insights とアプリケーションのコンテキストを使い、集約レイテンシから検証可能なクエリ診断へ進みます。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/using-query-insights
+  title: Use Query Insights to improve query performance
+  checked: '2026-12-13'
+  expect:
+  - detect, diagnose, and prevent query performance problems
+  - trace the source of a problematic query across the application stack
+- url: https://docs.cloud.google.com/sql/docs/postgres/observability
+  title: About database observability for Cloud SQL for PostgreSQL
+  checked: '2026-12-13'
+  expect:
+  - Built-in, visual query plans assist you in troubleshooting issues
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるサブスクリプション企業から、請求書ページの読み込みに6秒かかるという報告がありました。しかし、Cloud SQL インスタンスの平均 CPU 使用率とストレージ使用量は正常です。アプリケーションチームは最近、新しい ORM クエリパスを導入しました。データベース運用チームは、遅いリクエストの原因が特定のクエリ形状、特定の呼び出し元、またはインスタンス全体の状態のどれにあるのかを切り分ける必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -74,22 +98,26 @@ Validation: candidate query tested against representative staging data
 | アプリケーショントレース | サービス間でリクエスト時間がどこに蓄積しているか？ | 有用な計装とトレースの網羅性が必要 |
 | エンジンログ | エラー、再起動、エンジンイベントが発生したか？ | ログだけでは通常のレイテンシを説明できない場合がある |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 平均クエリレイテンシだけで順位付けする。呼び出しごとの遅延に、実行回数と全体への寄与度を組み合わせます。
 - クエリプランだけで障害の原因が証明できると思い込む。ワークロード、ログ、アプリケーショントレースと関連付けます。
 - 一意のリクエスト値をグループ化タグとして使う。カーディナリティの高いラベルはダッシュボードを使いにくくします。
 - CPU 使用率が中程度だからと、接続やロックの圧力を無視する。他のリソースが飽和することもあります。
 - 書き込みへの影響とデプロイ制御を検証せず、インシデント中にインデックスを直接変更する。
 - レコメンダーを自動修復として扱う。提案の前提をサービス要件と照らし合わせて確認します。
+:::
 
-## 試験のポイント
+:::predict ORM のリリース後、請求ページのレイテンシが 6 秒に達しました。インスタンス平均 CPU とストレージはベースライン付近ですが、タグ付けされた 1 つのクエリ経路で実行回数と合計時間が急増しています。先にインスタンスをサイズ変更すべきですか、それともその経路を追跡すべきですか。判断を裏付ける証拠も述べてください。
+まずタグ付けされた経路を追跡します。広域のインスタンス指標が安定している一方、実行回数とクエリ合計時間の増加がリリースおよび影響を受けたユーザー経路と一致しています。正規化されたステートメント、プラン、呼び出し元のコンテキストを調べ、代表的なデータで修正をテストします。クエリの動作を理解した後も測定値が容量制約を示す場合に限り、サイズ変更を検討します。
+:::
 
+:::exam-lens 試験のポイント
 - Query Insights を使い、集約されたインスタンス指標にとどまらず、クエリレベルで検出と診断を行う。
 - 計装がある場合は、クエリアクティビティをアプリケーションのルート、コードパス、トレースに結び付ける。
 - 実行ごとのレイテンシを、実行回数や全体への寄与度と比較する。
 - プランをインスタンス指標、ログ、トレースと組み合わせ、競合する原因を検証する。
 - 診断の証拠と、レビューを経た修復プロセスを分ける。
+:::
 
 ## まとめ
 

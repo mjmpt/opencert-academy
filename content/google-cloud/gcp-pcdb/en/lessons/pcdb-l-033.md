@@ -30,9 +30,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team exports a Cloud SQL reporting database every night for a downstream warehouse. A recent maintenance event was canceled because an export was still running. The database administrator needs an automated process that creates a usable artifact, verifies it, and does not leave maintenance silently postponed.
+:::
+
+:::predict A Cloud SQL export reports success, but the expected object is missing from the review folder. What should the operator verify before rerunning the export?
+Check the operation record, destination URI, object path and generation, and intended service account permissions. Confirm whether the artifact was written to another location and can be read by the reviewer. Rerun only after resolving destination or access evidence to avoid duplicate work and database load.
+:::
 
 ## What you need to know
 
@@ -87,21 +91,21 @@ Once each month, the team imports a selected export into an isolated test instan
 
 Before a planned maintenance date, automation checks pending exports and active instance operations. It can move a routine export to another slot, but it should not silently defer maintenance indefinitely. The maintenance owner receives both the conflict and proposed next run. After an export failure, the team verifies whether maintenance was canceled and checks the updated schedule. This closes the loop between two independent managed operations.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Calling an export a backup.** Select the recovery feature based on recovery objectives and test the actual restore path.
 - **Starting a job and immediately continuing.** Wait for terminal operation status and validate the resulting object.
 - **Using a broad bucket role.** Grant only the required identities access to the target bucket and object path.
 - **Exporting during maintenance without coordination.** An active operation can cause the maintenance event to be canceled.
 - **Accepting any nonempty file.** Verify expected scope, freshness, and restore behavior, not only object existence.
 - **Scheduling by guessed duration.** Measure real runs and alert when a job exceeds its normal range.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match an export method and format to the purpose of the data copy.
 - Identify operation status, destination access, and artifact validation as separate controls.
 - Explain why an export workflow must coordinate with managed maintenance.
 - Distinguish a logical export from managed backup and point-in-time recovery.
+:::
 
 ## Summary
 

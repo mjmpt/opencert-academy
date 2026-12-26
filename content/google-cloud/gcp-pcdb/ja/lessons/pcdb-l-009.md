@@ -1,14 +1,37 @@
 ---
-exam: gcp-pcdb
-lang: ja
 id: pcdb-l-009
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.3
+lang: ja
 title: Cloud SQL の接続経路を選択する
 summary: 直接 IP 接続、Cloud SQL Auth Proxy、コネクタを、アプリケーション層のネットワーク要件と ID 要件に照らして比較します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/connect-overview
+  title: Connect to Cloud SQL from external applications (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cloud SQL Auth Proxy
+- url: https://docs.cloud.google.com/sql/docs/mysql/sql-proxy
+  title: About the Cloud SQL Auth Proxy (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - does not provide a new connectivity path
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売企業が、レポートサービスをデータセンターから Compute Engine に移行します。このサービスは Cloud SQL for MySQL インスタンスに接続する必要があり、セキュリティレビューでは、ネットワーク到達性とデータベース認可をどのように制御するかが問われています。チームは、トポロジに合った接続経路を選び、通信の保護とユーザー権限を混同しないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -66,20 +89,71 @@ Google Cloud 外でホストされるサービスの場合、設計レビュー�
 
 チームは、どの情報を安全にログへ記録できるかも決める必要があります。接続エラーとインスタンス識別子は、運用担当者が失敗した経路を特定するのに役立ちます。パスワード、アクセストークン、完全な接続文字列はアクセス権を与える可能性があるため、通常のログやチケットに含めないでください。インシデント時にデバッグ ログを有効にする前に内容を確認し、診断後は通常のレベルに戻します。監査記録とアプリケーション ログが答える問いは異なります。前者はデータベースまたは管理操作を特定し、後者はリクエストとアプリケーション操作を関連付けるのに役立ちます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **プロキシをネットワーク トンネルとして扱う。** クライアントからインスタンスへのサポート対象の経路があることを確認してください。
 - **IAM をデータベース ロールとして扱う。** 接続権限と SQL 権限は、それぞれのシステムで付与してください。
 - **プライベート IP ならアクセス制御の作業が不要だと考える。** ルートだけでなく、ID とデータベース権限も制限してください。
 - **利便性のために広い送信元範囲でパブリック IP を使う。** 承認済みの送信元を限定し、例外を記録してください。
 - **サービス構成にデータベースのパスワードを共有する。** 管理されたシークレットの配布とローテーション方法を使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ネットワーク到達性、接続認証、データベース認可を区別する。
 - クライアント環境と運用要件に基づいて、プロキシ、コネクタ、直接接続を選ぶ。
 - プロキシは不足しているネットワーク接続を作らないと理解する。
 - パブリック IP とプライベート IP の設計で必要な追加制御を特定する。
+:::
+
+:::predict Compute Engine のレポートサービスが Cloud SQL へのアクセスを必要としています。VM はサービスアカウントを使用しますが、インスタンスへの経路とデータベースユーザーは別々に設定されています。プロキシを選ぶ前に何を確認すべきですか。
+インスタンスへのサポート対象ネットワーク経路を確認し、VM の ID に必要最小限の Cloud SQL IAM 権限を付与します。データベース認証情報と SQL 権限も別途検証します。プロキシは不足している経路を作らず、データベース認可の代わりにもなりません。
+:::
+
+```oca-lab
+{
+  "id": "pcdb-connection-path",
+  "type": "branch",
+  "title": "接続を選択する: Cloud SQL",
+  "prompt": "Compute Engine のサービスが Cloud SQL を必要としています。ネットワーク制御と ID 制御は別々です。",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "プロキシを有効にする前に何を検証すべきですか。",
+      "choices": [
+        {
+          "label": "プロキシが任意のプライベートインスタンスへの経路を作るとみなす。",
+          "verdict": "avoid",
+          "outcome": "プライベート経路の問題が残ります。",
+          "explain": "プロキシは不足しているネットワーク接続を作りません。"
+        },
+        {
+          "label": "サポート対象の経路と、VM の ID に必要な Cloud SQL 接続権限があることを検証する。",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "ネットワーク経路と接続に使うIDの両方を確認できます。",
+          "explain": "プロキシにはネットワーク到達性と認可されたワークロード ID が必要です。"
+        }
+      ]
+    },
+    "action": {
+      "prompt": "プロキシは接続できますが、SQL クエリが拒否されました。チームは何を調べるべきですか。",
+      "choices": [
+        {
+          "label": "SQL 権限を直すために、プロキシの IAM 権限を広げる。",
+          "verdict": "avoid",
+          "outcome": "プロキシの権限を追加してもSQL操作は許可されません。",
+          "explain": "IAM の接続権限では SQL 権限は付与されません。"
+        },
+        {
+          "label": "プロキシの IAM とは別に、アプリケーションのデータベースユーザーと SQL 権限を確認する。",
+          "verdict": "best",
+          "outcome": "実際のデータベースユーザーのSQL権限を確認できます。",
+          "explain": "接続権限とデータベース認可は異なる層を制御します。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A payroll provider runs a Cloud SQL for PostgreSQL instance in one zone. A service review finds that a zonal outage would require a manual restore, while the application team expects database service to resume without changing its configured endpoint. The platform owner must select an availability design and document what failure it covers.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,24 @@ A useful review table for the change request is:
 
 The owner should also confirm that the maintenance plan and backup schedule remain appropriate after enabling HA. Availability configuration affects the failure model, but it does not remove the need to test application behavior or restore procedures. Record test evidence with the change so the next operator knows which assumptions were validated.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a standby as a backup.** Replication preserves current database changes, including harmful ones. Keep independent backup and PITR procedures.
 - **Assuming the standby serves reads.** HA protects availability. Select a read replica or another read scaling approach when the workload needs more read capacity.
 - **Promising regional recovery from same-region HA.** A zonal standby does not cover loss of the whole region. Write a separate regional DR plan.
 - **Assuming sessions survive failover.** Clients must reconnect, handle transient errors, and account for transactions with uncertain outcomes.
 - **Using HA without a target.** Choose the configuration from stated RTO, recovery point, and failure-domain requirements, not from a generic preference for redundancy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish zonal standalone recovery from regional HA failover.
 - Match HA to a zone failure requirement and identify what it does not cover.
 - Separate availability failover from backup and point-in-time recovery.
 - Include application reconnection behavior in a practical availability design.
+:::
+
+:::predict The payroll Cloud SQL instance is zonal, and the recovery plan requires manual restore after a zone outage. The service objective allows only a short reconnect window. Which availability design fits the evidence?
+Use regional high availability for zonal failover, then verify reconnect behavior against the objective. Keep backups for data recovery and a separate plan for region-level failure.
+:::
 
 ## Summary
 

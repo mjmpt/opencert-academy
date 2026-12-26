@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public-sector permit portal expects a threefold traffic increase when a new application period opens. A previous load test used synthetic records and one request type, so it did not reproduce the mix of searches, submissions, and status checks seen in production. The service owner needs evidence that the planned database configuration meets the agreed response targets and that operators can detect a capacity shortfall.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,71 @@ Keep the load script version, generated data recipe, and metric links with the t
 | Short burst test | Finds immediate bottlenecks | May miss sustained queues or delayed effects |
 | Production observation | Shows real behavior | Cannot safely test every high-demand scenario |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Testing only one query.** Replay a representative mix with realistic key distribution.
 - **Using a tiny dataset.** Match current and forecast data scale closely enough to expose growth effects.
 - **Setting success criteria after the run.** Agree on thresholds before measuring.
 - **Trusting a single dashboard.** Correlate application outcomes with database and workload evidence.
 - **Assuming autoscaling is immediate.** Measure response time and provide a safe operating margin.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select representative test inputs for workload, data, concurrency, and burst behavior.
 - Define measurable performance and reliability criteria before testing.
 - Correlate user outcomes with database resource signals.
 - Explain what a test proves, its limits, and how monitoring closes the gap.
+:::
+
+:::predict The permit portal test used synthetic records and one request type, but production combines searches, submissions, and status checks during a threefold traffic spike. Is the current test enough to approve capacity?
+No. Run a controlled test with representative data size, query mix, key distribution, concurrency, and peak burst. Compare results with predeclared latency and error targets, and retain the run record.
+:::
+
+```oca-lab
+{
+  "id": "pcdb-capacity-test",
+  "type": "branch",
+  "title": "Validate capacity: representative test",
+  "prompt": "A permit portal test omitted production query mix and data size.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "What test should run before approval?",
+      "choices": [
+        {
+          "label": "Approve based on request count alone.",
+          "verdict": "avoid",
+          "outcome": "A request count can hide slow query groups.",
+          "explain": "Request volume without workload shape can mislead."
+        },
+        {
+          "label": "Test representative data, query families, key distribution, concurrency, and peak against agreed targets.",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "The test includes the distribution of work across keys.",
+          "explain": "The test can reveal workload limits a single request type misses."
+        }
+      ]
+    },
+    "action": {
+      "prompt": "Latency breaches occur only during the submission burst. What next?",
+      "choices": [
+        {
+          "label": "Increase compute and declare success without rerunning.",
+          "verdict": "avoid",
+          "outcome": "The original latency problem remains untested.",
+          "explain": "There is no measured outcome without a repeat test."
+        },
+        {
+          "label": "Correlate latency with database and application signals, adjust the demonstrated bottleneck, and rerun the same test.",
+          "verdict": "best",
+          "outcome": "A repeat run can measure the effect of the change.",
+          "explain": "A controlled repeat measures whether the change meets its target."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

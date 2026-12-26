@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurance platform receives a Cloud SQL maintenance notice during its month-end close period. The instance is highly available, but a database restart can still interrupt connections and fail in-flight work. The operations lead needs a maintenance plan that keeps security updates current while protecting the close window and meeting the application's recovery objective.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,25 @@ For an Enterprise Plus primary instance, the team may test near-zero downtime ma
 
 Scheduling is a tradeoff between operational predictability and timely patching. The owner should not repeatedly postpone maintenance without reviewing the security and support implications. A short deny period around a known business event can be reasonable, followed by a confirmed maintenance window. The change calendar, database maintenance settings, and application release calendar should agree, and the owner should revisit them when the workload's critical periods change.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the window prevents urgent updates.** Time-sensitive maintenance can occur outside settings. Keep the application resilient to transient errors.
 - **Treating near-zero downtime as universal.** It applies to documented eligible planned operations and editions, not every restart or upgrade.
 - **Relying on HA to preserve client sessions.** Clients still reconnect and must handle interrupted transactions.
 - **Deferring staging until after production.** Use an earlier staging rollout to find engine or connection behavior problems.
 - **Retrying every failed write automatically.** Confirm idempotency or transaction outcome to avoid duplicate business actions.
 - **Ignoring maintenance notifications.** Opt in and verify the team can see the event through project notifications or the console.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how maintenance settings reduce planned disruption without eliminating updates.
 - Distinguish qualifying near-zero downtime from standard downtime operations.
 - Include application retries, connection pools, and transaction safety in an availability plan.
 - Use staging and maintenance evidence to validate the operational schedule.
+:::
+
+:::predict Cloud SQL maintenance is scheduled during month-end close. The instance is highly available, but a restart can interrupt sessions and urgent maintenance may bypass the preferred window. What should the operator plan?
+Record the business window, maintenance settings, application reconnect behavior, and escalation path. Test the applicable maintenance behavior and verify service health after the change while keeping urgent maintenance risk in scope.
+:::
 
 ## Summary
 

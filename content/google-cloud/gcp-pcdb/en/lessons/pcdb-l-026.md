@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription company deploys a billing change at 14:00 UTC. At 14:18, support reports that invoices created since the rollout have incorrect tax categories. The database is still online, so the incident commander wants a clean copy from before the deployment while preserving the current instance for investigation. The database engineer must choose a recovery time and plan how to validate and promote the recovered data.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,26 @@ Validation begins with database-level checks: confirm schema version, row counts
 
 Cutover is a separate change. The team updates the connection target using its normal configuration process, checks permissions and network reachability, and monitors error rates and write behavior. If validation fails, traffic remains on the original instance while the team chooses another recovery point or repair path. After service is stable, the ticket records the timestamp, operation, validation results, records reconciled, and disposition of the original instance.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Choosing the alert time as the recovery point.** Find the first bad write and select a timestamp before it.
 - **Assuming PITR rewinds the source.** PITR creates a new instance, so plan target validation and traffic cutover.
 - **Ignoring the actual recovery window.** Confirm the earliest and latest available times before committing to a target.
 - **Assuming binary logs alone are enough.** Confirm the required backup and continuous logs are available for the interval.
 - **Replacing the source during investigation.** Preserve evidence and validate an isolated recovery target first.
 - **Treating a consistent restore as a business reconciliation.** Identify valid post-restore transactions and replay them through an approved process.
+:::
 
-## Exam focus
+:::predict A billing deployment began at 14:00 UTC. Audit evidence identifies the first incorrect transaction at 14:07, while support opened the incident at 14:18. The primary must remain available for investigation. Which recovery point should the engineer target, and what should happen before application traffic moves?
+Choose a timestamp immediately before the first incorrect transaction, 14:07 UTC, within the available PITR window. Restore to a new instance, preserve the original, then validate records and dependencies such as access, network connectivity, and application configuration before promotion. The alert time is too late because bad writes already occurred. PITR does not roll the existing primary backward in place.
+:::
 
+:::exam-lens Exam focus
 - Determine when PITR is a better fit than restoring a scheduled backup.
 - Recognize the backup and log prerequisites for timestamp-based recovery.
 - Explain why the recovery timestamp must be inside the available window.
 - Identify the new-instance behavior of PITR and the need for application cutover.
 - Include business validation and transaction reconciliation in the recovery plan.
+:::
 
 ## Summary
 

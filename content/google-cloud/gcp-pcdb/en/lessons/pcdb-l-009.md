@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company moves a reporting service from a data center to Compute Engine. The service must reach a Cloud SQL for MySQL instance, and the security review asks how network reachability and database authorization will be controlled. The team must choose a connection path that fits its topology without confusing transport protection with user permissions.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,71 @@ Assign ownership for the proxy process or connector library. The service team sh
 
 The team should also decide what information is safe to log. Connection errors and instance identifiers help operators find a failed path. Passwords, access tokens, and full connection strings can grant access and should not appear in ordinary logs or tickets. Review debug logging before enabling it during an incident, then return it to the normal level after diagnosis. Audit records and application logs answer different questions: one identifies database or administrative activity, while the other helps link a request to an application operation.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a proxy as a network tunnel.** Verify that the client has a supported path to the instance.
 - **Treating IAM as a database role.** Grant connection permissions and SQL privileges in their respective systems.
 - **Assuming private IP removes access control work.** Restrict identities and database grants as well as routes.
 - **Using public IP with a broad source range for convenience.** Limit authorized sources and document exceptions.
 - **Sharing a database password in service configuration.** Use a controlled secret delivery and rotation method.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Separate network reachability, connection authentication, and database authorization.
 - Select a proxy, connector, or direct connection based on client environment and operations.
 - Recognize that a proxy does not create missing network connectivity.
 - Identify the additional controls needed for public and private IP designs.
+:::
+
+:::predict A Compute Engine reporting service needs Cloud SQL access. Its VM uses a service account, but the instance route and database user are configured separately. What should the review verify before selecting the proxy?
+Confirm a supported network path to the instance, grant only the needed Cloud SQL IAM permission to the VM identity, and separately verify database credentials and SQL grants. The proxy does not create a missing route or replace database authorization.
+:::
+
+```oca-lab
+{
+  "id": "pcdb-connection-path",
+  "type": "branch",
+  "title": "Choose connectivity: Cloud SQL",
+  "prompt": "A Compute Engine service needs Cloud SQL access. Network and identity controls are separate.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "What must be verified before enabling the proxy?",
+      "choices": [
+        {
+          "label": "Assume the proxy creates a route to any private instance.",
+          "verdict": "avoid",
+          "outcome": "A missing private route remains unresolved.",
+          "explain": "A proxy does not create missing network connectivity."
+        },
+        {
+          "label": "Verify a supported route and the VM identity’s needed Cloud SQL connection permission.",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "The review covers both the network path and connection identity.",
+          "explain": "The proxy needs network reachability and authorized workload identity."
+        }
+      ]
+    },
+    "action": {
+      "prompt": "The proxy connects, but the SQL query is denied. What should the team inspect?",
+      "choices": [
+        {
+          "label": "Grant broader proxy IAM permissions to fix SQL grants.",
+          "verdict": "avoid",
+          "outcome": "Additional proxy permissions do not authorize a SQL operation.",
+          "explain": "IAM connection permission does not grant SQL privileges."
+        },
+        {
+          "label": "Check the application database user and SQL grants separately from proxy IAM.",
+          "verdict": "best",
+          "outcome": "SQL privileges can be checked for the actual database user.",
+          "explain": "Connection permission and database authorization govern different layers."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

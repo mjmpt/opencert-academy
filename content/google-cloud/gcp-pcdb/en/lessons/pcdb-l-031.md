@@ -30,9 +30,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel service runs Bigtable in one region and plans to serve travelers from another region. The product team expects lower read latency and wants service continuity during a zone outage. A proposed change adds a second cluster with the same node count as the first. The database engineer must explain what replication improves, what it costs, and why write throughput may not rise.
+:::
+
+:::predict A second Bigtable cluster improves local reads, but write throughput has not increased and replication delay rises during peak writes. What should the engineer conclude?
+A replica can provide another serving location, but it adds replication work and does not by itself raise aggregate write capacity. Compare per-cluster load, routing, and replication delay under representative peak traffic. Keep the write-capacity claim separate from the local-read benefit.
+:::
 
 ## What you need to know
 
@@ -86,20 +90,20 @@ Exit signal: latency, errors, replication behavior, and total provisioned cost
 
 This review treats replication as a data placement and routing choice with capacity consequences. It does not confuse redundancy with extra write throughput. The topology is accepted only after the application behavior, per-cluster capacity, and operational cost have been tested against the stated service needs.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Adding a cluster to double writes.** Replication requires each cluster to process changes and does not increase write throughput by itself.
 - **Assuming remote replicas are immediately current.** Multi-cluster routing uses eventual consistency; make freshness requirements explicit.
 - **Sizing only the original cluster.** Each cluster performs replication work and can need additional nodes.
 - **Copying scaling settings without checking workload differences.** Configure each cluster based on its own traffic and objectives.
 - **Ignoring routing policy.** Application profiles determine where requests run and therefore affect latency and consistency behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish adding nodes for capacity from adding clusters for placement and resilience.
 - Explain the write-throughput cost of replication and its impact on cluster resources.
 - Select routing based on locality, workload separation, and freshness needs.
 - Include each cluster's capacity and cost in a replication decision.
+:::
 
 ## Summary
 

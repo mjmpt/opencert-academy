@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A claims processing service on Cloud Run times out when connecting to a Cloud SQL for PostgreSQL instance after a network change. The service account already has database read privileges, but the team has not checked whether it can establish the managed connection. The incident lead asks for a troubleshooting sequence that distinguishes routing, Cloud SQL connection permission, and database authorization.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,71 @@ Change one control at a time. If Cloud SQL Client is missing, add the narrow bin
 | Login rejected for IAM user | IAM database login setup or user registration | Login role, feature state, database user list |
 | Login succeeds but query is denied | Database privilege | Database role membership and object grants |
 
-## Common pitfalls
+:::predict After a VPC route change, the Cloud SQL Auth Proxy reports that it cannot reach the private endpoint; the service account has Cloud SQL Client and the database role allows SELECT. Which check comes first, and why do the two grants not resolve the observed failure?
 
+First verify private endpoint reachability and the workload network path, including the route and applicable connectivity configuration. IAM connection permission authorizes the managed connection, and SQL SELECT authorizes a database operation after login. Neither creates network reachability, so changing database grants cannot repair this reported stage.
+:::
+
+```oca-lab
+{
+  "id": "pcdb-017-connect-path",
+  "type": "branch",
+  "title": "Separate reachability from authorization",
+  "start": "pcdb017-a",
+  "nodes": {
+    "pcdb017-a": {
+      "prompt": "Cloud Run cannot reach a Cloud SQL private address after a route update. Cloud SQL Client is present and an SQL SELECT grant is documented. Which evidence comes first?",
+      "choices": [
+        {
+          "label": "Add broader SQL table privileges",
+          "verdict": "avoid",
+          "outcome": "Cloud Run cannot reach a Cloud SQL private address after a route update. Cloud SQL Client is present and an SQL SELECT grant is documented. Which evidence comes first?: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "SQL privileges apply after a database session exists. Broadening them cannot resolve a connection timeout to the private endpoint."
+        },
+        {
+          "label": "Inspect the workload network path and private endpoint reachability",
+          "verdict": "best",
+          "outcome": "Cloud Run cannot reach a Cloud SQL private address after a route update. Cloud SQL Client is present and an SQL SELECT grant is documented. Which evidence comes first?: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "The reported failure is before database authorization. Verify the route and connectivity path first; the two grants do not create network reachability.",
+          "next": "pcdb017-b"
+        }
+      ]
+    },
+    "pcdb017-b": {
+      "prompt": "Route works, proxy still rejects connection",
+      "choices": [
+        {
+          "label": "Replace the database user password",
+          "verdict": "avoid",
+          "outcome": "Route works, proxy still rejects connection: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "The proxy rejection occurs before SQL password validation in this path. Preserve the staged evidence and inspect connection IAM first."
+        },
+        {
+          "label": "Check the runtime principal and Cloud SQL connection IAM binding for the target instance",
+          "verdict": "best",
+          "outcome": "Route works, proxy still rejects connection: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "Once reachability is proven, the proxy authorization stage is the next boundary. Confirm the identity actually used by Cloud Run and its connection permission."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating `roles/cloudsql.client` as a database read role.** It authorizes the connection path. Grant SQL privileges through the database engine.
 - **Assuming the proxy creates private connectivity.** It can use either endpoint type, but a private endpoint still needs a working VPC path.
 - **Giving a workload Owner to clear a timeout.** Identify the missing permission and grant the smallest relevant role at an appropriate scope.
 - **Debugging SQL grants while the proxy cannot connect.** Resolve the earliest failing boundary first, then test the next one.
 - **Using a human credential in a production service.** Use the workload’s service identity and review its permissions independently.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish network reachability, Cloud SQL connection authorization, database authentication, and SQL authorization.
 - Choose an Auth Proxy or connector when encrypted, IAM-authorized Cloud SQL connectivity is needed.
 - Recognize that `roles/cloudsql.client` grants connection permission, not application table access.
 - Diagnose the failure using evidence from the layer that rejected the connection.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer is splitting its analytics platform into production and test projects. A support engineer needs to inspect Cloud SQL instances, an application service account needs to connect to one production database, and a database engineer manages Spanner schemas. The current project-wide Editor grant makes all three tasks possible, but it exposes unrelated resources and gives the application administrative capabilities it does not need.
+:::
 
 ## What you need to know
 
@@ -100,21 +100,26 @@ After applying a policy change, test using the real workload identity. A develop
 | Is the resource scope as narrow as supported? | Limits impact if an identity is compromised |
 | Did the test include a denied action? | Confirms the boundary, not only successful access |
 
-## Common pitfalls
+:::predict A reporting service can connect to its Cloud SQL instance but cannot query its schema; a separate Spanner job can read through an API but its SQL SELECT fails. Which pair of authorization boundaries should the operator inspect?
 
+Inspect Cloud SQL database-native identity and object grants because connection permission does not imply table access. For Spanner, compare the actual SQL operation with granted permissions, including the documented distinction between read API and SQL permissions. Validate the runtime principal and resource scope in each service before broadening a project-level role.
+:::
+
+:::warning Common pitfalls
 - **Confusing authentication and authorization.** A valid Google identity still needs permission for the operation and may need a database user and SQL grant.
 - **Using Editor as a connectivity shortcut.** The application needs a specific connection permission, not project-wide editing.
 - **Granting Cloud SQL Client and expecting table access.** Add database privileges only for the required objects and statements.
 - **Ignoring parent policies.** A narrow project binding cannot cancel broader access inherited from a folder or organization.
 - **Testing with a human administrator.** Validate with the actual runtime service account and its real resource path.
 - **Creating a custom role too early.** Compare predefined role permissions first and maintain custom role definitions deliberately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the principal, permission, role, resource, and policy scope in an access requirement.
 - Select service-specific roles instead of broad basic roles where possible.
 - Separate Cloud SQL connection permissions from database-native privileges.
 - Recognize Spanner’s resource hierarchy and evaluate database-level access needs.
+:::
 
 ## Summary
 

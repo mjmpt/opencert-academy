@@ -1,14 +1,39 @@
 ---
-exam: gcp-pcdb
-lang: ja
 id: pcdb-l-017
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+lang: ja
 title: ネットワーク到達性とデータベースの識別情報を切り分ける
 summary: ワークロードからデータベースまでの接続をたどり、アクセス境界ごとに異なる制御を割り当てます。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/connect-auth-proxy
+  title: Connect using the Cloud SQL Auth Proxy
+  checked: '2026-12-13'
+  expect:
+  - Works with both public and private IP endpoints
+  - Wraps the connection in a SSL/TLS layer
+- url: https://docs.cloud.google.com/sql/docs/mysql/roles-and-permissions
+  title: Cloud SQL roles and permissions
+  checked: '2026-12-13'
+  expect:
+  - the account must have the Cloud SQL > Client role
+  - the account must have the Cloud SQL > Client role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Cloud Run 上のクレーム処理サービスが、ネットワーク変更後に Cloud SQL for PostgreSQL インスタンスへの接続でタイムアウトします。サービス アカウントにはすでにデータベースの読み取り権限がありますが、チームは管理された接続を確立できるか確認していません。インシデント リードは、ルーティング、Cloud SQL 接続権限、データベース認可を区別できるトラブルシューティング手順を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -76,20 +101,71 @@ gcloud sql instances describe claims-db --format='value(ipAddresses[].type,conne
 | IAM ユーザーのログインが拒否される | IAM データベース ログイン設定またはユーザー登録 | ログイン ロール、機能の状態、データベース ユーザー一覧 |
 | ログインは成功するがクエリが拒否される | データベース権限 | データベース ロールのメンバーシップとオブジェクトへの権限付与 |
 
-## よくある落とし穴
+:::predict VPC ルートの変更後、Cloud SQL Auth Proxy がプライベート エンドポイントに到達できないと報告しています。サービスアカウントには Cloud SQL Client があり、データベースロールには SELECT が許可されています。最初にどの確認を行いますか。また、2つの権限付与ではなぜ観測された障害を解決できませんか？
+最初にワークロードのネットワーク経路とプライベート エンドポイントへの到達性を確認します。報告された障害はデータベース認可より前の段階です。Cloud SQL Client は接続認可に関係し、SQL の SELECT 権限はデータベースセッション確立後に適用されます。どちらもネットワーク到達性を作りません。
+:::
+
+```oca-lab
+{
+  "id": "pcdb-017-connect-path",
+  "type": "branch",
+  "title": "到達性と認可を切り分ける",
+  "start": "pcdb017-a",
+  "nodes": {
+    "pcdb017-a": {
+      "prompt": "ルート変更後、Cloud Run から Cloud SQL のプライベート アドレスに到達できません。Cloud SQL Client は設定済みで、SQL SELECT 権限の付与も記録されています。最初に確認すべき証拠は何ですか？",
+      "choices": [
+        {
+          "label": "SQL テーブル権限を広げる",
+          "verdict": "avoid",
+          "outcome": "ルート変更後、Cloud Run から Cloud SQL のプライベート アドレスに到達できません。Cloud SQL Client は設定済みで、SQL SELECT 権限の付与も記録されています。最初に確認すべき証拠は何ですか？: 選択した診断内容と証拠を変更記録またはインシデント記録に残してください。",
+          "explain": "SQL 権限はデータベース セッションの確立後に適用されます。権限を広げても、プライベート エンドポイントへの接続タイムアウトは解消できません。"
+        },
+        {
+          "label": "ワークロードのネットワーク経路とプライベート エンドポイントへの到達性を調べる",
+          "verdict": "best",
+          "outcome": "ルート変更後、Cloud Run から Cloud SQL のプライベート アドレスに到達できません。Cloud SQL Client は設定済みで、SQL SELECT 権限の付与も記録されています。最初に確認すべき証拠は何ですか？: 選択した診断内容と証拠を変更記録またはインシデント記録に残してください。",
+          "explain": "報告された障害はデータベース認可より前の段階です。まずルートと接続経路を確認します。2つの権限付与によってネットワーク到達性が作られることはありません。",
+          "next": "pcdb017-b"
+        }
+      ]
+    },
+    "pcdb017-b": {
+      "prompt": "ルートは機能しますが、プロキシは接続を拒否します",
+      "choices": [
+        {
+          "label": "データベース ユーザーのパスワードを変更する",
+          "verdict": "avoid",
+          "outcome": "ルートは機能しますが、プロキシは接続を拒否します: 選択した診断内容と証拠を変更記録またはインシデント記録に残してください。",
+          "explain": "この経路では、プロキシの拒否は SQL パスワード検証より前に発生します。段階ごとの証拠を保ち、まず接続 IAM を調べてください。"
+        },
+        {
+          "label": "ランタイムのプリンシパルと対象インスタンスの Cloud SQL 接続 IAM バインディングを確認する",
+          "verdict": "best",
+          "outcome": "ルートは機能しますが、プロキシは接続を拒否します: 選択した診断内容と証拠を変更記録またはインシデント記録に残してください。",
+          "explain": "到達性を確認できたら、次にプロキシの認可段階を調べます。Cloud Run が実際に使用する ID と、その接続権限を確認してください。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 
 - **`roles/cloudsql.client` をデータベースの読み取りロールとして扱う。** これは接続経路を認可します。SQL 権限はデータベース エンジンを通じて付与してください。
 - **プロキシがプライベート接続を作ると思い込む。** どちらのエンドポイント タイプも使えますが、プライベート エンドポイントには引き続き機能する VPC 経路が必要です。
 - **タイムアウト解消のためにワークロードへ Owner を付与する。** 不足している権限を特定し、適切なスコープで該当する最小のロールを付与してください。
 - **プロキシが接続できない状態で SQL 権限を調べる。** まず最初に失敗している境界を解決し、その後で次の境界をテストしてください。
 - **本番サービスで人間の認証情報を使う。** ワークロードのサービス ID を使用し、その権限を個別に確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ネットワーク到達性、Cloud SQL 接続認可、データベース認証、SQL 認可を区別する。
 - 暗号化された IAM 認可済み Cloud SQL 接続が必要な場合は、Auth Proxy またはコネクタを選ぶ。
 - `roles/cloudsql.client` が付与するのは接続権限であり、アプリケーション テーブルへのアクセス権ではないと理解する。
 - 接続を拒否した層の証拠を使って障害を診断する。
+:::
 
 ## まとめ
 

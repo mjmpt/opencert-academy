@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing company runs its order service on Cloud SQL for MySQL. The operations team has daily automated backups, but a release manager wants a recoverable point immediately before a schema change. Compliance also requires the team to retain records after an instance is retired. The database lead must distinguish operational backups from an export archive and set a policy that survives routine deletion.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ For a planned retirement, the operator verifies that the final-backup policy app
 
 After the drill, record the elapsed time, missing permissions, and any application configuration that had to be restored separately. The backup contains database state, not the entire service architecture. DNS records, application secrets, service accounts, network policy, and deployment artifacts may need independent recovery procedures. Keep these tasks in the runbook so database restore does not leave the application unable to connect.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a daily schedule as a pre-change checkpoint.** Create an on-demand backup and verify completion before a risky release.
 - **Assuming a replica is a historical copy.** Replication can copy logical mistakes; retain independent backup recovery points.
 - **Using an export as a native backup.** An export is a file transfer workflow and must be imported and validated separately.
 - **Deleting automated backups to save space without checking PITR.** Review the configured recovery dependencies and retention policy first.
 - **Enabling a final backup only at the last minute.** Confirm the deletion control and retention in advance, then test access after retirement.
 - **Ignoring key and project access.** Validate the backup operator, service agents, and encryption key permissions as part of the restore drill.
+:::
 
-## Exam focus
+:::predict A Cloud SQL schema change is scheduled for tonight, and compliance requires recoverable data after the instance is retired. The daily automated backup ran this morning. What additional recovery point and retention action should the release owner arrange?
+Create and verify an on-demand backup immediately before the schema change, then establish a retention path that remains valid after instance retirement, such as a final backup or a separately governed archive according to the requirement. The morning scheduled backup may leave too large a recovery gap around the change. A one-time checkpoint does not by itself satisfy long-term retention.
+:::
 
+:::exam-lens Exam focus
 - Match automated, on-demand, and final backups to their operational purposes.
 - Compare standard and enhanced backup management by control and separation needs.
 - Distinguish backup retention from backup frequency.
 - Identify why replicas and SQL dumps do not replace backup recovery.
 - Include access, encryption, and post-deletion retrieval in a backup plan.
+:::
 
 ## Summary
 

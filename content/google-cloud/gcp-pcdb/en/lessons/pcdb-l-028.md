@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health analytics provider has a Cloud SQL database that supports internal dashboards. An audit asks for evidence that the team can recover after a regional outage and after an operator deletes important records. The existing runbook lists backups but has no measured restore time and assumes a restored instance is immediately ready for applications. The platform owner must make the recovery objective measurable and test each dependency without exposing production data.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,26 @@ The logical-corruption exercise uses a separate scenario. The operator identifie
 
 Finally, the database lead updates the runbook with actual timings, required roles, backup identifiers, recovery-region details, validation queries, escalation contacts, and cleanup approval. The service owner accepts the evidence. A failed drill is useful only when the corrective task has an owner and due date; otherwise the next incident will encounter the same gap.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a published RPO as a technical setting.** Translate the target into backup frequency, PITR coverage, retention, and tested procedures.
 - **Measuring only restore operation duration.** Include approval, locating the backup, validation, application setup, and acceptance.
 - **Testing only in the source region.** Exercise the planned recovery location and verify key, network, and project access there.
 - **Restoring over the source during a drill.** Use a controlled new target unless the test explicitly requires an overwrite and is approved.
 - **Assuming the database restore includes the application.** Validate DNS, IAM, secrets, network paths, and application behavior separately.
 - **Keeping no evidence from the exercise.** Record timestamps, recovery point, data checks, exceptions, and remediation owners.
+:::
 
-## Exam focus
+:::predict A restore drill recreates the database in 52 minutes, under the 90-minute RTO. The application still cannot connect because the restored target has a different endpoint and its service identity lacks access. Has the drill met the RTO, and what evidence should be added?
+No. The measured recovery is complete only when the service can perform its required work, so include access repair, network and application configuration, validation, and traffic readiness in the RTO measurement. Record the 52-minute database restore as a component, then measure end-to-end recovery in a safe drill. The database copy alone does not prove that the service is recoverable.
+:::
 
+:::exam-lens Exam focus
 - Translate business RPO and RTO statements into backup and recovery controls.
 - Match regional failure, logical corruption, and deletion to suitable recovery paths.
 - Compare restoring to a new target with overwriting an existing target.
 - Include location, key access, IAM, and application dependencies in a recovery plan.
 - Use measured restore drills to determine whether the design meets stated objectives.
+:::
 
 ## Summary
 

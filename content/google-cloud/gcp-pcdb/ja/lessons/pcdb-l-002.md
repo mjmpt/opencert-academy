@@ -1,14 +1,39 @@
 ---
-exam: gcp-pcdb
-lang: ja
 id: pcdb-l-002
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.1
+lang: ja
 title: 需要预测的需要量和存储增长
 summary: 将观测到的流量、季节性和保留期限转化为明确的预测假设。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/sql/docs/introduction
+  title: Cloud SQL overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - As your database's usage grows
+  - Increasing compute resources
+- url: https://docs.cloud.google.com/spanner/docs/compute-capacity
+  title: Compute capacity, nodes and processing units (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - amount of compute capacity
+  - storage limits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某订阅服务预计将进入两个新国家，并在客户门户中增加设备遥测功能。其当前数据库有六个月的稳定增长数据，但此次发布会同时改变用户数量和写入量。平台负责人必须提出包含复核日期和明确假设的容量计划，而不是根据最近一周的数据直接外推。
+:::
 
 ## 需要了解的内容
 
@@ -65,20 +90,71 @@ Cloud SQL 配置变更可能包括增加计算资源，而且某些配置变更�
 | 情景范围 | 使不确定性清晰可见 | 需要负责人定义有意义的情景 |
 | 阈值触发条件 | 将监控与行动联系起来 | 需要准备时间和明确的响应负责人 |
 
-## 常见误区
-
+:::warning 常见误区
 - **无限期延续短期增长尖峰。** 找出其原因并比较多个时间段。
 - **只预测存储量。** 纳入读取量、写入量、并发量和突发持续时间。
 - **把产品目标当作实际需求。** 分别标注承诺、估算和测量值。
 - **忽略变更准备时间。** 在阈值迫近前演练扩缩容和维护步骤。
 - **假设保留期限不会变化。** 与数据负责人确认政策并建模其影响。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别预测所依据的基线测量值和假设。
 - 区分对读取、写入、计算和存储有不同影响的增长驱动因素。
 - 考虑季节性峰值、不确定性和容量变更准备时间。
 - 将扩缩容触发条件与监控证据和运营负责人联系起来。
+:::
+
+:::predict サービスは6か月間安定して成長していますが、新しい国への展開でユーザーとテレメトリ書き込みが増えます。直近の週平均には展開時の急増と保持期間の影響が含まれていません。容量予測に何を含めるべきですか。
+ユーザー増加、テレメトリ書き込み量、保持期間、展開時に同期するピークを個別にモデル化します。前提、余裕容量の根拠、展開後の見直し日を示し、通常、予想ピーク、ストレスの各ケースを記録します。
+:::
+
+```oca-lab
+{
+  "id": "pcdb-growth-forecast",
+  "type": "branch",
+  "title": "需要予測: 成長",
+  "prompt": "国の展開でユーザーとテレメトリ書き込みが増えます。直近の平均には展開時のピークと保持期間が反映されていません。",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "妥当な予測はどれですか。",
+      "choices": [
+        {
+          "label": "直近1週間の平均に固定割合を掛け、保持期間は考慮しない。",
+          "verdict": "avoid",
+          "outcome": "予測に書き込みのピークと保持データが含まれていません。",
+          "explain": "この方法では急増需要とストレージ蓄積が見えません。"
+        },
+        {
+          "label": "ユーザー数と書き込み量を分けてモデル化し、通常時と展開ピークのケースを含め、前提と見直し日を記録する。",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "リリース時の需要と通常の増加傾向を別々に見積もれます。",
+          "explain": "需要要因とピークの前提をレビュー可能にできます。"
+        }
+      ]
+    },
+    "action": {
+      "prompt": "展開後に観測された書き込みが予想ケースを超えました。チームは次に何をすべきですか。",
+      "choices": [
+        {
+          "label": "観測需要とストレージ増加を前提と比較し、予測と容量の判断基準を更新する。",
+          "verdict": "best",
+          "outcome": "実際の負荷に合わせて予測を調整できます。",
+          "explain": "本番の証拠を使い、明確な判断しきい値を維持できます。"
+        },
+        {
+          "label": "利用状況を確認せず、すべてのリソースを2倍にする。",
+          "verdict": "avoid",
+          "outcome": "コストとともに未使用の容量も倍増するおそれがあります。",
+          "explain": "広範なスケーリングは、制約を特定せずにコストを増やします。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

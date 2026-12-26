@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing company sees slow dashboard loads after a marketing campaign. The primary Cloud SQL for PostgreSQL instance has high CPU, while the application team reports that most requests are read-only reports. The database administrator must determine whether the cause is query shape, insufficient compute, or read demand that can safely move elsewhere.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,71 @@ The team deploys during a monitored window, compares latency and errors with the
 
 This method separates diagnosis from capacity change. Query evidence identifies what consumes resources. Application semantics determine which reads may move. Monitoring then tests whether the capacity arrangement meets the target. Repeating the measurement after each material change avoids confusing improvement from a query release with improvement from added compute.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcp-pcdb-2-4-replica-read-routing",
+  "type": "branch",
+  "title": "Route only suitable Cloud SQL reads",
+  "prompt": "Resolve query evidence before distributing read traffic.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Campaign traffic raises primary CPU. Query Insights shows a report lost a selective filter after release. Other reports tolerate slight staleness. What first?",
+      "choices": [
+        {
+          "label": "Route all SELECT statements to a replica immediately and leave the broad query unchanged.",
+          "verdict": "avoid",
+          "outcome": "The expensive work is copied elsewhere",
+          "explain": "A replica does not correct a broad query and cannot safely serve every freshness-sensitive read."
+        },
+        {
+          "label": "Restore and test the selective filter, then measure remaining load before deciding whether eligible reports need a replica.",
+          "verdict": "best",
+          "outcome": "The known query regression is addressed",
+          "explain": "The release-linked filter removal is direct evidence of wasted work and gives a baseline for remaining capacity.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After the fix, named reports still load the primary and do not require read-after-write freshness. What routing plan fits?",
+      "choices": [
+        {
+          "label": "Route only those reports to a sized replica, keep writes and freshness-sensitive reads on primary, and monitor lag, latency, and cost.",
+          "verdict": "best",
+          "outcome": "Read offload follows application semantics",
+          "explain": "Explicit tolerance for replication delay supports named routing while preserving current reads where required."
+        },
+        {
+          "label": "Send writes and every read to the replica, using lower primary CPU as the only success measure.",
+          "verdict": "avoid",
+          "outcome": "Freshness and total cost are hidden",
+          "explain": "A read replica is not a write scale-out path. Primary CPU omits replica lag, user latency, and added cost."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Adding a replica before identifying the workload.** The same expensive query can consume replica resources too. Use query-level evidence first.
 - **Sending every SELECT to a replica.** Some reads depend on a recent write. Classify requests by freshness requirements.
 - **Assuming replica capacity matches the primary.** Check the replica's own CPU, memory pressure, and replication behavior under realistic load.
 - **Treating a lower CPU chart as proof of lower cost.** Include the extra provisioned instance and operational overhead in the comparison.
 - **Scaling compute while leaving a broad query unchanged.** The larger instance may delay another incident without fixing the query pattern.
+:::
 
-## Exam focus
+:::predict After a campaign, Cloud SQL CPU is high. Query Insights shows one report query lost a selective filter, while other independent reports are slow and can tolerate slightly stale results. What sequence should the administrator use to relieve pressure without masking the query defect?
+Restore and validate the selective filter first, then measure the remaining workload. If independent reports still pressure the primary and their freshness tolerance is explicit, evaluate routing those named reads to a read replica. Keep writes and read-after-write paths on the primary and monitor replica lag, latency, and cost. A replica alone would copy the inefficient query workload and leave the defect unresolved.
+:::
 
+:::exam-lens Exam focus
 - Use query evidence to distinguish a statement problem from a general capacity shortage.
 - Select a read replica when read traffic can be separated and its freshness is acceptable.
 - Keep writes and freshness-sensitive reads on the source in a read-replica design.
 - Compare improved latency with the cost and operational work of added capacity.
+:::
 
 ## Summary
 

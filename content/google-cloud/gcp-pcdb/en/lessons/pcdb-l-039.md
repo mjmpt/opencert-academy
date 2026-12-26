@@ -30,9 +30,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A ticketing platform expects a major regional launch. Its current Spanner database serves one market, but the next release must support higher write volume and survive a regional disruption. The database engineer must select an instance configuration, estimate capacity, and test that clients use the deployed topology as intended.
+:::
+
+:::predict Spanner latency rises during a launch rehearsal while CPU remains moderate and one request key range is concentrated. Should capacity be raised first?
+No. Inspect request distribution and key skew first, then repeat representative tests after addressing concentration. Moderate CPU with a hot range weakens a simple capacity-shortage explanation. Scale only when workload evidence supports it.
+:::
 
 ## What you need to know
 
@@ -86,20 +90,67 @@ After deployment, monitor capacity and service behavior during staged traffic in
 
 For a multi-location service, document which application region connects to which database endpoint and how the client handles temporary failures. That mapping makes the recovery exercise measurable. It also exposes a missing network route or stale endpoint before customer traffic depends on the new topology. Review measured read and write behavior separately because their placement and latency characteristics can differ.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pcdb039-spanner-placement",
+  "type": "branch",
+  "title": "Validate Spanner launch readiness",
+  "prompt": "Latency rises with moderate CPU and a concentrated request key range. Choose a diagnosis and placement check.",
+  "start": "workload",
+  "nodes": {
+    "workload": {
+      "prompt": "What is the next capacity step?",
+      "choices": [
+        {
+          "label": "Inspect key distribution and repeat the query mix after addressing skew.",
+          "verdict": "best",
+          "outcome": "Key-distribution evidence tests whether a concentrated range explains latency before the team adds resources.",
+          "explain": "Moderate CPU with concentrated keys points to checking skew and the same query mix after remediation.",
+          "next": "placement"
+        },
+        {
+          "label": "Raise capacity immediately without checking request distribution.",
+          "verdict": "avoid",
+          "outcome": "Adding capacity before checking skew can leave the hot key range as the bottleneck.",
+          "explain": "The reported concentration is a specific distribution clue; investigate it before scaling."
+        }
+      ]
+    },
+    "placement": {
+      "prompt": "How should topology be selected?",
+      "choices": [
+        {
+          "label": "Compare residency and failure requirements with documented configurations, then test both serving regions.",
+          "verdict": "best",
+          "outcome": "Checking residency and failure requirements against documented configurations, then testing both serving regions, validates the selected topology against the stated constraints.",
+          "explain": "The comparison links placement choice to both data-location policy and regional service behavior."
+        },
+        {
+          "label": "Choose the broadest placement without testing location constraints.",
+          "verdict": "avoid",
+          "outcome": "Choosing a broad placement without testing location requirements can violate residency constraints or miss the required failure behavior.",
+          "explain": "Placement must satisfy documented business and topology constraints, not breadth alone."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Choosing a topology from the phrase “high availability.”** Map the actual failure domain and residency requirement first.
 - **Sizing from daily averages.** Use peak concurrency and a representative query mix.
 - **Setting no autoscaling ceiling.** Align the maximum with tested need and budget authority.
 - **Assuming replicas replace backups.** Maintain a separate plan for logical deletion or corruption.
 - **Validating only from one region.** Test application paths from every intended serving location.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a regional, dual-region, or multi-region configuration from placement requirements.
 - Relate capacity units and scaling bounds to measured workload.
 - Include latency, availability, residency, and cost in the deployment decision.
 - Test application connectivity and recovery after deployment.
+:::
 
 ## Summary
 

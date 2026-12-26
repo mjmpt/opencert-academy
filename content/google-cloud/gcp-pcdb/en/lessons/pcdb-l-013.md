@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health services company is replacing a self-managed PostgreSQL server that stores appointment and billing records. The application relies on familiar relational constraints and PostgreSQL behavior, but quarterly reporting has started to compete with daytime transactions. The architecture review must recommend a managed service without assuming that every PostgreSQL workload needs the same capacity or price profile.
+:::
 
 ## What you need to know
 
@@ -74,22 +74,27 @@ The pilot is measured against a workload profile rather than a single synthetic 
 
 Finally, the team compares monthly estimates using actual test consumption and projected growth. It includes replicas and backups where required, and separates database costs from the analytical pipeline. If a cost assumption depends on a feature or pricing unit, it links the current pricing page in the design record. The team defines a review date and thresholds that would prompt a resize, query optimization, or a change in architecture.
 
-## Common pitfalls
+:::predict A retail team reports that its managed SQL service needs point-in-time recovery, while a separate PostgreSQL-compatible workload needs an AlloyDB-specific capability; the proposal labels both simply “Cloud SQL.” What service boundary must the review establish before approving the migration?
 
+Identify the exact engine, service, and required capability for each workload. Cloud SQL is a managed relational service with engine-specific features; AlloyDB is a distinct service with its own architecture and operational behavior. Compare documented compatibility, recovery, migration, and workload requirements separately instead of treating product names as interchangeable.
+:::
+
+:::warning Common pitfalls
 - **Treating managed service as zero administration.** Keep ownership for schema, access, query tuning, recovery objectives, and application behavior explicit.
 - **Assuming PostgreSQL compatibility means identical behavior.** Test required extensions, driver features, SQL, and migration procedures before cutover.
 - **Sizing from average traffic.** Include peak concurrency, connection bursts, storage growth, and workload contention in the test profile.
 - **Running long analytical scans against the transaction path by default.** Decide whether a separate analytical copy can meet the freshness requirement.
 - **Comparing only compute prices.** Include storage, replicas, backups, networking, and expected growth in the estimate.
 - **Treating a compliance label as a complete control review.** Verify region, identity, key, audit, and retention requirements individually.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match relational tables, constraints, and SQL application contracts to relational services.
 - Compare Cloud SQL and AlloyDB using compatibility needs, architecture, workload, and operating requirements.
 - Recognize when analytical work belongs in a separate platform with a defined data freshness path.
 - Include regional, identity, security, recovery, organizational, and cost constraints in the selection.
 - Treat compatibility and performance as testable requirements rather than assumptions based on product names.
+:::
 
 ## Summary
 

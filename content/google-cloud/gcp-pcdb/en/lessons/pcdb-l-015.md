@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A utilities company collects meter readings from millions of devices. Each device reports a value periodically, and operations staff need recent readings by device while analysts process larger historical windows. The current relational database is costly to scale for ingestion, so the team must decide whether a wide-column key-value service fits the access pattern without forcing every downstream consumer into the same storage model.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,27 @@ Access is configured by workload identity. The ingestion component receives only
 
 Before approval, the team estimates cost for ordinary and peak ingestion, expected retention, read demand, and the analytical pipeline. It records unit assumptions and reviews the current pricing documentation. It also compares the estimated Bigtable operating model with a relational alternative under the same query mix. If the workload changes from keyed telemetry to transaction-heavy customer records, the decision should be revisited rather than expanding the original design by habit.
 
-## Common pitfalls
+:::predict A meter-ingestion pilot writes 18,000 readings per minute, but the latest-minute dashboard is slow and one key range receives most writes; operators query a single meter while analysts scan time windows across all meters. Which design evidence should drive the next schema test?
 
+Measure key-range distribution and reproduce both query shapes. The concentrated write range indicates a hotspot risk, while the dashboard and broad scan impose different access needs. Rework row keys using documented Bigtable schema guidance, then benchmark ingestion distribution, per-meter lookups, and time-window scans with representative volume. A generic “time-series” label is not sufficient.
+:::
+
+:::warning Common pitfalls
 - **Choosing Bigtable because the dataset is large.** Large size alone says little; evaluate key-based reads, writes, and required transactions.
 - **Using a timestamp-first key without load testing.** Validate write distribution and range queries against expected arrival patterns.
 - **Expecting joins and relational constraints from the row model.** Keep relational responsibilities in a suitable database or explicit processing layer.
 - **Testing only ingestion throughput.** Exercise the operator's key lookups and analyst scan path too.
 - **Keeping raw history indefinitely by default.** Set retention and export rules from policy and business needs.
 - **Giving every consumer access to raw data.** Use workload-specific identities and curated analytical datasets.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize high-throughput key-value and wide-column workloads that fit Bigtable.
 - Use row-key design and access patterns as core selection factors.
 - Compare Bigtable with relational, document, and analytical systems by data operations.
 - Include retention, workload identity, governance, and complete cost in the architecture choice.
 - Plan a separate analytics path when broad historical queries do not match the operational access pattern.
+:::
 
 ## Summary
 

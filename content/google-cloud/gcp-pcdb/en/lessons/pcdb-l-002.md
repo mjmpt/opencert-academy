@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription service expects to enter two new countries and add device telemetry to its customer portal. Its current database has six months of steady growth data, but the launch will change both the number of users and the volume of writes. The platform lead must propose a capacity plan with a review date and clear assumptions instead of extrapolating one recent week.
+:::
 
 ## What you need to know
 
@@ -90,20 +90,71 @@ After launch, compare actual measurements with each forecast case at a regular r
 | Scenario range | Makes uncertainty visible | Requires owners to define meaningful cases |
 | Threshold trigger | Connects monitoring to action | Needs lead time and a named responder |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Extending a short growth spike indefinitely.** Identify its cause and compare multiple windows.
 - **Forecasting only storage.** Include reads, writes, concurrency, and burst duration.
 - **Treating a product target as observed demand.** Label commitments, estimates, and measurements separately.
 - **Ignoring change lead time.** Rehearse scaling and maintenance steps before the threshold is urgent.
 - **Assuming retention remains constant.** Confirm the policy with the data owner and model its effect.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the baseline measurements and assumptions behind a forecast.
 - Separate growth drivers that affect reads, writes, compute, and storage differently.
 - Account for seasonal peaks, uncertainty, and capacity change lead time.
 - Tie scale triggers to monitoring evidence and an operational owner.
+:::
+
+:::predict The service has six months of steady growth, but the country launch adds users and telemetry writes. Recent weekly averages omit launch bursts and retention impact. What should the capacity forecast include?
+Model user growth, telemetry write volume, retention, and synchronized launch peaks separately. Show normal, expected peak, and stress cases with assumptions, headroom rationale, and a post-launch review date.
+:::
+
+```oca-lab
+{
+  "id": "pcdb-growth-forecast",
+  "type": "branch",
+  "title": "Forecast demand: growth",
+  "prompt": "A country launch will add users and telemetry writes. Recent averages omit launch peaks and retention.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "Which forecast is defensible?",
+      "choices": [
+        {
+          "label": "Extend last week’s average by a fixed percentage and omit retention.",
+          "verdict": "avoid",
+          "outcome": "Peak writes and retained data are missing from the forecast.",
+          "explain": "The shortcut hides burst demand and storage accumulation."
+        },
+        {
+          "label": "Model user and write growth separately, include normal and launch peak cases, and record assumptions and a review date.",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "Launch demand and steady growth have separate estimates.",
+          "explain": "This makes demand drivers and peak assumptions reviewable."
+        }
+      ]
+    },
+    "action": {
+      "prompt": "Observed writes exceed the expected case after launch. What should the team do?",
+      "choices": [
+        {
+          "label": "Compare observed demand and storage growth with assumptions, then update the forecast and capacity trigger.",
+          "verdict": "best",
+          "outcome": "The forecast can be recalibrated against actual load.",
+          "explain": "The team uses production evidence and keeps a clear decision threshold."
+        },
+        {
+          "label": "Double every resource without checking utilization.",
+          "verdict": "avoid",
+          "outcome": "Unused capacity may double along with the cost.",
+          "explain": "Broad scaling adds cost without identifying the binding limit."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 
