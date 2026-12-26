@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small manufacturing company still runs its shop floor on two old hubs joined to one flat office switch. Every afternoon, when the label printers and the PLC monitoring PCs are busiest, users report that the file server "freezes" and that VoIP calls to suppliers break up. A ticket reaches the network team: "Find out why the floor network is slow and propose a design before the summer shutdown." The new junior engineer has never worked with hubs and asks the senior engineer to explain, step by step, what is happening on the wire and what a router would change. This lesson covers the answers: collision and broadcast domains, how switches and routers forward, how Ethernet and ARP work together, and why class of service and the choice of TCP or UDP matter for the voice calls.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,27 @@ On a Junos router or Layer 3 switch, `show arp` lists the IPv4 to MAC entries th
 | Switch | 2 | One per port | One per VLAN |
 | Router | 3 | One per port | One per interface |
 
-## Common pitfalls
+:::predict After the two hubs are replaced with full-duplex switch ports, CRC errors fall and collisions disappear, but ARP broadcasts still reach every device in VLAN 10. Which part of the design improved, and what boundary is still missing?
 
+**Answer:** The switched full-duplex links removed the shared collision domain and collision problem. VLAN 10 remains one broadcast domain, so a Layer 3 interface or router boundary is still needed to keep its broadcasts from other VLANs.
+:::
+
+:::warning Common pitfalls
 - **Thinking a switch stops broadcasts.** It does not. A switch floods broadcasts within a VLAN. Only a router, or a Layer 3 boundary between VLANs, separates broadcast domains.
 - **Confusing collision and broadcast domains.** Collisions are a Layer 1 and half-duplex problem. Broadcasts are a Layer 2 scope question. A full-duplex switch port can have zero collisions and still be in a huge broadcast domain.
 - **Expecting ARP for remote hosts.** A host never ARPs for a destination on another subnet. It ARPs for its default gateway and sends the packet there.
 - **Treating CoS as extra bandwidth.** CoS only reorders and drops during congestion. If a link is always full, upgrade it.
 - **Assuming UDP is unreliable and therefore bad.** Many important protocols, such as DNS and NTP, run over UDP because they need speed and simplicity, not because the designers ignored reliability.
 - **Forgetting IPv6 has no ARP.** Neighbor Discovery replaces it, using ICMPv6 and multicast.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide how many collision and broadcast domains a drawing with hubs, switches and routers contains.
 - Say which device forwards by MAC address and which by IP address.
 - Explain what ARP resolves and when a host sends an ARP request.
 - Explain the purpose of class of service in plain terms.
 - Classify a protocol or application as connection-oriented or connectionless.
+:::
 
 ## Summary
 

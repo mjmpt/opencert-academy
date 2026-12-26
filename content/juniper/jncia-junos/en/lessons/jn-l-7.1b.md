@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hosting provider receives an abuse report: a DDoS attack against a third party used spoofed source addresses, and some of the spoofed packets came from the provider's customer network. The security team asks for two controls on the customer-facing routers. First, drop any packet whose source address does not belong to the customer link it came from. Second, block a known attack port toward all customers and count the hits, without affecting normal traffic. The network team chooses unicast reverse path forwarding for the first and a firewall filter for the second. This lesson explains how both work before the next lab configures them.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,30 @@ set interfaces ge-0/0/3 unit 0 family inet rpf-check
 
 `show firewall filter CUST-OUT` shows the `attack-port` counter. On many platforms `show interfaces ge-0/0/3.0 extensive` reports packets dropped by the RPF check.
 
-## Common pitfalls
+### Worked diagnostic: a counter-only term does not block the matched packet
 
+An output filter counter for `ATTACK-PORT` increases when UDP packets target destination port 11211, but those packets still leave the customer interface. The term matches and has `count` but no terminating `discard` or `reject`. In this filter model, a matching term with only non-terminating actions is treated as accepting the packet unless `next term` is used. Add the intended terminating action after the counter, then verify the counter and a synthetic allowed packet through the final `ALLOW-REST` term. Also confirm that the filter remains attached in the intended direction. Do not infer packet behavior from a counter alone: it records a match, not necessarily a drop. The final explicit accept keeps unrelated traffic from reaching the filter's implicit discard.
+
+:::predict The `ATTACK-PORT` counter increases for matching UDP destination-port 11211 packets, but the packets still leave the interface. The term has `count` and no terminating action. What change and verification are needed?
+Add the intended `discard` after `count`, then confirm matching packets are counted and dropped while a nonmatching synthetic packet reaches `ALLOW-REST` and is accepted. A counter-only match is non-terminating and can accept the packet; verify the filter's interface and direction too.
+:::
+
+:::warning Common pitfalls
 - **Forgetting the final accept term.** The implicit discard drops all traffic that no term matched.
 - **Putting a broad term first.** Order matters; a term that matches everything early hides the terms below it. Use `insert` to reorder.
 - **Using `reject` on the internet edge.** It generates ICMP from the device for every dropped packet. `discard` is usually better against attacks.
 - **Relying on a term with only `count`.** It accepts the packet; add the action you really want.
 - **Using strict uRPF on asymmetric links.** It drops legitimate packets; use loose mode there.
 - **Expecting a filter to understand sessions.** Filters are stateless; return traffic needs its own match, for example `tcp-established`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what firewall filters do and how they differ from routing policy.
 - Trace a packet through filter terms, including the implicit discard.
 - Choose between `accept`, `discard` and `reject`, and know non-terminating actions such as `count` and `policer`.
 - Decide whether a filter belongs on input or output, and why `lo0` input protects the RE.
 - Explain uRPF strict and loose modes and when each fits.
+:::
 
 ## Summary
 

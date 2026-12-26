@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 It is 02:10 during an outage bridge. A distribution router has 400 interfaces, and the incident lead asks: "Which interfaces are down right now, and how many errors are on the uplinks?" The on-call engineer runs `show interfaces` and gets thousands of lines scrolling past, with a `---(more)---` prompt every screen. Two minutes later the lead asks again. The engineer needs to know how to ask the CLI for help on an unfamiliar command and how to filter output down to the few lines that answer the question. This lesson covers the CLI's built-in help and the pipe.
+:::
 
 ## What you need to know
 
@@ -136,20 +136,31 @@ set interfaces xe-1/0/0 unit 0 family inet address 10.0.1.2/30
 
 `display set` output can be pasted into another device, which makes it useful for documentation and change scripts.
 
-## Common pitfalls
+### Turn a large output into a useful handoff
 
+The first command returns interface rows whose administrative state is `up` and whose link state is `down`. The chained expression narrows that output to physical interface names and counts those rows, so `Count: 2 lines` is not a count of errors or packets. It tells the incident lead how many physical links match that state at the time of the command. If the count is unexpected, keep the filtered lines as well as the count so the team can identify the interfaces.
+
+The third command queries `xe-1/0/0`, not the down links shown above. Its framing-error value of 1204 and carrier transitions of 3 point to a possible physical connection issue on that uplink, but a single snapshot does not show whether errors are increasing now. Repeat the same focused command after a known interval or compare with an earlier saved capture. Check the optic, cable, and peer-side evidence through the normal maintenance process. Save a concise output excerpt with the command and timestamp; do not attach an unfiltered configuration dump when a few counters answer the question.
+
+:::predict `show interfaces terse | match "^(ge|xe|et)-[0-9/]+ +up +down" | count` returns two lines, while `show interfaces xe-1/0/0 extensive | match "errors|CRC|drops"` shows 1,204 framing errors. What does the output support, and what should be checked next?
+
+**Answer:** Two physical interfaces have administrative state up and link state down. The framing-error count on `xe-1/0/0` points to a physical-layer path such as its optic or cable; inspect that link and correlate the counter trend instead of treating the count as proof of a routing failure.
+:::
+
+:::warning Common pitfalls
 - **Not quoting patterns.** `match error|CRC` without quotes can be misread. Use `match "error|CRC"`.
 - **Forgetting that `match` is case sensitive in some patterns.** Check the exact text in a sample output first.
 - **Using `| no-more` on huge output in a slow session.** It prints everything at once. Filter first, then remove paging.
 - **Relying on memory instead of `?`.** Keywords differ between platforms and releases. `?` shows what this device supports.
 - **Confusing `find` and `match`.** `find` starts output at the first match and shows everything after it; `match` shows only matching lines.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Use `?` and completion to discover commands and options.
 - Choose the right help command: `help topic`, `help reference` or `help apropos`.
 - Pick the pipe option for a task: `match`, `except`, `count`, `find`, `last`, `no-more`, `save` or `display set`.
 - Know that `display set` shows the configuration as set commands.
+:::
 
 ## Summary
 

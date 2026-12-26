@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 You have console access to a factory-fresh branch router, `branch-07`, in a small regional office. The change ticket CHG-3105 lists the build: hostname, root password, an admin account for the network team, address 192.0.2.1/24 on `ge-0/0/0` toward the provider, a default route to 192.0.2.254, NTP from 10.0.0.10, syslog to 10.0.0.20, a read-only SNMP community for the NMS at 10.0.0.50, and SSH with root login denied. The office opens tomorrow. You will build everything in one candidate, review it, commit with a safety net, verify, and save a rescue configuration.
+:::
 
 ## What you need to know
 
@@ -158,22 +158,36 @@ netadmin@branch-07> request system configuration rescue save
 
 `show route` should show the static default route as active (`*`). `show ntp associations` should show the server; it can take a few minutes to synchronize. `show system commit` gives evidence for the ticket, with both commits and their comments.
 
-## Common pitfalls
+### Validate dependencies, then validate behavior
 
+A successful `commit check` establishes that Junos accepts the candidate's syntax and supported configuration relationships. It does not prove that a cable reaches the intended provider, that an NTP server responds, or that the NOC can open an SSH session. Keep those evidence types separate in the ticket. Configuration review answers whether the candidate matches the requested design; operational checks answer whether the deployed device behaves as expected.
+
+For this build, the route depends on the interface address being present on the same connected network as `192.0.2.254`. If the gateway is changed in the ticket, review the interface prefix and the route together. A valid-looking static route can remain inactive if its next hop is not reachable through an active connected route. `show route 0.0.0.0/0` is the appropriate way to inspect whether the default route became active. Do not treat successful management login as proof that every service destination is reachable; test each approved endpoint separately.
+
+The `commit confirmed` timer protects a remote change when management access might be lost. It is not a substitute for a review or a verification plan. Before the timer expires, open the second NOC session, confirm the expected hostname, and check the interface, route, NTP and logging path. The follow-up `commit` confirms the candidate; if the engineer does not confirm in time, Junos reverts it. Keep the console available when possible, and tell the change owner exactly which checks are required before confirmation.
+
+A rescue save belongs after the intended configuration is active and verified. Saving too early can preserve an incomplete baseline. Save after the team has confirmed that the device is reachable and the requested services work, then note the change identifier and time in the record. A reusable template should omit device-specific values and should be reviewed before loading on a new platform. The hostname, provider address, next hop, SNMP client, and interface description all need to be supplied from that branch's approved plan rather than copied blindly.
+
+:::predict Evidence: `192.0.2.1/24` is on `ge-0/0/0.0`, the proposed next hop is `192.0.2.254`, and the remote change uses `commit confirmed 10`. What must be checked before confirming the commit?
+Answer: confirm the candidate and reachable next hop, then use a second NOC session to verify management access and the requested route and services before issuing the confirming commit.
+:::
+
+:::warning Common pitfalls
 - **Committing without a root password.** The first commit on a factory-default device fails until root authentication exists.
 - **Typing the password on the command line.** Use `plain-text-password` and answer the prompt, so the clear text is never stored or logged.
 - **Using a next hop that is not on a connected subnet.** The static route stays inactive. Check `show route 0.0.0.0/0` and `show route hidden` if it does not appear.
 - **Forgetting to confirm `commit confirmed`.** The device rolls back after the timer and the build seems to vanish.
 - **Skipping the rescue save.** Without it, `rollback rescue` has nothing to load later.
 - **Leaving SNMP open to any client.** Limit communities with `clients` and prefer SNMPv3.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure system identity, users, an interface address and a static default route with correct `set` syntax.
 - Place an IPv4 address under `unit <n> family inet address`.
 - Review with `show | compare` and validate with `commit check` before commit.
 - Use `commit confirmed` as a safety net and know it must be confirmed.
 - Save a rescue configuration after a successful build.
+:::
 
 ## Summary
 

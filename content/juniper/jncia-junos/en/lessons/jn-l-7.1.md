@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ISP connects a new business customer over BGP. The customer will send its two public prefixes, and the ISP must announce them upstream. The provisioning ticket lists the rules: accept only the customer's registered prefixes, nothing more specific than a /24; never announce the ISP's internal management subnets to anyone; and add a community so the upstream team can identify customer routes. A newer engineer asks the obvious question: "Is that a firewall filter?" It is not. Filters act on packets. This ticket is about which **routes** enter and leave the routing table, which is the job of routing policy.
+:::
 
 ## What you need to know
 
@@ -127,22 +127,59 @@ user@isp-pe1> show route advertising-protocol bgp 198.51.100.1
 
 `test policy` shows which routes in the routing table the policy would accept. `receive-protocol` shows what the neighbor sent, and `advertising-protocol` shows what this router sends to a BGP neighbor after export policy.
 
-## Common pitfalls
+### Worked diagnostic: an exact route filter rejects a more-specific prefix
 
+The customer import policy accepts `198.51.100.0/24` with an `exact` route filter and accepts prefixes from `203.0.113.0/23` through `/24` with `upto /24`. A received `198.51.100.0/24` is accepted and tagged; a received `198.51.100.128/25` is rejected by the final `REST` term because it is more specific than the exact match. The two routes can belong to the same address block while receiving different policy outcomes. Inspect the received route, the matching filter type, and the final reject before broadening the policy. If the customer is authorized to announce the /25, update the approved prefix requirement first and choose an appropriate match type. Do not replace `exact` with `orlonger` merely because one observed route was rejected; that would admit every more-specific prefix inside the block.
+
+:::predict The received BGP route `198.51.100.128/25` is rejected, while the registered `198.51.100.0/24` is accepted and tagged. The term uses `route-filter 198.51.100.0/24 exact`, followed by `REST then reject`. What evidence explains the difference?
+The `/25` is more specific and does not match the `exact` filter; it reaches the final reject term. The `/24` matches exactly and is accepted after the community action. Confirm the approved customer prefix list before changing the match type; `orlonger` would broaden the accepted set.
+:::
+
+```oca-lab
+{
+  "id": "jn-l-7.1-test-policy-match-and-export",
+  "type": "branch",
+  "title": "Test policy match and export evidence",
+  "prompt": "Trace the received route through its match type and the applied policy chain.",
+  "trademark": "Illustrative Junos routing-policy exercise based on the lesson's supplied configuration and output.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "`ACME-IN` has an exact filter for `198.51.100.0/24`, a `203.0.113.0/23 upto /24` filter, then `REST then reject`. The neighbor sends `198.51.100.128/25`. What result follows?",
+      "choices": [
+        {"label": "It matches the exact /24 and is accepted with the CUSTOMER community.", "verdict": "avoid", "outcome": "A /25 is more specific than the exact /24 and does not match that route filter.", "explain": "The exact term does not include more-specific prefixes."},
+        {"label": "It reaches the final REST term and is rejected because neither listed filter matches it.", "verdict": "best", "outcome": "The /25 is outside the exact /24 match and outside the separate 203.0.113.0/23 block.", "explain": "The explicit final reject makes the unmatched customer outcome clear.", "next": "second"},
+        {"label": "It is accepted by the BGP default import policy before ACME-IN runs.", "verdict": "avoid", "outcome": "The configured import policy is applied to routes received from this neighbor.", "explain": "Trace the user policy before considering a protocol default."}
+      ]
+    },
+    "second": {
+      "prompt": "`NO-MGMT` rejects `10.255.0.0/16 orlonger` and is applied as export to the upstream. A separate active BGP route `198.51.100.0/24` is not matched. What should the export check show?",
+      "choices": [
+        {"label": "The management prefix is rejected, while the unmatched active BGP route can fall through to the BGP default export policy; verify with `show route advertising-protocol`.", "verdict": "best", "outcome": "The reject term blocks only matching management routes and does not terminate other prefixes.", "explain": "Check the actual advertised set rather than inferring it from the local route table."},
+        {"label": "Every route is rejected because any export policy rejects unmatched routes by default.", "verdict": "avoid", "outcome": "The lesson states that if no user policy decides, the BGP default export accepts active BGP routes.", "explain": "Do not apply a blanket reject assumption to this policy chain."},
+        {"label": "The local route table alone proves the upstream received the route.", "verdict": "avoid", "outcome": "A local active route does not establish the post-policy advertised set.", "explain": "Use the neighbor-specific advertising-protocol view."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using a firewall filter to control routes.** Filters act on packets; routing policy acts on routes.
 - **Forgetting the default policy.** A policy with no terminating action lets the default decide, which may advertise or accept more than you wanted.
 - **Expecting OSPF to advertise static routes by itself.** OSPF's default export rejects them; you need an export policy.
 - **Trying to filter OSPF LSAs with import policy.** Import can only keep external routes out of the local routing table.
 - **Choosing the wrong route filter type.** `exact` misses more specific routes; `orlonger` can accept far too many.
 - **Forgetting a final reject term on a customer import policy.** Without it, BGP's default import accepts everything else the customer sends.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the difference between import and export policy and where each applies.
 - Recall default policies for BGP, OSPF, IS-IS and RIP.
 - Trace a route through terms and a policy chain to the final result.
 - Pick the route filter match type for a requirement.
 - Recognize terminating, flow control and modifying actions.
+:::
 
 ## Summary
 

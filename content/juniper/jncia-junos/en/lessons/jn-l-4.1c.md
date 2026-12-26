@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After a weekend outage, the post-incident review finds three problems. Router logs from different sites could not be lined up because the clocks were minutes apart. Two of the 40 branch switches had a different syslog server from the others, so their logs were missing. And when an engineer broke a switch's uplink configuration, nobody had a recent known-good copy. The network lead opens three action items: one standard block of system settings for all devices, consistent time, and a reliable way back from bad changes. Junos has a feature for each.
+:::
 
 ## What you need to know
 
@@ -119,21 +119,35 @@ user@br-17> request system configuration rescue save
 
 When a bad change breaks the uplink later, the engineer connects to the console and runs `rollback rescue` and `commit` in configuration mode.
 
-## Common pitfalls
+### Separate shared defaults from device evidence
 
+A configuration group is a source of inherited statements, not a second active configuration that automatically overrides local values. When two branches have different syslog destinations, inspect the effective configuration on each device before loading a replacement group. `show configuration system syslog | display inheritance` can show whether the expected group statement appears and whether a local statement is taking precedence. A group definition that is never applied cannot correct either device. For the two exceptions, decide whether the local value is intentional or stale, then remove or retain it according to the approved standard.
+
+Keep operational time and log delivery in the same review because timestamps are only useful when they can be compared. NTP synchronization gives events a common time basis; remote syslog preserves records away from the device that produced them. Neither substitutes for the other. When validating a branch, check NTP associations and inspect the remote log receiver for a new event from that device. A configured server line proves intent, while a received event and synchronized association provide stronger operational evidence.
+
+Use traceoptions only for a bounded diagnostic question. They can provide detailed protocol information that ordinary syslog does not, but their volume can consume storage. Define which symptom is being investigated, where the trace file is written, how long it should run, and who will remove the temporary setting. Confirm that normal syslog continues to work while tracing. This keeps a short investigation from becoming a long-running storage problem.
+
+The rescue configuration and configuration archival serve different recovery needs. A rescue file is a deliberately saved known-good configuration on the device. Archival provides copies away from the device and can preserve a sequence of committed configurations. Saving a rescue after a successful baseline makes later recovery more useful, while off-box archival helps if the device or its local storage fails. Neither feature proves that a particular rollback is safe without checking its contents and the change history. Record when the rescue was saved, which approved baseline it represents, and whether the remote archive received the latest commit.
+
+:::predict Evidence: two branch switches use a different syslog destination, clocks differ by minutes, and the shared group may be overridden locally. Which evidence separates a missing group application from a local override?
+Answer: inspect the effective hierarchy with `show configuration system syslog | display inheritance`, confirm `apply-groups` is present, and compare the local statement with the inherited value before changing the group.
+:::
+
+:::warning Common pitfalls
 - **Expecting a group to override local statements.** Local statements win. Remove the local value if the group should apply.
 - **Forgetting `apply-groups`.** A group that is defined but not applied does nothing.
 - **Leaving traceoptions on.** Trace files grow and can fill `/var/log`. Remove the statement after troubleshooting.
 - **Logging only to local files.** If the device fails, the logs are gone. Send them to a remote server too.
 - **Assuming rollback files are a backup.** They live on the same device. Use archival for off-box copies.
 - **Never updating the rescue configuration.** An old rescue file can be as wrong as the bad change. Save a new one after each approved baseline change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain what configuration groups do and how `apply-groups` and inheritance work.
 - Distinguish syslog from traceoptions and pick the right one for a need.
 - Explain why NTP and SNMP are part of a standard build.
 - Describe configuration archival and the rescue configuration and the commands to use them.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A campus router, `cr-2`, gets a new trunk to a building distribution switch. The ticket says: "Carry VLAN 110 (staff, 10.110.0.0/24) and VLAN 120 (printers, 10.120.0.0/24) on ge-0/0/4 as tagged subinterfaces. Add IPv6 to the staff VLAN. Give the router a loopback address for OSPF and management. Shut ge-0/0/7, which faces a decommissioned lab, but keep its settings." The engineer must do it in one change window and attach proof that each part works.
+:::
 
 ## What you need to know
 
@@ -146,22 +146,95 @@ The `fe80::` line is the IPv6 link-local address, created automatically on every
 
 Check that the switch side tags the same VLAN IDs on the trunk. A unit with a `vlan-id` that the other side does not send stays up in `terse` but has no traffic and no ARP entries. `show arp interface ge-0/0/4.110` shows whether hosts on that VLAN answer.
 
-## Common pitfalls
+### Distinguish configuration state from forwarding evidence
 
+The interface output gives several different clues. A physical interface that is `Admin up` and `Link up` has an enabled local configuration and a detected physical connection. The logical unit line shows whether the configured family and address are present. Those facts do not prove that the far end is tagging the same VLAN or that a host is responding. If VLAN 110 appears in `show interfaces terse` but the expected host is absent from `show arp interface ge-0/0/4.110`, inspect both ends of the trunk and compare the allowed VLAN IDs with the unit's `vlan-id`.
+
+Keep the physical and logical changes together in review. `vlan-tagging` belongs on the physical interface, while each VLAN ID, family and address belongs on its logical unit. A `commit check` can catch unsupported combinations, but it cannot check the switch configuration on the other side. Coordinate any peer change under its own approved change record. Do not alter the local unit to match an assumption when the ticket defines which network belongs on VLAN 110 and which belongs on VLAN 120.
+
+Use evidence from more than one command before declaring the work done. `show interfaces descriptions` helps map the interface to the building and circuit. `show interfaces terse` confirms the physical and unit states and addresses. `show arp` provides evidence that an IPv4 neighbor answered on the intended unit, while a source-specific ping tests reachability beyond the local interface. For IPv6, the link-local address is expected on an IPv6-enabled unit; its presence alone does not prove that the global address or the routed path works.
+
+For `ge-0/0/7`, the ticket asks for an administrative shutdown while preserving its settings. `disable` expresses that intent and leaves the statements available for a later approved reactivation. Verify the Admin state after commit and record that the interface is intentionally down. A physical link-down reading on another enabled interface is a different condition and should be investigated at the cabling or far-end layer before changing configuration. Save the relevant output with the ticket so the next operator can distinguish the planned shutdown from an outage.
+
+:::predict Evidence: unit `ge-0/0/4.110` is up with `vlan-id 110`, but its expected host is absent from ARP; the peer trunk currently allows VLAN 120 only. Which layer should be corrected first?
+Answer: compare the approved VLAN plan with both trunk configurations and correct the peer allowance through its authorized change, then recheck ARP and reachability on unit 110.
+:::
+
+```oca-lab
+{
+  "id": "jn-l-4.2b-vlan-evidence",
+  "type": "branch",
+  "title": "Trace a tagged VLAN with no neighbor",
+  "prompt": "Separate local interface state from evidence about the far-end trunk. Keep the approved VLAN plan as the authority.",
+  "start": "local",
+  "nodes": {
+    "local": {
+      "prompt": "`ge-0/0/4.110` is up with `vlan-id 110`, but no expected host appears in ARP. The peer trunk allows VLAN 120 only. What should the engineer do first?",
+      "choices": [
+        {
+          "label": "Compare the approved VLAN plan with both ends and request the peer VLAN 110 allowance through its approved change.",
+          "verdict": "best",
+          "outcome": "The mismatch is addressed at the trunk that is not carrying the required tag.",
+          "explain": "A local unit being up does not prove that the peer forwards its VLAN.",
+          "next": "verify"
+        },
+        {
+          "label": "Change the local unit to VLAN 120 so it matches the peer without checking the ticket.",
+          "verdict": "avoid",
+          "outcome": "Staff traffic could be mapped to the printer VLAN.",
+          "explain": "The approved network purpose, not a convenient match, determines the VLAN ID."
+        },
+        {
+          "label": "Delete unit 110 because the interface is already up.",
+          "verdict": "avoid",
+          "outcome": "The required staff gateway is removed while the trunk mismatch remains.",
+          "explain": "An up state is not evidence that the unit is unnecessary."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "After the approved peer change, VLAN 110 is allowed on both sides. Which evidence should close the ticket?",
+      "choices": [
+        {
+          "label": "Check `show interfaces terse`, inspect ARP on `ge-0/0/4.110`, and run the approved reachability test.",
+          "verdict": "best",
+          "outcome": "The ticket includes interface state, neighbor evidence, and a path check.",
+          "explain": "These observations answer different questions about the logical unit and forwarding."
+        },
+        {
+          "label": "Use only `show interfaces descriptions`; the label proves the host path works.",
+          "verdict": "avoid",
+          "outcome": "The description identifies purpose but does not prove traffic.",
+          "explain": "Use operational state and neighbor or reachability evidence."
+        },
+        {
+          "label": "Disable the interface and report that the unit is down.",
+          "verdict": "avoid",
+          "outcome": "The required service is intentionally interrupted instead of verified.",
+          "explain": "Do not change the service state to mask a forwarding fault."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Adding units with `vlan-id` but no `vlan-tagging`.** The commit fails, because the physical interface must enable tagging first.
 - **Putting the address on the physical interface.** Addresses always go on a unit.
 - **Using `deactivate` when the port should be shut but kept.** Deactivated configuration is ignored entirely; `disable` is the explicit shutdown.
 - **Giving the loopback a /24.** Use /32 (IPv4) and /128 (IPv6) for a device identity address.
 - **Reading Admin up, Link down as a configuration problem.** It is usually physical or on the far end.
 - **Forgetting that IPv6 creates a link-local address.** It is normal, and routing protocols use it as the next hop.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure IPv4 and IPv6 addresses on interface units with correct syntax.
 - Configure 802.1Q subinterfaces with `vlan-tagging` and `vlan-id`.
 - Choose between `disable`, `deactivate` and `delete` for an interface.
 - Interpret Admin and Link status in `show interfaces terse`.
 - Configure and explain a loopback address.
+:::
 
 ## Summary
 

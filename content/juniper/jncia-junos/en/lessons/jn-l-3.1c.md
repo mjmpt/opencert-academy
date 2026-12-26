@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A branch router in a remote warehouse three hours' drive away needs a new firewall filter on its WAN interface. The change is approved for 22:00. Last month a different engineer pushed a similar filter, cut off SSH, and someone had to drive out at midnight to reach the console. The change manager adds a condition to the ticket: "Show how the change can be reviewed before commit and how the router recovers by itself if access is lost." The engineer prepares a plan using the candidate configuration, `show | compare`, `commit check`, `commit confirmed` and rollback.
+:::
 
 ## What you need to know
 
@@ -148,22 +148,116 @@ user@wh-branch# commit comment "CHG-2291 backout"
 
 The comparison shows exactly what the rollback removes before it takes effect.
 
-## Common pitfalls
+### Review a change without applying it
 
+A warehouse label changed from packing to shipping. Operations wants to review the resulting diff before the next maintenance window. Use the operational prompt to read the active description, then work in configuration mode. The comparison uses a Junos display filter.
+
+```oca-lab
+{
+  "id": "jn-l-3.1c-candidate",
+  "type": "terminal",
+  "guidedCLI": true,
+  "title": "Check a candidate interface description",
+  "prompt": "Guided simulation. The lab starts with a clean candidate, no pending confirmed commit and no other editors. Only the current step is available. The ticket permits staging and validation only.",
+  "hostTitle": "user@wh-branch",
+  "envBadge": "Junos OS simulation",
+  "welcome": "Guided simulation. The lab starts with a clean candidate, no pending confirmed commit and no other editors. Only the current step is available. The ticket permits staging and validation only.",
+  "placeholder": "Enter the current Junos command",
+  "inputLabel": "Junos CLI command",
+  "tasks": [
+    {
+      "id": "step1",
+      "prompt": "Read the committed description of ge-0/0/1 using show configuration.",
+      "promptText": "user@wh-branch>",
+      "hint": "show configuration interfaces ge-0/0/1 description",
+      "accept": [
+        "^show\\s+configuration\\s+interfaces\\s+ge\\-0/0/1\\s+description$"
+      ],
+      "output": "description packing;"
+    },
+    {
+      "id": "step2",
+      "prompt": "Enter configuration mode.",
+      "promptText": "user@wh-branch>",
+      "hint": "configure",
+      "accept": [
+        "^configure$"
+      ],
+      "output": "Entering configuration mode\n\n[edit]"
+    },
+    {
+      "id": "step3",
+      "prompt": "Stage the approved description shipping for ge-0/0/1.",
+      "promptText": "user@wh-branch#",
+      "hint": "set interfaces ge-0/0/1 description shipping",
+      "accept": [
+        "^set\\s+interfaces\\s+ge\\-0/0/1\\s+description\\s+shipping$"
+      ],
+      "output": "[edit]"
+    },
+    {
+      "id": "step4",
+      "prompt": "Compare the candidate with the active configuration.",
+      "promptText": "user@wh-branch#",
+      "hint": "show | compare",
+      "accept": [
+        "^show\\s+\\|\\s+compare$"
+      ],
+      "output": "[edit interfaces ge-0/0/1]\n-   description packing;\n+   description shipping;\n\n[edit]"
+    },
+    {
+      "id": "step5",
+      "prompt": "Validate the candidate without activating it.",
+      "promptText": "user@wh-branch#",
+      "hint": "commit check",
+      "accept": [
+        "^commit\\s+check$"
+      ],
+      "output": "configuration check succeeds\n\n[edit]"
+    },
+    {
+      "id": "step6",
+      "prompt": "Run the original operational command from configuration mode to read the active description again.",
+      "promptText": "user@wh-branch#",
+      "hint": "run show configuration interfaces ge-0/0/1 description",
+      "accept": [
+        "^run\\s+show\\s+configuration\\s+interfaces\\s+ge\\-0/0/1\\s+description$"
+      ],
+      "output": "description packing;\n\n[edit]"
+    }
+  ]
+}
+```
+
+The minus line identifies the active description and the plus line identifies the candidate value. A successful check alone leaves the old description active in this session. The last read verifies that distinction. On a shared device, coordinate cleanup of your pending change before leaving the session. Reset clears this simulation.
+
+### Preserve the change evidence
+
+A successful `commit check` proves that Junos accepts the candidate’s syntax and consistency checks. It does not prove that the intended SSH path, filter behavior, or business traffic works. The five-minute confirmed window provides a recovery guard while the engineer checks those operational outcomes from a new session. If the test fails or the engineer cannot confirm the commit, the prior active configuration returns automatically when the timer expires. The timer is a safety mechanism, not a substitute for an explicit test plan.
+
+For the change record, retain the approved ticket, the candidate comparison, the successful check result, the confirmed-commit time, and the result of the new SSH and business-traffic checks. The confirming `commit comment` links the active configuration to the change. If the next morning reveals an issue, `rollback 1` loads the previous committed state into the candidate; the operator still needs to compare it and commit the backout. This makes the recovery reviewable rather than treating rollback as an invisible undo.
+
+:::predict At 22:00, `commit check` succeeds and the engineer runs `commit confirmed 5`. A new SSH session works and business traffic passes. What action keeps the change active, and what happens if that action is omitted?
+
+**Answer:** Run `commit` again within the five-minute window to confirm the candidate. If it is not confirmed, Junos automatically loads and commits the prior configuration after the timer expires.
+:::
+
+:::warning Common pitfalls
 - **Thinking `rollback 1` restores immediately.** It only loads the candidate. Nothing changes until `commit`.
 - **Forgetting to confirm a `commit confirmed`.** The device rolls back at the end of the window, and a working change disappears.
 - **Using `load override` with a partial file.** Override replaces everything. A file that holds only a firewall filter would erase interfaces and routing.
 - **Skipping `show | compare` after a load.** A merge can change values you did not expect.
 - **Assuming J-Web changes apply instantly.** J-Web also needs a commit.
 - **Expecting more than 50 saved configurations.** Rollback 0 to 49 is the limit; archive to a server for longer history.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the candidate and active configuration model.
 - Choose a commit option for a situation: check, confirmed, comment, scheduled, and-quit.
 - Know the default `commit confirmed` time (10 minutes) and the number of rollback files (0 to 49).
 - Pick the right `load` option: override, merge, replace, set or terminal.
 - Use `show | compare` to review changes and `show system commit` to see history.
+:::
 
 ## Summary
 

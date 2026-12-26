@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small office router, `of-rtr`, has two ways to the internet: a fiber link to the ISP on `ge-0/0/0` (next hop 203.0.113.1) and a backup LTE router on the LAN at 192.168.1.254. Last month the fiber failed and the office was offline for six hours, although the LTE router was working the whole time, because nobody had configured a backup route. The ticket also asks for a summary route of 10.80.0.0/16 toward the head office VPN and a guarantee that traffic to unused parts of that range does not loop. This lab builds and verifies all of it.
+:::
 
 ## What you need to know
 
@@ -135,22 +135,59 @@ user@of-rtr> show route forwarding-table destination 0.0.0.0/0
 user@of-rtr> show route protocol static terse
 ```
 
-## Common pitfalls
+### Worked diagnostic: the active default changes only after the primary next hop is unusable
 
+Before a planned failover test, `show route 0.0.0.0/0 exact` displays the fiber next hop as `*[Static/5]` and the LTE next hop as `[Static/7]`. The backup is configured but inactive because the lower preference value wins while the primary is usable. In the approved test window, synthetic post-failure evidence shows the fiber interface link down and the LTE entry starred at preference 7. That is the expected local-link behavior. It does not prove that the qualified next hop detects a deeper ISP failure while the interface stays up. For the office summary, a lookup for `10.80.1.20` should select the more specific `/24`; an unused `10.80.99.1` should select the `/16` discard. Verify each claim with its exact route lookup rather than assuming the default route or summary behaves as intended.
+
+:::predict The default lookup shows fiber as `*[Static/5]` and LTE as `[Static/7]`; synthetic post-failure evidence shows the fiber link down and LTE starred. What does this prove, and what does it not prove?
+It shows the qualified next hop takes over when the primary's directly connected next hop becomes unreachable. It does not prove detection of an upstream ISP failure while the local fiber link remains up. Separately verify a used `/24` selects the VPN next hop and an unused address selects the `/16` discard.
+:::
+
+```oca-lab
+{
+  "id": "jn-l-6.2-verify-static-failover-and-summary",
+  "type": "branch",
+  "title": "Verify static failover and summary behavior",
+  "prompt": "Use synthetic route-table evidence to distinguish the active next hop and longest match.",
+  "trademark": "Illustrative Junos routing exercise based on the lesson's supplied configuration and output.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Before failure, `show route 0.0.0.0/0 exact` marks fiber `[Static/5]` with `*` and lists LTE `[Static/7]` without `*`. What does this evidence mean?",
+      "choices": [
+        {"label": "LTE is preferred because it has the larger preference value.", "verdict": "avoid", "outcome": "For Junos route preference, the lower value wins while its next hop is usable.", "explain": "The star marks the active fiber route at preference 5."},
+        {"label": "Fiber is active and LTE is the qualified backup; the preference 7 next hop can take over when the primary becomes unreachable.", "verdict": "best", "outcome": "This matches the active marker and the configured higher backup preference.", "explain": "The local-link failover behavior does not test a deeper ISP failure.", "next": "second"},
+        {"label": "Both next hops forward every packet because they are in the same route entry.", "verdict": "avoid", "outcome": "The output marks only one active route next hop for this configured case.", "explain": "Do not infer load balancing from the presence of two next-hop lines."}
+      ]
+    },
+    "second": {
+      "prompt": "Synthetic lookups show `10.80.1.20` using `10.80.1.0/24` through the VPN and `10.80.99.1` using `10.80.0.0/16 Discard`. What do the two results confirm?",
+      "choices": [
+        {"label": "Longest match selects the used /24, while the summary discard catches an unused address in the /16.", "verdict": "best", "outcome": "The more-specific route carries the configured subnet and the less-specific discard prevents fallback for unused space.", "explain": "A route lookup for each address demonstrates the distinct outcomes."},
+        {"label": "The /16 always wins because it covers more addresses than the /24.", "verdict": "avoid", "outcome": "Prefix length, not address-space size, determines the more-specific longest match.", "explain": "The /24 is longer and wins for addresses inside that subnet."},
+        {"label": "The discard route sends unused addresses to the LTE next hop.", "verdict": "avoid", "outcome": "A discard next hop silently drops matching traffic.", "explain": "Keep default-route failover separate from the summary route."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Giving the backup next hop a lower preference than the primary.** Then the backup carries traffic all the time.
 - **Using a next hop that is not directly connected.** The route becomes hidden unless you use `resolve`.
 - **Expecting a static backup to detect upstream failures.** It reacts only when the local next hop becomes unreachable.
 - **Using `reject` where `discard` was meant.** `reject` sends ICMP messages, which can help an attacker map the network and costs RE work.
 - **Forgetting the summary discard route.** Without it, traffic to unused addresses in the range can follow the default route and loop.
 - **Testing failover only in theory.** Pull the cable in a window and record the result.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure static and default routes with correct syntax under `routing-options static`.
 - Build a backup route with `qualified-next-hop` and a higher preference.
 - Choose between `discard` and `reject` next hops.
 - Verify the active route with `show route` and `show route forwarding-table`.
 - Explain why a static route is hidden or inactive.
+:::
 
 ## Summary
 
