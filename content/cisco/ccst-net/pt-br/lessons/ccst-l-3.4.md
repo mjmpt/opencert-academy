@@ -1,14 +1,53 @@
 ---
 id: ccst-l-3.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.4
 lang: pt-br
-title: "Configuração e verificação de conectividade em sistemas operacionais clientes"
-summary: "Demonstre como configurar e verificar a conectividade de rede no Windows, Linux, macOS, Android e iOS usando utilitários do dia a dia e ajustes de rede sem fio."
+title: Configuração e verificação de conectividade em sistemas operacionais clientes
+summary: Demonstre como configurar e verificar a conectividade de rede no Windows, Linux, macOS, Android e iOS usando utilitários do dia a dia
+  e ajustes de rede sem fio.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um kit para novos colaboradores chega com um notebook Windows, uma estação Linux, um Mac emprestado do design, um telefone Android e um iPhone para testes. Cada dispositivo deve entrar no Wi-Fi do escritório, obter um endereço por DHCP, resolver o nome do servidor de arquivos e comprovar alcançabilidade antes do encerramento do chamado de entrega. As telas de configuração variam bastante. A lógica é idêntica em todos eles: conectar à rede correta, obter um endereço, confirmar o gateway, confirmar o DNS e confirmar o destino. Competência de nível inicial significa conduzir qualquer um desses sistemas pelas mesmas cinco verificações sem procurar menus idênticos.
+:::
 
 ## O que você precisa saber
 
@@ -65,21 +104,25 @@ A saída do `ipconfig` no Windows informa adaptador, estado do DHCP, endereço, 
 | Android | Detalhes da rede Wi-Fi | Campos da visão de detalhes | Navegador ou app de ping por nome |
 | iOS | Ajustes e detalhes de Wi-Fi | Prova por página de teste local | Navegador por nome local |
 
-## Armadilhas comuns
+:::predict Um notebook Windows tem um endereço e um gateway válidos. O ping pelo endereço IP funciona, mas o ping pelo nome do servidor de arquivos falha. Qual verificação deve ser feita em seguida?
+Confira o servidor DNS configurado e consulte o nome. Como o teste pelo endereço IP funcionou, o caminho até o destino está operacional.
+:::
 
+:::warning Armadilhas comuns
 - Testar primeiro pelo nome e declarar o DNS quebrado quando a associação nem sequer foi concluída.
 - Confiar no fallback de dados móveis como prova de que o Wi-Fi do escritório funciona.
 - Ignorar rotação de endereço privado e dados de banda em telefones modernos.
 - Aceitar um endereço 169.254 como endereçamento atribuído.
 - Registrar capturas de tela sem o texto do nome da rede, endereço ou gateway.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Cinco verificações: entrada na rede, endereço, gateway, resolução, destino.
 - ipconfig /all acrescenta evidência de concessão DHCP no Windows.
 - ip address e ip route espelham os mesmos fatos no Linux.
 - Desative caminhos de fallback para um teste limpo em dispositivos móveis.
 - Registre nome da rede, banda, taxa, endereço, gateway e DNS.
+:::
 
 ## Resumo
 

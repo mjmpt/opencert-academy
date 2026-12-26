@@ -1,14 +1,52 @@
 ---
 id: ccst-l-3.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.4
 lang: ja
-title: "クライアント OS 上での接続設定と疎通確認"
-summary: "一般的なユーティリティや無線設定を使用して、Windows、Linux、macOS、Android、および iOS でネットワーク接続を設定および確認する方法を示します。"
+title: クライアント OS 上での接続設定と疎通確認
+summary: 一般的なユーティリティや無線設定を使用して、Windows、Linux、macOS、Android、および iOS でネットワーク接続を設定および確認する方法を示します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 新入社員向けの支給セットとして、Windows ノート PC、Linux ワークステーション、デザイン部門から借りた Mac、Android スマートフォン、および検証用の iPhone が届きました。引き渡しチケットをクローズする前に、各デバイスを社内 Wi-Fi に接続し、DHCP でアドレスを取得し、ファイルサーバの名前を解決し、到達性を証明する必要があります。設定画面は OS ごとに大きく異なりますが、確認の論理はどこでも同じです。正しいネットワークに接続し、アドレスを取得し、ゲートウェイを確認し、DNS を確認し、宛先への到達性を確認します。初級レベルのスキルとは、まったく同じメニュー画面を探し回ることなく、これらすべてのシステムで同じ 5 つの確認手順を進められることを意味します。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,21 +103,25 @@ Windows の `ipconfig` 出力には、アダプタ、DHCP の状態、アドレ�
 | Android | Wi-Fi ネットワーク詳細 | 詳細画面の各項目 | ブラウザまたはアプリで名前指定の `ping` |
 | iOS | Wi-Fi 設定と詳細 | ローカルテストページでの確認 | ブラウザでローカル名にアクセス |
 
-## よくある落とし穴
+:::predict WindowsノートPCには有効なアドレスとゲートウェイが設定され、IPアドレスへのpingは成功しますが、ファイルサーバー名へのpingは失敗します。次にどの確認を行うべきですか？
+設定済みのDNSサーバーを確認して名前解決を実行します。IPアドレスへのテストが成功しているため、宛先までの経路は機能していると判断できます。
+:::
 
+:::warning よくある落とし穴
 - アソシエーションが完了していないのに最初に名前でテストし、DNS が壊れていると判断すること。
 - モバイルデータへのフォールバックを、社内 Wi-Fi が動作している証拠として信用すること。
 - 現代のスマートフォンにおけるプライベートアドレスのローテーションや周波数帯情報を無視すること。
 - 169.254 のアドレスを正常に割り当てられたアドレスとして受け入れてしまうこと。
 - ネットワーク名、アドレス、ゲートウェイの文字情報なしにスクリーンショットだけを記録すること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 5 つの確認手順は、接続、アドレス、ゲートウェイ、名前解決、宛先到達です。
 - `ipconfig /all` は Windows 上で DHCP リースの証拠を追加で示します。
 - Linux では `ip address` と `ip route` が同じ事実を示します。
 - モバイル端末でクリーンなテストを 1 回行う際はフォールバック経路を無効にします。
 - ネットワーク名、周波数帯、レート、アドレス、ゲートウェイ、および DNS を記録します。
+:::
 
 ## まとめ
 

@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.3
 lang: ja
-title: "ネットワーク上のエンドポイントデバイス"
-summary: "IoT デバイス、コンピュータ、モバイルデバイス、IP 電話、プリンタ、およびサーバなどのエンドポイントデバイスについて、役割とサポート要件の観点から説明します。"
+title: ネットワーク上のエンドポイントデバイス
+summary: IoT デバイス、コンピュータ、モバイルデバイス、IP 電話、プリンタ、およびサーバなどのエンドポイントデバイスについて、役割とサポート要件の観点から説明します。
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 設備管理のチケットに、報告を停止したバッジリーダ、プリントキューから消えたプリンタ、発信音が鳴らない電話機、そしてディスクが故障したサーバの 4 件が記載されています。4 台のデバイス、1 つのスイッチクローゼット、しかしサポート経路は 4 通りに分かれます。コンピュータは閲覧と計算を行います。電話機は音声を運びます。プリンタは印刷ジョブを受け付けます。サーバは共有サービスをホストします。Internet of Things (IoT) デバイスは最小限のインターフェイスで検知と報告を行います。エンドポイントの種類を特定することで、技術者はどの認証情報、プロトコル、および交換部品が該当するかを判断できます。推測に頼ると訪問が無駄になります。プリンタには存在しないブラウザセッションから再起動することはできないからです。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,18 +73,18 @@ Internet of Things (IoT) デバイスには、ネットワークインターフ�
 Windows 管理 PC から ARP キャッシュを使って 1 台のスイッチ配下のエンドポイントを棚卸しし、サービステストによって各アドレスをデバイスの分類に結び付けます。
 
 ```
-Windows neighbour inventory
+Windowsの近隣機器インベントリ
 arp -a
 ipconfig
 
-Linux neighbour inventory
+Linuxの近隣機器インベントリ
 ip neighbor show
 ip address show
 
-Service guesses by port behaviour
-Port 443 admin page: printer or phone candidate
-Port 22 open with banner: server or IoT candidate
-Port 5060 or 5061 activity: IP phone system candidate
+ポートの動作からサービスを推定
+ポート443の管理ページ: プリンターまたは電話機の可能性
+ポート22が開いてバナーを返す: サーバーまたはIoT機器の可能性
+ポート5060または5061の通信: IP電話システムの可能性
 ```
 
 ARP キャッシュまたはネイバーキャッシュには、ユーザーが言及し忘れるプリンタや電話機を含め、実際にリンク上で通信したアドレスが一覧表示されます。プリンタの Web 管理ページは、暗いラック内の資産管理タグを読むよりも速く正体を確定させます。電話システムは登録トラフィックと専用の呼制御設定によって自らの存在を示します。サーバは DNS 名と開放されたサービスポートから役割が分かります。まず棚卸し、次に交換、その後に再設定を行います。この順序により、ケーブル障害のために正常なハードウェアを交換してしまうミスを防ぎます。
@@ -66,21 +98,25 @@ ARP キャッシュまたはネイバーキャッシュには、ユーザーが�
 | IP 電話 | 音声通話 | 登録状態と VLAN | 発信音および通話品質 |
 | IoT デバイス | 検知、制御、報告 | ベンダーコンソール、台帳 | 特定機能のみ、不規則な時間帯 |
 
-## よくある落とし穴
+:::predict 根拠：ひとつのスイッチ収納室から四件の報告がありました。入退室カードリーダーが報告を停止し、プリンターが印刷キューから消え、電話は発信音がなく、サーバーはディスク障害を報告しています。これらを一件のネットワーク障害として扱うべきですか？
+いいえ。症状は、それぞれ異なる端末の役割とサポート経路を示しています。カードリーダーの到達性と担当者またはベンダーへの連絡経路を確認し、プリンターキューやスプーラーの問題をプリンター本体から切り分け、電話の電源と登録経路を確認し、サーバーのストレージ障害対応手順に従います。共通のネットワーク障害と判断する前に、これらの機器以外の利用者にも影響があるか確認してください。各機器の識別情報、アドレス、場所、影響範囲を記録します。
+:::
 
+:::warning よくある落とし穴
 - プリンタを汎用ログオン可能な小型コンピュータのように扱うこと。
 - 未知のデバイスがインシデントを起こすまで IoT の棚卸しを無視すること。
 - 建物全体で呼制御登録が失敗しているときに、電話機端末単体をデバッグすること。
 - アドレスを予約せず、DHCP によって毎晩プリンタの IP を変更させてしまうこと。
 - どのエンドポイント分類が失敗したかを明記せずにネットワークをテストすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - コンピュータとモバイルデバイスは個人に仕え、サーバは全員に仕えます。
 - プリンタはキューと管理ページを示し、電話機は登録状態を示します。
 - IoT デバイスには台帳管理、所有者、および更新経路が必要です。
 - エンドポイント記録は、繰り返す障害に対してアドレス、ポート、所有者を結び付けます。
 - 障害の影響範囲は、ツールを取り出す前にデバイス分類を明らかにします。
+:::
 
 ## まとめ
 

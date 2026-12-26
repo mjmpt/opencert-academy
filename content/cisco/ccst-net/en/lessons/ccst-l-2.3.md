@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A modern laptop shows two addresses on one interface: a long hexadecimal address starting with 2400 and a shorter address beginning with fe80. A junior technician calls the second one invalid because it does not look like the addresses memorised from IPv4. Both are valid. One is a global unicast address routed across networks. The other is link local, usable only on the local link and paired with neighbor discovery. IPv6 removes NAT from the normal design, expands the address space beyond counting, and writes addresses in a wider hexadecimal form that rewards understanding compression rules.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,25 @@ A global address beginning 2400 sits in global unicast space and is routable. Th
 | Multicast | ff00::/8 | Group delivery | Discovery and services |
 | Unique local | fc00::/7 | One organisation | Private style addressing |
 
-## Common pitfalls
+:::predict Evidence: the laptop has a global unicast address and a fe80 link local address on the same interface. Which address can support communication with a neighbor on the local link, and why is fe80 not invalid?
+The fe80 address is valid for local-link communication and neighbor discovery. Its scope ends at that link, so it is not the address to use for a destination reached through a router. The global unicast address can be used for routed communication when the prefix and route permit it. Record both addresses with their scope instead of removing the link local address as a duplicate.
+:::
 
+:::warning Common pitfalls
 - Using double colon twice in one address.
 - Treating fe80 link local addresses as errors. Every interface has one.
 - Searching IPv6 settings for a broadcast address. IPv6 uses multicast instead.
 - Blocking all ICMPv6 at a firewall and breaking neighbor discovery.
 - Confusing documentation prefix 2001:db8::/32 with a production allocation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - IPv6 is 128 bits in eight hexadecimal groups.
 - Double colon may appear once and compresses zero groups.
 - Link local fe80::/10 is automatic on every interface.
 - SLAAC builds global addresses from router advertisements.
 - Neighbor discovery replaces ARP and uses ICMPv6.
+:::
 
 ## Summary
 

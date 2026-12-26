@@ -1,14 +1,74 @@
 ---
 id: ccst-l-1.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: pt-br
-title: "Aplicações e protocolos"
-summary: "Descreva TCP, UDP, FTP, SFTP, TFTP, HTTP, HTTPS, DHCP, DNS, ICMP e NTP por função, transporte, porta e confiabilidade."
+title: Aplicações e protocolos
+summary: Descreva TCP, UDP, FTP, SFTP, TFTP, HTTP, HTTPS, DHCP, DNS, ICMP e NTP por função, transporte, porta e confiabilidade.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc9110.txt
+  title: HTTP Semantics (RFC 9110)
+  checked: 2026-12-09
+  expect:
+  - Hypertext Transfer Protocol
+  - HTTP semantics
+- url: https://www.rfc-editor.org/rfc/rfc959.txt
+  title: File Transfer Protocol (RFC 959)
+  checked: 2026-12-09
+  expect:
+  - File Transfer Protocol
+  - data connection
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+- url: https://www.rfc-editor.org/rfc/rfc5905.txt
+  title: Network Time Protocol Version 4 (RFC 5905)
+  checked: 2026-12-09
+  expect:
+  - Network Time Protocol
+  - synchronization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um usuário relata que a unidade compartilhada funciona, páginas web carregam devagar, o relógio da impressora atrasa em minutos e um notebook novo mostra um endereço começando com 169.254. Cinco reclamações parecem desconexas até que os nomes dos protocolos as organizem. A unidade compartilhada usa serviços de arquivo sobre TCP. Páginas web usam HTTP sobre TCP, protegidas como HTTPS. Desvio de horário aponta para NTP. Um endereço em 169.254.0.0/16 sinaliza falha de DHCP e endereçamento automático local. Cada protocolo tem uma função, um transporte e portas comuns. O suporte de nível inicial consiste em grande parte em reconhecer qual serviço nomeado é dono do sintoma.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +101,7 @@ O ICMP transporta mensagens de erro e diagnóstico ao lado do IP. Echo Request e
 A partir de um notebook Windows, teste resolução de nomes, tráfego de eco e atribuição de endereço. Os resultados separam DNS, tratamento de ICMP e estado do DHCP.
 
 ```
-Windows checks
+Verificações no Windows
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 printer.local
@@ -63,21 +123,29 @@ O ping ao gateway testa a alcançabilidade IP local. O ping a printer.local test
 | ICMP | Ao lado do IP | Sem porta | Erros e eco |
 | NTP | UDP | 123 | Sincronização de relógio |
 
-## Armadilhas comuns
+### Análise guiada de chamado: associe cada sintoma ao respectivo serviço
 
+O endereço 169.254 é o indício mais forte de que o notebook não obteve sua configuração DHCP habitual. Portanto, verifique primeiro o estado do enlace e os detalhes da concessão, em vez de tentar corrigir a impressora ou o navegador. A unidade compartilhada e as páginas da web usam protocolos de aplicação baseados em TCP, mas seu desempenho pode ter causas diferentes. Uma página lenta, por si só, não prova que o TCP está com problemas. O relógio da impressora aponta para a configuração ou a acessibilidade do NTP. Compare o horário dela com a fonte de tempo configurada. Confirme se o nome da unidade compartilhada é resolvido e se o ponto de extremidade do serviço de arquivos está acessível antes de testar as permissões do usuário. Para o acesso à web, diferencie a consulta de DNS da conexão com o serviço HTTPS. Registre qual protocolo e serviço esperado correspondem a cada verificação. O nome de um protocolo ajuda a delimitar a área da falha, mas o técnico ainda precisa observar um resultado naquele limite. Essa sequência evita agrupar sintomas sem relação em um incidente vago de “rede” e fornece à próxima equipe de suporte um registro reproduzível.
+
+:::predict Um notebook novo tem um endereço 169.254, o relógio da impressora está errado e os usuários relatam lentidão nas páginas. Qual sintoma deve ser investigado primeiro e por quê?
+Comece pelas evidências da concessão DHCP e do enlace do notebook, pois 169.254.0.0/16 indica endereçamento automático local após a falha na obtenção da configuração habitual. Acompanhe separadamente o horário da impressora em relação ao NTP e divida o acesso à web entre a consulta de nomes e o tempo de conexão HTTPS, em vez de tratar tudo como uma única falha.
+:::
+
+:::warning Armadilhas comuns
 - Confundir SFTP com FTPS, ou presumir que FTP criptografa o tráfego.
 - Tratar o ICMP como um serviço TCP ou UDP com número de porta.
 - Chamar um endereço 169.254 de endereço roteado de internet.
 - Culpar servidores web por erros de certificado causados por relógios dessincronizados.
 - Interpretar um ping falho como prova de que o DNS está quebrado quando o ping por IP também falha.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - TCP é confiável e ordenado. UDP é sem conexão e de baixa sobrecarga.
 - FTP é transferência simples em TCP, SFTP é transferência via SSH na porta 22, TFTP é UDP porta 69.
 - HTTP porta 80 é simples, HTTPS porta 443 adiciona TLS.
 - DHCP fornece dados de endereço. DNS fornece nomes. ICMP fornece erros e eco. NTP fornece hora.
 - Saiba de cor as portas 53, 67 e 68, 69, 80, 123, 443 e 22.
+:::
 
 ## Resumo
 

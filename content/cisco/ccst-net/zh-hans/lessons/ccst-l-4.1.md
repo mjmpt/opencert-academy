@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.1
 lang: zh-hans
-title: "解读 Cisco 设备状态指示灯"
-summary: "识别 Cisco 设备上状态指示灯的颜色与闪烁模式，并说明每种指示应在何时上报给工程师。"
+title: 解读 Cisco 设备状态指示灯
+summary: 识别 Cisco 设备上状态指示灯的颜色与闪烁模式，并说明每种指示应在何时上报给工程师。
+origin: ai-draft
+sources:
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一位工程师打电话给现场联系人并提了一个简单的问题：不用打开机柜门，请描述一下交换机上的指示灯状态。现场人员报告看到一个绿灯、一个闪烁的琥珀色灯，以及连接忙碌 PC 的那个端口完全不亮。一分钟内，排查范围就缩小为：设备本身健康但存在单端口故障、设备正在启动，或者堆叠出现了异常。状态指示灯是网络硬件的前面板语言。初级人员只有准确描述灯的颜色、闪烁模式和持续时间，才能向上传递有效证据。模糊的汇报会白白浪费工程师本可精准定位的上门排查。
+:::
 
 ## 核心知识
 
@@ -41,13 +72,13 @@ Cisco 交换机和路由器使用发光二极管 (LED) 显示状态，具体含�
 现场联系人拍下交换机前面板照片。用户报告某一个工位断网，工程师按顺序询问 `PWR`、`SYS` 以及受影响端口的标签状态。
 
 ```
-Front panel reading pattern
-PWR steady green: supply feed present
-SYS steady green: boot completed, system healthy
-Port 12 steady green: link up to desk PC
-Port 13 dark: no link at switch
-Port 13 desk PC shows no cable icon
-Action: check patch cord seating, then wall plate, then in wall run
+前面板指示灯读取示例
+PWR 常亮绿色：电源输入正常
+SYS 常亮绿色：启动完成，系统运行正常
+端口 12 常亮绿色：已连接桌面电脑
+端口 13 熄灭：交换机端无链路
+端口 13 对应的桌面电脑显示未连接网线
+操作：先检查跳线是否插牢，再检查墙面插座，最后检查墙内布线
 ```
 
 电源和系统灯常亮绿色排除了设备整机故障；12 号端口常亮绿色证明交换机对相邻端口工作正常；13 号端口在交换机和终端两端均不亮灯，将故障精准锁定到该端口的物理路径：跳线、墙面面板、水平布线或配线架跳接。此时任何 IP 命令都无法修复一条物理断开的链路。接下来用备用跳线替换测试：如果链路恢复，将旧跳线装袋贴标；如果仍然不亮，则测试墙内链路并请工程师核查交换机端口配置。
@@ -60,21 +91,70 @@ Action: check patch cord seating, then wall plate, then in wall run
 | 端口琥珀色 | 故障或阻塞状态 | 误码或学习状态 | 上报标签名称与闪烁模式 |
 | 端口熄灭 | 无物理链路 | 不适用 | 检查跳线与对端设备电源 |
 
-## 常见误区
+:::predict 交换机的 PWR 和 SYS 指示灯常亮绿色，端口 12 绿灯闪烁，但用户的应用仍然超时。下一步应重点检查哪里？
+该端口已有链路并且正在传输数据，因此记录应用错误，并检查物理链路之上的路径。
+:::
+```oca-lab
+{
+  "id": "ccst-41-light-review",
+  "type": "branch",
+  "title": "读取交换机指示灯",
+  "start": "power",
+  "nodes": {
+    "power": {
+      "prompt": "启动后，PWR 为绿色，SYS 为绿色，而一个办公桌端口在交换机和 PC 两端都不亮。现场联系人首先应报告什么？",
+      "choices": [
+        {
+          "label": "报告端口标签，并检查跳线两端是否插牢。",
+          "verdict": "best",
+          "outcome": "设备看起来运行正常，现已确定暗链路路径以便检查。",
+          "explain": "端口灯不亮表示没有链路。准确的标签和线缆状态有助于确定下一步物理检查。",
+          "next": "timing"
+        },
+        {
+          "label": "更改 PC 的地址和网关设置。",
+          "verdict": "avoid",
+          "outcome": "链路仍未恢复，地址更改还引入了无关变量。",
+          "explain": "两端都没有链路时，地址设置无法恢复物理连接。"
+        }
+      ]
+    },
+    "timing": {
+      "prompt": "SYS 指示灯在启动期间曾亮琥珀色，现在常亮绿色。工单应如何记录？",
+      "choices": [
+        {
+          "label": "仅凭启动时的颜色就报告系统故障仍在持续。",
+          "verdict": "avoid",
+          "outcome": "报告描述的是已经不再出现的状态。",
+          "explain": "当前常亮绿色的状态及其出现时间会影响判断。"
+        },
+        {
+          "label": "记录启动时的琥珀色、当前绿色状态以及经过的时间。",
+          "verdict": "best",
+          "outcome": "工程师可以据此区分正常启动转换和持续异常指示。",
+          "explain": "颜色、标签、闪烁模式和时间信息能让不同型号设备的观察记录都具有参考价值。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 只汇报指示灯颜色，却不说明灯旁边的文字标签。
 - 在通电最初几分钟内就把启动中的琥珀色灯误判为设备故障。
 - 擅自打开带电网络设备外壳检查内部电路板。
 - 在整理机柜外观时随意拔掉堆叠线缆。
 - 交换机端口链路灯根本未亮，却一直在终端上折腾 IP 设置。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 常亮绿色通常表示链路或系统健康正常。
 - 闪烁绿色通常表示端口正在传输流量。
 - 琥珀色按照型号图例提示故障、阻塞或错误状态。
 - 端口不亮代表无物理链路，直至另有证据推翻。
 - 上报时须包含设备、标签、颜色、模式与持续时间。
+:::
 
 ## 总结
 

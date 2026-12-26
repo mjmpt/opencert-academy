@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.5
 lang: es
-title: "Conceptos básicos de conmutación"
-summary: "Explique las tablas de direcciones MAC, el filtrado MAC y los conceptos básicos de VLAN, incluidos el alcance de difusión y los puertos troncales frente a los puertos de acceso."
+title: Conceptos básicos de conmutación
+summary: Explique las tablas de direcciones MAC, el filtrado MAC y los conceptos básicos de VLAN, incluidos el alcance de difusión y los puertos
+  troncales frente a los puertos de acceso.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un switch de laboratorio comienza la mañana sin conocer ninguna dirección. En cuestión de minutos, las PC conectadas, una impresora y una puerta de enlace de router aparecen en su tabla de reenvío. Por la tarde, el tutor mueve una PC a otro punto de pared y la misma dirección aparece en un puerto nuevo mientras el tráfico sigue fluyendo. La conmutación es un comportamiento aprendido con memoria corta. Comprender esa memoria explica el flujo normal de tráfico, los misterios de direcciones duplicadas, las reacciones de seguridad de puerto y por qué existen las VLAN. El examen espera lógica de tabla MAC sin memorizar diseños de pantalla por campo de cada fabricante.
+:::
 
 ## Lo que necesita saber
 
@@ -41,16 +73,16 @@ Mover un dispositivo entre puertos de la misma VLAN es transparente tras volver 
 Lea la caché de vecinos activa en una PC y luego interprete lo que el switch cercano debe haber aprendido del tráfico que reenvía.
 
 ```
-Windows neighbour view
+Vista de vecinos en Windows
 arp -a
 
-Linux neighbour view
+Vista de vecinos en Linux
 ip neighbor show
 
-Switch table concept
-MAC aa:bb:cc:11:22:33 learned on Gi1/0/8 VLAN 20
-Frame to that MAC exits only Gi1/0/8 in VLAN 20
-Unknown unicast floods inside VLAN 20
+Concepto de tabla del conmutador
+MAC aa:bb:cc:11:22:33 aprendida en Gi1/0/8 VLAN 20
+La trama dirigida a esa MAC solo sale por Gi1/0/8 en VLAN 20
+El tráfico unicast desconocido se difunde dentro de VLAN 20
 ```
 
 La caché de la PC demuestra qué dirección MAC de puerta de enlace usa para tramas remotas. El concepto de tabla de switch explica la entrega después de que esa caché resuelve: el aprendizaje de origen fija cada remitente a un puerto y VLAN, los destinos conocidos salen por un puerto y los desconocidos se inundan dentro del límite de la VLAN. Mueva la PC y la siguiente trama saliente vuelve a aprender su puerto. Muévala a un puerto de VLAN diferente y el direccionamiento cambia porque cambió el dominio de difusión. La observación en el host más la lógica de tabla en el switch explica todo el conjunto de síntomas.
@@ -63,21 +95,25 @@ La caché de la PC demuestra qué dirección MAC de puerta de enlace usa para tr
 | Puerto de acceso | Una VLAN sin etiquetar | Conexión de dispositivo final | VLAN errónea da ámbito DHCP erróneo |
 | Puerto troncal | Muchas VLAN etiquetadas | Enlace switch a switch o router | La VLAN nativa debe coincidir en ambos extremos |
 
-## Errores comunes
+:::predict Una PC trasladada aparece ahora en otro puerto del switch, pero su dirección y puerta de enlace cambiaron después del traslado. ¿Qué debería verificar el técnico?
+Compara la asignación de VLAN del nuevo puerto con el mapa de puertos documentado, porque otro dominio de difusión puede proporcionar un ámbito DHCP y una puerta de enlace distintos.
+:::
 
+:::warning Errores comunes
 - Esperar que un switch enrute entre VLAN sin un dispositivo de capa 3.
 - Llamar a una dirección IP de administración una entrada de tabla de reenvío para hosts.
 - Desconectar dispositivos y esperar que las entradas aprendidas desaparezcan al instante. Los temporizadores de envejecimiento rigen la caducidad.
 - Tratar el filtrado MAC como autenticación sólida contra suplantación.
 - Conectar una PC a un puerto de VLAN de impresoras y culpar a los servidores DHCP.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Los switches aprenden direcciones MAC de origen por puerto y VLAN.
 - Unicast conocido sale por un puerto. Unicast desconocido se inunda en la VLAN.
 - La difusión permanece dentro del dominio de difusión de la VLAN.
 - Las VLAN necesitan routers o switches de capa 3 entre ellas.
 - Los puertos de acceso transportan una VLAN. Los troncales transportan muchas VLAN etiquetadas.
+:::
 
 ## Resumen
 

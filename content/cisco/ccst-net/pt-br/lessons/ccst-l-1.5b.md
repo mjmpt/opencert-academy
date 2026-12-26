@@ -1,14 +1,52 @@
 ---
 id: ccst-l-1.5b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: pt-br
-title: "Serviços de nomes e endereços em profundidade: DNS e DHCP"
-summary: "Aprofunde o entendimento de DNS e DHCP, incluindo caches, tipos de registros, troca DORA, concessões, relay e assinaturas de falha."
+title: 'Serviços de nomes e endereços em profundidade: DNS e DHCP'
+summary: Aprofunde o entendimento de DNS e DHCP, incluindo caches, tipos de registros, troca DORA, concessões, relay e assinaturas de falha.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um notebook de filial inicializa toda manhã em um pequeno desastre. O endereço parece certo, o e-mail falha por nome e uma impressora antiga mantém um nome de rede desaparecido em um atalho. Três dias de chamados apontam para três culpados diferentes até que alguém alinha as evidências: o notebook renovou sua concessão (lease) a partir de um relay, o cache do resolvedor manteve uma resposta obsoleta e o registro da impressora apontava para um endereço desativado. Serviços de nomes e endereços falham silenciosamente e discutem por meio de caches. Profundidade em DNS e DHCP transforma essas discussões em vereditos de cinco minutos com nslookup e visualizações de concessões.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +79,7 @@ A ordem combinada de evidências é fixa. Leia primeiro a concessão para saber 
 Execute a ordem combinada de evidências em um notebook Windows onde o e-mail por nome falha enquanto os testes por endereço passam.
 
 ```
-Windows evidence order
+Ordem das evidências no Windows
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 203.0.113.25
@@ -60,21 +98,29 @@ A saída da concessão nomeia o resolvedor configurado. As respostas de endereç
 | Nome resolve incorretamente | Cache DNS ou arquivo hosts | Comparação com consulta direta ao servidor | Dados autoritativos, limpar cache como prova |
 | Nomes lentos, endereços rápidos | Família DNS ou caminho | Consultas A e AAAA | Caminho do resolvedor e completude IPv6 |
 
-## Armadilhas comuns
+### Análise guiada de chamado: diferencie uma concessão de um registro de nome
 
+O endereço do notebook parece correto, mas isso apenas confirma a configuração que ele possui no momento. Verifique a origem da concessão e o horário da renovação para confirmar que o relay entregou uma oferta atual para a sub-rede correta. Em seguida, consulte o resolvedor configurado para obter a resposta do serviço de e-mail e compare-a com o registro atual esperado. Um cache local desatualizado pode manter um resultado antigo mesmo depois da alteração de um registro autoritativo. Portanto, anote se uma nova consulta feita de outro cliente ou resolvedor retorna um resultado diferente. O atalho da impressora é um problema separado de registro: se o nome aponta para um endereço desativado, limpar o cache do notebook não atualiza o registro nem corrige o endereço da impressora. Combine a correção com quem administra a zona e depois confirme a resposta do resolvedor da filial, após o tempo de vida do cache pertinente. Mantenha as evidências de DHCP e DNS em campos separados do chamado, pois uma renovação bem-sucedida não comprova a resolução de nomes, e uma resposta DNS correta não comprova que o host tem uma concessão válida. Assim, evitam-se reinicializações repetidas que apagam evidências sem corrigir a origem do problema.
+
+:::predict O notebook da filial renovou a concessão por meio de um relay, o e-mail falha quando acessado pelo nome e o atalho da impressora é resolvido para um endereço desativado. O que deve ser verificado de forma independente?
+Verifique a origem, a sub-rede e o estado de renovação da concessão do notebook. Depois, inspecione separadamente a resposta do e-mail no resolvedor e o registro da impressora. Compare os resultados antigos em cache com uma nova consulta e confirme a propagação do registro corrigido. Uma concessão DHCP válida não corrige os dados de DNS.
+:::
+
+:::warning Armadilhas comuns
 - Culpar geradores de DNS quando o cliente nunca recebeu uma concessão.
 - Limpar caches repetidamente como cura permanente para dados autoritativos errados.
 - Ignorar servidores DHCP não autorizados por trás de gateways errados intermitentes.
 - Testar apenas nomes IPv4 durante atrasos em ambiente dual stack.
 - Deixar impressoras trocarem de endereço toda noite em vez de reservar concessões.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - DORA resume Discover, Offer, Request, Acknowledgement.
 - Relays transportam broadcasts DHCP através de fronteiras roteadas.
 - Reservas estabilizam endereços de infraestrutura.
 - Caches transformam respostas DNS em evidências cronometradas por TTL.
 - nslookup contra um servidor nomeado separa cache de autoridade.
+:::
 
 ## Resumo
 

@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: pt-br
-title: "Tecnologias Wi-Fi, celular e cabeadas"
-summary: "Diferencie tecnologias de rede Wi-Fi, celular e cabeadas, incluindo bandas 802.11, cobre, fibra e fontes de interferência."
+title: Tecnologias Wi-Fi, celular e cabeadas
+summary: Diferencie tecnologias de rede Wi-Fi, celular e cabeadas, incluindo bandas 802.11, cobre, fibra e fontes de interferência.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um tablet de armazém opera rápido no Wi-Fi da doca de carga, arrasta-se perto do forno de micro-ondas na copa e funciona perfeitamente nos dados celulares do lado de fora do prédio. O computador de mesa ao lado do tablet nunca muda de velocidade porque trafega por cabo. Mesma organização, três tecnologias, três comportamentos. A Ethernet cabeada isola o tráfego dentro de um cabo. O Wi-Fi compartilha espectro de rádio com vizinhos e eletrodomésticos. O celular trafega por uma rede de operadora construída para mobilidade em grandes áreas. O exame espera conhecimento de bandas, consciência sobre interferências e definição clara de onde cada tecnologia tem o melhor uso.
+:::
 
 ## O que você precisa saber
 
@@ -41,19 +73,19 @@ O escopo de segurança acompanha a tecnologia. Caminhos celulares atravessam a i
 Compare as tecnologias a partir de um único notebook Windows forçando um teste cabeado, um teste em Wi-Fi e um teste via ponto de acesso celular contra o mesmo servidor. Registre interface e taxa em cada etapa.
 
 ```
-Windows interface check
+Verificar interface no Windows
 netsh wlan show interfaces
 ipconfig
 
-Linux radio check
+Verificar rádio no Linux
 ip link show
 iw dev wlan0 link
 
-Test pattern
-Wired: file copy timer to server
-Wi-Fi near access point: repeat timer
-Wi-Fi beside microwave oven: repeat timer
-Cellular hotspot: repeat timer
+Padrão de teste
+Cabeado: cronometrar cópia de arquivo para o servidor
+Wi-Fi perto do ponto de acesso: repetir a medição
+Wi-Fi ao lado do forno de micro-ondas: repetir a medição
+Ponto de acesso celular: repetir a medição
 ```
 
 O desempenho no Wi-Fi muda conforme o local e a atividade de eletrodomésticos, enquanto os resultados cabeados permanecem constantes. A saída de `iw dev` no Linux mostra o sinal e a taxa de transmissão para o access point associado. Um teste via ponto de acesso celular comprova a saúde da aplicação independentemente das redes do prédio. Quando apenas a posição do Wi-Fi na copa falha, interferência e congestionamento de canal sobem para o topo da lista. Quando todas as tecnologias falham para um servidor, o servidor ou seu caminho é o responsável pela falha.
@@ -65,21 +97,25 @@ O desempenho no Wi-Fi muda conforme o local e a atividade de eletrodomésticos, 
 | Wi-Fi 802.11 | WLAN | Tempo no ar compartilhado | Clientes móveis em um prédio |
 | Celular | WAN | Rede compartilhada de operadora | Campo e enlaces de failover |
 
-## Armadilhas comuns
+:::predict Evidência: o tablet do depósito fica lento ao lado do micro-ondas da copa no Wi-Fi, funciona pela rede celular do lado de fora e o computador desktop cabeado próximo continua estável. Qual caminho o técnico deve investigar primeiro?
+Investigue primeiro a banda Wi-Fi do tablet, o canal e as condições locais de rádio. O resultado pela rede celular mostra que a tarefa funciona por outro caminho de acesso, e o computador desktop cabeado oferece uma comparação local estável. Registre o local do tablet, a banda, o canal, o sinal e o horário. Depois, repita a mesma tarefa por Ethernet, se disponível. O padrão sustenta a hipótese de um problema no caminho sem fio, mas ainda não identifica uma configuração específica do ponto de acesso.
+:::
 
+:::warning Armadilhas comuns
 - Chamar o serviço celular de WLAN apenas porque não há cabo visível.
 - Confiar nas barras de sinal sem evidências de utilização de canal ou retransmissões.
 - Esperar alcance de 2.4 GHz com velocidade de 6 GHz na mesma sala.
 - Culpar a aplicação antes de existir um teste de linha de base cabeado.
 - Aumentar a potência do access point invadindo vizinhos e piorando o congestionamento.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Enlaces cabeados são privados, guiados e estáveis.
 - 2.4 GHz alcança mais longe. 5 GHz e 6 GHz oferecem mais capacidade e canais.
 - Micro-ondas, Bluetooth e redes vizinhas perturbam a banda de 2.4 GHz.
 - Celular é mobilidade em WAN de operadora com custo de assinatura.
 - Comprove serviços no cabo antes de depurar caminhos de rádio.
+:::
 
 ## Resumo
 

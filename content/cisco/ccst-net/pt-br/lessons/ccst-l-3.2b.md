@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.2b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: pt-br
-title: "Diagnóstico de rede sem fio por banda, canal e localização"
-summary: "Diagnostique Wi-Fi por banda, canal, localização e capacidade do cliente, incluindo interferência, roaming e testes comparativos cabeados."
+title: Diagnóstico de rede sem fio por banda, canal e localização
+summary: Diagnostique Wi-Fi por banda, canal, localização e capacidade do cliente, incluindo interferência, roaming e testes comparativos cabeados.
+origin: ai-draft
+sources:
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma ala clínica relata Wi-Fi perfeito pela manhã e velocidades que despencam à tarde. Os access points nunca reiniciam. As senhas nunca mudam. As barras de sinal parecem idênticas nos dois horários. Localização e interferência contam a história: o forno de micro-ondas na sala da equipe liga ao lado de uma célula de 2.4 GHz, inquilinos vizinhos iniciam streaming noturno em canais sobrepostos e um coletor legado arrasta sua célula para a menor taxa para todos que compartilham o tempo no ar. O diagnóstico sem fio é trabalho de detetive ambiental. Banda, canal, localização, horário e conjunto de clientes formam o conjunto de evidências que separa falhas de rádio de falhas de aplicação.
+:::
 
 ## O que você precisa saber
 
@@ -41,18 +73,18 @@ Os critérios de encerramento espelham o trabalho cabeado. Repita a tarefa origi
 Audite o estado sem fio do tablet da clínica com falha na sala da equipe e, em seguida, repita a tarefa via cabo na mesma sala.
 
 ```
-Windows audit commands
+Comandos de auditoria no Windows
 netsh wlan show interfaces
 netsh wlan show profiles
 
-Linux audit commands
+Comandos de auditoria no Linux
 iw dev wlan0 link
 ip address show
 
-Baseline pattern
-Wi-Fi task at failing desk during lunch period
-Wired task at same desk minutes later
-Wi-Fi task beside access point
+Padrão de referência
+Tarefa de Wi-Fi na mesa com falha durante o almoço
+Tarefa cabeada na mesma mesa minutos depois
+Tarefa de Wi-Fi ao lado do ponto de acesso
 ```
 
 A saída da interface informa banda, canal, sinal e taxas negociadas para a associação com falha. O histórico de perfis expõe redes candidatas que o cliente pode preferir inesperadamente. O sucesso cabeado na mesma mesa isola as condições de rádio da saúde da aplicação. O sucesso ao lado do access point com falha na mesa localiza cobertura ou interferência. O horário do almoço somado à associação em 2.4 GHz aponta para padrões de eletrodomésticos e congestionamento que justificam revisão do plano de canais. Evidências de localização, horário e banda agora concordam em um único ramo da árvore de falhas.
@@ -65,21 +97,70 @@ A saída da interface informa banda, canal, sinal e taxas negociadas para a asso
 | Padrão de horário | Estável ao longo das horas | Desaba no almoço | Congestionamento ou ciclo de aparelho |
 | Linha de base cabeada | Mesma tarefa passa no cabo | Mesma tarefa falha no cabo | Sair do sem fio, testar caminho do serviço |
 
-## Armadilhas comuns
+:::predict Evidência: o Wi-Fi da clínica falha no horário do almoço em uma mesa, o tablet informa 2.4 GHz e a mesma tarefa funciona por Ethernet nessa mesa. Que evidências devem ser coletadas na próxima visita?
+Registre a banda do cliente, o canal, o sinal, a taxa negociada, a identificação do ponto de acesso, se disponível, o local exato da mesa e o horário. Repita a mesma tarefa na mesa e ao lado do ponto de acesso durante o almoço. O teste cabeado separa o serviço do caminho sem fio, enquanto os padrões de local e horário ajudam a diferenciar cobertura fraca de congestionamento ou interferência local. Mantenha as medições juntas antes de alterar o plano de canais.
+:::
+```oca-lab
+{
+  "id": "ccst-32b-wireless-evidence-v1",
+  "type": "branch",
+  "title": "Compare o caminho sem fio da clínica",
+  "start": "baseline",
+  "nodes": {
+    "baseline": {
+      "prompt": "Um tablet da clínica falha na mesma tarefa pelo Wi-Fi no horário do almoço, mas funciona por Ethernet na mesa. Qual deve ser a primeira conclusão do técnico?",
+      "choices": [
+        {
+          "label": "A causa foi confirmada como sendo o servidor do aplicativo.",
+          "verdict": "avoid",
+          "outcome": "As evidências indicam que não se trata de uma falha geral do serviço.",
+          "explain": "A mesma tarefa funciona pela conexão cabeada."
+        },
+        {
+          "label": "O caminho sem fio é a principal área suspeita. Registre evidências de rádio e do local.",
+          "verdict": "best",
+          "outcome": "As próximas verificações se concentram no caminho de acesso afetado.",
+          "explain": "O resultado cabeado demonstra que a tarefa pode funcionar naquele horário.",
+          "next": "measure"
+        }
+      ]
+    },
+    "measure": {
+      "prompt": "O tablet está em 2.4 GHz em uma mesa, e a falha ocorre no horário do almoço. Qual comparação acrescenta evidências mais úteis?",
+      "choices": [
+        {
+          "label": "Registre banda, canal, sinal, taxa, local e horário. Depois, repita o teste nas proximidades.",
+          "verdict": "best",
+          "outcome": "As anotações ajudam a separar efeitos do local dos padrões de horário.",
+          "explain": "Uma comparação controlada contextualiza as medições de rádio."
+        },
+        {
+          "label": "Altere os canais imediatamente e use a quantidade de reclamações seguintes como referência.",
+          "verdict": "avoid",
+          "outcome": "A relação entre causa e efeito continua indefinida.",
+          "explain": "Uma alteração sem um valor de referência registrado não explica o padrão."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Julgar o Wi-Fi apenas pelas barras de sinal.
 - Testar somente ao lado do access point e declarar a célula saudável.
 - Ignorar limites de banda do cliente e capacidades de fluxo único.
 - Alterar canais diariamente sem evidências datadas.
 - Culpar aplicações antes de existirem resultados da linha de base cabeada.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Banda, canal, sinal, taxa, localização e horário formam a evidência sem fio.
 - 2.4 GHz oferece alcance com exposição a sobreposição e interferência.
 - 5 GHz e 6 GHz oferecem capacidade em alcance mais curto.
 - Clientes fazem roaming e permanecem presos de maneiras que moldam os sintomas.
 - Linhas de base cabeadas isolam falhas de rádio de forma decisiva.
+:::
 
 ## Resumo
 

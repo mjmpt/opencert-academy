@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: ja
-title: "Wi-Fi、セルラー、および有線技術"
-summary: "802.11 周波数帯、銅線、光ファイバ、および干渉源を含め、Wi-Fi、セルラー、有線ネットワーク技術の違いを識別します。"
+title: Wi-Fi、セルラー、および有線技術
+summary: 802.11 周波数帯、銅線、光ファイバ、および干渉源を含め、Wi-Fi、セルラー、有線ネットワーク技術の違いを識別します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 倉庫のタブレットは搬入口の Wi-Fi では高速に動作し、休憩室の電子レンジの近くでは極端に遅くなり、建物の外に出るとセルラーデータ上で完璧に動作します。タブレットの横にあるオフィスのデスクトップ PC はケーブルで接続されているため速度が変化しません。同じ組織でありながら、3 つの技術で 3 通りの挙動を示しています。有線 Ethernet はケーブル内にトラフィックを分離します。Wi-Fi は近隣ネットワークや電化製品と無線周波数帯を共有します。セルラーは広域でのモビリティ向けに構築されたキャリアネットワークを利用します。試験では、周波数帯の知識、干渉への認識、および各技術がどのような場面で強みを発揮するかの明確な理解が求められます。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,19 +73,19 @@ Wi-Fi は IEEE 802.11 に準拠して動作します。2.4 GHz 帯は到達距�
 1 台の Windows ノート PC から同じサーバに対して有線テスト、Wi-Fi テスト、およびセルラーホットスポットテストを強制的に実行し、技術を比較します。毎回インターフェイスと速度を記録します。
 
 ```
-Windows interface check
+Windowsのインターフェース確認
 netsh wlan show interfaces
 ipconfig
 
-Linux radio check
+Linuxの無線確認
 ip link show
 iw dev wlan0 link
 
-Test pattern
-Wired: file copy timer to server
-Wi-Fi near access point: repeat timer
-Wi-Fi beside microwave oven: repeat timer
-Cellular hotspot: repeat timer
+テストパターン
+有線: サーバーへのファイルコピー時間を測定
+アクセスポイント付近のWi-Fi: 時間測定を繰り返す
+電子レンジのそばのWi-Fi: 時間測定を繰り返す
+携帯電話のホットスポット: 時間測定を繰り返す
 ```
 
 有線の結果が一定である一方、Wi-Fi の結果は場所や家電製品の稼働状況によって変化します。Linux の `iw dev` 出力は、関連付けられたアクセスポイントの信号強度と送信レートを示します。セルラーホットスポットのテストは、建物のネットワークから独立したアプリケーションの健全性を証明します。休憩室の Wi-Fi の場所だけで失敗する場合、干渉とチャネルの混雑が最優先の調査対象になります。1 台のサーバに対してすべての技術で失敗する場合は、サーバまたはその経路に障害の原因があります。
@@ -65,21 +97,25 @@ Cellular hotspot: repeat timer
 | Wi-Fi 802.11 | WLAN | 無線通信時間の共有 | 建物内のモバイルクライアント |
 | セルラー | WAN | キャリア共有ネットワーク | 現場作業およびフェイルオーバーリンク |
 
-## よくある落とし穴
+:::predict 根拠：倉庫のタブレットは休憩室の電子レンジのそばでWi-Fiが遅くなりますが、外では携帯回線で動作し、近くの有線デスクトップは安定しています。技術者が最初に調べるべき経路はどれですか？
+まずタブレットのWi-Fi帯域、チャネル、周辺の無線状況を調べます。携帯回線で動作することから別の接続経路ならタスクを実行でき、有線デスクトップは安定したローカルの比較対象になります。タブレットの場所、帯域、チャネル、信号、時刻を記録し、可能であれば同じタスクをEthernetでも再実行してください。この状況は無線経路に原因があるという仮説を支持しますが、特定のアクセスポイント設定が原因だとはまだ判断できません。
+:::
 
+:::warning よくある落とし穴
 - ケーブルが見えないからという理由で、セルラーサービスを WLAN と呼んでしまうこと。
 - チャネル使用率や再送の証拠を確認せずに信号バーを信用してしまうこと。
 - 同じ部屋の中で 2.4 GHz の到達距離と 6 GHz の速度を同時に期待すること。
 - 有線での基準テストを行わずにアプリケーションを責めてしまうこと。
 - 隣接するアクセスポイントに対抗して出力電力を上げ、混雑を悪化させてしまうこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 有線リンクはプライベートで誘導されており、安定している。
 - 2.4 GHz は遠くまで届く。5 GHz と 6 GHz は大容量と多数のチャネルを提供する。
 - 電子レンジ、Bluetooth、および近隣ネットワークは 2.4 GHz に干渉する。
 - セルラーは契約コストを伴うキャリアの WAN モビリティ技術である。
 - 無線経路をデバッグする前に、有線でサービスの正常性を証明する。
+:::
 
 ## まとめ
 

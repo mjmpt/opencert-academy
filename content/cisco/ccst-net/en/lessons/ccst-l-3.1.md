@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A classroom refit leaves a box of mixed leads on the desk. Some ends click into laptop ports with eight spring contacts. Some thinner plugs fit only the old telephone wall plates. Some thick leads with bayonet style collars sit beside yellow fibre patch cords tipped with small square connectors. Students must sort copper Ethernet, telephone style wiring, coaxial television cabling, and fibre by sight before any troubleshooting starts. Cable identification is a physical skill. The wrong cord in the right hand creates faults that look exactly like network faults, from link down to one way traffic.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,70 @@ ip link output includes link state and often negotiated details on the terminal 
 | Multimode fibre LC or SC | Light coloured jacket often | In building backbone | Mode and connector match |
 | Single mode fibre | Narrow core, yellow jacket often | Campus and provider links | Laser grade equipment needed |
 
-## Common pitfalls
+:::predict Evidence: the classroom cable seats in a data jack, but the endpoint reports link down; the cable has a narrow telephone style modular plug. What is the safest next check?
+Read the port and cable labels, then use an appropriate cable tester or known correct Ethernet patch lead. A plug seating physically does not prove that its contacts match the Ethernet pairs. Do not force or repurpose the telephone lead in the data port. If a known good cable restores link, document and remove the mismatched lead; if not, continue with port status and the remaining physical path.
+:::
+```oca-lab
+{
+  "id": "ccst-31-cable-triage-v1",
+  "type": "branch",
+  "title": "Trace the classroom link fault",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "A classroom endpoint is link down and the installed lead has a telephone style plug. What is the first safe action?",
+      "choices": [
+        {
+          "label": "Check labels and test with the correct Ethernet lead.",
+          "verdict": "best",
+          "outcome": "The technician can isolate a lead mismatch safely.",
+          "explain": "Physical fit alone does not establish correct Ethernet wiring.",
+          "next": "result"
+        },
+        {
+          "label": "Push the plug harder until it locks into the jack.",
+          "verdict": "avoid",
+          "outcome": "The port or connector may be damaged.",
+          "explain": "A connector mismatch is not fixed by force."
+        }
+      ]
+    },
+    "result": {
+      "prompt": "A known good Ethernet patch cord restores link. What should the ticket record?",
+      "choices": [
+        {
+          "label": "Record the mismatched lead and replace it with the correct cable.",
+          "verdict": "best",
+          "outcome": "The physical cause is documented and corrected.",
+          "explain": "The successful substitution ties the symptom to the original lead."
+        },
+        {
+          "label": "Replace the switch because the original link was down.",
+          "verdict": "avoid",
+          "outcome": "Healthy switching hardware may be replaced without cause.",
+          "explain": "The known good cable restored link, identifying the lead as the issue."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Forcing an RJ-11 telephone plug into a data jack because it seats.
 - Assuming a four pair gigabit link works at full speed with a damaged pair.
 - Exceeding 100 metres of twisted pair without an active device or fibre.
 - Mixing single mode fibre with multimode equipment at either end.
 - Handling fibre connector faces and then blaming the far end for loss.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - RJ-45 serves Ethernet patch cords with eight contacts.
 - RJ-11 serves telephone lines and must stay out of data jacks.
 - Coax serves television and radio plant, not modern Ethernet drops.
 - Multimode serves short runs. Single mode serves long runs.
 - Straight through suits host to switch. Auto MDIX handles old crossover cases.
+:::
 
 ## Summary
 

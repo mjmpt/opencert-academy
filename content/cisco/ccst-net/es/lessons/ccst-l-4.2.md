@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.2
 lang: es
-title: "Cableado a partir de un diagrama de red"
-summary: "Utilice un diagrama de red proporcionado para conectar cables de conexión entre switches y routers en topologías pequeñas, incluida la alimentación y la disposición del bastidor."
+title: Cableado a partir de un diagrama de red
+summary: Utilice un diagrama de red proporcionado para conectar cables de conexión entre switches y routers en topologías pequeñas, incluida la
+  alimentación y la disposición del bastidor.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un ingeniero desliza un diagrama de una página sobre el escritorio. Dos switches de acceso, un router, dos paneles de parcheo y una fila de puntos de pared etiquetados deben convertirse en una red pequeña funcional antes de que llegue el personal. Cada cable tiene un inicio y un fin con nombre. Las regletas de alimentación se colocan en el lado correcto del bastidor. Nada se improvisa. La lectura de diagramas convierte un enredo de cables azules en una secuencia: alimentación al final, parcheo de cobre por etiqueta, fibra por par etiquetado, conexiones de panel de parcheo según mapa de puertos. El examen llama a esto conectar los cables apropiados a partir de un diagrama de ingeniero, y la puntuación premia el orden y el etiquetado tanto como la rapidez.
+:::
 
 ## Lo que necesita saber
 
@@ -41,12 +73,12 @@ La disciplina de cambios protege el próximo incidente. Etiquete ambos extremos 
 Conecte el puerto 24 del switch SW1 al puerto 24 del panel de parcheo PP1 para el punto de pared W24, luego verifique el enlace y la velocidad negociada desde la PC de escritorio.
 
 ```
-Diagram lines
-SW1 Gi1/0/24 to PP1 port 24
-PP1 port 24 to wall point W24 by fixed horizontal run
-W24 to desk PC by short patch cord
+Líneas del diagrama
+SW1 Gi1/0/24 a PP1 puerto 24
+PP1 puerto 24 al punto de pared W24 mediante cableado horizontal fijo
+W24 a la computadora de escritorio mediante un cable de interconexión corto
 
-Verification session
+Sesión de verificación
 ip link show
 ping -c 4 192.168.20.1
 ```
@@ -61,21 +93,25 @@ El enlace en el switch más el enlace en la PC demuestran el asentamiento del ca
 | Número de panel de parcheo | Cruce de cableado fijo | Cable corto según mapa de puertos | Prueba de enlace de punto de pared a PC |
 | Etiqueta de regleta eléctrica | Alcance de alimentación y circuito | Carga según plan, etiquetar salida | Indicadores de arranque pasan |
 
-## Errores comunes
+:::predict El diagrama conecta SW1 Gi1/0/24 con PP1 puerto 24 y luego con el punto de pared W24, pero la PC del escritorio informa un enlace de 100 Mbit/s cuando se espera gigabit. ¿Qué evidencia debería comprobarse primero?
+Confirma la categoría del cable de conexión y el estado de los pares; luego compara ambos extremos con el diagrama antes de investigar la configuración.
+:::
 
+:::warning Errores comunes
 - Parchear por proximidad en lugar de seguir las etiquetas del diagrama.
 - Doblar cables de fibra más allá de lo permitido por el radio de curvatura.
 - Encender todo a la vez antes de verificar el arranque.
 - Dejar cables antiguos conectados sin registro de su propósito.
 - Olvidar los kits de consola hasta que se necesita acceso de administración.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Los diagramas nombran dispositivos, interfaces, medios y extremos.
 - La disposición del bastidor protege flujo de aire, soporte y bucles de servicio.
 - Los parcheos de cobre siguen mapas de puertos del panel. La fibra sigue modo y polaridad.
 - El orden de encendido es núcleo primero, enlaces ascendentes segundo, acceso al final.
 - Ambos extremos de cada cable llevan etiqueta.
+:::
 
 ## Resumen
 

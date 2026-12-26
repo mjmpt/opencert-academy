@@ -1,14 +1,45 @@
 ---
 id: ccst-l-1.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.4
 lang: zh-hans
-title: "云服务与本地部署服务"
-summary: "对比云服务与本地部署应用及服务，涵盖公有云、私有云、混合云以及 SaaS、PaaS 和 IaaS。"
+title: 云服务与本地部署服务
+summary: 对比云服务与本地部署应用及服务，涵盖公有云、私有云、混合云以及 SaaS、PaaS 和 IaaS。
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一所学校通过服务商运行电子邮件系统，将学生档案保存在机柜里的一台服务器上，并允许教师在家通过 VPN 办公。在一次暴风雨中，学校的宽带线路中断了。手机通过蜂窝数据依然可以收发邮件，楼内的教职工仍能访问机柜里的服务器，但家中的教师无法访问学生档案。只知道“网络”一词的技术人员无法解释这种分裂现象。部署模式解释了原因。硬件、操作系统、更新补丁和备份的责任会在学校和服务商之间转移，具体取决于服务属于本地部署 (on-premises)、软件即服务 (SaaS)、平台即服务 (PaaS) 还是基础设施即服务 (IaaS)。
+:::
 
 ## 核心知识
 
@@ -41,10 +72,10 @@ summary: "对比云服务与本地部署应用及服务，涵盖公有云、私�
 按电话排查式的可达性记录整理学校的资产情况，每一行写明服务运行位置以及由谁负责各层补丁。
 
 ```
-Email SaaS: browser mail works on cellular data, fails in school during broadband outage
-Records server on premises: works in building, home VPN path down during outage
-Rented virtual server IaaS: provider console reachable, guest patching owned by school
-Managed app platform PaaS: runtime patched by provider, school code owned by school
+电子邮件 SaaS：使用蜂窝数据时浏览器邮件正常；学校宽带中断时无法使用
+本地部署的档案服务器：在校内可用；中断期间从家中连接的 VPN 路径不可用
+租用的虚拟服务器 IaaS：可访问服务提供商控制台；来宾系统补丁由学校负责
+托管应用平台 PaaS：运行时由服务提供商打补丁；学校负责自己的代码
 ```
 
 这种分裂的表现与部署范围完全吻合。使用蜂窝网络的手机绕过了故障的学校宽带线路，直接连向 SaaS 服务商，因此邮件仍可用并不能说明学校 LAN 正常。本地部署的档案服务器在楼内可用，是因为 LAN 交换和编址在互联网中断时依然正常。居家教师访问失败，是因为他们的路径需要穿过学校宽带线路和 VPN。当每项测试都标明路径名称（蜂窝网络到 SaaS、LAN 到本地服务器、家庭宽带经互联网到 VPN）时，排查证据就会非常清晰。
@@ -57,21 +88,74 @@ Managed app platform PaaS: runtime patched by provider, school code owned by sch
 | 本地部署 (On-premises) | 客户 | 客户 | 机柜服务器 |
 | 混合云 | 在同一设计下混合部署 | 视各部分而定 | 本地服务器加公有云备份 |
 
-## 常见误区
+### 工单分析示例：将每项服务对应到发生故障的依赖项
 
+暴风雨并未导致所有网络都以相同方式故障。手机通过蜂窝数据收取邮件，依赖服务提供商托管的服务和另一条接入网络。楼内员工仍能访问储物间服务器，因为其本地路径不依赖已故障的宽带线路。居家教师无法访问，是因为他们的 VPN 接入点或其互联网路径依赖发生故障的连接。应按部署方式和责任方对各组件分类：邮件服务提供商负责运行托管服务，而学校仍负责本地服务器及其本地备份和更新流程。VPN 只会在端点和连接均可用时提供路径，不会创建另一条互联网线路。如果学校采用托管平台保存记录，应检查身份、访问权限、数据处理和服务提供商责任，不要以为迁移服务器就转移了所有运维职责。记录每项中断的具体依赖项和影响范围，然后在存在获批的替代接入路径时进行测试。这样的判断可以解释本地服务为何持续可用而远程访问为何失败，也有助于管理层决定冗余连接或不同的服务安排是否能满足实际需求。
+
+:::predict 宽带中断期间，手机仍通过蜂窝网络收到邮件，储物间服务器在校内可用，居家教师则无法使用 VPN；哪些依赖项造成了这种差异？
+这些服务使用不同路径：托管邮件可以通过蜂窝网络访问，本地服务器仍可在校内使用，而 VPN 依赖已故障的宽带路径或其端点。应分别梳理服务提供商和学校的责任；VPN 不会提供另一条线路。
+:::
+```oca-lab
+{
+  "id": "ccst-14-school-service-boundaries",
+  "type": "branch",
+  "title": "按服务和接入路径追踪学校网络中断",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "宽带中断了。托管邮件仍通过蜂窝网络送达，储物间服务器在校内可用，居家教师却无法通过 VPN 访问记录。首先应梳理什么？",
+      "choices": [
+        {
+          "label": "提出更改前，先梳理每项服务对服务提供商、本地和远程连接的依赖。",
+          "verdict": "best",
+          "outcome": "该事件被分为托管服务路径、本地服务器路径和远程 VPN 路径。",
+          "explain": "这些症状表明各项服务依赖不同的接入网络和部署责任。将这些依赖分类后，再判断是否属于全面中断。",
+          "next": "response"
+        },
+        {
+          "label": "因为手机仍能收取邮件，就宣布学校网络完全可用。",
+          "verdict": "avoid",
+          "outcome": "蜂窝网络上的邮件路径无法说明居家 VPN 或本地宽带服务是否正常。",
+          "explain": "某项服务通过备用网络成功，并不能证明其他路径正常。应记录每位用户的路径和服务依赖项。"
+        }
+      ]
+    },
+    "response": {
+      "prompt": "学校希望今后宽带中断时，居家教师仍能访问记录。哪项方案直接回应了现有证据？",
+      "choices": [
+        {
+          "label": "保留同一条宽带线路，并依靠 VPN 创建第二条互联网路径。",
+          "verdict": "avoid",
+          "outcome": "远程访问仍依赖已故障的线路，因为 VPN 是通过可用网络建立的隧道。",
+          "explain": "VPN 不会创建另一条线路。要保持连续访问，需要一条可独立使用的接入路径，并验证到记录服务的路由。"
+        },
+        {
+          "label": "评估一条独立且获批的连接路径，并测试通过该路径使用 VPN，同时记录学校和服务提供商的责任。",
+          "verdict": "best",
+          "outcome": "所提连续性措施针对的是目前阻断居家访问的宽带依赖问题。",
+          "explain": "VPN 依赖与其端点之间的连接。必须评估并测试独立路径；仅更改部署标签并不能提供连接。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - 以为客户拥有 SaaS 管理员账号就由客户为应用服务器打补丁。
 - 将混合办公工作模式与混合云基础设施混淆。
 - 在宽带中断期间因 SaaS 网站不可达而断定局域网故障。
 - 忽视在云登录场景中表现得像网络故障的身份认证问题。
 - 将 IaaS 上客户机操作系统未打补丁的问题归咎于服务商。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 公有云由多租户共享，私有云为单组织专用，混合云结合两者。
 - SaaS 将应用运维责任交给服务商，PaaS 交出运行时维护责任，IaaS 则由客户承担客户机系统运维责任。
 - 共担责任模型将平台自身的安全与客户数据和配置的安全区分开。
 - 云路径测试必须分别标明宽带、蜂窝网络、VPN 和 LAN 范围。
 - 混合办公描述人员的工作方式，混合云描述基础设施架构。
+:::
 
 ## 总结
 

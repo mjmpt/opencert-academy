@@ -1,14 +1,46 @@
 ---
 id: ccst-l-6.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-6.3
 lang: fr
-title: "Sécurité sans fil sur un routeur domestique"
-summary: "Configurer la sécurité sans fil de base sur un routeur domestique en comparant WPA, WPA2 et WPA3 dans les modes Personal et Enterprise."
+title: Sécurité sans fil sur un routeur domestique
+summary: Configurer la sécurité sans fil de base sur un routeur domestique en comparant WPA, WPA2 et WPA3 dans les modes Personal et Enterprise.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une famille installe un nouveau routeur, conserve le nom de réseau d'usine et partage un seul mot de passe court inscrit sur l'autocollant depuis des années. Les voisins voient le réseau à chaque scan. Une tablette d'invité et un ordinateur portable professionnel se disputent le même identifiant. Les écrans d'un routeur domestique paraissent simples pour le grand public, mais chaque choix porte un poids protocolaire : faiblesses de l'ancien WPA, secrets partagés de WPA2 Personal, Simultaneous Authentication of Equals de WPA3 Personal et variantes Enterprise adossées à des serveurs d'authentification. Des réglages de base effectués méthodiquement mettent fin à la plupart des incidents Wi-Fi domestiques avant même qu'ils ne surviennent, de la friction du partage de mot de passe à l'intrus sur le LAN.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,17 +73,17 @@ Les déclencheurs de rotation méritent des critères précis plutôt que des ha
 Auditez la posture d'un routeur domestique depuis un ordinateur portable Windows en lisant les détails sans fil actifs, puis appliquez la séquence de configuration via les pages d'administration du routeur.
 
 ```
-Windows wireless audit
+Audit sans fil Windows
 netsh wlan show interfaces
 netsh wlan show profiles
 
-Router setup checklist
-Firmware current
-WPA3 Personal or WPA3 transition mode
-Long unique passphrase recorded in manager
-WPS PIN disabled
-Administration password changed
-Guest network enabled for visitors
+Liste de contrôle de configuration du routeur
+Micrologiciel à jour
+WPA3 Personal ou mode de transition WPA3
+Phrase secrète longue et unique enregistrée dans le gestionnaire
+Code PIN WPS désactivé
+Mot de passe d’administration modifié
+Réseau invité activé pour les visiteurs
 ```
 
 La vue d'interface prouve que l'ordinateur portable s'est connecté avec la sécurité et le débit prévus. La liste des profils expose les réseaux voisins enregistrés qu'une connexion automatique pourrait privilégier lors des déplacements. La liste de contrôle transforme la recherche dans les menus en résultats de politique : firmware à jour, mode personnel moderne, gestion rigoureuse du secret partagé et séparation des invités. Tout point non coché devient une action datée dans les notes du foyer plutôt qu'une vague intention.
@@ -64,21 +96,39 @@ La vue d'interface prouve que l'ordinateur portable s'est connecté avec la séc
 | WPA2 ou WPA3 Enterprise | 802.1X par utilisateur et RADIUS | Révocation et traçabilité individuelles | Écoles et organisations |
 | Réseau invité | Phrase secrète distincte | Isolation client hors du LAN principal | Visiteurs et séparation IoT |
 
-## Pièges courants
+### Connecter d’anciens appareils au réseau domestique
 
+Effectuez la modification depuis une connexion locale de confiance et commencez par mettre à jour le micrologiciel du routeur en suivant la procédure prise en charge par le fabricant. Remplacez le mot de passe d’administration d’usine et vérifiez que l’administration à distance est limitée au chemin local prévu. Sélectionnez ensuite le mode sans fil le plus robuste pris en charge par les appareils du foyer. WPA3 Personal utilise SAE et résiste mieux aux tentatives de devinette hors ligne que les anciens modes personnels. Un mode de transition peut prendre en charge un appareil ancien pendant la migration, mais il maintient une limite de compatibilité qui doit avoir un responsable et une échéance.
+
+Choisissez une phrase de passe longue et unique, puis enregistrez-la dans le gestionnaire de mots de passe du foyer. Désactivez le code PIN WPS, qui constitue une voie d’association inutile dans cette configuration. Placez les visiteurs sur le réseau invité et vérifiez que l’isolation des invités fonctionne comme prévu. Un nom de réseau distinct ne prouve pas la séparation ; utilisez les paramètres invités du routeur et testez depuis un appareil invité si les appareils des occupants sont joignables. Maintenez les appareils professionnels et les équipements IoT dans les segments recommandés par le fabricant du routeur et les règles du foyer.
+
+Vérifiez le résultat sur chaque appareil. Lorsque le client l’indique, contrôlez le mode de sécurité de la connexion, confirmez l’accès à Internet et testez les services locaux requis, comme une imprimante depuis le segment approprié. Redémarrez pendant une période planifiée et confirmez que les paramètres sont conservés. Consignez la version du micrologiciel, le mode réseau, les paramètres invités et l’exception accordée à l’ancien appareil. Si celui-ci ne prend pas en charge le mode choisi, remplacez-le ou appliquez un plan de compatibilité limité dans le temps au lieu d’affaiblir indéfiniment tout le réseau. Renouvelez la phrase de passe partagée après sa divulgation ou un changement dans le foyer qui exige de supprimer un accès.
+
+### Vérifier le réseau après la modification du routeur
+
+L’écran du routeur peut afficher un mode sélectionné sans prouver que chaque client a négocié ce mode. Lorsque les détails sont disponibles, vérifiez les informations de connexion de chaque appareil et signalez ceux qui restent en mode de compatibilité. Depuis le réseau invité, testez un appareil invité pour confirmer qu’il ne peut pas joindre les appareils des occupants lorsque l’isolation est prévue. Testez les services requis, comme l’impression, depuis le segment prévu pour les occupants afin qu’une modification de sécurité ne perturbe pas silencieusement les besoins du foyer. Si le routeur ne peut pas assurer l’isolation demandée, consignez cette limite et choisissez une solution de remplacement prise en charge.
+
+Gérez la phrase de passe sans fil partagée comme un identifiant ayant un cycle de vie. Enregistrez-la dans un gestionnaire de mots de passe, partagez-la selon une méthode approuvée par le foyer et renouvelez-la après une divulgation présumée ou un changement de membres qui exige la suppression d’un accès. Dans le mode Personal, le renouvellement concerne tous les clients ; planifiez donc la mise à jour et vérifiez leur reconnexion au lieu de laisser d’anciens appareils utiliser une solution de repli non sécurisée. Le mode Enterprise permet de révoquer séparément l’accès d’une personne, mais il requiert une infrastructure d’identité et une configuration que beaucoup de routeurs domestiques ne fournissent pas. Choisissez une méthode selon les capacités réelles plutôt que de sélectionner dans un menu un mode non pris en charge.
+
+:::predict Un routeur domestique propose WPA3 Personal, WPA2 et un code PIN WPS activé. Les appareils récents du foyer prennent en charge WPA3, mais un ancien appareil doit migrer par étapes. Que doit d’abord configurer le responsable du foyer ?
+Utilisez WPA3 Personal là où il est pris en charge, ou le mode de transition WPA3 du routeur pendant la migration planifiée. Définissez une phrase de passe longue et unique, puis désactivez le code PIN WPS. Vérifiez que chaque client se connecte avec le mode prévu et placez les visiteurs sur le réseau invité isolé. Consignez l’exception de l’ancien appareil et retirez le mode de compatibilité dès son remplacement.
+:::
+
+:::warning Pièges courants
 - Laisser le PIN WPS activé sur un routeur domestique exposé à Internet.
 - Partager une seule phrase secrète courte entre invités, locataires et anciens occupants pendant des années.
 - Conserver indéfiniment le mode de transition WPA3 sans plan de migration.
 - Considérer le mode Enterprise comme un simple réglage de phrase secrète domestique renforcée.
 - Coller le mot de passe d'administration sur le routeur au lieu d'utiliser un gestionnaire.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - WPA2 Personal utilise un secret partagé PSK avec AES CCMP.
 - WPA3 Personal utilise l'échange de clés SAE.
 - Le mode Enterprise utilise l'authentification 802.1X par utilisateur.
 - Les réseaux invités isolent l'accès des visiteurs.
 - L'hygiène du firmware, de la phrase secrète et de l'identifiant d'administration complète les fondamentaux.
+:::
 
 ## Résumé
 

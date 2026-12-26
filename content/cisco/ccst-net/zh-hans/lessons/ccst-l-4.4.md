@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.4
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.4
 lang: zh-hans
-title: "基本路由概念"
-summary: "区分本地投递与远程投递，说明路由表如何选择下一跳，并对比二层与三层交换机。"
+title: 基本路由概念
+summary: 区分本地投递与远程投递，说明路由表如何选择下一跳，并对比二层与三层交换机。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一位职员把笔记本从一楼搬到二楼工位。线缆更长，墙面信息点是新的，他打电话说互联网还能用，但团队文件服务器连不上。文件服务器在一楼子网。搬到的工位在二楼子网，其网关是一台为某个传统角落服务三层交换机。故事一半是地址问题，另一半是设备层次问题。路由决定网络之间，交换决定同一网络内部。考试会把这句话换上各种外衣反复考。
+:::
 
 ## 核心知识
 
@@ -41,7 +72,7 @@ summary: "区分本地投递与远程投递，说明路由表如何选择下一�
 在 Windows 电脑上证明本地投递与远程投递的区别。依次 `ping` 同子网打印机、网关和远程办公室服务器（按地址）。
 
 ```
-Windows delivery tests
+Windows 连通性测试
 ipconfig
 ping 192.168.20.50
 ping 192.168.20.1
@@ -58,21 +89,25 @@ tracert 10.30.5.25
 | 网关回复但远程无声 | 数据包正确离开 | 第一跳之外的路径设备 | 路由、防火墙、隧道、远端局域网 |
 | 路由器宕机时本地仍通 | 路径中无网关 | 该流不涉及设备 | 符合预期的行为，可作证据 |
 
-## 常见误区
+:::predict 一台笔记本电脑可以访问打印机 192.168.20.50 和网关 192.168.20.1，但远程服务器 10.30.5.25 没有响应。接下来涉及哪项网络功能？
+本地交换和第一跳都有成功证据，因此应与网络工程师一起调查路由路径、策略和返回路由。
+:::
 
+:::warning 常见误区
 - 在解释中把同子网流量也送网关。
 - 把交换机管理 IP 地址当作主机网关。
 - 出站测试成功就忘了回程路由。
 - 从上到下读路由表，而不是先看最长前缀。
 - 只换了远程地址，却责怪搬迁工位的线缆。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 掩码比较逐包决定本地还是远程。
 - 默认网关接收发往远程目的的帧。
 - 最长前缀匹配选择路由。
 - 二层交换机在 VLAN 内部转发帧。
 - 三层交换机在 VLAN 和子网之间路由。
+:::
 
 ## 总结
 

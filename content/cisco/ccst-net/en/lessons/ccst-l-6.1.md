@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A branch office can browse vendor sites and receive mail, yet a technician cannot open the file server share and an internet scan reports a silent host. One firewall explains all three behaviours through lists of permits and denials applied to addresses, ports, and protocols. Firewalls are policy engines sitting on paths. Understanding rule order, stateful return handling, and common blocked ports turns mysterious partial connectivity into a readable policy conversation. Entry level staff rarely write production rules, but every ticket needs firewall evidence gathered cleanly.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,41 @@ Gateway echo success proves local path. Remote echo silence is weak evidence und
 | Implicit deny | No match at list end | Unsolicited inbound drops | State covers replies only |
 | Zone crossing | Internet to server segment | Policy applies at boundary | Intra VLAN flow exempt |
 
-## Common pitfalls
+### Explain why HTTPS works when ping fails
 
+Separate the two tests before assigning an owner. Ping uses ICMP echo, while the portal uses TCP to its service port. A stateful firewall can allow the HTTPS request and its matching replies without permitting unsolicited inbound traffic or ICMP diagnostics. The gateway response confirms a local test path, and the working portal confirms a successful service exchange. Neither result proves that every protocol to the server is allowed. A timeout is not equivalent to a logged deny, so keep the wording precise.
+
+If the user-facing service is healthy, do not request a broad firewall opening just to make ping respond. Check the relevant policy and logs for the ICMP tuple if diagnostic echo is required by an approved monitoring design. If no firewall log entry exists, confirm that the test actually crossed the device and that clocks and log filters cover the right time. A flow that never reached the firewall cannot appear as its deny. Include source address, destination address, protocol, direction, port when relevant, and timestamp in an escalation so the firewall administrator can search a specific event.
+
+For an application outage, test the real service path and preserve its result separately from ping. If the browser fails while ping succeeds, investigate the service port, listener, name resolution, certificate, or authentication layers. If ping fails while the service works, document the ICMP policy and avoid calling the host unreachable. Controlled temporary rules require a narrow flow, owner, expiry, and removal verification. This prevents a diagnostic exception from becoming an unreviewed permanent permit.
+
+### Distinguish rule evidence from reachability evidence
+
+A firewall decision is specific to a flow. Write the source and destination addresses, protocol, destination port where applicable, direction, and time before asking an administrator to search logs. A statement such as “the network blocks it” cannot identify a rule or establish that a packet crossed the firewall. The session table may show an established state for the permitted HTTPS exchange while a separate ICMP test has no matching session. That is consistent with policy that allows the application and suppresses diagnostics.
+
+Use a controlled comparison. Test the same portal from the same workstation before and after an approved narrow policy change, and capture the exact time and result. If the change is not authorized, do not add a temporary permit yourself. Ask the firewall owner to review the relevant rule and logs. A temporary exception should have a named owner and expiry, and its removal should be verified after the test. Avoid opening a broad source or destination range to make a symptom disappear because the wider rule can expose other services and make the result ambiguous.
+
+If the HTTPS request itself fails, compare name resolution, route, certificate, and service listener evidence before concluding that a firewall rule is responsible. A firewall may permit the flow while the server rejects the application request. Conversely, a local browser error can occur before any packet reaches the firewall. Layered evidence prevents a successful or failed ping from becoming the only basis for a change request.
+
+:::predict A user reports that HTTPS to the internal portal works, but ping to the same server times out. The gateway replies and the firewall log has no deny entry for the HTTPS flow. What is the most supported next conclusion?
+The ping result alone does not show a total path failure. ICMP echo may be filtered while TCP 443 is permitted. Record the protocol, source, destination, and time, and check the firewall or endpoint policy for ICMP separately. The successful HTTPS session is evidence that the application path works for that service at that time.
+:::
+
+:::warning Common pitfalls
 - Blaming a firewall for intra VLAN traffic that never crosses it.
 - Opening any to any permits during outages without expiry.
 - Reading ping silence as total path failure.
 - Writing broad denies above narrow permits and hunting ghosts.
 - Escalating without source, destination, protocol, port tuple.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - First match wins in ordered rule lists.
 - Implicit deny closes unmatched traffic.
 - Stateful firewalls admit replies to permitted flows.
 - Ports name services in policy tuples.
 - Zones define where policy applies.
+:::
 
 ## Summary
 

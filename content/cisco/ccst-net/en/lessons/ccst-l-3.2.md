@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A warehouse tablet moves fast on the loading dock Wi-Fi, crawls near the microwave oven in the break room, and works perfectly on cellular data outside the building. The office desktop beside the tablet never changes speed because it rides a cable. Same organisation, three technologies, three behaviours. Wired Ethernet isolates traffic in a cable. Wi-Fi shares radio spectrum with neighbours and appliances. Cellular rides a carrier network built for mobility across wide areas. The exam expects band knowledge, interference awareness, and a clear statement of where each technology earns its place.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,25 @@ Wi-Fi provider changes with location and appliance activity, while wired results
 | Wi-Fi 802.11 | WLAN | Shared radio airtime | Mobile clients in a building |
 | Cellular | WAN | Carrier shared network | Field and failover links |
 
-## Common pitfalls
+:::predict Evidence: the warehouse tablet slows beside the break room microwave on Wi-Fi, works on cellular outside, and the nearby wired desktop remains steady. Which path should the technician investigate first?
+Investigate the tablet's Wi-Fi band, channel, and local radio conditions first. The cellular result shows the task can work through another access path, and the wired desktop provides a steady local comparison. Record the tablet's location, band, channel, signal, and time, then repeat the same task on Ethernet if available. The pattern supports a wireless-path hypothesis but does not yet identify a specific access point setting.
+:::
 
+:::warning Common pitfalls
 - Calling cellular service a WLAN because no cable is visible.
 - Trusting signal bars without channel utilisation or retry evidence.
 - Expecting 2.4 GHz range with 6 GHz speed in the same room.
 - Blaming the application before a wired baseline test exists.
 - Raising access point power into neighbours and worsening congestion.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Wired links are private, guided, and steady.
 - 2.4 GHz travels farther. 5 GHz and 6 GHz offer capacity and channels.
 - Microwaves, Bluetooth, and neighbouring networks disturb 2.4 GHz.
 - Cellular is carrier WAN mobility with subscription cost.
 - Prove services on wired before debugging radio paths.
+:::
 
 ## Summary
 

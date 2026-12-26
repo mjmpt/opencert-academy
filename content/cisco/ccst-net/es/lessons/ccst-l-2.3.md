@@ -1,14 +1,46 @@
 ---
 id: ccst-l-2.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.3
 lang: es
-title: "Direcciones IPv6 y formatos de prefijo"
-summary: "Identificar tipos de direcciones IPv6 y formatos de prefijo, incluida la compresión, el alcance local de enlace, bucle invertido, unicast global y autoconfiguración."
+title: Direcciones IPv6 y formatos de prefijo
+summary: Identificar tipos de direcciones IPv6 y formatos de prefijo, incluida la compresión, el alcance local de enlace, bucle invertido, unicast
+  global y autoconfiguración.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8200.txt
+  title: Internet Protocol Version 6 Specification (RFC 8200)
+  checked: 2026-12-09
+  expect:
+  - Internet Protocol Version 6
+  - IPv6 header
+- url: https://www.rfc-editor.org/rfc/rfc4861.txt
+  title: Neighbor Discovery for IP Version 6 (RFC 4861)
+  checked: 2026-12-09
+  expect:
+  - Neighbor Discovery
+  - IPv6
+- url: https://www.rfc-editor.org/rfc/rfc4862.txt
+  title: IPv6 Stateless Address Autoconfiguration (RFC 4862)
+  checked: 2026-12-09
+  expect:
+  - Stateless Address Autoconfiguration
+  - IPv6 addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una laptop moderna muestra dos direcciones en una interfaz: una dirección hexadecimal larga que comienza por 2400 y una dirección más corta que comienza por fe80. Un técnico principiante califica la segunda como inválida porque no se parece a las direcciones memorizadas de IPv4. Ambas son válidas. Una es una dirección unicast global enrutada a través de redes. La otra es local de enlace, utilizable únicamente en el enlace local y emparejada con el descubrimiento de vecinos. IPv6 elimina NAT del diseño normal, amplía el espacio de direcciones más allá de lo contable y escribe direcciones en una forma hexadecimal más amplia que recompensa conocer las reglas de compresión.
+:::
 
 ## Lo que necesita saber
 
@@ -41,17 +73,17 @@ Los hosts de doble pila ejecutan IPv4 e IPv6 juntos. Las preferencias Happy Eyeb
 Inspeccione los alcances IPv6 en Linux y luego compruebe la entrega local de enlace hacia el vecino puerta de enlace. Windows muestra los mismos alcances dentro de la salida de ipconfig.
 
 ```
-Linux IPv6 checks
+Comprobaciones IPv6 en Linux
 ip -6 address show
 ip -6 route show
 ip -6 neighbor show
 
-Windows IPv6 check
+Comprobación IPv6 en Windows
 ipconfig
 
-Example global address
+Ejemplo de dirección global
 2400:cb00:2048:1:8d3:1ff:fe4e:5a7b /64
-Default route via fe80 link local next hop
+Ruta predeterminada mediante siguiente salto local de enlace fe80
 ```
 
 Una dirección global que comienza por 2400 pertenece al espacio unicast global y es enrutable. El siguiente salto fe80 es local de enlace, lo cual es correcto para un primer salto en la LAN. La caché de vecinos debe listar la dirección MAC de la puerta de enlace frente a esa entrada local de enlace después de que circule tráfico. Hacer ping a una dirección global por nombre prueba los datos DNS AAAA más el descubrimiento. Los modos de fallo se separan limpiamente: ausencia de dirección global sugiere fallos de anuncio o asignación, dirección global sin ruta sugiere fallos de puerta de enlace, y vecino resuelto sin respuesta sugiere fallos de enlace o firewall.
@@ -64,21 +96,25 @@ Una dirección global que comienza por 2400 pertenece al espacio unicast global 
 | Multidifusión | ff00::/8 | Entrega a grupo | Descubrimiento y servicios |
 | Local única | fc00::/7 | Una organización | Direccionamiento de tipo privado |
 
-## Errores comunes
+:::predict Evidencia: el portátil tiene una dirección unicast global y una dirección local de enlace fe80 en la misma interfaz. ¿Qué dirección permite comunicarse con un dispositivo vecino en el enlace local y por qué fe80 no es inválida?
+La dirección fe80 es válida para la comunicación en el enlace local y el descubrimiento de vecinos. Su alcance termina en ese enlace, así que no debe usarse para un destino al que se llega mediante un router. La dirección unicast global puede usarse para la comunicación enrutada cuando el prefijo y la ruta lo permiten. Registra ambas direcciones con su alcance en lugar de quitar la dirección local de enlace como si fuera un duplicado.
+:::
 
+:::warning Errores comunes
 - Usar dos puntos dobles dos veces en una misma dirección.
 - Tratar las direcciones locales de enlace fe80 como errores. Toda interfaz tiene una.
 - Buscar una dirección de difusión en la configuración IPv6. IPv6 usa multidifusión en su lugar.
 - Bloquear todo ICMPv6 en un firewall y romper el descubrimiento de vecinos.
 - Confundir el prefijo de documentación 2001:db8::/32 con una asignación de producción.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - IPv6 tiene 128 bits en ocho grupos hexadecimales.
 - Los dos puntos dobles pueden aparecer una vez y comprimen grupos de ceros.
 - Local de enlace fe80::/10 es automático en cada interfaz.
 - SLAAC construye direcciones globales a partir de anuncios de router.
 - El descubrimiento de vecinos reemplaza a ARP y usa ICMPv6.
+:::
 
 ## Resumen
 

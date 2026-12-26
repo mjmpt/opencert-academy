@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clinic reports that its internet speed test shows 300 Mbit/s download, yet staff say the scheduling application feels slow during busy periods. Files eventually arrive, but screens freeze for two seconds at a time. The ticket contains no errors and no packet loss warning. The technician must explain why a high speed test result can coexist with poor user experience. The answer lies in separating capacity from achieved rate, and rate from responsiveness. Bandwidth describes a ceiling. Throughput describes the rate actually delivered. Latency and delay describe time. Jitter describes variation in that time. A fast but variable path can still feel broken.
+:::
 
 ## What you need to know
 
@@ -81,21 +81,74 @@ A result near 940 Mbit/s to the local server proves the wired LAN path can carry
 | Jitter | Variation in delay | ms | UDP Iperf, voice tools |
 | Packet loss | Share of packets not delivered | percent | Ping, UDP Iperf |
 
-## Common pitfalls
+### Worked ticket review: treat the speed test as one measurement
 
+The 300 Mbit/s result reports capacity achieved by that test at that moment. It does not show that the scheduling application's individual requests have short or stable round-trip times during the busy period. The two-second freezes suggest the technician should compare responsiveness and variation while reproducing the user transaction. Record when the delay occurs, the client connection, destination, and whether other users are affected. A latency check can show response-time changes; jitter describes how much delay varies between samples. A throughput tool such as Iperf can measure a controlled path between endpoints, but its result is not an application transaction and should not be presented as one. Compare a quiet period with the reported busy window, and keep the endpoints and test duration consistent. If throughput remains high while latency or jitter rises, the evidence explains why a file can eventually arrive while interactive screens pause. If both measurements look normal but the scheduling request remains slow, collect application-side timing and route the ticket to the service owner. Do not equate a single download result with end-to-end user experience.
+
+:::predict The clinic speed test reports 300 Mbit/s, yet scheduling screens pause for two seconds during busy periods; which measurements should be compared before blaming bandwidth?
+Reproduce the same application transaction in quiet and busy periods, recording latency and its variation, then use a controlled Iperf test between fixed endpoints to check path throughput. The download result shows one capacity outcome, not the responsiveness of each application request.
+:::
+```oca-lab
+{
+  "id": "ccst-12-clinic-throughput-latency",
+  "type": "branch",
+  "title": "Separate clinic capacity from interactive delay",
+  "start": "symptom",
+  "nodes": {
+    "symptom": {
+      "prompt": "The clinic's speed test shows 300 Mbit/s, but scheduling screens pause for two seconds at lunch. What should the technician establish first?",
+      "choices": [
+        {
+          "label": "Repeat a defined scheduling transaction at busy and quiet times and record response delay and variation.",
+          "verdict": "best",
+          "outcome": "The ticket gains comparable evidence about the delay users actually experience.",
+          "explain": "A speed-test download reports a throughput result for that test. Matching the application transaction across periods helps test the latency and jitter symptom.",
+          "next": "compare"
+        },
+        {
+          "label": "Treat the 300 Mbit/s result as proof the application and network are healthy.",
+          "verdict": "avoid",
+          "outcome": "The reported user pause remains unexplained despite the one bulk transfer measurement.",
+          "explain": "Capacity and throughput do not state how quickly or consistently an interactive request completes. Measure the symptom itself."
+        }
+      ]
+    },
+    "compare": {
+      "prompt": "The application transaction is slow at lunch. What second check can help distinguish path throughput from application responsiveness?",
+      "choices": [
+        {
+          "label": "Run Iperf between the same controlled endpoints and compare throughput without presenting it as an application timing.",
+          "verdict": "best",
+          "outcome": "The team can compare a path-rate measurement with the separately recorded application delay.",
+          "explain": "Iperf measures throughput between endpoints. Keeping that result distinct from application latency prevents a bulk test from being mistaken for user experience."
+        },
+        {
+          "label": "Run a different download test from another location and use its peak number as the application response time.",
+          "verdict": "avoid",
+          "outcome": "Different endpoints and a bulk transfer cannot explain the timing of the scheduling request.",
+          "explain": "A useful comparison keeps endpoints and conditions controlled. Application response time and throughput are separate measurements."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Reporting link speed as achieved speed when a transfer clearly runs slower.
 - Comparing MB per second with Mbit per second without the eightfold conversion.
 - Blaming bandwidth for choppy voice when jitter and loss are the real defects.
 - Trusting one browser speed test to a distant server as proof about a local application.
 - Changing test server, stream count, and device at once, which makes results incomparable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Bandwidth is capacity, throughput is achieved rate, and goodput counts useful data only.
 - Latency is time, jitter is variation in time, and loss is missing packets.
 - Ping round trip time is not one way latency.
 - Iperf tests a chosen peer and direction, unlike a generic browser speed test.
 - Parallel streams and test duration must be recorded for fair comparison.
+:::
 
 ## Summary
 

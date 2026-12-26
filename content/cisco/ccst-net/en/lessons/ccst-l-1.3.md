@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small retailer has a till, a back office PC, and a card terminal in one shop. It also has a second shop across town on the same provider network and a warehouse server that staff reach through a VPN. A new starter calls everything the network and asks why the card terminal works during an internet outage while the warehouse server does not. Scope explains the difference. Local traffic inside the shop stays on local equipment. Remote traffic crosses provider or VPN paths. The exam expects precise scope words: PAN at the desk, LAN inside a building, CAN across a campus, MAN across a city, WAN across wide areas, and WLAN for wireless local coverage.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,29 @@ The till and card terminal share one broadcast domain, so local frames need no r
 | MAN | City area | Provider fibre service | Provider and customer |
 | WAN | Region, country, globe | Leased circuits, internet, VPN | Provider and customer |
 
-## Common pitfalls
+### Worked ticket review: name the network scope before tracing it
 
+The card terminal's continued operation during an internet outage is consistent with a local path that does not require the remote warehouse connection. The desk devices and local equipment belong to the shop's LAN; wireless coverage, if used, is WLAN. The second shop across town may connect over a provider-managed metropolitan path, while the warehouse reached through a VPN is part of a wider-area logical connection. These words describe scope and do not by themselves prove the physical route. Draw the physical devices and links separately from the logical tunnel and provider network. Then note which service is local to the shop and which depends on the provider or VPN. If the terminal's authorization also succeeds during the outage, capture whether it used a local transaction mode or another path rather than assuming it did. A useful support explanation tells the caller which boundary failed and which boundary remains available. It avoids claiming that all devices are on one network just because the same organization owns them. Scope labels help select the right team and identify where a later test should begin.
+
+:::predict The card terminal continues to work during an internet outage, but a warehouse server reached through VPN is unavailable; what distinction should the technician explain?
+The terminal can use a local shop path, while warehouse access depends on a remote VPN or provider path. Identify the LAN and wider-area logical connection separately, and document physical topology apart from the VPN overlay before assigning the fault boundary.
+:::
+
+:::warning Common pitfalls
 - Calling every wireless service a WLAN, including cellular WAN data.
 - Listening for the word star and answering logical bus without checking switch behaviour.
 - Using overlapping subnets at two sites and then blaming the VPN tunnel.
 - Escalating to the provider for a fault on a local drop before the handoff point.
 - Treating a cloud application as LAN local because the icon sits on the desktop.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - PAN is personal range, LAN is one site, CAN is a campus, MAN is a metro area, and WAN is wide area.
 - WLAN is a wireless LAN, limited to local coverage.
 - Physical topology counts cabling, logical topology follows frame flow.
 - Star wired Ethernet through a switch is the common modern LAN pattern.
 - Subnet plans must stay unique per site for WAN routing.
+:::
 
 ## Summary
 

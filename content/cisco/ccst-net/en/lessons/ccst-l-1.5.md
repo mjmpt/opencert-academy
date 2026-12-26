@@ -46,9 +46,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A user reports that the shared drive works, web pages load slowly, the printer clock drifts by minutes, and a new laptop shows an address beginning with 169.254. Five complaints sound unrelated until protocol names sort them. The shared drive uses file services over TCP. Web pages use HTTP over TCP, secured as HTTPS. Time drift points at NTP. An address in 169.254.0.0/16 signals DHCP failure and local automatic addressing. Each protocol has a job, a transport, and common ports. Entry level support is largely recognising which named service owns the symptom.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,29 @@ The gateway ping tests local IP reachability. The printer.local ping tests the n
 | ICMP | Beside IP | No port | Errors and echo |
 | NTP | UDP | 123 | Clock synchronisation |
 
-## Common pitfalls
+### Worked ticket review: match each symptom to its service
 
+The 169.254 address is the strongest clue that the laptop did not obtain its normal DHCP configuration, so first inspect link state and lease details rather than trying to repair the printer or web browser. The shared drive and web pages use TCP-based application protocols, but their performance can have different causes; a slow page is not by itself proof that TCP is broken. The printer clock points to NTP configuration or reachability, and its time should be compared with the configured time source. Confirm the shared-drive name resolves and that the file service endpoint is reachable before testing a user permission. For web access, distinguish DNS lookup from connecting to the HTTPS service. Write down which protocol and expected service owns each check. A protocol name narrows a fault domain, but the technician still needs an observed result at that boundary. This sequence stops unrelated symptoms from being bundled into one vague “network” incident and gives the next support team a reproducible record.
+
+:::predict A new laptop has a 169.254 address, the printer clock is wrong, and users report slow pages; which symptom should be investigated first and why?
+Start with the laptop's DHCP lease and link evidence because 169.254.0.0/16 indicates local automatic addressing after normal configuration was not obtained. Track printer time against NTP separately, and split web name lookup from HTTPS connection timing rather than treating all three as one fault.
+:::
+
+:::warning Common pitfalls
 - Confusing SFTP with FTPS, or assuming FTP encrypts traffic.
 - Treating ICMP as a TCP or UDP service with a port number.
 - Calling a 169.254 address a routed internet address.
 - Blaming web servers for certificate errors caused by skewed clocks.
 - Reading a failed ping as proof that DNS is broken when the IP ping also fails.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - TCP is reliable and ordered. UDP is connectionless and low overhead.
 - FTP is plain TCP file transfer, SFTP is SSH file transfer over port 22, TFTP is UDP port 69.
 - HTTP port 80 is plain, HTTPS port 443 adds TLS.
 - DHCP supplies address data. DNS supplies names. ICMP supplies errors and echo. NTP supplies time.
 - Know ports 53, 67 and 68, 69, 80, 123, 443, and 22 cold.
+:::
 
 ## Summary
 

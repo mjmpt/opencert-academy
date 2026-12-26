@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A remote desktop session stutters for exactly ten seconds every hour. Ping losses look random and every reboot seems to help until the next cycle. Network staff suspect retransmissions and resets that ordinary ping summaries hide. The decisive evidence lives one level down, in the actual frames. Wireshark records live traffic from a chosen interface, decodes protocols, and saves the session for inspection. Entry level skill means starting the right capture, reproducing the fault, stopping cleanly, saving the file, and writing down capture host, interface, filters, and time window so the evidence remains interpretable.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,33 @@ The host filter limits recording to the file server conversation, keeping the fi
 | Endpoint capture | On the affected host | Sees host flows plus broadcasts | Misses other segment traffic |
 | Mirror or tap capture | Switch SPAN or hardware tap | Sees chosen flows broadly | Port setup needs engineer help |
 
-## Common pitfalls
+### Plan a short capture around the hourly stall
 
+The ticket should state which workstation experienced the stall, which remote host it contacted, the interface used, the user action, and the local clock time. If the workstation has Wi-Fi, dock Ethernet, and a VPN adapter, capture on the interface that actually carries the remote desktop flow. The route and interface evidence helps the next analyst avoid interpreting a capture from an idle adapter. Capture point matters too. An endpoint capture can show the host's conversations, but it does not prove what a switch or another segment observed.
+
+Use a short capture around the known hourly event. A host filter can reduce unrelated traffic, but the service port should be included only after confirming the application's actual transport. If the filter is too narrow, packets needed to explain setup or name resolution may never be recorded. Save the original capture before trying display filters. Display filters can be changed later because they hide packets only from the current view. A capture filter permanently excludes packets from the saved evidence.
+
+When reviewing the file, compare the affected minute with a healthy session from the same workstation if policy permits. Look for whether the delay occurs before a request, while awaiting a response, or during repeated retransmission. Note packet times and direction, but do not claim a firewall block from silence alone. The peer may not answer a diagnostic packet, or the capture point may not see the return path. Record what the file proves and what it cannot prove. Packet payloads may contain sensitive content, so transfer the file to the approved evidence store and restrict access to support staff who need it.
+
+:::predict A remote desktop session stutters for ten seconds at the top of each hour, and a short ping test shows no consistent loss. Which capture plan is most likely to preserve useful evidence without collecting unrelated traffic?
+Capture on the affected endpoint during the expected window, use a host and service-port capture filter only if it includes the full conversation, reproduce the stall, and save the original file with timestamps and interface details. Then use reversible display filters to inspect retransmissions, resets, and timing. A clean ping summary does not exclude a transport stall or application exchange problem.
+:::
+
+:::warning Common pitfalls
 - Starting capture after the fault already passed.
 - Filtering so narrowly that the failing host conversation is excluded.
 - Saving only a screenshot instead of the capture file.
 - Recording for hours on a busy interface without rotation or stops.
 - Sharing capture files outside approved evidence handling.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Capture filters BPF style decide recording. Display filters decide viewing.
 - Select the interface that carries the fault traffic.
 - Reproduce the original action during the capture window.
 - Save the file with documented context.
 - tcpdump produces portable files for later Wireshark analysis.
+:::
 
 ## Summary
 

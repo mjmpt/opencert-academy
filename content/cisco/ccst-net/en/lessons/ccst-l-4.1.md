@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An engineer phones a site contact and asks a simple question: describe the lights on the switch without opening the cupboard. The contact reports one green light, one amber light blinking, and a dark port beside a busy PC. Within a minute the possibilities narrow to a healthy device with a port fault, a booting device, or a failing stack. Status lights are the front panel language of network hardware. Entry level staff pass useful evidence upward only when colour, pattern, and timing are described accurately. Vague reports waste the engineer visit that precise lights would have targeted.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,70 @@ Power plus system green clears the device itself. Port 12 green proves switch op
 | Port amber | Fault or blocked state | Errors or learning state | Report label and pattern |
 | Port dark | No link | Not applicable | Check cord and peer power |
 
-## Common pitfalls
+:::predict The switch PWR and SYS indicators are steady green, port 12 blinks green, and the user's application still times out. Where should the next check focus?
+The port has link and activity, so record the application error and test the path above the physical link.
+:::
+```oca-lab
+{
+  "id": "ccst-41-light-review",
+  "type": "branch",
+  "title": "Read the switch indicators",
+  "start": "power",
+  "nodes": {
+    "power": {
+      "prompt": "After boot, PWR is green, SYS is green, and one desk port is dark at both switch and PC. What should the site contact report first?",
+      "choices": [
+        {
+          "label": "Report the port label and check the patch cord seating at both ends.",
+          "verdict": "best",
+          "outcome": "The device appears healthy and the dark link path is isolated for checking.",
+          "explain": "A dark port indicates no link. The exact label and cord state guide the next physical check.",
+          "next": "timing"
+        },
+        {
+          "label": "Change the PC address and gateway settings.",
+          "verdict": "avoid",
+          "outcome": "The link remains down and the address change adds unrelated variables.",
+          "explain": "Address settings cannot restore a physical link that is dark at both ends."
+        }
+      ]
+    },
+    "timing": {
+      "prompt": "A SYS light was amber during startup and is now steady green. What should the ticket say?",
+      "choices": [
+        {
+          "label": "Report a continuing system fault from the startup colour alone.",
+          "verdict": "avoid",
+          "outcome": "The report describes a state that is no longer present.",
+          "explain": "The current steady green state and timing change the interpretation."
+        },
+        {
+          "label": "Record the startup amber and current green state with elapsed time.",
+          "verdict": "best",
+          "outcome": "The engineer can distinguish a normal boot transition from a persistent indication.",
+          "explain": "Colour, label, pattern, and timing make the observation useful across models."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Reporting a colour without the label beside the light.
 - Assuming amber always means failure during the first boot minutes.
 - Opening energised equipment to inspect boards.
 - Unplugging stack cables during a cosmetic tidy.
 - Chasing IP settings while the switch port shows no link.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Steady green usually means healthy link or system.
 - Blinking green usually means activity.
 - Amber signals fault, block, or error states by model legend.
 - Dark port means no link until proven otherwise.
 - Report device, label, colour, pattern, and timing.
+:::
 
 ## Summary
 

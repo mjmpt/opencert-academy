@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A help desk ticket says a laptop can open a shared folder on a server in the same office but cannot reach a vendor portal on the internet. The first line in the ticket notes a valid IP address on the laptop. A new technician is tempted to reinstall the browser. Instead, the senior technician asks for the laptop address, the subnet mask, the default gateway, and a ping result to the gateway. Those four facts point to a layered problem. Sending data requires a chain of decisions: which application speaks first, which transport protocol carries the bytes, which network address finds the remote host, and which local frame delivers each hop. Cisco entry level work starts with naming each layer correctly so the fault is placed in the right layer instead of guessed at.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,29 @@ The ipconfig output shows the IPv4 address, subnet mask, and default gateway. A 
 | Data Link | Ethernet, Wi-Fi | MAC address | Switch |
 | Physical | Copper, fiber, radio | Signal on media | Cable or access point |
 
-## Common pitfalls
+### Worked ticket review: follow the destination decision in order
 
+The laptop can open a shared folder on a local server, so its network interface is not simply disconnected. That observation does not prove that the internet path works, because a local destination and a vendor portal may use different destination addresses and different next hops. Record the laptop's address and mask, then determine whether the vendor portal name resolves to an address. Check the default gateway and confirm the laptop can reach it. If the gateway is reachable but the remote address is not, ask whether the route beyond the local network is available and whether the failure occurs by IP address as well as by name. Keep the tests tied to the layer they measure: an application retry cannot repair an incorrect mask, and a successful gateway ping cannot prove that the remote application is healthy. A clear ticket records the source address, destination, test, result, and time. That evidence narrows the next owner without changing configuration prematurely. The technician can then distinguish a local addressing problem, a routed-path problem, and an application-specific failure instead of reinstalling a browser based on one symptom.
+
+:::predict The laptop opens the office share but not the vendor portal; it has a valid IP, while the ticket lacks its mask, gateway, and gateway test. What should the technician collect next?
+Record the full address configuration, verify the default gateway is reachable, and compare name resolution with a remote-IP test. These results separate local addressing and next-hop faults from DNS or application failure; the working share alone does not establish internet reachability.
+:::
+
+:::warning Common pitfalls
 - Calling a frame a packet at the link layer, or a segment at the network layer, which loses the exam point.
 - Assuming the destination MAC address stays unchanged across a router. It is rebuilt for each hop.
 - Confusing port numbers with IP addresses when a question describes two tabs using one server.
 - Treating the OSI model as a physically separate box per layer in a real operating system.
 - Blaming the application layer when ping to the own gateway already fails.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State the TCP/IP layers and map each OSI layer to its TCP/IP counterpart.
 - Name the unit at each layer: data, segment or datagram, packet, frame, bit.
 - Match MAC addresses to Data Link, IP addresses to Network, and ports to Transport.
 - Explain why the source IP stays constant across routers while MAC addresses change per hop.
 - Use gateway reachability to separate link problems from routing problems.
+:::
 
 ## Summary
 

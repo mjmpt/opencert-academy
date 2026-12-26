@@ -1,14 +1,47 @@
 ---
 id: ccst-l-3.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.3
 lang: fr
-title: "Équipements terminaux sur le réseau"
-summary: "Décrire les équipements terminaux, notamment les appareils IoT, ordinateurs, appareils mobiles, téléphones IP, imprimantes et serveurs selon leur rôle et leurs besoins de support."
+title: Équipements terminaux sur le réseau
+summary: Décrire les équipements terminaux, notamment les appareils IoT, ordinateurs, appareils mobiles, téléphones IP, imprimantes et serveurs
+  selon leur rôle et leurs besoins de support.
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un ticket des services généraux mentionne un lecteur de badge qui ne remonte plus rien, une imprimante disparue de la file d'attente, un téléphone sans tonalité et un serveur avec un disque en panne. Quatre appareils, une seule armoire de brassage, quatre parcours de support différents. Les ordinateurs naviguent et calculent. Les téléphones transportent la voix. Les imprimantes acceptent les travaux. Les serveurs hébergent des services partagés. Les appareils de l'Internet des objets (IoT) mesurent et signalent avec des interfaces minimales. Nommer le type de terminal indique au technicien quels identifiants, protocoles et pièces de rechange s'appliquent. Deviner fait perdre le déplacement, car une imprimante ne se redémarre pas via une session de navigateur qu'elle n'a jamais eue.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,18 +74,18 @@ Chaque terminal a besoin d'une identité réseau : une adresse, un nom lorsque c
 Faites l'inventaire des terminaux d'un switch depuis un PC d'administration Windows à l'aide du cache ARP, puis associez chaque adresse à une classe d'appareil par test de service.
 
 ```
-Windows neighbour inventory
+Inventaire des voisins Windows
 arp -a
 ipconfig
 
-Linux neighbour inventory
+Inventaire des voisins Linux
 ip neighbor show
 ip address show
 
-Service guesses by port behaviour
-Port 443 admin page: printer or phone candidate
-Port 22 open with banner: server or IoT candidate
-Port 5060 or 5061 activity: IP phone system candidate
+Hypothèses de service selon le comportement des ports
+Page d’administration sur le port 443 : imprimante ou téléphone possible
+Port 22 ouvert avec bannière : serveur ou appareil IoT possible
+Activité sur le port 5060 ou 5061 : système de téléphonie IP possible
 ```
 
 Le cache ARP ou de voisinage liste les adresses qui ont réellement échangé sur la liaison, y compris les imprimantes et téléphones que les utilisateurs oublient de mentionner. Une page d'administration web sur une imprimante confirme son identité plus vite que les étiquettes d'inventaire dans un placard sombre. Les systèmes téléphoniques se signalent par leur trafic d'enregistrement et leurs paramètres dédiés de contrôle d'appels. Les serveurs révèlent leurs rôles par leurs noms DNS et leurs ports de service ouverts. Inventoriez d'abord, remplacez ensuite, reconfigurez en dernier. Cette séquence évite de remplacer du matériel sain pour une panne de câblage.
@@ -66,21 +99,25 @@ Le cache ARP ou de voisinage liste les adresses qui ont réellement échangé su
 | Téléphone IP | Appels vocaux | Enregistrement et VLAN | Tonalité et qualité d'appel |
 | Appareil IoT | Mesurer, contrôler, remonter | Console fournisseur, inventaire | Fonction ciblée, heures atypiques |
 
-## Pièges courants
+:::predict Constat : quatre signalements proviennent d’un même local de commutation : un lecteur de badge a cessé de transmettre, une imprimante a disparu de la file d’attente, un téléphone n’a pas de tonalité et un serveur signale une panne de disque. Le technicien doit-il traiter ces incidents comme une seule panne réseau ?
+Non. Les symptômes concernent des rôles de terminaux et des voies de prise en charge différentes. Vérifiez la joignabilité du lecteur de badge ainsi que le responsable ou le fournisseur à contacter, distinguez la file d’impression ou le spouleur de l’imprimante elle-même, vérifiez l’alimentation et l’enregistrement du téléphone, puis suivez la procédure d’incident de stockage du serveur. Déterminez si d’autres utilisateurs que ceux de ces appareils sont touchés avant de déclarer une panne réseau commune. Consignez pour chaque appareil son identité, son adresse, son emplacement et l’étendue du problème.
+:::
 
+:::warning Pièges courants
 - Traiter une imprimante comme un petit ordinateur doté d'une ouverture de session classique.
 - Ignorer l'inventaire IoT jusqu'à ce qu'un appareil inconnu provoque un incident.
 - Dépanner un combiné téléphonique alors que l'enregistrement au contrôleur d'appels a échoué dans tout le bâtiment.
 - Laisser le DHCP renuméroter les imprimantes chaque nuit au lieu de réserver leurs adresses.
 - Tester le réseau sans nommer quelle classe de terminal a échoué.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les ordinateurs et mobiles servent les utilisateurs. Les serveurs servent tout le monde.
 - Les imprimantes exposent des files et des pages d'administration. Les téléphones exposent un état d'enregistrement.
 - Les appareils IoT exigent un inventaire, des responsables et des circuits de mise à jour.
 - Les fiches de terminaux relient adresse, port et propriétaire pour les pannes répétées.
 - L'étendue de la panne révèle la classe d'appareil avant de sortir les outils.
+:::
 
 ## Résumé
 

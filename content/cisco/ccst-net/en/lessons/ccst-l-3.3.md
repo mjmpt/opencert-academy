@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A facilities ticket lists a badge reader that stopped reporting, a printer that vanished from the print queue, a phone with no dial tone, and a server with a failed disk. Four devices, one switch closet, four different support paths. Computers browse and compute. Phones carry voice. Printers accept jobs. Servers host shared services. Internet of Things devices sense and report with minimal interfaces. Naming the endpoint type tells a technician which credentials, protocols, and spare parts apply. Guessing wastes the visit because a printer cannot be rebooted through a browser session it never had.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,25 @@ The ARP or neighbor cache lists addresses that have actually spoken on the link,
 | IP phone | Voice calls | Registration and VLAN | Dial tone and call quality |
 | IoT device | Sense, control, report | Vendor console, inventory | Narrow function, odd hours |
 
-## Common pitfalls
+:::predict Evidence: four reports arrive from one switch closet: a badge reader stopped reporting, a printer disappeared from the queue, a phone has no dial tone, and a server reports a failed disk. Should the technician treat them as one network outage?
+No. The symptoms point to different endpoint roles and support paths. Check the badge reader's reachability and owner or vendor path, separate the printer queue or spooler from the printer device, verify the phone's power and registration path, and follow the server's storage incident process. Establish whether users beyond these devices are affected before declaring a shared network fault. Record each device identity, address, location, and scope.
+:::
 
+:::warning Common pitfalls
 - Treating a printer as a small computer with a general purpose logon.
 - Ignoring IoT inventory until an unknown device causes an incident.
 - Debugging a phone handset when call control registration has failed building wide.
 - Letting DHCP renumber printers nightly instead of reserving addresses.
 - Testing the network without naming which endpoint class failed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Computers and mobiles serve people. Servers serve everyone.
 - Printers present queues and admin pages. Phones present registration state.
 - IoT devices need inventory, owners, and update paths.
 - Endpoint records link address, port, and owner for repeat faults.
 - Failure scope reveals the device class before tools come out.
+:::
 
 ## Summary
 

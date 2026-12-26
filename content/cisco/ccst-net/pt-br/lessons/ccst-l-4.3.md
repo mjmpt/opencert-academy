@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.3
 lang: pt-br
-title: "Portas em dispositivos de rede"
-summary: "Identifique portas console, serial, fibra, Ethernet, USB, SFP e PoE em dispositivos de rede e explique seus papéis de gerenciamento e tráfego."
+title: Portas em dispositivos de rede
+summary: Identifique portas console, serial, fibra, Ethernet, USB, SFP e PoE em dispositivos de rede e explique seus papéis de gerenciamento e
+  tráfego.
+origin: ai-draft
+sources:
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um switch substituto chega em uma caixa simples. A frente mostra fileiras de tomadas idênticas, dois encaixes menores com transceptores já instalados, uma porta console azul, uma entrada USB e uma etiqueta mencionando PoE. O engenheiro pede ao novo técnico para conectar o notebook, a fibra de uplink e um telefone de mesa sem abrir o manual. Identificar portas é visão profissional. Portas de gerenciamento diferem de portas de tráfego. Transceptores removíveis diferem de portas elétricas fixas. O fornecimento de energia muda o que um cabo pode fazer. Erros vão de um telefone mudo até um bloqueio de gerenciamento durante uma janela de mudança.
+:::
 
 ## O que você precisa saber
 
@@ -41,16 +73,16 @@ Portas de energia elétrica completam o quadro. Entrada AC e cabos de alimentaç
 Conecte um notebook via console para recuperação enquanto a rede de tráfego está fora do ar e, em seguida, conecte um uplink identificando o tipo de módulo SFP instalado.
 
 ```
-Console session concept in Terminal
+Conceito de sessão de console no Terminal
 screen /dev/ttyUSB0 9600
 
-Linux serial listing
+Listagem serial do Linux
 ls /dev/ttyUSB*
-dmesg tail lines omitted in ticket notes
+Linhas finais do dmesg omitidas nas notas do chamado
 
-Port map entry
-Gi1/1/1 SFP LC multimode module fitted
-Gi1/0/48 RJ-45 PoE phone drop
+Entrada do mapa de portas
+Módulo multimodo SFP LC instalado em Gi1/1/1
+Ponto de telefone PoE RJ-45 em Gi1/0/48
 ```
 
 O acesso de terminal pelo dispositivo serial USB alcança o console sem nenhum caminho IP. A entrada do mapa de portas registra que Gi1/1/1 espera fibra porque o módulo instalado é óptico, enquanto Gi1/0/48 espera cobre com energia. Decisões de cabeamento seguem evidências de módulo e rótulo em vez de suposições pelo formato da tomada. Um uplink de fibra apagado começa então com verificações de modo, polaridade e conector. Um telefone morto começa com verificações de orçamento PoE e pares do cabo. Cada classe de porta possui uma primeira pergunta.
@@ -63,21 +95,74 @@ O acesso de terminal pelo dispositivo serial USB alcança o console sem nenhum c
 | Dispositivo USB | Arquivos, imagens, recuperação | Tomada tipo USB | O que a política permite aqui |
 | Ethernet PoE | Tráfego mais energia | RJ-45 com estado de energia | O orçamento e o fornecimento são adequados |
 
-## Armadilhas comuns
+:::predict Um telefone de mesa na Gi1/0/48 reinicia repetidamente, embora o link esteja ativo, e a porta está identificada como PoE. O que deve ser verificado com o engenheiro?
+Confira o estado da alimentação da porta, o estado dos pares do cabo e o orçamento PoE disponível no switch, pois o link de dados, por si só, não comprova o fornecimento estável de energia.
+:::
+```oca-lab
+{
+  "id": "ccst-43-port-review",
+  "type": "branch",
+  "title": "Identifique o caminho da porta",
+  "start": "phone",
+  "nodes": {
+    "phone": {
+      "prompt": "Um telefone reinicia sob carga em uma porta RJ-45 identificada como PoE. O link continua ativo. Qual é a próxima verificação útil com o engenheiro?",
+      "choices": [
+        {
+          "label": "Mova o cabo para uma porta sem identificação e deixe-o lá.",
+          "verdict": "avoid",
+          "outcome": "O mapa de portas e as evidências de alimentação se perdem, e o serviço pode acabar na porta errada.",
+          "explain": "Registre a porta identificada e confira a configuração de alimentação antes de qualquer alteração aprovada."
+        },
+        {
+          "label": "Confira o estado de alimentação da porta, o estado do cabo e o orçamento PoE do switch.",
+          "verdict": "best",
+          "outcome": "As evidências permitem verificar se o fornecimento de energia ao telefone está estável.",
+          "explain": "Um link de dados funcional não comprova que o dispositivo recebe energia suficiente e estável.",
+          "next": "uplink"
+        }
+      ]
+    },
+    "uplink": {
+      "prompt": "Um uplink de fibra continua apagado após reconectar o cabo. O mapa de portas indica um slot SFP, mas não é possível ler a identificação do módulo instalado. O que deve ser verificado?",
+      "choices": [
+        {
+          "label": "Leia o tipo do módulo e confirme se o modo da fibra, o conector e a polaridade correspondem à outra ponta.",
+          "verdict": "best",
+          "outcome": "Confira o link físico de acordo com as especificações do módulo óptico instalado.",
+          "explain": "O slot não determina o meio de transmissão. Isso depende do módulo instalado e do caminho de fibra correspondente."
+        },
+        {
+          "label": "Presuma que todos os slots SFP aceitam o mesmo caminho de fibra.",
+          "verdict": "avoid",
+          "outcome": "Uma incompatibilidade de modo ou de módulo pode manter o uplink inativo.",
+          "explain": "O módulo instalado determina o meio, o modo e a distância."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Exemplo prático: escolha de um caminho seguro pelo console
+
+Durante uma interrupção no local, não é possível acessar o endereço de gerenciamento do switch. O mapa de portas identifica uma porta de console USB, e o técnico tem o kit de console aprovado. A sessão de console permite gerenciar o dispositivo localmente sem depender da rede de tráfego que falhou. Antes de conectar, o técnico confirma a identificação do dispositivo e usa as configurações seriais documentadas. Registra no chamado o horário da sessão e as instruções do engenheiro. O cabo de console fica conectado somente durante a tarefa de recuperação aprovada. Depois, é removido e devolvido ao armazenamento controlado. Essa sequência preserva as evidências, mantém a responsabilidade pelo caminho físico de gerenciamento e evita confundir uma entrada de console com uma porta Ethernet de tráfego.
+
+:::warning Armadilhas comuns
 - Conectar os dois lados de um par de porta de dupla finalidade esperando dois enlaces.
 - Olhar apenas a gaiola SFP e ignorar o tipo de módulo instalado.
 - Deixar o acesso console fisicamente exposto em áreas públicas.
 - Culpar um telefone antes de verificar orçamento e fornecimento PoE.
 - Transportar arquivos de configuração em mídias USB soltas sem política.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Portas console fornecem acesso CLI fora de banda.
 - Ethernet fixa é cobre. Gaiolas SFP recebem módulos intercambiáveis.
 - O módulo instalado define meio, modo e distância.
 - USB serve para imagens, recuperação e arquivos conforme política do modelo.
 - PoE acrescenta energia negociada dentro de um orçamento do switch.
+:::
 
 ## Resumo
 

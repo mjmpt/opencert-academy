@@ -1,14 +1,58 @@
 ---
 id: ccst-l-5.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.3
 lang: fr
-title: "Commandes de diagnostic et interprétation des résultats"
-summary: "Exécuter ping, ipconfig ou ip, tracert ou traceroute et nslookup, et interpréter les résultats en tenant compte de l'influence des pare-feu sur ICMP."
+title: Commandes de diagnostic et interprétation des résultats
+summary: Exécuter ping, ipconfig ou ip, tracert ou traceroute et nslookup, et interpréter les résultats en tenant compte de l'influence des pare-feu
+  sur ICMP.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+  title: tracert (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - tracert
+  - Internet Control Message Protocol (ICMP) Echo Request
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un ticket signale que l'intranet est inaccessible depuis un bureau. Le navigateur affiche une erreur de nom, un collègue assure que le serveur répondait bien au ping la veille, et personne n'a noté quelle adresse avait été testée. Quatre petites commandes mettent fin à la confusion en quelques minutes lorsqu'elles sont exécutées dans l'ordre. `ipconfig` ou `ip` révèle l'adressage local. `ping` teste l'accessibilité par écho en cercles concentriques. `tracert` révèle les sauts routés. `nslookup` interroge directement le DNS. La politique de pare-feu se cache derrière chaque silence, car l'écho ICMP peut être filtré alors que les services réels passent. La rigueur d'interprétation décide si le résultat d'une commande éclaire ou induit en erreur.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,7 +85,7 @@ Les types d'enregistrements ciblent les symptômes. L'échec répété de résol
 Exécutez la séquence en cercles concentriques depuis un poste Windows vers un serveur de succursale, puis répétez la vue d'adressage sous Linux à titre de comparaison.
 
 ```
-Windows ring sequence
+Séquence de vérification Windows
 ipconfig /all
 ping 192.168.20.1
 ping 192.168.20.25
@@ -50,7 +94,7 @@ ping biancafiles
 nslookup biancafiles
 tracert 10.30.5.25
 
-Linux address ring
+Séquence de vérification d’adresse Linux
 ip address show
 ping -c 4 192.168.20.1
 ```
@@ -65,21 +109,79 @@ Les cercles réussissent vers l'extérieur jusqu'à ce qu'une frontière échoue
 | tracert | Sauts du chemin routé | Liste des sauts jusqu'à la destination | Prendre des astérisques pour un routeur mort |
 | nslookup | Données du serveur DNS | Réponse avec en-tête serveur | Supposer que le cache reflète le serveur |
 
-## Pièges courants
+### Diagnostiquer une panne DNS dans un bureau
 
+Commencez par relever dans le ticket le poste exact, l’adaptateur concerné et le nom demandé. Une commande d’adresse peut indiquer si le poste dispose d’une adresse, d’un préfixe, d’une passerelle par défaut et d’un serveur DNS sur l’interface utilisée. Si plusieurs adaptateurs sont actifs, consignez-les séparément et examinez la sélection de route. Une adresse correcte sur un adaptateur de station d’accueil inutilisé n’explique pas le trafic qui passe par le Wi-Fi ou un VPN. Corriger l’adresse à partir de la sortie du mauvais adaptateur peut créer une deuxième panne.
+
+La réponse de la passerelle précise le diagnostic : l’adressage local et une partie du chemin local fonctionnent. Elle ne montre pas que le résolveur est joignable ni qu’il renvoie l’enregistrement correct. La réponse inattendue de `nslookup` constitue un indice plus direct. Notez l’en-tête du serveur et la réponse, comparez le résolveur configuré à un serveur de référence approuvé, puis examinez les réponses en cache et les substitutions locales. Vider le cache peut servir de test contrôlé, mais ne constitue pas une correction durable si le résolveur continue de renvoyer des données incorrectes. Ne modifiez pas les fichiers hosts ni les paramètres DNS avant d’avoir identifié l’origine de l’écart.
+
+Une fois la résolution de noms corrigée, testez le service réel avec le nom et le port attendus. Une réponse ping ne remplace pas une connexion à l’application, car le trafic echo et le service utilisent des protocoles et des règles différents. Si l’adresse fonctionne mais pas le nom, poursuivez le diagnostic DNS. Si le nom renvoie la bonne adresse mais que l’application échoue toujours, consignez le résultat du service et transmettez le ticket au responsable de la limite suivante. Cette séquence fournit à chaque équipe des éléments concrets au lieu d’une affirmation générale selon laquelle le réseau est en panne.
+
+:::predict Un bureau signale que `files.example.test` ne fonctionne pas dans un navigateur. `ipconfig /all` affiche une adresse et une passerelle, la passerelle répond et `nslookup` auprès du résolveur configuré renvoie une adresse inattendue. Que doit vérifier le technicien ensuite ?
+Comparez la réponse du résolveur configuré à celle d’un résolveur faisant autorité approuvé ou d’un résolveur de référence fiable. Consignez le serveur qui a répondu et le résultat exact, puis vérifiez le cache de résolution de l’hôte et les substitutions du fichier hosts avant de modifier les paramètres. Une réponse de la passerelle confirme la joignabilité IP locale, pas l’exactitude des données DNS. Ne testez le service réel qu’une fois le résultat de résolution compris.
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-dns-diagnostic-sequence",
+  "type": "branch",
+  "title": "Résoudre le problème de nom avant de tester le service",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Le poste du bureau atteint sa passerelle, mais `nslookup` pour `files.example.test` renvoie une adresse inattendue du résolveur configuré. Que doit vérifier le technicien avant de modifier l’hôte ?",
+      "choices": [
+        {
+          "label": "Vider le cache et modifier immédiatement l’adresse sur le poste.",
+          "verdict": "avoid",
+          "outcome": "La modification peut masquer brièvement le symptôme tout en laissant en place une réponse incorrecte du résolveur.",
+          "explain": "Vider le cache est un test contrôlé, pas un diagnostic. Confirmez les éléments concernant le résolveur, le cache et le fichier hosts avant de modifier l’adressage ou les paramètres de nom."
+        },
+        {
+          "label": "Comparez le résolveur configuré à une réponse de référence fiable approuvée, puis examinez le cache local et les substitutions du fichier hosts.",
+          "verdict": "best",
+          "outcome": "Le technicien peut déterminer si le résultat inattendu vient des données DNS ou d’une substitution locale avant de modifier les paramètres.",
+          "explain": "La joignabilité de la passerelle ne prouve pas que le DNS est correct. Consignez le serveur qui a répondu et le résultat, puis comparez l’enregistrement et les couches locales de résolution avant d’appliquer une modification.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Le nom renvoie maintenant l’adresse approuvée, mais le navigateur ne peut toujours pas ouvrir le site. Quel contrôle permet le mieux d’isoler la couche restante ?",
+      "choices": [
+        {
+          "label": "Testez la connexion au service réel avec le nom et le port attendus, puis consignez l’erreur et l’heure.",
+          "verdict": "best",
+          "outcome": "Le technicien peut transmettre un résultat concernant la couche service après avoir confirmé la résolution du nom.",
+          "explain": "Une fois l’adresse approuvée obtenue par résolution, les prochains éléments de preuve doivent tester le chemin de l’application plutôt que répéter la vérification du nom ou de la réponse echo."
+        },
+        {
+          "label": "Répétez ping jusqu’à ce que le serveur renvoie une réponse echo.",
+          "verdict": "avoid",
+          "outcome": "L’équipe ne sait toujours pas si le service applicatif accepte la connexion requise.",
+          "explain": "ICMP echo est distinct du service Web. Testez le service réel avec le nom et le port attendus, puis consignez le résultat de l’application et l’heure."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - Faire un ping sur un nom en premier et accuser le DNS alors que l'association n'a jamais fonctionné.
 - Considérer un silence ICMP filtré comme la preuve que le serveur est hors service.
 - Ignorer quel adaptateur et quelle route par défaut l'hôte a réellement utilisés.
 - Lire un seul saut de `tracert` comme toute la vérité du routage.
 - Vider les caches en guise de correctif sans interroger directement le serveur.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les commandes d'adressage établissent la portée avant les tests de joignabilité.
 - Le ping en cercles concentriques localise les coupures entre réussites.
 - `tracert` révèle les sauts et les points de coupure approximatifs.
 - `nslookup` contourne le cache et nomme le serveur qui répond.
 - Les pare-feu filtrent ICMP alors que les services peuvent toujours passer.
+:::
 
 ## Résumé
 

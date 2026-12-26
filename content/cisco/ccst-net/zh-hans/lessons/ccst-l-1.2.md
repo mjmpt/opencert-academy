@@ -1,14 +1,44 @@
 ---
 id: ccst-l-1.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.2
 lang: zh-hans
-title: "带宽、吞吐量、延迟与时延"
-summary: "区分带宽与吞吐量，并解释延迟、时延、抖动、测速结果与 Iperf 测试结果。"
+title: 带宽、吞吐量、延迟与时延
+summary: 区分带宽与吞吐量，并解释延迟、时延、抖动、测速结果与 Iperf 测试结果。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家诊所报告称，其互联网测速显示下载速率为 300 Mbit/s，但员工表示预约系统在繁忙时段感觉很慢。文件最终都能到达，但屏幕每次会卡顿两秒钟。工单中没有报错，也没有丢包告警。技术人员必须解释为什么高测速结果会与糟糕的用户体验并存。答案在于将容量与实际达成速率区分开，再将速率与响应速度区分开。带宽 (bandwidth) 描述上限；吞吐量 (throughput) 描述实际交付的速率；延迟 (latency) 与时延 (delay) 描述时间；抖动 (jitter) 描述该时间的变化。一条速度很快但波动剧烈的路径依然会让人感觉出了故障。
+:::
 
 ## 核心知识
 
@@ -41,13 +71,13 @@ Iperf 在可控条件下测量两个端点之间的吞吐量。服务器端以�
 假设您怀疑诊所的接入链路存在问题。首先在诊所 PC 与本地服务器之间运行有线 Iperf 测试，然后针对分支机构对端重复测试。
 
 ```
-On the test server
+在测试服务器上
 iperf3 -s
 
-On the clinic PC to the local server for 10 seconds
+在诊所电脑上向本地服务器测试 10 秒
 iperf3 -c 192.168.10.25 -t 10
 
-Reverse direction test
+反向测试
 iperf3 -c 192.168.10.25 -t 10 -R
 ```
 
@@ -61,21 +91,74 @@ iperf3 -c 192.168.10.25 -t 10 -R
 | 抖动 | 时延的变化幅度 | ms | UDP Iperf、语音工具 |
 | 丢包率 | 未能交付的数据包比例 | 百分比 | Ping、UDP Iperf |
 
-## 常见误区
+### 工单分析示例：把测速结果视为一项测量
 
+300 Mbit/s 的结果表示该测试在当时测得的容量。它不能说明繁忙时段调度应用的每个请求是否具有较短且稳定的往返时间。两秒的卡顿说明技术人员应在重现用户操作时比较响应速度及其变化。记录延迟出现的时间、客户端连接、目标，以及是否有其他用户受到影响。延迟测试可以显示响应时间的变化；抖动表示不同采样之间的延迟变化幅度。Iperf 这类吞吐量工具可以测量端点之间受控路径的吞吐量，但其结果不是一次应用事务，不应当作应用事务来呈现。将安静时段与报告的繁忙时段进行比较，并保持端点和测试时长一致。如果吞吐量仍然很高而延迟或抖动上升，这些证据就能解释为什么文件最终可以传完，而交互界面却会停顿。如果两项测量都正常，但调度请求仍然缓慢，应收集应用侧的计时数据，并将工单转交给服务负责人。不要把一次下载结果等同于端到端用户体验。
+
+:::predict 诊所测速结果为 300 Mbit/s，但繁忙时段的调度界面会停顿两秒；在归咎于带宽之前，应比较哪些测量结果？
+在安静和繁忙时段重现同一项应用操作，记录延迟及其变化，再使用固定端点之间受控的 Iperf 测试检查路径吞吐量。下载结果只显示一次容量测量结果，并不表示每个应用请求的响应速度。
+:::
+```oca-lab
+{
+  "id": "ccst-12-clinic-throughput-latency",
+  "type": "branch",
+  "title": "区分诊所网络容量与交互延迟",
+  "start": "symptom",
+  "nodes": {
+    "symptom": {
+      "prompt": "诊所测速显示 300 Mbit/s，但午餐时段的调度界面会停顿两秒。技术人员首先应确认什么？",
+      "choices": [
+        {
+          "label": "在繁忙和安静时段重复一项明确的调度操作，并记录响应延迟及其变化。",
+          "verdict": "best",
+          "outcome": "工单因此获得了可比较的证据，反映用户实际遇到的延迟。",
+          "explain": "测速下载报告的是该测试的吞吐量结果。在不同时段执行相同的应用操作，有助于检查延迟和抖动问题。",
+          "next": "compare"
+        },
+        {
+          "label": "把 300 Mbit/s 的结果当作应用和网络运行正常的证明。",
+          "verdict": "avoid",
+          "outcome": "即使已有一次大流量传输测量，报告中的用户卡顿仍未得到解释。",
+          "explain": "容量和吞吐量不能说明交互请求完成得有多快或多稳定。应直接测量这个症状。"
+        }
+      ]
+    },
+    "compare": {
+      "prompt": "应用操作在午餐时段很慢。还可以进行哪项检查，以区分路径吞吐量和应用响应速度？",
+      "choices": [
+        {
+          "label": "在相同的受控端点之间运行 Iperf 并比较吞吐量，但不要把它说成应用计时结果。",
+          "verdict": "best",
+          "outcome": "团队可以将路径速率测量结果与单独记录的应用延迟进行比较。",
+          "explain": "Iperf 测量端点之间的吞吐量。将该结果与应用延迟分开记录，可以避免把大流量测试误当成用户体验。"
+        },
+        {
+          "label": "在另一个地点运行不同的下载测试，并把峰值数字当作应用响应时间。",
+          "verdict": "avoid",
+          "outcome": "不同端点和大流量传输无法解释调度请求的耗时。",
+          "explain": "有用的比较应保持端点和条件受控。应用响应时间与吞吐量是不同的测量指标。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见误区
 - 当传输明显变慢时，仍把接口链路速率当作实际传输速率来汇报。
 - 未进行 8 倍换算就直接比较 MB/s 与 Mbit/s。
 - 语音卡顿时怪罪带宽不足，而真正的缺陷是抖动和丢包。
 - 把一次连向远端服务器的浏览器测速结果当作本地应用性能的证明。
 - 同时更改测试服务器、并发流数量和测试设备，导致结果无法对比。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 带宽是容量上限，吞吐量是实际达成速率，有效吞吐量仅统计有用数据。
 - 延迟是时间，抖动是时间的变化量，丢包是缺失的数据包。
 - Ping 测得的往返时间不是单向延迟。
 - 与通用的浏览器测速不同，Iperf 可以针对指定对端和方向进行测试。
 - 公平对比时必须记录并发流数量和测试持续时间。
+:::
 
 ## 总结
 

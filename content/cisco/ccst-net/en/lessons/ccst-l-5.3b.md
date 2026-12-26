@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two technicians stare at the same traceroute. One declares the third hop dead because asterisks follow it. The other opens the destination application successfully an hour later. Both feel certain. Output reading resolves the argument: traceroute probes expired at intermediate routers that may discard diagnostic messages while forwarding real traffic onward. Ping statistics level the same lesson from the opposite side. Round trip times, loss percentages, and time to live values form evidence sentences. Entry level diagnostic credibility comes from reading those sentences precisely instead of reacting to single dramatic lines.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,33 @@ Twenty probe samples give loss context that four probes cannot. Gateway TTL valu
 | Trace silence to end | Break or filtering beyond last hop | Single guilty router identity | Last responding hop was number 6 |
 | Full trace completion | IP path to destination exists | Service port open | Routing proven, service test separate |
 
-## Common pitfalls
+### Interpret a silent intermediate hop
 
+Asterisks describe missing replies to probes, not a direct observation that the router stopped forwarding customer traffic. When a later hop answers, those probes crossed the silent point far enough to reach that later device. This makes a dead-hop conclusion unsupported. The returning response may follow a different path, and a provider can also suppress diagnostic messages while forwarding ordinary traffic. The exact trace is evidence about the probes and their replies, not a complete map of every packet path.
+
+Compare the result with a bounded trace from a known-good location or a later time if the ticket suggests a change. Keep the target, probe mode, and time window clear. If the destination answers and the real service works, the intermediate asterisks may be normal policy behaviour. If the destination and service both fail after a consistent boundary, escalate the relevant source, destination, protocol, and time to the team that owns that path. Avoid naming a specific router as the cause unless logs or a controlled test support that conclusion.
+
+Ping statistics also need sample context. Four probes with one timeout give a coarse picture; they do not establish persistent loss. For a reported voice or interactive session issue, run a bounded test over a useful interval and record packet count, target, time, and loss. Keep separate statements for echo reachability, route probe behaviour, and application availability. This lets the next technician test the layer that remains uncertain rather than repeat a dramatic but ambiguous trace.
+
+:::predict A trace from the office shows responses through hop 4, three asterisks at hop 5, and a response from hop 6; users can still open the destination service. What does the trace establish?
+It establishes that the probes reached a responding hop beyond the silent hop, so hop 5 is not proven to be a forwarding failure. The router may filter or rate-limit time-exceeded replies, or probes may take different paths. Record the hop pattern and verify the actual service separately before assigning a fault.
+:::
+
+:::warning Common pitfalls
 - Declaring an intermediate asterisk hop dead while later hops reply.
 - Quoting loss from three probes as a measured outage rate.
 - Treating reply TTL as a precise hop counter without initial value knowledge.
 - Claiming application health from echo success alone.
 - Blaming one provider router for end silence without far side tests.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Ping replies carry size, time, and TTL per echo.
 - Statistics need count and time window context.
 - Traceroute increments TTL to expose hops.
 - Asterisks mean unanswered probes, not proven death.
 - MPLS cores and filters hide diagnostic replies legitimately.
+:::
 
 ## Summary
 

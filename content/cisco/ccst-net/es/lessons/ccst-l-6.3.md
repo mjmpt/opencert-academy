@@ -1,14 +1,46 @@
 ---
 id: ccst-l-6.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-6.3
 lang: es
-title: "Seguridad inalámbrica en un router doméstico"
-summary: "Configurar la seguridad inalámbrica básica en un router doméstico comparando WPA, WPA2 y WPA3 en modos Personal y Enterprise."
+title: Seguridad inalámbrica en un router doméstico
+summary: Configurar la seguridad inalámbrica básica en un router doméstico comparando WPA, WPA2 y WPA3 en modos Personal y Enterprise.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8446.txt
+  title: Transport Layer Security Protocol Version 1.3 (RFC 8446)
+  checked: 2026-12-09
+  expect:
+  - Transport Layer Security
+  - TLS 1.3
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una familia instala un router nuevo, conserva el nombre de red de fábrica y comparte una contraseña corta escrita en la etiqueta hace años. Los vecinos ven la red en cada escaneo. Una tableta de invitados y una laptop del trabajo pelean por la misma credencial. Las pantallas del router doméstico parecen sencillas para el consumidor, pero cada elección conlleva peso de protocolo: debilidades del WPA heredado, secretos compartidos de WPA2 Personal, autenticación simultánea de iguales en WPA3 Personal y variantes Enterprise respaldadas por servidores de autenticación. Los fundamentos aplicados deliberadamente terminan la mayoría de los incidentes inalámbricos domésticos antes de que empiecen, desde fricciones por compartir contraseñas hasta un extraño en la LAN.
+:::
 
 ## Lo que necesita saber
 
@@ -41,17 +73,17 @@ Los disparadores de rotación merecen eventos concretos en lugar de superstició
 Audite la postura de un router doméstico desde una laptop Windows leyendo los detalles inalámbricos conectados y luego aplique la secuencia de configuración mediante las páginas de administración del router.
 
 ```
-Windows wireless audit
+Auditoría inalámbrica en Windows
 netsh wlan show interfaces
 netsh wlan show profiles
 
-Router setup checklist
-Firmware current
-WPA3 Personal or WPA3 transition mode
-Long unique passphrase recorded in manager
-WPS PIN disabled
-Administration password changed
-Guest network enabled for visitors
+Lista de comprobación de configuración del enrutador
+Firmware actualizado
+WPA3 Personal o modo de transición de WPA3
+Frase de acceso larga y única guardada en el administrador
+PIN de WPS deshabilitado
+Contraseña de administración cambiada
+Red de invitados habilitada para visitantes
 ```
 
 La vista de interfaz demuestra que la laptop se unió con la seguridad y tasa previstas. Los listados de perfiles exponen redes vecinas guardadas que la conexión automática podría preferir tras desplazamientos. La lista de verificación convierte la búsqueda en menús en resultados de política: firmware actual, modo personal moderno, manejo robusto del secreto compartido y separación de invitados. Cualquier elemento sin marcar se convierte en una acción fechada en las notas del hogar en lugar de una intención vaga.
@@ -64,21 +96,39 @@ La vista de interfaz demuestra que la laptop se unió con la seguridad y tasa pr
 | WPA2 o WPA3 Enterprise | 802.1X por usuario y RADIUS | Revocación y auditoría individuales | Escuelas y organizaciones |
 | Red de invitados | Frase de contraseña separada | Aislamiento de clientes frente a la LAN | Visitantes y segregación IoT |
 
-## Errores comunes
+### Conectar dispositivos antiguos a una red doméstica
 
+Haz el cambio desde una conexión local de confianza y actualiza primero el firmware del router mediante el procedimiento admitido por el fabricante. Cambia la contraseña de administración de fábrica y confirma que la administración remota esté limitada a la ruta local prevista. Después, selecciona el modo inalámbrico más seguro que puedan usar los dispositivos del hogar. WPA3 Personal usa SAE y ofrece más resistencia a los intentos de adivinar contraseñas sin conexión que los modos personales anteriores. El modo de transición puede admitir un dispositivo antiguo durante la migración, pero mantiene una excepción de compatibilidad que debe tener un responsable y una condición para darla por terminada.
+
+Elige una frase de contraseña larga y exclusiva, y guárdala en el administrador de contraseñas del hogar. Desactiva el PIN de WPS, ya que ofrece una vía de conexión innecesaria en esta configuración. Conecta a las visitas a la red de invitados y comprueba que el aislamiento funcione como se espera. Un nombre de red distinto no demuestra que haya separación; usa la configuración de invitados del router y prueba desde un dispositivo de invitados si se puede acceder a los dispositivos de los residentes. Mantén los dispositivos de trabajo y los equipos IoT en los segmentos recomendados por el fabricante del router y por la política del hogar.
+
+Verifica el resultado en cada dispositivo. Comprueba el modo de seguridad de la conexión cuando el dispositivo lo indique, confirma el acceso a internet y prueba los servicios locales necesarios, como una impresora, desde el segmento adecuado. Reinicia durante una ventana planificada y confirma que la configuración se mantenga. Registra la versión del firmware, el modo de red, la configuración de invitados y la excepción del dispositivo antiguo. Si el dispositivo antiguo no admite el modo seleccionado, sustitúyelo o aplica un plan de compatibilidad acotado en vez de debilitar indefinidamente toda la red. Cambia la frase de contraseña compartida después de que se divulgue o de un cambio en los miembros del hogar que requiera retirar el acceso.
+
+### Verificar la red después del cambio en el router
+
+La pantalla del router puede mostrar un modo seleccionado sin demostrar que todos los dispositivos se hayan conectado con ese modo. Revisa los detalles de conexión de cada dispositivo cuando estén disponibles y anota cuáles siguen usando un modo de compatibilidad. Si se espera aislamiento, prueba un dispositivo de invitados desde la red de invitados para confirmar que no pueda acceder a los dispositivos de los residentes. Prueba los servicios necesarios, como la impresión, desde el segmento previsto para los residentes, para que un cambio de seguridad no interrumpa una necesidad del hogar sin avisar. Si el router no puede proporcionar el aislamiento solicitado, documenta la limitación y elige una alternativa compatible.
+
+Trata la frase de contraseña inalámbrica como una credencial compartida que requiere un ciclo de gestión. Guárdala en un administrador de contraseñas, compártela mediante un método doméstico aprobado y cámbiala después de una posible divulgación o de un cambio de miembros que requiera retirar el acceso. Cambiarla afecta a todos los dispositivos en modo Personal, así que planifica la actualización y verifica que vuelvan a conectarse en lugar de dejar dispositivos antiguos en una opción de respaldo insegura. El modo Enterprise permite revocar por separado el acceso de una persona, pero requiere infraestructura de identidad y configuración que muchos routers domésticos no ofrecen. Elige el método según las capacidades reales en vez de seleccionar en el menú un modo no compatible.
+
+:::predict Un router doméstico ofrece WPA3 Personal, WPA2 y un PIN de WPS habilitado. Los dispositivos más recientes del hogar admiten WPA3, pero un dispositivo antiguo requiere una migración por etapas. ¿Qué debe configurar primero el responsable?
+Usa WPA3 Personal en los dispositivos compatibles o el modo de transición WPA3 del router durante la migración planificada, establece una frase de contraseña larga y exclusiva y desactiva el PIN de WPS. Verifica que cada dispositivo se conecte con el modo previsto y traslada a las visitas a la red de invitados aislada. Documenta la excepción del dispositivo antiguo y elimina el modo de compatibilidad cuando lo sustituyas.
+:::
+
+:::warning Errores comunes
 - Dejar habilitado WPS PIN en un router doméstico orientado a internet.
 - Compartir una frase de contraseña corta entre invitados, inquilinos y antiguos ocupantes durante años.
 - Elegir el modo de transición WPA3 para siempre sin un plan de migración.
 - Tratar el modo Enterprise como un ajuste doméstico de frase de contraseña más fuerte.
 - Pegar con cinta la contraseña de administrador en el router en lugar de usar un gestor.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - WPA2 Personal usa una PSK compartida con AES CCMP.
 - WPA3 Personal usa intercambio de claves SAE.
 - El modo Enterprise usa autenticación por usuario 802.1X.
 - Las redes de invitados aíslan el acceso de visitantes.
 - La higiene de firmware, frase de contraseña y credencial de administración completa lo básico.
+:::
 
 ## Resumen
 

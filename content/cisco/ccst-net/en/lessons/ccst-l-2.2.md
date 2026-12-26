@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A technician inherits a switch closet with no documentation. One PC shows 192.168.10.77 with mask 255.255.255.0. Another shows 192.168.11.20 with the same mask. A printer at 192.168.10.250 refuses traffic from the second PC yet works for the first. A junior assumes the printer is broken. Subnet arithmetic says otherwise: the first PC and printer share a network, the second PC sits on the neighbouring network, and traffic between them needs a router. Slash notation compresses that arithmetic into one number, and the exam expects fluent conversion between masks and prefix lengths.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,25 @@ The mask 255.255.255.192 is a /26. Host bits equal six, giving 64 addresses tota
 | /26 | 255.255.255.192 | 64 | 62 |
 | /30 | 255.255.255.252 | 4 | 2 |
 
-## Common pitfalls
+:::predict Evidence: 192.168.10.77/24 reaches 192.168.10.250, while 192.168.11.20/24 does not. Which device handles traffic from the second PC to the printer?
+The second PC treats the printer as remote because its /24 network is 192.168.11.0 and the printer is in 192.168.10.0/24. It sends the traffic to its default gateway. Confirm that the gateway has a route to the printer subnet and that the printer's return path uses a valid gateway. The address and mask evidence already rules out a same-subnet exchange; replacing the printer would not repair a missing routed path.
+:::
 
+:::warning Common pitfalls
 - Treating the network address or broadcast address as an ordinary host address.
 - Using class defaults instead of the stated mask.
 - Forgetting the minus two for network and broadcast when sizing subnets.
 - Assuming same first three octets always means same subnet. The mask decides.
 - Handing static addresses inside the DHCP pool and creating duplicate address faults.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Mask 1 bits are network bits. Mask 0 bits are host bits.
 - Slash number counts network bits out of 32.
 - Block size equals 256 minus the mask value in the interesting octet.
 - Usable hosts normally equal total addresses minus two.
 - One subnet normally equals one broadcast domain, and routers stop broadcasts.
+:::
 
 ## Summary
 

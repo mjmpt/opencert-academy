@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clinic wing reports perfect morning Wi-Fi and collapsing afternoon speeds. The access points never reboot. Passwords never change. Signal bars look identical at both hours. Location and interference tell the story: the microwave oven in the staff room lights up beside a 2.4 GHz cell, neighbouring tenants start evening streaming on overlapping channels, and one legacy scanner drags its cell to the slowest rate for everyone sharing airtime. Wireless troubleshooting is environmental detective work. Band, channel, location, time, and client mix form the evidence set that separates radio faults from application faults.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,70 @@ Interface output names band, channel, signal, and negotiated rates for the faili
 | Time pattern | Stable across hours | Collapses at lunch | Congestion or appliance cycle |
 | Wired baseline | Same task passes wired | Same task fails wired | Leave wireless, test service path |
 
-## Common pitfalls
+:::predict Evidence: clinic Wi-Fi collapses at lunch at one desk, the tablet reports 2.4 GHz, and the same task passes on Ethernet at that desk. What evidence should the next visit capture?
+Capture the client band, channel, signal, negotiated rate, access point identity where available, exact desk location, and time. Repeat the same task at the desk and beside the access point during the lunch period. The wired pass isolates the service from the wireless path, while the location and time pattern can distinguish weak coverage from local congestion or interference. Keep the measurements together before changing the channel plan.
+:::
+```oca-lab
+{
+  "id": "ccst-32b-wireless-evidence-v1",
+  "type": "branch",
+  "title": "Compare the clinic wireless path",
+  "start": "baseline",
+  "nodes": {
+    "baseline": {
+      "prompt": "A clinic tablet fails the same task on lunch-time Wi-Fi but passes over Ethernet at the desk. What should the technician conclude first?",
+      "choices": [
+        {
+          "label": "The application server is confirmed as the cause.",
+          "verdict": "avoid",
+          "outcome": "The evidence points away from a general service failure.",
+          "explain": "The same task passes over the wired connection."
+        },
+        {
+          "label": "The wireless path is the leading fault area; record radio and location evidence.",
+          "verdict": "best",
+          "outcome": "The next checks focus on the affected access path.",
+          "explain": "The wired result demonstrates that the task can succeed at that time.",
+          "next": "measure"
+        }
+      ]
+    },
+    "measure": {
+      "prompt": "The tablet is on 2.4 GHz at one desk and the fault occurs at lunch. What comparison best adds useful evidence?",
+      "choices": [
+        {
+          "label": "Record band, channel, signal, rate, location, and time, then repeat nearby.",
+          "verdict": "best",
+          "outcome": "The notes can separate location effects from time patterns.",
+          "explain": "A controlled comparison gives context to the radio measurements."
+        },
+        {
+          "label": "Change channels immediately and rely on the next complaint count.",
+          "verdict": "avoid",
+          "outcome": "The cause and effect remain unclear.",
+          "explain": "A change without a recorded baseline cannot explain the pattern."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Judging Wi-Fi by signal bars alone.
 - Testing only beside the access point and declaring the cell healthy.
 - Ignoring client band limits and single stream capabilities.
 - Changing channels daily without dated evidence.
 - Blaming applications before wired baseline results exist.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Band, channel, signal, rate, location, and time form wireless evidence.
 - 2.4 GHz offers range with overlap and interference exposure.
 - 5 GHz and 6 GHz offer capacity at shorter range.
 - Clients roam and stick in ways that shape symptoms.
 - Wired baselines isolate radio faults decisively.
+:::
 
 ## Summary
 

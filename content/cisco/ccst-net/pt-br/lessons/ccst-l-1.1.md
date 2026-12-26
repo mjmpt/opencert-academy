@@ -1,14 +1,50 @@
 ---
 id: ccst-l-1.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.1
 lang: pt-br
-title: "Modelos, quadros, pacotes e endereçamento"
-summary: "Explique os modelos TCP/IP e OSI e como quadros, pacotes, segmentos, endereçamento e portas transportam dados entre endpoints."
+title: Modelos, quadros, pacotes e endereçamento
+summary: Explique os modelos TCP/IP e OSI e como quadros, pacotes, segmentos, endereçamento e portas transportam dados entre endpoints.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um chamado de suporte relata que um notebook consegue abrir uma pasta compartilhada em um servidor no mesmo escritório, mas não alcança o portal de um fabricante na internet. A primeira linha do chamado informa que o notebook possui um endereço IP válido. Um técnico iniciante fica tentado a reinstalar o navegador. Em vez disso, o técnico sênior pede o endereço do notebook, a máscara de sub-rede, o gateway padrão e o resultado de um ping até o gateway. Esses quatro dados apontam para um problema em camadas. Enviar dados exige uma cadeia de decisões: qual aplicação fala primeiro, qual protocolo de transporte carrega os bytes, qual endereço de rede encontra o host remoto e qual quadro local entrega cada salto. O trabalho de nível inicial na Cisco começa nomeando cada camada corretamente para que a falha seja posicionada na camada certa, em vez de ser adivinhada.
+:::
 
 ## O que você precisa saber
 
@@ -41,12 +77,12 @@ Dispositivos também correspondem a camadas. Um hub repete bits e não entende e
 Você está em uma mesa com um notebook Windows que precisa alcançar um servidor de arquivos em 192.168.10.25 a partir do notebook em 192.168.10.40 com máscara 255.255.255.0. Você verifica o endereço com ipconfig e depois confirma a entrega local com ping e com o cache ARP.
 
 ```
-Windows work session
+Sessão de trabalho no Windows
 ipconfig
 ping 192.168.10.25
 arp -a
 
-Linux work session
+Sessão de trabalho no Linux
 ip address show
 ping -c 4 192.168.10.25
 ip neighbor show
@@ -62,21 +98,29 @@ A saída do ipconfig mostra o endereço IPv4, a máscara de sub-rede e o gateway
 | Enlace de Dados | Ethernet, Wi-Fi | Endereço MAC | Switch |
 | Física | Cobre, fibra, rádio | Sinal no meio físico | Cabo ou ponto de acesso |
 
-## Armadilhas comuns
+### Análise guiada de chamado: siga a decisão sobre o destino na ordem
 
+O notebook consegue abrir uma pasta compartilhada em um servidor local, portanto sua interface de rede não está simplesmente desconectada. Essa observação não comprova que o caminho até a internet funciona, pois um destino local e um portal de fornecedor podem usar endereços de destino e próximos saltos diferentes. Registre o endereço e a máscara do notebook e determine se o nome do portal do fornecedor é resolvido para um endereço. Verifique o gateway padrão e confirme que o notebook consegue alcançá-lo. Se o gateway estiver acessível, mas o endereço remoto não, pergunte se a rota além da rede local está disponível e se a falha também ocorre pelo endereço IP, além do nome. Relacione cada teste à camada que ele mede: repetir uma tentativa no aplicativo não corrige uma máscara incorreta, e um ping bem-sucedido ao gateway não comprova que o aplicativo remoto está funcionando. Um chamado claro registra o endereço de origem, o destino, o teste, o resultado e o horário. Essas evidências ajudam a definir o próximo responsável sem alterar a configuração antes da hora. Assim, o técnico pode distinguir um problema de endereçamento local, uma falha no caminho roteado e uma falha específica do aplicativo, em vez de reinstalar um navegador com base em um único sintoma.
+
+:::predict O notebook abre a pasta compartilhada do escritório, mas não o portal do fornecedor. Ele tem um IP válido, mas o chamado não informa a máscara, o gateway nem o teste do gateway. O que o técnico deve coletar em seguida?
+Registre toda a configuração de endereço, confirme se o gateway padrão está acessível e compare a resolução de nomes com um teste usando o IP remoto. Esses resultados distinguem falhas de endereçamento local e de próximo salto de problemas de DNS ou do aplicativo. O fato de a pasta compartilhada funcionar, por si só, não comprova o acesso à internet.
+:::
+
+:::warning Armadilhas comuns
 - Chamar um quadro de pacote na camada de enlace, ou de segmento na camada de rede, o que faz perder pontos no exame.
 - Presumir que o endereço MAC de destino permanece inalterado ao atravessar um roteador. Ele é reconstruído a cada salto.
 - Confundir números de porta com endereços IP quando uma questão descreve duas abas usando um mesmo servidor.
 - Tratar o modelo OSI como caixas fisicamente separadas por camada em um sistema operacional real.
 - Culpar a camada de aplicação quando o ping para o próprio gateway já falha.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Indique as camadas do TCP/IP e mapeie cada camada do OSI para sua equivalente no TCP/IP.
 - Nomeie a unidade de dados em cada camada: dados, segmento ou datagrama, pacote, quadro, bit.
 - Associe endereços MAC a Enlace de Dados, endereços IP a Rede e portas a Transporte.
 - Explique por que o IP de origem permanece constante entre roteadores enquanto os endereços MAC mudam por salto.
 - Use a alcançabilidade do gateway para separar problemas de enlace de problemas de roteamento.
+:::
 
 ## Resumo
 

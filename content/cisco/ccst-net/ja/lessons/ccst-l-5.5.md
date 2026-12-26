@@ -1,14 +1,49 @@
 ---
 id: ccst-l-5.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.5
 lang: ja
-title: "デバイス証跡収集のための Cisco show コマンド"
-summary: "show run、show cdp neighbors、show ip interface brief、show ip route、show version、show mac address-table など、基本的な Cisco show コマンドの実行と解釈方法を説明します。"
+title: デバイス証跡収集のための Cisco show コマンド
+summary: show run、show cdp neighbors、show ip interface brief、show ip route、show version、show mac address-table など、基本的な Cisco show コマンドの実行と解釈方法を説明します。
+origin: ai-draft
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9200/software/release/17-15/command_reference/b_1715_9200_cr/interface_and_hardware_commands.html
+  title: "Interface and Hardware Commands (Catalyst 9200, IOS XE 17.15)"
+  checked: 2026-12-26
+  expect: ["show ip interface brief", "IP-Address"]
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc4251.txt
+  title: SSH Protocol Architecture (RFC 4251)
+  checked: 2026-12-09
+  expect:
+  - Secure Shell
+  - transport layer
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 通話中のエンジニアが、現地訪問を承認する前に拠点スイッチから 5 つの出力を取得するよう求めてきました。故障したポートを見つけるためのインターフェイス概要。配線の接続相手を証明するためのネイバー一覧。欠落しているサブネットを説明するためのルーティングテーブル。変更内容を監査するための稼働中構成 (running configuration)。ソフトウェア系列と稼働時間 (uptime) を確認するためのバージョン出力。各コマンドは 1 つの正確な疑問に答えます。指示のもとで `show` コマンドを実行できる初級担当者は、専門エンジニアの時間を節約し、エンジニアが信頼できる証跡を収集できます。`show` コマンドは読み取り専用であるため、広範囲に安心して依頼でき、組み合わせることで強力な効果を発揮します。
+:::
 
 ## 押さえておくべきこと
 
@@ -24,7 +59,7 @@ summary: "show run、show cdp neighbors、show ip interface brief、show ip rout
 
 `show ip route` は、直接接続、スタティック、および動的に学習された送信元を示すコードとともにルーティングテーブルを出力します。Gateway of last resort はデフォルトルートを示します。各エントリにはプレフィックス、マスク、ネクストホップまたは出力インターフェイス、そして角括弧内のアドミニストレーティブディスタンスとメトリックの値が含まれます。評価順序は表示順ではなく、フォワーディングロジックにおける最長一致 (ロンゲストプレフィックスマッチ) に従います。デフォルトルートは存在するのに拠点サブネットが欠落している場合は、対向側が戻れないデフォルトへの集約、または誤ったネクストホップへ向けられたスタティックルートが考えられます。直接接続ルートが証明するのはインターフェイスのアドレッシングのみであり、エンドツーエンドの健全性ではありません。
 
-`show running-configuration` は、インターフェイス、アドレッシング、VLAN メンバーシップ、アクセスリストの参照、および管理設定を含む現在稼働中の構成を出力します。回答を読みやすく保つために、インターフェイスセクションや機能ブロックなど、セクション単位の詳細を表示する選択的出力形式も存在します。稼働中構成 (running configuration) は再起動用に保存されたスタートアップ構成 (startup configuration) とは異なります。変更は書き込まれるまで稼働メモリ上にのみ存在します。監査では稼働中の状態と変更記録上の意図された状態を比較します。最新の出力ではシークレットはマスク表示されますが、生データのエクスポートは依然として取り扱いポリシーに従います。
+`show running-config` は、インターフェイス、アドレッシング、VLAN メンバーシップ、アクセスリストの参照、および管理設定を含む現在稼働中の構成を出力します。回答を読みやすく保つために、インターフェイスセクションや機能ブロックなど、セクション単位の詳細を表示する選択的出力形式も存在します。稼働中構成 (running configuration) は再起動用に保存されたスタートアップ構成 (startup configuration) とは異なります。変更は書き込まれるまで稼働メモリ上にのみ存在します。監査では稼働中の状態と変更記録上の意図された状態を比較します。最新の出力ではシークレットはマスク表示されますが、生データのエクスポートは依然として取り扱いポリシーに従います。
 
 `show ip interface` は、概要形式に加えてインターフェイスごとのアドレス、マスク、ヘルパーアドレス、およびセカンダリアドレッシングの詳細を追加します。`show arp` および IPv6 ネイバービューは、ルーティングデバイス上で解決されたレイヤ 3 からレイヤ 2 へのマッピングを一覧表示し、スイッチの MAC テーブルに対するルーター側の対比となります。リレーが機能している場合、ヘルパーアドレス設定によってサブネットを越えた DHCP 動作が説明されます。各コマンドは、概要によって必要性が示された特定の側面を置き換えるのではなく掘り下げます。
 
@@ -41,13 +76,13 @@ summary: "show run、show cdp neighbors、show ip interface brief、show ip rout
 コンソールまたは SSH セッション経由でラボスイッチから 5 つの標準出力を収集します。チケット演習向けに、出力項目をテキスト形式で示します。
 
 ```
-Lab evidence session
+ラボの証拠セッション
 show version
 show ip interface brief
 show cdp neighbors
 show ip route
 show mac address-table
-show running-configuration interface gigabitethernet1/0/24
+show running-config interface gigabitethernet1/0/24
 ```
 
 バージョン出力は解釈の前にモデル、ソフトウェア系列、および稼働時間を確定します。インターフェイス概要は停止ポートを特定します。ネイバーは物理的な接続相手を証明します。ルーティングテーブルはこのデバイスにおけるサブネット到達性を説明します。MAC テーブルの配置は既知のホストの VLAN とポートを証明します。インターフェイスの稼働中セクションは、疑わしいポートのアドレッシング、スイッチポートモード、およびシャットダウン状態を証明します。5 つのコマンドが 5 つの独立した事実を示します。これらを組み合わせることで、設定変更を検討する前に通常は障害箇所を追い詰めることができます。
@@ -59,23 +94,35 @@ show running-configuration interface gigabitethernet1/0/24
 | `show cdp neighbors` | 物理的に誰が接続されているか | デバイス、ローカルポート、リモートポート | 配線接続の証明 |
 | `show ip route` | トラフィックは次にどこへ行くか | プレフィックス、ネクストホップ、コード | 欠落サブネットの診断 |
 | `show mac address-table` | ホストはどこで学習されたか | MAC、VLAN、ポート、種別 | 古い情報や誤った VLAN 配置の確認 |
-| `show running-configuration` | 現在何が設定されているか | インターフェイスおよび機能セクション | 変更監査 |
+| `show running-config` | 現在何が設定されているか | インターフェイスおよび機能セクション | 変更監査 |
 
-## よくある落とし穴
+### インターフェイスの状態とルーティング情報を照合する
 
+`show ip interface brief` の結果から、インターフェイスが管理上有効か、ラインプロトコルが稼働中かを確認できます。ただし、正しいアドレスが設定されているか、隣接機器に到達できるか、その先に経路が存在するかは判断できません。チケットに記載された経路をたどり、ホスト側のポートを特定し、承認済みの記録で想定VLANまたはアドレス設定の前提を確認してから、宛先プレフィックスのルーティングテーブルを調べます。そのプレフィックスがないことは有用な証拠ですが、どのルーティングプロトコル、ゲートウェイ、ポリシーが経路を提供すべきかまでは特定できません。
+
+`show ip route` を使い、装置が現在認識している最適経路と、次ホップまたは出力インターフェイスを記録します。経路がない場合は、正常な同等機器または承認済み設計と比較し、経路の通知元とポリシーを確認するようルーティング担当者に依頼します。経路があるのに通信できない場合は、重複経路を追加するのではなく、次ホップを記録して次の境界を検査します。戻り経路も確認してください。順方向のルーティング情報だけでは、応答が支店のホストに戻れるとは限りません。
+
+変更が承認されていない限り、情報収集は読み取り専用で行います。プレフィックスと次ホップを推測して経路を設定すると、無関係な通信を転送したり、経路の非対称性を生じさせたりする可能性があります。装置名、時刻、送信元ホスト、宛先プレフィックスとともにコマンド出力を保存します。これらの情報があれば、別の技術者が観測を再現し、変更記録と比較できます。バージョン確認や隣接機器のコマンドは、装置の識別や隣接接続の確認など、具体的な疑問に答える場合にだけ使い、欠けている経路情報の代わりにはしません。
+
+:::predict 変更チケットには、支店のホストからサーバーのサブネットに到達できないと記載されています。ホスト側のインターフェイスは稼働中ですが、`show ip route` にサーバーのプレフィックスへの経路がありません。経路変更を提案する前に、技術者は何を収集すべきですか。
+装置の識別情報と時刻を添えて、該当インターフェイスと経路の出力を正確に記録し、想定ゲートウェイと経路の通知元をネットワーク担当者に確認します。インターフェイスの稼働はリンク状態を示すだけで、リモートサブネットへの到達性を証明しません。宛先だけをもとに静的経路を作らず、まず承認済みトポロジーと戻り経路を確認します。
+:::
+
+:::warning よくある落とし穴
 - 概要出力で管理状態 (`administratively down`) を確認せずにダウンしたポートを解釈すること。
 - ネイバーの証跡よりもケーブルラベルを信用すること。
 - 最長一致 (ロンゲストプレフィックス) ロジックではなく、ルーティングテーブルの表示順で解釈すること。
 - 稼働中構成 (running configuration) と保存済みスタートアップ構成 (startup configuration) を混同すること。
 - エンジニアの指示なしにテーブルをクリアしたり設定を変更したりすること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - `show ip interface brief` は最初のポート健全性サマリーです。
 - CDP ネイバーはレイヤ 2 で物理的な隣接関係を証明します。
 - `show ip route` はコードと最長一致 (ロンゲストプレフィックスマッチ) ロジックを使用します。
 - `show version` はモデル、ソフトウェア、および稼働時間の前提を確定します。
 - MAC テーブルはホストを VLAN とポートに紐づけます。
+:::
 
 ## まとめ
 

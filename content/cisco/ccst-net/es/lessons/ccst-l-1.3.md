@@ -1,14 +1,45 @@
 ---
 id: ccst-l-1.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.3
 lang: es
-title: "Alcance de LAN, WAN, MAN, CAN, PAN y WLAN"
-summary: "Distinguir LAN, WAN, MAN, CAN, PAN y WLAN por geografía y propiedad, y relacionar topologías físicas y lógicas comunes."
+title: Alcance de LAN, WAN, MAN, CAN, PAN y WLAN
+summary: Distinguir LAN, WAN, MAN, CAN, PAN y WLAN por geografía y propiedad, y relacionar topologías físicas y lógicas comunes.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un pequeño comercio tiene una caja registradora, un equipo de oficina administrativa y un terminal de tarjetas en una tienda. También tiene una segunda tienda al otro lado de la ciudad en la misma red de proveedor y un servidor de almacén al que el personal accede mediante una VPN. Un técnico recién incorporado llama a todo la red y pregunta por qué el terminal de tarjetas funciona durante una caída de internet mientras que el servidor del almacén no. El alcance explica la diferencia. El tráfico local dentro de la tienda permanece en el equipamiento local. El tráfico remoto cruza rutas del proveedor o de VPN. El examen espera palabras de alcance precisas: PAN en el escritorio, LAN dentro de un edificio, CAN en un campus, MAN en una ciudad, WAN en áreas extensas y WLAN para cobertura local inalámbrica.
+:::
 
 ## Lo que necesita saber
 
@@ -41,16 +72,16 @@ Los servicios en la nube difuminan la geografía sin eliminar el alcance. Una la
 Dibuje la ruta del comercio en texto a continuación. La caja registradora alcanza al terminal de tarjetas local en la LAN de la tienda. El equipo de oficina administrativa alcanza al servidor del almacén a través de la VPN de internet.
 
 ```
-Shop LAN
-Till 192.168.20.11
-Card terminal 192.168.20.12
-Back office PC 192.168.20.20 /24
-Default gateway 192.168.20.1
+LAN de la tienda
+Caja registradora 192.168.20.11
+Terminal de tarjetas 192.168.20.12
+Computadora administrativa 192.168.20.20 /24
+Puerta de enlace predeterminada 192.168.20.1
 
-Across the WAN
-Warehouse server 10.30.0.25 inside the VPN
-Remote subnet 10.30.0.0/24
-Tunnel peer at provider edge
+A través de la WAN
+Servidor del almacén 10.30.0.25 dentro de la VPN
+Subred remota 10.30.0.0/24
+Extremo del túnel en el borde del proveedor
 ```
 
 La caja y el terminal de tarjetas comparten un dominio de difusión, por lo que las tramas locales no necesitan router. El servidor del almacén está en una subred distinta detrás de un router y un túnel, así que el equipo envía los paquetes a su puerta de enlace predeterminada. Si el terminal de tarjetas falla mientras el switch de la LAN de la tienda muestra luces de enlace, pruebe la toma local y el puerto del switch. Si solo falla el servidor del almacén, pruebe la puerta de enlace, el túnel, las reglas de firewall y la ruta del proveedor. Las etiquetas de alcance convierten una queja vaga de red en comprobaciones separadas de LAN y WAN con distintos responsables.
@@ -63,21 +94,29 @@ La caja y el terminal de tarjetas comparten un dominio de difusión, por lo que 
 | MAN | Área de una ciudad | Servicio de fibra de proveedor | Proveedor y cliente |
 | WAN | Región, país, globo | Circuitos dedicados, internet, VPN | Proveedor y cliente |
 
-## Errores comunes
+### Revisión de ticket resuelto: identifica el alcance de la red antes de rastrear la ruta
 
+Que el terminal de pago siga funcionando durante una interrupción de internet concuerda con una ruta local que no necesita la conexión remota al almacén. Los dispositivos de los escritorios y el equipo local pertenecen a la LAN de la tienda; si se usa cobertura inalámbrica, esta es WLAN. La segunda tienda, al otro lado de la ciudad, puede conectarse mediante una ruta metropolitana gestionada por un proveedor, mientras que el almacén al que se accede por VPN forma parte de una conexión lógica de área extensa. Estos términos describen el alcance, pero por sí solos no demuestran la ruta física. Dibuja por separado los dispositivos y enlaces físicos, el túnel lógico y la red del proveedor. Después, indica qué servicio es local a la tienda y cuál depende del proveedor o de la VPN. Si la autorización del terminal también se completa durante la interrupción, registra si usó un modo de transacción local u otra ruta, en vez de darlo por hecho. Una explicación útil para soporte indica a quien llama qué límite falló y cuál sigue disponible. Evita afirmar que todos los dispositivos están en una sola red solo porque pertenecen a la misma organización. Las etiquetas de alcance ayudan a elegir el equipo adecuado e identificar dónde debe comenzar la siguiente prueba.
+
+:::predict El terminal de pago sigue funcionando durante una interrupción de internet, pero no se puede acceder a un servidor del almacén a través de VPN. ¿Qué distinción debería explicar el técnico?
+El terminal puede usar una ruta local de la tienda, mientras que el acceso al almacén depende de una ruta remota por VPN o del proveedor. Identifica por separado la LAN y la conexión lógica de área extensa, y documenta la topología física aparte de la superposición VPN antes de asignar el límite del fallo.
+:::
+
+:::warning Errores comunes
 - Llamar WLAN a todo servicio inalámbrico, incluidos los datos celulares WAN.
 - Escuchar la palabra estrella y responder bus lógico sin verificar el comportamiento del switch.
 - Usar subredes superpuestas en dos sitios y luego culpar al túnel VPN.
 - Escalar al proveedor por un fallo en una toma local antes del punto de entrega.
 - Tratar una aplicación en la nube como local de la LAN porque el icono está en el escritorio.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - PAN es alcance personal, LAN es un sitio, CAN es un campus, MAN es un área metropolitana y WAN es área amplia.
 - WLAN es una LAN inalámbrica, limitada a cobertura local.
 - La topología física cuenta el cableado, la topología lógica sigue el flujo de tramas.
 - Ethernet cableada en estrella a través de un switch es el patrón moderno común de LAN.
 - Los planes de subred deben ser únicos por sitio para el enrutamiento WAN.
+:::
 
 ## Resumen
 

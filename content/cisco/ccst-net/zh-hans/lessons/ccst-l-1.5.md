@@ -1,14 +1,74 @@
 ---
 id: ccst-l-1.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: zh-hans
-title: "应用与协议"
-summary: "按功能、传输协议、端口和可靠性说明 TCP、UDP、FTP、SFTP、TFTP、HTTP、HTTPS、DHCP、DNS、ICMP 和 NTP。"
+title: 应用与协议
+summary: 按功能、传输协议、端口和可靠性说明 TCP、UDP、FTP、SFTP、TFTP、HTTP、HTTPS、DHCP、DNS、ICMP 和 NTP。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc9110.txt
+  title: HTTP Semantics (RFC 9110)
+  checked: 2026-12-09
+  expect:
+  - Hypertext Transfer Protocol
+  - HTTP semantics
+- url: https://www.rfc-editor.org/rfc/rfc959.txt
+  title: File Transfer Protocol (RFC 959)
+  checked: 2026-12-09
+  expect:
+  - File Transfer Protocol
+  - data connection
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+- url: https://www.rfc-editor.org/rfc/rfc5905.txt
+  title: Network Time Protocol Version 4 (RFC 5905)
+  checked: 2026-12-09
+  expect:
+  - Network Time Protocol
+  - synchronization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一位用户报障称共享驱动器可以正常使用，网页加载缓慢，打印机时钟偏差了几分钟，而且一台新笔记本电脑显示以 169.254 开头的地址。五项抱怨听起来毫无关联，直到用协议名称把它们归类：共享驱动器使用基于 TCP 的文件服务；网页使用基于 TCP 的 HTTP（加密后为 HTTPS）；时间偏差指向 NTP；169.254.0.0/16 网段的地址表明 DHCP 获取失败并回退到了本地自动编址。每种协议都有明确的职责、传输方式和常用端口。初级网络支持在很大程度上就是识别出哪种协议对应当前症状。
+:::
 
 ## 核心知识
 
@@ -41,7 +101,7 @@ ICMP 与 IP 并列传输错误通知和诊断消息。Echo Request 和 Echo Repl
 在一台 Windows 笔记本电脑上，可以分别测试名称解析、回显流量和地址分配情况。测试结果会将 DNS、ICMP 处理和 DHCP 状态清晰区分开。
 
 ```
-Windows checks
+Windows 检查
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 printer.local
@@ -63,21 +123,29 @@ ping 网关用于测试本地 IP 可达性；ping `printer.local` 用于测试�
 | ICMP | 与 IP 并列 | 无端口 | 错误报告与回显诊断 |
 | NTP | UDP | 123 | 时钟同步 |
 
-## 常见误区
+### 工单分析示例：将每种症状对应到相关服务
 
+169.254 地址是最明显的线索，表明笔记本电脑没有获得正常的 DHCP 配置。因此应先检查链路状态和租约详情，而不是尝试修复打印机或网页浏览器。共享驱动器和网页使用基于 TCP 的应用协议，但性能问题可能各有原因；网页缓慢本身不能证明 TCP 已损坏。打印机时钟不准，说明应检查 NTP 配置或可达性，并将其时间与已配置的时间源进行比较。在检查用户权限之前，先确认共享驱动器名称能够解析，且文件服务端点可达。访问网页时，应区分 DNS 查询和连接 HTTPS 服务。记录每项检查对应的协议和预期服务。协议名称可以缩小故障范围，但技术人员仍需在该边界获得实际测试结果。这个流程可以避免把无关症状混成含糊的“网络”事件，并为下一支持团队留下可复现的记录。
+
+:::predict 一台新笔记本电脑使用 169.254 地址，打印机时钟不准，用户还报告网页缓慢；应先调查哪个症状，为什么？
+先检查笔记本电脑的 DHCP 租约和链路证据，因为 169.254.0.0/16 表示设备未获得正常配置后使用了本地自动寻址。单独根据 NTP 检查打印机时间，并将网页名称查询与 HTTPS 连接计时分开处理，不要把三者视为同一个故障。
+:::
+
+:::warning 常见误区
 - 将 SFTP 与 FTPS 混淆，或误以为 FTP 会加密流量。
 - 把 ICMP 当作使用端口号的 TCP 或 UDP 服务。
 - 将 `169.254` 地址当作可路由的互联网地址。
 - 因系统时钟偏差导致证书报错时，却去责怪 Web 服务器。
 - 在连 IP 都 ping 不通的情况下，把 ping 失败当作 DNS 故障的证据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - TCP 可靠且有序；UDP 无连接且开销低。
 - FTP 是明文 TCP 文件传输，SFTP 是端口 22 上的 SSH 文件传输，TFTP 使用 UDP 端口 69。
 - HTTP 使用端口 80 明文传输，HTTPS 在端口 443 上增加了 TLS 加密。
 - DHCP 提供地址参数，DNS 提供名称解析，ICMP 提供错误与回显消息，NTP 提供时间同步。
 - 牢记端口 53、67 和 68、69、80、123、443 以及 22。
+:::
 
 ## 总结
 

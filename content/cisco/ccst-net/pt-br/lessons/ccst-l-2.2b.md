@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.2b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.2
 lang: pt-br
-title: "Oficina de sub-redes: dimensionamento, divisão e verificação"
-summary: "Pratique dimensionamento de sub-redes, divisão, atribuições de comprimento variável e verificação para redes IPv4 sem calculadora."
+title: 'Oficina de sub-redes: dimensionamento, divisão e verificação'
+summary: Pratique dimensionamento de sub-redes, divisão, atribuições de comprimento variável e verificação para redes IPv4 sem calculadora.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa com quatro unidades precisa de planos de endereçamento antes da chegada dos roteadores. A matriz precisa de 180 hosts. Cada filial precisa de 50 hosts. Impressoras precisam de intervalos estáveis. Enlaces de roteador precisam de sub-redes minúsculas. A reunião de projeto produz um quadro branco cheio de números e três opiniões sobre cada fronteira. Uma oficina metódica resolve a discussão com tamanhos de bloco, contagens de hosts e tabelas de rede escritas. Itens de sub-rede no exame são a mesma oficina comprimida em questões isoladas. A fluência vem de repetir um único procedimento verificado até que as fronteiras fiquem visíveis de relance.
+:::
 
 ## O que você precisa saber
 
@@ -41,12 +72,12 @@ A documentação é o entregável da oficina. Publique uma tabela por site com b
 Projete o plano da empresa em texto. O bloco pai 192.168.0.0/22 atende todos os sites. Verifique cada alocação por alinhamento e intervalos utilizáveis.
 
 ```
-Allocation table
-Head office 180 hosts: 192.168.0.0/24 gateway .1 usable .1 to .254
-Branch A 50 hosts: 192.168.1.0/26 gateway .1 usable .1 to .62
-Branch B 50 hosts: 192.168.1.64/26 gateway .65 usable .65 to .126
-Branch C growth reserve: 192.168.1.128/26 plus 192.168.1.192/26
-Router links from 192.168.2.0/30 blocks stepping by 4
+Tabela de alocação
+Matriz 180 hosts: 192.168.0.0/24 gateway .1 utilizáveis .1 a .254
+Filial A 50 hosts: 192.168.1.0/26 gateway .1 utilizáveis .1 a .62
+Filial B 50 hosts: 192.168.1.64/26 gateway .65 utilizáveis .65 a .126
+Reserva para crescimento da filial C: 192.168.1.128/26 mais 192.168.1.192/26
+Links de roteador em blocos 192.168.2.0/30 com incremento de 4
 ```
 
 O /24 da matriz atende 180 hosts com espaço de crescimento. Os blocos /26 das filiais atendem 50 hosts com 62 utilizáveis cada. O valor 1 no terceiro octeto se divide com tamanho de bloco 64 nas redes .0, .64, .128 e .192, todas alinhadas. Os blocos /30 de roteador avançam de quatro em quatro dentro do terceiro bloco do site. Verificações de sobreposição passam porque os broadcasts ordenados antecedem as redes seguintes. A fronteira pai /22 em múltiplos de quatro no terceiro octeto contém todas as alocações. Uma única tabela responde dimensionamento, divisão e verificação em um só artefato.
@@ -58,21 +89,70 @@ O /24 da matriz atende 180 hosts com espaço de crescimento. Os blocos /26 das f
 | 20 hosts | /27 | 32 totais, 30 utilizáveis | Último octeto avança de 32 em 32 |
 | 2 hosts enlace de roteador | /30 | 4 totais, 2 utilizáveis | Último octeto avança de 4 em 4 |
 
-## Armadilhas comuns
+:::predict Evidência: a matriz precisa de 180 hosts e cada filial precisa de 50. O bloco proposto para a filial é /27. Essa alocação atende à necessidade informada?
+Uma /27 tem 32 endereços no total e, em geral, 30 utilizáveis, portanto não atende a 50 hosts. Aloque pelo menos uma /26 para cada filial, com 64 endereços no total e 62 utilizáveis, e registre o limite da rede, a reserva do gateway e o intervalo DHCP. Mantenha separada a alocação maior da matriz e confira se cada bloco menor está dentro do intervalo principal e não se sobrepõe a outro antes de configurar os roteadores.
+:::
+```oca-lab
+{
+  "id": "ccst-22b-branch-plan-v1",
+  "type": "branch",
+  "title": "Dimensione e aloque a sub-rede da filial",
+  "start": "size",
+  "nodes": {
+    "size": {
+      "prompt": "Uma filial precisa atender a 50 hosts. Qual prefixo o plano de endereçamento deve reservar?",
+      "choices": [
+        {
+          "label": "Reserve uma /27 com 30 endereços utilizáveis.",
+          "verdict": "avoid",
+          "outcome": "A filial não consegue endereçar todos os hosts necessários.",
+          "explain": "Uma /27 oferece menos que os 50 endereços utilizáveis solicitados."
+        },
+        {
+          "label": "Reserve uma /26 com 62 endereços utilizáveis.",
+          "verdict": "best",
+          "outcome": "A quantidade de hosts informada cabe, com espaço para o gateway.",
+          "explain": "Uma /26 tem 64 endereços no total e, em geral, 62 utilizáveis.",
+          "next": "boundary"
+        }
+      ]
+    },
+    "boundary": {
+      "prompt": "A rede principal é 192.168.0.0/22, e há um bloco /26 alinhado e não utilizado em 192.168.1.64. O que o técnico deve verificar antes de registrá-lo?",
+      "choices": [
+        {
+          "label": "Reutilize a rede da matriz porque os dois locais pertencem à mesma empresa.",
+          "verdict": "avoid",
+          "outcome": "Os locais terão endereços de rede duplicados.",
+          "explain": "Locais roteados separados precisam de alocações de sub-rede sem sobreposição."
+        },
+        {
+          "label": "Verifique se o bloco está dentro da rede principal e não se sobrepõe a outra alocação.",
+          "verdict": "best",
+          "outcome": "A filial recebe uma sub-rede distinta dentro do intervalo aprovado.",
+          "explain": "Registrar os limites e verificar sobreposições evita atribuições conflitantes."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Dimensionar a partir do total de endereços esquecendo a subtração de rede e broadcast.
 - Posicionar um bloco /26 em um deslocamento desalinhado como .32 dentro de seu pai.
 - Alocar o mesmo intervalo duas vezes para dois departamentos.
 - Não reservar espaço de crescimento e precisar renumerar durante a expansão.
 - Deixar pools DHCP incluírem endereços de gateway e infraestrutura.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Hosts utilizáveis equivalem a dois elevado aos bits de host menos dois.
 - O tamanho do bloco equivale a 256 menos o octeto interessante da máscara.
 - Aloque blocos maiores primeiro em projetos VLSM.
 - Fronteiras devem se alinhar a múltiplos do tamanho do bloco.
 - Sumários exigem blocos irmãos completos e alinhados.
+:::
 
 ## Resumo
 

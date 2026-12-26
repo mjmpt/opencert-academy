@@ -1,14 +1,47 @@
 ---
 id: ccst-l-5.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.2
 lang: fr
-title: "Capture de paquets avec Wireshark"
-summary: "Réaliser une capture de paquets avec Wireshark, appliquer des filtres de capture et d'affichage, et enregistrer les captures dans un fichier pour analyse."
+title: Capture de paquets avec Wireshark
+summary: Réaliser une capture de paquets avec Wireshark, appliquer des filtres de capture et d'affichage, et enregistrer les captures dans un
+  fichier pour analyse.
+origin: ai-draft
+sources:
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+- url: https://man7.org/linux/man-pages/man8/tcpdump.8.html
+  title: tcpdump(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - capture file
+  - network interface
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une session de bureau à distance subit des saccades pendant exactement dix secondes toutes les heures. Les pertes de ping semblent aléatoires et chaque redémarrage paraît aider jusqu'au cycle suivant. L'équipe réseau soupçonne des retransmissions et des réinitialisations que de simples bilans de ping masquent. La preuve décisive se trouve un niveau plus bas, dans les trames elles-mêmes. Wireshark enregistre le trafic en direct depuis une interface choisie, décode les protocoles et sauvegarde la session pour inspection. La compétence attendue au niveau débutant consiste à lancer la bonne capture, reproduire la panne, arrêter proprement, sauvegarder le fichier et noter l'hôte de capture, l'interface, les filtres et la fenêtre temporelle afin que les preuves restent interprétables.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,15 +74,15 @@ Après réouverture, les filtres d'affichage repèrent les retransmissions, les 
 Capturez l'échec d'ouverture de partage depuis un hôte Windows. Filtrez au moment de la capture sur l'hôte du serveur, reproduisez l'action d'ouverture, arrêtez puis enregistrez la session.
 
 ```
-Wireshark capture filter
+Filtre de capture Wireshark
 host 192.168.20.25
 
-Display filters used after saving
+Filtres d’affichage appliqués après l’enregistrement
 dns
 tcp.port == 445
 tcp.analysis.retransmission
 
-Linux terminal capture equivalent
+Commande de capture équivalente dans le terminal Linux
 tcpdump -i eth0 -w share-test.pcap host 192.168.20.25
 ```
 
@@ -62,21 +95,33 @@ Le filtre sur l'hôte limite l'enregistrement à la conversation avec le serveur
 | Capture sur terminal | Sur l'hôte affecté | Voit les flux de l'hôte et les diffusions | Manque le trafic des autres segments |
 | Capture miroir ou tap | SPAN de commutateur ou tap matériel | Voit largement les flux choisis | Configuration du port nécessitant un ingénieur |
 
-## Pièges courants
+### Planifier une capture courte autour du blocage horaire
 
+Le ticket doit préciser quel poste de travail a subi le blocage, quel hôte distant il a contacté, quelle interface a été utilisée, quelle action l’utilisateur a effectuée et l’heure indiquée par l’horloge locale. Si le poste dispose du Wi-Fi, d’Ethernet via une station d’accueil et d’un adaptateur VPN, effectuez la capture sur l’interface qui transporte réellement le flux de bureau à distance. Les informations sur la route et l’interface aident le prochain analyste à ne pas interpréter une capture provenant d’un adaptateur inactif. Le point de capture compte également. Une capture sur le terminal peut montrer les échanges de l’hôte, mais elle ne prouve pas ce qu’un commutateur ou un autre segment a observé.
+
+Effectuez une capture courte autour de l’événement horaire connu. Un filtre d’hôte peut réduire le trafic sans rapport, mais n’incluez le port du service qu’après avoir confirmé le transport réellement utilisé par l’application. Si le filtre est trop restrictif, les paquets nécessaires pour expliquer l’établissement de la connexion ou la résolution de noms risquent de ne pas être enregistrés. Enregistrez la capture d’origine avant d’essayer des filtres d’affichage. Vous pouvez modifier ces filtres ultérieurement, car ils masquent les paquets uniquement dans la vue actuelle. Un filtre de capture exclut définitivement des paquets des éléments de preuve enregistrés.
+
+Lors de l’examen du fichier, comparez la minute concernée à une session normale du même poste, si les règles le permettent. Cherchez si le délai survient avant une requête, pendant l’attente d’une réponse ou au cours de retransmissions répétées. Notez l’heure et le sens des paquets, mais ne concluez pas à un blocage par un pare-feu en vous fondant uniquement sur l’absence de réponse. Le pair peut ne pas répondre à un paquet de diagnostic, ou le point de capture peut ne pas voir le chemin de retour. Consignez ce que le fichier prouve et ce qu’il ne permet pas de prouver. Les charges utiles des paquets peuvent contenir des données sensibles. Transférez donc le fichier vers l’espace de stockage des éléments de preuve approuvé et limitez l’accès au personnel de support qui en a besoin.
+
+:::predict Une session de bureau à distance se bloque pendant dix secondes au début de chaque heure, et un bref test ping ne montre aucune perte régulière. Quel plan de capture a le plus de chances de préserver des éléments de preuve utiles sans collecter de trafic sans rapport ?
+Effectuez la capture sur le terminal concerné pendant la fenêtre prévue. Utilisez un filtre de capture sur l’hôte et le port du service uniquement s’il inclut l’ensemble de l’échange, reproduisez le blocage, puis enregistrez le fichier d’origine avec les horodatages et les détails de l’interface. Utilisez ensuite des filtres d’affichage réversibles pour examiner les retransmissions, les réinitialisations et la chronologie. Un résumé ping sans anomalie n’exclut ni un blocage du transport ni un problème d’échange avec l’application.
+:::
+
+:::warning Pièges courants
 - Démarrer la capture après que la panne est déjà passée.
 - Filtrer si étroitement que la conversation de l'hôte défaillant est exclue.
 - Enregistrer uniquement une capture d'écran au lieu du fichier de capture.
 - Enregistrer pendant des heures sur une interface chargée sans rotation ni arrêt.
 - Partager des fichiers de capture en dehors du circuit approuvé de gestion des preuves.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les filtres de capture de style BPF décident de l'enregistrement. Les filtres d'affichage décident de la visualisation.
 - Sélectionnez l'interface qui transporte le trafic de la panne.
 - Reproduisez l'action initiale pendant la fenêtre de capture.
 - Enregistrez le fichier avec un contexte documenté.
 - `tcpdump` produit des fichiers portables pour une analyse ultérieure dans Wireshark.
+:::
 
 ## Résumé
 

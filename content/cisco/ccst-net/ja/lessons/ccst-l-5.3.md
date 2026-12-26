@@ -1,14 +1,57 @@
 ---
 id: ccst-l-5.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.3
 lang: ja
-title: "診断コマンドと結果の解釈"
-summary: "ping、ipconfig または ip、tracert または traceroute、nslookup を実行し、ICMP に対するファイアウォールの影響を含めて結果を解釈します。"
+title: 診断コマンドと結果の解釈
+summary: ping、ipconfig または ip、tracert または traceroute、nslookup を実行し、ICMP に対するファイアウォールの影響を含めて結果を解釈します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+  title: tracert (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - tracert
+  - Internet Control Message Protocol (ICMP) Echo Request
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 チケットには「あるオフィスからイントラネットに接続できない」と書かれています。ブラウザには名前エラーが表示され、同僚は「昨日はサーバーへ問題なく ping が通った」と主張していますが、どのアドレスへ ping したのか誰も記録していません。順序立てて 4 つの小さなコマンドを実行すれば、この混乱は数分で終わります。`ipconfig` または `ip` はローカルのアドレッシングを明らかにします。`ping` は同心円状に範囲を広げながらエコーの到達性をテストします。`tracert` はルーティングされたホップを明らかにします。`nslookup` は DNS に直接問い合わせます。そしてあらゆる無応答の背後にはファイアウォールポリシーの可能性があります。なぜなら、実際のサービス通信は通過させつつ ICMP エコーだけをフィルタリングすることがあるためです。解釈の規律によって、コマンド結果が正確な情報になるか誤解のもとになるかが決まります。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,7 +84,7 @@ OS のリゾルバキャッシュは 2 つ目の層を加えます。Windows の
 Windows デスクから支社サーバーへ向けて同心円状の確認手順を実行し、比較のために Linux でのアドレス確認も併せて行います。
 
 ```
-Windows ring sequence
+Windowsのリングシーケンス
 ipconfig /all
 ping 192.168.20.1
 ping 192.168.20.25
@@ -50,7 +93,7 @@ ping biancafiles
 nslookup biancafiles
 tracert 10.30.5.25
 
-Linux address ring
+Linuxアドレスリング
 ip address show
 ping -c 4 192.168.20.1
 ```
@@ -65,21 +108,79 @@ ping -c 4 192.168.20.1
 | `tracert` | ルーティング経路のホップ | 宛先までのホップ一覧 | アスタリスクを 1 台のルーター故障と誤読する |
 | `nslookup` | DNS サーバーデータ | サーバーヘッダ付きの回答 | キャッシュがサーバーの正しい情報と同じだと決めつける |
 
-## よくある落とし穴
+### あるオフィスで起きたDNS障害を追跡する
 
+まず、チケットに記載されたワークステーション、影響を受けたアダプター、名前を特定します。アドレス確認コマンドを使うと、使用中のインターフェースにアドレス、プレフィックス、デフォルトゲートウェイ、DNSサーバーが設定されているか確認できます。複数のアダプターが有効なら、それぞれを別に記録し、経路選択を調べます。未使用のドックアダプターに正しいアドレスがあっても、Wi-FiやVPN経由で出ていく通信の説明にはなりません。誤ったアダプターの出力を根拠にアドレスを修正すると、別の障害を招くことがあります。
+
+ゲートウェイから応答があることで、問題の範囲は絞られます。ローカルのアドレス設定と、ローカル経路の一部が機能しています。しかし、リゾルバーに到達できることや、正しいレコードが返ることまでは示しません。予期しない`nslookup`の応答は、より直接的な手がかりです。サーバーヘッダーと応答を記録し、設定済みリゾルバーを承認済みの正常なサーバーと比較してから、キャッシュされた応答とローカルの上書き設定を調べます。キャッシュの消去は管理されたテストにはなりますが、リゾルバーが誤ったデータを返し続けるなら恒久的な修正ではありません。不一致の原因を特定する前に、hostsファイルやDNS設定を変更してはいけません。
+
+名前解決を修正した後、想定される名前とポートで実際のサービスをテストします。pingの成功はアプリケーション接続の代わりにはなりません。エコー通信とサービスでは、プロトコルもポリシーも異なるためです。アドレスでは接続できるのに名前ではできない場合は、DNSの調査を続けます。正しいアドレスに名前解決できてもアプリケーションが失敗する場合は、サービスの結果を記録し、次の境界を管理する担当者にチケットを引き継ぎます。この順序なら、ネットワーク全体が停止したという曖昧な主張ではなく、各チームに具体的な証拠を渡せます。
+
+:::predict あるオフィスから、ブラウザーで`files.example.test`を開けないと報告がありました。`ipconfig /all`にはアドレスとゲートウェイが表示され、ゲートウェイは応答しますが、設定済みリゾルバーに対する`nslookup`は予期しないアドレスを返します。技術者は次に何を確認すべきですか。
+設定済みリゾルバーの応答を、承認済みの権威DNSサーバーまたは正常なリゾルバーの応答と比較します。応答したサーバーと正確な結果を記録し、設定を変更する前に、ホストのリゾルバーキャッシュとhostsファイルの上書き設定を確認します。ゲートウェイへの到達はローカルIP通信を示しますが、DNSデータが正しいことは示しません。名前の結果を把握してから、実際のサービスをテストします。
+:::
+
+```oca-lab
+{
+  "id": "ccst-net-dns-diagnostic-sequence",
+  "type": "branch",
+  "title": "サービスをテストする前に名前解決の障害を解決する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "オフィスのワークステーションはゲートウェイに到達しますが、設定済みリゾルバーで`nslookup`で`files.example.test`を調べると予期しないアドレスが返ります。ホストを編集する前に、技術者は何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "すぐにキャッシュを消去し、ワークステーションのアドレスを変更する。",
+          "verdict": "avoid",
+          "outcome": "この変更で一時的に症状が隠れても、誤ったリゾルバー応答が残る可能性があります。",
+          "explain": "キャッシュ消去は管理されたテストであり、原因の特定ではありません。アドレスや名前の設定を変える前に、リゾルバー、キャッシュ、hostsファイルの証拠を確認します。"
+        },
+        {
+          "label": "設定済みリゾルバーの応答を承認済みの正常な応答と比較し、ローカルキャッシュやhostsファイルの上書き設定を調べる。",
+          "verdict": "best",
+          "outcome": "設定を変える前に、予期しない結果の原因がDNSデータかローカルの上書き設定かを特定できます。",
+          "explain": "ゲートウェイに到達できても、DNSが正しいとは限りません。応答したサーバーと結果を記録してから、レコードとローカルの名前解決層を比較し、変更を行います。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "名前が承認済みのアドレスに解決されるようになりましたが、ブラウザーでサイトを開けません。残っている層を最も的確に切り分ける確認はどれですか。",
+      "choices": [
+        {
+          "label": "想定される名前とポートで実際のサービス接続をテストし、エラーと時刻を記録する。",
+          "verdict": "best",
+          "outcome": "名前解決を確認してから、サービス層の結果を担当チームに引き継げます。",
+          "explain": "承認済みのアドレスに名前解決できたら、次は名前やエコーの確認を繰り返さず、アプリケーション経路を検証する証拠を集めます。"
+        },
+        {
+          "label": "サーバーがエコー応答を返すまでpingを繰り返す。",
+          "verdict": "avoid",
+          "outcome": "アプリケーションサービスが必要な接続を受け付けるか、チームにはまだ分かりません。",
+          "explain": "ICMPエコーはWebサービスとは別の通信です。想定される名前とポートで実際のサービスをテストし、アプリケーションの結果と時刻を記録します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - リンク接続自体が確立していないのに、最初から名前に対して ping して DNS のせいにする。
 - フィルタリングされた ICMP の無応答を、サーバーが停止している証拠として扱う。
 - ホストが実際にどのアダプタとデフォルトルートを使っているかを無視する。
 - `tracert` の 1 つのホップだけを全体のルーティングの真実として読んでしまう。
 - サーバーへ直接問い合わせることなく、キャッシュのフラッシュを恒久対応として実施する。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 到達性テストの前に、アドレス確認コマンドで影響範囲と前提を確定する。
 - 同心円状の ping により、成功地点の間の区間に障害を局所化する。
 - tracert はホップとおおよその断絶点を明らかにする。
 - nslookup はキャッシュをバイパスし、応答したサーバー名を明示する。
 - ファイアウォールはサービス通信を通しつつ ICMP をフィルタリングすることがある。
+:::
 
 ## まとめ
 

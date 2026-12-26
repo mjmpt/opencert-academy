@@ -1,14 +1,52 @@
 ---
 id: ccst-l-5.3b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.3
 lang: pt-br
-title: "Lendo saídas de ping e traceroute como evidência"
-summary: "Interpretar estatísticas de ping, valores de time to live, asteriscos do traceroute e comportamento dos saltos para localizar falhas e separar filtragem de queda."
+title: Lendo saídas de ping e traceroute como evidência
+summary: Interpretar estatísticas de ping, valores de time to live, asteriscos do traceroute e comportamento dos saltos para localizar falhas
+  e separar filtragem de queda.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ping
+  title: ping (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - ping
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/tracert
+  title: tracert (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - tracert
+  - Internet Control Message Protocol (ICMP) Echo Request
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Dois técnicos encaram o mesmo traceroute. Um declara que o terceiro salto morreu porque asteriscos aparecem logo depois dele. O outro abre a aplicação de destino com sucesso uma hora depois. Ambos têm certeza. A leitura correta da saída resolve a discussão: as sondagens do traceroute expiraram em roteadores intermediários que podem descartar mensagens de diagnóstico enquanto encaminham o tráfego real adiante. As estatísticas de ping ensinam a mesma lição pelo lado oposto. Tempos de ida e volta, porcentagens de perda e valores de time to live formam frases de evidência. A credibilidade no diagnóstico de nível básico vem de ler essas frases com precisão em vez de reagir a linhas isoladas dramáticas.
+:::
 
 ## O que você precisa saber
 
@@ -41,12 +79,12 @@ O texto do chamado deve citar evidências em frases completas. O rastreamento al
 Execute anéis limitados de ping e um rastreamento no Windows em direção a um servidor remoto. Leia dicas de TTL e comportamento dos saltos linha por linha.
 
 ```
-Windows bounded tests
+Testes limitados no Windows
 ping -n 20 192.168.20.1
 ping -n 20 10.30.5.25
 tracert -d 10.30.5.25
 
-Linux bounded tests
+Testes limitados no Linux
 ping -c 20 192.168.20.1
 traceroute 10.30.5.25
 ```
@@ -61,21 +99,33 @@ Amostras com vinte sondagens dão contexto de perda que quatro sondagens não co
 | Silêncio do rastreamento até o fim | Quebra ou filtragem além do último salto | Identidade de um único roteador culpado | Último salto que respondeu foi o número 6 |
 | Conclusão total do rastreamento | Caminho IP até o destino existe | Porta de serviço aberta | Roteamento comprovado, teste de serviço separado |
 
-## Armadilhas comuns
+### Interprete um salto intermediário sem resposta
 
+Os asteriscos indicam ausência de respostas às sondagens, não uma observação direta de que o roteador parou de encaminhar o tráfego dos usuários. Quando um salto posterior responde, as sondagens atravessaram o ponto silencioso o suficiente para chegar a esse dispositivo. Portanto, não há evidências para concluir que o salto está inativo. A resposta de retorno pode seguir outro caminho, e um provedor também pode suprimir mensagens de diagnóstico enquanto encaminha o tráfego normal. O rastreamento exato fornece evidências sobre as sondagens e suas respostas, não um mapa completo do caminho de todos os pacotes.
+
+Compare o resultado com um rastreamento limitado feito de um local conhecido como correto ou em outro horário, se o chamado indicar uma alteração. Deixe claros o destino, o modo de sondagem e a janela de tempo. Se o destino responder e o serviço real funcionar, os asteriscos intermediários podem ser um comportamento normal da política. Se tanto o destino quanto o serviço falharem depois de uma fronteira consistente, encaminhe à equipe responsável por esse caminho a origem, o destino, o protocolo e o horário relevantes. Evite apontar um roteador específico como causa, a menos que os registros ou um teste controlado sustentem essa conclusão.
+
+As estatísticas de ping também precisam do contexto da amostra. Quatro sondagens com uma expiração de tempo dão uma visão aproximada; não comprovam perda persistente. Para um problema relatado em uma sessão de voz ou interativa, faça um teste limitado durante um intervalo útil e registre a quantidade de pacotes, o destino, o horário e a perda. Mantenha separadas as afirmações sobre alcance por eco, comportamento das sondagens de rota e disponibilidade do aplicativo. Assim, o próximo técnico pode testar a camada que continua incerta, em vez de repetir um rastreamento impressionante, mas ambíguo.
+
+:::predict Um rastreamento do escritório mostra respostas até o salto 4, três asteriscos no salto 5 e uma resposta do salto 6. Os usuários ainda conseguem abrir o serviço de destino. O que o rastreamento comprova?
+Ele comprova que as sondagens chegaram a um salto que respondeu depois do salto silencioso. Portanto, não há comprovação de falha de encaminhamento no salto 5. O roteador pode filtrar ou limitar a frequência das respostas de tempo excedido, ou as sondagens podem seguir caminhos diferentes. Registre o padrão dos saltos e verifique o serviço real separadamente antes de atribuir uma falha.
+:::
+
+:::warning Armadilhas comuns
 - Declarar morto um salto intermediário com asteriscos enquanto saltos posteriores respondem.
 - Citar perda de três sondagens como taxa medida de indisponibilidade.
 - Tratar o TTL da resposta como contador preciso de saltos sem conhecer o valor inicial.
 - Afirmar saúde da aplicação apenas com base no sucesso do eco.
 - Culpar um roteador do provedor pelo silêncio final sem testes a partir da outra ponta.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Respostas de ping trazem tamanho, tempo e TTL por eco.
 - Estatísticas precisam de contexto de contagem e janela de tempo.
 - O traceroute incrementa o TTL para expor saltos.
 - Asteriscos significam sondagens sem resposta, não morte comprovada.
 - Núcleos MPLS e filtros ocultam respostas de diagnóstico legitimamente.
+:::
 
 ## Resumo
 

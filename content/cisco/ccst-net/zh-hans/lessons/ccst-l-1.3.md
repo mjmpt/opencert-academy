@@ -1,14 +1,45 @@
 ---
 id: ccst-l-1.3
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.3
 lang: zh-hans
-title: "LAN、WAN、MAN、CAN、PAN 与 WLAN 的范围划分"
-summary: "根据地理范围和所有权区分 LAN、WAN、MAN、CAN、PAN 和 WLAN，并匹配常见的物理拓扑与逻辑拓扑。"
+title: LAN、WAN、MAN、CAN、PAN 与 WLAN 的范围划分
+summary: 根据地理范围和所有权区分 LAN、WAN、MAN、CAN、PAN 和 WLAN，并匹配常见的物理拓扑与逻辑拓扑。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家小型零售商在一间门店内有收银机、后台办公 PC 和刷卡终端。它在同城的另一端还有第二家门店（接入同一运营商网络），并且有一台仓库服务器供员工通过 VPN 访问。新入职的员工把这一切都统称为“网络”，并疑惑为什么互联网断网时刷卡终端仍能工作，而仓库服务器却不行。网络范围 (scope) 解释了这种差异。门店内的本地流量停留在本地设备上，而远程流量会跨越运营商路径或 VPN 路径。考试要求准确区分表示范围的术语：桌面周围的 PAN、建筑物内的 LAN、园区内的 CAN、跨城市的 MAN、跨越广域的 WAN，以及提供无线本地覆盖的 WLAN。
+:::
 
 ## 核心知识
 
@@ -41,16 +72,16 @@ WLAN 指无线局域网 (wireless LAN)。它是接入层使用无线电波（通
 下面用文本记录该零售商的网络路径。收银机访问门店 LAN 内的本地刷卡终端，后台办公 PC 则经由互联网 VPN 访问仓库服务器。
 
 ```
-Shop LAN
-Till 192.168.20.11
-Card terminal 192.168.20.12
-Back office PC 192.168.20.20 /24
-Default gateway 192.168.20.1
+商店局域网
+收银机 192.168.20.11
+刷卡终端 192.168.20.12
+后台办公电脑 192.168.20.20 /24
+默认网关 192.168.20.1
 
-Across the WAN
-Warehouse server 10.30.0.25 inside the VPN
-Remote subnet 10.30.0.0/24
-Tunnel peer at provider edge
+广域网另一端
+VPN 内的仓库服务器 10.30.0.25
+远程子网 10.30.0.0/24
+服务提供商边缘的隧道对端
 ```
 
 收银机和刷卡终端共享同一个广播域，因此本地帧无需路由器即可转发。仓库服务器位于路由器和隧道后方的另一个子网中，因此 PC 会将数据包发往默认网关。如果门店 LAN 交换机链路指示灯正常但刷卡终端连接失败，应排查本地信息面板、网线和交换机端口；如果仅仓库服务器访问失败，则应排查网关、隧道、防火墙规则和运营商路径。范围标签能将一个模糊的网络报障拆解为归属不同责任方的 LAN 排查和 WAN 排查。
@@ -63,21 +94,29 @@ Tunnel peer at provider edge
 | MAN | 城市范围 | 运营商光纤服务 | 运营商与客户 |
 | WAN | 区域、国家、全球 | 专线、互联网、VPN | 运营商与客户 |
 
-## 常见误区
+### 工单分析示例：先确定网络范围，再追踪路径
 
+互联网中断期间刷卡终端仍能运行，这与一条不需要连接远程仓库的本地路径相符。办公桌设备和本地设备属于商店的 LAN；如果使用无线覆盖，则属于 WLAN。镇上另一家商店可能通过服务提供商管理的城域路径连接，而通过 VPN 访问的仓库则属于更大范围的逻辑连接。这些术语描述的是范围，本身不能证明物理路径。应将物理设备和链路与逻辑隧道及服务提供商网络分开绘制。然后注明哪些服务位于商店本地，哪些依赖服务提供商或 VPN。如果终端在中断期间也能完成交易授权，应记录它是否使用本地交易模式或其他路径，不要想当然地认定它使用了哪条路径。有效的支持说明应告诉来电者哪个边界发生故障、哪个边界仍然可用。不要因为设备属于同一组织，就声称它们都处于同一个网络。范围标签有助于选择合适的团队，并确定后续测试应从哪里开始。
+
+:::predict 互联网中断期间刷卡终端仍能工作，但通过 VPN 访问的仓库服务器不可用；技术人员应说明什么区别？
+终端可以使用商店本地路径，而访问仓库依赖远程 VPN 或服务提供商路径。应分别标明 LAN 和更大范围的逻辑连接，并在确定故障边界前，将物理拓扑与 VPN 覆盖网络分开记录。
+:::
+
+:::warning 常见误区
 - 把所有无线服务都叫做 WLAN，包括蜂窝网络提供的无线 WAN 数据服务。
 - 看到“星型”一词就直接选择“逻辑总线”，而不核实交换机的实际行为。
 - 两个站点使用了重叠子网，却把无法互通的责任归咎于 VPN 隧道。
 - 本地分界点之前的链路故障，却盲目升级报障给运营商。
 - 因为云应用图标在桌面上，就把它当作 LAN 本地资源对待。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - PAN 是个人范围，LAN 是单站点范围，CAN 是园区范围，MAN 是城域范围，WAN 是广域范围。
 - WLAN 是无线局域网，覆盖范围仍限于本地。
 - 物理拓扑看线缆连接形状，逻辑拓扑看帧的流动路径。
 - 通过交换机连接的星型有线 Ethernet 是现代 LAN 的常见模式。
 - 为了实现 WAN 路由，各站点的子网规划必须保持唯一不重叠。
+:::
 
 ## 总结
 

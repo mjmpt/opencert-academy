@@ -1,14 +1,47 @@
 ---
 id: ccst-l-3.2b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: es
-title: "Resolución de problemas inalámbricos por banda, canal y ubicación"
-summary: "Resuelva problemas de Wi-Fi por banda, canal, ubicación y capacidad del cliente, incluidas las interferencias, la itinerancia y las pruebas comparativas por cable."
+title: Resolución de problemas inalámbricos por banda, canal y ubicación
+summary: Resuelva problemas de Wi-Fi por banda, canal, ubicación y capacidad del cliente, incluidas las interferencias, la itinerancia y las pruebas
+  comparativas por cable.
+origin: ai-draft
+sources:
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un ala de clínica informa un Wi-Fi perfecto por la mañana y velocidades que colapsan por la tarde. Los puntos de acceso nunca se reinician. Las contraseñas nunca cambian. Las barras de señal lucen idénticas a ambas horas. La ubicación y la interferencia cuentan la historia: el horno microondas en la sala de personal se enciende junto a una celda de 2.4 GHz, los inquilinos vecinos comienzan transmisiones vespertinas en canales superpuestos y un escáner heredado arrastra su celda a la velocidad más lenta para todos los que comparten el tiempo de aire. La resolución de problemas inalámbricos es trabajo detectivesco ambiental. Banda, canal, ubicación, hora y mezcla de clientes forman el conjunto de evidencias que separa las fallas de radio de las fallas de aplicación.
+:::
 
 ## Lo que necesita saber
 
@@ -41,18 +74,18 @@ Los criterios de cierre reflejan el trabajo cableado. Repita la tarea original e
 Audite el estado inalámbrico de la tableta de la clínica en la sala de personal y luego repita la tarea por cable en la misma sala.
 
 ```
-Windows audit commands
+Comandos de auditoría en Windows
 netsh wlan show interfaces
 netsh wlan show profiles
 
-Linux audit commands
+Comandos de auditoría en Linux
 iw dev wlan0 link
 ip address show
 
-Baseline pattern
-Wi-Fi task at failing desk during lunch period
-Wired task at same desk minutes later
-Wi-Fi task beside access point
+Patrón de referencia
+Tarea por Wi-Fi en el escritorio con fallos durante la hora del almuerzo
+Tarea por cable en el mismo escritorio unos minutos después
+Tarea por Wi-Fi junto al punto de acceso
 ```
 
 La salida de la interfaz nombra la banda, el canal, la señal y las tasas negociadas para la asociación que falla. El historial de perfiles expone redes candidatas que el cliente podría preferir de forma inesperada. El éxito por cable en el mismo escritorio aísla las condiciones de radio respecto al estado de la aplicación. El éxito junto al punto de acceso con falla en el escritorio localiza cobertura o interferencia. El horario del almuerzo unido a la asociación en 2.4 GHz apunta a patrones de electrodomésticos y congestión que merecen revisar el plan de canales. La evidencia de ubicación, hora y banda ahora coincide en una rama del árbol de fallas.
@@ -65,21 +98,70 @@ La salida de la interfaz nombra la banda, el canal, la señal y las tasas negoci
 | Patrón horario | Estable a lo largo de las horas | Colapsa al mediodía | Congestión o ciclo de aparato |
 | Línea base por cable | La misma tarea pasa por cable | La misma tarea falla por cable | Salir de Wi-Fi, probar ruta de servicio |
 
-## Errores comunes
+:::predict Evidencia: el Wi-Fi de la clínica deja de funcionar bien a la hora del almuerzo en un escritorio, la tableta indica 2.4 GHz y la misma tarea se completa por Ethernet en ese escritorio. ¿Qué datos debe recopilar la siguiente visita?
+Registra la banda del cliente, el canal, la señal, la velocidad negociada, la identidad del punto de acceso cuando esté disponible, la ubicación exacta del escritorio y la hora. Repite la misma tarea en el escritorio y junto al punto de acceso durante el almuerzo. El resultado por cable permite descartar un fallo general del servicio y atribuirlo a la ruta inalámbrica; la ubicación y la hora pueden ayudar a distinguir entre cobertura débil, congestión local e interferencias. Reúne las mediciones antes de cambiar el plan de canales.
+:::
+```oca-lab
+{
+  "id": "ccst-32b-wireless-evidence-v1",
+  "type": "branch",
+  "title": "Compara la conexión inalámbrica de la clínica",
+  "start": "baseline",
+  "nodes": {
+    "baseline": {
+      "prompt": "Una tableta de la clínica no completa una tarea por Wi-Fi a la hora del almuerzo, pero sí por Ethernet en el escritorio. ¿Qué debe concluir primero el técnico?",
+      "choices": [
+        {
+          "label": "Se confirma que el servidor de aplicaciones es la causa.",
+          "verdict": "avoid",
+          "outcome": "La evidencia hace menos probable un fallo general del servicio.",
+          "explain": "La misma tarea se completa mediante la conexión cableada."
+        },
+        {
+          "label": "La conexión inalámbrica es el área de fallo más probable; registra datos de radio y ubicación.",
+          "verdict": "best",
+          "outcome": "Las siguientes comprobaciones se centran en la ruta de acceso afectada.",
+          "explain": "El resultado por cable demuestra que la tarea puede completarse en ese momento.",
+          "next": "measure"
+        }
+      ]
+    },
+    "measure": {
+      "prompt": "La tableta está en 2.4 GHz en un escritorio y el fallo ocurre a la hora del almuerzo. ¿Qué comparación aportaría más datos útiles?",
+      "choices": [
+        {
+          "label": "Registra la banda, el canal, la señal, la velocidad, la ubicación y la hora; después, repite la prueba en las cercanías.",
+          "verdict": "best",
+          "outcome": "Las notas permiten distinguir los efectos de la ubicación de los patrones horarios.",
+          "explain": "Una comparación controlada aporta contexto a las mediciones de radio."
+        },
+        {
+          "label": "Cambia los canales de inmediato y fíate del número de quejas posterior.",
+          "verdict": "avoid",
+          "outcome": "La causa y el efecto siguen sin estar claros.",
+          "explain": "Un cambio sin una referencia registrada no permite explicar el patrón."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Juzgar el Wi-Fi únicamente por las barras de señal.
 - Probar solo junto al punto de acceso y declarar saludable la celda.
 - Ignorar los límites de banda del cliente y las capacidades de un solo flujo.
 - Cambiar canales a diario sin evidencia fechada.
 - Culpar a las aplicaciones antes de tener resultados de línea base por cable.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Banda, canal, señal, tasa, ubicación y tiempo forman la evidencia inalámbrica.
 - 2.4 GHz ofrece alcance con exposición a solapamiento e interferencias.
 - 5 GHz y 6 GHz ofrecen capacidad a menor alcance.
 - Los clientes hacen itinerancia y se aferran de formas que moldean los síntomas.
 - Las líneas base por cable aíslan de manera decisiva las fallas de radio.
+:::
 
 ## Resumen
 

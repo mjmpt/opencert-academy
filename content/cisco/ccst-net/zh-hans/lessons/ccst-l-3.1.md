@@ -1,14 +1,45 @@
 ---
 id: ccst-l-3.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.1
 lang: zh-hans
-title: "LAN 线缆与连接器"
-summary: "识别局域网中使用的光纤、铜缆双绞线和同轴线缆，以及 RJ-45、RJ-11 和常见光纤连接器类型。"
+title: LAN 线缆与连接器
+summary: 识别局域网中使用的光纤、铜缆双绞线和同轴线缆，以及 RJ-45、RJ-11 和常见光纤连接器类型。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 教室翻新后，桌面上留下一箱混杂的跳线。有些插头有八个弹性金属触点，能咔哒一声插入笔记本电脑网口；有些更窄的插头只能插进旧式电话墙面面板；还有一些带卡口金属圈的粗线旁边放着黄色光纤跳线，两端装着小巧的方形接头。学生必须在开始任何故障排查之前，先通过外观区分铜缆 Ethernet 线、电话线、同轴电视线和光纤。线缆识别是一项基础物理技能，拿错一根线就会制造出从链路断开到单向不通等与网络故障一模一样的症状。
+:::
 
 ## 核心知识
 
@@ -41,18 +72,18 @@ RJ-11 是用于电话听筒和模拟电话线的较小模块化接头，常见�
 按连接器外观整理线缆，并通过协商速率测试 Ethernet 链路。在较旧的信号协商机制下，当四对线中有一对受损时，接口速率会从千兆降到 100 Mbit/s，下面命令输出的线索正源于此。
 
 ```
-Windows negotiated speed check
+Windows 协商速率检查
 netsh interface show interface
 
-Linux link check
+Linux 链路检查
 ip link show
 cat /sys/class/net/eth0/speed
 
-Cable sorting notes
-RJ-45: eight contacts, wider plug
-RJ-11: four or six contacts, narrower plug
-LC fibre: small square clip connector
-SC fibre: larger square connector
+线缆识别说明
+RJ-45：八个触点，插头较宽
+RJ-11：四个或六个触点，插头较窄
+LC 光纤：带小型方形卡扣的连接器
+SC 光纤：较大的方形连接器
 ```
 
 `ip link` 的输出包含链路状态，在终端上也常显示协商细节；Linux 上 expose 出的 sysfs `speed` 文件会直接报告协商速率。一个已知支持千兆的端口若从 1000 掉到 100，通常指向线对受损、端接不良或跳线类别不足。光纤跳线在进行任何配对前先按连接器形状分类。物理层结论永远排在第一位，因为所有更高层级都会直接受其缺陷影响。
@@ -65,21 +96,70 @@ SC fibre: larger square connector
 | 多模光纤 LC 或 SC | 常见浅色（如橙色/水蓝色）外皮 | 楼宇内部骨干链路 | 模式与连接器必须匹配 |
 | 单模光纤 | 细纤芯，常见黄色外皮 | 园区与运营商长距离链路 | 需要激光级光模块设备 |
 
-## 常见误区
+:::predict 证据：教室网线可以插入数据插座，但终端报告链路中断；网线带有较窄的电话式模块插头。最安全的下一步检查是什么？
+先查看端口和网线标签，然后使用合适的网线测试仪或已知正常的 Ethernet 跳线。插头能插进去，并不能证明其触点与 Ethernet 线对匹配。不要强行将电话线插入数据端口，也不要将其改作他用。如果换上已知正常的网线后链路恢复，请记录并移除不匹配的网线；如果没有恢复，再检查端口状态和其余物理链路。
+:::
+```oca-lab
+{
+  "id": "ccst-31-cable-triage-v1",
+  "type": "branch",
+  "title": "排查教室链路故障",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "教室终端链路中断，已安装的网线带有电话式插头。首先应采取什么安全措施？",
+      "choices": [
+        {
+          "label": "检查标签，并用正确的 Ethernet 网线进行测试。",
+          "verdict": "best",
+          "outcome": "技术员可以安全地确认是否为网线不匹配。",
+          "explain": "仅凭物理上能够插入，无法确认 Ethernet 接线正确。",
+          "next": "result"
+        },
+        {
+          "label": "用力把插头推到底，直到它卡入插座。",
+          "verdict": "avoid",
+          "outcome": "端口或连接器可能会损坏。",
+          "explain": "用力无法解决连接器不匹配的问题。"
+        }
+      ]
+    },
+    "result": {
+      "prompt": "换上已知正常的 Ethernet 跳线后链路恢复。工单应记录什么？",
+      "choices": [
+        {
+          "label": "记录网线不匹配的情况，并换成正确的网线。",
+          "verdict": "best",
+          "outcome": "已记录并纠正物理层原因。",
+          "explain": "替换网线后问题消失，说明原网线导致了症状。"
+        },
+        {
+          "label": "由于原链路中断，更换交换机。",
+          "verdict": "avoid",
+          "outcome": "可能会在没有原因的情况下更换正常的交换设备。",
+          "explain": "已知正常的网线恢复了链路，因此问题出在原网线上。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 因为 RJ-11 电话插头能塞进去，就把它强行插进数据插座。
 - 以为四对线千兆链路在损坏一对线后仍能保持全速运行。
 - 在没有有源设备中继或改用光纤的情况下，双绞线布线超过 100 米。
 - 在链路两端混用单模光纤与多模光模块设备。
 - 用手触摸光纤连接器端面，事后却把光衰归咎于对端设备。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - RJ-45 带有八个触点，用于 Ethernet 跳线。
 - RJ-11 用于电话线路，绝不能插入数据插座。
 - 同轴电缆用于电视和射频系统，而非现代 Ethernet 桌面布线。
 - 多模光纤用于短距离，单模光纤用于长距离。
 - 直通线用于主机连交换机；Auto-MDIX 解决了早期交叉线需求。
+:::
 
 ## 总结
 

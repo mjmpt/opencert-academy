@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.2
 lang: ja
-title: "ネットワーク図に基づくケーブリング"
-summary: "提供されたネットワーク図を使用して、電源やラック配置を含め、小規模トポロジ内のスイッチとルータ間にパッチケーブルを接続します。"
+title: ネットワーク図に基づくケーブリング
+summary: 提供されたネットワーク図を使用して、電源やラック配置を含め、小規模トポロジ内のスイッチとルータ間にパッチケーブルを接続します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 エンジニアが 1 枚のネットワーク図を机の上に滑らせました。2 台のアクセススイッチ、1 台のルータ、2 台のパッチパネル、そしてラベル付きの壁面ポートの列を、スタッフが出社する前に動作する小規模ネットワークとして構築する必要があります。すべてのコードには名前付きの始点と終点があります。電源タップはラックの正しい側に配置されています。即興の判断はありません。図面を読み解く力があれば、青いコードの絡まりを「電源は最後、銅線パッチはラベルどおり、光ファイバはペアのラベルどおり、パッチパネル接続はポートマップどおり」という手順へ変えられます。試験ではこれを「エンジニアの図面から適切なケーブルを接続すること」と呼び、速度と同様に作業順序とラベリングが評価されます。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,12 +72,12 @@ summary: "提供されたネットワーク図を使用して、電源やラッ�
 スイッチ `SW1` のポート 24 を壁面ポート `W24` 用のパッチパネル `PP1` ポート 24 に接続し、デスク PC からリンクとネゴシエーション速度を確認します。
 
 ```
-Diagram lines
-SW1 Gi1/0/24 to PP1 port 24
-PP1 port 24 to wall point W24 by fixed horizontal run
-W24 to desk PC by short patch cord
+図の接続線
+SW1 Gi1/0/24からPP1のポート24
+PP1のポート24から固定水平配線で壁面端子W24へ
+短いパッチコードでW24からデスクPCへ
 
-Verification session
+検証セッション
 ip link show
 ping -c 4 192.168.20.1
 ```
@@ -61,21 +92,25 @@ ping -c 4 192.168.20.1
 | パッチパネル番号 | 固定配線のクロスコネクト | ポートマップどおりの短いパッチコード | 壁面ポートから PC へのリンクテスト |
 | 電源タップラベル | 給電元と回路の範囲 | 計画どおりの負荷配置、出力ラベル | 起動インジケータが正常完了 |
 
-## よくある落とし穴
+:::predict 図ではSW1 Gi1/0/24からPP1のポート24を経由して壁面端子W24につながっていますが、机のPCは想定されるgigabitではなく100 Mbit/sのリンクを報告しています。最初にどの証拠を確認すべきですか？
+パッチケーブルのカテゴリと各ペアの状態を確認し、設定を調べる前に図と照らして両端を確認します。
+:::
 
+:::warning よくある落とし穴
 - 図面のラベルではなく、物理的な近さでパッチ接続すること。
 - 許容される曲げ半径よりきつく光ファイバコードを曲げること。
 - 起動確認をせず、すべての機器に一斉に電源を入れること。
 - 用途の記録がない古いコードを接続したまま放置すること。
 - 管理アクセスが必要になるまでコンソールキットを忘れていること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 図面にはデバイス、インターフェイス、媒体、およびエンドポイントが記載されています。
 - ラック配置はエアフロー、荷重支持、およびサービスループを守ります。
 - 銅線パッチはパネルのポートマップに従い、光ファイバはモードと極性に従います。
 - 電源投入と接続の順序は、コアが最初、アップリンクが次、アクセスが最後です。
 - すべてのコードの両端にラベルを貼ります。
+:::
 
 ## まとめ
 

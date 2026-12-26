@@ -1,14 +1,46 @@
 ---
 id: ccst-l-3.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.2
 lang: zh-hans
-title: "Wi-Fi、蜂窝网络与有线技术"
-summary: "区分 Wi-Fi、蜂窝网络和有线网络技术，包括 802.11 频段、铜缆、光纤以及各类干扰源。"
+title: Wi-Fi、蜂窝网络与有线技术
+summary: 区分 Wi-Fi、蜂窝网络和有线网络技术，包括 802.11 频段、铜缆、光纤以及各类干扰源。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一台仓库平板电脑在装卸区 Wi-Fi 下运行飞快，在休息室微波炉旁边变得极其缓慢，而在大楼外使用蜂窝数据时则完全正常。平板旁边的一台办公室台式机速度从未波动，因为它走的是有线网线。同一家机构、三种接入技术、三种截然不同的表现。有线 Ethernet 将流量隔离在线缆内部；Wi-Fi 与邻居和电器共享无线电频谱；蜂窝网络则依赖运营商构建的广域移动网络。考试要求掌握频段知识、干扰意识，并能清晰说明每种技术的适用定位。
+:::
 
 ## 核心知识
 
@@ -41,19 +73,19 @@ Wi-Fi 基于 IEEE 802.11 标准运行。2.4 GHz 频段传输距离更远、穿�
 从同一台 Windows 笔记本电脑出发，分别强制通过有线、Wi-Fi 和手机蜂窝热点访问同一台服务器，并每次记录所用接口和传输速率。
 
 ```
-Windows interface check
+Windows 接口检查
 netsh wlan show interfaces
 ipconfig
 
-Linux radio check
+Linux 无线电接口检查
 ip link show
 iw dev wlan0 link
 
-Test pattern
-Wired: file copy timer to server
-Wi-Fi near access point: repeat timer
-Wi-Fi beside microwave oven: repeat timer
-Cellular hotspot: repeat timer
+测试方案
+有线连接：计时向服务器复制文件
+靠近接入点的 Wi-Fi：重复计时
+微波炉旁的 Wi-Fi：重复计时
+蜂窝热点：重复计时
 ```
 
 Wi-Fi 表现会随位置和电器开启状态而波动，而有线结果保持平稳。Linux 上的 `iw dev` 输出会显示已关联接入点的信号强度和发送速率。蜂窝热点测试可以独立于大楼网络验证应用本身的健康状况。如果只有休息室 Wi-Fi 位置失败，干扰和信道拥堵就排到排查清单首位；如果所有三种技术访问同一台服务器都失败，则故障归属于服务器或其后端路径。
@@ -65,21 +97,25 @@ Wi-Fi 表现会随位置和电器开启状态而波动，而有线结果保持�
 | Wi-Fi 802.11 | WLAN | 共享无线空口时间 | 楼内移动客户端 |
 | 蜂窝网络 | WAN | 运营商共享网络 | 外勤与容灾备份链路 |
 
-## 常见误区
+:::predict 证据：仓库平板在休息室微波炉旁通过 Wi-Fi 操作时变慢，在室外使用蜂窝网络时运行正常，附近的有线台式电脑则始终稳定。技术员应首先检查哪条路径？
+首先检查平板的 Wi-Fi 频段、信道和本地无线电环境。蜂窝网络测试表明任务可以通过另一条接入路径完成，有线台式电脑则提供了稳定的本地对照。记录平板的位置、频段、信道、信号和时间；如果条件允许，再通过 Ethernet 重复相同任务。这种现象支持无线路径问题的假设，但尚不能确定某个具体接入点设置有误。
+:::
 
+:::warning 常见误区
 - 因为看不到网线就把蜂窝服务叫做 WLAN。
 - 仅凭信号格数判断网络好坏，而不查看信道利用率或重传证据。
 - 期望在同一个房间里同时获得 2.4 GHz 的远距离和 6 GHz 的极高速率。
 - 在没有有线基准测试结果之前就去责怪应用程序故障。
 - 调高 AP 发射功率压制邻居信号，反而加剧同频与邻频拥堵。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 有线链路私密、受导引且延迟稳定。
 - 2.4 GHz 传输距离更远；5 GHz 和 6 GHz 提供更高容量与更多信道。
 - 微波炉、Bluetooth 和邻近网络会干扰 2.4 GHz 频段。
 - 蜂窝网络属于运营商提供的广域移动 WAN，按订阅产生费用。
 - 在排查无线路径之前，先在有线连接上验证服务正常。
+:::
 
 ## 总结
 

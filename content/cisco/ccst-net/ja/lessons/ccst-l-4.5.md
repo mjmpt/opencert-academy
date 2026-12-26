@@ -1,14 +1,45 @@
 ---
 id: ccst-l-4.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.5
 lang: ja
-title: "基本的なスイッチングの概念"
-summary: "MAC アドレステーブル、MAC フィルタリング、およびブロードキャスト範囲やトランクポートとアクセスポートを含む VLAN の基本を説明します。"
+title: 基本的なスイッチングの概念
+summary: MAC アドレステーブル、MAC フィルタリング、およびブロードキャスト範囲やトランクポートとアクセスポートを含む VLAN の基本を説明します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ラボのスイッチは、朝一番にはアドレスを 1 つも知らない状態から始まります。数分もすると、接続された PC、プリンタ、ゲートウェイルーターがすべてフォワーディングテーブルに登録されます。午後になって講師が 1 台の PC を別の壁の差し込み口へ移動すると、通信が途切れることなく同じアドレスが新しいポートに現れます。スイッチングとは、短い記憶を伴う学習動作です。この記憶の仕組みを理解すれば、通常のトラフィックの流れ、重複アドレスの謎、ポートセキュリティの反応、そしてなぜ VLAN が存在するのかが説明できます。試験では、ベンダー固有の画面レイアウトを項目ごとに暗記することではなく、MAC テーブルの論理を理解していることが求められます。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,16 +72,16 @@ MAC アドレスによるフィルタリングは、多くの OS 上でソフト
 PC 上の現在のネイバーキャッシュを読み取り、近くのスイッチが転送しているトラフィックから何を学習しているかを解釈します。
 
 ```
-Windows neighbour view
+Windowsの近隣機器表示
 arp -a
 
-Linux neighbour view
+Linuxの近隣機器表示
 ip neighbor show
 
-Switch table concept
-MAC aa:bb:cc:11:22:33 learned on Gi1/0/8 VLAN 20
-Frame to that MAC exits only Gi1/0/8 in VLAN 20
-Unknown unicast floods inside VLAN 20
+スイッチテーブルの概念
+MAC aa:bb:cc:11:22:33をGi1/0/8、VLAN 20で学習
+そのMAC宛てのフレームはVLAN 20のGi1/0/8からのみ送出
+不明なユニキャストはVLAN 20内でフラッディング
 ```
 
 PC のキャッシュは、リモートフレーム用にどのゲートウェイ MAC アドレスを使っているかを証明します。そのキャッシュ解決後の配信はスイッチテーブルの概念で説明できます。送信元学習によって各送信者がポートと VLAN に紐付けられ、既知の宛先は 1 つのポートから出力され、未知の宛先は VLAN の境界内にフラッディングされます。PC を移動すると次の送信フレームでポートが再学習されます。別の VLAN のポートへ移動すると、ブロードキャストドメインが変わるためアドレッシングが変化します。ホスト側での観測とスイッチ側のテーブル論理を組み合わせることで、一連の症状すべてを説明できます。
@@ -63,21 +94,25 @@ PC のキャッシュは、リモートフレーム用にどのゲートウェ�
 | アクセスポート | 1 つのタグなし VLAN | エンドデバイス接続用 | 誤った VLAN では誤った DHCP スコープになる |
 | トランクポート | 複数のタグ付き VLAN | スイッチ間またはルーターとのリンク | ネイティブ VLAN は両端で一致させる必要がある |
 
-## よくある落とし穴
+:::predict 移動したPCが新しいスイッチポートに接続されましたが、移動後にアドレスとゲートウェイが変わりました。技術者は何を確認すべきですか？
+新しいポートのVLAN割り当てをポート対応表と照合します。ブロードキャストドメインが変わると、異なるDHCPスコープとゲートウェイが割り当てられることがあります。
+:::
 
+:::warning よくある落とし穴
 - レイヤ 3 デバイスなしでスイッチが VLAN 間をルーティングすると期待してしまう。
 - 管理用 IP アドレスをホスト用のフォワーディングテーブルエントリと呼んでしまう。
 - デバイスを抜いた瞬間に学習済みエントリが即座に消えると思ってしまう (実際にはエージングタイマーが有効期限を管理します)。
 - MAC フィルタリングをスプーフィングに対抗できる強固な認証として扱ってしまう。
 - PC をプリンタ用 VLAN ポートに接続しておきながら、DHCP サーバーの障害だと決めつけてしまう。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - スイッチはポートと VLAN ごとに送信元 MAC アドレスを学習する。
 - 既知のユニキャストは 1 つのポートに出力され、未知のユニキャストは VLAN 内でフラッディングされる。
 - ブロードキャストは VLAN ブロードキャストドメイン内にとどまる。
 - VLAN 間の通信にはルーターまたはレイヤ 3 スイッチが必要である。
 - アクセスポートは 1 つの VLAN を運び、トランクポートは複数のタグ付き VLAN を運ぶ。
+:::
 
 ## まとめ
 

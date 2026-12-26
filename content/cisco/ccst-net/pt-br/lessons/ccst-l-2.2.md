@@ -1,14 +1,46 @@
 ---
 id: ccst-l-2.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.2
 lang: pt-br
-title: "Formatos de sub-rede IPv4 e notação de barra"
-summary: "Identifique formatos de sub-rede IPv4 usando máscaras de sub-rede, notação de barra, endereços de rede e broadcast, domínios de broadcast e método de cálculo."
+title: Formatos de sub-rede IPv4 e notação de barra
+summary: Identifique formatos de sub-rede IPv4 usando máscaras de sub-rede, notação de barra, endereços de rede e broadcast, domínios de broadcast
+  e método de cálculo.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um técnico herda um armário de switches sem documentação. Um PC mostra 192.168.10.77 com máscara 255.255.255.0. Outro mostra 192.168.11.20 com a mesma máscara. Uma impressora em 192.168.10.250 recusa tráfego do segundo PC, mas funciona para o primeiro. Um júnior presume que a impressora está quebrada. A aritmética de sub-rede diz o contrário: o primeiro PC e a impressora compartilham uma rede, o segundo PC fica na rede vizinha e o tráfego entre eles precisa de um roteador. A notação de barra comprime essa aritmética em um único número, e o exame espera conversão fluente entre máscaras e comprimentos de prefixo.
+:::
 
 ## O que você precisa saber
 
@@ -41,15 +73,15 @@ Hábitos de documentação espelham o método. Registre endereço, comprimento d
 Use o Windows para ler um endereço e uma máscara em operação e depois aplique a regra do tamanho do bloco para encontrar seus endereços de rede e broadcast manualmente.
 
 ```
-Windows address check
+Verificar endereço no Windows
 ipconfig
 
-Hand calculation for 192.168.10.130 with mask 255.255.255.192
-Block size in last octet: 256 minus 192 equals 64
-Networks: .0, .64, .128, .192
-130 falls in the .128 block
-Network 192.168.10.128, broadcast 192.168.10.191
-Usable range .129 to .190
+Cálculo manual para 192.168.10.130 com máscara 255.255.255.192
+Tamanho do bloco no último octeto: 256 menos 192 é igual a 64
+Redes: .0, .64, .128, .192
+130 fica no bloco .128
+Rede 192.168.10.128, broadcast 192.168.10.191
+Intervalo utilizável .129 a .190
 ```
 
 A máscara 255.255.255.192 é um /26. Os bits de host são seis, fornecendo 64 endereços no total e 62 utilizáveis. O endereço .130 fica dentro da rede .128. Um par em .70 fica na rede .64, portanto o tráfego entre .130 e .70 atravessa um roteador apesar de ambos estarem dentro do mesmo antigo hábito de intervalo /24. O cálculo explica o comportamento da impressora no cenário sem tocar na impressora. A saída ao vivo do ipconfig fornece as entradas de endereço e máscara. A aritmética de blocos fornece o veredito.
@@ -62,21 +94,25 @@ A máscara 255.255.255.192 é um /26. Os bits de host são seis, fornecendo 64 e
 | /26 | 255.255.255.192 | 64 | 62 |
 | /30 | 255.255.255.252 | 4 | 2 |
 
-## Armadilhas comuns
+:::predict Evidência: 192.168.10.77/24 alcança 192.168.10.250, mas 192.168.11.20/24 não. Qual dispositivo encaminha o tráfego do segundo PC para a impressora?
+O segundo PC considera a impressora remota porque sua rede /24 é 192.168.11.0, enquanto a impressora está em 192.168.10.0/24. Ele envia o tráfego ao gateway padrão. Confirme se o gateway tem uma rota para a sub-rede da impressora e se o caminho de retorno da impressora usa um gateway válido. Os endereços e as máscaras já descartam uma comunicação na mesma sub-rede. Trocar a impressora não corrigiria a falta de uma rota.
+:::
 
+:::warning Armadilhas comuns
 - Tratar o endereço de rede ou o endereço de broadcast como um endereço comum de host.
 - Usar padrões de classe em vez da máscara informada.
 - Esquecer a subtração de dois para rede e broadcast ao dimensionar sub-redes.
 - Presumir que os mesmos três primeiros octetos sempre significam a mesma sub-rede. A máscara decide.
 - Entregar endereços estáticos dentro do pool DHCP e criar falhas de endereço duplicado.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Bits 1 da máscara são bits de rede. Bits 0 da máscara são bits de host.
 - O número após a barra conta os bits de rede de um total de 32.
 - O tamanho do bloco equivale a 256 menos o valor da máscara no octeto interessante.
 - Hosts utilizáveis normalmente equivalem ao total de endereços menos dois.
 - Uma sub-rede normalmente equivale a um domínio de broadcast, e roteadores interrompem broadcasts.
+:::
 
 ## Resumo
 

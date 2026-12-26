@@ -1,14 +1,45 @@
 ---
 id: ccst-l-3.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-3.1
 lang: ja
-title: "LAN ケーブルとコネクタ"
-summary: "ローカルエリアネットワークで使用されるファイバ、銅線ツイストペア、同軸ケーブルに加えて、RJ-45、RJ-11、および一般的なファイバコネクタの種類を識別します。"
+title: LAN ケーブルとコネクタ
+summary: ローカルエリアネットワークで使用されるファイバ、銅線ツイストペア、同軸ケーブルに加えて、RJ-45、RJ-11、および一般的なファイバコネクタの種類を識別します。
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 教室の改装により、机の上に混在したケーブルの箱が残されました。一部の端子は 8 つのバネ式接点を持つノート PC のポートにカチッとはまります。より細いプラグは古い電話用ウォールプレートにしか合いません。バヨネット式のカラーが付いた太いケーブルは、小さな四角いコネクタが付いた黄色のファイバパッチコードの横に置かれています。学生たちはトラブルシューティングを始める前に、銅線 Ethernet、電話線配線、同軸テレビケーブル、およびファイバを見た目で分類しなければなりません。ケーブルの識別は物理的なスキルです。誤ったコードを手に取ると、リンクダウンから片方向通信まで、ネットワーク障害とまったく同じように見える不具合を引き起こします。
+:::
 
 ## 押さえておくべきこと
 
@@ -41,18 +72,18 @@ RJ-11 は電話機やアナログ回線に使用される小型のモジュラ�
 コネクタごとにケーブルを分類し、ネゴシエーションされた速度によって Ethernet 配線をテストします。古い信号方式で 1 ペアが損傷すると、インターフェイス速度はギガビットから 100 Mbit/s に低下します。その手がかりは以下のコマンドの後に説明します。
 
 ```
-Windows negotiated speed check
+Windowsでネゴシエートされた速度の確認
 netsh interface show interface
 
-Linux link check
+Linuxのリンク確認
 ip link show
 cat /sys/class/net/eth0/speed
 
-Cable sorting notes
-RJ-45: eight contacts, wider plug
-RJ-11: four or six contacts, narrower plug
-LC fibre: small square clip connector
-SC fibre: larger square connector
+ケーブルの識別メモ
+RJ-45: 八つの接点、幅広のプラグ
+RJ-11: 四つまたは六つの接点、幅の狭いプラグ
+LC光ファイバー: 小型の四角いクリップ式コネクター
+SC光ファイバー: 大きめの四角いコネクター
 ```
 
 `ip link` の出力にはリンク状態が含まれ、多くの場合ネゴシエーションの詳細も端末行に表示されます。sysfs の `speed` ファイルは、それを公開している Linux システム上でネゴシエーションされた速度を直接報告します。既知のギガビットポートで 1000 から 100 へ低下している場合、ペアの損傷、終端不良、または古いカテゴリに制限されたコードが原因であることを示唆しています。ファイバケーブルはペアリングの判断を行う前にコネクタの形状で分類します。すべての上位レイヤは物理レイヤの欠陥を引き継ぐため、物理レイヤの判定を最初に行います。
@@ -65,21 +96,70 @@ SC fibre: larger square connector
 | マルチモードファイバ LC または SC | 明るい色の外被が多い | 建物内バックボーン | モードとコネクタの一致 |
 | シングルモードファイバ | 細いコア、黄色の外被が多い | キャンパスおよびプロバイダリンク | レーザー対応機器が必要 |
 
-## よくある落とし穴
+:::predict 根拠：教室のケーブルはデータ用ジャックに差し込めますが、端末はリンクダウンを報告しています。ケーブルには電話線に似た細いモジュラープラグが付いています。次に行う最も安全な確認は何ですか？
+ポートとケーブルのラベルを読み、適切なケーブルテスターまたは正常と確認済みのEthernetパッチケーブルを使って確認します。プラグが物理的に差し込めても、接点がEthernetのペアに合っているとは限りません。電話用ケーブルをデータポートに無理に差したり、転用したりしないでください。正常なケーブルでリンクが復旧したら、不適合なケーブルを記録して取り外します。復旧しない場合は、ポートの状態と残りの物理経路を引き続き確認します。
+:::
+```oca-lab
+{
+  "id": "ccst-31-cable-triage-v1",
+  "type": "branch",
+  "title": "教室のリンク障害を追跡する",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "教室の端末がリンクダウンで、設置されているケーブルには電話用のプラグが付いています。最初に行う安全な対応はどれですか？",
+      "choices": [
+        {
+          "label": "ラベルを確認し、適切なEthernetケーブルでテストする。",
+          "verdict": "best",
+          "outcome": "技術者はケーブルの不一致を安全に切り分けられます。",
+          "explain": "物理的に差し込めるだけでは、Ethernetの配線が正しいとは判断できません。",
+          "next": "result"
+        },
+        {
+          "label": "ジャックに固定されるまでプラグを強く押し込む。",
+          "verdict": "avoid",
+          "outcome": "ポートまたはコネクターを損傷するおそれがあります。",
+          "explain": "コネクターの不一致は、力を加えても解消しません。"
+        }
+      ]
+    },
+    "result": {
+      "prompt": "正常と確認済みのEthernetパッチケーブルに交換するとリンクが復旧しました。チケットには何を記録すべきですか？",
+      "choices": [
+        {
+          "label": "不適合なケーブルを記録し、適切なケーブルに交換する。",
+          "verdict": "best",
+          "outcome": "物理的な原因が記録され、修正されます。",
+          "explain": "交換後に成功したことから、元のケーブルが症状の原因だと分かります。"
+        },
+        {
+          "label": "元のリンクがダウンしていたため、スイッチを交換する。",
+          "verdict": "avoid",
+          "outcome": "正常なスイッチ機器を原因の確認なしに交換するおそれがあります。",
+          "explain": "正常なケーブルでリンクが復旧したため、問題は元のケーブルだと特定できました。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - 差し込めてしまうからという理由で、RJ-11 電話プラグをデータジャックに無理やり差し込むこと。
 - 4 ペアのギガビットリンクが、1 ペア損傷した状態でもフルスピードで動作すると思い込むこと。
 - アクティブ機器やファイバを使用せずに、ツイストペアで 100 メートルを超えて配線すること。
 - どちらか一端でシングルモードファイバとマルチモード機器を混在させること。
 - ファイバコネクタの端面に触れておきながら、通信相手の機器に損失の原因があると決めつけること。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - RJ-45 は 8 接点で Ethernet パッチコードに使用される。
 - RJ-11 は電話回線に使用され、データジャックに差し込んではならない。
 - 同軸はテレビや無線設備に使われ、現代の Ethernet 配線には使われない。
 - マルチモードは短距離配線、シングルモードは長距離配線に使用される。
 - ストレートはホストとスイッチ間に適し、従来のクロスオーバーのケースは auto MDIX が処理する。
+:::
 
 ## まとめ
 

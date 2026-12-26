@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.1
 lang: fr
-title: "Interprétation des voyants d'état des équipements Cisco"
-summary: "Identifier les couleurs et schémas des voyants d'état sur les équipements Cisco et expliquer quand chaque indication doit être signalée à un ingénieur."
+title: Interprétation des voyants d'état des équipements Cisco
+summary: Identifier les couleurs et schémas des voyants d'état sur les équipements Cisco et expliquer quand chaque indication doit être signalée
+  à un ingénieur.
+origin: ai-draft
+sources:
+- url: https://man7.org/linux/man-pages/man8/ip.8.html
+  title: ip(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - network devices
+  - routing
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un ingénieur appelle un correspondant sur site et pose une question simple : décrivez les voyants du switch sans ouvrir l'armoire. Le correspondant signale un voyant vert, un voyant ambre qui clignote et un port éteint à côté d'un PC actif. En une minute, les hypothèses se réduisent à un équipement sain présentant un défaut de port, un équipement en cours de démarrage ou une pile en panne. Les voyants d'état constituent le langage de façade du matériel réseau. Le personnel de premier niveau ne transmet des indices utiles que lorsque la couleur, le rythme et la durée sont décrits avec précision. Des rapports vagues gaspillent l'intervention que des voyants précis auraient ciblée.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,13 +73,13 @@ La logique de scénario relie chaque voyant aux couches réseau. Un voyant de li
 Un correspondant sur site photographie la façade du switch. Les utilisateurs signalent un poste hors service. L'ingénieur demande dans l'ordre l'état de `PWR`, de `SYS` et des libellés des ports concernés.
 
 ```
-Front panel reading pattern
-PWR steady green: supply feed present
-SYS steady green: boot completed, system healthy
-Port 12 steady green: link up to desk PC
-Port 13 dark: no link at switch
-Port 13 desk PC shows no cable icon
-Action: check patch cord seating, then wall plate, then in wall run
+Exemple de lecture du panneau avant
+PWR vert fixe : alimentation présente
+SYS vert fixe : démarrage terminé, système sain
+Port 12 vert fixe : liaison active vers le PC de bureau
+Port 13 éteint : aucune liaison au commutateur
+Le PC de bureau sur le port 13 indique qu’aucun câble n’est connecté
+Action : vérifier d’abord le branchement du cordon, puis la prise murale, puis le câblage dans le mur
 ```
 
 L'alimentation et le système au vert mettent l'équipement lui-même hors de cause. Le port 12 vert prouve le bon fonctionnement du switch pour un voisin. Le port 13 éteint aux deux extrémités localise la panne sur le chemin du port : cordon, prise murale, câblage horizontal ou brassage sur panneau. Aucune commande IP ne peut réparer une liaison éteinte. Un essai avec un cordon de brassage de remplacement suit. Si la liaison revient, l'ancien cordon est ensaché et étiqueté. S'il reste éteint, le parcours fixe est testé et la configuration du port du switch est vérifiée avec l'ingénieur.
@@ -60,21 +92,70 @@ L'alimentation et le système au vert mettent l'équipement lui-même hors de ca
 | Port ambre | Défaut ou état bloqué | Erreurs ou état d'apprentissage | Signaler libellé et motif |
 | Port éteint | Aucune liaison | Sans objet | Vérifier le cordon et l'alimentation du pair |
 
-## Pièges courants
+:::predict Les voyants PWR et SYS du commutateur sont verts fixes, le port 12 clignote en vert, mais l'application de l'utilisateur expire toujours. Sur quoi faut-il concentrer la prochaine vérification ?
+Le port a une liaison et une activité. Consignez l'erreur de l'application et testez le chemin au-dessus de la liaison physique.
+:::
+```oca-lab
+{
+  "id": "ccst-41-light-review",
+  "type": "branch",
+  "title": "Lire les voyants du commutateur",
+  "start": "power",
+  "nodes": {
+    "power": {
+      "prompt": "Après le démarrage, PWR est vert, SYS est vert et un port de bureau reste éteint sur le commutateur comme sur le PC. Que doit signaler d'abord la personne contact sur le site ?",
+      "choices": [
+        {
+          "label": "Signalez le libellé du port et vérifiez que le cordon de brassage est bien inséré aux deux extrémités.",
+          "verdict": "best",
+          "outcome": "L'appareil semble fonctionner correctement et le chemin de liaison éteint est isolé pour vérification.",
+          "explain": "Un port éteint indique l'absence de liaison. Le libellé exact et l'état du cordon orientent la prochaine vérification physique.",
+          "next": "timing"
+        },
+        {
+          "label": "Modifiez l'adresse et la passerelle du PC.",
+          "verdict": "avoid",
+          "outcome": "La liaison reste interrompue et le changement d'adresse ajoute des variables sans rapport.",
+          "explain": "Les paramètres d'adresse ne peuvent pas rétablir une liaison physique éteinte aux deux extrémités."
+        }
+      ]
+    },
+    "timing": {
+      "prompt": "Un voyant SYS était orange pendant le démarrage et est maintenant vert fixe. Que doit indiquer le ticket ?",
+      "choices": [
+        {
+          "label": "Signalez une panne système persistante en vous fondant uniquement sur la couleur au démarrage.",
+          "verdict": "avoid",
+          "outcome": "Le signalement décrit un état qui n'est plus présent.",
+          "explain": "L'état vert fixe actuel et le moment de l'observation changent l'interprétation."
+        },
+        {
+          "label": "Consignez l'état orange au démarrage, l'état vert actuel et le temps écoulé.",
+          "verdict": "best",
+          "outcome": "L'ingénieur peut distinguer une transition normale au démarrage d'un signal persistant.",
+          "explain": "La couleur, le libellé, le motif et le moment rendent l'observation exploitable sur différents modèles."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Pièges courants
 - Signaler une couleur sans indiquer le libellé placé à côté du voyant.
 - Supposer que l'ambre signifie toujours une panne durant les premières minutes de démarrage.
 - Ouvrir un équipement sous tension pour inspecter les cartes.
 - Débrancher des câbles de stack lors d'un rangement esthétique.
 - Poursuivre des réglages IP alors que le port du switch n'affiche aucune liaison.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Un vert fixe indique généralement une liaison ou un système sain.
 - Un vert clignotant indique généralement de l'activité.
 - L'ambre signale un défaut, un blocage ou une erreur selon la légende du modèle.
 - Un port éteint signifie aucune liaison jusqu'à preuve du contraire.
 - Signalez l'équipement, le libellé, la couleur, le motif et la temporalité.
+:::
 
 ## Résumé
 

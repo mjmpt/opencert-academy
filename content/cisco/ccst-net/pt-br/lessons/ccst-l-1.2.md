@@ -1,14 +1,44 @@
 ---
 id: ccst-l-1.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.2
 lang: pt-br
-title: "Largura de banda, throughput, latência e atraso"
-summary: "Separe largura de banda de throughput e explique latência, atraso, jitter, testes de velocidade e resultados do Iperf."
+title: Largura de banda, throughput, latência e atraso
+summary: Separe largura de banda de throughput e explique latência, atraso, jitter, testes de velocidade e resultados do Iperf.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://man7.org/linux/man-pages/man8/ping.8.html
+  title: ping(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - send ICMP ECHO_REQUEST to network hosts
+  - ICMP protocol
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma clínica relata que seu teste de velocidade de internet mostra 300 Mbit/s de download, mas a equipe diz que o aplicativo de agendamento parece lento durante horários de pico. Os arquivos acabam chegando, porém as telas congelam por dois segundos de cada vez. O chamado não registra erros nem avisos de perda de pacotes. O técnico precisa explicar por que um resultado alto no teste de velocidade pode coexistir com uma experiência ruim para o usuário. A resposta está em separar capacidade de taxa alcançada, e taxa de capacidade de resposta. Largura de banda descreve um teto. Throughput descreve a taxa efetivamente entregue. Latência e atraso descrevem tempo. Jitter descreve a variação desse tempo. Um caminho rápido, porém variável, ainda pode parecer com defeito.
+:::
 
 ## O que você precisa saber
 
@@ -41,13 +71,13 @@ A interpretação exige disciplina. Execute o mesmo teste a partir do mesmo endp
 Você suspeita do enlace de acesso da clínica. Execute um teste cabeado com Iperf entre o PC da clínica e um servidor local e depois repita em direção a um par na filial.
 
 ```
-On the test server
+No servidor de teste
 iperf3 -s
 
-On the clinic PC to the local server for 10 seconds
+No PC da clínica, para o servidor local, por 10 segundos
 iperf3 -c 192.168.10.25 -t 10
 
-Reverse direction test
+Teste na direção inversa
 iperf3 -c 192.168.10.25 -t 10 -R
 ```
 
@@ -61,21 +91,74 @@ Um resultado próximo de 940 Mbit/s até o servidor local comprova que o caminho
 | Jitter | Variação no atraso | ms | Iperf UDP, ferramentas de voz |
 | Perda de pacotes | Parcela de pacotes não entregues | porcentagem | Ping, Iperf UDP |
 
-## Armadilhas comuns
+### Análise guiada de chamado: trate o teste de velocidade como uma medição
 
+O resultado de 300 Mbit/s informa a capacidade alcançada por aquele teste naquele momento. Ele não mostra se as solicitações individuais do aplicativo de agendamento têm tempos de ida e volta curtos ou estáveis durante o período de pico. Os congelamentos de dois segundos indicam que o técnico deve comparar a capacidade de resposta e sua variação ao reproduzir a transação do usuário. Registre quando o atraso ocorre, a conexão do cliente, o destino e se outros usuários são afetados. Uma verificação de latência pode mostrar mudanças no tempo de resposta; jitter descreve quanto o atraso varia entre as amostras. Uma ferramenta de vazão, como Iperf, pode medir um caminho controlado entre pontos de extremidade, mas o resultado não representa uma transação do aplicativo e não deve ser apresentado como tal. Compare um período tranquilo com o horário de pico relatado e mantenha os pontos de extremidade e a duração do teste iguais. Se a vazão continuar alta enquanto a latência ou o jitter aumenta, as evidências explicam por que um arquivo pode chegar, ainda que as telas interativas parem por alguns instantes. Se ambas as medições parecerem normais, mas a solicitação de agendamento continuar lenta, colete os tempos medidos no aplicativo e encaminhe o chamado ao responsável pelo serviço. Não confunda o resultado de um único download com a experiência do usuário de ponta a ponta.
+
+:::predict O teste de velocidade da clínica informa 300 Mbit/s, mas as telas de agendamento param por dois segundos nos períodos de pico. Quais medições devem ser comparadas antes de atribuir o problema à largura de banda?
+Reproduza a mesma transação do aplicativo em períodos tranquilos e de pico, registrando a latência e sua variação. Em seguida, use um teste controlado do Iperf entre pontos de extremidade fixos para verificar a vazão do caminho. O resultado do download mostra a capacidade em uma situação específica, não a capacidade de resposta de cada solicitação do aplicativo.
+:::
+```oca-lab
+{
+  "id": "ccst-12-clinic-throughput-latency",
+  "type": "branch",
+  "title": "Diferencie a capacidade da clínica do atraso nas interações",
+  "start": "symptom",
+  "nodes": {
+    "symptom": {
+      "prompt": "O teste de velocidade da clínica mostra 300 Mbit/s, mas as telas de agendamento param por dois segundos na hora do almoço. O que o técnico deve determinar primeiro?",
+      "choices": [
+        {
+          "label": "Repita uma transação definida de agendamento nos horários de pico e tranquilos e registre o tempo de resposta e sua variação.",
+          "verdict": "best",
+          "outcome": "O chamado passa a conter evidências comparáveis sobre o atraso que os usuários realmente enfrentam.",
+          "explain": "Um download de teste de velocidade informa a vazão daquele teste. Repetir a mesma transação do aplicativo em períodos diferentes ajuda a avaliar o sintoma de latência e jitter.",
+          "next": "compare"
+        },
+        {
+          "label": "Trate o resultado de 300 Mbit/s como prova de que o aplicativo e a rede estão funcionando bem.",
+          "verdict": "avoid",
+          "outcome": "A pausa relatada pelo usuário continua sem explicação, apesar da única medição de uma transferência em lote.",
+          "explain": "Capacidade e vazão não informam com que rapidez nem com que consistência uma solicitação interativa é concluída. Meça o próprio sintoma."
+        }
+      ]
+    },
+    "compare": {
+      "prompt": "A transação do aplicativo fica lenta na hora do almoço. Qual segunda verificação pode ajudar a diferenciar a vazão do caminho da capacidade de resposta do aplicativo?",
+      "choices": [
+        {
+          "label": "Execute o Iperf entre os mesmos pontos de extremidade controlados e compare a vazão sem apresentá-la como o tempo de execução do aplicativo.",
+          "verdict": "best",
+          "outcome": "A equipe pode comparar uma medição da taxa do caminho com o atraso do aplicativo registrado separadamente.",
+          "explain": "O Iperf mede a vazão entre pontos de extremidade. Manter esse resultado separado da latência do aplicativo evita que um teste de transferência em lote seja confundido com a experiência do usuário."
+        },
+        {
+          "label": "Execute outro teste de download em outro local e use o valor máximo como tempo de resposta do aplicativo.",
+          "verdict": "avoid",
+          "outcome": "Pontos de extremidade diferentes e uma transferência em lote não explicam o tempo da solicitação de agendamento.",
+          "explain": "Uma comparação útil mantém controlados os pontos de extremidade e as condições. O tempo de resposta do aplicativo e a vazão são medições distintas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Relatar a velocidade do enlace como velocidade alcançada quando uma transferência claramente roda mais devagar.
 - Comparar MB por segundo com Mbit por segundo sem fazer a conversão por oito.
 - Culpar a largura de banda por voz picotada quando jitter e perda são os defeitos reais.
 - Confiar em um único teste de velocidade no navegador até um servidor distante como prova sobre uma aplicação local.
 - Alterar servidor de teste, quantidade de fluxos e dispositivo ao mesmo tempo, o que torna os resultados incomparáveis.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Largura de banda é capacidade, throughput é taxa alcançada e goodput conta apenas dados úteis.
 - Latência é tempo, jitter é variação no tempo e perda são pacotes ausentes.
 - O tempo de ida e volta do ping não é latência unidirecional.
 - O Iperf testa um par e uma direção escolhidos, ao contrário de um teste de velocidade genérico no navegador.
 - Fluxos paralelos e duração do teste devem ser registrados para uma comparação justa.
+:::
 
 ## Resumo
 

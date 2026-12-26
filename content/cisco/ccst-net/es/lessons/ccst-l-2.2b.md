@@ -1,14 +1,45 @@
 ---
 id: ccst-l-2.2b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.2
 lang: es
-title: "Taller de subredes: dimensionamiento, división y verificación"
-summary: "Practicar el dimensionamiento, la división, las asignaciones de longitud variable y la verificación de subredes para redes IPv4 sin calculadora."
+title: 'Taller de subredes: dimensionamiento, división y verificación'
+summary: Practicar el dimensionamiento, la división, las asignaciones de longitud variable y la verificación de subredes para redes IPv4 sin calculadora.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de cuatro sucursales necesita planes de direcciones antes de que lleguen los routers. La sede central necesita 180 hosts. Cada sucursal necesita 50 hosts. Las impresoras necesitan rangos estables. Los enlaces de router necesitan subredes diminutas. La reunión de diseño produce una pizarra llena de números y tres opiniones sobre cada límite. Un taller metódico resuelve el debate con tamaños de bloque, conteos de hosts y tablas escritas de redes. Las preguntas de subredes del examen son el mismo taller comprimido en preguntas individuales. La fluidez proviene de repetir un procedimiento verificado hasta que los límites se vuelvan visibles de un vistazo.
+:::
 
 ## Lo que necesita saber
 
@@ -41,12 +72,12 @@ La documentación es el entregable del taller. Publique una tabla por sitio con 
 Diseñe el plan de la empresa en texto. El bloque padre 192.168.0.0/22 atiende a todos los sitios. Verifique cada asignación mediante alineación y rangos utilizables.
 
 ```
-Allocation table
-Head office 180 hosts: 192.168.0.0/24 gateway .1 usable .1 to .254
-Branch A 50 hosts: 192.168.1.0/26 gateway .1 usable .1 to .62
-Branch B 50 hosts: 192.168.1.64/26 gateway .65 usable .65 to .126
-Branch C growth reserve: 192.168.1.128/26 plus 192.168.1.192/26
-Router links from 192.168.2.0/30 blocks stepping by 4
+Tabla de asignación
+Sede central, 180 hosts: 192.168.0.0/24, puerta de enlace .1, utilizables .1 a .254
+Sucursal A, 50 hosts: 192.168.1.0/26, puerta de enlace .1, utilizables .1 a .62
+Sucursal B, 50 hosts: 192.168.1.64/26, puerta de enlace .65, utilizables .65 a .126
+Reserva de crecimiento de sucursal C: 192.168.1.128/26 más 192.168.1.192/26
+Enlaces del enrutador desde bloques 192.168.2.0/30, con incremento de 4
 ```
 
 El /24 de la sede central satisface 180 hosts con margen de crecimiento. Los bloques /26 de sucursal satisfacen 50 hosts con 62 utilizables cada uno. El valor 1 del tercer octeto se divide por tamaño de bloque 64 en las redes .0, .64, .128 y .192, todas alineadas. Los bloques /30 de router avanzan de cuatro en cuatro dentro del tercer bloque del sitio. Las comprobaciones de superposición pasan porque las difusiones ordenadas preceden a las redes siguientes. El límite /22 padre en múltiplos de cuatro del tercer octeto contiene cada asignación. Una sola tabla responde dimensionamiento, división y verificación en un único artefacto.
@@ -58,21 +89,70 @@ El /24 de la sede central satisface 180 hosts con margen de crecimiento. Los blo
 | 20 hosts | /27 | 32 totales, 30 utilizables | El último octeto avanza de 32 en 32 |
 | 2 hosts enlace de router | /30 | 4 totales, 2 utilizables | El último octeto avanza de 4 en 4 |
 
-## Errores comunes
+:::predict Evidencia: la oficina central necesita 180 hosts y cada sucursal necesita 50; el bloque propuesto para la sucursal es /27. ¿Cumple esa asignación la necesidad indicada?
+Un /27 tiene 32 direcciones en total y 30 que normalmente se pueden usar, por lo que no alcanza para 50 hosts. Asigna a cada sucursal al menos un /26, que tiene 64 direcciones en total y 62 utilizables, y luego registra el límite de red, la reserva para la puerta de enlace y el intervalo DHCP. Mantén separada la asignación mayor de la oficina central y comprueba que cada bloque secundario esté dentro del intervalo principal y no se superponga con otro antes de configurar los routers.
+:::
+```oca-lab
+{
+  "id": "ccst-22b-branch-plan-v1",
+  "type": "branch",
+  "title": "Dimensiona y ubica la subred de la sucursal",
+  "start": "size",
+  "nodes": {
+    "size": {
+      "prompt": "Una sucursal debe admitir 50 hosts. ¿Qué prefijo debe reservar el plan de direcciones?",
+      "choices": [
+        {
+          "label": "Reserva un /27 con 30 direcciones utilizables.",
+          "verdict": "avoid",
+          "outcome": "La sucursal no puede asignar direcciones a todos los hosts necesarios.",
+          "explain": "Un /27 ofrece menos de las 50 direcciones utilizables solicitadas."
+        },
+        {
+          "label": "Reserva un /26 con 62 direcciones utilizables.",
+          "verdict": "best",
+          "outcome": "El requisito de hosts indicado se cumple y queda espacio para la puerta de enlace.",
+          "explain": "Un /26 tiene 64 direcciones en total y 62 que normalmente se pueden usar.",
+          "next": "boundary"
+        }
+      ]
+    },
+    "boundary": {
+      "prompt": "La red principal es 192.168.0.0/22 y hay disponible un /26 alineado y sin usar en 192.168.1.64. ¿Qué debe verificar el técnico antes de registrarlo?",
+      "choices": [
+        {
+          "label": "Reutiliza la red de la oficina central porque ambos sitios pertenecen a la misma empresa.",
+          "verdict": "avoid",
+          "outcome": "Los sitios tienen espacios de red duplicados.",
+          "explain": "Los sitios conectados por rutas necesitan asignaciones de subred que no se superpongan."
+        },
+        {
+          "label": "Comprueba que el bloque esté dentro de la red principal y no se superponga con otra asignación.",
+          "verdict": "best",
+          "outcome": "La sucursal recibe una subred distinta dentro del intervalo aprobado.",
+          "explain": "Registrar los límites y comprobar las superposiciones evita asignaciones en conflicto."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Dimensionar a partir del total de direcciones olvidando restar red y difusión.
 - Colocar un bloque /26 en un desplazamiento no alineado como .32 dentro de su padre.
 - Asignar el mismo rango dos veces a dos departamentos.
 - No reservar espacio de crecimiento y renumerar durante la expansión.
 - Dejar que los grupos DHCP incluyan puertas de enlace y direcciones de infraestructura.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Los hosts utilizables equivalen a dos elevado a los bits de host menos dos.
 - El tamaño de bloque equivale a 256 menos el octeto interesante de la máscara.
 - Asigne primero los bloques más grandes en diseños VLSM.
 - Los límites deben alinearse con múltiplos del tamaño de bloque.
 - Los resúmenes necesitan bloques hermanos completos alineados.
+:::
 
 ## Resumen
 

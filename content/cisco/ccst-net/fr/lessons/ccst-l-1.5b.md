@@ -1,14 +1,52 @@
 ---
 id: ccst-l-1.5b
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: fr
-title: "Services de noms et d'adresses en profondeur : DNS et DHCP"
-summary: "Approfondir DNS et DHCP, y compris les caches, types d'enregistrements, l'échange DORA, les baux, les relais et les signatures de panne."
+title: 'Services de noms et d''adresses en profondeur : DNS et DHCP'
+summary: Approfondir DNS et DHCP, y compris les caches, types d'enregistrements, l'échange DORA, les baux, les relais et les signatures de panne.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/nslookup
+  title: nslookup (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System (DNS)
+  - nslookup
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un ordinateur portable de succursale démarre chaque matin sur un petit désastre. L'adresse semble correcte, la messagerie échoue par nom et une ancienne imprimante conserve un nom réseau disparu dans un raccourci. Trois jours de tickets désignent trois coupables différents jusqu'à ce que quelqu'un aligne les preuves : le portable a renouvelé son bail depuis un relais, le cache du résolveur conservait une réponse obsolète et l'enregistrement de l'imprimante pointait vers une adresse retirée. Les services de noms et d'adresses échouent silencieusement et se contredisent via les caches. Une maîtrise approfondie de DNS et DHCP transforme ces contradictions en diagnostics en cinq minutes grâce à `nslookup` et à l'inspection des baux.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,7 +79,7 @@ L'ordre combiné des preuves est fixe. Lisez d'abord le bail pour connaître l'a
 Exécutez l'ordre combiné des preuves sur un ordinateur portable Windows où la messagerie échoue par nom alors que les tests par adresse réussissent.
 
 ```
-Windows evidence order
+Ordre de collecte des éléments Windows
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 203.0.113.25
@@ -60,21 +98,29 @@ La sortie du bail nomme le résolveur configuré. Les réponses de la passerelle
 | Nom résolu de manière erronée | Cache DNS ou fichier `hosts` | Comparaison par requête directe sur serveur | Données faisant autorité, vidage comme preuve |
 | Noms lents, adresses rapides | Famille DNS ou chemin | Requêtes A et AAAA | Chemin du résolveur et complétude IPv6 |
 
-## Pièges courants
+### Analyse guidée d’un ticket : distinguer un bail d’un enregistrement de nom
 
+L’adresse de l’ordinateur portable semble correcte, mais cela indique seulement la configuration qu’il détient actuellement. Vérifiez la source du bail et l’heure de son renouvellement pour confirmer que le relais a fourni une offre actuelle pour le bon sous-réseau. Interrogez ensuite le résolveur configuré pour le service de courrier et comparez la réponse à l’enregistrement actuel attendu. Un cache local périmé peut conserver un ancien résultat même après la modification d’un enregistrement faisant autorité. Notez donc si une nouvelle recherche depuis un autre client ou un autre résolveur donne un résultat différent. Le raccourci de l’imprimante correspond à un problème d’enregistrement distinct : si son nom pointe vers une adresse retirée, vider le cache de l’ordinateur portable ne mettra pas à jour l’enregistrement ni ne corrigera l’adresse de l’imprimante. Coordonnez la correction avec la personne qui administre la zone, puis vérifiez la réponse du résolveur de l’agence après la durée de vie du cache concerné. Consignez les éléments DHCP et DNS dans des champs distincts du ticket, car un renouvellement réussi ne prouve pas que la résolution de nom fonctionne, et une réponse DNS correcte ne prouve pas que l’hôte détient un bail valide. Vous éviterez ainsi des réinitialisations répétées qui effacent les éléments utiles sans corriger la source du problème.
+
+:::predict L’ordinateur portable de l’agence a renouvelé son bail par un relais, le courrier échoue lorsqu’on utilise son nom et un raccourci d’imprimante renvoie vers une adresse retirée. Que faut-il vérifier séparément ?
+Vérifiez la source du bail de l’ordinateur portable, le sous-réseau et l’état du renouvellement, puis examinez séparément la réponse du résolveur pour le courrier et l’enregistrement de l’imprimante. Comparez les résultats périmés en cache à une nouvelle requête et confirmez la propagation de l’enregistrement corrigé ; un bail DHCP valide ne peut pas corriger les données DNS.
+:::
+
+:::warning Pièges courants
 - Accuser les serveurs DNS alors que le client n'a jamais reçu de bail.
 - Vider les caches à répétition comme solution permanente pour de mauvaises données faisant autorité.
 - Ignorer les serveurs DHCP illégitimes derrière des passerelles erronées intermittentes.
 - Tester uniquement les noms IPv4 lors de lenteurs en double pile.
 - Laisser les adresses des imprimantes changer chaque nuit au lieu de réserver leurs baux.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - DORA résume Discover, Offer, Request, Acknowledgement.
 - Les relais acheminent les diffusions DHCP au-delà des limites routées.
 - Les réservations stabilisent les adresses d'infrastructure.
 - Les caches transforment les réponses DNS en preuves bornées par un TTL.
 - `nslookup` vers un serveur nommé sépare le cache de la zone faisant autorité.
+:::
 
 ## Résumé
 

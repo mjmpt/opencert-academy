@@ -1,14 +1,74 @@
 ---
 id: ccst-l-1.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.5
 lang: es
-title: "Aplicaciones y protocolos"
-summary: "Describir TCP, UDP, FTP, SFTP, TFTP, HTTP, HTTPS, DHCP, DNS, ICMP y NTP según función, transporte, puerto y confiabilidad."
+title: Aplicaciones y protocolos
+summary: Describir TCP, UDP, FTP, SFTP, TFTP, HTTP, HTTPS, DHCP, DNS, ICMP y NTP según función, transporte, puerto y confiabilidad.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc9110.txt
+  title: HTTP Semantics (RFC 9110)
+  checked: 2026-12-09
+  expect:
+  - Hypertext Transfer Protocol
+  - HTTP semantics
+- url: https://www.rfc-editor.org/rfc/rfc959.txt
+  title: File Transfer Protocol (RFC 959)
+  checked: 2026-12-09
+  expect:
+  - File Transfer Protocol
+  - data connection
+- url: https://www.rfc-editor.org/rfc/rfc2131.txt
+  title: Dynamic Host Configuration Protocol (RFC 2131)
+  checked: 2026-12-09
+  expect:
+  - Dynamic Host Configuration Protocol
+  - subnet mask
+- url: https://www.rfc-editor.org/rfc/rfc1035.txt
+  title: Domain Names Implementation and Specification (RFC 1035)
+  checked: 2026-12-09
+  expect:
+  - Domain Name System
+  - resource records
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+- url: https://www.rfc-editor.org/rfc/rfc5905.txt
+  title: Network Time Protocol Version 4 (RFC 5905)
+  checked: 2026-12-09
+  expect:
+  - Network Time Protocol
+  - synchronization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un usuario informa que la unidad compartida funciona, las páginas web cargan lento, el reloj de la impresora se desfasa por minutos y una laptop nueva muestra una dirección que comienza con 169.254. Cinco quejas suenan desconectadas hasta que los nombres de protocolo las ordenan. La unidad compartida usa servicios de archivos sobre TCP. Las páginas web usan HTTP sobre TCP, asegurado como HTTPS. La deriva horaria apunta a NTP. Una dirección en 169.254.0.0/16 señala fallo de DHCP y direccionamiento automático local. Cada protocolo tiene una tarea, un transporte y puertos comunes. El soporte de nivel inicial consiste en gran medida en reconocer qué servicio nombrado es dueño del síntoma.
+:::
 
 ## Lo que necesita saber
 
@@ -41,7 +101,7 @@ ICMP transporta errores y mensajes de diagnóstico junto a IP. Echo Request y Ec
 Desde una laptop Windows, pruebe la resolución de nombres, el tráfico echo y la asignación de direcciones. Los resultados separan DNS, manejo de ICMP y estado de DHCP.
 
 ```
-Windows checks
+Comprobaciones en Windows
 ipconfig /all
 ping -n 4 192.168.20.1
 ping -n 4 printer.local
@@ -63,21 +123,29 @@ El ping a la puerta de enlace prueba la alcanzabilidad IP local. El ping a print
 | ICMP | Junto a IP | Sin puerto | Errores y echo |
 | NTP | UDP | 123 | Sincronización de reloj |
 
-## Errores comunes
+### Revisión de ticket resuelto: relaciona cada síntoma con su servicio
 
+La dirección 169.254 es la pista más clara de que la laptop no obtuvo su configuración DHCP habitual, así que primero revisa el estado del enlace y los detalles de la concesión, en lugar de intentar reparar la impresora o el navegador. La unidad compartida y las páginas web usan protocolos de aplicación basados en TCP, pero su rendimiento puede tener causas distintas; una página lenta por sí sola no demuestra que TCP esté averiado. El reloj de la impresora apunta a la configuración o disponibilidad de NTP, y se debe comparar su hora con la fuente configurada. Confirma que el nombre de la unidad compartida se resuelva y que se pueda alcanzar el extremo del servicio de archivos antes de probar los permisos del usuario. Para el acceso web, distingue la búsqueda de DNS de la conexión con el servicio HTTPS. Anota qué protocolo y servicio esperado corresponden a cada comprobación. El nombre de un protocolo acota el dominio del fallo, pero el técnico aún necesita un resultado observado en ese límite. Esta secuencia evita juntar síntomas sin relación en un único incidente impreciso de «red» y entrega al siguiente equipo de soporte un registro reproducible.
+
+:::predict Una laptop nueva tiene una dirección 169.254, el reloj de la impresora está mal y los usuarios informan de páginas lentas. ¿Qué síntoma debe investigarse primero y por qué?
+Empieza por la concesión DHCP y la evidencia del enlace de la laptop, porque 169.254.0.0/16 indica direccionamiento automático local al no obtenerse la configuración habitual. Comprueba por separado la hora de la impresora frente a NTP y distingue la búsqueda de nombres web del tiempo de conexión HTTPS, en lugar de tratar los tres síntomas como un solo fallo.
+:::
+
+:::warning Errores comunes
 - Confundir SFTP con FTPS, o suponer que FTP cifra el tráfico.
 - Tratar ICMP como un servicio TCP o UDP con un número de puerto.
 - Llamar a una dirección 169.254 una dirección de internet enrutada.
 - Culpar a los servidores web por errores de certificado causados por relojes desfasados.
 - Interpretar un ping fallido como prueba de que DNS está roto cuando el ping por IP también falla.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - TCP es confiable y ordenado. UDP es sin conexión y de baja sobrecarga.
 - FTP es transferencia simple de archivos sobre TCP, SFTP es transferencia sobre SSH en el puerto 22, TFTP es puerto UDP 69.
 - HTTP puerto 80 es sin cifrar, HTTPS puerto 443 añade TLS.
 - DHCP proporciona datos de dirección. DNS proporciona nombres. ICMP proporciona errores y echo. NTP proporciona hora.
 - Conozca de memoria los puertos 53, 67 y 68, 69, 80, 123, 443 y 22.
+:::
 
 ## Resumen
 

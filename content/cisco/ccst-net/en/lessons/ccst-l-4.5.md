@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A laboratory switch begins the morning knowing no addresses. Within minutes, plugged in PCs, a printer, and a router gateway all appear in its forwarding table. By afternoon the tutor moves one PC to a different wall point and the same address appears on a new port while traffic keeps flowing. Switching is learned behaviour with a short memory. Understanding that memory explains normal traffic flow, duplicate address mysteries, port security reactions, and why VLANs exist. The exam expects MAC table logic without memorising vendor screen layouts field by field.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,25 @@ The PC cache proves which gateway MAC address it uses for remote frames. The swi
 | Access port | One untagged VLAN | End device connection | Wrong VLAN gives wrong DHCP scope |
 | Trunk port | Many tagged VLANs | Switch to switch or router link | Native VLAN must match both ends |
 
-## Common pitfalls
+:::predict A moved PC now appears on a new switch port, but its address and gateway changed after the move. What should the technician verify?
+Compare the new port's VLAN assignment with the documented port map, because a different broadcast domain can supply a different DHCP scope and gateway.
+:::
 
+:::warning Common pitfalls
 - Expecting a switch to route between VLANs without a layer 3 device.
 - Calling a management IP address a forwarding table entry for hosts.
 - Unplugging devices and expecting learned entries to vanish instantly. Aging timers govern expiry.
 - Treating MAC filtering as strong authentication against spoofing.
 - Patching a PC into a printer VLAN port and blaming DHCP servers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Switches learn source MAC addresses per port and VLAN.
 - Known unicast exits one port. Unknown unicast floods in the VLAN.
 - Broadcast stays inside the VLAN broadcast domain.
 - VLANs need routers or layer 3 switches between them.
 - Access ports carry one VLAN. Trunks carry many tagged VLANs.
+:::
 
 ## Summary
 

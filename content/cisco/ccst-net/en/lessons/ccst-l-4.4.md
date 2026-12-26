@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A clerk moves a laptop from the ground floor to a first floor desk. The cable is longer, the wall point is new, and the clerk phones to say the internet still works but the team file server does not. The file server sits on the ground floor subnet. The moving desk sits on a first floor subnet whose gateway is a layer 3 switch for one legacy corner. Half the story is addressing. The other half is device layer. Routing decides between networks. Switching decides inside one. The exam tests that sentence in many costumes.
+:::
 
 ## What you need to know
 
@@ -78,21 +78,25 @@ A reply from the printer proves local delivery with no router. A reply from the 
 | Gateway replies, remote silent | Packet leaves correctly | Path devices beyond first hop | Route, firewall, tunnel, far LAN |
 | Local works during router outage | No gateway in path | None for that flow | Expected behaviour, use as evidence |
 
-## Common pitfalls
+:::predict A laptop reaches printer 192.168.20.50 and gateway 192.168.20.1, but remote server 10.30.5.25 does not respond. Which network function is implicated next?
+Local switching and the first hop have evidence of success, so investigate the routed path, policy, and return route with the network engineer.
+:::
 
+:::warning Common pitfalls
 - Sending same subnet traffic to the gateway in explanations.
 - Treating a switch management IP address as a host gateway.
 - Forgetting return routes when outbound tests succeed.
 - Reading routing tables top to bottom instead of longest prefix first.
 - Blaming the moved desk cable when only remote addressing changed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Mask comparison decides local versus remote per packet.
 - Default gateway receives frames for remote destinations.
 - Longest prefix match chooses the route.
 - Layer 2 switches forward frames inside VLANs.
 - Layer 3 switches route between VLANs and subnets.
+:::
 
 ## Summary
 

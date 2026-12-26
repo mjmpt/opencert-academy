@@ -1,14 +1,51 @@
 ---
 id: ccst-l-1.1
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-1.1
 lang: fr
-title: "Modèles, trames, paquets et adressage"
-summary: "Expliquer les modèles TCP/IP et OSI ainsi que la manière dont les trames, paquets, segments, adresses et ports transportent les données entre les terminaux."
+title: Modèles, trames, paquets et adressage
+summary: Expliquer les modèles TCP/IP et OSI ainsi que la manière dont les trames, paquets, segments, adresses et ports transportent les données
+  entre les terminaux.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9293.txt
+  title: Transmission Control Protocol (RFC 9293)
+  checked: 2026-12-09
+  expect:
+  - Transmission Control Protocol
+  - three-way handshake
+- url: https://www.rfc-editor.org/rfc/rfc768.txt
+  title: User Datagram Protocol (RFC 768)
+  checked: 2026-12-09
+  expect:
+  - User Datagram Protocol
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un ticket du centre d'assistance indique qu'un ordinateur portable peut ouvrir un dossier partagé sur un serveur du même bureau, mais ne parvient pas à atteindre un portail fournisseur sur Internet. La première ligne du ticket mentionne une adresse IP valide sur l'ordinateur portable. Un nouveau technicien est tenté de réinstaller le navigateur. À la place, le technicien senior demande l'adresse de l'ordinateur portable, le masque de sous-réseau, la passerelle par défaut et le résultat d'un ping vers la passerelle. Ces quatre éléments révèlent un problème lié aux couches réseau. L'envoi de données repose sur une chaîne de décisions : quelle application parle en premier, quel protocole de transport achemine les octets, quelle adresse réseau localise l'hôte distant et quelle trame locale assure chaque saut. Le travail de premier niveau Cisco commence par nommer correctement chaque couche afin de situer la panne dans la bonne couche plutôt que de deviner au hasard.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,12 +78,12 @@ Les équipements correspondent eux aussi aux couches. Un concentrateur (hub) ré
 Vous êtes à un bureau avec un ordinateur portable Windows qui doit joindre un serveur de fichiers à l'adresse `192.168.10.25` depuis l'ordinateur à l'adresse `192.168.10.40` avec le masque `255.255.255.0`. Vous vérifiez l'adresse avec `ipconfig`, puis confirmez la livraison locale avec `ping` et le cache ARP.
 
 ```
-Windows work session
+Session de travail Windows
 ipconfig
 ping 192.168.10.25
 arp -a
 
-Linux work session
+Session de travail Linux
 ip address show
 ping -c 4 192.168.10.25
 ip neighbor show
@@ -62,21 +99,29 @@ La sortie d'`ipconfig` affiche l'adresse IPv4, le masque de sous-réseau et la p
 | Liaison de données | Ethernet, Wi-Fi | Adresse MAC | Commutateur (switch) |
 | Physique | Cuivre, fibre, radio | Signal sur le support | Câble ou point d'accès |
 
-## Pièges courants
+### Analyse guidée d’un ticket : suivre dans l’ordre la décision concernant la destination
 
+L’ordinateur portable peut ouvrir un dossier partagé sur un serveur local. Son interface réseau n’est donc pas simplement déconnectée. Cette observation ne prouve pas que le chemin vers Internet fonctionne, car une destination locale et un portail fournisseur peuvent utiliser des adresses de destination et des prochains sauts différents. Notez l’adresse et le masque de l’ordinateur, puis déterminez si le nom du portail fournisseur correspond à une adresse. Vérifiez la passerelle par défaut et confirmez que l’ordinateur peut la joindre. Si la passerelle répond, mais pas l’adresse distante, vérifiez si la route au-delà du réseau local est disponible et si l’échec se produit aussi avec l’adresse IP plutôt qu’avec le nom. Faites correspondre chaque test à la couche qu’il mesure : une nouvelle tentative de l’application ne corrige pas un masque erroné, et une réponse à la requête ping de la passerelle ne prouve pas que l’application distante fonctionne correctement. Un ticket clair consigne l’adresse source, la destination, le test, le résultat et l’heure. Ces éléments permettent de cerner la prochaine équipe responsable sans modifier prématurément la configuration. Le technicien peut alors distinguer un problème d’adressage local, un problème de routage ou une défaillance propre à l’application, au lieu de réinstaller un navigateur sur la base d’un seul symptôme.
+
+:::predict L’ordinateur portable ouvre le partage du bureau, mais pas le portail fournisseur. Il a une adresse IP valide, mais le ticket ne précise ni son masque ni sa passerelle, et ne contient aucun test de la passerelle. Que doit recueillir le technicien ensuite ?
+Consignez toute la configuration d’adressage, vérifiez que la passerelle par défaut est joignable, puis comparez la résolution de nom avec un test vers une adresse IP distante. Ces résultats permettent de distinguer les défauts d’adressage local et de prochain saut des problèmes DNS ou applicatifs. Le fait que le partage fonctionne ne prouve pas que l’accès à Internet est possible.
+:::
+
+:::warning Pièges courants
 - Appeler une trame un paquet au niveau Liaison de données, ou un segment au niveau Réseau, ce qui fait perdre le point à l'examen.
 - Supposer que l'adresse MAC de destination reste inchangée après un routeur. Elle est reconstruite à chaque saut.
 - Confondre les numéros de port et les adresses IP lorsqu'une question décrit deux onglets accédant au même serveur.
 - Considérer le modèle OSI comme une série de boîtes physiquement séparées dans un système d'exploitation réel.
 - Accuser la couche Application alors que le `ping` vers sa propre passerelle échoue déjà.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Connaître les couches TCP/IP et associer chaque couche OSI à son équivalent TCP/IP.
 - Nommer l'unité de données à chaque couche : donnée, segment ou datagramme, paquet, trame, bit.
 - Associer les adresses MAC à la Liaison de données, les adresses IP au Réseau et les ports au Transport.
 - Expliquer pourquoi l'adresse IP source reste constante à travers les routeurs tandis que les adresses MAC changent à chaque saut.
 - Utiliser l'accessibilité de la passerelle pour séparer les problèmes de liaison des problèmes de routage.
+:::
 
 ## Résumé
 

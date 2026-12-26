@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A replacement switch arrives in a plain box. The front shows rows of identical sockets, two smaller slots with transceivers already seated, a blue console port, a USB socket, and a label mentioning PoE. The engineer asks the new technician to connect the laptop, the uplink fibre, and a desk phone without opening the manual. Port identification is professional vision. Management ports differ from traffic ports. Removable transceivers differ from fixed electrical ports. Power delivery changes what a cable can do. Mistakes range from a silent phone to a management lockout during a change window.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,74 @@ Terminal access through the USB serial device reaches the console without any IP
 | USB device | Files, images, recovery | USB type socket | What does policy allow here |
 | PoE Ethernet | Traffic plus power | RJ-45 with power state | Is budget and delivery adequate |
 
-## Common pitfalls
+:::predict A desk phone on Gi1/0/48 repeatedly reboots while its link is present, and the port is marked PoE. What should be checked with the engineer?
+Review the port power state, cable pair condition, and available switch PoE budget because data link alone does not prove stable power delivery.
+:::
+```oca-lab
+{
+  "id": "ccst-43-port-review",
+  "type": "branch",
+  "title": "Identify the port path",
+  "start": "phone",
+  "nodes": {
+    "phone": {
+      "prompt": "A phone reboots under load on an RJ-45 port labelled PoE. Link remains up. What is the next useful check with the engineer?",
+      "choices": [
+        {
+          "label": "Move the cable to an unlabelled port and leave it there.",
+          "verdict": "avoid",
+          "outcome": "The port map and power evidence are lost, and service may move to the wrong port.",
+          "explain": "Record the labelled port and check its configured delivery before any approved change."
+        },
+        {
+          "label": "Review port power state, cable condition, and switch PoE budget.",
+          "verdict": "best",
+          "outcome": "The evidence tests whether power delivery is stable for the phone.",
+          "explain": "A working data link does not establish that the device receives sufficient stable power.",
+          "next": "uplink"
+        }
+      ]
+    },
+    "uplink": {
+      "prompt": "A fibre uplink stays dark after reseating. The port map lists an SFP cage, but the installed module label is unread. What should be verified?",
+      "choices": [
+        {
+          "label": "Read the module type and confirm fibre mode, connector, and polarity against the far end.",
+          "verdict": "best",
+          "outcome": "The physical link is checked against the installed optical specification.",
+          "explain": "The cage does not define the medium. The fitted module and matching fibre path do."
+        },
+        {
+          "label": "Assume every SFP cage accepts the same fibre path.",
+          "verdict": "avoid",
+          "outcome": "A mode or module mismatch can keep the uplink down.",
+          "explain": "The fitted module determines medium, mode, and distance."
+        }
+      ]
+    }
+  }
+}
+```
 
+### Worked example: choosing a safe console path
+
+During a site outage, the switch has no reachable management address. The port map identifies a USB console port, and the technician has the approved console kit. The console session provides local management access without relying on the failed traffic network. Before connecting, the technician confirms the device label and uses the documented serial settings. They record the session time and the engineer's direction in the ticket. The console lead remains connected only for the approved recovery task, then is removed and returned to controlled storage. This sequence preserves evidence, keeps the physical management path accountable, and avoids mistaking a console socket for an Ethernet traffic port.
+
+:::warning Common pitfalls
 - Patching both halves of a dual purpose port pair and expecting two links.
 - Reading the SFP cage and ignoring the fitted module type.
 - Leaving console access physically exposed in public areas.
 - Blaming a phone before PoE budget and delivery are checked.
 - Carrying configuration files on loose USB media without policy.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Console ports give out of band CLI access.
 - Fixed Ethernet is copper. SFP cages take interchangeable modules.
 - The fitted module decides medium, mode, and distance.
 - USB serves images, recovery, and files by model policy.
 - PoE adds negotiated power within a switch budget.
+:::
 
 ## Summary
 

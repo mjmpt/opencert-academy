@@ -1,14 +1,47 @@
 ---
 id: ccst-l-5.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-5.2
 lang: es
-title: "Captura de paquetes con Wireshark"
-summary: "Realizar una captura de paquetes con Wireshark, aplicar filtros de captura y de visualización, y guardar capturas en un archivo para su análisis."
+title: Captura de paquetes con Wireshark
+summary: Realizar una captura de paquetes con Wireshark, aplicar filtros de captura y de visualización, y guardar capturas en un archivo para
+  su análisis.
+origin: ai-draft
+sources:
+- url: https://www.wireshark.org/docs/wsug_html_chunked/ChapterCapture.html
+  title: Capturing Live Network Data (Wireshark User Guide)
+  checked: 2026-12-09
+  expect:
+  - Capturing live network data
+  - capture engine
+  - network interfaces
+- url: https://man7.org/linux/man-pages/man8/tcpdump.8.html
+  title: tcpdump(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - capture file
+  - network interface
+- url: https://www.rfc-editor.org/rfc/rfc792.txt
+  title: Internet Control Message Protocol (RFC 792)
+  checked: 2026-12-09
+  expect:
+  - Internet Control Message Protocol
+  - Echo Request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una sesión de escritorio remoto se entrecorta durante exactamente diez segundos cada hora. Las pérdidas de ping parecen aleatorias y cada reinicio parece ayudar hasta el siguiente ciclo. El personal de red sospecha retransmisiones y reinicios de conexión que los resúmenes ordinarios de ping ocultan. La evidencia decisiva vive un nivel más abajo, en las tramas reales. Wireshark registra el tráfico en vivo de una interfaz elegida, decodifica protocolos y guarda la sesión para su inspección. La habilidad de nivel inicial significa iniciar la captura correcta, reproducir la falla, detenerla limpiamente, guardar el archivo y anotar el host de captura, la interfaz, los filtros y la ventana de tiempo para que la evidencia siga siendo interpretable.
+:::
 
 ## Lo que necesita saber
 
@@ -41,15 +74,15 @@ tcpdump ofrece la misma disciplina desde la línea de comandos en Linux y sistem
 Capture la apertura fallida del recurso compartido desde un host Windows. Filtre en tiempo de captura hacia el host del servidor, reproduzca la acción de apertura, detenga y guarde la sesión.
 
 ```
-Wireshark capture filter
+Filtro de captura de Wireshark
 host 192.168.20.25
 
-Display filters used after saving
+Filtros de visualización usados después de guardar
 dns
 tcp.port == 445
 tcp.analysis.retransmission
 
-Linux terminal capture equivalent
+Equivalente para captura desde la terminal de Linux
 tcpdump -i eth0 -w share-test.pcap host 192.168.20.25
 ```
 
@@ -62,21 +95,33 @@ El filtro de host limita el registro a la conversación del servidor de archivos
 | Captura de punto final | En el host afectado | Ve flujos del host más difusiones | Pierde tráfico de otros segmentos |
 | Captura en espejo o tap | SPAN de switch o tap de hardware | Ve flujos elegidos de forma amplia | Configurar el puerto requiere ayuda de ingeniería |
 
-## Errores comunes
+### Planificar una captura breve durante la interrupción horaria
 
+El ticket debe indicar qué estación de trabajo sufrió la interrupción, con qué host remoto se comunicaba, qué interfaz utilizó, qué acción realizó el usuario y la hora del reloj local. Si la estación tiene Wi-Fi, Ethernet de la base y un adaptador VPN, capture en la interfaz que transporta realmente el flujo de escritorio remoto. Los datos de ruta e interfaz ayudan al siguiente analista a no interpretar una captura de un adaptador inactivo. También importa el punto de captura. Una captura en el endpoint puede mostrar las comunicaciones del host, pero no demuestra qué observó un switch u otro segmento.
+
+Use una captura breve alrededor del evento horario conocido. Un filtro por host puede reducir el tráfico irrelevante, pero incluya el puerto del servicio solo después de confirmar el transporte real de la aplicación. Si el filtro es demasiado estricto, quizá no se registren los paquetes necesarios para explicar el establecimiento de la conexión o la resolución de nombres. Guarde la captura original antes de probar filtros de visualización. Estos filtros se pueden cambiar después porque solo ocultan paquetes en la vista actual. Un filtro de captura excluye paquetes de forma permanente de la evidencia guardada.
+
+Al revisar el archivo, compare el minuto afectado con una sesión normal de la misma estación, si la política lo permite. Observe si la demora ocurre antes de una solicitud, mientras se espera una respuesta o durante retransmisiones repetidas. Anote las horas y la dirección de los paquetes, pero no atribuya el silencio a un bloqueo del firewall por sí solo. Es posible que el otro extremo no responda a un paquete de diagnóstico o que el punto de captura no vea la ruta de retorno. Registre qué demuestra el archivo y qué no puede demostrar. La carga útil de los paquetes puede contener contenido confidencial, así que transfiera el archivo al repositorio de evidencias aprobado y limite el acceso al personal de soporte que lo necesite.
+
+:::predict Una sesión de escritorio remoto se entrecorta durante diez segundos al inicio de cada hora, y una prueba breve de ping no muestra pérdidas constantes. ¿Qué plan de captura tiene más probabilidades de conservar evidencia útil sin recopilar tráfico irrelevante?
+Capture desde el endpoint afectado durante el intervalo previsto. Use un filtro de captura por host y puerto del servicio solo si incluye toda la comunicación, reproduzca la interrupción y guarde el archivo original con las horas y los datos de la interfaz. Después, use filtros de visualización reversibles para revisar retransmisiones, reinicios y tiempos. Un resumen de ping sin problemas no descarta una interrupción del transporte ni un problema en el intercambio de la aplicación.
+:::
+
+:::warning Errores comunes
 - Iniciar la captura después de que la falla ya ocurrió.
 - Filtrar de forma tan estrecha que se excluye la conversación del host con fallas.
 - Guardar solo una captura de pantalla en lugar del archivo de captura.
 - Grabar durante horas en una interfaz ocupada sin rotación ni detenciones.
 - Compartir archivos de captura fuera del manejo de evidencia aprobado.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Los filtros de captura estilo BPF deciden el registro. Los filtros de visualización deciden lo que se ve.
 - Seleccione la interfaz que transporta el tráfico de la falla.
 - Reproduzca la acción original durante la ventana de captura.
 - Guarde el archivo con el contexto documentado.
 - tcpdump produce archivos portátiles para analizarlos luego en Wireshark.
+:::
 
 ## Resumen
 

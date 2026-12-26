@@ -1,14 +1,46 @@
 ---
 id: ccst-l-2.2
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-2.2
 lang: fr
-title: "Formats de sous-réseaux IPv4 et notation CIDR"
-summary: "Identifier les formats de sous-réseaux IPv4 à l'aide des masques, de la notation slash, des adresses réseau et de diffusion, des domaines de diffusion et de la méthode sans calculatrice."
+title: Formats de sous-réseaux IPv4 et notation CIDR
+summary: Identifier les formats de sous-réseaux IPv4 à l'aide des masques, de la notation slash, des adresses réseau et de diffusion, des domaines
+  de diffusion et de la méthode sans calculatrice.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/ipconfig
+  title: ipconfig (Windows Commands)
+  checked: 2026-12-09
+  expect:
+  - subnet mask
+  - default gateway
+  - Dynamic Host Configuration Protocol (DHCP)
+- url: https://www.rfc-editor.org/rfc/rfc1918.txt
+  title: Address Allocation for Private Internets (RFC 1918)
+  checked: 2026-12-09
+  expect:
+  - private address space
+- url: https://man7.org/linux/man-pages/man8/ip-address.8.html
+  title: ip-address(8) Linux manual page
+  checked: 2026-12-09
+  expect:
+  - protocol address management
+  - ip address command
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un technicien hérite d'une armoire de commutation sans documentation. Un PC affiche `192.168.10.77` avec le masque `255.255.255.0`. Un autre affiche `192.168.11.20` avec le même masque. Une imprimante en `192.168.10.250` refuse le trafic du second PC tout en fonctionnant pour le premier. Un débutant suppose que l'imprimante est en panne. L'arithmétique des sous-réseaux dit le contraire : le premier PC et l'imprimante partagent un réseau, le second PC se trouve sur le réseau voisin et le trafic entre eux nécessite un routeur. La notation slash (CIDR) compresse ce calcul en un seul nombre, et l'examen attend une conversion fluide entre masques et longueurs de préfixe.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,15 +73,15 @@ Les habitudes de documentation reflètent la méthode. Consignez l'adresse, la l
 Utilisez Windows pour lire une adresse et un masque actifs, puis appliquez la règle de taille de bloc pour trouver à la main ses adresses de réseau et de diffusion.
 
 ```
-Windows address check
+Vérification d’adresse Windows
 ipconfig
 
-Hand calculation for 192.168.10.130 with mask 255.255.255.192
-Block size in last octet: 256 minus 192 equals 64
-Networks: .0, .64, .128, .192
-130 falls in the .128 block
-Network 192.168.10.128, broadcast 192.168.10.191
-Usable range .129 to .190
+Calcul manuel pour 192.168.10.130 avec le masque 255.255.255.192
+Taille de bloc dans le dernier octet : 256 moins 192 égale 64
+Réseaux : .0, .64, .128, .192
+130 appartient au bloc .128
+Réseau 192.168.10.128, diffusion 192.168.10.191
+Plage utilisable .129 à .190
 ```
 
 Le masque `255.255.255.192` correspond à un `/26`. Les bits hôtes valent six, ce qui donne 64 adresses au total et 62 utilisables. L'adresse `.130` se situe dans le réseau `.128`. Un homologue en `.70` se situe dans le réseau `.64` : le trafic entre `.130` et `.70` traverse donc un routeur bien qu'il semble appartenir à la même ancienne plage habituelle en `/24`. Ce calcul explique le comportement de l'imprimante dans le scénario sans toucher à l'imprimante. La sortie en direct d'`ipconfig` fournit l'adresse et le masque. L'arithmétique des blocs fournit le verdict.
@@ -62,21 +94,25 @@ Le masque `255.255.255.192` correspond à un `/26`. Les bits hôtes valent six, 
 | `/26` | `255.255.255.192` | 64 | 62 |
 | `/30` | `255.255.255.252` | 4 | 2 |
 
-## Pièges courants
+:::predict Constat : 192.168.10.77/24 atteint 192.168.10.250, contrairement à 192.168.11.20/24. Quel équipement achemine le trafic du deuxième PC vers l’imprimante ?
+Le deuxième PC considère l’imprimante comme distante, car son réseau /24 est 192.168.11.0 et l’imprimante se trouve dans 192.168.10.0/24. Il envoie le trafic à sa passerelle par défaut. Vérifiez que cette passerelle dispose d’une route vers le sous-réseau de l’imprimante et que le chemin de retour de l’imprimante utilise une passerelle valide. Les adresses et les masques montrent déjà qu’il ne s’agit pas d’un échange sur le même sous-réseau. Remplacer l’imprimante ne corrigerait pas l’absence d’un chemin routé.
+:::
 
+:::warning Pièges courants
 - Traiter l'adresse réseau ou l'adresse de diffusion comme une adresse d'hôte ordinaire.
 - Utiliser les valeurs de classe par défaut à la place du masque indiqué.
 - Oublier de soustraire deux pour le réseau et la diffusion lors du dimensionnement des sous-réseaux.
 - Supposer que les mêmes trois premiers octets signifient toujours le même sous-réseau. C'est le masque qui décide.
 - Attribuer des adresses statiques à l'intérieur du pool DHCP et créer des conflits d'adresses en double.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les bits à 1 du masque sont les bits réseau. Les bits à 0 sont les bits hôtes.
 - Le chiffre après le slash compte les bits réseau sur 32.
 - La taille de bloc vaut 256 moins la valeur du masque dans l'octet intéressant.
 - Le nombre d'hôtes utilisables vaut normalement le total d'adresses moins deux.
 - Un sous-réseau correspond normalement à un domaine de diffusion, et les routeurs arrêtent les diffusions.
+:::
 
 ## Résumé
 

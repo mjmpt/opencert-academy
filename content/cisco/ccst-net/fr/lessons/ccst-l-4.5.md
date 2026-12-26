@@ -1,14 +1,46 @@
 ---
 id: ccst-l-4.5
 exam: ccst-net
+exam_version: objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)
+objective_ids:
+- ccst-4.5
 lang: fr
-title: "Notions de base de la commutation"
-summary: "Expliquer les tables d'adresses MAC, le filtrage MAC et les bases des VLAN, incluant la portée de diffusion et les ports trunk par rapport aux ports d'accès."
+title: Notions de base de la commutation
+summary: Expliquer les tables d'adresses MAC, le filtrage MAC et les bases des VLAN, incluant la portée de diffusion et les ports trunk par rapport
+  aux ports d'accès.
+origin: ai-draft
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc894.txt
+  title: Transmission of IP Datagrams over Ethernet Networks (RFC 894)
+  checked: 2026-12-09
+  expect:
+  - Standard for the Transmission of IP Datagrams over Ethernet Networks
+  - Ethernet
+- url: https://www.rfc-editor.org/rfc/rfc826.txt
+  title: Ethernet Address Resolution Protocol (RFC 826)
+  checked: 2026-12-09
+  expect:
+  - Address Resolution Protocol
+  - Ethernet address
+- url: https://www.kernel.org/doc/html/latest/networking/index.html
+  title: Networking (Linux Kernel Documentation)
+  checked: 2026-12-09
+  expect:
+  - Networking
+  - Ethernet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un switch de laboratoire commence la matinée sans connaître aucune adresse. En quelques minutes, les PC branchés, une imprimante et une passerelle routeur apparaissent tous dans sa table de transfert. Dans l'après-midi, l'enseignant déplace un PC vers une autre prise murale et la même adresse apparaît sur un nouveau port tandis que le trafic continue de circuler. La commutation repose sur un apprentissage à mémoire courte. Comprendre cette mémoire explique la circulation normale du trafic, les mystères d'adresses dupliquées, les réactions de sécurité de port et l'utilité des VLAN. L'examen attend la logique de la table MAC sans exiger de mémoriser champ par champ les écrans d'un constructeur.
+:::
 
 ## Ce qu'il faut savoir
 
@@ -41,16 +73,16 @@ Déplacer un appareil entre deux ports d'un même VLAN est transparent après r�
 Lisez le cache de voisinage actif sur un PC, puis interprétez ce que le switch voisin a nécessairement appris du trafic qu'il transfère.
 
 ```
-Windows neighbour view
+Vue des voisins Windows
 arp -a
 
-Linux neighbour view
+Vue des voisins Linux
 ip neighbor show
 
-Switch table concept
-MAC aa:bb:cc:11:22:33 learned on Gi1/0/8 VLAN 20
-Frame to that MAC exits only Gi1/0/8 in VLAN 20
-Unknown unicast floods inside VLAN 20
+Principe de la table du commutateur
+MAC aa:bb:cc:11:22:33 appris sur Gi1/0/8 VLAN 20
+La trame destinée à cette MAC sort uniquement par Gi1/0/8 dans VLAN 20
+La trame unicast inconnue est diffusée dans VLAN 20
 ```
 
 Le cache du PC prouve quelle adresse MAC de passerelle il utilise pour les trames distantes. Le principe de la table du switch explique la remise une fois ce cache résolu : l'apprentissage source associe chaque émetteur à un port et un VLAN, les destinations connues sortent par un seul port et les destinations inconnues sont inondées dans les limites du VLAN. Déplacez le PC et sa prochaine trame sortante réapprend son port. Déplacez-le vers un port d'un autre VLAN et son adressage change parce que le domaine de diffusion a changé. L'observation sur l'hôte associée à la logique de table du switch explique tout l'ensemble des symptômes.
@@ -63,21 +95,25 @@ Le cache du PC prouve quelle adresse MAC de passerelle il utilise pour les trame
 | Port d'accès | Un seul VLAN non étiqueté | Raccordement des terminaux | Mauvais VLAN donne mauvaise étendue DHCP |
 | Port trunk | Plusieurs VLAN étiquetés | Liaison switch à switch ou routeur | Le VLAN natif doit concorder aux deux bouts |
 
-## Pièges courants
+:::predict Un PC déplacé apparaît maintenant sur un nouveau port de commutateur, mais son adresse et sa passerelle ont changé après le déplacement. Que doit vérifier le technicien ?
+Comparez l'affectation VLAN du nouveau port au plan documenté des ports, car un domaine de diffusion différent peut fournir une autre plage DHCP et une autre passerelle.
+:::
 
+:::warning Pièges courants
 - Attendre d'un switch qu'il route entre les VLAN sans équipement de couche 3.
 - Considérer une adresse IP de gestion comme une entrée de table de transfert pour les hôtes.
 - Débrancher des appareils en s'attendant à voir les entrées apprises disparaître instantanément : ce sont les temporisateurs d'expiration qui gouvernent leur suppression.
 - Traiter le filtrage MAC comme une authentification robuste contre l'usurpation.
 - Brancher un PC sur un port du VLAN imprimantes puis accuser les serveurs DHCP.
+:::
 
-## Points clés de l'examen
-
+:::exam-lens Points clés de l'examen
 - Les switches apprennent les adresses MAC source par port et par VLAN.
 - L'unicast connu sort par un seul port. L'unicast inconnu inonde le VLAN.
 - Le broadcast reste confiné dans le domaine de diffusion du VLAN.
 - Les VLAN exigent des routeurs ou des switches de couche 3 pour communiquer entre eux.
 - Les ports d'accès transportent un seul VLAN. Les trunks transportent plusieurs VLAN étiquetés.
+:::
 
 ## Résumé
 
