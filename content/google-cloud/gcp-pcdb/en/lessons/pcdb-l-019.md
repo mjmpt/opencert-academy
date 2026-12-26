@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team is replacing database passwords stored in a deployment secret with IAM database authentication for a Cloud SQL for PostgreSQL instance. The first test succeeds from an engineer’s laptop but fails from the production workload. The platform owner needs a repeatable setup that accounts for identity, feature enablement, transport, user registration, and SQL privileges.
+:::
 
 ## What you need to know
 
@@ -101,21 +101,72 @@ For an access failure, classify the error before changing permissions. A proxy a
 | Query authorization | SQL grants match required operations only |
 | Transport | TLS requirement is met by proxy, connector, or direct client |
 
-## Common pitfalls
+:::predict An engineer authenticates to PostgreSQL with an IAM token through the proxy, but the production service receives a database login rejection; its runtime principal differs from the engineer and has Cloud SQL Client. What should the administrator verify next?
 
+Verify the production service account has IAM database login permission, that IAM authentication is enabled, and that the correct principal is registered as a PostgreSQL database user. Cloud SQL Client covers connection establishment, not IAM database login. After login succeeds, verify SQL grants separately and preserve the required encrypted transport.
+:::
+
+```oca-lab
+{
+  "id": "pcdb-019-iam-login",
+  "type": "branch",
+  "title": "Trace IAM database login",
+  "start": "pcdb019-a",
+  "nodes": {
+    "pcdb019-a": {
+      "prompt": "The proxy reaches PostgreSQL with TLS. Production login is rejected, but an engineer succeeds. The service account has Cloud SQL Client. What is the next check?",
+      "choices": [
+        {
+          "label": "Verify Instance User permission and registration of the production service account as a database user",
+          "verdict": "best",
+          "outcome": "The proxy reaches PostgreSQL with TLS. Production login is rejected, but an engineer succeeds. The service account has Cloud SQL Client. What is the next check?: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "The engineer and workload are different principals. Connection permission does not grant IAM database login; check login authorization and engine-specific user registration.",
+          "next": "pcdb019-b"
+        },
+        {
+          "label": "Grant the service account broad SELECT privileges",
+          "verdict": "avoid",
+          "outcome": "The proxy reaches PostgreSQL with TLS. Production login is rejected, but an engineer succeeds. The service account has Cloud SQL Client. What is the next check?: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "The error occurs at login, before SQL object privileges are evaluated. Confirm the service identity and login setup first."
+        }
+      ]
+    },
+    "pcdb019-b": {
+      "prompt": "IAM login now succeeds, query is denied",
+      "choices": [
+        {
+          "label": "Inspect PostgreSQL grants for the registered service database identity",
+          "verdict": "best",
+          "outcome": "IAM login now succeeds, query is denied: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "Successful login proves identity authentication. A query denial is now an engine authorization issue, so grant only the needed database, schema, and object privileges."
+        },
+        {
+          "label": "Grant Cloud SQL Client again at project scope",
+          "verdict": "avoid",
+          "outcome": "IAM login now succeeds, query is denied: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "The connection already succeeds, and project-wide connection permission does not grant PostgreSQL object access. Keep the fix at the database authorization layer."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a token as a SQL grant.** A token proves identity; database grants still control operations.
 - **Granting only Cloud SQL Client.** Connection permission does not automatically grant IAM database login.
 - **Granting Instance User and stopping there.** Register the database user and assign the necessary engine privileges.
 - **Testing with a laptop credential.** The production service account has a separate policy and may have different access.
 - **Turning off TLS to debug authentication.** IAM database authentication requires encrypted traffic; inspect the supported connector setup.
 - **Assuming group removal revokes every path.** Check individual grants and other group memberships as well.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the difference between Cloud SQL connection IAM and IAM database login.
 - Trace identity from a workload service account through token authentication to SQL authorization.
 - Select built-in, individual IAM, or group authentication based on administration needs.
 - Diagnose login and query failures at the correct layer.
+:::
 
 ## Summary
 

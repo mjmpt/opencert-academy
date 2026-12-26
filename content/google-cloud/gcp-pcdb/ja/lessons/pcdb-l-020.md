@@ -1,14 +1,39 @@
 ---
-exam: gcp-pcdb
-lang: ja
 id: pcdb-l-020
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+lang: ja
 title: データベース権限を付与し、個人の説明責任を維持する
 summary: グループで管理するアクセスをデータベースエンジンレベルの権限および監査証跡と組み合わせます。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/iam-authentication
+  title: IAM authentication for Cloud SQL for MySQL
+  checked: '2026-12-13'
+  expect:
+  - IAM group authentication lets you control access to Cloud SQL instances at a group level
+  - Individual login and database activity for each user or service account appears in audit logs
+- url: https://docs.cloud.google.com/spanner/docs/iam
+  title: Spanner IAM overview
+  checked: '2026-12-13'
+  expect:
+  - spanner.databases.select
+  - predefined roles or custom roles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融会社には、レポート用データベースへの読み取りアクセスが必要なアナリストが12人おり、2人のデータベースエンジニアがスキーマを保守しています。新しいアナリストは毎月加わり、契約社員は各四半期の終了後に離任します。セキュリティチームは、アクセス変更をグループメンバーシップに連動させる一方で、監査記録にはクエリを実行した人物が引き続き記録されることを望んでいます。同じチームはSpannerサービスもサポートしており、ワークロードごとにAPI権限とSQLの動作を評価する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -68,7 +93,11 @@ Spannerでは、まずアプリケーションが読み取りAPIとSQLのどち�
 | 代表的な拒否テスト | 過剰な操作がブロックされるか。 |
 | 監査記録 | どの個人またはサービスIDが操作を実行したか。 |
 
-## よくある落とし穴
+:::predict レポートグループから削除されたアナリストが、引き続き SELECT を実行できます。監査イベントにはそのアナリストが記録され、ポリシーレビューでは個別のデータベースユーザー登録が見つかりました。アクセスが続く理由は何ですか。また、オフボーディングの証拠に何を含めるべきですか？
+個別のデータベースユーザー経路が、グループから継承したアクセスを削除した後も権限を与えている可能性があります。その登録を取り消すか修正し、別グループとエンジン権限も確認してください。個人IDで許可される操作と拒否される操作をテストし、メンバーシップ、個別 IAM とデータベース権限、テスト結果、監査上の帰属をレビュー証拠に記録します。
+:::
+
+:::warning よくある落とし穴
 
 - **グループを共有ログインとして扱う。** メンバーは個人IDで認証するため、個人単位の監査上の識別が維持されます。
 - **グループから削除すればすべての権限が取り消されると思い込む。** 直接付与された権限、他のグループ、データベース固有のロールを確認してください。
@@ -76,13 +105,14 @@ Spannerでは、まずアプリケーションが読み取りAPIとSQLのどち�
 - **Spannerの読み取りAPI権限がSQLを許可すると思い込む。** IAM権限を、ワークロードが実際に行うAPI操作またはSQL操作に合わせてください。
 - **アナリストにデータベースのオーナー権限を付与する。** 必要なスキーマまたはビューへの読み取りアクセスを付与し、スキーマ管理業務は分離してください。
 - **パスワードを変更したからと、離任者のアカウントをグループに残す。** メンバーシップを削除し、別のアクセス経路も確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - グループ認証が割り当てを簡素化しつつ、個人の認証情報とアクティビティのIDを保持する仕組みを説明する。
 - Cloud SQLのIAMログインとデータベースオブジェクト権限を区別する。
 - SpannerのIAM権限を読み取りAPI操作とSQL操作に対応させる。
 - 継承されたアクセス経路と直接付与されたアクセス経路を確認して、オフボーディングを計画する。
+:::
 
 ## まとめ
 

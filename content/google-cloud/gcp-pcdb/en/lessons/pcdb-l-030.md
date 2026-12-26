@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media archive uses Bigtable for user activity lookups. Traffic is quiet overnight, grows during business hours, and spikes when a popular broadcast ends. The service team wants lower idle capacity without letting storage growth or evening demand push latency beyond its target. The database engineer must decide whether autoscaling fits and how to set its guardrails.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,24 @@ This policy turns autoscaling into a controlled operating mechanism. It does not
 
 When reviewing a scale event, note its start and end time alongside the latency curve. This helps establish whether added nodes arrived before the workload recovered or after the peak had passed. Keep the workload and configuration details with the graph so the next event can be compared on the same basis. A short event can justify scheduled capacity changes even when autoscaling performs well for ordinary growth.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Sizing from CPU alone.** Storage per node can drive background work and latency. Review both CPU and storage recommendations.
 - **Expecting nodes to eliminate an immediate burst.** Rebalancing takes time. Prepare for predictable peaks by adjusting the minimum in advance.
 - **Setting an unlimited-feeling maximum.** The maximum is both a capacity ceiling and a cost boundary. Relate it to measured peak demand.
 - **Ignoring time at the maximum.** A cluster pinned at its cap can remain overloaded. Review the cap when recommendations exceed it.
 - **Assuming scale fixes every slow request.** Validate key distribution and request behavior after capacity changes.
+:::
 
-## Exam focus
+:::predict Bigtable latency spikes for eight minutes after each scheduled broadcast ends, but the autoscaler adds nodes only after the spike begins and balancing finishes near the end. Storage recommendation rises steadily while CPU returns to normal overnight. Which capacity change should the team test for the broadcast, and which signal must still guide routine scaling?
+Test a planned increase to the minimum node count before the known broadcast window, then restore the routine floor when demand subsides. Continue tracking both storage and CPU recommendations because storage growth, not just event CPU, can require capacity. Autoscaling may help sustained daytime variation, but rebalancing makes it a delayed response to a short known burst.
+:::
 
+:::exam-lens Exam focus
 - Explain how CPU and storage targets contribute independent node recommendations.
 - Match autoscaling to sustained variable demand and plan ahead for short predictable bursts.
 - Use minimum and maximum nodes as both performance and cost controls.
 - Interpret provisioned count and recommendations when deciding whether to tune bounds.
+:::
 
 ## Summary
 

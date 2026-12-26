@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A data platform team starts a scheduled Bigtable table-management job and receives failed administrative requests. At the same time, a Cloud SQL dashboard has gaps during a separate load spike. Operators propose requesting quota increases for both incidents. Before doing so, the service owner needs to establish whether each failure is a project quota, an unchangeable service limit, resource exhaustion, or a monitoring delivery problem.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,73 @@ The operator should not request a quota increase before determining whether the 
 | Metrics disappear while logs continue | Collection or delivery path | Check agent, network, sampling, and monitoring configuration |
 | Metrics and service health both degrade | Resource or service incident | Correlate logs and app symptoms, then restore capacity safely |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcp-pcdb-2-2-bigtable-quota-telemetry",
+  "type": "branch",
+  "title": "Separate quota failure from missing telemetry",
+  "prompt": "Classify two database symptoms before requesting a limit change.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A Bigtable request is rejected at a documented adjustable project quota. Cloud SQL has a metric gap while logs show successful writes and adjacent samples are normal. What should happen?",
+      "choices": [
+        {
+          "label": "Confirm Bigtable quota usage and need for a quota request, while investigating the Cloud SQL gap against logs and neighboring metrics.",
+          "verdict": "best",
+          "outcome": "Each symptom gets a matching investigation",
+          "explain": "The rejection supports quota review. Successful writes and adjacent samples make telemetry collection worth checking for Cloud SQL.",
+          "next": "second"
+        },
+        {
+          "label": "Request quota increases for both services because each symptom appeared during a busy period.",
+          "verdict": "avoid",
+          "outcome": "The graph gap is misclassified as capacity",
+          "explain": "A missing series is not proof of quota exhaustion. Correlate Cloud SQL resource state and telemetry."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Bigtable documentation identifies a separate fixed system limit for another operation. The team wants it raised. What is the correct response?",
+      "choices": [
+        {
+          "label": "Submit a project quota request for the fixed system limit and assume approval will remove it.",
+          "verdict": "avoid",
+          "outcome": "The request targets the wrong control",
+          "explain": "A quota request cannot change a documented fixed service limit."
+        },
+        {
+          "label": "Treat the fixed limit as non-adjustable and redesign or schedule the workload within the documented boundary.",
+          "verdict": "best",
+          "outcome": "The plan respects the service boundary",
+          "explain": "A fixed system limit differs from an adjustable project quota. Keep the Cloud SQL telemetry investigation separate."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Calling every rejection a quota issue. Read the exact error and identify its scope and request type.
 - Assuming quota increases are available for all limits. Service documentation distinguishes adjustable quotas from fixed limits.
 - Counting a batch as one quota operation. Bigtable counts each operation in a batch.
 - Repeating failed administrative calls aggressively. Retry storms can increase pressure and delay recovery.
 - Reading a missing metric as a zero value. Check adjacent metrics, logs, agent health, and sampling delay.
 - Requesting more database capacity before examining connection pools and query behavior.
+:::
 
-## Exam focus
+:::predict A Bigtable administrative request is rejected after the project reaches a documented adjustable request quota. Separately, a Cloud SQL CPU graph has a gap during a period when application logs show successful writes and adjacent metric samples are normal. Which issue belongs in a quota request, and what should the team investigate for the graph?
+Request a quota adjustment for the Bigtable project quota after confirming the workload need and current usage. Investigate the Cloud SQL graph as a telemetry gap by comparing its time window with other metrics, logs, and resource state. The graph gap alone does not establish database failure or quota exhaustion. A fixed service limit also cannot be treated as an adjustable project quota.
+:::
 
+:::exam-lens Exam focus
 - Distinguish project quota, IAM access, service limit, and resource exhaustion.
 - Review quota usage in the correct project and service context.
 - Apply the service-specific rule for batched operations and quota adjustment.
 - Investigate Cloud SQL metric gaps using resource graphs and engine logs.
 - Match the corrective action to the diagnosed cause instead of applying a generic increase.
+:::
 
 ## Summary
 

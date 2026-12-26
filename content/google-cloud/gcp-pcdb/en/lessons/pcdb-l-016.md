@@ -29,9 +29,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is building a collaborative catalog used by web and mobile applications. Editors update nested metadata, while analysts need to compare engagement across years and a new product team is exploring retrieval over descriptive text. The architecture review must assign each operation to an appropriate database and keep application records, analytical data, and AI retrieval responsibilities clear.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,27 @@ The pilot tests realistic document sizes and update rates, analytical scan volum
 
 The final review compares a split design with a single-store proposal. It calculates service usage and pipeline cost for ordinary and peak periods, includes index and retention growth, and estimates support effort. The architecture record names the source of truth, freshness target, owners, identity boundaries, and reassessment conditions. This allows future reviewers to tell whether a new AI feature or analytics request changes the database choice.
 
-## Common pitfalls
+:::predict Editors update nested catalog documents several times per minute, while finance requests a seven-year cross-catalog aggregation and the AI team asks for retrieval over descriptions; which workload split best matches the evidence, and what integration boundary remains to be designed?
 
+Use Firestore for application document access if its query and update patterns fit, and BigQuery for broad historical analytical queries. Treat retrieval as a separate application and data-design requirement, not an automatic consequence of choosing either store. Define how approved descriptive data is exported or made available, with identity, freshness, and governance controls.
+:::
+
+:::warning Common pitfalls
 - **Treating a document store like a relational database.** Validate joins, constraints, and multi-record updates against the actual data model.
 - **Treating all document fields as safe to duplicate.** Define consistency, deletion, and access propagation for each copy.
 - **Running historical dashboards on the operational client path.** Use an analytical pipeline when the freshness requirement permits it.
 - **Assuming serverless means cost-free.** Estimate reads, writes, scans, storage, indexes, and transfer.
 - **Adding vector search without authorization checks.** Ensure retrieval filters match current source permissions and deletion state.
 - **Giving analysts or AI services broad production access.** Use curated data and workload-specific identities.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match document-oriented application operations to Firestore when the model and access pattern fit.
 - Select BigQuery for analytical management and broad query workloads with an explicit ingestion contract.
 - Distinguish application source of truth from analytical and AI retrieval copies.
 - Evaluate freshness, security, compliance, organizational skills, and cost across the entire solution.
 - Verify that AI retrieval preserves source authorization and lifecycle rules.
+:::
 
 ## Summary
 

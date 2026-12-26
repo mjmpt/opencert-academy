@@ -33,9 +33,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer runs PostgreSQL on virtual machines and must move its order database to Cloud SQL for PostgreSQL. The business permits a brief write pause on Sunday, but cannot tolerate a weekend-long outage. The platform team needs to choose a migration path and prove that the destination is ready before changing application traffic.
+:::
+
+:::predict The retailer permits only a short write pause, and rehearsal shows a full snapshot would exceed it. Which migration approach fits, and what must still be proven before promotion?
+Use continuous migration with an initial snapshot and CDC, then pause writes at a controlled boundary and verify lag, destination access, and business acceptance checks. Continuous replication shortens the final pause but does not guarantee zero downtime or prove application readiness.
+:::
 
 ## What you need to know
 
@@ -91,21 +95,21 @@ For this scenario, the cutover ticket names the order-service owner, database op
 
 If replication stalls, the team does not repeatedly restart the job without understanding the cause. It checks source logs, network connectivity, replication capacity, and DMS job status. A source outage, unsupported object, or exhausted log retention can require remediation and a new schedule. Preserve the source as the system of record until the change authority approves cutover.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Choosing a snapshot because it looks simpler.** Calculate whether the entire copy and validation fit the permitted write outage.
 - **Assuming continuous replication means no downtime.** Plan for write quiescence, catch-up, promotion, and connection changes.
 - **Treating a cross-engine schema conversion as complete application migration.** Test routines, types, permissions, and application queries.
 - **Using average write rate to predict convergence.** Measure CDC behavior during representative peak activity.
 - **Defining fallback after cutover.** Decide how destination writes will be handled before the first production transaction.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select one-time or continuous movement based on source write availability and outage tolerance.
 - Distinguish homogeneous data movement from heterogeneous conversion and remediation.
 - Identify snapshot load and CDC as separate phases in an online migration.
 - Make cutover depend on source write control, replication status, and acceptance checks.
 - Recognize that fallback after destination writes requires an explicit data reconciliation plan.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company discovers that a deployment removed several customer preference rows and then continued writing valid events. Its production database uses regional high availability, so service remained online, but the deleted data was replicated. The database lead needs a recovery point that predates the mistake and a restore process that does not overwrite the live system blindly.
+:::
 
 ## What you need to know
 
@@ -76,21 +76,72 @@ A practical quarterly test uses a nonproduction database with synthetic records.
 
 The owner records recovery evidence with the service's runbook: source database, recovery point, destination, restore method, validation checks, access policy, elapsed duration, and findings. A passing resource-level restore is not enough if the application cannot connect or if critical grants are missing. The runbook should identify who can authorize recovery and where that person finds the necessary permissions during an incident.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming HA reverses a bad write.** HA replicates changes to keep the current database available. Use a backup or PITR recovery path for logical errors.
 - **Choosing a recovery point by backup start time alone.** Confirm the data consistency timestamp, such as Spanner `versionTime`.
 - **Keeping all recovery copies in one failure domain.** Copy backups where regional or project loss requires independent recovery.
 - **Overwriting production before validation.** Restore separately, validate the result, then plan a controlled repair or cutover.
 - **Ignoring excluded metadata.** Review product documentation for IAM, stream, and other data not included in the backup.
 - **Claiming an RTO without restore tests.** Measure the full restore, validation, and application reconnection path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose backup or PITR for logical recovery rather than relying on HA.
 - Relate recovery point selection and retention to RPO and detection time.
 - Distinguish database data restoration from IAM and application configuration recovery.
 - Include validation and measured restore time in a disaster recovery plan.
+:::
+
+:::predict A migration removed records after the latest backup, and the team needs a known clean data boundary. Which recovery evidence and method should the operator check first?
+Check backup creation and version times, retention, location, and the required recovery point. Use a suitable backup or supported point-in-time recovery, restore in isolation, and validate data before reconnecting writers.
+:::
+
+```oca-lab
+{
+  "id": "pcdb-backup-recovery",
+  "type": "branch",
+  "title": "Recover data: backup evidence",
+  "prompt": "A migration removed records and the team needs a verified recovery boundary.",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "What should the operator check first?",
+      "choices": [
+        {
+          "label": "Check backup version time, creation time, location, and retention against the required recovery point.",
+          "next": "action",
+          "verdict": "best",
+          "outcome": "The selected backup can be compared with the recovery target.",
+          "explain": "These details establish whether the artifact matches the intended data state."
+        },
+        {
+          "label": "Restore the newest backup directly over production.",
+          "verdict": "avoid",
+          "outcome": "The latest backup may already contain the unwanted change.",
+          "explain": "The newest artifact may be after the error, and overwriting production risks remaining data."
+        }
+      ]
+    },
+    "action": {
+      "prompt": "The candidate restore is available. What is the next safe step?",
+      "choices": [
+        {
+          "label": "Restore in isolation and validate records and business invariants before routing applications to it.",
+          "verdict": "best",
+          "outcome": "The team can inspect restored data before reopening writes.",
+          "explain": "Isolation allows review before restored data affects live workloads."
+        },
+        {
+          "label": "Reconnect production writers before validation.",
+          "verdict": "avoid",
+          "outcome": "New writes may complicate another recovery attempt.",
+          "explain": "Writers can change the recovered state and complicate verification."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

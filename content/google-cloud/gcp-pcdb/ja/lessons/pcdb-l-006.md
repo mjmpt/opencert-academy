@@ -1,14 +1,38 @@
 ---
-exam: gcp-pcdb
-lang: ja
 id: pcdb-l-006
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.2
+lang: ja
 title: Cloud SQL のリージョン間復旧を計画する
 summary: 非同期レプリカの遅延、昇格、フォールバックの判断などを考慮し、リージョン障害復旧を RTO と RPO に合わせます。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/intro-to-cloud-sql-disaster-recovery
+  title: About disaster recovery in Cloud SQL
+  checked: '2026-12-13'
+  expect:
+  - database disaster recovery (DR) is about providing continuity of processing
+  - Because this setup uses asynchronous replication
+- url: https://docs.cloud.google.com/spanner/docs/instance-configurations
+  title: Regional, dual-region, and multi-region configurations
+  checked: '2026-12-13'
+  expect:
+  - balance availability, read and write latency, cost, and data residency requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 旅行予約会社はアプリケーションを 2 つのリージョンで運用していますが、Cloud SQL のプライマリは 1 つのリージョンに置いています。同社の事業継続計画では、リージョン障害後、数分以内にサービスを復旧することを約束しています。データベースチームは、復旧経路を選択し、レプリケーションの遅延を考慮したうえで、アプリケーションが復旧したデータベースに接続する方法を定める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -60,20 +84,24 @@ Spanner はインスタンス構成を使って、地理的な配置とレプリ
 
 レポートには、追加確認が必要な前提条件も記録します。障害時にオペレーターがレプリカを昇格できるよう、認証情報に必要な権限が必要です。アプリケーション設定でプライマリリージョンのプライベートアドレスをハードコードしてはいけません。プライマリリージョンのログまたはアラート基盤が停止しても、監視を利用できる必要があります。承認者とエスカレーション先の連絡先を最新の状態に保ち、実際にオンコールを担当する人が復旧手順を練習してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **HA と DR を混同する。** 別のゾーンにあるスタンバイも同じリージョンにあります。リージョン喪失にはリージョン間の復旧方式を使います。
 - **非同期レプリケーションの RPO がゼロだと思い込む。** 遅延を測定し、データ損失の受け入れを昇格の判断に含めます。
 - **レプリカの作成だけで計画が完了したと考える。** 昇格、アプリケーションのルーティング、認証情報、検証、フォールバックをテストします。
 - **再同期前にトラフィックを戻す。** 旧プライマリは古くなっていたり、データに差異が生じていたりする可能性があります。安全なレプリカまたは新しい接続先にする方法を計画します。
 - **根拠なしに、分単位の RTO にバックアップを使う。** 復元時間はプロビジョニングとデータ量によって異なります。実際の復旧経路をテストします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リージョン間 DR が同一リージョンの HA と異なる理由を説明する。
 - 非同期レプリケーションの遅延を RPO に、昇格時間を RTO に関連付ける。
 - 復旧要件に基づいて、レプリカと復元方式のどちらを選ぶか判断する。
 - アプリケーションのルーティングとフォールバックを設計判断に含める。
+:::
+
+:::predict アプリケーションは2つのリージョンで稼働していますが、Cloud SQL のプライマリは1つのリージョンにあります。クロスリージョンレプリカには測定可能な遅延があり、復旧目標は数分です。復旧テストで何を検証する必要がありますか。
+レプリカ遅延と昇格手順を測定し、セカンダリリージョンでアプリケーションのルーティング、認証情報、権限、依存関係をテストします。復旧データの鮮度と復旧所要時間が目標を満たすことを確認します。
+:::
 
 ## まとめ
 

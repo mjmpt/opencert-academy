@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription service moves its API to a container platform and sees periodic connection failures during traffic bursts. Database CPU remains moderate, but session counts rise sharply as replicas scale out. A separate audit request asks which identity changed instance settings and which application actions can be traced to database activity.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,71 @@ A practical review sequence is:
 
 When a burst causes failures, compare application error times with session metrics and pool wait times. If sessions approach the calculated ceiling, determine whether replicas grew faster than expected or a code path leaks connections. If pool waits rise with a low database session count, the client pool may be too small or transactions may be held open. Change one bounded parameter at a time and observe its effect. Avoid an immediate large pool increase because it can transfer the bottleneck to the database.
 
-## Common pitfalls
+:::predict The order service opens 140 database sessions during a short traffic burst although request volume rises only 20 percent; connection logs show repeated short-lived clients and the database reaches its connection ceiling. Which change should the team investigate first, and what evidence would distinguish connection churn from slow queries?
 
+Investigate application-side connection reuse and pool sizing first. Correlate session creation and close rates with request counts, pool metrics, and query duration. The mismatch between 140 sessions and a 20 percent request rise supports connection churn, while slow queries require latency and execution evidence. Set bounded pool limits and test peak behavior before rollout.
+:::
+
+```oca-lab
+{
+  "id": "pcdb-012-pool-triage",
+  "type": "branch",
+  "title": "Triage a connection surge",
+  "start": "pcdb012-a",
+  "nodes": {
+    "pcdb012-a": {
+      "prompt": "Order API reports elevated DB connection count. Requests rose 20 percent, but logs show 140 new sessions per minute and median query time is unchanged. What is the first diagnostic action?",
+      "choices": [
+        {
+          "label": "Increase the database connection ceiling immediately",
+          "verdict": "avoid",
+          "outcome": "Order API reports elevated DB connection count. Requests rose 20 percent, but logs show 140 new sessions per minute and median query time is unchanged. What is the first diagnostic action?: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "A higher ceiling can postpone saturation without correcting excess session creation. Preserve current evidence and inspect pool reuse before changing capacity."
+        },
+        {
+          "label": "Compare session creation and close rates with application pool metrics",
+          "verdict": "best",
+          "outcome": "Order API reports elevated DB connection count. Requests rose 20 percent, but logs show 140 new sessions per minute and median query time is unchanged. What is the first diagnostic action?: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "The unchanged query time and disproportionate session churn point to client connection lifecycle. Check pool reuse and bounded limits, then trace one request through the pool.",
+          "next": "pcdb012-b"
+        }
+      ]
+    },
+    "pcdb012-b": {
+      "prompt": "Choose the next controlled test",
+      "choices": [
+        {
+          "label": "Set bounded reuse in staging and compare session rate at the same request load",
+          "verdict": "best",
+          "outcome": "Choose the next controlled test: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "Holding request load steady isolates the pool change. Compare open sessions, creation rate, latency, and errors before proposing production settings."
+        },
+        {
+          "label": "Rewrite the slowest SQL statement first",
+          "verdict": "avoid",
+          "outcome": "Choose the next controlled test: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "The provided median query time is unchanged and no query regression is shown. Query tuning may be useful later, but it does not explain the jump in session creation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Sizing each pool without multiplying by replicas.** Calculate the aggregate ceiling across all clients.
 - **Increasing pool limits to fix every timeout.** Determine whether the wait is in the app pool or database first.
 - **Assuming admin logs show SQL statements.** Match the investigation question to the documented event source.
 - **Expecting disabled logs to appear later.** Enable required categories before the audit period.
 - **Logging secrets for correlation.** Use request IDs and principal metadata without credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how bounded pooling reduces connection churn while preserving capacity limits.
 - Calculate aggregate session demand across scaling application instances.
 - Distinguish administrative audit records from database data access events.
 - Plan logging configuration, access, retention, and evidence validation.
+:::
 
 ## Summary
 

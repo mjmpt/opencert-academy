@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving a reporting database from a self-managed MySQL server into Cloud SQL. The source system must remain available during the rehearsal, and the migration team needs a portable dataset for a test import. A previous export failed because the Cloud SQL instance service account could not write to the destination bucket. The team must choose an export path, grant only the needed access, and validate the target before cutover.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,73 @@ For the final migration, a rehearsal is not enough. The team decides how to capt
 
 Afterward, temporary bucket permissions are revoked, and the artifact is retained or deleted according to the approved data policy. The team records any import warnings and required transformations. Those records let the next operator tell the difference between a verified migration artifact and an arbitrary SQL file left in object storage.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcp-pcdb-2-3-mysql-export-rehearsal",
+  "type": "branch",
+  "title": "Repair a Cloud SQL export rehearsal",
+  "prompt": "Use rehearsal evidence to choose a portable, controlled export path.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A MySQL export fails because the Cloud SQL instance service account cannot write to the destination bucket. The source must stay available. What should the administrator do?",
+      "choices": [
+        {
+          "label": "Verify the bucket path and grant the instance service account minimum required write access, then rerun in a suitable window.",
+          "verdict": "best",
+          "outcome": "The export identity receives scoped access",
+          "explain": "The error names the service identity and destination write path. Fixing that permission preserves the online source for rehearsal.",
+          "next": "second"
+        },
+        {
+          "label": "Grant broad project-wide storage permissions to all database operators and rerun during peak traffic.",
+          "verdict": "avoid",
+          "outcome": "Access scope and timing are poor",
+          "explain": "Broad human access does not address the instance identity cleanly, and peak export can affect normal operations."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The dump imports into a test Cloud SQL instance. What evidence should be required before accepting the rehearsal?",
+      "choices": [
+        {
+          "label": "Check import completion, representative row counts and application queries, then document artifact location and access controls.",
+          "verdict": "best",
+          "outcome": "The transfer is validated as usable data",
+          "explain": "A successful operation message does not prove expected records and queries are present."
+        },
+        {
+          "label": "Accept the export because the object exists in Cloud Storage, with no import or data checks.",
+          "verdict": "avoid",
+          "outcome": "The destination data remains unproven",
+          "explain": "Object existence confirms file creation only, not a successful import or usable records."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Granting the human caller bucket access only.** The instance service account also needs the documented object permissions for a Cloud SQL export.
 - **Treating a dump as a managed backup.** Use the correct restore mechanism for the recovery objective and protect dumps as sensitive files.
 - **Ignoring instance capacity during a large export.** Check free space and schedule the operation to limit performance risk.
 - **Importing without reviewing database names and DEFINER clauses.** Inspect the dump and target compatibility before the production load.
 - **Calling an import successful without data checks.** Verify schema, counts, sample records, and application behavior.
 - **Using a rehearsal file as a final cutover snapshot.** Account for writes that happened after the file was created.
+:::
 
-## Exam focus
+:::predict A MySQL migration rehearsal needs a portable dataset, and the destination import fails with a permission error naming the Cloud SQL instance service account. The source must stay online. What should the administrator verify before repeating the export, and why is a native backup not automatically the right artifact?
+Verify the destination bucket and object path, then grant the Cloud SQL instance service account the minimum required write access and confirm the export operation can use that location. Retry during an appropriate window and validate the resulting dump and imported data. A SQL dump is a portable transfer artifact suited to this rehearsal. A native backup follows a Cloud SQL restore workflow and does not replace the required file-based transfer.
+:::
 
+:::exam-lens Exam focus
 - Select exports for portable transfer and distinguish them from backup restore.
 - Identify the separate IAM requirements of the caller and instance service account.
 - Recognize capacity, consistency, and target compatibility as migration concerns.
 - Explain why import verification is required after the operation reports success.
 - Consider Database Migration Service for supported full-database migrations with cutover needs.
+:::
 
 ## Summary
 

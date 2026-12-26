@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel booking company operates its application in two regions but keeps its Cloud SQL primary in one region. Its continuity plan promises service recovery in minutes after a regional outage. The database team must choose a recovery path, account for replication lag, and state how the application will reach the recovered database.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,24 @@ The exercise report separates availability targets from replica freshness. Examp
 
 The report also captures assumptions that need follow-up. Credentials must permit the operator to promote the replica during an incident. The application configuration must not hard-code the primary region's private address. Monitoring must remain available if the primary region's logging or alerting stack fails. Recovery procedures should be practiced by the people who will be on call, with approvals and escalation contacts current.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Confusing HA with DR.** A standby in another zone still shares the same region. Use a cross-region recovery approach for regional loss.
 - **Assuming asynchronous replication has zero RPO.** Measure lag and make data-loss acceptance part of the promotion decision.
 - **Treating replica creation as a complete plan.** Test promotion, application routing, credentials, validation, and fallback.
 - **Reversing traffic before resynchronization.** A former primary may be stale or divergent. Plan how it becomes a safe replica or new target.
 - **Using backups for a minute-level RTO without evidence.** Restore time depends on provisioning and data volume. Test the actual recovery path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why cross-region DR differs from same-region HA.
 - Relate asynchronous replication lag to RPO and promotion time to RTO.
 - Choose between a replica and a restore approach from recovery requirements.
 - Include application routing and fallback in the design decision.
+:::
+
+:::predict The application runs in two regions, but the Cloud SQL primary is in one. A cross-region replica has measurable lag, and the recovery promise is minutes. What must the recovery test verify?
+Measure replica lag and promotion steps, then test application routing, credentials, permissions, and dependencies in the secondary region. Confirm recovered data freshness and elapsed recovery time against the objective.
+:::
 
 ## Summary
 

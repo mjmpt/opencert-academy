@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team is moving a PostgreSQL application into a shared services project. The database must use private addressing, while application teams deploy in separate VPCs and a reporting appliance remains on premises. The network review finds overlapping address ranges and asks for a connection design that can be operated without exposing the database broadly.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,24 @@ If address overlap prevents direct routing, stop before creating an ad hoc trans
 
 The rollout should include a small connectivity matrix. For each client, write down its source network, destination endpoint, name resolution method, route owner, and database identity. This makes gaps visible before a change window. It also prevents teams from treating a successful test from one subnet as proof that every application path is ready. Repeat the matrix after a failover or network migration because route propagation and DNS behavior may differ across environments.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Allocating a service range without checking every attached network.** Compare cloud and on-premises CIDRs first.
 - **Assuming VPC peering is transitive.** Verify the exact route path for each client network.
 - **Calling a private address inherently safe.** Continue to enforce route, firewall, IAM, and database controls.
 - **Testing only from a nearby VM.** Test every real application and hybrid source path.
 - **Using DNS success as proof of connectivity.** Check TCP establishment and an authenticated database query.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the network prerequisites for private IP connectivity.
 - Distinguish private services access from Private Service Connect at the architecture level.
 - Recognize address overlap and non-transitive paths as design constraints.
 - Include hybrid routes and firewall controls in an application connectivity plan.
+:::
+
+:::predict The shared services team found overlapping client and service CIDRs, and an on-premises appliance also needs database access. What should block provisioning until resolved?
+Resolve the address overlap and confirm a supported private connectivity design first. Verify bidirectional hybrid routes, firewall policy, DNS, and client reachability from the appliance before production provisioning.
+:::
 
 ## Summary
 

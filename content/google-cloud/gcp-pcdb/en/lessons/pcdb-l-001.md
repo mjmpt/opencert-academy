@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional parcel carrier is replacing a collection of depot databases. Dispatch looks up parcels by tracking number, while finance runs settlement reports. A request for a larger database size does not explain which operations compete for resources or when they run. The team first builds a workload description that can be tested.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,24 @@ The engineer should also record assumptions that are not measurable yet. Example
 | Data volume and retention | How storage changes | Treating export size as live footprint |
 | Query shape and rows touched | How work scales with data | Assuming equal request counts cost equally |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Sizing from a quiet-hour average.** Measure busy windows and known seasonal events.
 - **Using CPU as the only signal.** Include latency, storage, memory, network, and application evidence.
 - **Treating a service overview as a benchmark.** Test the application’s actual query and key distribution.
 - **Combining reports with transactions without labeling them.** Separate their schedules and resource behavior.
 - **Ignoring retention.** Model the effect of growth and deletion policy on the live dataset.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify the dominant access pattern and identify mixed workloads.
 - Relate service objectives to measurable latency and throughput evidence.
 - Distinguish compute demand from storage capacity and data transfer.
 - Gather peak, concurrency, query, and retention inputs before choosing a configuration.
+:::
+
+:::predict The depot profile shows parcel lookups during dispatch, settlement reports at month end, and a rising p95 only when both overlap. Which evidence should the team use to choose the next capacity action?
+Compare query-family latency, concurrency, CPU, memory, storage latency, and connection counts during the overlap. This identifies the constrained resource and workload family before sizing changes.
+:::
 
 ## Summary
 

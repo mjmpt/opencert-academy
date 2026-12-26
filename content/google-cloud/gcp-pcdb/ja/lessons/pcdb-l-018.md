@@ -1,14 +1,39 @@
 ---
-exam: gcp-pcdb
-lang: ja
 id: pcdb-l-018
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+lang: ja
 title: データベース運用担当者とアプリケーション向けのスコープ付きIAMロール
 summary: 適切なリソーススコープで、Cloud SQLまたはSpannerの必要最小限の権限をプリンシパルに付与します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/roles-and-permissions
+  title: Cloud SQL roles and permissions
+  checked: '2026-12-13'
+  expect:
+  - Each role is a collection of one or more permissions
+  - the account must have the Cloud SQL > Client role
+- url: https://docs.cloud.google.com/spanner/docs/iam
+  title: Spanner IAM overview
+  checked: '2026-12-13'
+  expect:
+  - project, Spanner instance, Spanner database, backup, and backup schedule levels
+  - you grant them predefined roles or custom roles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者が、分析プラットフォームを本番プロジェクトとテストプロジェクトに分割しています。サポートエンジニアはCloud SQLインスタンスを調査する必要があり、アプリケーションのサービスアカウントは本番データベースの1つに接続する必要があります。また、データベースエンジニアはSpannerのスキーマを管理します。現在のプロジェクト全体へのEditorロール付与があれば3つの作業すべてを実行できますが、無関係なリソースにもアクセスでき、アプリケーションに不要な管理機能まで与えてしまいます。
+:::
 
 ## 知っておくべきこと
 
@@ -74,7 +99,11 @@ gcloud iam roles describe roles/cloudsql.client
 | リソーススコープはサポートされる範囲で最も狭いか？ | IDが侵害された場合の影響を限定する |
 | 拒否される操作もテストしたか？ | アクセス成功だけでなく境界も確認する |
 
-## よくある落とし穴
+:::predict レポートサービスは Cloud SQL インスタンスに接続できますが、スキーマを照会できません。別の Spanner ジョブは API 経由で読み取れますが、SQL の SELECT は失敗します。運用担当者はどの2つの認可境界を確認すべきですか？
+Cloud SQL では、接続 IAM が通った後にデータベースエンジンのスキーマおよびオブジェクト権限を確認します。Spanner では、使用する API の読み取り権限と SQL `SELECT` に必要な `spanner.databases.select` などの権限を区別して確認します。
+:::
+
+:::warning よくある落とし穴
 
 - **認証と認可を混同する。** 有効なGoogle IDであっても操作に必要な権限が必要であり、データベースユーザーとSQL権限の付与も必要な場合があります。
 - **接続のためにEditorを使う。** アプリケーションに必要なのは特定の接続権限であり、プロジェクト全体の編集権限ではありません。
@@ -82,13 +111,14 @@ gcloud iam roles describe roles/cloudsql.client
 - **親ポリシーを無視する。** プロジェクトの限定的なバインディングでは、フォルダや組織から継承された、より広範なアクセスを取り消せません。
 - **人間の管理者アカウントでテストする。** 実際のランタイムサービスアカウントと実際のリソース経路で検証します。
 - **早い段階でカスタムロールを作成する。** まず事前定義ロールの権限を比較し、カスタムロールの定義を計画的に保守します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アクセス要件に含まれるプリンシパル、権限、ロール、リソース、ポリシーのスコープを特定する。
 - 可能な場合は、広範な基本ロールではなくサービス固有のロールを選ぶ。
 - Cloud SQLの接続権限とデータベース固有の権限を区別する。
 - Spannerのリソース階層を把握し、データベースレベルのアクセス要件を評価する。
+:::
 
 ## まとめ
 

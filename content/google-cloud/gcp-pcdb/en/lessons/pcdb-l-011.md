@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services company is preparing a Cloud SQL deployment for an internal ledger application. The security architect requires protected application connections and asks whether the company must control the encryption key used for stored database data. The database team must explain the difference between connection encryption, Google-managed encryption, and customer-managed encryption keys before the change window.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,25 @@ Key control also needs a clear separation of duties. The team that administers d
 
 For a production rollout, define what evidence proves each requirement and who reviews it. A console setting alone may not demonstrate that the deployed client uses the intended path. A TLS test should record the client method and verification result, while a CMEK review should record the key resource, permission owner, and recovery contact. Neither record should include tokens or key material. This makes later audits useful without turning the change record into a secret store.
 
-## Common pitfalls
+:::predict At the ledger change review, packet capture shows TLS on the client connection, while the control worksheet says the security team must suspend the storage key during a separation-of-duties test; which evidence proves the two controls are independently satisfied, and what operational consequence must the team assess?
 
+TLS evidence addresses data in transit only. The key policy and Cloud SQL CMEK configuration establish control of supported data at rest. The team must also verify service-agent key-use permission and the consequence of disabling the key, since loss of key availability can interrupt database operations.
+:::
+
+:::warning Common pitfalls
 - **Treating CMEK as database authorization.** Continue to restrict IAM identities and SQL privileges.
 - **Assuming TLS controls stored data.** Specify the separate at-rest requirement and key policy.
 - **Removing key use permission during cleanup.** Check service dependencies before changing key IAM.
 - **Treating default encryption as proof of a compliance control.** Map the requirement to the documented key model.
 - **Putting certificates or credentials in a shared ticket.** Store sensitive material in approved secret systems.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish encryption in transit from encryption at rest.
 - Explain what CMEK changes about key control and what it does not change.
 - Include service-agent permission and key availability in the design.
 - Pair encryption with identity, authorization, and operational evidence.
+:::
 
 ## Summary
 

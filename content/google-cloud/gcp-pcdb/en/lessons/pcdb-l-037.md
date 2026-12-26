@@ -33,9 +33,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is moving its PostgreSQL catalog to Cloud SQL before a seasonal launch. DMS has loaded the initial snapshot and is applying changes, but the release manager needs a reliable cutover criterion and a defensible fallback decision. The team must know when replication is caught up, how to prevent split writes, and what evidence to collect before declaring the new database primary.
+:::
+
+:::predict DMS reports near-zero lag during a quiet period. Is that enough to promote the destination?
+No. Quiet-period lag does not demonstrate peak apply capacity. Observe lag and throughput during representative writes, stop source writes at the agreed boundary, confirm a stable final state, and verify destination application behavior before promotion.
+:::
 
 ## What you need to know
 
@@ -93,21 +97,68 @@ If validation fails before promotion, the source remains primary. The team recor
 
 The change record distinguishes the last source commit boundary, destination promotion, and first successful destination transaction. If a rollback path is part of the plan, rehearsal must show how writes accepted after promotion are retained or reconciled. The release manager cannot call rollback complete until those transactions are accounted for.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "pcdb037-single-writer",
+  "type": "branch",
+  "title": "Gate database promotion",
+  "prompt": "DMS shows low lag during a quiet period. Establish readiness and preserve one writer.",
+  "start": "lag",
+  "nodes": {
+    "lag": {
+      "prompt": "What should happen before promotion?",
+      "choices": [
+        {
+          "label": "Observe representative peak workload, pause source writes at the agreed boundary, and confirm stable lag.",
+          "verdict": "best",
+          "outcome": "Peak workload and stable lag at the agreed write boundary provide stronger readiness evidence than a quiet-period sample.",
+          "explain": "A low-lag observation during quiet traffic does not establish that replication can catch up under representative demand.",
+          "next": "promote"
+        },
+        {
+          "label": "Promote because quiet-period lag guarantees readiness.",
+          "verdict": "avoid",
+          "outcome": "Promotion based only on quiet-period lag can lose or omit changes when workload rises.",
+          "explain": "Observe representative traffic and stop source writes at the agreed boundary before changing authority."
+        }
+      ]
+    },
+    "promote": {
+      "prompt": "How should authority change?",
+      "choices": [
+        {
+          "label": "Keep both databases writable until traffic settles.",
+          "verdict": "avoid",
+          "outcome": "Keeping both databases writable creates competing writers and makes the authoritative copy unclear.",
+          "explain": "After cutover, direct writes to the destination only, under the agreed authority record."
+        },
+        {
+          "label": "Verify destination access and acceptance, record the authority time, then allow destination writes only.",
+          "verdict": "best",
+          "outcome": "Destination access and acceptance are checked before recording the authority switch; allowing writes only on the destination preserves one writer.",
+          "explain": "The sequence makes the cutover point explicit and avoids concurrent-write ambiguity."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Using a single lag sample as the cutover signal.** Review the trend and behavior under representative writes.
 - **Leaving scheduled jobs or queue consumers active on the source.** Include every writer in the quiescence checklist.
 - **Allowing both databases to accept writes during the switch.** Enforce one authoritative writer and test client reconnection.
 - **Assuming the old source is a current rollback target.** Account for destination writes after promotion.
 - **Calling migration success when only the database job is healthy.** Verify application access, transactions, monitoring, and recovery controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how initial snapshot and CDC work together during continuous migration.
 - Sequence source write control, replication catch-up, validation, promotion, and client switch.
 - Identify lag and source activity as cutover evidence, not as a substitute for application checks.
 - Recognize the risk of independent writes to both source and destination.
 - Evaluate fallback against the transactions accepted after destination promotion.
+:::
 
 ## Summary
 

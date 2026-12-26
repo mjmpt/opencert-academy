@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare scheduling service has a database team receiving repeated alerts for harmless CPU spikes, while a connection exhaustion incident went unnoticed until users could not book appointments. The on-call lead must replace noisy thresholds with conditions tied to sustained service symptoms and route each notification to a team that can respond.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,73 @@ When a page arrives, the responder follows the documented context. They confirm 
 | Specific engine event appears | Log based | Detect restart or repeated fatal error messages |
 | Aggregated pattern across records | SQL based | Detect a count or grouped pattern in logs or traces |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "gcp-pcdb-2-2-booking-alert-route",
+  "type": "branch",
+  "title": "Route a booking database alert",
+  "prompt": "Use observed service impact to choose alert signals and responder guidance.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "CPU spikes are brief and harmless. Booking failures coincide with connections near the instance limit and p99 latency above baseline for ten minutes. What condition should page?",
+      "choices": [
+        {
+          "label": "Page whenever CPU exceeds the brief-spike level, without duration or a production resource filter.",
+          "verdict": "avoid",
+          "outcome": "Benign spikes will keep paging",
+          "explain": "The recorded CPU spikes do not correlate with errors, and an unscoped condition can mix unrelated databases."
+        },
+        {
+          "label": "Page on sustained active connection pressure for the production booking instance, with duration matched to observed impact.",
+          "verdict": "best",
+          "outcome": "The page follows failure evidence",
+          "explain": "Connection pressure and higher p99 latency coincide with failed bookings. A scoped, sustained condition limits noise.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The policy fires in a test. The on-call needs to check pool saturation, rejected connections, and recent releases. How should the policy help?",
+      "choices": [
+        {
+          "label": "Broadcast the raw metric notification to every team and leave documentation empty.",
+          "verdict": "avoid",
+          "outcome": "Ownership and first response remain unclear",
+          "explain": "Broad routing adds noise, while no documentation forces responders to rediscover context."
+        },
+        {
+          "label": "Send it to the database primary on-call and attach the production dashboard plus a runbook with those checks.",
+          "verdict": "best",
+          "outcome": "The receiver can begin a focused investigation",
+          "explain": "A defined owner and concrete checks turn detection into response."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Paging on a threshold with no duration. A brief sample can create an unnecessary incident.
 - Filtering only by a mutable metadata label. Asynchronous metadata can make selection inconsistent.
 - Reusing a recommended threshold without checking workload history. Defaults are starting points, not service objectives.
 - Sending every alert to every channel. Route by severity and response ownership.
 - Leaving notification text without an action path. Add the dashboard, runbook, and first diagnostic checks.
 - Treating an alert as a root-cause analysis. It detects a condition and guides investigation.
+:::
 
-## Exam focus
+:::predict The booking service has a brief CPU spike every weekday, but users see errors only when active connections remain near the configured limit and p99 latency stays above normal for ten minutes. What alert condition should page the database on-call, and what should its documentation tell the responder to check?
+Page on sustained active connection pressure scoped to the production booking instance, using a duration consistent with the observed ten-minute impact. Add the dashboard and runbook checks for pool saturation, rejected connections, and recent application changes. A short CPU spike is weaker evidence because it has not correlated with booking failures. The alert identifies an actionable condition, while the responder still investigates which layer caused it.
+:::
 
+:::exam-lens Exam focus
 - Distinguish metric, log, absence, and SQL-based policy use cases.
 - Explain the roles of condition, notification channel, and alert documentation.
 - Select filters and aggregation that isolate the affected database resource.
 - Use duration and severity to reduce transient noise while detecting sustained impact.
 - Treat recommended policies as configurable starting points.
+:::
 
 ## Summary
 

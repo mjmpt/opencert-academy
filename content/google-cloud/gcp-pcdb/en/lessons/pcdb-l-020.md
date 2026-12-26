@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance company has twelve analysts who need read access to a reporting database, while two database engineers maintain its schema. New analysts join monthly and contractors leave after each quarter. The security team wants access changes to follow group membership while audit records continue to identify the person who ran a query. The same team also supports Spanner services, where API permissions and SQL behavior must be evaluated for each workload.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,26 @@ During offboarding, remove the person from the relevant access group, then check
 | Representative denied test | Are excessive operations blocked? |
 | Audit record | Which individual or service identity performed an action? |
 
-## Common pitfalls
+:::predict An analyst removed from the reporting group still runs SELECT successfully; the audit event names that analyst, and policy review finds a direct database user entry. What explains the continued access, and what should offboarding evidence include?
 
+The direct database user path can continue to grant access after inherited group access is removed. Revoke or correct that entry, inspect alternate groups and engine grants, then test an allowed and denied operation with the individual identity. Record membership, direct IAM and database grants, test results, and audit attribution in the review evidence.
+:::
+
+:::warning Common pitfalls
 - **Treating a group as a shared login.** Members authenticate with individual identities, preserving per-person audit attribution.
 - **Assuming group removal revokes every permission.** Check direct grants, other groups, and database-native roles.
 - **Using IAM roles as substitutes for SQL grants.** Confirm object privileges in the database engine separately.
 - **Assuming a Spanner read API permission permits SQL.** Match IAM permissions to the workload’s actual API or SQL operation.
 - **Granting database ownership to analysts.** Give read access to the required schemas or views and keep schema duties separate.
 - **Leaving a departing account in a group because its password changed.** Remove membership and inspect alternate access paths.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how group authentication simplifies assignment while retaining individual credentials and activity identity.
 - Separate Cloud SQL IAM login from database object privileges.
 - Match Spanner IAM permissions to read API and SQL operations.
 - Plan offboarding by checking inherited and direct access paths.
+:::
 
 ## Summary
 

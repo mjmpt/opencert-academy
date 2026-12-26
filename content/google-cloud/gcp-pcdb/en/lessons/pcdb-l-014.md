@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A travel platform keeps reservations in a relational database. It is expanding into several regions, and a booking may be updated by services in more than one location during a disruption. The architecture team must decide whether to extend its existing regional database pattern or adopt a distributed relational service that can support the transaction and availability requirements.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,73 @@ For availability, the team defines what “available” means to a traveler and 
 
 Finally, the team estimates cost under a baseline month and a seasonal peak. It includes the selected configuration and projected data growth, then tests whether lower demand periods change the operating choice. The decision record names the capability that requires Spanner, the alternative that was evaluated, and the condition that would trigger a future reassessment. That statement makes the selection reviewable when the workload or product options change.
 
-## Common pitfalls
+:::predict During a booking peak, a transaction updates a reservation and inventory record from two regions; the regional design has produced conflicting retries, and the forecast requires multi-region placement with relational transactions. What evidence would justify evaluating Spanner over simply adding read replicas?
 
+The decision hinges on the transaction boundary, consistency requirement, geographic placement, and recovery objective. Read replicas can help read distribution but do not by themselves resolve the stated multi-record write consistency problem. Evaluate Spanner editions, regional topology, latency, and cost against measured booking behavior, then test the transaction and failure scenarios.
+:::
+
+```oca-lab
+{
+  "id": "pcdb-014-spanner-fit",
+  "type": "branch",
+  "title": "Assess the booking transaction",
+  "start": "pcdb014-a",
+  "nodes": {
+    "pcdb014-a": {
+      "prompt": "Booking conflicts appear during a regional outage. Traces show reservation and inventory writes must commit together, with callers in three regions. What should architecture document first?",
+      "choices": [
+        {
+          "label": "Define the transaction invariant, placement needs, recovery target, and latency budget",
+          "verdict": "best",
+          "outcome": "Booking conflicts appear during a regional outage. Traces show reservation and inventory writes must commit together, with callers in three regions. What should architecture document first?: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "These facts establish whether distributed relational consistency and availability justify the added topology and cost. Use the invariant as the testable decision criterion.",
+          "next": "pcdb014-b"
+        },
+        {
+          "label": "Add read replicas to the current regional database",
+          "verdict": "avoid",
+          "outcome": "Booking conflicts appear during a regional outage. Traces show reservation and inventory writes must commit together, with callers in three regions. What should architecture document first?: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "Read replicas may distribute reads but do not establish atomicity for the two writes in the incident. First document the write transaction and consistency requirement."
+        }
+      ]
+    },
+    "pcdb014-b": {
+      "prompt": "Select discriminating validation",
+      "choices": [
+        {
+          "label": "Choose the largest edition because global usage is forecast",
+          "verdict": "avoid",
+          "outcome": "Select discriminating validation: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "A broad forecast does not establish capacity or edition fit. Size the candidate using measured workload and documented edition capabilities."
+        },
+        {
+          "label": "Prototype the reservation transaction and failure cases against a candidate Spanner topology",
+          "verdict": "best",
+          "outcome": "Select discriminating validation: record the selected diagnostic and evidence in the change or incident record.",
+          "explain": "A representative transaction and failure test can measure correctness and latency under the actual placement requirement. Compare results and operating cost with the current design."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Choosing a distributed database because users are global.** Confirm whether global writes or transaction guarantees are actually required.
 - **Assuming distribution eliminates application retries.** Implement bounded retries and idempotent request handling for transient failures.
 - **Ignoring schema and key design.** Test access patterns and concurrency instead of assuming horizontal scale fixes hot spots.
 - **Comparing only product list prices.** Include capacity, storage, network, staff effort, and custom replication costs.
 - **Treating a regional service as automatically inadequate.** Check whether its availability and recovery design already meets the business objective.
 - **Assuming a globally available service meets every residency rule.** Validate placement and policy for each sensitive data class.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the business requirement that makes distributed relational operation appropriate.
 - Compare Spanner with regional relational services using geography, scale, consistency, and operating needs.
 - Connect a relational transaction boundary to the application's actual consistency requirement.
 - Include schema, latency, recovery, residency, identity, and cost in the choice.
 - Recognize that global access alone does not prove a distributed write architecture is necessary.
+:::
 
 ## Summary
 

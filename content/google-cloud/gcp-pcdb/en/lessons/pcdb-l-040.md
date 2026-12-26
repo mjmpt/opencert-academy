@@ -30,9 +30,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company stores device activity in Bigtable. A new ingestion pipeline must keep accepting writes during a zone disruption, while analysts read from a separate serving location. You need to design the cluster placement, understand replication behavior, and verify that the application can tolerate changes in the serving cluster.
+:::
+
+:::predict A Bigtable write is acknowledged in one cluster but is not immediately visible through the remote read profile. What should the operator check first?
+Verify the exact row key, write acknowledgment, and deployed app profile, then allow for and measure asynchronous replication visibility. Do not infer a replication guarantee from one observation. Check routing and repeat with a controlled test before changing capacity.
+:::
 
 ## What you need to know
 
@@ -88,20 +92,20 @@ A failover test that only changes configuration is incomplete. The application m
 
 After the test, record measured replication delay under normal and peak load, the cluster that served each request, and the time needed to restore the normal route. If a cluster cannot handle the transferred workload, lower the failover traffic target or resize it and repeat the exercise. Review backup restoration separately, including permissions and application validation. The operational owner should know which recovery path protects against a location event and which protects against bad data.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming replication is synchronous.** Test cross-cluster visibility and design for observed delay.
 - **Treating a second cluster as a backup.** Maintain backups for logical data loss.
 - **Ignoring row-key skew.** Investigate hotspots before increasing capacity blindly.
 - **Failing to test app profiles.** Verify the profile configured in the real client deployment.
 - **Sending all failover traffic to an undersized cluster.** Test capacity under the transferred workload.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how clusters and replication affect availability and data visibility.
 - Choose routing behavior that matches read and write requirements.
 - Include capacity and row-key distribution in deployment validation.
 - Separate replication-based availability from backup-based recovery.
+:::
 
 ## Summary
 

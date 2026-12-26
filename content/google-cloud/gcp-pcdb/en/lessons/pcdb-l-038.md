@@ -30,9 +30,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company runs its order database on Cloud SQL for MySQL in one zone. A maintenance event caused a long interruption, and the operations manager asks for regional availability. You must configure a supported topology, make application reconnection behavior explicit, and test the recovery path during a controlled window.
+:::
+
+:::predict Cloud SQL reports available after failover, but the order service still returns connection errors from its pool. What should the team verify?
+Verify fresh connections with the application identity and determine whether the pool is discarding broken sessions and reconnecting safely. Measure a successful business transaction. A green database status does not establish that existing client sessions recovered.
+:::
 
 ## What you need to know
 
@@ -93,20 +97,20 @@ The engineer should also confirm who owns the database setting and who owns the 
 
 Recovery evidence should be repeatable. Save the test date, instance configuration, client release, workload shape, and measured timestamps. Re-run the exercise after a major driver or connection-pool change because those components influence reconnection behavior. A successful drill proves only the tested configuration and path. It should not be generalized to an untested region or a different database engine.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a read replica as the HA standby.** Confirm the instance's actual availability configuration.
 - **Assuming the endpoint preserves sessions.** Expect clients to reconnect after existing connections break.
 - **Testing only the control plane.** Verify a representative application read and write.
 - **Ignoring duplicate retries.** Make writes idempotent or reconcile their outcome before retrying.
 - **Calling regional HA regional disaster recovery.** Use a separate cross-region design for regional loss.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish regional Cloud SQL HA from a read replica.
 - Match the standby placement to the failure domain being addressed.
 - Include application reconnection and retry behavior in recovery planning.
 - Validate recovery with a measured end-to-end test.
+:::
 
 ## Summary
 

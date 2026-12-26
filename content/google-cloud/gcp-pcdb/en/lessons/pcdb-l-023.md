@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A subscription company reports that invoice pages take six seconds to load, but the Cloud SQL instance has normal average CPU and storage use. The application team recently introduced a new ORM query path. Database operations needs to isolate whether one query shape, one caller, or a wider instance condition explains the slow requests.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,26 @@ If the query group is not tagged, inspect the available query text and coordinat
 | Application trace | Where does request time accumulate across services? | Requires useful instrumentation and trace coverage |
 | Engine logs | Did an error, restart, or engine event occur? | Logs may not explain routine latency by themselves |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Ranking only by average query latency. Combine per-call delay with execution volume and total contribution.
 - Assuming a query plan alone proves the outage cause. Correlate with workload, logs, and application traces.
 - Using unique request values as grouping tags. High-cardinality labels make dashboards harder to use.
 - Ignoring connection or lock pressure because CPU is moderate. Saturation can occur in other resources.
 - Changing indexes directly during an incident without validating write impact and deployment controls.
 - Treating a recommender as an automatic repair. Review its assumptions against service needs.
+:::
 
-## Exam focus
+:::predict Invoice page latency reaches six seconds after an ORM release. Average instance CPU and storage remain near baseline, while one tagged query route shows a sharp rise in executions and total time. Should the team resize the instance first or trace that route? State what evidence resolves the choice.
+Trace the tagged route first. Its increase in execution count and total query time aligns with the release and the affected user path, while broad instance signals remain stable. Inspect the normalized statement, plan, and caller context, then test a correction with representative data. Resize only if measurements still show a capacity constraint after the query behavior is understood.
+:::
 
+:::exam-lens Exam focus
 - Use Query Insights for query-level detection and diagnosis beyond aggregate instance metrics.
 - Connect query activity to application routes, code paths, or traces when instrumentation exists.
 - Compare per-execution latency with volume and aggregate contribution.
 - Combine plans with instance metrics, logs, and traces to test competing causes.
 - Separate diagnostic evidence from the reviewed remediation process.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs a customer subscription database and is reviewing its monthly cloud bill. Storage growth is modest, but a new recommendation feature has increased query time and CPU use during evening traffic. The database team must explain which capacity dimension is constrained and compare remedies without buying excess capacity across the board.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,24 @@ Keep the estimate with its input assumptions. Record the measured period, observ
 | Connection pressure | Pool size, wait time, active sessions | Correct client pooling and concurrency |
 | Cost increase | Configuration and usage breakdown | Remove idle capacity or avoidable work |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a capacity unit as portable across products.** Use each service's own model.
 - **Scaling compute to solve every latency problem.** Verify the measured bottleneck first.
 - **Comparing only storage prices.** Include compute, region, network, availability, and usage.
 - **Ignoring operational effects.** Check maintenance requirements and application impact.
 - **Calling a test successful because CPU fell.** Confirm user-facing latency and error objectives.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish compute, storage, and workload bottlenecks.
 - Apply product-specific capacity units and documented constraints.
 - Compare scaling with query or workload optimization.
 - Include regional configuration and usage factors in a cost estimate.
+:::
+
+:::predict Evening query time and CPU rose after a recommendation feature shipped, while storage growth stayed modest. Which evidence should guide the capacity recommendation?
+Compare query plans and query-family latency with CPU, memory, storage latency, and concurrency during evening traffic. If CPU is binding, evaluate compute and query optimization; do not scale storage without evidence.
+:::
 
 ## Summary
 

@@ -33,9 +33,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company is consolidating an Oracle order system into Cloud SQL for PostgreSQL. The initial data copy is not the hard part. The system depends on Oracle-specific packages, sequences, triggers, and stored procedures that calculate freight charges. The migration lead must separate objects that convert cleanly from code that needs redesign, then decide when the data move is safe to rehearse.
+:::
+
+:::predict A converted Oracle procedure compiles in PostgreSQL, but uses source package state with no direct equivalent. Is compilation sufficient for acceptance?
+No. Treat compilation as syntax evidence only. Map the package behavior to an explicit redesign, test boundary cases and permissions under the application role, and have the business owner accept results before the object passes the migration gate.
+:::
 
 ## What you need to know
 
@@ -93,21 +97,21 @@ The diagram is a sequence of review stages, not an instruction to enable a parti
 
 The change authority receives a concise evidence package: source and target versions, conversion exceptions, test results, expected write pause, monitoring owner, and fallback decision. The database team does not declare success based only on a green conversion report. It declares readiness when object conversion, data correctness, application behavior, and operating procedures all have evidence.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating generated SQL as automatically correct.** Review semantics, not just syntax, with engineers who know both engines.
 - **Dropping an unsupported object to clear a report.** Find its callers and obtain an owner-approved replacement or retirement decision.
 - **Testing only ordinary values.** Include precision boundaries, null handling, date behavior, and retry paths.
 - **Comparing row counts as the only data test.** Check representative values and business calculations as well.
 - **Using rehearsal results after the source schema changes.** Re-run conversion and the tests affected by that change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize that heterogeneous migration requires schema and object conversion in addition to data movement.
 - Use conversion workspaces and generated output as review aids, not as an automatic correctness guarantee.
 - Distinguish schema validation, data validation, application testing, and operational readiness.
 - Identify incompatible routines and types as remediation decisions with application owners.
 - Tie production readiness to a rehearsed cutover and explicit unresolved-issue gate.
+:::
 
 ## Summary
 
