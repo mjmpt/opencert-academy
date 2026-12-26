@@ -23,6 +23,10 @@ sources:
     title: "RFC 791, Internet Protocol"
     checked: 2026-11-23
     expect: ["Internet Protocol"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/rtng/b_1718_rtng_9300_cg/configuring_ip_unicast_routing.html
+    title: "Configuring IP Unicast Routing (Cisco Catalyst 9300, IOS XE 17.18)"
+    checked: 2026-12-25
+    expect: ["no switchport", "show ip route"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -67,13 +71,15 @@ Cisco Catalyst マルチレイヤスイッチでは、すべての物理ポー�
 
 SVI `Vlan10`／`Vlan20`、ルーテッドアップリンク `Gi1/0/48`、および `ip routing` を投入したマルチレイヤスイッチ `DS1#` を検証してください。
 
+この演習では上位ルータ専用のポートは `Gi1/0/48` だけです。このポートに `no switchport` を適用すると、レイヤー 2 のスイッチングと VLAN への所属が解除されます。プリンタ用のアクセスポート `Gi1/0/15` には適用しません。コンソールには変更後に正常動作を確認した時点の出力を抜粋して表示します。
+
 ```oca-lab
 {
   "id": "ccna-l-2-1-mls-cli",
   "type": "terminal",
   "title": "DS1 でのマルチレイヤスイッチ SVI、ルーテッドポート、ルーティングテーブル検証",
   "prompt": "DS1#",
-  "welcome": "Catalyst 9300 マルチレイヤスイッチ DS1（ラボコンソール）\nVLAN 10 (10.1.10.1/24), VLAN 20 (10.1.20.1/24), ルーテッドアップリンク Gi1/0/48 (10.1.255.1/30)。\n実行できる IOS XE コマンド：show ip interface brief, show ip route, show interfaces Gi1/0/48 switchport, show ip arp vlan 20",
+  "welcome": "Catalyst 9300 マルチレイヤスイッチ DS1（ラボコンソール）\nVLAN 10 (10.1.10.1/24), VLAN 20 (10.1.20.1/24), ルーテッドアップリンク Gi1/0/48 (10.1.255.1/30)。\n実行できる IOS XE コマンド：show ip interface brief, show ip route, show interfaces Gi1/0/48 switchport, show ip arp vlan 20, show vlan brief, show spanning-tree vlan 20",
   "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
   "commands": {
     "show ip interface brief": "Interface              IP-Address      OK? Method Status                Protocol\nVlan10                 10.1.10.1       YES manual up                    up\nVlan20                 10.1.20.1       YES manual up                    up\nGigabitEthernet1/0/48  10.1.255.1      YES manual up                    up",
@@ -83,9 +89,27 @@ SVI `Vlan10`／`Vlan20`、ルーテッドアップリンク `Gi1/0/48`、およ�
     "show interfaces GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show int Gi1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
     "show ip arp vlan 20": "Protocol  Address      Age (min)  Hardware Addr   Type   Interface\nInternet  10.1.20.1           -   0050.56a0.0114  ARPA   Vlan20\nInternet  10.1.20.15          3   0021.5a3c.7788  ARPA   Vlan20",
-    "show int GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled"
+    "show int GigabitEthernet1/0/48 switchport": "Name: Gi1/0/48\nSwitchport: Disabled",
+    "show vlan brief": "VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n10   STAFF                            active    Gi1/0/4\n20   PRINTERS                         active    Gi1/0/15",
+    "show spanning-tree vlan 20": "VLAN0020\n  Spanning tree enabled protocol rstp\n  Root ID    Priority    32788\n             Address     0050.56a0.0114\n             This bridge is the root\n\nInterface           Role Sts Cost      Prio.Nbr Type\n------------------- ---- --- --------- -------- --------------------------------\nGi1/0/15            Desg FWD 4         128.15   P2p Edge"
   },
   "tasks": [
+    {
+      "prompt": "VLAN 20 が有効か確認し、プリンタのポートを特定します。",
+      "accept": [
+        "^show\\s+vlan\\s+brief$"
+      ],
+      "hint": "実行: show vlan brief",
+      "success": "PRINTERS は active で Gi1/0/15 が所属しています。所属だけでは転送状態は分かりません。"
+    },
+    {
+      "prompt": "VLAN 20 のアクセスポートのスパニングツリー状態を確認します。",
+      "accept": [
+        "^show\\s+spanning-tree\\s+vlan\\s+20$"
+      ],
+      "hint": "実行: show spanning-tree vlan 20",
+      "success": "Gi1/0/15 は指定ポートで転送中（Desg FWD）です。次に SVI を確認します。"
+    },
     {
       "prompt": "show ip interface brief で Vlan10、Vlan20、ルーテッドアップリンク Gi1/0/48 がすべて up/up であることを確認してください",
       "accept": [
@@ -109,6 +133,14 @@ SVI `Vlan10`／`Vlan20`、ルーテッドアップリンク `Gi1/0/48`、およ�
       ],
       "hint": "実行コマンド：show interfaces Gi1/0/48 switchport",
       "success": "Switchport: Disabled を確認し、Gi1/0/48 が VLAN や STP なしの純粋なレイヤ 3 ポートとして動作していることを証明しました。"
+    },
+    {
+      "prompt": "試験通信後、VLAN 20 のプリンタ 10.1.20.15 に対応する ARP エントリを確認します。",
+      "accept": [
+        "^show\\s+ip\\s+arp\\s+vlan\\s+20$"
+      ],
+      "hint": "実行: show ip arp vlan 20",
+      "success": "Vlan20 で 10.1.20.15 は 0021.5a3c.7788 に対応します。アドレス解決は確認できましたが、印刷ジョブの受理は別途確認が必要です。"
     }
   ]
 }

@@ -19,6 +19,10 @@ sources:
     title: "RFC 826, An Ethernet Address Resolution Protocol"
     checked: 2026-11-23
     expect: ["Address Resolution"]
+  - url: https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-18/configuration_guide/int_hw/b_1718_int_and_hw_9300_cg/configuring_interface_characteristics.html
+    title: "Configuring Interface Characteristics (Cisco Catalyst 9300, IOS XE 17.18)"
+    checked: 2026-12-25
+    expect: ["show interfaces", "Displays speed and duplex on the interface"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -74,7 +78,7 @@ When diagnosing intermittent slowdowns during a 10-minute change window, keep th
 
 ## Interactive Cisco IOS XE CLI console: diagnose and fix `Gi1/0/5`
 
-Work through this Catalyst switch triage directly on `SW1#`: inspect port status, read detailed error counters on `GigabitEthernet1/0/5`, confirm the duplex mismatch, and clear counters after matching settings:
+The printer technician confirms that the NIC is fixed at 100/full. Save the first read from `SW1#`. The lab then advances to a second capture after the approved switch change and a large PDF test. Reading counters does not change a real port. Compare both snapshots without clearing the totals.
 
 ```oca-lab
 {
@@ -82,18 +86,16 @@ Work through this Catalyst switch triage directly on `SW1#`: inspect port status
   "type": "terminal",
   "title": "Cisco IOS XE Interface Counter Triage on SW1",
   "prompt": "SW1#",
-  "welcome": "Catalyst 9300 IOS XE 17.9 (lab console)\nTicket: Finance printer on Gi1/0/5 stalls on large PDFs. Printer is hard-set to 100/full.\nTry real IOS XE commands: show interfaces status, show interfaces Gi1/0/5, show interfaces status err-disabled, clear counters Gi1/0/5",
+  "welcome": "Catalyst 9300 IOS XE 17.9 (lab console)\nTicket: Finance printer on Gi1/0/5 stalls on large PDFs. Printer is hard-set to 100/full.\nTry real IOS XE commands: show interfaces status, show interfaces Gi1/0/5, show interfaces status err-disabled",
   "trademark": "Simulated Cisco IOS XE CLI exercise. Cisco, Catalyst, IOS XE, and CCNA are registered trademarks of Cisco Systems, Inc. OpenCert Academy is not affiliated with or endorsed by Cisco Systems, Inc.",
   "commands": {
     "show interfaces status err-disabled": "Port      Name               Status       Reason               Err-disabled Vlans\n(none currently err-disabled)",
     "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20         a-half  a-100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
     "show int status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20         a-half  a-100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
-    "show interfaces GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
-    "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
-    "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred",
-    "clear counters GigabitEthernet1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
-    "clear counters Gi1/0/5": "Clear \"show interface\" counters on interface GigabitEthernet1/0/5 [confirm]\nCounters cleared on GigabitEthernet1/0/5.",
-    "show int GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred"
+    "show interfaces GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     26400 packets output, 33260000 bytes, 0 underruns",
+    "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     26400 packets output, 33260000 bytes, 0 underruns",
+    "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     26400 packets output, 33260000 bytes, 0 underruns",
+    "show int GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Half-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     26400 packets output, 33260000 bytes, 0 underruns"
   },
   "tasks": [
     {
@@ -110,15 +112,31 @@ Work through this Catalyst switch triage directly on `SW1#`: inspect port status
         "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"
       ],
       "hint": "Run: show interfaces Gi1/0/5",
-      "success": "Confirmed 1867 CRC errors and 812 late collisions on a Half-duplex 100Mb/s port: classic duplex mismatch."
+      "success": "09:00 baseline: 26,400 output packets, 1,867 CRC errors and 812 late collisions. The switch is half duplex while the printer is full. The lab now advances to 09:05 after the technician sets the switch to 100/full and prints a test PDF.",
+      "afterCommands": {
+        "show interfaces status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20           full    100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
+        "show int status": "Port      Name           Status       Vlan       Duplex  Speed Type\nGi1/0/4   ap-finance     connected    10         a-full a-1000 10/100/1000BaseTX\nGi1/0/5   printer-3F     connected    20           full    100 10/100/1000BaseTX\nGi1/0/6   workstation-8  connected    20         a-full a-1000 10/100/1000BaseTX",
+        "show interfaces GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     28600 packets output, 36460000 bytes, 0 underruns",
+        "show interfaces Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     28600 packets output, 36460000 bytes, 0 underruns",
+        "show int Gi1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     28600 packets output, 36460000 bytes, 0 underruns",
+        "show int GigabitEthernet1/0/5": "GigabitEthernet1/0/5 is up, line protocol is up (connected)\n  Full-duplex, 100Mb/s, media type is 10/100/1000BaseTX\n  5 minute input rate 412000 bits/sec, 380 packets/sec\n     14 runts, 0 giants, 0 throttles\n     1867 input errors, 1867 CRC, 0 frame, 0 overrun, 0 ignored\n     0 output errors, 3411 collisions, 0 interface resets\n     812 late collision, 0 deferred\n     28600 packets output, 36460000 bytes, 0 underruns"
+      }
     },
     {
-      "prompt": "Reset interface counters on Gi1/0/5 so you can verify zero live errors after matching duplex",
+      "prompt": "Confirm the switch now matches the printer at 100/full.",
       "accept": [
-        "^clear\\s+counters\\s+(GigabitEthernet|Gi)1/0/5$"
+        "^show\\s+int(erfaces)?\\s+status$"
       ],
-      "hint": "Run: clear counters Gi1/0/5",
-      "success": "Counters reset. After matching speed 100 and duplex full on Gi1/0/5 (or returning the printer to auto), re-read to confirm 0 new CRC/late collisions."
+      "hint": "Run: show interfaces status",
+      "success": "Gi1/0/5 now reports full duplex at 100 Mb/s. Check whether traffic actually crossed the port."
+    },
+    {
+      "prompt": "Read Gi1/0/5 again and compare output packets, CRC and late collisions with 09:00.",
+      "accept": [
+        "^show\\s+int(erfaces)?\\s+(GigabitEthernet|Gi)1/0/5$"
+      ],
+      "hint": "Run: show interfaces Gi1/0/5",
+      "success": "28,600 minus 26,400 gives 2,200 additional packets. CRC stayed at 1,867 and late collisions at 812. Neither error counter grew during the test."
     }
   ]
 }
@@ -126,7 +144,7 @@ Work through this Catalyst switch triage directly on `SW1#`: inspect port status
 
 ## Resolving the mismatch and verifying zero recurring errors
 
-When the remote endpoint cannot be moved back to auto-negotiation, match both speed and duplex explicitly on the switch port, clear counters, generate test traffic, and confirm counters stay at `0`:
+When the printer must stay fixed at 100/full, confirm the maintenance window and scope the approved change to its switch interface. After the test job, check that the packet count rose while CRC and late collisions stayed at their recorded values.
 
 ```text
 SW1# configure terminal
@@ -134,7 +152,7 @@ SW1(config)# interface GigabitEthernet1/0/5
 SW1(config-if)# speed 100
 SW1(config-if)# duplex full
 SW1(config-if)# end
-SW1# clear counters GigabitEthernet1/0/5
+SW1# show interfaces GigabitEthernet1/0/5
 ```
 
 If CRC errors continue climbing **after** both sides confirm full duplex (with zero collisions), move down to Layer 1: inspect cabling length (`<= 100 m`), replace the patch cord, clean/swap the SFP transceiver, and check `show logging` for link flaps. For an `err-disabled` port, always identify and resolve the underlying cause first using `show interfaces status err-disabled` before bouncing the port (`shutdown` followed by `no shutdown`).
@@ -155,7 +173,7 @@ Because collisions and late collisions are **`0`** on a full-duplex link, this i
 
 :::warning Common Layer 1 / Layer 2 interface troubleshooting traps
 - **Hard-setting speed/duplex on only one side**: triggers parallel-detection fallback to `a-half` on the auto end, creating the exact duplex mismatch you wanted to prevent.
-- **Assuming old historical counters prove a live outage**: always run `clear counters`, pass traffic, and check whether counts keep climbing.
+- **Treating old totals as current errors**: compare two timestamped readings under load. A zero delta with no test traffic proves nothing.
 - **Confusing CRC + late collisions with CRC alone**: CRC + late collisions/runts points to duplex mismatch or cable >100 m; CRC alone without collisions points to bad cabling, EMI, or optics.
 - **Bouncing an `err-disabled` port without fixing the trigger**: `shutdown` / `no shutdown` brings it up briefly before Port Security or BPDU Guard shuts it right back down.
 - **Forgetting that `giants` indicate MTU mismatch**: mismatched jumbo-frame settings between two switches produce incrementing giant counters.
@@ -164,5 +182,5 @@ Because collisions and late collisions are **`0`** on a full-duplex link, this i
 :::exam-lens CCNA 200-301 v2.0 objective 1.1 interface diagnostics checklist
 - Interpret `up/up`, `up/down`, `down/down`, `administratively down`, and `err-disabled` states across Layer 1 and Layer 2.
 - Read `show interfaces status` (`a-half`, `a-100`) and `show interfaces <id>` counters (CRC, runts, giants, collisions, late collisions, output drops) to pinpoint duplex mismatch vs physical cable/optic faults vs MTU mismatch.
-- Apply safe remediation (restore auto on both ends, or match speed/duplex on both ends; clear counters and re-test; inspect `show interfaces status err-disabled` before recovery).
+- Match both endpoints, preserve the original counters and verify the error delta under load.
 :::

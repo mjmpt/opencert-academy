@@ -273,3 +273,20 @@ func TestCalloutLabelEscapesUnsafeMarkup(t *testing.T) {
 		}
 	}
 }
+
+func TestTerminalCaptureUpdates(t *testing.T) {
+	const lab = `{"id":"counters","type":"terminal","title":"Read counters","commands":{"show port":"before"},"tasks":[{"prompt":"Read","accept":["^show port$"],"afterCommands":{"show port":"after"}}]}`
+	for _, tc := range []struct {
+		raw   string
+		valid bool
+	}{
+		{lab, true},
+		{strings.Replace(lab, `"show port":"after"`, `"unknown":"after"`, 1), false},
+		{strings.Replace(lab, `"after"`, `""`, 1), false},
+	} {
+		_, _, _, problems := buildLab(tc.raw)
+		if (len(problems) == 0) != tc.valid {
+			t.Errorf("valid=%v, problems=%v", tc.valid, problems)
+		}
+	}
+}

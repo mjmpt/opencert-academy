@@ -22,6 +22,7 @@ Every course must meet this standard before launch. It applies to new courses, s
   - Record the exact source of each capture, the license or permission for redistribution, any edits to the image, and the pixel bounds and Chromium evidence for each hotspot.
 - **Hands-on interactive labs (`oca-lab`)**:
   - Supported zero-install browser types: `terminal` (inline Bash/Cisco/Cloud/K8s console with virtual filesystem and pipes), `code` (dark line-numbered IDE + validator/Python runner), `policy` (IAM/RBAC/ACL/firewall evaluator), `subnet` (CIDR calculation drill), and `branch` (governance/troubleshooting decision tree).
+  - For a terminal exercise with two captures, put the initial output in `commands`. A task can supply `afterCommands` keyed by those same commands. The current command returns the earlier capture. Later reads use the replacement until the console resets. Update every supported alias and explain which simulated event separates the captures.
   - Link to the exact public vendor example or product reference for each worked command, manifest, or policy. Identify adapted names and values and label simulated output.
   - `oca check` and `app/scan.sh` check widget structure and compile author-supplied patterns. Check behavior against vendor documentation and exercise correct and incorrect inputs in the rendered browser. Record the evidence for each reviewed lesson.
 
