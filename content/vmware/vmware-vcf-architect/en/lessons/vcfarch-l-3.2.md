@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After two weeks of discovery workshops, your team prepares a forty-page infrastructure proposal for a retail company expanding its private cloud. The deck jumps straight into IP addressing schemes, ESXi cluster counts, port channels, and storage protocol tables. At the executive steering committee meeting for initiative PRJ-5520, the CFO and COO stop the presentation after slide four. They do not care about MTU settings or host NIC counts yet. They want a single clear view showing how the platform supports online checkout availability, seasonal traffic bursts, multi-region operations, and automated developer self-service.
 
 Your task is to step back and build a conceptual model from the approved business objectives. Only after business leaders agree on that high-level model should your team move into detailed logical and physical VMware Cloud Foundation (VCF) 9.0 design.
+:::
 
 ## What you need to know
 
@@ -77,22 +77,72 @@ Use a structured five-step process to turn discovery outputs into an executive-r
 
 When you return to the steering committee with this single-page conceptual model and summary table, executives approve the architecture direction in twenty minutes. Engineers then have unambiguous scope to design the logical VCF Fleet, automation blueprints, and storage mappings.
 
-## Common pitfalls
+:::predict The steering group for PRJ-5520 approves a 15-minute recovery target for checkout and a requirement to keep payment systems separate from corporate workloads, while the facilities team has not confirmed rack power capacity; which content belongs in the conceptual model now, and why should exact host counts wait?
+Record the recovery target and payment versus corporate boundary as approved business requirements, then show high-level recovery and isolation capabilities that trace to them. Record rack power capacity as an open assumption or constraint pending facilities confirmation. Exact host counts belong in later design work because the capacity evidence is not confirmed and the conceptual model must align stakeholders around outcomes and boundaries before selecting implementation quantities.
+:::
 
+```oca-lab
+{
+  "id": "vcfarch-32-conceptual-boundaries",
+  "type": "branch",
+  "title": "Shape the PRJ-5520 conceptual model",
+  "start": "outcomes",
+  "nodes": {
+    "outcomes": {
+      "prompt": "PRJ-5520 has an approved 15-minute checkout recovery target and a payment versus corporate separation requirement. Facilities has not confirmed rack power capacity. What should appear in the conceptual model?",
+      "choices": [
+        {
+          "label": "Show recovery and isolation capability blocks, trace each to the approved requirement, and mark rack power as unconfirmed",
+          "next": "review",
+          "outcome": "Stakeholders can review the business commitments and see the unresolved facility input.",
+          "verdict": "best",
+          "explain": "This preserves approved evidence, makes the security boundary visible, and labels the capacity question without inventing a value."
+        },
+        {
+          "label": "Estimate host counts from the recovery target and draw those counts as an approved commitment",
+          "outcome": "An unvalidated implementation estimate is presented as a business decision.",
+          "verdict": "avoid",
+          "explain": "A recovery objective alone does not establish workload demand, host sizing, or facility capacity. The prompt explicitly says rack power remains unconfirmed."
+        }
+      ]
+    },
+    "review": {
+      "prompt": "The COO asks why the conceptual diagram does not contain VLAN IDs, while facilities still has no rack power estimate. What is the sound response?",
+      "choices": [
+        {
+          "label": "Explain that the model captures outcomes and boundaries; track VLAN planning and rack capacity as downstream design inputs",
+          "outcome": "The approval stays focused while open implementation dependencies remain visible for follow-up.",
+          "verdict": "best",
+          "explain": "The conceptual layer answers what the platform must achieve. VLAN allocation and rack capacity require later engineering evidence and belong in the tracked design work."
+        },
+        {
+          "label": "Add placeholder VLAN IDs so the executive diagram looks implementation-ready",
+          "outcome": "The model now implies network decisions that have not been made and distracts from the approved outcome.",
+          "verdict": "avoid",
+          "explain": "VLAN values are logical or physical design detail. Invented placeholders create false precision and do not resolve the missing facility evidence."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Leaking physical details into the conceptual model**: Adding IP subnets, vCenter Server FQDNs, RAID levels, or server model numbers overwhelms business stakeholders and traps architects in premature implementation debates.
 - **Drawing an inventory diagram instead of a conceptual model**: A conceptual model explains capabilities, boundaries, and relationships tied to business outcomes, not a list of software licenses the company owns.
 - **Omitting constraints and assumptions**: Presenting a clean picture without showing budget, compliance, or facility limits creates false expectations that the final build will disappoint.
 - **Breaking traceability to objectives**: If a capability box on the conceptual diagram cannot be traced back to at least one business objective or requirement, it represents gold-plating and should be removed.
 - **Skipping stakeholder sign-off**: Moving straight into logical design before executives endorse the conceptual model causes painful late-stage redesigns when priorities change.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 Questions covering `vmware-vcf-arch-3.2` evaluate whether you can translate a short business scenario into the correct level of architectural abstraction.
 
 - If an answer choice includes VLAN IDs, IP addresses, specific ESXi host counts, or exact hardware SKUs, eliminate it immediately when the prompt asks for a **conceptual** model.
 - Look for choices that link high-level **business objectives** directly to abstract capability blocks, constraints, assumptions, and fault-domain boundaries.
 - Remember how conceptual models bridge into VCF 9.0 logical design: unified operations and multi-site boundaries map forward to a VCF Fleet with multiple instances of VCF; self-service speed goals map to private cloud automation; existing enterprise storage preservation maps to external storage options with VMFS and NFS datastore types alongside vSAN.
 - Prioritize clarity for both technical and non-technical stakeholders. A good conceptual model answers *what* the architecture must achieve and *why*, leaving *how* and *with which exact values* to later layers.
+:::
 
 ## Summary
 

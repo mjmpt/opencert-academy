@@ -1,17 +1,47 @@
 ---
 id: vcfarch-l-1.4
 exam: vmware-vcf-architect
+exam_version: 2V0-13.25 Exam Guide, November 2026
 lang: ja
-title: "Availability、Manageability、Performance、Recoverability、Security (AMPRS) を区別する"
-summary: "ステークホルダーの非機能要件を AMPRS の 5 つの設計品質へ正確に分類し、VMware Cloud Foundation 9.0 アーキテクチャでのトレードオフを調整します。"
-scenario: "医療機関が臨床画像、請求、研究の各クラスタを VCF 9.0 へ統合するにあたり、Availability と Recoverability を混同せずに競合する非機能要件を分類するよう依頼しました。"
+objective_ids:
+- vmware-vcf-arch-1.4
+title: Availability、Manageability、Performance、Recoverability、Security (AMPRS) を区別する
+summary: ステークホルダーの非機能要件を AMPRS の 5 つの設計品質へ正確に分類し、VMware Cloud Foundation 9.0 アーキテクチャでのトレードオフを調整します。
+scenario: 医療機関が臨床画像、請求、研究の各クラスタを VCF 9.0 へ統合するにあたり、Availability と Recoverability を混同せずに競合する非機能要件を分類するよう依頼しました。
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+  title: Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation
+  checked: 2026-12-18
+  expect:
+  - fault domain
+- url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+  title: Why VCF 9.0 Improves IT Operations and Management
+  checked: 2026-12-18
+  expect:
+  - network metrics and properties
+  - network operations
+- url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+  title: Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads
+  checked: 2026-12-18
+  expect:
+  - unauthorized file changes
+  - auto-remediates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域医療機関の設計レビューで、3 人の部門責任者が互いに異なるチケットを提出しました。放射線科ディレクターは、単一のサーバーシャーシやラックが電源を失っても計画外の業務停止を起こさないことを求めています。コンプライアンス責任者は、臨床ワークロード全体での unauthorized file changes の自動検出とロールバックに加え、ランサムウェア事象の後 2 時間以内に患者請求システムを復旧できる検証済みバックアップを要求しています。一方で IT 運用ディレクターは、少人数の夜勤チームが迅速にインシデントを切り分けられるよう、ストレージの健全性とともに network metrics and properties を一覧表示する単一の運用ダッシュボードを求めています。
 
 これらの発言はすべて非機能要件 (NFR) ですが、解決にはまったく異なるアーキテクチャ統制が必要です。VMware Cloud Foundation の設計手法では、すべての NFR を **AMPRS** フレームワーク (**Availability**、**Manageability**、**Performance**、**Recoverability**、**Security**) で分類します。正確に分類することで、適切な統制を設計し、誤った機能への二重投資を避け、経営層にトレードオフを明快に説明できます。
+:::
 
 ## 知っておくべきこと
 
@@ -64,15 +94,24 @@ VCF 9.0 の設計判断を評価する際は、一貫した影響評価テーブ
 3. **プラス面とマイナス面の両方の影響を明記する。** 主要な設計判断 (例: vSAN 保存時暗号化の有効化、2 クラスタの統合) ごとに、簡潔な根拠と Availability、Manageability、Performance、Recoverability、Security への影響を記述します。
 4. **緩和策の要否を確認する。** 判断が AMPRS に *マイナス* の影響をもたらす場合 (例: 暗号化による性能低下) は、ステークホルダー承認のもとで受容するか、補完的な統制 (例: ハードウェア AES-NI オフロードと CPU 余力確保) を追加します。
 
-## よくある誤り
+:::predict 請求処理クラスタは通常運用で書き込みレイテンシ 2 ms の目標を満たしています。ラックのメンテナンス中にレイテンシが 5 ms に上昇しましたが、ワークロードは稼働を続け、直近のバックアップ復元テストも復旧目標を満たしました。サービスオーナーが報告したのは停止ではなく処理の遅延です。直接失敗している AMPRS 品質はどれですか。また、他の観測結果が分類を変えないのはなぜですか？
+測定された書き込みレイテンシが目標の 2 ms を超えているため、直接失敗しているのは Performance です。サービスが稼働していたことと復元テストの成功は、それぞれ別の品質に関する証拠です。参考にはなりますが、メンテナンス中にレイテンシ要件を満たした証明にはなりません。
+:::
 
+:::warning よくある誤り
 - **高可用性をバックアップの代替とみなす。** ストレッチクラスタや高い耐障害構成でも、ランサムウェア、マルウェア、運用者の誤削除からは守れません。必ず専用の Recoverability 統制を文書化します。
 - **コンプライアンスを書類作業だけで済ませる。** 現代の Security 設計では、年次監査チェックリストだけでなく、unauthorized file changes を検出してドリフトを自動修復する継続的な技術統制が必要です。
 - **サイジング時に Manageability を軽視する。** ハードウェア費を 5% 削るために過度に最適化したクラスタは、異なるハードウェア構成の混在、タグ標準の欠如、分断された network operations 監視ツールによって切り分け時間を倍増させる恐れがあります。
 - **Performance 制限の下流影響を見落とす。** コスト削減のために過度に厳しい QoS 上限や高い CPU オーバーコミット比率を設定すると、フェイルオーバー時に連鎖的なレイテンシスパイクが発生し、Performance の妥協が Availability 障害へ発展します。
+:::
 
-## 試験で問われる点
+メンテナンス中もクラスタが稼働していたため、可用性は保たれたと判断できます。ただし、それだけでは不十分です。可用性はコンポーネント障害時にサービスを使えるかを示します。ここでは応答時間の測定目標が 2 ms で、観測値は 5 ms です。可用性が失敗していなくても Performance 要件には違反しています。
 
+復元テストは重要ですが、別の問いに答える証拠です。復旧目標を満たす復元は、障害後の復旧性を示します。メンテナンス中の遅延原因や、本番トランザクションが応答目標を満たすかは示しません。観測を同じ分類に混ぜると、レビュー資料で誤った合格判定につながります。各観測を別の行に記録し、それぞれの受け入れ証拠に結び付けます。
+
+解決には範囲と測定方法の確認が必要です。2 ms の目標がメンテナンス中にも適用されるか、平均値かパーセンタイル上限かを確認し、同じ測定時間帯とワークロード構成で比較します。しきい値が確認できたら、メンテナンス時の競合や容量動作を調査し、設計または運用上の緩和策を評価します。この証拠だけでは原因を特定できないため、ストレージ、ネットワーク、CPU のいずれかを早まって原因と決めつけません。稼働継続は可用性の証拠、復元結果は復旧性の証拠、レイテンシ超過は担当者を割り当てる Performance 問題として記録します。
+
+:::exam-lens 試験で問われる点
 2V0-13.25 試験の `vmware-vcf-arch-1.4` では、要件や設計判断を **A**、**M**、**P**、**R**、**S** のどれかに分類させます。キーワードを確実に覚えてください。
 
 - **Availability**: 稼働率、単一障害点なし、ホスト/ラック障害からの継続、N+1、fault domain、保守中の連続アクセス。
@@ -82,6 +121,7 @@ VCF 9.0 の設計判断を評価する際は、一貫した影響評価テーブ
 - **Security**: RBAC、最小権限、暗号化、MFA、マイクロセグメンテーション、コンプライアンス強制、unauthorized file changes、自動修復、監査ログ。
 
 トレードオフを問う問題では、どの品質が *改善され*、どの品質が *悪影響を受けるか* を正確に読み取ってください。
+:::
 
 ## まとめ
 

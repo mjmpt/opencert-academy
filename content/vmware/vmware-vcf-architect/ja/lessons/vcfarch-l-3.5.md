@@ -1,17 +1,47 @@
 ---
 id: vcfarch-l-3.5
 exam: vmware-vcf-architect
+exam_version: 2V0-13.25 Exam Guide, November 2026
 lang: ja
-title: "可用性 (Availability) の設計"
-summary: "インフラレベルの冗長性、vSAN fault domain、アプリケーションレベルの HA、複数 instance からなる fleet トポロジのバランスを取り、堅牢な VCF 環境を設計する方法を学びます。"
-scenario: "top-of-rack スイッチ障害によって決済サービスのクラスターが 14 分間停止したことを受け、経営層から厳格な稼働率 SLA を満たすためにラック、クラスター、instance をまたぐ VCF の可用性境界を再設計するよう求められました。"
+objective_ids:
+- vmware-vcf-arch-3.5
+title: 可用性 (Availability) の設計
+summary: インフラレベルの冗長性、vSAN fault domain、アプリケーションレベルの HA、複数 instance からなる fleet トポロジのバランスを取り、堅牢な VCF 環境を設計する方法を学びます。
+scenario: top-of-rack スイッチ障害によって決済サービスのクラスターが 14 分間停止したことを受け、経営層から厳格な稼働率 SLA を満たすためにラック、クラスター、instance をまたぐ VCF の可用性境界を再設計するよう求められました。
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+  title: Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation
+  checked: 2026-12-18
+  expect:
+  - fault domain
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/19/network-traffic-separation-in-vsan-storage-clusters-for-vcf-9-0/
+  title: Network Traffic Separation in vSAN Storage Clusters for VCF 9.0
+  checked: 2026-12-18
+  expect:
+  - the network traffic separation feature is only available
+  - it is not available when a vsan hci deployment option has been selected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 先週火曜日の午前 2 時 15 分、top-of-rack スイッチのファームウェア再読み込みに失敗し、重要な決済処理クラスターが 14 分間停止しました。すべてのホストに冗長電源があり、アプリケーションも 3 ノードクラスターで動作していましたが、事後レビューの結果、3 つのアプリケーションノードのうち 2 つが同じラック内のホスト上に配置されており、vSAN ストレージポリシーもラックレベルの fault domain 分離を強制していなかったことが判明しました。
 
 現在、インフラ担当副社長から優先チケットが届いています。次回の四半期監査までに、単一ホスト障害、ラック電源障害、スイッチ再起動、リージョンサイト障害をコスト目標や過剰なストレージ容量消費を招かずに確実に処理できるよう、VCF の可用性アーキテクチャを再設計する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -74,17 +104,66 @@ VCF プラットフォームの可用性設計を作成する際は、次の手�
 6. **複数 instance による影響範囲封じ込めを計画する**: マルチリージョン要件や厳格な稼働率要件では、VCF fleet 内に複数の VCF instance を展開して、管理やライフサイクルの障害を単一 instance に閉じ込めます。
 7. **障害テストで検証する**: 変更ウィンドウ内で計画的な障害訓練を実施します。アップリンク 1 本の切断、ホストのメンテナンスモード移行、ラックスイッチ再起動を模擬し、ワークロードが RTO を満たし VCF Operations で適切にアラートが発報することを確認します。
 
-## よくある誤り
+:::predict 決済サービスには3つのノードがありますが、そのうち2つはラック R2 を共有しています。R2 の top-of-rack スイッチが停止し、ストレージポリシーではすべてのレプリカが同じ vSAN fault domain 内に配置されています。確認された2つの配置上の問題を同時に解消する設計変更は何ですか？
+回答: vSAN fault domain を物理ラックに対応付け、同じラック境界を基準にアプリケーションノードへアンチアフィニティを適用します。これにより、スイッチ障害の証拠に沿ってストレージレプリカとアプリケーションのコンピュート配置を整合させます。
+:::
 
+```oca-lab
+{
+  "id": "vcfarch-35-rack-placement-review",
+  "type": "branch",
+  "title": "決済クラスターのラック障害を確認する",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "スイッチ障害によってラック R2 が分離されました。決済ノード 2 台が R2 にあり、ストレージレプリカはラック単位で配置制約されていませんでした。設計レビューで最初に何を検証すべきですか？",
+      "choices": [
+        {
+          "label": "既存クラスターに決済ノードを 1 台追加し、配置制約は設けない",
+          "verdict": "avoid",
+          "outcome": "ノード数は増えますが、同じラックに依存する問題は解決しません。",
+          "explain": "3 台目のノードも R2 に配置される可能性があるため、スイッチ障害で複数のメンバーが失われることがあります。証拠が示しているのは、単なる台数増加ではなく配置境界の必要性です。"
+        },
+        {
+          "label": "ホストとラックの対応を確認し、vSAN fault domain とアプリケーションのアンチアフィニティをラック境界に合わせる",
+          "verdict": "best",
+          "outcome": "容量変更を提案する前に、実際に共有されている障害境界を設計で検証できます。",
+          "explain": "インシデントでは両方の症状がラック R2 に関連しています。ホストの冗長性だけではラック分離を実現できません。物理的な対応関係を確認してから、レプリカとアプリケーションの配置を照合します。",
+          "next": "policy"
+        }
+      ]
+    },
+    "policy": {
+      "prompt": "棚卸しの結果、ラックは 4 つありますが、現在の vSAN ポリシーはホスト単位でしか定義されていません。修正を最も適切に証明する受け入れテストはどれですか？",
+      "choices": [
+        {
+          "label": "通常の平日にクラスターの平均遅延を測定し、変更を完了する",
+          "verdict": "avoid",
+          "outcome": "通常運用の測定では、障害が起きたラック境界を評価できません。",
+          "explain": "レプリカとアプリケーションノードが集中したままでも、遅延が正常な場合があります。受け入れの証拠では、ラック喪失を試験し、サービス継続とストレージポリシーへの適合を確認する必要があります。"
+        },
+        {
+          "label": "管理された検証環境で、対応付け済みのラック 1 つの喪失を模擬し、サービスのクォーラム、レプリカの可用性、復旧容量を確認する",
+          "verdict": "best",
+          "outcome": "障害ドメイン、アプリケーションの動作、残存クラスターの余力をまとめて確認できます。",
+          "explain": "ラック単位の検証は、チケットに記録されたスイッチ障害と電源障害を直接対象にします。残存する配置と容量を記録し、保護を再構築できる設計であることも示します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある誤り
 - **物理的な電源やスイッチ境界に合わない fault domain を作成する**: 論理的に Fault Domain A と B を分けていても、両ラックが同じ上流スイッチに接続されていれば、隠れた単一障害点が残ります。
 - **容量を測定せずに二重保護を行う**: 積極的なアプリケーションレベルレプリケーションと高いインフラ FTT ミラーリングを組み合わせると、アンチアフィニティが欠けている場合に復旧性を上げないまま生容量だけを大幅に消費します。
 - **HA admission control を設定し忘れる**: admission control を無効のままにすると、ホスト障害が起きるまでオーバーコミットが進み、いざという時に生存ホストの RAM や CPU が不足して重要 VM を再起動できません。
 - **障害時に管理プレーンを軽視する**: テナント VM だけに注目し、2 台の NSX Manager や 2 台の Edge トランスポートノードを同一物理ホストに配置してしまうと、単一ホスト障害でコントロールプレーンを失います。
 - **バックアップを HA の代わりとみなす**: バックアップはデータ破損や大規模災害から守りますが、リストア時間はティア 1 決済システムが求める 5 分以内の稼働 SLA を満たせないことがほとんどです。
 - **vSAN network traffic separation が HCI クラスターでも使えると思い込む**: 標準 HCI クラスターのリビルド設計でこの機能に依存すると、専用ストレージクラスター限定のため構成できません。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 試験目標 `vmware-vcf-arch-3.5` では、具体的な障害モードと SLA 要件に対して適切な可用性メカニズムを選べるかが問われます。次のシナリオ問題に備えてください。
 
 - アプリケーションレベル HA、インフラレベル HA、および vSAN fault domain を使ったハイブリッドアプローチの使い分け。
@@ -92,6 +171,7 @@ VCF プラットフォームの可用性設計を作成する際は、次の手�
 - 管理アプライアンス (NSX Manager、Edge ノード、vCenter) とテナントアプリクラスター双方に対するアンチアフィニティ配置と admission control の確保。
 - サイト間やライフサイクルウィンドウをまたぐ影響範囲封じ込めのための VCF 9.0 fleet と複数 VCF instance の活用。
 - vSAN network traffic separation が専用ストレージクラスターでのみ利用でき、HCI 展開では利用できない点の理解。
+:::
 
 ## まとめ
 

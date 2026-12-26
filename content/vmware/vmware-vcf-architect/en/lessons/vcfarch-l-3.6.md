@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your company just acquired a regional logistics provider with its own data centers. Overnight, your infrastructure operations team inherits a second private cloud footprint with inconsistent naming standards, separate monitoring dashboards, manual ESXi patching spreadsheets, and ad-hoc host decommissioning tickets.
 
 The CIO sends a clear mandate: do not double the operations headcount. Instead, produce a VCF manageability design that unifies visibility across existing and newly acquired sites, streamlines Day 2 tasks like host commissioning and decommissioning, standardizes role-based access control, and gives administrators a single place to validate cluster health and benchmark new clusters before workloads move into production.
+:::
 
 ## What you need to know
 
@@ -94,17 +94,20 @@ When authoring a VCF manageability design for an enterprise environment, work th
 6. **Build a pre-production benchmarking gate**: Add a mandatory checklist item to every cluster build ticket requiring baseline benchmarking in VCF Operations before moving production workloads onto the cluster.
 7. **Schedule lifecycle rings and backup validation**: Define quarterly patching windows grouped by upgrade ring, plus automated verification tests for management-plane backups and configuration restores.
 
-## Common pitfalls
+:::predict Two VCF instances now span four acquired sites. Operators need shared fleet visibility, but a WAN interruption must not prevent local maintenance at the distribution site. Which manageability decision meets both constraints?
+Answer: Use the VCF Fleet for centralized visibility across the instances, while documenting and validating the local operational procedures and dependencies each site needs during loss of fleet connectivity. Central visibility does not remove local recovery requirements.
+:::
 
+:::warning Common pitfalls
 - **Inconsistent naming across sites or acquisitions**: Keeping legacy hostnames like `esxi-temp-04` slows down incident triage during outages and breaks automation scripts that parse site or environment codes.
 - **Over-privileged shared admin accounts**: Giving every engineer global administrator rights across the entire VCF fleet increases blast radius and destroys audit accountability when a misconfiguration occurs.
 - **Skipping pre-production cluster benchmarking**: Moving production VMs onto a newly commissioned cluster without benchmarking makes it impossible to detect a misconfigured NIC firmware, degraded NVMe drive, or MTU mismatch until users complain.
 - **Manual, undocumented host decommissioning**: Pulling a host offline without following VCF decommissioning workflows leaves stale DNS entries, orphaned inventory records, and unbalanced vSAN components.
 - **Alert fatigue from default thresholds**: Sending every low-severity warning to an on-call pager causes operators to mute notifications and miss genuine critical outages.
 - **No defined upgrade rings**: Patching the primary production workload domain first turns critical business systems into the test environment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For objective `vmware-vcf-arch-3.6`, focus on operational decisions that reduce manual toil, standardize governance, and keep large VCF deployments predictable. Expect questions on:
 
 - How VCF 9.0 fleets group multiple VCF instances under unified governance and centralized VCF Operations visibility.
@@ -112,6 +115,7 @@ For objective `vmware-vcf-arch-3.6`, focus on operational decisions that reduce 
 - Using VCF Operations holistic views for vSAN clusters, specifically benchmarking new clusters prior to moving into production.
 - Structuring RBAC, enterprise identity integration, audit logging, naming standards, and upgrade rings across multi-domain environments.
 - Balancing centralized operational visibility with delegated administrative boundaries for security, infrastructure, and tenant teams.
+:::
 
 ## Summary
 

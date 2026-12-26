@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your team submits the logical design for a new VCF 9.0 platform to the enterprise architecture review board. Near the back of the document sits a bulleted list titled "Known Risks" containing entries like "rack power failure," "configuration drift," and "network congestion." The board immediately defers approval. Why? A bare list of bad outcomes gives leadership no way to judge probability, business impact, cost of prevention, or accountability.
 
 A strong architect never expects to eliminate every risk completely. Hardware fails, human operators make mistakes during late-night change windows, and budgets cap redundancy. What stakeholders require is a repeatable, documented **risk mitigation strategy** that identifies risks clearly, assesses their severity objectively, chooses an appropriate response strategy, assigns owners, and records the residual risk left behind after controls are applied.
+:::
 
 ## What you need to know
 
@@ -91,16 +91,29 @@ Apply this five-step workflow during every VCF 9.0 design phase and before every
 4. **Document residual risk and secondary risks.** Every mitigation can create a **secondary risk**. For example, enabling automated drift remediation fixes unauthorized file changes quickly (lower security risk), but an overly aggressive rule could revert an emergency troubleshooting change during an outage (new operational risk). Record that secondary risk and define an exception workflow.
 5. **Review and close risks through the lifecycle.** Keep the risk register alive past go-live. During quarterly operations reviews, verify whether mitigation controls remained active, close risks tied to retired hardware, and re-score residual risks whenever workload criticality increases.
 
-## Common pitfalls
+:::predict A production VCF design review finds two unresolved entries. RSK-014 says the branch hosts share one top-of-rack switch, but lists no likelihood, business impact, owner, or fallback. RSK-015 says quarterly manual reviews may miss unauthorized configuration changes; continuous compliance is proposed, but the team has not tested its exception workflow. What must the risk owner submit before the board can judge these responses?
+For RSK-014, submit a cause-event-impact statement, inherent likelihood and impact, an accountable owner, a proportionate response, contingency, and expected residual rating. For RSK-015, document the control owner, how detection and remediation will be verified, and how approved emergency changes are handled so the control does not create an untracked operational risk. The board needs residual exposure and evidence, not a list of controls alone.
+:::
 
+:::warning Common pitfalls
 - **Listing only mitigation ideas without recording residual risk.** Reviewers need to see what exposure remains after spending money on controls. Zero risk rarely exists in production IT.
 - **Confusing a risk with a mitigation control.** Writing "Risk: no backups" names a missing control rather than the actual event (data loss or ransomware corruption) and its impact.
 - **Assigning risks to "IT Team" instead of a named role or owner.** Shared ownership leads to nobody checking whether the control was actually implemented during deployment.
 - **Ignoring secondary risks introduced by mitigations.** Adding complex clustering, manual approval gates, or strict auto-remediation policies solves one problem while potentially slowing recovery or breaking change windows if left undocumented.
 - **Treating risk acceptance as silent.** If the business declines to fund redundant hardware to avoid a high-impact risk, require formal written acceptance from an accountable executive sponsor.
+:::
 
-## Exam focus
+These two entries should not receive the same treatment simply because both are technical. RSK-014 describes a concrete shared dependency: the branch hosts rely on one top-of-rack switch. That topology is evidence of a single point of failure, but it does not by itself establish the probability of failure or the business consequence. The risk owner should ask the network team for incident history, maintenance exposure, and replacement lead time. The branch service owner should state which services stop and how long the business can tolerate that interruption. Those facts support ratings that can be reviewed rather than guessed.
 
+RSK-015 has a different evidence gap. The organization is concerned that periodic reviews may not detect changes promptly, and a continuous compliance capability has been proposed. The proposal is a mitigation candidate, not proof that the risk is closed. The team must identify which settings are monitored, who can approve an exception, how an emergency change is recorded, and how remediation is confirmed. An untested automated response could restore a baseline during incident response and disrupt a valid change. That secondary risk belongs in the register with its own owner and operating procedure.
+
+The board should compare response options against the case facts. For the shared switch, mitigation could include reducing the dependency through a diverse network design, subject to physical feasibility, or accepting the exposure with a documented outage plan if the branch impact is low and leadership agrees. Transfer may cover some financial consequences under a service contract, but it does not make the branch service available when the switch fails. Avoidance could mean changing the branch service architecture, but that may conflict with the requirement to operate locally. The response is selected only after the business impact and constraints are known.
+
+For the configuration concern, a control that detects unauthorized changes and supports remediation may reduce exposure, but it must be scoped and tested. The control owner should define a review interval, evidence retention, exception approval, and a rollback procedure. The residual score should reflect the tested detection and response capability, not the feature description in a product announcement. If exception handling remains untested, the residual risk cannot be marked closed merely because automation is planned.
+
+A useful board packet keeps the chain visible: source assumption or design decision, cause-event-impact statement, inherent rating, chosen response, action owner, due date, contingency, verification evidence, residual rating, and approval status. Separate current issues from uncertain events. If the switch is already failing, track that as an issue with immediate remediation while retaining the broader risk entry if the dependency remains. Revisit ratings after the topology changes, the control is tested, or branch service criticality changes. This makes the register operational rather than ceremonial.
+
+:::exam-lens Exam focus
 On the 2V0-13.25 exam, `vmware-vcf-arch-1.5` tests both the **structure** of a risk mitigation strategy and your ability to pick the **best response** for a scenario:
 
 - Choose **Mitigate** when a technical or operational control lowers probability or impact (redundancy, fault domains, network telemetry, continuous compliance enforcement, training).
@@ -108,6 +121,7 @@ On the 2V0-13.25 exam, `vmware-vcf-arch-1.5` tests both the **structure** of a r
 - Choose **Transfer** when shifting financial or SLA responsibility to a vendor, insurer, or service provider.
 - Choose **Accept** when mitigation cost exceeds business impact or when leadership explicitly waives the control on low-criticality workloads.
 - Watch for questions asking what **must be documented** alongside a mitigation: always include owner, likelihood/impact rating, mitigation steps, contingency plan, and residual risk (plus executive sign-off for accepted high risks).
+:::
 
 ## Summary
 

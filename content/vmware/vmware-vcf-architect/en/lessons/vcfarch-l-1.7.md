@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An enterprise platform team finishes commissioning a new eight-node VMware Cloud Foundation (VCF) 9.0 workload cluster on Friday afternoon. The build engineers verify ESXi management reachability, confirm that virtual machines power on, and close ticket PRJ-9012. On Monday morning, during the first production payroll job, storage write latency climbs past 45 milliseconds and triggers SEV-2 outage ticket INC-77410. Investigation reveals two overlooked defects: one host had a mismatched storage controller firmware build, and the cluster had never been benchmarked under realistic write load before go-live.
 
 Your task is to author a formal design validation strategy that prevents clusters from entering production until every functional, performance, lifecycle, and operational requirement is verified against objective pass or fail criteria.
+:::
 
 ## What you need to know
 
@@ -77,16 +77,19 @@ Implement the validation strategy as a gated runbook attached to the project pla
 
 When you apply this strategy to the payroll cluster incident, the mismatched storage firmware fails the image-based lifecycle management compliance check on day one, and the write-latency bottleneck surfaces during pre-production benchmarking instead of during Monday morning payroll processing.
 
-## Common pitfalls
+:::predict The proposed VCF 9.0 cluster has a healthy VCF Operations view during a quiet week, but the service owner requires a documented peak reporting benchmark and lifecycle readiness evidence; what should pass the production gate?
+A workload-representative benchmark with agreed thresholds, plus lifecycle precheck and post-change health evidence tied to the acceptance matrix.
+:::
 
+:::warning Common pitfalls
 - **Confusing connectivity checks with design validation**: Confirming that ESXi hosts respond to ping and vCenter Server logs in cleanly proves only basic deployment health, not SLA readiness.
 - **Skipping benchmarking on new clusters**: Moving straight from deployment to workload migration leaves teams blind to hardware outliers, asymmetric cabling, or incorrect storage controller settings until an outage occurs.
 - **Ignoring lifecycle management mode**: Assuming older host baseline workflows still apply leads to compliance failures and blocked upgrades when VCF 9.0 enforces image-based lifecycle management.
 - **Testing without production-like load or HA events**: A cluster that looks healthy at idle can still miss recovery time objectives when a host fails under sustained batch I/O.
 - **Missing rollback and evidence capture**: Without exported reports, baseline graphs, and timestamped test logs, review boards have no proof that acceptance criteria were actually met.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For objective `vmware-vcf-arch-1.7`, exam questions focus on selecting the right validation method, ordering test gates correctly, and enforcing objective acceptance criteria.
 
 - Expect scenarios asking what must happen **before** migrating production workloads onto newly built vSAN clusters. Look for answers involving benchmarking and verifying holistic health views in VCF Operations.
@@ -94,6 +97,21 @@ For objective `vmware-vcf-arch-1.7`, exam questions focus on selecting the right
 - Match validation activities to AMPS qualities: failover testing validates Availability, backup restore drills validate Recoverability, synthetic workload benchmarking validates Performance, and image compliance plus tag management checks validate Manageability.
 - Prefer quantitative, repeatable pass or fail criteria over subjective sign-off statements.
 - Recognize that a validation strategy is incomplete unless it records defects, tracks remediation, and defines retest procedures before granting production handover.
+:::
+
+### Turn validation into an acceptance record
+
+Validation begins by stating what the design promises and how an operator can prove it. A benchmark without a workload description is weak evidence. Record the baseline, the test conditions, the metric, the threshold, and the owner who accepts the result. For a cluster expected to serve a scheduled reporting workload, capture representative concurrency and duration. A peak result from a quiet system cannot establish whether the architecture meets the real demand profile.
+
+The project in this lesson has a deployment gate before production onboarding. The team should identify which checks are design validation and which are deployment verification. Design validation asks whether the proposed capacity, availability approach, and operations model satisfy requirements. Deployment verification confirms that the built environment matches the approved design and behaves as expected. Mixing these stages can let an implementation detail substitute for an unresolved business requirement.
+
+Create a traceable acceptance matrix. Each row should reference a requirement ID, a test procedure, expected evidence, pass criteria, and a decision owner. For availability, define the service-level behavior during a planned maintenance event. For performance, name the workload and measurement period. For recoverability, use an approved recovery exercise and record observed results against the stated objective. For manageability, demonstrate that the responsible team can review health, execute an approved lifecycle operation, and interpret the outcome. The architect should not invent thresholds when the service owner has not supplied them.
+
+VCF Operations views can help establish health context and compare observed resource behavior, including vSAN cluster views where configured. They do not replace a workload-specific benchmark or prove that a future load will be safe. First agree on data collection and a representative period. Then compare like with like, note maintenance or unusual demand during the sample, and document any gaps. If a counter is unavailable, choose an alternative measurement and explain why it represents the requirement.
+
+Lifecycle validation needs its own evidence. Confirm the planned image and component versions, prerequisite checks, and maintenance process before a change window. Use a representative non-production target to rehearse the approved lifecycle workflow. Capture the starting state, precheck results, completion status, and post-change health. A successful task message alone does not establish that workload services, integrations, and monitoring are healthy afterward. Define a stop condition and an escalation owner before execution.
+
+Governance tags also affect validation. If tags drive reporting or placement, create test requests with known values and inspect the resulting records. Check missing, invalid, and conflicting values. A design that claims every workload carries a cost center needs a measurable test for that claim, not just a policy document. Include a negative case, such as a request without the required metadata, and state whether it should be rejected or routed for correction.
 
 ## Summary
 

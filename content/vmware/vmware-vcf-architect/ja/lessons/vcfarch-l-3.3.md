@@ -1,17 +1,47 @@
 ---
 id: vcfarch-l-3.3
 exam: vmware-vcf-architect
+exam_version: 2V0-13.25 Exam Guide, November 2026
 lang: ja
-title: "VMware Cloud Foundation (VCF) の論理設計を作成する"
-summary: "ビジネス要件とアーキテクチャ上の意思決定を、fleet、instance、domain、ネットワーク、ストレージ、運用を網羅したベンダー中立かつ実装可能な VCF 論理設計に落とし込む方法を学びます。"
-scenario: "規制対象の金融プラットフォームに関する概念設計がエンタープライズアーキテクチャ審査委員会で承認され、ハードウェア発注の前に完全な VCF 論理設計を提出するよう依頼されました。"
+objective_ids:
+- vmware-vcf-arch-3.3
+title: VMware Cloud Foundation (VCF) の論理設計を作成する
+summary: ビジネス要件とアーキテクチャ上の意思決定を、fleet、instance、domain、ネットワーク、ストレージ、運用を網羅したベンダー中立かつ実装可能な VCF 論理設計に落とし込む方法を学びます。
+scenario: 規制対象の金融プラットフォームに関する概念設計がエンタープライズアーキテクチャ審査委員会で承認され、ハードウェア発注の前に完全な VCF 論理設計を提出するよう依頼されました。
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+  title: 'Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud'
+  checked: 2026-12-18
+  expect:
+  - a vcf fleet is a new vcf 9.0 term
+  - multiple instances of vcf can be deployed
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+  title: VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds
+  checked: 2026-12-18
+  expect:
+  - full compatibility with existing vsphere vds vlan-based networking architectures
+  - isolated, policy-driven virtual networks
+- url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+  title: Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation
+  checked: 2026-12-18
+  expect:
+  - fault domain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+origin: ai-draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あなたはグローバル金融サービス企業のリードアーキテクトです。先週、モダナイズされたプライベートクラウドプラットフォームの概念設計がアーキテクチャ審査委員会で承認されました。概念設計書には、ビジネス目標、規制上の境界、復旧目標、主要なステークホルダーが整理されています。今回、プログラムスポンサーから新しいチケットが起票されました。ハードウェア調達を開始する前に、ネットワーク、ストレージ、セキュリティの各チームが依存関係を検証できるよう、金曜日までに VMware Cloud Foundation (VCF) の論理設計を提出する必要があります。
 
 論理設計では、特定のサーバーモデル、スイッチのポート番号、NVMe ドライブの型番に依存せずにコンポーネント同士の関係を定義します。組織として単一の VCF fleet を運用するか複数に分けるか、各 fleet にいくつの VCF instance を配置するか、management domain と workload domain をどう分離するか、各テナント層にどのネットワークモデルを適用するか、そしてストレージポリシーを fault domain にどうマッピングするかを決定する必要があります。すべての選択について、概念要件および記録されたリスクや前提条件と結びついた明確な根拠を示さなければなりません。
+:::
 
 ## 知っておくべきこと
 
@@ -83,17 +113,20 @@ VCF 9.0 の論理ネットワーク設計では、従来の VLAN ベースネッ
 6. **運用、ID、ライフサイクルフローを重ねる**: VCF Operations のデータ収集、ID フェデレーション経路、バックアップフロー、アップグレードリング (たとえば検証 domain を先行させ、その後にリージョン本番 domain を更新) の論理図を追加します。
 7. **設計品質に照らしてレビューと検証を行う**: ステークホルダーと障害シナリオを読み合わせます。コアリンク断、ラック電源喪失、変更ウィンドウ中の管理ノード障害が起きた際に何が起きるかを確認し、未解決リスクを記録して物理設計フェーズへ引き渡します。
 
-## よくある誤り
+:::predict 規制対象の決済グループは、社内サービスとは異なる保守時間帯とワークロード分離を必要としていますが、両グループは同じリージョン運用チームとIDプロバイダーを共有しています。最適な論理境界は何ですか。また、別個のVCF Fleetを設ける根拠が現時点で不足しているのはなぜですか？
+決済グループには、独自の保守周期と分離制御を持つワークロードドメイン、または同等の論理ワークロード境界を設け、共有するリージョン運用とIDの関係は明示します。証拠が裏付けるのは、ワークロードとライフサイクルの境界を分けることです。別個に統制されたFleetが必要だとは示されていません。同じリージョンチームとIDプロバイダーを共有しており、独立したFleet所有者や運用統制の要件も提示されていないためです。規制上または運用上の責任分担が変わった場合に再検討できるよう、Fleetに関する判断は前提事項として記録します。
+:::
 
+:::warning よくある誤り
 - **論理設計に物理ハードウェア詳細を混ぜる**: サーバーモデル、スイッチポート割り当て、ラックユニット番号を早い段階で固定すると、調達時の代替機器変更で手戻りが多発します。論理設計は機能ベースで再利用可能な状態に保ちます。
 - **不要な workload domain を作りすぎる**: 部署ごとに個別 workload domain を作成すると、キャパシティが断片化し、ライフサイクル作業が増え、IP 設計が複雑化します。コンプライアンス、障害分離、ハードウェア特性、保守頻度の根拠がある場合のみ分離します。
 - **ブラウンフィールドのネットワーク制約を無視する**: すべてのワークロードを即座にオーバーレイネットワークへ移行できると想定すると、VDS VLAN ベースネットワークに依存するレガシー機器やセキュリティポリシーを見落とします。共存経路を必ず文書化します。
 - **意思決定のトレーサビリティを省く**: 図だけを作成し、なぜ VCF instance を 2 つではなく 1 つにしたのかを記録しないと、将来の監査対応が困難になります。重要な判断にはすべて根拠と影響を記載した決定記録を残します。
 - **共有サービスと依存関係の見落とし**: DNS、NTP、認証局、ID フェデレーション、バックアップの依存関係を図示し忘れると、展開時やパッチ適用時の障害として顕在化します。
 - **アプリケーション HA をインフラ設計の代替とみなす**: レプリケートされたアプリケーションであっても、2 つのレプリカが同じラックに配置されないよう適切な fault domain 設計が必要です。
+:::
 
-## 試験で問われる点
-
+:::exam-lens 試験で問われる点
 試験目標 `vmware-vcf-arch-3.3` では、概念設計、論理設計、物理設計の成果物を区別し、与えられた要件に適した論理構成要素を選べるかが問われます。次のシナリオ問題に備えてください。
 
 - 単一の VCF fleet に複数の VCF instance を配置すべきか、別の fleet に分けるべきかの判断。
@@ -101,6 +134,7 @@ VCF 9.0 の論理ネットワーク設計では、従来の VLAN ベースネッ
 - availability、manageability、performance、recoverability、security に結びついた根拠、影響、リスク、前提条件を含む論理設計判断の文書化。
 - 論理設計の中で、既存の vSphere VDS VLAN ベースネットワークと分離されたポリシー駆動の仮想ネットワークをどう使い分けるか。
 - fault domain がインフラレベルおよびアプリケーションレベルの HA 要件とどう関わるか。
+:::
 
 ## まとめ
 

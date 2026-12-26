@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Last Tuesday at 02:15, a failed firmware reload on a top-of-rack switch triggered a 14-minute outage for a critical payment processing cluster. Although every host had redundant power supplies and the application ran as a three-node cluster, post-incident review revealed that two of the three application nodes resided on hosts in the same rack, and the vSAN storage policy did not enforce rack-level fault domain separation.
 
 Now a priority ticket lands on your desk from the VP of Infrastructure. Before the next quarterly audit, redesign the VCF availability architecture so that single host failures, rack power events, switch reloads, and regional site disruptions are handled deterministically without violating cost targets or over-engineering storage capacity.
+:::
 
 ## What you need to know
 
@@ -94,17 +94,66 @@ When building an availability design for a VCF platform, follow this sequence:
 6. **Plan multi-instance blast radius containment**: For multi-region or strict uptime requirements, deploy multiple VCF instances inside a VCF fleet so management and lifecycle failures stay contained to one instance.
 7. **Validate with failure testing**: Schedule controlled game-day tests during a change window. Disconnect one uplink, place a host in maintenance mode, or simulate a rack switch reload to confirm that workloads meet RTO targets and alerts trigger properly in VCF Operations.
 
-## Common pitfalls
+:::predict The payment service has three nodes, but two share rack R2. The R2 top-of-rack switch is down, and the storage policy places all replicas within the same vSAN fault domain. Which single design correction addresses both observed placement gaps?
+Answer: Map vSAN fault domains to the physical racks and enforce application-node anti-affinity across those same rack boundaries. That aligns storage replica placement and application compute placement with the switch failure evidence.
+:::
 
+```oca-lab
+{
+  "id": "vcfarch-35-rack-placement-review",
+  "type": "branch",
+  "title": "Review the payment cluster rack failure",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The switch outage isolated rack R2. Two payment nodes were on R2, and storage replicas were not constrained by rack. What should the design review validate first?",
+      "choices": [
+        {
+          "label": "Add a third payment node in the existing cluster and leave placement unconstrained",
+          "verdict": "avoid",
+          "outcome": "The node count rises while the shared rack exposure remains unresolved.",
+          "explain": "A third node can still land in R2, so the switch failure may remove multiple members. The evidence calls for placement boundaries, not only a larger count."
+        },
+        {
+          "label": "Check host and rack mappings, then align vSAN fault domains and application anti-affinity to the rack boundary",
+          "verdict": "best",
+          "outcome": "The design now tests the actual shared failure boundary before proposing capacity changes.",
+          "explain": "The incident links both symptoms to rack R2. Host redundancy alone cannot establish rack separation. Confirm physical mappings, then validate replica and application placement against them.",
+          "next": "policy"
+        }
+      ]
+    },
+    "policy": {
+      "prompt": "Inventory confirms four racks, but the current vSAN policy is defined only at host level. Which acceptance test best proves the correction?",
+      "choices": [
+        {
+          "label": "Measure average cluster latency during a normal weekday and close the change",
+          "verdict": "avoid",
+          "outcome": "Normal operation gives no evidence about the failed rack boundary.",
+          "explain": "Latency can be healthy while replicas and application nodes remain concentrated. The acceptance evidence must test a rack loss and verify surviving service and storage policy compliance."
+        },
+        {
+          "label": "Simulate loss of one mapped rack in a controlled validation and verify service quorum, replica availability, and recovery capacity",
+          "verdict": "best",
+          "outcome": "The test checks the failure domain, application behavior, and remaining cluster headroom together.",
+          "explain": "A rack-level validation directly covers the switch and power event from the ticket. Record surviving placement and capacity so the design also demonstrates it can rebuild protection."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Creating fault domains that do not match physical power or switching**: Grouping hosts into Fault Domain A and Fault Domain B logically while plugging both racks into the same upstream switch leaves a single point of failure hidden in plain sight.
 - **Double-protecting without measuring capacity**: Combining aggressive application-level replication with high infrastructure FTT mirroring multiplies raw storage consumption unnecessarily without improving recovery if anti-affinity is missing.
 - **Omitting HA admission control**: Leaving admission control disabled allows a cluster to run overcommitted until a host fails, at which point surviving hosts lack RAM or CPU to restart critical VMs.
 - **Forgetting the management plane during outages**: Focusing exclusively on tenant VMs while placing two NSX Manager nodes or two Edge transport nodes on the same physical host causes control-plane loss during a simple host failure.
 - **Treating backups as high availability**: Backups protect against corruption and catastrophic loss, but restore times rarely meet five-minute uptime SLAs required for tier-1 transaction systems.
 - **Assuming vSAN network traffic separation works on HCI clusters**: Relying on VCF 9.0 traffic separation during rebuild design for a standard HCI cluster fails because the feature is restricted to dedicated storage clusters.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For objective `vmware-vcf-arch-3.5`, focus on matching availability mechanisms to exact failure modes and SLA requirements. Expect scenario questions on:
 
 - Choosing between application-level HA, infrastructure-level HA, or a hybrid approach with vSAN fault domains.
@@ -112,6 +161,7 @@ For objective `vmware-vcf-arch-3.5`, focus on matching availability mechanisms t
 - Ensuring anti-affinity placement and admission control for both management appliances (NSX Managers, Edge nodes, vCenter) and tenant application clusters.
 - Leveraging VCF 9.0 fleets and multiple VCF instances to contain blast radius across sites and lifecycle windows.
 - Recognizing that vSAN network traffic separation is only available for dedicated storage clusters and not HCI deployments.
+:::
 
 ## Summary
 

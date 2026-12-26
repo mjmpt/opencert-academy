@@ -27,11 +27,11 @@ status: draft
 origin: ai-draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During last quarter's financial close, a data analytics batch job ran four hours behind schedule. Support tickets pointed to high storage write latency and CPU ready spikes on the shared workload cluster. Meanwhile, finance flagged rising storage capacity costs across virtual desktop and cloned database pools.
 
 Before the next quarterly close, the engineering director asks you to produce a VCF performance design. You must eliminate I/O bottlenecks, determine whether to migrate batch clusters to NVMe-based vSAN ESA, evaluate how VCF 9.0 global deduplication impacts write performance versus capacity savings, verify network throughput paths, and define a repeatable benchmarking plan before moving new clusters into production.
+:::
 
 ## What you need to know
 
@@ -99,17 +99,45 @@ When building a VCF performance design for a demanding workload, follow this wor
 6. **Tune compute placement**: Align large VMs to physical NUMA boundaries, populate DIMM channels evenly, and separate bursty batch jobs from interactive tier-1 workloads.
 7. **Benchmark before production cutover**: Run holistic vSAN cluster benchmarking in VCF Operations prior to moving workloads into production, archive baseline screenshots and metrics, and configure proactive latency alerts.
 
-## Common pitfalls
+:::predict The quarter-end batch shows simultaneous CPU ready spikes and vSAN write latency, while cloned database pools consume more capacity. ESA global deduplication is under consideration. What should the architect establish before enabling it as the performance fix?
+Answer: Separate compute contention from storage latency with time-correlated workload and cluster telemetry, then benchmark the proposed ESA configuration against the measured batch profile. Global deduplication is post-processing, so its capacity benefit does not by itself prove it will remove the observed latency or CPU constraint.
+:::
 
+```oca-lab
+{
+  "id": "vcfarch-37-close-window-diagnosis",
+  "type": "branch",
+  "title": "Diagnose the quarter-end batch delay",
+  "start": "correlate",
+  "nodes": {
+    "correlate": {
+      "prompt": "At 22:10 the batch has high CPU ready and elevated vSAN write latency. A deduplication change is proposed. What evidence should be collected before choosing the change?",
+      "choices": [
+        {"label": "Compare only total datastore capacity before and after the proposed setting", "verdict": "avoid", "outcome": "Capacity may improve while the batch bottleneck remains in compute or write processing.", "explain": "The ticket reports two time-correlated performance symptoms. Capacity totals cannot identify whether CPU scheduling, device path, network, or storage processing is driving the delay."},
+        {"label": "Correlate batch timestamps with CPU ready, device and vSAN latency, throughput, and network drops", "verdict": "best", "outcome": "The investigation can distinguish a compute queue from a storage or network constraint.", "explain": "The measurements follow the reported window and competing symptoms. A time-aligned baseline gives the benchmark a workload profile rather than a single headline metric.", "next": "validate"}
+      ]
+    },
+    "validate": {
+      "prompt": "Telemetry shows write latency remains elevated after CPU ready returns to baseline, and capacity pressure is concentrated in cloned database pools. What is the sound next design step?",
+      "choices": [
+        {"label": "Benchmark the candidate ESA and global deduplication design against the same batch pattern, recording latency and capacity results", "verdict": "best", "outcome": "The team can weigh measured capacity savings against batch-window performance.", "explain": "Post-processing deduplication can change the capacity picture, but only a representative benchmark can show whether the candidate meets the batch service target."},
+        {"label": "Enable the setting in production immediately because cloned pools usually contain repeated blocks", "verdict": "avoid", "outcome": "The change is made without evidence that it resolves the measured write path.", "explain": "Repeated data suggests a possible capacity benefit, not a guaranteed latency improvement. The change needs a controlled representative benchmark and a rollback threshold."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Sizing only for average utilization**: A cluster averaging 35% CPU and 500 IOPS can still stall completely during a two-hour end-of-quarter batch spike or a single-host rebuild event.
 - **Expecting inline deduplication behavior on vSAN ESA**: Forgetting that deduplication in ESA is a post processing activity leads to misunderstandings about write-path behavior and unexpected background CPU usage during peak periods.
 - **Pairing fast NVMe drives with undersized networking**: Running an all-NVMe vSAN ESA cluster over congested 10 GbE uplinks turns the network into the primary storage bottleneck and wastes the investment in NVMe hardware.
 - **Ignoring NUMA node boundaries**: Assigning more vCPUs or RAM than a single socket provides forces cross-socket memory fetches and introduces jitter for sensitive database engines.
 - **Enabling deduplication indiscriminately on unique or encrypted data**: Spending background CPU cycles on data that cannot deduplicate wastes resources without reclaiming usable storage.
 - **Skipping pre-production benchmarking**: Moving straight to production without running VCF Operations benchmarking hides cabling errors, firmware bugs, and MTU mismatches until live users report slowdowns.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 For objective `vmware-vcf-arch-3.7`, focus on identifying performance bottlenecks, selecting appropriate VCF 9.0 storage efficiency options, and validating clusters systematically. Expect questions covering:
 
 - Why vSAN ESA only supports NVMe solid-state storage devices for performance and concurrency, while vSAN OSA all-flash support continues.
@@ -117,6 +145,7 @@ For objective `vmware-vcf-arch-3.7`, focus on identifying performance bottleneck
 - Sizing for peak workloads and N+1 failure headroom rather than steady-state averages.
 - Tuning NUMA alignment, memory channel population, NIC offloads, and end-to-end MTU consistency.
 - Using VCF Operations holistic views for benchmarking new clusters prior to moving into production.
+:::
 
 ## Summary
 
