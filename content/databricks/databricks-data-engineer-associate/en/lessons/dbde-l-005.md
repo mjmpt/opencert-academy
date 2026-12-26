@@ -32,8 +32,9 @@ status: draft
 exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## Scenario
+:::brief Scenario
 A logistics company ingests carrier event files with Auto Loader. One carrier adds `dock_code` to its JSON records, while another sends a string where the agreed schema says integer. The pipeline stops during the morning delivery window. The engineer needs to understand the inference location, choose an evolution mode, and restart without discarding unexpected data.
+:::
 
 ## What you need to know
 
@@ -87,20 +88,24 @@ Schema evolution should have an owner. The data producer owns the contract and s
 
 Use the rescued data field as evidence, not as a permanent substitute for schema management. Build a review query that samples rescued values, groups them by source file, and reports unexpected keys to the owner. After the contract is updated, promote fields into typed columns and retain a regression fixture. That gives the next pipeline change a concrete input example. Keep the fixture representative but free of customer secrets or unnecessary personal data.
 
-## Common pitfalls
+:::predict A producer adds a field and the stream stops at the change. A teammate wants to delete the checkpoint. Which information should the operator obtain first?
+Inspect the detected schema, configured evolution behavior and actual error. Decide whether the field is approved for the target. Preserve processing state while resolving the schema change.
+:::
 
+:::warning Common pitfalls
 - **Treating schema inference as type enforcement.** Validate data types and business constraints downstream.
 - **Sharing schema or checkpoint locations.** Isolate state for every independent source workload.
 - **Expecting an additive mode to change existing types.** Handle type changes as a contract event.
 - **Ignoring the expected restart.** Configure job recovery and alert on repeated failures.
 - **Choosing `none` without considering data loss.** New fields can be ignored unless rescue is configured.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify where Auto Loader persists schema and streaming progress.
 - Predict behavior when a new field appears under each evolution mode.
 - Distinguish additive column evolution from a type change.
 - Select a restart and rescue strategy that preserves evidence and controls downstream impact.
+:::
 
 ## Summary
 

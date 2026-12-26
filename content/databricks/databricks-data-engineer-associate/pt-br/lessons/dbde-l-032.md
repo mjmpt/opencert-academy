@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-032
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-3
+lang: pt-br
 title: Restringir linhas e valores com filtros e máscaras
 summary: Revise os controles de segurança do Unity Catalog para o objetivo de governança selecionado.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
+  title: Row filters and column masks
+  checked: '2026-12-13'
+  expect:
+  - row filters and column masks
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply
+  title: Manually apply row filters and column masks
+  checked: '2026-12-13'
+  expect:
+  - Each table can have only one row filter
+  - The SQL UDF is what you apply as the row filter or column mask
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de análise de varejo compartilha uma tabela de clientes com gerentes regionais e analistas de suporte. Os gerentes devem ver as linhas da região que lhes foi atribuída, enquanto o suporte deve ver os IDs dos clientes, mas nunca os endereços de e-mail sem mascaramento. O proprietário da tabela precisa aplicar essas regras durante as consultas e decidir se controles no nível da tabela ou uma política centralizada são apropriados.
+:::
 
 ## O que você precisa saber
 
@@ -73,22 +97,26 @@ Registre os resultados esperados no chamado de alteração sem copiar dados de c
 
 Durante um incidente, identifique se o sintoma é uma falha de autorização, um filtro que retorna menos linhas ou uma máscara que altera um valor. Inspecione as concessões e as definições dos filtros e máscaras associados. Para ABAC, inspecione as políticas efetivas e as atribuições de tags. Um relato de “dados ausentes” pode ser o resultado esperado da segurança em nível de linha; não remova um filtro até que o proprietário dos dados confirme que o escopo do usuário deve mudar.
 
-## Erros comuns
+:::predict Um analista tem `SELECT` em `retail.gold.customer_orders`, mas vê apenas linhas `US` e valores de e-mail `REDACTED`. O filtro de linhas retorna falso para outras regiões, e a máscara de coluna se aplica a usuários de suporte. Isso comprova falha na concessão da tabela?
+Não. A concessão permite a consulta, enquanto o filtro de linhas e a máscara restringem os resultados durante a consulta. Confirme a identidade e a associação do analista a grupos, inspecione as funções vinculadas e seus tipos e compare linhas e valores esperados com a política aprovada. Não remova os controles sem aprovação do responsável pelos dados.
+:::
 
+:::warning Erros comuns
 - **Presumir que filtros concedem acesso de leitura.** Conceda os privilégios básicos `USE` e `SELECT` separadamente.
 - **Aplicar repetidamente o mesmo controle no nível da tabela sem um processo de cobertura.** Escolha ABAC quando tags e regras compartilhadas forem o modelo adequado.
 - **Ignorar os tipos das funções.** Verifique os tipos dos parâmetros e o tipo de retorno da máscara em relação ao esquema de destino.
 - **Testar apenas como proprietário da tabela.** Os resultados do proprietário podem não representar a experiência do usuário restrito.
 - **Tratar colunas ocultas como dados protegidos.** Verifique todos os caminhos de consulta compatíveis e restrinja o acesso direto aos arquivos.
 - **Interpretar menos linhas como um defeito no pipeline.** Primeiro verifique o filtro efetivo e o contexto de identidade do usuário.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique como um filtro de linha exclui linhas e como uma máscara transforma valores.
 - Reconheça que ambos os mecanismos acrescentam restrições às concessões de acesso ao objeto.
 - Escolha controles no nível da tabela para objetos específicos e ABAC para regras reutilizáveis orientadas por tags.
 - Identifique o requisito de proprietário ou `MANAGE` para alterações no nível da tabela.
 - Valide argumentos de UDF, tipos de saída, comportamento de identidade e caminhos de acesso compatíveis.
+:::
 
 ## Resumo
 

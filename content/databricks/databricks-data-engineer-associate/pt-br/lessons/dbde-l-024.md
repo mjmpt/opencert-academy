@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-024
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-4
+lang: pt-br
 title: Validar e implantar bundles com a Databricks CLI
 summary: Validar e implantar bundles com a Databricks CLI.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/gcp/en/dev-tools/cli/bundle-commands
+  title: bundle command group
+  checked: '2026-12-13'
+  expect:
+  - databricks bundle validate
+  - Deploy a bundle to the remote workspace
+- url: https://docs.databricks.com/aws/en/dev-tools/ci-cd/flows
+  title: CI/CD workflows on Databricks
+  checked: '2026-12-13'
+  expect:
+  - Validate notebook and workflow functionality with tools, such as Databricks CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O pipeline de lançamento de uma empresa de logística implanta um bundle que define um job de ingestão de remessas e um pipeline de monitoramento. Um merge recente passou pela análise sintática de YAML, mas falhou durante a implantação porque um campo de recurso estava escrito incorretamente. O pipeline também selecionou o workspace de desenvolvimento quando o operador de lançamento esperava o de staging. O engenheiro de plataforma precisa estabelecer uma sequência repetível da Databricks CLI que detecte problemas de configuração antecipadamente, torne visível a seleção do destino e registre um resultado de implantação controlado.
+:::
 
 ## O que você precisa saber
 
@@ -64,22 +88,26 @@ Se o bundle definir vários destinos, valide e implante com o mesmo destino expl
 | `databricks bundle run -t staging shipment_ingest` | Executar um recurso declarado | Que outro destino foi implantado ou testado |
 | Revisar a saída do comando | Confirmar o destino e investigar avisos | Que as credenciais ou permissões sejam apropriadas por si só |
 
-## Armadilhas comuns
+:::predict O chamado de lançamento indica `staging`, mas `databricks bundle validate -t staging` informa um host de workspace que pertence ao ambiente de desenvolvimento e alerta sobre uma propriedade de recurso desconhecida. Ainda não houve implantação. O que o operador deve fazer antes de continuar?
+Pare antes da implantação. Compare o host efetivo e a identidade autenticada com o chamado, verifique a propriedade desconhecida no esquema compatível e corrija o bundle ou a configuração do destino. Valide novamente o mesmo destino explícito e a mesma revisão de origem. O comando terminar sem erro não comprova que o workspace ou os recursos estão corretos.
+:::
 
+:::warning Armadilhas comuns
 - **Validar sem especificar o destino no CI.** Indique explicitamente o destino para que um padrão configurado não altere o destino silenciosamente.
 - **Tratar a validação como um teste de integração.** Execute separadamente as verificações necessárias do job ou pipeline e examine os resultados.
 - **Ignorar avisos do esquema.** Verifique se uma propriedade é compatível e corrija erros de digitação antes da implantação.
 - **Implantar após uma validação malsucedida.** Configure a etapa de validação para bloquear a implantação.
 - **Validar uma revisão e implantar outra.** Vincule as duas etapas ao mesmo commit revisado e execute novamente as verificações após alterações.
 - **Imprimir valores confidenciais de comandos nos logs.** Use o tratamento seguro de credenciais e mantenha informações secretas fora da saída dos comandos.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Diferencie os comandos de validação, implantação e execução pelos seus efeitos.
 - Use os comandos de bundle da Databricks CLI com um destino explícito na automação.
 - Interprete a saída e os avisos da validação como sinais de configuração.
 - Identifique quais verificações devem ocorrer fora da validação do bundle, incluindo verificações em tempo de execução e de dados.
 - Crie uma sequência de lançamento que bloqueie a implantação quando a validação falhar.
+:::
 
 ## Resumo
 

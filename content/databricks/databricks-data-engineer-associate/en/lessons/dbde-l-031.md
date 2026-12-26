@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network has 40 Unity Catalog tables containing patient operations data. Its audit found that analysts can query one new schema because a broad catalog grant was added months earlier. The platform team needs to explain who can grant access, how privileges flow to new tables, and how to remove an unintended grant without disturbing unrelated access.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,72 @@ Keep the change record specific: ticket number, principal, object scope, old gra
 
 A successful `SHOW GRANTS` output is not always a complete answer for the caller. Visibility depends on permissions, and `INFORMATION_SCHEMA` behavior for users with `MANAGE` has documented limitations. Use the supported SQL command or Catalog Explorer with an appropriate audit identity when the task is to inspect all grants. Never broaden access merely to make an inspection query work.
 
-## Common pitfalls
+:::predict A user can query `clinical.curated` but cannot read tables created there after a group grant. `SHOW GRANTS` confirms `USE SCHEMA` and `SELECT ON SCHEMA` for `analyst-readers`; a restricted schema remains inaccessible. What should be checked next?
+Verify that the user is an effective member of `analyst-readers` and test a newly created table with a representative member. Then inspect direct grants, parent grants, and ownership if access still differs. The restricted schema is a useful negative control. Do not broaden catalog privileges merely to make the grant inspection easier.
+:::
 
+```oca-lab
+{
+  "id": "dbde-031-schema-grant-branch",
+  "type": "branch",
+  "title": "Verify inherited schema access",
+  "start": "grant",
+  "nodes": {
+    "grant": {
+      "prompt": "`analyst-readers` has `USE SCHEMA` and `SELECT ON SCHEMA` on `clinical.curated`, but a member reports no access to a recently created table. What evidence should be checked first?",
+      "choices": [
+        {
+          "label": "Grant the group `SELECT ON CATALOG` so it can reach every table more easily.",
+          "verdict": "avoid",
+          "outcome": "Access expands beyond the requested schema",
+          "explain": "The reported issue is limited to a new table in one schema. A catalog-wide grant is broader than needed and does not diagnose membership or object-specific access."
+        },
+        {
+          "label": "Verify effective group membership and test the new table with a representative member, then inspect direct and parent grants if needed.",
+          "verdict": "best",
+          "outcome": "The test checks inherited access at the affected object",
+          "explain": "Existing schema grants should be evaluated with the user's effective identity and the new table. A restricted schema can serve as a negative control.",
+          "next": "control"
+        }
+      ]
+    },
+    "control": {
+      "prompt": "The same member can read the new table but cannot read a restricted schema. What should the change record and next action be?",
+      "choices": [
+        {
+          "label": "Record the principal, schema scope, grants, approver, and test result; leave the restricted schema unchanged.",
+          "verdict": "best",
+          "outcome": "The requested access is verified without broadening the boundary",
+          "explain": "The negative control confirms that the grant did not unintentionally cross into the restricted schema. Preserve the evidence and avoid unrelated privilege changes."
+        },
+        {
+          "label": "Add a direct grant on the restricted schema so both tests have the same result.",
+          "verdict": "avoid",
+          "outcome": "The negative control becomes an unauthorized access expansion",
+          "explain": "Different results are expected when schema boundaries differ. Do not change the restricted schema without a separate approved request."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating `USE CATALOG` as read permission.** It enables use of the container. Grant the object privilege separately.
 - **Assuming a grant on a metastore flows to tables.** Most metastore privileges are scoped operations. Check the exception list.
 - **Revoking only the visible table grant.** A parent or group grant may still provide access. Trace all paths.
 - **Treating `MANAGE` as `SELECT`.** It administers permissions; it does not automatically grant data access.
 - **Expecting ownership to inherit.** Owners can manage child objects but do not become child owners.
 - **Using `ALL PRIVILEGES` for convenience.** Grant the specific operations required and review special privilege boundaries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace catalog and schema privileges down to existing and future child objects.
 - Distinguish usage privileges from data privileges such as `SELECT`.
 - Identify who may grant or revoke privileges on a securable.
 - Explain why a successful revoke may leave another access path intact.
 - Distinguish ordinary grants from a DENY policy and recognize its Beta status.
+:::
 
 ## Summary
 

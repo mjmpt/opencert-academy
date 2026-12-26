@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-013
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-4
+lang: pt-br
 title: Remova registros duplicados e agregue na granularidade correta
 summary: Remova registros duplicados e agregue na granularidade correta.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicates
+  title: DataFrame dropDuplicates reference
+  checked: '2026-12-13'
+  expect:
+  - List of columns to use for duplicate comparison
+- url: https://docs.databricks.com/aws/en/structured-streaming/deduplication
+  title: Deduplicate streaming records
+  checked: '2026-12-13'
+  expect:
+  - Drop exact duplicate records
+  - The operator doesn’t evict state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um distribuidor regional de alimentos recebe eventos repetidos de ponto de venda após os terminais das lojas se reconectarem. O setor financeiro também precisa de totais diários por loja e produto, enquanto os auditores exigem uma explicação reproduzível de como as novas tentativas foram tratadas. O engenheiro de dados precisa definir a identidade do evento antes da agregação, preservar vendas repetidas legítimas e explicitar a granularidade da saída.
+:::
 
 ## O que você precisa saber
 
@@ -60,22 +84,72 @@ A primeira operação expressa a identidade da nova tentativa. Em seguida, a agr
 
 Para um fluxo, defina explicitamente o tempo do evento e a marca d'água. Se as duplicatas exatas incluírem o carimbo de data e hora do evento, `dropDuplicates(["store_id", "transaction_id", "event_time"])` poderá usar esse carimbo na chave com uma marca d'água. Se a chave de duplicação pretendida excluir o tempo do evento, use o operador documentado para deduplicação dentro do período da marca d'água e valide seu comportamento em relação aos atrasos no runtime selecionado. Um lote que seja reproduzido também deve ser idempotente na fronteira de saída, para que sua execução repetida não conte novamente dados já publicados.
 
-## Armadilhas comuns
+:::predict Um distribuidor recebe duas cópias idênticas do mesmo pedido de compra e uma revisão posterior com nova quantidade. O que uma contagem de linhas distintas não detecta?
+Ela pode remover a duplicata exata e ainda manter as duas versões. Defina a chave do pedido e da linha, a sequência de revisão oficial e uma regra para empates. Selecione a versão aplicável antes de somar as quantidades.
+:::
 
+```oca-lab
+{
+  "id": "dbde-013-review",
+  "type": "branch",
+  "title": "Reconcilie um pedido de compra revisado",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A revisão mais antiga chegou por último. Qual campo deve determinar o pedido atual?",
+      "choices": [
+        {
+          "label": "Use a sequência de revisão verificada pelo produtor.",
+          "verdict": "best",
+          "outcome": "A correção continua sendo a versão atual apesar do atraso na entrega.",
+          "explain": "O horário de chegada pode divergir da ordem de negócio.",
+          "next": "second"
+        },
+        {
+          "label": "Mantenha o último arquivo recebido.",
+          "verdict": "avoid",
+          "outcome": "A quantidade antiga substitui a correção.",
+          "explain": "Atrasos no transporte podem inverter a ordem de entrega."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Duas linhas têm o mesmo número de revisão, mas quantidades diferentes. Qual total pode ser defendido?",
+      "choices": [
+        {
+          "label": "Use automaticamente a quantidade maior.",
+          "verdict": "avoid",
+          "outcome": "O total inclui uma escolha sem respaldo.",
+          "explain": "A quantidade não indica a revisão."
+        },
+        {
+          "label": "Retenha a linha em conflito para reconciliação com a origem.",
+          "verdict": "best",
+          "outcome": "O conflito fica visível antes da agregação.",
+          "explain": "A regra de revisão não determina um vencedor nesse empate."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar um ID de transação como globalmente único.** Confirme se a fonte o delimita por locatário ou loja antes de remover duplicatas.
 - **Agrupar correções com novas tentativas.** Compare as versões da carga útil e use uma regra de atualização ordenada quando os eventos puderem mudar.
 - **Adicionar casualmente um campo descritivo à lista de agrupamento.** Verifique se cada coluna de agrupamento pertence à granularidade de relatório solicitada.
 - **Usar count quando a métrica representa clientes únicos.** Escolha a medida que corresponde à definição de negócio.
 - **Ignorar chaves nulas.** Encaminhe os registros sem identidade por uma política explícita de isolamento ou correção.
 - **Presumir que a marca d'água preserva todos os eventos atrasados.** Defina a tolerância a atrasos e reconcilie os eventos que ficarem fora dela.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Definir uma chave de remoção de duplicatas com base no contrato da fonte.
 - Diferenciar novas tentativas duplicadas de registros alterados que exigem tratamento de correção.
 - Inferir a granularidade da saída a partir das colunas de agrupamento da agregação.
 - Diferenciar a remoção de duplicatas em lote da remoção de duplicatas com estado em fluxo e marcas d'água.
 - Validar que a remoção de duplicatas não elimina eventos legítimos nem infla os totais.
+:::
 
 ## Resumo
 

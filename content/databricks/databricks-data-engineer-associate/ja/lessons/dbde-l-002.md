@@ -1,14 +1,37 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-002
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-plat-2
+lang: ja
 title: Databricks コンピュートをジョブの特性に合わせる
 summary: ワークロード、制御要件、起動パターン、コストの挙動に基づいてコンピュートを選択します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/en/compute/index.html
+  title: Compute
+  checked: '2026-12-13'
+  expect:
+  - serverless compute for on-demand scaling
+- url: https://docs.databricks.com/en/compute/serverless/index.html
+  title: Connect to serverless compute
+  checked: '2026-12-13'
+  expect:
+  - Connect notebooks, jobs, and Lakeflow pipelines to serverless compute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、1つのワークスペースで3つのワークロードを実行しています。アナリストは日中に短いSQLの質問を随時実行し、本番ジョブは毎晩、固定されたバッチを処理します。また、エンジニアは依存関係の問題を調査するため、ときおりカスタムライブラリを必要とします。プラットフォームチームはアイドル状態のコンピュート料金を把握しており、本番データに対する制御を弱めずに、各ワークロードに適切なリソースを割り当てたいと考えています。
+:::
 
 ## 知っておくべきこと
 
@@ -58,32 +81,82 @@ SQLウェアハウスは、SQLステートメント、ダッシュボード、�
 実用的な意思決定記録は簡潔にまとめられます。
 
 ```text
-Workload: nightly customer summary
-Interface: Lakeflow Job, Python and SQL tasks
-Demand: once daily, fixed completion window
-Dependencies: approved Python package, private source endpoint
-Candidate: classic job compute if required settings are unsupported on serverless
-Validation: test with representative volume, compare startup and task duration
-Cost check: inspect total run usage and termination after completion
+ワークロード: 夜間に作成する顧客別の集計
+実行方法: Lakeflow Job で Python と SQL のタスクを実行
+実行要件: 一日一回、所定の時間内に完了
+依存関係: 承認済みの Python パッケージ、非公開の入力元エンドポイント
+候補: サーバーレスで必要な設定を使えない場合は従来型のジョブ用コンピュート
+検証: 代表的なデータ量で起動時間とタスクの所要時間を比較
+費用の確認: 実行全体の使用量と完了後の停止を確認
 ```
 
 この記録は、クラシックが常に優れていると主張するものではありません。依存関係とネットワークがサーバーレスで動作し、ジョブがサービス目標を満たすなら、サーバーレスによってインフラストラクチャ管理の負担を減らせる可能性があります。一方、必要な機能がなければ、運用リスクがセットアップ作業の削減を上回ります。依存関係やプラットフォームのサポート状況が変わったときは、判断を見直してください。
 
-## よくある落とし穴
+:::predict 夜間サマリーの計算に 12 分かかり、対話型処理のピーク時にはキャパシティの確保に 20 分待ちます。サイズを変更する前に、運用担当者は何を測定すべきですか？
+比較可能な実行で、起動時間、キュー待ち時間、タスク実行時間を分けて測定します。専用ジョブ実行や別のスケジュールで、レポートを遅らせずに待ち時間を解消できるか確認します。
+:::
 
+```oca-lab
+{
+  "id": "dbde-002-review",
+  "type": "branch",
+  "title": "コンピュート構成を比較する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ジョブは毎晩 1 回実行されます。常時稼働のテスト用リソースは日中の大半をアイドル状態で過ごします。比較にどのコストを含めるべきですか？",
+      "choices": [
+        {
+          "label": "サマリー 1 件の完了あたりの起動時間、稼働時間、アイドル時間を含めます。",
+          "verdict": "best",
+          "outcome": "この見積もりには未使用のキャパシティが含まれています。",
+          "explain": "夜間のワークロードには実行間の長い空き時間があります。",
+          "next": "second"
+        },
+        {
+          "label": "最も速いタスクの時間だけを数える。",
+          "verdict": "avoid",
+          "outcome": "この見積もりでは、リソース時間の大半が除外されています。",
+          "explain": "短いタスクだけでは請求期間全体を表せません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "より安価な試行では朝の期限に間に合いません。チームは何を試すべきですか？",
+      "choices": [
+        {
+          "label": "最安の実行をすぐに承認する。",
+          "verdict": "avoid",
+          "outcome": "サマリーの到着が遅すぎます。",
+          "explain": "予定サービスの適格性はコストだけでは判断できません。"
+        },
+        {
+          "label": "承認済みの入力可能時間内に開始時刻を移し、再測定します。",
+          "verdict": "best",
+          "outcome": "この試行ではコストと提供時刻を照合できます。",
+          "explain": "スケジュールは入力データの準備完了時刻に合わせる必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **チームの慣習で選ぶ。** インターフェイスとワークロードのパターンに合ったコンピュートを選びます。
 - **サーバーレスには制約がないと思い込む。** 対象のワークロードについて、サポートされる機能、ネットワーク、ポリシーを確認します。
 - **常時稼働の本番処理に汎用コンピュートを使う。** 適切な場合は、制御されたジョブのライフサイクルを優先します。
 - **クエリ履歴を確認する前にサイズを大きくする。** 時間が実行、キュー待ち、起動、再試行のどこで費やされているかを特定します。
 - **ウェアハウスへのアクセスをテーブルへのアクセスと同一視する。** Unity Catalogの権限を別途確認します。
 - **アイドル時間を無視する。** リソースのライフサイクル全体と終了の挙動を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ワークロードの特性に基づいて、サーバーレス、クラシック、SQLウェアハウスの各コンピュートを選択する。
 - 構成の柔軟性と管理上のトレードオフを認識する。
 - 起動、同時実行性、使用率、アイドル時間を、それぞれ異なるパフォーマンスまたはコストの指標として識別する。
 - ワークロードを移行する前に、機能とポリシーの互換性を確認する。
+:::
 
 ## まとめ
 

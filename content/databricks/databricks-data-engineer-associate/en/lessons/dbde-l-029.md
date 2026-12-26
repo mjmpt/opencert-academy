@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services team reports that its overnight reconciliation job has failed three times. On Monday, the cluster remained in a starting state; on Tuesday, a newly added Python package failed to install; on Wednesday, executors disappeared during a wide aggregation. The operations lead needs the data engineer to separate a provisioning problem from an environment problem and an execution-time memory problem before changing compute or retrying production work.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,25 @@ next_action: validate skew mitigation on a sampled nonproduction run
 
 The team reruns a representative, approved sample, compares task distribution and memory metrics, and then schedules a controlled production retry. If evidence instead points to a driver problem, the team inspects driver logs and usage rather than scaling workers. Every change is tied to one diagnosed cause so that the next incident has a useful baseline.
 
-## Common pitfalls
+:::predict Three job runs failed differently: Monday stopped during node acquisition before tasks launched; Tuesday's Libraries tab shows a package installation error; Wednesday started, then repeated shuffle-stage task failures with one key range concentrated. Which response should be applied to all three failures?
+Do not apply one shared repair. Investigate Monday as compute provisioning, Tuesday as dependency or repository installation, and Wednesday as workload execution, using each run's event, library, task, and executor evidence. Test the suspected fix on an approved staging or sampled run. Keep each run ID and diagnosis distinct so a worker resize does not mask a package or skew issue.
+:::
 
+:::warning Common pitfalls
 - **Treating every cluster error as an application error.** Establish whether compute reached a running state before examining Spark task behavior.
 - **Blindly restarting failed compute.** Capture event logs and installer output before the evidence is replaced.
 - **Increasing all node sizes immediately.** Confirm memory pressure and identify whether the driver or executors are affected.
 - **Ignoring repository and network access for libraries.** Test from the compute network, not only from a developer workstation.
 - **Reading only the final generic exception.** Drill into failed stages, tasks, and executor logs to find the original failure.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify a failure by whether it occurs during startup, environment setup, or task execution.
 - Match startup failures to event logs and infrastructure connectivity checks.
 - Use library installation details to investigate package and repository problems.
 - Correlate executor loss with failed tasks, logs, event events, and workload shape.
 - Distinguish driver pressure from executor memory pressure before choosing a remediation.
+:::
 
 ## Summary
 

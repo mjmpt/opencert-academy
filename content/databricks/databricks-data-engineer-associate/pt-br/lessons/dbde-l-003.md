@@ -1,15 +1,37 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-003
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-1
+lang: pt-br
 title: Ingerir arquivos em alteração sem reproduzir cegamente a origem
-summary: Escolha entre Auto Loader e COPY INTO para ingestão incremental de arquivos na nuvem, com pontos de verificação e
-  controles de esquema.
+summary: Escolha entre Auto Loader e COPY INTO para ingestão incremental de arquivos na nuvem, com pontos de verificação e controles de esquema.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/index.html
+  title: What is Auto Loader?
+  checked: '2026-12-13'
+  expect:
+  - What is Auto Loader?
+- url: https://docs.databricks.com/en/ingestion/cloud-object-storage/copy-into/index.html
+  title: Get started using COPY INTO to load data
+  checked: '2026-12-13'
+  expect:
+  - COPY INTO
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de logística recebe arquivos de entrega de transportadoras no armazenamento de objetos na nuvem ao longo do dia. O notebook atual lista o diretório inteiro e recarrega todos os arquivos a cada execução, criando registros duplicados e longos tempos de execução. O operador precisa selecionar um padrão de ingestão incremental, preservar o estado de reinicialização e decidir como tratar novas colunas antes de os dados entrarem em uma tabela Bronze governada.
+:::
 
 ## O que você precisa saber
 
@@ -82,21 +104,25 @@ FORMAT_OPTIONS ('multiLine' = 'false');
 
 O operador deve confirmar se a plataforma aceita as opções de formato escolhidas para os dados específicos e se a estrutura de colunas da tabela corresponde aos registros recebidos. Teste a execução repetida e um arquivo adicional para que a equipe entenda como o histórico de carregamento se comporta. Se um parceiro reenviar um arquivo corrigido com um novo nome, o trabalho poderá ingeri-lo como um arquivo novo. Essa política de correção pertence ao modelo de dados downstream, não a uma suposição sobre o rastreamento de arquivos.
 
-## Erros comuns
+:::predict A origem publica um arquivo corrigido com o nome antigo. Os registros de ontem já chegaram ao destino. O que um plano de recuperação precisa identificar antes de redefinir o estado da ingestão?
+Identifique a entrega corrigida, as chaves de negócio afetadas e as gravações anteriores. Decida como as linhas corrigidas substituirão as versões anteriores. Reprocessar um diretório pode repetir histórico sem relação com a correção.
+:::
 
+:::warning Erros comuns
 - **Reler todo o caminho de origem a cada execução.** Use um mecanismo incremental com estado de progresso durável.
 - **Reutilizar ou excluir um ponto de verificação sem cuidado.** Trate os locais do ponto de verificação e do esquema como estado do pipeline, com responsabilidade definida.
 - **Supor que a idempotência de arquivos equivale à deduplicação de eventos comerciais.** Arquivos diferentes podem conter o mesmo evento lógico.
 - **Permitir mudanças de esquema sem uma resposta definida.** Configure o comportamento de evolução e valide as mudanças de tipo.
 - **Escolher notificações sem assumir a responsabilidade pelos pré-requisitos da nuvem.** Verifique permissões, configuração e responsabilidades de manutenção.
 - **Supor que uma ingestão bem-sucedida significa dados válidos.** Monitore contagens, registros malformados, atualização dos dados e verificações de qualidade downstream.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Selecione Auto Loader ou `COPY INTO` com base no padrão de chegada e na interface do pipeline.
 - Explique como os pontos de verificação ou o rastreamento de carregamento dão suporte ao processamento incremental.
 - Identifique a inferência e a evolução do esquema como escolhas explícitas de configuração.
 - Diferencie o rastreamento no nível do arquivo da deduplicação no nível comercial.
+:::
 
 ## Resumo
 

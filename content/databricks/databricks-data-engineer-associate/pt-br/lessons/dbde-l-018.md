@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-018
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-2
+lang: pt-br
 title: Crie um grafo de tarefas com base nas dependências da carga de trabalho
 summary: Selecione tipos comuns de tarefas do Lakeflow Jobs e conecte-os em um grafo acíclico direcionado legível.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/gcp/en/jobs
+  title: Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - tasks in a job and their dependencies form a directed acyclic graph
+- url: https://docs.databricks.com/gcp/en/jobs/configure-task
+  title: Configure and edit tasks in Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - Types of tasks
+  - The task graph appears
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma concessionária regional precisa gerar um relatório matinal de interrupções com base em eventos de medidores, uma tabela de referência e uma agregação SQL. O analista colocou todo o trabalho em um único notebook, o que oculta qual etapa falhou e obriga tarefas sem relação entre si a serem executadas juntas. A equipe está dividindo o fluxo de trabalho em tipos de tarefas e dependências para que a preparação independente possa ser executada em paralelo, enquanto o relatório aguarda todas as entradas necessárias.
+:::
 
 ## O que você precisa saber
 
@@ -63,22 +87,72 @@ Para facilitar a manutenção, dê nomes às tarefas com base na ação e no dom
 | Executar trabalho repetido para cada item | For each com tarefa aninhada | Posicionar após a tarefa que fornece a coleção de entrada |
 | Invocar um fluxo de trabalho gerenciado separadamente | Run Job | Depender dos pré-requisitos do fluxo de trabalho pai |
 
-## Armadilhas comuns
+:::predict Um relatório matinal junta leituras de medidores com um fluxo de interrupções. As duas tarefas de origem são executadas independentemente. O que precisa ser verdadeiro antes de iniciar a junção?
+Exija que as duas tarefas terminem para o mesmo período de relatório e verifique as entradas publicadas. Uma execução anterior bem-sucedida de uma tarefa não comprova que a entrada de hoje está pronta.
+:::
 
+```oca-lab
+{
+  "id": "dbde-018-review",
+  "type": "branch",
+  "title": "Crie uma dependência do relatório",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O fluxo de interrupções está pronto. A tarefa de medidores de hoje falhou. Como a junção deve prosseguir?",
+      "choices": [
+        {
+          "label": "Use as leituras de ontem sem avisar.",
+          "verdict": "avoid",
+          "outcome": "O relatório mistura datas de referência.",
+          "explain": "O dia anterior não comprova o estado dos medidores de hoje."
+        },
+        {
+          "label": "Retenha a junção e avise o responsável pelos medidores.",
+          "verdict": "best",
+          "outcome": "O relatório incompleto não é publicado.",
+          "explain": "As duas entradas são obrigatórias para o mesmo período.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A nova tentativa da tarefa de medidores funciona. Que evidência libera a junção?",
+      "choices": [
+        {
+          "label": "Verifique as versões das entradas com data e os registros de execução bem-sucedida.",
+          "verdict": "best",
+          "outcome": "A junção pode usar um par consistente de entradas.",
+          "explain": "Um período correspondente evita dependências desatualizadas."
+        },
+        {
+          "label": "Inicie assim que passar o horário agendado.",
+          "verdict": "avoid",
+          "outcome": "As versões selecionadas continuam incertas.",
+          "explain": "Apenas o sinal do relógio não comprova que as entradas estão prontas."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Tratar o layout do grafo como ordem de execução. Adicione arestas de dependência; a posição do nó, por si só, não estabelece um pré-requisito.
 - Serializar tarefas independentes. Conecte apenas dependências reais para que o trabalho independente possa ser executado simultaneamente.
 - Esquecer um produtor de entrada em um ponto de convergência. Adicione todos os pré-requisitos antes de iniciar o consumidor.
 - Escolher um tipo de tarefa por hábito, em vez de considerar o artefato e o tempo de execução. Associe notebooks, SQL, scripts, pipelines e código empacotado aos tipos de tarefa compatíveis.
 - Presumir que uma dependência sempre exige sucesso. Examine a condição Run if, especialmente para manipuladores de falhas.
 - Tratar o sucesso de uma tarefa intermediária como sucesso do job. Examine a execução completa e suas tarefas folha.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identificar tipos comuns de tarefas do Lakeflow Jobs e o trabalho que cada um executa.
 - Interpretar um grafo de tarefas como um DAG de pré-requisitos e trabalho dependente.
 - Determinar quais tarefas podem ser executadas em paralelo e onde é necessária uma convergência.
 - Selecionar dependências que garantam a conclusão dos produtores de dados antes dos consumidores.
 - Diferenciar arestas do grafo de condições de resultado como Run if.
+:::
 
 ## Resumo
 

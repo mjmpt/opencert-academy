@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-017
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-1
+lang: ko
 title: Lakeflow Jobs에서 재시도, 분기 및 루프 조정
 summary: 재시도와 비즈니스 제어 흐름을 혼동하지 않고, 일시적인 오류를 처리하고 작업 값을 기준으로 작업 경로를 지정합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/control-flow
+  title: Control the flow of tasks within Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - Retries specify how many times a particular task should be re-run
+  - Run if conditional tasks
+- url: https://docs.databricks.com/gcp/en/jobs/tasks/if-else
+  title: Add branching logic to a job with the If/else task
+  checked: '2026-12-13'
+  expect:
+  - Use the If/else condition task to add boolean conditional logic to task graphs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 식품 유통업체가 매일 아침 여러 물류 거점에서 파일을 받습니다. 일시적인 웨어하우스 API 시간 초과로 수집이 중단되는 경우가 있으며, 검증 작업은 일일 배치가 게시하기에 충분히 완전한지 판단합니다. 운영팀은 일시적인 오류는 재시도하고, 유효하지 않은 배치는 격리 프로세스로 보내며, 각 물류 거점에 동일한 변환 로직을 적용하려고 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,22 +87,26 @@ discover_depots
 | Run if 종속성 | 업스트림 작업 결과 | 정리 또는 실패 처리 실행 | 상위 작업이 하나라도 실패하면 알림 |
 | For each 작업 | 매개 변수 컬렉션 | 하나의 중첩 작업 반복 | 각 물류 거점 코드 처리 |
 
-## 일반적인 실수
+:::predict 다른 지점에서 결과를 쓴 후 한 물류 거점 작업이 실패했습니다. 운영자는 전체 루프를 안전하게 반복할 수 있습니까?
+먼저 쓰기 경계와 완료된 거점 키를 확인합니다. 종속성이 허용하면 실패한 단위만 재시도하거나, 완료된 단위를 인식하는 반복 안전 쓰기를 사용합니다. 게시 전에 모든 필수 거점을 조정합니다.
+:::
 
+:::warning 일반적인 실수
 - 분류 없이 모든 실패를 재시도합니다. 해결될 가능성이 있는 실패에만 재시도를 제한하고 지속적인 실패에는 알림을 설정하세요.
 - 재시도 설정이 기본적으로 활성화되어 있다고 가정합니다. 작업 정책을 확인하고 명시적으로 구성하세요.
 - 중복 부수 효과를 무시합니다. 작업이 처음부터 다시 시작되어도 안전하도록 쓰기를 설계하세요.
 - If/else 작업으로 작업 성공 여부를 확인합니다. 작업 결과를 기준으로 판단할 때는 Run if 종속성을 사용하세요.
 - 잘못된 표현 방식으로 작업 값을 비교합니다. 실행 세부 정보에서 값과 표현식 평가를 확인하세요.
 - 공유 대상에 입력을 동시에 쓰도록 반복합니다. 출력을 파티션으로 나누거나 동시성과 순서를 명확히 제어하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 제한된 재시도가 일시적인 오류에 도움이 되는 경우를 판단하고, 재시도가 작업을 멱등성 있게 만들지는 않는다는 점을 파악합니다.
 - 값 기반 If/else 조건과 결과 기반 Run if 종속성을 구분합니다.
 - 작업 값이나 작업 매개 변수를 사용해 분기 경로를 지정합니다.
 - 중첩 작업에 서로 다른 매개 변수를 적용해 반복 작업을 수행하도록 For each를 사용합니다.
 - 필요한 작업이 완료된 후 검증 및 복구 작업이 실행되도록 종속성을 추적합니다.
+:::
 
 ## 요약
 

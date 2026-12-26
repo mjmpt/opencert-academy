@@ -1,14 +1,45 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-020
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-4
+lang: ko
 title: 시간 및 데이터 신호로 종속 작업 조정
 summary: 파이프라인 단계가 업스트림 준비 상태에 종속될 때, 시계 기반 오케스트레이션과 데이터 기반 시작 중에서 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/triggers
+  title: Automate jobs with schedules and triggers (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - On the update of source tables
+  - On a time-based schedule
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when all tables being monitored by the trigger are updated
+  - when new data is ready
+- url: https://docs.databricks.com/aws/en/jobs/file-arrival-triggers
+  title: Trigger jobs when new files arrive (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - useful when a scheduled job's efficiency is compromised by irregular new data arrivals
+  - Wait after last change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 분석 팀은 일일 품질 대시보드를 위해 세 개의 업스트림 피드를 사용합니다. 진료 기록, 의료진 배정, 시설 상태입니다. 각 피드에는 자체 전달 일정이 있으며, 대시보드가 두 개의 소스만 도착한 후 새로 고쳐진 적이 있습니다. 운영 책임자는 최신성과 일관된 보고 스냅샷 사이의 균형을 맞추는 종속성 전략이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -50,22 +81,26 @@ summary: 파이프라인 단계가 업스트림 준비 상태에 종속될 때, 
 
 트리거를 활성화하기 전에 작업의 **Schedules & Triggers** 설정을 열어 모니터링 대상 객체 이름, 트리거 조건, 최소 간격, 변경 후 대기 값을 확인하세요. 고급 설정에서 작업 동시성 및 대기열 동작을 확인하세요. 제어된 워크스페이스에서 소스 지연을 시뮬레이션하고 출력이 너무 일찍 게시되지 않는지 확인하세요. 시뮬레이션 후 실행 기록을 검토하고 실행의 소스 워터마크, 결정, 출력 버전을 운영 로그에 저장하세요.
 
-## 흔히 발생하는 문제
+:::predict 세 개 업스트림 피드가 서로 다른 갱신 일정을 따릅니다. 가장 느린 피드가 기한을 놓쳤지만 다른 두 피드는 완료되었습니다. 오케스트레이터는 무엇을 보고해야 합니까?
+누락된 피드, 보고 날짜, 마지막으로 확인된 상태를 명시합니다. 종속 보고서는 보류하고 담당자에게 알립니다. 늦은 피드가 도착하면 세 입력 버전을 모두 다시 확인합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - 예약된 시작이 업스트림 완료를 의미한다고 가정합니다. 작업에서 소스 워터마크 또는 완료 상태를 검증하세요.
 - 모니터링 대상 입력의 업데이트 주기가 다를 때 모든 테이블 동작을 사용합니다. 데이터 제품에 별도 워크플로가 필요한지 다시 검토하세요.
 - 동일 주기의 스냅샷이 필요한 보고서에 임의 테이블 동작을 사용합니다. 공유 배치 식별자를 검증하거나 준비 상태 로직을 사용하세요.
 - 변경이 없는 테이블을 데이터 누락으로 간주합니다. 업데이트 이벤트를 요구하기 전에 해당 입력에 변경이 없는 상태가 유효한지 확인하세요.
 - 멱등성 없이 백업 일정을 추가합니다. 두 트리거 경로 모두 같은 배치를 안전하게 처리할 수 있는지 확인하세요.
 - 작업 동시성을 무시합니다. 실행 중에 준비 이벤트가 도착할 수 있으므로 대기열 및 누락분 처리 동작을 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 예측 가능한 시계 기준 기한과 이벤트 기반 준비 상태를 구분합니다.
 - 소스 종속성에 따라 모니터링 대상 테이블의 임의 또는 모든 동작을 선택합니다.
 - 파일 이벤트, 테이블 이벤트, 작업 완료 중 무엇이 종속성을 나타내는지 파악합니다.
 - 설계 시 동시성 및 반복 이벤트를 고려합니다.
 - 이벤트 시점만으로 데이터 일관성을 확인할 수 없을 때 태스크 수준 검증을 추가합니다.
+:::
 
 ## 요약
 

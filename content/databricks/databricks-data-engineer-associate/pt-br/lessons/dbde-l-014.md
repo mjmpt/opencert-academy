@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-014
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-5
+lang: pt-br
 title: Ajuste o Spark com evidências medidas
 summary: Ajuste o Spark com evidências medidas.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/gcp/en/optimizations/aqe
+  title: Adaptive query execution
+  checked: '2026-12-13'
+  expect:
+  - Most workloads don’t need to change the defaults
+  - compare the current or final plan with the initial plan
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices
+  title: Performance efficiency best practices
+  checked: '2026-12-13'
+  expect:
+  - Use adaptive query execution
+  - Dynamically coalesces partitions after shuffle exchange
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe de análise de assinaturas observa que a consolidação noturna de clientes leva 42 minutos. Uma alteração recente no código adicionou uma junção e tornou a execução mais lenta, mas pedem ao engenheiro que ajuste as configurações do Spark antes do prazo do relatório. A resposta útil é localizar o estágio mais caro, testar uma alteração justificável e comparar a mesma carga de trabalho sob condições controladas.
+:::
 
 ## O que você precisa saber
 
@@ -53,22 +78,26 @@ Execute a mesma entrada com a configuração da linha de base e, em seguida, tes
 
 Não desabilite a AQE como primeira medida. Os padrões documentados habilitam vários recursos adaptativos, e a Databricks informa que a maioria das cargas de trabalho não precisa de alterações de configuração. Se uma configuração estática for justificável, registre o motivo, o escopo em que será aplicada e o valor para reversão. Execute novamente após a alteração, com carga de cluster comparável. Confirme as contagens de linhas e os checksums, além da velocidade; uma consulta mais rápida com semântica de junção alterada é uma otimização malsucedida. Quando o tipo de computação, o Photon ou o escalonamento automático forem alterados, trate cada um como um experimento separado para que os resultados possam ser atribuídos à mudança correspondente.
 
-## Armadilhas comuns
+:::predict Uma tarefa lê muito mais registros que as demais e termina bem depois delas. Dobrar o número de executores de todo o job seria o primeiro experimento?
+Compare a frequência das chaves, os bytes de shuffle e o spill da partição lenta. Teste uma alteração direcionada na distribuição usando a mesma entrada e compare tanto a tarefa mais longa quanto o tempo total.
+:::
 
+:::warning Armadilhas comuns
 - **Ajustar somente com base no tempo total de execução.** Inspecione as evidências dos estágios e das tarefas para localizar o gargalo.
 - **Alterar várias variáveis ao mesmo tempo.** Mantenha os experimentos atribuíveis alterando uma configuração por vez.
 - **Presumir que a AQE reordena junções.** Colete estatísticas úteis e inspecione o plano escolhido quando a ordem das junções for importante.
 - **Impor uma quantidade de partições de shuffle antes de verificar a AQE.** Primeiro revise o plano final e os tamanhos reais das partições.
 - **Transmitir uma relação grande demais.** Verifique o tamanho e o tipo de junção antes de aplicar uma dica.
 - **Considerar uma execução mais rápida bem-sucedida sem verificar os resultados.** Compare as contagens de linhas e a correção junto com o desempenho.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Leia as métricas dos estágios para distinguir distorção, excesso de tarefas, pressão de shuffle e volume de entrada.
 - Explique o que a AQE pode adaptar durante a execução e o que exige estatísticas ou alterações na consulta.
 - Escolha uma abordagem de medição controlada para uma alteração na configuração do Spark.
 - Reconheça a função das partições de shuffle e da coalescência adaptativa.
 - Verifique novamente a correção da saída após otimizar o tempo de execução.
+:::
 
 ## Resumo
 

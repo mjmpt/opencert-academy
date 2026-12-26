@@ -1,14 +1,44 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-021
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-1
+lang: ko
 title: Git 폴더로 작업 공간 변경 사항 검토 및 승격
 summary: 기능 브랜치, 검토 가능한 커밋, 풀 리퀘스트를 사용해 팀의 제어 절차에 따라 Databricks 작업 공간 작업을 진행합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/repos/git-operations-with-repos
+  title: Create and manage Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - create a new branch
+  - Commit & Push
+  - create a pull request
+- url: https://docs.databricks.com/aws/en/repos/git-folders-concepts
+  title: Databricks Git folders concepts (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - visually comparing diffs when committing
+- url: https://docs.databricks.com/aws/en/repos/ci-cd
+  title: CI/CD with Databricks Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - When a PR is merged
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 물류 회사에 운송업체 배송 지표를 계산하는 프로덕션 노트북이 있습니다. 분석가는 지연 도착 규칙을 업데이트해야 하지만 기본 브랜치는 보호되어 있으며, 프로덕션에서 사용하기 전에 검토자의 승인을 받아야 합니다. 작업 공간 팀은 분리된 변경 사항부터 승인된 병합까지 추적 가능한 경로를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -50,22 +80,72 @@ Git 대화 상자에서 동작 변경을 설명하는 커밋 메시지를 추가
 
 원격 브랜치가 앞서 나가 푸시가 거부되면 기능 브랜치를 가져오거나 업데이트하고, 충돌을 해결한 다음 결과 차이 전체를 다시 읽습니다. 오류를 없애려고 브랜치를 재설정하지 않습니다. Git 폴더를 공유한다면 소유자와 브랜치 작업을 조정합니다. 일반적인 독립 작업에는 별도의 폴더를 사용합니다. 충돌 해결 후 다시 수행한 검증이 있으면 기록합니다. 병합된 코드가 처음 테스트한 코드와 다를 수 있기 때문입니다.
 
-## 흔히 발생하는 문제
+:::predict 노트북 수정 사항이 개발자의 Git 폴더에는 있지만 작업 실행에는 반영되지 않았습니다. 다시 수정하기 전에 무엇을 비교해야 합니까?
+검토된 커밋을 작업의 소스 참조 및 실행 세부 정보와 비교합니다. 커밋되지 않은 로컬 변경이 있는지 확인합니다. 승인된 정확한 리비전에서 실행을 재현합니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-021-review",
+  "type": "branch",
+  "title": "누락된 노트북 수정 추적",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "작업은 릴리스 브랜치를 가리킵니다. 수정 사항은 기능 브랜치에만 있습니다. 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "릴리스 절차에 따라 수정 사항을 검토하고 병합한다.",
+          "verdict": "best",
+          "outcome": "변경 사항을 의도한 소스에서 사용할 수 있게 됩니다.",
+          "explain": "로컬 브랜치는 릴리스 브랜치를 갱신하지 않습니다.",
+          "next": "second"
+        },
+        {
+          "label": "실행 중인 사본을 직접 수정한다.",
+          "verdict": "avoid",
+          "outcome": "다음 배포에서 수정 사항이 사라질 수 있습니다.",
+          "explain": "검토된 소스에는 여전히 변경 사항이 없습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "다음 실행이 성공했습니다. 결과와 수정 사항을 연결하는 증거는 무엇입니까?",
+      "choices": [
+        {
+          "label": "확정된 커밋을 기록하고 이전에 실패한 입력을 테스트한다.",
+          "verdict": "best",
+          "outcome": "알려진 리비전에서 실행을 재현할 수 있습니다.",
+          "explain": "성공 상태만으로 코드 경로를 알 수는 없습니다."
+        },
+        {
+          "label": "노트북 제목만 저장한다.",
+          "verdict": "avoid",
+          "outcome": "여러 리비전이 같은 제목을 가질 수 있습니다.",
+          "explain": "이름만으로는 소스 이력을 입증할 수 없습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 보호된 기본 브랜치에서 직접 편집합니다. 기능 브랜치를 만들고 풀 리퀘스트 절차를 사용합니다.
 - Commit & Push가 풀 리퀘스트를 만든다고 가정합니다. Git 제공업체에서 요청을 열고 필수 검사가 끝날 때까지 기다립니다.
 - 병합된 PR을 배포의 증거로 취급합니다. 배포 워크플로와 대상 커밋을 확인합니다.
 - 브랜치를 각자 전환하는 사람들이 하나의 Git 폴더를 공유합니다. 각 기여자에게 분리된 폴더와 브랜치를 제공합니다.
 - 영향을 검토하지 않고 재설정이나 강제 푸시로 푸시 충돌을 해결합니다. 변경 사항을 통합하고 최종 차이점을 검토합니다.
 - 자격 증명, 탐색 출력, 관련 없는 파일을 커밋합니다. 커밋하기 전에 스테이징된 변경 사항을 검토합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Git 폴더가 작업 공간 자산을 원격 저장소에 연결하는 방법을 설명합니다.
 - 기본 브랜치 권한상 검토가 필요한 경우 기능 브랜치를 선택합니다.
 - 커밋과 푸시를 풀 리퀘스트 승인 및 병합과 구분합니다.
 - 여러 사용자가 하나의 폴더에서 작업할 때 발생하는 작업 공간 협업 위험을 파악합니다.
 - 배포는 확인이 필요한 별도의 단계로 취급합니다.
+:::
 
 ## 요약
 

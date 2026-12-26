@@ -1,15 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-017
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-1
+lang: pt-br
 title: Coordenar novas tentativas, ramificações e loops no Lakeflow Jobs
-summary: Lide com falhas transitórias e encaminhe o trabalho de acordo com os valores das tarefas, sem confundir novas tentativas
-  com o fluxo de controle do negócio.
+summary: Lide com falhas transitórias e encaminhe o trabalho de acordo com os valores das tarefas, sem confundir novas tentativas com o fluxo
+  de controle do negócio.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/control-flow
+  title: Control the flow of tasks within Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - Retries specify how many times a particular task should be re-run
+  - Run if conditional tasks
+- url: https://docs.databricks.com/gcp/en/jobs/tasks/if-else
+  title: Add branching logic to a job with the If/else task
+  checked: '2026-12-13'
+  expect:
+  - Use the If/else condition task to add boolean conditional logic to task graphs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um distribuidor de alimentos recebe arquivos de vários depósitos todas as manhãs. Um tempo limite temporário da API do armazém às vezes interrompe a ingestão, enquanto uma tarefa de validação determina se o lote diário está completo o suficiente para ser publicado. A equipe de operações quer que erros transitórios gerem novas tentativas, que lotes inválidos sejam encaminhados a um processo de quarentena e que cada depósito seja processado com a mesma lógica de transformação.
+:::
 
 ## O que você precisa saber
 
@@ -64,22 +88,26 @@ Para responder a incidentes, examine os detalhes da execução e identifique se 
 | Dependência Run if | Resultado da tarefa anterior | Executar limpeza ou tratamento de falhas | Notificar quando qualquer tarefa anterior falhar |
 | Tarefa For each | Coleção de parâmetros | Repetir uma tarefa aninhada | Processar cada código de depósito |
 
-## Erros comuns
+:::predict Um depósito falha depois que outras filiais já gravaram seus resultados. O operador pode repetir todo o loop com segurança?
+Primeiro inspecione o limite da gravação e as chaves dos depósitos concluídos. Tente novamente apenas a unidade com falha quando as dependências permitirem, ou use gravações repetíveis que reconheçam unidades concluídas. Reconcilie todos os depósitos necessários antes da publicação.
+:::
 
+:::warning Erros comuns
 - Tentar novamente toda falha sem classificá-la. Restrinja as novas tentativas às falhas que provavelmente desaparecerão e gere alertas para falhas persistentes.
 - Presumir que as configurações de novas tentativas estão habilitadas por padrão. Examine e configure explicitamente a política da tarefa.
 - Ignorar efeitos colaterais duplicados. Projete as gravações para que sejam seguras quando uma tarefa for iniciada novamente desde o começo.
 - Usar uma tarefa If/else para verificar se uma tarefa foi bem-sucedida. Use uma dependência Run if quando a decisão se basear nos resultados das tarefas.
 - Comparar um valor de tarefa usando a representação errada. Verifique o valor e a avaliação da expressão nos detalhes da execução.
 - Executar em loop entradas que gravam simultaneamente em um destino compartilhado. Particione as saídas ou controle deliberadamente a simultaneidade e a ordem.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Decida quando novas tentativas limitadas ajudam com erros transitórios e reconheça que elas não tornam uma tarefa idempotente.
 - Diferencie condições If/else baseadas em valores de dependências Run if baseadas em resultados.
 - Use valores de tarefas ou parâmetros do job para direcionar uma ramificação.
 - Aplique For each para repetir um trabalho com parâmetros diferentes em uma tarefa aninhada.
 - Rastreie as dependências para que as tarefas de validação e recuperação sejam executadas após o trabalho de que precisam.
+:::
 
 ## Resumo
 

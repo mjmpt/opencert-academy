@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-010
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-1
+lang: pt-br
 title: Limpar registros Bronze em um DataFrame Silver padronizado
 summary: Normalize e valide registros Bronze com tipos explícitos, filtros e um fluxo mensurável para exceções.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/data-engineering/batch-vs-streaming
+  title: Batch vs. streaming data processing in Databricks
+  checked: '2026-12-13'
+  expect:
+  - Batch and streaming are two data processing semantics
+  - typically involves both stateless processing
+  - Materialized view flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
+:::brief Cenário
 Um distribuidor regional de alimentos recebe todas as noites exportações de pedidos das lojas. Os registros Bronze contêm identificadores preenchidos com espaços, strings de timestamp inconsistentes, quantidades inválidas e algumas transações de teste. A equipe de operações precisa de uma tabela Silver com linhas tipadas e validadas em que os analistas possam confiar. O engenheiro de plantão deve limpar a fonte sem ocultar dados rejeitados nem alterar o significado de pedidos legítimos.
+:::
 
 ## O que você precisa saber
 ### Responsabilidades de Bronze e Silver
@@ -82,19 +108,71 @@ A equipe registra a contagem de linhas da fonte, válidas e rejeitadas em cada e
 
 Para uma atualização completa intencional, o responsável pelo pipeline pode usar uma estratégia controlada de sobrescrita adequada à tabela de destino e ao runtime. Para atualizações contínuas, escolha um padrão de merge ou append conforme a semântica de alterações da fonte. Não altere os modos de gravação para fazer um trabalho com falha passar sem compreender a propriedade da tabela e as expectativas dos sistemas posteriores. Um notebook de transformação deve ser revisado junto com o contrato da tabela, as métricas de qualidade e a configuração do trabalho.
 
-## Armadilhas comuns
+:::predict Uma transformação Silver converte um valor inválido em nulo. O total diário final ainda parece plausível. Que evidência mostraria se essa conversão retirou valores monetários do relatório?
+Mantenha o identificador da linha de origem e o valor bruto junto ao resultado da análise. Reconcilie todas as linhas de entrada com as linhas aceitas e rejeitadas, depois compare os valores do subconjunto válido. Um nulo pode desaparecer de uma soma sem fazer a consulta falhar. Por exemplo, um separador monetário inesperado pode afetar um fornecedor inteiro e deixar os demais inalterados. Agrupe as falhas por origem e formato. Confirme com o responsável a convenção decimal esperada antes de corrigir. Reprocesse as chaves afetadas e verifique se cada uma aparece uma única vez nos dados aceitos.
+:::
+
+```oca-lab
+{
+  "id": "dbde-010-review",
+  "type": "branch",
+  "title": "Resolva uma conversão de valor monetário",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Um fornecedor envia uma vírgula onde o analisador espera um ponto decimal. O que o engenheiro deve preservar?",
+      "choices": [
+        {
+          "label": "Mantenha o valor original e a chave do fornecedor no conjunto de rejeitados.",
+          "verdict": "best",
+          "outcome": "A correção pode ser rastreada até a origem.",
+          "explain": "Um separador pode ter significados diferentes entre formatos.",
+          "next": "second"
+        },
+        {
+          "label": "Substitua cada conversão que falhar por zero.",
+          "verdict": "avoid",
+          "outcome": "O relatório registra um valor inventado.",
+          "explain": "Uma falha de análise não comprova saldo zero."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O fornecedor confirma o formato. Como a correção deve ser verificada?",
+      "choices": [
+        {
+          "label": "Reconcilie valores conhecidos e IDs de linha após um reprocessamento restrito.",
+          "verdict": "best",
+          "outcome": "A verificação cobre a precisão dos valores e gravações duplicadas.",
+          "explain": "Uma nova tentativa pode corrigir o valor e duplicar a linha."
+        },
+        {
+          "label": "Verifique apenas se não há nenhum campo nulo.",
+          "verdict": "avoid",
+          "outcome": "Valores incorretos ainda podem passar.",
+          "explain": "Completude não comprova precisão numérica."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Converter tipos sem medir as falhas.** Conte os resultados null após a conversão e retenha os dados rejeitados da fonte para revisão.
 - **Preencher valores nulos com constantes convenientes.** Use um valor padrão somente quando o significado de negócio permitir.
 - **Filtrar registros com base em suposições.** Confirme com o responsável pelos dados a semântica de devoluções, cancelamentos e correções.
 - **Usar `and` entre colunas do Spark.** Use expressões de coluna entre parênteses, unidas com `&` ou `|`.
 - **Selecionar todas as colunas da fonte.** Defina o contrato Silver e mantenha apenas os campos necessários para seus consumidores.
 - **Gravar antes de inspecionar as contagens.** Compare os totais de entrada, aceitos e rejeitados antes de publicar.
+:::
 
-## Foco do exame
+:::exam-lens Foco do exame
 - Explique como filtros, expressões de coluna, conversões de tipo e projeções criam um DataFrame padronizado.
 - Reconheça que as transformações são avaliadas quando uma ação exige resultados.
 - Escolha uma resposta explícita para valores malformados e nulos.
 - Preserve a diferença entre a retenção da fonte e a saída Silver curada.
+:::
 
 ## Resumo
 - Use Bronze como fonte rastreável e defina explicitamente o contrato Silver.

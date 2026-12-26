@@ -1,14 +1,42 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-001
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-plat-1
+lang: ja
 title: ガバナンスされたDeltaテーブルをストレージからSQLまで追跡する
 summary: 本番環境でアクセスを変更する際に、レイクハウスストレージ、Delta Lakeのトランザクション、Unity Catalogの権限の関係を理解します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/en/lakehouse/index.html
+  title: What is a data lakehouse?
+  checked: '2026-12-13'
+  expect:
+  - combines the benefits of data lakes
+- url: https://docs.databricks.com/en/delta/index.html
+  title: What is Delta Lake in Databricks?
+  checked: '2026-12-13'
+  expect:
+  - optimized storage layer
+- url: https://docs.databricks.com/en/data-governance/unity-catalog/index.html
+  title: What is Unity Catalog?
+  checked: '2026-12-13'
+  expect:
+  - unified governance layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療分析チームは、複数のノートブックに分散していた診療データの抽出処理を、共有レイクハウスに移行しました。レポート担当アナリストは1つのテーブルをクエリできますが、同じカタログ内の別のテーブルではアクセスエラーが発生します。プラットフォーム運用担当者は、どのレイヤーにレコードが保存され、どのレイヤーがテーブルアクセスを管理するのか、また権限を変更する前に何を確認すべきかを説明する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -57,21 +85,25 @@ GRANT SELECT ON TABLE main.clinical.encounters TO `claims_readers`;
 
 有用なレビュー記録には、プリンシパル、オブジェクトの完全名、要求された操作、関連する権限付与、テストに使用したコンピュートリソースを含めます。患者や顧客のレコードをチケットにコピーしないでください。通常、メタデータクエリや機微情報を除いたエラーがあれば、失敗が名前解決、認可、実行のどの段階で起きたかを示すのに十分です。これにより、基盤レコードを公開することなく、プラットフォーム所有者とデータ所有者が共通の証跡を共有できます。
 
-## よくある落とし穴
+:::predict ストレージの一覧には以前の訂正ファイルが含まれていますが、現在の SQL 結果には置き換えられた行がありません。食い違いを解消するため、どの証拠を確認すべきですか？
+登録済みテーブルとクエリが使った Delta のスナップショットを特定します。そのバージョンで有効なファイルを訂正履歴と照合してください。ディレクトリ内のファイルがすべて現在のスナップショットに含まれるとは限りません。
+:::
 
+:::warning よくある落とし穴
 - **コンピュートの権限とテーブルの権限を混同する。** ユーザーはウェアハウスの起動を許可されていても、テーブルに対する`SELECT`がない場合があります。
 - **クラスターがデータを所有していると思い込む。** クラスターは処理を実行します。永続的なテーブルデータは別の場所に保存されます。
 - **Parquetファイルのフォルダーを、ガバナンスされたDeltaテーブルと同等とみなす。** テーブル形式とカタログへの登録を確認してください。
 - **必要な範囲より広く権限を付与する。** 不足している権限を特定し、承認された範囲のうち最小のオブジェクトスコープを使用してください。
 - **アクセス問題を直すためにストレージファイルを削除する。** データに触れる前に、カタログの権限付与とオブジェクトの識別を解決してください。
 - **過去のデータを無制限に復旧できると約束する。** 古いバージョンに依存する前に、保持期間と運用上の復旧要件を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - レイクハウスのストレージレイヤー、Delta Lakeのテーブル機能、Unity Catalogのガバナンス、コンピュートを区別する。
 - 3要素のテーブル名を解釈し、カタログ、スキーマ、テーブルを特定する。
 - 名前空間の使用権限とオブジェクト権限の両方が重要な理由を理解する。
 - 観測された障害に応じて適切なトラブルシューティングレイヤーを選択する。
+:::
 
 ## まとめ
 

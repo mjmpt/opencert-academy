@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-033
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-4
+lang: pt-br
 title: Aplicar políticas de tags governadas com ABAC
 summary: Revise os controles de segurança do Unity Catalog para o objetivo de governança selecionado.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts
+  title: Core concepts for attribute-based access control (ABAC)
+  checked: '2026-12-13'
+  expect:
+  - these attributes are represented through governed tags
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/requirements
+  title: Requirements, quotas, and limitations for row filter and column mask policies
+  checked: '2026-12-13'
+  expect:
+  - To use ABAC policies, you must use one of the following compute configurations
+  - ABAC policies use governed tags, not ungoverned tags
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de serviços financeiros marcou colunas confidenciais em um catálogo e quer que uma única regra de mascaramento cubra as tabelas atuais e futuras. Os responsáveis pelos dados cuidam da classificação, enquanto uma equipe central de governança cuida da lógica das políticas. Uma auditoria pergunta como a equipe pode aplicar uma regra consistente sem dar a todos os responsáveis por tabelas a capacidade de removê-la.
+:::
 
 ## O que você precisa saber
 
@@ -75,22 +99,72 @@ No primeiro teste, crie uma tabela descartável com um valor de email claramente
 
 Ao integrar tabelas de produção, acompanhe a cobertura de tags como um controle separado da implantação da política. Uma política pode ser sintaticamente válida e ainda assim não proteger nenhuma coluna se as tags estiverem ausentes. Por outro lado, uma condição ampla demais pode se aplicar às colunas erradas. Registre o nome e o escopo da política, as chaves e os valores das tags, os responsáveis, as exceções, os requisitos de computação, as identidades de teste e as etapas de reversão no registro da alteração. Use `SHOW EFFECTIVE POLICIES` quando um usuário relatar mascaramento inesperado ou acesso bloqueado e compare o resultado com as atribuições de tags governadas.
 
-## Erros comuns
+:::predict Uma política ABAC de catálogo mascara colunas marcadas com `classification=email`. A política está visível e sua UDF é válida, mas uma tabela recém-integrada retorna e-mails sem máscara; a coluna tem apenas uma tag não governada com a mesma chave e valor. O que a equipe de governança deve inspecionar?
+Verifique a definição da tag governada e as permissões de atribuição, depois aplique a tag pelo processo aprovado de gestão de dados e confira a correspondência efetiva da política na tabela. Tags não governadas não atendem às condições ABAC. Confirme também a computação compatível e teste com identidades restritas e de exceção aprovadas antes de declarar cobertura. O escopo da política, por si só, não classifica a nova coluna.
+:::
 
+```oca-lab
+{
+  "id": "dbde-033-abac-coverage-branch",
+  "type": "branch",
+  "title": "Verifique a cobertura de políticas por tags governadas",
+  "start": "tag",
+  "nodes": {
+    "tag": {
+      "prompt": "Uma nova tabela retorna e-mails sem máscara sob uma política ABAC de catálogo. A coluna tem a tag não governada `classification=email`, enquanto a política corresponde a tags governadas. Qual é a próxima ação mais segura?",
+      "choices": [
+        {
+          "label": "Amplie a condição da política para corresponder a qualquer tag com o mesmo texto visível.",
+          "verdict": "avoid",
+          "outcome": "A cobertura da política se torna ambígua e descontrolada",
+          "explain": "A equipe deve usar tags governadas e permissões de atribuição aprovadas, não enfraquecer a condição da política para compensar uma classificação incorreta."
+        },
+        {
+          "label": "Aplique a tag governada pelo processo aprovado de gestão de dados e inspecione a correspondência efetiva da política na tabela.",
+          "verdict": "best",
+          "outcome": "A classificação e a correspondência da política são verificadas em conjunto",
+          "explain": "Uma tag não governada não atende à condição ABAC documentada. A atribuição de tags é uma responsabilidade de segurança separada do escopo da política.",
+          "next": "test"
+        }
+      ]
+    },
+    "test": {
+      "prompt": "A tag governada agora corresponde, e a UDF de mascaramento está disponível. Que evidências devem concluir a verificação de cobertura?",
+      "choices": [
+        {
+          "label": "Trate a declaração da política de catálogo como prova de que todas as tabelas novas estão protegidas.",
+          "verdict": "avoid",
+          "outcome": "Tags ausentes ou computação incompatível podem passar despercebidas",
+          "explain": "O escopo da política não classifica todos os objetos descendentes. Verifique as correspondências efetivas e os resultados das consultas no novo objeto."
+        },
+        {
+          "label": "Verifique a computação compatível e teste o resultado mascarado com uma identidade de analista restrita e uma identidade de exceção aprovada.",
+          "verdict": "best",
+          "outcome": "A computação e os resultados específicos de cada identidade foram verificados",
+          "explain": "Uma política visível não basta. A computação compatível e identidades representativas confirmam que a política correspondente é avaliada como esperado."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Usar tags não governadas.** As condições ABAC exigem tags governadas no fluxo de trabalho documentado de classificação de dados.
 - **Presumir que o escopo da política classifica os dados.** O escopo determina onde ocorre a avaliação; as condições e tags determinam as correspondências.
 - **Tratar `TO` como uma concessão de acesso a dados.** Ele seleciona quem está sujeito à restrição. As concessões de acesso à tabela continuam separadas.
 - **Esquecer os requisitos de runtime.** Verifique o serverless ou o runtime e o modo de acesso compatíveis antes de associar políticas abrangentes.
 - **Permitir atribuição de tags sem controle.** Um principal capaz de alterar tags de segurança pode modificar a cobertura da política.
 - **Sobrepor filtros ou máscaras distintos.** Inspecione as políticas efetivas e consolide ou refine as condições correspondentes.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Descreva escopo, tags governadas, condições, principais, ações e UDFs em uma política ABAC.
 - Diferencie ABAC de filtros e máscaras diretos de tabelas pelo dimensionamento e pelo modelo de governança.
 - Explique que as políticas restringem a visibilidade, enquanto os privilégios de objeto continuam fornecendo o acesso básico.
 - Identifique as permissões e a computação compatível necessárias para administrar e avaliar políticas.
 - Diagnostique sistematicamente tags sem correspondência, runtimes desatualizados e políticas conflitantes.
+:::
 
 ## Resumo
 

@@ -32,8 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A regional food distributor receives nightly order exports from stores. Bronze records contain padded identifiers, inconsistent timestamp strings, invalid quantities, and a few test transactions. The operations team needs a Silver table with typed, validated rows that analysts can trust. The on-call engineer must clean the source without hiding rejected data or changing the meaning of legitimate orders.
+:::
 
 ## What you need to know
 ### Bronze and Silver responsibilities
@@ -108,19 +109,71 @@ The team records the count of source, valid, and rejected rows for each run. It 
 
 For an intentional full refresh, the pipeline owner can use a controlled overwrite strategy appropriate to the target table and runtime. For ongoing updates, choose a merge or append pattern based on source change semantics. Do not switch write modes to make a failed job pass without understanding table ownership and downstream expectations. A transformation notebook should be reviewed together with its table contract, quality metrics, and job configuration.
 
-## Common pitfalls
+:::predict A Silver transformation converts an invalid amount to null. The final daily total still looks plausible. Which evidence would show whether the conversion lost money from the report?
+Keep the source row identifier and raw amount beside the parsing result. Reconcile all input rows against accepted and rejected rows, then compare amounts for the valid subset. A null can disappear from a sum without making the query fail. For example, an unexpected currency separator can affect an entire supplier while leaving other suppliers unchanged. Group failures by source and format. Ask the owner to confirm the intended decimal convention before applying a correction. Replay the affected keys and verify that each appears once in the accepted data.
+:::
+
+```oca-lab
+{
+  "id": "dbde-010-review",
+  "type": "branch",
+  "title": "Resolve an amount conversion",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "One supplier sends a comma where the parser expects a decimal point. What should the engineer preserve?",
+      "choices": [
+        {
+          "label": "Keep the original value and supplier key in the rejected set.",
+          "verdict": "best",
+          "outcome": "The correction can be traced to the source.",
+          "explain": "A separator can have different meanings across formats.",
+          "next": "second"
+        },
+        {
+          "label": "Replace every failed conversion with zero.",
+          "verdict": "avoid",
+          "outcome": "The report records an invented amount.",
+          "explain": "A parsing failure does not establish a zero balance."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The supplier confirms its format. How should the repair be checked?",
+      "choices": [
+        {
+          "label": "Reconcile known amounts and row IDs after a scoped replay.",
+          "verdict": "best",
+          "outcome": "The check covers value accuracy and duplicate writes.",
+          "explain": "A retry can correct a value while duplicating the row."
+        },
+        {
+          "label": "Check only that no field is null.",
+          "verdict": "avoid",
+          "outcome": "Incorrect amounts can still pass.",
+          "explain": "Completeness does not establish numeric accuracy."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Casting without measuring failures.** Count null results after conversion and retain rejected source data for review.
 - **Filling nulls with convenient constants.** Use a default only when the business meaning supports it.
 - **Filtering records based on assumptions.** Confirm return, cancellation, and correction semantics with the data owner.
 - **Using `and` between Spark columns.** Use parenthesized column expressions joined with `&` or `|`.
 - **Selecting every source column.** Define the Silver contract and keep only fields needed by its consumers.
 - **Writing before inspecting counts.** Compare input, accepted, and rejected totals before publishing.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Explain how filters, column expressions, casts, and projections create a standardized DataFrame.
 - Recognize that transformations are evaluated when an action requires results.
 - Choose an explicit response for malformed values and nulls.
 - Preserve the difference between source retention and curated Silver output.
+:::
 
 ## Summary
 - Use Bronze as the traceable source and define the Silver contract explicitly.

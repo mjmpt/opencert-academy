@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-022
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-2
+lang: ko
 title: 번들 변수와 대상 재정의를 안전하게 구성하기
 summary: 번들 변수와 대상 재정의를 안전하게 구성하기.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/variables
+  title: Substitutions and variables in Declarative Automation Bundles
+  checked: '2026-12-13'
+  expect:
+  - --var
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/settings
+  title: Declarative Automation Bundles configuration
+  checked: '2026-12-13'
+  expect:
+  - targets
+  - target deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 식료품 회사가 관리형 카탈로그에 일일 판매 데이터를 적재하는 Lakeflow Job을 운영합니다. 동일한 정의를 개발 워크스페이스, 품질 워크스페이스, 프로덕션에서 실행해야 하며, 각 환경의 카탈로그와 웨어하우스는 서로 다릅니다. 릴리스 검토 중 한 개발자가 작업 하나에 프로덕션 카탈로그를 하드 코딩한 사실이 발견되었습니다. 데이터 플랫폼 팀은 예측 가능한 해석 경로를 통해 환경별 값을 설정하고, 배포 전에 유효 구성을 안전하게 확인할 방법이 필요합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -76,22 +100,26 @@ targets:
 | 대상 재정의 JSON | 로컬 또는 대상 범위의 재정의 파일 | 버전 관리와 CI에서 누락될 수 있음 |
 | 번들 대체 표현식 | 번들 대상이나 워크스페이스 호스트 같은 맥락 | 맥락을 사용자 지정 입력으로 중복 정의하지 않도록 주의 |
 
-## 일반적인 함정
+:::predict 릴리스 매핑에서 `destination_catalog`는 `sales`로 설정했지만, 실행기는 여전히 `BUNDLE_VAR_destination_catalog=sales_dev`를 내보냅니다. `databricks bundle validate -t prod` 결과는 `sales_dev`를 선택합니다. 어떤 값이 우선 적용되며 배포 전에 무엇을 수정해야 합니까?
+환경 변수가 대상 매핑보다 우선하므로 검증에서 실행기 값이 적용되고 있습니다. 오래된 변수를 제거하거나 의도적으로 수정하고, `prod` 대상으로 검증을 다시 실행해 유효 카탈로그와 워크스페이스를 확인합니다. 확인된 대상이 승인된 프로덕션 값과 다르면 배포하지 않습니다.
+:::
 
+:::warning 일반적인 함정
 - **번들 변수를 작업 실행 매개변수로 취급.** 변수는 배포 중에 해석됩니다. 실행마다 바뀌는 값에는 작업 매개변수를 사용합니다.
 - **대상 매핑이 항상 우선한다고 가정.** 명령줄과 환경 변수의 우선순위가 더 높습니다. 전체 실행 환경을 점검합니다.
 - **프로덕션을 기본값으로 사용.** 안전한 기본값을 선택하거나 명시적인 값을 요구하여 대상 누락 시 프로덕션에 자신도 모르게 쓰기 작업이 발생하지 않게 합니다.
 - **CI에서 추적되지 않는 재정의 파일에 의존.** 필요한 환경 값은 통제되고 반복 가능한 구성 출처에 둡니다.
 - **검증에 성공하면 대상이 올바르다고 가정.** 선택한 대상, 워크스페이스 ID, 카탈로그, 권한을 별도로 확인합니다.
 - **일반 변수에 자격 증명을 저장.** 플랫폼에서 지원하는 비밀정보 처리 방식을 사용하고 배포 자격 증명에 액세스할 수 있는 사용자를 제한합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 배포 환경에 따라 달라지는 값에는 번들 변수를 선택합니다.
 - 변수는 배포 중에 해석되고 작업 매개변수는 실행 시점에 달라질 수 있음을 알아둡니다.
 - 여러 출처에서 같은 변수를 정의할 때 우선순위를 적용합니다.
 - 사용자 지정 변수와 `${bundle.target}` 같은 기본 제공 대체 표현식을 구분합니다.
 - CI 배포에서 커밋된 대상 매핑과 다른 값이 해석되는 이유를 진단합니다.
+:::
 
 ## 요약
 

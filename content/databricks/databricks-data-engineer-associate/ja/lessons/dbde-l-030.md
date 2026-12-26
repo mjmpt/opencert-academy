@@ -1,14 +1,41 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-030
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-1
+lang: ja
 title: マネージドテーブルと外部テーブルを意図的に選択する
 summary: マネージドテーブルと外部テーブルを意図的に選択する。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external
+  title: Managed versus external assets in Unity Catalog
+  checked: '2026-12-13'
+  expect:
+  - Unity Catalog determines where within your account
+  - underlying data files remain in place
+  - drop behavior
+- url: https://docs.databricks.com/aws/en/tables/tables-concepts
+  title: Databricks tables concepts
+  checked: '2026-12-13'
+  expect:
+  - catalog.schema.table
+  - Use external tables when
+  - managed tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析グループが、共有イベントデータセットを Unity Catalog に移行しています。1つ目のソースはすでにクラウドバケットに保存されており、別のコンプライアンスプラットフォームから読み取られています。2つ目のデータセットは Databricks パイプラインのみで作成および維持されています。提案されたクリーンアップ中に、オペレーターは1つ目のテーブルを削除してもファイルが残る一方で、2つ目は最終的にファイルが削除される可能性があることに気づきます。データエンジニアはこの違いを説明し、所有権とライフサイクルに関する期待を守れるテーブルタイプを選択する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -72,21 +99,25 @@ cleanup_on_drop: no, metadata removal only
 
 この記録により、後任の管理者が Unity Catalog オブジェクトをデータの唯一の所有者として扱うことを防げます。テーブルを変換する場合も同様の手順を適用します。移行前に、形式のサポート状況、ストレージパス、読み取り側、書き込みの調整、ロールバック計画を確認します。変換によって変わるのはカタログ上のラベルだけでなく、ライフサイクルの責任です。外部プラットフォームからパスへの直接アクセスを継続する必要がある場合は、サポートされている統合を通じてマネージドテーブル方式がその要件を満たせるか評価します。
 
-## よくある落とし穴
+:::predict カタログ項目は、Compliance Storage Operations が所有するパス上の外部 Delta テーブルです。データ所有者は `DROP TABLE` を要求し、ファイルも削除されると思っています。実行前に管理者は何を確認し、伝える必要がありますか？
+テーブル種別、管理対象パス、外部ロケーションへのアクセス、ストレージ所有者、後続の読み取り元、承認済みの保持またはクリーンアップ計画を確認します。外部テーブルを削除するとカタログ登録は削除されますが、外部管理のファイルは削除されません。ストレージの削除には別途承認されたライフサイクル操作が必要だと説明し、コマンドを実行する前に所有者と復旧責任を記録します。
+:::
 
+:::warning よくある落とし穴
 - **外部はガバナンスの対象外だと思い込む。** Unity Catalog はどちらのタイプについても、登録されたメタデータとアクセスをガバナンスします。
 - **マネージドは Databricks がデータを所有する意味だと思い込む。** ファイルは顧客のクラウドアカウントに残ります。
 - **外部テーブルを削除すればファイルも削除されると期待する。** メタデータのクリーンアップとストレージのクリーンアップは別の操作として扱います。
 - **マネージドテーブルの復旧期間をバックアップとして扱う。** 必要なデータには別個の復旧設計を維持します。
 - **制御されていないクラウドへの直接書き込みを許可する。** 外部の書き込み側はガバナンスの可視性やテーブルの一貫性を損なう可能性があるため、調整します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - テーブルタイプごとに、誰がストレージロケーションを選び、ファイルのライフサイクルを管理するかを特定する。
 - マネージドまたは外部の登録を削除したときに、ファイルがどうなるかを判断する。
 - 既存のパス、外部が管理するライフサイクル、またはサポート対象の非マネージド形式には外部テーブルを選択する。
 - Databricks にストレージライフサイクルと最適化を連携させる場合はマネージドテーブルを選択する。
 - Unity Catalog のガバナンスと、「マネージド」という語がマネージドテーブルのストレージについて示す意味を区別する。
+:::
 
 ## まとめ
 

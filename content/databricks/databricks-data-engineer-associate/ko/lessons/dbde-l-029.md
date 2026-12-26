@@ -1,14 +1,41 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-029
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-5
+lang: ko
 title: 컴퓨트 시작, 라이브러리 및 메모리 오류 추적
 summary: 컴퓨트 시작, 라이브러리 및 메모리 오류를 추적합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/compute/troubleshooting
+  title: Troubleshoot compute issues
+  checked: '2026-12-13'
+  expect:
+  - topics in this article relate to compute start-up issues
+  - library installation errors
+  - network configuration must allow compute node instances
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/spark-memory-issues
+  title: Spark memory issues
+  checked: '2026-12-13'
+  expect:
+  - When executors run out of memory
+  - doubling the memory per core
+  - Too few shuffle partitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 서비스 팀에서 야간 조정 작업이 세 번 실패했다고 보고합니다. 월요일에는 클러스터가 시작 중 상태에 머물렀고, 화요일에는 새로 추가한 Python 패키지를 설치하지 못했으며, 수요일에는 광범위한 집계 중 실행기가 사라졌습니다. 운영 책임자는 컴퓨트를 변경하거나 프로덕션 작업을 다시 시도하기 전에 데이터 엔지니어가 프로비저닝 문제, 환경 문제, 실행 중 메모리 문제를 구분하기를 원합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -63,21 +90,25 @@ next_action: validate skew mitigation on a sampled nonproduction run
 
 팀은 승인된 대표 샘플을 다시 실행하고 태스크 분포와 메모리 메트릭을 비교한 다음 통제된 프로덕션 재시도를 예약합니다. 증거가 드라이버 문제를 가리키면 작업자를 확장하는 대신 드라이버 로그와 사용량을 조사합니다. 모든 변경은 진단된 원인 하나에 대응하므로 다음 사고에서 유용한 기준을 확보할 수 있습니다.
 
-## 흔히 발생하는 문제
+:::predict 세 작업 실행이 서로 다르게 실패했습니다. 월요일에는 작업이 시작되기 전 노드 확보 단계에서 멈췄습니다. 화요일에는 Libraries 탭에 패키지 설치 오류가 있습니다. 수요일에는 작업을 시작한 뒤 한 키 범위에 집중된 셔플 단계 작업 실패가 반복되었습니다. 세 실패 모두에 어떤 공통 수정을 적용해야 합니까?
+하나의 공통 수정을 적용하지 않습니다. 월요일은 컴퓨팅 프로비저닝, 화요일은 종속성 또는 저장소 설치, 수요일은 워크로드 실행 문제로 각각 조사하며 각 실행의 이벤트, 라이브러리, 작업, executor 증거를 사용합니다. 의심되는 수정은 승인된 스테이징 또는 샘플 실행에서 시험합니다. 작업자 크기 조정으로 패키지나 데이터 불균형 문제를 가리지 않도록 각 실행 ID와 진단을 구분해 보존합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **모든 클러스터 오류를 애플리케이션 오류로 취급.** Spark 태스크 동작을 조사하기 전에 컴퓨트가 실행 상태에 도달했는지 확인합니다.
 - **실패한 컴퓨트를 무작정 다시 시작.** 증거가 대체되기 전에 이벤트 로그와 설치 프로그램 출력을 확보합니다.
 - **모든 노드 크기를 즉시 늘림.** 메모리 압박을 확인하고 드라이버와 실행기 중 어디에 영향을 주는지 파악합니다.
 - **라이브러리의 저장소 및 네트워크 접근을 무시.** 개발자 워크스테이션에서만이 아니라 컴퓨트 네트워크에서 테스트합니다.
 - **마지막의 일반적인 예외 메시지만 확인.** 실패 원인을 찾기 위해 실패한 스테이지와 태스크 및 실행기 로그를 자세히 살펴봅니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 실패가 시작, 환경 설정 또는 태스크 실행 중 발생했는지에 따라 분류합니다.
 - 시작 실패는 이벤트 로그 및 인프라 연결 확인과 연결합니다.
 - 라이브러리 설치 세부 정보를 활용해 패키지 및 저장소 문제를 조사합니다.
 - 실행기 손실을 실패한 태스크, 로그, 이벤트, 워크로드 형태와 연관 지어 확인합니다.
 - 해결 방법을 선택하기 전에 드라이버 압박과 실행기 메모리 압박을 구분합니다.
+:::
 
 ## 요약
 

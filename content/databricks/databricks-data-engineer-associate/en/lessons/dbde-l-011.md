@@ -32,8 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A healthcare billing group combines claim lines from two acquired clinics. The feeds have matching concepts but different column order, and a provider dimension contains multiple historical rows per provider. The first combined result unexpectedly doubles some claim amounts. The data engineer must choose a union strategy and join condition that preserve the intended grain and expose unmatched records.
+:::
 
 ## What you need to know
 ### Union appends rows, it does not match records
@@ -110,19 +111,25 @@ The code uses `count()` for clarity, but repeated actions may trigger repeated s
 
 For a second feed with an optional new attribute, align the target schema deliberately. With `unionByName` and missing columns enabled, missing fields can be filled with null, but the output contract must define that behavior. If a new column is unexpected, rejecting or quarantining the feed may be safer than silently expanding the model. Schema evolution should follow the table's governance and consumer change process.
 
-## Common pitfalls
+:::predict A claim has three lines and two status events. Joining both sets on the claim identifier produces six rows. Can those rows be summed as claim lines?
+Each line now appears once per status event. Select the applicable status or aggregate events to one row per claim before joining. Compare the line keys and total with the original three lines.
+:::
+
+:::warning Common pitfalls
 - **Using positional union on reordered columns.** Project both sources and use `unionByName` for named alignment.
 - **Expecting union to remove duplicates.** Define the business key and deterministic conflict rule.
 - **Joining a non-unique dimension.** Check right-side key cardinality before enrichment.
 - **Leaving the join condition implicit.** State the intended keys explicitly and qualify overlapping names.
 - **Aggregating before confirming grain.** Measure row counts and stable totals around the join.
 - **Dropping unmatched rows without review.** Preserve them in an exception path when the left population matters.
+:::
 
-## Exam focus
+:::exam-lens Exam focus
 - Distinguish row appending with union from row matching with joins.
 - Select inner, left, semi, or anti behavior from the desired output population.
 - Diagnose row multiplication by examining duplicate keys and join cardinality.
 - Align schemas and use explicit conditions for predictable results.
+:::
 
 ## Summary
 - Normalize column names and types before unioning related feeds.

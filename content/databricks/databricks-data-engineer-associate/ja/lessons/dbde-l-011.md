@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-011
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-2
+lang: ja
 title: 意図した粒度を変えずにDataFrameを結合する
 summary: フィードのスキーマを揃え、結合の意味を選択し、結合データセットを公開する前にキーのカーディナリティを検証します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join
+  title: JOIN
+  checked: '2026-12-13'
+  expect:
+  - Returns the rows that have matching values
+  - Returns all values from the left table reference
+  - If you omit the join_criteria
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 医療費請求グループが、買収した2つの診療所の請求明細を結合します。フィードの概念は一致していますが列の順序が異なり、医療提供者ディメンションには各医療提供者について複数の履歴行が含まれています。最初に結合した結果では、一部の請求額が予想外に2倍になりました。データエンジニアは、意図した粒度を保ち、一致しないレコードを明らかにするユニオン戦略と結合条件を選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 ### ユニオンは行を追加する操作であり、レコードを照合する操作ではない
@@ -84,19 +110,25 @@ print("duplicate dimension keys", key_check.count())
 
 省略可能な新しい属性を持つ2つ目のフィードについては、対象スキーマを意図的に揃えます。`unionByName`を使用して不足列を許可すると、不足フィールドをnullで埋められますが、その挙動を出力契約で定義する必要があります。新しい列が想定外であれば、モデルを暗黙のうちに拡張するより、フィードを拒否または隔離するほうが安全な場合があります。スキーマの進化は、テーブルのガバナンスと利用者への変更手順に従う必要があります。
 
-## よくある落とし穴
+:::predict 請求には 3 行あり、ステータスイベントが 2 件あります。請求 ID で両者を結合すると 6 行になります。この行を請求明細として合計してよいですか？
+各明細がステータスイベントごとに 1 回ずつ現れています。結合前に対象ステータスを選ぶか、イベントを請求ごとに 1 行へ集約します。明細キーと合計を元の 3 行と照合してください。
+:::
+
+:::warning よくある落とし穴
 - **列の順序が異なるデータに位置ベースのユニオンを使う。** 両方のソースを射影し、名前に基づいて揃えるには`unionByName`を使います。
 - **ユニオンで重複が除去されると考える。** ビジネスキーと決定的な競合ルールを定義します。
 - **キーが一意でないディメンションを結合する。** 補完の前に右側のキーのカーディナリティを確認します。
 - **結合条件を暗黙のままにする。** 意図したキーを明示し、重複する名前を修飾します。
 - **粒度を確認する前に集計する。** 結合の前後で行数と安定した合計値を測定します。
 - **一致しない行を確認せずに破棄する。** 左側の対象母集団が重要な場合は、例外処理経路に保持します。
+:::
 
-## 試験のポイント
+:::exam-lens 試験のポイント
 - ユニオンによる行の追加と、結合による行の照合を区別する。
 - 必要な出力対象に応じて、内部結合、左外部結合、セミ結合、アンチ結合を選ぶ。
 - 重複キーと結合のカーディナリティを調べて、行の増加の原因を特定する。
 - 予測可能な結果を得るために、スキーマを揃え、明示的な条件を使う。
+:::
 
 ## まとめ
 - 関連するフィードをユニオンする前に列名と型を正規化する。

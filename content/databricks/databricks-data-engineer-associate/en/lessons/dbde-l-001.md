@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health analytics team has moved encounter extracts from a collection of notebooks into a shared lakehouse. A reporting analyst can query one table but receives an access error on another table in the same catalog. The platform operator must explain which layer stores the records, which layer governs table access, and what to inspect before changing grants.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,25 @@ For a table investigation, identify the catalog object and storage representatio
 
 A useful review record includes the principal, full object name, requested action, relevant grants, and compute resource used for the test. Avoid copying patient or customer rows into a ticket. A metadata query or a redacted error is usually enough to show whether the failure occurs during name resolution, authorization, or execution. This gives platform and data owners a shared evidence trail without exposing the underlying records.
 
-## Common pitfalls
+:::predict A storage listing includes files from an earlier correction. The current SQL result omits the superseded rows. Which evidence should settle the discrepancy?
+Identify the registered table and the Delta snapshot used by the query. Compare the active files for that version with the correction history. A directory can contain files outside the current snapshot.
+:::
 
+:::warning Common pitfalls
 - **Confusing compute permission with table permission.** A user may be allowed to start a warehouse yet lack `SELECT` on a table.
 - **Assuming the cluster owns the data.** Clusters execute work; durable table data is stored separately.
 - **Treating a folder of Parquet files as equivalent to a governed Delta table.** Verify the table format and catalog registration.
 - **Granting at a broader scope than needed.** Identify the missing privilege and use the smallest approved object scope.
 - **Deleting storage files to repair an access problem.** Resolve catalog grants and object identity before touching data.
 - **Promising unlimited historical recovery.** Check retention and operational recovery requirements before relying on old versions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the lakehouse storage layer, Delta Lake table capabilities, Unity Catalog governance, and compute.
 - Interpret a three-part table name and identify the catalog, schema, and table.
 - Recognize why namespace use privileges and object privileges both matter.
 - Choose an appropriate troubleshooting layer from the observed failure.
+:::
 
 ## Summary
 

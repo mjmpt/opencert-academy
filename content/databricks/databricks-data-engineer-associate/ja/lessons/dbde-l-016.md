@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-016
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-7
+lang: ja
 title: SilverとGoldのデータを明示的な品質ルールで検証する
 summary: 売上パイプラインの検証ルールと適用時のアクションを選び、結果として得られる品質メトリクスを監視します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/expectations
+  title: Manage data quality with pipeline expectations
+  checked: '2026-12-13'
+  expect:
+  - Retaining invalid records is the default behavior
+  - Query data quality or expectations metrics
+- url: https://docs.databricks.com/aws/en/ldp/best-practices
+  title: Best practices for Lakeflow pipelines
+  checked: '2026-12-13'
+  expect:
+  - expectations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者は、Lakeflowパイプラインから日次売上合計を公開しています。上流のPOSシステムの変更により、負の数量と欠落した取引識別子がSilverに送られるようになりました。財務部門は信頼できるGoldの合計値を必要としています。一方、サポートスタッフは、日次ロード全体を失うことなくソースの欠陥を解決できるだけの、却下された行の証跡を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -70,22 +94,72 @@ def daily_sales_gold():
 |`expect_or_drop`|ターゲットから除外して件数を記録|利用できないレコードを破棄する|破棄したレコードを調査し、記録する|
 |`expect_or_fail`|違反時にフローが失敗する|重要な公開境界を保護する|担当者と復旧手順を定める|
 
-## よくある落とし穴
+:::predict Gold の合計は Silver と一致しますが、ある店舗の売上が 2 倍になり、別の店舗が消えました。不足している検証は何ですか？
+レポート粒度で店舗キー、業務日、行数、金額を比較します。全体合計が等しくても、相殺する誤りは隠れることがあります。
+:::
 
+```oca-lab
+{
+  "id": "dbde-016-review",
+  "type": "branch",
+  "title": "レポートの不整合を特定する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "全社の金額は一致していますが、必要な店舗キーがありません。公開担当者はどうすべきですか？",
+      "choices": [
+        {
+          "label": "公開を保留し、店舗のマッピングを追跡します。",
+          "verdict": "best",
+          "outcome": "公開前に欠落店舗を調査できます。",
+          "explain": "契約では各店舗の結果が必要です。",
+          "next": "second"
+        },
+        {
+          "label": "全社合計が一致するためレポートを承認する。",
+          "verdict": "avoid",
+          "outcome": "依然としてレポートのない店舗があります。",
+          "explain": "上位の合計だけでは構成要素を検証できません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "マッピングは修正されました。どの検査を繰り返すべきですか？",
+      "choices": [
+        {
+          "label": "最終ファイルのサイズだけを確認する。",
+          "verdict": "avoid",
+          "outcome": "店舗への割り当てが未確認のままです。",
+          "explain": "似たファイルでも業務キーは異なることがあります。"
+        },
+        {
+          "label": "店舗ごとの売上とキー網羅性を Silver と照合します。",
+          "verdict": "best",
+          "outcome": "相殺された差異を検出できます。",
+          "explain": "元の不具合では売上が店舗間で移動していました。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 説明コメントを品質チェックとして扱う。パイプラインが評価するBoolean式を記述してください。
 - `expect`を使い、無効な行が消えると思い込む。デフォルトでは行が保持されるため、除外が必要なら破棄ポリシーを選択してください。
 - メトリクスを確認せずにレコードを破棄する。件数を監視し、失敗率に大きな変化があれば調査してください。
 - 不完全なすべてのフィールドに`fail`を適用する。影響の小さいフィールドのノイズで有用な処理を停止させることがあります。失敗ポリシーは重要な不変条件に限定してください。
 - Goldの集計だけを検証する。ルールの意味が明確になる最も早いレイヤーにチェックを追加し、重要な公開出力も検証してください。
 - 期待条件に合格したことを、全体の正しさの証明として扱う。チェックで対象になるのは、記述した条件とパイプラインが処理するデータだけです。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 各期待条件ポリシーを、無効な行に求められる処理に対応付ける。
 - デフォルトの期待条件は無効なレコードを保持し、メトリクスを出力することを理解する。
 - 明示的なデータ品質要件を表す行レベルの条件を選ぶ。
 - パイプラインの期待条件メトリクスとイベントログの記録を使って、違反を監視する。
 - 検証と修復を区別する。ルールは不正なデータを検出または制御し、担当者は原因に対処する。
+:::
 
 ## まとめ
 

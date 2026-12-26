@@ -1,13 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-004
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-ing-2
+lang: ko
 title: COPY INTO를 사용해 오브젝트 스토리지 파일을 증분 로드
 summary: 안정적인 소스 경로와 명시적인 파일 선택을 사용해 재시도 시 이전에 처리한 파일을 다시 로드하지 않도록 합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into
+  title: Get started using COPY INTO to load data
+  checked: '2026-12-13'
+  expect:
+  - retriable and idempotent
+  - files in the source location that have already been loaded are skipped
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples
+  title: Common data loading patterns using COPY INTO
+  checked: '2026-12-13'
+  expect:
+  - If any data was already loaded from one of the files, the data isn't reloaded
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## 시나리오
+:::brief 시나리오
 한 소매 분석 팀은 Unity Catalog 볼륨에서 판매 시점 JSON 내보내기 파일이 들어 있는 일일 폴더를 받습니다. 이전 재시도에서 자체 제작한 추가 작업을 통해 같은 파일 이름을 두 번 로드해 일일 매출 합계가 부풀려졌습니다. 데이터 엔지니어는 예약된 로드를 반복 실행할 수 있도록 하고, 수정된 파일이 처리되는 방식을 파악하며, 대기 중인 분석가에게 안전한 검증 경로를 제공해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -54,20 +79,70 @@ FORMAT_OPTIONS ('multiLine' = 'true');
 ### 결과 읽기
 `COPY INTO` 출력을 일괄 처리 기록으로 취급합니다. 파일이 로드, 건너뜀 또는 검증에서 거부되었는지 기록합니다. 데이터 품질이 우려되는 경우 스테이징 대상을 사용해 게시 전에 개수와 필수 열을 비교합니다. 공휴일이나 매장 휴점으로 행 수가 적은 것은 정상일 수 있지만 업로드가 불완전하다는 의미일 수도 있습니다. 어제의 예상 값을 그대로 복사하지 말고 데이터 계약에 따라 임계값을 설정하세요. 파일 수를 매니페스트와 비교하는 검사는 일반적인 0이 아닌 행 수 검사보다 실행 가능한 정보를 제공하는 경우가 많습니다.
 
-## 흔한 문제
+:::predict 두 번째 증분 로드에서는 행이 추가되지 않습니다. 공급업체는 다른 파일을 보냈다고 합니다. 강제로 다시 로드하기 전에 운영자는 무엇을 확인해야 합니까?
+정확한 소스 경로, 파일 식별자, 도착 시각, 이전 로드 기록을 비교합니다. 새 객체가 선택한 경로와 파일 패턴에 맞는지 확인합니다. 공급업체 키가 대상에 있는지도 살펴봅니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-004-review",
+  "type": "branch",
+  "title": "공급업체 전달 조정",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "공급업체가 승인된 입력 접두사 밖에 새 객체를 배치했습니다. 어떻게 해야 합니까?",
+      "choices": [
+        {
+          "label": "원래 접두사를 강제로 다시 로드한다.",
+          "verdict": "avoid",
+          "outcome": "이미 처리한 파일을 다시 읽습니다.",
+          "explain": "누락된 객체는 선택 범위 밖에 그대로 남습니다."
+        },
+        {
+          "label": "합의된 접두사로 전달을 요청하고 객체 식별자를 확인한다.",
+          "verdict": "best",
+          "outcome": "객체가 정상 로드 경로로 들어갈 수 있습니다.",
+          "explain": "현재 선택 범위에는 해당 위치가 포함되지 않았습니다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "이제 객체가 로드됩니다. 주문 ID 일부는 어제 파일에도 있었습니다. 어떤 확인이 중요합니까?",
+      "choices": [
+        {
+          "label": "각 새 파일에 새 주문만 있다고 가정한다.",
+          "verdict": "avoid",
+          "outcome": "중복 업무 레코드가 남을 수 있습니다.",
+          "explain": "파일 식별자와 주문 식별자는 다릅니다."
+        },
+        {
+          "label": "대상에서 업무 키와 개정 규칙을 조정한다.",
+          "verdict": "best",
+          "outcome": "수정과 중복을 구분할 수 있습니다.",
+          "explain": "서로 다른 파일에 같은 주문이 들어갈 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 문제
 - **재시도를 위해 파일 이름을 바꾸는 경우.** 로더가 이미 처리한 파일을 인식할 수 있도록 동일한 소스 경로를 유지합니다.
 - **멱등성이 중복 레코드를 제거한다고 가정하는 경우.** 이전에 로드된 파일을 건너뛰는 것이지, 새 이름으로 전달된 중복 비즈니스 행을 제거하는 것이 아닙니다.
 - **범위가 넓은 공용 접두사를 지정하는 경우.** 선택 범위를 피드로 제한하고 일치하는 파일을 확인합니다.
 - **추론된 스키마가 계약을 정의하도록 두는 경우.** 다운스트림에서 사용하기 전에 필드와 유형을 검증합니다.
 - **범위가 제한되지 않은 파일 레이크에 이 패턴을 사용하는 경우.** 대규모에서는 다시 검토하고 적절한 경우 Auto Loader 또는 스트리밍 테이블을 사용합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 반복 실행 시 이미 로드된 파일이 어떻게 처리되는지 설명합니다.
 - 증분 일괄 처리에 적합한 소스 경로, 형식, 대상을 선택합니다.
 - 이름을 바꾼 중복 전달이 중복 행을 만들 수 있는 이유를 파악합니다.
 - 파일 검색 규모나 스키마 변경 빈도가 워크로드를 바꾸면 다른 수집 기본 요소를 선택합니다.
+:::
 
 ## 요약
 

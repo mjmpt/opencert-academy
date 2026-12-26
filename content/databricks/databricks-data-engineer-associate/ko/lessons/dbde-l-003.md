@@ -1,14 +1,37 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-003
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-1
+lang: ko
 title: 소스를 무작정 다시 읽지 않고 변경되는 파일 수집하기
 summary: 체크포인트와 스키마 제어를 사용해 증분 클라우드 파일 수집에 Auto Loader와 COPY INTO 중 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/index.html
+  title: What is Auto Loader?
+  checked: '2026-12-13'
+  expect:
+  - What is Auto Loader?
+- url: https://docs.databricks.com/en/ingestion/cloud-object-storage/copy-into/index.html
+  title: Get started using COPY INTO to load data
+  checked: '2026-12-13'
+  expect:
+  - COPY INTO
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 물류 팀은 하루 종일 클라우드 객체 스토리지에서 운송업체 배송 파일을 받습니다. 현재 노트북은 전체 디렉터리를 나열하고 실행할 때마다 모든 파일을 다시 로드하므로 중복 레코드가 생기고 실행 시간이 길어집니다. 운영자는 증분 수집 패턴을 선택하고, 재시작 상태를 보존하며, 데이터가 관리되는 Bronze 테이블에 들어가기 전에 새 열을 어떻게 처리할지 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -81,21 +104,25 @@ FORMAT_OPTIONS ('multiLine' = 'false');
 
 운영자는 플랫폼이 해당 데이터에 선택한 형식 옵션을 지원하는지, 테이블의 열 구조가 입력 레코드와 일치하는지 확인해야 합니다. 로드 기록이 어떻게 동작하는지 이해할 수 있도록 반복 실행과 추가 파일을 테스트합니다. 파트너가 수정된 파일을 새 이름으로 다시 보내면 작업은 이를 새 파일로 수집할 수 있습니다. 수정 정책은 파일 추적에 대한 가정이 아니라 다운스트림 데이터 모델에서 다뤄야 합니다.
 
-## 흔한 문제
+:::predict 소스가 수정된 파일을 이전 이름으로 게시합니다. 어제 레코드는 이미 대상으로 전달되었습니다. 수집 상태를 초기화하기 전에 복구 계획에서 무엇을 특정해야 합니까?
+수정된 전달, 영향을 받은 업무 키, 이전 쓰기를 확인합니다. 수정 행이 이전 버전을 어떻게 대체할지 정합니다. 디렉터리를 재생하면 관련 없는 이력이 반복될 수 있습니다.
+:::
 
+:::warning 흔한 문제
 - **실행할 때마다 전체 소스 경로를 다시 읽습니다.** 내구성 있는 진행 상태를 유지하는 증분 메커니즘을 사용하세요.
 - **체크포인트를 부주의하게 재사용하거나 삭제합니다.** 체크포인트와 스키마 위치를 명확한 책임자가 있는 파이프라인 상태로 관리하세요.
 - **파일 멱등성이 비즈니스 이벤트 중복 제거와 같다고 가정합니다.** 서로 다른 파일에 동일한 논리적 이벤트가 들어 있을 수 있습니다.
 - **정의된 대응 없이 스키마 변경을 허용합니다.** 진화 동작을 설정하고 유형 변경을 검증하세요.
 - **클라우드 사전 요건을 책임질 주체 없이 알림을 선택합니다.** 권한, 설정, 유지 관리 책임을 확인하세요.
 - **수집에 성공하면 데이터가 유효하다고 가정합니다.** 개수, 잘못된 레코드, 최신성, 다운스트림 품질 검사를 모니터링하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 도착 패턴과 파이프라인 인터페이스를 기준으로 Auto Loader 또는 `COPY INTO`를 선택합니다.
 - 체크포인트나 로드 추적이 증분 처리를 어떻게 지원하는지 설명합니다.
 - 스키마 추론과 진화를 명시적인 구성 선택으로 파악합니다.
 - 파일 수준 추적과 비즈니스 수준 중복 제거를 구분합니다.
+:::
 
 ## 요약
 

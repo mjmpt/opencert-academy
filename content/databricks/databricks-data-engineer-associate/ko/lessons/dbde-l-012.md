@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-012
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-3
+lang: ko
 title: 데이터의 의미를 유지하면서 행과 열 재구성
 summary: 결과 행의 단위를 문서화하면서 투영, 필터, 형 변환 및 배열 확장을 사용합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join
+  title: JOIN
+  checked: '2026-12-13'
+  expect:
+  - Returns the rows that have matching values
+  - Returns all values from the left table reference
+  - If you omit the join_criteria
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 한 장치 제조업체가 센서 판독값 배열과 중첩된 위치 객체가 포함된 원격 측정 이벤트를 받습니다. 분석가는 판독값당 한 행을 만들고, 선택한 필드의 이름을 바꾸며, 범위에 포함되지 않는 테스트 장치를 제거해야 합니다. 이전 변환은 배열을 평탄화했지만 이벤트 수준 필드를 복제했고 각 판독값을 원본으로 추적하기 어렵게 만들었습니다. 엔지니어는 데이터의 행 단위와 계보를 명확히 유지하면서 데이터를 재구성해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### 열, 행 및 스키마
@@ -68,19 +94,25 @@ readings = (expanded
 
 파이프라인은 스키마 변경에도 대비해야 합니다. 중첩 struct에 새 필드가 추가되어도 대상 계약 범위 밖이라면 안전하게 무시할 수 있습니다. 필드 형식이 바뀌거나 배열 이름이 변경되면 변환이 중단될 수 있으므로 명확한 실패 또는 격리 경로를 트리거해야 합니다. 스키마 오류가 빈 출력으로 바뀌도록 광범위한 예외 처리를 사용하지 마세요. 작업이 성공했다는 상태는 선언된 규칙에 따라 예상 레코드가 처리되었음을 의미해야 합니다.
 
-## 흔한 문제
+:::predict 피벗 결과에는 장치 유형마다 열이 하나씩 생깁니다. 새 센서 유형 이벤트는 존재하지만 게시된 열에는 없습니다. 담당자는 무엇을 살펴봐야 합니까?
+관측된 범주를 승인된 피벗 목록과 다운스트림 스키마에 대조합니다. 새 범주를 처리할 방법을 명시적으로 정하고 변환 전후 개수를 조정합니다.
+:::
+
+:::warning 흔한 문제
 - **explode가 행 수를 바꾼다는 점을 잊음.** 출력 행 단위를 정의하고 총계를 비교하기 전에 검증합니다.
 - **이벤트 키를 잃음.** 계보를 위해 변환 전반에 원본 식별자를 유지합니다.
 - **`distinct`을 키 기준 중복 제거로 사용함.** 키와 동률 해소 정책을 명시적으로 정의합니다.
 - **잘못된 수준에서 필터링함.** 상위 이벤트 조건과 요소 수준 조건을 분리합니다.
 - **보고 필요성을 고려하지 않고 빈 배열을 버림.** 대상 계약에 따라 일반 확장 또는 outer 확장을 선택합니다.
 - **텍스트 정리와 단위 변환을 혼동함.** 명시적 매핑이 있을 때만 변환 로직을 적용합니다.
+:::
 
-## 시험 중점 사항
+:::exam-lens 시험 중점 사항
 - 행 필터, 투영, 형 변환 및 이름 변경이 DataFrame에 미치는 영향을 예측합니다.
 - 배열을 explode하면 행 수와 행 단위가 바뀌는 이유를 설명합니다.
 - 빈 배열이나 null 배열이 있는 상위 행을 유지해야 할 때 outer 확장을 선택합니다.
 - 쓰기 전에 키를 유지하고 대상 스키마를 정의합니다.
+:::
 
 ## 요약
 - 열 작업은 이름, 형식 및 파생 값을 정의합니다.

@@ -1,14 +1,48 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-009
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-7
+lang: ja
 title: 進化するJSONと不透明なファイルをガバナンス下のDeltaに取り込む
 summary: 半構造化入力と非構造化入力に対して、型付きパース、VARIANT、バイナリ取り込みのいずれかを選択します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/semi-structured
+  title: Model semi-structured data (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - semi-structured data
+- url: https://docs.databricks.com/aws/en/ingestion/variant
+  title: Ingest data as semi-structured variant type (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - you can use the VARIANT type to ingest semi-structured data
+- url: https://docs.databricks.com/aws/en/ldp/from-json-schema-evolution
+  title: Infer and evolve the schema using from_json in pipelines (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - You want to enforce your data schema
+  - VARIANT is particularly well-suited to holding data that does not need to be schematized
+- url: https://docs.databricks.com/aws/en/query/formats/binary
+  title: Read binary files (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - reads binary files and converts each file into a single record
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 物流プラットフォームは、数百のパートナーからJSONイベントを受け取ります。ほとんどのパートナーは同じ出荷フィールドを送信しますが、一部のパートナーは予告なくネストされた属性を追加します。データガバナンスチームは調査のために元のペイロードを保持したい一方、アナリストは出荷状況や到着時刻を信頼できる列として必要としています。別のワークフローでは、JSONレコードとして扱えない配送書類のスキャンデータを受け取ります。エンジニアリングチームは、両方のフィードに適した取り込み表現を選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -80,21 +114,25 @@ WHERE payload:shipment_id IS NOT NULL;
 
 重要なフィードでは、パーサーの結果を、正常、必須フィールド欠落、型不正、未知のスキーマに分類して件数を追跡します。これらの割合の変化をアラートにします。行の半数を隔離テーブルに送りながら緑色の状態を維持するパイプラインは、正常ではありません。アナリストがキュレーション済みデータをクエリできても、未加工ペイロードやソース文書への広範なアクセス権を得ないよう、レビューにテーブル権限も含めてください。これにより、入力形式に柔軟に対応しつつ、ガバナンス下での取り込みを実現できます。
 
-## よくある落とし穴
+:::predict JSON フィールドが数値からネストされたオブジェクトに変わりました。ソースは画像ファイルも提供します。両方の入力を従来の数値パーサーに強制的に通すべきですか？
+元のペイロードを保全し、スキーマ不一致を記録してレビューします。バイナリデータは JSON 解析から分離し、安定したファイル識別子でレコードに関連付けます。
+:::
 
+:::warning よくある落とし穴
 - **VARIANTがスキーマ検証を意味すると考える。** キュレーション変換に明示的なチェックを追加してください。
 - **PDFや画像にVARIANTを使う。** 不透明なコンテンツにはファイルまたはバイナリの取り込みパターンを使用してください。
 - **パーサーだけを進化させ、Deltaターゲットを更新しない。** 各スキーマ境界を意図的に設定または変更してください。
 - **抽出した列だけを保持する。** 監査や再処理に必要な場合は、ソースコンテキストを保持してください。
 - **不正な行を記録せず、フィルターで破棄する。** 失敗を管理された隔離先に送り、その件数を測定してください。
 - **すべての利用者に未加工ペイロードを公開する。** キュレーション済みテーブルと未加工データの取り込み先には別々の権限を付与してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 柔軟な半構造化JSONにはVARIANTを選び、安定して検証済みのスキーマには型付きフィールドを選択します。
 - VARIANTの形式およびランタイムのサポート要件を把握します。
 - パーサー、取り込み、Deltaターゲットの各スキーマが独立して進化する理由を説明します。
 - 半構造化レコードと、不透明な非構造化ファイルを区別します。
+:::
 
 ## まとめ
 

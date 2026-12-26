@@ -1,15 +1,43 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-001
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-plat-1
+lang: pt-br
 title: Rastreie uma tabela Delta governada desde o armazenamento até o SQL
-summary: Relacione o armazenamento do lakehouse, as transações do Delta Lake e as permissões do Unity Catalog durante uma
-  alteração de acesso em produção.
+summary: Relacione o armazenamento do lakehouse, as transações do Delta Lake e as permissões do Unity Catalog durante uma alteração de acesso
+  em produção.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/en/lakehouse/index.html
+  title: What is a data lakehouse?
+  checked: '2026-12-13'
+  expect:
+  - combines the benefits of data lakes
+- url: https://docs.databricks.com/en/delta/index.html
+  title: What is Delta Lake in Databricks?
+  checked: '2026-12-13'
+  expect:
+  - optimized storage layer
+- url: https://docs.databricks.com/en/data-governance/unity-catalog/index.html
+  title: What is Unity Catalog?
+  checked: '2026-12-13'
+  expect:
+  - unified governance layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe regional de análise de saúde transferiu extrações de atendimentos de uma coleção de notebooks para um lakehouse compartilhado. Um analista de relatórios consegue consultar uma tabela, mas recebe um erro de acesso em outra tabela do mesmo catálogo. O operador da plataforma precisa explicar qual camada armazena os registros, qual camada governa o acesso às tabelas e o que deve ser inspecionado antes de alterar as concessões.
+:::
 
 ## O que você precisa saber
 
@@ -58,21 +86,25 @@ Ao investigar uma tabela, identifique separadamente o objeto do catálogo e a re
 
 Um registro de revisão útil inclui a entidade, o nome completo do objeto, a ação solicitada, as concessões relevantes e o recurso de computação usado no teste. Evite copiar linhas de pacientes ou clientes para um chamado. Uma consulta de metadados ou um erro com dados ocultados geralmente basta para mostrar se a falha ocorre durante a resolução do nome, a autorização ou a execução. Isso fornece aos responsáveis pela plataforma e pelos dados um histórico compartilhado de evidências sem expor os registros subjacentes.
 
-## Erros comuns
+:::predict Uma listagem de armazenamento inclui arquivos de uma correção anterior. O resultado atual de SQL omite as linhas substituídas. Que evidência deve esclarecer a divergência?
+Identifique a tabela registrada e o instantâneo Delta usado pela consulta. Compare os arquivos ativos dessa versão com o histórico da correção. Um diretório pode conter arquivos fora do instantâneo atual.
+:::
 
+:::warning Erros comuns
 - **Confundir permissão de computação com permissão de tabela.** Um usuário pode ter permissão para iniciar um warehouse, mas não ter `SELECT` em uma tabela.
 - **Presumir que o cluster é proprietário dos dados.** Clusters executam tarefas; os dados duráveis das tabelas são armazenados separadamente.
 - **Tratar uma pasta de arquivos Parquet como equivalente a uma tabela Delta governada.** Verifique o formato da tabela e seu registro no catálogo.
 - **Conceder acesso em um escopo mais amplo do que o necessário.** Identifique o privilégio ausente e use o menor escopo de objeto aprovado.
 - **Excluir arquivos do armazenamento para corrigir um problema de acesso.** Resolva as concessões do catálogo e a identidade do objeto antes de mexer nos dados.
 - **Prometer recuperação histórica ilimitada.** Verifique a retenção e os requisitos operacionais de recuperação antes de depender de versões antigas.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie a camada de armazenamento do lakehouse, os recursos de tabela do Delta Lake, a governança do Unity Catalog e a computação.
 - Interprete um nome de tabela de três partes e identifique o catálogo, o esquema e a tabela.
 - Reconheça por que tanto os privilégios de uso do namespace quanto os privilégios do objeto são importantes.
 - Escolha uma camada adequada para solucionar problemas com base na falha observada.
+:::
 
 ## Resumo
 

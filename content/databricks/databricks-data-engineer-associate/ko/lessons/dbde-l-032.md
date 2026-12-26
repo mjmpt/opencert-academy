@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-032
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-3
+lang: ko
 title: 필터와 마스크로 행과 값을 제한하기
 summary: 선택한 거버넌스 목표에 맞는 Unity Catalog 보안 제어를 검토합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/
+  title: Row filters and column masks
+  checked: '2026-12-13'
+  expect:
+  - row filters and column masks
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply
+  title: Manually apply row filters and column masks
+  checked: '2026-12-13'
+  expect:
+  - Each table can have only one row filter
+  - The SQL UDF is what you apply as the row filter or column mask
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 분석 그룹이 고객 테이블을 지역 관리자 및 지원 분석가와 공유합니다. 관리자는 자신에게 할당된 지역의 행을 볼 수 있어야 하며, 지원팀은 고객 ID를 볼 수 있지만 원본 이메일 주소는 절대 볼 수 없어야 합니다. 테이블 소유자는 쿼리 중에 이러한 규칙을 적용하고 테이블 수준 제어와 중앙 집중식 정책 중 어떤 것이 적절한지 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -73,22 +97,26 @@ ALTER COLUMN email SET MASK governance.mask_email;
 
 사고가 발생하면 증상이 권한 부여 실패인지, 필터가 더 적은 행을 반환하는 것인지, 마스크가 값을 변경하는 것인지 파악하세요. 권한 부여와 연결된 필터 및 마스크 정의를 검사하세요. ABAC의 경우 적용 중인 정책과 태그 할당을 확인하세요. “데이터 누락” 보고가 행 보안의 예상 결과일 수 있습니다. 데이터 소유자가 사용자의 범위를 변경해야 한다고 확인하기 전까지 필터를 제거하지 마세요.
 
-## 일반적인 함정
+:::predict 분석가에게 `SELECT`가 부여된 `retail.gold.customer_orders` 테이블이 있지만 `US` 행과 `REDACTED` 이메일 값만 보입니다. 행 필터는 다른 리전에서 false를 반환하고 열 마스킹은 지원 사용자에게 적용됩니다. 이것은 테이블 권한 부여 실패의 증거입니까?
+아니요. 테이블 권한은 쿼리를 허용하고 행 필터와 마스킹은 쿼리 시점의 결과를 제한합니다. 분석가의 ID와 그룹 구성원을 확인하고, 연결된 함수와 유형을 살핀 뒤 예상 행 및 값을 승인된 정책과 비교합니다. 데이터 소유자가 범위 변경을 승인하기 전에는 제어를 제거하지 않습니다.
+:::
 
+:::warning 일반적인 함정
 - **필터가 읽기 액세스 권한을 부여한다고 가정하기.** 기본 `USE` 및 `SELECT` 권한을 별도로 부여하세요.
 - **적용 범위 확인 절차 없이 동일한 테이블 수준 제어를 반복 적용하기.** 태그와 공유 규칙이 올바른 모델이라면 ABAC를 선택하세요.
 - **함수 유형을 무시하기.** 매개변수 유형과 마스크 반환 유형을 대상 스키마와 비교하여 확인하세요.
 - **테이블 소유자로만 테스트하기.** 소유자에게 표시되는 결과는 제한된 사용자의 경험을 나타내지 않을 수 있습니다.
 - **숨겨진 컬럼을 보호된 데이터로 취급하기.** 지원되는 모든 쿼리 경로를 확인하고 직접 파일 액세스를 제한하세요.
 - **행이 줄어든 것을 파이프라인 결함으로 해석하기.** 먼저 적용 중인 필터와 사용자의 ID 컨텍스트를 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 행 필터가 행을 제외하는 방식과 마스크가 값을 변환하는 방식을 설명합니다.
 - 두 메커니즘 모두 객체 권한에 추가로 제한을 적용한다는 점을 파악합니다.
 - 특정 객체에는 테이블 수준 제어를, 재사용 가능한 태그 기반 규칙에는 ABAC를 선택합니다.
 - 테이블 수준 변경에 필요한 소유자 또는 `MANAGE` 요건을 파악합니다.
 - UDF 인수, 출력 유형, ID 동작 및 지원되는 액세스 경로를 검증합니다.
+:::
 
 ## 요약
 

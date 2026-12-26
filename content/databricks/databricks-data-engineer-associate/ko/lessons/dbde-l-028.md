@@ -1,14 +1,40 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-028
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-4
+lang: ko
 title: 변화하는 쿼리 패턴에 맞춰 테이블 레이아웃 선택
 summary: 변화하는 쿼리 패턴에 맞춰 테이블 레이아웃을 선택합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/tables/clustering
+  title: Use liquid clustering for tables
+  checked: '2026-12-13'
+  expect:
+  - Liquid clustering is a data layout optimization technique
+  - CLUSTER BY phrase
+  - not compatible with partitioning or ZORDER
+- url: https://docs.databricks.com/aws/en/optimizations/predictive-optimization
+  title: Predictive optimization for Unity Catalog managed tables
+  checked: '2026-12-13'
+  expect:
+  - Predictive optimization automatically runs
+  - Unity Catalog managed tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 배송 회사에 수년간의 소포 이벤트가 저장된 Delta 테이블이 있습니다. 분석가들은 이제 배송 거점, 서비스 등급, 이벤트 날짜로 필터링하지만, 기존 테이블은 월별로만 파티션되어 있습니다. 매주 진행되는 유지 관리 시간에는 파티션을 변경하고 Z-order 열을 조정하는 데 시간을 쓰지만, 새 대시보드는 여전히 너무 많은 파일을 스캔합니다. 데이터 플랫폼 엔지니어는 새로운 액세스 패턴이 생길 때마다 파티션 스키마를 다시 만들지 않고도 이에 적응할 수 있는 레이아웃 전략을 선택해야 합니다.
+:::
 
 ## 알아야 할 사항
 
@@ -69,21 +95,71 @@ ALTER TABLE logistics.analytics.parcel_events ENABLE PREDICTIVE OPTIMIZATION;
 
 배송 거점별 크기 편차가 큰 워크로드는 추가로 주의해야 합니다. 한 배송 거점에서 대부분의 이벤트가 생성된다면 배송 거점만 기준으로 클러스터링해도 각 쿼리의 작업량이 균형을 이루지 못할 수 있습니다. 엔지니어는 레이아웃 키를 무작정 더해 해결하려 하지 말고 쿼리의 조건과 데이터 분포를 살펴봅니다. Liquid clustering은 스토리지 구성과 파일 건너뛰기에 영향을 줍니다. 비효율적인 조인이나 잘못된 필터 표현식, 컴퓨팅 병목 현상을 그 자체로 해결하지는 않습니다.
 
-## 흔한 실수
+:::predict `CLUSTER BY (depot_id, event_date)`를 설정한 뒤 팀은 `OPTIMIZE`를 실행했습니다. 고정 쿼리 집합에서 스캔 바이트는 줄었지만 쓰기 지연은 늘었고 한 물류 거점이 여전히 이벤트 대부분을 차지합니다. 클러스터링 키를 바로 더 추가해야 합니까?
+아니요. 관측된 스캔 개선과 쓰기 비용을 따로 유지하고 쿼리 조건자와 물류 거점별 분포를 조사합니다. 남은 불균형은 키 부족보다 워크로드 형태 때문일 수 있으며, liquid clustering만으로 Spark 조인 병목이 해결되지는 않습니다. 권한 있는 담당자가 대표 쿼리와 유지 관리 측정값을 검토한 뒤 레이아웃 변경을 결정하게 합니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-028-layout-branch",
+  "type": "branch",
+  "title": "테이블 레이아웃 증거 검토",
+  "start": "measure",
+  "nodes": {
+    "measure": {
+      "prompt": "`CLUSTER BY (depot_id, event_date)`와 `OPTIMIZE` 이후 고정 쿼리 집합의 스캔 바이트는 줄었지만, 쓰기 지연은 증가했고 한 물류 거점이 이벤트 대부분을 차지합니다. 담당자는 다음에 무엇을 해야 합니까?",
+      "choices": [
+        {
+          "label": "키를 바꾸기 전에 쿼리 조건자, 물류 거점별 분포, 스캔 바이트, 쓰기 지연, 유지 관리 시간을 비교한다.",
+          "verdict": "best",
+          "outcome": "다음 판단은 워크로드와 운영 측정값을 근거로 합니다.",
+          "explain": "Liquid clustering은 파일 구성과 데이터 건너뛰기에 영향을 줍니다. 대표 쿼리와 쓰기 증거로 레이아웃 이득과 컴퓨팅 단계의 데이터 불균형을 구분할 수 있습니다.",
+          "next": "predictive"
+        },
+        {
+          "label": "자주 선택하는 열을 모두 클러스터링 키로 즉시 추가한다.",
+          "verdict": "avoid",
+          "outcome": "남은 비용 문제를 키가 해결한다는 증거 없이 레이아웃을 바꿉니다.",
+          "explain": "측정 결과에는 스캔 바이트 감소와 쓰기 지연 증가가 함께 나타났습니다. 키를 더 추가하면 유지 관리 비용이 늘 수 있으며, 데이터 불균형 워크로드 자체가 균형 잡히지는 않습니다."
+        }
+      ]
+    },
+    "predictive": {
+      "prompt": "대상 관리 테이블에서 예측 최적화가 활성화되어 있습니다. 예약된 `OPTIMIZE` 작업도 있습니다. 운영자는 무엇을 확인해야 합니까?",
+      "choices": [
+        {
+          "label": "설정을 켰으니 최적화가 실행되었다고 가정하고 이력을 보지 않은 채 예약 작업을 삭제한다.",
+          "verdict": "avoid",
+          "outcome": "테이블에 필요한 유지 관리가 적용되지 않을 수 있습니다.",
+          "explain": "설정을 바꿨다는 사실은 특정 작업이 완료되었다는 증거가 아닙니다. 먼저 실제 설정 상태와 작업 이력을 확인합니다."
+        },
+        {
+          "label": "예약 작업이 중복 작업인지 결정하기 전에 실제 설정, 테이블 적격성, 커밋, 작업 이력을 확인한다.",
+          "verdict": "best",
+          "outcome": "유지 관리 책임을 관측된 플랫폼 동작에 따라 정합니다.",
+          "explain": "설정만으로 작업이 실제 실행되었다고 입증할 수 없습니다. 예약 유지 관리를 추가하거나 제거하기 전에 기존 동작을 파악해야 합니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔한 실수
 - **클러스터링과 파티셔닝 또는 Z-order를 함께 사용합니다.** 테이블의 기존 레이아웃을 확인하고, 호환되지 않는 방식을 겹쳐 사용하지 말고 지원되는 전략을 사용합니다.
 - **키 변경을 재작성 완료로 간주합니다.** 대상 데이터가 물리적으로 클러스터링되도록 유지 관리 작업을 예약하거나 실행 여부를 확인합니다.
 - **직감만으로 키를 선택합니다.** 실제 필터 패턴과 대표 쿼리 측정 결과를 기준으로 선택을 확인합니다.
 - **Predictive optimization이 외부 테이블에도 적용된다고 가정합니다.** 해당 테이블이 지원되는 Unity Catalog 관리형 테이블인지 확인합니다.
 - **설정을 활성화하면 즉시 유지 관리가 수행된다고 예상합니다.** 전제 조건을 확인하고 문서화된 비동기 프로세스가 테이블을 평가할 때까지 기다립니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - Liquid clustering이 고정 파티셔닝 및 Z-ordering과 어떻게 다른지 설명합니다.
 - 액세스 패턴이 바뀌면 클러스터링 키도 발전할 수 있음을 파악합니다.
 - 테이블 레이아웃 구성과 파일을 클러스터링하는 작업을 구분합니다.
 - Predictive optimization이 대상 요건을 충족하는 관리형 테이블의 자동 유지 관리 기능임을 파악합니다.
 - 테이블의 거버넌스 유형과 워크로드 증거를 적절한 유지 관리 방식에 연결합니다.
+:::
 
 ## 요약
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance team’s weekday close job reports “Succeeded with failures,” but the ledger extract is missing. The run contains several parallel validation tasks and a final publish task. An alert includes only the job name, so the responder must find the failed task, determine what was blocked, and decide whether a repair is safe.
+:::
 
 ## What you need to know
 
@@ -78,22 +78,72 @@ The responder verifies the identity change in the approved audit trail and confi
 
 Capture the run’s trigger and parameters with the task error. Identical code may behave differently when a source date, identity, or optional branch parameter changes.
 
-## Common pitfalls
+:::predict In the finance close run, two validation branches succeeded, reconciliation failed with a source-table access error, and publish was skipped. The prior run used the same code but a different run-as identity. What should the responder verify before repairing or rerunning the job?
+Check the approved audit trail for the identity change and inspect that principal's source-table privileges. Restore the intended identity through reviewed configuration, then verify the reconciliation write semantics and whether repeating it is safe. Preserve the failed run ID, repair only the affected portion, and confirm the publish task and output before reporting recovery.
+:::
 
+```oca-lab
+{
+  "id": "dbde-026-failed-task-branch",
+  "type": "branch",
+  "title": "Repair the failed finance close task",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "Reconciliation failed with a source-table access error; validations succeeded and publish was skipped. The run-as identity changed since yesterday. What should the responder inspect first?",
+      "choices": [
+        {
+          "label": "Verify the identity change in the audit trail and check that principal's required table privilege.",
+          "verdict": "best",
+          "outcome": "The diagnosis follows the failing operation and changed identity",
+          "explain": "The source access error and changed run-as identity provide a specific hypothesis. Confirm both through approved audit and grant evidence.",
+          "next": "repair"
+        },
+        {
+          "label": "Increase the cluster size and rerun the entire job to clear the failed state.",
+          "verdict": "avoid",
+          "outcome": "The access denial remains unexplained",
+          "explain": "The first failing operation is an authorization error, not evidence of insufficient compute. Scaling and repeating every task can add risk without restoring the missing privilege."
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "The intended identity is restored. Reconciliation uses a merge keyed by source transaction ID. How should the recovery be verified?",
+      "choices": [
+        {
+          "label": "Repair the failed portion, inspect task outcomes and output count, and confirm the publish leaf succeeded.",
+          "verdict": "best",
+          "outcome": "Recovery evidence covers the repaired data path",
+          "explain": "The merge key supports a safe repeat only after its semantics are confirmed. Keep the original run ID and verify downstream publication rather than inferring success from a repair command."
+        },
+        {
+          "label": "Overwrite the original incident details with the new successful run status.",
+          "verdict": "avoid",
+          "outcome": "The initial failure and repair trail are lost",
+          "explain": "The incident record should preserve both the failed run and repaired attempt so operators can review the cause and outcome."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating the job status as proof that every task succeeded. Inspect task states and required outputs.
 - Starting diagnosis at the final skipped task. Find the earliest failure in dependency order.
 - Repairing without checking write idempotency. Confirm duplicate and overwrite behavior first.
 - Repeating a failed run with unchanged permissions or parameters. Correct the underlying condition.
 - Confusing a waiting task with a slow-running task. Compare start time and execution duration.
 - Losing the original run context. Preserve run IDs, logs, parameters, and repair history.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Locate failed and skipped tasks through the job graph and run details.
 - Explain that overall job outcome depends on leaf task outcomes.
 - Use task history, logs, parameters, and dependencies to find the first failure.
 - Distinguish a blocker or startup delay from a task with long execution time.
 - Consider write semantics before repairing or rerunning a job.
+:::
 
 ## Summary
 

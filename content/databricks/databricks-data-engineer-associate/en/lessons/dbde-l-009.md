@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics platform receives JSON events from hundreds of partners. Most partners send the same shipment fields, but a few add nested attributes without notice. The data governance team wants the original payload retained for investigation, while analysts need reliable columns for shipment status and arrival time. A separate workflow receives scanned delivery documents that cannot be treated as JSON records. The engineering team must select a landing representation for both feeds.
+:::
 
 ## What you need to know
 
@@ -115,21 +115,25 @@ A schema change can also be a rename or type shift. Treat a renamed field as a n
 
 For high-value feeds, track counts by parser outcome: valid, missing required field, invalid type, and unknown schema. Alert on changes in those ratios. A pipeline that remains green while sending half of its rows to quarantine is not healthy. Include table permissions in the review so analysts can query curated data without gaining broad access to raw payloads or source documents. This is how governed landing can coexist with flexible input formats.
 
-## Common pitfalls
+:::predict A JSON field changes from a number to a nested object. The source also supplies image files. Should the team force both inputs through the old numeric parser?
+Preserve the original payloads and capture the schema mismatch for review. Keep binary content separate from JSON parsing and link it to the record using stable file identifiers.
+:::
 
+:::warning Common pitfalls
 - **Assuming VARIANT means schema validation.** Add explicit checks in curated transformations.
 - **Using VARIANT for PDFs or images.** Use a file or binary landing pattern for opaque content.
 - **Evolving the parser but not the Delta target.** Configure or alter each schema boundary deliberately.
 - **Keeping only extracted columns.** Preserve source context when audit and reprocessing needs require it.
 - **Dropping malformed rows through a filter without recording them.** Route failures to a controlled quarantine and measure them.
 - **Exposing raw payloads to every consumer.** Grant curated tables and raw landing separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select VARIANT for flexible semi-structured JSON and typed fields for stable validated schemas.
 - Recognize format and runtime support requirements for VARIANT.
 - Explain why parser, ingestion, and Delta target schemas evolve independently.
 - Distinguish semi-structured records from opaque unstructured files.
+:::
 
 ## Summary
 

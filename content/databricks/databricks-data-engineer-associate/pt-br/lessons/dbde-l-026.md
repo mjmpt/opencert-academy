@@ -1,15 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-026
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-2
+lang: pt-br
 title: Encontrar bloqueios e falhas nas execuções do Lakeflow Jobs
-summary: Use o status do job, os grafos de tarefas, as linhas do tempo e o histórico de execuções para rastrear problemas
-  de execução.
+summary: Use o status do job, os grafos de tarefas, as linhas do tempo e o histórico de execuções para rastrear problemas de execução.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/monitor
+  title: Monitor Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - browse a history of runs for each job, and inspect the details of individual job runs
+- url: https://docs.databricks.com/aws/en/jobs/repair-job-failures
+  title: Troubleshoot and repair job failures
+  checked: '2026-12-13'
+  expect:
+  - failed task
+  - matrix view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 O job de fechamento dos dias úteis de uma equipe financeira informa “Concluído com falhas”, mas a extração do livro-razão está ausente. A execução contém várias tarefas de validação paralelas e uma tarefa final de publicação. Um alerta inclui apenas o nome do job, portanto a pessoa responsável precisa encontrar a tarefa com falha, determinar o que foi bloqueado e decidir se é seguro fazer uma correção.
+:::
 
 ## O que você precisa saber
 
@@ -53,22 +76,72 @@ A pessoa responsável verifica a alteração de identidade no registro de audito
 
 Registre o acionador e os parâmetros da execução junto com o erro da tarefa. O mesmo código pode se comportar de maneira diferente quando a data de origem, a identidade ou um parâmetro de ramificação opcional muda.
 
-## Armadilhas comuns
+:::predict Na execução de fechamento financeiro, dois ramos de validação tiveram sucesso, a reconciliação falhou com erro de acesso à tabela de origem e a publicação foi ignorada. A execução anterior usou o mesmo código, mas outra identidade de execução. O que o responsável deve verificar antes de reparar ou repetir o job?
+Confira a alteração de identidade no registro de auditoria aprovado e inspecione as permissões dessa identidade na tabela de origem. Restaure a identidade prevista por meio da configuração revisada, confirme a semântica de gravação da reconciliação e se a repetição é segura. Preserve o ID da execução que falhou, repare apenas a parte afetada e confirme a tarefa de publicação e sua saída antes de informar a recuperação.
+:::
 
+```oca-lab
+{
+  "id": "dbde-026-failed-task-branch",
+  "type": "branch",
+  "title": "Repare a tarefa de fechamento financeiro que falhou",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "A reconciliação falhou com erro de acesso à tabela de origem; as validações passaram e a publicação foi ignorada. A identidade de execução mudou desde ontem. O que o responsável deve inspecionar primeiro?",
+      "choices": [
+        {
+          "label": "Verifique a alteração de identidade no registro de auditoria e confira a permissão necessária dessa identidade na tabela.",
+          "verdict": "best",
+          "outcome": "O diagnóstico se concentra na operação que falhou e na identidade alterada",
+          "explain": "O erro de acesso à origem e a mudança da identidade de execução sustentam uma hipótese específica. Confirme ambos com evidências aprovadas de auditoria e permissões.",
+          "next": "repair"
+        },
+        {
+          "label": "Aumente o tamanho do cluster e repita o job inteiro para limpar o estado de falha.",
+          "verdict": "avoid",
+          "outcome": "A negação de acesso continua sem explicação",
+          "explain": "A primeira operação com falha apresentou um erro de autorização, não uma evidência de computação insuficiente. Redimensionar e repetir todas as tarefas pode aumentar o risco sem restaurar a permissão ausente."
+        }
+      ]
+    },
+    "repair": {
+      "prompt": "A identidade prevista foi restaurada. A reconciliação usa uma mesclagem pela ID da transação de origem. Como a recuperação deve ser verificada?",
+      "choices": [
+        {
+          "label": "Repare a parte que falhou, inspecione os resultados das tarefas e a contagem de saída, e confirme que a tarefa final de publicação terminou com sucesso.",
+          "verdict": "best",
+          "outcome": "A evidência de recuperação cobre o fluxo de dados reparado",
+          "explain": "A chave de mesclagem só permite uma repetição segura depois que sua semântica é confirmada. Preserve o ID da execução original e verifique a publicação seguinte, em vez de inferir sucesso a partir do comando de reparo."
+        },
+        {
+          "label": "Sobrescreva os detalhes originais do incidente com o status da nova execução bem-sucedida.",
+          "verdict": "avoid",
+          "outcome": "O registro da falha inicial e da recuperação se perde",
+          "explain": "O registro do incidente deve preservar a execução que falhou e a tentativa de reparo para que os operadores possam revisar a causa e o resultado."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Tratar o status do job como prova de que todas as tarefas foram concluídas com sucesso. Inspecione os estados das tarefas e as saídas necessárias.
 - Começar o diagnóstico pela última tarefa ignorada. Encontre a falha mais antiga na ordem das dependências.
 - Reparar sem verificar a idempotência das gravações. Confirme primeiro o comportamento de duplicação e sobrescrita.
 - Repetir uma execução com falha mantendo as mesmas permissões ou parâmetros. Corrija a condição subjacente.
 - Confundir uma tarefa em espera com uma tarefa de execução lenta. Compare o horário de início e a duração da execução.
 - Perder o contexto da execução original. Preserve os IDs de execução, logs, parâmetros e histórico de reparos.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Localize tarefas com falha e ignoradas no grafo do job e nos detalhes da execução.
 - Explique que o resultado geral do job depende dos resultados das tarefas folha.
 - Use o histórico de tarefas, logs, parâmetros e dependências para encontrar a primeira falha.
 - Diferencie um bloqueio ou atraso na inicialização de uma tarefa com longo tempo de execução.
 - Considere a semântica de gravação antes de reparar ou executar novamente um job.
+:::
 
 ## Resumo
 

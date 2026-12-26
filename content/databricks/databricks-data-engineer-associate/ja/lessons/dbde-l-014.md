@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-014
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-5
+lang: ja
 title: 測定した証拠に基づいて Spark をチューニングする
 summary: 測定した証拠に基づいて Spark をチューニングする。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/gcp/en/optimizations/aqe
+  title: Adaptive query execution
+  checked: '2026-12-13'
+  expect:
+  - Most workloads don’t need to change the defaults
+  - compare the current or final plan with the initial plan
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices
+  title: Performance efficiency best practices
+  checked: '2026-12-13'
+  expect:
+  - Use adaptive query execution
+  - Dynamically coalesces partitions after shuffle exchange
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 サブスクリプション分析チームは、夜間の顧客集計に42分かかっていることを把握しています。最近のコード変更で結合が追加され、実行時間が長くなりましたが、レポートの締め切り前に Spark の設定をチューニングするようエンジニアに依頼されています。有効な対応は、コストの高いステージを特定し、根拠のある変更を1つテストして、管理された条件下で同じワークロードを比較することです。
+:::
 
 ## 知っておくべきこと
 
@@ -53,22 +78,26 @@ print(spark.conf.get("spark.databricks.optimizer.adaptive.enabled"))
 
 最初の対応として AQE を無効にしないでください。ドキュメントに記載されたデフォルトでは複数の適応機能が有効になっており、Databricks によると、ほとんどのワークロードでは設定を変更する必要はありません。固定設定が正当化される場合は、その理由、適用範囲、ロールバック値を記録します。変更後は、クラスター負荷が同等の条件で再実行します。速度だけでなく、出力行数とチェックサムも確認します。結合の意味が変わって速くなったクエリは、最適化として失敗です。コンピュートの種類、Photon、自動スケーリングを変更する場合は、結果の要因を特定できるよう、それぞれを別の実験として扱います。
 
-## よくある落とし穴
+:::predict あるタスクは他のタスクよりはるかに多くのレコードを読み、全体の終了よりかなり遅れて完了します。最初の試行で全エグゼキューターを 2 倍にするべきですか？
+遅いパーティションのキー頻度、シャッフルバイト、スピルを比較します。同じ入力で対象を絞った分散方法の変更を試し、合計実行時間に加えて最長タスクも比較します。
+:::
 
+:::warning よくある落とし穴
 - **合計実行時間だけでチューニングする。** ステージとタスクの証拠を調べて、ボトルネックを特定します。
 - **複数の変数をまとめて変更する。** 一度に変更する設定は1つにして、実験の要因を特定できるようにします。
 - **AQE が結合を並べ替えると思い込む。** 結合順序が重要な場合は、有用な統計情報を収集し、選択されたプランを確認します。
 - **AQE を確認する前にシャッフル数を固定する。** まず最終プランと実際のパーティションサイズを確認します。
 - **大きすぎるリレーションをブロードキャストする。** ヒントを適用する前に、サイズと結合の種類を確認します。
 - **結果を確認せず、速い実行を成功とみなす。** パフォーマンスに加えて、行数と正確性も比較します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ステージのメトリクスを読み、データの偏り、過剰なタスク、シャッフルの負荷、入力データ量を区別する。
 - AQE が実行時に適応できる内容と、統計情報やクエリの変更が必要な内容を説明する。
 - Spark の設定変更に対する、管理された測定方法を選ぶ。
 - シャッフルパーティションと適応型の統合の役割を理解する。
 - 実行時間の最適化後に、出力の正確性を再確認する。
+:::
 
 ## まとめ
 

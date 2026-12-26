@@ -1,14 +1,45 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-020
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-jobs-4
+lang: ja
 title: 依存ジョブを時間とデータのシグナルで調整する
 summary: パイプラインの各段階が上流の準備状況に依存する場合、時刻ベースのオーケストレーションとデータ駆動型の開始方法を選択します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/triggers
+  title: Automate jobs with schedules and triggers (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - On the update of source tables
+  - On a time-based schedule
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - when all tables being monitored by the trigger are updated
+  - when new data is ready
+- url: https://docs.databricks.com/aws/en/jobs/file-arrival-triggers
+  title: Trigger jobs when new files arrive (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - useful when a scheduled job's efficiency is compromised by irregular new data arrivals
+  - Wait after last change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは、日次の品質ダッシュボード向けに、受診記録、医療従事者の割り当て、施設のステータスという3つの上流フィードを扱っています。各フィードには独自の配信スケジュールがあり、2つのソースしか到着していない段階でダッシュボードが更新されたことが何度かありました。運用責任者は、データの鮮度と一貫性のあるレポート用スナップショットの両立を図る依存関係の戦略を必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -50,22 +81,26 @@ summary: パイプラインの各段階が上流の準備状況に依存する�
 
 いずれかのトリガーを有効にする前に、ジョブの**スケジュールとトリガー**設定を開き、監視対象のオブジェクト名、トリガー条件、最小間隔、変更後の待機時間を確認します。詳細設定でジョブの同時実行とキュー動作を確認してください。管理されたワークスペースで遅延したソースをシミュレートし、出力が早まって公開されないことを確認します。シミュレーション後に実行履歴を確認し、その実行のソースウォーターマーク、判断、出力バージョンを運用ログに記録します。
 
-## よくある落とし穴
+:::predict 3 つの上流フィードは別々の更新スケジュールです。最も遅いフィードが期限に間に合わず、残り 2 つは完了しました。オーケストレーターは何を報告すべきですか？
+不足しているフィード、レポート日、最後に確認できた状態を明示します。依存するレポートは保留し、担当者へ通知します。遅延フィードが到着したら、3 つすべての入力バージョンを再確認します。
+:::
 
+:::warning よくある落とし穴
 - スケジュールされた開始を、上流処理の完了を示すものとみなす。ジョブ内でソースのウォーターマークまたは完了状態を検証する。
 - 監視対象の入力が異なる頻度で更新されるのに、全テーブル条件を使う。データ製品に別々のワークフローが必要か見直す。
 - 同一サイクルのスナップショットが必要なレポートに、いずれかの条件を使う。共通のバッチ識別子を検証するか、準備状況のロジックを使う。
 - 更新のないテーブルを、データ欠落とみなす。更新イベントを必須にする前に、その入力で変更がない状態が有効か確認する。
 - 冪等性を確保せずにバックアップスケジュールを追加する。どちらのトリガー経路でも同じバッチを安全に処理できるようにする。
 - ジョブの同時実行を無視する。実行中に準備完了イベントが届く可能性があるため、キューと追いつき動作を確認する。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 予測可能な時刻の期限とイベントベースの準備状況を区別する。
 - ソース間の依存関係に基づいて、監視対象テーブルのいずれか、またはすべての動作を選択する。
 - ファイルイベント、テーブルイベント、ジョブ完了のうち、どれが依存関係を表すかを見極める。
 - 設計で同時実行とイベントの繰り返しを考慮する。
 - イベントのタイミングだけではデータの一貫性を確認できない場合、タスクレベルの検証を追加する。
+:::
 
 ## まとめ
 

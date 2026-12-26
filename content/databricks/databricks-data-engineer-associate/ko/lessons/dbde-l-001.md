@@ -1,14 +1,42 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-001
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-plat-1
+lang: ko
 title: 거버넌스가 적용된 Delta 테이블을 저장소부터 SQL까지 추적하기
 summary: 프로덕션 액세스 변경 시 레이크하우스 저장소, Delta Lake 트랜잭션, Unity Catalog 권한의 관계를 파악합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/en/lakehouse/index.html
+  title: What is a data lakehouse?
+  checked: '2026-12-13'
+  expect:
+  - combines the benefits of data lakes
+- url: https://docs.databricks.com/en/delta/index.html
+  title: What is Delta Lake in Databricks?
+  checked: '2026-12-13'
+  expect:
+  - optimized storage layer
+- url: https://docs.databricks.com/en/data-governance/unity-catalog/index.html
+  title: What is Unity Catalog?
+  checked: '2026-12-13'
+  expect:
+  - unified governance layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 보건 분석팀이 여러 노트북에 흩어져 있던 진료 기록 추출 데이터를 공유 레이크하우스로 옮겼습니다. 보고서 분석가는 한 테이블은 쿼리할 수 있지만 같은 카탈로그의 다른 테이블에서는 액세스 오류가 발생합니다. 플랫폼 운영자는 어떤 계층에 레코드가 저장되는지, 어떤 계층이 테이블 액세스를 관리하는지, 권한을 변경하기 전에 무엇을 확인해야 하는지 설명해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -57,21 +85,25 @@ GRANT SELECT ON TABLE main.clinical.encounters TO `claims_readers`;
 
 유용한 검토 기록에는 주체, 전체 객체 이름, 요청한 작업, 관련 권한 부여, 테스트에 사용한 컴퓨팅 리소스가 포함됩니다. 환자 또는 고객의 행 데이터를 티켓에 복사하지 마세요. 메타데이터 쿼리 또는 민감한 정보가 제거된 오류 메시지만으로도 실패가 이름 확인, 권한 부여 또는 실행 중 어느 단계에서 발생하는지 대개 파악할 수 있습니다. 이렇게 하면 기본 레코드를 노출하지 않고 플랫폼 담당자와 데이터 소유자가 함께 확인할 수 있는 근거 기록을 남길 수 있습니다.
 
-## 흔한 실수
+:::predict 스토리지 목록에 이전 수정본의 파일이 포함되어 있습니다. 현재 SQL 결과에는 대체된 행이 없습니다. 불일치를 판단하려면 어떤 증거를 확인해야 합니까?
+등록된 테이블과 쿼리에서 사용한 Delta 스냅샷을 확인합니다. 해당 버전의 활성 파일을 수정 이력과 비교합니다. 디렉터리에는 현재 스냅샷에 포함되지 않는 파일이 있을 수 있습니다.
+:::
 
+:::warning 흔한 실수
 - **컴퓨팅 권한과 테이블 권한을 혼동합니다.** 사용자가 웨어하우스를 시작할 수 있어도 테이블에 대한 `SELECT`가 없을 수 있습니다.
 - **클러스터가 데이터를 소유한다고 가정합니다.** 클러스터는 작업을 실행하며, 지속성 있는 테이블 데이터는 별도로 저장됩니다.
 - **Parquet 파일 폴더를 거버넌스가 적용된 Delta 테이블과 동등하게 취급합니다.** 테이블 형식과 카탈로그 등록 여부를 확인하세요.
 - **필요한 범위보다 넓게 권한을 부여합니다.** 누락된 권한을 확인하고 승인된 객체 범위 중 가장 좁은 범위를 사용하세요.
 - **액세스 문제를 해결하려고 저장소 파일을 삭제합니다.** 데이터를 건드리기 전에 카탈로그 권한과 객체 식별자를 확인하세요.
 - **과거 데이터를 무제한으로 복구할 수 있다고 약속합니다.** 이전 버전에 의존하기 전에 보존 기간과 운영상 복구 요구 사항을 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 레이크하우스 저장소 계층, Delta Lake 테이블 기능, Unity Catalog 거버넌스, 컴퓨팅을 구분합니다.
 - 세 부분으로 된 테이블 이름을 해석하고 카탈로그, 스키마, 테이블을 식별합니다.
 - 네임스페이스 사용 권한과 객체 권한이 모두 필요한 이유를 파악합니다.
 - 관찰된 실패에 맞는 문제 해결 계층을 선택합니다.
+:::
 
 ## 요약
 

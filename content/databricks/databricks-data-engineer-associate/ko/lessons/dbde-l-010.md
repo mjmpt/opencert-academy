@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-010
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-1
+lang: ko
 title: Bronze 레코드를 표준화된 Silver DataFrame으로 정리
 summary: 명시적 타입, 필터 및 측정 가능한 예외 처리 경로를 사용하여 Bronze 레코드를 정규화하고 검증합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/data-engineering/batch-vs-streaming
+  title: Batch vs. streaming data processing in Databricks
+  checked: '2026-12-13'
+  expect:
+  - Batch and streaming are two data processing semantics
+  - typically involves both stateless processing
+  - Materialized view flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
+:::brief 시나리오
 지역 식품 유통업체가 매장에서 야간 주문 내보내기 파일을 받습니다. Bronze 레코드에는 공백이 덧붙은 식별자, 일관되지 않은 타임스탬프 문자열, 유효하지 않은 수량, 그리고 몇 건의 테스트 트랜잭션이 포함되어 있습니다. 운영팀은 분석가가 신뢰할 수 있도록 타입이 지정되고 검증된 행이 담긴 Silver 테이블을 필요로 합니다. 온콜 엔지니어는 거부된 데이터를 숨기거나 정상 주문의 의미를 바꾸지 않으면서 원본을 정리해야 합니다.
+:::
 
 ## 알아야 할 내용
 ### Bronze와 Silver의 역할
@@ -82,19 +108,71 @@ rejected = checked.filter("NOT is_valid").drop("is_valid")
 
 의도적인 전체 새로 고침의 경우 파이프라인 소유자는 대상 테이블과 런타임에 적합한 통제된 덮어쓰기 전략을 사용할 수 있습니다. 지속적인 업데이트에는 원본 변경 의미에 따라 merge 또는 append 패턴을 선택합니다. 테이블 소유권과 다운스트림의 기대를 이해하지 않은 채 실패한 작업을 통과시키려고 쓰기 모드를 바꾸지 마세요. 변환 노트북은 테이블 계약, 품질 지표 및 작업 구성을 함께 검토해야 합니다.
 
-## 흔히 발생하는 문제
+:::predict Silver 변환에서 잘못된 금액을 null로 바꿉니다. 최종 일일 합계는 여전히 그럴듯해 보입니다. 변환 때문에 보고서 금액이 빠졌는지 보여 줄 증거는 무엇입니까?
+소스 행 식별자와 원시 금액을 파싱 결과와 함께 보존합니다. 모든 입력 행을 승인 및 거부된 행과 조정한 다음 유효한 부분집합의 금액을 비교합니다. null 값은 쿼리 실패 없이 합계에서 빠질 수 있습니다. 예를 들어 예상치 못한 통화 구분 기호가 한 공급업체 전체에 영향을 주어도 다른 공급업체 데이터에는 문제가 없을 수 있습니다. 소스와 형식별로 실패를 묶습니다. 수정 적용 전에 담당자에게 의도한 소수점 표기 규칙을 확인합니다. 영향을 받은 키를 재처리하고 승인 데이터에 각 키가 한 번씩만 나타나는지 검증합니다.
+:::
+
+```oca-lab
+{
+  "id": "dbde-010-review",
+  "type": "branch",
+  "title": "금액 변환 해결",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "한 공급업체가 파서가 소수점으로 예상하는 위치에 쉼표를 보냅니다. 엔지니어는 무엇을 보존해야 합니까?",
+      "choices": [
+        {
+          "label": "거부 집합에 원래 값과 공급업체 키를 보존한다.",
+          "verdict": "best",
+          "outcome": "수정 사항을 소스까지 추적할 수 있습니다.",
+          "explain": "구분 기호의 의미는 형식에 따라 다를 수 있습니다.",
+          "next": "second"
+        },
+        {
+          "label": "변환 실패를 모두 영으로 바꾼다.",
+          "verdict": "avoid",
+          "outcome": "보고서에 만들어 낸 금액이 기록됩니다.",
+          "explain": "파싱 실패가 잔액이 영임을 뜻하지는 않습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "공급업체가 형식을 확인했습니다. 수정은 어떻게 검증해야 합니까?",
+      "choices": [
+        {
+          "label": "범위를 제한해 재처리한 뒤 알려진 금액과 행 ID를 조정한다.",
+          "verdict": "best",
+          "outcome": "금액의 정확성과 중복 쓰기 여부를 함께 확인합니다.",
+          "explain": "재시도는 값을 수정하면서 행을 중복할 수도 있습니다."
+        },
+        {
+          "label": "필드에 null이 없는지만 확인한다.",
+          "verdict": "avoid",
+          "outcome": "금액이 틀려도 통과할 수 있습니다.",
+          "explain": "완전성만으로 숫자의 정확성이 입증되지는 않습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - **실패를 측정하지 않고 캐스팅하기.** 변환 후 null 결과 개수를 세고 검토를 위해 거부된 원본 데이터를 보존합니다.
 - **편리한 상수로 null 채우기.** 비즈니스 의미가 뒷받침되는 경우에만 기본값을 사용합니다.
 - **가정에 따라 레코드 필터링하기.** 반품, 취소 및 수정의 의미를 데이터 소유자에게 확인합니다.
 - **Spark 열 사이에 `and` 사용하기.** 괄호로 묶은 열 표현식을 `&` 또는 `|`로 결합합니다.
 - **모든 원본 열 선택하기.** Silver 계약을 정의하고 소비자에게 필요한 필드만 유지합니다.
 - **개수를 확인하기 전에 쓰기.** 게시 전에 입력, 허용 및 거부 개수를 비교합니다.
+:::
 
-## 시험 핵심 내용
+:::exam-lens 시험 핵심 내용
 - 필터, 열 표현식, 캐스팅 및 프로젝션을 통해 표준화된 DataFrame을 만드는 방법을 설명합니다.
 - 결과가 필요한 액션이 실행될 때 변환이 평가된다는 점을 파악합니다.
 - 형식이 잘못된 값과 null에 대한 명시적 처리 방식을 선택합니다.
 - 원본 보존과 선별된 Silver 출력의 차이를 유지합니다.
+:::
 
 ## 요약
 - Bronze를 추적 가능한 원본으로 사용하고 Silver 계약을 명시적으로 정의합니다.

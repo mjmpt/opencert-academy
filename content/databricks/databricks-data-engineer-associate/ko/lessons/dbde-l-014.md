@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-014
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-5
+lang: ko
 title: 측정된 근거를 바탕으로 Spark 튜닝하기
 summary: 측정된 근거를 바탕으로 Spark 튜닝하기.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/gcp/en/optimizations/aqe
+  title: Adaptive query execution
+  checked: '2026-12-13'
+  expect:
+  - Most workloads don’t need to change the defaults
+  - compare the current or final plan with the initial plan
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices
+  title: Performance efficiency best practices
+  checked: '2026-12-13'
+  expect:
+  - Use adaptive query execution
+  - Dynamically coalesces partitions after shuffle exchange
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 구독 분석팀에서 매일 밤 실행되는 고객 집계 작업에 42분이 걸립니다. 최근 코드 변경으로 조인이 추가되어 실행이 느려졌지만, 엔지니어는 보고 마감 전에 Spark 설정을 튜닝해 달라는 요청을 받았습니다. 효과적인 대응은 비용이 많이 드는 단계를 찾고, 근거가 있는 변경 사항 하나를 테스트한 다음, 통제된 조건에서 동일한 워크로드를 비교하는 것입니다.
+:::
 
 ## 알아야 할 내용
 
@@ -53,22 +78,26 @@ print(spark.conf.get("spark.databricks.optimizer.adaptive.enabled"))
 
 첫 대응으로 AQE를 비활성화하지 마세요. 문서에 명시된 기본값은 여러 적응형 기능을 활성화하며, Databricks는 대부분의 워크로드에서 설정 변경이 필요하지 않다고 설명합니다. 고정 설정이 정당하다면 이유, 적용 범위, 롤백 값을 기록하세요. 변경 후에는 비슷한 클러스터 부하에서 다시 실행하세요. 속도뿐 아니라 출력 행 수와 체크섬도 확인하세요. 조인 의미가 달라진 빠른 쿼리는 최적화에 실패한 것입니다. 컴퓨팅 유형, Photon, 오토스케일링을 변경할 때는 결과의 원인을 명확히 알 수 있도록 각각 별도의 실험으로 다루세요.
 
-## 흔히 발생하는 문제
+:::predict 한 작업이 다른 작업보다 훨씬 많은 레코드를 읽고 훨씬 늦게 끝납니다. 모든 executor를 두 배로 늘리는 것이 첫 실험이어야 합니까?
+느린 파티션의 키 빈도, 셔플 바이트, spill을 비교합니다. 같은 입력에서 대상 분포 변경을 시험하고 전체 실행 시간뿐 아니라 가장 오래 걸린 작업도 비교합니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **전체 실행 시간만 보고 튜닝함.** 단계와 태스크의 근거를 살펴 병목을 찾으세요.
 - **여러 변수를 한꺼번에 변경함.** 한 번에 설정 하나만 변경해 실험 결과의 원인을 파악하세요.
 - **AQE가 조인 순서를 재배치한다고 가정함.** 조인 순서가 중요하다면 유용한 통계를 수집하고 선택된 계획을 확인하세요.
 - **AQE를 확인하기 전에 셔플 개수를 강제함.** 먼저 최종 계획과 실제 파티션 크기를 확인하세요.
 - **지나치게 큰 관계를 브로드캐스트함.** 힌트를 적용하기 전에 크기와 조인 유형을 확인하세요.
 - **결과를 확인하지 않고 빠른 실행을 성공으로 판단함.** 성능과 함께 행 수 및 정확성을 비교하세요.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 단계 지표를 읽고 스큐, 과도한 태스크, 셔플 부담, 입력량을 구분합니다.
 - AQE가 런타임에 조정할 수 있는 항목과 통계 또는 쿼리 변경이 필요한 항목을 설명합니다.
 - Spark 구성 변경을 통제된 방식으로 측정하는 방법을 선택합니다.
 - 셔플 파티션과 적응형 병합의 역할을 파악합니다.
 - 실행 시간을 최적화한 후 출력 정확성을 다시 확인합니다.
+:::
 
 ## 요약
 

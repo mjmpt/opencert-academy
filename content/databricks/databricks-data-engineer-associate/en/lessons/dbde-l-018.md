@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional utility needs a morning outage report built from meter events, a reference table, and a SQL aggregation. The analyst has placed all work in one notebook, which obscures which step failed and forces unrelated tasks to run together. The team is splitting the workflow into task types and dependencies so independent preparation can run in parallel while the report waits for every required input.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,72 @@ For maintainability, name tasks by action and data domain, such as `refresh_area
 | Execute repeated per-item work | For each with nested task | Place after the task that provides its input collection |
 | Invoke a separately managed workflow | Run Job | Depend on the parent workflow’s prerequisites |
 
-## Common pitfalls
+:::predict A morning report joins meter readings with an outage feed. Both upstream tasks run independently. What must be true before the join starts?
+Require both tasks to complete for the same reporting period and verify their published inputs. An earlier successful run of one task cannot establish readiness for today.
+:::
 
+```oca-lab
+{
+  "id": "dbde-018-review",
+  "type": "branch",
+  "title": "Build a reporting dependency",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The outage feed is ready. Today's meter task failed. How should the join proceed?",
+      "choices": [
+        {
+          "label": "Use yesterday's readings without a notice.",
+          "verdict": "avoid",
+          "outcome": "The report mixes reporting dates.",
+          "explain": "The prior day cannot establish today's meter status."
+        },
+        {
+          "label": "Hold the join and notify the meter owner.",
+          "verdict": "best",
+          "outcome": "The incomplete report stays unpublished.",
+          "explain": "Both inputs are mandatory for the same period.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The meter retry succeeds. Which evidence should release the join?",
+      "choices": [
+        {
+          "label": "Verify the dated input versions and successful task records.",
+          "verdict": "best",
+          "outcome": "The join can use a consistent pair of inputs.",
+          "explain": "A matching period prevents stale dependencies."
+        },
+        {
+          "label": "Start as soon as the scheduled hour passes.",
+          "verdict": "avoid",
+          "outcome": "The selected versions remain uncertain.",
+          "explain": "A clock signal alone does not establish readiness."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating graph layout as execution order. Add dependency edges; node position alone does not establish a prerequisite.
 - Serializing independent tasks. Connect only genuine dependencies so independent work can run concurrently.
 - Forgetting one input producer at a fan-in point. Add every prerequisite before the consumer starts.
 - Choosing a task type by habit instead of artifact and runtime. Match notebooks, SQL, scripts, pipelines, and packaged code to supported task types.
 - Assuming a dependency always means success is required. Review the Run if condition, especially for failure handlers.
 - Treating an intermediate success as job success. Review the complete run and its leaf tasks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify common Lakeflow Jobs task types and the work each runs.
 - Read a task graph as a DAG of prerequisites and dependent work.
 - Determine which tasks may run in parallel and where fan-in is required.
 - Select dependencies that ensure data producers finish before consumers.
 - Distinguish graph edges from outcome conditions such as Run if.
+:::
 
 ## Summary
 

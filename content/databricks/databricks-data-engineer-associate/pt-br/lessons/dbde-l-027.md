@@ -1,14 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-027
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-opt-3
+lang: pt-br
 title: Diagnosticar skew, shuffle e spill pelas métricas do estágio
 summary: Leia as métricas de tarefas e estágios para distinguir skew, movimentação de dados, spill e baixo paralelismo.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage
+  title: Diagnosing a long job in Spark
+  checked: '2026-12-13'
+  expect:
+  - Shuffle Read
+  - number of tasks
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page
+  title: Skew and spill
+  checked: '2026-12-13'
+  expect:
+  - Summary Metrics
+  - Peak Execution Memory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A duração de um job de análise de assinaturas dobrou após a migração de clientes. O estágio mais longo do Spark informa que um pequeno número de tarefas leva muito mais tempo que as demais, há uma leitura substancial de shuffle e spill em disco diferente de zero. A equipe de dados precisa distinguir skew de uma pressão ampla sobre os recursos antes de alterar o join ou aumentar o cluster.
+:::
 
 ## O que você precisa saber
 
@@ -50,22 +75,26 @@ A equipe confirma que a operação é um shuffle join e examina o plano da consu
 | Uma tarefa em um estágio longo | Paralelismo limitado | Contagem de tarefas do estágio e particionamento upstream |
 | Entrada grande com tarefas equilibradas | Vazão de leitura ou crescimento esperado do volume | Bytes de entrada, arquivos, filtragem e I/O |
 
-## Armadilhas comuns
+:::predict A interface Spark mostra 480 tarefas no estágio mais longo: a maioria termina em cerca de 40 segundos, o máximo é 112 segundos, p75 é 43 segundos, a leitura de shuffle é 1.8 TB e há gravação temporária em disco (spill). Algumas contas empresariais migradas concentram a maior parte dos eventos. Que hipótese deve ser testada antes de aumentar todo o cluster?
+Teste a assimetria das chaves na junção com shuffle. Inspecione a distribuição das chaves e o tamanho das partições, depois compare uma execução representativa com o comportamento atual de AQE e as verificações de correção. A cauda longa e a concentração de chaves indicam partições desiguais; aumentar todos os nós de trabalho pode não ajudar uma única partição enorme. Meça os estágios e a contagem de linhas antes de escolher uma correção documentada para a assimetria.
+:::
 
+:::warning Armadilhas comuns
 - Tratar um estágio longo como evidência suficiente de skew. Compare a distribuição da duração das tarefas.
 - Interpretar spill diferente de zero como uma instrução automática para adicionar workers. Examine a memória e os dados intermediários.
 - Alterar as partições de shuffle sem uma execução medida antes e depois. Registre a contagem de tarefas, os bytes e a duração.
 - Presumir que o AQE corrige todos os joins com skew. Verifique o tipo de join, o plano e os limites de skew.
 - Ignorar mudanças na entrada. Compare linhas, arquivos e distribuição das chaves com a linha de base.
 - Otimizar o tempo de execução sem validar as contagens de linhas e a semântica do join. Mantenha as verificações de correção no experimento.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Localize o job e o estágio mais longos na interface do Spark.
 - Interprete a contagem de tarefas, os percentis de duração das tarefas, as métricas de entrada, saída e shuffle.
 - Reconheça skew por uma cauda pequena de tarefas e spill pelas métricas de disco.
 - Associe ações de diagnóstico a skew, pressão de memória, shuffle ou paralelismo limitado.
 - Altere um fator e meça novamente o desempenho e a correção da saída.
+:::
 
 ## Resumo
 

@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team has three upstream feeds for a daily quality dashboard: encounter records, provider assignments, and facility status. Each feed has its own delivery schedule, and the dashboard has occasionally refreshed after only two sources arrived. The operations lead needs a dependency strategy that balances freshness with a coherent reporting snapshot.
+:::
 
 ## What you need to know
 
@@ -82,22 +82,26 @@ For a fixed morning service level, keep a scheduled reconciliation at 06:00 only
 
 Before enabling either trigger, open the job's **Schedules & Triggers** settings and verify the monitored object names, trigger condition, minimum interval, and wait-after-change value. Check job concurrency and queue behavior in advanced settings. In a controlled workspace, simulate a late source and confirm that the output is not published prematurely. Review run history after the simulation and capture the run's source watermark, decision, and output version in operational logs.
 
-## Common pitfalls
+:::predict Three upstream feeds have separate refresh schedules. The slowest feed missed its deadline while the other two completed. What should the orchestrator report?
+Name the missing feed, the reporting date and the last confirmed state. Keep the dependent report on hold and notify the responsible owner. Recheck all three input versions when the late feed arrives.
+:::
 
+:::warning Common pitfalls
 - Assuming a scheduled start implies upstream completion. Validate the source watermark or completion state in the job.
 - Using all-table behavior when a monitored input updates on a different cadence. Revisit whether the data product needs separate workflows.
 - Using any-table behavior for a report that requires a same-cycle snapshot. Validate shared batch identifiers or use readiness logic.
 - Treating a quiet table as missing data. Establish whether no change is valid for that input before requiring an update event.
 - Adding a backup schedule without idempotency. Ensure both trigger paths can safely process the same batch.
 - Ignoring job concurrency. A ready event can arrive while a run is active, so confirm queue and catch-up behavior.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish predictable clock deadlines from event-based readiness.
 - Choose any versus all monitored-table behavior based on source dependencies.
 - Recognize when file events, table events, or job completion represent the dependency.
 - Account for concurrency and repeated events in the design.
 - Add task-level validation when event timing alone cannot establish data consistency.
+:::
 
 ## Summary
 

@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail analytics group has three new feeds. A supplier uploads a few thousand CSV files each month, point-of-sale events arrive continuously through Kafka, and finance wants a supported connector for a SaaS application. The team has one sprint to choose the first production design. It must balance freshness, operational ownership, schema change, and governance rather than selecting one ingestion tool for every source.
+:::
 
 ## What you need to know
 
@@ -107,21 +107,25 @@ An ingestion approach is not a permanent answer. A file feed that grows from tho
 
 Do not equate higher customization with higher quality. Custom code is justified when requirements demand it, such as a special API cursor or source-specific transformation. Otherwise, each custom component adds a place to handle secret rotation, partial runs, retries, and alerts. Conversely, a managed connector is not automatically suitable if it cannot meet the governance or latency requirement. The correct selection is the simplest supported method that satisfies the measured workload and has a clear operating owner.
 
-## Common pitfalls
+:::predict A supplier sends one nightly delivery and accepts a morning report. A proposed streaming service would run all day. Which requirement would justify the extra operating time?
+Ask whether files arrive throughout the day and must be processed before the next batch. Compare the cost and recovery behavior of a scheduled incremental load against that actual freshness requirement.
+:::
 
+:::warning Common pitfalls
 - **Using continuous streaming for a daily report without a freshness need.** Match compute behavior to the service target.
 - **Using `COPY INTO` for an enormous, continually growing file population without evaluating discovery scale.** Consider Auto Loader for millions of files.
 - **Choosing a managed connector before checking source and workspace support.** Verify prerequisites and target semantics.
 - **Assuming schema inference changes the Delta table automatically in every path.** Configure each pipeline component's evolution behavior.
 - **Copying data when a governed read-only federation query meets the need.** Decide whether independent retention or transformation requires a landing copy.
 - **Treating ingestion success as data quality success.** Compare expected source coverage, malformed rows, duplicates, and destination grants.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a batch, triggered, or continuous pattern from freshness and arrival behavior.
 - Compare `COPY INTO` and Auto Loader using file scale and replay needs.
 - Select managed versus custom ingestion based on source coverage and operational ownership.
 - Include schema change, data shape, and governance in the method decision.
+:::
 
 ## Summary
 

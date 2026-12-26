@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company’s release pipeline deploys a bundle that defines a shipment ingestion job and a monitoring pipeline. A recent merge passed YAML parsing but failed during deployment because a resource field was misspelled. The pipeline also selected the developer workspace when the release operator expected staging. The platform engineer must establish a repeatable Databricks CLI sequence that catches configuration problems early, makes target selection visible, and records a controlled deployment result.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ If the bundle defines multiple targets, validate and deploy with the same explic
 | `databricks bundle run -t staging shipment_ingest` | Run a declared resource | That another target was deployed or tested |
 | Review command output | Confirm target and investigate warnings | That credentials or permissions are appropriate by themselves |
 
-## Common pitfalls
+:::predict The release ticket names `staging`, but `databricks bundle validate -t staging` reports a workspace host that belongs to the development workspace and warns about an unknown resource property. No deployment has run yet. What should the operator do before continuing?
+Stop before deployment. Verify the effective host and authenticated identity against the ticket, then compare the unknown property with the supported resource schema and correct the bundle or target configuration. Revalidate the same explicit target and source revision. A valid command exit alone does not establish that the intended workspace or resource configuration is correct.
+:::
 
+:::warning Common pitfalls
 - **Validating without naming the target in CI.** State the target explicitly so a configured default cannot change the destination silently.
 - **Treating validation as an integration test.** Run the required job or pipeline checks separately and inspect their outcomes.
 - **Ignoring schema warnings.** Verify whether a property is supported and correct misspellings before deployment.
 - **Deploying after a failed validation.** Make the validation gate block the deployment step.
 - **Validating one revision and deploying another.** Tie both steps to the same reviewed commit and rerun checks after changes.
 - **Printing sensitive command values in logs.** Use secured credential handling and keep secret material out of command output.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish validation, deployment, and execution commands by their effects.
 - Use the Databricks CLI bundle commands with an explicit target in automation.
 - Interpret validation output and warnings as configuration signals.
 - Identify which checks must occur outside bundle validation, including runtime and data checks.
 - Build a release sequence that blocks deployment when validation fails.
+:::
 
 ## Summary
 

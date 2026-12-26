@@ -1,14 +1,41 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-030
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-gov-1
+lang: pt-br
 title: Escolha tabelas gerenciadas ou externas de forma deliberada
 summary: Escolha tabelas gerenciadas ou externas de forma deliberada.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external
+  title: Managed versus external assets in Unity Catalog
+  checked: '2026-12-13'
+  expect:
+  - Unity Catalog determines where within your account
+  - underlying data files remain in place
+  - drop behavior
+- url: https://docs.databricks.com/aws/en/tables/tables-concepts
+  title: Databricks tables concepts
+  checked: '2026-12-13'
+  expect:
+  - catalog.schema.table
+  - Use external tables when
+  - managed tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um grupo de análise de dados de saúde está migrando um conjunto de dados compartilhado de eventos para o Unity Catalog. Uma fonte já está armazenada em um bucket na nuvem e é lida por uma plataforma de conformidade separada. Um segundo conjunto de dados é criado e mantido inteiramente por pipelines do Databricks. Durante uma limpeza proposta, um operador percebe que remover a primeira tabela pode deixar arquivos para trás, enquanto remover a segunda pode eventualmente excluí-los. O engenheiro de dados deve explicar a diferença e escolher tipos de tabela que preservem as expectativas de propriedade e ciclo de vida.
+:::
 
 ## O que você precisa saber
 
@@ -72,21 +99,25 @@ cleanup_on_drop: no, metadata removal only
 
 O registro evita que um administrador futuro trate o objeto do Unity Catalog como o único proprietário dos dados. A mesma disciplina se aplica ao converter tabelas: verifique a compatibilidade do formato, o caminho de armazenamento, os leitores, a coordenação entre quem grava e o plano de reversão antes da migração. A conversão altera a responsabilidade pelo ciclo de vida, não apenas um rótulo no catálogo. Se a plataforma externa precisar continuar acessando diretamente o caminho, avalie se a abordagem de tabela gerenciada ainda atende a esse requisito por meio de uma integração compatível.
 
-## Erros comuns
+:::predict Uma entrada do catálogo é uma tabela Delta externa em um caminho pertencente à equipe de operações de armazenamento de conformidade. O responsável pelos dados solicita `DROP TABLE` e supõe que os arquivos serão removidos. O que o administrador precisa confirmar e comunicar antes de agir?
+Confirme o tipo da tabela, o caminho governado, o acesso ao local externo, o responsável pelo armazenamento, os consumidores seguintes e o plano aprovado de retenção ou limpeza. Excluir o registro da tabela externa remove sua inscrição no catálogo, não os arquivos gerenciados externamente. Explique que a exclusão do armazenamento exige uma ação de ciclo de vida autorizada separadamente e registre as responsabilidades por propriedade e recuperação antes de executar o comando.
+:::
 
+:::warning Erros comuns
 - **Presumir que externa significa fora da governança.** O Unity Catalog governa os metadados registrados e o acesso de ambos os tipos.
 - **Presumir que gerenciada significa que o Databricks é proprietário dos dados.** Os arquivos permanecem na conta de nuvem do cliente.
 - **Esperar que a remoção de uma tabela externa exclua os arquivos.** Trate a limpeza dos metadados e a limpeza do armazenamento como operações separadas.
 - **Tratar a janela de recuperação de uma tabela gerenciada como backup.** Mantenha um projeto de recuperação separado para os dados necessários.
 - **Permitir gravações diretas e sem controle na nuvem.** Coordene os gravadores externos, pois eles podem prejudicar a visibilidade da governança e a consistência da tabela.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Identifique quem escolhe o local de armazenamento e controla o ciclo de vida dos arquivos para cada tipo de tabela.
 - Preveja o que acontece com os arquivos quando um registro gerenciado ou externo é removido.
 - Selecione tabelas externas para caminhos existentes, ciclos de vida gerenciados externamente ou formatos compatíveis não gerenciados.
 - Selecione tabelas gerenciadas quando o Databricks deve coordenar o ciclo de vida e a otimização do armazenamento.
 - Diferencie a governança do Unity Catalog do significado de “gerenciada” relacionado ao armazenamento de tabelas gerenciadas.
+:::
 
 ## Resumo
 

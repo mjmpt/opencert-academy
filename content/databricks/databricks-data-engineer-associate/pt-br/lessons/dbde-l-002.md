@@ -1,15 +1,37 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-002
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-plat-2
+lang: pt-br
 title: Associe a computação do Databricks ao perfil do trabalho
-summary: Escolha a computação de acordo com a carga de trabalho, os requisitos de controle, o padrão de inicialização e o
-  comportamento dos custos.
+summary: Escolha a computação de acordo com a carga de trabalho, os requisitos de controle, o padrão de inicialização e o comportamento dos custos.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/en/compute/index.html
+  title: Compute
+  checked: '2026-12-13'
+  expect:
+  - serverless compute for on-demand scaling
+- url: https://docs.databricks.com/en/compute/serverless/index.html
+  title: Connect to serverless compute
+  checked: '2026-12-13'
+  expect:
+  - Connect notebooks, jobs, and Lakeflow pipelines to serverless compute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de mídia executa três cargas de trabalho em um único workspace. Analistas fazem consultas SQL curtas ao longo do dia, um job de produção processa um lote noturno fixo e, ocasionalmente, engenheiros precisam de uma biblioteca personalizada para investigar um problema de dependência. A equipe da plataforma percebe cobranças por computação ociosa e quer que cada carga de trabalho use o recurso adequado, sem enfraquecer os controles sobre os dados de produção.
+:::
 
 ## O que você precisa saber
 
@@ -59,32 +81,82 @@ Para SQL interativo, a equipe verifica se a demanda dos analistas ocorre em pico
 Um registro prático da decisão pode ser conciso:
 
 ```text
-Workload: nightly customer summary
-Interface: Lakeflow Job, Python and SQL tasks
-Demand: once daily, fixed completion window
-Dependencies: approved Python package, private source endpoint
-Candidate: classic job compute if required settings are unsupported on serverless
-Validation: test with representative volume, compare startup and task duration
-Cost check: inspect total run usage and termination after completion
+Carga de trabalho: resumo noturno por cliente
+Interface: tarefas Python e SQL em um Lakeflow Job
+Demanda: uma vez por dia, com prazo fixo de conclusão
+Dependências: pacote Python aprovado e endpoint privado de origem
+Opção: computação clássica de jobs se o modo sem servidor não aceitar as configurações necessárias
+Validação: testar com volume representativo e comparar os tempos de inicialização e execução
+Custo: conferir o consumo total da execução e o encerramento após a conclusão
 ```
 
 Esse registro não afirma que a computação clássica é sempre melhor. Se as dependências e a rede funcionarem em serverless e o job atender ao objetivo de serviço, serverless poderá reduzir a administração da infraestrutura. Por outro lado, se não oferecer um recurso necessário, o risco operacional supera o menor esforço de configuração. Reavalie a decisão quando as dependências ou o suporte da plataforma mudarem.
 
-## Erros comuns
+:::predict Um resumo noturno leva doze minutos para ser calculado e espera vinte minutos por capacidade durante um pico interativo. O que o operador deve medir antes de redimensionar?
+Separe os tempos de inicialização, fila e tarefas em execuções comparáveis. Verifique se uma execução de job dedicada ou outro agendamento elimina a espera sem atrasar o relatório.
+:::
 
+```oca-lab
+{
+  "id": "dbde-002-review",
+  "type": "branch",
+  "title": "Escolha um teste de computação",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O job é executado uma vez por noite. Um recurso de teste sempre ativo fica ocioso a maior parte do dia. Que custo deve entrar na comparação?",
+      "choices": [
+        {
+          "label": "Inclua o tempo de inicialização, o tempo ativo e o tempo ocioso por resumo concluído.",
+          "verdict": "best",
+          "outcome": "A estimativa inclui capacidade não utilizada.",
+          "explain": "A carga noturna tem longos intervalos entre execuções.",
+          "next": "second"
+        },
+        {
+          "label": "Conte apenas a tarefa mais rápida.",
+          "verdict": "avoid",
+          "outcome": "A estimativa omite a maior parte do tempo de uso do recurso.",
+          "explain": "Uma tarefa curta não representa o período de cobrança."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Um teste mais barato termina depois do prazo da manhã. O que a equipe deve testar?",
+      "choices": [
+        {
+          "label": "Aprove imediatamente a execução mais barata.",
+          "verdict": "avoid",
+          "outcome": "O resumo chega tarde demais.",
+          "explain": "O custo, por si só, não qualifica um serviço agendado."
+        },
+        {
+          "label": "Mova o início para dentro da janela de entrada aprovada e meça novamente.",
+          "verdict": "best",
+          "outcome": "O teste compara o custo com o horário de entrega.",
+          "explain": "O agendamento precisa respeitar a disponibilidade dos dados de entrada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Escolher por hábito da equipe.** Associe a computação à interface e ao padrão da carga de trabalho.
 - **Presumir que serverless não tem restrições.** Verifique os recursos compatíveis, a rede e as políticas para a carga de trabalho específica.
 - **Usar computação de uso geral para produção sem supervisão.** Quando apropriado, prefira um ciclo de vida controlado para o job.
 - **Aumentar o tamanho antes de verificar o histórico de consultas.** Identifique se o tempo é gasto na execução, na fila, na inicialização ou em novas tentativas.
 - **Tratar o acesso ao warehouse como acesso às tabelas.** Verifique separadamente os privilégios do Unity Catalog.
 - **Ignorar o tempo ocioso.** Analise todo o ciclo de vida do recurso e o comportamento de encerramento.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha entre computação serverless, clássica e de warehouse SQL com base nas características da carga de trabalho.
 - Reconheça a flexibilidade de configuração e as compensações administrativas.
 - Identifique inicialização, simultaneidade, utilização e tempo ocioso como sinais distintos de desempenho ou custo.
 - Verifique a compatibilidade de recursos e políticas antes de migrar uma carga de trabalho.
+:::
 
 ## Resumo
 

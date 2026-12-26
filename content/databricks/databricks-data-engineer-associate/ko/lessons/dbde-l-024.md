@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-024
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-4
+lang: ko
 title: Databricks CLI로 번들을 검증하고 배포하기
 summary: Databricks CLI로 번들을 검증하고 배포합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/gcp/en/dev-tools/cli/bundle-commands
+  title: bundle command group
+  checked: '2026-12-13'
+  expect:
+  - databricks bundle validate
+  - Deploy a bundle to the remote workspace
+- url: https://docs.databricks.com/aws/en/dev-tools/ci-cd/flows
+  title: CI/CD workflows on Databricks
+  checked: '2026-12-13'
+  expect:
+  - Validate notebook and workflow functionality with tools, such as Databricks CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 물류 회사의 릴리스 파이프라인은 배송 데이터 수집 작업과 모니터링 파이프라인을 정의하는 번들을 배포합니다. 최근 병합은 YAML 구문 분석을 통과했지만, 리소스 필드의 철자가 잘못되어 배포 중 실패했습니다. 또한 릴리스 담당자가 스테이징을 예상했지만 파이프라인은 개발자 워크스페이스를 선택했습니다. 플랫폼 엔지니어는 구성 문제를 조기에 찾아내고, 대상 선택을 명확히 표시하며, 통제된 배포 결과를 기록하는 반복 가능한 Databricks CLI 절차를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -64,22 +88,26 @@ databricks bundle run -t staging shipment_ingest
 | `databricks bundle run -t staging shipment_ingest` | 선언된 리소스 실행 | 다른 대상이 배포되었거나 테스트되었는지 여부 |
 | 명령 출력 검토 | 대상 확인 및 경고 조사 | 자격 증명이나 권한이 적절한지 여부 자체 |
 
-## 흔히 발생하는 문제
+:::predict 릴리스 티켓에는 `staging`이 명시되어 있지만 `databricks bundle validate -t staging`은 개발 워크스페이스에 속한 호스트를 보고하고 알 수 없는 리소스 속성을 경고합니다. 아직 배포는 실행되지 않았습니다. 계속하기 전에 운영자는 무엇을 해야 합니까?
+배포 전에 중지합니다. 유효 호스트와 인증 ID를 티켓과 대조한 다음 알 수 없는 속성을 지원되는 리소스 스키마와 비교해 번들이나 대상 설정을 수정합니다. 동일한 명시적 대상과 소스 리비전을 다시 검증합니다. 명령이 성공으로 끝났다고 해서 의도한 워크스페이스와 리소스 설정이 맞다는 뜻은 아닙니다.
+:::
 
+:::warning 흔히 발생하는 문제
 - **CI에서 대상을 지정하지 않고 검증하기.** 구성된 기본값이 대상 위치를 조용히 바꾸지 않도록 대상을 명시합니다.
 - **검증을 통합 테스트로 취급하기.** 필요한 작업 또는 파이프라인 검사를 별도로 실행하고 결과를 확인합니다.
 - **스키마 경고 무시하기.** 배포 전에 속성이 지원되는지 확인하고 오타를 수정합니다.
 - **검증 실패 후 배포하기.** 검증 게이트가 배포 단계를 차단하도록 합니다.
 - **한 리비전을 검증하고 다른 리비전을 배포하기.** 두 단계를 동일한 검토 완료 커밋에 연결하고 변경 후 검사를 다시 실행합니다.
 - **명령 값의 민감한 정보를 로그에 출력하기.** 보안이 적용된 자격 증명 처리를 사용하고 비밀 정보를 명령 출력에 포함하지 않습니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 검증, 배포, 실행 명령의 효과를 구분합니다.
 - 자동화에서 명시적 대상을 지정하여 Databricks CLI 번들 명령을 사용합니다.
 - 검증 출력과 경고를 구성 관련 신호로 해석합니다.
 - 런타임 및 데이터 검사 등 번들 검증 외부에서 수행해야 하는 검사를 파악합니다.
 - 검증 실패 시 배포를 차단하는 릴리스 순서를 구성합니다.
+:::
 
 ## 요약
 

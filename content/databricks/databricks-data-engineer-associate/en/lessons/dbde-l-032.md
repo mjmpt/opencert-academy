@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail analytics group shares a customer table with regional managers and support analysts. Managers should see rows for their assigned region, while support should see customer IDs but never raw email addresses. The table owner needs to enforce those rules during queries and decide whether table-level controls or a centralized policy is appropriate.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,26 @@ Record the expected outputs in the change ticket without copying customer data. 
 
 On an incident, identify whether the symptom is an authorization failure, a filter returning fewer rows, or a mask changing a value. Inspect grants and the attached filter/mask definitions. For ABAC, inspect effective policies and tag assignments. A “missing data” report may be the expected result of row security; do not remove a filter until the data owner confirms that the user's scope should change.
 
-## Common pitfalls
+:::predict An analyst has `SELECT` on `retail.gold.customer_orders`, but sees only `US` rows and `REDACTED` email values. The row filter returns false for other regions, and the column mask applies to support users. Is this evidence of a failed table grant?
+No. The table grant permits the query, while the row filter and mask restrict query-time results. Confirm the analyst's identity and group membership, inspect the attached functions and their types, and compare expected rows and values with the approved policy. Do not remove the controls until the data owner approves a scope change.
+:::
 
+:::warning Common pitfalls
 - **Assuming filters grant read access.** Grant baseline `USE` and `SELECT` privileges independently.
 - **Applying the same table-level control repeatedly without a coverage process.** Choose ABAC when tags and shared rules are the correct model.
 - **Ignoring function types.** Verify parameter types and the mask return type against the target schema.
 - **Testing only as the table owner.** Owner output may not represent the restricted user experience.
 - **Treating hidden columns as protected data.** Verify every supported query path and restrict direct file access.
 - **Interpreting fewer rows as a pipeline defect.** Check the effective filter and the user’s identity context first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how a row filter excludes rows and how a mask transforms values.
 - Recognize that both mechanisms layer restrictions on top of object grants.
 - Choose table-level controls for specific objects and ABAC for reusable tag-driven rules.
 - Identify the owner or `MANAGE` requirement for table-level changes.
 - Validate UDF arguments, output types, identity behavior, and supported access paths.
+:::
 
 ## Summary
 

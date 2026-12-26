@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has a production notebook that calculates carrier delivery metrics. An analyst must update a late-arrival rule, but the default branch is protected and a reviewer must approve changes before production use. The workspace team wants a traceable path from an isolated change to an approved merge.
+:::
 
 ## What you need to know
 
@@ -81,22 +81,72 @@ After required checks pass and the pull request is approved, merge according to 
 
 If the push is rejected because the remote branch advanced, pull or update the feature branch, resolve conflicts, and reread the entire resulting diff. Do not reset the branch merely to make the error disappear. If the Git folder is shared, coordinate branch operations with its owner; for routine independent work, use a separate folder. Record any validation rerun after conflict resolution because the merged code may differ from the code originally tested.
 
-## Common pitfalls
+:::predict A notebook fix is present in a developer's Git folder but absent from the job run. Which comparison should precede another edit?
+Compare the reviewed commit with the job's source reference and run details. Check for local changes that were never committed. Reproduce the run from the exact approved revision.
+:::
 
+```oca-lab
+{
+  "id": "dbde-021-review",
+  "type": "branch",
+  "title": "Trace a missing notebook fix",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The job points to the release branch. The fix exists only on a feature branch. What should happen?",
+      "choices": [
+        {
+          "label": "Review and merge the fix through the release process.",
+          "verdict": "best",
+          "outcome": "The change becomes available from the intended source.",
+          "explain": "A local branch does not update the release branch.",
+          "next": "second"
+        },
+        {
+          "label": "Edit the running copy by hand.",
+          "verdict": "avoid",
+          "outcome": "The next deployment may erase the fix.",
+          "explain": "The reviewed source still lacks the change."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The next run succeeds. What evidence connects the result to the fix?",
+      "choices": [
+        {
+          "label": "Record the resolved commit and test the previously failing input.",
+          "verdict": "best",
+          "outcome": "The run can be reproduced against a known revision.",
+          "explain": "A success status alone cannot identify the code path."
+        },
+        {
+          "label": "Save only the notebook title.",
+          "verdict": "avoid",
+          "outcome": "Multiple revisions share the same title.",
+          "explain": "A name does not establish source history."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Editing directly on a protected default branch. Create a feature branch and use the pull request process.
 - Assuming Commit & Push creates a pull request. Open the request in the Git provider and wait for its required checks.
 - Treating a merged PR as proof of deployment. Verify the deployment workflow and target commit.
 - Sharing one Git folder among people who switch branches independently. Give each contributor an isolated folder and branch.
 - Resolving a push conflict with reset or force push without reviewing the effect. Integrate changes and inspect the final diff.
 - Committing credentials, exploratory output, or unrelated files. Review staged changes before committing.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Git folders connect workspace assets to a remote repository.
 - Select a feature branch when default-branch permissions require review.
 - Distinguish commit and push from pull request approval and merge.
 - Identify workspace collaboration risks when several users operate on one folder.
 - Treat deployment as a separate step that requires confirmation.
+:::
 
 ## Summary
 

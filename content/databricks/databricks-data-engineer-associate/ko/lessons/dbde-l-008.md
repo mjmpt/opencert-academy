@@ -1,14 +1,47 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-008
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-ing-6
+lang: ko
 title: 워크로드 형태에 따라 수집 경로 선택
 summary: 배치, 스트리밍, 커넥터, JDBC, API 수집을 규모, 주기, 데이터 형태, 거버넌스에 맞추세요.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion
+  title: Ingest with SQL and Spark APIs (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Databricks recommends starting with the most managed layer
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage
+  title: Ingest data from cloud object storage (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - SQL users can idempotently and incrementally ingest data
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/file-connectors-overview
+  title: File connectors (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Managed file connectors handle authentication for each source
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/saas-overview
+  title: Managed SaaS connectors (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Each connector handles source-specific authentication, incremental reads
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 분석 그룹에 새로운 데이터 피드 세 개가 들어왔습니다. 공급업체는 매월 수천 개의 CSV 파일을 업로드하고, 판매 시점 이벤트는 Kafka를 통해 계속 도착하며, 재무팀은 SaaS 애플리케이션을 위한 지원 커넥터를 원합니다. 팀에는 첫 프로덕션 설계를 선택할 스프린트가 하나 있습니다. 모든 소스에 하나의 수집 도구를 고르는 대신 최신성, 운영 책임, 스키마 변경, 거버넌스의 균형을 맞춰야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,13 +89,13 @@ SaaS 피드의 경우 팀은 먼저 Lakeflow Connect가 해당 애플리케이�
 간단한 결정 기록은 검토 티켓에 다음과 같이 남길 수 있습니다.
 
 ```text
-Source: supplier object storage
-Arrival: nightly, a few thousand files per month
-Freshness target: next business morning
-Schema: mostly stable, new optional columns reviewed
-Choice: triggered COPY INTO job
-Replay: retry the same file set, test idempotency
-Owner: data platform on-call
+원본: 공급업체의 객체 스토리지
+도착: 매일 밤, 월 수천 개 파일
+최신성 목표: 다음 영업일 아침
+스키마: 대부분 안정적이며 새 선택 열은 검토 필요
+선택: 트리거로 시작하는 COPY INTO 작업
+재처리: 동일한 파일 집합으로 재시도해 멱등성 확인
+담당: 데이터 플랫폼 당직자
 ```
 
 팀은 작은 샘플만이 아니라 대표 월의 데이터를 사용해 선택을 검증합니다. 파일 수, 행 수, 형식이 잘못된 레코드, 작업 기간, 소스에 미치는 영향을 기록합니다. 프로덕션 배포는 하나의 피드 파티션 또는 제한된 시간 범위에서 시작합니다. 실행이 합의된 최신성 및 완전성 검사를 충족하면 일정을 확장할 수 있습니다. 볼륨이 크게 바뀌면 문서화된 임계값에 따라 설계 검토를 진행하며 클러스터 크기를 조용히 늘리지 않습니다.
@@ -73,21 +106,25 @@ Owner: data platform on-call
 
 사용자 지정 수준이 높을수록 품질도 높다고 여기지 마세요. 특수 API 커서나 소스별 변환과 같이 요구 사항이 필요로 할 때 사용자 지정 코드를 사용해야 합니다. 그렇지 않으면 사용자 지정 구성 요소가 추가될 때마다 시크릿 교체, 부분 실행, 재시도, 경보를 처리할 지점도 늘어납니다. 반대로 관리형 커넥터가 거버넌스 또는 지연 시간 요구 사항을 충족하지 못한다면 자동으로 적합한 것은 아닙니다. 올바른 선택은 측정된 워크로드를 충족하고 명확한 운영 책임자가 있는 가장 단순한 지원 방식입니다.
 
-## 흔한 함정
+:::predict 공급업체는 밤에 한 번 전달하고 아침 보고서를 받습니다. 제안된 스트리밍 서비스는 하루 종일 실행됩니다. 추가 운영 시간을 정당화할 요건은 무엇입니까?
+파일이 하루 동안 계속 도착해 다음 배치 전에 처리되어야 하는지 확인합니다. 실제 최신성 요건을 기준으로 예약된 증분 로드와 비용 및 복구 동작을 비교합니다.
+:::
 
+:::warning 흔한 함정
 - **최신성 요구 없이 일일 보고서에 연속 스트리밍을 사용하는 경우.** 컴퓨팅 동작을 서비스 목표에 맞추세요.
 - **검색 규모를 평가하지 않고 `COPY INTO`를 사용해 지속적으로 증가하는 방대한 파일 집합을 처리하는 경우.** 수백만 개 파일에는 Auto Loader를 고려하세요.
 - **소스 및 작업 공간 지원 여부를 확인하기 전에 관리형 커넥터를 선택하는 경우.** 전제 조건과 대상 의미를 검증하세요.
 - **모든 경로에서 스키마 추론이 Delta 테이블을 자동으로 변경한다고 가정하는 경우.** 각 파이프라인 구성 요소의 진화 동작을 구성하세요.
 - **거버넌스가 적용된 읽기 전용 페더레이션 쿼리로 요구 사항을 충족할 수 있는데 데이터를 복사하는 경우.** 독립적인 보존이나 변환에 랜딩 사본이 필요한지 결정하세요.
 - **수집 성공을 데이터 품질 성공으로 간주하는 경우.** 예상 소스 범위, 형식이 잘못된 행, 중복, 대상 권한을 비교하세요.
+:::
 
-## 시험 포인트
-
+:::exam-lens 시험 포인트
 - 최신성 및 도착 동작을 기준으로 배치, 트리거 방식 또는 연속 처리 패턴을 선택합니다.
 - 파일 규모와 재처리 요구를 기준으로 `COPY INTO`과 Auto Loader를 비교합니다.
 - 소스 범위와 운영 책임에 따라 관리형 수집과 사용자 지정 수집 중 선택합니다.
 - 방식 결정에 스키마 변경, 데이터 형태, 거버넌스를 포함합니다.
+:::
 
 ## 요약
 

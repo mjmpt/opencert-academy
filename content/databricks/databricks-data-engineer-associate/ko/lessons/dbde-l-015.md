@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-015
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-6
+lang: ko
 title: 올바른 Gold 데이터셋 유형 선택
 summary: 올바른 Gold 데이터셋 유형을 선택하세요.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/concepts
+  title: Lakeflow pipeline concepts
+  checked: '2026-12-13'
+  expect:
+  - A materialized view
+- url: https://docs.databricks.com/aws/en/ldp/concepts/materialized-views
+  title: Materialized views
+  checked: '2026-12-13'
+  expect:
+  - materialized views cache the results and refresh them on a specified interval
+  - Incremental refresh requires serverless compute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 운영팀이 정제된 판매 및 반품 데이터를 기반으로 대시보드를 게시합니다. 매장 관리자는 최신 시간별 요약을 필요로 하고, 분석가는 개발 중간 계산을 사용하며, 여러 다운스트림 보고서가 동일한 조인 집계 결과를 반복해서 쿼리합니다. 파이프라인 담당자는 모든 객체를 같은 종류의 테이블로 취급하지 않고 최신성, 지속성, 업데이트 의미 체계를 기준으로 데이터셋 유형을 선택해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -55,22 +79,26 @@ GROUP BY business_date, store_id;
 
 대시보드 쿼리 시간만 보지 말고 소스 도착부터 파이프라인 업데이트 성공까지의 시간을 기준으로 최신성을 측정하세요. 구체화된 뷰 유지 관리에는 몇 초 또는 몇 분이 걸릴 수 있지만 일반 뷰는 쿼리 시점의 소스를 반영합니다. 비즈니스 프로세스에 즉시 이벤트가 보여야 한다면 구체화된 집계가 이를 충족하지 못할 수 있습니다. 여러 쿼리에서 결과를 소비한다면 복잡한 조인을 쿼리마다 다시 계산하는 것은 낭비일 수 있습니다. 이러한 절충점을 데이터셋 계약에 기록하고 소스 동작이 바뀔 때 검토하세요.
 
-## 흔한 함정
+:::predict 대시보드는 하루에 수백 번 실행되는 비용이 큰 집계를 읽습니다. 결과는 매시간 갱신되어도 됩니다. 담당자는 실시간 쿼리와 무엇을 비교해야 합니까?
+대시보드의 보고 단위에 맞춰 유지 관리되는 집계를 평가합니다. 갱신 시간, 스토리지, 반복 쿼리 비용, 사용자가 보게 될 데이터의 최대 경과 시간을 포함합니다. 늦은 수정이 다음 갱신에 어떻게 반영되는지도 확인합니다.
+:::
 
+:::warning 흔한 함정
 - **수정 가능한 소스 데이터에 수정 계획 없이 스트리밍 테이블 사용.** 대상 의미 체계를 소스 업데이트 및 삭제에 맞추세요.
 - **구체화된 뷰는 항상 증분 새로 고침된다고 가정.** 컴퓨팅 요구 사항과 업데이트 기록을 확인하세요.
 - **파이프라인 뷰를 외부 소비자에게 게시.** 출력이 지속되고 정의한 파이프라인 외부에서도 보이는지 확인하세요.
 - **모든 중간 표현식을 구체화.** 소비자 또는 수명 주기 요구가 있는 데이터셋만 지속하세요.
 - **구체화된 뷰가 밀리초 수준의 최신성을 제공한다고 기대.** 업데이트 주기와 지연 시간을 소비자 계약과 비교하세요.
 - **SQL 읽기 권한을 동일한 유지 관리 동작의 증거로 취급.** 테이블, 뷰, 스트리밍 테이블 및 구체화된 뷰는 쓰기 의미 체계가 서로 다릅니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 뷰와 지속 데이터셋의 저장 및 평가 동작을 비교합니다.
 - 적절한 증분 소스에는 스트리밍 테이블을, 유지 관리되는 쿼리 결과에는 구체화된 뷰를 선택합니다.
 - 파이프라인 내부 및 외부의 다운스트림 소비자를 고려합니다.
 - 구체화된 뷰 새로 고침은 증분 처리될 수도 있고 재계산이 필요할 수도 있음을 이해합니다.
 - 데이터셋 의미 체계를 소스 변경 및 약속된 최신성 간격에 맞춥니다.
+:::
 
 ## 요약
 

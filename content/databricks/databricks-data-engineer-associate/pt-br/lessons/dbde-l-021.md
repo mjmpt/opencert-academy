@@ -1,15 +1,45 @@
 ---
-exam: databricks-data-engineer-associate
-lang: pt-br
 id: dbde-l-021
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-1
+lang: pt-br
 title: Revisar e promover alterações no workspace com pastas Git
-summary: Use uma ramificação de recurso, um commit passível de revisão e uma solicitação de pull para conduzir o trabalho
-  no workspace do Databricks pelos controles da equipe.
+summary: Use uma ramificação de recurso, um commit passível de revisão e uma solicitação de pull para conduzir o trabalho no workspace do Databricks
+  pelos controles da equipe.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/repos/git-operations-with-repos
+  title: Create and manage Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - create a new branch
+  - Commit & Push
+  - create a pull request
+- url: https://docs.databricks.com/aws/en/repos/git-folders-concepts
+  title: Databricks Git folders concepts (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - visually comparing diffs when committing
+- url: https://docs.databricks.com/aws/en/repos/ci-cd
+  title: CI/CD with Databricks Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - When a PR is merged
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de logística tem um notebook de produção que calcula métricas de entrega das transportadoras. Um analista precisa atualizar uma regra de atraso, mas a ramificação padrão está protegida e um revisor deve aprovar as alterações antes do uso em produção. A equipe do workspace quer um caminho rastreável desde uma alteração isolada até uma mesclagem aprovada.
+:::
 
 ## O que você precisa saber
 
@@ -51,22 +81,72 @@ Depois que as verificações exigidas forem aprovadas e a solicitação de pull 
 
 Se o envio for rejeitado porque a ramificação remota avançou, busque ou atualize a ramificação de recurso, resolva os conflitos e leia novamente todas as diferenças resultantes. Não redefina a ramificação apenas para fazer o erro desaparecer. Se a pasta Git for compartilhada, coordene as operações de ramificação com seu responsável; para trabalhos independentes rotineiros, use uma pasta separada. Registre qualquer nova execução de validação feita após a resolução dos conflitos, pois o código mesclado pode ser diferente daquele testado originalmente.
 
-## Erros comuns
+:::predict Uma correção de notebook está na pasta Git de um desenvolvedor, mas não aparece na execução do job. Que comparação deve ser feita antes de outra edição?
+Compare o commit revisado com a referência de origem e os detalhes da execução do job. Verifique se há alterações locais ainda não confirmadas. Reproduza a execução a partir da revisão exata aprovada.
+:::
 
+```oca-lab
+{
+  "id": "dbde-021-review",
+  "type": "branch",
+  "title": "Rastreie uma correção ausente no notebook",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O job aponta para a ramificação de lançamento. A correção existe apenas em uma ramificação de funcionalidade. O que deve acontecer?",
+      "choices": [
+        {
+          "label": "Revise e integre a correção pelo processo de lançamento.",
+          "verdict": "best",
+          "outcome": "A alteração passa a estar disponível na origem prevista.",
+          "explain": "Uma ramificação local não atualiza a ramificação de lançamento.",
+          "next": "second"
+        },
+        {
+          "label": "Edite manualmente a cópia em execução.",
+          "verdict": "avoid",
+          "outcome": "A próxima implantação pode apagar a correção.",
+          "explain": "A origem revisada ainda não contém a alteração."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A próxima execução funciona. Que evidência vincula o resultado à correção?",
+      "choices": [
+        {
+          "label": "Registre o commit resolvido e teste a entrada que falhou anteriormente.",
+          "verdict": "best",
+          "outcome": "A execução pode ser reproduzida usando uma revisão conhecida.",
+          "explain": "Apenas o status de sucesso não identifica o caminho do código."
+        },
+        {
+          "label": "Salve apenas o título do notebook.",
+          "verdict": "avoid",
+          "outcome": "Várias revisões têm o mesmo título.",
+          "explain": "Um nome não comprova o histórico da origem."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - Editar diretamente na ramificação padrão protegida. Crie uma ramificação de recurso e use o processo de solicitação de pull.
 - Presumir que Commit & Push cria uma solicitação de pull. Abra a solicitação no provedor Git e aguarde as verificações exigidas.
 - Tratar uma solicitação de pull mesclada como prova de implantação. Verifique o fluxo de implantação e o commit de destino.
 - Compartilhar uma pasta Git entre pessoas que alternam ramificações de forma independente. Forneça a cada colaborador uma pasta e uma ramificação isoladas.
 - Resolver um conflito de envio com reset ou envio forçado sem revisar o efeito. Integre as alterações e inspecione as diferenças finais.
 - Fazer commit de credenciais, resultados exploratórios ou arquivos sem relação com a alteração. Revise as alterações preparadas antes do commit.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Explique como as pastas Git conectam recursos do workspace a um repositório remoto.
 - Escolha uma ramificação de recurso quando as permissões da ramificação padrão exigirem revisão.
 - Diferencie commit e envio da aprovação e mesclagem de uma solicitação de pull.
 - Identifique os riscos de colaboração no workspace quando vários usuários operam em uma pasta.
 - Trate a implantação como uma etapa separada que exige confirmação.
+:::
 
 ## Resumo
 

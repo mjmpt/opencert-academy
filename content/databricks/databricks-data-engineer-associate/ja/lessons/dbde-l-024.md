@@ -1,14 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-024
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-cicd-4
+lang: ja
 title: Databricks CLIでバンドルを検証してデプロイする
 summary: Databricks CLIでバンドルを検証してデプロイします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/gcp/en/dev-tools/cli/bundle-commands
+  title: bundle command group
+  checked: '2026-12-13'
+  expect:
+  - databricks bundle validate
+  - Deploy a bundle to the remote workspace
+- url: https://docs.databricks.com/aws/en/dev-tools/ci-cd/flows
+  title: CI/CD workflows on Databricks
+  checked: '2026-12-13'
+  expect:
+  - Validate notebook and workflow functionality with tools, such as Databricks CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社のリリースパイプラインは、出荷データ取り込みジョブと監視パイプラインを定義するバンドルをデプロイします。最近のマージではYAMLの解析に成功しましたが、リソースフィールドのスペルミスが原因でデプロイに失敗しました。また、リリース担当者はステージングを想定していたのに、パイプラインは開発者ワークスペースを選択しました。プラットフォームエンジニアは、構成の問題を早期に検出し、ターゲットの選択を明確にし、管理されたデプロイ結果を記録できる、再現可能なDatabricks CLIの手順を確立する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -64,22 +88,26 @@ databricks bundle run -t staging shipment_ingest
 | `databricks bundle run -t staging shipment_ingest` | 宣言されたリソースを実行する | 別のターゲットがデプロイまたはテストされたこと |
 | コマンド出力を確認する | ターゲットを確認し、警告を調査する | 認証情報や権限がそれ自体で適切であること |
 
-## よくある落とし穴
+:::predict リリースチケットには `staging` とありますが、`databricks bundle validate -t staging` は開発ワークスペースのホストを報告し、未知のリソースプロパティについて警告します。まだデプロイは実行されていません。続行前に何をすべきですか？
+デプロイ前に停止します。チケットと照合して実効ホストと認証済み ID を確認し、未知のプロパティを対応済みリソーススキーマと比較して、バンドルまたはターゲット設定を修正します。同じ明示的ターゲットとソースリビジョンで再検証します。コマンドの終了コードが成功しただけでは、意図したワークスペースやリソース設定が正しいとは限りません。
+:::
 
+:::warning よくある落とし穴
 - **CIでターゲットを指定せずに検証する。** 構成済みのデフォルトによって宛先が気づかれないまま変わらないよう、ターゲットを明示してください。
 - **検証を統合テストとして扱う。** 必要なジョブまたはパイプラインのチェックを別途実行し、その結果を確認してください。
 - **スキーマ警告を無視する。** プロパティがサポートされているかを確認し、デプロイ前にスペルミスを修正してください。
 - **検証に失敗した後でデプロイする。** 検証ゲートでデプロイ手順をブロックしてください。
 - **あるリビジョンを検証し、別のリビジョンをデプロイする。** 両方の手順を同じレビュー済みコミットに紐付け、変更後はチェックを再実行してください。
 - **機密性の高いコマンド値をログに出力する。** 認証情報を安全に扱い、シークレットをコマンド出力に含めないでください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 検証、デプロイ、実行の各コマンドを、その効果によって区別する。
 - 自動化では、明示的なターゲットを指定してDatabricks CLIのバンドルコマンドを使用する。
 - 検証出力と警告を構成に関するシグナルとして解釈する。
 - 実行時チェックやデータチェックなど、バンドル検証以外で必要なチェックを特定する。
 - 検証に失敗した場合にデプロイをブロックするリリース手順を構築する。
+:::
 
 ## まとめ
 

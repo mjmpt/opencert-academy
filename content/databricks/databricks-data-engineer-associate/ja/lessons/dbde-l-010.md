@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-010
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-1
+lang: ja
 title: Bronzeレコードを標準化されたSilver DataFrameに整える
 summary: 明示的な型、フィルター、測定可能な例外処理経路を使って、Bronzeレコードを正規化および検証します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/data-engineering/batch-vs-streaming
+  title: Batch vs. streaming data processing in Databricks
+  checked: '2026-12-13'
+  expect:
+  - Batch and streaming are two data processing semantics
+  - typically involves both stateless processing
+  - Materialized view flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 地域の食品卸売業者は、各店舗から毎晩注文のエクスポートデータを受け取ります。Bronzeレコードには、余分な空白のある識別子、一貫性のないタイムスタンプ文字列、無効な数量、いくつかのテスト取引が含まれています。運用チームは、アナリストが信頼できる、型付けと検証が済んだ行を持つSilverテーブルを必要としています。当番エンジニアは、却下されたデータを隠したり、正当な注文の意味を変えたりせずにソースをクリーンアップする必要があります。
+:::
 
 ## 知っておくべきこと
 ### BronzeとSilverの役割
@@ -82,19 +108,71 @@ rejected = checked.filter("NOT is_valid").drop("is_valid")
 
 意図的な全件更新では、パイプライン所有者はターゲットテーブルとランタイムに適した、管理された上書き戦略を使用できます。継続的な更新では、ソースの変更セマンティクスに基づいてマージまたは追加のパターンを選びます。テーブルの所有権と下流の期待事項を理解せずに、失敗したジョブを通すためだけに書き込みモードを切り替えてはいけません。変換ノートブックは、テーブルの契約、品質指標、ジョブ構成と合わせてレビューする必要があります。
 
-## よくある落とし穴
+:::predict Silver 変換で不正な金額が null に変換されました。最終的な日次合計は妥当に見えます。この変換でレポートから金額が失われたかどうかを示す証拠は何ですか？
+ソース行 ID と元の金額を解析結果と並べて保持します。すべての入力行を受理行と拒否行に照合し、有効な対象の金額を比較します。null はクエリを失敗させずに合計から消えることがあります。たとえば、想定外の通貨区切り文字が特定の仕入先全体に影響しても、他の仕入先には影響しない場合があります。失敗をソースと形式ごとに集計します。修正を適用する前に、意図された小数点表記を所有者に確認します。影響を受けたキーを再処理し、それぞれが受理データに 1 回だけ現れることを検証します。
+:::
+
+```oca-lab
+{
+  "id": "dbde-010-review",
+  "type": "branch",
+  "title": "金額変換を修正する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "ある仕入先は、パーサーが小数点として想定する位置にコンマを送っています。エンジニアは何を保持すべきですか？",
+      "choices": [
+        {
+          "label": "元の値と仕入先キーを拒否データに残します。",
+          "verdict": "best",
+          "outcome": "修正内容をソースまで追跡できます。",
+          "explain": "区切り文字の意味は形式によって異なります。",
+          "next": "second"
+        },
+        {
+          "label": "変換に失敗した値をすべて 0 に置き換える。",
+          "verdict": "avoid",
+          "outcome": "レポートに実在しない金額が記録されます。",
+          "explain": "解析失敗は残高が 0 であることを示しません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "仕入先が形式を確認しました。修復をどのように検証すべきですか？",
+      "choices": [
+        {
+          "label": "範囲を限定して再処理した後、既知の金額と行 ID を照合します。",
+          "verdict": "best",
+          "outcome": "値の正確さと書き込みの重複を確認できます。",
+          "explain": "再試行で値が直っても、行が重複することがあります。"
+        },
+        {
+          "label": "null フィールドがないことだけを確認する。",
+          "verdict": "avoid",
+          "outcome": "金額が誤っていても検査を通過する可能性があります。",
+          "explain": "完全性だけでは数値の正確さは分かりません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **失敗を測定せずにキャストする。** 変換後にnullになった件数を数え、却下されたソースデータをレビュー用に保持します。
 - **都合のよい定数でnullを埋める。** 業務上の意味に合う場合に限り、デフォルト値を使います。
 - **思い込みに基づいてレコードをフィルタリングする。** 返品、キャンセル、修正の意味をデータ所有者に確認します。
 - **Spark列の間で`and`を使う。** 括弧を付けた列式を`&`または`|`で結合します。
 - **すべてのソース列を選択する。** Silverの契約を定義し、利用者に必要なフィールドだけを残します。
 - **件数を調べる前に書き込む。** 公開前に入力、許容、却下の合計を比較します。
+:::
 
-## 試験のポイント
+:::exam-lens 試験のポイント
 - フィルター、列式、キャスト、射影によって標準化されたDataFrameを作成する方法を説明する。
 - アクションで結果が必要になったときに変換が評価されることを認識する。
 - 形式不正の値とnullに対する明示的な対応を選択する。
 - ソースの保持と、キュレーション済みSilver出力の違いを維持する。
+:::
 
 ## まとめ
 - Bronzeを追跡可能なソースとして使い、Silverの契約を明示的に定義します。

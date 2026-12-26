@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional grocery company maintains a Lakeflow Job that loads daily sales data into a governed catalog. The same definition must run in a developer workspace, a quality workspace, and production, each with a different catalog and warehouse. A release review found that a developer had hard-coded the production catalog in one task. The data platform team needs environment-specific values with a predictable resolution path and a safe way to inspect the effective configuration before deployment.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,26 @@ Before promoting the change, review the target mapping and confirm that the reso
 | Target override JSON | Local or target-scoped override file | May be absent from version control and CI |
 | Bundle substitution | Context such as bundle target or workspace host | Avoid duplicating context as a custom input |
 
-## Common pitfalls
+:::predict The release mapping sets `destination_catalog` to `sales`, but the runner still exports `BUNDLE_VAR_destination_catalog=sales_dev`; `databricks bundle validate -t prod` resolves `sales_dev`. Which source wins, and what should be corrected before deployment?
+The environment variable has higher precedence than the target mapping, so validation is resolving the configured runner value. Remove or deliberately update that stale variable, rerun validation for `prod`, and confirm the effective catalog and workspace. Do not deploy while the resolved destination differs from the approved production value.
+:::
 
+:::warning Common pitfalls
 - **Treating a bundle variable as a job-run parameter.** Variables resolve during deployment. Use a job parameter for values that change for each run.
 - **Assuming the target mapping always wins.** Command-line and environment values have higher precedence. Inspect the complete execution environment.
 - **Using production as the default.** Choose a safe default or require an explicit value so an omitted target cannot write to production unnoticed.
 - **Relying on an untracked override file in CI.** Put required environment values in a controlled and repeatable configuration source.
 - **Assuming validation proves the destination is correct.** Confirm the selected target, workspace identity, catalog, and permissions separately.
 - **Storing credentials in ordinary variables.** Use the platform’s supported secret handling and restrict who can access deployment credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select bundle variables for values that differ by deployment environment.
 - Recognize that variables are resolved during deployment, while job parameters can vary at run time.
 - Apply the precedence order when multiple sources define the same variable.
 - Distinguish custom variables from built-in substitutions such as `${bundle.target}`.
 - Diagnose why a CI deployment resolves a different value than the committed target mapping.
+:::
 
 ## Summary
 

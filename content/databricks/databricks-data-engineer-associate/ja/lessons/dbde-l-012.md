@@ -1,13 +1,39 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-012
+exam: databricks-data-engineer-associate
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
+objective_ids:
+- dbde-xform-3
+lang: ja
 title: データの意味を保ちながら行と列を再構成する
 summary: 投影、フィルター、キャスト、配列の展開を使用し、結果の行粒度を文書化します。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join
+  title: JOIN
+  checked: '2026-12-13'
+  expect:
+  - Returns the rows that have matching values
+  - Returns all values from the left table reference
+  - If you omit the join_criteria
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
+:::brief シナリオ
 あるデバイスメーカーは、センサー読み取り値の配列とネストされた位置情報オブジェクトを含むテレメトリーイベントを受け取っています。アナリストは、読み取り値ごとに1行を作成し、選択したフィールドの名前を変更して、対象外のテストデバイスを除外する必要があります。以前の変換では配列をフラット化しましたが、イベントレベルのフィールドが重複し、各読み取り値をそのソースまでたどることが困難になりました。エンジニアは、粒度とデータリネージを明確に保ちながらデータを再構成する必要があります。
+:::
 
 ## 知っておくべきこと
 ### 列、行、スキーマ
@@ -68,19 +94,25 @@ readings = (expanded
 
 パイプラインでは、スキーマの変化にも備える必要があります。ネストされた構造体に新しいフィールドが追加されても、対象の契約外であれば安全に無視できます。フィールド型の変更や配列名の変更によって変換が失敗する場合は、明確なエラーまたは隔離経路を発生させる必要があります。壊れたスキーマを空の出力に変えてしまうような、広範な例外処理は避けてください。ジョブが成功したという状態は、宣言されたルールに従って想定されたレコードが処理されたことを意味すべきです。
 
-## よくある落とし穴
+:::predict ピボット処理でデバイス種別ごとに列を作りました。イベントには新しいセンサー種別が含まれますが、公開済みの列にはありません。所有者は何を確認すべきですか？
+実際に観測されたカテゴリを承認済みのピボット一覧と後続のスキーマに照合します。新しいカテゴリの扱いを明示的に決め、変形の前後で件数を照合します。
+:::
+
+:::warning よくある落とし穴
 - **explodeによって行数が変わることを忘れる。** 合計件数を比較する前に、出力粒度を定義して検証します。
 - **イベントキーを失う。** リネージを保つため、変換全体を通じてソース識別子を引き継ぎます。
 - **キーに基づく重複排除に`distinct`を使用する。** キーとタイブレークの方針を明示的に定義します。
 - **誤ったレベルでフィルターする。** 親イベントの条件と要素レベルの条件を分けます。
 - **レポート上の要件を考慮せずに空の配列を破棄する。** 対象の契約に基づいて通常形式または外部形式の展開を選択します。
 - **テキストのクリーンアップと単位変換を混同する。** 明示的な対応付けがある場合にのみ変換ロジックを適用します。
+:::
 
-## 試験のポイント
+:::exam-lens 試験のポイント
 - 行フィルター、投影、キャスト、名前変更がDataFrameに与える影響を予測する。
 - 配列のexplodeによって行数と粒度が変わる理由を説明する。
 - nullまたは空の配列を持つ親行を残す必要がある場合に、外部形式の展開を選ぶ。
 - 書き込み前にキーを保持し、対象スキーマを定義する。
+:::
 
 ## まとめ
 - 列操作は、名前、型、派生値を定義します。

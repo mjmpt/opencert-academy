@@ -1,13 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ko
 id: dbde-l-006
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-ing-4
+lang: ko
 title: 엔터프라이즈 수집을 위한 Lakeflow Connect 구성
 summary: 관리되는 연결 및 수집 파이프라인을 사용하면서 각 커넥터의 소스 요구 사항과 운영 모델을 확인합니다.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect
+  title: Lakeflow Connect connector concepts
+  checked: '2026-12-13'
+  expect:
+  - Managed connectors produce ingestion pipelines that are governed by Unity Catalog
+- url: https://docs.databricks.com/aws/en/connect/managed-ingestion
+  title: Connect to managed ingestion sources
+  expect:
+  - USE CONNECTION privilege
+  - An admin user must create the connection
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## 시나리오
+:::brief 시나리오
 한 의료 서비스 제공업체가 SaaS 지원 사례와 운영 데이터베이스 변경 사항 중 일부를 관리되는 분석 카탈로그로 가져오려고 합니다. 보안 정책상 소스 자격 증명을 노트북에 저장할 수 없으며, 플랫폼 팀은 증분 새로 고침과 파이프라인 실패에 대한 명확한 책임 소재를 원합니다. 엔지니어는 Lakeflow Connect가 관리하는 항목과 관리자가 설정해야 하는 항목을 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -39,13 +64,13 @@ Unity Catalog는 연결과 대상 테이블에 거버넌스를 적용합니다. 
 파이프라인 정의는 검토할 수 있는 상태로 유지해야 합니다. 커넥터마다 필드가 다르므로 다음은 보편적으로 적용되는 구성 블록이 아니라 개념적인 체크리스트입니다.
 
 ```text
-Source system: approved production tenant
-Connection: uc_conn_support_prod
-Pipeline owner: data-ingestion group
-Destination: main.bronze.support_cases
-Selected objects: cases, case_comments
-Refresh: connector-supported incremental mode
-Monitoring: failure alert and freshness check
+원본 시스템: 승인된 프로덕션 테넌트
+연결: uc_conn_support_prod
+파이프라인 소유자: data-ingestion 그룹
+대상: main.bronze.support_cases
+선택한 객체: cases, case_comments
+새로 고침: 커넥터에서 지원하는 증분 모드
+모니터링: 실패 알림 및 데이터 최신성 확인
 ```
 
 여기에 표시된 연결 이름은 예시입니다. 이를 유효한 CLI 명령으로 취급하거나 모든 커넥터가 동일한 설정을 제공한다고 가정하지 마세요. 실제로는 커넥터에서 지원하는 UI, API 또는 Declarative Automation Bundle 인터페이스를 사용합니다. 일부 커넥터는 API 및 번들을 통한 파이프라인 생성을 지원하지만, 사용할 수 있는 진입점은 커넥터마다 다릅니다. 번들이 존재하지 않는 연결을 참조하면 배포 전 단계를 마련하거나 관리자에게 먼저 프로비저닝을 요청합니다. 자격 증명 자체는 번들 파일 외부에 보관합니다.
@@ -58,20 +83,70 @@ Monitoring: failure alert and freshness check
 
 마지막으로 운영 경계를 문서화합니다. 소스 소유자, 연결 소유자, 파이프라인 소유자, 테이블 관리 책임자, 예상 새로 고침 주기 및 에스컬레이션 경로를 기록합니다. 소스 객체의 이름이 바뀌거나 제거될 때의 처리 방식도 명시합니다. 소스 스키마 변경에는 커넥터별 처리가 필요할 수 있습니다. 모든 관리형 커넥터에 동일한 Auto Loader 스키마 진화 모드가 적용된다고 가정하지 마세요. 새 열을 허용할지, 격리할지 또는 승인을 받아야 하는지 계약에 명시합니다. 이렇게 명확히 해 두면 다운스트림 팀은 정상적인 빈 결과와 피드 중단을 구분할 수 있습니다.
 
-## 일반적인 실수
+:::predict 연결 테스트는 성공했지만 커넥터가 필요한 소스 테이블 하나를 읽지 못합니다. 수집 계정이 승인 검사를 통과했습니까?
+구성된 ID가 승인된 각 객체를 읽을 수 있는지, 파이프라인이 샘플을 대상에 전달할 수 있는지 확인합니다. 연결 테스트는 경로의 일부만 다룹니다.
+:::
 
+```oca-lab
+{
+  "id": "dbde-006-review",
+  "type": "branch",
+  "title": "수집 연결 승인",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "테이블 둘은 로드됩니다. 세 번째는 객체 권한 오류를 반환합니다. 담당자는 어디서 조사를 시작해야 합니까?",
+      "choices": [
+        {
+          "label": "지정된 테이블과 커넥터 ID의 소스 권한 부여를 확인한다.",
+          "verdict": "best",
+          "outcome": "조사가 거부된 작업을 대상으로 합니다.",
+          "explain": "다른 테이블 읽기 성공으로 실패 범위가 좁혀집니다.",
+          "next": "second"
+        },
+        {
+          "label": "대상 웨어하우스를 교체한다.",
+          "verdict": "avoid",
+          "outcome": "소스의 거부 문제는 그대로 남습니다.",
+          "explain": "실패한 작업은 전달 단계 전에 발생했습니다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "초기 스냅샷은 완료되었습니다. 예상 시간 이후에도 후속 소스 업데이트가 보이지 않습니다. 무엇을 시험해야 합니까?",
+      "choices": [
+        {
+          "label": "동기화 이력과 대상 키를 따라 해당 업데이트를 추적한다.",
+          "verdict": "best",
+          "outcome": "시험이 지속적인 수집을 다룹니다.",
+          "explain": "초기 로드와 이후 변경은 서로 다른 단계를 거칩니다."
+        },
+        {
+          "label": "초기 행 개수를 승인한다.",
+          "verdict": "avoid",
+          "outcome": "업데이트는 여전히 검증되지 않았습니다.",
+          "explain": "업데이트가 있어도 행 개수는 바뀌지 않을 수 있습니다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **노트북이나 번들 텍스트에 소스 자격 증명 입력.** 거버넌스가 적용되는 Unity Catalog 연결을 사용합니다.
 - **모든 파이프라인 작성자에게 광범위한 소스 액세스 권한 부여.** 지정된 역할에 연결 사용 권한과 대상 권한을 부여합니다.
 - **모든 커넥터가 동일한 컴퓨팅 및 새로 고침 동작을 한다고 가정.** 커넥터별 요구 사항을 확인합니다.
 - **수집과 페더레이션을 혼동.** 워크로드에 영구 대상 테이블이 필요한지 원격 쿼리가 필요한지 결정합니다.
 - **소스 제한을 검증하지 않고 최신성을 약속.** 지연을 측정하고 현실적인 서비스 기대치를 문서화합니다.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - Unity Catalog 연결, 수집 파이프라인 및 대상 테이블의 역할을 설명합니다.
 - 연결 권한을 통해 파이프라인 작성자가 자격 증명을 보지 않고 작업하는 방법을 판단합니다.
 - 관리형 수집과 Lakehouse Federation 및 사용자 지정 코드의 차이를 구분합니다.
 - 소스별 가용성, 권한 및 운영 책임을 파악합니다.
+:::
 
 ## 요약
 

@@ -1,13 +1,38 @@
 ---
-exam: databricks-data-engineer-associate
-lang: ja
 id: dbde-l-004
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-ing-2
+lang: ja
 title: COPY INTO を使用してオブジェクトストレージのファイルを増分ロードする
 summary: 安定したソースパスと明示的なファイル選択を使用し、再試行で処理済みファイルを再ロードしないようにします。
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into
+  title: Get started using COPY INTO to load data
+  checked: '2026-12-13'
+  expect:
+  - retriable and idempotent
+  - files in the source location that have already been loaded are skipped
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/copy-into/examples
+  title: Common data loading patterns using COPY INTO
+  checked: '2026-12-13'
+  expect:
+  - If any data was already loaded from one of the files, the data isn't reloaded
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam published 2026-05-04, guide updated 2026-08-06
 ---
 
-## シナリオ
+:::brief シナリオ
 小売分析チームは、Unity Catalog ボリュームにある販売時点情報管理システムの JSON エクスポートの日次フォルダーを受け取ります。以前の再試行では、自作の追加ジョブによって同じファイル名が 2 回ロードされ、日次売上合計が水増しされました。データエンジニアは、スケジュールされたロードを繰り返し実行できるようにし、修正済みファイルがどのように処理されるかを特定して、オンコールのアナリストに安全な検証方法を示す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -54,20 +79,70 @@ FORMAT_OPTIONS ('multiLine' = 'true');
 ### 結果の読み取り
 `COPY INTO` の出力をバッチ記録として扱います。ファイルがロード、スキップ、または検証で拒否されたかを記録してください。データ品質が懸念される場合は、ステージング先にロードし、公開前に件数と必須列を比較します。休日や店舗休業日の行数が少ないのは妥当な場合もありますが、アップロードが不完全である可能性もあります。前日の想定値をそのまま使わず、データ契約からしきい値を設定してください。マニフェストのファイル数と照合するチェックは、汎用的な 0 行超のアサーションより実用的なことがよくあります。
 
-## よくある落とし穴
+:::predict 2 回目の増分ロードで行が追加されませんでした。仕入先は別のファイルを送ったと言っています。強制的に再ロードする前に、運用担当者は何を確認すべきですか？
+対象のソースパス、ファイル識別子、到着時刻、以前のロード記録を照合します。新しいオブジェクトが選択されたパスとファイルパターンに一致することを確認し、仕入先のキーがターゲットにあるか調べます。
+:::
 
+```oca-lab
+{
+  "id": "dbde-004-review",
+  "type": "branch",
+  "title": "仕入先の納品を照合する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "仕入先が新しいオブジェクトを承認済みの入力プレフィックス外に配置しました。どう対応すべきですか？",
+      "choices": [
+        {
+          "label": "元のプレフィックスを強制的に再ロードする。",
+          "verdict": "avoid",
+          "outcome": "すでに処理したファイルが再び読み込まれます。",
+          "explain": "対象オブジェクトは選択範囲の外に残ります。"
+        },
+        {
+          "label": "合意したプレフィックスに配置してもらい、識別情報を確認します。",
+          "verdict": "best",
+          "outcome": "オブジェクトを通常のロード経路に載せられます。",
+          "explain": "現在の選択設定にはその場所が含まれていません。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "オブジェクトは読み込まれました。一部の注文 ID は昨日のファイルにもありました。どの確認が重要ですか？",
+      "choices": [
+        {
+          "label": "新しいファイルには新しい注文だけが入っていると決めつける。",
+          "verdict": "avoid",
+          "outcome": "業務レコードの重複が残る可能性があります。",
+          "explain": "ファイルの識別情報と注文の識別情報は別です。"
+        },
+        {
+          "label": "ターゲットで業務キーと改訂ルールを照合します。",
+          "verdict": "best",
+          "outcome": "訂正と重複を区別できます。",
+          "explain": "別々のファイルに同じ注文が含まれることがあります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **再試行のためにファイル名を変更する。** ローダーが処理済みファイルを認識できるよう、同じソースパスを使用してください。
 - **冪等性によって重複レコードが削除されると思い込む。** 以前にロードされたファイルはスキップされますが、新しい名前のファイルに含まれる重複した業務行は対象外です。
 - **範囲の広い共有プレフィックスを指定する。** 選択対象をフィードに限定し、一致したファイルを確認してください。
 - **推論されたスキーマに契約を決めさせる。** 下流で使用する前にフィールドと型を検証してください。
 - **上限のないファイルレイクにこのパターンを使う。** 大規模になったら見直し、適切な場合は Auto Loader またはストリーミングテーブルを使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 繰り返し実行したとき、ロード済みのファイルがどのように扱われるかを説明する。
 - 増分バッチに適したソースパス、形式、ターゲットを選ぶ。
 - 名前を変更した重複配信が重複行を生む理由を理解する。
 - ファイル検出の規模やスキーマの変更頻度によってワークロードが変わる場合に、別の取り込み方式を選ぶ。
+:::
 
 ## まとめ
 
