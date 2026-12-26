@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer operates an SRX chassis cluster at the edge of its payment network. During a planned failover test, new connections work through the secondary node, but several established application sessions reset. The change ticket asks whether the cluster copied the policy configuration, live flow state, or both, and what the operator should verify before the next test.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,71 @@ In this example, the new connection succeeds and the existing payment test reset
 
 For a production incident, preserve evidence before clearing counters or restarting components. A useful record includes Junos version, cluster roles, redundancy-group status, synchronization output, relevant log messages, test endpoints, and whether each flow was established before or after transition. Redact secrets and customer payloads. Escalate a reproducible platform-specific synchronization defect with the support bundle and the smallest possible timeline.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jsec-runtime-continuity-review",
+  "title": "Separate session and configuration evidence",
+  "prompt": "Use a controlled failover record to distinguish synchronized configuration from live session continuity.",
+  "start": "compare_flows",
+  "nodes": {
+    "compare_flows": {
+      "prompt": "After RG failover, the new connection succeeds and the established session resets. Config synchronization is healthy; no server restart is recorded. What should be compared next?",
+      "choices": [
+        {
+          "label": "Treat healthy configuration synchronization as proof the old session was present and change the security policy.",
+          "verdict": "avoid",
+          "outcome": "A configuration view is mistaken for runtime proof.",
+          "explain": "Configuration alignment does not demonstrate that a particular live session reached the peer. A policy edit is unsupported by the current evidence."
+        },
+        {
+          "label": "Correlate the old session timeline with documented runtime/session evidence, cluster events, and client/server timeout records.",
+          "verdict": "best",
+          "outcome": "Evidence targets the state and application boundary.",
+          "explain": "The split result distinguishes new-session processing from continuity of an existing flow. Runtime, path, and endpoint timing evidence can separate the plausible causes.",
+          "next": "retest"
+        }
+      ]
+    },
+    "retest": {
+      "prompt": "The timeline shows no interface transition after ownership moved, but the application timeout is shorter than the observed pause. What is the defensible next step?",
+      "choices": [
+        {
+          "label": "Document the application timeout explanation and repeat a permitted controlled test with one established and one new flow.",
+          "verdict": "best",
+          "outcome": "The leading explanation is tested without conflating flows.",
+          "explain": "A bounded repeat can confirm whether the timeout explains the reset while preserving the distinction between pre-existing and newly created sessions."
+        },
+        {
+          "label": "Clear cluster counters and declare synchronization defective based on the single reset.",
+          "verdict": "avoid",
+          "outcome": "Evidence is destroyed and the cause is overstated.",
+          "explain": "Clearing counters removes timeline context, and one reset with an endpoint timeout does not establish a synchronization defect."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
+:::warning Common pitfalls
 - **Treating a matching configuration as proof of session continuity.** Check runtime synchronization and test an established flow separately.
 - **Treating any reset as a policy failure.** Compare existing-flow and new-flow behavior before editing security rules.
 - **Testing several changes together.** Keep failover, upgrades, and policy edits in separate windows so evidence remains interpretable.
 - **Assuming the firewall copies application state.** The cluster cannot transfer remote server memory or client application timers.
 - **Reading status without timestamps.** Correlate the role change, synchronization events, and application logs on one timeline.
+:::
 
-## Exam focus
+:::predict After an RG failover at 08:32, a new test connection succeeds through the peer but a long-lived session resets; configuration synchronization was healthy before and after the event, and the application server logged no restart. What evidence distinguishes runtime-state loss from a path or application timeout?
+Compare the session's establishment and reset timestamps with cluster synchronization and interface events, then inspect the firewall's documented runtime or session evidence and the client and server logs. Healthy configuration synchronization says the committed configuration aligned; it does not prove that the peer held every live session object. A reset limited to the old connection points toward state continuity or application timeout, while route or interface changes can still affect that flow. Repeat only with an approved controlled test and record both an established and a new connection.
+:::
 
+:::exam-lens Exam focus
 - Distinguish committed configuration synchronization from runtime state synchronization.
 - Explain why flow continuity after a redundancy-group transition depends on state and path health.
 - Select evidence that separates an existing-session issue from a new-session issue.
 - Avoid claiming that cluster synchronization covers external application state.
+:::
 
 ## Summary
 

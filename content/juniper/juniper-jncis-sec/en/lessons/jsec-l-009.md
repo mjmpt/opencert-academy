@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital is bringing a new branch firewall online before a planned records-system migration. The branch and data-center gateways can reach each other over the internet, but no protected traffic crosses the link. The network engineer needs to tell whether failure is in peer authentication or in negotiation of the traffic-protection association.
+:::
 
 ## What you need to know
 
@@ -97,22 +97,73 @@ The documentation states that `show security ike security-associations` lists ac
 | Both association types appear | Negotiation established | Verify routes, policy, counters, and permitted test traffic |
 | SA appears and then expires or drops | Lifetime, rekey, or changing path | Compare timestamps and peer logs before adjusting timers |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jsec-l-009-ike-phase-triage",
+  "type": "branch",
+  "title": "Locate the failed VPN negotiation stage",
+  "prompt": "Use the recorded configuration and runtime evidence to select a safe administrative next step.",
+  "start": "associations",
+  "nodes": {
+    "associations": {
+      "prompt": "The expected peer has an active IKE SA, but no IPsec SA exists for the branch selector. What should administrators compare?",
+      "choices": [
+        {
+          "label": "Compare Phase 2 proposals, VPN references, and both traffic selectors, starting with the changed selector.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Investigation follows the absent data association",
+          "explain": "An active IKE SA is evidence Phase 1 completed. Missing IPsec state points to Phase 2 negotiation or bindings."
+        },
+        {
+          "label": "Replace peer authentication secret before inspecting selectors.",
+          "verdict": "avoid",
+          "outcome": "A Phase 1 change lacks supporting evidence",
+          "explain": "Existing IKE SA shows peer authentication and Phase 1 succeeded. Secret rotation does not address changed selector evidence."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "Both IKE and IPsec associations now appear, but the user subnet still cannot reach the application. Which check follows negotiation verification?",
+      "choices": [
+        {
+          "label": "Check route lookup, policy match, selector coverage, and counters for an approved test flow.",
+          "verdict": "best",
+          "outcome": "Forwarding is checked after negotiation",
+          "explain": "A usable tunnel also depends on traffic reaching the correct interface and matching policy and selectors."
+        },
+        {
+          "label": "Rebuild the VPN because an established SA cannot pass traffic reliably.",
+          "verdict": "avoid",
+          "outcome": "Healthy negotiation is discarded without path evidence",
+          "explain": "Associations show negotiation established. Rebuilding does not test forwarding; check route, policy, counters, and selectors."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating a configured VPN as an established tunnel.** Verify runtime associations on both peers.
 - **Calling Phase 1 success end-to-end success.** Check for the IPsec SA that protects data.
 - **Changing Phase 1 settings to fix selector mismatch.** First identify which stage is failing.
 - **Assuming the peer address proves identity.** Verify the configured IKE identity and authentication method.
 - **Publishing a preshared key in an incident ticket.** Record the secret reference or rotation event, not the secret itself.
 - **Mixing IKEv1 mode language with IKEv2.** Record the negotiated version and use that version’s terms.
+:::
 
-## Exam focus
+:::predict Two gateways show an IKE SA up, but the branch subnet has no IPsec SA. The change record shows only the remote traffic selector changed yesterday. Should the administrator rotate the preshared key first?
+No. An active IKE SA shows Phase 1 succeeded. Compare Phase 2 proposals, VPN references, and local and remote selectors on both peers, starting with the changed selector. Rotate authentication material only when evidence implicates peer authentication, and never place the secret in the ticket.
+:::
 
+:::exam-lens Exam focus
 - Explain how IKE Phase 1 establishes a protected and authenticated channel.
 - Recognize that Phase 2 negotiates the IPsec SAs for data traffic.
 - Distinguish Phase 1 proposal attributes from Phase 2 protection parameters.
 - Use separate IKE and IPsec association displays to locate the failed stage.
 - Relate peer identity and traffic selectors to successful establishment.
+:::
 
 ## Summary
 

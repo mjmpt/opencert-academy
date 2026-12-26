@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital has a route-based IPsec VPN between its data center and a backup facility. The change team reports that both firewalls show an active tunnel, but database replication stopped after a routing update. The on-call administrator must find whether the fault is in the security associations, the route to the remote subnet, the tunnel binding, or a security policy, while avoiding an unnecessary renegotiation during the recovery window.
+:::
 
 ## What you need to know
 
@@ -98,22 +98,26 @@ The exact route lookup target should be an address in the remote subnet used by 
 
 If IKE is down, investigate establishment. If IKE is up but IPsec is absent, compare IPsec proposals and selectors and review responder logs. If both are active, inspect forwarding. Correct a wrong `st0` route; otherwise verify binding and policy. If traffic leaves without replies, compare the remote route and peer counters. This avoids replacing a working SA to fix a routing regression.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating an active tunnel as proof of working service.** Confirm the route, policy, and data counters for the tested flow.
 - **Reading IKE output as IPsec status.** Check IKE and IPsec SAs separately because they represent different negotiation layers.
 - **Checking only the destination prefix summary.** Inspect the active route for a real host address in the application's remote subnet.
 - **Confusing policy with forwarding.** A permit does not add a route, and a route does not authorize the flow.
 - **Ignoring the interface binding.** Verify that the VPN binds to the same `st0` unit selected by the route.
 - **Changing multiple variables at once.** Collect state, make one approved correction, then reproduce the same test and compare counters.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose the IKE or IPsec SA command that corresponds to the reported negotiation layer.
 - Explain why active SAs do not establish that application traffic is routed or permitted.
 - Trace a remote destination through route selection to the VPN's bound `st0` interface.
 - Separate a security policy decision from a routing decision.
 - Use directional packet counters and peer-side evidence to localize loss.
+:::
+
+:::predict A route lookup selects st0.7 and the IKE and IPsec SAs are established. During a controlled test, the local encrypted counter rises but the remote decrypted counter does not. Which side of the path should the operator investigate first?
+Investigate the peer-facing delivery path and paired IPsec receive evidence first. Local encryption shows that the SRX processed the outbound flow, but it does not prove that the peer received or accepted it. Compare selectors, SA identity, underlay reachability, and remote decrypt counters for the same test interval before changing the application policy or declaring the tunnel healthy.
+:::
 
 ## Summary
 

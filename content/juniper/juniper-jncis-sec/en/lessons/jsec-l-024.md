@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed service provider operates SRX firewalls at a headquarters and three branch sites. One branch detects an infected workstation, while the other sites still allow traffic from the same internal address after it roams through a VPN. The security team wants a centrally shared feed that can inform policy at each location, with an expiry period and a review path for false positives.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,73 @@ The incident response team observes a new entry from a second branch. It validat
 | Feed status is healthy, DAG output is empty | Policy reference and address category use | Confirm feed is a source or destination match in policy |
 | Entry causes unexpected disruption | Shared address, overly broad policy, or stale data | Exclude or remove the item and narrow policy scope |
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jsec-adaptive-feed-scope",
+  "title": "Bound an adaptive indicator",
+  "prompt": "Decide whether an observed address belongs in a shared threat feed and how to limit its impact.",
+  "start": "validate_indicator",
+  "nodes": {
+    "validate_indicator": {
+      "prompt": "Three alerts cite one address in a shared cloud range; two tenant names and rotating ownership appear in the evidence. What should the analyst establish first?",
+      "choices": [
+        {
+          "label": "Add the address immediately because three alerts satisfy the proposed count threshold.",
+          "verdict": "avoid",
+          "outcome": "A weakly attributed shared address could affect unrelated tenants.",
+          "explain": "A count does not resolve ownership. A shared address can cause unrelated traffic to inherit the indicator treatment."
+        },
+        {
+          "label": "Validate the event sources and determine whether a more specific identity or indicator can represent the activity.",
+          "verdict": "best",
+          "outcome": "Attribution is checked before feed collection.",
+          "explain": "Shared and rotating ownership makes address-only attribution uncertain. Validate the evidence and specificity before creating a reusable indicator.",
+          "next": "feed_scope"
+        }
+      ]
+    },
+    "feed_scope": {
+      "prompt": "The evidence supports a specific tenant identity, and two production policies consume the feed. What is the safer next step?",
+      "choices": [
+        {
+          "label": "Keep the shared address indefinitely and let both policies inherit it without review.",
+          "verdict": "avoid",
+          "outcome": "The feed becomes broad and stale.",
+          "explain": "An indefinite shared address can outlive its evidence and affect both consumers without a verified need."
+        },
+        {
+          "label": "Set a documented bounded lifetime for the specific identity, review both consumers, and validate the scoped policy effect before enforcement.",
+          "verdict": "best",
+          "outcome": "Collection and enforcement remain bounded and reviewable.",
+          "explain": "A specific identity reduces collateral scope. Expiry and consumer review make the indicator effect explicit before enforcement."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
+:::warning Common pitfalls
 - Assuming feed creation blocks traffic. Add and validate a policy reference for enforcement.
 - Adding low confidence events to a broad blocking feed. Pilot collection and review entries first.
 - Selecting a USER_ID feed but designing only an IP address group workflow. Match the feed type to supported policy use.
 - Forgetting to apply an IDP policy to a traditional or unified security policy. Confirm the full policy attachment path.
 - Treating an empty DAG command output as proof that no portal data exists. The feed must be referenced in policy for entries to display there.
 - Setting a TTL without aligning it to response time. Ensure the indicator remains available while containment is active.
+:::
 
-## Exam focus
+:::predict The security team proposes adding an address to a shared ATP Cloud feed after three detections, but the address belongs to a rotating cloud service and the feed currently affects two production policy groups. What must be established before the indicator is collected or enforced?
+Confirm the indicator's source evidence, scope, lifetime, feed type, and every policy consumer before changing collection. Three detections are not enough if they refer to a shared or reassigned service address. Check whether a more specific identity or indicator is available, set a bounded expiry consistent with the evidence, and test the policy effect in the approved scope. Keep collection and enforcement decisions distinct so a feed update does not silently broaden production impact.
+:::
 
+:::exam-lens Exam focus
 - Explain how matched security or IDP policy events populate adaptive feeds.
 - Describe ATP Cloud's role in aggregating and redistributing feed entries.
 - Distinguish collection, detection, and enforcement stages.
 - Select feed type, TTL, and exclusions based on the indicator and response design.
 - Troubleshoot feed delivery separately from policy reference and traffic behavior.
+:::
 
 ## Summary
 

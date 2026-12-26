@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer has IDP inspection enabled on its SRX edge firewalls, but the security team finds that one site has an older attack database than the others. The change ticket asks for a repeatable update schedule and evidence that each package became active. You need to distinguish retrieval from installation so the maintenance record does not mistake a downloaded file for a deployed database.
+:::
 
 ## What you need to know
 
@@ -112,22 +112,26 @@ The site has two SRX nodes in a chassis cluster. Perform the download from the p
 
 If the site cannot access the service directly, use a controlled offline workflow. Obtain the Juniper package through an authorized connected system, transfer it to an approved location on the firewall, and use the offline-download command with the package path. Then follow the normal installation and status checks. Offline installation is a separate transport path, not a bypass for package verification or change control.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Closing the ticket after download succeeds.** Downloaded content is staged. Run installation and inspect its completion status.
 - **Treating a server check as an update.** It reports remote version and reachability. It does not retrieve or install the package.
 - **Assuming the update is synchronous.** Both download and install can run asynchronously. Poll the matching status command.
 - **Ignoring license or egress requirements.** Verify entitlement and firewall management connectivity before relying on a schedule.
 - **Forcing full updates for every transient error.** Diagnose the normal download path first. A full update intentionally requests the complete signature table.
 - **Ignoring policy references after a database change.** A removed attack object can affect a commit check. Review the specific policy reference and make a deliberate correction.
+:::
 
-## Exam focus
+:::predict The SRX reports a newer remote signature version and download status says retrieval completed, but show security idp still shows the previous database version. The ticket was marked complete after download returned. What is the next administrative step?
+Install the staged package, poll request security idp security-package install status, then verify the local database with show security idp. Retrieval and installation are separate stages. Keep the ticket open until installed version evidence matches the intended update.
+:::
 
+:::exam-lens Exam focus
 - Separate package download, package installation, and database verification.
 - Explain when the regular delta request differs from a full update.
 - Identify license and network access as prerequisites for retrieving updates.
 - Recognize asynchronous status commands as part of operational verification.
 - Connect database changes to policy object availability and commit checks.
+:::
 
 ## Summary
 

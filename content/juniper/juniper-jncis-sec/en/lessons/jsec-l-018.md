@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed service provider has enrolled three SRX firewalls in ATP Cloud, but a newly deployed branch firewall sends no files for analysis. The operations team sees cloud intelligence feeds on the other devices and assumes the new device inherited the same protection. You need to explain the service components, identify the role of enrollment, and show where analysis and enforcement responsibilities sit.
+:::
 
 ## What you need to know
 
@@ -100,22 +100,26 @@ SRX policy applies the configured action and logging
 
 If the download is allowed, do not immediately conclude the cloud component failed. Check whether the file matched a selected category, exceeded a configured size, or arrived after a daily submission limit paused inspection. Then inspect the policy's threshold and default action. A low score may legitimately result in a permitted transfer, while a high score may trigger a block according to configuration. This diagnosis separates coverage from enforcement.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating ATP Cloud as one scanner.** It includes analysis, feeds, profiling, and other features. Identify which component generated the evidence.
 - **Assuming organization registration enrolls every firewall.** Verify that the specific SRX is listed in the management interface.
 - **Expecting an alert to block traffic automatically.** Enforcement depends on the SRX policy, threshold, and action.
 - **Confusing SecIntel with malware analysis.** Feeds describe indicators or hosts; file analysis examines submitted content.
 - **Manually pushing every profile update.** Juniper documents automatic distribution of new or changed data to the SRX.
 - **Using one successful device as proof for a branch.** Enrollment and policy state are device-specific operational checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the major ATP Cloud components and distinguish their roles.
 - Explain the relationship between cloud analysis and SRX enforcement.
 - Recognize that enrollment is required for a firewall to send files and receive results.
 - Distinguish file verdicts from SecIntel feed matches and behavioral profiling.
 - Troubleshoot whether a failure is in enrollment, coverage, analysis, data synchronization, or local policy.
+:::
+
+:::predict A service review finds that the SRX keeps advanced anti-malware policy locally, while the cloud does not continually send all data. An application owner interprets that as proof that the cloud service is disconnected. What should the administrator establish before accepting that conclusion?
+Establish which device is enrolled, what information the management interface lists for that device, and whether the expected cloud analysis and feed functions are available. Local policy residence and selective cloud communication are documented parts of the service model, so they do not by themselves prove disconnection. Use enrollment status and service-specific evidence to distinguish expected architecture from a delivery fault.
+:::
 
 ## Summary
 

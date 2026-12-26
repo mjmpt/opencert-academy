@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital security team has approved a new IDP rule set for its internet edge SRX. The change ticket requires the existing inspection policy to remain active until the replacement compiles and loads. After commit, the operator must prove that the expected policy is running and record any load failure before the maintenance window closes.
+:::
 
 ## What you need to know
 
@@ -88,21 +88,72 @@ For example, the change record can state: candidate diff matched ticket SEC-1842
 
 The checks are cumulative. A clean candidate does not prove a running detector. A running policy does not prove that a particular flow matched a particular rule. Record the evidence that corresponds to each claim in the ticket.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jsec-l-007-idp-activation-check",
+  "type": "branch",
+  "title": "Verify an IDP policy activation",
+  "prompt": "Use the recorded configuration and runtime evidence to select a safe administrative next step.",
+  "start": "commit",
+  "nodes": {
+    "commit": {
+      "prompt": "A candidate policy passes validation, but runtime display shows the previous policy. What is the best next step?",
+      "choices": [
+        {
+          "label": "Check commit completion and IDP policy load status or relevant logs before changing policy again.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The activation stage is isolated",
+          "explain": "Validation checks syntax and references. Runtime status or logs establish whether the new policy loaded."
+        },
+        {
+          "label": "Commit the same candidate repeatedly until runtime display changes.",
+          "verdict": "avoid",
+          "outcome": "Repeated changes weaken evidence quality",
+          "explain": "Repeated commits do not identify delay or failure and complicate change tracking."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The intended policy is now shown as running, but counters remain zero and no test traffic has run. What validates the result?",
+      "choices": [
+        {
+          "label": "Treat zero counters as proof of load failure and immediately restore the previous policy.",
+          "verdict": "avoid",
+          "outcome": "Idle traffic is mistaken for failed activation",
+          "explain": "Counters can stay zero without matching traffic. Use a controlled in-scope test before judging behavior."
+        },
+        {
+          "label": "Run approved positive and negative flows, then compare policy counters and IDP event details.",
+          "verdict": "best",
+          "outcome": "Activation and match behavior are observed",
+          "explain": "A positive flow checks intended matching, while a negative flow checks scope. Events and counters add evidence beyond validation."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Stopping at a successful commit.** Confirm the active policy and detector information in operational output.
 - **Treating a quiet counter as a failure.** Check traffic timing and use a known test flow before diagnosing inspection.
 - **Changing policy and rule scope together.** Keep the change limited so an unexpected result has a manageable cause.
 - **Leaving verbose trace enabled.** Use tracing for the diagnostic window, then remove temporary settings.
 - **Assuming the intended policy is selected because it exists.** Compare the reported runtime policy name with the approved name.
+:::
 
-## Exam focus
+:::predict A candidate IDP change passes configuration validation, but the operations display still names the previous running policy. Counters are zero because no approved test flow has run. Is zero counter evidence enough to roll back?
+No. Verify commit and runtime policy status, then use documented logs or status output to determine whether policy loading completed. Counters can remain zero without matching traffic. Run a controlled in-scope test and confirm expected policy and event before deciding whether rollback is needed.
+:::
 
+:::exam-lens Exam focus
 - Distinguish configuration acceptance from IDP policy compilation and runtime load.
 - Select `show security idp status` when asked to inspect current policy state.
 - Interpret policy identity, detector version, counters, and latency as separate evidence.
 - Use IDP or system logs to investigate a policy load problem.
 - Validate the result with a controlled flow and the approved change scope.
+:::
 
 ## Summary
 

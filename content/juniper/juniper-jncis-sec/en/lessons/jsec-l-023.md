@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital sees repeated DNS requests from a biomedical device subnet to newly registered domains. The security team needs to distinguish suspicious DNS behavior from normal device discovery, then limit exposure without interrupting every device in the building. The firewall team uses ATP Cloud findings and existing security policy controls to investigate and contain the affected endpoints.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,26 @@ The team checks ATP Cloud's discovered devices, comparing category with asset ow
 | IoT category differs from inventory | Verify physical port and owner | Classification can reveal an inventory gap without proving compromise |
 | DNS tunnel alert with repeated traffic | Correlate host activity and restrict egress if validated | DNS controls alone may not remove endpoint persistence |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating every unfamiliar DNS name as malicious. Check the device owner, update process, and verdict context before disruption.
 - Assuming sinkholing cleans an infected endpoint. It redirects a request and still requires endpoint investigation.
 - Treating an IoT category as a compromise verdict. Classification and threat detection answer different questions.
 - Enabling a DNS action without a valid sinkhole destination. Verify the target and test the resulting client behavior.
 - Assuming ATP Cloud sees all devices. Confirm enrollment, metadata streaming, licenses, and coverage for the relevant segment.
 - Blocking a whole medical or operational subnet after one alert. Identify the specific host and establish a safe rollback path.
+:::
 
-## Exam focus
+:::predict A facilities VLAN generated 38 DNS reputation events from one building controller in 12 minutes, but DHCP records show the controller's address changed once and its device profile is based on observed behavior. What should the administrator correlate before isolating the device?
+Correlate the event timestamps and queried names with DHCP lease history, the current device identity, and the profile confidence or classification evidence. A burst can indicate a compromised or misconfigured endpoint, but address reuse or an incorrect device association can produce a misleading attribution. Validate the current owner and business function, then apply the least disruptive documented response that fits the confirmed evidence. Preserve the query and identity records for follow-up.
+:::
 
+:::exam-lens Exam focus
 - Explain how DNS SecIntel, DGA detection, and DNS tunnel detection contribute different evidence.
 - Describe the purpose of sinkholing and why it does not remediate an endpoint.
 - Relate IoT profiling to device identification and security policy decisions.
 - Recognize the need to verify service enrollment, data visibility, and licensing.
 - Select a response that uses a confirmed source, narrow scope, and operational impact review.
+:::
 
 ## Summary
 

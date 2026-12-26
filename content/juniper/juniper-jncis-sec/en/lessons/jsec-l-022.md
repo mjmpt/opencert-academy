@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A university security team receives a privacy complaint after a proposed TLS inspection rollout was described as the only way to find malware callbacks. The team needs visibility into suspicious encrypted sessions without terminating and decrypting them. You are asked to explain what Encrypted Traffic Insights (ETI) observes, what it sends for analysis, and what action the SRX can take afterward.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,72 @@ The statistics help separate inspected sessions from detected sessions and succe
 
 When ETI identifies a suspicious server, the analyst opens its details and compares the event time with proxy, endpoint, DNS, and firewall records. The analyst reviews the hosts, threat level at time, connection status, domains, signatures, certificate details, and transfer volumes. This context helps determine whether the event is a real incident or a false positive. If evidence supports containment, the operator uses the separately configured host or security policy action and confirms the result in device logs. They do not assume that the ETI detail page itself blocked the connection.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jsec-eti-metadata-triage",
+  "title": "Trace missing ETI metadata",
+  "prompt": "Use session and service evidence to locate why a permitted encrypted flow lacks an ETI record.",
+  "start": "policy_match",
+  "nodes": {
+    "policy_match": {
+      "prompt": "Two sessions are permitted. At 10:06 the policy export counter increments and certificate metadata appears. At 10:11 the application works, but the export counter does not increment. What is the next check?",
+      "choices": [
+        {
+          "label": "Compare the 10:11 session against the intended ETI policy match and its eligibility conditions, then record the matched rule.",
+          "next": "stream_path",
+          "verdict": "best",
+          "outcome": "The session path is isolated before service changes.",
+          "explain": "The differing export counter points to policy matching or eligibility. Confirm the session context first so an unrelated service change does not mask a classification error."
+        },
+        {
+          "label": "Enable TLS decryption for the subnet so ETI can see the application payload.",
+          "verdict": "avoid",
+          "outcome": "An unnecessary inspection change is proposed.",
+          "explain": "ETI metadata visibility does not require payload decryption. Decryption changes privacy and policy scope while leaving the missing export match unexplained."
+        }
+      ]
+    },
+    "stream_path": {
+      "prompt": "The session matches the export policy, but the ETI service status shows a streaming retry at 10:11 while ordinary application reachability is normal. What should the administrator verify next?",
+      "choices": [
+        {
+          "label": "Check the documented streaming destination, source path, and time-correlated service logs, then retest one permitted session.",
+          "verdict": "best",
+          "outcome": "The service path is checked with bounded evidence.",
+          "explain": "A retry with a confirmed policy match shifts attention to the streaming dependency. Correlate destination and source path before making a scoped correction."
+        },
+        {
+          "label": "Broaden the export policy to all encrypted sessions and wait for the next daily report.",
+          "verdict": "avoid",
+          "outcome": "The change expands scope without diagnosing the retry.",
+          "explain": "The rule already matches this session. A broader export increases scope and the daily report delays verification of the known streaming failure."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
+:::warning Common pitfalls
 - **Describing ETI as TLS decryption.** It uses metadata and connection patterns without decrypting application traffic.
 - **Assuming every detection blocks traffic.** Verify the SRX enforcement path and the event's communication status.
 - **Defining but not attaching the streaming policy.** Confirm the matching security policies reference it.
 - **Treating a failed submission as a clean result.** Inspect submission counters and enrollment state.
 - **Ignoring allowlists during triage.** Check whether an exception explains why an expected destination is absent.
 - **Claiming that false-positive reporting changes a verdict.** The report requests investigation and does not change it directly.
+:::
 
-## Exam focus
+:::predict At 10:06, an encrypted connection is permitted and ETI reports certificate metadata; at 10:11, an otherwise similar connection has no ETI record, while application traffic remains reachable and no decryption policy is configured. Which evidence should be checked first to distinguish expected visibility limits from a streaming or policy mismatch?
+Compare the two sessions against the ETI eligibility and traffic policy path, then check the configured streaming destination and service status for the relevant interval. ETI uses connection and certificate metadata and does not require payload decryption. Reachability of the application does not prove that the session matched the policy that exports metadata. Do not enable decryption as a diagnostic shortcut; use the documented ETI status and logs to identify where the expected record stopped.
+:::
 
+:::exam-lens Exam focus
 - Describe the metadata-based ETI workflow from SRX observation to cloud classification.
 - Distinguish ETI from SSL proxy decryption and from host-level enforcement.
 - Identify the configuration dependency between the streaming policy and security policy.
 - Interpret inspection, detection, submission, and allowlist evidence separately.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional credit union plans maintenance on one SRX node after repeated alarms from a monitored uplink. The change review asks whether all traffic will move together, whether a healthy peer can take over, and whether the preferred node will reclaim traffic automatically afterward. The network engineer must explain the cluster’s high availability model and verify its current roles before the maintenance window.
+:::
 
 ## What you need to know
 
@@ -92,22 +92,26 @@ The post-change record should state whether preemption is enabled for the affect
 
 A maintenance test needs rollback criteria. Confirm service health, normal monitoring, and expected routing after the event. An ineligible peer or failed cluster link means redundancy is not ready, even if a command completes successfully.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Calling one node “the primary” without naming the group.** State RG0 and the data group separately.
 - **Assuming the whole cluster fails over as one unit.** RG1 through RG128 can operate independently.
 - **Expecting automatic failback after recovery.** Preemption is disabled by default for RGx.
 - **Treating a group’s priority as cluster-wide.** Priorities and roles are evaluated for each group.
 - **Using RG0 as a casual traffic test.** Its transition affects Routing Engine activity.
 - **Ignoring monitored interface weights.** A failed link causes transition only when the configured threshold behavior calls for it.
+:::
 
-## Exam focus
+:::predict During a scheduled test, RG1 moved to node1 after a monitored uplink alarm, while RG0 stayed on node0; users saw a brief interruption and the failover counter increased by one. Which role and health evidence should guide the review?
+Review RG1 ownership, its configured monitor and weight, the exact uplink state, and the event timeline on both nodes. RG0 staying on node0 is not by itself evidence that the data plane transition failed because redundancy groups can have different owners. The counter confirms a transition but not whether the interruption came from the SRX, upstream convergence, or the application. Compare a controlled path test and return-path evidence before changing priorities or disabling a monitor.
+:::
 
+:::exam-lens Exam focus
 - Explain how two SRX nodes coordinate configuration and runtime session state.
 - Distinguish RG0 control-plane responsibility from RG1 through RG128 data-plane groups.
 - Predict how priority, node ID, startup timing, and preemption affect primary selection.
 - Relate interface monitoring weights and threshold to group failover.
 - Read cluster status in terms of a specific group and its node roles.
+:::
 
 ## Summary
 

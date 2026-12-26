@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed service provider has two SRX devices in a chassis cluster protecting a customer portal. A monthly change review finds that one redundancy group has failed over repeatedly, while the other remains stable. The operator must check cluster roles, monitored interfaces, synchronization, and recent events before deciding whether to adjust a threshold or replace a link.
+:::
 
 ## What you need to know
 
@@ -83,20 +83,24 @@ For a proposed monitoring change, explain the failure it detects and the effect 
 
 When a peer is disabled or absent, avoid immediately disabling fabric monitoring. That can suppress an important alarm while leaving the underlying problem unresolved. Follow Juniper's troubleshooting procedure for the specific state, inspect both nodes, and correct the physical or configuration cause. Use hidden or platform-specific commands only when the vendor procedure calls for them and an approved change record covers the action.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Checking only the overall primary label.** Inspect roles and failover state for the specific redundancy group.
 - **Changing priority to stop repeated failover.** Find the monitor or link event that causes the transition first.
 - **Treating a clean configuration sync as a healthy data plane.** Verify interfaces, routes, and test traffic independently.
 - **Disabling monitoring to clear alarms.** Repair the detected fault or revise the monitor design with documented evidence.
 - **Using another model's interface names or template.** Validate syntax and support against the exact platform and Junos release.
+:::
 
-## Exam focus
+:::predict A portal redundancy group failed over twice in five minutes; each event coincided with an interface-monitor alarm on the same uplink, while control status and configuration synchronization stayed healthy. Which evidence should determine whether to repair the link or revise the monitor?
+Match the alarm timestamps to physical interface state, counters, switch-side records, monitor membership and weight, and the portal's actual alternate path. Healthy control and configuration synchronization narrow the investigation but do not clear the data plane link. Repair is indicated when the monitored link is genuinely unstable and required; a monitor revision is justified only if the approved topology shows the interface is an unsuitable signal. Do not lower the weight simply to suppress transitions.
+:::
 
+:::exam-lens Exam focus
 - Identify the role of redundancy groups and their monitored resources.
 - Choose operational commands that distinguish cluster status, interfaces, and configuration synchronization.
 - Troubleshoot repeated failovers by correlating monitor evidence and system logs.
 - Make changes only after confirming the affected node, group, and service path.
+:::
 
 ## Summary
 

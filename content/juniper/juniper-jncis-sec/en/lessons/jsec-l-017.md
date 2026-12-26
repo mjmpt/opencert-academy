@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network permits staff to download reports, installers, and scripts through an SRX perimeter firewall. An audit finds that its profile scans executables but excludes Java packages and scripts used by the operations team. The security lead asks you to map file extensions to ATP Cloud categories, then decide which profile is appropriate for the licensed service.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,73 @@ set services advanced-anti-malware policy downloads http inspection-profile staf
 
 The profile name in the command must match the name created in the portal. The command alone does not create the cloud profile or enroll the firewall. The device must be enrolled and communicating with ATP Cloud. Juniper's configuration overview says only firewalls listed in the management interface can send files to the cloud and receive results.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a category as a malware verdict.** The category describes file type. Use the analysis verdict and policy threshold to determine enforcement.
 - **Assuming the free or basic model scans every category.** Juniper documents a restriction to Executable for those models. Verify entitlement before designing broad coverage.
 - **Confusing Document and PDF.** PDFs have a separate category. Select both when the use case requires each family.
 - **Assuming an oversized file was scanned.** Juniper says a file outside the category maximum is downloaded to the client. Treat it as outside inspection coverage.
 - **Ignoring the daily cap.** A profile does not override device and license submission limits. Monitor whether submissions pause.
 - **Using extension names as a complete forensic conclusion.** Validate the observed file, transfer direction, and source when behavior differs from expectation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize examples of extensions in Archive, Executable, Java, PDF, and Script categories.
 - Explain what a file inspection profile controls on an SRX firewall.
 - Distinguish category selection from a file's threat verdict.
 - Identify the free or basic model's documented category restriction.
 - Account for file-size and daily submission limits when evaluating coverage.
+:::
+
+```oca-lab
+{
+  "id": "jncis-sec-017-file-limit-branch",
+  "type": "branch",
+  "title": "Handle a file inspection limit",
+  "prompt": "Resolve a stalled file submission using category and service-limit evidence.",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A branch profile is limited to executable inspection. A manager reports that a document was not submitted for analysis. What should the administrator establish first?",
+      "choices": [
+        {
+          "label": "Check the configured file categories and supported profile scope, then confirm the document type is included before diagnosing submission failure.",
+          "verdict": "best",
+          "next": "limit",
+          "outcome": "Coverage is separated from a transport or service fault",
+          "explain": "The existing profile is documented as executable-only. A document outside that scope would not be submitted through this profile, regardless of cloud reachability."
+        },
+        {
+          "label": "Assume the cloud service is unavailable because the document did not appear in the analysis history.",
+          "verdict": "avoid",
+          "outcome": "A scope limitation is mistaken for service disruption",
+          "explain": "Absence from history is not enough to establish an outage. Confirm that the category is selected and supported before interpreting a missing submission as a delivery fault."
+        }
+      ]
+    },
+    "limit": {
+      "prompt": "The file is an included executable, but the service reports that the submission limit has been reached and pauses submissions. What is the appropriate operational response?",
+      "choices": [
+        {
+          "label": "Repeatedly resubmit the same file from several protocols to force it into the analysis queue.",
+          "verdict": "avoid",
+          "outcome": "Retries add load while the service is explicitly paused",
+          "explain": "The service has paused file submission after reaching its limit. Repeated attempts do not restore capacity and make the evidence harder to interpret. Follow the documented operational recovery path."
+        },
+        {
+          "label": "Record the paused state, inspect aggregate submission volume across the documented protocols, and coordinate service-limit recovery before retesting an authorized sample.",
+          "verdict": "best",
+          "outcome": "The shared limit is investigated without masking the condition",
+          "explain": "The documented limit applies across files and protocols, and reaching it pauses submission. Review overall volume and service status rather than treating one endpoint as the sole cause."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A branch has a working file-inspection profile for executable downloads. A request asks to add document categories, but the current profile is limited to the executable category. Is the profile evidence enough to conclude that all requested types are inspected?
+No. The documented profile scope is limited to the executable file category, so its successful operation does not establish inspection of documents. Check the supported categories and the specific profile configuration before promising broader coverage. Record the gap for a reviewed configuration decision and validate the resulting behavior using authorized test files and service status.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital’s security team reports that a newly enrolled SRX stopped showing malware verdicts after a routing change. Ordinary traffic still passes, and no policy deployment was recorded. The network administrator must determine whether the firewall can reach ATP Cloud, whether the intended policy is active, and whether files are reaching the analysis service before changing enforcement.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,25 @@ Use trace options only after basic status and policy checks. For example, an adm
 
 A good resolution record states which layer failed, what observation confirmed it, and how the fix was verified. It should not say only “ATP fixed.” Record whether DNS, routing, certificate validation, policy matching, or file selection changed. After the change, repeat the same test and confirm both service status and the expected counter movement. Then review normal traffic and alerts to ensure that the correction did not broaden inspection or block unrelated sessions.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a quiet dashboard as proof of disconnection.** Check service status and traffic counters before drawing that conclusion.
 - **Changing the policy before checking connectivity.** A disconnected service will not be repaired by broadening a rule.
 - **Using a generic reachability test as the only evidence.** Confirm the service’s own status and, when needed, its data connection.
 - **Ignoring the effective policy view.** The intended configuration may not be the policy currently selected for the traffic.
 - **Leaving verbose tracing enabled.** Collect a bounded sample, then disable temporary tracing.
 - **Testing with uncontrolled traffic.** Use a documented test flow so counter changes can be attributed to the test.
+:::
 
-## Exam focus
+:::predict At 14:02, an SRX reports ATP Cloud connection failures after a routing change; policy commits succeeded, DNS resolves the service name, and a second firewall on the same subnet remains connected. Which failure domains should be compared before altering security policy?
+Compare the affected SRX's route and source address selection, interface reachability, service prerequisites, and time-aligned service logs with the working peer. DNS resolution and a successful commit do not establish that the firewall can reach the service endpoint over the intended path. The neighboring firewall narrows the issue but may use a different route, source interface, or configuration. Gather read-only evidence and change the failed dependency only after identifying where connectivity diverges.
+:::
 
+:::exam-lens Exam focus
 - Choose the ATP Cloud operational command that answers a connection, policy, profile, or statistics question.
 - Distinguish cloud reachability from traffic selection and file submission.
 - Investigate DNS, routing, certificate, and Routing Engine conditions when the firewall cannot communicate with the service.
 - Use targeted trace collection only after simpler status and policy checks.
+:::
 
 ## Summary
 

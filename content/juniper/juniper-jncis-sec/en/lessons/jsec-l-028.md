@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital runs two SRX nodes as a chassis cluster. During a scheduled test, the security team expects all traffic to move when one node is taken out of service, but its design assigns different redundancy groups to different nodes. The engineer must explain what the cluster status means and which traffic objects should become active after a group changes primary.
+:::
 
 ## What you need to know
 
@@ -103,21 +103,25 @@ If the group is primary on node 1 but the external path remains down, first conf
 
 If two groups show different primary nodes, that can be an intentional design. If RG0 is primary on a different node than a traffic group, this can also be valid. Read each line in relation to its group. The exam tests whether you can separate cluster control roles from service and interface ownership.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Calling the RG0 primary node the owner of all traffic.** Check each data redundancy group separately.
 - **Assuming the highest priority always wins immediately.** Check current state and whether preemption is enabled.
 - **Treating a redundant Ethernet interface as an ordinary single-node port.** Its child links are active according to the group's primary node.
 - **Failing over RG0 to test a data path.** RG0 moves the Routing Engine and can disrupt operational state.
 - **Assuming every group moves together.** Groups are independent unless their own conditions cause a transition.
+:::
 
-## Exam focus
+:::predict After a maintenance event, RG2 is primary on node1 and RG3 is primary on node0; both nodes are healthy and each service path passes its own test. An operator proposes forcing all groups to node0 for a simpler dashboard. Should the roles be normalized?
+Keep the current split ownership unless the approved design or service evidence requires a change. Different redundancy groups can have independent primary nodes, and both paths currently pass their relevant checks. Before any role change, inspect group priorities, preemption settings, interface ownership, capacity, and the intended traffic distribution. A tidy dashboard is not an operational reason to trigger a transition.
+:::
 
+:::exam-lens Exam focus
 - Explain what RG0 controls and distinguish it from RG1 through RG128.
 - Identify which node's group objects are active after a failover.
 - Interpret priority, tie selection, startup order, and preemption as related but distinct factors.
 - Explain why independent groups may be primary on different nodes.
 - Recognize the fabric's role when ingress and egress group objects are on different nodes.
+:::
 
 ## Summary
 

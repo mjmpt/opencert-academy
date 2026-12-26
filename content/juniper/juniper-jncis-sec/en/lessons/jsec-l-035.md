@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional credit union enables outbound TLS inspection after an audit finds that malware controls cannot see encrypted downloads. The pilot works for test browsers but managed laptops report certificate warnings. The network team needs to establish which certificate the SRX presents and which trust anchor each client must receive.
+:::
 
 ## What you need to know
 
@@ -80,22 +80,26 @@ If a client reports an issuer warning, compare the issuer shown by the client wi
 
 Rollout should include renewal and incident procedures. A root CA rotation affects both the device profile and every managed client that must trust the replacement. Distribute the replacement trust anchor before switching issuance, where the endpoint process allows an overlap. Test the new chain, then remove old trust only after the transition is confirmed. If the private key is suspected compromised, treat that as a trust incident. Replace it, review generated certificate exposure, and remove the old trust anchor from clients according to the response plan.
 
-## Common pitfalls
+:::predict An outbound TLS session fails only for managed clients after forward proxy activation. The configured root CA is present, while an unmanaged test client is outside the policy target. What is the first safe comparison?
+Check the managed client's trust of the forward-proxy signing CA and compare the targeted policy and proxy profile with the approved design. Forward proxy presents an intermediary certificate to the client, so client trust is relevant. The unmanaged client is not a valid control if it does not match the policy. Do not disable remote certificate validation or widen the policy to make the symptom disappear. If trust is correct, review the SRX session and proxy logs for the failing managed client and check documented protocol limitations before concluding that the certificate is at fault. Restore service through the approved narrow policy path.
+:::
 
+:::warning Common pitfalls
 - **Deploying only the SRX profile.** Clients still need the authorized root CA in their trust stores. Validate distribution before broadening policy scope.
 - **Treating a warning as a user inconvenience.** An unknown issuer or name mismatch is a trust signal. Resolve the cause rather than asking users to bypass it.
 - **Using `ignore-server-auth-failure` as a compatibility fix.** It can stop meaningful server authentication. Use it only as a controlled diagnostic where the documented behavior is understood.
 - **Mixing root CA and website certificate roles.** The forward proxy CA signs generated client-facing certificates. A reverse proxy service certificate represents a protected server.
 - **Leaving the signing key broadly accessible.** The signing key can create certificates trusted by managed clients. Limit access and protect backups.
 - **Assuming every platform has identical certificate support.** Check model and release constraints for the selected key type, curve, and certificate size.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the generated forward-proxy certificate from the destination server certificate.
 - Explain why the managed client must trust the proxy root CA.
 - Identify the root CA, trusted CA profile group, SSL proxy profile, and security policy as separate configuration relationships.
 - Recognize certificate validation failures such as an untrusted issuer, expired certificate, or mismatched name.
 - Explain why disabling server authentication is not an appropriate routine fix.
+:::
 
 ## Summary
 

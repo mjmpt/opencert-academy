@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider plans to replace its standalone perimeter firewall with an SRX chassis cluster during a Saturday change window. The proposed peer has a different Junos release and one fewer licensed security feature. The network team must catch compatibility gaps before connecting control links or moving production traffic.
+:::
 
 ## What you need to know
 
@@ -107,20 +107,71 @@ Suppose the second firewall has the correct model but runs a newer Junos release
 
 If the license inventory differs, find the appropriate license for the second member before production use. Do not rely on the primary unit's license to cover a failover. If the fabric port mapping is unclear, stop and trace it. Failure to establish the data plane relationship may affect sessions even when the control relationship appears healthy.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jsec-cluster-readiness-review",
+  "title": "Resolve cluster readiness gaps",
+  "prompt": "Assess interface and platform readiness before the approved cluster change window.",
+  "start": "interface_roles",
+  "nodes": {
+    "interface_roles": {
+      "prompt": "Inventory confirms matching model and release. Node1 has a control link speed mismatch and a proposed fabric port still carries a production service. What is the correct readiness decision?",
+      "choices": [
+        {
+          "label": "Defer formation and verify supported link requirements and an approved service move for the fabric port.",
+          "verdict": "best",
+          "outcome": "The pair remains unchanged until prerequisites are met.",
+          "explain": "Both observations are unresolved prerequisites. Confirm the vendor requirements and service migration plan before assigning cluster roles.",
+          "next": "change_window"
+        },
+        {
+          "label": "Form the cluster and investigate link behavior after traffic has moved.",
+          "verdict": "avoid",
+          "outcome": "The change introduces known link and service risks.",
+          "explain": "Known interface and service conflicts should be resolved before formation. Post-change troubleshooting would add avoidable impact."
+        }
+      ]
+    },
+    "change_window": {
+      "prompt": "The vendor procedure confirms the link speed requirement, and the service owner approves moving the production service to a free port. What must be recorded before proceeding?",
+      "choices": [
+        {
+          "label": "Record node mapping, control and fabric cabling, interface assignments, out-of-band access, and rollback steps against the approved topology.",
+          "verdict": "best",
+          "outcome": "The implementation and recovery path are reviewable.",
+          "explain": "These details let the operator verify the actual pair against the supported design and recover safely if formation does not match expectations."
+        },
+        {
+          "label": "Record only the planned start time because the device pair already has matching model numbers.",
+          "verdict": "avoid",
+          "outcome": "Essential implementation and recovery evidence is missing.",
+          "explain": "Model matching does not document node identity, interface roles, physical links, or how to regain access during recovery."
+        }
+      ]
+    }
+  },
+  "type": "branch"
+}
+```
 
+:::warning Common pitfalls
 - **Matching only the product family.** Compare exact supported models and platform requirements.
 - **Checking only the active firewall.** Collect software, hardware, and license evidence from both members.
 - **Treating licenses as cluster-wide.** Confirm required licenses independently on each device.
 - **Confusing control and fabric connections.** Document their distinct roles and physical ports.
 - **Assuming every platform has identical module rules.** Check the specific platform behavior before declaring a mismatch or exception.
+:::
 
-## Exam focus
+:::predict The proposed cluster pair has matching Junos releases and model numbers, but the node1 inventory lists a different control link speed and one fabric port is occupied by a production service. What must the change owner resolve before the maintenance window?
+Confirm the exact model and release support requirements, the approved control and fabric interface assignments, and whether the production service can be safely moved. Matching software and chassis labels do not establish that the required links are correctly provisioned. The speed mismatch and occupied fabric port are concrete readiness gaps. Hold cluster formation until cabling, interface roles, node identity, and rollback access match the vendor procedure and the approved topology.
+:::
 
+:::exam-lens Exam focus
 - Identify matching software requirements for cluster members.
 - Recognize per-device licensing requirements and the effects of unequal feature sets.
 - Distinguish control-plane connections from fabric data-plane connections.
 - Apply platform-specific hardware and interface requirements instead of generalizing across SRX models.
+:::
 
 ## Summary
 

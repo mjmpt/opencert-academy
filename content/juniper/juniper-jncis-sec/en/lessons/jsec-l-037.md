@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare network needs inspection of staff web traffic after a malware alert. Its change ticket covers outbound HTTPS from a staff zone, but a separate application team also asks whether the same profile can protect a public web server. The firewall administrator must choose the correct proxy direction, avoid broad unintended decryption, and collect evidence that the policy is active.
+:::
 
 ## What you need to know
 
@@ -96,21 +96,71 @@ show security policies from-zone trust to-zone untrust policy staff-web
 
 For the separate public application server, create a reverse profile using that server's certificate identifier and attach it only to the inbound policy. Do not reuse the forward profile. Verify the private key is present and that the certificate identity matches the hosted service. If the certificate lookup fails during handshake, the reverse proxy cannot continue that handshake. Test with the server owner during the approved window and confirm both client-facing and server-facing TLS behavior.
 
-## Common pitfalls
+:::predict During a scheduled decryption pilot, a subset of partner sessions drops at handshake while ordinary staff browsing succeeds. Logs identify client certificate authentication on the partner connections. Should the team enable ignore-server-authentication-failures to restore them?
+No. The documented SSL proxy limitation includes client certificate authentication, and ignoring server authentication failures addresses a different validation condition while weakening server identity checks. Preserve the narrow pilot boundary, confirm the affected sessions and feature support for the platform and release, and communicate the limitation to the application owner. If the service requires mutual client authentication, exclude that traffic through an approved policy design or use a supported path. Do not treat successful ordinary browsing as proof that the partner handshake should be proxyable.
+:::
 
+```oca-lab
+{
+  "id": "jsec037-proxy-handshake-review",
+  "type": "branch",
+  "title": "Triage partner TLS failures",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Partner sessions drop at handshake with client certificate authentication. Staff browsing works. Best interpretation?",
+      "choices": [
+        {
+          "label": "Check the documented SSL proxy limitation and verify platform and release support.",
+          "next": "disposition",
+          "verdict": "best",
+          "outcome": "evidence choice 1: Evidence isolates the decision.",
+          "explain": "Different handshake requirements can explain why ordinary browsing succeeds while partner traffic fails."
+        },
+        {
+          "label": "Assume the proxy CA is invalid because all TLS failures share a certificate cause.",
+          "verdict": "avoid",
+          "outcome": "evidence choice 2: The proposed shortcut lacks support.",
+          "explain": "Client certificate authentication differs from client trust of a forward-proxy certificate."
+        }
+      ]
+    },
+    "disposition": {
+      "prompt": "Mutual client authentication is mandatory. What is the safe disposition?",
+      "choices": [
+        {
+          "label": "Ignore server authentication failures globally and include all partner traffic.",
+          "verdict": "avoid",
+          "outcome": "disposition choice 2: The alternative exceeds or ignores the evidence.",
+          "explain": "That setting addresses server authentication and does not resolve client certificate handling."
+        },
+        {
+          "label": "Keep the pilot narrow and use an approved supported policy path, documenting the limitation.",
+          "verdict": "best",
+          "outcome": "disposition choice 1: The next action is bounded and verifiable.",
+          "explain": "A scoped reviewed path avoids weakening unrelated certificate validation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Selecting direction from the word “HTTPS.”** Determine which endpoint initiates the connection. Internal client to Internet is forward proxy; Internet client to internal server is reverse proxy.
 - **Using a server certificate for outbound client protection.** Forward proxy needs the signing CA material and client trust arrangement. A server certificate profile represents a different proxy role.
 - **Attaching a profile without checking policy scope.** Read the zones, addresses, application, ordering, and existing services before commit.
 - **Ignoring certificate failures globally.** This removes remote server authentication. Correct the trust, certificate, or revocation issue instead.
 - **Treating a successful commit as a successful inspection test.** Confirm the intended session with logs, statistics, and a known test endpoint.
 - **Copying configuration across releases or policy frameworks.** Validate syntax, platform support, and unified-policy behavior for the target release.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify whether client protection or server protection matches the traffic direction.
 - Match `root-ca` and `server-certificate` choices to the intended proxy profile.
 - Explain why SSL proxy must be attached to a security policy that selects the traffic.
 - Use configuration, session logs, and statistics as complementary troubleshooting evidence.
+:::
 
 ## Summary
 

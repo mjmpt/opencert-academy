@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital lets clinicians reach a records application from wired and wireless networks. A clinician moves from a desk subnet to a roaming workstation, and the firewall must continue to apply the clinician role rather than a subnet-wide exception. The security team needs to understand which system learns the identity, how the firewall associates it with traffic, and what happens when that association is missing.
+:::
 
 ## What you need to know
 
@@ -88,20 +88,24 @@ For example, the intended policy conceptually matches traffic from an employee z
 
 Suppose the SRX shows no identity for `10.24.18.42`, while JIMS shows the user at `10.24.18.24`. The likely problem is a stale or mismatched address record, not a missing `clinical-staff` policy. Check the DHCP or event data and the user's active endpoint. If JIMS has the current address but the SRX does not, examine the enforcement point connection and table update. This evidence-led sequence avoids weakening a rule to work around an identity transport problem.
 
-## Common pitfalls
+:::predict A clinician is correctly shown in the directory group and JIMS reports the clinician's current address, yet the SRX evaluates the session as unauthenticated. Which layer is the strongest next check?
+Inspect the SRX user identification table for the exact source address and received role, then confirm the JIMS delivery path to that enforcement point. Group membership and a JIMS-side address mapping are upstream evidence; neither proves the firewall installed the entry. If the table contains the expected mapping, move on to policy lookup, zone pair, and other match conditions. If it does not, investigate synchronization or the receiving firewall rather than changing the role policy. The unauthenticated identity indicates a lookup miss for the packet source, not a known user who simply lacks an allowed role.
+:::
 
+:::warning Common pitfalls
 - **Treating a directory group as a complete firewall identity.** The SRX needs an address-to-user association for the packet it evaluates. Verify both group membership and the current source address.
 - **Assuming the role is carried in the packet.** The policy uses identity information learned through configured tables. Check the table and source data instead of packet payload.
 - **Calling every lookup miss an authorization failure.** A miss is represented as `unauthenticated-user`; a known user's role can also be denied by policy. Separate identity acquisition from the final action.
 - **Ignoring roaming and address changes.** A previous mapping may not describe the current endpoint. Compare the observed flow source with the current identity record.
 - **Changing policy order before checking identity data.** A broader allow rule can hide a broken mapping and create unintended access. Establish which identity reached lookup first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why identity-aware policy requires user or group information associated with a source address.
 - Trace directory and event information through JIMS to an SRX enforcement point.
 - Distinguish a missing identity entry from a known identity that fails policy matching.
 - Explain the role of SRX user identification tables in identity-based policy evaluation.
+:::
 
 ## Summary
 

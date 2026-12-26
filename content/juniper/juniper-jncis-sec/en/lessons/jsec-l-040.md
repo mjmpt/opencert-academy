@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed services team has a standard firewall policy for branch offices and a device-specific exception for a payment gateway. An engineer edits the standard rules during a change window and assumes the edit immediately reaches every firewall using the policy. The change lead needs to confirm scope, preserve the gateway exception, and publish the reviewed policy only to the intended branch group.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ The gateway exception is checked against policy precedence. Mandatory rules belo
 | Managed rule base | Configuration controlled through Security Director | Will publish remove out-of-band changes in this scope? |
 | Published update | Deploys selected policy changes to devices | Are targets, timing, approvals, and job results recorded? |
 
-## Common pitfalls
+:::predict The standard policy edit is saved, but the update job reports five branch devices successful and one failed; the payment gateway is also visible in the selector. What should the change lead report and do next?
+Report a partial deployment with the five confirmed devices and identify the failed branch firewall. The saved definition is not proof of publication, and the gateway's visibility does not authorize adding it to this target set. Inspect the failed device's job and verify its effective configuration before deciding whether a retry is safe. Keep the gateway exception under its documented device-specific scope and check policy precedence separately. This account preserves the approved change boundary while distinguishing an incomplete job from an assignment or policy-definition problem.
+:::
 
+:::warning Common pitfalls
 - **Assuming edit means deploy.** Use the explicit update and publish workflow.
 - **Ignoring domain warnings.** Resolve assignment validation before treating a policy as active.
 - **Selecting every visible device.** Match the deployment target list to the approved change scope.
 - **Assuming device-specific rules always win.** Check the documented ordering of before and after policy groups.
 - **Making out-of-band changes in a managed rule base.** Reconcile ownership because a later update can remove those changes.
 - **Reporting success from job submission alone.** Verify results for every target device.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the difference between defining a policy, assigning it, and publishing it.
 - Choose between shared group policy and device-specific policy scope.
 - Predict the effect of policy ordering on override behavior.
 - Identify why domain validation and target review are operational controls.
 - Recognize the risk of out-of-band configuration in a managed rule base.
+:::
 
 ## Summary
 

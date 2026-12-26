@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare provider has two separate inspection requests. The workstation team wants outbound web sessions inspected for malware, while the application team needs inbound TLS termination before traffic reaches a legacy scheduling server. Both requests mention SSL proxy, but the traffic direction, certificate role, and policy placement differ.
+:::
 
 ## What you need to know
 
@@ -89,22 +89,26 @@ During troubleshooting, label the endpoints and legs explicitly. For forward pro
 
 Before production rollout, stage one test policy and document its source and destination zones, proxy profile, service certificate or root CA, inspection service, and rollback path. For outbound inspection, coordinate client trust deployment before enabling broad coverage. For inbound termination, coordinate certificate renewal with the application owner and confirm that the SRX can reload the replacement key material without disrupting the service. In both cases, maintain a test that checks both TLS legs after upgrades or certificate changes.
 
-## Common pitfalls
+:::predict An application owner reports that an inbound HTTPS service fails after reverse proxy inspection was enabled. The SRX has the server certificate configured, but the policy's destination is an unrelated test host. What evidence decides whether to alter the profile or policy scope?
+Confirm the live session's source, destination, zone pair, and application against the intended service, then verify which security policy matched and whether SSL proxy is enabled there. Reverse proxy uses the local server certificate, so its presence alone does not prove that the correct traffic is selected. If the session misses the intended policy, correct scope through change control before replacing certificate material. If the policy matches, inspect certificate validity and proxy diagnostics. Keeping those hypotheses separate avoids changing a working certificate to repair a targeting error, or attaching inspection to a broader rule than approved.
+:::
 
+:::warning Common pitfalls
 - **Choosing a mode from the word “SSL” alone.** Determine whether the client is going outbound or an external client is reaching a local service.
 - **Using the proxy root CA for an inbound public service.** Reverse proxy presents the protected service certificate to external clients.
 - **Forgetting client trust in forward proxy.** The generated destination certificate is trusted only if the endpoint recognizes its issuer.
 - **Treating one successful handshake as proof of end-to-end health.** The proxy creates two sessions, and either leg can fail independently.
 - **Attaching a profile without an active consumer service.** Check the Juniper documented conditions under which proxy inspection is actually used.
 - **Ignoring client-certificate authentication requirements.** SSL proxy does not support client authentication, and mandatory client-certificate sessions are dropped.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify a flow as client protection or server protection from its initiator and direction.
 - Select the correct certificate role for the client-facing side of each mode.
 - Read policy zones in relation to session direction and identify where the profile belongs.
 - Explain why the SRX has two TLS sessions and why each leg requires independent validation.
 - Recognize client-authentication and protocol compatibility as potential session constraints.
+:::
 
 ## Summary
 

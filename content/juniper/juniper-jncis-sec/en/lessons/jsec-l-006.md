@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed service provider sees repeated IDP alerts for a vulnerability scanner used by its own operations team. The scanner is authorized for a narrow maintenance subnet, but it shares a destination service with customer traffic. The incident lead must reduce noise without hiding real attacks, and must confirm the intended policy compiled and reached the firewall data plane.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ During the observation period, compare alert volume and application health with 
 
 Close the ticket with the final rule order, exemption scope if one was added, status output, test result, and monitoring owner. Set a review condition such as the scanner subnet changing or the application being retired. This creates a future prompt to remove stale exceptions. It also gives another administrator enough context to tell a deliberate policy choice from an accidental hole.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Moving a rule without checking terminal rules.** Inspect earlier rules and confirm the intended rule can still be evaluated.
 - **Exempting an entire subnet for one scanner alert.** Use verified endpoints and attack context, then assess all applications between them.
 - **Assuming an exempt rule can match one application.** Its application condition is `any`; narrow the IPS rule when application scope is required.
 - **Changing a vendor template directly.** Work from a copy and preserve the original as a known baseline.
 - **Selecting a template without checking memory requirements.** Match the documented template variant to the device capacity.
 - **Equating commit success with active inspection.** Confirm the runtime policy and inspect logs when compilation or loading is incomplete.
+:::
 
-## Exam focus
+:::predict After a rule reorder, a permitted test flow matches a broad earlier rule and never reaches the narrow inspection rule. An engineer proposes disabling the broad rule globally. What evidence should guide correction?
+Use ordered rule matches and the test flow criteria to identify overlap. Correct the specific ordering or match scope through review, then repeat intended-match and unrelated-flow tests. A global disable can remove coverage for other traffic and does not explain the precedence issue.
+:::
 
+:::exam-lens Exam focus
 - Explain why rule sequence and terminal behavior affect policy results.
 - Choose between narrowing an IPS rule and creating an exempt rule.
 - Recognize the application-matching limitation of exempt rules.
 - Identify why local template changes should use a copy.
 - Select runtime status and log evidence to validate policy deployment.
+:::
 
 ## Summary
 
