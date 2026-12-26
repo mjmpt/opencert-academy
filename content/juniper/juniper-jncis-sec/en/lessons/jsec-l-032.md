@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services change board receives a request to open “the JIMS ports” between a server VLAN and several SRX devices. The request names no direction, transport, or source system, and a previous rule permitted broad traffic between those networks. The firewall administrator needs a precise flow map before approving any access.
+:::
 
 ## What you need to know
 
@@ -93,21 +93,71 @@ If SRX communication fails after a server port change, compare the listener valu
 
 A change ticket should retain a matrix with columns for source, destination, protocol, destination port, initiator, owner, and validation result. For dynamic RPC, state the host scope and the approved Windows firewall handling rather than reducing the requirement to a misleading single port. If an endpoint changes, revisit the matrix rather than broadening the destination to an entire server network.
 
-## Common pitfalls
+:::predict Directory queries succeed over TCP 636, but JIMS does not receive logon events from one domain controller; the request proposes opening every port from the server VLAN to the firewall VLAN. What should the change owner validate first?
+Keep the directory path separate from event collection. Confirm the configured event source, initiating host, destination, and RPC requirements with the Windows and JIMS owners, including TCP 135 and the documented dynamic TCP range where that collection design requires it. A successful LDAPS query proves only the directory conversation. It does not show that event collection works. Compare the approved flow map with host and network firewall logs, then permit only the required source and destination pairs. Do not solve a missing domain-controller event path by broadening SRX-facing access, because that changes a different conversation and leaves the original evidence gap unexplained.
+:::
 
+```oca-lab
+{
+  "id": "jsec032-jims-flow-review",
+  "type": "branch",
+  "title": "Review the JIMS flow request",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "LDAPS works, but domain-controller events are missing. Which evidence should guide the change?",
+      "choices": [
+        {
+          "label": "Map the configured event source, initiating host, destination, and RPC requirements with Windows and JIMS owners.",
+          "next": "scope",
+          "verdict": "best",
+          "outcome": "classify choice 1: Evidence isolates the decision.",
+          "explain": "LDAP success verifies directory access only. Event collection has a separate path, so confirm the deployed source and RPC requirements."
+        },
+        {
+          "label": "Permit all traffic from the server VLAN to every SRX.",
+          "verdict": "avoid",
+          "outcome": "classify choice 2: The proposed shortcut lacks support.",
+          "explain": "The report concerns a domain-controller event path, not every SRX listener. Broad access hides the missing dependency."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The required event flow is verified. What next?",
+      "choices": [
+        {
+          "label": "Add only verified source, destination, protocol, and ports, then confirm event arrival.",
+          "verdict": "best",
+          "outcome": "scope choice 1: The next action is bounded and verifiable.",
+          "explain": "A bounded rule has a measurable result."
+        },
+        {
+          "label": "Open both LDAP variants and all ports from every management subnet.",
+          "verdict": "avoid",
+          "outcome": "scope choice 2: The alternative exceeds or ignores the evidence.",
+          "explain": "The deployment uses a specific directory method and source set. Extra paths expand exposure."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Opening only TCP 135 for the documented RPC collection path.** Account for the associated dynamic TCP range and confirm it with Windows owners.
 - **Treating LDAP and LDAPS as simultaneous requirements.** Verify which directory transport is configured.
 - **Assuming every JIMS deployment uses port 443 unchanged.** Check the configured listener and matching SRX WebAPI value.
 - **Leaving debug HTTP open after troubleshooting.** It is disabled by default and intended primarily for debugging.
 - **Ignoring syslog transport choice.** Confirm whether the sender uses TCP or UDP 514.
 - **Writing a rule without direction or endpoints.** Record who initiates, which service receives, and why.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match documented JIMS communications to their protocol and port.
 - Distinguish directory traffic, RPC event collection, syslog, and HTTPS delivery.
 - Recognize that listener values can be configurable and must agree across peers.
 - Prefer HTTPS and treat the debug HTTP listener as an explicitly controlled diagnostic path.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed services provider is consolidating firewall policy operations for three customer regions. One region requires its management application and data to remain in its own virtualized data center. Another has a distributed operations team and wants a cloud portal to manage a mixture of on-premises and cloud-delivered security. The security architect must explain the Security Director deployment choices and identify dependencies before a migration plan is approved.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,26 @@ For the distributed region, the architect evaluates Security Director Cloud thro
 
 Document operational ownership for both models. Name who approves rule changes, who performs device onboarding, who checks deployment status, and who investigates failed publication. Keep the product and release identifiers in the change record. For on-premises deployment, include hypervisor and Junos Space dependencies. For the cloud portal, include account ownership and connectivity dependencies. If a capability is essential, verify it in the current guide for the exact release instead of relying on a product-family name.
 
-## Common pitfalls
+:::predict One region asks for “Security Director in our cloud,” but the requirements also say the management application and data must remain in its own virtualized data center. What clarification resolves the apparent conflict?
+Ask whether “cloud” describes where managed security devices run or where the management plane is hosted. The stated placement requirement points toward evaluating Junos Space Security Director on a prepared Junos Space platform hosted on a supported VMware ESX, VMware ESXi, or KVM server. Security Director Cloud is a cloud-based portal and has a different operating model. Confirm release, entitlement, device compatibility, and data handling before selecting either model. A device being in a cloud environment does not by itself mean the management application is cloud hosted, so resolve the meaning before sizing or migration work.
+:::
 
+:::warning Common pitfalls
 - **Treating all Security Director products as one installable package.** Verify whether the requirement names Junos Space Security Director or Security Director Cloud.
 - **Installing the application before preparing Junos Space.** The on-premises guide requires a configured Junos Space node and a supported platform version.
 - **Assuming “on-premises firewalls” means an on-premises management plane.** Security Director Cloud can manage on-premises security; distinguish device location from portal location.
 - **Skipping version and schema checks.** A device software and management schema mismatch can cause unexpected behavior.
 - **Choosing a model solely from where the operations team sits.** Check hosting controls, supported capabilities, connectivity, access management, and operational ownership.
 - **Migrating every device at once.** Pilot a small group and verify reachability, permissions, policy preview, and publication before expanding scope.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish an installed Junos Space application from a cloud-based management portal.
 - Recognize the hypervisor options documented for the Junos Space virtual appliance.
 - Explain why the Junos Space platform version must be supported before installing Security Director.
 - Identify device version and schema compatibility as deployment dependencies.
 - Evaluate deployment requirements using management placement and operating constraints, not only device location.
+:::
 
 ## Summary
 

@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A distribution company has two route-based VPNs to a cloud gateway, one preferred and one backup. After the cloud team adds a subnet, a monitoring probe fails only for the new range even though both tunnels report established. The administrator needs to distinguish an SA problem from a missing route, unmatched selector, or policy denial before the next change window closes.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,72 @@ If both SA counters rise but large transfers fail, compare small and large test 
 
 This worksheet is a triage aid, not a substitute for checking platform-specific support and the complete configuration. Record timestamps and counter deltas. Absolute counts may include unrelated traffic on a shared SA, so use a controlled probe and correlate it with the test interval.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a tunnel state as an end-to-end health check.** Validate the route, policy, directional SAs and application response separately.
 - **Assuming the selectors follow every new route automatically.** Compare both peers' selector configuration and negotiated state.
 - **Clearing SAs before collecting evidence.** Save status and counters, then follow an approved recovery procedure.
 - **Reading combined counters as bidirectional proof.** Compare inbound and outbound values independently over a defined interval.
 - **Changing policy to fix a route error.** Repair the forwarding path and keep access rules scoped to the required traffic.
 - **Copying an MSS sample without measuring the path.** Account for actual MTU and extra encapsulation in the deployed network.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how inbound packets are associated with an SA using packet identifiers.
 - Distinguish the role of route, security policy and traffic selector.
 - Use directional counter changes to form a next troubleshooting step.
 - Recognize why IKE establishment does not guarantee application reachability.
+:::
+
+```oca-lab
+{
+  "id": "jncis-sec-012-selector-direction-branch",
+  "type": "branch",
+  "title": "Trace the missing return flow",
+  "prompt": "Use route, policy, selector, and directional SA evidence to isolate the branch VPN fault.",
+  "start": "outbound",
+  "nodes": {
+    "outbound": {
+      "prompt": "A test from 10.20.4.18 to 10.80.7.30 increments the local outbound encrypted counter. The remote host receives nothing, and the remote inbound counter is unchanged. What should the administrator compare next?",
+      "choices": [
+        {
+          "label": "Raise the local tunnel MTU immediately because the remote application did not receive data.",
+          "verdict": "avoid",
+          "outcome": "A possible secondary issue is treated before locating the drop",
+          "explain": "No remote inbound increment is evidence that the packet has not reached the remote IPsec receive path. MTU may matter for larger packets, but first establish whether this test matches the remote selector and inbound SA."
+        },
+        {
+          "label": "Compare the local outbound selector and remote inbound selector, then verify the remote inbound SA identity and decrypt counter for the same test interval.",
+          "verdict": "best",
+          "next": "return",
+          "outcome": "The observation is checked at the receiving boundary",
+          "explain": "The local encrypt count only establishes local outbound processing. A selector mismatch or missing remote inbound association can still prevent delivery, so compare the paired direction using the same addresses and time window."
+        }
+      ]
+    },
+    "return": {
+      "prompt": "The remote inbound SA is active, but its selector expects 10.80.7.0/25 while the local outbound selector sends 10.80.7.0/24. What is the controlled next step?",
+      "choices": [
+        {
+          "label": "Review the approved subnet design with both VPN owners, align the selector pair in a change, and retest one authorized flow while watching both directional counters.",
+          "verdict": "best",
+          "outcome": "The selector discrepancy is corrected with paired validation",
+          "explain": "The prefixes differ, so the receiving peer may not accept the protected traffic as the intended flow. Coordinate both ends and validate one known source and destination after the change."
+        },
+        {
+          "label": "Broaden both selectors to any address so the test is guaranteed to match.",
+          "verdict": "avoid",
+          "outcome": "The change removes the intended traffic boundary",
+          "explain": "An any-address selector expands protected scope and can create unintended reachability. Correct the documented networks and verify the exact flow instead of widening the VPN."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A route points to the secure tunnel interface and outbound encryption rises, but the peer's inbound counter stays flat. Which evidence most directly distinguishes a selector mismatch from a return-path routing issue?
+Compare the local outbound and remote inbound selector definitions and their directional SA counters for a single known flow. A selector mismatch can prevent the peer from accepting the protected packet at all. Return-path routing is evaluated after the remote side receives and processes traffic, so a flat remote inbound count does not support blaming that later stage yet.
+:::
 
 ## Summary
 

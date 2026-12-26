@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital is moving a patient scheduling service behind an SRX firewall. The change ticket asks the security team to inspect traffic from the application zone to the internet, block selected attack traffic, and retain useful incident records. A previous pilot created an IDP rule but never attached the policy to the permitting security policy, so traffic passed without inspection.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,26 @@ For rollout, the team can begin with a logging-focused response in an approved o
 
 If an alert reveals a false positive, do not immediately exempt a whole zone or disable IDP. Identify the signature, source, destination, and affected service. Decide whether the match criteria can be narrowed or whether a specific exempt rule is warranted. Check that the exception does not hide other attacks in a broad group. Record the evidence and schedule a review because application behavior and attack database membership can change.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Creating a policy without attaching it to transit traffic.** Verify that the permitting security policy enables IDP application services.
 - **Assuming policy names imply activation.** Check the policy reference on the matching security rule and the running status.
 - **Using broad `any` values by habit.** Compare the intended flow with zones, address objects, and applications.
 - **Treating a log action as prevention.** Logging records an event; choose an enforcement action if the requirement is to stop the matched traffic.
 - **Adding a broad exemption for one false positive.** Scope exceptions to the verified source, destination, and attack context.
 - **Trusting commit completion as runtime proof.** Check IDP status and logs for the actual loaded policy.
+:::
 
-## Exam focus
+:::predict A branch policy proposal includes a broad attack group, but the approved ticket names one public web service and one protected server. A test shows unrelated application traffic enters the candidate rule. Should the operator enable it and rely on the action setting to contain scope?
+No. Reconcile rule match criteria with approved traffic scope first. Action controls what happens after a match; it does not narrow an overbroad match. Confirm zones, addresses, application or service context, and intended attack objects, then validate positive and negative test cases.
+:::
 
+:::exam-lens Exam focus
 - Explain how policies, rulebases, and rules relate.
 - Identify match conditions, attack criteria, actions, and notifications in an IPS rule.
 - Determine how a permitting security policy directs matching traffic to IDP inspection.
 - Distinguish an IPS rule from a narrowly scoped exempt rule.
 - Select verification evidence that confirms the policy is operating.
+:::
 
 ## Summary
 

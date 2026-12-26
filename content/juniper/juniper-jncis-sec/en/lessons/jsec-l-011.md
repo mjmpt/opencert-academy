@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional medical supplier reports that its warehouse cannot reach an application in the head office after a WAN change. The SRX pair shows an established VPN, but the help desk sees only encrypted packets on the public interface. The network engineer must explain what the firewall does to one selected LAN packet and where to look for evidence without exposing patient data.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,24 @@ For packet capture or traffic monitoring, use a test endpoint and filter narrowl
 
 The example addresses use documentation ranges and are illustrative. In an incident, substitute the actual endpoint and peer values from the approved network diagram. If the outer destination is wrong, investigate the IKE gateway and tunnel peer binding. If the outer destination is right but the inner destination is wrong, investigate source traffic, route selection and traffic selectors. If both are correct and counters advance, move to security policy and destination service checks.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating the peer address as the application destination.** The outer header addresses the VPN endpoint. The inner header identifies the protected host.
 - **Assuming an established IKE SA proves data forwarding.** Check IPsec SAs, routes, policy matches and packet counters separately.
 - **Thinking one SA protects both directions.** SAs are directional. Confirm inbound and outbound state.
 - **Assuming encryption hides all routing addresses.** The outer header must remain usable by the WAN.
 - **Changing broad policy during diagnosis.** Test the exact approved source, destination and application, then correct the narrow matching issue.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the inner protected destination from the outer peer destination.
 - Explain why the two directions use separate SAs.
 - Trace the control of a route, policy and SA in the forwarding decision.
 - Describe what ESP protects in tunnel mode and what remains available for transit routing.
+:::
+
+:::predict A maintenance ticket shows that the branch router forwards a packet to the tunnel, but the receiving SRX reports no matching inbound SA. The outbound SA counters increase while the return direction remains unchanged. Does one active SA prove that the protected exchange is bidirectional?
+No. An SA is unidirectional. The outbound counter proves that one direction is being protected, but the receiver must also have the corresponding inbound SA and the peer must have an outbound SA for return traffic. Compare both endpoints' SPI, protocol, and direction before changing encryption settings. The evidence points to an incomplete or mismatched reverse-direction association, not proof that the entire tunnel is healthy.
+:::
 
 ## Summary
 

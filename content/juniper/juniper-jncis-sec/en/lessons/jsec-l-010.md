@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturer connects a small distribution office to its central inventory network through two SRX gateways. Both IKE and IPsec associations are active, but users report that the inventory server times out after a route change. The administrator must trace a packet through route selection, policy, and tunnel state without broadening access as a guess.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,26 @@ The troubleshooting workflow begins by asking whether the IPsec SA is active. Ju
 
 A practical change record should include the route prefix, next hop, tunnel unit, policy names, peer address, and observed association state. It should also state the expected source and destination zones. Avoid writing keys or private certificate material into the record. After a successful correction, retest both directions and record which exact service was verified. Restore any temporary diagnostic logging that was approved for the window.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming an active SA means traffic will pass.** Check routing, policy, zones, and the return path.
 - **Treating `st0` as the internet-facing interface.** It is the internal routed tunnel interface.
 - **Adding a broad permit rule to test one service.** Match the documented source, destination, and application.
 - **Checking only the local gateway.** The remote route, reverse policy, and endpoint gateway can block replies.
 - **Using ping as the only service test.** Test the application protocol and confirm ICMP is actually permitted.
 - **Confusing policy-based and route-based selection.** Identify how this VPN chooses traffic before editing policies.
+:::
 
-## Exam focus
+:::predict The site-to-site IPsec SA is present and both peers report it up, but the application subnet cannot reach its service. The route table points toward the tunnel interface, while security policy counters remain unchanged. Should the operator rebuild IKE first?
+No. Existing IKE and IPsec associations show negotiation completed. Verify route lookup, security policy match, selector coverage, and counters using an approved test flow. Unchanged policy counters suggest traffic is not matching that policy or reaching the expected path, rather than a missing IKE control channel.
+:::
 
+:::exam-lens Exam focus
 - Explain how a route through `st0` directs traffic into a route-based VPN.
 - Separate route selection from security-policy authorization.
 - Compare route-based and policy-based tunnel selection.
 - Trace both outbound and return traffic through the peer gateways.
 - Use IKE and IPsec association state as distinct troubleshooting evidence.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed service provider sees a rise in alerts after enabling IDP on a branch SRX. The operations ticket lists a particular application name, but the alert references an attack object whose service binding also appears relevant. The analyst must trace which context is actually used before changing the rule or suppressing a valid detection.
+:::
 
 ## What you need to know
 
@@ -85,20 +85,71 @@ If the test confirms that a rule's explicit application setting prevents dynamic
 
 For incident notes, record the rule name, attack-object identifier, package version, software release, session tuple, classification result, and the evidence supporting the change. Then make one controlled modification, commit through the site's normal review process, and rerun the same positive and negative test cases. The analyst confirms both the IDP result and application service outcome. A green configuration commit alone does not demonstrate that the intended traffic classification occurred.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jsec-l-002-app-context-review",
+  "type": "branch",
+  "title": "Trace the IDP application match",
+  "prompt": "Use the recorded configuration and runtime evidence to select a safe administrative next step.",
+  "start": "rule",
+  "nodes": {
+    "rule": {
+      "prompt": "A rule uses an explicit application value, while the alert concerns another application on TCP/9443. What should you inspect first?",
+      "choices": [
+        {
+          "label": "Check the configured application value and attack-object binding, then compare them with event classification.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "Policy inputs are tied to the observed event",
+          "explain": "The explicit application setting can change AppID behavior. Inspect the rule and object before assuming a port explains the mismatch."
+        },
+        {
+          "label": "Replace the service with TCP/443 because the reported application commonly uses HTTPS.",
+          "verdict": "avoid",
+          "outcome": "A guessed port change obscures the classification question",
+          "explain": "A familiar port does not prove application identity, and changing service may alter AppID behavior."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The configuration matches the intended application and object. The session log says the handshake was incomplete. What evidence is useful next?",
+      "choices": [
+        {
+          "label": "Disable IDP temporarily so the session can complete and generate a clearer event.",
+          "verdict": "avoid",
+          "outcome": "The test removes the control under investigation",
+          "explain": "Disabling inspection changes security posture and does not establish why classification was incomplete."
+        },
+        {
+          "label": "Compare session details and package version, then run an approved complete-handshake test flow and review its event.",
+          "verdict": "best",
+          "outcome": "Visibility and policy behavior can be distinguished",
+          "explain": "Incomplete protocol data can limit identification. Correlated session and package evidence plus a controlled test provide a comparison."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Assuming `default` and a named application are equivalent.** The explicit value can disable AppID for that rule. Confirm the documented behavior before editing.
 - **Using a numeric port as if it were an application object.** Numeric services describe transport matching and can suppress AppID binding for that object.
 - **Ignoring attack-object context.** Protocol-specific contexts and anomalies can imply an application. Inspect the object, not just the parent rule.
 - **Blaming every new alert on a policy change.** A signature package update can alter application names or coverage. Compare package versions and event details.
 - **Disabling IDP when classification is uncertain.** Preserve policy protections and isolate the classification question with controlled test traffic.
+:::
 
-## Exam focus
+:::predict A rule intended to detect a collaboration application on TCP/9443 explicitly selects a different application. The attack object is attached correctly, but the collaboration traffic is unmatched. Should the operator replace the numeric service with another port first?
+No. Verify the explicit application setting and attack-object binding first. Juniper documents that specifying an application instead of default disables AppID for that rule. A port does not establish application identity, so test the documented behavior with approved traffic before making a narrow correction.
+:::
 
+:::exam-lens Exam focus
 - Distinguish application classification, named services, numeric ports, and attack-object contexts.
 - Explain the effect of using a specific application instead of default in an IDP rule.
 - Trace an alert through its security policy, IDP policy rule, attack object, and signature context.
 - Recognize that package changes and traffic visibility affect the observed classification.
+:::
 
 ## Summary
 

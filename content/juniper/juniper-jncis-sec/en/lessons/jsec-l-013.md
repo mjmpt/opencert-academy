@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider connects a clinic SRX to its data center across an untrusted internet circuit. The clinic uses a new subnet, and the network team expects to add a second data center path next quarter. The change reviewer must choose a VPN model that supports clear routing and policy controls without treating the public WAN as trusted.
+:::
 
 ## What you need to know
 
@@ -95,22 +95,26 @@ Review the forwarding path in order. First, confirm that a clinic host uses the 
 | Direct site-to-site | One gateway pair protects traffic between two sites | Two sites and a simple topology | Plan address ranges, peer identity, and failure handling |
 | Hub-and-spoke | Each spoke terminates at a hub; hub routes and policies transit | Centralized branch access | Add explicit spoke-to-spoke routing and authorization when required |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating tunnel status as application reachability.** Check route, policy, selectors, and both directions after confirming the SAs.
 - **Assuming the VPN implies authorization.** A security policy still decides whether traffic is permitted.
 - **Using route-based and policy-based terminology interchangeably.** Identify how the device selects protected traffic before troubleshooting.
 - **Forgetting the return route.** The far site needs a path back to the source prefix and a matching policy.
 - **Expecting hub-and-spoke transit automatically.** Add and verify routes and inter-zone policies at the hub.
 - **Relying on old policy-based behavior without checking support.** Confirm process, platform, and Junos release in current documentation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how tunnel mode encapsulates the original packet between gateway endpoints.
 - Distinguish route-based forwarding through st0 from policy-based traffic selection.
 - Separate the roles of routing, security policy, IKE, and IPsec SAs.
 - Recognize why hub-and-spoke traffic needs explicit routing and policy controls.
 - Check platform and release support before selecting a VPN mode.
+:::
+
+:::predict A design review shows several small, stable branch prefixes and a route-based VPN already using a secure tunnel interface. The change request proposes replacing it with policy-based tunnels to make routing simpler. Which design should the reviewer retain, and what evidence should guide that decision?
+Retain the route-based design unless a documented requirement calls for policy-based behavior. The existing tunnel interface and stable prefixes provide a clear routing boundary, while policy-based VPNs couple protected traffic selection to policy configuration. Validate route ownership, security policy permission, and the remote peer's matching design before approving any topology change. The proposal alone is not evidence that the current route-based model is faulty.
+:::
 
 ## Summary
 

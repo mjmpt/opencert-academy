@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank is moving six existing SRX firewalls into centralized operations. The change ticket names device serials, sites, maintenance windows, and service owners, but the inventory also contains a retired lab firewall with a similar hostname. The network team needs to onboard only the production devices and prove each device is reachable and represented correctly before policy work begins.
+:::
 
 ## What you need to know
 
@@ -89,20 +89,70 @@ For a new cloud-ready appliance, the team instead checks its QR or claim code an
 | Device has no QR or claim code | Supported manual commands or ZTP | Confirm model support and verify discovery result |
 | Central management runs on-premises | On-prem onboarding workflow | Follow the installed release guide and its verification steps |
 
-## Common pitfalls
+:::predict Five production SRX devices show Up and In Sync after discovery, while the sixth job failed and its hostname resembles a retired lab unit. Can the handoff mark the six-device onboarding complete?
+No. Match the failed record against serial number, model, site, and asset owner, and inspect its job details before retrying. Hostname similarity is insufficient to identify the target, and a failed job may have changed partial state. Record five verified successes separately and keep the sixth outside subsequent policy work until its identity and discovery state are resolved. If it is the intended production unit, plan a supported retry with the service owner and approved access path. This preserves an auditable partial result instead of hiding an unresolved device in a group-level success statement.
+:::
 
+```oca-lab
+{
+  "id": "jsec039-device-onboarding-handoff",
+  "type": "branch",
+  "title": "Resolve the partial onboarding batch",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "Five devices are Up and In Sync. One failed and resembles a retired lab unit. Before retry?",
+      "choices": [
+        {
+          "label": "Match serial, model, site, and owner, then inspect the failed job for partial state.",
+          "next": "handoff",
+          "verdict": "best",
+          "outcome": "identity choice 1: Evidence isolates the decision.",
+          "explain": "Hostname is weak evidence. Inventory matching and job review prevent wrong-device adoption or unsafe repetition."
+        },
+        {
+          "label": "Retry the whole batch because five successes prove the sixth identity.",
+          "verdict": "avoid",
+          "outcome": "identity choice 2: The proposed shortcut lacks support.",
+          "explain": "The ambiguous hostname remains unresolved, and replay can affect successful devices."
+        }
+      ]
+    },
+    "handoff": {
+      "prompt": "The failed unit is production but has partial state and remains down. Handoff?",
+      "choices": [
+        {
+          "label": "Mark all six complete and let policy deployment reveal the missing device.",
+          "verdict": "avoid",
+          "outcome": "handoff choice 2: The alternative exceeds or ignores the evidence.",
+          "explain": "A failed discovery does not establish readiness; this overstates completion."
+        },
+        {
+          "label": "Record five verified completions, isolate the sixth, and plan recovery before policy assignment.",
+          "verdict": "best",
+          "outcome": "handoff choice 1: The next action is bounded and verifiable.",
+          "explain": "Per-device status is auditable and the unresolved firewall stays out of later work."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a listed device as fully ready.** Check discovery and configuration verification before policy assignment.
 - **Choosing a path from the device age alone.** Confirm the edition, readiness, and documented onboarding method.
 - **Matching only on hostname.** Verify serial number and site against the approved inventory.
 - **Committing brownfield commands without review.** Inspect the generated change and preserve an approved rollback plan.
 - **Retrying a failed batch blindly.** Review job details and determine which devices changed before retrying.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish greenfield onboarding from adoption of an in-service device.
 - Identify preparation, deployment, subscription, onboarding, and verification as separate workflow steps.
 - Select a method based on device readiness and the Security Director edition.
 - Explain why discovery status and inventory synchronization matter after onboarding.
+:::
 
 ## Summary
 

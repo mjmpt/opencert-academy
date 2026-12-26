@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed service provider receives an ATP Cloud alert that a workstation contacted a command-and-control destination and was later assessed as compromised. The customer asks the network team to contain the workstation without disrupting the rest of the office. The change owner must connect the cloud finding to the right SRX feed, choose an enforceable action, and confirm that the policy is actually matching traffic.
+:::
 
 ## What you need to know
 
@@ -85,22 +85,26 @@ The host is not released merely because traffic counters increased. Verify that 
 
 For a C&C-only event without a confirmed compromised local host, the network team can still block the remote indicator according to policy. This narrows the intervention to the known destination while endpoint investigation continues. If evidence later supports host compromise, the team can add infected-host containment. Choosing the smaller effective control reduces collateral disruption while preserving a path to stronger response when the evidence warrants it.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the portal alert performs quarantine.** Check feed delivery and the SRX policy that consumes it.
 - **Confusing a malicious destination with an infected source.** Use the correct category and scope for each condition.
 - **Expecting block close to apply to every protocol.** It is TCP-only; non-TCP traffic is block dropped.
 - **Testing the wrong policy path.** Verify zones, direction, address, ordering, and profile association.
 - **Removing a host as soon as the alert is inconvenient.** Require investigation evidence and an approved release decision.
 - **Treating a counter as complete proof.** Pair statistics with the dynamic category, policy logs, and a controlled flow.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a cloud infected-host assessment to SRX enforcement.
 - Distinguish blocking a C&C destination from containing an infected local host.
 - Recognize the profile and policy dependency for downloading the infected-host feed.
 - Select a response action that matches traffic type and containment scope.
 - Validate feed installation and policy processing with the appropriate operational evidence.
+:::
+
+:::predict An ATP Cloud infected-host alert appears, but the SRX dynamic category does not contain the workstation address. The policy includes an infected-host profile. Can the team report that the workstation is quarantined based only on the portal alert and policy attachment?
+No. Confirm that the infected-host entry is delivered to the SRX and that the relevant policy processes the affected traffic. The profile attachment is a prerequisite for feed use, while the portal alert represents detection evidence. Validate the installed dynamic address, policy statistics, and logs with an authorized flow before declaring containment.
+:::
 
 ## Summary
 

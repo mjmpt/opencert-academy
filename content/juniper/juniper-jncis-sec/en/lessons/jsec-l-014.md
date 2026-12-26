@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A distribution company reports that its new warehouse can reach the internet but cannot access the inventory service at headquarters. The SRX shows the remote gateway as reachable, yet the VPN does not carry the warehouse subnet. The change engineer has a short window to inspect peer identity, Phase 1 and Phase 2 compatibility, routing, and policy without weakening the approved security profile.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,73 @@ Confirm exact syntax and available options on the deployed Junos release. First 
 | Outbound rises, inbound remains flat | Remote side or transit | Remote policy, return route, selector and WAN path |
 | Both directions rise, application fails | Host or service | Endpoint firewall, service listener, application logs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Confusing peer address with IKE identity.** Compare the asserted identity with the configured expected identity.
 - **Changing Phase 2 settings to fix Phase 1.** Diagnose the stage that fails before editing proposals.
 - **Assuming established IKE means usable data SAs.** Check IPsec SAs and selectors separately.
 - **Ignoring NAT and return routing.** Verify the actual translated source and the remote path back.
 - **Using a ping as the only test.** ICMP may be blocked; test an authorized application and inspect counters.
 - **Broadening algorithms or policies during an outage.** Preserve the approved profile and isolate the precise mismatch first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the dependencies among IKE policy, gateway, IPsec policy, VPN, and st0 binding.
 - Explain how an IKE ID mismatch can fail peer validation despite IP reachability.
 - Separate Phase 1 failures from Phase 2 negotiation and data-plane failures.
 - Trace route, policy, selector, and return-path requirements for site traffic.
 - Choose operational evidence that narrows a fault to a specific layer.
+:::
+
+```oca-lab
+{
+  "id": "jncis-sec-014-peer-identity-change-branch",
+  "type": "branch",
+  "title": "Resolve an IKE identity mismatch",
+  "prompt": "Follow the change evidence from peer identity through a controlled VPN validation.",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "After a peer replacement, IKE negotiation fails. The change record confirms a new remote gateway address, while the configured remote IKE ID still names the retired gateway. What should be verified before editing?",
+      "choices": [
+        {
+          "label": "Confirm the approved peer identity with the remote VPN owner and compare it with the configured remote IKE ID and certificate identity requirements.",
+          "verdict": "best",
+          "next": "validate",
+          "outcome": "The identity mismatch is checked against the agreed peer design",
+          "explain": "A changed address does not establish the peer's expected IKE identity. Confirm the authoritative identity and authentication method before changing the local gateway configuration."
+        },
+        {
+          "label": "Disable peer identity checking and retry so negotiation can proceed with any responding gateway.",
+          "verdict": "avoid",
+          "outcome": "Peer authentication assurance is weakened",
+          "explain": "Removing identity validation can accept an unintended peer and does not resolve the documented mismatch safely. Establish the correct identity with the change owner and retain authentication checks."
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "The remote owner confirms the new IKE ID, and the approved local change is committed. IKE is now established, but the application test still fails. What evidence should determine the next investigation?",
+      "choices": [
+        {
+          "label": "Repeat the IKE identity edit because a failed application test proves the peer identity remains wrong.",
+          "verdict": "avoid",
+          "outcome": "A resolved negotiation issue is reopened without supporting evidence",
+          "explain": "IKE is established after the approved identity update. The remaining failure must be localized using IPsec and forwarding evidence rather than repeating an edit to a control that now succeeds."
+        },
+        {
+          "label": "Check IPsec SA state and selectors, then verify the route, tunnel interface binding, and policy for the documented test addresses.",
+          "verdict": "best",
+          "outcome": "Control-plane recovery is separated from data-plane delivery",
+          "explain": "Established IKE confirms negotiation of the control relationship, not application forwarding. Follow the protected flow through child SA, selector, route, interface, and policy evidence."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict The remote peer has confirmed its new IKE ID, and IKE status is established after the identity change. A user still cannot reach the remote application subnet. Should the administrator keep changing Phase 1 proposals?
+No. Established IKE is evidence that the control relationship completed. Check the IPsec SA and traffic selectors, then follow the test flow through route selection, secure tunnel interface, and security policy. A Phase 1 proposal change is not supported by the current symptom and could destabilize the working negotiation.
+:::
 
 ## Summary
 

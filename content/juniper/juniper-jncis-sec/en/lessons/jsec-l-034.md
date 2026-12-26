@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed services provider is replacing a broad subnet allow rule with role-based access to a billing portal. The pilot works for one administrator but fails for a finance user, and the change window closes in an hour. The operator must check role availability, policy order, identity source health, and the actual packet match without opening access for the entire subnet.
+:::
 
 ## What you need to know
 
@@ -96,20 +96,70 @@ For an unknown-user redirect design, the critical ordering check is concrete: th
 
 If the role exists in the source but not at the SRX, do not widen the policy to `any` during troubleshooting. Check the enforcement connection, identity table updates, and address association. A narrowly scoped test can use a controlled account and known destination while the normal access boundary remains intact. Record the observed table state and policy match so the identity and firewall teams can resolve the correct layer.
 
-## Common pitfalls
+:::predict A finance role policy commits with a warning that the role is not yet defined. The test packet matches the zone pair but falls through to the unauthenticated rule. Should the operator add a temporary subnet permit before the window closes?
+No. A successful commit with an undefined identity does not establish runtime role availability, and a subnet permit would authorize unrelated sources. Check the configured identity source, exact role spelling, enforcement-point status, and the SRX identity table for the test address. Then inspect policy order and the actual match result. If the source has not provisioned the role, defer the identity-dependent rollout or use the approved existing control while resolving provisioning. Record the evidence and retest after the mapping appears. This preserves the intended boundary while distinguishing identity readiness from rule ordering.
+:::
 
+```oca-lab
+{
+  "id": "jsec034-identity-pilot-gate",
+  "type": "branch",
+  "title": "Gate the identity policy pilot",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "The role is undefined at commit and the test source is unauthenticated. What first?",
+      "choices": [
+        {
+          "label": "Check the configured source, exact role value, enforcement point, and table entry for the address.",
+          "next": "policy",
+          "verdict": "best",
+          "outcome": "identity choice 1: Evidence isolates the decision.",
+          "explain": "Commit acceptance does not prove runtime identity. These checks distinguish provisioning from policy behavior."
+        },
+        {
+          "label": "Permit the whole finance subnet temporarily.",
+          "verdict": "avoid",
+          "outcome": "identity choice 2: The proposed shortcut lacks support.",
+          "explain": "A subnet permit bypasses the intended role check and may include unapproved users."
+        }
+      ]
+    },
+    "policy": {
+      "prompt": "The role now appears in the table, but traffic still misses the permit. What next?",
+      "choices": [
+        {
+          "label": "Check zone pair, policy order, other match fields, and the session match result.",
+          "verdict": "best",
+          "outcome": "policy choice 1: The next action is bounded and verifiable.",
+          "explain": "With identity present, packet context and ordered policy evidence become decisive."
+        },
+        {
+          "label": "Reconfigure JIMS repeatedly because a denied packet proves it is broken.",
+          "verdict": "avoid",
+          "outcome": "policy choice 2: The alternative exceeds or ignores the evidence.",
+          "explain": "The role is present in the SRX table, shifting evidence to policy context."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a successful commit as proof of role availability.** Junos can commit a policy with an undefined user or role and warn about it. Check provisioned names and runtime entries.
 - **Putting a broad permit above the identity rules.** Policy lookup stops at the first match. Inspect the full zone-pair order after every change.
 - **Using `any` as a quick diagnostic fix.** This conceals identity-path failures and can grant access to users outside the intended group. Test with a controlled account and preserve the narrow match.
 - **Troubleshooting only the directory.** A correct group does not prove JIMS correlated the address or that the SRX received the entry. Verify each handoff.
 - **Changing source, role mapping, and policy together.** Multiple simultaneous changes make it difficult to identify the failing layer. Change one boundary at a time and capture the resulting evidence.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why enforcement points and identity source connectivity are prerequisites for identity-aware policies.
 - Interpret provisioned user and role information and understand commit warnings.
 - Apply first-match policy sequencing to unauthenticated, role-specific, and broad rules.
 - Select checks that separate identity collection problems from policy-match problems.
+:::
 
 ## Summary
 

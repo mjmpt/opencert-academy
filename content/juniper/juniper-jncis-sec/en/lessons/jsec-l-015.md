@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional accounting firm is moving its payroll analysts from a legacy remote access service to Juniper Secure Connect on an SRX firewall. The help desk reports that users can reach the gateway but receive different access after reconnecting, and one analyst accepted a browser warning before the client opened. The network administrator needs to explain the expected session sequence and locate the controls that determine whether a user receives a trusted, current connection.
+:::
 
 ## What you need to know
 
@@ -99,22 +99,26 @@ gateway URL and certificate
 
 Evidence from a later stage implies earlier steps completed for that session, but it does not prove access to every application. A connected client may still encounter a firewall denial, missing route, or application restriction. An authentication error cannot be fixed by changing resource policy.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a certificate warning as harmless.** Validate the gateway identity and certificate path before proceeding. A trusted user session depends on reaching the intended endpoint.
 - **Assuming successful authentication grants broad access.** Review the actual profile, identity mapping, and SRX traffic policy for the requested resource.
 - **Omitting a realm from the published URL.** Give users the exact gateway address supplied for their connection context, including its path when present.
 - **Troubleshooting a stale profile by reinstalling first.** Reconnect and verify policy delivery, then compare the effective settings with the intended SRX configuration.
 - **Testing only an established session.** Test a fresh connection after a policy change so the policy download and validation sequence is exercised.
 - **Enabling a documented capability by assumption.** Confirm the deployment's configured method for credentials, certificates, SAML, MFA, and device checks.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why Juniper Secure Connect is a client-based remote access VPN and distinguish it from a site-to-site tunnel.
 - Put gateway certificate validation, device assessment, authentication, policy download, and tunnel setup in the correct order.
 - Identify what evidence belongs to identity authentication and what belongs to resource authorization.
 - Diagnose a gateway URL or realm mismatch without broadening the user's access.
 - Select safe administrative evidence when a client connects but cannot reach one protected resource.
+:::
+
+:::predict A remote user reports that the client accepts the gateway certificate but keeps an older access policy after login. The administrator sees a successful gateway connection. Does that observation prove the current policy was downloaded and installed?
+No. Gateway certificate validation and policy delivery are separate lifecycle checks. Review the client and gateway evidence for retrieval and installation of the latest configuration policy, then confirm the user's assigned authorization and resulting access. A successful connection only establishes that the client reached the gateway; it does not prove that the intended current policy reached the endpoint.
+:::
 
 ## Summary
 

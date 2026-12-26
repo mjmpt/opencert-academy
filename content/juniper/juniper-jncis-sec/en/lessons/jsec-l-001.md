@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurance office reports that staff can reach a business messaging service through an alternate TCP port. The perimeter rule permits the port for a legacy vendor integration, so a port-only rule cannot distinguish the integration from the messaging traffic. The security team needs to understand when Junos application identification gives IDP useful context and what that classification does not guarantee.
+:::
 
 ## What you need to know
 
@@ -87,20 +87,24 @@ The decision sequence is:
 
 This procedure avoids treating an application name as an authorization decision. It also makes an unexpected result reproducible for another administrator.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a familiar port as an application name.** A port is transport metadata. Use the classification result and policy context to determine the application match.
 - **Reading one attack object field alone.** Binding behavior depends on the complete object and policy rule. Review both before predicting inspection.
 - **Assuming AppID blocks a flow automatically.** Classification supplies context. The configured security and IDP policies determine the action.
 - **Treating an unknown result as harmless.** Check encryption, signature coverage, package state, and platform support while keeping the existing controls.
 - **Changing a broad rule to fix one alternate-port case.** Use a controlled test and narrow condition so the approved integration retains its intended access.
+:::
 
-## Exam focus
+:::predict At the branch, a payroll flow uses TCP/8443. The session log labels it unknown-tcp, while the destination is reachable and the IDP rule uses default application behavior. One engineer blames the port; another suspects an incomplete handshake. What evidence should be compared before changing the rule?
+Compare the session application result with the IDP rule application and service settings, then check whether the flow provided enough supported protocol data for classification. TCP/8443 identifies transport, not the application. Preserve policy while checking handshake evidence and signature coverage.
+:::
 
+:::exam-lens Exam focus
 - Explain why application identification can distinguish traffic on nonstandard TCP or UDP ports.
 - Separate application classification from a security policy's allow or deny action.
 - Predict how explicit application and service fields affect IDP attack-object binding.
 - Recognize that predefined signature coverage and traffic visibility limit classification.
+:::
 
 ## Summary
 

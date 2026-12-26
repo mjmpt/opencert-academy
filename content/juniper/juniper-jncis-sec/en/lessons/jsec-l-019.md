@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional bank has an SRX firewall at each branch and uses Juniper ATP Cloud for threat intelligence. An incident review finds an unfamiliar DNS domain on one workstation, while the security team also maintains an internal list of known command-and-control indicators. The firewall team must determine which feeds supply those indicators and whether a recently edited feed should already have reached the branch.
+:::
 
 ## What you need to know
 
@@ -86,22 +86,52 @@ For an existing alert, the operator can use the ATP Cloud portal to review SecIn
 
 The bank also reviews an infected-host alert. The cloud feed identifies local hosts assessed as compromised, while a C&C feed identifies remote destinations. If the branch expects quarantine, it must have an infected-host profile configured and enabled in a firewall policy. Juniper documents that the Infected-Host feed is downloaded to the SRX only when that profile is configured and enabled. A dashboard entry alone does not demonstrate that a firewall has installed the feed or applies an action.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating all feeds as one list.** Separate destination, DNS, and local-host categories before choosing a control.
 - **Assuming the firewall blocks every feed match automatically.** Verify the profile and policy action that consume the data.
 - **Applying SRX assumptions to MX.** Check the device-specific supported categories and license.
 - **Calling a feed stale without checking its category.** Update intervals vary, and unchanged content may not be downloaded again.
 - **Trusting external indicators without ownership review.** Preserve source provenance and have a false-positive process.
 - **Using manual download as normal synchronization.** Reserve the troubleshooting command for diagnosis and verify the underlying enrollment and feed path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the difference between Juniper, integrated, and customer feed ownership.
 - Match C&C, DNS, and infected-host feeds to the kind of indicator they carry.
 - Recognize that platform support and license affect available categories.
 - Explain why feed TTL and update interval are category-specific.
 - Trace an absent or stale indicator through source, enrollment, delivery, and policy consumption.
+:::
+
+```oca-lab
+{
+  "id": "jncis-sec-019-feed-freshness-branch",
+  "type": "branch",
+  "title": "Investigate a missing customer indicator",
+  "prompt": "Use feed ownership, category, and installed state to resolve the service desk report.",
+  "start": "classify",
+  "nodes": {
+    "classify": {
+      "prompt": "A branch ticket says an approved customer DNS indicator is absent from the SRX. The Juniper C&C feed appears current. What should the operator establish first?",
+      "choices": [
+        {"label":"Confirm the indicator's customer DNS feed ownership and category, then check the branch SRX enrollment, configured feed path, and category-specific update interval.","verdict":"best","next":"policy","outcome":"The correct feed pipeline is investigated","explain":"A current Juniper C&C feed does not establish delivery of a customer DNS indicator. Ownership and category identify which update behavior and service path to inspect."},
+        {"label":"Declare the SRX feed service healthy because the Juniper C&C feed is current and close the ticket.","verdict":"avoid","outcome":"Evidence from a different feed is used to dismiss the report","explain":"Feed categories can have different owners and update behavior. A current C&C category does not demonstrate that the customer DNS entry reached this device."}
+      ]
+    },
+    "policy": {
+      "prompt": "The customer DNS indicator is present in the intended feed and the installed category, but a matching test query is allowed. What should the firewall administrator inspect next?",
+      "choices": [
+        {"label":"Trace the DNS-aware policy match and action, then review the authorized test query and relevant policy logs.","verdict":"best","outcome":"Feed delivery is separated from enforcement behavior","explain":"The indicator is installed, so the remaining question is whether the intended policy consumes that category and applies the expected action to this query."},
+        {"label":"Force repeated downloads of every feed until the query is blocked.","verdict":"avoid","outcome":"A policy-path issue is obscured by unrelated synchronization activity","explain":"The indicator is already installed. Re-downloading feeds cannot correct a missing or misordered policy match, and it does not identify why this DNS query was permitted."}
+      ]
+    }
+  }
+}
+```
+
+:::predict A customer DNS indicator is visible in the installed category, but the authorized test query is allowed. Is feed freshness still the leading explanation?
+No. Installed indicator evidence moves the investigation to policy consumption. Confirm that a DNS-aware policy references the intended category, matches the test query and applies the expected action. Keep the query, policy logs, and timestamps together so an unrelated session or feed update is not mistaken for proof of enforcement.
+:::
 
 ## Summary
 

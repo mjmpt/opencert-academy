@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider has a policy allowing its billing team to reach a claims application. The SRX rules still name a subnet, and staff moving between wired and wireless networks lose the intended access. The network engineer must explain what JIMS contributes and where to investigate when a user appears under the wrong role.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,24 @@ When a group was renamed, check the exact group value represented in identity da
 
 For an access review, compare the policy’s identity match with the approved group and the application’s actual destination. Confirm the rule direction and any competing rules. A policy that is correct for one zone pair does not automatically apply in the reverse direction. Preserve the output and timestamp with the change record so a reviewer can distinguish a policy mismatch from missing identity information.
 
-## Common pitfalls
+:::predict Mira reaches claims from wired at 09:10, but after wireless roaming at 09:24 the SRX sees her new address with no role entry; the directory still lists her in Billing and the JIMS service is running. Which evidence should the operator collect before changing policy?
+Compare the new address and timestamp with the address-to-user data visible to JIMS, then check whether the SRX authentication table received that mapping. The directory result establishes group membership but not the current address association. A running service does not prove collection or delivery. If JIMS has the mapping but the SRX does not, investigate delivery and enforcement-point connectivity; if JIMS lacks it, investigate the configured event source and freshness. Only after the entry is present should the operator assess policy match and zone context. This separates a stale identity chain from an actual authorization rule problem.
+:::
 
+:::warning Common pitfalls
 - **Treating a group lookup as the complete identity path.** Confirm address correlation and SRX delivery as separate steps.
 - **Assuming the firewall forwards through JIMS.** The SRX remains the enforcement point; JIMS provides identity mappings.
 - **Replacing identity policy with a larger subnet.** This hides stale mapping problems and widens the set of possible clients.
 - **Changing a policy before confirming the active zone pair.** Validate traffic context before adjusting the identity condition.
 - **Equating a running service with fresh information.** Check collection and delivery results, not only process status.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe JIMS as a service that collects and correlates identity information for SRX policy use.
 - Distinguish group membership from address-to-user mapping.
 - Explain the purpose of the SRX authentication table in identity-aware enforcement.
 - Separate identity-data failures from policy context and rule-match failures.
+:::
 
 ## Summary
 

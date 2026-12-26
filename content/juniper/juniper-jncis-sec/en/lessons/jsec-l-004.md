@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed services team receives an alert that an SRX firewall has not advanced its IDP signature version after a scheduled maintenance window. The device uses an explicit web proxy, and the operations report says the download command returned without a clear error. You need to determine whether there is actually an update to retrieve, whether the proxy path works, and whether a downloaded package was installed.
+:::
 
 ## What you need to know
 
@@ -128,23 +128,74 @@ The example path is illustrative and must match the actual transferred filename 
 
 At closeout, the engineer records the remote version, downloaded package result, installed database result, detector information, and cluster synchronization state where applicable. If there was no newer remote version, record that comparison and the time of the check. This makes a no-op distinguishable from a failed update and gives the next shift a useful baseline.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "jsec-l-004-package-retrieval-triage",
+  "type": "branch",
+  "title": "Triage an IDP package update",
+  "prompt": "Use the recorded configuration and runtime evidence to select a safe administrative next step.",
+  "start": "versions",
+  "nodes": {
+    "versions": {
+      "prompt": "Remote version check succeeds and reports the same package version as the firewall. Normal download reports no new package. What should the administrator do?",
+      "choices": [
+        {
+          "label": "Force a full update immediately, then investigate only if the command fails.",
+          "verdict": "avoid",
+          "outcome": "Version evidence is ignored",
+          "explain": "Matching versions can explain why normal request transfers no files. Full update adds transfer work and does not test the original hypothesis."
+        },
+        {
+          "label": "Record matching versions and inspect status; investigate proxy, license, and egress if other evidence shows a retrieval fault.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The next check follows observed evidence",
+          "explain": "Successful check and matching versions support the no-update explanation. Connectivity checks matter when evidence identifies a transfer fault."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "A later check finds a newer remote version and download status reports success, but local database version is unchanged. What closes the gap?",
+      "choices": [
+        {
+          "label": "Mark the update complete because download status is successful.",
+          "verdict": "avoid",
+          "outcome": "Staged content is mistaken for active content",
+          "explain": "The local database still reports the earlier version. Installation and post-install verification remain outstanding."
+        },
+        {
+          "label": "Install staged package, poll install status, and verify database version locally.",
+          "verdict": "best",
+          "outcome": "The package is verified through activation",
+          "explain": "Download success proves retrieval, not installation. Install status and local database output close the change."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Calling a matching version a failed download.** Compare remote and installed versions first. The ordinary command can correctly skip an identical package.
 - **Using `full-update` to solve every problem.** It changes the requested package scope, not the network path, license, or install state.
 - **Assuming a successful check-server means installation succeeded.** It only supplies reachability and remote version evidence.
 - **Skipping the install after offline-download.** Offline retrieval stages the package. The normal install step remains necessary.
 - **Configuring several IDP proxy profiles and expecting failover.** Juniper documents support for only one IDP proxy profile at a time.
 - **Ignoring cluster synchronization details.** Download on the primary node and confirm reported synchronization before closing the cluster update.
+:::
 
-## Exam focus
+:::predict A firewall check-server operation returns the current remote version, which matches the local version. The job log contains no new package files, and an operator suspects the proxy failed. What should be checked before forcing a full update?
+Compare remote and installed versions and inspect download status. Matching versions can explain why a normal download retrieves nothing. If evidence still points to transfer failure, inspect the configured IDP proxy profile, license, and egress path; a full update does not repair connectivity.
+:::
 
+:::exam-lens Exam focus
 - Select the right command stage when a signature version has not advanced.
 - Interpret an unchanged version as a possible no-op rather than an automatic fault.
 - Distinguish check-server, download status, install status, and database display.
 - Explain the IDP proxy profile constraint and its role in package retrieval.
 - Describe offline staging and the subsequent install requirement.
 - Recognize primary-node download and synchronization evidence in a chassis cluster.
+:::
 
 ## Summary
 

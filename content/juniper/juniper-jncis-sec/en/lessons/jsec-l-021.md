@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider reports that an employee downloaded a suspicious installer through a branch office. The SRX firewall has ATP Cloud enrollment, but the service desk cannot tell whether the file was blocked, delivered before analysis, or associated with a later infected-host action. You need to trace the inspection path and identify which controls determine each result.
+:::
 
 ## What you need to know
 
@@ -86,20 +86,24 @@ For a new deployment, use an ordered change plan:
 
 Do not treat a successful enrollment as proof that the whole chain works. Validate the specific traffic direction, policy match, cloud response, and final action. Record expected behavior before testing, so a permitted file with a later threat alert is not misclassified as a failure when that behavior is configured.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the firewall always waits for full analysis.** Some samples can be delivered while exhaustive analysis continues. Confirm the event sequence.
 - **Equating a malicious verdict with a block.** The SRX applies local thresholds and policy actions. Check the actual session result.
 - **Treating a file denial as host containment.** Inspect infected-host status and follow-on policies separately.
 - **Troubleshooting only the portal.** Confirm device enrollment, profile matching, and submission health on the SRX.
 - **Changing a threshold during an incident without impact review.** Estimate false-positive and business interruption effects, then use change control.
+:::
 
-## Exam focus
+:::predict A branch office reports that one approved PDF upload was held for cloud inspection at 09:14, while a second upload at 09:19 completed without an alert; the SRX log shows a successful service connection at both times but only the first file has a verdict. What evidence should the administrator compare before changing the policy?
+Compare the session and file inspection records for the two timestamps, including whether each flow matched the intended policy, whether the upload met inspection conditions, and whether ATP Cloud returned a verdict for the first file. A successful service connection alone proves neither that the file was submitted nor that a verdict was applied. Preserve the records and confirm the configured response for an unavailable or pending verdict before adjusting enforcement.
+:::
 
+:::exam-lens Exam focus
 - Trace the chain from service enrollment through SRX inspection and cloud analysis.
 - Distinguish cached verdict handling from new sample analysis.
 - Explain how verdict level and local policy determine permit or deny behavior.
 - Separate transaction-level action from infected-host remediation.
+:::
 
 ## Summary
 

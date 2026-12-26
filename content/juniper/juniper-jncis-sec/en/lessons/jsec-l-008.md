@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed services provider receives a report that a customer saw suspicious outbound traffic, but the SIEM contains no matching IDP alert. The SRX administrator must determine whether the flow crossed the device, whether the active policy matched it, and whether event logging forwarded useful evidence. The investigation must preserve records and avoid creating a second outage through indiscriminate logging changes.
+:::
 
 ## What you need to know
 
@@ -88,22 +88,26 @@ If the local event exists, compare its timestamp and event identifier with the S
 
 Close the ticket with what the evidence establishes and what remains unknown. For example, “the device generated a local event, but the SIEM did not ingest it” is more useful than “IDP failed.” The former directs the next owner toward transport and collector checks. Keep policy changes tied to a separate change record unless remediation is urgent and authorized under incident procedures.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Equating no SIEM alert with no detection.** Check local device event evidence before changing rules.
 - **Expecting one record per packet.** Understand suppression and event aggregation behavior.
 - **Assuming all fields are populated.** Correlate with flow or session telemetry for volume details.
 - **Changing policy before confirming traffic path.** Verify that the observed flow crossed the inspected device.
 - **Leaving temporary tracing active.** Record the diagnostic window and remove temporary settings.
 - **Disabling suppression globally.** Bound any logging change by scope, duration, capacity, and rollback.
+:::
 
-## Exam focus
+:::predict An application team reports a missing IDP event for one HTTPS session. The policy is active, but the session log shows an incomplete handshake and the signature package is behind the peer site. What evidence should be correlated before concluding inspection failed?
+Correlate session tuple and timestamp with active policy, application classification, package version, and IDP logs. Incomplete handshake data can limit classification, while stale content can explain different detection coverage. Keep policy active and use a controlled supported test to distinguish visibility from policy loading.
+:::
 
+:::exam-lens Exam focus
 - Explain when IDP generates an event log and how logging configuration affects visibility.
 - Distinguish device detection from system log forwarding and SIEM ingestion.
 - Identify log suppression as a control for repeated event volume.
 - Use policy status and targeted logs to investigate compilation or load concerns.
 - Recognize that event fields may require corroboration from other telemetry.
+:::
 
 ## Summary
 
