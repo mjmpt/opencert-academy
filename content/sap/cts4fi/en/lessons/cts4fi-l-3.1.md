@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Vendor invoices arrive through purchasing, portals, and email. Some need verification before payment release, others are duplicates. The AP accountant posts invoices against purchase orders where integrated, parks uncertain items, and understands payment blocks that later guard the payment run. AP processes carry the heaviest C_TS4FI weight because daily volume concentrates here.
+:::
 
 ## What you need to know
 
@@ -52,7 +52,15 @@ Tax codes on lines determine tax postings through account determination, while p
 
 Tax codes and terms are posting decisions, not decoration.
 
-Verification means reading the posted result back through a second view rather than remembering the transaction you entered. For the disputed duplicate invoice, display the document or balance with a read-only Fiori app or report, then check the fields that grade the task: company code, document type, posting date in the correct period, amounts on the right accounts, and cleared status where clearing applies. Watch the knock-on effects too: a payment run that posts documents but leaves exceptions unexplained, a valuation run whose proposal was never transferred, or an asset acquisition capitalised in the wrong area all pass the initial entry while failing the accounting outcome. Record the document numbers, run identifiers, and displayed balances with dates in the ticket, because on a system based assessment the posted state inside the practice system is the only evidence that counts, and behaviour after your posting is what the grader inspects. Treat the disputed duplicate invoice as a convergence problem rather than a single transaction: related master data, account determination, document types, and period settings must agree before postings land correctly, and when two views disagree the posted journal truth wins over configuration intentions. Build second-source checks matched to the object type. Company code setup proves itself through assigned chart of accounts and fiscal year variant displays. Document types prove themselves through number ranges and allowed account types. Payment runs prove themselves through proposal contents, exception lists, and cleared items. Asset postings prove themselves through asset master records, depreciation areas, and posted documents. When sources disagree, fix the source layer feeding the mistaken view rather than editing posted results by hand. Record outputs with timestamps, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky postings into defensible accounting, and under assessment time pressure it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly posted to the wrong period, account, or company code. Keep correction paths in mind while you work, because reversal documents, reset clearings, and reposted corrections preserve audit history far better than silent edits, and graders in practice systems inspect document chains and run logs rather than final balances alone when judging whether a task was performed properly.
+### Resolve competing explanations from the record
+
+The posted open item and payment block A resolve it. Parking is ruled out because the parked list is empty and the item has posted status. The due date is in scope, so investigate the block reason and authorized release process before rerunning proposal selection. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
+
+
+:::predict AP reports that invoice 510083 is absent from the payment proposal. The invoice display shows a posted open vendor item with payment block A; the parked-document list is empty, and the due date is within the run selection. Which fact resolves the competing explanations?
+
+The posted open item and payment block A resolve it. Parking is ruled out because the parked list is empty and the item has posted status. The due date is in scope, so investigate the block reason and authorized release process before rerunning proposal selection.
+:::
 
 ## How it works in practice
 
@@ -80,20 +88,24 @@ Integrated posting proves proposal discipline from purchasing data. Parking demo
 | Payment blocked | Open but excluded from payment | Investigate and release |
 | Cleared | Closed by payment clearing document | Archive in history |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Posting disputed invoices live.** Park until evidence completes. Protect balances.
 - **Overriding blocks reflexively.** Blocks signal verification issues. Investigate causes.
 - **Ignoring tax proposals.** Corrections cost more than care. Verify codes at entry.
 - **Trusting PO proposals blindly.** Quantities and prices still need checks. Review lines.
 - **Losing parked work.** Parked documents are retrievable records. Track them actively.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Post vendor invoices integrated and manual.
 - Park documents awaiting verification.
 - Apply and release payment blocks with reasons.
 - Verify tax and terms data at entry.
+:::
+
+### Preserve a discriminating evidence trail
+
+Payment proposal diagnosis begins with item status and selection evidence. A posted open vendor item can be excluded by a payment block, a due-date rule, payment method data, or run parameters. Here the block is visible, so first inspect its documented reason and ownership. Do not remove it merely to make the item appear. If the block is valid, retain the exception and inform the responsible reviewer. If it is stale and release is authorized, record the release, rebuild the proposal, and confirm the invoice appears with the expected amount and terms. A parked item would have no posted open-item record, which is why the display and parked list resolve that alternative.
 
 ## Summary
 

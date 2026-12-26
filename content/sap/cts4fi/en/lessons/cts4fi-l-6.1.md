@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Payments keep selecting a closed bank account while the active operating account sits unused. The consultant creates house banks representing the company bank relationships, maintains accounts with currencies and subaccounts, and ranks bank determination so payment runs choose live accounts. House bank setup is foundational payment run configuration.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,27 @@ House bank records model real bank relationships with currency specific accounts
 | Determination rank | Preference order | Wrong entity pays |
 | Vendor bank details | Recipient destination | Media creation exceptions |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Closed accounts left active.** Determination pays from ghosts. Inactivate promptly.
 - **Subaccounts ignored.** Reconciliation origins blur. Mirror GL structure.
 - **Determination ranks untested.** Proposals reveal choices late. Display rankings.
 - **Vendor IBANs stale.** Media creation fails per item. Audit masters before runs.
 - **House banks per department chaos.** Relationships are company level. Model centrally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Create house banks and bank accounts per company code.
 - Maintain subaccounts for payment flow separation.
 - Rank bank determination by method and currency.
 - Keep partner bank master data current.
+:::
+
+
+House bank diagnosis should follow the decision path that feeds the proposal. First establish which paying company code and payment method the run is using. Then compare eligible house banks by currency, account availability, ranking, and configured amount limits. A low ranking is one explanation for a surprising choice, but stale account eligibility or a company code mismatch can produce the same visible symptom. Review the bank account itself and the payment method assignment before adjusting priorities. A controlled proposal with one known vendor and one currency is useful because it reduces unrelated variables. Record the selected bank and account from proposal detail, not just the configuration screen. If the proposal still chooses a closed account, retain its log and trace the exact determination path. This avoids masking a master-data defect with a priority change that may redirect unrelated payment methods.
+
+:::predict A payment proposal chooses the EUR account at house bank HB01 although treasury confirms that account was closed last month; what should the administrator verify before changing the bank ranking?
+Check the company code and payment method determination entries for HB01, currency, available amount, and validity, then confirm the current account assignment and status in the bank account master. Correct the obsolete eligible account mapping first, rerun the proposal, and verify the selected house bank and account in the proposal log. A ranking change alone could hide stale master data.
+:::
 
 ## Summary
 

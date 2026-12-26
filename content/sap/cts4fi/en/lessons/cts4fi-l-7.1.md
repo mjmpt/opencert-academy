@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new company code needs assets, but no chart of depreciation is assigned and asset classes do not exist. The consultant assigns the depreciation chart, creates asset classes for machinery and vehicles with default accounts and depreciation keys, and prepares master data creation. Asset customizing is structure before transactions, the seventh exam topic foundation.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,74 @@ Chart assignment enables asset accounting structure for the company code. Class 
 | Area defaults | Valuation by asset | Wrong depreciation start |
 | Account determination | GL posting accounts | Transactions fail to post |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assets before chart assignment.** Structure refuses. Assign charts first.
 - **Copying reference assets blindly.** Capitalization dates cloned wrongly. Review inherited fields.
 - **Class defaults unexamined.** Errors replicate at scale. Govern class design.
 - **Determination after transactions.** First postings fail. Configure accounts first.
 - **Area defaults ignored.** Tax depreciation diverges silently. Review per class.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign charts of depreciation to company codes.
 - Create asset classes with master defaults.
 - Configure depreciation area default values.
 - Maintain account determination for asset transactions.
+:::
+
+
+Use a controlled test asset to validate the chain from organizational assignment to ledger posting. Confirm the company code has the intended chart of depreciation and that the chart supplies the required depreciation areas. Inspect the class defaults for screen layout, number range, depreciation key, and area values. Then inspect transaction account determination independently. These are competing sources of an incorrect result: a class may supply an unexpected value, or a correct class may feed a faulty G/L mapping. Compare the asset master before posting and the accounting document after posting to locate the first divergence. Do not infer correctness from successful master creation, since a missing account can fail only when a transaction is posted. Restrict changes to the responsible configuration object, document the affected class and transaction, and repeat the test to show that both subledger values and G/L accounts agree.
+
+:::predict A test asset inherits the correct machinery class and depreciation key, but its book area points to an unexpected balance sheet account; which checks distinguish a class default issue from account determination?
+Compare the test asset class and area defaults with the account determination mapping for the relevant acquisition transaction. If the class and area are correct but the transaction maps to the unexpected G/L account, repair the determination entry and retest with a controlled asset. If the inherited area or class is wrong, correct the default source before creating further masters. Verify the posted account in the FI document.
+:::
+
+```oca-lab
+{
+  "id": "cts4fi-asset-defaults-determination-branch",
+  "type": "branch",
+  "title": "Trace an unexpected asset account",
+  "prompt": "Separate inherited asset defaults from transaction account determination.",
+  "start": "inspect-master",
+  "nodes": {
+    "inspect-master": {
+      "prompt": "A test machinery asset inherits the wrong depreciation area value before any acquisition is posted. Where should you investigate first?",
+      "choices": [
+        {
+          "label": "Review the asset class and depreciation area defaults, correct the authorized source, and create a fresh controlled test asset.",
+          "verdict": "avoid",
+          "outcome": "The inherited value is traced to its master-data source",
+          "explain": "The discrepancy exists before posting, so the class or area defaults are the relevant source. Account determination controls G/L mapping and does not correct an inherited depreciation area value."
+        },
+        {
+          "label": "Compare the company code chart assignment, asset class defaults, and area settings, then correct the source that supplies the test asset value.",
+          "next": "inspect-posting",
+          "verdict": "best",
+          "outcome": "The default chain is verified before transaction testing",
+          "explain": "Chart assignment provides the depreciation structure and class settings supply master defaults. A fresh test confirms the change affects new masters as intended."
+        }
+      ]
+    },
+    "inspect-posting": {
+      "prompt": "The new test asset now has the intended area values, but its acquisition posts to an unexpected G/L account. Which check distinguishes the remaining fault?",
+      "choices": [
+        {
+          "label": "Change the test asset's area values again until the acquisition lands on the expected account.",
+          "verdict": "avoid",
+          "outcome": "An unrelated master default would be altered",
+          "explain": "Depreciation area values do not replace account determination. Preserve the valid asset defaults and trace the acquisition transaction mapping instead."
+        },
+        {
+          "label": "Compare the transaction account determination entry with the FI document account and correct the relevant mapping under change control.",
+          "verdict": "best",
+          "outcome": "The posting path is checked independently of asset defaults",
+          "explain": "Correct master values with an incorrect FI account indicate a transaction mapping problem. The posted document confirms which account determination result was used."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

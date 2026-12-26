@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A misposted vendor invoice must be reversed cleanly, and the reversal lands with the wrong type and discount handling. The consultant reviews reversal type assignment, net document behaviour for vendor invoices, negative posting allowance, and customer vendor checks in type properties. Control data separates careful implementations from copy paste defaults.
+:::
 
 ## What you need to know
 
@@ -52,7 +52,15 @@ Negative postings permitted allows line items entered as negative values, a tech
 
 Control flags follow processing channel design, not habit.
 
-Verification means reading the posted result back through a second view rather than remembering the transaction you entered. For the misposted expense reversal, display the document or balance with a read-only Fiori app or report, then check the fields that grade the task: company code, document type, posting date in the correct period, amounts on the right accounts, and cleared status where clearing applies. Watch the knock-on effects too: a payment run that posts documents but leaves exceptions unexplained, a valuation run whose proposal was never transferred, or an asset acquisition capitalised in the wrong area all pass the initial entry while failing the accounting outcome. Record the document numbers, run identifiers, and displayed balances with dates in the ticket, because on a system based assessment the posted state inside the practice system is the only evidence that counts, and behaviour after your posting is what the grader inspects. Treat the misposted expense reversal as a convergence problem rather than a single transaction: related master data, account determination, document types, and period settings must agree before postings land correctly, and when two views disagree the posted journal truth wins over configuration intentions. Build second-source checks matched to the object type. Company code setup proves itself through assigned chart of accounts and fiscal year variant displays. Document types prove themselves through number ranges and allowed account types. Payment runs prove themselves through proposal contents, exception lists, and cleared items. Asset postings prove themselves through asset master records, depreciation areas, and posted documents. When sources disagree, fix the source layer feeding the mistaken view rather than editing posted results by hand. Record outputs with timestamps, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky postings into defensible accounting, and under assessment time pressure it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly posted to the wrong period, account, or company code. Keep correction paths in mind while you work, because reversal documents, reset clearings, and reposted corrections preserve audit history far better than silent edits, and graders in practice systems inspect document chains and run logs rather than final balances alone when judging whether a task was performed properly.
+### Resolve competing explanations from the record
+
+The blank reverse document type explains why reversal reused the original type. Net document handling affects discount timing and does not select the reversal type. Verify the displayed reversal header, then review the type control and test the proposed correction type in a nonproduction case. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
+
+
+:::predict A vendor invoice was reversed with the original document type and the correction report counts it as ordinary invoice volume. The reversal document is visible, the original type has a blank reverse-type field, and net document is not selected. Which control explains the reporting result?
+
+The blank reverse document type explains why reversal reused the original type. Net document handling affects discount timing and does not select the reversal type. Verify the displayed reversal header, then review the type control and test the proposed correction type in a nonproduction case.
+:::
 
 ## How it works in practice
 
@@ -79,20 +87,24 @@ Reverse type assignment appears in type properties and drives proposal behaviour
 | Cust/vend check | One party per document | Payee integrity matters |
 | Negative postings | Negative line entry allowed | Interface posting patterns |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Default reversal types everywhere.** Corrections hide inside business volume. Assign dedicated types.
 - **Net handling copied blindly.** Discount timing changes balances. Match policy per type.
 - **Party checks disabled casually.** Mixed party documents slip through. Enable where integrity matters.
 - **Negative postings left open.** Manual entry errors invert amounts. Restrict by channel.
 - **Flags without test reversals.** Behaviour surprises at correction time. Reverse test documents.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Assign reversal document types deliberately.
 - Choose net or gross discount handling per policy.
 - Enable customer vendor checks where needed.
 - Test reversal behaviour after control changes.
+:::
+
+### Preserve a discriminating evidence trail
+
+A clean reversal review compares the original and reversal headers, their posting dates, document types, and linked references. If the original is reversed but the report groups both under one type, the reporting symptom can arise from type reuse rather than a failed reversal. If no reversal document exists, investigate whether the reversal action completed and whether a period or authorization blocked it. Net handling is a separate question: inspect payment terms and invoice balance behavior before drawing a conclusion about discount treatment. Each hypothesis has a different record to prove it.
 
 ## Summary
 

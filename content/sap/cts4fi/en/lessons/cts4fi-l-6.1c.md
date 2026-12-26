@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Payment day arrives with exceptions for missing bank data and blocked invoices mixed into a valid proposal. The accountant reviews exceptions, fixes what is fixable, excludes the rest knowingly, then executes the run posting payment documents and clearing items. Execution discipline separates controlled disbursement from hopeful button pressing.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,27 @@ Proposal execution selects items by parameters and groups them into payments wit
 | Execution | Payment documents post, items clear | Vendor clearing verification |
 | Bank settlement | Subaccount clears at value date | Statement reconciliation |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Executing unreviewed proposals.** Selection errors become payments. Read lists first.
 - **Ignoring exception reasons.** Fixable items stall silently. Work the list.
 - **Overriding blocks casually.** Verification protections bypassed. Investigate causes.
 - **Skipping post execution verification.** Clearing faults hide in balances. Display documents.
 - **Subaccounts never reconciled.** Bank truth drifts from books. Match statements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Generate and review payment proposals.
 - Resolve exceptions and payment blocks deliberately.
 - Execute runs posting payment documents and clearings.
 - Reconcile bank subaccount movements to statements.
+:::
+
+
+Proposal review must distinguish selection from execution. The parameter set defines which due items are considered; proposal processing then assigns methods and bank details and records exceptions. An exception can arise from a payment block, missing bank data, an invalid method, or an account determination gap. Read the item log rather than treating every exception as a date problem. A proposed payment is not yet a posted payment document, and editing proposal contents does not prove that the payment run completed. After scheduling execution, capture the run status and payment document reference, then inspect the vendor item to confirm clearing. For bank reconciliation, understand whether outgoing postings use a bank subaccount pending statement value date. That balance can remain open after payment execution without meaning the vendor invoice is still payable. Separate vendor clearing evidence from bank settlement evidence.
+
+:::predict A payment proposal contains a vendor invoice with a payment block and a second eligible invoice; the run log shows one exception and one proposed payment, so what is the safe next action?
+Open the exception detail for the blocked invoice, confirm the business reason and authorized release path, and leave the block in place until its owner resolves it. Review the separate eligible payment and its bank details, then execute only the approved proposal content. Verify the posted payment document and that the blocked invoice remains open.
+:::
 
 ## Summary
 

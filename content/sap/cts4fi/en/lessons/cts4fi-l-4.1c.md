@@ -22,9 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A customer enters insolvency proceedings and a previously adjusted receivable ends up irrecoverable, while another adjusted customer pays in full. The consultant reverses the paid adjustment through normal clearing effects and processes the irrecoverable amount as write-off with expense recognition. Adjustment versus write-off outcomes are closing judgements finance signs.
+:::
+
+:::predict One adjusted customer is insolvent and another appears paid, but the bank item is unmatched. What evidence supports each next action?
+Verify legal evidence and write-off authority for the insolvent account. Confirm bank posting and clearing reference before treating the apparent recovery as settled.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,66 @@ Write-off documents clear irrecoverable items finally through expense recognitio
 | Payment received | Cleared by cash | Adjustment need releases |
 | Partial recovery | Remainder outstanding | Residual adjusted by age |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Writing off doubtful but payable debts.** Collection rights surrender early. Adjust until evidence final.
 - **Allowances without legal review.** Insolvency signals need specific judgement. Escalate fast.
 - **Paid items lingering in proposals.** Clearing hygiene drives accuracy. Clear before runs.
 - **Write-offs without authority.** Loss recognition needs approval thresholds. Govern signatures.
 - **Thin close evidence.** Auditors expand samples on weak packs. Document judgements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish adjustments from write-offs.
 - Process irrecoverable receivables through write-off posting.
 - Release adjustments when customers pay.
 - Document doubtful receivable judgements for audit.
+:::
+
+```oca-lab
+{
+  "id": "sapcts4fi-4-1c-branch",
+  "type": "branch",
+  "title": "Separate insolvency from an unmatched receipt",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "One adjusted customer is insolvent and another appears paid, but the bank item is unmatched. What evidence supports each next action?",
+      "choices": [
+        {
+          "label": "Verify insolvency authority and bank clearing independently.",
+          "verdict": "best",
+          "outcome": "Each receivable has its own evidence requirement.",
+          "explain": "Legal evidence supports loss recognition; matched payment evidence supports recovery.",
+          "next": "resolve"
+        },
+        {
+          "label": "Write off both balances because each has an allowance.",
+          "verdict": "avoid",
+          "outcome": "The existing adjustments do not resolve either balance.",
+          "explain": "An allowance proves neither irrecoverability nor settlement."
+        }
+      ]
+    },
+    "resolve": {
+      "prompt": "The insolvency file now includes an approved write-off. A second customer still has an unmatched bank receipt. What can proceed?",
+      "choices": [
+        {
+          "label": "Clear both accounts because the total movement matches the expected reduction.",
+          "verdict": "avoid",
+          "outcome": "A customer balance may be removed in error.",
+          "explain": "An aggregate change cannot identify which invoice the bank receipt settles."
+        },
+        {
+          "label": "Follow the approved write-off process for the first account and investigate the second receipt before clearing.",
+          "verdict": "best",
+          "outcome": "Only the documented loss moves forward.",
+          "explain": "The approval covers one account. The bank reference still needs to be matched to the other receivable."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

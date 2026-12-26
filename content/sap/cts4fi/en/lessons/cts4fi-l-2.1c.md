@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A poster wonders why one vendor invoice splits into several accounting documents and why posting keys refuse wrong account combinations. The consultant explains document principle: header plus up to 999 line items, posting keys controlling account type and debit credit behaviour, and document splitting classifying types for parallel ledger reporting. Structure knowledge underpins every posting task in the exam.
+:::
 
 ## What you need to know
 
@@ -52,7 +52,15 @@ Line item field status, governed by posting key and account type, decides which 
 
 Field status decides what posters see. Review real entry screens.
 
-Verification means reading the posted result back through a second view rather than remembering the transaction you entered. For the splitting vendor invoice, display the document or balance with a read-only Fiori app or report, then check the fields that grade the task: company code, document type, posting date in the correct period, amounts on the right accounts, and cleared status where clearing applies. Watch the knock-on effects too: a payment run that posts documents but leaves exceptions unexplained, a valuation run whose proposal was never transferred, or an asset acquisition capitalised in the wrong area all pass the initial entry while failing the accounting outcome. Record the document numbers, run identifiers, and displayed balances with dates in the ticket, because on a system based assessment the posted state inside the practice system is the only evidence that counts, and behaviour after your posting is what the grader inspects. Treat the splitting vendor invoice as a convergence problem rather than a single transaction: related master data, account determination, document types, and period settings must agree before postings land correctly, and when two views disagree the posted journal truth wins over configuration intentions. Build second-source checks matched to the object type. Company code setup proves itself through assigned chart of accounts and fiscal year variant displays. Document types prove themselves through number ranges and allowed account types. Payment runs prove themselves through proposal contents, exception lists, and cleared items. Asset postings prove themselves through asset master records, depreciation areas, and posted documents. When sources disagree, fix the source layer feeding the mistaken view rather than editing posted results by hand. Record outputs with timestamps, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky postings into defensible accounting, and under assessment time pressure it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly posted to the wrong period, account, or company code. Keep correction paths in mind while you work, because reversal documents, reset clearings, and reposted corrections preserve audit history far better than silent edits, and graders in practice systems inspect document chains and run logs rather than final balances alone when judging whether a task was performed properly.
+### Resolve competing explanations from the record
+
+The document type account-type restriction is the leading explanation. A valid asset posting key does not override the header type control. Confirm the rejection message and type configuration, then decide whether the business process needs a different type rather than broadening ZI without approval. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
+
+
+:::predict An invoice display shows header type ZI, three G/L lines, and one vendor line. A new line is rejected when an asset account is entered. The document type allows vendor and G/L accounts, and the posting key is valid for an asset account. What does the evidence indicate?
+
+The document type account-type restriction is the leading explanation. A valid asset posting key does not override the header type control. Confirm the rejection message and type configuration, then decide whether the business process needs a different type rather than broadening ZI without approval.
+:::
 
 ## How it works in practice
 
@@ -79,20 +87,70 @@ Document display proves the identity triple of number, company code, and fiscal 
 | Posting key | Account type and fields | Validation at entry |
 | Splitting classification | Ledger distribution | Parallel reporting split |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating documents as journal rows.** Headers carry document facts. Read both levels.
 - **Keys mismatched to account types.** Validation chaos follows. Align keys with accounts.
 - **Ignoring splitting classification.** Parallel ledgers distort silently. Classify every new type.
 - **999 line surprises.** Large imports split documents by design. Plan batch sizes.
 - **Unreviewed entry screens.** Posters fight field status daily. Test real entry flows.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain header and line item document structure.
 - Use posting keys to control line account types.
 - Classify document types for document splitting.
 - Review entry field status in test postings.
+:::
+
+```oca-lab
+{
+  "id": "cts4fi-21c-type-guard",
+  "title": "Diagnose an account type rejection",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Type ZI allows vendor and G/L accounts. A valid asset posting key is rejected on a new line. The error names an account type restriction. What is the first configuration comparison?",
+      "choices": [
+        {
+          "label": "Compare ZI allowed account types with the approved process design, then determine whether this transaction belongs under another type.",
+          "outcome": "verified",
+          "verdict": "best",
+          "explain": "The error identifies a header type restriction. A posting key change cannot make an asset account an allowed type.",
+          "next": "second"
+        },
+        {
+          "label": "Replace the posting key with a different G/L key and retry.",
+          "outcome": "unsafe",
+          "verdict": "avoid",
+          "explain": "Replace the posting key with a different G/L key and retry. The error identifies a header type restriction. A posting key change cannot make an asset account an allowed type."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The process owner confirms the transaction is an asset acquisition. What evidence closes the diagnosis?",
+      "choices": [
+        {
+          "label": "Record the error, ZI restriction, approved asset process type, and a controlled test using that type.",
+          "outcome": "complete",
+          "verdict": "best",
+          "explain": "That removes a useful guardrail and broadens the type beyond its stated business purpose."
+        },
+        {
+          "label": "Enable every account type on ZI so all posters can proceed.",
+          "outcome": "unsafe",
+          "verdict": "avoid",
+          "explain": "That removes a useful guardrail and broadens the type beyond its stated business purpose. Enable every account type on ZI so all posters can proceed."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Preserve a discriminating evidence trail
+
+A safe test should use a representative transaction in a controlled environment and preserve the rejected attempt as evidence. Compare the account master type, posting key, document type allowed-account list, and exact error text. If the error explicitly identifies the document type restriction, do not weaken that restriction just to suppress the message. Choose a type designed for the transaction and verify the resulting header and lines. This preserves separation between vendor invoice processing and asset acquisition while still addressing the business request.
 
 ## Summary
 

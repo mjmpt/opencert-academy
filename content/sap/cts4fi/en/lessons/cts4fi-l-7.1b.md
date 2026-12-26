@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Machines arrive from a vendor, a production line builds a custom rig in-house, and a second-hand vehicle is bought externally without purchasing integration. Each capitalisation route posts differently while converging on asset master records with correct capitalisation dates. Acquisition posting variety is core asset accounting operations.
+:::
 
 ## What you need to know
 
@@ -80,20 +80,27 @@ Integrated routes arrive with purchasing proposals requiring accountant review o
 | In-house production | Production settlement | Capitalisable cost scope |
 | Quantity acquisition | Multiple unit records | Per asset tracking needs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Value dates copied without thought.** Depreciation starts wrongly. Verify commissioning reality.
 - **Integrated proposals accepted blindly.** Wrong assets capitalise. Review assignments.
 - **Production costs expensed wrongly or capitalised broadly.** Rules govern scope. Follow policy.
 - **Quantity assets lumped.** Retirement tracking suffers. Split per management needs.
 - **Master dates never displayed.** Errors persist silently. Check after posting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Post integrated and non-integrated acquisitions.
 - Capitalise in-house production assets correctly.
 - Verify capitalisation dates from value dates.
 - Choose acquisition granularity for tracking needs.
+:::
+
+
+Acquisition routes provide different evidence. An integrated vendor acquisition can be traced through purchase order, receipt, invoice, and asset posting. A direct acquisition relies more heavily on manually supplied asset, amount, and date data. In-house production requires a settlement trail that identifies the costs transferred to the asset. Do not assume the invoice date, order date, receipt date, and value date mean the same thing. Compare those source records with commissioning evidence and the accounting policy for the asset. If depreciation appears early, inspect the value date before blaming the depreciation key; if the asset value itself is wrong, inspect the integrated assignment or settlement amount. For quantity purchases, reconcile the number of created asset records with the units actually controlled by the business. Capture asset numbers and document links so later additions or retirements can be traced without merging unrelated units.
+
+:::predict A vendor asset invoice posts successfully with an acquisition value, but the asset master shows a capitalization date one month earlier than commissioning; what evidence should decide whether to correct the value date?
+Compare the invoice and receipt evidence with the documented date the asset was available for its intended use, then inspect the asset value date and derived capitalization date. If the value date was entered from an earlier order date rather than the supported commissioning event, follow the approved correction process and verify depreciation timing after reposting. A successful FI document alone does not establish a correct depreciation start.
+:::
 
 ## Summary
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A production hall built over eight months sits in assets under construction while finance needs it capitalised as a completed building before year end. The consultant settles the AuC investment order into a final asset, runs depreciation from correct dates, and prepares year end asset closing tasks. Periodic processing converts accumulated investment into operating assets.
+:::
 
 ## What you need to know
 
@@ -54,6 +54,10 @@ Parallel principles must agree in every periodic document.
 
 Verification means reading the posted result back through a second view rather than remembering the transaction you entered. For the hall completion settlement, display the document or balance with a read-only Fiori app or report, then check the fields that grade the task: company code, document type, posting date in the correct period, amounts on the right accounts, and cleared status where clearing applies. Watch the knock-on effects too: a payment run that posts documents but leaves exceptions unexplained, a valuation run whose proposal was never transferred, or an asset acquisition capitalised in the wrong area all pass the initial entry while failing the accounting outcome. Record the document numbers, run identifiers, and displayed balances with dates in the ticket, because on a system based assessment the posted state inside the practice system is the only evidence that counts, and behaviour after your posting is what the grader inspects. Treat the hall completion settlement as a convergence problem rather than a single transaction: related master data, account determination, document types, and period settings must agree before postings land correctly, and when two views disagree the posted journal truth wins over configuration intentions. Build second-source checks matched to the object type. Company code setup proves itself through assigned chart of accounts and fiscal year variant displays. Document types prove themselves through number ranges and allowed account types. Payment runs prove themselves through proposal contents, exception lists, and cleared items. Asset postings prove themselves through asset master records, depreciation areas, and posted documents. When sources disagree, fix the source layer feeding the mistaken view rather than editing posted results by hand. Record outputs with timestamps, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky postings into defensible accounting, and under assessment time pressure it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly posted to the wrong period, account, or company code. Keep correction paths in mind while you work, because reversal documents, reset clearings, and reposted corrections preserve audit history far better than silent edits, and graders in practice systems inspect document chains and run logs rather than final balances alone when judging whether a task was performed properly.
 
+:::predict A completed project remains in construction while the project owner says it is ready for use. What evidence should determine whether settlement is due?
+Use the approved completion and capitalization evidence for the project, then inspect the asset under construction balance and its settlement status. A high balance alone does not prove that the project is ready for settlement. The competing explanation may be that costs remain legitimately in progress or that the settlement rule does not direct them to the intended final asset. Resolve readiness and destination separately, then verify the resulting asset values and documents.
+:::
+
 ## How it works in practice
 
 Settle an asset under construction into a completed building asset.
@@ -80,20 +84,20 @@ AuC displays prove investment accumulation before capitalisation decisions. Sett
 | Depreciation run | Capitalised asset areas | Periodic value consumption |
 | Retirement | Disposal event | APC and depreciation cleared |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Settling before completion readiness.** Depreciation starts prematurely. Confirm milestone evidence.
 - **Settlement allocations unreviewed.** Wrong assets capitalise. Trace distribution rules.
 - **Retirements left unposted at year end.** Balances overstate assets. Process disposals promptly.
 - **Parallel documents unchecked.** Ledger divergence accumulates. Display per principle.
 - **AuC ageing ignored.** Stalled projects hide costs. Report AuC balances periodically.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Accumulate and settle assets under construction.
 - Distribute project costs into final asset records.
 - Process periodic retirements and transfers correctly.
 - Maintain parallel valuation through periodic tasks.
+:::
 
 ## Summary
 

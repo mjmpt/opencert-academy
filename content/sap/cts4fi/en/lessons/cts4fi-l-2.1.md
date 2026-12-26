@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The travel expense team needs its own supplier invoice document type so expense postings separate from standard vendor invoices in reporting. The consultant creates the type, assigns a number range interval per company code, restricts allowed account types, and tests posting. Document type creation carries the second heaviest C_TS4FI topic weight.
+:::
 
 ## What you need to know
 
@@ -52,7 +52,15 @@ Control data selects whether reference number and document header text are requi
 
 Required header fields encode traceability discipline by type.
 
-Verification means reading the posted result back through a second view rather than remembering the transaction you entered. For the expense invoice separation request, display the document or balance with a read-only Fiori app or report, then check the fields that grade the task: company code, document type, posting date in the correct period, amounts on the right accounts, and cleared status where clearing applies. Watch the knock-on effects too: a payment run that posts documents but leaves exceptions unexplained, a valuation run whose proposal was never transferred, or an asset acquisition capitalised in the wrong area all pass the initial entry while failing the accounting outcome. Record the document numbers, run identifiers, and displayed balances with dates in the ticket, because on a system based assessment the posted state inside the practice system is the only evidence that counts, and behaviour after your posting is what the grader inspects. Treat the expense invoice separation request as a convergence problem rather than a single transaction: related master data, account determination, document types, and period settings must agree before postings land correctly, and when two views disagree the posted journal truth wins over configuration intentions. Build second-source checks matched to the object type. Company code setup proves itself through assigned chart of accounts and fiscal year variant displays. Document types prove themselves through number ranges and allowed account types. Payment runs prove themselves through proposal contents, exception lists, and cleared items. Asset postings prove themselves through asset master records, depreciation areas, and posted documents. When sources disagree, fix the source layer feeding the mistaken view rather than editing posted results by hand. Record outputs with timestamps, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky postings into defensible accounting, and under assessment time pressure it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly posted to the wrong period, account, or company code. Keep correction paths in mind while you work, because reversal documents, reset clearings, and reposted corrections preserve audit history far better than silent edits, and graders in practice systems inspect document chains and run logs rather than final balances alone when judging whether a task was performed properly.
+### Resolve competing explanations from the record
+
+Display the saved document header to establish the actual type, company code, year, and number. Then inspect ZV definition and the interval assignment for F240. A standard type in the header points to entry selection or type availability; ZV in the header with an unexpected number points to interval assignment or buffering. Do not infer the cause from the number alone. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
+
+
+:::predict A test invoice for company code F240 receives document number 190004812, although the ticket expects the new type ZV and its reserved interval 19. What evidence separates a missing type assignment from a number range interval issue?
+
+Display the saved document header to establish the actual type, company code, year, and number. Then inspect ZV definition and the interval assignment for F240. A standard type in the header points to entry selection or type availability; ZV in the header with an unexpected number points to interval assignment or buffering. Do not infer the cause from the number alone.
+:::
 
 ## How it works in practice
 
@@ -80,20 +88,70 @@ Document type maintenance in customising writes client level definitions copied 
 | Account types allowed | Client type definition | Malformed line combinations post |
 | Required header fields | Client type definition | Source references lost |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Defining types per company code.** Types are client level. Define once, inherit everywhere.
 - **Overlapping number intervals.** Document identity collides. Partition intervals carefully.
 - **Allowing every account type.** Malformed documents post. Restrict to business purpose.
 - **Skipping required reference discipline.** Audit trails break at payment time. Require headers.
 - **No test posting after creation.** Number proposal failures hide. Post and display.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Create document types at client level.
 - Assign non-overlapping number ranges per company code.
 - Restrict allowed account types by business purpose.
 - Require header fields for traceability where needed.
+:::
+
+```oca-lab
+{
+  "id": "cts4fi-21-document-type",
+  "title": "Separate document type from number range",
+  "type": "branch",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A test invoice saved with type KR and number 19000821. The change ticket expected ZV and interval 19. The type display shows ZV is defined, but no test yet confirms the company code interval. What should you inspect first?",
+      "choices": [
+        {
+          "label": "Display the saved document header and compare type, company code, and fiscal year with ZV and the interval assignment for that company code.",
+          "outcome": "verified",
+          "verdict": "best",
+          "explain": "A number prefix alone cannot prove which type was used. Establish header identity and interval assignment before changing configuration.",
+          "next": "second"
+        },
+        {
+          "label": "Change the number range until the next test number begins with 19.",
+          "outcome": "unsafe",
+          "verdict": "avoid",
+          "explain": "Change the number range until the next test number begins with 19. A number prefix alone cannot prove which type was used. Establish header identity and interval assignment before changing configuration."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The saved header confirms ZV, but its number came from an unexpected interval. What is the next check?",
+      "choices": [
+        {
+          "label": "Inspect the ZV interval assignment for that company code and the interval status, then test in the approved environment.",
+          "outcome": "complete",
+          "verdict": "best",
+          "explain": "Posted document identity must remain auditable. Manual reuse does not correct interval configuration."
+        },
+        {
+          "label": "Delete the test document and reuse its number manually.",
+          "outcome": "unsafe",
+          "verdict": "avoid",
+          "explain": "Posted document identity must remain auditable. Manual reuse does not correct interval configuration. Delete the test document and reuse its number manually."
+        }
+      ]
+    }
+  }
+}
+```
+
+### Preserve a discriminating evidence trail
+
+Number range evidence has limits. A number may be buffered, and its visible prefix alone does not establish which configuration row supplied it. The document header identifies the type actually used, while the company code and fiscal year establish the relevant scope. The assigned interval and its current status then explain whether the expected range is available. Preserve the test document number in the ticket and avoid manual renumbering. If the type itself is wrong, correct the entry selection or type availability; if the header is right and the interval is wrong, correct the range assignment through change control.
 
 ## Summary
 

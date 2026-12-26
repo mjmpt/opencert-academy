@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A group with subsidiaries in three countries must post legally separate financial statements per subsidiary. The FI consultant creates a company code for the new German subsidiary, assigns the group chart of accounts, defines its fiscal year variant, and confirms the company code is self-contained for balance sheet reporting. Company code establishment opens the C_TS4FI outline because every later posting inherits these structural decisions.
+:::
 
 ## What you need to know
 
@@ -52,7 +52,15 @@ Company code global parameters collect essentials: local currency, language, add
 
 Global settings are defaults everywhere. Incomplete setup poisons later documents.
 
-Verification means reading the posted result back through a second view rather than remembering the transaction you entered. For the German subsidiary go-live, display the document or balance with a read-only Fiori app or report, then check the fields that grade the task: company code, document type, posting date in the correct period, amounts on the right accounts, and cleared status where clearing applies. Watch the knock-on effects too: a payment run that posts documents but leaves exceptions unexplained, a valuation run whose proposal was never transferred, or an asset acquisition capitalised in the wrong area all pass the initial entry while failing the accounting outcome. Record the document numbers, run identifiers, and displayed balances with dates in the ticket, because on a system based assessment the posted state inside the practice system is the only evidence that counts, and behaviour after your posting is what the grader inspects. Treat the German subsidiary go-live as a convergence problem rather than a single transaction: related master data, account determination, document types, and period settings must agree before postings land correctly, and when two views disagree the posted journal truth wins over configuration intentions. Build second-source checks matched to the object type. Company code setup proves itself through assigned chart of accounts and fiscal year variant displays. Document types prove themselves through number ranges and allowed account types. Payment runs prove themselves through proposal contents, exception lists, and cleared items. Asset postings prove themselves through asset master records, depreciation areas, and posted documents. When sources disagree, fix the source layer feeding the mistaken view rather than editing posted results by hand. Record outputs with timestamps, enrol a peer to reproduce your checks without your narration, and only then declare completion. That discipline converts lucky postings into defensible accounting, and under assessment time pressure it also stops the most expensive failure mode of all: moving to the next task while the previous one quietly posted to the wrong period, account, or company code. Keep correction paths in mind while you work, because reversal documents, reset clearings, and reposted corrections preserve audit history far better than silent edits, and graders in practice systems inspect document chains and run logs rather than final balances alone when judging whether a task was performed properly.
+### Resolve competing explanations from the record
+
+Compare the requested period calendar with the assigned fiscal year variant and inspect the posting error text. A mismatch in period derivation supports the variant explanation; an authorization denial with a correctly derived open period supports the role explanation. Confirm the company code assignment display before changing either. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
+
+
+:::predict A company code proposal fails its first posting. The setup display shows company code F210, local currency EUR, chart INT1, and fiscal year variant K4, while the ticket requests local calendar year periods and chart INT1. Which evidence should you compare first, and what finding would distinguish a wrong fiscal year variant from a posting authorization failure?
+
+Compare the requested period calendar with the assigned fiscal year variant and inspect the posting error text. A mismatch in period derivation supports the variant explanation; an authorization denial with a correctly derived open period supports the role explanation. Confirm the company code assignment display before changing either.
+:::
 
 ## How it works in practice
 
@@ -79,20 +87,20 @@ The IMG path creates the structural unit before any account or posting exists. C
 | Fiscal year variant | Periods and closing dates | Postings blocked at period ends |
 | Local currency | Document default currency | Silent currency errors |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **One company code per department.** Legal units fragment wrongly. Map codes to legal entities.
 - **Chart assigned after postings.** Accounts missing at first entry. Assign structurally first.
 - **Fiscal variant copied blindly.** Year ends mismatch local law. Verify variant against requirements.
 - **Incomplete global settings.** Defaults poison documents. Complete currency and address data.
 - **Skipping display verification.** Creation forms hide assignment losses. Read records back.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Establish company codes for legal entities.
 - Assign charts of accounts and fiscal year variants.
 - Maintain global company code parameters.
 - Verify structural records through displays.
+:::
 
 ## Summary
 

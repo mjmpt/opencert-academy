@@ -22,9 +22,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Year end approaches and finance expects doubtful receivables adjustments calculated from overdue ages, not guesses per customer. The consultant defines value adjustment keys with percentage rates per overdue period, assigns accounts, and prepares valuation runs. Value adjustment configuration is a distinct C_TS4FI topic because prudent receivables valuation is regulated reporting, not optional analytics.
+:::
+
+:::predict An item aged 74 days receives a higher valuation rate than expected. Which dates and customer settings establish whether the rate is correct?
+Verify the open item due date and clearing state, calculate age at the run key date, and inspect the assigned valuation key and account determination.
+:::
 
 ## What you need to know
 
@@ -80,20 +84,66 @@ Program SAPF107V anchors the feature identity examiners expect. Key maintenance 
 | Account determination | Expense and allowance accounts | Transfer postings fail or misstate |
 | Valuation area | Run parameters scope | Wrong ledger scope runs |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Opinion based reserves.** Auditors reject irreproducible guesses. Band percentages by policy.
 - **Keys assigned to secured customers.** Guaranteed receivables get adjusted. Scope assignments carefully.
 - **Missing account determination.** Transfers fail at posting. Maintain before first run.
 - **Flat rate for known insolvencies.** Specific losses need individual judgement. Know the boundary.
 - **Key changes mid-year casually.** Comparability breaks. Govern rate changes formally.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define valuation keys with age band percentages.
 - Assign keys to customer company code data.
 - Maintain adjustment account determination.
 - Distinguish flat-rate from individual adjustments.
+:::
+
+```oca-lab
+{
+  "id": "sapcts4fi-4-1-branch",
+  "type": "branch",
+  "title": "Reconcile an aging band",
+  "start": "review",
+  "nodes": {
+    "review": {
+      "prompt": "An item aged 74 days receives a higher valuation rate than expected. Which dates and customer settings establish whether the rate is correct?",
+      "choices": [
+        {
+          "label": "Check dates and age only.",
+          "verdict": "avoid",
+          "outcome": "The customer-specific valuation rule remains unchecked.",
+          "explain": "Dates establish age, but not the assigned rate."
+        },
+        {
+          "label": "Check item dates, clearing, valuation key, and applicable band.",
+          "verdict": "best",
+          "outcome": "The review identifies the key date and rule actually applied.",
+          "explain": "This separates a date error from a valid age-band result.",
+          "next": "resolve"
+        }
+      ]
+    },
+    "resolve": {
+      "prompt": "The approved rule applies 20 percent from day 61. The full eligible balance of 8,000 is 74 days old. What amount should the reviewer reconcile before considering prior adjustments?",
+      "choices": [
+        {
+          "label": "Reconcile 1,600 and document the rule, key date and eligible amount.",
+          "verdict": "best",
+          "outcome": "The calculated target matches the applicable band.",
+          "explain": "Multiplying 8,000 by 0.20 gives 1,600. Check prior entries before determining any additional posting."
+        },
+        {
+          "label": "Use 800 because the prior month applied a 10 percent rate.",
+          "verdict": "avoid",
+          "outcome": "The review carries forward an obsolete band.",
+          "explain": "The relevant age is 74 days at the current key date. The earlier rate does not govern this calculation."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 
