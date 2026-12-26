@@ -116,7 +116,7 @@ Iniciativa 3: clasificador de códigos de envío de transportistas
 - Opción: ajuste fino supervisado de Agent Platform (personalizar)
 - Motivo: alto volumen de solicitudes, salida JSON estricta, 1,200 mensajes históricos etiquetados disponibles
 - Integración: primero crear prototipo de prompt -> ejecutar SFT -> calificar con Exact Match -> desplegar endpoint
-- KPI: precisión Exact Match frente al prompt de línea base; costo y latencia de inferencia por cada 1,000 mensajes
+- KPI: precisión Exact Match frente al prompt de línea base; costo y latencia de inferencia por cada 1 000 mensajes
 ```
 
 :::predict Un piloto de transporte ahorra diez minutos por reserva, pero genera más facturas disputadas. ¿Qué medida debe determinar si se amplía?

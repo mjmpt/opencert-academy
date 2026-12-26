@@ -116,7 +116,7 @@ Iniciativa 3: classificador de códigos de remessa de transportadoras
 - Escolha: ajuste fino supervisionado no Agent Platform (personalizar)
 - Motivo: alto volume de solicitações, saída JSON rigorosa, 1,200 mensagens históricas rotuladas disponíveis
 - Integração: primeiro crie um protótipo do prompt -> execute SFT -> avalie com Exact Match -> implante o endpoint
-- KPIs: precisão de Exact Match em relação ao prompt de referência; custo de inferência e latência por 1,000 mensagens
+- KPIs: precisão de Exact Match em relação ao prompt de referência; custo de inferência e latência por 1.000 mensagens
 ```
 
 :::predict Um piloto de frete economiza dez minutos por reserva, mas gera mais faturas contestadas. Qual medida deve determinar a expansão?

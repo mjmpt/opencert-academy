@@ -113,7 +113,7 @@ Na revisão do orçamento, a empresa usa uma planilha para associar cada projeto
 ```text
 Planilha de seleção de modelos de logística (Gemini Enterprise Agent Platform)
 
-1. Extração de faturas em alto volume (10,000 PDFs/hora, saída JSON estrita)
+1. Extração de faturas em alto volume (10.000 PDFs/hora, saída JSON estrita)
    Critérios  : entrada PDF multimodal, menor custo por solicitação, estabilidade GA
    Escolha     : Gemini 3.1 Flash-Lite via MaaS (Standard ou Flex Pay-as-you-go)
    Ciclo de vida : trilha GA de 12 meses (lançado em 7 de maio de 2026; aposentado em 7 de maio de 2027 ou depois)

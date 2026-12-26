@@ -122,7 +122,7 @@ Plan de corrección de datos minoristas (Agent Platform)
 
 2. Corregir errores de clasificación regional (datos estructurados y etiquetados)
    * Estandarizar etiquetas de categoría entre regiones en un esquema (hasta 1 GB JSONL).
-   * Verificar <= 131,072 tokens por ejemplo y reservar una división de validación (máx. 5,000 filas).
+   * Verificar <= 131,072 tokens por ejemplo y reservar una división de validación (máx. 5 000 filas).
    * Ejecutar ajuste fino supervisado en un endpoint multirregional us o eu con thinking configurado en low.
 
 3. Comprobación de gobernanza
