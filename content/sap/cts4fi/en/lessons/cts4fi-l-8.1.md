@@ -118,14 +118,14 @@ Area listings prove valuation purposes separated by two character keys in the ch
       "choices": [
         {
           "label": "Compare each area’s key, useful life, and calculated value in the asset master.",
-          "outcome": "area",
+          "outcome": "The source of the valuation difference becomes visible.",
           "verdict": "best",
           "explain": "The area-specific settings explain whether the difference follows policy.",
           "next": "area"
         },
         {
           "label": "Change the tax value until it equals the book value.",
-          "outcome": "area",
+          "outcome": "The adjustment may hide a valid tax difference.",
           "verdict": "avoid",
           "explain": "Equal amounts can erase an intentional valuation difference and do not diagnose the setup."
         }
@@ -136,13 +136,13 @@ Area listings prove valuation purposes separated by two character keys in the ch
       "choices": [
         {
           "label": "Copy the book key and life into the tax area without checking policy.",
-          "outcome": "done",
+          "outcome": "The tax area inherits an unverified book assumption.",
           "verdict": "avoid",
           "explain": "Copying settings assumes both valuation purposes share policy and may create a false match."
         },
         {
           "label": "Enter the approved tax useful life, then recalculate and compare the area values.",
-          "outcome": "done",
+          "outcome": "The tax calculation now uses the approved life.",
           "verdict": "best",
           "explain": "The approved life supplies the missing input; the recalculation tests its effect."
         }

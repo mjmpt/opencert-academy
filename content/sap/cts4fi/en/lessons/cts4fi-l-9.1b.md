@@ -120,13 +120,13 @@ Checklist sequencing completes dependent activities before locks eliminate corre
       "choices": [
         {
           "label": "Lock the period so the proposal cannot change.",
-          "outcome": "post",
+          "outcome": "The period closes with transfer status unresolved.",
           "verdict": "avoid",
           "explain": "Locking does not transfer a proposal and can obstruct close corrections."
         },
         {
           "label": "Inspect proposal status and its posting result for a generated FI document.",
-          "outcome": "post",
+          "outcome": "The review distinguishes a proposal from a posted entry.",
           "verdict": "best",
           "explain": "Proposal existence does not prove transfer; status and document evidence show the next gap.",
           "next": "post"
@@ -138,13 +138,13 @@ Checklist sequencing completes dependent activities before locks eliminate corre
       "choices": [
         {
           "label": "Manually change the reconciliation account balance.",
-          "outcome": "done",
+          "outcome": "The ledger balance may diverge from its supporting entries.",
           "verdict": "avoid",
           "explain": "Direct balance alteration bypasses the valuation document trail."
         },
         {
           "label": "Complete the approved transfer step, then reconcile the posted result before locking.",
-          "outcome": "done",
+          "outcome": "The team has a reconciled posting before the lock.",
           "verdict": "best",
           "explain": "The transfer creates ledger evidence; reconciliation validates it before the lock."
         }

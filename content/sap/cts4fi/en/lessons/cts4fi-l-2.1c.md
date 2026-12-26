@@ -114,14 +114,14 @@ The travel team also reports that a reference field is missing from its entry sc
       "choices": [
         {
           "label": "Compare ZI allowed account types with the approved process design, then determine whether this transaction belongs under another type.",
-          "outcome": "verified",
+          "outcome": "The team identifies which account types ZI accepts.",
           "verdict": "best",
           "explain": "The error identifies a header type restriction. A posting key change cannot make an asset account an allowed type.",
           "next": "second"
         },
         {
           "label": "Replace the posting key with a different G/L key and retry.",
-          "outcome": "unsafe",
+          "outcome": "The asset posting still faces the document type restriction.",
           "verdict": "avoid",
           "explain": "Replace the posting key with a different G/L key and retry. The error identifies a header type restriction. A posting key change cannot make an asset account an allowed type."
         }
@@ -132,13 +132,13 @@ The travel team also reports that a reference field is missing from its entry sc
       "choices": [
         {
           "label": "Record the error, ZI restriction, approved asset process type, and a controlled test using that type.",
-          "outcome": "complete",
+          "outcome": "The approved asset process has a reviewable test result.",
           "verdict": "best",
           "explain": "That removes a useful guardrail and broadens the type beyond its stated business purpose."
         },
         {
           "label": "Enable every account type on ZI so all posters can proceed.",
-          "outcome": "unsafe",
+          "outcome": "Unrelated transactions can now use ZI.",
           "verdict": "avoid",
           "explain": "That removes a useful guardrail and broadens the type beyond its stated business purpose. Enable every account type on ZI so all posters can proceed."
         }

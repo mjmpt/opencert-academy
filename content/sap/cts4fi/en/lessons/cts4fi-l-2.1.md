@@ -115,14 +115,14 @@ In the sandbox, the team enters a small test using ZT and displays the saved hea
       "choices": [
         {
           "label": "Display the saved document header and compare type, company code, and fiscal year with ZV and the interval assignment for that company code.",
-          "outcome": "verified",
+          "outcome": "The saved document is tied to its actual interval.",
           "verdict": "best",
           "explain": "A number prefix alone cannot prove which type was used. Establish header identity and interval assignment before changing configuration.",
           "next": "second"
         },
         {
           "label": "Change the number range until the next test number begins with 19.",
-          "outcome": "unsafe",
+          "outcome": "Future postings may now use an unintended range.",
           "verdict": "avoid",
           "explain": "Change the number range until the next test number begins with 19. A number prefix alone cannot prove which type was used. Establish header identity and interval assignment before changing configuration."
         }
@@ -133,13 +133,13 @@ In the sandbox, the team enters a small test using ZT and displays the saved hea
       "choices": [
         {
           "label": "Inspect the ZV interval assignment for that company code and the interval status, then test in the approved environment.",
-          "outcome": "complete",
+          "outcome": "The controlled test checks the assigned interval.",
           "verdict": "best",
           "explain": "Posted document identity must remain auditable. Manual reuse does not correct interval configuration."
         },
         {
           "label": "Delete the test document and reuse its number manually.",
-          "outcome": "unsafe",
+          "outcome": "Manual reuse puts document numbering at risk.",
           "verdict": "avoid",
           "explain": "Posted document identity must remain auditable. Manual reuse does not correct interval configuration. Delete the test document and reuse its number manually."
         }
