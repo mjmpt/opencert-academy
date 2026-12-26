@@ -1,13 +1,39 @@
 ---
 id: dbx-l-2.5
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-2.5
 lang: pt-br
-title: "Identificar documentos de origem que fornecem conhecimento necessário e qualidade"
-summary: "A seleção de fontes começa das perguntas exigidas, e não dos arquivos disponíveis. Autoridade, atualidade e completude são testes separados de admissão. Fontes contraditórias devem ser resolvidas antes da ingestão, e não pelo modelo. O registro de fontes registra donos, datas, cobertura e motivos de exclusão. Lacunas de cobertura encontradas na seleção são lacunas baratas."
+title: Identificar documentos de origem que fornecem conhecimento necessário e qualidade
+summary: A seleção de fontes começa das perguntas exigidas, e não dos arquivos disponíveis. Autoridade, atualidade e completude são testes separados
+  de admissão. Fontes contraditórias devem ser resolvidas antes da ingestão, e não pelo modelo. O registro de fontes registra donos, datas, cobertura
+  e motivos de exclusão. Lacunas de cobertura encontradas na seleção são lacunas baratas.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+  title: Build an unstructured data pipeline for RAG (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - unstructured data pipeline for RAG
+- url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+  title: RAG on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - retrieval-augmented generation
+  - Delta Lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um projeto de assistente de suporte começa ingerindo cada documento de um disco compartilhado. Ele recupera posts de blog, notas antigas de versão e arquivos pessoais de trabalho junto com manuais atuais, e respostas misturam afirmações promocionais com política normativa. O patrocinador pergunta quais documentos a aplicação realmente precisa. O engenheiro deve definir critérios de seleção de fontes com base nas perguntas que o assistente deve responder e no padrão de qualidade que cada documento deve atingir.
+:::
 
 ## O que você precisa saber
 
@@ -42,7 +68,9 @@ def admit(doc, needed_topic):
     return doc["covers"] == needed_topic and doc["current"] and doc["owner"] != "unknown"
 ```
 
-O post de blog passa em atualidade, mas seu dono não pode fazer afirmações normativas de política, então o teste de autoridade o rejeita para pergunta de política mesmo com o tema correspondente. As notas antigas falham em atualidade e propriedade juntas. Apenas o manual atual de políticas passa nos três testes para o tema de devoluções. Estenda o registro com motivos de exclusão e a revisão de desenho vira uma conversa curta. Note que nenhum código de pipeline aparece nesta lição, porque seleção de fontes é uma disciplina de decisão que precede ferramentas. Opções de exame que pulam para mecânica de ingestão diante de pergunta sobre quais documentos pertencem pularam a etapa avaliada. Meça a recuperação antes de ajustar a geração. Um pequeno conjunto rotulado de perguntas com trechos de origem conhecidos permite dizer se uma mudança ajudou a encontrar ou apenas mudou a redação de uma resposta errada. Fixe as perguntas de avaliação enquanto você experimenta, ou cada comparação vira uma discussão sobre qual teste era mais difícil. Quando uma métrica se move, verifique visualmente algumas recuperações individuais, porque agregados podem esconder uma falha sistemática em um tipo de documento. A disciplina de atualidade merece um calendário, além de um pipeline. Fontes mudam em ritmos diferentes, e um corpus atualizado em bloco ensina operadores a ignorar a desatualização até os usuários perceberem. Escale verificações pela volatilidade da fonte, registre as últimas datas verificadas no registro de fontes e alerte quando uma fonte volátil passar de sua janela esperada de atualização. Fluxos de exclusão e correção precisam do mesmo ensaio que fluxos de ingestão, porque remover evidência com segurança é mais difícil do que adicioná-la. Uma equipe que ensaia retirada de documentos trimestralmente executará um takedown com calma. Uma equipe que nunca testou improvisará durante o incidente que mais importa. A revisão de cobertura melhora quando o conjunto de perguntas é escrito por público, e não apenas por tema. Equipe, clientes e auditores fazem perguntas com redação diferente sobre a mesma política, e uma fonte que satisfaz a redação de especialista ainda pode perder a redação de cliente que a recuperação deve combinar. Listar temas exigidos por público expõe lacunas e recusas deliberadas, como temas sobre os quais apenas a equipe pode perguntar. O registro de fontes mostra então qual documento cobre qual pergunta de qual público, tornando concretos os debates de admissão. Enunciados de exame costumam codificar o público em uma cláusula, como respostas voltadas ao cliente, e a decisão correta de fonte decorre de combinar autoridade e profundidade com esse público, e não apenas com o rótulo do tema.
+O post de blog passa em atualidade, mas seu dono não pode fazer afirmações normativas de política, então o teste de autoridade o rejeita para pergunta de política mesmo com o tema correspondente. As notas antigas falham em atualidade e propriedade juntas. Apenas o manual atual de políticas passa nos três testes para o tema de devoluções. Estenda o registro com motivos de exclusão e a revisão de desenho vira uma conversa curta. Note que nenhum código de pipeline aparece nesta lição, porque seleção de fontes é uma disciplina de decisão que precede ferramentas. Opções de exame que pulam para mecânica de ingestão diante de pergunta sobre quais documentos pertencem pularam a etapa avaliada.
+
+A revisão de cobertura melhora quando o conjunto de perguntas é escrito por público, e não apenas por tema. Equipe, clientes e auditores fazem perguntas com redação diferente sobre a mesma política, e uma fonte que satisfaz a redação de especialista ainda pode perder a redação de cliente que a recuperação deve combinar. Listar temas exigidos por público expõe lacunas e recusas deliberadas, como temas sobre os quais apenas a equipe pode perguntar. O registro de fontes mostra então qual documento cobre qual pergunta de qual público, tornando concretos os debates de admissão. Enunciados de exame costumam codificar o público em uma cláusula, como respostas voltadas ao cliente, e a decisão correta de fonte decorre de combinar autoridade e profundidade com esse público, e não apenas com o rótulo do tema.
 
 ### Comparação
 
@@ -55,20 +83,26 @@ O post de blog passa em atualidade, mas seu dono não pode fazer afirmações no
 
 Um documento que falha em qualquer teste único é excluído, por mais conveniente que sua localização no compartilhamento seja.
 
-## Armadilhas comuns
+Duas páginas de política discordam sobre o prazo de devolução. Uma delas é um rascunho que aparece em posição alta porque repete o nome do produto. Peça ao responsável pela política que confirme a revisão em vigor e o mercado aplicável. Acrescente uma pergunta de teste para cada mercado e verifique se as evidências recuperadas vêm da versão aprovada para aquele cliente.
 
+:::predict Um corpus em unidade compartilhada inclui manuais atuais, publicações promocionais em blogs, notas antigas de versão e rascunhos pessoais. O assistente responde a uma pergunta sobre política com uma alegação promocional. O que a admissão da fonte deve verificar?
+Admite documentos somente quando o responsável tem autoridade sobre a alegação, o conteúdo é atual e completo o bastante para o público, e os tópicos obrigatórios têm cobertura. Exclua rascunhos pessoais e materiais substituídos; registre lacunas de cobertura em vez de preenchê-las com fontes fracas.
+:::
+
+:::warning Armadilhas comuns
 - Ingerir todo o compartilhamento porque o acesso foi fácil e depois depurar respostas construídas sobre fontes lixo.
 - Admitir um documento por correspondência de tema ignorando falhas de autoridade e atualidade.
 - Deixar documentos contraditórios entrarem ambos e forçar o modelo a reconciliá-los.
 - Pular a verificação de cobertura, para temas exigidos ficarem sem fonte e o assistente inventar respostas.
 - Não manter registro de fontes, o que torna decisões de admissão inauditáveis depois.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Derive critérios de admissão das perguntas que o assistente deve responder.
 - Teste autoridade, atualidade e completude de cada documento candidato.
 - Colapse duplicadas e resolva contradições antes da ingestão.
 - Prove cobertura por tema exigido e nomeie temas deliberados de recusa.
+:::
 
 ## Resumo
 

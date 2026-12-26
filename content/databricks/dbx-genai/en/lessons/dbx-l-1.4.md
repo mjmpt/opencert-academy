@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Product management approves a support assistant with this goal: reduce repeat questions about product manuals by answering from current documents, show the source for every answer, and refuse to guess when no source covers the question. The engineer must turn that paragraph into a design description listing the inputs the pipeline needs, the outputs it must produce, and the conditions under which it must abstain. Without that description, vendors and model choices cannot be evaluated fairly.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,7 @@ The example turns the sponsor paragraph into three explicit lists in code commen
 # - evidence conflicts and no source is authoritative
 ```
 
-Compare this artefact with a model shortlist. The shortlist cannot be judged until the inputs and outputs are fixed, because a model that writes beautiful prose may still fail the citation and refusal requirements. The design description also gives the evaluation team its labelled set structure: covered questions, uncovered questions that must be refused, and questions whose evidence has changed recently. In the exam, stems phrase goals in business language and then offer options at different levels of abstraction. The option that restates the goal as inputs, outputs, and refusal conditions is the one this objective rewards. A design note that separates the user request, the evidence the answer may use, and the action the system may take prevents most later confusion. Write those three lists before choosing any model or tool. If a requirement cannot be placed in one list, the design still has a hidden step that will surface during testing as a vague prompt or an uncontrolled tool call. Exam stems reward the candidate who names the missing input or output first, because the correct component choice usually follows from that naming step. When requirements are still fluid, freeze a small acceptance sample before optimising anything. Pick representative requests and awkward requests, record the desired behaviour for each in plain words, and keep that sample fixed while designs change. Acceptance samples prevent a common drift where each new demo redefines success around whatever the current prototype happens to produce. They also give sponsors a concrete artefact to approve, which is faster and more honest than debating adjectives such as helpful or smart. In later evaluation the same sample grows into a labelled set without changing its purpose, so early acceptance work is never wasted effort.
+Compare this artefact with a model shortlist. The shortlist cannot be judged until the inputs and outputs are fixed, because a model that writes beautiful prose may still fail the citation and refusal requirements. The design description also gives the evaluation team its labelled set structure: covered questions, uncovered questions that must be refused, and questions whose evidence has changed recently. In the exam, stems phrase goals in business language and then offer options at different levels of abstraction. The option that restates the goal as inputs, outputs, and refusal conditions is the one this objective rewards.
 
 ### Comparison
 
@@ -74,20 +74,26 @@ Compare this artefact with a model shortlist. The shortlist cannot be judged unt
 
 A goal statement that produces no refusal list is incomplete, because the system will otherwise answer questions it should decline.
 
-## Common pitfalls
+A store manager wants an assistant to explain why an order missed its promised delivery date. The order number alone is insufficient input. The system needs the promise shown at checkout, the shipment events available to the customer, and the time zone used for each event. Define the output as the promised date, actual status, a supported explanation and a reference to the relevant event. Test with an order that has no carrier scan. The response should identify the missing scan and leave the reason unresolved. Recording a fictional carrier delay would make a complete-looking response less useful to the support agent.
 
+:::predict The support goal requires answers from current manuals, a source for every answer, and refusal when no passage supports a claim. A prototype returns a fluent answer without a citation for an uncovered question. What design requirement was not enforced?
+Specify current, entitled knowledge as an input; require citation identifiers in the output; and define abstention conditions and a refusal response. Test both a covered question and an uncovered one. Fluency does not establish evidence or satisfy the refusal requirement.
+:::
+
+:::warning Common pitfalls
 - Jumping to a model shortlist before inputs, outputs, and refusals are written down.
 - Treating the corpus as prompt text instead of as governed knowledge input.
 - Forgetting the abstention case, so uncovered questions receive invented answers.
 - Stating outputs without consumers or checks, which makes acceptance impossible to judge.
 - Mixing control thresholds into the knowledge base instead of keeping them as design settings.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Translate a business goal paragraph into input, output, and refusal lists.
 - Attach a consumer and an acceptance check to every required output.
 - Separate runtime input, governed knowledge, and control data in the description.
 - Recognise the design description as the artefact to produce before tool selection.
+:::
 
 ## Summary
 

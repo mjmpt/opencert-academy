@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The RAG artefact is logged and tested in an experiment. Production teams now need a governed, named version they can deploy, permission, and roll back without hunting through notebook runs. The engineer must register the model to Unity Catalog through MLflow, with catalog and schema discipline, aliases or versions the deployment process can target, and permissions reviewers can audit.
+:::
 
 ## What you need to know
 
@@ -63,7 +63,9 @@ with mlflow.start_run():
     )
 ```
 
-The registration call binds three decisions at once: the governed three part name, the signature clients target, and the input example deployment tests replay. ChainModel stands for the pyfunc class from the earlier lesson. After registration, deployment processes target versions and aliases of main.rag.manuals_chain rather than run artefacts. Reviewers check catalog placement, privileges, and lineage links beside the call. In the exam, when a stem asks how a tested notebook model becomes the production model, walk this sequence: log with signature and examples, register into Unity Catalog under a governed name, deploy a version through an alias, and keep lineage to the producing run. Test components in isolation before you test the assembled application. Call the retriever with a fixed query and inspect the passages. Call the model endpoint with a fixed prompt and inspect the raw response. Then run the chain. This order turns a vague complaint about answer quality into a located fault in one layer, and it is the order the exam expects when a stem describes a correct retrieval result followed by a malformed final answer. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Alias governance needs the same care as model placement. Production aliases should move only through the pipeline gates from evaluation, with the moving identity and reason recorded, because an alias is effectively a production pointer anyone with rights can swing. Review alias history during incidents to reconstruct which version served which traffic window. Teams that move aliases casually lose the ability to answer basic responsibility questions after an incident. The exam encodes alias chaos as version confusion during rollback. Keep alias movement narrow, logged, and reversible, and the registered model becomes the stable deployment unit registration promised in the first place.
+The registration call binds three decisions at once: the governed three part name, the signature clients target, and the input example deployment tests replay. ChainModel stands for the pyfunc class from the earlier lesson. After registration, deployment processes target versions and aliases of main.rag.manuals_chain rather than run artefacts. Reviewers check catalog placement, privileges, and lineage links beside the call. In the exam, when a stem asks how a tested notebook model becomes the production model, walk this sequence: log with signature and examples, register into Unity Catalog under a governed name, deploy a version through an alias, and keep lineage to the producing run.
+
+Alias governance needs the same care as model placement. Production aliases should move only through the pipeline gates from evaluation, with the moving identity and reason recorded, because an alias is effectively a production pointer anyone with rights can swing. Review alias history during incidents to reconstruct which version served which traffic window. Teams that move aliases casually lose the ability to answer basic responsibility questions after an incident. The exam encodes alias chaos as version confusion during rollback. Keep alias movement narrow, logged, and reversible, and the registered model becomes the stable deployment unit registration promised in the first place.
 
 ### Comparison
 
@@ -76,20 +78,26 @@ The registration call binds three decisions at once: the governed three part nam
 
 Registration turns an experiment artefact into a governed, deployable, rollback ready model identity.
 
-## Common pitfalls
+A release ticket names a model version but omits the catalog and schema. Two environments contain models with the same short name and version number. Start from the approved run and record the full registered name, version and source artifact. Load that specific version under the intended deployment identity and compare the result for a known input with the validation record. If the team uses an alias for promotion, capture its resolved version before and after the change. This lets another operator determine whether an unexpected answer came from a different registered artifact or from a change outside the model.
 
+:::predict A tested RAG model exists only in an experiment run, while production needs a governed name, version, permissions, and rollback. What registration step is missing?
+Register the tested MLflow model to Unity Catalog, review ownership and access, and deploy a specific registered version. Preserve run and evaluation evidence and keep a prior version available for controlled rollback.
+:::
+
+:::warning Common pitfalls
 - Deploying experiment run artefacts directly instead of registered governed versions.
 - Rebuilding per environment instead of promoting versions through aliases.
 - Registering into personal schemas with no privilege or ownership discipline.
 - Editing versions in place and destroying evaluation evidence chains.
 - Registering without lineage to run, data, and evaluation records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Register logged artefacts into Unity Catalog under governed three part names.
 - Deploy immutable versions through environment aliases for promotion and rollback.
 - Apply catalog privileges and ownership to the registered model.
 - Preserve lineage from registration back to run, data, and evaluation.
+:::
 
 ## Summary
 

@@ -1,13 +1,40 @@
 ---
 id: dbx-l-4.8b
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.8
 lang: pt-br
-title: "Tipos de índice AI Search e sincronização em profundidade"
-summary: "Delta Sync computado pela plataforma serve a texto governado que muda ao longo do tempo. Vetores autogerenciados deslocam propriedade de embedding para o pipeline da equipe. Acesso direto torna o chamador responsável pela manutenção do índice. Alinhamento de espaço vetorial entre consultas e vetores guardados é obrigatório. Falhas de atualidade decorrem de deveres não donos de sincronização e exclusão."
+title: Tipos de índice AI Search e sincronização em profundidade
+summary: Delta Sync computado pela plataforma serve a texto governado que muda ao longo do tempo. Vetores autogerenciados deslocam propriedade
+  de embedding para o pipeline da equipe. Acesso direto torna o chamador responsável pela manutenção do índice. Alinhamento de espaço vetorial
+  entre consultas e vetores guardados é obrigatório. Falhas de atualidade decorrem de deveres não donos de sincronização e exclusão.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-search/ai-search
+  title: Databricks AI Search (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Databricks AI Search
+  - Delta Sync Index
+- url: https://docs.databricks.com/aws/en/ai-search/create-ai-search
+  title: Create AI Search endpoints and indexes (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Create AI Search endpoints and indexes
+  - Delta Sync Index
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Três índices servem três corpora. Manuais internos mudam diariamente e devem permanecer frescos automaticamente. Um catálogo parceiro chega como vetores pré-computados todas as noites. Um protótipo de laboratório precisa de upserts manuais enquanto experimentos executam. A equipe deve escolher padrões de índice e sincronização por corpus, em vez de forçar um padrão em toda parte, e declarar o dever de atualização que cada padrão cria.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +66,9 @@ PATTERNS = {
 }
 ```
 
-Atribua cada corpus do cenário a uma linha. Manuais são texto governado mudando diariamente, então Delta Sync computado pela plataforma serve e deveres de sincronização ficam com o pipeline da plataforma. O catálogo parceiro chega pré-computado, então vetores autogerenciados servem e a equipe é dona da proveniência de embedding. O protótipo de laboratório vive fora de tabelas governadas, então acesso direto serve honestamente a seus deveres exploratórios, risco de exclusão perdida incluído. Forçar um padrão nos três corpora atribuiria propriedade erroneamente em algum lugar. Questões de exame apresentam exatamente corpora mistos assim e recompensam raciocínio de propriedade por corpus. Declare quem computa vetores, quem sincroniza e quem exclui, para cada índice separadamente. A promoção entre ambientes deve mover um artefato registrado, e não uma cópia reconstruída. Registre uma vez, avalie a versão registrada e promova essa mesma versão mantendo prompt e índice com que ela foi avaliada. Uma reconstrução durante a promoção pode mudar silenciosamente uma dependência e invalidar a avaliação que justificou o lançamento. Se um enunciado oferece escolha entre reconstruir e promover, promover é a resposta disciplinada neste domínio. Revisões de implantação devem ensaiar as operações tediosas antes do lançamento empolgante. Teste rollback da versão do modelo, do alias de prompt e do vínculo de índice separadamente e depois teste reverter o conjunto coerente junto. Confirme que registros da versão anterior permanecem consultáveis após rollback, porque análise de incidentes precisa dos dois lados do limite. Verifique que permissões ainda negam usuários restritos no caminho revertido, pois concessões emergenciais de acesso feitas durante o lançamento têm hábito de virar permanentes. Uma equipe que ensaiou esses movimentos restaura o serviço em minutos. Uma equipe que os ensaia pela primeira vez durante um incidente visível a executivos os aprenderá a preço cheio. Exercícios de exclusão merecem prática agendada para cada padrão de sincronização. Remova um documento de teste da origem, execute os deveres do padrão para aquela classe de índice e consulte até o conteúdo estar provadamente ausente, registrando quanto cada padrão levou para convergir. Padrões automáticos de sincronização devem convergir por seus pipelines, enquanto padrões de acesso direto convergem apenas quando o código de exclusão do chamador executa corretamente. O exercício expõe erros de exclusão perdida e surpresas de réplica obsoleta enquanto o documento é sintético. Prontidão para takedown legal do domínio cinco depende de este exercício ser tedioso. Enunciados de exame sobre conteúdo retirado ainda recuperado perguntam se deveres de exclusão foram alguma vez ensaiados para o padrão escolhido.
+Atribua cada corpus do cenário a uma linha. Manuais são texto governado mudando diariamente, então Delta Sync computado pela plataforma serve e deveres de sincronização ficam com o pipeline da plataforma. O catálogo parceiro chega pré-computado, então vetores autogerenciados servem e a equipe é dona da proveniência de embedding. O protótipo de laboratório vive fora de tabelas governadas, então acesso direto serve honestamente a seus deveres exploratórios, risco de exclusão perdida incluído. Forçar um padrão nos três corpora atribuiria propriedade erroneamente em algum lugar. Questões de exame apresentam exatamente corpora mistos assim e recompensam raciocínio de propriedade por corpus. Declare quem computa vetores, quem sincroniza e quem exclui, para cada índice separadamente.
+
+Exercícios de exclusão merecem prática agendada para cada padrão de sincronização. Remova um documento de teste da origem, execute os deveres do padrão para aquela classe de índice e consulte até o conteúdo estar provadamente ausente, registrando quanto cada padrão levou para convergir. Padrões automáticos de sincronização devem convergir por seus pipelines, enquanto padrões de acesso direto convergem apenas quando o código de exclusão do chamador executa corretamente. O exercício expõe erros de exclusão perdida e surpresas de réplica obsoleta enquanto o documento é sintético. Prontidão para takedown legal do domínio cinco depende de este exercício ser tedioso. Enunciados de exame sobre conteúdo retirado ainda recuperado perguntam se deveres de exclusão foram alguma vez ensaiados para o padrão escolhido.
 
 ### Comparação
 
@@ -51,20 +80,26 @@ Atribua cada corpus do cenário a uma linha. Manuais são texto governado mudand
 
 Garantias de atualidade seguem propriedade. Padrões automáticos de sincronização e padrões manuais falham de modos diferentes.
 
-## Armadilhas comuns
+Uma correção na fonte altera a data de uma política de maio para junho. Registre a hora do commit da fonte e verifique qual processo de atualização deve tornar a mudança pesquisável. Em um índice sincronizado, inspecione a última sincronização bem-sucedida e sua cobertura. Em um índice gerenciado diretamente, inspecione o resultado da gravação desse documento pela aplicação. Consulte a chave corrigida e um trecho distinto que não mudou. O primeiro teste verifica a propagação; o segundo confirma que a atualização não afetou um registro vizinho.
 
+:::predict Os manuais mudam diariamente, um catálogo de parceiro chega com vetores pré-calculados toda noite e um laboratório precisa de upserts manuais. Os três índices devem usar o mesmo padrão de sincronização?
+Não. Combine o tipo de índice e a sincronização com a origem e as necessidades de atualização: Delta Sync controlado para manuais baseados em tabela, o padrão de acesso direto compatível para vetores pré-calculados e upserts deliberados para experimentos. Verifique a prontidão e as atualizações.
+:::
+
+:::warning Armadilhas comuns
 - Forçar um padrão de índice em corpora com realidades diferentes de propriedade vetorial.
 - Computar vetores de consulta com um modelo diferente dos vetores autogerenciados guardados.
 - Presumir que índices de acesso direto permanecem frescos sem exclusões mantidas pelo chamador.
 - Escolher embeddings da plataforma para um corpus cujos vetores especializados já existem.
 - Ignorar contratos híbridos e full text quando identificadores exatos devem corresponder lexicalmente.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Atribua a cada corpus um padrão de sincronização por propriedade vetorial e dever de atualização.
 - Mantenha embedding do lado de consulta alinhado à proveniência de vetores guardados.
 - Nomeie riscos de exclusão perdida e upsert duplicado para padrões de acesso direto.
 - Combine contratos full text, vetorial ou híbrido com as necessidades de consulta declaradas.
+:::
 
 ## Resumo
 

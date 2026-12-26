@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Counsel and safety reviewers flag a widely used internal wiki. Many pages contain outdated instructions, offensive examples quoted for historical reasons, and personal data pasted into articles. Deleting the whole wiki would gut the assistant, while ingesting it unchanged keeps shipping harm. The engineer must recommend mitigations per problem class that keep the useful knowledge and remove or replace the problematic text.
+:::
 
 ## What you need to know
 
@@ -56,7 +56,9 @@ MITIGATIONS = [
 ]
 ```
 
-Notice that only the last row deletes knowledge, because only there is the knowledge inseparable from harm. The first three rows preserve topics users need while changing the text carriers. That proportionality is the recommendation skill. Present the table to counsel and content owners with counts per class from the preparation audit, and each mitigation becomes approvable staffing rather than argument. In the exam, read the problem class clause carefully, choose its matched alternative, name the owner and pipeline stage, and reserve exclusion for sources whose value cannot be separated from the problem. Blanket answers in either direction, keep everything or delete everything, are the planted traps. Ownership closes most governance gaps. Name the person or team that approves a new data source, reviews a guardrail change, and can halt an endpoint that misbehaves. Technical controls without an owner decay as soon as the first urgent request bypasses them. In exam scenarios, phrases such as nobody reviewed the source or the team disabled the check to meet a deadline point at an ownership fault, and the fix is a named approver plus the technical control. Governance reviews work best on evidence samples rather than policy summaries. Bring a handful of real prompts, retrieved passages, outputs, and log lines into the room, with secrets handled under the masking rules being reviewed, and walk each artefact across its boundaries. Abstract policy debates dissolve when the group can see a codename in a trace field or a stale footer inside a cited passage. Sample selection should include the newest sources and the oldest ones, because governance failures cluster at both ends of that range. Record decisions per sample with owners, so the review produces changes to registers, filters, and guardrails instead of minutes nobody acts on later. Mitigation sampling should include retrieval probes aimed at each problem class after treatment. Query for the retired instruction topic, the rewritten example topic, and the redacted identifier pattern, then inspect what the assistant returns and cites. Probes prove mitigations changed behaviour rather than merely editing source files nobody indexed. Record probe results per class beside mitigation counts, so residual risk acceptance rests on observed outputs. Exam stems sometimes describe cleaned sources whose indexes still serve old chunks, which is a sync failure wearing a mitigation costume. Verify through the retrieval path users actually exercise, because source cleanliness that never reaches the index protects nothing in production answers.
+Notice that only the last row deletes knowledge, because only there is the knowledge inseparable from harm. The first three rows preserve topics users need while changing the text carriers. That proportionality is the recommendation skill. Present the table to counsel and content owners with counts per class from the preparation audit, and each mitigation becomes approvable staffing rather than argument. In the exam, read the problem class clause carefully, choose its matched alternative, name the owner and pipeline stage, and reserve exclusion for sources whose value cannot be separated from the problem. Blanket answers in either direction, keep everything or delete everything, are the planted traps.
+
+Mitigation sampling should include retrieval probes aimed at each problem class after treatment. Query for the retired instruction topic, the rewritten example topic, and the redacted identifier pattern, then inspect what the assistant returns and cites. Probes prove mitigations changed behaviour rather than merely editing source files nobody indexed. Record probe results per class beside mitigation counts, so residual risk acceptance rests on observed outputs. Exam stems sometimes describe cleaned sources whose indexes still serve old chunks, which is a sync failure wearing a mitigation costume. Verify through the retrieval path users actually exercise, because source cleanliness that never reaches the index protects nothing in production answers.
 
 ### Comparison
 
@@ -69,20 +71,26 @@ Notice that only the last row deletes knowledge, because only there is the knowl
 
 Mitigation follows problem class. Replacement preserves coverage, exclusion is reserved for unsalvageable sources.
 
-## Common pitfalls
+A useful support article includes a real customer’s name and account number in its worked example. Replace the example with an approved fictional record and retain the operational steps. Review the revised passage in isolation and in retrieved context. Check whether the title, surrounding text or metadata still identifies the customer before publishing the replacement. Verify that search results link to the revised copy.
 
+:::predict An internal wiki contains current procedures, outdated instructions, offensive historical examples, and personal data. Deleting the entire wiki would remove needed evidence. How should the team prepare the corpus?
+Review and curate at page or passage level: remove or redact personal data, exclude or clearly separate superseded instructions, and retain only approved historical context with safe handling. Record decisions and owners. Do not treat ingestion as permission to expose every wiki passage.
+:::
+
+:::warning Common pitfalls
 - Deleting an entire valuable source because some pages contain problematic text.
 - Ingesting flagged text unchanged and asking prompts to handle it at answer time.
 - Applying redaction to outdated instructions instead of replacing them with current text.
 - Rescuing elaborate mitigations for sources whose content is mostly harmful.
 - Mitigating silently with no audit counts, owners, or residual risk acceptance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify problematic text by currency, content, privacy, or salvageability.
 - Replace outdated, offensive, or sensitive text while preserving needed knowledge.
 - Apply mitigations in preparation with logged counts and named owners.
 - Exclude unsalvageable sources openly and carry the coverage gap as a refusal.
+:::
 
 ## Summary
 

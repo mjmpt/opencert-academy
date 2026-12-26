@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A platform team reviews three requests. Support wants a chatbot that answers from a set of manuals and cites sources. Operations wants a coordinator that routes questions to a data agent, a document agent, and a search tool, then combines their results. Finance wants structured fields pulled from thousands of supplier PDFs with a defined schema. The team must decide which Agent Bricks builder fits each request and which request should not use a low code builder at all.
+:::
 
 ## What you need to know
 
@@ -58,7 +58,9 @@ def choose_builder(output_shape, needs_coordination, needs_schema):
     return "custom code agent"
 ```
 
-Run the three scenario requests through the function mentally. Finance needs a schema, so extraction wins even though chat would feel familiar. Operations needs coordination across specialists, so the supervisor pattern wins even though each specialist might itself be a Knowledge Assistant or a data agent. Support needs a cited chat answer over manuals, so Knowledge Assistant fits. The fallback matters too: an unbounded request returns custom code, which reminds you that builders are for bounded problems. In the exam, work the three questions in order and let the first yes decide, because schema and coordination needs are stronger signals than a chat interface. Version the design artefact you just produced, whether it is a prompt, a chain definition, or a tool list, and keep the test inputs beside it. Generative AI behaviour changes when any one of those pieces changes, so a result without its inputs cannot be reproduced or compared. Teams that store the prompt, the model choice, and the evaluation examples together can explain a regression in minutes. Teams that keep only screenshots of good answers usually rebuild the same test from memory during the next incident. When requirements are still fluid, freeze a small acceptance sample before optimising anything. Pick representative requests and awkward requests, record the desired behaviour for each in plain words, and keep that sample fixed while designs change. Acceptance samples prevent a common drift where each new demo redefines success around whatever the current prototype happens to produce. They also give sponsors a concrete artefact to approve, which is faster and more honest than debating adjectives such as helpful or smart. In later evaluation the same sample grows into a labelled set without changing its purpose, so early acceptance work is never wasted effort. The builder decision also has a maintenance dimension worth stating during selection. A low code builder still produces a governed production system with documents to refresh, prompts to own, and outputs to monitor, so assign an owner for the corpus or schema behind the builder from the first week. Teams that choose a builder to avoid ownership discover that the ownership moved rather than disappeared, usually into stale documents or unreviewed schemas. Recording the owner beside the selection decision, together with the review loop for uncovered questions and low confidence rows, turns a builder choice into an operable service plan. Exam stems occasionally encode ownership absence as nobody updates the documents after launch, which points back to this selection moment.
+Run the three scenario requests through the function mentally. Finance needs a schema, so extraction wins even though chat would feel familiar. Operations needs coordination across specialists, so the supervisor pattern wins even though each specialist might itself be a Knowledge Assistant or a data agent. Support needs a cited chat answer over manuals, so Knowledge Assistant fits. The fallback matters too: an unbounded request returns custom code, which reminds you that builders are for bounded problems. In the exam, work the three questions in order and let the first yes decide, because schema and coordination needs are stronger signals than a chat interface.
+
+The builder decision also has a maintenance dimension worth stating during selection. A low code builder still produces a governed production system with documents to refresh, prompts to own, and outputs to monitor, so assign an owner for the corpus or schema behind the builder from the first week. Teams that choose a builder to avoid ownership discover that the ownership moved rather than disappeared, usually into stale documents or unreviewed schemas. Recording the owner beside the selection decision, together with the review loop for uncovered questions and low confidence rows, turns a builder choice into an operable service plan. Exam stems occasionally encode ownership absence as nobody updates the documents after launch, which points back to this selection moment.
 
 ### Comparison
 
@@ -71,20 +73,70 @@ Run the three scenario requests through the function mentally. Finance needs a s
 
 Output shape outranks interface familiarity. A chat window does not make an extraction job a chatbot job.
 
-## Common pitfalls
+:::predict Support needs cited answers over manuals, Operations needs routing across data and document specialists, and Finance needs fields from thousands of supplier PDFs under a schema. Which builder mapping fits these distinct outputs?
+Use Knowledge Assistant for cited corpus answers, a Multiagent supervisor for routing and combining specialist results, and Information Extraction for schema-bound fields at volume. Consider custom code only when requirements need logic or integrations outside those builder shapes.
+:::
 
+```oca-lab
+{
+  "id": "dbx-genai-1-6-builder-choice",
+  "type": "branch",
+  "title": "Match the builder to the answer shape",
+  "start": "support",
+  "nodes": {
+    "support": {
+      "prompt": "Support asks for conversational answers over a defined manual corpus with citations. Operations instead needs routing across data and document specialists. Which builder fits the support request?",
+      "choices": [
+        {
+          "label": "Use Information Extraction because the manuals contain structured headings.",
+          "verdict": "avoid",
+          "outcome": "The selected builder does not match the cited-answer output",
+          "explain": "Information Extraction targets defined fields per document. Support needs conversational answers grounded in a document corpus with citations."
+        },
+        {
+          "label": "Choose Knowledge Assistant for the cited conversational corpus answers.",
+          "verdict": "best",
+          "outcome": "The builder matches the support input and output shape",
+          "explain": "The request is questions over a defined corpus with cited answers. That is the Knowledge Assistant fit described for this use case.",
+          "next": "operations"
+        }
+      ]
+    },
+    "operations": {
+      "prompt": "Operations must route questions to distinct data and document specialists and combine their results. Which builder should the platform team evaluate?",
+      "choices": [
+        {
+          "label": "Use Information Extraction to create a fixed set of fields from each question.",
+          "verdict": "avoid",
+          "outcome": "A field extraction shape cannot coordinate the requested agents",
+          "explain": "Operations needs routing and combined results, not structured fields per document. The builder should follow that orchestration requirement."
+        },
+        {
+          "label": "Use a Multiagent supervisor with clear subagent ownership, sources, and permissions.",
+          "verdict": "best",
+          "outcome": "The builder supports routing and delegated specialist work",
+          "explain": "The request explicitly requires coordination across distinct specialists. Descriptions and access boundaries must make each delegation clear."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Choosing a builder by name recognition instead of by output shape and coordination needs.
 - Using a conversational builder for a schema extraction job that must return a dataset.
 - Building a supervisor before the specialist subagents and their descriptions exist.
 - Forcing a low code builder onto unbounded logic that needs custom code.
 - Ignoring current legacy labels while also refusing to learn the exam distinctions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Knowledge Assistant, supervisor, and Information Extraction by output shape.
 - Use schema needs and coordination needs as the strongest selection signals.
 - Note that current docs may label these builders legacy while the exam still tests the distinctions.
 - Reserve custom code for unbounded problems that no bounded builder fits.
+:::
 
 ## Summary
 

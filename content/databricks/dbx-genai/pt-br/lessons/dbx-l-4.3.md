@@ -1,13 +1,39 @@
 ---
 id: dbx-l-4.3
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.3
 lang: pt-br
-title: "Codificar uma cadeia simples conforme requisitos"
-summary: "Uma cadeia simples são frases de requisito transformadas em etapas. Funções simples expressam fluxos fixos sem cerimônia de framework. Citações precisam de etapas que carregam identificadores da recuperação ao retorno. Recuperação vazia toma um ramo codificado de recusa antes de qualquer chamada de modelo. Teste cada etapa separadamente, incluindo os ramos tediosos."
+title: Codificar uma cadeia simples conforme requisitos
+summary: Uma cadeia simples são frases de requisito transformadas em etapas. Funções simples expressam fluxos fixos sem cerimônia de framework.
+  Citações precisam de etapas que carregam identificadores da recuperação ao retorno. Recuperação vazia toma um ramo codificado de recusa antes
+  de qualquer chamada de modelo. Teste cada etapa separadamente, incluindo os ramos tediosos.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+  title: RAG on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - retrieval-augmented generation
+  - Delta Lake
+- url: https://docs.databricks.com/aws/en/agents/custom-agents/non-conversational-agents
+  title: Non-conversational AI agents using MLflow (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Non-conversational AI agents using MLflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Requisitos para um primeiro assistente lançável são deliberadamente estreitos. Aceite uma pergunta, recupere trechos do índice de manuais, construa um prompt fundamentado, chame o modelo e retorne a resposta com citações. Sem agentes, sem ferramentas, sem raciocínio em várias etapas. O engenheiro deve codificar esta cadeia simples com clareza, com cada requisito visível como etapa, em vez de recorrer a maquinário de framework que os requisitos nunca pediram.
+:::
 
 ## O que você precisa saber
 
@@ -48,7 +74,9 @@ def answer_question(question, retrieve, call_model):
     }
 ```
 
-Cada requisito está visível. Validação de entrada trata a pergunta vazia, recuperação produz trechos com identificadores, a etapa de prompt une evidência e pergunta e o registro de retorno carrega citações dos mesmos trechos que o modelo viu. Troque as funções auxiliares por clientes da plataforma e a estrutura sobrevive inalterada, que é como este código depois se torna o artefato pyfunc da lição adjacente. Note o que está ausente: nenhum ciclo de agente, nenhum despacho de ferramentas, nenhuma importação de framework. Requisitos pediram uma cadeia fixa, e o código é exatamente essa cadeia fixa. No exame, combine formato de código com formato de requisito e desconfie de implementações que adicionam drama de runtime que os requisitos nunca pediram. Teste componentes em isolamento antes de testar a aplicação montada. Chame o recuperador com uma consulta fixa e inspecione os trechos. Chame o endpoint de modelo com um prompt fixo e inspecione a resposta bruta. Depois execute a cadeia. Essa ordem transforma uma reclamação vaga sobre qualidade de respostas em uma falha localizada em uma camada, e é a ordem que o exame espera quando um enunciado descreve um resultado correto de recuperação seguido de uma resposta final malformada. Deriva de configuração é o inimigo silencioso de sistemas montados. Nomes de endpoints, identidades de índices, aliases de prompt e vínculos de embedding são registrados no lançamento e depois editados informalmente durante incidentes e esquecidos. Agende auditorias de deriva que comparem configuração ao vivo com o registro de lançamento e investiguem cada diferença como mudança aprovada sem papelada ou atalho de incidente precisando reversão. Auditorias de deriva são baratas quando vínculos são nomeados em código e configuração, e quase impossíveis quando vivem em estado de notebook. Trate o registro de lançamento como fonte da verdade de configuração e faça edições de produção fluírem pelas mesmas etapas de pipeline que criaram o registro originalmente. Cadeias simples se beneficiam de uma revisão deliberada de omissões antes do lançamento. Liste capacidades que o código não tem, como agentes, ferramentas, memória e raciocínio em várias etapas, e confirme que cada omissão corresponde aos requisitos, em vez de uma necessidade negligenciada. Essa lista negativa de verificação evita tanto douramento quanto lacunas silenciosas, porque revisores podem contestar uma omissão diretamente, em vez de procurar recursos ausentes no código. Mudanças de requisitos depois reentram pela mesma lista, transformando crescimento de escopo em adições explícitas com testes. Opções de exame às vezes elogiam uma cadeia simples por fazer tudo que se pode imaginar. A cadeia simples correta faz exatamente seus requisitos, visivelmente, e nada mais sem um requisito exigindo.
+Cada requisito está visível. Validação de entrada trata a pergunta vazia, recuperação produz trechos com identificadores, a etapa de prompt une evidência e pergunta e o registro de retorno carrega citações dos mesmos trechos que o modelo viu. Troque as funções auxiliares por clientes da plataforma e a estrutura sobrevive inalterada, que é como este código depois se torna o artefato pyfunc da lição adjacente. Note o que está ausente: nenhum ciclo de agente, nenhum despacho de ferramentas, nenhuma importação de framework. Requisitos pediram uma cadeia fixa, e o código é exatamente essa cadeia fixa. No exame, combine formato de código com formato de requisito e desconfie de implementações que adicionam drama de runtime que os requisitos nunca pediram.
+
+Cadeias simples se beneficiam de uma revisão deliberada de omissões antes do lançamento. Liste capacidades que o código não tem, como agentes, ferramentas, memória e raciocínio em várias etapas, e confirme que cada omissão corresponde aos requisitos, em vez de uma necessidade negligenciada. Essa lista negativa de verificação evita tanto douramento quanto lacunas silenciosas, porque revisores podem contestar uma omissão diretamente, em vez de procurar recursos ausentes no código. Mudanças de requisitos depois reentram pela mesma lista, transformando crescimento de escopo em adições explícitas com testes. Opções de exame às vezes elogiam uma cadeia simples por fazer tudo que se pode imaginar. A cadeia simples correta faz exatamente seus requisitos, visivelmente, e nada mais sem um requisito exigindo.
 
 ### Comparação
 
@@ -61,20 +89,26 @@ Cada requisito está visível. Validação de entrada trata a pergunta vazia, re
 
 Cada frase de requisito precisa de uma etapa visível. Maquinário extra sem requisito é mau cheiro de desenho.
 
-## Armadilhas comuns
+Um classificador de chamados aceita um assunto e uma descrição opcional. Durante os testes, uma descrição vazia vira a palavra literal None na entrada do modelo. Capture a mensagem formatada em um caso de teste somente com assunto. Decida se o contrato exige um campo vazio ou uma seção omitida e teste diretamente esse comportamento. Em seguida, passe a resposta pelo analisador real e confirme que o identificador da fila pertence ao conjunto permitido. Encaminhe para revisão qualquer valor inesperado antes de atribuir o chamado.
 
+:::predict O primeiro assistente precisa aceitar uma pergunta, recuperar trechos do manual, montar um prompt fundamentado, chamar o modelo e retornar citações. Ele deve introduzir um ciclo de agente?
+Não. Implemente etapas fixas e contratos explícitos para recuperação, construção do prompt, chamada ao modelo e validação que preserve as citações. Acrescente um ambiente de agente somente se os requisitos posteriores pedirem seleção dinâmica de ferramentas ou ações em várias etapas.
+:::
+
+:::warning Armadilhas comuns
 - Adicionar um runtime de agente a um fluxo fixo de quatro etapas que os requisitos descrevem com clareza.
 - Retornar texto nu quando citações foram exigidas e identificadores foram descartados.
 - Chamar o modelo em recuperação vazia em vez de tomar o ramo de recusa.
 - Esconder limites de etapas dentro de uma única função longa que ninguém pode testar separadamente.
 - Deixar funções auxiliares desvanecerem em estado de notebook, em vez de parâmetros explícitos.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Mapeie cada frase de requisito para uma etapa visível de cadeia com contrato.
 - Codifique fluxos fixos com clareza e reserve frameworks para inventários crescentes de componentes.
 - Carregue identificadores de trecho até um registro de retorno com citações.
 - Codifique ramos de validação e recusa explicitamente, e não como esperanças de prompt.
+:::
 
 ## Resumo
 

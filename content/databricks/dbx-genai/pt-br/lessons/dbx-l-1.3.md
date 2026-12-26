@@ -1,13 +1,41 @@
 ---
 id: dbx-l-1.3
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-1.3
 lang: pt-br
-title: "Selecionar componentes de cadeia para entradas e saídas desejadas"
-summary: "Uma cadeia é uma sequência de etapas, cada uma com um formato de entrada e um formato de saída. Trabalhe para trás a partir da saída final desejada para encontrar as etapas que devem existir. A recuperação deve preceder a construção do prompt quando a evidência pertence ao prompt. Validação e análise após a chamada ao modelo são etapas da cadeia, e não pensamentos posteriores. Diagnostique testando uma etapa com uma entrada fixa de cada vez."
+title: Selecionar componentes de cadeia para entradas e saídas desejadas
+summary: Uma cadeia é uma sequência de etapas, cada uma com um formato de entrada e um formato de saída. Trabalhe para trás a partir da saída
+  final desejada para encontrar as etapas que devem existir. A recuperação deve preceder a construção do prompt quando a evidência pertence ao
+  prompt. Validação e análise após a chamada ao modelo são etapas da cadeia, e não pensamentos posteriores. Diagnostique testando uma etapa com
+  uma entrada fixa de cada vez.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/retrieval-augmented-generation
+  title: RAG on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - retrieval-augmented generation
+  - Delta Lake
+- url: https://docs.databricks.com/aws/en/mlflow/
+  title: MLflow on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - MLflow
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma equipe tem um prompt funcionando e endpoints de modelo, mas a aplicação ainda falha. Os usuários digitam perguntas curtas, o sistema precisa de trechos de apoio de um repositório de documentos, o prompt deve combinar pergunta e evidência, e a resposta deve retornar como texto com citações. O responsável pede ao engenheiro que desenhe a cadeia componente por componente e justifique cada componente pelas entradas e saídas que a etapa exige, em vez de descrever toda a aplicação como um único prompt.
+:::
 
 ## O que você precisa saber
 
@@ -45,7 +73,9 @@ def run_chain(question):
     return prompt  # the model call consumes this prompt downstream
 ```
 
-Leia as funções como contratos: retrieve aceita uma pergunta e retorna trechos, build_prompt aceita ambos e retorna um prompt, e a etapa de modelo a jusante aceita esse prompt. Se um requisito aparecer, como retornar citações, uma nova etapa deve ser adicionada ou uma etapa existente deve mudar seu formato de retorno. Esse é o raciocínio que o objetivo testa. Um enunciado pode afirmar que o modelo recebe uma pergunta nua sem evidência e perguntar qual componente está ausente. A resposta é a etapa de recuperação, colocada antes da construção do prompt, porque sem ela o construtor de prompt não tem o que inserir. Versione o artefato de desenho que você acabou de produzir, seja um prompt, uma definição de cadeia ou uma lista de ferramentas, e mantenha as entradas de teste ao lado dele. O comportamento de IA generativa muda quando qualquer uma dessas peças muda, então um resultado sem suas entradas não pode ser reproduzido nem comparado. Equipes que guardam o prompt, a escolha do modelo e os exemplos de avaliação juntos podem explicar uma regressão em minutos. Equipes que guardam apenas capturas de tela de boas respostas costumam reconstruir o mesmo teste de memória durante o próximo incidente. Um hábito útil de revisão em trabalho de desenho é ler o artefato em voz alta como uma sequência de entregas entre etapas. Nomeie a entrada que uma etapa recebe, a decisão que ela toma e a saída que a próxima etapa herda. Qualquer entrega que você não consiga nomear em uma frase é um ponto onde suposições entram, e suposições nas entregas são os defeitos que sobrevivem a demonstrações porque o autor fornece sem perceber o valor ausente. Escrever a lista de entregas no ticket, antes do código, transforma essas suposições em escolhas explícitas de desenho que um revisor pode aprovar ou substituir. Mantenha a lista ao lado dos prompts e das definições de ferramentas para que edições posteriores atualizem o mesmo artefato em vez de bifurcá-lo em conversas de chat. Outra verificação de contrato pega um deslize frequente de redação. Escreva a saída final desejada em um cartão antes de desenhar as etapas, incluindo se citações, identificadores ou apenas texto de exibição devem sobreviver até o fim. Depois trace esse cartão para trás pelas etapas de parser, modelo, prompt e recuperador. Uma saída exigida sem etapa produtora fica visível imediatamente quando o traçado é desenhado nessa direção, enquanto redigir para frente a partir da pergunta do usuário tende a esquecer a cauda da cadeia até o teste de integração. Mantenha o cartão no ticket de desenho, porque os revisores podem então auditar a cadeia contra a saída prometida sem reconstruir a intenção a partir do código.
+Leia as funções como contratos: retrieve aceita uma pergunta e retorna trechos, build_prompt aceita ambos e retorna um prompt, e a etapa de modelo a jusante aceita esse prompt. Se um requisito aparecer, como retornar citações, uma nova etapa deve ser adicionada ou uma etapa existente deve mudar seu formato de retorno. Esse é o raciocínio que o objetivo testa. Um enunciado pode afirmar que o modelo recebe uma pergunta nua sem evidência e perguntar qual componente está ausente. A resposta é a etapa de recuperação, colocada antes da construção do prompt, porque sem ela o construtor de prompt não tem o que inserir.
+
+Outra verificação de contrato pega um deslize frequente de redação. Escreva a saída final desejada em um cartão antes de desenhar as etapas, incluindo se citações, identificadores ou apenas texto de exibição devem sobreviver até o fim. Depois trace esse cartão para trás pelas etapas de parser, modelo, prompt e recuperador. Uma saída exigida sem etapa produtora fica visível imediatamente quando o traçado é desenhado nessa direção, enquanto redigir para frente a partir da pergunta do usuário tende a esquecer a cauda da cadeia até o teste de integração. Mantenha o cartão no ticket de desenho, porque os revisores podem então auditar a cadeia contra a saída prometida sem reconstruir a intenção a partir do código.
 
 ### Comparação
 
@@ -58,20 +88,70 @@ Leia as funções como contratos: retrieve aceita uma pergunta e retorna trechos
 
 Se uma saída desejada não tiver etapa produtora no desenho, o desenho está incompleto independentemente da qualidade do prompt.
 
-## Armadilhas comuns
+:::predict Os usuários fazem perguntas curtas, mas a resposta precisa incluir texto e citações de um repositório de documentos. O endpoint recebe somente a pergunta e retorna texto sem citações. Qual transferência de dados está faltando?
+Adicione recuperação que retorne trechos classificados e, em seguida, construa um prompt com a pergunta e as evidências. O modelo gera o texto; um analisador ou validador deve preservar os identificadores dos trechos citados na saída final. Cada etapa precisa de um contrato explícito de entrada e saída.
+:::
 
+```oca-lab
+{
+  "id": "dbx-genai-1-3-chain-handoffs",
+  "type": "branch",
+  "title": "Monte o fluxo da pergunta à citação",
+  "start": "retrieve",
+  "nodes": {
+    "retrieve": {
+      "prompt": "Os usuários fazem perguntas curtas e precisam de trechos de apoio de um repositório de documentos. O endpoint atual recebe somente a pergunta. Qual etapa deve ser adicionada antes da construção do prompt?",
+      "choices": [
+        {
+          "label": "Amplie o prompt e peça ao modelo que cite os manuais internos de memória.",
+          "verdict": "avoid",
+          "outcome": "O fluxo continua sem evidência recuperada",
+          "explain": "Um prompt mais forte não fornece trechos que nunca foram recuperados. O modelo pode produzir citações plausíveis, mas sem respaldo."
+        },
+        {
+          "label": "Recupere do repositório aprovado os trechos ou linhas classificados usando a pergunta.",
+          "verdict": "best",
+          "outcome": "A próxima etapa recebe evidências junto com a pergunta",
+          "explain": "A resposta necessária depende de evidências do corpus. Um componente de recuperação fornece trechos candidatos; o construtor do prompt pode combiná-los com a pergunta do usuário.",
+          "next": "format"
+        }
+      ]
+    },
+    "format": {
+      "prompt": "O modelo retorna texto gerado, mas a aplicação precisa do texto e dos identificadores dos trechos. O que deve completar o fluxo?",
+      "choices": [
+        {
+          "label": "Retorne o texto gerado sem alteração e deixe a interface deduzir qual trecho foi citado.",
+          "verdict": "avoid",
+          "outcome": "Nenhuma etapa produz a saída de citação necessária",
+          "explain": "A interface não consegue deduzir com segurança qual trecho recuperado sustenta a resposta. O contrato de saída precisa incluir explicitamente os identificadores das fontes."
+        },
+        {
+          "label": "Adicione um analisador ou validador que confira a resposta e retorne texto com identificadores de citação.",
+          "verdict": "best",
+          "outcome": "A saída final corresponde ao contrato da aplicação",
+          "explain": "Uma etapa final definida converte a saída do modelo na estrutura exigida de texto e citações, e pode rejeitar uma resposta que omita suas evidências."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Descrever a aplicação como um único prompt quando etapas de recuperação e análise também são exigidas.
 - Colocar a construção do prompt antes da recuperação, para a evidência não ter onde entrar no prompt.
 - Escolher um componente pela popularidade em vez do contrato de entrada e saída que ele oferece.
 - Esquecer o pré-processamento que extrai campos ou reescreve a pergunta antes da recuperação.
 - Diagnosticar toda a cadeia pela resposta final em vez de testar uma etapa de cada vez.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Desenhe uma cadeia como etapas com entradas e saídas explícitas para um requisito dado.
 - Selecione e ordene componentes combinando seus contratos com os formatos desejados.
 - Inclua etapas de pré-processamento e pós-processamento no desenho.
 - Isole uma etapa com falha alimentando-a com uma entrada fixa e verificando sua saída.
+:::
 
 ## Resumo
 

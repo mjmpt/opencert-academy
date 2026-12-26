@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support assistant project starts by ingesting every document on a shared drive. It retrieves blog posts, old release notes, and personal working files alongside current manuals, and answers mix promotional claims with normative policy. The sponsor asks which documents the application actually needs. The engineer must define source selection criteria based on the questions the assistant must answer and the quality bar each document must clear.
+:::
 
 ## What you need to know
 
@@ -58,7 +58,9 @@ def admit(doc, needed_topic):
     return doc["covers"] == needed_topic and doc["current"] and doc["owner"] != "unknown"
 ```
 
-The blog post passes currency but its owner cannot make normative policy claims, so the authority test rejects it for a policy question even though the topic matches. The old notes fail currency and ownership together. Only the current policy manual passes all three tests for the returns topic. Extend the register with exclusion reasons and the design review becomes a short conversation. Notice that no pipeline code appears in this lesson, because source selection is a decision discipline that precedes tooling. Exam options that jump to ingestion mechanics for a question about which documents belong have skipped the assessed step. Measure retrieval before you tune generation. A small labelled set of questions with known source passages lets you tell whether a change helped finding or only changed the wording of a wrong answer. Fix the evaluation questions while you experiment, or every comparison becomes an argument about which test was harder. When a metric moves, check a few individual retrievals by eye, because aggregates can hide a systematic miss on one document type. Freshness discipline deserves a calendar as well as a pipeline. Sources change on different rhythms, and a corpus refreshed as one lump teaches operators to ignore staleness until users notice. Stagger checks by source volatility, record last verified dates in the source register, and alert when a volatile source passes its expected refresh window. Deletion and correction flows need the same rehearsal as ingestion flows, because removing evidence safely is harder than adding it. A team that drills document withdrawal quarterly will execute a takedown calmly. A team that has never tried it will improvise during the incident that matters most. Coverage review improves when the question set is written by audience rather than by topic alone. Staff, customers, and auditors ask differently worded questions about the same policy, and a source that satisfies expert phrasing may still miss the customer phrasing retrieval must match. Listing required topics per audience exposes both gaps and deliberate refusals, such as topics only staff may ask about. The source register then shows which document covers which audience question, making admission debates concrete. Exam stems often encode audience in one clause, such as customer facing answers, and the correct source decision follows from matching authority and depth to that audience rather than to the topic label alone.
+The blog post passes currency but its owner cannot make normative policy claims, so the authority test rejects it for a policy question even though the topic matches. The old notes fail currency and ownership together. Only the current policy manual passes all three tests for the returns topic. Extend the register with exclusion reasons and the design review becomes a short conversation. Notice that no pipeline code appears in this lesson, because source selection is a decision discipline that precedes tooling. Exam options that jump to ingestion mechanics for a question about which documents belong have skipped the assessed step.
+
+Coverage review improves when the question set is written by audience rather than by topic alone. Staff, customers, and auditors ask differently worded questions about the same policy, and a source that satisfies expert phrasing may still miss the customer phrasing retrieval must match. Listing required topics per audience exposes both gaps and deliberate refusals, such as topics only staff may ask about. The source register then shows which document covers which audience question, making admission debates concrete. Exam stems often encode audience in one clause, such as customer facing answers, and the correct source decision follows from matching authority and depth to that audience rather than to the topic label alone.
 
 ### Comparison
 
@@ -71,20 +73,26 @@ The blog post passes currency but its owner cannot make normative policy claims,
 
 A document that fails any single test is excluded, however convenient its location on the share may be.
 
-## Common pitfalls
+Two policy pages disagree on the return period. One is a draft that ranks highly because it repeats the product name. Ask the policy owner to confirm the effective revision and applicable market. Add a test question for each market and check that retrieved evidence comes from the approved version for that customer.
 
+:::predict A shared-drive corpus includes current manuals, promotional blog posts, old release notes, and personal drafts. The assistant answers a policy question with a promotional claim. What should source admission check?
+Admit documents only when the owner has authority for the claim, the content is current and complete enough for the audience, and required topics have coverage. Exclude personal drafts and superseded material, then record coverage gaps instead of filling them with weak sources.
+:::
+
+:::warning Common pitfalls
 - Ingesting the whole share because access was easy, then debugging answers built on junk sources.
 - Admitting a document for topic match while ignoring authority and currency failures.
 - Letting contradicting documents both enter and forcing the model to reconcile them.
 - Skipping the coverage check, so required topics have no source and the assistant invents answers.
 - Keeping no source register, which makes admission decisions unauditable later.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive admission criteria from the questions the assistant must answer.
 - Test authority, currency, and completeness for every candidate document.
 - Collapse duplicates and resolve contradictions before ingestion.
 - Prove coverage per required topic and name deliberate refusal topics.
+:::
 
 ## Summary
 

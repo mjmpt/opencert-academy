@@ -1,13 +1,39 @@
 ---
 id: dbx-l-6.1
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.1
 lang: pt-br
-title: "Selecionar tamanho e arquitetura de LLM a partir de métricas quantitativas de avaliação"
-summary: "A seleção de tamanho de modelo é filtragem por limites sobre um painel quantitativo. Falhas graves eliminam candidatos independentemente de liderança em qualidade. Recursos de arquitetura devem ser exercitados pela carga real para justificar custo. Qualidade e custo decidem apenas entre sobreviventes aos limites. O registro declara métricas decisórias para mudanças futuras poderem reabrir a escolha."
+title: Selecionar tamanho e arquitetura de LLM a partir de métricas quantitativas de avaliação
+summary: A seleção de tamanho de modelo é filtragem por limites sobre um painel quantitativo. Falhas graves eliminam candidatos independentemente
+  de liderança em qualidade. Recursos de arquitetura devem ser exercitados pela carga real para justificar custo. Qualidade e custo decidem apenas
+  entre sobreviventes aos limites. O registro declara métricas decisórias para mudanças futuras poderem reabrir a escolha.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+  title: Evaluate and improve agents with MLflow (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - scorers
+  - Evaluation
+- url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+  title: Databricks Foundation Model APIs (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Foundation Model APIs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um painel de experimento compara um modelo grande de raciocínio, um modelo de chat médio e um modelo pequeno e rápido no conjunto rotulado da aplicação. O modelo grande lidera por margem estreita em um pontuador de qualidade. O modelo médio o iguala em respostas fundamentadas, vence em latência e custo, e o modelo pequeno falha em verificações de segurança. A equipe deve selecionar tamanho e arquitetura a partir das métricas quantitativas e dos limites da aplicação, em vez de tomar como padrão a maior entrada.
+:::
 
 ## O que você precisa saber
 
@@ -42,7 +68,9 @@ def survivors(panel):
     return [n for n, r in panel.items() if r['safety_fail'] == 0 and r['p95_s'] <= 2.0]
 ```
 
-Apenas o modelo médio passa nos limites de segurança e latência neste painel, então a liderança estreita de qualidade dos modelos grandes nunca decide nada. Isso parece contraintuitivo em uma cultura de demonstração que iguala tamanho a qualidade, razão pela qual o exame exercita a ordem dos limites. Em outra aplicação com latência relaxada e um limite de qualidade que só o modelo grande passa, o mesmo método seleciona o grande sem constrangimento. Tamanho é a saída do método, nunca sua entrada. Sondas de arquitetura confirmam então que o sobrevivente exercita os recursos de que esta carga precisa, em comprimentos de prompt que a produção realmente envia. Registre limites, métricas decisórias e gatilhos de revisão, e a conversa sobre tamanho de modelo vira engenharia em vez de moda. As escolhas de monitoramento devem seguir a pergunta que você precisa responder após o lançamento. Se a pergunta é se respostas permaneceram corretas, você precisa de pontuação amostral de qualidade. Se a pergunta é se o serviço permaneceu disponível e acessível, você precisa de sinais de latência, erro e volume de tokens unidos por endpoint e tempo. Coletar cada sinal por padrão produz dashboards que ninguém lê, enquanto não coletar nenhum deixa o primeiro sinal de problema para reclamações de usuários. Combine o sinal com a decisão que ele apoiará. Revisões de custo pertencem à mesma reunião que revisões de qualidade. Uma correção de qualidade que dobra tokens de prompt, uma correção de latência que dobra gasto com modelo e um pico de tráfego que parece uma interrupção ficam mais claros quando tendências de qualidade, latência, erro e custo compartilham uma linha do tempo alinhada a eventos de mudança. Equipes que revisam custo trimestralmente em um fórum financeiro descobrem multiplicadores meses depois de engenheiros poderem removê-los. Equipes que revisam semanalmente com construtores presentes corrigem tempestades de novas tentativas e inchaço de contexto enquanto a evidência está quente. Coloque as quatro famílias de tendências em uma página, marque cada lançamento e evento de corpus e deixe as pessoas donas dos componentes decidirem a alavanca segura mais barata por quebra. Reexecuções de painel merecem gatilhos agendados, além de decisões de lançamento. Crescimento de tráfego, mudanças de comprimento de prompt e novas classes rotuladas de falha podem mover o conjunto viável entre tamanhos de modelo sem nenhum lançamento de modelo ocorrer. Revisões de painel baseadas em calendário, mais revisões baseadas em eventos após grandes mudanças da aplicação, mantêm a seleção de tamanho honesta ao longo da vida do serviço. Cada revisão arquiva limites e métricas decisórias com a mesma cerimônia da seleção original. Cenários de exame ocasionalmente apresentam resultados de painel de ontem aplicados à carga de hoje alterada. A resposta correta é uma comparação nova e correspondente sob condições atuais, porque escolha de modelo é função de fatos de carga que derivam ao longo do tempo.
+Apenas o modelo médio passa nos limites de segurança e latência neste painel, então a liderança estreita de qualidade dos modelos grandes nunca decide nada. Isso parece contraintuitivo em uma cultura de demonstração que iguala tamanho a qualidade, razão pela qual o exame exercita a ordem dos limites. Em outra aplicação com latência relaxada e um limite de qualidade que só o modelo grande passa, o mesmo método seleciona o grande sem constrangimento. Tamanho é a saída do método, nunca sua entrada. Sondas de arquitetura confirmam então que o sobrevivente exercita os recursos de que esta carga precisa, em comprimentos de prompt que a produção realmente envia. Registre limites, métricas decisórias e gatilhos de revisão, e a conversa sobre tamanho de modelo vira engenharia em vez de moda.
+
+Reexecuções de painel merecem gatilhos agendados, além de decisões de lançamento. Crescimento de tráfego, mudanças de comprimento de prompt e novas classes rotuladas de falha podem mover o conjunto viável entre tamanhos de modelo sem nenhum lançamento de modelo ocorrer. Revisões de painel baseadas em calendário, mais revisões baseadas em eventos após grandes mudanças da aplicação, mantêm a seleção de tamanho honesta ao longo da vida do serviço. Cada revisão arquiva limites e métricas decisórias com a mesma cerimônia da seleção original. Cenários de exame ocasionalmente apresentam resultados de painel de ontem aplicados à carga de hoje alterada. A resposta correta é uma comparação nova e correspondente sob condições atuais, porque escolha de modelo é função de fatos de carga que derivam ao longo do tempo.
 
 ### Comparação
 
@@ -55,20 +83,72 @@ Apenas o modelo médio passa nos limites de segurança e latência neste painel,
 
 Limites primeiro, classificação de qualidade depois. O tamanho decorre do método aplicado aos números da aplicação.
 
-## Armadilhas comuns
+Um modelo compacto cumpre o prazo de resposta em perguntas curtas, mas perde precisão em comparações longas de políticas. Separe a avaliação por tamanho de contexto e meça os dois grupos em relação aos limites exigidos. Informe a composição da carga de trabalho junto com a média.
 
+:::predict No conjunto rotulado, um modelo grande supera por pouco um avaliador de qualidade, um modelo médio iguala as respostas fundamentadas com melhor latência e custo, e um modelo pequeno falha nas verificações de segurança. Qual deve avançar para um assistente interativo?
+Aplique primeiro a segurança e a latência interativa como requisitos obrigatórios; depois, compare a qualidade fundamentada entre os candidatos restantes. O modelo pequeno está eliminado; o candidato médio é preferível se atingir o limite de qualidade. A pequena vantagem na pontuação não justifica automaticamente um lançamento mais lento ou caro.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-6-1-model-panel",
+  "type": "branch",
+  "title": "Aplique os critérios eliminatórios antes de classificar os modelos",
+  "start": "panel",
+  "nodes": {
+    "panel": {
+      "prompt": "No conjunto rotulado, um modelo grande supera por pouco um avaliador de qualidade, um modelo médio iguala as respostas fundamentadas com melhor latência e custo, e um modelo pequeno falha nas verificações de segurança. Qual candidato deve avançar para uso interativo?",
+      "choices": [
+        {
+          "label": "Avance com o candidato médio se ele atingir o limite de qualidade fundamentada; elimine o modelo que falha na segurança.",
+          "verdict": "best",
+          "outcome": "O conjunto de candidatos viáveis é classificado após os critérios eliminatórios",
+          "explain": "Segurança e latência interativa são requisitos obrigatórios. Entre os candidatos restantes, qualidade e custo podem orientar a seleção.",
+          "next": "recheck"
+        },
+        {
+          "label": "Avance com o modelo grande porque ele tem a maior pontuação de qualidade, independentemente da latência e do custo.",
+          "verdict": "avoid",
+          "outcome": "A escolha ignora as restrições da aplicação",
+          "explain": "Uma pequena vantagem na pontuação não supera o orçamento de latência interativa nem o objetivo de custo. Aplique os limites primeiro."
+        }
+      ]
+    },
+    "recheck": {
+      "prompt": "O painel foi executado antes de uma alteração na carga de trabalho que aumentou o tamanho típico dos prompts. O que a equipe deve fazer antes do lançamento?",
+      "choices": [
+        {
+          "label": "Aplique as classificações de ontem porque as versões dos modelos não mudaram.",
+          "verdict": "avoid",
+          "outcome": "As condições alteradas da carga de trabalho são ignoradas",
+          "explain": "Versões de modelo inalteradas não garantem que latência ou custo permaneçam iguais quando o tamanho dos prompts e as condições da aplicação mudaram."
+        },
+        {
+          "label": "Repita uma comparação equivalente com os tamanhos atuais de prompt e arquive as métricas e os limites que fundamentaram a decisão.",
+          "verdict": "best",
+          "outcome": "A seleção reflete a carga de trabalho atual",
+          "explain": "A escolha do modelo depende de características da carga de trabalho que podem mudar. Reutilizar um painel antigo pode representar incorretamente a latência, o custo ou a qualidade das solicitações atuais."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Selecionar o maior modelo por padrão apenas por uma liderança estreita de qualidade.
 - Ignorar violações de limite de segurança ou latência no mesmo painel de experimento.
 - Pagar por arquiteturas de contexto longo ou de ferramentas que a carga nunca exercita.
 - Mover limites após os resultados para racionalizar um tamanho de modelo preferido.
 - Omitir gatilhos de revisão quando tráfego ou orçamentos mudam o conjunto viável.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Compare tamanhos e arquiteturas de modelo em um único painel quantitativo da aplicação.
 - Elimine por limites de segurança, formato e latência antes da classificação de qualidade.
 - Sonde recursos de arquitetura em formatos de prompt e ferramentas de produção.
 - Registre métricas decisórias, trocas e gatilhos de revisão da seleção.
+:::
 
 ## Resumo
 

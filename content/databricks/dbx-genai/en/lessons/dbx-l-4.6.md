@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Chunked manuals now live in a Unity Catalog Delta table. The team must create a searchable index over those chunks and query it from the chain builder. The first attempt loads every chunk into notebook memory for manual similarity maths, which collapses at corpus scale. The engineer must create a proper AI Search index, formerly Vector Search, and query it with the platform client.
+:::
 
 ## What you need to know
 
@@ -66,7 +66,9 @@ results = index.similarity_search(
 )
 ```
 
-The create call deserves line by line review. The endpoint is the managed search serving capacity. The source table is the governed chunk table from domain two. The primary key is the stable chunk identity that makes triggered sync safe on updates and deletions. The embedding source column and endpoint bind vector space, which must match the query side. The query then selects only the columns the prompt and citations need, at the measured depth. Note the historical client naming in imports across Databricks examples. The service is branded AI Search now, formerly Vector Search, and exam stems may use either term. Judge answers by the contract parameters, not by which name the stem prefers. Promotion between environments should move a registered artefact, not a rebuilt copy. Register once, evaluate the registered version, and promote that same version while keeping the prompt and index it was evaluated with. A rebuild during promotion can silently change a dependency and invalidate the evaluation that justified the release. If a stem offers a choice between rebuild and promote, promote is the disciplined answer in this domain. Configuration drift is the quiet enemy of assembled systems. Endpoint names, index identities, prompt aliases, and embedding bindings are recorded at release time, then edited informally during incidents and forgotten. Schedule drift audits that compare live configuration against the release record and investigate every difference as either an approved change missing paperwork or an incident shortcut needing reversal. Drift audits are cheap when bindings are named in code and configuration, and nearly impossible when they live in notebook state. Treat the release record as the configuration source of truth, and make production edits flow through the same pipeline stages that created the record originally. Index readiness checks belong in application startup and pipeline gates alike. After creation or rebuild, wait for the index to report ready, run labelled smoke queries, and verify returned identifiers belong to the current source snapshot before pointing the chain at it. Skipping readiness lets the first users become the test traffic for a half built index. The same check after embedding changes prevents querying a vector space that no longer matches the query side. Exam stems describing empty or stale results right after deployment often trace to missing readiness verification. Treat ready status plus smoke queries as part of creation, not as optional polish afterwards.
+The create call deserves line by line review. The endpoint is the managed search serving capacity. The source table is the governed chunk table from domain two. The primary key is the stable chunk identity that makes triggered sync safe on updates and deletions. The embedding source column and endpoint bind vector space, which must match the query side. The query then selects only the columns the prompt and citations need, at the measured depth. Note the historical client naming in imports across Databricks examples. The service is branded AI Search now, formerly Vector Search, and exam stems may use either term. Judge answers by the contract parameters, not by which name the stem prefers.
+
+Index readiness checks belong in application startup and pipeline gates alike. After creation or rebuild, wait for the index to report ready, run labelled smoke queries, and verify returned identifiers belong to the current source snapshot before pointing the chain at it. Skipping readiness lets the first users become the test traffic for a half built index. The same check after embedding changes prevents querying a vector space that no longer matches the query side. Exam stems describing empty or stale results right after deployment often trace to missing readiness verification. Treat ready status plus smoke queries as part of creation, not as optional polish afterwards.
 
 ### Comparison
 
@@ -79,20 +81,70 @@ The create call deserves line by line review. The endpoint is the managed search
 
 Index creation parameters are a contract. Query parameters are the runtime expression of the retrieval design.
 
-## Common pitfalls
+:::predict Chunked manuals are in a Unity Catalog Delta table, but the notebook loads all chunks to compute similarity locally. Stable `chunk_id` values and a text embedding endpoint are available. What should replace that?
+Create a Delta Sync index using the governed source table, `chunk_id` as primary key, the text column, and compatible embedding endpoint. Query only needed citation fields at measured depth and verify readiness before binding it to the chain.
+:::
 
+```oca-lab
+{
+  "id": "dbx-genai-4-6-index-lifecycle",
+  "type": "branch",
+  "title": "Create and verify the manuals index",
+  "start": "create",
+  "nodes": {
+    "create": {
+      "prompt": "The governed chunk table has a stable `chunk_id`, text, and document ID. The notebook currently loads all rows for local similarity math. What index design should be tested?",
+      "choices": [
+        {
+          "label": "Create a Delta Sync index on the source table with `chunk_id` as primary key and bind the compatible embedding endpoint.",
+          "verdict": "best",
+          "outcome": "Index updates can follow governed chunk identities",
+          "explain": "The primary key identifies updates and deletions. The source column and embedding endpoint define the vector space used by the index and query path.",
+          "next": "ready"
+        },
+        {
+          "label": "Collect every chunk into notebook memory and calculate similarities there.",
+          "verdict": "avoid",
+          "outcome": "The approach does not scale with the corpus",
+          "explain": "The current attempt already collapses at corpus size. A managed searchable index avoids loading every row into one notebook process."
+        }
+      ]
+    },
+    "ready": {
+      "prompt": "The index creation call returns. What must pass before the chain uses it?",
+      "choices": [
+        {
+          "label": "Point the chain at the index immediately and let the first user report a missing passage.",
+          "verdict": "avoid",
+          "outcome": "An incomplete index reaches production traffic",
+          "explain": "Index lifecycle is a release dependency. Verify sync and retrieval behavior before changing the serving binding."
+        },
+        {
+          "label": "Wait for ready status, run labelled smoke queries, and confirm returned identifiers belong to the current source snapshot.",
+          "verdict": "best",
+          "outcome": "The chain is bound only to a verified index state",
+          "explain": "Creation acceptance does not prove a complete sync. Readiness and smoke queries catch empty, stale, or mismatched results before users become test traffic."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Computing similarity in notebook memory instead of a managed served index.
 - Choosing keys or sync behaviour casually and discovering stale retrieval later.
 - Binding an embedding endpoint that mismatches the query side vector space.
 - Querying without filters, column discipline, or measured result depth.
 - Treating index rebuilds as background edits rather than deployment events.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Create AI Search indexes over governed source tables with explicit contracts.
 - Bind source, key, embedding, and sync parameters deliberately at creation.
 - Query with column, filter, depth, and hybrid choices owned as configuration.
 - Version indexes with the application and rebuild on embedding or chunk changes.
+:::
 
 ## Summary
 

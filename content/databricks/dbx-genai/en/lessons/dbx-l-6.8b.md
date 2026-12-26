@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Gateway features are enabled, yet reviews still confuse evidence types. Finance brings payload screenshots to a cost meeting, operations brings token totals to a content incident, and a rate limit breach is debated using weekly averages. The engineer must run tracking reviews that match each question to its gateway evidence and produce per service findings with owners.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ REVIEWS = [
 ]
 ```
 
-Run leadership questions through the router. The cost meeting receives usage slices by service and caller aligned to change events, not payload screenshots. The content incident receives a bounded, access governed payload sample with labelled defects. The burst debate receives per minute evidence against per class caps, where averages are exposed as the wrong grain. Each finding leaves the room with an owner and a lever, which is what tracking exists to produce. In the exam, evidence type mismatches are the trap in nearly every gateway stem. Classify the question by its nouns, open the matching gateway records at the matching grain, and keep privacy discipline on payloads. That routing habit is the depth this split lesson adds. Cost signals belong beside quality signals, not in a separate finance report that arrives a month later. Token volume per endpoint, per user group, and per request type shows whether a quality fix, such as more retrieved context, quietly multiplied the bill. Reviewing cost and quality together turns an abstract warning about expensive prompts into a concrete trade-off you can decide on with numbers from the same period. Cost reviews belong in the same meeting as quality reviews. A quality fix that doubles prompt tokens, a latency fix that doubles model spend, and a traffic spike that looks like an outage all become clearest when quality, latency, error, and cost trends share one timeline aligned to change events. Teams that review cost quarterly in a finance forum discover multipliers months after engineers could have removed them. Teams that review weekly with builders present fix retry storms and context bloat while the evidence is warm. Put the four trend families on one page, mark every release and corpus event, and let the cheapest safe lever per break be decided by the people who own the components. Review minutes should record evidence identifiers beside findings, such as usage table query windows, inference sample identifiers, and limit breach timestamps. Those references let absent stakeholders verify conclusions and let the next review start from evidence rather than from paraphrased claims. Retention of the identifiers themselves follows the governance of the underlying records, with access matching the review audience. Deadlines for lever actions tie each finding to an owner and a date, which this lesson emphasised. Exam answers that describe thorough analysis with no recorded evidence trail miss the accountability layer. Gateway tracking is only as useful as the findings it can prove afterwards.
+Run leadership questions through the router. The cost meeting receives usage slices by service and caller aligned to change events, not payload screenshots. The content incident receives a bounded, access governed payload sample with labelled defects. The burst debate receives per minute evidence against per class caps, where averages are exposed as the wrong grain. Each finding leaves the room with an owner and a lever, which is what tracking exists to produce. In the exam, evidence type mismatches are the trap in nearly every gateway stem. Classify the question by its nouns, open the matching gateway records at the matching grain, and keep privacy discipline on payloads. That routing habit is the depth this split lesson adds.
+
+Review minutes should record evidence identifiers beside findings, such as usage table query windows, inference sample identifiers, and limit breach timestamps. Those references let absent stakeholders verify conclusions and let the next review start from evidence rather than from paraphrased claims. Retention of the identifiers themselves follows the governance of the underlying records, with access matching the review audience. Deadlines for lever actions tie each finding to an owner and a date, which this lesson emphasised. Exam answers that describe thorough analysis with no recorded evidence trail miss the accountability layer. Gateway tracking is only as useful as the findings it can prove afterwards.
 
 ### Comparison
 
@@ -68,20 +70,26 @@ Run leadership questions through the router. The cost meeting receives usage sli
 
 Question type selects evidence type and grain. Mixing them produces confident wrong reviews.
 
-## Common pitfalls
+The finance team asks how many requests a project made. The quality team asks why a particular response omitted a citation. Start with usage records for the first question. For the second, check whether authorized request details or a trace exist. Aggregate counts cannot recover the content of an individual exchange.
 
+:::predict Finance brings payload screenshots to a cost review, operations uses weekly token averages to investigate a rate-limit breach, and no one can connect requests to callers. What evidence should each question use?
+Use token and caller usage records for cost attribution, payload records for content investigation, and time-windowed rate-limit evidence for the breach. Weekly averages can hide a burst. Preserve access controls and retention for payload data.
+:::
+
+:::warning Common pitfalls
 - Bringing payloads to attribution meetings and token totals to content incidents.
 - Judging rate caps on weekly averages that erase minute level bursts.
 - Sampling payloads without bounds, labels, or reader permissions discipline.
 - Ending reviews with workspace totals that name no service owner or lever.
 - Confusing managed model quotas with configured per identity rate limits.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Classify tracking questions as usage, payload, or limit questions first.
 - Attribute spend by service, caller, cause, and change aligned windows.
 - Investigate payload incidents from bounded governed samples with defect labels.
 - Judge caps on per minute peaks per identity class with breach owners.
+:::
 
 ## Summary
 

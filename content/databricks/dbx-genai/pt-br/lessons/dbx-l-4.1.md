@@ -1,13 +1,48 @@
 ---
 id: dbx-l-4.1
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.1
 lang: pt-br
-title: "Codificar uma cadeia como modelo pyfunc com pré e pós-processamento"
-summary: "Um modelo pyfunc transforma lógica de cadeia em notebook em um artefato servível. Pré-processamento resolve contexto deterministicamente em código. Pós-processamento impõe o contrato de saída antes de clientes verem resultados. Assinaturas e dependências tornam o serviço reproduzível. Cada etapa é testável em unidade sem gastar chamadas de modelo."
+title: Codificar uma cadeia como modelo pyfunc com pré e pós-processamento
+summary: Um modelo pyfunc transforma lógica de cadeia em notebook em um artefato servível. Pré-processamento resolve contexto deterministicamente
+  em código. Pós-processamento impõe o contrato de saída antes de clientes verem resultados. Assinaturas e dependências tornam o serviço reproduzível.
+  Cada etapa é testável em unidade sem gastar chamadas de modelo.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
+  title: Deploy custom models with Model Serving (Databricks docs)
+  checked: 2026-12-19
+  expect:
+  - custom Python code
+  - model signature
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+  title: Package your model for Model Serving (Databricks docs)
+  checked: 2026-12-19
+  expect:
+  - pyfunc
+  - predict
+  - input example
+- url: https://docs.databricks.com/aws/en/mlflow/models/
+  title: Log, load, and register MLflow models (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Python MLflow models
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma cadeia de recuperação funciona em um notebook, mas servir precisa de um único artefato que aceite uma pergunta mais contexto opcional, limpe a entrada, chame a lógica de modelo e retorne um registro de resposta validado. A equipe deve empacotar a cadeia como um modelo de função Python do MLflow com etapas explícitas de pré e pós-processamento, para o endpoint de serviço receber uma assinatura estável em vez de estado de notebook.
+:::
 
 ## O que você precisa saber
 
@@ -54,7 +89,9 @@ class ChainModel(mlflow.pyfunc.PythonModel):
         return outputs
 ```
 
-Trace uma linha pelo artefato. O pré-processamento limpa e estrutura a pergunta, o provisório marca onde recuperação e chamada de modelo pertencem dentro do mesmo caminho de código e o pós-processamento retorna um registro correspondente ao formato declarado de saída. Um teste unitário pode chamar preprocess e postprocess diretamente com valores enlatados, enquanto um teste de endpoint chama predict com entrada em formato de assinatura. Esse teste em camadas é o padrão profissional que o objetivo recompensa. No exame, identifique o flavour do artefato e depois verifique se pré-processamento resolve contexto em código, pós-processamento valida saída e assinatura mais dependências estão registradas. Perder qualquer peça localiza a falha. A promoção entre ambientes deve mover um artefato registrado, e não uma cópia reconstruída. Registre uma vez, avalie a versão registrada e promova essa mesma versão mantendo prompt e índice com que ela foi avaliada. Uma reconstrução durante a promoção pode mudar silenciosamente uma dependência e invalidar a avaliação que justificou o lançamento. Se um enunciado oferece escolha entre reconstruir e promover, promover é a resposta disciplinada neste domínio. Deriva de configuração é o inimigo silencioso de sistemas montados. Nomes de endpoints, identidades de índices, aliases de prompt e vínculos de embedding são registrados no lançamento e depois editados informalmente durante incidentes e esquecidos. Agende auditorias de deriva que comparem configuração ao vivo com o registro de lançamento e investiguem cada diferença como mudança aprovada sem papelada ou atalho de incidente precisando reversão. Auditorias de deriva são baratas quando vínculos são nomeados em código e configuração, e quase impossíveis quando vivem em estado de notebook. Trate o registro de lançamento como fonte da verdade de configuração e faça edições de produção fluírem pelas mesmas etapas de pipeline que criaram o registro originalmente. Um hábito de teste protege artefatos pyfunc de surpresas de serviço. Carregue o modelo registrado em um ambiente novo durante o pipeline e chame predict com os exemplos exatos de entrada guardados ao lado da assinatura, incluindo variações de campos opcionais. Cargas novas expõem dependências ausentes e importações não declaradas que sessões de notebook escondem por estado acumulado do kernel. A mesma chamada rápida em pipelines de implantação pega deriva de assinatura antes dos clientes. Enunciados de exame que descrevem artefatos que funcionavam para o autor e falhavam para todos os outros descrevem este teste ausente de carga limpa. Trate sucesso no ambiente do autor como nenhuma evidência e faça a carga nova com exemplos o portão de lançamento para flavour, assinatura e dependências juntas.
+Trace uma linha pelo artefato. O pré-processamento limpa e estrutura a pergunta, o provisório marca onde recuperação e chamada de modelo pertencem dentro do mesmo caminho de código e o pós-processamento retorna um registro correspondente ao formato declarado de saída. Um teste unitário pode chamar preprocess e postprocess diretamente com valores enlatados, enquanto um teste de endpoint chama predict com entrada em formato de assinatura. Esse teste em camadas é o padrão profissional que o objetivo recompensa. No exame, identifique o flavour do artefato e depois verifique se pré-processamento resolve contexto em código, pós-processamento valida saída e assinatura mais dependências estão registradas. Perder qualquer peça localiza a falha.
+
+Um hábito de teste protege artefatos pyfunc de surpresas de serviço. Carregue o modelo registrado em um ambiente novo durante o pipeline e chame predict com os exemplos exatos de entrada guardados ao lado da assinatura, incluindo variações de campos opcionais. Cargas novas expõem dependências ausentes e importações não declaradas que sessões de notebook escondem por estado acumulado do kernel. A mesma chamada rápida em pipelines de implantação pega deriva de assinatura antes dos clientes. Enunciados de exame que descrevem artefatos que funcionavam para o autor e falhavam para todos os outros descrevem este teste ausente de carga limpa. Trate sucesso no ambiente do autor como nenhuma evidência e faça a carga nova com exemplos o portão de lançamento para flavour, assinatura e dependências juntas.
 
 ### Comparação
 
@@ -67,20 +104,72 @@ Trace uma linha pelo artefato. O pré-processamento limpa e estrutura a pergunta
 
 O contrato pyfunc carrega etapas determinísticas em código e reserva a chamada de modelo para a tarefa de linguagem.
 
-## Armadilhas comuns
+Um lote contém duas perguntas de clientes com permissões diferentes para documentos. Teste o modelo empacotado com as duas linhas em uma chamada. Verifique se o pré-processamento preserva o contexto de cada solicitação e se as citações retornadas continuam associadas à linha correta.
 
+:::predict Uma cadeia de notebook limpa uma pergunta, chama a recuperação e um modelo, e depois retorna texto bruto; o endpoint exige um registro de resposta validado com contexto opcional. O que o artefato pyfunc deve definir?
+Implemente o pré-processamento e o pós-processamento determinísticos em torno da chamada da cadeia, declare uma assinatura de modelo e as dependências e teste os exemplos exatos de entrada e saída em um ambiente novo. Valide ou recuse saídas malformadas antes de servir, para que os clientes recebam o formato de registro declarado.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-1-pyfunc-contract",
+  "type": "branch",
+  "title": "Empacote a cadeia como um contrato de serviço",
+  "start": "artefact",
+  "nodes": {
+    "artefact": {
+      "prompt": "Uma cadeia de notebook aceita uma pergunta e contexto opcional, mas o serviço precisa retornar um registro de resposta validado. Qual projeto de pacote o engenheiro deve testar?",
+      "choices": [
+        {
+          "label": "Implante o notebook como está e deixe o endpoint inferir o esquema de saída a partir do texto bruto.",
+          "verdict": "avoid",
+          "outcome": "O estado do notebook e o texto bruto podem quebrar o contrato do cliente",
+          "explain": "Um notebook não declara por si só a assinatura pyfunc, as dependências nem o formato de saída determinístico exigido pelo serviço."
+        },
+        {
+          "label": "Envolva o pré-processamento determinístico, a chamada de recuperação e do modelo e o pós-processamento em um modelo MLflow pyfunc com assinatura e dependências.",
+          "verdict": "best",
+          "outcome": "O artefato servido define o mesmo contrato de entrada e saída da cadeia",
+          "explain": "O pré-processamento resolve as entradas, a etapa do modelo executa a cadeia e o pós-processamento valida o registro. A assinatura e as dependências permitem um carregamento reproduzível.",
+          "next": "promotion"
+        }
+      ]
+    },
+    "promotion": {
+      "prompt": "O artefato registrado passou na avaliação, mas o trabalho de promoção propõe reconstruí-lo com as dependências atuais. O que o processo de lançamento deve fazer?",
+      "choices": [
+        {
+          "label": "Promova a versão registrada que foi avaliada e execute um teste rápido de carregamento em um ambiente novo com os exemplos de entrada armazenados.",
+          "verdict": "best",
+          "outcome": "O artefato lançado continua vinculado às evidências de avaliação",
+          "explain": "Reconstruir pode alterar as dependências e invalidar a avaliação anterior. Carregar em um ambiente limpo testa o modelo, a assinatura e o conjunto de dependências registrados."
+        },
+        {
+          "label": "Reconstrua durante a promoção e presuma que o pacote novo é equivalente porque o código do notebook não mudou.",
+          "verdict": "avoid",
+          "outcome": "As dependências implantadas podem ser diferentes das do artefato testado",
+          "explain": "A igualdade do código-fonte do notebook não comprova que o ambiente de dependências ou a versão do modelo sejam os mesmos. Promova a versão que foi avaliada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Servir células brutas de notebook em vez de um artefato pyfunc assinado com dependências.
 - Deixar resolução de contexto para prosa de prompt, em vez de código de pré-processamento.
 - Retornar texto bruto de geração sem etapa de validação de pós-processamento.
 - Registrar um modelo sem assinatura nem exemplos de entrada para clientes mirarem.
 - Testar apenas de ponta a ponta e nunca testar em unidade pré e pós-processamento sozinhos.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Empacote lógica de cadeia como modelo pyfunc com contrato de serviço predict.
 - Resolva campos e evidência em funções de pré-processamento fora da chamada de modelo.
 - Valide e molde saídas em pós-processamento antes de retornar registros.
 - Registre assinatura, dependências e exemplos de entrada com a versão do artefato.
+:::
 
 ## Resumo
 

@@ -1,13 +1,40 @@
 ---
 id: dbx-l-4.13
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.13
 lang: pt-br
-title: "Integrar servidores MCP gerenciados, externos e personalizados por necessidades da aplicação"
-summary: "Integrações MCP são decisões de classe de hospedagem por capacidade. Servidores gerenciados cobrem ferramentas nativas da plataforma com acesso governado. Servidores externos precisam de disciplina de conexão, credenciais e lista de permissão. Servidores personalizados ganham seu custo apenas para capacidades genuinamente internas. Cada integração declara identidade, escopo de ferramentas e comportamento de falha."
+title: Integrar servidores MCP gerenciados, externos e personalizados por necessidades da aplicação
+summary: Integrações MCP são decisões de classe de hospedagem por capacidade. Servidores gerenciados cobrem ferramentas nativas da plataforma
+  com acesso governado. Servidores externos precisam de disciplina de conexão, credenciais e lista de permissão. Servidores personalizados ganham
+  seu custo apenas para capacidades genuinamente internas. Cada integração declara identidade, escopo de ferramentas e comportamento de falha.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/mcp-tools
+  title: MCP servers for agents (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Model Context Protocol
+  - MCP
+- url: https://docs.databricks.com/aws/en/agents/
+  title: Develop agents on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Agent Bricks
+  - MLflow Tracing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um agente precisa de três capacidades: funções governadas Unity Catalog, um serviço hospedado GitHub e uma API interna artesanal de tickets que só a equipe pode expor. A equipe debate construir três servidores do zero. O engenheiro deve combinar cada necessidade a um arranjo MCP gerenciado, externo ou personalizado e declarar o dever de hospedagem e autenticação que cada escolha cria.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +66,9 @@ INTEGRATIONS = [
 ]
 ```
 
-Trabalhe a classificação antes de discutir código. Funções de catálogo são nativas da plataforma, então caminhos MCP gerenciados fornecem acesso governado com a menor nova hospedagem. O serviço de origem hospedado é operado por seu provedor, então a equipe registra conexões, delimita credenciais e permite apenas as ferramentas de que o agente precisa. A API de tickets não existe em nenhum outro lugar, então um servidor personalizado hospedado como aplicativo ganha seu custo de manutenção, com validação de argumentos e autenticação por chamador pertencentes à equipe. Cada classe falha de modo diferente quando negligenciada: caminhos gerenciados derivam com mudanças da plataforma, caminhos externos com mudanças do provedor, caminhos personalizados com lacunas de manutenção da equipe. Nomear classe, identidade, escopo de ferramentas e comportamento de falha por integração é o padrão completo de resposta para este objetivo. A promoção entre ambientes deve mover um artefato registrado, e não uma cópia reconstruída. Registre uma vez, avalie a versão registrada e promova essa mesma versão mantendo prompt e índice com que ela foi avaliada. Uma reconstrução durante a promoção pode mudar silenciosamente uma dependência e invalidar a avaliação que justificou o lançamento. Se um enunciado oferece escolha entre reconstruir e promover, promover é a resposta disciplinada neste domínio. Revisões de implantação devem ensaiar as operações tediosas antes do lançamento empolgante. Teste rollback da versão do modelo, do alias de prompt e do vínculo de índice separadamente e depois teste reverter o conjunto coerente junto. Confirme que registros da versão anterior permanecem consultáveis após rollback, porque análise de incidentes precisa dos dois lados do limite. Verifique que permissões ainda negam usuários restritos no caminho revertido, pois concessões emergenciais de acesso feitas durante o lançamento têm hábito de virar permanentes. Uma equipe que ensaiou esses movimentos restaura o serviço em minutos. Uma equipe que os ensaia pela primeira vez durante um incidente visível a executivos os aprenderá a preço cheio. Descrições de ferramentas para servidores MCP precisam da mesma disciplina de propriedade que subagentes supervisores. Cada ferramenta exposta deve declarar seu propósito, argumentos aceitáveis, efeitos colaterais e condições de recusa em linguagem sobre a qual o agente chamador possa rotear. Descrições vagas de ferramentas causam os mesmos sintomas de roteamento errado que descrições vagas de subagentes, uma camada abaixo. Revise descrições de ferramentas sempre que a API subjacente mudar e teste o roteamento com pedidos representativos de agentes por ferramenta. Cenários de exame que descrevem agentes chamando a ferramenta interna errada frequentemente remontam à qualidade de descrição, e não à capacidade do modelo. Ferramentas gerenciadas e externas herdam descrições do provedor, então o dever de revisão da equipe muda para selecionar e delimitar, em vez de reescrevê-las.
+Trabalhe a classificação antes de discutir código. Funções de catálogo são nativas da plataforma, então caminhos MCP gerenciados fornecem acesso governado com a menor nova hospedagem. O serviço de origem hospedado é operado por seu provedor, então a equipe registra conexões, delimita credenciais e permite apenas as ferramentas de que o agente precisa. A API de tickets não existe em nenhum outro lugar, então um servidor personalizado hospedado como aplicativo ganha seu custo de manutenção, com validação de argumentos e autenticação por chamador pertencentes à equipe. Cada classe falha de modo diferente quando negligenciada: caminhos gerenciados derivam com mudanças da plataforma, caminhos externos com mudanças do provedor, caminhos personalizados com lacunas de manutenção da equipe. Nomear classe, identidade, escopo de ferramentas e comportamento de falha por integração é o padrão completo de resposta para este objetivo.
+
+Descrições de ferramentas para servidores MCP precisam da mesma disciplina de propriedade que subagentes supervisores. Cada ferramenta exposta deve declarar seu propósito, argumentos aceitáveis, efeitos colaterais e condições de recusa em linguagem sobre a qual o agente chamador possa rotear. Descrições vagas de ferramentas causam os mesmos sintomas de roteamento errado que descrições vagas de subagentes, uma camada abaixo. Revise descrições de ferramentas sempre que a API subjacente mudar e teste o roteamento com pedidos representativos de agentes por ferramenta. Cenários de exame que descrevem agentes chamando a ferramenta interna errada frequentemente remontam à qualidade de descrição, e não à capacidade do modelo. Ferramentas gerenciadas e externas herdam descrições do provedor, então o dever de revisão da equipe muda para selecionar e delimitar, em vez de reescrevê-las.
 
 ### Comparação
 
@@ -51,20 +80,72 @@ Trabalhe a classificação antes de discutir código. Funções de catálogo sã
 
 Classe de hospedagem segue propriedade de capacidade. Necessidades comoditizadas da plataforma não devem virar servidores personalizados.
 
-## Armadilhas comuns
+Uma equipe quer que seu assistente consulte um catálogo governado e um serviço de agendamento de parceiro. Comece registrando as operações realmente necessárias. Ler descrições do catálogo e enviar uma alteração de agendamento têm consequências diferentes. Verifique se uma integração gerenciada compatível já oferece a consulta aprovada ao catálogo. Para o serviço do parceiro, estabeleça quem opera o servidor, qual identidade o acessa e como as falhas são relatadas. Considere código personalizado somente diante de uma lacuna de capacidade documentada e com um responsável de manutenção identificado. Teste separadamente a operação de leitura e uma alteração recusada. O responsável pelo serviço deve conseguir rastrear qual ferramenta tratou cada solicitação e confirmar que uma alteração rejeitada deixou o agendamento intacto.
 
+:::predict Um agente precisa de funções do Unity Catalog, GitHub hospedado e uma API interna personalizada de chamados. A equipe precisa criar os três servidores MCP?
+Não. Use a opção gerenciada para as funções compatíveis do Unity Catalog, um servidor externo para o GitHub hospedado e um servidor personalizado para a API interna. Verifique as permissões, a responsabilidade e os contratos das ferramentas em cada caso.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-13-mcp-selection",
+  "type": "branch",
+  "title": "Associe a responsabilidade pelo servidor MCP à capacidade",
+  "start": "catalog",
+  "nodes": {
+    "catalog": {
+      "prompt": "O agente precisa de funções governadas do Unity Catalog. A equipe propõe escrever um servidor MCP personalizado, embora uma opção gerenciada ofereça suporte à capacidade necessária. O que a equipe de plataforma deve avaliar?",
+      "choices": [
+        {
+          "label": "Use a opção MCP gerenciada para a capacidade compatível do catálogo e verifique seu contrato de acesso.",
+          "verdict": "best",
+          "outcome": "A integração gerenciada compatível evita responsabilidade desnecessária pelo servidor",
+          "explain": "A capacidade já está disponível por uma opção gerenciada. A equipe deve verificar as permissões e o contrato, em vez de recriá-la sem necessidade.",
+          "next": "ticket"
+        },
+        {
+          "label": "Crie todos os servidores do zero para que todas as integrações usem código idêntico.",
+          "verdict": "avoid",
+          "outcome": "A equipe assume trabalho evitável de implementação e manutenção",
+          "explain": "Um único estilo de implementação não é obrigatório. Escolha o tipo de servidor de acordo com a capacidade, a responsabilidade e a necessidade da aplicação."
+        }
+      ]
+    },
+    "ticket": {
+      "prompt": "O mesmo agente precisa de um serviço GitHub hospedado e de uma API personalizada interna de chamados que só a equipe pode expor. Que opções de servidor são adequadas?",
+      "choices": [
+        {
+          "label": "Use o servidor Unity Catalog gerenciado para os dois serviços sem verificar o suporte às ferramentas.",
+          "verdict": "avoid",
+          "outcome": "O servidor escolhido talvez não exponha nenhuma das capacidades necessárias",
+          "explain": "O suporte do servidor gerenciado é específico para cada capacidade. Verifique o contrato e use servidores externos ou personalizados quando a aplicação exigir."
+        },
+        {
+          "label": "Conecte o serviço hospedado por meio do servidor MCP externo dele e crie um servidor personalizado para a API interna.",
+          "verdict": "best",
+          "outcome": "Cada capacidade tem um servidor com o responsável adequado",
+          "explain": "A integração hospedada e a API interna personalizada têm responsabilidades diferentes. Associar o tipo de servidor à capacidade evita reconstruir o serviço hospedado e mantém o controle da API privada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Construir servidores personalizados para capacidades que a plataforma já fornece gerenciadas.
 - Conectar servidores externos com exposição irrestrita de dados e nenhuma lista de permissão de ferramentas.
 - Embutir credenciais externas em código de agente, em vez de conexões governadas.
 - Expor APIs internas como ferramentas sem validação de argumentos nem autenticação por chamador.
 - Ignorar comportamento de falha quando uma classe de servidor está indisponível durante execuções de agente.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Classifique cada capacidade necessária como gerenciada, externa ou personalizada, por propriedade.
 - Consuma ferramentas gerenciadas da plataforma sem hospedagem personalizada desnecessária.
 - Governe conexões externas com credenciais delimitadas e listas de permissão de ferramentas.
 - Seja dono de hospedagem, validação, autenticação e registro de auditoria para servidores MCP personalizados.
+:::
 
 ## Resumo
 

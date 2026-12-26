@@ -1,13 +1,38 @@
 ---
 id: dbx-l-4.11
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.11
 lang: pt-br
-title: "Configurar um armazenamento persistente para memória intermediária e informação estruturada"
-summary: "Sessões guardam o estado de trabalho de uma interação entre reinicializações. Memória durável persiste conhecimento entre conversas sob regras de consentimento e retenção. Armazenamentos estruturados, e não prosa de prompt, são o sistema de registro. Chaves e escritas idempotentes tornam retomada e nova tentativa seguras. Caminhos de exclusão fazem parte da configuração de estado, e não polimento posterior."
+title: Configurar um armazenamento persistente para memória intermediária e informação estruturada
+summary: Sessões guardam o estado de trabalho de uma interação entre reinicializações. Memória durável persiste conhecimento entre conversas sob
+  regras de consentimento e retenção. Armazenamentos estruturados, e não prosa de prompt, são o sistema de registro. Chaves e escritas idempotentes
+  tornam retomada e nova tentativa seguras. Caminhos de exclusão fazem parte da configuração de estado, e não polimento posterior.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/custom-agents/stateful-agents
+  title: Agent memory and sessions (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Agent memory and sessions
+- url: https://docs.databricks.com/aws/en/delta/
+  title: What is Delta Lake in Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Delta Lake
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um assistente em várias etapas perde contexto entre etapas. Resultados de ferramentas, preferências de usuário aprendidas em uma sessão e estado intermediário de raciocínio vivem apenas em texto de prompt, então uma reinicialização ou uma conversa mais longa corrompe o fluxo. O engenheiro deve configurar um armazenamento persistente de dados para memória intermediária e informação estruturada, com sessões delimitadas a uma interação e memória durável governada separadamente.
+:::
 
 ## O que você precisa saber
 
@@ -46,7 +71,9 @@ def resume_stage(session_record, stage_name):
     return session_record['stage_results'].get(stage_name)
 ```
 
-Os dois registros vivem em escopos diferentes por um motivo. O registro de sessão carrega resultados intermediários de etapas sob uma chave de sessão, para um trabalhador reiniciado poder retomar na verificação de compatibilidade, em vez de refazer a consulta de garantia. O registro de memória carrega preferências duráveis sob uma chave de usuário, governadas por regras de retenção e consentimento, e nunca mesclado silenciosamente a sessões sem relação. Leitores buscam por chave, em vez de reler histórico de prompt. Revisores devem pedir desenho de chaves, comportamento de nova tentativa, regra de retenção e caminho de exclusão para cada loja da proposta. Perder qualquer resposta localiza a falha de estado que o enunciado de exame plantou, seja sintoma contexto perdido, novas tentativas duplicadas ou carregamento de privacidade. Um artefato de implantação é reproduzível apenas quanto a sua dependência menos visível. Liste modelo, modelo de embedding, índice ou tabela, prompt e cada versão de pacote antes de chamar uma montagem de terminada. Quando um endpoint de serviço se comporta mal, essa lista diz qual camada testar primeiro e para o erro comum de reconstruir a cadeia enquanto a falha real está em um índice desatualizado. Guarde a lista com a versão do modelo, e não em uma mensagem de chat. Revisões de implantação devem ensaiar as operações tediosas antes do lançamento empolgante. Teste rollback da versão do modelo, do alias de prompt e do vínculo de índice separadamente e depois teste reverter o conjunto coerente junto. Confirme que registros da versão anterior permanecem consultáveis após rollback, porque análise de incidentes precisa dos dois lados do limite. Verifique que permissões ainda negam usuários restritos no caminho revertido, pois concessões emergenciais de acesso feitas durante o lançamento têm hábito de virar permanentes. Uma equipe que ensaiou esses movimentos restaura o serviço em minutos. Uma equipe que os ensaia pela primeira vez durante um incidente visível a executivos os aprenderá a preço cheio. Dimensionamento e retenção de loja de sessões merecem atenção operacional junto com desenho lógico. Sessões longevas acumulam resultados de ferramentas e transcrições, então o desenho declara vida máxima de sessão, comportamento de arquivamento para interações concluídas e alertas de capacidade para a loja. Lojas de memória crescem usuário por usuário, tornando teste de caminho de exclusão e exportação por usuário um dever recorrente, e não tarefa de lançamento. Essas cláusulas operacionais raramente aparecem em demonstrações, razão pela qual cenários de exame codificam falhas de estado como crescimento sem limite ou históricos impossíveis de apagar. Configure retenção e exclusão na criação, monitore crescimento da loja por escopo e ensaie uma exclusão de usuário antes de reguladores pedirem prova.
+Os dois registros vivem em escopos diferentes por um motivo. O registro de sessão carrega resultados intermediários de etapas sob uma chave de sessão, para um trabalhador reiniciado poder retomar na verificação de compatibilidade, em vez de refazer a consulta de garantia. O registro de memória carrega preferências duráveis sob uma chave de usuário, governadas por regras de retenção e consentimento, e nunca mesclado silenciosamente a sessões sem relação. Leitores buscam por chave, em vez de reler histórico de prompt. Revisores devem pedir desenho de chaves, comportamento de nova tentativa, regra de retenção e caminho de exclusão para cada loja da proposta. Perder qualquer resposta localiza a falha de estado que o enunciado de exame plantou, seja sintoma contexto perdido, novas tentativas duplicadas ou carregamento de privacidade.
+
+Dimensionamento e retenção de loja de sessões merecem atenção operacional junto com desenho lógico. Sessões longevas acumulam resultados de ferramentas e transcrições, então o desenho declara vida máxima de sessão, comportamento de arquivamento para interações concluídas e alertas de capacidade para a loja. Lojas de memória crescem usuário por usuário, tornando teste de caminho de exclusão e exportação por usuário um dever recorrente, e não tarefa de lançamento. Essas cláusulas operacionais raramente aparecem em demonstrações, razão pela qual cenários de exame codificam falhas de estado como crescimento sem limite ou históricos impossíveis de apagar. Configure retenção e exclusão na criação, monitore crescimento da loja por escopo e ensaie uma exclusão de usuário antes de reguladores pedirem prova.
 
 ### Comparação
 
@@ -59,20 +86,72 @@ Os dois registros vivem em escopos diferentes por um motivo. O registro de sess�
 
 Sessões delimitam uma interação. Memória persiste deliberadamente sob governança. Prompts renderizam apenas estado selecionado.
 
-## Armadilhas comuns
+Um cliente abre uma nova conversa de suporte depois de um caso anterior ter sido encerrado. O assistente ainda cita o endereço de entrega anterior. Inspecione como a aplicação seleciona a chave da conversa, quando os valores armazenados expiram e quais campos devem sobreviver ao encerramento. Teste duas conversas do mesmo cliente em paralelo. Atualizar um endereço de entrega deve deixar o outro caso inalterado. Confirme que dados expirados não são mais retornados.
 
+:::predict Uma reinicialização do worker perde resultados de ferramentas, novas tentativas acrescentam duplicatas e não há um caminho para excluir preferências do usuário. Que projeto de estado resolve os três problemas?
+Persista os resultados das etapas usando uma chave de sessão e comportamento idempotente de sobrescrita ou upsert. Armazene as preferências duráveis separadamente, sob uma chave de usuário governada, com regras de acesso, retenção, consentimento e exclusão. Insira nos prompts apenas os campos selecionados.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-11-state-store",
+  "type": "branch",
+  "title": "Persista o estado da sessão com escopo deliberado",
+  "start": "session",
+  "nodes": {
+    "session": {
+      "prompt": "Uma reinicialização do worker perde o resultado de uma consulta de garantia e uma nova tentativa acrescenta o mesmo resultado da etapa duas vezes. Que padrão de armazenamento de estado o engenheiro deve usar?",
+      "choices": [
+        {
+          "label": "Grave os resultados intermediários sob uma chave de sessão com comportamento idempotente de sobrescrita ou upsert e permita que as etapas seguintes os leiam por essa chave.",
+          "verdict": "best",
+          "outcome": "Uma etapa reiniciada pode continuar sem duplicar o estado",
+          "explain": "Um estado persistente nomeado sobrevive às reinicializações do worker. Gravações repetíveis com chave evitam que novas tentativas criem resultados duplicados para as etapas seguintes.",
+          "next": "memory"
+        },
+        {
+          "label": "Mantenha todos os resultados anteriores de ferramentas apenas em um prompt longo e reinicie a conversa inteira após uma falha.",
+          "verdict": "avoid",
+          "outcome": "A recuperação ainda depende de um histórico frágil de prompts em memória",
+          "explain": "O texto do prompt não é um sistema durável de registro e pode ser truncado ou perdido durante reinicializações."
+        }
+      ]
+    },
+    "memory": {
+      "prompt": "A equipe também armazena as preferências de idioma do usuário entre sessões. Que regra adicional deve acompanhar essa memória durável?",
+      "choices": [
+        {
+          "label": "Armazene as preferências indefinidamente sob a chave da sessão para que qualquer conversa futura possa reutilizá-las.",
+          "verdict": "avoid",
+          "outcome": "O estado da sessão e a memória durável foram combinados indevidamente",
+          "explain": "Preferências que persistem entre sessões precisam de um escopo de usuário deliberado e regras de governança, não de um registro de sessão indefinido."
+        },
+        {
+          "label": "Defina a chave de usuário, as permissões de leitura, o período de retenção, a base de consentimento e um caminho de exclusão testado.",
+          "verdict": "best",
+          "outcome": "O estado entre sessões tem um ciclo de governança explícito",
+          "explain": "A memória durável pode conter informações pessoais. O escopo e a exclusão devem ser projetados junto com o armazenamento, e não acrescentados depois de uma solicitação."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Manter estado intermediário apenas em texto de prompt que reinicializações e novas tentativas corrompem.
 - Mesclar estado de trabalho de sessão com memória durável de usuário em uma única loja indiferenciada.
 - Anexar resultados de etapas sob nova tentativa para etapas posteriores lerem duplicadas.
 - Configurar retenção para sempre sem caminho de exclusão para estado pessoal.
 - Deixar preferências vazarem entre usuários ou contextos por chaves compartilhadas de estado.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Separe estado de trabalho delimitado por sessão de memória durável governada.
 - Guarde resultados intermediários como registros estruturados com chave, renderizados seletivamente em prompts.
 - Declare retenção, permissões e caminhos de exclusão para cada loja de estado.
 - Desenhe chaves e comportamento de nova tentativa para qualquer trabalhador poder retomar uma etapa.
+:::
 
 ## Resumo
 

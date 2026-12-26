@@ -1,13 +1,40 @@
 ---
 id: dbx-l-3.1
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.1
 lang: pt-br
-title: "Selecionar LangChain e ferramentas similares para uma aplicação de IA generativa"
-summary: "A seleção de framework começa de um inventário de componentes, e não de familiaridade. Integração com a plataforma e suporte a tracing são critérios de seleção no Databricks. Fluxos fixos precisam de cadeias, enquanto escolha dinâmica de ferramentas precisa de um runtime de agente. Propriedade de dependências e teste de atualizações pertencem à decisão. Chamadas escritas à mão continuam certas para superfícies de chamada muito pequenas."
+title: Selecionar LangChain e ferramentas similares para uma aplicação de IA generativa
+summary: A seleção de framework começa de um inventário de componentes, e não de familiaridade. Integração com a plataforma e suporte a tracing
+  são critérios de seleção no Databricks. Fluxos fixos precisam de cadeias, enquanto escolha dinâmica de ferramentas precisa de um runtime de
+  agente. Propriedade de dependências e teste de atualizações pertencem à decisão. Chamadas escritas à mão continuam certas para superfícies de
+  chamada muito pequenas.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/tracing/overview
+  title: MLflow Tracing overview (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - MLflow Tracing
+- url: https://docs.databricks.com/aws/en/mlflow/
+  title: MLflow on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - MLflow
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma equipe deve montar uma aplicação RAG no Databricks e debate frameworks. Um desenvolvedor quer chamadas escritas à mão em tudo, outro quer uma framework completa de agentes para um fluxo simples de prompt e recuperação, e um terceiro cita o LangChain porque protótipos anteriores o usaram. O responsável pede uma seleção baseada nos componentes de que a aplicação realmente precisa, no suporte a tracing disponível e no custo da dependência do framework, e não na familiaridade.
+:::
 
 ## O que você precisa saber
 
@@ -44,7 +71,9 @@ def fits(requirements, capabilities):
     return all(capabilities.get(name, False) for name, wanted in requirements.items() if wanted)
 ```
 
-Execute o inventário antes de nomear produtos. A coluna de necessidades mostra um fluxo fixo de recuperação com tracing, que aponta para componentes de cadeia de um framework com integrações Databricks e MLflow, e para longe de um runtime de agente cuja escolha dinâmica de ferramentas ninguém exigiu. Se um requisito posterior adicionar seleção genuína de ferramentas, a coluna de capacidades muda e a seleção é revisitada com evidência. Esse hábito de revisão importa para manutenção e é o padrão de resposta que o exame busca: inventário de componentes primeiro, integração com a plataforma depois, formato de runtime em terceiro, propriedade de dependência sempre declarada. Popularidade nunca aparece na função, porque popularidade não é requisito. Trate cada mudança de prompt durante o desenvolvimento como um experimento com uma variável de cada vez. Mude a instrução, ou o contexto recuperado, ou o modelo, e depois reexecute o mesmo pequeno conjunto rotulado. Mudar três coisas ao mesmo tempo produz uma pontuação e nenhuma explicação, e a explicação é a parte de que você precisa quando a pontuação cai em produção. Um registro curto de execução que nomeia a única variável mudada ao lado do desfecho é disciplina suficiente para a maioria das equipes. A busca por casos-limite deve ser agendada, e não deixada à inspiração. Mantenha uma lista de entradas incômodas conhecidas por quebrar sistemas de linguagem, como instruções embutidas em evidência, campos ausentes, fontes conflitantes, entradas muito longas e pedidos em cada idioma suportado. Execute essa lista após cada mudança material em prompts, modelos, recuperação ou guardrails, mesmo quando métricas principais melhoram. Métricas principais fazem média sobre o tráfego que você já trata bem. Listas de borda sondam o tráfego que você trata mal. Cenários de exame são construídos de listas de borda em forma de prosa, razão pela qual candidatos que praticam com entradas incômodas reconhecem o defeito plantado em um enunciado antes de ler as opções. Um pico de seleção resolve debates de frameworks mais rápido do que trocas de opiniões. Construa a fatia mais fina de ponta a ponta, um prompt por um endpoint até uma resposta analisada, em cada abordagem candidata séria, e compare tamanho de diferença, qualidade de tracing e risco de atualização nessa fatia. O pico é descartável por desenho, então seu custo é delimitado e sua evidência é concreta. Equipes que pulam picos escolhem frameworks por familiaridade com tutoriais e descobrem fricção de integração durante a construção real. Enunciados de exame que descrevem um framework que parecia simples em exemplos, mas brigou com o endpoint da plataforma, descrevem realmente um pico ausente. Prototipe primeiro a costura de integração, porque costuras são onde escolhas de frameworks sucedem ou falham.
+Execute o inventário antes de nomear produtos. A coluna de necessidades mostra um fluxo fixo de recuperação com tracing, que aponta para componentes de cadeia de um framework com integrações Databricks e MLflow, e para longe de um runtime de agente cuja escolha dinâmica de ferramentas ninguém exigiu. Se um requisito posterior adicionar seleção genuína de ferramentas, a coluna de capacidades muda e a seleção é revisitada com evidência. Esse hábito de revisão importa para manutenção e é o padrão de resposta que o exame busca: inventário de componentes primeiro, integração com a plataforma depois, formato de runtime em terceiro, propriedade de dependência sempre declarada. Popularidade nunca aparece na função, porque popularidade não é requisito.
+
+Um pico de seleção resolve debates de frameworks mais rápido do que trocas de opiniões. Construa a fatia mais fina de ponta a ponta, um prompt por um endpoint até uma resposta analisada, em cada abordagem candidata séria, e compare tamanho de diferença, qualidade de tracing e risco de atualização nessa fatia. O pico é descartável por desenho, então seu custo é delimitado e sua evidência é concreta. Equipes que pulam picos escolhem frameworks por familiaridade com tutoriais e descobrem fricção de integração durante a construção real. Enunciados de exame que descrevem um framework que parecia simples em exemplos, mas brigou com o endpoint da plataforma, descrevem realmente um pico ausente. Prototipe primeiro a costura de integração, porque costuras são onde escolhas de frameworks sucedem ou falham.
 
 ### Comparação
 
@@ -57,20 +86,70 @@ Execute o inventário antes de nomear produtos. A coluna de necessidades mostra 
 
 Um framework é selecionado contra um inventário. Familiaridade e popularidade não são itens de inventário.
 
-## Armadilhas comuns
+:::predict A aplicação segue um fluxo fixo de pergunta → recuperação → prompt → resposta e precisa chamar um endpoint Databricks e gerar rastreamentos do MLflow; não há escolha dinâmica de ferramentas. A equipe deve selecionar um ambiente completo de agentes porque ele é popular?
+Não. Faça o inventário dos componentes necessários, confirme a integração da estrutura com endpoint, recuperação e rastreamento, e compare responsabilidade por dependências e atualizações. Uma sequência fixa é uma cadeia; evite a complexidade de um agente salvo se a tarefa exigir que o modelo escolha ferramentas dinamicamente.
+:::
 
+```oca-lab
+{
+  "id": "dbx-genai-3-1-framework-fit",
+  "type": "branch",
+  "title": "Escolha uma estrutura para o fluxo RAG fixo",
+  "start": "runtime",
+  "nodes": {
+    "runtime": {
+      "prompt": "A aplicação usa um fluxo fixo de recuperação seguida de resposta, com endpoint Databricks e rastreamento do MLflow. Não precisa escolher ferramentas dinamicamente. Que formato de execução a equipe deve avaliar?",
+      "choices": [
+        {
+          "label": "Escolha o ambiente completo de agentes porque é a estrutura mais popular da equipe.",
+          "verdict": "avoid",
+          "outcome": "A popularidade substitui o inventário de componentes e formato de execução",
+          "explain": "A popularidade não comprova compatibilidade de integração. O fluxo descrito não exige escolha dinâmica de ferramentas."
+        },
+        {
+          "label": "Use uma estrutura orientada a cadeias que integre endpoint, recuperação e rastreamento sem um ciclo de agente.",
+          "verdict": "best",
+          "outcome": "O formato de execução corresponde à sequência fixa descrita",
+          "explain": "O projeto já define a ordem das etapas. A complexidade de um agente não se justifica, a menos que um requisito posterior exija seleção dinâmica de ferramentas.",
+          "next": "spike"
+        }
+      ]
+    },
+    "spike": {
+      "prompt": "Dois candidatos alegam suporte aos componentes necessários. Que evidências devem decidir entre eles antes da implementação completa?",
+      "choices": [
+        {
+          "label": "Monte uma amostra enxuta de ponta a ponta e compare integração com endpoint, comportamento de recuperação, qualidade do rastreamento e responsabilidade pelas dependências.",
+          "verdict": "best",
+          "outcome": "O ponto de integração é testado com esforço limitado",
+          "explain": "Um teste pequeno torna visíveis os atritos da plataforma e a cobertura dos rastreamentos antes de a equipe assumir uma dependência e um caminho de atualização."
+        },
+        {
+          "label": "Escolha o candidato com o tutorial mais longo e deixe os testes de rastreamento para a produção.",
+          "verdict": "avoid",
+          "outcome": "O risco de integração com a plataforma é adiado até depois da decisão de projeto",
+          "explain": "Conhecer o tutorial não comprova compatibilidade com endpoint ou rastreamento. Esses requisitos devem ser verificados na amostra candidata."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Escolher um framework pela familiaridade do desenvolvedor antes de listar componentes exigidos.
 - Comprar um runtime de agente para um pipeline fixo que nunca precisa de escolha dinâmica de ferramentas.
 - Ignorar encaixe de tracing e integração de endpoint na plataforma Databricks.
 - Escrever à mão cada chamada para um agente grande baseado em ferramentas que precisa de contratos padrão.
 - Pular propriedade de atualizações para versões fixadas de framework e pacotes.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Faça inventário de componentes exigidos antes de comparar LangChain e ferramentas similares.
 - Pese integração de endpoint Databricks e suporte a tracing MLflow.
 - Combine cadeia versus runtime de agente com necessidades fixas versus dinâmicas de raciocínio.
 - Declare propriedade de dependência e teste de atualizações na seleção.
+:::
 
 ## Resumo
 

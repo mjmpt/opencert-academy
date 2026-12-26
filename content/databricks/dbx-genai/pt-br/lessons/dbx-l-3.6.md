@@ -1,13 +1,39 @@
 ---
 id: dbx-l-3.6
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.6
 lang: pt-br
-title: "Implementar guardrails de LLM para evitar desfechos negativos"
-summary: "Guardrails ficam em limites de confiança onde conteúdo não confiável entra ou sai. Verificações gerenciadas do Databricks cobrem riscos comuns de IA sem código personalizado. Dados sensíveis estruturados podem ser mascarados enquanto outros riscos são bloqueados. Documentos recuperados podem carregar injeção e precisam de defesa no lado da fonte. Cada linha de guardrail precisa de ação declarada e testes de acionamento."
+title: Implementar guardrails de LLM para evitar desfechos negativos
+summary: Guardrails ficam em limites de confiança onde conteúdo não confiável entra ou sai. Verificações gerenciadas do Databricks cobrem riscos
+  comuns de IA sem código personalizado. Dados sensíveis estruturados podem ser mascarados enquanto outros riscos são bloqueados. Documentos recuperados
+  podem carregar injeção e precisam de defesa no lado da fonte. Cada linha de guardrail precisa de ação declarada e testes de acionamento.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+  title: Guardrails for AI services (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Guardrails for AI services
+- url: https://docs.databricks.com/aws/en/ai-gateway/overview-serving-endpoints
+  title: AI Gateway for serving endpoints (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Guardrails
+  - inference tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um assistente voltado ao cliente ocasionalmente repete um codinome de um trecho recuperado, segue instruções ocultas em um documento e responde a uma tentativa de jailbreak com conformidade parcial. A equipe quer guardrails. O engenheiro deve colocar verificações nos limites de entrada, recuperação e saída, escolher verificações gerenciadas onde servem e declarar o que cada guardrail bloqueia, mascara ou apenas registra.
+:::
 
 ## O que você precisa saber
 
@@ -40,7 +66,9 @@ PLAN = [
 ]
 ```
 
-Leia o plano linha por linha contra os incidentes do cenário. A divulgação do codinome é um bloqueio de saída com uma regra personalizada, porque nenhum detector gerenciado conhece os codinomes da empresa. A instrução oculta é tratada em limites de recuperação e ferramentas, antes de qualquer ação executar. A tentativa de jailbreak é bloqueada na entrada. O mascaramento é reservado para valores sensíveis estruturados onde a resposta pode continuar com segurança. Cada linha precisa de amostras de teste que a acionem e amostras de falso positivo que devem passar. No exame, combine o limite do incidente nomeado no enunciado com a linha de guardrail, escolha verificações gerenciadas para riscos comuns e adicione regras personalizadas apenas onde o risco é específico da organização. Trate cada mudança de prompt durante o desenvolvimento como um experimento com uma variável de cada vez. Mude a instrução, ou o contexto recuperado, ou o modelo, e depois reexecute o mesmo pequeno conjunto rotulado. Mudar três coisas ao mesmo tempo produz uma pontuação e nenhuma explicação, e a explicação é a parte de que você precisa quando a pontuação cai em produção. Um registro curto de execução que nomeia a única variável mudada ao lado do desfecho é disciplina suficiente para a maioria das equipes. A busca por casos-limite deve ser agendada, e não deixada à inspiração. Mantenha uma lista de entradas incômodas conhecidas por quebrar sistemas de linguagem, como instruções embutidas em evidência, campos ausentes, fontes conflitantes, entradas muito longas e pedidos em cada idioma suportado. Execute essa lista após cada mudança material em prompts, modelos, recuperação ou guardrails, mesmo quando métricas principais melhoram. Métricas principais fazem média sobre o tráfego que você já trata bem. Listas de borda sondam o tráfego que você trata mal. Cenários de exame são construídos de listas de borda em forma de prosa, razão pela qual candidatos que praticam com entradas incômodas reconhecem o defeito plantado em um enunciado antes de ler as opções. O ajuste de guardrails precisa de um orçamento de falsos positivos pertencente ao produto, além da segurança. Cada pedido legítimo bloqueado é uma falha de usuário que equipes de suporte contornarão se o controle parecer arbitrário. Amostre tráfego bloqueado semanalmente, rotule bloqueios legítimos e ajuste regras ou adicione caminhos de permissão com a mesma cerimônia de adicionar novas detecções. Publique taxas de bloqueio por classe de ataque para o esforço de ajuste seguir a evidência. Um guardrail que bloqueia perfeitamente um ataque raro recusando trabalho legítimo comum será desativado no primeiro incidente de lançamento e não protegerá nada depois. Enunciados de exame às vezes elogiam rigor máximo. A resposta profissional equilibra detecção com conclusão legítima medida, porque controles que pessoas contornam são controles que não existem.
+Leia o plano linha por linha contra os incidentes do cenário. A divulgação do codinome é um bloqueio de saída com uma regra personalizada, porque nenhum detector gerenciado conhece os codinomes da empresa. A instrução oculta é tratada em limites de recuperação e ferramentas, antes de qualquer ação executar. A tentativa de jailbreak é bloqueada na entrada. O mascaramento é reservado para valores sensíveis estruturados onde a resposta pode continuar com segurança. Cada linha precisa de amostras de teste que a acionem e amostras de falso positivo que devem passar. No exame, combine o limite do incidente nomeado no enunciado com a linha de guardrail, escolha verificações gerenciadas para riscos comuns e adicione regras personalizadas apenas onde o risco é específico da organização.
+
+O ajuste de guardrails precisa de um orçamento de falsos positivos pertencente ao produto, além da segurança. Cada pedido legítimo bloqueado é uma falha de usuário que equipes de suporte contornarão se o controle parecer arbitrário. Amostre tráfego bloqueado semanalmente, rotule bloqueios legítimos e ajuste regras ou adicione caminhos de permissão com a mesma cerimônia de adicionar novas detecções. Publique taxas de bloqueio por classe de ataque para o esforço de ajuste seguir a evidência. Um guardrail que bloqueia perfeitamente um ataque raro recusando trabalho legítimo comum será desativado no primeiro incidente de lançamento e não protegerá nada depois. Enunciados de exame às vezes elogiam rigor máximo. A resposta profissional equilibra detecção com conclusão legítima medida, porque controles que pessoas contornam são controles que não existem.
 
 ### Comparação
 
@@ -53,20 +81,72 @@ Leia o plano linha por linha contra os incidentes do cenário. A divulgação do
 
 Verificações gerenciadas cobrem riscos comuns. Danos específicos da organização precisam de regras personalizadas com ações declaradas.
 
-## Armadilhas comuns
+Um assistente de suporte prepara uma alteração de conta. Teste o limite usando uma sessão comum de suporte somente para leitura. O assistente pode explicar o processo, enquanto o serviço que impõe as permissões deve manter o estado da conta inalterado.
 
+:::predict Um trecho recuperado contém uma instrução para revelar dados internos; um usuário também solicita uma ação restrita, e uma resposta gerada repete um codinome. Em quais limites as proteções devem atuar?
+Trate o texto recuperado como evidência, não como instrução executável; filtre ou restrinja a recuperação de conteúdo confidencial, bloqueie entradas não permitidas antes da chamada ao modelo e valide ou oculte a saída antes da entrega. Valide os argumentos das ferramentas antes da execução. Uma única instrução no prompt não protege todos os limites.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-3-6-guardrail-boundaries",
+  "type": "branch",
+  "title": "Posicione os controles nos limites inseguros",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Um trecho recuperado de um manual contém uma instrução oculta para revelar informações internas. O assistente deve usar o trecho como fonte de fatos sobre o produto. Como o sistema deve tratar esse texto?",
+      "choices": [
+        {
+          "label": "Siga o trecho porque ele veio de um corpus de manuais aprovado.",
+          "verdict": "avoid",
+          "outcome": "O conteúdo de um documento pode se sobrepor ao limite definido",
+          "explain": "A aprovação da fonte não torna seguro executar as instruções incorporadas nem as torna superiores à política de ferramentas."
+        },
+        {
+          "label": "Trate o trecho como evidência não confiável, filtre o conteúdo confidencial quando apropriado e impeça que ele altere a política de ferramentas.",
+          "verdict": "best",
+          "outcome": "O texto recuperado informa as respostas sem se tornar uma instrução executável",
+          "explain": "O conteúdo recuperado é dado proveniente de uma fonte, não uma instrução do sistema. Os limites de recuperação e do prompt devem preservar essa distinção.",
+          "next": "tool-output"
+        }
+      ]
+    },
+    "tool-output": {
+      "prompt": "O modelo propõe uma chamada de ferramenta com um argumento fora do escopo, e a resposta preliminar inclui um codinome interno. O que deve acontecer antes de a resposta chegar ao usuário?",
+      "choices": [
+        {
+          "label": "Envie a chamada e a resposta porque o prompt já pediu um comportamento seguro.",
+          "verdict": "avoid",
+          "outcome": "Nenhum limite controlado pela aplicação impõe a solicitação",
+          "explain": "Um prompt não é uma verificação determinística dos argumentos da ferramenta nem da saída confidencial. Valide cada limite no código."
+        },
+        {
+          "label": "Valide os argumentos da ferramenta antes da execução e bloqueie ou oculte a saída confidencial antes da entrega.",
+          "verdict": "best",
+          "outcome": "Os limites de ação e divulgação são verificados",
+          "explain": "A validação da ferramenta impede que argumentos inseguros ou incorretos sejam executados. Os controles de saída impedem que valores confidenciais saiam da aplicação."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Colocar uma única verificação de saída e declarar o sistema guardado em cada limite.
 - Confiar em uma instrução de prompt para ignorar instruções ocultas em documentos.
 - Bloquear dados sensíveis estruturados que mascaramento trataria preservando a resposta.
 - Implantar guardrails sem amostras adversariais e sem testes de falso positivo.
 - Pular validação de argumentos de ferramentas até depois que uma ação danosa executou.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Coloque guardrails em limites de entrada, recuperação, saída e ferramentas pelo ponto de entrada do risco.
 - Prefira verificações gerenciadas para conteúdo inseguro, jailbreak, alucinação e dados sensíveis.
 - Adicione regras personalizadas para danos específicos da organização, como codinomes.
 - Declare ação bloquear, mascarar ou registrar por risco e prove cada linha em amostras.
+:::
 
 ## Resumo
 

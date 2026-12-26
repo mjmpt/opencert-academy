@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A customer facing endpoint needs continuous oversight after launch. Product wants quality trends, operations wants latency and error visibility, and compliance wants request and response records retained under governance. The engineer must combine inference tables for payload records with Agent Monitoring for quality and operational signals over the live endpoint.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ MONITORING_STACK = [
 ]
 ```
 
-Walk the scenario requests across the stack. Compliance receives governed Delta records with retention and permissions from the inference layer. Operations receives latency, error, and cost trends sliced by version from the monitoring layer. Product receives sampled quality trends with scorer definitions shared with evaluation. Nobody receives a raw firehose and a wish. In the exam, when a stem asks how a live endpoint is tracked, answer with layers and roles first, sampling and slicing second, and ownership third. Options that name only a dashboard, only a log table, or only user feedback each cover one layer of a three layer answer and should lose to the complete stack. Cost signals belong beside quality signals, not in a separate finance report that arrives a month later. Token volume per endpoint, per user group, and per request type shows whether a quality fix, such as more retrieved context, quietly multiplied the bill. Reviewing cost and quality together turns an abstract warning about expensive prompts into a concrete trade-off you can decide on with numbers from the same period. Monitoring reviews should start from decisions taken, not graphs admired. For each alert that fired, record whether it led to a rollback, an investigation, a dataset addition, or no action, and why. Signals that never change a decision are candidates for removal or threshold tuning, because they consume attention that real breaks need. Signals that repeatedly fire without owners are staffing findings, not tooling findings. This decision centred review keeps dashboards honest as traffic and features evolve. It also creates the trend history that lets a team defend alert budgets. In short, audit the monitoring system with the same rigour it applies to the monitored service. Live tracking reviews should close with a change log rehearsal. Pick a past release window and reconstruct, from inference tables and monitoring trends alone, which model, prompt, and index bindings served at each hour and where quality or latency moved. Gaps in that reconstruction are instrumentation defects to fix before the next incident demands the same trick under pressure. Teams that can replay their own history confidently answer regulator and customer questions in hours. Those that cannot, argue from memory. Exam stems about untraceable live behaviour are really about missing bindings in the monitoring design. Rehearse reconstruction until the record tells the story unaided.
+Walk the scenario requests across the stack. Compliance receives governed Delta records with retention and permissions from the inference layer. Operations receives latency, error, and cost trends sliced by version from the monitoring layer. Product receives sampled quality trends with scorer definitions shared with evaluation. Nobody receives a raw firehose and a wish. In the exam, when a stem asks how a live endpoint is tracked, answer with layers and roles first, sampling and slicing second, and ownership third. Options that name only a dashboard, only a log table, or only user feedback each cover one layer of a three layer answer and should lose to the complete stack.
+
+Live tracking reviews should close with a change log rehearsal. Pick a past release window and reconstruct, from inference tables and monitoring trends alone, which model, prompt, and index bindings served at each hour and where quality or latency moved. Gaps in that reconstruction are instrumentation defects to fix before the next incident demands the same trick under pressure. Teams that can replay their own history confidently answer regulator and customer questions in hours. Those that cannot, argue from memory. Exam stems about untraceable live behaviour are really about missing bindings in the monitoring design. Rehearse reconstruction until the record tells the story unaided.
 
 ### Comparison
 
@@ -68,20 +70,26 @@ Walk the scenario requests across the stack. Compliance receives governed Delta 
 
 Records, interpretation, sampling rules, and change alignment form one live tracking stack.
 
-## Common pitfalls
+A dashboard shows no requests from a newly deployed application during its first hour. The application owner has three successful response IDs. Compare the endpoint name and deployment time with the monitoring configuration. Look for the identifiers in the approved inference records and check the most recent ingestion time. A delay in recording can make a working endpoint look idle. If records are present but the chart is empty, check the chart’s version filter and time zone. Leave the interval marked incomplete until the discrepancy is explained. Record a known request and the time it became visible so the next operator has a measured reference.
 
+:::predict After launch, product needs quality trends, operations needs latency and error visibility, and compliance requires governed request and response records. What monitoring design should serve these needs?
+Combine inference tables and Agent Monitoring with scoped retention and access rules. Track quality and operational signals over live traffic, verify that records are governed, and define owners and response thresholds. Production monitoring complements pre-release evaluation rather than replacing it.
+:::
+
+:::warning Common pitfalls
 - Enabling payload logs with no monitoring interpretation or alert ownership.
 - Promising to judge every live response regardless of scorer economics.
 - Retaining inference records without governance, retention, or masking discipline.
 - Slicing trends without version bindings, blocking change attribution.
 - Treating user complaints as the monitoring system of record.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Enable inference tables for governed live request and response records.
 - Layer Agent Monitoring quality and operational signals over those records.
 - Sample traffic deliberately with shared scorers and owned alert thresholds.
 - Slice trends by version and change events for incident attribution.
+:::
 
 ## Summary
 

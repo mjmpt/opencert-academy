@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A release review mixes two reports. One shows labelled set scores from before launch comparing prompt versions. The other shows live traffic quality sampled from production traces, latency, and token spend trending upward after a corpus update. A manager asks why both reports exist if evaluation already passed the release. The engineer must separate the evaluation phase from the monitoring phase and state what each one proves.
+:::
 
 ## What you need to know
 
@@ -57,7 +57,9 @@ def monitor_live(traces, scorers):
     return {'phase': 'monitoring', 'inputs': 'production', 'decision': 'stay or investigate'}
 ```
 
-The functions look similar because the scorer machinery is shared. Their contracts differ in everything that matters: input source, expectation knowledge, timing relative to release, and the decision each supports. In the scenario, the pre release report proves the shipped combination on its labelled set, while the production report detects that a corpus change altered live behaviour afterwards. Both reports can be correct at once. A manager who asks why monitoring exists after evaluation passed has spotted the boundary, and the answer is that evaluation proof expires when the world changes. Name the phase, its inputs, and its decision, and lifecycle questions in the exam resolve quickly. Treat every prompt change during development as an experiment with one variable at a time. Change the instruction, or the retrieved context, or the model, then rerun the same small labelled set. Changing three things at once produces a score and no explanation, and the explanation is the part you need when the score falls in production. A short run log that names the single changed variable beside the outcome is enough discipline for most teams. Edge case hunting should be scheduled, not left to inspiration. Maintain a list of awkward inputs known to break language systems, such as instructions embedded in evidence, missing fields, conflicting sources, very long inputs, and requests in each supported language. Run that list after every material change to prompts, models, retrieval, or guardrails, even when headline metrics improve. Headline metrics average over the traffic you already handle well. Edge lists probe the traffic you handle badly. Exam scenarios are built from edge lists in prose form, which is why candidates who practise with awkward inputs recognise the planted defect in a stem before reading the options. Phase confusion often hides inside slide decks that merge offline scores and live charts into one success story. Separate the artefacts physically: evaluation reports carry dataset and scorer versions with threshold decisions, while monitoring reports carry time windows, traffic segments, and change aligned trends. A combined slide invites the audience to treat an offline pass as a live guarantee, which expires silently when corpora or traffic change. Keeping artefacts distinct forces the expiry conversation into every release review. The exam encodes this confusion by mixing report types in one stem. Naming each artefact phase, inputs, and decision is the fastest way to untangle it correctly under time pressure.
+The functions look similar because the scorer machinery is shared. Their contracts differ in everything that matters: input source, expectation knowledge, timing relative to release, and the decision each supports. In the scenario, the pre release report proves the shipped combination on its labelled set, while the production report detects that a corpus change altered live behaviour afterwards. Both reports can be correct at once. A manager who asks why monitoring exists after evaluation passed has spotted the boundary, and the answer is that evaluation proof expires when the world changes. Name the phase, its inputs, and its decision, and lifecycle questions in the exam resolve quickly.
+
+Phase confusion often hides inside slide decks that merge offline scores and live charts into one success story. Separate the artefacts physically: evaluation reports carry dataset and scorer versions with threshold decisions, while monitoring reports carry time windows, traffic segments, and change aligned trends. A combined slide invites the audience to treat an offline pass as a live guarantee, which expires silently when corpora or traffic change. Keeping artefacts distinct forces the expiry conversation into every release review. The exam encodes this confusion by mixing report types in one stem. Naming each artefact phase, inputs, and decision is the fastest way to untangle it correctly under time pressure.
 
 ### Comparison
 
@@ -70,20 +72,26 @@ The functions look similar because the scorer machinery is shared. Their contrac
 
 Shared scorers do not merge phases. Evaluation proof is scoped to its version and dataset.
 
-## Common pitfalls
+A candidate passes an offline test built from last quarter’s questions. In production, customers start asking about a new product that the test set never mentioned. Compare sampled live questions with the evaluation categories and measure how often the new product appears. Ask reviewers to label a representative selection, then add a separate slice to the next evaluation. Preserve the earlier set so the team can still detect regressions on established products.
 
+:::predict Before launch, a labelled dataset compares prompt versions; after a corpus update, production traces show rising latency and token spend. Why should the release review keep both reports?
+The labelled evaluation supports a pre-release compare, hold, or ship decision against known expectations. Production monitoring shows live changes, drift, incidents, latency, and cost after release. Use the live signals to investigate or roll back, then add confirmed defects to regression evaluation.
+:::
+
+:::warning Common pitfalls
 - Treating a pre release pass as a permanent guarantee under changing production traffic.
 - Calling live dashboard watching an evaluation of the next candidate version.
 - Using different scorers offline and online so drops cannot be compared.
 - Ignoring cost and latency signals because quality scores passed in evaluation.
 - Failing to route surprising production traces back into labelled evaluation sets.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place labelled pre release experiments in evaluation and live signals in monitoring.
 - State the decision each phase supports and the version scope of its proof.
 - Reuse scorers and trace shapes across phases without merging conclusions.
 - Close the loop by promoting reviewed production failures into evaluation sets.
+:::
 
 ## Summary
 

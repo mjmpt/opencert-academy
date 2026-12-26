@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support assistant must keep answers useful while card numbers and national identifiers in retrieved passages never reach users or logs. Blocking every response that contains a sensitive pattern would break legitimate billing help, since users often need the last digits discussion masked rather than refused. The engineer must use masking as a guardrail that meets the response performance objective without leaking structured sensitive data.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ def mask_value(value):
     return '***MASKED***' if value else value
 ```
 
-The placeholder function marks the contract rather than reimplementing detectors: matched structured values are replaced, surrounding legitimate text survives, and the raw value never reaches display or storage. Billing staff can still discuss the masked reference with the customer, which is the performance objective preserved. Custom codenames follow the adjacent custom rule path from domain three, blocking where placeholders would still leak context. When review asks where masking sits, answer with boundaries: incoming retrieved content, outgoing responses, and every log or table those flows touch. Mask late and the secret has already travelled. Mask at the boundaries and the whole pipeline stays useful without carrying raw values. Ownership closes most governance gaps. Name the person or team that approves a new data source, reviews a guardrail change, and can halt an endpoint that misbehaves. Technical controls without an owner decay as soon as the first urgent request bypasses them. In exam scenarios, phrases such as nobody reviewed the source or the team disabled the check to meet a deadline point at an ownership fault, and the fix is a named approver plus the technical control. Ownership gaps deserve the same instrumentation as technical gaps. Track how long source approvals wait, how often guardrail exceptions are requested, and which teams repeatedly bypass review under deadline pressure. Those process metrics reveal whether a control is hated because it is wrong or because staffing is missing. A control that everybody routes around protects nothing, however sound its design looks. Publishing approval turnaround and exception counts in operations reviews lets leadership fund the bottleneck instead of blaming the gate. Exam scenarios encode ownership faults as nobody reviewed phrases. The fix always pairs a technical control with a named owner measured on its operation. Masking reviews should inspect stored artefacts, not only live answers. Sample chunk tables, prompt traces, and inference records after configuration and search for raw patterns with the same detectors used at the boundary. A clean final answer beside dirty stored traces means masking was placed too late in the flow. Treat the search itself as a release gate with recorded results per store. Exam stems occasionally mention logs explicitly to test this placement reasoning. The correct design masks at ingestion and retrieval as well as output, then proves cleanliness in the stores reviewers can query later, because secrets at rest are the breach that survives the conversation ending.
+The placeholder function marks the contract rather than reimplementing detectors: matched structured values are replaced, surrounding legitimate text survives, and the raw value never reaches display or storage. Billing staff can still discuss the masked reference with the customer, which is the performance objective preserved. Custom codenames follow the adjacent custom rule path from domain three, blocking where placeholders would still leak context. When review asks where masking sits, answer with boundaries: incoming retrieved content, outgoing responses, and every log or table those flows touch. Mask late and the secret has already travelled. Mask at the boundaries and the whole pipeline stays useful without carrying raw values.
+
+Masking reviews should inspect stored artefacts, not only live answers. Sample chunk tables, prompt traces, and inference records after configuration and search for raw patterns with the same detectors used at the boundary. A clean final answer beside dirty stored traces means masking was placed too late in the flow. Treat the search itself as a release gate with recorded results per store. Exam stems occasionally mention logs explicitly to test this placement reasoning. The correct design masks at ingestion and retrieval as well as output, then proves cleanliness in the stores reviewers can query later, because secrets at rest are the breach that survives the conversation ending.
 
 ### Comparison
 
@@ -68,20 +70,72 @@ The placeholder function marks the contract rather than reimplementing detectors
 
 Masking meets a dual objective: no raw sensitive values, and helpful interactions that continue.
 
-## Common pitfalls
+A masking rule removes every number, including the product code needed to route a repair. Test the rule against paired examples containing product references and personal identifiers. Measure protected values missed, useful values lost and time added to the request.
 
+:::predict The assistant must help with billing while card numbers and national identifiers in retrieved passages never reach users or logs. Blocking every reply containing a sensitive pattern would stop legitimate help. Which guardrail best meets both goals?
+Mask matched structured values at input, retrieval, output, and logging boundaries while preserving surrounding legitimate text. Use blocking for custom codenames or unsafe requests where replacement is insufficient, and inspect stored traces and tables with the same detectors.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-5-1-mask-boundary",
+  "type": "branch",
+  "title": "Mask sensitive values without breaking billing help",
+  "start": "response",
+  "nodes": {
+    "response": {
+      "prompt": "A billing answer needs to discuss a card reference, but the retrieved passage includes a full card number. Blocking every response with a card pattern would also stop legitimate billing help. What should the service do?",
+      "choices": [
+        {
+          "label": "Mask the matched structured number and preserve the surrounding billing explanation.",
+          "verdict": "best",
+          "outcome": "The answer remains useful without exposing the raw value",
+          "explain": "Masking fits structured sensitive values in legitimate help. It replaces the value while allowing surrounding context to continue.",
+          "next": "logs"
+        },
+        {
+          "label": "Allow the full response because the customer asked about billing.",
+          "verdict": "avoid",
+          "outcome": "The raw card value reaches the user",
+          "explain": "A legitimate request does not justify exposing a full sensitive identifier. The output boundary still needs a control."
+        }
+      ]
+    },
+    "logs": {
+      "prompt": "The displayed answer is masked, but an inference trace still contains the original value. Is the guardrail complete?",
+      "choices": [
+        {
+          "label": "Yes. Only customer-visible output needs the mask.",
+          "verdict": "avoid",
+          "outcome": "Raw sensitive values remain queryable in stored records",
+          "explain": "Logs and stored traces can expose the same value after a conversation ends. They are part of the guardrail boundary."
+        },
+        {
+          "label": "No. Apply the same detection and masking policy to retrieved content and stored traces, then verify tables and logs.",
+          "verdict": "best",
+          "outcome": "Sensitive data is checked across display and storage boundaries",
+          "explain": "Masking only the final answer is too late if raw content already reached logs or tables. Review stored artefacts with the same detectors."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Blocking every triggered response and breaking legitimate billing help workflows.
 - Masking only the displayed answer while logs and traces retain raw values.
 - Assuming generic patterns catch organisation specific codenames without custom rules.
 - Skipping false positive samples so overmasking quietly destroys usefulness.
 - Treating masking as prompt wording instead of a boundary guardrail check.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose masking when structured secrets sit inside otherwise legitimate interactions.
 - Prefer managed sensitive data checks and add custom rules for local secrets.
 - Mask at retrieval, output, and logging boundaries before storage occurs.
 - Test triggered samples, false positives, and end to end task completion.
+:::
 
 ## Summary
 

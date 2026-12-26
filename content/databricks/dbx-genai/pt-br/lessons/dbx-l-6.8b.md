@@ -1,13 +1,39 @@
 ---
 id: dbx-l-6.8b
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.8
 lang: pt-br
-title: "Acompanhamento com AI Gateway em profundidade: perguntas de uso, perguntas de payload e limites"
-summary: "Perguntas de uso, payload e limites precisam de evidência diferente de gateway. Revisões de atribuição fatiam por serviço, chamador, causa e tempo. Revisões de payload são delimitadas, governadas e rotuladas por defeito. Revisões de limites usam janelas de pico, nunca médias semanais. Cada achado sai com um dono e uma alavanca nomeada."
+title: 'Acompanhamento com AI Gateway em profundidade: perguntas de uso, perguntas de payload e limites'
+summary: Perguntas de uso, payload e limites precisam de evidência diferente de gateway. Revisões de atribuição fatiam por serviço, chamador,
+  causa e tempo. Revisões de payload são delimitadas, governadas e rotuladas por defeito. Revisões de limites usam janelas de pico, nunca médias
+  semanais. Cada achado sai com um dono e uma alavanca nomeada.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-gateway/configure-ai-gateway-endpoints
+  title: Governance for model serving endpoints (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Enable inference tables
+  - Rate limits
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+  title: Set up production monitoring (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - production monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Recursos de gateway estão habilitados, mas revisões ainda confundem tipos de evidência. O financeiro traz capturas de payload para uma reunião de custo, operações traz totais de tokens para um incidente de conteúdo e uma violação de limite de taxa é debatida usando médias semanais. O engenheiro deve executar revisões de acompanhamento que combinem cada pergunta com sua evidência de gateway e produzam achados por serviço com donos.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +65,9 @@ REVIEWS = [
 ]
 ```
 
-Execute as perguntas da liderança pelo roteador. A reunião de custo recebe fatias de uso por serviço e chamador alinhadas a eventos de mudança, e não capturas de payload. O incidente de conteúdo recebe uma amostra de payload delimitada, com acesso governado e defeitos rotulados. O debate de explosão recebe evidência por minuto contra tetos por classe, onde médias são expostas como granularidade errada. Cada achado sai da sala com um dono e uma alavanca, que é o que o acompanhamento existe para produzir. No exame, descompassos de tipo de evidência são a armadilha em quase todo enunciado de gateway. Classifique a pergunta por seus substantivos, abra os registros de gateway correspondentes na granularidade correspondente e mantenha disciplina de privacidade nos payloads. Esse hábito de roteamento é a profundidade que esta lição dividida adiciona. Sinais de custo pertencem ao lado de sinais de qualidade, e não em relatório financeiro separado que chega um mês depois. Volume de tokens por endpoint, por grupo de usuários e por tipo de pedido mostra se uma correção de qualidade, como mais contexto recuperado, multiplicou silenciosamente a conta. Revisar custo e qualidade juntos transforma um aviso abstrato sobre prompts caros em uma troca concreta sobre a qual decidir com números do mesmo período. Revisões de custo pertencem à mesma reunião que revisões de qualidade. Uma correção de qualidade que dobra tokens de prompt, uma correção de latência que dobra gasto com modelo e um pico de tráfego que parece uma interrupção ficam mais claros quando tendências de qualidade, latência, erro e custo compartilham uma linha do tempo alinhada a eventos de mudança. Equipes que revisam custo trimestralmente em um fórum financeiro descobrem multiplicadores meses depois de engenheiros poderem removê-los. Equipes que revisam semanalmente com construtores presentes corrigem tempestades de novas tentativas e inchaço de contexto enquanto a evidência está quente. Coloque as quatro famílias de tendências em uma página, marque cada lançamento e evento de corpus e deixe as pessoas donas dos componentes decidirem a alavanca segura mais barata por quebra. Atas de revisão devem registrar identificadores de evidência ao lado de achados, como janelas de consulta de tabela de uso, identificadores de amostras de inferência e registros de violação de limite. Essas referências permitem que interessados ausentes verifiquem conclusões e que a próxima revisão comece de evidência, em vez de afirmações parafraseadas. A retenção dos próprios identificadores segue a governança dos registros subjacentes, com acesso correspondente ao público da revisão. Prazos para ações de alavanca ligam cada achado a um dono e a uma data, ênfase desta lição. Respostas de exame que descrevem análise completa sem trilha registrada de evidência perdem a camada de responsabilização. O acompanhamento de gateway vale apenas pelos achados que pode provar depois.
+Execute as perguntas da liderança pelo roteador. A reunião de custo recebe fatias de uso por serviço e chamador alinhadas a eventos de mudança, e não capturas de payload. O incidente de conteúdo recebe uma amostra de payload delimitada, com acesso governado e defeitos rotulados. O debate de explosão recebe evidência por minuto contra tetos por classe, onde médias são expostas como granularidade errada. Cada achado sai da sala com um dono e uma alavanca, que é o que o acompanhamento existe para produzir. No exame, descompassos de tipo de evidência são a armadilha em quase todo enunciado de gateway. Classifique a pergunta por seus substantivos, abra os registros de gateway correspondentes na granularidade correspondente e mantenha disciplina de privacidade nos payloads. Esse hábito de roteamento é a profundidade que esta lição dividida adiciona.
+
+Atas de revisão devem registrar identificadores de evidência ao lado de achados, como janelas de consulta de tabela de uso, identificadores de amostras de inferência e registros de violação de limite. Essas referências permitem que interessados ausentes verifiquem conclusões e que a próxima revisão comece de evidência, em vez de afirmações parafraseadas. A retenção dos próprios identificadores segue a governança dos registros subjacentes, com acesso correspondente ao público da revisão. Prazos para ações de alavanca ligam cada achado a um dono e a uma data, ênfase desta lição. Respostas de exame que descrevem análise completa sem trilha registrada de evidência perdem a camada de responsabilização. O acompanhamento de gateway vale apenas pelos achados que pode provar depois.
 
 ### Comparação
 
@@ -52,20 +80,26 @@ Execute as perguntas da liderança pelo roteador. A reunião de custo recebe fat
 
 O tipo de pergunta seleciona tipo e granularidade de evidência. Misturar os dois produz revisões erradas e confiantes.
 
-## Armadilhas comuns
+A equipe financeira pergunta quantas solicitações um projeto fez. A equipe de qualidade pergunta por que uma resposta específica omitiu uma citação. Comece com registros de uso para a primeira pergunta. Para a segunda, verifique se há detalhes autorizados da solicitação ou um rastro. Contagens agregadas não conseguem recuperar o conteúdo de uma interação individual.
 
+:::predict A equipe financeira apresenta capturas de tela de cargas úteis em uma análise de custos, operações usa médias semanais de tokens para investigar uma violação de limite de taxa e ninguém consegue associar as solicitações aos chamadores. Que evidência deve responder a cada pergunta?
+Use registros de uso de tokens e chamadores para atribuir custos, registros de cargas úteis para investigar conteúdo e evidências do limite de taxa por janela de tempo para a violação. Médias semanais podem ocultar um pico. Preserve os controles de acesso e a retenção dos dados de carga útil.
+:::
+
+:::warning Armadilhas comuns
 - Trazer payloads a reuniões de atribuição e totais de tokens a incidentes de conteúdo.
 - Julgar tetos de taxa por médias semanais que apagam explosões em nível de minuto.
 - Amostrar payloads sem limites, rótulos ou disciplina de permissões de leitura.
 - Terminar revisões com totais do espaço de trabalho que não nomeiam dono de serviço nem alavanca.
 - Confundir cotas de modelos gerenciados com limites de taxa configurados por identidade.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Classifique perguntas de acompanhamento primeiro como perguntas de uso, payload ou limite.
 - Atribua gasto por serviço, chamador, causa e janelas alinhadas à mudança.
 - Investigue incidentes de payload a partir de amostras delimitadas e governadas com rótulos de defeito.
 - Julgue tetos por picos por minuto por classe de identidade com donos de violações.
+:::
 
 ## Resumo
 

@@ -1,13 +1,41 @@
 ---
 id: dbx-l-6.9
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.9
 lang: pt-br
-title: "Usar pontuadores personalizados para avaliar agentes e LLMs"
-summary: "Pontuadores personalizados codificam regras locais que juízes gerais não podem declarar. Traces armazenados tornam a iteração de pontuadores barata e reproduzível. Verificações determinísticas pertencem a pontuadores de código; julgamentos semânticos, a juízes. Versões de pontuadores são artefatos de lançamento que protegem a comparabilidade de pontuações. Amostras revisadas por pessoas ancoram pontuadores novos antes de bloquearem lançamentos."
+title: Usar pontuadores personalizados para avaliar agentes e LLMs
+summary: Pontuadores personalizados codificam regras locais que juízes gerais não podem declarar. Traces armazenados tornam a iteração de pontuadores
+  barata e reproduzível. Verificações determinísticas pertencem a pontuadores de código; julgamentos semânticos, a juízes. Versões de pontuadores
+  são artefatos de lançamento que protegem a comparabilidade de pontuações. Amostras revisadas por pessoas ancoram pontuadores novos antes de
+  bloquearem lançamentos.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/custom-scorer-dev-workflow
+  title: Develop code-based scorers (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - custom code-based scorers
+  - MLflow Tracing
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+  title: Evaluate and improve agents with MLflow (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - scorers
+  - Evaluation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Juízes embutidos perdem os requisitos decisivos da empresa. Respostas devem citar a cláusula exata usada, recusas devem carregar um código de motivo específico e chamadas de ferramentas nunca devem visar endpoints aposentados. A equipe precisa de pontuadores personalizados que codifiquem essas regras sobre traces, iterando na lógica do pontuador sem reexecutar todo o agente a cada ajuste.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +69,9 @@ def cites_retrieved_passage(outputs: str) -> int:
     return 1 if outputs.strip() else 0
 ```
 
-O provisório existe para mostrar o contrato: uma função decorada recebendo entradas de pontuador e retornando um veredito que o harness anexa ao trace. Note a disciplina de iteração ao redor dele: gere traces uma vez com um provisório, refine a regra real contra traces armazenados e amostras revisadas por pessoas, e depois avalie versões com o pontuador finalizado. Regras determinísticas como correspondência de identificadores e códigos de motivo nunca precisam de um modelo juiz, então seus vereditos permanecem estáveis entre execuções e modelos. No exame, quando um enunciado nomeia uma regra local contável, escolha um pontuador de código personalizado com limites versionados e iteração baseada em traces. Respostas baseadas em juiz para fatos contáveis, e edições não versionadas de pontuadores, são as falhas plantadas. As escolhas de monitoramento devem seguir a pergunta que você precisa responder após o lançamento. Se a pergunta é se respostas permaneceram corretas, você precisa de pontuação amostral de qualidade. Se a pergunta é se o serviço permaneceu disponível e acessível, você precisa de sinais de latência, erro e volume de tokens unidos por endpoint e tempo. Coletar cada sinal por padrão produz dashboards que ninguém lê, enquanto não coletar nenhum deixa o primeiro sinal de problema para reclamações de usuários. Combine o sinal com a decisão que ele apoiará. Revisões de monitoramento devem começar das decisões tomadas, e não dos gráficos admirados. Para cada alerta que disparou, registre se levou a rollback, investigação, adição a conjunto de dados ou nenhuma ação, e por quê. Sinais que nunca mudam uma decisão são candidatos a remoção ou ajuste de limite, porque consomem atenção de que quebras reais precisam. Sinais que disparam repetidamente sem donos são achados de pessoal, e não de ferramentas. Esta revisão centrada em decisões mantém dashboards honestos enquanto tráfego e recursos evoluem. Ela também cria o histórico de tendências que permite a uma equipe defender orçamentos de alerta. Em resumo, audite o sistema de monitoramento com o mesmo rigor que ele aplica ao serviço monitorado. Conjuntos de teste de pontuadores personalizados merecem a mesma curadoria que conjuntos de dados de aplicação. Mantenha traces revisados com vereditos conhecidos por regra, incluindo casos de limite em que a regra quase dispara, e execute cada versão de pontuador contra esse conjunto dourado antes de bloquear lançamentos. Um pontuador que passa no conjunto de dados da aplicação falhando em traces dourados de borda está descalibrado precisamente nos casos que importam. Conjuntos dourados crescem de incidentes com pontuadores, em que traces de produção receberam vereditos surpreendentes que a revisão humana reverteu. Enunciados de exame às vezes descrevem comportamento de pontuador que ninguém explica após uma mudança de limite. O hábito do conjunto dourado transforma depuração de pontuadores em evidência de regressão, em vez de folclore sobre por que números se moveram entre execuções.
+O provisório existe para mostrar o contrato: uma função decorada recebendo entradas de pontuador e retornando um veredito que o harness anexa ao trace. Note a disciplina de iteração ao redor dele: gere traces uma vez com um provisório, refine a regra real contra traces armazenados e amostras revisadas por pessoas, e depois avalie versões com o pontuador finalizado. Regras determinísticas como correspondência de identificadores e códigos de motivo nunca precisam de um modelo juiz, então seus vereditos permanecem estáveis entre execuções e modelos. No exame, quando um enunciado nomeia uma regra local contável, escolha um pontuador de código personalizado com limites versionados e iteração baseada em traces. Respostas baseadas em juiz para fatos contáveis, e edições não versionadas de pontuadores, são as falhas plantadas.
+
+Conjuntos de teste de pontuadores personalizados merecem a mesma curadoria que conjuntos de dados de aplicação. Mantenha traces revisados com vereditos conhecidos por regra, incluindo casos de limite em que a regra quase dispara, e execute cada versão de pontuador contra esse conjunto dourado antes de bloquear lançamentos. Um pontuador que passa no conjunto de dados da aplicação falhando em traces dourados de borda está descalibrado precisamente nos casos que importam. Conjuntos dourados crescem de incidentes com pontuadores, em que traces de produção receberam vereditos surpreendentes que a revisão humana reverteu. Enunciados de exame às vezes descrevem comportamento de pontuador que ninguém explica após uma mudança de limite. O hábito do conjunto dourado transforma depuração de pontuadores em evidência de regressão, em vez de folclore sobre por que números se moveram entre execuções.
 
 ### Comparação
 
@@ -54,20 +84,26 @@ O provisório existe para mostrar o contrato: uma função decorada recebendo en
 
 Regras contáveis são código. Qualidades semânticas são juízes. Versões de pontuadores protegem comparabilidade.
 
-## Armadilhas comuns
+Um avaliador personalizado verifica se há uma citação no final da resposta. Forneça três casos de teste: um com a fonte correta, outro com uma fonte sem relação no formato esperado e outro sem fonte alguma. Se os dois primeiros receberem a mesma pontuação, o avaliador mede apenas a formatação. Acrescente uma verificação separada da relevância da fonte e preserve os três casos de teste de regressão para futuras revisões do avaliador.
 
+:::predict Avaliadores integrados deixam passar três requisitos: citar a cláusula exata, retornar um código de motivo de recusa obrigatório e nunca chamar um endpoint aposentado. O que a avaliação personalizada deve codificar?
+Acrescente avaliadores que considerem os rastros para comparar citações com trechos, validar códigos de recusa e verificar listas de destinos permitidos para ferramentas. Teste cada um com casos positivos e negativos rotulados; depois, condicione a promoção a esses requisitos determinísticos junto com a qualidade geral das respostas e a segurança.
+:::
+
+:::warning Armadilhas comuns
 - Pedir a um juiz LLM verificar identificadores exatos que código pode corresponder deterministicamente.
 - Reexecutar todo o agente a cada ajuste de limite do pontuador durante o desenvolvimento.
 - Afrouxar um pontuador personalizado silenciosamente e comparar pontuações entre versões da régua.
 - Bloquear lançamentos com um pontuador novo que ninguém ancorou contra amostras revisadas por pessoas.
 - Codificar regras locais apenas em prompts, em vez de no feedback de pontuação de traces.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Codifique regras contáveis específicas da organização como pontuadores de código personalizados sobre traces.
 - Gere traces uma vez e itere a lógica do pontuador contra traces armazenados.
 - Reserve juízes LLM para qualidades semânticas e emparelhe-os com verificações determinísticas.
 - Versione código e limites do pontuador junto com os conjuntos de dados que os usam.
+:::
 
 ## Resumo
 

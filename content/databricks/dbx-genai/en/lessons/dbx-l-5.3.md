@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A team proposes ingesting a partner knowledge base, scraped web pages, and licensed manuals into the RAG corpus. Counsel asks which sources may legally be copied, indexed, and shown to customers in answers. The engineer must apply licensing and legal requirements as source admission filters before any pipeline work begins.
+:::
 
 ## What you need to know
 
@@ -64,7 +64,9 @@ SOURCE_REGISTER = [
 ]
 ```
 
-The second entry fails admission before any chunking debate begins, because unknown rights cannot support copying into governed tables and customer visible answers. The first entry carries use specific permissions that later display rules must honour. Extend the register with expiry dates and withdrawal procedures and the legal loop from admission through takedown becomes operational. In the exam, licence clauses are never decorative. When a stem mentions internal only terms, unknown provenance, or expired permission, eliminate the options that ingest anyway and choose the design that filters by rights, records provenance, constrains display, and executes withdrawal through keys and sync. Logs are part of the control surface in generative AI systems. Prompts, retrieved passages, and tool arguments can all carry sensitive text into a table that many people can query. Decide what belongs in a log, who can read it, and how long it stays before you enable detailed inference logging. A masking step placed after logging has already failed, because the sensitive text was copied at the moment of the call. Ownership gaps deserve the same instrumentation as technical gaps. Track how long source approvals wait, how often guardrail exceptions are requested, and which teams repeatedly bypass review under deadline pressure. Those process metrics reveal whether a control is hated because it is wrong or because staffing is missing. A control that everybody routes around protects nothing, however sound its design looks. Publishing approval turnaround and exception counts in operations reviews lets leadership fund the bottleneck instead of blaming the gate. Exam scenarios encode ownership faults as nobody reviewed phrases. The fix always pairs a technical control with a named owner measured on its operation. Partner supplied sources need contract level clarity beyond a licence file name. Record whether the partner warrants rights to grant the uses being taken, how quickly withdrawal notices arrive, and whether derived embeddings and extracted fields count as permitted copies under the agreement. Those clauses decide whether index rebuilds and cached vectors must also be purged on withdrawal. Counsel owns the interpretation, engineers own executing it through keys and sync. Exam stems occasionally encode partner terms in one sentence about derivative works. Reading that sentence as an operations duty, with purge scope stated, is the assessed move. Rights paperwork becomes pipeline behaviour only when somebody translates clauses into deletion lists.
+The second entry fails admission before any chunking debate begins, because unknown rights cannot support copying into governed tables and customer visible answers. The first entry carries use specific permissions that later display rules must honour. Extend the register with expiry dates and withdrawal procedures and the legal loop from admission through takedown becomes operational. In the exam, licence clauses are never decorative. When a stem mentions internal only terms, unknown provenance, or expired permission, eliminate the options that ingest anyway and choose the design that filters by rights, records provenance, constrains display, and executes withdrawal through keys and sync. Logs are part of the control surface in generative AI systems. Prompts, retrieved passages, and tool arguments can all carry sensitive text into a table that many people can query. Decide what belongs in a log, who can read it, and how long it stays before you enable detailed inference logging. A masking step placed after logging has already failed, because the sensitive text was copied at the moment of the call.
+
+Partner supplied sources need contract level clarity beyond a licence file name. Record whether the partner warrants rights to grant the uses being taken, how quickly withdrawal notices arrive, and whether derived embeddings and extracted fields count as permitted copies under the agreement. Those clauses decide whether index rebuilds and cached vectors must also be purged on withdrawal. Counsel owns the interpretation, engineers own executing it through keys and sync. Exam stems occasionally encode partner terms in one sentence about derivative works. Reading that sentence as an operations duty, with purge scope stated, is the assessed move. Rights paperwork becomes pipeline behaviour only when somebody translates clauses into deletion lists.
 
 ### Comparison
 
@@ -77,20 +79,72 @@ The second entry fails admission before any chunking debate begins, because unkn
 
 Licence scope filters sources at admission, constrains display, and drives withdrawal operations.
 
-## Common pitfalls
+A source register permits internal search only. Before adding material to a customer assistant, obtain a documented scope decision and keep the source excluded until then.
 
+:::predict A proposed corpus combines a partner knowledge base, scraped pages with unknown rights, and licensed manuals whose terms permit internal indexing but limit customer-visible quotation. What should happen before chunking?
+Record the rights basis, permitted uses, approver, and any limits for each source. Exclude the unknown-rights pages until counsel confirms permission, and ensure retrieval and answer display honor the licensed manuals’ terms. Technical accessibility does not establish legal permission.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-5-3-source-rights",
+  "type": "branch",
+  "title": "Review source rights before ingestion",
+  "start": "admission",
+  "nodes": {
+    "admission": {
+      "prompt": "The source register lists licensed manuals approved for internal indexing and scraped web pages with unknown rights. What should happen before chunking?",
+      "choices": [
+        {
+          "label": "Admit the manuals within their approved use and hold the scraped pages until counsel confirms rights.",
+          "verdict": "best",
+          "outcome": "Technical ingestion follows a documented rights decision",
+          "explain": "Unknown rights do not support copying or indexing. The approved manual scope still needs to be recorded for later use controls.",
+          "next": "display"
+        },
+        {
+          "label": "Index both sources because the text is publicly reachable and useful.",
+          "verdict": "avoid",
+          "outcome": "Accessibility is mistaken for permission",
+          "explain": "A reachable page may still have restrictions on copying, indexing, or customer-facing display. Resolve rights before ingestion."
+        }
+      ]
+    },
+    "display": {
+      "prompt": "The licensed manual allows internal indexing but limits customer-visible quotation. How should the answer path treat a matching passage?",
+      "choices": [
+        {
+          "label": "Return the full passage because the index was approved for internal use.",
+          "verdict": "avoid",
+          "outcome": "Internal indexing rights are stretched into redistribution",
+          "explain": "The source register distinguishes internal indexing from display. Preserve that boundary in generated answers."
+        },
+        {
+          "label": "Apply the documented display limits and have the approved owner review any broader use.",
+          "verdict": "best",
+          "outcome": "Retrieval use remains within the source license",
+          "explain": "Permission to index does not automatically grant permission to quote the text to customers. The answer path must honor use-specific terms."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Ingesting convenient sources first and asking counsel after the corpus exists.
 - Treating permission to read as permission to copy, index, and display to customers.
 - Keeping no per source rights register, so provenance cannot be audited.
 - Quoting licensed passages to customers beyond the terms that permit display.
 - Ignoring expiry and withdrawal until takedown requests find live passages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Filter source admission by copy, index, and display rights in licence terms.
 - Record rights basis, permitted uses, approver, and expiry per source.
 - Constrain quotation and citation display per source rights class.
 - Execute withdrawal through chunk keys, index sync, and verification queries.
+:::
 
 ## Summary
 

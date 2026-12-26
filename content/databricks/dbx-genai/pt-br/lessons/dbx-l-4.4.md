@@ -1,13 +1,48 @@
 ---
 id: dbx-l-4.4
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.4
 lang: pt-br
-title: "Escolher os elementos básicos necessários para criar um artefato de aplicação RAG"
-summary: "Seis elementos completam um artefato RAG: flavour, embedding, recuperador, dependências, exemplos, assinatura. Flavour e assinatura formam o contrato de serviço em que clientes confiam. Modelo de embedding e recuperador devem permanecer vinculados ao mesmo espaço vetorial. Dependências e exemplos tornam o artefato reproduzível em outro lugar. Um elemento ausente mapeia diretamente para uma classe de falha de serviço."
+title: Escolher os elementos básicos necessários para criar um artefato de aplicação RAG
+summary: 'Seis elementos completam um artefato RAG: flavour, embedding, recuperador, dependências, exemplos, assinatura. Flavour e assinatura
+  formam o contrato de serviço em que clientes confiam. Modelo de embedding e recuperador devem permanecer vinculados ao mesmo espaço vetorial.
+  Dependências e exemplos tornam o artefato reproduzível em outro lugar. Um elemento ausente mapeia diretamente para uma classe de falha de serviço.'
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow/models/
+  title: Log, load, and register MLflow models (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Python MLflow models
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
+  title: Deploy custom models with Model Serving (Databricks docs)
+  checked: 2026-12-19
+  expect:
+  - custom Python code
+  - model signature
+  - Unity Catalog
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+  title: Package your model for Model Serving (Databricks docs)
+  checked: 2026-12-19
+  expect:
+  - pyfunc
+  - predict
+  - input example
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma cadeia RAG deve se tornar um artefato registrado e servível. A equipe lista o que o pacote do modelo precisa para o ambiente de serviço poder executá-lo e clientes poderem chamá-lo corretamente. Peças ausentes continuam surgindo em revisão: nenhuma configuração de embedding, nenhum vínculo de recuperador, nenhuma lista de dependências e uma assinatura adivinhada de uma única execução em notebook. O engenheiro deve enumerar os elementos básicos completamente antes de registrar qualquer coisa.
+:::
 
 ## O que você precisa saber
 
@@ -42,7 +77,9 @@ ARTEFACT = {
 }
 ```
 
-Percorra a lista de verificação contra uma falha de serviço. Um endpoint que não consegue carregar o código carece de flavour ou dependências. Clientes falhando na validação de formato carecem de assinatura ou exemplos. Recuperação retornando bobagem após uma mudança carece de disciplina de vínculo de embedding e recuperador. Cada elemento mapeia para uma classe de falha, e a lista de verificação transforma depuração em combinar sintomas a elementos ausentes. No exame, opções que refinam o prompt omitindo elementos desta lista são incompletas por definição. Recite flavour, modelo de embedding, recuperador, dependências, exemplos e assinatura sempre que um enunciado de empacotamento RAG aparecer e depois verifique os fatos do enunciado contra a lista buscando o elemento ausente de que ele realmente trata. A promoção entre ambientes deve mover um artefato registrado, e não uma cópia reconstruída. Registre uma vez, avalie a versão registrada e promova essa mesma versão mantendo prompt e índice com que ela foi avaliada. Uma reconstrução durante a promoção pode mudar silenciosamente uma dependência e invalidar a avaliação que justificou o lançamento. Se um enunciado oferece escolha entre reconstruir e promover, promover é a resposta disciplinada neste domínio. Revisões de implantação devem ensaiar as operações tediosas antes do lançamento empolgante. Teste rollback da versão do modelo, do alias de prompt e do vínculo de índice separadamente e depois teste reverter o conjunto coerente junto. Confirme que registros da versão anterior permanecem consultáveis após rollback, porque análise de incidentes precisa dos dois lados do limite. Verifique que permissões ainda negam usuários restritos no caminho revertido, pois concessões emergenciais de acesso feitas durante o lançamento têm hábito de virar permanentes. Uma equipe que ensaiou esses movimentos restaura o serviço em minutos. Uma equipe que os ensaia pela primeira vez durante um incidente visível a executivos os aprenderá a preço cheio. Revisões de completude dos seis elementos podem ser executadas como um exercício de combinação de falhas. Para cada elemento, nomeie o sintoma de serviço que sua ausência produziria, usando a tabela desta lição, e depois verifique o registro do artefato buscando essa classe de sintoma durante testes de implantação. Equipes que ensaiam sintomas pegam omissões durante revisão, enquanto equipes que apenas recitam nomes de elementos os descobrem por falhas de clientes. O exercício leva minutos por elemento e converte uma lista de verificação em conhecimento diagnóstico. No exame, enunciados apresentam o sintoma e perguntam qual elemento está ausente ou mal tratado. Praticar antes o mapeamento de sintomas transforma essas questões em lembrança direta de uma tabela ensaiada.
+Percorra a lista de verificação contra uma falha de serviço. Um endpoint que não consegue carregar o código carece de flavour ou dependências. Clientes falhando na validação de formato carecem de assinatura ou exemplos. Recuperação retornando bobagem após uma mudança carece de disciplina de vínculo de embedding e recuperador. Cada elemento mapeia para uma classe de falha, e a lista de verificação transforma depuração em combinar sintomas a elementos ausentes. No exame, opções que refinam o prompt omitindo elementos desta lista são incompletas por definição. Recite flavour, modelo de embedding, recuperador, dependências, exemplos e assinatura sempre que um enunciado de empacotamento RAG aparecer e depois verifique os fatos do enunciado contra a lista buscando o elemento ausente de que ele realmente trata.
+
+Revisões de completude dos seis elementos podem ser executadas como um exercício de combinação de falhas. Para cada elemento, nomeie o sintoma de serviço que sua ausência produziria, usando a tabela desta lição, e depois verifique o registro do artefato buscando essa classe de sintoma durante testes de implantação. Equipes que ensaiam sintomas pegam omissões durante revisão, enquanto equipes que apenas recitam nomes de elementos os descobrem por falhas de clientes. O exercício leva minutos por elemento e converte uma lista de verificação em conhecimento diagnóstico. No exame, enunciados apresentam o sintoma e perguntam qual elemento está ausente ou mal tratado. Praticar antes o mapeamento de sintomas transforma essas questões em lembrança direta de uma tabela ensaiada.
 
 ### Comparação
 
@@ -56,20 +93,26 @@ Percorra a lista de verificação contra uma falha de serviço. Um endpoint que 
 
 Os seis elementos são uma única lista de verificação de completude. Qualquer elemento ausente é uma falha de serviço esperando tráfego.
 
-## Armadilhas comuns
+Inicie um processo limpo usando somente a aplicação empacotada e a configuração declarada. Execute uma pergunta conhecida e verifique o identificador da fonte. Isso revela dependências que só estavam disponíveis na sessão interativa do autor.
 
+:::predict Um artefato RAG é registrado, mas o serviço não tem configuração de embeddings nem vínculo ao recuperador, por isso não consegue reproduzir o comportamento do notebook. Quais elementos devem ser verificados?
+Verifique o flavor e a assinatura, as dependências, a configuração de embeddings, o vínculo ao recuperador ou ao índice, o prompt e os exemplos de entrada como um único artefato registrado. Teste o carregamento em um ambiente novo e uma solicitação no formato do endpoint antes da promoção.
+:::
+
+:::warning Armadilhas comuns
 - Registrar um modelo sem flavour declarado apropriado para código personalizado de serviço.
 - Trocar o modelo de embedding sem revincular recuperador e índice.
 - Omitir dependências para o artefato executar apenas no notebook do autor.
 - Enviar sem exemplos de entrada nem assinatura para clientes mirarem.
 - Tratar trabalho de qualidade de prompt como substituto de completude de elementos do artefato.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Recite e verifique flavour, modelo de embedding, recuperador, dependências, exemplos e assinatura.
 - Vincule modelo de embedding e recuperador juntos como um único contrato de espaço vetorial.
 - Declare dependências em versões testadas para reconstrução em ambiente limpo.
 - Registre assinatura e exemplos de entrada como o contrato voltado a clientes e teste rápido.
+:::
 
 ## Resumo
 

@@ -1,13 +1,38 @@
 ---
 id: dbx-l-5.4
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-5.4
 lang: pt-br
-title: "Recomendar alternativas para texto problemático em uma fonte de dados GenAI"
-summary: "A classe do problema determina a alternativa de mitigação. A substituição preserva cobertura onde exclusão faminta respostas. Redação e filtragem acontecem antes da fragmentação, com trilhas de auditoria. Donos aprovam substituições e aceitam riscos residuais por classe. Exclusão é a recomendação honesta para fontes irrecuperáveis."
+title: Recomendar alternativas para texto problemático em uma fonte de dados GenAI
+summary: A classe do problema determina a alternativa de mitigação. A substituição preserva cobertura onde exclusão faminta respostas. Redação
+  e filtragem acontecem antes da fragmentação, com trilhas de auditoria. Donos aprovam substituições e aceitam riscos residuais por classe. Exclusão
+  é a recomendação honesta para fontes irrecuperáveis.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/tutorials/ai-cookbook/quality-data-pipeline-rag
+  title: Build an unstructured data pipeline for RAG (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - unstructured data pipeline for RAG
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/service-policies
+  title: Guardrails for AI services (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Guardrails for AI services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 O jurídico e revisores de segurança sinalizam uma wiki interna amplamente usada. Muitas páginas contêm instruções desatualizadas, exemplos ofensivos citados por razões históricas e dados pessoais colados em artigos. Apagar toda a wiki esvaziaria o assistente, enquanto ingerí-la inalterada continua enviando dano. O engenheiro deve recomendar mitigações por classe de problema que mantenham o conhecimento útil e removam ou substituam o texto problemático.
+:::
 
 ## O que você precisa saber
 
@@ -40,7 +65,9 @@ MITIGATIONS = [
 ]
 ```
 
-Note que apenas a última linha apaga conhecimento, porque só ali o conhecimento é inseparável do dano. As três primeiras linhas preservam temas de que usuários precisam mudando os portadores do texto. Essa proporcionalidade é a habilidade de recomendação. Apresente a tabela ao jurídico e aos donos de conteúdo com contagens por classe da auditoria de preparação, e cada mitigação vira alocação de pessoal aprovável, em vez de discussão. No exame, leia a cláusula da classe do problema com cuidado, escolha sua alternativa correspondente, nomeie o dono e a etapa do pipeline e reserve exclusão para fontes cujo valor não pode ser separado do problema. Respostas gerais em qualquer direção, manter tudo ou apagar tudo, são as armadilhas plantadas. Propriedade fecha a maioria das lacunas de governança. Nomeie a pessoa ou equipe que aprova uma nova fonte de dados, revisa uma mudança de guardrail e pode interromper um endpoint com mau comportamento. Controles técnicos sem dono decaem assim que o primeiro pedido urgente os contorna. Em cenários de exame, frases como ninguém revisou a fonte ou a equipe desativou a verificação para cumprir prazo apontam para falha de propriedade, e a correção é um aprovador nomeado mais o controle técnico. Revisões de governança funcionam melhor com amostras de evidência do que com resumos de política. Traga alguns prompts reais, trechos recuperados, saídas e linhas de registro para a sala, com segredos tratados sob as regras de mascaramento em revisão, e percorra cada artefato por seus limites. Debates abstratos de política se dissolvem quando o grupo pode ver um codinome em um campo de trace ou um rodapé obsoleto dentro de um trecho citado. A seleção de amostras deve incluir as fontes mais novas e as mais antigas, porque falhas de governança se agrupam nas duas pontas dessa faixa. Registre decisões por amostra com donos, para a revisão produzir mudanças em registros, filtros e guardrails, em vez de atas sem ação posterior. A amostragem de mitigação deve incluir sondas de recuperação voltadas a cada classe de problema após o tratamento. Consulte o tema da instrução aposentada, o tema do exemplo reescrito e o padrão de identificador redigido, e depois inspecione o que o assistente retorna e cita. Sondas provam que mitigações mudaram o comportamento, em vez de apenas editar arquivos de origem que ninguém indexou. Registre resultados das sondas por classe ao lado das contagens de mitigação, para aceitação de risco residual repousar sobre saídas observadas. Enunciados de exame às vezes descrevem fontes limpas cujos índices ainda servem fragmentos antigos, o que é falha de sincronização com fantasia de mitigação. Verifique pelo caminho de recuperação que usuários realmente exercitam, porque limpeza de fonte que nunca chega ao índice não protege nada em respostas de produção.
+Note que apenas a última linha apaga conhecimento, porque só ali o conhecimento é inseparável do dano. As três primeiras linhas preservam temas de que usuários precisam mudando os portadores do texto. Essa proporcionalidade é a habilidade de recomendação. Apresente a tabela ao jurídico e aos donos de conteúdo com contagens por classe da auditoria de preparação, e cada mitigação vira alocação de pessoal aprovável, em vez de discussão. No exame, leia a cláusula da classe do problema com cuidado, escolha sua alternativa correspondente, nomeie o dono e a etapa do pipeline e reserve exclusão para fontes cujo valor não pode ser separado do problema. Respostas gerais em qualquer direção, manter tudo ou apagar tudo, são as armadilhas plantadas.
+
+A amostragem de mitigação deve incluir sondas de recuperação voltadas a cada classe de problema após o tratamento. Consulte o tema da instrução aposentada, o tema do exemplo reescrito e o padrão de identificador redigido, e depois inspecione o que o assistente retorna e cita. Sondas provam que mitigações mudaram o comportamento, em vez de apenas editar arquivos de origem que ninguém indexou. Registre resultados das sondas por classe ao lado das contagens de mitigação, para aceitação de risco residual repousar sobre saídas observadas. Enunciados de exame às vezes descrevem fontes limpas cujos índices ainda servem fragmentos antigos, o que é falha de sincronização com fantasia de mitigação. Verifique pelo caminho de recuperação que usuários realmente exercitam, porque limpeza de fonte que nunca chega ao índice não protege nada em respostas de produção.
 
 ### Comparação
 
@@ -53,20 +80,26 @@ Note que apenas a última linha apaga conhecimento, porque só ali o conheciment
 
 A mitigação segue a classe do problema. A substituição preserva cobertura; exclusão é reservada para fontes irrecuperáveis.
 
-## Armadilhas comuns
+Um artigo útil de suporte inclui o nome e o número de conta reais de um cliente em seu exemplo. Substitua-o por um registro fictício aprovado e mantenha as etapas operacionais. Revise o trecho atualizado isoladamente e no contexto recuperado. Antes de publicar a substituição, verifique se o título, o texto ao redor ou os metadados ainda identificam o cliente. Confirme que os resultados de pesquisa apontam para a cópia revisada.
 
+:::predict Uma wiki interna contém procedimentos atuais, instruções desatualizadas, exemplos históricos ofensivos e dados pessoais. Excluir a wiki inteira removeria evidências necessárias. Como a equipe deve preparar o corpus?
+Revise e organize por página ou trecho: remova ou oculte dados pessoais, exclua ou separe claramente instruções substituídas e mantenha apenas o contexto histórico aprovado com tratamento seguro. Registre decisões e responsáveis. Não trate a ingestão como permissão para expor todos os trechos da wiki.
+:::
+
+:::warning Armadilhas comuns
 - Apagar uma fonte valiosa inteira porque algumas páginas contêm texto problemático.
 - Ingerir texto sinalizado inalterado e pedir aos prompts para tratá-lo no momento da resposta.
 - Aplicar redação a instruções desatualizadas em vez de substituí-las por texto atual.
 - Tentar mitigações elaboradas de resgate para fontes cujo conteúdo é majoritariamente danoso.
 - Mitigar silenciosamente sem contagens de auditoria, donos ou aceitação de risco residual.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Classifique texto problemático por atualidade, conteúdo, privacidade ou aproveitabilidade.
 - Substitua texto desatualizado, ofensivo ou sensível preservando conhecimento necessário.
 - Aplique mitigações na preparação com contagens registradas e donos nomeados.
 - Exclua fontes irrecuperáveis abertamente e carregue a lacuna de cobertura como recusa.
+:::
 
 ## Resumo
 

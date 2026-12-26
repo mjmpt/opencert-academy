@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A business sponsor lists four requests for one assistant. Staff want short summaries of long policy documents, a search box that answers from internal manuals, extraction of dates and amounts from supplier emails, and a draft reply written in the company tone. The sponsor asks whether one model task setting can cover all four. The engineer must map each request to a distinct model task and explain why a single setting would underperform on at least two of them.
+:::
 
 ## What you need to know
 
@@ -59,7 +59,7 @@ for request, shape in TASKS.items():
     print(f"{request}: {shape}")
 ```
 
-Notice that two requests share the generation shape but differ in their constraints. The summary must preserve obligations from a long document, while the draft reply must match tone rules. Same shape, different evaluation. The manuals request is the only one that needs an embedding stage, and the extraction request is the only one whose output must parse as a record. When you present this table to a sponsor, the conversation moves from brand preference to job definition, which is where the money is saved. In exam terms, any stem that names a business outcome without naming a task shape is asking you to supply the shape from the outcome and the consumer. Prototyping in this area works best with one representative request and one deliberately awkward request. The representative request proves the happy path. The awkward request, such as a missing field, a conflicting instruction, or a request outside the stated scope, proves that the design fails in a controlled way. Record both runs with the exact prompt, retrieved evidence, and tool choices, so a later reviewer can see which part of the design produced the behaviour instead of guessing from the final text alone. When requirements are still fluid, freeze a small acceptance sample before optimising anything. Pick representative requests and awkward requests, record the desired behaviour for each in plain words, and keep that sample fixed while designs change. Acceptance samples prevent a common drift where each new demo redefines success around whatever the current prototype happens to produce. They also give sponsors a concrete artefact to approve, which is faster and more honest than debating adjectives such as helpful or smart. In later evaluation the same sample grows into a labelled set without changing its purpose, so early acceptance work is never wasted effort.
+Notice that two requests share the generation shape but differ in their constraints. The summary must preserve obligations from a long document, while the draft reply must match tone rules. Same shape, different evaluation. The manuals request is the only one that needs an embedding stage, and the extraction request is the only one whose output must parse as a record. When you present this table to a sponsor, the conversation moves from brand preference to job definition, which is where the money is saved. In exam terms, any stem that names a business outcome without naming a task shape is asking you to supply the shape from the outcome and the consumer.
 
 ### Comparison
 
@@ -72,20 +72,26 @@ Notice that two requests share the generation shape but differ in their constrai
 
 Two requests can share a task shape and still need separate tests, while one request can require two shapes in sequence.
 
-## Common pitfalls
+A claims desk asks for a faster intake process. Take ten representative requests and mark what a human has to do next. If every request needs a queue name, compare routing accuracy with the current rule. If agents instead spend their time locating dates in attachments, measure extraction accuracy for those dates. A fluent summary can leave either bottleneck untouched.
 
+:::predict The sponsor asks for summaries of policy documents, answers grounded in manuals, dates and amounts from supplier emails, and a company-tone reply. Which single model task setting covers all four requests?
+No single setting fits all four. Map summaries and drafted replies to generation, manual answers to retrieval followed by generation, and dates and amounts to structured extraction. Define separate tests for omissions, unsupported passages, field placement, and tone.
+:::
+
+:::warning Common pitfalls
 - Choosing a model brand before naming the task shape and the output consumer.
 - Treating retrieval quality as a generation problem and upgrading the chat model.
 - Assuming one endpoint setting serves both live chat latency and overnight batch volume equally well.
 - Forgetting that extraction output must parse, so fluency is the wrong success measure.
 - Letting the sponsor phrase one app as one task when the design clearly has several stages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map a business requirement to a generation, embedding, extraction, or retrieval task shape.
 - Predict the characteristic failure of each task shape and test for that failure.
 - Use consumer and latency facts in a stem to eliminate otherwise capable options.
 - Decompose a single application request into stages with separate task shapes.
+:::
 
 ## Summary
 

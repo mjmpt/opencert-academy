@@ -1,13 +1,40 @@
 ---
 id: dbx-l-2.8
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-2.8
 lang: pt-br
-title: "O papel da reclassificação na recuperação da informação"
-summary: "A recuperação de primeiro estágio otimiza recall em escala de corpus. A reclassificação pontua consulta e trecho juntos para melhorar posições do topo. A profundidade dos candidatos limita o que a reclassificação pode alcançar. A profundidade final controla o orçamento de prompt após a reclassificação. A reclassificação não pode inventar evidência que o primeiro estágio nunca retornou."
+title: O papel da reclassificação na recuperação da informação
+summary: A recuperação de primeiro estágio otimiza recall em escala de corpus. A reclassificação pontua consulta e trecho juntos para melhorar
+  posições do topo. A profundidade dos candidatos limita o que a reclassificação pode alcançar. A profundidade final controla o orçamento de prompt
+  após a reclassificação. A reclassificação não pode inventar evidência que o primeiro estágio nunca retornou.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-search/retrieval-quality
+  title: AI Search retrieval quality guide (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Search retrieval quality guide
+  - metadata filtering
+- url: https://docs.databricks.com/aws/en/ai-search/ai-search
+  title: Databricks AI Search (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Databricks AI Search
+  - Delta Sync Index
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 O recall de recuperação medido no conjunto rotulado é forte, então o trecho que cobre a pergunta está normalmente em algum lugar dos resultados. Ainda assim respostas citam trechos medíocres classificados acima do trecho que cobre, porque a classificação do primeiro estágio favorece fragmentos que compartilham vocabulário com a pergunta sem realmente respondê-la. A equipe adiciona uma etapa de reclassificação e deve explicar o que a segunda etapa enxerga que a primeira não pode, e o que custa.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +68,9 @@ def top_for_prompt(question, candidates, final_depth):
     return rerank(question, candidates)[:final_depth]
 ```
 
-Não deixe o provisório enganar você a pensar que reclassificação é uma chamada de ordenação. O ponto didático é o contrato: candidatos chegam com uma classificação barata do primeiro estágio, o reclassificador retorna uma nova ordem baseada em leitura conjunta e o prompt recebe apenas a profundidade final. Meça o conjunto rotulado de três modos: antes da reclassificação, após a reclassificação e com latência anexada a cada um. Se recall para o conjunto de candidatos é fraco, corrija primeiro o estágio um. Se recall é forte e as posições do topo melhoram após a reclassificação, o segundo estágio ganhou seu custo. Esse padrão de evidência é o que o objetivo testa. Meça a recuperação antes de ajustar a geração. Um pequeno conjunto rotulado de perguntas com trechos de origem conhecidos permite dizer se uma mudança ajudou a encontrar ou apenas mudou a redação de uma resposta errada. Fixe as perguntas de avaliação enquanto você experimenta, ou cada comparação vira uma discussão sobre qual teste era mais difícil. Quando uma métrica se move, verifique visualmente algumas recuperações individuais, porque agregados podem esconder uma falha sistemática em um tipo de documento. Um pipeline de preparação merece o mesmo ceticismo que código de produção. Execute nele uma entrada deliberadamente quebrada, como um documento sem título, uma página duplicada ou texto em codificação inesperada, e observe se a falha é alta ou silenciosa. Degradação silenciosa é o desfecho perigoso, porque a qualidade da recuperação se erode enquanto dashboards ficam verdes. Falhas altas com identificadores de documento anexados permitem que operadores ponham uma fonte em quarentena, em vez de depurar todo o corpus. Incorpore essas sondas em verificações de ingestão desde o início e registre resultados por documento para que a saúde do corpus possa ser acompanhada por fonte, dono e formato ao longo do tempo, em vez de descoberta por reclamações de usuários. A profundidade de candidatos merece uma verificação de sensibilidade após a introdução da reclassificação. Meça recall para o conjunto de candidatos em várias profundidades no conjunto rotulado e depois meça a qualidade das posições do topo após a reclassificação para cada profundidade. A profundidade útil costuma ser o menor conjunto de candidatos cujo teto de recall não mais limita a qualidade final, porque cada candidato extra custa latência de pontuador. Registre a curva, e não um único número escolhido, para um crescimento posterior do corpus poder revisitar a profundidade com evidência, em vez de folclore. Enunciados de exame às vezes apresentam um reclassificador que não consegue elevar a qualidade porque apenas três candidatos foram entregues. A curva de sensibilidade teria exposto esse teto antes da implantação.
+Não deixe o provisório enganar você a pensar que reclassificação é uma chamada de ordenação. O ponto didático é o contrato: candidatos chegam com uma classificação barata do primeiro estágio, o reclassificador retorna uma nova ordem baseada em leitura conjunta e o prompt recebe apenas a profundidade final. Meça o conjunto rotulado de três modos: antes da reclassificação, após a reclassificação e com latência anexada a cada um. Se recall para o conjunto de candidatos é fraco, corrija primeiro o estágio um. Se recall é forte e as posições do topo melhoram após a reclassificação, o segundo estágio ganhou seu custo. Esse padrão de evidência é o que o objetivo testa.
+
+A profundidade de candidatos merece uma verificação de sensibilidade após a introdução da reclassificação. Meça recall para o conjunto de candidatos em várias profundidades no conjunto rotulado e depois meça a qualidade das posições do topo após a reclassificação para cada profundidade. A profundidade útil costuma ser o menor conjunto de candidatos cujo teto de recall não mais limita a qualidade final, porque cada candidato extra custa latência de pontuador. Registre a curva, e não um único número escolhido, para um crescimento posterior do corpus poder revisitar a profundidade com evidência, em vez de folclore. Enunciados de exame às vezes apresentam um reclassificador que não consegue elevar a qualidade porque apenas três candidatos foram entregues. A curva de sensibilidade teria exposto esse teto antes da implantação.
 
 ### Comparação
 
@@ -53,20 +82,26 @@ Não deixe o provisório enganar você a pensar que reclassificação é uma cha
 
 A reclassificação repara ordenação dentro de um conjunto de candidatos com recall adequado. Ela não pode recuperar evidência que o estágio um nunca retornou.
 
-## Armadilhas comuns
+A exceção de reembolso relevante aparece na posição doze. Um reclassificador recebe apenas os dez primeiros candidatos. Aumentar a precisão da pontuação não pode inserir essa passagem na resposta. Primeiro, inspecione a seleção de candidatos e teste um conjunto mais amplo. Em seguida, compare a posição final da exceção, a quantidade de passagens irrelevantes encaminhadas e a latência adicional no mesmo conjunto de consultas sob um nível representativo de carga concorrente.
 
+:::predict A recuperação rotulada tem alta cobertura: o trecho da resposta costuma estar entre os candidatos, mas trechos de classificação inferior aparecem antes dele e dominam o prompt. O que uma etapa de reclassificação deve receber e qual custo precisa ser verificado?
+Forneça ao reclassificador a pergunta e cada trecho candidato para que ele possa gerar uma ordem mais precisa. Meça a qualidade das primeiras posições e a latência em várias profundidades de candidatos. Se o trecho da resposta não estiver na primeira etapa, corrija primeiro a cobertura dos candidatos; a reclassificação não consegue recuperá-lo.
+:::
+
+:::warning Armadilhas comuns
 - Adicionar um reclassificador quando o trecho que cobre está ausente por completo dos resultados.
 - Entregar ao reclassificador candidatos de menos e limitar seu teto de recall.
 - Enviar cada candidato reclassificado ao prompt e estourar o orçamento de contexto.
 - Comparar qualidade de reclassificador sem registrar latência e custo por candidato.
 - Tratar classificação vetorial do primeiro estágio como julgamento semântico de encaixe da resposta.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Posicione a reclassificação após um conjunto de candidatos do primeiro estágio com recall adequado.
 - Explique pontuação conjunta de consulta e trecho versus comparação separada por embedding.
 - Ajuste profundidade de candidatos e profundidade final do prompt como números separados medidos.
 - Recuse a reclassificação como correção para falhas de evidência ausente ou cobertura de fontes.
+:::
 
 ## Resumo
 

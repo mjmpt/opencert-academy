@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Baseline structural chunking works for manuals, but the corpus expands to contracts with nested clauses, long reports with repeated summaries, and procedure documents where a step depends on a definition pages earlier. Simple paragraph chunks retrieve steps without their governing definitions. The engineer must design advanced chunking strategies and state the retrieval problem each one solves.
+:::
 
 ## What you need to know
 
@@ -69,7 +69,9 @@ def split_recursive(text, max_chars):
     return chunks
 ```
 
-Trace a long section through the function. Paragraph boundaries are tried before any hard cut, the length guard is respected, and oversized single paragraphs fall through to the final guard. That cascade is the design pattern to internalise, whatever the library. Parent child linking would wrap this splitter by recording, for each small chunk, the identifier of the structural section it came from. Evaluation then compares this cascade against flat splitting on the labelled set, miss class by miss class. If the advanced design does not win on the class it was built for, revert to the baseline and keep the simpler system. Keep ingestion idempotent in your head while you read any pipeline description. Ask what happens when the same document arrives twice, when a document is withdrawn, and when a correction replaces an earlier version. A pipeline that appends without a stable document key will eventually retrieve both the old and the new wording and present the contradiction to the model as if both were current. Stable keys, source metadata, and a deletion path are retrieval features, not housekeeping details. Freshness discipline deserves a calendar as well as a pipeline. Sources change on different rhythms, and a corpus refreshed as one lump teaches operators to ignore staleness until users notice. Stagger checks by source volatility, record last verified dates in the source register, and alert when a volatile source passes its expected refresh window. Deletion and correction flows need the same rehearsal as ingestion flows, because removing evidence safely is harder than adding it. A team that drills document withdrawal quarterly will execute a takedown calmly. A team that has never tried it will improvise during the incident that matters most. Parent child designs need one extra contract clause that teams often omit: the citation target. When a small child chunk wins the ranking and its parent section enters the prompt, citations must still point to the precise location inside the parent that supports the claim. Record child identifiers, parent identifiers, and offsets or section paths at chunk creation so the answer stage can cite exact locations. Without that clause, parent child retrieval improves answer context while degrading citation precision, trading one measured gain for an unmeasured loss. Add citation precision checks to the labelled evaluation whenever parent returns are introduced, and the trade remains honest.
+Trace a long section through the function. Paragraph boundaries are tried before any hard cut, the length guard is respected, and oversized single paragraphs fall through to the final guard. That cascade is the design pattern to internalise, whatever the library. Parent child linking would wrap this splitter by recording, for each small chunk, the identifier of the structural section it came from. Evaluation then compares this cascade against flat splitting on the labelled set, miss class by miss class. If the advanced design does not win on the class it was built for, revert to the baseline and keep the simpler system.
+
+Parent child designs need one extra contract clause that teams often omit: the citation target. When a small child chunk wins the ranking and its parent section enters the prompt, citations must still point to the precise location inside the parent that supports the claim. Record child identifiers, parent identifiers, and offsets or section paths at chunk creation so the answer stage can cite exact locations. Without that clause, parent child retrieval improves answer context while degrading citation precision, trading one measured gain for an unmeasured loss. Add citation precision checks to the labelled evaluation whenever parent returns are introduced, and the trade remains honest.
 
 ### Comparison
 
@@ -82,20 +84,26 @@ Trace a long section through the function. Paragraph boundaries are tried before
 
 Choose the strategy from the miss class, then prove the gain against the structural baseline.
 
-## Common pitfalls
+A maintenance procedure starts with a safety condition and ends with a rollback instruction. Retrieve the middle step alone. If the reader cannot tell when the step is allowed, carry its parent heading and prerequisite into the returned context.
 
+:::predict A procedure step depends on a definition several pages earlier, while contract clauses are nested and reports repeat summaries. Flat paragraph chunks retrieve the step without its condition. Which advanced design should be evaluated?
+Evaluate parent-child retrieval or heading-aware metadata so a precise child match can bring its governing context. Keep section paths and citation locations, then compare miss classes and citation precision with the structural baseline. Use the strategy only if it improves the targeted failures.
+:::
+
+:::warning Common pitfalls
 - Adopting a named advanced strategy without identifying the failure it must repair.
 - Shrinking chunks uniformly and calling the result advanced, while context starvation worsens.
 - Returning parent sections with no prompt budget accounting.
 - Using semantic grouping where reliable headings and clauses already exist.
 - Shipping the complex splitter without a baseline comparison on labelled questions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Name the structural failure class before selecting an advanced strategy.
 - Use parent child designs to separate ranking precision from prompt context.
 - Prefer markup aware boundaries and reserve similarity grouping for unmarked text.
 - Beat the structural baseline on labelled retrieval, with prompt cost recorded.
+:::
 
 ## Summary
 

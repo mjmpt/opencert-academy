@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Built in judges miss the firms decisive requirements. Answers must cite the exact clause used, refusals must carry a specific reason code, and tool calls must never target retired endpoints. The team needs custom scorers that encode these rules over traces, iterating on scorer logic without rerunning the whole agent for every tweak.
+:::
 
 ## What you need to know
 
@@ -57,7 +57,9 @@ def cites_retrieved_passage(outputs: str) -> int:
     return 1 if outputs.strip() else 0
 ```
 
-The placeholder exists to show the contract, a decorated function receiving scorer inputs and returning a verdict the harness attaches to the trace. Note the iteration discipline around it: generate traces once with a placeholder, refine the real rule against stored traces and human reviewed samples, then evaluate versions with the finished scorer. Deterministic rules such as identifier matching and reason codes never need a judge model, so their verdicts stay stable across runs and models. In the exam, when a stem names a local countable rule, choose a custom code scorer with versioned thresholds and trace based iteration. Judge based answers for countable facts, and unversioned scorer edits, are the planted failures. Monitoring choices should follow the question you need to answer after launch. If the question is whether answers stayed correct, you need sampled quality scoring. If the question is whether the service stayed available and affordable, you need latency, error, and token volume signals joined by endpoint and time. Collecting every signal by default produces dashboards nobody reads, while collecting none leaves the first sign of trouble to user complaints. Match the signal to the decision it will support. Monitoring reviews should start from decisions taken, not graphs admired. For each alert that fired, record whether it led to a rollback, an investigation, a dataset addition, or no action, and why. Signals that never change a decision are candidates for removal or threshold tuning, because they consume attention that real breaks need. Signals that repeatedly fire without owners are staffing findings, not tooling findings. This decision centred review keeps dashboards honest as traffic and features evolve. It also creates the trend history that lets a team defend alert budgets. In short, audit the monitoring system with the same rigour it applies to the monitored service. Custom scorer test sets deserve the same curation as application datasets. Keep reviewed traces with known verdicts per rule, including boundary cases where the rule nearly triggers, and run every scorer version against that golden set before gating releases. A scorer that passes the application dataset while failing golden edge traces is miscalibrated in precisely the cases that matter. Golden sets grow from scorer incidents, where production traces received surprising verdicts that human review overturned. Exam stems sometimes describe scorer behaviour nobody can explain after a threshold change. The golden set habit turns scorer debugging into regression evidence instead of folklore about why numbers moved between runs.
+The placeholder exists to show the contract, a decorated function receiving scorer inputs and returning a verdict the harness attaches to the trace. Note the iteration discipline around it: generate traces once with a placeholder, refine the real rule against stored traces and human reviewed samples, then evaluate versions with the finished scorer. Deterministic rules such as identifier matching and reason codes never need a judge model, so their verdicts stay stable across runs and models. In the exam, when a stem names a local countable rule, choose a custom code scorer with versioned thresholds and trace based iteration. Judge based answers for countable facts, and unversioned scorer edits, are the planted failures.
+
+Custom scorer test sets deserve the same curation as application datasets. Keep reviewed traces with known verdicts per rule, including boundary cases where the rule nearly triggers, and run every scorer version against that golden set before gating releases. A scorer that passes the application dataset while failing golden edge traces is miscalibrated in precisely the cases that matter. Golden sets grow from scorer incidents, where production traces received surprising verdicts that human review overturned. Exam stems sometimes describe scorer behaviour nobody can explain after a threshold change. The golden set habit turns scorer debugging into regression evidence instead of folklore about why numbers moved between runs.
 
 ### Comparison
 
@@ -70,20 +72,26 @@ The placeholder exists to show the contract, a decorated function receiving scor
 
 Countable rules are code. Semantic qualities are judges. Scorer versions protect comparability.
 
-## Common pitfalls
+A custom scorer checks for a citation at the end of an answer. Give it three fixtures that include a correct source, an unrelated source in the expected format and an answer without any source. If the first two receive identical scores, the scorer measures formatting only. Add a separate check for source relevance and preserve all three fixtures as regression tests for future scorer revisions.
 
+:::predict Built-in judges miss three requirements: cite the exact clause, return a required refusal reason code, and never call a retired endpoint. What should custom evaluation encode?
+Add trace-aware scorers for citation-to-passage matching, refusal code validity, and tool target allowlists. Test each on labelled positive and negative cases, then gate promotion on those deterministic requirements alongside broader answer quality and safety.
+:::
+
+:::warning Common pitfalls
 - Asking an LLM judge to verify exact identifiers that code can match deterministically.
 - Rerunning the full agent for every scorer threshold tweak during development.
 - Loosening a custom scorer silently and comparing scores across ruler versions.
 - Gating releases on a new scorer nobody anchored against human reviewed samples.
 - Encoding local rules only in prompts instead of in trace scoring feedback.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Encode organisation specific countable rules as custom code scorers over traces.
 - Generate traces once and iterate scorer logic against stored traces.
 - Reserve LLM judges for semantic qualities and pair them with deterministic checks.
 - Version scorer code and thresholds with the datasets that use them.
+:::
 
 ## Summary
 

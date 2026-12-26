@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Retrieval recall measured on the labelled set is strong, so the covering passage is usually somewhere in the results. Yet answers still cite mediocre passages ranked above the covering one, because the first stage ranking favours chunks that share vocabulary with the question without actually answering it. The team adds a re-ranking stage and must explain what the second stage sees that the first stage cannot, and what it costs.
+:::
 
 ## What you need to know
 
@@ -57,7 +57,9 @@ def top_for_prompt(question, candidates, final_depth):
     return rerank(question, candidates)[:final_depth]
 ```
 
-Do not let the placeholder fool you into thinking re-ranking is a sort call. The teaching point is the contract: candidates arrive with a cheap first stage rank, the re-ranker returns a new order based on joint reading, and the prompt receives only the final depth. Measure the labelled set three ways, before re-ranking, after re-ranking, and with latency attached to each. If recall into the candidate set is weak, fix stage one first. If recall is strong and the top positions improve after re-ranking, the second stage has earned its cost. That evidence pattern is what the objective tests. Measure retrieval before you tune generation. A small labelled set of questions with known source passages lets you tell whether a change helped finding or only changed the wording of a wrong answer. Fix the evaluation questions while you experiment, or every comparison becomes an argument about which test was harder. When a metric moves, check a few individual retrievals by eye, because aggregates can hide a systematic miss on one document type. A preparation pipeline deserves the same scepticism as production code. Run a deliberately broken input through it, such as a document with a missing heading, a duplicated page, or text in an unexpected encoding, and watch whether the failure is loud or silent. Silent degradation is the dangerous outcome, because retrieval quality erodes while dashboards stay green. Loud failures with document identifiers attached let operators quarantine one source instead of debugging the whole corpus. Build those probes into ingestion checks from the start, and log per document outcomes so corpus health can be trended by source, owner, and format over time rather than discovered through user complaints. Candidate depth deserves a sensitivity check after re-ranking is introduced. Measure recall into the candidate set at several depths on the labelled set, then measure top position quality after re-ranking for each depth. The useful depth is usually the smallest candidate set whose recall ceiling no longer binds the final quality, because every extra candidate costs scorer latency. Record the curve rather than a single chosen number, so a later corpus growth spurt can revisit depth with evidence instead of folklore. Exam stems sometimes present a re-ranker that cannot lift quality because only three candidates were handed over. The sensitivity curve would have exposed that ceiling before deployment.
+Do not let the placeholder fool you into thinking re-ranking is a sort call. The teaching point is the contract: candidates arrive with a cheap first stage rank, the re-ranker returns a new order based on joint reading, and the prompt receives only the final depth. Measure the labelled set three ways, before re-ranking, after re-ranking, and with latency attached to each. If recall into the candidate set is weak, fix stage one first. If recall is strong and the top positions improve after re-ranking, the second stage has earned its cost. That evidence pattern is what the objective tests.
+
+Candidate depth deserves a sensitivity check after re-ranking is introduced. Measure recall into the candidate set at several depths on the labelled set, then measure top position quality after re-ranking for each depth. The useful depth is usually the smallest candidate set whose recall ceiling no longer binds the final quality, because every extra candidate costs scorer latency. Record the curve rather than a single chosen number, so a later corpus growth spurt can revisit depth with evidence instead of folklore. Exam stems sometimes present a re-ranker that cannot lift quality because only three candidates were handed over. The sensitivity curve would have exposed that ceiling before deployment.
 
 ### Comparison
 
@@ -69,20 +71,26 @@ Do not let the placeholder fool you into thinking re-ranking is a sort call. The
 
 Re-ranking repairs ordering inside a recall adequate candidate set. It cannot recover evidence stage one never returned.
 
-## Common pitfalls
+The relevant refund exception starts at position twelve. A re-ranker receives only the first ten candidates. Increasing its scoring precision cannot move that passage into the answer. First inspect the candidate selection and test a wider pool. Then compare the exception’s final position, the number of irrelevant passages passed onward and the additional latency on the same query set under a representative level of concurrent load.
 
+:::predict Labelled retrieval has strong recall: the answer passage is usually in the candidates, but lower-ranked passages appear above it and dominate the prompt. What should a re-ranking stage receive and what cost must be checked?
+Give the re-ranker the question and each candidate passage so it can produce a more precise order. Measure top-position quality and latency at several candidate depths. If the answer passage is absent from stage one, fix candidate recall first; re-ranking cannot recover it.
+:::
+
+:::warning Common pitfalls
 - Adding a re-ranker when the covering passage is absent from results entirely.
 - Handing the re-ranker too few candidates and capping its recall ceiling.
 - Sending every re-ranked candidate into the prompt and overflowing the context budget.
 - Comparing re-ranker quality without recording latency and cost per candidate.
 - Treating first stage vector rank as a semantic judgement of answer fit.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Place re-ranking after a recall adequate first stage candidate set.
 - Explain joint query passage scoring versus separate embedding comparison.
 - Tune candidate depth and final prompt depth as separate measured numbers.
 - Refuse re-ranking as a fix for missing evidence or source coverage faults.
+:::
 
 ## Summary
 

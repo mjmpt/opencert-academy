@@ -1,13 +1,40 @@
 ---
 id: dbx-l-4.8
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.8
 lang: pt-br
-title: "Conceitos-chave e componentes do Mosaic AI Vector Search"
-summary: "AI Search foi anteriormente Vector Search e compartilha um único modelo de componentes. Endpoints servem consultas, enquanto índices guardam vetores e colunas sincronizadas. Propriedade de embedding molda custo, reconstruções e deveres de mudança de modelo. Comportamento de sincronização decide quão fresca permanece evidência recuperada. Tabelas governadas de origem permanecem a fonte da verdade de conteúdo."
+title: Conceitos-chave e componentes do Mosaic AI Vector Search
+summary: AI Search foi anteriormente Vector Search e compartilha um único modelo de componentes. Endpoints servem consultas, enquanto índices
+  guardam vetores e colunas sincronizadas. Propriedade de embedding molda custo, reconstruções e deveres de mudança de modelo. Comportamento de
+  sincronização decide quão fresca permanece evidência recuperada. Tabelas governadas de origem permanecem a fonte da verdade de conteúdo.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-search/ai-search
+  title: Databricks AI Search (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Databricks AI Search
+  - Delta Sync Index
+- url: https://docs.databricks.com/aws/en/ai-search/create-ai-search
+  title: Create AI Search endpoints and indexes (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Create AI Search endpoints and indexes
+  - Delta Sync Index
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma revisão de desenho usa vocabulário antigo de exame e nomes atuais de produto intercambiavelmente, o que confunde a equipe. Um slide diz Vector Search, o próximo diz AI Search, e ninguém consegue declarar os componentes: endpoints, índices, tabelas de origem, modelos de embedding, comportamento de sincronização e caminho de consulta. O engenheiro deve explicar o modelo de componentes com clareza, incluindo o nome anterior, para lições posteriores de configuração terem termos estáveis.
+:::
 
 ## O que você precisa saber
 
@@ -40,7 +67,9 @@ COMPONENTS = {
 }
 ```
 
-Leia os slides do cenário outra vez com o modelo de componentes em mãos. Vector Search e AI Search nomeiam a mesma família entre gerações de documentação. Endpoints respondem perguntas de capacidade e latência. Índices respondem perguntas de conteúdo, chave e colunas. Propriedade de embedding responde quem computa vetores e quem deve reconstruir em mudança de modelo. Comportamento de sincronização responde atualidade. Uma revisão que mantém esses quatro substantivos separados para de misturar sintomas entre camadas. O objetivo do exame pede que você explique conceitos e componentes, o que na prática significa usar este vocabulário com precisão sob pressão de tempo quando um enunciado mistura deliberadamente termos antigos e novos. Teste componentes em isolamento antes de testar a aplicação montada. Chame o recuperador com uma consulta fixa e inspecione os trechos. Chame o endpoint de modelo com um prompt fixo e inspecione a resposta bruta. Depois execute a cadeia. Essa ordem transforma uma reclamação vaga sobre qualidade de respostas em uma falha localizada em uma camada, e é a ordem que o exame espera quando um enunciado descreve um resultado correto de recuperação seguido de uma resposta final malformada. Deriva de configuração é o inimigo silencioso de sistemas montados. Nomes de endpoints, identidades de índices, aliases de prompt e vínculos de embedding são registrados no lançamento e depois editados informalmente durante incidentes e esquecidos. Agende auditorias de deriva que comparem configuração ao vivo com o registro de lançamento e investiguem cada diferença como mudança aprovada sem papelada ou atalho de incidente precisando reversão. Auditorias de deriva são baratas quando vínculos são nomeados em código e configuração, e quase impossíveis quando vivem em estado de notebook. Trate o registro de lançamento como fonte da verdade de configuração e faça edições de produção fluírem pelas mesmas etapas de pipeline que criaram o registro originalmente. Vocabulário de componentes rende durante triagem de incidentes quando tempo é curto. Abra o canal do incidente com os quatro substantivos, endpoint, índice, modelo de embedding e tabela de origem, e atribua o sintoma a exatamente um substantivo antes de propor correções. Latência sob carga pertence a conversas de capacidade de endpoint. Resultados obsoletos pertencem a conversas de sincronização de índice e origem. Classificações lixo após uma mudança de modelo pertencem a alinhamento de embedding. Equipes que misturam substantivos depuram tudo ao mesmo tempo e não corrigem nada com confiança. O exame recompensa esta disciplina de triagem porque enunciados misturam deliberadamente sintomas de componentes. Nomear primeiro o componente dono é metade da resposta correta na maioria dos cenários Vector Search.
+Leia os slides do cenário outra vez com o modelo de componentes em mãos. Vector Search e AI Search nomeiam a mesma família entre gerações de documentação. Endpoints respondem perguntas de capacidade e latência. Índices respondem perguntas de conteúdo, chave e colunas. Propriedade de embedding responde quem computa vetores e quem deve reconstruir em mudança de modelo. Comportamento de sincronização responde atualidade. Uma revisão que mantém esses quatro substantivos separados para de misturar sintomas entre camadas. O objetivo do exame pede que você explique conceitos e componentes, o que na prática significa usar este vocabulário com precisão sob pressão de tempo quando um enunciado mistura deliberadamente termos antigos e novos.
+
+Vocabulário de componentes rende durante triagem de incidentes quando tempo é curto. Abra o canal do incidente com os quatro substantivos, endpoint, índice, modelo de embedding e tabela de origem, e atribua o sintoma a exatamente um substantivo antes de propor correções. Latência sob carga pertence a conversas de capacidade de endpoint. Resultados obsoletos pertencem a conversas de sincronização de índice e origem. Classificações lixo após uma mudança de modelo pertencem a alinhamento de embedding. Equipes que misturam substantivos depuram tudo ao mesmo tempo e não corrigem nada com confiança. O exame recompensa esta disciplina de triagem porque enunciados misturam deliberadamente sintomas de componentes. Nomear primeiro o componente dono é metade da resposta correta na maioria dos cenários Vector Search.
 
 ### Comparação
 
@@ -53,20 +82,26 @@ Leia os slides do cenário outra vez com o modelo de componentes em mãos. Vecto
 
 AI Search foi anteriormente Vector Search. Traduza vocabulário antigo para este modelo de componentes e responda por componente.
 
-## Armadilhas comuns
+Um resultado de pesquisa contém o parágrafo correto, mas aponta para uma política sem relação. Inspecione a linha de origem e os metadados retornados com a correspondência. Se dois documentos reutilizarem um número de seção local, verifique como o índice os distingue. Teste uma consulta para cada política e compare os identificadores retornados com a tabela de origem.
 
+:::predict Um slide de arquitetura alterna entre Vector Search e AI Search, mas omite a tabela de origem, o endpoint, o índice e a relação com embeddings. Que mapa conceitual deve ser restaurado?
+Identifique o endpoint como capacidade de serviço, o índice como representação pesquisável, a tabela governada como registros indexados e o modelo de embeddings como definição do espaço vetorial. Documente os vínculos de sincronização e consulta.
+:::
+
+:::warning Armadilhas comuns
 - Tratar Vector Search e AI Search como produtos diferentes em discussões de revisão.
 - Esperar que escala de endpoint corrija conteúdo obsoleto de índice, ou reconstruções de índice corrijam capacidade.
 - Esquecer que embedding do lado de consulta deve corresponder ao espaço vetorial do índice.
 - Ignorar semântica de sincronização ao diagnosticar evidência excluída ou atualizada ainda aparecendo.
 - Perder de vista a tabela governada de origem que é dona da verdade de conteúdo.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Mapeie vocabulário anterior Vector Search para componentes atuais AI Search.
 - Separe perguntas de capacidade de endpoint de perguntas de conteúdo e atualidade de índice.
 - Distinga embeddings computados pela plataforma de vetores pré-computados autogerenciados.
 - Diagnostique falhas de desatualização e atualização por comportamento de sincronização e chaves.
+:::
 
 ## Resumo
 

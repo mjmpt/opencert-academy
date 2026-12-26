@@ -1,13 +1,39 @@
 ---
 id: dbx-l-4.9
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.9
 lang: pt-br
-title: "Identificar cargas de inferência em lote e aplicar ai_query corretamente"
-summary: "Inferência em lote aplica modelos a tabelas dentro de uma janela de conclusão. ai_query invoca endpoints governados por expressão SQL por linha. Chamadas estilo fundação usam o endpoint e formato de pedido documentados. Amostragem, custo, permissões e registro de falhas completam o desenho. Chat interativo e lote durante a noite são formatos diferentes de carga."
+title: Identificar cargas de inferência em lote e aplicar ai_query corretamente
+summary: Inferência em lote aplica modelos a tabelas dentro de uma janela de conclusão. ai_query invoca endpoints governados por expressão SQL
+  por linha. Chamadas estilo fundação usam o endpoint e formato de pedido documentados. Amostragem, custo, permissões e registro de falhas completam
+  o desenho. Chat interativo e lote durante a noite são formatos diferentes de carga.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/sql/language-manual/functions/ai_query
+  title: ai_query function (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - ai_query
+  - Model Serving endpoint
+- url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+  title: Databricks Foundation Model APIs (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Foundation Model APIs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Durante a noite, a equipe de dados deve classificar dois milhões de tickets de suporte e inserir resumos gerados por modelo em uma tabela governada para revisão na manhã. Laços de notebook de uma hora chamando um endpoint de chat ticket a ticket não terminarão na janela. O engenheiro deve identificar isto como carga de inferência em lote e usar ai_query em SQL sobre a tabela, em vez de chamadas de aplicação linha por linha.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +65,9 @@ FROM main.support.tickets
 LIMIT 100;
 ```
 
-O LIMIT é disciplina deliberada de ensino: desenvolva e precifique o prompt em uma amostra antes de executar dois milhões de linhas. Em produção, o mesmo formato executa sobre a tabela governada completa com resultados escritos em uma tabela de saída sob o desenho do trabalho. Note que o argumento de endpoint é um literal de string nomeando um endpoint gerenciado, e o pedido é a expressão de texto por linha, combinando com a forma documentada ai_query(endpoint, request) para endpoints estilo fundação. Revisores verificam três coisas ao lado da sintaxe: permissão do chamador sobre o endpoint, construção de prompt por linha e onde linhas com falha são registradas. Identificação de lote no exame é fácil uma vez que volume e saídas em tabela são detectados. Aplicação correta de ai_query é o restante avaliado. Um artefato de implantação é reproduzível apenas quanto a sua dependência menos visível. Liste modelo, modelo de embedding, índice ou tabela, prompt e cada versão de pacote antes de chamar uma montagem de terminada. Quando um endpoint de serviço se comporta mal, essa lista diz qual camada testar primeiro e para o erro comum de reconstruir a cadeia enquanto a falha real está em um índice desatualizado. Guarde a lista com a versão do modelo, e não em uma mensagem de chat. Deriva de configuração é o inimigo silencioso de sistemas montados. Nomes de endpoints, identidades de índices, aliases de prompt e vínculos de embedding são registrados no lançamento e depois editados informalmente durante incidentes e esquecidos. Agende auditorias de deriva que comparem configuração ao vivo com o registro de lançamento e investiguem cada diferença como mudança aprovada sem papelada ou atalho de incidente precisando reversão. Auditorias de deriva são baratas quando vínculos são nomeados em código e configuração, e quase impossíveis quando vivem em estado de notebook. Trate o registro de lançamento como fonte da verdade de configuração e faça edições de produção fluírem pelas mesmas etapas de pipeline que criaram o registro originalmente. Custos de trabalhos em lote devem ser amostrados em formatos de prompt de produção antes de a janela ser prometida. Execute a declaração ai_query sobre uma fatia representativa, meça tempo decorrido e uso de endpoint e extrapole com margem para novas tentativas e linhas distorcidas. Linhas mais longas e segmentos pesados em erros frequentemente dominam tempo de execução de modos que médias escondem. Registre tamanho da amostra, versão do prompt e identidade do endpoint ao lado da estimativa para a execução completa poder ser auditada contra seu prognóstico. Enunciados de exame às vezes prometem conclusão durante a noite a partir de temporização de demonstração em dez linhas. O hábito profissional converte amostras em planos de janela com registro de falhas, que é o que equipes de operações realmente precisam do engenheiro.
+O LIMIT é disciplina deliberada de ensino: desenvolva e precifique o prompt em uma amostra antes de executar dois milhões de linhas. Em produção, o mesmo formato executa sobre a tabela governada completa com resultados escritos em uma tabela de saída sob o desenho do trabalho. Note que o argumento de endpoint é um literal de string nomeando um endpoint gerenciado, e o pedido é a expressão de texto por linha, combinando com a forma documentada ai_query(endpoint, request) para endpoints estilo fundação. Revisores verificam três coisas ao lado da sintaxe: permissão do chamador sobre o endpoint, construção de prompt por linha e onde linhas com falha são registradas. Identificação de lote no exame é fácil uma vez que volume e saídas em tabela são detectados. Aplicação correta de ai_query é o restante avaliado.
+
+Custos de trabalhos em lote devem ser amostrados em formatos de prompt de produção antes de a janela ser prometida. Execute a declaração ai_query sobre uma fatia representativa, meça tempo decorrido e uso de endpoint e extrapole com margem para novas tentativas e linhas distorcidas. Linhas mais longas e segmentos pesados em erros frequentemente dominam tempo de execução de modos que médias escondem. Registre tamanho da amostra, versão do prompt e identidade do endpoint ao lado da estimativa para a execução completa poder ser auditada contra seu prognóstico. Enunciados de exame às vezes prometem conclusão durante a noite a partir de temporização de demonstração em dez linhas. O hábito profissional converte amostras em planos de janela com registro de falhas, que é o que equipes de operações realmente precisam do engenheiro.
 
 ### Comparação
 
@@ -52,20 +80,72 @@ O LIMIT é disciplina deliberada de ensino: desenvolva e precifique o prompt em 
 
 ai_query transforma linhas de tabela em inferência governada em lote. Volume e saídas em tabela são os sinais de identificação.
 
-## Armadilhas comuns
+Um relatório precisa classificar os chamados encerrados de ontem até a manhã seguinte. Mantenha um identificador estável de chamado com cada solicitação e resultado. Em caso de falha parcial, concilie os identificadores ausentes antes de reenviar o trabalho, para que as linhas já concluídas não inflem o relatório.
 
+:::predict Dois milhões de chamados precisam de resumos antes da revisão matinal; laços seriais de notebook chamam o endpoint de chat uma vez por chamado. Que padrão de inferência deve ser avaliado?
+Use inferência em lote com SQL `ai_query` sobre o conjunto de chamados e grave os resultados por meio de um pipeline governado. Valide o esquema, a qualidade em uma amostra representativa, a capacidade de processamento e o custo no volume planejado, em vez de fazer chamadas seriais por linha.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-9-batch-inference",
+  "type": "branch",
+  "title": "Execute resumos de chamados dentro da janela de processamento em lote",
+  "start": "pattern",
+  "nodes": {
+    "pattern": {
+      "prompt": "Dois milhões de chamados de suporte precisam ser resumidos antes da revisão matinal. Um laço de notebook envia uma solicitação de chat por chamado e não consegue terminar dentro da janela. Que padrão deve ser avaliado?",
+      "choices": [
+        {
+          "label": "Acrescente mais células ao notebook que chamem o endpoint uma vez por linha, em sequência.",
+          "verdict": "avoid",
+          "outcome": "O gargalo serial continua na carga de trabalho matinal",
+          "explain": "Mais células não alteram o padrão de chamadas seriais por linha nem demonstram que o lote cumprirá o prazo."
+        },
+        {
+          "label": "Use SQL `ai_query` em todo o conjunto de chamados e grave as saídas pelo pipeline em lote governado.",
+          "verdict": "best",
+          "outcome": "A inferência é expressa como uma carga de trabalho de conjunto de dados",
+          "explain": "O caso de uso é inferência em lote em grande escala. Um caminho baseado em SQL evita um laço serial de solicitações de uma hora e se integra ao processamento governado de tabelas.",
+          "next": "validate"
+        }
+      ]
+    },
+    "validate": {
+      "prompt": "A consulta em lote termina em uma amostra. Que evidências devem qualificá-la para a execução matinal?",
+      "choices": [
+        {
+          "label": "Verifique o esquema de saída, a qualidade dos resumos em chamados representativos, a capacidade de processamento e o custo no volume planejado.",
+          "verdict": "best",
+          "outcome": "O caminho em lote é verificado quanto à correção e à adequação operacional",
+          "explain": "Uma consulta bem-sucedida, por si só, não comprova que os resumos sejam úteis nem que o prazo será cumprido. Valide o contrato e a escala da carga de trabalho antes do lançamento."
+        },
+        {
+          "label": "Aprove porque a consulta de amostra retornou texto para cada linha.",
+          "verdict": "avoid",
+          "outcome": "A qualidade e o tempo de execução em volume total continuam desconhecidos",
+          "explain": "A presença de saída não comprova a qualidade do conteúdo, a compatibilidade do esquema, o custo nem a conclusão dentro da janela matinal."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Laçar um notebook sobre milhões de linhas quando uma única declaração SQL em lote serve.
 - Usar ai_query para respostas interativas onde usuários esperam por pedido.
 - Executar a tabela completa antes de amostrar qualidade de prompt e custo em um pequeno limite.
 - Esquecer permissão do definidor sobre o endpoint que o SQL invoca.
 - Perder linhas com falha silenciosamente, em vez de registrá-las para revisão.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Identifique cargas em lote por volume, tolerância a janela e saídas em formato de tabela.
 - Aplique ai_query(endpoint, request) sobre tabelas governadas com prompts por linha.
 - Amostre, precifique e teste permissões do trabalho antes da execução completa na janela.
 - Separe contenção em lote de latência interativa no desenho de serviço.
+:::
 
 ## Resumo
 

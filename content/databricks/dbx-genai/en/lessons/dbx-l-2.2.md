@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The same manuals corpus now retrieves correctly in structure, yet answers cite navigation menus, cookie notices, repeated headers, and an outdated footer that contradicts the current policy text. Users complain that answers mention options the product no longer offers. The engineer must find where extraneous content enters the chunks and remove it during preparation instead of asking the model to ignore it at answer time.
+:::
 
 ## What you need to know
 
@@ -60,7 +60,9 @@ def keep_line(line, repeated_lines, total_docs):
     return True
 ```
 
-The repetition test uses corpus wide counts, not a hunch about one document. A line present in almost every document carries no discriminating knowledge, while a warning repeated because each procedure needs it will still be caught by the same test and must be protected by review. That tension is intentional in the example: automate the obvious junk, then inspect grouped removals before trusting the filter. When a stem describes answers citing menus or retired footers, this preparation stage is the place to intervene. Prompt instructions to ignore irrelevant text cannot unpollute an embedding that was computed over boilerplate. Measure retrieval before you tune generation. A small labelled set of questions with known source passages lets you tell whether a change helped finding or only changed the wording of a wrong answer. Fix the evaluation questions while you experiment, or every comparison becomes an argument about which test was harder. When a metric moves, check a few individual retrievals by eye, because aggregates can hide a systematic miss on one document type. A preparation pipeline deserves the same scepticism as production code. Run a deliberately broken input through it, such as a document with a missing heading, a duplicated page, or text in an unexpected encoding, and watch whether the failure is loud or silent. Silent degradation is the dangerous outcome, because retrieval quality erodes while dashboards stay green. Loud failures with document identifiers attached let operators quarantine one source instead of debugging the whole corpus. Build those probes into ingestion checks from the start, and log per document outcomes so corpus health can be trended by source, owner, and format over time rather than discovered through user complaints. One protective rule keeps aggressive filtering honest. Maintain a small allow list of knowledge bearing phrases that repeat legitimately, such as safety warnings that belong in every procedure, and review that list whenever a new document type joins the corpus. Repetition statistics alone cannot distinguish a repeated warning from a repeated footer, since both appear everywhere by design. The allow list records the human judgement that a repeated line carries knowledge, with an owner who can defend the exception during audit. Filters plus allow lists plus removal logs give reviewers three artefacts to check, which is far stronger evidence than a single claim that junk was removed during preparation.
+The repetition test uses corpus wide counts, not a hunch about one document. A line present in almost every document carries no discriminating knowledge, while a warning repeated because each procedure needs it will still be caught by the same test and must be protected by review. That tension is intentional in the example: automate the obvious junk, then inspect grouped removals before trusting the filter. When a stem describes answers citing menus or retired footers, this preparation stage is the place to intervene. Prompt instructions to ignore irrelevant text cannot unpollute an embedding that was computed over boilerplate.
+
+One protective rule keeps aggressive filtering honest. Maintain a small allow list of knowledge bearing phrases that repeat legitimately, such as safety warnings that belong in every procedure, and review that list whenever a new document type joins the corpus. Repetition statistics alone cannot distinguish a repeated warning from a repeated footer, since both appear everywhere by design. The allow list records the human judgement that a repeated line carries knowledge, with an owner who can defend the exception during audit. Filters plus allow lists plus removal logs give reviewers three artefacts to check, which is far stronger evidence than a single claim that junk was removed during preparation.
 
 ### Comparison
 
@@ -73,20 +75,26 @@ The repetition test uses corpus wide counts, not a hunch about one document. A l
 
 A prompt instruction to ignore junk cannot repair rankings or embeddings that the junk already distorted.
 
-## Common pitfalls
+An employee handbook repeats a legal notice on every page. For a known leave question, record how many of the first five results contain the actual eligibility clause. Remove only the repeated notice from the searchable body, preserve its source location, and rerun the same question. Check that a substantive exception beside the footer still appears.
 
+:::predict Retrieved chunks include navigation links, cookie notices, repeated headers, and an outdated footer that contradicts a current manual. Should the answer prompt ask the model to ignore those lines?
+Remove or filter the noise during document preparation, with source and removal records. Exclude stale or superseded material at admission and refresh the source. Prompt instructions cannot reliably repair contradictory or generic text already placed in retrieval candidates.
+:::
+
+:::warning Common pitfalls
 - Telling the model to ignore boilerplate instead of removing it before embedding.
 - Deleting repeated text blindly, including warnings repeated because every procedure needs them.
 - Fixing source admission when the fault is boilerplate inside admitted documents.
 - Filtering silently with no log of removed patterns for audit.
 - Blaming the generation model for answers that cite menus and footers.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Remove repetition based boilerplate before embedding and chunking.
 - Separate source admission decisions from within document filtering decisions.
 - Inspect grouped removals to protect knowledge bearing repeated lines.
 - Verify the filter by rerunning questions that previously cited junk.
+:::
 
 ## Summary
 

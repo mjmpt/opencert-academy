@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A team builds a tool using support agent in code rather than with a low code builder. The agent calls a model, a retriever, and two Unity Catalog functions, and it must be debuggable, evaluable, and deployable. The lead asks how MLflow and the Databricks agent framework pieces fit together during development, so the agent is not a notebook demo that cannot be traced or promoted.
+:::
 
 ## What you need to know
 
@@ -66,7 +66,9 @@ agent = create_react_agent(ChatOpenAI(model='gpt-4o-mini'), [lookup_warranty])
 result = agent.invoke({'messages': [{'role': 'user', 'content': 'Is AB123 covered?'}]})
 ```
 
-Focus on the regime rather than the specific model name, which a Databricks deployment would replace with a platform endpoint wrapper. Autologging is switched on before the agent runs, the experiment path is explicit, and the tool is a typed function the framework can call and trace. Each run therefore leaves a span tree showing the model decision, the tool call with its arguments, and the final message. Those traces feed evaluation and incident diagnosis without new instrumentation. In design review, ask three questions of any agentic proposal: where are traces, where is the entry contract, and which registered version will serve. Missing any answer is a development plan gap the exam expects you to name. Keep the boundary between application code and model behaviour explicit. Put validation, formatting, and safety checks in code you control, and reserve the model call for the language task itself. When a requirement is deterministic, such as a date range or a required identifier, code should enforce it rather than hoping a prompt instruction does. Exam options that move a hard rule into prose instructions are usually the trap in this section. Development speed in this area hides a trap: it is easy to change prompts, models, and chunking in the same afternoon and attribute the result to whichever change felt most promising. Resist that attribution until a controlled run isolates the variable. A shared evaluation notebook where one variable changes per run, with results logged beside dataset and scorer versions, pays for itself within the first confusing regression. Skilled teams treat that notebook as infrastructure, not as a personal scratchpad, and they protect its labelled sets from casual edits. The discipline feels slow for a day and then makes every later decision faster, because evidence replaces debate in design reviews. Entry contract tests deserve a place beside agent behaviour tests. Call the serving entry point with signature shaped inputs in a notebook, confirm tool traces appear, and only then judge answer quality. Contract failures such as wrong field names or unserialisable outputs surface immediately in that call, while end to end demos built around internal functions skip the seam production will use. Keep one contract smoke test in the pipeline for every agent version. Exam stems describing agents that work in notebooks and fail at endpoints usually trace to an untested entry contract. Proving the seam early converts a deployment surprise into a development observation with a cheap fix.
+Focus on the regime rather than the specific model name, which a Databricks deployment would replace with a platform endpoint wrapper. Autologging is switched on before the agent runs, the experiment path is explicit, and the tool is a typed function the framework can call and trace. Each run therefore leaves a span tree showing the model decision, the tool call with its arguments, and the final message. Those traces feed evaluation and incident diagnosis without new instrumentation. In design review, ask three questions of any agentic proposal: where are traces, where is the entry contract, and which registered version will serve. Missing any answer is a development plan gap the exam expects you to name.
+
+Entry contract tests deserve a place beside agent behaviour tests. Call the serving entry point with signature shaped inputs in a notebook, confirm tool traces appear, and only then judge answer quality. Contract failures such as wrong field names or unserialisable outputs surface immediately in that call, while end to end demos built around internal functions skip the seam production will use. Keep one contract smoke test in the pipeline for every agent version. Exam stems describing agents that work in notebooks and fail at endpoints usually trace to an untested entry contract. Proving the seam early converts a deployment surprise into a development observation with a cheap fix.
 
 ### Comparison
 
@@ -79,20 +81,26 @@ Focus on the regime rather than the specific model name, which a Databricks depl
 
 Tracing, entry contract, evaluation, and registration form one development regime for agentic code.
 
-## Common pitfalls
+A support agent cites the right manual but gives the wrong replacement date. Open the trace for that request and locate the first stage containing the wrong date. A correct tool response followed by an incorrect final answer directs the review to synthesis. A wrong tool argument points to an earlier decision. Save the trace reference alongside the corrected test case.
 
+:::predict An agent calls a model, retriever, and two Unity Catalog functions, but a failed run shows only a final error and cannot be evaluated by version. What should the team add to the development and release path?
+Use MLflow tracing and the Databricks agent framework entry contract to capture the run’s component spans, inputs, outputs, and failures. Evaluate captured traces with version-linked scorers, then serve the same registered artefact rather than relying on notebook-only behavior.
+:::
+
+:::warning Common pitfalls
 - Building an agent with no tracing and then guessing at failures from final text.
 - Rewriting agent logic for deployment instead of serving behind an entry contract.
 - Evaluating final answers only, with no traces for scorers to consume.
 - Promoting a notebook copy rather than a registered model version.
 - Hiding tool definitions and endpoints as scattered literals instead of configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Enable MLflow tracing for agentic runs from the first working version.
 - Implement behaviour behind a framework entry contract that serving can invoke.
 - Reuse development traces as evaluation and incident evidence.
 - Promote registered versions with signatures and dependencies, not notebooks.
+:::
 
 ## Summary
 

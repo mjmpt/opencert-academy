@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The manuals index serves executives and a batch evaluation job from the same endpoint. Corpus growth doubled embedding volume, documents change hourly, interactive latency budget is tight, and finance questions the bill. The team must configure the search setup by trading off embedding count, update frequency, latency, and cost instead of copying a tutorial configuration unchanged.
+:::
 
 ## What you need to know
 
@@ -57,7 +57,9 @@ CONFIG_REVIEW = [
 ]
 ```
 
-Walk the scenario facts through the checklist. Doubled corpus growth invalidates old count estimates, so embedding volume and sync load must be recounted before capacity claims are made. Hourly changes demand a sync pattern whose freshness window matches business expectations, stated plainly. Interactive latency needs protected endpoint capacity with batch evaluation scheduled around it. Finance gets a driver list where rebuild cost after embedding changes is visible instead of surprising. No single parameter fixes all four pressures, which is exactly the configuration judgement the objective tests. Present drivers, settings, and trade offs together and the review becomes a decision instead of a surprise invoice. Test components in isolation before you test the assembled application. Call the retriever with a fixed query and inspect the passages. Call the model endpoint with a fixed prompt and inspect the raw response. Then run the chain. This order turns a vague complaint about answer quality into a located fault in one layer, and it is the order the exam expects when a stem describes a correct retrieval result followed by a malformed final answer. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. A configuration record should expire loudly rather than silently. Write revisit triggers into the record, such as corpus growth beyond a stated chunk count, a new embedding model, a latency budget change, or a monthly cost variance beyond an agreed band. When a trigger fires, the configuration review reruns with fresh counts instead of debating stale tutorial settings. This expiry habit prevents the common pattern where a sensible launch configuration becomes an expensive accident after two quarters of growth. The exam plants growth and change facts in configuration stems to test exactly this. State the triggers at decision time, and future engineers inherit a review schedule instead of a mystery.
+Walk the scenario facts through the checklist. Doubled corpus growth invalidates old count estimates, so embedding volume and sync load must be recounted before capacity claims are made. Hourly changes demand a sync pattern whose freshness window matches business expectations, stated plainly. Interactive latency needs protected endpoint capacity with batch evaluation scheduled around it. Finance gets a driver list where rebuild cost after embedding changes is visible instead of surprising. No single parameter fixes all four pressures, which is exactly the configuration judgement the objective tests. Present drivers, settings, and trade offs together and the review becomes a decision instead of a surprise invoice.
+
+A configuration record should expire loudly rather than silently. Write revisit triggers into the record, such as corpus growth beyond a stated chunk count, a new embedding model, a latency budget change, or a monthly cost variance beyond an agreed band. When a trigger fires, the configuration review reruns with fresh counts instead of debating stale tutorial settings. This expiry habit prevents the common pattern where a sensible launch configuration becomes an expensive accident after two quarters of growth. The exam plants growth and change facts in configuration stems to test exactly this. State the triggers at decision time, and future engineers inherit a review schedule instead of a mystery.
 
 ### Comparison
 
@@ -70,20 +72,26 @@ Walk the scenario facts through the checklist. Doubled corpus growth invalidates
 
 Four drivers interact. Configuration states all four with their trade offs, never one knob in isolation.
 
-## Common pitfalls
+A catalog receives a small correction every minute, but most customers read a daily snapshot. Measure the longest acceptable wait separately for urgent price changes and ordinary descriptions. Compare the time from each source update to its first correct search result under the proposed synchronization schedule. Include the number of embeddings processed and the cost of idle capacity. A fast query on yesterday’s price can still miss the business target.
 
+:::predict One Vector Search endpoint serves interactive users and batch evaluation. Corpus volume doubled, documents change hourly, interactive latency is tight, and cost is rising. Which configuration evidence should guide changes?
+Measure embedding volume, sync frequency and staleness, endpoint capacity, query depth and filters, latency, and total cost for both workloads. Keep the freshness window and interactive budget explicit. Reduce cost only where the change preserves required functions and does not make interactive latency unacceptable.
+:::
+
+:::warning Common pitfalls
 - Sizing from current folder counts while the corpus is doubling underneath the design.
 - Promising fresh answers over a sync pattern whose window is nightly.
 - Letting batch evaluation traffic consume the endpoint capacity interactive users need.
 - Hiding rebuild cost after embedding changes until finance discovers it.
 - Cutting required filters or columns as a false cost saving.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Count embeddings from chunk volume and model dimension before sizing.
 - Match sync pattern to update cadence and state the staleness window.
 - Protect interactive latency with capacity, depth, filters, and scheduling.
 - List every cost driver including rebuilds before approving configuration.
+:::
 
 ## Summary
 

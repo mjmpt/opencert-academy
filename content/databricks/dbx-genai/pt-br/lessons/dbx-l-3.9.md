@@ -1,13 +1,39 @@
 ---
 id: dbx-l-3.9
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.9
 lang: pt-br
-title: "Selecionar modelos de um hub ou marketplace usando metadados e cartões de modelo"
-summary: "Cartões de modelo fornecem fatos de licença, limites, idioma e tarefa para filtragem. Falhas de direitos eliminam entradas antes de precisão ser considerada. Limites e tarefas pretendidas devem corresponder ao trabalho da aplicação. Versão e proveniência são entradas de risco de seleção a registrar. O orçamento de avaliação é gasto apenas em sobreviventes de cartão."
+title: Selecionar modelos de um hub ou marketplace usando metadados e cartões de modelo
+summary: Cartões de modelo fornecem fatos de licença, limites, idioma e tarefa para filtragem. Falhas de direitos eliminam entradas antes de precisão
+  ser considerada. Limites e tarefas pretendidas devem corresponder ao trabalho da aplicação. Versão e proveniência são entradas de risco de seleção
+  a registrar. O orçamento de avaliação é gasto apenas em sobreviventes de cartão.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+  title: Databricks Foundation Model APIs (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Foundation Model APIs
+- url: https://docs.databricks.com/aws/en/mlflow/
+  title: MLflow on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - MLflow
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma equipe deve escolher um modelo para classificação de documentos de uma listagem de hub. Várias entradas alegam alta precisão, mas cartões diferem em termos de licença, limites de entrada, idiomas, notas de dados de treinamento e status de manutenção. A entrada mais barata proíbe o uso comercial pretendido segundo seu cartão, e outra foi substituída no ano passado. O engenheiro deve fazer lista curta a partir de metadados antes de qualquer execução de avaliação.
+:::
 
 ## O que você precisa saber
 
@@ -47,7 +73,9 @@ def shortlist(entries, needed_input, needed_languages):
     ]
 ```
 
-A entrada B é eliminada por licença antes mesmo de sua precisão ser considerada, e a entrada C falha tanto no limite de entrada quanto no requisito de idioma desta aplicação. Apenas entradas que sobrevivem a filtros de cartão merecem orçamento de avaliação. Note que os números aqui são fatos ilustrativos de cartão para o exercício. Na seleção real eles são lidos da listagem real e copiados para o registro com a versão do cartão. O padrão do exame é idêntico: uma cláusula sobre licença, limites ou idiomas elimina uma opção de outro modo atraente, e candidatos que classificam apenas pela precisão de manchete caem na armadilha. Leia o cartão, filtre rigidamente e depois avalie sobreviventes. Trate cada mudança de prompt durante o desenvolvimento como um experimento com uma variável de cada vez. Mude a instrução, ou o contexto recuperado, ou o modelo, e depois reexecute o mesmo pequeno conjunto rotulado. Mudar três coisas ao mesmo tempo produz uma pontuação e nenhuma explicação, e a explicação é a parte de que você precisa quando a pontuação cai em produção. Um registro curto de execução que nomeia a única variável mudada ao lado do desfecho é disciplina suficiente para a maioria das equipes. A velocidade de desenvolvimento nesta área esconde uma armadilha: é fácil mudar prompts, modelos e fragmentação na mesma tarde e atribuir o resultado à mudança que pareceu mais promissora. Resista a essa atribuição até uma execução controlada isolar a variável. Um notebook compartilhado de avaliação em que uma variável muda por execução, com resultados registrados ao lado das versões de conjunto de dados e pontuador, se paga na primeira regressão confusa. Equipes experientes tratam esse notebook como infraestrutura, e não como rascunho pessoal, e protegem seus conjuntos rotulados de edições casuais. A disciplina parece lenta por um dia e depois torna cada decisão posterior mais rápida, porque evidência substitui debate em revisões de desenho. Verificações de proveniência merecem um hábito concreto: verifique que a identidade da entrada de hub corresponde à identidade do artefato no momento da implantação. Contagens de download e nomes são fáceis de copiar incorretamente entre entradas similares, e uma versão substituída de mesmo nome pode deslizar para um pipeline construído para sua sucessora. Registre nome da entrada, versão, publicador e uma referência de instantâneo do cartão no registro de seleção e depois confirme esses valores outra vez na lista de verificação de implantação. Termos de licença também podem mudar entre versões, então o cartão lido durante a seleção deve corresponder à versão implantada. Armadilhas de exame frequentemente dependem de versões. Ler o cartão atual da versão exata implantada é a etapa sem glamour que impede a armadilha de disparar.
+A entrada B é eliminada por licença antes mesmo de sua precisão ser considerada, e a entrada C falha tanto no limite de entrada quanto no requisito de idioma desta aplicação. Apenas entradas que sobrevivem a filtros de cartão merecem orçamento de avaliação. Note que os números aqui são fatos ilustrativos de cartão para o exercício. Na seleção real eles são lidos da listagem real e copiados para o registro com a versão do cartão. O padrão do exame é idêntico: uma cláusula sobre licença, limites ou idiomas elimina uma opção de outro modo atraente, e candidatos que classificam apenas pela precisão de manchete caem na armadilha. Leia o cartão, filtre rigidamente e depois avalie sobreviventes.
+
+Verificações de proveniência merecem um hábito concreto: verifique que a identidade da entrada de hub corresponde à identidade do artefato no momento da implantação. Contagens de download e nomes são fáceis de copiar incorretamente entre entradas similares, e uma versão substituída de mesmo nome pode deslizar para um pipeline construído para sua sucessora. Registre nome da entrada, versão, publicador e uma referência de instantâneo do cartão no registro de seleção e depois confirme esses valores outra vez na lista de verificação de implantação. Termos de licença também podem mudar entre versões, então o cartão lido durante a seleção deve corresponder à versão implantada. Armadilhas de exame frequentemente dependem de versões. Ler o cartão atual da versão exata implantada é a etapa sem glamour que impede a armadilha de disparar.
 
 ### Comparação
 
@@ -60,20 +88,26 @@ A entrada B é eliminada por licença antes mesmo de sua precisão ser considera
 
 Filtros de cartão executam antes da avaliação. Uma falha de direitos ou limites não pode ser curada por uma pontuação de benchmark.
 
-## Armadilhas comuns
+Uma ficha de modelo informa resultados fortes para chamados de suporte em inglês. A aplicação também precisa lidar com códigos de produto curtos em japonês dentro de mensagens de clientes. Registre a revisão do modelo e os idiomas representados nos testes publicados. Use uma amostra aprovada com os códigos para medir se permanecem intactos. Uma pontuação agregada por idioma não responde a essa pergunta específica.
 
+:::predict Uma ficha de modelo mostra alta precisão de classificação, mas a licença proíbe o uso comercial planejado; outra opção lista idiomas e limites de entrada compatíveis, mas tem menos downloads. Que evidências devem orientar a seleção?
+Rejeite o modelo incompatível com a licença, independentemente da precisão ou do custo. Compare as fichas elegíveis quanto à tarefa pretendida, aos limites de entrada, aos idiomas, às informações de treinamento, ao publicador e ao estado de manutenção; em seguida, valide os candidatos em documentos representativos. Popularidade e downloads não comprovam que o modelo seja adequado para implantação.
+:::
+
+:::warning Armadilhas comuns
 - Classificar entradas de hub por precisão de manchete antes de ler fatos de licença e limites.
 - Implantar um modelo cujos termos proíbem o uso comercial no cenário.
 - Presumir suporte de idioma e entrada que o cartão não declara.
 - Escolher uma entrada substituída porque sua contagem de download pareceu tranquilizadora.
 - Não manter registro de qual versão do cartão justificou a lista curta.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Leia cartões de modelo e metadados de hub como o primeiro filtro de seleção.
 - Trate licença, limites, idiomas e escopo de tarefa como eliminadores rígidos.
 - Registre nome da entrada, versão, publicador e fatos do cartão na justificativa.
 - Avalie apenas sobreviventes de cartão contra sondas em formato de aplicação.
+:::
 
 ## Resumo
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Users report that answers ignore the right manual section even though generation looks fluent. The team suspects retrieval, but opinions differ and every experiment changes something. The engineer sets up a labelled question set where each question names the passages that should be retrieved, then measures how often acceptable passages appear near the top of the ranking before touching the model.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,7 @@ relevant = {"p2", "p9"}
 print(recall_at_k(ranked, relevant, 3), precision_at_k(ranked, relevant, 3))
 ```
 
-The sample ranking places one relevant passage second and the other third, so recall at three is complete while precision at three is two thirds. That combination tells a precise story: everything needed was found inside the cutoff, at the cost of one irrelevant passage occupying prompt space. A generation only evaluation could never tell you that story. Run the same calculation after each chunking or metadata change, and read the top ranked chunks for the worst labelled questions. In the exam, an option that reports only answer satisfaction for a retrieval suspicion has measured the wrong layer, and an option that adjusts generation for a recall failure has fixed the wrong stage. A retrieval fault found late in this stage is rarely a model fault. Inspect the chunk that reached the prompt, its source document, and the metadata attached to it before changing any model setting. That order matters because a perfect model cannot recover evidence that was never retrieved, and a larger context window only hides a broken parser for a while. Write the failing query, the expected chunk, and the chunk actually returned into the ticket, and the next experiment designs itself. A preparation pipeline deserves the same scepticism as production code. Run a deliberately broken input through it, such as a document with a missing heading, a duplicated page, or text in an unexpected encoding, and watch whether the failure is loud or silent. Silent degradation is the dangerous outcome, because retrieval quality erodes while dashboards stay green. Loud failures with document identifiers attached let operators quarantine one source instead of debugging the whole corpus. Build those probes into ingestion checks from the start, and log per document outcomes so corpus health can be trended by source, owner, and format over time rather than discovered through user complaints.
+The sample ranking places one relevant passage second and the other third, so recall at three is complete while precision at three is two thirds. That combination tells a precise story: everything needed was found inside the cutoff, at the cost of one irrelevant passage occupying prompt space. A generation only evaluation could never tell you that story. Run the same calculation after each chunking or metadata change, and read the top ranked chunks for the worst labelled questions. In the exam, an option that reports only answer satisfaction for a retrieval suspicion has measured the wrong layer, and an option that adjusts generation for a recall failure has fixed the wrong stage.
 
 ### Comparison
 
@@ -74,20 +74,72 @@ The sample ranking places one relevant passage second and the other third, so re
 
 The fourth row is the boundary case that proves why retrieval must be measured on its own.
 
-## Common pitfalls
+For ten support questions, reviewers record one required passage per question. Eight queries retrieve that passage in the first five results, but only three place it first. Report both counts with the cutoff. The five-result set gives the generator more opportunities to find the answer, while the poor first position matters if the caller sends only one result. Inspect the two complete misses before tuning ranking. A missing passage may require an ingestion correction that a change in ordering cannot provide.
 
+:::predict On a labelled set, the correct passage appears in the retrieved candidates for most questions but is often ranked below irrelevant passages. The team changes the generation prompt and fluency improves, while retrieval positions stay the same. What should the next experiment measure?
+Measure retrieval on the fixed labelled questions before changing generation: whether a relevant passage is present and how highly it ranks. Inspect misses by source, chunk, and filter. Keep the question set stable so retrieval changes can be compared independently of answer wording.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-2-6-retrieval-evaluation",
+  "type": "branch",
+  "title": "Diagnose retrieval before generation",
+  "start": "labelled-set",
+  "nodes": {
+    "labelled-set": {
+      "prompt": "Users say the answers ignore the right manual section. The labelled set records expected passages, and a change to the generation prompt made prose smoother without changing retrieval positions. What should the engineer measure next?",
+      "choices": [
+        {
+          "label": "Measure passage presence and rank on the fixed labelled questions, then inspect misses by chunk, source, and filter.",
+          "verdict": "best",
+          "outcome": "Retrieval quality is isolated from answer fluency",
+          "explain": "The expected passage labels show whether retrieval found and ranked the evidence. A stable question set makes retrieval experiments comparable.",
+          "next": "miss"
+        },
+        {
+          "label": "Keep rewriting the answer prompt until users like the wording.",
+          "verdict": "avoid",
+          "outcome": "The missing or low-ranked evidence remains unmeasured",
+          "explain": "Better wording cannot establish that the correct passage entered the prompt. It changes generation while leaving the suspected retrieval failure unresolved."
+        }
+      ]
+    },
+    "miss": {
+      "prompt": "Inspection shows that the expected passage is absent from the retrieved candidates because a metadata filter excludes its document. What is the next experiment?",
+      "choices": [
+        {
+          "label": "Change the model temperature and leave the filter unchanged.",
+          "verdict": "avoid",
+          "outcome": "The expected passage stays unavailable to generation",
+          "explain": "Temperature affects generation, not whether retrieval returns a filtered passage. The observed miss is upstream of the model call."
+        },
+        {
+          "label": "Inspect the filter fields and values, correct the admission or filter rule, and remeasure the same labelled set.",
+          "verdict": "best",
+          "outcome": "The experiment addresses the identified retrieval miss",
+          "explain": "The expected chunk is filtered out, so the first fix is in filter logic or metadata. Keep the evaluation set fixed to measure whether recall improves."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Judging retrieval by answer fluency, which mixes two fault layers into one score.
 - Changing the question set between experiments, making comparisons meaningless.
 - Quoting a single aggregate metric without inspecting individual misses by class.
 - Upgrading the generation model when recall shows the evidence never arrived.
 - Tuning chunk size by feeling instead of by labelled ranking results.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Measure retrieval on a labelled set before any generation call is scored.
 - Use recall and precision style counts at a fixed cutoff to compare experiments.
 - Classify misses and fix the class you actually found.
 - Keep labelled questions fixed while chunking and embedding choices vary.
+:::
 
 ## Summary
 

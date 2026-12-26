@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Requirements for a first releasable assistant are deliberately narrow. Accept a question, retrieve passages from the manuals index, build a grounded prompt, call the model, and return the answer with citations. No agents, no tools, no multi step reasoning. The engineer must code this simple chain plainly, with each requirement visible as a stage, rather than reaching for framework machinery the requirements never asked for.
+:::
 
 ## What you need to know
 
@@ -64,7 +64,9 @@ def answer_question(question, retrieve, call_model):
     }
 ```
 
-Each requirement is visible. Entry validation handles the empty question, retrieval produces passages with identifiers, the prompt stage joins evidence and question, and the return record carries citations from the same passages the model saw. Swap the helper functions for platform clients and the structure survives unchanged, which is how this code later becomes the pyfunc artefact from the adjacent lesson. Note what is absent: no agent loop, no tool dispatch, no framework import. Requirements asked for a fixed chain, and the code is exactly that fixed chain. In the exam, match code shape to requirement shape and distrust implementations that add runtime drama the requirements never requested. Test components in isolation before you test the assembled application. Call the retriever with a fixed query and inspect the passages. Call the model endpoint with a fixed prompt and inspect the raw response. Then run the chain. This order turns a vague complaint about answer quality into a located fault in one layer, and it is the order the exam expects when a stem describes a correct retrieval result followed by a malformed final answer. Configuration drift is the quiet enemy of assembled systems. Endpoint names, index identities, prompt aliases, and embedding bindings are recorded at release time, then edited informally during incidents and forgotten. Schedule drift audits that compare live configuration against the release record and investigate every difference as either an approved change missing paperwork or an incident shortcut needing reversal. Drift audits are cheap when bindings are named in code and configuration, and nearly impossible when they live in notebook state. Treat the release record as the configuration source of truth, and make production edits flow through the same pipeline stages that created the record originally. Simple chains benefit from one deliberate omission review before release. List capabilities the code does not have, such as agents, tools, memory, and multi step reasoning, and confirm each omission matches the requirements rather than an overlooked need. That negative checklist prevents both gold plating and silent gaps, because reviewers can challenge an omission directly instead of hunting for absent features in code. Requirements changes later re-enter through the same list, turning scope growth into explicit additions with tests. Exam options sometimes praise a simple chain for doing everything imaginable. The correct simple chain does exactly its requirements, visibly, and nothing else without a requirement demanding it.
+Each requirement is visible. Entry validation handles the empty question, retrieval produces passages with identifiers, the prompt stage joins evidence and question, and the return record carries citations from the same passages the model saw. Swap the helper functions for platform clients and the structure survives unchanged, which is how this code later becomes the pyfunc artefact from the adjacent lesson. Note what is absent: no agent loop, no tool dispatch, no framework import. Requirements asked for a fixed chain, and the code is exactly that fixed chain. In the exam, match code shape to requirement shape and distrust implementations that add runtime drama the requirements never requested.
+
+Simple chains benefit from one deliberate omission review before release. List capabilities the code does not have, such as agents, tools, memory, and multi step reasoning, and confirm each omission matches the requirements rather than an overlooked need. That negative checklist prevents both gold plating and silent gaps, because reviewers can challenge an omission directly instead of hunting for absent features in code. Requirements changes later re-enter through the same list, turning scope growth into explicit additions with tests. Exam options sometimes praise a simple chain for doing everything imaginable. The correct simple chain does exactly its requirements, visibly, and nothing else without a requirement demanding it.
 
 ### Comparison
 
@@ -77,20 +79,26 @@ Each requirement is visible. Entry validation handles the empty question, retrie
 
 Every requirement sentence needs a visible stage. Extra machinery without a requirement is a design smell.
 
-## Common pitfalls
+A ticket classifier accepts a subject and an optional description. During testing, an empty description becomes the literal word None in the model input. Capture the formatted message for a subject-only fixture. Decide whether the contract calls for an empty field or an omitted section and test that behavior directly. Then pass the response through the actual parser and confirm that the queue identifier belongs to the permitted set. Route an unexpected value to review before assigning the ticket.
 
+:::predict The first assistant must accept a question, retrieve manual passages, build a grounded prompt, call the model, and return citations. Should it introduce an agent loop?
+No. Implement the fixed stages and explicit contracts for retrieval, prompt construction, model call, and citation-preserving validation. Add an agent runtime only if requirements later call for dynamic tool selection or multi-step action.
+:::
+
+:::warning Common pitfalls
 - Adding an agent runtime to a fixed four stage flow the requirements describe plainly.
 - Returning bare text when citations were required and identifiers were discarded.
 - Calling the model on empty retrieval instead of taking the refusal branch.
 - Hiding stage boundaries inside one long function nobody can test separately.
 - Letting helper functions fade into notebook state instead of explicit parameters.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map each requirement sentence to a visible chain stage with a contract.
 - Code fixed flows plainly and reserve frameworks for growing component inventories.
 - Carry passage identifiers through to a citation bearing return record.
 - Code validation and refusal branches explicitly, not as prompt hopes.
+:::
 
 ## Summary
 

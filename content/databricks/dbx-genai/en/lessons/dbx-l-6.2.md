@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Three deployments share one dashboard template by habit. A public chat assistant, an overnight batch classifier, and an internal coding helper each report the same averaged satisfaction widget, while latency incidents, batch failures, and cost spikes go unseen. The engineer must select key monitoring metrics per deployment scenario, matched to the decisions each service must support.
+:::
 
 ## What you need to know
 
@@ -55,7 +55,9 @@ SCENARIO_METRICS = {
 }
 ```
 
-Compare the rows against the shared template failure. The public chat row can page on tail latency and quality scorer drops. The batch row can page on deadline misses and failure rows before morning review discovers empty output. The coding row measures acceptance inside the editor, which a satisfaction widget never sees. Each row also names its cost unit, because cost decisions are made per request, per thousand rows, or per session depending on how the service is consumed. When an exam stem describes a deployment, sketch its row before reading options. Options offering another scenarios metrics, or one blended average, fail the scenario match this objective tests. Keep evaluation and monitoring connected by using the same scorers and the same trace shape in both phases. Then a production quality drop can be compared directly with the offline result that justified release, and a scorer change does not create two different definitions of good. When a stem contrasts a pre-release experiment with live traffic analysis, that continuity is usually the intended distinction, and the wrong options swap the two phases. Monitoring reviews should start from decisions taken, not graphs admired. For each alert that fired, record whether it led to a rollback, an investigation, a dataset addition, or no action, and why. Signals that never change a decision are candidates for removal or threshold tuning, because they consume attention that real breaks need. Signals that repeatedly fire without owners are staffing findings, not tooling findings. This decision centred review keeps dashboards honest as traffic and features evolve. It also creates the trend history that lets a team defend alert budgets. In short, audit the monitoring system with the same rigour it applies to the monitored service. Alert thresholds need ownership exercises before real incidents. Run a tabletop drill where a sampled quality trend breaks, a latency percentile breaches, and a cost spike appears in the same week, and walk each signal to its owner and playbook. Drills expose thresholds nobody watches, playbooks naming departed staff, and metrics with no decision attached. Fix those gaps while they are hypothetical. Exam stems sometimes present monitoring artefacts that exist on paper while nobody responds in practice. The assessed habit pairs every metric with a decision, an owner, and a rehearsed response, which is what turns scenario matched metric selection into operational value.
+Compare the rows against the shared template failure. The public chat row can page on tail latency and quality scorer drops. The batch row can page on deadline misses and failure rows before morning review discovers empty output. The coding row measures acceptance inside the editor, which a satisfaction widget never sees. Each row also names its cost unit, because cost decisions are made per request, per thousand rows, or per session depending on how the service is consumed. When an exam stem describes a deployment, sketch its row before reading options. Options offering another scenarios metrics, or one blended average, fail the scenario match this objective tests.
+
+Alert thresholds need ownership exercises before real incidents. Run a tabletop drill where a sampled quality trend breaks, a latency percentile breaches, and a cost spike appears in the same week, and walk each signal to its owner and playbook. Drills expose thresholds nobody watches, playbooks naming departed staff, and metrics with no decision attached. Fix those gaps while they are hypothetical. Exam stems sometimes present monitoring artefacts that exist on paper while nobody responds in practice. The assessed habit pairs every metric with a decision, an owner, and a rehearsed response, which is what turns scenario matched metric selection into operational value.
 
 ### Comparison
 
@@ -68,20 +70,26 @@ Compare the rows against the shared template failure. The public chat row can pa
 
 Metric sets are scenario specific because the promises and decisions differ per deployment.
 
-## Common pitfalls
+For a support assistant, a low error rate can coexist with a growing number of abandoned conversations. Compare time to the first useful answer, handoff frequency and confirmed resolution by request category. Check a sample of abandoned sessions with the support team before interpreting shorter conversations as improved efficiency. Compare with a baseline from the same service hours.
 
+:::predict A public chat assistant, overnight batch classifier, and coding helper share one satisfaction widget. Latency incidents, batch failures, and cost spikes remain unseen. What monitoring change is needed?
+Define metrics per deployment: interactive latency, errors, and safety for chat; completion, quality, and cost for batch; and task success, tool validity, and safety for coding assistance. Keep shared signals where useful, but do not use one average to represent distinct operating risks.
+:::
+
+:::warning Common pitfalls
 - Copying one dashboard template across deployments with different promises.
 - Reporting average latency that hides tail pain for interactive users.
 - Monitoring token volume while never sampling answer quality in production.
 - Ignoring batch completion and failure metrics until morning review finds gaps.
 - Collecting drift signals with no owner or route back into evaluation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Derive monitoring metrics from the promise and decisions of each deployment scenario.
 - Sample production traces with the same scorers used in evaluation.
 - Measure operational promises at percentiles and per workload cost units.
 - Route drift and quality breaks into evaluation tasks with named owners.
+:::
 
 ## Summary
 

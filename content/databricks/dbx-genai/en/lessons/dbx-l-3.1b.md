@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 The team selects a LangChain based assembly for the manuals assistant. The chain must call a Databricks model endpoint, retrieve passages through a vector search tool, and emit MLflow traces so failures can be inspected span by span. A first attempt hard codes an external API key and builds prompts by string concatenation in three places. The engineer must rebuild the assembly with platform model wrappers, a retriever component, and automatic tracing.
+:::
 
 ## What you need to know
 
@@ -65,7 +65,9 @@ chain = prompt | llm | StrOutputParser()
 result = chain.invoke({'evidence': 'passages go here', 'question': 'what changed?'})
 ```
 
-Read the assembly for ownership. The template owns prompt shape, the chat wrapper owns the endpoint call, the parser owns output conversion, and autologging owns trace creation. Retrieval would slot in as a component producing the evidence value, keeping index parameters in one place. Credentials never appear, because the wrapper uses platform authentication for the named endpoint. In a design review, that separation lets each failure class be inspected in the trace: prompt spans show the formatted input, retrieval spans show documents returned, and model spans show the raw reply. Frameworks earn their keep exactly when failures become this legible. Read failures qualitatively before you reach for a larger model. Sort a sample of bad answers into groups such as missing evidence, wrong evidence, ignored format, unsafe content, and correct content in the wrong tone. Each group points at a different component, and only some groups respond to model choice at all. This sorting step is slow for an hour and fast for the rest of the project, because it stops the team from paying for a bigger model to fix a data problem. Development speed in this area hides a trap: it is easy to change prompts, models, and chunking in the same afternoon and attribute the result to whichever change felt most promising. Resist that attribution until a controlled run isolates the variable. A shared evaluation notebook where one variable changes per run, with results logged beside dataset and scorer versions, pays for itself within the first confusing regression. Skilled teams treat that notebook as infrastructure, not as a personal scratchpad, and they protect its labelled sets from casual edits. The discipline feels slow for a day and then makes every later decision faster, because evidence replaces debate in design reviews. Template discipline deserves one more pass because prompt text migrates between notebooks so easily. Keep the production template in a single reviewed location, load it into the chain by name or version as domain four teaches, and forbid local copies with small edits. Local copies drift silently until two environments run different instructions under the same chat UI. Versioned templates turn prompt changes into reviewable artefacts with evaluation records attached. The same rule protects retriever settings, which should live in one configuration object the chain reads at startup. Reviewers can then audit current behaviour by reading configuration and templates, rather than by diffing five notebooks that each claim to be the application.
+Read the assembly for ownership. The template owns prompt shape, the chat wrapper owns the endpoint call, the parser owns output conversion, and autologging owns trace creation. Retrieval would slot in as a component producing the evidence value, keeping index parameters in one place. Credentials never appear, because the wrapper uses platform authentication for the named endpoint. In a design review, that separation lets each failure class be inspected in the trace: prompt spans show the formatted input, retrieval spans show documents returned, and model spans show the raw reply. Frameworks earn their keep exactly when failures become this legible.
+
+Template discipline deserves one more pass because prompt text migrates between notebooks so easily. Keep the production template in a single reviewed location, load it into the chain by name or version as domain four teaches, and forbid local copies with small edits. Local copies drift silently until two environments run different instructions under the same chat UI. Versioned templates turn prompt changes into reviewable artefacts with evaluation records attached. The same rule protects retriever settings, which should live in one configuration object the chain reads at startup. Reviewers can then audit current behaviour by reading configuration and templates, rather than by diffing five notebooks that each claim to be the application.
 
 ### Comparison
 
@@ -78,20 +80,26 @@ Read the assembly for ownership. The template owns prompt shape, the chat wrappe
 
 Thin framework glue keeps endpoint, index, and experiment configuration explicit and failures inspectable.
 
-## Common pitfalls
+A retriever returns the correct text and document ID. A formatting step joins the text strings and drops the IDs. The response has no usable citations even though retrieval succeeded. Test the formatter with two known documents and assert that each passage still carries its identifier when it reaches the prompt. Inspect the parsed response against those same identifiers.
 
+:::predict The manuals chain must call a Databricks model endpoint, query a vector index, and emit MLflow spans. Its prototype hard-codes an external API key and has no retrieval trace. What should be corrected first?
+Use the supported Databricks endpoint and retriever components, remove the hard-coded credential through approved configuration, and enable the framework’s MLflow tracing integration. Verify spans for chain, retrieval, and model calls in a small end-to-end run before scaling the design.
+:::
+
+:::warning Common pitfalls
 - Hard coding external API keys in notebooks instead of using platform endpoint wrappers.
 - Concatenating prompts in several cells so no single template owns the prompt shape.
 - Querying the vector index inline in multiple places with divergent parameters.
 - Tuning prompts blind because autologging spans were never enabled or inspected.
 - Hiding Databricks configuration inside framework code instead of naming it explicitly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Bind the chain chat component to a named Databricks endpoint through the platform wrapper.
 - Wrap vector retrieval as a reusable retriever component with one parameter owner.
 - Enable MLflow LangChain autologging and inspect spans to locate failures.
 - Keep prompt templates, parsers, and configuration as reviewable separate components.
+:::
 
 ## Summary
 

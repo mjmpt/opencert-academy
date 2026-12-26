@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Ingestion receives PDFs from engineering, HTML exports from the help centre, and word processor documents from policy owners. A single plain text reader mangles tables in the PDFs and loses heading structure in the HTML, so chunks arrive without the structure later stages need. The engineer must choose extraction approaches per source format and preserve headings, lists, and table text in a form the chunker can respect.
+:::
 
 ## What you need to know
 
@@ -65,7 +65,9 @@ def extract(path):
     raise ValueError(f'unsupported format: {path}')
 ```
 
-The routing structure is the lesson. Format specific code sits at the edge, each branch returns the same dictionary shape, and metadata such as page count travels with the text. A PDF branch that returns empty strings for scanned pages produces a visible page count with no characters, which an operations check can flag for recognition handling. The HTML branch in this simplified example flattens heading tags, so a production version would preserve heading markers for the structural chunker from the earlier lesson. Present the routing table in a design review and the format question settles quickly. A retrieval fault found late in this stage is rarely a model fault. Inspect the chunk that reached the prompt, its source document, and the metadata attached to it before changing any model setting. That order matters because a perfect model cannot recover evidence that was never retrieved, and a larger context window only hides a broken parser for a while. Write the failing query, the expected chunk, and the chunk actually returned into the ticket, and the next experiment designs itself. Freshness discipline deserves a calendar as well as a pipeline. Sources change on different rhythms, and a corpus refreshed as one lump teaches operators to ignore staleness until users notice. Stagger checks by source volatility, record last verified dates in the source register, and alert when a volatile source passes its expected refresh window. Deletion and correction flows need the same rehearsal as ingestion flows, because removing evidence safely is harder than adding it. A team that drills document withdrawal quarterly will execute a takedown calmly. A team that has never tried it will improvise during the incident that matters most. Extraction quality checks should include a structural spot check, not only character counts. Sample one document per format and verify that headings survive as headings, lists keep their order, and tables keep rows under their headers in the normalised output. Those three properties are what the chunker consumes, so their loss predicts retrieval damage before any labelled query is run. Record the spot check result per format in the ingestion log, because a format specific regression after a library upgrade otherwise presents as a mysterious retrieval quality drop weeks later. Format routing tables and structural samples together make extraction a testable stage with its own failure signals.
+The routing structure is the lesson. Format specific code sits at the edge, each branch returns the same dictionary shape, and metadata such as page count travels with the text. A PDF branch that returns empty strings for scanned pages produces a visible page count with no characters, which an operations check can flag for recognition handling. The HTML branch in this simplified example flattens heading tags, so a production version would preserve heading markers for the structural chunker from the earlier lesson. Present the routing table in a design review and the format question settles quickly.
+
+Extraction quality checks should include a structural spot check, not only character counts. Sample one document per format and verify that headings survive as headings, lists keep their order, and tables keep rows under their headers in the normalised output. Those three properties are what the chunker consumes, so their loss predicts retrieval damage before any labelled query is run. Record the spot check result per format in the ingestion log, because a format specific regression after a library upgrade otherwise presents as a mysterious retrieval quality drop weeks later. Format routing tables and structural samples together make extraction a testable stage with its own failure signals.
 
 ### Comparison
 
@@ -78,20 +80,26 @@ The routing structure is the lesson. Format specific code sits at the edge, each
 
 One generic reader for every format loses the structure that chunking and retrieval depend on.
 
-## Common pitfalls
+A supplier delivers a PDF containing selectable headings and scanned invoices. A text extractor returns the headings and reports no error. Compare the output with a page that contains a known invoice number and total. Route scanned pages through the approved recognition step and retain page identifiers so a reviewer can trace an incorrect amount back to the original page.
 
+:::predict A text-only reader mangles engineering PDF tables and drops headings from HTML exports; policy documents also rely on styled headings. Which extraction strategy should the engineer use?
+Route by source format and preserve structure: PDF page text and table context, HTML heading and list markers, and paragraph text with word-processor style levels. Flag scanned pages with empty text for recognition. Spot-check each format before chunking.
+:::
+
+:::warning Common pitfalls
 - Using a plain text dump for PDFs and losing reading order and table structure.
 - Ignoring scanned pages because the extractor returned no error, only empty text.
 - Flattening HTML headings away and then blaming the chunker for unstructured chunks.
 - Spreading format specific logic through downstream stages instead of at the edge.
 - Skipping per document extraction metadata that would expose silent failures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map each source format to a fitting Python extractor or parser.
 - Preserve headings, lists, tables, and page information through extraction.
 - Detect scanned pages with no text layer and route them appropriately.
 - Normalise extractor outputs into one form for the chunking stage.
+:::
 
 ## Summary
 

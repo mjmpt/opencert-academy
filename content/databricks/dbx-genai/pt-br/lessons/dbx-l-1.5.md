@@ -1,13 +1,41 @@
 ---
 id: dbx-l-1.5
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-1.5
 lang: pt-br
-title: "Definir e ordenar ferramentas para raciocínio em várias etapas"
-summary: "Raciocínio em várias etapas é um conjunto de ferramentas com contrato em ordem de dependência. Uma etapa que precisa de um valor deve executar depois da etapa que produz esse valor. Entregas estruturadas preservam identificadores e evitam desvio por paráfrase. Redação e ação vêm por último, depois de evidência e verificações completas. Uma única chamada de modelo em um salto é o modo de falha que este padrão de desenho evita."
+title: Definir e ordenar ferramentas para raciocínio em várias etapas
+summary: Raciocínio em várias etapas é um conjunto de ferramentas com contrato em ordem de dependência. Uma etapa que precisa de um valor deve
+  executar depois da etapa que produz esse valor. Entregas estruturadas preservam identificadores e evitam desvio por paráfrase. Redação e ação
+  vêm por último, depois de evidência e verificações completas. Uma única chamada de modelo em um salto é o modo de falha que este padrão de desenho
+  evita.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/
+  title: Develop agents on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Agent Bricks
+  - MLflow Tracing
+- url: https://docs.databricks.com/aws/en/agents/agent-bricks/multi-agent-supervisor
+  title: Supervisor Agent for multi-agent systems (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Supervisor Agent
+  - MCP servers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um assistente de serviço de campo deve responder a uma pergunta do cliente verificando primeiro o status da garantia em um banco de dados, depois encontrando a seção relevante do manual, depois calculando se uma peça de reposição serve ao modelo instalado, e só então redigindo uma resposta. Um protótipo que envia toda a tarefa ao modelo em um passo alucina números de peça. O engenheiro deve definir as ferramentas, ordená-las e declarar que informação passa entre etapas para o modelo raciocinar em etapas, e não em um salto.
+:::
 
 ## O que você precisa saber
 
@@ -48,7 +76,7 @@ def stage_order(serial, question, part):
     return {"warranty": warranty, "manual": manual, "fit": fit}
 ```
 
-Trace o fluxo de dados. O valor de modelo produzido pela consulta de garantia é a entrada tanto da busca em manual quanto da verificação de compatibilidade, então essas etapas não podem executar antes dele. A redação espera os três resultados. Se a verificação de compatibilidade retornar falso, o desenho deve mudar a resposta ou pedir outra peça, em vez de redigir contornando o resultado. Note também que nenhuma etapa parafraseia a saída de outra etapa. Identificadores e campos sobrevivem intactos, que é o que torna a resposta final auditável. Opções de exame que reordenam essas etapas ou as colapsam em uma única etapa de modelo quebram as setas de dependência que você acabou de desenhar. Prototipar nesta área funciona melhor com um pedido representativo e um pedido deliberadamente incômodo. O pedido representativo prova o caminho feliz. O pedido incômodo, como um campo ausente, uma instrução conflitante ou um pedido fora do escopo declarado, prova que o desenho falha de modo controlado. Registre as duas execuções com o prompt exato, a evidência recuperada e as escolhas de ferramentas, para que um revisor posterior veja qual parte do desenho produziu o comportamento, em vez de adivinhar apenas pelo texto final. Um hábito útil de revisão em trabalho de desenho é ler o artefato em voz alta como uma sequência de entregas entre etapas. Nomeie a entrada que uma etapa recebe, a decisão que ela toma e a saída que a próxima etapa herda. Qualquer entrega que você não consiga nomear em uma frase é um ponto onde suposições entram, e suposições nas entregas são os defeitos que sobrevivem a demonstrações porque o autor fornece sem perceber o valor ausente. Escrever a lista de entregas no ticket, antes do código, transforma essas suposições em escolhas explícitas de desenho que um revisor pode aprovar ou substituir. Mantenha a lista ao lado dos prompts e das definições de ferramentas para que edições posteriores atualizem o mesmo artefato em vez de bifurcá-lo em conversas de chat.
+Trace o fluxo de dados. O valor de modelo produzido pela consulta de garantia é a entrada tanto da busca em manual quanto da verificação de compatibilidade, então essas etapas não podem executar antes dele. A redação espera os três resultados. Se a verificação de compatibilidade retornar falso, o desenho deve mudar a resposta ou pedir outra peça, em vez de redigir contornando o resultado. Note também que nenhuma etapa parafraseia a saída de outra etapa. Identificadores e campos sobrevivem intactos, que é o que torna a resposta final auditável. Opções de exame que reordenam essas etapas ou as colapsam em uma única etapa de modelo quebram as setas de dependência que você acabou de desenhar.
 
 ### Comparação
 
@@ -61,20 +89,72 @@ Trace o fluxo de dados. O valor de modelo produzido pela consulta de garantia é
 
 Qualquer etapa que precise de um valor produzido por etapa posterior revela um erro de ordenação no desenho.
 
-## Armadilhas comuns
+Um assistente de compras tem ferramentas para consultar um fornecedor, recuperar faturas e calcular um saldo. Dois fornecedores compartilham o mesmo nome de exibição. Retornar o primeiro resultado e continuar produziria um saldo plausível para a conta errada. Exija que a consulta retorne um identificador estável do fornecedor e a quantidade de correspondências. Se forem duas correspondências, solicite as informações adicionais necessárias para identificar o fornecedor antes de recuperar as faturas. Em uma correspondência única, passe o identificador à ferramenta de faturas e os valores e a moeda retornados à calculadora. Rejeite um total com moedas misturadas, a menos que o fluxo tenha uma etapa de conversão aprovada.
 
+:::predict Um cliente pergunta se uma peça de reposição é compatível. O assistente tem um número de série, mas a consulta de garantia ainda não retornou o modelo instalado; a busca no manual e a ferramenta de compatibilidade estão disponíveis. Qual etapa deve executar primeiro?
+Primeiro consulte a garantia para obter o modelo e o estado verificados. Use esse modelo na busca do manual e, depois, passe o modelo e a peça candidata para a verificação de compatibilidade. Só redija a resposta quando houver esses resultados estruturados; não deduza um número de peça a partir da pergunta.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-1-5-tool-order",
+  "type": "branch",
+  "title": "Ordene as ferramentas de atendimento em campo",
+  "start": "warranty",
+  "nodes": {
+    "warranty": {
+      "prompt": "Um cliente informa um número de série e pergunta se uma peça de reposição é compatível. A busca no manual precisa do modelo instalado, mas a consulta de garantia ainda não foi executada. Qual ferramenta deve ser usada primeiro?",
+      "choices": [
+        {
+          "label": "Consulte o número de série e passe o modelo e o estado retornados à busca do manual.",
+          "verdict": "best",
+          "outcome": "A busca do manual recebe o contexto verificado do produto",
+          "explain": "A consulta de garantia produz o modelo necessário à próxima etapa. Transferências explícitas mantêm as entradas das ferramentas fundamentadas nos registros retornados.",
+          "next": "compatibility"
+        },
+        {
+          "label": "Busque um provável número de peça a partir das palavras do cliente e depois deduza o modelo instalado.",
+          "verdict": "avoid",
+          "outcome": "O fluxo começa sem a identidade verificada do dispositivo",
+          "explain": "O pedido não estabelece qual modelo está instalado. Um palpite na primeira transferência pode fornecer a entrada errada a todas as ferramentas seguintes."
+        }
+      ]
+    },
+    "compatibility": {
+      "prompt": "A busca no manual retorna um trecho relevante, mas a ferramenta de compatibilidade ainda não verificou a peça candidata para o modelo instalado. O que o assistente pode informar ao cliente?",
+      "choices": [
+        {
+          "label": "Verifique a compatibilidade usando o modelo e a peça, depois redija a resposta com base no resultado e nas informações anteriores.",
+          "verdict": "best",
+          "outcome": "A resposta segue a sequência de ferramentas planejada",
+          "explain": "A ferramenta de compatibilidade produz um resultado e sua justificativa. Redigir depois dessa etapa evita uma resposta confiante baseada em um número de peça não verificado."
+        },
+        {
+          "label": "Afirme que a peça é compatível porque o trecho do manual era relevante.",
+          "verdict": "avoid",
+          "outcome": "Um resultado de busca é confundido com uma decisão de compatibilidade",
+          "explain": "O trecho do manual é uma evidência para a ferramenta de compatibilidade, não o resultado dela. Ainda faltam a verificação e sua justificativa."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Enviar toda a tarefa em várias etapas ao modelo em uma única chamada e esperar que ele sequencie os passos sozinho.
 - Redigir a resposta antes de existirem resultados de garantia, evidência e compatibilidade.
 - Passar resumos em prosa entre ferramentas para identificadores e campos exatos se perderem.
 - Deixar uma ferramenta de ação executar antes de coleta somente de leitura e verificações concluídas.
 - Definir ferramentas apenas por nome, sem contrato declarado de entrada, saída ou efeito colateral.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Defina cada ferramenta por entrada, saída e efeito colateral antes de sequenciar as etapas.
 - Ordene ferramentas por dependência de informação usando as pistas de antes e depois em um enunciado.
 - Passe campos estruturados e identificadores entre etapas em vez de resumos em prosa.
 - Trave ferramentas de ação atrás de coleta, verificações e confirmações exigidas concluídas.
+:::
 
 ## Resumo
 

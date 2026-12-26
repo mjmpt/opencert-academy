@@ -1,13 +1,40 @@
 ---
 id: dbx-l-1.6b
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-1.6
 lang: pt-br
-title: "Construtores Agent Bricks em profundidade: supervisão e extração"
-summary: "Um supervisor delega conforme descrições e instruções dos subagentes. Cada subagente é uma ferramenta com contrato e permissões dimensionadas para quem chama. A consistência da extração vem da orientação por esquema mais revisão de linhas fracas. Construtores delimitados ainda exigem perguntas rotuladas de roteamento e exemplos de extração. Descrições e esquemas, e não trocas de modelo, corrigem a maioria dos defeitos dos construtores."
+title: 'Construtores Agent Bricks em profundidade: supervisão e extração'
+summary: Um supervisor delega conforme descrições e instruções dos subagentes. Cada subagente é uma ferramenta com contrato e permissões dimensionadas
+  para quem chama. A consistência da extração vem da orientação por esquema mais revisão de linhas fracas. Construtores delimitados ainda exigem
+  perguntas rotuladas de roteamento e exemplos de extração. Descrições e esquemas, e não trocas de modelo, corrigem a maioria dos defeitos dos
+  construtores.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/agents/agent-bricks/multi-agent-supervisor
+  title: Supervisor Agent for multi-agent systems (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Supervisor Agent
+  - MCP servers
+- url: https://docs.databricks.com/aws/en/agents/agent-bricks/key-info-extraction
+  title: Information Extraction (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Information Extraction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Duas semanas após escolher construtores, a equipe de plataforma enfrenta os detalhes. O supervisor roteia perguntas de manuais para o especialista de dados e deixa perguntas de documentos sem resposta, porque as descrições dos subagentes são vagas. O trabalho de extração retorna valores de fornecedores em formatos inconsistentes, porque o esquema não tem orientação de campos e nenhuma pessoa revisa linhas de baixa confiança. A equipe deve corrigir descrições, esquemas e ciclos de revisão dos dois construtores, em vez de trocar modelos.
+:::
 
 ## O que você precisa saber
 
@@ -49,7 +76,7 @@ SCHEMA = {
 }
 ```
 
-Leia a descrição de manuais como uma regra de roteamento. Ela atende perguntas de documentos, retorna citações e recusa perguntas descobertas, o que diz ao supervisor onde enviar perguntas de manuais e o que esperar de volta. A descrição do especialista de dados atende fatos estruturados e recusa perguntas de redação, o que reduz o roteamento errado visto no cenário. As entradas do esquema removem a ambiguidade de formato antes de a extração executar em volume. Nenhum dos artefatos menciona um modelo. Essa é a lição: a qualidade do construtor vive em descrições, esquemas, permissões e ciclos de revisão que a equipe escreve e mantém. Uma nota de desenho que separa o pedido do usuário, a evidência que a resposta pode usar e a ação que o sistema pode tomar evita a maior parte da confusão posterior. Escreva essas três listas antes de escolher qualquer modelo ou ferramenta. Se um requisito não puder ser colocado em uma lista, o desenho ainda tem uma etapa oculta que aparecerá nos testes como um prompt vago ou uma chamada de ferramenta descontrolada. Enunciados do exame recompensam o candidato que nomeia primeiro a entrada ou saída ausente, porque a escolha correta do componente costuma decorrer dessa nomeação. Um hábito útil de revisão em trabalho de desenho é ler o artefato em voz alta como uma sequência de entregas entre etapas. Nomeie a entrada que uma etapa recebe, a decisão que ela toma e a saída que a próxima etapa herda. Qualquer entrega que você não consiga nomear em uma frase é um ponto onde suposições entram, e suposições nas entregas são os defeitos que sobrevivem a demonstrações porque o autor fornece sem perceber o valor ausente. Escrever a lista de entregas no ticket, antes do código, transforma essas suposições em escolhas explícitas de desenho que um revisor pode aprovar ou substituir. Mantenha a lista ao lado dos prompts e das definições de ferramentas para que edições posteriores atualizem o mesmo artefato em vez de bifurcá-lo em conversas de chat.
+Leia a descrição de manuais como uma regra de roteamento. Ela atende perguntas de documentos, retorna citações e recusa perguntas descobertas, o que diz ao supervisor onde enviar perguntas de manuais e o que esperar de volta. A descrição do especialista de dados atende fatos estruturados e recusa perguntas de redação, o que reduz o roteamento errado visto no cenário. As entradas do esquema removem a ambiguidade de formato antes de a extração executar em volume. Nenhum dos artefatos menciona um modelo. Essa é a lição: a qualidade do construtor vive em descrições, esquemas, permissões e ciclos de revisão que a equipe escreve e mantém.
 
 ### Comparação
 
@@ -62,20 +89,26 @@ Leia a descrição de manuais como uma regra de roteamento. Ela atende perguntas
 
 Trocas de modelo raramente corrigem defeitos de roteamento ou esquema, porque descrições e definições de campos são as entradas que esses comportamentos leem.
 
-## Armadilhas comuns
+Uma central de atendimento recebe uma mensagem com um relato de pacote danificado e uma pergunta sobre reembolso. A extração pode capturar o número do pedido, a data de entrega e a categoria do dano em um registro previsível. Ela não consegue decidir a qual equipe cada solicitação pertence apenas preenchendo esses campos. Em um projeto supervisionado, registre qual especialista recebe as evidências do dano e qual recebe a pergunta sobre reembolso. Forneça a ambos o mesmo identificador de pedido verificado. Um teste de aceitação útil remove o número do pedido da mensagem. Verifique se o fluxo o solicita antes de qualquer especialista afirmar que inspecionou o pedido ou prometer um reembolso. Inspecione separadamente o registro resultante e os dois encaminhamentos.
 
+:::predict O supervisor encaminha perguntas sobre manuais a um especialista de dados, enquanto Finanças extrai valores em formatos inconsistentes e não revisa linhas de baixa confiança. O que a equipe deve corrigir antes de trocar de modelo?
+Esclareça a responsabilidade, as fontes e as regras de recusa de cada subagente; limite as permissões aos direitos do solicitante. Acrescente orientações e exemplos de formato específicos por campo ao esquema de extração e, depois, amostre e revise linhas de baixa confiança por grupo de erro. São lacunas de configuração e revisão do construtor.
+:::
+
+:::warning Armadilhas comuns
 - Culpar o modelo pelo roteamento errado quando as descrições dos subagentes nunca declararam a propriedade com clareza.
 - Invocar ferramentas de especialistas com permissões mais amplas que as do usuário que chama.
 - Definir campos de extração apenas por nome, sem orientação de formato ou exemplo.
 - Pular a revisão humana de extrações de baixa confiança até os erros chegarem ao financeiro.
 - Aceitar uma demonstração de construtor sem perguntas rotuladas de roteamento ou exemplos de extração.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Corrija o roteamento errado reescrevendo descrições de subagentes, instruções e regras de recusa.
 - Trate subagentes como ferramentas com contratos e permissões dimensionadas para quem chama.
 - Melhore a extração por orientação de esquema, exemplos e revisão baseada em confiança.
 - Exija entradas de teste rotuladas para roteamento e extração antes de aceitar uma demonstração.
+:::
 
 ## Resumo
 

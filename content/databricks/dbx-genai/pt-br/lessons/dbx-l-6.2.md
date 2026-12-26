@@ -1,13 +1,39 @@
 ---
 id: dbx-l-6.2
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.2
 lang: pt-br
-title: "Selecionar métricas-chave para monitorar em um cenário específico de implantação de LLM"
-summary: "Métricas de monitoramento combinam com promessas e decisões de implantação. Qualidade de produção amostrada usa pontuadores de avaliação em traces ao vivo. Métricas de latência de cauda e conclusão em lote protegem promessas específicas do cenário. Custo é acompanhado na unidade em que cada carga é consumida. Sinais de deriva acionam ciclos de avaliação por donos nomeados."
+title: Selecionar métricas-chave para monitorar em um cenário específico de implantação de LLM
+summary: Métricas de monitoramento combinam com promessas e decisões de implantação. Qualidade de produção amostrada usa pontuadores de avaliação
+  em traces ao vivo. Métricas de latência de cauda e conclusão em lote protegem promessas específicas do cenário. Custo é acompanhado na unidade
+  em que cada carga é consumida. Sinais de deriva acionam ciclos de avaliação por donos nomeados.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/production-monitoring
+  title: Set up production monitoring (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - production monitoring
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+  title: Evaluate and improve agents with MLflow (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - scorers
+  - Evaluation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Três implantações compartilham um modelo de dashboard por hábito. Um assistente de chat público, um classificador em lote durante a noite e um auxiliar interno de codificação relatam o mesmo widget médio de satisfação, enquanto incidentes de latência, falhas em lote e picos de custo passam despercebidos. O engenheiro deve selecionar métricas-chave de monitoramento por cenário de implantação, combinadas às decisões que cada serviço deve apoiar.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +65,9 @@ SCENARIO_METRICS = {
 }
 ```
 
-Compare as linhas com a falha do modelo compartilhado. A linha de chat público pode chamar por latência de cauda e quedas de pontuador de qualidade. A linha em lote pode chamar por prazos perdidos e linhas com falha antes de a revisão da manhã descobrir saída vazia. A linha de codificação mede aceitação dentro do editor, que um widget de satisfação nunca vê. Cada linha também nomeia sua unidade de custo, porque decisões de custo são tomadas por pedido, por mil linhas ou por sessão, dependendo de como o serviço é consumido. Quando um enunciado de exame descreve uma implantação, esboce sua linha antes de ler as opções. Opções que oferecem métricas de outro cenário, ou uma média misturada única, falham na correspondência ao cenário que este objetivo testa. Mantenha avaliação e monitoramento conectados usando os mesmos pontuadores e o mesmo formato de trace nas duas fases. Então uma queda de qualidade em produção pode ser comparada diretamente com o resultado offline que justificou o lançamento, e uma mudança de pontuador não cria duas definições diferentes de bom. Quando um enunciado contrasta um experimento antes do lançamento com análise de tráfego ao vivo, essa continuidade costuma ser a distinção pretendida, e as opções erradas trocam as duas fases. Revisões de monitoramento devem começar das decisões tomadas, e não dos gráficos admirados. Para cada alerta que disparou, registre se levou a rollback, investigação, adição a conjunto de dados ou nenhuma ação, e por quê. Sinais que nunca mudam uma decisão são candidatos a remoção ou ajuste de limite, porque consomem atenção de que quebras reais precisam. Sinais que disparam repetidamente sem donos são achados de pessoal, e não de ferramentas. Esta revisão centrada em decisões mantém dashboards honestos enquanto tráfego e recursos evoluem. Ela também cria o histórico de tendências que permite a uma equipe defender orçamentos de alerta. Em resumo, audite o sistema de monitoramento com o mesmo rigor que ele aplica ao serviço monitorado. Limites de alerta precisam de exercícios de propriedade antes de incidentes reais. Execute um simulado em que uma tendência amostrada de qualidade quebra, um percentil de latência viola e um pico de custo aparece na mesma semana, e percorra cada sinal até seu dono e manual. Simulados expõem limites que ninguém observa, manuais nomeando pessoal que saiu e métricas sem decisão anexada. Corrija essas lacunas enquanto são hipotéticas. Enunciados de exame às vezes apresentam artefatos de monitoramento que existem no papel enquanto ninguém responde na prática. O hábito avaliado emparelha cada métrica com uma decisão, um dono e uma resposta ensaiada, que é o que transforma seleção de métricas combinada ao cenário em valor operacional.
+Compare as linhas com a falha do modelo compartilhado. A linha de chat público pode chamar por latência de cauda e quedas de pontuador de qualidade. A linha em lote pode chamar por prazos perdidos e linhas com falha antes de a revisão da manhã descobrir saída vazia. A linha de codificação mede aceitação dentro do editor, que um widget de satisfação nunca vê. Cada linha também nomeia sua unidade de custo, porque decisões de custo são tomadas por pedido, por mil linhas ou por sessão, dependendo de como o serviço é consumido. Quando um enunciado de exame descreve uma implantação, esboce sua linha antes de ler as opções. Opções que oferecem métricas de outro cenário, ou uma média misturada única, falham na correspondência ao cenário que este objetivo testa.
+
+Limites de alerta precisam de exercícios de propriedade antes de incidentes reais. Execute um simulado em que uma tendência amostrada de qualidade quebra, um percentil de latência viola e um pico de custo aparece na mesma semana, e percorra cada sinal até seu dono e manual. Simulados expõem limites que ninguém observa, manuais nomeando pessoal que saiu e métricas sem decisão anexada. Corrija essas lacunas enquanto são hipotéticas. Enunciados de exame às vezes apresentam artefatos de monitoramento que existem no papel enquanto ninguém responde na prática. O hábito avaliado emparelha cada métrica com uma decisão, um dono e uma resposta ensaiada, que é o que transforma seleção de métricas combinada ao cenário em valor operacional.
 
 ### Comparação
 
@@ -52,20 +80,26 @@ Compare as linhas com a falha do modelo compartilhado. A linha de chat público 
 
 Conjuntos de métricas são específicos do cenário porque promessas e decisões diferem por implantação.
 
-## Armadilhas comuns
+Em um assistente de suporte, uma baixa taxa de erros pode coexistir com um número crescente de conversas abandonadas. Compare o tempo até a primeira resposta útil, a frequência de encaminhamentos e as resoluções confirmadas por categoria de solicitação. Antes de interpretar conversas mais curtas como maior eficiência, revise uma amostra de sessões abandonadas com a equipe de suporte. Compare com uma referência das mesmas horas de serviço.
 
+:::predict Um assistente de chat público, um classificador em lote noturno e uma ferramenta de ajuda com código compartilham um único indicador de satisfação. Incidentes de latência, falhas em lote e picos de custo passam despercebidos. Que mudança de monitoramento é necessária?
+Defina métricas por implantação: latência interativa, erros e segurança para o chat; conclusão, qualidade e custo para o lote; e êxito da tarefa, validade das ferramentas e segurança para a assistência de código. Mantenha sinais compartilhados quando forem úteis, mas não use uma única média para representar riscos operacionais distintos.
+:::
+
+:::warning Armadilhas comuns
 - Copiar um modelo de dashboard entre implantações com promessas diferentes.
 - Relatar latência média que esconde dor de cauda para usuários interativos.
 - Monitorar volume de tokens sem nunca amostrar qualidade de respostas em produção.
 - Ignorar métricas de conclusão e falha em lote até a revisão da manhã encontrar lacunas.
 - Coletar sinais de deriva sem dono ou rota de volta à avaliação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Derive métricas de monitoramento da promessa e das decisões de cada cenário de implantação.
 - Amostre traces de produção com os mesmos pontuadores usados na avaliação.
 - Meça promessas operacionais em percentis e por unidades de custo por carga.
 - Roteie deriva e quebras de qualidade para tarefas de avaliação com donos nomeados.
+:::
 
 ## Resumo
 

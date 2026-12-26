@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A manuals corpus mixes long policy PDFs, short notices, and HTML pages with clear headings. The first ingestion job splits every document into fixed length pieces, cutting sentences in half and separating a heading from the paragraph it introduces. Retrieval returns fragments that almost answer questions, and the model fills the gaps with guesses. The engineer must choose a chunking strategy that respects document structure and fits downstream model constraints.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,9 @@ def split_on_headings(text, max_chars=1200):
     return [c for c in chunks if len(c) <= max_chars]
 ```
 
-Notice the order of operations. Headings create boundaries first, because they carry meaning. The length guard exists to respect downstream constraints, and chunks that exceed it need a secondary split on paragraphs or sentences rather than a blind cut. In the manuals scenario, a policy clause stays under its heading, a procedure stays in sequence, and a short notice remains whole. If a stem describes sentences cut in half or headings orphaned from their sections, the corrective choice is structural splitting with metadata, followed by measurement. Fixed length as a first resort is the signature of the faulty prototype. Keep ingestion idempotent in your head while you read any pipeline description. Ask what happens when the same document arrives twice, when a document is withdrawn, and when a correction replaces an earlier version. A pipeline that appends without a stable document key will eventually retrieve both the old and the new wording and present the contradiction to the model as if both were current. Stable keys, source metadata, and a deletion path are retrieval features, not housekeeping details. Freshness discipline deserves a calendar as well as a pipeline. Sources change on different rhythms, and a corpus refreshed as one lump teaches operators to ignore staleness until users notice. Stagger checks by source volatility, record last verified dates in the source register, and alert when a volatile source passes its expected refresh window. Deletion and correction flows need the same rehearsal as ingestion flows, because removing evidence safely is harder than adding it. A team that drills document withdrawal quarterly will execute a takedown calmly. A team that has never tried it will improvise during the incident that matters most. Boundary inspection deserves one concrete drill. Print ten consecutive chunks from one long document with their heading metadata and read them as a stranger would, asking at each boundary what context was lost or carried. Pay special attention to the first chunk of a section, the chunk containing a table, and any chunk shorter than its neighbours, because those three positions concentrate boundary defects. Mark each problem chunk with the missing context it needs, such as a governing heading or a preceding condition, and convert those marks into splitter rules. A splitter tuned on printed boundaries behaves better than one tuned on average lengths, because retrieval failures happen at boundaries first and in averages never.
+Notice the order of operations. Headings create boundaries first, because they carry meaning. The length guard exists to respect downstream constraints, and chunks that exceed it need a secondary split on paragraphs or sentences rather than a blind cut. In the manuals scenario, a policy clause stays under its heading, a procedure stays in sequence, and a short notice remains whole. If a stem describes sentences cut in half or headings orphaned from their sections, the corrective choice is structural splitting with metadata, followed by measurement. Fixed length as a first resort is the signature of the faulty prototype.
+
+Boundary inspection deserves one concrete drill. Print ten consecutive chunks from one long document with their heading metadata and read them as a stranger would, asking at each boundary what context was lost or carried. Pay special attention to the first chunk of a section, the chunk containing a table, and any chunk shorter than its neighbours, because those three positions concentrate boundary defects. Mark each problem chunk with the missing context it needs, such as a governing heading or a preceding condition, and convert those marks into splitter rules. A splitter tuned on printed boundaries behaves better than one tuned on average lengths, because retrieval failures happen at boundaries first and in averages never.
 
 ### Comparison
 
@@ -74,20 +76,26 @@ Notice the order of operations. Headings create boundaries first, because they c
 
 Structure creates the boundaries and size limits refine them. Reversing that order is the defect the scenario describes.
 
-## Common pitfalls
+A table continues onto the next page without repeating its column labels. Ask for the price in the final row. If the retrieved passage contains only numbers, carry the relevant labels and currency into the continuation chunk and repeat the query.
 
+:::predict A fixed-length splitter separates a policy heading from its condition and cuts a table row from its column labels. Retrieved fragments omit the governing rule. What should the ingestion design change?
+Split on headings, sections, paragraphs, and table boundaries first, then apply a length guard for embedding and prompt limits. Preserve metadata and test boundary cases on representative documents. The structure-first order keeps conditions and labels with the content they govern.
+:::
+
+:::warning Common pitfalls
 - Splitting every document at a fixed character count regardless of headings or tables.
 - Retrieving chunks without heading or document metadata, so context and citations suffer.
 - Choosing chunk size without testing against the embedding and prompt constraints in use.
 - Judging chunk quality by folder listings instead of reading boundary chunks.
 - Treating sample sizes from an example as vendor defaults for a different corpus.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose boundaries from headings, sections, paragraphs, lists, and tables first.
 - Apply embedding and prompt size constraints as a second refinement step.
 - Attach document, heading, and location metadata to every chunk.
 - Validate by reading boundary chunks and testing labelled retrieval questions.
+:::
 
 ## Summary
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 An experiment compares three models on the same labelled set. Model X leads on a generation quality scorer, Model Y trails slightly on that scorer but wins on format compliance and p95 latency, and Model Z is cheapest with frequent safety scorer failures. The application is a strict format workflow with an interactive latency budget. The engineer must pick the winner from the common experiment metrics and the application constraints.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,9 @@ def survivors(results):
     ]
 ```
 
-Only Model Y survives all three hard thresholds in the example, so its slightly lower quality score never enters the decision. If two models survived, quality and cost would decide among them. That ordering is the whole lesson. Note also that the example thresholds are application specific values a team derives from its contract, not universal constants. Safety failure tolerance, latency budget, and format requirements differ per application, and the exam supplies them in scenario facts. Write the thresholds first, filter the panel mechanically, and record the deciding metrics. The model with the loudest single number loses to the model that passes the contract. Read failures qualitatively before you reach for a larger model. Sort a sample of bad answers into groups such as missing evidence, wrong evidence, ignored format, unsafe content, and correct content in the wrong tone. Each group points at a different component, and only some groups respond to model choice at all. This sorting step is slow for an hour and fast for the rest of the project, because it stops the team from paying for a bigger model to fix a data problem. Edge case hunting should be scheduled, not left to inspiration. Maintain a list of awkward inputs known to break language systems, such as instructions embedded in evidence, missing fields, conflicting sources, very long inputs, and requests in each supported language. Run that list after every material change to prompts, models, retrieval, or guardrails, even when headline metrics improve. Headline metrics average over the traffic you already handle well. Edge lists probe the traffic you handle badly. Exam scenarios are built from edge lists in prose form, which is why candidates who practise with awkward inputs recognise the planted defect in a stem before reading the options. Experiment panels should publish their configuration beside every score. Prompt version, retrieved evidence snapshot, decoding settings, and dataset version belong in the results table, because a model compared under a richer prompt than its rivals has not won a fair comparison. When configurations differ, the honest next step is a matched rerun rather than rhetorical adjustment of numbers. Reviewers can then audit fairness from the record without interviewing the experimenter. The exam encodes unfair comparisons in clauses about one model receiving cleaner inputs or tuned prompts denied to others. Spotting the mismatch and demanding matched conditions is the assessed reflex in this objective.
+Only Model Y survives all three hard thresholds in the example, so its slightly lower quality score never enters the decision. If two models survived, quality and cost would decide among them. That ordering is the whole lesson. Note also that the example thresholds are application specific values a team derives from its contract, not universal constants. Safety failure tolerance, latency budget, and format requirements differ per application, and the exam supplies them in scenario facts. Write the thresholds first, filter the panel mechanically, and record the deciding metrics. The model with the loudest single number loses to the model that passes the contract.
+
+Experiment panels should publish their configuration beside every score. Prompt version, retrieved evidence snapshot, decoding settings, and dataset version belong in the results table, because a model compared under a richer prompt than its rivals has not won a fair comparison. When configurations differ, the honest next step is a matched rerun rather than rhetorical adjustment of numbers. Reviewers can then audit fairness from the record without interviewing the experimenter. The exam encodes unfair comparisons in clauses about one model receiving cleaner inputs or tuned prompts denied to others. Spotting the mismatch and demanding matched conditions is the assessed reflex in this objective.
 
 ### Comparison
 
@@ -74,20 +76,72 @@ Only Model Y survives all three hard thresholds in the example, so its slightly 
 
 Thresholds are written from the application contract before results are admired.
 
-## Common pitfalls
+An experiment summary gives model A a higher mean score than model B. The detailed runs show that A timed out on twelve long requests and those rows were dropped from the average. Join both runs to the original question list. Report completion and quality on the same inputs, including the long-request slice. If the application requires a response within a fixed interval, a timeout is a failed request even when the completed answers look excellent.
 
+:::predict Model X leads the quality scorer but misses strict-format checks; Model Y is slightly lower on quality and passes format and p95 latency; Model Z is cheapest but often fails the safety scorer. Which model can proceed for the strict workflow?
+Eliminate candidates that miss hard format, latency, or safety requirements before ranking quality. Model Y is the eligible candidate on the stated evidence. Cost and a quality-scoring lead cannot override the application contract; retain the metrics and scorer versions with the decision.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-3-10-model-thresholds",
+  "type": "branch",
+  "title": "Apply hard model-selection gates",
+  "start": "gates",
+  "nodes": {
+    "gates": {
+      "prompt": "For a strict-format workflow, Model X leads a quality scorer but fails format checks, Model Y passes format and p95 latency, and Model Z is cheapest but often fails a safety scorer. Which should remain eligible?",
+      "choices": [
+        {
+          "label": "Keep Model Y as eligible and exclude models that fail the required format, latency, or safety gates.",
+          "verdict": "best",
+          "outcome": "The shortlist satisfies the application contract before ranking",
+          "explain": "Hard constraints are applied first. A quality-score lead or low price cannot compensate for format, latency, or safety failures.",
+          "next": "ranking"
+        },
+        {
+          "label": "Choose Model X because the highest quality score should override format failures.",
+          "verdict": "avoid",
+          "outcome": "The selected model can break the strict parser workflow",
+          "explain": "The application requires a valid format. The scorer lead is relevant only among candidates that pass required gates."
+        }
+      ]
+    },
+    "ranking": {
+      "prompt": "Only eligible candidates remain. How should the team use the quality scorer and cost evidence?",
+      "choices": [
+        {
+          "label": "Rank survivors by quality while retaining latency and cost evidence for the release decision.",
+          "verdict": "best",
+          "outcome": "Quality is compared only after non-negotiable requirements pass",
+          "explain": "The evaluation order keeps the strict workflow safe and still uses scorer results to distinguish candidates that meet the contract."
+        },
+        {
+          "label": "Pick the lowest-cost candidate without checking safety scorer failures again.",
+          "verdict": "avoid",
+          "outcome": "Cost is allowed to bypass a safety gate",
+          "explain": "A hard safety failure is disqualifying under the stated application requirement, regardless of price."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Selecting the highest quality scorer while ignoring safety, format, or latency failures.
 - Comparing models evaluated under different prompts, evidence, or settings.
 - Treating cost as a hard filter when it is a preference among safe survivors.
 - Letting a favourite model redefine thresholds after results are seen.
 - Skipping the selection record that names deciding metrics and trade-offs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Read experiment metrics as a panel with application hard thresholds applied first.
 - Ensure compared models share inputs, prompts, evidence, and settings.
 - Eliminate on safety, format, and latency contracts before ranking quality.
 - Record the winner with deciding metrics and the accepted trade-off.
+:::
 
 ## Summary
 

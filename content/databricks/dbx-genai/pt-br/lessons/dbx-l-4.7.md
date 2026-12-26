@@ -1,13 +1,38 @@
 ---
 id: dbx-l-4.7
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.7
 lang: pt-br
-title: "Servir aplicações LLM por Foundation Model APIs"
-summary: "Foundation Model APIs servem modelos gerenciados por endpoints governados. Artefatos personalizados servem pelo Model Serving sob propriedade da equipe. Cadeias híbridas combinam lógica própria de recuperação com geração gerenciada. Sondas de seleção ainda decidem qual modelo gerenciado fica à frente do endpoint. Permissões e sinais de uso governam endpoints gerenciados como qualquer recurso."
+title: Servir aplicações LLM por Foundation Model APIs
+summary: Foundation Model APIs servem modelos gerenciados por endpoints governados. Artefatos personalizados servem pelo Model Serving sob propriedade
+  da equipe. Cadeias híbridas combinam lógica própria de recuperação com geração gerenciada. Sondas de seleção ainda decidem qual modelo gerenciado
+  fica à frente do endpoint. Permissões e sinais de uso governam endpoints gerenciados como qualquer recurso.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+  title: Databricks Foundation Model APIs (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Foundation Model APIs
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/
+  title: Model Serving (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Model Serving
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um pequeno assistente interno precisa rapidamente de um modelo de chat capaz, sem operar sua própria implantação de modelo. A equipe também opera um resumidor personalizado que deve executar código específico. O engenheiro deve decidir quais cargas pertencem a Foundation Model APIs por endpoints Model Serving e quais pertencem a serviço de modelo personalizado, e declarar como chamadores autenticam e são governados em cada caso.
+:::
 
 ## O que você precisa saber
 
@@ -43,7 +68,9 @@ def ask(question):
     return request  # submitted through the platform endpoint client in deployment
 ```
 
-O ponto didático é o limite. A aplicação constrói um pedido padrão de chat, envia a um endpoint governado nomeado e recebe uma conclusão que a cadeia então valida. Autenticação, verificações de permissão e registro de uso acontecem na camada da plataforma para esse endpoint. Lógica personalizada de cadeia, como recuperação antes da chamada, permanece no artefato da equipe. Quando você revisa uma proposta, pergunte quais comportamentos de modelo são gerenciados e quais são código próprio e depois verifique sondas, permissões e sinais de uso para a parte gerenciada. Enunciados de exame borram este limite para testar se você consegue desenhá-lo. Desenhe-o por propriedade e a decisão de serviço fica direta. Um artefato de implantação é reproduzível apenas quanto a sua dependência menos visível. Liste modelo, modelo de embedding, índice ou tabela, prompt e cada versão de pacote antes de chamar uma montagem de terminada. Quando um endpoint de serviço se comporta mal, essa lista diz qual camada testar primeiro e para o erro comum de reconstruir a cadeia enquanto a falha real está em um índice desatualizado. Guarde a lista com a versão do modelo, e não em uma mensagem de chat. Revisões de implantação devem ensaiar as operações tediosas antes do lançamento empolgante. Teste rollback da versão do modelo, do alias de prompt e do vínculo de índice separadamente e depois teste reverter o conjunto coerente junto. Confirme que registros da versão anterior permanecem consultáveis após rollback, porque análise de incidentes precisa dos dois lados do limite. Verifique que permissões ainda negam usuários restritos no caminho revertido, pois concessões emergenciais de acesso feitas durante o lançamento têm hábito de virar permanentes. Uma equipe que ensaiou esses movimentos restaura o serviço em minutos. Uma equipe que os ensaia pela primeira vez durante um incidente visível a executivos os aprenderá a preço cheio. A seleção de endpoint gerenciado deve ser revisitada quando ofertas da plataforma mudam. Catálogos de modelos de fundação ganham entradas mais fortes ou mais baratas ao longo do tempo, e endpoints à frente deles mudam nomes e limites. Agende reexecuções periódicas de sondas para o modelo gerenciado atrás de um endpoint de produção, comparando desafiantes no painel da aplicação do domínio três. Trocar modelos gerenciados vira então uma promoção de configuração por avaliação, e não uma reconstrução disruptiva de artefatos próprios. Enunciados de exame ocasionalmente apresentam uma opção gerenciada mais nova ao lado de uma escolha entrincheirada. O hábito correto é reconsideração baseada em evidência com sondas, evitando churn por ganhos marginais que não sobrevivem a medição em formato de produção.
+O ponto didático é o limite. A aplicação constrói um pedido padrão de chat, envia a um endpoint governado nomeado e recebe uma conclusão que a cadeia então valida. Autenticação, verificações de permissão e registro de uso acontecem na camada da plataforma para esse endpoint. Lógica personalizada de cadeia, como recuperação antes da chamada, permanece no artefato da equipe. Quando você revisa uma proposta, pergunte quais comportamentos de modelo são gerenciados e quais são código próprio e depois verifique sondas, permissões e sinais de uso para a parte gerenciada. Enunciados de exame borram este limite para testar se você consegue desenhá-lo. Desenhe-o por propriedade e a decisão de serviço fica direta.
+
+A seleção de endpoint gerenciado deve ser revisitada quando ofertas da plataforma mudam. Catálogos de modelos de fundação ganham entradas mais fortes ou mais baratas ao longo do tempo, e endpoints à frente deles mudam nomes e limites. Agende reexecuções periódicas de sondas para o modelo gerenciado atrás de um endpoint de produção, comparando desafiantes no painel da aplicação do domínio três. Trocar modelos gerenciados vira então uma promoção de configuração por avaliação, e não uma reconstrução disruptiva de artefatos próprios. Enunciados de exame ocasionalmente apresentam uma opção gerenciada mais nova ao lado de uma escolha entrincheirada. O hábito correto é reconsideração baseada em evidência com sondas, evitando churn por ganhos marginais que não sobrevivem a medição em formato de produção.
 
 ### Comparação
 
@@ -56,20 +83,26 @@ O ponto didático é o limite. A aplicação constrói um pedido padrão de chat
 
 APIs gerenciadas removem operações de modelo. Elas nunca removem propriedade da aplicação sobre seleção e governança.
 
-## Armadilhas comuns
+Um cliente migra de um notebook interativo para uma aplicação agendada. As solicitações agora são maiores porque a aplicação inclui todo o histórico da conversa. Compare os tamanhos reais das solicitações e os tempos de resposta com a amostra do notebook. Registre o endpoint selecionado, o estado retornado e as informações de uso sem reter conteúdo de mensagens confidenciais. Teste um histórico limitado que mantenha os fatos necessários para uma pergunta de acompanhamento. Verifique se a solicitação mais curta ainda resolve referências a mensagens anteriores. Uma redução no tamanho de entrada só é útil se a resposta resultante atender aos mesmos requisitos da tarefa. Meça o efeito tanto no custo quanto no tempo de espera dos usuários.
 
+:::predict Um assistente interno precisa rapidamente de um modelo de chat hospedado; um resumidor personalizado precisa executar código específico. Qual carga de trabalho se encaixa nas Foundation Model APIs?
+Use Foundation Model APIs para o assistente se o modelo disponível atender aos requisitos. Mantenha o resumidor personalizado em uma implantação que execute o código necessário. Compare a adequação à tarefa, o controle, a latência e a responsabilidade.
+:::
+
+:::warning Armadilhas comuns
 - Construir infraestrutura de serviço para uma tarefa de modelo gerenciado que a plataforma já oferece.
 - Chamar provedores externos com chaves literais, em vez de endpoints governados da plataforma.
 - Presumir que acesso gerenciado isenta a equipe de sondas de atributos e avaliação.
 - Classificar erroneamente um artefato treinado personalizado como carga de endpoint gerenciado.
 - Esquecer permissões de consulta e sinais de uso para endpoints gerenciados.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Roteie tarefas gerenciadas de fundação por endpoints Foundation Model API.
 - Sirva artefatos próprios da equipe por endpoints personalizados Model Serving.
 - Declare propriedade por camada em desenhos híbridos que combinam ambos os caminhos.
 - Mantenha disciplina de sonda, permissão e uso para consumo gerenciado.
+:::
 
 ## Resumo
 

@@ -1,13 +1,39 @@
 ---
 id: dbx-l-6.5
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-6.5
 lang: pt-br
-title: "Usar recursos do Databricks para controlar custos de LLM"
-summary: "O controle de custo começa com atribuição por causa e identidade. Disciplina de contexto, histórico e profundidade reduz tokens de prompt com segurança. Tempestades de novas tentativas sinalizam defeitos de confiabilidade que multiplicam gasto. Limites de taxa contêm explosões por identidade sem punir usuários legítimos. Métricas de verificação provam que cada alavanca tratou sua causa atribuída."
+title: Usar recursos do Databricks para controlar custos de LLM
+summary: O controle de custo começa com atribuição por causa e identidade. Disciplina de contexto, histórico e profundidade reduz tokens de prompt
+  com segurança. Tempestades de novas tentativas sinalizam defeitos de confiabilidade que multiplicam gasto. Limites de taxa contêm explosões
+  por identidade sem punir usuários legítimos. Métricas de verificação provam que cada alavanca tratou sua causa atribuída.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+  title: Databricks Foundation Model APIs (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Foundation Model APIs
+- url: https://docs.databricks.com/aws/en/ai-gateway/configure-ai-gateway-endpoints
+  title: Governance for model serving endpoints (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Enable inference tables
+  - Rate limits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 O gasto em tokens de um assistente de chat triplica em um mês. O tráfego cresceu modestamente, mas o suporte encontra contextos recuperados longos, tempestades de novas tentativas após falhas de formato e um trabalho de notebook martelando um endpoint caro. O financeiro exige controle. O engenheiro deve usar visibilidade de custo e recursos governantes do Databricks para atribuir gasto corretamente e aplicar a alavanca correspondente por causa.
+:::
 
 ## O que você precisa saber
 
@@ -39,7 +65,9 @@ SPEND_CAUSES = {
 }
 ```
 
-Leia a tabela contra o incidente. O crescimento de tráfego foi modesto, então volume sozinho não pode explicar uma triplicação, e campanhas de atribuição revelam os três multiplicadores escondidos dentro de totais de aparência comum. Cada causa recebe sua alavanca e sua métrica de verificação: tokens de prompt por pedido após cortes, taxa de novas tentativas após correções de esquema e consultas por minuto da identidade delimitada após limites. O financeiro recebe uma previsão baseada em direcionadores, em vez de um corte percentual. Cenários de exame comprimem isso em cláusulas sobre contextos, novas tentativas e trabalhos descontrolados. Nomeie atribuição primeiro, depois a alavanca Databricks correspondente por causa, e o controle de custo vira engenharia em vez de teatro de austeridade. Mantenha avaliação e monitoramento conectados usando os mesmos pontuadores e o mesmo formato de trace nas duas fases. Então uma queda de qualidade em produção pode ser comparada diretamente com o resultado offline que justificou o lançamento, e uma mudança de pontuador não cria duas definições diferentes de bom. Quando um enunciado contrasta um experimento antes do lançamento com análise de tráfego ao vivo, essa continuidade costuma ser a distinção pretendida, e as opções erradas trocam as duas fases. Revisões de custo pertencem à mesma reunião que revisões de qualidade. Uma correção de qualidade que dobra tokens de prompt, uma correção de latência que dobra gasto com modelo e um pico de tráfego que parece uma interrupção ficam mais claros quando tendências de qualidade, latência, erro e custo compartilham uma linha do tempo alinhada a eventos de mudança. Equipes que revisam custo trimestralmente em um fórum financeiro descobrem multiplicadores meses depois de engenheiros poderem removê-los. Equipes que revisam semanalmente com construtores presentes corrigem tempestades de novas tentativas e inchaço de contexto enquanto a evidência está quente. Coloque as quatro famílias de tendências em uma página, marque cada lançamento e evento de corpus e deixe as pessoas donas dos componentes decidirem a alavanca segura mais barata por quebra. A atribuição de custo precisa de higiene de identidade para permanecer significativa. Trabalhos de notebook compartilhados e contas de serviço genéricas borram a propriedade do gasto em um conjunto irrastreável onde cada alavanca encontra resistência. Exija identidades nomeadas de carga para trabalhos em lote e etiquetas de uso por equipe em endpoints onde a plataforma as apoia, e depois revise gasto não atribuído como defeito de governança mensalmente. Métricas de qualidade de atribuição, como a parcela de tokens vinculada a um dono nomeado, mostram se programas de controle estão melhorando ou decaindo. Cenários de exame plantam trabalhos descontrolados ao lado de crescimento legítimo precisamente porque separação de identidade decide se o financeiro recebe respostas ou discussões. Vincule gasto a donos primeiro, e cada alavanca de custo do Databricks se torna utilizável.
+Leia a tabela contra o incidente. O crescimento de tráfego foi modesto, então volume sozinho não pode explicar uma triplicação, e campanhas de atribuição revelam os três multiplicadores escondidos dentro de totais de aparência comum. Cada causa recebe sua alavanca e sua métrica de verificação: tokens de prompt por pedido após cortes, taxa de novas tentativas após correções de esquema e consultas por minuto da identidade delimitada após limites. O financeiro recebe uma previsão baseada em direcionadores, em vez de um corte percentual. Cenários de exame comprimem isso em cláusulas sobre contextos, novas tentativas e trabalhos descontrolados. Nomeie atribuição primeiro, depois a alavanca Databricks correspondente por causa, e o controle de custo vira engenharia em vez de teatro de austeridade.
+
+A atribuição de custo precisa de higiene de identidade para permanecer significativa. Trabalhos de notebook compartilhados e contas de serviço genéricas borram a propriedade do gasto em um conjunto irrastreável onde cada alavanca encontra resistência. Exija identidades nomeadas de carga para trabalhos em lote e etiquetas de uso por equipe em endpoints onde a plataforma as apoia, e depois revise gasto não atribuído como defeito de governança mensalmente. Métricas de qualidade de atribuição, como a parcela de tokens vinculada a um dono nomeado, mostram se programas de controle estão melhorando ou decaindo. Cenários de exame plantam trabalhos descontrolados ao lado de crescimento legítimo precisamente porque separação de identidade decide se o financeiro recebe respostas ou discussões. Vincule gasto a donos primeiro, e cada alavanca de custo do Databricks se torna utilizável.
 
 ### Comparação
 
@@ -52,20 +80,72 @@ Leia a tabela contra o incidente. O crescimento de tráfego foi modesto, então 
 
 Atribuição precede alavancas. Cada causa de gasto tem um controle Databricks diferente e uma métrica de verificação diferente.
 
-## Armadilhas comuns
+Uma fatura diária aumenta enquanto o volume de solicitações permanece estável. Compare as quantidades de tokens de entrada e saída por tarefa concluída, a frequência de novas tentativas e a seleção de modelos por versão da aplicação. Uma alteração de prompt que adiciona exemplos a cada solicitação pode aumentar o custo de entrada sem alterar o tráfego. Teste uma versão mais curta nos mesmos casos de avaliação e compare a economia com qualquer mudança de qualidade.
 
+:::predict Os gastos com tokens triplicaram enquanto o tráfego cresceu modestamente; os rastros mostram contextos longos, novas tentativas após falhas de formato e um notebook chamando repetidamente um endpoint caro. O que as equipes financeira e de engenharia devem fazer primeiro?
+Atribua os gastos por solicitação, identidade e causa antes de aplicar reduções. Depois, reduza o contexto com avaliação, corrija a confiabilidade do formato para diminuir novas tentativas e limite adequadamente a carga de trabalho do notebook. Verifique o uso de tokens, a taxa de novas tentativas e o volume de consultas para cada medida.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-6-5-cost-attribution",
+  "type": "branch",
+  "title": "Atribua os gastos antes de aplicar medidas de redução de custos",
+  "start": "causes",
+  "nodes": {
+    "causes": {
+      "prompt": "Os gastos triplicaram com um aumento modesto do tráfego. A equipe observa contextos longos recuperados, novas tentativas após falhas de formato e um notebook chamando repetidamente um endpoint caro. O que as equipes financeira e de engenharia devem fazer primeiro?",
+      "choices": [
+        {
+          "label": "Atribua tokens e solicitações por identidade e causa da carga de trabalho antes de escolher uma medida para cada fator de aumento.",
+          "verdict": "best",
+          "outcome": "As alterações de custo visam causas medidas, e não o sistema inteiro",
+          "explain": "O tráfego, por si só, não explica o aumento. A atribuição distingue as contribuições do contexto, das novas tentativas e das cargas de trabalho sem controle.",
+          "next": "verify"
+        },
+        {
+          "label": "Aplique imediatamente um corte percentual uniforme em todo o endpoint para cada equipe.",
+          "verdict": "avoid",
+          "outcome": "O corte pode prejudicar cargas de trabalho úteis sem abordar as causas raiz",
+          "explain": "Um limite generalizado não identifica quais solicitações ou falhas causaram os gastos e pode reduzir o serviço sem eliminar os fatores de aumento."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "A atribuição confirma as três causas. Que verificação corresponde às correções direcionadas?",
+      "choices": [
+        {
+          "label": "Acompanhe os tokens por solicitação após reduzir o contexto, a taxa de novas tentativas após corrigir o esquema e o volume de consultas para a identidade de notebook limitada.",
+          "verdict": "best",
+          "outcome": "Cada medida tem um resultado mensurável",
+          "explain": "A métrica de verificação deve corresponder à causa: tamanho do contexto, novas tentativas de formato ou volume de solicitações. Isso mostra se a intervenção funcionou."
+        },
+        {
+          "label": "Compare somente o total mensal de gastos depois de fazer todas as alterações de uma vez.",
+          "verdict": "avoid",
+          "outcome": "A equipe não consegue atribuir o resultado a uma correção específica",
+          "explain": "Um total agregado oculta qual intervenção ajudou e pode esconder um fator persistente de novas tentativas ou de contexto."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Aplicar corte geral de uso antes de atribuir gasto por causa e identidade.
 - Cortar contextos às cegas e quebrar qualidade fundamentada que a avaliação detectaria.
 - Racionar tokens enquanto tempestades de novas tentativas por falhas de formato continuam multiplicando gasto.
 - Delimitar limites de taxa para todos em vez da identidade que causa a explosão.
 - Precificar modelos por token em vez de custo por pedido concluído da aplicação.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Atribua gasto em tokens por endpoint, carga, identidade e formato de pedido primeiro.
 - Aplique alavancas de volume de prompt com evidência de avaliação para cortes seguros.
 - Corrija defeitos de confiabilidade de formato que multiplicam gasto por novas tentativas.
 - Limite abuso e acidentes com limites de taxa e permissões delimitados por identidade.
+:::
 
 ## Resumo
 

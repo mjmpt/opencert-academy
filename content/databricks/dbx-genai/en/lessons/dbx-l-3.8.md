@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A corpus of short notices and long contracts shares one embedding setup. Notices embed well, while contract clauses rank poorly when chunks exceed what the embedding model represents effectively. Query lengths are short, optimisation budget is modest, and the team debates context length as if bigger were automatically safer. The engineer must select embedding context handling from source documents, expected queries, and the optimisation strategy.
+:::
 
 ## What you need to know
 
@@ -56,7 +56,9 @@ def needs_smaller_chunks(chunks, model_limit_chars):
     return [c[:40] for c in chunks if not fits_embedding(c, model_limit_chars)]
 ```
 
-The helper takes the limit as an explicit input because embedding limits are model specific facts, not universal constants to memorise. A pipeline that hard codes a limit from a previous model will silently misrepresent chunks after a model swap. The needs_smaller list is also a diagnostic: when many chunks exceed the bound, the fix is structural splitting from domain two, not hope. When few chunks exceed it, parent child retrieval may preserve context without violating the bound. Present the bound, the chunk size distribution, and the labelled ranking results together, and the context length selection becomes an evidence based design record. Keep the boundary between application code and model behaviour explicit. Put validation, formatting, and safety checks in code you control, and reserve the model call for the language task itself. When a requirement is deterministic, such as a date range or a required identifier, code should enforce it rather than hoping a prompt instruction does. Exam options that move a hard rule into prose instructions are usually the trap in this section. Edge case hunting should be scheduled, not left to inspiration. Maintain a list of awkward inputs known to break language systems, such as instructions embedded in evidence, missing fields, conflicting sources, very long inputs, and requests in each supported language. Run that list after every material change to prompts, models, retrieval, or guardrails, even when headline metrics improve. Headline metrics average over the traffic you already handle well. Edge lists probe the traffic you handle badly. Exam scenarios are built from edge lists in prose form, which is why candidates who practise with awkward inputs recognise the planted defect in a stem before reading the options. A practical context audit prevents embedding surprises when corpora evolve. Periodically sample chunk lengths from the live table and compare their distribution with the bound of the embedding model in use, reporting the share of chunks near or beyond the effective limit. Distribution drift after a chunking change or a new document type shows up in that audit before ranking metrics collapse. Pair the audit with labelled retrieval checks on the longest chunk classes, since those chunks carry the dilution risk. Exam stems sometimes describe a corpus shift toward longer documents after a context choice was made. The audit habit catches the mismatch while the fix is still a chunking adjustment rather than an emergency rebuild.
+The helper takes the limit as an explicit input because embedding limits are model specific facts, not universal constants to memorise. A pipeline that hard codes a limit from a previous model will silently misrepresent chunks after a model swap. The needs_smaller list is also a diagnostic: when many chunks exceed the bound, the fix is structural splitting from domain two, not hope. When few chunks exceed it, parent child retrieval may preserve context without violating the bound. Present the bound, the chunk size distribution, and the labelled ranking results together, and the context length selection becomes an evidence based design record.
+
+A practical context audit prevents embedding surprises when corpora evolve. Periodically sample chunk lengths from the live table and compare their distribution with the bound of the embedding model in use, reporting the share of chunks near or beyond the effective limit. Distribution drift after a chunking change or a new document type shows up in that audit before ranking metrics collapse. Pair the audit with labelled retrieval checks on the longest chunk classes, since those chunks carry the dilution risk. Exam stems sometimes describe a corpus shift toward longer documents after a context choice was made. The audit habit catches the mismatch while the fix is still a chunking adjustment rather than an emergency rebuild.
 
 ### Comparison
 
@@ -69,20 +71,26 @@ The helper takes the limit as an explicit input because embedding limits are mod
 
 Embedding context, chunking, queries, and optimisation strategy form one measured decision.
 
-## Common pitfalls
+A manual’s longest section fits the generator but exceeds the embedding input limit. Place a known exception at the end and check whether a query for that exception retrieves it. Inspect the text actually embedded before changing the generator.
 
+:::predict Short notices embed well, but contract chunks longer than the embedding model’s effective representation rank poorly; queries are short and the optimization budget is modest. Should the team select the largest context model by default?
+No. Match the embedding limit to structural chunk size and expected query granularity, then measure retrieval on labelled contract questions. A larger model is useful only if it represents the needed text faithfully and improves results within cost; filters or re-ranking may address other misses.
+:::
+
+:::warning Common pitfalls
 - Choosing the largest available context without checking labelled ranking outcomes.
 - Embedding oversized chunks whose key passages the vector barely represents.
 - Splitting to fragments for short queries and starving synthesis questions of context.
 - Hard coding one models context limit into a pipeline that later swaps models.
 - Ignoring cheaper optimisation paths such as metadata filters or re-ranking.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Bound embedded chunk length by the chosen embedding model documentation.
 - Match chunk granularity to the expected query distribution in the scenario.
 - State the optimisation strategy that justifies the context choice.
 - Confirm the choice with labelled retrieval ranking measurement.
+:::
 
 ## Summary
 

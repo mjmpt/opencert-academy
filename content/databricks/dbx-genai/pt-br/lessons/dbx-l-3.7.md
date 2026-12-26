@@ -1,13 +1,38 @@
 ---
 id: dbx-l-3.7
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.7
 lang: pt-br
-title: "Selecionar o melhor LLM a partir de atributos da aplicação"
-summary: "Atributos da aplicação definem a seleção de modelo antes de qualquer demonstração ser julgada. Restrições rígidas eliminam candidatos antes de a pontuação de preferência começar. Sondas devem ter formato da carga real para expor modos de falha. O custo é medido por pedido concluído em tamanhos de prompt de produção. O registro de seleção declara a troca que foi aceita."
+title: Selecionar o melhor LLM a partir de atributos da aplicação
+summary: Atributos da aplicação definem a seleção de modelo antes de qualquer demonstração ser julgada. Restrições rígidas eliminam candidatos
+  antes de a pontuação de preferência começar. Sondas devem ter formato da carga real para expor modos de falha. O custo é medido por pedido concluído
+  em tamanhos de prompt de produção. O registro de seleção declara a troca que foi aceita.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis
+  title: Databricks Foundation Model APIs (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Foundation Model APIs
+- url: https://docs.databricks.com/aws/en/large-language-models/ai-playground
+  title: AI Playground (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - AI Playground
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Três modelos candidatos passam em uma demonstração casual. Um é forte em raciocínio longo em documentos, mas lento e caro por token. Um é rápido e barato, com seguimento de instruções mais fraco em formatos rígidos. Um apoia os idiomas necessários e chamada de ferramentas, mas tem contexto menor. A aplicação precisa de formatos confiáveis, respostas bilíngues, chamadas de ferramentas e latência interativa. O engenheiro deve selecionar o modelo a partir de atributos da aplicação, e não do charme da demonstração.
+:::
 
 ## O que você precisa saber
 
@@ -42,7 +67,9 @@ def passes(model):
     return all(CANDIDATES[model].get(a, False) for a in ATTRIBUTES)
 ```
 
-O modelo A falha no atributo de latência, então é eliminado antes de a pontuação de qualidade começar, por mais impressionante que sua demonstração de raciocínio tenha sido. O modelo B passa em cada atributo rígido e só então ganha comparação em sondas de custo e qualidade. Essa ordem, filtros rígidos antes de preferências, é a habilidade transferível. Em uma seleção real você adicionaria resultados medidos de sondas para confiabilidade de formato nos dois idiomas e precisão de argumentos de ferramentas, mais custo por pedido concluído em tamanhos de prompt de produção. O exame comprime essas medições em fatos de cenário. Seu trabalho é honrar os fatos como restrições e escolher o candidato que sobrevive a todos eles, e depois declarar a troca aceita nas preferências restantes. Leia falhas qualitativamente antes de recorrer a um modelo maior. Classifique uma amostra de respostas ruins em grupos como evidência ausente, evidência errada, formato ignorado, conteúdo inseguro e conteúdo correto no tom errado. Cada grupo aponta para um componente diferente, e apenas alguns grupos respondem à escolha de modelo. Essa etapa de classificação é lenta por uma hora e rápida pelo resto do projeto, porque impede a equipe de pagar por um modelo maior para corrigir um problema de dados. A velocidade de desenvolvimento nesta área esconde uma armadilha: é fácil mudar prompts, modelos e fragmentação na mesma tarde e atribuir o resultado à mudança que pareceu mais promissora. Resista a essa atribuição até uma execução controlada isolar a variável. Um notebook compartilhado de avaliação em que uma variável muda por execução, com resultados registrados ao lado das versões de conjunto de dados e pontuador, se paga na primeira regressão confusa. Equipes experientes tratam esse notebook como infraestrutura, e não como rascunho pessoal, e protegem seus conjuntos rotulados de edições casuais. A disciplina parece lenta por um dia e depois torna cada decisão posterior mais rápida, porque evidência substitui debate em revisões de desenho. O desenho de sondas deve incluir entradas em formato de falha para cada atributo, e não apenas em formato de sucesso. Sondas de formato rígido precisam de texto de origem malformado, sondas de chamada de ferramentas precisam de pedidos ambíguos e sondas bilíngues precisam de perguntas em que um modelo descuidado troca de idioma no meio da resposta. Um modelo que passa em sondas educadas e falha em incômodas falhará de modos em formato de produção, porque tráfego de produção é majoritariamente incômodo. Cartões de pontuação de atributos devem, portanto, relatar classes de falha de sondas ao lado de taxas de aprovação, para debates de seleção referenciarem comportamentos observados em vez de afirmações de fabricante. O exame codifica qualidade de sondas descrevendo entradas de demonstração em um enunciado. Sondas em formato de carga, incluindo incômodas, são o padrão de evidência que este objetivo ensina.
+O modelo A falha no atributo de latência, então é eliminado antes de a pontuação de qualidade começar, por mais impressionante que sua demonstração de raciocínio tenha sido. O modelo B passa em cada atributo rígido e só então ganha comparação em sondas de custo e qualidade. Essa ordem, filtros rígidos antes de preferências, é a habilidade transferível. Em uma seleção real você adicionaria resultados medidos de sondas para confiabilidade de formato nos dois idiomas e precisão de argumentos de ferramentas, mais custo por pedido concluído em tamanhos de prompt de produção. O exame comprime essas medições em fatos de cenário. Seu trabalho é honrar os fatos como restrições e escolher o candidato que sobrevive a todos eles, e depois declarar a troca aceita nas preferências restantes.
+
+O desenho de sondas deve incluir entradas em formato de falha para cada atributo, e não apenas em formato de sucesso. Sondas de formato rígido precisam de texto de origem malformado, sondas de chamada de ferramentas precisam de pedidos ambíguos e sondas bilíngues precisam de perguntas em que um modelo descuidado troca de idioma no meio da resposta. Um modelo que passa em sondas educadas e falha em incômodas falhará de modos em formato de produção, porque tráfego de produção é majoritariamente incômodo. Cartões de pontuação de atributos devem, portanto, relatar classes de falha de sondas ao lado de taxas de aprovação, para debates de seleção referenciarem comportamentos observados em vez de afirmações de fabricante. O exame codifica qualidade de sondas descrevendo entradas de demonstração em um enunciado. Sondas em formato de carga, incluindo incômodas, são o padrão de evidência que este objetivo ensina.
 
 ### Comparação
 
@@ -55,20 +82,26 @@ O modelo A falha no atributo de latência, então é eliminado antes de a pontua
 
 Atributos rígidos eliminam candidatos. Preferências são comparadas apenas entre sobreviventes.
 
-## Armadilhas comuns
+Um resumidor noturno tem seis horas para terminar. Um assistente ao vivo tem apenas segundos. Teste os mesmos candidatos nos dois prazos e informe o custo por tarefa concluída separadamente para cada carga de trabalho.
 
+:::predict Um candidato tem bom desempenho com documentos extensos, mas é lento e caro; outro é rápido, porém fraco com formatos rígidos; um terceiro atende aos idiomas e às chamadas de ferramenta exigidos, mas tem uma janela de contexto menor. Que evidências devem definir a lista de finalistas?
+Teste entradas longas representativas, idiomas exigidos, verificações de esquema e ferramentas, além da latência e do custo de ponta a ponta. Trate o contexto, a confiabilidade do formato e a validade das ferramentas como restrições obrigatórias quando a aplicação exigir isso. Não escolha com base em uma demonstração informal nem em uma única pontuação de qualidade.
+:::
+
+:::warning Armadilhas comuns
 - Selecionar por posição em ranking ou impressão de demonstração em vez de atributos da aplicação.
 - Sondar com prompts de brinquedo que escondem falhas de contexto, idioma, formato e latência.
 - Deixar um atributo preferido anular uma restrição rígida violada, como suporte a idiomas.
 - Precificar por token isolado em vez de custo por pedido concluído da aplicação.
 - Colocar em lista curta modelos que o caminho de serviço escolhido não consegue chamar do espaço de trabalho.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Derive atributos rígidos de fatos da aplicação antes de comparar candidatos.
 - Sonde formato, ferramentas, idioma, latência e custo com testes em formato de carga.
 - Elimine por restrições rígidas e só então pese preferências.
 - Registre a troca aceita em uma frase ligada aos pesos de atributos.
+:::
 
 ## Resumo
 

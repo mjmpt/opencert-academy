@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A small internal assistant needs a capable chat model quickly, without operating its own model deployment. The team also operates a custom summariser that must run specific code. The engineer must decide which workloads belong on Foundation Model APIs through Model Serving endpoints and which belong on custom model serving, and state how callers authenticate and are governed in each case.
+:::
 
 ## What you need to know
 
@@ -59,7 +59,9 @@ def ask(question):
     return request  # submitted through the platform endpoint client in deployment
 ```
 
-The teaching point is the boundary. The application builds a standard chat request, submits it to a named governed endpoint, and receives a completion the chain then validates. Authentication, permission checks, and usage recording happen at the platform layer for that endpoint. Custom chain logic, such as retrieval before the call, stays in the teams artefact. When you review a proposal, ask which model behaviours are managed and which are owned code, then check probes, permissions, and usage signals for the managed part. Exam stems blur this boundary to test whether you can draw it. Draw it by ownership and the serving decision becomes straightforward. A deployment artefact is only as reproducible as its least visible dependency. List the model, the embedding model, the index or table, the prompt, and every package version before you call an assembly finished. When a serving endpoint misbehaves, that list tells you which layer to test first, and it stops the common error of rebuilding the chain while the real fault sits in an outdated index. Store the list with the model version, not in a chat message. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Managed endpoint selection should be revisited when platform offerings change. Foundation model catalogues gain stronger or cheaper entries over time, and the endpoints fronting them change names and limits. Schedule periodic probe reruns for the managed model behind a production endpoint, comparing challengers on the application panel from domain three. Switching managed models then becomes a configuration promotion through evaluation, not a disruptive rebuild of owned artefacts. Exam stems occasionally present a newer managed option beside an entrenched choice. The correct habit is evidence based reconsideration with probes, while avoiding churn for marginal gains that do not survive production shaped measurement.
+The teaching point is the boundary. The application builds a standard chat request, submits it to a named governed endpoint, and receives a completion the chain then validates. Authentication, permission checks, and usage recording happen at the platform layer for that endpoint. Custom chain logic, such as retrieval before the call, stays in the teams artefact. When you review a proposal, ask which model behaviours are managed and which are owned code, then check probes, permissions, and usage signals for the managed part. Exam stems blur this boundary to test whether you can draw it. Draw it by ownership and the serving decision becomes straightforward.
+
+Managed endpoint selection should be revisited when platform offerings change. Foundation model catalogues gain stronger or cheaper entries over time, and the endpoints fronting them change names and limits. Schedule periodic probe reruns for the managed model behind a production endpoint, comparing challengers on the application panel from domain three. Switching managed models then becomes a configuration promotion through evaluation, not a disruptive rebuild of owned artefacts. Exam stems occasionally present a newer managed option beside an entrenched choice. The correct habit is evidence based reconsideration with probes, while avoiding churn for marginal gains that do not survive production shaped measurement.
 
 ### Comparison
 
@@ -72,20 +74,26 @@ The teaching point is the boundary. The application builds a standard chat reque
 
 Managed APIs remove model operations. They never remove application ownership of selection and governance.
 
-## Common pitfalls
+A client moves from an interactive notebook to a scheduled application. Requests are now larger because the application includes the entire conversation history. Compare the actual request sizes and response times with the notebook sample. Record the selected endpoint, returned status and usage information without retaining sensitive message content. Test a bounded history that keeps the facts needed for a follow-up question. Check that the shorter request still resolves references to earlier messages. A reduction in input length is useful only if the resulting response meets the same task requirements. Measure the effect on both cost and the time users wait.
 
+:::predict An internal assistant needs a hosted chat model quickly; a custom summarizer must run specific code. Which workload fits Foundation Model APIs?
+Use Foundation Model APIs for the assistant if the available model meets its requirements. Keep the custom summarizer on a deployment that runs its required code. Compare task fit, control, latency, and ownership.
+:::
+
+:::warning Common pitfalls
 - Building serving infrastructure for a managed model task the platform already offers.
 - Calling external providers with literal keys instead of governed platform endpoints.
 - Assuming managed access exempts the team from attribute probes and evaluation.
 - Misclassifying a custom trained artefact as a managed endpoint workload.
 - Forgetting query permissions and usage signals for managed endpoints.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Route managed foundation tasks through Foundation Model API endpoints.
 - Serve team owned artefacts through custom Model Serving endpoints.
 - State ownership per layer in hybrid designs that combine both paths.
 - Keep probe, permission, and usage discipline for managed consumption.
+:::
 
 ## Summary
 

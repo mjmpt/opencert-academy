@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A design review uses older exam vocabulary and current product names interchangeably, which confuses the team. One slide says Vector Search, the next says AI Search, and nobody can state the components: endpoints, indexes, source tables, embedding models, sync behaviour, and query path. The engineer must explain the component model clearly, including the former name, so later configuration lessons have stable terms.
+:::
 
 ## What you need to know
 
@@ -56,7 +56,9 @@ COMPONENTS = {
 }
 ```
 
-Read the scenario slides again with the component model in hand. Vector Search and AI Search name the same family across document generations. Endpoints answer capacity and latency questions. Indexes answer content, key, and column questions. Embedding ownership answers who computes vectors and who must rebuild on model change. Sync behaviour answers freshness. A review that keeps those four nouns separate stops mixing symptoms across layers. The exam objective asks you to explain concepts and components, which in practice means using this vocabulary precisely under time pressure when a stem deliberately blends older and newer terms. Test components in isolation before you test the assembled application. Call the retriever with a fixed query and inspect the passages. Call the model endpoint with a fixed prompt and inspect the raw response. Then run the chain. This order turns a vague complaint about answer quality into a located fault in one layer, and it is the order the exam expects when a stem describes a correct retrieval result followed by a malformed final answer. Configuration drift is the quiet enemy of assembled systems. Endpoint names, index identities, prompt aliases, and embedding bindings are recorded at release time, then edited informally during incidents and forgotten. Schedule drift audits that compare live configuration against the release record and investigate every difference as either an approved change missing paperwork or an incident shortcut needing reversal. Drift audits are cheap when bindings are named in code and configuration, and nearly impossible when they live in notebook state. Treat the release record as the configuration source of truth, and make production edits flow through the same pipeline stages that created the record originally. Component vocabulary pays off during incident triage when time is short. Open the incident channel with the four nouns, endpoint, index, embedding model, and source table, and assign the symptom to exactly one noun before proposing fixes. Latency under load belongs to endpoint capacity conversations. Stale results belong to index sync and source conversations. Garbage rankings after a model change belong to embedding alignment. Teams that blend the nouns debug everything at once and fix nothing confidently. The exam rewards this triage discipline because stems deliberately mix component symptoms. Naming the owning component first is half the correct answer in most Vector Search scenarios.
+Read the scenario slides again with the component model in hand. Vector Search and AI Search name the same family across document generations. Endpoints answer capacity and latency questions. Indexes answer content, key, and column questions. Embedding ownership answers who computes vectors and who must rebuild on model change. Sync behaviour answers freshness. A review that keeps those four nouns separate stops mixing symptoms across layers. The exam objective asks you to explain concepts and components, which in practice means using this vocabulary precisely under time pressure when a stem deliberately blends older and newer terms.
+
+Component vocabulary pays off during incident triage when time is short. Open the incident channel with the four nouns, endpoint, index, embedding model, and source table, and assign the symptom to exactly one noun before proposing fixes. Latency under load belongs to endpoint capacity conversations. Stale results belong to index sync and source conversations. Garbage rankings after a model change belong to embedding alignment. Teams that blend the nouns debug everything at once and fix nothing confidently. The exam rewards this triage discipline because stems deliberately mix component symptoms. Naming the owning component first is half the correct answer in most Vector Search scenarios.
 
 ### Comparison
 
@@ -69,20 +71,26 @@ Read the scenario slides again with the component model in hand. Vector Search a
 
 AI Search was formerly Vector Search. Translate old vocabulary into this component model and answer by component.
 
-## Common pitfalls
+A search result contains the correct paragraph but links to an unrelated policy. Inspect the source row and the metadata returned with the match. If two documents reuse a local section number, verify how the index distinguishes them. Test a lookup for each policy and compare the returned identifiers with the source table.
 
+:::predict A design slide alternates Vector Search and AI Search but omits the source table, endpoint, index, and embedding relationship. What conceptual map should be restored?
+Name the endpoint as serving capacity, the index as searchable representation, the governed table as indexed records, and the embedding model as vector-space definition. Document sync and query bindings.
+:::
+
+:::warning Common pitfalls
 - Treating Vector Search and AI Search as different products in review discussions.
 - Expecting endpoint scaling to fix stale index content, or index rebuilds to fix capacity.
 - Forgetting query side embedding must match the index vector space.
 - Ignoring sync semantics when diagnosing deleted or updated evidence still appearing.
 - Losing sight of the governed source table that owns the content truth.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map former Vector Search vocabulary onto current AI Search components.
 - Separate endpoint capacity questions from index content and freshness questions.
 - Distinguish platform computed embeddings from self managed precomputed vectors.
 - Diagnose staleness and update faults through sync behaviour and keys.
+:::
 
 ## Summary
 

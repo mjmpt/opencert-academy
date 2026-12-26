@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A support team wants a model to turn free text tickets into a fixed record for a downstream workflow. The record needs a category, a priority value from a short list, and a one sentence summary, with no extra prose. Early trials return helpful paragraphs that the workflow parser rejects, and the team asks for a prompt design that reliably produces the required shape while still letting the model use the ticket text as evidence.
+:::
 
 ## What you need to know
 
@@ -71,7 +71,7 @@ def validate(reply):
     return record
 ```
 
-Run the builder on a normal ticket, a ticket with no clear category, and a ticket that quotes the word category in its body. The first should parse and validate, the second should still return the agreed shape with the fallback value your design specifies, and the third tests whether the model confuses a hint in the text with an instruction. If validation fails, log the raw reply beside the prompt version so the failure can be reproduced. In a design review, point at the validation function and say that format compliance is enforced by code, while the prompt only makes compliance likely. That distinction is the heart of this objective and it transfers to any schema, from a JSON record to a fixed report template. A design note that separates the user request, the evidence the answer may use, and the action the system may take prevents most later confusion. Write those three lists before choosing any model or tool. If a requirement cannot be placed in one list, the design still has a hidden step that will surface during testing as a vague prompt or an uncontrolled tool call. Exam stems reward the candidate who names the missing input or output first, because the correct component choice usually follows from that naming step. A useful review habit for design work is to read the artefact aloud as a sequence of handoffs. Name the input a stage receives, the decision it makes, and the output the next stage inherits. Any handoff you cannot name in one sentence is a place where guesses enter, and guesses at handoffs are the defects that survive demos because the author unconsciously supplies the missing value. Writing the handoff list in the ticket, before code, turns those guesses into explicit design choices a reviewer can approve or replace. Keep the list beside prompts and tool definitions so later edits update the same artefact instead of forking it in chat threads.
+Run the builder on a normal ticket, a ticket with no clear category, and a ticket that quotes the word category in its body. The first should parse and validate, the second should still return the agreed shape with the fallback value your design specifies, and the third tests whether the model confuses a hint in the text with an instruction. If validation fails, log the raw reply beside the prompt version so the failure can be reproduced. In a design review, point at the validation function and say that format compliance is enforced by code, while the prompt only makes compliance likely. That distinction is the heart of this objective and it transfers to any schema, from a JSON record to a fixed report template.
 
 ### Comparison
 
@@ -84,20 +84,70 @@ Run the builder on a normal ticket, a ticket with no clear category, and a ticke
 
 An exam option that only adds stronger wording to the prompt, without a schema, an example, or validation, leaves every one of these failures possible.
 
-## Common pitfalls
+:::predict The ticket says “billing problem” but contains no priority clue; the required output allows only `low`, `normal`, or `urgent`, plus a one-sentence summary. The model instead returns a paragraph with `high`. What should the builder do before sending a record downstream?
+Keep the agreed schema and allowed values explicit, define the fallback for missing priority, and validate the response in code. Reject or repair malformed output under a documented rule; stronger prompt wording alone cannot enforce the downstream contract.
+:::
 
+```oca-lab
+{
+  "id": "dbx-genai-1-1-output-contract",
+  "type": "branch",
+  "title": "Enforce the ticket record contract",
+  "start": "schema",
+  "nodes": {
+    "schema": {
+      "prompt": "A support ticket has no clear priority. The downstream record permits only low, normal, or urgent and requires one sentence of summary. What should the prompt design include?",
+      "choices": [
+        {
+          "label": "Ask for a helpful concise answer and trust the model to infer the record structure.",
+          "verdict": "avoid",
+          "outcome": "The downstream parser still receives uncontrolled prose",
+          "explain": "General wording does not name the keys, allowed values, or missing-data behavior. It leaves the original failure mode in place."
+        },
+        {
+          "label": "Name the keys and allowed values, show one example object, and state a fallback for missing priority.",
+          "verdict": "best",
+          "outcome": "The model receives a checkable output contract",
+          "explain": "A concrete shape and fallback address missing data and parser expectations. They improve the chance of compliance without replacing code validation.",
+          "next": "reply"
+        }
+      ]
+    },
+    "reply": {
+      "prompt": "The model returns valid JSON but sets priority to `high`, which is not an allowed value. What should happen before downstream use?",
+      "choices": [
+        {
+          "label": "Validate the value against the schema and apply the documented fallback or reject the response for review.",
+          "verdict": "best",
+          "outcome": "Only contract-compliant records move downstream",
+          "explain": "Code validation checks semantics after generation. A fallback or review path handles an unsupported value without silently inventing a category."
+        },
+        {
+          "label": "Accept it because the response is syntactically valid JSON.",
+          "verdict": "avoid",
+          "outcome": "A structurally valid but invalid business value passes",
+          "explain": "Syntax validation does not enforce the allowed-value contract. The record can still break downstream logic or misroute the ticket."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Asking for a short answer and then accepting a paragraph with an apology attached, which breaks the parser.
 - Listing required fields without allowed values, so the model invents plausible new categories.
 - Putting the reasoning request and the strict format request in one undifferentiated instruction block.
 - Testing only happy path tickets and discovering the fallback behaviour in production.
 - Treating a parse failure as a model quality problem when the schema was never shown as an example.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Design a prompt that elicits a specifically formatted response for a named downstream consumer.
 - Choose schema, example, and fallback wording when a stem describes parsing or validation failures.
 - Place validation in code and keep the returned artefact separate from explanatory prose.
 - Measure format compliance on edge cases, not only on representative inputs.
+:::
 
 ## Summary
 

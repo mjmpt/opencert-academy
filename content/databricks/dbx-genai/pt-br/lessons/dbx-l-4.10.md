@@ -1,13 +1,40 @@
 ---
 id: dbx-l-4.10
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-4.10
 lang: pt-br
-title: "Configurar Vector Search para contagem de embeddings, frequência de atualização, latência e custo"
-summary: "Contagem de embeddings é aritmética de fragmentos e dimensão de modelo. Cadência de atualização escolhe padrões de sincronização e janelas honestas de desatualização. Latência é protegida por alocação de capacidade entre classes de carga. Custo abrange armazenamento, sincronização, consultas e reconstruções episódicas. Registros de configuração declaram trocas entre os quatro direcionadores juntos."
+title: Configurar Vector Search para contagem de embeddings, frequência de atualização, latência e custo
+summary: Contagem de embeddings é aritmética de fragmentos e dimensão de modelo. Cadência de atualização escolhe padrões de sincronização e janelas
+  honestas de desatualização. Latência é protegida por alocação de capacidade entre classes de carga. Custo abrange armazenamento, sincronização,
+  consultas e reconstruções episódicas. Registros de configuração declaram trocas entre os quatro direcionadores juntos.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/ai-search/create-ai-search
+  title: Create AI Search endpoints and indexes (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Create AI Search endpoints and indexes
+  - Delta Sync Index
+- url: https://docs.databricks.com/aws/en/ai-search/ai-search
+  title: Databricks AI Search (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Databricks AI Search
+  - Delta Sync Index
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 O índice de manuais serve executivos e um trabalho de avaliação em lote a partir do mesmo endpoint. Crescimento de corpus dobrou volume de embeddings, documentos mudam a cada hora, orçamento interativo de latência é apertado e o financeiro questiona a conta. A equipe deve configurar a busca trocando contagem de embeddings, frequência de atualização, latência e custo, em vez de copiar inalterada uma configuração de tutorial.
+:::
 
 ## O que você precisa saber
 
@@ -41,7 +68,9 @@ CONFIG_REVIEW = [
 ]
 ```
 
-Percorra os fatos do cenário pela lista de verificação. Crescimento dobrado de corpus invalida estimativas antigas de contagem, então volume de embeddings e carga de sincronização devem ser recontados antes de alegações de capacidade serem feitas. Mudanças horárias exigem um padrão de sincronização cuja janela de atualidade corresponda a expectativas de negócio, declarado com clareza. Latência interativa precisa de capacidade protegida de endpoint com avaliação em lote agendada ao redor dela. O financeiro recebe uma lista de direcionadores onde custo de reconstrução após mudanças de embedding é visível, em vez de surpreendente. Nenhum parâmetro único corrige as quatro pressões, que é exatamente o julgamento de configuração que o objetivo testa. Apresente direcionadores, configurações e trocas juntos e a revisão vira uma decisão, em vez de uma fatura surpresa. Teste componentes em isolamento antes de testar a aplicação montada. Chame o recuperador com uma consulta fixa e inspecione os trechos. Chame o endpoint de modelo com um prompt fixo e inspecione a resposta bruta. Depois execute a cadeia. Essa ordem transforma uma reclamação vaga sobre qualidade de respostas em uma falha localizada em uma camada, e é a ordem que o exame espera quando um enunciado descreve um resultado correto de recuperação seguido de uma resposta final malformada. Revisões de implantação devem ensaiar as operações tediosas antes do lançamento empolgante. Teste rollback da versão do modelo, do alias de prompt e do vínculo de índice separadamente e depois teste reverter o conjunto coerente junto. Confirme que registros da versão anterior permanecem consultáveis após rollback, porque análise de incidentes precisa dos dois lados do limite. Verifique que permissões ainda negam usuários restritos no caminho revertido, pois concessões emergenciais de acesso feitas durante o lançamento têm hábito de virar permanentes. Uma equipe que ensaiou esses movimentos restaura o serviço em minutos. Uma equipe que os ensaia pela primeira vez durante um incidente visível a executivos os aprenderá a preço cheio. Um registro de configuração deve expirar alto, e não silenciosamente. Escreva gatilhos de revisão no registro, como crescimento de corpus além de uma contagem declarada de fragmentos, um novo modelo de embedding, uma mudança de orçamento de latência ou uma variância mensal de custo além de uma faixa acordada. Quando um gatilho dispara, a revisão de configuração reexecuta com contagens novas, em vez de debater configurações obsoletas de tutorial. Esse hábito de expiração evita o padrão comum em que uma configuração sensata de lançamento se torna um acidente caro após dois trimestres de crescimento. O exame planta fatos de crescimento e mudança em enunciados de configuração para testar exatamente isso. Declare os gatilhos no momento da decisão e engenheiros futuros herdam uma agenda de revisão, em vez de um mistério.
+Percorra os fatos do cenário pela lista de verificação. Crescimento dobrado de corpus invalida estimativas antigas de contagem, então volume de embeddings e carga de sincronização devem ser recontados antes de alegações de capacidade serem feitas. Mudanças horárias exigem um padrão de sincronização cuja janela de atualidade corresponda a expectativas de negócio, declarado com clareza. Latência interativa precisa de capacidade protegida de endpoint com avaliação em lote agendada ao redor dela. O financeiro recebe uma lista de direcionadores onde custo de reconstrução após mudanças de embedding é visível, em vez de surpreendente. Nenhum parâmetro único corrige as quatro pressões, que é exatamente o julgamento de configuração que o objetivo testa. Apresente direcionadores, configurações e trocas juntos e a revisão vira uma decisão, em vez de uma fatura surpresa.
+
+Um registro de configuração deve expirar alto, e não silenciosamente. Escreva gatilhos de revisão no registro, como crescimento de corpus além de uma contagem declarada de fragmentos, um novo modelo de embedding, uma mudança de orçamento de latência ou uma variância mensal de custo além de uma faixa acordada. Quando um gatilho dispara, a revisão de configuração reexecuta com contagens novas, em vez de debater configurações obsoletas de tutorial. Esse hábito de expiração evita o padrão comum em que uma configuração sensata de lançamento se torna um acidente caro após dois trimestres de crescimento. O exame planta fatos de crescimento e mudança em enunciados de configuração para testar exatamente isso. Declare os gatilhos no momento da decisão e engenheiros futuros herdam uma agenda de revisão, em vez de um mistério.
 
 ### Comparação
 
@@ -54,20 +83,26 @@ Percorra os fatos do cenário pela lista de verificação. Crescimento dobrado d
 
 Quatro direcionadores interagem. Configuração declara os quatro com suas trocas, nunca um botão isolado.
 
-## Armadilhas comuns
+Um catálogo recebe uma pequena correção a cada minuto, mas a maioria dos clientes consulta um instantâneo diário. Meça separadamente o maior tempo de espera aceitável para alterações urgentes de preço e descrições comuns. Compare o intervalo entre cada atualização de origem e o primeiro resultado de pesquisa correto na programação de sincronização proposta. Inclua a quantidade de embeddings processados e o custo da capacidade ociosa. Uma consulta rápida com o preço de ontem ainda pode deixar de atender ao objetivo comercial.
 
+:::predict Um endpoint Vector Search atende usuários interativos e à avaliação em lote. O volume do corpus dobrou, os documentos mudam a cada hora, a latência interativa precisa ser baixa e o custo está subindo. Que evidências de configuração devem orientar as mudanças?
+Meça o volume de embeddings, a frequência de sincronização e a defasagem, a capacidade do endpoint, a profundidade das consultas e os filtros, a latência e o custo total das duas cargas de trabalho. Defina explicitamente a janela de atualização e o orçamento de interação. Reduza custos somente quando a alteração preservar as funções necessárias e não tornar a latência interativa inaceitável.
+:::
+
+:::warning Armadilhas comuns
 - Dimensionar a partir de contagens atuais de pasta enquanto o corpus dobra sob o desenho.
 - Prometer respostas frescas sobre um padrão de sincronização cuja janela é noturna.
 - Deixar tráfego de avaliação em lote consumir a capacidade de endpoint de que usuários interativos precisam.
 - Esconder custo de reconstrução após mudanças de embedding até o financeiro descobri-lo.
 - Cortar filtros ou colunas exigidos como falsa economia de custo.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Conte embeddings de volume de fragmentos e dimensão de modelo antes de dimensionar.
 - Combine padrão de sincronização com cadência de atualização e declare a janela de desatualização.
 - Proteja latência interativa com capacidade, profundidade, filtros e agendamento.
 - Liste cada direcionador de custo, incluindo reconstruções, antes de aprovar configuração.
+:::
 
 ## Resumo
 

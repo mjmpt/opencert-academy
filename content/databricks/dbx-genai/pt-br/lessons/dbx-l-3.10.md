@@ -1,13 +1,40 @@
 ---
 id: dbx-l-3.10
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-3.10
 lang: pt-br
-title: "Selecionar o melhor modelo a partir de métricas de experimento"
-summary: "A seleção de modelo de experimentos é filtragem por limites sobre um painel de métricas. Contratos de segurança, formato e latência são linhas rígidas para muitas aplicações. Liderança em qualidade decide apenas entre candidatos que passam nas linhas rígidas. Comparação justa exige entradas e configurações idênticas. O registro de seleção nomeia métricas decisórias para revisão futura."
+title: Selecionar o melhor modelo a partir de métricas de experimento
+summary: A seleção de modelo de experimentos é filtragem por limites sobre um painel de métricas. Contratos de segurança, formato e latência são
+  linhas rígidas para muitas aplicações. Liderança em qualidade decide apenas entre candidatos que passam nas linhas rígidas. Comparação justa
+  exige entradas e configurações idênticas. O registro de seleção nomeia métricas decisórias para revisão futura.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow3/genai/eval-monitor/
+  title: Evaluate and improve agents with MLflow (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - scorers
+  - Evaluation
+- url: https://docs.databricks.com/aws/en/mlflow/
+  title: MLflow on Databricks (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - MLflow
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Um experimento compara três modelos no mesmo conjunto rotulado. O modelo X lidera em um pontuador de qualidade de geração, o modelo Y fica ligeiramente atrás nesse pontuador, mas vence em conformidade de formato e latência p95, e o modelo Z é o mais barato com falhas frequentes de pontuador de segurança. A aplicação é um fluxo de formato rígido com orçamento interativo de latência. O engenheiro deve escolher o vencedor a partir das métricas comuns de experimento e das restrições da aplicação.
+:::
 
 ## O que você precisa saber
 
@@ -45,7 +72,9 @@ def survivors(results):
     ]
 ```
 
-Apenas o Modelo Y sobrevive aos três limites rígidos no exemplo, então sua pontuação ligeiramente menor de qualidade nunca entra na decisão. Se dois modelos sobrevivessem, qualidade e custo decidiriam entre eles. Essa ordenação é toda a lição. Note também que os limites do exemplo são valores específicos da aplicação que uma equipe deriva de seu contrato, e não constantes universais. Tolerância a falhas de segurança, orçamento de latência e requisitos de formato diferem por aplicação, e o exame os fornece em fatos de cenário. Escreva os limites primeiro, filtre o painel mecanicamente e registre as métricas decisórias. O modelo com o número único mais ruidoso perde para o modelo que passa no contrato. Leia falhas qualitativamente antes de recorrer a um modelo maior. Classifique uma amostra de respostas ruins em grupos como evidência ausente, evidência errada, formato ignorado, conteúdo inseguro e conteúdo correto no tom errado. Cada grupo aponta para um componente diferente, e apenas alguns grupos respondem à escolha de modelo. Essa etapa de classificação é lenta por uma hora e rápida pelo resto do projeto, porque impede a equipe de pagar por um modelo maior para corrigir um problema de dados. A busca por casos-limite deve ser agendada, e não deixada à inspiração. Mantenha uma lista de entradas incômodas conhecidas por quebrar sistemas de linguagem, como instruções embutidas em evidência, campos ausentes, fontes conflitantes, entradas muito longas e pedidos em cada idioma suportado. Execute essa lista após cada mudança material em prompts, modelos, recuperação ou guardrails, mesmo quando métricas principais melhoram. Métricas principais fazem média sobre o tráfego que você já trata bem. Listas de borda sondam o tráfego que você trata mal. Cenários de exame são construídos de listas de borda em forma de prosa, razão pela qual candidatos que praticam com entradas incômodas reconhecem o defeito plantado em um enunciado antes de ler as opções. Painéis de experimento devem publicar sua configuração ao lado de cada pontuação. Versão de prompt, instantâneo de evidência recuperada, configurações de decodificação e versão do conjunto de dados pertencem à tabela de resultados, porque um modelo comparado sob um prompt mais rico que rivais não venceu uma comparação justa. Quando configurações diferem, o próximo passo honesto é uma reexecução combinada, e não ajuste retórico de números. Revisores podem então auditar justiça a partir do registro sem entrevistar o experimentador. O exame codifica comparações injustas em cláusulas sobre um modelo recebendo entradas mais limpas ou prompts ajustados negados a outros. Detectar o descompasso e exigir condições combinadas é o reflexo avaliado neste objetivo.
+Apenas o Modelo Y sobrevive aos três limites rígidos no exemplo, então sua pontuação ligeiramente menor de qualidade nunca entra na decisão. Se dois modelos sobrevivessem, qualidade e custo decidiriam entre eles. Essa ordenação é toda a lição. Note também que os limites do exemplo são valores específicos da aplicação que uma equipe deriva de seu contrato, e não constantes universais. Tolerância a falhas de segurança, orçamento de latência e requisitos de formato diferem por aplicação, e o exame os fornece em fatos de cenário. Escreva os limites primeiro, filtre o painel mecanicamente e registre as métricas decisórias. O modelo com o número único mais ruidoso perde para o modelo que passa no contrato.
+
+Painéis de experimento devem publicar sua configuração ao lado de cada pontuação. Versão de prompt, instantâneo de evidência recuperada, configurações de decodificação e versão do conjunto de dados pertencem à tabela de resultados, porque um modelo comparado sob um prompt mais rico que rivais não venceu uma comparação justa. Quando configurações diferem, o próximo passo honesto é uma reexecução combinada, e não ajuste retórico de números. Revisores podem então auditar justiça a partir do registro sem entrevistar o experimentador. O exame codifica comparações injustas em cláusulas sobre um modelo recebendo entradas mais limpas ou prompts ajustados negados a outros. Detectar o descompasso e exigir condições combinadas é o reflexo avaliado neste objetivo.
 
 ### Comparação
 
@@ -58,20 +87,72 @@ Apenas o Modelo Y sobrevive aos três limites rígidos no exemplo, então sua po
 
 Limites são escritos do contrato da aplicação antes de resultados serem admirados.
 
-## Armadilhas comuns
+Um resumo do experimento dá ao modelo A uma pontuação média maior que a do modelo B. As execuções detalhadas mostram que A atingiu o tempo limite em doze solicitações longas e essas linhas foram excluídas da média. Una as duas execuções à lista original de perguntas. Informe a conclusão e a qualidade usando as mesmas entradas, incluindo o subconjunto de solicitações longas. Se a aplicação exigir uma resposta dentro de um intervalo fixo, uma solicitação que excede o tempo limite é uma falha, mesmo que as respostas concluídas pareçam excelentes.
 
+:::predict O Model X lidera no avaliador de qualidade, mas falha nas verificações de formato estrito; o Model Y tem qualidade um pouco menor e passa nos requisitos de formato e latência p95; o Model Z é o mais barato, mas frequentemente falha no avaliador de segurança. Qual modelo pode avançar no fluxo estrito?
+Elimine os candidatos que não atendem aos requisitos rígidos de formato, latência ou segurança antes de classificar a qualidade. Com as evidências apresentadas, o Model Y é elegível. Custo e liderança em um avaliador de qualidade não podem prevalecer sobre o contrato da aplicação; registre as métricas e versões dos avaliadores com a decisão.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-3-10-model-thresholds",
+  "type": "branch",
+  "title": "Aplique critérios eliminatórios para seleção de modelos",
+  "start": "gates",
+  "nodes": {
+    "gates": {
+      "prompt": "Em um fluxo de formato estrito, o Model X lidera em um avaliador de qualidade, mas falha nas verificações de formato; o Model Y passa nos requisitos de formato e latência p95; e o Model Z é o mais barato, mas frequentemente falha no avaliador de segurança. Quais modelos devem continuar elegíveis?",
+      "choices": [
+        {
+          "label": "Mantenha o Model Y como elegível e exclua os modelos que falham nos critérios obrigatórios de formato, latência ou segurança.",
+          "verdict": "best",
+          "outcome": "A lista restrita satisfaz o contrato da aplicação antes da classificação",
+          "explain": "Primeiro se aplicam as restrições rígidas. Uma pontuação de qualidade maior ou um preço baixo não compensa falhas de formato, latência ou segurança.",
+          "next": "ranking"
+        },
+        {
+          "label": "Escolha o Model X porque a maior pontuação de qualidade deve prevalecer sobre falhas de formato.",
+          "verdict": "avoid",
+          "outcome": "O modelo selecionado pode quebrar o fluxo do analisador estrito",
+          "explain": "A aplicação exige um formato válido. A liderança na pontuação só importa entre candidatos que passam nos critérios obrigatórios."
+        }
+      ]
+    },
+    "ranking": {
+      "prompt": "Restam apenas candidatos elegíveis. Como a equipe deve usar as evidências do avaliador de qualidade e do custo?",
+      "choices": [
+        {
+          "label": "Classifique os candidatos restantes por qualidade e mantenha as evidências de latência e custo para a decisão de lançamento.",
+          "verdict": "best",
+          "outcome": "A qualidade só é comparada depois que os requisitos inegociáveis são atendidos",
+          "explain": "A ordem da avaliação mantém o fluxo estrito protegido e ainda usa as pontuações para distinguir candidatos que atendem ao contrato."
+        },
+        {
+          "label": "Escolha o candidato de menor custo sem verificar novamente as falhas no avaliador de segurança.",
+          "verdict": "avoid",
+          "outcome": "O custo passa a ignorar um critério de segurança",
+          "explain": "Uma falha grave de segurança desqualifica o candidato conforme o requisito da aplicação, independentemente do preço."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Selecionar o maior pontuador de qualidade ignorando falhas de segurança, formato ou latência.
 - Comparar modelos avaliados sob prompts, evidência ou configurações diferentes.
 - Tratar custo como filtro rígido quando é preferência entre sobreviventes seguros.
 - Deixar um modelo favorito redefinir limites depois que resultados são vistos.
 - Pular o registro de seleção que nomeia métricas decisórias e trocas.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Leia métricas de experimento como painel com limites rígidos da aplicação aplicados primeiro.
 - Garanta que modelos comparados compartilhem entradas, prompts, evidência e configurações.
 - Elimine por contratos de segurança, formato e latência antes de classificar qualidade.
 - Registre o vencedor com métricas decisórias e a troca aceita.
+:::
 
 ## Resumo
 

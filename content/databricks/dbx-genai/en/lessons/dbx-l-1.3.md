@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A team has a working prompt and a model endpoint, yet the application still fails. Users type short questions, the system needs supporting passages from a document store, the prompt must combine question and evidence, and the reply must return as text plus citations. The lead asks the engineer to draw the chain component by component and justify each component from the inputs and outputs the stage requires, instead of describing the whole application as one prompt.
+:::
 
 ## What you need to know
 
@@ -61,7 +61,9 @@ def run_chain(question):
     return prompt  # the model call consumes this prompt downstream
 ```
 
-Read the functions as contracts. retrieve accepts a question and returns passages, build_prompt accepts both and returns one prompt, and the model stage downstream accepts that prompt. If a requirement appears, such as returning citations, a new stage must be added or an existing stage must change its return shape. That is the reasoning the objective tests. A stem might state that the model receives a bare question with no evidence and ask which component is missing. The answer is the retriever stage, placed before prompt construction, because the prompt builder has nothing to insert without it. Version the design artefact you just produced, whether it is a prompt, a chain definition, or a tool list, and keep the test inputs beside it. Generative AI behaviour changes when any one of those pieces changes, so a result without its inputs cannot be reproduced or compared. Teams that store the prompt, the model choice, and the evaluation examples together can explain a regression in minutes. Teams that keep only screenshots of good answers usually rebuild the same test from memory during the next incident. A useful review habit for design work is to read the artefact aloud as a sequence of handoffs. Name the input a stage receives, the decision it makes, and the output the next stage inherits. Any handoff you cannot name in one sentence is a place where guesses enter, and guesses at handoffs are the defects that survive demos because the author unconsciously supplies the missing value. Writing the handoff list in the ticket, before code, turns those guesses into explicit design choices a reviewer can approve or replace. Keep the list beside prompts and tool definitions so later edits update the same artefact instead of forking it in chat threads. One more contract check catches a frequent drafting slip. Write the desired final output on a card before drawing stages, including whether citations, identifiers, or only display text must survive to the end. Then trace that card backwards through parser, model, prompt, and retriever stages. A required output with no producing stage is visible immediately when the trace is drawn in that direction, while forward drafting from the user question tends to forget the tail of the chain until integration testing. Keep the card in the design ticket, because reviewers can then audit the chain against the promised output without reconstructing intent from code.
+Read the functions as contracts. retrieve accepts a question and returns passages, build_prompt accepts both and returns one prompt, and the model stage downstream accepts that prompt. If a requirement appears, such as returning citations, a new stage must be added or an existing stage must change its return shape. That is the reasoning the objective tests. A stem might state that the model receives a bare question with no evidence and ask which component is missing. The answer is the retriever stage, placed before prompt construction, because the prompt builder has nothing to insert without it.
+
+One more contract check catches a frequent drafting slip. Write the desired final output on a card before drawing stages, including whether citations, identifiers, or only display text must survive to the end. Then trace that card backwards through parser, model, prompt, and retriever stages. A required output with no producing stage is visible immediately when the trace is drawn in that direction, while forward drafting from the user question tends to forget the tail of the chain until integration testing. Keep the card in the design ticket, because reviewers can then audit the chain against the promised output without reconstructing intent from code.
 
 ### Comparison
 
@@ -74,20 +76,70 @@ Read the functions as contracts. retrieve accepts a question and returns passage
 
 If a desired output has no producing stage in the drawing, the design is incomplete regardless of prompt quality.
 
-## Common pitfalls
+:::predict Users ask a short question, but the reply must include text and citations from a document store. The endpoint receives only the question and returns uncited prose. Which missing handoff should the engineer add?
+Add retrieval that returns ranked passages, then build a prompt from the question and evidence. The model produces text; a parser or validator must preserve the cited passage identifiers in the final output. Each stage needs an explicit input and output contract.
+:::
 
+```oca-lab
+{
+  "id": "dbx-genai-1-3-chain-handoffs",
+  "type": "branch",
+  "title": "Build the question-to-citation chain",
+  "start": "retrieve",
+  "nodes": {
+    "retrieve": {
+      "prompt": "Users ask short questions and need supporting passages from a document store. The current endpoint receives only the question. Which stage should be added before prompt construction?",
+      "choices": [
+        {
+          "label": "Make the prompt longer and ask the model to cite the internal manuals from memory.",
+          "verdict": "avoid",
+          "outcome": "The chain still has no retrieved evidence",
+          "explain": "A stronger prompt cannot supply passages that were never fetched. The model may produce plausible but unsupported citations."
+        },
+        {
+          "label": "Retrieve ranked passages or rows from the approved store using the question.",
+          "verdict": "best",
+          "outcome": "The next stage receives evidence as well as the question",
+          "explain": "The required answer depends on corpus evidence. A retriever supplies candidate passages; the prompt builder can then combine those passages with the user question.",
+          "next": "format"
+        }
+      ]
+    },
+    "format": {
+      "prompt": "The model returns generated text, but the application needs text plus passage identifiers. What should complete the chain?",
+      "choices": [
+        {
+          "label": "Return the generated text as-is and let the display infer the cited passage.",
+          "verdict": "avoid",
+          "outcome": "The required citation output has no producing stage",
+          "explain": "The display cannot reliably infer which retrieved passage supports the answer. The output contract must explicitly carry source identifiers."
+        },
+        {
+          "label": "Add a parser or validator that checks the response and returns text with citation identifiers.",
+          "verdict": "best",
+          "outcome": "The final output matches the application contract",
+          "explain": "A defined final stage converts model output into the required text and citation structure, and can reject a response that omits its evidence."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Describing the application as a single prompt when retrieval and parsing stages are also required.
 - Placing prompt construction before retrieval, so evidence has nowhere to enter the prompt.
 - Choosing a component by popularity instead of by the input and output contract it offers.
 - Forgetting pre-processing that extracts fields or rewrites the question before retrieval.
 - Diagnosing the whole chain from the final answer instead of testing one stage at a time.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Draw a chain as stages with explicit inputs and outputs for a given requirement.
 - Select and order components by matching their contracts to the desired shapes.
 - Include pre-processing and post-processing stages in the drawing.
 - Isolate a faulty stage by feeding it a fixed input and checking its output.
+:::
 
 ## Summary
 

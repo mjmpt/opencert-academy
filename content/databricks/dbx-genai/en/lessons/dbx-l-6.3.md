@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A tool using support agent behaves inconsistently on the same question. Final answers sometimes cite the warranty tool, sometimes skip it, and sometimes call it with a malformed serial. The team needs agent level evaluation, not just answer scoring. The engineer must use MLflow traces to observe each step and scorers to grade behaviour across a labelled agent dataset.
+:::
 
 ## What you need to know
 
@@ -59,7 +59,9 @@ results = mlflow.genai.evaluate(
 )
 ```
 
-The evaluation call is short because the machinery is the point: the harness runs the agent on labelled inputs, tracing captures every model and tool span, and scorers attach judgements to those traces for version comparison. In review, ask which scorer would have caught the malformed serial argument. If the answer is none, the scorer set has a trajectory blind spot regardless of outcome scores. Add a code based trajectory scorer for required tools and valid arguments, keep LLM judges for answer quality, and gate promotion on both. Exam stems reward exactly that completeness. Right answers by wrong paths must fail, and MLflow trace scoring is how the failure becomes visible and repeatable. Cost signals belong beside quality signals, not in a separate finance report that arrives a month later. Token volume per endpoint, per user group, and per request type shows whether a quality fix, such as more retrieved context, quietly multiplied the bill. Reviewing cost and quality together turns an abstract warning about expensive prompts into a concrete trade-off you can decide on with numbers from the same period. Cost reviews belong in the same meeting as quality reviews. A quality fix that doubles prompt tokens, a latency fix that doubles model spend, and a traffic spike that looks like an outage all become clearest when quality, latency, error, and cost trends share one timeline aligned to change events. Teams that review cost quarterly in a finance forum discover multipliers months after engineers could have removed them. Teams that review weekly with builders present fix retry storms and context bloat while the evidence is warm. Put the four trend families on one page, mark every release and corpus event, and let the cheapest safe lever per break be decided by the people who own the components. Trajectory expectations should be written with the same care as answer expectations. For each labelled agent case, record which tools must be called, which are forbidden, and which argument fields must match source evidence. Reviewers then judge whether the agent behaved correctly even when the final answer reads well. Dataset reviewers should also include near miss trajectories, where the agent called the right tool with a subtly wrong argument, because those cases teach scorer thresholds where they matter. Exam scenarios encode trajectory faults in single clauses about skipped or malformed calls. Explicit expected paths in the dataset turn those clauses into deterministic release gates.
+The evaluation call is short because the machinery is the point: the harness runs the agent on labelled inputs, tracing captures every model and tool span, and scorers attach judgements to those traces for version comparison. In review, ask which scorer would have caught the malformed serial argument. If the answer is none, the scorer set has a trajectory blind spot regardless of outcome scores. Add a code based trajectory scorer for required tools and valid arguments, keep LLM judges for answer quality, and gate promotion on both. Exam stems reward exactly that completeness. Right answers by wrong paths must fail, and MLflow trace scoring is how the failure becomes visible and repeatable.
+
+Trajectory expectations should be written with the same care as answer expectations. For each labelled agent case, record which tools must be called, which are forbidden, and which argument fields must match source evidence. Reviewers then judge whether the agent behaved correctly even when the final answer reads well. Dataset reviewers should also include near miss trajectories, where the agent called the right tool with a subtly wrong argument, because those cases teach scorer thresholds where they matter. Exam scenarios encode trajectory faults in single clauses about skipped or malformed calls. Explicit expected paths in the dataset turn those clauses into deterministic release gates.
 
 ### Comparison
 
@@ -72,20 +74,72 @@ The evaluation call is short because the machinery is the point: the harness run
 
 Agent evaluation grades trajectories and steps from traces, not only final text outcomes.
 
-## Common pitfalls
+An agent earns a high score for its final response but invokes the same lookup four times. Compare the trace with a successful single-lookup run. Check whether the arguments changed, whether earlier calls failed and how much time each call added. A repeated call after a transient error has a different explanation from a loop over identical successful results. Track task success and unnecessary calls separately so a performance fix cannot conceal a drop in answer quality for difficult questions.
 
+:::predict A support agent sometimes cites the warranty tool, sometimes skips it, and sometimes sends a malformed serial; final-answer scoring alone misses the behavior. What evaluation evidence should be added?
+Capture MLflow traces and score required tool paths and argument validity in addition to answer correctness and safety. Use labelled cases that include the malformed serial and skipped-tool path, then compare the same scorers across versions and gate promotion on trajectory results.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-6-3-agent-trajectory",
+  "type": "branch",
+  "title": "Score the agent path as well as the answer",
+  "start": "trace",
+  "nodes": {
+    "trace": {
+      "prompt": "The same warranty question sometimes skips the warranty tool and sometimes calls it with a malformed serial, yet the final answer scorer passes a few runs. What evidence should be added?",
+      "choices": [
+        {
+          "label": "Keep only answer correctness scoring because the final response is what users see.",
+          "verdict": "avoid",
+          "outcome": "Skipped and malformed tool calls remain invisible",
+          "explain": "The same answer may be reached by an unsafe or unsupported trajectory. The workflow requirement includes the tool path."
+        },
+        {
+          "label": "Capture MLflow traces and add a trajectory scorer for required tool use and serial argument validity.",
+          "verdict": "best",
+          "outcome": "A correct-looking answer from a faulty path can be detected",
+          "explain": "Outcome scoring alone cannot show whether the agent called the required tool or used valid arguments. Trace-aware scoring makes the behavior visible.",
+          "next": "gate"
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "The new trajectory scorer identifies skipped calls. How should it affect release evaluation?",
+      "choices": [
+        {
+          "label": "Review one trace informally and promote if its final answer is plausible.",
+          "verdict": "avoid",
+          "outcome": "The release decision lacks reproducible trajectory evidence",
+          "explain": "One informal trace does not show whether the defect recurs or whether a candidate regressed against the expected tool path."
+        },
+        {
+          "label": "Run it on fixed labelled cases and gate promotion on both trajectory and answer-quality results.",
+          "verdict": "best",
+          "outcome": "Release evidence covers steps and outcomes",
+          "explain": "Fixed cases make the behavior repeatable across versions. Both correct answers and required tool behavior matter for this agent."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Scoring final answers while tool misuse hides behind lucky outcomes.
 - Evaluating with no tracing, so step failures cannot be inspected or labelled.
 - Omitting trajectory checks for required and forbidden tool paths.
 - Comparing versions on different datasets or scorer sets between runs.
 - Letting field incidents recur because no traced case entered the dataset.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Capture MLflow traces for every labelled agent evaluation run.
 - Score outcomes, trajectories, and step arguments as separate levels.
 - Run the agent through the evaluation harness rather than grading saved text alone.
 - Promote traced failures into dataset cases with expected trajectories.
+:::
 
 ## Summary
 

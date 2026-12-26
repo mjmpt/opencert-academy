@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A served RAG application retrieves manual passages, calls Unity Catalog functions, and reads prompts from a governed location. Early deployment lets every caller use the endpoint identity directly, so a user who cannot open a restricted manual still receives its passages through the chain. The engineer must control endpoint access and downstream resource access separately, with caller rights preserved end to end.
+:::
 
 ## What you need to know
 
@@ -56,7 +56,9 @@ ACCESS_PLAN = [
 ]
 ```
 
-Read the plan against the leakage scenario. The endpoint row alone would not have fixed anything, because approved callers still carried a tunnel identity into retrieval. The index and function rows preserve caller rights downstream, which is where the restricted manual leaked. The secret row prevents a different incident class entirely. In a design review, walk each row with a restricted test user and record the denial you observed. Exam questions compress this walk into one clause, such as a user seeing passages they cannot open directly. That clause means downstream identity is wrong, and the fix is per resource caller rights plus endpoint query discipline. A deployment artefact is only as reproducible as its least visible dependency. List the model, the embedding model, the index or table, the prompt, and every package version before you call an assembly finished. When a serving endpoint misbehaves, that list tells you which layer to test first, and it stops the common error of rebuilding the chain while the real fault sits in an outdated index. Store the list with the model version, not in a chat message. Deployment reviews should rehearse the boring operations before the exciting launch. Test rollback of the model version, the prompt alias, and the index binding separately, and then test rolling back the coherent set together. Confirm that logs from the previous version remain queryable after rollback, because incident analysis needs both sides of the boundary. Verify that permissions still deny restricted users on the rolled back path, since emergency access grants made during launch have a habit of becoming permanent. A team that has rehearsed these motions restores service in minutes. A team rehearsing them for the first time during an executive visible incident will learn them at full price. Permission reviews should include the break glass path explicitly. Emergency operator access to endpoints and resources is sometimes necessary during incidents, so the design states who may grant temporary rights, for how long, and how the temporary grant is logged and revoked. Unstated emergency paths become permanent broad grants made under stress and forgotten during recovery. Pair the temporary grant with expiry and an audit entry, then test that the expired grant really stops working. Exam scenarios occasionally hide excessive standing privileges behind incident urgency. The disciplined answer allows time boxed temporary grants with logging, while keeping standing rights narrow for endpoints, indexes, functions, and secret references under normal operation.
+Read the plan against the leakage scenario. The endpoint row alone would not have fixed anything, because approved callers still carried a tunnel identity into retrieval. The index and function rows preserve caller rights downstream, which is where the restricted manual leaked. The secret row prevents a different incident class entirely. In a design review, walk each row with a restricted test user and record the denial you observed. Exam questions compress this walk into one clause, such as a user seeing passages they cannot open directly. That clause means downstream identity is wrong, and the fix is per resource caller rights plus endpoint query discipline.
+
+Permission reviews should include the break glass path explicitly. Emergency operator access to endpoints and resources is sometimes necessary during incidents, so the design states who may grant temporary rights, for how long, and how the temporary grant is logged and revoked. Unstated emergency paths become permanent broad grants made under stress and forgotten during recovery. Pair the temporary grant with expiry and an audit entry, then test that the expired grant really stops working. Exam scenarios occasionally hide excessive standing privileges behind incident urgency. The disciplined answer allows time boxed temporary grants with logging, while keeping standing rights narrow for endpoints, indexes, functions, and secret references under normal operation.
 
 ### Comparison
 
@@ -69,20 +71,72 @@ Read the plan against the leakage scenario. The endpoint row alone would not hav
 
 Endpoint permission without downstream identity discipline leaves a privileged tunnel through the chain.
 
-## Common pitfalls
+A notebook can read a reference table, but the deployed endpoint receives a permission error. Identify the principal used for the failed request and the exact resource named in the error. Compare the required operation with the effective grants for that principal. Test an authorized lookup and a separate restricted resource after the approved change. A successful request under the notebook author’s identity would leave the original question unanswered.
 
+:::predict A caller who cannot open a restricted manual receives its passage because the chain retrieves under a powerful endpoint identity. Which access boundary must change?
+Grant query access only to approved endpoint callers and make downstream retrieval and function calls respect caller rights, or a narrowly scoped service identity. Test with a restricted caller and verify denied resources remain inaccessible.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-4-2-resource-access",
+  "type": "branch",
+  "title": "Preserve endpoint and downstream access boundaries",
+  "start": "endpoint",
+  "nodes": {
+    "endpoint": {
+      "prompt": "A RAG endpoint serves restricted manual content. Any workspace user can query it, and many users have manage rights. What permission change should be made first?",
+      "choices": [
+        {
+          "label": "Keep broad access and add a prompt instruction not to reveal restricted passages.",
+          "verdict": "avoid",
+          "outcome": "The endpoint still has no enforced caller boundary",
+          "explain": "Prompt instructions do not replace endpoint permissions or downstream resource authorization."
+        },
+        {
+          "label": "Restrict endpoint management to a small operator set and grant query only to approved callers.",
+          "verdict": "best",
+          "outcome": "Endpoint invocation and management are separately scoped",
+          "explain": "Query permission allows use; manage permission can replace or reroute the application. The two rights should not be broadly shared.",
+          "next": "downstream"
+        }
+      ]
+    },
+    "downstream": {
+      "prompt": "After endpoint access is narrowed, a restricted user still receives a passage they cannot open directly because retrieval runs under a powerful endpoint identity. What should change?",
+      "choices": [
+        {
+          "label": "Keep the powerful identity and hide the passage in the final response template.",
+          "verdict": "avoid",
+          "outcome": "Restricted data remains available inside the chain",
+          "explain": "Hiding a value after retrieval does not prevent unauthorized access or prevent another stage from using it."
+        },
+        {
+          "label": "Make retrieval and function calls respect caller rights, or use a narrowly scoped approved identity, then test a restricted caller.",
+          "verdict": "best",
+          "outcome": "Downstream reads preserve the intended data boundary",
+          "explain": "Endpoint query access is only the first gate. The index and governed functions have independent permissions that the chain must respect."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Granting query or manage rights broadly because the workspace is internal.
 - Running retrieval and tools under one powerful endpoint identity for convenience.
 - Embedding API keys as literals in notebooks or registered artefacts.
 - Testing only with an administrator account that holds every privilege.
 - Assuming prompt instructions can enforce permissions that privileges should enforce.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Gate endpoint invocation with query permissions and restrict manage rights.
 - Preserve caller rights into indexes, tables, functions, and prompts downstream.
 - Reference secrets from governed storage instead of embedding literal credentials.
 - Prove access design with restricted user denial cases.
+:::
 
 ## Summary
 

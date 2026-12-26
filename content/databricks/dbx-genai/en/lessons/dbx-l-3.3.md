@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 Two chunking designs are on the table for contracts. Design A uses small paragraph chunks and retrieves sharply but loses clause context. Design B uses larger section chunks and answers with context but ranks neighbouring clauses above the covering one. The team must select between them using model constraints and retrieval evaluation evidence, not by debating document aesthetics.
+:::
 
 ## What you need to know
 
@@ -57,7 +57,9 @@ def choose(designs):
     return max(designs, key=lambda name: designs[name]['recall'])
 ```
 
-The recall winner is small paragraphs, but the decision is not finished. Its miss class is context, which the team can repair with parent child retrieval using the same small chunks for matching. The large section design misses on ranking, which is harder to repair without shrinking the chunks it was built around. So the measured choice is small chunks plus a parent context mechanism, recorded with both profiles. Notice how model constraints still apply: parent sections returned to the prompt must fit the generation budget treated as a measured design input. Evaluation, constraints, and miss profile together make the selection. Preference for tidy documents appears nowhere. Treat every prompt change during development as an experiment with one variable at a time. Change the instruction, or the retrieved context, or the model, then rerun the same small labelled set. Changing three things at once produces a score and no explanation, and the explanation is the part you need when the score falls in production. A short run log that names the single changed variable beside the outcome is enough discipline for most teams. Development speed in this area hides a trap: it is easy to change prompts, models, and chunking in the same afternoon and attribute the result to whichever change felt most promising. Resist that attribution until a controlled run isolates the variable. A shared evaluation notebook where one variable changes per run, with results logged beside dataset and scorer versions, pays for itself within the first confusing regression. Skilled teams treat that notebook as infrastructure, not as a personal scratchpad, and they protect its labelled sets from casual edits. The discipline feels slow for a day and then makes every later decision faster, because evidence replaces debate in design reviews. Cost belongs inside the chunking comparison table beside ranking metrics. Larger chunks and parent returns spend prompt tokens on every query, so a design that wins recall by a point while doubling evidence tokens may lose the deployment decision to a cheaper near equivalent. Record prompt token distributions for each design on the labelled set, using realistic retrieval depths. Finance questions later focus on the design that nobody measured for cost during selection. The exam plants budget clauses in chunking stems for this reason. A complete selection record shows quality, miss profile, model bound compliance, and token cost together, so approvers trade consciously instead of discovering spend after praise for accuracy.
+The recall winner is small paragraphs, but the decision is not finished. Its miss class is context, which the team can repair with parent child retrieval using the same small chunks for matching. The large section design misses on ranking, which is harder to repair without shrinking the chunks it was built around. So the measured choice is small chunks plus a parent context mechanism, recorded with both profiles. Notice how model constraints still apply: parent sections returned to the prompt must fit the generation budget treated as a measured design input. Evaluation, constraints, and miss profile together make the selection. Preference for tidy documents appears nowhere.
+
+Cost belongs inside the chunking comparison table beside ranking metrics. Larger chunks and parent returns spend prompt tokens on every query, so a design that wins recall by a point while doubling evidence tokens may lose the deployment decision to a cheaper near equivalent. Record prompt token distributions for each design on the labelled set, using realistic retrieval depths. Finance questions later focus on the design that nobody measured for cost during selection. The exam plants budget clauses in chunking stems for this reason. A complete selection record shows quality, miss profile, model bound compliance, and token cost together, so approvers trade consciously instead of discovering spend after praise for accuracy.
 
 ### Comparison
 
@@ -70,20 +72,26 @@ The recall winner is small paragraphs, but the decision is not finished. Its mis
 
 Select by measured miss profile and repair cost, with model limits applied as hard constraints.
 
-## Common pitfalls
+An evaluation set includes questions that need both a table heading and a footnote. Small chunks retrieve the requested value, but answers omit the restriction in the footnote. Compare a version that keeps the table with its notes against the current split. Track retrieval of both facts, answer correctness and context length. If the new split improves table answers but crowds out short definitions, consider applying it only to tables.
 
+:::predict On contract questions, small paragraph chunks retrieve precisely but omit governing clauses; larger sections retain context but rank neighbouring clauses above the answer. Which design should the team choose?
+Use the labelled miss class to compare a parent-child context-return design with smaller units plus re-ranking. Measure both retrieval recall and context completeness, and check citation precision if parent sections enter prompts. Keep the simpler baseline unless the targeted miss improves.
+:::
+
+:::warning Common pitfalls
 - Choosing chunk size by document aesthetics instead of labelled retrieval evidence.
 - Ignoring embedding and prompt bounds until the winning design overflows them.
 - Treating both miss classes with one favourite strategy regardless of profile.
 - Recording only the winner metric and losing the repair plan for its miss class.
 - Reusing a prior corpus decision without remeasuring on the new document types.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare chunking designs on a fixed labelled retrieval set per miss class.
 - Apply embedding and generation context bounds as hard design constraints.
 - Match the corrective strategy to the dominant miss profile.
 - Record the selection evidence and the repair plan for remaining misses.
+:::
 
 ## Summary
 

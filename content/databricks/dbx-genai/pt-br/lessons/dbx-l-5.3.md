@@ -1,13 +1,39 @@
 ---
 id: dbx-l-5.3
 exam: dbx-genai
+exam_version: Exam published and guide updated 2026-03-18
+objective_ids:
+- gai-5.3
 lang: pt-br
-title: "Usar requisitos legais e de licenciamento para fontes de dados e evitar risco legal"
-summary: "Direitos de licença são filtros de admissão de fontes antes do trabalho de pipeline. Usos permitidos distinguem indexação interna de exibição visível ao cliente. Registros de proveniência e aprovador tornam direitos auditáveis por fonte. Regras de exibição seguem a base de direitos por classe de fonte. Expiração, retirada e takedown são caminhos operacionais ensaiados."
+title: Usar requisitos legais e de licenciamento para fontes de dados e evitar risco legal
+summary: Direitos de licença são filtros de admissão de fontes antes do trabalho de pipeline. Usos permitidos distinguem indexação interna de
+  exibição visível ao cliente. Registros de proveniência e aprovador tornam direitos auditáveis por fonte. Regras de exibição seguem a base de
+  direitos por classe de fonte. Expiração, retirada e takedown são caminhos operacionais ensaiados.
+origin: ai-draft
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+  title: What is Unity Catalog (Databricks docs)
+  checked: 2026-12-10
+  expect:
+  - Unity Catalog
+- url: https://www.databricks.com/learn/certification/genai-engineer-associate
+  title: Databricks Certified Generative AI Engineer Associate (Databricks)
+  checked: 2026-12-10
+  expect:
+  - Generative AI Engineer Associate
+  - Model Serving
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
-## Cenário
-
+:::brief Cenário
 Uma equipe propõe ingerir uma base de conhecimento parceira, páginas web obtidas por scraping e manuais licenciados no corpus RAG. O jurídico pergunta quais fontes podem legalmente ser copiadas, indexadas e mostradas a clientes em respostas. O engenheiro deve aplicar requisitos de licenciamento e legais como filtros de admissão de fontes antes de qualquer trabalho de pipeline começar.
+:::
 
 ## O que você precisa saber
 
@@ -48,7 +74,9 @@ SOURCE_REGISTER = [
 ]
 ```
 
-A segunda entrada falha na admissão antes de qualquer debate de fragmentação começar, porque direitos desconhecidos não podem apoiar cópia para tabelas governadas e respostas visíveis ao cliente. A primeira entrada carrega permissões específicas por uso que regras posteriores de exibição devem honrar. Estenda o registro com datas de expiração e procedimentos de retirada e o ciclo legal da admissão ao takedown se torna operacional. No exame, cláusulas de licença nunca são decorativas. Quando um enunciado menciona termos somente internos, proveniência desconhecida ou permissão expirada, elimine as opções que ingerem mesmo assim e escolha o desenho que filtra por direitos, registra proveniência, restringe exibição e executa retirada por chaves e sincronização. Registros fazem parte da superfície de controle em sistemas de IA generativa. Prompts, trechos recuperados e argumentos de ferramentas podem carregar texto sensível para uma tabela que muitas pessoas podem consultar. Decida o que pertence a um registro, quem pode lê-lo e por quanto tempo fica, antes de habilitar registro detalhado de inferência. Uma etapa de mascaramento colocada após o registro já falhou, porque o texto sensível foi copiado no momento da chamada. Lacunas de propriedade merecem a mesma instrumentação que lacunas técnicas. Acompanhe quanto tempo aprovações de fonte esperam, com que frequência exceções de guardrail são pedidas e quais equipes repetidamente contornam a revisão sob pressão de prazo. Essas métricas de processo revelam se um controle é odiado porque está errado ou porque falta pessoal. Um controle que todos contornam não protege nada, por mais sólido que seu desenho pareça. Publicar tempo de aprovação e contagens de exceção em revisões operacionais permite à liderança financiar o gargalo em vez de culpar o portão. Cenários de exame codificam falhas de propriedade como frases de ninguém revisou. A correção sempre emparelha um controle técnico com um dono nomeado medido em sua operação. Fontes de parceiros precisam de clareza em nível de contrato além de um nome de arquivo de licença. Registre se o parceiro garante direitos para conceder os usos tomados, com que rapidez avisos de retirada chegam e se embeddings derivados e campos extraídos contam como cópias permitidas sob o acordo. Essas cláusulas decidem se reconstruções de índice e vetores em cache também devem ser expurgados na retirada. O jurídico é dono da interpretação; engenheiros são donos de executá-la por chaves e sincronização. Enunciados de exame ocasionalmente codificam termos de parceiro em uma frase sobre obras derivadas. Ler essa frase como dever operacional, com escopo de expurgo declarado, é o movimento avaliado. Papelada de direitos vira comportamento de pipeline apenas quando alguém traduz cláusulas em listas de exclusão.
+A segunda entrada falha na admissão antes de qualquer debate de fragmentação começar, porque direitos desconhecidos não podem apoiar cópia para tabelas governadas e respostas visíveis ao cliente. A primeira entrada carrega permissões específicas por uso que regras posteriores de exibição devem honrar. Estenda o registro com datas de expiração e procedimentos de retirada e o ciclo legal da admissão ao takedown se torna operacional. No exame, cláusulas de licença nunca são decorativas. Quando um enunciado menciona termos somente internos, proveniência desconhecida ou permissão expirada, elimine as opções que ingerem mesmo assim e escolha o desenho que filtra por direitos, registra proveniência, restringe exibição e executa retirada por chaves e sincronização. Registros fazem parte da superfície de controle em sistemas de IA generativa. Prompts, trechos recuperados e argumentos de ferramentas podem carregar texto sensível para uma tabela que muitas pessoas podem consultar. Decida o que pertence a um registro, quem pode lê-lo e por quanto tempo fica, antes de habilitar registro detalhado de inferência. Uma etapa de mascaramento colocada após o registro já falhou, porque o texto sensível foi copiado no momento da chamada.
+
+Fontes de parceiros precisam de clareza em nível de contrato além de um nome de arquivo de licença. Registre se o parceiro garante direitos para conceder os usos tomados, com que rapidez avisos de retirada chegam e se embeddings derivados e campos extraídos contam como cópias permitidas sob o acordo. Essas cláusulas decidem se reconstruções de índice e vetores em cache também devem ser expurgados na retirada. O jurídico é dono da interpretação; engenheiros são donos de executá-la por chaves e sincronização. Enunciados de exame ocasionalmente codificam termos de parceiro em uma frase sobre obras derivadas. Ler essa frase como dever operacional, com escopo de expurgo declarado, é o movimento avaliado. Papelada de direitos vira comportamento de pipeline apenas quando alguém traduz cláusulas em listas de exclusão.
 
 ### Comparação
 
@@ -61,20 +89,72 @@ A segunda entrada falha na admissão antes de qualquer debate de fragmentação 
 
 O escopo da licença filtra fontes na admissão, restringe a exibição e orienta operações de retirada.
 
-## Armadilhas comuns
+Um registro de fontes permite somente pesquisa interna. Antes de adicionar material a um assistente para clientes, obtenha uma decisão documentada sobre o escopo e mantenha a fonte excluída até lá.
 
+:::predict Um corpus proposto combina uma base de conhecimento de parceiro, páginas coletadas com direitos desconhecidos e manuais licenciados cujos termos permitem indexação interna, mas limitam citações visíveis aos clientes. O que deve acontecer antes da divisão em trechos?
+Registre a base dos direitos, os usos permitidos, o aprovador e quaisquer limites para cada fonte. Exclua as páginas de direitos desconhecidos até que o jurídico confirme a permissão e garanta que a recuperação e a exibição das respostas respeitem os termos dos manuais licenciados. A acessibilidade técnica não comprova permissão legal.
+:::
+
+```oca-lab
+{
+  "id": "dbx-genai-5-3-source-rights",
+  "type": "branch",
+  "title": "Revise os direitos da fonte antes da ingestão",
+  "start": "admission",
+  "nodes": {
+    "admission": {
+      "prompt": "O registro de fontes lista manuais licenciados aprovados para indexação interna e páginas Web coletadas com direitos desconhecidos. O que deve acontecer antes da divisão em trechos?",
+      "choices": [
+        {
+          "label": "Admita os manuais dentro do uso aprovado e retenha as páginas coletadas até que o jurídico confirme os direitos.",
+          "verdict": "best",
+          "outcome": "A ingestão técnica segue uma decisão de direitos documentada",
+          "explain": "Direitos desconhecidos não permitem copiar nem indexar. O escopo aprovado dos manuais ainda precisa ser registrado para controles de uso posteriores.",
+          "next": "display"
+        },
+        {
+          "label": "Indexe as duas fontes porque o texto está acessível publicamente e é útil.",
+          "verdict": "avoid",
+          "outcome": "A acessibilidade é confundida com permissão",
+          "explain": "Uma página acessível ainda pode ter restrições de cópia, indexação ou exibição ao cliente. Resolva os direitos antes da ingestão."
+        }
+      ]
+    },
+    "display": {
+      "prompt": "O manual licenciado permite indexação interna, mas limita citações visíveis aos clientes. Como o caminho de resposta deve tratar um trecho correspondente?",
+      "choices": [
+        {
+          "label": "Retorne o trecho completo porque o índice foi aprovado para uso interno.",
+          "verdict": "avoid",
+          "outcome": "Os direitos de indexação interna são ampliados para redistribuição",
+          "explain": "O registro da fonte distingue indexação interna de exibição. Preserve esse limite nas respostas geradas."
+        },
+        {
+          "label": "Aplique os limites de exibição documentados e peça ao responsável aprovado que revise qualquer uso mais amplo.",
+          "verdict": "best",
+          "outcome": "O uso da recuperação permanece dentro da licença da fonte",
+          "explain": "A permissão para indexar não concede automaticamente permissão para citar o texto aos clientes. O caminho de resposta deve respeitar os termos específicos de uso."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Ingerir primeiro fontes convenientes e perguntar ao jurídico depois de o corpus existir.
 - Tratar permissão de leitura como permissão para copiar, indexar e exibir a clientes.
 - Não manter registro de direitos por fonte, para proveniência não poder ser auditada.
 - Citar trechos licenciados a clientes além dos termos que permitem exibição.
 - Ignorar expiração e retirada até pedidos de takedown encontrarem trechos vivos.
+:::
 
-## Foco do exame
-
+:::exam-lens Foco do exame
 - Filtre a admissão de fontes por direitos de cópia, índice e exibição nos termos da licença.
 - Registre base de direitos, usos permitidos, aprovador e expiração por fonte.
 - Restrinja a exibição de citações por classe de direitos da fonte.
 - Execute a retirada por chaves de fragmentos, sincronização de índice e consultas de verificação.
+:::
 
 ## Resumo
 
