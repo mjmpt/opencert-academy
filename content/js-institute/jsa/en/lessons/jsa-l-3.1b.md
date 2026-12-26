@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A sales report must keep only paid invoices, compute each taxed total, and sum the result. Nested loops work but are hard to review, and a first functional rewrite mutates the source array during filtering. A separate customer list contains duplicates that must collapse while keeping names intact, and lookup code repeatedly scans an array of objects by identifier. The ticket asks for a functional pipeline over arrays, a Set for uniqueness, and a Map for keyed access with predictable iteration.
+:::
 
 ## What you need to know
 
@@ -66,8 +66,6 @@ A sales report must keep only paid invoices, compute each taxed total, and sum t
 
 Rewrite a nested loop report twice, first with separate filter, map, and reduce statements, then with the same operations chained in one expression. Compare readability and intermediate values by logging each stage in the separated version. The separated version reveals which stage the original loop mixed together, usually selection and transformation. A second exercise builds a Map from array objects and then performs lookups with a numeric key, a string key, and a missing key, recording has and get results separately. That contrast between has and get for stored undefined values is a frequent exam trap, and observing it once prevents later confusion in validation code.
 
-Keep a short lab notebook habit for this course: record the snippet, the predicted value, the actual value, and one sentence naming the rule that explains any mismatch. That habit converts surprise output into a named rule, which is exactly the skill scenario questions measure. Revisit mismatches the next day with a fresh snippet built from the rule alone, so the rule is recalled rather than merely recognized on the page.
-
 ## How it works in practice
 
 The pipeline filters paid invoices, maps taxed amounts, reduces to a total, deduplicates names through a Set, and indexes invoices in a Map by numeric identifier.
@@ -88,20 +86,28 @@ console.log(total, unique, byId.get(3).amount, byId.has(9));
 
 Filtering keeps amounts 100 and 25, mapping applies the tax factor to produce 120 and 30, and reducing with an initial zero yields 150. Spreading a Set of names into an array deduplicates while keeping first insertion order, giving Ada and Lin. The Map stores numeric keys as numbers, so get(3) returns the third invoice while a string key lookup would miss, and has(9) reports false for the absent identifier. Exam questions test pipeline order, initial accumulator effects, callback argument slices, and the type strictness difference between Map keys and object keys in one compact scenario pattern.
 
-## Common pitfalls
+### Worked diagnostic: the Map key type explains a missing lookup
 
+An invoice list contains an object with numeric `id: 3`, and the application builds `new Map(invoices.map((i) => [i.id, i]))`. The lookup `byId.get(3)` returns the invoice, while `byId.get("3")` returns `undefined`; Map keeps numeric and string keys distinct. A later check using only `get` also cannot tell an absent key from a present key whose stored value is `undefined`, so use `has` when presence itself matters. For totals, preserve the pipeline order: filter paid invoices, map their amounts, and reduce with an initial `0`. That initial accumulator defines the result for an empty selection as the numeric zero. Verify each stage on a small list before comparing the final aggregate.
+
+:::predict The Map was built from numeric invoice IDs, so `byId.get(3)` succeeds and `byId.get("3")` is undefined. What check distinguishes a missing key from a stored undefined value?
+Use `byId.has(key)` to test whether that exact typed key is present. Map treats numeric `3` and string `"3"` as different keys, and `get` alone returns `undefined` in both the missing-key case and the stored-undefined case. Keep the reduce initial value when aggregating filtered results.
+:::
+
+:::warning Common pitfalls
 - **Mutating the source array inside map or filter callbacks.** Functional methods return new arrays, and hidden source mutation defeats pipeline reasoning.
 - **Omitting the reduce initial value.** The first element becomes the accumulator, which changes types and breaks empty array handling.
 - **Using find for any or every questions.** Each method answers a different quantifier question and returns a different kind of result.
 - **Expecting Set deduplication to sort values.** Sets keep insertion order of first occurrence, so output order follows input order.
 - **Looking up numeric Map keys with strings.** Map keys keep their type, so key 3 and key "3" are different entries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Order filter, map, and reduce stages and predict the final aggregated value.
 - State the effect of the reduce initial value on empty arrays and on accumulator type.
 - Choose find, some, or every from first, any, and all wording in a scenario.
 - Deduplicate with Set and look up typed keys with Map, separating has from get.
+:::
 
 ## Summary
 

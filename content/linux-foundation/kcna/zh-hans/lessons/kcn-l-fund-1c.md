@@ -1,14 +1,41 @@
 ---
 id: kcn-l-fund-1c
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
 lang: zh-hans
 title: 工作负载、服务和配置对象
 summary: Deployment 通过 ReplicaSet 管理可互换的副本和滚动更新。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes objects
+  - labels
+  - selectors
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-12'
+  expect:
+  - kubelet
+  - container runtime
+  - Service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售分析团队的 Deployment 中，Pod 均已就绪，但在清理标签后，仪表板无法访问应用。另一个工单询问非机密端点设置应存放在哪里。运维人员必须区分工作负载控制器与面向网络的对象，并为配置选择合适的 API 资源。
+:::
 
 ## 您需要了解的内容
 
@@ -130,21 +157,72 @@ kubectl describe deployment dashboard-api -n retail-analytics
 | ConfigMap | Non-confidential settings | Referenced by Pods in the same namespace |
 | Secret | Sensitive configuration representation | Access and storage protection remain necessary |
 
-## 常见误区
+```oca-lab
+{
+  "id": "kcna-fund1c-retail-selector-config-branch",
+  "type": "branch",
+  "title": "恢复仪表板服务发现和配置",
+  "prompt": "解决 Service 后端缺失问题，然后将报表设置放入合适的对象。",
+  "start": "selector",
+  "nodes": {
+    "selector": {
+      "prompt": "清理 labels 后，两个仪表板 Pod 处于 Ready 状态，但 EndpointSlice 中没有地址。下一步应检查什么？",
+      "choices": [
+        {
+          "label": "比较 Service selector 与当前 Pod labels，并检查 EndpointSlice 条件，然后再更改应用代码。",
+          "next": "setting",
+          "verdict": "best",
+          "outcome": "从选择关系追查后端集合为空的原因",
+          "explain": "Ready Pod 只有匹配 selector 并满足端点资格条件，才会成为 Service 端点。EndpointSlice 证实该 Service 当前没有地址。"
+        },
+        {
+          "label": "由于 Pod 未列为 Service 端点，将 Deployment 替换为 StatefulSet。",
+          "verdict": "avoid",
+          "outcome": "更改工作负载生命周期无法解决 selector 证据所指向的问题",
+          "explain": "稳定身份无法修复 Service selector 与 Pod labels 不匹配的问题。应检查空 EndpointSlice 已指向的关系。"
+        }
+      ]
+    },
+    "setting": {
+      "prompt": "应用还需要一个非机密的 REPORT_MODE 值。操作人员应在哪里定义它？",
+      "choices": [
+        {
+          "label": "在 Pod 所属命名空间的 ConfigMap 中设置 REPORT_MODE，并在 Pod 模板中引用该键。",
+          "verdict": "best",
+          "outcome": "将非机密配置与镜像分开管理",
+          "explain": "ConfigMap 用于保存非机密设置，Pod 可以使用其中的配置。对象应与引用它的工作负载位于同一命名空间。"
+        },
+        {
+          "label": "将公开的模式值存入 Secret，并为方便起见把内容复制到工单中。",
+          "verdict": "avoid",
+          "outcome": "错误的数据分类增加了处理风险",
+          "explain": "公开的功能设置属于非机密信息，适合存入 ConfigMap。不要在工单备注中暴露 Secret 值。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - **将 Pod IP 用作永久端点。** 对于会变化的副本，请使用 Service 服务发现。
 - **认为就绪的 Pod 会自动被每个 Service 选中。** 请对比标签和选择器。
 - **将密码放入 ConfigMap。** 请使用 Secret，并配置访问控制和存储保护。
 - **期望 ConfigMap 更新后，正在运行的进程中的环境变量也会刷新。** 请规划重启或使用受支持的重新加载方式。
 - **仅仅因为工作负载存储数据就选择 StatefulSet。** 请确认是否确实需要稳定身份和存储关联。
 - **将配额拒绝与节点容量不足混为一谈。** 请阅读确切的错误和事件。
+:::
 
-## 考试重点
+:::predict Dashboard Deployment 有两个 Ready Pod，但清理标签后，Service 的 EndpointSlice 中没有地址。团队还需要一个非敏感的报告模式设置。针对这两个问题应检查或使用哪些对象？
+先检查 Service selector、Pod 标签和 EndpointSlice，找出为何没有匹配的后端地址。报告模式属于非敏感配置，可以放在 ConfigMap 中，并由 Pod 引用。不要把普通配置误放入 Secret，也不要把敏感值写入 ConfigMap。两个问题属于不同对象关系：Service 端点依赖选择器与符合条件的 Pod，应用设置则通过配置对象提供。
+:::
 
+:::exam-lens 考试重点
 - 根据生命周期行为选择常见的工作负载资源。
 - 说明 Service 选择器和端口如何将客户端连接到 Pod。
 - 区分 ConfigMap 与 Secret，并识别命名空间要求。
 - 联系资源请求值和限制值与放置及运行时行为之间的关系。
+:::
 
 ## 总结
 

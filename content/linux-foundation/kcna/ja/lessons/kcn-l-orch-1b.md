@@ -1,14 +1,39 @@
 ---
-id: kcn-l-orch-1b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
 lang: ja
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: kcn-l-orch-1b
 title: PodネットワーキングとNetworkPolicy
 summary: NetworkPolicyは、ネットワークプラグインが適用する場合に、方向、通信相手、ポートに基づいてPodの許可通信を制御します。
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies
+  checked: '2026-12-12'
+  expect:
+  - isolation
+  - ingress
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/
+  title: Network Plugins
+  checked: '2026-12-12'
+  expect:
+  - Container Network Interface (CNI) plugins
+  - cluster networking
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療ソフトウェアチームが、1つのKubernetesネームスペースでパブリックAPI、内部課金ワーカー、メトリクスコレクターを運用しています。新しい診断用Podが追加された後、チケットではメトリクスへのアクセスのみが承認されていたにもかかわらず、その運用担当者がAPIと課金サービスに接続できてしまいます。プラットフォームエンジニアは、クラスターのネットワーク経路を把握し、APIに意図されたイングレスを維持しながら、必要な接続を許可するポリシーを追加する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -98,22 +123,26 @@ kubectl get endpointslices -n apps -l kubernetes.io/service-name=metrics
 | CNIネットワークプラグイン | Podの接続性を実装し、ポリシーを適用する場合がある | クラスターのネットワーク設定とAPIの動作 | アプリケーションレベルの認可 |
 | DNS | Service名とPod名を解決 | 名前とネームスペースまたはServiceのレコード | 接続が許可されている、または正常であることの証明 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **すべてのクラスターでNetworkPolicyが適用されると思い込む。** インストールされているネットワークプラグインが対応していることを確認してください。
 - **ポリシーを拒否ルールとして読む。** ポリシーは許可する通信を追加し、該当する許可は累積します。
 - **別々の通信相手エントリーと、組み合わされたセレクターを混同する。** 別々のエントリーは選択肢となり、1つの通信相手エントリー内のセレクターは組み合わせて条件を絞り込みます。
 - **方向を忘れる。** イングレスは選択されたPodに入る通信を制御し、エグレスはそこから出る通信を制御します。
 - **DNSや依存関係を洗い出さずに、広範なデフォルト拒否ポリシーを使う。** 本番ワークロードを分離する前に、必要な通信を列挙してください。
 - **NetworkPolicyをHTTPパスやユーザーIDを対象とするファイアウォールとして扱う。** それらの判断にはアプリケーション制御を使用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Pod、Service、DNS、エンドポイントの経路を、それぞれの役割を混同せずに追跡する。
 - ポリシーがどのPodを選択し、どの方向を分離するかを判断する。
 - 通信相手セレクターとポートを解釈し、通信が許可されるか判断する。
 - 複数のポリシーがPodを選択する場合に、許可が加算されるモデルを適用する。
 - DNS、エンドポイントの準備状態、CNIの対応状況、アプリケーションのリスナーを個別に調査する必要がある状況を特定する。
+:::
+
+:::predict 診断用Podが`metrics.apps`をServiceアドレスに解決してポート9090へ接続でき、無関係なPodからの直接テストも成功します。宛先Podには`app=metrics`が設定され、許可されたクライアントには`ops`内で`role=diagnostics`が設定されています。確認済みのingress policyは、そのクライアントだけを許可しています。policyを広げたり書き換えたりする前に、オペレーターが解決すべき別の説明は何ですか？
+クラスターのネットワークプラグインがNetworkPolicyを適用しているか確認し、metrics Podを選択するすべてのpolicyを調べます。Service経由の接続と無関係なPodからの成功は、別の加算的な許可、または適用機能の欠如を示す可能性があります。DNSの成功だけでは、policyの適用も認可も証明できません。
+:::
 
 ## まとめ
 

@@ -1,14 +1,41 @@
 ---
 id: kcn-l-fund-1c
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
 lang: ja
 title: ワークロード、サービス、構成オブジェクト
 summary: DeploymentはReplicaSetを通じて、入れ替え可能なレプリカとロールアウトを管理します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - Kubernetes objects
+  - labels
+  - selectors
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-12'
+  expect:
+  - kubelet
+  - container runtime
+  - Service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売分析チームは、PodがReady状態のDeploymentを運用していますが、ラベルを整理した後、ダッシュボードからアプリケーションに接続できなくなりました。別のチケットでは、機密情報ではないエンドポイント設定の保存先を尋ねられています。運用担当者は、ワークロードコントローラーとネットワーク向けオブジェクトを区別し、構成に適したAPIリソースを選ぶ必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -130,21 +157,72 @@ EndpointSliceにアドレスが含まれていない場合は、PodのReadiness�
 | ConfigMap | 機密情報ではない設定 | 同じnamespace内のPodから参照 |
 | Secret | 機密設定を表すリソース | アクセス保護とストレージ保護が引き続き必要 |
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "kcna-fund1c-retail-selector-config-branch",
+  "type": "branch",
+  "title": "ダッシュボードの名前解決と構成を復旧する",
+  "prompt": "Serviceのバックエンドが見つからない問題を解決し、レポート設定を適切なオブジェクトに格納します。",
+  "start": "selector",
+  "nodes": {
+    "selector": {
+      "prompt": "ダッシュボードのPodは2つともReadyですが、ラベル整理後、EndpointSliceにアドレスがありません。次に何を確認しますか。",
+      "choices": [
+        {
+          "label": "アプリケーションコードを変更する前に、Serviceのselectorと実際のPodラベルを比較し、EndpointSliceの状態を確認する。",
+          "next": "setting",
+          "verdict": "best",
+          "outcome": "空のバックエンド一覧を選択関係から調べる",
+          "explain": "ReadyなPodでも、selectorに一致し、エンドポイントとして利用可能でなければServiceのエンドポイントにはなりません。EndpointSliceから、Serviceに現在アドレスがないことを確認できます。"
+        },
+        {
+          "label": "PodがServiceのエンドポイントに表示されないため、DeploymentをStatefulSetに置き換える。",
+          "verdict": "avoid",
+          "outcome": "ワークロードのライフサイクル変更ではselectorの証拠に対処できない",
+          "explain": "安定したIDを与えても、ServiceのselectorとPodラベルの不一致は修正されません。空のEndpointSliceから示されている関係を調べます。"
+        }
+      ]
+    },
+    "setting": {
+      "prompt": "アプリケーションには機密情報ではないREPORT_MODEの値も必要です。オペレーターはどこに定義すべきですか。",
+      "choices": [
+        {
+          "label": "Podと同じnamespaceにConfigMapを作成してREPORT_MODEを格納し、Podテンプレートからそのキーを参照する。",
+          "verdict": "best",
+          "outcome": "機密性のない構成をイメージから分離する",
+          "explain": "ConfigMapには機密情報ではない設定を格納でき、Podから利用できます。参照するワークロードと同じnamespaceにオブジェクトを置きます。"
+        },
+        {
+          "label": "公開されているモード値をSecretに保存し、便宜上その内容をチケットに転記する。",
+          "verdict": "avoid",
+          "outcome": "誤ったデータ分類によって取り扱いリスクが高まる",
+          "explain": "公開された機能設定は機密情報ではないため、ConfigMapが適しています。Secretの値をチケットの記録に露出させてはいけません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **Pod IPを永続的なエンドポイントとして使う。** 変化するレプリカにはServiceの名前解決を使います。
 - **ReadyなPodはすべてのServiceに自動的に選択されると思い込む。** ラベルとselectorを照合します。
 - **パスワードをConfigMapに入れる。** Secretを使い、アクセスとストレージを保護します。
 - **ConfigMapを更新すれば、実行中のプロセスの環境変数も更新されると期待する。** 再起動するか、サポートされている再読み込み方法を計画します。
 - **データを保存するという理由だけでStatefulSetを選ぶ。** 安定したIDとストレージとの関連付けが必要か確認します。
 - **Quotaによる拒否とノード容量不足を混同する。** エラーとイベントの内容を正確に確認します。
+:::
 
-## 試験のポイント
+:::predict ダッシュボードのDeploymentにはReadyなPodが2つありますが、ラベル整理後、ServiceのEndpointSliceにアドレスがありません。チームは機密情報ではないレポートモード設定も必要としています。この2つの問題について、どのオブジェクトを確認または使用すべきですか。
+バックエンドが選択されない問題を解決するには、ServiceのselectorとDeployment配下のPodのラベルを比較し、EndpointSliceを確認します。機密情報ではないレポートモードはConfigMapに保存し、Podテンプレートから正しいキーを参照します。Ready状態はPodの健全性条件を示しますが、ServiceがPodを選択している証拠にはなりません。Secretは機密値向けであり、公開してよい機能設定に使っても利点はありません。
+:::
 
+:::exam-lens 試験のポイント
 - ライフサイクルの動作に基づいて、一般的なワークロードリソースを選択する。
 - ServiceのselectorとポートがクライアントをPodにどう接続するか説明する。
 - ConfigMapとSecretを区別し、namespaceの要件を特定する。
 - リソースのrequestsとlimitsを、配置および実行時の動作に関連付ける。
+:::
 
 ## まとめ
 

@@ -31,9 +31,9 @@ sources:
   - fully qualified domain name
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional online retailer has split its checkout application into a Deployment and a database StatefulSet. During a routine rollout, the checkout Pods receive new addresses and one application replica continues trying an address copied from an old incident ticket. The platform operator needs a stable in-cluster destination and a way to confirm that traffic reaches only ready application replicas.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,26 @@ Here `cluster.local` is a common cluster domain example, not a universal constan
 | ExternalName | DNS alias to an external name | Referencing an external DNS name through a Service name | No proxying or Pod endpoint selection |
 | Headless Service | DNS returns endpoint addresses without a virtual IP | Clients that need direct endpoint discovery | Client handles endpoint selection and connection behavior |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Saving a Pod IP in application configuration.** Use a Service name so Pod replacement does not require client reconfiguration.
 - **Assuming the Service selector is correct because the object exists.** Compare selector keys and values with live Pod labels.
 - **Confusing `port` with `targetPort`.** Trace the client-facing port to the actual process listener.
 - **Treating a successful DNS lookup as proof of connectivity.** Check endpoints, policy, routing, listener state, and the application response.
 - **Hard-coding the cluster DNS suffix.** Confirm the cluster domain or use a shorter in-cluster name where appropriate.
 - **Using `ExternalName` as if it were a proxy.** It supplies DNS indirection only.
+:::
 
-## Exam focus
+:::predict Checkout resolves the Service name successfully, but requests fail after a rollout. EndpointSlices list two ready addresses, and the Service exposes port 80 with targetPort 8080. What evidence should be checked next to separate a listener or policy problem from DNS failure?
+Test a connection to the Service from an approved diagnostic Pod and verify that the selected containers listen on 8080. Then inspect network policy and application logs. Successful name resolution and populated EndpointSlices rule out a missing DNS record and empty selector result, but they do not prove that traffic is permitted or that the process accepts connections.
+:::
 
+:::exam-lens Exam focus
 - Select a Service type based on whether clients are internal or need external exposure.
 - Explain how label selectors connect a Service to changing Pod replicas.
 - Distinguish the Service port, target port, and node port.
 - Use DNS names and EndpointSlices as evidence when diagnosing service discovery.
 - Recognize that DNS discovery and network authorization are separate concerns.
+:::
 
 ## Summary
 

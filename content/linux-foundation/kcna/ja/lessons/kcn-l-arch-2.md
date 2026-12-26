@@ -1,14 +1,41 @@
 ---
 id: kcn-l-arch-2
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-2
 lang: ja
 title: クラウドネイティブのシステム設計原則
 summary: Kubernetes ベースのサービスに、宣言的管理、疎結合、レジリエンス、自動化、可観測性、セキュリティを適用します。
+origin: ai-draft
+sources:
+- url: https://www.cncf.io/about/who-we-are/
+  title: Who We Are | CNCF
+  expect:
+  - The Cloud Native Computing Foundation (CNCF) hosts critical components
+  - Cloud Native Landscape
+  - open source projects
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+  title: What is Kubernetes?
+  expect:
+  - declarative configuration
+  - facilitate both declarative configuration and automation
+  - large, rapidly growing ecosystem
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療ネットワークでは、手作業で管理していた複数の仮想マシンを、コンテナ化されたサービスに置き換えようとしています。チームは Kubernetes に慣れているため採用を希望していますが、設計レビューでサービス間の強い結合、手動のフェイルオーバー手順、運用担当者のメモにしか保存されていない設定が見つかりました。プラットフォームリードは、ツールを選ぶ前に、設計がどのクラウドネイティブ原則を満たすべきか説明するようチームに求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -106,22 +133,27 @@ kubectl describe deployment appointments-api -n scheduling
 
 次にチームは、本番環境以外で制御された障害演習を行います。API Pod を 1 つ削除し、別のインスタンスがリクエストを処理するか、アラートがイベントを正確に報告するか、レイテンシがサービス目標内に収まるかを確認します。API Pod の置き換えではデータベースの状態は復元されないため、データベースの復旧も別途テストします。こうしたテストにより、「プラットフォームにはレジリエンスがある」といった曖昧な主張を、文書化された障害の前提に基づく証拠に置き換えられます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - クラウドネイティブをパブリッククラウドと同義だと考えること。ホスティング場所より、アーキテクチャと運用モデルが重要です。
 - Kubernetes がアプリケーションの可用性を保証すると考えること。コントローラーはワークロードを再作成できますが、復旧を左右するのは容量、トポロジー、依存関係、状態です。
 - すべてのアプリケーションをマイクロサービスに分割すること。ネットワーク境界を増やすと、レイテンシや部分的な障害も増えるため、独立した所有権やスケーリングの必要性による正当化が必要です。
 - マニフェストの適用が成功したことを、リリースが正常である証拠とみなすこと。API がオブジェクトを受け付けた後に、ロールアウト状態とサービスの動作を確認してください。
 - 失敗したリクエストを無期限にすべてリトライすること。障害中のリトライは負荷を増やすことがあります。上限を設けた意図的なポリシーを適用してください。
 - バージョン管理されたマニフェストに認証情報を含めること。管理されたシークレット配布方式を使用し、シークレット値へのアクセスを制限してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 宣言的な設定と調整が、望ましい状態にどのように関係するか説明する。
 - Kubernetes はオーケストレーションの仕組みを提供するが、アプリケーションの信頼性は保証しないと理解する。
 - 疎結合なコンポーネントと、内部実装の詳細に依存する設計を比較する。
 - 自動化、可観測性、セキュリティをクラウドネイティブ運用と関連付ける。
 - レプリカだけでは可用性や復旧可能性の証明にならない理由を特定する。
+:::
+
+:::predict 14:20にレポート生成のdeploymentは成功しましたが、1つのreplicaがqueueに接続できず、他のreplicaはジョブを処理しています。manifestにはreplicasが3つとhealth checkが宣言され、queue endpointに変更はありません。チームはまずどの設計特性を調査すべきですか？
+
+queueとの統合境界における疎結合とレジリエンスを調査します。各replicaのservice設定、readinessの動作、retry policyを確認してください。宣言的なrolloutの成功が示すのは望ましい状態が適用されたことです。すべての依存先経路が機能する証明ではありません。
+:::
 
 ## まとめ
 

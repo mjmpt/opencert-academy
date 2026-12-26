@@ -1,14 +1,40 @@
 ---
 id: kcn-l-arch-2b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-2
 lang: zh-hans
 title: 评估云原生生态系统
 summary: 运用项目角色、CNCF 成熟度信号、接口、治理和运维证据，评估云原生组件。
+origin: ai-draft
+sources:
+- url: https://www.cncf.io/projects/
+  title: Graduated and Incubating Projects | CNCF
+  expect:
+  - Graduated Projects considered stable, widely adopted, and production ready
+  - Incubating Projects used successfully in production
+  checked: '2026-12-12'
+- url: https://www.cncf.io/all-cncf/
+  title: CNCF Cloud Native Landscape
+  expect:
+  - The cloud native landscape organizes all cloud native open source projects
+  - categories
+  - overview of the ecosystem
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一所公立大学使用 Kubernetes 承载研究服务，并计划统一其日志、网络和部署工具。采购提案列出了多个 CNCF 项目，并因它们出现在 Cloud Native Landscape 中而将其标记为“生产就绪”。架构小组需要一种选择方法，能够区分目录条目、项目的成熟度状态，以及项目符合大学运维要求的证据。
+:::
 
 ## 需要了解的内容
 
@@ -60,22 +86,73 @@ CNCF 项目页面介绍项目阶段，并链接到项目详情。选择团队应
 
 架构决策记录包含工作负载需求、收集到的证据、选定的方案、已知限制、评审日期和退出计划。如果项目处于较早的成熟度阶段，记录中会指定负责人和评审触发条件，例如必须具备的发布能力或安全流程。如果项目已达到 Graduated 阶段，记录中仍应包含本地测试结果。成熟度标签可为决策提供参考，但不能取代决策本身。
 
-## 常见误区
-
+:::warning 常见误区
 - 将项目出现在 Cloud Native Landscape 中视为认可。应将其用于发现项目，然后根据本地需求评估工具。
 - 将 CNCF 项目阶段等同于商业支持承诺。应单独核实实际发行版或供应商协议。
 - 假设开源就意味着可以互操作。应验证具体的 API、身份流程、数据格式和版本组合。
 - 仅凭受欢迎程度作出选择。应检查维护情况、安全响应、运维负担和升级行为。
 - 记录成熟度状态却不记录日期。项目状态和发布信息可能发生变化，因此应保存带日期的证据。
 - 跳过退出计划。如果团队无法迁移数据、替换接口或应对维护被放弃的情况，组件就会成为风险。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分用于发现生态系统项目的工具和项目推荐。
 - 了解 CNCF 的 Sandbox、Incubating 和 Graduated 是有局限的成熟度阶段。
 - 说明为什么开源状态本身不能证明互操作性或获得支持。
 - 识别评估组件是否符合运维需求所需的证据。
 - 说明项目治理、维护、安全处理和升级规划如何影响架构决策。
+:::
+
+:::predict 在变更评审中，一个拟议的可观测性组件出现在 CNCF landscape 中，并支持许多集成，但最新发布说明没有声明兼容当前集群版本。哪些证据应决定是否将它纳入生产设计？
+
+要求提供项目特定的兼容性和维护证据，并针对组织的集群与运维要求进行测试。Landscape 收录和集成数量有助于发现项目，但不能证明兼容性或支持承诺。
+:::
+
+```oca-lab
+{
+  "id": "kcna-arch2b-project-fit",
+  "title": "评估组件是否适用于生产环境",
+  "type": "branch",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "团队需要一个适用于受支持集群版本的 metrics 组件。它在 landscape 中有列出且项目仍活跃，但项目页面没有说明是否兼容该版本。采购和平台工程团队下一步应做什么？",
+      "choices": [
+        {
+          "label": "审查项目发布和维护证据，必要时通过文档指定的渠道询问，并开展受控的兼容性评估。",
+          "verdict": "best",
+          "outcome": "决策依据来自项目和环境证据。",
+          "explain": "有界的评估可检验尚未确认的兼容性声明；发布和维护记录则有助于判断生命周期风险。",
+          "next": "decision"
+        },
+        {
+          "label": "批准采用，因为列入 landscape 就代表已为所有列出的环境做好生产准备。",
+          "verdict": "avoid",
+          "outcome": "针对具体版本的风险仍未解决。",
+          "explain": "Landscape 有助于了解生态系统，但不会认证本地兼容性，也不代表满足团队的支持标准。"
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "评估确认组件能在当前集群运行，但项目没有记录升级处理承诺，而该服务有严格的响应要求。评审中应记录哪些决策证据？",
+      "choices": [
+        {
+          "label": "批准前记录已测试版本、运维负责人、支持缺口、升级计划，以及替代方案或退出条件。",
+          "verdict": "best",
+          "outcome": "团队可在支持限制明确且受管理的情况下作出决定。",
+          "explain": "本地测试成功很重要，但不会产生响应保证；明确负责人和退出标准可让剩余风险得到实际管理。"
+        },
+        {
+          "label": "将安装成功视为项目会提供事件响应的证明。",
+          "verdict": "avoid",
+          "outcome": "支持要求仍未满足。",
+          "explain": "安装测试证明组件在测试环境中的技术行为，不代表合同规定的响应义务。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

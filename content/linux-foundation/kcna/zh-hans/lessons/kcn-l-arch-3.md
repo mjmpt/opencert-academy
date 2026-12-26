@@ -1,14 +1,41 @@
 ---
 id: kcn-l-arch-3
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-3
 lang: zh-hans
 title: Kubernetes 社区与贡献途径
 summary: 找到合适的社区渠道，提供有用的证据，并区分上游协作与本地运维责任。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/community/
+  title: Kubernetes Community
+  expect:
+  - Join the Kubernetes community
+  - Develop and Contribute
+  - Contribution Guidelines
+  checked: '2026-12-12'
+- url: https://kubernetes.io/community/code-of-conduct/
+  title: Kubernetes Code of Conduct
+  expect:
+  - Kubernetes Code of Conduct
+  - respect all people who participate or contribute
+  - open and welcoming community
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一个地区医院集团运行着 Kubernetes 发行版，并依赖多个上游项目。升级期间，团队发现一项行为变化影响了其依赖的某个控制器。平台负责人需要确定合适的社区渠道，提交可复现的问题报告，并决定组织应贡献修复方案还是采用变通办法。
+:::
 
 ## 需要了解的内容
 
@@ -66,22 +93,27 @@ Kubernetes 使用特别兴趣小组，通常称为 SIG，围绕项目领域组�
 
 这一流程保留了两份记录。公开项目问题记录通用缺陷和拟议修复方案。组织的事故记录则记录本地影响、决策、批准和恢复情况。公开协作不能替代内部变更控制，内部事故管理也无法提供维护者复现缺陷所需的证据。
 
-## 常见误区
-
+:::warning 常见误区
 - 提交“控制器坏了”这样含糊的报告。应包含版本、最简复现步骤，以及实际行为与预期行为。
 - 公开提交漏洞问题。遵循项目的安全政策，先私下向响应人员提供详情。
 - 把 SIG 或工作组当作保证提供支持的服务台。组织需要响应承诺时，应使用有合同约定的服务提供方。
 - 假设 CNCF 项目采用相同的治理模式。请阅读具体项目的当前文档。
 - 未经审查就发送生产日志。移除凭据、令牌、个人数据和无关客户详情。
 - 生产故障发生时，等待上游补丁后再缓解。跟踪公开修复的同时，采用经批准的本地变通办法。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据工作类型识别社区渠道：缺陷、问题咨询、安全报告或跨项目设计。
 - 说明 SIG 和工作组如何协调 Kubernetes 社区工作。
 - 认识到贡献除了代码，还包括测试、文档、问题分类和审查。
 - 区分开源协作与供应商的合同支持承诺。
 - 区分上游项目治理与运营方的本地生产责任。
+:::
+
+:::predict 贡献者发现 Kubernetes 文档中的命令，其当前输出与文档示例不同。复现只使用一次性本地集群，不含客户信息。应选择什么贡献渠道，并准备哪些证据？
+
+按照仓库当前贡献说明，在文档所属仓库提交修正或问题报告。提供 Kubernetes 版本、最简复现步骤、实际输出和预期输出，并确保内容不含私密环境数据。
+:::
 
 ## 总结
 

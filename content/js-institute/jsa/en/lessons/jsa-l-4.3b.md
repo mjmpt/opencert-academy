@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A report generator must process a large log in chunks, yielding one summary paragraph at a time as the reader requests more. An eager array version computes every paragraph before display, wasting work when the reader stops early. A generator version yields lazily, and a driver script passes values back into the paused generator through next arguments. The ticket asks for yield mechanics, two way communication, and early termination handling for lazy sequences.
+:::
 
 ## What you need to know
 
@@ -62,8 +62,6 @@ A report generator must process a large log in chunks, yielding one summary para
 
 Trace a generator by numbering each yield in the source and writing a step table with columns for the driver call, the yielded value, the value sent back in, and the next suspension point reached. Filling the table for the lines example reveals that the reply sent on one call is consumed at the previous yield, a timing detail that surprises first readers. A second exercise wraps the loop body in try and finally blocks, then calls return mid sequence and observes the finally log line during completion. That observation connects early termination to cleanup handling. Finishing with a for of loop over a fresh generator confirms that ordinary consumers ignore the completion return value while still stopping correctly at done.
 
-Test from the caller perspective rather than from the definition perspective. A function may look correct where it is declared yet fail when a caller extracts it, passes it as a callback, or invokes it with a different receiver. Run the same code through a second call path whenever a lesson involves context, inheritance, or asynchronous completion, because those topics are defined by how invocation happens rather than by how text is written.
-
 ## How it works in practice
 
 The generator yields each word, receives a reply through the next argument at the suspension point, logs the reply, and finally returns its completion value.
@@ -87,20 +85,88 @@ The first next call runs the body to the first yield and returns one without log
 
 A generator is easy to misread because calling it does not run the body. When a result looks wrong, add one probe at a time: confirm the first `next()` call, confirm the value each `yield` produces, and confirm what `return` puts in the final `done` result. That order separates three different faults that look alike from the outside. It also shows why a generator that yields nothing is still a valid sequence, and why consuming it twice is not the same as replaying a stored array.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The driver calls next with `reply-one` before the generator reaches its first `yield`, and the reply is never logged. The argument to `next` becomes the result of the currently suspended `yield`; before the first suspension there is no yield expression to receive it. Trace each call: first `next()` runs to the first yield, a later call supplies the reply, and the final result carries the generator's return value with `done: true`. If the consumer stops early, use the iterator's return path and any `finally` cleanup deliberately. Test the exact call sequence rather than treating a generator like an eager array.
+
+:::predict The driver passes `reply-one` to the first `next()` call, but the generator does not log it. Where does a `next` argument go?
+A `next` argument becomes the value of the currently suspended `yield`; the first call starts execution before any yield is suspended, so its argument is ignored. Call once to reach the yield, then send the reply and inspect the final `done` result.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-4.3b-branch",
+  "type": "branch",
+  "title": "Trace generator send and completion",
+  "prompt": "Follow `next` arguments only after a yield has suspended.",
+  "trademark": "Illustrative JavaScript exercise based on the ECMAScript language specification. OpenCert Academy is independent of JavaScript standards bodies.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A generator first yields `one`. The driver calls next with `reply-one` as its first call and nothing logs. Why?",
+      "choices": [
+        {
+          "label": "The generator discarded all console output because it is lazy.",
+          "verdict": "avoid",
+          "outcome": "Lazy start explains the first step, but not the later reply rule.",
+          "explain": "Trace each call and suspension point."
+        },
+        {
+          "label": "The first `next` starts execution and reaches the yield; its argument has no suspended yield to become a result for.",
+          "verdict": "best",
+          "outcome": "The trace matches the generator's initial execution state.",
+          "explain": "A later `next` argument becomes the value of the suspended yield.",
+          "next": "second"
+        },
+        {
+          "label": "The argument is automatically returned as the generator's final value.",
+          "verdict": "avoid",
+          "outcome": "A next argument is delivered to a suspended yield, not the return statement.",
+          "explain": "Inspect `done` and `value` for each result."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After the first call yields `one`, the driver sends `reply-one`, and the generator later returns `finished`. What should be observed?",
+      "choices": [
+        {
+          "label": "The reply replaces the word that was already yielded.",
+          "verdict": "avoid",
+          "outcome": "The prior result was returned before the next argument was supplied.",
+          "explain": "The argument becomes the suspended yield expression's result."
+        },
+        {
+          "label": "The return value appears as an ordinary yielded word with done false.",
+          "verdict": "avoid",
+          "outcome": "A generator return completes iteration with done true.",
+          "explain": "Distinguish yield results from the terminal return result."
+        },
+        {
+          "label": "The generator logs the reply, yields the next word, then completes with value `finished` and `done: true`.",
+          "verdict": "best",
+          "outcome": "The sequence follows the suspension and return points.",
+          "explain": "A subsequent next call returns done true with undefined value."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Expecting the generator body to run at creation.** Calling a generator function only constructs the object, so work waits for the first next call.
 - **Treating yield like return.** Yield suspends with state retained and permits resumption, while return completes the generator.
 - **Sending values on the first next call expecting effect.** The first next argument has no suspended yield to receive it and is effectively unused.
 - **Ignoring finally cleanup on early stops.** Return driven completion runs finally blocks, which hold release logic for lazy resources.
 - **Reading the completion value as another sequence item.** The return value arrives with done true and for of consumers skip it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace next calls through yield points including values sent back into suspension points.
 - State lazy start behaviour when a generator object is created.
 - Finish a generator early with return and predict finally block execution.
 - Separate yielded values from the final completion return value.
+:::
 
 ## Summary
 

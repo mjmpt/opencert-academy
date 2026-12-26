@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company deploys a new inventory API during a scheduled release. The Deployment reports available replicas below its target, and one Pod repeatedly restarts while another remains Pending. The on-call operator needs to distinguish scheduling, startup, health-check, and application failures using evidence from the API before changing resource limits or restarting the whole namespace.
+:::
 
 ## What you need to know
 
@@ -131,22 +131,72 @@ After an approved narrow fix, observe the new ReplicaSet and Pod conditions. Con
 | Readiness condition | Whether Kubernetes currently considers the Pod ready | Whether every user request succeeds |
 | Restart count | Repeated container starts occurred | Whether a probe, application exit, or node event caused them |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating `Running` as proof that a Pod can serve requests. Check readiness and the Service backend state separately.
 - Responding to `CrashLoopBackOff` by deleting the Pod before capturing previous logs and termination details.
 - Increasing memory or CPU limits without checking requests, usage, exit reason, or node capacity.
 - Removing a failing health probe to make a rollout appear green. Determine what the probe tests and why it fails.
 - Assuming events persist indefinitely. Capture relevant output during the incident and use centralized history for longer retention.
 - Copying Secret values or complete sensitive logs into chat and tickets. Redact credentials and retain only the evidence needed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Pod phase from container state and readiness.
 - Use controller status, Pod details, events, and current or previous logs in a deliberate order.
 - Explain how startup, liveness, and readiness probes affect a workload.
 - Recognize scheduling, image, mount, configuration, and process failures as different stages.
 - Select a narrow corrective action that matches evidence instead of making a broad cluster change.
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-3-init-config-triage",
+  "type": "branch",
+  "title": "Trace an init container failure",
+  "start": "stage",
+  "nodes": {
+    "stage": {
+      "prompt": "The new Pod is `Init:CrashLoopBackOff`. Its init container exits 1 and logs say `/etc/task/input.yaml` is missing. The application container has not started. What do you inspect first?",
+      "choices": [
+        {
+          "label": "Compare the init container's expected path with its declared volume mounts and configuration source",
+          "verdict": "best",
+          "next": "source",
+          "outcome": "The operator can identify whether the file source is absent or mounted at a different path.",
+          "explain": "The init container log and Pod phase localize the failure before application startup."
+        },
+        {
+          "label": "Increase the application container readiness probe delay",
+          "verdict": "avoid",
+          "outcome": "The init container still exits before the application starts.",
+          "explain": "A readiness probe cannot repair a missing init input, and the application container has not begun running."
+        }
+      ]
+    },
+    "source": {
+      "prompt": "The manifest mounts ConfigMap `task-settings` at `/etc/task/config`, but the init command expects `/etc/task/input.yaml`; the ConfigMap has key `settings.yaml`. What is the smallest evidence-based fix?",
+      "choices": [
+        {
+          "label": "Delete the Pod repeatedly until it starts with the existing configuration",
+          "verdict": "avoid",
+          "outcome": "The replacement Pod receives the same inconsistent configuration and repeats the failure.",
+          "explain": "A retry does not change the declared key or expected path."
+        },
+        {
+          "label": "Align the command or item path with the existing key and mount, then observe the new Pod events",
+          "verdict": "best",
+          "outcome": "The declared source and the init process agree, allowing the next startup stage to be evaluated.",
+          "explain": "The file path mismatch is directly established by the manifest and ConfigMap contents."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A release Pod remains in `Init:CrashLoopBackOff`. Events show the application container has not started, the init container exits with status 1, and its logs report that a required configuration file is absent. A separate readiness probe failure appears in an older ReplicaSet. Which evidence should drive the first investigation in this release?
+Inspect the current Pod’s init container command, mounted configuration source, and init container logs. The current state identifies initialization as the blocker. The older ReplicaSet probe event is a competing but stale explanation, and changing the application readiness probe cannot supply the missing file.
+:::
 
 ## Summary
 

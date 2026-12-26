@@ -1,14 +1,43 @@
 ---
 id: jsa-l-1.1
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-1.1
 lang: es
-title: "Crear, leer, actualizar y eliminar propiedades de objetos"
-summary: "Cree y cambie propiedades de objetos planos, elija correctamente la notación con punto o con corchetes y elimine propiedades con delete."
+title: Crear, leer, actualizar y eliminar propiedades de objetos
+summary: Cree y cambie propiedades de objetos planos, elija correctamente la notación con punto o con corchetes y elimine propiedades con delete.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+  title: Object (MDN)
+  checked: 2026-12-09
+  expect:
+  - Object
+  - properties
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/in
+  title: in operator (MDN)
+  checked: 2026-12-09
+  expect:
+  - in operator
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/delete
+  title: delete operator (MDN)
+  checked: 2026-12-09
+  expect:
+  - delete operator
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un script de tienda construye un objeto de carrito desde campos de formulario. Dos campos tienen nombres fijos, como quantity y coupon, mientras que un nombre llega desde una clave de configuración del servidor, como `promo-2026` o `tax rate`. La primera versión usa solo puntos y no se analiza para los nombres dinámicos. Una versión posterior lee coupon ausente e imprime undefined como si el cupón existiera vacío. El ticket pide un fragmento corregido que cree, lea, actualice y elimine propiedades con criterio, y que indique cuándo hacen falta los corchetes.
+:::
 
 ## Lo que necesita saber
 
@@ -57,20 +86,48 @@ console.log("coupon" in cart, Object.keys(cart));
 
 La actualización sustituye 2 por 3 en el mismo objeto, mientras que los corchetes crean la propiedad promo-2026 con guion que el punto no podía expresar. Leer cart.discount da undefined porque no existe propiedad discount propia ni heredada, distinto de un discount asignado a undefined. Tras delete cart.coupon, in informa false para coupon y Object.keys muestra solo quantity y el campo dinámico. Una persona revisora separa así tres afirmaciones: cambió el valor, se creó la clave, se eliminó coupon. Las opciones del examen las difuminan al tratar asignar undefined como eliminar, así que decir si la clave sigue presente es el hábito decisivo.
 
-## Errores comunes
 
+### Diagnóstico práctico: un cupón vacío sigue siendo una propiedad presente
+
+Un informe de compra muestra undefined en el campo del cupón. El objeto de origen indica que el cupón se inicializó deliberadamente con undefined mientras se preparaba el carrito. El script de soporte interpreta esa lectura como prueba de que la clave no existe y omite una línea de auditoría requerida. Son estados distintos: una propiedad ausente y una propiedad propia cuyo valor es undefined producen la misma lectura, pero las pruebas de pertenencia y la enumeración los distinguen.
+
+El ejemplo aislado usa el campo fijo quantity y una clave promocional calculada. Comprueba el cupón antes y después de delete, y luego muestra las claves propias restantes. La primera comprobación es verdadera aunque el valor sea undefined. Después de eliminar la propiedad, es falsa y la clave desaparece de Object.keys. La decisión del código debe ser explícita: use Object.hasOwn cuando el informe pregunte si el propio carrito proporcionó un campo; compare el valor cuando la pregunta trate sobre el contenido almacenado. Se necesita la notación de corchetes para promo-2026 porque la clave contiene un guion y está guardada en una variable.
+
+Para corregirlo, actualice los nombres fijos habituales con notación de punto y los nombres que llegan como datos con corchetes. Añada una prueba de regresión para valores ausentes, falsos, indefinidos y presentes, de modo que la veracidad no los reduzca a un único resultado. Si la propiedad se hereda de un prototipo, compruebe que sea propia cuando se exigen datos suministrados por el usuario. Así, el comportamiento del carrito y el informe de auditoría permanecen alineados.
+
+```js
+const cart = { quantity: 2, coupon: undefined };
+const field = "promo-2026";
+cart[field] = "EXTRA5";
+cart.quantity = 3;
+console.log(Object.hasOwn(cart, "coupon"), cart.coupon);
+delete cart.coupon;
+console.log("coupon" in cart, Object.keys(cart).join(","));
+```
+
+```text
+true undefined
+false quantity,promo-2026
+```
+
+:::predict Evidencia: leer cart.coupon devuelve undefined, pero Object.hasOwn(cart, "coupon") devuelve true. ¿Qué debe distinguir el informe?
+La clave está presente y su valor es undefined. Use una prueba de pertenencia para distinguirla de una ausencia, y use delete solo cuando deba eliminarse la clave.
+:::
+
+:::warning Errores comunes
 - **Usar el punto para claves dinámicas.** Una variable tras un punto es un nombre literal, así que el campo calculado lee la propiedad equivocada en silencio.
 - **Tratar undefined como prueba de ausencia.** Una propiedad presente puede valer undefined; pertenencia y lectura responden preguntas distintas.
 - **Asignar undefined para eliminar.** La clave permanece y aparece al enumerar, lo que puede romper la salida posterior.
 - **Esperar que delete quite heredadas.** Actúa solo sobre propias; los valores del prototype pueden reaparecer en la búsqueda.
 - **Leer mal escrito un campo fijo.** El resultado es undefined, no un error, y esa salida silenciosa es un fallo frecuente.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Prediga el valor leído con punto y con corchetes cuando la clave viene de una variable.
 - Distinga una propiedad en undefined de una eliminada con delete mediante pertenencia y enumeración.
 - Decida si los corchetes son necesarios con guiones, espacios o valores en ejecución.
 - Indique qué devuelve delete y qué no puede eliminar de la cadena de prototype.
+:::
 
 ## Resumen
 

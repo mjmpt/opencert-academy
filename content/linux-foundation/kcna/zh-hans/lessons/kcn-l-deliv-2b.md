@@ -1,14 +1,41 @@
 ---
 id: kcn-l-deliv-2b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-2
 lang: zh-hans
 title: 排查 Kubernetes Service 连通性
 summary: 在原始客户端上下文中调试 Service 选择、端点、端口映射、DNS 和策略。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  title: Debugging Services
+  expect:
+  - kubectl get endpoints
+  - selector
+  - nslookup
+  checked: 2026-12-12
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Services
+  expect:
+  - EndpointSlices
+  - targetPort
+  - clusterIP
+  checked: 2026-12-12
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 物流团队部署了一个新的库存 API，并确认每个 Pod 都是 Ready 状态。来自另一个命名空间的请求仍然超时，而直接向 Pod IP 发送请求可以成功。平台工程师必须先确定故障出在 Service 选择、端口映射、DNS 还是网络策略，然后再考虑更改应用代码。
+:::
 
 ## 需要了解的内容
 
@@ -77,21 +104,25 @@ kubectl exec -n shipping deploy/shipping-worker -- wget -S -O- http://inventory-
 
 如果 Service 有意指向外部地址，或没有选择器，其调试方式会不同于基于选择器的情况。应检查单独管理的端点，并与负责团队核实其地址和端口。不要仅仅为了让 endpoints 命令显示内容而添加选择器。对象设计应与后端由集群管理还是位于外部相匹配。
 
-## 常见问题
-
+:::warning 常见问题
 - 检查 DNS 后就停止排查。名称解析不会测试端点连通性或应用健康状况。
 - 只将 Service 选择器与 Deployment 标签比较。应验证 Service 实际选中的 Pod 标签。
 - 混淆 `port` 和 `targetPort`。沿着客户端端口追踪到容器监听器。
 - 假设 Running 状态的 Pod 都符合成为端点的条件。应检查就绪状态和端点数据。
 - 故障来自另一个命名空间中的 Pod，却从管理员工作站进行测试。应在原始网络上下文中复现。
 - 尚未检查选择器和策略匹配情况，就开放大范围网络访问。应先确定被拒绝的路径。
+:::
 
-## 考试重点
+:::predict 库存 API 的 Pods 均为 Ready，直接访问 Pod IP 也成功。Service 的 DNS 解析正常，但清理标签后 EndpointSlice 中没有地址。应先检查什么？DNS 查询成功能证明什么？
+先比较 Service selector 与各 Pod 的标签，并检查 EndpointSlice 控制器所看到的匹配和就绪状态。DNS 成功只说明该客户端上下文中的 Service 名称可以解析，不能证明 Service 已选中后端，也不能证明请求能够到达应用。Pod IP 直连成功说明被测后端能接受该请求路径，但不证明 Service 路由正常。修复标签或选择器后，再检查 EndpointSlice 是否出现预期地址，并验证 Service 地址请求。
+:::
 
+:::exam-lens 考试重点
 - 跟踪请求经过 DNS、Service 选择、目标端口和后端 Pod 的路径。
 - 识别导致端点集合为空或不完整的选择器和就绪状态问题。
 - 区分 Service 暴露类型，并理解 ClusterIP 仅供内部访问。
 - 使用客户端上下文测试，将名称解析问题与连通性问题区分开来。
+:::
 
 ## 总结
 

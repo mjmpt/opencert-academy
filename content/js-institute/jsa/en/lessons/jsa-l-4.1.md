@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A formatting function accepts a prefix, a suffix, and a variable list of values to join. Optional arguments arrive as undefined from some callers, and a first implementation treats missing values as the literal text undefined. A second function must forward its received arguments to a logger that accepts any count. An array of values then needs to become separate call arguments without writing a loop. The ticket asks for defaults, rest collection, and spread expansion with precise argument rules.
+:::
 
 ## What you need to know
 
@@ -62,8 +62,6 @@ A formatting function accepts a prefix, a suffix, and a variable list of values 
 
 Build a parameter contract table for one function by calling it with no arguments, with explicit undefined, with null, with extra trailing values, and with spread from an array. Record the parameter values inside the body for each call. The table separates default triggering from rest collection in visible rows. A second exercise uses a default that references an earlier parameter, such as a width default derived from a supplied base value, and then attempts the reverse reference order to observe the error. That contrast teaches parameter initialisation order as a runtime rule rather than a style preference, and it prepares learners for scenario questions that hide invalid references inside plausible signatures.
 
-Work in a fixed order on each exercise: write the smallest runnable example first, predict the output before running it, then change one detail at a time. JavaScript answers often turn on one distinction at a time, such as own property versus inherited property, or a method call versus a extracted function reference. Isolating that distinction in a tiny script prevents a large example from hiding the exact rule the exam is testing, and it gives you a repeatable check you can rerun after every edit.
-
 ## How it works in practice
 
 The prefix default triggers for undefined and for a missing argument, rest collects the values, and spread supplies call arguments from an array.
@@ -82,20 +80,88 @@ Passing undefined for prefix triggers the default, so the first line prints item
 
 One more check is worth doing in review. Call the function once with no arguments, once with the intended values, and once with extra values, and write down what each parameter holds in each case. Defaults apply only when the argument is `undefined`, rest collects whatever remains, and spread expands a list into separate positions. Those three results describe the whole contract of the function. If a caller can pass fewer or more values than the signature expects, the test above shows the behaviour before a user finds it.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A caller passes `null` as the prefix and receives `null:a,b`, while a caller that passes `undefined` receives `item:a,b`. The function's default applies only to a missing argument or `undefined`; `null` is an explicit value. Check the call sites and decide whether null is valid data or should also trigger a fallback. If both null and undefined mean “use the default,” normalize with a nullish check in the function body. Preserve rest order and verify spread expansion with a short array so argument positions are visible.
+
+:::predict One caller passes `undefined` and gets `item:a,b`; another passes `null` and gets `null:a,b`. What parameter rule explains the difference?
+A default parameter applies to missing or `undefined` arguments, not `null`. Decide whether null is valid; if it also means absent, normalize with `??` in the function body. Keep rest collection and spread order explicit in tests.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-4.1-branch",
+  "type": "branch",
+  "title": "Predict defaults and spread arguments",
+  "prompt": "Use the actual call results to distinguish null from undefined.",
+  "trademark": "Illustrative JavaScript exercise based on the ECMAScript language specification. OpenCert Academy is independent of JavaScript standards bodies.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "`joinValues(undefined, ...parts)` prints `item:a,b`. Why does the default run?",
+      "choices": [
+        {
+          "label": "The first argument is undefined, so the prefix default applies; spread supplies two rest values in order.",
+          "verdict": "best",
+          "outcome": "Both parameter rules match the observed output.",
+          "explain": "A missing argument would also trigger the default.",
+          "next": "second"
+        },
+        {
+          "label": "Spread converts undefined to null before the call.",
+          "verdict": "avoid",
+          "outcome": "Spread expands array elements and does not rewrite the first argument.",
+          "explain": "Read each argument position separately."
+        },
+        {
+          "label": "Rest values overwrite the prefix parameter.",
+          "verdict": "avoid",
+          "outcome": "Rest collects only arguments after the named prefix parameter.",
+          "explain": "Count positions in the call."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "If the call instead passes null as the first argument, what output follows?",
+      "choices": [
+        {
+          "label": "`item:a,b`, because any empty-like value triggers defaults.",
+          "verdict": "avoid",
+          "outcome": "Only undefined or a missing argument activates this default.",
+          "explain": "Null remains an explicit argument."
+        },
+        {
+          "label": "`item:null,a,b`, because null becomes the first rest value.",
+          "verdict": "avoid",
+          "outcome": "The first positional parameter is prefix, not part of rest.",
+          "explain": "Track the signature positions."
+        },
+        {
+          "label": "`null:a,b`, because null does not trigger a default parameter and the rest values remain in order.",
+          "verdict": "best",
+          "outcome": "The result matches the parameter contract.",
+          "explain": "If null should mean absent, normalize it explicitly with a nullish check."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Expecting defaults to trigger on null.** Defaults apply to undefined only, so null flows into the body as a supplied value.
 - **Placing a rest parameter before other parameters.** Rest syntax requires the last position and collects everything after earlier parameters.
 - **Referencing later parameters in defaults.** Parameter scope is temporal, so forward references throw errors.
 - **Confusing spread calls with rest collection.** Spread expands outgoing arguments, while rest collects incoming trailing arguments into an array.
 - **Treating literal spread as a deep copy.** Object and array spread copy references at nested levels only.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Predict default triggering for missing, undefined, and null arguments.
 - Collect variable trailing arguments with a final rest parameter.
 - Expand an array into call arguments with spread syntax.
 - Compose new arrays and objects with literal spread and stated override order.
+:::
 
 ## Summary
 

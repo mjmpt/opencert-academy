@@ -1,14 +1,41 @@
 ---
 id: kcn-l-orch-2
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
 lang: ja
 title: Kubernetesのアイデンティティとワークロードのセキュリティ
 summary: APIアイデンティティ、RBAC権限、Podのアドミッションポリシー、Secretの保護を分けて考えます。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/overview/
+  title: Kubernetes Security Overview
+  expect:
+  - Authentication
+  - Authorization
+  - Pod Security Standards
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: RBAC good practices
+  expect:
+  - least privilege
+  - RoleBindings
+  - ServiceAccounts
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域小売業者が、決済照合サービス用の新しいnamespaceを準備しています。デプロイチームは、ServiceAccountトークン、Secretsへの広範なアクセス権、そして現在のポリシーではイメージの初期化手順が失敗することを理由に、privileged Podを求めています。プラットフォーム運用者は、それぞれの要求をどのKubernetesセキュリティ制御が扱うのかを特定し、リリース時間枠の前に、範囲を絞って検証可能な変更を提案する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -111,22 +138,72 @@ kubectl auth can-i create pods -n payments --as=system:serviceaccount:payments:r
 | NetworkPolicy | 選択したネットワーク接続のうち、どれを許可するか | Podのトラフィック。プラグインの対応状況に依存 | ワーカーは必要なサービスだけに接続できるか |
 | Secretの保護 | 機密設定を取得できるのは誰か | Secret APIへのアクセスとストレージ保護 | アクセス、暗号化、露出経路が制御されているか |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **有効なトークンを権限とみなす。** 認証はアイデンティティを確立し、API操作を許可するかどうかはRBACが決めます。
 - **default ServiceAccountに権限を追加する。** 専用のアカウントを使い、無関係なワークロードがアプリケーションのアクセス権を継承しないようにしてください。
 - **namespaceを完全なセキュリティ境界だと思い込む。** クラスター範囲のbinding、ネットワーク制御、間接的なアクセス経路を確認してください。
 - **Pod Security Admissionをランタイム保護と混同する。** アドミッションはオブジェクトのリクエストを評価しますが、その後のあらゆる動作を検出するわけではありません。
 - **Base64エンコードを暗号化と呼ぶ。** Secretへのアクセスを保護し、必要に応じてストレージ暗号化を設定してください。
 - **原因が不明なエラーをprivilegedモードで回避する。** 必要なcapabilityやファイルシステム要件を特定し、必要な権限だけを付与してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リクエストの流れにおける認証、認可、アドミッション制御の違いを説明する。
 - Role、ClusterRole、それぞれのbindingでスコープがどう異なるか説明する。
 - ワークロードに専用ServiceAccountと最小限のRBACを設定すべき理由を理解する。
 - Pod Security Admissionのプロファイルとnamespaceラベルの目的を特定する。
 - Secretの取り扱いとネットワーク制御を、RBAC権限と区別する。
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-2-payment-identity-admission",
+  "type": "branch",
+  "title": "決済ワークロードのアイデンティティとアドミッションを分ける",
+  "start": "token",
+  "nodes": {
+    "token": {
+      "prompt": "決済プロセスが呼び出すのは外部エンドポイントだけです。Podにはトークンが自動マウントされており、Forbiddenを受けたチームはSecretの一覧表示権限を求めています。最初に行う限定的な修正は何ですか？",
+      "choices": [
+        {
+          "label": "default ServiceAccountをクラスター全体のSecret読み取りロールにバインドする",
+          "verdict": "avoid",
+          "outcome": "無関係なPodがSecretオブジェクトへの広範なアクセス権を継承する可能性があります。",
+          "explain": "Forbidden応答は、外部決済呼び出しにSecretアクセスが必要である証拠ではありません。"
+        },
+        {
+          "label": "このPodでServiceAccountトークンの自動マウントを無効にし、外部への呼び出しを確認する",
+          "verdict": "best",
+          "next": "admission",
+          "outcome": "未使用のAPI認証情報を取り除きながら、実際のアプリケーション経路を検証できます。",
+          "explain": "このワークロードはKubernetes APIを必要としません。Forbiddenは認可を示しますが、Secretへのアクセス権を付与すると不要な特権が増えます。"
+        }
+      ]
+    },
+    "admission": {
+      "prompt": "トークンのマウントを無効にした後も、新しいPod仕様がprivilegedモードを要求し、namespaceのenforcementに拒否されるため起動に失敗します。リリース担当者はどうすべきですか？",
+      "choices": [
+        {
+          "label": "初期化でprivilegeが要求される理由を調べ、可能なら承認済みの非privileged構成を使う",
+          "verdict": "best",
+          "outcome": "namespaceのenforcementを維持したまま、拒否されたPodフィールドに対処できます。",
+          "explain": "ここではadmission policyが障害要因です。RBACの変更では禁止されたPod仕様を受け入れ可能にできません。"
+        },
+        {
+          "label": "RoleBindingを変更してdeploymentチームに追加のverbを許可する",
+          "verdict": "avoid",
+          "outcome": "Pod仕様は引き続きadmissionで拒否されます。",
+          "explain": "オブジェクトを送信する認可と、そのオブジェクトに対するadmission検証は別の制御です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict 決済Podには有効なprojected ServiceAccount tokenが届いていますが、Secretを一覧表示するAPIリクエストはForbiddenになります。このPodは決済エンドポイントのためにKubernetes APIを使う必要がなく、namespaceには要求されたprivileged設定に対するPod Security Admissionのwarningがあります。認証、RBAC、admissionを混同せず、ワークロードの実際の要件に対処する直近のセキュリティ変更は何ですか？
+このワークロードでは`automountServiceAccountToken: false`を設定し、イメージ初期化の失敗を別途確認したうえで、不要なprivileged要求を取り除きます。有効なtokenでForbiddenになることは認可がないことを示しますが、このワークロードにAPI利用の目的はありません。無関係なadmissionまたは起動の問題を解決するためにSecretアクセス権を付与してはいけません。
+:::
 
 ## まとめ
 

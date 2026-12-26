@@ -1,14 +1,40 @@
 ---
 id: kcn-l-fund-2b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
 lang: zh-hans
 title: 安全地应用和管理资源
 summary: 清单支持审查和可重复的期望状态。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply
+  - kubectl diff
+  - desired state
+- url: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+  title: kubectl Quick Reference
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply
+  - kubectl get
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一位发布工程师收到一个 YAML 文件包，用于部署新的校园日程安排服务。之前的一次发布采用了手动编辑，导致线上对象与代码库中的内容不一致。此次变更窗口需要一份可检查的计划、一次了解 API 行为的应用操作，以及变更后的检查，以证明对象及其控制器已达到预期状态。
+:::
 
 ## 需要了解的内容
 
@@ -82,21 +108,25 @@ kubectl get endpointslice -n campus-apps -l kubernetes.io/service-name=schedulin
 | 回滚 Deployment | 选择较早的已存储修订版本 | 检查发布状态并执行应用检查 |
 | Dry run | 在支持时验证请求，但不持久化对象 | 审查响应，应用后仍须验证 |
 
-## 常见问题
-
+:::warning 常见问题
 - **认为 apply 就表示应用正在处理流量。** 验证发布状态和端点状态。
 - **使用重启来更改镜像。** 更新实际有误的 Pod 模板字段。
 - **修改线上状态后不更新事实来源。** 同步获批的清单。
 - **认为 dry run 能证明容量充足、镜像可访问或运行时健康。**
 - **未查看第一个失败条件，就连续尝试各种猜测性变更。**
 - **将凭据放入清单或命令历史记录。** 使用获批的机密处理流程。
+:::
 
-## 考试重点
+:::predict 在一次结账服务变更中，清单差异只显示容器镜像标签发生变化，但线上 Deployment 有两个副本，而变更工单要求三个。应用清单前，运维人员应比较哪些证据？为什么不能只依据工单中的数量？
+比较线上 Deployment 及其 Pod 模板与拟应用的清单，然后向工作负载负责人确认预期副本数。工单体现变更意图，线上对象和经过审查的差异则显示当前状态及实际拟议的变更。解决数量不一致后再应用，并验证发布状态和 Ready 副本数。
+:::
 
+:::exam-lens 考试重点
 - 描述清单和 API server 在资源管理中的作用。
 - 应用变更前使用 diff 和只读清单查看当前状态。
 - 根据预期变更，在扩缩容、更新模板、重启和回滚之间作出选择。
 - API 接受请求后，验证控制器进度和应用访问路径。
+:::
 
 ## 总结
 

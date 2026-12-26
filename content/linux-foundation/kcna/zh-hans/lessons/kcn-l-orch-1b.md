@@ -1,14 +1,39 @@
 ---
-id: kcn-l-orch-1b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
 lang: zh-hans
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: kcn-l-orch-1b
 title: Pod 网络与 NetworkPolicy
 summary: 当网络插件实施 NetworkPolicy 时，它会按方向、对端和端口控制允许的 Pod 流量。
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies
+  checked: '2026-12-12'
+  expect:
+  - isolation
+  - ingress
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/
+  title: Network Plugins
+  checked: '2026-12-12'
+  expect:
+  - Container Network Interface (CNI) plugins
+  - cluster networking
 ---
 
-## 场景
-
+:::brief 场景
 一个医疗软件团队在同一个 Kubernetes 命名空间中运行公共 API、内部计费工作进程和指标采集器。新增诊断 Pod 后，尽管工单只授权访问指标，操作该 Pod 的人员却可以连接 API 和计费服务。平台工程师必须分析集群网络路径，并添加策略，在保留 API 预期入站流量的同时允许所需连接。
+:::
 
 ## 你需要了解的内容
 
@@ -98,22 +123,26 @@ kubectl get endpointslices -n apps -l kubernetes.io/service-name=metrics
 | CNI 网络插件 | 实施 Pod 连接，并可能实施策略 | 集群网络配置和 API 行为 | 应用层授权 |
 | DNS | 解析 Service 和 Pod 名称 | 名称及命名空间或 Service 记录 | 证明连接已获准或运行正常 |
 
-## 常见误区
-
+:::warning 常见误区
 - **假设每个集群都会实施 NetworkPolicy。** 确认已安装的网络插件是否支持。
 - **把策略理解成拒绝规则。** 策略会添加允许的流量；适用的允许规则会累积生效。
 - **混淆独立对端条目和组合选择器。** 不同条目之间是可选关系，而同一对端条目中的选择器会共同缩小范围。
 - **忽略方向。** 入站控制进入所选 Pod 的流量；出站控制离开所选 Pod 的流量。
 - **没有盘点 DNS 和依赖项就使用宽泛的默认拒绝策略。** 隔离生产工作负载前，先列出所需流量。
 - **把 NetworkPolicy 当成用于过滤 HTTP 路径或用户身份的防火墙。** 这些决策应使用应用控制措施。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 描述 Pod、Service、DNS 和端点之间的流量路径，不要混淆它们的作用。
 - 确定策略选择了哪些 Pod，以及策略隔离的方向。
 - 解读对端选择器和端口，判断流量是否获准。
 - 多条策略选择同一个 Pod 时，应用策略累加模型。
 - 识别何时需要分别排查 DNS、端点就绪状态、CNI 支持或应用监听进程。
+:::
+
+:::predict 诊断 Pod 将 `metrics.apps` 解析为 Service 地址，并连接到端口 9090；从另一个无关 Pod 发起的直接测试也成功。目标 Pod 带有 `app=metrics` 标签，获准的客户端在 `ops` 命名空间中带有 `role=diagnostics` 标签，而已审查的唯一入口策略只允许该客户端。运维人员在扩大或重写策略之前，应先排查哪种可能性？
+确认集群网络插件是否执行 NetworkPolicy，并检查所有选中 metrics Pod 的策略。Service 连接成功且无关客户端也能连通，可能说明存在另一条累加允许规则，或策略根本未被执行。DNS 解析成功本身既不能证明策略已执行，也不能证明流量已获授权。
+:::
 
 ## 总结
 

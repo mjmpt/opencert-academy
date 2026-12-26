@@ -1,14 +1,40 @@
 ---
 id: kcn-l-fund-2c
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
 lang: ja
 title: リソースクォータ、制限、管理上の保護策
 summary: ResourceQuota は、名前空間全体のリソース消費量またはオブジェクト数を制限します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - ResourceQuota
+  - LimitRange
+  - namespace
+- url: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+  title: kubectl Quick Reference
+  checked: '2026-12-12'
+  expect:
+  - kubectl describe
+  - kubectl get
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 複数のチームがテスト用ワークロードを追加した後、研究用名前空間で Pod を作成できなくなりました。クラスターにはまだノードがあるため、まず名前空間のクォータ、個々のリソース要求、ノードへの配置のどれが実際の制約なのかを特定する必要があります。また、管理者は修正を承認済みの名前空間の範囲内に収める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -86,21 +112,72 @@ kubectl describe node worker-07
 | Pod は実行中だが Ready ではない | アプリケーションの正常性と readiness | probe のパス、コンテナの状態、ログ |
 | Ready の Pod が endpoint に含まれない | Service の選択または endpoint の条件 | ラベル、selector、readiness、EndpointSlice |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **スケジューラーに適切なノードがないのにクォータを引き上げる。** Admission とスケジューリングを分けて診断してください。
 - **LimitRange を合計容量の制約として扱う。** LimitRange はオブジェクトのデフォルト値と範囲を設定します。
 - **CPU に余裕があるため、オブジェクト数のクォータを無視する。** エラーに示されたクォータリソースを確認してください。
 - **影響を受ける所有者を特定せず、名前空間全体のクォータを変更する。**
 - **Readiness probe と liveness probe を同じものとして扱う。** 一方はトラフィックを受け取れる状態かを制御し、もう一方はコンテナを再起動することがあります。
 - **代表的な需要とクラスターの余力を確認せず、負荷の低い時間帯の値を使ってリソースを設定する。**
+:::
 
-## 試験のポイント
+:::predict YAML が有効なのに新しい Pod の作成が拒否されたと、namespace のチームから報告がありました。その namespace には既に ResourceQuota があり、要求には Pod が 1 つと CPU、メモリーの request が追加されています。クォータによる拒否と不正なリソース構文を区別できる証拠は何ですか？
+API の応答と namespace のイベントを読み、`kubectl describe quota` で ResourceQuota の使用量と hard limit を確認します。Pod または要求リソースの不足を示すクォータ admission エラーなら、構文解析後の拒否であることが分かります。API がスキーマまたは数量のエラーを返す場合は、マニフェストを修正します。要求を通すためにクォータを削除してはいけません。
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-2c-quota-review",
+  "type": "branch",
+  "title": "namespace のクォータ拒否に対処する",
+  "prompt": "admission でクォータ不足が報告され、Deployment の要求が拒否されました。正確な上限の証拠を集め、範囲を限定した対処を選んでください。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "namespace イベントには requests.cpu がクォータ超過とあります。クォータは hard 4、used 4 です。草案では ResourceQuota の削除を求めています。次に何をしますか？",
+      "choices": [
+        {
+          "label": "クォータを削除して Deployment を再試行する。",
+          "verdict": "avoid",
+          "outcome": "確認せずに admission 制御を取り除く",
+          "explain": "クォータを削除すると namespace の保護策を迂回し、要求が妥当であることも確認できません。"
+        },
+        {
+          "label": "namespace 所有者とワークロードの request およびクォータ使用量を確認し、適正な request または承認済みのクォータ変更を申請する。",
+          "next": "review",
+          "verdict": "best",
+          "outcome": "上限と使用量から制約対象のリソースが分かる",
+          "explain": "イベントとクォータ状態は具体的な証拠です。測定に基づく request の変更または承認済みのクォータ調整なら、制御を維持したまま示されたリソースに対処できます。"
+        }
+      ]
+    },
+    "review": {
+      "prompt": "所有者は、変更時間帯に古いワークロードを 1 つスケールダウンできると確認しました。調整後に何を検証しますか？",
+      "choices": [
+        {
+          "label": "クォータ使用量と新しい Pod の request を確認し、変更を終了する前に admission と readiness を観察する。",
+          "verdict": "best",
+          "outcome": "容量変更を admission と実行時の両方で確認する",
+          "explain": "クォータの空きは admission を可能にし、readiness はワークロードが実際に起動したことを確認します。両方の結果を変更チケットに記録します。"
+        },
+        {
+          "label": "YAML の適用に成功したので要求は修正済みとみなす。",
+          "verdict": "avoid",
+          "outcome": "API の受理をサービス正常性と取り違える",
+          "explain": "admission の成功はスケジューリングやアプリケーションの readiness を証明しません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens 試験のポイント
 - ResourceQuota と LimitRange の違いを説明する。
 - Admission による拒否、Pending のスケジューリング、実行時の障害を区別する。
 - イベント、クォータの status、Pod の状態、ノード情報を使って障害が起きた境界を特定する。
 - Readiness と liveness probe の結果がトラフィックと再起動にどう関係するかを説明する。
+:::
 
 ## 要約
 

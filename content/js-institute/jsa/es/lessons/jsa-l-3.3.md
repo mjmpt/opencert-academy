@@ -1,14 +1,43 @@
 ---
 id: jsa-l-3.3
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-3.3
 lang: es
-title: "Expresiones regulares con literales y constructores RegExp"
-summary: "Construya patrones con literales y el constructor RegExp, use las flags deliberadamente, compruebe y extraiga coincidencias y gestione el estado lastIndex."
+title: Expresiones regulares con literales y constructores RegExp
+summary: Construya patrones con literales y el constructor RegExp, use las flags deliberadamente, compruebe y extraiga coincidencias y gestione
+  el estado lastIndex.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/RegExp
+  title: RegExp (MDN)
+  checked: 2026-12-09
+  expect:
+  - regular expression
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String
+  title: String (MDN)
+  checked: 2026-12-09
+  expect:
+  - String
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/match
+  title: String.prototype.match() (MDN)
+  checked: 2026-12-09
+  expect:
+  - match()
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un validador de registros comprueba identificadores que deben empezar por una letra y continuar con letras, dígitos o guiones bajos. Un patrón construido desde texto suministrado por el usuario se rompe cuando el texto contiene barras, y una prueba global en un bucle alterna entre true y false para la misma entrada. El validador también necesita la parte coincidente y su posición, no solo un booleano. El ticket pide construcción correcta del patrón, selección de flags, extracción de coincidencias y manejo del estado en expresiones globales.
+:::
 
 ## Lo que necesita saber
 
@@ -39,7 +68,7 @@ Un validador de registros comprueba identificadores que deben empezar por una le
 
 Escriba el patrón del identificador por etapas y pruebe cada etapa contra un corpus pequeño antes de añadir el siguiente elemento. Empiece con una sola clase de carácter permitido, añada después el requisito de letra inicial, luego el cuantificador de repetición y por último las anclas. Registrar qué entradas del corpus acepta cada etapa muestra exactamente qué bloque impone qué regla. Un segundo ejercicio llama a una prueba global tres veces sobre la misma entrada válida e imprime lastIndex tras cada llamada. Observar el patrón alternante de true y false, y arreglarlo reiniciando lastIndex o dejando la flag global para validar, convierte una trampa notoria en un mecanismo con nombre, reconocible a primera vista en código de escenario.
 
-Compruebe desde quien llama, no desde la definición. Una función puede parecer correcta al declararla y fallar cuando quien llama la extrae, la pasa como callback o la invoca con otro receptor. Ejecute el mismo código por otra vía de llamada siempre que una lección trate contexto, herencia o finalización asíncrona, porque esos temas se definen por cómo se invoca, no por cómo se escribe.
+Cuando un bucle `exec` llega al final de `a12 b34`, la última llamada devuelve null y restablece `lastIndex` de una expresión global. Si otro llamador reutiliza la misma expresión antes de que termine el bucle, ese estado compartido puede cambiar la siguiente posición de coincidencia. Mantenga el estado de extracción local a una operación y evite flags globales en validadores booleanos. Una prueba con entrada repetida detecta tanto el índice residual como el uso compartido accidental entre solicitudes.
 
 ## Cómo funciona en la práctica
 
@@ -58,20 +87,28 @@ while ((match = globalPattern.exec(text)) !== null) {
 
 La prueba acepta user_42 y rechaza 2user: el patrón anclado exige letra inicial antes de la continuación permitida. El bucle exec avanza por lastIndex global y registra 12 en el índice 1 y 34 en el 4. Sin flag global repetiría para siempre la primera coincidencia; una prueba global en validación alternaría resultados por lastIndex residual. El examen explora forma de construcción, anclas, flags y extracción como decisiones separadas, y nombrar lastIndex resuelve trampas de bucle que la prosa pasa por alto.
 
-## Errores comunes
+### Seguimiento diagnóstico
 
+La misma expresión global devuelve false en la segunda llamada a `.test()` con el mismo identificador válido. Revise los flags de la expresión regular y `lastIndex`; las expresiones globales y sticky mantienen estado entre pruebas. Para validar un booleano, quite el flag `g` o restablezca `lastIndex` antes de cada prueba. Para extraer coincidencias, conserve el flag global e itere con `exec`, observando cada coincidencia y posición hasta que devuelva null. No comparta un validador global entre solicitudes sin restablecer su estado, porque el resultado puede depender de la llamada anterior.
+
+:::predict Un patrón global acepta un identificador válido una vez y luego rechaza el mismo valor en `.test()`. ¿Qué estado debe comprobarse?
+Revise `lastIndex` y el flag `g` o `y`. Quite esos flags para validación booleana o restablezca `lastIndex`; para extracción global, use `exec` hasta null. Pruebe llamadas repetidas con la misma entrada válida.
+:::
+
+:::warning Errores comunes
 - **Construir patrones desde texto de usuario sin escapar.** Los metacaracteres se vuelven sintaxis y cambian la coincidencia.
 - **Usar una expresión global para pruebas repetidas de validación.** El lastIndex arrastrado alterna entradas idénticas entre aprobado y suspendido.
 - **Olvidar las anclas en la validación de toda la cadena.** Sin anclas, un patrón halla una subcadena válida en texto inválido.
 - **Esperar que el punto coincida con saltos de línea por defecto.** El punto excluye terminadores de línea salvo flag s.
 - **Contar grupos de captura sin comprobar el orden de paréntesis.** Los índices siguen el orden de apertura, incluidos anidados.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija la forma literal frente a constructor según si el patrón es fijo o calculado.
 - Prediga resultados de test y exec con anclas, clases, cuantificadores y flags.
 - Explique el avance de lastIndex para expresiones globales y fijas en bucles.
 - Extraiga coincidencias completas y grupos de captura con sus índices desde resultados de exec.
+:::
 
 ## Resumen
 

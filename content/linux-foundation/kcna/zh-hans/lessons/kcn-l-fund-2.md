@@ -1,14 +1,39 @@
 ---
 id: kcn-l-fund-2
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
 lang: zh-hans
 title: 检查和组织集群资源
 summary: 命名空间限定带命名空间资源的范围，但本身并不提供完整隔离。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+  title: Namespaces
+  checked: '2026-12-12'
+  expect:
+  - Namespaces
+  - namespaced
+- url: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+  title: Administering Namespaces
+  checked: '2026-12-12'
+  expect:
+  - kubectl get namespaces
+  - namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某大学平台团队在一个 Kubernetes 集群中支持教学、研究和共享服务。学期注册期间，团队收到删除一个未使用测试命名空间的请求。此时如果删错资源，可能会中断正在进行的课程。操作人员需要一种安全的清点方法、明确的命名空间边界，以及能够在采取行动前确认资源归属的证据。
+:::
 
 ## 您需要了解的内容
 
@@ -89,21 +114,25 @@ kubectl get events -n teaching-test --sort-by=.metadata.creationTimestamp
 | 标签选择器 | 标签键值匹配的对象 | 根据元数据缩小资源查询范围 |
 | 字段选择器 | 匹配受支持 API 字段的对象 | 筛选受支持字段，不支持任意文本 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **假设默认命名空间就是预期目标。** 确认上下文，并明确指定 `-n`。
 - **把 `get all` 当作完整清单。** 还要查询依赖项和不常见的对象类型。
 - **把命名空间边界当作完整的安全隔离。** 检查 RBAC、网络策略和配额。
 - **认为 Forbidden 响应表示对象不存在。** 检查当前身份和权限。
 - **未检查所有权和持久数据依赖项就删除命名空间。**
 - **在命令输出或工单中记录 Secret 的值。** 清点名称，并单独处理访问权限。
+:::
 
-## 考试重点
+:::predict 注册期间收到清理工单，要求删除 teaching-test 命名空间。当前上下文是 research-prod，清单显示 teaching-test 中有一个定时作业和一个带所有者注释的持久卷声明。能否根据命名空间名称或当前上下文判断它可以安全删除？
+不能。上下文标识集群和凭据，但不能证明 teaching-test 已无人使用。定时作业和持久卷声明是明确的依赖项，所有者注释也需要向负责团队确认。应继续进行明确指定命名空间的只读检查，并通过服务流程确认所有权和数据保留要求。删除命名空间会移除其中带命名空间的资源，听起来像临时环境的名称不足以作为清理证据。
+:::
 
+:::exam-lens 考试重点
 - 区分带命名空间的资源和集群作用域资源。
 - 使用上下文和明确的命名空间标志，准确指定只读查询的目标。
 - 使用标签、事件和所有者引用构建资源清单。
 - 说明为什么删除命名空间前需要审查所有权和依赖项。
+:::
 
 ## 总结
 

@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A hospital analytics team reports that a healthy-looking API Pod cannot be reached through its in-cluster Service. A second alert reports that workloads on one node are becoming unavailable. The platform operator must trace traffic through Kubernetes objects, distinguish a selector or port mismatch from a broader node or control plane issue, and collect evidence before changing routing or restarting components.
+:::
 
 ## What you need to know
 
@@ -134,22 +134,26 @@ A successful DNS query followed by a connection timeout moves the investigation 
 | One workload fails across healthy nodes | Workload template, application, shared dependency | A healthy node list does not prove application health |
 | Many namespaces show a synchronized failure | Shared cluster service or infrastructure dependency | Managed control plane access may be provider mediated |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming a Service selector is correct because the Service object exists. Compare it with the labels on ready Pods.
 - Confusing Service `port` with `targetPort` or assuming a declared containerPort creates a listener.
 - Treating DNS success as proof of end-to-end connectivity. Continue through endpoints, ports, policies, and application behavior.
 - Editing NetworkPolicy without checking both traffic direction and selector labels, or without knowing whether the CNI enforces policy.
 - Restarting a node or control plane component based on one application symptom. Establish scope and follow the cluster procedure.
 - Using a host-level diagnostic path that differs from the client Pod path, then assuming the result applies to workloads.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace Service traffic through selector, EndpointSlice, Pod readiness, and listener port.
 - Distinguish Service port from targetPort and ClusterIP from headless Service behavior.
 - Use DNS results as one layer of evidence rather than a complete connectivity test.
 - Reason about NetworkPolicy selectors, direction, peers, ports, and implementation support.
 - Compare failure scope across workloads and nodes before classifying a cluster or node incident.
+:::
+
+:::predict A client reports that `catalog` sometimes times out. The Service exists and resolves in DNS, but its EndpointSlice has zero ready endpoints. The Pods are Running, while their readiness probe returns failure for `/ready`; a NetworkPolicy change was also made during the same window. Which evidence should be resolved first to explain why the Service has no backends?
+Inspect the current readiness probe result and the application’s `/ready` behavior first. Running Pods are not necessarily ready Service endpoints. DNS success confirms name resolution, while the policy may affect client connections but does not explain an EndpointSlice with no ready endpoints.
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A money type needs a formatted display property that always reflects its amount and currency, plus a factory helper that creates a zero value without repeating constructor arguments everywhere. The first draft puts the helper as an instance method, forcing callers to create a dummy instance. A second draft defines a getter with the same name as a data field, creating a conflict. The ticket requires accessors for computed views, statics for class level helpers, and a decision rule for instance versus class ownership.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A money type needs a formatted display property that always reflects its amount 
 
 Classify a longer member list before writing any code: a formatted amount, a currency code stored per instance, a conversion counter shared by all instances, a factory with default arguments, and a validated amount setter. For each item, state the owner, the access path, and the receiver the implementation will see. Formatted amount is an instance accessor, currency is instance data, the counter is a static field, the factory is static, and the setter is an instance accessor guarding private storage. Writing that classification table first prevents the common draft errors of dummy instance factories and accessor names colliding with data fields. The same table is a strong exam technique when options mix static and instance placement.
 
-Test from the caller perspective rather than from the definition perspective. A function may look correct where it is declared yet fail when a caller extracts it, passes it as a callback, or invokes it with a different receiver. Run the same code through a second call path whenever a lesson involves context, inheritance, or asynchronous completion, because those topics are defined by how invocation happens rather than by how text is written.
-
 ## How it works in practice
 
 The display getter computes from private cents, and the static zero factory creates an instance without callers repeating the constructor argument.
@@ -80,20 +78,57 @@ console.log(price.display, Money.zero().display);
 
 Reading price.display invokes the prototype getter with price as receiver, returning $12.50 from the private cents value. Money.zero() runs as a static with the class as receiver and returns a fresh instance whose display is $0.00. No instance is needed for the factory call, and no outside code can assign #cents directly because the private slot is class scoped. Exam questions place members in these four homes and ask which access path works, which receiver a member sees, and which name collisions shadow accessors. Sorting each member by ownership first makes those questions mechanical.
 
-## Common pitfalls
+### Worked diagnostic: the accessor is visible but its backing state is private
 
+A caller reads `price.display` and receives `$12.50`, but an attempt to read `price.#cents` fails during parsing. That failure is expected: a private name is part of the class's syntax and cannot be referenced outside the declaring class body. The getter is the public read surface and runs with `price` as its receiver, so it can access the private slot and derive the current formatted amount. The static factory `Money.zero()` is a different surface: it is called through the class and returns a new instance. When reviewing an error, distinguish an illegal private-name reference from a missing getter, and distinguish class-owned static members from instance-owned fields. Keep the private value inaccessible and test the public behavior through the supported accessor.
+
+:::predict `price.display` returns 12 dollars and 50 cents, but adding `console.log(price.#cents)` outside `Money` causes a syntax error. What is the correct diagnosis and verification?
+The private name cannot be referenced outside the declaring class body. Keep `#cents` encapsulated and verify the value through `display`, which runs as a getter with `price` as receiver. Call `Money.zero()` through the class to test the separate static factory behavior.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-2-1b-keep-private-state-encapsulated",
+  "type": "branch",
+  "title": "Keep private state behind the accessor",
+  "prompt": "Diagnose a caller error without exposing the private field.",
+  "trademark": "Illustrative JavaScript exercise based on the ECMAScript language.",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Given the lesson’s `Money` class, `new Money(1250).display` returns 12 dollars and 50 cents, but `price.#cents` outside the class causes a syntax error. What is the right correction?",
+      "choices": [
+        {"label": "Keep the field private and read the value through `price.display`.", "verdict": "best", "outcome": "The public getter formats the private cents value with the instance as receiver.", "explain": "A private name cannot be referenced outside its declaring class body.", "next": "second"},
+        {"label": "Rename `#cents` to `cents` so callers can inspect it directly.", "verdict": "avoid", "outcome": "The implementation state becomes public and callers can break the class invariant.", "explain": "Use the accessor as the supported read surface."},
+        {"label": "Change the getter to a static method and call it without an instance.", "verdict": "avoid", "outcome": "A static method does not receive an instance private slot as its receiver.", "explain": "The formatted value belongs to one Money instance."}
+      ]
+    },
+    "second": {
+      "prompt": "The caller also needs a zero-valued Money object. Which call uses the static factory at its owning level?",
+      "choices": [
+        {"label": "Call `Money.zero()` and inspect the returned instance's `display` getter.", "verdict": "best", "outcome": "The factory is owned by the class and returns a new instance for the public accessor.", "explain": "Static members are accessed through the class; instance getters are accessed through instances."},
+        {"label": "Call `price.zero()` and then read `price.#cents`.", "verdict": "avoid", "outcome": "The factory is static and the private field remains inaccessible outside the class.", "explain": "Keep class and instance ownership distinct."},
+        {"label": "Set `Money.cents = 0` and expect all existing instances to change.", "verdict": "avoid", "outcome": "This creates or changes a class property, not each instance's private state.", "explain": "A static property does not replace per-instance private data."}
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Calling a static helper through an instance.** Statics live on the class, so instance access does not find them as own helpers.
 - **Naming a data field with the accessor name.** The own data property shadows the prototype accessor and breaks computed reads.
 - **Expecting private fields to be ordinary properties.** Hash fields are not enumerable keys and reject outside access.
 - **Putting per instance state in statics.** Every instance would share and overwrite the same slot.
 - **Creating dummy instances for class level helpers.** Statics exist precisely to avoid that pattern.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a static member when a helper needs no instance and must be called on the class.
 - Predict collisions between data fields and prototype accessors of the same name.
 - State the receiver inside static methods and instance accessors.
 - Explain what hash private fields prevent compared with ordinary properties.
+:::
 
 ## Summary
 

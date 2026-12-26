@@ -1,14 +1,41 @@
 ---
 id: kcn-l-arch-1
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-1
 lang: ja
 title: Observability signals and telemetry pipelines
 summary: メトリクス、ログ、トレースを選んでクラウドネイティブサービスの動作を診断し、Kubernetesのリソースメトリクスの役割を理解します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Kubernetes Observability
+  expect:
+  - metrics, logs, and traces
+  - observability
+  - instrumentation
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+  title: Resource metrics pipeline
+  expect:
+  - Metrics Server
+  - resource metrics
+  - kubectl top
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の食品卸売業者で、注文APIに断続的な遅延が発生しています。サービスには引き続き接続できますが、リクエストがアプリケーション、データベース、または負荷の高いノードのどこで待たされているのか、運用担当者には判断できません。プラットフォームチームには、障害が発生しているレイヤーを特定し、次のインシデントに備えて十分なコンテキストを保持できる監視計画が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -85,22 +112,27 @@ sum(rate(http_requests_total{service="orders-api"}[5m]))
 
 実務的なレビューでは、3つの問いを確認します。チームはユーザーが認識する症状を検出できるでしょうか。その症状から特定のリクエストやイベントを特定できるでしょうか。サービス境界を越えて、どこに時間がかかったか、またはどこで障害が発生したかを特定できるでしょうか。シグナルがこれらの判断のいずれにも役立たない場合は、追加する前にコストと保持期間の妥当性を検討してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - `kubectl top`を履歴監視として扱うこと。現在の調査やオートスケーリングの経路でリソース使用量を確認するためのものであり、保持されたアプリケーションの履歴は提供しません。トレンドには監視バックエンドを使います。
 - 平均遅延だけを使うこと。平均値では遅いテールが隠れます。分布を調べ、顧客への影響に対応するパーセンタイルを選びます。
 - 一意な識別子をメトリクスのラベルに加えること。時系列が増加します。カーディナリティの高い値は、適切なアクセス制御のもとでログやトレースに保持します。
 - Kubernetesをインストールすると可観測性のスタック全体も導入されると思い込むこと。KubernetesはAPIとテレメトリ統合の接点を提供しますが、収集、ストレージ、ダッシュボード、アラートには設定済みのコンポーネントが必要です。
 - サンプルがない状態を、正常なゼロ値として扱うこと。ターゲットの健全性とデータの鮮度を確認し、収集の失敗を可視化します。
 - コンテキスト伝播がなくてもトレースが完全になると期待すること。サービス境界をまたいだ計装を確認し、サンプリング方針を把握します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - クラウドネイティブシステムの診断におけるメトリクス、ログ、トレースの役割の違いを説明する。
 - CPUやメモリなどのリソースメトリクスだけでは、アプリケーションの可観測性全体を得られないことを理解する。
 - 計装、収集、ストレージ、クエリの各コンポーネントがどのように連携するかを説明する。
 - 上限のない値をラベルに含めた場合、メトリクスのカーディナリティが運用上の課題になることを認識する。
 - ユーザーが認識するアラートと、影響を受けたコンポーネントを絞り込むための補助的なテレメトリを結び付ける。
+:::
+
+:::predict 09:14にcheckout APIがHTTP 503をリクエストの18%に返し、リクエスト遅延が180 msから2.4 sに増加しました。該当するtraceではdatabase spanが1.8 sで、`kubectl top pods`のCPU使用率は通常どおりです。databaseの飽和と遅い依存先を区別するため、オンコール担当者は次にどのシグナルを調べるべきですか？
+
+trace spanと照合しながら、databaseのconnection poolとquery durationのmetricsを調べ、同じ時間帯のdatabase logsと関連付けます。PodのCPUが通常でも、connection poolの飽和や下流サービスの遅延は否定できません。
+:::
 
 ## まとめ
 

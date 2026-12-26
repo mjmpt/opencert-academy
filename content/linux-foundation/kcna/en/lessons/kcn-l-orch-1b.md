@@ -32,9 +32,9 @@ sources:
   - cluster networking
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare software team runs a public API, an internal billing worker, and a metrics collector in one Kubernetes namespace. After a new diagnostics Pod is added, its operator can reach the API and billing service even though the ticket only authorized metrics access. The platform engineer must reason about the cluster network path and add a policy that permits the required connections while preserving the API's intended ingress.
+:::
 
 ## What you need to know
 
@@ -124,22 +124,26 @@ For a timeout, map the flow before editing rules: source namespace and labels, d
 | CNI network plugin | Implements Pod connectivity and may enforce policy | Cluster network configuration and API behavior | Application-level authorization |
 | DNS | Resolves Service and Pod names | Names and namespace/service records | Proof that a connection is allowed or healthy |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming every cluster enforces NetworkPolicy.** Confirm support in the installed network plugin.
 - **Reading a policy as a deny rule.** Policies add allowed flows; applicable allows accumulate.
 - **Mixing separate peer entries with combined selectors.** Separate entries are alternatives, while selectors in one peer entry narrow together.
 - **Forgetting direction.** Ingress governs traffic into selected Pods; egress governs traffic leaving them.
 - **Using a broad default-deny policy without inventorying DNS and dependencies.** Enumerate required flows before isolating production workloads.
 - **Treating a NetworkPolicy as a firewall for HTTP paths or user identities.** Use application controls for those decisions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace a Pod, Service, DNS, and endpoint path without confusing their roles.
 - Determine which Pods a policy selects and which direction it isolates.
 - Interpret peer selectors and ports to decide whether a flow is allowed.
 - Apply the additive policy model when multiple policies select a Pod.
 - Identify when DNS, endpoint readiness, CNI support, or application listeners require separate troubleshooting.
+:::
+
+:::predict The diagnostics Pod resolves `metrics.apps` to a Service address and connects to port 9090, while a direct test from an unrelated Pod also succeeds. The destination Pods carry `app=metrics`, the authorized client has `role=diagnostics` in `ops`, and the only reviewed ingress policy allows that client. Which competing explanation should the operator resolve before widening or rewriting the policy?
+Check whether the cluster network plugin enforces NetworkPolicy and inspect every policy selecting the metrics Pods. A Service connection and a successful unrelated test can indicate another additive allow or absent enforcement. DNS success alone proves neither policy enforcement nor authorization.
+:::
 
 ## Summary
 

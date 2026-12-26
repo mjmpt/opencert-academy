@@ -1,14 +1,43 @@
 ---
 id: jsa-l-4.4
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-4.4
 lang: es
-title: "Callbacks, promesas y encadenar trabajo asíncrono"
-summary: "Ordene operaciones asíncronas con callbacks y promesas, encadene manejadores then, propague errores a catch y resuelva una sola vez con finally."
+title: Callbacks, promesas y encadenar trabajo asíncrono
+summary: Ordene operaciones asíncronas con callbacks y promesas, encadene manejadores then, propague errores a catch y resuelva una sola vez con
+  finally.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise
+  title: Promise (MDN)
+  checked: 2026-12-09
+  expect:
+  - Promise
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/async_function
+  title: Async functions (MDN)
+  checked: 2026-12-09
+  expect:
+  - async function
+- url: https://developer.mozilla.org/en-US/docs/Glossary/Closure
+  title: Closure (MDN)
+  checked: 2026-12-09
+  expect:
+  - closure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un cargador de perfiles debe obtener un usuario, obtener después los pedidos de ese usuario y renderizar totales. Una versión con callbacks anida tres niveles y maneja errores de forma desigual en cada nivel. Una versión con promesas encadena manejadores, y un paso fallido alcanza ahora un solo bloque catch mientras se saltan manejadores posteriores de éxito. Un paso de limpieza debe ejecutarse tanto si la cadena tiene éxito como si falla. El ticket pide estados de promesa, reglas de encadenamiento y propagación de errores mediante manejadores then y catch.
+:::
 
 ## Lo que necesita saber
 
@@ -39,8 +68,6 @@ Un cargador de perfiles debe obtener un usuario, obtener después los pedidos de
 
 Trace una cadena de promesas en papel como una secuencia de cajas de promesa, y marque cada caja pending, fulfilled o rejected solo después de que su manejador corra. Devolver una promesa desde un manejador vincula la caja siguiente al estado de esa promesa interna, paso de adopción que quien aprende omite más a menudo. Un segundo ejercicio hace lanzar al vínculo intermedio tras registrar, y registra después qué manejadores posteriores corren y confirma que catch recibe la razón lanzada mientras finally aún se ejecuta. Una tercera variación devuelve un valor de recuperación desde catch y observa que la cadena vuelve a fulfilled para cualquier manejador then posterior. Esos tres trazados cubren las vías de éxito, fallo y recuperación que rotan las preguntas de escenario con historias de dominio distintas.
 
-Mantenga el hábito de llevar un cuaderno breve de laboratorio: registre el fragmento, el valor predicho, el valor real y una frase que nombre la regla que explique cualquier diferencia. Ese hábito convierte una salida sorprendente en una regla con nombre, la habilidad exacta que miden las preguntas de escenario. Revise las diferencias al día siguiente con un fragmento nuevo construido solo desde la regla, para que esta se recuerde en lugar de solo reconocerse en la página.
-
 ## Cómo funciona en la práctica
 
 La cadena duplica mediante una promesa devuelta, registra el resultado cumplido y ejecuta un manejador finally tras la resolución en la vía de éxito.
@@ -65,20 +92,28 @@ El primer manejador recibe 2 y devuelve una promesa que cumple con 6 tras su tem
 
 Cuando el código asíncrono se comporte mal, reproduzca con el retardo más pequeño posible primero. Sustituya la red o el temporizador reales por una promesa breve que resuelva a un valor conocido, y registre el orden de las líneas síncronas y los callbacks asíncronos. La mayoría de fallos de orden se vuelven obvios en ese trazado, porque las líneas síncronas siempre terminan antes de que corra cualquier callback. Una vez entendido el orden, amplíe el retardo y confirme que la misma cadena aún produce el mismo resultado sin depender de la suerte con los tiempos.
 
-## Errores comunes
+### Seguimiento diagnóstico
 
+La solicitud del perfil se rechaza, pero la interfaz todavía muestra el total obsoleto de la persona anterior. Trace la cadena de promesas hasta el manejador catch y revise las actualizaciones de estado alrededor de la cadena. Un rechazo omite los manejadores de cumplimiento posteriores hasta alcanzar un manejador de rechazo; `finally` se ejecuta tras la liquidación, pero no convierte el fallo en éxito. Borre o marque el estado mostrado antes de iniciar una solicitud nueva y publique el total solo desde la cadena cumplida actual. Pruebe una solicitud cumplida y otra rechazada en el primer o segundo paso con una promesa determinista y breve.
+
+:::predict La solicitud del perfil se rechaza, pero la interfaz muestra el total de la persona anterior. ¿Qué debe revisar en la cadena y el estado?
+Trace qué manejadores de cumplimiento se omiten y dónde se captura el rechazo. `finally` se ejecuta al terminar, pero no crea un resultado exitoso. Limpie o marque el estado anterior antes de cargar y publique el total solo del resultado cumplido actual.
+:::
+
+:::warning Errores comunes
 - **Anidar callbacks para pasos dependientes sin disciplina.** El anidamiento profundo dispersa el manejo de errores y dificulta revisar el orden.
 - **Olvidar devolver promesas dentro de manejadores then.** Sin el retorno, la cadena continúa de inmediato en lugar de adoptar la resolución interna.
 - **Esperar que manejadores then posteriores corran tras un rechazo.** El rechazo salta manejadores de cumplimiento hasta que un vínculo catch maneja la razón.
 - **Resolver una promesa más de una vez en el razonamiento.** El primer resolve o reject gana y llamadas posteriores se ignoran.
 - **Usar finally para sustituir resultados.** Finally ejecuta limpieza mientras el valor resuelto o la razón continúan normalmente aguas abajo.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Trace el cumplimiento a través de cadenas then donde los manejadores devuelven valores o promesas.
 - Prediga qué manejadores se saltan cuando un vínculo intermedio rechaza o lanza.
 - Recupere una cadena rechazada devolviendo un valor desde catch.
 - Ejecute limpieza en finally tanto en la vía de éxito como en la de fallo.
+:::
 
 ## Resumen
 

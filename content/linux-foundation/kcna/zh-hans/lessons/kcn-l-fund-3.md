@@ -1,14 +1,37 @@
 ---
 id: kcn-l-fund-3
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-3
 lang: zh-hans
 title: 调度：放置约束
 summary: 选择符合工作负载要求的节点放置规则，同时避免掩盖容量问题。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-12'
+  expect:
+  - kube-scheduler
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+  title: Assigning Pods to Nodes
+  checked: '2026-12-12'
+  expect:
+  - node affinity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区医疗服务机构运行着一个 Kubernetes 集群，为预约 API 和批量导出服务提供支持。一张维护工单要求 API 必须运行在配有硬件安全模块的节点上，而导出作业应使用低成本节点池，并且可以等待容量。团队已为节点添加标签，但有工程师提议将每个 Pod 硬编码到某个节点名称。你需要选择能够表达实际要求，并在节点更换后仍然可用的调度控制方式。
+:::
 
 ## 需要了解的内容
 
@@ -105,20 +128,24 @@ spec:
 
 对于设备或已批准的信任边界等真正的约束，应使用必需规则。如果团队希望提高本地性或节省成本，但可以接受回退，则首选偏好规则更合适。记录这一决定由谁负责。如果财务团队要求批处理作业始终使用折扣容量，那么回退应触发告警或明确审批，而不应悄悄增加支出。
 
-## 常见问题
-
+:::warning 常见问题
 - **把容忍度当成目标节点。** 它只会移除污点屏障。如果 Pod 必须使用该节点池，还要添加选择器或亲和性规则。
 - **用节点名称表达长期硬件要求。** 节点更换后名称会改变。应改用稳定标签进行选择。
 - **混淆必需亲和性和首选亲和性。** 为了找到可行节点，调度器可以忽略首选规则。只有真正的要求才应使用必需规则。
 - **误读节点选择器术语。** 同一术语中的表达式会组合生效，不同术语则提供备选条件。应检查布尔逻辑是否符合预期。
 - **一看到 Pending 事件就删除约束。** 应先检查事件、标签、污点和请求容量。只放宽实际有问题的条件。
+:::
 
-## 考试重点
+:::predict Deployment 有三个副本，但一个新 Pod 一直处于 Pending。节点仪表板显示内存有余量，而 Pod 事件指出没有节点符合必需的 node affinity。管理员首先应检查什么？增加容量能否解决事件所指出的阻碍？
+比较 Pod 的必需节点亲和性与符合条件节点上的标签，并检查调度器事件。事件指出的是放置约束不匹配。除非某个节点具有所需标签，或经过批准的亲和性要求得到修正，否则剩余内存和增加节点都无济于事。
+:::
 
+:::exam-lens 考试重点
 - 区分硬性节点筛选条件和放置偏好。
 - 说明为什么容忍度允许放置，却不会选择节点。
 - 使用标签而不是节点名称表达可重复的放置意图。
 - 通过检查筛选条件、污点和资源请求来诊断 Pending Pod。
+:::
 
 ## 总结
 

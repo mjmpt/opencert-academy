@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A button object registers its own method as an event handler, and the handler loses its receiver when the event fires. A retry helper must accept an operation function and call it several times without duplicating loop code. A logging wrapper then needs to observe calls to another function while preserving its arguments, receiver, and return value. The ticket asks for context binding fixes, higher order function composition, and a decorator wrapper that changes observation without changing behaviour.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A button object registers its own method as an event handler, and the handler lo
 
 Reproduce receiver loss first by extracting an object method into a variable and calling it plainly in strict mode, recording the thrown error or wrong read. Then repair the same call three ways in separate snippets: a wrapper arrow that calls the method on its object, an explicit call with the receiver, and bind at extraction time. Comparing the three repairs shows which contexts each technique fits, since bind suits stored handlers while call suits immediate invocation. Next, wrap a simple function with logging and confirm that arguments, receiver dependent results, and return values pass through unchanged. That pass through check is the acceptance test for decorator wrappers in scenario questions, where broken forwarding is the planted fault.
 
-Prefer reading values through the same operations the exam will use: property access, iteration, explicit method calls on instances, and console output of typeof or Object.keys results. When a result surprises you, narrow the snippet until only one mechanism remains, such as prototype lookup, coercion, or receiver binding. Small experiments with one moving part settle these questions faster than rereading a definition.
-
 ## How it works in practice
 
 The repeat helper drives a supplied squaring function, bind preserves the account receiver for later plain calls, and the logging wrapper forwards the call while observing its result.
@@ -91,20 +89,28 @@ console.log(withLog(boundRead)());
 
 The repeat helper returns 0, 1, and 4 because the supplied callback computes squares for indexes 0 through 2. The bound reader returns 20 even when called as a plain variable, because bind fixed the account receiver at creation. The logging wrapper invokes the bound function through apply with the wrapper receiver and arguments, logs the observed result, and returns it unchanged to the caller. Exam questions layer those mechanisms by asking what a handler reads after registration, what a helper returns for given inputs, and whether a wrapper preserves results. Separating fixing, invoking, and wrapping steps answers each layer without conflation.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A detached button handler reads `undefined` for its balance, while `account.read()` returns 20. The method is being called without its original receiver. Confirm whether registration stores a bound function or a closure that calls the method on the account object. For a general decorator, inspect whether it forwards both arguments and receiver with `apply` and returns the original result. Test an event-style plain call and an explicit call with arguments; logging should observe behavior without replacing it. Do not repair a receiver problem by copying the balance into a global variable.
+
+:::predict `account.read()` returns 20, but the detached handler reads `undefined`. What evidence identifies the issue?
+Compare the receiver in the direct call with the detached call. Bind the method or use a closure that calls it on `account`. For wrappers, verify `apply` forwards receiver and arguments and that the wrapper returns the original result.
+:::
+
+:::warning Common pitfalls
 - **Registering object methods without binding.** Receivers are lost at extraction, so handlers fail when invoked later by libraries.
 - **Confusing bind with immediate invocation.** Bind returns a configured function, while call and apply invoke straight away.
 - **Trying to rebind a bound function to a new receiver.** The first fixed receiver wins for bound functions.
 - **Writing wrappers that drop arguments or receiver.** Decorators must forward both through apply style invocation to preserve behaviour.
 - **Duplicating loops for each callback behaviour.** Higher order helpers centralise control flow and accept behaviour as values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Repair receiver loss for stored handlers with bind or wrapper arrows.
 - Distinguish immediate call and apply invocation from bind configuration.
 - Predict helper results when callbacks receive index or attempt arguments.
 - Wrap a function with observation while forwarding receiver, arguments, and return value.
+:::
 
 ## Summary
 

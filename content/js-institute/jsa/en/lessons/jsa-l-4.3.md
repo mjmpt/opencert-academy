@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A paged data source must yield records one at a time without loading every page into memory. A handmade iterator object returns value and done pairs, and a for of loop consumes it through the iterable protocol. A range object then needs its own iteration from a start to an end value exclusive. The ticket asks for protocol mechanics, manual next driving, and a custom iterable built around Symbol.iterator.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A paged data source must yield records one at a time without loading every page 
 
 Drive the range iterator manually in a lab script by calling next five times and printing each result object. The sequence shows values with done false followed by a final result whose done is true and whose value is absent. That observation fixes the common misconception that done arrives together with the last value. Next, iterate the range twice in the same script to confirm that each traversal restarts because Symbol.iterator manufactures a new iterator with fresh state. Finally, break out of a for of loop after two values and add a return method to the iterator that logs cleanup. Observing the cleanup call demonstrates early exit handling that scenario questions include when they ask about generators and custom iterables stopped mid stream.
 
-Work in a fixed order on each exercise: write the smallest runnable example first, predict the output before running it, then change one detail at a time. JavaScript answers often turn on one distinction at a time, such as own property versus inherited property, or a method call versus a extracted function reference. Isolating that distinction in a tiny script prevents a large example from hiding the exact rule the exam is testing, and it gives you a repeatable check you can rerun after every edit.
-
 ## How it works in practice
 
 The range object returns a fresh iterator per traversal, the for of loop prints each value until done, and spread collects the same sequence into an array.
@@ -91,20 +89,28 @@ The loop prints 2, 3, and 4 because the iterator increments its closed over curr
 
 Before you ship iterator code, test the three shapes of input separately: a built in iterable such as an array or a string, a custom object with an iterator method, and an iterator that has already been exhausted. Each shape can fail in a different way, and a loop that works on the first shape may quietly do nothing on the third. Recording the count of steps in a test makes the difference visible and prevents an empty result from passing as a successful empty list.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+The range prints 2, 3, and 4, then a later `for...of` loop produces no values because a previously stored iterator was exhausted. Compare the iterable object with the iterator returned by its `Symbol.iterator` method. The range can create a fresh iterator for each traversal, but an iterator's `next()` state advances and is not reset automatically. Check the final `{ done: true }` result and whether the caller retained the iterable or only the consumed iterator. Test two traversals of the range and a manual `next()` sequence ending at `done: true`.
+
+:::predict A second `for...of` over the saved iterator produces no values, while spreading the range works again. What distinction explains this?
+The range is iterable and can return a fresh iterator; the saved iterator has already advanced to `done: true`. Retain the iterable for repeat traversal and test both fresh traversals and the terminal `next()` result.
+:::
+
+:::warning Common pitfalls
 - **Returning one shared iterator from Symbol.iterator.** Repeated traversals would continue from exhausted state instead of restarting.
 - **Signalling completion through the value alone.** Consumers depend on the done flag, since undefined can be a legitimate yielded value.
 - **Assuming strings iterate by code points without checking.** String iteration follows code points through the protocol, unlike length based indexing.
 - **Forgetting cleanup on early loop exit.** Iterators may define return for release when loops break before exhaustion.
 - **Confusing iterable with iterator.** Iterables manufacture iterators, while iterators perform stepwise production through next.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace next result objects through a manual iteration sequence to completion.
 - Implement Symbol.iterator returning a fresh iterator per traversal.
 - Predict for of, spread, and destructuring results for a custom iterable.
 - State the effect of breaking a loop before iterator exhaustion.
+:::
 
 ## Summary
 

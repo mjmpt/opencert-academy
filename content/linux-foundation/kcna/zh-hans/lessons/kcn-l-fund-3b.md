@@ -1,14 +1,37 @@
 ---
 id: kcn-l-fund-3b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-3
 lang: zh-hans
 title: 调度：分散部署与工作负载关系
 summary: 使用拓扑和 Pod 关系，在常见故障期间保持副本可用。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-12'
+  expect:
+  - newly created Pods that have no Node assigned
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+  title: Assigning Pods to Nodes
+  checked: '2026-12-12'
+  expect:
+  - topology spread constraints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家小型在线零售商有三个 API 副本，但节点池重建后，三个副本都调度到了同一个机架。机架交换机故障导致整个服务中断，尽管集群其他位置仍有健康容量。平台工单要求配置一种分布策略，使服务能够承受单个拓扑故障，同时不把每个副本固定到特定机器上。您必须区分分散部署、反亲和性和简单的节点选择。
+:::
 
 ## 您需要了解的内容
 
@@ -90,20 +113,71 @@ spec:
 
 应在常规调度和滚动更新后观察分布情况。稳定状态下的数量可能看起来正确，但滚动更新期间，新 Pod 可能会暂时集中在一起。应将 Pod 模板、选择器、滚动更新策略和事件作为同一变更的一部分进行检查。如果调度器无法满足策略，请决定是增加容量、调整滚动更新速度，还是修改可用性要求。不要只为消除警告就先修改约束。
 
-## 常见问题
-
+:::warning 常见问题
 - **假设拓扑标签存在于所有节点上。** 请检查节点标签，并在依赖约束前修复不一致的元数据。
 - **选择了错误的 Pod。** 选择器不匹配意味着调度器统计了错误的对象，或者一个对象也没有统计。
 - **把 `ScheduleAnyway` 当作保证。** 它会影响排序，但不会强制实现精确分布。
 - **让所有规则都变成严格约束。** 必需的分布约束加上必需的反亲和性，可能会在滚动更新期间导致没有可行节点。
 - **期望调度策略取代弹性设计。** 健康检查、容量、应用行为和依赖仍然决定服务恢复情况。
+:::
 
-## 考试重点
+:::predict 团队发现一个新 Pod 处于 Pending，而现有副本仍在处理流量。该 Pod 事件报告存在未容忍的污点，另一个仪表板显示该节点 CPU 使用率适中。哪些证据可以决定应更改放置策略还是 Pod 规格？
+检查节点污点、Pod 容忍度以及工作负载已记录的放置意图。CPU 使用率适中并不能解释未容忍的污点。如果该工作负载获准使用此节点池，则通过经过审查的工作负载变更添加范围精确匹配的容忍度。否则应保留污点，并使用符合条件的节点。
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-3b-taint-triage",
+  "type": "branch",
+  "title": "排查带污点的节点池",
+  "prompt": "工作负载因未容忍的污点而处于 Pending。先确定策略是否允许将其放置到该节点池，再验证最终放置结果。",
+  "start": "intent",
+  "nodes": {
+    "intent": {
+      "prompt": "事件指出 node-role.kubernetes.io/isolated:NoSchedule。服务负责人确认该批处理工作进程可以使用隔离节点池，但 Deployment 没有容忍度。变更应提出什么？",
+      "choices": [
+        {
+          "label": "在工作进程模板中添加准确且已获批准的容忍度，并与节点池负责人审查变更。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "工作负载意图与特定受保护节点池相符",
+          "explain": "事件指出了阻碍，负责人确认了预期放置位置。范围精确的容忍度可以保留节点污点对其他工作负载的保护。"
+        },
+        {
+          "label": "移除节点污点，让所有 Pending 工作负载都能调度。",
+          "verdict": "avoid",
+          "outcome": "为解决单个工作负载问题而移除节点级边界",
+          "explain": "移除污点会扩大所有工作负载的访问范围，超出了该服务问题所支持的证据范围。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "更新后的 Pod 已调度到隔离节点。哪些检查可以确认变更安全完成？",
+      "choices": [
+        {
+          "label": "当 kubectl get 显示节点名称时关闭工单。",
+          "verdict": "avoid",
+          "outcome": "把成功调度当成工作正常的证明",
+          "explain": "放置信息只能证明调度成功，仍需检查就绪状态和工作负载证据。"
+        },
+        {
+          "label": "检查 Pod 所在节点、就绪状态、工作进程日志和预期批处理结果，然后记录变更。",
+          "verdict": "best",
+          "outcome": "已确认放置位置和服务行为",
+          "explain": "仅仅处于已调度状态，并不能证明工作进程已就绪或正在正确处理任务。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens 考试重点
 - 识别分布约束中的拓扑键和标签选择器。
 - 区分硬性分布约束与尽力而为的平衡。
 - 根据需求选择避免共同放置或限制数量偏差。
 - 理解容量和标签质量为何会影响 Pod 放置。
+:::
 
 ## 总结
 

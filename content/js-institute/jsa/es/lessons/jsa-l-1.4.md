@@ -1,14 +1,44 @@
 ---
 id: jsa-l-1.4
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-1.4
 lang: es
-title: "Funciones factoría y funciones constructoras"
-summary: "Cree objetos con funciones factoría y funciones constructoras, fije métodos en el prototype y devuelva o ignore instancias correctamente."
+title: Funciones factoría y funciones constructoras
+summary: Cree objetos con funciones factoría y funciones constructoras, fije métodos en el prototype y devuelva o ignore instancias correctamente.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/new
+  title: new operator (MDN)
+  checked: 2026-12-09
+  expect:
+  - new operator
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object
+  title: Object (MDN)
+  checked: 2026-12-09
+  expect:
+  - Object
+  - properties
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/assign
+  title: Object.assign() (MDN)
+  checked: 2026-12-09
+  expect:
+  - Object.assign
+  - target
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un módulo de pago necesita muchos objetos de descuento con el mismo comportamiento y tasas distintas. Una función factoría devuelve un literal nuevo en cada llamada y funciona para la primera versión. Una refactorización introduce una función constructora para compartir métodos, e instancias creadas sin new contaminan ahora el objeto global en modo descuidado. Un constructor también devuelve un objeto explícito de sustitución, que reemplaza a la instancia preparada. El ticket pide ambos patrones de creación, el papel de new y las condiciones en que los objetos devueltos toman el mando.
+:::
 
 ## Lo que necesita saber
 
@@ -57,20 +87,111 @@ console.log(a.apply(100), b.apply(100), a.apply === b.apply);
 
 Ambos patrones producen un método apply funcional: 90 en el producto de factoría y 80 en el de constructor, con precio 100. Los valores de método no son idénticos, porque la factoría crea una función nueva por llamada mientras que la vía del constructor comparte una función del prototype. Llamar Discount sin new asignaría rate al receptor equivocado, algo que el patrón del prototype no impide por sí solo. Las preguntas del examen usan ese contraste para probar si el comportamiento compartido va en el prototype, si new está presente y si un retorno explícito sustituye a la instancia preparada. Nombrar esas tres comprobaciones resuelve la mayoría de los escenarios de patrones de creación.
 
-## Errores comunes
 
+### Diagnóstico práctico: un retorno explícito de objeto reemplaza la instancia creada con new
+
+Un constructor de descuentos asigna una tasa a this, pero una instancia nueva no tiene la propiedad rate. El cuerpo también devuelve un objeto literal. Al usar new, el motor prepara una instancia vinculada al prototipo del constructor, ejecuta el cuerpo y devuelve el objeto explícito porque es un objeto. La instancia preparada se descarta del resultado que recibe quien llama. Si el constructor devuelve un valor primitivo o no devuelve nada, new entrega la instancia preparada.
+
+El ejemplo aislado compara una función factoría, un constructor normal con un método compartido en el prototipo y un constructor con un retorno explícito de objeto. La factoría y el constructor de prototipo calculan descuentos, pero la identidad de sus métodos difiere: cada llamada a la factoría crea un método por instancia, mientras que las instancias del constructor comparten una función de prototipo. El objeto de reemplazo tiene kind y no tiene rate, lo que demuestra por qué importa la regla del retorno explícito. La mayúscula inicial del nombre del constructor es solo una convención; la invocación con new establece el receptor de la instancia.
+
+Para el módulo de pago, decida si cada llamada necesita un objeto nuevo con estado capturado o instancias con métodos compartidos. Si usa el patrón de constructor, coloque los datos de instancia en this, el comportamiento compartido en el prototipo e invoque con new. Use una factoría cuando sea más claro devolver un objeto literal construido deliberadamente. Añada una prueba para cualquier retorno de objeto porque cambia la forma visible de la instancia; no dependa de una llamada simple al constructor, cuyo comportamiento difiere entre el modo estricto y el no estricto.
+
+```js
+function makeDiscount(rate) {
+  return { rate, apply(price) { return price * (1-this.rate); } };
+}
+function Discount(rate) { this.rate = rate; }
+Discount.prototype.apply = function(price) { return price * (1-this.rate); };
+function OverrideDiscount(rate) { this.rate = rate; return { kind: "override" }; }
+const factory = makeDiscount(0.1);
+const instance = new Discount(0.2);
+const replacement = new OverrideDiscount(0.3);
+console.log(factory.apply(100), instance.apply(100), factory.apply === instance.apply);
+console.log(replacement.kind, replacement.rate);
+```
+
+```text
+90 80 false
+override undefined
+```
+
+:::predict Evidencia: new Discount(0.3) devuelve un objeto con kind, pero rate es undefined aunque el cuerpo asignó this.rate. ¿Por qué?
+El constructor devolvió explícitamente un objeto, que reemplaza la instancia preparada por new. Elimine ese retorno involuntario o use una factoría si el reemplazo es deliberado.
+:::
+
+```oca-lab
+{
+  "id": "jsa-l-1.4-constructor-return",
+  "type": "branch",
+  "title": "Diagnosticar un resultado inesperado del constructor",
+  "prompt": "Use la forma del objeto devuelto y el comportamiento del método para elegir un patrón de creación.",
+  "start": "return",
+  "nodes": {
+    "return": {
+      "prompt": "new OverrideDiscount(0.3) tiene kind pero no rate, aunque el cuerpo asignó this.rate. ¿Qué explica el objeto observado?",
+      "choices": [
+        {
+          "label": "El objeto explícito que devolvió el constructor reemplazó la instancia creada por new.",
+          "verdict": "best",
+          "outcome": "La forma del objeto devuelto coincide con la traza.",
+          "explain": "Un retorno de objeto reemplaza la instancia preparada; se ignora un retorno primitivo.",
+          "next": "pattern"
+        },
+        {
+          "label": "La mayúscula inicial de OverrideDiscount impidió que new asignara campos.",
+          "verdict": "avoid",
+          "outcome": "La mayúscula es una convención y no implementa la semántica del constructor.",
+          "explain": "La forma de invocación y la regla de retorno explícito determinan el resultado."
+        },
+        {
+          "label": "Los métodos del prototipo se copian como propiedades propias y eliminan rate.",
+          "verdict": "avoid",
+          "outcome": "La búsqueda en el prototipo no elimina un campo propio asignado.",
+          "explain": "Inspeccione el cuerpo del constructor para encontrar un retorno explícito de objeto."
+        }
+      ]
+    },
+    "pattern": {
+      "prompt": "El componente necesita muchos descuentos con tasas propias y comportamiento compartido. ¿Qué diseño encaja?",
+      "choices": [
+        {
+          "label": "Coloque la tasa mutable en el prototipo compartido para que todas las instancias usen el mismo valor.",
+          "verdict": "avoid",
+          "outcome": "Las instancias compartirían un estado que debería variar por descuento.",
+          "explain": "Mantenga los datos propios en cada objeto."
+        },
+        {
+          "label": "Use new Discount(rate), guarde rate en cada instancia y coloque apply en el prototipo; pruebe dos tasas.",
+          "verdict": "best",
+          "outcome": "Los objetos mantienen tasas independientes y comparten una función de método.",
+          "explain": "Compruebe ambos cálculos y que la identidad del método de prototipo sea compartida."
+        },
+        {
+          "label": "Llame al constructor como función normal y confíe en la mayúscula inicial para asignar this.",
+          "verdict": "avoid",
+          "outcome": "Una llamada simple no recibe la instancia creada por new.",
+          "explain": "Use la forma de invocación prevista o una función factoría."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Llamar un constructor sin new.** Las asignaciones de campos caen en el objeto global en modo descuidado o lanzan error en modo estricto.
 - **Devolver un objeto desde un constructor sin querer.** El objeto devuelto sustituye a la instancia preparada y los campos esperados pueden desaparecer.
 - **Poner estado por instancia en el prototype.** Datos mutables compartidos en el prototype filtran cambios a todas las instancias.
 - **Suponer que los métodos de factoría y constructor son el mismo valor.** Las factorías duplican funciones; los métodos del prototype se comparten.
 - **Confiar en la mayúscula para imponer la llamada constructora.** Solo la forma de invocación y las reglas de clase protegen de verdad.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distinga los retornos de factoría de la creación de instancias con constructor, y dónde viven los métodos en cada patrón.
 - Trace los pasos del operador new, incluidas las reglas para retornos primitivos y de objeto.
 - Prediga el resultado de llamar una función constructora como función simple.
 - Explique cómo las propiedades propias ocultan métodos del prototype en instancias concretas.
+:::
 
 ## Resumen
 

@@ -34,9 +34,9 @@ summary: Assess project governance and maintenance evidence, and distinguish com
   operational support.
 ---
 
-## Scenario
-
+:::brief Scenario
 A public-sector platform team is choosing whether to adopt a Kubernetes ecosystem component maintained by a community project. The procurement group sees a CNCF project badge and assumes that the foundation supplies support and guarantees a uniform release policy. The platform lead must explain what project stewardship means, how to assess collaboration health, and how to keep operational accountability clear.
+:::
 
 ## What you need to know
 
@@ -94,22 +94,73 @@ Procurement separately evaluates whether a supported distribution or service con
 
 Before production adoption, the team records the chosen version, source, license, owner, and upgrade plan in its inventory. It defines a review date and an exit condition. If maintainers stop issuing releases or a dependency cannot meet the organization's security needs, the team can reassess before an outage forces the decision. This process turns a community project into a managed dependency without implying that the foundation operates the team’s service.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating foundation affiliation as a warranty. Confirm support responsibilities in the actual contract.
 - Using stars, downloads, or conference visibility as a complete health assessment. Inspect maintenance, releases, security handling, and fit.
 - Assuming Kubernetes SIGs and CNCF project governance are interchangeable. Read the relevant project’s own documents.
 - Depending on an upstream forum for time-critical incident response. Maintain an escalation route with explicit commitments when needed.
 - Adopting a component without recording its version and dependencies. Keep inventory so advisories can be assessed.
 - Assuming an accepted pull request means the fix is deployed. Track the release, test it locally, and plan rollout.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the role of a foundation from the technical governance of an individual project.
 - Explain how SIGs and other community groups make collaboration and ownership discoverable.
 - Evaluate project suitability using maintenance, release, security, and governance evidence.
 - Separate public upstream collaboration from contracted support and local production accountability.
 - Recognize why dependency inventory and a maintenance exit plan matter.
+:::
+
+```oca-lab
+{
+  "id": "kcna-arch3b-community-escalation",
+  "title": "Route a production issue and upstream report",
+  "type": "branch",
+  "start": "incident",
+  "nodes": {
+    "incident": {
+      "prompt": "A production controller is failing during a change window. The support contract provides a named escalation route, and a sanitized minimal reproduction is available. Which action comes first?",
+      "choices": [
+        {
+          "label": "Post the full production logs and configuration publicly and wait for community replies.",
+          "verdict": "avoid",
+          "outcome": "Sensitive details may be exposed and the response commitment is unused.",
+          "explain": "Public discussion is not a time-bound contracted escalation path, and production records need sanitization."
+        },
+        {
+          "label": "Open the contracted support escalation with impact, timeline, versions, and sanitized evidence.",
+          "verdict": "best",
+          "outcome": "The incident enters the route with an explicit response commitment.",
+          "explain": "The contract is the appropriate channel for operational response; concise evidence helps triage.",
+          "next": "upstream"
+        }
+      ]
+    },
+    "upstream": {
+      "prompt": "After service is stable, the team confirms a reproducible behavior that may affect other users. How should it contribute?",
+      "choices": [
+        {
+          "label": "Demand an immediate fix and identify an individual maintainer as responsible.",
+          "verdict": "avoid",
+          "outcome": "The report provides little diagnostic value and violates respectful collaboration.",
+          "explain": "A useful issue describes evidence and impact; personal demands do not establish ownership or a release commitment."
+        },
+        {
+          "label": "Prepare a focused report in the project’s documented channel with versions, minimal reproduction, observed and expected behavior, and no confidential data.",
+          "verdict": "best",
+          "outcome": "Upstream maintainers receive actionable, safe evidence.",
+          "explain": "A bounded reproduction and clear impact help maintainers assess the issue while respecting project conduct and privacy."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A platform team finds that a project’s public issue tracker has an unanswered production-impacting report, while the vendor contract names a 24-hour escalation route; the team has local logs and a minimal safe reproduction. Which route should it use for incident response?
+
+Use the contracted escalation route for the time-bound production response, and share a sanitized reproduction through the project’s documented channel when appropriate. Public collaboration can improve the project but does not replace a contracted response commitment.
+:::
 
 ## Summary
 

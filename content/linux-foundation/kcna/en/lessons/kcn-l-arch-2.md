@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health network is replacing a collection of manually managed virtual machines with containerized services. Teams want Kubernetes because it is familiar, but the design review finds tightly coupled services, manual failover steps, and configuration stored only in operator notes. The platform lead asks the team to explain which cloud native principles the design should satisfy before choosing tools.
+:::
 
 ## What you need to know
 
@@ -134,22 +134,27 @@ The commands are examples for a cluster where the operator has appropriate permi
 
 The team then runs a controlled failure exercise in a nonproduction environment. It deletes one API Pod and checks whether another instance serves requests, whether alerts report the event accurately, and whether latency stays within the service target. It separately tests database recovery because replacing an API Pod does not restore database state. These tests convert vague claims such as “the platform is resilient” into evidence tied to documented failure assumptions.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating cloud native as a synonym for public cloud. The architecture and operating model matter more than the hosting location.
 - Assuming Kubernetes guarantees application availability. Controllers can recreate workloads, but capacity, topology, dependencies, and state determine recovery.
 - Splitting every application into microservices. Additional network boundaries create latency and partial failure that must be justified by independent ownership or scaling needs.
 - Treating a successful manifest apply as proof of a healthy release. Check rollout state and service behavior after the API accepts the object.
 - Retrying every failed request indefinitely. Retries can increase load during an outage; apply bounded, deliberate policies.
 - Putting credentials into versioned manifests. Use a controlled secret delivery mechanism and limit access to the resulting values.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how declarative configuration and reconciliation relate to desired state.
 - Recognize that Kubernetes provides orchestration mechanisms but does not guarantee application reliability.
 - Compare loosely coupled components with designs that depend on internal implementation details.
 - Connect automation, observability, and security to cloud native operations.
 - Identify why replicas alone do not prove availability or recoverability.
+:::
+
+:::predict At 14:20, a report-generation deployment succeeds but one replica cannot reach its queue, while the other replicas process jobs; the manifest declares three replicas and a health check, and the queue endpoint is unchanged. Which design property should the team investigate first?
+
+Investigate loose coupling and resilience at the queue integration boundary: verify each replica’s service configuration, readiness behavior, and retry policy. A successful declarative rollout proves desired state was applied, not that every dependency path works.
+:::
 
 ## Summary
 

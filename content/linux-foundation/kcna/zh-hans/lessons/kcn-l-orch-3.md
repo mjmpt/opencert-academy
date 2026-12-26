@@ -1,14 +1,48 @@
 ---
 id: kcn-l-orch-3
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
 lang: zh-hans
 title: 诊断 Kubernetes 工作负载故障
 summary: 使用 Pod 状态、事件、探针和容器日志，在更改集群之前隔离工作负载故障。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/
+  title: Debugging Applications
+  expect:
+  - kubectl describe
+  - kubectl logs
+  - events
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+  title: Debug Pods
+  expect:
+  - CrashLoopBackOff
+  - exponential backoff delay
+  - container in the Pod fails to start properly
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-init-containers/
+  title: Debug Init Containers
+  expect:
+  - CrashLoopBackOff
+  - Init:CrashLoopBackOff
+  - initContainerStatuses
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司在计划发布期间部署了新的库存 API。Deployment 报告的可用副本数低于目标，其中一个 Pod 反复重启，另一个 Pod 则一直处于 Pending 状态。值班运维人员需要根据 API 中的证据，区分调度、启动、健康检查和应用故障，然后再决定是否更改资源限制或重启整个命名空间。
+:::
 
 ## 需要了解的内容
 
@@ -96,22 +130,72 @@ kubectl get pod inventory-api-7c9f8d6b7f-r8v2q -n inventory -o yaml
 | 就绪条件 | Kubernetes 当前是否认为 Pod 已就绪 | 每个用户请求是否都成功 |
 | 重启次数 | 容器曾多次启动 | 是探针、应用退出还是节点事件导致的重启 |
 
-## 常见问题
-
+:::warning 常见问题
 - 将 `Running` 当作 Pod 能处理请求的证明。应分别检查就绪状态和 Service 后端状态。
 - 遇到 `CrashLoopBackOff` 就删除 Pod，导致尚未收集先前日志和终止详情。
 - 未检查请求、使用量、退出原因或节点容量就提高内存或 CPU 限制。
 - 移除失败的健康探针，让发布看起来正常。应先确定探针测试什么，以及它为何失败。
 - 假定事件会无限期保留。应在事件期间捕获相关输出，并使用集中式历史记录实现更长时间的保留。
 - 将 Secret 值或完整的敏感日志复制到聊天和工单中。应删去凭据，只保留必要证据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 Pod phase、容器状态和就绪状态。
 - 按有条理的顺序使用控制器状态、Pod 详情、事件以及当前或先前日志。
 - 说明启动、存活和就绪探针如何影响工作负载。
 - 识别调度、镜像、挂载、配置和进程故障属于不同阶段。
 - 根据证据选择范围明确的纠正措施，而不是进行大范围集群更改。
+:::
+
+:::predict 新版本 Pod 一直处于 `Init:CrashLoopBackOff`。事件显示应用容器尚未启动，初始化容器以状态码 1 退出，日志提示缺少必需的配置文件。旧 ReplicaSet 还有一次就绪探针失败记录。应根据哪些证据开始排查本次发布？
+检查当前 Pod 的初始化命令、挂载的配置来源和初始化容器日志。当前状态显示问题出在初始化阶段。旧 ReplicaSet 的探针事件属于另一版本，修改应用就绪探针无法补齐缺失的文件。
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-3-init-config-triage",
+  "type": "branch",
+  "title": "追踪初始化容器故障",
+  "start": "stage",
+  "nodes": {
+    "stage": {
+      "prompt": "新 Pod 显示 `Init:CrashLoopBackOff`。初始化容器以状态码 1 退出，日志提示缺少 `/etc/task/input.yaml`。应用容器尚未启动。先检查什么？",
+      "choices": [
+        {
+          "label": "将初始化容器预期的路径与声明的卷挂载和配置来源进行比较",
+          "verdict": "best",
+          "next": "source",
+          "outcome": "可以查明文件来源缺失还是挂载位置不同。",
+          "explain": "初始化容器日志和 Pod 状态将故障定位在应用启动之前。"
+        },
+        {
+          "label": "延长应用容器就绪探针的初始延迟",
+          "verdict": "avoid",
+          "outcome": "应用启动前初始化容器仍会退出。",
+          "explain": "就绪探针无法修复缺失的初始化输入，应用容器甚至还没开始运行。"
+        }
+      ]
+    },
+    "source": {
+      "prompt": "清单将 ConfigMap `task-settings` 挂载到 `/etc/task/config`，初始化命令却需要 `/etc/task/input.yaml`。ConfigMap 的键是 `settings.yaml`。根据现有证据，最小的修正是什么？",
+      "choices": [
+        {
+          "label": "反复删除 Pod，直到它使用现有配置启动",
+          "verdict": "avoid",
+          "outcome": "替代 Pod 仍会收到相同的错误配置并再次失败。",
+          "explain": "重试不会改变声明的键或预期路径。"
+        },
+        {
+          "label": "使命令或文件映射路径与现有键和挂载位置一致，再观察新 Pod 的事件",
+          "verdict": "best",
+          "outcome": "配置来源与初始化进程一致，可以评估下一启动阶段。",
+          "explain": "清单和 ConfigMap 的内容直接证明了文件路径不匹配。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

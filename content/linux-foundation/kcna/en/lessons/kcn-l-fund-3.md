@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider runs a Kubernetes cluster for an appointment API and a batch export service. A maintenance ticket requires the API to stay on nodes with a hardware security module, while the export job should use a low-cost pool and may wait for capacity. The team has labeled the nodes, but an engineer proposes hard-coding every Pod to a node name. You need to choose scheduling controls that express the actual requirement and remain workable when nodes are replaced.
+:::
 
 ## What you need to know
 
@@ -129,20 +129,24 @@ When adding nodes, apply labels and taints through the pool's provisioning proce
 
 A required rule is appropriate for a true constraint, such as a device or approved trust boundary. A preference is better when the team wants locality or cost savings but can tolerate fallback. Document who owns that decision. If finance expects batch jobs to stay on discounted capacity, fallback should trigger an alert or an explicit approval rather than silently increasing spend.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a toleration as a destination.** It only removes a taint barrier. Add a selector or affinity rule if the Pod must use that pool.
 - **Using a node name for a durable hardware requirement.** Node replacement changes names. Select stable labels instead.
 - **Confusing required and preferred affinity.** A preferred rule can be ignored to find a feasible node. Use required rules only for true requirements.
 - **Misreading node selector terms.** Expressions in one term combine, while multiple terms provide alternatives. Check the Boolean intent.
 - **Dropping constraints at the first Pending event.** Check events, labels, taints, and requested capacity first. Relax only the condition that is actually wrong.
+:::
 
-## Exam focus
+:::predict A Deployment has three replicas, yet a new Pod remains Pending. Node dashboards show spare memory, and the Pod event says no nodes match required node affinity. What should the administrator check first, and does adding capacity address the stated blocker?
+Compare the Pod’s required node affinity with labels on eligible nodes and inspect scheduler events. The event identifies a placement constraint mismatch. Spare memory and extra nodes do not help unless a node has the required labels or the approved affinity requirement is corrected.
+:::
 
+:::exam-lens Exam focus
 - Distinguish hard node filters from placement preferences.
 - Explain why a toleration permits placement but does not select a node.
 - Use labels rather than node names for repeatable placement intent.
 - Diagnose Pending Pods by checking predicates, taints, and requests.
+:::
 
 ## Summary
 

@@ -1,14 +1,41 @@
 ---
 id: kcn-l-fund-1b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
 lang: ja
 title: Kubernetesのアーキテクチャとコンポーネントの責務
 summary: スケジューラーはPodをノードに割り当て、そのノードのkubeletがコンテナを管理します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-12'
+  expect:
+  - Control Plane Components
+  - Node Components
+  - kubelet
+- url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+  title: What is Kubernetes?
+  checked: '2026-12-12'
+  expect:
+  - control plane
+  - worker nodes
+  - container runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 メディア企業から、ノードのメンテナンス時間帯の後、新しいPodがPendingのままになると報告がありました。アプリケーションチームはコンテナイメージを疑っていますが、インフラストラクチャチームはAPIサーバーが正常であることを確認しています。インシデントリードは、次の診断手順を割り当てる前に、APIによる受け付け、スケジューリング、ノードでの実行、ネットワークまたはストレージの動作を切り分けるコンポーネントマップを必要としています。
+:::
 
 ## 知っておくべきこと
 
@@ -86,20 +113,24 @@ kubectl get events -n media-prod --sort-by=.metadata.creationTimestamp
 | コンテナランタイム | コンテナの作成と実行 | それだけでKubernetesの望ましい状態が実現すること |
 | etcd | セルフマネージドのコントロールプレーンにおけるクラスター状態の永続化 | アプリケーションの健全性 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **APIサーバーが正常であれば、ワークロードも正常だと判断する。** 各レイヤーを通るリクエストの経路を確認してください。
 - **すでにノードに割り当てられたPodをスケジューラーで修正しようとする。** その場合はノード側のイベントを確認してください。
 - **ノードが割り当てられていないPodの原因をランタイムに求める。** 先に配置が行われます。
 - **すべてのKubernetesクラスターでkube-proxyが同じように使われると考える。** Serviceの機能を理解し、実装を確認してください。
 - **一度もスケジューリングされていないオブジェクトの原因をアプリケーションログで調べる。** まずイベントと条件を確認してください。
+:::
 
-## 試験のポイント
+:::predict ノードのメンテナンス後、新しいメディアPodがPendingのままです。APIサーバーはDeploymentを受理し、スケジューラーイベントには要求されたCPUとメモリを満たすノードがないとあります。イメージチームはタグが存在すると報告しています。証拠から最もよく説明できるのはどのコンポーネントの判断ですか。次に何を確認すべきですか。
+スケジューラーによる配置判断がイベントの内容に最もよく合います。要求を満たすノードの容量がなく、Podはまだノードに割り当てられていません。APIオブジェクトが受理されたことはAPIサーバーが要求を保存したことを示します。イメージタグの存在が確認できても、スケジューリング上の制約は解消されません。インフラ担当チームとともに、requests、ノードの割り当て可能リソース、taint、配置ルールを確認します。イメージ取得は配置後のノード起動時に行われるため、この証拠からタグ変更が必要とは判断できません。
+:::
 
+:::exam-lens 試験のポイント
 - APIサーバー、スケジューラー、コントローラー、etcd、kubelet、ランタイムの役割を識別する。
 - Podが受け付けられたオブジェクトからスケジューリング済み、実行中のワークロードへと進む流れをたどる。
 - Pending、イメージ、マウント、Readyに関する症状を該当するレイヤーに対応付ける。
 - コントロールプレーンの調整を、ノードでの実行やアプリケーションの動作と区別する。
+:::
 
 ## まとめ
 

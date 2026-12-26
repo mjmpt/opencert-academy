@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public university runs Kubernetes for research services and plans to standardize its logging, networking, and deployment tools. A procurement proposal lists several CNCF projects and labels them “production ready” because they appear in the Cloud Native Landscape. The architecture group needs a selection method that distinguishes a directory entry, a project’s maturity status, and evidence that the project fits the university’s operating requirements.
+:::
 
 ## What you need to know
 
@@ -87,22 +87,73 @@ The team also tests operational cases. It upgrades the collector, observes resou
 
 The architecture decision record contains the workload requirement, the evidence gathered, the selected option, known limitations, the review date, and an exit plan. If the project is in an early maturity stage, the record names an owner and review trigger, such as a required release capability or security process. If a project is graduated, the record still includes the local test results. The maturity label informs the decision but does not replace it.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating appearance in the Cloud Native Landscape as endorsement. Use it for discovery, then evaluate the tool against local requirements.
 - Equating CNCF project stage with a commercial support commitment. Check the actual distribution or vendor agreement separately.
 - Assuming open source means interoperable. Validate the specific API, identity flow, data format, and version combination.
 - Selecting by popularity alone. Review maintenance, security response, operational burden, and upgrade behavior.
 - Recording a maturity status without a date. Project status and release information can change, so keep dated evidence.
 - Skipping an exit plan. A component becomes a risk when the team cannot migrate data, replace its interface, or recover from abandoned maintenance.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish ecosystem discovery tools from project recommendations.
 - Recognize CNCF Sandbox, Incubating, and Graduated as maturity stages with limits.
 - Explain why open source status does not by itself establish interoperability or support.
 - Identify the evidence needed to evaluate a component for an operational requirement.
 - Connect project governance, maintenance, security handling, and upgrade planning to architecture decisions.
+:::
+
+```oca-lab
+{
+  "id": "kcna-arch2b-project-fit",
+  "title": "Assess a component for production fit",
+  "type": "branch",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "The team needs a metrics component for a supported cluster version. Its landscape listing is active, but the project page does not state compatibility for that version. What should procurement and platform engineering do next?",
+      "choices": [
+        {
+          "label": "Review project release and maintenance evidence, ask through the documented channel if needed, and run a controlled compatibility evaluation.",
+          "verdict": "best",
+          "outcome": "The decision is based on project and environment evidence.",
+          "explain": "A bounded evaluation tests the missing compatibility claim while release and maintenance records inform lifecycle risk.",
+          "next": "decision"
+        },
+        {
+          "label": "Approve it because landscape inclusion establishes production readiness for every listed environment.",
+          "verdict": "avoid",
+          "outcome": "The version-specific risk remains open.",
+          "explain": "A landscape helps map an ecosystem; it does not certify local compatibility or satisfy the team’s support criteria."
+        }
+      ]
+    },
+    "decision": {
+      "prompt": "The evaluation works on the current cluster, but the project has no documented escalation commitment and the service has a strict response requirement. What decision evidence belongs in the review?",
+      "choices": [
+        {
+          "label": "Record the tested version, operational owner, support gap, upgrade plan, and an alternative or exit condition before approval.",
+          "verdict": "best",
+          "outcome": "The team can decide with the support limitation visible and managed.",
+          "explain": "Local success is relevant but does not create a response guarantee; ownership and exit criteria make the residual risk actionable."
+        },
+        {
+          "label": "Treat successful installation as proof that the project will provide incident response.",
+          "verdict": "avoid",
+          "outcome": "The support requirement is still unmet.",
+          "explain": "Installation testing shows technical behavior in the test environment, not contractual response obligations."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict At change review, a proposed observability component is listed in the CNCF landscape and has many integrations, but its latest release notes show no supported compatibility statement for the cluster version in use; what evidence should decide whether it enters the production design?
+
+Require project-specific compatibility and maintenance evidence, then test the component against the organization’s cluster and operational requirements. Landscape placement and integration count help discovery, but do not establish compatibility or support.
+:::
 
 ## Summary
 

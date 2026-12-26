@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A maintenance engineer inherits a library that mixes classes, constructor functions, and manual prototype assignments for the same domain objects. A review comment claims classes are a separate object system with no connection to prototypes, and a bug follows when a method added to a constructor prototype does not appear on class instances created through a subclass. The ticket asks for one unified explanation of classes as constructor functions, the places where class semantics add stricter rules, and runtime inspections that reveal the structure.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A maintenance engineer inherits a library that mixes classes, constructor functi
 
 Translate a short constructor function example into a class and then back into a function in a lab notebook, listing what must be written differently at each step. The translation exposes which features are sugar, such as method placement, and which are semantic additions, such as private fields, field timing, and the new requirement. Inspect descriptors before and after translation to catch enumerable differences that plain output hides. A second exercise adds a method to a parent prototype after subclass instances already exist and confirms that lookup still finds it, while replacing the prototype object breaks that visibility for earlier instances. Those two outcomes separate adding to a link from replacing a link, a distinction scenario questions probe with care.
 
-Work in a fixed order on each exercise: write the smallest runnable example first, predict the output before running it, then change one detail at a time. JavaScript answers often turn on one distinction at a time, such as own property versus inherited property, or a method call versus a extracted function reference. Isolating that distinction in a tiny script prevents a large example from hiding the exact rule the exam is testing, and it gives you a repeatable check you can rerun after every edit.
-
 ## How it works in practice
 
 The constructor function assigns an enumerable prototype method, while the class installs a non enumerable method, and both greet implementations work through instance lookup.
@@ -81,20 +79,28 @@ console.log(new Fresh("Ada").greet(), new Old("Ada").greet());
 
 Both objects greet correctly because instance lookup searches the instance prototype in either style. The keys listings differ: Fresh.prototype reports no enumerable method keys, while Old.prototype lists greet from the assignment style. That single inspection result proves the models share lookup mechanics while differing in descriptor defaults. Calling Fresh without new would throw, while calling Old without new would misbehave quietly, showing the stricter class rule in action. Exam questions ask learners to translate between styles and predict enumerability, call behaviour, and prototype visibility, and the unified model answers all three from one chain picture.
 
-## Common pitfalls
+### Worked diagnostic: class syntax preserves constructor-function mechanics
 
+A reviewer inspects `class Receipt { total() { return this.amount; } }` and expects `total` to appear as an own enumerable property on every instance. The runtime checks show the opposite: the method is found through `Receipt.prototype`, and it is not enumerable in the same way as an assignment such as `receipt.extra = ...`. This is consistent with class syntax using constructor and prototype mechanics while preserving class-specific rules such as strict mode and requiring `new`. Compare `Object.hasOwn(receipt, "amount")` with `Object.hasOwn(receipt, "total")`, then inspect `Object.getPrototypeOf(receipt) === Receipt.prototype`. These checks distinguish instance fields from shared methods without treating classes as mere textual aliases for older constructor functions.
+
+:::predict A `Receipt` instance has its own `amount` field, but `Object.hasOwn(receipt, "total")` is false and `receipt.total()` works. Where should the method be found?
+The method is shared on `Receipt.prototype`, which is in the instance's prototype chain. Confirm with `Object.getPrototypeOf(receipt) === Receipt.prototype`; the field is an own instance property, while the class method is not.
+:::
+
+:::warning Common pitfalls
 - **Claiming classes have no prototypes.** Class instances use prototype lookup exactly like constructor function instances.
 - **Expecting class methods in Object.keys output.** Class body methods are non enumerable prototype properties.
 - **Replacing a prototype object to add behaviour.** Earlier instances keep the former chain and miss the replacement members.
 - **Assuming omitted class restrictions exist in functions.** Plain calls, hoisting, and sloppy mode remain available to function constructors.
 - **Mixing parallel chains in one mental picture.** Static inheritance follows class links, while method dispatch follows instance prototype links.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain a class as a constructor function with stricter semantics and prototype methods.
 - Predict enumerable differences between assigned prototype methods and class body methods.
 - Trace static inheritance and instance dispatch as parallel chains.
 - State class only restrictions covering calls without new, strict mode, and declaration order.
+:::
 
 ## Summary
 

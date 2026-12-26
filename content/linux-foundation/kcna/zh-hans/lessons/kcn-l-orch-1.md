@@ -1,14 +1,39 @@
 ---
-id: kcn-l-orch-1
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
 lang: zh-hans
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: kcn-l-orch-1
 title: 服务发现与稳定的集群端点
 summary: Service 和 DNS 为不断变化的 Pod 端点提供稳定名称。
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Service
+  checked: '2026-12-12'
+  expect:
+  - ClusterIP
+  - targetPort
+- url: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+  title: DNS for Services and Pods
+  checked: '2026-12-12'
+  expect:
+  - headless Services
+  - fully qualified domain name
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性在线零售商将结账应用拆分为一个 Deployment 和一个数据库 StatefulSet。在一次例行发布期间，结账 Pod 获得了新地址，而一个应用副本仍在尝试连接从旧事故工单中复制的地址。平台运维人员需要一个稳定的集群内目标，并需要一种方法确认流量只到达已就绪的应用副本。
+:::
 
 ## 需要了解的内容
 
@@ -99,22 +124,26 @@ checkout.retail.svc.cluster.local
 | ExternalName | 指向外部名称的 DNS 别名 | 通过 Service 名称引用外部 DNS 名称 | 不代理流量，也不选择 Pod 端点 |
 | 无头 Service | DNS 返回端点地址，不提供虚拟 IP | 需要直接发现端点的客户端 | 客户端负责选择端点并处理连接行为 |
 
-## 常见问题
-
+:::warning 常见问题
 - **在应用配置中保存 Pod IP。** 使用 Service 名称，这样替换 Pod 时就不需要重新配置客户端。
 - **因为 Service 对象存在就认为 selector 正确。** 将 selector 的键和值与当前 Pod 标签进行比较。
 - **混淆 `port` 和 `targetPort`。** 沿流量路径检查客户端访问的端口如何对应到实际进程监听器。
 - **把 DNS 查询成功当作连接正常的证明。** 检查端点、策略、路由、监听器状态以及应用响应。
 - **硬编码集群 DNS 后缀。** 确认集群域，或在适当情况下使用较短的集群内名称。
 - **把 `ExternalName` 当作代理使用。** 它只提供 DNS 间接指向。
+:::
 
-## 考试重点
+:::predict 结账服务名称解析成功，但一次发布后请求失败。EndpointSlices 列出两个 Ready 地址，Service 将端口 80 映射到 targetPort 8080。接下来应检查哪些证据，以区分监听器或策略问题与 DNS 故障？
+从获准的诊断 Pod 测试到 Service 的连接，并确认被选中的容器正在监听 8080。然后检查网络策略和应用日志。名称解析成功且 EndpointSlices 有条目，说明 DNS 记录缺失和选择器没有匹配结果这两种情况不成立；但这不能证明流量已获准通过，也不能证明进程正在接受连接。
+:::
 
+:::exam-lens 考试重点
 - 根据客户端是集群内部客户端还是需要外部暴露，选择 Service 类型。
 - 说明标签 selector 如何将 Service 关联到不断变化的 Pod 副本。
 - 区分 Service 端口、目标端口和节点端口。
 - 在排查服务发现问题时，使用 DNS 名称和 EndpointSlice 作为证据。
 - 认识到 DNS 发现和网络授权是两个独立问题。
+:::
 
 ## 总结
 

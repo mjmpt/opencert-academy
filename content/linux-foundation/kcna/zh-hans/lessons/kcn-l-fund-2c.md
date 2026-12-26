@@ -1,14 +1,40 @@
 ---
 id: kcn-l-fund-2c
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
 lang: zh-hans
 title: 资源配额、限制范围与管理防护措施
 summary: ResourceQuota 限制命名空间的总资源消耗或对象数量。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - ResourceQuota
+  - LimitRange
+  - namespace
+- url: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+  title: kubectl Quick Reference
+  checked: '2026-12-12'
+  expect:
+  - kubectl describe
+  - kubectl get
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 几个团队添加测试工作负载后，研究命名空间已无法再创建 Pod。集群仍有节点，因此首先应确认实际限制来自命名空间配额、单个资源请求，还是节点放置条件。管理员还需要确保修复措施始终限定在已批准的命名空间范围内。
+:::
 
 ## 需要了解的内容
 
@@ -86,21 +112,72 @@ kubectl describe node worker-07
 | Pod 正在运行但未 Ready | 应用健康状况和就绪状态 | 探针路径、容器状态、日志 |
 | Ready Pod 未出现在端点中 | Service 选择或端点条件 | 标签、选择器、就绪状态、EndpointSlice |
 
-## 常见误区
-
+:::warning 常见误区
 - **调度器找不到合适节点时提高配额。** 分别诊断准入和调度。
 - **把 LimitRange 当成总容量控制。** 它为对象设置默认值和范围。
 - **因为 CPU 仍有余量而忽略对象数量配额。** 检查错误信息中指出的配额资源。
 - **未确认受影响的负责人就修改命名空间级配额。**
 - **把 Readiness 和 liveness 探针视为同义词。** 一个控制是否符合接收流量的条件，另一个可以重启容器。
 - **根据低负载时段设置资源值，却不检查有代表性的需求和集群余量。**
+:::
 
-## 考试重点
+:::predict 某命名空间团队报告，新 Pod 被拒绝创建，尽管 YAML 有效。该命名空间已设置 ResourceQuota，此次请求会增加一个 Pod，并申请 CPU 和内存。哪些证据可以区分配额拒绝与资源语法错误？
+读取 API 响应和命名空间事件，并使用 `kubectl describe quota` 检查 ResourceQuota 的用量和硬限制。若准入错误指出 Pod 数量或请求资源已耗尽，说明解析后因配额而被拒绝。如果 API 报告 schema 或数量格式错误，则应修正清单。不要为了让请求通过而移除配额。
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-2c-quota-review",
+  "type": "branch",
+  "title": "处理命名空间配额拒绝",
+  "prompt": "部署请求在准入阶段因配额耗尽而被拒绝。请收集准确的限制证据，然后选择范围受控的处理方式。",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "命名空间事件指出 requests.cpu 超出配额。配额显示 hard 为 4，used 为 4。一份草案建议删除 ResourceQuota。下一步应采取什么行动？",
+      "choices": [
+        {
+          "label": "删除配额，然后重试部署。",
+          "verdict": "avoid",
+          "outcome": "未经审查就移除了准入控制",
+          "explain": "删除配额绕过了命名空间防护措施，也无法证明该请求是否合理。"
+        },
+        {
+          "label": "与命名空间负责人一起审查工作负载请求和配额用量，然后提交合理调整后的请求，或申请获批的配额变更。",
+          "next": "review",
+          "verdict": "best",
+          "outcome": "限制值和用量指出了受约束的资源",
+          "explain": "事件和配额状态提供了具体证据。经过衡量的请求调整或经授权的配额调整能够保留控制措施，并解决明确指出的资源限制。"
+        }
+      ]
+    },
+    "review": {
+      "prompt": "负责人确认，可以在变更窗口内缩减一个已废弃工作负载。调整后应验证什么？",
+      "choices": [
+        {
+          "label": "确认配额用量和新 Pod 请求，然后观察准入及就绪状态，再关闭变更。",
+          "verdict": "best",
+          "outcome": "在准入和运行阶段都检查了容量变更",
+          "explain": "配额可用量决定能否准入，而就绪状态确认工作负载是否实际启动。应将两项结果都记录在变更工单中。"
+        },
+        {
+          "label": "假设 YAML 应用成功就代表问题已解决。",
+          "verdict": "avoid",
+          "outcome": "把 API 接受请求误当成服务健康",
+          "explain": "准入成功并不能证明 Pod 已成功调度或应用已就绪。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens 考试重点
 - 说明 ResourceQuota 与 LimitRange 的区别。
 - 区分准入拒绝、Pending 调度和运行时故障。
 - 利用事件、配额状态、Pod 条件和节点信息确定故障边界。
 - 说明 Readiness 和 liveness 探针的结果与流量处理、容器重启之间的关系。
+:::
 
 ## 总结
 

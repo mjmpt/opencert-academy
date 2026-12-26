@@ -1,14 +1,47 @@
 ---
 id: kcn-l-orch-3b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
 lang: ja
 title: Kubernetes Serviceとクラスター障害の診断
 summary: Service、セレクター、EndpointSlice、DNS、クラスターのシグナルをたどり、接続障害の原因を特定します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  title: Debug Services
+  expect:
+  - EndpointSlices
+  - selector
+  - targetPort
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies
+  expect:
+  - ingress
+  - egress
+  - podSelector
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/
+  title: Debugging Clusters
+  expect:
+  - kubectl get nodes
+  - node controller
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 病院の分析チームから、正常に見えるAPI Podにクラスター内のService経由で接続できないと報告がありました。さらに、あるノード上のワークロードが利用不能になりつつあるというアラートも届きました。プラットフォーム運用者は、Kubernetesオブジェクトを通じてトラフィックの経路をたどり、セレクターやポートの不一致と、より広範なノードまたはコントロールプレーンの問題を区別する必要があります。また、ルーティングを変更したりコンポーネントを再起動したりする前に、証拠を収集する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -100,22 +133,26 @@ DNSクエリが成功した後に接続がタイムアウトする場合、調�
 | 正常な複数のノードにまたがって1つのワークロードが失敗する | ワークロードテンプレート、アプリケーション、共有依存関係 | ノード一覧が正常でも、アプリケーションの健全性は証明されない |
 | 多数のnamespaceで同時に障害が発生する | クラスター内の共有サービスまたはインフラストラクチャの依存関係 | マネージドコントロールプレーンへのアクセスはプロバイダー経由の場合がある |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - Serviceオブジェクトが存在するからといって、セレクターも正しいと考えること。readyなPodのラベルと照合してください。
 - Serviceの`port`と`targetPort`を混同すること、またはcontainerPortの宣言でリスナーが作られると思い込むこと。
 - DNSの成功をエンドツーエンドの接続が証明されたと捉えること。エンドポイント、ポート、ポリシー、アプリケーションの動作まで調査を続けてください。
 - トラフィックの方向とセレクターラベルの両方を確認せず、CNIがポリシーを適用するかも把握しないままNetworkPolicyを編集すること。
 - 1つのアプリケーションの症状を根拠に、ノードやコントロールプレーンのコンポーネントを再起動すること。影響範囲を特定し、クラスターの手順に従ってください。
 - クライアントPodとは異なるホストレベルの診断経路を使い、その結果がワークロードにも当てはまると思い込むこと。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Serviceのトラフィックを、セレクター、EndpointSlice、Podのreadiness、リスナーポートの順にたどる。
 - ServiceのportとtargetPort、ClusterIPとHeadless Serviceの動作を区別する。
 - DNSの結果を、接続テスト全体ではなく、1つのレイヤーの証拠として使う。
 - NetworkPolicyのセレクター、方向、ピア、ポート、実装の対応状況を踏まえて考える。
 - クラスターまたはノードのインシデントと分類する前に、ワークロードとノード間で障害の範囲を比較する。
+:::
+
+:::predict クライアントから`catalog`が時々timeoutすると報告されています。Serviceは存在しDNSで解決されますが、そのEndpointSliceにはreadyなendpointがありません。PodはRunningですが、readiness probeは`/ready`でfailureを返します。同じ時間帯にNetworkPolicyも変更されました。Serviceにbackendがない理由を説明するため、どの証拠を先に確認すべきですか？
+現在のreadiness probeの結果と、アプリケーションの`/ready`の動作を先に調べます。PodがRunningでも、Service endpointとしてreadyとは限りません。DNSの成功は名前解決を確認します。policyはクライアント接続に影響する可能性がありますが、readyなendpointがないEndpointSliceの説明にはなりません。
+:::
 
 ## まとめ
 

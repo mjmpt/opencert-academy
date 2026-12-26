@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small online retailer has three API replicas, but all three landed in one rack after a node pool was rebuilt. A rack switch failure removed the entire service even though the cluster still had healthy capacity elsewhere. The platform ticket asks for a distribution policy that survives a single topology failure without pinning each replica to a particular machine. You must distinguish spreading, anti-affinity, and simple node selection.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,71 @@ Topology labels should reflect real failure boundaries. If two zones share a pow
 
 Observe distribution after both normal scheduling and rollout. A steady-state count can look correct while a rolling update temporarily concentrates new Pods. Inspect the Pod template, selector, rollout strategy, and events as one change. If the scheduler cannot satisfy the policy, decide whether to add capacity, change the rollout pace, or alter the availability requirement. Avoid editing the constraint first simply to make the warning disappear.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the topology label exists everywhere.** Inspect node labels and repair inconsistent metadata before relying on the constraint.
 - **Selecting the wrong Pods.** A selector mismatch means the scheduler counts the wrong population or none at all.
 - **Treating `ScheduleAnyway` as a guarantee.** It influences ranking; it does not force an exact distribution.
 - **Making every rule strict.** Required spread plus required anti-affinity can leave no feasible node during rollout.
 - **Expecting scheduling policy to replace resilience design.** Health checks, capacity, application behavior, and dependencies still determine service recovery.
+:::
 
-## Exam focus
+:::predict A team sees one new Pod remain Pending while existing replicas serve traffic. Its event reports an untolerated taint, and a separate dashboard shows moderate CPU use on that node. What evidence determines whether to change placement policy or the Pod specification?
+Inspect node taints, the Pod tolerations, and the workload’s documented placement intent. Moderate CPU use does not explain an untolerated taint. If the workload is approved for that node pool, add the narrowly scoped matching toleration through the reviewed workload change. Otherwise preserve the taint and use an eligible node.
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-3b-taint-triage",
+  "type": "branch",
+  "title": "Triage a tainted node pool",
+  "prompt": "A workload is Pending with an untolerated taint. Decide whether policy allows placement, then verify the resulting placement.",
+  "start": "intent",
+  "nodes": {
+    "intent": {
+      "prompt": "Events name node-role.kubernetes.io/isolated:NoSchedule. The service owner says this batch worker may use the isolated pool, but the deployment has no toleration. What should the change propose?",
+      "choices": [
+        {
+          "label": "Add the exact approved toleration to the worker template and review the change with the pool owner.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The workload intent matches a specific protected pool",
+          "explain": "The event identifies the blocker, and owner confirmation establishes intended placement. A narrow toleration preserves the node taint for other workloads."
+        },
+        {
+          "label": "Remove the node taint so every pending workload can schedule.",
+          "verdict": "avoid",
+          "outcome": "A node-wide boundary is removed to solve one workload issue",
+          "explain": "Removing the taint broadens access for all workloads and exceeds the evidence for this service."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The updated Pod is scheduled on the isolated node. What confirms the change completed safely?",
+      "choices": [
+        {
+          "label": "Close the ticket when kubectl get shows a node name.",
+          "verdict": "avoid",
+          "outcome": "Scheduling is treated as proof of healthy operation",
+          "explain": "Placement proves only that scheduling succeeded; readiness and workload evidence remain necessary."
+        },
+        {
+          "label": "Check the Pod node, readiness, worker logs, and the expected batch result, then record the change.",
+          "verdict": "best",
+          "outcome": "Placement and service behavior are both confirmed",
+          "explain": "A scheduled state alone does not establish that the worker is ready or processing correctly."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens Exam focus
 - Identify the topology key and label selector in a spread constraint.
 - Contrast hard spread with best-effort balancing.
 - Choose between avoiding co-location and limiting count skew.
 - Recognize why capacity and label quality affect placement.
+:::
 
 ## Summary
 

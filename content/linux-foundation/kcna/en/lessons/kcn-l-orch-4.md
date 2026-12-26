@@ -33,9 +33,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health analytics team is moving a report service from a single-node test cluster into a shared Kubernetes cluster. The Pod restarts correctly, but its local files disappear when the replacement lands on another node. The change request asks for durable storage that follows the workload lifecycle without embedding a provider-specific disk name in the application manifest.
+:::
 
 ## What you need to know
 
@@ -132,22 +132,72 @@ For an expansion change, first verify that the class supports it and that the ba
 | Filesystem mode | Mounted directory tree | Applications read and write files | Are mount path and process permissions correct? |
 | Block mode | Raw device access | Software manages a block device directly | Does the application initialize and use the device safely? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a PVC as the storage itself.** Inspect the bound PV and provider behavior to understand the actual durability and failure domain.
 - **Assuming `ReadWriteOnce` means one Pod.** It describes node-level mounting, and same-node Pods may share it. Use the correct mode and application coordination.
 - **Assuming an omitted class means no class.** A default StorageClass can be assigned. Specify the intended class or explicitly opt out when static matching is required.
 - **Reading Pending as a generic capacity error.** Events often reveal a class, mode, provisioner, or topology mismatch. Use those details before editing the manifest.
 - **Deleting a claim to fix a provisioning problem.** The reclaim policy may delete backing data. Check policy and recovery requirements first.
 - **Equating persistent storage with backup.** Test restores and document backend and application consistency guarantees separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish PV supply, PVC request, StorageClass policy, and Pod consumption.
 - Predict whether static binding or dynamic provisioning is involved from the claim and class.
 - Recognize why `WaitForFirstConsumer` can solve topology-aware placement issues.
 - Interpret access modes and filesystem versus block volume modes accurately.
 - Identify reclaim policy and expansion support as lifecycle concerns.
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-4-delayed-binding-claim",
+  "type": "branch",
+  "title": "Resolve a delayed volume binding",
+  "start": "consumer",
+  "nodes": {
+    "consumer": {
+      "prompt": "PVC `archive-data` is Pending, uses a class with `WaitForFirstConsumer`, and has no Pod reference. Events show no error. What is the next useful check?",
+      "choices": [
+        {
+          "label": "Delete the claim and create it again with the same class",
+          "verdict": "avoid",
+          "outcome": "The recreated claim has the same delayed-binding condition and may introduce reclaim risk.",
+          "explain": "No event points to a failed provisioner, and recreation does not supply a consumer."
+        },
+        {
+          "label": "Inspect the workload manifest and schedule the intended consumer through the normal change process",
+          "verdict": "best",
+          "next": "placement",
+          "outcome": "The scheduler can evaluate consumer placement before the claim binds.",
+          "explain": "The class intentionally delays binding until a consumer provides scheduling context."
+        }
+      ]
+    },
+    "placement": {
+      "prompt": "After the consumer Pod is created, it remains Pending. PVC events now report that no suitable node satisfies the volume topology. What evidence should guide the next action?",
+      "choices": [
+        {
+          "label": "Compare node scheduling constraints with the StorageClass and provisioner topology events",
+          "verdict": "best",
+          "outcome": "The team can determine whether workload constraints or available storage topology prevent placement.",
+          "explain": "The new event identifies a topology and scheduling mismatch after consumer creation."
+        },
+        {
+          "label": "Increase the requested capacity because the Pod has not scheduled",
+          "verdict": "avoid",
+          "outcome": "A larger request may further restrict matching volumes without resolving node topology.",
+          "explain": "The observed failure names node suitability, not insufficient capacity."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A claim remains Pending after a deployment change. Its StorageClass uses `WaitForFirstConsumer`, no Pod references the claim yet, and events show no provisioning error. A teammate proposes deleting and recreating the claim because Pending is treated as a storage failure. What should the operator verify before taking a destructive lifecycle action?
+Confirm whether a consumer Pod has been scheduled and review the claim events and class binding mode. With `WaitForFirstConsumer`, waiting for a consumer is expected. The available evidence does not show a provisioner failure, and deleting the claim could invoke reclaim behavior without addressing the missing consumer.
+:::
 
 ## Summary
 

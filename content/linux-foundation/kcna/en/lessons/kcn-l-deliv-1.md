@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment processor has a Kubernetes service that is deployed manually from engineers’ laptops. During a Friday change window, one team applies a new image while another updates a ConfigMap, and the production version cannot be reconstructed. The platform lead wants a repeatable application delivery path that records what changed, builds a deployable artifact once, and promotes that artifact through environments with review and rollback evidence.
+:::
 
 ## What you need to know
 
@@ -134,22 +134,27 @@ If the rollout causes increased errors, the operator uses the recorded prior dig
 
 These approaches can coexist. For example, CI can build and publish an image, while a GitOps controller handles deployment. The important boundary is that the build output is traceable and the deployment intent is reviewed. Do not assume that a named tool automatically supplies security, approval, or rollback controls. Those properties depend on configuration and operating practice.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Building a different image separately for each environment. Promote the same tested artifact and vary only the configuration that should differ.
 - Treating a mutable image tag as proof of artifact identity. Capture the digest or another immutable artifact identifier.
 - Putting registry passwords in a Dockerfile or command history. Use the build system's secret handling and scoped identity.
 - Assuming Kubernetes builds source code during deployment. Build and publish the image before a Pod references it.
 - Treating a completed rollout as proof that the service works. Check application behavior and service indicators after controller status is healthy.
 - Granting the CI identity cluster-wide administrative access. Scope permissions to the intended deployment target and operation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace the relationship between source, build, image registry, manifest, and running workload.
 - Distinguish the role of CI from the role of CD and identify where a human approval can occur.
 - Explain how declarative desired state and reconciliation support repeatable delivery.
 - Select artifact promotion and provenance practices that make a release reproducible.
 - Recognize that successful Kubernetes rollout status and successful application behavior are different checks.
+:::
+
+:::predict At 16:40, the release record says image tag `api:release-42` passed staging, but the registry shows that tag was pushed again after staging and the production manifest still names the tag; what should the release reviewer require before promotion?
+
+Require the production manifest and release record to identify the exact tested image digest, then verify the deployment uses that digest. The tag’s later movement means the staging evidence no longer proves which image production would pull.
+:::
 
 ## Summary
 

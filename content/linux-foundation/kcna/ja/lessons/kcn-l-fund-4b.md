@@ -1,14 +1,37 @@
 ---
 id: kcn-l-fund-4b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
 lang: ja
 title: 'コンテナ化: ライフサイクルとリソース境界'
 summary: Pod とコンテナのライフサイクルを追い、コンテナの起動と再起動の動作を診断します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container runtime
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業が、サムネイル処理を Kubernetes に移行します。ロールアウト中、新しい Pod は Pending のままになり、古い Pod の1つは繰り返し再起動し、3つ目の Pod はイメージのプルエラーを報告します。運用責任者は、3つすべての症状を修正する1つのコマンドを求めます。エンジニアは、スケジューリング、イメージ取得、プロセス実行を切り分けます。それぞれの段階で証拠と対処方法が異なるためです。
+:::
 
 ## 知っておくべきこと
 
@@ -78,20 +101,71 @@ Pod にノードが割り当てられておらず、イベントにメモリ不�
 
 Probe のタイミングは、実際に観測した起動時間に基づいて決めます。Startup probe は起動に時間がかかる段階を許容できますが、しきい値が長すぎると、本当に停止したプロセスの検出が遅れます。Readiness は、Pod が受け付けるべき作業を反映する必要があります。Liveness は、あらゆる依存先の停止ではなく、回復不能なローカルプロセスの状態を検出する必要があります。こうした選択はユーザーから見た復旧に影響するため、制御されたロールアウトで確認します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **スケジューリングの問題を修正するために probe を変更する。** ノードが割り当てられていない Pod は、アプリケーションの probe 段階に到達していません。
 - **キャッシュ済みイメージが常に使えると考える。** 置き換え先のノードでは、新たにレジストリからプルする必要がある場合があります。
 - **Running と Ready を混同する。** プロセスが存在していても、トラフィックや作業を処理できるとは限りません。
 - **Liveness チェックを厳しくしすぎる。** 早すぎる再起動により、起動の遅いアプリケーションが回復できなくなることがあります。
 - **根拠なく requests を下げる。** 配置後に競合を引き起こしながら、スケジューリングの逼迫を見えにくくする可能性があります。
+:::
 
-## 試験のポイント
+:::predict Deployment 後に新しく作成された Pod が Pending のままです。イベントには topology spread constraint が示されています。クラスターの 1 つのゾーンには空き容量があり、サービスのレプリカは現在 2 つのゾーンに存在します。制約を緩和する前に何を検証すべきですか？
+制約の topology key、selector、適格なドメイン、現在一致する Pod の分布を確認し、ノードラベルとスケジューラーイベントを比較します。1 つのゾーンに空きがあっても、設定された分散ルールを満たせるとは限りません。可用性の目標を維持し、ポリシー変更を検討する前に、不正確なラベルまたは selector を修正します。
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-4b-spread-review",
+  "type": "branch",
+  "title": "トポロジー分散スケジューリングをレビューする",
+  "prompt": "topology spread constraint によりロールアウトが停止しています。ポリシーを変更する前に、分布の証拠またはノードラベルのどちらを修正すべきか判断してください。",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "スケジューラーは分散制約が満たされないと報告しています。zone-c のノードには topology.kubernetes.io/zone ラベルがなく、selector はサービスの 3 つのレプリカすべてに一致します。まず何をすべきですか？",
+      "choices": [
+        {
+          "label": "意図されたゾーン一覧を確認し、インフラ変更手順に従って正確なノードラベルを復元してから、スケジューリングを再評価する。",
+          "next": "observe",
+          "verdict": "best",
+          "outcome": "ドメインの証拠が不完全",
+          "explain": "この制約はトポロジードメインに依存します。検証済みのノードメタデータを修正すれば、可用性ポリシーを維持しつつ、不完全なスケジューラー入力に対処できます。"
+        },
+        {
+          "label": "直ちに制約を ScheduleAnyway に設定する。",
+          "verdict": "avoid",
+          "outcome": "ドメインデータを確認する前にポリシーを弱める",
+          "explain": "強制方法を変えると配置できる場合がありますが、不正確なトポロジー情報を隠し、意図した分散保証を弱めるおそれがあります。"
+        }
+      ]
+    },
+    "observe": {
+      "prompt": "ラベルを修正したところ Pod がスケジュールされました。どのフォローアップ証拠を記録すべきですか？",
+      "choices": [
+        {
+          "label": "Pending の数がゼロになったことだけを記録する。",
+          "verdict": "avoid",
+          "outcome": "待機が解消しても均等な配置の証明にはならない",
+          "explain": "Pending の Pod がなくても、分布が偏っていたりレプリカが Ready でなかったりすることがあります。"
+        },
+        {
+          "label": "ロールアウト中のゾーン別 Pod 分布、readiness、スケジューラーイベントを確認する。",
+          "verdict": "best",
+          "outcome": "意図した分布とワークロードの正常性を確認できる",
+          "explain": "スケジューリング成功後、トポロジー目標とサービスの readiness に照らして確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens 試験のポイント
 - Pod のスケジューリングからイメージ取得、プロセス実行までの流れを追います。
 - `ImagePullBackOff` と再起動を繰り返す症状を区別して解釈します。
 - Requests と limits の違い、および運用への影響を説明します。
 - Readiness、liveness、startup probe が何を伝えるか説明します。
+:::
 
 ## まとめ
 

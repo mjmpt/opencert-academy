@@ -1,14 +1,44 @@
 ---
 id: jsa-l-2.3
 exam: jsa
+exam_version: 'syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)'
+objective_ids:
+- jsa-2.3
 lang: es
-title: "Relacionar las clases con la mecánica de constructores y prototypes"
-summary: "Explique cómo las clases se reducen a funciones constructoras y prototypes, cuándo difiere la semántica de clase y cómo inspeccionar la estructura de una clase en ejecución."
+title: Relacionar las clases con la mecánica de constructores y prototypes
+summary: Explique cómo las clases se reducen a funciones constructoras y prototypes, cuándo difiere la semántica de clase y cómo inspeccionar
+  la estructura de una clase en ejecución.
+origin: ai-draft
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Classes
+  title: Classes (MDN)
+  checked: 2026-12-09
+  expect:
+  - class
+  - constructor
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/prototype
+  title: Object.prototype (MDN)
+  checked: 2026-12-09
+  expect:
+  - prototype
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/class
+  title: Class declarations (MDN)
+  checked: 2026-12-09
+  expect:
+  - class declarations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una ingeniera hereda una biblioteca que mezcla clases, funciones constructoras y asignaciones manuales al prototype para los mismos objetos. Un comentario de revisión afirma que las clases son un sistema separado, sin conexión con los prototypes, y sigue un error cuando un método añadido al prototype de un constructor no aparece en instancias de clase de una subclase. El ticket pide una explicación unificada de clases como constructoras, dónde la semántica de clase añade reglas estrictas, e inspecciones que revelan la estructura.
+:::
 
 ## Lo que necesita saber
 
@@ -39,8 +69,6 @@ Una ingeniera hereda una biblioteca que mezcla clases, funciones constructoras y
 
 Traduzca un ejemplo breve de función constructora a una clase y de vuelta a una función en un cuaderno de laboratorio, enumerando qué debe escribirse distinto en cada paso. La traducción expone qué rasgos son azúcar, como la colocación de métodos, y cuáles son añadidos semánticos, como los campos privados, el momento de los campos y el requisito de new. Inspeccione descriptores antes y después de traducir para atrapar diferencias de enumerabilidad que oculta la salida simple. Un segundo ejercicio añade un método a un prototype padre cuando ya existen instancias de subclase y confirma que la búsqueda aún lo encuentra, mientras que sustituir el objeto prototype rompe esa visibilidad para instancias anteriores. Esos dos resultados separan añadir a un vínculo de sustituir un vínculo, distinción que las preguntas de escenario exploran con cuidado.
 
-Trabaje en orden fijo en cada ejercicio: escriba primero el ejemplo ejecutable más pequeño, prediga la salida antes de ejecutarlo y cambie un detalle cada vez. Las respuestas de JavaScript suelen depender de una sola distinción, como propiedad propia frente a heredada o llamada a método frente a referencia extraída. Aislarla en un script mínimo evita que un ejemplo grande oculte la regla exacta que examina el examen, y le da una comprobación repetible tras cada edición.
-
 ## Cómo funciona en la práctica
 
 La función constructora asigna un método enumerable en el prototype, mientras que la clase instala un método no enumerable, y ambas implementaciones de greet funcionan mediante búsqueda en la instancia.
@@ -59,20 +87,28 @@ console.log(new Fresh("Ada").greet(), new Old("Ada").greet());
 
 Ambos objetos saludan bien, porque la búsqueda recorre el prototype de la instancia en cualquier estilo. Los listados difieren: Fresh.prototype no informa claves de método enumerables, mientras Old.prototype lista greet por el estilo de asignación. Esa inspección prueba que ambos modelos comparten la búsqueda y difieren en predeterminados de descriptor. Fresh sin new lanzaría error, mientras Old sin new se comportaría mal en silencio: la regla estricta de clase en acción. El examen pide traducir entre estilos y predecir enumerabilidad, llamadas y visibilidad, y el modelo unificado responde a todo desde una cadena.
 
-## Errores comunes
+### Diagnóstico resuelto: la sintaxis de clase conserva la mecánica de funciones constructoras
 
+Una persona revisora inspecciona `class Receipt { total() { return this.amount; } }` y espera que `total` aparezca como propiedad propia enumerable en cada instancia. Las comprobaciones del tiempo de ejecución muestran lo contrario: el método se encuentra mediante `Receipt.prototype` y no es enumerable del mismo modo que una asignación como `receipt.extra = ...`. Esto concuerda con que la sintaxis de clase use la mecánica de constructor y prototipo, a la vez que conserva reglas propias como el modo estricto y la obligación de usar `new`. Compare `Object.hasOwn(receipt, "amount")` con `Object.hasOwn(receipt, "total")` y luego inspeccione `Object.getPrototypeOf(receipt) === Receipt.prototype`. Estas comprobaciones distinguen los campos de instancia de los métodos compartidos sin tratar las clases como simples alias textuales de las funciones constructoras antiguas.
+
+:::predict Una instancia de `Receipt` tiene su propio campo `amount`, pero `Object.hasOwn(receipt, "total")` es false y `receipt.total()` funciona. ¿Dónde se debe encontrar el método?
+El método se comparte en `Receipt.prototype`, que forma parte de la cadena de prototipos de la instancia. Confírmelo con `Object.getPrototypeOf(receipt) === Receipt.prototype`; el campo es una propiedad propia de la instancia, mientras que el método de clase no lo es.
+:::
+
+:::warning Errores comunes
 - **Afirmar que las clases no tienen prototypes.** Sus instancias usan búsqueda en el prototype como las constructoras.
 - **Esperar métodos de clase en Object.keys.** Son propiedades no enumerables del prototype.
 - **Sustituir un objeto prototype para añadir comportamiento.** Las anteriores conservan la cadena vieja y pierden los miembros nuevos.
 - **Suponer que en funciones faltan las restricciones de clase.** Allí siguen disponibles llamadas simples, elevación y modo descuidado.
 - **Mezclar las cadenas paralelas en una imagen.** La herencia estática sigue vínculos de clase; el envío de métodos, vínculos de prototype de instancia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explique una clase como constructora estricta con métodos en el prototype.
 - Prediga la enumerabilidad de métodos asignados frente a métodos del cuerpo de clase.
 - Trace la herencia estática y el envío de instancia como cadenas paralelas.
 - Indique las restricciones de clase: sin new, modo estricto y orden de declaración.
+:::
 
 ## Resumen
 

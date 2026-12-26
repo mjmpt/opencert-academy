@@ -1,14 +1,41 @@
 ---
 id: kcn-l-arch-1
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-1
 lang: zh-hans
 title: 可观测性信号与遥测管道
 summary: 选择指标、日志和追踪来诊断云原生服务行为，并了解 Kubernetes 资源指标的作用。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Kubernetes Observability
+  expect:
+  - metrics, logs, and traces
+  - observability
+  - instrumentation
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+  title: Resource metrics pipeline
+  expect:
+  - Metrics Server
+  - resource metrics
+  - kubectl top
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域食品配送商发现其订单 API 间歇性延迟。服务仍然可以访问，但运维人员无法判断请求是在应用、数据库还是繁忙节点上等待。平台团队需要一套监控方案，能够识别发生故障的层级，并保留足够的上下文供下次事故排查使用。
+:::
 
 ## 需要了解的内容
 
@@ -85,22 +112,27 @@ sum(rate(http_requests_total{service="orders-api"}[5m]))
 
 实际复盘会提出三个问题。团队能否检测到用户可见的症状？能否从该症状定位到具体请求或事件？能否确定时间或故障在服务边界间的哪些位置累积？如果某种信号无法支持其中任何一项决策，团队就应在添加它之前，说明其成本和保留期限的合理性。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - 将 `kubectl top` 当成历史监控。它为当前调查和自动扩缩路径提供资源使用情况，不提供留存的应用历史数据。要观察趋势，请使用监控后端。
 - 只使用平均延迟。平均值会掩盖长尾延迟。应检查分布，并选择能反映客户影响的百分位数。
 - 将唯一标识符作为指标标签添加。这会增加时间序列的数量。应在具备适当访问控制的日志或追踪中保留高基数值。
 - 假设 Kubernetes 会安装完整的可观测性技术栈。Kubernetes 提供 API 和遥测集成点，但采集、存储、仪表板和告警需要配置相应组件。
 - 将缺失样本视为健康的零值。应检查目标健康状况和数据新鲜度，让采集故障显现出来。
 - 未传递上下文就期望追踪完整。应验证跨服务边界的检测，并了解采样策略。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分指标、日志和追踪在诊断云原生系统时各自的作用。
 - 认识到 CPU 和内存等资源指标无法提供完整的应用可观测性。
 - 说明检测、采集、存储和查询组件如何协同工作。
 - 识别当标签包含无上限的取值时，指标基数会成为运维问题。
 - 将用户可见的告警与能够缩小受影响组件范围的辅助遥测相匹配。
+:::
+
+:::predict 在 09:14，checkout API 有 18% 的请求返回 HTTP 503，请求延迟从 180 ms 升至 2.4 s，受影响的追踪显示数据库跨度耗时 1.8 s，而 `kubectl top pods` 显示 CPU 使用正常。值班工程师下一步应检查什么信号，以区分数据库饱和与依赖项缓慢？
+
+同时检查数据库连接池和查询时长指标，并查看同一时段的数据库日志，与追踪跨度进行关联。Pod CPU 正常并不能排除连接池饱和或下游服务缓慢。
+:::
 
 ## 总结
 

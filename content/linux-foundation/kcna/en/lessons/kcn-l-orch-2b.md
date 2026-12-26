@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health network is onboarding a vendor-managed reporting workload into a shared cluster. The security review finds that the namespace permits Pods with host networking, while the vendor asks for cluster-wide read access to inspect configuration. The platform team must select a Pod Security Admission rollout mode and determine whether any API permission is actually required.
+:::
 
 ## What you need to know
 
@@ -149,22 +149,26 @@ A successful `can-i` check does not prove that the process is secure or that adm
 | ClusterRole plus RoleBinding | Reusable permission definition, still namespace-limited | Apply a common namespaced rule in selected namespaces |
 | ClusterRoleBinding | Permission grant across cluster scope | Use only when the subject truly needs cluster-wide authority |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Switching directly to Restricted without inventorying workloads.** Observe audit and warning findings, remediate templates, then enforce deliberately.
 - **Assuming audit or warn rejects a request.** Only enforcement mode rejects the violating Pod request.
 - **Treating a ClusterRole as automatically cluster-wide in every use.** A RoleBinding can scope its grant to one namespace.
 - **Using ClusterRoleBinding for a namespaced application need.** Prefer the narrowest binding scope that serves the workflow.
 - **Granting API access because a library supports discovery.** Confirm which calls the application actually makes.
 - **Copying `resourceNames` rules without testing list or watch behavior.** Name restrictions depend on supported verbs and request selectors.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare Privileged, Baseline, and Restricted at a high level.
 - Identify the effects of namespace `enforce`, `audit`, and `warn` labels.
 - Explain how a RoleBinding affects the scope of a referenced ClusterRole.
 - Select least-privilege RBAC resources, verbs, subjects, and binding scope.
 - Recognize that Pod admission, API authorization, and network enforcement solve different problems.
+:::
+
+:::predict A deployment request is rejected with a Pod Security Admission enforcement message for a hostPath mount. The same service account can create Pods in the namespace, and its RoleBinding has no permission to update namespace labels. Which control rejected this request, and what evidence should guide the remediation?
+Pod Security Admission rejected the Pod at admission because the namespace enforcement profile disallows the requested field. RBAC allowed the create request to reach admission. Review whether the workload can use an approved volume and the namespace policy before considering any controlled profile change; granting more RBAC does not fix a Pod security violation.
+:::
 
 ## Summary
 

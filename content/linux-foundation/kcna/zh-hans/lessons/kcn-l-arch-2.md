@@ -1,14 +1,41 @@
 ---
 id: kcn-l-arch-2
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-2
 lang: zh-hans
 title: 系统设计中的云原生原则
 summary: 将声明式管理、松耦合、弹性、自动化、可观测性和安全性应用于基于 Kubernetes 的服务。
+origin: ai-draft
+sources:
+- url: https://www.cncf.io/about/who-we-are/
+  title: Who We Are | CNCF
+  expect:
+  - The Cloud Native Computing Foundation (CNCF) hosts critical components
+  - Cloud Native Landscape
+  - open source projects
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/overview/what-is-kubernetes/
+  title: What is Kubernetes?
+  expect:
+  - declarative configuration
+  - facilitate both declarative configuration and automation
+  - large, rapidly growing ecosystem
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域医疗网络正将一批由人工管理的虚拟机替换为容器化服务。各团队希望使用 Kubernetes，因为他们对此很熟悉，但设计评审发现服务之间耦合紧密、故障转移步骤依赖人工操作，而且配置只记录在运维人员的笔记中。平台负责人要求团队在选择工具之前，说明设计应满足哪些云原生原则。
+:::
 
 ## 您需要了解的内容
 
@@ -106,22 +133,27 @@ kubectl describe deployment appointments-api -n scheduling
 
 随后，团队会在非生产环境中开展受控故障演练。他们删除一个 API Pod，并检查另一个实例是否能处理请求、警报是否准确报告事件，以及延迟是否保持在服务目标范围内。他们还会单独测试数据库恢复，因为替换 API Pod 并不能恢复数据库状态。通过这些测试，团队可以将“平台具有弹性”之类的模糊说法转化为与已记录故障假设相关的证据。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - 将云原生视为公有云的同义词。架构和运维模式比托管位置更重要。
 - 假定 Kubernetes 能保证应用可用性。控制器可以重新创建工作负载，但容量、拓扑、依赖关系和状态决定了恢复能力。
 - 将每个应用都拆分为微服务。额外的网络边界会带来延迟和部分故障，只有独立所有权或扩展需求足以证明其合理时才应采用。
 - 将清单应用成功视为发布健康的证明。API 接受对象后，还要检查发布状态和服务行为。
 - 无限重试每个失败请求。重试可能会在中断期间增加负载，应采用有界且经过审慎设计的策略。
 - 将凭据放入版本化清单。应使用受控的机密信息交付机制，并限制对最终值的访问。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明声明式配置和协调机制如何关联到期望状态。
 - 理解 Kubernetes 提供编排机制，但不保证应用可靠性。
 - 比较松耦合组件与依赖内部实现细节的设计。
 - 将自动化、可观测性和安全性与云原生运维联系起来。
 - 识别为什么仅有副本并不能证明可用性或可恢复性。
+:::
+
+:::predict 14:20，报表生成 Deployment 已成功，但其中一个副本无法访问队列，其他副本仍在处理任务。清单声明了三个副本和健康检查，队列端点没有变化。团队应首先调查哪项设计属性？
+
+先调查组件之间的服务边界和依赖连接，并检查该副本的网络、身份与配置证据。副本数和健康检查并不能保证每个实例都能访问队列；应确认故障是否被隔离，以及队列依赖是否形成共同故障点。
+:::
 
 ## 总结
 

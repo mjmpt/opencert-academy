@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company moves a thumbnail processor into Kubernetes. During a rollout, new Pods remain Pending, one old Pod repeatedly restarts, and a third reports an image pull error. The operations lead wants one command that fixes all three symptoms. The engineer instead separates scheduling, image retrieval, and process execution, because each stage has different evidence and remediation.
+:::
 
 ## What you need to know
 
@@ -102,20 +102,71 @@ A rollout can produce mixed versions temporarily. If a new digest fails to start
 
 Probe timing should be grounded in startup observations. A startup probe can allow a slow initialization phase, but overly long thresholds delay detection of a genuinely stuck process. Readiness should reflect the work the Pod is expected to accept. Liveness should detect an unrecoverable local process condition, not every dependency outage. These choices affect user-visible recovery, so verify them during a controlled rollout.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Changing probes to fix a scheduling problem.** A Pod without a node has not reached the application probe stage.
 - **Treating a cached image as guaranteed availability.** A replacement node may need a fresh registry pull.
 - **Confusing Running with Ready.** A process can exist and still be unable to serve traffic or work.
 - **Setting aggressive liveness checks.** Premature restarts can prevent a slow application from recovering.
 - **Lowering requests without evidence.** This may hide scheduling pressure while causing contention after placement.
+:::
 
-## Exam focus
+:::predict A newly created Pod stays Pending after a deployment. Its events cite a topology spread constraint, while the cluster has free capacity in one zone and the service currently has replicas in two zones. What should be verified before relaxing the constraint?
+Inspect the constraint’s topology key, selector, eligible domains, and current matching Pod distribution, then compare node labels and scheduling events. Free capacity in one zone does not prove that the configured spread rule can be satisfied. Preserve the availability goal and correct inaccurate labels or selectors before considering a documented policy change.
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-4b-spread-review",
+  "type": "branch",
+  "title": "Review topology spread scheduling",
+  "prompt": "A rollout stalls under a topology spread constraint. Determine whether the distribution evidence or node labeling needs correction before changing policy.",
+  "start": "inspect",
+  "nodes": {
+    "inspect": {
+      "prompt": "The scheduler reports an unsatisfied spread constraint. Nodes in zone-c have no topology.kubernetes.io/zone label, while the selector matches all three service replicas. What should happen first?",
+      "choices": [
+        {
+          "label": "Verify the intended zone inventory and restore accurate node labels through the infrastructure change process, then reassess scheduling.",
+          "next": "observe",
+          "verdict": "best",
+          "outcome": "The domain evidence is incomplete",
+          "explain": "The constraint depends on topology domains. Correcting verified node metadata preserves the availability policy and addresses incomplete scheduler input."
+        },
+        {
+          "label": "Set the constraint to ScheduleAnyway immediately.",
+          "verdict": "avoid",
+          "outcome": "The policy is weakened before checking domain data",
+          "explain": "Changing enforcement may allow placement while hiding inaccurate topology information and reducing the intended spread guarantee."
+        }
+      ]
+    },
+    "observe": {
+      "prompt": "Labels are corrected and the Pod schedules. Which follow-up evidence should be captured?",
+      "choices": [
+        {
+          "label": "Record only that the Pending count reached zero.",
+          "verdict": "avoid",
+          "outcome": "A cleared queue does not prove balanced placement",
+          "explain": "No Pending Pods can coexist with poor distribution or unready replicas."
+        },
+        {
+          "label": "Review Pod distribution by zone, readiness, and scheduler events through the rollout.",
+          "verdict": "best",
+          "outcome": "The intended distribution and workload health are observable",
+          "explain": "A successful schedule should be checked against the topology objective and service readiness."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens Exam focus
 - Follow the path from Pod scheduling to image retrieval to process execution.
 - Interpret `ImagePullBackOff` and repeated restart symptoms differently.
 - Distinguish requests from limits and their operational effects.
 - Explain what readiness, liveness, and startup probes communicate.
+:::
 
 ## Summary
 

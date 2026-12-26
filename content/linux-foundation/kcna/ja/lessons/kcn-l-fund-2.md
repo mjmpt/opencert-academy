@@ -1,14 +1,39 @@
 ---
 id: kcn-l-fund-2
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
 lang: ja
 title: クラスターリソースの調査と整理
 summary: NamespaceはNamespaceスコープのリソースを範囲化しますが、それだけで完全な分離を実現するわけではありません。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+  title: Namespaces
+  checked: '2026-12-12'
+  expect:
+  - Namespaces
+  - namespaced
+- url: https://kubernetes.io/docs/tasks/administer-cluster/namespaces/
+  title: Administering Namespaces
+  checked: '2026-12-12'
+  expect:
+  - kubectl get namespaces
+  - namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 大学のプラットフォームチームは、1つのKubernetesクラスターで授業、研究、共有サービスを支援しています。学期登録の時期に、未使用のテスト用Namespaceを削除する依頼が届きました。この時期に誤ったリソースを削除すると、進行中の授業が中断するおそれがあります。作業者には、安全なインベントリ方法、明確なNamespace境界、そして対応前に所有者を特定できる証拠が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -89,21 +114,25 @@ kubectl get events -n teaching-test --sort-by=.metadata.creationTimestamp
 | ラベルセレクター | キーと値のラベルに一致するオブジェクト | メタデータでリソースの照会対象を絞り込む |
 | フィールドセレクター | 対応するAPIフィールドに一致するオブジェクト | 任意のテキストではなく、対応フィールドで絞り込む |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **デフォルトNamespaceが意図した対象だと思い込む。** コンテキストを確認し、`-n`を明示してください。
 - **`get all`を完全なインベントリとして使う。** 依存関係や一般的でないオブジェクト種別も照会してください。
 - **Namespace境界だけで完全にセキュリティ分離されると考える。** RBAC、ネットワークポリシー、クォータを確認してください。
 - **Forbidden応答を、オブジェクトが存在しない証拠だと考える。** アクティブなIDと権限を確認してください。
 - **所有者と永続データへの依存関係を確認する前にNamespaceを削除する。**
 - **コマンド出力やチケットにSecretの値を記録する。** 名前のインベントリとアクセス確認は分けて行ってください。
+:::
 
-## 試験のポイント
+:::predict 登録期間中、クリーンアップチケットにはNamespace `teaching-test` とあります。現在のコンテキストは `research-prod` で、インベントリでは `teaching-test` にスケジュール済みジョブとPersistentVolumeClaimがあり、所有者アノテーションも確認できます。名前または現在のコンテキストだけを根拠に、このNamespaceを削除して安全だと言えますか。
+いいえ。コンテキストはクラスターと認証情報を特定しますが、`teaching-test`が未使用である証拠にはなりません。スケジュール済みジョブとclaimは具体的な依存関係であり、所有者アノテーションについて担当チームへの確認が必要です。読み取り専用でNamespaceを明示した調査を続け、サービスの手順に沿って保持要件と所有者を確認してください。Namespaceの削除は、その中のNamespaceスコープのリソースを削除します。一時的に見える名前だけでは、クリーンアップの根拠として不十分です。
+:::
 
+:::exam-lens 試験のポイント
 - Namespaceスコープのリソースとクラスター全体のスコープを持つリソースを区別します。
 - コンテキストとNamespaceの明示的なフラグを使い、読み取り専用の照会対象を正確に指定します。
 - ラベル、イベント、所有者参照を使ってインベントリを作成します。
 - Namespace削除に所有者と依存関係の確認が必要な理由を説明します。
+:::
 
 ## まとめ
 

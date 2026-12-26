@@ -1,14 +1,42 @@
 ---
 id: kcn-l-deliv-1b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-1
 lang: zh-hans
 title: 选择并控制 Kubernetes 发布策略
 summary: 比较滚动更新、Recreate、金丝雀和蓝绿发布，然后规划晋级与回滚。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments
+  expect:
+  - RollingUpdate
+  - maxSurge
+  - maxUnavailable
+  - rollout undo
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Managing Kubernetes Objects
+  expect:
+  - declarative management
+  - kubectl apply
+  - configuration file
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司将在一场直播活动前发布字幕服务的新版本。上一版能够处理正常流量，但新构建版本更改了一个依赖项，团队希望限制缺陷造成的影响。发布经理需要选择一种发布方式，明确哪些证据会阻止晋级，并保留一条快速恢复到已知版本的路径。
+:::
 
 ## 您需要了解的内容
 
@@ -110,22 +138,26 @@ kubectl rollout status deployment/caption-api -n media
 
 对于未来风险更高的更改，公司可以运行独立的候选 Deployment，并将一小组有代表性的用户流量路由到其中。团队会比较候选版和稳定版的服务指标，然后按计划分阶段增加流量。如果 Ingress 或服务网格无法按百分比分配流量，团队必须采用受支持的替代方案，不能仅仅因为运行了两个 Deployment 就称其为金丝雀发布。
 
-## 常见误区
-
+:::warning 常见误区
 - 认为滚动更新会评估业务正确性。它检查的是控制器进度；应另外验证面向用户的信号。
 - 设置 `maxUnavailable` 时没有考虑副本数和服务容量。发布前应计算可容忍的容量下降。
 - 为避免版本混跑而选择 `Recreate`，却没有考虑停机。应确认版本能否安全共存，并规划服务中断。
 - 将两个 Deployment 称为金丝雀发布，却没有拆分流量。应配置路由机制并定义有代表性的用户群。
 - 回滚 Deployment 时忽略数据更改或 GitOps 事实来源。应检查兼容性，并一并恢复声明的配置。
 - 过早删除先前的镜像或修订版本。应根据保留策略保留恢复所需的制品和配置。
+:::
 
-## 考试重点
+:::predict 活动字幕服务有两个运行 2.4 版的副本。其中一个仅在真实流量下错误率升高，另一个保持健康。部署历史显示最近进行过滚动更新，而 Service 仍同时选择这两个 Pod。哪些证据应阻止发布继续推进？采取行动前，团队应核实哪个回滚目标？
+应先暂停晋级，并检查异常 Pod 的请求错误率、就绪状态、事件和日志，同时确认 Service 是否确实向两个 Pod 发送流量。单个副本在真实流量下出现错误，已经足以要求调查，不能因为另一个副本健康就忽略。核实 Deployment 的历史修订版本及其模板，确认回滚目标是已知稳定的版本，并检查数据和配置兼容性。回滚会恢复工作负载修订版本，不会自动撤销数据库变更或其他系统变化。
+:::
 
+:::exam-lens 考试重点
 - 根据可用性和版本兼容性比较 `RollingUpdate` 与 `Recreate`。
 - 说明 Deployment 更新期间 `maxSurge` 和 `maxUnavailable` 的控制内容。
 - 区分工作负载滚动更新完成与应用层面成功。
 - 识别 canary 和 blue-green 模式所需的额外流量管理。
 - 选择与命令式部署或 GitOps 协调方式相匹配的回滚方法。
+:::
 
 ## 总结
 

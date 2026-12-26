@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A team considers adding a helper method to every array through Array.prototype so that application code can call it directly. The proposal promises convenience, yet a shared library then iterates an array with for in and unexpectedly meets the helper name. A second proposal patches String.prototype trim handling for one legacy screen. The design review asks when built in extension is ever acceptable, what breaks in enumeration and compatibility, and which local alternatives achieve the same result safely.
+:::
 
 ## What you need to know
 
@@ -61,8 +61,6 @@ A team considers adding a helper method to every array through Array.prototype s
 
 Demonstrate the enumeration leak in a scratch script by adding an enumerable helper to Array.prototype, looping over a plain array with for in, and recording the extra key. Then remove the helper and repeat the loop to confirm the surface returns to indexes only. That before and after observation makes global scope tangible in a way prose cannot. Next, rewrite one hypothetical patched call site using a local helper function and compare import requirements between the two versions. The local version names its dependency at the module boundary, while the patched version hides the dependency in global mutation order, which explains why reviewers prefer explicit helpers in maintainable codebases and why exam options favour local solutions.
 
-Prefer reading values through the same operations the exam will use: property access, iteration, explicit method calls on instances, and console output of typeof or Object.keys results. When a result surprises you, narrow the snippet until only one mechanism remains, such as prototype lookup, coercion, or receiver binding. Small experiments with one moving part settle these questions faster than rereading a definition.
-
 ## How it works in practice
 
 A local helper function returns the last element or null without touching Array.prototype, and the for in loop shows only index keys because nothing enumerable was added to the prototype.
@@ -79,20 +77,28 @@ for (const key in values) {
 
 The helper returns 3 for the populated array and null for the empty one, covering the edge case explicitly at the call site. The loop prints only the index keys 0, 1, and 2, demonstrating the clean enumeration surface that local helpers preserve. Had lastOrNull been assigned to Array.prototype by default assignment, enumerable helper names could leak into such loops and surprise unrelated code watching array behaviour. Exam scenarios ask learners to reject built in patching for application helpers and to predict enumeration fallout when patching is described, so naming scope, visibility, and collision risk provides the complete answer in each case.
 
-## Common pitfalls
+### Diagnostic follow-up
 
+A shared `for...in` loop begins returning `lastOrNull` after a library adds that helper by assignment to `Array.prototype`. Check whether the prototype property is enumerable and inherited by each array. Application helpers belong in local functions or a dedicated utility module, not on built-in prototypes. If a reviewed compatibility layer truly requires an extension, its descriptor and collision behavior must be deliberate and tested across consumers. Do not hide the symptom by filtering one helper name in a single loop; other code can still observe the changed prototype surface.
+
+:::predict A `for...in` loop starts returning `lastOrNull` after a library assigns it to `Array.prototype`. What should be checked and corrected?
+Check whether the inherited prototype property is enumerable. Move an application helper to local or module scope instead of patching the built-in prototype; test consumers for collisions rather than filtering one name in one loop.
+:::
+
+:::warning Common pitfalls
 - **Patching Array.prototype for application convenience.** The change is realm wide and couples unrelated code to one team helper.
 - **Adding enumerable helpers to shared prototypes.** for in loops over instances can encounter helper names and break downstream logic.
 - **Choosing generic helper names.** Collisions with libraries or future built ins silently redirect calls.
 - **Assuming patching crosses realm boundaries.** Iframes and workers carry separate built in prototypes.
 - **Reaching for prototype edits before local helpers.** A plain imported function covers most cases with explicit scope and no global risk.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - State the realm wide scope of adding properties to built in prototypes.
 - Predict enumeration fallout from enumerable helpers installed by assignment.
 - Name collision and compatibility risks from shared surface modification.
 - Choose local functions, wrappers, or subclasses over built in patching for application helpers.
+:::
 
 ## Summary
 

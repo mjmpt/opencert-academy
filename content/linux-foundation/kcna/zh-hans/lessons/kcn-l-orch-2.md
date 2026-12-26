@@ -1,14 +1,41 @@
 ---
 id: kcn-l-orch-2
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
 lang: zh-hans
 title: Kubernetes 身份与工作负载安全
 summary: 区分 API 身份、RBAC 权限、Pod 准入策略和 Secret 保护。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/overview/
+  title: Kubernetes Security Overview
+  expect:
+  - Authentication
+  - Authorization
+  - Pod Security Standards
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: RBAC good practices
+  expect:
+  - least privilege
+  - RoleBindings
+  - ServiceAccounts
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商正在为支付对账服务准备一个新命名空间。部署团队请求一个 ServiceAccount 令牌、对 Secrets 的广泛访问权限，以及特权 Pod，因为镜像初始化步骤在当前策略下失败。平台运维人员必须确定哪些 Kubernetes 安全控制分别适用于这些请求，并在发布窗口前提出范围有限且可测试的变更。
+:::
 
 ## 需要了解的内容
 
@@ -111,22 +138,72 @@ kubectl auth can-i create pods -n payments --as=system:serviceaccount:payments:r
 | NetworkPolicy | 哪些选定的网络连接允许通过？ | Pod 流量，取决于插件支持情况 | 工作进程是否只能访问所需服务？ |
 | Secret 保护 | 谁可以检索敏感配置？ | Secret API 访问和存储保护 | 访问、加密和暴露路径是否受到控制？ |
 
-## 常见误区
-
+:::warning 常见误区
 - **把有效令牌当作权限。** 身份验证确立身份，RBAC 决定是否允许 API 操作。
 - **给默认 ServiceAccount 添加权限。** 使用专用账号，避免无关工作负载继承应用访问权限。
 - **认为命名空间就是完整的安全边界。** 检查集群范围的绑定、网络控制和间接访问路径。
 - **把 Pod Security Admission 与运行时保护混为一谈。** 准入会评估对象请求，但不会检测之后发生的所有行为。
 - **把 Base64 编码称为加密。** 应保护 Secret 访问，并在需要时配置存储加密。
 - **用特权模式绕过不明确的错误。** 确定具体需要的 capability 或文件系统条件，并且只授予必要权限。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分请求流程中的身份验证、授权和准入控制。
 - 说明 Role、ClusterRole 及其绑定在作用域上的区别。
 - 理解为什么工作负载应使用专用 ServiceAccount 和最小 RBAC 权限。
 - 识别 Pod Security Admission 配置文件和命名空间标签的用途。
 - 区分 Secret 处理和网络控制与 RBAC 权限。
+:::
+
+:::predict 支付 Pod 有有效的投射式 ServiceAccount 令牌，但列出 Secrets 的 API 请求返回 Forbidden。支付端点无需访问 Kubernetes API，命名空间还对请求特权模式的设置发出了 Pod Security Admission 警告。应先执行什么变更，才能区分身份验证、RBAC 和准入控制？
+为该工作负载设置 `automountServiceAccountToken: false`，单独检查镜像初始化失败的原因后移除不必要的特权请求。有效令牌和 Forbidden 表明授权不足，但该应用没有访问 API 的需求。不要用读取 Secret 的权限处理无关的启动或准入问题。
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-2-payment-identity-admission",
+  "type": "branch",
+  "title": "区分支付工作负载身份与准入控制",
+  "start": "token",
+  "nodes": {
+    "token": {
+      "prompt": "支付进程只调用外部端点。Pod 自动挂载令牌，团队在收到 Forbidden 后要求列出 Secret 的权限。先做哪项最小范围的修正？",
+      "choices": [
+        {
+          "label": "将默认 ServiceAccount 绑定到集群范围的 Secret 读取角色",
+          "verdict": "avoid",
+          "outcome": "其他 Pod 也可能获得广泛的 Secret 访问权限。",
+          "explain": "Forbidden 并不能证明外部支付调用需要访问 Secret。"
+        },
+        {
+          "label": "为此 Pod 关闭 ServiceAccount 令牌自动挂载并验证外部调用",
+          "verdict": "best",
+          "next": "admission",
+          "outcome": "已移除闲置的 API 凭据，仍可测试实际应用路径。",
+          "explain": "工作负载不需要访问 Kubernetes API。Forbidden 反映授权问题，但授予 Secret 访问权限会增加不必要的权限。"
+        }
+      ]
+    },
+    "admission": {
+      "prompt": "关闭令牌挂载后仍无法启动。新 Pod 规约请求特权模式，命名空间强制策略拒绝该请求。发布负责人应怎么做？",
+      "choices": [
+        {
+          "label": "查明初始化为何需要特权，尽量使用已批准的非特权配置",
+          "verdict": "best",
+          "outcome": "团队修正了被拒绝的 Pod 字段，同时保留命名空间策略。",
+          "explain": "当前阻碍是准入策略。修改 RBAC 无法让被禁止的 Pod 规约通过准入。"
+        },
+        {
+          "label": "修改 RoleBinding，允许部署团队执行更多操作",
+          "verdict": "avoid",
+          "outcome": "相同的 Pod 规约仍会被准入策略拒绝。",
+          "explain": "提交对象的授权与对该对象的准入验证是两个独立环节。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

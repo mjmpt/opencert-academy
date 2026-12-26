@@ -35,9 +35,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company is releasing a new version of its caption service before a live event. The previous release handled normal traffic, but the new build changes a dependency and the team wants to limit the impact of a defect. The release manager needs to choose a rollout approach, define what evidence will stop promotion, and preserve a quick path back to a known version.
+:::
 
 ## What you need to know
 
@@ -139,22 +139,27 @@ In a GitOps-managed environment, the operator instead updates the declared image
 
 For a higher-risk future change, the company could run a separate candidate Deployment and route a small representative cohort to it. The team would compare candidate and stable service metrics, then increase traffic in planned stages. If the ingress or mesh cannot route by percentage, the team must use a supported alternative rather than describing two Deployments as a canary by themselves.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Assuming a rolling update evaluates business correctness. It checks controller progress; verify user-facing signals separately.
 - Setting `maxUnavailable` without considering the number of replicas and the service's capacity. Calculate the tolerated reduction before rollout.
 - Choosing `Recreate` to avoid mixed versions without accounting for downtime. Confirm whether version overlap is unsafe and plan a service interruption.
 - Calling two Deployments a canary without traffic splitting. Configure a routing mechanism and define a representative cohort.
 - Rolling back a Deployment while ignoring data changes or a GitOps source of truth. Check compatibility and restore the declared configuration too.
 - Deleting the prior image or revision too early. Keep the artifacts and configuration needed for recovery according to retention policy.
+:::
 
-## Exam focus
+:::predict The event caption service has two replicas on version 2.4. One reports an increased error rate only under live traffic, while the other remains healthy. The deployment history shows a recent rolling update and the Service still selects both Pods. What evidence should stop promotion, and which rollback target should the team verify before acting?
+Pause promotion and compare the affected Pod, rollout history, and application error evidence against the previous stable revision. The Service selecting both replicas means a routing selector mismatch is not supported by the current evidence. Because one replica is healthy and one is not, first establish whether the new build or its traffic interaction explains the difference. Confirm the prior revision and its configuration before using a rollback. A rollout strategy limits exposure only when the team defines observable stop conditions and keeps a known-good revision available.
+:::
 
+
+:::exam-lens Exam focus
 - Compare `RollingUpdate` and `Recreate` based on availability and version compatibility.
 - Explain what `maxSurge` and `maxUnavailable` control during a Deployment update.
 - Distinguish workload rollout completion from application-level success.
 - Identify the extra traffic management needed for canary and blue-green patterns.
 - Select a rollback method that matches imperative deployment or GitOps reconciliation.
+:::
 
 ## Summary
 

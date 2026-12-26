@@ -1,14 +1,41 @@
 ---
 id: kcn-l-deliv-1
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-1
 lang: ja
 title: Kubernetesの追跡可能なデリバリーパスを構築する
 summary: ソースの変更、ビルド済みイメージ、レジストリのアーティファクト、宣言的な構成、デプロイの証跡をつなぎます。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  expect:
+  - image digest
+  - imagePullPolicy
+  - registry
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments
+  expect:
+  - RollingUpdate
+  - maxSurge
+  - desired state
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の決済事業者では、エンジニアのノートPCから手動でKubernetesサービスをデプロイしています。金曜日の変更作業中、あるチームが新しいイメージを適用し、別のチームがConfigMapを更新したため、本番環境のバージョンを再現できなくなりました。プラットフォームリードは、変更内容を記録し、デプロイ可能なアーティファクトを一度だけビルドし、レビューとロールバックの証跡を残しながら環境間で昇格させる、再現可能なアプリケーションデリバリーパスを求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -106,22 +133,27 @@ kubectl describe deployment payments-api -n payments
 
 これらの方式は併用できます。たとえば、CIでイメージをビルドして公開し、GitOpsコントローラーでデプロイできます。重要なのは、ビルド出力を追跡可能にし、デプロイの意図をレビューすることです。ツールの名前だけでセキュリティ、承認、ロールバックの管理策が備わるとは限りません。そうした特性は、構成と運用方法によって決まります。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - 環境ごとに別のイメージをビルドすること。テスト済みの同じアーティファクトを昇格させ、変更すべき構成だけを環境に合わせます。
 - 変更可能なイメージタグをアーティファクトの識別証明として扱うこと。ダイジェストなど、変更されないアーティファクト識別子を記録します。
 - レジストリのパスワードをDockerfileやコマンド履歴に記載すること。ビルドシステムのシークレット管理機能と用途を限定したIDを使います。
 - デプロイ時にKubernetesがソースコードをビルドすると考えること。Podが参照する前にイメージをビルドして公開します。
 - ロールアウト完了をサービス動作の証明とみなすこと。コントローラーの状態が正常になった後、アプリケーションの動作とサービス指標を確認します。
 - CIのIDにクラスター全体の管理者権限を与えること。対象のデプロイ先と操作に権限を限定します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ソース、ビルド、イメージレジストリ、マニフェスト、実行中のワークロードの関係を追跡します。
 - CIの役割とCDの役割を区別し、人による承認がどこで行われるかを特定します。
 - 宣言的な望ましい状態と調整が、再現可能なデリバリーをどう支えるかを説明します。
 - リリースの再現性を高めるアーティファクト昇格と出所追跡の実践方法を選びます。
 - Kubernetesのロールアウト成功とアプリケーション動作の成功は、別々に確認する必要があると理解します。
+:::
+
+:::predict 16:40の時点で、release recordにはimage tag `api:release-42`がstagingを通過したとあります。しかしregistryではstaging後に同じtagが再度pushされており、production manifestは依然そのtagを指定しています。promotionの前にrelease reviewerは何を要求すべきですか？
+
+production manifestとrelease recordの両方に、テスト済みの正確なimage digestを記録し、deploymentがそのdigestを使うことを確認します。tagが後から別のimageを指すようになったため、stagingの証跡だけではproductionが取得するimageを特定できません。
+:::
 
 ## まとめ
 

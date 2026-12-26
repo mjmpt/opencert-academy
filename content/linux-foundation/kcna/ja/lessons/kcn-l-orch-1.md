@@ -1,14 +1,39 @@
 ---
-id: kcn-l-orch-1
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
 lang: ja
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: kcn-l-orch-1
 title: Service discovery と安定したクラスターエンドポイント
 summary: Service と DNS により、変化する Pod エンドポイントに対してクライアントに安定した名前を提供します。
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Service
+  checked: '2026-12-12'
+  expect:
+  - ClusterIP
+  - targetPort
+- url: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+  title: DNS for Services and Pods
+  checked: '2026-12-12'
+  expect:
+  - headless Services
+  - fully qualified domain name
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域のオンライン小売業者は、チェックアウトアプリケーションを Deployment とデータベースの StatefulSet に分割しました。定期的なロールアウト中にチェックアウト Pod のアドレスが新しくなりましたが、アプリケーションのレプリカの1つは、古いインシデントチケットからコピーしたアドレスへの接続を試み続けています。プラットフォーム運用者には、クラスター内で安定した接続先と、トラフィックが Ready 状態のアプリケーションレプリカだけに届いていることを確認する方法が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -99,22 +124,26 @@ checkout.retail.svc.cluster.local
 | ExternalName | DNS エイリアスで外部名を参照 | Service 名を通じて外部 DNS 名を参照 | プロキシ処理も Pod エンドポイントの選択も行わない |
 | Headless Service | 仮想 IP を介さず、DNS がエンドポイントアドレスを返す | エンドポイントを直接検出する必要があるクライアント | エンドポイント選択と接続動作はクライアントが処理する |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **Pod IP をアプリケーション設定に保存する。** Pod の置き換え時にクライアント設定を変更せずに済むよう、Service 名を使用してください。
 - **オブジェクトが存在するから Service セレクターも正しいと思い込む。** セレクターのキーと値を、稼働中の Pod ラベルと比較してください。
 - **`port` と `targetPort` を混同する。** クライアント向けポートから実際のプロセスのリスナーまでをたどってください。
 - **DNS ルックアップの成功を接続性の証拠とみなす。** エンドポイント、ポリシー、ルーティング、リスナーの状態、アプリケーションの応答を確認してください。
 - **クラスターの DNS サフィックスを固定で記述する。** クラスターのドメインを確認するか、適切な場合はクラスター内で使える短い名前を使用してください。
 - **`ExternalName` をプロキシのように使う。** 提供されるのは DNS による間接参照だけです。
+:::
 
-## 試験のポイント
+:::predict チェックアウトは Service 名を正常に解決しますが、ロールアウト後にリクエストが失敗します。EndpointSlice には Ready のアドレスが 2 つあり、Service は port 80 を公開して targetPort 8080 を指定しています。DNS 障害とリスナーまたはポリシーの問題を切り分けるため、次にどの証拠を確認すべきですか？
+承認済みの診断用 Pod から Service への接続をテストし、選択されたコンテナーが 8080 で待ち受けていることを確認します。続いて network policy とアプリケーションログを調べます。名前解決の成功と EndpointSlice の登録により、DNS レコードの欠落とセレクター結果が空である可能性は除外できます。しかし、トラフィックが許可されていることやプロセスが接続を受け付けることまでは証明できません。
+:::
 
+:::exam-lens 試験のポイント
 - クライアントが内部向けか外部公開を必要とするかに基づいて Service タイプを選択する。
 - ラベルセレクターによって Service が変化する Pod レプリカに接続される仕組みを説明する。
 - Service ポート、target ポート、node ポートを区別する。
 - サービス検出の診断では、DNS 名と EndpointSlice を証拠として使用する。
 - DNS による検出とネットワーク認可が別の事項であると理解する。
+:::
 
 ## まとめ
 

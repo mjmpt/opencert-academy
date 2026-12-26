@@ -1,14 +1,41 @@
 ---
 id: kcn-l-orch-4
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
 lang: ja
 title: 永続ボリュームとクレーム
 summary: Kubernetes で永続ストレージが要求され、照合され、マウントされ、解放される流れを追います。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes
+  expect:
+  - PersistentVolumeClaim
+  - StorageClass
+  - volume binding
+  checked: '2026-12-12'
+- url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+  title: Storage Classes
+  expect:
+  - provisioner
+  - allowVolumeExpansion
+  - volumeBindingMode
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の医療分析チームは、レポートサービスを単一ノードのテストクラスターから共有 Kubernetes クラスターへ移行しています。Pod は正常に再起動しますが、置き換えられた Pod が別のノードに配置されると、ローカルファイルが消えてしまいます。変更要求では、アプリケーションのマニフェストにプロバイダー固有のディスク名を埋め込まず、ワークロードのライフサイクルに追随する永続ストレージが求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -105,22 +132,72 @@ PVC が Pending のままの場合は、要求を変更する前にイベント�
 | Filesystem モード | マウントされたディレクトリツリー | アプリケーションがファイルを読み書きする場合 | マウントパスとプロセスの権限は正しいか |
 | Block モード | 未加工デバイスへのアクセス | ソフトウェアがブロックデバイスを直接管理する場合 | アプリケーションはデバイスを安全に初期化して使用するか |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **PVC をストレージそのものとして扱う。** 実際の耐久性と障害ドメインを理解するため、バインド済み PV とプロバイダーの動作を確認してください。
 - **`ReadWriteOnce` は Pod が 1 つだけという意味だと思い込む。** これはノードレベルのマウントを示し、同じノード上の Pod が共有できる場合があります。適切なモードとアプリケーション側の調整を使用してください。
 - **クラスの省略はクラスなしを意味すると考える。** デフォルトの StorageClass が割り当てられることがあります。意図したクラスを指定するか、静的照合が必要な場合は明示的に割り当てを無効にしてください。
 - **Pending を一般的な容量エラーと見なす。** イベントからクラス、モード、プロビジョナー、トポロジーの不一致が分かることがよくあります。マニフェストを編集する前に、その詳細を確認してください。
 - **プロビジョニングの問題を解決するためにクレームを削除する。** 回収ポリシーによってバックエンドデータが削除される可能性があります。まずポリシーと復旧要件を確認してください。
 - **永続ストレージをバックアップと同一視する。** 復元をテストし、バックエンドとアプリケーションの整合性に関する保証を別々に文書化してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - PV の供給、PVC の要求、StorageClass のポリシー、Pod による使用を区別する。
 - クレームとクラスから、静的バインドか動的プロビジョニングかを判断する。
 - `WaitForFirstConsumer` がトポロジーを考慮した配置の問題を解決できる理由を理解する。
 - アクセスモードと Filesystem、Block のボリュームモードを正確に解釈する。
 - 回収ポリシーと拡張サポートをライフサイクル上の考慮事項として識別する。
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-4-delayed-binding-claim",
+  "type": "branch",
+  "title": "遅延volume bindingを解決する",
+  "start": "consumer",
+  "nodes": {
+    "consumer": {
+      "prompt": "PVC `archive-data`はPendingです。`WaitForFirstConsumer`を使うclassで、参照するPodはありません。eventsにエラーはありません。次に確認する有用な項目は何ですか？",
+      "choices": [
+        {
+          "label": "claimを削除し、同じclassで再作成する",
+          "verdict": "avoid",
+          "outcome": "再作成したclaimも同じ遅延binding状態となり、reclaimのリスクが生じる可能性があります。",
+          "explain": "provisionerの失敗を示すeventはなく、再作成してもconsumerは作成されません。"
+        },
+        {
+          "label": "workload manifestを調べ、通常の変更手順で想定するconsumerをスケジュールする",
+          "verdict": "best",
+          "next": "placement",
+          "outcome": "schedulerがconsumerの配置を評価してからclaimをbindできます。",
+          "explain": "このclassはconsumerがスケジューリングのコンテキストを提供するまでbindingを意図的に遅らせます。"
+        }
+      ]
+    },
+    "placement": {
+      "prompt": "consumer Podを作成した後もPendingのままです。PVC eventsには、volume topologyの条件を満たすnodeがないと記録されています。次の対応はどの証拠に基づいて判断すべきですか？",
+      "choices": [
+        {
+          "label": "nodeのスケジューリング制約とStorageClassおよびprovisionerのtopology eventsを比較する",
+          "verdict": "best",
+          "outcome": "workloadの制約と利用可能なstorage topologyのどちらが配置を妨げているか判断できます。",
+          "explain": "consumer作成後に発生した新しいeventは、topologyとschedulingの不一致を示しています。"
+        },
+        {
+          "label": "Podがscheduleされていないため、要求容量を増やす",
+          "verdict": "avoid",
+          "outcome": "要求を大きくすると、一致するvolumeがさらに限られ、node topologyの問題も解決しない可能性があります。",
+          "explain": "観測された障害が示すのはnodeの適合性であり、容量不足ではありません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict deployment変更後、claimがPendingのままです。StorageClassは`WaitForFirstConsumer`を使い、まだPodはclaimを参照しておらず、eventsにprovisioning errorはありません。Pendingはstorage failureだとして、同僚がclaimの削除と再作成を提案しています。破壊的なライフサイクル操作の前に、オペレーターは何を確認すべきですか？
+consumer Podがscheduleされたかを確認し、claimのeventsとclassのbinding modeを調べます。`WaitForFirstConsumer`ではconsumerを待つのが想定動作です。得られている証拠はprovisionerの失敗を示していません。claimを削除すると、consumer不足を解決できないままreclaim動作が始まる可能性があります。
+:::
 
 ## まとめ
 

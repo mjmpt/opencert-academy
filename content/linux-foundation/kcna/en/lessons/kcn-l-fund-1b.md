@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company reports that new Pods stay Pending after a node maintenance window. The application team suspects its container image, while the infrastructure team sees a healthy API server. The incident lead needs a component map that separates API acceptance, scheduling, node execution, and network or storage behavior before assigning the next diagnostic step.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,24 @@ If `spec.nodeName` is empty and events show no eligible nodes, compare Pod reque
 | Container runtime | Creating and running containers | Kubernetes desired state by itself |
 | etcd | Persisting cluster state in self-managed control planes | Application health |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating API server health as proof that workloads are healthy.** Follow the request through each layer.
 - **Asking the scheduler to fix a Pod already assigned to a node.** Read node-side events instead.
 - **Blaming the runtime for a Pod with no node assignment.** Placement occurs first.
 - **Assuming every Kubernetes cluster uses kube-proxy in the same way.** Learn the Service function and verify the implementation.
 - **Using application logs to explain an object that was never scheduled.** Start with events and conditions.
+:::
 
-## Exam focus
+:::predict After node maintenance, new media Pods remain Pending. The API server accepts the Deployment, and the scheduler event says no node satisfies the requested CPU and memory. The image team reports that the tag exists. Which component’s decision best explains the evidence, and what should be checked next?
+The scheduler’s placement decision best matches the event: the Pod has not been assigned because eligible node capacity does not satisfy its requests. An accepted API object shows that the API server stored the request, while the confirmed image tag does not resolve a scheduling constraint. Review requests, node allocatable resources, taints, and placement rules with the infrastructure team. Image retrieval belongs to node startup after placement, so changing the tag is not supported by this evidence.
+:::
 
+:::exam-lens Exam focus
 - Identify the API server, scheduler, controllers, etcd, kubelet, and runtime roles.
 - Trace how a Pod moves from accepted object to scheduled and running workload.
 - Match Pending, image, mount, and readiness symptoms to the relevant layer.
 - Distinguish control plane coordination from node execution and application behavior.
+:::
 
 ## Summary
 

@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer is preparing a new namespace for a payment reconciliation service. The deployment team requests a service account token, broad access to Secrets, and privileged Pods because an image initialization step fails under the current policy. The platform operator must identify which Kubernetes security controls govern each request and propose a narrow, testable change before the release window.
+:::
 
 ## What you need to know
 
@@ -139,22 +139,72 @@ The team discovers that the worker has no Kubernetes API calls, while the failin
 | NetworkPolicy | Which selected network connections are allowed? | Pod traffic, subject to plugin support | Can the worker reach only its required services? |
 | Secret protection | Who can retrieve sensitive configuration? | Secret API access and storage protections | Are access, encryption, and exposure paths controlled? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a valid token as permission.** Authentication establishes identity; RBAC determines whether the API action is allowed.
 - **Adding permissions to the default ServiceAccount.** Use a dedicated account so unrelated workloads do not inherit application access.
 - **Assuming a namespace is a complete security boundary.** Check cluster-scoped bindings, network controls, and indirect access paths.
 - **Confusing Pod Security Admission with runtime protection.** Admission evaluates object requests; it does not detect every later behavior.
 - **Calling Base64 encoding encryption.** Protect Secret access and configure storage encryption where required.
 - **Using privileged mode to bypass an unclear error.** Identify the specific capability or filesystem requirement and grant only what is needed.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish authentication, authorization, and admission control in a request flow.
 - Explain how Roles, ClusterRoles, and their bindings differ in scope.
 - Recognize why workloads should have dedicated ServiceAccounts and minimal RBAC.
 - Identify the purpose of Pod Security Admission profiles and namespace labels.
 - Distinguish Secret handling and network controls from RBAC permissions.
+:::
+
+```oca-lab
+{
+  "id": "kcna-orch-2-payment-identity-admission",
+  "type": "branch",
+  "title": "Separate payment workload identity from admission",
+  "start": "token",
+  "nodes": {
+    "token": {
+      "prompt": "The payment process calls only an external endpoint. Its Pod has an automatically mounted token, and the team asks for Secret list access after receiving Forbidden. What is the narrow first correction?",
+      "choices": [
+        {
+          "label": "Bind the default ServiceAccount to a cluster-wide Secret reader role",
+          "verdict": "avoid",
+          "outcome": "Unrelated Pods may inherit broad access to Secret objects.",
+          "explain": "A Forbidden response is not evidence that Secret access is needed for an external payment call."
+        },
+        {
+          "label": "Disable automatic ServiceAccount token mounting for this Pod and verify its external call",
+          "verdict": "best",
+          "next": "admission",
+          "outcome": "The unused API credential is removed while the real application path remains testable.",
+          "explain": "The workload has no Kubernetes API requirement. Forbidden reflects authorization, but granting Secret access would add unnecessary privilege."
+        }
+      ]
+    },
+    "admission": {
+      "prompt": "After token mounting is disabled, startup still fails because the new Pod specification requests privileged mode and namespace enforcement rejects it. What should the release owner do?",
+      "choices": [
+        {
+          "label": "Inspect why initialization requests privilege and use an approved nonprivileged configuration if possible",
+          "verdict": "best",
+          "outcome": "The team addresses the rejected Pod field while preserving namespace enforcement.",
+          "explain": "Admission policy is the blocker now. RBAC changes cannot make a prohibited Pod specification acceptable."
+        },
+        {
+          "label": "Change the RoleBinding to grant the deployment team more verbs",
+          "verdict": "avoid",
+          "outcome": "The same Pod specification remains rejected by admission.",
+          "explain": "Authorization to submit an object and admission validation of that object are separate controls."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::predict A payment Pod receives a valid projected ServiceAccount token, but its API request to list Secrets returns Forbidden. The Pod does not need Kubernetes API access for its payment endpoint, and the namespace has a Pod Security Admission warning for a requested privileged setting. Which immediate security change addresses the actual workload need without confusing authentication, RBAC, and admission?
+Set `automountServiceAccountToken: false` for this workload and remove the unnecessary privileged request after checking the image initialization failure separately. The valid token with Forbidden indicates authorization is missing, while the workload has no API use case. Do not grant Secret access to solve an unrelated admission or startup issue.
+:::
 
 ## Summary
 

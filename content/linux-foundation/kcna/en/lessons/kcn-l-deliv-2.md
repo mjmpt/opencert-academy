@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer reports that its order API has intermittent errors after a routine image update. The Deployment still shows the requested replica count, but one Pod has restarted several times and another is not Ready. The on-call engineer needs to distinguish scheduling, image, process, and health-check failures before choosing a corrective action.
+:::
 
 ## What you need to know
 
@@ -108,21 +108,72 @@ The first command discovers the actual init container names in the live Pod. The
 
 After identifying a likely cause, verify the expected behavior with a small, controlled observation. For example, when a readiness probe fails, compare the configured path and port in the Pod template with the application listener and response. Do not edit the live Pod by hand as a permanent repair. Change the version-controlled workload definition or approved deployment input, then observe the reconciled result. This keeps the repair reproducible and prevents the next rollout from restoring the faulty setting.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating `Running` as equivalent to Ready. Check readiness conditions and endpoint membership before declaring a service healthy.
 - Reading only current logs after a restart. Use `--previous` when the failed process has already terminated.
 - Assuming a restart status reveals its cause. Correlate termination state, events, and logs.
 - Restarting or deleting Pods before capturing evidence. Controllers may recreate the same failure and obscure useful details.
 - Using liveness to test a shared dependency. A transient dependency outage can trigger unnecessary restarts across all replicas.
 - Running commands without the namespace or container name. Confirm scope and select the intended container explicitly.
+:::
 
-## Exam focus
+:::predict The retailer’s order API has one Pod in ImagePullBackOff and another with three restarts. The Deployment reports two desired replicas, and the latest event for the first Pod says the image tag could not be retrieved. What should the on-call engineer investigate first, and does replica count prove the service is healthy?
+Investigate the image reference and retrieval evidence for the Pod in ImagePullBackOff, then inspect the other Pod’s previous container logs and termination details separately. A desired replica count is controller intent, not proof that the replicas are ready or serving requests. The two symptoms can have different causes: an inaccessible or misspelled image reference explains the pull failure, while process exit, probe behavior, or resource pressure may explain repeated restarts. Keep the findings attached to each Pod instead of treating the Deployment summary as a root cause.
+:::
 
+```oca-lab
+{
+  "id": "kcna-deliv2-retail-pod-triage-branch",
+  "type": "branch",
+  "title": "Separate image retrieval from runtime failure",
+  "prompt": "Use each Pod's own status and event evidence to choose the next diagnostic step.",
+  "start": "pull",
+  "nodes": {
+    "pull": {
+      "prompt": "One order API Pod is ImagePullBackOff and its latest event says the image tag could not be retrieved. What should the operator check first?",
+      "choices": [
+        {
+          "label": "Verify the exact image name and tag, registry access, and the Pod event before changing the workload.",
+          "next": "runtime",
+          "verdict": "best",
+          "outcome": "The retrieval failure is investigated at its boundary",
+          "explain": "The event directly reports an image retrieval problem. Confirm the reference and access evidence before altering unrelated settings."
+        },
+        {
+          "label": "Increase the Deployment replica count because the API is returning intermittent errors.",
+          "verdict": "avoid",
+          "outcome": "More replicas do not repair an unavailable image",
+          "explain": "A new replica using the same inaccessible image can fail in the same way. First resolve the concrete retrieval evidence."
+        }
+      ]
+    },
+    "runtime": {
+      "prompt": "A second Pod has restarted three times. Which evidence distinguishes a process failure from a probe or resource issue?",
+      "choices": [
+        {
+          "label": "Inspect describe output, current and previous container logs, termination details, probe configuration, and relevant resource events.",
+          "verdict": "best",
+          "outcome": "The restart is investigated from its own lifecycle evidence",
+          "explain": "Restart count signals repetition but not cause. Events, previous logs, termination state, probes, and resource evidence help separate plausible explanations."
+        },
+        {
+          "label": "Assume the image registry caused both symptoms and replace the image tag without checking the restarted container.",
+          "verdict": "avoid",
+          "outcome": "A separate symptom is assigned an unsupported cause",
+          "explain": "The restart may have a different cause from the image pull failure. Gather container-specific evidence before choosing a change."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens Exam focus
 - Distinguish Pod phase from container state and readiness.
 - Select `describe`, current logs, or previous logs based on the observed failure.
 - Interpret scheduling, image, volume, and probe events as different failure categories.
 - Match readiness, liveness, and startup probes to the outcome they control.
+:::
 
 ## Summary
 

@@ -1,14 +1,37 @@
 ---
 id: kcn-l-fund-3b
 exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-3
 lang: ja
 title: 'スケジューリング: 分散配置とワークロード間の関係'
 summary: トポロジーと Pod 間の関係を活用し、通常の障害時にもレプリカを利用可能な状態に保ちます。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-12'
+  expect:
+  - newly created Pods that have no Node assigned
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+  title: Assigning Pods to Nodes
+  checked: '2026-12-12'
+  expect:
+  - topology spread constraints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小規模なオンライン小売業者は API レプリカを 3 つ稼働させていますが、ノードプールの再構築後、すべてが同じラックに配置されました。ラックのスイッチ障害でサービス全体が停止しましたが、クラスター内の別の場所には正常な容量が残っていました。プラットフォームチームへのチケットでは、各レプリカを特定のマシンに固定せず、単一のトポロジー障害に耐えられる配置ポリシーが求められています。分散配置、Pod のアンチアフィニティ、単純なノード選択を区別する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -90,20 +113,71 @@ spec:
 
 通常のスケジューリング後とローリングアップデート後の両方で、配置状況を観察します。定常状態の Pod 数が適切でも、ローリングアップデート中に新しい Pod が一時的に集中することがあります。Pod テンプレート、セレクター、更新戦略、イベントをまとめて確認してください。スケジューラーがポリシーを満たせない場合は、容量を追加するか、ロールアウトの速度を調整するか、可用性要件を変更するかを判断します。警告を消すことだけを目的に、最初に制約を編集することは避けてください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **トポロジーラベルがすべてのノードにあると思い込む。** 制約を頼りにする前にノードラベルを確認し、不統一なメタデータを修正します。
 - **誤った Pod を選択する。** セレクターが一致しないと、スケジューラーは対象外の Pod を数えるか、対象をまったく数えません。
 - **`ScheduleAnyway` を保証として扱う。** これは配置の優先順位に影響しますが、厳密な分散を強制するものではありません。
 - **すべてのルールを厳格にする。** 必須の分散制約と必須のアンチアフィニティを併用すると、ロールアウト中に配置可能なノードがなくなることがあります。
 - **スケジューリングポリシーでレジリエンス設計を置き換えられると考える。** サービスの復旧は、ヘルスチェック、容量、アプリケーションの挙動、依存先にも左右されます。
+:::
 
-## 試験のポイント
+:::predict 既存レプリカがトラフィックを処理する一方で、新しい Pod が 1 つ Pending のままです。イベントには toleration のない taint が報告され、別のダッシュボードではそのノードの CPU 使用率は中程度です。配置ポリシーと Pod 仕様のどちらを変更するか判断する証拠は何ですか？
+ノードの taint、Pod の toleration、ワークロードに文書化された配置意図を確認します。CPU 使用率が中程度でも、未許可の taint の説明にはなりません。そのノードプールの利用がワークロードに承認されている場合は、レビュー済みのワークロード変更で範囲を絞った一致 toleration を追加します。そうでなければ taint を維持し、適格ノードを使います。
+:::
 
+```oca-lab
+{
+  "id": "kcna-fund-3b-taint-triage",
+  "type": "branch",
+  "title": "taint のあるノードプールを切り分ける",
+  "prompt": "taint に toleration が一致せず、ワークロードが Pending です。ポリシー上配置が許可されるか判断し、配置後の状態を検証してください。",
+  "start": "intent",
+  "nodes": {
+    "intent": {
+      "prompt": "イベントには node-role.kubernetes.io/isolated:NoSchedule とあります。サービス所有者は、このバッチワーカーが isolated プールを使ってよいと述べていますが、Deployment に toleration がありません。変更案はどうすべきですか？",
+      "choices": [
+        {
+          "label": "承認された正確な toleration をワーカーテンプレートに追加し、プール所有者と変更をレビューする。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "ワークロードの意図が特定の保護対象プールと一致する",
+          "explain": "イベントが阻害要因を示し、所有者の確認が配置意図を確定します。範囲を絞った toleration なら、他のワークロードに対するノードの taint を維持できます。"
+        },
+        {
+          "label": "Pending のすべてのワークロードをスケジュールできるようノードの taint を削除する。",
+          "verdict": "avoid",
+          "outcome": "1 つのワークロードの問題を解決するためノード全体の境界を取り除く",
+          "explain": "taint の削除はすべてのワークロードに対するアクセスを広げ、このサービスについての証拠が示す範囲を超えます。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "更新した Pod が isolated ノードにスケジュールされました。変更が安全に完了したと何で確認しますか？",
+      "choices": [
+        {
+          "label": "`kubectl get` にノード名が表示された時点でチケットを終了する。",
+          "verdict": "avoid",
+          "outcome": "スケジューリングを正常動作の証明とみなす",
+          "explain": "配置で確認できるのはスケジューリングの成功だけです。readiness とワークロードの証拠も必要です。"
+        },
+        {
+          "label": "Pod の配置先ノード、readiness、ワーカーログ、期待するバッチ結果を確認し、変更を記録する。",
+          "verdict": "best",
+          "outcome": "配置とサービス動作の両方を確認する",
+          "explain": "スケジュール済みという状態だけでは、ワーカーが Ready で正しく処理していることは分かりません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::exam-lens 試験のポイント
 - 分散制約のトポロジーキーとラベルセレクターを特定する。
 - 厳格な分散とベストエフォートの均衡調整を区別する。
 - 同じ場所への配置回避と Pod 数の偏りの制限を使い分ける。
 - 容量とラベルの品質が配置に影響する理由を理解する。
+:::
 
 ## まとめ
 
