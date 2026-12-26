@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-040
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.5
+lang: ja
 title: 監査ポリシーを使用して API アクセスを記録する
 summary: Kubernetes API イベントを選択し、有用な監査証跡を保持して、レビュー用に記録を転送します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The first matching rule sets the audit level
+  - If the flag is omitted, no events are logged
+- url: https://kubernetes.io/docs/reference/config-api/apiserver-audit.v1/
+  title: kube-apiserver Audit Configuration (v1) (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - FIRST matching rule is used
+  - audit.k8s.io/v1
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療サービス企業で、エンジニアが承認済みの変更時間外に本番環境の RoleBinding を変更したことが判明しました。クラスターにはアプリケーションログがありますが、誰が API リクエストを送信したのか、どの ID が認証されたのかを示す永続的な記録はありません。セキュリティチームは、コントロールプレーンに監査イベントを作成させ、交換可能なコントロールプレーンコンテナーの外部に保持し、すべてのリクエスト本文を無差別に収集せずにアクセスを調査できるだけのコンテキストを記録する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -68,22 +93,27 @@ rules:
 | `Request` | メタデータとリクエスト本文 | 定義済みの調査に送信内容が必要な場合に使用 |
 | `RequestResponse` | メタデータ、リクエスト本文、レスポンス本文 | 両方の本文が正当化される場合に限定 |
 
-## よくある落とし穴
+:::predict テスト ID が 11:07 に RoleBinding を更新しました。監査記録には Metadata レベルで ID、動詞、リソース、時刻が含まれますが、オブジェクト本文はありません。この記録で何が確認でき、どの判断が残っていますか？
 
+このイベントで確認できるのはリクエストのメタデータであり、送信された本文ではありません。調査要件が、この限定された RBAC 範囲に対する Request レベルを正当化するかを判断し、機密データの取り扱いを考慮したうえで、制御されたリクエストを使ってポリシーの順序を検証してください。
+:::
+
+:::warning よくある落とし穴
 - **Kubernetes Events を監査記録として扱う。** リクエストレベルの証跡には、API サーバーの監査バックエンドを照会してください。
 - **ポリシーがディスク上に存在すれば有効だと思い込む。** API サーバーのフラグ、ポリシーの読み込み、テストイベントを確認してください。
 - **包括的なルールを先頭に置く。** 先行するルールが後続のルールを無効にします。具体的な一致条件を一般的なルールより前に置いてください。
 - **データを確認せずに本文を記録する。** 運用上の疑問に答えられる場合はメタデータから始め、詳細度を上げる前に機密情報の有無を評価してください。
 - **一時ストレージだけに書き込む。** Pod の置き換えやノードの問題で証跡が消えないよう、記録を永続化してエクスポートしてください。
 - **容量と配信を無視する。** ファイルローテーションまたは Webhook の健全性を監視し、パイプラインがイベントの保存を停止したときにアラートを出してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 監査イベント処理における API サーバー、ポリシー、バックエンドの役割を説明する。
 - リクエストをどのレベルで記録するかを予測する際に、最初に一致したルールが適用される順序を考慮する。
 - 調査の必要性とデータリスクに基づいて、メタデータの記録または本文の収集を選択する。
 - API 監査イベントと Kubernetes Event オブジェクトを区別する。
 - 管理されたアクセス権のもとで、記録が永続的な保存先に届くことを確認する。
+:::
 
 ## まとめ
 

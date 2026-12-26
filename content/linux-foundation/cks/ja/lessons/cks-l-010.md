@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-010
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.5
+lang: ja
 title: デプロイ前に Kubernetes リリースの署名を検証する
 summary: 署名と証明書を使って Kubernetes バイナリを検証し、想定されるリリースの身元を適用して、統制されたデプロイに向けた来歴の証拠を保持します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+  title: Verify Signed Kubernetes Artifacts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The Kubernetes release process signs all binary artifacts
+  - cosign verify-blob
+- url: https://kubernetes.io/releases/download/
+  title: Download Kubernetes (Kubernetes)
+  checked: '2026-12-17'
+  expect:
+  - download Kubernetes components (and their checksums)
+  - Download Kubernetes component binaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療ネットワークが、新しいコントロールプレーン保守ホストを追加しています。セキュリティ変更審査委員会は、各 Kubernetes 実行ファイルが単に破損なく届いたことではなく、プロジェクトのリリースプロセスから取得されたことを示す証拠を求めています。エンジニアはバイナリ、`.sig` ファイル、証明書をダウンロードしましたが、手順書には身元の制約も、検証に失敗した場合の対応も定義されていません。バイナリをインストールしたり、ほかの管理者にコピーしたりする前に、検証を再現可能にする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -65,22 +90,29 @@ cosign verify-blob "$BINARY" \
 
 検証済みファイルを対象ホストにコピーする前に、引き渡しを管理します。ステージングしたアーティファクトへの書き込みアクセスを制限し、組織で使用している場合は転送比較用にローカルダイジェストを計算して、対象ホストが同じバイト列を受け取ったことを確認してください。各ノードでファイルを再ダウンロードする場合は、各コピーで署名検査を繰り返します。検証済みのファイルを配布する場合は、インストール前に宛先のダイジェストと検証済みステージングファイルのダイジェストを比較します。検証証拠が示すのは、特定の時点における特定のバイト列です。ファイルを置き換えると、その証拠と実行ファイルとの関連性は失われます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **身元を制約せずに署名を検証する。** 結果を想定されるリリースプロセスに結び付けるため、文書に記載された証明書の身元と発行者を使います。
 - **異なるバージョンの資料を使う。** 固定した同じリリースとアーキテクチャのパスから、バイナリ、署名、証明書を取得します。
 - **有効な署名をデプロイ承認として扱う。** レビュー済みの変更記録に照らして、バージョンと対象ホストを確認します。
 - **ツールの要件を無視する。** サポート対象の Cosign バージョンと、統制された検証ホストを使います。
 - **すべてのリリースで来歴が公開されていると思い込む。** 選択したリリースで利用可能か確認し、検証済みの証明が裏付ける内容だけを記述します。
 - **検証エラーがあっても続行する。** インストールを停止し、失敗の原因を調査して、クリーンで文書化された経路からのみ再試行します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 署名検証とチェックサム比較の違いを説明する。
 - 署名者の身元と OIDC 発行者の制約を検証に含める理由を特定する。
 - 一致するアーティファクト、署名、証明書、バージョン、アーキテクチャを選ぶ。
 - 署名または身元の検査に失敗した場合、デプロイを阻止する。
 - アーティファクト署名の証拠と、ビルド来歴および実行時のバージョン出力を区別する。
+:::
+
+## 事例の証拠と解決
+署名レビューでは、artifact 受け入れ記録に署名者 identity の確認を追加します。release ticket には固定 version、platform、binary 名、signature と certificate の source、検証ツールの version、期待する certificate identity、issuer、完全な結果を記録します。数学的に有効な署名でも、想定外 identity ならこのデプロイの証拠として受け入れられません。network timeout は identity mismatch と異なります。一時的な取得問題はクリーンな staging location から再試行し、identity または signature の失敗は security review に回します。判断を待つ間は候補をインストールしません。検証後、転送先に置くファイルが検証済みの同一ファイルであることを確認します。引き渡し時の digest を比較するか、宛先で署名を再検証します。これにより、信頼できる staging 結果と特権 search path に置かれる executable の間の差を埋められます。
+
+:::predict Cosign は署名が有効と報告しましたが、certificate identity が runbook に指定された Kubernetes release identity と一致しません。デプロイ判断はどうしますか？
+インストールと配布を停止します。検証出力を保存し、固定 release material と runbook identity を Kubernetes の正式な手順で確認して、想定外の署名者をエスカレーションします。有効な署名だけでは identity 制約を満たしません。
+:::
 
 ## まとめ
 

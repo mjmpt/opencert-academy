@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-016
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.3
+lang: zh-hans
 title: 限制 API 权限并验证访问边界
 summary: 应用范围精确的 RBAC 绑定，并验证 API 访问权限，不扩大集群权限。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RoleBinding scope
+  checked: '2026-12-13'
+  expect:
+  - A RoleBinding grants permissions within a specific namespace
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+  title: Authorization
+  checked: '2026-12-13'
+  expect:
+  - access is denied by default
+  - kubectl provides the auth can-i subcommand
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司将生产、预发布和可观测性工作负载分别放在不同的命名空间中。一次发布期间，支持工程师需要检查预发布环境中的 Pod，但不应读取 Secret、修改 Deployment 或检查其他团队的命名空间。当前绑定授予了宽泛的集群角色，审计已将其标记为需要复查。平台管理员必须收紧访问权限并展示由此形成的边界。
+:::
 
 ## 需要了解的内容
 
@@ -89,22 +113,26 @@ kubectl auth can-i list pods -n production --as=support-engineer@example.invalid
 
 将变更记录与请求的任务、角色规则、绑定范围、身份来源，以及正向和负向检查结果一并保存。支持轮值结束后，应重新审查访问权限。如果所需任务发生变化，应记录原因后，仅添加准确所需的动词和资源。这样既能维持范围精确的权限边界，也能为后续操作人员留下可审计的说明。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **习惯性地用 ClusterRoleBinding 绑定 ClusterRole。** 对命名空间级访问需求，应使用命名空间级 RoleBinding。
 - **认为 ClusterRole 总是授予集群范围的访问权限。** 查看绑定类型和命名空间；RoleBinding 可以将其限制在一个命名空间内。
 - **为方便而使用资源或动词通配符。** 列出所需的 API 组、资源和操作，避免日后新增的 API 意外扩大访问权限。
 - **将 Secret 读取权限加入通用支持角色。** 应单独管理敏感访问权限，仅在任务需要且获得批准时授予。
 - **将 `can-i` 当作端到端测试。** 它检查请求的授权情况，但不能证明身份验证成功、网络可达或准入检查通过。
 - **按名称限制 list 请求，却不使用字段选择器。** 测试客户端实际发出的请求，并在需要时包含匹配的选择器。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据资源范围和授权范围选择 Role、ClusterRole、RoleBinding 或 ClusterRoleBinding。
 - 按 API 组、资源和动词解读规则，不要依赖规则显示名称。
 - 应用最小权限原则，避免为普通工作负载或用户设置通配符规则。
 - 以预期身份验证所需访问权限和重要的拒绝操作。
 - 理解 `resourceNames` 和仅进行授权检查的局限。
+:::
+
+:::predict 一个命名空间级工作负载使用 default ServiceAccount。其 RoleBinding 授予读取 ConfigMap 的权限，但团队表示只有一个 Pod 需要这项权限。应依据哪些证据来决定如何修正？
+确认使用方 Pod 及其命名空间，创建或选用专用 ServiceAccount，并仅向它绑定所需的读取规则，然后更新该工作负载。验证目标 Pod 可以成功读取，另一个使用 default 身份的 Pod 则被拒绝。共享的 default 账号会让现有授权被更广泛地使用。
+:::
 
 ## 总结
 

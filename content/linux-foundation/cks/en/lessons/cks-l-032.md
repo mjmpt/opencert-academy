@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company reviews a payment API image after a vulnerability assessment finds compilers, package managers, test fixtures, and unused utilities in the production container. The service needs only its compiled server and a small set of runtime assets. The release team must reduce unnecessary components without breaking startup, losing security updates, or making incident diagnosis impossible.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,74 @@ For a Distroless option, choose the correct language and runtime variant, then v
 
 A release record should connect source revision, builder image, dependency lock information, final base reference, artifact digest, scan result, and staging outcome. The build should be repeatable from reviewed inputs. If a security update changes the base, rebuild and retest instead of patching a running container interactively. Immutable deployment practices make the new artifact reviewable and allow a known digest to be redeployed if rollback is required.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cks-l-032-branch-lab",
+  "type": "branch",
+  "title": "Runtime image release",
+  "prompt": "Staging starts but cannot resolve its service name. Choose a safe next step.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "Staging starts but cannot resolve its service name. Choose a safe next step.",
+      "choices": [
+        {
+          "label": "Compare resolver configuration and runtime files with the known working image; add a verified minimal dependency, then retest the exact digest.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "Build/runtime separation is retained",
+          "explain": "A narrower image still needs its required runtime files. Diagnose the resolver failure before adding content."
+        },
+        {
+          "label": "Copy the entire builder filesystem into the runtime stage.",
+          "verdict": "avoid",
+          "outcome": "Unneeded build tools return",
+          "explain": "Copying the builder defeats the image boundary and does not identify the missing requirement."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "The corrected image passes DNS and readiness checks. What evidence belongs in its release record?",
+      "choices": [
+        {
+          "label": "Record source revision, builder and runtime references, final digest, file inventory, scan result, and staging outcome.",
+          "verdict": "best",
+          "outcome": "The artifact is traceable",
+          "explain": "These fields connect reviewed inputs to tested content."
+        },
+        {
+          "label": "Approve from the smaller byte count and mutable tag alone.",
+          "verdict": "avoid",
+          "outcome": "Size does not establish safe contents or runtime behavior, and a tag can move.",
+          "explain": "Evidence cannot identify shipped content"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict The candidate image is 74 MB smaller and contains /payments-api plus CA certificates, but staging reports DNS lookup failures while startup succeeds. What should the release engineer investigate first?
+
+Compare resolver behavior and required runtime files with the working image, then add only a verified dependency or choose a compatible maintained base and retest the exact image digest.
+:::
+
+:::warning Common pitfalls
 - **Using the smallest possible base without dependency analysis.** Verify libraries, certificates, data files, and runtime behavior.
 - **Copying the builder wholesale.** Copy only named runtime outputs from the build stage.
 - **Treating a small image as automatically secure.** Scan, patch, and verify provenance and application dependencies.
 - **Deleting files in a later layer.** Exclude unnecessary content before it enters the image layers.
 - **Forgetting base maintenance.** Track updates and rebuild after relevant fixes.
 - **Keeping a shell solely for convenience.** Use logs and controlled debug tooling while keeping production content minimal.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how multi-stage builds exclude build-time dependencies from the final image.
 - Choose a runtime base according to actual binary and asset requirements.
 - Recognize the security and operational trade-offs of shell-less images.
 - Distinguish footprint reduction from image patching, scanning, and artifact trust.
 - Verify the deployed artifact and its update path after reducing contents.
+:::
 
 ## Summary
 

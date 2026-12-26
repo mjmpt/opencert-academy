@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics platform runs a controller in the `dispatch` namespace. It watches Jobs created by a separate maintenance process and updates status on its own custom resource. The controller currently uses the namespace default account, and a legacy deployment mounts a manually created token Secret. The cluster security team needs a separate identity with only the required API access and a migration plan for the older credential.
+:::
 
 ## What you need to know
 
@@ -123,21 +123,72 @@ kubectl get pod -n dispatch -l app=dispatch-controller -o yaml
 For the migration, deploy the new identity and bindings first, then update the controller's Pod template. Verify readiness, expected API calls, and denied unrelated calls. Once the new Pods are healthy, remove the old Secret reference and any obsolete binding. Search manifests and deployment values for the old Secret name so a later rollout does not reintroduce it. If the legacy credential was exposed outside the cluster, treat that as a credential incident and follow the cluster's token invalidation process.
 
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming account creation grants access.** Bind an appropriate Role and test the resulting permissions.
 - **Using ClusterRoleBinding for a namespaced task.** Prefer a RoleBinding in each required namespace where that scope is sufficient.
 - **Granting `list` on Secrets for convenience.** Identify the specific resources and actions the application needs.
 - **Treating a short-lived token as harmless.** Protect it while valid and restrict the identity's RBAC rights.
 - **Assuming a RoleBinding in the Pod namespace governs another namespace.** Create the binding where the namespaced resource access is needed.
 - **Leaving the old token Secret after migration.** Remove references and bindings, then verify no workload still depends on it.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why a ServiceAccount needs a binding before it receives additional RBAC permissions.
 - Choose RoleBinding or ClusterRoleBinding based on the scope of the API task.
 - Recognize projected TokenRequest tokens as the preferred short-lived Pod credential pattern.
 - Identify manually created long-lived token Secrets as a legacy approach that needs explicit justification.
+:::
+
+:::predict A controller can get a named ConfigMap but its list request still returns forbidden. The Role uses resourceNames for that ConfigMap, and the request has no field selector. What is the appropriate resolution?
+Use a named get if the controller can operate on one known object, or constrain list with a matching metadata.name field selector and verify the exact client request. A resourceNames rule alone does not make an unconstrained collection list succeed.
+:::
+
+```oca-lab
+{
+  "id": "cks-l-014-admin-branch",
+  "type": "branch",
+  "title": "Resolve a name constrained RBAC request",
+  "prompt": "Use the supplied administrative evidence to select a scoped, supportable decision.",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "A controller needs one known ConfigMap but sends an unconstrained list. What should be checked first?",
+      "choices": [
+        {
+          "label": "Determine whether named get works; otherwise use a matching metadata.name field selector and verify the actual request.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "The request matches the object restriction",
+          "explain": "The rule and request shape must align. Named get or a matching selector preserves narrow scope."
+        },
+        {
+          "label": "Remove resourceNames and grant list on every ConfigMap.",
+          "verdict": "avoid",
+          "outcome": "Access expands beyond the ticket",
+          "explain": "The issue concerns one object, so namespace-wide listing has no supporting need."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The selected request succeeds for the target ConfigMap. How should the controller change be closed?",
+      "choices": [
+        {
+          "label": "Add wildcard verbs to cover future controller changes.",
+          "verdict": "avoid",
+          "outcome": "Unsupported permissions are added",
+          "explain": "Future behavior needs its own review. Current evidence does not justify wildcards."
+        },
+        {
+          "label": "Confirm the target is returned, unrelated ConfigMaps are not exposed, and record the request and rule.",
+          "verdict": "best",
+          "outcome": "Both success and boundary are checked",
+          "explain": "A positive and negative check verify the configured name constraint."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

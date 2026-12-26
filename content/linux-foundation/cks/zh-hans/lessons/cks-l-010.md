@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-010
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.5
+lang: zh-hans
 title: 部署前验证 Kubernetes 发布签名
 summary: 使用签名和证书验证 Kubernetes 二进制文件，强制执行预期的发布身份要求，并保留来源证据，以支持受控部署。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+  title: Verify Signed Kubernetes Artifacts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The Kubernetes release process signs all binary artifacts
+  - cosign verify-blob
+- url: https://kubernetes.io/releases/download/
+  title: Download Kubernetes (Kubernetes)
+  checked: '2026-12-17'
+  expect:
+  - download Kubernetes components (and their checksums)
+  - Download Kubernetes component binaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域医疗网络正在增加一台新的控制平面维护主机。安全变更委员会要求提供证据，证明每个 Kubernetes 可执行文件都来自项目发布流程，而不仅仅是文件传输过程中没有损坏。工程师已下载一个二进制文件、一个 `.sig` 文件和一张证书，但运行手册没有定义身份约束，也没有说明验证失败时如何处理。你需要在安装二进制文件或将其复制给其他管理员之前，让验证过程可重复执行。
+:::
 
 ## 需要了解的内容
 
@@ -65,22 +90,30 @@ cosign verify-blob "$BINARY" \
 
 将已验证的文件复制到目标主机之前，应控制交接流程。限制对暂存工件的写入权限；如果组织采用本地摘要进行传输比对，则计算该摘要，并验证目标主机收到的字节与暂存文件相同。如果每个节点都重新下载文件，应在每个副本上重复签名检查。如果分发的是同一个已验证文件，则在安装前将目标位置的摘要与已验证暂存文件的摘要进行比较。验证证据只描述特定时间点的特定字节。替换文件会使该证据与可执行文件之间的关联失效。
 
-## 常见问题
-
+:::warning 常见问题
 - **验证签名时未限制身份。** 使用文档化的证书身份和颁发者，使验证结果与预期的发布流程相关联。
 - **使用来自不同版本的材料。** 从同一固定发布版本和体系结构路径获取二进制文件、签名和证书。
 - **将有效签名视为部署审批。** 根据经审查的变更记录确认版本和目标主机。
 - **忽略工具要求。** 使用受支持的 Cosign 版本和受控的验证主机。
 - **假定每个发布版本都提供来源证明。** 确认所选发布版本是否提供来源证明，并且只陈述已验证证明所支持的内容。
 - **验证出现任何错误后仍继续操作。** 停止安装，调查失败原因，并且只通过干净且有文档记录的流程重新执行。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明签名验证与校验和比较有何不同。
 - 说明为何验证时应限制签名者身份和 OIDC 颁发者。
 - 选择版本和体系结构匹配的工件、签名及证书。
 - 将签名或身份检查失败视为部署阻断条件。
 - 区分工件签名证据、构建来源证明和运行时版本输出。
+:::
+
+## 案例证据与处理
+
+签名审查会在工件接收记录中增加签名者身份检查。发布工单应记录固定的版本、平台、二进制文件名称、签名和证书来源、验证器版本、预期证书身份、颁发者以及完整验证结果。数学上有效但来自非预期身份的签名，不能作为此次部署的合格证据。网络超时与身份不匹配不同：遇到临时获取问题时，应从干净的暂存位置重试；身份或签名验证失败时，应提交安全审查。等待审查期间不要安装候选文件。验证完成后，确认传输到目标主机的正是经过验证的文件。可在交接前后比对摘要，或在目标位置重新执行签名检查。这样可以衔接暂存环境中的可信验证结果与最终放入特权搜索路径的可执行文件。
+
+:::predict Cosign 报告签名有效，但证书身份与运行手册指定的 Kubernetes 发布身份不匹配。应如何决定是否部署？
+阻止安装和分发。保留验证输出，根据权威 Kubernetes 说明核对固定版本的材料和运行手册中的身份，并上报非预期签名者。仅有有效签名并不满足身份约束。
+:::
 
 ## 总结
 

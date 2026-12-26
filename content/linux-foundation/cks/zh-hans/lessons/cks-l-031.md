@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-031
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.4
+lang: zh-hans
 title: 加密工作负载之间的流量
 summary: 选择并验证一种集群机制，用于加密跨节点的 Pod 流量。
+origin: ai-draft
+sources:
+- url: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+  title: WireGuard Transparent Encryption (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - transparent encryption of traffic between Cilium-managed endpoints
+  - Packets are not encrypted when they are destined to the same node
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Security (Istio)
+  checked: '2026-12-13'
+  expect:
+  - To defend against man-in-the-middle attacks, they need traffic encryption
+  - mutual TLS as a full stack solution for transport authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗服务公司已将两个内部 API 迁移到 Kubernetes 集群中。安全审查发现，不同节点上的 Pod 之间的流量未经加密便穿过数据中心网络。团队必须保护工作负载通信并说明哪些流量受到保护，同时保留现有应用协议，并检查此次推出是否会中断服务调用。
+:::
 
 ## 需要了解的内容
 
@@ -49,8 +74,8 @@ Istio 的迁移设置很重要。宽容模式同时接受 mTLS 和明文流量�
 医疗服务团队使用 Cilium，并决定必须加密远程 Pod 流量。团队会在维护窗口准备变更，根据已安装的 Cilium 版本进行审查，并先在测试集群中验证。示例使用 Cilium 文档中展示的 Cilium CLI 配置：
 
 ```sh
-cilium install \\
-  --set encryption.enabled=true \\
+cilium install \
+  --set encryption.enabled=true \
   --set encryption.type=wireguard
 ```
 
@@ -76,22 +101,27 @@ kubectl -n kube-system exec -ti ds/cilium -- cilium-dbg status
 
 变更记录应注明所选机制、受影响的命名空间、节点或工作负载清单、配置版本、测试端点、观察到的证据以及已知例外。应说明保障是否覆盖跨节点 Pod、同节点 Pod、外部客户端或节点流量。准确记录有助于事件响应人员判断捕获的流量是否本应加密，并避免将网络限制误报为加密保护。
 
-## 常见陷阱
+:::predict 跨节点的 payments-api Pod（分别位于 worker-a 和 worker-c）请求正常，Cilium 将两者列为 WireGuard 对等节点，而同节点流量似乎未经过隧道。可以得出什么覆盖范围结论？
 
+跨节点路径符合 WireGuard 保护的特征；根据 Cilium 文档，同节点流量不在 WireGuard 加密覆盖范围内。应分别保留两条路径的证据；如果需要保护本地路径的机密性，则评估工作负载级 TLS。
+:::
+
+:::warning 常见陷阱
 - **将 NetworkPolicy 当作加密。** 它控制允许的通信。要保护机密性，应使用传输加密机制。
 - **假设 WireGuard 覆盖所有路径。** Cilium 文档说明了同节点例外。应进行测试并记录。
 - **将宽容模式 mTLS 视为已全面强制执行。** 迁移期间它会接受明文流量。应使用遥测，并将适用的工作负载切换为严格模式。
 - **将身份验证等同于授权。** 证书用于识别对等方；授权策略决定该对等方可以访问什么。
 - **忽略节点和数据平面前提条件。** 推出前应验证内核支持、节点连接、策略范围和工作负载参与情况。
 - **仅以请求成功作为证据。** 应通过状态、遥测以及适用情况下受控的明文拒绝测试，证明路径受到保护。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分加密和网络访问控制。
 - 将广泛的跨节点隧道要求与数据路径加密机制相匹配。
 - 识别由代理介导的 mTLS 是一种具有身份信息的工作负载传输保护方式。
 - 找出同节点流量和未参与客户端的覆盖范围边界。
 - 区分机密性、对等方身份验证和授权。
+:::
 
 ## 总结
 

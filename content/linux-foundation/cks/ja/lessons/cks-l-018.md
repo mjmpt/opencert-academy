@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-018
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.4
+lang: ja
 title: kubeadm クラスターのアップグレードを実行して検証する
 summary: kubeadm の段階的なコントロールプレーンとノードの手順に従い、クラスターの健全性を検証します。手順が失敗した場合は、文書化された復旧情報を使用します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+  title: Upgrading kubeadm clusters (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - sudo kubeadm upgrade plan
+  - kubectl drain <node-to-drain> --ignore-daemonsets
+- url: https://kubernetes.io/docs/tasks/administer-cluster/cluster-upgrade/
+  title: Cluster upgrade procedure
+  checked: '2026-12-13'
+  expect:
+  - Upgrade a cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 SaaS の運用担当者は、セキュリティレビュー後の Kubernetes パッチアップグレードを承認しました。本番クラスターには、kubeadm のコントロールプレーンノードが 3 台と、Linux ワーカーノードのプールがあります。メンテナンス責任者は、API の可用性を維持し、ノードをサービスに復帰させ、セキュリティチケットに対象バージョンが実行中であることを示す証拠を残せるよう、パッケージ変更の順序を決める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -91,22 +115,26 @@ kubectl get nodes -o wide
 
 この表は順序を決めるための補助であり、正確なパッケージ手順に代わるものではありません。CNI プラグインなどのアドオンコンポーネントには、独自のアップグレード要件がある場合があります。各コンポーネントの公式ドキュメントを確認し、別途必要な手順も同じ変更計画に沿って調整してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **すべてのコントロールプレーンノードで `upgrade apply` を実行する。** 最初のノードと追加ノードでは、文書化された手順が異なります。
 - **drain する前にワーカーパッケージの変更を始める。** 先にノードを準備し、ワークロードへの影響を確認してください。
 - **すべてのワーカーを同時に drain する。** 小規模で管理されたバッチにすれば、アプリケーションのキャパシティを保ち、より早く障害を見つけられます。
 - **例にあるパッチが最新だと思い込む。** 実際に選択したバージョンに対応する対象リリースのページとパッケージリポジトリを使用してください。
 - **確認せずにノードを uncordon する。** 新しいワークロードのスケジューリングを許可する前に、準備状態とサービスの動作を検証してください。
 - **コマンドの失敗をロールバックされた証拠として扱う。** 結果の状態を確認し、文書化された復旧手順に従ってください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - アップグレードの順序を kubeadm とクラスターの役割トポロジーに合わせる。
 - 最初のコントロールプレーンノードと追加のコントロールプレーンノードを区別する。
 - drain でワーカーを準備し、健全なノードを uncordon で復帰させる。
 - 管理された各バッチの後に、対象バージョンと運用上の健全性を検証する。
 - デプロイ固有の手順や復旧ガイダンスが必要な状況を認識する。
+:::
+
+:::predict 最初のkubeadmコントロールプレーンノードはアップグレード後に対象バージョンを報告していますが、1台のワーカーは以前のパッケージのままでcordonされています。変更を完了扱いにする前に、どの証拠が必要ですか？
+対象リリースの手順でワーカーをアップグレードし、kubeletのバージョンとReady状態を確認してから、メンテナンス計画に従ってuncordonする前に代表的なワークロードとノードエージェントを検証します。コントロールプレーンのバージョンだけでは、ワーカーの更新完了を証明できません。
+:::
 
 ## まとめ
 

@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-035
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.4
+lang: zh-hans
 title: 工作负载交付流程中的静态分析
 summary: 在发布前扫描 Kubernetes 清单和镜像，对发现的问题进行分诊，并保留已审查制品的证据。
+origin: ai-draft
+sources:
+- url: https://trivy.dev/docs/latest/guide/scanner/misconfiguration/
+  title: Trivy misconfiguration scanning
+  checked: '2026-12-13'
+  expect:
+  - Misconfiguration scanning
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The Pod Security Standards define three different policies
+  - Restricted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零售商正在准备支付服务的发布。审计发现，两个部署仓库中存在特权容器和标记为 `latest` 的镜像。安全工程师需要对 Kubernetes 清单和镜像内容进行可重复的检查，并将发现的问题关联到确切的发布候选版本。团队必须纠正实际风险，同时不能把扫描器的每条警告都当成自动阻止生产发布的理由。
+:::
 
 ## 需要了解的内容
 
@@ -69,21 +93,26 @@ Evidence: commit 8f12c4d, image sha256:7a...e91, scanner job 1842
 
 发布审查随后会考虑严重性、可利用性、暴露程度和补偿性控制措施。无法触及的测试实用工具中的高严重性软件包，与可从远程访问的有漏洞服务器库相比，可能需要采取不同的响应。扫描器提供证据，但风险接受应由指定负责人决定。任何获准的例外都应注明受影响的镜像摘要、理由、缓解措施、负责人，以及到期日或复审日期。
 
-## 常见陷阱
+:::predict 清单扫描发现 payment-api 容器以特权模式运行。哪个结论最稳妥？
 
+这是已渲染清单中的高风险配置发现，应先确认该设置是否为应用所需，再移除或记录经批准的例外，并对最终输出重新扫描和测试。扫描结果本身不能证明运行时行为。
+:::
+
+:::warning 常见陷阱
 - **只扫描源模板。** 使用发布 values 进行渲染，并扫描将要应用的输出。
 - **假定每次扫描都会检查所有类别。** 确认所用命令，并在需要时显式选择扫描器。
 - **把干净的报告当作安全证明。** 明确说明报告覆盖的输入和检查项。
 - **扫描可变标签，却部署后续镜像。** 扫描并发布同一个摘要。
 - **忽略扫描器数据的时效性。** 记录扫描时间，并按照流水线策略更新数据库。
 - **全局抑制发现。** 使用范围明确、注明负责人并安排复审的例外。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分清单错误配置检查、镜像漏洞检查和机密检查。
 - 为原始、渲染后和构建后的制品选择正确的扫描目标。
 - 说明为什么扫描器选择和输入身份应纳入发布证据。
 - 将 Kubernetes 安全设置与预期的 Pod 安全配置文件联系起来。
+:::
 
 ## 总结
 

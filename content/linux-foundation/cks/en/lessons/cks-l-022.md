@@ -36,9 +36,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital separates patient-facing workloads from its reporting namespace. A scheduled report generator needs to read a small set of configuration objects, but its Pod currently uses the namespace's default service account, which has accumulated permissions from an old integration. The security team must identify the actual principal, grant the report job only its required reads, and prove that it cannot modify workloads or read unrelated secrets.
+:::
+
+
+:::predict In namespace reports, the analyst can get one ConfigMap but cannot list Secrets; a RoleBinding points to group audit-readers, while the authentication log identifies the caller as audit-viewers; what should be corrected first?
+Resolve the identity mapping mismatch and bind the intended group only to the required read-only Role. The observed permission gap is explained by the subject mismatch, so expanding the Role to wildcard resources would grant unnecessary access and would not fix the binding subject.
+:::
 
 ## What you need to know
 
@@ -140,22 +145,69 @@ For human operators, confirm the context, authenticated subject, and groups. Tes
 
 Record the purpose, owner, namespace, resources, and verbs. Remove bindings when a job is retired. Review shared ClusterRoles because grants can outlive their original task.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Assuming the default service account has no permissions.** Inspect its effective bindings in the workload namespace before relying on that assumption.
 - **Writing a narrow Role but overlooking a broad binding.** Search all relevant RoleBindings and ClusterRoleBindings for the subject and referenced role.
 - **Using `cluster-admin` to fix a namespace access problem.** Identify the exact API resource and verb, then grant the smallest scope that meets the task.
 - **Treating a successful `can-i` check as proof that an operation will succeed.** It tests authorization, not object existence, admission, validation, or connectivity.
 - **Leaving an unused API token mounted in a Pod.** Disable automatic mounting when the process does not call the API, and remove unnecessary permissions separately.
 - **Assuming namespace boundaries neutralize cluster-wide grants.** Review additive permissions across all bindings and group subjects.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Kubernetes authentication from RBAC authorization.
 - Select Role and RoleBinding for namespaced permissions, and recognize the broader reach of cluster-wide bindings.
 - Evaluate a rule by API group, resource, verb, and scope rather than by its name.
 - Trace a Pod's service account to every applicable binding before deciding its effective access.
 - Use positive and negative authorization checks to verify least privilege after a change.
+:::
+
+
+```oca-lab
+{
+  "id": "cks-022-rbac-review",
+  "title": "Resolve the audit identity binding",
+  "type": "branch",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "The request is made by audit-viewers, but the RoleBinding subject is audit-readers. The Role grants only get on ConfigMaps. What is the next administrative decision?",
+      "choices": [
+        {
+          "label": "Compare the authenticated group mapping and correct the binding subject if the identity is approved.",
+          "verdict": "best",
+          "next": "scope",
+          "outcome": "The identity mismatch is now being verified before changing privileges.",
+          "explain": "A RoleBinding grants to its listed subject. Confirm the trusted identity mapping, then bind the intended group."
+        },
+        {
+          "label": "Add wildcard verbs and resources to the Role so the request succeeds.",
+          "verdict": "avoid",
+          "outcome": "The permission expansion is rejected in review.",
+          "explain": "Broader rules do not repair a mismatched subject and would expose additional API resources."
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "The corrected binding is confirmed. The analyst needs to inspect ConfigMaps in reports and has no Secret use case. Which final scope should be applied?",
+      "choices": [
+        {
+          "label": "Bind a namespace Role with get on ConfigMaps in reports to the verified group.",
+          "verdict": "best",
+          "outcome": "The analyst can perform the approved lookup in reports only.",
+          "explain": "A namespace Role and RoleBinding keep both the resource and namespace scope explicit."
+        },
+        {
+          "label": "Grant cluster-admin temporarily and remove it after the ticket closes.",
+          "verdict": "avoid",
+          "outcome": "The temporary elevation is declined.",
+          "explain": "Temporary broad access creates unnecessary exposure and is not required for the stated read task."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

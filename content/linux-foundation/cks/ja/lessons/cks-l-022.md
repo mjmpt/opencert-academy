@@ -1,14 +1,47 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-022
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.2
+lang: ja
 title: Kubernetes API ID の操作範囲を必要なアクションに限定する
 summary: 認証された Kubernetes プリンシパルから Role とバインディングをたどり、人間またはワークロードが必要な API 権限だけを受け取っていることを確認します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Using RBAC Authorization (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - If you want to define a role within a namespace, use a Role
+  - A RoleBinding grants permissions within a specific namespace
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - A service account is a type of non-human account
+- url: https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/
+  title: CKS competencies
+  checked: '2026-12-13'
+  expect:
+  - Domains & Competencies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域病院では、患者向けワークロードとレポート用名前空間を分離しています。定期実行のレポート生成ジョブは、少数の設定オブジェクトを読み取る必要がありますが、現在、その Pod は名前空間のデフォルトサービスアカウントを使用しており、古い統合機能による権限が蓄積されています。セキュリティチームは、実際のプリンシパルを特定し、レポートジョブに必要な読み取り権限だけを付与して、ワークロードを変更したり無関係な Secret を読み取ったりできないことを証明する必要があります。
+:::
+
+:::predict reports NamespaceではConfigMapを1つ取得できますが、Secretは一覧表示できません。RoleBindingの対象グループはaudit-readersですが、認証ログ上の呼び出し元はaudit-viewersです。最初に何を修正しますか？
+権限を広げる前に、認証済みグループのマッピングを確認し、IDが承認済みならBindingのsubjectを修正します。認証された主体とBinding対象の不一致を解消してから、必要な範囲だけを検証します。
+:::
 
 ## 知っておくべきこと
 
@@ -110,22 +143,68 @@ kubectl auth can-i delete deployments.apps \
 
 目的、所有者、名前空間、リソース、動詞を記録してください。ジョブを廃止したらバインディングを削除します。付与権限が元のタスク終了後も残る可能性があるため、共有 ClusterRole を確認してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **デフォルトのサービスアカウントには権限がないと思い込む。** その前提に頼る前に、ワークロードの名前空間で実効的なバインディングを確認してください。
 - **限定的な Role を作成したものの、広範なバインディングを見落とす。** 主体と参照先の Role について、該当するすべての RoleBinding と ClusterRoleBinding を検索してください。
 - **名前空間のアクセス問題を解決するために `cluster-admin` を使う。** 該当する API リソースと動詞を特定し、タスクを満たす最小のスコープを付与してください。
 - **`can-i` のチェックが成功すれば操作も成功すると考える。** このチェックで確認できるのは認可であり、オブジェクトの存在、Admission、検証、接続性ではありません。
 - **未使用の API トークンを Pod にマウントしたままにする。** プロセスが API を呼び出さない場合は自動マウントを無効にし、不要な権限は別途削除してください。
 - **名前空間の境界がクラスター全体の権限を無効にすると考える。** すべてのバインディングとグループ主体に適用される累積権限を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Kubernetes の認証と RBAC による認可を区別する。
 - 名前空間内の権限には Role と RoleBinding を選び、クラスター全体のバインディングが持つ広い適用範囲を理解する。
 - ルールの名前ではなく、API グループ、リソース、動詞、スコープを基準に評価する。
 - Pod の実効アクセスを判断する前に、そのサービスアカウントから該当するすべてのバインディングをたどる。
 - 変更後に、許可と拒否の両方の認可チェックを行って最小権限を検証する。
+:::
+
+```oca-lab
+{
+  "id": "cks-022-rbac-review",
+  "title": "監査用IDのバインディングを解決する",
+  "type": "branch",
+  "start": "identity",
+  "nodes": {
+    "identity": {
+      "prompt": "リクエストの送信元はaudit-viewersですが、RoleBindingのsubjectはaudit-readersです。Roleが許可するのはConfigMapsに対するgetだけです。次に行う管理上の判断は何ですか？",
+      "choices": [
+        {
+          "label": "認証済みグループのマッピングを確認し、そのIDが承認済みであればバインディングのsubjectを修正する。",
+          "verdict": "best",
+          "next": "scope",
+          "outcome": "権限を変更する前に、IDの不一致を検証します。",
+          "explain": "RoleBindingは記載されたsubjectに権限を付与します。信頼できるIDマッピングを確認してから、意図したグループをバインドします。"
+        },
+        {
+          "label": "リクエストを成功させるため、Roleにすべての動詞とリソースを許可するワイルドカードを追加する。",
+          "verdict": "avoid",
+          "outcome": "権限の拡大はレビューで却下されます。",
+          "explain": "ルールを広げてもsubjectの不一致は修正されず、追加のAPIリソースが露出します。"
+        }
+      ]
+    },
+    "scope": {
+      "prompt": "バインディングの修正が確認されました。アナリストはreports内のConfigMapsを調査する必要があり、Secretを使う要件はありません。最終的にどの範囲を適用しますか？",
+      "choices": [
+        {
+          "label": "reports内のConfigMapsに対するgetを許可する名前空間Roleを、検証済みグループにバインドする。",
+          "verdict": "best",
+          "outcome": "アナリストはreports内で承認された参照だけを実行できます。",
+          "explain": "名前空間RoleとRoleBindingを使うと、リソースと名前空間の範囲を明示できます。"
+        },
+        {
+          "label": "一時的にcluster-adminを付与し、チケット終了後に削除する。",
+          "verdict": "avoid",
+          "outcome": "一時的な権限昇格は認められません。",
+          "explain": "一時的な広範アクセスは不要な露出を生み、提示された読み取り作業には必要ありません。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

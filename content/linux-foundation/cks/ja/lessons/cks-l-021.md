@@ -1,14 +1,46 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-021
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.2
+lang: ja
 title: Kubernetesノード上の常時特権を削減する
 summary: 名前付きアカウント、限定的なグループ、管理された権限昇格、監査可能な手順を使い、通常のノード管理と特権を要するホストアクセスを分離します。
+origin: ai-draft
+sources:
+- url: https://man7.org/linux/man-pages/man5/passwd.5.html
+  title: passwd file format (Linux man-pages)
+  checked: '2026-12-13'
+  expect:
+  - Each line of the file describes a single user
+- url: https://man7.org/linux/man-pages/man5/sudoers.5.html
+  title: sudoers file format (Linux man-pages)
+  checked: '2026-12-13'
+  expect:
+  - The sudoers policy plugin determines a user's sudo privileges
+- url: https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/
+  title: CKS competencies
+  checked: '2026-12-13'
+  expect:
+  - Domains & Competencies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域病院では、Linux仮想マシン上でKubernetesのコントロールプレーンノードとワーカーノードを稼働させています。監査の結果、複数の運用担当者が緊急保守用の`root`パスワードを共有している一方、監視エージェントは少数のホストメトリクスを読み取るだけなのにrootとして実行されていることが判明しました。プラットフォーム責任者は、承認済みの保守ワークフローを維持し、次回の変更時間帯までに不要な常時アクセスをなくす必要があります。
+:::
+
+:::predict ノードworker-7のデプロイ記録には、名前付き運用アカウント、コマンドを無制限に許可するsudoersエントリ、監視エージェントに1つのサービス再起動を許可する別個の申請があります。承認済みの作業を維持しながら常時特権を最も減らす変更は何ですか？
+運用担当者の経路から無制限の権限昇格を削除し、名前付きアカウントには必要なサービス固有コマンドだけを許可し、監視エージェントには独立した限定的なIDを使います。これは最小権限への修正であり、root認証情報の共有や広範なグループ追加ではありません。
+:::
 
 ## 知っておくべきこと
 
@@ -70,22 +102,22 @@ sudo -l -U metrics-agent
 
 認可済み名簿と照らして定期的にアクセスを見直し、休眠中のサービスIDを確認し、保持する特権について所有者に正当な理由を求めてください。ホストイメージまたは構成管理にベースラインを設定し、ノードを置き換えても広範なアクセスが復元されないようにします。アカウントの作成、グループ割り当て、無効化、復旧をどのシステムが担当するのかを文書化してください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **利便性のためにroot認証情報を共有する。** 個人IDと文書化された権限昇格経路を使い、保守操作を担当者に結び付けられるようにします。
 - **説明的なアカウント名だけで最小権限が証明されると思い込む。** 数値ID、グループ、ファイルアクセス、サービス設定、実効ポリシーを確認します。
 - **1つのアクセス障害を解決するために、広範な管理者グループを付与する。** 拒否された具体的な操作を特定し、必要なリソースアクセスだけを付与します。
 - **すでに動作しているという理由で、サービスをrootとして実行し続ける。** 実用上可能な最小権限のIDをテストし、変更によって明らかになった依存関係を調査します。
 - **コマンド許可リストは自動的に安全だとみなす。** 実行ファイル、引数、プラグイン、書き込み可能な設定によって、より広範なコマンド実行が可能にならないか確認します。
 - **ホストIDとKubernetes IDを混同する。** 特にホストパスやAPI認証情報をマウントしたPodでは、OSプロセスの権限とAPI認可を別々に確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 共有された特権ログインより、個別アカウントの方が責任の追跡に優れている理由を説明する。
 - ホスト全体の権限を必要としないサービスには、専用の非root IDを選択する。
 - 認証、ホストのファイル権限、グループメンバーシップ、コマンドによる権限昇格を区別する。
 - 広範なsudo権限や管理者グループへの所属は、常時rootアクセスと同等になり得ることを認識する。
 - ワークロードのホストアクセスとKubernetes API権限が、それぞれ独立して制限されているか評価する。
+:::
 
 ## まとめ
 

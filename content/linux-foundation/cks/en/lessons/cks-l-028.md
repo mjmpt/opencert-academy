@@ -32,9 +32,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company has enabled Restricted warnings in its payments namespace. The next release includes an init container that still runs as root, while the application container requests a Linux capability for an old startup script. The deployment team needs to update the Pod template, preserve the service behavior, and understand which fields are checked across every container.
+:::
+
+
+:::predict A deployment is rejected under Restricted; admission names a missing seccomp profile and a container that allows privilege escalation, while its image runs as a non-root UID; what is the minimum useful template correction?
+Set an allowed seccomp profile and explicitly set allowPrivilegeEscalation to false in the relevant container security context, then reapply and inspect the next admission result. The UID evidence already satisfies the non-root requirement, so changing the image user alone would leave both reported violations.
+:::
 
 ## What you need to know
 
@@ -112,21 +117,21 @@ Use a controlled release to check the Deployment's rollout. Verify the new Repli
 | Capabilities | Drop `ALL`; add only `NET_BIND_SERVICE` if needed | Identify the exact operation before changing the application |
 | Volumes | Use types allowed by the policy | Review Pod volumes as well as container settings |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Hardening only the main container.** Inspect init, sidecar, and ephemeral containers too.
 - **Setting non-root without testing writes.** Validate image ownership and mounted directory permissions.
 - **Leaving seccomp unset.** Restricted needs an explicit allowed profile at Pod or container scope.
 - **Dropping capabilities on one container only.** Check all containers and preserve only a specifically justified permitted capability.
 - **Confusing admission success with application health.** Verify readiness and service behavior after the policy check.
 - **Using a Localhost profile without node consistency.** Distribute and validate that profile through node management first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map Restricted requirements to user identity, escalation, seccomp, capabilities, and volumes.
 - Determine why a Pod fails when any included container violates a requirement.
 - Distinguish admission rejection from a runtime startup or permissions problem.
 - Select a safe remediation that preserves least privilege instead of granting broad access.
+:::
 
 ## Summary
 

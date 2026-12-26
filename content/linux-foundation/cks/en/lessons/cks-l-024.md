@@ -32,9 +32,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare organization has a small Kubernetes worker pool with a documented management network and a private image mirror. A host review finds that node processes can initiate connections to any reachable public address. The platform team needs to reduce that path while preserving cluster management, time synchronization, logging, and approved image operations.
+:::
+
+
+:::predict After a node egress change, kubelet health probes and package mirror access fail only on worker-3; the Pod NetworkPolicy objects are unchanged and host logs show a new output-chain drop counter; which layer should be reviewed?
+Review the node host output path and the nftables base-chain rule order on worker-3. The host-generated traffic evidence points to node filtering, while unchanged Pod policies and the host output counter argue against changing workload NetworkPolicy.
+:::
 
 ## What you need to know
 
@@ -92,23 +97,70 @@ The node owner reviews the change on a staging node. The operator validates synt
 | Node to registry mirror | Host output or egress proxy | Image source and mirror configuration | Can normal and upgrade pulls work? |
 | IPv6 node traffic | IPv6 or inet family rules | Addresses, routes, resolver answers | Is IPv6 subject to the same decision? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Filtering only the output hook and assuming all Pod traffic is covered.** Determine whether the CNI routes, bridges, encapsulates, or bypasses that host path.
 - **Creating a regular chain without attaching or calling it.** Verify that an active base chain reaches the intended rules.
 - **Adding a second firewall manager without checking ownership.** Inspect the complete ruleset and persistence mechanism first.
 - **Allowing only IPv4.** Review IPv6 routes and enforce equivalent restrictions where enabled.
 - **Dropping node traffic before identifying management dependencies.** Inventory and test API, DNS, time, registry, and observability paths.
 - **Leaving an emergency broad exception in place.** Record an owner and expiry, then replace it with a narrow reviewed rule.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish locally generated traffic at output from routed traffic at forward.
 - Explain why a node firewall rule may not cover every Pod datapath.
 - Recognize the operational impact of a default-drop egress design.
 - Identify rule ownership, persistence, IPv4, and IPv6 as parts of the review.
 - Choose narrow destination and port allowances from documented node dependencies.
 - Validate both allowed management flows and blocked unauthorized destinations.
+:::
+
+
+```oca-lab
+{
+  "id": "cks-024-node-egress-review",
+  "title": "Triage worker egress regression",
+  "type": "branch",
+  "start": "layer",
+  "nodes": {
+    "layer": {
+      "prompt": "Only worker-3 fails package mirror access after a host ruleset update. Pod policies are unchanged and a host output-chain drop counter rises. Where should the change owner investigate?",
+      "choices": [
+        {
+          "label": "Inspect the node output base chain, its priority, and the matching destination rule on worker-3.",
+          "verdict": "best",
+          "next": "restore",
+          "outcome": "The investigation stays at the node host filtering layer.",
+          "explain": "Host-originated connections traverse host output handling. The counter localizes the observed drop there."
+        },
+        {
+          "label": "Add an allow-all egress NetworkPolicy to the affected namespace.",
+          "verdict": "avoid",
+          "outcome": "The proposed namespace policy is held.",
+          "explain": "A broad Pod policy does not explain the host output counter and weakens workload boundaries."
+        }
+      ]
+    },
+    "restore": {
+      "prompt": "The review finds a new drop rule above the approved package mirror exception. What is the safest corrective action?",
+      "choices": [
+        {
+          "label": "Remove all node firewall rules and rely on perimeter controls.",
+          "verdict": "avoid",
+          "outcome": "The rollback proposal is refused because it removes unrelated protections.",
+          "explain": "A full flush can expose node services and erase controls outside this incident."
+        },
+        {
+          "label": "Restore the approved exception order through the managed ruleset, then verify counters and node health.",
+          "verdict": "best",
+          "outcome": "Package access is restored while the remaining node policy stays in place.",
+          "explain": "A scoped, managed correction is reviewable and confirms both the intended path and host health."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

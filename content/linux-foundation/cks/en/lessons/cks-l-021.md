@@ -35,9 +35,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital runs Kubernetes control-plane and worker nodes on Linux virtual machines. An audit finds that several operators share a `root` password for emergency maintenance, while a monitoring agent runs as root even though it only reads a small set of host metrics. The platform lead must preserve the approved maintenance workflow and remove unnecessary standing access before the next change window.
+:::
+
+
+:::predict On node worker-7, the deployment record shows a named operator account, a sudoers entry granting unrestricted commands, and a separate request to let the monitoring agent restart one service; which change best reduces standing privilege while preserving the approved operational task?
+Remove unrestricted elevation from the operator path, use a named account with only the required service-specific command authorization, and keep the monitoring agent on its own narrowly scoped identity. The evidence supports a least-privilege correction, not shared root credentials or broader group membership.
+:::
 
 ## What you need to know
 
@@ -99,22 +104,22 @@ Verify the change is active: inspect the process owner after restart, effective 
 
 Review access periodically against the authorized roster, check dormant service identities, and ask owners to justify retained privileges. Encode the baseline in host images or configuration management so replacement nodes do not restore broad access. Document which system owns account creation, group mapping, disablement, and recovery.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Sharing root credentials for convenience.** Use individual identities and a documented elevation route so maintenance actions remain attributable.
 - **Assuming a descriptive account name proves least privilege.** Inspect numeric IDs, groups, file access, service settings, and effective policy.
 - **Granting a broad administrator group to solve one access failure.** Identify the specific denied operation and grant only the needed resource access.
 - **Allowing a service to run as root because it already works.** Test the smallest practical identity and investigate dependencies revealed by the change.
 - **Treating a command allowlist as automatically safe.** Check whether the executable, arguments, plugins, or writable configuration permit broader command execution.
 - **Confusing host identity with Kubernetes identity.** Review OS process permissions and API authorization separately, especially for Pods with mounted host paths or API credentials.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why individual accounts improve accountability over shared privileged logins.
 - Choose a dedicated non-root identity for a service that does not need host-wide authority.
 - Distinguish authentication, host file permissions, group membership, and command elevation.
 - Recognize that broad sudo or administrator-group membership can equal standing root access.
 - Evaluate whether a workload's host access and Kubernetes API permissions are independently constrained.
+:::
 
 ## Summary
 

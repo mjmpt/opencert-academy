@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-034
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.3
+lang: ja
 title: イメージソースを制限し、署名済みアーティファクトを検証する
 summary: 承認済みレジストリのポリシーと、信頼されたIDを正確なイメージ内容に結び付ける署名チェックを組み合わせます。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - imagePullSecrets
+- url: https://docs.sigstore.dev/cosign/verifying/verify/
+  title: Verifying Signatures (Sigstore)
+  checked: '2026-12-13'
+  expect:
+  - cosign verify
+  - certificate-identity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある決済会社で、複数のワークロードが個人の名前空間やパブリックレジストリからイメージを取得していることが判明しました。プラットフォームチームは本番環境用に内部レジストリを選定しましたが、開発者には明確なリリース経路が引き続き必要であり、運用担当者には承認されていないイメージを拒否する方法が必要です。イメージソースを制限し、リリース署名が信頼できる発行者と正確なイメージの両方に一致することを検証するよう求められています。
+:::
 
 ## 知っておくべきこと
 
@@ -47,8 +71,8 @@ Cosignのドキュメントでは、一般的なイメージ検証コマンド�
 承認済みイメージについては、リリースをダイジェストに解決し、昇格前に署名を検証します。IDベースのCosignチェックは、一般に次の形式です。
 
 ```sh
-cosign verify registry.example.com/payments/api@sha256:REPLACE_WITH_APPROVED_DIGEST \\
-  --certificate-identity=release-bot@example.com \\
+cosign verify registry.example.com/payments/api@sha256:REPLACE_WITH_APPROVED_DIGEST \
+  --certificate-identity=release-bot@example.com \
   --certificate-oidc-issuer=https://issuer.example.com
 ```
 
@@ -60,21 +84,73 @@ cosign verify registry.example.com/payments/api@sha256:REPLACE_WITH_APPROVED_DIG
 
 段階的に導入します。利用可能であれば、まずポリシーを監査モードで実行し、準拠していない参照を各所有者に報告します。各イメージを承認済みリポジトリと署名済みリリースプロセスに移行します。その後、拒否を適用し、拒否されたリクエストを監視します。恒久的なワイルドカード例外ではなく、インシデント対応手順で管理し、明示的な承認と有効期限を設けた緊急時用の経路を維持します。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "cks-l-034-branch-lab",
+  "type": "branch",
+  "title": "署名済みイメージのアドミッション",
+  "prompt": "承認済みレジストリにはチケット記載のダイジェストがありますが、検証結果はステージング用のIDを示しています。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "承認済みレジストリにはチケット記載のダイジェストがありますが、検証結果はステージング用のIDを示しています。",
+      "choices": [
+        {
+          "label": "保留し、同じダイジェストを再検証する前に、発行者と証明書IDを承認済み本番ワークフローと照合する。",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "検証をフェイルクローズのまま維持",
+          "explain": "レジストリの場所とチケットは署名者IDの証明になりません。リリースプロセスの証拠から不一致を解決してください。"
+        },
+        {
+          "label": "ダイジェストがチケットと一致するため、署名プロバイダーのすべてのIDを許可する。",
+          "verdict": "avoid",
+          "outcome": "信頼範囲が広がりすぎる",
+          "explain": "広範なIDの受け入れにより、無関係なワークフローの成果物が許可される可能性があります。"
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "同じダイジェストと本番IDで検証に合格しました。変更管理で何を保存しますか？",
+      "choices": [
+        {
+          "label": "レジストリ、ダイジェスト、想定する発行者とID、検証結果、ポリシーのリビジョン、承認者を記録する。",
+          "verdict": "best",
+          "outcome": "承認を再現できる",
+          "explain": "ダイジェストと信頼条件があれば、別のレビュー担当者が判断を再現できます。"
+        },
+        {
+          "label": "イメージタグとスクリーンショットだけを記録する。",
+          "verdict": "avoid",
+          "outcome": "タグは移動する可能性があり、スクリーンショットには再現可能なIDとポリシーの情報がありません。",
+          "explain": "検証を内容に結び付けられない"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Admission は承認済みレジストリを受け入れますが、チケットに記載されたダイジェストの検証では release-bot@staging.example が報告され、ポリシーが想定する release-bot@prod.example と一致しません。安全な対応は何ですか？
+
+候補を保留してください。承認済み本番ワークフローに照らして発行者と署名者 ID を確認し、同じダイジェストを再検証してください。レジストリの場所やチケットのメタデータでは、署名者 ID の不一致は解消されません。
+:::
+
+:::warning よくある落とし穴
 - **リポジトリの範囲を定めずにレジストリホストを許可する。** 名前空間とリポジトリの所有権も確認します。
 - **プル認証をアーティファクトの承認だと思い込む。** 別途、署名とポリシーのチェックを追加します。
 - **タグを検証してタグをデプロイする。** 同じ不変のダイジェストを検証してデプロイします。
 - **発行者の証明書なら何でも信頼する。** 期待する署名者のIDと発行者を制約します。
 - **不一致の後にクレームチェックを無効にする。** 不一致の原因を特定し、意図したアーティファクトを検証します。
 - **テストしていない拒否ルールをクラスター全体に適用する。** 監査し、既知のワークロードを移行してから、復旧手順を用意して適用します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - レジストリ制限、プル認証、アーティファクトの信頼を区別する。
 - ダイジェストが安定した参照を提供する一方、タグは移動する可能性がある理由を説明する。
 - 明示的に信頼された鍵またはIDと発行者を使って署名を検証する。
 - ワークロードに一貫してポリシーを適用し、運用上の例外を考慮する。
+:::
 
 ## まとめ
 

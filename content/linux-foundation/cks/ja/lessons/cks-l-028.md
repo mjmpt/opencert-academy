@@ -1,14 +1,43 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-028
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.1
+lang: ja
 title: ワークロードテンプレートで Restricted Pod の要件を満たす
 summary: Restricted ポリシーを満たす Pod レベルのセキュリティ設定を適用し、コンテナテンプレートのアドミッション失敗を診断します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Containers must be required to run as non-root users
+  - Privilege escalation
+  - Capabilities
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Container security context
+  checked: '2026-12-13'
+  expect:
+  - runAsUser
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア企業は、payments 名前空間で Restricted の警告を有効にしています。次のリリースには、依然として root で実行される init コンテナが含まれています。一方、アプリケーションコンテナは古い起動スクリプトのために Linux capability を要求しています。デプロイチームは、サービスの動作を維持しながら Pod テンプレートを更新し、すべてのコンテナに対してどのフィールドが検査されるかを理解する必要があります。
+:::
+
+:::predict 承認済みのPodテンプレート検査後、特定ノードでのみkubeletの認証情報アクセス失敗が発生し、他ノードは正常です。どの調査が変更範囲を最も適切に絞りますか？
+該当ノードのkubelet設定、認証情報ファイルの権限、関連ログを正常ノードと比較します。障害がノード固有なので、全クラスターの認可を広げず、ノード上の差分を先に確認します。
+:::
 
 ## 知っておくべきこと
 
@@ -86,21 +115,21 @@ spec:
 | Capability | `ALL` を削除し、必要な場合のみ `NET_BIND_SERVICE` を追加する | アプリケーションを変更する前に、具体的な操作を特定する |
 | ボリューム | ポリシーで許可されたタイプを使用する | コンテナ設定だけでなく Pod ボリュームも確認する |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **メインコンテナだけを強化する。** init コンテナ、サイドカー、ephemeral コンテナも確認してください。
 - **書き込みをテストせずに非 root を設定する。** イメージの所有権とマウントされたディレクトリの権限を検証してください。
 - **seccomp を未設定のままにする。** Restricted では、Pod またはコンテナのスコープで許可されたプロファイルを明示する必要があります。
 - **1 つのコンテナだけで capability を削除する。** すべてのコンテナを確認し、具体的な理由がある許可済み capability だけを残してください。
 - **アドミッションの成功とアプリケーションの健全性を混同する。** ポリシーチェック後に readiness とサービスの動作を検証してください。
 - **ノード間の一貫性を確認せずに Localhost プロファイルを使う。** まずノード管理を通じてプロファイルを配布し、検証してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Restricted の要件をユーザー ID、権限昇格、seccomp、capability、ボリュームに対応付ける。
 - 含まれるコンテナのいずれかが要件に違反した場合に Pod が失敗する理由を特定する。
 - アドミッションによる拒否と、ランタイムの起動または権限に関する問題を区別する。
 - 広範なアクセス権を与えるのではなく、最小権限を保ちながら安全に修正する方法を選ぶ。
+:::
 
 ## まとめ
 

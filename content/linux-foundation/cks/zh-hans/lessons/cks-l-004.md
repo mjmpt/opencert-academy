@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-004
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.2
+lang: zh-hans
 title: 修复基准检查发现的问题，同时保留配置
 summary: 追溯发现项对应的权威配置，进行受控更改，并验证维护后配置仍然保留。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/setup-tools/kubeadm/implementation-details/
+  title: kubeadm implementation details (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Kubeadm writes static Pod manifest files for control plane components
+  - Most kubeadm commands support a --config flag
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure/
+  title: Reconfiguring a kubeadm cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - main source of control plane configuration is the ClusterConfiguration object
+  - Any changes to the KubeletConfiguration stored in /var/lib/kubelet/config.yaml will be overwritten on kubeadm upgrade
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+  title: Upgrading kubeadm clusters (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - kubeadm-backup-manifests contains a backup of the static Pod manifest files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某大学的平台团队运行 kubeadm 控制平面，并收到一项有关控制平面参数的 CIS 检查发现。工程师确认，实时静态 Pod 清单与团队记录的集群配置不一致。此前的一次手动编辑修正了该值，但后续维护操作又恢复了旧设置。变更经理要求建立持久的事实来源、安全地推出更改，并提供证据证明该值在维护后仍然保留。
+:::
 
 ## 需要了解的内容
 
@@ -66,21 +96,77 @@ kubectl -n kube-system get configmap kubeadm-config -o yaml
 
 团队随后会安排在下一次维护演练中检查持久性。他们会确认持久 kubeadm 配置仍包含获批的值，并确认升级演练会保留该值。由于 kubeadm 可能覆盖某些节点本地设置，团队会在演练后明确检查本地文件和标志。最终的变更记录包含变更后报告、配置修订版本、审核人员以及任何尚未解决的例外情况。
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **将编辑生成的清单作为最终修复。** 更新持久配置来源，并确认发行版如何重新生成文件。
 - **使用不熟悉的标志。** 推出更改前，先根据已部署组件版本的文档进行验证。
 - **在一个维护时段内更改多个控制项。** 分开执行更改，以便诊断故障并干净地回滚。
 - **认为重启成功就说明设置正确。** 重新检查运行时行为和基准检查证据。
 - **忽略升级行为。** 测试维护操作是否会覆盖获批的本地设置。
 - **在工单中暴露配置。** 安全存储敏感文件，并仅附上必要且已删去敏感信息的证据。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将组件检查失败追溯到实际控制该组件的配置层。
 - 区分持久的 kubeadm 输入与生成的静态 Pod 清单。
 - 说明组件配置更改为何会影响集群可用性。
 - 验证即时结果以及维护后的持久性。
+:::
+
+## 案例证据与处理
+
+修复工单应注明发现项、预期安全状态、配置负责人、维护窗口、验证方法和回退点。编辑 kubeadm 管理的配置前，安全保存当前文件，并确认清单或配置源是否会重新生成它。直接编辑可能暂时成功，但控制器、软件包更新或节点替换可能恢复旧状态。实施范围最小且受支持的更改，然后检查活动进程配置和持久化事实来源。重新运行产生该发现的基准检查，同时执行服务健康检查，确保控制平面组件仍可用。如果结果与目标状态不同，应停止并比较渲染后的配置与获批输入。这些证据有助于区分编辑失败和扫描结果过期，并使回退有计划可循。
+
+:::predict 文件编辑后控制平面设置立即通过检查，但在下一维护周期后恢复原值。管理员应调查什么？
+追踪该设置对应的持久化 kubeadm 或配置管理来源，通过变更控制更新权威输入，并在协调完成后验证渲染状态。一次性的文件编辑不能证明修复持久有效。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-004-benchmark-remediation-branch",
+  "type": "branch",
+  "title": "确保基准修复持久生效",
+  "prompt": "根据案例证据选择受控的管理响应。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "维护后再次出现 kubeadm 基准检查发现项。最初的修复直接编辑了运行中的配置文件。",
+      "choices": [
+        {
+          "label": "重复修改运行中的配置，并隐藏扫描器结果。",
+          "verdict": "avoid",
+          "outcome": "下次维护可能覆盖本地修改。",
+          "explain": "屏蔽发现项会隐藏复发情况，而受管配置值仍未改变。"
+        },
+        {
+          "label": "追溯该设置到获批的持久化配置源，并通过变更控制更新该配置。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "修正可在调谐后保留。",
+          "explain": "维护过程可能重新生成文件。批准变更前先查明配置来源。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "持久化配置源已更改。哪些证据可以作为关闭变更的依据？",
+      "choices": [
+        {
+          "label": "配置管理任务报告成功后立即关闭。",
+          "verdict": "avoid",
+          "outcome": "实际生效的值仍不明确。",
+          "explain": "作业可能针对错误的清单成功完成，或留下旧文件。应检查受影响的节点。"
+        },
+        {
+          "label": "在协调完成后验证渲染状态，重新运行相关基准检查，并检查控制平面运行状况。",
+          "verdict": "best",
+          "outcome": "记录同时涵盖合规性与可用性。",
+          "explain": "对照基准核查生成值，并确认调谐后控制平面仍可响应。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a registered trademark of The Linux Foundation in the United States and other countries. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
 ## 总结
 

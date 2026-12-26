@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional payment service sees an unexpected process launch in one application container shortly after an unusual API request. The on-call administrator has container logs, Kubernetes events, control-plane audit records, and runtime alerts, but each source uses a different identity and clock path. The incident lead needs a defensible timeline that identifies what is known, what remains uncertain, and which systems require containment review.
+:::
 
 ## What you need to know
 
@@ -107,22 +107,74 @@ Detection rules should be tested against both expected and unexpected behavior. 
 
 When evidence suggests active compromise, follow the incident process. Preserve records, restrict access through approved controls, and coordinate containment with the service owner. Avoid improvising destructive changes that erase evidence or disrupt dependent workloads. Capture who authorized each response action and its result. After containment, identify whether detection coverage failed because an event was not generated, collected, parsed, retained, correlated, or routed.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "cks-l-037-branch-lab",
+  "type": "branch",
+  "title": "Cross-layer timeline",
+  "prompt": "Records are close in time, but node clocks differ by three seconds.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "Records are close in time, but node clocks differ by three seconds.",
+      "choices": [
+        {
+          "label": "Normalize known clock offsets and join request UID, owner references, Pod UID, and image digest before describing the sequence.",
+          "next": "resolution",
+          "verdict": "best",
+          "outcome": "Correlation keeps uncertainty visible",
+          "explain": "Time proximity is not causal proof. Stable identifiers and clock correction connect records while preserving uncertainty."
+        },
+        {
+          "label": "Attribute the runtime write to the operator because the patch happened first.",
+          "verdict": "avoid",
+          "outcome": "Temporal order is not proof",
+          "explain": "A service account may represent automation, and the write may have another cause."
+        }
+      ]
+    },
+    "resolution": {
+      "prompt": "Linked records show the patched ReplicaSet created the Pod that emitted the write alert. What is the careful statement?",
+      "choices": [
+        {
+          "label": "Declare the deployer account compromised and close the case.",
+          "verdict": "avoid",
+          "outcome": "The records do not prove account compromise or explain the write. Continue scoped evidence review.",
+          "explain": "Conclusion outruns evidence"
+        },
+        {
+          "label": "Report the linked deployment and Pod timeline, state that the Pod emitted the alert, and leave the reason for the write under investigation.",
+          "verdict": "best",
+          "outcome": "Facts and inference stay distinct",
+          "explain": "The identifiers connect the change and Pod, but do not establish intent or root cause."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::predict Audit shows deployer patched payments at 14:02:11, a Pod appeared at 14:02:14, Falco saw a write at 14:02:19, and app logs show restart at 14:02:21; clocks differ by three seconds. What sequence is supported, and what remains unproven?
+
+The records support a patch, Pod creation, runtime write, and restart within clock uncertainty. They do not prove the patch caused the write or that a human deployer performed it; correlate request UID, ownership, Pod UID, and normalized time.
+:::
+
+:::warning Common pitfalls
 - **Treating `kubectl logs` as permanent evidence.** Export relevant records to the approved central backend before Pod eviction or rotation removes local data.
 - **Searching only by Pod name.** Join on namespace, Pod UID, node, and container ID where available because names and replicas change.
 - **Equating an alert with malicious intent.** Validate the process, identity, change record, and surrounding telemetry before assigning an actor.
 - **Ignoring audit policy order.** Review earlier matching rules and verify that the intended level is actually emitted.
 - **Capturing every request body without review.** Balance investigative detail with sensitive-data exposure, storage, and access controls.
 - **Assuming successful ingestion means complete coverage.** Test each source end to end and monitor collector health, parsing, clock drift, and retention.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select different telemetry sources for infrastructure, application, network, data, identity, and workload questions.
 - Correlate records using timestamps and stable workload identifiers.
 - Distinguish Kubernetes API audit evidence from container logs and runtime events.
 - Recognize that local container logs have lifecycle limits and need independent retention.
 - Treat a detector alert as an investigation lead that requires corroboration.
+:::
 
 ## Summary
 

@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company runs Kubernetes workers on cloud virtual machines. A review finds that application Pods can query the node metadata address and receive credentials attached to the worker. The team must keep required node agents working while preventing ordinary workloads from inheriting node permissions.
+:::
 
 ## What you need to know
 
@@ -97,20 +97,76 @@ For either platform, roll out to a small node pool first. Watch node agents, CSI
 
 Compare effective cloud configuration with the intended launch template or node-pool configuration. Confirm newly created nodes inherit the setting, and separately inspect existing nodes if the provider does not retrofit them automatically. Test workloads that should have no cloud permissions, workloads with a specific role, and node agents that have a documented need. Confirm the test does not leak metadata values into shell history, CI output, or incident tickets.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating IMDSv2 as a Pod authorization system.** It changes request flow, but a reachable client may still request metadata. Add access boundaries and workload identities.
 - **Raising the hop limit for one add-on without assessing shared nodes.** The setting can change access for every ordinary Pod on the instance. Prefer the provider's specific integration guidance.
 - **Removing metadata without checking node dependencies.** Some infrastructure components depend on it. Inventory and test them in a canary pool.
 - **Assuming the node role is a safe application identity.** The role often serves multiple node functions. Assign a narrow workload identity instead.
 - **Assuming GKE metadata controls are identical across cluster modes.** Match the documented control to the deployed cluster and version.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain why node metadata can expose credentials beyond a workload's intended permissions.
 - Distinguish metadata request hardening from workload identity assignment.
 - Choose an instance-level control that blocks ordinary Pod access while accounting for node agents.
 - Verify the workload's effective cloud principal after changing metadata access.
+:::
+
+## Case evidence and resolution
+
+A workload's successful request to a metadata address is a high-priority observation, but it does not by itself identify the credential returned or prove that every Pod has the same path. Record the workload identity, node, network mode, metadata endpoint, response status, and cloud audit evidence using the provider's approved method. Do not copy credential tokens into logs or tickets. Compare the result from a workload that should have a dedicated identity with an approved control workload. Check the provider's documented metadata protection setting and the identity binding attached to the workload. A node role may explain why credentials are available, while an application bug may explain why the endpoint was contacted. Both can be true. The corrective action should remove unnecessary node credential exposure and grant the workload only its required identity permissions, then verify that expected cloud operations still work.
+
+:::predict A Pod can reach the metadata endpoint, but the application team says it uses a dedicated workload identity. What must be established before closing the finding?
+Verify the provider's workload identity binding and metadata protection configuration, then use an approved non-secret test to confirm the workload receives only its intended identity and that required operations succeed. Never record returned tokens.
+:::
+
+```oca-lab
+{
+  "id": "cks-l-007-metadata-identity-branch",
+  "type": "branch",
+  "title": "Protect workload identity",
+  "prompt": "Use the case evidence to choose a controlled administrative response.",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "A workload can reach the metadata endpoint, although its owner expects dedicated workload identity.",
+      "choices": [
+        {
+          "label": "Record Pod and node context, inspect the approved identity binding and metadata protection, and do not collect token data.",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "You document the identity boundary safely.",
+          "explain": "Endpoint reachability alone cannot identify the principal used for a cloud operation. Inspect binding and isolation evidence."
+        },
+        {
+          "label": "Request a metadata token and paste the response into the incident ticket.",
+          "verdict": "avoid",
+          "outcome": "The ticket may expose a credential.",
+          "explain": "A shared incident record needs a redacted identity reference and timestamp. Credential contents are unnecessary."
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "The binding is corrected. What confirms the fix safely?",
+      "choices": [
+        {
+          "label": "Remove all cloud permissions and stop when metadata access fails.",
+          "verdict": "avoid",
+          "outcome": "The workload may lose required service access.",
+          "explain": "Removing all permissions can break the approved operation without changing network isolation."
+        },
+        {
+          "label": "Use an approved non-secret identity check, verify the required operation, and confirm unintended metadata access is blocked.",
+          "verdict": "best",
+          "outcome": "The approved application path still works.",
+          "explain": "Verify the intended principal and required operation alongside the isolation check. A blocked endpoint proves only one condition."
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes is a registered trademark of The Linux Foundation in the United States and other countries. OpenCert Academy is not affiliated with or endorsed by The Linux Foundation."
+}
+```
 
 ## Summary
 

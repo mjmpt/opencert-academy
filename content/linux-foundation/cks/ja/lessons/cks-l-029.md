@@ -1,14 +1,43 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-029
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.2
+lang: ja
 title: Kubernetes Secretをストレージ内およびワークロードで使用する際に保護する
 summary: 暗号化、アクセスの制限、慎重な配布、ローテーションによって、Secretデータの露出を減らします。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+  title: Good practices for Kubernetes Secrets
+  checked: '2026-12-13'
+  expect:
+  - Secret objects are stored unencrypted in etcd
+  - Base64 encoding is not an encryption method
+- url: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  title: Encrypting Confidential Data at Rest
+  checked: '2026-12-13'
+  expect:
+  - The first provider in the list is used to encrypt resources written into the storage
+  - Performing a replace operation for each Secret will encrypt that content at rest
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療機関で、デプロイチームが使用するリポジトリ内にデータベースのパスワードが見つかりました。KubernetesにはSecretオブジェクトが存在しますが、チームはetcdの暗号化が有効かどうか、どのサービスアカウントが値を読み取れるかを確認したことがありません。あなたは、露出を封じ込め、制御を確立し、ログやコマンド履歴に出力せずに認証情報を置き換えるための変更時間枠を割り当てられました。
+:::
+
+:::predict 暗号化設定の展開後にSecretを書き換えましたが、承認済みストレージ監査では以前のproviderを使う古いSecretレコードが見つかりました。新しいキーが先頭providerで、以前の復号キーも利用可能です。安全な次の対応は何ですか？
+以前の復号キーを保持したまま、管理された書き換えを続け、移行範囲を検証してから旧キーを廃止します。providerの順序は新規書き込みに適用されます。既存レコードの読み取りには旧キーが必要なため、今削除すると既存データを利用できなくなるおそれがあります。
+:::
 
 ## 知っておくべきこと
 
@@ -85,22 +114,68 @@ kubectl -n payments get secret billing-db -o jsonpath='{.metadata.resourceVersio
 | Podへの限定的な配布 | 不要なコンテナへの値の配布 | アプリケーションのログや外部への漏えいからの保護 |
 | 外部シークレット統合 | 通常のマニフェスト内の固定値 | ワークロードIDを適切な範囲に限定しない場合の最小権限の自動実現 |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - Base64データを暗号化とみなす。実際のSecret値はマニフェストやリポジトリに置かないでください。
 - `get`権限だけを確認する。`list`、`watch`、Pod作成権限、広範なバインディングも調べてください。
 - 新たに有効にした暗号化によって古いオブジェクトも書き換えられると思い込む。制御された移行を実施して検証してください。
 - すべてのAPIサーバーが、そのキーで書き込まれたデータを復号できるようになる前に古いキーを削除する。ローテーションを段階的に行い、保護された復旧用コピーを保持してください。
 - Pod内のすべてのコンテナに認証情報をマウントする。必要とするコンテナだけにアクセスを許可してください。
 - Kubernetesだけでパスワードをローテーションする。バックエンドのサービスでも変更し、アプリケーションが復旧することを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Secretオブジェクトの型と、実際の暗号化およびアクセス制御を区別する。
 - `list`権限によって値が露出する理由と、Pod作成が間接的なアクセス経路を作り得る理由を理解する。
 - 新しい書き込みを処理する順序付きプロバイダーと、既存オブジェクトを書き換える必要性を特定する。
 - 値を必要とする特定のワークロードコンポーネントに対して、最小権限で配布する方法を選ぶ。
 - 運用計画にローテーション、キーの可用性、アプリケーションの動作を含める。
+:::
+
+```oca-lab
+{
+  "id": "cks-029-secret-migration",
+  "title": "Secretの暗号化移行を完了する",
+  "type": "branch",
+  "start": "coverage",
+  "nodes": {
+    "coverage": {
+      "prompt": "新しいproviderが先頭にあり、古いキーも利用可能ですが、監査証拠から古いSecretレコードが見つかりました。移行についてどう判断しますか？",
+      "choices": [
+        {
+          "label": "新しい書き込みには先頭providerが使われるため、古いキーを今すぐ削除する。",
+          "verdict": "avoid",
+          "outcome": "キーの廃止は保留されます。",
+          "explain": "既存レコードの復号には以前のキーがまだ必要な場合があります。providerの順序だけではレコードは書き換わりません。"
+        },
+        {
+          "label": "古い復号経路を維持しながら、管理された書き換えを続け、旧providerを使うレコードの残数を測定する。",
+          "verdict": "best",
+          "next": "retire",
+          "outcome": "復旧可能な読み取り経路を維持して移行を進めます。",
+          "explain": "書き換えによって既存オブジェクトが有効なproviderを通じて保存されます。キー廃止の前に対象範囲を示す証拠が必要です。"
+        }
+      ]
+    },
+    "retire": {
+      "prompt": "承認済み監査で、対象範囲内のすべてのSecretが書き換えられ、新しいproviderで読み取れることが確認されました。次に何をしますか？",
+      "choices": [
+        {
+          "label": "文書化されたバックアップとロールアウト手順に従って古いキーを廃止し、その後APIの読み取りと健全性を確認する。",
+          "verdict": "best",
+          "outcome": "復旧計画を確認したうえで、不要になった復号依存を取り除きます。",
+          "explain": "移行の検証と管理されたキー操作を終えてから廃止し、その後APIの可用性を確認します。"
+        },
+        {
+          "label": "新しい暗号化を確実にするため、すべてのSecretを削除し、シェル履歴から再作成する。",
+          "verdict": "avoid",
+          "outcome": "破壊的な再作成は却下されます。",
+          "explain": "データ損失や認証情報の露出につながるおそれがあります。承認済みのAPI書き換えが移行手段になります。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## まとめ
 

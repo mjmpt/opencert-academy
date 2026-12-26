@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-007
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.4
+lang: ja
 title: ワークロードがノードのメタデータ認証情報にアクセスできないようにする
 summary: クラウドのノードメタデータエンドポイントを保護し、ワークロードには必要なIDだけを付与します。
+origin: ai-draft
+sources:
+- url: https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html
+  title: Identity and Access Management for Amazon EKS
+  checked: '2026-12-13'
+  expect:
+  - Blocking access to instance metadata
+  - http-put-response-hop-limit 1
+- url: https://docs.cloud.google.com/kubernetes-engine/docs/how-to/protecting-cluster-metadata
+  title: Protecting cluster metadata in GKE
+  checked: '2026-12-13'
+  expect:
+  - metadata is potentially sensitive
+  - metadata concealment only protects access to kube-env
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、クラウド仮想マシン上で Kubernetes ワーカーノードを稼働させています。調査の結果、アプリケーション Pod がノードのメタデータアドレスに問い合わせ、ワーカーに割り当てられた認証情報を受け取れることが判明しました。チームは、必要なノードエージェントを動作させながら、通常のワークロードがノード権限を引き継がないようにする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -72,20 +97,75 @@ GKE では、チームは Workload Identity Federation が有効かどうかと�
 
 クラウド上の有効な構成を、意図した起動テンプレートまたはノードプール構成と比較します。新規作成ノードが設定を引き継ぐことを確認し、プロバイダーが既存ノードに自動適用しない場合は、既存ノードも個別に調べます。クラウド権限を持たないはずのワークロード、特定のロールを持つワークロード、文書化された必要性があるノードエージェントをテストします。テストによってメタデータの値がシェル履歴、CI 出力、インシデントチケットに漏れないことを確認します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **IMDSv2 を Pod の認可システムとして扱う。** リクエストの手順は変わりますが、到達可能なクライアントは依然としてメタデータを要求できます。アクセス境界とワークロードIDを追加します。
 - **共有ノードへの影響を評価せず、1つのアドオンのためにホップ制限を上げる。** この設定はインスタンス上のすべての通常 Pod のアクセスを変える可能性があります。プロバイダー固有の連携ガイダンスに従います。
 - **ノードの依存関係を確認せず、メタデータを削除する。** 一部のインフラストラクチャコンポーネントはメタデータに依存しています。カナリアプールで洗い出してテストします。
 - **ノードロールを安全なアプリケーションIDだと考える。** このロールは複数のノード機能で共有されることがよくあります。代わりに、権限を絞ったワークロードIDを割り当てます。
 - **GKE のメタデータ制御はクラスターモードによらず同じだと考える。** デプロイ済みのクラスターとバージョンに対応する、文書化された制御を選びます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ノードメタデータによって、ワークロードに意図された権限を超える認証情報が公開される理由を説明する。
 - メタデータリクエストの強化とワークロードIDの割り当てを区別する。
 - ノードエージェントを考慮しながら、通常の Pod によるアクセスを遮断するインスタンスレベルの制御を選ぶ。
 - メタデータアクセスの変更後に、ワークロードの実効クラウドプリンシパルを検証する。
+:::
+
+## 事例の証拠と解決
+ワークロードが metadata address へ要求できたことは優先度の高い観測ですが、それだけでは返された資格情報を特定できず、すべての Pod に同じ経路があるとも証明できません。provider が承認した方法で、ワークロード identity、node、network mode、metadata endpoint、応答 status、cloud audit の証拠を記録します。credential token をログやチケットに複製しないでください。専用 identity を持つべきワークロードと、承認済みの対照ワークロードで結果を比較します。provider の文書にある metadata 保護設定と、ワークロードに結び付いた identity を確認します。node role により資格情報が利用可能な一方、アプリケーションの不具合で endpoint に接続した可能性もあります。不要な node credential 露出を取り除き、必要な identity 権限だけをワークロードに付与して、必要な cloud 操作が継続することを検証します。
+
+:::predict Pod は metadata endpoint に到達できますが、アプリケーションチームは専用 workload identity を使うと言っています。指摘を完了扱いにする前に何を確認しますか？
+provider の workload identity binding と metadata 保護設定を検証し、承認された非秘密情報によるテストで、ワークロードが意図した identity だけを受け取り、必要な操作が成功することを確認します。返された token を記録してはいけません。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-007-metadata-identity-branch",
+  "type": "branch",
+  "title": "workload identity を保護する",
+  "prompt": "事例の証拠に基づき、管理された対応を選択してください。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "担当者は専用 workload identity を想定していますが、ワークロードは metadata endpoint に到達できます。",
+      "choices": [
+        {
+          "label": "Pod と node の状況を記録し、承認済み identity binding と metadata 保護を確認します。token 情報は収集しません。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "認証情報を露出せずに ID の範囲を記録できます。",
+          "explain": "到達性だけではクラウド操作の主体を特定できません。関連付けと分離設定を確認します。"
+        },
+        {
+          "label": "metadata token を要求し、応答をインシデント ticket に貼り付けます。",
+          "verdict": "avoid",
+          "outcome": "チケットに認証情報が残る恐れがあります。",
+          "explain": "共有記録にはマスク済みの ID 参照と時刻を残します。認証情報の内容は不要です。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "binding を修正しました。安全に修正を確認する方法は何ですか？",
+      "choices": [
+        {
+          "label": "metadata access が失敗したら、すべての cloud 権限を削除して終了します。",
+          "verdict": "avoid",
+          "outcome": "業務に必要なアクセスも失う可能性があります。",
+          "explain": "全権限の削除は通信の分離を変えずに必要な処理を止める恐れがあります。"
+        },
+        {
+          "label": "承認済みの非秘密情報による identity 確認を使い、必要な操作と意図しない metadata access の遮断を確認します。",
+          "verdict": "best",
+          "outcome": "承認済みの処理が動作することを確認できます。",
+          "explain": "分離に加えて主体と必要な操作も確認します。接続拒否だけでは一条件しか確認できません。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes は米国およびその他の国における The Linux Foundation の登録商標です。OpenCert Academy は The Linux Foundation と提携しておらず、同団体の推奨を受けていません。"
+}
+```
 
 ## まとめ
 

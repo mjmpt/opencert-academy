@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A health services company has moved two internal APIs into a Kubernetes cluster. The security review finds that traffic between Pods on different nodes crosses the data center network without encryption. The team must protect workload communication and demonstrate which traffic is covered, while preserving the existing application protocol and checking that the rollout does not break service calls.
+:::
 
 ## What you need to know
 
@@ -74,8 +74,8 @@ For mTLS, verify that both sides have the required proxy or supported ambient da
 The health services team uses Cilium and decides that remote Pod traffic must be encrypted. The change is prepared in a maintenance window, reviewed against the installed Cilium release, and first exercised in a test cluster. The example uses the Cilium CLI configuration shown in its documentation:
 
 ```sh
-cilium install \\
-  --set encryption.enabled=true \\
+cilium install \
+  --set encryption.enabled=true \
   --set encryption.type=wireguard
 ```
 
@@ -101,22 +101,27 @@ For a mesh deployment, the equivalent verification begins with policy scope and 
 
 The change record should identify the selected mechanism, affected namespaces, node or workload inventory, configuration revision, test endpoints, observed evidence, and known exceptions. State whether the guarantee covers cross-node Pods, same-node Pods, external clients, or node traffic. This precision helps incident responders understand whether a captured flow should have been encrypted and prevents a network restriction from being misreported as cryptographic protection.
 
-## Common pitfalls
+:::predict Cross-node payments-api Pods on worker-a and worker-c return healthy requests; Cilium lists both as WireGuard peers, while same-node traffic appears outside the tunnel. What coverage conclusion is justified?
 
+The cross-node path is consistent with WireGuard protection, while same-node traffic is outside the documented Cilium WireGuard encryption coverage. Keep the two paths as separate evidence and evaluate workload-level TLS if local-path confidentiality is required.
+:::
+
+:::warning Common pitfalls
 - **Treating NetworkPolicy as encryption.** It controls permitted communication. Use a transport encryption mechanism for confidentiality.
 - **Assuming every WireGuard path is covered.** Cilium documents the same-node exception. Test and record it.
 - **Calling permissive mTLS fully enforced.** It accepts plaintext during migration. Use telemetry and move applicable workloads to strict mode.
 - **Equating authentication with authorization.** A certificate identifies a peer; an authorization policy determines what that peer may access.
 - **Ignoring node and dataplane prerequisites.** Verify kernel support, node connectivity, policy scope, and workload participation before rollout.
 - **Using a successful request as the only evidence.** Prove the protected path with status, telemetry, and a controlled plaintext rejection test where applicable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish encryption from network access control.
 - Match a broad cross-node tunnel requirement to a datapath encryption mechanism.
 - Recognize proxy-mediated mTLS as workload transport protection with identity.
 - Identify the coverage boundary for same-node traffic and nonparticipating clients.
 - Separate confidentiality, peer authentication, and authorization.
+:::
 
 ## Summary
 

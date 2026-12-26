@@ -1,14 +1,44 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-030
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.3
+lang: zh-hans
 title: 使用 Kubernetes 命名空间和沙箱运行时隔离租户
 summary: 根据租户风险组合使用控制平面授权和工作负载隔离。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+  title: Multi-tenancy
+  checked: '2026-12-13'
+  expect:
+  - The most important type of isolation for the control plane is authorization
+  - Sandboxing provides a way to isolate workloads running in a shared cluster
+- url: https://kubernetes.io/docs/concepts/containers/runtime-class/
+  title: Runtime Class
+  checked: '2026-12-13'
+  expect:
+  - you can specify a runtimeClassName in the Pod spec to use it
+  - If no runtimeClassName is specified, the default RuntimeHandler will be used
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司在一个 Kubernetes 集群中为多个产品团队托管内部构建任务。大多数任务运行经过审查的代码，但有一个团队会接受客户提供的插件，并在构建过程中执行这些插件。命名空间边界有助于团队管理 API 对象，但安全审查需要确认该边界是否足以隔离不可信代码，以及如何在不影响普通服务的情况下选择更强的隔离方式。
+:::
+
+
+:::predict 某租户的命名空间 Role 范围很窄，网络策略也已强制执行，但租户仍可创建 RuntimeClass 对象，客户插件作业还共用普通节点运行时。哪项管理修正能处理已显示的缺口？
+收紧创建 RuntimeClass 的集群级授权，并为不受信任的客户插件作业配置经批准的隔离运行时。命名空间 Role 和网络策略无法限制集群级 RuntimeClass 创建，也不能提供运行时隔离。
+:::
 
 ## 需要了解的内容
 
@@ -87,22 +117,22 @@ spec:
 | 沙箱运行时 | 为选定 Pod 提供更强的执行边界 | 需要配置运行时、提供调度支持并进行兼容性测试 |
 | 专用集群 | 独立的集群管理范围和故障范围 | 基础设施和维护成本较高 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - 将命名空间视为完整的安全边界。应添加授权和数据平面控制。
 - 授予租户管理员访问集群作用域对象的权限。共享策略和运行时配置应由中央团队管理。
 - 认为 RuntimeClass 会创建运行时。应先在节点上配置兼容的 CRI 处理程序。
 - 设置 `runtimeClassName` 时不检查节点支持情况。应使用调度约束并检查 Pod 事件。
 - 未评估开销和兼容性就对所有工作负载应用沙箱。应针对不可信代码的执行路径使用沙箱。
 - 认为虚拟控制平面可以隔离共享工作节点。应添加数据平面控制，或针对这类风险使用专用节点或集群。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分 API 控制平面隔离与工作负载数据平面隔离。
 - 选择命名空间隔离以限定 API 访问范围，然后添加网络和资源共享方面的配套控制。
 - 识别何时应使用虚拟控制平面或独立集群，例如集群作用域对象或租户控制需求所致。
 - 说明为什么不可信代码可能需要在普通容器隔离之外使用沙箱执行。
 - 了解 RuntimeClass 用于选择已配置的处理程序，并且需要节点提供支持。
+:::
 
 ## 总结
 

@@ -1,14 +1,45 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-027
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.1
+lang: zh-hans
 title: 选择并推出 Pod Security Standards
 summary: 选择合适的 Pod Security Standard，并引入命名空间准入控制，避免让应用团队措手不及。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Pod Security Standards (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The Pod Security Standards define three different policies
+  - Baseline
+  - Restricted
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Policy violations will cause the pod to be rejected
+  - Policy violations will trigger a user-facing warning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域医疗服务团队正将两个应用命名空间迁移到一个共享 Kubernetes 集群上。一个命名空间运行普通 Web 服务，另一个包含由平台团队维护的可信节点集成组件。安全审查要求制定一致的最低策略，并规划迁移步骤，在开始强制执行之前识别需要修改的工作负载。
+:::
+
+
+:::predict 某命名空间的 Pod Security Admission 以 Restricted 级别运行在 warn 模式；警告指出使用 root 用户和 hostPath 卷，但没有 Pod 被拒绝，团队有两周整改窗口。应如何引入强制执行？
+先记录具体发现并与负责人确认，在计划窗口内修复代表性工作负载模板；对模板进行准入验证并复查剩余警告后，再启用 Restricted 强制模式。
+:::
 
 ## 需要了解的内容
 
@@ -73,21 +104,67 @@ metadata:
 | `audit` | 记录注释并允许请求 | 集中审查尝试违规的请求 |
 | `enforce` | 拒绝违规 Pod | 迁移完成后要求执行的策略边界 |
 
-## 常见误区
-
+:::warning 常见误区
 - **认为所有配置文件都可以互换。** 根据工作负载的可信程度和兼容性选择级别，然后用实际 Pod 模板进行测试。
 - **认为警告会阻止创建。** 只有强制执行才会拒绝违规 Pod。应将警告作为迁移工作进行跟踪。
 - **只检查 Deployment。** 强制执行针对 Pod。应检查控制器事件和生成的 Pod 事件。
 - **使用 `latest` 却没有升级计划。** 当评估可预测性很重要时，应固定策略版本，并有计划地更新。
 - **豁免整个应用命名空间。** 严格限定例外范围，并记录负责人和原因。
 - **认为通过配置文件检查就意味着安全完整。** 应针对组织特定要求和运行时风险添加单独的控制措施。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分宽松、注重兼容性和经过加固的配置文件。
 - 根据目标是发现问题、记录日志还是阻止请求，选择 `warn`、`audit` 或 `enforce`。
 - 说明为什么工作负载控制器可以接受模板，但随后创建 Pod 时可能失败。
 - 了解策略版本固定和豁免带来的运维影响。
+:::
+
+```oca-lab
+{
+  "id": "cks-027-psa-rollout",
+  "title": "分阶段启用命名空间准入强制",
+  "type": "branch",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Restricted warn 模式报告了以 root 身份运行和使用 hostPath 的情况。没有工作负载被拒绝，负责人已安排修复窗口。下一步应做什么？",
+      "choices": [
+        {
+          "label": "现在直接切换到 enforce，因为警告并未阻止工作负载运行。",
+          "verdict": "avoid",
+          "outcome": "暂缓立即切换，等待工作负载修复。",
+          "explain": "warn 模式会报告违规，但不会阻止它们。强制执行可能会拒绝现有模板。"
+        },
+        {
+          "label": "与负责人记录具体发现，并在启用强制前修复有代表性的工作负载模板。",
+          "verdict": "best",
+          "next": "gate",
+          "outcome": "团队获得了明确的待办事项和验证目标。",
+          "explain": "利用警告证据解决已知问题，并在更改准入行为前测试实际模板。"
+        }
+      ]
+    },
+    "gate": {
+      "prompt": "负责人表示更改已准备就绪。在设置 Restricted enforce 模式之前，应先进行哪项检查？",
+      "choices": [
+        {
+          "label": "使用命名空间策略验证有代表性的模板，审查剩余警告，然后在计划的窗口内启用强制。",
+          "verdict": "best",
+          "outcome": "已验证已知工作负载后，命名空间进入强制模式。",
+          "explain": "模板准入测试会在阻止生产环境中的创建或更新之前，确认策略产生了预期效果。"
+        },
+        {
+          "label": "删除所有现有 Pod，并在未检查控制器的情况下启用强制。",
+          "verdict": "avoid",
+          "outcome": "已叫停这种会造成中断的捷径。",
+          "explain": "控制器可能会重新创建不合规的 Pod，而删除操作会增加服务中断风险，也无法证明模板已准备就绪。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

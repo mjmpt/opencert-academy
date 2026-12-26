@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-008
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.4
+lang: ja
 title: ネットワークとホストの制御でメタデータへのアクセスを制限する
 summary: ネットワークポリシーを慎重に使用し、実際のワークロード経路からノードローカルのエンドポイントへの公開状況を確認します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Your cluster must use a network plugin that supports NetworkPolicy enforcement
+  - traffic to and from the node where a Pod is running is always allowed
+- url: https://kubernetes.io/docs/concepts/services-networking/
+  title: Services, Load Balancing, and Networking (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Each pod in a cluster gets its own unique cluster-wide IP address
+  - NetworkPolicy is generally also implemented by the pod network implementation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある病院の分析チームは、マネージド Kubernetes クラスターで内部サービスを運用しています。セキュリティレビューでは、名前空間全体に適用される egress ポリシーによって、侵害された Pod がノードローカルのエンドポイントに到達できなくなるかを確認するよう求められました。チームが調べたところ、ポリシーオブジェクトは存在するものの、ネットワークプロバイダーと host-network の例外は一度もテストされていませんでした。
+:::
 
 ## 知っておくべきこと
 
@@ -69,21 +94,28 @@ spec:
 
 ノードプールまたはクラスターのプロビジョニングプロセスにポリシーとメタデータ設定を含め、ノードを置き換えても同じ保護が適用されるようにします。所有者、理由、ワークロード、ノードプール、レビュー日を含む、文書化済みの例外リストを簡潔に保ちます。アップグレード中は、プラグインの挙動、ノードイメージ、マネージドサービスの既定値が変わる可能性があるため、カナリアテストを繰り返します。ノードのメタデータオプションのドリフトと、ホストネットワークや特権設定を要求する未承認のワークロード変更について、アラートを設定します。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **NetworkPolicy リソースが自動的に適用されると思い込む。** 稼働中のプラグインがポリシーをサポートし、適用していることを確認してください。
 - **IP ブロックだけをメタデータ防御に使う。** NetworkPolicy モデルではノードトラフィックに明示的な例外があるため、プロバイダーまたはホストレベルの制御も使用してください。
 - **ポリシーが加算的に適用されることを無視する。** 別の対象ポリシーがトラフィックを許可している可能性があります。適用されるルールの和集合を評価してください。
 - **通常の Pod だけをテストする。** host-network と特権ワークロードではアクセス経路が異なります。明示的にテストするか、禁止してください。
 - **DNS を考慮せずに egress をブロックする。** ワークロードに必要な DNS 経路だけを追加し、通常の名前解決ができることを確認してください。
 - **ポリシーが受理されたことを適用の証拠とみなす。** 各ノードプール上の代表的な Pod からパケットの動作を検証してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - NetworkPolicy の適用における CNI プラグインの役割を特定する。
 - ノードのメタデータ経路が通常の Pod IP ルールでは制御できないことがある理由を説明する。
 - Pod ネットワークポリシーと、ホストレベルおよびプロバイダーのメタデータ制御を区別する。
 - ポリシーの選択、加算的な許可、ホストネットワーク、必要な DNS の動作を検証する。
+:::
+
+## 事例の証拠と解決
+この調査では network policy は一つの層です。metadata endpoint には node local route 経由で到達する場合があり、通常の Pod 間通信とは挙動が異なるため、policy object だけでは分離の証拠になりません。対象 Pod が使った node、runtime network mode、endpoint address、route を特定します。資格情報を取得せず、同じ node と承認済みの別 test node で挙動を比較します。provider がサポートする metadata 保護制御と host level filtering の手順を確認します。network policy が有効と期待される場合は、プラグインの強制適用を確認し、実際の endpoint 経路をテストします。証拠なしに DNS やアプリケーション通信を壊す広範なルールを追加しないでください。各層の役割を記録し、担当者を通じてサポートされた制御を適用し、ワークロードの実行環境から到達性を再テストします。
+
+:::predict egress deny policy は test service への通信を遮断しますが、Pod は node metadata address に到達できます。どの結論が妥当ですか？
+node と provider の metadata 制御における経路を調査する必要があります。通常の policy が node local traffic にも適用されるとは限りません。プラグインの挙動を確認し、credential を露出させずに再テストして、provider がサポートする保護を適用します。
+:::
 
 ## まとめ
 

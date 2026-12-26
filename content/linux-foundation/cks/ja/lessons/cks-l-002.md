@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-002
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.1
+lang: ja
 title: 最小権限のトラフィックを設計し、検証する
 summary: アプリケーションの依存関係を明示的なイングレスルールとエグレスルールに変換し、利用可能な経路を検証します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - NetworkPolicies are an application-centric construct
+  - 'There are two sorts of isolation for a pod: isolation for egress, and isolation for ingress'
+- url: https://kubernetes.io/docs/reference/kubernetes-api/networking/network-policy-v1/
+  title: NetworkPolicy API Reference (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - NetworkPolicySpec provides the specification of a NetworkPolicy
+  - NetworkPolicyIngressRule describes a particular set of traffic that is allowed to the pods matched by a NetworkPolicySpec's podSelector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売企業は、チェックアウトサービス、注文 API、データベースを Kubernetes ワークロードに分けています。セキュリティレビューで、データベースがすべての名前空間からの接続を受け入れている一方、チェックアウトサービスはクラスタ DNS サービスと外部の税計算エンドポイントに依存していることが分かりました。管理者は必要な経路を文書化し、名前解決を損なわずに方向別のルールを適用して、送信元から宛先までのリクエストフロー全体をテストする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -76,22 +101,77 @@ API チームは、エグレスポリシーを適用する前に、必要なエ�
 
 Kubernetes の確認コマンドはオブジェクトの意図を調べるために使い、適用状況を示す唯一の証拠にはしません。`kubectl get networkpolicy -n retail -o yaml` は保存されたルールを表示します。`kubectl get pods -n retail --show-labels` と `kubectl get namespaces --show-labels` はセレクターの入力値を表示します。接続テストでは、プラグインを経由した実際の動作を確認できます。ポリシーや Pod の変更直後にテスト結果が安定しない場合は、プラグインの反映にかかる時間を考慮し、コントロールプレーンとデータプレーンが収束してから再度テストします。マニフェストが受け付けられたという理由だけで変更を完了にしてはいけません。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **宛先ルールだけを確認する。** 両側が分離されている場合は、送信元のエグレスと宛先のイングレスを確認します。
 - **意図せずセレクターを別々に書く。** 名前空間と Pod の両方の条件を一致させる必要がある場合は、同じピア項目にまとめます。
 - **`ipBlock` にホスト名を指定できると思い込む。** 信頼できるアドレス範囲を管理するか、別途制御されたエグレス手段を使います。
 - **デフォルト拒否のエグレスで名前解決を忘れる。** Pod のリゾルバー設定を調べ、完全なポリシーの適用後に DNS をテストします。
 - **後から適用するポリシーで許可が取り消されると期待する。** ルールは加算されるため、広範囲の許可を追加しているポリシーを削除するか、範囲を狭めます。
 - **適用成功を接続テストと見なす。** 実際のネットワークプラグインを経由して、許可される経路と拒否される経路の両方を検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Pod 間の接続を、送信元のエグレス分離と宛先のイングレス分離に沿って追跡する。
 - Pod セレクターと名前空間セレクターの組み合わせを、1 つのピア条件として解釈する。
 - 依存関係に応じて、セレクターベースのピアと管理された IP 範囲を使い分ける。
 - DNS を含め、エグレス制限で中断する可能性のある依存関係を特定する。
 - NetworkPolicy オブジェクトと実行時の適用状況を別々に検証する理由を説明する。
+:::
+
+## 事例の証拠と解決
+最初の拒否報告を受けて、アプリケーション担当者は通信一覧を提出しました。API Pod は gateway namespace からの TCP 8443 を受け入れ、cluster DNS で Service 名を解決し、監査イベントを collector に送ります。この一覧だけでは、各 namespace の全 Pod にアクセスを許可すべきとはいえません。依存関係ごとに狭い peer とポートのルールを定め、ワークロードが接続を開始するのか受信するのかを明確にします。無関係な namespace からの拒否テストも含め、必要な通信を個別にテストします。失敗時は policy を編集する前に、送信元 egress と宛先 ingress の分離を比較します。Service が選ぶ endpoint Pod に、policy が期待する label があることも確認します。一度に一つのルールだけを変更し、変更記録に変更前後の結果を残します。これにより、許可不足と selector の不一致を区別でき、単一の失敗を広範な namespace 例外で解決せずに済みます。
+
+:::predict gateway から API へ TCP 8443 で接続できますが、egress 分離後に API の名前解決が失敗します。広範な egress を許可する前に、どの依存関係を確認しますか？
+API Pod の egress policy が cluster DNS Pod と必要な DNS 通信を許可しているか確認し、このクラスタで実際に使われる DNS Pod の label と namespace を調べます。ワークロードから名前解決をテストし、必要な DNS 許可だけを残します。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-002-network-flow-branch",
+  "type": "branch",
+  "title": "最小権限の通信失敗を解決する",
+  "prompt": "事例の証拠に基づき、管理された対応を選択してください。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "gateway から API Pod の TCP 8443 に接続できません。宛先は ingress 分離されていますが、gateway に egress policy はありません。",
+      "choices": [
+        {
+          "label": "すべての namespace から API の全ポートを許可する ingress rule を追加します。",
+          "verdict": "avoid",
+          "outcome": "無関係なクライアントにも許可が広がります。",
+          "explain": "対象は 1 つのゲートウェイと TCP 8443 です。一括許可ではセレクターとポートのどちらが誤っていたか分かりません。"
+        },
+        {
+          "label": "API ingress peer selector を gateway の namespace と label と照合し、API Pod を選択するすべての policy を調べます。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "宛先のルールを特定できます。",
+          "explain": "今回はゲートウェイ側の送信制限がありません。API の受信ルールで名前空間と Pod ラベルの組み合わせを確認します。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "selector は一致していますが、通信は失敗します。残る原因をどう検証しますか？",
+      "choices": [
+        {
+          "label": "許可と拒否の通信テストを対で実行し、network plugin が policy を強制適用することを確認します。",
+          "verdict": "best",
+          "outcome": "通信の許可範囲を検証できます。",
+          "explain": "同じポートに対してゲートウェイと許可外の送信元から確認します。両方成功したらポリシー適用状況を調べます。"
+        },
+        {
+          "label": "kubectl apply の成功を証明とみなし、インシデントを終了します。",
+          "verdict": "avoid",
+          "outcome": "実際の通信は未確認です。",
+          "explain": "API が受理してもネットワークプラグインがルールを適用したかは分かりません。"
+        }
+      ]
+    }
+  },
+  "trademark": "Kubernetes は米国およびその他の国における The Linux Foundation の登録商標です。OpenCert Academy は The Linux Foundation と提携しておらず、同団体の推奨を受けていません。"
+}
+```
 
 ## まとめ
 

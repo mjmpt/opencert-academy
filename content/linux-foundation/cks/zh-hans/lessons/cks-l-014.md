@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-014
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.2
+lang: zh-hans
 title: 为 API 客户端分配专用服务账户和有时限的令牌
 summary: 为实际 API 任务创建工作负载身份，只授予必需的 RBAC 权限，并优先使用投射的短期凭据。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service account permissions
+  checked: '2026-12-13'
+  expect:
+  - grant the minimum permissions required
+- url: https://kubernetes.io/docs/reference/access-authn-authz/service-accounts-admin/
+  title: Managing Service Accounts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The kubelet fetches time-bound tokens using the TokenRequest API
+  - using TokenRequest to obtain short-lived API access tokens is recommended instead
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某物流平台在 `dispatch` 命名空间中运行一个控制器。它监视由独立维护进程创建的 Job，并更新自身自定义资源的状态。该控制器目前使用命名空间默认账户，某个旧版部署还挂载了手动创建的令牌 Secret。集群安全团队需要为其设置具有最低必要 API 访问权限的独立身份，并制定旧凭据的迁移计划。
+:::
 
 ## 需要了解的内容
 
@@ -98,21 +122,72 @@ kubectl get pod -n dispatch -l app=dispatch-controller -o yaml
 迁移时，先部署新身份和绑定，再更新控制器的 Pod 模板。验证就绪状态、预期的 API 调用，以及与任务无关的调用会被拒绝。新 Pod 健康运行后，移除旧 Secret 引用和任何过时绑定。搜索清单和部署配置中的旧 Secret 名称，避免后续部署再次引入该 Secret。如果旧凭据曾暴露在集群外，应将其视为凭据安全事件，并遵循集群的令牌失效流程。
 
 
-## 常见问题
-
+:::warning 常见问题
 - **误以为创建账户就会授予访问权限。** 绑定适当的 Role，并测试最终权限。
 - **为命名空间任务使用 ClusterRoleBinding。** 如果每个所需命名空间中的 RoleBinding 已足够，应优先使用 RoleBinding。
 - **为图方便而授予对 Secret 的 `list` 权限。** 明确应用需要访问的具体资源和执行的操作。
 - **误以为短期令牌没有风险。** 在令牌有效期间保护它，并限制该身份的 RBAC 权限。
 - **误以为 Pod 所在命名空间中的 RoleBinding 适用于另一个命名空间。** 应在需要访问命名空间资源的地方创建绑定。
 - **迁移后仍保留旧令牌 Secret。** 移除引用和绑定，并确认没有工作负载仍依赖该 Secret。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明为什么 ServiceAccount 需要先有绑定，才能获得额外的 RBAC 权限。
 - 根据 API 任务的访问范围，选择 RoleBinding 或 ClusterRoleBinding。
 - 认识到投射的 TokenRequest 令牌是 Pod 首选的短期凭据模式。
 - 识别出手动创建的长期有效令牌 Secret 属于需要明确说明理由的旧式做法。
+:::
+
+:::predict 控制器可以 get 一个指定的 ConfigMap，但其 list 请求仍返回 forbidden。Role 使用 resourceNames 限制到该 ConfigMap，而请求没有字段选择器。应如何处理？
+如果控制器可以针对一个已知对象运行，就使用带对象名称的 get；否则，使用匹配的 metadata.name 字段选择器限制 list，并核实客户端发出的准确请求。仅有 resourceNames 规则并不能让未受约束的集合 list 请求成功。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-014-admin-branch",
+  "type": "branch",
+  "title": "处理受名称限制的 RBAC 请求",
+  "prompt": "根据提供的管理证据，选择范围明确且有依据的决策。",
+  "start": "request",
+  "nodes": {
+    "request": {
+      "prompt": "控制器需要一个已知的 ConfigMap，却发送了未受约束的 list 请求。首先应检查什么？",
+      "choices": [
+        {
+          "label": "确定带对象名称的 get 是否可行；否则使用匹配的 metadata.name 字段选择器，并核实实际请求。",
+          "next": "verify",
+          "verdict": "best",
+          "outcome": "请求符合对象限制",
+          "explain": "规则必须与请求形式相匹配。指定名称的 get 或匹配的选择器都能保持范围精确。"
+        },
+        {
+          "label": "移除 resourceNames，并授予对所有 ConfigMap 执行 list 的权限。",
+          "verdict": "avoid",
+          "outcome": "访问范围超出工单需求",
+          "explain": "问题只涉及一个对象，没有依据支持命名空间范围的列表访问。"
+        }
+      ]
+    },
+    "verify": {
+      "prompt": "选定的请求可以成功读取目标 ConfigMap。应如何完成控制器变更？",
+      "choices": [
+        {
+          "label": "添加通配符动词，以覆盖控制器未来可能发生的变化。",
+          "verdict": "avoid",
+          "outcome": "加入了没有依据的权限",
+          "explain": "未来行为需要单独审查。当前证据不支持通配符权限。"
+        },
+        {
+          "label": "确认返回目标对象、未暴露无关 ConfigMap，并记录请求和规则。",
+          "verdict": "best",
+          "outcome": "成功和边界都已检查",
+          "explain": "正向和负向检查能够验证配置的名称限制。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-016
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.3
+lang: ja
 title: API権限を制限し、アクセス境界を検証する
 summary: 範囲を絞ったRBACバインディングを適用し、クラスタ権限を広げずにAPIアクセスを検証します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RoleBinding scope
+  checked: '2026-12-13'
+  expect:
+  - A RoleBinding grants permissions within a specific namespace
+- url: https://kubernetes.io/docs/reference/access-authn-authz/authorization/
+  title: Authorization
+  checked: '2026-12-13'
+  expect:
+  - access is denied by default
+  - kubectl provides the auth can-i subcommand
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある物流会社は、本番、ステージング、オブザーバビリティの各Namespaceを分離しています。サポートエンジニアは、ロールアウト中にステージングのPodを調査する必要がありますが、Secretの読み取り、Deploymentの変更、他チームのNamespaceの調査はできないようにする必要があります。現在のバインディングは広範なクラスタロールを付与しており、監査で見直しが指摘されました。プラットフォーム管理者はアクセス範囲を狭め、その境界を示す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -89,22 +113,26 @@ kubectl auth can-i list pods -n production --as=support-engineer@example.invalid
 
 変更記録には、依頼された作業、ロールルール、バインディングのスコープ、アイデンティティの情報源、許可ケースと拒否ケースの確認結果を残してください。サポート担当のローテーションが終了したら、アクセスを見直してください。必要な作業が変わった場合は、理由を記録したうえで、正確に必要な動詞とリソースだけを追加してください。これにより、将来の運用担当者が確認できる説明を残しつつ、権限の境界を狭く保てます。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **習慣でClusterRoleをClusterRoleBindingにバインドする。** Namespace内のアクセス要件には、NamespaceスコープのRoleBindingを使用します。
 - **ClusterRoleは常にクラスタ全体へのアクセスを付与すると考える。** バインディングの種類とNamespaceを確認してください。RoleBindingを使えば、1つのNamespaceに範囲を限定できます。
 - **利便性のためにリソースや動詞にワイルドカードを使う。** 必要なAPIグループ、リソース、アクションを列挙し、後からAPIが追加されてもアクセス範囲が予期せず広がらないようにします。
 - **一般的なサポートロールにSecretの読み取りを追加する。** 機密性の高いアクセスは分離し、作業と承認の両方で必要な場合に限って付与します。
 - **`can-i`をエンドツーエンドテストとして扱う。** リクエストに対する認可を確認するものです。認証の成功、ネットワーク到達性、アドミッションを証明するものではありません。
 - **フィールドセレクターなしで名前によるlistの制限を試みる。** クライアントが実際に送信するリクエストをテストし、必要な場合は一致するセレクターを含めます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リソースのスコープと権限付与のスコープに基づいて、Role、ClusterRole、RoleBinding、ClusterRoleBindingを選ぶ。
 - 表示名だけに頼らず、APIグループ、リソース、動詞でルールを読み取る。
 - 最小権限を適用し、通常のワークロードやユーザーにはワイルドカードルールを使わない。
 - 想定するアイデンティティで、必要なアクセスと重要な拒否対象の操作の両方を検証する。
 - `resourceNames`と認可のみの確認の限界を理解する。
+:::
+
+:::predict NamespaceスコープのワークロードはデフォルトServiceAccountを使用しています。そのRoleBindingはConfigMapの読み取りを許可していますが、チームによると必要なのは1つのPodだけです。修正の判断に使うべき証拠は何ですか？
+利用するPodとそのNamespaceを特定し、専用ServiceAccountを作成または選択して、必要な読み取りルールだけをバインドし、そのワークロードを更新します。対象Podでは成功し、デフォルトIDを使う別のPodでは拒否されることを確認します。共有のデフォルトアカウントにより、既存の許可をより広く利用できます。
+:::
 
 ## まとめ
 

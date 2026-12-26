@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retailer is preparing a payment service release after an audit found privileged containers and an image tagged `latest` in two deployment repositories. The security engineer needs repeatable checks on both the Kubernetes manifests and the image contents, with findings attached to the exact release candidate. The team must correct real risks without treating every scanner warning as an automatic production blocker.
+:::
 
 ## What you need to know
 
@@ -94,21 +94,28 @@ After remediation, the team reruns the same checks against the new rendered outp
 
 The release review then considers severity, exploitability, exposure, and compensating controls. A high-severity package in an unreachable test utility may require a different response from a remotely reachable vulnerable server library. The scanner supplies evidence, but risk acceptance belongs to the designated owner. Any accepted exception should name the affected image digest, rationale, mitigation, owner, and expiration or review date.
 
-## Common pitfalls
+Treat scanner output as a review queue tied to an immutable candidate. A manifest can be scanned before admission and then mutated by a chart renderer or deployment controller, so scan the rendered object that will be applied. Likewise, scan the final image digest rather than a builder stage or a tag that may move. For each finding, preserve the tool version, rules or database revision, target digest, severity, affected path, and disposition. A false positive needs a reproducible explanation such as an unreachable file or a corrected package inventory; a waiver without evidence is not remediation. A policy failure can also come from a deliberate exception that was never documented. Confirm the workload's actual requirement with its owner, remove unnecessary privilege where possible, and record a time-bounded exception only when an operational need remains. These steps make a later scan comparable with the release decision.
 
+:::predict A manifest scan finds privileged: true without a documented host requirement; an image scan flags a critical package that inspection suggests is absent from the final digest. Which issue requires correction and how should the package result be handled?
+
+Correct the unjustified privileged setting before release. Recheck the package finding against the exact final digest and close it as absent only when reproducible artifact inspection supports that result.
+:::
+
+:::warning Common pitfalls
 - **Scanning only source templates.** Render with the release values and scan the output that will be applied.
 - **Assuming every scan checks every category.** Confirm the command and explicitly select scanners where required.
 - **Treating a clean report as proof of safety.** State exactly which inputs and checks the report covers.
 - **Scanning a mutable tag and deploying a later image.** Scan and release the same digest.
 - **Ignoring scanner data age.** Record the scan time and update databases according to the pipeline's policy.
 - **Suppressing findings globally.** Use narrow exceptions with an owner and scheduled review.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish manifest misconfiguration checks from image vulnerability and secret checks.
 - Choose the correct scan target for raw, rendered, and built artifacts.
 - Explain why scanner selection and input identity belong in release evidence.
 - Relate Kubernetes security settings to the intended Pod Security profile.
+:::
 
 ## Summary
 

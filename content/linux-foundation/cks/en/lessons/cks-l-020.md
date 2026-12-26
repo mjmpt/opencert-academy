@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A logistics company has inconsistent worker images after years of emergency fixes. During a quarterly review, one node has an obsolete file-sharing daemon listening on an internal interface, while another lacks the expected log forwarder. The security engineer needs a controlled audit and change procedure that reduces host exposure while keeping the cluster observable and recoverable.
+:::
 
 ## What you need to know
 
@@ -80,21 +80,25 @@ A useful before-and-after record contains both raw results and interpretation. A
 | Workload behavior | Select representative network and storage tests | Repeat the same tests and compare results |
 | Operations | Confirm access, logs, patching, rollback | Confirm each path still works |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Comparing hosts without recording their roles.** Separate expected differences by node pool and workload purpose.
 - **Using process listings as a complete exposure audit.** Check enabled units, socket activation, bound addresses, firewall policy, and service ownership.
 - **Changing kubelet files from a generic checklist.** Confirm the distribution-specific paths, ownership, and permissions first.
 - **Assuming Ready proves the node is fully operational.** Also test representative traffic, storage, logs, metrics, and managed access.
 - **Rolling out before staging validation.** Test the image and rollback path on a representative node before production replacement.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select an inventory and review process that identifies unnecessary services in the context of a node's role.
 - Recognize that removing a daemon is different from restricting its network reachability, and evaluate both the need and the exposure.
 - Preserve kubelet, runtime, certificates, configuration, and required host integrations while reducing the footprint.
 - Use a staged change, before-and-after evidence, and workload validation to detect operational regressions.
 - Remember that marking a node unschedulable blocks new scheduling but does not itself evict existing Pods.
+:::
+
+:::predict After a host hardening change, the node is Ready and its listening-port count fell from six to three, but the expected log forwarder is absent and audit events stop arriving. Is the change acceptable?
+No. Compare the before and after service evidence against the role baseline, restore or repair the approved log forwarder, and verify event delivery as well as node health. A lower listener count and Ready condition do not establish that required monitoring remains functional.
+:::
 
 ## Summary
 

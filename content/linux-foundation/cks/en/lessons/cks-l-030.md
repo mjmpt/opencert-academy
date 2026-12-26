@@ -31,9 +31,14 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company hosts internal build jobs for several product teams in one Kubernetes cluster. Most jobs run reviewed code, but one team accepts customer supplied plugins that execute during builds. A namespace boundary helps teams manage API objects, yet security review asks whether that boundary is sufficient for untrusted code and how to select stronger isolation without disrupting ordinary services.
+:::
+
+
+:::predict A tenant’s namespace Role is narrow and its network policy is enforced, but the tenant can create RuntimeClass objects and customer plugin jobs share the ordinary node runtime; which administrative correction addresses the demonstrated gap?
+Remove tenant write access to the cluster-scoped RuntimeClass resource and have central administrators configure and validate the sandbox handler before assigning it to the plugin workload. Namespace RBAC and network policy do not constrain shared runtime configuration or strengthen execution isolation.
+:::
 
 ## What you need to know
 
@@ -112,22 +117,22 @@ Finally, validate network and storage assumptions. If build workers need only so
 | Sandboxed runtime | Stronger execution boundary for selected Pods | Requires runtime setup, scheduling support, and compatibility testing |
 | Dedicated cluster | Separate cluster administration and failure scope | Higher infrastructure and maintenance cost |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a namespace as a complete security boundary. Add authorization and data-plane controls.
 - Giving tenant administrators access to cluster-scoped objects. Keep shared policy and runtime configuration under central control.
 - Assuming RuntimeClass creates the runtime. Configure compatible CRI handlers on nodes first.
 - Setting `runtimeClassName` without checking node support. Use scheduling constraints and inspect Pod events.
 - Applying sandboxing to every workload without measuring overhead and compatibility. Target the untrusted execution path.
 - Assuming virtual control planes isolate shared worker nodes. Add data-plane controls or use dedicated nodes or clusters for that risk.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish API control-plane isolation from workload data-plane isolation.
 - Select namespace isolation for scoped API access, then add supporting controls for network and resource sharing.
 - Recognize when cluster-scoped objects or tenant control requirements call for virtual control planes or separate clusters.
 - Explain why untrusted code may warrant sandboxed execution beyond ordinary container isolation.
 - Know that RuntimeClass selects a configured handler and requires node support.
+:::
 
 ## Summary
 

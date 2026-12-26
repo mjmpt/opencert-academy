@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital runs separate namespaces for its patient portal and internal reporting systems. The service desk needs to inspect Pod health and read recent logs during incidents, but staff must not change workloads or inspect Secret values. An access review found that a cluster-wide administrator group had been added to help with troubleshooting. The platform team must replace that broad grant with permissions that match the ticket workflow.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,26 @@ The expected answers are yes for the first two checks and no for the last two, u
 
 The team records the business owner, group source, required verbs, and namespaces in the change ticket. During periodic review, it checks both definitions and bindings. Removing a subject from one binding may not remove permission if another binding grants the same action. Likewise, a role edit can affect every binding that references it, so a reusable ClusterRole needs an inventory of its consumers before modification.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using `edit` for read-only support.** Define the exact resource and verbs required by the support commands.
 - **Granting `get` on Secrets for convenience.** Secret values are sensitive. Keep them out of general diagnostic roles.
 - **Confusing a RoleBinding with a ClusterRoleBinding.** Check the binding kind and namespace to establish the actual reach.
 - **Assuming `list` is equivalent to `get`.** The API evaluates verbs separately. Verify collection and named-object operations independently.
 - **Using wildcards to avoid future maintenance.** Explicitly enumerate resources and verbs, then review changes when needs evolve.
 - **Reviewing only a Role.** Inspect every binding and the identity's groups because permissions accumulate across grants.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish authentication from authorization and identify the role of RBAC.
 - Select a Role or ClusterRole based on resource scope and reuse needs.
 - Match API groups, resources, subresources, and verbs to a stated task.
 - Choose the binding type and namespace that confine a grant.
 - Verify allowed and denied actions with authorization checks.
+:::
+
+:::predict In the portal namespace, the support group can list Pods and read pods/log but cannot open the dashboard because it continuously watches the Pod collection. The dashboard makes list then watch requests. Which narrow change matches the evidence?
+Add watch to the namespace-scoped Pod rule after confirming the dashboard identity and retest list, watch, logs, and a denied Deployment update. Do not grant edit or a wildcard. The observed missing verb explains the failure; a broader role would add unrelated write authority.
+:::
 
 ## Summary
 

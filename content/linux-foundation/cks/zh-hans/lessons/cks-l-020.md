@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-020
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.1
+lang: zh-hans
 title: 加固前后审计节点服务
 summary: 使用可重复的主机审查来发现不必要的暴露，并证明操作系统变更能够保持 Kubernetes 节点健康。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/reference/node/kubelet-files/
+  title: Local Files And Paths Used By The Kubelet
+  checked: '2026-12-13'
+  expect:
+  - The kubelet is mostly a stateless process running on a Kubernetes node
+  - Certificates and private keys are typically located at
+- url: https://kubernetes.io/docs/concepts/architecture/nodes/
+  title: Nodes
+  checked: '2026-12-13'
+  expect:
+  - Marking a node as unschedulable prevents the scheduler from placing new pods
+  - eligible to run a Pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家物流公司多年来不断进行紧急修复，导致工作节点镜像不一致。在一次季度审查中，一个节点有一个过时的文件共享守护进程正在内部接口上侦听，而另一个节点则缺少预期的日志转发器。安全工程师需要一套受控的审计和变更流程，在降低主机暴露面的同时，保持集群可观测且可恢复。
+:::
 
 ## 需要了解的内容
 
@@ -54,21 +79,25 @@ kubelet 使用本地配置和证书与控制平面通信，并与容器运行时
 | 工作负载行为 | 选择有代表性的网络和存储测试 | 重复相同测试并比较结果 |
 | 运维 | 确认访问、日志、补丁和回滚 | 确认每条路径仍可正常工作 |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **比较主机时不记录其角色。** 按节点池和工作负载用途区分预期差异。
 - **将进程列表当作完整的暴露面审计。** 检查已启用的单元、套接字激活、绑定地址、防火墙策略和服务归属。
 - **根据通用检查清单更改 kubelet 文件。** 首先确认特定发行版的路径、所有权和权限。
 - **假设 Ready 就能证明节点完全正常运行。** 还应测试有代表性的流量、存储、日志、指标和受管访问。
 - **未在暂存环境验证就开始部署。** 在生产替换之前，先在有代表性的节点上测试镜像和回滚路径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择能够结合节点角色识别不必要服务的清单和审查流程。
 - 认识到移除守护进程与限制其网络可达性并不相同，并同时评估服务需求和暴露情况。
 - 在缩减主机占用的同时，保留 kubelet、运行时、证书、配置和必需的主机集成。
 - 使用分阶段变更、变更前后证据和工作负载验证来检测运维回归。
 - 记住，将节点标记为不可调度会阻止新的调度，但本身不会驱逐现有 Pod。
+:::
+
+:::predict 主机加固变更后，节点处于 Ready 状态，侦听端口数量从六个降到三个，但预期的日志转发器不见了，审计事件也不再送达。这项变更可以接受吗？
+不可以。将变更前后的服务证据与角色基线进行比较，恢复或修复已批准的日志转发器，并验证事件传送以及节点健康状态。侦听端口减少且节点为 Ready，并不能证明必需的监控仍正常工作。
+:::
 
 ## 总结
 

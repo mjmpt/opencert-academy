@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider is replacing a fleet of worker nodes after an audit finds old troubleshooting tools and a remote administration daemon enabled on every host. The platform team needs to reduce unnecessary software without breaking node registration, container startup, storage, or incident response. It chooses a supported base image and records the packages and services required by its Kubernetes distribution.
+:::
 
 ## What you need to know
 
@@ -79,20 +79,71 @@ For production, the rollout is staged across failure domains. The team marks one
 | Operations | Patch, access, logging and rollback procedures | Can the team maintain the reduced image? |
 | Cluster behavior | Ready status and workload checks in staging | Does the node still perform its assigned role? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Removing a service before checking node integrations.** Map each daemon to the network, storage, monitoring, and security agents used by that pool.
 - **Treating a minimal image as a secure image.** Keep a tested patch cadence and a supported rollback image.
 - **Applying an image change to every node at once.** Replace a small pool first and check capacity, readiness, and workload health.
 - **Removing recovery access during hardening.** Verify the approved and logged administration path before disabling a daemon.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Connect host footprint reduction to removal of unnecessary software and services while preserving the node's operational requirements.
 - Recognize the kubelet and container runtime as core node components, with other components depending on the cluster design.
 - Distinguish a smaller host image from a complete security control. Updates, access management, monitoring, and workload isolation remain necessary.
 - Evaluate a proposed package removal by its function and test evidence, not by whether the package sounds optional.
 - Treat Kubernetes placement controls and host image composition as complementary parts of a node security design.
+:::
+
+:::predict A candidate worker image removes an old administration daemon and also removes a library required by the storage agent. The node registers Ready, but a test volume mount fails. What should the image team conclude?
+Treat the storage failure as a failed candidate despite Ready status. Restore or add the documented dependency, rebuild, and repeat volume, networking, logging, and rollback checks in staging. The daemon removal may be appropriate, but package dependency evidence shows the image change also removed a required component.
+:::
+
+```oca-lab
+{
+  "id": "cks-l-019-admin-branch",
+  "type": "branch",
+  "title": "Review a Kubernetes node image candidate",
+  "prompt": "Use the supplied administrative evidence to select a scoped, supportable decision.",
+  "start": "dependency",
+  "nodes": {
+    "dependency": {
+      "prompt": "The candidate is Ready, but a test volume mount fails after removal of a library bundled with an unused daemon. What is the decision?",
+      "choices": [
+        {
+          "label": "Promote the image because the daemon is gone and the node is Ready.",
+          "verdict": "avoid",
+          "outcome": "A required workload path is broken",
+          "explain": "The failed volume test outweighs the reduced package count."
+        },
+        {
+          "label": "Reject the candidate, restore the required dependency in the image build, then repeat storage and role checks in staging.",
+          "next": "release",
+          "verdict": "best",
+          "outcome": "The documented node role is preserved",
+          "explain": "The failed mount is direct evidence of a required dependency. Ready status does not cover storage behavior."
+        }
+      ]
+    },
+    "release": {
+      "prompt": "A rebuilt candidate passes workload and storage checks. What is needed before fleet rollout?",
+      "choices": [
+        {
+          "label": "Record build ID, package differences, service inventory, test results, and rollback image, then start with a small canary pool.",
+          "verdict": "best",
+          "outcome": "The change is bounded and repeatable",
+          "explain": "The evidence links the image to its role checks and preserves a recovery path."
+        },
+        {
+          "label": "Delete the prior image immediately to prevent rollback.",
+          "verdict": "avoid",
+          "outcome": "Recovery is removed",
+          "explain": "Keep the supported prior image until the rollout is accepted under the platform process."
+        }
+      ]
+    }
+  }
+}
+```
 
 ## Summary
 

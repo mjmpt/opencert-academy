@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-031
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.4
+lang: ja
 title: ワークロード間のトラフィックを暗号化する
 summary: ノード間の Pod トラフィックを暗号化するクラスタの仕組みを選択し、検証します。
+origin: ai-draft
+sources:
+- url: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+  title: WireGuard Transparent Encryption (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - transparent encryption of traffic between Cilium-managed endpoints
+  - Packets are not encrypted when they are destined to the same node
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Security (Istio)
+  checked: '2026-12-13'
+  expect:
+  - To defend against man-in-the-middle attacks, they need traffic encryption
+  - mutual TLS as a full stack solution for transport authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療サービス企業が、2 つの内部 API を Kubernetes クラスタに移行しました。セキュリティレビューで、異なるノード上の Pod 間のトラフィックが暗号化されずにデータセンターネットワークを通過していることが判明しました。チームは、既存のアプリケーションプロトコルを維持し、サービス呼び出しが妨げられないことを確認しながら、ワークロード間の通信を保護し、どのトラフィックが対象となるかを示す必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -49,8 +74,8 @@ mTLS では、両側に必要なプロキシが存在するか、サポート対
 医療サービスチームは Cilium を使用しており、リモート Pod のトラフィックを暗号化することにしました。変更はメンテナンス時間帯に向けて準備され、インストール済みの Cilium リリースとの整合性がレビューされ、最初にテストクラスタで実施されます。この例では、Cilium の文書に示された Cilium CLI 設定を使用します。
 
 ```sh
-cilium install \\
-  --set encryption.enabled=true \\
+cilium install \
+  --set encryption.enabled=true \
   --set encryption.type=wireguard
 ```
 
@@ -76,22 +101,27 @@ kubectl -n kube-system exec -ti ds/cilium -- cilium-dbg status
 
 変更記録には、選択した仕組み、影響を受ける名前空間、ノードまたはワークロードの一覧、設定リビジョン、テスト用エンドポイント、観測された証拠、既知の例外を記載する必要があります。保証がノード間 Pod、同一ノード Pod、外部クライアント、ノードトラフィックのどれを対象とするかを明示してください。このように具体的に記録することで、インシデント対応者はキャプチャされたフローが暗号化されているべきだったかを判断しやすくなり、ネットワーク制限が暗号学的な保護として誤って報告されるのを防げます。
 
-## よくある落とし穴
+:::predict ノード間の payments-api Pod（worker-a と worker-c）から正常なリクエストが返り、Cilium には両方が WireGuard ピアとして表示されています。一方、同一ノードのトラフィックはトンネルの外に見えます。どの範囲が保護されていると結論できますか？
 
+ノード間の経路は WireGuard による保護と整合します。一方、同一ノードのトラフィックは、Cilium WireGuard 暗号化の文書化された対象範囲外です。2 つの経路を別々の証拠として記録し、ローカル経路の機密性が必要ならワークロードレベルの TLS を評価してください。
+:::
+
+:::warning よくある落とし穴
 - **NetworkPolicy を暗号化として扱う。** 通信の許可を制御する仕組みです。機密性には転送暗号化の仕組みを使用してください。
 - **すべての WireGuard 経路が対象だと思い込む。** Cilium の文書では同一ノードの例外が示されています。テストして記録してください。
 - **Permissive mTLS を完全な強制と呼ぶ。** 移行中は平文を受け入れます。テレメトリを使い、該当するワークロードを strict モードに移行してください。
 - **認証と認可を同一視する。** 証明書はピアを識別し、認可ポリシーはそのピアがアクセスできる対象を決定します。
 - **ノードとデータプレーンの前提条件を無視する。** ロールアウト前に、カーネルサポート、ノード接続性、ポリシーの対象範囲、ワークロードの参加を確認してください。
 - **リクエストの成功だけを唯一の証拠にする。** ステータス、テレメトリ、該当する場合は制御された平文拒否テストを使って、保護された経路を証明してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 暗号化とネットワークアクセス制御を区別する。
 - ノード間を広く保護するトンネル要件に、データパス暗号化の仕組みを対応付ける。
 - プロキシを介した mTLS が、ID を伴うワークロード転送保護であることを理解する。
 - 同一ノードのトラフィックと、仕組みに参加していないクライアントに対する対象範囲の境界を特定する。
 - 機密性、ピア認証、認可を分けて考える。
+:::
 
 ## まとめ
 

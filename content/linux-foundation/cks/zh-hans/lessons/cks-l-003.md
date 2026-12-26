@@ -1,14 +1,39 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-003
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.2
+lang: zh-hans
 title: 明确你负责的集群的 CIS 审查范围
 summary: 选择匹配的基准，确定证据边界，并将扫描器结果转化为经审查的发现项。
+origin: ai-draft
+sources:
+- url: https://www.cisecurity.org/benchmark/kubernetes
+  title: CIS Kubernetes Benchmarks (CIS)
+  checked: '2026-12-13'
+  expect:
+  - This CIS Benchmark is the product of a community consensus process
+  - Kubernetes (2.1.0)
+- url: https://kubernetes.io/docs/tasks/administer-cluster/securing-a-cluster/
+  title: Securing a Cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - controlling and limiting who can access the cluster
+  - enable audit logging and archive the audit file on a secure server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗分析团队收到一项季度发现：其 Kubernetes 控制平面尚未依据公认的加固基线进行审查。该集群运行在托管发行版上，运维团队还维护着一个用于集成测试的小型 kubeadm 集群。安全负责人要求进行可重复的比较，并提供证据，区分由平台管理的设置和由团队控制的设置。
+:::
 
 ## 你需要了解的内容
 
@@ -64,21 +89,29 @@ kubectl version
 
 结束审查时，安全负责人会确认每个结果都有处置方式，并列出未评估的资产。他们会保留报告哈希或不可变证据引用、扫描器和基准版本以及审查人员信息。下一个周期中，这些字段可帮助另一位工程师重复相同范围的审查，或说明范围为何发生变化。
 
-## 常见问题
-
+:::warning 常见问题
 - **在所有平台上使用通用基准。** 根据发行版和版本匹配基准，然后记录选择理由。
 - **将扫描器摘要视为合规证书。** 审查每项结果、证据、适用性和负责人。
 - **将无法读取的检查项视为通过。** 在补齐缺失证据前，将其保留为未知。
 - **在收集证据时编辑生产环境。** 将评估与修复分开，并使用获准的变更时段。
 - **忽略由提供商负责的控制项。** 使用提供商专属指南，并记录租户责任边界。
 - **在没有理由的情况下抑制发现项。** 记录原因、补偿证据、审批人和审查日期。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择与 Kubernetes 平台和版本匹配的基准。
 - 区分失败的检查项与不适用或无法确定的结果。
 - 确定由提供商管理和由团队管理的设置之间的边界。
 - 说明为什么扫描器报告需要进行证据审查并记录处置方式。
+:::
+
+## 案例证据与处理
+
+安全负责人要求提供托管集群的 CIS 结果，平台团队还在运行单独的 kubeadm 测试集群。先确认每份报告对应的基准版本和目标环境，再查看扫描器输出。某项发现对一种部署模型可能有效，对另一种则不适用。记录集群上下文、Kubernetes 版本、基准版本、扫描器版本、采集时间，以及检查由自动化还是人工完成。对每项发现，注明具体建议和用于分类的证据路径。扫描器通过并不能证明已覆盖所有相关控制项，失败也不意味着可以立即更改。有些控制依赖提供商管理的设置，或需要获批例外。此类情况应连同证据交给负责人处理。只有区分已确认缺口、不适用控制项和仍需补充证据的结果，审查才可执行。
+
+:::predict 托管集群的节点由提供商管理，扫描器却报告控制平面文件权限检查失败。下一步管理操作是什么？
+确认基准和集群范围，收集提供商记录的配置证据；如果不支持本地修改，则将该控制项交由负责人审查，或走获批的例外流程。不要尝试修改非自管节点。
+:::
 
 ## 总结
 

@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-019
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.1
+lang: zh-hans
 title: 构建更精简、易于维护的 Kubernetes 节点映像
 summary: 选择受维护的节点映像、移除不需要的服务，并保留 Kubernetes 所需的组件，以缩小主机攻击面。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/nodes/
+  title: Kubernetes node components
+  checked: '2026-12-13'
+  expect:
+  - Each node is managed by the control plane and contains the services necessary to run Pods
+- url: https://kubernetes.io/docs/concepts/security/security-checklist/
+  title: Security Checklist
+  checked: '2026-12-13'
+  expect:
+  - node isolation
+  - sensitive applications are running isolated on nodes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区医疗服务机构在审计发现每台主机都启用了旧版故障排查工具和远程管理守护进程后，正在更换一批工作节点。平台团队需要减少不必要的软件，同时确保节点注册、容器启动、存储和事件响应不受影响。团队选择受支持的基础映像，并记录其 Kubernetes 发行版所需的软件包和服务。
+:::
 
 ## 需要了解的内容
 
@@ -54,20 +78,71 @@ Kubernetes 节点可以是物理机或虚拟机。Kubernetes 将 Pod 放置到�
 | 运维 | 补丁、访问、日志记录和回滚流程 | 团队能否维护精简后的映像？ |
 | 集群行为 | 预发布环境中的就绪状态和工作负载检查 | 节点是否仍能执行指定角色？ |
 
-## 常见陷阱
-
+:::warning 常见陷阱
 - **未检查节点集成就移除服务。** 将每个守护进程对应到该节点池所用的网络、存储、监控和安全代理。
 - **把精简映像当作安全映像。** 保持经过测试的补丁节奏，并准备受支持的回滚映像。
 - **同时对所有节点应用映像更改。** 先替换一个小型节点池，再检查容量、就绪状态和工作负载运行状况。
 - **加固时移除恢复访问途径。** 禁用守护进程前，确认已批准且有日志记录的管理途径可用。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将主机占用空间缩减与移除不必要的软件和服务联系起来，同时保留节点的运维要求。
 - 识别 kubelet 和容器运行时是核心节点组件，其他组件则取决于集群设计。
 - 区分精简主机映像和完整的安全控制。更新、访问管理、监控和工作负载隔离仍然必不可少。
 - 根据软件包的功能和测试证据评估是否移除，而不是根据它听起来是否可选来判断。
 - 将 Kubernetes 放置控制和主机映像组成视为节点安全设计中相辅相成的部分。
+:::
+
+:::predict 候选工作节点映像移除了旧管理守护进程，同时也移除了存储代理所需的库。节点已注册为 Ready，但测试卷挂载失败。映像团队应得出什么结论？
+尽管节点状态为 Ready，存储故障仍表明候选映像未通过验证。恢复或添加文档记录的依赖项，重新构建映像，并在预发布环境中重复卷、网络、日志和回滚检查。移除该守护进程可能是合适的，但软件包依赖证据表明映像变更也删除了必需组件。
+:::
+
+```oca-lab
+{
+  "id": "cks-l-019-admin-branch",
+  "type": "branch",
+  "title": "审查 Kubernetes 节点映像候选版本",
+  "prompt": "根据提供的管理证据，选择范围明确且有依据的决策。",
+  "start": "dependency",
+  "nodes": {
+    "dependency": {
+      "prompt": "候选节点为 Ready，但移除与未使用守护进程一起捆绑的库后，测试卷挂载失败。应如何决定？",
+      "choices": [
+        {
+          "label": "因为守护进程已移除且节点为 Ready，就推广该映像。",
+          "verdict": "avoid",
+          "outcome": "必需的工作负载路径已损坏",
+          "explain": "卷测试失败比软件包数量减少更重要。"
+        },
+        {
+          "label": "拒绝该候选映像，在映像构建中恢复必需依赖，然后在预发布环境中重复存储和角色检查。",
+          "next": "release",
+          "verdict": "best",
+          "outcome": "保留文档规定的节点角色",
+          "explain": "挂载失败直接证明该依赖项必不可少。Ready 状态不能涵盖存储行为。"
+        }
+      ]
+    },
+    "release": {
+      "prompt": "重建后的候选映像通过了工作负载和存储检查。全体节点推广前还需要什么？",
+      "choices": [
+        {
+          "label": "记录构建 ID、软件包差异、服务清单、测试结果和回滚映像，然后从小型金丝雀节点池开始。",
+          "verdict": "best",
+          "outcome": "变更范围明确且可复现",
+          "explain": "这些证据将映像与角色检查关联起来，并保留恢复路径。"
+        },
+        {
+          "label": "立即删除先前的映像，以防止回滚。",
+          "verdict": "avoid",
+          "outcome": "恢复能力被移除",
+          "explain": "在平台流程验收升级之前，应保留受支持的先前映像。"
+        }
+      ]
+    }
+  }
+}
+```
 
 ## 总结
 

@@ -1,14 +1,43 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-023
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.3
+lang: ja
 title: Kubernetes NetworkPolicyでワークロードのエグレスを制限する
 summary: デフォルト拒否のエグレス境界を設け、ワークロードに必要なDNSとサービス宛先だけを許可します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies
+  checked: '2026-12-13'
+  expect:
+  - By default, a pod is non-isolated for egress
+  - A default deny-all egress policy also blocks DNS traffic
+- url: https://kubernetes.io/docs/concepts/security/security-checklist/
+  title: Kubernetes Security Checklist
+  checked: '2026-12-13'
+  expect:
+  - Default network policies that block all egress and ingress
+  - Access from the workloads to the cloud metadata API is filtered
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の給与計算サービスがKubernetesの名前空間で実行され、内部の台帳APIを呼び出しています。インシデントのレビュー中、プラットフォームチームは、侵害されたアプリケーションコンテナが任意のインターネットホストにも接続できることを発見しました。チームは、名前解決や台帳ワークフローを中断せずに、アウトバウンド経路を制限する必要があります。
+:::
+
+:::predict default-denyのegressポリシー適用後、選択されたアプリケーションPodはIPアドレスで内部DBに到達できますが、ログにはDNSタイムアウトがあります。ポリシーはDBへのTCP 5432を許可し、DNS許可はありません。次に加えるべきポリシー変更は何ですか？
+DB宛てのルールを維持したまま、クラスターDNSサービスに必要なDNSプロトコルとポートだけを許可する、範囲を絞ったegressルールを追加します。PodはIPでDBに到達できているため、DBアクセスを広げても名前解決の問題は解決しません。
+:::
 
 ## 知っておくべきこと
 
@@ -89,23 +118,23 @@ spec:
 | CNIのフロー可視性 | 観測されたパケットの判定 | トラブルシューティングと調査 | 観測だけではポリシーは適用されない |
 | ノードまたはクラウドのファイアウォール | ホストまたはネットワークの境界 | ノードトラフィックと広範な境界防御 | ワークロードIDポリシーを置き換えない |
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **ポリシーオブジェクトが自動的に適用されると思い込む。** 稼働中のCNIが適用をサポートしていることを確認し、パケットの結果をテストしてください。
 - **DNSルールなしでエグレス拒否を適用する。** 必要なトランスポートプロトコルで、実際のDNSエンドポイントを許可してください。
 - **1つの呼び出しの失敗を修復するために広範な許可ルールを追加する。** 宛先とポートを特定してから、狭い例外を追加してください。
 - **どのPodにも一致しないセレクターを使う。** 導入前に、稼働中のPodのラベルとポリシーの名前空間を確認してください。
 - **後から追加した許可的なポリシーが上書きになると思い込む。** 選択対象となるポリシー間ではルールが加算的に組み合わされるため、広範な許可を削除するか範囲を狭めてください。
 - **Podポリシーがノードやコントロールプレーンのトラフィックもカバーすると考える。** Podポリシーの境界外の経路には、ホストとクラウドの制御を追加してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - エグレスポリシーがない名前空間で、アウトバウンドトラフィックがデフォルトで許可される理由を説明する。
 - エグレス隔離ポリシーが、許可される接続の範囲をどう変えるかを特定する。
 - デフォルト拒否のエグレスを導入する際に、DNSを意図的に維持する。
 - セレクターとポートを読み、対象となるワークロードと宛先を判断する。
 - CNIによる適用が前提条件であることを認識し、実際のトラフィック動作を確認する。
 - Podのエグレスルールと、ノードレベルおよびクラウドのネットワーク制御を区別する。
+:::
 
 ## まとめ
 

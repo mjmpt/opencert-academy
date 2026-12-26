@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-039
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.4
+lang: zh-hans
 title: 保持运行时文件系统不可变
 summary: 使应用容器在运行时处于只读状态，并且仅提供其所需的明确可写路径。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Mounts the container's root filesystem as read-only
+  - readOnlyRootFilesystem
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Kubernetes volumes
+  checked: '2026-12-13'
+  expect:
+  - A volume is a directory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性支付处理商在一次生产事故后收到审计问题：一个 Web 容器在事故期间将诊断脚本写入了自身的镜像文件系统。该工作负载以非 root UID 运行，但这个身份仍然可以更改可写镜像目录中的文件。平台团队需要确保部署从已知镜像启动，并将运行时写入限制在经过审核的临时位置或数据位置。
+:::
 
 ## 需要了解的内容
 
@@ -93,21 +117,52 @@ kubectl -n billing logs deployment/report-api
 | 持久卷 | 必须在 Pod 替换后保留的数据 | 是否定义了保留期限和访问控制？ |
 | 对象或数据库服务 | 共享的持久应用数据 | 访问是否经过身份验证且范围受限？ |
 
-## 常见问题
+```oca-lab
+{
+  "id": "cks-l-039-branch-lab",
+  "type": "branch",
+  "title": "不可变文件系统诊断",
+  "prompt": "应用在文档所述的临时渲染路径报告 EROFS。",
+  "start": "triage",
+  "nodes": {
+    "triage": {
+      "prompt": "应用在文档所述的临时渲染路径报告 EROFS。",
+      "choices": [
+        {"label": "在 /run/renderer 挂载专用临时卷，并在根文件系统仍为只读时重复启动、渲染和重启检查。", "next": "resolution", "verdict": "best", "outcome": "只有文档所述的临时路径可写", "explain": "狭窄挂载满足已观察到的需求，同时保护可执行文件和配置路径。"},
+        {"label": "对 Pod 中每个容器都禁用 readOnlyRootFilesystem。", "verdict": "avoid", "outcome": "缺少证据却扩大了可写范围", "explain": "一个路径失败不足以成为放宽所有容器文件系统的理由。"}
+      ]
+    },
+    "resolution": {
+      "prompt": "渲染测试通过。推出记录应包含什么？",
+      "choices": [
+        {"label": "只记录 Pod 已变为 Ready。", "verdict": "avoid", "outcome": "就绪状态不能说明可写路径或替换后的持久性。", "explain": "就绪状态缺少安全细节"},
+        {"label": "记录挂载路径、卷生命周期、安全上下文、渲染和重启结果，以及其余可写路径。", "verdict": "best", "outcome": "运维边界可供审查", "explain": "审查者可以检查确切例外及其数据生命周期。"}
+      ]
+    }
+  }
+}
+```
 
+:::predict 非 root 的 report-api 容器设置了 readOnlyRootFilesystem=true，在 /run/renderer/job-17 创建文件时报告 EROFS；该路径是文档所述的临时目录，上传已使用对象存储。什么狭窄变更符合证据？
+
+在 /run/renderer 挂载专用可写临时卷，并在保持根文件系统只读的情况下重新测试。故障指向临时路径，而上传已有持久化目标。
+:::
+
+:::warning 常见问题
 - **启用设置却不测试写入。** 列出运行时路径，并在推出前测试启动、请求、维护任务和关闭流程。
 - **将宽泛目录设为可写。** 只挂载应用所需的子目录，以免遭到入侵的进程修改附近的镜像文件。
 - **误以为非 root 就意味着不可变。** 非 root 进程可以更改其拥有的文件。应使用明确的文件系统设置并设置合适的所有权。
 - **让边车容器不受约束。** 应分别检查每个容器，包括 init 容器和注入的代理。
 - **意外持久化临时数据。** 应根据数据的生命周期和敏感性选择临时卷或持久卷。
 - **为消除错误而禁用保护。** 使用日志和可重现测试找出所需路径；如果理由充分，再添加范围狭窄的挂载。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 `readOnlyRootFilesystem` 是容器级安全上下文控制项。
 - 区分容器根文件系统与单独挂载的可写卷。
 - 为所需写入选择合适的临时位置或持久位置。
 - 通过找出确切写入路径来诊断工作负载故障，然后再更改策略。
+:::
 
 ## 总结
 

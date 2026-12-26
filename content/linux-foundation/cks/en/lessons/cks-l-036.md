@@ -39,9 +39,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A managed health network sees an interactive shell start inside a billing API container at 02:14. The image is approved, and its deployment manifest passed admission, but the process event differs from the service's expected behavior. The on-call analyst must decide whether the activity is a maintenance action, a misconfiguration, or a security incident, then preserve enough context for the service owner to respond.
+:::
 
 ## What you need to know
 
@@ -98,21 +98,28 @@ After the event, the team reviews whether the detection was useful. If an approv
 
 The team periodically tests rules with safe simulations in a nonproduction cluster. It checks that updates preserve required fields, that alert delivery reaches the incident system, and that responders can retrieve the underlying event. A rule that loads but never receives events is not effective monitoring. A functioning rule with no assigned responder is also incomplete. Detection design includes collection, alert routing, triage ownership, and evidence retention.
 
-## Common pitfalls
+Runtime detections depend on the event source and the fields a rule evaluates. Confirm that the sensor is healthy on the node hosting the workload and that event timestamps, container identity, namespace, and executable path are present. A missing field can change a condition's behavior or make the output less useful. Compare the event to the approved image and deployment revision, then inspect nearby process and file events for context. A scheduled maintenance task, health wrapper, or package update can explain an unusual process, but the explanation should be supported by a recorded schedule and expected executable. If the behavior is legitimate, narrow the rule to the known workload or process context and retain a regression case. If the behavior is unexplained, preserve the event and escalate through the incident process rather than suppressing it globally.
 
+:::predict Falco reports bash in appointment-api, parent health-wrapper, executable /opt/health/check, at the scheduled probe time; no interactive session or unexpected write appears. What is the next administrative action?
+
+Validate the wrapper schedule and executable against the approved revision, then tune rule scope only if the process is confirmed expected. Preserve the event because a shell match alone does not establish compromise.
+:::
+
+:::warning Common pitfalls
 - **Treating a rule match as confirmation of an attack.** Correlate with identity, change records, and adjacent events.
 - **Writing alerts without useful fields.** Include workload and process context needed for triage.
 - **Using broad allowlists.** Scope exceptions to a specific event and workload, then review them.
 - **Assuming all fields exist on all sources.** Validate event-source support and the running version.
 - **Ignoring alert delivery and retention.** Test the full path from event collection to responder access.
 - **Suppressing recurring benign events permanently.** Track ownership and revisit the rule after workload changes.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how behavioral detections differ from configuration checks and API audit events.
 - Select event context that helps determine whether activity is expected.
 - Describe why rule matches need investigation and correlation.
 - Identify collection, routing, and tuning issues that weaken runtime monitoring.
+:::
 
 ## Summary
 

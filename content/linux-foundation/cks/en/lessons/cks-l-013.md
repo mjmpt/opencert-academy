@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team finds that several batch Pods in the `reports` namespace never call the Kubernetes API, yet each receives a service account token. The namespace also contains a workload that reads a ConfigMap through the API. The security lead asks the platform team to remove unnecessary credentials without breaking the one legitimate client.
+:::
 
 ## What you need to know
 
@@ -119,21 +119,25 @@ A running Pod does not retroactively change identity just because an account obj
 
 Record the namespace, workload, selected service account, automount setting, bindings reviewed, and test results in the change ticket. This creates a repeatable baseline for later workload changes. For critical services, add a policy check in deployment review that flags omitted service account choices or unexpected automount settings. The check should account for workloads that genuinely require Kubernetes API access rather than treating every token as automatically forbidden.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating `default` as an authorization guarantee.** Inspect RoleBindings and ClusterRoleBindings because either can expand its rights.
 - **Disabling automount only on the account.** A Pod-level value takes precedence, so inspect the actual Pod template.
 - **Confusing authentication with authorization.** Token delivery gives a process an identity; RBAC determines permitted API actions.
 - **Assuming the setting blocks every credential path.** It controls automatic service account credential mounting, not explicit volumes or external secrets.
 - **Changing a ServiceAccount and assuming existing Pods changed.** Roll out and inspect replacement Pods.
 - **Testing only the allowed request.** Verify that unnecessary reads and writes are denied as well.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the namespace `default` ServiceAccount assignment when a Pod omits an identity.
 - Distinguish automatic token mounting from RBAC authorization.
 - Select Pod-level or ServiceAccount-level automount control and account for precedence.
 - Inspect bindings before deciding whether a default identity has excessive privileges.
+:::
+
+:::predict A batch Pod in namespace reports mounts a projected service account token, but its manifest omits serviceAccountName and the application only writes to an external queue. What should the administrator change and verify?
+Set automountServiceAccountToken to false on the Pod or its dedicated ServiceAccount, then recreate the Pod and verify the projected token volume is absent while queue delivery still works. The namespace default identity can supply credentials even when the workload does not name an account.
+:::
 
 ## Summary
 

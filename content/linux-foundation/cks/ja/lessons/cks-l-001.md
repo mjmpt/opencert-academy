@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-001
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.1
+lang: ja
 title: ワークロードのネットワーク境界を確立する
 summary: 機密性の高いPodを正確に選択し、必要な方向を分離して、クラスタのネットワークプラグインがポリシーを適用することを検証します。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Creating a NetworkPolicy resource without a controller that implements it will have no effect
+  - Network policies do not conflict; they are additive
+- url: https://kubernetes.io/docs/tasks/administer-cluster/declare-network-policy/
+  title: Declare Network Policy (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - network policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療事業者は、課金APIとレポートジョブを別々のKubernetes名前空間で実行しています。監査の結果、クラスタ内のどのPodからでも課金Podへの接続を開始できることが判明しました。また、運用チームはインストール済みのネットワークプラグインがKubernetes NetworkPolicyを適用するかどうかを把握できていません。プラットフォーム管理者は、個々のアプリケーションの通信経路を絞り込む前に、まず機能する境界を確立し、対象となるPodを確認する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -71,20 +95,27 @@ spec:
 
 テストが予想に反して成功する場合は、宛先を選択しているすべてのポリシーを一覧にし、追加のポリシーがその送信元またはポートを許可していないか確認します。また、ネットワークプラグイン、実際のラベル、トラフィックがPod由来かノード由来かも確認してください。テストが予想に反して失敗する場合は、送信元と宛先の両方のポリシーが接続を許可していること、プラグインが新しいオブジェクトを処理済みであることを確認します。エグレス分離の後にDNSルックアップが失敗する場合、ワークロードにDNSリゾルバーへのルールがない可能性があります。名前解決はアプリケーションのポートとは分けてトラブルシューティングしてください。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **APIサーバーがポリシーを適用すると考える。** 稼働中のネットワークプラグインがNetworkPolicyに対応していることを確認し、実際のパケット動作をテストしてください。
 - **ポリシーを拒否リストとして扱う。** 選択した方向を分離し、許可する接続を指定します。意図したセレクターと方向を明示することから始めてください。
 - **ポリシー同士が互いを上書きすると考える。** 適用されるルールは加算されます。通信経路が拒否されると判断する前に、Podに一致するすべてのポリシーを確認してください。
 - **チームが自由に変更できるラベルを使う。** 環境に応じたデプロイメントレビューとアドミッション制御によって、セキュリティ上重要なラベルを保護してください。
 - **名前空間セレクターとPodセレクターを混同する。** YAMLのリスト構造を確認してください。1つのピア項目内でセレクターを組み合わせる場合と、2つのピア項目を選択肢として使う場合では意味が異なります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プラグインの対応状況を確認し、NetworkPolicyオブジェクトがクラスタ内で有効かどうかを判断する。
 - 最上位のセレクターがどのPodを、どの方向で分離するかを特定する。
 - 加算されるポリシーと、送信元のエグレス許可および宛先のイングレス許可の要件を評価する。
 - APIオブジェクトが受け付けられることと、ネットワーク動作が適用されることを区別する。
+:::
+
+## 事例の証拠と解決
+医療機関のチケットでは、analytics namespace のレポート用 Pod からのテストは失敗し、billing Pod からのテストは成功しました。この差から、プラグインを変更する前に namespace selector と Pod label を確認します。送信元 Pod 名、namespace、label、宛先 Pod IP、ポート、時刻、正確な結果を記録し、policy が選択する Pod と policy type を調べます。保護対象の billing Pod が選択されていなければ、ルールは保護になりません。selector が正しければ、条件をそろえたテスト Pod で許可経路と拒否経路を比較します。最後に、ネットワークチームが定めたプラグイン手順で適用を確認します。API オブジェクトと apply 成功は設定の証拠であり、パケット経路の証拠ではありません。
+
+:::predict policy は billing Pod に適用されていますが、レポート用 Pod は依然としてポート 8443 に接続できます。プラグインチームは policy 対応を確認済みです。最初に何を比較しますか？
+レポート用 Pod の namespace と label を policy の peer selector と比較し、billing Pod を選択するすべての policy を調べます。許可ルールは加算されるためです。送信元、宛先、ポート、方向を特定した制御テストで適用を確認します。apply の結果だけから強制適用を判断しないでください。
+:::
 
 ## まとめ
 

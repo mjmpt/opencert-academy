@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: ja
 id: cks-l-013
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.2
+lang: ja
 title: 不要なデフォルトIDの継承によるワークロードへの影響を止める
 summary: NamespaceのデフォルトIDを監査し、Kubernetes APIを呼び出さないPodにAPI認証情報が渡されないようにします。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: ServiceAccount credential mounting
+  checked: '2026-12-13'
+  expect:
+  - automatically mounted service account credentials
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - default API discovery permissions
+  - automountServiceAccountToken
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは、`reports` Namespace内の複数のバッチPodがKubernetes APIを一度も呼び出さないにもかかわらず、それぞれがServiceAccountトークンを受け取っていることに気付きました。このNamespaceには、API経由でConfigMapを読み取るワークロードも含まれています。セキュリティ責任者はプラットフォームチームに、正当なクライアントを動作させたまま不要な認証情報を削除するよう依頼します。
+:::
 
 ## 知っておくべきこと
 
@@ -94,21 +118,25 @@ ServiceAccountオブジェクトを編集しただけでは、実行中のPodの
 
 変更チケットには、Namespace、ワークロード、選択したServiceAccount、自動マウント設定、確認したバインディング、テスト結果を記録します。これにより、後のワークロード変更でも繰り返し適用できるベースラインが作成されます。重要なサービスでは、デプロイレビューにポリシーチェックを追加して、ServiceAccountの選択漏れや予期しない自動マウント設定を検出します。このチェックでは、Kubernetes APIアクセスを本当に必要とするワークロードも考慮し、すべてのトークンを自動的に禁止するものとして扱わないようにします。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **`default`を認可の保証とみなす。** RoleBindingとClusterRoleBindingのどちらも権限を拡張できるため、確認してください。
 - **アカウントだけで自動マウントを無効にする。** Podレベルの値が優先されるため、実際のPodテンプレートを確認してください。
 - **認証と認可を混同する。** トークンの提供はプロセスにIDを与え、RBACは許可されるAPI操作を決定します。
 - **この設定ですべての認証情報経路が遮断されると思い込む。** この設定が制御するのはServiceAccount認証情報の自動マウントであり、明示的なボリュームや外部シークレットではありません。
 - **ServiceAccountを変更すれば既存Podにも反映されると思い込む。** ロールアウトし、置き換え後のPodを確認してください。
 - **許可されるリクエストだけをテストする。** 不要な読み取りと書き込みも拒否されることを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - PodでIDを省略した場合のNamespace `default` ServiceAccountの割り当てを特定する。
 - トークンの自動マウントとRBAC認可を区別する。
 - PodレベルまたはServiceAccountレベルの自動マウント制御を選び、優先順位を考慮する。
 - デフォルトIDに過剰な権限があるか判断する前に、バインディングを確認する。
+:::
+
+:::predict `reports` NamespaceのバッチPodは投影されたServiceAccountトークンをマウントしていますが、マニフェストに`serviceAccountName`はなく、アプリケーションは外部キューへの書き込みだけを行います。管理者は何を変更し、何を検証すべきですか？
+Podまたは専用ServiceAccountで`automountServiceAccountToken`を`false`に設定し、Podを再作成して、キューへの配信が引き続き機能する一方で投影トークンボリュームが存在しないことを確認します。ワークロードがアカウントを指定していなくても、NamespaceのデフォルトIDが認証情報を提供することがあります。
+:::
 
 ## まとめ
 

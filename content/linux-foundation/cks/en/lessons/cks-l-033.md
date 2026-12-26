@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health provider receives a vulnerability notice for a library used by its appointment service. The deployment team can identify the running image digest, but its build record lists only a mutable tag and no component inventory. Your task is to establish which build inputs and artifacts correspond to the workload, then make that evidence useful during incident response.
+:::
 
 ## What you need to know
 
@@ -85,21 +85,28 @@ For the vulnerability notice, query the inventory for the affected package and c
 
 Finally, record the operational decision: affected deployments, validation owner, replacement digest, rollout time, and post-deployment check. Retain the prior evidence according to policy so a later review can explain the timeline. A vulnerability workflow should include both technical remediation and communication to service owners.
 
-## Common pitfalls
+During a response, record the Pod UID, namespace, container name, node, image reference, and runtime imageID from the same observation window. A Deployment can change while an older Pod continues running, so the current template is not a substitute for the Pod's resolved content. Preserve the registry manifest and build record before retention jobs remove them. If a registry mirror rewrites references, document the source and mirror digests and the mapping that the runtime reports. A component name alone is not enough to decide exposure: compare the component version and platform with the affected advisory, then determine whether the vulnerable code is present and reachable in the deployed workload. Keep that assessment attached to the digest, since a rebuilt image can have a different inventory even when the application tag is unchanged.
 
+:::predict The running Pod reports digest sha256:ab12, while mutable tag release now resolves to sha256:cd34; build 812 has an SBOM whose subject digest is sha256:ab12. Which artifact should response investigate?
+
+Investigate sha256:ab12 because the Pod reports that content digest. Correlate imageID with build 812 and the SBOM subject, preserving build provenance instead of inferring deployed content from the moved tag.
+:::
+
+:::warning Common pitfalls
 - **Treating a tag as immutable.** Resolve and record the digest at promotion and deployment time.
 - **Assuming an SBOM is complete by definition.** Check its generation scope, tool, and artifact association.
 - **Generating an inventory only from source.** Compare it with evidence from the final image when build steps can alter contents.
 - **Rebuilding for each environment.** Promote the same reviewed digest when policy permits.
 - **Putting publish credentials in pipeline output.** Use protected secret storage and narrowly scoped identities.
 - **Treating a passing scan as a safety guarantee.** Confirm advisory applicability and runtime context separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish source, build, inventory, repository, and deployed-image evidence.
 - Use an SBOM to find component presence and version, while recognizing its limits.
 - Trace an image digest back to the pipeline and approved source revision.
 - Preserve evidence that helps responders identify affected workloads.
+:::
 
 ## Summary
 

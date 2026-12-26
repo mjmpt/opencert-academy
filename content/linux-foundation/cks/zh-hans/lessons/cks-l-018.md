@@ -1,14 +1,38 @@
 ---
-exam: cks
-lang: zh-hans
 id: cks-l-018
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.4
+lang: zh-hans
 title: 执行并验证 kubeadm 集群升级
 summary: 遵循 kubeadm 分阶段的控制平面和节点操作流程，然后验证集群运行状况，并在步骤失败时使用文档中说明的恢复信息。
+origin: ai-draft
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
+  title: Upgrading kubeadm clusters (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - sudo kubeadm upgrade plan
+  - kubectl drain <node-to-drain> --ignore-daemonsets
+- url: https://kubernetes.io/docs/tasks/administer-cluster/cluster-upgrade/
+  title: Cluster upgrade procedure
+  checked: '2026-12-13'
+  expect:
+  - Upgrade a cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家 SaaS 运营商在完成安全审查后批准了 Kubernetes 补丁升级。其生产集群有三个 kubeadm 控制平面节点和一组 Linux 工作节点。维护负责人需要安排软件包变更的顺序，以确保 API 持续可用、节点恢复服务，并为安全工单提供目标版本正在运行的证据。
+:::
 
 ## 需要了解的内容
 
@@ -91,22 +115,26 @@ kubectl get nodes -o wide
 
 此表用于辅助安排顺序，不能替代准确的软件包说明。CNI 插件等附加组件可能有各自的升级要求。请查阅其官方文档，并将任何单独步骤纳入同一变更计划进行协调。
 
-## 常见问题
-
+:::warning 常见问题
 - **在每个控制平面节点上运行 `upgrade apply`。** 文档中第一个节点和其他节点的操作流程不同。
 - **先升级工作节点软件包，再执行 drain。** 应先准备节点并检查工作负载中断情况。
 - **同时对所有工作节点执行 drain。** 以小批次进行受控升级可以保留应用容量，并更快发现故障。
 - **假定示例中的补丁版本仍是最新版本。** 实际选定版本应以目标发行版页面和软件包仓库为准。
 - **未经检查就对节点执行 uncordon。** 允许新工作负载调度前，请验证节点就绪情况和服务行为。
 - **将命令失败视为已回滚的证明。** 请检查最终状态，并使用文档说明的恢复路径。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据 kubeadm 和集群角色拓扑确定升级顺序。
 - 区分第一个控制平面节点和其他控制平面节点。
 - 使用 drain 准备工作节点，并使用 uncordon 恢复健康节点。
 - 在每个受控批次后验证目标版本和运维健康状况。
 - 识别何时需要遵循特定部署方式的说明或恢复指南。
+:::
+
+:::predict 使用 kubeadm 的第一个控制平面节点在升级后显示目标版本，但一个工作节点仍运行旧软件包并保持 cordoned 状态。关闭变更前需要哪些证据？
+按照目标发行版流程升级该工作节点，验证其 kubelet 版本和 Ready 状态，然后根据维护计划，在 uncordon 前检查有代表性的工作负载和节点代理。仅凭控制平面版本不能证明工作节点升级已完成。
+:::
 
 ## 总结
 
