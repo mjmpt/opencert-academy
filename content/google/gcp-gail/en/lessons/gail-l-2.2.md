@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A mid-sized retail group just completed an internal survey and found employees pasting vendor contracts into the free public consumer Gemini website while engineers ask for AI help inside BigQuery and their code editor. Meanwhile, the merchandising team wants one assistant that searches SharePoint, Jira Cloud, and ServiceNow without exposing executive folders to store managers, and the legal research group wants an isolated workspace where answers come strictly from thirty approved compliance PDFs. During a Monday procurement review, IT leadership asks for a clear map showing how consumer Gemini, Gemini Enterprise, Gemini Notebook for business, Gemini for Google Workspace, and Gemini for Google Cloud differ and who should buy each one.
+:::
 
 ## What you need to know
 
@@ -111,20 +111,24 @@ RETAIL GROUP BUYER ROUTING DECISION SHEET
 
 Each buyer gets purpose-built capabilities while staying inside enterprise privacy, identity, and billing boundaries.
 
-## Common pitfalls
+:::predict A buyer needs to compare three approved supplier offers. A polished draft includes a price from a previous tender. What should the buyer change first?
+Limit the comparison to the three current offers. Ask for the source page for each price, then verify currency, quantity and validity dates before sharing the table.
+:::
 
+:::warning Common pitfalls
 - **Using consumer Gemini for internal company documents.** Consumer accounts lack enterprise IAM, source ACLs, CMEK, VPC Service Controls, and Google Cloud SLA protections, and interactions may be reviewed under consumer terms.
 - **Confusing Gemini Enterprise with Gemini Notebook for business.** Choose Gemini Enterprise when employees do not know where an answer lives across SaaS systems or need agents to take actions; choose Notebook when responses must stay strictly confined to curated sources.
 - **Buying Frontline licenses without meeting the prerequisite.** Gemini Enterprise Frontline requires 150 or more users on Standard or Plus editions and restricts users from uploading custom skills or running Made by Google agents.
 - **Giving every small business a full cloud admin setup.** Organizations with 1 to 500 users that do not want to manage Google Cloud console projects or project-level IAM can deploy **Gemini Enterprise Business** as a SaaS web app at `business.gemini.google`.
 - **Treating Gemini for Google Cloud as an intranet search tool.** Gemini Cloud Assist, Gemini Code Assist, and Gemini in BigQuery accelerate technical cloud workflows rather than replacing enterprise-wide SaaS search and agent galleries.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the exact differences between **Consumer Gemini (`gemini.google.com`)** and **Gemini Enterprise** across privacy, identity (SSO/ACLs vs `@gmail.com`), security (VPC-SC, CMEK, Audit Logs), grounding, and SLAs.
 - Understand **Gemini Enterprise** core concepts (**data stores**, **blended search**, **assistant**, **actions**, **skills**, **Agent Gallery**, **Workflow Builder**) and the five editions (**Business**, **Standard**, **Plus**, **Pay-as-you-go**, **Frontline**).
 - Contrast **Gemini Notebook for business** (curated sources, confined Q&A, one-click artifacts, interactive audio) with **Gemini Enterprise** (broad enterprise search and autonomous agent actions) and know how they work together.
 - Recognize **Gemini for Google Workspace** and the specific **Gemini for Google Cloud** products (**Gemini Cloud Assist**, **Gemini Code Assist**, **Gemini in BigQuery**, **Gemini in Colab Enterprise**, **Gemini in Looker**, **Gemini in Data Studio**).
+:::
 
 ## Summary
 

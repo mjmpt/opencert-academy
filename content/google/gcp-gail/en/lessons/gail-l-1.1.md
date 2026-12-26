@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional retail bank holds a quarterly product steering meeting to review three internal AI proposals. The compliance team wants an assistant that answers policy questions in plain English. The call center wants a tool that classifies incoming support notes and writes structured summaries. The marketing group wants an engine that creates product banner images for seasonal campaigns. During the discussion, two sponsors disagree on how to build these tools. One director insists that every project needs months of custom model training from scratch. Another assumes that writing a single prompt will solve every formatting error and hallucination. Before approving budgets, the steering committee needs shared definitions for AI, machine learning, generative AI, foundation models, prompt engineering, and model tuning.
+:::
 
 ## What you need to know
 
@@ -106,21 +106,25 @@ Step 3: Select customization method by task need
 
 For the compliance policy assistant, the committee rejects fine-tuning because policies change monthly; grounding and RAG give the model current source documents without retraining weights. For marketing banners, the team selects a managed visual generation workflow rather than training a custom model.
 
-## Common pitfalls
+:::predict The bank changes a category name each week. A model still returns last week's label, although the ticket summary is accurate. What should the team test before scheduling a training run?
+Supply the current label set and a few representative examples. Validate the returned category against that list on held-out tickets. Track summary accuracy separately so a formatting fix cannot conceal a loss of meaning.
+:::
 
+:::warning Common pitfalls
 - **Starting with fine-tuning before testing prompts.** Prompt design is faster, requires no training job, and sets a clear baseline to measure whether tuning is actually needed.
 - **Confusing knowledge gaps with style gaps.** Model tuning teaches syntax, tone, and task structure, whereas grounding and RAG supply up-to-date external facts.
 - **Expecting quantity to fix noisy labels.** Google Cloud tuning guidance stresses that high-quality, well-labeled data matching production prompt formats outperforms larger, inconsistent datasets.
 - **Ignoring full fine-tuning compute costs.** Updating all model parameters demands far more compute for both training and serving than parameter-efficient adapter tuning.
 - **Skipping safety filters in production prototypes.** Even well-tuned models can receive unexpected inputs or produce sensitive text, so built-in safety filters and fallback responses remain mandatory.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the hierarchy connecting AI, machine learning, natural language processing, and generative AI.
 - Distinguish LLMs (text-focused natural language models), multimodal models (such as Gemini processing text, images, audio, and video), and diffusion models.
 - Recognize the four prompt components (task, system instructions, few-shot examples, contextual information) and why prompt engineering precedes model tuning.
 - Differentiate supervised fine-tuning (labeled input-output examples), preference tuning (pairwise human feedback), and reinforcement learning fine-tuning (reward functions and reasoning traces), plus unsupervised learning conceptually.
 - Remember how parameter-efficient adapter tuning lowers cost and latency by shortening prompts and updating only a small subset of parameters.
+:::
 
 ## Summary
 

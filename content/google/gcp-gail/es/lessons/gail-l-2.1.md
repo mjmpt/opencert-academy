@@ -1,14 +1,59 @@
 ---
 id: gail-l-2.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.1
 lang: es
-title: "Ventajas de Google Cloud para la IA generativa: gobernanza, apertura, infraestructura y acceso de bajo código"
-summary: "Cómo Gemini Enterprise Agent Platform, Model Garden, Cloud TPU, AI Hypercomputer y las herramientas de bajo código respaldan la adopción empresarial de la IA."
+title: 'Ventajas de Google Cloud para la IA generativa: gobernanza, apertura, infraestructura y acceso de bajo código'
+summary: Cómo Gemini Enterprise Agent Platform, Model Garden, Cloud TPU, AI Hypercomputer y las herramientas de bajo código respaldan la adopción
+  empresarial de la IA.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
+  title: Overview of Model Garden
+  checked: 2026-12-06
+  expect:
+  - Model security scanning
+  - Control access to specific models
+- url: https://docs.cloud.google.com/tpu/docs/intro-to-tpu
+  title: Introduction to Cloud TPU
+  checked: 2026-12-06
+  expect:
+  - Tensor Processing Units
+  - high-bandwidth memory
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+  title: Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - Low-code canvas
+  - Agent Gateway
+  - Partner models
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+  title: Responsible AI
+  checked: 2026-12-06
+  expect:
+  - built-in content filtering
+  - safety attribute scoring
+- url: https://docs.cloud.google.com/docs/ai-ml
+  title: AI and ML
+  checked: 2026-12-06
+  expect:
+  - AI Hypercomputer
+  - Colab Enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Durante una reunión trimestral del comité directivo de la nube, una aseguradora global quiere pasar su trabajo de IA generativa de experimentos aislados a un estándar compartido de la empresa. Tres grupos tienen exigencias contrapuestas. El responsable de seguridad de la información teme que los equipos de producto descarguen pesos abiertos sin validar desde repositorios públicos y eludan la revisión. El director de finanzas e infraestructura quiere un escalado predecible para los trabajos grandes de entrenamiento y de servicio, sin quedar atado a un único proveedor de modelos. Mientras tanto, los analistas de operaciones preguntan por qué cada solicitud de flujo de trabajo pequeño debe esperar meses a un sprint de ingeniería en Python. Como responsable de la estrategia de nube, usted necesita explicar cómo Google Cloud atiende la preparación empresarial, la apertura de modelos, la infraestructura de IA especializada y el acceso amplio de los equipos desde una sola plataforma.
+:::
 
 ## Lo que necesita saber
 
@@ -60,40 +105,90 @@ Google Cloud reduce la dependencia de especialistas escasos en ML al ofrecer a a
 Para responder al comité directivo, el responsable de la estrategia de nube asigna el requisito de cada equipo a una capacidad concreta de Google Cloud y define una política de adopción en cuatro pasos para el próximo trimestre:
 
 ```text
-INSURER AI PLATFORM STANDARD (QUARTERLY ROLLOUT)
+ESTÁNDAR DE PLATAFORMA DE IA DE LA ASEGURADORA (DESPLIEGUE TRIMESTRAL)
 
-1. Governance & Access
-   * Enforce Model Garden organization policy: allow vetted Gemini and Llama models only.
-   * Route all agent traffic through Agent Gateway with IAM access controls.
-   * Enable built-in safety filters and test safety attribute thresholds before launch.
+1. Gobernanza y acceso
+   * Aplicar la política organizativa de Model Garden: permitir solo modelos Gemini y Llama examinados.
+   * Enrutar todo el tráfico de agentes mediante Agent Gateway con controles de acceso IAM.
+   * Habilitar filtros de seguridad integrados y probar los umbrales de atributos de seguridad antes del lanzamiento.
 
-2. Model & Hardware Selection
-   * Use Model Garden to compare Gemini 3.1 Pro, partner models, and open weights.
-   * Run large matrix-heavy model training on Cloud TPU slices via Agent Platform.
-   * Use GPUs for workloads with custom PyTorch ops outside TPU coverage.
+2. Selección de modelo y hardware
+   * Usar Model Garden para comparar Gemini 3.1 Pro, modelos de socios y pesos abiertos.
+   * Ejecutar entrenamiento de modelos grandes con matrices en Cloud TPU slices mediante Agent Platform.
+   * Usar GPU para cargas con operaciones PyTorch personalizadas fuera de la cobertura de TPU.
 
-3. Team Enablement
-   * Business analysts: Gemini Enterprise and Agent Search for internal policy lookup.
-   * Product builders: Agent Studio low-code canvas and prebuilt Agent Garden patterns.
-   * ML engineers: Colab Enterprise, Agent Platform Pipelines, and ADK.
+3. Habilitación de equipos
+   * Analistas de negocio: Gemini Enterprise y Agent Search para consultar políticas internas.
+   * Creadores de producto: lienzo de bajo código Agent Studio y patrones preconfigurados de Agent Garden.
+   * Ingenieros de ML: Colab Enterprise, Agent Platform Pipelines y ADK.
 ```
 
 Al combinar una política de organización de Model Garden con Agent Gateway y con cómputo adaptado al hardware, el equipo de seguridad mantiene un control estricto sobre la procedencia de los modelos, mientras que los equipos de producto y de operaciones entregan flujos de trabajo en días en lugar de esperar a que se escriba código de infraestructura a medida.
 
-## Errores comunes
+:::predict La aseguradora puede cambiar de modelo en su prototipo. El segundo proveedor aún no documenta dónde se procesarán los registros de reclamaciones. ¿Basta la portabilidad para aprobar el cambio?
+Mantenga los registros de reclamaciones fuera de la prueba hasta que la ubicación de procesamiento y los controles de acceso cumplan los requisitos de la aseguradora. Use registros sintéticos para probar la portabilidad mientras avanza la revisión de gobernanza.
+:::
 
+```oca-lab
+{
+  "id": "gail-2.1-review",
+  "type": "branch",
+  "title": "Evaluar un cambio de proveedor",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "La alternativa supera las pruebas funcionales con reclamaciones sintéticas. ¿Qué evidencia aún hace falta?",
+      "choices": [
+        {
+          "label": "Revisar las ubicaciones de procesamiento y las responsabilidades de acceso.",
+          "verdict": "best",
+          "outcome": "El revisor puede comparar los controles con la política.",
+          "explain": "Las pruebas funcionales no establecen dónde se gestionan los registros.",
+          "next": "second"
+        },
+        {
+          "label": "Contar los modelos admitidos.",
+          "verdict": "avoid",
+          "outcome": "La pregunta de residencia sigue abierta.",
+          "explain": "El tamaño del catálogo describe opciones, no la ubicación de procesamiento."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La política permite una región. La alternativa propuesta usa otra región. ¿Qué debe demostrar el responsable?",
+      "choices": [
+        {
+          "label": "Registrar solo el endpoint normal.",
+          "verdict": "avoid",
+          "outcome": "La alternativa sigue sin verificarse.",
+          "explain": "Una ubicación primaria no describe el comportamiento de recuperación."
+        },
+        {
+          "label": "Probar que la conmutación por error permanezca dentro del límite aprobado o se detenga de forma segura.",
+          "verdict": "best",
+          "outcome": "La prueba cubre la ruta de falla.",
+          "explain": "El límite también se aplica durante una interrupción."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Suponer que un enfoque abierto significa cero controles.** Ofrecer modelos de Google, de socios y abiertos no obliga a una organización a permitir cualquier punto de control sin validar. Use las políticas de organización de Model Garden y los indicadores del análisis de puntos de control para restringir los despliegues a modelos aprobados.
 - **Poner todas las cargas de trabajo en Cloud TPU.** Las TPU destacan en operaciones matriciales densas y formas de tensor fijas, pero las cargas de trabajo con ramificaciones frecuentes, formas dinámicas u operaciones personalizadas en el bucle de entrenamiento rinden mal en TPU y encajan mejor en GPU o CPU.
 - **Confiar en los filtros de seguridad integrados sin probarlos.** Los filtros predeterminados y la puntuación de atributos de seguridad ayudan a reducir las salidas dañinas, pero los equipos siguen necesitando pruebas de seguridad para su caso de uso, supervisión humana en las decisiones de alto impacto y saneamiento de las salidas si renderizan Markdown o HTML en un navegador.
 - **Obligar a todos los equipos de negocio a escribir código a medida.** Exigir canalizaciones en Python para la extracción rutinaria de documentos o para las preguntas y respuestas internas crea un cuello de botella. Las API prediseñadas, como Document AI, Agent Search y el lienzo de bajo código de Agent Studio, permiten a los equipos no especializados avanzar más rápido.
 - **Ignorar las advertencias del análisis de seguridad de modelos de terceros.** Aunque Model Garden bloquea los modelos de HuggingFace no seguros, los modelos marcados como sospechosos o capaces de ejecutar código remoto aún pueden desplegarse, y antes requieren una revisión de seguridad exhaustiva.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Conozca cómo **Gemini Enterprise Agent Platform** respalda la preparación empresarial mediante **IAM**, **Agent Gateway**, la gobernanza semántica, la seguridad de contenido, las **políticas de organización de Model Garden**, el análisis de seguridad de contenedores y puntos de control, y los filtros de seguridad de la **IA responsable**.
 - Comprenda el enfoque abierto de Google Cloud en **Model Garden**: modelos de Google (**Gemini**, **Veo**, **Lyria**), **modelos de socios** curados (**Claude**, **Grok**, **Mistral**) y **modelos abiertos** (**Llama**, **DeepSeek**, **Mistral**, **Qwen**), desplegados mediante un patrón coherente.
 - Conozca el papel de **AI Hypercomputer** y de **Cloud TPU** (ASIC diseñados a medida con HBM, compilador XLA, MXU de 128x128 y slices), y cuándo una carga de trabajo encaja en CPU, GPU o TPU.
 - Relacione las herramientas de bajo código y sin código (**Agent Studio**, **Agent Search**, **Agent Garden**, **Gemini Enterprise** y las API de IA preentrenadas) con el acceso más amplio de la organización a la IA.
+:::
 
 ## Resumen
 

@@ -1,14 +1,53 @@
 ---
 id: gail-l-2.2b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.2
 lang: es
-title: "Valor de las ofertas de IA prediseñadas: casos de uso departamentales, medición de la adopción y gobernanza del despliegue"
-summary: "Cómo las organizaciones aplican Gemini Enterprise en los departamentos de negocio, siguen la adopción con Analytics y Observability, y gobiernan los despliegues empresariales."
+title: 'Valor de las ofertas de IA prediseñadas: casos de uso departamentales, medición de la adopción y gobernanza del despliegue'
+summary: Cómo las organizaciones aplican Gemini Enterprise en los departamentos de negocio, siguen la adopción con Analytics y Observability,
+  y gobiernan los despliegues empresariales.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/use-cases/example-use-cases
+  title: Example use cases
+  checked: 2026-12-06
+  expect:
+  - Example use cases
+  - automating business workflows
+- url: https://docs.cloud.google.com/gemini/enterprise/docs
+  title: What is Gemini Enterprise?
+  checked: 2026-12-06
+  expect:
+  - Handle administrative tasks
+  - Learn about people and projects
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/concepts
+  title: Gemini Enterprise concepts
+  checked: 2026-12-06
+  expect:
+  - dashboard experience powered by Looker
+  - usage audit logs
+  - reusable instructions
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/editions
+  title: Compare editions of Gemini Enterprise
+  checked: 2026-12-06
+  expect:
+  - Customer-Managed Encryption Keys
+  - VPC Service Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Seis meses después de adquirir licencias de Gemini Enterprise, una empresa de servicios financieros celebra una revisión de renovación presupuestaria. Los líderes de Marketing y Ventas alaban al asistente por acelerar la planificación de campañas y la investigación de cuentas, pero los equipos de Finanzas y Legal apenas lo usan porque les preocupan el cumplimiento y la calidad de la búsqueda. Mientras tanto, el director de TI no puede mostrar a la dirección métricas claras sobre el uso activo o la latencia, y una auditoría reciente señaló que dos departamentos conectaron herramientas de socios sin límites de gasto claros. Antes de ampliar las licencias a toda la empresa, el comité directivo quiere una visión clara de los casos de uso por departamento, de las señales de adopción medibles y de un modelo de gobernanza repetible.
+:::
 
 ## Lo que necesita saber
 
@@ -51,40 +90,90 @@ Observe cómo funcionan los modelos de socios bajo gobernanza: los créditos men
 El comité directivo adopta un plan de gobernanza y adopción de 90 días para incorporar a Finanzas y Legal y para ofrecer a la dirección métricas claras:
 
 ```text
-90-DAY GEMINI ENTERPRISE ROLLOUT & GOVERNANCE PLAN
+PLAN DE DESPLIEGUE Y GOBERNANZA DE GEMINI ENTERPRISE DE 90 DÍAS
 
-Phase 1: Security & Spend Baseline (Weeks 1 to 2)
-  * Verify SSO via Workforce Identity Federation and confirm SharePoint/Jira ACL sync.
-  * Enforce data residency (us or eu), CMEK, and Cloud Audit Logs for Finance and Legal.
-  * Set a project monthly spend limit and require admin review for Marketplace agents.
+Fase 1: línea base de seguridad y gasto (semanas 1 a 2)
+  * Verificar SSO mediante Workforce Identity Federation y confirmar la sincronización de ACL de SharePoint/Jira.
+  * Aplicar residencia de datos (us o eu), CMEK y Cloud Audit Logs para Finanzas y Asuntos legales.
+  * Establecer un límite mensual de gasto del proyecto y exigir revisión administrativa para agentes de Marketplace.
 
-Phase 2: Targeted Departmental Onboarding (Weeks 3 to 6)
-  * Finance: enable PDF upload analysis for 10-K reviews and publish standardized Skills.
-  * Legal: connect approved policy data stores and verify citations on every answer.
-  * Frontline staff: assign Frontline seats with pre-approved agents provisioned by IT.
+Fase 2: incorporación departamental dirigida (semanas 3 a 6)
+  * Finanzas: habilitar análisis de carga de PDF para revisiones 10-K y publicar Skills estandarizados.
+  * Asuntos legales: conectar almacenes de datos de políticas aprobados y verificar las citas en cada respuesta.
+  * Personal de primera línea: asignar licencias Frontline con agentes preaprobados aprovisionados por TI.
 
-Phase 3: Measure & Tune (Weeks 7 to 12)
-  * Review Looker-powered Analytics weekly for usage trends and search quality by team.
-  * Inspect Observability traces, spans, and usage audit logs for slow connector steps.
-  * Report adoption and search quality gains at the next quarterly budget review.
+Fase 3: medir y ajustar (semanas 7 a 12)
+  * Revisar semanalmente Analytics con tecnología Looker para conocer tendencias de uso y calidad de búsqueda por equipo.
+  * Inspeccionar trazas, spans y registros de auditoría de uso de Observability para localizar pasos lentos de conectores.
+  * Informar las mejoras de adopción y calidad de búsqueda en la próxima revisión trimestral del presupuesto.
 ```
 
 En lugar de adivinar si el despliegue aporta valor, TI vincula ahora el flujo de trabajo de cada departamento directamente con almacenes de datos verificados por permisos, límites de facturación definidos y tendencias de uso respaldadas por Looker.
 
-## Errores comunes
+:::predict Los usuarios activos mensuales se duplicaron después de un evento de capacitación, mientras que creció la cola de revisión. ¿Qué mostraría si el asistente realmente mejoró el trabajo del departamento?
+Compare los casos aceptados por hora de personal y las tasas de corrección para trabajo equivalente antes y después de la capacitación. Separe el primer uso del uso repetido. Cuente el tiempo del revisor como parte de cada caso.
+:::
 
+```oca-lab
+{
+  "id": "gail-2.2b-review",
+  "type": "branch",
+  "title": "Auditar las cifras de adopción",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un equipo cuenta cada borrador como trabajo terminado. ¿Qué debe reemplazar ese recuento?",
+      "choices": [
+        {
+          "label": "Contar casos aceptados por ID de caso único.",
+          "verdict": "best",
+          "outcome": "Las revisiones permanecen asociadas a un solo resultado.",
+          "explain": "Varios borradores pueden pertenecer a un solo caso.",
+          "next": "second"
+        },
+        {
+          "label": "Contar todos los párrafos generados.",
+          "verdict": "avoid",
+          "outcome": "Los borradores largos aumentan la producción informada.",
+          "explain": "El recuento de párrafos recompensa la longitud aunque se rechace un caso."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Los casos aceptados aumentaron después de duplicar el personal. ¿Cómo debe comparar los periodos el gerente?",
+      "choices": [
+        {
+          "label": "Normalizar por horas de personal y equiparar la complejidad de casos.",
+          "verdict": "best",
+          "outcome": "La comparación tiene en cuenta los cambios de esfuerzo y carga de trabajo.",
+          "explain": "El personal adicional puede elevar los totales independientemente del asistente."
+        },
+        {
+          "label": "Atribuir todo el aumento a la capacitación.",
+          "verdict": "avoid",
+          "outcome": "La estimación incluye la contribución del personal adicional.",
+          "explain": "Se produjeron varios cambios durante el mismo periodo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Medir el valor solo por las licencias compradas.** Las licencias aprovisionadas no equivalen a adopción. Use el panel de **Analytics** basado en Looker para seguir las tendencias de uso, la participación de los usuarios finales y la calidad de la búsqueda a lo largo del tiempo.
 - **Conectar fuentes de datos sin comprobar la sincronización de las ACL.** La búsqueda empresarial amplia no supera las revisiones de seguridad si no se aplican los permisos. Apóyese en SSO y en las ACL de los sistemas de origen para que las respuestas fundamentadas respeten los permisos de los documentos.
 - **Activar modelos de socios sin configurar controles de gasto.** Los créditos de licencia incluidos cubren solo los modelos Gemini propios. Al activar modelos de socios, el uso se factura por pago por uso y hay que vigilar el **límite de gasto mensual** del proyecto.
 - **Ignorar la latencia de los agentes en los comentarios del piloto.** Cuando los usuarios dejen de usar un agente, revise las trazas de **Observability**, los spans de traza y los registros de auditoría de uso para localizar los pasos que fallan o son lentos antes de culpar al modelo subyacente.
 - **Conceder a todos los empleados derechos completos para crear agentes desde el primer día.** Use las ediciones y los flujos de aprobación del administrador (restricciones de **Frontline** y solicitudes de acceso a **Marketplace**) para desplegar agentes validados de forma segura antes de abrir una personalización más amplia.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sepa que Gemini Enterprise ofrece casos de uso de ejemplo en **General**, **Finance**, **HR**, **Legal**, **Marketing**, **R&D**, **Sales**, **Software** y **Support**, que abarcan búsqueda, creación de contenido multimedia, análisis de documentos, **Skills** y **Actions**.
 - Conozca los dos pilares de medición integrados en Gemini Enterprise: **Analytics** (panel basado en Looker para tendencias de uso, calidad de la búsqueda y participación) y **Observability** (trazas de ejecución, spans de traza y registros de auditoría de uso).
 - Comprenda los controles de gobernanza del despliegue: **administradores**, **usuarios de la aplicación** y **desarrolladores**, **SSO**, **IAM**, **ACL de los sistemas de origen**, **VPC Service Controls**, **CMEK**, **residencia de datos**, **Access Transparency**, **Cloud Audit Logs** y **límites de gasto mensuales**.
 - Reconozca que los créditos de licencia incluidos se aplican a los modelos Gemini propios, mientras que el uso de modelos de socios en las herramientas de desarrollo de IA requiere facturación de pago por uso.
+:::
 
 ## Resumen
 

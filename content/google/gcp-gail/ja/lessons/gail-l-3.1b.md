@@ -1,14 +1,57 @@
 ---
 id: gail-l-3.1b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.1
 lang: ja
-title: "本番環境での生成 AI の監視、評価、管理"
-summary: "モデルのバージョンと廃止を管理し、オフラインとオンラインでエージェントを評価し、品質ドリフトと KPI を追跡し、Cloud Observability で監査し、Feature Store で RAG を拡張する方法を解説します。"
+title: 本番環境での生成 AI の監視、評価、管理
+summary: モデルのバージョンと廃止を管理し、オフラインとオンラインでエージェントを評価し、品質ドリフトと KPI を追跡し、Cloud Observability で監査し、Feature Store で RAG を拡張する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+  title: Model versions and lifecycle
+  checked: 2026-12-13
+  expect:
+  - retirement dates
+  - recommended upgrades
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation
+  title: Agent evaluation
+  checked: 2026-12-13
+  expect:
+  - Environment simulation
+  - Multi-turn evaluation
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online
+  title: Continuous evaluation with online monitors
+  checked: 2026-12-13
+  expect:
+  - quality drift
+  - Online Monitors
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview
+  title: Observability overview
+  checked: 2026-12-13
+  expect:
+  - Observability signals
+  - dual-attribution logging
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag
+  title: Use Feature Store in RAG Engine
+  checked: 2026-12-13
+  expect:
+  - FeatureOnlineStore
+  - vector similarity search
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Gemini Enterprise Agent Platform で顧客サポートエージェントを公開してから 6 か月後、ある E コマース企業では、解決率の低下と顧客からの苦情の増加に気づきました。返品ポリシーのルールは先月変更され、トラフィックはモバイルの音声トランスクリプトへと移行しました。さらに、エンジニアリングチームには、基盤となる Gemini モデルのバージョンが来四半期に廃止日を迎えるという通知が届きました。オペレーションのリーダーは、主要業績評価指標（KPI）を追跡し、品質ドリフトを自動で検出し、ワークフローを壊さずにモデルのバージョンを更新し、エージェントのすべての操作をセキュリティの観点から監査し、カタログの拡大に合わせて RAG の検索を高速に保つための明確な計画を求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -67,41 +110,45 @@ Cloud Observability は、Agent Platform、Agent Gateway、Model Armor にまた
 E コマースの運用チームは、ドリフトを止め、次に予定されているモデルのアップグレードに備えるため、週次と自動化されたガバナンスのループを導入します。
 
 ```text
-1. Continuous Drift Detection (Online Monitors + Cloud Observability)
-   * Online Monitor runs every 10 minutes on 10% of live traces (capped per run).
-   * Tracks Safety, Hallucination rate, and Task Success KPIs in Cloud Monitoring.
-   * Tools view flags rising p95 latency on the order-lookup tool.
+1. 継続的なずれの検知（Online Monitor + Cloud Observability）
+   * Online Monitorが実トレースの10%を10分ごとに確認（実行ごとに上限あり）。
+   * Cloud MonitoringでSafety、ハルシネーション発生率、Task Success KPIを追跡する。
+   * Tools viewでorder-lookup ツールのp95 遅延上昇を検知する。
 
-2. Retrieval Scaling (RAG Engine + Feature Store)
-   * Updated return-policy chunks and embeddings are stored in BigQuery.
-   * FeatureOnlineStore serves approximate nearest neighbor search at low latency.
+2. 検索の拡張（RAG Engine + Feature Store）
+   * 更新した返品ポリシーのチャンクと埋め込みをBigQueryに保存する。
+   * FeatureOnlineStoreが低遅延の近似最近傍検索を提供する。
 
-3. Safe Model Version Upgrade (Model Lifecycle + Agent Evaluation)
-   * Team updates staging config from retiring model ID to recommended replacement.
-   * Agent evaluation replays multi-turn traces and simulates HTTP 503 tool errors.
-   * After passing quality, safety, and latency thresholds, traffic shifts to the new revision.
+3. モデルのバージョンの安全な更新（Model Lifecycle + Agent Evaluation）
+   * 廃止予定モデル IDを推奨代替モデルへ切り替えるステージング環境の設定を更新する。
+   * Agent evaluationで複数ターンのトレースを再生し、HTTP 503 ツールエラーを模擬する。
+   * 品質、安全性、遅延のしきい値合格後に新リビジョンへトラフィックを移す。
 
-4. Security Audit Trail (Cloud Logging + Security Command Center)
-   * Dual-attribution logs (is_agentic=true) feed a locked WORM audit bucket and SIEM.
+4. セキュリティ監査記録（Cloud Logging + Security Command Center）
+   * 両方の主体を記録したログ (is_agentic=true)を変更不能なWORM監査バケットとSIEMへ送る。
 ```
 
 自動化されたオンラインのスコアリングと、アップグレード前のトレースの再生を組み合わせることで、チームは返品ポリシーのドリフトを修正し、置き換えモデルを検証し、監査人に対してコンプライアンスを証明できます。
 
-## よくある落とし穴
+:::predict 週次の品質スコアは横ばいですが、夜勤者からの苦情は倍増しました。責任者はどのような比較を求めるべきですか。
+勤務帯と要求の種類に分けて、利用件数に対する苦情の割合を調べます。失敗例を抽出し、勤務帯ごとに同じ作業を比較します。夜間の利用が少ない場合、週平均に問題が表れにくくなります。
+:::
 
+:::warning よくある落とし穴
 - **エンドポイントが故障するまで、モデルの廃止通知を無視すること。** 公表された廃止日を過ぎるまで待つと、本番環境で突然エラーが発生します。置き換えモデルの ID を早めに追跡し、ステージング環境でアップグレードをテストしてください。
 - **完全なエージェントのトレースではなく、最終的な回答だけを評価すること。** エージェントは、誤ったツールを呼び出した後や、静かに失敗した後にも、もっともらしい回答を返すことがあります。マルチターンのトレースとツール呼び出しのメトリクスを確認してください。
 - **上限を設けずに、100% のトラフィックで Online Monitors を有効にすること。** 上限のないオンライン評価は評価コストを膨らませます。サンプリング割合、トレースのフィルタ、1 回の実行あたりの最大サンプル数を設定してください。
 - **OpenTelemetry の環境属性を設定し忘れること。** エージェントが必要な `gen_ai.*` のスパンと推論イベントの詳細をエクスポートしない限り、Online Monitors と可観測性ダッシュボードは空のままです。
 - **アクティブな侵害の最中に、IAM の拒否ルールが反映されるのを頼りにすること。** ポリシー更新には数分かかることがあり、確立済みのストリームを終了しません。ランタイムを削除するかトラフィックを振り向け、拒否ルールも適用して新しい呼び出しをブロックしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Gemini Enterprise Agent Platform が GA モデルのライフサイクルのスケジュールと置き換えモデル ID を公開していること、そしてチームが廃止日より前にテストして移行する必要があることを理解する。
 - エージェント評価の 4 つのフェーズ（設計、実行、採点、改善）と、ユーザーシミュレーション、環境シミュレーション（HTTP 503 やレイテンシのスパイクの注入）、マルチターンの自動評価者などの機能を理解する。
 - Online Monitors が、サンプリングされたトレースを採点し、メトリクスを Cloud Monitoring にエクスポートすることで、本番環境の品質ドリフトを検出するスケジュールされた仕組みであると認識する。
 - Cloud Observability を運用 KPI（レイテンシのパーセンタイル、トークン使用量、エラー率、ツールごとのメトリクス）およびデュアルアトリビューションの監査ログ（`is_agentic=true`）と結び付ける。
 - Feature Store が、BigQuery を基盤とするマネージドのオンラインストアであり、大規模な RAG Engine 向けに低レイテンシのベクトル類似度検索を提供すると識別する。
+:::
 
 ## まとめ
 

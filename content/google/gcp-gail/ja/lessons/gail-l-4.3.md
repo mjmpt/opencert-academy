@@ -1,14 +1,51 @@
 ---
 id: gail-l-4.3
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-4.3
 lang: ja
-title: "ビジネスにおける Responsible AI: 原則、公平性、プライバシー、説明責任"
-summary: "Google の AI 原則、透明性、データ品質、バイアスの軽減、プライバシーの保護、説明可能性が、どのように信頼できる企業向け AI を構築するのかを解説します。"
+title: 'ビジネスにおける Responsible AI: 原則、公平性、プライバシー、説明責任'
+summary: Google の AI 原則、透明性、データ品質、バイアスの軽減、プライバシーの保護、説明可能性が、どのように信頼できる企業向け AI を構築するのかを解説します。
+origin: ai-draft
+sources:
+- url: https://ai.google/principles/
+  title: Our AI Principles
+  checked: 2026-12-06
+  expect:
+  - Bold innovation
+  - Responsible development and deployment
+- url: https://cloud.google.com/responsible-ai
+  title: Responsible AI | Google Cloud
+  checked: 2026-12-06
+  expect:
+  - Earn and keep your customers' trust
+  - Explainable AI
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+  title: Responsible AI
+  checked: 2026-12-06
+  expect:
+  - Data quality and tuning
+  - Bias amplification
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/safety
+  title: Safety (Responsible AI)
+  checked: 2026-12-06
+  expect:
+  - Sensitive Data Protection
+  - C2PA Content Credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の通信事業者は、顧客の継続利用を促す特典の案を作成し、コールセンターのメモを要約する生成 AI アシスタントの展開を計画しています。経営陣のレビュー会議で、法務と顧客擁護の担当者は 3 つの懸念を指摘しました。サポートの書き起こしには機微な個人識別情報が含まれていること、過去の継続利用データでは都市部と地方で割引に偏りがあること、そして規制当局が自動化された推奨の明確な説明を求める可能性があることです。事業のスポンサーは、承認の前に、Responsible AI の原則が、ガバナンス、プライバシー、公平性、透明性の具体的な実践にどのように変換されるのかを尋ねています。
+:::
 
 ## 押さえておくべきこと
 
@@ -62,38 +99,88 @@ Google Cloud の内部では、Responsible Innovation の中核となる専門�
 通信事業者のスポンサーは、継続利用の支援アシスタントに対して、デプロイ前の Responsible AI の評価を実施し、パイロットの承認の前に必要となる具体的な軽減策を文書化します。
 
 ```text
-Telecom Retention Assistant: Responsible AI Control Plan
+通信会社の継続利用アシスタント: 責任あるAIの制御計画
 
-1. Privacy risk (support transcripts contain customer phone numbers and national IDs)
-   -> Control: Pass transcripts through Sensitive Data Protection (DLP API) before prompting
-   -> Action: Mask and redact detected PII infoTypes on both input and output
+1. プライバシーリスク（サポート記録に顧客電話番号と国民IDを含む）
+   -> 制御: プロンプト前にSensitive Data Protection (DLP API)で会話記録を処理
+   -> 対応: 入力と出力の両方で検出したPII infoTypeをマスキングまたは非表示にする
 
-2. Fairness risk (historical discounts skewed toward urban subscribers; multilingual callers)
-   -> Control: Audit training/grounding data by region and language; avoid biased historical labels
-   -> Action: Require human supervisor sign-off on retention offers affecting customer pricing
+2. 公平性リスク（過去割引が都市部の契約者に偏る、多言語の電話利用者）
+   -> 制御: 地域と言語ごとに学習データと根拠データを監査し、偏った過去ラベルを避ける
+   -> 対応: 顧客価格に影響する継続利用の提案は担当者承認を必須にする
 
-3. Explainability and transparency risk (customers and regulators ask why offers were generated)
-   -> Control: Ground offer terms in approved policy docs with source links; document system limits
-   -> Action: Log prompt, retrieved source chunks, and reviewer approval for auditability
+3. 説明可能性と透明性のリスク（提案を作成した理由を顧客や規制当局が質問）
+   -> 制御: 承認済みポリシー文書と出典へのリンクで提案条件の根拠を示しシステムの限界を記録
+   -> 対応: 監査用にプロンプト、取得元のチャンク、審査担当者承認を記録
 
-4. Output rendering risk (internal dashboard renders Markdown notes from model)
-   -> Control: Strict HTML sanitizer + CSP headers + rel="noopener noreferrer" on links
+4. 出力表示リスク（社内ダッシュボードがモデルのMarkdown形式のメモを表示）
+   -> 制御: 厳格なHTMLサニタイザー + CSP ヘッダー + リンクにrel="noopener noreferrer"
 ```
 
-## よくある落とし穴
+:::predict 二つの言語集団の満足度は同じですが、一方は回答数が大幅に少なく、担当者への引き継ぎも多くなっています。同等のサービスと判断する前に何を調べますか。
+同等の要求についてアンケートの回答率、作業の成功率、引き継ぎ率を比較します。両言語に対応できる審査担当者が未回答の案件も含めて確認します。任意の回答には途中で利用を諦めた顧客が含まれない場合があります。
+:::
 
+```oca-lab
+{
+  "id": "gail-4.3-review",
+  "type": "branch",
+  "title": "サービスの差を検証する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "一方の言語集団では、主に請求に関する異議の申立てにアシスタントを使っています。どの比較が有用ですか。",
+      "choices": [
+        {
+          "label": "依頼を分類せずすべて比較する。",
+          "verdict": "avoid",
+          "outcome": "言語の違いと作業の難易度が混在します。",
+          "explain": "通常の照会と異議申立てでは必要な支援の程度が異なる場合があります。"
+        },
+        {
+          "label": "両集団の請求に関する異議申立てを比較する。",
+          "verdict": "best",
+          "outcome": "作業の種類をそろえて検証できます。",
+          "explain": "依頼の構成が異なると全体の比率も変わります。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "審査担当者が請求用語の誤訳を頻繁に見つけました。どう修正の効果を確かめますか。",
+      "choices": [
+        {
+          "label": "修正した一文だけを再試験する。",
+          "verdict": "avoid",
+          "outcome": "既知の例は合格します。",
+          "explain": "一文を覚えただけでは別の言い回しを検証できません。"
+        },
+        {
+          "label": "両言語で新しい確認済みの例を使い、引き継ぎ率を追跡する。",
+          "verdict": "best",
+          "outcome": "改善と悪化の両方を確認できます。",
+          "explain": "未使用の案件で修正が他の表現にも通用するかを試せます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **組み込みの公平性のベンチマークが、すべての言語を網羅していると思い込むこと。** 公表されている公平性の評価は英語に偏っているため、多言語で運用する場合は、サポートするすべての言語と方言でローカルにテストする必要があります。
 - **PII を削除せずにプロンプトに入れて、モデルがそれを綺麗に保つと期待すること。** 元の文書の PII を含むモデルが要約を作る場合、Sensitive Data Protection が入力と出力の両方をスキャンしない限り、PII が応答に現れることがあります。
 - **影響の大きい個人の判断に、人のレビューなしで生成 AI を使うこと。** 個人の権利に影響する重大な用途では、実質的な人による監督と、分野固有のチューニングが必要です。
 - **安全性の挙動を確認せずに、モデルのトークン上限を超えること。** 入力または出力がモデルの最大トークン数を超えると、安全分類器は適用されません。
 - **生のモデルの Markdown や HTML を Web UI に直接表示すること。** 出力のサニタイズと CSP ヘッダーがないと、表示された応答によって、アプリケーションが間接的なプロンプトインジェクションとデータの持ち出しにさらされることがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Google の 3 つの AI 原則（大胆なイノベーション、責任ある開発と展開、共同での進歩）を理解し、Responsible AI がどのように顧客の信頼と製品の説明責任を築くのかを説明できるようにする。
 - Explainable AI、Model Cards、AI が生成した画像向けの C2PA Content Credentials など、透明性のためのツールを理解する。
 - Responsible AI に関連するモデルの限界（バイアスの増幅、英語中心の公平性のベンチマーク、データ品質への依存、エッジケース、トークン上限の安全境界）を特定する。
 - Sensitive Data Protection（検出値の削除または置換、部分マスキング、トークン化）、UI の出力サニタイズ、人による監督が、どのように連携してプライバシーを守り、説明責任を果たすのかを理解する。
+:::
 
 ## まとめ
 

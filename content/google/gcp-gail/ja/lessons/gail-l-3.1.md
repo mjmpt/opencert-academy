@@ -1,14 +1,53 @@
 ---
 id: gail-l-3.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.1
 lang: ja
-title: "グラウンディング、チューニング、安全性制御による基盤モデルの限界への対処"
-summary: "生成 AI モデルに共通する限界と、Google Cloud がグラウンディング、RAG、プロンプト設計、ファインチューニング、安全フィルタ、Model Armor、人による監視をどのように組み合わせるかを解説します。"
+title: グラウンディング、チューニング、安全性制御による基盤モデルの限界への対処
+summary: 生成 AI モデルに共通する限界と、Google Cloud がグラウンディング、RAG、プロンプト設計、ファインチューニング、安全フィルタ、Model Armor、人による監視をどのように組み合わせるかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+  title: Responsible AI
+  checked: 2026-12-06
+  expect:
+  - Bias amplification
+  - Limited domain expertise
+  - Edge cases
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview
+  title: Grounding overview
+  checked: 2026-12-06
+  expect:
+  - Reduces model hallucinations
+  - Web Grounding for Enterprise
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+  title: Introduction to tuning
+  checked: 2026-12-06
+  expect:
+  - Supervised fine-tuning
+  - Preference tuning
+  - Parameter-efficient tuning
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/safety-overview
+  title: Safety in Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - Model Armor
+  - Gemini as a Filter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療ネットワークは、従業員からの休暇規程や臨床コーディングの更新に関する質問に答える社内パイロット版のチャットボットを公開しました。2 週間も経たないうちに、HR リーダーが運営委員会のレビューで重大な誤りを指摘しました。モデルは、最近の規程改定より前の古い育児休暇の日数を作り出しました。また、従業員が英語ではなくスペイン語で質問すると、回答の内容が一貫しませんでした。さらに、プロンプトに貼り付けた未編集のアンケートの一部にあった偏った表現を繰り返しました。パイロットを再開する前に、基盤モデルがなぜこのように失敗するのかを説明し、Google Cloud の制御機能を使った実用的な軽減アーキテクチャを提案する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -66,42 +105,92 @@ RAG は、モデルの重みを再学習させることなく、クエリの時�
 医療ネットワークは、従業員への公開を再開する前に、グラウンディングなしのパイロット版を多層の改善ワークフローに置き換えます。
 
 ```text
-Employee Question: "What is our updated 2026 parental leave policy for part-time staff?"
+従業員の質問: "パート勤務者向けの2026年改訂版育児休業ポリシーは何ですか？"
 
-Layer 1: Input Protection (DLP API + Model Armor)
-  -> Screen prompt for jailbreak patterns and redact any employee SSN or health IDs.
+レイヤー1: 入力の保護（DLP API + Model Armor）
+  -> プロンプトに制限の回避のパターンがないか調べ、従業員のSSNや健康IDを伏せる。
 
-Layer 2: Grounding (RAG Engine on Gemini Enterprise Agent Platform)
-  -> Retrieve 2026 HR Policy Handbook chunks; attach source links for auditability.
-  -> Eliminates reliance on outdated training cutoff data.
+レイヤー2: 根拠情報の取得（Gemini Enterprise Agent Platform上のRAG Engine）
+  -> 2026 HR Policy Handbookの該当箇所を取得し、監査用の出典へのリンクを付ける。
+  -> 古い学習データの期限に依存しない。
 
-Layer 3: Guided Generation (System Instructions + Configurable Safety Filters)
-  -> Enforce neutral, policy-faithful tone and respond in the employee's language.
-  -> Set safety thresholds and keep inputs inside supported token limits.
+レイヤー3: 指示に沿った生成（システム指示 + 設定可能な安全フィルター）
+  -> 中立でポリシーに忠実な文体を保ち、従業員が使う言語で回答する。
+  -> 安全性のしきい値を設定し、入力を対応トークン上限内に保つ。
 
-Layer 4: Output Verification and HITL Escalation
-  -> Gemini as a Filter checks answer against retrieved HR policy for hallucinations.
-  -> If confidence is low or case involves an unusual leave exception (edge case),
-     route draft and cited policy sections to an HR specialist for human review.
+レイヤー4: 出力検証と人への引き継ぎ
+  -> Gemini as a Filterで回答を取得済み人事規則と照合し、作り話がないか確認する。
+  -> 確信度が低い場合や珍しい休暇例外（境界事例）がある場合は、
+     下書きと引用したポリシー箇所をHR専門担当者へ送り、人が確認する。
 ```
 
 各層は、それぞれ異なる根本原因に対処します。DLP と Model Armor はインジェクションと漏えいを防ぎ、RAG は古くなった知識を補い、システム命令は言語をまたいだ一貫性を高め、人によるレビューは影響の大きいエッジケースを処理します。
 
-## よくある落とし穴
+:::predict 昨日、職員向け手引きが改訂されました。望ましい語調の例を追加しても、モデルは改訂前の休暇日数を引用します。最初に何を確認しますか。
+取得した箇所、版、適用日を追跡します。旧版を検索対象から外し、同じ質問で再度試します。語調の例を増やしても不足している規則は補えません。
+:::
 
+```oca-lab
+{
+  "id": "gail-3.1-review",
+  "type": "branch",
+  "title": "古い規則が使われた原因を探る",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "現行の手引きは索引に登録されていますが、検索で古い地域別の補足資料が返ります。何を確認しますか。",
+      "choices": [
+        {
+          "label": "回答を短くするよう求める。",
+          "verdict": "avoid",
+          "outcome": "参照元には古い休暇日数が残っています。",
+          "explain": "長さの制限で変わるのは回答の表現です。"
+        },
+        {
+          "label": "地域と有効期間のメタデータを職員の照会条件と比較する。",
+          "verdict": "best",
+          "outcome": "誤った資料が選ばれる条件を再現できます。",
+          "explain": "内容が関連していても、その職員に適用できる資料とは限りません。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "職員の勤務地に対応する承認済みの補足資料がありません。どう対応しますか。",
+      "choices": [
+        {
+          "label": "最も近い地域の休暇日数を適用する。",
+          "verdict": "avoid",
+          "outcome": "根拠のない休暇の権利を案内してしまいます。",
+          "explain": "地理的に近いことだけで規則の適用範囲は決まりません。"
+        },
+        {
+          "label": "規則の担当者に問い合わせを引き継ぐ。",
+          "verdict": "best",
+          "outcome": "職員は正式な回答を得る窓口を案内されます。",
+          "explain": "手元の資料では現地の適用条件を確認できません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **急速に変わる事実を、ファインチューニングで教え込もうとすること。** ファインチューニングはスタイル、書式、ドメインのパターンを教えるものですが、規程や価格は変わります。現在の検証可能な事実には、RAG やグラウンディングを使います。
 - **システム命令だけでプロンプトインジェクションを防げると考えること。** システム命令は動作を導くものですが、攻撃者が意図的に試みるジェイルブレイクを防げるわけではありません。Model Armor や設定可能なフィルタといった独立した層を有効にする必要があります。
 - **公平性のテストを英語だけで行うこと。** ベンチマークと公平性評価は英語に偏っているため、多言語で運用する場合は、サポートするすべての言語と方言で個別にテストする必要があります。
 - **長い入力でモデルのトークン上限を超えること。** 入力または出力が上限を超えると、安全分類器を回避されたり、推論の品質が低下したりするおそれがあります。
 - **影響の大きい判断を、人のレビューなしで自動化すること。** 医療、金融、人事におけるリスクの高いエッジケースは、実行前に人による確認が必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 基盤モデルの各限界（知識カットオフ、ハルシネーション、データへの依存、偏りの増幅、エッジケース、専門知識の不足）を、主な軽減策と結び付けられるようにする。
 - プロンプト設計（導入が速く、データが少ない場合）、ファインチューニング（ラベル付きタスクには SFT、人の好みに合わせたトーンには Preference tuning、複雑な推論には RLFT）、グラウンディングと RAG（検証可能で最新の事実を引用付きで扱う場合）を使い分けられるようにする。
 - Google Cloud のグラウンディングの選択肢を認識できるようにする。具体的には、Grounding with Google Search、Agent Search、RAG Engine、Web Grounding for Enterprise である。
 - 多層の安全ツールキットを理解する。デフォルトフィルタ、設定可能な応答フィルタ、システム命令、Model Armor、DLP API、Gemini as a Filter、C2PA Content Credentials が含まれる。
 - 自動化された出力に、エッジケースや個人の権利に重大な影響を与える内容が含まれる場合は、人による確認（HITL）が不可欠であると判断できるようにする。
+:::
 
 ## まとめ
 

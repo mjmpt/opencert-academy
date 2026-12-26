@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare network launched an internal pilot chatbot to answer employee questions about medical leave rules and clinical coding updates. Within two weeks, HR leaders flagged serious errors in a steering committee review. The model invented an outdated parental leave allowance from before a recent policy revision, gave inconsistent answers when employees phrased questions in Spanish rather than English, and repeated biased wording found in an unedited survey snippet pasted into the prompt. Before the pilot can reopen, you must explain why foundation models fail in these ways and propose a practical mitigation architecture using Google Cloud controls.
+:::
 
 ## What you need to know
 
@@ -111,21 +111,71 @@ Layer 4: Output Verification and HITL Escalation
 
 Each layer targets a distinct root cause: DLP and Model Armor stop injection and leakage, RAG fixes stale knowledge, system instructions improve consistency across languages, and human review handles high-stakes edge cases.
 
-## Common pitfalls
+:::predict A handbook changed yesterday. The model still quotes the old leave allowance despite several new examples showing the desired tone. What should the help desk inspect first?
+Trace the retrieved passage, edition and effective date. Remove superseded material from the active collection and test the same question again. Examples of tone cannot supply a missing rule.
+:::
 
+```oca-lab
+{
+  "id": "gail-3.1-review",
+  "type": "branch",
+  "title": "Investigate an obsolete policy",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The current handbook is indexed. Retrieval returns the old regional supplement. What should be checked?",
+      "choices": [
+        {
+          "label": "Ask for a shorter answer.",
+          "verdict": "avoid",
+          "outcome": "The old allowance remains in the source.",
+          "explain": "A length limit changes presentation."
+        },
+        {
+          "label": "Compare region and validity metadata with the employee's request.",
+          "verdict": "best",
+          "outcome": "The team can reproduce the incorrect selection.",
+          "explain": "A document can be relevant yet inapplicable.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "No approved supplement covers this employee's location. What should the assistant do?",
+      "choices": [
+        {
+          "label": "Apply the nearest region's allowance.",
+          "verdict": "avoid",
+          "outcome": "The reply creates an unsupported entitlement.",
+          "explain": "Geographic proximity does not determine policy scope."
+        },
+        {
+          "label": "Refer the question to the policy owner.",
+          "verdict": "best",
+          "outcome": "The employee receives a route to an authoritative answer.",
+          "explain": "The available evidence cannot establish local eligibility."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using fine-tuning to inject rapidly changing facts.** Fine-tuning teaches style, formatting, and domain patterns, but policies and prices change; use RAG or grounding for current, auditable facts.
 - **Assuming system instructions alone block prompt injection.** System instructions guide behavior, yet motivated attackers can still attempt jailbreaks unless independent layers like Model Armor and configurable filters are active.
 - **Testing fairness only in English.** Because benchmark and fairness evaluations skew heavily toward English, multilingual deployments need targeted testing in every supported language and dialect.
 - **Exceeding model token limits on long inputs.** Pushing inputs or outputs past model limits can bypass safety classifiers and degrade reasoning quality.
 - **Automating high-impact decisions without human review.** High-risk edge cases in healthcare, finance, or HR require human-in-the-loop verification before actions take effect.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Connect each foundation model limitation (knowledge cutoff, hallucinations, data dependency, bias amplification, edge cases, limited domain expertise) to its primary mitigation.
 - Know when to choose prompt design (fast setup, small data) versus fine-tuning (SFT for labeled tasks, preference tuning for human tone, RLFT for complex reasoning) versus grounding and RAG (verifiable, current facts with citations).
 - Recognize Google Cloud grounding options: Grounding with Google Search, Agent Search, RAG Engine, and Web Grounding for Enterprise.
 - Remember the layered safety toolkit: default filters, configurable response filters, system instructions, Model Armor, DLP API, Gemini as a Filter, and C2PA Content Credentials.
 - Identify human in the loop as essential whenever automated outputs involve edge cases or can materially affect individual rights.
+:::
 
 ## Summary
 

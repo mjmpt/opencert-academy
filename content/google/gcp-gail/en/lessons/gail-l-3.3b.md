@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional health insurer builds two internal tools on the same Gemini deployment: a claims adjuster summarizer and an employee wellness chat assistant. During a monthly quality review, adjusters report that claim summaries phrase risk factors differently on every run and sometimes cut off mid-sentence. Meanwhile, the wellness team complains that its assistant sounds robotic and once gave a generic fallback reply, while legal asks how offensive or sensitive outputs are blocked before users see them. Nobody tuned the sampling parameters or safety filters for each workload.
+:::
 
 ## What you need to know
 
@@ -94,20 +94,24 @@ Workload Profile B: Employee Wellness Chat Assistant
 
 When testing both profiles, the engineering lead also checks `finishReason` in logs so any `MAX_TOKENS` or `SAFETY` event triggers an alert rather than showing a blank screen to end users.
 
-## Common pitfalls
+:::predict The insurer lowers sampling variability and now gets the same incorrect policy limit on every run. Has the change improved factual accuracy?
+The output is more consistent, but the limit still fails the reference check. Compare the retrieved passage with the approved policy and validate the value against it. Measure consistency and accuracy separately.
+:::
 
+:::warning Common pitfalls
 - **Passing legacy sampling parameters to newer models.** Gemini 3.6 Flash and later ignore custom `temperature`, `topP`, and `topK`, and return an error if `frequencyPenalty` or `presencePenalty` are sent.
 - **Starving thinking models with low maxOutputTokens.** Because `maxOutputTokens` counts both thinking tokens and final text, a tight cap can produce empty responses with `finishReason` set to `MAX_TOKENS`.
 - **Relying on temperature 0 or seed for strict determinism.** Even with `temperature` at `0` or a fixed `seed`, small output variations can still occur.
 - **Assuming configurable content filters screen user prompts.** Configurable content filters check generated responses; pair them with system instructions, prompt checks, or dedicated security layers if incoming prompts are untrusted.
 - **Leaving safety thresholds untested.** Overly strict thresholds can block benign medical or insurance terms, while `OFF` (the Gemini API default for `gemini-3.5-flash` and subsequent models) leaves configurable response blocking disabled unless explicitly set. Check the console or API settings for the specific model and version.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Top-K, Top-P, and temperature interact during token selection and when to use lower versus higher values.
 - Know what `maxOutputTokens` counts (including thinking tokens on thinking models), how `stopSequences` work, and what `responseMimeType` enforces.
 - Distinguish non-configurable safety filters (`PROHIBITED_CONTENT`, `SPII`), configurable content filters (Hate Speech, Harassment, Sexually Explicit, Dangerous Content), and the Citation filter (`RECITATION`).
 - Know the difference between `SEVERITY` and `PROBABILITY` blocking methods and the meaning of `finishReason` values such as `STOP`, `MAX_TOKENS`, and `SAFETY`.
+:::
 
 ## Summary
 

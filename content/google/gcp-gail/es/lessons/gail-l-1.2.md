@@ -1,14 +1,63 @@
 ---
 id: gail-l-1.2
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.2
 lang: es
-title: "Datos para la IA generativa: calidad, tipos, embeddings y recuperación"
-summary: "Cómo las dimensiones de calidad de los datos, los formatos estructurados y no estructurados, los conjuntos de datos etiquetados y no etiquetados, y los embeddings vectoriales determinan la precisión y el costo de la IA generativa en Google Cloud."
+title: 'Datos para la IA generativa: calidad, tipos, embeddings y recuperación'
+summary: Cómo las dimensiones de calidad de los datos, los formatos estructurados y no estructurados, los conjuntos de datos etiquetados y no
+  etiquetados, y los embeddings vectoriales determinan la precisión y el costo de la IA generativa en Google Cloud.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings
+  title: Embeddings APIs overview
+  checked: 2026-12-13
+  expect:
+  - capture the meaning
+  - Semantic search
+  - Outlier Detection
+  - text and multimodal embedding models
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview
+  title: Vector Search
+  checked: 2026-12-13
+  expect:
+  - Dense embeddings
+  - Sparse embeddings
+  - Hybrid search
+  - Dataset size and restricts
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning
+  title: About supervised fine-tuning for Gemini models
+  checked: 2026-12-13
+  expect:
+  - Extractive question answering
+  - 1GB for JSONL
+  - us and eu multi-region endpoints
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag
+  title: Use Agent Platform Feature Store in RAG Engine
+  checked: 2026-12-13
+  expect:
+  - approximate nearest neighbors
+  - BigQuery table or view
+  - CreateRagCorpus API
+- url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  title: Google Cloud pricing for Gemini Enterprise Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Vector Search
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista de ropa en línea presenta su primer piloto de IA generativa a la dirección tras tres semanas de pruebas, y los resultados son decepcionantes. Los compradores que buscan "Black summer dress" no encuentran productos sin mangas pertinentes cuyos títulos solo enumeran códigos de marca. Mientras tanto, una prueba separada de ajuste fino para clasificar el catálogo produce etiquetas erráticas porque los equipos de merchandising dan formato a las hojas de cálculo de manera distinta según la región. Los revisores de seguridad también plantean preocupaciones sobre las claves de cifrado gestionadas por el cliente y la residencia de datos para el ajuste fino y la recuperación. Antes de escalar el gasto, el equipo directivo del minorista necesita una comprensión clara de cómo la calidad de los datos, los tipos de datos, los registros etiquetados frente a los no etiquetados y los embeddings determinan los resultados de la IA generativa.
+:::
 
 ## Lo que necesita saber
 
@@ -63,41 +112,45 @@ Para la RAG empresarial a gran escala, los equipos pueden usar Agent Platform Fe
 Para corregir el piloto fallido del minorista en línea, el líder de datos separa el problema de recuperación del problema de ajuste y estandariza los formatos de datos subyacentes antes de volver a ejecutar las evaluaciones.
 
 ```text
-Retail Data Remediation Plan (Agent Platform)
+Plan de corrección de datos minoristas (Agent Platform)
 
-1. Fix "Black summer dress" search (Unstructured + Unlabeled data)
-   * Generate text embeddings for descriptions/reviews and image embeddings for photos.
-   * Store chunk text, metadata, and FLOAT64 embeddings in BigQuery -> FeatureOnlineStore.
-   * Enable Hybrid search (dense + sparse embeddings) + restricts (in_stock = true, price).
-   * Connect FeatureView to RAG Engine via CreateRagCorpus API for grounded chat.
+1. Corregir búsqueda de "vestido negro de verano" (datos no estructurados y sin etiquetas)
+   * Generar embeddings de texto para descripciones/reseñas y embeddings de imagen para fotos.
+   * Guardar texto de fragmentos, metadatos y embeddings FLOAT64 en BigQuery -> FeatureOnlineStore.
+   * Habilitar búsqueda híbrida (embeddings densos + dispersos) + restricciones (in_stock = true, price).
+   * Conectar FeatureView con RAG Engine mediante la API CreateRagCorpus para un chat fundamentado.
 
-2. Fix regional classification errors (Structured + Labeled data)
-   * Standardize category labels across regions into one schema (up to 1GB JSONL).
-   * Verify <= 131,072 tokens per example and reserve a validation split (max 5,000 rows).
-   * Run supervised fine-tuning on us or eu multi-region endpoint with thinking set low.
+2. Corregir errores de clasificación regional (datos estructurados y etiquetados)
+   * Estandarizar etiquetas de categoría entre regiones en un esquema (hasta 1 GB JSONL).
+   * Verificar <= 131,072 tokens por ejemplo y reservar una división de validación (máx. 5,000 filas).
+   * Ejecutar ajuste fino supervisado en un endpoint multirregional us o eu con thinking configurado en low.
 
-3. Governance check
-   * Keep tuned artifacts in us or eu multi-region (avoid global if CMEK/DRZ required).
-   * Enable VPC-SC and CMEK on RAG Engine; exclude sensitive PII from training JSONL.
+3. Comprobación de gobernanza
+   * Mantener artefactos ajustados en una multirregión us o eu (evitar global si se requiere CMEK/DRZ).
+   * Habilitar VPC-SC y CMEK en RAG Engine; excluir PII sensible del JSONL de entrenamiento.
 ```
 
 Al combinar embeddings multimodales con búsqueda híbrida y limpiar el conjunto de datos JSONL etiquetado, el minorista mejora la relevancia de búsqueda para consultas en lenguaje natural y reduce los errores de clasificación.
 
-## Errores comunes
+:::predict Una búsqueda de una chaqueta azul devuelve un artículo casi idéntico que está discontinuado. La descripción anterior es precisa y los dos artículos tienen embeddings similares. ¿Dónde debe intervenir el minorista?
+Filtre los candidatos según la disponibilidad actual y los identificadores de producto antes de redactar la respuesta. Pruebe con artículos parecidos que difieran en su estado de existencias. La similitud semántica mide la relevancia y no puede certificar que un artículo esté a la venta.
+:::
 
+:::warning Errores comunes
 - **Ajustar un modelo cuando la recuperación es el verdadero problema.** Añadir ejemplos de entrenamiento etiquetados no indexará catálogos de productos cambiantes; utilice embeddings, Vector Search y RAG Engine para el inventario dinámico.
 - **Indexar campos escasos sin contexto.** Generar embeddings solo a partir de títulos cortos difumina los elementos distintos; incluya descripciones, resúmenes y atributos para separar los significados en el espacio vectorial.
 - **Sobrecargar Vector Search con filtros sin restricciones.** Los restricts excesivos aumentan el consumo de memoria y el número de fragmentos, lo que eleva de forma inesperada los costos de alojamiento.
 - **Ignorar los límites de cifrado regional.** Ejecutar el ajuste fino supervisado en el endpoint global elude el soporte de CMEK y DRZ, y los adaptadores ajustados globales se almacenan en la región de EE. UU.
 - **Dejar activada la generación controlada en modelos ajustados.** Aplicar restricciones de generación controlada en la inferencia sobre un modelo Gemini con ajuste fino supervisado provoca desalineación de datos y reduce la calidad.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Conozca las seis dimensiones de calidad y accesibilidad de los datos (completitud, consistencia, relevancia, disponibilidad, costo y formato) y cómo afectan a los resultados de RAG y del ajuste.
 - Distinga los datos estructurados (tablas de BigQuery, registros JSONL) de los no estructurados (documentos, reseñas, imágenes, audio, video), y los datos etiquetados de los no etiquetados.
 - Entienda qué son los embeddings (arrays vectoriales numéricos que capturan la distancia semántica) y cuándo usar embeddings de texto frente a multimodales.
 - Contraste los embeddings densos (similitud semántica), los embeddings dispersos (sintaxis de palabras clave) y la búsqueda híbrida en Vector Search, junto con ScaNN, el recall y los restricts.
 - Reconozca cuándo encaja el ajuste fino supervisado (tareas bien definidas con datos JSONL etiquetados) frente a cuándo encaja RAG Engine con Feature Store (corpus empresariales grandes y cambiantes).
+:::
 
 ## Resumen
 

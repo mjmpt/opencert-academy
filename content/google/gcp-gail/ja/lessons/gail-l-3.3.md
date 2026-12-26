@@ -1,14 +1,52 @@
 ---
 id: gail-l-3.3
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.3
 lang: ja
-title: "モデル出力のグラウンディング: Google Search、Agent Search、RAG"
-summary: "グラウンディングが、Google Search、Agent Search、RAG Engine を使って Gemini の応答を、検証可能な社内データ、サードパーティデータ、世界のデータに結び付ける仕組みを解説します。"
+title: 'モデル出力のグラウンディング: Google Search、Agent Search、RAG'
+summary: グラウンディングが、Google Search、Agent Search、RAG Engine を使って Gemini の応答を、検証可能な社内データ、サードパーティデータ、世界のデータに結び付ける仕組みを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview
+  title: Grounding overview
+  checked: 2026-12-06
+  expect:
+  - Reduces model hallucinations
+  - Anchors model responses
+  - configurable managed RAG service
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search
+  title: Grounding with Google Search
+  checked: 2026-12-06
+  expect:
+  - world knowledge
+  - Google Search Suggestions
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-vertex-ai-search
+  title: Grounding with Agent Search
+  checked: 2026-12-06
+  expect:
+  - Grounding with Agent Search
+  - responses include grounding metadata
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag
+  title: Ground responses using RAG
+  checked: 2026-12-06
+  expect:
+  - Grounding generation API
+  - Check grounding API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地方銀行は、支店のアドバイザー向けの FAQ アシスタントをパイロット運用しています。運営委員会の会議で、コンプライアンス担当者が重大な失敗を指摘しました。アドバイザーが 3 日前に発表された手数料変更について質問したところ、モデルは静的な学習データから、もっともらしく聞こえる手数料免除の方針を作り出していたのです。さらに、このパイロットは、PDF フォルダに保存された社内の住宅ローンのチェックリストを扱うのにも苦労し、どの文書が個々の主張の根拠になっているのかを示せませんでした。経営陣はロールアウトを一時停止し、AI リーダーに対して、公開されている Web 上の事実と銀行の社内方針を区別し、監査人に明確な情報源リンクを提供するグラウンディング戦略の設計を求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -65,40 +103,90 @@ Google Cloud は、2 つのマネージドな RAG の経路と、モジュール
 地方銀行は、アドバイザー向けアシスタントのルーティング計画を設計します。アプリケーションは、クエリを Gemini に送る前に質問の種類を分類し、それぞれのプロンプトが適切なグラウンディングの情報源に届き、監査ルールを満たすようにします。
 
 ```text
-Advisor query routing and verification trace
+アドバイザーの質問振り分けと検証記録
 
-1. Internal policy question: "What is the current wire fee waiver rule for Premier accounts?"
-   -> Source: Grounding with Agent Search (data store: bank-retail-policies-prod)
-   -> Check: Confirm groundingMetadata returns groundingChunks and groundingSupport
-   -> Output: Answer cites Policy PDF section 4.2 with clickable source link
+1. 社内規則の質問: "プレミア口座の現在の電信手数料免除規則は何ですか？"
+   -> 情報源: Agent Searchによるグラウンディング（データストア: bank-retail-policies-prod）
+   -> 確認: groundingMetadataにgroundingChunksとgroundingSupportが含まれることを確認
+   -> 出力: 規則の PDF の第 4.2 節をクリック可能な情報源リンク付きで引用
 
-2. Public market question: "Did the central bank change benchmark rates this week?"
-   -> Source: Grounding with Google Search (temperature = 1.0, exclude_domains = [])
-   -> Check: Render Search Suggestions from renderedContent unchanged beside answer
-   -> Output: Current rate decision with inline web links and Search Suggestion chip
+2. 公開市場の質問: "中央銀行は今週、基準金利を変更しましたか？"
+   -> 情報源: Google Searchによるグラウンディング（temperature = 1.0, exclude_domains = []）
+   -> 確認: renderedContentのSearch Suggestionsを変更せず回答の横に表示
+   -> 出力: 最新の金利判断、文中のWebリンク、検索候補チップ
 
-3. High-risk compliance draft: "Summarize our new fee schedule for the client letter."
-   -> Source: RAG Engine corpus (Top-K Similarity = 20) + Check grounding API
-   -> Check: Verify every generated claim against retrieved policy chunks
-   -> Output: Release draft to advisor only after Check grounding confirms support
+3. 高リスクのコンプライアンス文案: "顧客向け書簡に載せる新しい手数料表を要約してください。"
+   -> 情報源: RAG Engine のコーパス（Top-K Similarity = 20）+ Check grounding API
+   -> 確認: 生成した主張をすべて取得済みポリシー チャンクと照合
+   -> 出力: Check グラウンディングで裏付けを確認してからアドバイザーに文案を公開
 ```
 
 社内のルールと外部のニュースにまたがる質問については、銀行は Grounding with Agent Search と Grounding with Google Search を併用します。ただし、Gemini API では `googleSearch` を検索以外のツールと同じリクエストで混在させられないため、関数呼び出しは別のツールのステップに分けて実行します。
 
-## よくある落とし穴
+:::predict 支店の担当者が公表された基準金利と社内限定の割引規則を必要としています。それぞれどこから根拠を取得しますか。
+基準金利は日付のある公式の公開情報で確認し、承認済みの社内規則は担当者のアクセス権の範囲で取得します。出典を分けて示し、どちらかが欠ければ計算を保留します。
+:::
 
+```oca-lab
+{
+  "id": "gail-3.3-review",
+  "type": "branch",
+  "title": "根拠を示した回答を点検する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "両方のリンクは開きますが、基準金利のページは前四半期のものです。何を変える必要がありますか。",
+      "choices": [
+        {
+          "label": "指定日を対象にした情報源を取得する。",
+          "verdict": "best",
+          "outcome": "該当期間の金利を照合できます。",
+          "explain": "リンクが開くことから分かるのは、そのページを閲覧できることだけです。",
+          "next": "second"
+        },
+        {
+          "label": "ページに最初に出てくる数字を使う。",
+          "verdict": "avoid",
+          "outcome": "古い金利を適用するおそれがあります。",
+          "explain": "検索順位から適用日は判断できません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "担当者には割引規則を閲覧する権限がありません。何を回答できますか。",
+      "choices": [
+        {
+          "label": "他支店の例から割引を推定する。",
+          "verdict": "avoid",
+          "outcome": "適用できる規則の裏付けがない結果になります。",
+          "explain": "支店ごとに条件が異なる場合があります。"
+        },
+        {
+          "label": "確認済みの基準金利を示し、必要なアクセス権を説明する。",
+          "verdict": "best",
+          "outcome": "公開部分の情報は引き続き役立ちます。",
+          "explain": "社内の計算には権限に基づいて参照できる情報源が必要です。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **Search のグラウンディングがすべてのツールで動くと思い込むこと。** `googleSearch` を関数呼び出しや RAG Engine の取得ツールと、1 回の `generateContent` 呼び出しで組み合わせると、Gemini API では失敗します。
 - **Google Search Suggestions を隠すこと。** Search Suggestions を省略したり、そのスタイルを変更したりすると、ユースケースが Service Specific Terms and Pricing の条件に該当しない限り、本番の表示ルールに違反します。
 - **機微な出力で Check grounding のステップを省くこと。** チャンクを取得するだけでは、要約のすべての文が情報源に忠実であることは保証されません。Check grounding API は、明示的な検証のステップを追加します。
 - **10 個のデータストアの上限を超えること。** 1 つのグラウンディングのリクエストで 10 個を超える Agent Search のデータストアに接続することはサポートされていません。関連する文書のコレクションは、AI Applications の中で統合してください。
 - **データストアの IAM 権限を無視すること。** `discoveryengine.servingConfigs.search` を持たないユーザーやサービスプリンシパルは、Agent Search からグラウンディングされた結果を取得できません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - グラウンディングがハルシネーションを減らし、出力を承認済みの情報源に結び付け、`groundingMetadata` を通じて監査可能性をサポートすることを理解する。
 - 第一者の社内データ（Agent Search、RAG Engine）、サードパーティのインデックス（Elasticsearch、カスタム検索 API、Web Grounding for Enterprise）、世界のデータ（Google Search、Google Maps）を区別する。
 - 事前構築済みの Agent Search による RAG と、構成可能な RAG Engine やモジュール式の API（Document layout parser、Vector Search、Grounding generation API、Check grounding API）を比較する。
 - Google Search のグラウンディングのルールを覚える。具体的には、Search Suggestions の表示要件、推奨 temperature の 1.0、1 日 100 万件のプロンプトの上限、ツールの混在の制限である。
+:::
 
 ## まとめ
 

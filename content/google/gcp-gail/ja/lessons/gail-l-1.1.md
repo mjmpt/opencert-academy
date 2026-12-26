@@ -1,14 +1,56 @@
 ---
 id: gail-l-1.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.1
 lang: ja
-title: "生成 AI の中核概念：モデル、プロンプト、チューニング、学習の種類"
-summary: "人工知能、機械学習、自然言語処理、基盤モデル、プロンプトエンジニアリング、および Google Cloud におけるモデルカスタマイズの基礎定義を解説します。"
+title: 生成 AI の中核概念：モデル、プロンプト、チューニング、学習の種類
+summary: 人工知能、機械学習、自然言語処理、基盤モデル、プロンプトエンジニアリング、および Google Cloud におけるモデルカスタマイズの基礎定義を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide
+  title: Generative AI beginner's guide
+  checked: 2026-12-06
+  expect:
+  - field of machine learning
+  - called multimodal models
+  - safety filters to block prompts
+- url: https://docs.cloud.google.com/docs/ai-ml
+  title: AI and ML
+  checked: 2026-12-06
+  expect:
+  - natural language understanding technologies
+  - Gemini Enterprise Agent Platform
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+  title: Introduction to tuning
+  checked: 2026-12-06
+  expect:
+  - Parameter-efficient tuning
+  - Supervised fine-tuning
+  - Reinforcement learning fine-tuning
+  - Preference tuning
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design
+  title: Introduction to prompting
+  checked: 2026-12-06
+  expect:
+  - process of creating prompts
+  - called prompt engineering
+  - System instructions
+  - Few-shot examples
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の小売銀行は、社内の AI 提案 3 件を検討するため、四半期ごとの製品運営会議を開きます。コンプライアンスチームは、ポリシーに関する質問に平易な英語で答えるアシスタントを求めています。コールセンターは、届いたサポートメモを分類し、構造化された要約を作成するツールを求めています。マーケティンググループは、季節キャンペーン向けの商品バナー画像を作成するエンジンを求めています。議論の途中で、2 人のスポンサーがこれらのツールの構築方法について意見を違えます。ある取締役は、どのプロジェクトにも数か月かけたカスタムモデルのトレーニングが必要だと主張します。別の人は、1 つのプロンプトを書けば、書式エラーとハルシネーションがすべて解決すると考えています。予算を承認する前に、運営委員会は AI、機械学習、生成 AI、基盤モデル、プロンプトエンジニアリング、モデルチューニングの共通定義を必要としています。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,40 +105,44 @@ Agent Platform は、プリファレンスチューニングも提供してい�
 小売銀行の運営会議に戻ると、委員会は各提案を順番に評価し、いきなりモデルのトレーニングに進むことはしません。コールセンターの分類と要約ツールについては、チームは Agent Studio でシステム命令と 3 件の少数ショットの例を使ったプロンプトエンジニアリングから始めます。200 件の過去のチケットでテストした結果、長いプロンプトによって JSON の書式が一貫しないことと、トークンコストが高いことが判明したため、チームは Gemini Enterprise Agent Platform で 500 件のラベル付きチケット要約を使った教師ありファインチューニングに進みます。
 
 ```text
-Bank Proposal Review: Prompt Design -> Evaluation -> Tuning Decision
+銀行の提案審査: プロンプト設計 -> 評価 -> チューニングの判断
 
-Step 1: Start with structured prompt design (call center classifier)
-  System instruction : "You are a banking support classifier. Return JSON only."
-  Few-shot examples  : 3 labeled ticket -> category + summary pairs
-  Task               : Classify and summarize the incoming support note.
+手順 1: 構造化したプロンプトの設計から始める（コールセンターの分類器）
+  システム指示: 「あなたは銀行の問い合わせを分類します。JSON だけを返してください。」
+  少数の例: ラベル付きの問い合わせと、分類・要約の組を 3 件
+  作業: 受信した問い合わせを分類し、要約する。
 
-Step 2: Measure baseline before spending on training
-  Result on 200 tickets : 84% format compliance; long prompt adds latency.
-  Action                : Collect 500 verified input-output examples.
+手順 2: 学習費用をかける前に基準値を測る
+  問い合わせ 200 件の結果: 形式の準拠率は 84%。長いプロンプトで遅延が増加。
+  対応: 検証済みの入出力例を 500 件集める。
 
-Step 3: Select customization method by task need
-  Call center JSON formatting -> Supervised fine-tuning (SFT, adapter tuning)
-  Policy Q&A over bank manuals -> Prompt design + Grounding/RAG (no tuning first)
-  Marketing banner visuals     -> Multimodal image generation model via API
+手順 3: 作業の要件に合わせてカスタマイズの方法を選ぶ
+  コールセンターの JSON 形式 -> 教師ありファインチューニング（SFT、アダプターの調整）
+  銀行の手引きに基づく規則の質疑応答 -> プロンプト設計とグラウンディング/RAG（まずはチューニングなしで試す）
+  広告バナーの画像 -> API 経由でマルチモーダル画像生成モデルを利用
 ```
 
 コンプライアンスのポリシーアシスタントについては、委員会はポリシーが毎月変わるため、ファインチューニングを却下します。グラウンディングと RAG によって、重みを再トレーニングすることなく、モデルに最新のソースドキュメントを与えられるためです。マーケティングのバナーについては、チームはカスタムモデルをトレーニングするのではなく、マネージドのビジュアル生成ワークフローを選びます。
 
-## よくある落とし穴
+:::predict 銀行では毎週カテゴリ名が変わります。問い合わせの要約は正確ですが、モデルは先週のラベルを返します。学習を計画する前に何を試しますか。
+現在のラベル一覧と代表例をいくつか渡します。例に使わなかった問い合わせで、出力されたカテゴリを一覧と照合します。形式の修正で意味が損なわれないよう、要約の正確さも別に追跡します。
+:::
 
+:::warning よくある落とし穴
 - **プロンプトをテストする前にファインチューニングを始めること。** プロンプト設計は速く、トレーニングジョブも不要で、チューニングが本当に必要かどうかを測定するための明確なベースラインになります。
 - **知識のギャップとスタイルのギャップを混同すること。** モデルチューニングは構文、トーン、タスクの構造を教えるものであり、グラウンディングと RAG は最新の外部事実を提供します。
 - **ノイズの多いラベルを数で解決できると期待すること。** Google Cloud のチューニングガイダンスは、本番のプロンプト形式に合った高品質でよくラベル付けされたデータは、大きく一貫性のないデータセットより優れていると強調しています。
 - **フルファインチューニングの計算コストを無視すること。** すべてのモデルパラメータを更新すると、パラメータ効率の良いアダプターチューニングに比べ、トレーニングと提供の両方で遥かに多くの計算資源が必要です。
 - **本番向けのプロトタイプでセーフティフィルターを省略すること。** 十分にチューニングされたモデルでも、予期しない入力を受け取ったり、機密性の高いテキストを生成したりすることがあるため、組み込みのセーフティフィルターとフォールバック応答は必須のままです。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - AI、ML、ディープラーニング、NLP、生成 AI の関係を、正しい順序で位置付け、短い説明から区別できるようにする。
 - LLM（テキスト中心の自然言語モデル）、マルチモーダルモデル（テキスト、画像、音声、動画を処理する Gemini など）、拡散モデルを区別する。
 - プロンプトの 4 つの要素（タスク、システム命令、少数ショットの例、コンテキスト情報）を認識し、なぜプロンプトエンジニアリングがモデルチューニングに先立つのかを説明する。
 - 教師ありファインチューニング（ラベル付きの入出力例）、プリファレンスチューニング（対になった人間のフィードバック）、強化学習ファインチューニング（報酬関数と推論のトレース）を区別し、教師なし学習を概念的に理解する。
 - パラメータ効率の良いアダプターチューニングが、プロンプトを短くし、小さな部分集合のパラメータだけを更新することで、コストとレイテンシーをどのように下げるかを理解する。
+:::
 
 ## まとめ
 

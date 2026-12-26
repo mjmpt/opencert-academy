@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An omnichannel retailer faces two customer complaints after a busy holiday quarter. Online shoppers complain that the website search bar returns irrelevant keyword matches and cannot answer multi-part product questions, while phone and chat customers wait too long on hold and repeat their order history every time they transfer to a live representative. Contact center supervisors also spend weeks manually sampling call transcripts to figure out why refunds spiked in one region. As the customer experience lead, you need to combine Google Cloud's grounding services and **Gemini for customer experience** tools to modernize storefront discovery, automate 24/7 support, coach human representatives, and surface live service insights.
+:::
 
 ## What you need to know
 
@@ -99,20 +99,24 @@ OMNICHANNEL RETAIL CX ARCHITECTURE
 
 By pairing **Agent Search** grounding on policies with **AI Commerce Search**, **Customer Experience Agent Studio**, **Agent Assist**, and **Customer Experience Insights**, the retailer solves storefront search misses, eliminates repetitive handoffs, and gives supervisors real-time visibility into refund trends.
 
-## Common pitfalls
+:::predict A customer asks about today's store hours and the status of a private refund. Can a public web search ground the entire reply?
+Check a current public source for store hours. For the refund, verify identity and consult the authorized order service. If that service is unavailable, state that the status is unknown.
+:::
 
+:::warning Common pitfalls
 - **Combining Google Search grounding with function calling in one API call.** The Gemini API rejects requests that mix `googleSearch` with non-search tools like function calling or RAG Engine in the same `generateContent` call; keep non-search tools in separate requests or orchestration steps.
 - **Stripping Search Suggestions from grounded responses.** When Grounding with Google Search returns Search Suggestions, failing to display the chips as specified (unmodified styling, matching width, direct tap to the Search results page) violates display requirements unless you qualify for an exemption.
 - **Leaving customer-facing temperature at low defaults for Google Search grounding.** For models that support custom temperature, Google recommends `1.0` for Grounding with Google Search rather than overly restrictive settings. Check the target model before changing this parameter.
 - **Treating storefront search and policy Q&A as disconnected silos.** When **Customer Experience Agent Studio** connects directly to the **Shopping agent** and grounded policy data stores, customers do not have to repeat their cart or order context during support.
 - **Ignoring per-query billing on Gemini 3 Search grounding.** One complex prompt can cause Gemini 3 to issue multiple billable Google Search queries, so monitor prompt design and query fan-out under high traffic.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know when to choose **Grounding with Agent Search** (up to 10 proprietary website or Cloud Storage document data stores, IAM-controlled, inline citations) versus **Grounding with Google Search** (public web knowledge, up to 1 million prompts/day, Search Suggestions display rules, and a `1.0` temperature recommendation for models that support custom temperature).
 - Know the **Gemini API** restriction against combining `googleSearch` with non-search tools in a single `generateContent` call, and how **Gemini 3** bills per generated search query.
 - Identify the **Gemini for customer experience** (**Gemini for CX**) products described in Google Cloud documentation: **AI Commerce Search**, **Shopping agent**, **Customer Experience Agent Studio**, **Agent Assist** (**AI Coach** and **AI Trainer**), **Customer Experience Insights**, and **Food Ordering agent**.
 - Understand how connecting **Customer Experience Agent Studio** with the **Shopping agent** preserves customer history across discovery and support.
+:::
 
 ## Summary
 

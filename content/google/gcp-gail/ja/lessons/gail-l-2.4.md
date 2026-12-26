@@ -1,14 +1,68 @@
 ---
 id: gail-l-2.4
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.4
 lang: ja
-title: "Gemini Enterprise Agent Platform で AI アプリケーションとエージェントを構築する"
-summary: "開発者とチームが、Gemini Enterprise Agent Platform 上の Model Garden、Agent Studio、Agent Search、RAG Engine、Agent Development Kit、Agent Runtime をどのように使うかを解説します。"
+title: Gemini Enterprise Agent Platform で AI アプリケーションとエージェントを構築する
+summary: 開発者とチームが、Gemini Enterprise Agent Platform 上の Model Garden、Agent Studio、Agent Search、RAG Engine、Agent Development Kit、Agent Runtime をどのように使うかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+  title: Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - Agent Development Kit
+  - RAG Engine
+  - Vector Search
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio
+  title: Agent Studio overview
+  checked: 2026-12-17
+  expect:
+  - export snippets using View Code
+  - test responses across up to two models
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk
+  title: ADK
+  checked: 2026-12-06
+  expect:
+  - workflow agents
+  - dynamic routing
+  - multi-agent architectures
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime
+  title: Agent Runtime
+  checked: 2026-12-06
+  expect:
+  - Agent Runtime
+  - Agents CLI
+  - Agent2Agent open protocol
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag
+  title: Ground responses using RAG
+  checked: 2026-12-06
+  expect:
+  - Document layout parser
+  - Check grounding API
+  - Top-K Similarity
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
+  title: Overview of Model Garden
+  checked: 2026-12-06
+  expect:
+  - Foundation models
+  - Fine-tunable models
+  - Task-specific solutions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 事前構築された社内アシスタントのパイロットを実施した後、あるエンジニアリング組織は、中核となる保険プラットフォーム向けに 2 つのカスタム AI 機能を構築する必要があります。1 つは、厳格な事実確認を伴って社内のポリシーマニュアルを照会する保険金請求のトリアージアシスタントです。もう 1 つは、リサーチ、データベースの検索、リスクの要約を専門のサブエージェントに委任する、マルチエージェントの引受システムです。チームの半数は、迅速なプロンプトのチューニングのためにビジュアルなキャンバスを好む一方、バックエンドのエンジニアは、CI/CD パイプライン、コンテナの制御、VPC Service Controls への準拠を備えた、標準の Python と Go のコードを求めています。プラットフォームアーキテクトとして、あなたは、**Gemini Enterprise Agent Platform** 内の開発者向けの構成要素が、モデルの選択から本番のランタイムまでどのように連携するかを示さなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -56,37 +110,87 @@ Agent Runtime は、**VPC-SC** への準拠、**IAM** による認証、関数�
 プラットフォームアーキテクトは、2 つの保険のエンジニアリングプロジェクトを、Agent Platform のビルドとランタイムのスタックに対応付けます。
 
 ```text
-INSURANCE CUSTOM AI BUILD ARCHITECTURE
+保険向け独自AI構築の構成
 
-Project A: Claims-Triage Assistant (Rapid Prompt + Verified RAG)
-  1. Model selection: vet Gemini 3.7 Flash in Model Garden under org policy.
-  2. Prototyping: refine system instructions and side-by-side variants in Agent Studio.
-  3. Grounding: ingest policy manuals with Document layout parser into RAG Engine
-     (Top-K Similarity = 20) and verify claims with Check grounding API.
+Project A: 保険請求の振り分け支援（迅速なプロンプト + 検証済みRAG）
+  1. モデル選定: 組織ポリシーの下でModel GardenのGemini 3.7 Flashを審査する。
+  2. 試作: Agent Studioでシステム指示と複数案を並べて改善する。
+  3. 根拠付け: 文書レイアウトパーサーで規則の手引きをRAG Engineへ取り込み、
+     Top-K Similarity = 20に設定してCheck grounding APIで回答根拠を検証する。
 
-Project B: Multi-Agent Underwriting System (Custom Code + Managed Scale)
-  1. Orchestration: write specialized research, DB lookup, and summary agents in ADK (Python).
-  2. Data tools: connect AlloyDB/Cloud SQL and Vector Search; enable A2A interoperability.
-  3. Deployment: scaffold with Agents CLI (Terraform + Cloud Build CI/CD), deploy to
-     Agent Runtime with VPC-SC, IAM, Sessions, Memory Bank, and Cloud Trace telemetry.
+Project B: 複数エージェントによる引受システム（独自コード + 管理された拡張）
+  1. 制御: ADK (Python)で調査、DB照会、要約を担当するエージェントを作成する。
+  2. データ用ツール: AlloyDB/Cloud SQLとVector Searchを接続し、A2A相互運用を有効にする。
+  3. 展開: Agents CLI (Terraform + Cloud Build CI/CD)でひな型を作成し、
+     VPC-SC、IAM、Sessions、Memory Bank、Cloud Trace のテレメトリを備えたAgent Runtimeへ展開する。
 ```
 
 両方のチームは、同じ統制されたプラットフォーム上で作業しながら、それぞれの問題が必要とする正確な抽象度を使います。保険金請求のトリアージには、ビジュアルなプロンプトと厳格な RAG の検証を、引受にはフルのマルチエージェントのソフトウェアエンジニアリングを使います。
 
-## よくある落とし穴
+:::predict アシスタントは正確なリリースノートを作成できます。次は変更申請も登録させたいと考えています。書き込み権限を与える前に何を実証すべきですか。
+申請案を変更申請のスキーマと照合します。対象の変更について承認を求め、呼び出し元の権限を適用し、作成されたチケットを確認します。下書きの品質だけでは書き込みの許可を判断できません。
+:::
 
+```oca-lab
+{
+  "id": "gail-2.4-review",
+  "type": "branch",
+  "title": "変更申請を登録する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "審査者が承認したのはステージング環境の変更です。現在の案は本番環境を指定しています。エージェントはどう対応しますか。",
+      "choices": [
+        {
+          "label": "以前の承認を再利用する。",
+          "verdict": "avoid",
+          "outcome": "書き込みが承認範囲を超えます。",
+          "explain": "対象環境も承認内容の一部です。"
+        },
+        {
+          "label": "処理を止め、新しい対象について承認を求める。",
+          "verdict": "best",
+          "outcome": "本番環境は変更されません。",
+          "explain": "元の承認はステージング環境に限られていました。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "承認済みの申請を送信後、応答がタイムアウトしました。次に何をしますか。",
+      "choices": [
+        {
+          "label": "申請固有の参照番号で照会する。",
+          "verdict": "best",
+          "outcome": "作成済みのチケットを検出できます。",
+          "explain": "タイムアウトだけでは書き込みの成否が分かりません。"
+        },
+        {
+          "label": "新しい参照番号ですぐに再送する。",
+          "verdict": "avoid",
+          "outcome": "同じ変更に二件のチケットが作られるおそれがあります。",
+          "explain": "参照番号を変えると重複を検出しにくくなります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **厳格な事実確認が必要なときに、生のモデルプロンプトを使うこと。** 影響の大きい保険金請求や、ポリシーに関する回答では、**RAG Engine** または **Agent Search** を **Check grounding API** と組み合わせ、ユーザーが見る前に、記述が取得されたチャンクに照らして確認されるようにしてください。
 - **生の VM の上で、エージェントのインフラストラクチャを一から作り直すこと。** **Agent Runtime** は、スケーリング、コンテナのビルド、**VPC-SC**、**IAM**、セッション、メモリバンクを初めから扱うため、エンジニアはエージェントのロジックに集中できます。
 - **ADK によってチームが 1 つのプログラミング言語やフレームワークに縛られると考えること。** ADK は Python、TypeScript、Go、Java をサポートし、**Agent Runtime** は LangChain、LangGraph、AG2、LlamaIndex のマネージドの SDK テンプレートと、CrewAI や独自のフレームワーク向けのカスタムコンテナも提供します。
 - **プロンプトのテストを省く。** Agent Studio で入力とグラウンディングの情報源をそろえて回答を比較します。ワークフローを組む前に、安全フィルタが正当な保険金請求を遮断しないか確認します。
 - **本番のライフサイクルのツールを見落とすこと。** エージェントのデプロイは最初のステップにすぎません。**Agents CLI** を Terraform、Cloud Build、Cloud Trace、Agent Platform のオブザーバビリティのトレースと組み合わせて使い、本番のエージェントをテスト可能で監査可能な状態に保ちましょう。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Agent Platform** の各構築ツールの明確な役割を知る。**Model Garden**（モデルの発見、スキャン、組織ポリシー）、**Agent Studio**（モデルの比較、プロンプトの改良、グラウンディングの切り替え）、**Agent Search**（マネージドの RAG 検索）、**RAG Engine**（コーパスと Top-K Similarity を備えたマネージドのコンテキストフレームワーク）、**ADK**（多言語のオープンソースのマルチエージェントフレームワーク）、**Agent Runtime**（マネージドのコンテナ化された実行）。
 - RAG のコンポーネント API を自由に組み合わせる仕組みを理解する。**Grounding generation API**、**Document layout parser**、**Vector Search**、**Check grounding API**。
 - **Agent Runtime** のフレームワークのサポートレベル（ADK の **フルインテグレーション**、LangChain/LangGraph/AG2/LlamaIndex の **SDK 統合**、CrewAI/カスタムの **カスタムテンプレート**）、**A2A** の相互運用性、**Agents CLI** による本番の自動化（Terraform、Cloud Build、Cloud Trace）を認識する。
 - ビジネス要件をビルドの選択に結び付ける。より速いローコードのグラウンディングには **Agent Studio** と **Agent Search** または **RAG Engine** を、カスタムのマルチエージェントのワークフローには **ADK** と **Agent Runtime** を選ぶ。
+:::
 
 ## まとめ
 

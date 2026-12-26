@@ -1,14 +1,78 @@
 ---
 id: gail-l-2.5
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.5
 lang: es
-title: "Herramientas de agentes: conexión de agentes con herramientas, API y memoria"
-summary: "Cómo los agentes de IA usan la llamada a funciones, las muestras de Agent Garden, Memory Bank, las API prediseñadas de Google Cloud y la diferencia entre Agent Studio y Google AI Studio."
+title: 'Herramientas de agentes: conexión de agentes con herramientas, API y memoria'
+summary: Cómo los agentes de IA usan la llamada a funciones, las muestras de Agent Garden, Memory Bank, las API prediseñadas de Google Cloud y
+  la diferencia entre Agent Studio y Google AI Studio.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents
+  title: Agents overview
+  checked: 2026-12-13
+  expect:
+  - Agent Studio
+  - Agent Gateway
+  - Agent Registry
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
+  title: Introduction to function calling
+  checked: 2026-12-13
+  expect:
+  - Fetching data
+  - Taking action
+  - OpenAPI schema format
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden
+  title: Agent Garden
+  checked: 2026-12-13
+  expect:
+  - Ready-to-use samples
+  - private data stores
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
+  title: Agent Platform Memory Bank
+  checked: 2026-12-13
+  expect:
+  - long-term memories
+  - Memory poisoning
+- url: https://docs.cloud.google.com/document-ai/docs/overview
+  title: Document AI overview
+  checked: 2026-12-13
+  expect:
+  - unstructured data from documents
+  - Form Parser
+- url: https://docs.cloud.google.com/speech-to-text/docs
+  title: Cloud Speech-to-Text documentation
+  checked: 2026-12-13
+  expect:
+  - Google speech recognition
+  - text transcription
+- url: https://docs.cloud.google.com/natural-language/docs
+  title: Cloud Natural Language documentation
+  checked: 2026-12-13
+  expect:
+  - sentiment analysis
+  - entity analysis
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai
+  title: Migrate from Google AI Studio to Gemini Enterprise Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Google AI Studio
+  - Provisioned Throughput
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una compañía de seguros revisa su presupuesto trimestral de IA tras dos prototipos de reclamaciones paralelos. Un equipo usó Google AI Studio con una clave de API personal y pidió al modelo que adivinara de memoria los límites de las pólizas. El segundo equipo construyó un agente en Gemini Enterprise Agent Platform que lee fotos de accidentes subidas, transcribe las llamadas grabadas de los ajustadores, analiza presupuestos de reparación en PDF, consulta una base de datos de reclamaciones y recuerda las preferencias de contacto de cada asegurado en visitas posteriores. Los responsables de seguridad preguntan cómo el segundo equipo evitó que el agente realizara pagos no autorizados, y los responsables financieros preguntan por qué la empresa debería migrar los prototipos de Google AI Studio a Agent Studio en Gemini Enterprise Agent Platform antes de lanzarlos a los clientes.
+:::
 
 ## Lo que necesita saber
 
@@ -73,40 +137,44 @@ Al pasar de Google AI Studio a Agent Studio, los equipos habilitan las API de Go
 El equipo de reclamaciones asigna cada solicitud entrante del cliente a una canalización de herramientas gobernada en Gemini Enterprise Agent Platform antes de que se ejecute cualquier escritura en la base de datos:
 
 ```text
-1. Intake (Cloud Storage + Cloud Speech-to-Text + Document AI)
-   * Policyholder uploads repair invoice PDF and recorded call audio to Cloud Storage.
-   * Agent calls Document AI Form Parser -> extracts line items, vendor, and total.
-   * Agent calls Cloud Speech-to-Text -> transcribes audio call to text.
-   * Agent calls Cloud Natural Language API -> scores sentiment and detects entities.
+1. Ingreso (Cloud Storage + Cloud Speech-to-Text + Document AI)
+   * El titular de la póliza carga a Cloud Storage el PDF de la factura de reparación y el audio de una llamada grabada.
+   * El agente llama a Document AI Form Parser -> extrae partidas, proveedor y total.
+   * El agente llama a Cloud Speech-to-Text -> transcribe la llamada de audio a texto.
+   * El agente llama a Cloud Natural Language API -> puntúa el sentimiento y detecta entidades.
 
-2. Context and Memory (Memory Bank + BigQuery via Function Calling)
-   * Agent calls Memory Bank RetrieveMemories (scoped to policyholder user ID).
-   * Model selects get_policy_coverage(policy_id="POL-4419") using OpenAPI schema.
-   * Agent Gateway verifies SPIFFE Agent Identity and Model Armor policy.
-   * Runtime queries BigQuery claims table and returns coverage limits in functionResponse.
+2. Contexto y memoria (Memory Bank + BigQuery mediante Function Calling)
+   * El agente llama a Memory Bank RetrieveMemories (limitado al ID de usuario del titular).
+   * El modelo selecciona get_policy_coverage(policy_id="POL-4419") mediante el esquema OpenAPI.
+   * Agent Gateway verifica SPIFFE Agent Identity y la política Model Armor.
+   * Runtime consulta la tabla de reclamaciones de BigQuery y devuelve límites de cobertura en functionResponse.
 
-3. Governed Action (Human Confirmation + Memory Update)
-   * Proposed action updates claim status in database -> requires user or adjuster confirmation.
-   * After approval, Memory Bank GenerateMemories records preferred contact channel for future sessions.
+3. Acción gobernada (confirmación humana + actualización de memoria)
+   * La acción propuesta actualiza el estado de la reclamación en la base de datos -> requiere confirmación del usuario o ajustador.
+   * Tras la aprobación, Memory Bank GenerateMemories registra el canal de contacto preferido para futuras sesiones.
 ```
 
 Este flujo mantiene los archivos sensibles de los clientes dentro de un perímetro gobernado de Google Cloud, dirige cada llamada externa a través de Agent Gateway y separa las consultas de solo lectura de las acciones que modifican el estado.
 
-## Errores comunes
+:::predict Un cliente que vuelve recuerda una reclamación del mes pasado. Las notas del agente indican que estaba abierta, pero la API de reclamaciones informa que está cerrada. ¿Qué información corresponde incluir en la respuesta?
+Después de confirmar el acceso y la identidad de la reclamación, use el registro actual del sistema. Trate la memoria como contexto de la conversación. Escale los registros contradictorios si el servicio no puede establecer qué reclamación recuperó.
+:::
 
+:::warning Errores comunes
 - **Dar a un agente demasiadas herramientas activas a la vez.** Suministrar demasiadas funciones solapadas puede aumentar el riesgo de seleccionar una herramienta incorrecta o poco adecuada. Mantenga activas solo las herramientas pertinentes y tome como orientación un máximo sugerido de alrededor de 10 a 20; no es un mínimo ni un límite estricto. Si el catálogo es más amplio, seleccione las herramientas dinámicamente según el contexto de la conversación.
 - **Ejecutar escrituras de alto impacto sin validación.** Permitir que la llamada a funciones actualice una base de datos o envíe un pedido sin confirmación del usuario implica errores costosos cuando los argumentos del modelo son incorrectos.
 - **Escribir descripciones vagas de funciones y parámetros.** Los modelos se basan en los nombres del esquema, en las descripciones y en tipos de parámetro sólidos (como enumeraciones y enteros) para elegir la herramienta correcta y proporcionar entradas válidas.
 - **Dejar las aplicaciones de producción en el nivel gratuito de Google AI Studio.** Ejecutar cargas reguladas o de cara al cliente con claves de API personales renuncia a los SLA, al cumplimiento de HIPAA y SOC2, a los controles de VPC y a los compromisos empresariales de privacidad de datos.
 - **Omitir los controles de gobernanza de Memory Bank.** Persistir hechos entre sesiones sin aislamiento regional, límites de TTL ni comprobaciones con Model Armor expone las sesiones futuras al envenenamiento de memoria y a incumplimientos normativos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sepa que la llamada a funciones conecta los modelos con sistemas externos para obtener datos y ejecutar acciones, mientras que Agent Registry y Agent Gateway gobiernan los servidores MCP y el tráfico de herramientas.
 - Reconozca Agent Garden como fuente de muestras de agentes prediseñadas (con RAG, cajas de herramientas de bases de datos y opciones de despliegue empresarial mediante Application Design Center).
 - Distinga Agent Platform Sessions (historial de eventos de una sola conversación) de Agent Platform Memory Bank (personalización de largo plazo entre sesiones).
 - Relacione las API prediseñadas de Google Cloud con las tareas de los agentes: Cloud Speech-to-Text para la transcripción de audio, Document AI para convertir documentos no estructurados en datos estructurados y Cloud Natural Language API para el análisis de sentimiento y de entidades.
 - Identifique cuándo migrar de Google AI Studio a Agent Studio en Gemini Enterprise Agent Platform: SLA empresariales, IAM, cumplimiento (HIPAA, SOC2), amplitud de Model Garden, Provisioned Throughput y MLOps completo.
+:::
 
 ## Resumen
 

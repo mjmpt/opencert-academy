@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a quarterly cloud steering committee meeting, a global insurer wants to move its generative AI work out of isolated experiments and into a shared company standard. Three groups have competing demands. The information security lead worries that product teams are downloading unvetted open weights from public repositories and bypassing review. The finance and infrastructure director wants predictable scaling for large training and serving jobs without locking the company into one model vendor. Meanwhile, operations analysts ask why every small workflow request has to wait months for a Python engineering sprint. As the cloud strategy lead, you need to explain how Google Cloud addresses enterprise readiness, model openness, specialized AI infrastructure, and broader team access on a single platform.
+:::
 
 ## What you need to know
 
@@ -108,20 +108,70 @@ INSURER AI PLATFORM STANDARD (QUARTERLY ROLLOUT)
 
 By pairing a Model Garden organization policy with Agent Gateway and hardware-matched compute, the security team keeps strict control over model provenance while product and operations teams ship workflows in days rather than waiting for custom infrastructure code.
 
-## Common pitfalls
+:::predict The insurer can switch models in its prototype. The second provider has yet to document where claim records will be processed. Is portability enough to approve the move?
+Keep claim records out of the trial until the processing location and access controls meet the insurer's requirements. Use synthetic records to test portability while the governance review proceeds.
+:::
 
+```oca-lab
+{
+  "id": "gail-2.1-review",
+  "type": "branch",
+  "title": "Assess a provider change",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The alternative passes functional tests on synthetic claims. What evidence is still needed?",
+      "choices": [
+        {
+          "label": "Review processing locations and access responsibilities.",
+          "verdict": "best",
+          "outcome": "The reviewer can compare controls with policy.",
+          "explain": "Functional tests do not establish where records are handled.",
+          "next": "second"
+        },
+        {
+          "label": "Count the supported models.",
+          "verdict": "avoid",
+          "outcome": "The residency question remains open.",
+          "explain": "Catalog size describes choice, not processing location."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Policy permits one region. The proposed fallback uses another region. What must the owner demonstrate?",
+      "choices": [
+        {
+          "label": "Record only the normal endpoint.",
+          "verdict": "avoid",
+          "outcome": "The fallback remains unverified.",
+          "explain": "A primary location does not describe recovery behavior."
+        },
+        {
+          "label": "Test that failover stays within the approved boundary or safely stops.",
+          "verdict": "best",
+          "outcome": "The test covers the failure path.",
+          "explain": "The boundary applies during an outage too."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming open approach means zero controls.** Offering Google, partner, and open models does not force an organization to allow every unvetted checkpoint. Use Model Garden organization policies and checkpoint scan indicators to restrict deployments to approved models.
 - **Putting every workload on Cloud TPUs.** TPUs excel at dense matrix operations and fixed tensor shapes, but workloads with frequent branching, dynamic shapes, or custom training-loop operations perform poorly on TPUs and fit GPUs or CPUs better.
 - **Relying on built-in safety filters without testing.** Default filters and safety attribute scoring help reduce harmful outputs, yet teams still need use-case safety testing, human supervision on high-impact decisions, and output sanitization if rendering Markdown or HTML in a browser.
 - **Forcing every business team to write custom code.** Requiring Python pipelines for routine document extraction or internal Q&A creates a bottleneck. Prebuilt APIs like Document AI, Agent Search, and Agent Studio's low-code canvas let non-specialist teams move faster.
 - **Ignoring security scanning warnings on third-party models.** While Model Garden blocks unsafe HuggingFace models, models marked suspicious or capable of remote code execution can still be deployed and require a thorough security review first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how **Gemini Enterprise Agent Platform** supports enterprise readiness through **IAM**, **Agent Gateway**, semantic governance, content security, **Model Garden organization policies**, container and checkpoint security scanning, and **Responsible AI** safety filters.
 - Understand Google Cloud's open approach in **Model Garden**: Google models (**Gemini**, **Veo**, **Lyria**), curated **Partner models** (**Claude**, **Grok**, **Mistral**), and **Open models** (**Llama**, **DeepSeek**, **Mistral**, **Qwen**), deployed through a consistent pattern.
 - Know the role of **AI Hypercomputer** and **Cloud TPU** (custom ASICs with HBM, XLA compiler, 128x128 MXU, and slices), and when a workload fits CPUs, GPUs, or TPUs.
 - Connect low-code and no-code tools (**Agent Studio**, **Agent Search**, **Agent Garden**, **Gemini Enterprise**, pretrained AI APIs) to broader organizational AI access.
+:::
 
 ## Summary
 

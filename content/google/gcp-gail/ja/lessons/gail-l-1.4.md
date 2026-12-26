@@ -1,14 +1,72 @@
 ---
 id: gail-l-1.4
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.4
 lang: ja
-title: "Google の基盤モデル：Gemini、Gemma、Veo、マルチモーダルのユースケース"
-summary: "Gemini Enterprise Agent Platform 上で Google の Gemini、Gemma、Veo、Lyria、Embedding の各モデルファミリーから選ぶ方法と、効果的なマルチモーダルプロンプトの設計を解説します。"
+title: Google の基盤モデル：Gemini、Gemma、Veo、マルチモーダルのユースケース
+summary: Gemini Enterprise Agent Platform 上で Google の Gemini、Gemma、Veo、Lyria、Embedding の各モデルファミリーから選ぶ方法と、効果的なマルチモーダルプロンプトの設計を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
+  title: Google models
+  checked: 2026-12-13
+  expect:
+  - deep work in complex
+  - long-horizon coding and autonomous
+  - Generates full-length music tracks
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma
+  title: Use Gemma open models
+  checked: 2026-12-13
+  expect:
+  - available in several sizes
+  - Mobile devices and laptops
+  - trained with human language
+- url: https://gemma.ai/
+  title: Gemma Documentation
+  checked: 2026-12-13
+  expect:
+  - Our most capable open models
+  - Quantization-Aware Training
+  - Tool calling
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/overview
+  title: Generate videos with Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Text to video
+  - First and last frames
+  - reproducible video outputs
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
+  title: Design multimodal prompts
+  checked: 2026-12-13
+  expect:
+  - Clear and detailed prompts
+  - Specify the output format
+  - degree of randomness
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - custom values for token sampling parameters
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+  title: Model versions and lifecycle
+  checked: 2026-12-13
+  expect:
+  - gemini-live-2.5-flash-native-audio
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 消費財とメディアを手がける企業は、4 つの異なるチームにわたって基盤モデルのポートフォリオを標準化したいと考えています。法務グループは、膨大なベンダー契約に対する深い推論を必要としています。デジタルマーケティングチームは、一貫したキャラクターを持つ商品画像と、ブランドの参照写真から生成される短い 1080p または 4K のキャンペーン動画を必要としています。カスタマーサービスグループは、高速で低コストのチャットボットと、自然な音声合成による音声サポートを求めています。最後に、現場エンジニアリング部門は、通信が途絶えた倉庫で頑丈なノートパソコン上でローカルに動作する、コンパクトなオープンモデルを必要としています。経営陣は、各ユースケースを適切な Google のモデルファミリーに対応付け、マルチモーダルプロンプトの実践的なガイドラインを定めなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -57,40 +115,44 @@ Gemma モデルは、事前トレーニング済み（ベース版。チュー�
 消費財とメディアの企業は、4 つのチームそれぞれを対応するモデルファミリーに割り当て、ビジュアルカタログのレビュー用にマルチモーダルプロンプトの改良をテストします。
 
 ```text
-Portfolio Assignment and Multimodal Prompt Refinement
+用途別のモデル割り当てとマルチモーダルプロンプトの改善
 
-1. Team-to-Model Mapping
-   * Legal contract review       -> Gemini 4 Hydrogen (1M token context)
-   * Marketing image + video     -> Gemini 3 Pro Image (up to 14 refs) + Veo 3.1 / Omni 1.2 Flash
-   * Customer chat + voice agent -> Gemini 3.1 Flash-Lite + Gemini 3.8 Live / Flash TTS
-   * Field engineer laptop tool  -> Gemma 4 E4B (instruction-tuned, local via Ollama/llama.cpp)
+1. チーム別のモデル選択
+   * 法務の契約審査 -> Gemini 4 Hydrogen（1M トークンのコンテキスト）
+   * マーケティング用の画像と動画 -> Gemini 3 Pro Image（参照画像は最大 14 枚）と Veo 3.1 / Omni 1.2 Flash
+   * 顧客向けチャットと音声エージェント -> Gemini 3.1 Flash-Lite と Gemini 3.8 Live / Flash TTS
+   * 現場技術者のノート PC 用ツール -> Gemma 4 E4B（指示調整済み、Ollama/llama.cpp でローカル実行）
 
-2. Multimodal Prompt Troubleshooting (packaging inspection photo)
-   Initial prompt  : "Describe this product label."
-   Problem         : Returns a generic paragraph instead of structured fields.
-   Refined prompt  : "Parse the product name, net weight, and allergen list from this image
-                      into JSON format. Think step by step if any text is partially obscured."
-   Sampling config : Use only controls supported by the selected model; validate required JSON fields in the application.
-   Storage check   : Grant roles/storage.objectViewer to Agent Platform Service Agent for gs:// URIs.
+2. マルチモーダルプロンプトの問題解決（包装検査の写真）
+   最初の指示: 「この商品ラベルについて説明してください。」
+   問題: 項目別の構造化データを求めているのに、一般的な説明文が返る。
+   改善後の指示: 「この画像から商品名、正味重量、アレルゲン一覧を読み取り、
+                      JSON 形式で出力してください。文字の一部が隠れている場合は段階を追って検討してください。」
+   サンプリング設定: 選んだモデルが対応する設定だけを使い、アプリケーションで JSON の必須項目を検証。
+   ストレージ確認: gs:// URI を利用するため、Agent Platform Service Agent に roles/storage.objectViewer を付与。
 ```
 
 各ワークロードを正確なモダリティとホスティングの階層に合わせることで、同社は大量のチャットに重いフロンティアモデルを使うことを避け、同時に、現場エンジニアには Gemma 4 E4B によるオフラインの機能を提供しています。
 
-## よくある落とし穴
+:::predict 広告用に、提供された写真の説明と、承認済みの絵コンテに基づく新しい動画が必要です。画像理解の試験だけで両方を評価できますか。
+写真の説明は目に見える細部と照合します。生成動画は動き、一貫性、絵コンテとの一致を別に評価します。画像を理解できても動画を生成できるとは限りません。
+:::
 
+:::warning よくある落とし穴
 - **単純で大量のチャットに、主力の推論モデルを使うこと。** Gemini 4 Argon のようなフロンティアモデルは、複雑な法務や財務の推論に優れていますが、Flash-Lite のモデルは、大量のトラフィックを高速かつ手頃な価格に保ちます。
 - **チューニングせずに事前トレーニング済みの Gemma をデプロイすること。** 事前トレーニング済みのベースの Gemma のバリアントは、チャットの指示に対して訓練されていません。命令チューニング済みのバリアントをそのまま使うか、先に事前トレーニング済みのベースをファインチューニングしましょう。
 - **曖昧なマルチモーダルプロンプトを書くこと。** 画像を単に説明するようモデルに求めると、散文が返ってきます。必要なフィールド、JSON または Markdown の形式、段階的な推論を明示的に指定しましょう。
 - **すべてのモデルがサンプリング設定に対応すると考えること。** temperature、top-P、top-K を設定する前にモデル別のドキュメントを確認してください。Google はカスタムサンプリング値を無視するモデルについて説明しています。
 - **メディアファイルの Cloud Storage の IAM 権限を忘れること。** Agent Platform Service Agent（および Interactions API の呼び出し元）が `roles/storage.objectViewer` を持っていない限り、マルチモーダルの `gs://` リクエストは HTTP 403 で失敗します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Agent Platform 上の Gemini の階層を理解する。フロンティアや Pro のモデル（Argon は最大 100 万トークンの出力に対応し、Hydrogen は 100 万トークンの入力コンテキストを持つ）、Flash の主力モデルと Flash-Lite のコスト効率の高いモデル、ライブや TTS の音声モデル、Gemini の画像モデル。
 - Gemma を、Agent Platform、GKE、またはローカルのエッジデバイス全体で動作する、Google の軽量なオープンウェイトモデルのファミリーとして理解する。CodeGemma、PaliGemma、ShieldGemma 2、MedGemma などの特化したバリアントを含む。
 - 動画の生成、編集、アップスケーリングには Veo 3.1 と Gemini Omni 1.2 Flash を、音楽の生成には Lyria を、セマンティック検索には Embeddings を、それぞれ認識する（再現性のための `generation_config.seed` を含む）。
 - マルチモーダルプロンプト設計のベストプラクティスを適用する。具体的な指示、少数ショットの例、タスクの分解、出力形式のルール、モデルが対応するサンプリング設定。
 - モダリティ、レイテンシー、コスト、コンテキストの長さ、オープンウェイトとマネージド API の要件に基づいて、ビジネスシナリオをモデルファミリーに対応付ける。
+:::
 
 ## まとめ
 

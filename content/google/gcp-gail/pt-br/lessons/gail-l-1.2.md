@@ -1,14 +1,63 @@
 ---
 id: gail-l-1.2
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.2
 lang: pt-br
-title: "Dados para IA generativa: qualidade, tipos, embeddings e recuperação"
-summary: "Como a qualidade dos dados, formatos estruturados e não estruturados, conjuntos rotulados e não rotulados e embeddings vetoriais afetam a precisão e o custo de IA generativa no Google Cloud."
+title: 'Dados para IA generativa: qualidade, tipos, embeddings e recuperação'
+summary: Como a qualidade dos dados, formatos estruturados e não estruturados, conjuntos rotulados e não rotulados e embeddings vetoriais afetam
+  a precisão e o custo de IA generativa no Google Cloud.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings
+  title: Embeddings APIs overview
+  checked: 2026-12-13
+  expect:
+  - capture the meaning
+  - Semantic search
+  - Outlier Detection
+  - text and multimodal embedding models
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview
+  title: Vector Search
+  checked: 2026-12-13
+  expect:
+  - Dense embeddings
+  - Sparse embeddings
+  - Hybrid search
+  - Dataset size and restricts
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning
+  title: About supervised fine-tuning for Gemini models
+  checked: 2026-12-13
+  expect:
+  - Extractive question answering
+  - 1GB for JSONL
+  - us and eu multi-region endpoints
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag
+  title: Use Agent Platform Feature Store in RAG Engine
+  checked: 2026-12-13
+  expect:
+  - approximate nearest neighbors
+  - BigQuery table or view
+  - CreateRagCorpus API
+- url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  title: Google Cloud pricing for Gemini Enterprise Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Vector Search
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma varejista de roupas apresenta à liderança seu primeiro projeto-piloto de IA generativa após três semanas de testes, mas os resultados decepcionam. Clientes que pesquisam por "vestido preto de verão" não encontram peças sem mangas porque os títulos só mostram códigos internos de marca. Em outro teste, o ajuste fino para classificar o catálogo produz rótulos inconsistentes, pois as equipes de merchandising formataram as planilhas de maneiras diferentes em cada região. A equipe de segurança também questiona o uso de chaves de criptografia gerenciadas pelo cliente e a residência de dados no ajuste e na recuperação. Antes de ampliar os gastos, a liderança precisa entender como qualidade, tipos de dados, rótulos e embeddings determinam os resultados da IA generativa.
+:::
 
 ## O que você precisa saber
 
@@ -63,41 +112,45 @@ Para RAG corporativo em grande escala, equipes podem usar Agent Platform Feature
 Para corrigir o projeto-piloto, a responsável pelos dados separa o problema de recuperação do problema de ajuste e padroniza os formatos antes de repetir as avaliações.
 
 ```text
-Retail Data Remediation Plan (Agent Platform)
+Plano de correção de dados de varejo (Agent Platform)
 
-1. Fix "Black summer dress" search (Unstructured + Unlabeled data)
-   * Generate text embeddings for descriptions/reviews and image embeddings for photos.
-   * Store chunk text, metadata, and FLOAT64 embeddings in BigQuery -> FeatureOnlineStore.
-   * Enable Hybrid search (dense + sparse embeddings) + restricts (in_stock = true, price).
-   * Connect FeatureView to RAG Engine via CreateRagCorpus API for grounded chat.
+1. Corrigir a busca por "vestido preto de verão" (dados não estruturados e sem rótulo)
+   * Gere embeddings de texto para descrições e avaliações e embeddings de imagem para fotos.
+   * Armazene texto de chunks, metadados e embeddings FLOAT64 no BigQuery -> FeatureOnlineStore.
+   * Habilite busca híbrida (embeddings densos + esparsos) + restrições (in_stock = true, price).
+   * Conecte FeatureView ao RAG Engine pela API CreateRagCorpus para chat fundamentado.
 
-2. Fix regional classification errors (Structured + Labeled data)
-   * Standardize category labels across regions into one schema (up to 1GB JSONL).
-   * Verify <= 131,072 tokens per example and reserve a validation split (max 5,000 rows).
-   * Run supervised fine-tuning on us or eu multi-region endpoint with thinking set low.
+2. Corrigir erros de classificação regional (dados estruturados e rotulados)
+   * Padronize os rótulos de categoria entre regiões em um único esquema (até 1GB JSONL).
+   * Verifique <= 131,072 tokens por exemplo e reserve uma divisão de validação (máximo de 5,000 linhas).
+   * Execute supervised fine-tuning em um endpoint multirregional us ou eu com thinking definido como baixo.
 
-3. Governance check
-   * Keep tuned artifacts in us or eu multi-region (avoid global if CMEK/DRZ required).
-   * Enable VPC-SC and CMEK on RAG Engine; exclude sensitive PII from training JSONL.
+3. Verificação de governança
+   * Mantenha artefatos ajustados na multirregião us ou eu (evite global se forem necessários CMEK/DRZ).
+   * Habilite VPC-SC e CMEK no RAG Engine; exclua PII sensível do JSONL de treinamento.
 ```
 
 A combinação de embeddings multimodais, busca híbrida e JSONL rotulado limpo melhora a relevância das pesquisas em linguagem natural e reduz erros de classificação.
 
-## Erros comuns
+:::predict Uma busca por uma jaqueta azul retorna um item descontinuado quase idêntico. A descrição antiga está correta, e os dois itens têm embeddings semelhantes. Onde o varejista deve intervir?
+Filtre os candidatos pela disponibilidade atual e pelos identificadores dos produtos antes de redigir a resposta. Teste com itens parecidos que tenham estados de estoque diferentes. Similaridade semântica mede relevância e não certifica que um item está à venda.
+:::
 
+:::warning Erros comuns
 - **Fazer fine-tuning quando a lacuna está na recuperação.** Exemplos de treinamento não indexam catálogos que mudam. Use embeddings, Vector Search e RAG Engine para inventário dinâmico.
 - **Indexar campos curtos sem contexto.** Embeddings de títulos isolados confundem itens diferentes. Inclua descrições, resumos e atributos.
 - **Sobrecarregar o Vector Search com filtros.** Muitos restricts aumentam memória e shards, elevando o custo de hospedagem.
 - **Ignorar limites regionais de criptografia.** Supervised fine-tuning no endpoint global não oferece CMEK ou DRZ. Adaptadores ajustados globalmente ficam armazenados nos EUA.
 - **Deixar a geração controlada ativa em modelos ajustados.** Aplicar restrições de geração controlada na inferência de um modelo Gemini ajustado por supervised fine-tuning causa desalinhamento dos dados e reduz a qualidade.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Saiba quais são as seis dimensões de qualidade e disponibilidade: completude, consistência, relevância, disponibilidade, custo e formato. Entenda seus efeitos em RAG e ajuste.
 - Diferencie dados estruturados, como tabelas BigQuery e JSONL, de dados não estruturados, como documentos, avaliações, imagens, áudio e vídeo; diferencie também dados rotulados dos não rotulados.
 - Entenda embeddings como vetores numéricos que representam relações semânticas e saiba quando usar embeddings de texto ou multimodais.
 - Compare embeddings densos, que representam semelhança semântica, esparsos, que representam palavras-chave, e busca híbrida no Vector Search. Conheça ScaNN, recall e restricts.
 - Saiba quando usar supervised fine-tuning, para tarefas definidas com JSONL rotulado, e quando usar RAG Engine com Feature Store, para corpora corporativos grandes e mutáveis.
+:::
 
 ## Resumo
 

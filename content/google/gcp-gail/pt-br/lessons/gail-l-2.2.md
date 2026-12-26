@@ -1,14 +1,59 @@
 ---
 id: gail-l-2.2
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.2
 lang: pt-br
-title: "IA generativa no trabalho diário: Gemini Enterprise, Gemini Notebook for business e Workspace"
-summary: "Como Gemini para consumidores, edições Gemini Enterprise, Agent Gallery, Gemini Notebook for business e Gemini para Workspace e Cloud atendem públicos diferentes."
+title: 'IA generativa no trabalho diário: Gemini Enterprise, Gemini Notebook for business e Workspace'
+summary: Como Gemini para consumidores, edições Gemini Enterprise, Agent Gallery, Gemini Notebook for business e Gemini para Workspace e Cloud
+  atendem públicos diferentes.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini/enterprise/docs
+  title: What is Gemini Enterprise?
+  checked: 2026-12-06
+  expect:
+  - multimodal search interface
+  - prebuilt connectors
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/editions
+  title: Compare editions of Gemini Enterprise
+  checked: 2026-12-06
+  expect:
+  - Consumer Gemini
+  - Workforce Identity Federation
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/choose-product
+  title: Gemini Notebook for business, Gemini Enterprise, or both?
+  checked: 2026-12-06
+  expect:
+  - Gemini Notebook for business
+  - Enterprise-wide search
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/agent-gallery
+  title: Browse agents with Agent Gallery
+  checked: 2026-12-06
+  expect:
+  - Agent Gallery
+  - Workflow Builder
+- url: https://docs.cloud.google.com/gemini/docs/overview
+  title: Google Cloud with Gemini overview
+  checked: 2026-12-06
+  expect:
+  - Gemini Cloud Assist
+  - Gemini Code Assist
+  - Gemini in BigQuery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma rede varejista de médio porte concluiu uma pesquisa interna e descobriu que funcionários colam contratos de fornecedores no site gratuito do Gemini para consumidores. Engenheiros pedem ajuda de IA no BigQuery e no editor de código. A equipe de merchandising quer um assistente que pesquise SharePoint, Jira Cloud e ServiceNow sem expor pastas executivas aos gerentes das lojas. A equipe jurídica precisa de um espaço isolado em que as respostas usem somente 30 PDFs de compliance aprovados. Em uma reunião de compras na segunda-feira, a liderança de TI pede um mapa claro das diferenças entre Gemini para consumidores, Gemini Enterprise, Gemini Notebook for business, Gemini for Google Workspace e Gemini for Google Cloud, além de uma recomendação de compra para cada equipe.
+:::
 
 ## O que você precisa saber
 
@@ -62,40 +107,44 @@ O Google também integra IA generativa às ferramentas de produtividade e engenh
 A equipe de compras transforma os resultados da pesquisa em um guia que encaminha cada departamento à ferramenta certa sem expor dados:
 
 ```text
-RETAIL GROUP BUYER ROUTING DECISION SHEET
+FOLHA DE DECISÃO DE ROTEAMENTO DE COMPRADORES DO GRUPO VAREJISTA
 
-1. Block pasting company contracts into consumer gemini.google.com.
-   Reason: Consumer terms lack enterprise ACLs, CMEK, VPC-SC, and non-training guarantees.
+1. Bloqueie a colagem de contratos da empresa em gemini.google.com de consumidor.
+   Motivo: os termos para consumidores não oferecem ACLs empresariais, CMEK, VPC-SC nem garantias de não treinamento.
 
-2. Merchandising & store operations -> Gemini Enterprise (Plus + Frontline)
-   * Merchandising (Plus): connects SharePoint, Jira Cloud, and ServiceNow with ACL enforcement.
-   * Store managers (Frontline, 150+ Standard/Plus base): run admin-provisioned agents only.
+2. Merchandising e operações de loja -> Gemini Enterprise (Plus + Frontline)
+   * Merchandising (Plus): conecta SharePoint, Jira Cloud e ServiceNow com aplicação de ACL.
+   * Gerentes de loja (Frontline, base Standard/Plus de 150+): executam somente agents provisionados pelo administrador.
 
-3. Legal compliance research -> Gemini Notebook for business (included in Plus)
-   * Create a curated notebook with the 30 approved compliance PDFs.
-   * Answers stay confined to those 30 documents; generate FAQs and timelines in one click.
+3. Pesquisa jurídica de conformidade -> Gemini Notebook for business (incluído no Plus)
+   * Crie um notebook selecionado com os 30 PDFs de conformidade aprovados.
+   * As respostas ficam restritas a esses 30 documentos; gere FAQs e cronogramas com um clique.
 
-4. Data & engineering teams -> Gemini for Google Cloud
-   * BigQuery analysts use Gemini in BigQuery for SQL and Python data prep.
-   * Application developers use Gemini Code Assist and Gemini Cloud Assist.
+4. Equipes de dados e engenharia -> Gemini for Google Cloud
+   * Analistas de BigQuery usam Gemini in BigQuery para preparação de dados com SQL e Python.
+   * Desenvolvedores de aplicativos usam Gemini Code Assist e Gemini Cloud Assist.
 ```
 
 Cada público recebe os recursos necessários dentro dos limites empresariais de privacidade, identidade e cobrança.
 
-## Erros comuns
+:::predict Um comprador precisa comparar três propostas aprovadas de fornecedores. Um rascunho bem elaborado inclui um preço de uma concorrência anterior. O que o comprador deve mudar primeiro?
+Limite a comparação às três propostas atuais. Solicite a página de origem de cada preço e depois verifique moeda, quantidade e datas de validade antes de compartilhar a tabela.
+:::
 
+:::warning Erros comuns
 - **Usar Gemini para consumidores com documentos internos.** Contas pessoais não oferecem IAM empresarial, ACLs de origem, CMEK, VPC Service Controls ou proteções de SLA do Google Cloud. As interações também podem ser analisadas conforme os termos de consumidor.
 - **Confundir Gemini Enterprise e Gemini Notebook for business.** Use Gemini Enterprise quando funcionários não sabem em qual sistema está a resposta ou precisam de agentes que executem ações. Use Notebook quando as respostas devem ficar limitadas a fontes selecionadas.
 - **Comprar licenças Frontline sem atender ao requisito.** Gemini Enterprise Frontline exige 150 ou mais usuários Standard ou Plus e impede que usuários carreguem skills personalizadas ou usem agentes Made by Google.
 - **Exigir configuração completa do Cloud para pequenas empresas.** Organizações com 1 a 500 usuários que não queiram administrar projetos e IAM no nível do projeto podem usar **Gemini Enterprise Business**, aplicativo SaaS em `business.gemini.google`.
 - **Tratar Gemini for Google Cloud como pesquisa na intranet.** Gemini Cloud Assist, Gemini Code Assist e Gemini in BigQuery aceleram tarefas técnicas em nuvem. Não substituem a pesquisa empresarial em SaaS nem as galerias de agentes.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Compare **Gemini para consumidores (`gemini.google.com`)** e **Gemini Enterprise** em privacidade, identidade (SSO e ACLs ou `@gmail.com`), segurança (VPC-SC, CMEK e registros de auditoria), grounding e SLAs.
 - Conheça os componentes do **Gemini Enterprise**: data stores, blended search, assistant, actions, skills, Agent Gallery e Workflow Builder, além das edições Business, Standard, Plus, Pay-as-you-go e Frontline.
 - Compare **Gemini Notebook for business**, com fontes selecionadas, respostas limitadas, artefatos rápidos e áudio interativo, à pesquisa ampla e às ações de agentes do **Gemini Enterprise**. Saiba como se complementam.
 - Reconheça **Google Workspace with Gemini** e os produtos **Gemini for Google Cloud**: Gemini Cloud Assist, Gemini Code Assist, Gemini in BigQuery, Gemini in Colab Enterprise, Gemini in Looker e Gemini in Data Studio.
+:::
 
 ## Resumo
 

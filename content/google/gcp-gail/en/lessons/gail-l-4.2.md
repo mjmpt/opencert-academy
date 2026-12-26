@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A financial services firm prepares to launch an internal procurement agent built on Gemini Enterprise Agent Platform. During a pre-launch security gate, the CISO's team rejects the design after finding three exposures: the agent shares one long-lived service account across multiple workloads, passes unscreened user prompts and external tool responses straight to the model, and lacks centralized threat monitoring. Leadership asks the AI architect to rebuild the security posture across the full ML lifecycle using Google's Secure AI Framework and native Google Cloud controls.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,24 @@ Procurement Agent Security Flow
    -> Watches posture drift, over-permissioned bindings, and Agent Anomaly Detection
 ```
 
-## Common pitfalls
+:::predict A procurement assistant only needs to read approved prices. Its service identity can also amend supplier details. Would an instruction to avoid edits satisfy the access review?
+Remove unnecessary write permissions from the identity. Test that price reads succeed and changes are denied in a controlled environment. Record the results against the approved role.
+:::
 
+:::warning Common pitfalls
 - **Sharing one service account across multiple AI agents.** Shared service accounts invite over-permissioning and mask which agent performed an action; use per-agent SPIFFE identities with Agent Identity.
 - **Forgetting IAM cleanup when replacing an agent.** Deleting and redeploying an agent generates a new resource ID and principal, leaving inactive bindings on old policies and breaking access for the replacement until updated.
 - **Hardcoding filtering logic inside individual agents.** Enforcing Model Armor on Agent Gateway harmonizes policies across ingress and egress traffic without duplicating code.
 - **Relying on `INSPECT_ONLY` when data redaction is required.** Model Armor only redacts sensitive payloads in live traffic under `INSPECT_AND_BLOCK` with a de-identify template; `INSPECT_ONLY` redacts logs only.
 - **Treating AI security as a one-time pre-launch review.** SAIF and Security Command Center emphasize continuous monitoring for posture drift, agent anomalies, and new attack techniques.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the purpose and six core elements of Google's Secure AI Framework (SAIF) and how it connects to Responsible AI.
 - Distinguish IAM components (principals, roles, resource hierarchy inheritance, Deny, PAB, PAM) and know why Agent Identity improves on shared service accounts (SPIFFE, 24-hour X.509 certificates, mTLS/DPoP, three-identity delegation, auth manager).
 - Understand how Model Armor on Agent Gateway protects Client-to-Agent ingress and Agent-to-Anywhere egress traffic against prompt injection, jailbreaks, and sensitive data leaks.
 - Identify Security Command Center's role in vulnerability detection, threat mitigation, posture drift monitoring, compliance benchmarks, and Agent Anomaly Detection.
+:::
 
 ## Summary
 

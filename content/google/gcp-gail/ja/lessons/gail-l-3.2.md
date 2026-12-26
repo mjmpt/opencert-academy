@@ -1,14 +1,63 @@
 ---
 id: gail-l-3.2
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.2
 lang: ja
-title: "プロンプトエンジニアリングの基礎: ゼロショット、few-shot、ロール、チェーン、テンプレート"
-summary: "Gemini Enterprise Agent Platform における基本的なプロンプトエンジニアリングの概念を解説します。ゼロショット、ワンショット、few-shot のプロンプト、システム命令によるロールプロンプト、タスクの分解、プロンプトテンプレートを扱います。"
+title: 'プロンプトエンジニアリングの基礎: ゼロショット、few-shot、ロール、チェーン、テンプレート'
+summary: Gemini Enterprise Agent Platform における基本的なプロンプトエンジニアリングの概念を解説します。ゼロショット、ワンショット、few-shot のプロンプト、システム命令によるロールプロンプト、タスクの分解、プロンプトテンプレートを扱います。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design
+  title: Introduction to prompting
+  checked: 2026-12-06
+  expect:
+  - Prompt design
+  - prompt engineering
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies
+  title: Overview of prompting strategies
+  checked: 2026-12-06
+  expect:
+  - content and structure
+  - Prompt health checklist
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples
+  title: Include few-shot examples
+  checked: 2026-12-06
+  expect:
+  - zero-shot prompts
+  - few-shot prompts
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions
+  title: Use system instructions
+  checked: 2026-12-06
+  expect:
+  - System instructions
+  - persona or role
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts
+  title: Break down complex tasks into simpler prompts
+  checked: 2026-12-06
+  expect:
+  - Chain prompts
+  - Aggregate responses
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-templates
+  title: Use prompt templates
+  checked: 2026-12-06
+  expect:
+  - replaceable variables
+  - prompt formats
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある通信会社のカスタマーオペレーションチームは、週次のアンケートの書き起こしを読み取り、苦情を抽出し、請求とネットワーク障害のどちらに関するものかで分類し、スペイン語の回答を翻訳し、経営層向けのアクションプランを作成するための、単一の巨大なプロンプトを作りました。しかし、結果は安定しませんでした。実行のたびに JSON のキー名が変わり、要約のトーンがずれ、追加の指示を加えるとモデルがカテゴリを落とすことさえありました。オペレーションレビューで、チームリーダーは、アナリストが安定して変更を試せるように、Gemini Enterprise Agent Platform でサポートされる構造化されたプロンプトエンジニアリングの手法を使ってワークフローを作り直す必要があると判断しました。
+:::
 
 ## 押さえておくべきこと
 
@@ -67,42 +116,92 @@ few-shot のプロンプトを書くときは、モデルが意図しないパ�
 通信会社のオペレーションチームは、単一の巨大なプロンプトを、システム命令、テンプレート化された抽出プロンプト、3 ステップの逐次チェーンに置き換えます。
 
 ```text
-System Instruction (applies to every step):
-"You are a telecom customer operations analyst. Respond accurately in JSON using lowercase keys."
+System Instruction（すべての手順に適用）:
+"あなたは通信会社の顧客対応業務アナリストです。小文字のキーを使ったJSONで正確に回答してください。"
 
-Step 1: Prompt Template (Extract issues and sentiment)
-"Extract main issues and sentiment from {feedback_batch}. Focus on service disruptions,
-billing issues, and support interactions. Return a semicolon-separated list."
+手順1: プロンプトテンプレート（問題と感情を抽出）
+"{feedback_batch}から主な問題と感情を抽出してください。サービス中断、
+請求の問題、サポート対応に注目してください。セミコロン区切りの一覧を返してください。"
 
-Step 2: Few-Shot Classification (input = Step 1 output)
-"Classify each extracted issue into: service_reliability, pricing_concerns, support_quality.
+手順2: Few-Shot分類（入力 = 手順1の出力）
+"抽出した各問題をservice_reliability、pricing_concerns、support_qualityのいずれかに分類してください。
 <EXAMPLE>
-INPUT: Dropped calls during evening commute; negative
+INPUT: 夕方の通勤中に通話が切れる; negative
 OUTPUT: {"issue": "Dropped calls during evening commute", "category": "service_reliability"}
 </EXAMPLE>
 Input: {step_1_output}"
 
-Step 3: Generate Recommendations (input = Step 2 JSON)
-"For each category in {step_2_json}, write one specific operational action item."
+手順3: 推奨事項の生成（入力 = 手順2のJSON）
+"{step_2_json}内の各カテゴリについて、具体的な運用上の対応を一つ書いてください。"
 ```
 
 各ステップは、個別に確認、デバッグ、テストできる程度に小さくなっています。また、テンプレートの変数によって、アナリストはコアの指示を編集せずに、毎週の地域ごとのフィードバックのまとまりを入れ替えられます。
 
-## よくある落とし穴
+:::predict プロンプトで口座番号の抽出、苦情の分類、返信の作成を行います。分類が正しくても別の口座に関する返信が作られます。どこで確認しますか。
+返信を作る前に、抽出した番号を処理が許可された案件と照合します。不一致なら停止します。分類が正しくても識別子の誤りを見逃さないよう、抽出と分類を別々にテストします。
+:::
 
+```oca-lab
+{
+  "id": "gail-3.2-review",
+  "type": "branch",
+  "title": "プロンプトの二つの失敗を切り分ける",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "会話記録に口座番号が二つあります。どちらも案件記録と一致しません。どう処理しますか。",
+      "choices": [
+        {
+          "label": "権限のある審査担当者に不一致の解消を依頼する。",
+          "verdict": "best",
+          "outcome": "案件の確認が終わるまで返信案の作成を待ちます。",
+          "explain": "会話記録だけでは正しい宛先を安全に選べません。",
+          "next": "second"
+        },
+        {
+          "label": "最後に出てきた番号を選ぶ。",
+          "verdict": "avoid",
+          "outcome": "別の口座を参照する返信案になるおそれがあります。",
+          "explain": "言及された順番で権限は決まりません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "案件は確認できましたが、同じ苦情でも実行ごとにカテゴリが変わります。どのテストで分類の問題を切り分けられますか。",
+      "choices": [
+        {
+          "label": "最後の段落を書き換える。",
+          "verdict": "avoid",
+          "outcome": "前段の分類は不安定なままです。",
+          "explain": "結びの段落は分類後に生成されます。"
+        },
+        {
+          "label": "確認済みのラベルと判断の分かれる例を含む固定の会話記録を使う。",
+          "verdict": "best",
+          "outcome": "分類の誤りを直接比較できます。",
+          "explain": "入力と正解の判定を一定に保った試験になります。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **1 つのプロンプトに複数の異なるタスクを詰め込むこと。** 抽出、分類、翻訳、作成を 1 回のパスで組み合わせると、精度が下がります。代わりに、逐次のステップをチェーンするか、並列のステップを集約してください。
 - **指示が明確でないまま few-shot の例を示すこと。** 明示的な規則がないと、モデルは意図したロジックではなく、例の中の偶発的なパターンに引きずられることがあります。
 - **プロンプトテンプレートの変数にスペースを入れること、またはマルチモーダルの入力をテンプレート化しようとすること。** 変数名は中括弧の中にスペースを含んではならず、テンプレートはシステム命令やマルチモーダルファイルをサポートしません。
 - **出力形式を指定しないこと。** 「構造化データ」とだけ求め、JSON、Markdown、XML を指定しないと、書式が一貫せず、後続の解析処理が壊れます。
 - **機密データや感情的なプレッシャーをプロンプトに入れること。** システム命令だけでは情報漏えいを防げず、人工的な脅しやおだてはモダンな基盤モデルの性能を下げます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プロンプト設計とプロンプトエンジニアリング（反復的でテストに基づく改良）を定義し、内容と構造（並び順、ラベル付け、区切り文字）を区別する。
 - ゼロショット（例なし）、ワンショット（例 1 件）、few-shot（XML 形式のマークアップを使った複数の例と、過剰適合のリスク）を区別する。
 - `systemInstruction` が制御するもの（ペルソナやロール、トーン、形式、ルール、ターンをまたぐ応答言語）と、そこに秘密情報を置くべきでない理由を理解する。
 - 複雑なワークフローを分解するために、逐次のプロンプトチェーンと、並列の応答集約のどちらを使うべきかを特定する。
 - プロンプトテンプレートの構文（スペースのない `{variable_name}`）と、ドキュメントに記された 2 つの制限（システム命令の変数は使えない、マルチモーダルはサポートされない）を理解する。
+:::
 
 ## まとめ
 

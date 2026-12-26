@@ -1,14 +1,56 @@
 ---
 id: gail-l-3.2b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.2
 lang: ja
-title: "高度なプロンプト: ステップごとの推論、マルチモーダル入力、プロンプトの反復"
-summary: "ステップごとの推論で複雑なタスクの精度を高め、マルチモーダルのプロンプトを設計してトラブルシューティングし、推論と関数呼び出しを組み合わせ、体系的に反復する方法を解説します。"
+title: '高度なプロンプト: ステップごとの推論、マルチモーダル入力、プロンプトの反復'
+summary: ステップごとの推論で複雑なタスクの精度を高め、マルチモーダルのプロンプトを設計してトラブルシューティングし、推論と関数呼び出しを組み合わせ、体系的に反復する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning
+  title: Instruct the model to explain its reasoning
+  checked: 2026-12-13
+  expect:
+  - Think step by step
+  - thinking process
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
+  title: Design multimodal prompts
+  checked: 2026-12-13
+  expect:
+  - multimodal inputs
+  - Troubleshoot a multimodal prompt
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
+  title: Introduction to function calling
+  checked: 2026-12-13
+  expect:
+  - Multimodal function calling
+  - thought signatures
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies
+  title: Overview of prompting strategies
+  checked: 2026-12-13
+  expect:
+  - Prompt iteration strategies
+  - Incorrect Chain of Thought
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - custom values for token sampling parameters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売物流会社は、倉庫の棚の写真を検査し、在庫が少ない SKU に発注のフラグを立てるマルチモーダルの Gemini ワークフローをパイロット運用しました。初期テストでは、棚の画像を確認して在庫ツールを 1 ステップで呼び出すよう求めると、モデルが誤った在庫数を返し、パレットのラベルを読み誤り、ときおり発注数量を作り出しました。オペレーションディレクターは、モデルを再学習させずにプロンプトを修正する方法、失敗の原因が画像の読み誤りなのか計算の誤りなのかを切り分ける方法、そして視覚的な推論を外部の在庫 API に安全に接続する方法を知りたいと考えています。
+:::
 
 ## 押さえておくべきこと
 
@@ -64,43 +106,47 @@ Gemini モデルは、テキスト、画像、音声、動画、PDF を含む **
 物流チームは、診断用のプロンプトとステップごとの反復を適用して、倉庫の棚の検査プロンプトを修正します。
 
 ```text
-Version 1 (Failing Prompt):
-"Check this shelf photo and reorder anything low."
--> Failure: Model miscounted cartons and guessed SKU thresholds.
+バージョン1（失敗したプロンプト）:
+"この棚の写真を確認し、在庫が少ない品目を再発注してください。"
+-> 失敗: モデルが箱数を誤って数え、SKUの発注基準を推測しました。
 
-Diagnostic Check (Isolate Perception vs. Reasoning):
-"Describe what is in this image, focusing on the printed SKU labels and carton count."
--> Result: Model read SKU-402 correctly but counted stacked boxes twice.
+診断: 画像認識と推論を切り分ける
+"この画像に写っているものを説明し、印字されたSKUラベルと箱数に注目してください。"
+-> 結果: モデルはSKU-402を正しく読みましたが、積み重なった箱を二重に数えました。
 
-Version 2 (Multimodal Step-by-Step + Tool Use):
-System instruction: "You are a warehouse inventory auditor."
-Generation configuration for a model that supports custom temperature: `temperature: 0`.
-Prompt:
-"1. Identify every visible SKU label on the front row of the shelf photo.
- 2. Count visible cartons per SKU step by step before stating totals.
- 3. Return counts in JSON with 'think' and 'counts' fields.
- 4. Call lookup_reorder_threshold(sku) for each SKU before suggesting any order."
--> Application executes lookup_reorder_threshold, returns functionResponse + thought signature.
--> Human supervisor confirms any proposed purchase order before database write.
+バージョン2（マルチモーダルの段階的処理とツール利用）:
+システム指示: "倉庫在庫の監査担当者として作業してください。"
+温度の指定に対応するモデルの生成設定: `temperature: 0`。
+プロンプト:
+"1. 棚の写真の手前側に見えるSKUラベルをすべて特定する。
+ 2. 合計を示す前に、SKUごとに見えている箱を順に数える。
+ 3. 個数をJSONの'think'フィールドと'counts'フィールドで返す。
+ 4. 注文を提案する前に、SKUごとにlookup_reorder_threshold(sku)を呼び出す。"
+-> アプリケーションがlookup_reorder_thresholdを実行し、functionResponseと思考シグネチャを返す。
+-> データベースへ書き込む前に、担当者が提案された発注書を確認します。
 ```
 
 視覚的な検査、ステップごとの数え上げ、外部の閾値の参照、そして人による承認を分けることで、推測による発注数量がなくなります。
 
-## よくある落とし穴
+:::predict 荷物の写真では箱が破れています。添付メモには封印が無傷とありますが、封印は画面外です。画像から何を断定できますか。
+見えている破れを説明し、封印の状態は未確認とします。封印の記述はメモからの情報だと明記し、判断に必要なら別の角度から撮影した写真を求めます。
+:::
 
+:::warning よくある落とし穴
 - **CoT の例で、推論より先に最終回答を置くこと。** 順序が逆の例は、モデルに、ステップを検討する前に回答を確定させることを教えてしまいます。
 - **マルチモーダルのプロンプトが失敗したときに、視覚的な診断を省くこと。** 本当の不具合が、切り取られたラベルの読み誤りや、Cloud Storage の読み取り権限の欠如である場合、言い回しを闇雲に変えても時間の無駄になります。
 - **構造化された抽出やツール呼び出しの間、temperature を高いままにすること。** ランダム性が高いと、ハルシネーションや形式の崩れたツール引数が増えます。精度が重要な場合は、temperature を 0 に近づけて下げてください。
 - **マルチターンの関数呼び出しの間で、思考シグネチャを落とすこと。** 思考シグネチャを省くと、ツールのステップをまたいで推論を保持することに依存するモデルで、連続性が失われます。
 - **反復中に感情的なプレッシャーや矛盾するルールを使うこと。** おだてや脅しは、モダンなモデルの品質を損ない、矛盾する指示はツールの選択や書式を混乱させます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ステップごとの推論（思考の連鎖）が、複雑なタスクの精度をどのように高めるのか、推論が最終回答より先に来なければならない理由、そして JSON や XML で思考ステップをどのように分けるのかを理解する。
 - マルチモーダルのプロンプト設計のベストプラクティスを理解する。具体的な指示、視覚的な few-shot の例、視覚と計算のステップの分割、画像への焦点、そして診断用のプロンプト（「この画像に何が写っているか説明して」と「その理由を説明して」）である。
 - マルチモーダルの関数呼び出し、ツールのターンをまたぐ思考シグネチャの役割、信頼できるツール呼び出しのための低い temperature、データベースへの書き込み前の人による検証を認識する。
 - Google Cloud のプロンプト反復戦略（タイプミスと曖昧さの修正、露骨な誘導の除去、矛盾するルールの解消、過負荷のプロンプトの分割）を適用する。
 - マルチモーダルのトラブルシューティングのために、Cloud Storage の `gs://` アクセス要件（`roles/storage.objectViewer`）と、サンプリングパラメータ（temperature と `top-P`）の調整を覚えておく。
+:::
 
 ## まとめ
 

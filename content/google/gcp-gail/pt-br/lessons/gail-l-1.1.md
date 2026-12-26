@@ -1,14 +1,57 @@
 ---
 id: gail-l-1.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.1
 lang: pt-br
-title: "Conceitos centrais de IA generativa: modelos, prompts, ajuste e tipos de aprendizado"
-summary: "Definições fundamentais de inteligência artificial, machine learning, processamento de linguagem natural, modelos de base, engenharia de prompts e personalização de modelos no Google Cloud."
+title: 'Conceitos centrais de IA generativa: modelos, prompts, ajuste e tipos de aprendizado'
+summary: Definições fundamentais de inteligência artificial, machine learning, processamento de linguagem natural, modelos de base, engenharia
+  de prompts e personalização de modelos no Google Cloud.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide
+  title: Generative AI beginner's guide
+  checked: 2026-12-06
+  expect:
+  - field of machine learning
+  - called multimodal models
+  - safety filters to block prompts
+- url: https://docs.cloud.google.com/docs/ai-ml
+  title: AI and ML
+  checked: 2026-12-06
+  expect:
+  - natural language understanding technologies
+  - Gemini Enterprise Agent Platform
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+  title: Introduction to tuning
+  checked: 2026-12-06
+  expect:
+  - Parameter-efficient tuning
+  - Supervised fine-tuning
+  - Reinforcement learning fine-tuning
+  - Preference tuning
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design
+  title: Introduction to prompting
+  checked: 2026-12-06
+  expect:
+  - process of creating prompts
+  - called prompt engineering
+  - System instructions
+  - Few-shot examples
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um banco regional realiza uma reunião trimestral de planejamento de produtos para analisar três propostas internas de IA. A equipe de compliance quer um assistente que responda perguntas sobre políticas em linguagem simples. O call center quer uma ferramenta que classifique notas de suporte recebidas e produza resumos estruturados. A equipe de marketing quer um mecanismo que crie imagens para banners de produtos em campanhas sazonais. Durante a discussão, dois patrocinadores discordam sobre como criar essas ferramentas. Um diretor insiste que todo projeto exige meses de treinamento de modelo personalizado desde o início. Outro acredita que escrever um único prompt resolverá todos os erros de formatação e as alucinações. Antes de aprovar os orçamentos, o comitê precisa compartilhar definições de IA, machine learning, IA generativa, modelos de base, engenharia de prompts e ajuste de modelos.
+:::
 
 ## O que você precisa saber
 
@@ -63,40 +106,44 @@ O Agent Platform também oferece preference tuning, que parte do supervised fine
 De volta à reunião de planejamento do banco, o comitê avalia cada proposta por etapas, em vez de começar pelo treinamento do modelo. Para a ferramenta de classificação e resumo do call center, a equipe começa com engenharia de prompts no Agent Studio, usando instruções do sistema e três exemplos few-shot. Depois de testar 200 chamados históricos, a equipe identifica inconsistências na formatação JSON e custos altos de tokens devido aos prompts longos. Então, decide avançar para supervised fine-tuning no Gemini Enterprise Agent Platform, usando 500 resumos de chamados rotulados.
 
 ```text
-Bank Proposal Review: Prompt Design -> Evaluation -> Tuning Decision
+Análise de proposta bancária: projeto de prompt -> avaliação -> decisão de ajuste
 
-Step 1: Start with structured prompt design (call center classifier)
-  System instruction : "You are a banking support classifier. Return JSON only."
-  Few-shot examples  : 3 labeled ticket -> category + summary pairs
-  Task               : Classify and summarize the incoming support note.
+Etapa 1: comece com um projeto de prompt estruturado (classificador de central de atendimento)
+  Instrução do sistema : "Você é um classificador de suporte bancário. Retorne somente JSON."
+  Exemplos few-shot   : 3 pares de chamado rotulado -> categoria + resumo
+  Tarefa              : Classificar e resumir a anotação de suporte recebida.
 
-Step 2: Measure baseline before spending on training
-  Result on 200 tickets : 84% format compliance; long prompt adds latency.
-  Action                : Collect 500 verified input-output examples.
+Etapa 2: meça a linha de base antes de investir em treinamento
+  Resultado em 200 chamados : 84% de conformidade de formato; prompt longo aumenta a latência.
+  Ação                     : Coletar 500 exemplos verificados de entrada e saída.
 
-Step 3: Select customization method by task need
-  Call center JSON formatting -> Supervised fine-tuning (SFT, adapter tuning)
-  Policy Q&A over bank manuals -> Prompt design + Grounding/RAG (no tuning first)
-  Marketing banner visuals     -> Multimodal image generation model via API
+Etapa 3: escolha o método de personalização conforme a necessidade da tarefa
+  Formatação JSON da central de atendimento -> supervised fine-tuning (SFT, ajuste de adapter)
+  Perguntas e respostas sobre políticas bancárias -> projeto de prompt + grounding/RAG (sem ajuste primeiro)
+  Imagens de banners de marketing -> modelo de geração de imagens multimodais via API
 ```
 
 Como as políticas mudam mensalmente, o comitê rejeita fine-tuning para o assistente de compliance. Grounding e RAG fornecem documentos atuais sem retreinar pesos. Para banners, a equipe escolhe geração visual gerenciada, sem treinar modelo personalizado.
 
-## Erros comuns
+:::predict O banco muda o nome de uma categoria toda semana. O modelo ainda retorna o rótulo da semana passada, embora o resumo do chamado esteja correto. O que a equipe deve testar antes de agendar um treinamento?
+Forneça o conjunto atual de rótulos e alguns exemplos representativos. Valide a categoria retornada com essa lista em chamados reservados para teste. Acompanhe a precisão do resumo separadamente para que uma correção de formato não esconda uma perda de significado.
+:::
 
+:::warning Erros comuns
 - **Começar pelo fine-tuning sem testar prompts.** O design de prompts é mais rápido, não exige um trabalho de treinamento e estabelece uma linha de base para avaliar se o ajuste é realmente necessário.
 - **Confundir lacunas de conhecimento com lacunas de estilo.** O ajuste de modelos ensina sintaxe, tom e estrutura da tarefa. Grounding e RAG fornecem fatos externos atualizados.
 - **Esperar que mais dados corrijam rótulos ruidosos.** As orientações do Google Cloud favorecem dados de alta qualidade, bem rotulados e no formato dos prompts de produção, em vez de conjuntos maiores e inconsistentes.
 - **Ignorar o custo computacional do fine-tuning completo.** Atualizar todos os parâmetros do modelo exige muito mais computação para treinamento e inferência do que ajustar adaptadores com eficiência de parâmetros.
 - **Deixar de usar filtros de segurança em protótipos de produção.** Modelos bem ajustados ainda podem receber entradas inesperadas ou gerar texto sensível. Filtros de segurança e respostas alternativas continuam necessários.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Conheça a hierarquia entre IA, machine learning, processamento de linguagem natural e IA generativa.
 - Diferencie LLMs, modelos de linguagem com foco em texto, modelos multimodais, como Gemini, que processam texto, imagens, áudio e vídeo, e modelos de difusão.
 - Reconheça os quatro componentes de um prompt: tarefa, instruções do sistema, exemplos few-shot e informações contextuais. Saiba por que a engenharia de prompts vem antes do ajuste do modelo.
 - Diferencie supervised fine-tuning, baseado em pares rotulados de entrada e saída, preference tuning, baseado em feedback humano em pares, e reinforcement learning fine-tuning, baseado em funções de recompensa e trajetórias de raciocínio. Entenda também o aprendizado não supervisionado.
 - Lembre-se de que o adapter tuning com eficiência de parâmetros reduz o custo e a latência ao encurtar prompts e atualizar apenas um pequeno subconjunto dos parâmetros.
+:::
 
 ## Resumo
 

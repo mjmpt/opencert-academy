@@ -1,14 +1,78 @@
 ---
 id: gail-l-2.5
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.5
 lang: pt-br
-title: "Como conectar agentes a ferramentas, APIs e memória"
-summary: "Como agentes usam function calling, exemplos do Agent Garden, Memory Bank, APIs do Google Cloud e Agent Studio em comparação com Google AI Studio."
+title: Como conectar agentes a ferramentas, APIs e memória
+summary: Como agentes usam function calling, exemplos do Agent Garden, Memory Bank, APIs do Google Cloud e Agent Studio em comparação com Google
+  AI Studio.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents
+  title: Agents overview
+  checked: 2026-12-13
+  expect:
+  - Agent Studio
+  - Agent Gateway
+  - Agent Registry
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
+  title: Introduction to function calling
+  checked: 2026-12-13
+  expect:
+  - Fetching data
+  - Taking action
+  - OpenAPI schema format
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden
+  title: Agent Garden
+  checked: 2026-12-13
+  expect:
+  - Ready-to-use samples
+  - private data stores
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
+  title: Agent Platform Memory Bank
+  checked: 2026-12-13
+  expect:
+  - long-term memories
+  - Memory poisoning
+- url: https://docs.cloud.google.com/document-ai/docs/overview
+  title: Document AI overview
+  checked: 2026-12-13
+  expect:
+  - unstructured data from documents
+  - Form Parser
+- url: https://docs.cloud.google.com/speech-to-text/docs
+  title: Cloud Speech-to-Text documentation
+  checked: 2026-12-13
+  expect:
+  - Google speech recognition
+  - text transcription
+- url: https://docs.cloud.google.com/natural-language/docs
+  title: Cloud Natural Language documentation
+  checked: 2026-12-13
+  expect:
+  - sentiment analysis
+  - entity analysis
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai
+  title: Migrate from Google AI Studio to Gemini Enterprise Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Google AI Studio
+  - Provisioned Throughput
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma seguradora revisa o orçamento trimestral de IA depois que duas equipes criaram protótipos concorrentes para sinistros. Uma usou Google AI Studio com uma chave de API pessoal e pediu ao modelo que deduzisse limites de apólices pela memória. A outra criou um agente na Gemini Enterprise Agent Platform que analisa fotos de acidentes, transcreve chamadas gravadas com reguladores de sinistros, interpreta orçamentos de reparo em PDF, consulta um banco de sinistros e lembra as preferências de contato dos segurados entre visitas. A equipe de segurança quer saber como o segundo agente evita pagamentos não aprovados. Finanças pergunta por que migrar protótipos de Google AI Studio para Agent Studio antes de disponibilizá-los aos clientes.
+:::
 
 ## O que você precisa saber
 
@@ -73,40 +137,44 @@ Na migração para Agent Studio, habilite as APIs necessárias do Google Cloud, 
 A equipe de sinistros encaminha cada solicitação por um fluxo controlado de ferramentas antes de gravar dados no banco:
 
 ```text
-1. Intake (Cloud Storage + Cloud Speech-to-Text + Document AI)
-   * Policyholder uploads repair invoice PDF and recorded call audio to Cloud Storage.
-   * Agent calls Document AI Form Parser -> extracts line items, vendor, and total.
-   * Agent calls Cloud Speech-to-Text -> transcribes audio call to text.
-   * Agent calls Cloud Natural Language API -> scores sentiment and detects entities.
+1. Entrada (Cloud Storage + Cloud Speech-to-Text + Document AI)
+   * O segurado envia um PDF da fatura de reparo e o áudio gravado da chamada para Cloud Storage.
+   * O agent chama Document AI Form Parser -> extrai itens, fornecedor e total.
+   * O agent chama Cloud Speech-to-Text -> transcreve a chamada de áudio em texto.
+   * O agent chama Cloud Natural Language API -> pontua sentimento e detecta entidades.
 
-2. Context and Memory (Memory Bank + BigQuery via Function Calling)
-   * Agent calls Memory Bank RetrieveMemories (scoped to policyholder user ID).
-   * Model selects get_policy_coverage(policy_id="POL-4419") using OpenAPI schema.
-   * Agent Gateway verifies SPIFFE Agent Identity and Model Armor policy.
-   * Runtime queries BigQuery claims table and returns coverage limits in functionResponse.
+2. Contexto e memória (Memory Bank + BigQuery via Function Calling)
+   * O agent chama Memory Bank RetrieveMemories (com escopo limitado ao ID de usuário do segurado).
+   * O modelo seleciona get_policy_coverage(policy_id="POL-4419") usando o esquema OpenAPI.
+   * Agent Gateway verifica SPIFFE Agent Identity e a política Model Armor.
+   * Runtime consulta a tabela de sinistros BigQuery e retorna limites de cobertura em functionResponse.
 
-3. Governed Action (Human Confirmation + Memory Update)
-   * Proposed action updates claim status in database -> requires user or adjuster confirmation.
-   * After approval, Memory Bank GenerateMemories records preferred contact channel for future sessions.
+3. Ação governada (confirmação humana + atualização de memória)
+   * A ação proposta atualiza o estado do sinistro no banco de dados -> exige confirmação do usuário ou regulador.
+   * Após aprovação, Memory Bank GenerateMemories registra o canal de contato preferido para sessões futuras.
 ```
 
 Esse fluxo mantém arquivos sensíveis dentro do perímetro controlado do Google Cloud, encaminha chamadas externas pelo Agent Gateway e separa consultas de leitura das ações que alteram estado.
 
-## Erros comuns
+:::predict Um cliente que retorna se lembra de um sinistro do mês passado. As anotações do agente dizem que estava aberto, mas a API de sinistros informa que foi fechado. Que informação deve aparecer na resposta?
+Depois de confirmar o acesso e a identidade do sinistro, use o registro atual do sistema. Trate a memória como contexto da conversa. Encaminhe registros conflitantes se o serviço não puder confirmar qual sinistro foi consultado.
+:::
 
+:::warning Erros comuns
 - **Ativar muitas ferramentas ao mesmo tempo.** Dezenas de funções sobrepostas prejudicam a seleção. Mantenha um conjunto focado, idealmente de 10 a 20 ferramentas relevantes, ou escolha-as conforme a conversa.
 - **Executar gravações de alto impacto sem validação.** Atualizar um banco ou enviar um pedido sem confirmação do usuário pode gerar erros caros quando os argumentos do modelo estiverem incorretos.
 - **Descrever funções e parâmetros de forma vaga.** O modelo depende dos nomes e descrições do schema e de tipos claros, como enums e inteiros, para selecionar ferramentas e fornecer entradas válidas.
 - **Manter aplicativos de produção no nível gratuito do Google AI Studio.** Chaves pessoais sacrificam SLAs, conformidade HIPAA e SOC2, controles VPC e compromissos empresariais de privacidade.
 - **Ignorar os controles do Memory Bank.** Guardar informações entre sessões sem isolamento regional, TTL e inspeção pelo Model Armor expõe conversas futuras a memory poisoning e violações de conformidade.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Saiba que function calling conecta modelos a sistemas externos para buscar dados e executar ações, enquanto Agent Registry e Agent Gateway governam servidores MCP e o tráfego de ferramentas.
 - Reconheça o Agent Garden como origem de exemplos pré-criados, com RAG, caixas de ferramentas de banco de dados e opções empresariais do Application Design Center.
 - Diferencie Agent Platform Sessions (histórico de uma conversa) de Agent Platform Memory Bank (personalização de longo prazo entre sessões).
 - Associe APIs pré-criadas do Google Cloud às tarefas: Cloud Speech-to-Text para áudio, Document AI para converter documentos em dados estruturados e Cloud Natural Language API para sentimento e entidades.
 - Saiba quando migrar do Google AI Studio para Agent Studio: SLAs empresariais, IAM, conformidade HIPAA e SOC2, mais modelos no Model Garden, Provisioned Throughput e MLOps completo.
+:::
 
 ## Resumo
 

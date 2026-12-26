@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Six weeks after launching an internal HR policy assistant and a customer-support agent, an enterprise operations team sees three recurring issues. A prompt tweak caused the support agent to endorse a competitor's offering, two legitimate HR policy summaries were blocked by overly aggressive rules, and a project team copied an agent configuration to a new deployment without cleaning up old permissions. Leadership realizes that passing a one-time launch review is not enough. They ask the governance lead to establish day-to-day policies for content moderation, human review, agent sharing, and a repeatable rollout checklist.
+:::
 
 ## What you need to know
 
@@ -100,20 +100,24 @@ Responsible AI Day-to-Day Rollout Checklist (HR and Support Suite)
 - Schedule recurring red teaming and Gen AI evaluation service runs after each update
 ```
 
-## Common pitfalls
+:::predict A new filter stops unsuitable replies but sends routine leave questions to a review queue that now takes three days. Which evidence should guide the next rollout?
+Sample blocked and released replies, measure false blocks and missed risks, and compare review time with the service target. Test any adjustment on a limited group with a rollback owner before widening access.
+:::
 
+:::warning Common pitfalls
 - **Assuming configurable filters default to blocking on newer models.** On `gemini-3.5-flash` and later models, configurable content filters default to `OFF` unless explicitly configured.
 - **Leaving stale IAM bindings after retiring or redeploying an agent.** Old bindings persist as inactive grants, and redeployed agents receive new resource IDs that require fresh least-privilege grants.
 - **Using Gemini as a Filter everywhere without weighing cost and latency.** Making a second model call for every turn increases spend and response time; apply it where nuanced or multimodal checks justify the overhead.
 - **Relying on system instructions alone against motivated attackers.** Models can still be tricked by prompt injection or jailbreaks unless paired with independent layers such as configurable filters and Model Armor.
 - **Skipping post-launch evaluations after prompt or model updates.** Continuous evaluation is essential because small prompt edits can introduce brand-safety drift or false positives.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match the four safety risk areas (content, brand safety, alignment, security/privacy) to Agent Platform layers: default filters, system instructions, configurable filters, DLP, Model Armor, and Gemini as a Filter.
 - Know the operational tradeoffs of each layer, including latency, cost, false positives versus false negatives, and prompt versus response coverage.
 - Understand how Agent Identity, Agent Registry, Agent Gateway, audit logs, and IAM lifecycle cleanup govern agent sharing and decommissioning.
 - Know the role of human supervision and continuous evaluation types (development, assurance, red teaming, external, benchmark testing) in ongoing governance.
+:::
 
 ## Summary
 

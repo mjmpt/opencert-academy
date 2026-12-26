@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail bank runs a pilot FAQ assistant for branch advisors. During a steering meeting, compliance officers flag a major failure: when an advisor asked about a fee change announced three days earlier, the model invented a plausible-sounding waiver policy from its static training data. The pilot also struggled with internal mortgage checklists stored in PDF folders and could not show which document backed any claim. Leadership halts the rollout and asks the AI lead to design a grounding strategy that separates public web facts from internal bank policies and gives auditors clear source links.
+:::
 
 ## What you need to know
 
@@ -109,20 +109,70 @@ Advisor query routing and verification trace
 
 For questions that span internal rules and external news, the bank uses Grounding with Agent Search alongside Grounding with Google Search, while keeping function calling in a separate tool step because the Gemini API does not mix `googleSearch` with non-search tools in one request.
 
-## Common pitfalls
+:::predict A branch adviser needs a published benchmark rate and a confidential internal discount rule. Where should each part of the answer come from?
+Check a dated authoritative public source for the benchmark and retrieve the approved internal rule under the adviser's access rights. Cite each fact separately and withhold the calculation if either input is missing.
+:::
 
+```oca-lab
+{
+  "id": "gail-3.3-review",
+  "type": "branch",
+  "title": "Review a grounded answer",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Both citations open, but the benchmark page covers last quarter. What must change?",
+      "choices": [
+        {
+          "label": "Obtain a source covering the requested date.",
+          "verdict": "best",
+          "outcome": "The rate can be checked against the relevant period.",
+          "explain": "A working link only proves availability.",
+          "next": "second"
+        },
+        {
+          "label": "Use the first number on the page.",
+          "verdict": "avoid",
+          "outcome": "The answer may apply a stale rate.",
+          "explain": "Search rank cannot establish an effective date."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The adviser lacks access to the discount rule. What can the assistant return?",
+      "choices": [
+        {
+          "label": "Infer the discount from another branch's example.",
+          "verdict": "avoid",
+          "outcome": "The result lacks an applicable rule.",
+          "explain": "Another branch can have different terms."
+        },
+        {
+          "label": "Provide the verified benchmark and explain the access requirement.",
+          "verdict": "best",
+          "outcome": "The public portion remains useful.",
+          "explain": "The internal calculation requires an authorized source."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming Search grounding works with every tool.** Combining `googleSearch` with function calling or the RAG Engine retrieval tool in a single `generateContent` call fails in the Gemini API.
 - **Hiding Google Search Suggestions.** Omitting Search Suggestions or altering their styling violates production display rules unless your use case qualifies under the Service Specific Terms and Pricing conditions.
 - **Skipping the Check grounding step on sensitive output.** Simply retrieving chunks does not guarantee every sentence in a summary stayed faithful to the source; the Check grounding API adds an explicit verification pass.
 - **Exceeding the 10-data-store limit.** Connecting more than 10 Agent Search data stores to one grounding request is not supported; consolidate related document collections in AI Applications.
 - **Ignoring IAM permissions on data stores.** Users or service principals without `discoveryengine.servingConfigs.search` cannot retrieve grounded results from Agent Search.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how grounding reduces hallucinations, anchors outputs to approved sources, and supports auditability through `groundingMetadata`.
 - Differentiate first-party enterprise data (Agent Search, RAG Engine), third-party indexes (Elasticsearch, custom search APIs, Web Grounding for Enterprise), and world data (Google Search, Google Maps).
 - Compare prebuilt RAG with Agent Search against configurable RAG Engine and modular APIs such as Document layout parser, Vector Search, Grounding generation API, and Check grounding API.
 - Remember Google Search grounding rules: Search Suggestions display requirements, 1.0 recommended temperature, one million prompts daily limit, and tool-mixing restrictions.
+:::
 
 ## Summary
 

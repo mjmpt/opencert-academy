@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A global logistics company holds a mid-year architecture and budget review. Four business units have pitched separate generative AI projects: an invoice extraction pipeline processing thousands of PDFs per hour, a legal contract assistant reviewing multi-hundred-page vendor agreements, a customer tracking chatbot, and a research team testing open-weights models. Each unit picked a different model without checking retirement schedules, security scanning, serving options, or token economics. The VP of Engineering asks for a single framework that maps each project to the machine learning lifecycle and establishes clear criteria for choosing the right foundation model on Google Cloud.
+:::
 
 ## What you need to know
 
@@ -114,21 +114,71 @@ Logistics Model Selection Worksheet (Gemini Enterprise Agent Platform)
 
 By routing high-volume extraction to Flash-Lite and reserving frontier reasoning models for complex contracts, the company avoids overspending while ensuring every production app sits on a supported GA release with an approved security posture.
 
-## Common pitfalls
+:::predict A small model costs half as much per request but sends twice as many shipping records to manual review. Which comparison belongs in the budget decision?
+Price the full workflow on the same shipment sample. Include review time, corrections and missed deadlines, then compare cost per correctly processed record at the required service level.
+:::
 
+```oca-lab
+{
+  "id": "gail-1.1b-review",
+  "type": "branch",
+  "title": "Choose a shipment pilot",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Both models pass the English trial. Half the planned volume is in Spanish. How should the team decide?",
+      "choices": [
+        {
+          "label": "Test both on representative Spanish shipments.",
+          "verdict": "best",
+          "outcome": "The review estimate covers both languages.",
+          "explain": "The English sample cannot establish Spanish accuracy.",
+          "next": "second"
+        },
+        {
+          "label": "Double the English sample.",
+          "verdict": "avoid",
+          "outcome": "The Spanish workload remains unmeasured.",
+          "explain": "More examples from one group leave the coverage gap intact."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "One model misses the required accuracy on handwritten forms. Those forms can be routed separately. What can launch?",
+      "choices": [
+        {
+          "label": "Approve all forms using the overall average.",
+          "verdict": "avoid",
+          "outcome": "Handwritten forms still miss the target.",
+          "explain": "A large printed sample can conceal poor performance on handwriting."
+        },
+        {
+          "label": "Pilot validated formats and send handwritten forms for review.",
+          "verdict": "best",
+          "outcome": "The pilot has a defined boundary.",
+          "explain": "Separate routing keeps the known failure out of automated processing."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using a frontier model for every workload.** Routing simple, high-throughput classification or extraction to top-tier reasoning models inflates costs and latency unnecessarily.
 - **Deploying Preview models into production without a fallback.** Preview models lack GA retirement guarantees; production apps need GA models with at least 12 months of availability or a tested migration plan.
 - **Ignoring retirement dates on older GA models.** Gemini 2.5 Pro, Gemini 2.5 Flash, and Gemini 2.5 Flash-Lite were retired on October 20, 2026. Treat them as historical examples and check Google's model lifecycle table for current replacement IDs before migration.
 - **Assuming open models are free to run on Cloud.** Open-weights models have no proprietary API markup, but you still pay compute charges for custom training, endpoint serving VMs, and Colab Enterprise.
 - **Skipping Model Garden organization policies.** Without org-level allowlists, teams may deploy unvetted or flagged third-party checkpoints that violate security standards.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the five ML lifecycle stages (data ingestion, data preparation, model training, model deployment, model management) and how Agent Platform organizes work across Build, scale, govern, and optimize.
 - Understand Model Garden's role as a unified catalog for Google first-party, partner, and open-weights models, plus its container/checkpoint security scans and organization policies.
 - Match business requirements to selection criteria: modality, context window (such as 1 million tokens), security, GA vs. shorter-term vs. Preview availability, cost/performance tiers, and customization.
 - Distinguish MaaS managed APIs (no infrastructure management) from self-deployed endpoints in Model Garden.
 - Connect business goals to the four gen AI value patterns: create, summarize, discover, and automate.
+:::
 
 ## Summary
 

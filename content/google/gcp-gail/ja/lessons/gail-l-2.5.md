@@ -1,14 +1,77 @@
 ---
 id: gail-l-2.5
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.5
 lang: ja
-title: "エージェントのツール連携：ツール、API、メモリへのエージェントの接続"
-summary: "AI エージェントが、関数呼び出し、Agent Garden のサンプル、Memory Bank、事前構築された Google Cloud API をどのように使うか、そして Agent Studio と Google AI Studio の違いを解説します。"
+title: エージェントのツール連携：ツール、API、メモリへのエージェントの接続
+summary: AI エージェントが、関数呼び出し、Agent Garden のサンプル、Memory Bank、事前構築された Google Cloud API をどのように使うか、そして Agent Studio と Google AI Studio の違いを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents
+  title: Agents overview
+  checked: 2026-12-13
+  expect:
+  - Agent Studio
+  - Agent Gateway
+  - Agent Registry
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
+  title: Introduction to function calling
+  checked: 2026-12-13
+  expect:
+  - Fetching data
+  - Taking action
+  - OpenAPI schema format
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/agent-garden
+  title: Agent Garden
+  checked: 2026-12-13
+  expect:
+  - Ready-to-use samples
+  - private data stores
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/memory-bank
+  title: Agent Platform Memory Bank
+  checked: 2026-12-13
+  expect:
+  - long-term memories
+  - Memory poisoning
+- url: https://docs.cloud.google.com/document-ai/docs/overview
+  title: Document AI overview
+  checked: 2026-12-13
+  expect:
+  - unstructured data from documents
+  - Form Parser
+- url: https://docs.cloud.google.com/speech-to-text/docs
+  title: Cloud Speech-to-Text documentation
+  checked: 2026-12-13
+  expect:
+  - Google speech recognition
+  - text transcription
+- url: https://docs.cloud.google.com/natural-language/docs
+  title: Cloud Natural Language documentation
+  checked: 2026-12-13
+  expect:
+  - sentiment analysis
+  - entity analysis
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/migrate/migrate-google-ai
+  title: Migrate from Google AI Studio to Gemini Enterprise Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Google AI Studio
+  - Provisioned Throughput
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある保険会社は、2 つのチームが競合する保険金請求のプロトタイプを構築した後、四半期ごとの AI 予算を見直しています。1 つ目のチームは、個人の API キーを使った Google AI Studio を利用し、モデルに保険の限度額を記憶から推測させました。2 つ目のチームは、Gemini Enterprise Agent Platform 上にエージェントを構築しました。そのエージェントは、アップロードされた事故の写真を読み取り、録音された損害鑑定人との通話を文字起こしし、PDF の修理見積もりを解析し、保険金請求のデータベースを照会し、再訪のたびに各契約者の連絡の希望を記憶します。セキュリティのリーダーは、2 つ目のチームがどのようにしてエージェントが承認されていない支払いを行うのを防いだのかを尋ねています。財務のリーダーは、顧客に公開する前に、なぜ会社がプロトタイプを Google AI Studio から Gemini Enterprise Agent Platform 上の Agent Studio に移行すべきなのかを尋ねています。
+:::
 
 ## 押さえておくべきこと
 
@@ -73,40 +136,44 @@ Google AI Studio から Agent Studio に移行する際、チームは必要な 
 保険金請求のチームは、データベースへの書き込みが実行される前に、受け付けた各顧客のリクエストを、Gemini Enterprise Agent Platform 上の統制されたツールのパイプラインに対応付けます。
 
 ```text
-1. Intake (Cloud Storage + Cloud Speech-to-Text + Document AI)
-   * Policyholder uploads repair invoice PDF and recorded call audio to Cloud Storage.
-   * Agent calls Document AI Form Parser -> extracts line items, vendor, and total.
-   * Agent calls Cloud Speech-to-Text -> transcribes audio call to text.
-   * Agent calls Cloud Natural Language API -> scores sentiment and detects entities.
+1. 受付（Cloud Storage + Cloud Speech-to-Text + Document AI）
+   * 契約者が修理請求書PDFと録音した通話音声をCloud Storageへアップロードする。
+   * エージェントがDocument AI Form Parserを呼び出し、明細、業者、合計額を抽出する。
+   * エージェントがCloud Speech-to-Textを呼び出し、通話音声を文字起こしする。
+   * エージェントがCloud Natural Language APIを呼び出し、感情を評価してエンティティを検出する。
 
-2. Context and Memory (Memory Bank + BigQuery via Function Calling)
-   * Agent calls Memory Bank RetrieveMemories (scoped to policyholder user ID).
-   * Model selects get_policy_coverage(policy_id="POL-4419") using OpenAPI schema.
-   * Agent Gateway verifies SPIFFE Agent Identity and Model Armor policy.
-   * Runtime queries BigQuery claims table and returns coverage limits in functionResponse.
+2. 文脈と記憶（Function Calling経由のMemory Bank + BigQuery）
+   * エージェントがMemory Bank RetrieveMemoriesを呼び出す（契約者ユーザーIDに範囲を限定）。
+   * モデルがOpenAPIスキーマを使ってget_policy_coverage(policy_id="POL-4419")を選ぶ。
+   * Agent GatewayがSPIFFE Agent IdentityとModel Armor ポリシーを検証する。
+   * ランタイムがBigQueryの保険金請求テーブルを照会し、functionResponseで補償限度額を返す。
 
-3. Governed Action (Human Confirmation + Memory Update)
-   * Proposed action updates claim status in database -> requires user or adjuster confirmation.
-   * After approval, Memory Bank GenerateMemories records preferred contact channel for future sessions.
+3. 承認を伴う操作（人の確認 + 記憶の更新）
+   * DB内の請求状態を更新する操作案は、利用者または査定担当者の確認を必要とする。
+   * 承認後、Memory Bank GenerateMemoriesが次回以降の希望連絡方法を記録する。
 ```
 
 このワークフローは、機密性の高い顧客のファイルを統制された Google Cloud の境界の内側に保ち、すべての外部呼び出しを Agent Gateway を通してルーティングし、読み取りの検索と、状態を変更する行動を分離します。
 
-## よくある落とし穴
+:::predict 再度電話してきた顧客が先月の保険金請求について尋ねています。エージェントのメモでは未処理ですが、請求 API では処理済みです。どちらを回答に使いますか。
+アクセス権と請求の識別情報を確認してから、システムの最新記録を使います。過去のメモは会話の背景として扱います。どの請求を取得したか確認できなければ、担当者に照合を依頼します。
+:::
 
+:::warning よくある落とし穴
 - **一度に多くのアクティブなツールをエージェントに与えること。** 重複する関数が多すぎると、誤ったツールや最適でないツールを選ぶリスクが高まります。関連するツールだけを有効にし、10～20 個程度を目安となる推奨最大数とします。これは指針であり、最低数や固定上限ではありません。ツールカタログが大きい場合は、会話のコンテキストに応じて動的に選択します。
 - **検証せずに影響の大きい書き込みを実行すること。** ユーザーの確認なしに、関数呼び出しでデータベースを更新したり注文を送信したりすることを許すと、モデルの引数が誤っている場合に、高くつくミスにつながるリスクがあります。
 - **関数とパラメータの説明を曖昧に書くこと。** モデルは、適切なツールを選び、有効な入力を与えるために、スキーマの名前、説明、そして強い型のパラメータ（列挙型や整数など）に依存します。
 - **本番のアプリを Google AI Studio の無料枠に置いたままにすること。** 個人の API キーで、規制の対象となる、または顧客に公開するワークロードを実行すると、SLA、HIPAA と SOC2 のコンプライアンス、VPC の統制、企業のデータプライバシーの約束を犠牲にすることになります。
 - **Memory Bank のガバナンスの統制を省略すること。** リージョンの分離、TTL の制限、Model Armor のチェックなしにセッションをまたぐ事実を保存すると、将来のセッションがメモリポイズニングとコンプライアンス違反にさらされます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 関数呼び出しが、データの取得と行動の実行のためにモデルを外部システムに橋渡しすること、そして Agent Registry と Agent Gateway が MCP サーバーとツールのトラフィックを統制することを知る。
 - Agent Garden を、事前構築されたエージェントのサンプルの供給源として認識する（RAG、データベースのツールボックス、Application Design Center の企業向けデプロイのオプションを含む）。
 - Agent Platform Sessions（単一の会話のイベント履歴）と Agent Platform Memory Bank（セッションをまたぐ長期的なパーソナライゼーション）を区別する。
 - Google Cloud の事前構築された API をエージェントのタスクに対応付ける。音声の文字起こしには Cloud Speech-to-Text、非構造化文書を構造化データに変えるには Document AI、感情分析とエンティティ分析には Cloud Natural Language API。
 - Google AI Studio から Gemini Enterprise Agent Platform 上の Agent Studio に移行すべきときを特定する。企業の SLA、IAM、コンプライアンス（HIPAA、SOC2）、Model Garden の幅広さ、Provisioned Throughput、フルの MLOps。
+:::
 
 ## まとめ
 

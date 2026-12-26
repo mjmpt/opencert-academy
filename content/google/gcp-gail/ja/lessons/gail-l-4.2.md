@@ -1,14 +1,57 @@
 ---
 id: gail-l-4.2
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-4.2
 lang: ja
-title: "SAIF、IAM、Security Command Center、Model Armor、Agent Identity による AI ワークロードの保護"
-summary: "Google の Secure AI Framework と Google Cloud のツールが、機械学習のライフサイクル全体にわたって、モデル、データ、自律型エージェントをどのように保護するかを解説します。"
+title: SAIF、IAM、Security Command Center、Model Armor、Agent Identity による AI ワークロードの保護
+summary: Google の Secure AI Framework と Google Cloud のツールが、機械学習のライフサイクル全体にわたって、モデル、データ、自律型エージェントをどのように保護するかを解説します。
+origin: ai-draft
+sources:
+- url: https://safety.google/safety/saif/
+  title: Google's Secure AI Framework (SAIF)
+  checked: 2026-12-06
+  expect:
+  - Secure AI Framework
+  - Six core elements of SAIF
+- url: https://docs.cloud.google.com/iam/docs/overview
+  title: IAM overview
+  checked: 2026-12-06
+  expect:
+  - fine-grained authorization
+  - Principal Access Boundary
+- url: https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview
+  title: Security Command Center overview
+  checked: 2026-12-06
+  expect:
+  - Vulnerability detection
+  - Threat detection and mitigation
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/configure-model-armor
+  title: Configure Model Armor on a gateway
+  checked: 2026-12-06
+  expect:
+  - Agent Gateway
+  - prompt injection
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview
+  title: Agent Identity overview
+  checked: 2026-12-06
+  expect:
+  - SPIFFE standard
+  - audit logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融サービス会社は、Gemini Enterprise Agent Platform 上に構築された社内の調達エージェントを公開する準備を進めています。公開前のセキュリティゲートで、CISO のチームは、3 つの弱点を見つけたため設計を却下しました。エージェントが複数のワークロードで 1 つの長期間有効なサービスアカウントを共有していること、スクリーニングされていないユーザーのプロンプトや外部ツールの応答をモデルにそのまま渡していること、そして一元化された脅威監視がないことです。経営陣は AI アーキテクトに対して、Google の Secure AI Framework と Google Cloud のネイティブな制御を使い、機械学習のライフサイクル全体にわたってセキュリティ態勢を作り直すよう求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -62,44 +105,48 @@ SAIF は、AI の防御を 6 つの中核要素を中心に整理しています
 調達チームは、従業員の購買リクエストのすべての経路にわたって、再構築したセキュリティアーキテクチャを文書化します。
 
 ```text
-Procurement Agent Security Flow
+調達エージェントのセキュリティフロー
 
 [Employee] -> (OAuth/OIDC User Identity)
    |
-   v  Client-to-Agent (Ingress via Agent Gateway)
+   v  Client-to-Agent（Agent Gateway経由のIngress）
 [Model Armor Template: ingress-strict]
-   -> Checks for prompt injection, jailbreaks, Sensitive Data Protection redaction
-   -> Verdict: ALLOW -> forwards to Agent Runtime
+   -> プロンプトインジェクション、制限の回避、Sensitive Data Protectionによる秘匿処理を検査
+   -> Verdict: ALLOW -> Agent Runtimeへ転送
    |
-   v  Runtime Execution (Agent Identity: spiffe://.../reasoningEngines/procure-v2)
+   v  Runtime Execution（Agent Identity: spiffe://.../reasoningEngines/procure-v2）
 [IAM + Principal Access Boundary]
-   -> Agent restricted to approved Cloud Storage bucket and purchase API only
-   -> 3-legged OAuth via Agent Identity auth manager for user-delegated ERP approval
-   -> Audit log records BOTH user identity and agent SPIFFE ID
+   -> エージェントのアクセス先を承認済みCloud Storage バケットと購入用APIに限定
+   -> 利用者に委任されたERP承認にはAgent Identity auth manager経由の3-legged OAuth
+   -> 監査ログに利用者の IDとエージェント SPIFFE IDの両方を記録
    |
-   v  Agent-to-Anywhere (Egress via Agent Gateway)
+   v  Agent-to-Anywhere（Agent Gateway経由のEgress）
 [Model Armor Template: egress-mcp-guard]
-   -> Inspects MCP tools/call requests and tool execution errors for injection/leaks
+   -> MCP tools/call 要求とツール実行エラーを検査し不正な指示や情報漏えいを検出
    |
-   v  Continuous Oversight
+   v  継続的な監督
 [Security Command Center]
-   -> Watches posture drift, over-permissioned bindings, and Agent Anomaly Detection
+   -> 設定逸脱、過剰権限のバインディング、Agent Anomaly Detectionを監視
 ```
 
-## よくある落とし穴
+:::predict 購買アシスタントに必要なのは承認済み価格の読み取りだけです。サービスの ID には仕入先情報の変更権限もあります。編集しないよう指示すればアクセス審査に合格できますか。
+ID から不要な書き込み権限を外します。管理された環境で価格の読み取りが成功し、変更は拒否されることを確認します。承認済みロールと対応付けて結果を記録します。
+:::
 
+:::warning よくある落とし穴
 - **複数の AI エージェントで 1 つのサービスアカウントを共有すること。** 共有のサービスアカウントは、過剰な権限を招き、どのエージェントが操作を行ったのかを見えなくします。Agent Identity を使い、エージェントごとの SPIFFE ID を利用してください。
 - **エージェントを置き換える際に、IAM の後片付けを忘れること。** エージェントを削除して再デプロイすると、新しいリソース ID とプリンシパルが生成されます。その結果、古いポリシーには非アクティブなバインディングが残り、更新されるまで置き換えたエージェントのアクセスが壊れます。
 - **個々のエージェントの中にフィルタリングのロジックをハードコードすること。** Agent Gateway で Model Armor を適用すると、コードを重複させずに、インバウンドとアウトバウンドのトラフィック全体でポリシーを統一できます。
 - **検出された機微データの削除が必要なときに `INSPECT_ONLY` に頼ること。** de-identify テンプレートと `INSPECT_AND_BLOCK` を使うと、ライブトラフィック内の検出値を削除できます。値を代替文字列に置換する変換は別の処理です。`INSPECT_ONLY` はログの機微なデータを削除するだけで、ライブのペイロードは変更しません。
 - **AI のセキュリティを一度きりのリリース前レビューとして扱うこと。** SAIF と Security Command Center は、態勢の drift、エージェントの異常、新しい攻撃手法を継続的に監視することを重視しています。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Google の Secure AI Framework（SAIF）の目的と 6 つの中核要素、そしてそれが Responsible AI とどのように結び付くのかを理解する。
 - IAM の構成要素（プリンシパル、ロール、リソース階層の継承、拒否、PAB、PAM）を区別し、Agent Identity が共有のサービスアカウントより優れている理由（SPIFFE、24 時間の X.509 証明書、mTLS/DPoP、3 つの ID による委任、auth manager）を理解する。
 - Agent Gateway 上の Model Armor が、クライアントからエージェントへのインバウンドと、エージェントから任意の宛先へのアウトバウンドのトラフィックを、プロンプトインジェクション、ジェイルブレイク、機微なデータの漏えいからどのように保護するかを理解する。
 - Security Command Center の役割を特定する。具体的には、脆弱性の検出、脅威の緩和、態勢の drift の監視、コンプライアンスのベンチマーク、Agent Anomaly Detection である。
+:::
 
 ## まとめ
 
