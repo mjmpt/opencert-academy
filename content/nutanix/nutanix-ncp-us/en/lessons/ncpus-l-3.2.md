@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two tickets arrive in your storage operations queue on the same Monday morning. First, VDI users report slow logon times between 8:00 AM and 9:00 AM, pointing at a distributed Nutanix Files share. Second, finance reports a 75% capacity warning on the cluster hosting Nutanix Objects and Volumes backups. Before requesting expensive hardware expansion, your manager wants you to gather concrete performance and usage metrics from Prism and File Analytics to separate temporary spikes from structural bottlenecks or runaway growth.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,83 @@ To answer both Monday morning tickets with data, follow this monitoring workflow
 7. **Set proactive alerts:** Configure threshold alerts for capacity runway, sustained latency spikes, and FSVM CPU pressure so future trends trigger tickets weeks before impact.
 8. **Publish findings:** Document charts, identified root causes, and recommended actions (scaling up FSVMs, enabling quotas, expiring old object versions, or ordering capacity) in the weekly review packet.
 
-## Common pitfalls
+:::predict Between 08:00 and 09:00 the VDI share has rising latency, one FSVM has sustained CPU pressure, peer FSVMs are lightly loaded, and AOS storage latency stays near its baseline. Which investigation should come first?
+Inspect connection distribution and share placement for concentration on the pressured FSVM. The evidence points to service-layer imbalance because peer FSVMs and the AOS baseline remain healthy. Validate the distribution before deciding whether to rebalance or scale the Files service.
+:::
 
+```oca-lab
+{
+  "id": "ncpus-32-vdi-objects-review-branch",
+  "type": "branch",
+  "title": "Triage the VDI and archive review",
+  "prompt": "Use measured service and capacity evidence to choose the next action.",
+  "start": "latency",
+  "nodes": {
+    "latency": {
+      "prompt": "The VDI share has higher latency from 08:00 to 09:00. One FSVM is CPU pressured, peer FSVMs are quiet, and AOS latency is at baseline. What should the operator inspect first?",
+      "choices": [
+        {
+          "label": "Order storage nodes immediately because any user latency proves the AOS layer is saturated.",
+          "verdict": "avoid",
+          "outcome": "This skips evidence that separates service and storage layers.",
+          "explain": "AOS latency remains at baseline, while pressure is isolated to one FSVM. Compare connections and placement before considering infrastructure expansion."
+        },
+        {
+          "label": "Check client connection distribution and share placement across the FSVMs before changing resources.",
+          "verdict": "best",
+          "outcome": "The check tests the imbalance suggested by the service metrics.",
+          "explain": "A single pressured FSVM with quiet peers and healthy AOS latency supports a service distribution investigation. The evidence does not yet justify a cluster storage change.",
+          "next": "archive"
+        }
+      ]
+    },
+    "archive": {
+      "prompt": "The Objects alert is 75 percent, and one bucket grew sharply after a backup schedule change. What is the next evidence check?",
+      "choices": [
+        {
+          "label": "Compare that bucket’s dated object and version growth with the backup schedule, then confirm retention with its owner.",
+          "verdict": "best",
+          "outcome": "The review tests the observed growth cause before changing retention.",
+          "explain": "The timing and localized growth make the backup schedule a plausible cause. Bucket-level evidence and owner confirmation distinguish expected retention from a runaway process."
+        },
+        {
+          "label": "Apply short expiration to every bucket now so the alert clears before the review.",
+          "verdict": "avoid",
+          "outcome": "A broad lifecycle change could remove needed retained data.",
+          "explain": "The sharp increase is localized and follows a schedule change. Identify current objects, versions, and the bucket owner’s retention needs before modifying lifecycle rules."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Nutanix Unified Storage monitoring exercise. Nutanix is a trademark of Nutanix, Inc. OpenCert Academy is not affiliated with Nutanix."
+}
+```
+
+:::warning Common pitfalls
 - **Watching only total cluster TB free.** Total free space hides single-share quota hits, runaway object version bloat, and FSVM metadata bottlenecks.
 - **Confusing FSVM CPU saturation with disk failure.** Always compare protocol-layer metrics against underlying AOS storage latency before blaming disks.
 - **Reacting to one-hour spikes with hardware purchases.** Check multi-week trends and correlate with scheduled backups, antivirus scans, or bulk migrations first.
 - **Ignoring file count and file size distribution.** Millions of tiny files degrade performance far faster than an equal number of gigabytes stored as large sequential archives.
 - **Forgetting to monitor thin-provisioned Volumes consumption.** Overcommitted virtual disks can silently exhaust physical pool space if growth goes untracked.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - List the core monitoring metrics across Files, Objects, and Volumes: latency, IOPS, throughput, CPU/memory, and active client connections.
 - Explain how to separate protocol-layer bottlenecks (FSVM/worker VM) from underlying AOS storage bottlenecks.
 - Describe how File Analytics tracks capacity utilization, file types, file size distribution, growth trends, and per-user quotas.
 - Distinguish scale-up (more vCPU/RAM) from scale-out (more VMs/nodes) decisions based on observed metrics.
 - Recall why capacity planning must compare usable TiB, thin provisioning, and NUS licensing (including tiered data).
+:::
+
+### Separate service pressure from capacity growth
+
+For the Monday review, preserve the two tickets as distinct investigations. The VDI symptom is a time-bound latency problem. The Objects warning is a capacity trend. They may share a cluster, but one does not explain the other without correlated measurements. Record the exact interval, share or bucket, service, and user impact. Compare the same interval across protocol metrics and AOS health, then compare the capacity report across consistent dates and usable-capacity definitions.
+
+The VDI report has at least two plausible causes. A busy login wave can raise concurrency and throughput, or one FSVM can be overloaded while peers remain idle. A third possibility is underlying storage latency. If all FSVMs show pressure and client connections are balanced, the workload may exceed current service capacity. If one FSVM is hot and the others are quiet, inspect share placement and connection distribution. If protocol latency and AOS latency rise together, investigate the cluster path before adding service resources. These observations lead to different actions, so avoid scaling based on one aggregate chart.
+
+For the Objects warning, inspect growth by bucket and distinguish current objects from retained versions. A sudden jump in one bucket after a backup schedule change suggests an application or retention cause. Smooth growth across several buckets may reflect expected business expansion. Compare object count, byte growth, and dated usage, then consult the owner before changing lifecycle expiration. For thin-provisioned Volumes, compare provisioned size with actual consumption and expected growth. An allocation number alone does not establish imminent exhaustion.
+
+Scaling should follow the bottleneck. More CPU or memory on a service VM addresses measured service pressure when AOS latency is healthy. More service instances or cluster resources can address sustained concurrency or throughput ceilings when evidence supports it. Rebalance a workload only after checking application compatibility and the effect on clients. For capacity, use usable headroom, growth rate, protection overhead, and licensed capacity. Set an alert with enough lead time to procure or reclaim capacity, and document the assumptions behind the runway estimate.
 
 ## Summary
 

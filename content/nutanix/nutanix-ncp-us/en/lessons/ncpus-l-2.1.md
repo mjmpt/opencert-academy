@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your university runs a Nutanix Files deployment supporting thousands of student home directories and several high-capacity research shares. Last week, a single simulation script filled a shared folder with temporary output, exhausting free space alerts across the cluster. Meanwhile, Linux compute nodes need read access to datasets uploaded by Windows workstations. Your manager asks you to harden share configuration with per-user quotas, enable space efficiency features, plan cold-data tiering to object storage, and decide where multiprotocol access belongs.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,83 @@ To remediate the university's runaway storage ticket and prepare the research sh
 7. **Schedule native migration for remaining legacy shares:** Use native SMB/NFS migration workflows during off-hours to sync legacy data incrementally before final cutover.
 8. **Update operational documentation:** Record quota thresholds, tiering target endpoints, and user-mapping conventions in the team runbook.
 
-## Common pitfalls
+:::predict A research share reports 91 percent capacity use after one Linux job writes 4 TB of temporary output. Windows owners can still open existing files, but Linux users see inconsistent ownership on newly created files. The share uses SMB and NFS, quota alerts are absent, and the cold-data tier has not moved anything yet. Which two checks should come first, and what should the administrator change before broad remediation?
+Inspect per-user and share consumption against quota policy, then inspect the native protocol and SID-to-UID/GID mapping for the affected files. The burst points to an unbounded writer, while the ownership symptom points to identity mapping. Configure a suitable quota with warning thresholds and correct deterministic mapping in a pilot. Do not treat tiering as a quota or permission control.
+:::
 
+```oca-lab
+{
+  "id": "ncpus-21-university-share-review",
+  "type": "branch",
+  "title": "Triage the university research share",
+  "prompt": "Use the reported capacity and ownership evidence to choose safe checks.",
+  "start": "capacity",
+  "nodes": {
+    "capacity": {
+      "prompt": "One Linux job wrote 4 TB of temporary output and per-user alerts are absent. What is the first action?",
+      "choices": [
+        {
+          "label": "Compare the job account's usage and write timeline with the share limit, then configure a tested quota threshold with owner notification.",
+          "next": "identity",
+          "verdict": "best",
+          "outcome": "The burst is tied to an accountable writer and a measurable control.",
+          "explain": "The ticket links the sharp growth to one job, so usage history can confirm the source. A tested quota and alert address consumption without assuming tiering will stop writes."
+        },
+        {
+          "label": "Lower the tiering age threshold and assume the temporary files will move before the share fills.",
+          "verdict": "avoid",
+          "outcome": "An unverified storage optimization is mistaken for write governance.",
+          "explain": "Tiering may move eligible cold data, but the job is actively writing and no movement evidence is supplied. Inspect usage and quota behavior first."
+        }
+      ]
+    },
+    "identity": {
+      "prompt": "Windows reads succeed, but Linux sees inconsistent owners on new cross-protocol files. Which validation is best?",
+      "choices": [
+        {
+          "label": "Test SMB and NFS creation with standard accounts, compare effective permissions, and verify native protocol plus SID-to-UID/GID mapping on a pilot.",
+          "verdict": "best",
+          "outcome": "The access symptom is isolated with representative identities.",
+          "explain": "The cross-protocol ownership difference points to mapping or native permission enforcement. A paired test distinguishes that from a general account or share denial."
+        },
+        {
+          "label": "Grant broad write access to the share and retest only with a domain administrator.",
+          "verdict": "avoid",
+          "outcome": "The test hides the mapping defect and expands access.",
+          "explain": "Administrator success does not establish student permissions, and broad access changes the security boundary. Keep the pilot least-privileged and inspect identity translation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using a standard share for thousands of user home directories.** A single FSVM can become a bottleneck even when other FSVMs in the cluster sit idle.
 - **Applying hard quotas blindly to critical application shares.** An unexpected write block can cause database exports or batch jobs to fail abruptly. Use soft quotas and alerting where uptime takes priority.
 - **Configuring multiprotocol without identity mapping.** Unmapped SIDs and UIDs produce confusing permission-denied errors across Windows and Linux clients.
 - **Assuming tiered data reduces primary NUS license requirements.** NUS requires capacity tiered to cloud or another Objects cluster to be licensed at the source primary cluster.
 - **Skipping a pilot test with non-admin accounts.** Always validate quotas and ACL inheritance using standard user credentials rather than domain administrator accounts.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish distributed shares (home directories, VDI, high concurrency) from standard shares.
 - Explain the operational difference between hard quotas and soft quotas, and how per-user quotas protect shared storage.
 - Describe how compression, erasure coding, and intelligent tiering reduce footprint and optimize primary storage.
 - State the key requirement for multiprotocol SMB/NFS access: consistent user mapping and choosing a native protocol.
 - Identify native migration for SMB/NFS shares and advanced replication options (Metro File Sync, File Server Near-Sync) available with NUS PRO.
+:::
 
 ## Summary
+
+### Diagnose the evidence before changing the share
+
+The capacity alert and the access report describe separate control planes. Start with a time-bounded comparison of share capacity, per-user consumption, and the job's write rate. If one account's usage rose by 4 TB during the job window, that is direct evidence for a runaway writer. A cluster-wide increase spread across many accounts would instead suggest a workload shift or a retention change. Confirm the share's configured hard or soft limit and whether notifications reached the owner. An absent alert can mean no threshold exists, notifications are misrouted, or the threshold is above current use. Check those possibilities before raising capacity.
+
+Next, reproduce the permission symptom with a non-administrator account. Compare a file created from SMB with one created from NFS, including owner and group values and the effective ACL. If only cross-protocol files fail, review the native protocol and the identity mapping between AD SIDs and UNIX IDs. If both protocols fail for the same user, inspect the account's group membership and share permissions. A successful read by a domain administrator does not prove that student access is correct.
+
+Treat tiering as a later capacity optimization. Cold files may be candidates for an approved object target, but changing an age threshold will not stop an active process from writing more data. Verify the supported target, movement status, and retrieval behavior with a small non-critical dataset. Keep high-write scratch data on a policy suited to its IO pattern. Compression and erasure coding affect physical efficiency, but they do not enforce user consumption limits. Establish a baseline, change one setting at a time, and record the before and after evidence in the change ticket.
+
+For the university case, a safe sequence is to identify the writer, set a quota that gives the research owner time to react, and test the enforcement boundary with a test identity. Then correct identity mapping on a pilot share and validate file creation, read, and ownership from both client types. Only after these checks should administrators tune tiering or other efficiency policies. This sequence distinguishes a capacity governance failure from a cross-protocol authorization failure and keeps the repair tied to observed evidence.
 
 Advanced Nutanix Files configuration protects performance, capacity, and security as file workloads scale. Distributed shares balance high-concurrency folders across FSVMs, while per-user quotas prevent runaway growth from exhausting cluster space. Compression, erasure coding, and intelligent tiering keep primary storage efficient, and multiprotocol access bridges SMB and NFS workflows when backed by clean identity mapping. Testing quotas, permissions, and tiering policies with realistic accounts ensures changes behave predictably before production rollout.

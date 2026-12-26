@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare system operates four aging file servers hosting home directories, departmental shares, and imaging drop folders. Storage failures during peak shift changes have generated repeat incident tickets. The infrastructure lead opens a change request to deploy Nutanix Files on a Nutanix cluster running AOS. Before you start the wizard in Prism, you must confirm whether the cluster runs in dedicated NUS mode or NCI mode, verify licensing and network inputs, select the right File Server VM layout, and document how you will test SMB and NFS access before cutover.
+:::
 
 ## What you need to know
 
@@ -92,21 +92,33 @@ During the approved weekend change window, you deploy the new file server for th
 
 If any step fails, pause before rerunning the wizard. Check DNS resolution, VLAN tagging on the upstream switch ports, firewall rules between the client network and domain controllers, and IP conflicts on the assigned subnet.
 
-## Common pitfalls
+### Distinguish the causes of the file delay
 
+Intermittent delays opening files can follow capacity pressure or overload on the old file server. DNS timeouts during the same interval offer another explanation. Permission complaints may reflect a separate ACL issue. Compare the client reports with timestamps in the server and DNS logs. Test name resolution from a representative client and check server use and storage latency during the reported interval. Verify access to the affected share under the affected user’s permissions.
+
+An administrator’s workstation cannot represent the clinical staff by itself. A privileged account may conceal a permission problem, and a device on another VLAN may follow a different DNS path. Record the client, user, share, protocol and time of each test. If DNS is slow while the share responds, correct or escalate the DNS issue before cutover. If only one user lacks access, compare group membership and ACL inheritance. If many clients are slow despite prompt name resolution, examine server and storage load.
+
+Record the Files version, target cluster, deployment mode, verified license evidence, service addresses, DNS names, VLANs, protocol scope, identity dependencies and resource assumptions. Include the account type and source subnet with the health and client test results. Assign each outstanding warning to an owner. Keep credentials in the approved secret store. If the problem recurs, capture the share, client, time and operation before changing one factor at a time.
+
+:::predict Which evidence should the change owner gather before choosing the Files deployment mode? The cluster inventory shows four AOS nodes, a separate NUS license record marked Starter, two available VLANs, and an unresolved DNS timeout affecting one FSVM test record.
+The license record and intended capacity model need confirmation against the current deployment plan, while the DNS failure is a concrete readiness issue to resolve. Node count alone does not establish a correct mode or prove the proposed network is usable. Treat the timeout as a blocker for name-based client validation, not as evidence that Files itself is defective. Obtain the approved license entitlement, usable capacity estimate, client protocol requirements, and validated network design before committing the wizard inputs.
+:::
+
+:::warning Common pitfalls
 - **Deploying in dedicated NUS mode when multiple app VMs are required.** Dedicated mode allows only one user or application VM per node. Check VM consolidation plans before committing to dedicated licensing.
 - **Ignoring NTP drift before joining Active Directory.** Even modest clock skew causes Kerberos authentication failures when FSVMs try to join the domain or serve SMB clients.
 - **Forgetting reverse DNS or firewall ports.** Incomplete DNS records and blocked Kerberos, LDAP, or SMB ports frequently interrupt deployment or cause intermittent client reconnects.
 - **Under-sizing FSVM memory and CPU for metadata-heavy shares.** VDI profiles and small-file engineering shares stress FSVM metadata handling even when total TB used looks modest.
 - **Double-counting or omitting tiered capacity during licensing review.** Remember that capacity tiered to cloud or a secondary Objects cluster must be licensed at the primary source cluster.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recall the two NUS deployment modes (dedicated NUS vs NCI) and the one user/app VM per node limit in dedicated mode.
 - Distinguish STARTER (hybrid, Files and Objects) from PRO (all-flash or hybrid, Files, Objects, and Volumes).
 - List the required deployment inputs: client network, storage network, DNS, NTP, FSVM sizing, and directory service credentials.
 - Describe how FSVMs run on top of AOS in a share-nothing architecture to eliminate single points of failure.
 - Explain the validation steps after deployment: FSVM health, directory join, DNS resolution, and pilot share access testing.
+:::
 
 ## Summary
 

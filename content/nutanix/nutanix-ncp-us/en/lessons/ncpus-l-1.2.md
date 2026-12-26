@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your organization's analytics team is moving large parquet datasets and immutable backup archives off a legacy appliance. They require an Amazon S3 REST API endpoint hosted inside the local datacenter with FIPS 140-2 encryption readiness and room to scale from a few dozen terabytes to multiple petabytes. You receive a project ticket to deploy Nutanix Objects on an existing AOS cluster. Before triggering deployment, you must confirm Prism Central readiness, allocate public and storage IP pools, pick an appropriate object store sizing profile, and confirm how client applications will resolve and trust the S3 endpoint.
+:::
 
 ## What you need to know
 
@@ -91,21 +91,81 @@ To deploy a new object store for the data engineering team during the change win
 8. **Configure TLS and run a smoke test:** Apply the approved CA-signed certificate if required. Create a temporary verification user, generate access keys, create a test bucket, upload a sample object, read it back, and delete the test object.
 9. **Document handoff details:** Record the endpoint FQDN, public VIPs, certificate expiration date, and assigned bucket owner details in the ticket.
 
-## Common pitfalls
+### Separate the symptoms before handoff
 
+The service can be healthy and DNS can succeed on the management subnet while backup clients fail on another path. A TLS name mismatch points to endpoint identity or certificate configuration. An address shortage can prevent deployment or expansion of the planned configuration. Correcting DNS cannot by itself repair a certificate name. Reserving an address cannot establish client trust. Track both conditions and test from the backup subnet.
+
+For a timeout, consider a missing route, blocked traffic, an incorrect DNS answer, an exhausted IP pool or a service that is not listening. Record the exact client error and time. Resolve the FQDN from that client and compare it with the plan. Verify the route and permitted ports with the network owner. Check service status and deployment events. A test from another subnet may use different policies. Keep the review limited to the required flows.
+
+For signature errors, check the intended endpoint, credential selection, clock synchronization and whether an intermediary changes the request. A TLS trust error alone does not justify rotating credentials. Correct the identity or trust chain and repeat the test with certificate verification enabled.
+
+Record the endpoint FQDN, network scope, certificate owner and renewal date, service status, capacity assumptions, profile and application owner. Reference the credential store without including secret values. List the client subnet and operations tested, remaining issues and owners. Retain the application test evidence and obtain owner confirmation before closing the change.
+
+:::predict The ticket shows the deployment task completed, the object store reports healthy, DNS resolves from the admin subnet, but backup clients report TLS name mismatch and the pool is one address short. What should the administrator resolve before handing over the endpoint?
+Treat endpoint trust and address capacity as separate unresolved conditions. Confirm the full address requirement and reserve the missing address through the network owner. Then install or validate a certificate whose identity matches the client facing DNS name and test resolution and trust from the backup subnet. Healthy service status proves internal components passed their checks, but does not prove that every client network can reach and trust the endpoint.
+:::
+
+```oca-lab
+{
+  "id": "ncpus-objects-endpoint-readiness-branch-2026",
+  "type": "branch",
+  "title": "Triage an Objects endpoint handoff",
+  "start": "pool",
+  "nodes": {
+    "pool": {
+      "prompt": "The deployment worksheet requires six public addresses, but the reservation list contains five. The service task has not started. What is the next action?",
+      "choices": [
+        {
+          "label": "Start deployment and select any apparently unused address later",
+          "verdict": "avoid",
+          "outcome": "The deployment proceeds with an incomplete reservation plan.",
+          "explain": "An address that looks unused may be active or reserved elsewhere. The known shortfall must be corrected before starting."
+        },
+        {
+          "label": "Ask the network owner to reserve and verify the full pool, then resume the approved deployment",
+          "verdict": "best",
+          "outcome": "Address capacity is a recorded readiness blocker and has an owner.",
+          "explain": "The stated design requires six addresses, so five reservations are insufficient evidence of readiness. Resolve the exact pool before provisioning.",
+          "next": "tls"
+        }
+      ]
+    },
+    "tls": {
+      "prompt": "After the pool is corrected, the store is healthy and resolves from the backup subnet. The client reports that the certificate name does not match the endpoint FQDN. What should you do?",
+      "choices": [
+        {
+          "label": "Disable certificate checks on the backup client and close the ticket",
+          "verdict": "avoid",
+          "outcome": "The client bypasses a transport identity failure and trust remains unverified.",
+          "explain": "Disabling validation hides the mismatch and weakens the client’s assurance. The ticket evidence still shows a failed acceptance condition."
+        },
+        {
+          "label": "Correct the certificate identity or endpoint naming, then retest trust from the backup subnet",
+          "verdict": "best",
+          "outcome": "The endpoint identity is aligned and tested on the actual client path.",
+          "explain": "DNS reachability and service health are already demonstrated. The remaining evidence identifies a certificate identity mismatch, so correct that relationship and repeat the client test."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Confusing object storage access with file shares.** Nutanix Objects serves data through the S3 REST API over HTTP/HTTPS, not via SMB or NFS mounts.
 - **Exhausting IP addresses in the public or storage pool.** Running out of static IPs prevents the deployment wizard from completing or blocks future horizontal expansion.
 - **Allowing NTP clock drift.** Amazon S3 Signature V4 authentication rejects requests when client and server clocks diverge beyond a small window.
 - **Skipping CA-signed certificate planning.** Backup tools and SDKs often reject self-signed certificates by default, causing avoidable connection errors during onboarding.
 - **Under-provisioning worker resources for small-object workloads.** High request rates require adequate worker CPU and memory even when total stored capacity is still low.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recall that Nutanix Objects runs on top of AOS and exposes an Amazon S3 REST API compatible endpoint.
 - Explain why metadata stays with the object and how this supports horizontal scaling without a separate metadata database.
 - Identify the required deployment inputs: Prism Central, cluster capacity, public and storage network pools, DNS, NTP, sizing profile, and TLS planning.
 - Contrast shared cluster, dedicated cluster, and multi-cluster namespace deployment options.
 - Describe post-deployment smoke testing using an S3 client, access keys, and a test bucket.
+:::
 
 ## Summary
 

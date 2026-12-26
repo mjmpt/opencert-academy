@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two block-storage tickets arrive during the same week. First, a systems administrator building a new physical analytics server configures the iSCSI initiator, points it at the Nutanix cluster, and reports that zero LUNs appear. Second, during a rolling maintenance window, an existing Windows Server Failover Cluster (WSFC) experiences a brief disk disconnect alert when a single CVM restarts. You must diagnose both issues across licensing, external data services IP (DSIP) connectivity, IQN whitelisting, CHAP authentication, MPIO configuration, and AOS storage health.
+:::
 
 ## What you need to know
 
@@ -79,21 +79,89 @@ Resolve both tickets cleanly using this step-by-step runbook:
 7. **Check AOS performance and thin-provisioning headroom:** Review Prism latency charts and usable TiB remaining so neither host faces disk-full pauses or contention during peak batch jobs.
 8. **Verify resilience and close tickets:** Document confirmed IQN, DSIP, MPIO path counts, and MTU test results in the ticket records. Schedule a controlled test failover during the next approved window if cluster validation is needed.
 
-## Common pitfalls
+:::predict A physical host reaches the configured DSIP on TCP 3260 and discovers the target. Login fails, and the host's IQN differs by one character from the Volume Group client entry. What is the next correction to validate?
+Have the storage administrator verify and correct the approved client IQN entry to match the value reported by the host, then retry login from that same initiator. Discovery and TCP reachability show that the network path is functioning. The mismatch directly explains authorization failure. Keep the whitelist enabled and do not change CHAP unless the post-correction login evidence still points to a credential mismatch.
+:::
 
+```oca-lab
+{
+  "id": "ncpus-l-4-3-volumes-triage-branch",
+  "type": "branch",
+  "title": "Separate discovery from path redundancy",
+  "prompt": "Use the DSIP, IQN, and path-count evidence to select the next safe validation.",
+  "start": "login_failure",
+  "nodes": {
+    "login_failure": {
+      "prompt": "The physical host reaches the DSIP on TCP 3260 and discovers a target. Login fails, and the host-reported IQN has one character that differs from the Volume Group whitelist. What is the best next step?",
+      "choices": [
+        {
+          "label": "Verify the host-reported IQN and make a narrowly approved correction to the Volume Group client entry, then retry from that host.",
+          "next": "path_count",
+          "verdict": "best",
+          "outcome": "Authorization is tested against the direct mismatch",
+          "explain": "Reachability and discovery succeeded, while the recorded IQNs differ. Correcting the approved entry tests the strongest explanation without opening access to other initiators."
+        },
+        {
+          "label": "Remove the IQN whitelist and retry so any host on the network can log in.",
+          "verdict": "avoid",
+          "outcome": "The security boundary is removed without need",
+          "explain": "A specific initiator mismatch can be checked directly. Wildcard access expands who may reach the Volume Group and is not justified by this evidence."
+        }
+      ]
+    },
+    "path_count": {
+      "prompt": "After login is corrected, the WSFC node reports one active iSCSI path before the next maintenance window. What should the operator verify?",
+      "choices": [
+        {
+          "label": "Assume the AOS cluster's multiple nodes guarantee host multipathing and proceed with the restart.",
+          "verdict": "avoid",
+          "outcome": "Cluster scale is confused with host path redundancy",
+          "explain": "Multiple storage nodes do not prove that this host has established multiple usable iSCSI paths. The observed count is one, so host path configuration remains unresolved."
+        },
+        {
+          "label": "Check MPIO binding and configured redundant sessions, then verify the active path count on both cluster nodes during an approved validation.",
+          "verdict": "best",
+          "outcome": "Failover readiness is measured before maintenance",
+          "explain": "A single active path leaves no host-side alternate path to carry the session through a serving path interruption. Validate configuration and observed paths before relying on redundancy."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Nutanix Volumes troubleshooting exercise. Nutanix is a trademark of Nutanix, Inc. OpenCert Academy is not affiliated with or endorsed by Nutanix."
+}
+```
+
+:::warning Common pitfalls
 - **Typing IQNs manually instead of copy-pasting.** A single typo causes silent discovery failures that waste hours during a change window.
 - **Disabling IQN whitelisting to "make it work."** Opening a Volume Group to wildcard clients creates severe security and data-corruption risks.
 - **Enabling jumbo frames on only one switch or NIC.** Partial MTU configuration causes small pings to pass while large database writes stall unpredictably.
 - **Forgetting MPIO on physical or in-guest iSCSI clients.** Redundancy at the AOS layer cannot protect a host that only connects through a single path.
 - **Mounting a shared Volume Group on non-clustered servers.** Two independent file systems writing to the same block device will corrupt data rapidly.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply a layered troubleshooting workflow: licensing/VG state, DSIP and TCP 3260 network path, IQN whitelist/CHAP, shared vs exclusive attachment, MPIO/timeouts, and AOS performance.
 - Explain why missing DSIP, blocked TCP 3260, or IQN typos stop discovery and login.
 - Diagnose disk disconnects during CVM restarts as missing MPIO or overly short OS timeouts.
 - Recognize partial jumbo-frame MTU mismatches (small pings work, large writes stall).
 - Explain why shared Volume Groups require cluster-aware software and why thin provisioning requires monitoring physical usable capacity.
+:::
+
+### Interpret discovery and path evidence separately
+
+A host reporting no disks has not yet demonstrated a storage performance problem. Record the initiator IQN from the host itself, the discovery address used, the timestamp, and whether the client receives any target response. First establish that the expected DSIP resolves or routes through the intended storage network and that TCP 3260 is reachable from the host's iSCSI interface. A general ping to another cluster address is not proof that the DSIP path works. If transport is unavailable, compare VLAN tagging, route, firewall state, and MTU across the host NIC and network path before editing Volume Group authorization.
+
+If the DSIP is reachable and discovery returns a target but login fails, focus on authorization. Compare the exact host IQN against the Volume Group client list, including punctuation and suffix. Confirm whether CHAP is enabled and whether the approved secret is configured consistently. Do not paste a CHAP secret into a ticket or disable the whitelist to see what happens. A target that is visible but rejects login is materially different evidence from a target that cannot be discovered at all. Preserve that distinction while escalating.
+
+Once the host logs in, verify the expected vDisks and their presentation to the intended host. Shared presentation requires the relevant cluster-aware application and configuration. It is unsafe to mount the same writable filesystem independently on unrelated hosts. For the WSFC ticket, compare path counts on both nodes before and after the CVM restart. If a node had one path before maintenance, the event exposes missing redundancy rather than proving that the CVM restart caused a storage failure. If multiple paths existed but all drop together, investigate a shared network or service dependency and align the event timestamps with cluster alerts.
+
+### Use workload measurements to test latency claims
+
+“Slow disk” is a symptom, not a diagnosis. Gather host-side latency, application timing, Volume Group latency, and relevant AOS health at the same time interval. If host latency rises while the Volume Group and AOS indicators remain stable, investigate host queueing, multipath policy, or the network path. If both the Volume Group and underlying storage show a matching rise during a rebuild or other cluster activity, contention becomes more plausible. Compare with a baseline for the same workload rather than an unrelated quiet period. Check whether the workload changed its request size or concurrency before attributing the result to storage.
+
+For thin provisioning, compare logical allocation with physical usable capacity and the rate of change. Cluster free space can decrease even when a host's filesystem reports unused logical capacity. Snapshot retention can also keep data that an application believes it deleted. Confirm the affected container or pool and its growth trend before expanding capacity or deleting snapshots. Preserve recovery points until their owner and retention requirement are known.
+
+A disciplined resolution changes one variable at a time. If the correction is an IQN entry, repeat discovery and login from the same host. If it is a network correction, retest the DSIP path before changing credentials. If MPIO is corrected, verify the active path count and conduct a planned failover test in an approved window. Record before and after evidence, including which host and vDisk were tested. This gives the next shift a clear basis for deciding whether the incident is resolved or whether a wider cluster issue remains.
 
 ## Summary
 

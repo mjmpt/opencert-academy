@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your enterprise runs a mix of virtualized applications and legacy physical servers that cannot be virtualized during the current fiscal year. The database team submits a request for shared, low-latency block storage to support a Windows Server Failover Cluster (WSFC) running on physical blades alongside virtualized reporting nodes. Rather than buying a separate SAN array, you are asked to configure Nutanix Volumes on your AOS cluster (licensed with NUS PRO) using Volume Groups, secure iSCSI attachments, and AOS storage efficiency features.
+:::
 
 ## What you need to know
 
@@ -84,22 +84,38 @@ To deliver shared block storage to the database team's physical WSFC nodes durin
 7. **Initialize and verify failover:** On the primary node, bring the disks online, format them according to SQL/WSFC standards, and add them to cluster storage. Test moving the cluster role to the secondary node and verify uninterrupted read/write access.
 8. **Document configuration:** Record the Volume Group name, vDisk LUN mappings, IQN list, DSIP address, and MPIO status in the change ticket.
 
-## Common pitfalls
+:::predict During a database change, node A sees a Volume Group while node B does not. Both hosts can reach the storage VLAN, but only node A's IQN appears in the allowlist. MPIO reports one active path on node A, and the service owner says both hosts must run the same clustered role. What should the administrator verify and correct before moving production data?
+Confirm the intended cluster attachment mode and exact IQNs for both nodes, then add the approved second IQN and establish its paths with MPIO before any role move. Reachability alone does not grant target access. Validate the cluster's shared-disk coordination and test a controlled role transfer with non-production data first.
+:::
 
+:::warning Common pitfalls
 - **Attaching a Volume Group to multiple non-clustered servers.** Allowing two standalone operating systems to mount the same read/write block volume simultaneously will corrupt the file system. Use shared access only with cluster-aware software.
 - **Forgetting to add the initiator IQN to the whitelist.** The host will fail to see or log in to the target volume, delaying cutover.
 - **Missing or misconfigured external data services IP.** Without a reachable DSIP on the correct VLAN, external iSCSI initiators cannot discover or maintain paths to the cluster.
 - **Skipping MPIO configuration on physical servers.** Single-path iSCSI leaves the host vulnerable to disk disconnects during routine CVM upgrades or node maintenance.
 - **Using Nutanix Volumes on a STARTER-only NUS license.** Volumes requires NUS PRO; verify license entitlements during design.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recall that Nutanix Volumes provides scale-out block storage built on AOS accessible simultaneously by VMs and external iSCSI clients.
 - Identify the storage efficiency features included with Volumes: deduplication, compression, erasure coding, and thin provisioning.
 - Explain the role of Volume Groups, IQN whitelisting, CHAP authentication, and the external data services IP.
 - Distinguish direct VM attachment from in-guest iSCSI and external physical iSCSI attachment.
 - Explain why MPIO is required for high availability during node maintenance or failure.
+:::
 
 ## Summary
+
+### Separate discovery, authorization, and path health
+
+An iSCSI symptom needs to be divided into three questions. Can the host reach the data services IP on the intended network? Is its initiator authorized for the Volume Group? After login, does the host have the expected redundant paths? These checks are related, but a positive answer to one does not answer the others. In the ticket above, both hosts have network reachability, yet only one IQN is listed. That makes target authorization the first evidence-based correction. Do not change VLAN or MTU settings to compensate for an IQN missing from the allowlist.
+
+Collect the IQN from each actual initiator rather than copying a value from a build sheet. A reinstalled host or replaced adapter can present a different identifier. Compare the observed IQN with the allowlist and the cluster membership record. If the correct IQN is present but discovery still fails, then inspect DSIP routing, firewall rules, VLAN assignment, and the initiator's discovery configuration. If discovery succeeds but only one path appears, inspect MPIO policy and path state on that host. Preserve logs and timestamps so the storage and Windows teams can correlate events.
+
+Shared access is a data integrity decision. It is appropriate only when the operating system and application coordinate concurrent access, as in a supported WSFC configuration. A second host merely mounting the same writable filesystem is not a safe cluster design. Verify that the Volume Group is configured for the intended shared use and that the cluster recognizes the disks consistently. Confirm disk identifiers and LUN ordering on both nodes before placing the resource under cluster control. Keep the witness design and application layout within the team's approved architecture.
+
+CHAP adds initiator authentication, while the IQN allowlist narrows which initiators are admitted. Neither replaces network isolation or secret handling. Use individually managed credentials under the approved policy, and avoid pasting secrets into tickets or shell history. When credentials change, update both ends during a controlled window and confirm the expected sessions return. Thin provisioning and data reduction can improve capacity use, but they do not fix connectivity or access errors. Check physical consumption and growth forecasts before assigning large logical disks.
+
+Close the change only after a test demonstrates the desired result: both cluster nodes see the expected disks, MPIO reports the designed paths, and an approved role move preserves application access. Record which evidence supports each layer. If node B still lacks the target after authorization is corrected, continue to the network and initiator checks instead of repeatedly recreating the Volume Group. This disciplined order avoids unnecessary storage changes and keeps the production failover reversible.
 
 Nutanix Volumes extends AOS distributed storage to both virtual machines and physical servers through a single management interface in Prism. By grouping related disks into Volume Groups, enforcing client whitelisting with IQNs and CHAP, exposing a reliable external data services IP, and configuring MPIO on every host, administrators deliver resilient block storage without a separate SAN array. Pairing thin provisioning, compression, deduplication, and erasure coding with proper cluster-aware shared attachments keeps performance predictable and prevents file-system corruption.

@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 At 2:14 AM, your SOC receives an automated alert indicating rapid file modification and unknown file extension writes on a departmental SMB share hosted on Nutanix Files. A single compromised workstation could encrypt shared folders within minutes if left unchecked. Your incident ticket asks you to inspect the active alert in Nutanix Data Lens, identify the user account and client IP address responsible, confirm whether automated blocking halted the attack, gather audit trails for forensics, and execute rapid recovery using the last clean snapshot.
+:::
 
 ## What you need to know
 
@@ -84,21 +84,33 @@ During the 2:14 AM ransomware incident, execute this response sequence:
 7. **Harden permissions post-incident:** Review permissions visualization reports to remove overly broad share rights and convert alert-only ransomware policies to automated blocking where appropriate.
 8. **Close out documentation:** Attach the audit export, blocked IP record, recovery timestamp, and lessons learned to the security incident ticket.
 
-## Common pitfalls
+:::predict The finance share alert records unknown extensions from client 10.24.8.31 at 02:14, while the approved export runs as svc-finance from 02:00 to 02:10. What should the operator verify before treating the activity as routine?
+Compare the alert’s identity, client, paths, and event times with the approved export record, and verify whether the blocking policy acted on 10.24.8.31. The different client and later activity are material discrepancies. Preserve the audit trail and continue the incident response until the owner and security team resolve them.
+:::
 
+:::warning Common pitfalls
 - **Running ransomware policies in alert-only mode permanently.** Alerts notify staff, but automated blocking stops rapid encryption during nights and weekends when response times are slower.
 - **Forgetting about dark-site requirements.** Choosing Data Lens SaaS for an air-gapped or strict data-residency site violates policy; deploy Data Lens on-premises instead.
 - **Skipping permissions reviews after containment.** Overly permissive folders magnify the blast radius of any single compromised user account.
 - **Restoring the newest snapshot blindly.** Always verify the snapshot timestamp precedes the first anomalous event so you do not restore partially encrypted files.
 - **Treating Data Lens as a replacement for endpoint security or WORM.** Use defense in depth: endpoint protection, Data Lens detection/blocking, clean snapshots, and WORM archives together.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish Data Lens SaaS vs On-Premises deployment models (including dark sites and metadata location).
 - Recall signature-based blocking (over 65,000 known ransomware signatures) versus behavioral anomaly detection.
 - Explain real-time threat monitoring and automated alerting (20-minute window).
 - Describe actionable audit trails, permissions visualization, and compliance reporting (GDPR, HIPAA, SOX).
 - Explain how 1-click recovery uses the last good snapshot to restore impacted shares rapidly.
+:::
+
+### Establishing the incident timeline
+
+For the finance share alert, preserve the original event window before changing policy. Record the first unusual rename, first unknown extension, affected paths, user identity, client address, and policy action. These details let the storage administrator, identity team, and endpoint responder compare one timeline. If the alert says a client was blocked, verify the policy result and check for later writes from another address or identity. A successful block event is evidence about one session, not proof that every affected path is clean.
+
+Several explanations can produce a burst of file activity. A scheduled finance export may create and rename many files. A backup or antivirus scan may increase reads. Ransomware can also produce rapid renames and unfamiliar extensions. Compare the observed paths and time with the approved job schedule, then inspect whether the activity matches the documented process and expected account. If the account, client, or file pattern differs, keep the incident open and escalate through the established response process. Do not suppress a signal solely because the timestamp is near a scheduled job.
+
+Snapshot choice requires a second timeline. Find the first confirmed suspicious write, then identify a recovery point before it. Confirm that the candidate snapshot is available and that representative restored files open with expected permissions. Coordinate recovery with the share owner because a restore can replace legitimate changes made after that point. Capture audit evidence before remediation where policy permits, and record the selected recovery point and validation result in the ticket. Endpoint containment and storage recovery address different parts of the incident; neither substitutes for the other.
 
 ## Summary
 

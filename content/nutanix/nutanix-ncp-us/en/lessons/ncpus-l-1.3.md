@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your security team flags an advisory that requires updating both Nutanix Files and Nutanix Objects software in production before the end of the month. Both services run on a cluster supporting clinical shares, VDI user profiles, and nightly backup archives. Downtime for all users is not acceptable. You are assigned to prepare the maintenance plan, verify compatibility across AOS, Prism Central, Files, and Objects, execute pre-checks, run the rolling upgrade cleanly, and confirm healthy operations afterward.
+:::
 
 ## What you need to know
 
@@ -90,21 +90,31 @@ To execute the quarterly upgrade window cleanly, follow this step-by-step runboo
 8. **Verify end-to-end functionality:** Mount an SMB and NFS share to confirm read/write access and authentication. Run an S3 list/PUT/GET smoke test against the Objects endpoint. Confirm replication schedules resume normally.
 9. **Close the change ticket:** Record the new running versions, upgrade start/end timestamps, any warnings observed, and post-upgrade health snapshots.
 
-## Common pitfalls
+### Diagnose maintenance symptoms and document the handoff
 
+A growing Objects replication backlog can reflect a busy but healthy processing path, a network constraint, a paused or failed relationship, or resource pressure. Compare the trend, age, throughput, error details and network state with a normal interval. Ask the data owner whether the archive volume was expected. For a Files warning, compare its timestamp with client reports and service events. Check SMB and NFS operations with representative clients and identities. Success for an administrator on the management network cannot establish that clinical clients on another subnet can use their shares.
+
+Before closing the change, record the old and new versions, timestamps, sequence, prechecks, health and client results. Assign outstanding warnings and ask the application owner to confirm normal operation. For each reported issue, capture the protocol, source subnet, user or application identity, time, operation and error. Compare the report with the update timeline. Separate name resolution, authentication, share permissions and service health for Files access problems. Distinguish Objects authentication failures from TLS trust and endpoint reachability. Preserve logs and change one relevant factor at a time.
+
+:::predict The maintenance review finds the target Files release requires a newer AOS level, the cluster has an active node rebuild, and the Objects endpoint certificate expires in twelve days. Which evidence should block the current window, and what should be sequenced first?
+The active rebuild and the documented version prerequisite both require resolution before the storage service update. Follow the vendor supported sequence for the required platform level, pausing between layers for health checks. The certificate expiry is an independent maintenance item that should be scheduled and client-tested, but it does not by itself establish upgrade incompatibility. Do not start a rolling service update while resiliency work is active or skip the required AOS prerequisite.
+:::
+
+:::warning Common pitfalls
 - **Skipping the compatibility matrix.** Upgrading Files or Objects without checking AOS, Prism Central, and DR partner requirements can cause unsupported states or blocked features.
 - **Starting an upgrade with insufficient CPU or memory headroom.** During a rolling update, remaining FSVMs or worker VMs carry extra traffic. Saturated clusters risk latency spikes or stalled upgrades.
 - **Forgetting TLS certificate expiration dates.** Even on an up-to-date Objects store, an expired S3 endpoint certificate breaks backup and analytics clients immediately.
 - **Running upgrades during active node rebuilds or replication storms.** Layering maintenance on top of degraded resiliency increases risk if another component faults.
 - **Neglecting post-upgrade validation.** Always test real protocol operations (SMB, NFS, S3) instead of assuming a green task bar guarantees healthy client access.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how rolling, non-disruptive upgrades work in Nutanix Files (one FSVM at a time) and Nutanix Objects.
 - List the critical pre-upgrade checks: compatibility matrix, NCC health, capacity headroom, active tasks, and DNS/NTP/AD reachability.
 - Identify the safe sequencing order across Prism Central, AOS, and storage services.
 - Describe routine maintenance tasks including scaling VMs, TLS certificate rotation, and capacity monitoring.
 - State the required post-upgrade validation steps for SMB, NFS, and S3 endpoints.
+:::
 
 ## Summary
 
