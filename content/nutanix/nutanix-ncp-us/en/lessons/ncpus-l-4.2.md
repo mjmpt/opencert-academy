@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Two urgent tickets land after overnight batch processing. First, your enterprise backup tool reports failed uploads to Nutanix Objects with `SignatureDoesNotMatch` and certificate trust warnings after a weekend host rebuild. Second, a DevOps team reports that an automated cleanup script receives `AccessDenied` when trying to purge old logs from a compliance bucket. Before relaxing permissions or regenerating every key in production, you need a methodical approach to diagnose Nutanix Objects health, S3 endpoints, TLS, NTP, IAM policies, WORM locks, and bucket growth.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,39 @@ Work through both overnight tickets step by step:
 7. **Audit capacity and multipart hygiene:** While inside the bucket view, confirm lifecycle rules exist to expire old versions and abort incomplete multipart uploads.
 8. **Document and validate:** Re-run a small backup verification job and confirm Ticket 1 clears. Close Ticket 2 with documented retention dates and updated cleanup expectations.
 
-## Common pitfalls
+:::predict The Objects endpoint presents a certificate that the rebuilt backup host does not trust. The job reports a TLS warning before its S3 request returns a signature result. What should the administrator verify first?
+Verify that the job uses the expected endpoint name and that the certificate chain presented to the rebuilt host is current and trusted by its configured certificate authorities. The failure occurs at TLS establishment, before bucket policy or a signature can be evaluated normally. Do not disable certificate validation or rotate access keys until the trust path is confirmed.
+:::
 
+:::warning Common pitfalls
 - **Regenerating access keys for a clock skew or TLS error.** Keys are innocent when NTP drift or untrusted certificates break requests.
 - **Disabling TLS certificate verification in production scripts.** Turning off SSL checks hides expired certs and exposes credentials to interception.
 - **Assuming WORM failures are IAM bugs.** WORM intentionally blocks deletion even for privileged accounts until the retention timer expires.
 - **Forgetting to check non-current versions during capacity alerts.** A standard object listing only shows current versions, hiding terabytes of retained history.
 - **Blaming Objects worker VMs for client-side network bottlenecks.** Always compare client upload path, proxy throughput, and DNS resolution alongside Prism Central metrics.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Interpret common S3 errors: `RequestTimeTooSkewed` (NTP drift), `SignatureDoesNotMatch` (keys/signing), TLS cert failures, and `AccessDenied` (IAM or WORM).
 - Explain why WORM prevents deletion or overwrite even by privileged credentials until retention expires.
 - Diagnose hidden bucket bloat caused by object versioning and incomplete multipart uploads.
 - Apply a structured triage flow from client/DNS/TLS/NTP through IAM/WORM down to Objects worker VMs and AOS health.
 - Recognize when scaling worker VMs or checking WAN bandwidth resolves slow S3 transfers or replication lag.
+:::
+
+### Read the failure at the layer that produced it
+
+Capture the exact endpoint, bucket, operation, client time, response code, and request timestamp from the failed backup. A TLS trust warning occurs before the service can make a normal bucket authorization decision. Check that the client connects to the expected endpoint name and that the presented certificate is current and trusted by that client. A recent host rebuild makes a missing internal certificate authority chain plausible, but it does not prove the Objects certificate is wrong. Compare the certificate chain seen by the client with the approved endpoint configuration. Avoid disabling certificate validation as a diagnostic shortcut because that removes protection from the connection.
+
+A signature error has several competing explanations. A secret may be stale, the request may use a different key than the operator expects, the canonical request may differ because of endpoint or path handling, or client time may be outside the accepted range. Establish whether the TLS session succeeds first. Then compare a controlled request from the same client with a known-good client configuration, checking the configured key identifier without exposing secret values in the ticket. Verify client time synchronization and record the offset. If correcting time resolves the request while credentials remain unchanged, that evidence favors a signing-time issue over a rotated key. If only one application fails and a supported client succeeds with the same account, review that application's endpoint and signing configuration before rotating credentials.
+
+For the cleanup job, split “AccessDenied” into identity, policy, and retention questions. Confirm which access key identifier the job uses, which principal it maps to, and whether that principal has the required action on the exact bucket and object scope. Inspect the effective policy and any applicable bucket controls. Do not grant broad bucket administration to test a narrow delete failure. If reads and uploads succeed but deletion fails only for objects under a compliance retention rule, a WORM protection is a stronger explanation than a broken key. Check retention dates and legal holds through the approved administrative view. A protected object should remain protected until its configured condition expires; an error is not permission to weaken retention.
+
+### Distinguish workload pressure from storage growth
+
+A rise in bucket usage may reflect retained object versions, incomplete multipart uploads, or the expected data set. Compare the growth interval with job logs and the bucket's versioning and retention configuration. An incomplete multipart upload is not equivalent to a completed object and should be handled using the supported lifecycle or cleanup process. Confirm ownership and age before removing anything. A sudden latency rise across unrelated clients points toward service or worker resource pressure, while one slow backup stream with healthy peer requests may be limited by its client or network path. Use timestamps and operation latency to distinguish those scopes.
+
+Document the sequence of checks so another administrator can reproduce the diagnosis without receiving secret material. Record endpoint names, certificate status, time offset, key identifier, policy decision, retention evidence, and service health. Keep access keys out of logs and screenshots. After a narrow correction, repeat the same operation and verify both its response and the resulting object state. For a delete test, use a disposable object outside protected production data. This prevents a successful test from becoming an irreversible data change.
 
 ## Summary
 

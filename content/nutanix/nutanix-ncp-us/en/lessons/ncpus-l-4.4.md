@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 You are two hours into an approved weekend maintenance window to upgrade Nutanix Files and Nutanix Objects. The Files pre-upgrade check refuses to proceed due to an environment warning, and later in the window a rolling Objects upgrade pauses with one component failing to restart cleanly. Application teams are monitoring the status channel closely. Clicking retry repeatedly or force-rebooting virtual machines could turn a recoverable pause into a production outage. You need a calm, methodical process to inspect task logs, resolve root blockers, protect active workloads, and know when to escalate to Nutanix Support.
+:::
 
 ## What you need to know
 
@@ -82,21 +82,41 @@ To resolve both stalled upgrades during your Saturday window safely, follow this
 7. **Complete post-recovery validation:** Once the upgrade finishes, confirm all FSVMs and Objects worker VMs report healthy, verify zero lingering upgrade alerts, and execute real SMB, NFS, and S3 read/write tests.
 8. **Update the maintenance runbook:** Record the blocker, resolution, and new pre-check step so the next quarterly upgrade avoids the same pause.
 
-## Common pitfalls
+:::predict During a Files upgrade, the pre-check names insufficient free space on one FSVM staging filesystem. Peer FSVMs continue serving SMB requests, and cluster storage has free capacity. What should the change owner do before starting the upgrade again?
+Record the exact FSVM and pre-check output, inspect that staging filesystem, and use the supported procedure to remove only verified obsolete staging files or otherwise restore required headroom. Cluster free capacity does not establish free space inside the named VM filesystem. Healthy peers support continued service while the blocker is handled. Do not bypass the pre-check or delete system VM data speculatively.
+:::
 
+:::warning Common pitfalls
 - **Clicking retry repeatedly on a stalled upgrade.** Repeating the same failing step without resolving the root cause can compound task locks and extend the maintenance window.
 - **Force-deleting or restoring snapshots of a single system VM.** FSVMs and Objects VMs maintain cluster-wide state; destructive manual recovery risks splitting metadata or losing data.
 - **Ignoring prerequisite upgrade order.** Upgrading storage services before required Prism Central or AOS updates triggers avoidable compatibility blocks.
 - **Forgetting offline bundle integrity checks.** Corrupted downloads or blocked proxy URLs frequently masquerade as software bugs during dark-site upgrades.
 - **Leaving the maintenance window without running protocol smoke tests.** Always confirm active SMB, NFS, and S3 operations after clearing an upgrade stall.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the five core upgrade failure categories: compatibility/path, health blockers, capacity/resource headroom, DNS/NTP/cert/network, and stuck tasks.
 - Explain why pre-upgrade check failures should be investigated and resolved rather than bypassed.
 - Describe safe first checks when a rolling upgrade stalls on one FSVM or Objects VM (assess client impact, check task details, VM state, DNS/NTP, disk space).
 - Know what NOT to do during a stalled upgrade (no force-deleting system VMs or blind retries).
 - List the diagnostic artifacts to gather before escalating to Nutanix Support (NCC output, logs, exact versions, task ID, timestamps).
+:::
+
+### Treat the task record as a timeline
+
+For each blocked upgrade, preserve the task identifier, target component, software versions, phase, last progress update, exact check name, and timestamp. A percentage alone is weak evidence. A task may pause while a component drains connections or waits for a peer, so compare the elapsed time with the task's recent events and service health. If the task record is still advancing and clients remain healthy, a deliberate wait with monitoring may be safer than restarting it. If the same component reports the same failure repeatedly and no progress occurs, stop retries and collect evidence.
+
+Separate a pre-check rejection from a rolling-step failure. A pre-check has not established that the software payload itself is defective. Read the failed check and identify its scope. A version compatibility failure calls for checking the supported path and prerequisites. A resource warning calls for measuring the relevant filesystem or VM headroom. A DNS or NTP warning calls for confirming name resolution and time synchronization from the affected service network. Resolve only the condition named by evidence, then rerun the pre-check. Clearing unrelated alerts can add risk and obscure the original blocker.
+
+During a rolling update, first ask whether peer Files controllers or Objects workers continue serving traffic. Use representative SMB, NFS, or S3 operations and compare results with the service's normal baseline. A single worker marked unavailable with successful requests through peers is different from a cluster-wide service outage. For the affected VM, inspect power state, resource pressure, disk fullness, and relevant service logs using supported read-only tools. A VM that is powered on is not necessarily ready, and a failed health check does not by itself establish data corruption.
+
+### Resolve plausible causes with narrow tests
+
+If package staging fails, compare the expected package, checksum or signature evidence, repository reachability, and available staging space. Do not assume a proxy issue from a generic download error. If a certificate or authentication message appears during service restart, check the certificate validity and trust chain, directory dependencies, DNS answers, and time alignment. A failure immediately after a network change raises the priority of that change, but compare the component's logs and a healthy peer before assigning cause.
+
+For a resource concern, inspect the specific VM or filesystem named in the task. Cluster-wide free capacity can hide a full system partition on one worker. Conversely, low free space on a VM unrelated to the failing step may not explain the pause. Use the exact affected component and timestamp to connect resource evidence to the task. Preserve logs before cleanup, and remove only known obsolete staging material under the approved procedure.
+
+Escalation is appropriate when supported read-only checks cannot explain a repeated failure, when the task state is ambiguous, or when recovery could affect shared metadata or client availability. Provide support with the task UUID, versions, timestamps, exact errors, health output, and a concise change timeline. Avoid deleting system VMs, force-killing upgrade processes, or reverting an isolated VM snapshot without explicit supported guidance. After completion, confirm component health and perform protocol-level reads and writes with approved test data. A green task status alone does not demonstrate that clients can use the service.
 
 ## Summary
 

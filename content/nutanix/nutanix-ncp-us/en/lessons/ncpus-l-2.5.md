@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your enterprise operates twelve regional offices, two core datacenters, and public cloud analytics workloads. Legacy file servers, standalone SAN arrays, and disconnected object appliances have created storage silos with inconsistent security policies and rising renewal costs. Before approving consolidation onto Nutanix Unified Storage, leadership asks you to explain the data management capabilities across Files, Volumes, and Objects, including global visibility, data age tiering, migrations, efficiency features, and licensing implications.
+:::
 
 ## What you need to know
 
@@ -87,21 +87,60 @@ To present an actionable consolidation and data management plan to leadership, f
 7. **Apply unified governance:** Enforce per-user quotas on Files, lifecycle expiration rules on Objects, thin provisioning on Volumes, and centralized audit reporting through Data Lens and Nutanix Central.
 8. **Review quarterly:** Revisit growth trends, tiering savings, and license consumption every quarter to keep storage costs predictable.
 
-## Common pitfalls
+:::predict The regional engineering share contains 18 TiB, with 11 TiB untouched in the age report. The owner requires retention and users rely on the current path. What is the next appropriate action?
+Validate an approved object target and recall behavior with the owner, then pilot tiering while preserving the share namespace. Record source-cluster licensed capacity and verify user access after the pilot. The report identifies a placement candidate, while the retention requirement rules out deletion.
+:::
 
+```oca-lab
+{
+  "id": "ncpus-25-regional-tiering-branch",
+  "type": "branch",
+  "title": "Review a regional Files tiering proposal",
+  "prompt": "Use the engineering share evidence to select a controlled next step.",
+  "start": "candidate",
+  "nodes": {
+    "candidate": {
+      "prompt": "The share is 18 TiB, with 11 TiB untouched. The owner requires retention and users rely on its current path. What should happen next?",
+      "choices": [
+        {"label": "Delete the untouched data because the age report proves it is obsolete.", "verdict": "avoid", "outcome": "This would violate the stated retention requirement.", "explain": "The report describes access history, not business value or authorization to delete. Keep the records and evaluate an approved tiering destination."},
+        {"label": "Validate an approved target and recall behavior, then run a limited tiering pilot that preserves the share path.", "verdict": "best", "outcome": "The pilot tests placement while retaining user access.", "explain": "The owner’s retention constraint and path dependency are explicit. A pilot can verify recall, permissions, and transparency before wider policy use.", "next": "capacity"}
+      ]
+    },
+    "capacity": {
+      "prompt": "The pilot places 2 TiB on a secondary Nutanix Objects cluster. What belongs in the source-cluster capacity review?",
+      "choices": [
+        {"label": "Count only hot flash because tiered content has left the source cluster.", "verdict": "avoid", "outcome": "The estimate omits tiered capacity from the source obligation.", "explain": "The lesson’s NUS rule says tiered capacity remains licensed at the primary source cluster. Placement on a secondary target does not remove that accounting requirement."},
+        {"label": "Include the tiered amount in the primary source cluster’s licensed usable capacity calculation.", "verdict": "best", "outcome": "The review follows the stated source licensing rule.", "explain": "Data placement changed, but the stated source accounting did not. Record the tiered amount with the primary cluster evidence."}
+      ]
+    }
+  },
+  "trademark": "Illustrative Nutanix Unified Storage exercise. Nutanix is a trademark of Nutanix, Inc. OpenCert Academy is not affiliated with Nutanix."
+}
+```
+
+:::warning Common pitfalls
 - **Forgetting that tiered data is still licensed at the primary cluster.** Estimating NUS licenses using only active hot flash capacity leads to compliance shortfalls during renewal audits.
 - **Treating all three protocols as interchangeable.** Storing high-IOPS transactional databases on Objects or using Files for raw block cluster witnesses creates severe performance and stability problems.
 - **Enabling aggressive tiering without checking recall patterns.** Tiering frequently scanned analytics folders to distant cloud storage increases latency and egress charges.
 - **Skipping dark-data analysis before migrating.** Migrating decades of obsolete duplicates wastes expensive flash capacity and slows cutover schedules.
 - **Ignoring IAM and audit consistency across sites.** Unified management only delivers security value when access policies are standardized across edge, core, and cloud.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how NUS consolidates Files, Volumes, and Objects under unified management (Prism and Nutanix Central).
 - Describe data age analytics and intelligent tiering from Files to Nutanix Objects, AWS S3, Wasabi, or Azure Blob.
 - Recall the NUS licensing rule for tiered capacity (licensed at the source primary cluster; no duplicate license on a secondary Nutanix target).
 - Identify native migration for both SMB and NFS shares plus API automation support.
 - Explain Geo-Federated Global Namespaces and Smart Sync for distributed edge, core, and cloud environments.
+:::
+
+### Evidence before tiering
+
+For the regional engineering share, 18 TiB is visible and 11 TiB has no recorded access during the report period. The owner confirms that quarterly close records must be retained, and users depend on the existing share path. These facts support a tiering pilot, not deletion. Validate the approved target, recall behavior, permissions, and user experience with a small dataset. A quiet access history describes observed use; it does not establish that the records have no business value.
+
+Two causes can explain a rising capacity curve. Active project work may be growing, or old content may be accumulating because a lifecycle process stopped. Compare dated growth reports with age distributions by share. Growth concentrated in recently active directories supports a forecast and capacity plan. Growth concentrated in older directories supports an investigation of policy status and target health. A single cluster total cannot distinguish the causes.
+
+Protocol selection is another separate decision. A shared drive points to Files, a VM block device to Volumes, and an S3 API application to Objects. Similar capacity does not make their access semantics equivalent. Record the application protocol, protection requirement, access pattern, and recovery expectation before selecting a destination. For a migration, compare representative file counts and permissions, test dependent jobs against the new path, and retain a rollback point. A completed copy does not prove that the application is ready.
 
 ## Summary
 

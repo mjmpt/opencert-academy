@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During a busy Tuesday morning, three separate tickets escalate to your queue: (1) Windows users report "Access Denied" or password prompts when mapping an SMB home directory, (2) a Linux compute script fails to write output to a multiprotocol share, and (3) one engineering team complains that saving any new file fails even though Prism shows terabytes of free cluster space. Jumping straight to rebooting FSVMs would disrupt healthy users. Instead, you must follow a systematic troubleshooting flow spanning client connectivity, DNS/NTP, Active Directory, quotas, multiprotocol identity mapping, and FSVM health.
+:::
 
 ## What you need to know
 
@@ -83,21 +83,89 @@ Work through the three Tuesday morning tickets in order using this diagnostic ru
 6. **Verify resolution from affected clients:** Ask one user from each group to repeat the exact failing action (map share, write test file, save engineering output).
 7. **Document root cause and prevention:** Record the findings, fix applied, and follow-up action (for example, adding NTP monitoring or switching a heavy folder to a distributed share) in each ticket.
 
-## Common pitfalls
+:::predict A Windows client resolves the Files share name and opens the SMB connection. The user's login succeeds, but that account receives Access Denied on one home directory. A second user can create a test file in the same directory, and Prism shows cluster capacity available. Which evidence should you check next, and what should you avoid changing?
+Compare the affected user's effective share and directory permissions and group membership with the successful user's access, while confirming the identity presented by the client. The connection and successful authentication make DNS and basic transport less likely causes. Available cluster capacity does not rule out a user quota, but the second user's successful write makes a broad service failure unlikely. Preserve the ACL and do not grant broad access or reboot healthy FSVMs.
+:::
 
+```oca-lab
+{
+  "id": "ncpus-l-4-1-files-triage-branch",
+  "type": "branch",
+  "title": "Triage the Files access tickets",
+  "prompt": "Use the recorded protocol, identity, and capacity evidence to choose safe next checks.",
+  "start": "smb_scope",
+  "nodes": {
+    "smb_scope": {
+      "prompt": "The SMB name resolves and the session opens. One account is denied on one home directory, while a second account writes a test file there. What should you compare next?",
+      "choices": [
+        {
+          "label": "Restart every FSVM because any Access Denied message proves the file service is unhealthy.",
+          "verdict": "avoid",
+          "outcome": "Healthy users could be disrupted without addressing the evidence",
+          "explain": "The same directory accepts a write from another account, and the SMB session opens. Those observations do not support restarting all controllers as the next diagnostic step."
+        },
+        {
+          "label": "Compare the affected account's effective directory and share permissions, group membership, and presented identity with the successful account.",
+          "next": "linux_identity",
+          "verdict": "best",
+          "outcome": "The investigation follows the account-specific scope",
+          "explain": "The working session and second user's write narrow the issue toward the affected identity or its permissions. Record the current ACL before making a narrowly scoped, approved change."
+        }
+      ]
+    },
+    "linux_identity": {
+      "prompt": "The Linux job mounts the share but cannot write. Its numeric UID and GID differ from the mapped identity used by the Windows account that owns the directory. What should you validate?",
+      "choices": [
+        {
+          "label": "Make the entire share writable by every user so the batch job can finish immediately.",
+          "verdict": "avoid",
+          "outcome": "The symptom is hidden by weakening data permissions",
+          "explain": "The observed mismatch points to identity mapping. A blanket permission change exposes unrelated data and would not explain which identity the service evaluates."
+        },
+        {
+          "label": "Verify the approved cross-protocol identity mapping and test a controlled write in an approved directory using the job's mapped identity.",
+          "verdict": "best",
+          "outcome": "The cross-protocol identity hypothesis gets a bounded test",
+          "explain": "A mounted share with a numeric identity mismatch can deny writes even when the path is reachable. A controlled test can confirm mapping without broadening production permissions."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Nutanix Files troubleshooting exercise. Nutanix is a trademark of Nutanix, Inc. OpenCert Academy is not affiliated with or endorsed by Nutanix."
+}
+```
+
+:::warning Common pitfalls
 - **Rebooting FSVMs as the first troubleshooting step.** Rebooting healthy FSVMs disrupts unaffected users and erases transient diagnostic evidence.
 - **Disabling quotas permanently to clear a ticket.** Clear the offending files or approve a justified quota increase so a single user cannot exhaust cluster space later.
 - **Connecting to SMB shares by IP address during testing.** Always test using the FQDN so Kerberos behaves the same way it does for end users.
 - **Ignoring NTP drift on one node or FSVM.** Subtle clock drift breaks Kerberos intermittently depending on which FSVM handles the client session.
 - **Assuming free cluster TiB rules out a full share.** Share-level and per-user hard quotas report disk-full errors independently of cluster free space.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Apply a layered triage process: FSVM/cluster health, network/DNS, NTP/AD authentication, permissions/mapping/quotas, and performance/tiering.
 - Explain why clock skew or accessing by IP breaks Kerberos authentication on SMB shares.
 - Identify why "disk full" errors occur when cluster free capacity is high (hard per-user or share quotas).
 - Diagnose multiprotocol permission failures caused by missing or incorrect SID-to-UID/GID user mapping.
 - Recognize when tiering target outages or expired credentials block opening cold files while hot files still work.
+:::
+
+### Separate identity, permission, and capacity evidence
+
+A useful ticket records one affected user, one unaffected user, the exact share path, protocol, client host, timestamp, and the complete error. “The share is broken” is not enough to distinguish a name-resolution failure from an authorization decision. If the SMB name fails to resolve but a documented alternate endpoint succeeds, investigate DNS records and client resolver state before touching share permissions. If the name resolves and the TCP session opens, continue upward to authentication and authorization. A successful connection from one subnet does not prove that every client VLAN has the same route or name-service view.
+
+For Windows access, compare the affected account with a known-good account and check whether the failure occurs before or after credential acceptance. Repeated prompts can result from an incorrect server name, stale client credentials, a trust or time problem, or an account that cannot authenticate to the directory. An “Access Denied” response after authentication shifts attention toward share and file permissions, group membership, and the identity used by the request. Do not reset a password simply because a prompt appeared. First establish which identity the client presented and whether other services accept that identity.
+
+For the Linux batch job, capture the numeric user and group IDs, mount options, mount target, and a read-only listing of the affected directory. A process may have a valid mount and still lack write permission. In a multiprotocol share, compare the identity mapping for the same person across Windows and Linux. A name that looks identical can resolve to different identifiers, producing a mismatch that appears to be a filesystem permission problem. Test with a controlled file in an approved test directory, not by broadening permissions on production data.
+
+Capacity evidence needs the same care. Free space in the AOS cluster does not guarantee that a user's Files quota has room for another file. Compare the user's used and assigned quota with the size of the attempted write, then check whether the share or directory has a separate limit. If a small file also fails for one user while others can write, quota is a weaker explanation than identity or permissions. If many users fail at once and service health degrades, inspect FSVM resource and service status before changing individual ACLs.
+
+### Resolve competing explanations with scope
+
+Use scope as evidence. One account failing on one directory suggests identity mapping or an ACL. One account failing across multiple directories suggests account state or group membership. Multiple accounts failing on one share points toward share configuration or a path-specific condition. Multiple shares and protocols failing together makes a shared dependency or FSVM health issue more plausible. These are prioritization clues, not proof. Confirm each with timestamps and a comparison that changes one variable at a time.
+
+Keep the original permissions intact while gathering evidence. Export or record the relevant ACL and share settings before an approved correction. If a change is needed, apply the narrowest documented change and retest using the same account, host, path, and operation that failed. A successful directory listing does not prove a write succeeded. Close the ticket only after the actual workload can create, read, and remove an approved test file and the result is recorded for both protocols where multiprotocol access is involved.
 
 ## Summary
 

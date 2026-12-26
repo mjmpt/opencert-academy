@@ -23,9 +23,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Your company manages petabytes of unstructured data spread across on-premises Nutanix Files shares, Nutanix Objects stores, and public cloud S3 buckets. Operations teams know total terabytes consumed, but they cannot tell which folders hold active business files versus forgotten project archives from five years ago. Before approving a new flash cluster purchase, the CIO assigns you to onboard the environment into Nutanix Data Lens, analyze data age and access patterns, recommend smart tiering policies, visualize risk score trends, and automate recurring reports for compliance and storage leadership.
+:::
 
 ## What you need to know
 
@@ -86,21 +86,37 @@ To deliver the CIO's analytics review and reclaim wasted flash capacity, follow 
 7. **Configure automated reports:** Create a monthly executive capacity summary for IT leadership, a weekly anomaly/risk digest for security, and compliance-ready audit trail exports for auditors. Forward critical security events to your SOC tool if integrated.
 8. **Track results after tiering:** Re-check dashboards 30 days after applying tiering policies to measure reclaimed primary flash, verify user access remains healthy, and update capacity forecasts.
 
-## Common pitfalls
+:::predict Four regional sites show that one share’s reported cold-data percentage doubled after its access-event collection stopped for three days. Should the operator recommend tiering that share based on this report?
+No. Restore or verify event collection and rerun the analysis over a comparable period before recommending placement. The collection gap makes the apparent age increase unreliable. Keep the share’s current policy until the owner reviews complete data and confirms a tiering candidate.
+:::
 
+:::warning Common pitfalls
 - **Using SaaS Data Lens for restricted dark sites.** Environments barred from cloud telemetry must use the self-managed on-premises Data Lens deployment.
 - **Confusing Data Lens visibility with automatic deletion.** Data Lens identifies cold data and drives tiering/reporting policies; review retention rules with legal and data owners before deleting files.
 - **Ignoring permission hygiene during capacity reviews.** Reclaiming disk space without reviewing broad share permissions leaves sensitive data exposed.
 - **Expecting Data Lens on-premises to monitor native AWS S3 buckets.** Note that Data Lens SaaS supports Nutanix Files, Objects, and Amazon S3, while Data Lens on-premises covers Files and Objects deployed in your datacenter.
 - **Running one-time reports instead of scheduling trends.** Point-in-time exports miss gradual risk drift and accelerating growth patterns.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain how Data Lens illuminates "dark data" using access patterns, file distribution, and capacity growth tracking.
 - Describe data age analytics (hot, warm, cold) and smart tiering to Nutanix Objects, AWS S3, Wasabi, and Azure Blob.
 - Contrast supported data sources and metadata locations between Data Lens SaaS and Data Lens on-premises.
 - Identify relative risk score trends, permissions visualization, and automated customizable reporting (including SOC integration such as CrowdStrike Falcon NGSIEM).
 - Recall compliance frameworks commonly supported by Data Lens auditing and reporting (GDPR, HIPAA, SOX).
+:::
+
+### Turn analytics into an operating decision
+
+In the regional review, a large cold-data number should begin a conversation with the data owner. It does not authorize removal or prove that a share can be moved without impact. Establish the report window, source coverage, and whether access events are complete for each location. A gap in telemetry can make active data appear old. Check collection status before comparing sites or presenting percentages to leadership. Keep the report’s scope next to every chart so that readers do not mistake partial coverage for a complete estate view.
+
+Competing explanations matter when access changes. A sharp rise may be a new application, a scheduled scan, a migration, or an unusual user workflow. Use the timeline, affected shares, account details, and file distribution to test each explanation. If a scheduled process accounts for the spike, document the owner and expected pattern. If only a few sensitive folders show new access from an unfamiliar identity, route it to security and preserve the audit details. A total-access graph cannot distinguish a valid bulk job from a targeted event.
+
+Risk score trends also need context. A higher relative score can reflect broad permissions, changes in access patterns, or a change in monitored scope. Compare the underlying permission view and trend interval before claiming that controls weakened. Record what changed, who owns the affected share, and which remediation has approval. After a permission correction, schedule a later report to confirm the trend rather than treating the change ticket as proof of sustained improvement.
+
+Tiering analysis should connect capacity estimates with user experience and policy. Model expected reclaimed primary capacity, identify the compatible target, and confirm recall expectations. Keep legal retention rules and source-cluster licensing in the decision record. Once a policy is applied, compare actual reclaimed capacity with the estimate, review access failures, and check whether new data growth erased the gain. Reports should show assumptions and dates so the next review can reproduce the conclusion.
+
+Automated reporting works when each audience receives evidence they can act on. Storage leaders need growth, usable capacity, and tiering outcomes. Security needs relevant access and permission changes. Auditors need defined periods and traceable records. Set report schedules and recipients through the approved administrative process, then verify delivery and scope. A dashboard that nobody receives does not create an operational control.
 
 ## Summary
 
