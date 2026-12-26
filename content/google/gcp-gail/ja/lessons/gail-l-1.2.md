@@ -1,14 +1,62 @@
 ---
 id: gail-l-1.2
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.2
 lang: ja
-title: "生成 AI のためのデータ：品質、種類、エンベディング、検索"
-summary: "データ品質の観点、構造化データと非構造化データ、ラベル付きとラベルなしのデータセット、ベクトルエンベディングが、Google Cloud 上の生成 AI の精度とコストをどのように形作るかを解説します。"
+title: 生成 AI のためのデータ：品質、種類、エンベディング、検索
+summary: データ品質の観点、構造化データと非構造化データ、ラベル付きとラベルなしのデータセット、ベクトルエンベディングが、Google Cloud 上の生成 AI の精度とコストをどのように形作るかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/embeddings
+  title: Embeddings APIs overview
+  checked: 2026-12-13
+  expect:
+  - capture the meaning
+  - Semantic search
+  - Outlier Detection
+  - text and multimodal embedding models
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/vector-search/overview
+  title: Vector Search
+  checked: 2026-12-13
+  expect:
+  - Dense embeddings
+  - Sparse embeddings
+  - Hybrid search
+  - Dataset size and restricts
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning/supervised-tuning
+  title: About supervised fine-tuning for Gemini models
+  checked: 2026-12-13
+  expect:
+  - Extractive question answering
+  - 1GB for JSONL
+  - us and eu multi-region endpoints
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag
+  title: Use Agent Platform Feature Store in RAG Engine
+  checked: 2026-12-13
+  expect:
+  - approximate nearest neighbors
+  - BigQuery table or view
+  - CreateRagCorpus API
+- url: https://cloud.google.com/products/gemini-enterprise-agent-platform/pricing
+  title: Google Cloud pricing for Gemini Enterprise Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Vector Search
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 オンラインのアパレル小売業者は、3 週間のテストの後、最初の生成 AI パイロットを経営陣に報告しますが、結果は期待外れでした。「Black summer dress」を検索したショッパーは、タイトルにブランドコードしか書かれていない関連性の高いノースリーブ商品を見つけられません。一方、別のカタログ分類のファインチューニングのテストでは、商品部門ごとにスプレッドシートの書式が異なっていたため、不安定なラベルが生成されます。セキュリティレビュー担当者は、ファインチューニングと検索に関する顧客管理の暗号化キーとデータの所在地についても懸念を示しています。支出を拡大する前に、小売の経営陣は、データ品質、データの種類、ラベル付きとラベルなしのレコードの違い、エンベディングが生成 AI の結果をどのように左右するかを明確に理解する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -63,41 +111,45 @@ Vector Search は 3 つの検索モードをサポートします。密なエン
 オンライン小売業者の失敗しているパイロットを修正するため、データリーダーは、検索の問題とチューニングの問題を切り分け、評価を再実行する前に基盤となるデータ形式を標準化します。
 
 ```text
-Retail Data Remediation Plan (Agent Platform)
+小売データの改善計画（Agent Platform）
 
-1. Fix "Black summer dress" search (Unstructured + Unlabeled data)
-   * Generate text embeddings for descriptions/reviews and image embeddings for photos.
-   * Store chunk text, metadata, and FLOAT64 embeddings in BigQuery -> FeatureOnlineStore.
-   * Enable Hybrid search (dense + sparse embeddings) + restricts (in_stock = true, price).
-   * Connect FeatureView to RAG Engine via CreateRagCorpus API for grounded chat.
+1. 「黒い夏物ワンピース」の検索を改善（非構造化、ラベルなしのデータ）
+   * 説明とレビューからテキストの埋め込み、写真から画像の埋め込みを生成。
+   * 分割した本文、メタデータ、FLOAT64 の埋め込みを BigQuery に格納し、FeatureOnlineStore に連携。
+   * ハイブリッド検索（密と疎の埋め込み）と絞り込み条件（in_stock = true、価格）を有効化。
+   * CreateRagCorpus API で FeatureView と RAG Engine を接続し、チャットの回答に根拠を付与。
 
-2. Fix regional classification errors (Structured + Labeled data)
-   * Standardize category labels across regions into one schema (up to 1GB JSONL).
-   * Verify <= 131,072 tokens per example and reserve a validation split (max 5,000 rows).
-   * Run supervised fine-tuning on us or eu multi-region endpoint with thinking set low.
+2. 地域別の分類ミスを修正（構造化されたラベル付きデータ）
+   * 各地域のカテゴリラベルを共通スキーマに統一（JSONL は最大 1GB）。
+   * 各例が 131,072 トークン以下であることを確認し、検証用データを確保（最大 5,000 行）。
+   * us または eu のマルチリージョン エンドポイントで思考レベルを低く設定し、教師ありファインチューニングを実行。
 
-3. Governance check
-   * Keep tuned artifacts in us or eu multi-region (avoid global if CMEK/DRZ required).
-   * Enable VPC-SC and CMEK on RAG Engine; exclude sensitive PII from training JSONL.
+3. 管理要件の確認
+   * 調整後の成果物は us または eu のマルチリージョンに保管（CMEK/DRZ が必要ならグローバルを避ける）。
+   * RAG Engine で VPC-SC と CMEK を有効にし、学習用 JSONL から機密性の高い個人識別情報を除外。
 ```
 
 マルチモーダルエンベディングをハイブリッド検索と組み合わせ、ラベル付きの JSONL データセットを整理することで、この小売業者は、自然言語のクエリに対する検索の関連性を向上させ、同時に分類の誤りを減らします。
 
-## よくある落とし穴
+:::predict 青いジャケットを検索すると、よく似た販売終了品が出ます。古い説明は正確で、両商品の埋め込みも似ています。どこを改善しますか。
+回答を作る前に、最新の販売状況と商品 ID で候補を絞ります。在庫状況だけが異なる類似商品で試します。意味の近さから販売中かどうかは判断できません。
+:::
 
+:::warning よくある落とし穴
 - **検索こそが本当のギャップであるのに、ファインチューニングをすること。** ラベル付きのトレーニング例を追加しても、変化する商品カタログはインデックス化されません。動的な在庫には、エンベディング、Vector Search、RAG Engine を使いましょう。
 - **短い項目だけを使ってインデックスを作ること。** 短いタイトルだけからエンベディングを生成すると、異なる商品の区別がつかなくなります。ベクトル空間で意味を区別するために、説明、要約、属性を含めましょう。
 - **制限のないフィルターで Vector Search に負荷をかけること。** restricts が過剰になると、メモリ消費量とシャード数が増え、ホスティングコストが予想外に上がります。
 - **リージョンの暗号化の制限を無視すること。** グローバルエンドポイントで教師ありファインチューニングを実行すると CMEK と DRZ のサポートを回避することになり、グローバルでチューニングされたアダプターは米国リージョンに保存されます。
 - **チューニング済みモデルで制御された生成を有効のままにすること。** 教師ありファインチューニングを行った Gemini モデルに推論時の制御された生成の制約を適用すると、データの不整合が生じ、品質が低下します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 6 つのデータ品質とアクセシビリティの観点（完全性、一貫性、関連性、可用性、コスト、形式）を理解し、それらが RAG とチューニングの結果にどう影響するかを把握する。
 - 構造化データ（BigQuery テーブル、JSONL レコード）と非構造化データ（文書、レビュー、画像、音声、動画）、およびラベル付きとラベルなしのデータを区別する。
 - エンベディングが何であるか（意味的な距離を捉えた数値ベクトルの配列）を理解し、テキストのエンベディングとマルチモーダルのエンベディングをいつ使うかを知る。
 - 密なエンベディング（意味の類似性）、疎なエンベディング（キーワードの構文）、Vector Search のハイブリッド検索を比較し、ScaNN、再現率、restricts も併せて理解する。
 - 教師ありファインチューニングが適する場合（ラベル付き JSONL データを使う明確に定義されたタスク）と、Feature Store を使う RAG Engine が適する場合（大規模で変化する企業のコーパス）を見分ける。
+:::
 
 ## まとめ
 

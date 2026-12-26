@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Six months after launching a customer support agent on Gemini Enterprise Agent Platform, an e-commerce company notices falling resolution rates and rising customer complaints. Return-policy rules changed last month, traffic shifted toward mobile voice transcripts, and engineering just received notice that the underlying Gemini model version will reach its retirement date next quarter. Operations leaders want a clear plan to track key performance indicators (KPIs), detect quality drift automatically, upgrade model versions without breaking workflows, audit every agent action for security, and keep RAG retrieval fast as the catalog grows.
+:::
 
 ## What you need to know
 
@@ -115,21 +115,25 @@ The e-commerce operations team puts a weekly and automated governance loop in pl
 
 Combining automated online scoring with pre-upgrade trace replay lets the team fix policy drift, verify replacement models, and prove compliance to auditors.
 
-## Common pitfalls
+:::predict The weekly quality score is flat, yet complaints from night staff have doubled. Which comparison should the owner request?
+Separate results by shift and request type. Check complaint counts against traffic, sample failed interactions and compare the same tasks across shifts. A small overnight workload can disappear in a weekly average.
+:::
 
+:::warning Common pitfalls
 - **Ignoring model retirement notices until endpoints fail.** Waiting past published retirement dates causes sudden production errors; track replacement model IDs early and test upgrades in staging.
 - **Evaluating only final answers instead of full agent traces.** An agent can give a plausible answer after calling the wrong tool or failing silently; inspect multi-turn traces and tool call metrics.
 - **Enabling Online Monitors on 100% of traffic without caps.** Unbounded online evaluation inflates evaluation costs; configure sampling percentages, trace filters, and max samples per run.
 - **Forgetting OpenTelemetry environment attributes.** Online Monitors and observability dashboards remain empty unless agents export required `gen_ai.*` spans and inference event details.
 - **Relying solely on IAM deny propagation during an active breach.** A deny rule can take minutes to propagate. Existing streams may continue until the next authorization check. Delete the runtime or reroute traffic, and apply the deny rule to block new calls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know that Gemini Enterprise Agent Platform publishes GA model lifecycle timelines and replacement model IDs, requiring teams to test and migrate before retirement dates.
 - Understand the four phases of Agent evaluation (Design, Execution, Scoring, Refinement) and capabilities like user simulation, environment simulation (injecting HTTP 503 or latency spikes), and multi-turn autoraters.
 - Recognize Online Monitors as the scheduled mechanism that catches quality drift in production by scoring sampled traces and exporting metrics to Cloud Monitoring.
 - Connect Cloud Observability to operational KPIs (latency percentiles, token usage, error rates, per-tool metrics) and dual-attribution audit logging (`is_agentic=true`).
 - Identify Feature Store as a BigQuery-backed managed online store that serves low-latency vector similarity search for RAG Engine at large scale.
+:::
 
 ## Summary
 

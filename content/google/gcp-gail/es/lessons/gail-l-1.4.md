@@ -1,14 +1,73 @@
 ---
 id: gail-l-1.4
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.4
 lang: es
-title: "Los modelos de base de Google: Gemini, Gemma, Veo y casos de uso multimodales"
-summary: "Cómo elegir entre las familias de modelos Gemini, Gemma, Veo, Lyria y Embedding de Google en Gemini Enterprise Agent Platform, y cómo diseñar prompts multimodales eficaces."
+title: 'Los modelos de base de Google: Gemini, Gemma, Veo y casos de uso multimodales'
+summary: Cómo elegir entre las familias de modelos Gemini, Gemma, Veo, Lyria y Embedding de Google en Gemini Enterprise Agent Platform, y cómo
+  diseñar prompts multimodales eficaces.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
+  title: Google models
+  checked: 2026-12-13
+  expect:
+  - deep work in complex
+  - long-horizon coding and autonomous
+  - Generates full-length music tracks
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma
+  title: Use Gemma open models
+  checked: 2026-12-13
+  expect:
+  - available in several sizes
+  - Mobile devices and laptops
+  - trained with human language
+- url: https://gemma.ai/
+  title: Gemma Documentation
+  checked: 2026-12-13
+  expect:
+  - Our most capable open models
+  - Quantization-Aware Training
+  - Tool calling
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/overview
+  title: Generate videos with Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Text to video
+  - First and last frames
+  - reproducible video outputs
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
+  title: Design multimodal prompts
+  checked: 2026-12-13
+  expect:
+  - Clear and detailed prompts
+  - Specify the output format
+  - degree of randomness
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - custom values for token sampling parameters
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+  title: Model versions and lifecycle
+  checked: 2026-12-13
+  expect:
+  - gemini-live-2.5-flash-native-audio
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un conglomerado de bienes de consumo y medios quiere estandarizar su cartera de modelos de base en cuatro equipos distintos. Su grupo jurídico necesita razonamiento profundo sobre contratos masivos con proveedores. Su equipo de marketing digital necesita imágenes de producto con personajes consistentes y videos de campaña cortos de 1080p o 4K generados a partir de fotos de referencia de la marca. Su grupo de atención al cliente quiere un chatbot rápido y de bajo costo con voz de texto a voz natural. Por último, su unidad de ingeniería de campo necesita un modelo abierto compacto que se ejecute localmente en portátiles resistentes en almacenes sin conexión. La dirección debe asociar cada caso de uso con la familia de modelos de Google adecuada y establecer pautas prácticas para el prompting multimodal.
+:::
 
 ## Lo que necesita saber
 
@@ -57,40 +116,44 @@ Elegir la familia de modelos de Google adecuada comienza con cuatro preguntas: �
 El conglomerado de bienes de consumo asigna cada uno de sus cuatro equipos a una familia de modelos adecuada y prueba un refinamiento de prompts multimodales para su revisión del catálogo visual.
 
 ```text
-Portfolio Assignment and Multimodal Prompt Refinement
+Asignación de cartera y refinamiento de prompts multimodales
 
-1. Team-to-Model Mapping
-   * Legal contract review       -> Gemini 4 Hydrogen (1M token context)
-   * Marketing image + video     -> Gemini 3 Pro Image (up to 14 refs) + Veo 3.1 / Omni 1.2 Flash
-   * Customer chat + voice agent -> Gemini 3.1 Flash-Lite + Gemini 3.8 Live / Flash TTS
-   * Field engineer laptop tool  -> Gemma 4 E4B (instruction-tuned, local via Ollama/llama.cpp)
+1. Asignación de equipos a modelos
+   * Revisión de contratos legales       -> Gemini 4 Hydrogen (contexto de 1M tokens)
+   * Imagen + vídeo de marketing     -> Gemini 3 Pro Image (hasta 14 referencias) + Veo 3.1 / Omni 1.2 Flash
+   * Chat de clientes + agente de voz -> Gemini 3.1 Flash-Lite + Gemini 3.8 Live / Flash TTS
+   * Herramienta para laptop de ingeniero de campo -> Gemma 4 E4B (ajustado a instrucciones, local mediante Ollama/llama.cpp)
 
-2. Multimodal Prompt Troubleshooting (packaging inspection photo)
-   Initial prompt  : "Describe this product label."
-   Problem         : Returns a generic paragraph instead of structured fields.
-   Refined prompt  : "Parse the product name, net weight, and allergen list from this image
-                      into JSON format. Think step by step if any text is partially obscured."
-   Sampling config : Use only controls supported by the selected model; validate required JSON fields in the application.
-   Storage check   : Grant roles/storage.objectViewer to Agent Platform Service Agent for gs:// URIs.
+2. Resolución de problemas de prompt multimodal (foto de inspección de empaque)
+   Prompt inicial  : "Describe esta etiqueta de producto."
+   Problema         : Devuelve un párrafo genérico en lugar de campos estructurados.
+   Prompt refinado  : "Analiza el nombre del producto, el peso neto y la lista de alérgenos de esta imagen
+                      al formato JSON. Piensa paso a paso si algún texto está parcialmente oculto."
+   Configuración de muestreo : Usar solo controles compatibles con el modelo seleccionado; validar los campos JSON requeridos en la aplicación.
+   Comprobación de almacenamiento   : Conceder el rol roles/storage.objectViewer al Agent Platform Service Agent para URI gs://.
 ```
 
 Al hacer coincidir cada carga de trabajo con su modalidad y su nivel de alojamiento exactos, la empresa evita ejecutar modelos de vanguardia pesados para chat de alto volumen y ofrece a los ingenieros de campo capacidad sin conexión mediante Gemma 4 E4B.
 
-## Errores comunes
+:::predict La campaña necesita una descripción de una foto proporcionada y un nuevo clip de vídeo basado en un guion gráfico aprobado. ¿Puede una sola prueba de comprensión de imágenes calificar ambas tareas?
+Pruebe la descripción de la foto frente a los detalles visibles. Evalúe por separado el vídeo generado con respecto al movimiento, la coherencia y el cumplimiento del guion gráfico. Comprender una imagen proporcionada no demuestra capacidad para generar vídeo.
+:::
 
+:::warning Errores comunes
 - **Usar un modelo de razonamiento insignia para un chat simple de alto volumen.** Los modelos de vanguardia como Gemini 4 Argon destacan en el razonamiento legal o financiero complejo, mientras que los modelos Flash-Lite mantienen el tráfico de alto volumen rápido y asequible.
 - **Desplegar Gemma preentrenado sin ajustar.** Las variantes base preentrenadas de Gemma no están entrenadas para seguir instrucciones de chat; utilice las variantes ajustadas a instrucciones, listas para usar, o ajuste primero el modelo base preentrenado.
 - **Escribir prompts multimodales vagos.** Pedir a un modelo que simplemente describa una imagen produce prosa; indique explícitamente los campos requeridos, el formato JSON o Markdown y el razonamiento paso a paso.
 - **Suponer que todos los modelos admiten controles de muestreo.** Consulte la documentación del modelo antes de configurar temperature, top-P o top-K. Google documenta modelos que ignoran los valores de muestreo personalizados.
 - **Olvidar los permisos de Cloud Storage para los archivos multimedia.** Las solicitudes multimodales `gs://` fallan con HTTP 403 a menos que el Agent Platform Service Agent (y el llamador de la Interactions API) tenga `roles/storage.objectViewer`.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Conozca los niveles de Gemini en Agent Platform: modelos de vanguardia y Pro (Argon admite hasta 1 millón de tokens de salida; Hydrogen tiene una ventana de contexto de entrada de 1 millón), Flash como caballo de batalla, Flash-Lite para eficiencia de costo, modelos de voz y TTS en vivo, y modelos de imagen de Gemini.
 - Entienda que Gemma es la familia de modelos abiertos de pesos ligeros de Google que se ejecuta en Agent Platform, GKE o dispositivos de borde locales, incluidas variantes especializadas como CodeGemma, PaliGemma, ShieldGemma 2 y MedGemma.
 - Reconozca Veo 3.1 y Gemini Omni 1.2 Flash para la generación, edición y escalado de video (además de `generation_config.seed` para la reproducibilidad), Lyria para la generación de música y Embeddings para la recuperación semántica.
 - Aplique las buenas prácticas de diseño de prompts multimodales: instrucciones específicas, ejemplos few-shot, descomposición en tareas, reglas de formato de salida y controles de muestreo según el modelo.
 - Asocie escenarios de negocio con familias de modelos según modalidad, latencia, costo, longitud de contexto y necesidades de pesos abiertos frente a API gestionada.
+:::
 
 ## Resumen
 

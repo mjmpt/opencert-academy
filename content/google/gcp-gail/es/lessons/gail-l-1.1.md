@@ -1,14 +1,57 @@
 ---
 id: gail-l-1.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.1
 lang: es
-title: "Conceptos básicos de la IA generativa: modelos, prompts, ajuste y tipos de aprendizaje"
-summary: "Definiciones fundamentales de inteligencia artificial, aprendizaje automático, procesamiento del lenguaje natural, modelos de base, ingeniería de prompts y personalización de modelos en Google Cloud."
+title: 'Conceptos básicos de la IA generativa: modelos, prompts, ajuste y tipos de aprendizaje'
+summary: Definiciones fundamentales de inteligencia artificial, aprendizaje automático, procesamiento del lenguaje natural, modelos de base, ingeniería
+  de prompts y personalización de modelos en Google Cloud.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide
+  title: Generative AI beginner's guide
+  checked: 2026-12-06
+  expect:
+  - field of machine learning
+  - called multimodal models
+  - safety filters to block prompts
+- url: https://docs.cloud.google.com/docs/ai-ml
+  title: AI and ML
+  checked: 2026-12-06
+  expect:
+  - natural language understanding technologies
+  - Gemini Enterprise Agent Platform
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+  title: Introduction to tuning
+  checked: 2026-12-06
+  expect:
+  - Parameter-efficient tuning
+  - Supervised fine-tuning
+  - Reinforcement learning fine-tuning
+  - Preference tuning
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design
+  title: Introduction to prompting
+  checked: 2026-12-06
+  expect:
+  - process of creating prompts
+  - called prompt engineering
+  - System instructions
+  - Few-shot examples
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un banco regional minorista celebra una reunión trimestral de dirección de productos para revisar tres propuestas internas de IA. El equipo de cumplimiento normativo quiere un asistente que responda preguntas sobre políticas en lenguaje sencillo. El centro de llamadas quiere una herramienta que clasifique las notas de soporte entrantes y redacte resúmenes estructurados. El grupo de marketing quiere un motor que cree imágenes de banners de productos para las campañas de temporada. Durante la discusión, dos patrocinadores no coinciden en cómo construir estas herramientas. Un director insiste en que cada proyecto necesita meses de entrenamiento personalizado de modelos desde cero. Otro supone que escribir un solo prompt resolverá todos los errores de formato y las alucinaciones. Antes de aprobar presupuestos, el comité de dirección necesita definiciones compartidas de inteligencia artificial, aprendizaje automático, IA generativa, modelos de base, ingeniería de prompts y ajuste de modelos.
+:::
 
 ## Lo que necesita saber
 
@@ -63,40 +106,44 @@ Agent Platform también ofrece el ajuste por preferencias, que se basa en el aju
 Volviendo a la reunión de dirección del banco regional, el comité evalúa cada propuesta en orden en lugar de lanzarse directamente al entrenamiento de modelos. Para la herramienta de clasificación y resumen del centro de llamadas, el equipo empieza con la ingeniería de prompts en Agent Studio usando instrucciones del sistema y tres ejemplos few-shot. Tras probar 200 tickets históricos, el equipo detecta un formato JSON inconsistente y costos de token elevados por los prompts largos, así que pasa al ajuste fino supervisado en Gemini Enterprise Agent Platform usando 500 resúmenes de tickets etiquetados.
 
 ```text
-Bank Proposal Review: Prompt Design -> Evaluation -> Tuning Decision
+Revisión de propuesta bancaria: diseño del prompt -> evaluación -> decisión de ajuste
 
-Step 1: Start with structured prompt design (call center classifier)
-  System instruction : "You are a banking support classifier. Return JSON only."
-  Few-shot examples  : 3 labeled ticket -> category + summary pairs
-  Task               : Classify and summarize the incoming support note.
+Paso 1: comenzar con diseño estructurado del prompt (clasificador del centro de atención)
+  Instrucción del sistema : "Eres un clasificador de soporte bancario. Devuelve solo JSON."
+  Ejemplos few-shot  : 3 pares de ticket etiquetado -> categoría + resumen
+  Tarea               : Clasificar y resumir la nota de soporte entrante.
 
-Step 2: Measure baseline before spending on training
-  Result on 200 tickets : 84% format compliance; long prompt adds latency.
-  Action                : Collect 500 verified input-output examples.
+Paso 2: medir la línea base antes de gastar en entrenamiento
+  Resultado en 200 tickets : 84% de cumplimiento de formato; el prompt largo agrega latencia.
+  Acción                : Recopilar 500 ejemplos verificados de entrada y salida.
 
-Step 3: Select customization method by task need
-  Call center JSON formatting -> Supervised fine-tuning (SFT, adapter tuning)
-  Policy Q&A over bank manuals -> Prompt design + Grounding/RAG (no tuning first)
-  Marketing banner visuals     -> Multimodal image generation model via API
+Paso 3: elegir el método de personalización según la necesidad de la tarea
+  Formato JSON del centro de atención -> ajuste fino supervisado (SFT, ajuste de adaptadores)
+  Preguntas y respuestas de políticas sobre manuales bancarios -> diseño de prompt + Grounding/RAG (sin ajustar primero)
+  Imágenes para banners de marketing     -> modelo multimodal de generación de imágenes mediante API
 ```
 
 Para el asistente de políticas de cumplimiento normativo, el comité rechaza el ajuste fino porque las políticas cambian cada mes; el grounding y RAG proporcionan al modelo documentos fuente actuales sin reentrenar los pesos. Para los banners de marketing, el equipo selecciona un flujo de generación visual gestionado en lugar de entrenar un modelo personalizado.
 
-## Errores comunes
+:::predict El banco cambia el nombre de una categoría cada semana. Un modelo sigue devolviendo la etiqueta de la semana pasada, aunque el resumen del ticket es preciso. ¿Qué debe probar el equipo antes de programar una ejecución de entrenamiento?
+Proporcione el conjunto actual de etiquetas y algunos ejemplos representativos. Valide la categoría devuelta con esa lista usando tickets retenidos. Mida por separado la precisión del resumen para que una corrección de formato no oculte una pérdida de significado.
+:::
 
+:::warning Errores comunes
 - **Empezar con el ajuste fino antes de probar los prompts.** El diseño de prompts es más rápido, no requiere un trabajo de entrenamiento y establece una línea base clara para medir si el ajuste realmente es necesario.
 - **Confundir lagunas de conocimiento con lagunas de estilo.** El ajuste de modelos enseña sintaxis, tono y estructura de tarea, mientras que el grounding y RAG aportan datos externos actualizados.
 - **Esperar que la cantidad compense las etiquetas ruidosas.** La guía de ajuste de Google Cloud subraya que los datos de alta calidad y bien etiquetados, que coinciden con los formatos de prompt de producción, superan a conjuntos de datos más grandes pero inconsistentes.
 - **Ignorar los costos de cómputo del ajuste fino completo.** Actualizar todos los parámetros exige mucho más cómputo, tanto para el entrenamiento como para el servicio, que el ajuste eficiente mediante adaptadores.
 - **Omitir los filtros de seguridad en prototipos de producción.** Incluso los modelos bien ajustados pueden recibir entradas inesperadas o producir texto sensible, por lo que los filtros de seguridad integrados y las respuestas de reserva siguen siendo obligatorios.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Conozca la jerarquía que conecta la inteligencia artificial, el aprendizaje automático, el procesamiento del lenguaje natural y la IA generativa.
 - Distinga entre LLM (modelos de lenguaje centrados en texto), modelos multimodales (como Gemini, que procesa texto, imágenes, audio y video) y modelos de difusión.
 - Reconozca los cuatro componentes del prompt (tarea, instrucciones del sistema, ejemplos few-shot e información contextual) y por qué la ingeniería de prompts precede al ajuste de modelos.
 - Diferencie el ajuste fino supervisado (ejemplos de entrada y salida etiquetados), el ajuste por preferencias (retroalimentación humana por pares) y el ajuste fino por aprendizaje por refuerzo (funciones de recompensa y trazas de razonamiento), además del aprendizaje no supervisado a nivel conceptual.
 - Recuerde cómo el ajuste mediante adaptadores eficiente en parámetros reduce el costo y la latencia al acortar los prompts y actualizar solo un pequeño subconjunto de parámetros.
+:::
 
 ## Resumen
 

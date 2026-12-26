@@ -1,14 +1,56 @@
 ---
 id: gail-l-4.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-4.1
 lang: ja
-title: "ビジネスニーズから KPI まで、生成 AI ソリューションを実装する"
-summary: "ビジネス要件と技術的制約を、既製のアプリ、Agent Platform でのカスタム構築、モデルのチューニングのどれに対応させるかを検討し、統合して効果を測定する方法を解説します。"
+title: ビジネスニーズから KPI まで、生成 AI ソリューションを実装する
+summary: ビジネス要件と技術的制約を、既製のアプリ、Agent Platform でのカスタム構築、モデルのチューニングのどれに対応させるかを検討し、統合して効果を測定する方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/choose-product
+  title: Gemini Notebook for business, Gemini Enterprise, or both?
+  checked: 2026-12-06
+  expect:
+  - Gemini Notebook for business
+  - Enterprise-wide data search
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/use-cases/example-use-cases
+  title: Example use cases
+  checked: 2026-12-06
+  expect:
+  - building AI agents and automating
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+  title: Introduction to tuning
+  checked: 2026-12-06
+  expect:
+  - Parameter-efficient tuning
+  - Supervised fine-tuning
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation
+  title: Agent evaluation
+  checked: 2026-12-06
+  expect:
+  - Define eval cases
+  - Run inferences
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide
+  title: Generative AI beginner's guide
+  checked: 2026-12-06
+  expect:
+  - prompt design
+  - model tuning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 年次予算レビューで、あるグローバルな貨物輸送会社は、90 日以内に 3 つの生成 AI の取り組みを開始したいと考えています。1 つ目は、コンプライアンス担当のアナリストが厳選された通関マニュアルに問い合わせる調査ワークスペース、2 つ目は、Google Workspace やサードパーティの SaaS ツールにまたがって回答を見つけ、定型のチケット作業を自動化する全社向けアシスタント、3 つ目は、キャリアからのメッセージから厳密な出荷コードを抽出する大量処理向けの分類器です。運用担当副社長は、3 つすべてに独自のファインチューニング済みモデルを構築すべきかどうかを尋ねています。アーキテクチャのリーダーは、各ニーズに適したソリューションの層を推奨し、統合の道筋を計画し、ビジネス価値を証明する KPI を定義しなければなりません。
+:::
 
 ## 押さえておくべきこと
 
@@ -55,41 +97,91 @@ Google Cloud の入門ガイドとエージェント評価のワークフロー�
 アーキテクチャのリーダーは予算レビューで、90 日間の実装スコアカードを提示します。このスコアカードでは、各貨物関連の取り組みを Google Cloud の層、統合計画、目標 KPI に対応付けています。
 
 ```text
-Freight AI Portfolio Decision Sheet
+貨物輸送AIポートフォリオの判断表
 
-Initiative 1: Customs Manual Workspace
-- Choice: Gemini Notebook for business (buy prebuilt)
-- Reason: Answers must stay strictly confined to approved manuals; zero tuning needed
-- Integration: Upload 40 regional manuals; restrict notebook access to compliance group
-- KPIs: Time to draft customs brief; 100% citation traceability to notebook sources
+施策1: 通関マニュアル作業環境
+- 選択: Gemini Notebook for business（既製品を導入）
+- 理由: 回答を承認済みマニュアルに厳密に限定。追加学習は不要。
+- 連携: 地域別マニュアル40件をアップロードし、ノートブック アクセスをコンプライアンス担当に限定
+- KPI: 通関概要の作成時間、ノートブックの情報源まで引用を100%追跡可能
 
-Initiative 2: Enterprise Search and Ticket Automation
-- Choice: Gemini Enterprise (buy + configure agents)
-- Reason: Unknown search starting points across Google and SaaS; multi-step ticket workflows
-- Integration: Connect SaaS repositories; evaluate agent traces with Task Success and Safety
-- KPIs: Employee self-service resolution rate; average ticket handling time
+施策2: 社内検索とチケット自動化
+- 選択: Gemini Enterprise（導入してエージェントを設定）
+- 理由: GoogleとSaaSにまたがる検索起点が不明、複数段階のチケット処理
+- 連携: SaaSのリポジトリを接続し、Task SuccessとSafetyでエージェントのトレースを評価
+- KPI: 従業員の自己解決率、平均チケット処理時間
 
-Initiative 3: Carrier Shipment Code Classifier
-- Choice: Agent Platform supervised fine-tuning (customize)
-- Reason: High request volume, strict JSON output, 1,200 labeled historical messages ready
-- Integration: Prototype prompt first -> run SFT -> grade with Exact Match -> deploy endpoint
-- KPIs: Exact Match accuracy vs. baseline prompt; inference cost and latency per 1,000 messages
+施策3: 運送会社の配送コード分類器
+- 選択: Agent Platformの教師ありファインチューニング（カスタマイズ）
+- 理由: 要求件数が多く、厳格なJSON出力が必要。ラベル付き過去メッセージ1,200件を用意済み
+- 連携: まずプロンプトを試作 -> SFT実行 -> Exact Matchで評価 -> エンドポイントを展開
+- KPI: 基準プロンプトとのExact Match正確性、1,000メッセージ当たりの推論費用と遅延
 ```
 
-## よくある落とし穴
+:::predict 貨物予約の試験導入で一件当たり十分短縮できましたが、請求書への異議が増えました。何を基準に拡大を判断しますか。
+異議への対応と手直しを含め、正しく精算した出荷一件当たりの費用を追跡します。従来の同等の経路と取扱量で比較し、拡大前に許容できる異議申立率の上限を合意します。
+:::
 
+```oca-lab
+{
+  "id": "gail-4.1-review",
+  "type": "branch",
+  "title": "導入範囲を広げるか判断する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "試験対象は国内貨物です。今後の予約の大半は国際貨物です。どの証拠が不足していますか。",
+      "choices": [
+        {
+          "label": "国際貨物の書類を使って限定試験を行う。",
+          "verdict": "best",
+          "outcome": "追加の確認作業を測定できます。",
+          "explain": "国内予約には不要な書類が国際予約では必要になります。",
+          "next": "second"
+        },
+        {
+          "label": "国内での削減額に全予約数を掛ける。",
+          "verdict": "avoid",
+          "outcome": "書類の違いが見積もりから抜け落ちます。",
+          "explain": "全経路で作業量が等しいと仮定した計算です。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "費用削減は目標を達成しましたが、異議申立率は合意した上限を超えています。責任者は何を勧めますか。",
+      "choices": [
+        {
+          "label": "平均予約時間が短くなったので拡大する。",
+          "verdict": "avoid",
+          "outcome": "異議申立率は上限を超えたままです。",
+          "explain": "予約が速くても修正に費用がかかる場合があります。"
+        },
+        {
+          "label": "拡大を保留し、異議のあった案件を調べる。",
+          "verdict": "best",
+          "outcome": "請求書のどの項目が手直しの原因か特定できます。",
+          "explain": "費用と品質の両方を判断に含められます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **プロンプトと RAG をテストする前にファインチューニングすること。** チューニングは、グラウンディングほど簡単に新しい社内の事実を取り込めず、ラベル付きデータセットの整理に時間がかかります。
 - **Gemini Notebook for business と Gemini Enterprise を混同すること。** ノートブックは回答を選択されたソースに限定しますが、Gemini Enterprise は Workspace とサードパーティの SaaS リポジトリを幅広く検索します。
 - **本番のトラフィックと異なる学習データを使うこと。** ラベル付きの例が、本番で見られるプロンプトの形式やコンテキストと一致しない場合、ファインチューニング済みモデルの性能は低下します。
 - **ロールアウト前に障害のシミュレーションを省くこと。** きれいな正常系のデモに合格したエージェントでも、外部 API が HTTP 503 エラーを返したりレイテンシのスパイクが起きたりすると、静かに失敗することがあります。
 - **モデルの精度だけを測り、ビジネス KPI を測らないこと。** 高い評価スコアも、時間の節約、運用コストの削減、顧客対応の迅速化と結び付かなければ、経営陣にとってはほとんど意味がありません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ユースケースを、購入（Gemini Notebook for business、Gemini Enterprise）、構築（プロンプト、グラウンディング、RAG、関数呼び出しを使う Agent Platform）、カスタマイズ（SFT、選好チューニング、RLFT）に対応させる。
 - チームがプロンプトから始め、タスクが深いドメインの構文、より厳密な一貫性、またはコストとレイテンシを削減するための短いプロンプトを必要とする場合にのみ、パラメータ効率の高いチューニングに移行する理由を理解する。
 - エージェント評価の 4 つの段階（評価ケースの定義、推論の実行、トレースに対する指標の算出、最適化）と、参照ベースの指標と参照フリーの指標の違いを認識する。
 - Exact Match、Task Success、Safety、Helpfulness などの技術的な評価指標を、測定可能なビジネス KPI と結び付ける。
+:::
 
 ## まとめ
 

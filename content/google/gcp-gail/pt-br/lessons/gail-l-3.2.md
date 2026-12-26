@@ -1,14 +1,64 @@
 ---
 id: gail-l-3.2
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.2
 lang: pt-br
-title: "Fundamentos de prompt engineering: zero-shot, few-shot, funções, encadeamento e templates"
-summary: "Conceitos de prompt engineering na Gemini Enterprise Agent Platform: zero-shot, one-shot, few-shot, system instructions, decomposição de tarefas e templates."
+title: 'Fundamentos de prompt engineering: zero-shot, few-shot, funções, encadeamento e templates'
+summary: 'Conceitos de prompt engineering na Gemini Enterprise Agent Platform: zero-shot, one-shot, few-shot, system instructions, decomposição
+  de tarefas e templates.'
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/introduction-prompt-design
+  title: Introduction to prompting
+  checked: 2026-12-06
+  expect:
+  - Prompt design
+  - prompt engineering
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies
+  title: Overview of prompting strategies
+  checked: 2026-12-06
+  expect:
+  - content and structure
+  - Prompt health checklist
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/few-shot-examples
+  title: Include few-shot examples
+  checked: 2026-12-06
+  expect:
+  - zero-shot prompts
+  - few-shot prompts
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/system-instructions
+  title: Use system instructions
+  checked: 2026-12-06
+  expect:
+  - System instructions
+  - persona or role
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/break-down-prompts
+  title: Break down complex tasks into simpler prompts
+  checked: 2026-12-06
+  expect:
+  - Chain prompts
+  - Aggregate responses
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-templates
+  title: Use prompt templates
+  checked: 2026-12-06
+  expect:
+  - replaceable variables
+  - prompt formats
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A equipe de operações de uma empresa de telecomunicações criou um único prompt extenso para ler transcrições de pesquisas semanais, extrair reclamações, classificá-las como problemas de cobrança ou de rede, traduzir trechos em espanhol e preparar planos de ação executivos. Os resultados variam: chaves JSON mudam, os resumos perdem o tom esperado e instruções adicionais fazem o modelo omitir categorias. Em uma revisão operacional, a liderança precisa reorganizar o fluxo com técnicas estruturadas de engenharia de prompts do Gemini Enterprise Agent Platform para que analistas sem conhecimento técnico testem variações com confiança.
+:::
 
 ## O que você precisa saber
 
@@ -67,42 +117,92 @@ Quando os prompts têm desempenho ruim, consulte a **prompt health checklist** d
 A equipe de operações de telecomunicações substitui o mega prompt por uma system instruction, um prompt template de extração e um encadeamento de três etapas:
 
 ```text
-System Instruction (applies to every step):
-"You are a telecom customer operations analyst. Respond accurately in JSON using lowercase keys."
+Instrução do sistema (aplica-se a cada etapa):
+"Você é um analista de operações de atendimento ao cliente de telecomunicações. Responda com precisão em JSON usando chaves em minúsculas."
 
-Step 1: Prompt Template (Extract issues and sentiment)
-"Extract main issues and sentiment from {feedback_batch}. Focus on service disruptions,
-billing issues, and support interactions. Return a semicolon-separated list."
+Etapa 1: modelo de prompt (extrair problemas e sentimento)
+"Extraia os principais problemas e o sentimento de {feedback_batch}. Concentre-se em interrupções de serviço,
+problemas de cobrança e interações de suporte. Retorne uma lista separada por ponto e vírgula."
 
-Step 2: Few-Shot Classification (input = Step 1 output)
-"Classify each extracted issue into: service_reliability, pricing_concerns, support_quality.
+Etapa 2: classificação few-shot (entrada = saída da Etapa 1)
+"Classifique cada problema extraído em: service_reliability, pricing_concerns, support_quality.
 <EXAMPLE>
-INPUT: Dropped calls during evening commute; negative
-OUTPUT: {"issue": "Dropped calls during evening commute", "category": "service_reliability"}
+INPUT: Chamadas interrompidas no trajeto noturno; negativo
+OUTPUT: {"issue": "Chamadas interrompidas no trajeto noturno", "category": "service_reliability"}
 </EXAMPLE>
-Input: {step_1_output}"
+Entrada: {step_1_output}"
 
-Step 3: Generate Recommendations (input = Step 2 JSON)
-"For each category in {step_2_json}, write one specific operational action item."
+Etapa 3: gerar recomendações (entrada = JSON da Etapa 2)
+"Para cada categoria em {step_2_json}, escreva um item de ação operacional específico."
 ```
 
 Cada etapa pode ser inspecionada, depurada e testada de forma independente. As variáveis do template permitem trocar os lotes de feedback regionais sem editar as instruções centrais.
 
-## Erros comuns
+:::predict Um prompt extrai um número de conta, categoriza uma reclamação e redige uma resposta. As respostas mencionam a conta errada mesmo quando a categoria está correta. Onde deve ficar um ponto de controle?
+Valide o número extraído com o caso autorizado antes de redigir. Pare em caso de divergência. Teste a extração separadamente da classificação para que uma categoria correta não esconda um identificador incorreto.
+:::
 
+```oca-lab
+{
+  "id": "gail-3.2-review",
+  "type": "branch",
+  "title": "Separar duas falhas de prompt",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A transcrição contém dois números de conta. O registro do caso não corresponde a nenhum deles. O que o fluxo deve fazer?",
+      "choices": [
+        {
+          "label": "Peça a um revisor autorizado que resolva a divergência.",
+          "verdict": "best",
+          "outcome": "A redação aguarda um caso verificado.",
+          "explain": "A transcrição sozinha não pode determinar um destinatário seguro.",
+          "next": "second"
+        },
+        {
+          "label": "Escolha o último número mencionado.",
+          "verdict": "avoid",
+          "outcome": "O rascunho pode se referir a outra conta.",
+          "explain": "A ordem em que os números são mencionados não determina autorização."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "O caso foi verificado. A categoria ainda muda entre execuções para a mesma reclamação. Que teste isola a classificação?",
+      "choices": [
+        {
+          "label": "Reescreva o parágrafo de encerramento.",
+          "verdict": "avoid",
+          "outcome": "A categoria produzida antes continua instável.",
+          "explain": "O parágrafo final é gerado depois da classificação."
+        },
+        {
+          "label": "Use transcrições fixas com rótulos revisados e exemplos de limite.",
+          "verdict": "best",
+          "outcome": "A equipe pode comparar diretamente os erros de categoria.",
+          "explain": "O teste mantém estáveis a entrada e as decisões de referência."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erros comuns
 - **Juntar tarefas diferentes em um único prompt.** Extração, classificação, tradução e redação podem reduzir a precisão. Encadeie as etapas dependentes ou agregue as independentes.
 - **Usar exemplos few-shot sem instruções claras.** Sem regras explícitas, o modelo pode seguir padrões acidentais dos exemplos.
 - **Usar espaços nas variáveis do template ou tentar incluir dados multimodais.** Os nomes não podem conter espaços dentro das chaves; templates não aceitam system instructions nem arquivos multimodais.
 - **Não especificar o formato da saída.** “Dados estruturados” não define JSON, Markdown ou XML; sem isso, a saída pode quebrar parsers posteriores.
 - **Incluir dados confidenciais ou pressão emocional.** System instructions não impedem vazamentos; ameaças e elogios artificiais também prejudicam a qualidade.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie prompt design de prompt engineering (refinamento iterativo e testado) e conteúdo de estrutura (ordem, rótulos e delimitadores).
 - Distinga zero-shot (sem exemplos), one-shot (um exemplo) e few-shot (vários exemplos com marcação XML e risco de ajuste excessivo).
 - Saiba o que `systemInstruction` controla: função, tom, formato, regras e idioma nas interações; segredos não devem ser incluídos.
 - Escolha entre encadeamento sequencial e agregação paralela para decompor fluxos.
 - Conheça a sintaxe `{variable_name}` sem espaços e os limites dos templates: sem variáveis de system instructions e sem suporte multimodal.
+:::
 
 ## Resumo
 

@@ -1,14 +1,54 @@
 ---
 id: gail-l-2.3
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.3
 lang: es
-title: "Transformar la experiencia del cliente con Agent Search, la fundamentación con Google Search y Gemini for CX"
-summary: "Cómo Agent Search, Grounding with Google Search y los productos de Gemini for customer experience potencian el descubrimiento en la tienda, el soporte conversacional y la orientación a los representantes de servicio."
+title: Transformar la experiencia del cliente con Agent Search, la fundamentación con Google Search y Gemini for CX
+summary: Cómo Agent Search, Grounding with Google Search y los productos de Gemini for customer experience potencian el descubrimiento en la tienda,
+  el soporte conversacional y la orientación a los representantes de servicio.
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/gemini/customer-experience
+  title: Gemini for customer experience
+  checked: 2026-12-13
+  expect:
+  - Customer Experience Agent Studio
+  - AI Commerce Search
+  - Customer Experience Insights
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-vertex-ai-search
+  title: Grounding with Agent Search
+  checked: 2026-12-13
+  expect:
+  - Grounding with Agent Search
+  - Grounding metadata
+  - Grounding chunks
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search
+  title: Grounding with Google Search
+  checked: 2026-12-13
+  expect:
+  - Grounding with Google Search
+  - Google Search Suggestions
+  - Inline citations
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - custom values for token sampling parameters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista omnicanal enfrenta dos quejas de clientes tras un trimestre festivo muy intenso. Los compradores en línea se quejan de que la barra de búsqueda del sitio web devuelve coincidencias por palabras clave irrelevantes y no puede responder preguntas de producto de varias partes, mientras que los clientes por teléfono y chat esperan demasiado en espera y repiten su historial de pedidos cada vez que los transfieren a un representante en vivo. Los supervisores del centro de contacto también pasan semanas revisando a mano muestras de transcripciones de llamadas para averiguar por qué se dispararon los reembolsos en una región. Como responsable de la experiencia del cliente, usted debe combinar los servicios de fundamentación de Google Cloud y las herramientas de **Gemini for customer experience** para modernizar el descubrimiento en la tienda, automatizar la atención 24/7, orientar a los representantes humanos y mostrar información de servicio en tiempo real.
+:::
 
 ## Lo que necesita saber
 
@@ -56,39 +96,43 @@ El despliegue de **Grounding with Google Search** en aplicaciones orientadas al 
 El equipo de CX minorista diseña un despliegue conectado que abarca la búsqueda en la tienda, el soporte de autoservicio y las operaciones del centro de contacto en vivo:
 
 ```text
-OMNICHANNEL RETAIL CX ARCHITECTURE
+ARQUITECTURA OMNICANAL DE EXPERIENCIA MINORISTA
 
-1. Storefront Discovery & Checkout
-   * AI Commerce Search replaces the keyword search bar for catalog intent.
-   * Shopping agent (preview) guides multi-item cart assembly and loyalty promos.
-   * Help and warranty Q&A widget uses Grounding with Agent Search (policy PDFs + site URLs)
-     and displays inline citations from groundingMetadata.
+1. Descubrimiento en tienda en línea y finalización de compra
+   * AI Commerce Search sustituye la barra de búsqueda por palabras clave para interpretar la intención de catálogo.
+   * El agente de compras (vista previa) guía la creación de carritos con varios artículos y las promociones de fidelidad.
+   * El widget de preguntas y respuestas de ayuda y garantía usa Grounding con Agent Search (PDF de políticas + URL del sitio)
+     y muestra citas integradas de groundingMetadata.
 
-2. 24/7 Self-Service Support
-   * Customer Experience Agent Studio deploys voice and chat support flows.
-   * Support agents read historical context directly from the Shopping agent.
+2. Autoservicio de soporte 24/7
+   * Customer Experience Agent Studio despliega flujos de soporte por voz y chat.
+   * Los agentes de soporte leen contexto histórico directamente del agente de compras.
 
-3. Live Representatives & Quality Assurance
-   * Complex escalations hand off to reps using Agent Assist (AI Coach + AI Trainer).
-   * Customer Experience Insights monitors all transcripts to flag regional refund spikes.
+3. Representantes en directo y aseguramiento de calidad
+   * Las escalaciones complejas se transfieren a representantes mediante Agent Assist (AI Coach + AI Trainer).
+   * Customer Experience Insights supervisa todas las transcripciones para detectar picos regionales de reembolsos.
 ```
 
 Al combinar la fundamentación de **Agent Search** sobre políticas con **AI Commerce Search**, **Customer Experience Agent Studio**, **Agent Assist** y **Customer Experience Insights**, el minorista resuelve los fallos de búsqueda en la tienda, elimina los traspasos repetitivos y ofrece a los supervisores visibilidad en tiempo real sobre las tendencias de reembolsos.
 
-## Errores comunes
+:::predict Un cliente pregunta por el horario de hoy de la tienda y el estado de un reembolso privado. ¿Puede una búsqueda web pública fundamentar toda la respuesta?
+Consulte una fuente pública actual para el horario de la tienda. Para el reembolso, verifique la identidad y consulte el servicio de pedidos autorizado. Si ese servicio no está disponible, indique que se desconoce el estado.
+:::
 
+:::warning Errores comunes
 - **Combinar la fundamentación con Google Search y la llamada a funciones en una sola llamada a la API.** La API de Gemini rechaza las solicitudes que mezclan `googleSearch` con herramientas que no son de búsqueda, como la llamada a funciones o RAG Engine, en la misma llamada a `generateContent`. Mantenga las herramientas que no son de búsqueda en solicitudes separadas o en pasos de orquestación distintos.
 - **Quitar las Search Suggestions de las respuestas fundamentadas.** Cuando la fundamentación con Google Search devuelve Search Suggestions, no mostrar los chips como se especifica (con estilos sin modificar, ancho equivalente y acceso directo a la página de resultados) incumple los requisitos de visualización, salvo que se cumpla una exención.
 - **Dejar la temperatura de cara al cliente en valores bajos predeterminados para la fundamentación con Google Search.** En los modelos que admiten temperatura personalizada, Google recomienda `1.0` para Grounding with Google Search, en lugar de ajustes demasiado restrictivos. Compruebe el modelo de destino antes de cambiar este parámetro.
 - **Tratar la búsqueda en la tienda y las preguntas sobre políticas como silos desconectados.** Cuando **Customer Experience Agent Studio** se conecta directamente con el **Shopping agent** y con los almacenes de datos de políticas fundamentadas, los clientes no tienen que repetir el contexto de su carrito o de su pedido durante el soporte.
 - **Ignorar la facturación por consulta de la fundamentación con Search en Gemini 3.** Un único prompt complejo puede hacer que Gemini 3 emita varias consultas facturables de Google Search, así que vigile el diseño de los prompts y la expansión de consultas en momentos de mucho tráfico.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sepa cuándo elegir **Grounding with Agent Search** (hasta 10 almacenes de datos propios de sitios web o documentos de Cloud Storage, controlados por IAM, con citas en línea) frente a **Grounding with Google Search** (conocimiento web público, hasta 1 millón de prompts al día, reglas de visualización de Search Suggestions y la recomendación de temperatura `1.0` para modelos que admiten temperatura personalizada).
 - Conozca la restricción de la **API de Gemini** que impide combinar `googleSearch` con herramientas que no son de búsqueda en una sola llamada a `generateContent`, y cómo **Gemini 3** factura cada consulta de búsqueda generada.
 - Identifique los productos de **Gemini for customer experience** (**Gemini for CX**) descritos en la documentación de Google Cloud: **AI Commerce Search**, **Shopping agent**, **Customer Experience Agent Studio**, **Agent Assist** (**AI Coach** y **AI Trainer**), **Customer Experience Insights** y **Food Ordering agent**.
 - Comprenda cómo la conexión de **Customer Experience Agent Studio** con el **Shopping agent** conserva el historial del cliente entre el descubrimiento y el soporte.
+:::
 
 ## Resumen
 

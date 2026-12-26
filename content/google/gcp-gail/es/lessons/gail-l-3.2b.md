@@ -1,14 +1,57 @@
 ---
 id: gail-l-3.2b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.2
 lang: es
-title: "Prompting avanzado: razonamiento paso a paso, entradas multimodales e iteración de prompts"
-summary: "Mejora de la exactitud en tareas complejas con razonamiento paso a paso, diseño y resolución de problemas de prompts multimodales, combinación del razonamiento con llamadas a funciones e iteración sistemática de prompts."
+title: 'Prompting avanzado: razonamiento paso a paso, entradas multimodales e iteración de prompts'
+summary: Mejora de la exactitud en tareas complejas con razonamiento paso a paso, diseño y resolución de problemas de prompts multimodales, combinación
+  del razonamiento con llamadas a funciones e iteración sistemática de prompts.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/explain-reasoning
+  title: Instruct the model to explain its reasoning
+  checked: 2026-12-13
+  expect:
+  - Think step by step
+  - thinking process
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
+  title: Design multimodal prompts
+  checked: 2026-12-13
+  expect:
+  - multimodal inputs
+  - Troubleshoot a multimodal prompt
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tools/function-calling
+  title: Introduction to function calling
+  checked: 2026-12-13
+  expect:
+  - Multimodal function calling
+  - thought signatures
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies
+  title: Overview of prompting strategies
+  checked: 2026-12-13
+  expect:
+  - Prompt iteration strategies
+  - Incorrect Chain of Thought
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - custom values for token sampling parameters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de logística de almacenes puso a prueba un flujo de trabajo multimodal de Gemini para inspeccionar fotos de estanterías y señalar los SKU con poco stock para reabastecerlos. En las primeras pruebas, el modelo dio recuentos de stock erróneos, leyó mal las etiquetas de los palés y, en ocasiones, inventó cantidades de reabastecimiento cuando se le pedía revisar las imágenes de las estanterías y activar herramientas de inventario en un solo paso. El director de operaciones pregunta cómo corregir el prompt sin reentrenar un modelo, cómo diagnosticar si los fallos vienen de una lectura errónea de las imágenes o de un cálculo incorrecto, y cómo conectar de forma segura el razonamiento visual con las API de inventario externas.
+:::
 
 ## Lo que necesita saber
 
@@ -64,43 +107,47 @@ Probar un solo cambio cada vez frente a casos de evaluación fijos garantiza que
 El equipo de logística aplica el prompting diagnóstico y la iteración paso a paso para corregir su prompt de inspección de estanterías:
 
 ```text
-Version 1 (Failing Prompt):
-"Check this shelf photo and reorder anything low."
--> Failure: Model miscounted cartons and guessed SKU thresholds.
+Versión 1 (prompt fallido):
+"Revisa esta foto de estante y vuelve a pedir todo lo que esté bajo."
+-> Falla: el modelo contó mal las cajas y adivinó los umbrales de SKU.
 
-Diagnostic Check (Isolate Perception vs. Reasoning):
-"Describe what is in this image, focusing on the printed SKU labels and carton count."
--> Result: Model read SKU-402 correctly but counted stacked boxes twice.
+Comprobación de diagnóstico (aislar percepción frente a razonamiento):
+"Describe lo que aparece en esta imagen, centrándote en las etiquetas SKU impresas y la cantidad de cajas."
+-> Resultado: el modelo leyó correctamente SKU-402, pero contó dos veces las cajas apiladas.
 
-Version 2 (Multimodal Step-by-Step + Tool Use):
-System instruction: "You are a warehouse inventory auditor."
-Generation configuration for a model that supports custom temperature: `temperature: 0`.
+Versión 2 (multimodal paso a paso + uso de herramientas):
+Instrucción del sistema: "Eres un auditor de inventario de almacén."
+Configuración de generación para un modelo que admite temperatura personalizada: `temperature: 0`.
 Prompt:
-"1. Identify every visible SKU label on the front row of the shelf photo.
- 2. Count visible cartons per SKU step by step before stating totals.
- 3. Return counts in JSON with 'think' and 'counts' fields.
- 4. Call lookup_reorder_threshold(sku) for each SKU before suggesting any order."
--> Application executes lookup_reorder_threshold, returns functionResponse + thought signature.
--> Human supervisor confirms any proposed purchase order before database write.
+"1. Identifica cada etiqueta SKU visible en la fila delantera de la foto del estante.
+ 2. Cuenta paso a paso las cajas visibles por SKU antes de indicar los totales.
+ 3. Devuelve los recuentos en JSON con los campos 'think' y 'counts'.
+ 4. Llama a lookup_reorder_threshold(sku) para cada SKU antes de sugerir un pedido."
+-> La aplicación ejecuta lookup_reorder_threshold, devuelve functionResponse + firma de pensamiento.
+-> Un supervisor humano confirma cualquier orden de compra propuesta antes de escribir en la base de datos.
 ```
 
 Separar la inspección visual, el recuento paso a paso, la consulta externa de umbrales y la aprobación humana elimina las cantidades de reabastecimiento inventadas.
 
-## Errores comunes
+:::predict Una imagen de un paquete muestra una caja rota. La nota que la acompaña dice que el sello está intacto, pero el sello queda fuera de cuadro. ¿Qué afirmación puede hacer el asistente a partir de la imagen?
+Describa el desgarro visible y marque el estado del sello como no verificado. Atribuya la afirmación separada a la nota. Solicite otra vista si la decisión depende del estado del sello.
+:::
 
+:::warning Errores comunes
 - **Poner la respuesta final antes del razonamiento en los ejemplos de CoT.** Los ejemplos invertidos enseñan al modelo a comprometerse con una respuesta antes de pensar en los pasos.
 - **Omitir los diagnósticos visuales cuando fallan los prompts multimodales.** Modificar la redacción a ciegas desperdicia tiempo cuando el error real es una etiqueta recortada mal leída o la falta de permisos de lectura en Cloud Storage.
 - **Dejar la temperatura alta durante la extracción estructurada o las llamadas a herramientas.** Una aleatoriedad alta aumenta las alucinaciones y los argumentos de herramienta mal formados; baje la temperatura hacia 0 cuando la precisión importa.
 - **Eliminar las firmas de pensamiento entre llamadas a funciones de varios turnos.** Omitirlas rompe la continuidad en los modelos que dependen del razonamiento conservado entre pasos de herramienta.
 - **Usar presión emocional o reglas en conflicto durante la iteración.** La adulación o las amenazas perjudican la calidad de los modelos actuales, y las instrucciones contradictorias confunden la selección de herramientas y el formato.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sepa que explicar el razonamiento paso a paso (cadena de pensamiento) mejora la exactitud en tareas complejas, por qué el razonamiento debe preceder a la respuesta final y cómo separar los pasos de pensamiento en JSON o XML.
 - Comprenda las buenas prácticas de diseño de prompts multimodales: instrucciones específicas, ejemplos visuales few-shot, división de los pasos visuales y de cálculo, foco en la imagen y prompting diagnóstico ("Describa lo que hay en esta imagen" seguido de "Explique por qué").
 - Reconozca las llamadas a funciones multimodales, el papel de las firmas de pensamiento entre turnos de herramientas, la temperatura baja para llamadas a herramientas fiables y la validación humana antes de escribir en bases de datos.
 - Aplique las estrategias de iteración de prompts de Google Cloud: corrija erratas y ambigüedades, elimine la manipulación explícita, resuelva las reglas contradictorias y divida los prompts sobrecargados.
 - Recuerde los requisitos de acceso a `gs://` de Cloud Storage (`roles/storage.objectViewer`) y los ajustes de los parámetros de muestreo (temperatura y `top-P`) para la resolución de problemas multimodales.
+:::
 
 ## Resumen
 

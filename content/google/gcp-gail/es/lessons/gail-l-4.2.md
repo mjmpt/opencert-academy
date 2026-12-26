@@ -1,14 +1,58 @@
 ---
 id: gail-l-4.2
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-4.2
 lang: es
-title: "Proteger cargas de trabajo de IA con SAIF, IAM, Security Command Center, Model Armor y Agent Identity"
-summary: "Cómo el Secure AI Framework de Google y las herramientas de Google Cloud protegen modelos, datos y agentes autónomos a lo largo del ciclo de vida del aprendizaje automático."
+title: Proteger cargas de trabajo de IA con SAIF, IAM, Security Command Center, Model Armor y Agent Identity
+summary: Cómo el Secure AI Framework de Google y las herramientas de Google Cloud protegen modelos, datos y agentes autónomos a lo largo del ciclo
+  de vida del aprendizaje automático.
+origin: ai-draft
+sources:
+- url: https://safety.google/safety/saif/
+  title: Google's Secure AI Framework (SAIF)
+  checked: 2026-12-06
+  expect:
+  - Secure AI Framework
+  - Six core elements of SAIF
+- url: https://docs.cloud.google.com/iam/docs/overview
+  title: IAM overview
+  checked: 2026-12-06
+  expect:
+  - fine-grained authorization
+  - Principal Access Boundary
+- url: https://docs.cloud.google.com/security-command-center/docs/security-command-center-overview
+  title: Security Command Center overview
+  checked: 2026-12-06
+  expect:
+  - Vulnerability detection
+  - Threat detection and mitigation
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/configure-model-armor
+  title: Configure Model Armor on a gateway
+  checked: 2026-12-06
+  expect:
+  - Agent Gateway
+  - prompt injection
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview
+  title: Agent Identity overview
+  checked: 2026-12-06
+  expect:
+  - SPIFFE standard
+  - audit logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de servicios financieros prepara el lanzamiento de un agente interno de compras construido sobre Gemini Enterprise Agent Platform. Durante una revisión de seguridad previa al lanzamiento, el equipo del CISO rechaza el diseño tras encontrar tres exposiciones: el agente comparte una cuenta de servicio de larga duración entre varias cargas de trabajo, envía directamente al modelo los prompts de usuario sin revisar y las respuestas de herramientas externas sin filtrar, y carece de monitoreo centralizado de amenazas. La dirección pide al arquitecto de IA reconstruir la postura de seguridad a lo largo de todo el ciclo de vida del ML usando el Secure AI Framework de Google y los controles nativos de Google Cloud.
+:::
 
 ## Lo que necesita saber
 
@@ -62,44 +106,48 @@ En lugar de programar comprobaciones de seguridad personalizadas dentro de cada 
 El equipo de compras documenta su arquitectura de seguridad reconstruida en cada salto de una solicitud de compra de un empleado.
 
 ```text
-Procurement Agent Security Flow
+Flujo de seguridad del agente de compras
 
-[Employee] -> (OAuth/OIDC User Identity)
+[Empleado] -> (identidad de usuario OAuth/OIDC)
    |
-   v  Client-to-Agent (Ingress via Agent Gateway)
-[Model Armor Template: ingress-strict]
-   -> Checks for prompt injection, jailbreaks, Sensitive Data Protection redaction
-   -> Verdict: ALLOW -> forwards to Agent Runtime
+   v  Cliente a agente (ingreso mediante Agent Gateway)
+[Plantilla Model Armor: ingress-strict]
+   -> Comprueba inyección de prompt, jailbreaks y redacción de Sensitive Data Protection
+   -> Veredicto: ALLOW -> reenvía a Agent Runtime
    |
-   v  Runtime Execution (Agent Identity: spiffe://.../reasoningEngines/procure-v2)
-[IAM + Principal Access Boundary]
-   -> Agent restricted to approved Cloud Storage bucket and purchase API only
-   -> 3-legged OAuth via Agent Identity auth manager for user-delegated ERP approval
-   -> Audit log records BOTH user identity and agent SPIFFE ID
+   v  Ejecución de Runtime (identidad de agente: spiffe://.../reasoningEngines/procure-v2)
+[IAM + límite de acceso de principales]
+   -> Agente limitado solo al bucket aprobado de Cloud Storage y a la API de compras
+   -> OAuth de 3 partes mediante el administrador de autenticación Agent Identity para la aprobación de ERP delegada por el usuario
+   -> El registro de auditoría captura AMBAS identidades: usuario e ID SPIFFE del agente
    |
-   v  Agent-to-Anywhere (Egress via Agent Gateway)
-[Model Armor Template: egress-mcp-guard]
-   -> Inspects MCP tools/call requests and tool execution errors for injection/leaks
+   v  Agente a cualquier destino (egreso mediante Agent Gateway)
+[Plantilla Model Armor: egress-mcp-guard]
+   -> Inspecciona solicitudes MCP tools/call y errores de ejecución de herramientas para detectar inyección/fugas
    |
-   v  Continuous Oversight
+   v  Supervisión continua
 [Security Command Center]
-   -> Watches posture drift, over-permissioned bindings, and Agent Anomaly Detection
+   -> Observa desviación de postura, vinculaciones con permisos excesivos y Agent Anomaly Detection
 ```
 
-## Errores comunes
+:::predict Un asistente de compras solo necesita leer precios aprobados. Su identidad de servicio también puede modificar datos de proveedores. ¿Bastaría una instrucción de evitar las ediciones para satisfacer la revisión de acceso?
+Elimine los permisos de escritura innecesarios de la identidad. Pruebe en un entorno controlado que las lecturas de precios funcionen y que los cambios se denieguen. Registre los resultados frente al rol aprobado.
+:::
 
+:::warning Errores comunes
 - **Algunos equipos comparten una cuenta de servicio entre varios agentes de IA.** Las cuentas compartidas favorecen los permisos excesivos y ocultan qué agente realizó cada acción; conviene usar identidades SPIFFE por agente con Agent Identity.
 - **Los equipos olvidan la limpieza de IAM al reemplazar un agente.** Eliminar y volver a desplegar un agente genera un nuevo ID de recurso y un nuevo principal, lo que deja vinculaciones inactivas en las políticas antiguas y bloquea el acceso del reemplazo hasta que se actualicen.
 - **Algunos equipos programan la lógica de filtrado dentro de cada agente.** Aplicar Model Armor en Agent Gateway armoniza las políticas del tráfico de ingreso y de egreso sin duplicar código.
 - **Algunos equipos dependen de `INSPECT_ONLY` cuando se requiere eliminar o sustituir datos sensibles detectados.** Con `INSPECT_AND_BLOCK` y una plantilla de desidentificación, el tráfico en vivo puede eliminar los valores detectados; la sustitución es una transformación distinta. `INSPECT_ONLY` solo elimina datos sensibles de los registros, no de las cargas en vivo.
 - **Algunas organizaciones tratan la seguridad de la IA como una revisión única previa al lanzamiento.** SAIF y Security Command Center enfatizan el monitoreo continuo de la deriva de postura, las anomalías de los agentes y las nuevas técnicas de ataque.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Conocer el propósito y los seis elementos centrales del Secure AI Framework (SAIF) de Google y cómo se conecta con la IA responsable.
 - Distinguir los componentes de IAM (principales, roles, herencia en la jerarquía de recursos, Deny, PAB, PAM) y entender por qué Agent Identity mejora sobre las cuentas de servicio compartidas (SPIFFE, certificados X.509 de 24 horas, mTLS/DPoP, delegación de tres identidades, administrador de autenticación).
 - Comprender cómo Model Armor en Agent Gateway protege el ingreso de cliente a agente y el egreso de agente a cualquier destino contra la inyección de prompts, los jailbreaks y las fugas de datos sensibles.
 - Identificar el papel de Security Command Center en la detección de vulnerabilidades, la mitigación de amenazas, el monitoreo de la deriva de postura, los referentes de cumplimiento y Agent Anomaly Detection.
+:::
 
 ## Resumen
 

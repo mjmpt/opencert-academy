@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An online apparel retailer presents its first generative AI pilot to leadership after three weeks of testing, and the results are disappointing. Shoppers who search for "Black summer dress" miss relevant sleeveless products whose titles only list brand codes. Meanwhile, a separate catalog classification fine-tuning test produces erratic labels because merchandising teams formatted spreadsheets differently across regions. Security reviewers also raise concerns about customer-managed encryption keys and data residency for fine-tuning and retrieval. Before scaling spend, the retail leadership team needs a clear understanding of how data quality, data types, labeled versus unlabeled records, and embeddings govern generative AI outcomes.
+:::
 
 ## What you need to know
 
@@ -111,21 +111,25 @@ Retail Data Remediation Plan (Agent Platform)
 
 By combining multimodal embeddings with hybrid search and cleaning the labeled JSONL dataset, the retailer improves search relevance for natural-language queries while cutting classification errors.
 
-## Common pitfalls
+:::predict A search for a blue jacket returns a nearly identical discontinued item. The old description is accurate, and the two items have similar embeddings. Where should the retailer intervene?
+Filter candidates using current availability and product identifiers before composing the reply. Test with lookalike items that differ in stock status. Semantic similarity measures relevance and cannot certify that an item is for sale.
+:::
 
+:::warning Common pitfalls
 - **Fine-tuning when retrieval is the real gap.** Adding labeled training examples will not index changing product catalogs; use embeddings, Vector Search, and RAG Engine for dynamic inventory.
 - **Indexing sparse fields without context.** Generating embeddings from short titles alone blurs distinct items; include descriptions, summaries, and attributes to separate meanings in vector space.
 - **Overloading Vector Search with unrestricted filters.** Excessive restricts increase memory consumption and shard counts, raising hosting costs unexpectedly.
 - **Ignoring regional encryption limits.** Running supervised fine-tuning on the global endpoint bypasses CMEK and DRZ support, and global tuned adapters are stored in the US region.
 - **Leaving controlled generation enabled on tuned models.** Applying controlled generation constraints at inference time on a supervised fine-tuned Gemini model causes data misalignment and reduces quality.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the six data quality and accessibility dimensions (completeness, consistency, relevance, availability, cost, format) and how they affect RAG and tuning outcomes.
 - Distinguish structured data (BigQuery tables, JSONL records) from unstructured data (documents, reviews, images, audio, video) and labeled from unlabeled data.
 - Understand what embeddings are (numerical vector arrays capturing semantic distance) and when to use text versus multimodal embeddings.
 - Contrast dense embeddings (semantic similarity), sparse embeddings (keyword syntax), and hybrid search in Vector Search, along with ScaNN, recall, and restricts.
 - Recognize when supervised fine-tuning fits (well-defined tasks with labeled JSONL data) versus when RAG Engine with Feature Store fits (large, changing enterprise corpora).
+:::
 
 ## Summary
 

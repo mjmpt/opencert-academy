@@ -1,14 +1,57 @@
 ---
 id: gail-l-4.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-4.1
 lang: es
-title: "Implementar una solución de IA generativa desde la necesidad de negocio hasta los KPI"
-summary: "Cómo alinear los requisitos de negocio y las restricciones técnicas con apps prediseñadas, compilaciones o ajuste de modelos en Agent Platform, y después integrar y medir el impacto."
+title: Implementar una solución de IA generativa desde la necesidad de negocio hasta los KPI
+summary: Cómo alinear los requisitos de negocio y las restricciones técnicas con apps prediseñadas, compilaciones o ajuste de modelos en Agent
+  Platform, y después integrar y medir el impacto.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/choose-product
+  title: Gemini Notebook for business, Gemini Enterprise, or both?
+  checked: 2026-12-06
+  expect:
+  - Gemini Notebook for business
+  - Enterprise-wide data search
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/use-cases/example-use-cases
+  title: Example use cases
+  checked: 2026-12-06
+  expect:
+  - building AI agents and automating
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+  title: Introduction to tuning
+  checked: 2026-12-06
+  expect:
+  - Parameter-efficient tuning
+  - Supervised fine-tuning
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation
+  title: Agent evaluation
+  checked: 2026-12-06
+  expect:
+  - Define eval cases
+  - Run inferences
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/beginners-guide
+  title: Generative AI beginner's guide
+  checked: 2026-12-06
+  expect:
+  - prompt design
+  - model tuning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Durante una revisión presupuestaria anual, una empresa global de transporte de mercancías quiere lanzar tres iniciativas de IA generativa en noventa días: un espacio de investigación donde los analistas de cumplimiento consultan manuales aduaneros seleccionados, un asistente para toda la empresa que encuentra respuestas en Google Workspace y en herramientas SaaS de terceros mientras automatiza pasos rutinarios de tickets, y un clasificador de alto volumen que extrae códigos estrictos de envío a partir de mensajes de los transportistas. El VP de Operaciones pregunta si la empresa debería crear modelos personalizados con ajuste fino para las tres. El líder de arquitectura debe recomendar el nivel de solución adecuado para cada necesidad, planificar la ruta de integración y definir KPI que demuestren el valor para el negocio.
+:::
 
 ## Lo que necesita saber
 
@@ -55,41 +98,91 @@ Evaluar la calidad técnica y el impacto de negocio en conjunto evita que los pr
 El líder de arquitectura presenta en la revisión presupuestaria una hoja de resultados de implementación a noventa días, en la que asigna cada iniciativa de transporte a un nivel de Google Cloud, un plan de integración y un KPI objetivo.
 
 ```text
-Freight AI Portfolio Decision Sheet
+Hoja de decisión de cartera de IA para transporte de carga
 
-Initiative 1: Customs Manual Workspace
-- Choice: Gemini Notebook for business (buy prebuilt)
-- Reason: Answers must stay strictly confined to approved manuals; zero tuning needed
-- Integration: Upload 40 regional manuals; restrict notebook access to compliance group
-- KPIs: Time to draft customs brief; 100% citation traceability to notebook sources
+Iniciativa 1: espacio de trabajo para manuales aduaneros
+- Opción: Gemini Notebook for business (comprar preconfigurado)
+- Motivo: las respuestas deben limitarse estrictamente a manuales aprobados; no se necesita ajuste
+- Integración: cargar 40 manuales regionales; restringir el acceso al cuaderno al grupo de cumplimiento
+- KPI: tiempo para redactar el resumen aduanero; 100% de trazabilidad de citas a fuentes del cuaderno
 
-Initiative 2: Enterprise Search and Ticket Automation
-- Choice: Gemini Enterprise (buy + configure agents)
-- Reason: Unknown search starting points across Google and SaaS; multi-step ticket workflows
-- Integration: Connect SaaS repositories; evaluate agent traces with Task Success and Safety
-- KPIs: Employee self-service resolution rate; average ticket handling time
+Iniciativa 2: búsqueda empresarial y automatización de tickets
+- Opción: Gemini Enterprise (comprar + configurar agentes)
+- Motivo: puntos de inicio de búsqueda desconocidos en Google y SaaS; flujos de tickets de varios pasos
+- Integración: conectar repositorios SaaS; evaluar trazas de agentes con Task Success y Safety
+- KPI: tasa de resolución mediante autoservicio de empleados; tiempo promedio de gestión de tickets
 
-Initiative 3: Carrier Shipment Code Classifier
-- Choice: Agent Platform supervised fine-tuning (customize)
-- Reason: High request volume, strict JSON output, 1,200 labeled historical messages ready
-- Integration: Prototype prompt first -> run SFT -> grade with Exact Match -> deploy endpoint
-- KPIs: Exact Match accuracy vs. baseline prompt; inference cost and latency per 1,000 messages
+Iniciativa 3: clasificador de códigos de envío de transportistas
+- Opción: ajuste fino supervisado de Agent Platform (personalizar)
+- Motivo: alto volumen de solicitudes, salida JSON estricta, 1,200 mensajes históricos etiquetados disponibles
+- Integración: primero crear prototipo de prompt -> ejecutar SFT -> calificar con Exact Match -> desplegar endpoint
+- KPI: precisión Exact Match frente al prompt de línea base; costo y latencia de inferencia por cada 1,000 mensajes
 ```
 
-## Errores comunes
+:::predict Un piloto de transporte ahorra diez minutos por reserva, pero genera más facturas disputadas. ¿Qué medida debe determinar si se amplía?
+Mida el costo por envío resuelto correctamente, incluida la resolución de disputas y el retrabajo. Compare rutas y volúmenes similares con el proceso anterior y acuerde una tasa máxima aceptable de disputas antes de ampliar.
+:::
 
+```oca-lab
+{
+  "id": "gail-4.1-review",
+  "type": "branch",
+  "title": "Decidir si se amplía",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El piloto cubre transporte nacional. La mayoría de las reservas previstas son internacionales. ¿Qué evidencia falta?",
+      "choices": [
+        {
+          "label": "Realizar una prueba limitada con documentación internacional.",
+          "verdict": "best",
+          "outcome": "El equipo puede medir el trabajo adicional de revisión.",
+          "explain": "Las reservas nacionales omiten algunos documentos requeridos.",
+          "next": "second"
+        },
+        {
+          "label": "Multiplicar los ahorros nacionales por el volumen total.",
+          "verdict": "avoid",
+          "outcome": "La estimación ignora las diferencias de papeleo.",
+          "explain": "El cálculo supone el mismo esfuerzo en todas las rutas."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Los ahorros alcanzan el objetivo, pero las disputas superan el límite acordado. ¿Qué debe recomendar el responsable?",
+      "choices": [
+        {
+          "label": "Ampliar porque bajó el tiempo promedio por reserva.",
+          "verdict": "avoid",
+          "outcome": "El límite de disputas sigue incumplido.",
+          "explain": "Una reserva más rápida aún puede requerir una corrección costosa."
+        },
+        {
+          "label": "Detener la expansión y revisar los casos disputados.",
+          "verdict": "best",
+          "outcome": "El equipo puede identificar qué campos de factura causan retrabajo.",
+          "explain": "La decisión incluye criterios de costo y calidad."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Los equipos ajustan el modelo antes de probar los prompts y RAG.** El ajuste no incorpora datos nuevos de la empresa tan limpiamente como el grounding y exige conjuntos de datos etiquetados que llevan tiempo curar.
 - **Los equipos confunden Gemini Notebook for business con Gemini Enterprise.** Los cuadernos aíslan las respuestas en las fuentes seleccionadas, mientras que Gemini Enterprise busca en repositorios amplios de Workspace y SaaS de terceros.
 - **Algunos equipos usan datos de entrenamiento distintos del tráfico de producción.** Los modelos ajustados rinden peor si los ejemplos etiquetados no coinciden con el formato del prompt y el contexto que se observan en producción.
 - **Algunos equipos omiten la simulación de fallos antes del despliegue.** Los agentes que pasan demostraciones de flujo ideal pueden fallar en silencio cuando una API externa devuelve un error HTTP 503 o un pico de latencia.
 - **Algunos equipos miden solo la precisión del modelo sin KPI de negocio.** Una puntuación alta de evaluación importa poco a la dirección si no se vincula con tiempo ahorrado, menor costo operativo o resolución más rápida para los clientes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacionar los casos de uso entre comprar (Gemini Notebook for business, Gemini Enterprise), compilar (Agent Platform con prompting, grounding, RAG y llamadas a funciones) y personalizar (SFT, ajuste por preferencias, RLFT).
 - Entender por qué los equipos empiezan con prompting y pasan al ajuste eficiente en parámetros solo cuando las tareas requieren sintaxis de dominio profunda, mayor consistencia o prompts más cortos para reducir costo y latencia.
 - Reconocer las cuatro etapas de la evaluación de agentes (Definir casos de evaluación, Ejecutar inferencias, Calcular métricas sobre trazas, Optimizar) y la diferencia entre métricas basadas en referencia y métricas sin referencia.
 - Conectar las métricas técnicas de evaluación (Exact Match, Task Success, Safety, Helpfulness) con KPI de negocio medibles.
+:::
 
 ## Resumen
 

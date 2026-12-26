@@ -1,14 +1,69 @@
 ---
 id: gail-l-2.4
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.4
 lang: es
-title: "Construir aplicaciones y agentes de IA con Gemini Enterprise Agent Platform"
-summary: "Cómo los desarrolladores y los equipos usan Model Garden, Agent Studio, Agent Search, RAG Engine, Agent Development Kit y Agent Runtime en Gemini Enterprise Agent Platform."
+title: Construir aplicaciones y agentes de IA con Gemini Enterprise Agent Platform
+summary: Cómo los desarrolladores y los equipos usan Model Garden, Agent Studio, Agent Search, RAG Engine, Agent Development Kit y Agent Runtime
+  en Gemini Enterprise Agent Platform.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+  title: Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - Agent Development Kit
+  - RAG Engine
+  - Vector Search
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio
+  title: Agent Studio overview
+  checked: 2026-12-17
+  expect:
+  - export snippets using View Code
+  - test responses across up to two models
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk
+  title: ADK
+  checked: 2026-12-06
+  expect:
+  - workflow agents
+  - dynamic routing
+  - multi-agent architectures
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime
+  title: Agent Runtime
+  checked: 2026-12-06
+  expect:
+  - Agent Runtime
+  - Agents CLI
+  - Agent2Agent open protocol
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag
+  title: Ground responses using RAG
+  checked: 2026-12-06
+  expect:
+  - Document layout parser
+  - Check grounding API
+  - Top-K Similarity
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
+  title: Overview of Model Garden
+  checked: 2026-12-06
+  expect:
+  - Foundation models
+  - Fine-tunable models
+  - Task-specific solutions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Tras el piloto de un asistente interno prediseñado, una organización de ingeniería necesita construir dos capacidades de IA personalizadas para su plataforma principal de seguros: un asistente de triaje de reclamaciones que consulta los manuales internos de pólizas con verificación estricta de hechos, y un sistema multiagente de suscripción que delega la investigación, las consultas a bases de datos y el resumen de riesgos en subagentes especializados. La mitad del equipo prefiere un lienzo visual para ajustar prompts con rapidez, mientras que los ingenieros de backend quieren código estándar en Python y Go con canalizaciones de CI/CD, control de contenedores y cumplimiento de VPC Service Controls. Como arquitecto de la plataforma, usted debe mostrar cómo trabajan juntos los bloques de construcción para desarrolladores dentro de **Gemini Enterprise Agent Platform**, desde la selección del modelo hasta el entorno de ejecución en producción.
+:::
 
 ## Lo que necesita saber
 
@@ -56,37 +111,87 @@ Agent Runtime admite el cumplimiento de **VPC-SC**, la autenticación con **IAM*
 El arquitecto de la plataforma asigna los dos proyectos de ingeniería de seguros a la pila de construcción y ejecución de Agent Platform:
 
 ```text
-INSURANCE CUSTOM AI BUILD ARCHITECTURE
+ARQUITECTURA DE CREACIÓN DE IA PERSONALIZADA PARA SEGUROS
 
-Project A: Claims-Triage Assistant (Rapid Prompt + Verified RAG)
-  1. Model selection: vet Gemini 3.7 Flash in Model Garden under org policy.
-  2. Prototyping: refine system instructions and side-by-side variants in Agent Studio.
-  3. Grounding: ingest policy manuals with Document layout parser into RAG Engine
-     (Top-K Similarity = 20) and verify claims with Check grounding API.
+Proyecto A: asistente de clasificación de reclamaciones (prompt rápido + RAG verificado)
+  1. Selección de modelo: evaluar Gemini 3.7 Flash en Model Garden según la política de organización.
+  2. Creación de prototipo: refinar instrucciones del sistema y variantes lado a lado en Agent Studio.
+  3. Fundamentación: incorporar manuales de pólizas con Document layout parser a RAG Engine
+     (Top-K Similarity = 20) y verificar las reclamaciones con Check grounding API.
 
-Project B: Multi-Agent Underwriting System (Custom Code + Managed Scale)
-  1. Orchestration: write specialized research, DB lookup, and summary agents in ADK (Python).
-  2. Data tools: connect AlloyDB/Cloud SQL and Vector Search; enable A2A interoperability.
-  3. Deployment: scaffold with Agents CLI (Terraform + Cloud Build CI/CD), deploy to
-     Agent Runtime with VPC-SC, IAM, Sessions, Memory Bank, and Cloud Trace telemetry.
+Proyecto B: sistema de suscripción multiagente (código personalizado + escala administrada)
+  1. Orquestación: escribir agentes especializados de investigación, consulta de DB y resumen en ADK (Python).
+  2. Herramientas de datos: conectar AlloyDB/Cloud SQL y Vector Search; habilitar interoperabilidad A2A.
+  3. Despliegue: crear la base con Agents CLI (Terraform + Cloud Build CI/CD), desplegar en
+     Agent Runtime con telemetría de VPC-SC, IAM, Sessions, Memory Bank y Cloud Trace.
 ```
 
 Ambos equipos trabajan en la misma plataforma gobernada, usando el nivel de abstracción exacto que requiere su problema: prompting visual y verificación estricta de RAG para el triaje de reclamaciones, e ingeniería de software multiagente completa para la suscripción.
 
-## Errores comunes
+:::predict El asistente redacta notas de versión fiables. Ahora el equipo quiere que abra solicitudes de cambio. ¿Qué debe demostrar el piloto antes de conceder acceso de escritura?
+Pruebe la solicitud propuesta con el esquema de cambios. Exija aprobación para el cambio específico, aplique los permisos de quien lo solicita y verifique el ticket resultante. La calidad del borrador no demuestra que la escritura esté autorizada.
+:::
 
+```oca-lab
+{
+  "id": "gail-2.4-review",
+  "type": "branch",
+  "title": "Enviar una solicitud de cambio",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El revisor aprobó un cambio de preparación. Ahora el borrador nombra producción. ¿Cómo debe responder el agente?",
+      "choices": [
+        {
+          "label": "Reutilizar la aprobación anterior.",
+          "verdict": "avoid",
+          "outcome": "La escritura excede el alcance aprobado.",
+          "explain": "El objetivo forma parte de la decisión."
+        },
+        {
+          "label": "Detenerse y solicitar aprobación para el nuevo objetivo.",
+          "verdict": "best",
+          "outcome": "Producción permanece sin cambios.",
+          "explain": "La decisión original solo abarcaba preparación.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Una solicitud aprobada agota el tiempo de espera después de transmitirse. ¿Qué sigue?",
+      "choices": [
+        {
+          "label": "Buscar la solicitud mediante su referencia única.",
+          "verdict": "best",
+          "outcome": "El agente puede detectar si ya se creó un ticket.",
+          "explain": "Un tiempo de espera deja incierto el resultado de escritura."
+        },
+        {
+          "label": "Enviar otra vez con una referencia nueva.",
+          "verdict": "avoid",
+          "outcome": "Podrían existir dos tickets para un cambio.",
+          "explain": "Una referencia nueva dificulta detectar duplicados."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Usar prompts de modelo sin procesar cuando se exige verificación estricta de hechos.** En reclamaciones de alto riesgo o respuestas sobre políticas, combine **RAG Engine** o **Agent Search** con la **API de verificación de fundamentación** para que cada afirmación se contraste con los fragmentos recuperados antes de que los usuarios la vean.
 - **Reconstruir la infraestructura de agentes desde cero en máquinas virtuales sin procesar.** **Agent Runtime** gestiona el escalado, las compilaciones de contenedores, **VPC-SC**, **IAM**, las sesiones y los bancos de memoria desde el primer momento, lo que permite a los ingenieros centrarse en la lógica del agente.
 - **Suponer que ADK obliga a usar un único lenguaje de programación o framework.** ADK admite Python, TypeScript, Go y Java, mientras que **Agent Runtime** también ofrece plantillas de SDK gestionadas para LangChain, LangGraph, AG2 y LlamaIndex, además de contenedores personalizados para CrewAI o frameworks propietarios.
 - **Omitir las pruebas de prompts.** Compare respuestas en Agent Studio con la misma entrada y fuente de fundamentación. Compruebe si los filtros bloquean reclamaciones válidas antes de crear el flujo completo.
 - **Pasar por alto las herramientas del ciclo de vida de producción.** Desplegar un agente es solo el primer paso. Use la **Agents CLI** con Terraform, Cloud Build, Cloud Trace y las trazas de observabilidad de Agent Platform para que los agentes de producción sigan siendo comprobables y auditables.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Conozca el papel específico de cada herramienta de construcción de **Agent Platform**: **Model Garden** (descubrimiento de modelos, análisis y políticas de organización), **Agent Studio** (comparación de modelos, refinamiento de prompts y conmutadores de fundamentación), **Agent Search** (búsqueda RAG gestionada), **RAG Engine** (marco de contexto gestionado con corpus y Top-K Similarity), **ADK** (framework multiagente de código abierto y multilenguaje) y **Agent Runtime** (ejecución gestionada en contenedores).
 - Comprenda las API de componentes de RAG combinables: **API de generación con fundamentación**, **analizador de diseño de documentos**, **Vector Search** y **API de verificación de fundamentación**.
 - Reconozca los niveles de soporte de framework de **Agent Runtime** (**Integración completa** para ADK, **Integración con SDK** para LangChain, LangGraph, AG2 y LlamaIndex, y **Plantilla personalizada** para CrewAI o frameworks personalizados), la interoperabilidad **A2A** y la automatización de producción con **Agents CLI** (Terraform, Cloud Build, Cloud Trace).
 - Relacione los requisitos de negocio con las decisiones de construcción: elija **Agent Studio** y **Agent Search** o **RAG Engine** para una fundamentación de bajo código más rápida, y **ADK** junto con **Agent Runtime** para flujos de trabajo multiagente personalizados.
+:::
 
 ## Resumen
 

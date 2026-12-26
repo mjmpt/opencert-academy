@@ -1,14 +1,58 @@
 ---
 id: gail-l-2.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.1
 lang: ja
-title: "生成 AI における Google Cloud の強み：ガバナンス、オープン性、インフラストラクチャ、ローコードのアクセス"
-summary: "Gemini Enterprise Agent Platform、Model Garden、Cloud TPU、AI Hypercomputer、ローコードツールが、企業の AI 導入をどのように支えるかを解説します。"
+title: 生成 AI における Google Cloud の強み：ガバナンス、オープン性、インフラストラクチャ、ローコードのアクセス
+summary: Gemini Enterprise Agent Platform、Model Garden、Cloud TPU、AI Hypercomputer、ローコードツールが、企業の AI 導入をどのように支えるかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
+  title: Overview of Model Garden
+  checked: 2026-12-06
+  expect:
+  - Model security scanning
+  - Control access to specific models
+- url: https://docs.cloud.google.com/tpu/docs/intro-to-tpu
+  title: Introduction to Cloud TPU
+  checked: 2026-12-06
+  expect:
+  - Tensor Processing Units
+  - high-bandwidth memory
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+  title: Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - Low-code canvas
+  - Agent Gateway
+  - Partner models
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+  title: Responsible AI
+  checked: 2026-12-06
+  expect:
+  - built-in content filtering
+  - safety attribute scoring
+- url: https://docs.cloud.google.com/docs/ai-ml
+  title: AI and ML
+  checked: 2026-12-06
+  expect:
+  - AI Hypercomputer
+  - Colab Enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 四半期ごとのクラウド運営委員会の会議で、あるグローバル保険会社は、生成 AI の取り組みを孤立した実験から、全社で共有される標準へと移行させたいと考えています。3 つのグループがそれぞれ相反する要求を持っています。情報セキュリティの責任者は、製品チームが公開リポジトリから審査されていないオープンウェイトをダウンロードし、レビューを迂回していることを懸念しています。財務およびインフラストラクチャの責任者は、1 つのモデルベンダーに会社をロックインすることなく、大規模なトレーニングと提供ジョブのスケーリングを予測可能にしたいと考えています。一方、オペレーションのアナリストは、小さなワークフローの要求のたびに、なぜ Python エンジニアリングのスプリントを何か月も待たなければならないのかを問うています。クラウド戦略のリーダーとして、あなたは Google Cloud が、単一のプラットフォーム上で、企業としての準備、モデルのオープン性、専用の AI インフラストラクチャ、より広いチームのアクセスにどのように対応しているかを説明する必要があります。
+:::
 
 ## 押さえておくべきこと
 
@@ -60,40 +104,90 @@ Google Cloud は、開発者向けの SDK と並んで、アナリスト、ア�
 運営委員会に答えるため、クラウド戦略のリーダーは各チームの要件を特定の Google Cloud の機能に対応付け、次の四半期のための 4 段階の導入ポリシーを定めます。
 
 ```text
-INSURER AI PLATFORM STANDARD (QUARTERLY ROLLOUT)
+保険会社の AI プラットフォーム標準（四半期の展開）
 
-1. Governance & Access
-   * Enforce Model Garden organization policy: allow vetted Gemini and Llama models only.
-   * Route all agent traffic through Agent Gateway with IAM access controls.
-   * Enable built-in safety filters and test safety attribute thresholds before launch.
+1. ガバナンスとアクセス管理
+   * Model Garden の組織ポリシーを適用し、審査済みの Gemini と Llama モデルだけを許可。
+   * エージェントのすべての通信を IAM でアクセス制御した Agent Gateway 経由に設定。
+   * 組み込みの安全フィルターを有効化し、公開前に安全性属性のしきい値をテスト。
 
-2. Model & Hardware Selection
-   * Use Model Garden to compare Gemini 3.1 Pro, partner models, and open weights.
-   * Run large matrix-heavy model training on Cloud TPU slices via Agent Platform.
-   * Use GPUs for workloads with custom PyTorch ops outside TPU coverage.
+2. モデルとハードウェアの選択
+   * Model Garden で Gemini 3.1 Pro、パートナーのモデル、重みが公開されたモデルを比較。
+   * 行列計算の多い大規模モデルの学習は Agent Platform 経由で Cloud TPU スライスを利用。
+   * TPU が対応しない独自の PyTorch 演算がある処理は GPU を利用。
 
-3. Team Enablement
-   * Business analysts: Gemini Enterprise and Agent Search for internal policy lookup.
-   * Product builders: Agent Studio low-code canvas and prebuilt Agent Garden patterns.
-   * ML engineers: Colab Enterprise, Agent Platform Pipelines, and ADK.
+3. チームへの導入支援
+   * 業務分析担当者: Gemini Enterprise と Agent Search で社内規則を検索。
+   * 製品開発担当者: Agent Studio のローコードキャンバスと Agent Garden の既存パターンを利用。
+   * ML エンジニア: Colab Enterprise、Agent Platform Pipelines、ADK を利用。
 ```
 
 Model Garden の組織ポリシーを Agent Gateway およびハードウェアに合わせたコンピュートと組み合わせることで、セキュリティチームはモデルの出所を厳密に管理し続けられます。一方、製品チームと運用チームは、カスタムのインフラストラクチャコードを待つことなく、数日でワークフローを出荷できます。
 
-## よくある落とし穴
+:::predict 保険会社は試作環境でモデルを切り替えられます。移行先の事業者は保険金請求データの処理場所をまだ文書化していません。移植性だけで移行を承認できますか。
+処理場所とアクセス制御が要件を満たすまでは実際の請求記録を試験に使いません。管理体制を審査する間は合成データで移植性を試します。
+:::
 
+```oca-lab
+{
+  "id": "gail-2.1-review",
+  "type": "branch",
+  "title": "事業者の変更を評価する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "代替サービスは架空の請求データで機能試験に合格しました。ほかに何を確認しますか。",
+      "choices": [
+        {
+          "label": "処理場所とアクセス管理の責任分担を調べる。",
+          "verdict": "best",
+          "outcome": "審査担当者が管理策を方針と照合できます。",
+          "explain": "機能試験だけではデータの処理場所は分かりません。",
+          "next": "second"
+        },
+        {
+          "label": "対応モデル数を数える。",
+          "verdict": "avoid",
+          "outcome": "データ所在地の問題は未解決です。",
+          "explain": "カタログの規模は選択肢の多さを示しますが、処理場所は示しません。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "方針で許可されたリージョンは一つです。提案された予備経路は別のリージョンを使います。責任者は何を実証すべきですか。",
+      "choices": [
+        {
+          "label": "通常のエンドポイントだけを記録する。",
+          "verdict": "avoid",
+          "outcome": "予備経路は未検証のままです。",
+          "explain": "通常時の処理場所だけでは復旧時の動作は分かりません。"
+        },
+        {
+          "label": "障害時も許可範囲内で切り替わるか、安全に停止することを試す。",
+          "verdict": "best",
+          "outcome": "障害時の経路も試験できます。",
+          "explain": "障害中も処理場所の制限が適用されます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **オープンなアプローチとは、統制がゼロであることだと考えること。** Google、パートナー、オープンモデルを提供しても、組織が審査されていないすべてのチェックポイントを許可しなければならないわけではありません。Model Garden の組織ポリシーとチェックポイントのスキャン指標を使い、デプロイを承認済みのモデルに限定しましょう。
 - **すべてのワークロードを Cloud TPU に載せること。** TPU は密な行列演算と固定のテンソル形状に優れていますが、頻繁な分岐、動的な形状、またはトレーニングループ内のカスタム演算を含むワークロードは、TPU では性能が低く、GPU や CPU の方が適しています。
 - **テストせずに組み込みのセーフティフィルターに頼ること。** デフォルトのフィルターとセーフティ属性のスコアリングは有害な出力の削減に役立ちますが、チームは依然として、ユースケースごとのセーフティテスト、影響の大きい判断に対する人間による監督、そして Markdown や HTML をブラウザでレンダリングする場合の出力のサニタイズが必要です。
 - **すべての事業チームにカスタムコードを書かせること。** 日常的な文書の抽出や社内の Q&A に Python パイプラインを求めると、ボトルネックが生まれます。Document AI、Agent Search、Agent Studio のローコードのキャンバスのような事前構築された API により、専門家ではないチームも速く動けます。
 - **サードパーティモデルのセキュリティスキャンの警告を無視すること。** Model Garden は安全でない HuggingFace モデルをブロックしますが、疑わしいとマークされたモデルや、リモートでのコード実行が可能なモデルは、依然としてデプロイできてしまうため、まず徹底したセキュリティレビューが必要です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - **Gemini Enterprise Agent Platform** が、**IAM**、**Agent Gateway**、セマンティックガバナンス、コンテンツセキュリティ、**Model Garden 組織ポリシー**、コンテナとチェックポイントのセキュリティスキャン、**責任ある AI** のセーフティフィルターを通じて、企業としての準備をどのように支えるかを理解する。
 - **Model Garden** におけるオープンなアプローチを理解する。Google のモデル（**Gemini**、**Veo**、**Lyria**）、キュレーションされた **パートナーモデル**（**Claude**、**Grok**、**Mistral**）、**オープンモデル**（**Llama**、**DeepSeek**、**Mistral**、**Qwen**）が、一貫したパターンでデプロイされることを把握する。
 - **AI Hypercomputer** と **Cloud TPU** の役割（HBM、XLA コンパイラ、128x128 の MXU、スライスを備えたカスタム ASIC）を知り、ワークロードがどのような場合に CPU、GPU、TPU に適するかを判断する。
 - ローコードとノーコードのツール（**Agent Studio**、**Agent Search**、**Agent Garden**、**Gemini Enterprise**、事前トレーニング済みの AI API）を、組織全体の AI へのより広いアクセスに結び付ける。
+:::
 
 ## まとめ
 

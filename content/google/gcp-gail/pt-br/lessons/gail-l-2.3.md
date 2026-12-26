@@ -1,14 +1,54 @@
 ---
 id: gail-l-2.3
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.3
 lang: pt-br
-title: "Transformar a experiência do cliente com Agent Search, grounding com Google Search e Gemini for CX"
-summary: "Veja como Agent Search, grounding com Google Search e os produtos Gemini for customer experience melhoram a descoberta de produtos, o suporte conversacional e a orientação de agentes humanos."
+title: Transformar a experiência do cliente com Agent Search, grounding com Google Search e Gemini for CX
+summary: Veja como Agent Search, grounding com Google Search e os produtos Gemini for customer experience melhoram a descoberta de produtos, o
+  suporte conversacional e a orientação de agentes humanos.
+origin: ai-draft
+sources:
+- url: https://cloud.google.com/gemini/customer-experience
+  title: Gemini for customer experience
+  checked: 2026-12-13
+  expect:
+  - Customer Experience Agent Studio
+  - AI Commerce Search
+  - Customer Experience Insights
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-vertex-ai-search
+  title: Grounding with Agent Search
+  checked: 2026-12-13
+  expect:
+  - Grounding with Agent Search
+  - Grounding metadata
+  - Grounding chunks
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search
+  title: Grounding with Google Search
+  checked: 2026-12-13
+  expect:
+  - Grounding with Google Search
+  - Google Search Suggestions
+  - Inline citations
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - custom values for token sampling parameters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Após um trimestre de vendas intensas no fim do ano, um varejista omnicanal recebe reclamações: a busca da loja virtual retorna resultados irrelevantes e não responde a perguntas complexas; clientes no telefone e no chat esperam e repetem o histórico ao serem transferidos. Supervisores passam semanas analisando transcrições para entender o aumento de reembolsos em uma região. Como responsável pela experiência do cliente, você combina serviços de grounding do Google Cloud e **Gemini for customer experience** para melhorar a descoberta, automatizar o suporte contínuo, orientar atendentes e revelar tendências atuais.
+:::
 
 ## O que você precisa saber
 
@@ -56,39 +96,43 @@ Implantar **Grounding with Google Search** em aplicativos voltados ao cliente tr
 A equipe de experiência do cliente do varejista planeja uma implementação conectada para pesquisa na loja virtual, suporte de autoatendimento e operações ao vivo do contact center:
 
 ```text
-OMNICHANNEL RETAIL CX ARCHITECTURE
+ARQUITETURA DE EXPERIÊNCIA DE VAREJO OMNICANAL
 
-1. Storefront Discovery & Checkout
-   * AI Commerce Search replaces the keyword search bar for catalog intent.
-   * Shopping agent (preview) guides multi-item cart assembly and loyalty promos.
-   * Help and warranty Q&A widget uses Grounding with Agent Search (policy PDFs + site URLs)
-     and displays inline citations from groundingMetadata.
+1. Descoberta e checkout na loja virtual
+   * AI Commerce Search substitui a barra de busca por palavras-chave para entender a intenção de catálogo.
+   * Shopping agent (preview) orienta a montagem de carrinho com vários itens e promoções de fidelidade.
+   * O widget de perguntas e respostas sobre ajuda e garantia usa Grounding with Agent Search (PDFs de política + URLs do site)
+     e exibe citações inline de groundingMetadata.
 
-2. 24/7 Self-Service Support
-   * Customer Experience Agent Studio deploys voice and chat support flows.
-   * Support agents read historical context directly from the Shopping agent.
+2. Suporte de autoatendimento 24/7
+   * Customer Experience Agent Studio implanta fluxos de suporte por voz e chat.
+   * Agents de suporte consultam o contexto histórico diretamente no Shopping agent.
 
-3. Live Representatives & Quality Assurance
-   * Complex escalations hand off to reps using Agent Assist (AI Coach + AI Trainer).
-   * Customer Experience Insights monitors all transcripts to flag regional refund spikes.
+3. Representantes ao vivo e garantia de qualidade
+   * Escalonamentos complexos são transferidos a representantes usando Agent Assist (AI Coach + AI Trainer).
+   * Customer Experience Insights monitora todas as transcrições para sinalizar aumentos regionais de reembolso.
 ```
 
 Ao combinar o grounding do **Agent Search** com políticas, **AI Commerce Search**, **Customer Experience Agent Studio**, **Agent Assist** e **Customer Experience Insights**, o varejista resolve falhas na busca da loja virtual, elimina transferências repetitivas e dá aos supervisores visibilidade em tempo real sobre tendências de reembolso.
 
-## Erros comuns
+:::predict Um cliente pergunta o horário da loja hoje e o estado de um reembolso privado. Uma busca pública na Web pode fundamentar toda a resposta?
+Consulte uma fonte pública atual para o horário da loja. Para o reembolso, verifique a identidade e consulte o serviço de pedidos autorizado. Se o serviço estiver indisponível, informe que o estado é desconhecido.
+:::
 
+:::warning Erros comuns
 - **Combinar grounding com Google Search e chamadas de função na mesma chamada de API.** A Gemini API rejeita solicitações que misturam `googleSearch` com ferramentas que não sejam de pesquisa, como chamadas de função ou RAG Engine, na mesma chamada `generateContent`. Use ferramentas não relacionadas à pesquisa em solicitações ou etapas de orquestração separadas.
 - **Remover Search Suggestions das respostas fundamentadas.** Quando Grounding with Google Search retorna Search Suggestions, deixar de exibir os chips conforme especificado, com estilo sem alterações, largura correspondente e acesso direto à página de resultados da Pesquisa, viola os requisitos, exceto quando há uma isenção aplicável.
 - **Manter a temperatura voltada ao cliente nos valores baixos padrão para grounding com Google Search.** Para resultados ideais de Grounding with Google Search, o Google recomenda temperatura `1.0`, em vez de uma configuração excessivamente restritiva.
 - **Tratar a busca da loja virtual e as perguntas sobre políticas como sistemas isolados.** Quando **Customer Experience Agent Studio** se conecta diretamente ao **Shopping agent** e aos repositórios de dados com grounding de políticas, os clientes não precisam repetir informações do carrinho ou do pedido durante o suporte.
 - **Ignorar a cobrança por consulta do grounding de Pesquisa no Gemini 3.** Um único prompt complexo pode levar o Gemini 3 a emitir várias consultas faturáveis à Pesquisa do Google. Por isso, acompanhe o desenho dos prompts e o número de consultas geradas quando o tráfego for alto.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Saiba quando escolher **Grounding with Agent Search** (até 10 repositórios de dados proprietários de sites ou documentos no Cloud Storage, controle pelo IAM e citações em linha) ou **Grounding with Google Search** (conhecimento público da Web, até 1 milhão de prompts por dia, requisitos de exibição de Search Suggestions e temperatura `1.0`).
 - Conheça a restrição da **Gemini API** que impede combinar `googleSearch` com ferramentas que não sejam de pesquisa na mesma chamada `generateContent`, além do modelo de cobrança do **Gemini 3** por consulta de pesquisa gerada.
 - Identifique os produtos **Gemini for customer experience** (**Gemini for CX**) descritos na documentação do Google Cloud: **AI Commerce Search**, **Shopping agent**, **Customer Experience Agent Studio**, **Agent Assist** (**AI Coach** e **AI Trainer**), **Customer Experience Insights** e **Food Ordering agent**.
 - Entenda como a conexão entre **Customer Experience Agent Studio** e **Shopping agent** preserva o histórico do cliente durante as etapas de descoberta e suporte.
+:::
 
 ## Resumo
 

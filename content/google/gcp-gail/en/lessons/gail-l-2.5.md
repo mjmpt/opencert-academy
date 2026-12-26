@@ -46,9 +46,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 An insurance company is reviewing its quarterly AI budget after two teams built competing claims prototypes. One team used Google AI Studio with a personal API key and asked the model to guess policy limits from memory. The second team built an agent on Gemini Enterprise Agent Platform that reads uploaded accident photos, transcribes recorded adjuster calls, parses PDF repair estimates, queries a claims database, and remembers each policyholder's contact preferences across return visits. Security leaders ask how the second team prevented the agent from making unapproved payouts, and finance leaders ask why the company should move prototypes from Google AI Studio to Agent Studio on Gemini Enterprise Agent Platform before launching to customers.
+:::
 
 ## What you need to know
 
@@ -132,21 +132,25 @@ The claims team maps each incoming customer request through a governed tool pipe
 
 This workflow keeps sensitive customer files inside a governed Google Cloud perimeter, routes every external call through Agent Gateway, and separates read lookups from state-changing actions.
 
-## Common pitfalls
+:::predict A returning caller remembers a claim from last month. The agent's notes say it was open, but the claims API reports it closed. Which information belongs in the reply?
+After confirming access and claim identity, use the current system record. Treat memory as context for the conversation. Escalate conflicting records if the service cannot establish which claim was retrieved.
+:::
 
+:::warning Common pitfalls
 - **Giving an agent too many active tools at once.** Supplying too many overlapping functions can increase the risk of incorrect or suboptimal tool selection. Keep only relevant tools active and aim for a suggested maximum of around 10 to 20; this is guidance, not a minimum or hard cap. If the catalog is larger, select tools dynamically by conversation context.
 - **Executing high-impact writes without validation.** Allowing function calling to update a database or submit an order without user confirmation risks costly mistakes when model arguments are wrong.
 - **Writing vague function and parameter descriptions.** Models rely on schema names, descriptions, and strong parameter types (such as enums and integers) to pick the right tool and supply valid inputs.
 - **Leaving production apps on Google AI Studio free tier.** Running regulated or customer-facing workloads on personal API keys sacrifices SLAs, HIPAA and SOC2 compliance, VPC controls, and enterprise data privacy commitments.
 - **Skipping Memory Bank governance controls.** Persisting cross-session facts without regional isolation, TTL limits, and Model Armor checks exposes future sessions to memory poisoning and compliance violations.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know that function calling bridges models to external systems for fetching data and taking action, while Agent Registry and Agent Gateway govern MCP servers and tool traffic.
 - Recognize Agent Garden as the source of prebuilt agent samples (with RAG, database toolboxes, and Application Design Center enterprise deployment options).
 - Distinguish Agent Platform Sessions (single-conversation event history) from Agent Platform Memory Bank (cross-session long-term personalization).
 - Match Google Cloud prebuilt APIs to agent tasks: Cloud Speech-to-Text for audio transcription, Document AI for turning unstructured documents into structured data, and Cloud Natural Language API for sentiment and entity analysis.
 - Identify when to migrate from Google AI Studio to Agent Studio on Gemini Enterprise Agent Platform: enterprise SLAs, IAM, compliance (HIPAA, SOC2), Model Garden breadth, Provisioned Throughput, and full MLOps.
+:::
 
 ## Summary
 

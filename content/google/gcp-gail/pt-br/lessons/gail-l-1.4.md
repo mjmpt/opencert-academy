@@ -1,14 +1,73 @@
 ---
 id: gail-l-1.4
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.4
 lang: pt-br
-title: "Modelos de base do Google: Gemini, Gemma, Veo e usos multimodais"
-summary: "Como escolher entre as famílias Gemini, Gemma, Veo, Lyria e Embeddings no Gemini Enterprise Agent Platform e criar prompts multimodais eficazes."
+title: 'Modelos de base do Google: Gemini, Gemma, Veo e usos multimodais'
+summary: Como escolher entre as famílias Gemini, Gemma, Veo, Lyria e Embeddings no Gemini Enterprise Agent Platform e criar prompts multimodais
+  eficazes.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
+  title: Google models
+  checked: 2026-12-13
+  expect:
+  - deep work in complex
+  - long-horizon coding and autonomous
+  - Generates full-length music tracks
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/open-models/use-gemma
+  title: Use Gemma open models
+  checked: 2026-12-13
+  expect:
+  - available in several sizes
+  - Mobile devices and laptops
+  - trained with human language
+- url: https://gemma.ai/
+  title: Gemma Documentation
+  checked: 2026-12-13
+  expect:
+  - Our most capable open models
+  - Quantization-Aware Training
+  - Tool calling
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/video/overview
+  title: Generate videos with Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Text to video
+  - First and last frames
+  - reproducible video outputs
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/design-multimodal-prompts
+  title: Design multimodal prompts
+  checked: 2026-12-13
+  expect:
+  - Clear and detailed prompts
+  - Specify the output format
+  - degree of randomness
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - custom values for token sampling parameters
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+  title: Model versions and lifecycle
+  checked: 2026-12-13
+  expect:
+  - gemini-live-2.5-flash-native-audio
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de bens de consumo e mídia quer padronizar seu portfólio de modelos de base para quatro equipes. A equipe jurídica precisa de raciocínio profundo sobre contratos extensos. Marketing digital precisa de imagens de produtos com personagens consistentes e vídeos curtos de campanha em 1080p ou 4K gerados a partir de fotos da marca. Atendimento ao cliente quer um chatbot rápido e econômico, além de voz com síntese de fala natural. Por fim, a equipe de engenharia de campo precisa de um modelo aberto compacto que funcione localmente em laptops robustos, em depósitos sem conexão. A liderança precisa associar cada caso de uso à família de modelos do Google adequada e definir orientações práticas para prompts multimodais.
+:::
 
 ## O que você precisa saber
 
@@ -57,40 +116,44 @@ A escolha começa com quatro perguntas: a equipe precisa de uma API gerenciada o
 A empresa associa cada equipe à família de modelos adequada e testa o refinamento de um prompt multimodal para analisar seu catálogo visual.
 
 ```text
-Portfolio Assignment and Multimodal Prompt Refinement
+Atribuição de portfólio e refinamento de prompt multimodal
 
-1. Team-to-Model Mapping
-   * Legal contract review       -> Gemini 4 Hydrogen (1M token context)
-   * Marketing image + video     -> Gemini 3 Pro Image (up to 14 refs) + Veo 3.1 / Omni 1.2 Flash
-   * Customer chat + voice agent -> Gemini 3.1 Flash-Lite + Gemini 3.8 Live / Flash TTS
-   * Field engineer laptop tool  -> Gemma 4 E4B (instruction-tuned, local via Ollama/llama.cpp)
+1. Mapeamento de equipe para modelo
+   * Revisão de contratos jurídicos -> Gemini 4 Hydrogen (contexto de 1M tokens)
+   * Imagem + vídeo de marketing -> Gemini 3 Pro Image (até 14 referências) + Veo 3.1 / Omni 1.2 Flash
+   * Chat com cliente + agente de voz -> Gemini 3.1 Flash-Lite + Gemini 3.8 Live / Flash TTS
+   * Ferramenta de laptop para engenheiro de campo -> Gemma 4 E4B (ajustado para instruções, local via Ollama/llama.cpp)
 
-2. Multimodal Prompt Troubleshooting (packaging inspection photo)
-   Initial prompt  : "Describe this product label."
-   Problem         : Returns a generic paragraph instead of structured fields.
-   Refined prompt  : "Parse the product name, net weight, and allergen list from this image
-                      into JSON format. Think step by step if any text is partially obscured."
-   Sampling config : Use only controls supported by the selected model; validate required JSON fields in the application.
-   Storage check   : Grant roles/storage.objectViewer to Agent Platform Service Agent for gs:// URIs.
+2. Solução de problemas de prompt multimodal (foto de inspeção de embalagem)
+   Prompt inicial  : "Descreva este rótulo de produto."
+   Problema        : Retorna um parágrafo genérico em vez de campos estruturados.
+   Prompt refinado : "Extraia o nome do produto, o peso líquido e a lista de alérgenos desta imagem
+                      em formato JSON. Pense passo a passo se algum texto estiver parcialmente encoberto."
+   Configuração de amostragem : Use somente controles compatíveis com o modelo selecionado; valide os campos JSON obrigatórios no aplicativo.
+   Verificação de armazenamento : Conceda roles/storage.objectViewer ao Agent Platform Service Agent para URIs gs://.
 ```
 
 Ao associar cada carga à modalidade e hospedagem adequadas, a empresa evita usar modelos avançados caros no chat de alto volume e oferece recursos offline aos engenheiros de campo com Gemma 4 E4B.
 
-## Erros comuns
+:::predict A campanha precisa de uma descrição de uma foto fornecida e de um novo clipe de vídeo baseado em um storyboard aprovado. Um único teste de compreensão de imagem pode qualificar as duas tarefas?
+Teste a descrição da foto em relação aos detalhes visíveis. Avalie o vídeo gerado separadamente quanto a movimento, consistência e conformidade com o storyboard. Compreender uma imagem fornecida não demonstra capacidade de gerar vídeo.
+:::
 
+:::warning Erros comuns
 - **Usar um modelo avançado de raciocínio para chat simples e de alto volume.** Gemini 4 Argon atende tarefas complexas jurídicas ou financeiras; Flash-Lite mantém o tráfego intenso rápido e econômico.
 - **Implantar Gemma pré-treinado sem ajuste.** Variantes base não seguem instruções de conversa. Use uma variante instruction-tuned ou ajuste o modelo base.
 - **Escrever prompts multimodais vagos.** Pedir apenas a descrição de uma imagem tende a gerar prosa. Informe campos necessários, formato JSON ou Markdown e etapas de raciocínio.
 - **Manter temperature alta em tarefas de extração.** Em modelos que aceitam esse parâmetro, valores altos aumentam aleatoriedade e risco de alucinação. Confirme o suporte antes de ajustar.
 - **Esquecer permissões do IAM no Cloud Storage para arquivos de mídia.** Solicitações multimodais `gs://` falham com HTTP 403 se o Service Agent do Agent Platform, e o chamador da Interactions API, não tiverem `roles/storage.objectViewer`.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Conheça as faixas Gemini no Agent Platform: modelos avançados e Pro, Flash e Flash-Lite, modelos Live e TTS e modelos de imagem. Saiba que os modelos Gemini 2.5 citados são históricos e foram descontinuados em 20 de outubro de 2026.
 - Entenda Gemma como família leve de pesos abertos que funciona no Agent Platform, GKE ou dispositivos locais, incluindo CodeGemma, PaliGemma, ShieldGemma 2 e MedGemma.
 - Reconheça Veo 3.1 e Gemini Omni 1.2 Flash para gerar e editar vídeo, inclusive com `generation_config.seed`; Lyria para música e Embeddings para busca semântica.
 - Aplique boas práticas de prompt multimodal: instruções específicas, exemplos few-shot, divisão em tarefas menores, formato de saída e ajuste de temperature e top-P.
 - Associe casos de negócios a modalidades, latência, custo, contexto e requisitos de pesos abertos ou API gerenciada.
+:::
 
 ## Resumo
 

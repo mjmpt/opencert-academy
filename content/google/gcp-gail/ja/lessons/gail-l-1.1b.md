@@ -1,14 +1,63 @@
 ---
 id: gail-l-1.1b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.1
 lang: ja
-title: "ML ライフサイクルと基盤モデルの選び方"
-summary: "Google Cloud が Gemini Enterprise Agent Platform 全体で機械学習ライフサイクルをどのように構成しているか、そして意思決定者がモダリティ、コンテキスト、セキュリティ、提供状況、コスト、ビジネス目標によってモデルをどのように選ぶかを解説します。"
+title: ML ライフサイクルと基盤モデルの選び方
+summary: Google Cloud が Gemini Enterprise Agent Platform 全体で機械学習ライフサイクルをどのように構成しているか、そして意思決定者がモダリティ、コンテキスト、セキュリティ、提供状況、コスト、ビジネス目標によってモデルをどのように選ぶかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+  title: Gemini Enterprise Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Build, scale, govern, and optimize
+  - Agent Engine
+  - Observability overview
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models
+  title: Overview of models on Agent Platform
+  checked: 2026-12-13
+  expect:
+  - Google first-party models
+  - open-weights models
+  - Model as a Service
+  - Standard Pay-as-you-go
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/google-models
+  title: Google models
+  checked: 2026-12-13
+  expect:
+  - 1 million token context
+  - most cost-efficient model
+  - complex reasoning and coding
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-garden/explore-models
+  title: Overview of Model Garden
+  checked: 2026-12-13
+  expect:
+  - consistent deployment pattern
+  - Active vulnerability scanning
+  - Model Garden organization
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+  title: Model versions and lifecycle
+  checked: 2026-12-13
+  expect:
+  - generally available (GA) models
+  - shorter availability periods
+  - 45 days to migrate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるグローバル物流企業は、年央のアーキテクチャと予算のレビューを実施しています。4 つの事業部門がそれぞれ別々の生成 AI プロジェクトを提案しました。1 つ目は、1 時間に数千件の PDF を処理する請求書抽出パイプラインです。2 つ目は、数百ページに及ぶベンダー契約書をレビューする法務契約アシスタントです。3 つ目は、顧客の配送追跡チャットボットです。4 つ目は、オープンウェイトモデルをテストする研究チームです。各部門は、廃止スケジュール、セキュリティスキャン、提供オプション、トークンの経済性を確認せずに、異なるモデルを選びました。エンジニアリング担当副社長は、各プロジェクトを機械学習ライフサイクルに対応付け、Google Cloud で適切な基盤モデルを選ぶための明確な基準を定める、単一のフレームワークを求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,46 +110,96 @@ Model Garden は 3 つのモデルファミリーを扱います。Google の第
 物流企業は、予算レビュー中に構造化されたスコアリングワークシートを適用し、4 つのプロジェクトのそれぞれに適切なモデル階層、アクセス経路、ライフサイクル計画を割り当てます。
 
 ```text
-Logistics Model Selection Worksheet (Gemini Enterprise Agent Platform)
+物流業務のモデル選定表（Gemini Enterprise Agent Platform）
 
-1. High-volume invoice extraction (10,000 PDFs/hour, strict JSON output)
-   Criteria   : Multimodal PDF input, lowest cost per request, GA stability
-   Choice     : Gemini 3.1 Flash-Lite via MaaS (Standard or Flex Pay-as-you-go)
-   Lifecycle  : GA 12-month track (released May 7, 2026; retired May 7, 2027 or later)
+1. 大量の請求書から抽出（毎時 10,000 件の PDF、厳密な JSON 出力）
+   基準: マルチモーダルの PDF 入力、要求当たりの費用の低さ、一般提供版の安定性
+   選択: MaaS 経由の Gemini 3.1 Flash-Lite（Standard または Flex Pay-as-you-go）
+   ライフサイクル: 一般提供の 12 か月枠（公開は May 7, 2026、提供終了は May 7, 2027 以降）
 
-2. Legal vendor contract review (300-page PDFs, complex clause reasoning)
-   Criteria   : 1M token input context window, deep multi-step reasoning, citation quality
-   Choice     : Gemini 4 Hydrogen via MaaS + RAG Engine
-   Lifecycle  : Monitor retirement schedule; verify migration path before 2026/2027 dates
+2. 法務部での取引先契約の審査（300 ページの PDF、複雑な条項の推論）
+   基準: 1M トークンの入力コンテキスト、複数段階の深い推論、引用の品質
+   選択: MaaS 経由の Gemini 4 Hydrogen と RAG Engine
+   ライフサイクル: 提供終了予定を監視し、2026/2027 年の各期日前に移行経路を検証
 
-3. Customer shipment tracking chatbot (low-latency voice/text responses)
-   Criteria   : Fast turn-around, tool use, online evaluation and observability
-   Choice     : Gemini 3.8 Flash deployed with Agent Engine + Gen AI evaluation service
-   Lifecycle  : Track online metrics and traces in Cloud Observability
+3. 顧客向けの配送追跡チャットボット（音声とテキストで低遅延の応答）
+   基準: 応答速度、ツールの利用、オンライン評価、可観測性
+   選択: Agent Engine で Gemini 3.8 Flash を展開し、Gen AI evaluation service を利用
+   ライフサイクル: Cloud Observability でオンライン指標とトレースを追跡
 
-4. Open-weights research pilot (custom domain experiment)
-   Criteria   : Weight-level control, strict governance boundary
-   Choice     : Open model from Model Garden with org policy allowlist
-   Governance : Verify container/checkpoint scan status; budget endpoint VM compute
+4. 重みを公開したモデルの研究試験（専門分野での実験）
+   基準: 重みを制御でき、厳格な管理境界を設けられること
+   選択: 組織ポリシーの許可リストにある Model Garden のオープンモデル
+   管理: コンテナとチェックポイントのスキャン状況を確認し、エンドポイント用 VM の計算費用を見積もる
 ```
 
 大量の抽出処理を Flash-Lite にルーティングし、複雑な契約にはフロンティアの推論モデルを確保しておくことで、同社は過剰な支出を避けつつ、すべての本番アプリが、承認されたセキュリティ体制を持つサポート対象の GA リリース上で稼働するようにしています。
 
-## よくある落とし穴
+:::predict 小型モデルは要求当たりの費用が半分ですが、人の確認が必要な出荷記録は倍になります。予算の判断にはどの比較が必要ですか。
+同じ出荷サンプルで処理全体の費用を計算します。確認時間、修正、納期遅れも含め、必要なサービス水準で正しく処理できた一件当たりの費用を比較します。
+:::
 
+```oca-lab
+{
+  "id": "gail-1.1b-review",
+  "type": "branch",
+  "title": "出荷業務の試験導入を計画する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "両モデルとも英語の試験に合格しました。予定件数の半分はスペイン語です。どう判断しますか。",
+      "choices": [
+        {
+          "label": "代表的なスペイン語の出荷記録で両方を試す。",
+          "verdict": "best",
+          "outcome": "両言語で必要な確認作業を見積もれます。",
+          "explain": "英語のサンプルではスペイン語の精度を確かめられません。",
+          "next": "second"
+        },
+        {
+          "label": "英語のサンプル数を倍にする。",
+          "verdict": "avoid",
+          "outcome": "スペイン語の作業量が未測定のままです。",
+          "explain": "同じ集団から例を増やしても、未検証の集団は残ります。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "一方のモデルは手書き帳票で必要な精度に届きません。手書き帳票は別に振り分けられます。どの範囲で開始できますか。",
+      "choices": [
+        {
+          "label": "全体の平均値で全帳票を承認する。",
+          "verdict": "avoid",
+          "outcome": "手書き帳票は依然として目標を満たしません。",
+          "explain": "印刷帳票が多いと手書きの低い精度が平均に表れにくくなります。"
+        },
+        {
+          "label": "検証済みの形式で試験導入し、手書き帳票は人に回す。",
+          "verdict": "best",
+          "outcome": "試験導入の範囲が明確になります。",
+          "explain": "別経路に振り分ければ、既知の問題がある帳票を自動処理から外せます。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **すべてのワークロードにフロンティアモデルを使うこと。** 単純で大量処理の分類や抽出を最上位の推論モデルにルーティングすると、コストとレイテンシーが不必要に膨らみます。
 - **フォールバックなしでプレビューモデルを本番にデプロイすること。** プレビューモデルには GA の廃止保証がありません。本番アプリには、少なくとも 12 か月の提供期間を持つ GA モデル、またはテスト済みの移行計画が必要です。
 - **古い GA モデルの廃止日を無視すること。** Gemini 2.5 Pro、Gemini 2.5 Flash、Gemini 2.5 Flash-Lite は 2026 年 10 月 20 日に提供終了しました。過去の例として扱い、移行前に Google のライフサイクル表で現在の代替 ID を確認してください。
 - **オープンモデルを Cloud で無料で実行できると考えること。** オープンウェイトモデルには独自の API 上乗せ料金はありませんが、カスタムトレーニング、エンドポイントを提供する VM、Colab Enterprise については、依然として計算料金を支払います。
 - **Model Garden の組織ポリシーを省略すること。** 組織レベルの許可リストがなければ、チームは審査されていないか、フラグの立ったサードパーティのチェックポイントをデプロイし、セキュリティ基準に違反してしまう可能性があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - ML ライフサイクルの 5 つの段階（データの取り込み、データの準備、モデルのトレーニング、モデルのデプロイ、モデルの管理）を理解し、Agent Platform が Build、scale、govern、optimize にわたって作業をどのように整理しているかを把握する。
 - Model Garden の役割を、Google の第一者モデル、パートナーモデル、オープンウェイトモデルの統一カタログとして理解し、そのコンテナ/チェックポイントのセキュリティスキャンと組織ポリシーも含めて把握する。
 - ビジネス要件を選択基準に対応付ける。モダリティ、コンテキストウィンドウ（100 万トークンなど）、セキュリティ、GA と短期トラックと Preview の提供状況、コスト/パフォーマンスの階層、カスタマイズ。
 - MaaS マネージド API（インフラの管理が不要）と、Model Garden の自己デプロイ型エンドポイントを区別する。
 - ビジネス目標を、生成 AI の 4 つの価値パターン（作成、要約、発見、自動化）に結び付ける。
+:::
 
 ## まとめ
 

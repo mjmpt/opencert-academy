@@ -1,14 +1,59 @@
 ---
 id: gail-l-1.3
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-1.3
 lang: es
-title: "Las capas del panorama de la IA generativa: desde Cloud TPU hasta Gemini Enterprise"
-summary: "Cómo Google Cloud separa la infraestructura de IA, los modelos de base, Gemini Enterprise Agent Platform, los agentes autónomos y las aplicaciones de negocio, y qué significa cada capa para las decisiones empresariales."
+title: 'Las capas del panorama de la IA generativa: desde Cloud TPU hasta Gemini Enterprise'
+summary: Cómo Google Cloud separa la infraestructura de IA, los modelos de base, Gemini Enterprise Agent Platform, los agentes autónomos y las
+  aplicaciones de negocio, y qué significa cada capa para las decisiones empresariales.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/tpu/docs/intro-to-tpu
+  title: Introduction to Cloud TPU
+  checked: 2026-12-06
+  expect:
+  - application-specific integrated circuits
+  - on-chip high-bandwidth memory
+  - 128x128 systolic array
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform
+  title: Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - enterprise-grade agents
+  - Agent Development Kit
+  - Agent Gateway
+  - Agent Platform Memory Bank
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents
+  title: Agents overview
+  checked: 2026-12-06
+  expect:
+  - low-code development environment
+  - Agent Runtime
+  - Agent Registry
+  - Cloud Observability
+- url: https://docs.cloud.google.com/gemini/enterprise/docs
+  title: What is Gemini Enterprise?
+  checked: 2026-12-06
+  expect:
+  - intranet search, AI assistant
+  - permissions-aware access
+  - Agent Gallery
+  - Gemini Notebook for business
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un conglomerado de manufactura ultima su plan anual de inversión en IA, y cuatro departamentos tiran en direcciones opuestas. El equipo de investigación en aprendizaje automático quiere clústeres de aceleradores dedicados para entrenar un modelo de recomendación masivo. Ingeniería de productos quiere crear flujos de trabajo personalizados de varios pasos que llamen a las API internas de su ERP. Seguridad insiste en un único registro de auditoría y un plano de control de acceso antes de que cualquier bot toque los registros de la empresa. Mientras tanto, Recursos Humanos quiere que el personal busque políticas en SharePoint, Jira y Confluence el próximo mes sin escribir código. La dirección necesita un mapa de arquitectura limpio que separe la infraestructura, los modelos, las plataformas, los agentes y las aplicaciones, para que cada equipo compre o construya en la capa adecuada.
+:::
 
 ## Lo que necesita saber
 
@@ -64,46 +109,96 @@ Gemini Enterprise ofrece una interfaz de búsqueda multimodal única con confian
 El conglomerado de manufactura asigna la solicitud de cada departamento a la capa más alta adecuada de la pila, evitando trabajo innecesario de infraestructura personalizada.
 
 ```text
-Manufacturing Stack Allocation Map
+Mapa de asignación de la pila de fabricación
 
-Request 1: HR policy search across SharePoint, Jira, Confluence (timeline: 1 month)
-  Layer  : Applications (Gemini Enterprise)
-  Action : Enable prebuilt connectors, SSO, permissions-aware search, and Agent Gallery.
-  Why    : Zero custom code required; governance enforced via Gemini Enterprise Admin.
+Solicitud 1: búsqueda de políticas de RR. HH. en SharePoint, Jira, Confluence (plazo: 1 mes)
+  Capa  : Aplicaciones (Gemini Enterprise)
+  Acción : Habilitar conectores preconfigurados, SSO, búsqueda con permisos y Agent Gallery.
+  Motivo    : No se requiere código personalizado; la gobernanza se aplica mediante Gemini Enterprise Admin.
 
-Request 2: ERP order-exception workflow calling internal APIs
-  Layer  : Agents + Platforms (Gemini Enterprise Agent Platform)
-  Action : Build with ADK (or prototype in Agent Studio), deploy on Agent Runtime.
-  Why    : Assigns SPIFFE Agent Identity, routes through Agent Gateway + Model Armor.
+Solicitud 2: flujo de excepciones de órdenes ERP que llama a API internas
+  Capa  : Agentes + plataformas (Gemini Enterprise Agent Platform)
+  Acción : Crear con ADK (o prototipar en Agent Studio), desplegar en Agent Runtime.
+  Motivo    : Asigna SPIFFE Agent Identity y enruta mediante Agent Gateway + Model Armor.
 
-Request 3: Document summarization service using managed foundation models
-  Layer  : Models + Platforms (MaaS + RAG Engine)
-  Action : Call Gemini APIs with Cloud Observability traces and Gen AI evaluation.
-  Why    : No VM or accelerator cluster management required.
+Solicitud 3: servicio de resumen de documentos con modelos fundacionales administrados
+  Capa  : Modelos + plataformas (MaaS + RAG Engine)
+  Acción : Llamar a Gemini APIs con trazas de Cloud Observability y evaluación Gen AI.
+  Motivo    : No se requiere administrar clústeres de VM o aceleradores.
 
-Request 4: Multi-week training of massive ranking embeddings
-  Layer  : Infrastructure (Cloud TPU via GKE or Agent Platform)
-  Action : Use Cloud TPU slices with static tensor shapes (multiples of 128/8).
-  Why    : Matrix-heavy workload with large batch sizes matches TPU HBM and MXU design.
+Solicitud 4: entrenamiento de varias semanas de embeddings masivos de clasificación
+  Capa  : Infraestructura (Cloud TPU mediante GKE o Agent Platform)
+  Acción : Usar segmentos Cloud TPU con formas de tensor estáticas (múltiplos de 128/8).
+  Motivo    : La carga de matrices con lotes grandes coincide con el diseño HBM y MXU de TPU.
 ```
 
 Al ubicar Recursos Humanos en la capa de aplicaciones y reservar las Cloud TPU exclusivamente para el modelo de ranking a gran escala, la empresa obtiene victorias rápidas para el negocio y concentra las horas de ingeniería escasas donde el ajuste del hardware importa.
 
-## Errores comunes
+:::predict La fábrica ya tiene capacidad informática y un modelo probado. El personal aún copia los resultados entre la consola del modelo y un sistema de órdenes de trabajo. ¿Qué parte del plan de inversión aborda la demora?
+Financie la conexión de la aplicación y su flujo de aprobación. Mida una orden de trabajo completa antes y después del piloto. Una inferencia más rápida por sí sola deja intacta la transferencia manual.
+:::
 
+```oca-lab
+{
+  "id": "gail-1.3-review",
+  "type": "branch",
+  "title": "Localizar la demora de fábrica",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "La inferencia tarda dos segundos. Un supervisor dedica cuatro minutos a volver a escribir cada resultado. ¿Qué prueba apunta a la demora?",
+      "choices": [
+        {
+          "label": "Completar un borrador de orden de trabajo para revisión.",
+          "verdict": "best",
+          "outcome": "El supervisor puede revisar un registro preparado.",
+          "explain": "El borrador aborda el tiempo de transferencia medido.",
+          "next": "second"
+        },
+        {
+          "label": "Comprar aceleradores más rápidos.",
+          "verdict": "avoid",
+          "outcome": "Volver a escribir sigue tardando cuatro minutos.",
+          "explain": "La computación solo representa segundos del proceso."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El borrador ahorra tiempo, pero a veces nombra la máquina equivocada. ¿Qué debe impedir el envío?",
+      "choices": [
+        {
+          "label": "Exigir que coincida con el registro del activo seleccionado.",
+          "verdict": "best",
+          "outcome": "Una discrepancia detiene el borrador para corregirlo.",
+          "explain": "El identificador del activo determina adónde se dirige el trabajo."
+        },
+        {
+          "label": "Aceptar una descripción fluida de la máquina.",
+          "verdict": "avoid",
+          "outcome": "Un borrador plausible puede llegar al equipo equivocado.",
+          "explain": "La fluidez no confirma la identidad del equipo."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Construir desde la capa de infraestructura cuando una aplicación ya cubre la necesidad.** Aprovisionar clústeres de GPU o TPU para la búsqueda estándar en la intranet desperdicia meses, cuando Gemini Enterprise ya incluye conectores SaaS prediseñados y acceso con reconocimiento de permisos.
 - **Ejecutar bucles personalizados de Python o formas dinámicas en Cloud TPU.** Como el compilador XLA compila los grafos justo a tiempo para el primer lote y rellena las dimensiones que no están alineadas a 128, las formas de tensor dinámicas o la lógica de ramificación degradan la eficiencia de la TPU.
 - **Desplegar agentes con cuentas de servicio compartidas.** Usar credenciales genéricas compartidas oculta quién actuó sobre los datos; asigne a cada agente una identidad de agente única en IAM y enrute las llamadas a través de Agent Gateway.
 - **Tratar la selección de modelos como toda la plataforma.** Las API de modelos en bruto carecen de RAG empresarial, memoria de sesión, trazas de observabilidad y aplicación de políticas, a menos que se combinen con los servicios de Agent Platform.
 - **Pasar por alto la separación de las superficies de administración.** Los equipos de seguridad de la plataforma gestionan Agent Gateway e IAM en Agent Platform, mientras que los permisos de espacios de trabajo y conectores se gestionan en Gemini Enterprise Admin y en la Google Workspace Admin Console.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Conozca las cinco capas del panorama de la IA generativa (infraestructura, modelos, plataformas, agentes y aplicaciones) y el valor de negocio de comprar o construir en cada capa.
 - Contraste CPU, GPU y Cloud TPU (ASIC, HBM, compilador XLA, MXU de 128x128, entrenamiento matricial de lotes grandes) y sepa qué cargas de trabajo encajan en cada una.
 - Reconozca los cuatro pilares de Gemini Enterprise Agent Platform (Build, Scale, Govern, Optimize) y las tres vías de agentes (Agent Studio, Managed Agents API y ADK).
 - Entienda cómo Agent Registry, Agent Identity, Agent Gateway, Model Armor y Cloud Observability gobiernan a los agentes empresariales.
 - Conozca Gemini Enterprise como capa de aplicación para el usuario final, que ofrece búsqueda en la intranet, conectores SaaS prediseñados, acceso con reconocimiento de permisos, Agent Gallery y Gemini Notebook for business.
+:::
 
 ## Resumen
 

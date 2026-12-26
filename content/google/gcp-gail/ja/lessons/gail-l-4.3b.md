@@ -1,14 +1,52 @@
 ---
 id: gail-l-4.3b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-4.3
+- gail-4.2
 lang: ja
-title: "生成 AI の日常的なガバナンス: フィルタ、人によるレビュー、ロールアウトのチェック"
-summary: "安全フィルタ、人による監督、Agent Identity によるガバナンス、継続的な評価を、繰り返し使える日常的な運用チェックリストにまとめる方法を解説します。"
+title: '生成 AI の日常的なガバナンス: フィルタ、人によるレビュー、ロールアウトのチェック'
+summary: 安全フィルタ、人による監督、Agent Identity によるガバナンス、継続的な評価を、繰り返し使える日常的な運用チェックリストにまとめる方法を解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/safety-overview
+  title: Safety in Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - Multi-layered approach
+  - Continuous safety evaluation
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters
+  title: Safety and content filters
+  checked: 2026-12-06
+  expect:
+  - Jailbreak classifier
+  - Citation filter
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/safety
+  title: Safety (Responsible AI)
+  checked: 2026-12-06
+  expect:
+  - Brand safety risks
+  - Gemini as a Filter
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview
+  title: Agent Identity overview
+  checked: 2026-12-06
+  expect:
+  - Identity and permission lifecycle
+  - audit logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 社内の HR ポリシーアシスタントと顧客サポートエージェントを公開してから 6 週間後、ある企業の運用チームは、繰り返し発生する 3 つの問題に気づきました。プロンプトを少し変えたことで、サポートエージェントが競合他社の製品を推奨してしまったこと、厳しすぎるルールによって、正当な HR ポリシーの要約が 2 件ブロックされたこと、そしてあるプロジェクトチームがエージェントの構成を新しいデプロイにコピーした際、古い権限を整理せずに残してしまったことです。経営陣は、一度きりの公開前レビューでは不十分だと認識しました。そこで、ガバナンスのリーダーに対して、コンテンツのモデレーション、人によるレビュー、エージェントの共有、そして繰り返し使えるロールアウトのチェックリストに関する日常的な方針を確立するよう求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -54,42 +92,46 @@ summary: "安全フィルタ、人による監督、Agent Identity によるガ�
 ガバナンスのリーダーは、Gemini Enterprise Agent Platform 上でエージェントをデプロイまたは更新する前に、すべての事業部門が完了しなければならない、標準化されたロールアウトと運用のチェックリストを公開します。
 
 ```text
-Responsible AI Day-to-Day Rollout Checklist (HR and Support Suite)
+責任あるAIの日常運用チェックリスト（人事・サポート一式）
 
-[Gate 1: Risk and Data Readiness]
-- Classify use case risks (content, brand, alignment, security/privacy)
-- Verify grounding sources are current; enable DLP scanning if PII is present
+[Gate 1: リスクとデータの準備]
+- ユースケースのリスクを分類（内容、ブランド、整合性、セキュリティ/プライバシー）
+- 根拠となる情報源の最新性を確認。PIIがあればDLPスキャンを有効化。
 
-[Gate 2: Moderation and Guardrail Alignment]
-- Set system instructions for brand tone and restricted topics (no competitor endorsements)
-- Configure content filter thresholds (test benign HR queries to limit false positives)
-- Enable Model Armor on Agent Gateway for ingress and egress screening
-- Add Gemini as a Filter (Flash-Lite) only for external customer-facing support flows
+[Gate 2: モデレーションとガードレールの整合]
+- ブランドの文体と制限話題（競合他社を推奨しない）のシステム指示を設定
+- コンテンツフィルターのしきい値を設定（誤検出を抑えるため無害なHR質問を試験）
+- 入出力の検査のためAgent GatewayでModel Armorを有効化
+- Gemini as a Filter (Flash-Lite)は外部顧客向けサポートの流れだけに追加
 
-[Gate 3: Agent Sharing and Identity Lifecycle]
-- Assign dedicated Agent Identity (no shared service accounts); apply PAB policy
-- Register approved tools in Agent Registry; verify audit logs capture user + SPIFFE ID
-- Decommissioning rule: purge inactive IAM bindings when retiring or replacing an agent
+[Gate 3: エージェント共有とID のライフサイクル]
+- 専用Agent Identityを割当（共有サービスアカウント不可）、PABポリシーを適用
+- 承認ツールをAgent Registryに登録し、監査ログが利用者 + SPIFFE IDを記録することを確認
+- 廃止時の規則: エージェント廃止/交換時に未使用IAMのバインディングを削除
 
-[Gate 4: Human Review and Continuous Operations]
-- Define human escalation path for low-confidence or policy-sensitive decisions
-- Schedule recurring red teaming and Gen AI evaluation service runs after each update
+[Gate 4: 人による確認と継続運用]
+- 確信度が低い、またはポリシーに関わる判断の人手引き継ぎ案件経路を定義
+- 各更新後にレッドチーム試験とGen AI evaluation serviceを定期実施
 ```
 
-## よくある落とし穴
+:::predict 新しいフィルターは不適切な回答を止めますが、通常の休暇に関する質問も審査に回し、今では三日待ちです。次の展開にはどの証拠を使いますか。
+遮断した回答と通過した回答を抽出し、誤った遮断と危険な回答の見逃しを測ります。審査時間をサービス目標と比較します。拡大前に、設定を戻す責任者を決めたうえで少人数の集団で調整を試します。
+:::
 
+:::warning よくある落とし穴
 - **新しいモデルでは、設定可能なフィルタが既定でブロックすると思い込むこと。** `gemini-3.5-flash` 以降のモデルでは、明示的に設定しない限り、設定可能なコンテンツフィルタの既定値は `OFF` です。
 - **エージェントを廃止または再デプロイした後に、古い IAM のバインディングを残すこと。** 古いバインディングは非アクティブな付与として残り、再デプロイされたエージェントには新しいリソース ID が割り当てられるため、最小権限での付与をやり直す必要があります。
 - **コストと遅延を考慮せずに、すべてに Gemini as a Filter を使うこと。** すべてのターンで 2 回目のモデル呼び出しを行うと、支出と応答時間が増えます。繊細なチェックやマルチモーダルのチェックがその負担に見合う場所にだけ適用してください。
 - **プロンプトインジェクションやジェイルブレイクに対して、システム命令だけに頼ること。** Model Armor や設定可能なフィルタといった独立した層と組み合わせない限り、モデルは依然として、プロンプトインジェクションやジェイルブレイクによって騙される可能性があります。
 - **プロンプトやモデルを更新した後に、デプロイ後の評価を省くこと。** 小さなプロンプトの修正であっても、ブランドセーフティのドリフトや誤検知を引き起こすことがあるため、継続的な評価は不可欠です。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 4 つの安全性リスクの領域（コンテンツ、ブランドセーフティ、アラインメント、セキュリティとプライバシー）を、Agent Platform の各層（既定のフィルタ、システム命令、設定可能なフィルタ、DLP、Model Armor、Gemini as a Filter）に対応付ける。
 - 各層の運用上のトレードオフ（遅延、コスト、誤検知と見逃し、プロンプトとレスポンスのどちらを対象とするかの範囲）を理解する。
 - Agent Identity、Agent Registry、Agent Gateway、監査ログ、IAM のライフサイクルの後片付けが、エージェントの共有と廃止をどのように統制するのかを理解する。
 - 継続的な運用の中で、人による監督と、継続的な評価の種類（開発、保証、レッドチーミング、外部、ベンチマークのテスト）の役割を理解する。
+:::
 
 ## まとめ
 

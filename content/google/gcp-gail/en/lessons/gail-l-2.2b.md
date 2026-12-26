@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Six months after licensing Gemini Enterprise, a financial services firm holds a budget renewal review. Marketing and Sales leaders praise the assistant for speeding up campaign planning and account research, but the Finance and Legal teams barely log in because they worry about compliance and search quality. Meanwhile, the IT director cannot show executive leadership clear metrics on active usage or latency, and a recent audit flagged that two departments connected partner tools without clear spend limits. Before expanding licenses company-wide, the steering committee wants a clear view of departmental use cases, measurable adoption signals, and a repeatable governance model.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,70 @@ Phase 3: Measure & Tune (Weeks 7 to 12)
 
 Instead of guessing whether the rollout delivers value, IT now ties each department's workflow directly to permission-checked data stores, bounded billing limits, and Looker-backed usage trends.
 
-## Common pitfalls
+:::predict Monthly active users doubled after a training event, while the review queue grew. What would show whether the assistant actually improved departmental work?
+Compare accepted cases per staff hour and correction rates for equivalent work before and after training. Separate first-time use from repeat use. Count the reviewer's time as part of each case.
+:::
 
+```oca-lab
+{
+  "id": "gail-2.2b-review",
+  "type": "branch",
+  "title": "Audit adoption figures",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "One team counts every draft as completed work. What should replace that count?",
+      "choices": [
+        {
+          "label": "Count accepted cases by unique case ID.",
+          "verdict": "best",
+          "outcome": "Revisions stay attached to one outcome.",
+          "explain": "Several drafts can belong to a single case.",
+          "next": "second"
+        },
+        {
+          "label": "Count all generated paragraphs.",
+          "verdict": "avoid",
+          "outcome": "Long drafts increase the reported output.",
+          "explain": "Paragraph count rewards length even when a case is rejected."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Accepted cases rose after staffing doubled. How should the manager compare periods?",
+      "choices": [
+        {
+          "label": "Normalize by staff hours and match case complexity.",
+          "verdict": "best",
+          "outcome": "The comparison accounts for changes in effort and workload.",
+          "explain": "Additional staff can raise totals independently of the assistant."
+        },
+        {
+          "label": "Attribute the entire increase to training.",
+          "verdict": "avoid",
+          "outcome": "The estimate includes the extra staff contribution.",
+          "explain": "Several changes occurred during the same period."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Measuring value only by licenses bought.** Provisioned seats do not equal adoption. Use the Looker-powered **Analytics** dashboard to track usage trends, end-user engagement, and search quality over time.
 - **Connecting data sources without checking ACL synchronization.** Broad enterprise search fails security reviews if permissions are not enforced. Rely on SSO and source-system ACLs so grounded answers respect document permissions.
 - **Turning on partner models without setting spend controls.** Included seat credits cover first-party Gemini models only; enabling partner models bills on pay-as-you-go usage and requires monitoring the project's **monthly spend limit**.
 - **Ignoring agent latency during pilot feedback.** When users stop using an agent, check **Observability** traces, trace spans, and usage audit logs to pinpoint failing or slow steps before blaming the underlying model.
 - **Giving every employee full agent-creation rights on day one.** Use editions and admin approval flows (**Frontline** restrictions and **Marketplace** access requests) to roll out vetted agents safely before opening broader customization.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know that Gemini Enterprise provides example use cases across **General**, **Finance**, **HR**, **Legal**, **Marketing**, **R&D**, **Sales**, **Software**, and **Support**, spanning search, multimodal media creation, document analysis, **Skills**, and **Actions**.
 - Know the two built-in measurement pillars in Gemini Enterprise: **Analytics** (Looker-powered dashboard for usage trends, search quality, and engagement) and **Observability** (execution traces, trace spans, and usage audit logs).
 - Understand rollout governance controls: **Administrators** vs **App users** vs **Developers**, **SSO**, **IAM**, **source-system ACLs**, **VPC Service Controls**, **CMEK**, **data residency**, **Access Transparency**, **Cloud Audit Logs**, and **monthly spend limits**.
 - Recognize that included seat credits apply to first-party Gemini models, while partner model usage in AI developer tools requires pay-as-you-go billing.
+:::
 
 ## Summary
 

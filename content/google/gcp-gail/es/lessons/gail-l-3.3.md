@@ -1,14 +1,53 @@
 ---
 id: gail-l-3.3
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.3
 lang: es
-title: "Fundamentar las salidas del modelo: Google Search, Agent Search y RAG"
-summary: "Cómo el grounding conecta las respuestas de Gemini con datos verificables propios, de terceros y del mundo mediante Google Search, Agent Search y RAG Engine."
+title: 'Fundamentar las salidas del modelo: Google Search, Agent Search y RAG'
+summary: Cómo el grounding conecta las respuestas de Gemini con datos verificables propios, de terceros y del mundo mediante Google Search, Agent
+  Search y RAG Engine.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview
+  title: Grounding overview
+  checked: 2026-12-06
+  expect:
+  - Reduces model hallucinations
+  - Anchors model responses
+  - configurable managed RAG service
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-google-search
+  title: Grounding with Google Search
+  checked: 2026-12-06
+  expect:
+  - world knowledge
+  - Google Search Suggestions
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/grounding-with-vertex-ai-search
+  title: Grounding with Agent Search
+  checked: 2026-12-06
+  expect:
+  - Grounding with Agent Search
+  - responses include grounding metadata
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/ground-responses-using-rag
+  title: Ground responses using RAG
+  checked: 2026-12-06
+  expect:
+  - Grounding generation API
+  - Check grounding API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un banco minorista tiene en marcha un asistente FAQ piloto para sus asesores de sucursal. Durante una reunión del comité directivo, los responsables de cumplimiento señalan un fallo grave: cuando un asesor preguntó por un cambio de comisiones anunciado tres días antes, el modelo inventó una política de exención de comisiones plausible a partir de sus datos de entrenamiento estáticos. El piloto también tuvo dificultades con las listas de verificación hipotecarias internas, almacenadas en carpetas de PDF, y no pudo mostrar qué documento respaldaba cada afirmación. La dirección detiene el despliegue y pide al responsable de IA que diseñe una estrategia de grounding que separe los hechos públicos de la web de las políticas internas del banco y que proporcione a los auditores enlaces claros a las fuentes.
+:::
 
 ## Lo que necesita saber
 
@@ -65,40 +104,90 @@ Google Cloud ofrece dos rutas RAG gestionadas y bloques de construcción modular
 El banco minorista diseña un plan de enrutamiento para su asistente de asesores. Antes de enviar cualquier consulta a Gemini, la aplicación clasifica el tipo de pregunta para que cada prompt llegue a la fuente de grounding adecuada y cumpla las reglas de auditoría.
 
 ```text
-Advisor query routing and verification trace
+Ruta y verificación de consultas del asesor
 
-1. Internal policy question: "What is the current wire fee waiver rule for Premier accounts?"
-   -> Source: Grounding with Agent Search (data store: bank-retail-policies-prod)
-   -> Check: Confirm groundingMetadata returns groundingChunks and groundingSupport
-   -> Output: Answer cites Policy PDF section 4.2 with clickable source link
+1. Pregunta sobre política interna: "¿Cuál es la regla actual de exención de comisión por transferencia para cuentas Premier?"
+   -> Fuente: Grounding con Agent Search (almacén de datos: bank-retail-policies-prod)
+   -> Comprobación: confirmar que groundingMetadata devuelve groundingChunks y groundingSupport
+   -> Salida: la respuesta cita la sección 4.2 del PDF de políticas con un enlace de origen seleccionable
 
-2. Public market question: "Did the central bank change benchmark rates this week?"
-   -> Source: Grounding with Google Search (temperature = 1.0, exclude_domains = [])
-   -> Check: Render Search Suggestions from renderedContent unchanged beside answer
-   -> Output: Current rate decision with inline web links and Search Suggestion chip
+2. Pregunta sobre mercado público: "¿El banco central cambió las tasas de referencia esta semana?"
+   -> Fuente: Grounding con Google Search (temperature = 1.0, exclude_domains = [])
+   -> Comprobación: mostrar Search Suggestions de renderedContent sin cambios junto a la respuesta
+   -> Salida: decisión actual sobre tasas con enlaces web integrados y un chip de Search Suggestion
 
-3. High-risk compliance draft: "Summarize our new fee schedule for the client letter."
-   -> Source: RAG Engine corpus (Top-K Similarity = 20) + Check grounding API
-   -> Check: Verify every generated claim against retrieved policy chunks
-   -> Output: Release draft to advisor only after Check grounding confirms support
+3. Borrador de cumplimiento de alto riesgo: "Resume nuestro nuevo calendario de comisiones para la carta al cliente."
+   -> Fuente: corpus de RAG Engine (Top-K Similarity = 20) + Check grounding API
+   -> Comprobación: verificar cada afirmación generada frente a los fragmentos de política recuperados
+   -> Salida: entregar el borrador solo al asesor después de que Check grounding confirme respaldo
 ```
 
 Para las preguntas que abarcan normas internas y noticias externas, el banco usa Grounding with Agent Search junto con Grounding with Google Search, pero mantiene la llamada a funciones en un paso de herramienta separado, porque la API de Gemini no mezcla `googleSearch` con herramientas que no son de búsqueda en una misma solicitud.
 
-## Errores comunes
+:::predict Un asesor de sucursal necesita una tasa de referencia publicada y una regla confidencial de descuento interno. ¿De dónde debe provenir cada parte de la respuesta?
+Consulte una fuente pública autorizada y fechada para la referencia, y recupere la regla interna aprobada según los derechos de acceso del asesor. Cite cada dato por separado y omita el cálculo si falta cualquiera de las entradas.
+:::
 
+```oca-lab
+{
+  "id": "gail-3.3-review",
+  "type": "branch",
+  "title": "Revisar una respuesta fundamentada",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Ambas citas se abren, pero la página de referencia corresponde al trimestre pasado. ¿Qué debe cambiar?",
+      "choices": [
+        {
+          "label": "Obtener una fuente que cubra la fecha solicitada.",
+          "verdict": "best",
+          "outcome": "La tasa se puede verificar para el periodo pertinente.",
+          "explain": "Que un enlace funcione solo demuestra disponibilidad.",
+          "next": "second"
+        },
+        {
+          "label": "Usar el primer número de la página.",
+          "verdict": "avoid",
+          "outcome": "La respuesta puede aplicar una tasa obsoleta.",
+          "explain": "La posición en la búsqueda no establece la fecha de vigencia."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "El asesor no tiene acceso a la regla de descuento. ¿Qué puede devolver el asistente?",
+      "choices": [
+        {
+          "label": "Inferir el descuento a partir del ejemplo de otra sucursal.",
+          "verdict": "avoid",
+          "outcome": "El resultado no tiene una regla aplicable.",
+          "explain": "Otra sucursal puede tener condiciones distintas."
+        },
+        {
+          "label": "Proporcionar la referencia verificada y explicar el requisito de acceso.",
+          "verdict": "best",
+          "outcome": "La parte pública sigue siendo útil.",
+          "explain": "El cálculo interno requiere una fuente autorizada."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Suponer que el grounding con Search funciona con cualquier herramienta.** Combinar `googleSearch` con la llamada a funciones o con la herramienta de recuperación de RAG Engine en una única llamada a `generateContent` falla en la API de Gemini.
 - **Ocultar las sugerencias de búsqueda de Google.** Omitir las sugerencias de búsqueda o alterar su estilo infringe las reglas de visualización en producción, salvo que el caso de uso cumpla las condiciones de los Términos específicos del servicio y precios.
 - **Omitir el paso de Check grounding en salidas sensibles.** Recuperar fragmentos no garantiza que cada frase de un resumen se mantenga fiel a la fuente; la API Check grounding añade una verificación explícita.
 - **Superar el límite de 10 almacenes de datos.** Conectar más de 10 almacenes de datos de Agent Search a una misma solicitud de grounding no es compatible; consolide las colecciones de documentos relacionadas en AI Applications.
 - **Ignorar los permisos de IAM en los almacenes de datos.** Los usuarios o principales de servicio sin `discoveryengine.servingConfigs.search` no pueden recuperar resultados fundamentados de Agent Search.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sepa cómo el grounding reduce las alucinaciones, ancla las salidas a fuentes aprobadas y favorece la auditabilidad mediante `groundingMetadata`.
 - Diferencie los datos empresariales propios (Agent Search, RAG Engine), los índices de terceros (Elasticsearch, API de búsqueda personalizadas, Web Grounding for Enterprise) y los datos del mundo (Google Search, Google Maps).
 - Compare el RAG preconfigurado con Agent Search frente al RAG Engine configurable y las API modulares, como Document layout parser, Vector Search, la API de generación de grounding y la API Check grounding.
 - Recuerde las reglas del grounding con Google Search: requisitos de visualización de las sugerencias de búsqueda, temperatura recomendada de 1.0, límite diario de un millón de prompts y restricciones de combinación de herramientas.
+:::
 
 ## Resumen
 

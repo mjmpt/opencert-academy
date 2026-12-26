@@ -1,14 +1,53 @@
 ---
 id: gail-l-4.3b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-4.3
+- gail-4.2
 lang: es
-title: "Gobernar la IA generativa día a día: filtros, revisión humana y verificaciones de lanzamiento"
-summary: "Cómo combinar filtros de seguridad, supervisión humana, gobernanza de Agent Identity y evaluación continua en una lista de verificación operativa repetible."
+title: 'Gobernar la IA generativa día a día: filtros, revisión humana y verificaciones de lanzamiento'
+summary: Cómo combinar filtros de seguridad, supervisión humana, gobernanza de Agent Identity y evaluación continua en una lista de verificación
+  operativa repetible.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/safety-overview
+  title: Safety in Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - Multi-layered approach
+  - Continuous safety evaluation
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters
+  title: Safety and content filters
+  checked: 2026-12-06
+  expect:
+  - Jailbreak classifier
+  - Citation filter
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/safety
+  title: Safety (Responsible AI)
+  checked: 2026-12-06
+  expect:
+  - Brand safety risks
+  - Gemini as a Filter
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/agent-identity-overview
+  title: Agent Identity overview
+  checked: 2026-12-06
+  expect:
+  - Identity and permission lifecycle
+  - audit logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Seis semanas después de lanzar un asistente interno de políticas de RR. HH. y un agente de atención al cliente, el equipo de operaciones empresariales detecta tres problemas recurrentes. Un cambio menor en el prompt hizo que el agente de soporte respaldara la oferta de un competidor, dos resúmenes legítimos de políticas de RR. HH. fueron bloqueados por reglas demasiado agresivas, y un equipo de proyecto copió la configuración de un agente a un nuevo despliegue sin limpiar los permisos antiguos. La dirección comprende que aprobar una revisión única de lanzamiento no basta. Piden al responsable de gobernanza que establezca políticas diarias para la moderación de contenido, la revisión humana, el uso compartido de agentes y una lista de verificación de despliegue repetible.
+:::
 
 ## Lo que necesita saber
 
@@ -54,42 +93,46 @@ Antes de promover cualquier prompt de IA generativa, actualización de modelo o 
 El responsable de gobernanza publica una lista de verificación estandarizada de despliegue y operaciones que cada unidad de negocio debe completar antes de desplegar o actualizar un agente en Gemini Enterprise Agent Platform.
 
 ```text
-Responsible AI Day-to-Day Rollout Checklist (HR and Support Suite)
+Lista de comprobación diaria de despliegue de IA responsable (suite de RR. HH. y soporte)
 
-[Gate 1: Risk and Data Readiness]
-- Classify use case risks (content, brand, alignment, security/privacy)
-- Verify grounding sources are current; enable DLP scanning if PII is present
+[Control 1: preparación de riesgo y datos]
+- Clasificar riesgos del caso de uso (contenido, marca, alineación, seguridad/privacidad)
+- Verificar que las fuentes de fundamentación estén actualizadas; habilitar análisis DLP si hay PII
 
-[Gate 2: Moderation and Guardrail Alignment]
-- Set system instructions for brand tone and restricted topics (no competitor endorsements)
-- Configure content filter thresholds (test benign HR queries to limit false positives)
-- Enable Model Armor on Agent Gateway for ingress and egress screening
-- Add Gemini as a Filter (Flash-Lite) only for external customer-facing support flows
+[Control 2: alineación de moderación y barreras de protección]
+- Establecer instrucciones del sistema para tono de marca y temas restringidos (sin avalar competidores)
+- Configurar umbrales de filtros de contenido (probar consultas benignas de RR. HH. para limitar falsos positivos)
+- Habilitar Model Armor en Agent Gateway para análisis de entrada y salida
+- Agregar Gemini as a Filter (Flash-Lite) solo para flujos de soporte externos orientados a clientes
 
-[Gate 3: Agent Sharing and Identity Lifecycle]
-- Assign dedicated Agent Identity (no shared service accounts); apply PAB policy
-- Register approved tools in Agent Registry; verify audit logs capture user + SPIFFE ID
-- Decommissioning rule: purge inactive IAM bindings when retiring or replacing an agent
+[Control 3: uso compartido del agente y ciclo de vida de identidad]
+- Asignar Agent Identity dedicada (sin cuentas de servicio compartidas); aplicar política PAB
+- Registrar herramientas aprobadas en Agent Registry; verificar que registros de auditoría capturen usuario + ID SPIFFE
+- Regla de retiro: eliminar vinculaciones IAM inactivas al retirar o reemplazar un agente
 
-[Gate 4: Human Review and Continuous Operations]
-- Define human escalation path for low-confidence or policy-sensitive decisions
-- Schedule recurring red teaming and Gen AI evaluation service runs after each update
+[Control 4: revisión humana y operaciones continuas]
+- Definir una ruta de escalación humana para decisiones de baja confianza o sensibles a políticas
+- Programar ejercicios recurrentes de red team y ejecuciones del servicio de evaluación Gen AI después de cada actualización
 ```
 
-## Errores comunes
+:::predict Un filtro nuevo detiene respuestas inadecuadas, pero envía preguntas rutinarias sobre licencias a una cola de revisión que ahora tarda tres días. ¿Qué evidencia debe guiar el siguiente despliegue?
+Muestree respuestas bloqueadas y publicadas, mida bloqueos falsos y riesgos omitidos, y compare el tiempo de revisión con el objetivo de servicio. Pruebe cualquier ajuste en un grupo limitado con un responsable de reversión antes de ampliar el acceso.
+:::
 
+:::warning Errores comunes
 - **Los equipos suponen que los filtros configurables bloquean por defecto en los modelos más nuevos.** En `gemini-3.5-flash` y modelos posteriores, los filtros de contenido configurables tienen `OFF` como valor predeterminado, salvo que se configuren explícitamente.
 - **Algunos equipos dejan vinculaciones de IAM obsoletas al dar de baja o volver a desplegar un agente.** Las vinculaciones antiguas persisten como concesiones inactivas, y los agentes redesplegados reciben nuevos IDs de recurso que requieren concesiones nuevas de privilegio mínimo.
 - **Algunos equipos usan Gemini as a Filter en todas partes sin sopesar el costo y la latencia.** Hacer una segunda llamada al modelo en cada turno aumenta el gasto y el tiempo de respuesta; conviene aplicarla donde las verificaciones matizadas o multimodales justifiquen el costo adicional.
 - **Algunos equipos confían solo en las instrucciones del sistema frente a atacantes motivados.** Los modelos aún pueden ser engañados por inyección de prompts o jailbreaks si no se combinan con capas independientes, como filtros configurables y Model Armor.
 - **Algunos equipos omiten las evaluaciones posteriores al lanzamiento tras actualizar prompts o modelos.** La evaluación continua es esencial porque pequeñas ediciones de prompts pueden introducir deriva en la seguridad de marca o falsos positivos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacionar las cuatro áreas de riesgo de seguridad (contenido, seguridad de marca, alineación, seguridad y privacidad) con las capas de Agent Platform: filtros predeterminados, instrucciones del sistema, filtros configurables, DLP, Model Armor y Gemini as a Filter.
 - Conocer las compensaciones operativas de cada capa, incluidas la latencia, el costo, los falsos positivos frente a los falsos negativos y la cobertura de prompts frente a respuestas.
 - Entender cómo Agent Identity, Agent Registry, Agent Gateway, los registros de auditoría y la limpieza del ciclo de vida de IAM gobiernan el uso compartido y la baja de agentes.
 - Conocer el papel de la supervisión humana y de los tipos de evaluación continua (desarrollo, aseguramiento, red teaming, externa y pruebas de benchmark) en la gobernanza permanente.
+:::
 
 ## Resumen
 

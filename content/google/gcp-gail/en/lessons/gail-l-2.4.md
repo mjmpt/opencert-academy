@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 After piloting a prebuilt internal assistant, an engineering organization needs to build two custom AI capabilities for its core insurance platform: a claims-triage assistant that queries internal policy manuals with strict fact verification, and a multi-agent underwriting system that delegates research, database lookups, and risk summarization across specialized sub-agents. Half the team prefers a visual canvas for rapid prompt tuning, while backend engineers want standard Python and Go code with CI/CD pipelines, container control, and VPC Service Controls compliance. As the platform architect, you must show how the developer building blocks inside **Gemini Enterprise Agent Platform** work together from model selection through production runtime.
+:::
 
 ## What you need to know
 
@@ -105,20 +105,70 @@ Project B: Multi-Agent Underwriting System (Custom Code + Managed Scale)
 
 Both teams work on the same governed platform while using the exact level of abstraction their problem requires: visual prompting and strict RAG verification for claims triage, and full multi-agent software engineering for underwriting.
 
-## Common pitfalls
+:::predict The assistant drafts reliable release notes. The team now wants it to open change requests. What must the pilot demonstrate before granting write access?
+Test the proposed request against the change schema. Require approval for the specific change, enforce the caller's permissions and verify the resulting ticket. Draft quality cannot establish that a write is authorized.
+:::
 
+```oca-lab
+{
+  "id": "gail-2.4-review",
+  "type": "branch",
+  "title": "Submit a change request",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The reviewer approved a staging change. The draft now names production. How should the agent respond?",
+      "choices": [
+        {
+          "label": "Reuse the earlier approval.",
+          "verdict": "avoid",
+          "outcome": "The write exceeds the approved scope.",
+          "explain": "The target is part of the decision."
+        },
+        {
+          "label": "Pause and request approval for the new target.",
+          "verdict": "best",
+          "outcome": "Production stays unchanged.",
+          "explain": "The original decision covered only staging.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "An approved submission times out after transmission. What comes next?",
+      "choices": [
+        {
+          "label": "Look up the request by its unique reference.",
+          "verdict": "best",
+          "outcome": "The agent can detect a ticket already created.",
+          "explain": "A timeout leaves the write outcome uncertain."
+        },
+        {
+          "label": "Submit again with a fresh reference.",
+          "verdict": "avoid",
+          "outcome": "Two tickets may exist for one change.",
+          "explain": "A new reference makes duplicate detection harder."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Using raw model prompts when strict fact verification is required.** For high-stakes claims or policy answers, pair **RAG Engine** or **Agent Search** with the **Check grounding API** so statements are checked against retrieved chunks before users see them.
 - **Rebuilding agent infrastructure from scratch on raw VMs.** **Agent Runtime** handles scaling, container builds, **VPC-SC**, **IAM**, sessions, and memory banks out of the box, letting engineers focus on agent logic.
 - **Assuming ADK locks teams into one programming language or framework.** ADK supports Python, TypeScript, Go, and Java, while **Agent Runtime** also offers managed SDK templates for LangChain, LangGraph, AG2, and LlamaIndex plus custom containers for CrewAI or proprietary frameworks.
 - **Skipping prompt tests.** Compare responses in Agent Studio with the same input and grounding source. Check whether safety filters block valid claims before building the full workflow.
 - **Overlooking production lifecycle tooling.** Deploying an agent is only step one; use the **Agents CLI** with Terraform, Cloud Build, Cloud Trace, and Agent Platform observability traces to keep production agents testable and auditable.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the distinct role of each **Agent Platform** building tool: **Model Garden** (model discovery, scanning, org policies), **Agent Studio** (model comparison, prompt refinement, grounding toggles), **Agent Search** (managed RAG search), **RAG Engine** (managed context framework with corpora and Top-K Similarity), **ADK** (multi-language open-source multi-agent framework), and **Agent Runtime** (managed containerized execution).
 - Understand the mix-and-match RAG component APIs: **Grounding generation API**, **Document layout parser**, **Vector Search**, and **Check grounding API**.
 - Recognize **Agent Runtime** framework support levels (**Full integration** for ADK, **SDK integration** for LangChain/LangGraph/AG2/LlamaIndex, **Custom template** for CrewAI/custom), **A2A** interoperability, and **Agents CLI** production automation (Terraform, Cloud Build, Cloud Trace).
 - Connect business requirements to build choices: choose **Agent Studio** and **Agent Search** or **RAG Engine** for faster low-code grounding, and **ADK** plus **Agent Runtime** for custom multi-agent workflows.
+:::
 
 ## Summary
 

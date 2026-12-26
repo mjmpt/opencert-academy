@@ -1,14 +1,46 @@
 ---
 id: gail-l-3.3b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.3
 lang: pt-br
-title: "Controle da saída do modelo com parâmetros de amostragem e filtros de segurança"
-summary: "Como parâmetros de amostragem, controles de parada e filtros de segurança configuráveis moldam tamanho, aleatoriedade, formato e segurança do conteúdo no Agent Platform."
+title: Controle da saída do modelo com parâmetros de amostragem e filtros de segurança
+summary: Como parâmetros de amostragem, controles de parada e filtros de segurança configuráveis moldam tamanho, aleatoriedade, formato e segurança
+  do conteúdo no Agent Platform.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - Token sampling parameters
+  - Stopping parameters
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values
+  title: Experiment with parameter values
+  checked: 2026-12-13
+  expect:
+  - Maximum number of tokens
+  - recommended starting value
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters
+  title: Safety and content filters
+  checked: 2026-12-13
+  expect:
+  - Configurable content filters
+  - Non-configurable safety filters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma seguradora regional de saúde cria duas ferramentas internas na mesma implantação do Gemini: um resumidor para analistas de sinistros e um assistente de conversa sobre bem-estar dos funcionários. Na revisão mensal de qualidade, os analistas dizem que os resumos de sinistros descrevem fatores de risco de forma diferente a cada execução e às vezes terminam no meio da frase. A equipe de bem-estar reclama que o assistente soa robótico e uma vez forneceu uma resposta genérica de contingência. A área jurídica quer saber como saídas ofensivas ou sensíveis são bloqueadas antes de chegarem aos usuários. Ninguém ajustou os parâmetros de amostragem nem os filtros de segurança para cada carga de trabalho.
+:::
 
 ## O que você precisa saber
 
@@ -56,38 +88,42 @@ Quando um prompt é bloqueado, `promptFeedback.blockReason` explica o motivo. Qu
 A seguradora separa a configuração compartilhada em dois perfis de carga de trabalho, testados no Agent Studio e registrados nos modelos de implantação.
 
 ```text
-Workload Profile A: Claims Adjuster Summarizer (pre-3.6 model)
-- temperature: 0.0 (minimize variation across claim reviews)
-- topP: 0.85, topK: 20 (keep terminology focused)
-- maxOutputTokens: 1200 (room for structured fields without MAX_TOKENS cutoff)
-- responseMimeType: application/json (enforce machine-readable schema)
-- safetySettings: BLOCK_MEDIUM_AND_ABOVE across all 4 harm categories
--> Result: Consistent JSON claim summaries; rare medical terms checked via testing
+Perfil de carga A: resumidor de sinistros (modelo anterior à versão 3.6)
+- temperature: 0.0 (minimize a variação entre as análises de sinistros)
+- topP: 0.85, topK: 20 (mantenha o vocabulário focado)
+- maxOutputTokens: 1200 (espaço para campos estruturados sem atingir o limite MAX_TOKENS)
+- responseMimeType: application/json (exija um esquema legível por máquina)
+- safetySettings: BLOCK_MEDIUM_AND_ABOVE nas 4 categorias de dano
+-> Resultado: resumos de sinistros em JSON consistentes; termos médicos raros são verificados por meio de testes
 
-Workload Profile B: Employee Wellness Chat Assistant
-- temperature: 1.0 (recommended starting value for natural replies)
-- maxOutputTokens: 600 (thinking budget lowered so visible reply is not empty)
+Perfil de carga B: assistente de chat de bem-estar dos funcionários
+- temperature: 1.0 (valor inicial recomendado para respostas naturais)
+- maxOutputTokens: 600 (orçamento de pensamento reduzido para que a resposta visível não fique vazia)
 - stopSequences: ["END_TURN"]
-- safetySettings: BLOCK_LOW_AND_ABOVE for Hate Speech and Harassment
--> Result: Conversational tone with strict blocking on harmful responses
+- safetySettings: BLOCK_LOW_AND_ABOVE para discurso de ódio e assédio
+-> Resultado: tom conversacional com bloqueio rigoroso de respostas nocivas
 ```
 
 Ao testar os dois perfis, a liderança de engenharia também confere `finishReason` nos registros. Assim, qualquer evento `MAX_TOKENS` ou `SAFETY` gera um alerta, em vez de exibir uma tela em branco aos usuários.
 
-## Erros comuns
+:::predict A seguradora reduz a variabilidade da amostragem e agora obtém o mesmo limite incorreto da apólice em todas as execuções. A mudança melhorou a precisão factual?
+A saída está mais consistente, mas o limite ainda falha na comparação com a referência. Compare o trecho recuperado com a apólice aprovada e valide o valor. Meça consistência e precisão separadamente.
+:::
 
+:::warning Erros comuns
 - **Enviar parâmetros antigos de amostragem a modelos novos.** Gemini 3.6 Flash e versões posteriores ignoram `temperature`, `topP` e `topK` personalizados, e retornam erro se receberem `frequencyPenalty` ou `presencePenalty`.
 - **Deixar modelos com Thinking sem tokens suficientes em `maxOutputTokens`.** Como o limite conta tokens de pensamento e texto final, um valor baixo pode gerar respostas vazias com `finishReason` igual a `MAX_TOKENS`.
 - **Contar com temperatura 0 ou seed para determinismo estrito.** Ainda pode haver pequenas variações, mesmo com `temperature` igual a `0` ou um `seed` fixo.
 - **Supor que filtros configuráveis examinam prompts dos usuários.** Eles verificam respostas geradas. Combine-os com instruções do sistema, verificações de prompts ou camadas de segurança dedicadas quando as entradas não forem confiáveis.
 - **Não testar os limites de segurança.** Limites rígidos demais podem bloquear termos médicos ou de seguros benignos, enquanto `OFF`, o padrão em `gemini-3.5-flash` e versões posteriores, desativa o bloqueio configurável de respostas se não for alterado.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Explique como Top-K, Top-P e temperatura interagem na seleção de tokens e quando usar valores mais baixos ou mais altos.
 - Saiba o que `maxOutputTokens` conta, incluindo tokens de pensamento em modelos com Thinking, como funcionam `stopSequences` e o que `responseMimeType` exige.
 - Diferencie filtros não configuráveis (`PROHIBITED_CONTENT`, `SPII`), filtros configuráveis (discurso de ódio, assédio, conteúdo sexualmente explícito e conteúdo perigoso) e o filtro Citation (`RECITATION`).
 - Conheça a diferença entre os métodos de bloqueio `SEVERITY` e `PROBABILITY` e o significado de valores `finishReason` como `STOP`, `MAX_TOKENS` e `SAFETY`.
+:::
 
 ## Resumo
 

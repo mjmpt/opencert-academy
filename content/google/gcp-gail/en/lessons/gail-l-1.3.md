@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing conglomerate is finalizing its annual AI investment plan, and four departments are pulling in opposite directions. The machine learning research team wants dedicated accelerator clusters to train a massive recommendation model. Product engineering wants to build custom multi-step workflows that call internal ERP APIs. Security insists on a single audit trail and access control plane before any bot touches company records. Meanwhile, human resources simply wants staff to search policies across SharePoint, Jira, and Confluence next month without writing code. Leadership needs a clean architecture map separating infrastructure, models, platforms, agents, and applications so each team buys or builds at the right layer.
+:::
 
 ## What you need to know
 
@@ -113,21 +113,71 @@ Request 4: Multi-week training of massive ranking embeddings
 
 By placing HR at the application layer and reserving Cloud TPUs strictly for the large-scale ranking model, the company delivers quick business wins while concentrating scarce engineering hours where hardware tuning matters.
 
-## Common pitfalls
+:::predict The factory already has compute capacity and a tested model. Staff still copy results between the model console and a work order system. Which part of the investment plan addresses the delay?
+Fund the application connection and its approval workflow. Time a complete work order before and after the pilot. Quicker inference alone leaves the manual transfer in place.
+:::
 
+```oca-lab
+{
+  "id": "gail-1.3-review",
+  "type": "branch",
+  "title": "Locate the factory delay",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Inference takes two seconds. A supervisor spends four minutes retyping each result. Which trial targets the delay?",
+      "choices": [
+        {
+          "label": "Populate a draft work order for review.",
+          "verdict": "best",
+          "outcome": "The supervisor can check a prepared record.",
+          "explain": "Drafting addresses the measured transfer time.",
+          "next": "second"
+        },
+        {
+          "label": "Buy faster accelerators.",
+          "verdict": "avoid",
+          "outcome": "Retyping still takes four minutes.",
+          "explain": "Compute accounts for only seconds of the process."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The draft saves time but sometimes names the wrong machine. What should block submission?",
+      "choices": [
+        {
+          "label": "Require a match to the selected asset record.",
+          "verdict": "best",
+          "outcome": "A mismatch stops the draft for correction.",
+          "explain": "The asset identifier determines where the work goes."
+        },
+        {
+          "label": "Accept a fluent machine description.",
+          "verdict": "avoid",
+          "outcome": "A plausible draft can reach the wrong crew.",
+          "explain": "Fluency cannot confirm equipment identity."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Building from the infrastructure layer up when an application fits.** Provisioning GPU or TPU clusters for standard intranet search wastes months when Gemini Enterprise already ships with prebuilt SaaS connectors and permissions-aware access.
 - **Running custom Python loops or dynamic shapes on Cloud TPUs.** Because the XLA compiler compiles graphs just in time for the first batch and pads non-128-aligned dimensions, dynamic tensor shapes or branching logic degrade TPU efficiency.
 - **Deploying agents with shared service accounts.** Using generic shared credentials hides who acted on data; assign each agent a unique Agent Identity in IAM and route calls through Agent Gateway.
 - **Treating model selection as the whole platform.** Raw model APIs lack enterprise RAG, session memory, observability traces, and policy enforcement unless paired with Agent Platform services.
 - **Overlooking admin surface separation.** Platform security teams manage Agent Gateway and IAM in Agent Platform, while workspace and connector permissions live in Gemini Enterprise Admin and Google Workspace Admin Console.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know all five layers of the generative AI landscape (infrastructure, models, platforms, agents, applications) and the business value of buying or building at each layer.
 - Contrast CPUs, GPUs, and Cloud TPUs (ASICs, HBM, XLA compiler, 128x128 MXU, matrix-heavy large-batch training) and know which workloads fit each.
 - Recognize Gemini Enterprise Agent Platform's four pillars (Build, Scale, Govern, Optimize) and the three agent paths (Agent Studio, Managed Agents API, ADK).
 - Understand how Agent Registry, Agent Identity, Agent Gateway, Model Armor, and Cloud Observability govern enterprise agents.
 - Know Gemini Enterprise as the end-user application layer offering intranet search, prebuilt SaaS connectors, permissions-aware access, Agent Gallery, and Gemini Notebook for business.
+:::
 
 ## Summary
 

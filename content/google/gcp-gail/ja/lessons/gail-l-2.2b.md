@@ -1,14 +1,52 @@
 ---
 id: gail-l-2.2b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-2.2
 lang: ja
-title: "プリビルトの AI 製品の価値：部門ごとのユースケース、導入の測定、展開のガバナンス"
-summary: "組織が Gemini Enterprise を各事業部門にどのように適用し、Analytics と Observability で導入状況を追跡し、企業全体への展開をどのように統制するかを解説します。"
+title: プリビルトの AI 製品の価値：部門ごとのユースケース、導入の測定、展開のガバナンス
+summary: 組織が Gemini Enterprise を各事業部門にどのように適用し、Analytics と Observability で導入状況を追跡し、企業全体への展開をどのように統制するかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/use-cases/example-use-cases
+  title: Example use cases
+  checked: 2026-12-06
+  expect:
+  - Example use cases
+  - automating business workflows
+- url: https://docs.cloud.google.com/gemini/enterprise/docs
+  title: What is Gemini Enterprise?
+  checked: 2026-12-06
+  expect:
+  - Handle administrative tasks
+  - Learn about people and projects
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/concepts
+  title: Gemini Enterprise concepts
+  checked: 2026-12-06
+  expect:
+  - dashboard experience powered by Looker
+  - usage audit logs
+  - reusable instructions
+- url: https://docs.cloud.google.com/gemini/enterprise/docs/editions
+  title: Compare editions of Gemini Enterprise
+  checked: 2026-12-06
+  expect:
+  - Customer-Managed Encryption Keys
+  - VPC Service Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 Gemini Enterprise のライセンスを取得してから 6 か月後、ある金融サービス会社がライセンスの更新に関するレビューを行っています。マーケティングと営業のリーダーは、キャンペーンの計画とアカウントのリサーチを加速させたとしてアシスタントを評価しています。しかし、財務と法務のチームは、コンプライアンスと検索の品質に懸念があるため、ほとんどログインしていません。一方、IT 責任者は、アクティブな利用状況やレイテンシーについての明確な指標を経営陣に示せずにいます。また、最近の監査では、2 つの部門が明確な支出の上限を設けずにパートナーツールを接続していたことが指摘されました。ライセンスを全社に拡大する前に、運営委員会は、部門ごとのユースケース、測定可能な導入のシグナル、そして再現可能なガバナンスモデルを明確に把握したいと考えています。
+:::
 
 ## 押さえておくべきこと
 
@@ -51,40 +89,90 @@ Gemini Enterprise のライセンスを取得してから 6 か月後、ある�
 運営委員会は、経営陣に明確な指標を提供しつつ、財務と法務を導入するために、90 日間のガバナンスと導入の計画を採用します。
 
 ```text
-90-DAY GEMINI ENTERPRISE ROLLOUT & GOVERNANCE PLAN
+Gemini Enterpriseの90日間展開・ガバナンス計画
 
-Phase 1: Security & Spend Baseline (Weeks 1 to 2)
-  * Verify SSO via Workforce Identity Federation and confirm SharePoint/Jira ACL sync.
-  * Enforce data residency (us or eu), CMEK, and Cloud Audit Logs for Finance and Legal.
-  * Set a project monthly spend limit and require admin review for Marketplace agents.
+フェーズ1: セキュリティと支出の基準設定（第1～2週）
+  * Workforce Identity Federation経由のSSOを検証し、SharePoint/JiraのACL同期を確認する。
+  * 財務・法務部門のデータ所在地（usまたはeu）、CMEK、Cloud Audit Logsを設定する。
+  * プロジェクトごとの月間支出上限を設定し、Marketplaceのエージェントに管理者確認を必須にする。
 
-Phase 2: Targeted Departmental Onboarding (Weeks 3 to 6)
-  * Finance: enable PDF upload analysis for 10-K reviews and publish standardized Skills.
-  * Legal: connect approved policy data stores and verify citations on every answer.
-  * Frontline staff: assign Frontline seats with pre-approved agents provisioned by IT.
+フェーズ2: 対象部門の利用開始（第3～6週）
+  * 財務: 10-K確認用のPDF分析を有効にし、標準化したSkillsを公開する。
+  * 法務: 承認済み規則を収めたデータストアを接続し、すべての回答の引用を検証する。
+  * 現場職員: ITが用意した承認済みエージェント付きFrontlineライセンスを割り当てる。
 
-Phase 3: Measure & Tune (Weeks 7 to 12)
-  * Review Looker-powered Analytics weekly for usage trends and search quality by team.
-  * Inspect Observability traces, spans, and usage audit logs for slow connector steps.
-  * Report adoption and search quality gains at the next quarterly budget review.
+フェーズ3: 測定と調整（第7～12週）
+  * Looker-powered Analyticsで部門別利用傾向と検索品質を毎週確認する。
+  * 遅いコネクタ処理をObservabilityのトレース、スパン、利用監査ログで調べる。
+  * 次回の四半期予算審査で利用状況と検索品質の改善を報告する。
 ```
 
 IT は、展開が価値を生んでいるかどうかを推測する代わりに、各部門のワークフローを、権限をチェックされたデータストア、上限付きの請求、Looker を基盤とする利用傾向に直接結び付けるようになりました。
 
-## よくある落とし穴
+:::predict 研修後に月間利用者数が倍増しましたが、確認待ちの案件も増えました。アシスタントが部門の業務を改善したかどうかを何で確かめますか。
+研修前後の同程度の業務で、作業一時間当たりの承認件数と修正率を比べます。初回利用と継続利用を分け、各案件の作業時間に確認担当者の時間も含めます。
+:::
 
+```oca-lab
+{
+  "id": "gail-2.2b-review",
+  "type": "branch",
+  "title": "利用実績を検証する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "あるチームでは下書きをすべて完了件数に含めています。代わりに何を数えますか。",
+      "choices": [
+        {
+          "label": "固有の案件 ID ごとに承認済みの案件を数える。",
+          "verdict": "best",
+          "outcome": "複数の修正を一つの成果として扱えます。",
+          "explain": "一件の案件から複数の下書きが生まれることがあります。",
+          "next": "second"
+        },
+        {
+          "label": "生成した段落をすべて数える。",
+          "verdict": "avoid",
+          "outcome": "下書きが長いほど実績が増えます。",
+          "explain": "段落数で測ると、却下された案件でも長い文章ほど高く評価されます。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "人員を倍にした後で承認件数が増えました。管理者は二つの期間をどう比較しますか。",
+      "choices": [
+        {
+          "label": "作業時間当たりの件数を計算し、案件の難易度をそろえる。",
+          "verdict": "best",
+          "outcome": "投入した労力や作業内容の違いを考慮できます。",
+          "explain": "アシスタントの効果とは別に、増員だけで総件数が増えることがあります。"
+        },
+        {
+          "label": "増加分をすべて研修の効果とする。",
+          "verdict": "avoid",
+          "outcome": "増員の効果も見積もりに含まれます。",
+          "explain": "同じ期間に複数の変更がありました。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **購入したライセンスの数だけで価値を測ること。** 割り当てられたシートは、導入と同じではありません。Looker を基盤とする **Analytics** ダッシュボードを使って、利用傾向、エンドユーザーのエンゲージメント、検索の品質を時間をかけて追跡しましょう。
 - **ACL の同期を確認せずにデータソースを接続すること。** 権限が適用されていなければ、幅広いエンタープライズ検索はセキュリティレビューに通りません。SSO とソースシステムの ACL に依存し、グラウンディングされた回答がドキュメントの権限を尊重するようにしましょう。
 - **支出の管理を設定せずにパートナーモデルを有効にすること。** 含まれるシートクレジットは第一者の Gemini モデルのみをカバーします。パートナーモデルを有効にすると、従量課金で請求されるため、プロジェクトの **月次の支出上限** を監視する必要があります。
 - **パイロットのフィードバック中にエージェントのレイテンシーを無視すること。** ユーザーがエージェントの利用を止めた場合、基盤となるモデルを責める前に、**Observability** のトレース、トレーススパン、利用状況の監査ログを確認して、失敗している、または遅いステップを特定しましょう。
 - **初日からすべての従業員にエージェントの作成権限を与えること。** より広いカスタマイズを開放する前に、エディションと管理者の承認フロー（**Frontline** の制限と **Marketplace** のアクセスリクエスト）を使って、審査済みのエージェントを安全に展開しましょう。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Gemini Enterprise が、**General**、**Finance**、**HR**、**Legal**、**Marketing**、**R&D**、**Sales**、**Software**、**Support** にまたがるユースケースの例を提供することを知る。検索、マルチモーダルなメディアの作成、ドキュメントの分析、**Skills**、**Actions** にまたがる。
 - Gemini Enterprise にある、2 つの組み込みの測定の柱を知る。**Analytics**（利用傾向、検索の品質、エンゲージメントのための Looker を基盤とするダッシュボード）と、**Observability**（実行のトレース、トレーススパン、利用状況の監査ログ）。
 - ロールアウトのガバナンスの制御を理解する。**Administrators** と **App users** と **Developers** の違い、**SSO**、**IAM**、**ソースシステムの ACL**、**VPC Service Controls**、**CMEK**、**データの所在地**、**Access Transparency**、**Cloud Audit Logs**、**月次の支出上限**。
 - 含まれるシートクレジットは第一者の Gemini モデルに適用され、AI 開発者ツールでのパートナーモデルの利用には従量課金が必要であることを認識する。
+:::
 
 ## まとめ
 

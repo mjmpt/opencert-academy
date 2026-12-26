@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A telecom company's customer operations team built a single mega-prompt to read weekly survey transcripts, extract complaints, categorize them by billing or network outage, translate Spanish entries, and draft executive action plans. Results were erratic: JSON keys changed names between runs, summaries wandered off-tone, and adding extra instructions only made the model drop categories. During an operations review, the team lead needs to reorganize the workflow using structured prompt engineering techniques supported on Gemini Enterprise Agent Platform so non-technical analysts can test variations reliably.
+:::
 
 ## What you need to know
 
@@ -120,21 +120,71 @@ Step 3: Generate Recommendations (input = Step 2 JSON)
 
 Each step is small enough to inspect, debug, and test independently, while the template variables let analysts swap weekly regional feedback batches without editing core instructions.
 
-## Common pitfalls
+:::predict A prompt extracts an account number, categorizes a complaint and drafts a reply. Replies address the wrong account even when the category is correct. Where should a checkpoint go?
+Validate the extracted number against the authorized case before drafting. Stop on a mismatch. Test extraction separately from classification so a correct category cannot hide a bad identifier.
+:::
 
+```oca-lab
+{
+  "id": "gail-3.2-review",
+  "type": "branch",
+  "title": "Separate two prompt failures",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The transcript contains two account numbers. The case record matches neither. What should the workflow do?",
+      "choices": [
+        {
+          "label": "Ask an authorized reviewer to resolve the mismatch.",
+          "verdict": "best",
+          "outcome": "Drafting waits for a verified case.",
+          "explain": "The transcript alone cannot select a safe recipient.",
+          "next": "second"
+        },
+        {
+          "label": "Choose the last number mentioned.",
+          "verdict": "avoid",
+          "outcome": "The draft may refer to another account.",
+          "explain": "Mention order is unrelated to authorization."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The case is verified. The category still changes between runs for the same complaint. Which test isolates classification?",
+      "choices": [
+        {
+          "label": "Rewrite the closing paragraph.",
+          "verdict": "avoid",
+          "outcome": "The upstream category remains unstable.",
+          "explain": "The closing paragraph is generated after classification."
+        },
+        {
+          "label": "Use fixed transcripts with reviewed labels and boundary examples.",
+          "verdict": "best",
+          "outcome": "The team can compare category errors directly.",
+          "explain": "The test keeps the input and reference decisions stable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Cramming multiple distinct tasks into one prompt.** Combining extraction, classification, translation, and drafting in a single pass lowers accuracy; chain sequential steps or aggregate parallel steps instead.
 - **Providing few-shot examples without clear instructions.** Without explicit rules, models can latch onto accidental patterns in examples rather than the intended logic.
 - **Using spaces inside prompt template variables or trying to template multimodal inputs.** Variable names must omit spaces inside curly braces, and templates do not support system instructions or multimodal files.
 - **Leaving output formats unspecified.** Asking for "structured data" without specifying JSON, Markdown, or XML causes inconsistent formatting that breaks downstream parsers.
 - **Putting confidential data or emotional pressure in prompts.** System instructions do not block leaks on their own, and artificial threats or flattery worsen performance on modern foundation models.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Define prompt design versus prompt engineering (iterative, test-driven refinement) and distinguish content from structure (ordering, labeling, delimiters).
 - Differentiate zero-shot (no examples), one-shot (one example), and few-shot (multiple examples with XML-like markup and overfitting risk).
 - Know what `systemInstruction` controls (persona or role, tone, format, rules, response language across turns) and why secrets do not belong there.
 - Identify when to use sequential prompt chaining versus parallel response aggregation to break down complex workflows.
 - Know prompt template syntax (`{variable_name}` without spaces) and its two documented limits (no system instruction variables, no multimodal support).
+:::
 
 ## Summary
 

@@ -1,14 +1,54 @@
 ---
 id: gail-l-3.1
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.1
 lang: es
-title: "Cómo superar las limitaciones de los modelos fundacionales con grounding, ajuste y controles de seguridad"
-summary: "Limitaciones habituales de los modelos de IA generativa y cómo Google Cloud combina grounding, RAG, diseño de prompts, ajuste fino, filtros de seguridad, Model Armor y supervisión humana."
+title: Cómo superar las limitaciones de los modelos fundacionales con grounding, ajuste y controles de seguridad
+summary: Limitaciones habituales de los modelos de IA generativa y cómo Google Cloud combina grounding, RAG, diseño de prompts, ajuste fino, filtros
+  de seguridad, Model Armor y supervisión humana.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+  title: Responsible AI
+  checked: 2026-12-06
+  expect:
+  - Bias amplification
+  - Limited domain expertise
+  - Edge cases
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/grounding/overview
+  title: Grounding overview
+  checked: 2026-12-06
+  expect:
+  - Reduces model hallucinations
+  - Web Grounding for Enterprise
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/tuning
+  title: Introduction to tuning
+  checked: 2026-12-06
+  expect:
+  - Supervised fine-tuning
+  - Preference tuning
+  - Parameter-efficient tuning
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/safety-overview
+  title: Safety in Gemini Enterprise Agent Platform
+  checked: 2026-12-06
+  expect:
+  - Model Armor
+  - Gemini as a Filter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una red regional de servicios de salud lanzó un chatbot piloto interno para responder a las preguntas de los empleados sobre las normas de baja médica y las actualizaciones de codificación clínica. En dos semanas, los responsables de RRHH señalaron errores graves en una revisión del comité directivo. El modelo inventó una asignación de baja parental desactualizada, anterior a una revisión reciente de la política, dio respuestas incoherentes cuando los empleados formulaban las preguntas en español en lugar de en inglés y repitió una redacción sesgada que aparecía en un fragmento de encuesta sin editar y pegado en el prompt. Antes de que el piloto pueda reabrirse, usted debe explicar por qué los modelos fundacionales fallan de estas maneras y proponer una arquitectura práctica de mitigación que use los controles de Google Cloud.
+:::
 
 ## Lo que necesita saber
 
@@ -66,42 +106,92 @@ Para construir una defensa en profundidad, Google Cloud combina protecciones bas
 La red de servicios de salud sustituye su piloto sin fundamentación por un flujo de trabajo de remediación en capas antes de reabrir el acceso de los empleados:
 
 ```text
-Employee Question: "What is our updated 2026 parental leave policy for part-time staff?"
+Pregunta del empleado: "¿Cuál es nuestra política actualizada de licencia parental de 2026 para personal de tiempo parcial?"
 
-Layer 1: Input Protection (DLP API + Model Armor)
-  -> Screen prompt for jailbreak patterns and redact any employee SSN or health IDs.
+Capa 1: protección de entrada (DLP API + Model Armor)
+  -> Analizar el prompt para detectar patrones de jailbreak y redactar cualquier SSN o identificador de salud del empleado.
 
-Layer 2: Grounding (RAG Engine on Gemini Enterprise Agent Platform)
-  -> Retrieve 2026 HR Policy Handbook chunks; attach source links for auditability.
-  -> Eliminates reliance on outdated training cutoff data.
+Capa 2: fundamentación (RAG Engine en Gemini Enterprise Agent Platform)
+  -> Recuperar fragmentos del Manual de políticas de RR. HH. de 2026; adjuntar enlaces a fuentes para auditoría.
+  -> Elimina la dependencia de datos de corte de entrenamiento obsoletos.
 
-Layer 3: Guided Generation (System Instructions + Configurable Safety Filters)
-  -> Enforce neutral, policy-faithful tone and respond in the employee's language.
-  -> Set safety thresholds and keep inputs inside supported token limits.
+Capa 3: generación guiada (instrucciones del sistema + filtros de seguridad configurables)
+  -> Aplicar un tono neutral y fiel a la política, y responder en el idioma del empleado.
+  -> Establecer umbrales de seguridad y mantener las entradas dentro de los límites de tokens admitidos.
 
-Layer 4: Output Verification and HITL Escalation
-  -> Gemini as a Filter checks answer against retrieved HR policy for hallucinations.
-  -> If confidence is low or case involves an unusual leave exception (edge case),
-     route draft and cited policy sections to an HR specialist for human review.
+Capa 4: verificación de salida y escalación HITL
+  -> Gemini as a Filter compara la respuesta con la política de RR. HH. recuperada para detectar alucinaciones.
+  -> Si la confianza es baja o el caso implica una excepción inusual de licencia (caso límite),
+     encaminar el borrador y las secciones de política citadas a un especialista de RR. HH. para revisión humana.
 ```
 
 Cada capa aborda una causa raíz distinta: DLP y Model Armor frenan la inyección y la fuga de datos, RAG corrige el conocimiento desactualizado, las instrucciones del sistema mejoran la coherencia entre idiomas y la revisión humana gestiona los casos límite de alto riesgo.
 
-## Errores comunes
+:::predict Un manual cambió ayer. El modelo sigue citando la asignación antigua de días de licencia, pese a varios ejemplos nuevos que muestran el tono deseado. ¿Qué debe inspeccionar primero el servicio de asistencia?
+Rastree el pasaje recuperado, la edición y la fecha de vigencia. Retire el material reemplazado de la colección activa y vuelva a probar la misma pregunta. Los ejemplos de tono no pueden proporcionar una regla ausente.
+:::
 
+```oca-lab
+{
+  "id": "gail-3.1-review",
+  "type": "branch",
+  "title": "Investigar una política obsoleta",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "El manual actual está indexado. La recuperación devuelve el suplemento regional antiguo. ¿Qué debe comprobarse?",
+      "choices": [
+        {
+          "label": "Solicitar una respuesta más corta.",
+          "verdict": "avoid",
+          "outcome": "La asignación antigua sigue en la fuente.",
+          "explain": "Un límite de longitud cambia la presentación."
+        },
+        {
+          "label": "Compare la región y los metadatos de vigencia con la solicitud del empleado.",
+          "verdict": "best",
+          "outcome": "El equipo puede reproducir la selección incorrecta.",
+          "explain": "Un documento puede ser pertinente y aun así no ser aplicable.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Ningún suplemento aprobado cubre la ubicación de este empleado. ¿Qué debe hacer el asistente?",
+      "choices": [
+        {
+          "label": "Aplicar la asignación de la región más cercana.",
+          "verdict": "avoid",
+          "outcome": "La respuesta crea un beneficio sin respaldo.",
+          "explain": "La proximidad geográfica no determina el alcance de una política."
+        },
+        {
+          "label": "Remitir la pregunta al responsable de políticas.",
+          "verdict": "best",
+          "outcome": "El empleado recibe una ruta hacia una respuesta autorizada.",
+          "explain": "La evidencia disponible no puede establecer la elegibilidad local."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Usar el ajuste fino para incorporar hechos que cambian con rapidez.** El ajuste fino enseña estilo, formato y patrones de dominio, pero las políticas y los precios cambian; use RAG o grounding para hechos actuales y auditables.
 - **Suponer que las instrucciones del sistema bastan para bloquear la inyección de prompts.** Las instrucciones del sistema orientan el comportamiento, pero un atacante decidido puede intentar jailbreaks mientras no estén activas capas independientes, como Model Armor y los filtros configurables.
 - **Probar la equidad solo en inglés.** Como las evaluaciones de benchmarks y de equidad se inclinan con fuerza hacia el inglés, los despliegues multilingües necesitan pruebas específicas en cada idioma y dialecto compatibles.
 - **Superar los límites de tokens del modelo con entradas largas.** Exceder los límites de entrada o de salida puede eludir los clasificadores de seguridad y degradar la calidad del razonamiento.
 - **Automatizar decisiones de alto impacto sin revisión humana.** Los casos límite de alto riesgo en sanidad, finanzas o RRHH requieren verificación humana (human in the loop) antes de que las acciones surtan efecto.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Relacione cada limitación de los modelos fundacionales (fecha de corte del conocimiento, alucinaciones, dependencia de los datos, amplificación de sesgos, casos límite y conocimiento de dominio limitado) con su mitigación principal.
 - Sepa cuándo elegir el diseño de prompts (configuración rápida, pocos datos), el ajuste fino (SFT para tareas etiquetadas, ajuste por preferencias para el tono humano, RLFT para razonamiento complejo) o el grounding y RAG (hechos verificables y actuales con citas).
 - Reconozca las opciones de grounding de Google Cloud: Grounding with Google Search, Agent Search, RAG Engine y Web Grounding for Enterprise.
 - Recuerde el conjunto de herramientas de seguridad en capas: filtros predeterminados, filtros configurables de respuesta, instrucciones del sistema, Model Armor, API DLP, Gemini as a Filter y C2PA Content Credentials.
 - Identifique la supervisión humana (human in the loop) como esencial siempre que las salidas automatizadas incluyan casos límite o puedan afectar materialmente a los derechos de las personas.
+:::
 
 ## Resumen
 

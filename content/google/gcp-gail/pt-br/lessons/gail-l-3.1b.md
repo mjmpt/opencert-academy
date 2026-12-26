@@ -1,14 +1,58 @@
 ---
 id: gail-l-3.1b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.1
 lang: pt-br
-title: "Monitorar, avaliar e gerenciar IA generativa em produção"
-summary: "Gerencie versões e descontinuações de modelos, avalie agentes, acompanhe a qualidade e os KPIs, audite com Cloud Observability e escale RAG com Feature Store."
+title: Monitorar, avaliar e gerenciar IA generativa em produção
+summary: Gerencie versões e descontinuações de modelos, avalie agentes, acompanhe a qualidade e os KPIs, audite com Cloud Observability e escale
+  RAG com Feature Store.
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/model-versions
+  title: Model versions and lifecycle
+  checked: 2026-12-13
+  expect:
+  - retirement dates
+  - recommended upgrades
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/agent-evaluation
+  title: Agent evaluation
+  checked: 2026-12-13
+  expect:
+  - Environment simulation
+  - Multi-turn evaluation
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/evaluation/evaluate-online
+  title: Continuous evaluation with online monitors
+  checked: 2026-12-13
+  expect:
+  - quality drift
+  - Online Monitors
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/optimize/observability/overview
+  title: Observability overview
+  checked: 2026-12-13
+  expect:
+  - Observability signals
+  - dual-attribution logging
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/rag-engine/use-feature-store-with-rag
+  title: Use Feature Store in RAG Engine
+  checked: 2026-12-13
+  expect:
+  - FeatureOnlineStore
+  - vector similarity search
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Seis meses após lançar um agente de suporte na Gemini Enterprise Agent Platform, uma empresa de comércio eletrônico nota queda na resolução de chamados e aumento de reclamações. As regras de devolução mudaram no mês passado, o tráfego passou a incluir mais transcrições de voz móvel e a engenharia recebeu um aviso de que a versão do modelo Gemini usada chegará à data de descontinuação no próximo trimestre. A equipe precisa acompanhar indicadores-chave de desempenho (KPIs), detectar automaticamente a queda de qualidade, atualizar o modelo sem quebrar fluxos, auditar ações por segurança e manter a recuperação RAG rápida conforme o catálogo cresce.
+:::
 
 ## O que você precisa saber
 
@@ -67,41 +111,45 @@ O **Feature Store** é uma opção de recuperação com baixa latência. Configu
 A equipe de operações de comércio eletrônico cria um ciclo semanal e automatizado para evitar perdas de qualidade e preparar a atualização do modelo:
 
 ```text
-1. Continuous Drift Detection (Online Monitors + Cloud Observability)
-   * Online Monitor runs every 10 minutes on 10% of live traces (capped per run).
-   * Tracks Safety, Hallucination rate, and Task Success KPIs in Cloud Monitoring.
-   * Tools view flags rising p95 latency on the order-lookup tool.
+1. Detecção contínua de drift (Online Monitors + Cloud Observability)
+   * Online Monitor é executado a cada 10 minutos em 10% dos traces ativos (limitado por execução).
+   * Acompanha KPIs de Safety, taxa de Hallucination e Task Success no Cloud Monitoring.
+   * A visualização Tools sinaliza aumento na latência p95 da ferramenta de consulta de pedidos.
 
-2. Retrieval Scaling (RAG Engine + Feature Store)
-   * Updated return-policy chunks and embeddings are stored in BigQuery.
-   * FeatureOnlineStore serves approximate nearest neighbor search at low latency.
+2. Escala da recuperação (RAG Engine + Feature Store)
+   * Trechos e embeddings atualizados da política de devolução são armazenados no BigQuery.
+   * FeatureOnlineStore oferece busca aproximada do vizinho mais próximo com baixa latência.
 
-3. Safe Model Version Upgrade (Model Lifecycle + Agent Evaluation)
-   * Team updates staging config from retiring model ID to recommended replacement.
-   * Agent evaluation replays multi-turn traces and simulates HTTP 503 tool errors.
-   * After passing quality, safety, and latency thresholds, traffic shifts to the new revision.
+3. Atualização segura da versão do modelo (Model Lifecycle + Agent Evaluation)
+   * A equipe atualiza a configuração de staging do ID de modelo que será aposentado para o substituto recomendado.
+   * A avaliação do agent reproduz traces de várias interações e simula erros HTTP 503 de ferramentas.
+   * Depois de passar nos limites de qualidade, segurança e latência, o tráfego muda para a nova revisão.
 
-4. Security Audit Trail (Cloud Logging + Security Command Center)
-   * Dual-attribution logs (is_agentic=true) feed a locked WORM audit bucket and SIEM.
+4. Trilha de auditoria de segurança (Cloud Logging + Security Command Center)
+   * Logs com atribuição dupla (is_agentic=true) alimentam um bucket de auditoria WORM bloqueado e o SIEM.
 ```
 
 Pontuação automática em produção e reprodução de rastreamentos antes da atualização ajudam a corrigir perdas de qualidade, validar substitutos e comprovar conformidade aos auditores.
 
-## Erros comuns
+:::predict A pontuação semanal de qualidade não mudou, mas as reclamações da equipe noturna dobraram. Que comparação o responsável deve solicitar?
+Separe os resultados por turno e tipo de solicitação. Compare o número de reclamações com o tráfego, amostre interações malsucedidas e compare as mesmas tarefas entre turnos. Um volume noturno pequeno pode desaparecer na média semanal.
+:::
 
+:::warning Erros comuns
 - **Ignorar avisos de descontinuação até os endpoints falharem.** Acompanhe IDs substitutos e teste atualizações em staging antes da data publicada.
 - **Avaliar apenas respostas finais.** Uma resposta plausível pode vir após a ferramenta errada ou uma falha silenciosa. Inspecione rastreamentos de várias interações e métricas das ferramentas.
 - **Ativar Online Monitors em 100% do tráfego sem limites.** Avaliação sem limites aumenta custos. Configure amostragem, filtros e máximo de amostras por execução.
 - **Esquecer atributos OpenTelemetry.** Monitores e painéis ficam vazios se os agentes não exportarem spans `gen_ai.*` e detalhes de eventos de inferência necessários.
 - **Depender apenas da propagação de bloqueios IAM durante um incidente.** A propagação leva minutos e não encerra fluxos ativos. Exclua o runtime ou redirecione o tráfego para interromper a execução.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Saiba que a Gemini Enterprise Agent Platform publica prazos de ciclo de vida e IDs substitutos para modelos GA. Teste e migre antes da descontinuação.
 - Entenda as quatro fases da avaliação de agentes (Design, Execution, Scoring, Refinement), simulação de usuários e ambiente e avaliação de várias interações.
 - Reconheça Online Monitors como mecanismo agendado de detecção de desvios por rastreamentos amostrados e métricas no Cloud Monitoring.
 - Relacione Cloud Observability a KPIs técnicos e registros de auditoria com dupla atribuição (`is_agentic=true`).
 - Identifique Feature Store como armazenamento online gerenciado e apoiado pelo BigQuery para busca vetorial RAG de baixa latência.
+:::
 
 ## Resumo
 

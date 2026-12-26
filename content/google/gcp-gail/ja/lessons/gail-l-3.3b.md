@@ -1,14 +1,45 @@
 ---
 id: gail-l-3.3b
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-3.3
 lang: ja
-title: "サンプリングパラメータと安全フィルタによるモデル出力の制御"
-summary: "サンプリングパラメータ、停止制御、設定可能な安全フィルタが、Agent Platform で応答の長さ、ランダム性、形式、コンテンツの安全性をどのように形作るかを解説します。"
+title: サンプリングパラメータと安全フィルタによるモデル出力の制御
+summary: サンプリングパラメータ、停止制御、設定可能な安全フィルタが、Agent Platform で応答の長さ、ランダム性、形式、コンテンツの安全性をどのように形作るかを解説します。
+origin: ai-draft
+sources:
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/content-generation-parameters
+  title: Content generation parameters
+  checked: 2026-12-13
+  expect:
+  - Token sampling parameters
+  - Stopping parameters
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/adjust-parameter-values
+  title: Experiment with parameter values
+  checked: 2026-12-13
+  expect:
+  - Maximum number of tokens
+  - recommended starting value
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/capabilities/configure-safety-filters
+  title: Safety and content filters
+  checked: 2026-12-13
+  expect:
+  - Configurable content filters
+  - Non-configurable safety filters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の医療保険会社は、同じ Gemini の環境上に 2 つの社内ツールを構築しています。1 つは保険金査定担当者向けの請求サマリーツール、もう 1 つは従業員のウェルネスに関するチャットアシスタントです。月次の品質レビューで、査定担当者から、請求の要約が実行のたびに異なる言い回しでリスク要因を書き、ときには文の途中で途切れるという報告がありました。一方、ウェルネスチームは、アシスタントの話し方が機械的で、一度は汎用的な代替の返答をしたと不満を述べています。法務部門は、利用者に表示される前に、不快な内容や機微な内容がどのようにブロックされるのかを知りたがっています。誰も、ワークロードごとにサンプリングパラメータや安全フィルタを調整していませんでした。
+:::
 
 ## 押さえておくべきこと
 
@@ -56,38 +87,42 @@ summary: "サンプリングパラメータ、停止制御、設定可能な安�
 保険会社は、共有の構成を 2 つのワークロードのプロファイルに分け、Agent Studio でテストしてデプロイのテンプレートに記録します。
 
 ```text
-Workload Profile A: Claims Adjuster Summarizer (pre-3.6 model)
-- temperature: 0.0 (minimize variation across claim reviews)
-- topP: 0.85, topK: 20 (keep terminology focused)
-- maxOutputTokens: 1200 (room for structured fields without MAX_TOKENS cutoff)
-- responseMimeType: application/json (enforce machine-readable schema)
-- safetySettings: BLOCK_MEDIUM_AND_ABOVE across all 4 harm categories
--> Result: Consistent JSON claim summaries; rare medical terms checked via testing
+ワークロード設定A: 保険金査定担当者向け要約（3.6 より前のモデル）
+- temperature: 0.0（請求審査ごとのばらつきを抑える）
+- topP: 0.85, topK: 20（用語を一定範囲に保つ）
+- maxOutputTokens: 1200（構造化フィールドの余裕を確保し、MAX_TOKENSで途切れるのを防ぐ）
+- responseMimeType: application/json（機械可読のスキーマを強制）
+- safetySettings: 4つすべての有害カテゴリでBLOCK_MEDIUM_AND_ABOVE
+-> 結果: 一貫したJSON請求要約。まれな医療用語は試験で確認。
 
-Workload Profile B: Employee Wellness Chat Assistant
-- temperature: 1.0 (recommended starting value for natural replies)
-- maxOutputTokens: 600 (thinking budget lowered so visible reply is not empty)
+ワークロード設定B: 従業員ウェルネスチャットアシスタント
+- temperature: 1.0（自然な応答の推奨初期値）
+- maxOutputTokens: 600（表示する回答が空にならないよう思考予算を下げる）
 - stopSequences: ["END_TURN"]
-- safetySettings: BLOCK_LOW_AND_ABOVE for Hate Speech and Harassment
--> Result: Conversational tone with strict blocking on harmful responses
+- safetySettings: Hate SpeechとHarassmentにBLOCK_LOW_AND_ABOVE
+-> 結果: 会話調を保ち、有害な応答を厳格に遮断。
 ```
 
 両方のプロファイルをテストする際、エンジニアリングリーダーは、ログの `finishReason` も確認します。これにより、`MAX_TOKENS` や `SAFETY` のイベントが発生した場合には、エンドユーザーに空の画面を表示するのではなく、アラートが発報されるようにします。
 
-## よくある落とし穴
+:::predict 保険会社がサンプリングのばらつきを抑えると、毎回同じ誤った補償限度額が返るようになりました。事実の正確さは改善しましたか。
+出力の一貫性は高まりましたが、限度額は基準値と一致していません。取得した箇所を承認済みの約款と照合し、金額を検証します。一貫性と正確さは別々に測ります。
+:::
 
+:::warning よくある落とし穴
 - **古いサンプリングパラメータを新しいモデルに渡すこと。** Gemini 3.6 Flash 以降のモデルは、カスタムの `temperature`、`topP`、`topK` を無視し、`frequencyPenalty` や `presencePenalty` を送るとエラーを返します。
 - **思考機能を持つモデルに、低い maxOutputTokens を与えて飢えさせること。** `maxOutputTokens` は思考トークンと最終テキストの両方を数えるため、上限を厳しくすると、`finishReason` が `MAX_TOKENS` に設定された空の応答が生じることがあります。
 - **厳密な決定性を得るために、temperature の 0 や seed に頼ること。** `temperature` が `0` でも、固定した `seed` を使っても、出力にわずかなばらつきが生じることはあります。
 - **設定可能なコンテンツフィルタが、ユーザーのプロンプトを審査すると思い込むこと。** 設定可能なコンテンツフィルタは生成された応答を確認します。受け取るプロンプトが信頼できない場合は、システム命令、プロンプトのチェック、または専用のセキュリティ層と組み合わせてください。
 - **安全のしきい値をテストしないまま使うこと。** 厳しすぎるしきい値は、無害な医療用語や保険用語までブロックすることがあります。一方、Gemini API では `OFF`（`gemini-3.5-flash` 以降のデフォルト）により、明示的に設定しない限り、設定可能な応答のブロックは無効のままになります。使用するモデルとバージョンについて、コンソールまたは API の設定を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - Top-K、Top-P、temperature がトークン選択の中でどのように相互作用するか、そしていつ低い値と高い値を使い分けるかを説明する。
 - `maxOutputTokens` が何を数えるか（思考機能を持つモデルでは思考トークンを含む）、`stopSequences` の仕組み、`responseMimeType` が強制する内容を知る。
 - 変更できない安全フィルタ（`PROHIBITED_CONTENT`、`SPII`）、設定可能なコンテンツフィルタ（ヘイトスピーチ、ハラスメント、性的に露骨な内容、危険なコンテンツ）、引用フィルタ（`RECITATION`）を区別する。
 - `SEVERITY` と `PROBABILITY` のブロック方式の違い、そして `STOP`、`MAX_TOKENS`、`SAFETY` などの `finishReason` の値の意味を理解する。
+:::
 
 ## まとめ
 

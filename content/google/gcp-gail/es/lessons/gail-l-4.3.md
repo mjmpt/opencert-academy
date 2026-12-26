@@ -1,14 +1,52 @@
 ---
 id: gail-l-4.3
 exam: gcp-gail
+exam_version: English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)
+objective_ids:
+- gail-4.3
 lang: es
-title: "IA responsable en los negocios: principios, equidad, privacidad y rendición de cuentas"
-summary: "Cómo los Principios de IA de Google, la transparencia, la calidad de los datos, la mitigación de sesgos, las salvaguardas de privacidad y la explicabilidad construyen una IA empresarial confiable."
+title: 'IA responsable en los negocios: principios, equidad, privacidad y rendición de cuentas'
+summary: Cómo los Principios de IA de Google, la transparencia, la calidad de los datos, la mitigación de sesgos, las salvaguardas de privacidad
+  y la explicabilidad construyen una IA empresarial confiable.
+origin: ai-draft
+sources:
+- url: https://ai.google/principles/
+  title: Our AI Principles
+  checked: 2026-12-06
+  expect:
+  - Bold innovation
+  - Responsible development and deployment
+- url: https://cloud.google.com/responsible-ai
+  title: Responsible AI | Google Cloud
+  checked: 2026-12-06
+  expect:
+  - Earn and keep your customers' trust
+  - Explainable AI
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/responsible-ai
+  title: Responsible AI
+  checked: 2026-12-06
+  expect:
+  - Data quality and tuning
+  - Bias amplification
+- url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/govern/safety
+  title: Safety (Responsible AI)
+  checked: 2026-12-06
+  expect:
+  - Sensitive Data Protection
+  - C2PA Content Credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un operador regional de telecomunicaciones planea desplegar un asistente de IA generativa que redacta ofertas de retención para clientes y resume las notas de los centros de llamadas. Durante una revisión ejecutiva, los líderes jurídicos y de defensa del cliente plantean tres preocupaciones: las transcripciones de soporte incluyen identificadores personales sensibles, los datos históricos de retención muestran descuentos desiguales entre regiones urbanas y rurales, y los reguladores podrían exigir explicaciones claras de las recomendaciones automatizadas. El responsable de negocio que patrocina el proyecto pregunta cómo se traducen los principios de IA responsable en prácticas concretas de gobernanza, privacidad, equidad y transparencia antes de la aprobación.
+:::
 
 ## Lo que necesita saber
 
@@ -62,38 +100,88 @@ La privacidad y la seguridad también se extienden a la interfaz de usuario. Si 
 El responsable de negocio de telecomunicaciones ejecuta una evaluación de IA responsable previa al despliegue sobre el asistente de retención y documenta las mitigaciones concretas necesarias antes de aprobar el piloto.
 
 ```text
-Telecom Retention Assistant: Responsible AI Control Plan
+Asistente de retención de telecomunicaciones: plan de controles de IA responsable
 
-1. Privacy risk (support transcripts contain customer phone numbers and national IDs)
-   -> Control: Pass transcripts through Sensitive Data Protection (DLP API) before prompting
-   -> Action: Mask and redact detected PII infoTypes on both input and output
+1. Riesgo de privacidad (las transcripciones de soporte contienen números telefónicos e identificadores nacionales de clientes)
+   -> Control: pasar transcripciones por Sensitive Data Protection (DLP API) antes del prompt
+   -> Acción: enmascarar y redactar los infoTypes de PII detectados tanto en la entrada como en la salida
 
-2. Fairness risk (historical discounts skewed toward urban subscribers; multilingual callers)
-   -> Control: Audit training/grounding data by region and language; avoid biased historical labels
-   -> Action: Require human supervisor sign-off on retention offers affecting customer pricing
+2. Riesgo de equidad (los descuentos históricos favorecieron a suscriptores urbanos; clientes llaman en varios idiomas)
+   -> Control: auditar datos de entrenamiento/fundamentación por región e idioma; evitar etiquetas históricas sesgadas
+   -> Acción: exigir la aprobación de un supervisor humano para ofertas de retención que afecten el precio del cliente
 
-3. Explainability and transparency risk (customers and regulators ask why offers were generated)
-   -> Control: Ground offer terms in approved policy docs with source links; document system limits
-   -> Action: Log prompt, retrieved source chunks, and reviewer approval for auditability
+3. Riesgo de explicabilidad y transparencia (clientes y reguladores preguntan por qué se generaron las ofertas)
+   -> Control: fundamentar términos de oferta en documentos de política aprobados con enlaces de origen; documentar límites del sistema
+   -> Acción: registrar el prompt, los fragmentos de origen recuperados y la aprobación del revisor para fines de auditoría
 
-4. Output rendering risk (internal dashboard renders Markdown notes from model)
-   -> Control: Strict HTML sanitizer + CSP headers + rel="noopener noreferrer" on links
+4. Riesgo de renderizado de salida (el panel interno muestra notas Markdown del modelo)
+   -> Control: sanitizador HTML estricto + encabezados CSP + rel="noopener noreferrer" en enlaces
 ```
 
-## Errores comunes
+:::predict Dos grupos de idiomas tienen puntuaciones de satisfacción iguales, pero uno tiene muchas menos respuestas de encuesta y más escalaciones. ¿Qué debe establecer la revisión antes de declarar que el servicio es igual?
+Compare la cobertura de respuestas, el éxito de tareas y las tasas de escalación en solicitudes equivalentes. Pida a revisores cualificados que examinen ejemplos de ambos grupos, incluidos casos sin encuesta. Los comentarios voluntarios pueden omitir a clientes que abandonaron el proceso.
+:::
 
+```oca-lab
+{
+  "id": "gail-4.3-review",
+  "type": "branch",
+  "title": "Revisar una disparidad del servicio",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Un grupo de idioma usa el asistente principalmente para disputas de facturación. ¿Qué comparación es informativa?",
+      "choices": [
+        {
+          "label": "Comparar todas las solicitudes sin agruparlas.",
+          "verdict": "avoid",
+          "outcome": "La dificultad de la tarea sigue mezclada con el idioma.",
+          "explain": "Las consultas rutinarias y las disputas pueden necesitar distintos niveles de soporte."
+        },
+        {
+          "label": "Comparar disputas de facturación entre ambos grupos.",
+          "verdict": "best",
+          "outcome": "La revisión mantiene constante el tipo de tarea.",
+          "explain": "Una mezcla distinta de solicitudes puede cambiar las tasas generales.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Los revisores encuentran traducciones erróneas frecuentes de un término de facturación. ¿Qué seguimiento prueba la corrección?",
+      "choices": [
+        {
+          "label": "Repetir solo la frase corregida.",
+          "verdict": "avoid",
+          "outcome": "El ejemplo conocido pasa.",
+          "explain": "Una sola frase memorizada deja sin probar otras formas de expresarlo."
+        },
+        {
+          "label": "Usar ejemplos nuevos y revisados en ambos idiomas y supervisar las escalaciones.",
+          "verdict": "best",
+          "outcome": "El equipo puede comprobar mejoras y regresiones.",
+          "explain": "Los casos no vistos prueban si la corrección se generaliza."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - **Algunos equipos suponen que las métricas de equidad integradas cubren todos los idiomas.** Como las evaluaciones de equidad publicadas se centran en inglés, los despliegues multilingües necesitan pruebas locales en todos los idiomas y dialectos compatibles.
 - **Algunos equipos envían PII sin eliminar de los prompts y esperan que los modelos la mantengan limpia.** Los modelos que resumen documentos de origen con PII pueden mostrarla en sus respuestas, salvo que Sensitive Data Protection escanee tanto las entradas como las salidas.
 - **Algunas organizaciones usan IA generativa para decisiones individuales de alto impacto sin revisión humana.** Los usos de alto impacto que afectan los derechos individuales requieren supervisión humana significativa y ajuste específico del dominio.
 - **Algunos equipos superan los límites de tokens del modelo sin verificar su comportamiento de seguridad.** Los clasificadores de seguridad no se aplican cuando las entradas o salidas superan el límite máximo de tokens del modelo.
 - **Algunos equipos renderizan Markdown o HTML del modelo sin procesar directamente en una interfaz web.** Sin sanitización de salida y cabeceras CSP, las respuestas renderizadas pueden exponer las aplicaciones a la inyección de prompts indirecta y a la exfiltración de datos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Conocer los tres Principios de IA de Google (innovación audaz, desarrollo y despliegue responsables, progreso colaborativo) y cómo la IA responsable genera confianza en el cliente y responsabilidad sobre el producto.
 - Comprender las herramientas de transparencia, incluidas Explainable AI, Model Cards y C2PA Content Credentials para imágenes generadas por IA.
 - Identificar las limitaciones clave de los modelos vinculadas a la IA responsable: amplificación de sesgos, benchmarks de equidad centrados en inglés, dependencia de la calidad de los datos, casos límite y límites de tokens para la seguridad.
 - Saber cómo trabajan juntos Sensitive Data Protection (redacción de valores detectados, enmascaramiento parcial y tokenización), la sanitización de la salida en la interfaz y la supervisión humana para proteger la privacidad y exigir rendición de cuentas.
+:::
 
 ## Resumen
 

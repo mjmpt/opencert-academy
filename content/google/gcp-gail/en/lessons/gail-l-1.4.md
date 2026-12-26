@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A consumer-goods and media company wants to standardize its foundation model portfolio across four distinct teams. Its legal group needs deep reasoning over massive vendor contracts. Its digital marketing team needs product imagery with consistent characters and short 1080p or 4K campaign videos generated from brand reference photos. Its customer service group wants a fast, low-cost chatbot and natural text-to-speech voice support. Finally, its field engineering unit needs a compact open model that runs locally on rugged laptops in disconnected warehouses. Leadership must match each use case to the right Google model family and set practical guidelines for multimodal prompting.
+:::
 
 ## What you need to know
 
@@ -112,21 +112,25 @@ Portfolio Assignment and Multimodal Prompt Refinement
 
 By matching each workload to its exact modality and hosting tier, the company avoids running heavy frontier models for high-volume chat while giving field engineers offline capability via Gemma 4 E4B.
 
-## Common pitfalls
+:::predict The campaign needs a description of a supplied photo and a new video clip based on an approved storyboard. Can one image-understanding test qualify both tasks?
+Test the photo description against visible details. Evaluate generated video separately for motion, consistency and compliance with the storyboard. Understanding a supplied image does not establish video generation capability.
+:::
 
+:::warning Common pitfalls
 - **Using a flagship reasoning model for simple high-volume chat.** Frontier models like Gemini 4 Argon excel at complex legal or financial reasoning, whereas Flash-Lite models keep high-volume traffic fast and affordable.
 - **Deploying pretrained Gemma without tuning.** Pretrained base Gemma variants are not trained for chat instructions; use instruction-tuned variants out of the box or fine-tune the pretrained base first.
 - **Writing vague multimodal prompts.** Asking a model to simply describe an image yields prose; explicitly state required fields, JSON or Markdown format, and step-by-step reasoning.
 - **Assuming sampling controls are supported by every model.** Check model-specific documentation before setting temperature, top-P, or top-K. Google documents models where custom sampling values are ignored.
 - **Forgetting Cloud Storage IAM permissions for media files.** Multimodal `gs://` requests fail with HTTP 403 unless the Agent Platform Service Agent (and the caller for the Interactions API) has `roles/storage.objectViewer`.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know the Gemini tiers on Agent Platform: frontier/Pro models (up to 1 million token context, configurable thinking), Flash workhorse and Flash-Lite cost-efficient models, Live/TTS audio models, and Gemini image models.
 - Understand Gemma as Google's family of lightweight open-weights models that run across Agent Platform, GKE, or local edge devices, including specialized variants like CodeGemma, PaliGemma, ShieldGemma 2, and MedGemma.
 - Recognize Veo 3.1 and Gemini Omni 1.2 Flash for video generation, editing, and upscaling (plus `generation_config.seed` for reproducibility), Lyria for music generation, and Embeddings for semantic retrieval.
 - Apply multimodal prompt design best practices: specific instructions, few-shot examples, task decomposition, output format rules, and model-specific sampling controls.
 - Match business scenarios to model families based on modality, latency, cost, context length, and open-weights versus managed API requirements.
+:::
 
 ## Summary
 

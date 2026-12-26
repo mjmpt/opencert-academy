@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 During an annual budget review, a global freight company wants to launch three generative AI initiatives within ninety days: a research workspace where compliance analysts query hand-picked customs manuals, a company-wide assistant that finds answers across Google Workspace and third-party SaaS tools while automating routine ticket steps, and a high-volume classifier that extracts strict shipment codes from carrier messages. The VP of Operations asks whether the company should build custom fine-tuned models for all three. The architecture lead must recommend the right solution tier for each need, plan the integration path, and define KPIs that prove business value.
+:::
 
 ## What you need to know
 
@@ -104,20 +104,70 @@ Initiative 3: Carrier Shipment Code Classifier
 - KPIs: Exact Match accuracy vs. baseline prompt; inference cost and latency per 1,000 messages
 ```
 
-## Common pitfalls
+:::predict A freight pilot saves ten minutes per booking but creates more disputed invoices. Which measure should determine expansion?
+Track cost per correctly settled shipment, including dispute resolution and rework. Compare similar routes and volumes against the previous process and agree a maximum acceptable dispute rate before expansion.
+:::
 
+```oca-lab
+{
+  "id": "gail-4.1-review",
+  "type": "branch",
+  "title": "Decide whether to expand",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The pilot covers domestic freight. Most planned bookings are international. What evidence is missing?",
+      "choices": [
+        {
+          "label": "Run a limited trial with international documentation.",
+          "verdict": "best",
+          "outcome": "The team can measure additional review work.",
+          "explain": "Domestic bookings omit some required documents.",
+          "next": "second"
+        },
+        {
+          "label": "Multiply domestic savings by total volume.",
+          "verdict": "avoid",
+          "outcome": "The estimate ignores differences in paperwork.",
+          "explain": "The calculation assumes equal effort on every route."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Savings meet target but disputes exceed the agreed limit. What should the owner recommend?",
+      "choices": [
+        {
+          "label": "Expand because average booking time fell.",
+          "verdict": "avoid",
+          "outcome": "The dispute limit remains breached.",
+          "explain": "A faster booking can still require costly correction."
+        },
+        {
+          "label": "Hold expansion and review disputed cases.",
+          "verdict": "best",
+          "outcome": "The team can identify which invoice fields cause rework.",
+          "explain": "The decision includes both cost and quality criteria."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Fine-tuning before testing prompts and RAG.** Tuning cannot inject fresh company facts as cleanly as grounding and requires labeled datasets that take time to curate.
 - **Confusing Gemini Notebook for business with Gemini Enterprise.** Notebooks isolate answers to selected sources, whereas Gemini Enterprise searches across broad Workspace and third-party SaaS repositories.
 - **Using training data that differs from production traffic.** Fine-tuned models underperform if labeled examples do not match the prompt format and context seen in production.
 - **Skipping failure simulation before rollout.** Agents that pass clean happy-path demos can fail silently when an external API returns an HTTP 503 error or latency spike.
 - **Measuring only model accuracy without business KPIs.** A high evaluation score matters little to leadership unless linked to time saved, lower operating cost, or faster customer resolution.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match use cases across buy (Gemini Notebook for business, Gemini Enterprise), build (Agent Platform with prompting, grounding, RAG, and function calling), and customize (SFT, preference tuning, RLFT).
 - Know why teams start with prompting and move to parameter-efficient tuning only when tasks require deep domain syntax, stricter consistency, or shorter prompts to cut cost and latency.
 - Recognize the four stages of agent evaluation (Define eval cases, Run inferences, Compute metrics on traces, Optimize) and the difference between reference-based and reference-free metrics.
 - Connect technical evaluation metrics (Exact Match, Task Success, Safety, Helpfulness) to measurable business KPIs.
+:::
 
 ## Summary
 

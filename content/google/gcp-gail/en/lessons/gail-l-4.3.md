@@ -30,9 +30,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional telecom operator plans to roll out a generative AI assistant that drafts customer retention offers and summarizes call-center notes. During an executive steering review, legal and customer-advocacy leaders raise three concerns: support transcripts include sensitive personal identifiers, historical retention data shows uneven discounts across urban and rural regions, and regulators may demand clear explanations for automated recommendations. The business sponsor asks how Responsible AI principles translate into concrete governance, privacy, fairness, and transparency practices before approval.
+:::
 
 ## What you need to know
 
@@ -104,20 +104,70 @@ Telecom Retention Assistant: Responsible AI Control Plan
    -> Control: Strict HTML sanitizer + CSP headers + rel="noopener noreferrer" on links
 ```
 
-## Common pitfalls
+:::predict Two language groups have equal satisfaction scores, but one has far fewer survey responses and more escalations. What must the review establish before declaring equal service?
+Compare response coverage, task success and escalation rates on equivalent requests. Have qualified reviewers examine examples from both groups, including cases with no survey. Voluntary feedback may omit customers who abandoned the process.
+:::
 
+```oca-lab
+{
+  "id": "gail-4.3-review",
+  "type": "branch",
+  "title": "Review a service disparity",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "One language group uses the assistant mainly for billing disputes. Which comparison is informative?",
+      "choices": [
+        {
+          "label": "Compare all requests without grouping.",
+          "verdict": "avoid",
+          "outcome": "Task difficulty remains mixed with language.",
+          "explain": "Routine queries and disputes may require different levels of support."
+        },
+        {
+          "label": "Compare billing disputes across both groups.",
+          "verdict": "best",
+          "outcome": "The review holds the task type constant.",
+          "explain": "A different mix of requests can change overall rates.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Reviewers find frequent mistranslations of a billing term. Which follow-up tests the repair?",
+      "choices": [
+        {
+          "label": "Repeat only the corrected sentence.",
+          "verdict": "avoid",
+          "outcome": "The known example passes.",
+          "explain": "One memorized sentence leaves other phrasings untested."
+        },
+        {
+          "label": "Use fresh, reviewed examples in both languages and monitor escalation.",
+          "verdict": "best",
+          "outcome": "The team can check improvement and regressions.",
+          "explain": "Unseen cases test whether the correction transfers."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Assuming built-in fairness benchmarks cover every language.** Because published fairness evaluations focus on English, multilingual deployments need local testing across all supported languages and dialects.
 - **Sending unredacted PII into prompts and expecting models to keep it clean.** Models summarizing source documents with PII can surface it in responses unless Sensitive Data Protection scans both inputs and outputs.
 - **Using generative AI for high-impact individual decisions without human review.** High-stakes uses that affect individual rights require meaningful human supervision and domain-specific tuning.
 - **Exceeding model token limits without checking safety behavior.** Safety classifiers do not apply when inputs or outputs exceed a model's maximum token limit.
 - **Rendering raw model Markdown or HTML directly in a web UI.** Without output sanitization and CSP headers, rendered responses can expose applications to indirect prompt injection and data exfiltration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know Google's three AI Principles (bold innovation, responsible development and deployment, collaborative progress) and how Responsible AI builds customer trust and product accountability.
 - Understand transparency tools including Explainable AI, Model Cards, and C2PA Content Credentials for AI-generated images.
 - Identify key model limitations tied to Responsible AI: bias amplification, English-centric fairness benchmarks, data quality dependency, edge cases, and token-limit safety boundaries.
 - Know how Sensitive Data Protection (redaction, masking, tokenization), UI output sanitization, and human oversight work together to protect privacy and enforce accountability.
+:::
 
 ## Summary
 

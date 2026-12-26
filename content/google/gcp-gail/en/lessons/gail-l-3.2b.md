@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail logistics company piloted a multimodal Gemini workflow to inspect warehouse shelf photos and flag low-stock SKUs for reorder. In early tests, the model gave wrong stock counts, misread pallet labels, and occasionally invented reorder quantities when asked to check shelf images and trigger inventory tools in one step. The operations director asks how to fix the prompt without retraining a model, how to diagnose whether failures come from misreading images or faulty math, and how to connect visual reasoning safely to external inventory APIs.
+:::
 
 ## What you need to know
 
@@ -114,21 +114,25 @@ Prompt:
 
 Separating visual inspection, step-by-step counting, external threshold lookup, and human approval eliminates guessed reorder quantities.
 
-## Common pitfalls
+:::predict A parcel image shows a torn carton. The accompanying note says the seal is intact, but the seal is out of frame. Which claim can the assistant make from the image?
+Describe the visible tear and mark seal status as unverified. Attribute the separate statement to the note. Request a second view if the decision depends on seal condition.
+:::
 
+:::warning Common pitfalls
 - **Putting the final answer before reasoning in CoT examples.** Reversed examples teach the model to commit to an answer before thinking through the steps.
 - **Skipping visual diagnostics when multimodal prompts fail.** Tweaking wording blindly wastes time when the real bug is misreading a cropped label or lacking Cloud Storage read permissions.
 - **Leaving temperature high during structured extraction or tool calls.** High randomness increases hallucinations and malformed tool arguments; test a lower temperature if the model supports custom sampling.
 - **Dropping thought signatures between multi-turn function calls.** Omitting thought signatures breaks continuity in models that rely on preserved reasoning across tool steps.
 - **Using emotional pressure or conflicting rules during iteration.** Flattery or threats harm modern model quality, and contradictory instructions confuse tool selection and formatting.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Know how explaining reasoning step by step (chain-of-thought) improves accuracy on complex tasks, why reasoning must precede the final answer, and how to separate thinking steps in JSON or XML.
 - Understand multimodal prompt design best practices: specific instructions, visual few-shot examples, splitting visual and calculation steps, image focus, and diagnostic prompting ("Describe what is in this image" plus "Please explain why").
 - Recognize multimodal function calling, the role of thought signatures across tool turns, model-specific sampling controls for tool calls, and human validation before database writes.
 - Apply Google Cloud's prompt iteration strategies: fix typos and ambiguity, remove overt manipulation, resolve conflicting rules, and split overloaded prompts.
 - Remember Cloud Storage `gs://` access requirements (`roles/storage.objectViewer`) and sampling parameter adjustments (temperature and `top-P`) for multimodal troubleshooting.
+:::
 
 ## Summary
 
