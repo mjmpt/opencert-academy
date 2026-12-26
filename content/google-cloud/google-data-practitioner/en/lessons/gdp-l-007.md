@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional grocery delivery company receives a Monday operations ticket: leadership wants to know whether late deliveries rose after a new dispatch policy. The analyst has order events in BigQuery, with multiple event rows for each order. A quick count of rows would count status changes as deliveries and produce a misleading trend. The analyst must define the unit, filter valid completed orders, and explain what the comparison can and cannot show.
+:::
 
 ## What you need to know
 
@@ -114,22 +114,42 @@ Review results in stages. First reconcile a small sample of order IDs against th
 
 If the table is partitioned by event date, use a filter on the partitioning column when appropriate. The sample timestamp filter may or may not match the table’s partition field; inspect the schema and table details rather than assuming. Restrict columns to those needed. A smaller scan helps manage query cost and keeps the result easier to audit. Avoid copying sample data into an unapproved local file when the report can be reviewed in the controlled project.
 
-## Common pitfalls
+## Audit the trend before explaining it
 
+A grocery delivery director asks whether a dispatch policy reduced late orders. The analyst has event rows, a policy effective date, and a chart showing a lower late count in the following month. Before interpreting the trend, define one completed order as the unit and use the same lateness threshold on both sides of the date. Multiple status events per order can inflate counts, and a lower count can simply reflect fewer deliveries.
+
+The evidence packet includes 42,000 event rows before the policy and 31,000 after it. Counting rows suggests a large decline, but distinct completed orders are 10,000 before and 7,000 after. Late orders are 1,800 and 1,260 respectively. The late rate is 18 percent before and 18 percent after. The raw late count fell, but the rate did not. The apparent improvement is explained by reduced order volume, not by a better share of on-time deliveries. The policy may still have had an effect, but this summary does not show it.
+
+Check whether the population changed. The new month may contain fewer deliveries from a difficult zone, a different weekday mix, or missing promised timestamps. Group the results by zone and day, and report unclassifiable records separately. If one zone disappears from the after period, compare like with like before summarizing. A broad aggregate can conceal a deterioration in one area and an improvement in another. Avoid drilling into many small groups without a question, because that can create unstable patterns that look meaningful by chance.
+
+A second plausible explanation is event deduplication. The source system can emit a delivered event and a later correction. Selecting the first delivered timestamp is correct only if the event contract says a later record is invalidating a prior value. If later events represent corrected delivery times, the latest valid event may be needed. Check sample order histories and the source owner’s event semantics. Compare candidate rules on known cases and document the selected rule. A query result is only as trustworthy as its event interpretation.
+
+The metric definition should include threshold, timestamp fields, time zone, completed-order population, treatment of null promises, and denominator. For example, “late” may mean delivery more than 30 minutes after promised time. If the policy target is a different interval, changing the threshold after viewing results introduces bias. Record the threshold before comparing periods and retain a count of rows excluded because the promise time is absent.
+
+A descriptive comparison does not establish causation. Staffing, weather, holidays, promotions, and delivery-zone changes can coincide with a policy rollout. The analyst can state that the measured late rate was stable in the two periods, then list known changes and request operational context. A stronger causal evaluation may need a comparison group or a design prepared before rollout. Do not call a before-and-after chart an experiment when no such design exists.
+
+For a practical review, save the query, metric definition, date boundaries, and source table version together. Reconcile a small set of order IDs against the operations system, compare daily denominators with a trusted count, and inspect unusual days. If the table is partitioned, filter appropriately on its partition field after confirming the schema. Select only required columns to control scan size and make the query easier to review. After a second analyst reproduces the rate, present the result with a clear statement about what it measures and what it cannot establish.
+
+:::predict Late orders fell from 1,800 to 1,260, while completed orders fell from 10,000 to 7,000. The late rate is 18 percent in both periods. What conclusion is supported?
+The late-order count fell in proportion to lower delivery volume, while the measured late rate stayed unchanged. Report the stable rate and investigate population or operational changes before attributing an effect to the dispatch policy.
+:::
+
+:::warning Common pitfalls
 - **Counting event rows as orders.** Confirm the table grain and use a stable order identifier.
 - **Treating missing promised times as on time.** Keep unclassifiable records visible as a quality count.
 - **Reporting only a count.** Include a denominator and rate when volume varies by day.
 - **Assuming the policy caused a change.** Describe the trend and list plausible confounders.
 - **Using `ANY_VALUE` without checking consistency.** Test grouped attributes and choose a deterministic rule if they conflict.
 - **Comparing mismatched periods.** Align weekdays, date boundaries, and time zone conventions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify the business unit represented by each table row before counting.
 - Use SQL filters and aggregates to create a metric at the requested grain.
 - Distinguish a count from a rate and state the denominator.
 - Recognize that a trend is descriptive unless the analysis supports causal attribution.
 - Check data quality and query scope before sharing a report.
+:::
 
 ## Summary
 

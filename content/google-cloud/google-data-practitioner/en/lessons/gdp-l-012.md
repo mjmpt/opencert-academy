@@ -29,8 +29,13 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A subscription company’s account managers need a monthly view of paid renewals. The existing Explore exposes customer, renewal date, and invoice amount, but the team has no approved measure for collected revenue. A modeler is asked to add a simple measure and clarify the date field label. The change must not alter joins or expose unrelated customer attributes, and it must be validated before the production model is updated.
+:::
+
+:::predict A LookML measure validates but its renewal total is 22 percent above the ledger. The Explore joins invoices to multiple payment attempts. What check distinguishes a modeling duplication from a valid business-rule difference?
+Compare totals at invoice grain before and after the join, then inspect join cardinality. Multiple payment attempts can duplicate each invoice amount even when LookML validation passes.
+:::
 
 ## What you need to know
 
@@ -93,22 +98,26 @@ A safe sequence is:
 | Dimension | Groups or filters result rows | Which renewal month or region is being compared? |
 | Measure | Aggregates values across rows | What is the paid revenue total? |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Putting an aggregate in a dimension.** Model a total or count as a measure with an appropriate type.
 - **Changing a label and assuming the definition changed.** Review SQL, filters, and source meaning separately.
 - **Editing the model when a view field is sufficient.** Make the smallest change in the correct file.
 - **Assuming syntax validation proves business correctness.** Run a representative query and reconcile its result.
 - **Adding fields without checking access.** Confirm the intended users can query the model and should see the data.
 - **Changing joins casually.** Incorrect join relationships can duplicate rows and distort measures.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish model, view, and Explore responsibilities.
 - Classify a field as a dimension for grouping or a measure for aggregation.
 - Recognize simple field declarations and references in LookML.
 - Explain why LookML validation and query-result checks serve different purposes.
 - Avoid broad structural changes when the request calls for a simple field adjustment.
+:::
+
+## Case evidence and interpretation
+
+A LookML change deserves a result-level check because successful validation only confirms structural and syntax conditions. In the renewal example, suppose a new sum measure produces a total 22 percent above the finance ledger while the dimension label change is harmless. Candidate explanations include duplicate invoice rows from the Explore join, inclusion of void invoices, or a mismatch between invoice amount and collected amount. First compare the measure against a source query at invoice grain, using the same period and currency rules. Then inspect join cardinality and the status predicate. If the view has two payment rows per invoice, summing invoice amount after the join inflates totals; adding a status filter alone will not fix multiplication. Narrow the change, validate again, and have the business owner confirm the measure’s meaning before deployment.
 
 ## Summary
 

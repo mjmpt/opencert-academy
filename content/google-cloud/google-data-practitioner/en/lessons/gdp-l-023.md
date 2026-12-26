@@ -34,11 +34,15 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media research company stores daily analytics exports, monthly audit packages, and seven-year signed reports in Cloud Storage. Finance wants lower storage charges, but auditors need older files retrievable without a restore workflow. The data team must distinguish access frequency from retention duration, then apply transitions that do not undermine retrieval expectations.
+:::
 
 ## What you need to know
+
+:::predict A clinic's object inventory shows 18 reads in the last 30 days, 2 reads in the prior 60 days, and a contractual retrieval target under one day; the team proposes the lowest monthly storage price without checking retrieval terms. Which evidence should drive the storage-class decision?
+Use the observed access pattern together with the retrieval deadline and the class's documented retrieval and operation charges. The lowest storage rate alone cannot establish the lowest workload cost or satisfy the clinic's recovery window.
+:::
 
 ### Storage class is an object choice
 Cloud Storage assigns a storage class to each object. The class affects availability and the pricing model, while bucket location is a separate choice about geographic placement and redundancy. New objects inherit the bucket default unless another class is specified. Changing a bucket's default later does not rewrite objects already stored there. For that reason, a class review must inspect existing objects, not just the bucket setting.
@@ -82,24 +86,49 @@ For cost review, compare storage rate, retrieval charges, minimum duration expos
 
 These are planning descriptions, not rigid thresholds that make a class correct by age alone. Storage class selection should use observed reads, object lifetime, and the recovery or audit workflow.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Moving objects to a colder class based only on age can raise total cost when analysts still read them often. Check read logs and retrieval costs first.
 - Changing a bucket default does not update existing objects. Inventory object classes and use a controlled rewrite or lifecycle transition when needed.
 - Treating Archive as offline tape leads teams to design unnecessary restore procedures. Confirm the documented access model while still accounting for retrieval fees.
 - Deleting data as a proxy for retention can violate audit requirements. Separate storage class, lifecycle deletion, and retention controls.
 - Replacing the whole lifecycle configuration with a one-rule file can erase existing safeguards. Fetch, review, and include all intended rules.
 - Expecting a transition to occur immediately creates false alarms. Lifecycle configuration changes can take time to propagate and actions run asynchronously.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a class from read frequency and retention economics, not object age alone.
 - Distinguish the class on an object from a bucket's default class.
 - Recognize minimum storage durations and retrieval charges for colder classes.
 - Use lifecycle rules for automatic transitions while preserving the complete existing configuration.
 - Consider Autoclass when access varies, but keep retention and location decisions separate.
+:::
 
 ## Summary
+
+```oca-lab
+{
+  "id": "gdp023-class-review-branch",
+  "type": "branch",
+  "title": "Review a storage class change",
+  "start": "usage",
+  "nodes": {
+    "usage": {
+      "prompt": "A monthly report shows frequent reads for one object group and almost none for another. What should the analyst establish before recommending a class change?",
+      "choices": [
+        {"label": "Compare each group's access history, retention, retrieval needs, and the documented class charges", "verdict": "best", "outcome": "The recommendation is based on workload evidence and the full cost model.", "explain": "The groups have different use patterns, so one class assumption cannot be applied to both. Compare actual reads, required retrieval speed, retention, and charges before modeling the change.", "next": "retention"},
+        {"label": "Move all objects to the class with the lowest listed storage rate", "verdict": "avoid", "outcome": "The estimate omits retrieval behavior and workload charges.", "explain": "A low monthly storage rate does not prove a low total cost. The frequently read group may incur costs or miss expectations that the storage-rate comparison ignores."}
+      ]
+    },
+    "retention": {
+      "prompt": "The less frequently read group includes records with a required retention period and a retrieval commitment. What is the next review step?",
+      "choices": [
+        {"label": "Check the retention obligation, retrieval commitment, and class-specific terms before proposing a transition", "verdict": "best", "outcome": "The transition proposal can be assessed against both governance and service needs.", "explain": "Age or low access frequency alone does not establish that a transition is appropriate. The records obligation and retrieval commitment remain part of the decision."},
+        {"label": "Apply the transition immediately because the group had few reads", "verdict": "avoid", "outcome": "The change bypasses the stated retention and retrieval checks.", "explain": "The access count is only one part of the evidence. Confirm the applicable terms and obtain the required change review before changing the data's class."}
+      ]
+    }
+  }
+}
+```
 
 - Storage class affects object availability and pricing; location determines geographic behavior.
 - Standard fits frequent or uncertain access; colder classes fit lower read frequency when total cost supports the choice.

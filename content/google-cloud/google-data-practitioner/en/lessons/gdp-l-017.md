@@ -38,9 +38,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public transit authority receives vehicle telemetry and fare transactions from several systems. Its privacy office requires direct identifiers to be removed before broad analytics access, while its analysts need raw history retained for controlled investigations and flexible reporting. The data architect must decide which transformations happen before loading and which can safely happen inside the analytical platform.
+:::
 
 ## What you need to know
 
@@ -95,20 +95,37 @@ This query is illustrative. Production logic must confirm the correct timezone, 
 
 The review checklist asks whether every field is permitted to cross the ingestion boundary, whether raw history has an owner and deletion schedule, and whether a late corrected event will update downstream results. The authority runs a controlled backfill in a nonproduction dataset and compares counts before publication. Monitoring tracks records received, records rejected, and output freshness. These controls matter regardless of whether a team calls the overall pattern ETL or ELT.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating ELT as permission to load everything.** Apply classification and access rules before data lands in a broadly available destination.
 - **Assuming ETL means better quality.** Transformation location does not guarantee validation; define checks and failure handling explicitly.
 - **Deleting raw data without considering correction needs.** Retain only what policy permits, and make replay requirements part of retention design.
 - **Using the label instead of a pipeline diagram.** Show each transformation and its system so security and operational boundaries are reviewable.
 - **Forgetting late arriving data.** Decide whether downstream models rebuild, merge, or otherwise account for corrected source records.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain the sequence difference between ETL and ELT.
 - Choose transformation placement using privacy, data volume, destination capability, and latency.
 - Recognize that ETL and ELT steps can coexist within one end to end pipeline.
 - Identify the operational impact of raw data retention and replay requirements.
+:::
+
+
+### Separate ingestion defects from transformation defects
+
+An ELT design keeps source data available for transformation in the warehouse, but “load first” does not mean “trust every loaded row.” A customer service team receives daily exports from three regions. The global report shows a sudden increase in unresolved cases. The report could reflect a real service backlog, a changed regional status code, duplicate files, or a transformation that now interprets null status as unresolved. Compare evidence at each boundary instead of editing the final query first.
+
+Start with the source delivery record. Confirm which files arrived, their expected dates, sizes, and batch identifiers. Compare loaded row counts with the delivery manifest. Then inspect a small sample of affected records and the distinct status values. If the manifest count is correct but a new status code appears in one region, the source contract may have changed. If files are repeated under distinct object names, ingestion may have loaded the same business records twice. If raw records look stable but the curated count changed, inspect filters, joins, and incremental boundaries.
+
+Raw data is valuable for reprocessing, yet it also needs stewardship. Define retention, access, and lineage so analysts can tell whether a table is raw, standardized, or curated. Preserve source identifiers and ingestion timestamps where appropriate. Those fields help distinguish a late correction from a duplicate arrival. Avoid exposing sensitive raw columns to broad analyst groups simply because the data is in the warehouse.
+
+Transformation checks should match the stage. A schema check can detect missing or renamed fields. A uniqueness check can detect duplicate business keys. A freshness check can detect an absent daily delivery. A reconciliation check can compare totals with a source manifest. None replaces the others. A successful load can still be incomplete, and a successful transformation can still apply the wrong business meaning.
+
+For an incremental model, document the watermark and late-arrival policy. If a correction can arrive several days late, rebuilding only the latest day may leave an older partition wrong. Reprocess the affected range with a bounded, repeatable method and record which partitions changed. Compare the corrected output to a known control total before consumers refresh. The aim is to preserve traceability from source batch to published dataset, so an incident can be localized without guessing which stage owns it.
+
+:::predict A regional report increases sharply, the delivery manifest count matches the raw table, but one region has a new status value. Which check best separates source meaning change from transformation logic?
+Compare the new status value with the regional source contract and inspect how the transformation maps that value. Matching manifest and raw row counts reduce the likelihood of missing or duplicated delivery, but they do not establish that the new code has the same business meaning as existing statuses. If the source owner confirms a new code, update and test the mapping. If the code is unchanged in the contract but classified differently after a model edit, correct the transformation. Keep the affected rows traceable by source batch and ingestion time.
+:::
 
 ## Summary
 

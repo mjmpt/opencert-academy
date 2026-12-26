@@ -29,8 +29,13 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A health services nonprofit receives a request for two reporting products. Finance needs a controlled monthly view where “active clinic” has one approved definition and access is limited by role. A communications coordinator also needs a quick campaign report assembled from a small prepared spreadsheet and a public web analytics source. The data lead must recommend which Google analytics product fits each job without treating the products as interchangeable names for the same workflow.
+:::
+
+:::predict Finance reports 42 active clinics and a campaign report shows 47. The finance metric has an approved month-end definition, while the campaign spreadsheet refreshed this morning. What should the data lead compare before calling either number wrong?
+Compare the metric predicates and the reporting periods, then check each source refresh timestamp. The numbers answer different definitions and possibly different snapshots until those checks establish otherwise.
+:::
 
 ## What you need to know
 
@@ -78,22 +83,51 @@ A decision process can be recorded in a short requirements note:
 
 For a pilot, select one representative report and test it with ordinary viewer accounts. Compare the metric result with a known source total. Check that the selected product’s sharing behavior matches the requirement. Record whether the report is exploratory or authoritative. This prevents a quick report from being mistaken for a certified organizational KPI.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Choosing by chart style alone.** Compare governance, data access, source needs, and ownership.
 - **Assuming both products provide the same semantic layer.** Use Looker when central modeled definitions are a requirement; define how Looker Studio reports inherit trusted metrics.
 - **Treating “no-cost” as “no controls needed.”** Review source and report sharing settings for every audience.
 - **Assuming Looker copies data into its instance.** The product comparison says data remains in-database; still validate the architecture and source connection used by the organization.
 - **Using an ad hoc report as the authoritative KPI.** Identify the owner and canonical definition for business-critical measures.
 - **Relying on old product terminology or commercial assumptions.** Confirm current names, packaging, and feature details in the vendor documentation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match governed metric definitions and robust access requirements to Looker.
 - Match flexible ad hoc reports, one-off visualizations, and many source connectors to Looker Studio.
 - Explain that Looker supports in-database analytics and has modeling and developer capabilities.
 - Distinguish report presentation from metric governance and source authorization.
 - Select based on audience, data readiness, ownership, and operational needs.
+:::
+
+```oca-lab
+{
+  "id": "gdp011-clinic-report-choice",
+  "type": "branch",
+  "title": "Choose the reporting path for two audiences",
+  "start": "finance",
+  "nodes": {
+    "finance": {
+      "prompt": "Finance needs a controlled month-end active-clinic metric with role-based access and one approved definition. Which product is the better fit?",
+      "choices": [
+        {"label": "Use Looker with a governed modeled definition and scoped permissions", "verdict": "best", "outcome": "The shared metric and access requirement align with a governed semantic layer.", "explain": "Document the active-clinic predicate centrally so finance consumers query the same meaning.", "next": "campaign"},
+        {"label": "Build separate Looker Studio reports and ask each author to copy the formula", "verdict": "avoid", "outcome": "Repeated formulas can drift and make the approved definition difficult to enforce.", "explain": "A shared finance metric needs an owned definition and controlled access surface."}
+      ]
+    },
+    "campaign": {
+      "prompt": "The communications coordinator needs a one-off campaign view from a prepared spreadsheet and public analytics source. What fits the request?",
+      "choices": [
+        {"label": "Require a new enterprise model before the coordinator can visualize the prepared sources", "verdict": "avoid", "outcome": "This adds modeling work without evidence that the one-off report needs shared governed metrics.", "explain": "Keep the source and sharing checks, but match the workflow complexity to the reporting need."},
+        {"label": "Use Looker Studio and label the source period and metric definitions", "verdict": "best", "outcome": "Flexible authoring suits the prepared campaign sources while clear labels prevent false equivalence.", "explain": "Check connector freshness and disclose how campaign visits and conversions are defined."}
+      ]
+    }
+  }
+}
+```
+
+## Case evidence and interpretation
+
+For the nonprofit’s monthly finance view, suppose the approved “active clinic” definition requires a paid invoice and an open operating status on the final calendar day. The communications report instead uses campaign visits from a prepared spreadsheet and a public analytics connector. A disagreement between the two dashboards has at least two plausible causes: different metric definitions, or different refresh times. Resolve the first by tracing each displayed field to its modeled definition or source column and writing the predicate in plain language. Resolve the second with source and extract timestamps. If the finance view uses the approved predicate and a completed month-end snapshot, it is authoritative for the finance question even when the flexible report is newer. If the values differ only because one refresh is incomplete, label the provisional report rather than changing the approved metric.
 
 ## Summary
 

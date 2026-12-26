@@ -31,11 +31,15 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail cooperative sends customer support exports to a central analytics project. Analysts need product and region trends, while a small privacy team may inspect contact details for approved cases. A review finds that object encryption is enabled, but every analyst can query the raw contact columns.
+:::
 
 ## What you need to know
+
+:::predict A dashboard analyst needs product and region totals, while a privacy investigator sometimes needs contact fields; the current table grants every analyst query access and exposes raw contacts. Which two changes best address the stated use cases?
+Create or use an analyst dataset containing only the fields needed for totals, and restrict any necessary contact columns with an appropriate policy-tag access boundary for the investigator group. This reduces routine exposure while preserving a controlled path for approved investigations.
+:::
 
 ### Encryption and privacy solve different problems
 Encryption at rest protects stored bytes. Encryption in transit protects data as it moves between a client and a service. Privacy controls govern which identities can use particular data and for what purpose. A dataset can be encrypted and still expose every row to every project user who has query permission. Treat these as separate layers in the design.
@@ -73,21 +77,21 @@ For transfer, the ingestion client uses the documented HTTPS endpoint. The team 
 | Row-level policy | Which rows a principal can see | Scope regional or tenant records |
 | TLS | Data while moving over a network connection | Protect requests and responses in transit |
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating encryption at rest as privacy.** Restrict identities and fields separately.
 - **Using column controls for row scope.** Apply row-level security when the boundary is which records are visible.
 - **Assuming a view removes source risk.** Test the actual identity and permissions used by downstream tools.
 - **Forgetting schema evolution.** Recheck tags and tests when fields or tables change.
 - **Copying data across locations without review.** Confirm regional compatibility and reapply the intended controls.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Decide whether an analyst needs a field at all before granting access to it.
 - Match policy tags and data masking to field-level access requirements.
 - Use row-level policies when the boundary is which records a user can see.
 - Check the service identity and effective permissions used by a dashboard or query.
 - Include schema changes, copies, and exports in the privacy review.
+:::
 
 ## Summary
 

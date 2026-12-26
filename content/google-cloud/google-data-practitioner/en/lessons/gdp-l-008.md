@@ -32,9 +32,13 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A public transit agency sees a fall in weekday tap-ins on one bus route. A data analyst has a service-change date, fare transactions in BigQuery, and a notebook used for exploratory work. The analyst needs to compare routes and weeks, test whether the drop is isolated, and hand the reasoning to a planner who may need to rerun it. The work must preserve the boundary between an exploratory clue and a confirmed operational explanation.
+:::
+
+:::predict A planner sees a 14 percent fall in one route’s notebook chart. The comparison route also falls 12 percent and both feeds have a 13 percent ingestion gap. What should the analyst verify first, and what does the evidence currently establish?
+Reconcile fare-feed completeness for both routes, then compare valid taps per operated trip on complete service days. The present chart establishes a measured decline in incomplete data, not a service-change effect.
+:::
 
 ## What you need to know
 
@@ -111,22 +115,26 @@ The analyst places the query in a SQL cell, then uses a Python cell to inspect t
 
 For a clean handoff, the analyst runs every cell from top to bottom, confirms the outputs correspond to the current source, and asks a second analyst to reproduce the chart. Save the notebook in the approved workspace and link the service-change ticket. If the agency needs a recurring metric, move the stable query and ownership into its governed reporting process instead of relying on an individual notebook session. The notebook remains useful as supporting analysis and a record of how the question was explored.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating a notebook as a scheduled pipeline.** Move recurring production work to a governed execution process.
 - **Downloading raw records for convenience.** Aggregate in BigQuery and return only fields needed for analysis.
 - **Running cells out of order.** Restart and execute all cells before sharing results.
 - **Ignoring service-day rules.** Use the owner-approved time zone and operating calendar.
 - **Calling a comparison causal.** Account for other changes and describe the observed relationship accurately.
 - **Sharing stale outputs.** Re-run cells and label the data refresh date before handoff.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose a notebook when SQL, code, narrative, and exploratory visualization belong together.
 - Push large filtering and aggregation work into BigQuery where practical.
 - Make grain, date boundaries, and comparison groups explicit.
 - Keep notebook outputs reproducible and handle access through approved controls.
 - Explain why an observed trend alone does not establish cause.
+:::
+
+## Case evidence and interpretation
+
+In the transit review, the first useful evidence is a small table with one row per route and service week: valid weekday taps, operated trips, missing-feed minutes, and the route-change indicator. Suppose the changed route falls 14 percent, a comparison route falls 12 percent, and the fare ingestion monitor shows a 13 percent gap for both routes on the same dates. That pattern weakens the claim that the service change alone explains the fall. A competing explanation is lower demand, but the shared ingestion gap is direct evidence of incomplete measurement. The analyst should reconcile source coverage before interpreting the remaining difference. If complete days still show a route-specific decline after normalizing by operated trips, that residual supports further investigation, not causal certainty.
 
 ## Summary
 

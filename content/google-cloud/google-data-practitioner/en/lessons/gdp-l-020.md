@@ -34,8 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
+:::brief Scenario
 A public health analytics team receives partner extracts in Cloud Storage and device status messages through Pub/Sub. A daily table should update after a complete file arrives, while small status events should trigger a lightweight validation. A single cron query cannot express both paths, and an alert that says only “failed” leaves the on-call analyst guessing which stage needs attention.
+:::
 
 ## What you need to know
 
@@ -86,22 +87,43 @@ When configuring the storage trigger, use the bucket’s location for the trigge
 
 The runbook should include expected schedule or event volume, alert recipient, source ownership, retry approach, and recovery steps. A useful alert gives the resource name, batch identifier, failure stage, and run link. It should not include sensitive row contents. If repeated failures are caused by an invalid source file, pause publication and alert the partner contact rather than retrying the same bad input indefinitely.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Treating an object event as batch completion.** Use a manifest, watermark, or other explicit readiness condition.
 - **Assuming Pub/Sub sends each message exactly once by default.** Handle duplicate delivery safely and acknowledge only after processing.
 - **Using a scheduled query for a multi-service dependency chain.** Choose Workflows or another orchestrator when steps call separate services.
 - **Adding Airflow to a single simple SQL schedule.** Prefer a smaller scheduler unless the dependency graph justifies it.
 - **Ignoring source and trigger locations.** Match Eventarc location requirements to the bucket and test the route.
 - **Retrying without checking output state.** Inspect the stage and deduplication behavior before replaying work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Pub/Sub for decoupled message delivery and Eventarc for event routing.
 - Distinguish Dataform SQL dependencies from general service orchestration.
 - Explain why consumers must accommodate redelivery.
 - Identify useful monitoring points across trigger, workflow, and transformation.
 - Choose an explicit completion signal before processing a multi-object batch.
+:::
+
+
+### Trace an event without assuming completion
+
+Event-driven processing shortens the delay between an arrival and a response, but an event is evidence of one occurrence, not proof that a complete business batch is ready. A file-finalized event can arrive before a partner’s companion files. A Pub/Sub subscriber can process a message and then fail before acknowledging it, causing redelivery. Design each path around an explicit readiness signal and a repeat-safe operation.
+
+A clinic receives one manifest and several data objects for a daily load. The workflow begins when the manifest object is finalized, but the destination table has fewer rows than expected. One explanation is that the manifest was written before all objects were available. Another is that the workflow validated the manifest but the Dataform action failed or was skipped. Correlate the manifest batch identifier with object names and sizes, the Workflows execution steps, and the Dataform invocation and action status. If objects are missing at trigger time, add a readiness check or have the producer publish a completion marker only after upload verification. If inputs are complete but the action failed, investigate that action’s error and retry behavior.
+
+For Pub/Sub, distinguish published, delivered, processed, and acknowledged states. A subscriber should not acknowledge before durable processing. If it writes successfully but the acknowledgment is lost, it may receive the message again. A deduplication key or idempotent upsert can make the repeat safe. Track backlog and repeated delivery as operational signals, while avoiding alarms for harmless retries that do not threaten a service target.
+
+Keep the orchestration service aligned to the dependency shape. Dataform handles dependencies among SQL actions. Workflows can coordinate a few service calls and conditional checks. A large cross-system task graph may justify managed Airflow. Adding a larger orchestrator does not resolve an unclear completion condition. Use narrow event filters, a dedicated identity, and logs that carry the same batch identifier across the trigger, workflow, and transformation.
+
+During recovery, check whether the final partition already changed before replaying. Confirm whether the write replaces or appends, whether the input is immutable, and whether duplicate event handling is safe. Publish a completion notification only after output validation. An alert should name the failed stage and batch, not merely say “pipeline failed.” This lets the on-call analyst distinguish missing input, trigger delivery, orchestration, and transformation problems quickly.
+
+:::predict A partner manifest event starts a workflow, but the destination row count is low. The workflow reached Dataform, where an action failed. What evidence should decide whether the first fix is an arrival-readiness change or a Dataform correction?
+Correlate the manifest batch identifier with the expected object inventory and sizes, then inspect the failed Dataform action and its error. Missing or incomplete objects at workflow start support an arrival-readiness problem. A complete inventory with a specific transformation error supports a Dataform correction. The low row count alone cannot separate these explanations. Verify the destination write state before retrying so a repeat does not append duplicate rows.
+:::
+
+```oca-lab
+{"id":"gdp020-event-recovery","type":"branch","title":"Recover a partner data event","start":"inventory","nodes":{"inventory":{"prompt":"A manifest event started the workflow and the destination row count is low. What evidence comes first?","choices":[{"label":"Compare the manifest batch identifier with expected objects, sizes, and the Dataform action error","verdict":"best","outcome":"This separates incomplete input from a failed transformation using correlated evidence.","explain":"Check both source completeness and the action failure. A manifest event alone does not prove all batch objects were ready, and an action error can independently explain missing output.","next":"retry"},{"label":"Increase event retry attempts before inspecting the batch","verdict":"avoid","outcome":"More deliveries can repeat work without fixing incomplete input or a deterministic action failure.","explain":"Retry policy does not establish readiness or correct a transformation. Correlate the batch and execution evidence first."}]},"retry":{"prompt":"The object inventory is complete and the action failed before writing the target partition. What is the safe recovery step?","choices":[{"label":"Send the completion notification because the trigger ran","verdict":"avoid","outcome":"The destination has not been validated, so the notification would claim success without evidence.","explain":"A trigger and workflow start are not publication success. Confirm the corrected action and target output first."},{"label":"Correct the action cause, check destination write behavior, rerun the batch, and validate the partition before notifying","verdict":"best","outcome":"Recovery addresses the failure and checks for safe, complete publication.","explain":"Inspect whether the action replaces or appends, then use a repeat-safe recovery and verify the batch partition before sending completion."}]}}}
+```
 
 ## Summary
 

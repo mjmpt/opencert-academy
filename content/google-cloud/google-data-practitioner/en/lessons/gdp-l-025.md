@@ -34,11 +34,15 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor runs a Cloud SQL inventory database and a reporting workload on Compute Engine. During a change review, the team discovers that a successful daily backup job has never been restored into a clean project. The service owner asks for defensible recovery points, a tested restore process, and protection from accidental deletion.
+:::
 
 ## What you need to know
+
+:::predict A daily backup job reports success for the inventory database, but the change record contains no restore timestamp, integrity check, or application sign-in result; what evidence is missing before the owner can claim the recovery target is met?
+A representative restore test must record elapsed recovery time and validate database contents and application behavior against the owner's RPO and RTO. A successful backup status demonstrates job completion, not usable recovery within the required window.
+:::
 
 ### Replication, backup, and recovery solve different failures
 A copy of data in another location can improve availability during infrastructure disruption, but it may reproduce an unwanted change or deletion. A backup preserves a point in time for recovery from logical corruption, operator error, or malicious modification. A recovery design should identify the failure being addressed, recovery point objective (RPO), and recovery time objective (RTO). RPO is the maximum acceptable data loss measured in time. RTO is the maximum acceptable time to restore service. The business owner sets these targets; the platform design must show how it meets them.
@@ -85,24 +89,49 @@ The operational dashboard should show whether the expected backups exist, whethe
 
 Combine mechanisms according to failure mode. The service owner should approve the target and the evidence expected from each test.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - Treating a green backup job as proof of recovery confuses capture with restore. Recover a representative point and validate the application.
 - Replicating corrupted data can carry the bad state to another location. Keep independent backup points and choose a clean recovery point.
 - Setting RPO and RTO from technical defaults ignores business impact. Have the service owner state and approve targets.
 - Selecting a backup location without checking source compatibility can block configuration. Verify supported locations for the workload.
 - Restoring into the compromised project can reintroduce administrative risk. Use an isolated or alternate project when the incident requires it.
 - Protecting only existing workloads misses new resources. Monitor plan assignment and coverage continuously.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish backup recovery from geographic redundancy and replication.
 - Relate RPO to acceptable data loss and RTO to service restoration time.
 - Select centralized backup plans and vaults when managed protection and retention are needed.
 - Match consistency and restore options to supported workload behavior.
 - Recognize that backup success requires restore testing and application validation.
+:::
 
 ## Summary
+
+```oca-lab
+{
+  "id": "gdp025-restore-readiness-branch",
+  "type": "branch",
+  "title": "Review a recovery claim",
+  "start": "job",
+  "nodes": {
+    "job": {
+      "prompt": "A database backup completed successfully last night. The owner asks whether the service meets its recovery objectives, but no restore test is recorded. What should the change reviewer request?",
+      "choices": [
+        {"label": "Accept the backup status as proof that the database can be restored in time", "verdict": "avoid", "outcome": "The claim is unsupported because job completion does not measure recovery.", "explain": "The status shows that the backup job completed. It says nothing about restore permissions, application dependencies, data integrity, or elapsed recovery time."},
+        {"label": "Schedule an isolated restore and validate both the data and the service against the owner's objectives", "verdict": "best", "outcome": "The review will have evidence of a usable recovery path.", "explain": "A restore exercise tests the path that the business depends on and provides measured timing. Include the application owner and document the selected recovery point.", "next": "protection"}
+      ]
+    },
+    "protection": {
+      "prompt": "The isolated restore succeeds, but the team finds backup administrators can shorten retention. What control should the owner examine next?",
+      "choices": [
+        {"label": "Review backup vault retention and immutability settings against the approved retention policy", "verdict": "best", "outcome": "The team can assess whether recovery points have the intended protection from early change or deletion.", "explain": "A usable restore proves recoverability for the tested point. It does not show that the required retention protections are enforced, so inspect the configured vault controls and administrative access."},
+        {"label": "Increase the backup frequency and assume that more copies prevent early deletion", "verdict": "avoid", "outcome": "Frequency does not resolve the retention-control gap.", "explain": "More frequent points may improve the available recovery window, but they do not establish protection against changing or removing retained points. Review the configured retention and immutability controls."}
+      ]
+    }
+  }
+}
+```
 
 - Define RPO and RTO with service owners before selecting a protection design.
 - A backup is a recovery point; replication primarily provides location redundancy and availability.

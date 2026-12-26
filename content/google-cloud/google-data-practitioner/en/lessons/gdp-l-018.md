@@ -37,9 +37,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A medical equipment distributor receives a daily device shipment file and a weekly product catalog from separate vendors. The sales director needs a dashboard of units shipped by product family, and the data steward needs a reliable way to spot missing product identifiers before the dashboard refresh. The analytics lead must turn the request into a small, testable pipeline design.
+:::
 
 ## What you need to know
 
@@ -92,20 +92,41 @@ Dataform is appropriate for this SQL centered workflow because the destination i
 
 The production handoff specifies who owns source delivery, who receives a failed check, how far back a correction can be replayed, and what dashboard freshness is promised. The team also records the exact source batch used for each published date, so a later catalog correction can be compared with the earlier result. A rerun should replace or reconcile the affected partition according to the agreed rule, rather than blindly adding the same shipment rows again. This simple decision prevents a recovery from doubling reported units. The operator can distinguish a missing input file from a failed transformation and from a quality threshold breach. That is more useful than one generic “pipeline failed” status. The small design also leaves room to add volume or latency needs later without mixing every responsibility into one SQL statement.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Starting with a product instead of the output grain.** Define what one output row represents before designing joins or aggregation.
 - **Assuming successful execution proves correctness.** Validate row counts, join rates, duplicates, and reconciliation totals.
 - **Ignoring join cardinality.** Test uniqueness and effective date rules because duplicate matches can inflate measures.
 - **Mixing schedule and transformation logic.** Document the execution trigger separately from the SQL or code that changes records.
 - **Publishing raw records to dashboard users.** Expose a curated output with fields and access suited to its audience.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Convert a business request into source, transform, quality, and output stages.
 - Select SQL workflow management for dependent transformations in BigQuery.
 - Select Beam on Dataflow when batch or streaming code based processing is required.
 - Recognize validation and dependency handling as part of a simple pipeline design.
+:::
+
+
+### Use tests as publication controls
+
+A transformation test is most useful when it protects a specific consumer expectation. A marketing audience table may require one row per customer and a non-null consent state. A broad test that merely checks whether a query ran does not protect those conditions. Write down the grain of each table, the key that represents that grain, and which invalid states should block publication.
+
+Suppose a campaign audience doubles after a Dataform change. One explanation is that more customers became eligible. Another is that a new join to contact preferences has multiple records per customer. Compare distinct customer identifiers before and after the join, inspect the number of preference rows per key, and examine the eligibility rule against a controlled sample. If the count expands only after the join, investigate whether the model needs a current-record filter or an explicit aggregation. Do not fix the symptom by arbitrarily selecting a row unless the business rule defines which record is current.
+
+Assertions can make important assumptions executable. A uniqueness assertion on the final customer key can catch fan-out. A non-null assertion can catch missing identifiers. A relationship check can reveal orphan references when the model expects a matching dimension. Tests should be narrow enough that failures identify a useful condition. A failing test should stop or flag publication according to the agreed workflow, and the alert should identify the action and affected partition.
+
+Documentation and dependencies are operational aids. A description should explain what a model represents, its grain, and its intended use. A dependency graph helps a reviewer see which models may be affected by a source change. Before a production change, run the relevant workflow in a controlled environment and inspect both successful outputs and assertion results. After deployment, verify the target partition and a consumer-facing measure. A passing test suite cannot confirm every business interpretation, so pair automated checks with a review of representative records and owner sign-off for changed definitions.
+
+A safe rollback restores a known transformation and reruns the affected outputs using a defined write strategy. Preserve the failed invocation and test evidence for diagnosis. If the change altered source assumptions, simply reverting SQL may not restore a clean state because data already written could remain. Identify which partitions or tables need rebuilding, and validate them before downstream refresh.
+
+:::predict A campaign audience doubles immediately after a model adds a preferences join. Which evidence most directly tests whether the join caused fan-out?
+Compare distinct customer keys and preference rows per key before and after the join, then inspect the join condition. If one customer matches multiple preference records and the audience expands at that boundary, the join introduced fan-out. Confirm whether the business rule specifies a current preference or an aggregation before changing the model. A larger eligible population remains a competing explanation, but it does not explain an expansion that first appears at the join boundary.
+:::
+
+```oca-lab
+{"id":"gdp018-audience-tests","type":"branch","title":"Protect a campaign audience model","start":"count","nodes":{"count":{"prompt":"The campaign audience doubled after a preferences join. What should the analyst compare first?","choices":[{"label":"Compare distinct customer keys and preference rows per key before and after the join","verdict":"best","outcome":"The comparison locates whether the join multiplied customer rows.","explain":"Inspect the join boundary and per-key match counts. A multiple-match pattern supports fan-out, while stable counts would keep changed eligibility rules in consideration.","next":"rule"},{"label":"Raise the campaign delivery limit to fit the larger count","verdict":"avoid","outcome":"A larger delivery limit accepts the symptom without validating audience grain.","explain":"The intended table grain is one row per customer. Increasing delivery capacity can send duplicate or ineligible contacts."}]},"rule":{"prompt":"Multiple preference records match some customers. What determines the safe model fix?","choices":[{"label":"Select the newest record by timestamp in every case without checking semantics","verdict":"avoid","outcome":"A timestamp rule may choose a record that is not authoritative or effective.","explain":"A technical ordering is not automatically a valid business definition. Confirm how current preference is represented and handle ties or effective dates."},{"label":"Confirm the preference business rule, then encode its current-record or aggregation logic and test uniqueness","verdict":"best","outcome":"The fix follows the source meaning and restores one row per customer.","explain":"Use an owner-confirmed rule for current preferences, encode it explicitly, and retain a uniqueness assertion to catch future fan-out."}]}}}
+```
 
 ## Summary
 

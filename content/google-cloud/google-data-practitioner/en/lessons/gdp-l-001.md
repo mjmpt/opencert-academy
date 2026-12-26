@@ -31,9 +31,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional food distributor must combine nightly supplier files with sales data while preserving a reviewable raw record. Decide where transformations should occur, how to validate the result, and how to recover a bad batch.
+:::
 
 ## What you need to know
 
@@ -96,21 +96,39 @@ Run checks after transformation. Compare input and output counts, count rejected
 
 If a supplier changes the date format, the parse check should expose the problem rather than silently produce null dates. Stop or quarantine the affected batch, contact the owner, and retain the original file. Correct the parsing rule only after confirming the source contract. Reprocess the retained input into a new staging result, rerun the checks, and compare the results before publishing. This controlled sequence is safer than editing already-curated rows by hand.
 
-## Common pitfalls
+## Resolve a transformation ticket with evidence
 
+A finance operations ticket says that monthly invoice totals differ between a source export and a dashboard. The analyst should not begin by choosing a transformation service. First establish which file, period, currency, and business definition the two totals represent. A source export can include draft invoices while the dashboard counts only finalized records. A one day difference can also come from a timestamp converted across time zones. Those explanations are plausible until record-level evidence separates them.
+
+The analyst records a reproducible sample: the source object name, export timestamp, row count, distinct invoice count, sum by status, and a few approved invoice identifiers. They compare these with the dashboard query or documented metric definition. If total rows differ but distinct finalized invoice IDs match, duplicate export rows may explain the discrepancy. If counts match but sums differ, inspect decimal precision, currency conversion, null amount handling, and whether credits are represented as negative values. Each check tests a different hypothesis. A generic “clean the data” step could erase the evidence needed to identify the actual defect.
+
+Suppose the source contains 18,420 rows and 18,102 unique invoice IDs. The dashboard reports 18,102 finalized invoices. The first competing explanation is that the dashboard dropped 318 valid invoices. A status breakdown shows exactly 318 rows marked draft, and there are no repeated finalized IDs. That evidence resolves the apparent count gap: the systems use different populations. The analyst confirms with the finance owner that draft invoices are excluded, then documents the filter. If a separate repeated finalized ID appears, that is a different issue and should be traced to the source export contract before deduplication.
+
+The same discipline applies to transformations. A derived field should have a named definition, expected type, null policy, and a check that can fail visibly. For a normalized customer key, preserve the original value alongside the normalized value during review. Compare blanks, leading zeros, case changes, and whitespace separately. A value that looks redundant can be meaningful to a system that treats identifiers as strings. Never convert an identifier to a number solely because it contains digits.
+
+A small validation table can show input count, output count, rejected count, and rejection reason. If counts change, the owner can tell whether the transformation filtered an agreed population or lost records unexpectedly. Keep an example of a rejected row with sensitive fields removed. Re-run the same check after a schema change. This makes the transformation understandable to the next analyst and creates a practical boundary between ingestion, validation, and business calculation.
+
+Service choice follows the proven need. A simple scheduled file copy may need transfer orchestration only. A multi-stage transformation with validation and routing may need a processing pipeline. Do not select a service because it is familiar or because a ticket mentions a large file. Record volume, schedule, source interface, transformation complexity, and retry expectations, then compare those facts with documented service capabilities. A test on a representative, approved sample is stronger evidence than a broad claim that one product is always faster.
+
+:::predict The dashboard has 18,102 finalized invoices. The export has 18,420 rows, including exactly 318 draft rows and no duplicate finalized invoice IDs. What should the analyst conclude and document?
+The totals describe different populations. Confirm with the finance owner that drafts are excluded, then document the finalized status filter and retain the draft count as reconciliation evidence. Do not remove arbitrary rows or label the dashboard incomplete.
+:::
+
+:::warning Common pitfalls
 - **Choosing ELT because the warehouse is available.** Confirm that raw data can be retained safely and that warehouse SQL handles the transformation needs.
 - **Choosing ETL for every cleanup.** Simple SQL-friendly shaping may be easier to review and replay after loading.
 - **Dropping malformed rows without a record.** Capture counts and reasons so source defects remain visible.
 - **Treating null as zero.** Preserve the distinction unless the domain owner defines a justified replacement.
 - **Deduplicating without a business key.** Define both the identity columns and which record wins.
 - **Publishing after a successful job only.** Check business quality and row-level outcomes as well as job status.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish the order and location of transformations in ETL and ELT.
 - Select Dataflow for batch or streaming pipeline transformations and BigQuery for SQL-centered ELT.
 - Recognize that BigQuery Data Transfer Service automates supported inbound transfers rather than arbitrary transformations.
 - Identify quality dimensions and choose a cleaning action that preserves meaning.
+:::
 
 ## Summary
 
