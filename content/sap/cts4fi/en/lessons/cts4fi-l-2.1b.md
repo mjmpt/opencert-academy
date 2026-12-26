@@ -52,11 +52,6 @@ Negative postings permitted allows line items entered as negative values, a tech
 
 Control flags follow processing channel design, not habit.
 
-### Resolve competing explanations from the record
-
-The blank reverse document type explains why reversal reused the original type. Net document handling affects discount timing and does not select the reversal type. Verify the displayed reversal header, then review the type control and test the proposed correction type in a nonproduction case. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
-
-
 :::predict A vendor invoice was reversed with the original document type and the correction report counts it as ordinary invoice volume. The reversal document is visible, the original type has a blank reverse-type field, and net document is not selected. Which control explains the reporting result?
 
 The blank reverse document type explains why reversal reused the original type. Net document handling affects discount timing and does not select the reversal type. Verify the displayed reversal header, then review the type control and test the proposed correction type in a nonproduction case.
@@ -87,6 +82,11 @@ Reverse type assignment appears in type properties and drives proposal behaviour
 | Cust/vend check | One party per document | Payee integrity matters |
 | Negative postings | Negative line entry allowed | Interface posting patterns |
 
+### Worked example: exercise reversal controls with separate cases
+
+The AP team needs a distinct document type for reversing a travel supplier invoice, while its discount policy recognizes cash discounts at payment. In a sandbox, the consultant posts a small vendor invoice with the intended type and checks the reverse-type field before using the reversal transaction. The reversal is performed once, and both headers are displayed to confirm the proposed type and reference link. The original remains available as part of the document chain. The consultant records the reversal type and posting dates instead of inferring correct behavior from a changed vendor balance alone.
+
+A different test checks net handling. The invoice is expected to remain gross at posting, so the consultant confirms the net document indicator is not selected and verifies the payment terms retain the discount window. A mixed-party test attempts to place a customer and vendor on one document while the customer/vendor check is active; the system rejects the second party. Finally, negative posting permission is reviewed against the interface requirement because a manual user's needs may differ from an integration channel. Each flag is evaluated with its own test and expected evidence. A successful reversal does not prove discount behavior or mixed-party restrictions. This separation makes the control review useful to AP operations and prevents a collection of document-type settings from being treated as one undifferentiated switch.
 :::warning Common pitfalls
 - **Default reversal types everywhere.** Corrections hide inside business volume. Assign dedicated types.
 - **Net handling copied blindly.** Discount timing changes balances. Match policy per type.

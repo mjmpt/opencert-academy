@@ -52,11 +52,6 @@ Line item field status, governed by posting key and account type, decides which 
 
 Field status decides what posters see. Review real entry screens.
 
-### Resolve competing explanations from the record
-
-The document type account-type restriction is the leading explanation. A valid asset posting key does not override the header type control. Confirm the rejection message and type configuration, then decide whether the business process needs a different type rather than broadening ZI without approval. Keep the evidence attached to the configuration or posting record, including the company code, relevant date, document identity when one exists, and the display used. A successful save message proves only that the interface accepted an action. It does not prove that the correct company code, account type, period, or control was used. Reproduce the result with a read-only display and compare the smallest set of facts that can separate the plausible causes. If a correction is necessary, make it through the approved configuration or accounting process and preserve the original document trail.
-
-
 :::predict An invoice display shows header type ZI, three G/L lines, and one vendor line. A new line is rejected when an asset account is entered. The document type allows vendor and G/L accounts, and the posting key is valid for an asset account. What does the evidence indicate?
 
 The document type account-type restriction is the leading explanation. A valid asset posting key does not override the header type control. Confirm the rejection message and type configuration, then decide whether the business process needs a different type rather than broadening ZI without approval.
@@ -87,6 +82,11 @@ Document display proves the identity triple of number, company code, and fiscal 
 | Posting key | Account type and fields | Validation at entry |
 | Splitting classification | Ledger distribution | Parallel reporting split |
 
+### Worked example: verify document splitting and entry fields
+
+Travel posting type ZT is expected to report expenses by profit center. The consultant creates a sandbox document with two expense lines assigned to different profit centers, then inspects the document header and line items. The header records the document identity and posting date; each line carries its own account, amount, and posting key. The splitting classification for ZT is checked against the approved transaction type and variant before the resulting accounting documents are compared. A test document that balances does not by itself prove the intended parallel reporting split occurred.
+
+The travel team also reports that a reference field is missing from its entry screen. The consultant checks field status for the posting key and G/L account, then checks the entry variant used by the team. If the field is suppressed by account or key configuration, changing only the screen variant cannot make it available. If it is optional at the field-status layer but absent from the team's variant, update the variant through review. A new test confirms the reference can be entered and appears in the displayed line item. The ticket captures the type, accounts, profit centers, variant, and resulting documents. This example treats accounting classification and poster experience as connected design issues but uses separate evidence for each, preventing a screen adjustment from hiding a document control problem.
 :::warning Common pitfalls
 - **Treating documents as journal rows.** Headers carry document facts. Read both levels.
 - **Keys mismatched to account types.** Validation chaos follows. Align keys with accounts.
