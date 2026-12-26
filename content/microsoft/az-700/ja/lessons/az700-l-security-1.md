@@ -1,14 +1,71 @@
 ---
 id: az700-l-security-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
 lang: ja
 title: Azure ネットワーク セキュリティ制御の適用とトラブルシューティング
 summary: NSG と ASG でワークロードのトラフィックをフィルターし、IP フロー検証で判定を診断し、Bastion と VNet Manager のセキュリティ機能を適切に選択します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+  title: Azure network security groups overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - A network security group contains security rules
+  - lower numbers have higher priority
+  - Rules are processed in priority order
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups
+  title: Application security groups (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - network interfaces assigned to an application security group
+  - group virtual machines and define network security policies based on those groups
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-traffic-filtering-problem
+  title: Diagnose a virtual machine network traffic filtering problem (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Using the IP flow verify results, you determine the security rule
+  - effective security rules for a network interface to determine
+- url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  title: What is Azure Bastion? (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - supports all VMs in the virtual network using private IP addresses
+  - your virtual machines don't need a public IP address
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-manage
+  title: Manage Virtual Network Flow Logs (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Create a flow log for your virtual network, subnet, or network interface
+  - This flow log is saved in an Azure storage account
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview
+  title: Virtual Network Flow Logs overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - log information about IP traffic flowing through a virtual network
+  - Virtual network flow logs are a feature of Azure Network Watcher
+- url: https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins
+  title: Security admin rules in Azure Virtual Network Manager (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - security admin rules have a higher priority than NSGs
+  - are evaluated before NSG rules
+  - traffic evaluation terminates after the security admin rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア企業は、複数の Azure 仮想ネットワークに 3 層のアプリケーションを展開しています。新しいデプロイでは、Web 仮想マシンと API 仮想マシンが異なるサブネットに配置され、ネットワーク セキュリティ グループの変更後に API の正常性チェックが失敗しました。また、セキュリティ チームは、管理者がパブリックな管理ポートを開放せずに Linux マシンと Windows マシンへ接続できるようにしたいと考えています。ブロックしているルールを特定し、トラフィック ポリシーを修正して、ローカルおよび中央で適用される制御を説明する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -77,8 +134,11 @@ NSG 規則では ASG を使って層間の関係を表現できます。たと�
 
 この順序に従うと、実際の接続に沿って診断できます。また、無関係なトラフィック向けの規則を追加したり、ネットワークの許可判定をアプリケーションの正常性と混同したりすることを避けられます。
 
-## よくある落とし穴
+:::predict IP flow verify では API フローが NSG に許可されていますが、パケットはサービスに届きません。VNet は一元管理されたセキュリティ規則を持つネットワーク グループに属しています。NSG を編集する前に、エンジニアは何を調べるべきですか。
+該当する VNet Manager のセキュリティ管理者規則の範囲と動作を確認し、API インターフェイスの有効なセキュリティ規則を意図したフローと比較します。一元管理された拒否規則は NSG より先に評価されるため、ローカルの許可規則では上書きできません。セキュリティ評価でフローが許可されている場合は、経路、ホスト ファイアウォール、リスナー、アプリケーションの順に確認します。広範な NSG 規則を追加せず、正確なタプルと結果を保存します。
+:::
 
+:::warning よくある落とし穴
 - **優先度の順序を逆に読む。** 数値が小さい NSG 優先度ほど先に評価されます。新しい規則を挿入する前に、有効な規則の順序を確認してください。
 - **1 つの NSG しか見ない。** サブネットと NIC の関連付けは両方ともフローに影響することがあります。対象インターフェイスの有効な規則を確認してください。
 - **ASG を単独のファイアウォールとして扱う。** ASG は規則用のアプリケーション グループ参照を提供するだけです。ASG を使用する NSG 規則を作成または更新してください。
@@ -86,15 +146,16 @@ NSG 規則では ASG を使って層間の関係を表現できます。たと�
 - **利便性のために SSH や RDP をインターネットに公開する。** Bastion または承認済みのプライベート管理経路を優先し、必要なフローだけを残してください。
 - **NSG の許可規則で中央ポリシーを上書きしようとする。** VNet Manager のセキュリティ管理規則は NSG より先に評価されます。その適用範囲とアクションを確認してください。
 - **廃止予定の NSG フロー ログを前提に新しいテレメトリを設計する。** 2027 年 9 月 30 日の廃止予定を確認し、新しい設計では VNet フロー ログを評価してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 方向、アドレス、プロトコル、ポート、優先度から、フローに一致する NSG 規則を判断する。
 - ASG を使い、すべての VM アドレスを固定で記述せずにワークロード間の関係を表現する。
 - IP フロー検証と有効なセキュリティ規則を解釈し、アプリケーションの正常性テストとして扱わない。
 - VM の管理アクセスを直接パブリックに公開せずに提供する手段として Bastion を選択する。
 - VNet Manager のセキュリティ管理規則は NSG 規則より先に評価されることを認識する。
 - 監視機能を選択する際に、NSG フロー ログの廃止予定を考慮する。
+:::
 
 ## 要約
 

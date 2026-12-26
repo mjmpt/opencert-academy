@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: ja
 title: Traffic Manager と Gateway Load Balancer を異なる配信経路に使用する
 summary: グローバル アプリケーションには DNS エンドポイント選択を選び、インライン検査には透過的なアプライアンス チェーンを選択し、正常性とフェールオーバーの動作を計画します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Each Traffic Manager profile applies one routing method
+  - determines which endpoint to return in the DNS response
+  - Priority routing when you want to use
+  - Weighted traffic-routing method allows you to distribute traffic evenly
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+  title: Gateway Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - designed for high performance and high availability scenarios
+  - high availability scenarios with third-party Network Virtual Appliances
+  - provides the bump-in-the-wire technology you need to
+  - maintains flow stickiness to a specific instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業は、2 つのリージョン Web プラットフォームを運用しており、データセンターから Azure への制御された移行を希望しています。別途、セキュリティ チームは、アプリケーションのルートを変更せずに、ベンダーのファイアウォール アプライアンスを通じてパブリック アプリケーションへのトラフィックを検査する必要があります。これらの要望は負荷分散のように聞こえますが、必要なのは異なる 2 つのメカニズムです。DNS 応答の選択と透過的なネットワーク アプライアンスのチェーンです。
+:::
 
 ## 知っておくべきこと
 
@@ -50,22 +79,71 @@ Gateway Load Balancer は、リージョンまたはクロスリージョンの 
 
 運用の引き継ぎでは、各正常性シグナルの所有者を明確にします。アプリケーション所有者は準備状態エンドポイントを管理します。ネットワーク チームは DNS プロファイルの構成とエンドポイント監視を管理します。セキュリティ チームは、アプライアンスの容量、シグネチャの更新、ベンダー製品におけるフェールオープンまたはフェールクローズのポリシー判断を管理します。こうした責任分担により、DNS 正常性チェックをインライン ファイアウォールの正常性を証明するものと誤認することを防げます。
 
-## よくある落とし穴
+:::predict 重み付けされた Traffic Manager プロファイルで、新しい Azure エンドポイントに DNS 応答の少量を振り向ける設定になっています。それでも、あるテスト用オフィスでは旧データセンターに接続し続けています。エンドポイントは正常です。運用担当者は重みを変更する前に何を確認すべきですか。
+複数の再帰リゾルバーが返す DNS 応答、およびオフィスのクライアントで観測される TTL とキャッシュ状態を確認します。Traffic Manager は DNS でエンドポイント情報を返します。個々の要求をプロキシしたり、既存のセッションを再分散したりはしません。多くのクライアントに応答する 一つのリゾルバーが以前の応答を保持することがあるため、エンドポイントが正常で重みが設定済みでも、各要求や各オフィスにすぐ想定の割合で振り分けられるとは限りません。プロファイルの方式、エンドポイントの状態、監視の構成が正しいことを確認してから、新しい DNS 応答と実際のクライアント接続を比較します。リージョンのメンテナンスでは、変更期間中のキャッシュ済み応答と既存接続を考慮します。食い違いが DNS キャッシュ、リゾルバーの場所、エンドポイント選択のどれに起因するかをチームが把握してから、重みを変更します。
+:::
+```oca-lab
+{
+  "id": "az700-delivery1b-dns-routing-v1",
+  "type": "branch",
+  "title": "DNS によるトラフィック選択を確認する",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "重み付けされた Traffic Manager プロファイルは正常ですが、複数のオフィスのクライアントが旧エンドポイントに接続し続けています。運用担当者はまず何を比較すべきですか。",
+      "choices": [
+        {
+          "label": "オフィスのリゾルバー間で DNS 応答と TTL の動作を比較する。",
+          "verdict": "best",
+          "outcome": "チームは、キャッシュ済みの応答やリゾルバー間のばらつきを特定できます。",
+          "explain": "Traffic Manager は DNS 応答を返し、観測される分散はリゾルバーのキャッシュに左右されます。",
+          "next": "failover"
+        },
+        {
+          "label": "各要求を Azure に強制するため、バックエンドの Load Balancer ルールを変更する。",
+          "verdict": "avoid",
+          "outcome": "DNS の選択に対処せず、パケット経路の設定を変更しています。",
+          "explain": "Traffic Manager は、その後の接続をプロキシしません。"
+        }
+      ]
+    },
+    "failover": {
+      "prompt": "プライマリ エンドポイントが劣化状態と報告されました。フェールオーバーにかかる時間について、変更の責任者はユーザーに何と説明すべきですか。",
+      "choices": [
+        {
+          "label": "新しい DNS 応答では正常な代替先が優先されますが、キャッシュ済みの応答や既存セッションは継続する場合があります。",
+          "verdict": "best",
+          "outcome": "メンテナンス計画では、リゾルバーのキャッシュとアクティブな接続を考慮できます。",
+          "explain": "DNS による選択が影響するのは、その後の名前解決と接続です。確立済みのセッションには影響しません。"
+        },
+        {
+          "label": "アクティブな TCP セッションはすべて、直ちにバックアップへ移行する。",
+          "verdict": "avoid",
+          "outcome": "DNS では行われないパケットの移行を計画で約束しています。",
+          "explain": "Traffic Manager はパケット経路上にはありません。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - Traffic Manager をリバース プロキシとして扱う。DNS 応答を返し、クライアントはエンドポイントに直接接続します。
 - 重み付けルーティングで各要求を制御できると期待する。DNS キャッシュと持続的なセッションが、観測される配分に影響します。
 - HTTPS 監視を証明書検証として使用する。Microsoft の説明では、プローブは証明書の有効性ではなく存在を確認します。
 - DNS フェールオーバーでアクティブな接続が移動すると想定する。影響するのは、その後の DNS クエリと接続に対するエンドポイント選択です。
 - 透過的な NVA の挿入ではなく、一般的なリージョン分散に Gateway Load Balancer を選ぶ。
 - ステートフル アプライアンスを一方向だけ迂回するルーティングを構成する。本番環境でチェーンする前に、対称フロー処理とアプライアンスの正常性を検証してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - DNS ベースのエンドポイント選択を、パケット プロキシとレイヤー 4 分散から区別する。
 - 要件に合わせて、優先度、重み付け、パフォーマンス、地理的、複数値、サブネットの各ルーティングを選択する。
 - フェールオーバーを説明する際に、エンドポイント監視と DNS キャッシュを考慮する。
 - Gateway Load Balancer がサードパーティ製 NVA 用の透過的な挿入サービスであることを特定する。
 - Gateway Load Balancer の設計において、アプライアンスの対称性と VXLAN トンネルに関する考慮事項を認識する。
+:::
 
 ## まとめ
 

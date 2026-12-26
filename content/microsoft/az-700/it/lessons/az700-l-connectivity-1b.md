@@ -1,15 +1,49 @@
 ---
 id: az700-l-connectivity-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: it
 title: Risoluzione dei problemi relativi a route e criteri VPN da sito a sito
-summary: Isola i problemi di negoziazione del tunnel da sito a sito, criteri IPsec,
-  routing, percorso di ritorno e progettazione di Azure Extended Network.
+summary: Isola i problemi di negoziazione del tunnel da sito a sito, criteri IPsec, routing, percorso di ritorno e progettazione di Azure Extended
+  Network.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an IPsec/Internet Key Exchange (IKE) policy
+  - Diagnose and resolve virtual network gateway connectivity issues
+  - Implement Azure Extended Network Design, implement, and manage
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: VPN Gateway configuration settings (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - The gateway VMs contain routing tables and run specific gateway services
+  - Route-based VPN gateways are built on a different platform
+  - The gateway type determines how the virtual network gateway is used
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Extend your on-premises subnets into Azure using extended network for Azure (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - stretch an on-premises subnet into Azure
+  - keep their original on-premises private IP addresses
+  - a bidirectional VXLAN tunnel between two Windows Server 2019 VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un produttore ha un tunnel VPN di Azure stabile, ma gli utenti segnalano che una subnet non riesce a raggiungere una nuova applicazione nel datacenter. Una cattura di pacchetti mostra il traffico che entra nel tunnel senza ricevere risposta. Il team di rete sta inoltre pianificando la sostituzione di un firewall e deve mantenere il servizio durante la modifica. Sei responsabile dell’isolamento del guasto per livello, della verifica dei criteri IPsec e della definizione di un piano di failover misurabile.
+:::
 
 ## Cosa devi sapere
 
@@ -50,14 +84,14 @@ In un secondo problema intermittente, entrambi i peer mostrano ripetuti errori d
 Durante una finestra di manutenzione, puoi conservare un record pratico dei test come testo strutturato:
 
 ```text
-Test: warehouse-to-inventory
-Source: 10.51.12.25
-Destination: 10.20.44.18:443
-Azure effective route: Virtual network gateway
-Customer route to 10.51.0.0/16: VPN interface
-IKE/IPsec state: established
-Application result: TCP handshake succeeds
-Return path: symmetric through VPN
+Test: magazzino-inventario
+Origine: 10.51.12.25
+Destinazione: 10.20.44.18:443
+Route effettiva di Azure: gateway della rete virtuale
+Route del cliente verso 10.51.0.0/16: interfaccia VPN
+Stato IKE/IPsec: stabilito
+Risultato dell’applicazione: handshake TCP riuscito
+Percorso di ritorno: simmetrico tramite VPN
 ```
 
 Questo record trasforma “la VPN è attiva” in un’affermazione verificabile. Se il servizio si interrompe in seguito, confronta la route effettiva, lo stato del peer e i contatori dei pacchetti con questa baseline. Evita di includere segreti o payload completi dei pacchetti nel ticket. Limita la cattura di pacchetti ai metadati richiesti e proteggila secondo le regole di gestione dei dati dell’organizzazione.
@@ -74,22 +108,71 @@ Per sostituire un firewall, configura il nuovo dispositivo in parallelo quando l
 | Una porta applicativa non funziona | NSG, firewall e regole host | Criteri di sicurezza o listener del servizio |
 | Il traffico si interrompe durante il failover | Stato di entrambi i tunnel e convergenza delle route | Configurazione della ridondanza o edge remoto |
 
-## Errori comuni
+:::predict Il tunnel è attivo e il traffico vi entra, ma una nuova subnet del datacenter non riceve risposta; è inoltre previsto un cambio del firewall. Che cosa deve controllare e dimostrare l'ingegnere?
+Controllare i prefissi annunciati e appresi, le route effettive e il percorso di ritorno della nuova subnet, quindi confermare la corrispondenza delle impostazioni IKE/IPsec e dei criteri del firewall. Registrare la raggiungibilità di base e testare entrambi i percorsi del tunnel durante la sostituzione, così da misurare il failover invece di presumerlo.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-1b-route-failover",
+  "type": "branch",
+  "title": "Tracciare la subnet del datacenter non raggiungibile e provare la manutenzione del firewall",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "Il VPN è stabilito e i pacchetti vi entrano, ma la nuova subnet del datacenter non risponde. Che cosa deve verificare per primo l'ingegnere?",
+      "choices": [
+        {
+          "label": "Confrontare il nuovo prefisso con le route apprese in Azure e con l'annuncio di ritorno del datacenter, quindi esaminare le route effettive.",
+          "verdict": "best",
+          "outcome": "L'analisi verifica che esista una route valida in entrambe le direzioni per questa specifica subnet.",
+          "explain": "Un tunnel attivo dimostra la connettività del piano di controllo, ma non che ogni nuovo prefisso sia annunciato o disponga di un percorso di ritorno. Controllare le prove di routing su entrambi i lati.",
+          "next": "maintenance"
+        },
+        {
+          "label": "Ricostruire subito il gateway VPN perché il tunnel è già stabilito.",
+          "verdict": "avoid",
+          "outcome": "Una modifica generale al gateway rischia di interrompere un tunnel funzionante senza identificare il percorso mancante verso la subnet.",
+          "explain": "Il sintomo riguarda un solo prefisso mentre il tunnel è attivo. Tracciare gli annunci e le route effettive prima di sostituire un gateway."
+        }
+      ]
+    },
+    "maintenance": {
+      "prompt": "La route funziona dopo la correzione e sarà sostituito un firewall perimetrale. Che cosa deve richiedere il record della modifica?",
+      "choices": [
+        {
+          "label": "Presumere che il tunnel alternativo funzioni perché compare nella configurazione, quindi chiudere la modifica.",
+          "verdict": "avoid",
+          "outcome": "Il piano non contiene prove osservate che il traffico si sposti quando il firewall primario non è disponibile.",
+          "explain": "La presenza nella configurazione non dimostra la convergenza delle route né la raggiungibilità dell'applicazione. Misurare il percorso durante la manutenzione pianificata."
+        },
+        {
+          "label": "Registrare la raggiungibilità di base e testare il tunnel alternativo, le route di ritorno e il percorso applicativo durante la finestra di manutenzione approvata.",
+          "verdict": "best",
+          "outcome": "Il team verifica il comportamento effettivo del failover e può ripristinare il servizio se il percorso alternativo è incompleto.",
+          "explain": "La configurazione di un secondo percorso non prova che il failover funzioni. Testare le route in entrambe le direzioni e l'applicazione attraverso il firewall rimasto, durante una modifica controllata."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errori comuni
 - **Considerare lo stato di connessione attiva una prova della raggiungibilità dell’applicazione.** Verifica una sorgente, una destinazione, una porta e il percorso inverso reali.
 - **Modificare le impostazioni di crittografia prima di controllare le route.** Determina prima se IKE è stabilito e se viene selezionata la route corretta.
 - **Aggiornare solo il lato Azure.** Endpoint peer, parametri dei criteri e route devono corrispondere nei piani delle modifiche di entrambi gli amministratori.
 - **Ignorare le route di ritorno.** I firewall con stato possono scartare il traffico asimmetrico anche se la richiesta raggiunge la rete remota.
 - **Presumere che Azure Extended Network sia una soluzione universale per le sovrapposizioni.** Verifica lo scenario supportato esatto e i confini della progettazione nella documentazione Learn aggiornata.
 - **Non testare i percorsi di standby.** Un diagramma ridondante non dimostra che failover, convergenza delle route e ripristino dell’applicazione funzionino.
+:::
 
-## Focus sull’esame
-
+:::exam-lens Focus sull’esame
 - Procedi dalla negoziazione del tunnel alla selezione delle route, ai filtri di sicurezza e alla risposta dell’applicazione.
 - Riconosci quando è plausibile una mancata corrispondenza dei criteri IPsec/IKE e quando le evidenze sulle route indicano un’altra causa.
 - Distingui prefissi obsoleti, problemi dei selettori e guasti del percorso di ritorno.
 - Considera Azure Extended Network una competenza secondaria con ambito specifico che richiede una verifica della documentazione aggiornata.
 - Seleziona diagnostiche che distinguano lo stato della connessione del piano di controllo dall’integrità effettiva del piano dati.
+:::
 
 ## Riepilogo
 

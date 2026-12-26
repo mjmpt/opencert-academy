@@ -1,15 +1,49 @@
 ---
 id: az700-l-connectivity-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: fr
 title: 'Dépanner les routes et les stratégies VPN de site à site  '
-summary: Isoler les problèmes de négociation des tunnels de site à site, de stratégie
-  IPsec, de routage, de chemin de retour et de conception Azure Extended Network.
+summary: Isoler les problèmes de négociation des tunnels de site à site, de stratégie IPsec, de routage, de chemin de retour et de conception
+  Azure Extended Network.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an IPsec/Internet Key Exchange (IKE) policy
+  - Diagnose and resolve virtual network gateway connectivity issues
+  - Implement Azure Extended Network Design, implement, and manage
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: VPN Gateway configuration settings (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - The gateway VMs contain routing tables and run specific gateway services
+  - Route-based VPN gateways are built on a different platform
+  - The gateway type determines how the virtual network gateway is used
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Extend your on-premises subnets into Azure using extended network for Azure (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - stretch an on-premises subnet into Azure
+  - keep their original on-premises private IP addresses
+  - a bidirectional VXLAN tunnel between two Windows Server 2019 VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un fabricant dispose d’un tunnel VPN Azure stable, mais les utilisateurs signalent qu’un sous-réseau ne peut pas accéder à une nouvelle application dans le centre de données. Une capture de paquets montre que le trafic entre dans le tunnel sans recevoir de réponse. L’équipe réseau prévoit également de remplacer le pare-feu et doit maintenir le service pendant l’intervention. Vous devez isoler la panne par couche, confirmer la stratégie IPsec et rendre le plan de basculement mesurable.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -50,14 +84,14 @@ Pour un deuxième problème intermittent, les deux pairs affichent des échecs r
 Pendant une fenêtre de maintenance, un compte rendu de test pratique peut être conservé sous forme de texte structuré :
 
 ```text
-Test: warehouse-to-inventory
-Source: 10.51.12.25
-Destination: 10.20.44.18:443
-Azure effective route: Virtual network gateway
-Customer route to 10.51.0.0/16: VPN interface
-IKE/IPsec state: established
-Application result: TCP handshake succeeds
-Return path: symmetric through VPN
+Test : entrepôt et inventaire
+Source : 10.51.12.25
+Destination : 10.20.44.18:443
+Route effective Azure : passerelle de réseau virtuel
+Route client vers 10.51.0.0/16 : interface VPN
+État IKE/IPsec : établi
+Résultat applicatif : la négociation TCP réussit
+Chemin retour : symétrique via VPN
 ```
 
 Ce compte rendu transforme « le VPN est opérationnel » en affirmation vérifiable. Si le service échoue plus tard, comparez la route effective, l’état du pair et les compteurs de paquets à cette référence. Évitez d’inclure des secrets ou des charges utiles complètes de paquets dans le ticket. Limitez une capture de paquets aux métadonnées nécessaires et protégez-la conformément aux règles de traitement des données de l’organisation.
@@ -74,22 +108,71 @@ Pour le remplacement d’un pare-feu, configurez le nouvel appareil en parallèl
 | Un port d’application échoue | Règles NSG, pare-feu et hôte | Stratégie de sécurité ou écoute du service |
 | Le trafic échoue pendant le basculement | État des deux tunnels et convergence des routes | Configuration de redondance ou périphérie distante |
 
-## Pièges fréquents
+:::predict Le tunnel est actif et le trafic y entre, mais un nouveau sous-réseau du centre de données ne reçoit aucune réponse ; le remplacement d'un pare-feu est également prévu. Que doit inspecter et démontrer l'ingénieur ?
+Vérifiez les préfixes annoncés et appris, les routes effectives et le chemin de retour du nouveau sous-réseau, puis confirmez la correspondance des paramètres IKE/IPsec et de la stratégie du pare-feu. Consignez la joignabilité de référence et testez les deux chemins de tunnel pendant le remplacement afin de mesurer le basculement au lieu de le supposer.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-1b-route-failover",
+  "type": "branch",
+  "title": "Tracer le sous-réseau du centre de données inaccessible et répéter la maintenance du pare-feu",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "Le VPN est établi et les paquets y entrent, mais le nouveau sous-réseau du centre de données ne répond pas. Que doit vérifier l'ingénieur en premier ?",
+      "choices": [
+        {
+          "label": "Comparez le nouveau préfixe aux routes apprises dans Azure et à l'annonce de retour du centre de données, puis inspectez les routes effectives.",
+          "verdict": "best",
+          "outcome": "L'analyse vérifie qu'une route valide existe dans les deux sens pour ce sous-réseau précis.",
+          "explain": "Un tunnel actif prouve la connectivité du plan de contrôle, pas que chaque nouveau préfixe est annoncé ni qu'il dispose d'un chemin de retour. Vérifiez les preuves de routage aux deux extrémités.",
+          "next": "maintenance"
+        },
+        {
+          "label": "Reconstruire immédiatement la passerelle VPN puisque le tunnel est déjà établi.",
+          "verdict": "avoid",
+          "outcome": "Une modification générale de la passerelle risque d'interrompre un tunnel fonctionnel sans identifier le chemin manquant vers le sous-réseau.",
+          "explain": "Le symptôme concerne un seul préfixe alors que le tunnel est actif. Suivez les annonces et les routes effectives avant de remplacer une passerelle."
+        }
+      ]
+    },
+    "maintenance": {
+      "prompt": "La route fonctionne après correction et un pare-feu de périphérie va être remplacé. Que doit exiger le dossier de modification ?",
+      "choices": [
+        {
+          "label": "Supposer que le tunnel de secours fonctionne parce qu'il apparaît dans la configuration, puis clôturer la modification.",
+          "verdict": "avoid",
+          "outcome": "Le plan ne contient aucune preuve observée que le trafic circule quand le pare-feu principal est indisponible.",
+          "explain": "La présence dans la configuration ne démontre ni la convergence des routes ni la joignabilité de l'application. Mesurez le chemin pendant la maintenance prévue."
+        },
+        {
+          "label": "Consignez la joignabilité de référence et testez le tunnel de secours, les routes de retour et le chemin applicatif pendant la fenêtre de maintenance approuvée.",
+          "verdict": "best",
+          "outcome": "L'équipe vérifie le comportement réel du basculement et peut rétablir le service si le chemin de secours est incomplet.",
+          "explain": "La configuration d'un second chemin ne prouve pas que le basculement fonctionne. Testez les routes dans les deux sens et l'application via le pare-feu restant, dans le cadre d'une modification contrôlée."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Pièges fréquents
 - **Considérer l’état connecté comme une preuve d’accessibilité de l’application.** Vérifiez une source réelle, une destination, un port et le chemin inverse.
 - **Modifier les paramètres de chiffrement avant de vérifier les routes.** Déterminez d’abord si IKE est établi et si la bonne route est sélectionnée.
 - **Ne mettre à jour que le côté Azure.** Les points de terminaison des pairs, les paramètres de stratégie et les routes doivent être coordonnés dans les plans de changement des deux administrateurs.
 - **Ignorer les routes de retour.** Les pare-feu avec état peuvent abandonner le trafic asymétrique même si la requête atteint le réseau distant.
 - **Supposer qu’Azure Extended Network est une solution universelle aux chevauchements.** Confirmez le scénario précis pris en charge et les limites de conception dans la documentation Learn actuelle.
 - **Ne pas tester les chemins de secours.** Un schéma redondant ne prouve pas que le basculement, la convergence des routes et la reprise de l’application fonctionnent.
+:::
 
-## Points clés de l’examen
-
+:::exam-lens Points clés de l’examen
 - Procédez de la négociation du tunnel à la sélection des routes, au filtrage de sécurité et à la réponse de l’application.
 - Reconnaissez les cas où une incompatibilité de stratégie IPsec/IKE est plausible et ceux où les éléments sur les routes orientent vers une autre cause.
 - Distinguez les préfixes obsolètes, les problèmes de sélecteurs et les défaillances du chemin de retour.
 - Considérez Azure Extended Network comme une sous-compétence au périmètre précis qui nécessite de consulter sa documentation actuelle.
 - Choisissez des diagnostics permettant de distinguer l’état de connexion du plan de contrôle de l’état réel du plan de données.
+:::
 
 ## Résumé
 

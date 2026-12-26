@@ -1,14 +1,45 @@
 ---
 id: az700-l-private-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
 lang: zh-hant
 title: 以服務端點與端點原則控管 Azure 服務存取
 summary: 使用子網路服務端點識別受信任的虛擬網路流量，再透過服務端點原則限制對受支援 Azure Storage 資源的存取。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview
+  title: Virtual network service endpoint policies for Azure Storage (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Endpoint policies allow you to specify the Azure Storage accounts
+  - restricts access to all the other storage accounts
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies
+  title: Create and associate service endpoint policies (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - enable service endpoint for Azure Storage
+  - Create a service endpoint policy to allow access only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某區域分析團隊在子網路中執行批次工作者，並將報告寫入 Azure Storage。工作者也需要讀取共用組態帳戶。安全性審查發現，該子網路可以連線到同一區域內的其他 Storage 帳戶，形成可避免的資料外洩途徑。網路變更必須限制子網路只能存取核准的帳戶，且不變更應用程式使用的私人端點位址。
+:::
 
 ## 必須了解的內容
 
@@ -82,22 +113,72 @@ az network vnet subnet update \\
 
 此順序讓各項控制保持明確。成功連線到一個核准帳戶，不能證明未核准的目的地已遭封鎖。要求遭封鎖，也不能證明預期帳戶已正確授權。
 
-## 常見陷阱
+:::predict 儲存體子網路使用服務端點，NSG 也允許此工作負載，但測試可連到超出此應用程式核准清單的另外兩個儲存體帳戶。負責人還應驗證什麼控制？
+檢查套用於子網路的 Azure Storage 服務端點 policy，確認只列出核准資源。服務端點會向服務識別子網路，本身不會限制該子網路只能連到兩個帳戶。測試核准及未核准帳戶的存取，並記錄兩種結果。分開保留 DNS、路由、NSG 與服務原則證據，避免把路徑成功誤當成資源授權。
+:::
 
+```oca-lab
+{
+  "id": "az700-storage-endpoint-policy-scope",
+  "type": "branch",
+  "title": "將服務端點存取限制在核准的儲存體",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "應用程式子網路已啟用 Azure Storage 服務端點，但測試可連到超出此工作負載核准清單的儲存體帳戶。負責人應變更什麼？",
+      "choices": [
+        {
+          "label": "對核准帳戶新增更廣泛的 NSG 允許規則，並假設它會限制儲存體服務目的地。",
+          "verdict": "avoid",
+          "outcome": "NSG 變更沒有表達所需的 Azure Storage 資源允許清單。",
+          "explain": "NSG 會篩選網路流量。應使用支援的服務端點 policy 限定資源範圍，並將 NSG 保留為獨立流量控制。"
+        },
+        {
+          "label": "對子網路套用服務端點 policy，只允許核准的儲存體資源，接著測試允許和拒絕的目的地。",
+          "verdict": "best",
+          "outcome": "服務可識別該子網路，原則則縮小其可存取的儲存體資源範圍。",
+          "explain": "單靠服務端點不會將子網路限制到選定帳戶。端點 policy 提供額外的資源邊界；應驗證正向與負向存取結果。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "關聯原則後，核准的批次仍失敗，但無關帳戶遭拒。變更允許清單前應先驗證什麼？",
+      "choices": [
+        {
+          "label": "暫時加入所有儲存體帳戶讓批次完成，稍後再檢查原則。",
+          "verdict": "avoid",
+          "outcome": "暫時變更會移除目前調查的邊界，而且可能被遺留。",
+          "explain": "不要以擴大存取來掩蓋設定不一致。保留核准集合，同時檢查來源子網路和原則關聯。"
+        },
+        {
+          "label": "確認工作負載使用已設定端點和原則的子網路，並驗證核准的資源識別碼。",
+          "verdict": "best",
+          "outcome": "負責人可找到位置或識別碼不一致之處，而不需擴大至其他帳戶的存取權。",
+          "explain": "原則適用於其設定的子網路和資源範圍。修改允許清單前，先檢查實際來源路徑與核准識別碼。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常見陷阱
 - **把服務端點當成私人端點。** 應用程式仍連線到服務主機名稱和公用端點。若需求要求使用私人端點定址，請選擇 Private Link。
 - **假設端點本身就能鎖定帳戶。** 請設定目的地服務防火牆。端點會提供子網路身分供該控制項使用。
 - **使用區域服務標籤作為帳戶允許清單。** 區域標籤可能代表許多服務位址。請使用受支援的端點原則資源定義，建立 Storage 資源允許清單。
 - **將原則附加到錯誤的子網路。** 原則會篩選來自其關聯子網路的流量。部署後請確認正確的虛擬網路和子網路。
 - **假設網路權限會授予資料存取權。** 網路控制和 Storage 授權是分開的。請檢查這兩層。
 - **類比套用 Storage 原則功能到其他服務。** 在以端點原則功能為設計依據前，請確認該服務是否受支援。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 認識到服務端點會將子網路身分與受支援的 Azure 服務流量建立關聯。
 - 根據定址和連線模式，區分服務端點與私人端點。
 - 當 Azure Storage 的輸出存取必須限制為指定資源時，選用服務端點原則。
 - 識別子網路關聯和目的地防火牆是不同的設定位置。
 - 將網路篩選與以身分為基礎的資料授權分開處理。
+:::
 
 ## 摘要
 

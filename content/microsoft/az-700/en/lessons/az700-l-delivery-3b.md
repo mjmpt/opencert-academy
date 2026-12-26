@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The security team approves Front Door for a customer portal only if the web app has no public ingress path. The current App Service hostname accepts direct requests, which would let a caller bypass Front Door policy. The team has selected Front Door Premium and asks you to connect the origin using Private Link, then prove that the private connection is approved and the public hostname cannot be used to circumvent the edge.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,26 @@ The test report includes timestamp, source network, hostname, status, and Front 
 
 On an outage, inspect whether the connection is still approved and provisioned before recreating resources. Recreating an origin can generate a different pending connection and leave stale approvals. Keep the approved origin identity in the change record and use the service's connection state as evidence. Avoid deleting a functioning connection during incident response unless the response plan requires it.
 
-## Common pitfalls
+:::predict A Front Door Private Link connection is approved and the origin probe is healthy, but an external test to the App Service public hostname still returns the application page. Is the origin protected as intended?
+No. The healthy Front Door path does not prove direct origin access is blocked. Review the App Service access restrictions or supported network controls, then repeat a positive request through the customer hostname and a negative request from an external network. Preserve both results with source, time, host, and origin health state. Keep application authentication in place because a private origin path is not a user authorization control.
+:::
 
+:::warning Common pitfalls
 - Assuming a saved Front Door origin configuration is already connected. Wait for the target connection approval and provisioning state.
 - Treating Private Link as an application firewall. Keep app identity and authorization controls in place.
 - Leaving a public origin path open after the private route is working. Test direct access from outside the Front Door path.
 - Confusing the origin hostname, certificate name, and HTTP host header. Validate TLS and app routing separately.
 - Choosing a health path that the app does not serve through the actual host header. Test the probe request as configured.
 - Using a region or origin type without checking current support. Confirm the documented integration before the change window.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize Front Door Premium as the tier relevant to supported Private Link origin scenarios.
 - Trace the asynchronous request, approval, and provisioning sequence for a private origin.
 - Separate origin hostname, host header, probe behavior, and TLS certificate validation.
 - Secure the origin against direct bypass while preserving the Front Door path.
 - Diagnose unhealthy origins by checking connection approval, health probes, route association, and backend TLS.
+:::
 
 ## Summary
 

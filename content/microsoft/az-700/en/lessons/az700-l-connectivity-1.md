@@ -47,9 +47,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional parts distributor is moving its inventory and dispatch systems into Azure. Its datacenter has two internet circuits and a pair of edge firewalls, while the Azure application must remain reachable during planned maintenance of either edge device. A design review finds that the proposed single VPN gateway connection would leave a hidden single point of failure. You need to choose the gateway shape, select a suitable SKU, and create the Azure side of a site-to-site (S2S) connection without confusing gateway redundancy with complete application availability.
+:::
 
 ## What you need to know
 
@@ -150,23 +150,27 @@ For active-active, plan the two Azure public endpoints and establish a tunnel fr
 | Static prefixes | Remote ranges change rarely and are managed through change control | Update local network gateway prefixes after each approved change |
 | BGP | Route exchange is supported and reduces manual route maintenance | Verify peer state, advertised routes, and selected paths |
 
-## Common pitfalls
+:::predict The distributor's proposed S2S design uses one VPN gateway connection, and either edge firewall may be maintained; what gateway and connection design should be validated?
+Use a zone-redundant active-active VPN gateway with both on-premises edges represented as supported connections, then verify routes and failover through each path. Gateway instance resilience does not by itself prove application availability, so test the full service during a controlled edge maintenance window.
+:::
 
+:::warning Common pitfalls
 - **Treating a local network gateway as the remote device.** It is Azure metadata about the remote endpoint and prefixes. The physical or virtual VPN device still needs its own configuration.
 - **Choosing a gateway SKU from an old diagram.** Recheck the current region and capability matrix. Validate throughput, tunnel count, BGP, and redundancy requirements together.
 - **Calling a single tunnel highly available.** Identify both Azure-side and customer-side failure domains. Test the alternate path during a controlled window.
 - **Using policy selectors when route-based features are required.** Confirm the partner's requirement and Azure limitations before selecting a mode.
 - **Leaving stale remote prefixes in the local network gateway.** Tunnel establishment does not guarantee correct routing. Compare Azure and remote route tables after every network change.
 - **Changing IKE settings before checking reachability.** Verify public endpoint reachability, UDP/IPsec handling, address overlap, and routes before tuning proposals.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map the virtual network gateway to the Azure side and the local network gateway to the remote endpoint description.
 - Compare policy-based selectors with route-based forwarding and recognize their feature tradeoffs.
 - Select a currently supported VPN gateway SKU only after matching required features and scale.
 - Distinguish active-active, active-standby, and zone resilience, including the customer edge requirement.
 - Troubleshoot the tunnel, route exchange, effective route, security policy, and return path as separate checks.
 - Include Azure Extended Network in the S2S objective scope and know when a documented extension scenario applies.
+:::
 
 ## Summary
 

@@ -1,14 +1,54 @@
 ---
 id: az700-l-connectivity-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: zh-hans
 title: 设计 Azure 站点到站点 VPN 网关
 summary: 选择站点到站点 VPN 模型、网关配置和可用性设计，然后排查其路由和隧道路径。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Design a site-to-site VPN connection
+  - Select an appropriate virtual network gateway stock-keeping unit
+  - Diagnose and resolve virtual network gateway connectivity issues
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: About VPN Gateway (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A virtual network gateway is composed of two or more Azure-managed VMs
+  - The gateway type determines how the virtual network gateway is used
+  - Route-based VPN gateways are built on a different platform
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+  title: Create a site-to-site VPN connection (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create a local network gateway
+  - Azure VPN gateway and your on-premises VPN device
+  - In this tutorial, you use the Azure portal
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: About gateway SKUs (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - SKU that satisfies your requirements based on the types of workloads
+  - They have zone-redundant options and are recommended for all new deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域零部件经销商正将库存和调度系统迁移到 Azure。其数据中心有两条互联网线路和一对边缘防火墙，而 Azure 应用必须在任一边缘设备进行计划维护期间仍可访问。设计审查发现，拟议的单一 VPN 网关连接会留下一个隐蔽的单点故障。你需要选择网关架构、挑选合适的 SKU，并创建 Azure 端的站点到站点 (S2S) 连接，同时避免将网关冗余误认为完整的应用可用性。
+:::
 
 ## 需要了解的内容
 
@@ -109,23 +149,27 @@ unset VPN_SHARED_KEY
 | 静态前缀 | 远程范围很少变化，并通过变更控制管理 | 每次获批变更后更新本地网络网关前缀 |
 | BGP | 支持路由交换，且能减少手动路由维护 | 验证对等状态、通告的路由和选定路径 |
 
-## 常见问题
+:::predict 分销商提出的 S2S 设计只使用一个 VPN 网关连接，而且任一边缘防火墙都可能进入维护；应验证哪种网关和连接设计？
+使用区域冗余的主动-主动 VPN 网关，并将本地两侧边缘设备分别配置为受支持的连接，然后验证各路径的路由和故障转移。网关实例具备韧性本身并不能证明应用可用，因此应在受控的边缘维护窗口内测试完整服务。
+:::
 
+:::warning 常见问题
 - **把本地网络网关当作远程设备。** 它只是描述远程终结点和前缀的 Azure 元数据。物理或虚拟 VPN 设备仍需单独配置。
 - **根据旧图表选择网关 SKU。** 重新检查当前区域和功能矩阵。一起验证吞吐量、隧道数量、BGP 和冗余要求。
 - **把单一隧道称为高可用。** 确认 Azure 端和客户端各自的故障域。在受控窗口内测试备用路径。
 - **需要基于路由的功能时使用策略选择器。** 选择模式前，确认合作方的要求和 Azure 的限制。
 - **在本地网络网关中保留过时的远程前缀。** 隧道建立并不保证路由正确。每次网络变更后，都要比较 Azure 和远程路由表。
 - **未检查可达性就修改 IKE 设置。** 调整提议前，先验证公共终结点可达性、UDP/IPsec 处理、地址重叠情况和路由。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将虚拟网络网关对应到 Azure 端，将本地网络网关对应到远程终结点描述。
 - 比较基于策略的选择器与基于路由的转发，并识别它们在功能上的取舍。
 - 只有在所需功能和规模都匹配后，才选择当前受支持的 VPN 网关 SKU。
 - 区分主动主动、主动备用和区域弹性，并了解客户边缘方面的要求。
 - 分别检查隧道、路由交换、有效路由、安全策略和返回路径，以排查故障。
 - 将 Azure Extended Network 纳入 S2S 考纲范围，并了解何时适用有明确记录的扩展场景。
+:::
 
 ## 总结
 

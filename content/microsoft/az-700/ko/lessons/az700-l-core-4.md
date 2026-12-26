@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: ko
 title: Azure 네트워크 상태 진단 및 모니터링
-summary: 네트워크 문제의 범위와 지속 시간에 따라 Network Watcher 진단, Connection Monitor 및 네트워크 인사이트를
-  선택합니다.
+summary: 네트워크 문제의 범위와 지속 시간에 따라 Network Watcher 진단, Connection Monitor 및 네트워크 인사이트를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  title: Azure Network Watcher overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides a suite of tools to monitor, diagnose, view metrics
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-insights-overview
+  title: Azure Monitor Network Insights (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - It also provides access to network monitoring capabilities like Connection monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 플랫폼 팀에 한 지역의 결제 VM이 결제 엔드포인트에 간헐적으로 연결되지 않는다는 보고가 들어옵니다. 헬프 데스크에는 VM 상태 표시기가 녹색인 스크린샷이 있지만, 패킷 손실, 경로 선택 또는 문제를 일으킨 네트워크 구성 요소에 관한 증거는 없습니다. 운영 책임자는 재현 가능한 진단 방법과 다음 사고를 감지할 수 있는 모니터링 보기를 요청합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -56,22 +78,26 @@ Azure Monitor for Networks와 Network Watcher는 서로 보완합니다. Network
 | Network insights | 문제를 설명하는 데 도움이 되는 리소스 및 토폴로지 정보는 무엇입니까? | 리소스 보기, 토폴로지 및 진단 시작 지점 |
 | Packet capture | 선택한 인터페이스에 어떤 패킷이 있습니까? | 범위를 제한한 분석을 위한 프로토콜 수준 캡처 |
 
-## 흔한 실수
+:::predict 결제 VM에서 TCP 443 연결이 간헐적으로 실패하지만 IP flow verify에서는 지정된 아웃바운드 튜플을 허용하고 Next hop은 예상한 가상 어플라이언스를 선택한다. 일시적인 경로 문제와 애플리케이션 장애를 구분하기 위해 팀은 다음으로 어떤 증거를 수집해야 하는가?
+대표 결제 VM에서 결제 엔드포인트까지 Connection Monitor를 실행해 유의미한 관찰 구간의 연결 가능성, 지연 시간, 패킷 손실 결과를 어플라이언스 로그 및 애플리케이션 시각 정보와 대조한다. NSG 허용 결과와 예상 경로는 남은 의문을 좁혀 주지만 어플라이언스가 흐름을 전달했거나 결제 리스너가 응답했다는 사실을 입증하지는 않는다. Connection troubleshoot가 한 번 성공했다고 해서 간헐적 손실이 없다고 볼 수도 없다. 테스트 엔드포인트와 프로토콜을 일관되게 유지하고 호스트 이름인지 주소인지 기록한 뒤 모니터링과 서비스 로그에서 같은 시간 구간을 비교한다. 모니터링에서 경로는 안정적인데 애플리케이션 오류가 계속되면 애플리케이션 담당자가 리스너 또는 종속 서비스 상태를 조사할 수 있다. 성능 저하가 어플라이언스 이벤트와 맞물리면 네트워크 팀이 경로 문제를 집중 조사한다.
+:::
 
+:::warning 흔한 실수
 - IP flow verify로 애플리케이션의 종단 간 상태를 증명하려는 경우. 이 도구는 보안 규칙의 결정만 보고하며 수신 대기 상태는 확인하지 않습니다.
 - 문제가 NSG 거부인데 Next hop을 실행하는 경우. 이 도구는 라우팅을 보고하며 규칙 평가는 하지 않습니다.
 - 간헐적 문제에 Connection troubleshoot 테스트를 한 번만 실행하는 경우. 반복적으로 관찰하려면 지속적인 모니터링을 구성합니다.
 - 토폴로지 시각화를 선택된 경로의 증거로 취급하는 경우. 원본 인터페이스의 유효 경로를 확인합니다.
 - 흐름 로그와 패킷 캡처를 혼동하는 경우. 흐름 레코드는 메타데이터이며 애플리케이션 페이로드를 표시하지 않습니다.
 - 서로 다른 시간 범위나 대상을 기준으로 한 모니터링 데이터를 비교하는 경우. 상관 분석 전에 엔드포인트, 프로토콜 및 타임스탬프를 맞춥니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - NSG 허용 또는 거부 질문에는 IP flow verify를 선택합니다.
 - 경로 선택 질문에는 Next hop을 선택합니다.
 - 특정 시점의 troubleshoot 테스트와 지속적인 Connection Monitor 테스트를 구분합니다.
 - 네트워크 인사이트로 토폴로지와 리소스 맥락을 파악한 다음 경로와 정책을 직접 확인합니다.
 - 프로토콜 수준의 증거가 필요하면 Packet capture를 선택하고 캡처 범위를 제한합니다.
+:::
 
 ## 요약
 

@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A retail platform team receives reports that checkout VMs in one region intermittently fail to reach a payment endpoint. The help desk has screenshots of a green VM health indicator, but no evidence about packet loss, route selection, or the responsible network component. The operations lead asks for a repeatable diagnosis and a monitoring view that can catch the next incident.
+:::
 
 ## What you need to know
 
@@ -70,22 +70,26 @@ A useful incident record includes the test source, target, protocol, port, time 
 | Network insights | What resource and topology context helps explain the issue? | Resource view, topology and diagnostic entry points |
 | Packet capture | What packets are present at the selected interface? | Protocol-level capture for scoped analysis |
 
-## Common pitfalls
+:::predict The checkout VM reports intermittent TCP 443 failures, IP flow verify allows the specified outbound tuple, and Next hop selects the expected virtual appliance. Which evidence should the team collect next to distinguish a transient path problem from an application outage?
+Run Connection Monitor from representative checkout VMs to the payment endpoint over a useful observation window, and correlate its reachability, latency, and packet-loss results with the appliance logs and application timestamps. The allowed NSG decision and expected route narrow the remaining question, but neither proves that the appliance forwarded the flow or that the payment listener responded. A single successful Connection troubleshoot result also cannot rule out intermittent loss. Keep the test endpoint and protocol consistent, record whether it uses a hostname or address, and compare the same time range across monitoring and service logs. If monitoring shows a stable path while application errors continue, the application owner can investigate listener or dependency health. If degradation aligns with appliance events, the network team has a focused path issue to investigate.
+:::
 
+:::warning Common pitfalls
 - Using IP flow verify to prove end-to-end application health. It reports a security-rule decision, not listener state.
 - Running Next hop when the problem is an NSG deny. It reports routing, not rule evaluation.
 - Using a single connection troubleshoot test for an intermittent issue. Configure ongoing monitoring for repeated observation.
 - Treating a topology visualization as proof of the selected route. Confirm effective routes at the source interface.
 - Confusing flow logs with packet capture. Flow records are metadata and do not show application payloads.
 - Comparing monitoring data from different time ranges or targets. Align endpoint, protocol and timestamp before correlating.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match IP flow verify to NSG allow or deny questions.
 - Match Next hop to route selection questions.
 - Distinguish point-in-time troubleshoot tests from continuous Connection Monitor tests.
 - Use network insights for topology and resource context, then verify route and policy directly.
 - Select packet capture when protocol-level evidence is needed and control capture scope.
+:::
 
 ## Summary
 

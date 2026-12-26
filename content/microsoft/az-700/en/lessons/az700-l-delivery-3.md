@@ -54,9 +54,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional media company is moving its customer portal behind Azure Front Door. The change ticket asks for one global hostname, two web origins in separate regions, HTTPS for customers, and a redirect from the old host name. The release manager also wants static assets cached close to users while API calls continue to reach the application. You must build the request path from endpoint through route to origin group, then set TLS and rules without confusing edge behavior with application behavior.
+:::
 
 ## What you need to know
 
@@ -132,23 +132,72 @@ The first response should reach the application route. The API response should n
 
 For the legacy hostname, test the redirect separately. A permanent redirect may be remembered by browsers, so begin with a temporary test domain or use a client that does not retain redirect state. Confirm the `Location` value, then verify the destination route. If a rewrite is used instead, confirm the browser address remains unchanged and that the origin receives the rewritten path expected by the app.
 
-## Common pitfalls
+:::predict A media portal route serves `/assets/*` from a storage origin group and `/api/*` from two regional application origins. Users report stale assets after a deployment, while API responses remain current. What should the team inspect first?
+Inspect the asset route's cache behavior and the response headers for the exact versioned asset, then determine whether the test is receiving an edge cache hit. Front Door can serve a cached response without a fresh origin fetch, so a successful response alone does not establish that the storage origin has the new object. Compare a unique versioned asset or use the team's controlled cache purge procedure, and confirm the route sends `/assets/*` to the intended storage origin group. Check API behavior separately because those responses should not inherit static asset caching assumptions. If the origin itself returns stale content on a direct controlled check, investigate the deployment. If only the edge response is stale, review cacheability and route settings before changing origin priorities or DNS.
+:::
+```oca-lab
+{
+  "id": "az700-delivery3-frontdoor-cache-v1",
+  "type": "branch",
+  "title": "Trace a stale asset response",
+  "start": "asset",
+  "nodes": {
+    "asset": {
+      "prompt": "After a portal deployment, `/assets/app.js` appears old at the Front Door endpoint. The storage origin has a new build. What should the engineer inspect first?",
+      "choices": [
+        {
+          "label": "Change origin priority before checking the asset route.",
+          "verdict": "avoid",
+          "outcome": "Failover preference is changed without evidence of an origin health issue.",
+          "explain": "The symptom concerns cached asset content, not origin eligibility."
+        },
+        {
+          "label": "Check route cache behavior, response headers, and whether the test is an edge cache hit.",
+          "verdict": "best",
+          "outcome": "The team can separate cached delivery from an origin deployment issue.",
+          "explain": "A cache hit can return content without a fresh origin fetch.",
+          "next": "api"
+        }
+      ]
+    },
+    "api": {
+      "prompt": "The same release has current API responses. How should the team validate the API route while investigating the asset cache?",
+      "choices": [
+        {
+          "label": "Test an API path and inspect its route, response headers, and backend logs separately.",
+          "verdict": "best",
+          "outcome": "API routing is checked without assuming static asset cache behavior.",
+          "explain": "Different routes and response semantics can have different cache settings."
+        },
+        {
+          "label": "Assume the API response proves the asset request reached storage freshly.",
+          "verdict": "avoid",
+          "outcome": "Evidence from one route is applied to another route.",
+          "explain": "The asset and API paths use different route and cache behavior."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Treating Front Door like a Layer 4 load balancer. Use it for HTTP-level routing and use a Layer 4 service when the requirement is raw TCP or UDP distribution.
 - Selecting a tier before writing down required origin security. Check whether Private Link is required and whether the chosen origin type is supported.
 - Setting an origin hostname but leaving the application host header inconsistent. Verify TLS name validation and app virtual-host routing separately.
 - Using a shallow health probe that reports process existence while the application cannot serve requests. Pick and test a readiness endpoint with the app owner.
 - Caching personalized or transactional responses. Define cacheability by response semantics and verify headers and cache key behavior.
 - Confusing redirect with rewrite. A redirect changes the client request destination; a rewrite changes what Front Door sends toward the origin.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map global HTTP delivery requirements to Front Door and distinguish it from regional Layer 4 balancing.
 - Select a tier from required security and delivery features, including supported private origin connectivity.
 - Trace endpoint, custom domain, route, origin group, and origin as separate configuration objects.
 - Choose origin health, priority, and weight behavior to meet normal distribution and failover needs.
 - Distinguish edge TLS from end-to-end TLS and select redirect versus rewrite based on client-visible behavior.
 - Decide which responses may be cached and recognize that acceleration does not repair slow application processing.
+:::
 
 ## Summary
 

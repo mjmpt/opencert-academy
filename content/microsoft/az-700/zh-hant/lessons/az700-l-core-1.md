@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: zh-hant
 title: 規劃 Azure 網路位址空間與子網路配置
 summary: 選擇不重疊的位址範圍，依 Azure 保留位址和服務需求決定子網路大小，並根據連線與韌性需求規劃公用 IP 資源。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses
+  title: Public IP addresses (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Public IP addresses allow Internet resources to communicate inbound to Azure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家區域配送公司正將倉儲應用程式遷移至 Azure。提議使用的 10.40.0.0/16 範圍與將透過 VPN 連線的合作夥伴網路重疊，而草擬的子網路計畫也沒有為部署私人端點預留空間。著陸區部署前，你受命修訂位址計畫。
+:::
 
 ## 你需要了解的事項
 
@@ -80,22 +103,73 @@ az network vnet subnet create \
 
 如果面向網際網路的應用程式需要穩定的前端，團隊會建立 Standard 靜態公用 IP，並將其與選定的輸入流量服務建立關聯。穩定的位址可簡化 DNS 和合作夥伴允許清單管理，但該服務和區域必須支援此公用 IP 資源。部署審查也會檢查是否有區域備援前端可用，以及後端是否具備獨立的健康情況型容錯移轉機制。
 
-## 常見錯誤
+:::predict 提議的 VNet 範圍 `10.40.0.0/16` 與必須透過 VPN 連線的合作夥伴範圍重疊，而 IPAM 確認 `172.22.0.0/16` 尚未使用。審查人員應要求部署前採取哪項位址決策？
 
+拒絕重疊範圍並採用核准且不重疊的 `172.22.0.0/16` 計畫。分配不同的中樞和輪輻前綴，保留獨立的私人端點子網路，並記錄供日後整合使用的保留區塊。核准前，應在 IPAM 重新檢查所有現有與規劃中的合作夥伴、分支、容器和 VNet 範圍。
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "解決位址計畫衝突",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "草案中的 `10.40.0.0/16` 與 VPN 連線所需的合作夥伴範圍重疊。審查人員應怎麼做？",
+      "choices": [
+        {
+          "label": "因合作夥伴使用不同的 resource group，所以保留 `10.40.0.0/16`。",
+          "verdict": "avoid",
+          "outcome": "位址衝突仍存在，可能使路由選擇變得不明確。",
+          "explain": "Resource group 邊界不會改變位址路由，也無法消除重疊。"
+        },
+        {
+          "label": "拒絕重疊範圍，並且只有在 IPAM 確認它與規劃中的連線都不衝突後，才核准另一個範圍。",
+          "verdict": "best",
+          "outcome": "VNet 計畫可在不產生模糊合作夥伴路由的情況下連線。",
+          "explain": "候選範圍與已識別的 VPN 對等端衝突；應由 IPAM 和完整連線清單確認是否有替代方案。",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "IPAM 確認 `172.22.0.0/16` 未使用。最終計畫應記錄什麼？",
+      "choices": [
+        {
+          "label": "將整個範圍分配給一個應用程式子網路，部署後再檢討服務邊界。",
+          "verdict": "avoid",
+          "outcome": "專用服務需求與未來擴充將沒有經審查的邊界。",
+          "explain": "部署前應規劃子網路大小和用途，包括私人端點原則需求及預期規模。"
+        },
+        {
+          "label": "分配經審查的中樞和輪輻前綴，保留獨立的私人端點子網路，並記錄未來整合空間。",
+          "verdict": "best",
+          "outcome": "核准的計畫明確為目前和規劃中的網路服務保留空間。",
+          "explain": "課程範例使用不同的 `/20` 中樞和輪輻範圍，並保留 `/24` 供整合使用，而不是建立沒有負責人的子網路。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常見錯誤
 - 將子網路中的每個位址都算作可指派位址。每個子網路的 IPv4 位址總數都要扣除 Azure 保留的五個位址。
 - 只規劃 Azure 端的 VPN。選擇前綴前，應盤點合作夥伴、分支機構、容器和未來 VNet 的範圍。
 - 因子網路位於不同資源群組，就讓它們的前綴彼此重疊。資源群組邊界不會改變 IP 路由。
 - 在私人端點或受控輸入流量服務更符合需求時，仍使用公用 IP。公用可連線性會擴大攻擊面，也可能讓控制措施更複雜。
 - 為合作夥伴允許清單中的端點選擇動態位址。若使用者依賴位址固定不變，請採用穩定配置。
 - 認為區域備援公用 IP 就足以確保應用程式可用性。也要確認前端和後端的容錯移轉設計。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 計算扣除 Azure 保留的五個位址後，可指派的 IPv4 容量。
 - 識別 VNet 及已連線網路之間的位址重疊，並視為設計阻礙。
 - 選擇能為子網路和計畫中的服務成長預留空間的位址前綴。
 - 區分 VNet 位址空間與指派給子網路的較小前綴。
 - 根據題目所述的依賴關係和韌性需求，選擇靜態或動態，以及區域或區域備援公用 IP 行為。
+:::
 
 ## 摘要
 

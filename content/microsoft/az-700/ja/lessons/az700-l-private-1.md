@@ -1,14 +1,48 @@
 ---
 id: az700-l-private-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: ja
 title: Azure Private Link service でサービスを公開する
 summary: Standard Load Balancer の背後にプロバイダー側の Private Link service を構築し、承認を管理して、コンシューマーのエンドポイント接続を計画します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+  title: What is Azure Private Link service? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link service is the reference to your own service
+  - Your service that is running behind Azure Standard Load Balancer
+  - Consumers to your service can access it privately from their own VNets
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある金融プラットフォームは、複数の Azure サブスクリプションにあるアプリケーションが利用するレポート API を公開しています。サービスチームは現在、パブリック エンドポイントを公開し、各コンシューマーとアクセス キーを共有しています。セキュリティチームは、各コンシューマーが独自の仮想ネットワーク経由で接続し、プロバイダーがすべての接続を承認することを求めています。あなたは Azure Private Link service を使用してプロバイダー側を設計し、コンシューマーのプライベート エンドポイント接続の手順を説明する責任があります。
+:::
 
 ## 知っておくべきこと
 
@@ -62,28 +96,78 @@ Private Link service はプライベート エンドポイントと同じリソ�
 簡単なネットワーク図を次に示します。
 
 ```text
-Consumer app -> consumer private endpoint IP -> Private Link fabric
-             -> provider NAT IP -> Standard Load Balancer -> service instances
+コンシューマー アプリ -> コンシューマー側のプライベート エンドポイント IP -> Private Link ファブリック
+             -> プロバイダーの NAT IP -> Standard Load Balancer -> サービス インスタンス
 ```
 
 矢印は接続の方向を示しています。プロバイダーがコンシューマーの VNet にセッションを開始できることを意味するものではありません。セキュリティ レビュー担当者から、バックエンドで元のコンシューマー送信元アドレスが必要だと言われた場合は、プロバイダー側での NAT の動作を説明し、アプリケーション ID または別途サポートされるクライアント ID 情報を使って帰属を判断してください。
 
-## よくある落とし穴
+:::predict 利用側のプライベート エンドポイントにプライベート IP があり、クライアントはサービス名をその IP に解決しますが、提供側の接続状態は Pending のままです。アプリケーション チームは、まずサービス リスナーを調査すべきですか。
+まず両方の担当者とともに、提供側の承認とエンドポイントのプロビジョニングを確認します。利用側にネットワーク インターフェイスと DNS 応答があっても、承認待ちの間は接続を利用できません。承認済みの連絡経路で、要求対象のリソース、サブスクリプション、意図した環境を確認します。承認後、認証付きのアプリケーション要求をテストし、接続状態を受け入れの証拠として保存します。
+:::
 
+```oca-lab
+{
+  "id": "az700-private-link-provider-approval",
+  "type": "branch",
+  "title": "提供側の承認と利用側の認可を確認する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "利用側のエンドポイントにはプライベート IP があり、DNS もそこに解決されますが、提供側の接続は Pending です。導入担当者は最初に何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "提供側と対象リソースおよびサブスクリプションを確認し、承認を得て、接続がプロビジョニング済みになるまで待ちます。",
+          "verdict": "best",
+          "outcome": "アプリケーションのテストを始める前に、接続は提供側が定めた承認手順を通ります。",
+          "explain": "サービスの公開と接続の受け入れは提供側が管理します。利用側のネットワーク インターフェイスと DNS 応答だけでは、サービス接続が利用可能だとは証明できません。",
+          "next": "second"
+        },
+        {
+          "label": "アプリケーションがすぐサービスに接続できるよう、エンドポイントをパブリック経路に置き換える。",
+          "verdict": "avoid",
+          "outcome": "提供側の要求が未解決のまま、利用側が意図されたプライベート サービス接続を迂回しています。",
+          "explain": "保留中の要求は承認済み接続ではありません。承認済みの経路で対象リソースと要求者を確認し、提供側の承認とプロビジョニングを待ちます。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "接続は Approved で、API 要求はサービスに届きますが、認可エラーが返ります。両チームは次に何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "プライベート IP で接続できるならクライアントは信頼できると判断し、保留中の利用要求をすべて承認する。",
+          "verdict": "avoid",
+          "outcome": "未確認の利用者に接続経路を与える一方で、アプリケーションの認可エラーは未解決のままです。",
+          "explain": "プライベート ネットワーク上の場所だけでは、呼び出し元の ID や権限は確立されません。意図した接続だけを承認し、アプリケーションの認可は別途適用します。"
+        },
+        {
+          "label": "要求に対するアプリケーションの ID と認可判断を確認し、プライベート エンドポイント経路は変更しないでください。",
+          "verdict": "best",
+          "outcome": "チームはネットワーク接続とサービス側のアプリケーション アクセス判断を切り分けます。",
+          "explain": "Private Link が提供するのはプライベート接続であり、アプリケーション認可ではありません。ネットワーク アクセスを広げずに、呼び出し元の ID とサービス権限を確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - プロバイダー側のリソースをプライベート エンドポイントと呼ぶこと。プロバイダーは Private Link service を公開し、コンシューマーがプライベート エンドポイントを作成します。
 - 標準的な Private Link service アーキテクチャで Basic Load Balancer を使うこと。文書化されたサービス経路には Standard Load Balancer が必要です。
 - NAT IP をコンシューマーのエンドポイント アドレスとして扱うこと。これはプロバイダー側で変換された送信元アドレスです。
 - 保留中の承認ではトラフィックがブロックされることを忘れること。両側で接続状態を確認してください。
 - プロバイダーがコンシューマーへの接続を開始できると思い込むこと。一方向の接続はコンシューマーが開始します。
 - プライベート接続だけを認可制御として使用すること。アプリケーション ID と最小権限も適用してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - プロバイダー側の Private Link service とコンシューマー側のプライベート エンドポイントを区別する。
 - 標準的なサービス アーキテクチャで Standard Load Balancer とプロバイダーの NAT サブネットを特定する。
 - コンシューマー接続でエイリアスまたはリソース ID と正しいターゲット サブリソースを使用する。
 - 保留中、承認済み、拒否済み、切断済みの接続状態を判断する。
 - 必要な範囲と信頼境界に応じて、Private Link service、サービス エンドポイント、VNet ピアリングを選択する。
+:::
 
 ## まとめ
 

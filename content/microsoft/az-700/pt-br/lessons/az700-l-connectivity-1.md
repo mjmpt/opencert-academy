@@ -1,16 +1,55 @@
 ---
 id: az700-l-connectivity-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: pt-br
 title: Projetar gateways VPN site a site do Azure
-summary: Selecione um modelo de VPN site a site, uma configuração de gateway e um
-  desenho de disponibilidade, depois solucione problemas nas rotas e no caminho do
-  túnel.
+summary: Selecione um modelo de VPN site a site, uma configuração de gateway e um desenho de disponibilidade, depois solucione problemas nas rotas
+  e no caminho do túnel.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Design a site-to-site VPN connection
+  - Select an appropriate virtual network gateway stock-keeping unit
+  - Diagnose and resolve virtual network gateway connectivity issues
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: About VPN Gateway (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A virtual network gateway is composed of two or more Azure-managed VMs
+  - The gateway type determines how the virtual network gateway is used
+  - Route-based VPN gateways are built on a different platform
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+  title: Create a site-to-site VPN connection (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create a local network gateway
+  - Azure VPN gateway and your on-premises VPN device
+  - In this tutorial, you use the Azure portal
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: About gateway SKUs (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - SKU that satisfies your requirements based on the types of workloads
+  - They have zone-redundant options and are recommended for all new deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um distribuidor regional de peças está transferindo seus sistemas de estoque e despacho para o Azure. Seu datacenter tem dois circuitos de internet e um par de firewalls de borda, enquanto o aplicativo no Azure precisa continuar acessível durante a manutenção planejada de qualquer um dos dispositivos de borda. Uma revisão de projeto identifica que a conexão de gateway VPN única proposta deixaria um ponto único de falha oculto. Você precisa escolher o formato do gateway, selecionar um SKU adequado e criar o lado do Azure de uma conexão site a site (S2S), sem confundir redundância do gateway com disponibilidade completa do aplicativo.
+:::
 
 ## O que você precisa saber
 
@@ -111,23 +150,27 @@ Para o modo ativo-ativo, planeje os dois endpoints públicos do Azure e estabele
 | Prefixos estáticos | Os intervalos remotos mudam raramente e são gerenciados por controle de alterações | Atualize os prefixos do gateway de rede local após cada alteração aprovada |
 | BGP | Há suporte para troca de rotas, reduzindo a manutenção manual das rotas | Verifique o estado do peer, as rotas anunciadas e os caminhos selecionados |
 
-## Armadilhas comuns
+:::predict O projeto S2S proposto pelo distribuidor usa uma única conexão de gateway VPN, e qualquer um dos firewalls de borda pode passar por manutenção. Que projeto de gateway e conexão deve ser validado?
+Use um gateway VPN ativo-ativo com redundância de zona e represente as duas bordas locais como conexões compatíveis; em seguida, verifique rotas e failover por cada caminho. A resiliência das instâncias do gateway não comprova, por si só, a disponibilidade da aplicação, então teste o serviço completo durante uma janela controlada de manutenção da borda.
+:::
 
+:::warning Armadilhas comuns
 - **Tratar um gateway de rede local como se fosse o dispositivo remoto.** Ele contém metadados do Azure sobre o endpoint remoto e seus prefixos. O dispositivo VPN físico ou virtual ainda precisa de sua própria configuração.
 - **Escolher um SKU de gateway com base em um diagrama antigo.** Verifique novamente a região atual e a matriz de capacidades. Valide em conjunto os requisitos de taxa de transferência, número de túneis, BGP e redundância.
 - **Considerar altamente disponível um único túnel.** Identifique os domínios de falha dos lados do Azure e do cliente. Teste o caminho alternativo durante uma janela controlada.
 - **Usar seletores de política quando forem necessários recursos baseados em rotas.** Confirme o requisito do parceiro e as limitações do Azure antes de selecionar um modo.
 - **Manter prefixos remotos desatualizados no gateway de rede local.** O estabelecimento do túnel não garante o roteamento correto. Compare as tabelas de rotas do Azure e do dispositivo remoto após cada alteração de rede.
 - **Alterar as configurações IKE antes de verificar a conectividade.** Verifique a acessibilidade do endpoint público, o tratamento de UDP/IPsec, a sobreposição de endereços e as rotas antes de ajustar as propostas.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe o gateway de rede virtual ao lado do Azure e o gateway de rede local à descrição do endpoint remoto.
 - Compare os seletores baseados em políticas com o encaminhamento baseado em rotas e reconheça as diferenças de recursos.
 - Selecione um SKU de gateway VPN com suporte atual somente após compará-lo com os recursos e a escala necessários.
 - Diferencie ativo-ativo, ativo-em espera e resiliência de zona, incluindo o requisito para a borda do cliente.
 - Solucione problemas do túnel, da troca de rotas, da rota efetiva, da política de segurança e do caminho de retorno como verificações separadas.
 - Inclua o Azure Extended Network no escopo do objetivo S2S e saiba quando um cenário de extensão documentado se aplica.
+:::
 
 ## Resumo
 

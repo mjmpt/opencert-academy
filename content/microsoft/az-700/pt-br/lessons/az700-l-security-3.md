@@ -1,16 +1,49 @@
 ---
 id: az700-l-security-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
 lang: pt-br
 title: Desenhar e configurar políticas de WAF do Azure
-summary: Posicione políticas de WAF no ponto correto de aplicação HTTP, ajuste regras
-  gerenciadas e personalizadas e passe da detecção à prevenção com evidências dos
-  logs.
+summary: Posicione políticas de WAF no ponto correto de aplicação HTTP, ajuste regras gerenciadas e personalizadas e passe da detecção à prevenção
+  com evidências dos logs.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A WAF policy is a standalone Azure resource that contains
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+  - WAF operates only at Layer 7 and understands HTTP semantics
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-policy-settings
+  title: Policy settings for Web Application Firewall in Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A web application firewall (WAF) policy allows you to control access
+  - the WAF doesn't take any actions other than to monitor and log
+  - the WAF takes the specified action if a request matches a rule
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - All new Web Application Firewall's WAF settings
+  - In Detection mode, WAF doesn't block any requests
+  - matching rules defined in the Microsoft Managed Rulesets you selected are blocked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa varejista opera uma loja pública pelo Azure Front Door e um aplicativo regional de pedidos atrás do Application Gateway. Uma revisão de segurança exige proteções gerenciadas contra ataques comuns à Web, mas a equipe do aplicativo usa parâmetros de consulta personalizados que podem gerar falsos positivos. A equipe precisa escolher o posicionamento correto do WAF, ajustar o comportamento da política com segurança e associar as políticas ao listener ou endpoint pretendido.
+:::
 
 ## O que você precisa saber
 
@@ -82,22 +115,77 @@ Esse recurso de política ainda precisa de uma configuração de regras gerencia
 
 Quando uma solicitação for bloqueada após a mudança para o modo de prevenção, correlacione a solicitação do cliente com o log do WAF e a regra correspondente. Se o evento for legítimo, identifique o ajuste seguro mais restrito. Se for malicioso, mantenha o bloqueio e use o log como evidência do incidente. Verifique separadamente a resposta do aplicativo, pois um 403 também pode ter origem na autorização do aplicativo ou em outro proxy.
 
-## Armadilhas comuns
+### Caso trabalhado: revisão do ajuste de WAF
 
+Mantenha precisas as evidências da solicitação: produto, listener ou rota, origem, horário, caminho, regra correspondente, ação e componente indicado no log. Front Door e Application Gateway podem inspecionar a solicitação, portanto identifique qual ponto de aplicação gerou o evento. Uma resposta bem-sucedida na borda não comprova que o gateway regional aceitou a mesma solicitação, e uma exceção de uma política não se aplica a outra.
+
+O modo de detecção ajuda a observar correspondências durante o ajuste, mas não as bloqueia. O modo de prevenção pode bloquear uma solicitação legítima quando uma regra gerenciada interpreta um campo específico da aplicação como suspeito. Reproduza a solicitação em teste, determine se a aplicação precisa do campo e limite qualquer exceção ao menor seletor e à política. Teste uma solicitação normal e outra representativa de ataque. Revise o resultado com responsáveis pela aplicação e segurança antes de promover a mudança. Se as evidências não confirmarem falso positivo, mantenha a proteção e investigue o comportamento da aplicação.
+:::predict Uma política WAF do Application Gateway em modo de prevenção bloqueia um webhook de parceiro, enquanto solicitações do Front Door à loja funcionam. O log cita uma regra gerenciada e um campo específico. O que verificar antes de mudar a política?
+Confirme que a solicitação entrou pelo listener esperado do Application Gateway, examine a regra e o campo correspondentes e reproduza o webhook legítimo em ambiente controlado. Se a aplicação precisar do campo, considere somente uma exceção restrita à variável e ao seletor confirmados, depois teste solicitações legítimas e semelhantes a ataque. Mantenha separadas as evidências do Front Door, pois as políticas protegem pontos diferentes. Não desative globalmente o conjunto de regras gerenciadas para restaurar uma solicitação.
+:::
+
+```oca-lab
+{
+  "id": "az700-waf-false-positive-scope",
+  "type": "branch",
+  "title": "Ajuste um falso positivo de WAF sem enfraquecer a política",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "No modo de detecção, o log WAF do Application Gateway mostra correspondência de regra gerenciada em `searchText` para um webhook de parceiro válido. O que o responsável deve fazer antes de ativar a prevenção?",
+      "choices": [
+        {
+          "label": "Reproduza a solicitação válida, confirme o campo necessário e teste uma exceção restrita e solicitações semelhantes a ataque.",
+          "verdict": "best",
+          "outcome": "O responsável pode ajustar o conflito confirmado e verificar se padrões maliciosos continuam detectáveis.",
+          "explain": "Exceções devem se limitar à menor variável e seletor confirmados. Valide tráfego de negócio e entrada semelhante a ataque antes de mudar a aplicação.",
+          "next": "second"
+        },
+        {
+          "label": "Desative o conjunto de regras gerenciadas porque uma solicitação válida correspondeu a ele.",
+          "verdict": "avoid",
+          "outcome": "A mudança remove proteções mais amplas sem comprovar que todo tráfego correspondente é seguro.",
+          "explain": "Um falso positivo isolado não justifica desativar detecção gerenciada sem relação. Reproduza a solicitação e identifique primeiro a regra e variável exatas."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A exceção foi testada. O que verificar antes de declarar que o WAF protege a loja e a rota do parceiro?",
+      "choices": [
+        {
+          "label": "Confie no nome do recurso de política e em uma resposta bem-sucedida da loja como prova das duas rotas.",
+          "verdict": "avoid",
+          "outcome": "A rota do parceiro pode continuar desprotegida mesmo quando a solicitação da loja funciona.",
+          "explain": "A existência da política não comprova associação ou aplicação a cada caminho. Valide cada escopo de produto e as evidências da solicitação correspondente."
+        },
+        {
+          "label": "Verifique a associação da política nos escopos reais do Front Door e do Application Gateway e confirme que nenhum caminho direto não pretendido contorna a inspeção.",
+          "verdict": "best",
+          "outcome": "A revisão confirma que cada caminho de solicitação alcança a política prevista para seu ponto de aplicação.",
+          "explain": "Uma política WAF protege somente o tráfego que chega ao escopo associado. Confira a rota e o listener reais e teste qualquer caminho alternativo até a origem."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Manter uma política de produção no modo de detecção.** A detecção registra correspondências, mas permite as solicitações. Passe à prevenção quando os ajustes estiverem concluídos e o requisito de bloqueio estiver ativo.
 - **Criar uma política sem associá-la.** Verifique o escopo da política no endpoint real do Front Door ou no listener e na rota do Application Gateway.
 - **Presumir que a política de borda protege o acesso direto à origem.** Revise as rotas públicas alternativas e feche os caminhos que contornam o ponto de aplicação pretendido.
 - **Adicionar uma exclusão ampla para um falso positivo.** Isente somente o componente exato da solicitação e a regra que foram validados.
 - **Copiar uma escolha de conjunto de regras entre produtos sem verificar a compatibilidade.** Confirme o nível, o produto e a versão atual do conjunto de regras.
 - **Tratar uma solicitação bloqueada como prova de que o WAF a bloqueou.** Correlacione horários, política, regra e logs de diagnóstico antes de alterar a configuração.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecionar o posicionamento do WAF do Front Door ou do Application Gateway com base na arquitetura do tráfego.
 - Diferenciar o modo de detecção do modo de prevenção e explicar o efeito nas solicitações.
 - Configurar uma política com regras gerenciadas, regras personalizadas e exclusões de escopo restrito.
 - Escolher o escopo de associação de política adequado para domínios, gateways, listeners ou caminhos.
 - Diagnosticar um falso positivo usando os logs do WAF antes de ajustar a política.
+:::
 
 ## Resumo
 

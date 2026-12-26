@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: it
 title: Pianificare subnet delegate e risorse con IP pubblico
-summary: Associare i confini delle subnet ai requisiti dei servizi Azure, distinguere
-  le subnet condivise da quelle dedicate ai servizi e pianificare prefissi IP pubblici
-  e prefissi di indirizzi personalizzati.
+summary: Associare i confini delle subnet ai requisiti dei servizi Azure, distinguere le subnet condivise da quelle dedicate ai servizi e pianificare
+  prefissi IP pubblici e prefissi di indirizzi personalizzati.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un provider sanitario sta standardizzando i piani delle subnet per una nuova area di Azure. Il team della piattaforma vuole collocare un servizio applicativo delegato, Private Endpoint, Azure Firewall e un Application Gateway in un'unica subnet ampia per semplificare la gestione degli indirizzi. L'architetto della sicurezza respinge la proposta perché la titolarità dei servizi e i requisiti dei criteri sono diversi, e chiede un piano rivisto che supporti anche allowlist di uscita stabili.
+:::
 
 ## Informazioni da conoscere
 
@@ -82,22 +104,27 @@ Il comando crea il prefisso, non le singole risorse IP pubbliche delle macchine 
 
 Per BYOIP, il team non inserisce direttamente l'intervallo di indirizzi esistente nello spazio di indirizzi privati di una VNet. Verifica la proprietà del prefisso pubblico e segue la procedura di onboarding di Custom IP Prefix. Attende il completamento della convalida e del provisioning prima di annunciare l'intervallo da Azure. Solo allora distribuisce le risorse IP pubbliche compatibili e pianifica le modifiche al DNS esterno e al firewall. In questo modo evita un periodo in cui un indirizzo è stato ritirato da un provider ma non è ancora raggiungibile dall'altro.
 
-## Errori comuni
+:::predict Il VNet regionale ha un `/20` approvato; tre VM necessitano di un egress stabile autorizzato dalla allowlist del partner e ne sono pianificate altre due. Che cosa deve verificare il proprietario prima di scegliere il prefisso Public IP?
 
+Confermare che un Public IP Prefix `/29` fornisce otto indirizzi, verificare la quota regionale e il supporto degli indirizzi derivati dal prefisso per il tipo di risorsa selezionato, quindi riservare le subnet delegated e di servizio separate agli usi documentati. Registrare il team proprietario delle modifiche alle policy di subnet e associare solo le risorse outbound approvate.
+:::
+
+:::warning Errori comuni
 - Trattare delega, service endpoint e Private Endpoint come sinonimi. Associa ogni requisito al meccanismo di rete pertinente.
 - Inserire risorse non correlate in una subnet riservata a un servizio Azure specifico. Prima della distribuzione, verifica se il servizio richiede una subnet dedicata.
 - Presumere che tutti i servizi consentano la condivisione delle subnet. Verifica i requisiti specifici del servizio e il confine dei criteri previsto.
 - Dimensionare un Public IP Prefix solo per gli indirizzi necessari oggi. La dimensione del prefisso è fissa e la dimensione totale viene conteggiata nella quota.
 - Presumere che un Public IP Prefix crei singole risorse IP pubbliche. Crea e associa separatamente i singoli indirizzi.
 - Trattare BYOIP come uno spostamento immediato degli indirizzi. Completa la convalida della proprietà e il provisioning di Azure prima di modificare gli annunci esterni.
+:::
 
-## Punti d'esame
-
+:::exam-lens Punti d'esame
 - Associa subnet, delega e requisiti di dedicazione o condivisione di un servizio allo scenario.
 - Distingui la delega di una subnet da un service endpoint e da un Private Endpoint.
 - Riconosci quando è utile un intervallo pubblico contiguo noto e considera la quota calcolata sulla dimensione del prefisso.
 - Scegli tra Azure Public IP Prefix e Custom IP Prefix in base al proprietario dell'intervallo pubblico.
 - Individua la necessità di associare singole risorse IP pubbliche alle risorse supportate dopo la creazione del prefisso.
+:::
 
 ## Riepilogo
 

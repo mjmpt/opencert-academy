@@ -40,9 +40,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare analytics team is expanding remote access from a small Windows pilot to Windows and macOS devices. The security architecture calls for Microsoft Entra sign-in, while a legacy contractor group still authenticates through a RADIUS service. The current gateway profile was generated before the new client pool and DNS settings were approved. You must configure the authentication path, publish a correct client package, and troubleshoot user reports without weakening access controls.
+:::
 
 ## What you need to know
 
@@ -113,22 +113,71 @@ When the gateway address pool or DNS server changes, the administrator creates a
 | RADIUS | Authentication decision from central RADIUS service | Gateway reachability and RADIUS service health | Gateway event and matching RADIUS log entry |
 | Certificate | Client certificate chaining to configured trusted root | Issuance, private-key protection, renewal, and revocation | Certificate chain, validity, and client store |
 
-## Common pitfalls
+:::predict Windows and macOS users need Entra authentication, while contractors still use RADIUS; the generated client profile predates an approved pool and DNS change. What should be corrected first?
+Confirm the gateway authentication prerequisites and client platform support, regenerate the profile with the approved pool and DNS settings, and distribute the correct package to each user group. Keep the contractor RADIUS path separately tested and retain its intended access scope.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-2b-client-auth-profile",
+  "type": "branch",
+  "title": "Publish the correct P2S profile for each user group",
+  "start": "profile",
+  "nodes": {
+    "profile": {
+      "prompt": "A Windows and macOS pilot needs Entra authentication, but the current package predates an approved address pool and DNS change. What should the team do first?",
+      "choices": [
+        {
+          "label": "Edit the old package on each laptop and leave the gateway profile unchanged.",
+          "verdict": "avoid",
+          "outcome": "Client configurations can diverge from the gateway and from one another.",
+          "explain": "The profile must match approved gateway settings. A repeatable generated package gives the pilot consistent routes and DNS configuration."
+        },
+        {
+          "label": "Verify gateway and client prerequisites, then generate and test a fresh Entra profile with the approved pool and DNS values.",
+          "verdict": "best",
+          "outcome": "The package matches the current approved configuration and the tested client platforms.",
+          "explain": "A stale client package can carry outdated pool or DNS settings. Confirm platform support and publish a fresh profile before distributing it.",
+          "next": "contractor"
+        }
+      ]
+    },
+    "contractor": {
+      "prompt": "Contractors still use RADIUS. How should their access path be handled during the Entra rollout?",
+      "choices": [
+        {
+          "label": "Keep RADIUS as a separately documented and tested authentication path with its intended user and network scope.",
+          "verdict": "best",
+          "outcome": "The workforce migration can proceed without silently broadening or breaking contractor access.",
+          "explain": "The scenario requires two authentication groups. Validate each path and keep its access scope explicit rather than assuming one profile fits both."
+        },
+        {
+          "label": "Switch contractors to the Entra profile without checking identity readiness or their client compatibility.",
+          "verdict": "avoid",
+          "outcome": "Contractors may lose access or receive a profile whose authentication requirements they cannot satisfy.",
+          "explain": "Authentication method, user readiness, and client support must be verified for each group before a profile change."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Using a profile for the wrong authentication mode.** Generate and distribute the package associated with the configured tunnel and identity method.
 - **Assuming identity sign-in grants broad network access.** Apply network and application authorization after authentication.
 - **Ignoring RADIUS reachability.** A correct user policy cannot help if the gateway cannot contact the server.
 - **Sharing certificate private keys.** Issue device-appropriate credentials and protect their lifecycle.
 - **Testing only one operating system.** Validate actual client versions, profile imports, and certificate stores on each supported platform.
 - **Confusing connection status with DNS or application success.** Test the resolver, private name, route, and application port as separate steps.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Configure Entra ID, RADIUS, or certificate authentication only with compatible tunnel and client requirements.
 - Identify the role of tenant settings, user assignment, RADIUS reachability, and trusted certificate roots.
 - Select and distribute the correct client configuration package.
 - Troubleshoot sign-in, tunnel formation, routes, DNS, and application access as distinct stages.
 - Recognize that client OS and client software requirements affect the design.
+:::
 
 ## Summary
 

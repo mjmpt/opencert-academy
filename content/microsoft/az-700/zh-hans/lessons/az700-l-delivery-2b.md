@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: zh-hans
 title: 配置 Application Gateway TLS 和重写行为
 summary: 选择 TLS 的终止位置，在需要时保留到后端的加密，并在请求处理的正确阶段应用重写规则。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings
+  title: Azure Application Gateway HTTP settings configuration (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - for layer 7 proxy configurations that support HTTP and HTTPS protocols
+  - for layer 4 proxy (preview) configurations that support TLS
+  - host name application gateway allows for the connection
+  - pick host name from backend address
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - add, remove, or update HTTP request and response headers
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+  - application gateway evaluates the contents of the http(s) requests and responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某医疗门户已将其公共 TLS 终结点迁移到 Application Gateway。合规审查发现，从网关到患者记录服务的流量仍使用 HTTP，并且一个旧版应用还需要添加响应标头，并将旧 URL 路径映射到新路由。网络工程师必须纠正传输安全，同时将重写范围限制到足够精确，以免更改无关请求。
+:::
 
 ## 需要了解的内容
 
@@ -52,22 +81,26 @@ HTTP 设置还定义后端端口、请求超时、亲和性、连接排空和其
 
 验证矩阵包括外部 TLS 握手、证书主机名和到期时间检查、后端探测状态、一项匹配的重写、一项不匹配的请求，以及应用访问日志中显示的最终后端路径。推出期间，某个 canary 主机名会使用新的规则集。如果重写将有效流量发送到不存在的路由，请移除重写关联或恢复之前的规则集，同时保留侦听器和后端池。这样可以将回滚范围限制在发生变化的行为。
 
-## 常见问题
+:::predict `records.fabrikam.example` 侦听器已完成客户端 TLS 握手，但网关到后端的连接改为 HTTPS 8443 端口后，请求记录服务失败。后端证书的名称是 `records.internal.fabrikam.example`。哪些检查能区分 TLS 身份问题和重写问题？
+首先检查后端 TLS 证据：确认后端设置使用 HTTPS 8443，配置的后端主机行为与证书及服务要求相符，并确认探测使用所需主机名和就绪路径。确认网关子网可以访问该端口。然后检查应用程序日志中的后端路径，并比较符合旧规则的请求与不符合规则的请求。重写只会影响满足其条件的请求，而响应标头操作无法修复在收到后端响应之前就已失败的握手。如果规则只更改路径，应保留查询字符串。按此顺序检查，可以确定故障发生在后端连接建立期间，还是请求到达应用程序之后。
+:::
 
+:::warning 常见问题
 - 以为 HTTPS 侦听器会自动加密网关到后端的链路。
 - 配置后端 HTTPS 时，没有使主机名、证书、端口和探测要求相互匹配。
 - 当要求是让客户端导航到新地址时，却使用 URL 重写。
 - 试图通过更改响应标头来解决发生在后端响应生成之前的故障。
 - 重写范围过广的路径模式，导致运行状况检查或静态资源也被匹配。
 - URL 重写期间忘记保留查询参数或有意转换查询参数。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将侦听器 TLS 和后端 TLS 视为彼此独立的配置决策。
 - 使后端主机名和端口行为与后端证书和应用相匹配。
 - 区分内部 URL 重写与客户端可见的重定向。
 - 识别请求和响应标头重写的适用场景及其条件。
 - 使用匹配和不匹配的流量验证重写。
+:::
 
 ## 总结
 

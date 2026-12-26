@@ -1,15 +1,48 @@
 ---
 id: az700-l-connectivity-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: ko
 title: 사이트 간 VPN 경로 및 정책 문제 해결
-summary: 안정적인 Azure VPN 터널에서의 협상, IPsec 정책, 라우팅, 반환 경로 및 Azure Extended Network 설계
-  문제를 격리합니다.
+summary: 안정적인 Azure VPN 터널에서의 협상, IPsec 정책, 라우팅, 반환 경로 및 Azure Extended Network 설계 문제를 격리합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an IPsec/Internet Key Exchange (IKE) policy
+  - Diagnose and resolve virtual network gateway connectivity issues
+  - Implement Azure Extended Network Design, implement, and manage
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: VPN Gateway configuration settings (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - The gateway VMs contain routing tables and run specific gateway services
+  - Route-based VPN gateways are built on a different platform
+  - The gateway type determines how the virtual network gateway is used
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Extend your on-premises subnets into Azure using extended network for Azure (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - stretch an on-premises subnet into Azure
+  - keep their original on-premises private IP addresses
+  - a bidirectional VXLAN tunnel between two Windows Server 2019 VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조업체의 Azure VPN 터널은 안정적으로 작동하지만, 사용자는 한 서브넷에서 데이터센터의 새 애플리케이션에 연결할 수 없다고 보고합니다. 패킷 캡처에는 터널로 유입되는 트래픽이 보이지만 응답은 없습니다. 네트워크 팀은 방화벽 교체도 계획하고 있으며, 변경 중에도 서비스를 유지해야 합니다. 담당자는 계층별로 장애 원인을 격리하고, IPsec 정책을 확인하며, 장애 조치 계획을 측정 가능한 방식으로 수립해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -50,14 +83,14 @@ Azure Extended Network는 학습 안내서에 포함된 목표별 하위 기술�
 유지 관리 시간 동안 다음과 같은 구조화된 텍스트로 실제 테스트 기록을 보관할 수 있습니다.
 
 ```text
-Test: warehouse-to-inventory
-Source: 10.51.12.25
-Destination: 10.20.44.18:443
-Azure effective route: Virtual network gateway
-Customer route to 10.51.0.0/16: VPN interface
-IKE/IPsec state: established
-Application result: TCP handshake succeeds
-Return path: symmetric through VPN
+테스트: warehouse-to-inventory
+원본: 10.51.12.25
+대상: 10.20.44.18:443
+Azure 유효 경로: Virtual network gateway
+고객 경로 10.51.0.0/16으로: VPN 인터페이스
+IKE/IPsec 상태: 설정됨
+애플리케이션 결과: TCP 핸드셰이크 성공
+반환 경로: VPN을 통한 대칭 경로
 ```
 
 이 기록을 통해 “VPN이 연결됨”이라는 표현을 테스트 가능한 진술로 바꿀 수 있습니다. 나중에 서비스가 실패하면 유효 경로, 피어 상태, 패킷 카운터를 이 기준선과 비교합니다. 티켓에 비밀 정보나 전체 패킷 페이로드를 포함하지 마세요. 패킷 캡처는 필요한 메타데이터로 제한하고 조직의 데이터 처리 규칙에 따라 보호해야 합니다.
@@ -74,22 +107,71 @@ Return path: symmetric through VPN
 | 한 애플리케이션 포트만 실패 | NSG, 방화벽 및 호스트 규칙 | 보안 정책 또는 서비스 리스너 |
 | 장애 조치 중 트래픽 실패 | 양쪽 터널 상태와 경로 수렴 | 중복 구성 또는 원격 에지 |
 
-## 흔한 실수
+:::predict 터널이 연결되어 트래픽이 들어가지만 새 데이터 센터 서브넷에서 응답이 없다. 방화벽 교체도 예정되어 있다. 엔지니어는 무엇을 조사하고 입증해야 하는가?
+새 서브넷에 대해 광고 및 학습된 접두사, 유효 경로와 반환 경로를 확인한 다음 IKE/IPsec 설정과 방화벽 정책이 일치하는지 확인한다. 기준 연결성을 기록하고 교체 중 두 터널 경로를 테스트하여 장애 조치를 가정이 아니라 측정으로 확인한다.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-1b-route-failover",
+  "type": "branch",
+  "title": "누락된 데이터 센터 서브넷을 추적하고 방화벽 유지보수를 연습한다",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "VPN이 설정되고 패킷이 들어가지만 새 데이터 센터 서브넷에서 응답하지 않는다. 먼저 무엇을 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "Azure에서 학습된 경로의 새 접두사와 데이터 센터의 반환 경로 광고를 비교한 다음 유효 경로를 확인한다.",
+          "verdict": "best",
+          "outcome": "이 조사는 이 특정 서브넷에 대해 양방향 모두 유효한 경로가 있는지 확인한다.",
+          "explain": "터널이 연결되어 있다는 것은 제어 평면 연결을 입증할 뿐, 새 접두사가 모두 광고되거나 반환 경로가 있다는 뜻은 아니다. 양쪽 끝의 경로 증거를 확인한다.",
+          "next": "maintenance"
+        },
+        {
+          "label": "터널이 이미 설정되었으므로 VPN 게이트웨이를 즉시 다시 만든다.",
+          "verdict": "avoid",
+          "outcome": "광범위한 게이트웨이 변경은 누락된 서브넷 경로를 찾지 못한 채 작동 중인 터널을 중단할 위험이 있다.",
+          "explain": "터널이 활성 상태인데 증상은 특정 접두사에만 나타난다. 게이트웨이를 교체하기 전에 광고와 유효 경로를 추적한다."
+        }
+      ]
+    },
+    "maintenance": {
+      "prompt": "수정 후 경로가 작동하고 에지 방화벽 하나를 교체할 예정이다. 변경 기록에 무엇을 요구해야 하는가?",
+      "choices": [
+        {
+          "label": "대체 터널이 구성에 보이므로 정상이라고 가정하고 변경을 종료한다.",
+          "verdict": "avoid",
+          "outcome": "기본 에지를 사용할 수 없을 때 트래픽이 성공적으로 이동한다는 관찰 증거가 계획에 없다.",
+          "explain": "구성에 있다고 해서 경로 수렴이나 애플리케이션 연결성이 입증되지는 않는다. 예정된 유지보수 중 경로를 측정한다."
+        },
+        {
+          "label": "승인된 유지보수 기간에 기준 연결성을 기록하고 대체 터널, 반환 경로, 애플리케이션 경로를 테스트한다.",
+          "verdict": "best",
+          "outcome": "팀은 실제 장애 조치 동작을 확인하고 대체 경로가 불완전하면 서비스를 복구할 수 있다.",
+          "explain": "두 번째 경로가 구성되어 있다고 장애 조치가 작동한다는 뜻은 아니다. 통제된 변경 조건에서 양방향 경로와 남은 에지를 통한 애플리케이션을 테스트한다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔한 실수
 - **연결됨 상태를 애플리케이션 연결 가능성의 증거로 취급하기.** 실제 원본, 대상, 포트, 역방향 경로를 검증합니다.
 - **경로를 확인하기 전에 암호화 설정 변경하기.** 먼저 IKE가 설정되었는지, 올바른 경로가 선택되었는지 확인합니다.
 - **Azure 쪽만 업데이트하기.** 피어 엔드포인트, 정책 매개 변수, 경로는 양쪽 담당자의 변경 계획에서 일치해야 합니다.
 - **반환 경로 무시하기.** 요청이 원격 네트워크에 도달하더라도 상태 저장 방화벽은 비대칭 트래픽을 삭제할 수 있습니다.
 - **Azure Extended Network를 범용 주소 중첩 해결 방법으로 가정하기.** 현재 Learn 설명서에서 정확한 지원 시나리오와 설계 경계를 확인합니다.
 - **대기 경로 테스트를 빠뜨리기.** 중복 경로 다이어그램만으로 장애 조치, 경로 수렴, 애플리케이션 복구가 작동한다는 증거가 되지 않습니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 터널 협상에서 경로 선택, 보안 필터링, 애플리케이션 응답 순서로 조사합니다.
 - IPsec/IKE 정책 불일치가 타당한 원인인 경우와 경로 증거가 다른 원인을 가리키는 경우를 구분합니다.
 - 오래된 접두사, 선택자 문제, 반환 경로 실패를 구별합니다.
 - Azure Extended Network를 자체적인 최신 설명서 확인이 필요한 특정 범위의 하위 기술로 취급합니다.
 - 제어 플레인의 연결 상태와 실제 데이터 플레인 상태를 구분하는 진단 방법을 선택합니다.
+:::
 
 ## 요약
 

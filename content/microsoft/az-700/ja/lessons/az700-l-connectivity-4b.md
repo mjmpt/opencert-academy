@@ -1,14 +1,50 @@
 ---
 id: az700-l-connectivity-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: ja
 title: 仮想ハブのルーティングとネットワーク仮想アプライアンス
 summary: Virtual WAN のルートテーブル、伝播、サードパーティ製 NVA の経路を制御し、予測可能なクラウドトランジットを実現します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing
+  title: About virtual hub routing
+  checked: '2026-12-12'
+  expect:
+  - The routing capabilities in a virtual hub are provided by a router
+  - A virtual hub can contain multiple gateways
+  - A route includes its name, a label, a destination type
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub
+  title: About NVAs in a Virtual WAN hub
+  checked: '2026-12-12'
+  expect:
+  - Customers can deploy select Network Virtual Appliances
+  - Not all Network Virtual Appliances in Azure Marketplace
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub/route-table?view=azure-cli-latest
+  title: Azure CLI virtual hub route table reference
+  checked: '2026-12-12'
+  expect:
+  - List all route tables in the virtual hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるソフトウェア企業は、開発、運用、共有サービスの各 VNet を Virtual WAN ハブに接続しています。サードパーティ製ファイアウォール NVA が、選択したアプリケーション層間と ExpressRoute 接続のデータセンターとの間のトラフィックを検査します。ルート更新後、あるスポークからデータセンターへ到達できるものの、戻りのトラフィックが届かなくなりました。ネットワークエンジニアは、すべてのプレフィックスを NVA 経由にせずに、ルートの関連付け、伝播、次ホップの動作を調査する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,12 +91,12 @@ Network Watcher と接続のトラブルシューティングツールは、Azur
 トラブルシューティングの記録には、具体的な経路を記載します。
 
 ```text
-Flow: 10.30.4.12:ephemeral -> 10.90.8.25:443
-Spoke association: rt-app-inspection
-Destination route: 10.90.0.0/16 via hub NVA
-NVA egress route: 10.90.0.0/16 via ExpressRoute path
-Return route: 10.30.0.0/16 through the same hub inspection path
-Evidence: VM effective route, hub route table, NVA session log
+通信フロー: 10.30.4.12:ephemeral -> 10.90.8.25:443
+スポークの関連付け: rt-app-inspection
+宛先ルート: 10.90.0.0/16、ハブ NVA 経由
+NVA の送信ルート: 10.90.0.0/16、ExpressRoute 経由
+戻りルート: 10.30.0.0/16、同じハブ検査経路を通過
+証拠: VM の有効なルート、ハブのルート テーブル、NVA セッション ログ
 ```
 
 値は例です。承認されたアドレスを使用し、機密性の高いパケット内容をチケットに記載しないでください。変更後は、両方向と別のアプリケーションフローをテストします。無関係なプレフィックスが引き続き意図した経路を使うことも確認します。変更前後のルートテーブルを保存し、関連付けまたは伝播の設定を以前の状態に戻せるようにします。
@@ -78,22 +114,27 @@ az network vhub route-table list \
 
 次に、該当するテーブルを調べ、プレフィックスと次ホップを想定するトラフィックフローと比較します。CLI のクエリでは、NVA 自体のセキュリティポリシーや戻りルーティングは検証できません。
 
-## よくある落とし穴
+:::predict `10.30.4.12:ephemeral -> 10.90.8.25:443` の通信は `rt-app-inspection` を選択し、宛先の次ホップはハブの NVA 経由ですが、スポークに応答が届きません。次に比較すべき経路の証拠は何ですか？
 
+NVA の `10.90.0.0/16` 宛て送信経路、アプライアンスのセッション情報、さらに `10.30.0.0/16` 宛ての戻り経路が同じステートフル検査経路を通ることを確認します。伝播や関連付けを変更する前に、ハブのルートテーブルと VM の実効ルートを意図した通信経路と比較します。順方向のルートだけでは、戻りパケットが適合する経路を通ったか判断できません。
+:::
+
+:::warning よくある落とし穴
 - 関連付けと伝播を混同する。前者は接続が使用するテーブルを選択し、後者は接続のルートをどこで学習するかを制御します。
 - 容量や戻りルートを確認せず、すべてのプレフィックスを NVA 経由にする。検査対象を必要なトラフィックに限定します。
 - Azure でルートが見えることを、パケットがアプライアンスを通過した証拠だと考える。NVA のポリシーとセッションの証跡を確認します。
 - ステートフルファイアウォールを通る非対称ルーティングを無視する。両方向を追跡します。
 - サポート対象外の汎用アプライアンスモデルをデプロイし、マネージドハブ統合を期待する。サポート対象の製品とデプロイ方法を確認します。
 - 送信元 VM だけからデバッグする。ハブ、NVA、宛先側の戻りルートも調べます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - テーブル、関連付け、伝播、ラベルを使った仮想ハブのルーティングを説明する。
 - フローを処理するルートテーブルと次ホップを特定する。
 - サポート対象のサードパーティ製 NVA をクラウド接続に統合する。
 - ルートの欠落と非対称な戻り経路を診断する。
 - 選択的な検査を維持し、無関係なルートへの影響を確認する。
+:::
 
 ## まとめ
 

@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: ko
 title: VNet 이름 확인 및 DNS 영역 구성
-summary: VNet에 Azure 제공 DNS 또는 사용자 지정 DNS를 선택하고, 이름 확인 동작을 구성하며, 적절한 네임스페이스에 공용 및
-  프라이빗 DNS 영역을 사용합니다.
+summary: VNet에 Azure 제공 DNS 또는 사용자 지정 DNS를 선택하고, 이름 확인 동작을 구성하며, 적절한 네임스페이스에 공용 및 프라이빗 DNS 영역을 사용합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances
+  title: Azure Virtual Network name resolution (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure virtual networks support multiple name resolution methods
+- url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+  title: Azure Private DNS overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Private DNS manages and resolves domain names in the virtual network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소매 기업이 웹 계층과 데이터베이스를 새 스포크 VNet으로 이전합니다. 웹 서버는 공용 웹사이트 이름은 확인할 수 있지만 데이터베이스의 프라이빗 이름은 확인하지 못합니다. 지사 사용자는 내부 이름 확인을 위해 온-프레미스 DNS 서버에 계속 의존하고 있습니다. Azure 내부와 하이브리드 경계 전반에서 작동하는 이름 확인 설계가 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -78,22 +100,73 @@ az network private-dns link vnet create \
 
 공용 고객 도메인의 경우 팀은 권한 있는 이름 서버 위임을 조율한 뒤에만 Azure DNS에서 공용 영역을 호스팅합니다. 외부 확인자에서 공용 레코드를 확인하고 대상 엔드포인트와 TLS 인증서가 준비되었는지 점검합니다. 프라이빗 레코드와 공용 레코드에 관련된 이름을 사용할 수 있지만, 팀은 각 권한 영역과 클라이언트 표시 범위를 별도의 설계 결정으로 다룹니다.
 
-## 일반적인 실수
+:::predict 웹 계층은 공용 이름을 확인하지만 새 스포크의 VM은 `orders-db.internal.example`을 확인하지 못한다. 데이터베이스의 비공개 주소는 `10.22.4.10`이다. DNS 담당자는 먼저 무엇을 확인해야 하는가?
 
+비공개 DNS 영역 `internal.example`에 올바른 A 레코드가 있고 애플리케이션 VNet에 연결되어 있는지 확인한다. 연결된 VNet의 VM에서 이름을 확인한 다음 반환된 비공개 주소에 도달할 수 없으면 라우팅과 네트워크 보안을 별도로 확인한다. 공용 이름 확인 성공만으로 비공개 영역 레코드나 VNet 링크가 존재하는 것은 아니다.
+:::
+
+```oca-lab
+{
+  "id": "az700-core2-private-dns-v1",
+  "type": "branch",
+  "title": "비공개 이름 확인과 도달성 분리",
+  "start": "record",
+  "nodes": {
+    "record": {
+      "prompt": "스포크에서 공용 이름은 확인되지만 `orders-db.internal.example`은 확인되지 않는다. 가장 먼저 할 DNS 검사는 무엇인가?",
+      "choices": [
+        {
+          "label": "`internal.example`의 A 레코드를 확인하고 영역이 애플리케이션 VNet에 연결되었는지 확인한 뒤 해당 VNet에서 이름 확인을 테스트한다.",
+          "verdict": "best",
+          "outcome": "결과를 통해 VM이 의도한 비공개 데이터베이스 주소를 받는지 알 수 있다.",
+          "explain": "적절한 링크를 통해 비공개 영역 레코드가 VNet에 표시된다. 공용 DNS 성공이 비공개 설정을 입증하지는 않는다.",
+          "next": "path"
+        },
+        {
+          "label": "VNet DNS 설계를 비공개 데이터베이스의 공용 레코드로 교체한다.",
+          "verdict": "avoid",
+          "outcome": "이 변경은 잘못된 이름 확인 설계를 노출하며 비공개 영역이 보이게 하지도 않는다.",
+          "explain": "이 시나리오에는 비공개 데이터베이스 주소의 비공개 이름 확인이 필요하다."
+        }
+      ]
+    },
+    "path": {
+      "prompt": "연결된 VM은 이제 이름을 `10.22.4.10`으로 확인하지만 애플리케이션 연결은 여전히 실패한다. 팀은 다음에 어떤 증거를 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "네트워크 경로를 확인하기 전에 동일한 A 레코드를 하나 더 추가한다.",
+          "verdict": "avoid",
+          "outcome": "중복 레코드는 확인된 주소로 연결되지 않는 문제를 해결하지 않는다.",
+          "explain": "예상 주소가 확인되면 남은 질문은 중복 DNS 데이터가 아니라 네트워크 도달성이다."
+        },
+        {
+          "label": "애플리케이션-데이터베이스 흐름에 대한 유효 경로와 적용되는 네트워크 보안 규칙을 검토한다.",
+          "verdict": "best",
+          "outcome": "팀은 DNS 성공과 별도 연결 실패를 구분할 수 있다.",
+          "explain": "올바른 비공개 응답이 허용된 경로나 TCP 연결을 입증하지는 않는다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - DNS 구성이 경로를 만든다고 가정합니다. 이름 확인은 주소를 반환하지만 클라이언트가 연결할 수 있는지는 여전히 라우팅과 방화벽 규칙에 달려 있습니다.
 - VNet의 DNS 서버 설정을 변경한 뒤 실행 중인 모든 VM이 즉시 변경될 것으로 기대합니다. 상황에 따라 DHCP 갱신이나 VM 다시 시작을 계획합니다.
 - 프라이빗 DNS 영역을 링크하면 사용자 지정 DNS 서버가 자동으로 그 영역에 질의한다고 기대합니다. 사용자 지정 확인자를 사용하는 클라이언트를 위해 전달 경로를 구성합니다.
 - 상위 영역이나 등록 기관의 위임을 갱신하지 않고 공용 영역을 만듭니다. 위임이 완료될 때까지 인터넷에서 해당 영역은 권한을 갖지 않습니다.
 - 명시적인 서비스 레코드가 필요한 경우에 프라이빗 영역 자동 등록을 사용하도록 설정합니다. 영역의 목적에 필요한 등록 동작을 사용합니다.
 - Azure 제공 DNS가 모든 기업 프라이빗 네임스페이스를 확인한다고 가정합니다. 해당 영역을 위해 사용자 지정 또는 관리형 전달 설계를 제공합니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 이름 출처와 정책 요구 사항을 기준으로 Azure 제공 DNS 또는 사용자 지정 DNS를 선택합니다.
 - 공용 권한 영역과 VNet에 링크된 프라이빗 영역을 구분합니다.
 - VNet 링크가 수행하는 기능과 수행하지 않는 기능을 식별합니다.
 - 지원되는 VM 등록 시나리오에만 자동 등록을 선택합니다.
 - Azure 및 온-프레미스 클라이언트가 동일한 프라이빗 이름을 사용해야 할 때 확인자 경로를 추적합니다.
+:::
 
 ## 요약
 

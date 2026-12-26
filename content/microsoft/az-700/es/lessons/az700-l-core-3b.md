@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: es
 title: Use Route Server y NAT Gateway para necesidades de red distintas
-summary: Intercambie rutas dinámicamente con NVA compatibles y proporcione traducción
-  de origen saliente administrada para subredes seleccionadas.
+summary: Intercambie rutas dinámicamente con NVA compatibles y proporcione traducción de origen saliente administrada para subredes seleccionadas.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/route-server/overview
+  title: Azure Route Server overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Route Server is a fully managed Azure service
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview
+  title: Azure NAT Gateway overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A NAT gateway doesn't permit unsolicited inbound connections from the internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de medios ejecuta dos dispositivos virtuales de red en una red hub que intercambian rutas con cargas de trabajo de Azure. Se acerca una ventana de mantenimiento y el equipo de redes quiere dejar de mantener rutas estáticas en cada dispositivo. Una subred de aplicación independiente necesita direcciones de origen salientes predecibles para una lista de permitidos de un proveedor. Debe decidir dónde encaja Azure Route Server y si NAT Gateway resuelve el segundo requisito.
+:::
 
 ## Lo que necesita saber
 
@@ -79,22 +101,73 @@ Para Route Server, compruebe el estado del emparejamiento BGP y las rutas anunci
 
 El registro del cambio debe distinguir la evidencia del plano de control de la evidencia del plano de datos. Una sesión BGP en estado establecido demuestra una adyacencia de enrutamiento, no la accesibilidad de la aplicación. Una asociación de NAT Gateway demuestra la configuración de la subred, no que la conexión de una aplicación tenga éxito. Durante la ventana de cambio, capture los resultados de rutas, los registros del dispositivo y la dirección de salida observada para que exista una referencia clara para la reversión.
 
-## Errores habituales
+:::predict Dos NVA del hub intercambian rutas BGP con Azure, y una subred de cargas de trabajo necesita una dirección de salida estable para la lista de acceso de un proveedor. ¿Qué servicios cubren estos requisitos distintos?
 
+Use Azure Route Server para intercambiar rutas dinámicamente con las NVA compatibles con BGP y después verifique las rutas aprendidas y efectivas. Use una NAT Gateway con el recurso de IP pública aprobado para la dirección de origen de salida de la subred de cargas de trabajo. Route Server no es un dispositivo de reenvío de paquetes, y NAT Gateway no proporciona conectividad entrante ni sustituye las directivas del firewall.
+:::
+
+```oca-lab
+{
+  "id": "az700-core3b-route-egress-v1",
+  "type": "branch",
+  "title": "Adecuar el intercambio de rutas y la identidad de salida a la necesidad",
+  "start": "routes",
+  "nodes": {
+    "routes": {
+      "prompt": "La NVA del hub admite BGP y el equipo quiere dejar de mantener rutas estáticas en cada dispositivo. ¿Qué debería evaluar?",
+      "choices": [
+        {
+          "label": "Implemente Azure Route Server en su subred dedicada, configure el par BGP y verifique los prefijos anunciados y aprendidos.",
+          "verdict": "best",
+          "outcome": "El intercambio de rutas se puede revisar con la evidencia tanto del dispositivo como de Azure.",
+          "explain": "Route Server intercambia rutas; la NVA sigue reenviando paquetes y aplicando su propia directiva.",
+          "next": "egress"
+        },
+        {
+          "label": "Use NAT Gateway para distribuir las rutas BGP de la NVA a las cargas de trabajo de Azure.",
+          "verdict": "avoid",
+          "outcome": "El requisito de intercambio de rutas sigue sin resolverse.",
+          "explain": "NAT Gateway proporciona traducción de origen para el tráfico saliente y no es un servicio de intercambio de rutas BGP."
+        }
+      ]
+    },
+    "egress": {
+      "prompt": "Otra subred necesita una dirección de origen pública predecible para la lista de acceso de un proveedor. ¿Qué configuración debería validar el responsable?",
+      "choices": [
+        {
+          "label": "Asocie una NAT Gateway y su IP pública o prefijo Standard aprobado a la subred de la aplicación y confirme la dirección de salida observada.",
+          "verdict": "best",
+          "outcome": "El proveedor puede incluir en su lista de acceso la dirección de origen que realmente usa la subred.",
+          "explain": "La asociación del recurso y una comprobación controlada de salida verifican la identidad de salida configurada."
+        },
+        {
+          "label": "Confiar en Route Server para que la dirección de origen de salida de la subred sea estable.",
+          "verdict": "avoid",
+          "outcome": "El intercambio de rutas por sí solo no satisface el requisito de dirección de salida.",
+          "explain": "Route Server intercambia rutas; no proporciona traducción de origen NAT."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - Tratar Route Server como un dispositivo de reenvío de paquetes. El NVA sigue reenviando el tráfico y aplicando sus propias políticas.
 - Implementar Route Server sin comprobar los requisitos de su subred dedicada. Reserve el espacio de direcciones adecuado antes de que el hub se sature.
 - Elegir Route Server para un conjunto pequeño y estático de rutas que las UDR pueden administrar con claridad. Adapte el servicio a los cambios de rutas y a la responsabilidad operativa.
 - Esperar que NAT Gateway proporcione conectividad entrante. Se usa para flujos salientes y traducción de origen.
 - Suponer que NAT Gateway reemplaza un firewall o fuerza el tráfico a pasar por una inspección. Confirme por separado la ruta seleccionada y el recorrido de las políticas.
 - Actualizar la lista de permitidos de un asociado con una sola dirección cuando NAT Gateway puede usar un conjunto de direcciones. Coordine todas las direcciones públicas asociadas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Identifique el intercambio de rutas BGP entre un NVA y Azure como el caso de uso de Route Server.
 - Distinga el intercambio dinámico de rutas de la inspección y el reenvío de paquetes.
 - Seleccione NAT Gateway cuando una subred necesite conectividad saliente administrada y direcciones de origen públicas conocidas.
 - Descarte NAT Gateway para el acceso entrante no solicitado o el filtrado del firewall.
 - Verifique por separado el aprendizaje de rutas, las rutas efectivas, la asociación de subred y la ruta de retorno.
+:::
 
 ## Resumen
 

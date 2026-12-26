@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: it
 title: Configurare TLS e comportamento delle riscritture di Application Gateway
-summary: Scegliere dove termina TLS, mantenere la cifratura sicura verso il backend
-  quando necessario e applicare le regole di riscrittura nella fase corretta dell’elaborazione
-  della richiesta.
+summary: Scegliere dove termina TLS, mantenere la cifratura sicura verso il backend quando necessario e applicare le regole di riscrittura nella
+  fase corretta dell’elaborazione della richiesta.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings
+  title: Azure Application Gateway HTTP settings configuration (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - for layer 7 proxy configurations that support HTTP and HTTPS protocols
+  - for layer 4 proxy (preview) configurations that support TLS
+  - host name application gateway allows for the connection
+  - pick host name from backend address
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - add, remove, or update HTTP request and response headers
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+  - application gateway evaluates the contents of the http(s) requests and responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un portale sanitario ha spostato il proprio endpoint TLS pubblico su Application Gateway. Una verifica di conformità rileva che il traffico dal gateway al servizio di cartelle cliniche usa ancora HTTP e che un’applicazione legacy deve aggiungere un’intestazione di risposta e mappare un vecchio percorso URL a una nuova route. L’ingegnere di rete deve correggere la sicurezza del trasporto e mantenere le riscritture abbastanza circoscritte da non modificare richieste non correlate.
+:::
 
 ## Cosa occorre sapere
 
@@ -54,22 +82,26 @@ Viene aggiunta un’ulteriore intestazione di risposta per supportare un sistema
 
 La matrice di convalida include un handshake TLS esterno, il controllo del nome host e della scadenza del certificato, lo stato del probe backend, una riscrittura corrispondente, una richiesta non corrispondente e il log di accesso dell’applicazione che mostra il percorso backend finale. Durante il rilascio, un nome host canary usa il nuovo set di regole. Se una riscrittura invia traffico valido a una route inesistente, rimuovere l’associazione della riscrittura o ripristinare il set precedente mantenendo il listener e il pool backend. In questo modo il rollback riguarda solo il comportamento modificato.
 
-## Errori comuni
+:::predict Il listener `records.fabrikam.example` completa il TLS client, ma le richieste al servizio record falliscono dopo che la connessione gateway-backend è stata modificata in HTTPS sulla porta 8443. Il certificato backend indica `records.internal.fabrikam.example`. Quali controlli distinguono un problema di identità TLS da uno di riscrittura?
+Esaminare prima le prove TLS backend: verificare che l’impostazione backend usi HTTPS su 8443, che il comportamento configurato del nome host corrisponda al certificato e alle aspettative del servizio e che la probe usi l’host e il percorso di readiness richiesti. Confermare che il subnet del gateway possa raggiungere quella porta. Poi esaminare il log applicativo per il percorso backend e confrontare una richiesta legacy con una non corrispondente. Una riscrittura influisce solo sulle richieste che soddisfano la condizione; un’azione sull’header di risposta non può correggere un handshake fallito prima della risposta backend. Conservare la query string se la regola modifica solo il percorso. Questa sequenza stabilisce se l’errore avviene durante la connessione backend o dopo che la richiesta raggiunge l’applicazione.
+:::
 
+:::warning Errori comuni
 - Presumere che un listener HTTPS cifri automaticamente il tratto dal gateway al backend.
 - Configurare HTTPS per il backend senza allineare le aspettative relative a nome host, certificato, porta e probe.
 - Usare una riscrittura URL quando il requisito è far navigare il client verso un nuovo indirizzo.
 - Modificare un’intestazione di risposta per correggere un errore che si verifica prima che esista una risposta del backend.
 - Riscrivere uno schema di percorso troppo ampio che intercetta anche controlli di integrità o risorse statiche.
 - Dimenticare di mantenere o trasformare intenzionalmente i parametri di query durante una riscrittura URL.
+:::
 
-## Punti d’esame
-
+:::exam-lens Punti d’esame
 - Considerare TLS del listener e TLS del backend come decisioni di configurazione indipendenti.
 - Allineare il comportamento del nome host e della porta del backend al certificato e all’applicazione del backend.
 - Distinguere una riscrittura URL interna da un reindirizzamento visibile al client.
 - Riconoscere i casi d’uso e le condizioni per la riscrittura delle intestazioni di richiesta e risposta.
 - Convalidare le riscritture sia con il traffico corrispondente sia con quello non corrispondente.
+:::
 
 ## Riepilogo
 

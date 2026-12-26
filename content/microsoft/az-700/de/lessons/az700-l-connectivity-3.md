@@ -1,15 +1,52 @@
 ---
 id: az700-l-connectivity-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: de
 title: ExpressRoute-Schaltungsmodelle, Dimensionierung und Ausfallsicherheit
-summary: Ordnen Sie eine Anforderung an private Konnektivität einem ExpressRoute-Modell,
-  einer Schaltungsstufe und einem ausfallsicheren Entwurf zu.
+summary: Ordnen Sie eine Anforderung an private Konnektivität einem ExpressRoute-Modell, einer Schaltungsstufe und einem ausfallsicheren Entwurf
+  zu.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement ExpressRoute to meet requirements
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Azure ExpressRoute overview
+  checked: '2026-12-12'
+  expect:
+  - extend your on-premises networks into the Microsoft cloud
+  - Each ExpressRoute circuit consists of two connections
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - ExpressRoute circuits connect your on-premises infrastructure to Microsoft
+  - Each circuit has a fixed bandwidth
+  - New ExpressRoute circuits can include two independent peerings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - List all ExpressRoute circuits for the current subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionales Krankenhaus verlagert seine Patientenplanungssysteme nach Azure. Das Netzwerteam benötigt eine vorhersehbare private Verbindung von zwei Rechenzentren, Zugriff auf Azure in einer anderen geopolitischen Region für die Wiederherstellung sowie einen Entwurf, der einen Ausfall des Anbieters oder des Peering-Standorts übersteht. Das Beschaffungsteam hat Angebote für ExpressRoute Local, Standard, Premium und ExpressRoute Direct erhalten, doch diese Bezeichnungen beschreiben unterschiedliche Entscheidungen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -74,12 +111,12 @@ Das Krankenhaus verfügt über ein primäres Rechenzentrum in der Nähe eines un
 Ein kurzer Designnachweis könnte so aussehen:
 
 ```text
-Primary: ER circuit at location A, Premium, private peering
-Recovery: ER circuit at location B, Premium, private peering
-Provider paths: physically diverse, verified by provider
-Azure regions: West Europe and East US
-On-premises prefixes: 10.40.0.0/16, 10.52.0.0/16
-Failover test: withdraw primary customer BGP session, observe recovery route
+Primär: ER-Leitung an Standort A, Premium, privates Peering
+Wiederherstellung: ER-Leitung an Standort B, Premium, privates Peering
+Anbieterpfade: physisch getrennt, vom Anbieter bestätigt
+Azure-Regionen: West Europe und East US
+On-Premises-Präfixe: 10.40.0.0/16, 10.52.0.0/16
+Failover-Test: BGP-Sitzung des primären Kunden zurückziehen, Wiederherstellungsroute beobachten
 ```
 
 Die Präfixliste dient nur der Veranschaulichung. Ersetzen Sie sie durch nicht überlappende Präfixe, die vom IP-Plan des Unternehmens genehmigt wurden. Der Entwurf ist unvollständig, bis die Verantwortlichen die Routenankündigung, Schaltkreiskapazität, Gateway-Auswahl, Zuständigkeiten des Anbieters und Abnahmekriterien für das Failover abgestimmt haben.
@@ -94,22 +131,26 @@ az network express-route list --resource-group rg-network --output table
 
 Ersetzen Sie die Ressourcengruppe durch die genehmigte Umgebung. Vergleichen Sie Schaltkreisnamen, Standorte, Stufen und Anbieterstatus mit dem Designnachweis. Diese Prüfung ist ein Bestandteil der Überprüfung, aber kein Beleg dafür, dass die Anbieterpfade physisch vielfältig sind.
 
-## Häufige Fehler
+:::predict Das Krankenhaus benötigt private Verbindungen von zwei Rechenzentren, Zugriff auf Azure in einer anderen geopolitischen Region und Schutz vor einem Ausfall des Anbieters oder Peering-Standorts. Welche Entscheidungen zu ExpressRoute müssen getrennt betrachtet werden?
+Wählen Sie Tarifstufe und Bandbreite passend zu Reichweite und Kapazität des Dienstes. Prüfen Sie ExpressRoute Direct nur dann, wenn das Modell mit dedizierten Ports geeignet ist, und entwerfen Sie getrennte Ausfallsicherheit für Leitungen und Standorte entsprechend den genannten Fehlerfällen. Bestätigen Sie die Anforderungen an regionsübergreifende Erreichbarkeit und testen Sie das Routing. Die Redundanz einer einzelnen Leitung schützt nicht vor jedem Ausfall eines Anbieterstandorts.
+:::
 
+:::warning Häufige Fehler
 - Die beiden Microsoft-Edge-Verbindungen in einem Schaltkreis als Schutz vor einem Ausfall des Anbieters oder Standorts behandeln. Wenn die Anforderung solche Ausfälle umfasst, verwenden Sie getrennte Standorte und vielfältige Pfade.
 - Premium mit ExpressRoute Direct verwechseln. Premium ist eine Reichweitenstufe, Direct ein Modell für physische Konnektivität.
 - Annehmen, dass jedem Peering die Schaltkreisbandbreite unabhängig zur Verfügung steht. Sie wird gemeinsam genutzt, und weitere Faktoren begrenzen den durchgängigen Durchsatz.
 - Eine Stufe allein anhand eines Regionsnamens auswählen. Prüfen Sie in der aktuellen Dokumentation den Peering-Standort, die zugeordneten Azure-Regionen und die geografischen Grenzen.
 - Global Reach aktivieren, wenn eigentlich VNet-Zugriff benötigt wird. Global Reach verbindet Kundenstandorte. Für den VNet-Zugriff werden Schaltkreis-Peering und eine Gateway-Verbindung verwendet.
 - Einen Schaltkreis als ausfallsicher bezeichnen, weil er über redundante BGP-Sitzungen verfügt. Überprüfen Sie die Unabhängigkeit der Anbieter-, Kundenrand- und Standortpfade.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Zwischen Anbieterkonnektivitätsmodellen und ExpressRoute Direct entsprechend der Übergabeanforderung wählen.
 - Die Reichweite von Local, Standard und Premium unterscheiden.
 - Global Reach und FastPath ihren vorgesehenen Anwendungsfällen zuordnen.
 - Ausfallsicherheit über getrennte Schaltkreise und Peering-Standorte hinweg entwerfen.
 - Gemeinsam genutzte Schaltkreisbandbreite, BGP-Routing und Präfixplanung berücksichtigen.
+:::
 
 ## Zusammenfassung
 

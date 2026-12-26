@@ -1,15 +1,45 @@
 ---
 id: az700-l-private-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
 lang: ko
 title: Azure 서비스 엔드포인트와 엔드포인트 정책으로 서비스 액세스 제어
-summary: 서브넷 서비스 엔드포인트로 신뢰할 수 있는 가상 네트워크 트래픽을 식별한 다음, 서비스 엔드포인트 정책으로 지원되는 Azure Storage
-  액세스를 제한합니다.
+summary: 서브넷 서비스 엔드포인트로 신뢰할 수 있는 가상 네트워크 트래픽을 식별한 다음, 서비스 엔드포인트 정책으로 지원되는 Azure Storage 액세스를 제한합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview
+  title: Virtual network service endpoint policies for Azure Storage (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Endpoint policies allow you to specify the Azure Storage accounts
+  - restricts access to all the other storage accounts
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies
+  title: Create and associate service endpoint policies (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - enable service endpoint for Azure Storage
+  - Create a service endpoint policy to allow access only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 분석 팀이 서브넷에서 배치 작업자를 실행하고 Azure Storage에 보고서를 씁니다. 작업자는 공유 구성 계정도 읽어야 합니다. 보안 검토 결과 해당 서브넷이 같은 지역의 다른 Storage 계정에도 연결할 수 있어, 방지 가능한 데이터 유출 경로가 생기는 것으로 확인되었습니다. 네트워크 변경으로 애플리케이션을 프라이빗 엔드포인트 주소로 바꾸지 않고 승인된 계정만 서브넷에서 액세스할 수 있도록 제한해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -83,22 +113,72 @@ az network vnet subnet update \\
 
 이 순서를 따르면 제어 항목이 명확해집니다. 승인된 계정 하나에 연결할 수 있다고 해서 승인되지 않은 대상이 차단된다는 점이 증명되지는 않습니다. 요청이 차단되었다고 해서 예상한 계정에 올바른 권한이 설정되어 있다는 점이 증명되는 것도 아닙니다.
 
-## 일반적인 실수
+:::predict 스토리지 서브넷은 서비스 엔드포인트를 사용하고 NSG도 워크로드를 허용하지만 테스트에서 승인된 두 계정 외의 스토리지 계정에도 도달할 수 있다. 소유자가 확인할 추가 제어는 무엇인가?
+서브넷의 Azure Storage 서비스 엔드포인트 정책을 확인하고 승인된 리소스만 포함하는지 검증한다. 서비스 엔드포인트는 서브넷을 서비스에 식별하지만 두 계정만 허용하지는 않는다. 승인된 계정과 승인되지 않은 계정의 액세스를 각각 테스트한다. 성공적인 경로를 리소스 권한으로 오해하지 않도록 DNS, 경로, NSG, 서비스 정책 증거를 분리한다.
+:::
 
+```oca-lab
+{
+  "id": "az700-storage-endpoint-policy-scope",
+  "type": "branch",
+  "title": "승인된 스토리지에 대한 서비스 엔드포인트 액세스 제한",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "애플리케이션 서브넷에서 Azure Storage 서비스 엔드포인트를 사용하지만 승인된 두 계정 이외에도 접근할 수 있다. 소유자는 무엇을 변경해야 하는가?",
+      "choices": [
+        {
+          "label": "승인 계정에 더 광범위한 NSG 허용을 추가하고 그것이 스토리지 대상도 제한한다고 가정한다.",
+          "verdict": "avoid",
+          "outcome": "NSG 변경은 필요한 Azure Storage 리소스 허용 목록을 표현하지 않는다.",
+          "explain": "NSG는 네트워크 흐름을 필터링한다. 리소스 범위에는 지원되는 서비스 엔드포인트 정책을 쓰고 NSG는 별도 흐름 제어로 유지한다."
+        },
+        {
+          "label": "서브넷에 승인된 스토리지 리소스만 허용하는 서비스 엔드포인트 정책을 적용하고 허용 및 거부 대상을 테스트한다.",
+          "verdict": "best",
+          "outcome": "서비스는 서브넷을 식별할 수 있고 정책은 허용된 스토리지 리소스 범위를 좁힌다.",
+          "explain": "서비스 엔드포인트만으로는 서브넷을 선택 계정에 제한할 수 없다. 엔드포인트 정책이 추가 경계를 제공하므로 허용 및 거부 액세스를 모두 확인한다.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "정책을 연결한 뒤 승인된 배치는 계속 실패하지만 관련 없는 계정은 거부된다. 허용 목록 변경 전에 무엇을 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "배치가 완료되도록 모든 스토리지 계정을 임시로 추가하고 나중에 정책을 검토한다.",
+          "verdict": "avoid",
+          "outcome": "임시 변경은 조사 중인 경계를 없애며 그대로 남을 수 있다.",
+          "explain": "구성 불일치를 숨기려고 액세스를 넓히지 않는다. 승인된 목록을 유지하면서 원본 서브넷과 정책 연결을 확인한다."
+        },
+        {
+          "label": "워크로드가 엔드포인트와 정책을 구성한 서브넷을 사용하는지 확인하고 승인된 리소스 ID를 검증한다.",
+          "verdict": "best",
+          "outcome": "소유자는 접근을 확대하지 않고 배치 위치나 식별자 불일치를 찾을 수 있다.",
+          "explain": "정책은 구성된 서브넷 및 리소스 범위에 적용된다. 허용 목록을 편집하기 전에 실제 원본 경로와 승인된 ID를 확인한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - **서비스 엔드포인트를 프라이빗 엔드포인트로 취급함.** 애플리케이션은 계속 서비스 호스트 이름과 공용 엔드포인트에 연결합니다. 프라이빗 엔드포인트 주소 지정이 요구 사항이라면 Private Link를 선택하세요.
 - **엔드포인트만으로 계정이 잠긴다고 가정함.** 대상 서비스 방화벽을 구성하세요. 엔드포인트는 해당 제어에 사용할 서브넷 ID를 제공합니다.
 - **지역 서비스 태그를 계정 허용 목록으로 사용함.** 지역 태그는 여러 서비스 주소를 나타낼 수 있습니다. Storage 리소스 허용 목록에는 지원되는 엔드포인트 정책 리소스 정의를 사용하세요.
 - **잘못된 서브넷에 정책을 연결함.** 정책은 연결된 서브넷의 트래픽을 필터링합니다. 배포 후 정확한 가상 네트워크와 서브넷을 확인하세요.
 - **네트워크 권한이 데이터 액세스 권한을 부여한다고 가정함.** 네트워크 제어와 Storage 권한 부여는 별개입니다. 두 계층을 모두 확인하세요.
 - **비슷하다는 이유로 Storage 정책 기능을 다른 서비스에 적용함.** 해당 기능을 설계에 반영하기 전에 그 서비스가 엔드포인트 정책을 지원하는지 확인하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 서비스 엔드포인트가 서브넷 ID를 지원되는 Azure 서비스 트래픽과 연계한다는 점을 파악합니다.
 - 주소 지정 및 연결 모델을 기준으로 서비스 엔드포인트와 프라이빗 엔드포인트를 구분합니다.
 - Azure Storage에 대한 아웃바운드 액세스를 지정된 리소스로 제한해야 할 때 서비스 엔드포인트 정책을 선택합니다.
 - 서브넷 연결 지점과 대상 방화벽이 서로 다른 구성 지점임을 파악합니다.
 - 네트워크 필터링과 ID 기반 데이터 권한 부여를 별도로 다룹니다.
+:::
 
 ## 요약
 

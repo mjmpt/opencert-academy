@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A public ticketing service experiences a large volume of inbound traffic during a scheduled event. The network team needs to confirm whether DDoS protection is configured, where to review attack telemetry, and how to prioritize separate Defender for Cloud findings about exposed network resources. The security manager wants evidence that distinguishes attack mitigation from posture recommendations.
+:::
 
 ## What you need to know
 
@@ -67,22 +67,71 @@ For a broader search, a security analyst queries Cloud Security Explorer for res
 | Cloud Security Explorer | Resources and relationships matching an investigation query | Cloud security analyst |
 | WAF logs | Application-layer request inspection and rule outcomes | Application security |
 
-## Common pitfalls
+:::predict A public application IP belongs to a VNet associated with DDoS Network Protection, but Defender for Cloud also shows a recommendation and an attack path to a sensitive workload. Does this prove an active attack, and what should each team check?
+No. DDoS monitoring and mitigation telemetry is the evidence for a live network-layer event. The recommendation describes a posture gap, while the attack path models linked conditions that could increase risk. Network operations should verify the protected VNet and public resource scope and inspect event telemetry for the incident window. Cloud security should validate the recommendation, path nodes, resource relationships, and subscription scope, then assign a targeted remediation. The application owner should correlate service impact with application and WAF logs. A posture finding may deserve prompt remediation even when there is no active attack, but it should not be reported as proof of compromise. After a controlled configuration change, review whether the modeled path is gone and whether service behavior remains healthy.
+:::
+```oca-lab
+{
+  "id": "az700-core4b-risk-triage-v1",
+  "type": "branch",
+  "title": "Triage network risk evidence",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "A Defender for Cloud attack path names a public management endpoint and a sensitive workload. What should you verify before calling this an incident?",
+      "choices": [
+        {
+          "label": "Declare compromise from the path result alone.",
+          "verdict": "avoid",
+          "outcome": "The incident claim is unsupported by runtime evidence.",
+          "explain": "A modeled relationship does not establish that an attacker used it."
+        },
+        {
+          "label": "Validate the current resources, relationships, and subscription scope.",
+          "verdict": "best",
+          "outcome": "The team knows whether the modeled path still applies.",
+          "explain": "Attack path analysis models risk conditions and is not proof of traversal.",
+          "next": "signal"
+        }
+      ]
+    },
+    "signal": {
+      "prompt": "The path is confirmed, and the service reports a traffic spike. Which evidence should network operations use to assess DDoS mitigation activity?",
+      "choices": [
+        {
+          "label": "Review DDoS monitoring and mitigation telemetry for the protected public IP and time window.",
+          "verdict": "best",
+          "outcome": "The team can assess protection activity and resource impact.",
+          "explain": "DDoS telemetry reports network-layer detection and mitigation for resources in scope."
+        },
+        {
+          "label": "Use Secure Score as the live attack signal.",
+          "verdict": "avoid",
+          "outcome": "Posture evidence is mistaken for runtime telemetry.",
+          "explain": "Secure Score summarizes recommendations and control status."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Treating DDoS protection as a web application firewall. They address different traffic layers and signals.
 - Assuming every public IP in the subscription is protected. Verify the VNet association and resource scope.
 - Reading a Defender recommendation as evidence of an active attack. It reports posture, not live attack traffic.
 - Treating an attack path as proof of compromise. It models risk relationships and calls for validation and remediation.
 - Interpreting a higher Secure Score as proof that a service is healthy. Posture and runtime availability are different measures.
 - Trusting an empty Cloud Security Explorer result without checking query scope and permissions.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select DDoS Network Protection for network-layer availability protection of in-scope public resources.
 - Distinguish DDoS mitigation from WAF inspection and NSG filtering.
 - Interpret Secure Score and recommendations as posture evidence.
 - Use attack path analysis to understand linked risk conditions, not to assert compromise.
 - Use Cloud Security Explorer to query resource relationships and verify the search scope.
+:::
 
 ## Summary
 

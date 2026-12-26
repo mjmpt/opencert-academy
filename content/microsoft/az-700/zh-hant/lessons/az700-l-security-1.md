@@ -1,14 +1,71 @@
 ---
 id: az700-l-security-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
 lang: zh-hant
 title: 套用並疑難排解 Azure 網路安全性控制項
 summary: 使用 NSG 和 ASG 篩選工作負載流量，透過 IP 流量驗證診斷判斷結果，並適當選用 Bastion 和 VNet Manager 安全性功能。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+  title: Azure network security groups overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - A network security group contains security rules
+  - lower numbers have higher priority
+  - Rules are processed in priority order
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups
+  title: Application security groups (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - network interfaces assigned to an application security group
+  - group virtual machines and define network security policies based on those groups
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-traffic-filtering-problem
+  title: Diagnose a virtual machine network traffic filtering problem (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Using the IP flow verify results, you determine the security rule
+  - effective security rules for a network interface to determine
+- url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  title: What is Azure Bastion? (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - supports all VMs in the virtual network using private IP addresses
+  - your virtual machines don't need a public IP address
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-manage
+  title: Manage Virtual Network Flow Logs (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Create a flow log for your virtual network, subnet, or network interface
+  - This flow log is saved in an Azure storage account
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview
+  title: Virtual Network Flow Logs overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - log information about IP traffic flowing through a virtual network
+  - Virtual network flow logs are a feature of Azure Network Watcher
+- url: https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins
+  title: Security admin rules in Azure Virtual Network Manager (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - security admin rules have a higher priority than NSGs
+  - are evaluated before NSG rules
+  - traffic evaluation terminates after the security admin rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家軟體公司在數個 Azure 虛擬網路中部署了三層應用程式。新的部署將 Web 和 API 虛擬機器放在不同子網路中；變更網路安全性群組後，API 健康狀態檢查失敗。安全團隊也希望管理員能連線至 Linux 和 Windows 機器，而不必對外開放公用管理連接埠。你需要找出封鎖規則、修正流量原則，並說明哪些控制項適用於本機和中央層級。
+:::
 
 ## 必須了解的內容
 
@@ -77,8 +134,11 @@ NSG 規則可以使用 ASG 表示層級關係。例如，API 端的輸入規則�
 
 這個順序能讓診斷對應到實際連線，也可避免為無關流量新增規則，或將網路允許判斷誤認為應用程式健康。
 
-## 常見陷阱
+:::predict IP flow verify 回報 API 流量已獲 NSG 允許，但封包仍未抵達服務。VNet 屬於由中央管理安全規則的 network group。工程師修改 NSG 前應檢查什麼？
+檢查適用的 VNet Manager security admin rule 範圍與動作，並比較 API 介面的有效安全規則和預期流量。中央 deny 會先於 NSG 規則評估，因此本機 allow 無法覆寫它。如果安全評估允許流量，再檢查路由、主機防火牆、接聽程式和應用程式。保留確切的流量 tuple 和結果，不要加入廣泛 NSG 規則。
+:::
 
+:::warning 常見陷阱
 - **把優先順序看反。** 數值較低的 NSG 優先順序會先行評估。插入新規則前，請檢查有效規則的順序。
 - **只查看一個 NSG。** 子網路和 NIC 關聯都可能影響流量。請檢查目標介面上的有效規則。
 - **把 ASG 當成獨立防火牆使用。** ASG 只為規則提供應用程式群組參照。請建立或更新使用這些群組的 NSG 規則。
@@ -86,15 +146,16 @@ NSG 規則可以使用 ASG 表示層級關係。例如，API 端的輸入規則�
 - **為了方便而向網際網路開放 SSH 或 RDP。** 優先使用 Bastion 或核准的私人管理路徑，並只保留必要流量。
 - **試圖以 NSG 允許規則覆寫中央原則。** VNet Manager 安全性管理員規則會先於 NSG 評估。請檢查其範圍和動作。
 - **以即將退役的 NSG 流量記錄設計新的遙測方案。** 請留意已公布的 2027 年 9 月 30 日退役日期，並為新設計評估 VNet 流量記錄。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 依據方向、位址、通訊協定、連接埠和優先順序，判定哪項 NSG 規則符合流量。
 - 使用 ASG 表達工作負載關係，避免將每部 VM 的位址逐一寫死。
 - 解讀 IP 流量驗證和有效安全性規則時，不要將其視為應用程式健康狀態測試。
 - 選用 Bastion 提供管理員存取，避免 VM 管理介面直接暴露於公用網路。
 - 確認 VNet Manager 安全性管理員規則會先於 NSG 規則評估。
 - 選擇監視功能時，考量 NSG 流量記錄的退役安排。
+:::
 
 ## 摘要
 

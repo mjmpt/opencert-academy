@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare portal has moved its public TLS endpoint to Application Gateway. A compliance review finds that traffic from the gateway to the patient-record service still uses HTTP, and a legacy application also needs a response header added and an old URL path mapped to a new route. The network engineer must correct transport security while keeping rewrites narrow enough to avoid changing unrelated requests.
+:::
 
 ## What you need to know
 
@@ -68,22 +68,26 @@ An additional response header is added to support a downstream monitoring system
 
 The validation matrix includes an external TLS handshake, certificate hostname and expiry inspection, a backend probe status, one matching rewrite, one nonmatching request, and the application's access log showing the final backend path. During rollout, a canary hostname uses the new rule set. If a rewrite sends valid traffic to a missing route, remove the rewrite association or restore the previous set while preserving the listener and backend pool. This limits rollback to the changed behavior.
 
-## Common pitfalls
+:::predict The `records.fabrikam.example` listener completes client TLS, but requests to the records service fail after the gateway-to-backend connection changed to HTTPS on port 8443. The backend certificate names `records.internal.fabrikam.example`. Which checks separate a TLS identity issue from a rewrite issue?
+First inspect backend TLS evidence: verify the backend setting uses HTTPS on 8443, the configured backend host behavior matches the certificate and service expectation, and the probe uses the required host and readiness path. Confirm that the gateway subnet can reach that port. Then inspect the application log for the backend path and compare a legacy request with a nonmatching request. A rewrite only affects requests that meet its condition, and a response header action cannot repair a handshake that failed before a backend response existed. Preserve the query string if the rule changes only the path. This sequence establishes whether the failure occurs during backend connection setup or after a request reaches the application.
+:::
 
+:::warning Common pitfalls
 - Assuming an HTTPS listener encrypts the gateway-to-backend leg automatically.
 - Configuring backend HTTPS without matching hostname, certificate, port, and probe expectations.
 - Using a URL rewrite when the requirement is to make the client navigate to a new address.
 - Changing a response header to address a failure that occurs before a backend response exists.
 - Rewriting a broad path pattern that also captures health checks or static assets.
 - Forgetting to preserve or intentionally transform query parameters during a URL rewrite.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Treat listener TLS and backend TLS as independent configuration decisions.
 - Match backend host name and port behavior to the backend certificate and application.
 - Distinguish an internal URL rewrite from a client-visible redirect.
 - Identify request and response header rewrite use cases and conditions.
 - Validate rewrites against both matching and nonmatching traffic.
+:::
 
 ## Summary
 

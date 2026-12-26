@@ -1,15 +1,50 @@
 ---
 id: az700-l-connectivity-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: it
 title: Peerings, gateway e operazioni di routing di ExpressRoute
-summary: Configura i peering del circuito e la connessione del gateway, quindi valuta
-  le route, la crittografia e il rilevamento dei guasti.
+summary: Configura i peering del circuito e la connessione del gateway, quindi valuta le route, la crittografia e il rilevamento dei guasti.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an ExpressRoute gateway
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - Each peering consists of a pair of independent BGP sessions
+  - An ExpressRoute circuit can have one or both peerings enabled
+  - Each circuit has a fixed bandwidth
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager
+  title: Connect a VNet to an ExpressRoute circuit
+  checked: '2026-12-12'
+  expect:
+  - Ensure that Azure private peering gets configured
+  - link a virtual network to Azure ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - Get the details of an express route peering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un'azienda manifatturiera ha un circuito ExpressRoute attivo, ma la sua nuova VNet di Azure non riesce a raggiungere la rete dello stabilimento. Il circuito risulta provisioned, mentre il provider segnala che il peering privato è attivo. L'ingegnere deve controllare il percorso a livelli, confermare la connessione del gateway VNet e correggere l'annuncio delle route senza modificare il routing non correlato ai servizi pubblici Microsoft.
+:::
 
 ## Informazioni necessarie
 
@@ -59,11 +94,11 @@ Successivamente, l'ingegnere verifica che la VNet disponga di un gateway Express
 La richiesta di modifica deve specificare la route prevista prima e dopo la correzione:
 
 ```text
-Destination: 10.80.0.0/16
-Expected next hop in Azure: Virtual network gateway
-Expected advertisement: customer edge to private peering
-Validation: BGP learned route, VM effective route, application TCP check
-Rollback: restore previous approved prefix filter and recheck BGP table
+Destinazione: 10.80.0.0/16
+Hop successivo previsto in Azure: gateway della rete virtuale
+Annuncio previsto: edge cliente verso peering privato
+Convalida: route appresa tramite BGP, route effettiva VM, test TCP applicativo
+Rollback: ripristinare il filtro di prefissi approvato precedente e ricontrollare la tabella BGP
 ```
 
 I prefissi sopra sono esempi. Devono corrispondere al piano di indirizzamento assegnato all'organizzazione. Se è richiesta la crittografia, il team di rete documenta separatamente gli endpoint del tunnel, gli algoritmi, la rotazione delle chiavi e i test dell'MTU, basandosi sulla progettazione Microsoft supportata. L'operatore testa BFD e il failover del circuito in una finestra pianificata, misurando la perdita di route e il ripristino dell'applicazione invece di presumere che un indicatore BGP verde dimostri il corretto funzionamento.
@@ -82,22 +117,30 @@ az network express-route peering show \
 
 Usa lo stato e i dettagli dei prefissi restituiti insieme alle evidenze BGP provenienti da entrambi i dispositivi edge di rete. La query non può dimostrare che il traffico dell'applicazione disponga di un percorso di ritorno valido.
 
-## Errori comuni
+### Caso pratico: mantenere la route guasta nel percorso di peering privato
 
+Il report del provider conferma il circuito e il peering privato, ma il nuovo VNet non riesce a raggiungere lo stabilimento. Iniziare dallo stato della connessione VNet, dal deployment del gateway e dalla route effettiva verso il prefisso dello stabilimento. Confrontare il prefisso annunciato dal datacenter con quello appreso da Azure, quindi controllare l'annuncio di ritorno per l'intervallo VNet. Una route può mancare, essere più specifica del previsto o essere filtrata a un confine. Registrare i prefissi esatti di origine e destinazione e il next hop prima di modificare la configurazione. Escludere il peering pubblico Microsoft da questa diagnosi, perché il percorso interessato è privato; modificarlo non correggerebbe un gateway VNet o una route privata mancante e potrebbe disturbare servizi non correlati. Dopo una correzione mirata, verificare entrambe le direzioni da endpoint rappresentativi e confermare che il routing dei servizi pubblici non correlati sia rimasto invariato. Il ticket deve registrare le route apprese e l'esito del test, così l'onboarding dei futuri VNet può riutilizzare gli stessi controlli.
+
+:::predict ExpressRoute è provisionato e il peering privato è attivo, ma un nuovo VNet non raggiunge lo stabilimento; le route dei servizi pubblici Microsoft non correlati devono rimanere intatte. Che cosa deve tracciare l'ingegnere?
+Verificare la connessione del gateway ExpressRoute del VNet, la subnet del gateway e gli annunci delle route di peering privato, quindi controllare le route effettive in entrambe le direzioni. Correggere solo il percorso del prefisso privato mancante e ritestare la destinazione dello stabilimento; non modificare il peering Microsoft per questo problema di raggiungibilità privata.
+:::
+
+:::warning Errori comuni
 - Considerare intercambiabili il peering privato e quello Microsoft. Verifica quale classe di traffico è indicata dal requisito.
 - Presumere che un circuito attivo significhi che una VNet sia connessa. Verifica il gateway e l'oggetto di connessione.
 - Annunciare prefissi errati o sovrapposti. Confronta le tabelle BGP e le route effettive con IPAM.
 - Scegliere un gateway basandosi solo sulla larghezza di banda del circuito. Valuta separatamente la capacità del gateway e i prerequisiti di FastPath.
 - Affermare che ExpressRoute crittografi i payload per impostazione predefinita. Aggiungi e convalida una progettazione di crittografia quando i criteri lo richiedono.
 - Considerare BFD una soluzione di resilienza completa. Rileva i guasti, ma restano necessari il routing alternativo e il ripristino dell'applicazione.
+:::
 
-## Argomenti d'esame
-
+:::exam-lens Argomenti d'esame
 - Scegliere il peering privato, il peering Microsoft o entrambi in base ai requisiti del carico di lavoro.
 - Collegare una VNet tramite un gateway ExpressRoute e una connessione.
 - Raccomandare gli annunci delle route e diagnosticare i percorsi mancanti.
 - Individuare quando sono richiesti la crittografia o BFD e quale contributo offre ciascuno.
 - Distinguere i guasti del provider, del circuito, del peering, del gateway, del routing e della sicurezza.
+:::
 
 ## Riepilogo
 

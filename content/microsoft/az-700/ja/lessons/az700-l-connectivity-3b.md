@@ -1,14 +1,50 @@
 ---
 id: az700-l-connectivity-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: ja
 title: ExpressRoute のピアリング、ゲートウェイ、ルート操作
 summary: 回線のピアリングとゲートウェイ接続を構成し、ルート、暗号化、障害検出について判断します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an ExpressRoute gateway
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - Each peering consists of a pair of independent BGP sessions
+  - An ExpressRoute circuit can have one or both peerings enabled
+  - Each circuit has a fixed bandwidth
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager
+  title: Connect a VNet to an ExpressRoute circuit
+  checked: '2026-12-12'
+  expect:
+  - Ensure that Azure private peering gets configured
+  - link a virtual network to Azure ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - Get the details of an express route peering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造会社では ExpressRoute 回線が稼働していますが、新しい Azure VNet から工場ネットワークに接続できません。回線の状態はプロビジョニング済みですが、プロバイダーはプライベート ピアリングがアクティブだと報告しています。エンジニアは経路を段階ごとに確認し、VNet ゲートウェイ接続を確かめ、関連のない Microsoft パブリック サービスのルーティングを変更せずにルート広告を修正する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -58,11 +94,11 @@ ExpressRoute はプライベート接続を提供しますが、プライベー�
 変更要求には、修正前と修正後に想定されるルートを明記します。
 
 ```text
-Destination: 10.80.0.0/16
-Expected next hop in Azure: Virtual network gateway
-Expected advertisement: customer edge to private peering
-Validation: BGP learned route, VM effective route, application TCP check
-Rollback: restore previous approved prefix filter and recheck BGP table
+宛先: 10.80.0.0/16
+Azure で想定される次ホップ: Virtual network gateway
+想定されるアドバタイズ: 顧客側エッジからプライベート ピアリングへ
+検証: BGP 学習済みルート、VM の有効なルート、アプリケーションの TCP 確認
+ロールバック: 以前に承認されたプレフィックス フィルターを復元し、BGP テーブルを再確認する
 ```
 
 上記のプレフィックスは例です。組織に割り当てられたアドレス計画に一致させる必要があります。暗号化が必要な場合、ネットワーク チームは、サポートされる Microsoft 設計に基づいて、トンネル エンドポイント、アルゴリズム、キー ローテーション、MTU テストを別途文書化します。担当者は計画された作業時間帯に BFD と回線フェールオーバーをテストし、BGP インジケーターが正常を示すだけで成功と判断せず、ルート喪失とアプリケーションの復旧を測定します。
@@ -81,22 +117,30 @@ az network express-route peering show \
 
 返された状態とプレフィックスの詳細を、両方のネットワーク エッジから得た BGP の証拠とあわせて使用します。この照会だけでは、アプリケーション トラフィックに有効な戻り経路があることを証明できません。
 
-## よくある落とし穴
+### 事例解説: 障害のあるルートをプライベートピアリング経路に留める
 
+プロバイダーの報告では回線とプライベートピアリングが正常ですが、VNetには個別のゲートウェイ接続と正しいルート交換が必要です。VNet接続の状態、ゲートウェイの展開、工場のプレフィックスに対する有効なルートから確認します。データセンターから広告されたプレフィックスとAzureが学習した内容を照合し、VNetの範囲に対する戻り経路の広告も確認します。ルートが存在しない、想定より具体的なルートになっている、または境界でフィルターされている可能性があります。設定を変更する前に、送信元と宛先の正確なプレフィックス、次ホップを記録します。影響を受けているのはプライベート経路なので、この診断ではMicrosoft public peeringに触れません。変更してもVNet ゲートウェイやプライベートルートの欠落は直らず、無関係なサービスに影響するおそれがあります。範囲を絞って修正した後、代表的な端末から双方の方向を検証し、無関係なパブリックサービスのルーティングに変更がないことを確認します。チケットには学習したルートとテスト結果を記録し、今後のVNet追加時に同じ確認を再利用できるようにします。
+
+:::predict ExpressRouteがプロビジョニングされ、プライベートピアリングも有効ですが、新しいVNetから工場に到達できません。無関係なMicrosoftパブリックサービスのルートは変更せずに保つ必要があります。エンジニアは何を追跡すべきですか。
+VNetのExpressRoute ゲートウェイ接続、ゲートウェイサブネット、プライベートピアリングのルート広告を確認し、両方向の有効なルートを調べます。欠落しているプライベートプレフィックス経路だけを修正して工場宛ての通信を再テストします。このプライベート到達性の症状に対してMicrosoft peeringを変更してはいけません。
+:::
+
+:::warning よくある落とし穴
 - プライベート ピアリングと Microsoft ピアリングを同じものとして扱う。要件で指定されているトラフィック クラスを確認します。
 - 回線がアクティブなら VNet も接続されていると思い込む。ゲートウェイと接続オブジェクトを確認します。
 - 誤ったプレフィックスや重複するプレフィックスを広告する。BGP テーブルと有効なルートを IPAM と照合します。
 - 回線帯域幅だけを基準にゲートウェイを選択する。ゲートウェイ容量と FastPath の前提条件を個別に評価します。
 - ExpressRoute が既定でペイロードを暗号化すると説明する。ポリシーで必要な場合は、暗号化設計を追加して検証します。
 - BFD だけでレジリエンスを実現できると考える。BFD は障害を検出します。代替ルーティングとアプリケーションの復旧も必要です。
+:::
 
-## 試験の重点
-
+:::exam-lens 試験の重点
 - ワークロード要件に基づき、プライベート ピアリング、Microsoft ピアリング、またはその両方を選択する。
 - ExpressRoute ゲートウェイと接続を通じて VNet を接続する。
 - ルート広告を推奨し、経路が見つからない問題を診断する。
 - 暗号化や BFD が必要となる状況と、それぞれの役割を特定する。
 - プロバイダー、回線、ピアリング、ゲートウェイ、ルーティング、セキュリティの障害を切り分ける。
+:::
 
 ## まとめ
 

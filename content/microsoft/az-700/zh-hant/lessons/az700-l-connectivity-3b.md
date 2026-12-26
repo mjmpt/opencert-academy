@@ -1,14 +1,50 @@
 ---
 id: az700-l-connectivity-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: zh-hant
 title: ExpressRoute 對等互連、閘道與路由作業
 summary: 設定電路對等互連和閘道連線，接著分析路由、加密與故障偵測。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an ExpressRoute gateway
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - Each peering consists of a pair of independent BGP sessions
+  - An ExpressRoute circuit can have one or both peerings enabled
+  - Each circuit has a fixed bandwidth
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager
+  title: Connect a VNet to an ExpressRoute circuit
+  checked: '2026-12-12'
+  expect:
+  - Ensure that Azure private peering gets configured
+  - link a virtual network to Azure ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - Get the details of an express route peering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家製造公司有一條作用中的 ExpressRoute 電路，但其新 Azure VNet 無法連線至廠區網路。電路狀態顯示已佈建，而服務提供者回報私人對等互連已啟用。工程師必須分層檢查路徑、確認 VNet 閘道連線，並修正路由公告，同時不變更無關的 Microsoft 公用服務路由。
+:::
 
 ## 必須了解的內容
 
@@ -58,11 +94,11 @@ ExpressRoute 提供私人連線，但私人傳輸本身不代表流量已端對�
 變更要求應指定修正前後預期的路由：
 
 ```text
-Destination: 10.80.0.0/16
-Expected next hop in Azure: Virtual network gateway
-Expected advertisement: customer edge to private peering
-Validation: BGP learned route, VM effective route, application TCP check
-Rollback: restore previous approved prefix filter and recheck BGP table
+目的地：10.80.0.0/16
+Azure 預期下一個躍點：虛擬網路閘道
+預期公告：客戶端邊界路由器至私人對等互連
+驗證：BGP 學得的路由、VM 有效路由、應用程式 TCP 檢查
+回復：還原先前核准的首碼篩選器，並重新檢查 BGP 資料表
 ```
 
 以上前置詞僅為範例，必須符合組織已指派的位址規劃。如果需要加密，網路團隊應另行記錄通道端點、演算法、金鑰輪替和 MTU 測試，並採用 Microsoft 支援的設計。操作人員應在規劃好的維護時段測試 BFD 和電路容錯移轉，測量路由中斷和應用程式復原情形，不應假設 BGP 指示燈顯示綠色就代表成功。
@@ -81,22 +117,30 @@ az network express-route peering show \
 
 請將傳回的狀態和前置詞詳細資料與兩端網路邊緣的 BGP 證據一併檢視。此查詢無法證明應用程式流量具有有效的返回路徑。
 
-## 常見陷阱
+### 案例演練：讓故障路由留在私人對等互連路徑中
 
+電信業者報告確認 circuit 和私人對等互連正常，但 VNet 仍需要自己的閘道連線與正確的路由交換。先檢查 VNet 連線狀態、閘道部署，以及通往工廠前綴的有效路由。比較資料中心公告的前綴與 Azure 學習到的內容，再檢查 VNet 範圍的回程公告。路由可能不存在、比預期更具體，或在某個邊界遭到篩除。變更設定前，記錄確切的來源與目的地前綴及下一個躍點。由於受影響路徑是私人路徑，診斷時不要變更 Microsoft 公用對等互連；那不會修復缺少的 VNet 閘道或私人路由，還可能干擾無關服務。進行範圍明確的修正後，從具代表性的端點驗證雙向連線，並確認無關的公用服務路由未受影響。工單應記錄學習到的路由和測試結果，供之後加入 VNet 時重複使用相同檢查。
+
+:::predict ExpressRoute 已佈建且私人對等互連啟用，但新的 VNet 無法連到工廠；不得變更無關的 Microsoft 公用服務路由。工程師應追查什麼？
+驗證 VNet 的 ExpressRoute 閘道連線、閘道 subnet 和私人對等互連路由公告，接著檢查雙向有效路由。只修正缺少的私人前綴路徑並重新測試工廠目的地；此私人連線問題不應變更 Microsoft 對等互連。
+:::
+
+:::warning 常見陷阱
 - 將私人對等互連和 Microsoft 對等互連視為可互換。請確認需求指定的流量類別。
 - 假設電路作用中就表示 VNet 已連線。請確認閘道和連線物件。
 - 公告錯誤或重疊的前置詞。請依據 IPAM 比對 BGP 表格和有效路由。
 - 僅依據電路頻寬選擇閘道。請分別評估閘道容量和 FastPath 前置條件。
 - 宣稱 ExpressRoute 預設會加密承載資料。如果原則要求加密，請加入並驗證加密設計。
 - 將 BFD 本身視為復原能力解決方案。BFD 負責偵測故障，仍需替代路由和應用程式復原機制。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 根據工作負載需求選擇私人對等互連、Microsoft 對等互連，或兩者皆選。
 - 透過 ExpressRoute 閘道和連線連接 VNet。
 - 建議路由公告方式，並診斷路徑缺失。
 - 判斷何時需要加密或 BFD，以及各自的作用。
 - 區分服務提供者、電路、對等互連、閘道、路由和安全性故障。
+:::
 
 ## 摘要
 

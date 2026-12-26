@@ -1,14 +1,48 @@
 ---
 id: az700-l-connectivity-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: zh-hans
 title: 排查站点到站点 VPN 路由和策略
 summary: 隔离站点到站点隧道协商、IPsec 策略、路由、返回路径和 Azure Extended Network 设计问题。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an IPsec/Internet Key Exchange (IKE) policy
+  - Diagnose and resolve virtual network gateway connectivity issues
+  - Implement Azure Extended Network Design, implement, and manage
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: VPN Gateway configuration settings (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - The gateway VMs contain routing tables and run specific gateway services
+  - Route-based VPN gateways are built on a different platform
+  - The gateway type determines how the virtual network gateway is used
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Extend your on-premises subnets into Azure using extended network for Azure (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - stretch an on-premises subnet into Azure
+  - keep their original on-premises private IP addresses
+  - a bidirectional VXLAN tunnel between two Windows Server 2019 VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制造企业的 Azure VPN 隧道运行稳定，但用户报告一个子网无法访问数据中心中的新应用程序。数据包捕获显示流量进入了隧道，却没有收到响应。网络团队还计划更换防火墙，并且必须在变更期间保持服务。你负责按层定位故障、确认 IPsec 策略，并制定可衡量的故障转移计划。
+:::
 
 ## 需要了解的内容
 
@@ -49,14 +83,14 @@ Azure Extended Network 是学习指南中的一项目标子技能，但它是一
 维护窗口期间，可以将实际测试记录为结构化文本：
 
 ```text
-Test: warehouse-to-inventory
-Source: 10.51.12.25
-Destination: 10.20.44.18:443
-Azure effective route: Virtual network gateway
-Customer route to 10.51.0.0/16: VPN interface
-IKE/IPsec state: established
-Application result: TCP handshake succeeds
-Return path: symmetric through VPN
+测试：warehouse-to-inventory
+源：10.51.12.25
+目标：10.20.44.18:443
+Azure 有效路由：虚拟网络网关
+到 10.51.0.0/16 的客户路由：VPN 接口
+IKE/IPsec 状态：已建立
+应用结果：TCP 握手成功
+返回路径：经 VPN 对称返回
 ```
 
 这份记录可以将“VPN 已启动”转化为可测试的描述。如果服务之后发生故障，可以将有效路由、对等状态和数据包计数器与此基线进行比较。避免在工单中包含机密或完整的数据包负载。数据包捕获应仅包含所需元数据，并按照组织的数据处理规则加以保护。
@@ -73,22 +107,71 @@ Return path: symmetric through VPN
 | 一个应用程序端口失败 | NSG、防火墙和主机规则 | 安全策略或服务侦听器 |
 | 故障转移期间流量失败 | 两条隧道的状态和路由收敛 | 冗余配置或远程边缘 |
 
-## 常见陷阱
+:::predict 隧道已建立，流量也进入隧道，但新的数据中心子网没有收到响应；同时还计划更换防火墙。工程师应检查并证明什么？
+检查新子网通告和学习到的前缀、有效路由及返回路径，然后确认 IKE/IPsec 设置和防火墙策略相匹配。记录基线可达性，并在更换期间测试两条隧道路径，以实测故障转移，而不是凭假设判断。
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-1b-route-failover",
+  "type": "branch",
+  "title": "追踪无法连通的数据中心子网，并演练防火墙维护",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "VPN 已建立且数据包已进入隧道，但新的数据中心子网没有响应。工程师应先验证什么？",
+      "choices": [
+        {
+          "label": "比较 Azure 学习到的路由中是否包含新前缀，以及数据中心通告的返回路由，然后检查有效路由。",
+          "verdict": "best",
+          "outcome": "这项调查要验证该特定子网的两个方向是否都有有效路由。",
+          "explain": "隧道已连接只能证明控制平面连通，不能证明每个新前缀都已通告或存在返回路径。应检查两端的路由证据。",
+          "next": "maintenance"
+        },
+        {
+          "label": "既然隧道已经建立，就立即重建 VPN 网关。",
+          "verdict": "avoid",
+          "outcome": "大范围更改网关可能中断正常工作的隧道，却仍未查明缺失的子网路径。",
+          "explain": "隧道正常时，故障只涉及一个前缀。更换网关前先追踪路由通告和有效路由。"
+        }
+      ]
+    },
+    "maintenance": {
+      "prompt": "修正后路由已恢复，且将更换一台边缘防火墙。变更记录应要求什么？",
+      "choices": [
+        {
+          "label": "因为配置中列出了备用隧道，就假设它运行正常并关闭变更。",
+          "verdict": "avoid",
+          "outcome": "计划中没有实测证据证明主边缘设备不可用时流量能够成功切换。",
+          "explain": "配置中存在某项设置，不能证明路由已收敛或应用可达。应在计划的维护期间测量路径。"
+        },
+        {
+          "label": "记录基线可达性，并在获批的维护窗口内测试备用隧道、返回路由和应用路径。",
+          "verdict": "best",
+          "outcome": "团队验证了实际故障转移行为；如果备用路径不完整，也能够恢复服务。",
+          "explain": "配置了第二条路径并不代表故障转移有效。应在受控变更条件下测试两个方向的路由，以及经由仍可用边缘设备访问应用的情况。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - **把已连接状态当作应用程序可达的证明。** 使用实际源、目标、端口和反向路径进行验证。
 - **尚未检查路由就更改加密设置。** 首先确定 IKE 是否已建立，以及是否选择了正确的路由。
 - **只更新 Azure 端。** 两端的对等端点、策略参数和路由必须在双方管理员的变更计划中保持一致。
 - **忽略返回路由。** 即使请求已到达远程网络，有状态防火墙仍可能因流量非对称而丢弃它。
 - **假设 Azure Extended Network 是通用的地址重叠解决方案。** 请在当前 Learn 文档中确认确切的受支持场景和设计边界。
 - **未测试备用路径。** 冗余拓扑图不能证明故障转移、路由收敛和应用程序恢复正常。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 按照隧道协商、路由选择、安全筛选和应用程序响应的顺序排查。
 - 判断何时可能是 IPsec/IKE 策略不匹配，以及何时路由证据指向其他问题。
 - 区分过时前缀、选择器问题和返回路径故障。
 - 将 Azure Extended Network 视为范围明确的子技能，并根据当前文档单独核实。
 - 选择能够区分控制平面连接状态与实际数据平面运行状况的诊断方法。
+:::
 
 ## 总结
 

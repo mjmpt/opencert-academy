@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: fr
 title: Appliquer la protection DDoS et évaluer les constats de sécurité réseau
-summary: Vérifier le périmètre de la protection DDoS et distinguer la télémétrie des
-  attaques des recommandations de posture de Defender for Cloud et des chemins d’attaque
-  modélisés.
+summary: Vérifier le périmètre de la protection DDoS et distinguer la télémétrie des attaques des recommandations de posture de Defender for Cloud
+  et des chemins d’attaque modélisés.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: Azure DDoS Protection overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides enhanced DDoS mitigation features to defend against DDoS attacks
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+  title: Secure score and security controls (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - The secure score aggregates security findings into a single score
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un service de billetterie public subit un volume important de trafic entrant pendant un événement programmé. L’équipe réseau doit confirmer si la protection DDoS est configurée, où consulter la télémétrie des attaques et comment hiérarchiser des constats distincts de Defender for Cloud concernant des ressources réseau exposées. Le responsable de la sécurité veut des éléments probants permettant de distinguer l’atténuation des attaques des recommandations de posture.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -54,22 +76,71 @@ Pour effectuer une recherche plus large, un analyste de sécurité interroge Clo
 | Cloud Security Explorer | Ressources et relations correspondant à une requête d’investigation | Analyste de sécurité cloud |
 | Journaux du WAF | Inspection des requêtes de la couche applicative et résultats des règles | Sécurité applicative |
 
-## Pièges fréquents
+:::predict Une adresse IP publique d’application appartient à un VNet associé à DDoS Network Protection, mais Defender for Cloud affiche aussi une recommandation et un chemin d’attaque vers une charge sensible. Cela prouve-t-il une attaque en cours et que doit vérifier chaque équipe ?
+Non. La télémétrie de surveillance et d’atténuation DDoS constitue la preuve d’un événement réseau actif. La recommandation décrit une lacune de posture, tandis que le chemin d’attaque modélise des conditions liées qui pourraient accroître le risque. Les opérations réseau doivent vérifier le VNet protégé et le périmètre de la ressource publique, puis examiner la télémétrie de l’intervalle de l’incident. La sécurité cloud doit valider la recommandation, les nœuds du chemin, les relations entre ressources et le périmètre de l’abonnement, puis attribuer une correction ciblée. Le propriétaire de l’application doit corréler l’impact sur le service avec les journaux applicatifs et WAF. Un constat de posture peut exiger une correction rapide sans attaque active, mais ne doit pas être présenté comme une preuve de compromission. Après un changement de configuration contrôlé, vérifiez si le chemin modélisé a disparu et si le service reste sain.
+:::
+```oca-lab
+{
+  "id": "az700-core4b-risk-triage-v1",
+  "type": "branch",
+  "title": "Trier les éléments de risque réseau",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Un chemin d’attaque Defender for Cloud nomme un point de terminaison de gestion public et une charge sensible. Que faut-il vérifier avant de parler d’incident ?",
+      "choices": [
+        {
+          "label": "Déclarer une compromission sur la seule base du résultat du chemin.",
+          "verdict": "avoid",
+          "outcome": "L’affirmation d’incident n’est étayée par aucune preuve d’exécution.",
+          "explain": "Une relation modélisée ne prouve pas qu’un attaquant l’a utilisée."
+        },
+        {
+          "label": "Valider les ressources actuelles, leurs relations et le périmètre de l’abonnement.",
+          "verdict": "best",
+          "outcome": "L’équipe sait si le chemin modélisé s’applique toujours.",
+          "explain": "L’analyse des chemins d’attaque modélise des conditions de risque et ne prouve pas un parcours réel.",
+          "next": "signal"
+        }
+      ]
+    },
+    "signal": {
+      "prompt": "Le chemin est confirmé et le service signale un pic de trafic. Quels éléments les opérations réseau doivent-elles utiliser pour évaluer l’activité d’atténuation DDoS ?",
+      "choices": [
+        {
+          "label": "Examiner la télémétrie de surveillance et d’atténuation DDoS pour l’adresse IP publique protégée et l’intervalle concerné.",
+          "verdict": "best",
+          "outcome": "L’équipe peut évaluer l’activité de protection et l’impact sur la ressource.",
+          "explain": "La télémétrie DDoS signale la détection et l’atténuation réseau pour les ressources dans le périmètre."
+        },
+        {
+          "label": "Utiliser Secure Score comme signal d’attaque en direct.",
+          "verdict": "avoid",
+          "outcome": "Une preuve de posture est confondue avec la télémétrie d’exécution.",
+          "explain": "Secure Score résume les recommandations et l’état des contrôles."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Pièges fréquents
 - Considérer la protection DDoS comme un pare-feu d’applications web. Ces outils couvrent différentes couches de trafic et produisent des signaux différents.
 - Supposer que chaque adresse IP publique de l’abonnement est protégée. Vérifiez l’association au VNet et le périmètre des ressources.
 - Interpréter une recommandation de Defender comme la preuve d’une attaque active. Elle signale l’état de la posture, pas du trafic d’attaque en temps réel.
 - Considérer un chemin d’attaque comme une preuve de compromission. Il modélise des relations de risque et appelle à une validation et à une correction.
 - Interpréter un Secure Score plus élevé comme la preuve qu’un service est sain. La posture et la disponibilité à l’exécution sont des mesures différentes.
 - Faire confiance à un résultat vide de Cloud Security Explorer sans vérifier le périmètre de la requête et les autorisations.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Choisir DDoS Network Protection pour protéger la disponibilité au niveau réseau des ressources publiques incluses dans le périmètre.
 - Distinguer l’atténuation DDoS de l’inspection du WAF et du filtrage des NSG.
 - Interpréter Secure Score et les recommandations comme des éléments probants de posture.
 - Utiliser l’analyse des chemins d’attaque pour comprendre les conditions de risque liées, et non pour affirmer qu’il y a eu compromission.
 - Utiliser Cloud Security Explorer pour interroger les relations entre les ressources et vérifier le périmètre de recherche.
+:::
 
 ## Résumé
 

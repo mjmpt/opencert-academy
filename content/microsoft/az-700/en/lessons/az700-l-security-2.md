@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurer is moving a claims application into Azure. Security requires outbound inspection, controlled inbound publishing, and one policy model that can be reviewed centrally. The network team has a hub VNet and several workload spokes, but rules currently live in separate appliances and change tickets are difficult to audit. This lesson selects a supported Azure Firewall design and applies policy through the right scope.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,31 @@ Work through validation in sequence:
 
 For a secure Virtual WAN hub, the workflow differs. Create or select the virtual hub, enable the secured hub capability through Firewall Manager, choose the firewall deployment settings, associate a policy, then configure the routing intent or hub routing so the desired traffic classes traverse inspection. Confirm which traffic is routed through the secured hub and which remains local. This prevents a false assumption that attaching a policy alone changes every route.
 
-## Common pitfalls
+### Worked firewall evidence review
 
+A route to the firewall is only one part of the proof. Check the effective route from the workload NIC for the exact destination and confirm the next hop points to the intended firewall. Then verify that the firewall is associated with the expected policy and that the rule collection group and priorities are active. A rule can be correct in a draft policy but have no effect if that policy is not associated with the firewall receiving traffic. Confirm the source address and destination FQDN from the application request, including any documented redirect or secondary hostname.
+
+Use a short, controlled test window and compare the workload request time with firewall diagnostics. If a deny appears, record the rule and exact flow before requesting a narrow change. If no event appears, check whether diagnostics cover the relevant categories and whether the route actually traversed the firewall. After any approved change, retest the same hostname and inspect both the network event and application response. An allowed firewall event does not prove that DNS, TLS, or the vendor service succeeded.
+:::predict The claims subnet has a route to the hub firewall, but its HTTPS request to a vendor API times out and no deny event appears in the firewall log. What should the change owner check before widening the rule?
+Confirm the effective route for the source, firewall policy association, diagnostic settings, and the exact application-rule destination hostname and protocol. An absent deny record may mean traffic bypassed the firewall or diagnostics do not cover the test interval. Compare a timed request with firewall and application logs before changing policy. Do not replace a named-destination requirement with broad outbound TCP access.
+:::
+
+:::warning Common pitfalls
 - **Treating a firewall deployment as automatic traffic insertion.** Check effective routes and the hub routing configuration for each intended flow.
 - **Using a network rule for every web destination.** Prefer an application rule when the policy is about named web services and the protocol is supported.
 - **Putting workload resources in the firewall subnet.** Keep the required firewall subnet dedicated and validate address sizing against current deployment guidance.
 - **Editing a child policy without checking inheritance.** Inspect the parent and child policy chain and the effective priority before changing a rule.
 - **Confusing Manager with the data plane.** Firewall Manager organizes and manages deployments; Azure Firewall evaluates traffic.
 - **Assuming successful connectivity proves inspection.** Verify routes and logs. A workload may reach a destination through a bypass path.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Map a traffic requirement to a network, application, or NAT rule.
 - Select a supported firewall SKU from documented capabilities and deployment needs.
 - Distinguish firewall policy from Firewall Manager responsibilities.
 - Describe a hub and spoke route path that sends traffic through Azure Firewall.
 - Recognize that secure Virtual WAN hubs require the appropriate deployment and routing configuration.
+:::
 
 ## Summary
 

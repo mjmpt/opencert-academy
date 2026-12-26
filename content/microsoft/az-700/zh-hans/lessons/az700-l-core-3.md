@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: zh-hans
 title: 使用对等互连和路由连接虚拟网络并控制流量
 summary: 使用 VNet 对等互连、网关传输、服务链和用户定义路由，构建并排查有明确设计的流量路径。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+  title: User-defined routes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - You can override some of the Azure system routes with custom routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域医疗服务提供商正将其理赔应用迁移到 Azure。应用 VNet 必须能够访问共享服务 VNet，并通过中心辐射式网络中的防火墙设备发送需要检查的流量。直接对等互连的设计在图中看起来可行，但一个辐射 VNet 中的流量无法经由中心 VNet 到达第二个辐射 VNet。你需要在变更窗口前明确转发模型。
+:::
 
 ## 需要了解的内容
 
@@ -88,22 +111,27 @@ az network vnet subnet update \
 | NVA 服务链 | 流量必须经过检查或自定义设备 | UDR 关联、IP 转发、设备策略和对称返回路径 |
 | 指向网关的 UDR | 子网需要明确路由到本地网关 | 网关路由传播、强制隧道意图和特定服务约束 |
 
-## 常见问题
+:::predict Claims 分支 VNet `10.42.1.0/24` 有一条到 `10.80.4.0/24`、经中心 NVA `10.40.1.4` 的路由，但正向流量到达设备后连接失败。变更所有者在调整路由前应检查什么？
 
+确认路由表已关联到源子网，NVA 接口和策略允许预期流量，并且数据库侧的返回路由经过兼容的中心检查路径。比较两个方向的有效路由和设备证据。仅有路由条目或对等互连状态，无法证明端到端连接正常。
+:::
+
+:::warning 常见问题
 - 假设中心对等互连会自动连接各辐射 VNet。对等互连不具传递性，因此需要添加明确的路由架构。
 - 把对等互连当作防火墙。网络安全组和设备规则仍然控制流量。
 - 添加 UDR 后忘记将其路由表关联到源子网。这样该路由对子网不会生效。
 - 将流量发送到 NVA，却未启用转发或未在其策略中允许该流量。请检查设备和 Azure 接口设置。
 - 只排查正向路由。有状态检查通常需要兼容的返回路径。
 - 把 NSG 允许流量的结果当作端到端证明。应分别检查 DNS、路由、防火墙策略、侦听器状态和返回路由。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 VNet 对等互连不具传递性，并且要求地址空间不重叠。
 - 当辐射 VNet 应使用对等端的网关时，选择网关传输设置。
 - 使用 UDR 为子网流量选择下一跃点，并确定路由表必须关联到哪里。
 - 区分直接对等互连与通过 NVA 的服务链。
 - 根据问题涉及 NSG 筛选、所选下一跃点还是端到端连接，选择 Network Watcher 诊断工具。
+:::
 
 ## 总结
 

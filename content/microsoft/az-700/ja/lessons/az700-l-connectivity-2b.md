@@ -1,14 +1,46 @@
 ---
 id: az700-l-connectivity-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: ja
 title: Azure VPN Gateway のポイント対サイト認証とクライアントを構成する
 summary: ポイント対サイトの認証方式とクライアント プロファイルを構成し、認証、ルーティング、DNS、プラットフォーム固有の障害を診断します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Configure RADIUS authentication Configure authentication by using Microsoft Entra ID
+  - Implement a VPN client configuration file
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - Install the client certificate on each connecting client computer
+  - A P2S connection is established by starting it from the client computer
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway
+  title: Configure Microsoft Entra authentication for P2S VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - using the new Microsoft-registered Azure VPN Client App ID
+  - Configure P2S VPN gateway for Microsoft Entra ID authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療分析チームは、小規模な Windows パイロットから Windows と macOS デバイスへリモート アクセスを拡大しています。セキュリティ アーキテクチャでは Microsoft Entra サインインが求められていますが、従来の契約社員グループは引き続き RADIUS サービスで認証します。現在のゲートウェイ プロファイルは、新しいクライアント プールと DNS 設定が承認される前に生成されたものです。アクセス制御を弱めずに、認証経路を構成し、正しいクライアント パッケージを公開して、ユーザーからの報告をトラブルシューティングする必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,14 +87,14 @@ RADIUS の可用性を考慮して設計します。該当する場合は、サ�
 パイロットの実施では、必要最小限の診断記録を取得します。
 
 ```text
-User cohort: employee
-Client: Azure VPN Client, managed Windows device
-Profile version: p2s-2026-12-12.2
-Authentication: Microsoft Entra ID
-Assigned client address: 172.30.240.18
-Tunnel: connected
-Private DNS lookup: success
-Application TCP test: success
+ユーザー区分: 従業員
+クライアント: Azure VPN Client、管理対象の Windows デバイス
+プロファイルのバージョン: p2s-2026-12-12.2
+認証: Microsoft Entra ID
+割り当てられたクライアント アドレス: 172.30.240.18
+トンネル: 接続済み
+プライベート DNS の名前解決: 成功
+アプリケーションの TCP テスト: 成功
 ```
 
 契約社員のテストでは、運用エンジニアがゲートウェイから RADIUS サーバーに到達できることと、サーバーに要求が記録されることを確認します。テスト アカウントには契約社員グループのみの権限を付与します。チームは管理された保守作業中にテスト用共有シークレットをローテーションし、変更を完了する前に両方のエンドポイントが新しい値を受け入れることを確認します。
@@ -79,22 +111,71 @@ Application TCP test: success
 | RADIUS | 集中管理された RADIUS サービスによる認証判定 | ゲートウェイの到達性と RADIUS サービスの正常性 | ゲートウェイ イベントと一致する RADIUS ログ エントリ |
 | 証明書 | 構成済みの信頼済みルートにつながるクライアント証明書 | 発行、秘密キーの保護、更新、失効 | 証明書チェーン、有効期間、クライアント ストア |
 
-## よくある落とし穴
+:::predict WindowsとmacOSの利用者にはEntra認証が必要ですが、委託業者は引き続きRADIUSを使用します。生成済みのクライアントプロファイルは、承認されたアドレスプールとDNSの変更より前のものです。最初に何を修正すべきですか。
+ゲートウェイの認証前提条件とクライアントプラットフォームの対応状況を確認し、承認済みのプールとDNS設定でプロファイルを再生成して、利用者グループごとに正しいパッケージを配布します。委託業者向けのRADIUS経路は個別にテストし、意図したアクセス範囲を保ちます。
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-2b-client-auth-profile",
+  "type": "branch",
+  "title": "利用者グループごとに正しいP2Sプロファイルを公開する",
+  "start": "profile",
+  "nodes": {
+    "profile": {
+      "prompt": "WindowsとmacOSのパイロットではEntra認証が必要ですが、現在のパッケージは承認済みのアドレスプールとDNSの変更より前のものです。チームが最初に行うべきことは何ですか。",
+      "choices": [
+        {
+          "label": "古いパッケージを各ノートPCで編集し、ゲートウェイのプロファイルは変更せずに残します。",
+          "verdict": "avoid",
+          "outcome": "クライアント設定がゲートウェイの設定や、クライアント同士で食い違う可能性があります。",
+          "explain": "プロファイルは承認済みのゲートウェイ設定と一致させる必要があります。再現可能な方法で生成したパッケージを使えば、パイロットでルートとDNS設定を統一できます。"
+        },
+        {
+          "label": "ゲートウェイとクライアントの前提条件を確認し、承認済みのプールとDNS値を使った新しいEntraプロファイルを生成してテストします。",
+          "verdict": "best",
+          "outcome": "パッケージは現在の承認済み設定と、テスト済みのクライアントプラットフォームに一致しています。",
+          "explain": "古いクライアントパッケージには、更新前のプールやDNS設定が残っている可能性があります。配布前にプラットフォームの対応状況を確認し、新しいプロファイルを公開してください。",
+          "next": "contractor"
+        }
+      ]
+    },
+    "contractor": {
+      "prompt": "委託業者は引き続きRADIUSを使います。Entraへの移行中、このアクセス経路をどう扱うべきですか。",
+      "choices": [
+        {
+          "label": "RADIUSを、対象の利用者とネットワーク範囲を明記した、個別に文書化およびテストされた認証経路として維持します。",
+          "verdict": "best",
+          "outcome": "委託業者のアクセスを気づかないうちに拡大したり停止したりせずに、従業員の移行を進められます。",
+          "explain": "この状況では二つの認証グループが必要です。一つのプロファイルが両方に適すると決めつけず、各経路を検証してアクセス範囲を明確に保ちます。"
+        },
+        {
+          "label": "IDの準備状況やクライアントとの互換性を確認せず、委託業者をEntraプロファイルに切り替えます。",
+          "verdict": "avoid",
+          "outcome": "委託業者がアクセスできなくなったり、要件を満たせない認証設定のプロファイルを受け取ったりする可能性があります。",
+          "explain": "プロファイルを変更する前に、各グループの認証方式、利用者の準備状況、クライアントの対応を確認する必要があります。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **誤った認証モード向けのプロファイルを使う。** 構成済みのトンネルと ID 方式に対応するパッケージを生成して配布します。
 - **ID サインインによって広範なネットワーク アクセスが許可されると思い込む。** 認証後にネットワークとアプリケーションの認可を適用します。
 - **RADIUS の到達性を確認しない。** ゲートウェイがサーバーに接続できなければ、正しいユーザー ポリシーも役に立ちません。
 - **証明書の秘密キーを共有する。** デバイスに適した資格情報を発行し、そのライフサイクルを保護します。
 - **1 つのオペレーティング システムだけでテストする。** サポートされる各プラットフォームで、実際のクライアント バージョン、プロファイルのインポート、証明書ストアを検証します。
 - **接続状態と DNS またはアプリケーションの成功を混同する。** リゾルバー、プライベート名、ルート、アプリケーション ポートを別々の手順としてテストします。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 互換性のあるトンネルおよびクライアント要件の範囲内でのみ、Entra ID、RADIUS、または証明書認証を構成します。
 - テナント設定、ユーザー割り当て、RADIUS の到達性、信頼済み証明書ルートの役割を特定します。
 - 適切なクライアント構成パッケージを選択して配布します。
 - サインイン、トンネル確立、ルート、DNS、アプリケーション アクセスを別々の段階としてトラブルシューティングします。
 - クライアント OS とクライアント ソフトウェアの要件が設計に影響することを把握します。
+:::
 
 ## まとめ
 

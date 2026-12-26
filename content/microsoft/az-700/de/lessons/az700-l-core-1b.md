@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: de
 title: Subnetze mit Delegierung und öffentliche IP-Ressourcen planen
-summary: Subnetzgrenzen an die Anforderungen von Azure-Diensten anpassen, gemeinsam
-  genutzte und dedizierte Dienstsubnetze unterscheiden und öffentliche IP-Präfixe
-  sowie benutzerdefinierte Adresspräfixe planen.
+summary: Subnetzgrenzen an die Anforderungen von Azure-Diensten anpassen, gemeinsam genutzte und dedizierte Dienstsubnetze unterscheiden und öffentliche
+  IP-Präfixe sowie benutzerdefinierte Adresspräfixe planen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Gesundheitsdienstleister vereinheitlicht die Subnetzplanung für eine neue Azure-Region. Das Plattformteam möchte einen delegierten Anwendungsdienst, Private Endpoints, Azure Firewall und ein Application Gateway in einem großen Subnetz platzieren, um die Adressverwaltung zu vereinfachen. Der Sicherheitsarchitekt lehnt den Vorschlag ab, da sich Dienstverantwortlichkeiten und Richtlinienanforderungen unterscheiden. Er bittet um einen überarbeiteten Plan, der außerdem stabile ausgehende Zulassungslisten unterstützt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -82,22 +104,27 @@ Der Befehl erstellt das Präfix, nicht die einzelnen öffentlichen IP-Ressourcen
 
 Für BYOIP setzt das Team den vorhandenen Adressbereich nicht direkt als privaten Adressraum eines VNets ein. Es bestätigt, dass es Eigentümer des öffentlichen Präfixes ist, und befolgt den Onboardingprozess für Custom IP Prefix. Das Team wartet, bis Validierung und Bereitstellung abgeschlossen sind, bevor es den Bereich aus Azure heraus ankündigt. Erst danach stellt es kompatible öffentliche IP-Ressourcen bereit und plant Änderungen an externem DNS und Firewalls. So wird vermieden, dass eine Adresse bei einem Anbieter zurückgezogen wird, bevor sie beim anderen erreichbar ist.
 
-## Häufige Fallstricke
+:::predict Für das regionale VNet ist ein `/20` genehmigt. Drei VMs benötigen einen stabilen, vom Partner zugelassenen Ausgang und zwei weitere sind geplant. Was sollte die verantwortliche Person vor der Auswahl des Public IP Prefix prüfen?
 
+Bestätigen Sie, dass ein Public IP Prefix `/29` acht Adressen bereitstellt. Prüfen Sie das regionale Kontingent und ob der gewählte Ressourcentyp abgeleitete Präfixadressen unterstützt. Reservieren Sie anschließend die separaten delegierten Dienstsubnetze für ihre dokumentierten Zwecke. Halten Sie fest, welches Team Änderungen an Subnetzrichtlinien verantwortet, und ordnen Sie nur die genehmigten ausgehenden Ressourcen zu.
+:::
+
+:::warning Häufige Fallstricke
 - Delegierung, Service Endpoints und Private Endpoints als Synonyme behandeln. Ordnen Sie jede Anforderung dem passenden Netzwerkmechanismus zu.
 - Unabhängige Ressourcen in einem Subnetz platzieren, das für einen benannten Azure-Dienst reserviert ist. Bestätigen Sie vor der Bereitstellung, ob der Dienst ein dediziertes Subnetz verlangt.
 - Annehmen, dass alle Dienste die gemeinsame Nutzung eines Subnetzes zulassen. Prüfen Sie die genauen Anforderungen des Dienstes und die vorgesehene Richtliniengrenze.
 - Ein Public IP Prefix nur für die Adressen von heute dimensionieren. Die Präfixgröße ist festgelegt, und die gesamte Größe wird auf das Kontingent angerechnet.
 - Annehmen, dass ein Public IP Prefix einzelne öffentliche IP-Ressourcen erstellt. Erstellen undzuordnen Sie die einzelnen Adressen separat.
 - BYOIP als sofortige Adressmigration behandeln. Schließen Sie die Eigentumsprüfung und Azure-Bereitstellung ab, bevor Sie externe Ankündigungen ändern.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Die Anforderungen eines Diensts an Subnetz, Delegierung und dedizierte oder gemeinsam genutzte Nutzung dem Szenario zuordnen.
 - Eine Subnetzdelegierung von einem Service Endpoint und einem Private Endpoint unterscheiden.
 - Erkennen, wann ein zusammenhängender, bekannter öffentlicher Adressbereich nützlich ist, und das Kontingent anhand der Präfixgröße berücksichtigen.
 - Azure-eigenes Public IP Prefix und Custom IP Prefix anhand der Eigentümerschaft des öffentlichen Bereichs auswählen.
 - Erkennen, dass einzelne öffentliche IP-Ressourcen nach der Erstellung des Präfixes unterstützten Ressourcen zugeordnet werden müssen.
+:::
 
 ## Zusammenfassung
 

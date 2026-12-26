@@ -1,15 +1,51 @@
 ---
 id: az700-l-connectivity-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: es
 title: 'ExpressRoute: emparejamientos, puertas de enlace y operaciones de enrutamiento'
-summary: Configure los emparejamientos del circuito y la conexión de la puerta de
-  enlace, y luego analice las rutas, el cifrado y la detección de fallos.
+summary: Configure los emparejamientos del circuito y la conexión de la puerta de enlace, y luego analice las rutas, el cifrado y la detección
+  de fallos.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an ExpressRoute gateway
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - Each peering consists of a pair of independent BGP sessions
+  - An ExpressRoute circuit can have one or both peerings enabled
+  - Each circuit has a fixed bandwidth
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager
+  title: Connect a VNet to an ExpressRoute circuit
+  checked: '2026-12-12'
+  expect:
+  - Ensure that Azure private peering gets configured
+  - link a virtual network to Azure ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - Get the details of an express route peering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa manufacturera tiene un circuito de ExpressRoute activo, pero su nueva red virtual de Azure no puede comunicarse con la red de la planta. El circuito aparece como aprovisionado, mientras que el proveedor informa que el emparejamiento privado está activo. El ingeniero debe revisar la ruta por capas, confirmar la conexión de la puerta de enlace de la red virtual y corregir el anuncio de rutas sin cambiar el enrutamiento no relacionado de los servicios públicos de Microsoft.
+:::
 
 ## Lo que necesitas saber
 
@@ -59,11 +95,11 @@ A continuación, el ingeniero comprueba que la red virtual tenga una puerta de e
 La solicitud de cambio debe especificar la ruta prevista antes y después de la corrección:
 
 ```text
-Destination: 10.80.0.0/16
-Expected next hop in Azure: Virtual network gateway
-Expected advertisement: customer edge to private peering
-Validation: BGP learned route, VM effective route, application TCP check
-Rollback: restore previous approved prefix filter and recheck BGP table
+Destino: 10.80.0.0/16
+Siguiente salto previsto en Azure: puerta de enlace de red virtual
+Anuncio previsto: del perímetro del cliente al emparejamiento privado
+Validación: ruta aprendida por BGP, ruta efectiva de la VM y prueba TCP de la aplicación
+Reversión: restaura el filtro de prefijos aprobado anteriormente y vuelve a comprobar la tabla BGP
 ```
 
 Los prefijos anteriores son ejemplos. Deben coincidir con el plan de direcciones asignado a la organización. Si se requiere cifrado, el equipo de redes documenta por separado los extremos del túnel, los algoritmos, la rotación de claves y las pruebas de MTU usando el diseño compatible de Microsoft. El operador prueba BFD y la conmutación por error del circuito durante una ventana planificada, y mide la pérdida de rutas y la recuperación de las aplicaciones, en lugar de suponer que un indicador BGP en verde demuestra que todo funciona.
@@ -82,22 +118,30 @@ az network express-route peering show \
 
 Usa el estado y los detalles de prefijos obtenidos junto con la evidencia BGP de ambos perímetros de red. La consulta no puede demostrar que el tráfico de la aplicación tenga una ruta de retorno válida.
 
-## Errores habituales
+### Caso práctico: mantener la ruta con problemas dentro de la ruta de emparejamiento privado
 
+El informe del proveedor confirma el circuito y el emparejamiento privado, pero la red virtual todavía necesita su propia conexión de puerta de enlace y un intercambio correcto de rutas. Empiece por el estado de conexión de la red virtual, la implementación de la puerta de enlace y la ruta efectiva para el prefijo de la planta. Compare el prefijo anunciado desde el centro de datos con lo que aprende Azure y luego compruebe el anuncio de retorno para el intervalo de la red virtual. Puede que falte una ruta, que haya otra más específica de lo previsto o que se filtre en un límite. Antes de cambiar la configuración, registre los prefijos exactos de origen y destino, y el próximo salto. No incluya el emparejamiento público de Microsoft en este diagnóstico porque la ruta afectada es privada; modificarlo no repararía una puerta de enlace de red virtual ni una ruta privada que falten y podría afectar a servicios ajenos. Tras una corrección acotada, verifique ambas direcciones desde puntos de conexión representativos y confirme que el enrutamiento de servicios públicos no relacionados siga igual. El ticket debe registrar las rutas aprendidas y el resultado de la prueba para que futuras incorporaciones de redes virtuales puedan repetir las mismas comprobaciones.
+
+:::predict ExpressRoute está aprovisionado y el emparejamiento privado está activo, pero una nueva red virtual no puede comunicarse con la planta. Las rutas públicas de servicios de Microsoft no relacionados deben quedar intactas. ¿Qué debe rastrear el ingeniero?
+Verifique la conexión de la puerta de enlace de ExpressRoute de la red virtual, la subred de la puerta de enlace y los anuncios de rutas del emparejamiento privado; luego inspeccione las rutas efectivas en ambas direcciones. Corrija solo la ruta del prefijo privado que falte y vuelva a probar el destino de la planta; no modifique el emparejamiento de Microsoft ante este síntoma de conectividad privada.
+:::
+
+:::warning Errores habituales
 - Tratar el emparejamiento privado y el emparejamiento de Microsoft como si fueran intercambiables. Confirma qué clase de tráfico requiere la solicitud.
 - Suponer que un circuito activo significa que una red virtual está conectada. Verifica la puerta de enlace y el objeto de conexión.
 - Anunciar prefijos incorrectos o superpuestos. Compara las tablas BGP y las rutas efectivas con IPAM.
 - Elegir una puerta de enlace basándose únicamente en el ancho de banda del circuito. Evalúa por separado la capacidad de la puerta de enlace y los requisitos previos de FastPath.
 - Afirmar que ExpressRoute cifra las cargas útiles de forma predeterminada. Añade y valida un diseño de cifrado cuando la directiva lo exija.
 - Tratar BFD como una solución de resiliencia por sí sola. Detecta fallos; siguen siendo necesarios el enrutamiento alternativo y la recuperación de las aplicaciones.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elegir el emparejamiento privado, el emparejamiento de Microsoft o ambos según los requisitos de la carga de trabajo.
 - Conectar una red virtual mediante una puerta de enlace y una conexión de ExpressRoute.
 - Recomendar anuncios de rutas y diagnosticar rutas faltantes.
 - Identificar cuándo se requiere cifrado o BFD y qué aporta cada uno.
 - Distinguir entre fallos del proveedor, del circuito, del emparejamiento, de la puerta de enlace, del enrutamiento y de la seguridad.
+:::
 
 ## Resumen
 

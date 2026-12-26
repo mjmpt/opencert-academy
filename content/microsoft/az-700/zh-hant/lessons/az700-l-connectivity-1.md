@@ -1,14 +1,54 @@
 ---
 id: az700-l-connectivity-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: zh-hant
 title: 設計 Azure 站對站 VPN 閘道
 summary: 選擇站對站 VPN 模型、閘道設定與可用性設計，接著疑難排解其路由與通道路徑。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Design a site-to-site VPN connection
+  - Select an appropriate virtual network gateway stock-keeping unit
+  - Diagnose and resolve virtual network gateway connectivity issues
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: About VPN Gateway (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A virtual network gateway is composed of two or more Azure-managed VMs
+  - The gateway type determines how the virtual network gateway is used
+  - Route-based VPN gateways are built on a different platform
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+  title: Create a site-to-site VPN connection (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create a local network gateway
+  - Azure VPN gateway and your on-premises VPN device
+  - In this tutorial, you use the Azure portal
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: About gateway SKUs (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - SKU that satisfies your requirements based on the types of workloads
+  - They have zone-redundant options and are recommended for all new deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家區域零件經銷商正將庫存與派送系統遷移至 Azure。其資料中心有兩條網際網路線路和一對邊界防火牆，而 Azure 應用程式必須在任一邊界設備進行計畫性維護期間仍可連線。設計審查發現，提議的單一 VPN 閘道連線會留下隱藏的單點故障。你需要選擇閘道架構、挑選合適的 SKU，並建立 Azure 端的站對站 (S2S) 連線，同時避免將閘道備援誤認為完整的應用程式可用性。
+:::
 
 ## 你需要了解的事項
 
@@ -109,23 +149,27 @@ unset VPN_SHARED_KEY
 | 靜態前綴 | 遠端範圍很少變更，並透過變更管制管理 | 每次核准的變更後更新區域網路閘道前綴 |
 | BGP | 支援路由交換，且能減少手動路由維護 | 驗證對等互連狀態、公告路由和選定路徑 |
 
-## 常見陷阱
+:::predict 經銷商提議的 S2S 設計使用一個 VPN 閘道連線，而且任一邊界防火牆都可能進行維護；應驗證哪種閘道與連線設計？
+使用區域備援的 active-active VPN 閘道，將兩個內部部署邊界都配置為受支援的連線，接著驗證每條路徑的路由與容錯移轉。閘道執行個體的韌性本身不能證明應用程式可用，因此應在受控的邊界維護時段測試完整服務。
+:::
 
+:::warning 常見陷阱
 - **把區域網路閘道當成遠端裝置。**它是 Azure 中記錄遠端端點和前綴的中繼資料。實體或虛擬 VPN 裝置仍須自行設定。
 - **依照舊圖表選擇閘道 SKU。**重新確認目前的區域和功能矩陣，並一併驗證輸送量、通道數量、BGP 和備援需求。
 - **宣稱單一通道具有高可用性。**找出 Azure 端和客戶端的故障範圍，並在受控時段測試替代路徑。
 - **需要路由式功能時卻使用原則式選取器。**選擇模式前，先確認合作夥伴的需求和 Azure 限制。
 - **未更新區域網路閘道中的舊遠端前綴。**通道建立不代表路由正確。每次網路變更後，比對 Azure 和遠端路由表。
 - **尚未檢查連線能力就修改 IKE 設定。**調整提案前，先確認公用端點連線能力、UDP/IPsec 處理、位址重疊和路由。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 將虛擬網路閘道對應到 Azure 端，將區域網路閘道對應到遠端端點描述。
 - 比較原則式選取器與路由式轉送，並了解兩者在功能上的取捨。
 - 只有在比對所需功能和規模後，才選擇目前受支援的 VPN 閘道 SKU。
 - 區分主動主動、主動待命和區域韌性，並了解客戶端邊界的需求。
 - 將通道、路由交換、有效路由、安全性原則和回程路徑分開檢查，以進行疑難排解。
 - 將 Azure Extended Network 納入 S2S 目標範圍，並了解何時適用有文件記載的延伸情境。
+:::
 
 ## 摘要
 

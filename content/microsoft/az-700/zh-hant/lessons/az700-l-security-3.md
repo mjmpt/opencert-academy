@@ -1,14 +1,48 @@
 ---
 id: az700-l-security-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
 lang: zh-hant
 title: 設計並設定 Azure WAF 原則
 summary: 將 WAF 原則部署在正確的 HTTP 強制執行點，調整受控規則與自訂規則，並根據記錄證據從偵測模式切換至防護模式。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A WAF policy is a standalone Azure resource that contains
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+  - WAF operates only at Layer 7 and understands HTTP semantics
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-policy-settings
+  title: Policy settings for Web Application Firewall in Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A web application firewall (WAF) policy allows you to control access
+  - the WAF doesn't take any actions other than to monitor and log
+  - the WAF takes the specified action if a request matches a rule
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - All new Web Application Firewall's WAF settings
+  - In Detection mode, WAF doesn't block any requests
+  - matching rules defined in the Microsoft Managed Rulesets you selected are blocked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家零售公司透過 Azure Front Door 提供公開商店，並在 Application Gateway 後方執行區域訂購應用程式。安全性審查要求啟用針對常見 Web 攻擊的受控防護，但應用程式團隊使用的自訂查詢參數可能觸發誤判。團隊必須選擇適當的 WAF 部署位置、安全地調整原則行為，並將原則繫結至預定的接聽程式或端點。
+:::
 
 ## 需要了解的內容
 
@@ -80,22 +114,77 @@ resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPo
 
 切換至防護模式後，若要求遭到封鎖，請將用戶端要求與 WAF 記錄及符合的規則互相比對。如果事件屬於合法流量，請找出範圍最窄且安全的調整方式。如果屬於惡意流量，請維持封鎖，並將記錄作為事件證據。請另外檢查應用程式回應，因為 403 也可能來自應用程式授權或其他 Proxy。
 
-## 常見陷阱
+### WAF 微調檢視案例
 
+保留精確的請求證據：產品、接聽程式或路由、來源、時間戳記、請求路徑、相符規則、動作，以及記錄中指出的元件。Front Door 和 Application 閘道可能都會檢查請求，因此要確認是哪個執行點產生事件。邊緣成功回應不代表區域閘道接受相同請求；某項原則的排除設定也不會自動套用到另一項原則。
+
+Detection mode 可協助負責人觀察相符項目以進行微調，但不會阻擋它們。Prevention mode 可能會在受管理規則將應用程式專用欄位視為可疑時，阻擋合法請求。在測試環境重現請求，判斷應用程式是否需要此欄位，並將任何例外限縮到最小選取條件和原則。接著測試正常業務請求與具代表性的類攻擊請求。將結果與應用程式和安全負責人審查後，再提升原則變更。如果證據無法證明這是誤判，應保留防護並調查應用程式行為。
+:::predict Application 閘道 WAF 原則處於 prevention mode 時阻擋合作夥伴 webhook，但 Front Door 的商店請求仍成功。WAF 記錄指出受管理規則和特定請求欄位。變更原則前，操作人員應驗證什麼？
+確認請求經由預期的 Application 閘道 listener 進入，檢查相符規則與欄位，並在受控環境重現合法 webhook。如果應用程式需要該欄位，只考慮針對已確認變數和 selector 的狹窄排除設定，再重新測試合法與類攻擊請求。Front Door 證據應分開處理，因為兩項原則保護不同執行點。不要為恢復一個請求而全域停用受管理規則集。
+:::
+
+```oca-lab
+{
+  "id": "az700-waf-false-positive-scope",
+  "type": "branch",
+  "title": "微調一項 WAF 誤判，不削弱原則",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "在 detection mode 中，Application 閘道 WAF 記錄顯示有效合作夥伴 webhook 的 `searchText` 符合受管理規則。原則負責人在啟用 prevention 前應怎麼做？",
+      "choices": [
+        {
+          "label": "重現合法請求、確認必要欄位，並測試狹窄排除設定及類攻擊請求。",
+          "verdict": "best",
+          "outcome": "負責人可調整已確認的應用程式衝突，同時檢查惡意模式仍可被偵測。",
+          "explain": "排除設定應鎖定最小且已確認的變數和 selector。變更強制模式前，驗證業務流量與具代表性的類攻擊輸入。",
+          "next": "second"
+        },
+        {
+          "label": "因為一個有效請求符合規則，所以停用受管理規則集。",
+          "verdict": "avoid",
+          "outcome": "這項變更會移除更多防護，卻未證明所有相符流量都是安全的。",
+          "explain": "單一誤判不足以合理化停用無關的受管理偵測。先重現請求並找出確切規則和變數。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "排除設定已測試完成。宣稱 WAF 能保護商店和合作夥伴路徑前，必須檢查什麼？",
+      "choices": [
+        {
+          "label": "依靠原則資源名稱和一次成功的商店回應，證明兩條路徑都受到保護。",
+          "verdict": "avoid",
+          "outcome": "即使商店請求成功，合作夥伴路徑仍可能未受保護。",
+          "explain": "原則存在不代表所有路徑都已關聯或受到強制執行。應驗證每個產品範圍及其請求證據。"
+        },
+        {
+          "label": "驗證 Front Door 與 Application 閘道實際範圍中的原則關聯，並確認沒有未預期的直接路徑繞過檢查。",
+          "verdict": "best",
+          "outcome": "此審查可確認每條請求路徑都抵達其執行點預定使用的原則。",
+          "explain": "WAF 原則只保護抵達其關聯範圍的流量。檢查實際路由和 listener，並測試任何替代來源路徑。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常見陷阱
 - **讓正式環境原則維持在偵測模式。** 偵測模式會回報符合項目，但仍允許要求。調整完成且有啟用封鎖的需求時，請切換至防護模式。
 - **建立原則後未與資源建立關聯。** 請確認原則範圍套用在實際的 Front Door 端點或 Application Gateway 接聽程式與路由上。
 - **假設邊緣原則會保護直接存取來源的流量。** 請檢查替代公開路徑，並關閉會繞過預定強制執行點的路徑。
 - **為單一誤判新增範圍過廣的排除項目。** 只排除已驗證的確切要求元件與規則。
 - **未確認支援情況就將一項產品的規則集選擇複製到另一項產品。** 請確認層級、產品與目前的規則集版本。
 - **將要求遭封鎖視為 WAF 導致封鎖的證據。** 變更設定前，請比對時間戳記、原則、規則與診斷記錄。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 根據流量架構選擇 Front Door 或 Application Gateway WAF 部署位置。
 - 區分偵測模式與防護模式，並說明它們對要求的影響。
 - 設定含有受控規則、自訂規則與範圍狹窄排除項目的原則。
 - 為網域、閘道、接聽程式或路徑選擇適當的原則關聯範圍。
 - 調整原則前，先使用 WAF 記錄診斷誤判。
+:::
 
 ## 摘要
 

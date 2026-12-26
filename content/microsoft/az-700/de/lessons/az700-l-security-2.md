@@ -1,15 +1,42 @@
 ---
 id: az700-l-security-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
 lang: de
 title: Azure Firewall und sichere Hubs bereitstellen und verwalten
-summary: Azure Firewall-Regeltypen, Bereitstellungsvarianten und Richtlinienbereiche
-  auswählen und anschließend Routing und Verwaltung mit Firewall Manager überprüfen.
+summary: Azure Firewall-Regeltypen, Bereitstellungsvarianten und Richtlinienbereiche auswählen und anschließend Routing und Verwaltung mit Firewall
+  Manager überprüfen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+  - It's a fully stateful firewall as a service
+  - 'Azure Firewall is available in three SKUs: Basic, Standard, and Premium'
+- url: https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal
+  title: Deploy and configure Azure Firewall using the Azure portal (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - create a simplified single virtual network with two subnets
+  - Configure an application rule to allow access to www.google.com
+  - The www.google.com request should succeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionaler Versicherer verlagert eine Schadenanwendungsanwendung nach Azure. Die Sicherheitsanforderungen umfassen ausgehende Inspektion, kontrollierte eingehende Veröffentlichung und ein Richtlinienmodell, das zentral überprüft werden kann. Das Netzwerkteam verfügt über ein Hub-VNet und mehrere Workload-Spokes. Die Regeln liegen jedoch derzeit in separaten Appliances, und Änderungstickets lassen sich nur schwer prüfen. In dieser Lektion wird ein unterstütztes Azure-Firewall-Design ausgewählt und die Richtlinie im passenden Bereich angewendet.
+:::
 
 ## Was Sie wissen müssen
 
@@ -74,22 +101,31 @@ Gehen Sie bei der Überprüfung in dieser Reihenfolge vor:
 
 Bei einem sicheren Virtual-WAN-Hub unterscheidet sich der Ablauf. Erstellen Sie einen virtuellen Hub oder wählen Sie einen vorhandenen aus, aktivieren Sie die Funktion für den gesicherten Hub über Firewall Manager, wählen Sie die Firewall-Bereitstellungseinstellungen aus und ordnen Sie eine Richtlinie zu. Konfigurieren Sie anschließend die Routingabsicht oder das Hub-Routing so, dass die gewünschten Datenverkehrsklassen durch die Inspektion geleitet werden. Bestätigen Sie, welcher Datenverkehr durch den gesicherten Hub geleitet wird und welcher lokal bleibt. So vermeiden Sie die falsche Annahme, dass allein die Zuordnung einer Richtlinie alle Routen ändert.
 
-## Häufige Fehler
+### Beispielprüfung von Firewall-Nachweisen
 
+Eine Route zur Firewall ist nur ein Teil des Nachweises. Prüfen Sie die effektive Route der Arbeitslast-NIC für das genaue Ziel und bestätigen Sie, dass der nächste Hop auf die vorgesehene Firewall zeigt. Prüfen Sie dann, ob die Firewall der erwarteten Richtlinie zugeordnet ist und ob Regelsammlungsgruppe und Prioritäten aktiv sind. Eine Regel kann in einer Richtlinienversion korrekt sein, aber wirkungslos bleiben, wenn diese Richtlinie nicht der Firewall zugeordnet ist, die den Datenverkehr empfängt. Bestätigen Sie die Quelladresse und den Ziel-FQDN der Anwendungsanfrage einschließlich aller dokumentierten Weiterleitungen oder zusätzlichen Hostnamen.
+
+Verwenden Sie ein kurzes, kontrolliertes Testfenster und vergleichen Sie den Zeitpunkt der Arbeitslastanfrage mit den Firewall-Diagnosedaten. Erscheint eine Verweigerung, halten Sie die Regel und den genauen Fluss fest, bevor Sie eine gezielte Änderung beantragen. Erscheint kein Ereignis, prüfen Sie, ob die Diagnosedaten die relevanten Kategorien abdecken und ob die Route tatsächlich durch die Firewall führte. Testen Sie nach jeder genehmigten Änderung denselben Hostnamen erneut und prüfen Sie sowohl das Netzwerkereignis als auch die Anwendungsantwort. Ein zugelassenes Firewall-Ereignis beweist nicht, dass DNS, TLS oder der Anbieterdienst funktioniert hat.
+:::predict Das Claims-Subnetz hat eine Route zur Hub-Firewall. Seine HTTPS-Anfrage an eine Anbieter-API läuft jedoch in eine Zeitüberschreitung und im Firewallprotokoll erscheint kein Verweigerungsereignis. Was sollte die für die Änderung zuständige Person vor einer Lockerung der Regel prüfen?
+Bestätigen Sie die effektive Route für die Quelle, die Zuordnung der Firewall-Richtlinie, die Diagnoseeinstellungen sowie den genauen Zielhostname und das Protokoll der Anwendungsregel. Ein fehlender Verweigerungseintrag kann bedeuten, dass der Datenverkehr die Firewall umgangen hat oder die Diagnosedaten das Testintervall nicht abdecken. Vergleichen Sie eine zeitlich erfasste Anfrage mit Firewall- und Anwendungsprotokollen, bevor Sie die Richtlinie ändern. Ersetzen Sie eine Vorgabe mit benanntem Ziel nicht durch einen breit gefassten ausgehenden TCP-Zugriff.
+:::
+
+:::warning Häufige Fehler
 - **Annehmen, dass eine Firewall-Bereitstellung Datenverkehr automatisch durch die Firewall leitet.** Prüfen Sie für jeden vorgesehenen Datenfluss die effektiven Routen und die Hub-Routingkonfiguration.
 - **Eine Netzwerkregel für jedes Webziel verwenden.** Bevorzugen Sie eine Anwendungsregel, wenn die Richtlinie benannte Webdienste betrifft und das Protokoll unterstützt wird.
 - **Workloadressourcen im Firewallsubnetz platzieren.** Halten Sie das erforderliche Firewallsubnetz dediziert und prüfen Sie die Adressgröße anhand der aktuellen Bereitstellungsrichtlinien.
 - **Eine untergeordnete Richtlinie ändern, ohne die Vererbung zu prüfen.** Überprüfen Sie vor einer Regeländerung die Kette aus übergeordneter und untergeordneter Richtlinie sowie die effektive Priorität.
 - **Manager mit der Datenebene verwechseln.** Firewall Manager organisiert und verwaltet Bereitstellungen. Azure Firewall wertet den Datenverkehr aus.
 - **Annehmen, dass eine erfolgreiche Verbindung die Inspektion bestätigt.** Prüfen Sie Routen und Protokolle. Ein Workload kann ein Ziel über einen Umgehungspfad erreichen.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Eine Datenverkehrsanforderung einer Netzwerk-, Anwendungs- oder NAT-Regel zuordnen.
 - Eine unterstützte Firewall-SKU anhand dokumentierter Funktionen und Bereitstellungsanforderungen auswählen.
 - Die Zuständigkeiten von Firewall-Richtlinie und Firewall Manager unterscheiden.
 - Einen Hub-and-Spoke-Routenpfad beschreiben, der Datenverkehr durch Azure Firewall leitet.
 - Erkennen, dass sichere Virtual-WAN-Hubs die passende Bereitstellungs- und Routingkonfiguration benötigen.
+:::
 
 ## Zusammenfassung
 

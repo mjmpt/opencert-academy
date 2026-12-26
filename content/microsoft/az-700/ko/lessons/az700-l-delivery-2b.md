@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: ko
 title: Application Gateway TLS 및 재작성 동작 구성
 summary: TLS를 종료할 위치를 선택하고, 필요한 경우 백엔드 암호화를 유지하며, 요청 처리의 올바른 시점에 재작성 규칙을 적용합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings
+  title: Azure Application Gateway HTTP settings configuration (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - for layer 7 proxy configurations that support HTTP and HTTPS protocols
+  - for layer 4 proxy (preview) configurations that support TLS
+  - host name application gateway allows for the connection
+  - pick host name from backend address
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - add, remove, or update HTTP request and response headers
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+  - application gateway evaluates the contents of the http(s) requests and responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 포털이 공개 TLS 엔드포인트를 Application Gateway로 이전했습니다. 규정 준수 검토에서 게이트웨이부터 환자 기록 서비스까지의 트래픽이 여전히 HTTP를 사용하고 있으며, 레거시 애플리케이션에는 응답 헤더를 추가하고 기존 URL 경로를 새 경로에 매핑해야 한다는 점이 확인되었습니다. 네트워크 엔지니어는 관련 없는 요청을 변경하지 않도록 재작성 범위를 좁게 유지하면서 전송 보안을 바로잡아야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -52,22 +81,26 @@ VM이 ping에 응답한다고 해서 게이트웨이 상태가 정상으로 간�
 
 검증 매트릭스에는 외부 TLS 핸드셰이크, 인증서 호스트 이름 및 만료 검사, 백엔드 프로브 상태, 일치하는 재작성 한 건, 비일치 요청 한 건, 최종 백엔드 경로가 기록된 애플리케이션 액세스 로그가 포함됩니다. 롤아웃 중에는 카나리 호스트 이름에 새 규칙 집합을 사용합니다. 재작성으로 인해 유효한 트래픽이 없는 경로로 전송되면 리스너와 백엔드 풀은 유지하면서 재작성 연결을 제거하거나 이전 집합을 복원합니다. 이렇게 하면 롤백 범위를 변경된 동작으로 제한할 수 있습니다.
 
-## 일반적인 문제점
+:::predict `records.fabrikam.example` 리스너에서 클라이언트 TLS는 완료되지만 게이트웨이에서 백엔드로 연결을 HTTPS 8443으로 변경한 뒤 records 서비스 요청이 실패한다. 백엔드 인증서 이름은 `records.internal.fabrikam.example`이다. 엔지니어는 TLS 신원 문제와 재작성 문제를 어떻게 구분해야 하는가?
+먼저 백엔드 TLS 증거를 살핀다. 백엔드 설정이 8443의 HTTPS를 사용하고, 구성된 백엔드 호스트 동작이 인증서 및 서비스 요구와 맞으며, 프로브가 필요한 호스트와 준비 경로를 사용하는지 확인한다. 게이트웨이 서브넷이 해당 포트에 접근할 수 있는지도 확인한다. 그런 다음 애플리케이션 로그에서 백엔드 경로를 살펴보고 기존 요청과 조건에 맞지 않는 요청을 비교한다. 재작성은 조건에 맞는 요청에만 적용되며 응답 헤더 작업은 백엔드 응답이 생성되기 전에 실패한 핸드셰이크를 해결할 수 없다. 규칙이 경로만 바꾼다면 쿼리 문자열을 보존한다. 이 순서로 확인하면 실패가 백엔드 연결 설정 중에 발생했는지 요청이 애플리케이션에 도달한 뒤 발생했는지 판단할 수 있다.
+:::
 
+:::warning 일반적인 문제점
 - HTTPS 리스너가 게이트웨이에서 백엔드까지의 구간도 자동으로 암호화한다고 가정합니다.
 - 호스트 이름, 인증서, 포트 및 프로브 기대값이 일치하지 않는 백엔드 HTTPS를 구성합니다.
 - 요구 사항이 클라이언트의 새 주소 이동인데 URL 재작성을 사용합니다.
 - 백엔드 응답이 생성되기 전에 발생한 오류를 해결하려고 응답 헤더를 변경합니다.
 - 상태 확인이나 정적 자산까지 포함하는 광범위한 경로 패턴을 재작성합니다.
 - URL 재작성 중 쿼리 매개 변수를 유지하거나 의도적으로 변환하는 것을 잊습니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 리스너 TLS와 백엔드 TLS를 독립적인 구성 결정으로 다룹니다.
 - 백엔드 호스트 이름 및 포트 동작을 백엔드 인증서와 애플리케이션에 맞춥니다.
 - 내부 URL 재작성과 클라이언트에 표시되는 리디렉션을 구분합니다.
 - 요청 및 응답 헤더 재작성의 사용 사례와 조건을 식별합니다.
 - 일치 및 비일치 트래픽을 모두 대상으로 재작성을 검증합니다.
+:::
 
 ## 요약
 

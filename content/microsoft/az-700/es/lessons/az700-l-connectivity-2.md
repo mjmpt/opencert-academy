@@ -1,15 +1,42 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: es
 title: Planificar el acceso VPN de punto a sitio
-summary: Elegir opciones compatibles de túnel y autenticación de punto a sitio, y
-  validar los grupos de direcciones, los perfiles de cliente, las rutas y el DNS.
+summary: Elegir opciones compatibles de túnel y autenticación de punto a sitio, y validar los grupos de direcciones, los perfiles de cliente,
+  las rutas y el DNS.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de consultoría necesita que sus ingenieros accedan a subredes privadas de Azure desde portátiles administrados mientras viajan. El equipo de seguridad exige autenticación individual, configuración controlada de los clientes y un proceso claro para renovar certificados. Un piloto se conecta correctamente desde un portátil, pero falla en otro porque el cliente tiene un sistema operativo diferente y una opción de túnel incompatible. Debes elegir un diseño de punto a sitio y preparar un proceso repetible para implementar los clientes.
+:::
 
 ## Lo que necesitas saber
 
@@ -59,13 +86,13 @@ El flujo de trabajo del portal es: abrir la puerta de enlace de red virtual, sel
 Una lista de comprobación del piloto separa la conexión del acceso al servicio:
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. Instala el cliente VPN aprobado y el perfil actualizado.
+2. Autentícate con la identidad asignada o el certificado emitido.
+3. Confirma que el cliente recibe una dirección de 172.30.240.0/24.
+4. Confirma que la ruta privada de Azure prevista usa la interfaz VPN.
+5. Resuelve el nombre del servicio interno con el solucionador previsto.
+6. Conéctate al puerto aprobado de la aplicación.
+7. Desconéctate y confirma que se elimina la ruta del cliente.
 ```
 
 Si la autenticación del usuario se realiza correctamente, pero el nombre de la aplicación no se resuelve, comprueba los ajustes del servidor DNS y la ruta hasta ese solucionador. Si el DNS resuelve el nombre, pero la conexión agota el tiempo de espera, inspecciona los NSG, las reglas del firewall, las rutas efectivas y el servicio de escucha de la aplicación. Si un dispositivo no puede establecer un túnel, compara la versión del sistema operativo, la versión del cliente, el túnel seleccionado, la validez del certificado y la fecha y hora del perfil generado con las del dispositivo que funciona correctamente.
@@ -74,22 +101,26 @@ Para la autenticación con certificados, emite un certificado de cliente individ
 
 Cuando el equipo actualiza un prefijo de direcciones, crea una nueva versión del perfil, la prueba en dispositivos piloto y luego la implementa en la flota. Anuncia la fecha de retirada del perfil anterior y elimina de la distribución los paquetes obsoletos. El manual operativo incluye una ruta de reversión y un contacto de soporte, pero no publica credenciales compartidas ni claves privadas.
 
-## Errores habituales
+:::predict Un portátil administrado se conecta mediante P2S, pero un segundo sistema operativo falla porque la opción de túnel no es compatible. ¿Qué debe estandarizar la implementación?
+Elija un tipo de túnel compatible con cada plataforma cliente y combínelo con el método de autenticación requerido. Publique un perfil probado que incluya el grupo de direcciones aprobado, las rutas, DNS y las instrucciones de renovación; después, valide cada sistema operativo durante la prueba piloto.
+:::
 
+:::warning Errores habituales
 - **Elegir un túnel basándose solo en preferencias.** Confirma la compatibilidad con la SKU de la puerta de enlace, la opción de autenticación y cada sistema operativo cliente.
 - **Superponer el grupo de clientes con otros rangos.** Compruébalo frente a los rangos de Azure, el centro de datos, las sucursales y otros accesos remotos.
 - **Tratar el inicio de sesión correcto como autorización de red.** Prueba por separado las rutas, el DNS, los NSG, los firewalls y los permisos de la aplicación.
 - **Distribuir perfiles obsoletos.** Versiona la configuración generada y vuelve a emitirla cuando cambien los ajustes de la puerta de enlace o los requisitos de rutas.
 - **Usar certificados sin controles de ciclo de vida.** Define cómo emitirlos, protegerlos, renovarlos, gestionar su caducidad y revocarlos antes de implementarlos a gran escala.
 - **Suponer que la autenticación de Entra funciona con cualquier protocolo de cliente.** Valida el túnel y el flujo de trabajo de cliente específicos en la documentación vigente de Microsoft.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Seleccionar un tipo de túnel P2S según los requisitos de la plataforma cliente y las características necesarias.
 - Comparar la autenticación con certificados, Microsoft Entra ID y RADIUS, junto con sus dependencias.
 - Identificar la SKU de la puerta de enlace y la compatibilidad del sistema operativo como restricciones de diseño.
 - Comprender el grupo de direcciones del cliente, las rutas, el DNS y el perfil de configuración generado.
 - Diagnosticar por separado los fallos del lado del cliente y los fallos de autenticación, de la puerta de enlace y de la ruta hasta la aplicación.
+:::
 
 ## Resumen
 

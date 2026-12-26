@@ -1,14 +1,50 @@
 ---
 id: az700-l-connectivity-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: zh-hant
 title: 虛擬中樞路由與網路虛擬設備
 summary: 控制 Virtual WAN 路由表、傳播設定與第三方 NVA 路徑，讓雲端流量傳輸更可預測。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing
+  title: About virtual hub routing
+  checked: '2026-12-12'
+  expect:
+  - The routing capabilities in a virtual hub are provided by a router
+  - A virtual hub can contain multiple gateways
+  - A route includes its name, a label, a destination type
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub
+  title: About NVAs in a Virtual WAN hub
+  checked: '2026-12-12'
+  expect:
+  - Customers can deploy select Network Virtual Appliances
+  - Not all Network Virtual Appliances in Azure Marketplace
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub/route-table?view=azure-cli-latest
+  title: Azure CLI virtual hub route table reference
+  checked: '2026-12-12'
+  expect:
+  - List all route tables in the virtual hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家軟體公司將開發、正式環境與共用服務 VNet 連接至 Virtual WAN 中樞。第三方防火牆 NVA 會檢查選定應用程式層之間，以及與 ExpressRoute 連線資料中心之間的流量。更新路由後，一個輻射網路可以連到資料中心，卻無法讓流量返回。網路工程師必須檢查路由關聯、傳播與下一個躍點行為，且不應將每個前綴都導向 NVA。
+:::
 
 ## 必須了解的內容
 
@@ -55,12 +91,12 @@ Network Watcher 與連線疑難排解工具可協助找出 Azure 路徑問題，
 疑難排解記錄應記錄具體路徑：
 
 ```text
-Flow: 10.30.4.12:ephemeral -> 10.90.8.25:443
-Spoke association: rt-app-inspection
-Destination route: 10.90.0.0/16 via hub NVA
-NVA egress route: 10.90.0.0/16 via ExpressRoute path
-Return route: 10.30.0.0/16 through the same hub inspection path
-Evidence: VM effective route, hub route table, NVA session log
+流量：10.30.4.12:ephemeral -> 10.90.8.25:443
+輻射網路關聯：rt-app-inspection
+目的地路由：10.90.0.0/16 經由中樞 NVA
+NVA 輸出路由：10.90.0.0/16 經由 ExpressRoute 路徑
+回程路由：10.30.0.0/16 經由相同的中樞檢查路徑
+證據：VM 有效路由、中樞路由表、NVA 工作階段記錄
 ```
 
 這些值僅供範例使用。請使用核准的位址，並避免在票證中放入敏感封包內容。變更後，測試兩個方向與另一個應用程式流量。確認不相關的前綴仍使用預期路徑。儲存變更前後的路由表，以便回復時還原先前的關聯或傳播設定。
@@ -78,22 +114,27 @@ az network vhub route-table list \
 
 接著檢查相關路由表，並將其中的前綴與下一個躍點和預期流量路徑進行比對。CLI 查詢不會驗證 NVA 自身的安全性原則或返回路由。
 
-## 常見陷阱
+:::predict 流量 `10.30.4.12:ephemeral -> 10.90.8.25:443` 選取 `rt-app-inspection`，目的地下一個躍點經由中樞 NVA，但輪輻沒有收到回覆。操作人員接下來應比較哪些路徑證據？
 
+檢查 NVA 朝向 `10.90.0.0/16` 的出口路由、設備工作階段證據，以及經過相同具狀態檢查路徑返回 `10.30.0.0/16` 的路由。變更傳播或關聯前，比較中樞路由表和 VM 有效路由是否符合預期流量。僅看正向路由無法證明回程封包走過相容路徑。
+:::
+
+:::warning 常見陷阱
 - 混淆關聯與傳播。前者選取連線使用的路由表，後者控制路由會在哪些表中被學習。
 - 未檢查容量或返回路由，就將每個前綴都導向 NVA。檢查範圍應限於必要流量。
 - 假設 Azure 中看得到路由，就能證明封包已通過設備。請檢查 NVA 原則與工作階段證據。
 - 忽略經過有狀態防火牆的非對稱路由。請追蹤兩個方向。
 - 部署不受支援的一般設備模型，卻預期能與中樞受管理整合。請確認受支援的產品與部署方式。
 - 只從來源 VM 進行疑難排解。也要檢查中樞、NVA 與目的地端的返回路由。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 說明如何使用路由表、關聯、傳播與標籤進行虛擬中樞路由。
 - 判斷應由哪個路由表與下一個躍點處理流量。
 - 整合受支援的第三方 NVA，以提供雲端連線。
 - 診斷路由缺失與非對稱返回路徑。
 - 保留選擇性檢查，並驗證其對不相關路由的影響。
+:::
 
 ## 摘要
 

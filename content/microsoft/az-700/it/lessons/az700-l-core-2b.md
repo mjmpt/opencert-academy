@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: it
 title: Progettare Azure DNS Private Resolver per la risoluzione dei nomi ibrida
-summary: Usare endpoint in ingresso e in uscita, ruleset di inoltro e collegamenti
-  alle reti virtuali per risolvere namespace di Azure e locali attraverso una rete
-  ibrida.
+summary: Usare endpoint in ingresso e in uscita, ruleset di inoltro e collegamenti alle reti virtuali per risolvere namespace di Azure e locali
+  attraverso una rete ibrida.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un produttore connette il proprio hub Azure a due datacenter tramite ExpressRoute. Il team applicativo Azure usa zone DNS private, mentre i datacenter ospitano zone di produzione e directory. Gli amministratori gestiscono VM di inoltro DNS in ogni area e una patch del server ha causato errori intermittenti di risoluzione. Il team di rete vuole un inoltro DNS gestito con percorsi chiari in entrambe le direzioni.
+:::
 
 ## Informazioni da conoscere
 
@@ -82,22 +104,27 @@ Per il percorso inverso, l'amministratore DNS locale configura un forwarder cond
 
 Durante una finestra di modifica controllata, il team confronta i risultati di una query valida nota e di un nome volutamente inesistente. La risposta negativa prevista aiuta a distinguere un errore di inoltro da un record mancante. Registra la latenza, il server di destinazione e la rete virtuale. Quando il server DNS secondario del datacenter non è disponibile per un test pianificato, il team verifica che il resolver possa usare l'altra destinazione raggiungibile e che le ricerche dei nomi delle applicazioni continuino a funzionare.
 
-## Errori comuni
+:::predict Le VM regionali di inoltro DNS causano errori di risoluzione intermittenti, mentre workload Azure e due datacenter necessitano di nomi privati in entrambe le direzioni. Quale design gestito dovrebbe convalidare il team di rete?
 
+Convalidare Azure DNS Private Resolver nell'hub con subnet inbound e outbound delegate separate, un endpoint outbound e un ruleset di inoltro per `corp.example` indirizzato a entrambi i server DNS dei datacenter. Collegare il ruleset allo spoke applicativo e confermare che route e regole di sicurezza DNS consentano i flussi previsti. Il peering da solo non applica allo spoke il ruleset di inoltro.
+:::
+
+:::warning Errori comuni
 - Usare un endpoint in ingresso per l'inoltro da Azure alla rete locale. I client Azure richiedono un endpoint in uscita e un ruleset di inoltro.
 - Creare una regola in uscita senza collegare il relativo ruleset alla rete virtuale client. Il peering non equivale all'associazione di un ruleset.
 - Inoltrare un suffisso aziendale a un endpoint in ingresso Azure quando i record autorevoli esistono solo in locale. Scegliere server di destinazione che ospitano la zona.
 - Presumere che l'endpoint in ingresso crei o esponga tutti i record DNS privati. I collegamenti alle zone e i record devono comunque essere corretti.
 - Dimenticare le route o le regole firewall verso i server DNS di destinazione. La configurazione del resolver non fornisce connettività di rete.
 - Verificare solo dall'hub. Convalidare la risoluzione da ogni rete virtuale e popolazione di client che usa il ruleset.
+:::
 
-## Argomenti d'esame
-
+:::exam-lens Argomenti d'esame
 - Scegliere endpoint in ingresso o in uscita in base alla direzione della query.
 - Seguire le relazioni tra endpoint, ruleset di inoltro, regola, associazione alla rete virtuale e destinazione DNS.
 - Distinguere l'associazione del ruleset dal peering delle reti virtuali e dal collegamento alle zone private.
 - Diagnosticare errori di risoluzione rispetto a errori di raggiungibilità esaminando client, endpoint, route, ruleset e server di destinazione.
 - Progettare i percorsi di query sia da Azure alla rete locale sia dalla rete locale ad Azure quando i requisiti richiedono una risoluzione bidirezionale.
+:::
 
 ## Riepilogo
 

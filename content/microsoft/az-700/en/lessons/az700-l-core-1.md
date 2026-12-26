@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional distribution company is moving its warehouse application into Azure. Its proposed 10.40.0.0/16 range overlaps with a partner network that will connect over VPN, and the draft subnet plan leaves no room for a private endpoint rollout. You are asked to revise the address plan before the landing zone is deployed.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,73 @@ Before deployment, the reviewer verifies the ranges against IPAM and checks that
 
 If an internet-facing application needs a stable frontend, the team creates a Standard static public IP and associates it with the chosen ingress service. A stable address simplifies DNS and partner allowlists, but the public IP resource must be supported by that service and region. The deployment review also checks whether a zone-redundant frontend is available and whether the backend has independent health-based failover.
 
-## Common pitfalls
+:::predict The proposed VNet range `10.40.0.0/16` overlaps a partner range that must connect over VPN, while IPAM confirms `172.22.0.0/16` is unused. Which address decision should the reviewer require before deployment?
 
+Reject the overlapping range and use the approved nonoverlapping `172.22.0.0/16` plan. Allocate distinct hub and spoke prefixes, preserve a separate subnet for Private Endpoints, and record a reserved block for later integration. Recheck all current and planned partner, branch, container, and VNet ranges in IPAM before approval.
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "Resolve the address-plan conflict",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "The draft `10.40.0.0/16` overlaps a partner range needed for VPN connectivity. What should the reviewer do?",
+      "choices": [
+        {
+          "label": "Keep `10.40.0.0/16` because the partner uses a different resource group.",
+          "verdict": "avoid",
+          "outcome": "The address collision remains and can make route selection ambiguous.",
+          "explain": "Resource group boundaries do not change address routing or remove overlap."
+        },
+        {
+          "label": "Reject the overlap and approve a nonoverlapping range only after IPAM confirms it across planned connections.",
+          "verdict": "best",
+          "outcome": "The VNet plan can connect without ambiguous partner routes.",
+          "explain": "The overlapping candidate conflicts with an identified VPN peer; IPAM and the complete connection inventory establish whether an alternative is available.",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "IPAM confirms `172.22.0.0/16` is unused. What should the final plan record?",
+      "choices": [
+        {
+          "label": "Assign the whole range to one application subnet and revisit service boundaries after deployment.",
+          "verdict": "avoid",
+          "outcome": "Dedicated service needs and future growth would be left without a reviewed boundary.",
+          "explain": "Subnet size and purpose should be planned before deployment, including private endpoint policy requirements and expected scale."
+        },
+        {
+          "label": "Allocate reviewed hub and spoke prefixes, reserve a separate Private Endpoint subnet, and document future integration space.",
+          "verdict": "best",
+          "outcome": "The approved plan leaves explicit room for current and planned network services.",
+          "explain": "The lesson example uses distinct `/20` hub and spoke ranges and reserves a `/24` for integration rather than creating an ownerless subnet."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Counting every address in a subnet as assignable. Subtract the five IPv4 addresses Azure reserves from each subnet's total.
 - Planning only the Azure side of a VPN. Inventory partner, branch, container, and future VNet ranges before selecting prefixes.
 - Making subnet prefixes overlap because they sit in different resource groups. Resource group boundaries do not change IP routing.
 - Using a public IP where a private endpoint or managed ingress better fits the requirement. Public reachability expands the attack surface and can complicate controls.
 - Choosing a dynamic address for an endpoint in a partner allowlist. Use a stable allocation when the consumer depends on the address remaining fixed.
 - Assuming a zone-redundant public IP alone provides application availability. Confirm the frontend and backend failover design too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Calculate the assignable IPv4 capacity after Azure's five reserved addresses.
 - Identify address overlap across VNets and connected networks as a design blocker.
 - Choose address prefixes that leave room for subnets and planned service growth.
 - Distinguish VNet address spaces from the smaller prefixes assigned to subnets.
 - Select static or dynamic and zonal or zone-redundant public IP behavior based on the stated dependency and resilience need.
+:::
 
 ## Summary
 

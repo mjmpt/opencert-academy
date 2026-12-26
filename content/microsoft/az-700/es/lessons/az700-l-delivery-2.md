@@ -1,17 +1,44 @@
 ---
 id: az700-l-delivery-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: es
-title: Crear listeners, grupos de back-end, sondas y reglas de enrutamiento de Application
-  Gateway
-summary: Conecta listeners orientados al cliente con la configuración HTTP y los grupos
-  de back-end en buen estado mediante reglas básicas o basadas en rutas, con un diseño
-  deliberado de sondeos y escalado.
+title: Crear listeners, grupos de back-end, sondas y reglas de enrutamiento de Application Gateway
+summary: Conecta listeners orientados al cliente con la configuración HTTP y los grupos de back-end en buen estado mediante reglas básicas o basadas
+  en rutas, con un diseño deliberado de sondeos y escalado.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - application gateway accepts incoming traffic on one or more listeners
+  - request routing rule that's associated with the listener
+  - route requests to different backend pools based on the URL path
+  - health of the server is determined by a health probe
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - automatically stops sending traffic to any server
+  - default probe uses the port number
+  - Custom Probes to configure them your way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un portal regional de seguros va a trasladar su sitio para clientes y su API de reclamaciones detrás de una única instancia de Application Gateway. El nombre de host público debe servir el sitio, `/claims/*` debe llegar a un grupo de API independiente y las instancias en mal estado deben dejar de recibir solicitudes nuevas. Una revisión de capacidad también pregunta si conviene dimensionar manualmente un número fijo de instancias o permitir que la puerta de enlace escale automáticamente a medida que cambia el volumen de reclamaciones.
+:::
 
 ## Lo que necesitas saber
 
@@ -56,10 +83,10 @@ El servicio de reclamaciones escucha en HTTPS 443 y requiere el nombre de host o
 El modelo de configuración tiene este aspecto:
 
 ```text
-frontend:      public IP, TCP 443
-listener:      HTTPS, host api.fabrikam.example, certificate api-cert
+frontend:      IP pública, TCP 443
+listener:      HTTPS, host api.fabrikam.example, certificado api-cert
 rule:          basic, listener api-listener
-backend pool:  pool-claims, claims service instances
+backend pool:  pool-claims, instancias del servicio de reclamaciones
 backend:       HTTPS 443, host api.fabrikam.example
 probe:         HTTPS /ready, host api.fabrikam.example
 ```
@@ -70,22 +97,26 @@ El nivel web tiene una demanda predecible entre semana, mientras que el tráfico
 
 Para la implementación, el equipo agrega un listener y una regla nuevos en paralelo con la ruta existente. Cuando el nuevo nombre de host supera las comprobaciones del certificado y del estado, se cambia DNS durante la ventana aprobada. Para revertir el cambio, se devuelve DNS al punto de conexión existente y se elimina la regla nueva solo después de revisar las conexiones y los registros. Durante el cambio se evita modificar la configuración del back-end compartida por las reglas antiguas y nuevas, porque podría alterar ambas rutas.
 
-## Errores comunes
+:::predict Un nuevo servicio de escucha `api.fabrikam.example` tiene un certificado válido y acepta HTTPS externo, pero el backend de reclamos aparece como no disponible mientras su máquina virtual está encendida. ¿Qué parámetros debería comparar el ingeniero antes de ampliar la puerta de enlace?
+Compare el protocolo, el puerto, el nombre de host, la ruta y la respuesta esperada en la configuración del backend y el sondeo personalizado; después, confirme la resolución de nombres y el acceso de red desde la subred de Application Gateway. El backend escucha por HTTPS en 443 y requiere el nombre de host de la API, así que un sondeo con un host predeterminado o una ruta raíz que no corresponde puede fallar aunque el proceso esté en ejecución. Compruebe el certificado del backend y la respuesta del servicio en `/ready`, además de las reglas de subred que permiten el tráfico del sondeo. Ampliar la capacidad de la puerta de enlace agrega recursos, pero no corrige un host, certificado o prueba de disponibilidad que no coincida. Después de corregir la discrepancia concreta, verifique el estado del backend y una solicitud real a través del servicio de escucha antes de ajustar los límites de capacidad.
+:::
 
+:::warning Errores comunes
 - Usar Load Balancer cuando el requisito depende del host HTTP o de la ruta URL.
 - Crear un listener sin comprobar que DNS y el nombre de host del certificado coincidan.
 - Suponer que un miembro del grupo de back-end está en buen estado porque su máquina virtual está en ejecución.
 - Sondear la página raíz cuando el back-end requiere un encabezado de host o una ruta de preparación.
 - Permitir que un patrón de ruta general oculte una ruta de aplicación más específica.
 - Habilitar el escalado automático sin suficiente espacio de direcciones en la subred o capacidad en el back-end.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Sigue la relación entre el frontend, el listener, la regla de enrutamiento, la configuración del back-end, el grupo y la sonda.
 - Elige entre listeners básicos y de varios sitios, y entre enrutamiento básico y basado en rutas.
 - Diagnostica los back-ends en mal estado comprobando el protocolo, el host, el puerto y la ruta de la sonda, además del acceso de red.
 - Compara el número manual de instancias con el escalado automático teniendo en cuenta las restricciones de capacidad y de la subred.
 - Distingue las responsabilidades regionales de Application Gateway de la selección global del tráfico.
+:::
 
 ## Resumen
 

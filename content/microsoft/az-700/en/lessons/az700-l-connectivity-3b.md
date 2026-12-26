@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturing company has an active ExpressRoute circuit, but its new Azure VNet cannot reach the plant network. The circuit shows provisioned, while the provider reports that private peering is active. The engineer must check the path in layers, confirm the VNet gateway connection and correct the route advertisement without changing unrelated Microsoft public-service routing.
+:::
 
 ## What you need to know
 
@@ -118,22 +118,30 @@ az network express-route peering show \
 
 Use the returned state and prefix details alongside BGP evidence from both network edges. The query cannot prove that application traffic has a valid return path.
 
-## Common pitfalls
+### Worked case: keep the failing route in the private peering path
 
+The provider's report confirms the circuit and private peering, but the VNet still needs its own gateway connection and correct route exchange. Start with the VNet connection state, gateway deployment, and effective route for the plant prefix. Compare the prefix advertised from the datacenter with what Azure learns, then check the return advertisement for the VNet range. A route may be absent, more specific than expected, or filtered at one boundary. Record the exact source and destination prefixes and next hop before changing configuration. Keep Microsoft public peering out of this diagnostic because the affected path is private; changing it would not repair a missing VNet gateway or private route and could disturb unrelated services. After a scoped correction, verify both directions from representative endpoints and confirm that unrelated public-service routing is unchanged. The ticket should capture the learned routes and test result so future VNet onboarding can reuse the same checks.
+
+:::predict ExpressRoute is provisioned and private peering is active, but a new VNet cannot reach the plant; unrelated Microsoft public-service routes must remain untouched. What should the engineer trace?
+Verify the VNet's ExpressRoute gateway connection, gateway subnet and private-peering route advertisements, then inspect effective routes in both directions. Correct only the missing private-prefix path and retest the plant destination; do not alter Microsoft peering for this private reachability symptom.
+:::
+
+:::warning Common pitfalls
 - Treating private peering and Microsoft peering as interchangeable. Confirm which traffic class the requirement names.
 - Assuming an active circuit means a VNet is connected. Verify the gateway and connection object.
 - Advertising the wrong or overlapping prefixes. Compare BGP tables and effective routes against IPAM.
 - Selecting a gateway solely from circuit bandwidth. Evaluate gateway capacity and FastPath prerequisites separately.
 - Claiming ExpressRoute encrypts payloads by default. Add and validate an encryption design when policy requires it.
 - Treating BFD as a resiliency solution by itself. It detects failures; alternate routing and application recovery remain necessary.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select private peering, Microsoft peering, or both from the workload requirement.
 - Connect a VNet through an ExpressRoute gateway and connection.
 - Recommend route advertisements and diagnose missing paths.
 - Identify when encryption or BFD is required and what each contributes.
 - Separate provider, circuit, peering, gateway, routing and security failures.
+:::
 
 ## Summary
 

@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: fr
 title: Planifier les sous-réseaux délégués et les ressources d’adresses IP publiques
-summary: Associer les limites des sous-réseaux aux exigences des services Azure, distinguer
-  les sous-réseaux de service partagés et dédiés, et planifier les préfixes d’adresses
-  IP publiques et les préfixes d’adresses personnalisés.
+summary: Associer les limites des sous-réseaux aux exigences des services Azure, distinguer les sous-réseaux de service partagés et dédiés, et
+  planifier les préfixes d’adresses IP publiques et les préfixes d’adresses personnalisés.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un prestataire de soins de santé standardise les plans de sous-réseaux pour une nouvelle région Azure. Son équipe plateforme souhaite placer un service d’application délégué, des Private Endpoints, Azure Firewall et une Application Gateway dans un seul grand sous-réseau afin de simplifier la gestion des adresses. L’architecte de sécurité rejette la proposition, car la propriété des services et les exigences de stratégie diffèrent. Il demande un plan révisé qui prend aussi en charge des listes d’autorisation sortantes stables.
+:::
 
 ## Ce que vous devez savoir
 
@@ -82,22 +104,27 @@ La commande crée le préfixe, et non les ressources d’adresses IP publiques i
 
 Pour BYOIP, l’équipe ne remplace pas directement l’espace d’adressage privé d’un VNet par sa plage d’adresses existante. Elle confirme la propriété du préfixe public et suit le processus d’intégration de Custom IP Prefix. Elle attend la fin de la validation et du provisionnement avant d’annoncer la plage depuis Azure. Elle déploie ensuite uniquement des ressources d’adresses IP publiques compatibles et planifie les changements de DNS externe et de pare-feu. Cela évite qu’une adresse soit retirée d’un fournisseur sans être encore joignable depuis l’autre.
 
-## Pièges courants
+:::predict Le VNet régional dispose d'un `/20` approuvé ; trois VM ont besoin d'une sortie stable autorisée par liste blanche partenaire, et deux autres sont prévues. Que doit vérifier le propriétaire avant de choisir le préfixe d'adresses IP publiques ?
 
+Confirmez qu'un préfixe Public IP `/29` fournit huit adresses, vérifiez le quota régional et la prise en charge des adresses dérivées du préfixe par le type de ressource sélectionné, puis réservez les sous-réseaux délégués et de service séparés à leurs usages documentés. Consignez l'équipe responsable des modifications de stratégie de sous-réseau et associez uniquement les ressources de sortie approuvées.
+:::
+
+:::warning Pièges courants
 - Traiter la délégation, les points de terminaison de service et les Private Endpoints comme des synonymes. Associez chaque exigence au mécanisme réseau pertinent.
 - Placer des ressources sans rapport dans un sous-réseau réservé à un service Azure nommé. Avant le déploiement, confirmez si le service exige un sous-réseau dédié.
 - Supposer que tous les services autorisent le partage des sous-réseaux. Vérifiez les exigences exactes du service et les limites de stratégie prévues.
 - Dimensionner un Public IP Prefix uniquement en fonction des adresses nécessaires aujourd’hui. La taille du préfixe est fixe et sa taille complète est déduite du quota.
 - Supposer qu’un Public IP Prefix crée des ressources d’adresses IP publiques individuelles. Créez et associez séparément les adresses individuelles.
 - Traiter BYOIP comme un déplacement immédiat d’adresse. Terminez la validation de propriété et le provisionnement Azure avant de modifier les annonces externes.
+:::
 
-## Priorités pour l’examen
-
+:::exam-lens Priorités pour l’examen
 - Associer le sous-réseau, la délégation et les exigences de déploiement dédié ou partagé d’un service au scénario.
 - Distinguer une délégation de sous-réseau d’un point de terminaison de service et d’un Private Endpoint.
 - Reconnaître les cas où une plage publique contiguë connue est utile et tenir compte du quota calculé sur la taille du préfixe.
 - Choisir entre Azure Public IP Prefix et Custom IP Prefix selon le propriétaire de la plage publique.
 - Comprendre qu’il faut associer les ressources d’adresses IP publiques individuelles aux ressources prises en charge après la création du préfixe.
+:::
 
 ## Résumé
 

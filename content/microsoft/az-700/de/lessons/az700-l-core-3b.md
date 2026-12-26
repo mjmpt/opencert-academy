@@ -1,16 +1,37 @@
 ---
 id: az700-l-core-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: de
-title: Azure Route Server und NAT Gateway für unterschiedliche Netzwerkanforderungen
-  einsetzen
-summary: Routen dynamisch mit unterstützten NVAs austauschen und verwaltete ausgehende
-  Quelladressübersetzung für ausgewählte Subnetze bereitstellen.
+title: Azure Route Server und NAT Gateway für unterschiedliche Netzwerkanforderungen einsetzen
+summary: Routen dynamisch mit unterstützten NVAs austauschen und verwaltete ausgehende Quelladressübersetzung für ausgewählte Subnetze bereitstellen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/route-server/overview
+  title: Azure Route Server overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Route Server is a fully managed Azure service
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview
+  title: Azure NAT Gateway overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A NAT gateway doesn't permit unsolicited inbound connections from the internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Medienunternehmen betreibt zwei virtuelle Netzwerkgeräte (NVAs) in einem Hub-Netzwerk, die Routen mit Azure-Workloads austauschen. Ein Wartungsfenster steht bevor, und das Netzwerkteam möchte keine statischen Routen mehr auf jedem Gerät pflegen. Ein separates Anwendungs-Subnetz benötigt vorhersagbare ausgehende Quelladressen für eine Zulassungsliste eines Anbieters. Sie müssen entscheiden, wo Azure Route Server eingesetzt wird und ob NAT Gateway die zweite Anforderung erfüllt.
+:::
 
 ## Was Sie wissen müssen
 
@@ -80,22 +101,73 @@ Der Techniker überprüft die Ressourcenzuordnungen im Portal und testet eine ec
 
 Der Änderungsdatensatz sollte Nachweise für Steuerungs- und Datenebene unterscheiden. Eine BGP-Sitzung mit dem Status „Established“ belegt eine Routingnachbarschaft, nicht die Erreichbarkeit der Anwendung. Eine Zuordnung des NAT Gateway belegt die Subnetzkonfiguration, nicht den Erfolg einer Anwendungsverbindung. Erfassen Sie während des Wartungsfensters Routenausgaben, Geräteprotokolle und die beobachtete Egress-Adresse, damit für ein Rollback eine klare Ausgangsbasis vorliegt.
 
-## Häufige Fehler
+:::predict Zwei Hub-NVAs tauschen BGP-Routen mit Azure aus. Ein Workload-Subnetz benötigt eine stabile ausgehende Adresse für eine Anbieterliste zulässiger Adressen. Welche Dienste erfüllen diese getrennten Anforderungen?
 
+Verwenden Sie Azure Route Server zum dynamischen Routenaustausch mit den BGP-fähigen NVAs und prüfen Sie anschließend die gelernten und effektiven Routen. Verwenden Sie für die ausgehende Quelladresse des Workload-Subnetzes ein NAT Gateway mit der genehmigten öffentlichen IP-Ressource. Route Server leitet keine Pakete weiter, und NAT Gateway ermöglicht keine eingehenden Verbindungen und ersetzt keine Firewallrichtlinie.
+:::
+
+```oca-lab
+{
+  "id": "az700-core3b-route-egress-v1",
+  "type": "branch",
+  "title": "Routenaustausch und ausgehende Identität passend zum Bedarf zuordnen",
+  "start": "routes",
+  "nodes": {
+    "routes": {
+      "prompt": "Die Hub-NVA unterstützt BGP, und das Team möchte statische Routen auf jeder Appliance nicht länger manuell pflegen. Was sollte es prüfen?",
+      "choices": [
+        {
+          "label": "Stellen Sie Azure Route Server in seinem dedizierten Subnetz bereit, konfigurieren Sie den BGP-Peer und prüfen Sie angekündigte und gelernte Präfixe.",
+          "verdict": "best",
+          "outcome": "Der Routenaustausch lässt sich anhand der Routennachweise der Appliance und Azure prüfen.",
+          "explain": "Route Server tauscht Routen aus. Die NVA leitet weiterhin Pakete weiter und wendet ihre eigene Richtlinie an.",
+          "next": "egress"
+        },
+        {
+          "label": "Verwenden Sie NAT Gateway, um die BGP-Routen der NVA an Azure-Workloads weiterzugeben.",
+          "verdict": "avoid",
+          "outcome": "Die Anforderung an den Routenaustausch bleibt unerfüllt.",
+          "explain": "NAT Gateway übersetzt ausgehende Quelladressen und ist kein Dienst zum Austausch von BGP-Routen."
+        }
+      ]
+    },
+    "egress": {
+      "prompt": "Ein separates Subnetz benötigt eine vorhersehbare öffentliche Quelladresse für eine Anbieterliste zulässiger Adressen. Welche Konfiguration sollte die verantwortliche Person prüfen?",
+      "choices": [
+        {
+          "label": "Ordnen Sie dem Anwendungs-Subnetz ein NAT Gateway und dessen genehmigte Standard-IP-Adresse oder Präfix zu. Bestätigen Sie anschließend die beobachtete ausgehende Adresse.",
+          "verdict": "best",
+          "outcome": "Der Anbieter kann die tatsächlich vom Subnetz verwendete Quelladresse zulassen.",
+          "explain": "Die Ressourcenzuordnung und eine kontrollierte Prüfung des ausgehenden Datenverkehrs bestätigen die konfigurierte ausgehende Identität."
+        },
+        {
+          "label": "Verlassen Sie sich auf Route Server, damit die ausgehende Quelladresse des Subnetzes stabil bleibt.",
+          "verdict": "avoid",
+          "outcome": "Der Routenaustausch allein erfüllt die Anforderung an eine ausgehende Adresse nicht.",
+          "explain": "Route Server tauscht Routen aus. Er stellt keine NAT-Quelladressübersetzung bereit."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - Route Server als Gerät zur Paketweiterleitung behandeln. Das NVA leitet den Datenverkehr weiterhin weiter und wendet seine eigene Richtlinie an.
 - Route Server bereitstellen, ohne die Anforderungen an das dedizierte Subnetz geprüft zu haben. Reservieren Sie den passenden Adressraum, bevor der Hub ausgelastet ist.
 - Route Server für eine kleine, statische Routensammlung wählen, die sich klar mit UDRs verwalten lässt. Richten Sie den Dienst nach der Häufigkeit von Routenänderungen und der betrieblichen Zuständigkeit aus.
 - Erwarten, dass NAT Gateway eingehende Konnektivität bereitstellt. Es dient ausgehenden Verbindungen und der Quelladressübersetzung.
 - Annehmen, dass NAT Gateway eine Firewall ersetzt oder den Datenverkehr zur Überprüfung zwingend über sie leitet. Prüfen Sie den ausgewählten Routen- und Richtlinienpfad separat.
 - Die Zulassungsliste eines Partners mit nur einer Adresse aktualisieren, obwohl das NAT Gateway einen Adresssatz verwenden kann. Stimmen Sie alle zugeordneten öffentlichen Adressen ab.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Den BGP-Routenaustausch zwischen einem NVA und Azure als Anwendungsfall für Route Server erkennen.
 - Dynamischen Routenaustausch von Paketüberprüfung und -weiterleitung unterscheiden.
 - NAT Gateway auswählen, wenn ein Subnetz verwaltete ausgehende Konnektivität und bekannte öffentliche Quelladressen benötigt.
 - NAT Gateway für unaufgeforderten eingehenden Zugriff oder Firewallfilterung ausschließen.
 - Routenlernen, effektive Routen, Subnetzzuordnung und Rückweg als getrennte Prüfungen verifizieren.
+:::
 
 ## Zusammenfassung
 

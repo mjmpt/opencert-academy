@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: zh-hant
 title: VNets 對等互連與路由控管流量
 summary: 運用 VNet 對等互連、閘道傳輸、服務鏈結及使用者定義路由，建立並排查經過規劃的流量路徑。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+  title: User-defined routes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - You can override some of the Azure system routes with custom routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某區域醫療服務提供者正將其理賠應用程式移至 Azure。應用程式 VNet 必須連線至共用服務 VNet，並將需要檢查的流量送經中樞中的防火牆設備。直接對等互連的設計在圖表上看似可行，但其中一個輪輻無法經由中樞連線至第二個輪輻。你需要在變更時段開始前明確定義轉送模型。
+:::
 
 ## 必須了解的內容
 
@@ -88,22 +111,27 @@ az network vnet subnet update \
 | NVA 服務鏈結 | 流量必須經過檢查或自訂設備 | UDR 關聯、IP 轉送、設備原則及對稱回程路徑 |
 | 指向閘道的 UDR | 子網需要明確路由至內部部署閘道 | 閘道路由傳播、強制通道意圖及服務專屬限制 |
 
-## 常見陷阱
+:::predict Claims 輪輻 `10.42.1.0/24` 有一條經由中樞 NVA `10.40.1.4` 到 `10.80.4.0/24` 的路由，但正向路徑抵達設備後連線失敗。變更負責人調整路由前應檢查什麼？
 
+確認路由表已關聯至來源子網路、NVA 介面和原則允許預期流量，且資料庫端回程路由會通過相容的中樞檢查路徑。比較雙向有效路由和設備證據。單靠路由項目或對等互連狀態，無法證明端對端連線正常。
+:::
+
+:::warning 常見陷阱
 - 假設中樞對等互連會自動連接輪輻。對等互連不具傳遞性，因此必須加入明確的路由架構。
 - 把對等互連當成防火牆。網路安全性群組與設備規則仍會控管流量。
 - 新增 UDR，卻忘記將其路由表與來源子網建立關聯。該路由便不會對該子網生效。
 - 將流量送至 NVA，卻未啟用轉送或未在其原則中允許該流量。請檢查設備與 Azure 介面設定。
 - 只排查正向路由。具狀態的檢查通常需要相容的回程路徑。
 - 把 NSG 允許結果當作端對端連線證明。請分別檢查 DNS、路由、防火牆原則、接聽狀態及回覆路由。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 確認 VNet 對等互連不具傳遞性，且位址空間不得重疊。
 - 當輪輻應使用對等端的閘道時，選擇閘道傳輸設定。
 - 使用 UDR 為子網流量選擇下一個躍點，並找出路由表必須建立關聯的位置。
 - 區分直接對等互連與經由 NVA 的服務鏈結。
 - 依問題涉及 NSG 篩選、所選下一個躍點或端對端連線，選擇 Network Watcher 診斷工具。
+:::
 
 ## 摘要
 

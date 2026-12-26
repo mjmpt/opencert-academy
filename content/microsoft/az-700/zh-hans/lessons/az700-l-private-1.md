@@ -1,14 +1,48 @@
 ---
 id: az700-l-private-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: zh-hans
 title: 使用 Azure Private Link 服务发布服务
 summary: 在标准负载均衡器后构建提供程序端的 Private Link 服务，管理审批，并规划使用者终结点连接。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+  title: What is Azure Private Link service? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link service is the reference to your own service
+  - Your service that is running behind Azure Standard Load Balancer
+  - Consumers to your service can access it privately from their own VNets
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某金融平台公开一个报告 API，供多个 Azure 订阅中的应用程序使用。服务团队目前发布了一个公共终结点，并向每个使用者分享访问密钥。安全团队要求每个使用者通过自己的虚拟网络连接，并要求提供程序审批每个连接。你负责使用 Azure Private Link 服务设计提供程序端，并说明使用者的专用终结点工作流。
+:::
 
 ## 需要了解的内容
 
@@ -62,28 +96,78 @@ Private Link 服务与专用终结点不是同一种资源。提供程序创建�
 简单的网络示意图如下：
 
 ```text
-Consumer app -> consumer private endpoint IP -> Private Link fabric
-             -> provider NAT IP -> Standard Load Balancer -> service instances
+使用方应用 -> 使用方专用终结点 IP -> Private Link 网络
+             -> 提供方 NAT IP -> Standard Load Balancer -> 服务实例
 ```
 
 箭头表示连接方向。这不表示提供程序可以向使用者 VNet 发起会话。如果安全审查人员要求后端看到使用者的原始源地址，应说明提供程序端的 NAT 行为，并使用应用程序身份或单独受支持的客户端身份信号进行归属识别。
 
-## 常见问题
+:::predict 使用者专用终结点具有专用 IP，客户端也将服务名称解析到该地址，但提供者侧连接状态仍为 Pending。应用团队应先排查服务侦听器吗？
+先由双方负责人核实提供者侧的批准和终结点配置。即使使用者已有网络接口和 DNS 答案，待批准状态也表示连接尚不可用。通过获准渠道确认请求对应的资源、订阅和目标环境。批准后，测试经过身份验证的应用请求，并保留连接状态作为验收证据。
+:::
 
+```oca-lab
+{
+  "id": "az700-private-link-provider-approval",
+  "type": "branch",
+  "title": "核实提供者批准和使用者授权",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "使用者终结点具有专用 IP，DNS 也能解析到该地址，但提供者连接状态为 Pending。接入负责人首先应核实什么？",
+      "choices": [
+        {
+          "label": "与提供者确认目标资源和订阅，取得批准，并等待连接变为已配置状态。",
+          "verdict": "best",
+          "outcome": "应用测试开始前，连接必须先经过提供者设定的批准关口。",
+          "explain": "提供者负责发布服务并接受连接。使用者的网络接口和 DNS 答案不能证明服务连接可用。",
+          "next": "second"
+        },
+        {
+          "label": "将终结点改为公共路由，让应用立即访问服务。",
+          "verdict": "avoid",
+          "outcome": "提供者请求仍未解决时，使用者绕过了预期的专用服务连接。",
+          "explain": "待处理请求不等于已批准连接。通过获准渠道确认目标资源和请求者，然后等待提供者批准并完成配置。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "连接状态变为 Approved，API 请求也到达服务，但服务返回授权错误。双方团队接下来应检查什么？",
+      "choices": [
+        {
+          "label": "批准所有待处理的使用者请求，因为专用 IP 连通性证明客户端可信。",
+          "verdict": "avoid",
+          "outcome": "未经核实的使用者可能获得访问路径，而应用授权错误仍未解决。",
+          "explain": "处于专用网络位置不能证明调用者身份或权限。只批准预期连接，并单独执行应用授权。"
+        },
+        {
+          "label": "检查应用针对该请求作出的身份与授权判定，保持专用终结点路径不变。",
+          "verdict": "best",
+          "outcome": "双方团队将网络连通性与服务的应用访问判定分开处理。",
+          "explain": "Private Link 提供专用网络连接，不负责应用授权。核实调用者身份和服务权限，不要扩大网络访问范围。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见问题
 - 将提供程序资源称为专用终结点。提供程序发布 Private Link 服务，使用者创建专用终结点。
 - 在标准 Private Link 服务架构中使用基本负载均衡器。文档规定的服务路径要求使用标准负载均衡器。
 - 将 NAT IP 视为使用者终结点地址。它们是提供程序端转换后的源地址。
 - 忘记待审批状态会阻止流量。请在连接两端检查连接状态。
 - 假设提供程序可以向使用者发起连接。连接由使用者发起，且为单向连接。
 - 将专用连接作为唯一的授权控制措施。还要强制实施应用程序身份验证和最小特权原则。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分提供程序端的 Private Link 服务和使用者端的专用终结点。
 - 识别标准服务架构中的标准负载均衡器和提供程序 NAT 子网。
 - 使用别名或资源 ID，以及正确的目标子资源建立使用者连接。
 - 解读待处理、已批准、已拒绝和已断开连接状态。
 - 根据所需范围和信任边界，选择 Private Link 服务、服务终结点或 VNet 对等互连。
+:::
 
 ## 总结
 

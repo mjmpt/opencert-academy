@@ -1,16 +1,46 @@
 ---
 id: az700-l-private-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
 lang: de
 title: Azure-Dienstzugriff mit Dienstendpunkten und Endpunktrichtlinien steuern
-summary: Mit Dienstendpunkten im Subnetz vertrauenswürdigen virtuellen Netzwerkdatenverkehr
-  identifizieren und den Zugriff auf unterstützte Azure Storage-Ressourcen mit Endpunktrichtlinien
-  einschränken.
+summary: Mit Dienstendpunkten im Subnetz vertrauenswürdigen virtuellen Netzwerkdatenverkehr identifizieren und den Zugriff auf unterstützte Azure
+  Storage-Ressourcen mit Endpunktrichtlinien einschränken.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview
+  title: Virtual network service endpoint policies for Azure Storage (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Endpoint policies allow you to specify the Azure Storage accounts
+  - restricts access to all the other storage accounts
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies
+  title: Create and associate service endpoint policies (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - enable service endpoint for Azure Storage
+  - Create a service endpoint policy to allow access only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionales Analyseteam führt Batchworker in einem Subnetz aus und schreibt Berichte in Azure Storage. Die Worker müssen außerdem ein gemeinsam genutztes Konfigurationskonto lesen. Bei einer Sicherheitsprüfung wird festgestellt, dass das Subnetz andere Storage-Konten in derselben Region erreichen kann. Dadurch entsteht ein vermeidbarer Pfad für Datenexfiltration. Die Netzwerkänderung muss den Zugriff des Subnetzes auf die genehmigten Konten beschränken, ohne die Anwendungen auf Adressen privater Endpunkte umzustellen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -84,22 +114,72 @@ Bei der Überprüfung müssen sowohl der erwartete zulässige Pfad als auch der 
 
 Diese Abfolge macht die Kontrollen nachvollziehbar. Eine funktionierende Verbindung zu einem genehmigten Konto beweist nicht, dass das nicht genehmigte Ziel blockiert wird. Eine blockierte Anforderung allein beweist nicht, dass das erwartete Konto korrekt autorisiert ist.
 
-## Häufige Fehler
+:::predict Ein Speichersubnetz verwendet einen Dienstendpunkt und seine NSG lässt die Arbeitslast zu. Ein Test erreicht jedoch weitere Speicherkonten, die für diese Anwendung nicht genehmigt wurden. Welche zusätzliche Steuerung sollte die verantwortliche Person prüfen?
+Prüfen Sie die auf das Subnetz angewendete Dienstendpunktrichtlinie für Azure Storage und bestätigen Sie, dass sie nur die genehmigten Ressourcen aufführt. Ein Dienstendpunkt macht dem Dienst das Subnetz kenntlich. Für sich genommen beschränkt er das Subnetz nicht auf zwei Konten. Testen Sie den Zugriff auf ein genehmigtes und ein nicht genehmigtes Konto und dokumentieren Sie beide Ergebnisse. Halten Sie Nachweise zu DNS, Route, NSG und Dienstrichtlinie getrennt, damit ein erfolgreicher Netzwerkpfad nicht mit einer Ressourcenberechtigung verwechselt wird.
+:::
 
+```oca-lab
+{
+  "id": "az700-storage-endpoint-policy-scope",
+  "type": "branch",
+  "title": "Zugriff über Dienstendpunkte auf genehmigte Speicherressourcen beschränken",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Für das Anwendungssubnetz ist der Dienstendpunkt für Azure Storage aktiviert. Ein Test erreicht jedoch Speicherkonten außerhalb der beiden für diese Arbeitslast genehmigten Konten. Was sollte die verantwortliche Person ändern?",
+      "choices": [
+        {
+          "label": "Fügen Sie weiter gefasste NSG-Zulassungsregeln für die genehmigten Konten hinzu und nehmen Sie an, dass dadurch die Ziele des Speicherdienstes begrenzt werden.",
+          "verdict": "avoid",
+          "outcome": "Die NSG-Änderung bildet die erforderliche Zulassungsliste für Azure-Storage-Ressourcen nicht ab.",
+          "explain": "NSGs filtern Netzwerkflüsse. Verwenden Sie für den Ressourcenbereich die unterstützte Dienstendpunktrichtlinie und führen Sie die NSG als separate Flusssteuerung weiter."
+        },
+        {
+          "label": "Wenden Sie auf das Subnetz eine Dienstendpunktrichtlinie an, die nur die genehmigten Speicherressourcen zulässt. Testen Sie danach erlaubte und abgewiesene Ziele.",
+          "verdict": "best",
+          "outcome": "Der Dienst kann das Subnetz erkennen und die Richtlinie schränkt den zulässigen Bereich der Speicherressourcen ein.",
+          "explain": "Ein Dienstendpunkt allein beschränkt das Subnetz nicht auf ausgewählte Konten. Die Endpunktrichtlinie setzt diese zusätzliche Ressourcengrenze. Prüfen Sie sowohl erfolgreichen als auch abgewiesenen Zugriff.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Nach dem Verknüpfen der Richtlinie schlägt der genehmigte Batch weiterhin fehl, während das nicht zugehörige Konto abgewiesen wird. Was sollte vor einer Änderung der Zulassungsliste geprüft werden?",
+      "choices": [
+        {
+          "label": "Fügen Sie vorübergehend alle Speicherkonten hinzu, damit der Batch abgeschlossen werden kann. Prüfen Sie die Richtlinie später.",
+          "verdict": "avoid",
+          "outcome": "Die vorübergehende Änderung hebt die zu untersuchende Grenze auf und könnte bestehen bleiben.",
+          "explain": "Weiten Sie den Zugriff nicht aus, um eine Konfigurationsabweichung zu kaschieren. Lassen Sie die genehmigte Menge unverändert und prüfen Sie das Quellsubnetz sowie die Richtlinienverknüpfung."
+        },
+        {
+          "label": "Bestätigen Sie, dass die Arbeitslast das Subnetz verwendet, in dem Endpunkt und Richtlinie konfiguriert sind. Prüfen Sie außerdem die Kennungen der genehmigten Ressourcen.",
+          "verdict": "best",
+          "outcome": "Die verantwortliche Person kann eine Abweichung bei Platzierung oder Kennung finden, ohne den Zugriff auf weitere Konten auszuweiten.",
+          "explain": "Die Richtlinie gilt für das konfigurierte Subnetz und den festgelegten Ressourcenbereich. Prüfen Sie den tatsächlichen Quellpfad und die genehmigten Kennungen, bevor Sie die Zulassungsliste ändern."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Einen Dienstendpunkt mit einem privaten Endpunkt gleichsetzen.** Die Anwendung verbindet sich weiterhin mit dem Diensthostnamen und dem öffentlichen Endpunkt. Wählen Sie Private Link, wenn private Endpunktadressierung erforderlich ist.
 - **Annehmen, dass der Endpunkt allein das Konto absichert.** Konfigurieren Sie die Firewall des Zieldiensts. Der Endpunkt liefert die Subnetzidentität für diese Kontrolle.
 - **Ein regionales Diensttag als Zulassungsliste für Konten verwenden.** Ein regionales Tag kann viele Dienstadressen abdecken. Verwenden Sie die unterstützten Ressourcen-Definitionen der Endpunktrichtlinie für eine Storage-Ressourcen-Zulassungsliste.
 - **Eine Richtlinie dem falschen Subnetz zuweisen.** Die Richtlinie filtert den Datenverkehr aus ihrem zugeordneten Subnetz. Überprüfen Sie nach der Bereitstellung das genaue virtuelle Netzwerk und Subnetz.
 - **Annehmen, dass eine Netzwerkberechtigung Datenzugriff gewährt.** Netzwerkkontrollen und Storage-Autorisierung sind getrennt. Prüfen Sie beide Ebenen.
 - **Die Storage-Richtlinienfunktion analog auf einen anderen Dienst anwenden.** Prüfen Sie, ob der Dienst von Endpunktrichtlinien unterstützt wird, bevor Sie Ihr Design darauf aufbauen.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Erkennen, dass ein Dienstendpunkt die Subnetzidentität mit dem Datenverkehr zu unterstützten Azure-Diensten verknüpft.
 - Den Dienstendpunkt anhand der Adressierung und des Verbindungsmodells von einem privaten Endpunkt unterscheiden.
 - Eine Endpunktrichtlinie für Dienstendpunkte auswählen, wenn der ausgehende Zugriff auf Azure Storage auf benannte Ressourcen beschränkt werden muss.
 - Die Subnetzzuweisung und die Zielfirewall als getrennte Konfigurationspunkte erkennen.
 - Netzwerkfilterung von identitätsbasierter Datenautorisierung getrennt halten.
+:::
 
 ## Zusammenfassung
 

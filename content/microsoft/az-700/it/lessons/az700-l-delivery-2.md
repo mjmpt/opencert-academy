@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: it
 title: Creare listener, pool, probe e regole di routing di Application Gateway
-summary: Collega i listener rivolti ai client alle impostazioni HTTP e ai pool backend
-  integri tramite regole di base o basate sul percorso, pianificando con attenzione
-  il dimensionamento e le probe.
+summary: Collega i listener rivolti ai client alle impostazioni HTTP e ai pool backend integri tramite regole di base o basate sul percorso, pianificando
+  con attenzione il dimensionamento e le probe.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - application gateway accepts incoming traffic on one or more listeners
+  - request routing rule that's associated with the listener
+  - route requests to different backend pools based on the URL path
+  - health of the server is determined by a health probe
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - automatically stops sending traffic to any server
+  - default probe uses the port number
+  - Custom Probes to configure them your way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un portale assicurativo regionale sta spostando il sito clienti e l’API per i sinistri dietro un unico Application Gateway. Il nome host pubblico deve servire il sito, `/claims/*` deve raggiungere un pool API separato e le istanze non integre devono smettere di ricevere nuove richieste. Una verifica della capacità chiede inoltre se sia meglio dimensionare manualmente un numero fisso di istanze o lasciare che il gateway aumenti o riduca automaticamente la capacità al variare del volume delle richieste sui sinistri.
+:::
 
 ## Informazioni da conoscere
 
@@ -55,12 +83,12 @@ Il servizio sinistri è in ascolto su HTTPS 443 e richiede il nome host original
 Il modello di configurazione è il seguente:
 
 ```text
-frontend:      public IP, TCP 443
-listener:      HTTPS, host api.fabrikam.example, certificate api-cert
-rule:          basic, listener api-listener
-backend pool:  pool-claims, claims service instances
-backend:       HTTPS 443, host api.fabrikam.example
-probe:         HTTPS /ready, host api.fabrikam.example
+frontend:      IP pubblico, TCP 443
+listener:      HTTPS, host api.fabrikam.example, certificato api-cert
+regola:          basic, listener api-listener
+pool backend:  pool-claims, istanze del servizio richieste
+servizio backend: HTTPS 443, host api.fabrikam.example
+sonda: HTTPS /ready, host api.fabrikam.example
 ```
 
 Questo è un diagramma di riferimento, non una trascrizione CLI pronta per la distribuzione. Prima di modificare il gateway attivo, l’ingegnere conferma il nome host del listener, la porta frontend, l’associazione del certificato, il protocollo backend, l’host della probe e i membri del pool nel portale o nel modello di distribuzione. Esegue un test da un client esterno e controlla lo stato dei backend nella vista di monitoraggio del gateway. Un errore di handshake TLS indica un possibile problema di configurazione del certificato o del protocollo del listener. Se il listener è integro ma tutti i backend sono non integri, il problema può riguardare il percorso, l’host, la porta o il certificato della probe, la risoluzione dei nomi o l’accesso di rete.
@@ -69,22 +97,26 @@ Il livello web ha una domanda prevedibile nei giorni feriali, mentre il traffico
 
 Per la distribuzione, il team aggiunge un nuovo listener e una nuova regola in parallelo alla route esistente. Dopo che il nuovo nome host supera i controlli del certificato e di integrità, il DNS viene modificato durante la finestra approvata. Il rollback ripristina in DNS l’endpoint esistente e rimuove la nuova regola solo dopo aver esaminato le connessioni e i log. Durante il passaggio si evita di modificare impostazioni backend condivise dalle regole vecchie e nuove, perché la modifica potrebbe alterare entrambi i percorsi.
 
-## Errori comuni
+:::predict Un nuovo listener `api.fabrikam.example` ha un certificato valido e accetta HTTPS esterno, ma il backend dei reclami risulta non integro mentre la VM è in esecuzione. Quali impostazioni dovrebbe confrontare il tecnico prima di aumentare la capacità del gateway?
+Confrontare nelle impostazioni backend e nella probe personalizzata protocollo, porta, nome host, percorso e risposta prevista; quindi confermare risoluzione dei nomi e accesso di rete dal subnet Application Gateway. Il backend è in ascolto su HTTPS 443 e richiede il nome host API, quindi una probe con host predefinito o percorso root non pertinente può fallire anche se il processo è attivo. Controllare il certificato backend e la risposta del servizio su `/ready`, insieme alle regole del subnet che consentono il traffico della probe. Aumentare la capacità non corregge un host, certificato o test di readiness non corrispondente. Dopo aver corretto la discrepanza specifica, verificare lo stato backend e una richiesta reale tramite il listener prima di modificare i limiti di capacità.
+:::
 
+:::warning Errori comuni
 - Usare Load Balancer quando il requisito dipende dall’host HTTP o dal percorso URL.
 - Creare un listener senza verificare che DNS e nome host del certificato corrispondano.
 - Supporre che un membro del pool backend sia integro solo perché la sua macchina virtuale è in esecuzione.
 - Eseguire la probe sulla pagina principale quando il backend richiede un’intestazione host o un percorso di verifica della disponibilità.
 - Consentire a un modello di percorso generico di prevalere su una route applicativa più specifica.
 - Abilitare la scalabilità automatica senza spazio di indirizzamento sufficiente nella subnet o capacità adeguata nel backend.
+:::
 
-## Argomenti d’esame
-
+:::exam-lens Argomenti d’esame
 - Traccia la relazione tra frontend, listener, regola di routing, impostazioni backend, pool e probe.
 - Scegli tra listener di base e multisito e tra routing di base e basato sul percorso.
 - Diagnostica i backend non integri controllando protocollo, host, porta e percorso della probe, oltre all’accesso di rete.
 - Confronta il numero manuale di istanze con la scalabilità automatica tenendo conto dei vincoli di capacità e subnet.
 - Distingui le responsabilità regionali di Application Gateway dalla selezione globale del traffico.
+:::
 
 ## Riepilogo
 

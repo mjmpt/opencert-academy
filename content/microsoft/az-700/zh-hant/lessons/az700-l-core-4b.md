@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: zh-hant
 title: 套用 DDoS 保護並評估網路安全發現
 summary: 確認 DDoS 保護範圍，並區分攻擊遙測資料與 Defender for Cloud 安全態勢建議及模擬攻擊路徑。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: Azure DDoS Protection overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides enhanced DDoS mitigation features to defend against DDoS attacks
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+  title: Secure score and security controls (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - The secure score aggregates security findings into a single score
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某公開售票服務在預定活動期間遭遇大量輸入流量。網路團隊需要確認是否已設定 DDoS 保護、到哪裡查看攻擊遙測資料，以及如何排列 Defender for Cloud 中不同網路資源暴露問題的處理優先順序。安全經理希望取得能區分攻擊緩解與安全態勢建議的證據。
+:::
 
 ## 需要了解的事項
 
@@ -52,22 +75,71 @@ DDoS 遙測資料可回答保護機制是否偵測或緩解攻擊，以及受保
 | Cloud Security Explorer | 符合調查查詢條件的資源和關係 | 雲端安全分析師 |
 | WAF 記錄 | 應用程式層要求檢查和規則結果 | 應用程式安全團隊 |
 
-## 常見陷阱
+:::predict 公用應用程式 IP 屬於已關聯 DDoS Network Protection 的 VNet，但 Defender for Cloud 也顯示一項建議與通往敏感工作負載的攻擊路徑。這是否證明正在遭受攻擊？各團隊應檢查什麼？
+不會。DDoS 監視與緩解遙測資料才是即時網路層事件的證據。建議描述安全態勢缺口，攻擊路徑則呈現可能提高風險的關聯條件。網路維運應確認受保護 VNet 與公用資源範圍，並檢查事件時間範圍內的遙測資料。雲端安全團隊應驗證建議、路徑節點、資源關係和訂用帳戶範圍，再指派針對性的修復工作。應用程式負責人應將服務影響與應用程式及 WAF 記錄交叉比對。即使沒有正在發生的攻擊，安全態勢發現也可能需要迅速修復，但不應報告為遭入侵的證明。完成受控的設定變更後，檢視模型中的路徑是否已消失，以及服務行為是否仍正常。
+:::
+```oca-lab
+{
+  "id": "az700-core4b-risk-triage-v1",
+  "type": "branch",
+  "title": "分流網路風險證據",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Defender for Cloud 的攻擊路徑列出公用管理端點和敏感工作負載。將此稱為事件之前，應先驗證什麼？",
+      "choices": [
+        {
+          "label": "僅憑路徑結果就宣告遭到入侵。",
+          "verdict": "avoid",
+          "outcome": "沒有執行階段證據支持事件主張。",
+          "explain": "模型中的關係不能證明攻擊者曾利用該路徑。"
+        },
+        {
+          "label": "驗證目前的資源、關係與訂用帳戶範圍。",
+          "verdict": "best",
+          "outcome": "團隊便能確認模型中的路徑目前是否仍適用。",
+          "explain": "攻擊路徑分析呈現風險條件模型，並非攻擊者通過路徑的證據。",
+          "next": "signal"
+        }
+      ]
+    },
+    "signal": {
+      "prompt": "路徑已確認，而且服務回報流量激增。網路維運應使用哪項證據評估 DDoS 緩解活動？",
+      "choices": [
+        {
+          "label": "檢視受保護公用 IP 與相關時間範圍的 DDoS 監視和緩解遙測資料。",
+          "verdict": "best",
+          "outcome": "團隊可評估防護活動與資源影響。",
+          "explain": "DDoS 遙測會回報範圍內資源的網路層偵測與緩解情形。"
+        },
+        {
+          "label": "將 Secure Score 當作即時攻擊訊號。",
+          "verdict": "avoid",
+          "outcome": "這會把安全態勢證據誤認為執行階段遙測資料。",
+          "explain": "Secure Score 彙整建議與控制項狀態。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常見陷阱
 - 把 DDoS 保護當成 Web 應用程式防火牆。兩者處理不同的流量層和訊號。
 - 假設訂用帳戶中的每個公用 IP 都受到保護。請確認 VNet 關聯和資源範圍。
 - 將 Defender 建議解讀為正在發生攻擊的證據。它反映安全態勢，不是即時攻擊流量。
 - 把攻擊路徑當成已遭入侵的證明。它模擬風險關係，並指出需要驗證和修復的事項。
 - 將較高的 Secure Score 視為服務健康的證明。安全態勢和執行階段可用性是不同的衡量項目。
 - 未確認查詢範圍和權限，就相信 Cloud Security Explorer 的空白結果。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 選用 DDoS Network Protection，保護範圍內的公用資源免受網路層攻擊，維持其可用性。
 - 區分 DDoS 緩解、WAF 檢查和 NSG 篩選。
 - 將 Secure Score 和安全建議解讀為安全態勢證據。
 - 使用攻擊路徑分析了解彼此關聯的風險條件，不要據此宣稱資源已遭入侵。
 - 使用 Cloud Security Explorer 查詢資源關係，並確認搜尋範圍。
+:::
 
 ## 摘要
 

@@ -1,14 +1,48 @@
 ---
 id: az700-l-delivery-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: zh-hans
 title: 通过专用链接保护 Front Door 源站
 summary: 使用 Front Door Premium 专用链接连接受支持的源站，完成审批，验证 TLS 和运行状况，并防止绕过直接访问源站。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/private-link
+  title: Secure your origin with Private Link in Azure Front Door Premium (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door Premium can connect to your origin using Private Link
+  - You must approve the private endpoint connection before traffic can pass
+  - After you enable an origin for Private Link and approve
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 安全团队仅在 Web 应用没有公共入口路径时，才批准将 Front Door 用于客户门户。当前 App Service 主机名接受直接请求，这会让调用方绕过 Front Door 策略。团队已选用 Front Door Premium，并要求你通过专用链接连接源站，然后证明专用连接已获批准，且无法通过公共主机名绕过边缘节点。
+:::
 
 ## 需要了解的内容
 
@@ -57,32 +91,36 @@ Front Door 源站具有后端主机名和源站主机标头。主机名用于确
 简短的请求矩阵有助于避免验收结果含糊不清：
 
 ```text
-Test 1: https://portal.contoso.example/ through Front Door -> expected 200
-Test 2: App Service public hostname from external client -> expected denied
-Test 3: Front Door origin health probe -> expected healthy
-Test 4: HTTP request to customer hostname -> expected HTTPS redirect
+测试 1：https://portal.contoso.example/ 通过 Front Door -> 预期 200
+测试 2：从外部客户端访问 App Service 公共主机名 -> 预期遭到拒绝
+测试 3：Front Door 源站运行状况探测 -> 预期运行正常
+测试 4：向客户主机名发送 HTTP 请求 -> 预期重定向到 HTTPS
 ```
 
 测试报告包含时间戳、源网络、主机名、状态和 Front Door 运行状况。如果带品牌标识的错误页掩盖了源站故障，仅凭状态代码不足以判断。请对比响应标头和应用日志。如果测试 1 失败且测试 3 的运行状况不佳，请排查源站连接、审批、探测设置和 TLS。如果测试 3 运行状况正常，但测试 1 返回错误站点，请排查主机标头和路由域关联。如果测试 2 意外成功，则说明源站限制不完整，即使主要客户路径正常工作也是如此。
 
 发生中断时，应先检查连接是否仍处于已批准和已预配状态，再考虑重新创建资源。重新创建源站可能会生成不同的待处理连接，并留下过期审批记录。请在变更记录中保留已批准的源站标识，并使用服务的连接状态作为证据。除非响应计划要求，否则不要在事件响应期间删除正常运行的连接。
 
-## 常见问题
+:::predict Front Door Private Link 连接已获批准，源站探测正常，但从外部访问 App Service 公共主机名时仍会返回应用页面。源站是否按预期受到保护？
+不能。Front Door 路径正常并不能证明直接访问源站已被阻止。检查 App Service 访问限制或受支持的网络控制，然后分别通过客户主机名发送成功请求，并从外部网络发送应被拒绝的请求。保存两项结果，并记录来源、时间、主机名和源站健康状态。继续启用应用身份验证，因为源站的专用路径不负责用户授权。
+:::
 
+:::warning 常见问题
 - 认为保存 Front Door 源站配置就表示已连接。请等待目标连接获批并完成预配。
 - 将专用链接视为应用防火墙。请继续使用应用身份和授权控制。
 - 专用路由正常工作后，仍保留公共源站路径。请从 Front Door 路径之外测试直接访问。
 - 混淆源站主机名、证书名称和 HTTP 主机标头。请分别验证 TLS 和应用路由。
 - 选择应用未通过实际主机标头提供服务的运行状况路径。请按已配置的方式测试探测请求。
 - 未检查当前支持情况就使用某个区域或源站类型。请在变更窗口前确认文档所述的集成方式。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 识别 Front Door Premium 是受支持的专用链接源站场景所需的层级。
 - 梳理专用源站的异步请求、审批和预配流程。
 - 区分源站主机名、主机标头、探测行为和 TLS 证书验证。
 - 在保留 Front Door 路径的同时，保护源站免遭直接绕过。
 - 通过检查连接审批、运行状况探测、路由关联和后端 TLS 来诊断运行状况不佳的源站。
+:::
 
 ## 总结
 

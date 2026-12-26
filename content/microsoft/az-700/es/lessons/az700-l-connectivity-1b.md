@@ -1,15 +1,49 @@
 ---
 id: az700-l-connectivity-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: es
 title: Solución de problemas de rutas y directivas de VPN de sitio a sitio
-summary: Aísle problemas de negociación de túneles de sitio a sitio, directivas IPsec,
-  enrutamiento, rutas de retorno y diseño de Azure Extended Network.
+summary: Aísle problemas de negociación de túneles de sitio a sitio, directivas IPsec, enrutamiento, rutas de retorno y diseño de Azure Extended
+  Network.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an IPsec/Internet Key Exchange (IKE) policy
+  - Diagnose and resolve virtual network gateway connectivity issues
+  - Implement Azure Extended Network Design, implement, and manage
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: VPN Gateway configuration settings (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - The gateway VMs contain routing tables and run specific gateway services
+  - Route-based VPN gateways are built on a different platform
+  - The gateway type determines how the virtual network gateway is used
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Extend your on-premises subnets into Azure using extended network for Azure (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - stretch an on-premises subnet into Azure
+  - keep their original on-premises private IP addresses
+  - a bidirectional VXLAN tunnel between two Windows Server 2019 VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un fabricante tiene un túnel VPN de Azure estable, pero los usuarios informan que una subred no puede acceder a una nueva aplicación en el centro de datos. Una captura de paquetes muestra tráfico que entra en el túnel sin recibir respuesta. El equipo de redes también planea reemplazar un firewall y debe mantener el servicio durante el cambio. Usted es responsable de aislar la falla por capas, confirmar la directiva IPsec y hacer que el plan de conmutación por error se pueda medir.
+:::
 
 ## Lo que necesita saber
 
@@ -50,14 +84,14 @@ En un segundo problema intermitente, ambos pares muestran fallas repetidas de ne
 Se puede llevar un registro práctico de pruebas como texto estructurado durante una ventana de mantenimiento:
 
 ```text
-Test: warehouse-to-inventory
-Source: 10.51.12.25
-Destination: 10.20.44.18:443
-Azure effective route: Virtual network gateway
-Customer route to 10.51.0.0/16: VPN interface
-IKE/IPsec state: established
-Application result: TCP handshake succeeds
-Return path: symmetric through VPN
+Prueba: almacén a inventario
+Origen: 10.51.12.25
+Destino: 10.20.44.18:443
+Ruta efectiva de Azure: puerta de enlace de red virtual
+Ruta del cliente a 10.51.0.0/16: interfaz VPN
+Estado de IKE/IPsec: establecido
+Resultado de la aplicación: se establece correctamente la conexión TCP
+Ruta de retorno: simétrica a través de VPN
 ```
 
 Este registro convierte “la VPN está activa” en una afirmación que se puede probar. Si el servicio falla más adelante, compare la ruta efectiva, el estado del par y los contadores de paquetes con esta referencia. Evite incluir secretos o cargas completas de paquetes en el ticket. Limite la captura de paquetes a los metadatos necesarios y protéjala de acuerdo con las reglas de manejo de datos de la organización.
@@ -74,22 +108,71 @@ Para reemplazar un firewall, configure el nuevo dispositivo en paralelo cuando e
 | Falla el puerto de una aplicación | NSG, reglas de firewall y del host | Directiva de seguridad o escucha del servicio |
 | El tráfico falla durante la conmutación por error | Estados de ambos túneles y convergencia de rutas | Configuración de redundancia o borde remoto |
 
-## Errores comunes
+:::predict El túnel está activo y el tráfico entra en él, pero una nueva subred del centro de datos no recibe respuesta. También está previsto reemplazar un firewall. ¿Qué debe inspeccionar y demostrar el ingeniero?
+Compruebe los prefijos anunciados y aprendidos, las rutas efectivas y la ruta de retorno de la nueva subred; luego confirme que coincidan la configuración IKE/IPsec y la directiva del firewall. Registre la conectividad de referencia y pruebe ambas rutas del túnel durante el reemplazo para medir la conmutación por error en vez de darla por supuesta.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-1b-route-failover",
+  "type": "branch",
+  "title": "Rastrear la subred del centro de datos sin respuesta y ensayar el mantenimiento del firewall",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "La VPN está establecida y los paquetes entran en ella, pero la nueva subred del centro de datos no responde. ¿Qué debe comprobar primero el ingeniero?",
+      "choices": [
+        {
+          "label": "Compare el prefijo nuevo con las rutas aprendidas de Azure y el anuncio de retorno del centro de datos; después, inspeccione las rutas efectivas.",
+          "verdict": "best",
+          "outcome": "La investigación comprueba si ambas direcciones tienen una ruta válida para esta subred concreta.",
+          "explain": "Que un túnel esté activo demuestra conectividad del plano de control, pero no que se anuncie cada prefijo nuevo ni que exista una ruta de retorno. Compruebe la evidencia de rutas en ambos extremos.",
+          "next": "maintenance"
+        },
+        {
+          "label": "Vuelva a crear de inmediato la puerta de enlace VPN porque el túnel ya está establecido.",
+          "verdict": "avoid",
+          "outcome": "Un cambio amplio en la puerta de enlace puede interrumpir un túnel operativo sin identificar la ruta que falta para la subred.",
+          "explain": "El síntoma afecta a un prefijo concreto mientras el túnel está activo. Rastree los anuncios y las rutas efectivas antes de reemplazar una puerta de enlace."
+        }
+      ]
+    },
+    "maintenance": {
+      "prompt": "La ruta funciona tras corregirla y se reemplazará un firewall perimetral. ¿Qué debe exigir el registro del cambio?",
+      "choices": [
+        {
+          "label": "Dé por hecho que el túnel alternativo funciona porque aparece en la configuración y cierre el cambio.",
+          "verdict": "avoid",
+          "outcome": "El plan no aporta evidencia observada de que el tráfico se desplace correctamente cuando el perímetro principal no está disponible.",
+          "explain": "Que una ruta figure en la configuración no demuestra la convergencia de rutas ni la conectividad de la aplicación. Mida la ruta durante el mantenimiento previsto."
+        },
+        {
+          "label": "Registre la conectividad de referencia y pruebe el túnel alternativo, las rutas de retorno y la ruta de la aplicación durante la ventana de mantenimiento aprobada.",
+          "verdict": "best",
+          "outcome": "El equipo verifica el comportamiento real de la conmutación por error y puede restablecer el servicio si la ruta alternativa está incompleta.",
+          "explain": "Una segunda ruta configurada no demuestra que la conmutación por error funcione. Pruebe las rutas en ambas direcciones y la aplicación a través del perímetro que siga operativo, bajo condiciones de cambio controladas."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - **Tratar el estado conectado como prueba de accesibilidad de la aplicación.** Verifique un origen, destino, puerto y ruta de retorno reales.
 - **Cambiar la configuración de cifrado antes de comprobar las rutas.** Primero determine si IKE está establecido y si se selecciona la ruta correcta.
 - **Actualizar solo el lado de Azure.** Los puntos de conexión de los pares, los parámetros de directiva y las rutas deben coincidir en los planes de cambio de ambos administradores.
 - **Ignorar las rutas de retorno.** Los firewalls con estado pueden descartar tráfico asimétrico aunque la solicitud llegue a la red remota.
 - **Suponer que Azure Extended Network es una solución universal para la superposición de direcciones.** Confirme el escenario admitido exacto y los límites del diseño en la documentación actual de Learn.
 - **No probar las rutas en espera.** Un diagrama redundante no demuestra que funcionen la conmutación por error, la convergencia de rutas y la recuperación de la aplicación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Avance desde la negociación del túnel hasta la selección de rutas, el filtrado de seguridad y la respuesta de la aplicación.
 - Reconozca cuándo es plausible una discrepancia de directiva IPsec/IKE y cuándo la evidencia de rutas apunta a otra causa.
 - Distinga prefijos obsoletos, problemas de selectores y fallas de rutas de retorno.
 - Trate Azure Extended Network como una subcompetencia de alcance específico que requiere consultar su propia documentación actual.
 - Seleccione diagnósticos que distingan el estado de conexión del plano de control del estado real del plano de datos.
+:::
 
 ## Resumen
 

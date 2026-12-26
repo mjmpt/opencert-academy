@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: ja
 title: Application Gateway のリスナー、プール、プローブ、ルーティング規則を構成する
 summary: 基本ルールまたはパスベースのルールを使って、クライアント向けリスナーを HTTP 設定と正常なバックエンドプールに接続し、スケーリングとプローブを計画的に設計する。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - application gateway accepts incoming traffic on one or more listeners
+  - request routing rule that's associated with the listener
+  - route requests to different backend pools based on the URL path
+  - health of the server is determined by a health probe
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - automatically stops sending traffic to any server
+  - default probe uses the port number
+  - Custom Probes to configure them your way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の保険ポータルでは、顧客向けサイトと請求 API を 1 つの Application Gateway の背後に移行しています。パブリックホスト名でサイトを配信し、`/claims/*` を別の API プールへ転送し、異常なインスタンスには新しい要求が送られないようにする必要があります。また、請求量の変化に合わせてゲートウェイを自動スケーリングさせるか、固定インスタンス数を手動で設定するかについても、容量レビューで検討しています。
+:::
 
 ## 知っておくべきこと
 
@@ -53,12 +82,12 @@ Application Gateway は、HTTP および HTTPS トラフィックに対してア
 構成モデルは次のようになります。
 
 ```text
-frontend:      public IP, TCP 443
-listener:      HTTPS, host api.fabrikam.example, certificate api-cert
-rule:          basic, listener api-listener
-backend pool:  pool-claims, claims service instances
-backend:       HTTPS 443, host api.fabrikam.example
-probe:         HTTPS /ready, host api.fabrikam.example
+frontend:      パブリック IP、TCP 443
+listener:      HTTPS、ホスト api.fabrikam.example、証明書 api-cert
+rule:          basic、リスナー api-listener
+backend pool:  pool-claims、請求サービスのインスタンス
+backend:       HTTPS 443、ホスト api.fabrikam.example
+probe:         HTTPS /ready、ホスト api.fabrikam.example
 ```
 
 これはレビュー用の図であり、デプロイ可能な CLI の記録ではありません。稼働中のゲートウェイを変更する前に、エンジニアはポータルまたはデプロイテンプレートで、リスナーのホスト名、フロントエンドポート、証明書の関連付け、バックエンドプロトコル、プローブホスト、プールのメンバーを確認します。外部クライアントからテストし、ゲートウェイの監視ビューでバックエンドの正常性を調べます。TLS ハンドシェイクの失敗は、リスナーの証明書またはプロトコルの構成に問題があることを示します。リスナーは正常なのにすべてのバックエンドが異常な場合は、プローブのパス、ホスト、ポート、証明書、名前解決、またはネットワークアクセスを確認します。
@@ -67,22 +96,26 @@ Web 層の需要は平日の予測がしやすい一方、請求トラフィッ�
 
 デプロイでは、既存のルートと並行して新しいリスナーと規則を追加します。新しいホスト名で証明書と正常性のチェックに合格した後、承認済みの時間帯に DNS を変更します。ロールバックでは DNS を既存のエンドポイントに戻し、接続とログを確認してから新しい規則を削除します。切り替え中に、旧規則と新規則で共有されるバックエンド設定を変更すると両方の経路に影響する可能性があるため、変更を避けます。
 
-## よくある落とし穴
+:::predict 新しい `api.fabrikam.example` リスナーには有効な証明書があり、外部 HTTPS を受け付けていますが、VM が稼働中なのに請求バックエンドが異常と判定されています。ゲートウェイをスケールする前に、エンジニアはどの設定を比較すべきですか。
+バックエンド設定とカスタム プローブについて、プロトコル、ポート、ホスト名、パス、想定応答を比較し、Application Gateway サブネットから名前解決とネットワーク アクセスができることを確認します。バックエンドは HTTPS 443 でリッスンし、API のホスト名を必要とするため、既定のホスト名や無関係なルート パスを使うプローブは、プロセスが稼働中でも失敗することがあります。バックエンド証明書と `/ready` に対するサービス応答、およびプローブ通信を許可するサブネット ルールを確認します。ゲートウェイをスケールすると容量は増えますが、ホスト名、証明書、準備状態のテストの不一致は解消しません。具体的な不一致を修正した後、容量の上限を調整する前にバックエンドの正常性とリスナー経由の実際の要求を確認します。
+:::
 
+:::warning よくある落とし穴
 - HTTP ホストまたは URL パスに依存する要件に対して Load Balancer を使う。
 - DNS と証明書のホスト名が一致するか確認せずにリスナーを作成する。
 - VM が稼働中だからといって、バックエンドプールのメンバーが正常だと思い込む。
 - バックエンドがホストヘッダーまたは準備完了パスを必要としているのに、ルートページをプローブする。
 - 広範なパスパターンによって、より具体的なアプリケーションルートを妨げる。
 - 十分なサブネットアドレス空間やバックエンド容量を確保せずに自動スケーリングを有効にする。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - フロントエンド、リスナー、ルーティング規則、バックエンド設定、プール、プローブの関係をたどる。
 - 基本リスナーとマルチサイトリスナー、および基本ルーティングとパスベースのルーティングを使い分ける。
 - プローブのプロトコル、ホスト、ポート、パス、ネットワークアクセスを確認して、異常なバックエンドを診断する。
 - 容量とサブネットの制約を踏まえて、手動のインスタンス数と自動スケーリングを比較する。
 - リージョン内の Application Gateway の役割と、グローバルなトラフィック選択を区別する。
+:::
 
 ## 概要
 

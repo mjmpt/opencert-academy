@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: de
 title: VNet-Verbindungen herstellen und den Datenverkehr mit Peerings und Routen steuern
-summary: Mit VNet-Peering, Gatewaytransit, Service Chaining und benutzerdefinierten
-  Routen gezielte Datenverkehrspfade aufbauen und Fehler beheben.
+summary: Mit VNet-Peering, Gatewaytransit, Service Chaining und benutzerdefinierten Routen gezielte Datenverkehrspfade aufbauen und Fehler beheben.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+  title: User-defined routes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - You can override some of the Azure system routes with custom routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionaler Gesundheitsdienstleister verlagert seine Abrechnungsanwendung nach Azure. Das VNet der Anwendung muss ein VNet mit freigegebenen Diensten erreichen und den für die Überprüfung bestimmten Datenverkehr über eine Firewall-Appliance im Hub leiten. Ein direktes Peering-Design scheint im Diagramm zu funktionieren, aber der Datenverkehr von einem Spoke erreicht keinen zweiten Spoke über den Hub. Vor dem Änderungsfenster muss das Weiterleitungsmodell eindeutig festgelegt werden.
+:::
 
 ## Was Sie wissen müssen
 
@@ -89,22 +111,27 @@ Bei der Überprüfung wird anschließend ein repräsentativer Datenfluss in beid
 | NVA-Service-Chaining | Der Datenverkehr muss über eine Überprüfung oder eine benutzerdefinierte Appliance laufen | UDR-Zuordnung, IP-Weiterleitung, Appliance-Richtlinie und symmetrischer Rückweg |
 | UDR zu einem Gateway | Ein Subnetz benötigt eine gezielte Route zu einem lokalen Gateway | Gateway-Routenverteilung, Absicht des Forced Tunneling und dienstspezifische Einschränkungen |
 
-## Häufige Fehler
+:::predict Für den Claims-Spoke `10.42.1.0/24` gibt es eine Route zu `10.80.4.0/24` über die Hub-NVA `10.40.1.4`, aber die Verbindung schlägt fehl, nachdem der Hinweg die Appliance erreicht hat. Was sollte die für die Änderung verantwortliche Person vor einer Routenanpassung prüfen?
 
+Bestätigen Sie, dass die Routentabelle dem Quellsubnetz zugeordnet ist, die NVA-Schnittstelle und Richtlinie den vorgesehenen Datenfluss zulassen und die Rückroute auf der Datenbankseite durch den kompatiblen Hub-Inspektionspfad verläuft. Vergleichen Sie die effektiven Routen und Appliance-Nachweise in beide Richtungen. Ein Routeneintrag oder Peering-Status allein belegt keine durchgängige Verbindung.
+:::
+
+:::warning Häufige Fehler
 - Annehmen, dass Hub-Peering die Spokes automatisch verbindet. Peering ist nicht transitiv. Richten Sie deshalb eine explizite Routingarchitektur ein.
 - Peering wie eine Firewall behandeln. Netzwerksicherheitsgruppen und Appliance-Regeln steuern den Datenverkehr weiterhin.
 - Eine UDR hinzufügen, aber vergessen, die Routentabelle mit dem Quellsubnetz zu verknüpfen. Dann wirkt sich die Route nicht auf dieses Subnetz aus.
 - Datenverkehr an eine NVA senden, ohne die Weiterleitung zu aktivieren oder den Datenfluss in ihrer Richtlinie zuzulassen. Prüfen Sie die Appliance und die Azure-Schnittstelleneinstellungen.
 - Nur die Route in Hinrichtung prüfen. Bei zustandsbehafteter Überprüfung wird häufig ein passender Rückweg benötigt.
 - Ein NSG-Ergebnis, das den Datenverkehr zulässt, als Ende-zu-Ende-Nachweis behandeln. Prüfen Sie DNS, Routing, Firewallrichtlinie, Listenerstatus und Rückroute separat.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Erkennen, dass VNet-Peering nicht transitiv ist und nicht überlappende Adressbereiche erfordert.
 - Gatewaytransiteinstellungen auswählen, wenn ein Spoke das Gateway eines Peers verwenden soll.
 - UDRs verwenden, um den nächsten Hop für den Datenverkehr eines Subnetzes auszuwählen, und erkennen, wo die Routentabelle verknüpft werden muss.
 - Direktes Peering von Service Chaining über eine NVA unterscheiden.
 - Network-Watcher-Diagnosen danach auswählen, ob es um NSG-Filterung, den ausgewählten nächsten Hop oder Ende-zu-Ende-Konnektivität geht.
+:::
 
 ## Zusammenfassung
 

@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: ja
 title: DDoS 保護を適用し、ネットワーク セキュリティの検出結果を評価する
 summary: DDoS 保護の対象範囲を確認し、攻撃テレメトリを Defender for Cloud のセキュリティ態勢に関する推奨事項やモデル化された攻撃パスと区別します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: Azure DDoS Protection overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides enhanced DDoS mitigation features to defend against DDoS attacks
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+  title: Secure score and security controls (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - The secure score aggregates security findings into a single score
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 予定されているイベント中に、公開チケット販売サービスが大量の受信トラフィックを受けます。ネットワーク チームは、DDoS 保護が構成されているか、攻撃テレメトリをどこで確認するか、公開されたネットワーク リソースに関する Defender for Cloud の別個の検出結果をどのように優先順位付けするかを確認する必要があります。セキュリティ マネージャーは、攻撃の緩和とセキュリティ態勢に関する推奨事項を区別できる証拠を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -52,22 +75,71 @@ DDoS テレメトリは、保護機能が攻撃を検出または緩和したか
 | Cloud Security Explorer | 調査クエリに合致するリソースと関係 | クラウド セキュリティ アナリスト |
 | WAF ログ | アプリケーション層のリクエスト検査とルールの結果 | アプリケーション セキュリティ |
 
-## よくある落とし穴
+:::predict パブリック アプリケーション IP が DDoS Network Protection に関連付けられた VNet に属しています。一方、Defender for Cloud には推奨事項と、機密性の高いワークロードに至る攻撃経路も表示されています。これは攻撃が進行中である証拠ですか。各チームは何を確認すべきですか。
+いいえ。ネットワーク層のイベントが発生中である証拠は、DDoS の監視および緩和テレメトリです。推奨事項はセキュリティ態勢の不足を示し、攻撃経路はリスクを高める可能性のある関連条件をモデル化します。ネットワーク運用チームは、保護対象の VNet とパブリック リソースの範囲を確認し、インシデント対象時間のイベント テレメトリを調べます。クラウド セキュリティチームは、推奨事項、経路のノード、リソース間の関係、サブスクリプションの範囲を検証し、対象を絞った修正を割り当てます。アプリケーション担当者は、サービスへの影響をアプリケーションおよび WAF のログと照合します。攻撃が進行中でなくても、セキュリティ態勢に関する指摘には迅速な修正が必要な場合があります。ただし、それを侵害の証拠として報告してはいけません。構成を管理下で変更した後、モデル上の経路がなくなったか、サービスが正常なままかを確認します。
+:::
+```oca-lab
+{
+  "id": "az700-core4b-risk-triage-v1",
+  "type": "branch",
+  "title": "ネットワーク リスクの証拠を切り分ける",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Defender for Cloud の攻撃経路に、パブリックな管理エンドポイントと機密性の高いワークロードが示されています。インシデントと判断する前に何を検証すべきですか。",
+      "choices": [
+        {
+          "label": "経路の結果だけで侵害を宣言する。",
+          "verdict": "avoid",
+          "outcome": "実行時の証拠がないため、インシデントとの主張は裏付けられていません。",
+          "explain": "モデル化された関係だけでは、攻撃者がその経路を使ったとは証明できません。"
+        },
+        {
+          "label": "現在のリソース、関係、サブスクリプションの範囲を検証する。",
+          "verdict": "best",
+          "outcome": "チームは、モデル化された経路が現在も当てはまるか判断できます。",
+          "explain": "攻撃経路分析はリスク条件をモデル化するもので、経路を実際に通過した証明ではありません。",
+          "next": "signal"
+        }
+      ]
+    },
+    "signal": {
+      "prompt": "経路が確認され、サービスでトラフィックの急増が報告されています。DDoS 緩和の状況を評価するため、ネットワーク運用チームはどの証拠を使うべきですか。",
+      "choices": [
+        {
+          "label": "保護対象のパブリック IP と対象時間について、DDoS の監視および緩和テレメトリを確認する。",
+          "verdict": "best",
+          "outcome": "チームは保護の動作とリソースへの影響を評価できます。",
+          "explain": "DDoS テレメトリは、対象範囲内のリソースに対するネットワーク層の検出と緩和を報告します。"
+        },
+        {
+          "label": "Secure Score を攻撃のリアルタイム信号として使う。",
+          "verdict": "avoid",
+          "outcome": "セキュリティ態勢の証拠を実行時テレメトリと取り違えています。",
+          "explain": "Secure Score は推奨事項と制御の状態を要約します。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - DDoS 保護を Web アプリケーション ファイアウォールとして扱う。対象とするトラフィック層とシグナルは異なります。
 - サブスクリプション内のすべてのパブリック IP が保護されていると想定する。VNet との関連付けとリソースの対象範囲を確認します。
 - Defender の推奨事項をアクティブな攻撃の証拠として読む。これはセキュリティ態勢を報告するもので、ライブ攻撃トラフィックを示しません。
 - 攻撃パスを侵害の証明として扱う。リスクに関わる関係をモデル化したものであり、検証と修復が必要です。
 - Secure Score の上昇を、サービスが正常である証拠として扱う。セキュリティ態勢と実行時の可用性は異なる指標です。
 - クエリの対象範囲とアクセス許可を確認せず、Cloud Security Explorer の空の結果を信頼する。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 対象範囲内のパブリック リソースをネットワーク層の可用性攻撃から保護するには、DDoS Network Protection を選択します。
 - DDoS の緩和、WAF の検査、NSG のフィルター処理を区別します。
 - Secure Score と推奨事項をセキュリティ態勢の証拠として解釈します。
 - 攻撃パス分析を、侵害を断定するためではなく、関連するリスク条件を理解するために使用します。
 - Cloud Security Explorer でリソース間の関係をクエリし、検索対象範囲を確認します。
+:::
 
 ## まとめ
 

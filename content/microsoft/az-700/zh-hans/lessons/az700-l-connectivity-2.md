@@ -1,14 +1,41 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: zh-hans
 title: 规划点到站点 VPN 访问
 summary: 选择兼容的点到站点隧道和身份验证选项，并验证地址池、客户端配置文件、路由和 DNS。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家咨询公司需要工程师在出差时通过受管笔记本电脑访问 Azure 专用子网。安全团队要求使用个人身份验证、受控的客户端配置，以及明确的证书续订流程。试点设备中的一台笔记本电脑连接成功，但另一台失败，因为它使用不同的操作系统，且隧道选项不兼容。你必须选择点到站点设计，并制定可重复执行的客户端部署方案。
+:::
 
 ## 需要了解的内容
 
@@ -58,13 +85,13 @@ RADIUS 身份验证会将用户身份验证委托给 RADIUS 服务器。Azure �
 试点检查清单将连接和服务访问分开：
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. 安装已批准的 VPN 客户端和当前配置文件。
+2. 使用分配的身份或颁发的证书进行身份验证。
+3. 确认客户端获得 172.30.240.0/24 中的地址。
+4. 确认预期的 Azure 专用路由使用 VPN 接口。
+5. 使用指定的解析器解析内部服务名称。
+6. 连接到已批准的应用端口。
+7. 断开连接并确认客户端路由已移除。
 ```
 
 如果用户身份验证成功，但应用程序名称无法解析，请检查 DNS 服务器设置以及到该解析器的路由。如果 DNS 解析正常但连接超时，请检查 NSG、防火墙规则、有效路由和应用程序侦听器。如果某台设备无法建立隧道，请将其操作系统版本、客户端版本、所选隧道、证书有效性和生成的配置文件时间戳与已知正常的设备进行比较。
@@ -73,22 +100,26 @@ RADIUS 身份验证会将用户身份验证委托给 RADIUS 服务器。Azure �
 
 当团队更新地址前缀时，会创建新版本的配置文件，在试点设备上测试，然后部署到整个设备群。团队会公布旧配置文件的停用日期，并从分发渠道中移除过期软件包。运维手册包含回滚方案和支持联系人，但不会公开共享凭据或私钥。
 
-## 常见问题
+:::predict 一台受管理笔记本通过 P2S 连接成功，另一种操作系统却因隧道选项不兼容而失败；推广时应统一哪些内容？
+选择每个客户端平台都支持的隧道类型，并搭配所需的身份验证方法。发布经过测试的配置文件，其中包含获批的地址池、路由、DNS 和续订说明，然后在试点中从每种操作系统进行验证。
+:::
 
+:::warning 常见问题
 - **仅凭个人偏好选择隧道。** 确认网关 SKU、身份验证选项和每种客户端操作系统都支持所选方案。
 - **客户端地址池发生重叠。** 对照 Azure、数据中心、分支机构和其他远程访问范围进行检查。
 - **将成功登录视为已获得网络授权。** 分别测试路由、DNS、NSG、防火墙和应用程序权限。
 - **分发过期配置文件。** 为生成的配置标记版本，并在网关设置或路由要求变化时重新签发。
 - **使用证书却没有生命周期控制。** 在大范围部署前定义签发、保护、到期、续订和吊销流程。
 - **假设 Entra 身份验证适用于任何客户端协议。** 在当前 Microsoft 文档中验证具体支持的隧道类型和客户端工作流。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据客户端平台和功能需求选择 P2S 隧道类型。
 - 比较证书、Microsoft Entra ID 和 RADIUS 身份验证及其依赖项。
 - 识别网关 SKU 和操作系统兼容性等设计约束。
 - 了解客户端地址池、路由、DNS 和生成的配置文件。
 - 将客户端故障与身份验证、网关和应用程序路径故障分别诊断。
+:::
 
 ## 总结
 

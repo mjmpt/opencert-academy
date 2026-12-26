@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: es
 title: Conectar VNets y controlar el tráfico con emparejamiento y rutas
-summary: Use el emparejamiento de VNet, la transitividad de puerta de enlace, el encadenamiento
-  de servicios y las rutas definidas por el usuario para crear y solucionar rutas
-  de tráfico deliberadas.
+summary: Use el emparejamiento de VNet, la transitividad de puerta de enlace, el encadenamiento de servicios y las rutas definidas por el usuario
+  para crear y solucionar rutas de tráfico deliberadas.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+  title: User-defined routes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - You can override some of the Azure system routes with custom routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un proveedor regional de atención médica está trasladando su aplicación de reclamaciones a Azure. La VNet de la aplicación debe llegar a una VNet de servicios compartidos y enviar el tráfico que requiere inspección a través de un dispositivo de firewall en el hub. Un diseño de emparejamiento directo parece funcionar en un diagrama, pero el tráfico de una spoke no puede llegar a una segunda spoke a través del hub. Antes de la ventana de cambio, debe dejar explícito el modelo de reenvío.
+:::
 
 ## Lo que necesita saber
 
@@ -90,22 +112,27 @@ La revisión prueba después un flujo representativo en ambas direcciones. Desde
 | Encadenamiento de servicios mediante NVA | El tráfico debe pasar por una inspección o un dispositivo personalizado | Asociación de UDR, reenvío de IP, directiva del dispositivo y ruta de retorno simétrica |
 | UDR a una puerta de enlace | Una subred necesita una ruta deliberada hacia una puerta de enlace local | Propagación de rutas de la puerta de enlace, objetivo de túnel forzado y restricciones específicas de los servicios |
 
-## Errores comunes
+:::predict La red spoke de reclamaciones `10.42.1.0/24` tiene una ruta a `10.80.4.0/24` a través de la NVA del hub `10.40.1.4`, pero la conexión falla después de que la ruta de ida llega al dispositivo. ¿Qué debería comprobar el responsable del cambio antes de ajustar la ruta?
 
+Confirme que la tabla de rutas está asociada a la subred de origen, que la interfaz y la directiva de la NVA permiten el flujo previsto, y que la ruta de retorno del lado de la base de datos atraviesa la ruta de inspección compatible del hub. Compare las rutas efectivas y la evidencia del dispositivo en ambas direcciones. Una entrada de ruta o el estado del emparejamiento por sí solos no demuestran la conectividad de extremo a extremo.
+:::
+
+:::warning Errores comunes
 - Suponer que el emparejamiento con el hub conecta automáticamente las spokes. El emparejamiento no es transitivo, así que agregue una arquitectura de enrutamiento explícita.
 - Tratar el emparejamiento como un firewall. Los grupos de seguridad de red y las reglas del dispositivo siguen controlando el tráfico.
 - Agregar una UDR y olvidar asociar su tabla de rutas a la subred de origen. En ese caso, la ruta no tiene efecto en esa subred.
 - Enviar tráfico a un NVA sin habilitar el reenvío ni permitir el flujo en su directiva. Compruebe el dispositivo y la configuración de la interfaz en Azure.
 - Solucionar problemas solo en la ruta de ida. La inspección con estado suele necesitar una ruta de retorno compatible.
 - Tratar un resultado de NSG que permite el tráfico como prueba de conectividad de extremo a extremo. Revise por separado el DNS, el enrutamiento, la directiva del firewall, el estado del servicio de escucha y la ruta de respuesta.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Reconocer que el emparejamiento de VNet no es transitivo y requiere espacios de direcciones que no se superpongan.
 - Elegir la configuración de transitividad de puerta de enlace cuando una spoke debe usar la puerta de enlace de un par.
 - Usar UDR para seleccionar el siguiente salto del tráfico de una subred e identificar dónde debe asociarse la tabla de rutas.
 - Distinguir el emparejamiento directo del encadenamiento de servicios a través de un NVA.
 - Elegir diagnósticos de Network Watcher según si la pregunta trata sobre el filtrado de NSG, el siguiente salto seleccionado o la conectividad de extremo a extremo.
+:::
 
 ## Resumen
 

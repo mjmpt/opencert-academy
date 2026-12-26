@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: pt-br
 title: Criar listeners, pools, sondas e regras de roteamento do Application Gateway
-summary: Conecte listeners voltados aos clientes às configurações HTTP e a pools de
-  back-end íntegros por meio de regras básicas ou baseadas em caminhos, com planejamento
-  deliberado de dimensionamento e sondas.
+summary: Conecte listeners voltados aos clientes às configurações HTTP e a pools de back-end íntegros por meio de regras básicas ou baseadas em
+  caminhos, com planejamento deliberado de dimensionamento e sondas.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - application gateway accepts incoming traffic on one or more listeners
+  - request routing rule that's associated with the listener
+  - route requests to different backend pools based on the URL path
+  - health of the server is determined by a health probe
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - automatically stops sending traffic to any server
+  - default probe uses the port number
+  - Custom Probes to configure them your way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um portal regional de seguros está migrando o site de clientes e a API de sinistros para trás de um único Application Gateway. O hostname público deve servir o site, `/claims/*` deve direcionar para um pool de API separado, e instâncias não íntegras devem parar de receber novas solicitações. Uma análise de capacidade também pergunta se o dimensionamento deve usar um número fixo de instâncias definido manualmente ou se o gateway deve usar o dimensionamento automático conforme o volume de sinistros mudar.
+:::
 
 ## O que você precisa saber
 
@@ -55,10 +83,10 @@ O serviço de sinistros atende em HTTPS 443 e exige o nome de host original. A c
 O modelo de configuração é assim:
 
 ```text
-frontend:      public IP, TCP 443
-listener:      HTTPS, host api.fabrikam.example, certificate api-cert
-rule:          basic, listener api-listener
-backend pool:  pool-claims, claims service instances
+frontend:      IP público, TCP 443
+listener:      HTTPS, host api.fabrikam.example, certificado api-cert
+regra:         basic, listener api-listener
+pool de backend: pool-claims, instâncias do serviço claims
 backend:       HTTPS 443, host api.fabrikam.example
 probe:         HTTPS /ready, host api.fabrikam.example
 ```
@@ -69,22 +97,26 @@ A camada web tem uma demanda previsível nos dias úteis, enquanto o tráfego de
 
 Para a implantação, a equipe adiciona um novo listener e uma nova regra em paralelo à rota existente. Depois que o novo hostname passa nas verificações de certificado e integridade, o DNS é alterado durante a janela aprovada. A reversão retorna o DNS ao endpoint existente e remove a nova regra somente após a análise das conexões e dos logs. A equipe evita alterar configurações de back-end compartilhadas pelas regras antigas e novas durante a transição, pois isso poderia alterar os dois caminhos.
 
-## Armadilhas comuns
+:::predict Um novo listener `api.fabrikam.example` tem certificado válido e aceita HTTPS externo, mas o backend de claims aparece como não saudável enquanto sua VM está ligada. Que configurações o engenheiro deve comparar antes de ampliar o gateway?
+Compare o protocolo, a porta, o nome do host, o caminho e a resposta esperada nas configurações de backend e no probe personalizado. Depois confirme a resolução de nomes e o acesso de rede a partir da sub-rede do Application Gateway. O backend escuta em HTTPS 443 e exige o nome de host da API, então um probe com host padrão ou caminho raiz não relacionado pode falhar mesmo com o processo em execução. Confira o certificado do backend e a resposta do serviço em `/ready`, além das regras da sub-rede que permitem tráfego do probe. Ampliar a capacidade do gateway não corrige host, certificado ou teste de prontidão incompatível. Depois de corrigir a incompatibilidade específica, verifique a saúde do backend e uma solicitação real pelo listener antes de ajustar os limites de capacidade.
+:::
 
+:::warning Armadilhas comuns
 - Usar o Load Balancer quando o requisito depende do host HTTP ou do caminho da URL.
 - Criar um listener sem verificar se o DNS e o hostname do certificado correspondem.
 - Presumir que um membro do pool de back-end está íntegro porque a VM está em execução.
 - Verificar a página raiz quando o back-end exige um cabeçalho de host ou um caminho de prontidão.
 - Permitir que um padrão de caminho abrangente sobreponha uma rota de aplicativo mais específica.
 - Habilitar o dimensionamento automático sem espaço suficiente para endereços na sub-rede ou capacidade de back-end.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Rastrear a relação entre front-end, listener, regra de roteamento, configurações de back-end, pool e sonda.
 - Escolher entre listeners básicos e multisite e entre roteamento básico e baseado em caminhos.
 - Diagnosticar back-ends não íntegros verificando protocolo, host, porta e caminho da sonda, além do acesso à rede.
 - Comparar a quantidade manual de instâncias com o dimensionamento automático, considerando os limites de capacidade e da sub-rede.
 - Distinguir as responsabilidades regionais do Application Gateway da seleção global de tráfego.
+:::
 
 ## Resumo
 

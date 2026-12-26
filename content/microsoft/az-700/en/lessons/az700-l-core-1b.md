@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A healthcare provider is standardizing subnet plans for a new Azure region. Its platform team wants to place a delegated application service, Private Endpoints, Azure Firewall, and an Application Gateway into one large subnet to simplify address management. The security architect rejects the proposal because service ownership and policy requirements differ, and asks for a revised plan that also supports stable outbound allowlists.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,27 @@ The command creates the prefix, not the individual VM public IP resources. The o
 
 For BYOIP, the team does not substitute its existing address range directly into a VNet's private address space. It confirms the public prefix ownership and follows the Custom IP Prefix onboarding process. The team waits for validation and provisioning to complete before advertising the range from Azure. Only then does it deploy compatible public IP resources and schedule external DNS and firewall changes. That avoids a period where an address is withdrawn from one provider but not yet reachable from the other.
 
-## Common pitfalls
+:::predict The regional VNet has an approved `/20`; three VMs need stable partner-allowlisted egress, and two more are planned. What should the owner verify before selecting the public IP prefix?
 
+Confirm that a `/29` Public IP Prefix provides eight addresses, verify regional quota and support for prefix-derived addresses on the selected resource type, then reserve the separate delegated and service subnets for their documented purposes. Record which team owns subnet policy changes and associate only the approved outbound resources.
+:::
+
+:::warning Common pitfalls
 - Treating delegation, service endpoints, and Private Endpoints as synonyms. Map each requirement to the relevant network mechanism.
 - Placing unrelated resources in a subnet reserved for a named Azure service. Confirm the service's dedicated-subnet rule before deployment.
 - Assuming all services permit subnet sharing. Verify the exact service requirements and the intended policy boundary.
 - Sizing a Public IP Prefix for only today's addresses. Prefix size is fixed, and the full size counts toward quota.
 - Assuming a Public IP Prefix creates individual public IP resources. Create and associate the individual addresses separately.
 - Treating BYOIP as an immediate address move. Complete ownership validation and Azure provisioning before changing external advertisements.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match a service's subnet, delegation, and dedicated or shared requirements to the scenario.
 - Distinguish a subnet delegation from a service endpoint and a Private Endpoint.
 - Recognize when a contiguous, known public range is useful and account for quota at prefix size.
 - Select Azure-owned Public IP Prefix versus Custom IP Prefix based on who owns the public range.
 - Identify the need to associate individual public IP resources with supported resources after prefix creation.
+:::
 
 ## Summary
 

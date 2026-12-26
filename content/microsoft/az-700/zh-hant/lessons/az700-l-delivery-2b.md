@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: zh-hant
 title: 設定 Application Gateway TLS 與改寫行為
 summary: 選擇 TLS 終止的位置，在需要時保留安全的後端加密，並在要求處理流程的正確階段套用改寫規則。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings
+  title: Azure Application Gateway HTTP settings configuration (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - for layer 7 proxy configurations that support HTTP and HTTPS protocols
+  - for layer 4 proxy (preview) configurations that support TLS
+  - host name application gateway allows for the connection
+  - pick host name from backend address
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - add, remove, or update HTTP request and response headers
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+  - application gateway evaluates the contents of the http(s) requests and responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某醫療照護入口網站已將其公開 TLS 端點移至 Application Gateway。合規性審查發現，從閘道到病患記錄服務的流量仍使用 HTTP，而一個舊版應用程式也需要新增回應標頭，並將舊 URL 路徑對應至新路由。網路工程師必須修正傳輸安全性，同時將改寫範圍限制得夠精確，以免變更不相關的要求。
+:::
 
 ## 需要了解的事項
 
@@ -52,22 +81,26 @@ HTTP 設定也會定義後端連接埠、要求逾時、黏性工作階段、連
 
 驗證矩陣包含外部 TLS 交握、憑證主機名稱和到期日檢查、後端探查狀態、一個符合條件的改寫、一個不符合條件的要求，以及顯示最終後端路徑的應用程式存取記錄。推出期間，某個 canary 主機名稱會使用新的規則集。如果改寫將有效流量送至不存在的路由，請移除改寫關聯或還原先前的規則集，同時保留接聽程式和後端集區。如此可將復原範圍限制在已變更的行為。
 
-## 常見陷阱
+:::predict `records.fabrikam.example` 接聽程式已完成用戶端 TLS，但閘道到後端的連線改成連接埠 8443 上的 HTTPS 後，記錄服務請求失敗。後端憑證名稱是 `records.internal.fabrikam.example`。哪些檢查可以區分 TLS 身分問題與 URL 重寫問題？
+先檢查後端 TLS 證據：確認後端設定使用 8443 上的 HTTPS、設定的後端主機行為符合憑證與服務要求，且探查使用必要的主機和就緒路徑。確認閘道子網路可以連到該連接埠。接著檢查應用程式記錄中的後端路徑，並比較舊式請求與不符合條件的請求。重寫只會影響符合其條件的請求，而回應標頭動作無法修復後端回應尚未存在時就失敗的交握。若規則只修改路徑，請保留查詢字串。此順序可判斷失敗發生在後端連線建立時，還是請求到達應用程式後。
+:::
 
+:::warning 常見陷阱
 - 誤以為 HTTPS 接聽程式會自動加密閘道至後端這一段流量。
 - 設定後端 HTTPS 時，未讓主機名稱、憑證、連接埠和探查需求相符。
 - 需求是讓用戶端前往新位址時，卻使用 URL 改寫。
 - 試圖變更回應標頭，以處理後端回應尚不存在前就發生的失敗。
 - 改寫過於寬泛的路徑模式，導致健康狀態探查或靜態資產也被涵蓋。
 - URL 改寫期間忘記保留或刻意轉換查詢參數。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 將接聽程式 TLS 和後端 TLS 視為獨立的設定決策。
 - 讓後端主機名稱和連接埠行為符合後端憑證與應用程式需求。
 - 區分內部 URL 改寫和用戶端可見的重新導向。
 - 辨識要求和回應標頭改寫的使用情境與條件。
 - 同時使用符合與不符合條件的流量驗證改寫。
+:::
 
 ## 摘要
 

@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A media company operates two regional web platforms and wants a controlled migration from its datacenter to Azure. Separately, its security team must inspect traffic to a public application through a vendor firewall appliance without changing application routes. These requests sound like load balancing, but they need two different mechanisms: DNS response selection and transparent network appliance chaining.
+:::
 
 ## What you need to know
 
@@ -66,22 +66,71 @@ The security platform team deploys an NVA scale set and a Gateway Load Balancer.
 
 The operational handoff identifies who owns each health signal. The application owner maintains the readiness endpoint. The network team controls DNS profile configuration and endpoint monitoring. The security team manages appliance capacity, signature updates, and fail-open or fail-closed policy decisions in the vendor product. These boundaries prevent a DNS health check from being mistaken for proof that an inline firewall is healthy.
 
-## Common pitfalls
+:::predict A weighted Traffic Manager profile is set to send a small share of DNS answers to a new Azure endpoint, yet a test office keeps reaching the old datacenter. The endpoint is healthy. What should the operator verify before changing the weights?
+Check the DNS answers returned through several recursive resolvers and the TTL and cache state observed by the office clients. Traffic Manager returns endpoint information in DNS; it does not proxy each request or redistribute existing sessions. One resolver serving many clients can retain an earlier answer, so a healthy endpoint and configured weights do not guarantee that each request, or each office, sees the expected share immediately. Confirm that the profile method, endpoint status, and monitoring configuration are correct, then compare fresh DNS responses with actual client connections. For regional maintenance, account for cached answers and existing connections in the change window. Change weights only after the team understands whether the discrepancy is DNS caching, resolver location, or endpoint selection.
+:::
+```oca-lab
+{
+  "id": "az700-delivery1b-dns-routing-v1",
+  "type": "branch",
+  "title": "Check DNS traffic selection",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "A weighted Traffic Manager profile is healthy, but several office clients still reach the old endpoint. What should the operator compare first?",
+      "choices": [
+        {
+          "label": "Compare DNS answers and TTL behavior across the office resolvers.",
+          "verdict": "best",
+          "outcome": "The team can identify cached or uneven resolver answers.",
+          "explain": "Traffic Manager returns DNS answers, and resolver caching shapes observed distribution.",
+          "next": "failover"
+        },
+        {
+          "label": "Change the backend Load Balancer rule to force each request to Azure.",
+          "verdict": "avoid",
+          "outcome": "A packet-path setting is changed without addressing DNS selection.",
+          "explain": "Traffic Manager does not proxy the subsequent connection."
+        }
+      ]
+    },
+    "failover": {
+      "prompt": "The primary endpoint is now reported degraded. What should the change owner tell users about failover timing?",
+      "choices": [
+        {
+          "label": "New DNS answers can prefer the healthy alternative, while cached answers and existing sessions may persist.",
+          "verdict": "best",
+          "outcome": "The maintenance plan accounts for resolver caches and active connections.",
+          "explain": "DNS selection affects later resolution and connections, not an established session."
+        },
+        {
+          "label": "Every active TCP session moves immediately to the backup.",
+          "verdict": "avoid",
+          "outcome": "The plan promises packet migration that DNS does not perform.",
+          "explain": "Traffic Manager is not in the packet path."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - Treating Traffic Manager as a reverse proxy. It returns DNS answers; clients connect to endpoints directly.
 - Expecting weighted routing to control every request. DNS caching and persistent sessions affect observed shares.
 - Using HTTPS monitoring as certificate validation. Microsoft documents that the probe checks certificate presence, not validity.
 - Assuming DNS failover moves active connections. It affects endpoint selection for later DNS queries and connections.
 - Selecting Gateway Load Balancer for generic regional distribution instead of transparent NVA insertion.
 - Routing one direction around a stateful appliance. Validate symmetric flow handling and appliance health before production chaining.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish DNS based endpoint selection from packet proxying and Layer 4 distribution.
 - Match priority, weighted, performance, geographic, multivalue, and subnet routing to requirements.
 - Account for endpoint monitoring and DNS caching when describing failover.
 - Identify Gateway Load Balancer as a transparent insertion service for third-party NVAs.
 - Recognize the appliance symmetry and VXLAN tunnel considerations in a Gateway Load Balancer design.
+:::
 
 ## Summary
 

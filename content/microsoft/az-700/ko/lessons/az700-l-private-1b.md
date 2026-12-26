@@ -1,14 +1,48 @@
 ---
 id: az700-l-private-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: ko
 title: 사설 엔드포인트를 DNS 및 하이브리드 네트워크와 통합하기
 summary: 서비스 호스트 이름을 유지하면서 사설 DNS, 리졸버 전달, 경로 및 사설 엔드포인트에 대한 온프레미스 액세스를 계획합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+  title: Azure Private Endpoint DNS configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - correctly configure your DNS settings to resolve the private endpoint IP address
+  - A private DNS zone can be linked to your virtual network
+  - DNS resolution and access control are independent
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조업체는 프로덕션 VNet의 Azure Storage 계정에 사설 엔드포인트를 구성했습니다. 온프레미스 빌드 시스템은 ExpressRoute 사설 피어링을 통해 Azure에 연결하지만, 빌드 네트워크에서는 여전히 스토리지 호스트 이름이 공용 주소로 확인됩니다. 보안 팀이 공용 액세스를 차단해 VNet 연결은 정상이어도 빌드가 실패합니다. 애플리케이션 연결 문자열을 변경하지 않고 DNS 확인을 수정한 뒤 온프레미스 경로 전체를 검증해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -62,33 +96,37 @@ DNS 팀은 연결 가능한 리졸버 서브넷에 Azure DNS Private Resolver �
 
 ```text
 nslookup stbuild01.blob.core.windows.net
-# Confirm the final answer is the private endpoint address.
+# 최종 응답이 프라이빗 엔드포인트 주소인지 확인한다.
 
 tracert 10.50.8.12
-# Confirm the path enters the expected Azure private route.
+# 경로가 예상 Azure 프라이빗 경로로 진입하는지 확인한다.
 
 curl -I https://stbuild01.blob.core.windows.net/
-# Confirm the service responds through the hostname and policy.
+# 호스트 이름과 정책을 통해 서비스가 응답하는지 확인한다.
 ```
 
 명령은 진단 예시입니다. DNS와 전송이 정상이어도 인증되지 않은 요청에 대해 Storage API가 권한 부여 응답을 반환할 수 있습니다. 이 응답은 시간 초과 또는 이름 확인 오류와 다릅니다. 변경 티켓에 리졸버, 반환된 주소, TCP 결과, 엔드포인트 승인 및 애플리케이션 ID 결과를 기록하세요. DNS는 올바르지만 경로가 실패하면 네트워크 경로 담당자에게 문의하세요. 전송은 작동하지만 서비스가 액세스를 거부하면 서비스 방화벽, 엔드포인트 연결 상태 및 ID 권한을 확인하세요.
 
-## 흔히 발생하는 문제
+:::predict 하이브리드 클라이언트는 비공개 엔드포인트 서브넷으로 라우팅할 수 있지만 `nslookup` 결과는 온프레미스 리졸버에서 스토리지 서비스의 공용 주소를 반환한다. 네트워크 팀은 무엇을 확인해야 하는가?
+온프레미스 클라이언트에서 설정된 리졸버와 전달 규칙을 거쳐 Azure 비공개 DNS 데이터로 이어지는 경로를 추적한다. 비공개 영역 레코드와 리졸버 링크가 해당 클라이언트에 보이는지 확인한 뒤 연결된 VNet의 질의와 응답을 비교한다. 비공개 엔드포인트로 가는 경로만으로 서비스 호스트 이름이 비공개로 확인되지는 않는다. 지원되는 이름 확인 설계 대신 엔드포인트 IP를 하드코딩하지 않는다.
+:::
 
+:::warning 흔히 발생하는 문제
 - VNet 사설 DNS 영역이 온프레미스 DNS에 자동으로 표시된다고 가정합니다. 연결 가능한 리졸버와 조건부 전달을 구성하세요.
 - 애플리케이션에 사설 IP를 하드코딩합니다. TLS 및 서비스 라우팅을 위해 서비스 호스트 이름을 유지하세요.
 - 공용 CNAME을 트래픽이 공용 서비스 경로를 사용한다는 증거로 취급합니다. 전체 확인 체인을 따라가 최종 응답을 확인하세요.
 - DNS 확인 성공을 권한 부여로 취급합니다. 엔드포인트 승인, 서비스 네트워크 정책 및 ID를 각각 확인하세요.
 - Azure VM에서만 테스트합니다. 실제 온프레미스 클라이언트 네트워크에서 DNS와 경로 테스트를 반복하세요.
 - 다른 레코드와 클라이언트를 고려하지 않고 활성 공용 DNS 영역을 사설 영역으로 대체합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 엔드포인트 이름 확인을 위한 사설 DNS 영역 연결 및 영역 그룹을 계획합니다.
 - 지원되는 리졸버와 조건부 전달을 통해 온프레미스 DNS를 Azure 사설 영역에 연결합니다.
 - VPN 또는 ExpressRoute를 거쳐 하이브리드 클라이언트에서 사설 엔드포인트 주소까지의 경로를 추적합니다.
 - DNS 실패, 경로 실패, 엔드포인트 승인, 서비스 방화벽 및 ID 거부를 구분합니다.
 - TLS와 애플리케이션 연결 동작이 유효하게 유지되도록 서비스 FQDN을 보존합니다.
+:::
 
 ## 요약
 

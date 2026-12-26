@@ -1,17 +1,44 @@
 ---
 id: az700-l-delivery-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: fr
-title: Construire des écouteurs, des pools, des sondes et des règles de routage Application
-  Gateway
-summary: Relier les écouteurs destinés aux clients aux paramètres HTTP et aux pools
-  de backends sains à l’aide de règles de base ou fondées sur le chemin, avec une
-  conception réfléchie de la mise à l’échelle et des sondes.
+title: Construire des écouteurs, des pools, des sondes et des règles de routage Application Gateway
+summary: Relier les écouteurs destinés aux clients aux paramètres HTTP et aux pools de backends sains à l’aide de règles de base ou fondées sur
+  le chemin, avec une conception réfléchie de la mise à l’échelle et des sondes.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - application gateway accepts incoming traffic on one or more listeners
+  - request routing rule that's associated with the listener
+  - route requests to different backend pools based on the URL path
+  - health of the server is determined by a health probe
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - automatically stops sending traffic to any server
+  - default probe uses the port number
+  - Custom Probes to configure them your way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un portail régional d’assurance déplace son site client et son API de sinistres derrière une seule instance Application Gateway. Le nom d’hôte public doit servir le site, `/claims/*` doit atteindre un pool d’API distinct, et les instances non saines ne doivent plus recevoir de nouvelles requêtes. Une analyse de capacité pose également la question du choix entre dimensionner manuellement un nombre fixe d’instances ou laisser la passerelle effectuer une mise à l’échelle automatique selon l’évolution du volume de sinistres.
+:::
 
 ## Ce que vous devez savoir
 
@@ -56,12 +83,12 @@ Le service des sinistres écoute sur HTTPS 443 et exige le nom d’hôte d’ori
 Le modèle de configuration ressemble à ceci :
 
 ```text
-frontend:      public IP, TCP 443
-listener:      HTTPS, host api.fabrikam.example, certificate api-cert
-rule:          basic, listener api-listener
-backend pool:  pool-claims, claims service instances
-backend:       HTTPS 443, host api.fabrikam.example
-probe:         HTTPS /ready, host api.fabrikam.example
+frontal :      IP publique, TCP 443
+écouteur :      HTTPS, hôte api.fabrikam.example, certificat api-cert
+règle :          basic, écouteur api-listener
+pool backend :  pool-claims, instances du service des demandes
+backend :       HTTPS 443, hôte api.fabrikam.example
+sonde :         HTTPS /ready, hôte api.fabrikam.example
 ```
 
 Il s’agit d’un schéma de révision, pas d’une transcription CLI déployable. Avant de modifier la passerelle en production, l’ingénieur confirme le nom d’hôte de l’écouteur, le port frontend, l’association du certificat, le protocole backend, l’hôte de la sonde et les membres du pool dans le portail ou le modèle de déploiement. Il effectue des tests depuis un client externe et consulte l’état d’intégrité des backends dans la vue de surveillance de la passerelle. Un échec de négociation TLS oriente vers la configuration du certificat ou du protocole de l’écouteur. Un écouteur sain avec tous les backends non sains oriente vers le chemin ou l’hôte de la sonde, le port, le certificat, la résolution de noms ou l’accès réseau.
@@ -70,22 +97,26 @@ La demande du niveau web est prévisible en semaine, tandis que le trafic des si
 
 Pour le déploiement, l’équipe ajoute un nouvel écouteur et une nouvelle règle en parallèle de l’itinéraire existant. Une fois que le nouveau nom d’hôte a passé les vérifications du certificat et de l’intégrité, le DNS est modifié pendant la fenêtre approuvée. Le retour arrière rétablit le DNS vers le point de terminaison existant et ne supprime la nouvelle règle qu’après examen des connexions et des journaux. L’équipe évite de modifier les paramètres de backend partagés par les anciennes et les nouvelles règles pendant la bascule, car cela pourrait changer les deux chemins.
 
-## Pièges courants
+:::predict Un nouvel écouteur `api.fabrikam.example` possède un certificat valide et accepte le HTTPS externe, mais le backend des demandes est déclaré défectueux alors que sa VM fonctionne. Quels paramètres faut-il comparer avant d’augmenter la capacité de la passerelle ?
+Comparez le paramètre backend et la sonde personnalisée pour le protocole, le port, le nom d’hôte, le chemin et la réponse attendue ; confirmez ensuite la résolution de noms et l’accès réseau depuis le sous-réseau Application Gateway. Le backend écoute sur HTTPS 443 et exige le nom d’hôte de l’API ; une sonde utilisant un nom par défaut ou un chemin racine sans rapport peut donc échouer même si le processus fonctionne. Vérifiez le certificat backend, la réponse du service à `/ready` et les règles du sous-réseau autorisant le trafic de sonde. Augmenter la capacité ne corrige pas un nom d’hôte, un certificat ou un contrôle de disponibilité incohérent. Après correction précise, vérifiez l’état sain du backend et une vraie requête via l’écouteur avant d’ajuster les limites de capacité.
+:::
 
+:::warning Pièges courants
 - Utiliser Load Balancer lorsque l’exigence dépend de l’hôte HTTP ou du chemin de l’URL.
 - Créer un écouteur sans vérifier que le DNS et le nom d’hôte du certificat correspondent.
 - Supposer qu’un membre du pool de backends est sain parce que sa machine virtuelle est en cours d’exécution.
 - Sonder la page racine lorsque le backend exige un en-tête d’hôte ou un chemin d’état de préparation.
 - Laisser un modèle de chemin général masquer une route d’application plus précise.
 - Activer la mise à l’échelle automatique sans espace d’adressage suffisant dans le sous-réseau ni capacité backend suffisante.
+:::
 
-## Points clés de l’examen
-
+:::exam-lens Points clés de l’examen
 - Retracer la relation entre le frontend, l’écouteur, la règle de routage, les paramètres de backend, le pool et la sonde.
 - Choisir entre écouteurs de base et multisite, ainsi qu’entre routage de base et routage fondé sur le chemin.
 - Diagnostiquer les backends non sains en vérifiant le protocole, l’hôte, le port et le chemin de la sonde, ainsi que l’accès réseau.
 - Comparer le nombre manuel d’instances à la mise à l’échelle automatique en tenant compte des contraintes de capacité et de sous-réseau.
 - Distinguer les responsabilités régionales d’Application Gateway de la sélection globale du trafic.
+:::
 
 ## Résumé
 

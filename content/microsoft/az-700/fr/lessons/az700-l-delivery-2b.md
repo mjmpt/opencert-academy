@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: fr
 title: Configurer TLS et le comportement de réécriture d’Application Gateway
-summary: Choisissez où le TLS prend fin, préservez le chiffrement sécurisé du backend
-  lorsque nécessaire et appliquez les règles de réécriture au bon moment du traitement
-  des requêtes.
+summary: Choisissez où le TLS prend fin, préservez le chiffrement sécurisé du backend lorsque nécessaire et appliquez les règles de réécriture
+  au bon moment du traitement des requêtes.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings
+  title: Azure Application Gateway HTTP settings configuration (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - for layer 7 proxy configurations that support HTTP and HTTPS protocols
+  - for layer 4 proxy (preview) configurations that support TLS
+  - host name application gateway allows for the connection
+  - pick host name from backend address
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - add, remove, or update HTTP request and response headers
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+  - application gateway evaluates the contents of the http(s) requests and responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un portail de santé a transféré son point de terminaison TLS public vers Application Gateway. Un contrôle de conformité révèle que le trafic entre la passerelle et le service de dossiers médicaux utilise encore HTTP. Une application héritée doit également ajouter un en-tête de réponse et faire correspondre un ancien chemin d’URL à une nouvelle route. L’ingénieur réseau doit corriger la sécurité du transport tout en limitant les réécritures afin d’éviter de modifier des requêtes sans rapport.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -54,22 +82,26 @@ Un en-tête de réponse supplémentaire est ajouté pour prendre en charge un sy
 
 La matrice de validation comprend une négociation TLS externe, l’inspection du nom d’hôte et de la date d’expiration du certificat, l’état de la sonde du backend, une réécriture correspondante, une requête non correspondante et le chemin final du backend dans le journal d’accès de l’application. Pendant le déploiement, un nom d’hôte canari utilise le nouvel ensemble de règles. Si une réécriture envoie du trafic valide vers une route inexistante, retirez l’association de la réécriture ou rétablissez l’ensemble précédent tout en conservant l’écouteur et le pool de backends. Le retour arrière se limite ainsi au comportement modifié.
 
-## Pièges fréquents
+:::predict L’écouteur `records.fabrikam.example` termine le TLS client, mais les requêtes vers le service des dossiers échouent depuis que la connexion passerelle-backend est passée au HTTPS sur le port 8443. Le certificat backend porte le nom `records.internal.fabrikam.example`. Quelles vérifications permettent de distinguer un problème d’identité TLS d’un problème de réécriture ?
+Examinez d’abord les éléments TLS backend : vérifiez que le paramètre backend utilise HTTPS sur 8443, que le comportement du nom d’hôte configuré correspond au certificat et aux attentes du service et que la sonde utilise le nom d’hôte et le chemin de disponibilité requis. Confirmez que le sous-réseau de la passerelle peut joindre ce port. Examinez ensuite le journal applicatif pour le chemin backend et comparez une requête héritée avec une requête qui ne correspond pas à la condition. Une réécriture ne touche que les requêtes qui satisfont sa condition, et une action sur l’en-tête de réponse ne peut corriger une négociation échouée avant toute réponse backend. Préservez la chaîne de requête si la règle ne change que le chemin. Cette séquence établit si l’échec survient lors de la connexion backend ou après l’arrivée de la requête à l’application.
+:::
 
+:::warning Pièges fréquents
 - Supposer qu’un écouteur HTTPS chiffre automatiquement le segment entre la passerelle et le backend.
 - Configurer le HTTPS du backend sans faire correspondre le nom d’hôte, le certificat, le port et les exigences de la sonde.
 - Utiliser une réécriture d’URL alors que l’exigence est de faire naviguer le client vers une nouvelle adresse.
 - Modifier un en-tête de réponse pour corriger une défaillance qui survient avant qu’une réponse du backend existe.
 - Réécrire un modèle de chemin trop général qui englobe également les contrôles d’intégrité ou les ressources statiques.
 - Oublier de conserver ou de transformer intentionnellement les paramètres de requête lors d’une réécriture d’URL.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Traitez le TLS de l’écouteur et celui du backend comme des décisions de configuration indépendantes.
 - Faites correspondre le comportement du nom d’hôte et du port du backend au certificat et à l’application du backend.
 - Distinguez une réécriture d’URL interne d’une redirection visible par le client.
 - Identifiez les cas d’utilisation et les conditions des réécritures d’en-têtes de requête et de réponse.
 - Validez les réécritures avec du trafic correspondant et non correspondant.
+:::
 
 ## Résumé
 

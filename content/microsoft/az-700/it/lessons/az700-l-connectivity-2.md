@@ -1,15 +1,42 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: it
 title: Pianificare l’accesso VPN da punto a sito
-summary: Scegliere opzioni compatibili per tunnel e autenticazione punto a sito, quindi
-  convalidare pool di indirizzi, profili client, route e DNS.
+summary: Scegliere opzioni compatibili per tunnel e autenticazione punto a sito, quindi convalidare pool di indirizzi, profili client, route e
+  DNS.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Una società di consulenza deve consentire ai tecnici di raggiungere subnet private di Azure da laptop gestiti mentre sono in viaggio. Il team di sicurezza richiede l’autenticazione individuale, una configurazione client controllata e una procedura chiara per il rinnovo dei certificati. Un pilot si connette correttamente da un laptop, ma non da un altro perché il client usa un sistema operativo diverso e un’opzione tunnel incompatibile. Devi scegliere una soluzione punto a sito e predisporre una distribuzione ripetibile dei client.
+:::
 
 ## Cosa devi sapere
 
@@ -59,13 +86,13 @@ Il flusso di lavoro nel portale è: aprire il gateway di rete virtuale, selezion
 Una checklist del pilot distingue la connessione dall’accesso ai servizi:
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. Installare il client VPN approvato e il profilo corrente.
+2. Eseguire l’autenticazione con l’identità assegnata o il certificato rilasciato.
+3. Confermare che il client riceva un indirizzo da 172.30.240.0/24.
+4. Confermare che la route privata Azure prevista utilizzi l’interfaccia VPN.
+5. Risolvere il nome del servizio interno usando il resolver previsto.
+6. Connettersi alla porta applicativa approvata.
+7. Disconnettersi e confermare la rimozione della route client.
 ```
 
 Se l’autenticazione utente riesce ma il nome dell’applicazione non viene risolto, controlla le impostazioni del server DNS e la route verso il resolver. Se il DNS risolve il nome ma la connessione scade, verifica NSG, regole del firewall, route effettive e listener dell’applicazione. Se un dispositivo non riesce a stabilire un tunnel, confronta la versione del sistema operativo e del client, il tunnel selezionato, la validità del certificato e la data di generazione del profilo con quelle del dispositivo funzionante.
@@ -74,22 +101,26 @@ Per l’autenticazione tramite certificato, emetti un certificato client individ
 
 Quando il team aggiorna un prefisso di indirizzi, crea una nuova versione del profilo, la testa sui dispositivi pilota e poi la distribuisce alla flotta. Comunica la data di dismissione del profilo precedente e rimuove dalla distribuzione i pacchetti obsoleti. La procedura operativa include un percorso di rollback e un contatto di supporto, ma non pubblica credenziali condivise o chiavi private.
 
-## Errori comuni
+:::predict Un portatile gestito si connette con P2S, mentre un secondo sistema operativo non funziona con un'opzione tunnel incompatibile; che cosa va standardizzato nel rollout?
+Scegliere un tipo di tunnel supportato da ogni piattaforma client e associarlo al metodo di autenticazione richiesto. Pubblicare un profilo testato con il pool di indirizzi approvato, le route, il DNS e le istruzioni di rinnovo, quindi convalidarlo su ogni sistema operativo durante il pilot.
+:::
 
+:::warning Errori comuni
 - **Scegliere un tunnel basandosi solo sulle preferenze.** Conferma il supporto per lo SKU del gateway, l’opzione di autenticazione e tutti i sistemi operativi client.
 - **Sovrapporre il pool client ad altri intervalli.** Verificalo rispetto agli intervalli di Azure, del datacenter, delle filiali e degli altri accessi remoti.
 - **Considerare l’accesso riuscito come autorizzazione di rete.** Testa separatamente route, DNS, NSG, firewall e autorizzazioni dell’applicazione.
 - **Distribuire profili obsoleti.** Assegna una versione alla configurazione generata e riemettila quando cambiano le impostazioni del gateway o i requisiti delle route.
 - **Usare certificati senza controlli del ciclo di vita.** Definisci emissione, protezione, scadenza, rinnovo e revoca prima della distribuzione estesa.
 - **Presumere che l’autenticazione Entra funzioni con qualsiasi protocollo client.** Convalida il tunnel e il flusso di lavoro client supportati nelle documentazioni Microsoft aggiornate.
+:::
 
-## Focus sull’esame
-
+:::exam-lens Focus sull’esame
 - Scegliere un tipo di tunnel P2S in base alla piattaforma client e ai requisiti delle funzionalità.
 - Confrontare l’autenticazione tramite certificato, Microsoft Entra ID e RADIUS e le rispettive dipendenze.
 - Riconoscere la compatibilità dello SKU del gateway e del sistema operativo come vincoli di progettazione.
 - Comprendere il pool di indirizzi client, le route, il DNS e il profilo di configurazione generato.
 - Diagnosticare separatamente i problemi lato client e quelli di autenticazione, gateway e percorso applicativo.
+:::
 
 ## Riepilogo
 

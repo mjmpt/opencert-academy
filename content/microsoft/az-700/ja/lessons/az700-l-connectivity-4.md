@@ -1,14 +1,49 @@
 ---
 id: az700-l-connectivity-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: ja
 title: Virtual WAN のアーキテクチャ、SKU、ハブ サービス
 summary: ブランチとクラウドの接続要件に合う Virtual WAN アーキテクチャを選び、大規模環境向けにハブ ゲートウェイをデプロイする方法を説明します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: What is Azure Virtual WAN?
+  checked: '2026-12-12'
+  expect:
+  - Azure Virtual WAN is a networking service that brings many networking
+  - Connectivity automation from Virtual WAN Partner devices
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal
+  title: Create a site-to-site connection using Virtual WAN
+  checked: '2026-12-12'
+  expect:
+  - use Virtual WAN to connect to your resources
+  - Create a virtual WAN Configure virtual hub Basic settings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub?view=azure-cli-latest
+  title: Azure CLI virtual hub reference
+  checked: '2026-12-12'
+  expect:
+  - az network vhub list List virtual hubs. Extension GA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある小売業者は、140 店舗、リモート ワーカー、および複数の Azure リージョンにまたがるワークロードを運用しています。各店舗にはマネージド SD-WAN アプライアンスがあり、セキュリティ チームは一部のトラフィックを一元的に検査したいと考えています。現在の設計では、個別に構成した VPN ゲートウェイと、多数の手動管理ルートを使用しています。プラットフォーム チームは Virtual WAN を評価しており、サービス要件に合う SKU、ハブ構成、ゲートウェイの規模を決める必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -55,11 +90,11 @@ Virtual WAN のトポロジは、単一のハブまたは複数のリージョ�
 
 ```text
 WAN SKU: Standard
-Hub region: North Europe, hub prefix: 10.250.0.0/23
-Branch connectivity: partner SD-WAN to site-to-site VPN gateway
-Azure connectivity: spoke VNets connected to regional hub
-Inspection: selected internet and east-west prefixes through NVA
-Validation: branch route, VNet effective route, return path, failover
+ハブ リージョン: North Europe、ハブのプレフィックス: 10.250.0.0/23
+ブランチ接続: パートナーの SD-WAN からサイト間 VPN ゲートウェイへ
+Azure 接続: スポーク VNet をリージョン ハブに接続
+検査: 選択したインターネットおよび東西方向のプレフィックスを NVA 経由にする
+検証: ブランチ ルート、VNet の有効なルート、戻り経路、フェールオーバー
 ```
 
 これらのアドレスとサービスの選択は例であり、デプロイ コマンドではありません。リソースを作成する前に、リージョンでの利用可否、ハブのプレフィックス容量、ゲートウェイのスケール オプション、アクセス許可、クォータ、プロバイダーの準備状況を確認します。まずブランチを 1 つとテスト用スポークを 1 つ構築し、両方向のトラフィックを検証してから、管理されたグループごとに拡張します。監視対象には、トンネルの状態、ルートの変更、ゲートウェイのメトリック、アプリケーション レベルの到達性を含めます。
@@ -74,22 +109,75 @@ az network vhub list --resource-group rg-network --output table
 
 このインベントリ コマンドは読み取り専用です。各ハブのリージョンとアドレス プレフィックスを、容量ワークシートおよび IPAM レコードと照合してください。
 
-## よくある落とし穴
+### 事例解説: 店舗の要件をハブのテスト項目にする
 
+小売業者の店舗数が140というだけでは、容量を判断できません。同時接続数、想定帯域幅、通信方向、リージョンごとのワークロード配置、集中検査が必要な通信を確認します。店舗からAzureへの中継要件とリモート利用者のアクセス要件を分けます。これらには異なるゲートウェイサービスやポリシーが必要な場合があります。店舗のプレフィックスを受け取るハブルートテーブルと、そこで学習可能なワークロードのプレフィックスを定義し、別セグメントへの中継を許可しない通信の境界を明確にします。各リージョンのワークロードを意図するハブに割り当て、リージョンやプロバイダー経路が利用できない場合のルート動作を特定します。基盤チームは代表的な店舗と管理対象のワークロードを使ったパイロットを用意し、有効なルートを調べ、設計を拡大する前にスループットとフェールオーバーの観測結果を記録します。承認済みのテスト通信で検査経路を検証し、対象外の通信が文書化されたルートを通ることを確認します。ゲートウェイの規模とSKUは、店舗数から推測した一対一の対応ではなく、測定値とサービス機能に基づいて決めます。これにより、調達部門は根拠のある判断ができ、運用チームは再利用可能な移行チェックリストを得られます。
+
+:::predict この小売業者には140のSD-WAN店舗、複数リージョンのワークロード、選択した通信を集中検査する要件があります。手動で管理するVPNルートが増え、管理が難しくなっています。チームはどのVirtual WAN設計を検証すべきですか。
+適切なVPN/SD-WAN接続を備えたStandard Virtual WANとリージョン別ハブを評価し、選択した通信に対するルートテーブルとセキュリティ検査経路を定義します。要件に基づいてゲートウェイの規模を決め、手動構成のゲートウェイを移行する前に、店舗からワークロードへの到達性と検査動作をテストします。
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-4-vwan-hub-review",
+  "type": "branch",
+  "title": "分散した店舗向けにVirtual WAN ハブを計画する",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "この小売業者には140のSD-WAN店舗、複数のAzureリージョン、集中検査が必要な通信があります。最初に行う設計作業は何ですか。",
+      "choices": [
+        {
+          "label": "管理を簡単にするため、大規模なハブを一つ作り、すべてのルートを全体に伝播させます。",
+          "verdict": "avoid",
+          "outcome": "広範囲な伝播により、セキュリティ要件で隔離すべきセグメント間の通信が許可される可能性があります。",
+          "explain": "集中化には明示的なルーティング境界も必要です。すべての伝播が安全だと決めつけず、ルートテーブルと許可する経路を定義します。"
+        },
+        {
+          "label": "店舗とワークロードのプレフィックス、リージョンへの接続要件、同時通信量、検査が必要な通信を整理します。",
+          "verdict": "best",
+          "outcome": "ハブの計画は接続性、セグメント分離、測定可能な容量要件に基づいています。",
+          "explain": "店舗数だけではハブの規模やルートポリシーを決められません。SKUと容量を選ぶ前に経路と検査要件を洗い出します。",
+          "next": "pilot"
+        }
+      ]
+    },
+    "pilot": {
+      "prompt": "ハブの配置案ができました。全店舗の移行前に何を実証すべきですか。",
+      "choices": [
+        {
+          "label": "まず全店舗を移行し、誤ったルートや検査の漏れをサポートチケットから見つけます。",
+          "verdict": "avoid",
+          "outcome": "ルーティングや検査の誤りがあれば、設計の検証前に全体へ影響する可能性があります。",
+          "explain": "大規模な移行前に、基盤チームは代表的な環境で管理されたテストを行う必要があります。パイロットで到達性、セグメント分離、フェールオーバーを検証します。"
+        },
+        {
+          "label": "代表的な店舗経路をパイロットし、有効なルート、対象通信の検査、スループット、意図したリージョンへのフェールオーバーを検証します。",
+          "verdict": "best",
+          "outcome": "大規模な移行前に、運用チームはサービス経路と復旧動作を示す観測結果を得ています。",
+          "explain": "パイロットでは、設定が実際のルーティングとセキュリティ要件に合うかを検証します。定めたワークロードとフェールオーバー目標に照らして結果を記録します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - 最初のサイトが 1 つ接続できるという理由で Basic を選び、後で必要な Standard の機能があると判明すること。デプロイ前に、近い将来必要となるすべてのサービスを対応付けてください。
 - Virtual WAN がルーティング ポリシーを自動的に設定すると考えること。関連付け、伝達、ルート インテントを構成して検証してください。
 - ハブに VNet やオンプレミスのアドレス範囲を再利用すること。IPAM でハブ専用のプレフィックスを確保してください。
 - サイト数だけを基にゲートウェイの規模を決めること。スループット、トンネル数、同時接続数、フェールオーバー時の需要を含めてください。
 - すべてのリージョンまたは SKU で全 Virtual WAN 機能を利用できると考えること。最新のサポート マトリックスを確認してください。
 - リージョン障害の影響をテストせずに、大規模なハブを 1 つ構築すること。復旧経路を定義し、実際にテストしてください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 接続要件とルーティング要件に基づいて Basic または Standard を選択します。
 - ブランチ、リモート ユーザー、プライベート回線、VNet の要件をハブ サービスに対応付けます。
 - トポロジに適したリージョン ハブとゲートウェイ タイプを選択します。
 - サービス固有の容量要件を使ってゲートウェイの規模を評価します。
 - アドレス計画、ルート設計、リージョンの回復性に関する考慮事項を特定します。
+:::
 
 ## まとめ
 

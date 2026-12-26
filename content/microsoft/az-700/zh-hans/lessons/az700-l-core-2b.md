@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: zh-hans
 title: 为混合名称解析设计 Azure DNS Private Resolver
 summary: 使用入站和出站终结点、转发规则集和 VNet 链接，在混合网络中解析 Azure 和本地命名空间。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制造商通过 ExpressRoute 将 Azure 中心连接到两个数据中心。Azure 应用团队使用专用 DNS 区域，而数据中心托管制造和目录区域。管理员一直在每个区域维护 DNS 转发器虚拟机，一次服务器修补导致了间歇性的名称解析故障。网络团队希望使用托管 DNS 转发，并明确两个方向的路径。
+:::
 
 ## 需要了解的内容
 
@@ -80,22 +103,27 @@ az dns-resolver forwarding-ruleset create \
 
 在受控变更窗口期间，团队将已知正常查询的结果与一个故意不存在的名称的结果进行比较。预期的否定响应有助于区分转发故障和记录缺失。团队记录延迟、目标服务器和 VNet。在计划测试中关闭辅助数据中心 DNS 服务器时，团队确认解析器可以使用另一个可访问的目标，并且应用程序名称查询继续正常工作。
 
-## 常见问题
+:::predict 区域 DNS 转发器虚拟机导致间歇性解析故障，而 Azure 工作负载和两个数据中心都需要双向解析专用名称。网络团队应验证哪种托管式设计？
 
+验证在中心部署 Azure DNS Private Resolver，并使用不同的委派入站和出站子网；配置出站终结点和转发规则集，将 `corp.example` 转发到两个数据中心 DNS 服务器。将规则集关联到应用分支 VNet，并确认路由及 DNS 安全规则允许预期流量。仅建立对等互连不会将转发规则集应用到分支 VNet。
+:::
+
+:::warning 常见问题
 - 使用入站终结点进行 Azure 到本地的转发。Azure 客户端需要出站终结点和转发规则集。
 - 创建出站规则后，未将其规则集链接到客户端 VNet。对等关系不等于规则集关联。
 - 将企业后缀转发到 Azure 入站终结点，但权威记录仅存在于本地。应选择托管该区域的目标服务器。
 - 误以为入站终结点会创建或公开所有专用 DNS 记录。区域链接和记录仍须正确配置。
 - 忘记配置到 DNS 目标服务器的路由或防火墙规则。解析器配置不会提供网络连接。
 - 只从中心进行测试。应验证每个使用该规则集的 VNet 和客户端群体的名称解析。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据查询方向选择入站或出站终结点。
 - 跟踪终结点、转发规则集、规则、VNet 关联和 DNS 目标之间的关系。
 - 区分规则集关联、VNet 对等互连和专用区域链接。
 - 使用客户端、终结点、路由、规则集和目标服务器诊断名称解析故障与可达性故障。
 - 当需求要求双向解析时，设计 Azure 到本地和本地到 Azure 的查询路径。
+:::
 
 ## 总结
 

@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: ja
 title: 'Azure Load Balancer によるリージョン トラフィックの選択と構成  '
 summary: ワークロードに合わせて Load Balancer のスコープと SKU を選び、フロントエンド、バックエンド、プローブ、負荷分散、アウトバウンドの動作を意図的に構成します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+  - flows are distributed according to configured
+  - backend pool instances can be Azure virtual machines
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview
+  title: Health probes in Azure Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - detects the health status of your application instances
+  - sends a request to the instances to check
+  - health probes support multiple protocols
+  - the interval value determines how frequently the health probe checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるリージョンのチケット販売プラットフォームでは、Virtual Machine Scale Set 上で API を実行しています。インスタンスを置き換える間もサービスへの接続を維持する必要があり、運用チームは決済パートナーの許可リストに登録する安定したアウトバウンド アドレスも必要としています。ネットワーク エンジニアは、適切な負荷分散スコープを選択し、正常性、インバウンドの分散、アウトバウンドの変換をそれぞれ個別に決定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -75,22 +104,26 @@ az network lb rule create \
 
 ロールアウトは段階的に行います。まず、正常性エンドポイントをデプロイし、許可されたネットワークからの応答を確認します。次に、バックエンドを 1 つ追加して、プローブの状態を確認します。その後、規則を追加し、パブリック リスナーとパートナー向けエグレスの両方をテストします。最後に、プールをスケールし、正常性と接続の分散を監視します。ロールバック時は、既存のフロントエンドを変更する前に新しい規則を削除または無効化します。他のサービスがまだ使っている共有パブリック IP は削除しません。
 
-## よくある落とし穴
+:::predict チケット管理 API はフロントエンドの TCP 443 で顧客の通信を受け付け、バックエンドでは TCP 8443 をリッスンしています。新しいプローブを追加した後、すべてのプール メンバーが異常と表示されます。負荷分散ルールを変更する前に、原因を絞るにはどの設定を確認すべきですか。
+まず、プローブのプロトコル、バックエンド ポート、準備状態のパス、想定応答、および Load Balancer サブネットからのネットワーク セキュリティ ルールを確認します。プローブのポートやパスが誤っていると、フロントエンドからバックエンドへのポート対応が正しくても、すべてのインスタンスが利用不可と判定されることがあります。構成したパスでアプリケーションが文書化された正常応答を返すこと、およびバックエンド プールに意図したスケール セットが含まれることを確認します。続いてプローブの状態とルールとの関連付けを調べます。VM の電源状態からバックエンドの準備完了を推測せず、受信時の正常性判定に対処するために送信 SNAT を変更しないでください。メンバーが正常になったら、顧客向けリスナーとパートナー向けの送信通信を別々の経路としてテストします。受信の分散と送信元の変換では構成が異なるためです。
+:::
 
+:::warning よくある落とし穴
 - URL ルーティングに Load Balancer を選ぶこと。Load Balancer はトランスポート タプルを扱うため、ホストやパスに応じたルーティングには HTTP 対応サービスを使います。
 - プローブを完全なユーザー トランザクションとみなすこと。プローブはバックエンドの準備状態を示すものとし、外部依存先の障害によってすべてのインスタンスが除外されないようにします。
 - インバウンド規則がインスタンスにアウトバウンド接続も提供すると考えること。SNAT は別途構成して確認します。
 - 共有セッション状態の代わりに送信元 IP アフィニティを使うこと。NAT、プロキシ、またはキャリア ネットワークによって、多数のユーザーが 1 つのアドレスに集中することがあります。
 - その背後にリージョン Load Balancer と正常なリージョン容量がない状態で、クロスリージョン フロントエンドを選ぶこと。
 - 本番フロントエンド ポートをインバウンド NAT 規則で再利用すること。デプロイ前にプロトコルとポートの一意性を確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - レイヤー 4 の TCP または UDP 分散を、適切な Load Balancer スコープに対応付けます。
 - パブリックと内部のフロントエンド、およびリージョンとクロスリージョンの設計を区別します。
 - バックエンド プール、規則、フロントエンド、正常性プローブの役割を特定します。
 - 負荷分散、インバウンド NAT、アウトバウンド SNAT の要件を分けて考えます。
 - HTTP 対応ルーティングには、代わりに Application Gateway が必要になる状況を見分けます。
+:::
 
 ## まとめ
 

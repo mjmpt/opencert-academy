@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: de
 title: Azure-Netzwerkadressräume und Subnetzlayouts planen
-summary: Nicht überlappende Adressbereiche auswählen, Subnetze passend zu Azure-Reservierungen
-  und Dienstanforderungen dimensionieren und öffentliche IP-Ressourcen für Konnektivität
-  und Ausfallsicherheit planen.
+summary: Nicht überlappende Adressbereiche auswählen, Subnetze passend zu Azure-Reservierungen und Dienstanforderungen dimensionieren und öffentliche
+  IP-Ressourcen für Konnektivität und Ausfallsicherheit planen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses
+  title: Public IP addresses (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Public IP addresses allow Internet resources to communicate inbound to Azure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionales Vertriebsunternehmen verlagert seine Lageranwendung nach Azure. Der vorgeschlagene Bereich 10.40.0.0/16 überschneidet sich mit einem Partnernetzwerk, das per VPN verbunden werden soll. Außerdem lässt der Entwurf für die Subnetze keinen Raum für die Einführung privater Endpunkte. Sie sollen den Adressplan überarbeiten, bevor die Landing Zone bereitgestellt wird.
+:::
 
 ## Was Sie wissen müssen
 
@@ -82,22 +104,73 @@ Vor der Bereitstellung gleicht die prüfende Person die Bereiche mit IPAM ab und
 
 Wenn eine internetseitig erreichbare Anwendung ein stabiles Frontend benötigt, erstellt das Team eine statische öffentliche IP der SKU Standard und ordnet sie dem ausgewählten Ingress-Dienst zu. Eine stabile Adresse vereinfacht DNS und Partnerzulassungslisten. Die öffentliche IP-Ressource muss jedoch vom Dienst und der Region unterstützt werden. Bei der Bereitstellungsprüfung wird außerdem kontrolliert, ob ein zonenredundantes Frontend verfügbar ist und ob das Backend über ein unabhängiges, auf Integritätsprüfungen basierendes Failover verfügt.
 
-## Häufige Fehler
+:::predict Der vorgeschlagene VNet-Adressbereich `10.40.0.0/16` überschneidet sich mit einem Partnerbereich, der per VPN verbunden werden muss. IPAM bestätigt, dass `172.22.0.0/16` ungenutzt ist. Welche Adressentscheidung sollte die prüfende Person vor der Bereitstellung verlangen?
 
+Lehnen Sie den überlappenden Bereich ab und verwenden Sie den genehmigten, überschneidungsfreien Plan `172.22.0.0/16`. Weisen Sie Hub und Spoke unterschiedliche Präfixe zu, behalten Sie ein separates Subnetz für Private Endpoints vor und dokumentieren Sie einen reservierten Block für spätere Integrationen. Prüfen Sie vor der Genehmigung in IPAM erneut alle bestehenden und geplanten Partner-, Zweigstellen-, Container- und VNet-Bereiche.
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "Adressplankonflikt beheben",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "Der Entwurf `10.40.0.0/16` überschneidet sich mit einem Partnerbereich, der für die VPN-Verbindung benötigt wird. Was sollte die prüfende Person tun?",
+      "choices": [
+        {
+          "label": "Behalten Sie `10.40.0.0/16` bei, weil der Partner eine andere Ressourcengruppe verwendet.",
+          "verdict": "avoid",
+          "outcome": "Der Adresskonflikt bleibt bestehen und kann die Routenauswahl mehrdeutig machen.",
+          "explain": "Grenzen von Ressourcengruppen ändern die IP-Routen nicht und beseitigen keine Überschneidung."
+        },
+        {
+          "label": "Lehnen Sie die Überschneidung ab und genehmigen Sie einen überschneidungsfreien Bereich erst, nachdem IPAM ihn für alle geplanten Verbindungen bestätigt hat.",
+          "verdict": "best",
+          "outcome": "Der VNet-Plan lässt sich ohne mehrdeutige Partnerrouten verbinden.",
+          "explain": "Der vorgeschlagene Bereich kollidiert mit einem bekannten VPN-Peer. IPAM und das vollständige Verbindungsinventar zeigen, ob eine Alternative verfügbar ist.",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "IPAM bestätigt, dass `172.22.0.0/16` ungenutzt ist. Was sollte der endgültige Plan festhalten?",
+      "choices": [
+        {
+          "label": "Weisen Sie den gesamten Bereich einem Anwendungs-Subnetz zu und legen Sie die Dienstgrenzen nach der Bereitstellung fest.",
+          "verdict": "avoid",
+          "outcome": "Spezielle Anforderungen der Dienste und künftiges Wachstum hätten dann keine geprüfte Abgrenzung.",
+          "explain": "Größe und Zweck des Subnetzes sollten vor der Bereitstellung geplant werden. Dazu gehören Richtlinien für private Endpoints und die erwartete Skalierung."
+        },
+        {
+          "label": "Weisen Sie geprüfte Präfixe für Hub und Spoke zu, reservieren Sie ein separates Subnetz für Private Endpoints und dokumentieren Sie Platz für künftige Integrationen.",
+          "verdict": "best",
+          "outcome": "Der genehmigte Plan lässt ausdrücklich Raum für aktuelle und geplante Netzwerkdienste.",
+          "explain": "Das Unterrichtsbeispiel verwendet getrennte Hub- und Spoke-Bereiche `/20` und reserviert für die Integration ein `/24`, statt ein Subnetz ohne Zuständigkeit anzulegen."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - Jede Adresse in einem Subnetz als zuweisbar zählen. Ziehen Sie von der Gesamtzahl jedes Subnetzes die fünf von Azure reservierten IPv4-Adressen ab.
 - Nur die Azure-Seite eines VPN planen. Erfassen Sie Partner-, Zweigstellen-, Container- und zukünftige VNet-Bereiche, bevor Sie Präfixe auswählen.
 - Subnetzpräfixe als nicht überlappend behandeln, weil sie sich in unterschiedlichen Ressourcengruppen befinden. Ressourcengruppen ändern das IP-Routing nicht.
 - Eine öffentliche IP verwenden, obwohl ein privater Endpunkt oder verwalteter Ingress besser zur Anforderung passt. Öffentliche Erreichbarkeit vergrößert die Angriffsfläche und kann die Umsetzung von Kontrollen erschweren.
 - Für einen Endpunkt in einer Partnerzulassungsliste eine dynamische Adresse auswählen. Verwenden Sie eine stabile Zuweisung, wenn der Verbraucher darauf angewiesen ist, dass die Adresse gleich bleibt.
 - Annehmen, eine zonenredundante öffentliche IP allein gewährleiste die Verfügbarkeit der Anwendung. Prüfen Sie auch das Failover-Design für Frontend und Backend.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Die zuweisbare IPv4-Kapazität nach Abzug der fünf von Azure reservierten Adressen berechnen.
 - Adressüberschneidungen zwischen VNets und verbundenen Netzwerken als Hindernis für den Entwurf erkennen.
 - Adresspräfixe auswählen, die Platz für Subnetze und geplantes Dienstwachstum lassen.
 - VNet-Adressräume von den kleineren Präfixen unterscheiden, die Subnetzen zugewiesen werden.
 - Statisches oder dynamisches sowie zonales oder zonenredundantes Verhalten öffentlicher IP-Adressen passend zur genannten Abhängigkeit und Anforderung an die Ausfallsicherheit auswählen.
+:::
 
 ## Zusammenfassung
 

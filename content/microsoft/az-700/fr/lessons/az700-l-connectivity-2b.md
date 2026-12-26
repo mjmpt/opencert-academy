@@ -1,16 +1,47 @@
 ---
 id: az700-l-connectivity-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: fr
 title: Configurer l’authentification et les clients point à site
-summary: Configurer les méthodes d’identité et les profils clients point à site, puis
-  diagnostiquer les échecs d’authentification, de routage, de DNS et propres à chaque
-  plateforme.
+summary: Configurer les méthodes d’identité et les profils clients point à site, puis diagnostiquer les échecs d’authentification, de routage,
+  de DNS et propres à chaque plateforme.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Configure RADIUS authentication Configure authentication by using Microsoft Entra ID
+  - Implement a VPN client configuration file
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - Install the client certificate on each connecting client computer
+  - A P2S connection is established by starting it from the client computer
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway
+  title: Configure Microsoft Entra authentication for P2S VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - using the new Microsoft-registered Azure VPN Client App ID
+  - Configure P2S VPN gateway for Microsoft Entra ID authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une équipe d’analytique médicale étend l’accès distant, jusque-là limité à un petit pilote Windows, aux appareils Windows et macOS. L’architecture de sécurité prévoit une connexion avec Microsoft Entra, tandis qu’un ancien groupe de sous-traitants s’authentifie toujours via un service RADIUS. Le profil de passerelle actuel a été généré avant l’approbation du nouveau pool client et des paramètres DNS. Vous devez configurer le parcours d’authentification, publier un package client correct et résoudre les problèmes signalés par les utilisateurs sans affaiblir les contrôles d’accès.
+:::
 
 ## Ce que vous devez savoir
 
@@ -57,14 +88,14 @@ L’opérateur configure les paramètres d’authentification P2S dans le volet 
 Le test pilote consigne un enregistrement de diagnostic minimal :
 
 ```text
-User cohort: employee
-Client: Azure VPN Client, managed Windows device
-Profile version: p2s-2026-12-12.2
-Authentication: Microsoft Entra ID
-Assigned client address: 172.30.240.18
-Tunnel: connected
-Private DNS lookup: success
-Application TCP test: success
+Groupe utilisateur : employé
+Client : Azure VPN Client, appareil Windows géré
+Version du profil : p2s-2026-12-12.2
+Authentification : Microsoft Entra ID
+Adresse client attribuée : 172.30.240.18
+Tunnel : connecté
+Recherche DNS privée : réussie
+Test TCP applicatif : réussi
 ```
 
 Pour le test des sous-traitants, l’ingénieur des opérations vérifie que la passerelle peut joindre le serveur RADIUS et que celui-ci enregistre la demande. Le compte de test est autorisé uniquement pour le groupe des sous-traitants. Lors d’une intervention de maintenance contrôlée, l’équipe renouvelle un secret partagé de test et confirme que les deux terminaux acceptent la nouvelle valeur avant de clôturer la modification.
@@ -81,22 +112,71 @@ Lorsque le pool d’adresses de la passerelle ou le serveur DNS change, l’admi
 | RADIUS | Décision d’authentification du service RADIUS central | Connectivité de la passerelle et état du service RADIUS | Événement de passerelle et entrée de journal RADIUS correspondante |
 | Certificat | Certificat client relié au certificat racine approuvé configuré | Émission, protection de la clé privée, renouvellement et révocation | Chaîne du certificat, validité et magasin client |
 
-## Pièges courants
+:::predict Les utilisateurs Windows et macOS ont besoin de l'authentification Entra, tandis que les sous-traitants utilisent toujours RADIUS ; le profil client généré précède un changement approuvé du pool et du DNS. Que faut-il corriger en premier ?
+Confirmez les prérequis d'authentification de la passerelle et la prise en charge des plateformes clientes, régénérez le profil avec le pool et les paramètres DNS approuvés, puis distribuez le bon paquet à chaque groupe. Testez séparément le chemin RADIUS des sous-traitants et conservez son périmètre d'accès prévu.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-2b-client-auth-profile",
+  "type": "branch",
+  "title": "Publier le profil P2S adapté à chaque groupe d'utilisateurs",
+  "start": "profile",
+  "nodes": {
+    "profile": {
+      "prompt": "Un pilote Windows et macOS nécessite l'authentification Entra, mais le paquet actuel précède un changement approuvé du pool d'adresses et du DNS. Que doit faire l'équipe en premier ?",
+      "choices": [
+        {
+          "label": "Modifier l'ancien paquet sur chaque ordinateur portable et laisser le profil de passerelle inchangé.",
+          "verdict": "avoid",
+          "outcome": "Les configurations clientes peuvent diverger de la passerelle et les unes des autres.",
+          "explain": "Le profil doit correspondre aux paramètres approuvés de la passerelle. Un paquet généré de manière reproductible fournit au pilote une configuration cohérente des routes et du DNS."
+        },
+        {
+          "label": "Vérifier les prérequis de la passerelle et des clients, puis générer et tester un nouveau profil Entra avec les valeurs approuvées du pool et du DNS.",
+          "verdict": "best",
+          "outcome": "Le paquet correspond à la configuration approuvée actuelle et aux plateformes clientes testées.",
+          "explain": "Un ancien paquet client peut contenir des paramètres de pool ou de DNS obsolètes. Confirmez la prise en charge de la plateforme et publiez un nouveau profil avant sa distribution.",
+          "next": "contractor"
+        }
+      ]
+    },
+    "contractor": {
+      "prompt": "Les sous-traitants utilisent toujours RADIUS. Comment gérer leur chemin d'accès pendant la migration vers Entra ?",
+      "choices": [
+        {
+          "label": "Conservez RADIUS comme chemin d'authentification distinct, documenté et testé, avec le périmètre d'utilisateurs et de réseau prévu.",
+          "verdict": "best",
+          "outcome": "La migration des effectifs peut continuer sans élargir ni interrompre discrètement l'accès des sous-traitants.",
+          "explain": "Le scénario comporte deux groupes d'authentification. Validez chaque chemin et explicitez son périmètre d'accès au lieu de supposer qu'un seul profil convient aux deux."
+        },
+        {
+          "label": "Basculer les sous-traitants vers le profil Entra sans vérifier leur préparation d'identité ni la compatibilité de leurs clients.",
+          "verdict": "avoid",
+          "outcome": "Les sous-traitants risquent de perdre l'accès ou de recevoir un profil dont ils ne peuvent pas satisfaire les exigences d'authentification.",
+          "explain": "Il faut vérifier la méthode d'authentification, la préparation des utilisateurs et la prise en charge des clients pour chaque groupe avant toute modification du profil."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Pièges courants
 - **Utiliser un profil prévu pour un autre mode d’authentification.** Générez et distribuez le package associé au tunnel et à la méthode d’identité configurés.
 - **Supposer que la connexion avec l’identité donne un large accès réseau.** Appliquez une autorisation réseau et applicative après l’authentification.
 - **Négliger la connectivité RADIUS.** Une stratégie utilisateur correcte ne sert à rien si la passerelle ne peut pas contacter le serveur.
 - **Partager des clés privées de certificat.** Émettez des identifiants adaptés aux appareils et protégez leur cycle de vie.
 - **Ne tester qu’un seul système d’exploitation.** Validez les versions réelles des clients, l’importation des profils et les magasins de certificats sur chaque plateforme prise en charge.
 - **Confondre l’état de connexion avec le fonctionnement du DNS ou des applications.** Testez séparément le résolveur, le nom privé, la route et le port de l’application.
+:::
 
-## Points clés de l’examen
-
+:::exam-lens Points clés de l’examen
 - Configurez l’authentification Entra ID, RADIUS ou par certificat uniquement avec des exigences compatibles pour le tunnel et le client.
 - Identifiez le rôle des paramètres du locataire, de l’attribution utilisateur, de la connectivité RADIUS et des certificats racines approuvés.
 - Sélectionnez et distribuez le package de configuration client approprié.
 - Dépannez la connexion, l’établissement du tunnel, les routes, le DNS et l’accès aux applications comme des étapes distinctes.
 - Tenez compte de l’influence des exigences du système d’exploitation et du logiciel client sur la conception.
+:::
 
 ## Résumé
 

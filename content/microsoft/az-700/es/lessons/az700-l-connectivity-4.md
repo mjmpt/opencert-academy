@@ -1,15 +1,50 @@
 ---
 id: az700-l-connectivity-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: es
 title: Arquitectura de Virtual WAN, SKU y servicios del hub
-summary: Elija una arquitectura de Virtual WAN e implemente gateways de hub a escala
-  según las necesidades de conectividad de sucursales y de la nube.
+summary: Elija una arquitectura de Virtual WAN e implemente gateways de hub a escala según las necesidades de conectividad de sucursales y de
+  la nube.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: What is Azure Virtual WAN?
+  checked: '2026-12-12'
+  expect:
+  - Azure Virtual WAN is a networking service that brings many networking
+  - Connectivity automation from Virtual WAN Partner devices
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal
+  title: Create a site-to-site connection using Virtual WAN
+  checked: '2026-12-12'
+  expect:
+  - use Virtual WAN to connect to your resources
+  - Create a virtual WAN Configure virtual hub Basic settings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub?view=azure-cli-latest
+  title: Azure CLI virtual hub reference
+  checked: '2026-12-12'
+  expect:
+  - az network vhub list List virtual hubs. Extension GA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un minorista opera 140 tiendas, una fuerza laboral remota y cargas de trabajo en varias regiones de Azure. Cada tienda tiene un dispositivo SD-WAN administrado, y el equipo de seguridad quiere inspección centralizada para el tráfico seleccionado. El diseño actual usa gateways VPN configurados individualmente y muchas rutas mantenidas manualmente. El equipo de plataforma está evaluando Virtual WAN y debe decidir qué SKU, diseño de hubs y escala de gateways se ajustan a los requisitos del servicio.
+:::
 
 ## Lo que necesita saber
 
@@ -55,12 +90,12 @@ El equipo de plataforma crea el recurso de Virtual WAN y los hubs regionales con
 Una hoja de trabajo operativa puede registrar el diseño:
 
 ```text
-WAN SKU: Standard
-Hub region: North Europe, hub prefix: 10.250.0.0/23
-Branch connectivity: partner SD-WAN to site-to-site VPN gateway
-Azure connectivity: spoke VNets connected to regional hub
-Inspection: selected internet and east-west prefixes through NVA
-Validation: branch route, VNet effective route, return path, failover
+SKU de WAN: Standard
+Región del concentrador: North Europe, prefijo del concentrador: 10.250.0.0/23
+Conectividad de sucursal: SD-WAN del socio a la puerta de enlace VPN de sitio a sitio
+Conectividad de Azure: VNets spoke conectadas al concentrador regional
+Inspección: prefijos de Internet y este-oeste seleccionados a través de NVA
+Validación: ruta de sucursal, ruta efectiva de VNet, ruta de retorno y conmutación por error
 ```
 
 Esas direcciones y opciones de servicio son ejemplos, no comandos de implementación. Antes de crear recursos, el equipo verifica la disponibilidad regional, la capacidad de los prefijos del hub, las opciones de escala de los gateways, los permisos, las cuotas y la disponibilidad de los proveedores. Crea una sucursal piloto y un spoke de prueba, valida el tráfico en ambas direcciones y luego amplía la implementación en grupos controlados. La supervisión debe incluir el estado de los túneles, los cambios de rutas, las métricas de los gateways y la accesibilidad a nivel de aplicación.
@@ -75,22 +110,75 @@ az network vhub list --resource-group rg-network --output table
 
 Este comando de inventario es de solo lectura. Compruebe la región y el prefijo de direcciones de cada hub con la hoja de trabajo de capacidad y el registro de IPAM.
 
-## Errores comunes
+### Caso práctico: convertir los requisitos de las tiendas en pruebas del hub
 
+La cifra de 140 tiendas del minorista no basta, por sí sola, para determinar la capacidad. Recopile la cantidad de conexiones simultáneas, el ancho de banda previsto, la dirección del tráfico, la ubicación regional de las cargas de trabajo y los flujos que deben pasar por la inspección centralizada. Separe los requisitos de tránsito entre tiendas y Azure del acceso de usuarios remotos, ya que pueden usar servicios y directivas de puerta de enlace distintos. Defina qué tablas de rutas del hub reciben los prefijos de las tiendas y qué prefijos de cargas de trabajo pueden aprender; establezca un límite explícito para el tráfico que no debe transitar a otro segmento. Asocie cada carga de trabajo regional con el hub previsto e identifique cómo se comportan las rutas si una región o una ruta del proveedor deja de estar disponible. El equipo de plataforma debe preparar una prueba piloto con tiendas representativas y una carga de trabajo controlada, inspeccionar las rutas efectivas y registrar el rendimiento y la conmutación por error antes de ampliar el diseño. Valide la ruta de inspección con tráfico de prueba aprobado y confirme que el tráfico no seleccionado siga la ruta documentada. La escala y el SKU de la puerta de enlace deben basarse en estas mediciones y en las funciones del servicio, no en una equivalencia supuesta entre la cantidad de tiendas y las puertas de enlace. Así, compras obtiene una decisión justificable y operaciones, una lista de comprobación de migración que se puede repetir.
+
+:::predict El minorista tiene 140 tiendas SD-WAN, cargas de trabajo en varias regiones y el requisito de inspeccionar de forma centralizada el tráfico seleccionado. Cada vez es más difícil mantener manualmente las numerosas rutas VPN. ¿Qué diseño de Virtual WAN debe validar el equipo?
+Evalúe Virtual WAN Standard con hubs regionales y conectividad VPN/SD-WAN adecuada; luego defina las tablas de rutas y las rutas de inspección de seguridad para el tráfico seleccionado. Dimensione la escala de la puerta de enlace según los requisitos y pruebe la conectividad entre las tiendas y las cargas de trabajo, así como el comportamiento de inspección, antes de migrar las puertas de enlace configuradas manualmente.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-4-vwan-hub-review",
+  "type": "branch",
+  "title": "Planificar hubs de Virtual WAN para tiendas distribuidas",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "El minorista tiene 140 tiendas SD-WAN, varias regiones de Azure y tráfico seleccionado que debe inspeccionarse de forma centralizada. ¿Qué paso de diseño va primero?",
+      "choices": [
+        {
+          "label": "Cree un único hub grande y propague todas las rutas a todos lados para reducir las tareas administrativas.",
+          "verdict": "avoid",
+          "outcome": "Una propagación amplia puede permitir tráfico entre segmentos que el requisito de seguridad pretendía aislar.",
+          "explain": "La centralización debe incluir límites de enrutamiento explícitos. Defina las tablas de rutas y las rutas permitidas en vez de dar por sentado que una propagación universal es segura."
+        },
+        {
+          "label": "Trace los prefijos de las tiendas y las cargas de trabajo, las necesidades de conexión regional, el tráfico simultáneo y los flujos que requieren inspección.",
+          "verdict": "best",
+          "outcome": "El plan del hub se basa en los requisitos de conectividad, segmentación y capacidad medible.",
+          "explain": "La cantidad de tiendas por sí sola no determina la escala del hub ni la directiva de rutas. Haga un inventario de las rutas y los requisitos de inspección antes de elegir el SKU y la capacidad.",
+          "next": "pilot"
+        }
+      ]
+    },
+    "pilot": {
+      "prompt": "Ya se ha diseñado la distribución de los hubs. ¿Qué se debe demostrar antes de migrar todas las tiendas?",
+      "choices": [
+        {
+          "label": "Migre primero todas las tiendas y use los tickets de soporte para detectar rutas incorrectas o deficiencias de inspección.",
+          "verdict": "avoid",
+          "outcome": "Un error de enrutamiento o inspección puede afectar a toda la infraestructura antes de que el equipo haya validado el diseño.",
+          "explain": "La plataforma necesita una prueba controlada y representativa antes de una migración extensa. Verifique la conectividad, la segmentación y la conmutación por error en una prueba piloto."
+        },
+        {
+          "label": "Pruebe rutas representativas de las tiendas y verifique las rutas efectivas, la inspección seleccionada, el rendimiento y la conmutación por error a la región prevista.",
+          "verdict": "best",
+          "outcome": "Antes de una migración amplia, operaciones dispone de evidencia observada sobre las rutas del servicio y el comportamiento de recuperación.",
+          "explain": "Una prueba piloto comprueba si la configuración coincide con los requisitos reales de enrutamiento y seguridad. Registre los resultados frente a los objetivos definidos para la carga de trabajo y la conmutación por error."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores comunes
 - Elegir Basic porque admite un sitio inicial y descubrir después que se necesitan capacidades de Standard. Identifique todos los servicios previstos a corto plazo antes de la implementación.
 - Tratar Virtual WAN como una política de enrutamiento automática. Configure y verifique las asociaciones, la propagación y la intención de enrutamiento.
 - Reutilizar para un hub un rango de VNet o de la red local. Reserve en IPAM un prefijo único para el hub.
 - Dimensionar los gateways solo según el número de sitios. Incluya el rendimiento, los túneles, la concurrencia y la demanda de conmutación por error.
 - Suponer que todas las características de Virtual WAN están disponibles en todas las regiones o SKU. Verifique la matriz de compatibilidad actual.
 - Crear un único hub grande sin probar el impacto de su fallo regional. Defina rutas de recuperación y pruébelas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elija Basic o Standard según los requisitos de conectividad y enrutamiento.
 - Asocie las necesidades de sucursales, usuarios remotos, circuitos privados y VNets con los servicios del hub.
 - Elija hubs regionales y tipos de gateway según la topología.
 - Evalúe la escala de los gateways según los requisitos de capacidad específicos del servicio.
 - Identifique las consideraciones de planificación de direcciones, diseño de rutas y resiliencia regional.
+:::
 
 ## Resumen
 

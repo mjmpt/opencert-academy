@@ -1,14 +1,49 @@
 ---
 id: az700-l-connectivity-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: ko
 title: 가상 WAN 아키텍처, SKU 및 허브 서비스
 summary: 지점 및 클라우드 연결 요구에 맞는 가상 WAN 아키텍처를 선택하고 허브 게이트웨이를 대규모로 배포합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: What is Azure Virtual WAN?
+  checked: '2026-12-12'
+  expect:
+  - Azure Virtual WAN is a networking service that brings many networking
+  - Connectivity automation from Virtual WAN Partner devices
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal
+  title: Create a site-to-site connection using Virtual WAN
+  checked: '2026-12-12'
+  expect:
+  - use Virtual WAN to connect to your resources
+  - Create a virtual WAN Configure virtual hub Basic settings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub?view=azure-cli-latest
+  title: Azure CLI virtual hub reference
+  checked: '2026-12-12'
+  expect:
+  - az network vhub list List virtual hubs. Extension GA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소매업체는 140개 매장, 원격 근무 인력, 여러 Azure 지역의 워크로드를 운영합니다. 각 매장에는 관리형 SD-WAN 어플라이언스가 있으며, 보안팀은 선택한 트래픽을 중앙에서 검사하려고 합니다. 현재 설계는 개별적으로 구성한 VPN 게이트웨이와 수동으로 관리하는 다수의 경로를 사용합니다. 플랫폼 팀은 가상 WAN을 평가하고 있으며, 서비스 요구 사항에 맞는 SKU, 허브 배치 및 게이트웨이 규모를 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -55,11 +90,11 @@ Virtual WAN 토폴로지는 단일 허브 또는 여러 지역 허브를 중심�
 
 ```text
 WAN SKU: Standard
-Hub region: North Europe, hub prefix: 10.250.0.0/23
-Branch connectivity: partner SD-WAN to site-to-site VPN gateway
-Azure connectivity: spoke VNets connected to regional hub
-Inspection: selected internet and east-west prefixes through NVA
-Validation: branch route, VNet effective route, return path, failover
+허브 지역: North Europe, 허브 프리픽스: 10.250.0.0/23
+지점 연결: 파트너 SD-WAN에서 사이트 간 VPN 게이트웨이로
+Azure 연결: 스포크 VNet이 지역 허브에 연결됨
+검사: 선택한 인터넷 및 동서 트래픽 프리픽스를 NVA로 전달
+검증: 지점 경로, VNet 유효 경로, 반환 경로, 장애 조치
 ```
 
 주소와 서비스 선택은 예시이며 배포 명령이 아닙니다. 리소스를 만들기 전에 팀은 지역 가용성, 허브 접두사 용량, 게이트웨이 규모 옵션, 권한, 할당량 및 공급자 준비 상태를 확인합니다. 하나의 파일럿 지점과 하나의 테스트 스포크를 구축하고 양방향 트래픽을 검증한 다음, 통제된 그룹 단위로 확장합니다. 모니터링에는 터널 상태, 경로 변경, 게이트웨이 메트릭 및 애플리케이션 수준의 연결 가능성이 포함되어야 합니다.
@@ -74,22 +109,75 @@ az network vhub list --resource-group rg-network --output table
 
 이 인벤토리 명령은 읽기 전용입니다. 각 허브의 지역과 주소 접두사를 용량 워크시트 및 IPAM 기록과 대조하세요.
 
-## 일반적인 문제
+### 작업 사례: 매장 요구 사항을 허브 테스트로 전환
 
+소매업체의 매장 140개라는 수만으로 용량을 결정할 수 없다. 동시 연결 수, 예상 대역폭, 트래픽 방향, 지역 워크로드 배치, 중앙 검사가 필요한 흐름을 수집한다. 매장-Azure 전송과 원격 사용자 액세스는 서로 다른 게이트웨이 서비스 및 정책을 사용할 수 있으므로 요구 사항을 분리한다. 매장 접두사를 받는 허브 경로 테이블과 학습할 워크로드 접두사를 정하고 다른 세그먼트로 보내면 안 되는 트래픽에는 명시적 경계를 둔다. 각 지역 워크로드를 대상 허브에 매핑하고 한 지역이나 공급자 경로를 사용할 수 없을 때 라우트 동작을 파악한다. 플랫폼 팀은 대표 매장 및 통제된 워크로드로 파일럿을 수행하고 유효 경로를 검사하며 확장 전에 처리량과 장애 조치 결과를 기록한다. 승인된 테스트 트래픽으로 검사 경로를 검증하고 선택되지 않은 트래픽이 문서화된 경로를 따르는지 확인한다. 게이트웨이 규모와 SKU는 매장 수에 임의로 비례시키지 말고 측정값과 서비스 기능에 따라 정한다.
+
+:::predict 소매업체는 SD-WAN 매장 140곳, 다중 지역 워크로드, 선택된 트래픽의 중앙 검사가 필요하며 수동 VPN 경로가 관리하기 어려워졌다. 어떤 Virtual WAN 설계를 검증해야 하는가?
+지역 허브와 적절한 VPN/SD-WAN 연결을 갖춘 Standard Virtual WAN을 평가하고 선택된 트래픽의 경로 테이블 및 보안 검사 경로를 정의한다. 요구 사항에 따라 게이트웨이 규모를 정하고 마이그레이션 전에 도달성과 검사 동작을 테스트한다.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-4-vwan-hub-review",
+  "type": "branch",
+  "title": "분산 매장을 위한 Virtual WAN 허브 계획",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "소매업체에는 SD-WAN 매장 140곳, 여러 Azure 지역, 중앙 검사가 필요한 선택 트래픽이 있다. 먼저 어떤 설계 단계를 수행해야 하는가?",
+      "choices": [
+        {
+          "label": "관리를 줄이기 위해 큰 허브 하나를 만들고 모든 경로를 모든 곳에 전파한다.",
+          "verdict": "avoid",
+          "outcome": "광범위한 전파로 보안상 격리해야 하는 세그먼트 간 트래픽이 허용될 수 있다.",
+          "explain": "중앙화에는 명시적 라우팅 경계가 필요하다. 경로 테이블과 허용 경로를 정의한다."
+        },
+        {
+          "label": "매장 및 워크로드 접두사, 지역 연결 요구 사항, 동시 트래픽, 검사 대상 흐름을 매핑한다.",
+          "verdict": "best",
+          "outcome": "허브 계획은 연결성, 세분화, 측정 가능한 용량 요구 사항에 근거한다.",
+          "explain": "매장 수만으로 허브 규모나 경로 정책을 정할 수 없다. SKU와 용량을 선택하기 전에 경로 및 검사 요구 사항을 목록화한다.",
+          "next": "pilot"
+        }
+      ]
+    },
+    "pilot": {
+      "prompt": "허브 배치 초안을 만들었다. 모든 매장을 마이그레이션하기 전에 무엇을 입증해야 하는가?",
+      "choices": [
+        {
+          "label": "모든 매장을 먼저 마이그레이션한 다음 지원 티켓으로 잘못된 경로나 검사 누락을 찾는다.",
+          "verdict": "avoid",
+          "outcome": "검증 전에 라우팅 또는 검사 오류가 전체 환경에 영향을 줄 수 있다.",
+          "explain": "대규모 마이그레이션 전에 대표 파일럿으로 도달성, 세분화, 장애 조치를 검증한다."
+        },
+        {
+          "label": "대표 매장 경로에서 유효 경로, 선택 검사, 처리량, 대상 지역으로의 장애 조치를 확인한다.",
+          "verdict": "best",
+          "outcome": "운영팀은 전체 마이그레이션 전에 서비스 경로와 복구 동작의 관찰 증거를 확보했다.",
+          "explain": "파일럿은 구성이 실제 라우팅 및 보안 요구 사항과 맞는지 검증한다. 결과를 워크로드 및 장애 조치 목표와 대조해 기록한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 문제
 - 초기 사이트 하나를 지원한다는 이유로 Basic을 선택한 뒤, 나중에 필요한 Standard 기능을 발견합니다. 배포 전에 가까운 시일 내 사용할 모든 서비스를 정리하세요.
 - Virtual WAN이 라우팅 정책을 자동으로 구성한다고 여깁니다. 연결, 전파 및 경로 의도를 구성하고 검증하세요.
 - 허브에 VNet 또는 온-프레미스 주소 범위를 재사용합니다. IPAM에 고유한 허브 접두사를 예약하세요.
 - 사이트 수만으로 게이트웨이 크기를 정합니다. 처리량, 터널, 동시 접속 수 및 장애 조치 수요를 고려하세요.
 - 모든 지역 또는 SKU에서 Virtual WAN의 모든 기능을 사용할 수 있다고 가정합니다. 현재 지원 매트릭스를 확인하세요.
 - 지역 장애의 영향을 테스트하지 않고 대규모 허브 하나를 구축합니다. 복구 경로를 정의하고 실제로 테스트하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 연결 및 라우팅 요구 사항을 기준으로 Basic 또는 Standard를 선택합니다.
 - 지점, 원격 사용자, 사설 회선 및 VNet 요구 사항을 적합한 허브 서비스에 연결합니다.
 - 토폴로지에 맞는 지역 허브와 게이트웨이 유형을 선택합니다.
 - 서비스별 용량 요구 사항을 사용해 게이트웨이 규모를 평가합니다.
 - 주소 계획, 경로 설계 및 지역 복원력 관련 사항을 파악합니다.
+:::
 
 ## 요약
 

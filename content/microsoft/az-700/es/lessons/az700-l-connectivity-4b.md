@@ -1,15 +1,50 @@
 ---
 id: az700-l-connectivity-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: es
 title: Enrutamiento del hub virtual y dispositivos virtuales de red
-summary: Controla las tablas de rutas de Virtual WAN, la propagación y las rutas de
-  NVA de terceros para un tránsito predecible en la nube.
+summary: Controla las tablas de rutas de Virtual WAN, la propagación y las rutas de NVA de terceros para un tránsito predecible en la nube.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing
+  title: About virtual hub routing
+  checked: '2026-12-12'
+  expect:
+  - The routing capabilities in a virtual hub are provided by a router
+  - A virtual hub can contain multiple gateways
+  - A route includes its name, a label, a destination type
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub
+  title: About NVAs in a Virtual WAN hub
+  checked: '2026-12-12'
+  expect:
+  - Customers can deploy select Network Virtual Appliances
+  - Not all Network Virtual Appliances in Azure Marketplace
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub/route-table?view=azure-cli-latest
+  title: Azure CLI virtual hub route table reference
+  checked: '2026-12-12'
+  expect:
+  - List all route tables in the virtual hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de software conecta las redes virtuales (VNets) de desarrollo, producción y servicios compartidos a un hub de Virtual WAN. Un NVA de firewall de terceros inspecciona el tráfico entre niveles de aplicaciones seleccionados y un centro de datos conectado mediante ExpressRoute. Después de una actualización de rutas, una red virtual en estrella llega al centro de datos, pero el tráfico de respuesta no puede regresar. El ingeniero de red debe inspeccionar la asociación de rutas, la propagación y el comportamiento del siguiente salto sin enviar todos los prefijos a través del NVA.
+:::
 
 ## Lo que necesitas saber
 
@@ -56,12 +91,12 @@ Para la dirección de retorno, el ingeniero verifica que el enrutador del centro
 El registro de resolución de problemas debe capturar rutas específicas:
 
 ```text
-Flow: 10.30.4.12:ephemeral -> 10.90.8.25:443
-Spoke association: rt-app-inspection
-Destination route: 10.90.0.0/16 via hub NVA
-NVA egress route: 10.90.0.0/16 via ExpressRoute path
-Return route: 10.30.0.0/16 through the same hub inspection path
-Evidence: VM effective route, hub route table, NVA session log
+Flujo: 10.30.4.12:ephemeral -> 10.90.8.25:443
+Asociación del spoke: rt-app-inspection
+Ruta de destino: 10.90.0.0/16 a través de la NVA del concentrador
+Ruta de salida de la NVA: 10.90.0.0/16 a través de ExpressRoute
+Ruta de retorno: 10.30.0.0/16 por la misma ruta de inspección del concentrador
+Evidencia: ruta efectiva de la VM, tabla de rutas del concentrador y registro de sesiones de NVA
 ```
 
 Los valores son ejemplos. Usa direcciones aprobadas y evita incluir en un ticket el contenido sensible de los paquetes. Después de un cambio, prueba ambas direcciones y un segundo flujo de aplicación. Verifica que los prefijos no relacionados sigan usando las rutas previstas. Guarda las tablas de rutas anteriores y posteriores para que una reversión pueda restaurar la asociación o la configuración de propagación previa.
@@ -79,22 +114,27 @@ az network vhub route-table list \
 
 Después, inspecciona la tabla pertinente y compara sus prefijos y siguientes saltos con el flujo de tráfico previsto. La consulta de CLI no valida la directiva de seguridad propia del NVA ni el enrutamiento de retorno.
 
-## Errores comunes
+:::predict El flujo `10.30.4.12:ephemeral -> 10.90.8.25:443` selecciona `rt-app-inspection` y un siguiente salto de destino a través de la NVA del hub, pero la red spoke no recibe respuesta. ¿Qué evidencia de la ruta debería comparar ahora el operador?
 
+Compruebe la ruta de salida de la NVA hacia `10.90.0.0/16`, la evidencia de sesión del dispositivo y la ruta de retorno para `10.30.0.0/16` a través de la misma ruta de inspección con estado. Compare la tabla de rutas del hub y la ruta efectiva de la VM con el flujo previsto antes de cambiar la propagación o la asociación. La ruta de ida por sí sola no muestra si el paquete de retorno siguió una ruta compatible.
+:::
+
+:::warning Errores comunes
 - Confundir la asociación con la propagación. Una selecciona la tabla de una conexión; la otra controla dónde se aprenden sus rutas.
 - Enviar todos los prefijos a través de un NVA sin revisar la capacidad ni las rutas de retorno. Limita la inspección al tráfico necesario.
 - Suponer que la visibilidad de las rutas de Azure demuestra que un paquete pasó por el dispositivo. Comprueba la directiva del NVA y las pruebas de sesión.
 - Ignorar el enrutamiento asimétrico a través de un firewall con estado. Sigue ambas direcciones.
 - Implementar un modelo de dispositivo genérico no compatible y esperar integración administrada con el hub. Confirma el producto y el método de implementación compatibles.
 - Depurar solo desde la máquina virtual de origen. Inspecciona también el hub, el NVA y la ruta de retorno del lado del destino.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Explicar el enrutamiento del hub virtual mediante tablas, asociaciones, propagación y etiquetas.
 - Identificar la tabla de rutas y el siguiente salto que deben gestionar un flujo.
 - Integrar un NVA de terceros compatible para la conectividad en la nube.
 - Diagnosticar rutas ausentes y rutas de retorno asimétricas.
 - Mantener la inspección selectiva y verificar el efecto en las rutas no relacionadas.
+:::
 
 ## Resumen
 

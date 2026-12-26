@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: pt-br
 title: Planejar espaços de endereços de rede do Azure e layouts de sub-rede
-summary: Escolha intervalos de endereços sem sobreposição, dimensione sub-redes considerando
-  as reservas do Azure e as necessidades dos serviços, e planeje recursos de IP público
-  para garantir conectividade e resiliência.
+summary: Escolha intervalos de endereços sem sobreposição, dimensione sub-redes considerando as reservas do Azure e as necessidades dos serviços,
+  e planeje recursos de IP público para garantir conectividade e resiliência.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses
+  title: Public IP addresses (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Public IP addresses allow Internet resources to communicate inbound to Azure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa regional de distribuição está migrando seu aplicativo de armazém para o Azure. O intervalo proposto, 10.40.0.0/16, se sobrepõe a uma rede parceira que será conectada por VPN, e o rascunho do plano de sub-redes não deixa espaço para a implantação de pontos de extremidade privados. Você deve revisar o plano de endereçamento antes de a landing zone ser implantada.
+:::
 
 ## O que você precisa saber
 
@@ -82,22 +104,73 @@ Antes da implantação, o revisor verifica os intervalos no IPAM e confirma que 
 
 Se um aplicativo voltado para a Internet precisar de um frontend estável, a equipe cria um IP público estático Standard e o associa ao serviço de entrada escolhido. Um endereço estável simplifica o DNS e as listas de permissões de parceiros, mas o recurso de IP público precisa ser compatível com esse serviço e essa região. A revisão da implantação também verifica se há um frontend com redundância de zona disponível e se o backend tem failover independente baseado em integridade.
 
-## Armadilhas comuns
+:::predict O intervalo VNet proposto `10.40.0.0/16` se sobrepõe a um intervalo de parceiro que precisa de conexão VPN, enquanto o IPAM confirma que `172.22.0.0/16` está livre. Que decisão de endereço o revisor deve exigir antes da implantação?
 
+Rejeite o intervalo sobreposto e use o plano não sobreposto aprovado `172.22.0.0/16`. Aloque prefixos distintos de hub e spoke, mantenha uma sub-rede separada para Private Endpoints e registre um bloco reservado para integração futura. Antes da aprovação, confira no IPAM todos os intervalos atuais e planejados de parceiros, filiais, contêineres e VNets.
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "Resolva o conflito do plano de endereços",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "O rascunho `10.40.0.0/16` se sobrepõe a um intervalo de parceiro necessário para VPN. O que o revisor deve fazer?",
+      "choices": [
+        {
+          "label": "Mantenha `10.40.0.0/16` porque o parceiro usa outro grupo de recursos.",
+          "verdict": "avoid",
+          "outcome": "A colisão de endereços continua e pode tornar ambígua a seleção de rotas.",
+          "explain": "Limites de grupo de recursos não mudam o roteamento de endereços nem removem a sobreposição."
+        },
+        {
+          "label": "Rejeite a sobreposição e aprove outro intervalo somente depois que o IPAM confirmar todas as conexões planejadas.",
+          "verdict": "best",
+          "outcome": "O plano da VNet pode se conectar sem rotas ambíguas para o parceiro.",
+          "explain": "O candidato sobreposto conflita com um peer VPN identificado. O IPAM e o inventário completo de conexões determinam se há alternativa.",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "O IPAM confirma que `172.22.0.0/16` está livre. O que o plano final deve registrar?",
+      "choices": [
+        {
+          "label": "Atribua todo o intervalo a uma sub-rede de aplicação e reveja os limites de serviço depois da implantação.",
+          "verdict": "avoid",
+          "outcome": "Necessidades de serviços dedicados e crescimento futuro ficariam sem um limite revisado.",
+          "explain": "O tamanho e a finalidade da sub-rede devem ser planejados antes da implantação, incluindo requisitos de política de Private Endpoint e escala esperada."
+        },
+        {
+          "label": "Aloque prefixos revisados de hub e spoke, reserve uma sub-rede separada para Private Endpoint e documente espaço para integração futura.",
+          "verdict": "best",
+          "outcome": "O plano aprovado reserva espaço explícito para serviços de rede atuais e planejados.",
+          "explain": "O exemplo da lição usa intervalos `/20` distintos para hub e spoke e reserva um `/24` para integração, em vez de criar uma sub-rede sem responsável."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Contar todos os endereços de uma sub-rede como atribuíveis. Subtraia do total de cada sub-rede os cinco endereços IPv4 reservados pelo Azure.
 - Planejar apenas o lado do Azure de uma VPN. Faça o inventário dos intervalos de parceiros, filiais, contêineres e VNets futuras antes de selecionar os prefixos.
 - Permitir que prefixos de sub-rede se sobreponham porque estão em grupos de recursos diferentes. Os limites de grupos de recursos não alteram o roteamento IP.
 - Usar um IP público quando um ponto de extremidade privado ou uma entrada gerenciada atender melhor ao requisito. O acesso público amplia a superfície de ataque e pode complicar os controles.
 - Escolher um endereço dinâmico para um ponto de extremidade incluído na lista de permissões de um parceiro. Use uma alocação estável quando o consumidor depender de um endereço fixo.
 - Presumir que apenas um IP público com redundância de zona garante a disponibilidade do aplicativo. Confirme também o projeto de failover do frontend e do backend.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Calcule a capacidade IPv4 atribuível depois de descontar os cinco endereços reservados pelo Azure.
 - Identifique a sobreposição de endereços entre VNets e redes conectadas como um bloqueio de projeto.
 - Escolha prefixos de endereço que deixem espaço para sub-redes e para o crescimento planejado dos serviços.
 - Diferencie os espaços de endereços da VNet dos prefixos menores atribuídos às sub-redes.
 - Selecione o comportamento estático ou dinâmico, zonal ou com redundância de zona, do IP público conforme a dependência declarada e a necessidade de resiliência.
+:::
 
 ## Resumo
 

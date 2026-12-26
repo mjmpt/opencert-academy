@@ -1,17 +1,46 @@
 ---
 id: az700-l-private-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
 lang: fr
-title: Contrôler l’accès aux services Azure avec des points de terminaison de service
-  et des stratégies de point de terminaison
-summary: Utilisez des points de terminaison de service de sous-réseau pour identifier
-  le trafic de réseau virtuel approuvé, puis restreignez l’accès pris en charge à
-  Azure Storage avec des stratégies de point de terminaison de service.
+title: Contrôler l’accès aux services Azure avec des points de terminaison de service et des stratégies de point de terminaison
+summary: Utilisez des points de terminaison de service de sous-réseau pour identifier le trafic de réseau virtuel approuvé, puis restreignez l’accès
+  pris en charge à Azure Storage avec des stratégies de point de terminaison de service.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview
+  title: Virtual network service endpoint policies for Azure Storage (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Endpoint policies allow you to specify the Azure Storage accounts
+  - restricts access to all the other storage accounts
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies
+  title: Create and associate service endpoint policies (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - enable service endpoint for Azure Storage
+  - Create a service endpoint policy to allow access only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une équipe d’analytique régionale exécute des workers de traitement par lots dans un sous-réseau et écrit des rapports dans Azure Storage. Les workers doivent également lire un compte de configuration partagé. Un examen de sécurité révèle que le sous-réseau peut accéder à d’autres comptes Storage de la même région, ce qui crée une voie d’exfiltration de données évitable. La modification réseau doit limiter le sous-réseau aux comptes approuvés sans changer les applications pour utiliser des adresses de points de terminaison privés.
+:::
 
 ## Ce que vous devez savoir
 
@@ -85,22 +114,72 @@ La vérification doit observer à la fois le chemin autorisé attendu et le chem
 
 Cette séquence rend les contrôles explicites. Une connexion fonctionnelle à un compte approuvé ne prouve pas que la destination non approuvée est bloquée. Une requête bloquée ne prouve pas à elle seule que le compte prévu est correctement autorisé.
 
-## Pièges courants
+:::predict Un sous-réseau de stockage utilise un point de terminaison de service et son NSG autorise la charge de travail, mais un test atteint des comptes au-delà des deux approuvés pour cette application. Quel contrôle supplémentaire faut-il vérifier ?
+Vérifiez la stratégie Azure Storage service endpoint appliquée au sous-réseau et confirmez qu'elle ne nomme que les ressources approuvées. Le point de terminaison identifie le sous-réseau auprès du service ; il ne le limite pas à deux comptes. Testez un compte approuvé et un compte non approuvé, et consignez les deux résultats. Distinguez les preuves DNS, de routage, NSG et de stratégie de service afin de ne pas confondre un chemin fonctionnel avec l'autorisation de ressource.
+:::
 
+```oca-lab
+{
+  "id": "az700-storage-endpoint-policy-scope",
+  "type": "branch",
+  "title": "Restreindre le point de terminaison de service au stockage approuvé",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Le point de terminaison de service Azure Storage est activé dans le sous-réseau applicatif, mais un test atteint des comptes autres que les deux approuvés pour cette charge de travail. Que doit modifier le propriétaire ?",
+      "choices": [
+        {
+          "label": "Ajouter des autorisations NSG plus larges pour les comptes approuvés et supposer qu'elles limitent la destination du service de stockage.",
+          "verdict": "avoid",
+          "outcome": "La modification du NSG n'exprime pas la liste de ressources Azure Storage autorisées requise.",
+          "explain": "Les NSG filtrent les flux réseau. Utilisez la stratégie de point de terminaison prise en charge pour définir le périmètre des ressources, en gardant le NSG comme contrôle de flux distinct."
+        },
+        {
+          "label": "Appliquer au sous-réseau une stratégie de point de terminaison de service qui autorise uniquement les ressources de stockage approuvées, puis tester les destinations autorisées et refusées.",
+          "verdict": "best",
+          "outcome": "Le service peut identifier le sous-réseau et la stratégie réduit le périmètre des ressources de stockage autorisées.",
+          "explain": "Un point de terminaison de service seul ne restreint pas le sous-réseau à certains comptes. La stratégie de point de terminaison ajoute cette limite ; vérifiez les accès positifs et négatifs.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Après l'association de la stratégie, le lot approuvé échoue toujours alors que le compte sans rapport est refusé. Que faut-il vérifier avant de modifier la liste d'autorisation ?",
+      "choices": [
+        {
+          "label": "Ajouter temporairement tous les comptes de stockage pour terminer le lot, puis revoir la stratégie plus tard.",
+          "verdict": "avoid",
+          "outcome": "La modification temporaire supprime la limite en cours d'analyse et risque de rester en place.",
+          "explain": "N'élargissez pas l'accès pour masquer une incohérence. Gardez l'ensemble approuvé intact et vérifiez le sous-réseau source ainsi que l'association de la stratégie."
+        },
+        {
+          "label": "Confirmer que la charge de travail utilise le sous-réseau où sont configurés le point de terminaison et la stratégie, puis vérifier les identifiants de ressources approuvés.",
+          "verdict": "best",
+          "outcome": "Le propriétaire peut détecter une incohérence d'emplacement ou d'identifiant sans élargir l'accès à d'autres comptes.",
+          "explain": "La stratégie s'applique dans le sous-réseau et le périmètre de ressources configurés. Vérifiez le chemin source réel et les identifiants approuvés avant de modifier la liste d'autorisation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - **Confondre un point de terminaison de service avec un point de terminaison privé.** L’application se connecte toujours au nom d’hôte du service et à son point de terminaison public. Choisissez Private Link lorsque l’adressage par point de terminaison privé est requis.
 - **Supposer que le point de terminaison verrouille à lui seul le compte.** Configurez le pare-feu du service de destination. Le point de terminaison fournit l’identité du sous-réseau pour ce contrôle.
 - **Utiliser une balise de service régionale comme liste d’autorisation de comptes.** Une balise régionale peut représenter de nombreuses adresses de service. Utilisez les définitions de ressources des stratégies de point de terminaison prises en charge pour établir une liste d’autorisation de ressources Storage.
 - **Associer une stratégie au mauvais sous-réseau.** La stratégie filtre le trafic du sous-réseau qui lui est associé. Vérifiez le réseau virtuel et le sous-réseau exacts après le déploiement.
 - **Supposer que l’autorisation réseau accorde l’accès aux données.** Les contrôles réseau et l’autorisation Storage sont distincts. Vérifiez les deux couches.
 - **Appliquer par analogie la fonctionnalité de stratégie Storage à un autre service.** Vérifiez que le service est pris en charge par les stratégies de point de terminaison avant de baser la conception sur cette fonctionnalité.
+:::
 
-## Points clés de l’examen
-
+:::exam-lens Points clés de l’examen
 - Reconnaître qu’un point de terminaison de service associe l’identité d’un sous-réseau au trafic vers un service Azure pris en charge.
 - Distinguer le point de terminaison de service du point de terminaison privé selon l’adressage et le modèle de connexion.
 - Choisir une stratégie de point de terminaison de service lorsque l’accès sortant à Azure Storage doit être limité à des ressources nommées.
 - Identifier l’association au sous-réseau et le pare-feu de destination comme deux points de configuration distincts.
 - Maintenir une distinction entre le filtrage réseau et l’autorisation des données basée sur l’identité.
+:::
 
 ## Résumé
 

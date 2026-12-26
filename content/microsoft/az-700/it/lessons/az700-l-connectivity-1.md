@@ -1,16 +1,55 @@
 ---
 id: az700-l-connectivity-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: it
 title: Progettare gateway VPN da sito a sito di Azure
-summary: Selezionare un modello VPN da sito a sito, la configurazione del gateway
-  e il progetto di disponibilità, quindi risolvere i problemi relativi alle route
-  e al percorso del tunnel.
+summary: Selezionare un modello VPN da sito a sito, la configurazione del gateway e il progetto di disponibilità, quindi risolvere i problemi
+  relativi alle route e al percorso del tunnel.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Design a site-to-site VPN connection
+  - Select an appropriate virtual network gateway stock-keeping unit
+  - Diagnose and resolve virtual network gateway connectivity issues
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: About VPN Gateway (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A virtual network gateway is composed of two or more Azure-managed VMs
+  - The gateway type determines how the virtual network gateway is used
+  - Route-based VPN gateways are built on a different platform
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+  title: Create a site-to-site VPN connection (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create a local network gateway
+  - Azure VPN gateway and your on-premises VPN device
+  - In this tutorial, you use the Azure portal
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: About gateway SKUs (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - SKU that satisfies your requirements based on the types of workloads
+  - They have zone-redundant options and are recommended for all new deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un distributore regionale di ricambi sta trasferendo in Azure i sistemi di inventario e spedizione. Il datacenter dispone di due circuiti Internet e di una coppia di firewall perimetrali, mentre l'applicazione Azure deve restare raggiungibile durante la manutenzione programmata di uno dei due dispositivi perimetrali. Una revisione del progetto rileva che la connessione proposta con un singolo gateway VPN lascerebbe un punto singolo di errore nascosto. È necessario scegliere la configurazione del gateway, selezionare uno SKU adeguato e creare una connessione da sito a sito (S2S) sul lato Azure senza confondere la ridondanza del gateway con la disponibilità completa dell'applicazione.
+:::
 
 ## Informazioni da conoscere
 
@@ -111,23 +150,27 @@ Per la modalità active-active, pianificare i due endpoint pubblici Azure e stab
 | Prefissi statici | Gli intervalli remoti cambiano raramente e sono gestiti tramite controllo delle modifiche | Aggiornare i prefissi del gateway di rete locale dopo ogni modifica approvata |
 | BGP | Lo scambio di route è supportato e riduce la manutenzione manuale delle route | Verificare lo stato dei peer, le route annunciate e i percorsi selezionati |
 
-## Insidie comuni
+:::predict La progettazione S2S proposta dal distributore usa una sola connessione al gateway VPN ed è prevista la manutenzione di uno dei firewall perimetrali; quale progettazione del gateway e della connessione va convalidata?
+Usare un gateway VPN active-active ridondante tra zone, rappresentando entrambi i firewall locali con connessioni supportate, quindi verificare le route e il failover su ciascun percorso. La resilienza delle istanze del gateway non dimostra da sola la disponibilità dell'applicazione; testare l'intero servizio durante una finestra controllata di manutenzione del firewall perimetrale.
+:::
 
+:::warning Insidie comuni
 - **Trattare un gateway di rete locale come se fosse il dispositivo remoto.** Contiene metadati Azure sull'endpoint remoto e sui prefissi. Il dispositivo VPN fisico o virtuale deve comunque avere una propria configurazione.
 - **Scegliere uno SKU del gateway da un diagramma non aggiornato.** Ricontrollare la matrice aggiornata di regioni e funzionalità. Convalidare insieme i requisiti di velocità effettiva, numero di tunnel, BGP e ridondanza.
 - **Definire altamente disponibile un singolo tunnel.** Identificare i domini di errore sia sul lato Azure sia sul lato del cliente. Testare il percorso alternativo durante una finestra controllata.
 - **Usare selettori basati su criteri quando servono funzionalità basate su route.** Confermare il requisito del partner e le limitazioni Azure prima di scegliere la modalità.
 - **Lasciare prefissi remoti obsoleti nel gateway di rete locale.** L'attivazione del tunnel non garantisce un routing corretto. Confrontare le tabelle di routing Azure e remote dopo ogni modifica della rete.
 - **Modificare le impostazioni IKE prima di verificare la raggiungibilità.** Verificare la raggiungibilità dell'endpoint pubblico, la gestione di UDP/IPsec, la sovrapposizione degli indirizzi e le route prima di modificare le proposte.
+:::
 
-## Contenuti d'esame
-
+:::exam-lens Contenuti d'esame
 - Associare il gateway di rete virtuale al lato Azure e il gateway di rete locale alla descrizione dell'endpoint remoto.
 - Confrontare i selettori basati su criteri con l'inoltro basato su route e riconoscerne i compromessi in termini di funzionalità.
 - Selezionare uno SKU del gateway VPN attualmente supportato solo dopo aver verificato la corrispondenza con le funzionalità e la capacità necessarie.
 - Distinguere tra modalità active-active, active-standby e ridondanza di zona, incluso il requisito relativo al perimetro del cliente.
 - Risolvere i problemi del tunnel, dello scambio di route, della route effettiva, dei criteri di sicurezza e del percorso di ritorno con verifiche separate.
 - Includere Azure Extended Network nell'ambito degli obiettivi S2S e sapere quando si applica uno scenario di estensione documentato.
+:::
 
 ## Riepilogo
 

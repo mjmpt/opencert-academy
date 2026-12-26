@@ -1,15 +1,48 @@
 ---
 id: az700-l-private-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: ko
 title: Azure Private Link service로 서비스 게시
-summary: Standard Load Balancer 뒤에 공급자 측 Private Link service를 구축하고, 승인을 관리하며, 소비자
-  엔드포인트 연결을 계획합니다.
+summary: Standard Load Balancer 뒤에 공급자 측 Private Link service를 구축하고, 승인을 관리하며, 소비자 엔드포인트 연결을 계획합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+  title: What is Azure Private Link service? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link service is the reference to your own service
+  - Your service that is running behind Azure Standard Load Balancer
+  - Consumers to your service can access it privately from their own VNets
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 금융 플랫폼이 여러 Azure 구독의 애플리케이션에서 사용하는 보고 API를 제공합니다. 현재 서비스 팀은 공용 엔드포인트를 게시하고 각 소비자와 액세스 키를 공유합니다. 보안 팀은 각 소비자가 자체 가상 네트워크를 통해 연결하고, 공급자가 모든 연결을 승인하기를 원합니다. Azure Private Link service를 사용해 공급자 측을 설계하고 소비자의 private endpoint 워크플로를 설명하는 것이 여러분의 역할입니다.
+:::
 
 ## 알아야 할 내용
 
@@ -63,28 +96,78 @@ private endpoint는 해당 VNet, 적절히 피어링된 VNet, VPN 또는 Express
 간단한 네트워크 개요는 다음과 같습니다.
 
 ```text
-Consumer app -> consumer private endpoint IP -> Private Link fabric
-             -> provider NAT IP -> Standard Load Balancer -> service instances
+소비자 앱 -> 소비자 프라이빗 엔드포인트 IP -> Private Link 패브릭
+             -> 공급자 NAT IP -> Standard Load Balancer -> 서비스 인스턴스
 ```
 
 화살표는 연결 방향을 나타냅니다. 공급자가 소비자의 VNet으로 세션을 시작할 수 있다는 뜻은 아닙니다. 보안 검토자가 백엔드에서 원래 소비자 원본 주소를 요구하면 공급자 측 NAT 동작을 설명하고, 추적을 위해 애플리케이션 ID 또는 별도로 지원되는 클라이언트 ID 신호를 사용하세요.
 
-## 흔히 발생하는 문제
+:::predict 소비자 비공개 엔드포인트에 비공개 IP가 있고 클라이언트도 서비스 이름을 해당 주소로 확인하지만 공급자 연결 상태는 Pending이다. 애플리케이션 팀이 먼저 서비스 리스너를 조사해야 하는가?
+먼저 양쪽 소유자와 공급자 측 승인 및 엔드포인트 프로비저닝을 확인한다. 소비자 측 네트워크 인터페이스와 DNS 응답이 있어도 Pending 승인은 연결을 사용할 수 없다는 뜻이다. 승인된 채널로 요청 리소스, 구독, 대상 환경을 확인한다. 승인 후 인증된 애플리케이션 요청을 테스트하고 연결 상태를 수락 증거로 보존한다.
+:::
 
+```oca-lab
+{
+  "id": "az700-private-link-provider-approval",
+  "type": "branch",
+  "title": "공급자 승인 및 소비자 권한 확인",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "소비자 엔드포인트에는 비공개 IP가 있고 DNS도 확인되지만 공급자 연결은 Pending이다. 온보딩 담당자는 먼저 무엇을 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "공급자와 대상 리소스 및 구독을 확인하고 승인받은 뒤 연결이 프로비저닝될 때까지 기다린다.",
+          "verdict": "best",
+          "outcome": "연결은 애플리케이션 테스트 전에 공급자가 정한 승인 경계를 거친다.",
+          "explain": "서비스 게시 및 연결 수락은 공급자가 제어한다. 소비자 측 네트워크 인터페이스와 DNS 응답만으로 연결 사용 가능성이 입증되지는 않는다.",
+          "next": "second"
+        },
+        {
+          "label": "애플리케이션이 즉시 서비스에 닿도록 엔드포인트를 공용 경로로 바꾼다.",
+          "verdict": "avoid",
+          "outcome": "공급자 요청이 해결되지 않은 상태에서 소비자가 의도된 비공개 서비스 연결을 우회한다.",
+          "explain": "Pending 요청은 승인된 연결이 아니다. 승인된 채널로 대상 리소스와 요청자를 확인하고 공급자 승인 및 프로비저닝을 기다린다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "연결이 Approved이고 API 요청은 서비스에 도달하지만 권한 오류가 반환된다. 두 팀은 다음에 무엇을 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "비공개 IP 연결은 클라이언트가 신뢰된다는 뜻이므로 대기 중인 모든 소비자 요청을 승인한다.",
+          "verdict": "avoid",
+          "outcome": "확인되지 않은 소비자에게 경로가 열릴 수 있지만 애플리케이션 권한 오류는 해결되지 않는다.",
+          "explain": "비공개 네트워크 위치가 호출자 신원이나 권한을 증명하지 않는다. 의도된 연결만 승인하고 애플리케이션 권한은 별도로 적용한다."
+        },
+        {
+          "label": "요청에 대한 애플리케이션 ID 및 권한 결정을 검토하고 비공개 엔드포인트 경로는 그대로 유지한다.",
+          "verdict": "best",
+          "outcome": "팀은 네트워크 연결과 서비스의 애플리케이션 액세스 결정을 분리한다.",
+          "explain": "Private Link는 비공개 연결을 제공하지만 애플리케이션 권한을 부여하지 않는다. 네트워크 액세스를 확대하지 말고 호출자 ID와 서비스 권한을 검증한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 공급자 리소스를 private endpoint라고 부르는 경우입니다. 공급자는 Private Link service를 게시하고, 소비자는 private endpoint를 만듭니다.
 - 표준 Private Link service 아키텍처에서 Basic Load Balancer를 사용하는 경우입니다. 문서화된 서비스 경로에는 Standard Load Balancer가 필요합니다.
 - NAT IP를 소비자 엔드포인트 주소로 취급하는 경우입니다. NAT IP는 공급자 측에서 변환된 원본 주소입니다.
 - 대기 중인 승인이 트래픽을 차단한다는 점을 잊는 경우입니다. 양쪽에서 연결 상태를 확인하세요.
 - 공급자가 소비자에게 연결을 시작할 수 있다고 가정하는 경우입니다. 단방향 연결은 소비자가 시작합니다.
 - 사설 연결을 유일한 권한 부여 제어로 사용하는 경우입니다. 애플리케이션 ID와 최소 권한 원칙도 적용하세요.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 공급자 측 Private Link service와 소비자 측 private endpoint를 구분합니다.
 - 표준 서비스 아키텍처에서 Standard Load Balancer와 공급자 NAT 서브넷을 식별합니다.
 - 소비자 연결에 별칭 또는 리소스 ID와 올바른 대상 하위 리소스를 사용합니다.
 - 대기 중, 승인됨, 거부됨, 연결 끊김 연결 상태를 해석합니다.
 - 필요한 범위와 신뢰 경계에 따라 Private Link service, 서비스 엔드포인트, VNet 피어링을 선택합니다.
+:::
 
 ## 요약
 

@@ -1,14 +1,48 @@
 ---
 id: az700-l-private-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: ja
 title: Azure Private DNS とハイブリッド ネットワークを使ってプライベート エンドポイントを統合する
 summary: サービスのホスト名を維持しながら、プライベート DNS、リゾルバー転送、ルート、オンプレミスからプライベート エンドポイントへのアクセスを計画します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+  title: Azure Private Endpoint DNS configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - correctly configure your DNS settings to resolve the private endpoint IP address
+  - A private DNS zone can be linked to your virtual network
+  - DNS resolution and access control are independent
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造業者は、本番 VNet 内の Azure Storage アカウントにプライベート エンドポイントを設定しています。オンプレミスのビルド システムは ExpressRoute のプライベート ピアリング経由で Azure に接続していますが、ビルド ネットワークからストレージのホスト名を引くと、依然としてパブリック アドレスが返されます。セキュリティ チームがパブリック アクセスをブロックしているため、VNet 接続が機能していてもビルドは失敗します。アプリケーションの接続文字列を変更せずに、DNS 解決を修正し、オンプレミスからの経路全体を検証する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -62,33 +96,37 @@ DNS チームは、到達可能なリゾルバー サブネットに Azure DNS P
 
 ```text
 nslookup stbuild01.blob.core.windows.net
-# Confirm the final answer is the private endpoint address.
+# 最終的な応答がプライベート エンドポイントのアドレスであることを確認する。
 
 tracert 10.50.8.12
-# Confirm the path enters the expected Azure private route.
+# 想定される Azure のプライベート ルートに経路が入ることを確認する。
 
 curl -I https://stbuild01.blob.core.windows.net/
-# Confirm the service responds through the hostname and policy.
+# ホスト名とポリシーを通じてサービスが応答することを確認する。
 ```
 
 コマンドは診断例です。認証されていない要求でも、DNS とトランスポートが機能していれば、ストレージ API が認可応答を返すことがあります。この応答はタイムアウトや名前解決エラーとは異なります。変更チケットには、リゾルバー、返されたアドレス、TCP の結果、エンドポイントの承認、アプリケーション ID の結果を記録してください。DNS が正しくてもルートが失敗する場合は、ネットワーク経路の担当者に連絡してください。トランスポートが機能してもサービスがアクセスを拒否する場合は、サービス ファイアウォール、エンドポイント接続の状態、ID の権限を確認してください。
 
-## よくある落とし穴
+:::predict ハイブリッド クライアントからプライベート エンドポイントのサブネットへルーティングできますが、ストレージ サービスの `nslookup` はオンプレミスのリゾルバーからパブリック アドレスを返します。ネットワーク チームは次に何を確認すべきですか。
+オンプレミスのクライアントから、構成済みリゾルバーと転送規則を経て Azure プライベート DNS のデータに至るまで、DNS の経路を追跡します。プライベート ゾーンのレコードとリゾルバーのリンクがクライアントから参照できることを確認し、接続済み VNet からの問い合わせ結果と比較します。プライベート エンドポイントへの経路があっても、サービスのホスト名がプライベートに解決されるとは限りません。サポートされる名前解決設計を使わず、エンドポイント IP を固定してはいけません。
+:::
 
+:::warning よくある落とし穴
 - VNet のプライベート DNS ゾーンがオンプレミス DNS から自動的に参照できると思い込む。到達可能なリゾルバーと条件付き転送を設定してください。
 - アプリケーションにプライベート IP をハードコードする。TLS とサービスのルーティングのため、サービスのホスト名を維持してください。
 - パブリック CNAME があることを、トラフィックがパブリック サービス経路を使っている証拠として扱う。名前解決チェーン全体を追跡し、最終的な応答を確認してください。
 - DNS の成功を認可と同一視する。エンドポイント承認、サービスのネットワーク ポリシー、ID を個別に確認してください。
 - Azure VM からしかテストしない。実際のオンプレミス クライアント ネットワークから DNS とルートのテストを繰り返してください。
 - 他のレコードやクライアントへの影響を考慮せず、使用中のパブリック DNS ゾーンをプライベート ゾーンに置き換える。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - エンドポイントの名前解決に使うプライベート DNS ゾーンのリンクとゾーン グループを計画する。
 - サポートされているリゾルバーと条件付き転送を通じて、オンプレミス DNS を Azure のプライベート ゾーンに接続する。
 - VPN または ExpressRoute 経由で、ハイブリッド クライアントからプライベート エンドポイント アドレスまでのルートを追跡する。
 - DNS の失敗、ルートの失敗、エンドポイント承認、サービス ファイアウォール、ID による拒否を区別する。
 - TLS とアプリケーションの接続動作を維持できるよう、サービス FQDN をそのまま使う。
+:::
 
 ## まとめ
 

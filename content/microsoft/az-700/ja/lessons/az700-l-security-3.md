@@ -1,14 +1,48 @@
 ---
 id: az700-l-security-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
 lang: ja
 title: Azure WAF ポリシーを設計および構成する
 summary: WAF ポリシーを適切な HTTP 適用ポイントに配置し、マネージドルールとカスタムルールを調整し、ログの証拠に基づいて検出から防止へ移行します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A WAF policy is a standalone Azure resource that contains
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+  - WAF operates only at Layer 7 and understands HTTP semantics
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-policy-settings
+  title: Policy settings for Web Application Firewall in Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A web application firewall (WAF) policy allows you to control access
+  - the WAF doesn't take any actions other than to monitor and log
+  - the WAF takes the specified action if a request matches a rule
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - All new Web Application Firewall's WAF settings
+  - In Detection mode, WAF doesn't block any requests
+  - matching rules defined in the Microsoft Managed Rulesets you selected are blocked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売企業は、Azure Front Door 経由で公開ストアフロントを運用し、Application Gateway の背後でリージョン注文アプリケーションを実行しています。セキュリティレビューでは、一般的な Web 攻撃に対するマネージド保護が求められていますが、アプリケーションチームには誤検知を引き起こす可能性のあるカスタムクエリパラメーターがあります。チームは、適切な WAF の配置を選び、安全にポリシーの動作を調整し、ポリシーを意図したリスナーまたはエンドポイントに関連付ける必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -80,22 +114,77 @@ resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPo
 
 防止モードに切り替えた後にリクエストがブロックされた場合、クライアントリクエストを WAF ログおよび一致したルールと照合します。イベントが正当なものであれば、安全性を保てる最小範囲の調整を特定します。悪意のあるものであれば、ブロックを維持し、ログをインシデントの証拠として使用します。403 はアプリケーションの認可や別のプロキシから返されることもあるため、アプリケーションの応答は個別に確認します。
 
-## よくある落とし穴
+### WAF 調整のレビュー演習
 
+要求の証拠を正確に記録します。製品、リスナーまたは経路、送信元、時刻、要求パス、一致した規則、動作、ログに記載されたコンポーネントです。Front Door と Application Gateway の両方が要求を検査する場合があるため、イベントを生成した適用箇所を特定します。エッジで応答が成功しても、リージョン ゲートウェイが同じ要求を受け付けたとは限りません。また、あるポリシーの除外設定は別のポリシーには引き継がれません。
+
+検出モードでは、所有者が調整中に一致を確認できますが、要求は遮断されません。防止モードでは、管理規則がアプリケーション固有のフィールドを疑わしいと判断し、正当な要求を遮断する場合があります。テスト環境で要求を再現し、アプリケーションがそのフィールドを必要とするかを判断したうえで、例外を最小のセレクターとポリシーに限定します。次に通常の業務要求と、代表的な攻撃に似た要求をテストします。ポリシー変更を適用する前に、アプリケーションとセキュリティの担当者と結果を確認します。誤検知を裏付ける証拠がない場合は、保護を維持してアプリケーションの動作を調査します。
+:::predict Application Gateway の WAF ポリシーは防止モードでパートナーの webhook を遮断しますが、Front Door 経由の店舗要求は成功します。WAF ログには管理規則と特定の要求フィールドが記録されています。ポリシー変更の前に、運用担当者は何を確認すべきですか。
+要求が想定した Application Gateway リスナーを通ったことを確認し、一致した規則とフィールドを調べて、正当な webhook を管理された環境で再現します。アプリケーションがそのフィールドを必要とする場合は、確認済みの変数とセレクターだけを対象とする狭い除外を検討し、正当な要求と攻撃に似た要求を再テストします。各ポリシーが異なる適用箇所を保護するため、Front Door の証拠は分けて扱います。一つの要求を復旧させるために管理規則セット全体を無効にしてはいけません。
+:::
+
+```oca-lab
+{
+  "id": "az700-waf-false-positive-scope",
+  "type": "branch",
+  "title": "ポリシーを弱めずに WAF の誤検知を一件調整する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "検出モードで、Application Gateway の WAF ログに、有効なパートナー webhook の `searchText` に対する管理規則の一致が記録されています。防止モードを有効にする前に、ポリシー所有者は何をすべきですか。",
+      "choices": [
+        {
+          "label": "有効な要求を再現し、必要なフィールドを確認してから、狭い除外と攻撃に似た要求をテストします。",
+          "verdict": "best",
+          "outcome": "悪意のあるパターンを引き続き検出できることを確認しながら、所有者は確認済みのアプリケーション競合を調整できます。",
+          "explain": "除外対象は、確認済みの最小の変数とセレクターにします。適用動作を変更する前に、業務トラフィックと代表的な攻撃に似た入力の両方を検証します。",
+          "next": "second"
+        },
+        {
+          "label": "有効な要求が一つ一致したため、管理規則セットを無効にする。",
+          "verdict": "avoid",
+          "outcome": "一致するすべてのトラフィックが安全だと確認せずに、広範な保護を取り除く変更です。",
+          "explain": "誤検知が一件あっても、無関係な管理検出を無効にする理由にはなりません。まず要求を再現し、正確な規則と変数を特定します。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "除外設定をテストしました。WAF が店舗とパートナーの経路を保護していると判断する前に、何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "ポリシー リソース名と店舗要求が一度成功したことを、両方の経路の証明として扱う。",
+          "verdict": "avoid",
+          "outcome": "店舗要求が成功しても、パートナー経路は保護されていない可能性があります。",
+          "explain": "ポリシーが存在するだけでは、すべての経路に関連付けられ適用されているとは証明できません。各製品の適用範囲と対応する要求の証拠を検証します。"
+        },
+        {
+          "label": "実際の Front Door と Application Gateway の適用範囲でポリシーの関連付けを確認し、意図しない直接経路が検査を迂回しないことも確かめます。",
+          "verdict": "best",
+          "outcome": "各要求経路が、その適用箇所向けのポリシーに到達することをレビューで確認します。",
+          "explain": "WAF ポリシーが保護するのは、関連付けられた適用範囲に到達するトラフィックだけです。実際の経路とリスナーを確認し、代替オリジン経路もテストします。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **本番ポリシーを検出モードのままにする。** 検出モードは一致を報告しますが、リクエストを許可します。調整が完了し、ブロック要件が有効になったら防止モードに移行します。
 - **ポリシーを関連付けずに作成する。** 実際の Front Door エンドポイント、または Application Gateway のリスナーとルートで、ポリシースコープを確認します。
 - **エッジポリシーがオリジンへの直接アクセスも保護すると想定する。** 代替の公開経路を確認し、意図した適用ポイントを迂回する経路を閉じます。
 - **1 件の誤検知に対して広範な除外を追加する。** 検証済みの正確なリクエスト要素とルールだけを除外します。
 - **サポート状況を確認せず、製品間でルールセットの選択をコピーする。** 階層、製品、現在のルールセットのバージョンを確認します。
 - **リクエストがブロックされたことだけで WAF が原因だと判断する。** 構成を変更する前に、タイムスタンプ、ポリシー、ルール、診断ログを照合します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トラフィックアーキテクチャに基づいて Front Door または Application Gateway の WAF 配置を選択する。
 - 検出モードと防止モードを区別し、リクエストへの影響を説明する。
 - マネージドルール、カスタムルール、範囲を限定した除外を使ってポリシーを構成する。
 - ドメイン、ゲートウェイ、リスナー、パスに適したポリシーの関連付けスコープを選ぶ。
 - ポリシーを調整する前に、WAF ログを使って誤検知を診断する。
+:::
 
 ## まとめ
 

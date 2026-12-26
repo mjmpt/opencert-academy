@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: it
 title: Scegliere e configurare Azure Load Balancer per il traffico regionale
-summary: Associare ambito e SKU di Load Balancer al carico di lavoro, quindi definire
-  con attenzione frontend, backend, probe, bilanciamento del carico e comportamento
-  in uscita.
+summary: Associare ambito e SKU di Load Balancer al carico di lavoro, quindi definire con attenzione frontend, backend, probe, bilanciamento del
+  carico e comportamento in uscita.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+  - flows are distributed according to configured
+  - backend pool instances can be Azure virtual machines
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview
+  title: Health probes in Azure Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - detects the health status of your application instances
+  - sends a request to the instances to check
+  - health probes support multiple protocols
+  - the interval value determines how frequently the health probe checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Una piattaforma regionale di biglietteria esegue la propria API su un Virtual Machine Scale Set. Una distribuzione deve mantenere il servizio raggiungibile mentre le istanze vengono sostituite, e il team operativo ha bisogno di un indirizzo stabile in uscita per la allowlist di un partner per i pagamenti. L’ingegnere di rete deve selezionare l’ambito corretto per il bilanciamento del carico e definire separatamente lo stato di integrità, la distribuzione in ingresso e la traduzione in uscita.
+:::
 
 ## Cosa occorre sapere
 
@@ -77,22 +105,26 @@ Per il traffico in uscita verso il partner, l’ingegnere documenta se lo stesso
 
 Il rilascio avviene per fasi. Prima, distribuire l’endpoint di integrità e confermarne la risposta da una rete autorizzata. Poi, aggiungere un backend e verificare lo stato della probe. Quindi, aggiungere la regola e testare sia il listener pubblico sia il traffico in uscita verso il partner. Infine, aumentare la dimensione del pool e osservare lo stato di integrità e la distribuzione delle connessioni. Durante il rollback, rimuovere o disabilitare la nuova regola prima di modificare il frontend esistente. Non eliminare un IP pubblico condiviso ancora usato da un altro servizio.
 
-## Errori comuni
+:::predict L’API di gestione ticket accetta il traffico dei clienti sul frontend TCP 443, è in ascolto sul backend TCP 8443 e mostra tutti i membri del pool non integri dopo l’aggiunta di una nuova probe. Quali impostazioni dovrebbe confrontare il tecnico prima di modificare la regola di bilanciamento?
+Controllare prima protocollo e porta della probe, percorso di readiness, risposta prevista e regole di sicurezza di rete dal subnet del Load Balancer. La mappatura delle porte frontend-backend può essere corretta mentre una probe diretta alla porta o al percorso sbagliato segna tutte le istanze come non disponibili. Confermare che l’applicazione restituisca la risposta integra documentata sul percorso configurato e che il pool backend contenga il set di scale previsto. Poi verificare lo stato della probe e l’associazione alla regola. Non dedurre la readiness backend dallo stato di alimentazione della VM e non modificare lo SNAT in uscita per risolvere un esito di integrità in ingresso. Quando un membro risulta integro, verificare separatamente il listener clienti e l’uscita verso i partner, poiché la distribuzione in ingresso e la traduzione dell’origine in uscita hanno configurazioni distinte.
+:::
 
+:::warning Errori comuni
 - Scegliere Load Balancer per l’instradamento degli URL. Esamina le tuple di trasporto, quindi usare un servizio consapevole di HTTP quando l’instradamento dipende da host o percorso.
 - Considerare una probe come una transazione utente completa. La probe dovrebbe indicare la readiness del backend senza far espellere tutte le istanze a causa dell’interruzione di una dipendenza esterna.
 - Presumere che una regola in ingresso dia alle istanze accesso in uscita. Configurare e verificare SNAT separatamente.
 - Usare l’affinità basata sull’IP di origine come sostituto dello stato di sessione condiviso. NAT, proxy o reti degli operatori possono concentrare molti utenti dietro un unico indirizzo.
 - Selezionare un frontend cross-region senza Load Balancer regionali e capacità regionale integra alle sue spalle.
 - Riutilizzare una porta frontend di produzione in una regola NAT in ingresso. Verificare l’unicità di protocollo e porta prima della distribuzione.
+:::
 
-## Contenuti d’esame
-
+:::exam-lens Contenuti d’esame
 - Associare la distribuzione TCP o UDP Layer 4 all’ambito appropriato di Load Balancer.
 - Distinguere i frontend pubblici da quelli interni e i progetti regionali da quelli cross-region.
 - Identificare il ruolo di pool backend, regola, frontend e health probe.
 - Separare i requisiti di bilanciamento del carico, NAT in ingresso e SNAT in uscita.
 - Riconoscere quando l’instradamento consapevole di HTTP richiede Application Gateway.
+:::
 
 ## Riepilogo
 

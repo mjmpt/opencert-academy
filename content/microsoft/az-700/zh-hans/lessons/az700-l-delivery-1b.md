@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: zh-hans
 title: 流量管理器和网关负载均衡器用于不同的流量交付路径
 summary: 为全局应用选择 DNS 终结点，并通过透明设备链路进行内联检查，然后规划运行状况和故障转移行为。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Each Traffic Manager profile applies one routing method
+  - determines which endpoint to return in the DNS response
+  - Priority routing when you want to use
+  - Weighted traffic-routing method allows you to distribute traffic evenly
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+  title: Gateway Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - designed for high performance and high availability scenarios
+  - high availability scenarios with third-party Network Virtual Appliances
+  - provides the bump-in-the-wire technology you need to
+  - maintains flow stickiness to a specific instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家媒体公司运营着两个区域 Web 平台，希望从其数据中心向 Azure 进行可控迁移。另一个需求是，安全团队必须通过供应商防火墙设备检查发往公共应用的流量，同时不更改应用路由。这些需求听起来像是负载均衡，但实际需要两种不同的机制：DNS 响应选择和透明网络设备链路。
+:::
 
 ## 需要了解的内容
 
@@ -50,22 +79,71 @@ DNS 缓存会影响实际观察到的流量分布。递归解析器和客户端�
 
 运维交接会明确每个运行状况信号的负责人。应用负责人维护就绪终结点。网络团队负责 DNS 配置文件配置和终结点监视。安全团队负责管理设备容量、特征码更新，以及供应商产品中的故障开放或故障关闭策略决策。这些职责边界可避免将 DNS 运行状况检查误认为内联防火墙运行正常的证明。
 
-## 常见误区
+:::predict 加权 Traffic Manager 配置文件设为将少量 DNS 答案指向新的 Azure 终结点，但某测试办公室仍连接到旧数据中心。该终结点运行正常。更改权重之前，运维人员应核实什么？
+检查多个递归解析器返回的 DNS 答案，以及办公室客户端观察到的 TTL 和缓存状态。Traffic Manager 通过 DNS 返回终结点信息；它不会代理每个请求，也不会重新分配现有会话。一个解析器可能为许多客户端保留旧答案，因此终结点运行正常且权重已配置，并不保证每个请求或每个办公室都会立即看到预期比例。确认配置文件方法、终结点状态和监控配置正确，然后将新鲜 DNS 响应与实际客户端连接进行比较。区域维护时，应在变更窗口中考虑缓存答案和现有连接。只有在团队弄清差异来自 DNS 缓存、解析器位置还是终结点选择之后，才更改权重。
+:::
+```oca-lab
+{
+  "id": "az700-delivery1b-dns-routing-v1",
+  "type": "branch",
+  "title": "检查 DNS 流量选择",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "加权 Traffic Manager 配置文件运行正常，但一些办公室客户端仍连接到旧终结点。运维人员应先比较什么？",
+      "choices": [
+        {
+          "label": "比较办公室各解析器返回的 DNS 答案和 TTL 行为。",
+          "verdict": "best",
+          "outcome": "团队能够识别缓存答案或解析器返回结果不均的情况。",
+          "explain": "Traffic Manager 返回 DNS 答案，解析器缓存会影响观察到的流量分布。",
+          "next": "failover"
+        },
+        {
+          "label": "更改后端 Load Balancer 规则，强制每个请求都发往 Azure。",
+          "verdict": "avoid",
+          "outcome": "更改了数据包路径设置，却没有解决 DNS 选择问题。",
+          "explain": "Traffic Manager 不会代理后续连接。"
+        }
+      ]
+    },
+    "failover": {
+      "prompt": "现在报告主终结点性能下降。变更负责人应如何向用户说明故障转移时间？",
+      "choices": [
+        {
+          "label": "新的 DNS 答案可以优先选择健康的备用终结点，但缓存答案和现有会话可能仍会继续使用。",
+          "verdict": "best",
+          "outcome": "维护计划考虑了解析器缓存和活动连接。",
+          "explain": "DNS 选择会影响后续解析和连接，不会影响已建立的会话。"
+        },
+        {
+          "label": "每个活动 TCP 会话都会立即转移到备用终结点。",
+          "verdict": "avoid",
+          "outcome": "该计划承诺了 DNS 无法实现的数据包迁移。",
+          "explain": "Traffic Manager 不在数据包路径中。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 将流量管理器当作反向代理。它返回 DNS 答案，客户端直接连接终结点。
 - 期望加权路由控制每个请求。DNS 缓存和持久会话会影响实际观察到的流量比例。
 - 将 HTTPS 监视当作证书验证。Microsoft 文档指出，探测会检查证书是否存在，而非其有效性。
 - 认为 DNS 故障转移会迁移活动连接。它会影响后续 DNS 查询和连接的终结点选择。
 - 用网关负载均衡器进行一般的区域流量分配，而非透明插入 NVA。
 - 让流量的一个方向绕过有状态设备。生产环境启用链路接入前，应验证流量对称处理和设备运行状况。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 区分基于 DNS 的终结点选择、数据包代理和第 4 层分配。
 - 根据需求选择优先级、加权、性能、地理、多值和子网路由。
 - 描述故障转移时考虑终结点监视和 DNS 缓存。
 - 识别网关负载均衡器是用于透明插入第三方 NVA 的服务。
 - 了解网关负载均衡器设计中的设备流量对称性和 VXLAN 隧道注意事项。
+:::
 
 ## 总结
 

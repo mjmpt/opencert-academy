@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: zh-hans
 title: 规划委派子网和公共 IP 资源
 summary: 使子网边界符合 Azure 服务要求，区分共享子网与专用服务子网，并规划公共 IP 前缀和自定义地址前缀。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗服务提供商正在为新的 Azure 区域制定统一的子网规划。其平台团队希望将一个委派的应用程序服务、Private Endpoints、Azure Firewall 和 Application Gateway 放入一个大型子网，以简化地址管理。安全架构师否决了该方案，因为这些服务的所有权和策略要求各不相同，并要求重新规划，同时支持稳定的出站允许列表。
+:::
 
 ## 需要了解的内容
 
@@ -80,22 +103,27 @@ az network public-ip prefix create \
 
 对于 BYOIP，团队不会直接将现有地址范围替换为 VNet 的专用地址空间。团队会确认公共前缀的所有权，并遵循自定义 IP 前缀引入流程。在通过验证且预配完成之前，团队不会从 Azure 宣告该范围。之后，团队才会部署兼容的公共 IP 资源，并安排外部 DNS 和防火墙变更。这样可以避免出现地址已从一个提供商撤回，却尚未能从另一个提供商访问的情况。
 
-## 常见陷阱
+:::predict 区域 VNet 已获批使用 `/20`。三个虚拟机需要稳定的出口地址，以便合作伙伴将其加入允许列表，另有两个虚拟机正在规划中。所有者在选择公共 IP 前缀之前应核实什么？
 
+确认 `/29` Public IP Prefix 提供八个地址，核实区域配额以及所选资源类型是否支持通过前缀分配地址，然后按记录的用途分别预留委派子网和服务子网。记录哪个团队负责子网策略变更，并且只关联已批准的出站资源。
+:::
+
+:::warning 常见陷阱
 - 将委派、服务终结点和 Private Endpoints 当作同义词。应将每项要求对应到相关网络机制。
 - 在为指定 Azure 服务保留的子网中放置无关资源。部署前确认服务是否要求使用专用子网。
 - 假设所有服务都允许共享子网。验证具体服务要求和预期策略边界。
 - 只根据当前地址数量确定公共 IP 前缀大小。前缀大小固定，整个范围都会计入配额。
 - 假设公共 IP 前缀会创建单独的公共 IP 资源。必须分别创建并关联单个地址。
 - 将 BYOIP 当作可以立即迁移地址。更改外部宣告之前，必须完成所有权验证和 Azure 预配。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据场景匹配服务的子网、委派以及专用或共享要求。
 - 区分子网委派、服务终结点和 Private Endpoint。
 - 识别何时需要连续且已知的公共地址范围，并按前缀大小计算配额。
 - 根据公共地址范围的所有者，选择 Azure 自有的公共 IP 前缀或自定义 IP 前缀。
 - 识别创建前缀后，还需要将单独的公共 IP 资源关联到受支持资源。
+:::
 
 ## 总结
 

@@ -1,15 +1,49 @@
 ---
 id: az700-l-private-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: de
 title: Private Endpunkte mit DNS und hybriden Netzwerken integrieren
-summary: Private DNS, Resolver-Weiterleitung, Routen und den Zugriff lokaler Netzwerke
-  auf private Endpunkte planen, wobei die Diensthostnamen erhalten bleiben.
+summary: Private DNS, Resolver-Weiterleitung, Routen und den Zugriff lokaler Netzwerke auf private Endpunkte planen, wobei die Diensthostnamen
+  erhalten bleiben.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+  title: Azure Private Endpoint DNS configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - correctly configure your DNS settings to resolve the private endpoint IP address
+  - A private DNS zone can be linked to your virtual network
+  - DNS resolution and access control are independent
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Hersteller hat einen privaten Endpunkt für ein Azure Storage-Konto in seinem Produktions-VNet. Ein lokales Build-System erreicht Azure über privates ExpressRoute-Peering, doch der Storage-Hostname wird vom Build-Netzwerk weiterhin zu einer öffentlichen Adresse aufgelöst. Das Sicherheitsteam blockiert den öffentlichen Zugriff, daher schlagen Builds trotz funktionierender VNet-Konnektivität fehl. Sie müssen die DNS-Auflösung korrigieren und den vollständigen lokalen Netzwerkpfad überprüfen, ohne die Verbindungszeichenfolgen der Anwendung zu ändern.
+:::
 
 ## Was Sie wissen müssen
 
@@ -63,33 +97,37 @@ Bei der Überprüfung werden alle Schritte erfasst:
 
 ```text
 nslookup stbuild01.blob.core.windows.net
-# Confirm the final answer is the private endpoint address.
+# Prüfen Sie, ob die endgültige Antwort die Adresse des privaten Endpunkts ist.
 
 tracert 10.50.8.12
-# Confirm the path enters the expected Azure private route.
+# Prüfen Sie, ob der Pfad die erwartete private Azure-Route nimmt.
 
 curl -I https://stbuild01.blob.core.windows.net/
-# Confirm the service responds through the hostname and policy.
+# Prüfen Sie, ob der Dienst über den Hostnamen und gemäß der Richtlinie antwortet.
 ```
 
 Die Befehle sind Diagnosebeispiele. Die Storage-API kann für eine nicht authentifizierte Anfrage eine Autorisierungsantwort zurückgeben, auch wenn DNS und Transport funktionieren. Diese Antwort unterscheidet sich von einer Zeitüberschreitung oder einem Fehler bei der Namensauflösung. Protokollieren Sie Resolver, zurückgegebene Adresse, TCP-Ergebnis, Endpunktgenehmigung und Ergebnis der Anwendungsidentität im Änderungs-Ticket. Ist DNS korrekt, aber die Route schlägt fehl, wenden Sie sich an die verantwortliche Stelle für den Netzwerkpfad. Funktioniert der Transport, verweigert der Dienst aber den Zugriff, prüfen Sie die Dienstfirewall, den Verbindungsstatus des Endpunkts und die Berechtigungen der Identität.
 
-## Häufige Fehler
+:::predict Ein Hybridclient kann das Subnetz des privaten Endpunkts erreichen. `nslookup` für den Speicherdienst liefert über den lokalen Resolver jedoch weiterhin eine öffentliche Adresse. Was sollte das Netzwerteam als Nächstes prüfen?
+Verfolgen Sie den DNS-Pfad vom lokalen Client über den konfigurierten Resolver und dessen Weiterleitungsregeln bis zu den privaten DNS-Daten in Azure. Prüfen Sie, ob der Client die Einträge der privaten Zone und die Resolververknüpfungen sehen kann. Vergleichen Sie die Antwort anschließend mit einer Abfrage aus dem verbundenen VNet. Eine Route zum privaten Endpunkt bewirkt nicht, dass der Diensthostname privat aufgelöst wird. Tragen Sie die IP-Adresse des Endpunkts nicht fest ein, anstatt den unterstützten Entwurf für die Namensauflösung zu verwenden.
+:::
 
+:::warning Häufige Fehler
 - Annehmen, dass eine private DNS-Zone eines VNets für lokales DNS automatisch sichtbar ist. Richten Sie einen erreichbaren Resolver und bedingte Weiterleitung ein.
 - Die private IP in einer Anwendung fest codieren. Verwenden Sie für TLS und das Dienstrouting weiterhin den Diensthostnamen.
 - Einen öffentlichen CNAME als Nachweis dafür ansehen, dass der Datenverkehr den öffentlichen Dienstpfad nutzt. Verfolgen Sie die vollständige Auflösungskette und prüfen Sie das endgültige Ergebnis.
 - Erfolgreiche DNS-Auflösung mit Autorisierung gleichsetzen. Prüfen Sie Endpunktgenehmigung, Dienstenetzwerkrichtlinie und Identität getrennt.
 - Nur von einer Azure-VM aus testen. Wiederholen Sie DNS- und Routentests im tatsächlichen lokalen Clientnetzwerk.
 - Eine aktive öffentliche DNS-Zone durch eine private Zone ersetzen, ohne andere Einträge und Clients zu berücksichtigen.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Verknüpfungen privater DNS-Zonen und Zonengruppen für die Namensauflösung von Endpunkten planen.
 - Lokales DNS über einen unterstützten Resolver und bedingte Weiterleitung mit privaten Azure-Zonen verbinden.
 - Die Route vom hybriden Client zur Adresse des privaten Endpunkts über VPN oder ExpressRoute nachverfolgen.
 - DNS-Fehler, Routenfehler, Endpunktgenehmigung, Dienstfirewall und Identitätsverweigerung unterscheiden.
 - Den Dienst-FQDN beibehalten, damit TLS und das Verbindungsverhalten der Anwendung gültig bleiben.
+:::
 
 ## Zusammenfassung
 

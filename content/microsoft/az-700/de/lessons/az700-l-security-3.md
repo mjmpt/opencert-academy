@@ -1,16 +1,49 @@
 ---
 id: az700-l-security-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
 lang: de
 title: Azure WAF-Richtlinien entwerfen und konfigurieren
-summary: WAF-Richtlinien am richtigen HTTP-Durchsetzungspunkt platzieren, verwaltete
-  und benutzerdefinierte Regeln abstimmen und anhand von Protokollen von der Erkennung
-  zur Verhinderung wechseln.
+summary: WAF-Richtlinien am richtigen HTTP-Durchsetzungspunkt platzieren, verwaltete und benutzerdefinierte Regeln abstimmen und anhand von Protokollen
+  von der Erkennung zur Verhinderung wechseln.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A WAF policy is a standalone Azure resource that contains
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+  - WAF operates only at Layer 7 and understands HTTP semantics
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-policy-settings
+  title: Policy settings for Web Application Firewall in Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A web application firewall (WAF) policy allows you to control access
+  - the WAF doesn't take any actions other than to monitor and log
+  - the WAF takes the specified action if a request matches a rule
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - All new Web Application Firewall's WAF settings
+  - In Detection mode, WAF doesn't block any requests
+  - matching rules defined in the Microsoft Managed Rulesets you selected are blocked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Einzelhandelsunternehmen betreibt einen öffentlichen Online-Shop über Azure Front Door und eine regionale Bestellanwendung hinter Application Gateway. Eine Sicherheitsüberprüfung verlangt verwaltete Schutzmaßnahmen gegen häufige Webangriffe. Das Anwendungsteam verwendet jedoch benutzerdefinierte Abfrageparameter, die falsch positive Ergebnisse auslösen können. Das Team muss den richtigen WAF-Standort auswählen, das Richtlinienverhalten sicher abstimmen und die Richtlinien an den vorgesehenen Listener oder Endpunkt binden.
+:::
 
 ## Was Sie wissen müssen
 
@@ -82,22 +115,77 @@ Für diese Richtlinienressource ist weiterhin eine Konfiguration verwalteter Reg
 
 Wenn eine Anforderung nach dem Wechsel zum Verhinderungsmodus blockiert wird, gleichen Sie die Clientanforderung mit dem WAF-Protokoll und der übereinstimmenden Regel ab. Ist das Ereignis legitim, ermitteln Sie die engste sichere Abstimmungsänderung. Ist es schädlich, lassen Sie die Blockierung bestehen und verwenden Sie das Protokoll als Nachweis für den Sicherheitsvorfall. Prüfen Sie die Anwendungsantwort separat, da auch die Anwendungsautorisierung oder ein anderer Proxy eine 403-Antwort verursachen kann.
 
-## Häufige Fehler
+### Beispielprüfung zur Feinabstimmung von WAF-Regeln
 
+Halten Sie Anfragenachweise genau fest: Produkt, Listener oder Route, Quelle, Zeitstempel, Anfragepfad, passende Regel, Aktion und die im Protokoll genannte Komponente. Front Door und Application Gateway können dieselbe Anfrage prüfen. Ermitteln Sie daher, welcher Durchsetzungspunkt das Ereignis erzeugt hat. Eine erfolgreiche Antwort am Edge belegt nicht, dass ein regionales Gateway dieselbe Anfrage angenommen hat. Auch gilt der Ausschluss einer Richtlinie nicht automatisch für eine andere.
+
+Der Erkennungsmodus kann helfen, Treffer während der Feinabstimmung zu beobachten, blockiert sie aber nicht. Im Präventionsmodus kann eine legitime Anfrage blockiert werden, wenn eine verwaltete Regel ein anwendungsspezifisches Feld als verdächtig einstuft. Wiederholen Sie die Anfrage in einer Testumgebung und klären Sie, ob die Anwendung das Feld benötigt. Begrenzen Sie jede Ausnahme auf den kleinsten Selektor und die kleinste Richtlinie. Testen Sie anschließend eine normale Geschäftsanforderung und eine repräsentative angriffstypische Anfrage. Prüfen Sie das Ergebnis gemeinsam mit den Zuständigen für Anwendung und Sicherheit, bevor Sie die Richtlinienänderung übernehmen. Belegen die Nachweise keinen Fehlalarm, lassen Sie den Schutz bestehen und untersuchen Sie stattdessen das Verhalten der Anwendung.
+:::predict Eine WAF-Richtlinie von Application Gateway im Präventionsmodus blockiert einen Partner-Webhook. Anfragen über Front Door an den Shop sind weiterhin erfolgreich. Das WAF-Protokoll nennt eine verwaltete Regel und ein bestimmtes Anfragefeld. Was sollte die zuständige Person vor einer Richtlinienänderung prüfen?
+Bestätigen Sie, dass die Anfrage über den vorgesehenen Application-Gateway-Listener einging. Prüfen Sie die passende Regel und das Feld und wiederholen Sie den legitimen Webhook in einer kontrollierten Umgebung. Benötigt die Anwendung dieses Feld, erwägen Sie nur einen gezielten Ausschluss für die bestätigte Variable und den Selektor. Testen Sie danach legitime und angriffstypische Anfragen erneut. Halten Sie die Nachweise von Front Door getrennt, da die Richtlinien unterschiedliche Durchsetzungspunkte schützen. Deaktivieren Sie nicht den gesamten Satz verwalteter Regeln, um eine einzelne Anfrage wieder zuzulassen.
+:::
+
+```oca-lab
+{
+  "id": "az700-waf-false-positive-scope",
+  "type": "branch",
+  "title": "Einen WAF-Fehlalarm gezielt abstimmen, ohne die Richtlinie zu schwächen",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Im Erkennungsmodus zeigt das WAF-Protokoll von Application Gateway bei einem gültigen Partner-Webhook einen Treffer einer verwalteten Regel auf `searchText`. Was sollte die für die Richtlinie zuständige Person vor dem Aktivieren des Präventionsmodus tun?",
+      "choices": [
+        {
+          "label": "Wiederholen Sie die gültige Anfrage, bestätigen Sie das erforderliche Feld und testen Sie einen gezielten Ausschluss sowie angriffstypische Anfragen.",
+          "verdict": "best",
+          "outcome": "Die zuständige Person kann den bestätigten Konflikt mit der Anwendung abstimmen und zugleich prüfen, ob bösartige Muster weiterhin erkannt werden.",
+          "explain": "Ausschlüsse sollten auf die kleinste bestätigte Variable und den kleinsten Selektor zielen. Prüfen Sie Geschäftsverkehr und repräsentative angriffstypische Eingaben, bevor Sie die Durchsetzung ändern.",
+          "next": "second"
+        },
+        {
+          "label": "Deaktivieren Sie den Satz verwalteter Regeln, weil eine gültige Anfrage einen Treffer ausgelöst hat.",
+          "verdict": "avoid",
+          "outcome": "Die Änderung entfernt weiter gefassten Schutz, ohne zu belegen, dass der gesamte passende Datenverkehr sicher ist.",
+          "explain": "Ein einzelner Fehlalarm rechtfertigt nicht, andere verwaltete Erkennungsregeln abzuschalten. Wiederholen Sie die Anfrage und ermitteln Sie zuerst die genaue Regel und Variable."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Der Ausschluss wurde getestet. Was muss geprüft werden, bevor der WAF-Schutz für Shop und Partnerroute als bestätigt gilt?",
+      "choices": [
+        {
+          "label": "Verlassen Sie sich auf den Ressourcennamen der Richtlinie und eine erfolgreiche Shop-Antwort als Nachweis für beide Routen.",
+          "verdict": "avoid",
+          "outcome": "Die Partnerroute kann weiterhin ungeschützt sein, obwohl die Shop-Anfrage erfolgreich ist.",
+          "explain": "Das Vorhandensein einer Richtlinie beweist weder ihre Zuordnung noch ihre Durchsetzung für jeden Pfad. Prüfen Sie jeden Produktgeltungsbereich und die zugehörigen Anfragenachweise."
+        },
+        {
+          "label": "Prüfen Sie die Zuordnung der Richtlinie an den tatsächlichen Geltungsbereichen von Front Door und Application Gateway. Bestätigen Sie anschließend, dass kein unbeabsichtigter direkter Pfad die Prüfung umgeht.",
+          "verdict": "best",
+          "outcome": "Bei der Prüfung wird bestätigt, dass jeder Anfragepfad die für seinen Durchsetzungspunkt vorgesehene Richtlinie erreicht.",
+          "explain": "Eine WAF-Richtlinie schützt nur Datenverkehr, der ihren zugeordneten Geltungsbereich erreicht. Prüfen Sie die tatsächliche Route und den Listener und testen Sie jeden alternativen Ursprungspfad."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Eine Produktionsrichtlinie im Erkennungsmodus belassen.** Der Erkennungsmodus meldet Übereinstimmungen, lässt die Anforderungen aber zu. Wechseln Sie nach abgeschlossener Abstimmung zum Verhinderungsmodus, wenn aktive Blockierung erforderlich ist.
 - **Eine Richtlinie ohne Zuordnung erstellen.** Prüfen Sie den Richtlinienumfang am tatsächlichen Front-Door-Endpunkt oder am Application-Gateway-Listener und an der Route.
 - **Annehmen, dass die Edge-Richtlinie den direkten Zugriff auf den Ursprung schützt.** Prüfen Sie alternative öffentliche Routen und schließen Sie Pfade, die den vorgesehenen Durchsetzungspunkt umgehen.
 - **Für einen Fehlalarm eine breite Ausnahme hinzufügen.** Nehmen Sie nur die genaue Anforderungskomponente und Regel aus, die überprüft wurden.
 - **Eine Regelsatzauswahl zwischen Produkten kopieren, ohne die Unterstützung zu prüfen.** Bestätigen Sie Tarifstufe, Produkt und aktuelle Regelsatzversion.
 - **Eine blockierte Anforderung als Beweis ansehen, dass der WAF sie verursacht hat.** Gleichen Sie Zeitstempel, Richtlinie, Regel und Diagnoseprotokolle ab, bevor Sie die Konfiguration ändern.
+:::
 
-## Prüfungsfokus
-
+:::exam-lens Prüfungsfokus
 - Front Door oder Application Gateway als WAF-Standort anhand der Datenverkehrsarchitektur auswählen.
 - Erkennungsmodus und Verhinderungsmodus unterscheiden und ihre Auswirkungen auf Anforderungen benennen.
 - Eine Richtlinie mit verwalteten Regeln, benutzerdefinierten Regeln und eng begrenzten Ausnahmen konfigurieren.
 - Einen geeigneten Zuordnungsumfang für Domänen, Gateways, Listener oder Pfade auswählen.
 - Einen Fehlalarm anhand von WAF-Protokollen diagnostizieren, bevor die Richtlinie abgestimmt wird.
+:::
 
 ## Zusammenfassung
 

@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: de
 title: 'Application Gateway: TLS- und Rewrite-Verhalten konfigurieren'
-summary: Lege fest, wo TLS terminiert, sichere Verschlüsselung zum Backend bei Bedarf
-  erhalten bleibt und Rewrite-Regeln an der richtigen Stelle der Anfrageverarbeitung
-  greifen.
+summary: Lege fest, wo TLS terminiert, sichere Verschlüsselung zum Backend bei Bedarf erhalten bleibt und Rewrite-Regeln an der richtigen Stelle
+  der Anfrageverarbeitung greifen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings
+  title: Azure Application Gateway HTTP settings configuration (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - for layer 7 proxy configurations that support HTTP and HTTPS protocols
+  - for layer 4 proxy (preview) configurations that support TLS
+  - host name application gateway allows for the connection
+  - pick host name from backend address
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - add, remove, or update HTTP request and response headers
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+  - application gateway evaluates the contents of the http(s) requests and responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Gesundheitsportal hat seinen öffentlichen TLS-Endpunkt zu Application Gateway verlagert. Bei einer Compliance-Prüfung stellt sich heraus, dass der Datenverkehr vom Gateway zum Dienst für Patientenakten weiterhin HTTP verwendet. Außerdem muss eine Legacy-Anwendung einen Antwortheader erhalten und einen alten URL-Pfad auf eine neue Route abbilden. Der Netzwerkingenieur muss die Transportsicherheit korrigieren und die Rewrites zugleich so eng begrenzen, dass keine anderen Anfragen verändert werden.
+:::
 
 ## Was Sie wissen müssen
 
@@ -54,22 +82,26 @@ Ein zusätzlicher Antwortheader wird eingefügt, um ein nachgelagertes Überwach
 
 Die Validierungsmatrix umfasst einen externen TLS-Handshake, die Prüfung von Zertifikatshostname und Ablaufdatum, den Status der Backend-Probe, ein passendes Rewrite, eine nicht passende Anfrage und den Zugriffslog der Anwendung mit dem endgültigen Backend-Pfad. Während des Rollouts verwendet ein Canary-Hostname den neuen Regelsatz. Leitet ein Rewrite gültigen Datenverkehr an eine nicht vorhandene Route weiter, entfernen Sie die Zuordnung des Rewrites oder stellen Sie den vorherigen Regelsatz wieder her, während Listener und Backend-Pool erhalten bleiben. So beschränkt sich das Rollback auf das geänderte Verhalten.
 
-## Häufige Fehler
+:::predict Der Listener für `records.fabrikam.example` schließt das TLS des Clients ab, doch Anfragen an den Records-Dienst schlagen fehl, seit die Verbindung vom Gateway zum Backend auf HTTPS über Port 8443 geändert wurde. Das Backendzertifikat nennt `records.internal.fabrikam.example`. Welche Prüfungen unterscheiden ein TLS-Identitätsproblem von einem Umschreibungsproblem?
+Prüfen Sie zuerst die Nachweise zum Backend-TLS: Bestätigen Sie, dass das Backend-Setting HTTPS über 8443 verwendet, das konfigurierte Verhalten für den Backend-Hostname zum Zertifikat und zur Diensterwartung passt und der Probe den erforderlichen Host und Bereitschaftspfad verwendet. Stellen Sie sicher, dass das Gateway-Subnetz diesen Port erreichen kann. Prüfen Sie danach das Anwendungsprotokoll für den Backendpfad und vergleichen Sie eine alte Anfrage mit einer Anfrage, die die Bedingung nicht erfüllt. Eine Umschreibung betrifft nur Anfragen, die ihrer Bedingung entsprechen. Eine Antwortheaderaktion kann keinen Handshake reparieren, der fehlschlug, bevor eine Backendantwort vorlag. Wenn die Regel nur den Pfad ändert, muss die Abfragezeichenfolge erhalten bleiben. So lässt sich feststellen, ob der Fehler beim Aufbau der Backendverbindung oder erst nach Eingang der Anfrage bei der Anwendung auftritt.
+:::
 
+:::warning Häufige Fehler
 - Annehmen, dass ein HTTPS-Listener den Abschnitt vom Gateway zum Backend automatisch verschlüsselt.
 - HTTPS zum Backend konfigurieren, ohne Hostname, Zertifikat, Port und Anforderungen der Probe aufeinander abzustimmen.
 - Ein URL-Rewrite verwenden, obwohl der Client zu einer neuen Adresse navigieren soll.
 - Einen Antwortheader ändern, um einen Fehler zu beheben, der auftritt, bevor eine Backend-Antwort vorliegt.
 - Ein breites Pfadmuster umschreiben, das auch Integritätsprüfungen oder statische Ressourcen erfasst.
 - Vergessen, Abfrageparameter bei einem URL-Rewrite beizubehalten oder bewusst umzuwandeln.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Listener-TLS und Backend-TLS als unabhängige Konfigurationsentscheidungen behandeln.
 - Backend-Hostname und Port auf das Backend-Zertifikat und die Anwendung abstimmen.
 - Ein internes URL-Rewrite von einer für den Client sichtbaren Weiterleitung unterscheiden.
 - Anwendungsfälle und Bedingungen für Rewrites von Anfrage- und Antwortheadern erkennen.
 - Rewrites sowohl mit passendem als auch mit nicht passendem Datenverkehr validieren.
+:::
 
 ## Zusammenfassung
 

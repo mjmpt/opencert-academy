@@ -1,15 +1,50 @@
 ---
 id: az700-l-connectivity-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: fr
 title: Routage des hubs virtuels et appareils virtuels réseau
-summary: Contrôlez les tables de routage de Virtual WAN, la propagation et les chemins
-  NVA tiers pour garantir un transit prévisible dans le cloud.
+summary: Contrôlez les tables de routage de Virtual WAN, la propagation et les chemins NVA tiers pour garantir un transit prévisible dans le cloud.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing
+  title: About virtual hub routing
+  checked: '2026-12-12'
+  expect:
+  - The routing capabilities in a virtual hub are provided by a router
+  - A virtual hub can contain multiple gateways
+  - A route includes its name, a label, a destination type
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub
+  title: About NVAs in a Virtual WAN hub
+  checked: '2026-12-12'
+  expect:
+  - Customers can deploy select Network Virtual Appliances
+  - Not all Network Virtual Appliances in Azure Marketplace
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub/route-table?view=azure-cli-latest
+  title: Azure CLI virtual hub route table reference
+  checked: '2026-12-12'
+  expect:
+  - List all route tables in the virtual hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise de logiciels connecte des VNets de développement, de production et de services partagés à un hub Virtual WAN. Un NVA de pare-feu tiers inspecte le trafic entre certains niveaux applicatifs et un centre de données connecté par ExpressRoute. Après une mise à jour des routes, un spoke atteint le centre de données, mais le trafic retour n’arrive pas. L’ingénieur réseau doit examiner l’association des routes, leur propagation et le comportement du prochain saut sans envoyer chaque préfixe à travers le NVA.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -56,12 +91,12 @@ Pour le sens retour, l’ingénieur vérifie que le routeur du centre de donnée
 Le rapport de dépannage doit consigner les chemins précis :
 
 ```text
-Flow: 10.30.4.12:ephemeral -> 10.90.8.25:443
-Spoke association: rt-app-inspection
-Destination route: 10.90.0.0/16 via hub NVA
-NVA egress route: 10.90.0.0/16 via ExpressRoute path
-Return route: 10.30.0.0/16 through the same hub inspection path
-Evidence: VM effective route, hub route table, NVA session log
+Flux : 10.30.4.12:éphémère -> 10.90.8.25:443
+Association spoke : rt-app-inspection
+Route de destination : 10.90.0.0/16 via hub NVA
+Route de sortie NVA : 10.90.0.0/16 via chemin ExpressRoute
+Route retour : 10.30.0.0/16 par le même chemin d’inspection du hub
+Éléments : route effective VM, table de routes du hub, journal de session NVA
 ```
 
 Les valeurs sont des exemples. Utilisez des adresses approuvées et évitez d’inclure des contenus de paquets sensibles dans un ticket. Après une modification, testez les deux sens ainsi qu’un deuxième flux applicatif. Vérifiez que les préfixes sans rapport avec la modification continuent d’emprunter les chemins prévus. Enregistrez les tables de routage avant et après afin qu’un retour arrière puisse rétablir les paramètres d’association ou de propagation précédents.
@@ -79,22 +114,27 @@ az network vhub route-table list \
 
 Examinez ensuite la table concernée et comparez ses préfixes et ses prochains sauts avec le flux de trafic prévu. La requête CLI ne valide ni la stratégie de sécurité propre au NVA ni le routage de retour.
 
-## Pièges courants
+:::predict Le flux `10.30.4.12:ephemeral -> 10.90.8.25:443` sélectionne `rt-app-inspection` et un prochain saut de destination via le NVA du hub, mais le spoke ne reçoit aucune réponse. Quels éléments du chemin l'opérateur doit-il comparer ensuite ?
 
+Vérifiez la route de sortie du NVA vers `10.90.0.0/16`, les traces de session de l'appliance et la route de retour pour `10.30.0.0/16` via le même chemin d'inspection avec état. Comparez la table de routage du hub et la route effective de la VM au flux attendu avant de modifier la propagation ou l'association. La route aller seule ne prouve pas que le paquet de retour a emprunté un chemin compatible.
+:::
+
+:::warning Pièges courants
 - Confondre l’association et la propagation. L’une sélectionne la table d’une connexion, l’autre détermine où ses routes sont apprises.
 - Envoyer tous les préfixes via un NVA sans vérifier sa capacité ni les routes de retour. Limitez l’inspection au trafic requis.
 - Supposer que la visibilité d’une route Azure prouve qu’un paquet a traversé l’appliance. Vérifiez la stratégie du NVA et les éléments de preuve de session.
 - Ignorer le routage asymétrique à travers un pare-feu avec état. Suivez les deux sens.
 - Déployer un modèle d’appliance générique non pris en charge et s’attendre à une intégration gérée au hub. Confirmez le produit et la méthode de déploiement pris en charge.
 - Déboguer uniquement depuis la machine virtuelle source. Examinez aussi le hub, le NVA et la route de retour côté destination.
+:::
 
-## Points clés de l’examen
-
+:::exam-lens Points clés de l’examen
 - Expliquer le routage du hub virtuel au moyen des tables, des associations, de la propagation et des étiquettes.
 - Identifier la table de routage et le prochain saut qui doivent gérer un flux.
 - Intégrer un NVA tiers pris en charge pour la connectivité cloud.
 - Diagnostiquer les routes manquantes et les chemins de retour asymétriques.
 - Conserver une inspection sélective et vérifier les effets sur les autres routes.
+:::
 
 ## Résumé
 

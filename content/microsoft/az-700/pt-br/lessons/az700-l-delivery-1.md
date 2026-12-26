@@ -1,15 +1,44 @@
 ---
 id: az700-l-delivery-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: pt-br
 title: Escolha e configure o Azure Load Balancer para tráfego regional
-summary: Associe o escopo e o SKU do Load Balancer à carga de trabalho e defina deliberadamente
-  o frontend, o backend, a sonda, o balanceamento de carga e o comportamento de saída.
+summary: Associe o escopo e o SKU do Load Balancer à carga de trabalho e defina deliberadamente o frontend, o backend, a sonda, o balanceamento
+  de carga e o comportamento de saída.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+  - flows are distributed according to configured
+  - backend pool instances can be Azure virtual machines
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview
+  title: Health probes in Azure Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - detects the health status of your application instances
+  - sends a request to the instances to check
+  - health probes support multiple protocols
+  - the interval value determines how frequently the health probe checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma regional de venda de ingressos executa sua API em um Virtual Machine Scale Set. Uma implantação precisa manter o serviço acessível enquanto as instâncias são substituídas, e a equipe de operações precisa de um endereço de saída estável para a lista de permissões de um parceiro de pagamentos. O engenheiro de rede deve selecionar o escopo de balanceamento de carga adequado e definir a integridade, a distribuição de entrada e a tradução de saída como decisões separadas.
+:::
 
 ## O que você precisa saber
 
@@ -76,22 +105,26 @@ Para a saída do parceiro, o engenheiro documenta se o mesmo endereço público 
 
 A implantação é feita em etapas. Primeiro, implante o endpoint de integridade e confirme sua resposta a partir de uma rede permitida. Em seguida, adicione um backend e verifique o estado da sonda. Depois, adicione a regra e teste tanto o listener público quanto a saída para o parceiro. Por fim, dimensione o pool e observe a integridade e a distribuição das conexões. Durante a reversão, remova ou desabilite a nova regra antes de alterar o frontend existente. Não exclua um IP público compartilhado que ainda seja usado por outro serviço.
 
-## Erros comuns
+:::predict A API de chamados recebe tráfego de clientes na porta TCP 443 da frente e escuta na porta TCP 8443 do backend. Depois que um novo probe foi adicionado, todos os membros do pool aparecem como não saudáveis. Que verificações isolam melhor a causa provável antes de alterar a regra de balanceamento?
+Primeiro confira o protocolo do probe, a porta do backend, o caminho de prontidão, a resposta esperada e as regras de segurança de rede a partir da sub-rede do Load Balancer. O mapeamento de porta da frente para o backend pode estar correto enquanto um probe direcionado à porta ou ao caminho errado marca todas as instâncias como indisponíveis. Confirme se a aplicação devolve a resposta saudável documentada no caminho configurado e se o pool de backend contém o conjunto de escala pretendido. Em seguida, examine o estado do probe e sua associação à regra. Não deduza a prontidão do backend pelo estado de energia da VM e não altere o SNAT de saída para corrigir um resultado de saúde de entrada. Quando um membro ficar saudável, teste o listener de clientes e a saída para parceiros como caminhos separados, pois a distribuição de entrada e a tradução de origem de saída têm configurações distintas.
+:::
 
+:::warning Erros comuns
 - Escolher o Load Balancer para roteamento por URL. Ele vê tuplas de transporte, então use um serviço que compreenda HTTP quando o roteamento depender do host ou do caminho.
 - Tratar uma sonda como uma transação completa do usuário. A sonda deve indicar a prontidão do backend sem fazer com que uma interrupção em uma dependência externa remova todas as instâncias.
 - Presumir que uma regra de entrada fornece acesso de saída às instâncias. Configure e verifique o SNAT separadamente.
 - Usar afinidade por IP de origem como substituto para o estado de sessão compartilhado. NAT, proxies ou redes de operadoras podem concentrar muitos usuários atrás de um endereço.
 - Selecionar um frontend entre regiões sem Load Balancers regionais e capacidade regional íntegra por trás dele.
 - Reutilizar uma porta de frontend de produção em uma regra de NAT de entrada. Verifique a exclusividade do protocolo e da porta antes da implantação.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe a distribuição TCP ou UDP da Camada 4 ao escopo adequado do Load Balancer.
 - Diferencie frontends públicos de internos e projetos regionais de projetos entre regiões.
 - Identifique a função do pool de backend, da regra, do frontend e da sonda de integridade.
 - Separe os requisitos de balanceamento de carga, NAT de entrada e SNAT de saída.
 - Reconheça quando o roteamento que entende HTTP exige o Application Gateway.
+:::
 
 ## Resumo
 

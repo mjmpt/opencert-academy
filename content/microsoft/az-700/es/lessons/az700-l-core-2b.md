@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: es
 title: Diseñar Azure DNS Private Resolver para la resolución híbrida de nombres
-summary: Usar puntos de conexión de entrada y salida, conjuntos de reglas de reenvío
-  y vínculos de VNet para resolver espacios de nombres de Azure y locales en una red
-  híbrida.
+summary: Usar puntos de conexión de entrada y salida, conjuntos de reglas de reenvío y vínculos de VNet para resolver espacios de nombres de Azure
+  y locales en una red híbrida.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un fabricante conecta su concentrador de Azure con dos centros de datos mediante ExpressRoute. El equipo de aplicaciones de Azure usa zonas DNS privadas, mientras que los centros de datos alojan zonas de fabricación y de directorio. Los administradores han estado manteniendo máquinas virtuales reenviadoras de DNS en cada región, y una actualización del servidor causó fallos intermitentes en la resolución. El equipo de red quiere un reenvío de DNS administrado con rutas claras en ambas direcciones.
+:::
 
 ## Lo que debes saber
 
@@ -82,22 +104,27 @@ Para la ruta inversa, el administrador DNS local configura un reenviador condici
 
 Durante una ventana de cambio controlada, el equipo compara los resultados de una consulta que se sabe que funciona con los de un nombre deliberadamente inexistente. La respuesta negativa prevista ayuda a distinguir un fallo de reenvío de un registro inexistente. El equipo registra la latencia, el servidor de destino y la VNet. Cuando el servidor DNS secundario del centro de datos no está disponible durante una prueba planificada, el equipo confirma que el servicio de resolución puede usar el otro destino accesible y que las búsquedas de nombres de la aplicación continúan.
 
-## Errores habituales
+:::predict Las VM reenviadoras regionales de DNS han causado fallos intermitentes de resolución, mientras que las cargas de trabajo de Azure y dos centros de datos necesitan resolver nombres privados en ambas direcciones. ¿Qué diseño administrado debería validar el equipo de red?
 
+Valide Azure DNS Private Resolver en el hub con subredes delegadas independientes de entrada y salida, un punto de conexión de salida y un conjunto de reglas de reenvío para `corp.example` dirigido a los dos servidores DNS de los centros de datos. Vincule el conjunto de reglas a la red spoke de la aplicación y confirme que las rutas y las reglas de seguridad DNS permiten los flujos previstos. El emparejamiento por sí solo no aplica el conjunto de reglas de reenvío a la red spoke.
+:::
+
+:::warning Errores habituales
 - Usar un punto de conexión de entrada para el reenvío de Azure a la red local. Los clientes de Azure necesitan un punto de conexión de salida y un conjunto de reglas de reenvío.
 - Crear una regla de salida sin vincular su conjunto de reglas a la VNet del cliente. El emparejamiento no equivale a una asociación al conjunto de reglas.
 - Reenviar un sufijo corporativo a un punto de conexión de entrada de Azure cuando los registros autoritativos solo existen en la red local. Elige servidores de destino que alojen la zona.
 - Suponer que el punto de conexión de entrada crea o expone todos los registros DNS privados. Los vínculos de zona y los registros deben seguir siendo correctos.
 - Olvidar las rutas o las reglas de firewall hacia los servidores DNS de destino. La configuración del servicio de resolución no proporciona conectividad de red.
 - Probar solo desde el concentrador. Valida la resolución desde cada VNet y cada grupo de clientes que use el conjunto de reglas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elige puntos de conexión de entrada o salida según la dirección de la consulta.
 - Sigue la relación entre el punto de conexión, el conjunto de reglas de reenvío, la regla, la asociación de VNet y el destino DNS.
 - Distingue la asociación al conjunto de reglas del emparejamiento de VNet y de los vínculos de zonas privadas.
 - Diagnostica los fallos de resolución y de conectividad teniendo en cuenta el cliente, el punto de conexión, la ruta, el conjunto de reglas y el servidor de destino.
 - Diseña rutas de consulta tanto de Azure a la red local como de la red local a Azure cuando los requisitos exijan resolución bidireccional.
+:::
 
 ## Resumen
 

@@ -1,15 +1,42 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: fr
 title: Planifier l’accès VPN point à site
-summary: Choisir des options compatibles de tunnel point à site et d’authentification,
-  puis valider les pools d’adresses, les profils clients, les routes et le DNS.
+summary: Choisir des options compatibles de tunnel point à site et d’authentification, puis valider les pools d’adresses, les profils clients,
+  les routes et le DNS.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une société de conseil doit permettre à ses ingénieurs d’accéder à des sous-réseaux Azure privés depuis des ordinateurs portables gérés pendant leurs déplacements. L’équipe de sécurité exige une authentification individuelle, une configuration contrôlée des clients et une procédure claire de renouvellement des certificats. Un pilote se connecte correctement depuis un ordinateur, mais échoue depuis un autre, car le système d’exploitation du client diffère et l’option de tunnel est incompatible. Vous devez choisir une conception point à site et mettre en place un déploiement reproductible des clients.
+:::
 
 ## Ce que vous devez savoir
 
@@ -59,13 +86,13 @@ Dans le portail, la procédure est la suivante : ouvrir la passerelle de réseau
 Une liste de contrôle du pilote distingue la connexion de l’accès au service :
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. Installer le client VPN approuvé et le profil actuel.
+2. S’authentifier avec l’identité attribuée ou le certificat émis.
+3. Confirmer que le client reçoit une adresse de 172.30.240.0/24.
+4. Confirmer que la route privée Azure prévue utilise l’interface VPN.
+5. Résoudre le nom du service interne avec le résolveur prévu.
+6. Se connecter au port applicatif approuvé.
+7. Se déconnecter et confirmer la suppression de la route client.
 ```
 
 Si l’authentification de l’utilisateur réussit, mais que le nom de l’application ne se résout pas, vérifiez les paramètres du serveur DNS et la route vers ce résolveur. Si le DNS résout le nom, mais que la connexion expire, inspectez les groupes de sécurité réseau (NSG), les règles de pare-feu, les routes effectives et le processus d’écoute de l’application. Si un appareil ne peut pas établir de tunnel, comparez la version du système d’exploitation, la version du client, le tunnel sélectionné, la validité du certificat et l’horodatage du profil généré avec ceux de l’appareil qui fonctionne.
@@ -74,22 +101,26 @@ Pour l’authentification par certificat, émettez un certificat client individu
 
 Lorsque l’équipe met à jour un préfixe d’adresses, elle crée une nouvelle version du profil, la teste sur les appareils pilotes, puis la déploie sur l’ensemble de la flotte. Elle annonce la date de retrait de l’ancien profil et supprime les packages obsolètes des canaux de distribution. Le guide opérationnel comprend une procédure de retour arrière et un contact d’assistance, mais ne publie ni identifiants partagés ni clés privées.
 
-## Pièges courants
+:::predict Un ordinateur portable géré se connecte en P2S, tandis qu'un second système d'exploitation échoue avec une option de tunnel incompatible ; que faut-il normaliser dans le déploiement ?
+Choisissez un type de tunnel pris en charge par chaque plateforme cliente et associez-le à la méthode d'authentification requise. Publiez un profil testé avec le pool d'adresses approuvé, les routes, le DNS et les instructions de renouvellement, puis validez-le sur chaque système d'exploitation pendant le pilote.
+:::
 
+:::warning Pièges courants
 - **Choisir un tunnel uniquement selon ses préférences.** Confirmez la prise en charge par la référence SKU de la passerelle, l’option d’authentification et chaque système d’exploitation client.
 - **Faire chevaucher le pool client avec d’autres plages.** Vérifiez-le par rapport à Azure, au centre de données, aux succursales et aux autres plages d’accès distant.
 - **Assimiler une connexion réussie à une autorisation réseau.** Testez séparément les routes, le DNS, les NSG, les pare-feu et les autorisations de l’application.
 - **Distribuer des profils obsolètes.** Attribuez une version à la configuration générée et réémettez-la lorsque les paramètres de la passerelle ou les exigences de routage changent.
 - **Utiliser des certificats sans contrôle de leur cycle de vie.** Définissez les procédures d’émission, de protection, d’expiration, de renouvellement et de révocation avant un déploiement étendu.
 - **Supposer que l’authentification Entra fonctionne avec n’importe quel protocole client.** Vérifiez le tunnel précis et le processus client pris en charge dans la documentation Microsoft actuelle.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Sélectionner un type de tunnel P2S en fonction de la plateforme cliente et des fonctionnalités requises.
 - Comparer l’authentification par certificat, Microsoft Entra ID et RADIUS, ainsi que leurs dépendances.
 - Identifier la référence SKU de la passerelle et la compatibilité des systèmes d’exploitation comme contraintes de conception.
 - Comprendre le pool d’adresses client, les routes, le DNS et le profil de configuration généré.
 - Diagnostiquer séparément les défaillances côté client, d’authentification, de passerelle et de chemin d’accès à l’application.
+:::
 
 ## Résumé
 

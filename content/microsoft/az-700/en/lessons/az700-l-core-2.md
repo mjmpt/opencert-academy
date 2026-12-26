@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail organization moves a web tier and a database into a new spoke VNet. The web servers can resolve public websites but cannot resolve the database's private name, while branch users still depend on an on-premises DNS server for internal names. You need a name-resolution design that works inside Azure and across the hybrid boundary.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,73 @@ For branch users, the organization cannot assume that linking a private zone to 
 
 For a public customer domain, the team hosts the public zone in Azure DNS only after coordinating the authoritative name server delegation. It verifies the public record from an external resolver and checks that the target endpoint and TLS certificate are ready. Private and public records can use related names, but the team treats their authoritative zones and client visibility as separate design decisions.
 
-## Common pitfalls
+:::predict The web tier resolves public names, but a VM in the new spoke cannot resolve `orders-db.internal.example`; the database has private address `10.22.4.10`. What should the DNS owner verify first?
 
+Confirm that the private DNS zone `internal.example` contains the intended A record and is linked to the application VNet. Resolve the name from a VM in that linked VNet, then check routing and network security separately if the returned private address is not reachable. Public name resolution does not establish that the private zone record or VNet link exists.
+:::
+
+```oca-lab
+{
+  "id": "az700-core2-private-dns-v1",
+  "type": "branch",
+  "title": "Separate private name resolution from reachability",
+  "start": "record",
+  "nodes": {
+    "record": {
+      "prompt": "Public names resolve from the spoke, but `orders-db.internal.example` does not. Which DNS check is the best first step?",
+      "choices": [
+        {
+          "label": "Verify the A record in `internal.example`, confirm the zone is linked to the application VNet, and test resolution there.",
+          "verdict": "best",
+          "outcome": "The result shows whether the VM can receive the intended private database address.",
+          "explain": "A private zone record is visible to a VNet through the appropriate link; public DNS success does not prove that private configuration exists.",
+          "next": "path"
+        },
+        {
+          "label": "Replace the VNet DNS design with a public record for the private database.",
+          "verdict": "avoid",
+          "outcome": "The change would expose the wrong name-resolution design and would not establish private-zone visibility.",
+          "explain": "The scenario requires private name resolution for a private database address."
+        }
+      ]
+    },
+    "path": {
+      "prompt": "The linked VM now resolves the name to `10.22.4.10`, but the application connection still fails. What evidence should the team check next?",
+      "choices": [
+        {
+          "label": "Add another copy of the same A record before checking the network path.",
+          "verdict": "avoid",
+          "outcome": "The duplicate record does not address the failed connection to the resolved address.",
+          "explain": "Once the expected address resolves, the remaining question is network reachability, not duplicate DNS data."
+        },
+        {
+          "label": "Review the effective route and applicable network security rule for the application-to-database flow.",
+          "verdict": "best",
+          "outcome": "The team can distinguish a DNS success from a separate connectivity failure.",
+          "explain": "A correct private answer does not prove a permitted route or TCP connection."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Assuming DNS configuration creates routes. Resolution returns an address; routing and firewall rules still control whether the client can reach it.
 - Changing a VNet's DNS server setting and expecting every running VM to change immediately. Plan for DHCP refresh or VM restart as applicable.
 - Linking a private DNS zone and expecting a custom DNS server to query it automatically. Configure a forwarding path for clients that use custom resolvers.
 - Creating a public zone without updating parent or registrar delegation. The zone is not authoritative to the internet until delegated.
 - Enabling private zone auto-registration for a use case that needs explicit service records. Use the registration behavior required by the zone's purpose.
 - Assuming Azure-provided DNS resolves every corporate private namespace. Provide a custom or managed forwarding design for those zones.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose Azure-provided DNS or custom DNS based on name sources and policy requirements.
 - Distinguish public authoritative zones from private zones linked to VNets.
 - Identify what a VNet link does and what it does not do.
 - Select auto-registration only for supported VM registration scenarios.
 - Trace the resolver path when Azure and on-premises clients need the same private names.
+:::
 
 ## Summary
 

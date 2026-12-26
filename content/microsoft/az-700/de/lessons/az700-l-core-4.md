@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: de
 title: Azure-Netzwerkzustand diagnostizieren und überwachen
-summary: Wählen Sie Network-Watcher-Diagnosen, Connection Monitor und Netzwerkeinblicke
-  abhängig von Umfang und Dauer des Netzwerkproblems aus.
+summary: Wählen Sie Network-Watcher-Diagnosen, Connection Monitor und Netzwerkeinblicke abhängig von Umfang und Dauer des Netzwerkproblems aus.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  title: Azure Network Watcher overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides a suite of tools to monitor, diagnose, view metrics
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-insights-overview
+  title: Azure Monitor Network Insights (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - It also provides access to network monitoring capabilities like Connection monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Team einer Einzelhandelsplattform erhält Meldungen, dass Checkout-VMs in einer Region zeitweise einen Zahlungsendpunkt nicht erreichen können. Der Helpdesk hat Screenshots einer grünen VM-Integritätsanzeige, aber keine Belege zu Paketverlusten, Routenauswahl oder der verantwortlichen Netzwerkkomponente. Die Betriebsleitung verlangt eine wiederholbare Diagnose und eine Überwachungsansicht, die den nächsten Vorfall erkennen kann.
+:::
 
 ## Was Sie wissen müssen
 
@@ -56,22 +78,26 @@ Ein nützlicher Vorfallbericht enthält Testquelle, Ziel, Protokoll, Port, Zeitf
 | Netzwerkeinblicke | Welcher Ressourcen- und Topologiekontext hilft, das Problem zu erklären? | Ressourcenansicht, Topologie und Einstiege zu Diagnosen |
 | Packet capture | Welche Pakete sind an der ausgewählten Schnittstelle vorhanden? | Protokollaufzeichnung für eine gezielte Analyse |
 
-## Häufige Fehler
+:::predict Die Checkout-VM meldet zeitweise Fehler bei TCP 443. IP flow verify lässt das angegebene ausgehende Tupel zu, und Next hop wählt die erwartete virtuelle Appliance. Welche Nachweise sollte das Team als Nächstes sammeln, um ein vorübergehendes Pfadproblem von einem Anwendungsausfall zu unterscheiden?
+Führen Sie Connection Monitor von repräsentativen Checkout-VMs zum Zahlungsendpunkt über einen geeigneten Beobachtungszeitraum aus und gleichen Sie Erreichbarkeit, Latenz und Paketverlust mit den Appliance-Protokollen und den Zeitstempeln der Anwendung ab. Die zulässige NSG-Entscheidung und die erwartete Route grenzen die offene Frage ein, belegen aber weder, dass die Appliance den Datenverkehr weitergeleitet hat, noch dass der Zahlungsdienst geantwortet hat. Auch ein einzelnes erfolgreiches Ergebnis von Connection troubleshoot schließt zeitweisen Verlust nicht aus. Verwenden Sie denselben Testendpunkt und dasselbe Protokoll, halten Sie fest, ob ein Hostname oder eine Adresse verwendet wird, und vergleichen Sie denselben Zeitraum in Überwachung und Dienstprotokollen. Zeigt die Überwachung einen stabilen Pfad, während Anwendungsfehler anhalten, kann die Anwendungsverantwortung die Listener- oder Abhängigkeitsgesundheit untersuchen. Fallen Beeinträchtigungen mit Appliance-Ereignissen zusammen, hat das Netzteam einen gezielt eingegrenzten Pfadfehler zu prüfen.
+:::
 
+:::warning Häufige Fehler
 - IP flow verify als Nachweis für den Zustand einer Anwendung von Ende zu Ende verwenden. Das Tool meldet eine Entscheidung zu einer Sicherheitsregel, aber keinen Listener-Status.
 - Next hop ausführen, wenn das Problem eine NSG-Verweigerung ist. Das Tool meldet die Weiterleitung, keine Regelauswertung.
 - Einen einzelnen Connection-troubleshoot-Test für ein zeitweise auftretendes Problem verwenden. Richten Sie eine laufende Überwachung für wiederholte Beobachtungen ein.
 - Eine Topologievisualisierung als Beweis für die ausgewählte Route behandeln. Überprüfen Sie die effektiven Routen an der Quellschnittstelle.
 - Flowprotokolle mit einer Paketerfassung verwechseln. Flowdatensätze enthalten Metadaten und zeigen keine Anwendungslastdaten.
 - Überwachungsdaten aus verschiedenen Zeiträumen oder von verschiedenen Zielen vergleichen. Stimmen Sie Endpunkt, Protokoll und Zeitstempel ab, bevor Sie Daten miteinander in Beziehung setzen.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Ordnen Sie IP flow verify Fragen zur Zulassung oder Verweigerung durch eine NSG zu.
 - Ordnen Sie Next hop Fragen zur Routenauswahl zu.
 - Unterscheiden Sie punktuelle Troubleshoot-Tests von kontinuierlichen Connection-Monitor-Tests.
 - Verwenden Sie Netzwerkeinblicke für Topologie- und Ressourcenkontext und überprüfen Sie anschließend Route und Richtlinie direkt.
 - Wählen Sie Packet capture, wenn Belege auf Protokollebene erforderlich sind, und begrenzen Sie den Umfang der Aufzeichnung.
+:::
 
 ## Zusammenfassung
 

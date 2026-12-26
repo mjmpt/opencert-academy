@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: ko
 title: 서브넷 위임 및 공용 IP 리소스 계획
-summary: 서브넷 경계를 Azure 서비스 요구 사항에 맞추고, 공유 및 전용 서비스 서브넷을 구분하며, 공용 IP 접두사와 사용자 지정 주소
-  접두사를 계획합니다.
+summary: 서브넷 경계를 Azure 서비스 요구 사항에 맞추고, 공유 및 전용 서비스 서브넷을 구분하며, 공용 IP 접두사와 사용자 지정 주소 접두사를 계획합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 의료 서비스 제공업체가 새 Azure 지역의 서브넷 계획을 표준화하고 있습니다. 플랫폼 팀은 주소 관리를 간소화하기 위해 위임된 애플리케이션 서비스, Private Endpoints, Azure Firewall, Application Gateway를 하나의 큰 서브넷에 배치하려 합니다. 보안 설계자는 서비스 소유권과 정책 요구 사항이 서로 다르다며 이 제안을 거부하고, 안정적인 아웃바운드 허용 목록도 지원하는 수정 계획을 요청합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -81,22 +103,27 @@ az network public-ip prefix create \
 
 BYOIP의 경우 팀은 기존 주소 범위를 VNet의 프라이빗 주소 공간에 그대로 대입하지 않습니다. 공용 접두사의 소유권을 확인하고 Custom IP Prefix 온보딩 절차를 따릅니다. 팀은 Azure에서 범위를 광고하기 전에 유효성 검사와 프로비저닝이 끝날 때까지 기다립니다. 그 후에야 호환되는 공용 IP 리소스를 배포하고 외부 DNS 및 방화벽 변경을 예약합니다. 이렇게 하면 한 공급자에서 주소가 철회된 뒤 다른 공급자에서 아직 도달할 수 없는 기간을 방지할 수 있습니다.
 
-## 흔한 실수
+:::predict 지역 VNet에 승인된 `/20`이 있다. VM 세 대는 파트너 허용 목록에 등록된 안정적 송신이 필요하고 두 대가 더 계획되어 있다. 공용 IP 접두사를 고르기 전에 무엇을 확인해야 하는가?
 
+`/29` Public IP Prefix가 주소 여덟 개를 제공하는지 확인하고 지역 할당량과 선택한 리소스 유형에서 접두사 기반 주소 지원 여부를 검증한 다음 용도가 문서화된 별도 위임 및 서비스 서브넷을 예약한다. 서브넷 정책 변경 담당 팀을 기록하고 승인된 아웃바운드 리소스만 연결한다.
+:::
+
+:::warning 흔한 실수
 - 위임, 서비스 엔드포인트, Private Endpoints를 같은 의미로 취급합니다. 각 요구 사항에 맞는 네트워크 메커니즘을 연결합니다.
 - 이름이 지정된 Azure 서비스 전용 서브넷에 관련 없는 리소스를 배치합니다. 배포 전에 해당 서비스의 전용 서브넷 규칙을 확인합니다.
 - 모든 서비스가 서브넷 공유를 허용한다고 가정합니다. 정확한 서비스 요구 사항과 의도한 정책 경계를 확인합니다.
 - 오늘 필요한 주소만 기준으로 Public IP Prefix 크기를 정합니다. 접두사 크기는 고정이며 전체 크기가 할당량에 반영됩니다.
 - Public IP Prefix가 개별 공용 IP 리소스를 만든다고 가정합니다. 개별 주소는 따로 만들고 연결해야 합니다.
 - BYOIP를 즉시 주소를 옮기는 작업으로 취급합니다. 외부 광고를 변경하기 전에 소유권 확인과 Azure 프로비저닝을 완료합니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 시나리오에 맞춰 서비스의 서브넷, 위임, 전용 또는 공유 요구 사항을 연결합니다.
 - 서브넷 위임과 서비스 엔드포인트 및 Private Endpoint의 차이를 구분합니다.
 - 연속된 알려진 공용 범위가 유용한 상황을 알아보고 접두사 크기 기준으로 할당량을 계산합니다.
 - 공용 범위의 소유자가 누구인지에 따라 Azure 소유 Public IP Prefix와 Custom IP Prefix 중에서 선택합니다.
 - 접두사 생성 후 개별 공용 IP 리소스를 지원되는 리소스에 연결해야 함을 식별합니다.
+:::
 
 ## 요약
 

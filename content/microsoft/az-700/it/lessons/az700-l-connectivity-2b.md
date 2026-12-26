@@ -1,15 +1,47 @@
 ---
 id: az700-l-connectivity-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: it
 title: Configurare l'autenticazione e i client point-to-site
-summary: Configurare i metodi di identità e i profili client point-to-site, quindi
-  diagnosticare i problemi di autenticazione, routing, DNS e specifici della piattaforma.
+summary: Configurare i metodi di identità e i profili client point-to-site, quindi diagnosticare i problemi di autenticazione, routing, DNS e
+  specifici della piattaforma.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Configure RADIUS authentication Configure authentication by using Microsoft Entra ID
+  - Implement a VPN client configuration file
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - Install the client certificate on each connecting client computer
+  - A P2S connection is established by starting it from the client computer
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway
+  title: Configure Microsoft Entra authentication for P2S VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - using the new Microsoft-registered Azure VPN Client App ID
+  - Configure P2S VPN gateway for Microsoft Entra ID authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un team di analisi sanitaria sta ampliando l'accesso remoto da un piccolo progetto pilota Windows a dispositivi Windows e macOS. L'architettura di sicurezza prevede l'accesso con Microsoft Entra, mentre un gruppo di contractor con account legacy continua ad autenticarsi tramite un servizio RADIUS. Il profilo del gateway attuale è stato generato prima che venissero approvati il nuovo pool client e le impostazioni DNS. Devi configurare il percorso di autenticazione, pubblicare un pacchetto client corretto e risolvere le segnalazioni degli utenti senza indebolire i controlli di accesso.
+:::
 
 ## Informazioni necessarie
 
@@ -56,14 +88,14 @@ L'operatore configura le impostazioni di autenticazione P2S nel blade del gatewa
 L'esecuzione pilota acquisisce un record diagnostico minimo:
 
 ```text
-User cohort: employee
-Client: Azure VPN Client, managed Windows device
-Profile version: p2s-2026-12-12.2
-Authentication: Microsoft Entra ID
-Assigned client address: 172.30.240.18
-Tunnel: connected
-Private DNS lookup: success
-Application TCP test: success
+Gruppo utenti: dipendente
+Client: Azure VPN Client, dispositivo Windows gestito
+Versione profilo: p2s-2026-12-12.2
+Autenticazione: Microsoft Entra ID
+Indirizzo client assegnato: 172.30.240.18
+Tunnel: connesso
+Ricerca DNS privata: riuscita
+Test TCP applicativo: riuscito
 ```
 
 Per il test dei contractor, l'ingegnere operativo verifica che il gateway possa raggiungere il server RADIUS e che il server registri la richiesta. L'account di test è autorizzato solo per il gruppo dei contractor. Il team ruota un segreto condiviso di test durante un'attività di manutenzione controllata e conferma che entrambi gli endpoint accettino il nuovo valore prima di chiudere la modifica.
@@ -80,22 +112,71 @@ Quando cambia il pool di indirizzi del gateway o il server DNS, l'amministratore
 | RADIUS | Decisione di autenticazione del servizio RADIUS centralizzato | Raggiungibilità del gateway e stato del servizio RADIUS | Evento del gateway e voce corrispondente nel log RADIUS |
 | Certificato | Certificato client concatenato alla radice attendibile configurata | Emissione, protezione della chiave privata, rinnovo e revoca | Catena del certificato, validità e archivio client |
 
-## Errori comuni
+:::predict Gli utenti Windows e macOS richiedono l'autenticazione Entra, mentre i contractor usano ancora RADIUS; il profilo client generato precede una modifica approvata del pool e del DNS. Che cosa va corretto per primo?
+Confermare i prerequisiti di autenticazione del gateway e il supporto delle piattaforme client, rigenerare il profilo con il pool e le impostazioni DNS approvati e distribuire il pacchetto corretto a ciascun gruppo. Testare separatamente il percorso RADIUS dei contractor e mantenerne l'ambito di accesso previsto.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-2b-client-auth-profile",
+  "type": "branch",
+  "title": "Pubblicare il profilo P2S corretto per ogni gruppo di utenti",
+  "start": "profile",
+  "nodes": {
+    "profile": {
+      "prompt": "Un pilot Windows e macOS richiede l'autenticazione Entra, ma il pacchetto corrente precede una modifica approvata del pool di indirizzi e del DNS. Che cosa deve fare per prima cosa il team?",
+      "choices": [
+        {
+          "label": "Modificare il vecchio pacchetto su ogni portatile e lasciare invariato il profilo del gateway.",
+          "verdict": "avoid",
+          "outcome": "Le configurazioni client possono divergere dal gateway e tra loro.",
+          "explain": "Il profilo deve corrispondere alle impostazioni approvate del gateway. Un pacchetto generato in modo ripetibile fornisce al pilot una configurazione coerente di route e DNS."
+        },
+        {
+          "label": "Verificare i prerequisiti del gateway e dei client, quindi generare e testare un nuovo profilo Entra con i valori approvati del pool e del DNS.",
+          "verdict": "best",
+          "outcome": "Il pacchetto corrisponde alla configurazione approvata corrente e alle piattaforme client testate.",
+          "explain": "Un vecchio pacchetto client può contenere impostazioni obsolete del pool o del DNS. Confermare il supporto della piattaforma e pubblicare un nuovo profilo prima della distribuzione.",
+          "next": "contractor"
+        }
+      ]
+    },
+    "contractor": {
+      "prompt": "I contractor continuano a usare RADIUS. Come va gestito il loro percorso di accesso durante il rollout di Entra?",
+      "choices": [
+        {
+          "label": "Mantenere RADIUS come percorso di autenticazione separato, documentato e testato, con l'ambito di utenti e rete previsto.",
+          "verdict": "best",
+          "outcome": "La migrazione del personale può proseguire senza ampliare o interrompere silenziosamente l'accesso dei contractor.",
+          "explain": "Lo scenario richiede due gruppi di autenticazione. Convalidare ciascun percorso e mantenerne esplicito l'ambito di accesso, anziché presumere che un solo profilo vada bene per entrambi."
+        },
+        {
+          "label": "Passare i contractor al profilo Entra senza verificare la preparazione delle identità o la compatibilità dei client.",
+          "verdict": "avoid",
+          "outcome": "I contractor potrebbero perdere l'accesso o ricevere un profilo i cui requisiti di autenticazione non possono soddisfare.",
+          "explain": "Prima di modificare un profilo, verificare metodo di autenticazione, preparazione degli utenti e supporto dei client per ciascun gruppo."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errori comuni
 - **Usare un profilo per una modalità di autenticazione errata.** Genera e distribuisci il pacchetto associato al tunnel e al metodo di identità configurati.
 - **Presumere che l'accesso con identità conceda un ampio accesso alla rete.** Applica l'autorizzazione di rete e delle applicazioni dopo l'autenticazione.
 - **Ignorare la raggiungibilità RADIUS.** Un criterio utente corretto non è utile se il gateway non riesce a contattare il server.
 - **Condividere chiavi private dei certificati.** Emetti credenziali adatte ai dispositivi e proteggine il ciclo di vita.
 - **Testare un solo sistema operativo.** Convalida le versioni client effettive, l'importazione dei profili e gli archivi dei certificati su ogni piattaforma supportata.
 - **Confondere lo stato della connessione con la riuscita di DNS o delle applicazioni.** Verifica il resolver, il nome privato, la route e la porta dell'applicazione come passaggi separati.
+:::
 
-## Focus sull'esame
-
+:::exam-lens Focus sull'esame
 - Configurare l'autenticazione Entra ID, RADIUS o tramite certificato solo con requisiti compatibili di tunnel e client.
 - Individuare il ruolo delle impostazioni del tenant, dell'assegnazione degli utenti, della raggiungibilità RADIUS e delle radici dei certificati attendibili.
 - Selezionare e distribuire il pacchetto di configurazione client corretto.
 - Risolvere i problemi di accesso, creazione del tunnel, route, DNS e accesso alle applicazioni come fasi distinte.
 - Riconoscere che i requisiti del sistema operativo e del software client influenzano la progettazione.
+:::
 
 ## Riepilogo
 

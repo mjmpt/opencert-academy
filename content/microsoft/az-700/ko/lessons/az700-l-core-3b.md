@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: ko
 title: 지원되는 NVA와 동적으로 경로를 교환하고 선택한 서브넷에 관리형 아웃바운드 원본 주소 변환을 제공하기
 summary: 지원되는 NVA와 동적으로 경로를 교환하고 선택한 서브넷에 관리형 아웃바운드 원본 주소 변환을 제공합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/route-server/overview
+  title: Azure Route Server overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Route Server is a fully managed Azure service
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview
+  title: Azure NAT Gateway overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A NAT gateway doesn't permit unsolicited inbound connections from the internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 미디어 회사는 Azure 워크로드와 경로를 교환하는 허브 네트워크 가상 어플라이언스 두 대를 운영합니다. 유지 관리 시간이 다가오자 네트워크 팀은 각 어플라이언스의 정적 경로 관리를 중단하려고 합니다. 별도의 애플리케이션 서브넷에는 공급업체 허용 목록에 등록할 예측 가능한 아웃바운드 원본 주소가 필요합니다. Azure Route Server가 어디에 적합한지, 두 번째 요구 사항을 NAT Gateway로 해결할 수 있는지 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -78,22 +101,73 @@ Route Server의 경우 NVA에서 BGP 피어링 상태와 광고된 경로를 확
 
 변경 기록에서는 제어 평면 증거와 데이터 평면 증거를 구분해야 합니다. BGP 세션이 established 상태라는 것은 라우팅 인접성이 형성되었다는 뜻이지 애플리케이션에 도달할 수 있다는 뜻은 아닙니다. NAT Gateway 연결은 서브넷 구성을 입증하지만 애플리케이션 연결의 성공을 입증하지는 않습니다. 롤백 시 명확한 기준이 있도록 변경 시간 동안 경로 출력, 어플라이언스 로그, 관찰된 이그레스 주소를 수집하세요.
 
-## 일반적인 실수
+:::predict 두 허브 NVA가 Azure와 BGP 경로를 교환하고 워크로드 서브넷에는 공급자 허용 목록용으로 안정적인 송신 주소가 필요하다. 이러한 별도 요구 사항을 충족하는 서비스는 무엇인가?
 
+Azure Route Server를 사용해 BGP를 지원하는 NVA와 경로를 동적으로 교환한 다음 학습 및 유효 경로를 검증한다. 워크로드 서브넷의 송신 원본 주소에는 승인된 공용 IP 리소스를 사용하는 NAT Gateway를 쓴다. Route Server는 패킷 전달 어플라이언스가 아니며 NAT Gateway는 인바운드 연결을 제공하거나 방화벽 정책을 대체하지 않는다.
+:::
+
+```oca-lab
+{
+  "id": "az700-core3b-route-egress-v1",
+  "type": "branch",
+  "title": "경로 교환과 송신 ID를 요구 사항에 맞춘다",
+  "start": "routes",
+  "nodes": {
+    "routes": {
+      "prompt": "허브 NVA가 BGP를 지원하고 팀은 각 어플라이언스의 정적 경로 관리를 중단하려 한다. 무엇을 평가해야 하는가?",
+      "choices": [
+        {
+          "label": "전용 서브넷에 Azure Route Server를 배포하고 BGP 피어를 구성한 다음 광고 및 학습된 접두사를 확인한다.",
+          "verdict": "best",
+          "outcome": "어플라이언스와 Azure의 경로 증거를 함께 검토하여 경로 교환을 확인할 수 있다.",
+          "explain": "Route Server는 경로를 교환하며 NVA는 계속 패킷을 전달하고 자체 정책을 적용한다.",
+          "next": "egress"
+        },
+        {
+          "label": "NAT Gateway를 사용해 NVA의 BGP 경로를 Azure 워크로드에 배포한다.",
+          "verdict": "avoid",
+          "outcome": "경로 교환 요구 사항은 여전히 해결되지 않는다.",
+          "explain": "NAT Gateway는 아웃바운드 원본 주소 변환을 제공하며 BGP 경로 교환 서비스가 아니다."
+        }
+      ]
+    },
+    "egress": {
+      "prompt": "별도 서브넷에는 공급자 허용 목록에 쓸 예측 가능한 공용 원본 주소가 필요하다. 소유자는 어떤 구성을 검증해야 하는가?",
+      "choices": [
+        {
+          "label": "NAT Gateway와 승인된 Standard 공용 IP 또는 접두사를 애플리케이션 서브넷에 연결한 다음 실제 송신 주소를 확인한다.",
+          "verdict": "best",
+          "outcome": "공급자는 서브넷이 실제로 사용하는 원본 주소를 허용 목록에 추가할 수 있다.",
+          "explain": "리소스 연결과 통제된 아웃바운드 검사를 통해 구성된 송신 ID를 검증한다."
+        },
+        {
+          "label": "Route Server를 사용해 서브넷의 송신 원본 주소를 안정화한다.",
+          "verdict": "avoid",
+          "outcome": "경로 교환만으로는 송신 주소 요구 사항을 충족하지 못한다.",
+          "explain": "Route Server는 경로를 교환하지만 NAT 원본 주소 변환을 제공하지 않는다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 일반적인 실수
 - Route Server를 패킷 전달 어플라이언스로 취급하는 것. 트래픽 전달과 자체 정책 적용은 계속 NVA가 담당합니다.
 - 전용 서브넷 요구 사항을 확인하지 않고 Route Server를 배포하는 것. 허브가 복잡해지기 전에 적절한 주소 공간을 확보하세요.
 - UDR로 명확히 관리할 수 있는 작고 고정된 경로 집합에 Route Server를 선택하는 것. 경로 변경 빈도와 운영 책임에 맞춰 서비스를 선택하세요.
 - NAT Gateway가 인바운드 연결을 제공할 것으로 기대하는 것. NAT Gateway는 아웃바운드 흐름과 원본 주소 변환에 사용됩니다.
 - NAT Gateway가 방화벽을 대체하거나 트래픽을 강제로 검사 경로로 보낼 것으로 가정하는 것. 선택한 경로와 정책 경로를 각각 확인하세요.
 - NAT Gateway가 여러 주소를 사용할 수 있는데 파트너 허용 목록에 주소 하나만 등록하는 것. 연결된 공용 주소를 모두 파트너와 조율하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - NVA와 Azure 간의 BGP 경로 교환이 Route Server의 사용 사례임을 파악합니다.
 - 동적 경로 교환과 패킷 검사 및 전달을 구분합니다.
 - 서브넷에 관리형 아웃바운드 연결과 알려진 공용 원본 주소가 필요하면 NAT Gateway를 선택합니다.
 - 요청하지 않은 인바운드 액세스나 방화벽 필터링에는 NAT Gateway를 선택하지 않습니다.
 - 경로 학습, 유효 경로, 서브넷 연결, 반환 경로를 각각 별도로 확인합니다.
+:::
 
 ## 요약
 

@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: ja
 title: Azure サービスの要件に合わせたサブネットとパブリック IP リソースの計画
-summary: サブネットの境界を Azure サービスの要件に合わせ、共有サブネットと専用サブネットを区別し、パブリック IP プレフィックスとカスタム アドレス
-  プレフィックスを計画します。
+summary: サブネットの境界を Azure サービスの要件に合わせ、共有サブネットと専用サブネットを区別し、パブリック IP プレフィックスとカスタム アドレス プレフィックスを計画します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療機関が、新しい Azure リージョンのサブネット計画を標準化しています。プラットフォーム チームは、アドレス管理を簡素化するため、委任されたアプリケーション サービス、Private Endpoint、Azure Firewall、Application Gateway を1つの大きなサブネットに配置しようとしています。セキュリティ アーキテクトは、サービスの所有者とポリシー要件が異なるため、この提案を却下し、安定した送信許可リストにも対応できる修正計画を求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -81,22 +103,27 @@ az network public-ip prefix create \
 
 BYOIP では、チームは既存のアドレス範囲を VNet のプライベート アドレス空間にそのまま置き換えません。パブリック プレフィックスの所有権を確認し、Custom IP Prefix のオンボーディング手順に従います。Azure から範囲を広告する前に、検証とプロビジョニングが完了するのを待ちます。その後で互換性のあるパブリック IP リソースをデプロイし、外部 DNS とファイアウォールの変更を予定します。これにより、あるプロバイダーからアドレスが引き上げられた後、別のプロバイダーから到達可能になるまでの空白期間を避けられます。
 
-## よくある落とし穴
+:::predict リージョンの VNet には承認済みの `/20` があり、三台の VM にはパートナーの許可リストに登録する固定の送信元アドレスが必要です。さらに さらに二台を追加する予定です。Public IP Prefix を選ぶ前に、所有者は何を確認すべきですか？
 
+`/29` の Public IP Prefix で八個のアドレスを利用できることを確認し、リージョンのクォータと、選択したリソースの種類でプレフィックス由来のアドレスがサポートされることを検証します。そのうえで、委任用とサービス用に分けたサブネットを、文書化された用途に応じて確保します。サブネットポリシー変更の担当チームを記録し、承認済みの送信リソースだけを関連付けます。
+:::
+
+:::warning よくある落とし穴
 - 委任、サービス エンドポイント、Private Endpoint を同じものとして扱う。それぞれの要件に適したネットワークの仕組みを対応付けます。
 - 名前が指定された Azure サービス用のサブネットに、無関係なリソースを配置する。デプロイ前に、そのサービスが専用サブネットを要求するか確認します。
 - すべてのサービスがサブネットの共有を許可すると考える。サービス固有の要件と、想定するポリシー境界を確認します。
 - Public IP Prefix のサイズを現在のアドレス数だけで決める。プレフィックスのサイズは固定で、全サイズがクォータに計上されます。
 - Public IP Prefix が個々のパブリック IP リソースも作成すると考える。個々のアドレスは別途作成して関連付けます。
 - BYOIP を即時のアドレス移行として扱う。外部への広告を変更する前に、所有権の検証と Azure のプロビジョニングを完了します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - シナリオに合わせて、サービスのサブネット、委任、専用または共有の要件を判断します。
 - サブネットの委任とサービス エンドポイント、Private Endpoint を区別します。
 - 連続した既知のパブリック範囲が役立つ状況を理解し、プレフィックス サイズに応じたクォータを考慮します。
 - パブリック範囲の所有者に基づいて、Azure 所有の Public IP Prefix と Custom IP Prefix を選びます。
 - プレフィックス作成後、個々のパブリック IP リソースをサポート対象のリソースに関連付ける必要があることを理解します。
+:::
 
 ## まとめ
 

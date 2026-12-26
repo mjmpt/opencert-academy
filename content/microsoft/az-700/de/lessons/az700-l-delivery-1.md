@@ -1,15 +1,44 @@
 ---
 id: az700-l-delivery-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: de
 title: Azure Load Balancer für regionalen Datenverkehr auswählen und konfigurieren
-summary: Load Balancer-Scope und SKU auf eine Workload abstimmen und Frontend, Backend,
-  Probe, Lastverteilung und ausgehendes Verhalten gezielt festlegen.
+summary: Load Balancer-Scope und SKU auf eine Workload abstimmen und Frontend, Backend, Probe, Lastverteilung und ausgehendes Verhalten gezielt
+  festlegen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+  - flows are distributed according to configured
+  - backend pool instances can be Azure virtual machines
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview
+  title: Health probes in Azure Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - detects the health status of your application instances
+  - sends a request to the instances to check
+  - health probes support multiple protocols
+  - the interval value determines how frequently the health probe checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine regionale Ticketing-Plattform betreibt ihre API auf einer Virtual Machine Scale Set. Bei einer Bereitstellung muss der Dienst erreichbar bleiben, während Instanzen ersetzt werden. Außerdem benötigt das Betriebsteam eine stabile ausgehende Adresse für die Zulassungsliste eines Zahlungspartners. Der Netzwerkingenieur muss den passenden Lastverteilungs-Scope auswählen und Integritätsprüfung, eingehende Verteilung und ausgehende Übersetzung als getrennte Entscheidungen festlegen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -76,22 +105,26 @@ Für den ausgehenden Datenverkehr zum Partner dokumentiert der Ingenieur, ob die
 
 Der Rollout erfolgt stufenweise. Zuerst wird der Integritätsendpunkt bereitgestellt und seine Antwort aus einem zugelassenen Netzwerk geprüft. Anschließend wird ein Backend hinzugefügt und der Status der Probe kontrolliert. Danach wird die Regel hinzugefügt und sowohl der öffentliche Listener als auch der ausgehende Datenverkehr zum Partner getestet. Zum Schluss wird der Pool skaliert und Integrität sowie Verbindungsverteilung werden beobachtet. Beim Rollback wird die neue Regel entfernt oder deaktiviert, bevor das vorhandene Frontend geändert wird. Löschen Sie keine gemeinsam genutzte öffentliche IP-Adresse, die noch von einem anderen Dienst verwendet wird.
 
-## Häufige Fehler
+:::predict Die Ticket-API nimmt Kundenverkehr über TCP 443 am Frontend an, lauscht am Backend auf TCP 8443 und meldet alle Poolmitglieder als fehlerhaft, seit ein neuer Probe hinzugefügt wurde. Welche Prüfungen grenzen die wahrscheinliche Ursache am besten ein, bevor die Load-Balancing-Regel geändert wird?
+Prüfen Sie zuerst Protokoll, Backend-Port, Bereitschaftspfad, erwartete Antwort und Netzwerksicherheitsregeln des Load-Balancer-Subnetzes für den Probe. Die Zuordnung vom Frontend- zum Backend-Port kann korrekt sein, während ein Probe am falschen Port oder Pfad jede Instanz als nicht verfügbar markiert. Bestätigen Sie, dass die Anwendung am konfigurierten Pfad ihre dokumentierte gesunde Antwort liefert und der Backend-Pool die vorgesehenen Skalierungsgruppen enthält. Prüfen Sie danach den Probe-Status und die Zuordnung zur Regel. Leiten Sie die Backend-Bereitschaft nicht aus dem VM-Energiezustand ab und ändern Sie ausgehendes SNAT nicht, um ein eingehendes Gesundheitsergebnis zu beheben. Sobald ein Mitglied als gesund gilt, testen Sie den Kundenlistener und den ausgehenden Partnerverkehr getrennt, denn eingehende Verteilung und ausgehende Quellübersetzung haben unterschiedliche Konfigurationen.
+:::
 
+:::warning Häufige Fehler
 - Load Balancer für URL-Routing auswählen. Er sieht Transport-Tupel. Verwenden Sie einen HTTP-fähigen Dienst, wenn das Routing vom Host oder Pfad abhängt.
 - Eine Probe als vollständige Benutzertransaktion behandeln. Sie sollte die Bereitschaft des Backends anzeigen, ohne bei einem Ausfall einer externen Abhängigkeit jede Instanz aus dem Pool zu entfernen.
 - Annehmen, dass eine eingehende Regel den Instanzen ausgehenden Zugriff ermöglicht. Konfigurieren und prüfen Sie SNAT separat.
 - Quell-IP-Affinität als Ersatz für gemeinsam genutzten Sitzungszustand verwenden. NAT, Proxys oder Carrier-Netze können viele Benutzer hinter einer Adresse bündeln.
 - Ein regionsübergreifendes Frontend auswählen, ohne dahinter regionale Load Balancer und fehlerfreie regionale Kapazität bereitzustellen.
 - Einen Produktionsfrontendport in einer eingehenden NAT-Regel wiederverwenden. Prüfen Sie vor der Bereitstellung die Eindeutigkeit von Protokoll und Port.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - TCP- oder UDP-Verteilung auf Layer 4 dem passenden Load Balancer-Scope zuordnen.
 - Öffentliche und interne Frontends sowie regionale und regionsübergreifende Entwürfe unterscheiden.
 - Die Aufgaben von Backendpool, Regel, Frontend und Integritätsprüfung erkennen.
 - Anforderungen an Lastverteilung, eingehendes NAT und ausgehendes SNAT voneinander trennen.
 - Erkennen, wann HTTP-fähiges Routing Application Gateway erfordert.
+:::
 
 ## Zusammenfassung
 

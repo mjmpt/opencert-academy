@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional ticketing platform runs its API on a Virtual Machine Scale Set. A deployment has to keep the service reachable while instances are replaced, and the operations team needs a stable outbound address for a payment partner allowlist. The network engineer must select the right load-balancing scope and define health, inbound distribution, and outbound translation as separate decisions.
+:::
 
 ## What you need to know
 
@@ -91,22 +91,26 @@ For partner egress, the engineer documents whether the same public address is ap
 
 The rollout is staged. First, deploy the health endpoint and confirm its response from a permitted network. Next, add one backend and verify the probe state. Then add the rule and test both the public listener and partner egress. Finally, scale the pool and observe health and connection distribution. During rollback, remove or disable the new rule before changing the existing frontend; do not delete a shared public IP that another service still uses.
 
-## Common pitfalls
+:::predict The ticketing API accepts customer traffic on frontend TCP 443, listens on backend TCP 8443, and shows all pool members unhealthy after a new probe was added. Which checks best isolate the likely cause before changing the load-balancing rule?
+Check the probe protocol, backend port, readiness path, expected response, and network security rules from the Load Balancer subnet first. The frontend-to-backend port mapping can remain correct while a probe aimed at the wrong port or path marks every instance unavailable. Confirm the application returns its documented healthy response at the configured path and that the backend pool contains the intended scale set. Then inspect probe status and the rule association. Do not infer backend readiness from VM power state, and do not change outbound SNAT to address an inbound health result. Once a member becomes healthy, test the customer listener and partner egress as separate paths because inbound distribution and outbound source translation have distinct configuration.
+:::
 
+:::warning Common pitfalls
 - Choosing Load Balancer for URL routing. It sees transport tuples, so use an HTTP-aware service when routing depends on host or path.
 - Treating a probe as a complete user transaction. A probe should indicate backend readiness without making an external dependency outage eject every instance.
 - Assuming an inbound rule gives instances outbound access. Configure and verify SNAT separately.
 - Using source-IP affinity as a substitute for shared session state. NAT, proxies, or carrier networks can concentrate many users behind one address.
 - Selecting a cross-region frontend without regional Load Balancers and healthy regional capacity behind it.
 - Reusing a production frontend port in an inbound NAT rule. Check protocol and port uniqueness before deployment.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Match Layer 4 TCP or UDP distribution to the appropriate Load Balancer scope.
 - Distinguish public from internal frontends and regional from cross-region designs.
 - Identify the role of a backend pool, rule, frontend, and health probe.
 - Separate load balancing, inbound NAT, and outbound SNAT requirements.
 - Recognize when HTTP-aware routing requires Application Gateway instead.
+:::
 
 ## Summary
 

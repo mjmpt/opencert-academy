@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: zh-hant
 title: Traffic Manager 與 Gateway Load Balancer 適用於不同的流量傳遞路徑
 summary: 為全球應用程式選擇 DNS 端點，並透過透明式設備串接進行內嵌檢查，接著規劃健康狀態與容錯移轉行為。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Each Traffic Manager profile applies one routing method
+  - determines which endpoint to return in the DNS response
+  - Priority routing when you want to use
+  - Weighted traffic-routing method allows you to distribute traffic evenly
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+  title: Gateway Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - designed for high performance and high availability scenarios
+  - high availability scenarios with third-party Network Virtual Appliances
+  - provides the bump-in-the-wire technology you need to
+  - maintains flow stickiness to a specific instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家媒體公司營運兩個區域性 Web 平台，並希望有管控地從資料中心遷移至 Azure。另外，安全團隊必須透過廠商防火牆設備檢查流向公開應用程式的流量，同時不變更應用程式路由。這些需求聽起來像負載平衡，但實際上需要兩種不同機制：DNS 回應選擇與透明式網路設備串接。
+:::
 
 ## 必須了解的內容
 
@@ -50,22 +79,71 @@ Gateway Load Balancer 不同於區域性或跨區域 Load Balancer，其用途�
 
 營運交接會明確指出各項健康訊號的負責人。應用程式負責人維護就緒端點。網路團隊管理 DNS 設定檔設定與端點監視。安全團隊管理設備容量、特徵碼更新，以及廠商產品中的失敗開放或失敗關閉原則決策。明確劃分責任，能避免將 DNS 健康檢查誤認為內嵌防火牆健康狀態的證明。
 
-## 常見陷阱
+:::predict 加權 Traffic Manager 設定檔預計將少量 DNS 回應導向新的 Azure 端點，但測試辦公室仍連到舊資料中心。端點健康正常。變更權重前，操作人員應驗證什麼？
+檢查多個遞迴解析器傳回的 DNS 回應，以及辦公室用戶端觀察到的 TTL 和快取狀態。Traffic Manager 會在 DNS 中回傳端點資訊；它不會代理每個請求，也不會重新分配既有工作階段。服務多名用戶端的單一解析器可能保留較早的回應，因此端點健康且權重已設定，不代表每個請求或每間辦公室都會立即看到預期比例。確認設定檔方法、端點狀態和監視設定正確，再將新的 DNS 回應與實際用戶端連線比較。區域維護時，在變更時段納入快取回應和既有連線的考量。只有在團隊理解差異來自 DNS 快取、解析器位置或端點選擇後，才變更權重。
+:::
+```oca-lab
+{
+  "id": "az700-delivery1b-dns-routing-v1",
+  "type": "branch",
+  "title": "檢查 DNS 流量選擇",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "加權 Traffic Manager 設定檔健康正常，但數個辦公室用戶端仍連到舊端點。操作人員應先比較什麼？",
+      "choices": [
+        {
+          "label": "比較辦公室解析器收到的 DNS 回應與 TTL 行為。",
+          "verdict": "best",
+          "outcome": "團隊可找出快取回應或解析器回應不均的情況。",
+          "explain": "Traffic Manager 回傳 DNS 回應，解析器快取會影響觀察到的分配結果。",
+          "next": "failover"
+        },
+        {
+          "label": "變更後端 Load Balancer 規則，強制每個請求都到 Azure。",
+          "verdict": "avoid",
+          "outcome": "這會改動封包路徑設定，卻沒有處理 DNS 選擇。",
+          "explain": "Traffic Manager 不會代理後續連線。"
+        }
+      ]
+    },
+    "failover": {
+      "prompt": "主要端點現在回報劣化。變更負責人應如何向使用者說明容錯移轉時間？",
+      "choices": [
+        {
+          "label": "新的 DNS 回應可能偏好健康的替代端點，但快取回應和既有工作階段可能持續使用。",
+          "verdict": "best",
+          "outcome": "維護計畫已考量解析器快取和作用中連線。",
+          "explain": "DNS 選擇會影響後續解析與連線，不會改變已建立的工作階段。"
+        },
+        {
+          "label": "每個作用中的 TCP 工作階段都會立即移至備援端點。",
+          "verdict": "avoid",
+          "outcome": "此計畫承諾 DNS 無法執行的封包遷移。",
+          "explain": "Traffic Manager 不在封包路徑中。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常見陷阱
 - 將 Traffic Manager 誤認為反向 Proxy。它會傳回 DNS 答案；用戶端會直接連線至端點。
 - 期待加權路由控制每個要求。DNS 快取與持續連線會影響觀察到的流量占比。
 - 將 HTTPS 監視當作憑證驗證。Microsoft 說明探查會檢查憑證是否存在，而非憑證是否有效。
 - 認為 DNS 容錯移轉會移動作用中的連線。它會影響後續 DNS 查詢與連線的端點選取。
 - 選用 Gateway Load Balancer 進行一般區域流量分配，而非透明式 NVA 插入。
 - 讓其中一個方向的流量繞過具狀態的設備。正式環境進行串接前，應驗證流量對稱處理與設備健康狀態。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 區分以 DNS 為基礎的端點選取、封包 Proxy 與第 4 層流量分配。
 - 根據需求選用優先順序、加權、效能、地理位置、多值與子網路路由。
 - 說明容錯移轉時，將端點監視與 DNS 快取納入考量。
 - 辨識 Gateway Load Balancer 是用來透明插入第三方 NVA 的服務。
 - 了解 Gateway Load Balancer 設計中的設備流量對稱性與 VXLAN 通道考量。
+:::
 
 ## 摘要
 

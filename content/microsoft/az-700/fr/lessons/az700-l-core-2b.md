@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: fr
 title: Concevoir Azure DNS Private Resolver pour la résolution de noms hybride
-summary: Utilisez des points de terminaison entrants et sortants, des ensembles de
-  règles de transfert et des liens de réseau virtuel pour résoudre les espaces de
-  noms Azure et locaux sur un réseau hybride.
+summary: Utilisez des points de terminaison entrants et sortants, des ensembles de règles de transfert et des liens de réseau virtuel pour résoudre
+  les espaces de noms Azure et locaux sur un réseau hybride.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un fabricant connecte son hub Azure à deux centres de données via ExpressRoute. L’équipe applicative Azure utilise des zones DNS privées, tandis que les centres de données hébergent les zones de fabrication et d’annuaire. Les administrateurs gèrent des machines virtuelles de transfert DNS dans chaque région, et une mise à jour serveur a provoqué des échecs de résolution intermittents. L’équipe réseau souhaite un transfert DNS géré avec des chemins clairement définis dans les deux sens.
+:::
 
 ## Ce que vous devez savoir
 
@@ -82,22 +104,27 @@ Pour le chemin inverse, l’administrateur DNS local configure un redirecteur co
 
 Pendant une fenêtre de changement contrôlée, l’équipe compare les résultats d’une requête connue comme fonctionnelle et d’un nom volontairement inexistant. La réponse négative attendue aide à distinguer un échec de transfert d’un enregistrement manquant. L’équipe consigne la latence, le serveur cible et le réseau virtuel. Lorsque le serveur DNS secondaire du centre de données est indisponible lors d’un test planifié, l’équipe confirme que le résolveur peut utiliser l’autre cible accessible et que les recherches de noms de l’application continuent de fonctionner.
 
-## Erreurs courantes
+:::predict Des VM de transfert DNS régionales provoquent des échecs de résolution intermittents, tandis que des charges Azure et deux datacenters ont besoin de noms privés dans les deux sens. Quelle conception gérée l'équipe réseau doit-elle valider ?
 
+Validez Azure DNS Private Resolver dans le hub avec des sous-réseaux entrants et sortants délégués distincts, un point de terminaison sortant et un jeu de règles de transfert pour `corp.example` ciblant les deux serveurs DNS des datacenters. Liez le jeu de règles au spoke applicatif et confirmez que les routes et les règles de sécurité DNS autorisent les flux prévus. Le peering seul n'applique pas le jeu de règles de transfert au spoke.
+:::
+
+:::warning Erreurs courantes
 - Utiliser un point de terminaison entrant pour le transfert d’Azure vers le réseau local. Les clients Azure ont besoin d’un point de terminaison sortant et d’un ensemble de règles de transfert.
 - Créer une règle sortante sans lier son ensemble de règles au réseau virtuel client. Une relation de peering ne constitue pas une association à un ensemble de règles.
 - Transférer un suffixe d’entreprise vers un point de terminaison entrant Azure alors que les enregistrements faisant autorité existent uniquement sur le réseau local. Choisissez des serveurs cibles qui hébergent la zone.
 - Supposer que le point de terminaison entrant crée ou expose tous les enregistrements Private DNS. Les liens de zone et les enregistrements doivent toujours être corrects.
 - Oublier les routes ou les règles de pare-feu vers les serveurs DNS cibles. La configuration du résolveur ne fournit pas la connectivité réseau.
 - Tester uniquement depuis le hub. Vérifiez la résolution depuis chaque réseau virtuel et chaque population de clients qui utilise l’ensemble de règles.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Choisir des points de terminaison entrants ou sortants selon la direction de la requête.
 - Retracer la relation entre le point de terminaison, l’ensemble de règles de transfert, la règle, l’association au réseau virtuel et la cible DNS.
 - Distinguer l’association à un ensemble de règles du peering de réseaux virtuels et de la liaison de zone privée.
 - Diagnostiquer les échecs de résolution et d’accessibilité en examinant le client, le point de terminaison, la route, l’ensemble de règles et le serveur cible.
 - Concevoir les chemins de requête d’Azure vers le réseau local et du réseau local vers Azure lorsque les exigences imposent une résolution bidirectionnelle.
+:::
 
 ## Résumé
 

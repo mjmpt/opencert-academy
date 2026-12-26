@@ -1,14 +1,41 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: ko
 title: P2S VPN 액세스 계획
 summary: 호환되는 P2S 터널 및 인증 옵션을 선택하고 주소 풀, 클라이언트 프로필, 경로 및 DNS를 검증합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 컨설팅 회사는 엔지니어들이 이동 중에 관리형 노트북으로 Azure 프라이빗 서브넷에 액세스할 수 있어야 합니다. 보안 팀은 개별 인증, 통제된 클라이언트 구성, 명확한 인증서 갱신 절차를 요구합니다. 파일럿에서 한 노트북은 성공적으로 연결되지만, 다른 노트북은 운영 체제가 다르고 호환되지 않는 터널 옵션을 사용해 연결에 실패합니다. P2S 설계를 선택하고 반복 가능한 클라이언트 배포 절차를 마련해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,13 +85,13 @@ VNet 또는 연결된 네트워크 접두사가 변경되면 게이트웨이를 
 파일럿 체크리스트는 연결과 서비스 액세스를 구분합니다.
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. 승인된 VPN 클라이언트와 최신 프로필을 설치한다.
+2. 할당된 ID 또는 발급된 인증서를 사용해 인증한다.
+3. 클라이언트가 172.30.240.0/24의 주소를 받는지 확인한다.
+4. 예상 Azure 프라이빗 경로가 VPN 인터페이스를 사용하는지 확인한다.
+5. 의도한 리졸버를 사용해 내부 서비스 이름을 확인한다.
+6. 승인된 애플리케이션 포트에 연결한다.
+7. 연결을 끊고 클라이언트 경로가 제거되었는지 확인한다.
 ```
 
 사용자 인증은 성공하지만 애플리케이션 이름이 확인되지 않으면 DNS 서버 설정과 해당 확인자로 가는 경로를 확인합니다. DNS 이름은 확인되지만 연결 시간이 초과되면 NSG, 방화벽 규칙, 유효 경로 및 애플리케이션 수신기를 검사합니다. 한 장치에서 터널을 설정할 수 없다면 운영 체제 버전, 클라이언트 버전, 선택한 터널, 인증서 유효성 및 생성된 프로필의 타임스탬프를 정상 작동 장치와 비교합니다.
@@ -73,22 +100,26 @@ VNet 또는 연결된 네트워크 접두사가 변경되면 게이트웨이를 
 
 팀은 주소 접두사를 업데이트할 때 새 프로필 버전을 만들고, 파일럿 장치에서 테스트한 다음, 장치군에 배포합니다. 이전 프로필의 사용 종료일을 알리고 배포 위치에서 오래된 패키지를 제거합니다. 운영 런북에는 롤백 절차와 지원 연락처를 포함하지만 공유 자격 증명이나 프라이빗 키는 공개하지 않습니다.
 
-## 일반적인 실수
+:::predict 관리되는 노트북 하나는 P2S로 연결되지만 다른 운영 체제에서는 호환되지 않는 터널 옵션으로 실패한다. 배포 표준은 무엇으로 정해야 하는가?
+각 클라이언트 플랫폼이 지원하는 터널 유형을 선택하고 필요한 인증 방법과 조합한다. 승인된 주소 풀, 경로, DNS, 갱신 안내가 포함된 검증 프로필을 게시하고 파일럿에서 각 운영 체제로 확인한다.
+:::
 
+:::warning 일반적인 실수
 - **선호도만으로 터널을 선택.** 게이트웨이 SKU, 인증 옵션 및 모든 클라이언트 운영 체제에서 지원되는지 확인합니다.
 - **클라이언트 풀의 주소 중복.** Azure, 데이터 센터, 지사 및 기타 원격 액세스 범위와 겹치는지 확인합니다.
 - **로그인 성공을 네트워크 권한 부여로 간주.** 경로, DNS, NSG, 방화벽 및 애플리케이션 권한을 각각 테스트합니다.
 - **오래된 프로필 배포.** 생성된 구성을 버전별로 관리하고 게이트웨이 설정이나 경로 요건이 변경되면 다시 발급합니다.
 - **수명 주기 제어 없이 인증서 사용.** 광범위한 배포 전에 발급, 보호, 만료, 갱신 및 해지를 정의합니다.
 - **모든 클라이언트 프로토콜에서 Entra 인증이 작동한다고 가정.** 최신 Microsoft 문서에서 정확히 지원되는 터널 및 클라이언트 절차를 검증합니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 클라이언트 플랫폼과 기능 요건에 따라 P2S 터널 유형을 선택합니다.
 - 인증서, Microsoft Entra ID 및 RADIUS 인증과 각 인증의 의존성을 비교합니다.
 - 게이트웨이 SKU와 운영 체제 호환성을 설계 제약으로 파악합니다.
 - 클라이언트 주소 풀, 경로, DNS 및 생성된 구성 프로필을 이해합니다.
 - 클라이언트 측 오류를 인증, 게이트웨이 및 애플리케이션 경로 오류와 구분해 진단합니다.
+:::
 
 ## 요약
 

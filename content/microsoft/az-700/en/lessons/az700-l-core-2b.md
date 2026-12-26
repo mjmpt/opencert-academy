@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturer connects its Azure hub to two datacenters over ExpressRoute. The Azure application team uses private DNS zones, while the datacenters host manufacturing and directory zones. Administrators have been maintaining DNS forwarder virtual machines in each region, and a server patch caused intermittent resolution failures. The network team wants managed DNS forwarding with clear paths in both directions.
+:::
 
 ## What you need to know
 
@@ -96,22 +96,27 @@ For the reverse path, the on-premises DNS administrator configures a conditional
 
 During a controlled change window, the team compares results from a known-good query and a deliberately nonexistent name. The expected negative response helps distinguish a forwarding failure from a missing record. It records latency, target server, and VNet. When the secondary datacenter DNS server is unavailable for a planned test, the team confirms that the resolver can use the other reachable target and that application name lookups continue.
 
-## Common pitfalls
+:::predict Regional DNS forwarder VMs have caused intermittent resolution failures, while Azure workloads and two datacenters need private names in both directions. What managed design should the network team validate?
 
+Validate Azure DNS Private Resolver in the hub with separate delegated inbound and outbound subnets, an outbound endpoint and a forwarding ruleset for `corp.example` targeting both datacenter DNS servers. Link the ruleset to the application spoke, and confirm the routes and DNS security rules permit the intended flows. Peering by itself does not apply the forwarding ruleset to the spoke.
+:::
+
+:::warning Common pitfalls
 - Using an inbound endpoint for Azure-to-on-premises forwarding. Azure clients need an outbound endpoint and a forwarding ruleset.
 - Creating an outbound rule without linking its ruleset to the client VNet. A peer relationship is not a ruleset association.
 - Forwarding a corporate suffix to an Azure inbound endpoint when the authoritative records exist only on premises. Choose target servers that host the zone.
 - Assuming the inbound endpoint creates or exposes every Private DNS record. Zone links and records must still be correct.
 - Forgetting routes or firewall rules to DNS target servers. Resolver configuration does not provide network connectivity.
 - Testing only from the hub. Validate resolution from every VNet and client population that uses the ruleset.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose inbound or outbound endpoints based on the direction of the query.
 - Trace the relationship among endpoint, forwarding ruleset, rule, VNet association, and DNS target.
 - Distinguish ruleset association from VNet peering and private zone linking.
 - Diagnose resolution versus reachability failures using the client, endpoint, route, ruleset, and target server.
 - Design both Azure-to-on-premises and on-premises-to-Azure query paths when requirements call for bidirectional resolution.
+:::
 
 ## Summary
 

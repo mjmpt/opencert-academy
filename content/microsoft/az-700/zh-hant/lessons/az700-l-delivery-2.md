@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: zh-hant
 title: 建立 Application Gateway 接聽程式、集區、探查與路由規則
 summary: 透過基本或路徑型規則，將面向用戶端的接聽程式連接至 HTTP 設定和健康的後端集區，並審慎設計擴縮與探查。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - application gateway accepts incoming traffic on one or more listeners
+  - request routing rule that's associated with the listener
+  - route requests to different backend pools based on the URL path
+  - health of the server is determined by a health probe
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - automatically stops sending traffic to any server
+  - default probe uses the port number
+  - Custom Probes to configure them your way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某區域保險入口網站正將客戶網站和理賠 API 移至單一 Application Gateway 之後。公用主機名稱應提供網站服務，`/claims/*` 應導向獨立的 API 集區，而不健康的執行個體必須停止接收新要求。容量審查也要求評估：應手動設定固定執行個體數量，還是讓閘道隨理賠流量變化自動調整規模。
+:::
 
 ## 必須了解的內容
 
@@ -53,12 +82,12 @@ Application Gateway 在應用程式層運作，處理 HTTP 和 HTTPS 流量。�
 設定模型如下：
 
 ```text
-frontend:      public IP, TCP 443
-listener:      HTTPS, host api.fabrikam.example, certificate api-cert
-rule:          basic, listener api-listener
-backend pool:  pool-claims, claims service instances
-backend:       HTTPS 443, host api.fabrikam.example
-probe:         HTTPS /ready, host api.fabrikam.example
+前端：公用 IP，TCP 443
+接聽程式：HTTPS，主機 api.fabrikam.example，憑證 api-cert
+規則：basic，接聽程式 api-listener
+後端集區：pool-claims，理賠服務執行個體
+後端：HTTPS 443，主機 api.fabrikam.example
+探查：HTTPS /ready，主機 api.fabrikam.example
 ```
 
 這是一張審查用示意圖，不是可部署的 CLI 操作紀錄。在變更線上閘道前，工程師會在入口網站或部署範本中確認接聽程式主機名稱、前端連接埠、憑證繫結、後端通訊協定、探查主機和集區成員。工程師會從外部用戶端進行測試，並在閘道的監視檢視中檢查後端健康狀態。TLS 交握失敗通常指向接聽程式憑證或通訊協定設定。接聽程式健康但所有後端都不健康，通常指向探查路徑、主機、連接埠、憑證、名稱解析或網路存取問題。
@@ -67,22 +96,26 @@ Web 層的平日需求可預測，而理賠流量會在重大天氣事件後急�
 
 部署時，團隊會新增接聽程式和規則，並與現有路由並行運作。新主機名稱通過憑證和健康檢查後，團隊會在核准的時段變更 DNS。回復時會將 DNS 指回現有端點，並在檢查連線和記錄後才移除新規則。切換期間會避免變更新舊規則共用的後端設定，因為這可能同時改變兩條路徑。
 
-## 常見陷阱
+:::predict 新的 `api.fabrikam.example` 接聽程式具有有效憑證並接受外部 HTTPS，但理賠後端標示不健康，儘管 VM 正在執行。工程師在擴增閘道前應比較哪些設定？
+比較後端設定與自訂探查的通訊協定、連接埠、主機名稱、路徑和預期回應，接著確認 Application Gateway 子網路的名稱解析與網路存取。後端使用 HTTPS 443，且需要 API 主機名稱，因此即使處理程序正在執行，使用預設主機或不相關根路徑的探查仍可能失敗。檢查後端憑證與服務在 `/ready` 的回應，並確認子網路規則允許探查流量。擴增只增加閘道容量，無法修正主機、憑證或就緒測試不相符。修正特定不符後，先驗證後端健康狀態和經接聽程式的實際請求，再調整容量限制。
+:::
 
+:::warning 常見陷阱
 - 需求取決於 HTTP 主機或 URL 路徑，卻使用 Load Balancer。
 - 建立接聽程式時，未確認 DNS 和憑證主機名稱是否相符。
 - 假設後端集區成員的 VM 正在執行，就代表該成員健康。
 - 後端需要主機標頭或就緒路徑，卻只探查根頁面。
 - 讓範圍較廣的路徑模式遮蔽更特定的應用程式路由。
 - 啟用自動調整時，子網路位址空間或後端容量不足。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 說明前端、接聽程式、路由規則、後端設定、集區和探查之間的關係。
 - 選擇基本或多網站接聽程式，以及基本或路徑型路由。
 - 診斷不健康的後端時，檢查探查通訊協定、主機、連接埠、路徑和網路存取。
 - 在容量和子網路限制下，比較手動執行個體數量與自動調整。
 - 區分區域 Application Gateway 的職責與全域流量選擇。
+:::
 
 ## 摘要
 

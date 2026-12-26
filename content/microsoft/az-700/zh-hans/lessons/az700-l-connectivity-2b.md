@@ -1,14 +1,46 @@
 ---
 id: az700-l-connectivity-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: zh-hans
 title: 配置点到站点身份验证和客户端
 summary: 配置点到站点身份验证方法和客户端配置文件，然后诊断身份验证、路由、DNS 和平台特定故障。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Configure RADIUS authentication Configure authentication by using Microsoft Entra ID
+  - Implement a VPN client configuration file
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - Install the client certificate on each connecting client computer
+  - A P2S connection is established by starting it from the client computer
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway
+  title: Configure Microsoft Entra authentication for P2S VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - using the new Microsoft-registered Azure VPN Client App ID
+  - Configure P2S VPN gateway for Microsoft Entra ID authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家医疗保健分析团队正在将远程访问从小规模 Windows 试点扩展到 Windows 和 macOS 设备。安全架构要求使用 Microsoft Entra 登录，而一个旧有承包商组仍通过 RADIUS 服务进行身份验证。当前网关配置文件是在新客户端地址池和 DNS 设置获批之前生成的。你必须配置身份验证路径、发布正确的客户端程序包，并排查用户报告的问题，同时不削弱访问控制。
+:::
 
 ## 需要了解的内容
 
@@ -55,14 +87,14 @@ Azure VPN Gateway 的 Microsoft Entra ID 身份验证仅支持文档中说明的
 试点运行会捕获一条最精简的诊断记录：
 
 ```text
-User cohort: employee
-Client: Azure VPN Client, managed Windows device
-Profile version: p2s-2026-12-12.2
-Authentication: Microsoft Entra ID
-Assigned client address: 172.30.240.18
-Tunnel: connected
-Private DNS lookup: success
-Application TCP test: success
+用户群体：员工
+客户端：Azure VPN Client，受管理的 Windows 设备
+配置文件版本：p2s-2026-12-12.2
+身份验证：Microsoft Entra ID
+分配的客户端地址：172.30.240.18
+隧道：已连接
+专用 DNS 查询：成功
+应用 TCP 测试：成功
 ```
 
 对于承包商测试，运维工程师会验证网关能够访问 RADIUS 服务器，并确认服务器记录了请求。测试帐户仅对承包商组获授权。团队在受控维护任务期间轮换测试用共享机密，并在结束变更前确认双方都接受新值。
@@ -79,22 +111,71 @@ Application TCP test: success
 | RADIUS | 来自中央 RADIUS 服务的身份验证决策 | 网关可达性和 RADIUS 服务运行状况 | 网关事件和匹配的 RADIUS 日志条目 |
 | 证书 | 客户端证书链至已配置的受信任根证书 | 颁发、私钥保护、续订和吊销 | 证书链、有效期和客户端存储 |
 
-## 常见问题
+:::predict Windows 和 macOS 用户需要 Entra 身份验证，而承包商仍使用 RADIUS；生成的客户端配置文件早于已获批的地址池和 DNS 变更。应先修正什么？
+确认网关的身份验证前提条件和客户端平台支持情况，使用获批的地址池和 DNS 设置重新生成配置文件，并向各用户组分发正确的软件包。单独测试承包商的 RADIUS 路径，并保留其预定的访问范围。
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-2b-client-auth-profile",
+  "type": "branch",
+  "title": "为每个用户组发布正确的 P2S 配置文件",
+  "start": "profile",
+  "nodes": {
+    "profile": {
+      "prompt": "Windows 和 macOS 试点需要 Entra 身份验证，但当前软件包早于已获批的地址池和 DNS 变更。团队首先应怎么做？",
+      "choices": [
+        {
+          "label": "在每台笔记本上编辑旧软件包，同时保持网关配置文件不变。",
+          "verdict": "avoid",
+          "outcome": "客户端配置可能与网关配置以及彼此之间出现偏差。",
+          "explain": "配置文件必须与获批的网关设置一致。通过可重复生成的软件包，试点客户端就能使用一致的路由和 DNS 配置。"
+        },
+        {
+          "label": "验证网关和客户端的前提条件，然后使用获批的地址池和 DNS 值生成新的 Entra 配置文件并进行测试。",
+          "verdict": "best",
+          "outcome": "该软件包与当前获批的配置及经过测试的客户端平台相符。",
+          "explain": "过时的客户端软件包可能带有旧的地址池或 DNS 设置。分发前应确认平台支持情况并发布新的配置文件。",
+          "next": "contractor"
+        }
+      ]
+    },
+    "contractor": {
+      "prompt": "承包商仍使用 RADIUS。推出 Entra 时应如何处理他们的访问路径？",
+      "choices": [
+        {
+          "label": "将 RADIUS 保留为单独记录并经过测试的身份验证路径，并明确其预定的用户范围和网络范围。",
+          "verdict": "best",
+          "outcome": "员工迁移可以继续进行，同时不会在无意中扩大或中断承包商的访问权限。",
+          "explain": "此情境涉及两个身份验证用户组。应分别验证各自的路径，并明确访问范围，不要假设一个配置文件适用于两组人。"
+        },
+        {
+          "label": "不检查身份就绪情况或客户端兼容性，就将承包商切换到 Entra 配置文件。",
+          "verdict": "avoid",
+          "outcome": "承包商可能失去访问权限，或收到无法满足其身份验证要求的配置文件。",
+          "explain": "更改配置文件前，必须分别验证每个用户组的身份验证方法、用户就绪情况和客户端支持情况。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见问题
 - **使用了身份验证模式不匹配的配置文件。** 生成并分发与已配置隧道和身份验证方法对应的程序包。
 - **假设身份登录会授予广泛的网络访问权限。** 身份验证后，应应用网络和应用程序授权。
 - **忽略 RADIUS 可达性。** 如果网关无法联系服务器，正确的用户策略也无济于事。
 - **共享证书私钥。** 颁发适用于设备的凭据，并妥善保护其生命周期。
 - **只测试一种操作系统。** 在每个受支持的平台上验证实际客户端版本、配置文件导入和证书存储。
 - **混淆连接状态与 DNS 或应用程序是否成功。** 将解析器、专用名称、路由和应用程序端口作为独立步骤进行测试。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 仅在隧道和客户端要求兼容时配置 Entra ID、RADIUS 或证书身份验证。
 - 识别租户设置、用户分配、RADIUS 可达性和受信任证书根的作用。
 - 选择并分发正确的客户端配置包。
 - 将登录、隧道建立、路由、DNS 和应用程序访问作为不同阶段进行故障排查。
 - 认识到客户端操作系统和客户端软件要求会影响设计。
+:::
 
 ## 总结
 

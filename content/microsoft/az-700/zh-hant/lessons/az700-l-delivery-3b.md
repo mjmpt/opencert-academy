@@ -1,14 +1,48 @@
 ---
 id: az700-l-delivery-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: zh-hant
 title: Front Door 來源的 Private Link 保護
 summary: 使用 Front Door Premium Private Link 連接支援的來源，完成核准、驗證 TLS 與健康狀態，並防止直接繞過來源。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/private-link
+  title: Secure your origin with Private Link in Azure Front Door Premium (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door Premium can connect to your origin using Private Link
+  - You must approve the private endpoint connection before traffic can pass
+  - After you enable an origin for Private Link and approve
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 安全團隊只在 Web 應用程式沒有公開入口路徑時，才核准 Front Door 用於客戶入口網站。目前的 App Service 主機名稱接受直接要求，呼叫端因此可以繞過 Front Door 原則。團隊已選擇 Front Door Premium，並要求你使用 Private Link 連接來源，接著證明私人連線已獲核准，而且無法透過公開主機名稱規避邊緣防護。
+:::
 
 ## 必須了解的事項
 
@@ -57,32 +91,36 @@ Private Link 會保護 Front Door 到來源的路徑，但來源的公開網路�
 簡短的要求測試矩陣有助於避免簽核結果不明確：
 
 ```text
-Test 1: https://portal.contoso.example/ through Front Door -> expected 200
-Test 2: App Service public hostname from external client -> expected denied
-Test 3: Front Door origin health probe -> expected healthy
-Test 4: HTTP request to customer hostname -> expected HTTPS redirect
+測試 1：經由 Front Door 存取 https://portal.contoso.example/ -> 預期 200
+測試 2：從外部用戶端存取 App Service 公用主機名稱 -> 預期遭拒
+測試 3：Front Door 來源健康探查 -> 預期健康
+測試 4：對客戶主機名稱送出 HTTP 請求 -> 預期重新導向至 HTTPS
 ```
 
 測試報告包含時間戳記、來源網路、主機名稱、狀態與 Front Door 健康狀態。如果品牌錯誤頁面掩蓋了來源故障，單看狀態碼並不足夠。請比較回應標頭與應用程式記錄。如果測試 1 失敗，且測試 3 顯示不健康，請調查來源連線、核准、探查設定與 TLS。如果測試 3 顯示健康，但測試 1 傳回錯誤網站，請調查主機標頭與路由網域關聯。如果測試 2 意外成功，即使主要客戶路徑正常運作，來源限制仍不完整。
 
 發生中斷時，請先檢查連線是否仍處於已核准與已佈建狀態，再重建資源。重建來源可能會產生不同的待處理連線，並留下過時的核准紀錄。請在變更記錄中保留已核准的來源身分，並以服務的連線狀態作為證據。除非事件應變計畫要求，否則避免在事故處理期間刪除正常運作的連線。
 
-## 常見陷阱
+:::predict Front Door Private Link 連線已核准且來源健康探查正常，但外部測試存取 App 服務公用主機名稱時仍收到應用程式頁面。來源是否如預期受到保護？
+沒有。Front Door 路徑健康不代表直接存取來源已遭封鎖。檢查 App 服務存取限制或支援的網路控制，接著從外部網路重新執行正向請求至客戶主機名稱及負向請求。保存兩種結果及來源、時間、主機和來源健康狀態。保留應用程式驗證，因為私人來源路徑不是使用者授權控制。
+:::
 
+:::warning 常見陷阱
 - 假設 Front Door 來源設定儲存後就已連線。請等待目標連線核准並完成佈建。
 - 把 Private Link 當成應用程式防火牆。請持續使用應用程式身分與授權控制。
 - 私人路由正常運作後，仍讓公開來源路徑保持開放。請從 Front Door 路徑以外測試直接存取。
 - 混淆來源主機名稱、憑證名稱與 HTTP 主機標頭。請分別驗證 TLS 與應用程式路由。
 - 選擇應用程式無法透過實際主機標頭提供的健康檢查路徑。請依照已設定方式測試探查要求。
 - 未確認目前支援情況就選用區域或來源類型。請在變更時段前確認文件記載的整合方式。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 認識到 Front Door Premium 是支援的 Private Link 來源情境所需的層級。
 - 掌握私人來源的非同步要求、核准與佈建流程。
 - 區分來源主機名稱、主機標頭、探查行為與 TLS 憑證驗證。
 - 在保留 Front Door 路徑的同時，保護來源以防直接繞過。
 - 透過檢查連線核准、健康探查、路由關聯與後端 TLS，診斷不健康的來源。
+:::
 
 ## 摘要
 

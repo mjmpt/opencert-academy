@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company connects development, production and shared-services VNets to a Virtual WAN hub. A third-party firewall NVA inspects traffic between selected application tiers and an ExpressRoute connected data center. After a route update, one spoke reaches the data center but cannot return traffic. The network engineer must inspect route association, propagation and next-hop behavior without sending every prefix through the NVA.
+:::
 
 ## What you need to know
 
@@ -115,22 +115,27 @@ az network vhub route-table list \
 
 Then inspect the relevant table and compare its prefixes and next hops with the intended traffic flow. The CLI query does not validate the NVA's own security policy or return routing.
 
-## Common pitfalls
+:::predict The flow `10.30.4.12:ephemeral -> 10.90.8.25:443` selects `rt-app-inspection` and a destination next hop through the hub NVA, but the spoke receives no reply. Which path evidence should the operator compare next?
 
+Check the NVA egress route toward `10.90.0.0/16`, the appliance session evidence, and the return route for `10.30.0.0/16` through the same stateful inspection path. Compare the hub route table and VM effective route with the intended flow before changing propagation or association. The forward route alone cannot show that the return packet used the compatible path.
+:::
+
+:::warning Common pitfalls
 - Confusing association with propagation. One selects a connection's table; the other controls where its routes are learned.
 - Sending every prefix through an NVA without capacity or return-route review. Scope inspection to the required traffic.
 - Assuming Azure route visibility proves a packet passed the appliance. Check NVA policy and session evidence.
 - Ignoring asymmetric routing through a stateful firewall. Trace both directions.
 - Deploying an unsupported generic appliance model and expecting managed hub integration. Confirm the supported product and deployment method.
 - Debugging only from the source VM. Inspect the hub, NVA and destination-side return route as well.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Explain virtual hub routing using tables, associations, propagation and labels.
 - Identify the route table and next hop that should handle a flow.
 - Integrate a supported third-party NVA for cloud connectivity.
 - Diagnose missing routes and asymmetric return paths.
 - Preserve selective inspection and verify the effect on unrelated routes.
+:::
 
 ## Summary
 

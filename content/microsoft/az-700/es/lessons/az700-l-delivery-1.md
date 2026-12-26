@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: es
 title: Elige y configura Azure Load Balancer para el tráfico regional
-summary: Adapta el ámbito y la SKU de Load Balancer a la carga de trabajo y define
-  deliberadamente el frontend, el backend, el sondeo, el balanceo y el comportamiento
-  de salida.
+summary: Adapta el ámbito y la SKU de Load Balancer a la carga de trabajo y define deliberadamente el frontend, el backend, el sondeo, el balanceo
+  y el comportamiento de salida.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+  - flows are distributed according to configured
+  - backend pool instances can be Azure virtual machines
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview
+  title: Health probes in Azure Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - detects the health status of your application instances
+  - sends a request to the instances to check
+  - health probes support multiple protocols
+  - the interval value determines how frequently the health probe checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una plataforma regional de venta de entradas ejecuta su API en un Virtual Machine Scale Set. Una implementación debe mantener el servicio accesible mientras se reemplazan instancias, y el equipo de operaciones necesita una dirección de salida estable para la lista de permitidos de un socio de pagos. El ingeniero de redes debe elegir el ámbito de balanceo adecuado y definir el estado, la distribución de entrada y la traducción de salida como decisiones independientes.
+:::
 
 ## Lo que debes saber
 
@@ -77,22 +105,26 @@ Para la salida hacia el socio, el ingeniero documenta si la misma dirección pú
 
 La implementación se realiza por etapas. Primero, implementa el endpoint de estado y confirma su respuesta desde una red permitida. A continuación, agrega un backend y verifica el estado del sondeo. Luego, agrega la regla y prueba tanto el listener público como la salida hacia el socio. Por último, escala el grupo y observa el estado y la distribución de conexiones. Durante la reversión, elimina o deshabilita la nueva regla antes de cambiar el frontend existente; no elimines una IP pública compartida que siga usando otro servicio.
 
-## Errores comunes
+:::predict La API del sistema de tickets acepta tráfico de clientes en TCP 443 del frontend, escucha en TCP 8443 del backend y muestra todos los miembros del grupo como no disponibles después de agregar un sondeo nuevo. ¿Qué comprobaciones permiten aislar mejor la causa probable antes de cambiar la regla del balanceador?
+Compruebe primero el protocolo, el puerto del backend, la ruta de disponibilidad, la respuesta esperada y las reglas de seguridad de red desde la subred de Load Balancer. La asignación de puertos del frontend al backend puede ser correcta aunque un sondeo dirigido al puerto o la ruta equivocados marque todas las instancias como no disponibles. Confirme que la aplicación devuelve su respuesta de disponibilidad documentada en la ruta configurada y que el grupo de backend contiene el conjunto de escalado previsto. Después, inspeccione el estado del sondeo y su asociación con la regla. No deduzca la disponibilidad del backend a partir del estado de encendido de la máquina virtual ni cambie SNAT de salida para corregir un resultado de estado de entrada. Cuando un miembro vuelva a estar disponible, pruebe el servicio de escucha para clientes y la salida hacia los socios como rutas independientes, porque la distribución de entrada y la traducción de origen de salida tienen configuraciones distintas.
+:::
 
+:::warning Errores comunes
 - Elegir Load Balancer para el enrutamiento por URL. Ve tuplas de transporte, así que usa un servicio que entienda HTTP cuando el enrutamiento dependa del host o de la ruta.
 - Tratar un sondeo como una transacción completa del usuario. Un sondeo debería indicar que el backend está preparado sin hacer que una interrupción de una dependencia externa retire todas las instancias.
 - Suponer que una regla de entrada proporciona acceso de salida a las instancias. Configura y verifica SNAT por separado.
 - Usar afinidad de IP de origen como sustituto del estado de sesión compartido. NAT, los proxies o las redes de operadores pueden concentrar a muchos usuarios detrás de una dirección.
 - Seleccionar un frontend entre regiones sin Load Balancers regionales ni capacidad regional en buen estado detrás de él.
 - Reutilizar un puerto del frontend de producción en una regla de NAT de entrada. Comprueba la unicidad del protocolo y el puerto antes de la implementación.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocia la distribución TCP o UDP de capa 4 con el ámbito de Load Balancer adecuado.
 - Distingue los frontends públicos de los internos, y los diseños regionales de los que abarcan varias regiones.
 - Identifica la función del grupo de backend, la regla, el frontend y el sondeo de estado.
 - Separa los requisitos de balanceo, NAT de entrada y SNAT de salida.
 - Reconoce cuándo el enrutamiento que entiende HTTP requiere Application Gateway.
+:::
 
 ## Resumen
 

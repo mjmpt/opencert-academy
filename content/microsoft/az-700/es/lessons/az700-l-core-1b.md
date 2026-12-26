@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: es
 title: Planificar subredes delegadas y recursos de IP pública
-summary: Ajustar los límites de las subredes a los requisitos de los servicios de
-  Azure, distinguir entre subredes compartidas y dedicadas, y planificar prefijos
-  de IP pública y prefijos de direcciones personalizados.
+summary: Ajustar los límites de las subredes a los requisitos de los servicios de Azure, distinguir entre subredes compartidas y dedicadas, y
+  planificar prefijos de IP pública y prefijos de direcciones personalizados.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un proveedor de atención médica está estandarizando los planes de subredes para una nueva región de Azure. Su equipo de plataforma quiere colocar un servicio de aplicación delegado, Private Endpoints, Azure Firewall y una Application Gateway en una sola subred grande para simplificar la administración de direcciones. El arquitecto de seguridad rechaza la propuesta porque la propiedad de los servicios y los requisitos de las políticas son distintos, y solicita un plan revisado que también admita listas de permitidos de salida estables.
+:::
 
 ## Lo que necesitas saber
 
@@ -82,22 +104,27 @@ El comando crea el prefijo, no los recursos de IP pública individuales de las V
 
 Para BYOIP, el equipo no sustituye directamente el espacio de direcciones privadas de una VNet por su rango de direcciones existente. Confirma la propiedad del prefijo público y sigue el proceso de incorporación de Custom IP Prefix. El equipo espera a que se completen la validación y el aprovisionamiento antes de anunciar el rango desde Azure. Solo entonces implementa los recursos de IP pública compatibles y programa los cambios de DNS externo y firewall. Así evita un periodo en el que una dirección se haya retirado de un proveedor, pero aún no sea accesible desde el otro.
 
-## Errores comunes
+:::predict La VNet regional tiene un `/20` aprobado; tres VM necesitan una salida estable permitida por la lista de acceso del socio y hay otras dos previstas. ¿Qué debería verificar el responsable antes de elegir el prefijo de IP pública?
 
+Confirme que un prefijo de IP pública `/29` proporciona ocho direcciones, verifique la cuota regional y la compatibilidad con direcciones derivadas del prefijo en el tipo de recurso elegido; después, reserve las subredes delegadas y de servicio por separado para los fines documentados. Registre qué equipo es responsable de los cambios en las directivas de subred y asocie únicamente los recursos de salida aprobados.
+:::
+
+:::warning Errores comunes
 - Tratar la delegación, los service endpoints y Private Endpoints como sinónimos. Asocia cada requisito con el mecanismo de red pertinente.
 - Colocar recursos no relacionados en una subred reservada para un servicio de Azure con nombre específico. Antes de la implementación, confirma la regla del servicio sobre el uso de una subred dedicada.
 - Suponer que todos los servicios permiten compartir subredes. Comprueba los requisitos exactos del servicio y el límite de políticas previsto.
 - Dimensionar un Public IP Prefix solo para las direcciones necesarias hoy. El tamaño del prefijo es fijo y su tamaño completo cuenta para la cuota.
 - Suponer que un Public IP Prefix crea recursos de IP pública individuales. Crea y asocia las direcciones individuales por separado.
 - Tratar BYOIP como un cambio inmediato de dirección. Completa la validación de propiedad y el aprovisionamiento de Azure antes de cambiar los anuncios externos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Ajustar la subred, delegación y requisitos de uso dedicado o compartido de un servicio al escenario.
 - Distinguir la delegación de subred de un service endpoint y un Private Endpoint.
 - Reconocer cuándo conviene un rango público contiguo y conocido, y tener en cuenta la cuota según el tamaño del prefijo.
 - Elegir entre Azure Public IP Prefix y Custom IP Prefix según quién sea propietario del rango público.
 - Identificar la necesidad de asociar recursos de IP pública individuales a recursos compatibles después de crear el prefijo.
+:::
 
 ## Resumen
 

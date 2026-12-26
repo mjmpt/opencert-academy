@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: de
 title: Application Gateway-Listener, -Pools, -Probes und Routingregeln erstellen
-summary: Clientseitige Listener über einfache oder pfadbasierte Regeln mit HTTP-Einstellungen
-  und gesunden Backend-Pools verbinden und dabei Skalierung und Probe-Design sorgfältig
-  planen.
+summary: Clientseitige Listener über einfache oder pfadbasierte Regeln mit HTTP-Einstellungen und gesunden Backend-Pools verbinden und dabei Skalierung
+  und Probe-Design sorgfältig planen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - application gateway accepts incoming traffic on one or more listeners
+  - request routing rule that's associated with the listener
+  - route requests to different backend pools based on the URL path
+  - health of the server is determined by a health probe
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - automatically stops sending traffic to any server
+  - default probe uses the port number
+  - Custom Probes to configure them your way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionales Versicherungsportal verlagert seine Kundenseite und die Claims-API hinter ein Application Gateway. Der öffentliche Hostname soll die Website bereitstellen, `/claims/*` soll einen separaten API-Pool erreichen und fehlerhafte Instanzen dürfen keine neuen Anforderungen mehr erhalten. Bei einer Kapazitätsprüfung wird außerdem gefragt, ob die Größe manuell mit einer festen Instanzzahl festgelegt werden soll oder ob das Gateway bei Änderungen des Claims-Volumens automatisch skalieren soll.
+:::
 
 ## Was Sie wissen müssen
 
@@ -55,12 +83,12 @@ Der Claims-Dienst lauscht auf HTTPS 443 und benötigt den ursprünglichen Hostna
 Das Konfigurationsmodell sieht folgendermaßen aus:
 
 ```text
-frontend:      public IP, TCP 443
-listener:      HTTPS, host api.fabrikam.example, certificate api-cert
-rule:          basic, listener api-listener
-backend pool:  pool-claims, claims service instances
-backend:       HTTPS 443, host api.fabrikam.example
-probe:         HTTPS /ready, host api.fabrikam.example
+frontend:      öffentliche IP-Adresse, TCP 443
+listener:      HTTPS, Host api.fabrikam.example, Zertifikat api-cert
+rule:          basic, Listener api-listener
+backend pool:  pool-claims, Instanzen des Claims-Dienstes
+backend:       HTTPS 443, Host api.fabrikam.example
+probe:         HTTPS /ready, Host api.fabrikam.example
 ```
 
 Dies ist ein Prüfdiagramm und kein bereitstellbares CLI-Transkript. Bevor die Livekonfiguration des Gateways geändert wird, bestätigt der Techniker im Portal oder in der Bereitstellungsvorlage den Listener-Hostnamen, den Frontend-Port, die Zertifikatbindung, das Backend-Protokoll, den Probe-Host und die Poolmitgliedschaft. Anschließend testet er von einem externen Client aus und prüft den Backend-Integritätsstatus in der Überwachungsansicht des Gateways. Ein Fehler beim TLS-Handshake deutet auf die Zertifikat- oder Protokollkonfiguration des Listeners hin. Wenn der Listener gesund ist, aber alle Backends als fehlerhaft angezeigt werden, kommen Probe-Pfad, Host, Port, Zertifikat, Namensauflösung oder Netzwerkzugriff infrage.
@@ -69,22 +97,26 @@ Für die Webebene ist der Bedarf an Wochentagen vorhersehbar, während der Claim
 
 Für die Bereitstellung fügt das Team parallel zur vorhandenen Route einen neuen Listener und eine neue Regel hinzu. Nachdem der neue Hostname die Zertifikats- und Integritätsprüfungen bestanden hat, wird DNS während des genehmigten Zeitfensters geändert. Beim Rollback wird DNS auf den vorhandenen Endpunkt zurückgesetzt. Die neue Regel wird erst nach Prüfung der Verbindungen und Protokolle entfernt. Änderungen an Backend-Einstellungen, die von alten und neuen Regeln gemeinsam genutzt werden, werden während der Umstellung vermieden, da sie beide Pfade beeinflussen könnten.
 
-## Häufige Fehler
+:::predict Ein neuer Listener für `api.fabrikam.example` hat ein gültiges Zertifikat und nimmt externes HTTPS an. Das Claims-Backend gilt jedoch als fehlerhaft, obwohl seine VM läuft. Welche Einstellungen sollte die Fachkraft vergleichen, bevor sie das Gateway skaliert?
+Vergleichen Sie beim Backend-Setting und beim benutzerdefinierten Probe Protokoll, Port, Hostname, Pfad und erwartete Antwort. Bestätigen Sie anschließend Namensauflösung und Netzwerkzugriff vom Application Gateway-Subnetz. Das Backend lauscht über HTTPS auf 443 und verlangt den API-Hostnamen. Ein Probe mit Standardhost oder einem unpassenden Stammpfad kann daher fehlschlagen, obwohl der Prozess läuft. Prüfen Sie das Backendzertifikat, die Dienstantwort unter `/ready` und die Subnetzregeln für Probe-Verkehr. Eine Skalierung erhöht die Gatewaykapazität, behebt aber keinen unpassenden Host, kein Zertifikatproblem und keinen falschen Bereitschaftstest. Korrigieren Sie die konkrete Abweichung und prüfen Sie Backendgesundheit sowie eine echte Anfrage über den Listener, bevor Sie Kapazitätsgrenzen anpassen.
+:::
 
+:::warning Häufige Fehler
 - Load Balancer verwenden, obwohl die Anforderung von HTTP-Host oder URL-Pfad abhängt.
 - Einen Listener erstellen, ohne zu prüfen, ob DNS und Zertifikat-Hostname übereinstimmen.
 - Annehmen, ein Mitglied des Backend-Pools sei gesund, weil sein virtueller Computer läuft.
 - Die Stammseite prüfen, obwohl das Backend einen Hostheader oder einen Bereitschaftspfad benötigt.
 - Zulassen, dass ein allgemeines Pfadmuster eine spezifischere Anwendungsroute überlagert.
 - Autoskalierung aktivieren, ohne über genügend Subnetzadressen oder Backend-Kapazität zu verfügen.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Den Zusammenhang zwischen Frontend, Listener, Routingregel, Backend-Einstellungen, Pool und Probe nachvollziehen.
 - Zwischen einfachen und Multi-Site-Listenern sowie zwischen einfachem und pfadbasiertem Routing wählen.
 - Fehlerhafte Backends durch Prüfen von Probe-Protokoll, Host, Port, Pfad und Netzwerkzugriff diagnostizieren.
 - Manuelle Instanzanzahl und Autoskalierung unter Berücksichtigung von Kapazitäts- und Subnetzbeschränkungen vergleichen.
 - Die regionalen Aufgaben von Application Gateway von der globalen Auswahl des Datenverkehrs unterscheiden.
+:::
 
 ## Zusammenfassung
 

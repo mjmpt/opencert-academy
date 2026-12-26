@@ -1,14 +1,41 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: ja
 title: ポイント対サイト VPN アクセスを計画する
 summary: 互換性のあるポイント対サイト トンネルと認証オプションを選択し、アドレス プール、クライアント プロファイル、ルート、DNS を検証します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるコンサルティング会社では、エンジニアが出張中に管理対象ノート PC から Azure のプライベート サブネットへアクセスする必要があります。セキュリティ チームは、個人ごとの認証、制御されたクライアント構成、証明書を更新する明確な手順を求めています。あるノート PC ではパイロット接続に成功しましたが、別のノート PC では、オペレーティング システムが異なり、互換性のないトンネル オプションが選択されていたため失敗しました。ポイント対サイトの設計を選択し、再現可能なクライアント展開を準備する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -58,13 +85,13 @@ VNet または接続済みネットワークのプレフィックスが変更さ
 パイロット チェックリストでは、接続とサービスへのアクセスを分けて確認します。
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. 承認済みの VPN クライアントと最新のプロファイルをインストールする。
+2. 割り当てられた ID または発行済みの証明書を使って認証する。
+3. クライアントが 172.30.240.0/24 のアドレスを受け取ることを確認する。
+4. 想定される Azure のプライベート ルートが VPN インターフェイスを使うことを確認する。
+5. 指定された DNS リゾルバーを使って内部サービス名を解決する。
+6. 承認済みのアプリケーション ポートに接続する。
+7. 切断し、クライアントのルートが削除されたことを確認する。
 ```
 
 ユーザー認証に成功してもアプリケーション名を解決できない場合は、DNS サーバーの設定と、そのリゾルバーへのルートを確認します。DNS で名前を解決できるのに接続がタイムアウトする場合は、NSG、ファイアウォール規則、有効なルート、アプリケーションのリスナーを調べます。あるデバイスでトンネルを確立できない場合は、オペレーティング システムのバージョン、クライアントのバージョン、選択したトンネル、証明書の有効性、生成したプロファイルのタイムスタンプを、正常に動作するデバイスと比較します。
@@ -73,22 +100,26 @@ VNet または接続済みネットワークのプレフィックスが変更さ
 
 チームはアドレス プレフィックスを更新すると、新しいプロファイルのバージョンを作成してパイロット デバイスでテストし、その後フリート全体に展開します。古いプロファイルの廃止日を告知し、配布元から古いパッケージを削除します。運用手順書にはロールバック手順とサポート窓口を記載しますが、共有資格情報や秘密鍵は公開しません。
 
-## よくある落とし穴
+:::predict 管理対象のノートPCの一台はP2Sで接続できますが、もう一方のOSでは互換性のないトンネルオプションのため失敗します。展開標準では何を統一すべきですか。
+各クライアントプラットフォームがサポートするトンネルの種類を選び、必要な認証方式と組み合わせます。承認済みのアドレスプール、ルート、DNS、更新手順を含む、テスト済みのプロファイルを公開します。その後、パイロットで各OSから検証します。
+:::
 
+:::warning よくある落とし穴
 - **好みだけでトンネルを選ぶ。** ゲートウェイ SKU、認証オプション、すべてのクライアント オペレーティング システムの組み合わせでサポートされることを確認してください。
 - **クライアント プールを重複させる。** Azure、データセンター、ブランチ、その他のリモート アクセス範囲と照合してください。
 - **サインイン成功をネットワーク認可とみなす。** ルート、DNS、NSG、ファイアウォール、アプリケーションのアクセス許可を個別にテストしてください。
 - **古いプロファイルを配布する。** 生成した構成をバージョン管理し、ゲートウェイ設定やルート要件が変わったら再発行してください。
 - **ライフサイクル管理なしで証明書を使う。** 広範な展開の前に、発行、保護、有効期限、更新、失効を定めてください。
 - **Entra 認証がどのクライアント プロトコルでも動作すると想定する。** 最新の Microsoft ドキュメントで、正確にサポートされるトンネルとクライアントのワークフローを確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - クライアント プラットフォームと機能要件に基づいて P2S トンネルの種類を選択する。
 - 証明書、Microsoft Entra ID、RADIUS の認証と、それぞれの依存関係を比較する。
 - ゲートウェイ SKU とオペレーティング システムの互換性が設計上の制約であると特定する。
 - クライアント アドレス プール、ルート、DNS、生成される構成プロファイルを理解する。
 - クライアント側の障害を、認証、ゲートウェイ、アプリケーション経路の障害と分けて診断する。
+:::
 
 ## まとめ
 

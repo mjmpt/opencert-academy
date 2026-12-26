@@ -34,9 +34,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A consulting firm needs engineers to reach private Azure subnets from managed laptops while they travel. The security team requires individual authentication, controlled client configuration, and a clear process for certificate renewal. A pilot connects successfully from one laptop but fails on another because the client has a different operating system and an incompatible tunnel option. You must select a point-to-site design and produce a repeatable client rollout.
+:::
 
 ## What you need to know
 
@@ -101,22 +101,26 @@ For certificate authentication, issue an individual client certificate from the 
 
 When the team updates an address prefix, it creates a new profile version, tests it on pilot devices, then deploys it to the fleet. It announces the retirement date for the older profile and removes outdated packages from distribution. The operations runbook includes a rollback path and a support contact, but does not publish shared credentials or private keys.
 
-## Common pitfalls
+:::predict One managed laptop connects by P2S, while a second operating system fails with an incompatible tunnel option; what should the rollout standardize?
+Choose a tunnel type supported by each client platform and pair it with the required authentication method. Publish a tested profile with the approved address pool, routes, DNS, and renewal instructions, then validate from each operating system in the pilot.
+:::
 
+:::warning Common pitfalls
 - **Selecting a tunnel based on preference alone.** Confirm support across the gateway SKU, authentication option, and every client operating system.
 - **Overlapping the client pool.** Check it against Azure, datacenter, branch, and other remote-access ranges.
 - **Treating successful sign-in as network authorization.** Test routes, DNS, NSGs, firewalls, and application permissions independently.
 - **Distributing stale profiles.** Version generated configuration and reissue it when gateway settings or route requirements change.
 - **Using certificates without lifecycle controls.** Define issuance, protection, expiry, renewal, and revocation before broad deployment.
 - **Assuming Entra authentication works with any client protocol.** Validate the precise supported tunnel and client workflow in current Microsoft documentation.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select a P2S tunnel type based on client platform and feature requirements.
 - Compare certificate, Microsoft Entra ID, and RADIUS authentication and their dependencies.
 - Identify gateway SKU and operating-system compatibility as design constraints.
 - Understand the client address pool, routes, DNS, and generated configuration profile.
 - Diagnose client-side failures separately from authentication, gateway, and application-path failures.
+:::
 
 ## Summary
 

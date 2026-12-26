@@ -1,14 +1,41 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: zh-hant
 title: 規劃點對站 VPN 存取
 summary: 選擇相容的點對站通道與驗證選項，並驗證位址集區、用戶端設定檔、路由和 DNS。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家顧問公司需要讓工程師在出差期間，透過受管理的筆記型電腦連線至 Azure 私人子網路。安全團隊要求採用個別驗證、控管用戶端設定，並建立明確的憑證更新流程。一台筆記型電腦的試行連線成功，另一台卻因作業系統不同且通道選項不相容而失敗。你必須選擇點對站設計，並制定可重複執行的用戶端部署流程。
+:::
 
 ## 必須了解的內容
 
@@ -58,13 +85,13 @@ VNet 或已連線網路的首碼變更時，請更新閘道；若文件規定，
 試行檢查清單會分別檢查連線與服務存取：
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. 安裝核准的 VPN 用戶端與目前設定檔。
+2. 使用指派的身分或核發的憑證進行驗證。
+3. 確認用戶端取得 172.30.240.0/24 中的位址。
+4. 確認預期的 Azure 私有路由使用 VPN 介面。
+5. 使用指定的解析器解析內部服務名稱。
+6. 連線到核准的應用程式連接埠。
+7. 中斷連線並確認已移除用戶端路由。
 ```
 
 如果使用者驗證成功，但無法解析應用程式名稱，請檢查 DNS 伺服器設定，以及通往該解析程式的路由。如果 DNS 解析正常，但連線逾時，請檢查 NSG、防火牆規則、有效路由和應用程式接聽程式。如果某部裝置無法建立通道，請將其作業系統版本、用戶端版本、所選通道、憑證有效性和產生設定檔的時間戳記，與已知正常的裝置比較。
@@ -73,22 +100,26 @@ VNet 或已連線網路的首碼變更時，請更新閘道；若文件規定，
 
 團隊更新位址首碼時，會建立新版設定檔，先在試行裝置上測試，再部署至整個裝置群。他們會公告舊版設定檔的停用日期，並從散發位置移除過時套件。作業手冊包含復原步驟和支援聯絡方式，但不會公開共用認證或私密金鑰。
 
-## 常見陷阱
+:::predict 一台受管理的筆記型電腦可透過 P2S 連線，但另一種作業系統因通道選項不相容而失敗；推出方案應統一哪些內容？
+選擇各用戶端平台均支援的通道類型，並搭配所需的驗證方法。發布經測試的設定檔，包含核准的位址集區、路由、DNS 與更新指示，再於試行中從每種作業系統進行驗證。
+:::
 
+:::warning 常見陷阱
 - **只依個人偏好選擇通道。** 確認閘道 SKU、驗證選項和每種用戶端作業系統都支援該通道。
 - **用戶端集區重疊。** 請檢查它是否與 Azure、資料中心、分支機構和其他遠端存取範圍重疊。
 - **把登入成功視為已取得網路存取授權。** 分別測試路由、DNS、NSG、防火牆、應用程式權限。
 - **散發過時的設定檔。** 為產生的設定建立版本，並在閘道設定或路由需求變更時重新產生。
 - **使用憑證卻未管理其生命週期。** 大規模部署前，先定義簽發、保護、到期、更新和撤銷流程。
 - **假設 Entra 驗證適用於任何用戶端通訊協定。** 請查閱 Microsoft 目前文件，確認精確支援的通道和用戶端工作流程。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 根據用戶端平台和功能需求選擇 P2S 通道類型。
 - 比較憑證、Microsoft Entra ID 和 RADIUS 驗證及其相依項目。
 - 辨識閘道 SKU 和作業系統相容性是設計限制。
 - 了解用戶端位址集區、路由、DNS 和產生的設定檔。
 - 將用戶端端的故障，與驗證、閘道和應用程式路徑故障分開診斷。
+:::
 
 ## 摘要
 
