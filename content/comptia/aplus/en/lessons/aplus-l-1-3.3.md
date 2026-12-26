@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A small engineering firm has three storage requests. A CAD workstation boots slowly from a 2 TB hard drive. The office file server needs more space and should survive a single drive failure. And a project manager wants an external drive to take project archives to a client site. You need to pick the right drive types, decide on a RAID level, and install and prepare the drives.
+:::
 
 ## What you need to know
 
@@ -98,6 +98,18 @@ nvme0n1     1.8T disk
 sda         7.3T disk
 ```
 
+### Diagnose before replacing a drive
+
+Use the evidence that matches the symptom instead of treating every slow or missing file as a failed disk. For the CAD workstation, collect the boot drive model, interface, health report and recent events. High disk activity on an HDD supports an SSD upgrade; growing reallocated sectors or intermittent disappearance means protect data and plan replacement. Do not make a clone of a failing disk the only copy.
+
+For the file server, first identify the array state in its management view and compare it with the recorded drive serial numbers. A degraded status means redundancy has already been consumed. Confirm the failed member and replacement compatibility before removing a disk. Verify a readable backup; healthy RAID does not prove backup availability. Monitor rebuild progress and alerts; share availability does not prove completion.
+
+Before initializing a Windows data disk, compare `list disk` size with its label and ticket because disk numbers can change. If an existing volume is expected, stop and inspect it; initialization and formatting alter disk structures. After creating a new volume, confirm its label, capacity, letter and file system in Disk Management, then create and reopen a small test file.
+
+:::predict The server alert shows `Array state: Degraded`, bay 3 is marked failed, and the latest backup job is marked successful but has not been restore-tested. What should the technician verify before removing a drive?
+Match bay 3 to the recorded drive and confirm the array's supported replacement procedure and the backup's recoverability. A successful job status does not prove restoreability. Keep the system's current state recorded and avoid removing a different member based only on disk order.
+:::
+
 ### Partition styles and file systems
 
 New drives must be **initialized** with a partition style. **GPT** (GUID partition table) is the modern standard, supports drives larger than 2 TB and many partitions, and is required to boot Windows in UEFI mode. **MBR** (master boot record) is the legacy style, limited to 2 TB and four primary partitions. File system choice depends on the OS and use: **NTFS** for Windows internal drives (permissions, encryption, large files), **exFAT** for removable drives shared between Windows and macOS, **FAT32** for small or very old devices (4 GB file size limit), **ext4** or **XFS** on Linux and **APFS** on macOS.
@@ -106,23 +118,23 @@ New drives must be **initialized** with a partition style. **GPT** (GUID partiti
 
 Before reusing or trusting a drive, check its health. Drives report **S.M.A.R.T.** data (self-monitoring, analysis and reporting technology) such as reallocated sectors, wear level on SSDs and power-on hours. Windows shows basic status with `Get-PhysicalDisk | Select FriendlyName, HealthStatus, MediaType`, and vendor tools show more detail. A drive with growing reallocated sectors or a low SSD wear percentage should be replaced before it fails. For the file server, configure alerts so a failed or degraded array sends an email, because an array running with one failed drive gives no visible sign to users until a second drive fails.
 
-Record the drive models, serial numbers and RAID layout in the asset system so a failed drive can be matched and replaced quickly.
+Record drive models, serial numbers and RAID layout so failed members can be identified.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Installing a SATA M.2 SSD in an NVMe-only slot** (or the reverse). Check the manual.
 - **Treating RAID as a backup.** Deletions and ransomware replicate across the array instantly.
 - **Choosing RAID 5 for large drives** without considering rebuild time and risk.
 - **Selecting the wrong disk in diskpart.** Always confirm size and number with `list disk` first.
 - **Using MBR on drives above 2 TB.** MBR cannot address the full size; use GPT.
 - **Carrying unencrypted client data on removable drives.** Use encryption.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Compare HDDs, SATA SSDs and NVMe SSDs and pick one for a use case.
 - Identify form factors: 2.5-inch, 3.5-inch, M.2 (key and length), mSATA.
 - Choose a RAID level (0, 1, 5, 6, 10) for capacity and fault tolerance.
 - Select removable media for a task and prepare a drive (initialize, partition, format).
+:::
 
 ## Summary
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A warehouse has four printer types: a large office laser printer, an inkjet in the marketing room, thermal label printers at the packing stations, and an old dot-matrix printer that prints multipart delivery forms. This week the laser shows "Replace maintenance kit", the inkjet prints streaky photos, a label printer prints blank labels, and the dot-matrix forms are faint. You need to know how each technology works to pick the right consumable and fix each one.
+:::
 
 ## What you need to know
 
@@ -88,7 +88,7 @@ Work through the warehouse tickets:
 ```text
 Laser "Replace maintenance kit":
   - Order the kit for the exact model (fuser + rollers)
-  - Power off, unplug, wait 30 minutes for the fuser to cool
+  - Power off, unplug, follow the model guide and let the fuser cool (at least 30 minutes in this example)
   - Replace fuser, pickup and separation rollers per the guide
   - Reset maintenance counter in the device menu; print a test page
 
@@ -106,22 +106,38 @@ Dot-matrix faint forms:
 
 Keep a small stock of consumables for each model, record replacements and page counts, and set up supply alerts in the printer's management page or monitoring tool.
 
-## Common pitfalls
+### Read the evidence before ordering parts
 
+The four reports point to different parts of the process. A maintenance-kit prompt is not proof toner is empty. Confirm the model and kit, follow service instructions, reset the counter as documented and print a test page. If the warning remains, verify the reset before ordering another kit.
+
+For the inkjet, print a nozzle check before replacing supplies. Missing segments in one color support a nozzle or ink path issue; a low indicator supports a supply issue. Run the supported cleaning cycle and compare a second pattern. Cleaning consumes ink, so do not repeat it indefinitely. Check cartridge seating and maintenance guidance if gaps remain. Alignment corrects placement, not a blocked nozzle.
+
+On the label printer, identify direct thermal versus thermal transfer: the latter uses ribbon, while direct thermal needs coated paper. Check media type, orientation, sensor alignment and print mode before replacing the head. Test known compatible media. A blank roll suggests media or orientation; a fixed missing stripe may indicate a damaged heating element. Follow model cleaning instructions.
+
+For the dot-matrix printer, distinguish an evenly pale image from fixed missing lines. A worn ribbon reduces darkness; a repeatable blank line can indicate a pin issue. Check ribbon routing and head gap, then inspect each copy of one form. Faint lower copies may point to form thickness or gap adjustment.
+
+After a change, print a test page and record model, part identifier, page count and result. Store supplies as directed. For leased equipment, check contract terms for approved supplies and returns. Recycling options vary, so follow the applicable vendor or local route.
+
+:::predict The laser's maintenance warning remains after a kit replacement. A test page is clean, the kit part number matches the model, and the service record has no counter-reset step. Which follow-up best matches this evidence?
+Check the model's documented maintenance-counter reset procedure and verify the new counter state.  The warning can persist when the service counter was not reset.
+:::
+
+:::warning Common pitfalls
 - **Touching the fuser right after printing.** It can cause burns.
 - **Using a normal vacuum on toner.** Use a toner-rated vacuum.
 - **Forgetting to reset the maintenance counter.** The warning stays on.
 - **Loading direct thermal paper the wrong way.** Labels print blank.
 - **Throwing cartridges in general waste.** Recycle them.
 - **Replacing a cartridge when the head is clogged.** Clean and check nozzles first.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Describe the laser imaging process steps and the parts each step uses.
 - Replace consumables: toner, drum, fuser, maintenance kits, ink, ribbons and thermal paper.
 - Calibrate and clean inkjet and thermal printers.
 - Identify when an impact printer is the right choice.
 - Dispose of consumables properly.
+:::
 
 ## Summary
 

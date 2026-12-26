@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-5.4
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.4]
 lang: de
 title: "Fehlerbehebung bei Grafik-, Projektor- und Anzeigeproblemen"
 summary: "Wie Sie fehlendes Bild, falsche Auflösung, Flimmern, tote Pixel, Einbrennen, Farbprobleme, Projektorabschaltungen und Multi-Monitor-Probleme von Kabeln und Eingängen bis zu Treibern und Hardware beheben."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-or-blue-screen-error-troubleshooting
+    title: "Advanced troubleshooting for stop or blue screen errors (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["stop error"]
+  - url: https://www.usb.org/usb4
+    title: "USB4 (USB-IF)"
+    checked: 2026-11-24
+    expect: ["usb4"]
+  - url: https://www.comptia.org/en-us/certifications/a/core-1-v15/
+    title: "CompTIA A+ Core 1 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1201"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Konferenzzentrum hat einen schlechten Montag. Der Projektor im Hauptsaal schaltet sich nach zwanzig Minuten von selbst aus. Im Sitzungssaal zeigt der Laptop eines Gastredners auf dem Wandbildschirm „Kein Signal“. Der Monitor am Empfang flimmert am unteren Rand und hat einen hellen Punkt, der sich nie verändert. Und der zweite Monitor einer Designerin hängt bei einer unscharfen Auflösung fest. Anzeigeprobleme sind sofort sichtbar und dringend, und die meisten haben einfache Ursachen, wenn Sie sie der Reihe nach prüfen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -94,20 +114,32 @@ Halten Sie in Besprechungsräumen ein kleines Anzeige-Kit bereit (HDMI- und USB-
 
 Prüfen Sie das Kit wöchentlich und ersetzen Sie fehlende Teile.
 
-## Häufige Fehler
+### Das Signal vom Ausgang bis zum Bildschirm verfolgen
 
+Verfolgen Sie den Bildpfad der Reihe nach: Videoausgang des Computers, Adapter oder Dock, Kabel, ausgewählter Displayeingang und schließlich Panel. Meldet ein Bildschirm „Kein Signal“, bedeutet das, dass am gewählten Eingang kein nutzbares Signal ankommt. Es zeigt nicht, welche Verbindung ausgefallen ist. Prüfen Sie, ob der Laptop wach ist und auf Duplizieren oder Erweitern eingestellt wurde. Kontrollieren Sie danach den Displayeingang und stecken Sie beide Kabelenden neu ein. Tauschen Sie jeweils nur ein bekannt funktionierendes Kabel oder einen Adapter zum Test. Funktioniert der externe Bildschirm über eine direkte Verbindung, aber nicht über das Dock, prüfen Sie den Dock-Pfad und die unterstützten Ausgänge.
+
+Auflösung und Bildwiederholfrequenz müssen zusammen mit dem Verbindungspfad betrachtet werden. Ein Bildschirm kann unscharf wirken, weil das Betriebssystem eine niedrigere Auflösung gewählt hat oder ein Adapter den gewünschten Modus nicht übertragen kann. Für ein scharfes Bild ist die native Auflösung des Monitors das passende Ziel; außerdem muss eine unterstützte Bildwiederholfrequenz eingestellt sein. Fehlt der gewünschte Modus, prüfen Sie die Fähigkeiten von Adapter und Dock, bevor Sie das Panel für defekt erklären. Skalierung kann Text lesbarer machen, ohne die Panelauflösung zu senken.
+
+:::predict Der Laptop des Gastredners funktioniert bei direktem Anschluss am Wandbildschirm, aber nicht über das Raum-Dock. Eingang und Kabel des Wandbildschirms bleiben gleich. Was sollte die Technikerin als Nächstes eingrenzen?
+Prüfen Sie den Dock-Pfad samt Verbindung und unterstütztem Videoausgang mit einem bekannten, kompatiblen Adapter oder einer direkten Verbindung. Der erfolgreiche Direktanschluss macht einen Paneldefekt weniger wahrscheinlich. Er beweist für sich genommen nicht, dass das Dock defekt ist. Ändern Sie ein Element und wiederholen Sie den Test mit demselben Anzeigemodus, bevor Sie das Dock ersetzen.
+:::
+
+Sammeln Sie bei Projektoren Nachweise, bevor Sie eine Lampe bestellen. Eine Temperaturwarnung zusammen mit einem verstopften Filter weist auf ein Problem mit der Luftzufuhr hin. Eine Warnung zur Lampenlebensdauer und ein dunkles Bild sprechen für die Lampe. Prüfen Sie nach Reinigung oder Austausch über denselben Zeitraum, nach dem zuvor die Abschaltung auftrat.
+
+:::warning Häufige Fehler
 - **Hardware tauschen, bevor Eingangsquelle und Win + P geprüft wurden.**
 - **Displays unterhalb ihrer nativen Auflösung betreiben.** Text wirkt unscharf.
 - **Eine heiße Projektorlampe berühren.** Lassen Sie sie abkühlen; Lampen können zudem zersplittern.
 - **Projektorfilter ignorieren.** Staub führt zu Überhitzung und verkürzt die Lampenlebensdauer.
 - **Einen Treiber ohne Rückfallplan aktualisieren.** Wissen Sie, wie Sie zum vorherigen Treiber zurückkehren oder den abgesicherten Modus nutzen.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Beheben Sie fehlendes Bild, zu dunkles Bild, Flimmern, falsche Auflösung, tote und hängende Pixel, Einbrennen und Farbprobleme.
 - Lösen Sie Überhitzung, Lampen- sowie Fokus- und Keystone-Probleme bei Projektoren.
 - Konfigurieren Sie mehrere Bildschirme und wählen Sie die richtige Eingangsquelle.
 - Aktualisieren Sie Grafiktreiber, setzen Sie sie zurück und nutzen Sie den abgesicherten Modus.
+:::
 
 ## Zusammenfassung
 

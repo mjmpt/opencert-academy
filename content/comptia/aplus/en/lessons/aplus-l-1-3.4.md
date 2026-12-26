@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A design studio wants to rebuild two older desktops for a 3D rendering project. The plan is a new motherboard, CPU, cooler and a graphics card in each existing case, keeping the power supply and drives. On the first test boot, Windows 11 setup says the PC does not meet requirements, and the virtualization software reports that hardware virtualization is off. You need to check that the parts fit together, install them correctly and set the right firmware options.
+:::
 
 ## What you need to know
 
@@ -84,7 +84,7 @@ Build steps for each studio PC:
 
 ```text
 1. Confirm compatibility: case supports ATX; PSU wattage covers CPU + GPU; PSU has the GPU power cables
-2. ESD strap, board on its antistatic bag
+2. ESD strap, board on a grounded ESD mat
 3. Install CPU: lift socket lever, align triangle marker, lower gently, close lever
 4. Install memory and M.2 SSD on the board before mounting it
 5. Mount cooler (check paste), connect CPU fan to CPU_FAN header
@@ -106,6 +106,20 @@ XMP/EXPO:             Profile 1 (after confirming stability)
 
 In Windows, confirm with `tpm.msc` (TPM status) and **System Information** (`msinfo32`), which shows BIOS mode UEFI, Secure Boot state On and virtualization support. Task Manager's Performance tab shows "Virtualization: Enabled".
 
+### Diagnose a failed first boot
+
+Treat the two studio symptoms as separate checks. The Windows setup message concerns platform requirements. Record the exact message and inspect the firmware state for UEFI boot mode, Secure Boot capability and state, and TPM availability. In Windows, `msinfo32` provides the BIOS mode and Secure Boot state; `tpm.msc` reports TPM status. If the system was installed in legacy mode, changing firmware settings without checking the current boot configuration can make the installed operating system unbootable. Plan the transition, back up important data, and follow the supported Windows procedure instead of toggling settings at random.
+
+For the virtualization symptom, check Task Manager's virtualization status and the firmware setting for Intel VT-x or AMD SVM. If enabled but still unavailable, record the application message and check the CPU model and board support list before changing hardware. A familiar CPU family name does not prove that the exact board firmware supports it.
+
+When a PC does not POST after a swap, check documented board LEDs or beep codes, fan behavior, display output and access to firmware setup. Power down before reseating a suspected item. Check the 24-pin and CPU power connectors independently; a seated GPU may still lack auxiliary power. Before using motherboard video output, determine whether the CPU has integrated graphics.
+
+Before assembly, match the CPU and support list, memory, case size, cooler mount, card clearance and PSU connectors. Support can depend on firmware revision. Install the CPU by its marker without force, follow cooler instructions and connect the fan to the documented header. Check temperatures under load after the system is stable.
+
+:::predict Setup reports `TPM not detected`; `tpm.msc` says no compatible TPM is available. The board manual lists firmware TPM, and the firmware page shows it disabled. Which evidence points to the next check?
+The disabled firmware TPM setting is the direct lead. Confirm the exact board and firmware instructions, enable the documented firmware TPM option, save, and recheck in Windows. The message does not by itself establish that a physical TPM module must be purchased.
+:::
+
 ### Choosing a GPU and checking power
 
 Rendering and AI workloads benefit from a discrete GPU with enough **video memory (VRAM)**. Before ordering, check the card's length against the case, its slot width (many take two or three slots), and its recommended PSU wattage. Add the CPU's power draw, the GPU's, and about 100 W for the rest of the system, then leave headroom of 20 to 30 percent. If the existing PSU falls short or lacks the right connectors, replace it rather than using adapters.
@@ -114,22 +128,22 @@ Rendering and AI workloads benefit from a discrete GPU with enough **video memor
 
 Install the chipset, graphics and network drivers from the motherboard and GPU vendors, then run Windows Update. Check temperatures under load with the vendor utility or a monitoring tool: a CPU that reaches its thermal limit in a few minutes points to a cooler that is not seated well or a fan connected to the wrong header. Record the BIOS version, parts and serial numbers in the asset system, and save a photo of the cable layout for the next technician who opens the case.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **CPU and socket mismatch**, or a board that needs a BIOS update before it supports the new CPU.
 - **Bent socket pins.** Handle LGA sockets carefully and keep the protective cover until installing.
 - **Forgetting the 8-pin CPU power.** The board will not POST.
 - **Too much or no thermal paste.** Both cause overheating.
 - **Leaving legacy/CSM mode on.** Secure Boot and Windows 11 checks fail.
 - **Virtualization disabled in firmware.** Hypervisors report no hardware support.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify motherboard form factors, sockets, chipsets, slots and connectors.
 - Choose a CPU by socket, cores, architecture (x86-64 or ARM) and virtualization support.
 - Install expansion cards and confirm power requirements.
 - Configure firmware: boot options, UEFI, Secure Boot, TPM, virtualization, passwords and updates.
 - Explain cooling options and the role of thermal paste.
+:::
 
 ## Summary
 

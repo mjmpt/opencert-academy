@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-1.4
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.4]
 lang: ja
 title: "Windows 10および11におけるコントロールパネルユーティリティ"
 summary: "現在もよく使われるコントロールパネルのアプレット（インターネットオプション、デバイスとプリンター、プログラムと機能、ネットワークと共有センター、システム、Windows Defenderファイアウォール、メール、サウンド、ユーザーアカウント、デバイスマネージャー、インデックスのオプション、管理ツール、エクスプローラーのオプション、電源オプション、コンピューターの簡単操作）とその役割を学びます。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+    title: "Windows Firewall overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows firewall"]
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview
+    title: "SMB overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["smb"]
+  - url: https://www.comptia.org/en-us/certifications/a/core-2-v15/
+    title: "CompTIA A+ Core 2 (V15) exam page"
+    checked: 2026-11-24
+    expect: ["220-1202"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ヘルプデスク担当者が1時間の間に4件の問い合わせを受けました。怪しい「.pdf.exe」添付ファイルを見分けられるよう隠しファイル拡張子を表示したいユーザー、長時間のプレゼン中にノートPCがスリープしてしまうユーザー、古い会計用アドインをアンインストールしたいユーザー、メールが検索で見つからなくなったユーザーです。Microsoftは設定を徐々に設定アプリへ移行していますが、これらの作業の多くは依然として**コントロールパネル（Control Panel）**で行うのが最も速いか、コントロールパネルでしか行えません。
+:::
 
 ## 押さえておくべきこと
 
@@ -95,20 +115,24 @@ The following sleep states are available on this system:
 
 変更した内容は、アプレット名と変更前後の値を必ずチケットに記録し、後から副作用が出た場合でもユーザーや別の技術者が元に戻せるようにします。
 
-## よくある落とし穴
-
+:::warning よくある落とし穴
 - **隠しファイルや保護されたシステムファイルを表示したままにすること。** ユーザーが誤って削除または移動する恐れがあります。
 - **古い機器を動かすためにSMB 1.0を有効にすること。** 安全ではないため、機器を交換または更新してください。
 - **ユーザーの最も忙しい時間帯にインデックスを再構築すること。** 時間を調整するか、事前にユーザーへ案内してください。
 - **バッテリー駆動時間や発熱を考慮せずノートPCを高パフォーマンスプランに変更すること。**
 - **他チームが使っているアドインなどの依存関係を確認せずにプログラムをアンインストールすること。**
+:::
 
-## 試験のポイント
+:::predict 特定の利用者のOutlookメールが検索に出なくなりました。インデックスのオプションではOutlookが対象の場所に選択されていませんが、他のインデックス対象ファイルは検索できます。すぐにインデックス全体を再構築すべきでしょうか？
+まずサポート対象のOutlookの場所を選択し、その利用者のメールプロファイルをWindows Searchが利用できることを確認します。インデックスが壊れている場合や、場所を修正しても結果が欠ける場合は再構築が有効なことがありますが、時間がかかり、その間は検索結果が不完全になる可能性があります。再構築後に既知のメッセージを検索し、変更内容を記録します。
+:::
 
+:::exam-lens 試験のポイント
 - タスクに応じた適切なコントロールパネルアプレットの選択。
 - File Explorer Options（隠しファイル、拡張子）、Power Options（スリープ、休止状態、カバー動作、USBサスペンド、高速スタートアップ）、Indexing Optionsの設定。
 - Programs and Featuresを使ったプログラムのアンインストールとWindows機能のオン・オフ切り替え。
 - Internet Options、Network and Sharing Center、Sound、Mail、User Accounts、Ease of Accessの用途理解。
+:::
 
 ## まとめ
 

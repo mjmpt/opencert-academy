@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 The marketing team asks for a video editing suite on six laptops before a product launch next week. The vendor's page lists requirements: a 64-bit OS, 16 GB of RAM, a GPU with 4 GB of video memory, 50 GB of free disk space, and an internet connection for license activation. Two of the laptops have 8 GB of RAM, one has integrated graphics only, and the installer is a 12 GB download that six people would pull from the same office connection at once. You need to plan the install so it works and does not disrupt the office.
+:::
 
 ## What you need to know
 
@@ -106,6 +106,14 @@ PS> winget search "video editor"
 PS> winget install --id Vendor.VideoSuite --scope machine
 ```
 
+### Diagnose installation and deployment failures
+
+When an install fails, identify the stage before retrying. A download that never completes points first to source access or network capacity. An installer that starts and then reports a missing component calls for a dependency check. A permission error on a managed device should be handled through the approved deployment or admin-approval process, not by giving the user a permanent administrator account. Confirm that the package came from the vendor or the organization's distribution tool and that its signature is expected.
+
+After deployment, verify more than the tool's success message. Check the installed version on the target device, launch the application with a standard user account, open a representative project, and confirm license activation. Review the management tool's device-level status to see which laptops failed and why. Keep a record of the package version, deployment group, restart requirement, and support owner. If a failure affects only one device, compare its OS version, available storage, RAM, graphics, and pending updates with a working pilot device before changing the package for everyone.
+
+Treat compatibility mode as a documented exception. Test the actual business workflow, note the Windows setting used, and confirm the application owner accepts any reduced functionality. If the software needs an old operating system, use an isolated VM or an approved remote application only when the organization has a valid license and support plan. A compatibility workaround should not become an undocumented permanent dependency.
+
 ### Uninstalling and repairing
 
 When an application misbehaves, try **Repair** or **Modify** in **Settings > Apps > Installed apps** (or Programs and Features) before reinstalling. Uninstall cleanly when an app is retired, and remove leftover licenses and shortcuts. For managed apps, uninstall from the management tool so it does not reinstall automatically.
@@ -116,21 +124,73 @@ Large installers and updates can saturate a branch office link. Options include 
 
 Record the pilot results in the change ticket before approving the wider rollout.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "aplus-l-2-1-7-app-rollout-branch",
+  "type": "branch",
+  "title": "Plan the video suite rollout",
+  "prompt": "Use the device inventory and pilot evidence to choose a supported rollout path.",
+  "start": "inventory",
+  "nodes": {
+    "inventory": {
+      "prompt": "Six laptops need the video suite. Three meet the listed requirements, two need RAM upgrades, and one has integrated graphics only. What should the technician do before deploying?",
+      "choices": [
+        {
+          "label": "Keep the three capable devices in the pilot, arrange RAM upgrades for two, and loan or replace the graphics-limited laptop before assigning the app.",
+          "next": "rollout",
+          "verdict": "best",
+          "outcome": "Device readiness is handled before installation",
+          "explain": "The published requirements do not match every device. Staging hardware changes and a suitable replacement prevents failed installs and avoids assigning the application to an unsupported laptop."
+        },
+        {
+          "label": "Push the installer to all six laptops at once and let users find out which devices can run it.",
+          "verdict": "avoid",
+          "outcome": "Known requirements and network impact are ignored",
+          "explain": "The inventory already identifies devices that do not meet requirements, and six large downloads can burden the office link. Use a pilot and resolve device gaps before wider deployment."
+        }
+      ]
+    },
+    "rollout": {
+      "prompt": "The pilot opens and renders a sample project successfully. What is the next safe rollout step?",
+      "choices": [
+        {
+          "label": "Verify license assignment and version, stage one signed installer on the local share, then deploy to the approved device group outside busy hours with a restart deadline.",
+          "verdict": "best",
+          "outcome": "The wider release is controlled and observable",
+          "explain": "A successful pilot supports rollout, but license, package integrity, timing, and restart coordination still matter. The management tool can report which devices complete or fail."
+        },
+        {
+          "label": "Ask each user to download the installer simultaneously during the workday and use a shared administrator password if prompted.",
+          "verdict": "avoid",
+          "outcome": "Bandwidth and account controls are weakened",
+          "explain": "Simultaneous downloads can saturate the office link, and a shared admin password removes accountability. Use managed deployment and approved elevation instead."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative application deployment exercise. Windows is a trademark of Microsoft Corporation. OpenCert Academy is not affiliated with or endorsed by Microsoft or CompTIA."
+}
+```
 
+:::warning Common pitfalls
 - **Skipping the requirements check.** Underpowered devices lead to slow, crashing apps and new tickets.
 - **Giving users permanent admin rights** to install software.
 - **Downloading from unofficial mirrors.** Installers may be modified with malware.
 - **Ignoring licensing.** Unlicensed installs create legal and financial risk.
 - **Six simultaneous large downloads** over a small office link during working hours.
 - **Installing a 32-bit build when a 64-bit build is needed** for memory-heavy work.
+:::
 
-## Exam focus
+:::predict A signed application installs on a pilot laptop but fails for a standard user because the installer needs to write to Program Files. The other pilot checks passed. Should you make that user a local administrator permanently?
+No. Use the approved admin-approval workflow or deploy the application through the managed tool with the required permissions. Then test launch, license activation, and the user's real task under a standard account. Record the deployment result and remove any temporary elevation. Permanent administrator rights exceed what this install requires and weaken the device's security boundary.
+:::
 
+:::exam-lens Exam focus
 - Check system requirements: OS, 32/64-bit, CPU, RAM, storage, graphics, dongles.
 - Choose installation sources and methods, including ISO mounting and managed deployment.
 - Consider permissions, licensing and security of installers.
 - Assess impact on the device, network, operations and business.
+:::
 
 ## Summary
 

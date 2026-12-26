@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-5.5
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.5]
 lang: de
 title: "Fehlerbehebung bei Mobilgeräte-Hardware: Akkus, Laden, Bildschirme und Anschlüsse"
 summary: "Wie Sie schwache Akkulaufzeit, aufgeblähte Akkus, Ladefehler, Überhitzung, gebrochene Bildschirme, nicht reagierende Touchscreens, Flüssigkeitsschäden und Anschlussprobleme an Smartphones, Tablets und Laptops diagnostizieren."
+origin: ai-draft
+sources:
+  - url: https://www.usb.org/usb-charger-pd
+    title: "USB Charger (USB Power Delivery), USB-IF"
+    checked: 2026-11-24
+    expect: ["power delivery"]
+  - url: https://support.apple.com/guide/iphone/welcome/ios
+    title: "iPhone User Guide (Apple Support)"
+    checked: 2026-11-24
+    expect: ["iphone"]
+  - url: https://csrc.nist.gov/pubs/sp/800/124/r2/final
+    title: "NIST SP 800-124 Rev. 2 Guidelines for Managing the Security of Mobile Devices"
+    checked: 2026-11-24
+    expect: ["mobile devices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Außendienstunternehmen stattet 60 Techniker mit Tablets und robusten Smartphones aus. Diese Woche erfasst der Helpdesk: ein Tablet, dessen Gehäuse sich nicht mehr schließen lässt, weil die Rückseite sich wölbt, zwei Smartphones, die nur laden, wenn das Kabel in einem bestimmten Winkel gehalten wird, einen Laptop, der auf dem Schoß des Benutzers sehr heiß wird und sich abschaltet, ein Smartphone mit gesprungenem Bildschirm, das Geisterberührungen registriert, und ein Smartphone, das in eine Pfütze gefallen ist. Hardwarefehler bei Mobilgeräten verbinden Sicherheitsrisiken, Datenrisiken und Garantiebedingungen; daher kommt es auf die richtige Reihenfolge der Maßnahmen an.
+:::
 
 ## Was Sie wissen müssen
 
@@ -87,20 +107,64 @@ Ein Unternehmen mit vielen Mobilgeräten profitiert von einem einfachen Prozess:
 
 Halten Sie das Ergebnis jeder Reparatur im Anlagenverzeichnis des Geräts fest, einschließlich der Akkugesundheit in Prozent oder des getauschten Teils, damit Trends in der Flotte sichtbar werden.
 
-## Häufige Fehler
+### Zuerst nach Sicherheit priorisieren, dann die Ursache eingrenzen
 
+Behandeln Sie nicht jedes Ticket zu Mobilgeräten wie eine gewöhnliche Fehlersuche. Ein aufgeblähter Akku ändert die Priorität: Beenden Sie Laden und Nutzung, üben Sie keinen Druck auf das Gehäuse aus und befolgen Sie die Handhabungs- und Herstellervorgaben der Organisation. Stellen Sie ein Ersatzgerät bereit, damit die Technikerin weiterarbeiten kann, ohne das verdächtige Gerät eingeschaltet zu lassen. Dokumentieren Sie den sichtbaren Zustand und die ergriffenen Maßnahmen. Laden Sie einen aufgeblähten Akku nicht erneut, um zu prüfen, ob er noch funktioniert.
+
+Halten Sie Tests bei gewöhnlichen Ladefehlern kontrolliert. Prüfen Sie den Anschluss bei ausgeschaltetem Gerät und testen Sie anschließend ein bekannt funktionierendes Kabel und ein geeignetes Netzteil. Fällt ein Kabel an mehreren Geräten aus, während ein anderes funktioniert, ist wahrscheinlich das Kabel die gemeinsame Ursache. Funktionieren bekannte Zubehörteile an einem einzelnen Smartphone nicht und ist der Anschluss sichtbar beschädigt, muss der Anschluss oder die Ladeschaltung gewartet werden.
+
+:::predict Laut Außendienstticket lädt ein Smartphone mit dem Ersatzkabel normal. Das Kabel des Benutzers versagt an diesem und an einem zweiten kompatiblen Smartphone. Welches Teil sollte zuerst ersetzt werden, und was zeigt dieser Test?
+Ersetzen Sie zuerst das Kabel des Benutzers. Dasselbe Kabel versagt an zwei Geräten, während das Ersatzkabel am gemeldeten Smartphone funktioniert. Dieser Vergleich weist eher auf das gemeinsame Zubehörteil als auf den Anschluss des Smartphones hin. Testen Sie das ursprüngliche Smartphone mit dem Ersatzkabel erneut und halten Sie fest, ob der Ladevorgang ohne Biegen oder Festhalten des Steckers stabil bleibt.
+:::
+
+Bildschirmprobleme müssen separat eingegrenzt werden. Begannen Touch-Probleme nach einem Sturz und ist das Glas gesprungen, sprechen Geisterberührungen oder tote Bereiche für eine Reparatur von Display und Digitizer. Ist der Bildschirm äußerlich intakt, starten Sie das Gerät neu, entfernen Sie eine möglicherweise störende Schutzfolie, reinigen Sie die Oberfläche und prüfen Sie Softwareupdates, bevor Sie ein Panel bestellen. Vergleichen Sie bei einem Laptop mit hitzebedingter Abschaltung den Bericht des Benutzers mit dem Zustand der Lüftungsöffnungen und der Arbeitslast. Eine blockierte Öffnung und Staub sprechen für ein Kühlungsproblem. Ein Akkubericht mit verringerter Kapazität ist ein separater Hinweis darauf, dass auch der Akku ersetzt werden muss.
+
+Bei Flüssigkeitsschäden ist Zurückhaltung wichtig. Schalten Sie das Gerät aus und schließen Sie kein Ladegerät an, solange noch Feuchtigkeit vorhanden sein könnte. Dokumentieren Sie den Kontakt mit Flüssigkeit und den sichtbaren Zustand und befolgen Sie die Reparaturhinweise des Herstellers. Prüfen Sie vor Reparatur oder Austausch den Status der verwalteten Sicherung. Prüfen Sie nach dem Service die ursprüngliche Aufgabe, etwa Laden ohne Abwinkeln des Kabels oder Touch-Eingaben über den gesamten Bildschirm.
+
+```oca-lab
+{
+  "id": "aplus-l-1-5-5-mobile-charge-triage",
+  "type": "branch",
+  "title": "Ladebeschwerde bei einem Mobilgerät eingrenzen",
+  "prompt": "Wählen Sie anhand der Vergleichsnachweise die nächste Reparaturmaßnahme.",
+  "trademark": "Originalübung zur Fehlersuche. USB-C ist eine Marke des USB Implementers Forum. OpenCert Academy ist unabhängig vom USB-IF.",
+  "start": "evidence",
+  "nodes": {
+    "evidence": {
+      "prompt": "Ein Smartphone lädt mit dem Ersatzkabel. Das Kabel des Benutzers versagt an diesem und an einem zweiten kompatiblen Smartphone.",
+      "choices": [
+        {
+          "label": "Das Kabel des Benutzers ersetzen und den Smartphone-Test wiederholen.",
+          "verdict": "best",
+          "outcome": "Ein gemeinsames Zubehörteil ist eingegrenzt.",
+          "explain": "Das Ersatzkabel funktioniert am gemeldeten Smartphone, während das Kabel des Benutzers an mehreren Geräten versagt. Wiederholen Sie den Test nach dem Austausch."
+        },
+        {
+          "label": "Sofort ein Ersatz-Smartphone bestellen.",
+          "verdict": "avoid",
+          "outcome": "Der Fehler kann beim Kabel bleiben.",
+          "explain": "Das Smartphone wurde mit dem Ersatzkabel geladen. Der geräteübergreifende Vergleich weist zuerst auf das gemeinsame Zubehörteil hin."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - **Einen aufgeblähten Akku laden oder zusammendrücken.** Stellen Sie die Nutzung ein und isolieren Sie das Gerät.
 - **Metallwerkzeuge in Ladeanschlüssen verwenden.** Sie können Kontakte kurzschließen.
 - **Nasse Geräte mit Hitze trocknen.** Das kann Bauteile und Dichtungen beschädigen.
 - **Einen Akku tauschen, wenn eine App der Verbraucher ist.** Prüfen Sie zuerst den Akkuverbrauch je App.
 - **Geräte ohne Sicherung zur Reparatur senden** oder ohne Aktivierungssperren zu entfernen, wo erforderlich.
+:::
 
-## Prüfungsschwerpunkt
-
+:::exam-lens Prüfungsschwerpunkt
 - Beheben Sie schwache Akkugesundheit, aufgeblähte Akkus, Ladefehler und Überhitzung.
 - Diagnostizieren Sie gebrochene Bildschirme, nicht reagierende Touchscreens und Digitizer-Probleme.
 - Gehen Sie sicher mit Flüssigkeits- und physischen Schäden um.
 - Erkennen Sie Fehler an Anschlüssen, Tasten, Lautsprechern, Kamera und GPS.
+:::
 
 ## Zusammenfassung
 

@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A new hire's Windows 11 laptop arrives with several issues on day one: the clock is an hour off, the keyboard types the wrong symbols, a large update is pending and keeps asking to restart during meetings, the camera does not work in the video app, and the user wants to sign in with her face. Every one of these is solved on a Settings page, and knowing where each setting lives saves time on every desk visit.
+:::
 
 ## What you need to know
 
@@ -75,6 +75,28 @@ Apps need permission to use the camera, microphone, location, contacts and other
 
 **Apps > Default apps** decides which app opens each file type and link type, for example which browser opens web links or which app opens PDF files. Users often change these by accident when installing software. **System > Optional features** (Apps > Optional features in some versions) adds components such as additional fonts, language features, the OpenSSH client and server, and legacy tools. **Apps > Startup** lists apps that start at sign-in with an on and off switch. These pages, together with **Installed apps**, cover most application configuration tasks without opening Control Panel.
 
+### Use search and page names instead of memorized paths
+
+Settings is organized by category, but the technician's goal is to find the control, not memorize every version-specific route. Use the search box with a specific term such as **camera privacy**, **active hours**, or **keyboard layout**. Check the page title before changing the setting, because similarly named controls can affect different things. If the device is managed, a greyed-out control or a message that settings are managed is a reason to check policy, not to try a registry edit.
+
+Windows 10 and Windows 11 arrange some pages differently. The lesson's category table uses Windows 11 labels, while Windows 10 may put related controls under **Update & Security** or use a different navigation path. When supporting both versions, record the OS version and use search rather than giving a path that only works on one build. A URI such as `ms-settings:windowsupdate` can open a known page, but confirm the page and current device state after it opens.
+
+### Handle updates without surprising the user
+
+Before changing Windows Update settings, ask whether the issue is a failed update, a restart at a bad time, or a request to pause maintenance. These are different tasks. Active hours can reduce inconvenient restarts, but they do not mean updates are installed at a guaranteed time. A pause is temporary and should have an owner and a review date. Optional updates can include drivers; check the device symptom and vendor guidance before installing one as a guess.
+
+After an update, verify the installed update in Update history and test the original problem. If a recent update is suspected, collect the failure message, timing, and affected devices before uninstalling it. Removing an update can restore a symptom or reduce protection, so follow the organization's change process and document the reason. On a managed computer, update rings and policy may control what the local Settings page permits.
+
+### Distinguish account, permission, and hardware failures
+
+A camera that works in one application but not another points first to that application's permission or selection, not automatically to a driver failure. Check the global camera permission, the per-app setting, the correct camera device, and any physical shutter or function-key control. Test in a second approved application. Apply the same separation to microphone and location reports: the global permission, individual app permission, and physical or app-level state are separate checks.
+
+Sign-in choices also have prerequisites. Windows Hello face sign-in needs compatible hardware such as an IR camera; a standard webcam is not enough. A PIN is a device sign-in method and should not be treated as a password to share or copy into a ticket. **Access work or school** manages the connection to organizational resources; it is not the same as adding an ordinary personal email account. Check the organization's enrollment instructions before disconnecting a work account or changing sign-in methods.
+
+### Treat resets as changes with side effects
+
+Storage Sense can remove temporary files and items the user may expect to keep. Review its settings and explain what will be cleaned before enabling it. For a Network reset, list the effects first: adapters are reinstalled, network components return to defaults, saved Wi-Fi networks may be removed, and VPN software can need repair or reinstall. Confirm the user has the needed network and VPN details and a way to reconnect before starting. After the reset, test the network, VPN, and affected application separately; a successful Wi-Fi connection does not prove that the corporate route or application works.
+
 ## How it works in practice
 
 ```text
@@ -104,20 +126,24 @@ On managed PCs, some pages are greyed out with a note that they are managed by t
 
 Confirm each fix with the user before you leave the desk, and note any settings you changed in the ticket so the device build checklist can be updated for the next new hire.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Searching Control Panel for settings that moved.** Use the Settings search box.
 - **Pausing updates indefinitely.** Updates resume automatically after the pause, and long pauses leave PCs unpatched.
 - **Forgetting app permissions** when a device works in one app but not another.
 - **Running Network reset without warning.** VPN adapters and saved networks are removed.
 - **Changing managed settings locally.** Policy will change them back.
+:::
 
-## Exam focus
+:::predict A video app cannot use the camera. Windows camera access is on, the camera works in the built-in Camera app, and the affected app is off in the per-app camera list. Should you reinstall the camera driver first?
+No. The hardware and system-level permission already work in another approved app. Enable camera access for the affected app if organizational policy permits it, confirm the physical shutter is open, and retest. If it still fails, inspect the app's selected camera and its own permissions before changing the driver.
+:::
 
+:::exam-lens Exam focus
 - Navigate the Settings categories to configure system, devices, network, personalization, apps, accounts, time and language, gaming, accessibility, privacy and security, and updates.
 - Configure Windows Update options: active hours, pause, history, optional updates.
 - Configure sign-in options including Windows Hello and PIN.
 - Fix app permission problems for camera, microphone and location.
+:::
 
 ## Summary
 

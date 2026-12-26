@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-1.6
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.6]
 lang: ja
 title: "Windowsクライアントのネットワーキング：ドメイン、共有、ドライブ割り当て、VPN、プロキシ"
 summary: "Windows PCをドメインまたはワークグループへ参加させる方法、フォルダやプリンターの共有、ネットワークドライブの割り当て、静的IPとDNSの設定、VPNとプロキシの構成、適切なネットワークプロファイルとファイアウォール設定の選び方を学びます。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview
+    title: "Active Directory Domain Services overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["active directory"]
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview
+    title: "SMB overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["smb"]
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+    title: "Windows Firewall overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 歯科グループが8台のPCを備えた新しい分院を開設します。各PCは社内ドメインに参加し、共有フォルダ「Patients」をP:ドライブとして割り当て、分院の静的DNSサーバーを参照し、スタッフが在宅勤務する際にはVPNで本社に接続できなければなりません。また、受付の1台はラベルプリンターを他の2台と共有する必要があります。最初のテストでは、あるPCがドメインを見つけられず、別のPCでは「Windows cannot access \\fs01\patients」と表示されました。このレッスンでは、こうした作業の背景にあるクライアント側ネットワーク設定を解説します。
+:::
 
 ## 押さえておくべきこと
 
@@ -97,20 +117,72 @@ NetworkCategory  : DomainAuthenticated
 
 各PCのドメイン参加日、IP設定、割り当て済みドライブを分院のドキュメントに記録しておきます。
 
-## よくある落とし穴
+```oca-lab
+{
+  "id": "aplus-l-2-1-6-network-triage",
+  "type": "branch",
+  "title": "ネットワーク接続を証拠から切り分ける",
+  "prompt": "2つのチケットを順に調べ、証拠に合う次の手順を選んでください。",
+  "start": "domain",
+  "nodes": {
+    "domain": {
+      "prompt": "PCがドメインに参加できません。`ipconfig /all`ではDNSサーバーが`8.8.8.8`で、`nslookup dental.local`は`Non-existent domain`を返します。最初に何を確認しますか？",
+      "choices": [
+        {
+          "label": "DHCPオプションまたはアダプター設定を確認し、承認済みの分院内DNSを設定してから名前解決を再テストします。",
+          "next": "share",
+          "verdict": "best",
+          "outcome": "ドメインのDNS経路を修正",
+          "explain": "公開DNSはインターネット上の名前を解決できても、社内ドメインを知らない場合があります。ドメイン参加の前に内部DNSへ到達できることを確認します。"
+        },
+        {
+          "label": "ドメイン参加を何度も試し、ファイアウォールですべての受信通信を許可します。",
+          "verdict": "avoid",
+          "outcome": "原因を調べずに範囲の広い変更をする",
+          "explain": "証拠が示しているのは名前解決の失敗です。すべての受信通信を許可する必要はなく、危険な範囲まで広げます。まず内部DNS経路を修正してください。"
+        }
+      ]
+    },
+    "share": {
+      "prompt": "`fs01`は名前解決でき、`Test-NetConnection fs01 -Port 445`は`TcpTestSucceeded : True`を返します。しかし`net use P: \\\\fs01\\patients`は`System error 5: Access is denied`を返します。次に何を確認しますか？",
+      "choices": [
+        {
+          "label": "利用者の承認済みアカウントとグループ所属を確認し、共有アクセス権とNTFSアクセス権を合わせた有効アクセスを調べます。",
+          "verdict": "best",
+          "outcome": "到達性ではなくアクセス権を調査",
+          "explain": "名前解決とSMBポートへの到達性は確認できています。アクセス拒否が示すのはアカウントまたは権限の確認です。必要な作業に必要な範囲だけ変更し、同じ利用者で再テストします。"
+        },
+        {
+          "label": "すべてのサブネットから共有へ接続できるようにファイアウォールを無効にします。",
+          "verdict": "avoid",
+          "outcome": "証拠なしにセキュリティ制御を外す",
+          "explain": "SMBポートに到達できているため、ファイアウォール無効化の根拠はありません。範囲も広すぎます。共有とNTFSのアクセス権を調べてください。"
+        }
+      ]
+    }
+  },
+  "trademark": "例示的なネットワークトラブルシューティング演習。WindowsはMicrosoft Corporationの商標です。OpenCert AcademyはMicrosoftと提携または推奨関係にありません。"
+}
+```
 
+:::warning よくある落とし穴
 - **ドメインクライアントにパブリックDNSを設定すること。** ドメイン参加やサインインが失敗するため、内部DNSを使用してください。
 - **オフィス内でネットワークプロファイルがPublicのままになっていること。** 共有とネットワーク探索が機能しなくなります。
 - **共有アクセス権とNTFSアクセス権の設計が食い違っていること。** 想定より狭いアクセス権しか得られなくなります。
 - **別のアカウントの保存済み資格情報でドライブを割り当ててしまうこと。** `net use * /delete`で接続を解除してから再割り当てしてください。
 - **一般ユーザーのPCに接続されたプリンターを共有すること。** そのPCがスリープするたびに印刷できなくなります。
+:::
 
-## 試験のポイント
+:::predict PCは`fs01`を名前解決でき、`Test-NetConnection fs01 -Port 445`は`TcpTestSucceeded : True`を返します。`\\fs01\patients`を割り当てると`System error 5: Access is denied`が表示されます。DNSを変更するか、ファイアウォールでポート445を開くべきでしょうか？
+いいえ。名前解決は成功し、SMBサービスのポートにも到達できます。利用者の承認済みアカウント、グループ所属、共有アクセス権、NTFSアクセス権を確認します。必要なアクセスを妨げる権限だけを変更し、その利用者のアカウントで共有を再テストします。この証拠は広範なファイアウォール変更を正当化しません。
+:::
 
+:::exam-lens 試験のポイント
 - PCをドメインまたはワークグループへ参加させる手順と要件の理解。
 - ファイルおよびプリンターの共有とネットワークドライブの割り当て。
 - IPアドレス、DNS、ゲートウェイ、ネットワークプロファイル、プロキシ、VPN、従量制課金接続の構成。
 - Windowsファイアウォールでアプリケーション通信を許可する方法。
+:::
 
 ## まとめ
 

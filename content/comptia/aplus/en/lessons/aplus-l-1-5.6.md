@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A busy law office reports printer trouble all morning. Contracts from the laser printer have vertical black lines and toner that smudges when touched. A paralegal's documents print as pages of random symbols. Another user's print jobs sit in the queue with "Error: Printing" and block everyone else's. And the second-floor printer shows "Offline" on every PC even though its display looks normal. Each symptom points to a different part of the printer or the print path.
+:::
 
 ## What you need to know
 
@@ -116,20 +116,33 @@ Then resend the user's job. On a print server, do this out of hours or warn user
 
 A useful habit is to split the print path into three parts and test each one. Print a **configuration or test page from the printer's own menu**: if it is wrong, the printer hardware or consumables are at fault. If it is right, print a **test page from Windows** (printer properties): if that fails, look at the driver, port and network. If the Windows test page works but one application fails, the problem is in the application or document. This sequence avoids replacing toner to fix a driver problem, or reinstalling drivers to fix a worn fuser. Record the result of each test in the ticket.
 
-## Common pitfalls
+### Diagnose the whole print path
 
+Separate the printer engine, connection, driver and application. Start with the printer's own configuration page. If it has the same lines or smears, focus on consumables and the print mechanism. If it is clean, send a Windows test page. A failed Windows test page points toward the driver, port or network path. If it prints correctly but one document is garbled, compare another application before changing shared settings.
+
+Use the printer's event log and displayed address as evidence. A reachable IP address does not prove that the configured Windows port targets the same address, and a successful ping does not prove that the print service accepts a job. Compare the printer display with the configured port and submit a test page. A single affected client points toward its queue, driver or application.
+
+:::predict The printer's internal configuration page is clean, and a Windows test page prints correctly. Only one user's PDF produces random symbols. Which part of the path should you investigate first?
+Investigate that user's document or application path and compare it with another simple document. The clean internal page argues against the print engine, and the successful Windows test page shows that a basic driver and connection path can work. Check the selected driver and document behavior for this user before changing settings for everyone.
+:::
+
+For an offline printer, compare its current address with the configured client or server port. If the address changed after a power event, correct the port or arrange a reservation. Test printing from an affected workstation and record the final address and port.
+
+:::warning Common pitfalls
+- **Treating a successful ping as a successful print test.** Submit a test page from an affected client.
 - **Replacing toner for every quality problem.** Many are drum, fuser or roller faults.
 - **Clearing the spooler folder on a print server during business hours** without warning users.
 - **Reinstalling drivers when the printer's own test page shows the defect.** That is a hardware issue.
 - **Ignoring IP address changes.** Use DHCP reservations for printers.
 - **Forgetting to remove the shipping seal** from a new toner cartridge, which causes blank pages.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagnose laser, inkjet and thermal print quality problems from symptoms.
 - Fix paper jams, multiple feeds and paper not feeding.
 - Identify garbled output as a driver problem.
 - Resolve offline printers and stuck queues, including restarting the print spooler.
+:::
 
 ## Summary
 

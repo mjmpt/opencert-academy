@@ -1,14 +1,34 @@
 ---
 id: aplus-l-2-1.6
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c2-1.6]
 lang: de
 title: "Windows-Client-Netzwerke: Domänen, Freigaben, Netzlaufwerke, VPN und Proxy"
 summary: "So binden Sie einen Windows-PC in eine Domäne oder Arbeitsgruppe ein, geben Ordner und Drucker frei, verbinden Netzlaufwerke, konfigurieren statische IP und DNS, richten VPN und Proxy ein und wählen das passende Netzwerkprofil sowie Firewalleinstellungen."
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/virtual-dc/active-directory-domain-services-overview
+    title: "Active Directory Domain Services overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["active directory"]
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview
+    title: "SMB overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["smb"]
+  - url: https://learn.microsoft.com/en-us/windows/security/operating-system-security/network-security/windows-firewall/
+    title: "Windows Firewall overview (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["windows firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Eine Zahnarztpraxis eröffnet einen neuen Standort mit acht PCs. Jeder PC muss der Unternehmensdomäne beitreten, das freigegebene Laufwerk „Patients“ als P: einbinden, die statischen DNS-Server des Standorts verwenden und beim Arbeiten im Homeoffice eine VPN-Verbindung zur Zentrale aufbauen können. Ein PC am Empfang muss außerdem einen Etikettendrucker für zwei weitere PCs freigeben. Beim ersten Test findet ein PC die Domäne nicht und ein anderer meldet „Auf \\fs01\patients konnte nicht zugegriffen werden“. Diese Lektion behandelt die clientseitigen Netzwerkeinstellungen hinter diesen Aufgaben.
+:::
 
 ## Was Sie wissen müssen
 
@@ -53,6 +73,12 @@ Die Windows Defender Firewall verfügt über getrennte Einstellungen pro Profil.
 
 Freigabeberechtigungen greifen nur, wenn auf den Ordner über das Netzwerk zugegriffen wird; NTFS-Berechtigungen gelten sowohl lokal als auch über das Netzwerk. Freigabeberechtigungen sind einfach aufgebaut: Lesen, Ändern und Vollzugriff. NTFS-Berechtigungen sind feiner abgestuft: Lesen, Lesen, Ausführen, Ordnerinhalt anzeigen, Schreiben, Ändern und Vollzugriff sowie spezielle Berechtigungen. Ein gängiges, gut verwaltbares Konzept gibt der Freigabe „Vollzugriff“ oder „Ändern“ für authentifizierte Benutzende und steuert den eigentlichen Zugriff über NTFS-Gruppen, sodass die Berechtigungsverwaltung an einer einzigen Stelle erfolgt. Berechtigungen werden standardmäßig von übergeordneten Ordnern vererbt; das Unterbrechen der Vererbung in vielen Unterordnern erschwert die Prüfung erheblich. Weisen Sie Berechtigungen Gruppen und nicht einzelnen Personen zu, damit eine neue Kraft lediglich eine Gruppenmitgliedschaft benötigt. Meldet eine Person „Zugriff verweigert“, prüfen Sie den effektiven Zugriff auf der Registerkarte **Sicherheit > Erweitert > Effektiver Zugriff**, die das Gesamtergebnis aller Gruppen anzeigt.
 
+### Berechtigungen gezielt nachweisen
+
+Wenn Zugriff verweigert wird, erfassen Sie den angemeldeten Benutzer, den vollständigen UNC-Pfad und die genaue Meldung. Prüfen Sie zuerst, ob der gewünschte Pfad erreichbar ist und ob der Benutzer tatsächlich mit der erwarteten Identität arbeitet. Ein erreichbarer SMB-Port grenzt die Untersuchung ein, ersetzt aber keine Prüfung der Berechtigungen. Vergleichen Sie die Mitgliedschaft der vorgesehenen Gruppe mit Freigabe- und NTFS-Rechten und verwenden Sie bei Bedarf die Anzeige „Effektiver Zugriff“.
+
+Ändern Sie die Rechte nicht pauschal für alle Mitarbeitenden. Gewähren Sie der passenden Gruppe nur den Zugriff, den der Arbeitsablauf benötigt, und prüfen Sie anschließend mit dem betroffenen Konto. Eine zusätzliche Anmeldung kann nötig sein, bevor eine neue Gruppenmitgliedschaft in der Sitzung wirksam wird. Notieren Sie die Änderung und den Test, damit eine spätere Prüfung die beabsichtigte Freigabe von einer zufälligen Berechtigung unterscheiden kann.
+
 ## So funktioniert es in der Praxis
 
 **PC findet die Domäne nicht.**
@@ -96,20 +122,72 @@ Zeigt es im Büronetzwerk Öffentlich an, kann der PC keinen Domänencontroller 
 
 Halten Sie für jeden PC Beitrittsdatum, IP-Einstellungen und verbundene Netzlaufwerke in der Standortdokumentation fest.
 
-## Häufige Fehler
+```oca-lab
+{
+  "id": "aplus-l-2-1-6-network-triage",
+  "type": "branch",
+  "title": "Netzwerkverbindungen anhand von Belegen eingrenzen",
+  "prompt": "Untersuchen Sie zwei Tickets nacheinander und wählen Sie jeweils den nächsten Schritt, der zu den Belegen passt.",
+  "start": "domain",
+  "nodes": {
+    "domain": {
+      "prompt": "Ein PC kann der Domäne nicht beitreten. `ipconfig /all` zeigt `8.8.8.8` als DNS-Server, und `nslookup dental.local` meldet `Non-existent domain`. Was prüfen Sie zuerst?",
+      "choices": [
+        {
+          "label": "DHCP-Optionen oder Adaptereinstellungen prüfen, den genehmigten internen DNS-Server der Niederlassung setzen und die Namensauflösung erneut testen.",
+          "next": "share",
+          "verdict": "best",
+          "outcome": "Den DNS-Pfad für die Domäne korrigieren",
+          "explain": "Ein öffentlicher DNS-Server kann Namen im Internet auflösen, kennt aber möglicherweise die interne Domäne nicht. Prüfen Sie den internen DNS-Zugriff, bevor Sie den Domänenbeitritt versuchen."
+        },
+        {
+          "label": "Den Domänenbeitritt wiederholt versuchen und in der Firewall alle eingehenden Verbindungen zulassen.",
+          "verdict": "avoid",
+          "outcome": "Breite Änderungen ohne Ursachentrennung",
+          "explain": "Die Belege zeigen eine fehlgeschlagene Namensauflösung. Das Zulassen aller eingehenden Verbindungen ist unnötig und erweitert den Zugriff gefährlich. Korrigieren Sie zuerst den internen DNS-Pfad."
+        }
+      ]
+    },
+    "share": {
+      "prompt": "`fs01` wird aufgelöst, und `Test-NetConnection fs01 -Port 445` meldet `TcpTestSucceeded : True`. `net use P: \\\\fs01\\patients` gibt jedoch `System error 5: Access is denied` zurück. Was prüfen Sie als Nächstes?",
+      "choices": [
+        {
+          "label": "Genehmigtes Benutzerkonto und Gruppenmitgliedschaft prüfen sowie den effektiven Zugriff aus Freigabe- und NTFS-Berechtigungen ermitteln.",
+          "verdict": "best",
+          "outcome": "Berechtigungen statt Erreichbarkeit untersuchen",
+          "explain": "Namensauflösung und Erreichbarkeit des SMB-Ports sind bestätigt. Die Ablehnung spricht für die Prüfung von Konto oder Berechtigungen. Ändern Sie nur die Freigabe, die für die Aufgabe erforderlich ist, und testen Sie mit demselben Konto erneut."
+        },
+        {
+          "label": "Die Firewall deaktivieren, damit Freigaben aus allen Subnetzen erreichbar sind.",
+          "verdict": "avoid",
+          "outcome": "Sicherheitskontrollen ohne Beleg ausschalten",
+          "explain": "Der SMB-Port ist erreichbar. Das Deaktivieren der Firewall ist daher nicht belegt und zu weitreichend. Prüfen Sie Freigabe- und NTFS-Berechtigungen."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative Netzwerk-Fehlerdiagnose. Windows ist eine Marke der Microsoft Corporation. OpenCert Academy ist nicht mit Microsoft verbunden und wird von Microsoft nicht unterstützt."
+}
+```
 
+:::warning Häufige Fehler
 - **Öffentliches DNS auf Domänen-Clients.** Domänenbeitritt und Anmeldung schlagen fehl; verwenden Sie internes DNS.
 - **Öffentliches Netzwerkprofil im Büro.** Freigaben und Netzwerkerkennung funktionieren nicht mehr.
 - **Abweichende Freigabe- und NTFS-Berechtigungen.** Benutzende erhalten weniger Zugriffsrechte als erwartet.
 - **Laufwerke mit gespeicherten Anmeldedaten eines anderen Kontos verbinden.** Bereinigen Sie Verbindungen mit `net use * /delete` und verbinden Sie erneut.
 - **Drucker von einem Benutzer-PC aus freigeben.** Der Drucker geht offline, sobald dieser PC in den Energiesparmodus wechselt.
+:::
 
-## Prüfungsschwerpunkt
+:::predict Der PC löst `fs01` auf und `Test-NetConnection fs01 -Port 445` meldet `TcpTestSucceeded : True`. Beim Verbinden von `\\fs01\patients` erscheint `Systemfehler 5: Zugriff verweigert`. Sollten Sie DNS ändern oder Port 445 in der Firewall öffnen?
+Nein. Die Namensauflösung funktioniert und der SMB-Port ist erreichbar. Prüfen Sie das genehmigte Konto der Person, ihre Gruppenmitgliedschaft sowie Freigabe- und NTFS-Berechtigungen. Korrigieren Sie nur die Berechtigung, die den vorgesehenen Zugriff blockiert, und testen Sie die Freigabe erneut mit diesem Konto. Die Belege rechtfertigen keine umfassendere Firewalländerung.
+:::
 
+:::exam-lens Prüfungsschwerpunkt
 - Nehmen Sie einen PC in eine Domäne oder Arbeitsgruppe auf und kennen Sie die Voraussetzungen.
 - Geben Sie Dateien und Drucker frei und verbinden Sie Netzlaufwerke.
 - Konfigurieren Sie IP-Adressierung, DNS, Standardgateways, Netzwerkprofile, Proxy, VPN und getaktete Verbindungen.
 - Lassen Sie Anwendungen durch die Windows-Firewall zu.
+:::
 
 ## Zusammenfassung
 

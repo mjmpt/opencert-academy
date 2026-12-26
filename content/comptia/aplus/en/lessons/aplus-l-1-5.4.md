@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A conference center has a bad Monday. The main room's projector turns itself off after twenty minutes. In the boardroom, a visiting presenter's laptop shows "No signal" on the wall display. A receptionist's monitor has a flickering bottom edge and a bright dot that never changes. And a designer's second monitor is stuck at a blurry resolution. Display problems are visible and urgent, and most have simple causes if you check them in order.
+:::
 
 ## What you need to know
 
@@ -114,20 +114,32 @@ Keep a small display kit in meeting rooms (HDMI and USB-C adapters, a spare HDMI
 
 Check the kit weekly and replace anything missing.
 
-## Common pitfalls
+### Trace the signal from source to screen
 
+Follow the image path in order: computer output, adapter or dock, cable, selected display input, then panel. A screen that reports “No signal” is telling you that it is not receiving a usable signal on the selected input; it does not identify which link failed. Confirm the laptop is awake and set to duplicate or extend, then verify the display input and reseat both cable ends. Substitute one known-good cable or adapter at a time. If the external display works through a direct connection but fails through the dock, focus on the dock path and its supported outputs.
+
+Resolution and refresh settings must be considered together with the connection path. A display can appear blurry because the operating system selected a lower resolution, or because an adapter cannot carry the intended mode. The monitor's native resolution is the useful target for sharpness, while a supported refresh rate must also be selected. If the desired mode is absent, check the adapter and dock capability before assuming the panel is defective. Scaling can make text readable without lowering the panel's resolution.
+
+:::predict The presenter’s laptop works when connected directly to the wall display, but fails through the room dock. The wall display input and cable are unchanged. What should the technician isolate next?
+Test the dock path, including its connection and supported video output, using a known-good compatible adapter or direct connection. The working direct test makes a panel failure less likely. It does not by itself prove the dock is faulty, so change one element and repeat the same display mode before replacing it.
+:::
+
+For projectors, collect evidence before ordering a lamp. A temperature warning and clogged filter point toward airflow; a lamp-life warning and dim image point toward the lamp. After cleaning or replacing a part, test through the same duration that previously triggered shutdown.
+
+:::warning Common pitfalls
 - **Replacing hardware before checking the input source and Win + P mode.**
 - **Running displays below native resolution.** Text looks blurry.
 - **Touching a hot projector lamp.** Let it cool; lamps can also shatter.
 - **Ignoring projector filters.** Dust causes overheating and short lamp life.
 - **Updating a driver without a rollback plan.** Know how to roll back or use Safe Mode.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Troubleshoot no image, dim image, flicker, wrong resolution, dead and stuck pixels, burn-in and color issues.
 - Fix projector overheating, lamp and focus/keystone problems.
 - Configure multiple displays and choose the right input source.
 - Update or roll back graphics drivers and use Safe Mode.
+:::
 
 ## Summary
 

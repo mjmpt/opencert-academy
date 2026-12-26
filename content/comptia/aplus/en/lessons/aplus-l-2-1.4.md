@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A help desk technician gets four requests in one hour: a user wants hidden file extensions shown so she can spot a suspicious ".pdf.exe" attachment, another's laptop goes to sleep during long presentations, a third needs an old accounting add-in uninstalled, and a fourth reports that search no longer finds emails. Microsoft keeps moving settings into the Settings app, but many of these tasks are still quickest, or only possible, in **Control Panel**.
+:::
 
 ## What you need to know
 
@@ -77,6 +77,22 @@ Uninstall and repair desktop programs. **Turn Windows features on or off** enabl
 
 `sysdm.cpl` opens **System Properties**, which a technician uses often. The **Computer Name** tab renames the PC and joins a domain or workgroup. **Hardware** links to Device Manager and device installation settings. **Advanced** holds **Performance** options (visual effects and virtual memory size), **User Profiles** (copy or delete profiles), **Startup and Recovery** (default OS, automatic restart on failure, memory dump settings) and **Environment Variables** such as PATH and TEMP. **System Protection** turns on restore points per drive and creates or uses them. **Remote** enables Remote Assistance and Remote Desktop and sets which users may connect. Knowing these tabs answers many "where do I change that" questions quickly.
 
+### Choose the applet that matches the request
+
+Control Panel is a collection of focused tools, not one repair wizard. Start with the user's symptom and the setting that can change it. For hidden file extensions, use File Explorer Options. For a sleep timer, use Power Options. For a program that needs removal, use Programs and Features. For missing indexed mail, inspect Indexing Options before rebuilding anything. Direct commands such as `appwiz.cpl` are shortcuts to the same utility; they do not grant extra permissions or bypass organizational policy.
+
+Some applets have moved or now redirect to Settings. The exact route can vary between Windows 10 and Windows 11 builds, so use the named applet or search for the setting rather than relying on an old screenshot. If a link opens Settings, continue there and confirm the page title before changing a value. On a managed computer, a missing or disabled control may be intentional. Check policy before attempting another route to make the same change.
+
+For suspicious attachments, showing extensions helps reveal a name such as `invoice.pdf.exe`, but it does not establish that the file is safe or malicious by itself. Do not open it to test. Preserve the message and follow the organization's reporting process. Keep protected operating-system files hidden unless a documented repair specifically requires them, and restore the prior view after that work.
+
+### Make changes with a clear rollback path
+
+Before changing Power Options, ask whether the laptop is on battery or AC power and whether the user needs a presentation to stay active. A setting that prevents sleep while plugged in may be appropriate for a meeting room, but it can increase power use and heat if left in a bag or unattended. Change only the required condition, tell the user what will behave differently, and restore the original value when the need ends. Do not assume that changing a plan name changes every advanced setting.
+
+Indexing can take time after a rebuild. First confirm that the relevant location is selected and that the symptom is limited to search. If only one application is affected, compare its own search behavior with another indexed location before starting a broad rebuild. Explain that results can be incomplete while the index is being recreated. After the work, test a known recent item and a known older item, then record the scope and time of the change in the ticket.
+
+When removing a desktop program, identify the exact publisher and version, check whether it is shared by other applications, and confirm the user has any needed installer or configuration information. Uninstalling an add-in can affect Outlook or Excel without removing the main application. After removal, restart the affected program and verify both that the unwanted component is gone and that the user's required workflow still works. If a Windows feature is involved, record its prior state so it can be restored deliberately.
+
 ## How it works in practice
 
 ```text
@@ -115,20 +131,24 @@ Many tasks exist in both places. The Settings app is the long-term home, and som
 
 Write each change into the ticket with the applet name and the old and new values, so the user or the next technician can undo it if it causes a side effect later.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Leaving hidden and protected system files visible.** Users may delete or move them.
 - **Enabling SMB 1.0** to fix an old device. It is insecure; replace or update the device.
 - **Rebuilding the index during the user's busiest hour.** Schedule it or warn the user.
 - **Changing the High performance plan on laptops** without considering battery life and heat.
 - **Uninstalling programs without checking dependencies** such as add-ins used by other teams.
+:::
 
-## Exam focus
+:::predict Search no longer finds a specific user's Outlook mail. In Indexing Options, Outlook is not selected under the indexed locations, but other indexed files are returned normally. Should you start a full index rebuild immediately?
+First add or select the supported Outlook location and confirm that the user's mail profile is available to Windows Search. A rebuild may be appropriate if the index is damaged or results remain missing after the location is corrected, but it takes time and can make results incomplete while it runs. Test a known message after indexing catches up and record what changed.
+:::
 
+:::exam-lens Exam focus
 - Pick the right Control Panel applet for a task.
 - Configure File Explorer Options (hidden files, extensions), Power Options (sleep, hibernate, lid, USB suspend, Fast Startup) and Indexing Options.
 - Use Programs and Features to uninstall programs and turn Windows features on or off.
 - Use Internet Options, Network and Sharing Center, Sound, Mail, User Accounts and Ease of Access.
+:::
 
 ## Summary
 

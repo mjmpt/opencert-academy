@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A school needs 40 lab PCs moved from Windows 10 to Windows 11 over the half-term break. Twelve PCs fail the hardware check, eight have teacher data on them that must be kept, and the rest can be wiped. The IT technician also has a new Linux PC for the robotics club. You need to decide, PC by PC, whether to upgrade in place, clean install, or reimage, how to boot each installer, and what to check afterward.
+:::
 
 ## What you need to know
 
@@ -78,6 +78,14 @@ After installation, install chipset, storage, network and graphics drivers (Wind
 
 A standard image is built on a reference PC or VM: install the OS, updates, common apps and settings, then **generalize** it with **Sysprep** (`sysprep /generalize /oobe /shutdown`), which removes machine-specific data such as the computer's security identifier, and capture it to a WIM file. Each deployed PC then gets a unique identity on first boot. Keep images small and generic, and apply department-specific apps through the management tool afterward, so a single image serves everyone and does not need rebuilding for every app change. Rebuild or service the image regularly with DISM so new PCs do not start months behind on updates.
 
+### Separate compatibility, data and rollout risks
+
+Treat the hardware check as a gate, not a suggestion. For a PC that fails Windows 11 requirements, record the reported reason and defer the upgrade until a supported replacement or approved plan is available. Do not rely on an undocumented bypass that could leave the device without expected support. For a supported PC with user data, verify the backup before starting an in-place upgrade. Confirm the user can sign in and open the required applications after the upgrade, then restore or reconnect shared resources. A successful setup screen alone does not prove that the user's work is ready.
+
+For PCs with no user data, a standard image can reduce setup differences across the lab. Confirm that the image contains the needed drivers and updates, then check activation, management enrollment, policies, network access, and required apps on a sample device before applying it to the rest. Keep each deployment route tied to the device inventory so a technician does not accidentally wipe a machine assigned to retain teacher data.
+
+When a rollout spans different hardware, group devices by the decision they need: supported in-place upgrade, data-preserving upgrade, image deployment, or defer and replace. Record device identity, selected method, result, and any remaining action. This gives the school a clear record for the next break and prevents repeated attempts on a device already known to be unsupported.
+
 ## How it works in practice
 
 Plan for the school lab:
@@ -113,20 +121,72 @@ Keep a record of which PCs were upgraded, imaged or deferred, and the reason for
 
 Share that list with the head teacher together with the dates each remaining PC will be replaced.
 
-## Common pitfalls
+```oca-lab
+{
+  "id": "aplus-l-2-1-9-school-os-deployment-branch",
+  "type": "branch",
+  "title": "Choose the school PC deployment path",
+  "prompt": "Route each group according to hardware support and data-retention requirements.",
+  "start": "hardware",
+  "nodes": {
+    "hardware": {
+      "prompt": "Twelve PCs fail the Windows 11 hardware check because they lack TPM 2.0 or have an unsupported CPU. What should the technician do?",
+      "choices": [
+        {
+          "label": "Record the failure reason, defer those PCs on a supported OS, and plan replacement; isolate any device that is already past support according to policy.",
+          "next": "data",
+          "verdict": "best",
+          "outcome": "Unsupported hardware is tracked instead of forced through setup",
+          "explain": "The check identifies a support gap. Keep the decision visible and do not assume an installation workaround will provide a supported system or future updates."
+        },
+        {
+          "label": "Use an undocumented bypass to upgrade all twelve and mark the deployment complete if the desktop appears.",
+          "verdict": "avoid",
+          "outcome": "The support and readiness risks remain hidden",
+          "explain": "A desktop appearing does not establish supported hardware, update eligibility, or a ready user environment. Record the failure and follow an approved replacement plan."
+        }
+      ]
+    },
+    "data": {
+      "prompt": "Eight supported PCs contain teacher data; the remaining supported lab PCs have no user data. Which deployment plan protects the data and keeps the lab consistent?",
+      "choices": [
+        {
+          "label": "Verify backups, use an in-place upgrade for the teacher PCs, and apply a tested standard image to the no-data lab PCs; verify drivers, activation, policy, apps, and user access.",
+          "verdict": "best",
+          "outcome": "Retention needs determine the installation method",
+          "explain": "A verified backup protects retained data, while an image is efficient for equivalent no-data devices. Post-install checks confirm the system is usable, not just installed."
+        },
+        {
+          "label": "Apply the clean image to every supported PC and restore teacher data later if someone reports that it is missing.",
+          "verdict": "avoid",
+          "outcome": "Known data-retention needs are ignored",
+          "explain": "The inventory already identifies PCs whose teacher data must be kept. Confirm backups and select the method for each device before any operation that can erase data."
+        }
+      ]
+    }
+  },
+  "trademark": "Illustrative operating system deployment exercise. Windows is a trademark of Microsoft Corporation. OpenCert Academy is not affiliated with or endorsed by Microsoft or CompTIA."
+}
+```
 
+:::warning Common pitfalls
 - **Skipping backups before an upgrade.** Most upgrades work, but not all.
 - **Installing in legacy BIOS mode** on UEFI hardware; Secure Boot and modern features fail.
 - **Deleting the recovery partition** to save space.
 - **Forgetting drivers in the image.** Network drivers especially, or the PC cannot reach updates.
 - **Upgrading PCs that fail requirements** through workarounds. They may not get updates and are unsupported.
+:::
 
-## Exam focus
+:::predict A supported lab PC rolls back an in-place upgrade. Setup logs under `C:\$WINDOWS.~BT\Sources\Panther` identify an incompatible storage driver. The user's backup is verified. Should you immediately wipe the PC and apply the standard image?
+Not as the first response. Preserve the supported data path, review the driver result, and update or remove the incompatible driver according to the device and vendor guidance. Disconnect unnecessary peripherals, retry the upgrade, and verify the OS, applications, and user data afterward. If the upgrade continues to fail, use the documented clean-install route only after confirming the backup and the device's assigned deployment path.
+:::
 
+:::exam-lens Exam focus
 - Choose between clean install, in-place upgrade, image deployment, network install, recovery partition, repair install and zero-touch provisioning.
 - Select boot methods and partition styles (GPT/MBR) and file systems.
 - Check hardware, application and driver compatibility, backups and licensing before installing.
 - Perform post-installation checks.
+:::
 
 ## Summary
 

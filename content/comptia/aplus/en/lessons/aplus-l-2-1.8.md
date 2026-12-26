@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A charity's IT volunteer inherits a mixed estate: Windows desktops in the office, two MacBooks used by the design volunteer, Chromebooks in the community classroom, a Linux server running the website, and a mix of iPhones and Android phones. A new staff member asks why her USB stick formatted on the Mac cannot store a 6 GB video, and the board asks whether the old Windows 10 PCs and an Android tablet that "stopped getting updates" are a problem. You need a clear picture of each OS, its file systems and its support life cycle.
+:::
 
 ## What you need to know
 
@@ -77,6 +77,14 @@ Linux and many tools that run on it are **open source**: the source code is publ
 
 In mixed environments, standardize where it helps: one MDM/UEM tool that covers Windows, macOS, iOS and Android, one password manager, one cloud storage service available on every platform, and one documentation format. Keep a short "how to" sheet per platform for common tasks such as mapping storage, connecting to Wi-Fi and finding settings.
 
+### Diagnose file and platform compatibility
+
+When a file works on one device but not another, identify whether the problem is the file system, the application, the account, or the device policy. A 6 GB file on FAT32 reaches a file-size limit; that is different from a permissions error on a shared folder or an application that cannot open the file format. Check the drive format and the exact message before reformatting or changing access. Back up removable media first, because changing its file system erases its contents. Choose exFAT when the same removable drive needs to carry large files between Windows and macOS and the devices support it.
+
+For an application mismatch, confirm that a compatible version exists for the target OS before moving a user or device. A web app may reduce desktop differences, but it does not remove identity, browser, network, or data-handling requirements. Test the user's real workflow, including opening and saving a shared file, rather than only confirming that the app launches. If there is no supported version, record the business need and evaluate an approved replacement or a managed remote option.
+
+Treat end-of-life status as a support and security issue, not just an update inconvenience. Record the OS version, device model, vendor support status, business owner, and planned action. An Android tablet that no longer receives updates may need replacement or a restricted role according to organizational policy. Do not promise that a newer OS can be installed unless the device maker supports it. Keep the replacement date visible so an unsupported device does not remain in service by default.
+
 ## How it works in practice
 
 Build an OS inventory for the charity:
@@ -115,20 +123,24 @@ C:\> format E: /fs:exFAT /q /v:SHARED
 
 When recommending, consider the apps the users need, the management tools available, the skills of the support team, and the total cost over the device's life, including support and replacement when updates end.
 
-## Common pitfalls
-
+:::warning Common pitfalls
 - **Using FAT32 for large files.** The 4 GB limit stops large videos and disk images.
 - **Running EOL operating systems** without a plan. No security fixes means growing risk.
 - **Assuming Android updates come from Google** for all devices. The maker decides.
 - **Ignoring app compatibility** when switching a user to a different OS.
 - **Formatting a drive without backing it up.**
+:::
 
-## Exam focus
+:::predict A staff member's 6 GB video will not copy to a USB stick. The drive is formatted as FAT32, and its contents have not been backed up. Should you reformat it to exFAT immediately?
+Not yet. FAT32 cannot store a single file of 4 GB or more, so exFAT is a suitable cross-platform option for large files when the devices support it. But formatting erases the drive. Back up and verify the existing contents first, then reformat and test the video on the intended Windows and macOS devices.
+:::
 
+:::exam-lens Exam focus
 - Identify Windows, macOS, Linux, ChromeOS, iOS, iPadOS and Android and their typical uses.
 - Know file systems: NTFS, ReFS, FAT32, exFAT, APFS, ext4, XFS and their limits.
 - Explain vendor life cycles, EOL and update limitations.
 - Recognize compatibility concerns between operating systems.
+:::
 
 ## Summary
 

@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-5.2
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-5.2]
 lang: ja
 title: "マザーボード、RAM、CPU、電源のトラブルシューティング"
 summary: "ビープ音や LED コード、POST カード、温度チェック、メモリテスト、代替部品による切り分けを使って、電源が入らない PC、POST 失敗、過熱、再起動、ブルースクリーンを診断する方法を解説します。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/troubleshoot/windows-client/performance/stop-error-or-blue-screen-error-troubleshooting
+    title: "Advanced troubleshooting for stop or blue screen errors (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["stop error"]
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/bug-check-code-reference2
+    title: "Bug check code reference (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["bug check"]
+  - url: https://csrc.nist.gov/glossary/term/uninterruptible_power_supply
+    title: "Uninterruptible power supply (NIST CSRC glossary)"
+    checked: 2026-11-24
+    expect: ["uninterruptible power supply"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある朝、3 台の PC が作業台に持ち込まれました。1 台目はランプもファンも一切動作しません。2 台目は電源が入りファンが全速力で回りますが、画面は真っ暗なままで、マザーボードから長いビープ音が 3 回鳴ります。3 台目は Windows が起動するものの、1 日に何度もブルースクリーンで再起動し、排気口付近が熱く感じられます。それぞれ電源、メモリ、CPU、マザーボードの障害を見分ける異なる診断手順が必要です。
+:::
 
 ## 押さえておくべきこと
 
@@ -61,28 +81,28 @@ CPU は高温になるとサーマルスロットリングを起こし、温度�
 **PC 1: 電源が入らない。**
 
 ```text
-- Test the outlet with another device; bypass the power strip
-- Check PSU switch is on (I), cable firmly seated
-- Check front-panel power switch header; short the two power pins briefly with a screwdriver
-- Try a known-good PSU -> PC powers on: original PSU failed
+- 別の機器でコンセントを確認し、電源タップを介さずに接続する
+- PSU スイッチがオン（I）で、ケーブルがしっかり接続されていることを確認する
+- フロントパネルの電源スイッチヘッダーを確認する。ドライバーで 2 つの電源ピンを短時間だけ接触させる
+- 正常品の PSU を試す。PC が起動した場合は元の PSU が故障している
 ```
 
 **PC 2: 長いビープ音 3 回、画面表示なし。** マニュアルでは長いビープ音 3 回はメモリエラーと記載されています。
 
 ```text
-- Power off, reseat both modules in the recommended slots (A2, B2)
-- Still beeps -> test one module at a time
-- Module 2 fails; module 1 boots -> replace module 2, run mdsched.exe overnight
+- 電源を切り、推奨スロット（A2、B2）に両方のモジュールを挿し直す
+- ビープ音が続く場合は、モジュールを 1 枚ずつテストする
+- モジュール 2 は失敗し、モジュール 1 では起動する。モジュール 2 を交換し、夜間に mdsched.exe を実行する
 ```
 
 **PC 3: ブルースクリーンと発熱。**
 
 ```text
-- Reliability Monitor (perfmon /rel) shows repeated "Windows stopped working" with
-  stop code WHEA_UNCORRECTABLE_ERROR
-- Firmware shows CPU at 98 C under load
-- Inside: heat sink clogged with dust, CPU fan at low RPM
-- Clean, replace fan, reapply thermal paste -> 70 C under load, no more crashes
+- Reliability Monitor（perfmon /rel）に「Windows stopped working」が繰り返し記録され、
+  ストップコードは WHEA_UNCORRECTABLE_ERROR
+- ファームウェアでは負荷時の CPU 温度が 98 C
+- 内部を確認すると、ヒートシンクがほこりで詰まり、CPU ファンの回転数が低い
+- 清掃し、ファンを交換してサーマルペーストを塗り直す。負荷時 70 C になり、クラッシュも再発しない
 ```
 
 作業前後の温度をチケットに記録します。
@@ -93,20 +113,30 @@ PC が警告なしに再起動した場合、次回起動後に Windows はシ�
 
 原因が何であれ、確認したコード、交換した部品、修理後に実施した負荷テストや夜間メモリテストの結果という証拠を添えてチケットを完了させます。
 
-## よくある落とし穴
+### 症状と部品を切り分ける
 
+最初に見つかった手掛かりは、次のテストを決める材料であり、故障部品の断定ではありません。メモリを交換した後も DRAM LED が点灯するなら、メモリや挿し込み状態を調べます。ただし、モジュール自体の故障が確定したわけではありません。電源を切って挿し直し、マザーボードの説明書で対応スロットを確認してから、モジュールを 1 枚ずつ比較します。同じモジュールが複数の対応スロットで失敗し、別のモジュールなら起動する場合は、そのモジュールの故障を示す証拠が強まります。どのモジュールも一方のスロットでは失敗し、別のスロットでは動く場合は、スロットまたはマザーボードを調べます。
+
+:::predict どの観察結果が 2 枚目の RAM の交換をより強く裏付けますか。3 回のビープ音だけですか。それとも同じ対応スロットで 2 枚目は失敗し、1 枚目なら起動するという再現可能な結果ですか。
+再現可能な比較結果が交換を裏付けます。ビープ音はメモリ関連の POST 失敗を示しますが、特定のモジュールまでは示しません。同じスロットと構成で各モジュールをテストすると原因を絞れます。交換前に、マニュアルに記載されたビープ音の意味と各テスト結果を記録してください。
+:::
+
+修理後は、障害が現れた条件をもう一度再現します。メモリを挿し直した後に一度起動しただけでは、安定動作の確認になりません。予定した診断テストまたは負荷を実行し、修理前後の証拠を比較します。
+
+:::warning よくある落とし穴
 - **コードを無視すること。** ビープ音や LED は故障箇所を直接示しています。
 - **最初にマザーボードを交換すること。** 最も高価で交換に時間がかかる部品であるため、まず PSU とメモリをテストしてください。
 - **ファンを押さえずにエアダスターを吹き付けること。** ファンが過回転すると発電したり破損したりすることがあります。
 - **時計がリセットされ設定が消えるときに CMOS 電池を忘れること。**
 - **膨張したコンデンサや焦げ臭いにおいがある状態で PC を動かし続けること。** 直ちに停止して部品を交換してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 電源が入らない、POST しない症状を、ビープ音、LED コード、POST カードのコードから診断できるようにする。
 - 症状から過熱、ファンの故障、不良 RAM、PSU 故障、CMOS 電池切れを特定できるようにする。
 - メモリ診断とストップコードを使ってブルースクリーンの原因を特定する。
 - 正常品との交換（サブスティテューション）による切り分けを適用する。
+:::
 
 ## まとめ
 

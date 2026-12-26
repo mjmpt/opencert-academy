@@ -26,9 +26,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A call center has three network tickets. A row of six PCs lost network access after cleaners moved desks overnight. A supervisor's laptop says "No internet, secured" on Wi-Fi and has an address starting 169.254. And agents across the floor complain that calls break up every afternoon. Network problems feel the same to users ("internet is down"), so you need a structured approach to separate cabling, addressing, wireless and capacity problems.
+:::
 
 ## What you need to know
 
@@ -132,20 +132,34 @@ Loss starts beyond the office, at the ISP edge, during peak hours. At the same t
 
 Before closing, ask an affected user to test the original task, such as a call or a file copy, and record the result, so you know the fix worked from the user's side and not only on your test.
 
-## Common pitfalls
+### Compare affected and working clients
 
+Compare with a nearby client that still works. Check whether it uses the same SSID or wired VLAN, has an expected address, and reaches the same service. A strong Wi-Fi signal with an address beginning `169.254` shows that the radio link can be present while address assignment has failed. Compare another client and inspect DHCP evidence before changing the laptop to a static address.
+
+Use network tools to locate a failure boundary. `ipconfig /all` shows local addressing and configured servers. A gateway ping checks local reachability if the gateway responds. `nslookup` tests name resolution, while `pathping` can show where packet loss appears along a route. A device may filter diagnostic traffic, so a missing ping response alone does not prove a service is down. Test the application and record source, destination and time.
+
+:::predict The affected laptop has strong Wi-Fi signal and `169.254.87.12`. Two other laptops on the same SSID have normal addresses and can browse. What evidence should you inspect before changing wireless settings?
+Inspect the affected client's DHCP exchange and the scope or lease evidence for that SSID. The signal and working peers make a broad radio outage less likely, while the self-assigned address indicates the client did not obtain a normal lease. Check whether the client request reached DHCP and whether the scope had available addresses before altering AP settings.
+:::
+
+Intermittent voice problems need time-correlated evidence. Record when calls degrade, which users or access points are affected, and compare AP utilization with the reports. If loss starts after the office gateway, preserve the route test and timestamps for the ISP. If one AP is unusually busy, review coverage and client distribution. QoS may prioritize traffic on a managed path, but it does not create bandwidth or repair an upstream link.
+
+Close a network ticket with user confirmation. A link light, renewed address or successful gateway ping is intermediate evidence. Ask the affected person to retry the task that failed, such as joining the staff network or completing a voice call. Include before and after address, location, time and shared configuration changes.
+
+:::warning Common pitfalls
 - **Starting with settings when the cable is unplugged.** Check link lights first.
 - **Setting static IPs to "fix" APIPA.** Fix DHCP instead, or you create conflicts later.
 - **Blaming Wi-Fi for ISP problems.** Use pathping or tracert to see where loss starts.
 - **Ignoring time-of-day patterns.** Afternoon-only problems point to congestion.
 - **Not updating documentation** after re-patching ports.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Diagnose no connectivity, limited connectivity, intermittent connectivity, slow speeds and high latency.
 - Recognize APIPA, IP conflicts, port flapping, jitter and Wi-Fi coverage problems.
 - Use ipconfig, ping, tracert, pathping, nslookup and Wi-Fi tools in a logical order.
 - Recommend fixes such as reservations, QoS, AP placement and cable replacement.
+:::
 
 ## Summary
 

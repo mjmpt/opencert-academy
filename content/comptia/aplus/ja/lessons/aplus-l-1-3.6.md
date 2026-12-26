@@ -1,14 +1,34 @@
 ---
 id: aplus-l-1-3.6
 exam: aplus
+exam_version: "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25"
+objective_ids: [aplus-c1-3.6]
 lang: ja
 title: "複合機: 展開、ドライバ、共有、セキュリティ設定"
 summary: "USB、Ethernet、Wi-Fi 経由でプリンタや複合機を設置および共有する方法、ドライバの選定、スキャンや印刷設定の構成、および認証と監査による安全な印刷設定を解説します。"
+origin: ai-draft
+sources:
+  - url: https://learn.microsoft.com/en-us/universal-print/fundamentals/universal-print-whatis
+    title: "What is Universal Print (Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["universal print"]
+  - url: https://learn.microsoft.com/en-us/windows-hardware/drivers/print/
+    title: "Printing (Windows drivers, Microsoft Learn)"
+    checked: 2026-11-24
+    expect: ["print"]
+  - url: https://www.rfc-editor.org/rfc/rfc5321
+    title: "RFC 5321 Simple Mail Transfer Protocol"
+    checked: 2026-11-24
+    expect: ["simple mail transfer protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある医療機関が受付エリア向けに新しい複合機（MFP）をリース導入します。印刷、コピー、メール送信スキャン、共有フォルダへのスキャン、紹介状のファクス送信が可能です。クリニックのマネージャーは、全スタッフが自分の PC から印刷でき、患者の文書は本人が取りに来るまでトレイに出力されず、スキャンしたデータは患者記録フォルダに直接保存されるようにしたいと考えています。以前のプリンタは 1 台の PC に接続された USB 機器であり、他の人が印刷するにはその PC の電源を入れたままにする必要がありました。
+:::
 
 ## 押さえておくべきこと
 
@@ -68,17 +88,17 @@ summary: "USB、Ethernet、Wi-Fi 経由でプリンタや複合機を設置お�
 MFP を展開する手順は次のとおりです。
 
 ```text
-1. Unbox, remove tape, install toner, load paper; connect Ethernet
-2. On the front panel, note the DHCP address; create a reservation 10.1.0.25
-3. Browse to https://10.1.0.25, change admin password, update firmware
-4. Disable Telnet, FTP, SNMPv1; set SNMPv3 if monitored
-5. Configure SMTP: smtp.provider.example, port 587, TLS, service account
-6. Configure scan to folder: \\fs01\scans\patients, account with write-only rights
-7. Enable secure print with PIN release; set duplex and grayscale defaults
-8. On the print server: add printer, port 10.1.0.25, install universal driver,
-   share as "Reception-MFP", give Staff group print permission
-9. Deploy to PCs through group policy or the cloud print service
-10. Test: print, secure release, copy, scan to email, scan to folder, fax
+1. 開梱して固定テープを外し、トナーと用紙をセットして Ethernet に接続
+2. 操作パネルの DHCP アドレスを確認し、10.1.0.25 を予約
+3. https://10.1.0.25 を開き、管理者パスワードを変更してファームウェアを更新
+4. Telnet、FTP、SNMPv1 を無効にし、監視する場合は SNMPv3 を設定
+5. SMTP に smtp.provider.example、ポート 587、TLS、サービスアカウントを設定
+6. スキャン先を \\fs01\scans\patients に設定し、書き込み専用のアカウントを使用
+7. PIN で解放するセキュア印刷を有効にし、両面とグレースケールを既定に設定
+8. 印刷サーバーにポート 10.1.0.25 と共通ドライバーでプリンターを追加
+   "Reception-MFP" として共有し、Staff グループに印刷権限を付与
+9. グループポリシーまたはクラウド印刷サービスで PC に展開
+10. 印刷、PIN 解放、コピー、メールとフォルダーへのスキャン、FAX をテスト
 ```
 
 クライアント側では、次のコマンドでプリンタを追加し確認します。
@@ -94,20 +114,82 @@ PS> Get-Printer | Select Name, DriverName, PortName
 
 展開後は、2 から 3 名のスタッフに各自の PC やスマートフォンから全機能をテストしてもらい、次の技術者が初日時点で正常動作していた構成を把握できるよう、テスト結果を機器記録と一緒に保管します。
 
-## よくある落とし穴
+### 印刷またはスキャン障害の診断
 
+プリンタのネットワーク経路、キュー、保存先への処理を分けて調べます。クライアント、キュー、時刻、正確なエラー、他のクライアントから送信できるかを記録します。全員が失敗するなら機器のアドレスと状態を確認します。1 台だけなら接続、ドライバ、権限を比較します。ping 成功だけではキューがジョブを受け付けることや、トレイと用紙設定が一致することは証明できません。
+
+フォルダ保存スキャンでは、MFP の状態表示またはテスト結果で保存先とサービスアカウントを確認します。アカウントを対象フォルダに限定し、共有権限とファイル権限が必要な書き込みを許可することを確かめます。認証エラーを解決するためにドメイン管理者資格情報を機器に登録してはいけません。共有には届いても期待する患者フォルダに見えない場合は、設定パスとスタッフが使うフォルダを比較し、ファイル名と時刻を記録します。文書の経路を最初から最後まで追います。
+
+メール送信スキャンでは SMTP ホスト、ポート、TLS 設定、認証方式、機器エラーを記録します。ノート PC でのテスト成功は MFP の認証を証明しません。サービスが送信方式を受け付けること、機器の時計と資格情報が最新であることを確認します。サーバーが受理しても配信されない場合は、プリンタのネットワーク設定を変える前にメール側の状態を調べます。
+
+機密情報を含まないページでセキュアリリースを試します。ジョブが保留され、対象ユーザーが解放でき、別ユーザーは解放できないことを確認します。操作パネルだけでなくキュー設定も確認します。患者情報を記録せず、キュー、ユーザー、結果、時刻を残します。
+
+:::predict MFP は `Scan completed` と表示しますが、患者共有フォルダにファイルがありません。設定先は `\\fs01\scans\patients\incoming` です。MFP テストでは認証成功と表示され、テストアカウントは `\\fs01\scans\patients` にファイルを作成できます。次に有効な確認は何ですか？
+設定されたサブフォルダのパスと `incoming` への実効書き込み権限を、スタッフが期待する実際の保存先と照合します。共有ルートでの認証成功は、下位フォルダへのアクセスを証明しません。権限を広く変更する前に、無害なテストファイルで保存先を確認します。
+:::
+
+```oca-lab
+{
+  "id": "aplus-l-1-3-6-mfp-triage",
+  "type": "branch",
+  "title": "見つからないスキャンを追跡する",
+  "prompt": "権限を変更する前に、MFP から目的のフォルダまで証拠をたどります。",
+  "trademark": "独自のトラブルシューティング演習です。Windows は Microsoft Corporation の商標です。OpenCert Academy は Microsoft と提携していません。",
+  "start": "submit",
+  "nodes": {
+    "submit": {
+      "prompt": "テストスキャンは完了と表示されました。MFP のログでは \\\\fs01\\scans\\patients への認証成功とありますが、incoming にファイルがありません。",
+      "choices": [
+        {
+          "label": "設定された下位フォルダを確認し、そこに無害なファイルを書き込みます。",
+          "verdict": "best",
+          "outcome": "障害箇所を要求されたフォルダまで絞り込めます。",
+          "explain": "共有レベルの認証成功だけでは、下位の保存先が正しいことや書き込み可能であることは分かりません。",
+          "next": "result"
+        },
+        {
+          "label": "すぐに MFP のネットワークケーブルを交換します。",
+          "verdict": "avoid",
+          "outcome": "現在の証拠からは説明できない対応です。",
+          "explain": "機器は共有先に到達して認証しています。まずフォルダパスと書き込みを確認します。"
+        }
+      ]
+    },
+    "result": {
+      "prompt": "無害なテストファイルは incoming ではなく、隣のフォルダに現れました。",
+      "choices": [
+        {
+          "label": "保存先を承認済みフォルダに修正し、テストを繰り返します。",
+          "verdict": "best",
+          "outcome": "テストで意図した保存経路を確認できます。",
+          "explain": "実際のフォルダとアクセス範囲を確認し、スタッフに期待する場所でファイルが見えることを確かめてもらいます。"
+        },
+        {
+          "label": "サービスアカウントにファイルサーバー全体のフルコントロールを付与します。",
+          "verdict": "avoid",
+          "outcome": "証拠に対して権限変更の範囲が広すぎます。",
+          "explain": "パスの不一致は、アカウントの権限拡大を正当化しません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **予約なしでプリンタを DHCP のままにすること。** リース更新後にクライアントから接続できなくなります。
 - **フォルダ保存スキャンにドメイン管理者アカウントを使うこと。** 該当共有フォルダのみに書き込み権限を持つ専用アカウントを使用してください。
 - **ドライバの不一致。** 32 ビットドライバは 64 ビット版 Windows では読み込めず、機種別ドライバを増やすと更新管理が複雑になります。
 - **初期パスワードと開放されたプロトコル。** プリンタは攻撃者によく狙われる侵入足場です。
 - **リース終了時に内蔵ハードディスクを忘れること。** 文書のコピーが社外に流出するおそれがあります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - USB、Ethernet、ワイヤレスでプリンタを設置および接続し、プリントサーバまたはクラウド印刷で共有する手順を理解する。
 - 適切なドライバ（PCL、PostScript、64 ビット）を選定および更新する。
 - 両面印刷、トレイ、画質、印刷の向き、スキャン保存先などのデバイス設定を構成する。
 - 認証、セキュアプリント、監査ログ、ファームウェア、プロトコルなどのプリンタセキュリティを設定する。
+:::
 
 ## まとめ
 
