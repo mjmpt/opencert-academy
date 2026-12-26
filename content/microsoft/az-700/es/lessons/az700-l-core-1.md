@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: es
 title: Planificar espacios de direcciones de red de Azure y diseños de subredes
-summary: Elige rangos de direcciones sin superposición, dimensiona las subredes teniendo
-  en cuenta las reservas de Azure y las necesidades de los servicios, y planifica
-  los recursos de IP pública en función de la conectividad y la resiliencia.
+summary: Elige rangos de direcciones sin superposición, dimensiona las subredes teniendo en cuenta las reservas de Azure y las necesidades de
+  los servicios, y planifica los recursos de IP pública en función de la conectividad y la resiliencia.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses
+  title: Public IP addresses (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Public IP addresses allow Internet resources to communicate inbound to Azure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa regional de distribución está migrando su aplicación de almacén a Azure. Su rango propuesto, 10.40.0.0/16, se superpone con una red de un socio que se conectará mediante VPN, y el borrador del plan de subredes no deja espacio para implementar puntos de conexión privados. Te piden revisar el plan de direcciones antes de implementar la zona de aterrizaje.
+:::
 
 ## Lo que necesitas saber
 
@@ -82,22 +104,73 @@ Antes de la implementación, la persona revisora verifica los rangos con IPAM y 
 
 Si una aplicación accesible desde Internet necesita un frontend estable, el equipo crea una IP pública estática Standard y la asocia al servicio de entrada elegido. Una dirección estable simplifica el DNS y las listas de permitidas de socios, pero el recurso de IP pública debe ser compatible con ese servicio y esa región. La revisión de la implementación también comprueba si hay disponible un frontend con redundancia de zona y si el backend cuenta con una conmutación por error independiente basada en el estado de salud.
 
-## Errores habituales
+:::predict El rango de VNet propuesto `10.40.0.0/16` se solapa con un rango de un socio que debe conectarse por VPN, mientras que IPAM confirma que `172.22.0.0/16` no está en uso. ¿Qué decisión de direccionamiento debería exigir el revisor antes de la implementación?
 
+Rechace el rango solapado y use el plan aprobado no solapado `172.22.0.0/16`. Asigne prefijos distintos al hub y a las redes spoke, reserve una subred aparte para Private Endpoints y documente un bloque reservado para futuras integraciones. Antes de aprobar, vuelva a comprobar en IPAM todos los rangos actuales y previstos de socios, sucursales, contenedores y VNet.
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "Resolver el conflicto del plan de direccionamiento",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "El borrador `10.40.0.0/16` se solapa con un rango de un socio necesario para la conectividad VPN. ¿Qué debería hacer el revisor?",
+      "choices": [
+        {
+          "label": "Mantener `10.40.0.0/16` porque el socio usa otro grupo de recursos.",
+          "verdict": "avoid",
+          "outcome": "La colisión de direcciones persiste y puede volver ambigua la selección de rutas.",
+          "explain": "Los límites entre grupos de recursos no cambian el enrutamiento de direcciones ni eliminan el solapamiento."
+        },
+        {
+          "label": "Rechazar el solapamiento y aprobar un rango no solapado solo después de que IPAM lo confirme para todas las conexiones previstas.",
+          "verdict": "best",
+          "outcome": "El plan de VNet puede conectarse sin rutas ambiguas hacia el socio.",
+          "explain": "La opción solapada entra en conflicto con un par VPN identificado; IPAM y el inventario completo de conexiones determinan si hay una alternativa disponible.",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "IPAM confirma que `172.22.0.0/16` no está en uso. ¿Qué debería incluir el plan final?",
+      "choices": [
+        {
+          "label": "Asignar todo el rango a una sola subred de aplicación y revisar los límites de los servicios después de la implementación.",
+          "verdict": "avoid",
+          "outcome": "Las necesidades de servicios dedicados y el crecimiento futuro quedarían sin límites revisados.",
+          "explain": "El tamaño y la finalidad de las subredes deben planificarse antes de la implementación, incluidos los requisitos de directivas para Private Endpoint y la escala prevista."
+        },
+        {
+          "label": "Asignar prefijos revisados al hub y a las redes spoke, reservar una subred aparte para Private Endpoint y documentar espacio para futuras integraciones.",
+          "verdict": "best",
+          "outcome": "El plan aprobado deja espacio explícito para los servicios de red actuales y previstos.",
+          "explain": "El ejemplo de la lección usa rangos `/20` distintos para el hub y las redes spoke, y reserva un `/24` para integración en lugar de crear una subred sin responsable."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errores habituales
 - Contar todas las direcciones de una subred como asignables. Resta del total de cada subred las cinco direcciones IPv4 que reserva Azure.
 - Planificar solo el lado de Azure de una VPN. Haz un inventario de los rangos de socios, sucursales, contenedores y VNets futuras antes de elegir los prefijos.
 - Permitir que se superpongan prefijos de subred porque están en distintos grupos de recursos. Los límites de los grupos de recursos no cambian el enrutamiento IP.
 - Usar una IP pública cuando un punto de conexión privado o una entrada administrada se ajusta mejor al requisito. La accesibilidad pública amplía la superficie de ataque y puede complicar los controles.
 - Elegir una dirección dinámica para un punto de conexión incluido en la lista de permitidas de un socio. Usa una asignación estable cuando el consumidor dependa de que la dirección permanezca fija.
 - Suponer que una IP pública con redundancia de zona, por sí sola, proporciona disponibilidad a la aplicación. Comprueba también el diseño de conmutación por error del frontend y el backend.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Calcula la capacidad IPv4 asignable después de las cinco direcciones que reserva Azure.
 - Identifica la superposición de direcciones entre VNets y redes conectadas como un impedimento de diseño.
 - Elige prefijos de direcciones que dejen espacio para las subredes y el crecimiento planificado de los servicios.
 - Distingue los espacios de direcciones de las VNets de los prefijos más pequeños asignados a las subredes.
 - Elige el comportamiento estático o dinámico y zonal o con redundancia de zona de las IP públicas según la dependencia y la necesidad de resiliencia indicadas.
+:::
 
 ## Resumen
 

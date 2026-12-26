@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: fr
 title: Configurer la résolution de noms des réseaux virtuels et les zones DNS
-summary: Choisir le DNS fourni par Azure ou un DNS personnalisé pour un réseau virtuel,
-  configurer le comportement de résolution des noms et utiliser des zones DNS publiques
-  et privées pour l’espace de noms approprié.
+summary: Choisir le DNS fourni par Azure ou un DNS personnalisé pour un réseau virtuel, configurer le comportement de résolution des noms et utiliser
+  des zones DNS publiques et privées pour l’espace de noms approprié.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances
+  title: Azure Virtual Network name resolution (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure virtual networks support multiple name resolution methods
+- url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+  title: Azure Private DNS overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Private DNS manages and resolves domain names in the virtual network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise de vente au détail migre une couche Web et une base de données vers un nouveau réseau virtuel spoke. Les serveurs Web peuvent résoudre les sites publics, mais pas le nom privé de la base de données. Les utilisateurs des agences dépendent toujours d’un serveur DNS local pour les noms internes. Vous devez concevoir une résolution de noms qui fonctionne dans Azure et au-delà de la frontière hybride.
+:::
 
 ## Ce que vous devez savoir
 
@@ -79,22 +101,73 @@ Pour les utilisateurs des agences, l’organisation ne peut pas supposer que le 
 
 Pour un domaine public destiné aux clients, l’équipe héberge la zone publique dans Azure DNS uniquement après avoir coordonné la délégation des serveurs de noms faisant autorité. Elle vérifie l’enregistrement public depuis un résolveur externe et s’assure que le point de terminaison cible et le certificat TLS sont prêts. Les enregistrements privés et publics peuvent utiliser des noms apparentés, mais l’équipe traite leurs zones faisant autorité et leur visibilité pour les clients comme des décisions de conception distinctes.
 
-## Erreurs fréquentes
+:::predict Le niveau Web résout les noms publics, mais une VM du nouveau spoke ne résout pas `orders-db.internal.example` ; la base de données a l'adresse privée `10.22.4.10`. Que doit d'abord vérifier le responsable DNS ?
 
+Confirmez que la zone DNS privée `internal.example` contient l'enregistrement A prévu et qu'elle est liée au VNet applicatif. Résolvez le nom depuis une VM de ce VNet lié, puis vérifiez séparément le routage et la sécurité réseau si l'adresse privée retournée n'est pas joignable. La résolution d'un nom public ne prouve pas l'existence de l'enregistrement de zone privée ni de la liaison VNet.
+:::
+
+```oca-lab
+{
+  "id": "az700-core2-private-dns-v1",
+  "type": "branch",
+  "title": "Séparer la résolution de noms privée de la joignabilité",
+  "start": "record",
+  "nodes": {
+    "record": {
+      "prompt": "Les noms publics sont résolus depuis le spoke, mais pas `orders-db.internal.example`. Quelle vérification DNS faut-il effectuer en premier ?",
+      "choices": [
+        {
+          "label": "Vérifier l'enregistrement A dans `internal.example`, confirmer que la zone est liée au VNet applicatif et tester la résolution depuis ce VNet.",
+          "verdict": "best",
+          "outcome": "Le résultat indique si la VM peut recevoir l'adresse privée prévue de la base de données.",
+          "explain": "Un enregistrement de zone privée est visible d'un VNet via la liaison appropriée ; la réussite du DNS public ne prouve pas que la configuration privée existe.",
+          "next": "path"
+        },
+        {
+          "label": "Remplacer la conception DNS du VNet par un enregistrement public pour la base de données privée.",
+          "verdict": "avoid",
+          "outcome": "La modification exposerait une mauvaise conception de résolution de noms et ne rendrait pas la zone privée visible.",
+          "explain": "Le scénario exige une résolution privée pour une adresse privée de base de données."
+        }
+      ]
+    },
+    "path": {
+      "prompt": "La VM liée résout maintenant le nom en `10.22.4.10`, mais la connexion applicative échoue toujours. Quels éléments l'équipe doit-elle examiner ensuite ?",
+      "choices": [
+        {
+          "label": "Ajouter une autre copie du même enregistrement A avant de vérifier le chemin réseau.",
+          "verdict": "avoid",
+          "outcome": "Le doublon d'enregistrement ne résout pas l'échec de connexion à l'adresse obtenue.",
+          "explain": "Une fois l'adresse attendue résolue, la question restante concerne la joignabilité réseau, pas des données DNS en double."
+        },
+        {
+          "label": "Examiner la route effective et la règle de sécurité réseau applicable au flux application-base de données.",
+          "verdict": "best",
+          "outcome": "L'équipe peut distinguer une réussite DNS d'une défaillance de connectivité distincte.",
+          "explain": "Une réponse privée correcte ne prouve ni l'existence d'une route autorisée ni celle d'une connexion TCP."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Erreurs fréquentes
 - Supposer que la configuration DNS crée des routes. La résolution renvoie une adresse. Les routes et les règles de pare-feu déterminent toujours si le client peut l’atteindre.
 - Modifier le paramètre de serveur DNS d’un réseau virtuel en s’attendant à ce que toutes les machines virtuelles en cours d’exécution changent immédiatement. Prévoyez un renouvellement DHCP ou un redémarrage de la machine virtuelle, selon le cas.
 - Lier une zone DNS privée et s’attendre à ce qu’un serveur DNS personnalisé l’interroge automatiquement. Configurez un chemin de transfert pour les clients qui utilisent des résolveurs personnalisés.
 - Créer une zone publique sans mettre à jour la délégation du domaine parent ou du bureau d’enregistrement. La zone ne fait pas autorité sur Internet tant que la délégation n’est pas configurée.
 - Activer l’inscription automatique d’une zone privée pour un cas qui nécessite des enregistrements de service explicites. Utilisez le comportement d’inscription adapté à l’objectif de la zone.
 - Supposer que le DNS fourni par Azure résout tous les espaces de noms privés de l’entreprise. Prévoyez une solution de transfert personnalisée ou gérée pour ces zones.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Choisir le DNS fourni par Azure ou un DNS personnalisé selon les sources de noms et les exigences de stratégie.
 - Distinguer les zones publiques faisant autorité des zones privées liées aux réseaux virtuels.
 - Déterminer ce qu’un lien VNet fait et ne fait pas.
 - Réserver l’inscription automatique aux scénarios pris en charge d’inscription de machines virtuelles.
 - Suivre le chemin du résolveur lorsque les clients Azure et sur site ont besoin des mêmes noms privés.
+:::
 
 ## Résumé
 

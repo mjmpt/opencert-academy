@@ -1,14 +1,71 @@
 ---
 id: az700-l-security-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
 lang: zh-hans
 title: 应用和排查 Azure 网络安全控制措施
 summary: 使用 NSG 和 ASG 筛选工作负载流量，使用 IP 流验证诊断决策，并恰当选择 Bastion 和 VNet Manager 安全功能。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+  title: Azure network security groups overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - A network security group contains security rules
+  - lower numbers have higher priority
+  - Rules are processed in priority order
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups
+  title: Application security groups (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - network interfaces assigned to an application security group
+  - group virtual machines and define network security policies based on those groups
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-traffic-filtering-problem
+  title: Diagnose a virtual machine network traffic filtering problem (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Using the IP flow verify results, you determine the security rule
+  - effective security rules for a network interface to determine
+- url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  title: What is Azure Bastion? (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - supports all VMs in the virtual network using private IP addresses
+  - your virtual machines don't need a public IP address
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-manage
+  title: Manage Virtual Network Flow Logs (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Create a flow log for your virtual network, subnet, or network interface
+  - This flow log is saved in an Azure storage account
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview
+  title: Virtual Network Flow Logs overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - log information about IP traffic flowing through a virtual network
+  - Virtual network flow logs are a feature of Azure Network Watcher
+- url: https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins
+  title: Security admin rules in Azure Virtual Network Manager (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - security admin rules have a higher priority than NSGs
+  - are evaluated before NSG rules
+  - traffic evaluation terminates after the security admin rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司在多个 Azure 虚拟网络中部署了三个应用层。一次新部署将 Web 和 API 虚拟机放在不同子网中。更改网络安全组后，API 运行状况检查失败。安全团队还希望管理员能够连接到 Linux 和 Windows 计算机，同时不开放公共管理端口。你需要找出阻止流量的规则、修正流量策略，并说明哪些控制措施适用于本地和集中管理。
+:::
 
 ## 需要了解的内容
 
@@ -77,8 +134,11 @@ NSG 规则可以使用 ASG 表示层级之间的关系。例如，API 侧的入�
 
 按照这一顺序排查，可以让诊断始终围绕实际连接展开，也能避免为无关流量添加规则，或把网络允许决策误认为应用程序运行正常。
 
-## 常见问题
+:::predict IP flow verify 报告 API 流量已被 NSG 允许，但数据包仍未到达服务。该 VNet 属于一个由中心统一管理安全规则的网络组。工程师在修改 NSG 前应检查什么？
+检查适用的 VNet Manager 安全管理规则范围和操作，再将 API 接口的有效安全规则与预期流量进行比较。中心拒绝规则的优先级高于 NSG，因此本地允许规则无法覆盖它。如果安全评估允许流量继续通过，再检查路由、主机防火墙、侦听器和应用。保留准确的流量五元组和结果，不要添加宽泛的 NSG 规则。
+:::
 
+:::warning 常见问题
 - **把优先级顺序看反。** 数值较低的 NSG 优先级先进行评估。添加新规则前，请检查有效规则的顺序。
 - **只查看一个 NSG。** 子网和 NIC 的 NSG 关联都可能影响流量。请检查目标接口上的有效规则。
 - **把 ASG 当成独立防火墙使用。** ASG 只为规则提供应用程序组引用。请创建或更新使用这些引用的 NSG 规则。
@@ -86,15 +146,16 @@ NSG 规则可以使用 ASG 表示层级之间的关系。例如，API 侧的入�
 - **为了方便而将 SSH 或 RDP 开放给 Internet。** 优先使用 Bastion 或已批准的专用管理路径，并且只保留必需的流量。
 - **试图用 NSG 允许规则覆盖集中策略。** VNet Manager 安全管理规则先于 NSG 进行评估。请检查其范围和操作。
 - **围绕即将停用的 NSG 流日志设计新遥测方案。** 请留意已公布的 September 30, 2027 停用日期，并为新设计评估 VNet 流日志。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据方向、地址、协议、端口和优先级，判断哪条 NSG 规则匹配某个流量。
 - 使用 ASG 表达工作负载之间的关系，而无需对每个 VM 地址进行硬编码。
 - 正确解读 IP 流验证和有效安全规则，不要把它们当作应用程序运行状况测试。
 - 选择 Bastion，在避免 VM 直接暴露公共管理入口的情况下提供管理访问。
 - 识别 VNet Manager 安全管理规则先于 NSG 规则进行评估。
 - 选择监控功能时，考虑 NSG 流日志的停用安排。
+:::
 
 ## 总结
 

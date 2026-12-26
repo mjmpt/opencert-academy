@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturer has a stable Azure VPN tunnel, but users report that one subnet cannot reach a new application in the datacenter. A packet capture shows traffic entering the tunnel with no response. The network team also plans a firewall replacement and must preserve service during the change. You are responsible for isolating the failure by layer, confirming the IPsec policy, and making the failover plan measurable.
+:::
 
 ## What you need to know
 
@@ -109,22 +109,71 @@ For a firewall replacement, configure the new device in parallel where the desig
 | One application port fails | NSG, firewall, and host rules | Security policy or service listener |
 | Traffic fails during failover | Both tunnel states and route convergence | Redundancy configuration or remote edge |
 
-## Common pitfalls
+:::predict The tunnel is up and traffic enters it, but a new datacenter subnet receives no response; a firewall replacement is also scheduled. What should the engineer inspect and prove?
+Check the advertised and learned prefixes, effective routes, and return path for the new subnet, then confirm matching IKE/IPsec settings and firewall policy. Record baseline reachability and test both tunnel paths during the replacement so failover is measured rather than assumed.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-1b-route-failover",
+  "type": "branch",
+  "title": "Trace the missing datacenter subnet and rehearse firewall maintenance",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "The VPN is established and packets enter it, but the new datacenter subnet does not respond. What should the engineer verify first?",
+      "choices": [
+        {
+          "label": "Compare the new prefix in Azure learned routes and the datacenter return advertisement, then inspect effective routes.",
+          "verdict": "best",
+          "outcome": "The investigation tests whether both directions have a valid route for this specific subnet.",
+          "explain": "A tunnel being up proves control-plane connectivity, not that every new prefix is advertised or has a return path. Check route evidence at both ends.",
+          "next": "maintenance"
+        },
+        {
+          "label": "Rebuild the VPN gateway immediately because the tunnel is already established.",
+          "verdict": "avoid",
+          "outcome": "A broad gateway change risks interrupting a working tunnel without identifying the missing subnet path.",
+          "explain": "The symptom is specific to one prefix while the tunnel is active. Trace advertisements and effective routes before replacing a gateway."
+        }
+      ]
+    },
+    "maintenance": {
+      "prompt": "The route works after correction, and one edge firewall will be replaced. What should the change record require?",
+      "choices": [
+        {
+          "label": "Assume the alternate tunnel is healthy because it appears in the configuration, then close the change.",
+          "verdict": "avoid",
+          "outcome": "The plan has no observed evidence that traffic moves successfully while the primary edge is unavailable.",
+          "explain": "Presence in configuration does not demonstrate route convergence or application reachability. Measure the path during the planned maintenance."
+        },
+        {
+          "label": "Record baseline reachability and test the alternate tunnel, return routes, and application path during the approved maintenance window.",
+          "verdict": "best",
+          "outcome": "The team verifies real failover behavior and can restore the service if the alternate path is incomplete.",
+          "explain": "A configured second path is not proof of working failover. Test both direction routes and the application through the surviving edge under controlled change conditions."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Common pitfalls
 - **Treating connected status as proof of application reachability.** Verify a real source, destination, port, and reverse path.
 - **Changing encryption settings before checking routes.** First determine whether IKE is established and whether the correct route is selected.
 - **Updating only the Azure side.** Peer endpoints, policy parameters, and routes must agree across both administrators' change plans.
 - **Ignoring return routes.** Stateful firewalls can drop asymmetric traffic even if the request reaches the remote network.
 - **Assuming Azure Extended Network is a universal overlap workaround.** Confirm the exact supported scenario and design boundaries in current Learn documentation.
 - **Failing to test standby paths.** A redundant diagram is not evidence that failover, route convergence, and application recovery work.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Work from tunnel negotiation to route selection, security filtering, and application response.
 - Recognize when an IPsec/IKE policy mismatch is plausible and when route evidence points elsewhere.
 - Distinguish stale prefixes, selector problems, and return-path failures.
 - Treat Azure Extended Network as a specifically scoped subskill that requires its own current documentation check.
 - Select diagnostics that discriminate between control-plane connection state and actual data-plane health.
+:::
 
 ## Summary
 

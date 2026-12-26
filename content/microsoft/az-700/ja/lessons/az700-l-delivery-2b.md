@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: ja
 title: Application Gateway の TLS と書き換え動作を構成する
 summary: TLS の終端位置を選び、必要に応じてバックエンドへの暗号化を維持し、要求処理の適切な段階で書き換えルールを適用します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/configuration-http-settings
+  title: Azure Application Gateway HTTP settings configuration (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - for layer 7 proxy configurations that support HTTP and HTTPS protocols
+  - for layer 4 proxy (preview) configurations that support TLS
+  - host name application gateway allows for the connection
+  - pick host name from backend address
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - add, remove, or update HTTP request and response headers
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+  - application gateway evaluates the contents of the http(s) requests and responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 医療ポータルは、公開 TLS エンドポイントを Application Gateway に移行しました。コンプライアンスレビューで、ゲートウェイから患者記録サービスへのトラフィックが依然として HTTP を使用していることが判明しました。また、レガシーアプリケーションでは、応答ヘッダーの追加と、古い URL パスから新しいルートへのマッピングも必要です。ネットワークエンジニアは、無関係な要求まで変更しないよう書き換えの範囲を絞りながら、転送時のセキュリティを修正する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -52,22 +81,26 @@ VM が ping に応答するだけでは、ゲートウェイが正常と判断�
 
 検証マトリックスには、外部 TLS ハンドシェイク、証明書のホスト名と有効期限の確認、バックエンドのプローブ状態、一致する書き換え 1 件、一致しない要求 1 件、最終的なバックエンドパスを示すアプリケーションのアクセスログを含めます。ロールアウト中は、カナリア用ホスト名で新しいルールセットを使用します。書き換えによって有効なトラフィックが存在しないルートに送られた場合、リスナーとバックエンドプールを維持したまま、書き換えの関連付けを解除するか、以前のセットに戻します。これにより、ロールバックの対象を変更した動作に限定できます。
 
-## よくある落とし穴
+:::predict `records.fabrikam.example` リスナーではクライアント TLS が完了しますが、ゲートウェイからバックエンドへの接続を HTTPS のポート 8443 に変更してから、レコード サービスへの要求が失敗します。バックエンド証明書の名前は `records.internal.fabrikam.example` です。TLS の識別情報の問題と書き換えの問題を切り分けるには、どの点を確認すべきですか。
+最初にバックエンド TLS の証拠を調べます。バックエンド設定がポート 8443 の HTTPS を使うこと、設定されたバックエンド ホストの動作が証明書とサービスの要件に合うこと、プローブが必要なホスト名と準備確認パスを使うことを確認します。ゲートウェイ サブネットからそのポートに到達できることも確認します。次に、バックエンド パスについてアプリケーション ログを確認し、従来の要求と条件に一致しない要求を比較します。書き換えが影響するのは条件を満たす要求だけです。また、バックエンドから応答が返る前にハンドシェイクが失敗した場合、応答ヘッダーの処理では修復できません。ルールがパスだけを変更する場合は、クエリ文字列を保持します。この順序で調べると、バックエンド接続の確立中に失敗しているのか、要求がアプリケーションに届いた後に失敗しているのかを判断できます。
+:::
 
+:::warning よくある落とし穴
 - HTTPS リスナーを構成すれば、ゲートウェイからバックエンドまでの区間も自動的に暗号化されると思い込む。
 - ホスト名、証明書、ポート、プローブの要件を一致させずにバックエンド HTTPS を構成する。
 - 要件がクライアントを新しいアドレスに移動させることであるのに、URL 書き換えを使用する。
 - バックエンドの応答が存在する前に発生した障害に対処するため、応答ヘッダーを変更する。
 - 正常性チェックや静的アセットまで対象になる広範なパスパターンを書き換える。
 - URL 書き換えでクエリパラメーターを保持するか、意図的に変換することを忘れる。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - リスナー TLS とバックエンド TLS は、独立して構成を決める。
 - バックエンドのホスト名とポートの動作を、バックエンド証明書とアプリケーションに合わせる。
 - 内部 URL 書き換えとクライアントに見えるリダイレクトを区別する。
 - 要求と応答のヘッダー書き換えの用途と条件を特定する。
 - 一致するトラフィックと一致しないトラフィックの両方で書き換えを検証する。
+:::
 
 ## まとめ
 

@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A finance platform exposes a reporting API that is consumed by applications in several Azure subscriptions. The service team currently publishes a public endpoint and shares access keys with each consumer. Security wants each consumer to connect through its own virtual network and wants the provider to approve every connection. You are responsible for designing the provider side with Azure Private Link service and explaining the consumer's private endpoint workflow.
+:::
 
 ## What you need to know
 
@@ -103,22 +103,72 @@ Consumer app -> consumer private endpoint IP -> Private Link fabric
 
 The arrows show connection direction. They do not mean the provider can initiate a session into the consumer's VNet. If a security reviewer asks for the original consumer source address at the backend, explain the provider-side NAT behavior and use application identity or a separately supported client identity signal for attribution.
 
-## Common pitfalls
+:::predict A consumer private endpoint has a private IP and the client resolves the service name to it, but the provider connection state is still Pending. Should the application team troubleshoot the service listener first?
+First verify provider-side approval and endpoint provisioning with both owners. Pending approval means the connection is not yet usable, even if the consumer has a network interface and DNS answer. Confirm the request's resource, subscription, and intended environment through the approved channel. After approval, test the authenticated application request and retain the connection state as acceptance evidence.
+:::
 
+```oca-lab
+{
+  "id": "az700-private-link-provider-approval",
+  "type": "branch",
+  "title": "Verify provider approval and consumer authorization",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The consumer endpoint has a private IP and DNS resolves to it, but the provider connection is Pending. What should the onboarding owners verify first?",
+      "choices": [
+        {
+          "label": "Confirm the target resource and subscription with the provider, obtain approval, and wait for the connection to become provisioned.",
+          "verdict": "best",
+          "outcome": "The connection moves through the provider’s intended approval boundary before application testing begins.",
+          "explain": "The provider controls service publication and connection acceptance. A consumer network interface and DNS answer do not prove the service connection is usable.",
+          "next": "second"
+        },
+        {
+          "label": "Replace the endpoint with a public route so the application can reach the service immediately.",
+          "verdict": "avoid",
+          "outcome": "The consumer bypasses the intended private service connection while the provider request remains unresolved.",
+          "explain": "A pending request is not an approved connection. Confirm the target resource and requester through the approved channel, then wait for provider approval and provisioning."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The connection is Approved and the API request reaches the service, which returns an authorization error. What should both teams check next?",
+      "choices": [
+        {
+          "label": "Approve every pending consumer request because private IP connectivity proves the clients are trusted.",
+          "verdict": "avoid",
+          "outcome": "Unverified consumers may gain a path while the application authorization error remains unresolved.",
+          "explain": "Private network location does not establish caller identity or entitlement. Approve only the intended connection and enforce application authorization separately."
+        },
+        {
+          "label": "Review the application’s identity and authorization decision for the request; keep the private endpoint path unchanged.",
+          "verdict": "best",
+          "outcome": "The teams separate network connectivity from the service’s application access decision.",
+          "explain": "Private Link supplies private connectivity, not application authorization. Verify the caller identity and service permissions without broadening network access."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Calling the provider resource a private endpoint. The provider publishes a Private Link service; the consumer creates the private endpoint.
 - Using a Basic Load Balancer for the standard Private Link service architecture. The documented service path requires Standard Load Balancer.
 - Treating NAT IPs as consumer endpoint addresses. They are provider-side translated source addresses.
 - Forgetting that pending approval blocks traffic. Verify connection status on both sides.
 - Assuming the provider can initiate connections into consumers. The consumer initiates the one-way connection.
 - Using private connectivity as the only authorization control. Enforce application identity and least privilege too.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Distinguish provider-side Private Link service from consumer-side private endpoint.
 - Identify the Standard Load Balancer and provider NAT subnet in the standard service architecture.
 - Use alias or resource ID and the correct target subresource for the consumer connection.
 - Interpret pending, approved, rejected, and disconnected connection states.
 - Select Private Link service, service endpoint, or VNet peering according to the required scope and trust boundary.
+:::
 
 ## Summary
 

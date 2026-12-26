@@ -1,15 +1,51 @@
 ---
 id: az700-l-connectivity-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: es
 title: Modelos de circuitos de ExpressRoute, dimensionamiento y resiliencia
-summary: Asocie un requisito de conectividad privada con un modelo de ExpressRoute,
-  un nivel de circuito y un diseño resiliente.
+summary: Asocie un requisito de conectividad privada con un modelo de ExpressRoute, un nivel de circuito y un diseño resiliente.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement ExpressRoute to meet requirements
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Azure ExpressRoute overview
+  checked: '2026-12-12'
+  expect:
+  - extend your on-premises networks into the Microsoft cloud
+  - Each ExpressRoute circuit consists of two connections
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - ExpressRoute circuits connect your on-premises infrastructure to Microsoft
+  - Each circuit has a fixed bandwidth
+  - New ExpressRoute circuits can include two independent peerings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - List all ExpressRoute circuits for the current subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un hospital regional está migrando sus sistemas de programación de citas de pacientes a Azure. El equipo de redes necesita conectividad privada predecible desde dos centros de datos, acceso a Azure en otra región geopolítica para la recuperación y un diseño capaz de resistir una interrupción del proveedor o de la ubicación de emparejamiento. El equipo de adquisiciones ha recibido cotizaciones para ExpressRoute Local, Standard, Premium y ExpressRoute Direct, pero esos nombres describen decisiones diferentes.
+:::
 
 ## Lo que necesita saber
 
@@ -74,12 +110,12 @@ El hospital tiene un centro de datos principal cerca de una ubicación de Expres
 Un registro de diseño conciso podría ser así:
 
 ```text
-Primary: ER circuit at location A, Premium, private peering
-Recovery: ER circuit at location B, Premium, private peering
-Provider paths: physically diverse, verified by provider
-Azure regions: West Europe and East US
-On-premises prefixes: 10.40.0.0/16, 10.52.0.0/16
-Failover test: withdraw primary customer BGP session, observe recovery route
+Principal: circuito ER en la ubicación A, Premium, emparejamiento privado
+Recuperación: circuito ER en la ubicación B, Premium, emparejamiento privado
+Rutas del proveedor: diversidad física confirmada por el proveedor
+Regiones de Azure: West Europe y East US
+Prefijos locales: 10.40.0.0/16, 10.52.0.0/16
+Prueba de conmutación por error: retira la sesión BGP principal del cliente y observa la ruta de recuperación
 ```
 
 La lista de prefijos es ilustrativa. Sustitúyala por prefijos no superpuestos aprobados por el plan de direcciones IP de la empresa. El diseño no está completo hasta que los responsables acuerden los anuncios de rutas, la capacidad del circuito, la opción de puerta de enlace, las responsabilidades del proveedor y los criterios de aceptación de la conmutación por error.
@@ -94,22 +130,26 @@ az network express-route list --resource-group rg-network --output table
 
 Sustituya el grupo de recursos por el del entorno aprobado. Compare los nombres de los circuitos, las ubicaciones, los niveles y los estados del proveedor con el registro de diseño. Esta comprobación es un dato para la revisión, no una prueba de que las rutas del proveedor sean físicamente diversas.
 
-## Errores comunes
+:::predict El hospital necesita conectividad privada desde dos centros de datos, acceso a Azure en otra región geopolítica y resiliencia ante una interrupción del proveedor o del punto de interconexión. ¿Qué decisiones de ExpressRoute se deben tratar por separado?
+Seleccione el nivel del circuito y el ancho de banda según el alcance del servicio y la capacidad; evalúe ExpressRoute Direct solo si encaja su modelo de puertos dedicados, y diseñe resiliencia separada de circuitos y ubicaciones para los fallos indicados. Confirme los requisitos de conectividad entre regiones y pruebe el enrutamiento; la redundancia de un solo circuito no protege frente a todos los fallos del sitio del proveedor.
+:::
 
+:::warning Errores comunes
 - Tratar las dos conexiones con el borde de Microsoft de un circuito como protección frente a una interrupción del proveedor o del sitio. Use ubicaciones separadas y rutas diversas cuando el requisito incluya protección contra esos fallos.
 - Confundir Premium con ExpressRoute Direct. Premium es un nivel de alcance; Direct es un modelo de conectividad física.
 - Suponer que el ancho de banda del circuito está disponible de manera independiente para cada emparejamiento. Es compartido y el rendimiento de extremo a extremo tiene otras limitaciones.
 - Seleccionar un nivel basándose únicamente en el nombre de una región. Compruebe la ubicación de emparejamiento, las regiones de Azure asociadas y los límites geográficos en la documentación vigente.
 - Habilitar Global Reach cuando el requisito real sea el acceso a VNet. Global Reach conecta sitios del cliente; el acceso a VNet usa el emparejamiento del circuito y una conexión de puerta de enlace.
 - Considerar resiliente un circuito porque tiene sesiones redundantes de BGP. Valide que las rutas del proveedor, del borde del cliente y del sitio sean independientes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Elegir entre los modelos de conectividad de proveedores y ExpressRoute Direct según el requisito de conexión.
 - Distinguir el alcance de Local, Standard y Premium.
 - Asociar Global Reach y FastPath con sus casos de uso previstos.
 - Diseñar resiliencia mediante circuitos separados y ubicaciones de emparejamiento diferentes.
 - Tener en cuenta el ancho de banda compartido del circuito, el enrutamiento BGP y la planificación de prefijos.
+:::
 
 ## Resumen
 

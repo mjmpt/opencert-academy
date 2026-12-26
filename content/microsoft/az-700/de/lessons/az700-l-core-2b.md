@@ -1,15 +1,38 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: de
 title: Azure DNS Private Resolver für die hybride Namensauflösung entwerfen
-summary: Mit eingehenden und ausgehenden Endpunkten, Weiterleitungsregelsätzen und
-  VNet-Verknüpfungen Azure- und lokale Namespaces über ein hybrides Netzwerk auflösen.
+summary: Mit eingehenden und ausgehenden Endpunkten, Weiterleitungsregelsätzen und VNet-Verknüpfungen Azure- und lokale Namespaces über ein hybrides
+  Netzwerk auflösen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Hersteller verbindet seinen Azure-Hub über ExpressRoute mit zwei Rechenzentren. Das Azure-Anwendungsteam verwendet private DNS-Zonen, während die Rechenzentren Zonen für Fertigung und Verzeichnisdienste hosten. Administratoren verwalten DNS-Weiterleitungs-VMs in jeder Region. Nach einem Serverpatch kam es zu zeitweisen Auflösungsfehlern. Das Netzwerkteam möchte eine verwaltete DNS-Weiterleitung mit klaren Pfaden in beide Richtungen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -81,22 +104,27 @@ Für den Rückweg konfiguriert der lokale DNS-Administrator einen bedingten Weit
 
 Während eines kontrollierten Änderungsfensters vergleicht das Team die Ergebnisse einer bekanntermaßen funktionierenden Abfrage mit denen eines bewusst nicht vorhandenen Namens. Die erwartete negative Antwort hilft dabei, einen Weiterleitungsfehler von einem fehlenden Eintrag zu unterscheiden. Das Team dokumentiert Latenz, Zielserver und VNet. Wenn der sekundäre DNS-Server im Rechenzentrum für einen geplanten Test nicht verfügbar ist, bestätigt das Team, dass der Resolver das andere erreichbare Ziel verwenden kann und die Namensabfragen der Anwendung weiterhin funktionieren.
 
-## Häufige Fehlerquellen
+:::predict Regionale DNS-Weiterleitungs-VMs verursachen zeitweise Auflösungsfehler. Azure-Workloads und zwei Rechenzentren benötigen private Namen in beide Richtungen. Welches verwaltete Konzept sollte das Netzteam prüfen?
 
+Prüfen Sie Azure DNS Private Resolver im Hub mit getrennt delegierten eingehenden und ausgehenden Subnetzen, einem ausgehenden Endpunkt und einem Weiterleitungsregelsatz für `corp.example`, der auf beide DNS-Server der Rechenzentren verweist. Verknüpfen Sie den Regelsatz mit dem Anwendungs-Spoke und bestätigen Sie, dass Routen und DNS-Sicherheitsregeln die vorgesehenen Datenflüsse zulassen. Peering allein wendet den Weiterleitungsregelsatz nicht auf den Spoke an.
+:::
+
+:::warning Häufige Fehlerquellen
 - Einen eingehenden Endpunkt für die Weiterleitung von Azure zu lokalen DNS-Servern verwenden. Azure-Clients benötigen einen ausgehenden Endpunkt und einen Weiterleitungsregelsatz.
 - Eine ausgehende Regel erstellen, ohne den Regelsatz mit dem Client-VNet zu verknüpfen. Eine Peeringverbindung ist keine Regelsatzzuordnung.
 - Ein Unternehmenssuffix an einen eingehenden Azure-Endpunkt weiterleiten, obwohl die autoritativen Einträge nur lokal vorhanden sind. Wählen Sie Zielserver, die die Zone hosten.
 - Annehmen, dass der eingehende Endpunkt alle Private DNS-Einträge erstellt oder verfügbar macht. Zonenverknüpfungen und Einträge müssen weiterhin korrekt sein.
 - Routen oder Firewallregeln zu DNS-Zielservern vergessen. Die Resolverkonfiguration stellt keine Netzwerkkonnektivität bereit.
 - Nur vom Hub aus testen. Überprüfen Sie die Auflösung in jedem VNet und für jede Clientgruppe, die den Regelsatz verwendet.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Eingehende oder ausgehende Endpunkte entsprechend der Abfragerichtung auswählen.
 - Die Beziehung zwischen Endpunkt, Weiterleitungsregelsatz, Regel, VNet-Zuordnung und DNS-Ziel nachvollziehen.
 - Regelsatzzuordnung von VNet-Peering und Verknüpfung privater Zonen unterscheiden.
 - Auflösungsfehler von Erreichbarkeitsfehlern anhand von Client, Endpunkt, Route, Regelsatz und Zielserver diagnostizieren.
 - Beide Abfragepfade entwerfen, von Azure zu lokalen Netzwerken und von lokalen Netzwerken zu Azure, wenn bidirektionale Auflösung erforderlich ist.
+:::
 
 ## Zusammenfassung
 

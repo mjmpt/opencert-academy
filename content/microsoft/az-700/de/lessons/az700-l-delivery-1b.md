@@ -1,17 +1,44 @@
 ---
 id: az700-l-delivery-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: de
-title: Verwenden Sie Traffic Manager und Gateway Load Balancer für unterschiedliche
-  Bereitstellungspfade
-summary: Wählen Sie die DNS-Endpunktauswahl für globale Anwendungen und die transparente
-  Verkettung von Appliances für Inline-Inspektionen, und planen Sie das Verhalten
-  bei Integritätsprüfungen und Failover.
+title: Verwenden Sie Traffic Manager und Gateway Load Balancer für unterschiedliche Bereitstellungspfade
+summary: Wählen Sie die DNS-Endpunktauswahl für globale Anwendungen und die transparente Verkettung von Appliances für Inline-Inspektionen, und
+  planen Sie das Verhalten bei Integritätsprüfungen und Failover.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Each Traffic Manager profile applies one routing method
+  - determines which endpoint to return in the DNS response
+  - Priority routing when you want to use
+  - Weighted traffic-routing method allows you to distribute traffic evenly
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+  title: Gateway Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - designed for high performance and high availability scenarios
+  - high availability scenarios with third-party Network Virtual Appliances
+  - provides the bump-in-the-wire technology you need to
+  - maintains flow stickiness to a specific instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Medienunternehmen betreibt zwei regionale Webplattformen und möchte eine kontrollierte Migration aus seinem Rechenzentrum zu Azure durchführen. Unabhängig davon muss das Sicherheitsteam den Datenverkehr zu einer öffentlichen Anwendung über eine Firewall-Appliance eines Drittanbieters prüfen, ohne die Anwendungsrouten zu ändern. Diese Anforderungen klingen nach Lastenausgleich, benötigen jedoch zwei verschiedene Mechanismen: die Auswahl von DNS-Antworten und die transparente Verkettung von Netzwerk-Appliances.
+:::
 
 ## Was Sie wissen müssen
 
@@ -53,22 +80,71 @@ Das Sicherheitsteam stellt eine NVA-VM-Skalierungsgruppe und einen Gateway Load 
 
 Bei der operativen Übergabe wird festgelegt, wer für die einzelnen Integritätssignale verantwortlich ist. Der Anwendungsverantwortliche pflegt den Bereitschaftsendpunkt. Das Netzwerkteam verwaltet die DNS-Profilkonfiguration und die Endpunktüberwachung. Das Sicherheitsteam verwaltet die Appliance-Kapazität, Signaturaktualisierungen sowie Fail-open- oder Fail-closed-Richtlinienentscheidungen im Produkt des Anbieters. Durch diese Zuständigkeitsgrenzen wird verhindert, dass eine DNS-Integritätsprüfung fälschlich als Nachweis für eine gesunde Inline-Firewall gilt.
 
-## Häufige Fehler
+:::predict Ein gewichtetes Traffic Manager-Profil soll einen kleinen Anteil der DNS-Antworten an einen neuen Azure-Endpunkt senden. Ein Testbüro erreicht jedoch weiterhin das alte Rechenzentrum. Der Endpunkt ist gesund. Was sollte der Betreiber vor einer Gewichtsänderung prüfen?
+Prüfen Sie die DNS-Antworten über mehrere rekursive Resolver sowie TTL und Cachezustand bei den Büroclients. Traffic Manager liefert Endpunktinformationen per DNS zurück. Es leitet nicht jede Anfrage weiter und verteilt bestehende Sitzungen nicht um. Ein Resolver, der viele Clients bedient, kann eine frühere Antwort behalten. Daher garantieren ein gesunder Endpunkt und konfigurierte Gewichte nicht, dass jede Anfrage oder jedes Büro sofort den erwarteten Anteil erhält. Bestätigen Sie Profilmethode, Endpunktstatus und Überwachungskonfiguration und vergleichen Sie dann frische DNS-Antworten mit tatsächlichen Clientverbindungen. Berücksichtigen Sie bei regionalen Wartungsarbeiten zwischengespeicherte Antworten und bestehende Verbindungen im Änderungszeitraum. Ändern Sie Gewichte erst, wenn das Team geklärt hat, ob die Abweichung durch DNS-Caching, den Standort des Resolvers oder die Endpunktauswahl entsteht.
+:::
+```oca-lab
+{
+  "id": "az700-delivery1b-dns-routing-v1",
+  "type": "branch",
+  "title": "DNS-Verkehrsauswahl prüfen",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "Ein gewichtetes Traffic Manager-Profil ist gesund, doch mehrere Büroclients erreichen weiterhin den alten Endpunkt. Was sollte der Betreiber zuerst vergleichen?",
+      "choices": [
+        {
+          "label": "DNS-Antworten und TTL-Verhalten bei den Büro-Resolvern vergleichen.",
+          "verdict": "best",
+          "outcome": "Das Team kann zwischengespeicherte oder ungleich verteilte Resolver-Antworten erkennen.",
+          "explain": "Traffic Manager liefert DNS-Antworten zurück, und das Resolver-Caching prägt die beobachtete Verteilung.",
+          "next": "failover"
+        },
+        {
+          "label": "Die Backendregel des Load Balancer ändern, damit jede Anfrage Azure erreicht.",
+          "verdict": "avoid",
+          "outcome": "Eine Einstellung des Paketpfads wird geändert, ohne die DNS-Auswahl zu berücksichtigen.",
+          "explain": "Traffic Manager leitet die anschließende Verbindung nicht weiter."
+        }
+      ]
+    },
+    "failover": {
+      "prompt": "Der primäre Endpunkt wird nun als beeinträchtigt gemeldet. Was sollte die für die Änderung verantwortliche Person den Nutzenden zur Failover-Dauer mitteilen?",
+      "choices": [
+        {
+          "label": "Neue DNS-Antworten können den gesunden Alternativendpunkt bevorzugen, während zwischengespeicherte Antworten und bestehende Sitzungen bestehen bleiben können.",
+          "verdict": "best",
+          "outcome": "Der Wartungsplan berücksichtigt Resolver-Caches und aktive Verbindungen.",
+          "explain": "Die DNS-Auswahl wirkt sich auf spätere Auflösungen und Verbindungen aus, nicht auf eine bestehende Sitzung."
+        },
+        {
+          "label": "Jede aktive TCP-Sitzung wird sofort auf die Sicherung verschoben.",
+          "verdict": "avoid",
+          "outcome": "Der Plan verspricht eine Paketverschiebung, die DNS nicht ausführt.",
+          "explain": "Traffic Manager liegt nicht im Paketpfad."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Häufige Fehler
 - Traffic Manager als Reverseproxy behandeln. Der Dienst gibt DNS-Antworten zurück. Clients verbinden sich direkt mit den Endpunkten.
 - Erwarten, dass gewichtetes Routing jede Anforderung steuert. DNS-Caching und persistente Sitzungen beeinflussen die beobachteten Anteile.
 - HTTPS-Überwachung als Zertifikatsvalidierung verwenden. Microsoft dokumentiert, dass die Probe das Vorhandensein eines Zertifikats prüft, nicht dessen Gültigkeit.
 - Annehmen, dass DNS-Failover aktive Verbindungen verschiebt. Es beeinflusst die Endpunktauswahl für spätere DNS-Abfragen und Verbindungen.
 - Gateway Load Balancer zur allgemeinen regionalen Verteilung statt zum transparenten Einfügen einer NVA auswählen.
 - Eine Richtung an einer zustandsbehafteten Appliance vorbeileiten. Überprüfen Sie die symmetrische Flussverarbeitung und die Applianceintegrität, bevor Sie die Verkettung in Produktion einsetzen.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - DNS-basierte Endpunktauswahl von Paketvermittlung und Layer-4-Verteilung unterscheiden.
 - Priority, weighted, performance, geographic, multivalue und subnet dem jeweiligen Bedarf zuordnen.
 - Bei der Beschreibung des Failovers die Endpunktüberwachung und das DNS-Caching berücksichtigen.
 - Gateway Load Balancer als transparenten Einfügedienst für NVAs von Drittanbietern erkennen.
 - Bei einem Gateway-Load-Balancer-Entwurf die Überlegungen zu Appliance-Symmetrie und VXLAN-Tunnel berücksichtigen.
+:::
 
 ## Zusammenfassung
 

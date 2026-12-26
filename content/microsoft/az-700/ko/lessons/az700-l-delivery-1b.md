@@ -1,15 +1,43 @@
 ---
 id: az700-l-delivery-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: ko
 title: 트래픽 관리자와 게이트웨이 부하 분산 장치를 사용해 서로 다른 트래픽 전달 경로 구성
-summary: 글로벌 애플리케이션에는 DNS 엔드포인트 선택을, 인라인 검사를 위한 투명한 어플라이언스 체인 연결에는 네트워크 경로 삽입을 선택한
-  뒤 상태 확인과 장애 조치 동작을 계획합니다.
+summary: 글로벌 애플리케이션에는 DNS 엔드포인트 선택을, 인라인 검사를 위한 투명한 어플라이언스 체인 연결에는 네트워크 경로 삽입을 선택한 뒤 상태 확인과 장애 조치 동작을 계획합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Each Traffic Manager profile applies one routing method
+  - determines which endpoint to return in the DNS response
+  - Priority routing when you want to use
+  - Weighted traffic-routing method allows you to distribute traffic evenly
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+  title: Gateway Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - designed for high performance and high availability scenarios
+  - high availability scenarios with third-party Network Virtual Appliances
+  - provides the bump-in-the-wire technology you need to
+  - maintains flow stickiness to a specific instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 미디어 회사는 두 지역의 웹 플랫폼을 운영하며 데이터센터에서 Azure로 제어된 마이그레이션을 원합니다. 별도로 보안 팀은 애플리케이션 경로를 변경하지 않고 공급업체 방화벽 어플라이언스를 통해 공용 애플리케이션의 트래픽을 검사해야 합니다. 두 요청 모두 부하 분산처럼 들리지만, 실제로는 DNS 응답 선택과 투명한 네트워크 어플라이언스 체인 연결이라는 서로 다른 두 가지 메커니즘이 필요합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -51,22 +79,71 @@ Gateway Load Balancer는 지역 또는 지역 간 Load Balancer와 다릅니다.
 
 운영 인계에서는 각 상태 신호의 소유자를 명확히 합니다. 애플리케이션 소유자는 준비 상태 엔드포인트를 관리합니다. 네트워크 팀은 DNS 프로필 구성과 엔드포인트 모니터링을 관리합니다. 보안 팀은 공급업체 제품의 어플라이언스 용량, 시그니처 업데이트, 페일 오픈 또는 페일 클로즈 정책 결정을 관리합니다. 이러한 경계를 정하면 DNS 상태 확인이 인라인 방화벽의 상태를 입증하는 것으로 오인되는 일을 막을 수 있습니다.
 
-## 흔히 발생하는 실수
+:::predict 가중치가 설정된 Traffic Manager 프로필은 DNS 응답 중 일부만 새 Azure 엔드포인트로 보내도록 구성했지만 테스트 사무실은 계속 이전 데이터센터로 연결된다. 엔드포인트는 정상이다. 운영자는 가중치를 바꾸기 전에 무엇을 확인해야 하는가?
+여러 재귀 DNS 리졸버를 통해 반환되는 DNS 응답과 사무실 클라이언트가 관찰하는 TTL 및 캐시 상태를 확인한다. Traffic Manager는 DNS에서 엔드포인트 정보를 반환하며 각 요청을 프록시하거나 기존 세션을 재분배하지 않는다. 다수 클라이언트에 응답하는 한 리졸버가 이전 응답을 보유할 수 있으므로 정상 엔드포인트와 구성된 가중치만으로 모든 요청이나 사무실이 즉시 예상 비율을 얻는다고 보장할 수 없다. 프로필 방식, 엔드포인트 상태 및 모니터링 구성이 올바른지 확인한 뒤 새 DNS 응답을 실제 클라이언트 연결과 비교한다. 지역 유지보수에서는 변경 시간대에 캐시된 응답과 기존 연결을 고려한다. 차이가 DNS 캐싱, 리졸버 위치 또는 엔드포인트 선택 중 무엇 때문인지 파악한 후에만 가중치를 변경한다.
+:::
+```oca-lab
+{
+  "id": "az700-delivery1b-dns-routing-v1",
+  "type": "branch",
+  "title": "DNS 트래픽 선택 확인",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "가중치가 설정된 Traffic Manager 프로필은 정상이지만 여러 사무실 클라이언트가 여전히 이전 엔드포인트에 연결된다. 운영자는 먼저 무엇을 비교해야 하는가?",
+      "choices": [
+        {
+          "label": "사무실 리졸버별 DNS 응답과 TTL 동작을 비교한다.",
+          "verdict": "best",
+          "outcome": "팀은 캐시되었거나 고르지 않은 리졸버 응답을 식별할 수 있다.",
+          "explain": "Traffic Manager는 DNS 응답을 반환하며 리졸버 캐시는 관찰되는 분포에 영향을 준다.",
+          "next": "failover"
+        },
+        {
+          "label": "각 요청을 Azure로 강제하기 위해 백엔드 Load Balancer 규칙을 변경한다.",
+          "verdict": "avoid",
+          "outcome": "DNS 선택 문제를 해결하지 않은 채 패킷 경로 설정을 변경한다.",
+          "explain": "Traffic Manager는 후속 연결을 프록시하지 않는다."
+        }
+      ]
+    },
+    "failover": {
+      "prompt": "주 엔드포인트가 이제 성능 저하 상태로 보고된다. 변경 담당자는 장애 조치 시점에 대해 사용자에게 무엇을 안내해야 하는가?",
+      "choices": [
+        {
+          "label": "새 DNS 응답은 정상 대체 엔드포인트를 우선할 수 있지만 캐시된 응답과 기존 세션은 유지될 수 있다.",
+          "verdict": "best",
+          "outcome": "유지보수 계획은 리졸버 캐시와 활성 연결을 고려한다.",
+          "explain": "DNS 선택은 이후의 이름 확인 및 연결에 영향을 주며 이미 설정된 세션에는 영향을 주지 않는다."
+        },
+        {
+          "label": "모든 활성 TCP 세션이 즉시 백업으로 이동한다.",
+          "verdict": "avoid",
+          "outcome": "계획이 DNS에서 수행하지 않는 패킷 이동을 약속한다.",
+          "explain": "Traffic Manager는 패킷 경로에 있지 않다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔히 발생하는 실수
 - Traffic Manager를 리버스 프록시로 취급합니다. Traffic Manager는 DNS 응답을 반환하고, 클라이언트는 엔드포인트에 직접 연결합니다.
 - 가중치 라우팅이 모든 요청을 제어한다고 기대합니다. DNS 캐싱과 지속적인 세션이 관찰되는 비중에 영향을 줍니다.
 - HTTPS 모니터링을 인증서 검증으로 간주합니다. Microsoft 문서에 따르면 프로브는 인증서의 유무를 확인하지만 유효성은 검사하지 않습니다.
 - DNS 장애 조치가 활성 연결을 이동한다고 가정합니다. 장애 조치는 이후의 DNS 쿼리와 연결을 위한 엔드포인트 선택에 영향을 줍니다.
 - 투명한 NVA 삽입 대신 일반적인 지역 분산에 Gateway Load Balancer를 선택합니다.
 - 상태 저장 어플라이언스를 우회해 한 방향의 트래픽을 라우팅합니다. 프로덕션에 체인 연결하기 전에 대칭 흐름 처리와 어플라이언스 상태를 검증하세요.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - DNS 기반 엔드포인트 선택을 패킷 프록시 및 Layer 4 분산과 구분합니다.
 - 우선순위, 가중치, 성능, 지리적, 다중값, 서브넷 라우팅을 요구 사항에 맞게 선택합니다.
 - 장애 조치를 설명할 때 엔드포인트 모니터링과 DNS 캐싱을 고려합니다.
 - Gateway Load Balancer가 타사 NVA를 투명하게 삽입하는 서비스임을 식별합니다.
 - Gateway Load Balancer 설계에서 어플라이언스 대칭성과 VXLAN 터널 고려 사항을 인식합니다.
+:::
 
 ## 요약
 

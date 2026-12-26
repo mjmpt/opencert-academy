@@ -1,14 +1,41 @@
 ---
 id: az700-l-security-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
 lang: ja
 title: Azure Firewall とセキュアハブのデプロイと管理
 summary: Azure Firewall のルールの種類、デプロイ構成、ポリシーの適用範囲を選び、Firewall Manager を通じてルーティングと管理を検証します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+  - It's a fully stateful firewall as a service
+  - 'Azure Firewall is available in three SKUs: Basic, Standard, and Premium'
+- url: https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal
+  title: Deploy and configure Azure Firewall using the Azure portal (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - create a simplified single virtual network with two subnets
+  - Configure an application rule to allow access to www.google.com
+  - The www.google.com request should succeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域保険会社が、保険金請求アプリケーションを Azure に移行しています。セキュリティ要件には、アウトバウンド通信の検査、制御されたインバウンド公開、中央で確認できる単一のポリシーモデルが含まれます。ネットワークチームにはハブ VNet と複数のワークロード スポークがありますが、現在はルールが個別のアプライアンスに分散しており、変更チケットの監査が困難です。このレッスンでは、サポートされている Azure Firewall の設計を選び、適切なスコープでポリシーを適用します。
+:::
 
 ## 知っておくべきこと
 
@@ -73,22 +100,31 @@ az network firewall policy rule-collection-group create \
 
 セキュア Virtual WAN ハブでは、ワークフローが異なります。仮想ハブを作成または選択し、Firewall Manager でセキュア ハブ機能を有効にして、ファイアウォールのデプロイ設定を選択し、ポリシーを関連付けます。その後、ルーティング インテントまたはハブのルーティングを構成し、対象のトラフィック種別を検査経路に通します。どのトラフィックがセキュア ハブ経由でルーティングされ、どれがローカルにとどまるかを確認してください。これにより、ポリシーを関連付けるだけであらゆるルートが変わるという誤解を防げます。
 
-## よくある落とし穴
+### ファイアウォールの証拠を確認する演習
 
+ファイアウォールへの経路は証拠の一部にすぎません。ワークロード NIC から宛先を正確に指定して有効な経路を確認し、次ホップが意図したファイアウォールを指すことを確かめます。次に、ファイアウォールに想定したポリシーが関連付けられており、規則コレクション グループと優先順位が有効であることを確認します。下書きポリシー内の規則が正しくても、トラフィックを受けるファイアウォールにポリシーが関連付けられていなければ効果はありません。アプリケーション要求から送信元アドレスと宛先 FQDN を確認し、文書化されたリダイレクト先や代替ホスト名も調べます。
+
+短時間の管理されたテスト期間を設け、ワークロード要求の時刻をファイアウォール診断と照合します。拒否が記録された場合は、範囲を絞った変更を依頼する前に規則と正確なフローを記録します。イベントがない場合は、診断対象に該当カテゴリが含まれるか、経路が実際にファイアウォールを通ったかを確認します。承認された変更の後、同じホスト名を再テストし、ネットワーク イベントとアプリケーション応答の両方を調べます。ファイアウォールの許可イベントだけでは、DNS、TLS、ベンダー サービスが成功したとは証明できません。
+:::predict claims サブネットにはハブ ファイアウォールへの経路がありますが、ベンダー API への HTTPS 要求はタイムアウトし、ファイアウォール ログに拒否イベントもありません。変更の責任者は規則を広げる前に何を確認すべきですか。
+送信元の有効な経路、ファイアウォール ポリシーの関連付け、診断設定、アプリケーション規則で指定された正確な宛先ホスト名とプロトコルを確認します。拒否記録がないのは、トラフィックがファイアウォールを迂回したか、診断対象期間がテストを含まないためかもしれません。ポリシー変更の前に、時刻を記録した要求をファイアウォールとアプリケーションのログに照らします。名前付き宛先の要件を、広範な送信 TCP アクセスに置き換えてはいけません。
+:::
+
+:::warning よくある落とし穴
 - **ファイアウォールのデプロイだけでトラフィックが自動的に挿入されると思い込む。** 対象の各フローについて、有効なルートとハブのルーティング構成を確認します。
 - **すべての Web 宛先にネットワーク ルールを使う。** 名前で指定した Web サービスがポリシーの対象で、プロトコルがサポートされている場合は、アプリケーション ルールを優先します。
 - **ワークロード リソースをファイアウォール サブネットに配置する。** 必要なファイアウォール サブネットを専用に保ち、最新のデプロイ ガイダンスに照らしてアドレス サイズを確認します。
 - **継承関係を確認せずに子ポリシーを編集する。** ルールを変更する前に、親ポリシーと子ポリシーの連鎖、および有効な優先順位を確認します。
 - **Manager をデータ プレーンと混同する。** Firewall Manager はデプロイを整理、管理します。Azure Firewall はトラフィックを評価します。
 - **接続の成功が検査の証明になると思い込む。** ルートとログを確認します。ワークロードが迂回経路を通って宛先に到達している可能性があります。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トラフィック要件をネットワーク、アプリケーション、NAT のいずれかのルールに対応付ける。
 - ドキュメントに記載された機能とデプロイ要件から、サポート対象のファイアウォール SKU を選択する。
 - Firewall Policy と Firewall Manager の責任範囲を区別する。
 - Azure Firewall を通るトラフィック経路をハブ アンド スポーク構成で説明する。
 - セキュア Virtual WAN ハブには、適切なデプロイとルーティング構成が必要だと認識する。
+:::
 
 ## まとめ
 

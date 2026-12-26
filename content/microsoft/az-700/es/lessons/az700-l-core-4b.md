@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: es
 title: Aplicar la protección contra DDoS y evaluar los hallazgos de seguridad de red
-summary: Verifica el alcance de la protección contra DDoS y distingue la telemetría
-  de ataques de las recomendaciones de postura de Defender for Cloud y las rutas de
-  ataque modeladas.
+summary: Verifica el alcance de la protección contra DDoS y distingue la telemetría de ataques de las recomendaciones de postura de Defender for
+  Cloud y las rutas de ataque modeladas.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: Azure DDoS Protection overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides enhanced DDoS mitigation features to defend against DDoS attacks
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+  title: Secure score and security controls (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - The secure score aggregates security findings into a single score
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un servicio público de venta de entradas recibe un gran volumen de tráfico entrante durante un evento programado. El equipo de redes necesita confirmar si la protección contra DDoS está configurada, dónde revisar la telemetría de ataques y cómo priorizar hallazgos independientes de Defender for Cloud sobre recursos de red expuestos. El responsable de seguridad quiere pruebas que distingan la mitigación de ataques de las recomendaciones de postura.
+:::
 
 ## Lo que necesitas saber
 
@@ -54,22 +76,71 @@ Para realizar una búsqueda más amplia, un analista de seguridad consulta Cloud
 | Cloud Security Explorer | Recursos y relaciones que coinciden con una consulta de investigación | Analista de seguridad en la nube |
 | Registros del WAF | Inspección de solicitudes de la capa de aplicación y resultados de las reglas | Seguridad de aplicaciones |
 
-## Errores comunes
+:::predict Una IP pública de aplicación pertenece a una VNet asociada con DDoS Network Protection, pero Defender for Cloud también muestra una recomendación y una ruta de ataque hacia una carga de trabajo confidencial. ¿Esto demuestra que hay un ataque activo y qué debería revisar cada equipo?
+No. La telemetría de supervisión y mitigación de DDoS es la evidencia de un evento activo en la capa de red. La recomendación describe una brecha de postura de seguridad, mientras que la ruta de ataque modela condiciones relacionadas que podrían aumentar el riesgo. Operaciones de red debe verificar la VNet protegida y el alcance del recurso público, y revisar la telemetría de eventos correspondiente al intervalo del incidente. Seguridad en la nube debe validar la recomendación, los nodos de la ruta, las relaciones entre recursos y el alcance de la suscripción, y luego asignar una corrección específica. El responsable de la aplicación debe correlacionar el impacto en el servicio con los registros de la aplicación y de WAF. Un hallazgo de postura puede requerir una corrección rápida aunque no haya un ataque activo, pero no debe presentarse como prueba de vulneración. Después de un cambio de configuración controlado, revise si la ruta modelada desapareció y si el servicio sigue funcionando correctamente.
+:::
+```oca-lab
+{
+  "id": "az700-core4b-risk-triage-v1",
+  "type": "branch",
+  "title": "Clasificar la evidencia de riesgo de red",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Una ruta de ataque de Defender for Cloud señala un punto de conexión público de administración y una carga de trabajo confidencial. ¿Qué debe verificar antes de declarar un incidente?",
+      "choices": [
+        {
+          "label": "Declarar una vulneración basándose solo en el resultado de la ruta.",
+          "verdict": "avoid",
+          "outcome": "La afirmación del incidente no está respaldada por evidencia de ejecución.",
+          "explain": "Una relación modelada no demuestra que un atacante la haya utilizado."
+        },
+        {
+          "label": "Valide los recursos actuales, sus relaciones y el alcance de la suscripción.",
+          "verdict": "best",
+          "outcome": "El equipo sabrá si la ruta modelada sigue siendo aplicable.",
+          "explain": "El análisis de rutas de ataque modela condiciones de riesgo y no demuestra que alguien haya recorrido la ruta.",
+          "next": "signal"
+        }
+      ]
+    },
+    "signal": {
+      "prompt": "La ruta está confirmada y el servicio informa un aumento del tráfico. ¿Qué evidencia debería usar operaciones de red para evaluar la actividad de mitigación de DDoS?",
+      "choices": [
+        {
+          "label": "Revise la telemetría de supervisión y mitigación de DDoS para la IP pública protegida y el intervalo pertinente.",
+          "verdict": "best",
+          "outcome": "El equipo podrá evaluar la actividad de protección y el impacto en los recursos.",
+          "explain": "La telemetría de DDoS informa detección y mitigación en la capa de red para los recursos incluidos en el alcance."
+        },
+        {
+          "label": "Use Secure Score como señal de un ataque activo.",
+          "verdict": "avoid",
+          "outcome": "Se confunde la evidencia de postura con la telemetría de ejecución.",
+          "explain": "Secure Score resume las recomendaciones y el estado de los controles."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores comunes
 - Tratar la protección contra DDoS como un firewall de aplicaciones web. Abordan distintas capas de tráfico e indicadores.
 - Suponer que todas las IP públicas de la suscripción están protegidas. Verifica la asociación con la VNet y el alcance de los recursos.
 - Interpretar una recomendación de Defender como prueba de un ataque activo. Informa sobre la postura, no sobre el tráfico de ataques en curso.
 - Tratar una ruta de ataque como prueba de vulneración. Modela relaciones de riesgo y requiere validación y corrección.
 - Interpretar una puntuación Secure Score más alta como prueba de que un servicio está en buen estado. La postura y la disponibilidad en tiempo de ejecución son medidas diferentes.
 - Confiar en un resultado vacío de Cloud Security Explorer sin comprobar el alcance de la consulta y los permisos.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Selecciona DDoS Network Protection para proteger la disponibilidad en la capa de red de los recursos públicos dentro del alcance.
 - Distingue la mitigación de DDoS de la inspección del WAF y el filtrado de NSG.
 - Interpreta Secure Score y las recomendaciones como evidencia de postura.
 - Usa el análisis de rutas de ataque para entender las condiciones de riesgo vinculadas, no para afirmar que hubo una vulneración.
 - Usa Cloud Security Explorer para consultar las relaciones entre recursos y verificar el alcance de la búsqueda.
+:::
 
 ## Resumen
 

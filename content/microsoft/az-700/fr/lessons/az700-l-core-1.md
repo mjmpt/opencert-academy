@@ -1,17 +1,38 @@
 ---
 id: az700-l-core-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: fr
 title: Planifier les espaces d’adressage réseau Azure et la disposition des sous-réseaux
-summary: Choisir des plages d’adresses sans chevauchement, dimensionner les sous-réseaux
-  en fonction des réservations Azure et des besoins des services, et planifier les
-  ressources d’adresses IP publiques en tenant compte de la connectivité et de la
-  résilience.
+summary: Choisir des plages d’adresses sans chevauchement, dimensionner les sous-réseaux en fonction des réservations Azure et des besoins des
+  services, et planifier les ressources d’adresses IP publiques en tenant compte de la connectivité et de la résilience.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses
+  title: Public IP addresses (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Public IP addresses allow Internet resources to communicate inbound to Azure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise régionale de distribution migre son application d’entrepôt vers Azure. La plage proposée, 10.40.0.0/16, chevauche celle d’un réseau partenaire qui sera connecté par VPN, et le projet de plan de sous-réseaux ne laisse aucune marge pour le déploiement de points de terminaison privés. On vous demande de réviser le plan d’adressage avant le déploiement de la zone d’atterrissage.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -83,22 +104,73 @@ Avant le déploiement, le réviseur vérifie les plages dans IPAM et confirme qu
 
 Si une application accessible depuis Internet a besoin d’un frontend stable, l’équipe crée une adresse IP publique statique Standard et l’associe au service d’entrée choisi. Une adresse stable simplifie le DNS et les listes d’autorisation de partenaires, mais le service et la région doivent prendre en charge la ressource d’adresse IP publique. La revue du déploiement vérifie également si un frontend redondant entre zones est disponible et si le backend dispose d’un basculement indépendant fondé sur l’intégrité.
 
-## Pièges courants
+:::predict La plage VNet proposée `10.40.0.0/16` chevauche une plage partenaire qui doit se connecter par VPN, tandis qu'IPAM confirme que `172.22.0.0/16` est inutilisée. Quelle décision d'adressage le réviseur doit-il exiger avant le déploiement ?
 
+Rejetez la plage chevauchante et utilisez le plan approuvé sans chevauchement `172.22.0.0/16`. Attribuez des préfixes distincts au hub et aux spoke, prévoyez un sous-réseau séparé pour les Private Endpoints et consignez un bloc réservé à une intégration ultérieure. Vérifiez dans IPAM toutes les plages actuelles et prévues des partenaires, branches, conteneurs et VNet avant approbation.
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "Résoudre le conflit du plan d'adressage",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "Le brouillon `10.40.0.0/16` chevauche une plage partenaire nécessaire à la connectivité VPN. Que doit faire le réviseur ?",
+      "choices": [
+        {
+          "label": "Conserver `10.40.0.0/16` parce que le partenaire utilise un autre groupe de ressources.",
+          "verdict": "avoid",
+          "outcome": "La collision d'adresses demeure et peut rendre ambigu le choix de route.",
+          "explain": "Les limites des groupes de ressources ne modifient pas le routage des adresses et ne suppriment pas le chevauchement."
+        },
+        {
+          "label": "Rejeter le chevauchement et approuver une plage sans chevauchement seulement après confirmation par IPAM pour toutes les connexions prévues.",
+          "verdict": "best",
+          "outcome": "Le plan VNet peut se connecter sans routes partenaires ambiguës.",
+          "explain": "La plage candidate chevauche un pair VPN identifié ; IPAM et l'inventaire complet des connexions déterminent si une autre plage est disponible.",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "IPAM confirme que `172.22.0.0/16` est inutilisée. Que doit consigner le plan final ?",
+      "choices": [
+        {
+          "label": "Attribuer toute la plage à un seul sous-réseau applicatif et revoir les limites de service après le déploiement.",
+          "verdict": "avoid",
+          "outcome": "Les besoins de services dédiés et la croissance future resteraient sans limite examinée.",
+          "explain": "La taille et la fonction des sous-réseaux doivent être planifiées avant le déploiement, notamment les exigences de stratégie Private Endpoint et l'échelle prévue."
+        },
+        {
+          "label": "Attribuer des préfixes de hub et de spoke examinés, réserver un sous-réseau distinct aux Private Endpoint et documenter l'espace d'intégration futur.",
+          "verdict": "best",
+          "outcome": "Le plan approuvé laisse une place explicite aux services réseau actuels et prévus.",
+          "explain": "L'exemple de la leçon utilise des plages distinctes `/20` pour le hub et le spoke et réserve un `/24` à l'intégration, au lieu de créer un sous-réseau sans propriétaire."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - Compter chaque adresse d’un sous-réseau comme attribuable. Soustrayez les cinq adresses IPv4 réservées par Azure du total de chaque sous-réseau.
 - Planifier uniquement le côté Azure d’un VPN. Inventoriez les plages des partenaires, des succursales, des conteneurs et des futurs VNets avant de choisir les préfixes.
 - Laisser les préfixes de sous-réseaux se chevaucher parce qu’ils se trouvent dans des groupes de ressources différents. Les limites des groupes de ressources ne changent pas le routage IP.
 - Utiliser une adresse IP publique alors qu’un point de terminaison privé ou une entrée gérée répond mieux au besoin. L’accessibilité publique élargit la surface d’attaque et peut compliquer les contrôles.
 - Choisir une adresse dynamique pour un point de terminaison figurant dans une liste d’autorisation de partenaire. Utilisez une allocation stable lorsque le consommateur dépend du maintien de l’adresse.
 - Supposer qu’une adresse IP publique redondante entre zones suffit à assurer la disponibilité de l’application. Vérifiez également la conception du basculement du frontend et du backend.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Calculer la capacité IPv4 attribuable après les cinq adresses réservées par Azure.
 - Repérer tout chevauchement d’adresses entre les VNets et les réseaux connectés comme un obstacle à la conception.
 - Choisir des préfixes d’adresses qui laissent de la place aux sous-réseaux et à la croissance prévue des services.
 - Distinguer les espaces d’adressage des VNets des préfixes plus petits attribués aux sous-réseaux.
 - Choisir un comportement d’adresse IP publique statique ou dynamique, zonale ou redondante entre zones, en fonction de la dépendance indiquée et du besoin de résilience.
+:::
 
 ## Résumé
 

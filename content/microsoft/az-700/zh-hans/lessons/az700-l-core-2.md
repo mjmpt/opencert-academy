@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: zh-hans
 title: 配置 VNet 名称解析和 DNS 区域
 summary: 为 VNet 选择 Azure 提供的 DNS 或自定义 DNS，配置名称解析行为，并为相应的命名空间使用公共和专用 DNS 区域。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances
+  title: Azure Virtual Network name resolution (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure virtual networks support multiple name resolution methods
+- url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+  title: Azure Private DNS overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Private DNS manages and resolves domain names in the virtual network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售企业将 Web 层和数据库迁移到新的辐射 VNet。Web 服务器可以解析公共网站，但无法解析数据库的专用名称，而分支机构用户仍依赖本地 DNS 服务器解析内部名称。你需要设计一种能在 Azure 内部和混合边界之间正常工作的名称解析方案。
+:::
 
 ## 需要了解的内容
 
@@ -77,22 +100,73 @@ az network private-dns link vnet create \
 
 对于公共客户域，团队只有在协调权威名称服务器委派后，才会在 Azure DNS 中托管公共区域。团队会从外部解析器验证公共记录，并检查目标终结点和 TLS 证书是否已就绪。专用记录和公共记录可以使用相关名称，但团队会将其权威区域和客户端可见性作为独立设计事项处理。
 
-## 常见问题
+:::predict Web 层可以解析公共名称，但新分支 VNet 中的虚拟机无法解析 `orders-db.internal.example`；数据库的专用地址是 `10.22.4.10`。DNS 所有者应先核实什么？
 
+确认专用 DNS 区域 `internal.example` 包含预期的 A 记录，并且已关联到应用 VNet。在该关联 VNet 中的虚拟机上解析此名称；如果返回的专用地址无法访问，再单独检查路由和网络安全。能够解析公共名称，并不能证明专用区域记录或 VNet 关联已经配置。
+:::
+
+```oca-lab
+{
+  "id": "az700-core2-private-dns-v1",
+  "type": "branch",
+  "title": "区分专用名称解析和网络可达性",
+  "start": "record",
+  "nodes": {
+    "record": {
+      "prompt": "分支 VNet 可以解析公共名称，但无法解析 `orders-db.internal.example`。首先进行哪项 DNS 检查最合适？",
+      "choices": [
+        {
+          "label": "检查 `internal.example` 中的 A 记录，确认该区域已关联到应用 VNet，并在该 VNet 中测试解析。",
+          "verdict": "best",
+          "outcome": "测试结果可以确认虚拟机是否能获得预期的数据库专用地址。",
+          "explain": "VNet 通过适当的关联才能看到专用区域记录；公共 DNS 解析成功不能证明专用配置已存在。",
+          "next": "path"
+        },
+        {
+          "label": "将 VNet DNS 设计改为使用数据库专用地址的公共记录。",
+          "verdict": "avoid",
+          "outcome": "此更改会暴露错误的名称解析设计，也无法让专用区域对 VNet 可见。",
+          "explain": "此情境要求为数据库专用地址提供专用名称解析。"
+        }
+      ]
+    },
+    "path": {
+      "prompt": "关联的虚拟机现在可以将名称解析为 `10.22.4.10`，但应用连接仍然失败。团队接下来应检查哪些证据？",
+      "choices": [
+        {
+          "label": "在检查网络路径之前，再添加一条相同的 A 记录。",
+          "verdict": "avoid",
+          "outcome": "重复记录无法解决与已解析地址之间的连接故障。",
+          "explain": "预期地址已成功解析后，剩下的问题是网络可达性，而不是重复的 DNS 数据。"
+        },
+        {
+          "label": "检查应用到数据库流量的有效路由和适用的网络安全规则。",
+          "verdict": "best",
+          "outcome": "团队可以据此区分 DNS 解析成功和独立的连接故障。",
+          "explain": "专用地址解析正确，并不能证明路由获准或 TCP 连接成功。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见问题
 - 认为 DNS 配置会创建路由。名称解析会返回地址，路由和防火墙规则仍决定客户端是否可以访问该地址。
 - 更改 VNet 的 DNS 服务器设置后，期望每台正在运行的 VM 立即更改。应根据情况计划刷新 DHCP 或重新启动 VM。
 - 链接专用 DNS 区域后，期望自定义 DNS 服务器自动查询该区域。对于使用自定义解析器的客户端，应配置转发路径。
 - 创建公共区域后没有更新父级或注册商的委派。在完成委派之前，该区域对 Internet 不具权威性。
 - 为需要显式服务记录的用例启用专用区域自动注册。应根据区域用途选择所需的注册行为。
 - 认为 Azure 提供的 DNS 能解析每个企业专用命名空间。应为这些区域提供自定义或托管转发设计。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据名称来源和策略要求，选择 Azure 提供的 DNS 或自定义 DNS。
 - 区分公共权威区域和链接到 VNet 的专用区域。
 - 识别 VNet 链接的作用及其不具备的作用。
 - 仅在受支持的 VM 注册场景中选择自动注册。
 - 跟踪 Azure 客户端和本地客户端需要解析相同专用名称时的解析器路径。
+:::
 
 ## 总结
 

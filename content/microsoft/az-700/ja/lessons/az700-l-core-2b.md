@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: ja
 title: Azure DNS Private Resolverによるハイブリッド名前解決の設計
 summary: インバウンドおよびアウトバウンド エンドポイント、転送ルールセット、VNet リンクを使って、ハイブリッド ネットワーク間で Azure とオンプレミスの名前空間を解決します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造企業は、ExpressRoute 経由で Azure のハブを 2 つのデータセンターに接続しています。Azure アプリケーション チームはプライベート DNS ゾーンを使用し、データセンターでは製造系およびディレクトリ系のゾーンをホストしています。管理者は各リージョンで DNS フォワーダー仮想マシンを運用していましたが、サーバーへのパッチ適用後に名前解決が断続的に失敗しました。ネットワーク チームは、双方向の経路が明確なマネージド DNS 転送を求めています。
+:::
 
 ## 押さえておくべきこと
 
@@ -80,22 +103,27 @@ az dns-resolver forwarding-ruleset create \
 
 計画された変更時間帯に、チームは正常に解決できるクエリと、意図的に存在しない名前の結果を比較します。期待される否定応答によって、転送の失敗とレコードの欠落を区別しやすくなります。チームは応答時間、宛先サーバー、VNet を記録します。計画したテストでセカンダリ データセンターの DNS サーバーを利用できない場合は、リゾルバーが到達可能なもう一方の宛先を使用できることと、アプリケーションの名前検索が継続することを確認します。
 
-## よくある落とし穴
+:::predict リージョンの DNS フォワーダー VM で断続的な名前解決障害が起きています。Azure のワークロードと 二つのデータセンターの間では、相互にプライベート名を解決する必要があります。ネットワークチームが検証すべきマネージド設計は何ですか？
 
+ハブに Azure DNS Private Resolver を配置し、委任した受信用と送信用のサブネットを分けます。送信エンドポイントと、転送先に両方のデータセンター DNS サーバーを指定する `corp.example` 用の転送ルールセットを構成します。ルールセットをアプリケーションスポークにリンクし、意図した通信をルートと DNS セキュリティ規則が許可することを確認します。ピアリングだけでは、スポークに転送ルールセットは適用されません。
+:::
+
+:::warning よくある落とし穴
 - Azure からオンプレミスへの転送にインバウンド エンドポイントを使う。Azure クライアントには、アウトバウンド エンドポイントと転送ルールセットが必要です。
 - アウトバウンド ルールを作成しても、ルールセットをクライアント VNet にリンクしない。ピアリング関係はルールセットの関連付けではありません。
 - 権威レコードがオンプレミスにしかない企業サフィックスを、Azure のインバウンド エンドポイントに転送する。ゾーンをホストするサーバーを宛先に選びます。
 - インバウンド エンドポイントがすべての Private DNS レコードを作成または公開すると想定する。ゾーンリンクとレコードは引き続き正しく構成する必要があります。
 - DNS の宛先サーバーへのルートやファイアウォール規則を忘れる。リゾルバーの構成によってネットワーク接続が提供されるわけではありません。
 - ハブからしかテストしない。ルールセットを利用するすべての VNet とクライアント グループから名前解決を検証します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - クエリの方向に基づいて、インバウンドまたはアウトバウンドのエンドポイントを選ぶ。
 - エンドポイント、転送ルールセット、ルール、VNet の関連付け、DNS の宛先の関係を追跡する。
 - ルールセットの関連付け、VNet ピアリング、プライベート ゾーンのリンクを区別する。
 - クライアント、エンドポイント、ルート、ルールセット、宛先サーバーを確認して、名前解決の失敗と到達性の失敗を診断する。
 - 要件が双方向の名前解決を求める場合は、Azure からオンプレミスへのクエリ経路と、オンプレミスから Azure へのクエリ経路の両方を設計する。
+:::
 
 ## まとめ
 

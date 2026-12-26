@@ -1,15 +1,48 @@
 ---
 id: az700-l-security-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
 lang: ko
 title: Azure WAF 정책 설계 및 구성
-summary: WAF 정책을 올바른 HTTP 적용 지점에 배치하고, 관리형 규칙과 사용자 지정 규칙을 조정하며, 로그 증거를 바탕으로 탐지에서 방지로
-  전환합니다.
+summary: WAF 정책을 올바른 HTTP 적용 지점에 배치하고, 관리형 규칙과 사용자 지정 규칙을 조정하며, 로그 증거를 바탕으로 탐지에서 방지로 전환합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A WAF policy is a standalone Azure resource that contains
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+  - WAF operates only at Layer 7 and understands HTTP semantics
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-policy-settings
+  title: Policy settings for Web Application Firewall in Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A web application firewall (WAF) policy allows you to control access
+  - the WAF doesn't take any actions other than to monitor and log
+  - the WAF takes the specified action if a request matches a rule
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - All new Web Application Firewall's WAF settings
+  - In Detection mode, WAF doesn't block any requests
+  - matching rules defined in the Microsoft Managed Rulesets you selected are blocked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 소매업체는 Azure Front Door를 통해 공개 스토어프런트를 운영하고, Application Gateway 뒤에 리전 주문 애플리케이션을 배치합니다. 보안 검토에서는 일반적인 웹 공격에 대한 관리형 보호가 필요하지만, 애플리케이션 팀이 사용하는 사용자 지정 쿼리 매개 변수가 오탐을 일으킬 수 있습니다. 팀은 적절한 WAF 배치 위치를 선택하고, 정책 동작을 안전하게 조정하며, 의도한 리스너 또는 엔드포인트에 정책을 연결해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -81,22 +114,77 @@ resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPo
 
 방지 모드로 전환한 뒤 요청이 차단되면 클라이언트 요청과 WAF 로그 및 일치 규칙을 대조합니다. 정상 요청이라면 가장 좁고 안전한 조정 변경을 찾습니다. 악성 요청이라면 차단을 유지하고 로그를 사고 증거로 사용합니다. 403 응답은 애플리케이션 권한 부여나 다른 프록시에서 발생할 수도 있으므로 애플리케이션 응답을 별도로 확인합니다.
 
-## 흔히 발생하는 실수
+### 작업 사례: WAF 조정 검토
 
+요청 증거를 정확히 기록한다. 제품, 리스너 또는 경로, 원본, 시간, 요청 경로, 일치한 규칙, 동작, 로그에 나온 구성 요소가 필요하다. Front Door와 Application Gateway가 모두 요청을 검사할 수 있으므로 이벤트를 만든 적용 지점을 식별한다. 엣지에서 성공 응답을 받았다고 지역 게이트웨이도 같은 요청을 허용한 것은 아니며 한 정책의 예외가 다른 정책에 적용되지는 않는다.
+
+탐지 모드는 튜닝 중 일치 항목 관찰에 도움이 되지만 차단하지 않는다. 방지 모드에서는 관리 규칙이 애플리케이션 전용 필드를 의심스럽다고 판단해 정상 요청을 차단할 수 있다. 테스트 환경에서 요청을 재현하고 애플리케이션이 해당 필드를 필요로 하는지 확인하며 예외를 가장 작은 선택자 및 정책 범위로 제한한다. 정상 업무 요청과 대표적인 공격 유사 요청을 테스트한다. 정책 변경을 승격하기 전에 애플리케이션 및 보안 담당자와 결과를 검토한다. 오탐이라는 증거가 충분하지 않다면 보호를 유지하고 애플리케이션 동작을 조사한다.
+:::predict 방지 모드의 Application Gateway WAF 정책이 파트너 웹후크를 차단하지만 Front Door의 스토어 요청은 성공한다. WAF 로그에는 관리 규칙과 특정 요청 필드가 표시된다. 정책을 바꾸기 전에 운영자는 무엇을 확인해야 하는가?
+요청이 예상된 Application Gateway 리스너로 들어왔는지 확인하고 일치 규칙 및 필드를 살핀 다음 통제된 환경에서 정상 웹후크를 재현한다. 애플리케이션이 해당 필드를 필요로 한다면 확인된 변수와 선택자에만 좁은 예외를 고려하고 정상 및 공격 유사 요청을 다시 테스트한다. 정책은 다른 적용 지점을 보호하므로 Front Door 증거를 별도로 유지한다. 요청 하나를 복구하려고 관리 규칙 집합을 전역으로 끄지 않는다.
+:::
+
+```oca-lab
+{
+  "id": "az700-waf-false-positive-scope",
+  "type": "branch",
+  "title": "정책을 약화하지 않고 WAF 오탐 하나를 조정",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "탐지 모드에서 유효한 파트너 웹후크의 `searchText`에 관리 규칙 일치가 기록되었다. 방지 모드를 사용하기 전에 정책 소유자는 무엇을 해야 하는가?",
+      "choices": [
+        {
+          "label": "정상 요청을 재현하고 필요한 필드를 확인한 뒤 좁은 예외와 공격 유사 요청을 테스트한다.",
+          "verdict": "best",
+          "outcome": "소유자는 악성 패턴이 계속 탐지되는지 확인하면서 확인된 애플리케이션 충돌을 조정할 수 있다.",
+          "explain": "예외는 확인된 가장 작은 변수와 선택자를 대상으로 해야 한다. 적용을 바꾸기 전에 업무 트래픽과 대표적인 공격 유사 입력을 모두 검증한다.",
+          "next": "second"
+        },
+        {
+          "label": "정상 요청 하나가 일치했으므로 관리 규칙 집합을 비활성화한다.",
+          "verdict": "avoid",
+          "outcome": "모든 일치 트래픽이 안전하다는 증거 없이 더 광범위한 보호를 제거한다.",
+          "explain": "오탐 하나로 무관한 관리 탐지를 끌 이유는 없다. 먼저 요청을 재현하고 정확한 규칙 및 변수를 식별한다."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "예외 테스트가 끝났다. WAF가 스토어와 파트너 경로를 보호한다고 선언하기 전에 무엇을 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "정책 리소스 이름과 스토어의 성공 응답 하나만으로 두 경로가 보호된다고 판단한다.",
+          "verdict": "avoid",
+          "outcome": "스토어 요청이 성공해도 파트너 경로는 보호되지 않을 수 있다.",
+          "explain": "정책이 존재해도 모든 경로에 연결되어 적용된다는 뜻은 아니다. 각 제품 범위와 해당 요청 증거를 검증한다."
+        },
+        {
+          "label": "실제 Front Door 및 Application Gateway 범위의 정책 연결을 확인하고 의도치 않은 직접 경로가 검사를 우회하지 않는지 확인한다.",
+          "verdict": "best",
+          "outcome": "검토에서는 각 요청 경로가 의도된 적용 지점의 정책을 통과하는지 확인한다.",
+          "explain": "WAF 정책은 연결된 범위에 도달하는 트래픽만 보호한다. 실제 경로와 리스너를 확인하고 대체 원본 경로도 테스트한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 실수
 - **프로덕션 정책을 탐지 모드로 유지.** 탐지 모드는 일치 항목을 보고하지만 요청을 허용합니다. 조정이 끝나고 차단 요구 사항이 적용되면 방지 모드로 전환합니다.
 - **연결하지 않은 정책 생성.** 실제 Front Door 엔드포인트 또는 Application Gateway 리스너와 경로에서 정책 범위를 확인합니다.
 - **엣지 정책이 직접 원본 접근도 보호한다고 가정.** 대체 공개 경로를 검토하고 의도한 적용 지점을 우회하는 경로를 닫습니다.
 - **오탐 하나를 위해 광범위한 제외 항목 추가.** 검증된 정확한 요청 구성 요소와 규칙만 제외합니다.
 - **제품 지원 여부를 확인하지 않고 규칙 집합 선택을 제품 간에 복사.** 계층, 제품, 현재 규칙 집합 버전을 확인합니다.
 - **요청이 차단되었다는 사실을 WAF가 차단 원인이라는 증거로 취급.** 구성을 변경하기 전에 타임스탬프, 정책, 규칙, 진단 로그를 대조합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 트래픽 아키텍처를 바탕으로 Front Door 또는 Application Gateway WAF 배치를 선택합니다.
 - 탐지 모드와 방지 모드를 구분하고 요청에 미치는 효과를 설명합니다.
 - 관리형 규칙, 사용자 지정 규칙, 범위가 좁은 제외 항목을 사용하여 정책을 구성합니다.
 - 도메인, 게이트웨이, 리스너 또는 경로에 적절한 정책 연결 범위를 선택합니다.
 - 정책을 조정하기 전에 WAF 로그를 사용하여 오탐을 진단합니다.
+:::
 
 ## 요약
 

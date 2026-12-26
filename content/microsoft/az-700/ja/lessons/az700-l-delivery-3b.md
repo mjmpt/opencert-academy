@@ -1,14 +1,48 @@
 ---
 id: az700-l-delivery-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: ja
 title: Front Door のオリジンを Private Link で保護する
 summary: 対応オリジンには Front Door Premium Private Link を使用し、承認を完了して TLS と正常性を確認し、オリジンへの直接アクセスによるバイパスを防ぎます。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/private-link
+  title: Secure your origin with Private Link in Azure Front Door Premium (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door Premium can connect to your origin using Private Link
+  - You must approve the private endpoint connection before traffic can pass
+  - After you enable an origin for Private Link and approve
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 セキュリティチームは、Web アプリにパブリックな受信経路がないことを条件に、顧客ポータルでの Front Door の使用を承認します。現在の App Service ホスト名は直接リクエストを受け付けるため、呼び出し元が Front Door のポリシーを迂回できてしまいます。チームは Front Door Premium を選定し、Private Link を使ってオリジンに接続したうえで、プライベート接続が承認済みであることと、パブリックホスト名を使ってエッジを迂回できないことを証明するよう求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -57,32 +91,36 @@ DNS の役割を明確にしてください。顧客ホスト名のパブリッ�
 次の小さなリクエストマトリックスを使うと、曖昧な承認を避けられます。
 
 ```text
-Test 1: https://portal.contoso.example/ through Front Door -> expected 200
-Test 2: App Service public hostname from external client -> expected denied
-Test 3: Front Door origin health probe -> expected healthy
-Test 4: HTTP request to customer hostname -> expected HTTPS redirect
+テスト 1: Front Door 経由の https://portal.contoso.example/ -> 期待値 200
+テスト 2: 外部クライアントから App Service のパブリック ホスト名へ接続 -> 拒否されること
+テスト 3: Front Door のオリジン正常性プローブ -> 正常であること
+テスト 4: 顧客のホスト名への HTTP リクエスト -> HTTPS にリダイレクトされること
 ```
 
 テストレポートには、タイムスタンプ、送信元ネットワーク、ホスト名、ステータス、Front Door の正常性状態を記載します。ブランド付きエラーページによってオリジン障害が見えなくなる場合、ステータスコードだけでは不十分です。応答ヘッダーとアプリログを比較してください。テスト 1 が失敗し、テスト 3 が異常なら、オリジン接続、承認、プローブ設定、TLS を調査します。テスト 3 が正常でもテスト 1 が誤ったサイトを返す場合は、ホストヘッダーとルートのドメイン関連付けを調査します。テスト 2 が予想外に成功した場合、主要な顧客経路が機能していても、オリジン制限が不完全です。
 
 障害時は、リソースを再作成する前に、接続が引き続き承認済みでプロビジョニング済みかを確認します。オリジンを再作成すると別の保留中接続が生成され、古い承認が残ることがあります。承認済みオリジンの ID を変更記録に残し、サービスの接続状態を証拠として使用してください。インシデント対応計画で必要とされない限り、稼働中の接続を削除しないでください。
 
-## よくある落とし穴
+:::predict Front Door Private Link 接続は承認済みで、オリジン プローブも正常です。しかし、App Service のパブリック ホスト名に外部からアクセスすると、アプリケーション ページが返ります。意図したとおりオリジンは保護されていますか。
+いいえ。Front Door 経由の正常な経路だけでは、オリジンへの直接アクセスが遮断されている証明になりません。App Service のアクセス制限またはサポートされるネットワーク制御を確認し、顧客向けホスト名経由の成功要求と外部ネットワークからの失敗要求を再度実行します。送信元、時刻、ホスト、オリジンの正常性状態とともに両方の結果を保存します。プライベートなオリジン経路はユーザー認可の制御ではないため、アプリケーション認証を維持します。
+:::
 
+:::warning よくある落とし穴
 - Front Door のオリジン構成を保存すれば、接続も完了したと思い込むこと。ターゲット側の接続承認とプロビジョニング状態を待ってください。
 - Private Link をアプリケーションファイアウォールとして扱うこと。アプリケーションの ID と認可の制御を維持してください。
 - プライベート経路が動作した後も、パブリックなオリジン経路を開いたままにすること。Front Door 経由ではない外部からの直接アクセスをテストしてください。
 - オリジンホスト名、証明書名、HTTP ホストヘッダーを混同すること。TLS とアプリケーションのルーティングを個別に検証してください。
 - 実際のホストヘッダー経由でアプリが提供しないパスを正常性パスに選ぶこと。構成したとおりのプローブリクエストをテストしてください。
 - 現在のサポート状況を確認せずにリージョンやオリジンの種類を選ぶこと。変更作業の前に、ドキュメントに記載された統合を確認してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 対応オリジンでの Private Link シナリオに関連するティアとして、Front Door Premium を認識する。
 - プライベートオリジンの非同期な要求、承認、プロビジョニングの手順を追う。
 - オリジンホスト名、ホストヘッダー、プローブの動作、TLS 証明書の検証を区別する。
 - Front Door 経由の経路を維持しながら、オリジンへの直接アクセスによるバイパスを防ぐ。
 - 接続の承認、正常性プローブ、ルートの関連付け、バックエンド TLS を確認して、異常なオリジンを診断する。
+:::
 
 ## まとめ
 

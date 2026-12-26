@@ -1,15 +1,61 @@
 ---
 id: az700-l-delivery-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: ko
 title: Front Door 경로, 원본, TLS, 캐싱 및 규칙 구성
-summary: 엔드포인트와 도메인에서 라우트와 원본 그룹까지 Front Door 요청 경로를 구성한 다음 TLS, 캐싱, 가속화 및 URL 규칙을
-  적용합니다.
+summary: 엔드포인트와 도메인에서 라우트와 원본 그룹까지 Front Door 요청 경로를 구성한 다음 TLS, 캐싱, 가속화 및 URL 규칙을 적용합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-endpoints
+  title: Configure an Azure Front Door route (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Configure all URL path patterns that this route accepts
+  - Azure Front Door determines the traffic based on exact match first
+  - Specify whether HTTPS is enforced for the incoming HTTP requests
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain
+  title: Configure HTTPS on a custom domain (Microsoft Learn)
+  checked: '2026-12-17'
+  expect:
+  - an Azure Front Door-managed certificate
+  - customer-managed certificate (BYOC)
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-caching
+  title: Caching with Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - When caching is configured on your route, the edge site
+  - Static assets such as images, CSS, and JavaScript files
+  - Only requests that use the GET request method are cacheable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 미디어 회사가 고객 포털을 Azure Front Door 뒤로 이전하고 있습니다. 변경 티켓에는 전역 호스트 이름 하나, 서로 다른 지역의 웹 원본 두 개, 고객용 HTTPS, 기존 호스트 이름에서의 리디렉션이 요청되어 있습니다. 릴리스 관리자도 정적 자산은 사용자와 가까운 곳에 캐시하고 API 호출은 애플리케이션에 계속 도달하기를 원합니다. 엔드포인트에서 라우트를 거쳐 원본 그룹으로 이어지는 요청 경로를 구성한 다음, 에지 동작과 애플리케이션 동작을 혼동하지 않도록 TLS와 규칙을 설정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -85,23 +131,72 @@ curl -I https://portal.contoso.example/assets/app.8f31.js
 
 기존 호스트 이름의 경우 리디렉션을 별도로 테스트하세요. 영구 리디렉션은 브라우저에 기억될 수 있으므로 임시 테스트 도메인으로 시작하거나 리디렉션 상태를 저장하지 않는 클라이언트를 사용하세요. `Location` 값을 확인한 다음 대상 라우트를 검증하세요. 다시 쓰기를 사용하는 경우 브라우저 주소는 바뀌지 않고 원본은 앱이 예상하는 다시 쓰기된 경로를 받는지 확인하세요.
 
-## 일반적인 문제
+:::predict 미디어 포털 경로는 `/assets/*`를 스토리지 원본 그룹으로 보내고 `/api/*`는 두 지역 애플리케이션 원본으로 보낸다. 배포 후 사용자는 오래된 에셋을 보고하지만 API 응답은 최신 상태다. 팀은 먼저 무엇을 확인해야 하는가?
+에셋 경로의 캐시 동작과 버전이 지정된 정확한 에셋의 응답 헤더를 살핀 뒤 테스트에서 엣지 캐시 적중이 발생했는지 확인한다. Front Door는 원본을 새로 가져오지 않고 캐시된 응답을 제공할 수 있으므로 응답 성공만으로 스토리지 원본에 새 객체가 있다고 볼 수 없다. 고유한 버전 에셋을 비교하거나 팀에서 통제하는 캐시 제거 절차를 사용하고 `/assets/*` 경로가 의도한 스토리지 원본 그룹으로 전달되는지 확인한다. API 응답은 별도로 점검한다. 정적 에셋의 캐시 가정을 API에 그대로 적용해서는 안 된다. 통제된 직접 확인에서 원본도 오래된 콘텐츠를 반환하면 배포를 조사한다. 엣지 응답만 오래되었다면 원본 우선순위나 DNS를 바꾸기 전에 캐시 가능성과 경로 설정을 검토한다.
+:::
+```oca-lab
+{
+  "id": "az700-delivery3-frontdoor-cache-v1",
+  "type": "branch",
+  "title": "오래된 에셋 응답 추적",
+  "start": "asset",
+  "nodes": {
+    "asset": {
+      "prompt": "포털을 배포한 뒤 Front Door 엔드포인트에서 `/assets/app.js`가 이전 버전으로 보인다. 스토리지 원본에는 새 빌드가 있다. 엔지니어는 먼저 무엇을 확인해야 하는가?",
+      "choices": [
+        {
+          "label": "에셋 경로를 확인하기 전에 원본 우선순위를 변경한다.",
+          "verdict": "avoid",
+          "outcome": "원본 상태 문제의 증거 없이 장애 조치 우선 순위를 변경한다.",
+          "explain": "증상은 원본 적격성이 아니라 캐시된 에셋 콘텐츠에 관한 것이다."
+        },
+        {
+          "label": "경로의 캐시 동작, 응답 헤더 및 테스트가 엣지 캐시 적중인지 확인한다.",
+          "verdict": "best",
+          "outcome": "팀은 캐시 전달과 원본 배포 문제를 구분할 수 있다.",
+          "explain": "캐시 적중은 원본을 새로 가져오지 않고 콘텐츠를 반환할 수 있다.",
+          "next": "api"
+        }
+      ]
+    },
+    "api": {
+      "prompt": "같은 릴리스의 API 응답은 최신 상태다. 에셋 캐시를 조사하는 동안 팀은 API 경로를 어떻게 검증해야 하는가?",
+      "choices": [
+        {
+          "label": "API 경로를 시험하고 경로, 응답 헤더 및 백엔드 로그를 별도로 살펴본다.",
+          "verdict": "best",
+          "outcome": "정적 에셋 캐시 동작을 가정하지 않고 API 라우팅을 확인한다.",
+          "explain": "경로와 응답 의미가 다르면 캐시 설정도 다를 수 있다."
+        },
+        {
+          "label": "API 응답을 근거로 에셋 요청도 스토리지에 새로 도달했다고 가정한다.",
+          "verdict": "avoid",
+          "outcome": "한 경로의 증거를 다른 경로에 잘못 적용한다.",
+          "explain": "에셋 경로와 API 경로는 경로 지정 및 캐시 동작이 다르다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 일반적인 문제
 - Front Door를 Layer 4 부하 분산 장치처럼 취급합니다. HTTP 수준 라우팅에는 Front Door를 사용하고 원시 TCP 또는 UDP 분산이 요구되면 Layer 4 서비스를 사용하세요.
 - 원본 보안 요구 사항을 문서화하기 전에 계층을 선택합니다. Private Link가 필요한지, 선택한 원본 유형이 지원되는지 확인하세요.
 - 원본 호스트 이름을 설정하면서 애플리케이션 호스트 헤더를 일치시키지 않습니다. TLS 이름 검증과 앱 가상 호스트 라우팅을 각각 확인하세요.
 - 애플리케이션이 요청을 처리할 수 없는데도 프로세스가 존재한다고 보고하는 얕은 상태 프로브를 사용합니다. 앱 담당자와 함께 준비 상태 엔드포인트를 선택하고 테스트하세요.
 - 개인화된 응답이나 트랜잭션 응답을 캐시합니다. 응답 의미에 따라 캐시 가능성을 정의하고 헤더와 캐시 키 동작을 검증하세요.
 - 리디렉션과 다시 쓰기를 혼동합니다. 리디렉션은 클라이언트의 요청 대상을 바꾸고, 다시 쓰기는 Front Door가 원본으로 보내는 경로를 바꿉니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 전역 HTTP 배포 요구 사항을 Front Door에 매핑하고 지역 Layer 4 부하 분산과 구분합니다.
 - 지원되는 비공개 원본 연결을 포함해 필수 보안 및 배포 기능에 따라 계층을 선택합니다.
 - 엔드포인트, 사용자 지정 도메인, 라우트, 원본 그룹 및 원본을 별개의 구성 개체로 추적합니다.
 - 정상 분산 및 장애 조치 요구 사항에 맞게 원본 상태, 우선순위 및 가중치 동작을 선택합니다.
 - 에지 TLS와 종단 간 TLS를 구분하고 클라이언트에 보이는 동작에 따라 리디렉션 또는 다시 쓰기를 선택합니다.
 - 캐시 가능한 응답을 결정하고 가속화가 느린 애플리케이션 처리를 해결하지 않는다는 점을 파악합니다.
+:::
 
 ## 요약
 

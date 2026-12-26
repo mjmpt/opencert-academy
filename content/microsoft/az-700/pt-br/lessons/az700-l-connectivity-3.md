@@ -1,15 +1,51 @@
 ---
 id: az700-l-connectivity-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: pt-br
 title: Modelos de circuito do ExpressRoute, dimensionamento e resiliência
-summary: Associe um requisito de conectividade privada a um modelo do ExpressRoute,
-  uma camada de circuito e um design resiliente.
+summary: Associe um requisito de conectividade privada a um modelo do ExpressRoute, uma camada de circuito e um design resiliente.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement ExpressRoute to meet requirements
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Azure ExpressRoute overview
+  checked: '2026-12-12'
+  expect:
+  - extend your on-premises networks into the Microsoft cloud
+  - Each ExpressRoute circuit consists of two connections
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - ExpressRoute circuits connect your on-premises infrastructure to Microsoft
+  - Each circuit has a fixed bandwidth
+  - New ExpressRoute circuits can include two independent peerings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - List all ExpressRoute circuits for the current subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um hospital regional está migrando seus sistemas de agendamento de pacientes para o Azure. A equipe de rede precisa de conectividade privada previsível a partir de dois datacenters, acesso ao Azure em outra região geopolítica para recuperação e um design capaz de resistir à indisponibilidade de um provedor ou de um local de peering. A equipe de compras recebeu propostas para ExpressRoute Local, Standard, Premium e ExpressRoute Direct, mas esses nomes descrevem decisões diferentes.
+:::
 
 ## O que você precisa saber
 
@@ -74,12 +110,12 @@ O hospital tem um datacenter primário próximo de um local do ExpressRoute com 
 Um registro de design conciso poderia ser assim:
 
 ```text
-Primary: ER circuit at location A, Premium, private peering
-Recovery: ER circuit at location B, Premium, private peering
-Provider paths: physically diverse, verified by provider
-Azure regions: West Europe and East US
-On-premises prefixes: 10.40.0.0/16, 10.52.0.0/16
-Failover test: withdraw primary customer BGP session, observe recovery route
+Principal: circuito ER no local A, Premium, peering privado
+Recuperação: circuito ER no local B, Premium, peering privado
+Caminhos do provedor: fisicamente diversos, confirmados pelo provedor
+Regiões do Azure: West Europe e East US
+Prefixos locais: 10.40.0.0/16, 10.52.0.0/16
+Teste de failover: retirar a sessão BGP principal do cliente e observar a rota de recuperação
 ```
 
 A lista de prefixos é ilustrativa. Substitua-a por prefixos sem sobreposição aprovados pelo plano de endereçamento IP da empresa. O design está incompleto até que os responsáveis concordem sobre anúncios de rota, capacidade do circuito, escolha do gateway, responsabilidades do provedor e critérios de aceitação do failover.
@@ -94,22 +130,26 @@ az network express-route list --resource-group rg-network --output table
 
 Substitua o grupo de recursos pelo ambiente aprovado. Compare os nomes dos circuitos, locais, camadas e estados do provedor com o registro de design. Essa verificação é um dos elementos da análise, não uma prova de que os caminhos do provedor são fisicamente diversos.
 
-## Armadilhas comuns
+:::predict O hospital precisa de conectividade privada de dois datacenters, acesso ao Azure em outra região geopolítica e resiliência a falha de provedor ou local de peering. Quais decisões de ExpressRoute devem ser separadas?
+Selecione o nível do circuito e a largura de banda para alcance e capacidade, avalie ExpressRoute Direct somente se o modelo de portas dedicadas for adequado e projete resiliência separada de circuitos e locais para as falhas indicadas. Confirme o alcance entre regiões e teste o roteamento; a redundância de um circuito não protege contra a falha de todo local do provedor.
+:::
 
+:::warning Armadilhas comuns
 - Tratar as duas conexões com as bordas da Microsoft em um circuito como proteção contra a indisponibilidade de um provedor ou local. Use locais separados e caminhos diversos quando o requisito incluir essas falhas.
 - Confundir Premium com ExpressRoute Direct. Premium é uma camada de alcance; Direct é um modelo de conectividade física.
 - Presumir que a largura de banda do circuito está disponível de forma independente para cada peering. Ela é compartilhada, e a taxa de transferência de ponta a ponta tem outras limitações.
 - Selecionar uma camada apenas pelo nome de uma região. Verifique o local de peering, as regiões do Azure associadas e as fronteiras geográficas na documentação atual.
 - Habilitar o Global Reach quando o requisito real for acesso à VNet. O Global Reach conecta sites do cliente; o acesso à VNet usa o peering do circuito e uma conexão de gateway.
 - Considerar um circuito resiliente porque ele tem sessões BGP redundantes. Valide a independência dos caminhos do provedor, da borda do cliente e do local.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolher entre modelos de conectividade de provedor e ExpressRoute Direct com base no requisito de conexão.
 - Diferenciar o alcance de Local, Standard e Premium.
 - Associar Global Reach e FastPath aos casos de uso pretendidos.
 - Projetar resiliência com circuitos e locais de peering separados.
 - Considerar a largura de banda compartilhada do circuito, o roteamento BGP e o planejamento de prefixos.
+:::
 
 ## Resumo
 

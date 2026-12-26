@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: ja
 title: Azure Route Server と NAT Gateway を異なるネットワーク要件に使う
 summary: サポート対象の NVA と動的にルートを交換し、選択したサブネットにマネージドなアウトバウンド送信元変換を提供します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/route-server/overview
+  title: Azure Route Server overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Route Server is a fully managed Azure service
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview
+  title: Azure NAT Gateway overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A NAT gateway doesn't permit unsolicited inbound connections from the internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 あるメディア企業では、2 台のハブネットワーク仮想アプライアンスが Azure ワークロードとルートを交換しています。メンテナンス時間が近づいており、ネットワークチームは各アプライアンスの静的ルートの保守をやめたいと考えています。別のアプリケーションサブネットでは、ベンダーの許可リストに登録するため、予測可能な送信元アドレスでアウトバウンド通信を行う必要があります。Azure Route Server の適用箇所と、2 つ目の要件を NAT Gateway で満たせるかを判断する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -78,22 +101,73 @@ Route Server では、NVA の BGP ピアリング状態とアドバタイズさ�
 
 変更記録では、コントロールプレーンの証跡とデータプレーンの証跡を区別してください。BGP セッションが確立状態であることは、ルーティング隣接関係を証明しますが、アプリケーションに到達できることは証明しません。NAT Gateway の関連付けはサブネット構成を証明しますが、アプリケーション接続の成功までは証明しません。ロールバック時に明確な基準を使えるよう、変更時間中にルート出力、アプライアンスログ、観測されたエグレスアドレスを記録してください。
 
-## よくある落とし穴
+:::predict 二台のハブ NVA が BGP で Azure とルートを交換しています。ワークロードのサブネットには、安定した送信先アドレスが必要で、ベンダーの許可リストに登録します。この別々の要件にはどのサービスを使いますか？
 
+BGP 対応 NVA との動的なルート交換には Azure Route Server を使い、学習済みルートと実効ルートを確認します。ワークロードサブネットの送信元アドレスには、承認済みパブリック IP リソースを指定した NAT Gateway を使います。Route Server はパケット転送アプライアンスではありません。NAT Gateway は受信接続を提供せず、ファイアウォールポリシーの代わりにもなりません。
+:::
+
+```oca-lab
+{
+  "id": "az700-core3b-route-egress-v1",
+  "type": "branch",
+  "title": "ルート交換と送信元識別を要件に合わせる",
+  "start": "routes",
+  "nodes": {
+    "routes": {
+      "prompt": "ハブ NVA は BGP に対応しており、各アプライアンスの静的ルート管理をやめたいとチームは考えています。何を評価すべきですか？",
+      "choices": [
+        {
+          "label": "専用サブネットに Azure Route Server をデプロイし、BGP ピアを構成して、広告されたプレフィックスと学習したプレフィックスを確認します。",
+          "verdict": "best",
+          "outcome": "アプライアンス側と Azure 側のルート情報の両方から、ルート交換を確認できます。",
+          "explain": "Route Server はルートを交換します。パケット転送と独自ポリシーの適用は引き続き NVA が行います。",
+          "next": "egress"
+        },
+        {
+          "label": "NAT Gateway を使って、NVA の BGP ルートを Azure ワークロードに配布する。",
+          "verdict": "avoid",
+          "outcome": "ルート交換の要件は解決されないままです。",
+          "explain": "NAT Gateway は送信元アドレス変換を行うもので、BGP ルート交換サービスではありません。"
+        }
+      ]
+    },
+    "egress": {
+      "prompt": "別のサブネットには、ベンダーの許可リストに登録できる予測可能なパブリック送信元アドレスが必要です。所有者はどの構成を検証すべきですか？",
+      "choices": [
+        {
+          "label": "承認済みの Standard パブリック IP またはプレフィックスを持つ NAT Gateway をアプリケーションサブネットに関連付け、実際に観測される送信元アドレスを確認します。",
+          "verdict": "best",
+          "outcome": "ベンダーは、そのサブネットが実際に使用する送信元アドレスを許可リストに登録できます。",
+          "explain": "リソースの関連付けと、制御された送信テストによって、構成済みの送信元識別情報を検証できます。"
+        },
+        {
+          "label": "Route Server によって、サブネットの送信元アドレスを安定させる。",
+          "verdict": "avoid",
+          "outcome": "ルート交換だけでは、送信元アドレスの要件を満たせません。",
+          "explain": "Route Server はルートを交換します。NAT による送信元アドレス変換は行いません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - Route Server をパケット転送アプライアンスとして扱うこと。トラフィックの転送と独自ポリシーの適用は、引き続き NVA が担います。
 - 専用サブネットの要件を確認せずに Route Server をデプロイすること。ハブが混み合う前に、適切なアドレス範囲を確保してください。
 - UDR で明確に管理できる小規模で静的なルートセットに Route Server を選ぶこと。ルートの変動と運用上の責任に合ったサービスを選んでください。
 - NAT Gateway がインバウンド接続を提供すると期待すること。NAT Gateway はアウトバウンドフローと送信元変換に使います。
 - NAT Gateway がファイアウォールの代わりになったり、検査経由の通信を強制したりすると想定すること。選択されるルートとポリシーの経路を個別に確認してください。
 - NAT Gateway が複数のアドレスを使用できるのに、パートナーの許可リストを 1 つのアドレスだけで更新すること。関連付けられたすべてのパブリックアドレスについて調整してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - NVA と Azure の BGP ルート交換を Route Server のユースケースとして特定する。
 - 動的なルート交換と、パケット検査および転送を区別する。
 - サブネットにマネージドなアウトバウンド接続と既知のパブリック送信元アドレスが必要な場合、NAT Gateway を選択する。
 - 要求されていないインバウンドアクセスやファイアウォールによるフィルタリングに NAT Gateway を選ばない。
 - ルート学習、有効なルート、サブネットとの関連付け、戻り経路を個別に確認する。
+:::
 
 ## まとめ
 

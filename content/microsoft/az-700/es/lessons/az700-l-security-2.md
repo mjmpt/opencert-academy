@@ -1,16 +1,42 @@
 ---
 id: az700-l-security-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
 lang: es
 title: Desplegar y administrar Azure Firewall y los hubs seguros
-summary: Selecciona tipos de reglas de Azure Firewall, topologías de implementación
-  y ámbitos de políticas; luego valida el enrutamiento y la administración mediante
-  Firewall Manager.
+summary: Selecciona tipos de reglas de Azure Firewall, topologías de implementación y ámbitos de políticas; luego valida el enrutamiento y la
+  administración mediante Firewall Manager.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+  - It's a fully stateful firewall as a service
+  - 'Azure Firewall is available in three SKUs: Basic, Standard, and Premium'
+- url: https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal
+  title: Deploy and configure Azure Firewall using the Azure portal (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - create a simplified single virtual network with two subnets
+  - Configure an application rule to allow access to www.google.com
+  - The www.google.com request should succeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una aseguradora regional está migrando una aplicación de reclamaciones a Azure. El área de seguridad exige inspección del tráfico saliente, publicación controlada del tráfico entrante y un modelo de políticas que se pueda revisar de forma centralizada. El equipo de redes tiene una VNet de hub y varios spokes de cargas de trabajo, pero las reglas están repartidas entre distintos dispositivos y es difícil auditar las solicitudes de cambio. Esta lección selecciona un diseño compatible con Azure Firewall y aplica la política en el ámbito adecuado.
+:::
 
 ## Lo que debes saber
 
@@ -75,22 +101,31 @@ Sigue estos pasos de validación en orden:
 
 El flujo de trabajo de un hub seguro de Virtual WAN es distinto. Crea o selecciona el hub virtual, habilita la capacidad de hub seguro mediante Firewall Manager, elige la configuración de implementación del firewall, asocia una política y, a continuación, configura la intención de enrutamiento o el enrutamiento del hub para que las clases de tráfico deseadas pasen por la inspección. Confirma qué tráfico se enruta a través del hub seguro y cuál permanece en la red local. Así se evita asumir incorrectamente que asociar una política cambia todas las rutas.
 
-## Errores comunes
+### Revisión guiada de evidencia del firewall
 
+Una ruta al firewall es solo una parte de la comprobación. Revisen la ruta efectiva desde la NIC de la carga de trabajo para el destino exacto y confirmen que el siguiente salto apunte al firewall previsto. Después, verifiquen que el firewall esté asociado a la directiva esperada y que el grupo de recopilación de reglas y las prioridades estén activos. Una regla puede ser correcta en un borrador de directiva, pero no tener efecto si esa directiva no está asociada al firewall que recibe el tráfico. Confirmen la dirección de origen y el FQDN de destino de la solicitud de la aplicación, incluidos los redireccionamientos o nombres de host secundarios documentados.
+
+Usen una ventana de prueba breve y controlada, y comparen la hora de la solicitud de la carga de trabajo con los diagnósticos del firewall. Si aparece una denegación, registren la regla y el flujo exacto antes de solicitar un cambio acotado. Si no aparece ningún evento, comprueben que los diagnósticos incluyan las categorías pertinentes y que la ruta haya atravesado el firewall. Tras cualquier cambio aprobado, vuelvan a probar el mismo nombre de host y revisen tanto el evento de red como la respuesta de la aplicación. Un evento de permiso del firewall no demuestra que DNS, TLS o el servicio del proveedor hayan funcionado.
+:::predict La subred de claims tiene una ruta al firewall del concentrador, pero su solicitud HTTPS a una API de proveedor agota el tiempo de espera y no aparece ningún evento de denegación en el registro del firewall. ¿Qué debería comprobar el responsable del cambio antes de ampliar la regla?
+Confirmen la ruta efectiva del origen, la asociación de la directiva del firewall, la configuración de diagnóstico y el nombre de host y protocolo exactos del destino de la regla de aplicación. La ausencia de un registro de denegación puede indicar que el tráfico evitó el firewall o que los diagnósticos no cubren el intervalo de prueba. Comparen una solicitud con hora registrada con los registros del firewall y de la aplicación antes de cambiar la directiva. No sustituyan un requisito de destino con nombre por un permiso TCP saliente amplio.
+:::
+
+:::warning Errores comunes
 - **Tratar la implementación de un firewall como si insertara automáticamente el tráfico en la ruta.** Comprueba las rutas efectivas y la configuración de enrutamiento del hub para cada flujo previsto.
 - **Usar una regla de red para todos los destinos web.** Si la política se refiere a servicios web especificados y el protocolo es compatible, prefiere una regla de aplicación.
 - **Colocar recursos de cargas de trabajo en la subred del firewall.** Mantén dedicada la subred requerida para el firewall y valida el tamaño de las direcciones según las directrices de implementación actuales.
 - **Editar una política secundaria sin comprobar la herencia.** Inspecciona la cadena de políticas principales y secundarias y la prioridad efectiva antes de cambiar una regla.
 - **Confundir Manager con el plano de datos.** Firewall Manager organiza y administra las implementaciones; Azure Firewall evalúa el tráfico.
 - **Suponer que una conexión correcta demuestra que hay inspección.** Verifica las rutas y los registros. Una carga de trabajo podría llegar a un destino mediante una ruta que evite el firewall.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocia un requisito de tráfico con una regla de red, de aplicación o NAT.
 - Selecciona una SKU de firewall compatible según las capacidades documentadas y las necesidades de implementación.
 - Distingue las responsabilidades de Firewall Policy y Firewall Manager.
 - Describe una ruta de hub y spoke que envíe el tráfico a través de Azure Firewall.
 - Reconoce que los hubs seguros de Virtual WAN requieren la configuración adecuada de implementación y enrutamiento.
+:::
 
 ## Resumen
 

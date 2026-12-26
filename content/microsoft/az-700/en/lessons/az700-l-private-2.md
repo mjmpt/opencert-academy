@@ -32,9 +32,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional analytics team runs batch workers in a subnet and writes reports to Azure Storage. The workers also need to read a shared configuration account. A security review finds that the subnet can reach other Storage accounts in the same region, which creates an avoidable data exfiltration path. The network change must restrict the subnet to the approved accounts without changing the applications to private endpoint addresses.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,72 @@ The verification should observe both the expected allow path and the denied path
 
 This sequence keeps the controls explicit. A working connection to one approved account does not prove that the unapproved destination is blocked. A blocked request alone does not prove that the expected account is correctly authorized.
 
-## Common pitfalls
+:::predict A storage subnet uses a service endpoint and its NSG allows the workload, but a test can reach storage accounts beyond the two approved for this application. What additional control should the owner verify?
+Check the Azure Storage service endpoint policy applied to the subnet and confirm it names only the approved resources. A service endpoint identifies the subnet to the service; it does not by itself limit that subnet to two accounts. Test access to an approved account and a non-approved account, and record both outcomes. Keep DNS, route, NSG, and service policy evidence distinct so a successful path is not mistaken for resource authorization.
+:::
 
+```oca-lab
+{
+  "id": "az700-storage-endpoint-policy-scope",
+  "type": "branch",
+  "title": "Constrain service endpoint access to approved storage",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "The application subnet has the Azure Storage service endpoint enabled, but a test can reach storage accounts beyond the two approved for this workload. What should the owner change?",
+      "choices": [
+        {
+          "label": "Add broader NSG allows for the approved accounts and assume they limit the storage service destination.",
+          "verdict": "avoid",
+          "outcome": "The NSG change does not express the required Azure Storage resource allowlist.",
+          "explain": "NSGs filter network flows. Use the supported service endpoint policy for resource scope and keep the NSG as a separate flow control."
+        },
+        {
+          "label": "Apply a service endpoint policy to the subnet that permits only the approved storage resources, then test allowed and denied destinations.",
+          "verdict": "best",
+          "outcome": "The service can identify the subnet and the policy narrows its permitted storage resource scope.",
+          "explain": "A service endpoint alone does not restrict the subnet to selected accounts. The endpoint policy supplies that additional resource boundary; verify both positive and negative access.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "After policy association, the approved batch still fails while the unrelated account is denied. What should be verified before changing the allowlist?",
+      "choices": [
+        {
+          "label": "Add all storage accounts temporarily so the batch can complete, then review the policy later.",
+          "verdict": "avoid",
+          "outcome": "The temporary change removes the boundary under investigation and may be left in place.",
+          "explain": "Do not widen access to hide a configuration mismatch. Keep the approved set intact while checking the source subnet and policy association."
+        },
+        {
+          "label": "Confirm the workload uses the subnet where the endpoint and policy are configured, and verify the approved resource identifiers.",
+          "verdict": "best",
+          "outcome": "The owner can find a placement or identifier mismatch without expanding access to other accounts.",
+          "explain": "The policy applies in its configured subnet and resource scope. Check the actual source path and approved identifiers before editing the allowlist."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Treating a service endpoint as a private endpoint.** The application still connects to the service hostname and public endpoint. Choose Private Link when private endpoint addressing is a requirement.
 - **Assuming the endpoint alone locks down the account.** Configure the destination service firewall. The endpoint supplies subnet identity for that control.
 - **Using a regional service tag as an account allowlist.** A region tag can represent many service addresses. Use the supported endpoint policy resource definitions for a Storage resource allowlist.
 - **Attaching a policy to the wrong subnet.** The policy filters traffic from its associated subnet. Verify the exact virtual network and subnet after deployment.
 - **Assuming network permission grants data access.** Network controls and Storage authorization are separate. Check both layers.
 - **Applying the Storage policy feature to another service by analogy.** Verify that the service is supported by endpoint policies before designing around the feature.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize that a service endpoint associates a subnet identity with supported Azure service traffic.
 - Distinguish the endpoint from a private endpoint by the addressing and connection model.
 - Select a service endpoint policy when outbound access to Azure Storage must be limited to named resources.
 - Identify the subnet association and the destination firewall as distinct configuration points.
 - Keep network filtering separate from identity-based data authorization.
+:::
 
 ## Summary
 

@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: it
 title: Pianificare gli spazi di indirizzi di rete e i layout delle subnet di Azure
-summary: Scegliere intervalli di indirizzi non sovrapposti, dimensionare le subnet
-  tenendo conto delle riserve di Azure e delle esigenze dei servizi e pianificare
-  le risorse IP pubbliche in base alla connettività e alla resilienza.
+summary: Scegliere intervalli di indirizzi non sovrapposti, dimensionare le subnet tenendo conto delle riserve di Azure e delle esigenze dei servizi
+  e pianificare le risorse IP pubbliche in base alla connettività e alla resilienza.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses
+  title: Public IP addresses (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Public IP addresses allow Internet resources to communicate inbound to Azure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un'azienda regionale di distribuzione sta trasferendo in Azure la propria applicazione per i magazzini. L'intervallo proposto, 10.40.0.0/16, si sovrappone alla rete di un partner che si collegherà tramite VPN, e la bozza del piano delle subnet non lascia spazio per distribuire endpoint privati. Ti viene chiesto di rivedere il piano degli indirizzi prima della distribuzione della landing zone.
+:::
 
 ## Cosa devi sapere
 
@@ -82,22 +104,73 @@ Prima della distribuzione, il revisore verifica gli intervalli rispetto a IPAM e
 
 Se un'applicazione esposta a Internet richiede un frontend stabile, il team crea un IP pubblico statico Standard e lo associa al servizio di ingresso scelto. Un indirizzo stabile semplifica il DNS e le allowlist dei partner, ma la risorsa IP pubblica deve essere supportata da quel servizio e da quell'area. La revisione della distribuzione verifica anche se è disponibile un frontend con ridondanza della zona e se il backend dispone di un failover indipendente basato sull'integrità.
 
-## Errori comuni
+:::predict L'intervallo VNet proposto `10.40.0.0/16` si sovrappone a un intervallo partner che deve connettersi tramite VPN, mentre IPAM conferma che `172.22.0.0/16` non è utilizzato. Quale decisione sugli indirizzi dovrebbe richiedere il revisore prima del deployment?
 
+Rifiutare l'intervallo sovrapposto e usare il piano approvato non sovrapposto `172.22.0.0/16`. Assegnare prefissi distinti a hub e spoke, mantenere una subnet separata per i Private Endpoint e registrare un blocco riservato per un'integrazione futura. Ricontrollare in IPAM tutti gli intervalli correnti e pianificati di partner, filiali, container e VNet prima dell'approvazione.
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "Risolvere il conflitto del piano di indirizzamento",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "La bozza `10.40.0.0/16` si sovrappone a un intervallo partner necessario per la connettività VPN. Che cosa dovrebbe fare il revisore?",
+      "choices": [
+        {
+          "label": "Mantenere `10.40.0.0/16` perché il partner usa un altro gruppo di risorse.",
+          "verdict": "avoid",
+          "outcome": "La collisione degli indirizzi rimane e può rendere ambigua la selezione delle route.",
+          "explain": "I confini dei gruppi di risorse non modificano il routing degli indirizzi né eliminano la sovrapposizione."
+        },
+        {
+          "label": "Rifiutare la sovrapposizione e approvare un intervallo non sovrapposto solo dopo che IPAM lo ha verificato per tutte le connessioni pianificate.",
+          "verdict": "best",
+          "outcome": "Il piano VNet può connettersi senza route partner ambigue.",
+          "explain": "Il candidato sovrapposto entra in conflitto con un peer VPN identificato; IPAM e l'inventario completo delle connessioni stabiliscono se è disponibile un'alternativa.",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "IPAM conferma che `172.22.0.0/16` non è utilizzato. Che cosa deve registrare il piano finale?",
+      "choices": [
+        {
+          "label": "Assegnare l'intero intervallo a una sola subnet applicativa e rivedere i confini dei servizi dopo il deployment.",
+          "verdict": "avoid",
+          "outcome": "I requisiti per servizi dedicati e crescita futura rimarrebbero senza un confine verificato.",
+          "explain": "Le dimensioni e le finalità delle subnet vanno pianificate prima del deployment, inclusi i requisiti delle policy Private Endpoint e la scala prevista."
+        },
+        {
+          "label": "Assegnare prefissi hub e spoke verificati, riservare una subnet separata ai Private Endpoint e documentare lo spazio per le future integrazioni.",
+          "verdict": "best",
+          "outcome": "Il piano approvato lascia spazio esplicito ai servizi di rete correnti e pianificati.",
+          "explain": "L'esempio della lezione usa intervalli distinti `/20` per hub e spoke e riserva un `/24` per l'integrazione, invece di creare una subnet senza proprietario."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errori comuni
 - Considerare assegnabile ogni indirizzo della subnet. Sottrai dal totale di ogni subnet i cinque indirizzi IPv4 riservati da Azure.
 - Pianificare solo il lato Azure di una VPN. Fai l'inventario degli intervalli di partner, filiali, container e VNet future prima di scegliere i prefissi.
 - Sovrapporre i prefissi delle subnet perché si trovano in gruppi di risorse diversi. I confini dei gruppi di risorse non modificano l'instradamento IP.
 - Usare un IP pubblico quando un endpoint privato o un ingresso gestito risponde meglio al requisito. La raggiungibilità pubblica amplia la superficie di attacco e può complicare i controlli.
 - Scegliere un indirizzo dinamico per un endpoint incluso nell'allowlist di un partner. Usa un'allocazione stabile quando il consumer dipende dal mantenimento dell'indirizzo.
 - Presumere che un IP pubblico con ridondanza della zona garantisca da solo la disponibilità dell'applicazione. Verifica anche il progetto di failover di frontend e backend.
+:::
 
-## Focus sull'esame
-
+:::exam-lens Focus sull'esame
 - Calcolare la capacità IPv4 assegnabile dopo la riserva dei cinque indirizzi di Azure.
 - Identificare le sovrapposizioni di indirizzi tra VNet e reti connesse come un impedimento alla progettazione.
 - Scegliere prefissi di indirizzi che lascino spazio alle subnet e alla crescita pianificata dei servizi.
 - Distinguere gli spazi di indirizzi delle VNet dai prefissi più piccoli assegnati alle subnet.
 - Scegliere il comportamento statico o dinamico e zonale o con ridondanza della zona degli IP pubblici in base alle dipendenze dichiarate e alle esigenze di resilienza.
+:::
 
 ## Riepilogo
 

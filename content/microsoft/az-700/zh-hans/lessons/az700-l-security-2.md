@@ -1,14 +1,41 @@
 ---
 id: az700-l-security-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
 lang: zh-hans
 title: 部署和管理 Azure Firewall 与安全中心辐射型网络
 summary: 选择 Azure Firewall 规则类型、部署形态和策略范围，然后通过 Firewall Manager 验证路由和管理。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+  - It's a fully stateful firewall as a service
+  - 'Azure Firewall is available in three SKUs: Basic, Standard, and Premium'
+- url: https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal
+  title: Deploy and configure Azure Firewall using the Azure portal (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - create a simplified single virtual network with two subnets
+  - Configure an application rule to allow access to www.google.com
+  - The www.google.com request should succeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区性保险公司正在将理赔应用迁移到 Azure。安全团队要求检查出站流量、受控发布入站服务，并采用一种可供集中审查的策略模型。网络团队拥有一个中心辐射型 VNet 和多个工作负载辐射 VNet，但规则目前分散在不同设备中，变更工单也难以审计。本课将选择受支持的 Azure Firewall 设计，并在适当的范围内应用策略。
+:::
 
 ## 需要了解的内容
 
@@ -73,22 +100,31 @@ az network firewall policy rule-collection-group create \
 
 对于安全 Virtual WAN 中心，工作流有所不同。创建或选择虚拟中心，通过 Firewall Manager 启用安全中心功能，选择防火墙部署设置，关联策略，然后配置路由意图或中心路由，让所需流量类别经过检查。确认哪些流量会通过安全中心路由，哪些流量仍留在本地。这样可以避免误以为仅关联策略就会改变所有路由。
 
-## 常见问题
+### 防火墙证据审查示例
 
+路由到防火墙只是证据的一部分。针对准确目标地址检查工作负载 NIC 的有效路由，并确认下一跃点指向预期防火墙。然后核实防火墙关联了预期策略，且规则集合组和优先级均已生效。草稿策略中的规则即使正确，如果未关联到接收流量的防火墙，也不会产生效果。根据应用请求确认源地址和目标 FQDN，并纳入有文档记录的重定向或备用主机名。
+
+安排简短且受控的测试时段，将工作负载请求时间与防火墙诊断日志对照。如果出现拒绝事件，记录规则和准确流量，再申请范围有限的变更。如果没有事件，检查诊断设置是否涵盖相关类别，以及路由是否确实经过防火墙。任何获准变更后，都要用相同主机名重新测试，并检查网络事件和应用响应。防火墙允许事件并不能证明 DNS、TLS 或供应商服务成功。
+:::predict Claims 子网有一条指向中心防火墙的路由，但它向供应商 API 发出的 HTTPS 请求超时，防火墙日志中也没有拒绝事件。变更负责人在放宽规则前应检查什么？
+确认源端的有效路由、防火墙策略关联、诊断设置，以及应用规则中准确的目标主机名和协议。没有拒绝记录，可能表示流量绕过了防火墙，也可能是诊断设置没有涵盖测试时段。修改策略前，将定时请求与防火墙和应用日志进行对照。不要用宽泛的出站 TCP 访问替代对指定目标的要求。
+:::
+
+:::warning 常见问题
 - **把防火墙部署当作自动插入流量。** 检查每个预期流量的生效路由和中心路由配置。
 - **对所有 Web 目标都使用网络规则。** 当策略针对指定 Web 服务且协议受支持时，优先使用应用程序规则。
 - **将工作负载资源放在防火墙子网中。** 保持所需防火墙子网专用，并依据当前部署指南验证地址大小。
 - **编辑子策略前未检查继承关系。** 修改规则前，请检查父子策略链和生效优先级。
 - **混淆 Manager 与数据平面。** Firewall Manager 用于组织和管理部署；Azure Firewall 负责评估流量。
 - **认为成功连接就证明流量经过检查。** 验证路由和日志。工作负载可能通过绕行路径访问目标。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将流量需求对应到网络规则、应用程序规则或 NAT 规则。
 - 根据有文档依据的功能和部署需求选择受支持的防火墙 SKU。
 - 区分防火墙策略与 Firewall Manager 的职责。
 - 描述将流量导向 Azure Firewall 的中心辐射型路由路径。
 - 了解安全 Virtual WAN 中心需要适当的部署和路由配置。
+:::
 
 ## 总结
 

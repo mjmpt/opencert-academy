@@ -1,14 +1,48 @@
 ---
 id: az700-l-connectivity-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: zh-hant
 title: 排查站點對站點 VPN 路由與原則
 summary: 隔離站點對站點通道交涉、IPsec 原則、路由、回程路徑與 Azure Extended Network 設計問題。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an IPsec/Internet Key Exchange (IKE) policy
+  - Diagnose and resolve virtual network gateway connectivity issues
+  - Implement Azure Extended Network Design, implement, and manage
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: VPN Gateway configuration settings (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - The gateway VMs contain routing tables and run specific gateway services
+  - Route-based VPN gateways are built on a different platform
+  - The gateway type determines how the virtual network gateway is used
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Extend your on-premises subnets into Azure using extended network for Azure (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - stretch an on-premises subnet into Azure
+  - keep their original on-premises private IP addresses
+  - a bidirectional VXLAN tunnel between two Windows Server 2019 VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某製造商的 Azure VPN 通道穩定，但使用者回報有一個子網無法連線到資料中心的新應用程式。封包擷取顯示流量進入通道，卻沒有回應。網路團隊也計畫更換防火牆，並且必須在變更期間維持服務。你負責依層隔離故障、確認 IPsec 原則，並讓容錯移轉計畫可衡量。
+:::
 
 ## 必須了解的內容
 
@@ -49,14 +83,14 @@ Azure Extended Network 是學習指南中的一項目標子技能，但它是具
 在維護時段，可以用結構化文字記錄實際測試：
 
 ```text
-Test: warehouse-to-inventory
-Source: 10.51.12.25
-Destination: 10.20.44.18:443
-Azure effective route: Virtual network gateway
-Customer route to 10.51.0.0/16: VPN interface
-IKE/IPsec state: established
-Application result: TCP handshake succeeds
-Return path: symmetric through VPN
+測試：倉庫到庫存系統
+來源：10.51.12.25
+目的地：10.20.44.18:443
+Azure 有效路由：虛擬網路閘道
+客戶端前往 10.51.0.0/16 的路由：VPN 介面
+IKE/IPsec 狀態：已建立
+應用程式結果：TCP 交握成功
+回程路徑：經由 VPN 對稱返回
 ```
 
 這份記錄可將「VPN 已連線」轉化為可測試的描述。如果服務之後失敗，請將有效路由、對等狀態與封包計數器和此基準資料比對。避免在工單中包含機密或完整封包內容。封包擷取應限制於必要中繼資料，並依照組織的資料處理規則加以保護。
@@ -73,22 +107,71 @@ Return path: symmetric through VPN
 | 單一應用程式連接埠失敗 | NSG、防火牆與主機規則 | 安全性原則或服務接聽程式 |
 | 容錯移轉期間流量失敗 | 兩個通道狀態與路由收斂 | 備援設定或遠端邊緣 |
 
-## 常見陷阱
+:::predict 通道已連線且流量進入通道，但新的資料中心子網路沒有回應；此外已排定更換防火牆。工程師應檢查並證明哪些事項？
+檢查新子網路公告及學習到的前綴、有效路由與回程路徑，再確認 IKE/IPsec 設定和防火牆原則一致。記錄基準連線能力，並在更換期間測試兩條通道路徑，以實測容錯移轉，而非預設它會成功。
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-1b-route-failover",
+  "type": "branch",
+  "title": "追查缺少的資料中心子網路，並演練防火牆維護",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "VPN 已建立且封包進入其中，但新的資料中心子網路沒有回應。工程師首先應驗證什麼？",
+      "choices": [
+        {
+          "label": "比較 Azure 學習到的路由中是否包含新前綴，以及資料中心公告的回程路由，然後檢查有效路由。",
+          "verdict": "best",
+          "outcome": "這項調查會確認這個特定子網路的雙向路由是否有效。",
+          "explain": "通道已連線只證明控制平面連線，無法證明每個新前綴都已公告或具備回程路由。應檢查兩端的路由證據。",
+          "next": "maintenance"
+        },
+        {
+          "label": "由於通道已建立，立即重建 VPN 閘道。",
+          "verdict": "avoid",
+          "outcome": "大範圍變更閘道可能中斷正常運作的通道，卻仍未找出缺少子網路的路徑。",
+          "explain": "症狀只影響一個前綴，通道仍維持連線。更換閘道前，先追查路由公告與有效路由。"
+        }
+      ]
+    },
+    "maintenance": {
+      "prompt": "修正後路由已可運作，而且一台邊界防火牆即將更換。變更紀錄應要求什麼？",
+      "choices": [
+        {
+          "label": "因為設定中看得到替代通道，就假設它正常，然後關閉變更。",
+          "verdict": "avoid",
+          "outcome": "計畫沒有實際證據證明主要邊界停用時，流量能成功轉移。",
+          "explain": "設定中存在某項路徑，不能證明路由已收斂或應用程式可連線。應在計畫的維護期間量測該路徑。"
+        },
+        {
+          "label": "記錄基準連線能力，並在核准的維護時段測試替代通道、回程路由及應用程式路徑。",
+          "verdict": "best",
+          "outcome": "團隊已驗證實際容錯移轉行為；若替代路徑不完整，也能還原服務。",
+          "explain": "設定了第二條路徑，不等於容錯移轉已可運作。在受控變更期間，透過仍可用的邊界測試雙向路由和應用程式。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常見陷阱
 - **把已連線狀態當成應用程式可連線的證明。** 請驗證實際來源、目的地、連接埠與反向路徑。
 - **尚未檢查路由就變更加密設定。** 先確認 IKE 是否已建立，以及是否選取正確路由。
 - **只更新 Azure 端。** 對等端點、原則參數與路由必須符合兩端管理員的變更計畫。
 - **忽略回程路由。** 即使要求已到達遠端網路，具狀態防火牆仍可能丟棄非對稱流量。
 - **假設 Azure Extended Network 是通用的位址重疊解決方法。** 請依據目前的 Learn 文件，確認確切的支援情境與設計邊界。
 - **未測試待命路徑。** 備援拓撲圖不能證明容錯移轉、路由收斂與應用程式復原都能正常運作。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 依序檢查通道交涉、路由選擇、安全性篩選與應用程式回應。
 - 判斷何時可能是 IPsec/IKE 原則不相符，以及何時路由證據指向其他問題。
 - 區分過時前綴、選取器問題與回程路徑失敗。
 - 將 Azure Extended Network 視為範圍明確的子技能，並須另行查閱目前文件。
 - 選擇能區分控制平面連線狀態與實際資料平面健康狀況的診斷方法。
+:::
 
 ## 摘要
 

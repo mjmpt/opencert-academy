@@ -1,14 +1,46 @@
 ---
 id: az700-l-connectivity-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: ko
 title: Azure VPN Gateway 지점 및 사이트 간 인증과 클라이언트 구성
 summary: 지점 및 사이트 간 ID 방식과 클라이언트 프로필을 구성하고, 인증, 라우팅, DNS 및 플랫폼별 오류를 진단합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Configure RADIUS authentication Configure authentication by using Microsoft Entra ID
+  - Implement a VPN client configuration file
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - Install the client certificate on each connecting client computer
+  - A P2S connection is established by starting it from the client computer
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway
+  title: Configure Microsoft Entra authentication for P2S VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - using the new Microsoft-registered Azure VPN Client App ID
+  - Configure P2S VPN gateway for Microsoft Entra ID authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 의료 분석팀이 소규모 Windows 파일럿에서 Windows 및 macOS 장치로 원격 액세스를 확대하고 있습니다. 보안 아키텍처는 Microsoft Entra 로그인을 요구하며, 기존 계약업체 그룹은 여전히 RADIUS 서비스를 통해 인증합니다. 현재 게이트웨이 프로필은 새 클라이언트 주소 풀과 DNS 설정이 승인되기 전에 생성되었습니다. 액세스 제어를 약화하지 않으면서 인증 경로를 구성하고, 올바른 클라이언트 패키지를 배포하고, 사용자의 문제 신고를 해결해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -55,14 +87,14 @@ RADIUS 가용성을 고려해 설계하세요. 해당되는 경우 지원되는 
 파일럿 실행에서는 최소한의 진단 기록을 수집합니다.
 
 ```text
-User cohort: employee
-Client: Azure VPN Client, managed Windows device
-Profile version: p2s-2026-12-12.2
-Authentication: Microsoft Entra ID
-Assigned client address: 172.30.240.18
-Tunnel: connected
-Private DNS lookup: success
-Application TCP test: success
+사용자 집단: 직원
+클라이언트: Azure VPN Client, 관리형 Windows 장치
+프로필 버전: p2s-2026-12-12.2
+인증: Microsoft Entra ID
+할당된 클라이언트 주소: 172.30.240.18
+터널: 연결됨
+프라이빗 DNS 조회: 성공
+애플리케이션 TCP 테스트: 성공
 ```
 
 계약업체 테스트에서는 운영 엔지니어가 게이트웨이에서 RADIUS 서버까지 연결할 수 있는지, 서버가 요청을 기록하는지 확인합니다. 테스트 계정은 계약업체 그룹에만 권한이 부여되어 있습니다. 팀은 통제된 유지 관리 작업 중 테스트 공유 암호를 교체하고, 변경 작업을 종료하기 전에 양쪽 엔드포인트가 새 값을 사용하는지 확인합니다.
@@ -79,22 +111,71 @@ Application TCP test: success
 | RADIUS | 중앙 RADIUS 서비스의 인증 결정 | 게이트웨이 연결 가능성 및 RADIUS 서비스 상태 | 게이트웨이 이벤트 및 일치하는 RADIUS 로그 항목 |
 | 인증서 | 구성된 신뢰할 수 있는 루트까지 연결되는 클라이언트 인증서 | 발급, 개인 키 보호, 갱신 및 폐기 | 인증서 체인, 유효성 및 클라이언트 저장소 |
 
-## 일반적인 실수
+:::predict Windows와 macOS 사용자는 Entra 인증이 필요하고 계약자는 RADIUS를 사용한다. 생성된 클라이언트 프로필은 승인된 풀 및 DNS 변경보다 오래되었다. 먼저 무엇을 수정해야 하는가?
+게이트웨이 인증 사전 요구 사항과 클라이언트 플랫폼 지원을 확인하고 승인된 풀 및 DNS 설정으로 프로필을 다시 생성한 후 사용자 그룹별로 올바른 패키지를 배포한다. 계약자의 RADIUS 경로는 별도로 테스트하고 기존 액세스 범위를 유지한다.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-2b-client-auth-profile",
+  "type": "branch",
+  "title": "각 사용자 그룹에 올바른 P2S 프로필 게시",
+  "start": "profile",
+  "nodes": {
+    "profile": {
+      "prompt": "Windows와 macOS 파일럿에는 Entra 인증이 필요하지만 현재 패키지는 승인된 주소 풀 및 DNS 변경보다 오래되었다. 먼저 무엇을 해야 하는가?",
+      "choices": [
+        {
+          "label": "각 노트북에서 이전 패키지를 편집하고 게이트웨이 프로필은 그대로 둔다.",
+          "verdict": "avoid",
+          "outcome": "클라이언트 설정이 게이트웨이 및 서로 간에 달라질 수 있다.",
+          "explain": "프로필은 승인된 게이트웨이 설정과 일치해야 한다. 생성 패키지를 사용하면 파일럿의 경로와 DNS가 일관된다."
+        },
+        {
+          "label": "게이트웨이와 클라이언트 사전 요구 사항을 확인하고 승인된 풀과 DNS 값으로 새 Entra 프로필을 생성하여 테스트한다.",
+          "verdict": "best",
+          "outcome": "패키지가 현재 승인된 구성 및 테스트한 클라이언트 플랫폼과 일치한다.",
+          "explain": "오래된 클라이언트 패키지에 이전 풀 또는 DNS 설정이 있을 수 있다. 배포 전에 플랫폼 지원을 확인하고 새 프로필을 게시한다.",
+          "next": "contractor"
+        }
+      ]
+    },
+    "contractor": {
+      "prompt": "계약자는 여전히 RADIUS를 사용한다. Entra 롤아웃 중 액세스 경로를 어떻게 처리해야 하는가?",
+      "choices": [
+        {
+          "label": "의도한 사용자 및 네트워크 범위에 맞게 RADIUS를 별도로 문서화하고 테스트한 인증 경로로 유지한다.",
+          "verdict": "best",
+          "outcome": "인력 마이그레이션을 진행하면서 계약자 액세스를 조용히 확대하거나 중단하지 않을 수 있다.",
+          "explain": "시나리오에는 두 인증 그룹이 필요하다. 하나의 프로필이 모두에 맞는다고 가정하지 말고 각 경로를 검증하고 액세스 범위를 명시한다."
+        },
+        {
+          "label": "신원 준비 상태나 클라이언트 호환성을 확인하지 않고 계약자를 Entra 프로필로 전환한다.",
+          "verdict": "avoid",
+          "outcome": "계약자가 액세스를 잃거나 충족할 수 없는 인증 요구 사항이 있는 프로필을 받을 수 있다.",
+          "explain": "프로필 변경 전에 그룹별 인증 방법, 사용자 준비 상태, 클라이언트 지원을 검증해야 한다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 일반적인 실수
 - **잘못된 인증 모드용 프로필 사용.** 구성된 터널 및 ID 방식에 연결된 패키지를 생성하고 배포하세요.
 - **ID 로그인이 광범위한 네트워크 액세스를 허용한다고 가정.** 인증 후 네트워크 및 애플리케이션 권한 부여를 적용하세요.
 - **RADIUS 연결 가능성을 무시.** 게이트웨이에서 서버에 연결할 수 없다면 올바른 사용자 정책도 도움이 되지 않습니다.
 - **인증서 개인 키 공유.** 장치에 적합한 자격 증명을 발급하고 수명 주기를 보호하세요.
 - **한 운영 체제에서만 테스트.** 지원되는 각 플랫폼에서 실제 클라이언트 버전, 프로필 가져오기 및 인증서 저장소를 검증하세요.
 - **연결 상태를 DNS 또는 애플리케이션 성공으로 혼동.** 확인자, 사설 이름, 경로 및 애플리케이션 포트를 별도의 단계로 테스트하세요.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 호환되는 터널 및 클라이언트 요구 사항에 맞는 경우에만 Entra ID, RADIUS 또는 인증서 인증을 구성합니다.
 - 테넌트 설정, 사용자 할당, RADIUS 연결 가능성 및 신뢰할 수 있는 인증서 루트의 역할을 파악합니다.
 - 올바른 클라이언트 구성 패키지를 선택하고 배포합니다.
 - 로그인, 터널 형성, 경로, DNS 및 애플리케이션 액세스를 각각 구분된 단계로 문제 해결합니다.
 - 클라이언트 OS 및 클라이언트 소프트웨어 요구 사항이 설계에 영향을 준다는 점을 인식합니다.
+:::
 
 ## 요약
 

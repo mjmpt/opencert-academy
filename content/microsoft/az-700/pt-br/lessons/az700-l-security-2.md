@@ -1,15 +1,42 @@
 ---
 id: az700-l-security-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
 lang: pt-br
 title: Implantar e gerenciar o Azure Firewall e hubs seguros
-summary: Selecione tipos de regra, modelos de implantação e escopos de política do
-  Azure Firewall e valide o roteamento e o gerenciamento pelo Firewall Manager.
+summary: Selecione tipos de regra, modelos de implantação e escopos de política do Azure Firewall e valide o roteamento e o gerenciamento pelo
+  Firewall Manager.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+  - It's a fully stateful firewall as a service
+  - 'Azure Firewall is available in three SKUs: Basic, Standard, and Premium'
+- url: https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal
+  title: Deploy and configure Azure Firewall using the Azure portal (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - create a simplified single virtual network with two subnets
+  - Configure an application rule to allow access to www.google.com
+  - The www.google.com request should succeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma seguradora regional está migrando um aplicativo de sinistros para o Azure. A segurança exige inspeção de tráfego de saída, publicação controlada de tráfego de entrada e um modelo de política que possa ser revisado centralmente. A equipe de rede tem uma VNet de hub e várias spokes de cargas de trabalho, mas as regras estão distribuídas entre appliances separados e é difícil auditar os tíquetes de alteração. Esta lição seleciona um design compatível do Azure Firewall e aplica uma política no escopo adequado.
+:::
 
 ## O que você precisa saber
 
@@ -74,22 +101,31 @@ Siga estas etapas de validação em sequência:
 
 Para um hub seguro do Virtual WAN, o fluxo de trabalho é diferente. Crie ou selecione o hub virtual, habilite a funcionalidade de hub seguro pelo Firewall Manager, escolha as configurações de implantação do firewall, associe uma política e, em seguida, configure a intenção de roteamento ou o roteamento do hub para que as classes de tráfego desejadas passem pela inspeção. Confirme qual tráfego é roteado pelo hub seguro e qual permanece local. Isso evita a suposição equivocada de que a associação de uma política, por si só, altera todas as rotas.
 
-## Armadilhas comuns
+### Caso trabalhado: revisão de evidências do firewall
 
+Uma rota até o firewall é apenas parte da comprovação. Confira a rota efetiva da NIC da carga para o destino exato e confirme que o próximo salto aponta ao firewall pretendido. Verifique a associação da política esperada e se o grupo de coleções de regras e as prioridades estão ativos. Uma regra correta em uma política de rascunho não tem efeito se a política não estiver associada ao firewall que recebe o tráfego. Confirme endereço de origem e FQDN de destino da solicitação, incluindo redirecionamentos ou nomes secundários documentados.
+
+Use uma janela de teste curta e controlada e compare o horário da solicitação da carga com os diagnósticos do firewall. Se houver negação, registre a regra e o fluxo exato antes de pedir mudança restrita. Se não houver evento, verifique se os diagnósticos incluem as categorias relevantes e se a rota realmente atravessou o firewall. Após mudança aprovada, teste o mesmo nome novamente e examine o evento de rede e a resposta da aplicação. Um evento permitido no firewall não comprova sucesso de DNS, TLS ou serviço do fornecedor.
+:::predict A sub-rede de claims tem rota para o firewall do hub, mas sua solicitação HTTPS à API do fornecedor expira e não aparece evento de negação no log. O que verificar antes de ampliar a regra?
+Confirme a rota efetiva da origem, a associação da política do firewall, as configurações de diagnóstico e o host e protocolo exatos do destino da regra de aplicação. A ausência de negação pode indicar que o tráfego contornou o firewall ou que os diagnósticos não cobrem o intervalo do teste. Compare uma solicitação com horário aos logs do firewall e da aplicação antes de mudar a política. Não substitua um destino nomeado por acesso TCP de saída amplo.
+:::
+
+:::warning Armadilhas comuns
 - **Tratar a implantação de um firewall como inserção automática no tráfego.** Verifique as rotas efetivas e a configuração de roteamento do hub para cada fluxo pretendido.
 - **Usar uma regra de rede para todos os destinos Web.** Prefira uma regra de aplicativo quando a política tratar de serviços Web especificados e o protocolo tiver suporte.
 - **Colocar recursos de cargas de trabalho na sub-rede do firewall.** Mantenha dedicada a sub-rede exigida pelo firewall e valide o dimensionamento de endereços conforme as orientações atuais de implantação.
 - **Editar uma política filha sem verificar a herança.** Inspecione a cadeia de políticas pai e filha e a prioridade efetiva antes de alterar uma regra.
 - **Confundir o Manager com o plano de dados.** O Firewall Manager organiza e gerencia implantações; o Azure Firewall avalia o tráfego.
 - **Presumir que a conectividade bem-sucedida comprova a inspeção.** Verifique as rotas e os logs. Uma carga de trabalho pode alcançar um destino por um caminho que contorna o firewall.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associar um requisito de tráfego a uma regra de rede, de aplicativo ou NAT.
 - Selecionar um SKU compatível do firewall com base nos recursos documentados e nas necessidades de implantação.
 - Distinguir as responsabilidades da política do firewall das responsabilidades do Firewall Manager.
 - Descrever um caminho de rota de hub e spoke que encaminha o tráfego pelo Azure Firewall.
 - Reconhecer que hubs seguros do Virtual WAN exigem a configuração adequada de implantação e roteamento.
+:::
 
 ## Resumo
 

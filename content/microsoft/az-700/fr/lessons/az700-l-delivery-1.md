@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: fr
 title: Choisir et configurer Azure Load Balancer pour le trafic régional
-summary: Adapter la portée et la référence de Load Balancer à une charge de travail,
-  puis définir délibérément le frontend, le backend, la sonde, la répartition de charge
-  et le comportement sortant.
+summary: Adapter la portée et la référence de Load Balancer à une charge de travail, puis définir délibérément le frontend, le backend, la sonde,
+  la répartition de charge et le comportement sortant.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+  - flows are distributed according to configured
+  - backend pool instances can be Azure virtual machines
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview
+  title: Health probes in Azure Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - detects the health status of your application instances
+  - sends a request to the instances to check
+  - health probes support multiple protocols
+  - the interval value determines how frequently the health probe checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une plateforme régionale de billetterie exécute son API sur un Virtual Machine Scale Set. Un déploiement doit maintenir le service accessible pendant le remplacement des instances, et l’équipe des opérations a besoin d’une adresse sortante stable pour la liste d’autorisation d’un partenaire de paiement. L’ingénieur réseau doit choisir la portée appropriée pour l’équilibrage de charge et définir séparément l’état de santé, la répartition entrante et la traduction sortante.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -77,22 +105,26 @@ Pour le trafic sortant du partenaire, l’ingénieur indique si la même adresse
 
 Le déploiement se déroule par étapes. D’abord, déployez le point de terminaison d’intégrité et vérifiez sa réponse depuis un réseau autorisé. Ensuite, ajoutez un backend et vérifiez l’état de la sonde. Puis ajoutez la règle et testez l’écouteur public ainsi que le trafic sortant du partenaire. Enfin, augmentez la taille du pool et observez l’état de santé ainsi que la répartition des connexions. En cas de retour arrière, supprimez ou désactivez la nouvelle règle avant de modifier le frontend existant. Ne supprimez pas une adresse IP publique partagée qu’un autre service utilise encore.
 
-## Erreurs courantes
+:::predict L’API de gestion des tickets reçoit le trafic client sur TCP 443 en frontal, écoute sur TCP 8443 en backend et indique que tous les membres du pool sont défectueux depuis l’ajout d’une nouvelle sonde. Quels paramètres faut-il comparer pour isoler la cause probable avant de modifier la règle d’équilibrage ?
+Vérifiez d’abord le protocole et le port de la sonde, le chemin de disponibilité, la réponse attendue et les règles de sécurité réseau depuis le sous-réseau Load Balancer. La correspondance des ports frontal et backend peut être correcte alors qu’une sonde visant le mauvais port ou chemin marque toutes les instances indisponibles. Confirmez que l’application renvoie sa réponse saine documentée au chemin configuré et que le pool backend contient le groupe d’instances prévu. Examinez ensuite l’état de la sonde et son association à la règle. Ne déduisez pas l’état du backend de l’état d’alimentation des VM et ne modifiez pas le SNAT sortant pour corriger un résultat de santé entrant. Quand un membre est sain, testez séparément l’écoute client et la sortie partenaire, car la distribution entrante et la traduction de source sortante ont des configurations distinctes.
+:::
 
+:::warning Erreurs courantes
 - Choisir Load Balancer pour le routage par URL. Il traite les tuples de transport. Utilisez un service compatible avec HTTP lorsque le routage dépend de l’hôte ou du chemin.
 - Considérer une sonde comme une transaction utilisateur complète. Une sonde doit indiquer que le backend est prêt sans qu’une panne d’une dépendance externe exclue toutes les instances.
 - Supposer qu’une règle entrante donne aux instances un accès sortant. Configurez et vérifiez le SNAT séparément.
 - Utiliser l’affinité par IP source à la place d’un état de session partagé. NAT, les proxys ou les réseaux d’opérateurs peuvent concentrer de nombreux utilisateurs derrière une seule adresse.
 - Sélectionner un frontend interrégional sans Load Balancers régionaux et sans capacité régionale saine en backend.
 - Réutiliser un port frontend de production dans une règle NAT entrante. Vérifiez l’unicité du protocole et du port avant le déploiement.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Associer la répartition TCP ou UDP de couche 4 à la portée appropriée de Load Balancer.
 - Distinguer les frontends publics des frontends internes, ainsi que les conceptions régionales des conceptions interrégionales.
 - Identifier le rôle d’un pool backend, d’une règle, d’un frontend et d’une sonde d’intégrité.
 - Séparer les exigences d’équilibrage de charge, de NAT entrante et de SNAT sortant.
 - Reconnaître quand le routage compatible avec HTTP nécessite Application Gateway à la place.
+:::
 
 ## Résumé
 

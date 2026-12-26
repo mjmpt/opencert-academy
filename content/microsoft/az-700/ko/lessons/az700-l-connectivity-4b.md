@@ -1,14 +1,50 @@
 ---
 id: az700-l-connectivity-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: ko
 title: Virtual hub 라우팅 및 네트워크 가상 어플라이언스
 summary: Virtual WAN 라우트 테이블, 전파 및 타사 NVA 경로를 제어해 예측 가능한 클라우드 전송을 구현합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing
+  title: About virtual hub routing
+  checked: '2026-12-12'
+  expect:
+  - The routing capabilities in a virtual hub are provided by a router
+  - A virtual hub can contain multiple gateways
+  - A route includes its name, a label, a destination type
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub
+  title: About NVAs in a Virtual WAN hub
+  checked: '2026-12-12'
+  expect:
+  - Customers can deploy select Network Virtual Appliances
+  - Not all Network Virtual Appliances in Azure Marketplace
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub/route-table?view=azure-cli-latest
+  title: Azure CLI virtual hub route table reference
+  checked: '2026-12-12'
+  expect:
+  - List all route tables in the virtual hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 소프트웨어 회사가 개발, 프로덕션 및 공유 서비스 VNet을 Virtual WAN 허브에 연결합니다. 타사 방화벽 NVA가 선택된 애플리케이션 계층 간 트래픽과 ExpressRoute 연결 데이터 센터로 오가는 트래픽을 검사합니다. 경로를 업데이트한 뒤 한 스포크에서 데이터 센터로는 연결되지만 응답 트래픽이 돌아오지 않습니다. 네트워크 엔지니어는 모든 프리픽스를 NVA로 보내지 않고 경로 연결, 전파 및 다음 홉 동작을 점검해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -55,12 +91,12 @@ Network Watcher와 연결 문제 해결 도구는 Azure 경로 문제를 분리�
 문제 해결 기록에는 구체적인 경로를 담아야 합니다.
 
 ```text
-Flow: 10.30.4.12:ephemeral -> 10.90.8.25:443
-Spoke association: rt-app-inspection
-Destination route: 10.90.0.0/16 via hub NVA
-NVA egress route: 10.90.0.0/16 via ExpressRoute path
-Return route: 10.30.0.0/16 through the same hub inspection path
-Evidence: VM effective route, hub route table, NVA session log
+흐름: 10.30.4.12:ephemeral -> 10.90.8.25:443
+스포크 연결: rt-app-inspection
+대상 경로: 10.90.0.0/16, 허브 NVA 경유
+NVA 이그레스 경로: 10.90.0.0/16, ExpressRoute 경로 경유
+반환 경로: 10.30.0.0/16, 동일한 허브 검사 경로 경유
+증거: VM 유효 경로, 허브 라우팅 테이블, NVA 세션 로그
 ```
 
 값은 예시입니다. 승인된 주소를 사용하고 민감한 패킷 내용을 티켓에 넣지 않습니다. 변경 후에는 양방향과 두 번째 애플리케이션 흐름을 테스트합니다. 관련 없는 프리픽스가 여전히 의도한 경로를 사용하는지 확인합니다. 롤백 시 이전 연결 또는 전파 설정을 복원할 수 있도록 변경 전후의 라우트 테이블을 저장합니다.
@@ -78,22 +114,27 @@ az network vhub route-table list \
 
 그런 다음 관련 테이블을 확인하고 프리픽스와 다음 홉을 의도한 트래픽 흐름과 비교합니다. CLI 쿼리로는 NVA 자체의 보안 정책이나 반환 라우팅을 검증할 수 없습니다.
 
-## 흔히 발생하는 문제
+:::predict 흐름 `10.30.4.12:ephemeral -> 10.90.8.25:443`은 `rt-app-inspection`을 선택하고 허브 NVA를 통한 대상 다음 홉을 사용하지만 스포크에서 응답이 없다. 운영자는 다음으로 어떤 경로 증거를 비교해야 하는가?
 
+NVA의 `10.90.0.0/16` 방향 송신 경로, 어플라이언스 세션 증거, 동일한 상태 저장 검사 경로를 통하는 `10.30.0.0/16` 반환 경로를 확인한다. 전파 또는 연결을 변경하기 전에 허브 경로 테이블과 VM 유효 경로를 의도된 흐름과 비교한다. 정방향 경로만으로 반환 패킷이 호환 경로를 사용했는지는 알 수 없다.
+:::
+
+:::warning 흔히 발생하는 문제
 - 연결과 전파를 혼동합니다. 연결은 연결의 테이블을 선택하고, 전파는 경로가 학습되는 위치를 제어합니다.
 - 용량이나 반환 경로를 검토하지 않고 모든 프리픽스를 NVA로 보냅니다. 필요한 트래픽만 검사하도록 범위를 지정합니다.
 - Azure에서 경로가 보인다는 사실만으로 패킷이 어플라이언스를 통과했다고 가정합니다. NVA 정책과 세션 증거를 확인합니다.
 - 상태 저장 방화벽을 통한 비대칭 라우팅을 무시합니다. 양방향을 추적합니다.
 - 지원되지 않는 일반 어플라이언스 모델을 배포하고 관리형 허브 통합을 기대합니다. 지원 제품과 배포 방법을 확인합니다.
 - 원본 VM에서만 문제를 진단합니다. 허브, NVA 및 대상 측 반환 경로도 점검합니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 테이블, 연결, 전파 및 레이블을 사용한 virtual hub 라우팅을 설명합니다.
 - 흐름을 처리해야 하는 라우트 테이블과 다음 홉을 식별합니다.
 - 지원되는 타사 NVA를 클라우드 연결에 통합합니다.
 - 누락된 경로와 비대칭 반환 경로를 진단합니다.
 - 선택적 검사를 유지하고 관련 없는 경로에 미치는 영향을 확인합니다.
+:::
 
 ## 요약
 

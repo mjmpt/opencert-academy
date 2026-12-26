@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: zh-hant
 title: 設計 Azure DNS Private Resolver 以進行混合式名稱解析
 summary: 使用輸入和輸出端點、轉送規則集及 VNet 連結，在混合式網路中解析 Azure 與內部部署命名空間。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某製造商透過 ExpressRoute 將 Azure 中樞連線至兩個資料中心。Azure 應用程式團隊使用私人 DNS 區域，而資料中心則代管製造與目錄區域。管理員一直在各區域維護 DNS 轉送器虛擬機器，但一次伺服器修補導致間歇性解析失敗。網路團隊希望採用受控 DNS 轉送，並清楚界定兩個方向的路徑。
+:::
 
 ## 必須了解的內容
 
@@ -80,22 +103,27 @@ az dns-resolver forwarding-ruleset create \
 
 在受控變更時段內，團隊會比較已知正常查詢和刻意使用不存在名稱的查詢結果。預期的負面回應有助於區分轉送失敗和記錄不存在。團隊會記錄延遲、目標伺服器和 VNet。當次要資料中心 DNS 伺服器在計畫中的測試期間無法使用時，團隊會確認解析器能否使用另一個可連線的目標，以及應用程式名稱查詢是否持續運作。
 
-## 常見陷阱
+:::predict 區域 DNS 轉送 VM 曾造成間歇性解析失敗；Azure 工作負載與兩個資料中心需要雙向私人名稱解析。網路團隊應驗證哪種受管理設計？
 
+在中樞中驗證 Azure DNS 私人 Resolver，使用分開委派的輸入和輸出子網路、輸出端點，以及將 `corp.example` 轉送至兩台資料中心 DNS 伺服器的 forwarding ruleset。將 ruleset 連結至應用程式輪輻，並確認路由與 DNS 安全規則允許預期流量。僅有對等互連不會將 forwarding ruleset 套用至輪輻。
+:::
+
+:::warning 常見陷阱
 - 使用輸入端點進行 Azure 至內部部署的轉送。Azure 用戶端需要輸出端點和轉送規則集。
 - 建立輸出規則，卻未將其規則集連結至用戶端 VNet。對等關係不等同於規則集關聯。
 - 將企業後綴轉送至 Azure 輸入端點，但權威記錄只存在於內部部署。請選擇代管該區域的目標伺服器。
 - 假設輸入端點會建立或公開每一筆 Private DNS 記錄。區域連結和記錄仍必須正確。
 - 忘記新增通往 DNS 目標伺服器的路由或防火牆規則。解析器組態不會提供網路連線。
 - 只從中樞進行測試。請從每個使用該規則集的 VNet 和用戶端群體驗證解析結果。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 根據查詢方向選擇輸入或輸出端點。
 - 追蹤端點、轉送規則集、規則、VNet 關聯和 DNS 目標之間的關係。
 - 區分規則集關聯、VNet 對等互連和私人區域連結。
 - 使用用戶端、端點、路由、規則集和目標伺服器診斷解析失敗與連線失敗。
 - 當需求要求雙向解析時，設計 Azure 至內部部署及內部部署至 Azure 的查詢路徑。
+:::
 
 ## 摘要
 

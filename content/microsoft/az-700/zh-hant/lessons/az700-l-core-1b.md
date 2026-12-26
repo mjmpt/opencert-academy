@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: zh-hant
 title: 規劃委派子網路與公用 IP 資源
 summary: 讓子網路邊界符合 Azure 服務需求，區分共用與專用服務子網路，並規劃公用 IP 前綴與自訂位址前綴。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某醫療照護供應商正在為新的 Azure 區域制定標準化子網路規劃。其平台團隊想將委派的應用程式服務、Private Endpoints、Azure Firewall 和 Application Gateway 放進同一個大型子網路，以簡化位址管理。安全架構師否決了這項提案，因為各服務的管理權責和原則需求不同，並要求提出修訂方案，同時支援穩定的輸出允許清單。
+:::
 
 ## 你需要了解的事項
 
@@ -80,22 +103,27 @@ az network public-ip prefix create \
 
 對於 BYOIP，團隊不會將現有位址範圍直接代入 VNet 的私人位址空間。團隊會確認公用前綴的所有權，並遵循 Custom IP Prefix 的上線流程。團隊等待驗證與佈建完成後，才會從 Azure 宣告該範圍。接著，團隊才部署相容的公用 IP 資源，並安排外部 DNS 與防火牆變更。如此可避免位址已從一個供應商撤回，卻尚未能從另一個供應商連線的情況。
 
-## 常見陷阱
+:::predict 區域 VNet 已核准 `/20`；三台 VM 需要穩定且列入合作夥伴允許清單的出口位址，另有兩台正在規劃。選擇公用 IP prefix 前，負責人應確認什麼？
 
+確認 `/29` 公用 IP Prefix 提供八個位址，查證區域配額，以及所選資源類型是否支援由 prefix 衍生的位址，然後保留用途已記錄的獨立委派子網路與服務子網路。記錄哪個團隊負責子網路原則變更，並只關聯核准的輸出資源。
+:::
+
+:::warning 常見陷阱
 - 將委派、服務端點與 Private Endpoints 當成同義詞。請將每項需求對應至適當的網路機制。
 - 將無關資源放入保留給具名 Azure 服務的子網路。部署前請確認服務是否要求使用專用子網路。
 - 假設所有服務都允許共用子網路。請確認確切的服務需求與預定的原則邊界。
 - 只依今天所需的位址數量決定 Public IP Prefix 大小。前綴大小固定，且完整大小都會計入配額。
 - 假設 Public IP Prefix 會建立個別公用 IP 資源。請分別建立並關聯個別位址。
 - 將 BYOIP 當成可立即移動位址的方式。變更外部宣告前，請完成所有權驗證與 Azure 佈建。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 依情境判斷服務的子網路、委派，以及專用或共用需求。
 - 區分子網路委派、服務端點與 Private Endpoint。
 - 判斷何時需要連續且已知的公用範圍，並依前綴大小計算配額。
 - 根據公用範圍的所有權，選擇 Azure 所有的 Public IP Prefix 或 Custom IP Prefix。
 - 確認建立前綴後，仍須將個別公用 IP 資源關聯至受支援的資源。
+:::
 
 ## 摘要
 

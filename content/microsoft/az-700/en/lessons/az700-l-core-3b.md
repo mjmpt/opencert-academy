@@ -21,9 +21,9 @@ review:
   second: { by: "", date: "" }
 status: draft
 ---
-## Scenario
-
+:::brief Scenario
 A media company runs two hub network virtual appliances that exchange routes with Azure workloads. A maintenance window is approaching, and the network team wants to stop maintaining static routes on each appliance. A separate application subnet needs predictable outbound source addresses for a vendor allowlist. You must decide where Azure Route Server fits and whether NAT Gateway solves the second requirement.
+:::
 
 ## What you need to know
 
@@ -93,22 +93,73 @@ For Route Server, verify BGP peering state and advertised routes on the NVA. The
 
 The change record should distinguish control-plane evidence from data-plane evidence. A BGP session in an established state proves a routing adjacency, not application reachability. A NAT Gateway association proves subnet configuration, not that an application connection succeeds. Capture route outputs, appliance logs, and the observed egress address during the change window so a rollback has a clear baseline.
 
-## Common pitfalls
+:::predict Two hub NVAs exchange BGP routes with Azure, and a workload subnet needs a stable outbound address for a vendor allowlist. Which services address these separate requirements?
 
+Use Azure Route Server to exchange routes dynamically with the BGP-capable NVAs, then verify learned and effective routes. Use a NAT Gateway with the approved public IP resource for the workload subnet’s outbound source address. Route Server is not a packet-forwarding appliance, and NAT Gateway does not provide inbound connectivity or replace firewall policy.
+:::
+
+```oca-lab
+{
+  "id": "az700-core3b-route-egress-v1",
+  "type": "branch",
+  "title": "Match route exchange and outbound identity to the need",
+  "start": "routes",
+  "nodes": {
+    "routes": {
+      "prompt": "The hub NVA supports BGP, and the team wants to stop maintaining static routes on each appliance. What should it evaluate?",
+      "choices": [
+        {
+          "label": "Deploy Azure Route Server in its dedicated subnet, configure the BGP peer, and verify advertised and learned prefixes.",
+          "verdict": "best",
+          "outcome": "Route exchange can be reviewed from both the appliance and Azure route evidence.",
+          "explain": "Route Server exchanges routes; the NVA still forwards packets and applies its own policy.",
+          "next": "egress"
+        },
+        {
+          "label": "Use NAT Gateway to distribute the NVA’s BGP routes to Azure workloads.",
+          "verdict": "avoid",
+          "outcome": "The route-exchange requirement remains unresolved.",
+          "explain": "NAT Gateway provides outbound source translation and is not a BGP route-exchange service."
+        }
+      ]
+    },
+    "egress": {
+      "prompt": "A separate subnet needs a predictable public source address for a vendor allowlist. What configuration should the owner validate?",
+      "choices": [
+        {
+          "label": "Associate a NAT Gateway and its approved Standard public IP or prefix with the application subnet, then confirm the observed egress address.",
+          "verdict": "best",
+          "outcome": "The vendor can allowlist the source address actually used by the subnet.",
+          "explain": "The resource association and a controlled outbound check verify the configured egress identity."
+        },
+        {
+          "label": "Rely on Route Server to make the subnet’s outbound source address stable.",
+          "verdict": "avoid",
+          "outcome": "The egress address requirement is not met by route exchange alone.",
+          "explain": "Route Server exchanges routes; it does not supply NAT source translation."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Treating Route Server as a packet-forwarding appliance. The NVA still forwards traffic and applies its own policy.
 - Deploying Route Server without its dedicated subnet requirements checked. Reserve the right address space before the hub is crowded.
 - Choosing Route Server for a static, small route set that UDRs can manage clearly. Match the service to route churn and operational ownership.
 - Expecting NAT Gateway to provide inbound connectivity. It is for outbound flows and source translation.
 - Assuming NAT Gateway replaces a firewall or forces traffic through inspection. Confirm the selected route and policy path separately.
 - Updating a partner allowlist with one address when the NAT Gateway can use a set of addresses. Coordinate all attached public addresses.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Identify BGP route exchange between an NVA and Azure as the Route Server use case.
 - Distinguish dynamic route exchange from packet inspection and forwarding.
 - Select NAT Gateway when a subnet needs managed outbound connectivity and known public source addresses.
 - Reject NAT Gateway for unsolicited inbound access or firewall filtering.
 - Verify route learning, effective routes, subnet association, and the return path as separate checks.
+:::
 
 ## Summary
 

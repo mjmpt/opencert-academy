@@ -1,15 +1,43 @@
 ---
 id: az700-l-delivery-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: ko
 title: 지역 트래픽을 위한 Azure Load Balancer 선택 및 구성
-summary: 워크로드에 맞는 Load Balancer 범위와 SKU를 선택한 다음, 프런트엔드, 백엔드, 프로브, 부하 분산 및 아웃바운드 동작을
-  신중하게 구성합니다.
+summary: 워크로드에 맞는 Load Balancer 범위와 SKU를 선택한 다음, 프런트엔드, 백엔드, 프로브, 부하 분산 및 아웃바운드 동작을 신중하게 구성합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+  - flows are distributed according to configured
+  - backend pool instances can be Azure virtual machines
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview
+  title: Health probes in Azure Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - detects the health status of your application instances
+  - sends a request to the instances to check
+  - health probes support multiple protocols
+  - the interval value determines how frequently the health probe checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 티켓팅 플랫폼은 Virtual Machine Scale Set에서 API를 실행합니다. 인스턴스를 교체하는 동안에도 서비스를 계속 사용할 수 있어야 하며, 운영팀은 결제 파트너의 허용 목록에 등록할 안정적인 아웃바운드 주소가 필요합니다. 네트워크 엔지니어는 적절한 부하 분산 범위를 선택하고 상태 확인, 인바운드 분산, 아웃바운드 변환을 각각 별도로 결정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -76,22 +104,26 @@ az network lb rule create \
 
 배포는 단계적으로 진행합니다. 먼저 상태 엔드포인트를 배포하고 허용된 네트워크에서 응답을 확인합니다. 다음으로 백엔드 하나를 추가하고 프로브 상태를 확인합니다. 그런 다음 규칙을 추가하고 공용 수신기와 파트너 이그레스 모두를 테스트합니다. 마지막으로 풀을 확장하고 상태와 연결 분산을 관찰합니다. 롤백 중에는 기존 프런트엔드를 변경하기 전에 새 규칙을 제거하거나 비활성화합니다. 다른 서비스가 계속 사용하는 공용 IP는 삭제하지 않습니다.
 
-## 일반적인 실수
+:::predict 티켓 API는 프런트엔드 TCP 443에서 고객 트래픽을 받고 백엔드 TCP 8443에서 수신 대기한다. 새 프로브를 추가한 뒤 모든 풀 구성원이 비정상으로 표시된다. 부하 분산 규칙을 변경하기 전에 원인을 좁히려면 어떤 항목을 확인해야 하는가?
+먼저 Load Balancer 서브넷에서 프로브 프로토콜, 백엔드 포트, 준비 상태 경로, 예상 응답 및 네트워크 보안 규칙을 확인한다. 프런트엔드에서 백엔드로의 포트 매핑이 올바르더라도 잘못된 포트나 경로를 대상으로 하는 프로브는 모든 인스턴스를 사용할 수 없는 것으로 표시할 수 있다. 구성된 경로에서 애플리케이션이 문서화된 정상 응답을 반환하는지, 백엔드 풀이 의도한 scale set을 포함하는지 확인한다. 그다음 프로브 상태와 규칙 연결을 살핀다. VM의 전원 상태만으로 백엔드 준비 상태를 추정하지 말고 인바운드 상태 결과를 해결하려고 아웃바운드 SNAT를 바꾸지 않는다. 구성원이 정상이 되면 고객 리스너와 파트너 이그레스를 별도 경로로 시험한다. 인바운드 분산과 아웃바운드 소스 변환은 구성이 서로 다르기 때문이다.
+:::
 
+:::warning 일반적인 실수
 - URL 라우팅에 Load Balancer를 선택합니다. Load Balancer는 전송 튜플을 확인하므로 호스트나 경로를 기준으로 라우팅하려면 HTTP를 인식하는 서비스를 사용합니다.
 - 프로브를 전체 사용자 트랜잭션으로 취급합니다. 프로브는 하위 외부 종속 서비스 장애로 모든 인스턴스가 제외되지 않도록 하면서 백엔드 준비 상태를 나타내야 합니다.
 - 인바운드 규칙이 인스턴스에 아웃바운드 액세스를 제공한다고 가정합니다. SNAT를 별도로 구성하고 확인합니다.
 - 공유 세션 상태를 대신해 원본 IP 선호도를 사용합니다. NAT, 프록시 또는 통신사 네트워크로 인해 많은 사용자가 하나의 주소 뒤에 집중될 수 있습니다.
 - 교차 지역 프런트엔드를 선택하면서 그 뒤에 지역 Load Balancer와 정상적인 지역 용량을 배치하지 않습니다.
 - 인바운드 NAT 규칙에서 프로덕션 프런트엔드 포트를 재사용합니다. 배포 전에 프로토콜과 포트의 고유성을 확인합니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - Layer 4 TCP 또는 UDP 분산을 적절한 Load Balancer 범위에 연결합니다.
 - 공용 프런트엔드와 내부 프런트엔드, 지역 설계와 교차 지역 설계를 구분합니다.
 - 백엔드 풀, 규칙, 프런트엔드 및 상태 프로브의 역할을 파악합니다.
 - 부하 분산, 인바운드 NAT 및 아웃바운드 SNAT 요구 사항을 구분합니다.
 - HTTP를 인식하는 라우팅에 Application Gateway가 필요한 경우를 파악합니다.
+:::
 
 ## 요약
 

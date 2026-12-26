@@ -1,15 +1,45 @@
 ---
 id: az700-l-private-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
 lang: ja
 title: Azure サービス エンドポイントとエンドポイント ポリシーでサービスへのアクセスを制御する
-summary: サブネットのサービス エンドポイントで信頼された仮想ネットワーク トラフィックを識別し、エンドポイント ポリシーでサポート対象の Azure Storage
-  へのアクセスを制限します。
+summary: サブネットのサービス エンドポイントで信頼された仮想ネットワーク トラフィックを識別し、エンドポイント ポリシーでサポート対象の Azure Storage へのアクセスを制限します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview
+  title: Virtual network service endpoint policies for Azure Storage (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Endpoint policies allow you to specify the Azure Storage accounts
+  - restricts access to all the other storage accounts
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies
+  title: Create and associate service endpoint policies (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - enable service endpoint for Azure Storage
+  - Create a service endpoint policy to allow access only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域分析チームは、サブネット内でバッチ ワーカーを実行し、レポートを Azure Storage に書き込みます。ワーカーは共有構成アカウントからの読み取りも必要です。セキュリティレビューで、同じリージョン内にある他の Storage アカウントにもサブネットから到達でき、回避可能なデータ流出経路が生じていることがわかりました。ネットワーク変更では、アプリケーションをプライベート エンドポイント アドレスに変更せずに、承認済みアカウントだけにサブネットのアクセスを制限する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -83,22 +113,72 @@ az network vnet subnet update \\
 
 この手順では、各制御を明確にできます。承認済みアカウントの1つに接続できても、承認されていない宛先がブロックされることの証明にはなりません。要求がブロックされても、期待されるアカウントで正しく認可されていることの証明にはなりません。
 
-## よくある落とし穴
+:::predict ストレージ サブネットではサービス エンドポイントを使い、NSG はワークロードを許可していますが、テストではこのアプリケーション向けに承認された二個を超えるストレージ アカウントに接続できます。所有者は追加でどの制御を確認すべきですか。
+サブネットに適用された Azure Storage サービス エンドポイント ポリシーを確認し、承認済みリソースだけが指定されていることを確かめます。サービス エンドポイントはサービスに対してサブネットを識別しますが、それだけでサブネットの接続先を 二個のアカウントに制限するわけではありません。承認済みアカウントと未承認アカウントへのアクセスをテストし、両方の結果を記録します。接続成功をリソース認可と取り違えないよう、DNS、経路、NSG、サービス ポリシーの証拠を分けて管理します。
+:::
 
+```oca-lab
+{
+  "id": "az700-storage-endpoint-policy-scope",
+  "type": "branch",
+  "title": "サービス エンドポイントのアクセスを承認済みストレージに制限する",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "アプリケーション サブネットで Azure Storage サービス エンドポイントが有効ですが、このワークロード向けに承認された二個を超えるストレージ アカウントにテストで接続できます。所有者は何を変更すべきですか。",
+      "choices": [
+        {
+          "label": "承認済みアカウント向けに NSG の許可範囲を広げ、それでストレージ サービスの接続先も制限できるとみなす。",
+          "verdict": "avoid",
+          "outcome": "NSG の変更では、必要な Azure Storage リソースの許可リストを表現できません。",
+          "explain": "NSG はネットワーク フローをフィルターします。リソース範囲にはサポートされるサービス エンドポイント ポリシーを使い、NSG は別のフロー制御として維持します。"
+        },
+        {
+          "label": "承認済みストレージ リソースだけを許可するサービス エンドポイント ポリシーをサブネットに適用し、許可先と拒否先をテストします。",
+          "verdict": "best",
+          "outcome": "サービスはサブネットを識別でき、ポリシーによって許可されるストレージ リソースの範囲が狭まります。",
+          "explain": "サービス エンドポイントだけでは、サブネットの接続先を特定のアカウントに制限できません。エンドポイント ポリシーが追加のリソース境界を設けるため、許可と拒否の両方を確認します。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "ポリシーを関連付けた後、無関係なアカウントへの接続は拒否されましたが、承認済みバッチも失敗します。許可リストを変更する前に何を確認すべきですか。",
+      "choices": [
+        {
+          "label": "バッチを完了できるよう一時的にすべてのストレージ アカウントを追加し、後でポリシーを見直す。",
+          "verdict": "avoid",
+          "outcome": "一時変更によって調査対象の境界がなくなり、そのまま残されるおそれがあります。",
+          "explain": "構成の不一致を隠すためにアクセスを広げてはいけません。送信元サブネットとポリシーの関連付けを確認する間、承認済みの対象を維持します。"
+        },
+        {
+          "label": "ワークロードがエンドポイントとポリシーを構成したサブネットを使っていることを確認し、承認済みリソース識別子も検証します。",
+          "verdict": "best",
+          "outcome": "他のアカウントへのアクセスを拡大せずに、配置または識別子の不一致を見つけられます。",
+          "explain": "ポリシーは構成されたサブネットとリソース範囲に適用されます。許可リストを編集する前に、実際の送信元経路と承認済み識別子を確認します。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - **サービス エンドポイントをプライベート エンドポイントと見なす。** アプリケーションは引き続きサービスのホスト名とパブリック エンドポイントに接続します。プライベート エンドポイント アドレスが要件の場合は Private Link を選択します。
 - **エンドポイントだけでアカウントがロックダウンされると想定する。** 宛先サービスのファイアウォールを構成します。エンドポイントは、その制御で使うサブネットの ID を提供します。
 - **リージョン単位のサービス タグをアカウントの許可リストとして使う。** リージョン タグは多くのサービス アドレスを表す場合があります。Storage リソースの許可リストには、サポート対象のエンドポイント ポリシー リソース定義を使います。
 - **誤ったサブネットにポリシーを関連付ける。** ポリシーは関連付けられたサブネットからのトラフィックをフィルターします。デプロイ後に、正しい仮想ネットワークとサブネットであることを確認します。
 - **ネットワークの許可がデータ アクセス権を付与すると想定する。** ネットワーク制御と Storage の認可は別々です。両方のレイヤーを確認します。
 - **類推で Storage ポリシー機能を他のサービスに適用する。** この機能を前提に設計する前に、エンドポイント ポリシーで対象サービスがサポートされていることを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - サービス エンドポイントが、サポート対象の Azure サービス トラフィックにサブネット ID を関連付けることを理解する。
 - アドレスと接続モデルの違いから、エンドポイントとプライベート エンドポイントを区別する。
 - Azure Storage への送信アクセスを指定したリソースに制限する必要がある場合、サービス エンドポイント ポリシーを選択する。
 - サブネットへの関連付けと宛先ファイアウォールが、異なる構成場所であることを識別する。
 - ネットワーク フィルタリングと ID ベースのデータ認可を分けて考える。
+:::
 
 ## まとめ
 

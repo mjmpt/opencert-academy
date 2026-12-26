@@ -1,15 +1,55 @@
 ---
 id: az700-l-connectivity-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: de
 title: Azure-Site-to-Site-VPN-Gateways entwerfen
-summary: Ein Site-to-Site-VPN-Modell, eine Gateway-Konfiguration und ein Verfügbarkeitsdesign
-  auswählen und anschließend Routen und Tunnelpfad beheben.
+summary: Ein Site-to-Site-VPN-Modell, eine Gateway-Konfiguration und ein Verfügbarkeitsdesign auswählen und anschließend Routen und Tunnelpfad
+  beheben.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Design a site-to-site VPN connection
+  - Select an appropriate virtual network gateway stock-keeping unit
+  - Diagnose and resolve virtual network gateway connectivity issues
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: About VPN Gateway (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A virtual network gateway is composed of two or more Azure-managed VMs
+  - The gateway type determines how the virtual network gateway is used
+  - Route-based VPN gateways are built on a different platform
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+  title: Create a site-to-site VPN connection (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create a local network gateway
+  - Azure VPN gateway and your on-premises VPN device
+  - In this tutorial, you use the Azure portal
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: About gateway SKUs (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - SKU that satisfies your requirements based on the types of workloads
+  - They have zone-redundant options and are recommended for all new deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein regionaler Ersatzteilhändler verlagert seine Bestands- und Dispositionssysteme nach Azure. Sein Rechenzentrum verfügt über zwei Internetverbindungen und ein Paar Edge-Firewalls. Die Azure-Anwendung muss auch während geplanter Wartungsarbeiten an einem der Edge-Geräte erreichbar bleiben. Bei einer Designprüfung zeigt sich, dass die vorgeschlagene einzelne VPN-Gatewayverbindung einen verborgenen Single Point of Failure schaffen würde. Sie müssen die Gateway-Architektur wählen, eine geeignete SKU auswählen und die Azure-Seite einer Site-to-Site-Verbindung (S2S) einrichten, ohne Gateway-Redundanz mit vollständiger Anwendungsverfügbarkeit gleichzusetzen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -110,23 +150,27 @@ Planen Sie für Aktiv-Aktiv die beiden öffentlichen Azure-Endpunkte und richten
 | Statische Präfixe | Sich Remote-Bereiche selten ändern und über das Änderungsmanagement gepflegt werden | Präfixe des lokalen Netzwerkgateways nach jeder genehmigten Änderung aktualisieren |
 | BGP | Routenaustausch unterstützt wird und den manuellen Pflegeaufwand für Routen verringert | Peerstatus, angekündigte Routen und ausgewählte Pfade überprüfen |
 
-## Häufige Fehler
+:::predict Der vorgeschlagene S2S-Entwurf des Dienstleisters verwendet eine VPN-Gatewayverbindung, und jede der beiden Edge-Firewalls kann gewartet werden. Welcher Gateway- und Verbindungsentwurf sollte überprüft werden?
+Wählen Sie ein zonenredundantes VPN-Gateway im Aktiv-Aktiv-Modus, in dem beide lokalen Edge-Geräte als unterstützte Verbindungen eingebunden sind. Prüfen Sie anschließend Routen und Failover über beide Pfade. Die Ausfallsicherheit der Gatewayinstanzen allein belegt nicht die Verfügbarkeit der Anwendung. Testen Sie daher den vollständigen Dienst während eines kontrollierten Wartungsfensters für ein Edge-Gerät.
+:::
 
+:::warning Häufige Fehler
 - **Ein lokales Netzwerkgateway mit dem Remote-Gerät gleichsetzen.** Es enthält Azure-Metadaten zum Remote-Endpunkt und zu den Präfixen. Das physische oder virtuelle VPN-Gerät benötigt weiterhin eine eigene Konfiguration.
 - **Eine Gateway-SKU aus einem veralteten Diagramm auswählen.** Prüfen Sie die aktuelle Regions- und Funktionsmatrix erneut. Validieren Sie Durchsatz, Tunnelanzahl, BGP und Redundanzanforderungen gemeinsam.
 - **Einen einzelnen Tunnel als hochverfügbar bezeichnen.** Ermitteln Sie die Fehlerdomänen auf der Azure-Seite und auf Kundenseite. Testen Sie den alternativen Pfad während eines kontrollierten Wartungsfensters.
 - **Richtlinienbasierte Selektoren verwenden, obwohl routenbasierte Funktionen erforderlich sind.** Bestätigen Sie die Anforderungen des Partners und die Einschränkungen von Azure, bevor Sie einen Modus auswählen.
 - **Veraltete Remote-Präfixe im lokalen Netzwerkgateway belassen.** Ein aufgebauter Tunnel garantiert kein korrektes Routing. Vergleichen Sie die Azure-Routentabellen mit den Remote-Routentabellen nach jeder Netzwerkänderung.
 - **IKE-Einstellungen ändern, bevor Sie die Erreichbarkeit prüfen.** Verifizieren Sie die Erreichbarkeit des öffentlichen Endpunkts, die Verarbeitung von UDP/IPsec, Adressüberschneidungen und Routen, bevor Sie Vorschläge anpassen.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Ordnen Sie das Virtual-Network-Gateway der Azure-Seite und das lokale Netzwerkgateway der Beschreibung des Remote-Endpunkts zu.
 - Vergleichen Sie richtlinienbasierte Selektoren mit routenbasierter Weiterleitung und erkennen Sie die jeweiligen Funktionskompromisse.
 - Wählen Sie eine aktuell unterstützte VPN-Gateway-SKU erst aus, nachdem Sie erforderliche Funktionen und Skalierung abgeglichen haben.
 - Unterscheiden Sie Aktiv-Aktiv, Aktiv-Standby und Zonenresilienz, einschließlich der Anforderungen an den Kundennetzwerkrand.
 - Beheben Sie Tunnel, Routenaustausch, effektive Route, Sicherheitsrichtlinie und Rückweg durch separate Prüfungen.
 - Berücksichtigen Sie Azure Extended Network im Umfang des S2S-Prüfungsziels und wissen Sie, wann ein dokumentiertes Erweiterungsszenario zutrifft.
+:::
 
 ## Zusammenfassung
 

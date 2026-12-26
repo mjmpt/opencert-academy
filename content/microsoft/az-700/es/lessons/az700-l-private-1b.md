@@ -1,15 +1,49 @@
 ---
 id: az700-l-private-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: es
 title: Integrar puntos de conexión privados con DNS y redes híbridas
-summary: Planificar DNS privado, reenvío del resolver, rutas y acceso desde las instalaciones
-  a puntos de conexión privados, conservando los nombres de host del servicio.
+summary: Planificar DNS privado, reenvío del resolver, rutas y acceso desde las instalaciones a puntos de conexión privados, conservando los nombres
+  de host del servicio.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+  title: Azure Private Endpoint DNS configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - correctly configure your DNS settings to resolve the private endpoint IP address
+  - A private DNS zone can be linked to your virtual network
+  - DNS resolution and access control are independent
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un fabricante tiene un punto de conexión privado para una cuenta de Azure Storage en su VNet de producción. Un sistema de compilación local llega a Azure a través del emparejamiento privado de ExpressRoute, pero el nombre de host del almacenamiento sigue resolviéndose en una dirección pública desde la red de compilación. El equipo de seguridad bloquea el acceso público, por lo que las compilaciones fallan a pesar de que la conectividad de la VNet funciona. Debe corregir la resolución DNS y verificar la ruta completa desde las instalaciones sin cambiar las cadenas de conexión de la aplicación.
+:::
 
 ## Lo que debe saber
 
@@ -63,33 +97,37 @@ La validación registra cada etapa:
 
 ```text
 nslookup stbuild01.blob.core.windows.net
-# Confirm the final answer is the private endpoint address.
+# Confirma que la respuesta final sea la dirección del punto de conexión privado.
 
 tracert 10.50.8.12
-# Confirm the path enters the expected Azure private route.
+# Confirma que la ruta entra en la ruta privada prevista de Azure.
 
 curl -I https://stbuild01.blob.core.windows.net/
-# Confirm the service responds through the hostname and policy.
+# Confirma que el servicio responde mediante el nombre de host y la directiva.
 ```
 
 Los comandos son ejemplos de diagnóstico. La API de almacenamiento puede devolver una respuesta de autorización ante una solicitud no autenticada aunque DNS y el transporte funcionen. Esa respuesta es distinta de un tiempo de espera o un error de resolución de nombres. Registre el resolver, la dirección devuelta, el resultado de TCP, la aprobación del punto de conexión y el resultado de identidad de la aplicación en el ticket de cambio. Si DNS es correcto pero falla la ruta, contacte con el responsable de la ruta de red. Si el transporte funciona pero el servicio deniega el acceso, compruebe el firewall del servicio, el estado de conexión del punto de conexión y los permisos de identidad.
 
-## Errores habituales
+:::predict Un cliente híbrido puede enrutar a la subred del punto de conexión privado, pero `nslookup` del servicio de almacenamiento devuelve una dirección pública desde el resolvedor local. ¿Qué debería verificar a continuación el equipo de red?
+Sigan la ruta DNS desde el cliente local, pasando por el resolvedor configurado y las reglas de reenvío, hasta los datos DNS privados de Azure. Confirmen que los registros de la zona privada y los vínculos del resolvedor sean visibles para ese cliente. Después, comparen la respuesta con una consulta desde la VNet conectada. Tener una ruta al punto de conexión privado no obliga al nombre del servicio a resolverse como privado. No codifiquen directamente la IP del punto de conexión en lugar de usar el diseño de resolución de nombres admitido.
+:::
 
+:::warning Errores habituales
 - Suponer que una zona DNS privada de VNet es visible automáticamente para el DNS local. Configure un resolver accesible y el reenvío condicional.
 - Codificar la IP privada de forma fija en una aplicación. Conserve el nombre de host del servicio para TLS y el enrutamiento del servicio.
 - Tratar un CNAME público como prueba de que el tráfico usa la ruta pública del servicio. Siga toda la cadena de resolución e inspeccione la respuesta final.
 - Tratar una resolución DNS correcta como autorización. Compruebe por separado la aprobación del punto de conexión, la política de red del servicio y la identidad.
 - Probar solo desde una VM de Azure. Repita las pruebas de DNS y ruta desde la red real del cliente local.
 - Sustituir una zona DNS pública activa por una privada sin tener en cuenta otros registros y clientes.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Planificar los vínculos de zonas DNS privadas y los grupos de zonas para resolver nombres de puntos de conexión.
 - Conectar el DNS local a las zonas privadas de Azure mediante un resolver compatible y el reenvío condicional.
 - Seguir la ruta desde el cliente híbrido hasta la dirección del punto de conexión privado a través de VPN o ExpressRoute.
 - Distinguir los fallos de DNS, de ruta, de aprobación del punto de conexión, del firewall del servicio y las denegaciones de identidad.
 - Conservar el FQDN del servicio para que TLS y el comportamiento de conexión de la aplicación sigan siendo válidos.
+:::
 
 ## Resumen
 

@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: ko
 title: VNet 피어링과 경로로 VNets를 연결하고 트래픽 제어하기
 summary: 피어링, 게이트웨이 전송, 서비스 체이닝, 사용자 정의 경로를 사용해 의도한 트래픽 경로를 구성하고 문제를 해결합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+  title: User-defined routes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - You can override some of the Azure system routes with custom routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 의료 서비스 제공업체가 청구 애플리케이션을 Azure로 이전하고 있습니다. 애플리케이션 VNet은 공유 서비스 VNet에 연결하고, 검사 대상 트래픽은 허브의 방화벽 어플라이언스를 거쳐야 합니다. 직접 피어링 설계는 다이어그램상으로는 작동하는 것처럼 보이지만, 한 스포크의 트래픽이 허브를 거쳐 두 번째 스포크에 도달하지 않습니다. 변경 작업 시간 전에 전달 모델을 명확히 해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -88,22 +111,27 @@ az network vnet subnet update \
 | NVA 서비스 체이닝 | 트래픽이 검사 또는 사용자 지정 어플라이언스를 거쳐야 할 때 | UDR 연결, IP 전달, 어플라이언스 정책과 대칭 반환 경로 |
 | 게이트웨이로 향하는 UDR | 서브넷에서 온프레미스 게이트웨이로 향하는 경로를 지정해야 할 때 | 게이트웨이 경로 전파, 강제 터널링 의도, 서비스별 제약 조건 |
 
-## 흔한 실수
+:::predict 클레임 스포크 `10.42.1.0/24`에는 `10.80.4.0/24`로 향하는 허브 NVA `10.40.1.4` 경로가 있지만 정방향 경로가 어플라이언스에 도달한 뒤 연결이 실패한다. 경로를 조정하기 전에 변경 담당자는 무엇을 확인해야 하는가?
 
+경로 테이블이 원본 서브넷에 연결되었는지, NVA 인터페이스와 정책이 의도된 흐름을 허용하는지, 데이터베이스 측 반환 경로가 호환되는 허브 검사 경로를 통과하는지 확인한다. 양방향의 유효 경로와 어플라이언스 증거를 비교한다. 경로 항목이나 피어링 상태만으로 종단 간 연결성이 입증되지는 않는다.
+:::
+
+:::warning 흔한 실수
 - 허브 피어링이 스포크끼리의 연결을 자동으로 제공한다고 가정합니다. 피어링은 비전이적이므로 명시적인 라우팅 아키텍처를 추가합니다.
 - 피어링을 방화벽처럼 취급합니다. 네트워크 보안 그룹과 어플라이언스 규칙은 여전히 트래픽을 제어합니다.
 - UDR을 추가하고 경로 테이블을 소스 서브넷에 연결하지 않습니다. 그러면 해당 서브넷에는 경로가 적용되지 않습니다.
 - 전달을 사용하도록 설정하거나 정책에서 흐름을 허용하지 않은 상태로 NVA에 트래픽을 보냅니다. 어플라이언스와 Azure 인터페이스 설정을 확인합니다.
 - 순방향 경로만 문제 해결합니다. 상태 저장 검사를 위해서는 호환되는 반환 경로가 필요한 경우가 많습니다.
 - NSG 허용 결과를 종단 간 통신의 증거로 취급합니다. DNS, 라우팅, 방화벽 정책, 수신 대기 상태, 응답 경로를 각각 확인합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - VNet 피어링은 비전이적이며 주소 공간이 겹치지 않아야 함을 파악합니다.
 - 스포크가 피어의 게이트웨이를 사용해야 할 때 게이트웨이 전송 설정을 선택합니다.
 - UDR을 사용해 서브넷의 다음 홉을 선택하고 경로 테이블을 연결해야 하는 위치를 파악합니다.
 - 직접 피어링과 NVA를 통한 서비스 체이닝을 구분합니다.
 - 질문이 NSG 필터링, 선택된 다음 홉, 종단 간 연결 중 무엇에 관한 것인지에 따라 Network Watcher 진단 도구를 선택합니다.
+:::
 
 ## 요약
 

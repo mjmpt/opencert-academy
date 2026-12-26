@@ -1,15 +1,50 @@
 ---
 id: az700-l-connectivity-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: fr
 title: Appairages ExpressRoute, passerelles et opérations de routage
-summary: Configurez les appairages du circuit et la connexion de la passerelle, puis
-  analysez les routes, le chiffrement et la détection des défaillances.
+summary: Configurez les appairages du circuit et la connexion de la passerelle, puis analysez les routes, le chiffrement et la détection des défaillances.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an ExpressRoute gateway
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - Each peering consists of a pair of independent BGP sessions
+  - An ExpressRoute circuit can have one or both peerings enabled
+  - Each circuit has a fixed bandwidth
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager
+  title: Connect a VNet to an ExpressRoute circuit
+  checked: '2026-12-12'
+  expect:
+  - Ensure that Azure private peering gets configured
+  - link a virtual network to Azure ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - Get the details of an express route peering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise manufacturière dispose d’un circuit ExpressRoute actif, mais son nouveau réseau virtuel Azure ne peut pas communiquer avec le réseau de l’usine. Le circuit est indiqué comme provisionné, tandis que le fournisseur confirme que l’appairage privé est actif. L’ingénieur doit vérifier le chemin par couches, confirmer la connexion de la passerelle du réseau virtuel et corriger l’annonce des routes sans modifier le routage sans rapport avec les services publics Microsoft.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -59,11 +94,11 @@ L’ingénieur vérifie ensuite que le réseau virtuel dispose d’une passerell
 La demande de modification doit préciser la route attendue avant et après la correction :
 
 ```text
-Destination: 10.80.0.0/16
-Expected next hop in Azure: Virtual network gateway
-Expected advertisement: customer edge to private peering
-Validation: BGP learned route, VM effective route, application TCP check
-Rollback: restore previous approved prefix filter and recheck BGP table
+Destination : 10.80.0.0/16
+Prochain saut attendu dans Azure : passerelle de réseau virtuel
+Annonce attendue : périphérie client vers peering privé
+Validation : route apprise par BGP, route effective de la VM, test TCP applicatif
+Retour arrière : restaurer le filtre de préfixes approuvé précédent et revérifier la table BGP
 ```
 
 Les préfixes ci-dessus sont des exemples. Ils doivent correspondre au plan d’adressage attribué à l’organisation. Si le chiffrement est requis, l’équipe réseau documente séparément les points de terminaison des tunnels, les algorithmes, la rotation des clés et les tests MTU, conformément à la conception Microsoft prise en charge. L’opérateur teste BFD et le basculement du circuit pendant une fenêtre planifiée, en mesurant la perte de routes et la reprise de l’application, au lieu de supposer qu’un indicateur BGP vert prouve le succès.
@@ -82,22 +117,30 @@ az network express-route peering show \
 
 Utilisez l’état et les détails des préfixes retournés avec les données BGP des deux équipements réseau de périphérie. Cette requête ne peut pas prouver que le trafic de l’application dispose d’un chemin de retour valide.
 
-## Pièges fréquents
+### Cas pratique : conserver la route défaillante dans le chemin de peering privé
 
+Le rapport du fournisseur confirme le circuit et le peering privé, mais le nouveau VNet ne peut pas joindre l'usine. Commencez par l'état de la connexion VNet, le déploiement de la passerelle et la route effective vers le préfixe de l'usine. Comparez le préfixe annoncé par le centre de données à celui appris par Azure, puis vérifiez l'annonce de retour pour la plage du VNet. Une route peut être absente, plus spécifique que prévu ou filtrée à une limite. Consignez les préfixes source et destination exacts ainsi que le prochain saut avant de modifier la configuration. N'incluez pas le peering public Microsoft dans ce diagnostic, car le chemin touché est privé ; le modifier ne corrigerait pas une passerelle VNet ou une route privée manquante et pourrait perturber des services sans rapport. Après une correction ciblée, vérifiez les deux sens depuis des points de terminaison représentatifs et confirmez que le routage des services publics reste inchangé. Le ticket doit consigner les routes apprises et le résultat du test afin que l'intégration de futurs VNet puisse réutiliser ces vérifications.
+
+:::predict ExpressRoute est provisionné et le peering privé est actif, mais un nouveau VNet ne peut pas joindre l'usine ; les routes des services publics Microsoft sans rapport doivent rester inchangées. Que doit tracer l'ingénieur ?
+Vérifiez la connexion de la passerelle ExpressRoute du VNet, le sous-réseau de passerelle et les annonces de routes du peering privé, puis inspectez les routes effectives dans les deux sens. Corrigez uniquement le chemin de préfixe privé manquant et retestez la destination de l'usine ; ne modifiez pas le peering Microsoft pour ce problème de joignabilité privée.
+:::
+
+:::warning Pièges fréquents
 - Considérer l’appairage privé et l’appairage Microsoft comme interchangeables. Vérifiez la classe de trafic spécifiée par l’exigence.
 - Supposer qu’un circuit actif signifie qu’un réseau virtuel est connecté. Vérifiez l’objet de passerelle et de connexion.
 - Annoncer des préfixes incorrects ou qui se chevauchent. Comparez les tables BGP et les routes effectives avec IPAM.
 - Choisir une passerelle uniquement en fonction de la bande passante du circuit. Évaluez séparément la capacité de la passerelle et les prérequis de FastPath.
 - Affirmer qu’ExpressRoute chiffre les données par défaut. Ajoutez et validez une conception de chiffrement lorsque la stratégie l’exige.
 - Considérer BFD comme une solution de résilience à lui seul. Il détecte les défaillances, mais le routage alternatif et la reprise de l’application restent nécessaires.
+:::
 
-## Points clés de l’examen
-
+:::exam-lens Points clés de l’examen
 - Choisir l’appairage privé, l’appairage Microsoft ou les deux selon les exigences de la charge de travail.
 - Connecter un réseau virtuel au moyen d’une passerelle et d’une connexion ExpressRoute.
 - Recommander les annonces de routes et diagnostiquer les chemins manquants.
 - Déterminer quand le chiffrement ou BFD est nécessaire et ce que chacun apporte.
 - Distinguer les défaillances du fournisseur, du circuit, de l’appairage, de la passerelle, du routage et de la sécurité.
+:::
 
 ## Résumé
 

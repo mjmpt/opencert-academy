@@ -1,15 +1,38 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: pt-br
 title: Projetar o Azure DNS Private Resolver para resolução híbrida de nomes
-summary: Use pontos de extremidade de entrada e saída, conjuntos de regras de encaminhamento
-  e links de rede virtual para resolver namespaces do Azure e locais em uma rede híbrida.
+summary: Use pontos de extremidade de entrada e saída, conjuntos de regras de encaminhamento e links de rede virtual para resolver namespaces
+  do Azure e locais em uma rede híbrida.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um fabricante conecta o hub do Azure a dois datacenters por meio do ExpressRoute. A equipe de aplicativos do Azure usa zonas DNS privadas, enquanto os datacenters hospedam zonas de manufatura e de diretório. Os administradores mantêm máquinas virtuais de encaminhamento de DNS em cada região, e uma correção de servidor causou falhas intermitentes de resolução. A equipe de rede quer um encaminhamento de DNS gerenciado, com caminhos claros nas duas direções.
+:::
 
 ## O que você precisa saber
 
@@ -81,22 +104,27 @@ Para o caminho inverso, o administrador de DNS local configura um encaminhador c
 
 Durante uma janela de mudança controlada, a equipe compara os resultados de uma consulta conhecida como válida com os de um nome deliberadamente inexistente. A resposta negativa esperada ajuda a distinguir uma falha de encaminhamento de um registro ausente. A equipe registra a latência, o servidor de destino e a rede virtual. Quando o servidor DNS secundário do datacenter fica indisponível durante um teste planejado, a equipe confirma que o resolvedor consegue usar o outro destino acessível e que as consultas de nomes do aplicativo continuam funcionando.
 
-## Erros comuns
+:::predict VMs encaminhadoras de DNS regionais causaram falhas intermitentes de resolução, enquanto cargas do Azure e dois datacenters precisam de nomes privados nos dois sentidos. Que projeto gerenciado a equipe de rede deve validar?
 
+Valide o Azure DNS Private Resolver no hub com sub-redes delegadas separadas de entrada e saída, um endpoint de saída e um conjunto de regras de encaminhamento para `corp.example` direcionado aos dois servidores DNS dos datacenters. Vincule o conjunto à spoke da aplicação e confirme que rotas e regras de segurança DNS permitem os fluxos pretendidos. O peering, sozinho, não aplica o conjunto de regras à spoke.
+:::
+
+:::warning Erros comuns
 - Usar um ponto de extremidade de entrada para encaminhar consultas do Azure para o ambiente local. Clientes do Azure precisam de um ponto de extremidade de saída e de um conjunto de regras de encaminhamento.
 - Criar uma regra de saída sem vincular o conjunto de regras à rede virtual do cliente. Uma relação de emparelhamento não equivale a uma associação ao conjunto de regras.
 - Encaminhar um sufixo corporativo para um ponto de extremidade de entrada do Azure quando os registros autoritativos existem apenas no ambiente local. Escolha servidores de destino que hospedem a zona.
 - Presumir que o ponto de extremidade de entrada cria ou expõe todos os registros DNS Privados. Os links de zona e os registros ainda precisam estar corretos.
 - Esquecer rotas ou regras de firewall para os servidores DNS de destino. A configuração do resolvedor não fornece conectividade de rede.
 - Testar apenas a partir do hub. Valide a resolução em todas as redes virtuais e populações de clientes que usam o conjunto de regras.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha pontos de extremidade de entrada ou saída de acordo com a direção da consulta.
 - Trace a relação entre o ponto de extremidade, o conjunto de regras de encaminhamento, a regra, a associação à rede virtual e o destino DNS.
 - Diferencie a associação ao conjunto de regras do emparelhamento de redes virtuais e do vínculo de zona privada.
 - Diagnostique falhas de resolução e de acessibilidade considerando o cliente, o ponto de extremidade, a rota, o conjunto de regras e o servidor de destino.
 - Projete caminhos de consulta do Azure para o ambiente local e do ambiente local para o Azure quando os requisitos exigirem resolução bidirecional.
+:::
 
 ## Resumo
 

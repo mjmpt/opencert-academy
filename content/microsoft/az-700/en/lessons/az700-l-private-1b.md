@@ -41,9 +41,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A manufacturer has a private endpoint for an Azure Storage account in its production VNet. An on-premises build system reaches Azure over ExpressRoute private peering, but the storage hostname still resolves to a public address from the build network. The security team blocks public access, so builds fail despite working VNet connectivity. You must correct DNS resolution and verify the full on-premises path without changing application connection strings.
+:::
 
 ## What you need to know
 
@@ -108,22 +108,26 @@ curl -I https://stbuild01.blob.core.windows.net/
 
 The commands are diagnostic examples. The storage API may return an authorization response for an unauthenticated request even when DNS and transport work. That response is different from a timeout or name resolution error. Record resolver, returned address, TCP result, endpoint approval, and application identity result in the change ticket. If DNS is correct but the route fails, involve the network path owner. If transport works but the service denies access, check service firewall, endpoint connection state, and identity permissions.
 
-## Common pitfalls
+:::predict A hybrid client can route to the private endpoint subnet, but `nslookup` for the storage service still returns a public address from the on-premises resolver. What should the network team verify next?
+Trace the DNS path from the on-premises client through its configured resolver and forwarding rules to the Azure private DNS data. Confirm the private zone records and resolver links are visible to that client, then compare the answer with a query from the connected VNet. A route to the private endpoint does not force the service hostname to resolve privately. Do not hard-code the endpoint IP instead of using the supported name-resolution design.
+:::
 
+:::warning Common pitfalls
 - Assuming a VNet private DNS zone is visible to on-premises DNS automatically. Configure a reachable resolver and conditional forwarding.
 - Hard-coding the private IP in an application. Keep the service hostname for TLS and service routing.
 - Treating a public CNAME as proof that traffic uses the public service path. Follow the complete resolution chain and inspect the final answer.
 - Treating successful DNS as authorization. Check endpoint approval, service network policy, and identity separately.
 - Testing only from an Azure VM. Repeat DNS and route tests from the actual on-premises client network.
 - Replacing an active public DNS zone with a private zone without accounting for other records and clients.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Plan private DNS zone links and zone groups for endpoint name resolution.
 - Connect on-premises DNS to Azure private zones through a supported resolver and conditional forwarding.
 - Trace the route from the hybrid client to the private endpoint address over VPN or ExpressRoute.
 - Distinguish DNS failure, route failure, endpoint approval, service firewall, and identity denial.
 - Preserve the service FQDN so TLS and application connection behavior remain valid.
+:::
 
 ## Summary
 

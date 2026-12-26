@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional healthcare provider is moving its claims application into Azure. The application VNet must reach a shared services VNet and send inspection-bound traffic through a firewall appliance in the hub. A direct peering design appears to work in a diagram, but traffic from one spoke cannot reach a second spoke through the hub. You need to make the forwarding model explicit before the change window.
+:::
 
 ## What you need to know
 
@@ -104,22 +104,27 @@ The review then tests a representative flow in both directions. From the VM, a T
 | NVA service chaining | Traffic must pass through inspection or a custom appliance | UDR association, IP forwarding, appliance policy and symmetric return path |
 | UDR to a gateway | A subnet needs a deliberate route toward an on-premises gateway | Gateway route propagation, forced-tunnel intent and service-specific constraints |
 
-## Common pitfalls
+:::predict The claims spoke `10.42.1.0/24` has a route to `10.80.4.0/24` through hub NVA `10.40.1.4`, but the connection fails after the forward path reaches the appliance. What should the change owner check before adjusting the route?
 
+Confirm the route table is associated with the source subnet, the NVA interface and policy allow the intended flow, and the database-side return route traverses the compatible hub inspection path. Compare effective routes and appliance evidence in both directions. A route entry or peering state alone does not establish end-to-end connectivity.
+:::
+
+:::warning Common pitfalls
 - Assuming hub peering automatically connects spokes. Peering is nontransitive, so add an explicit routing architecture.
 - Treating peering as a firewall. Network security groups and appliance rules still control traffic.
 - Adding a UDR but forgetting to associate its route table with the source subnet. The route then has no effect on that subnet.
 - Sending traffic to an NVA without enabling forwarding or allowing the flow in its policy. Check the appliance and Azure interface settings.
 - Troubleshooting only the forward route. Stateful inspection often needs a compatible return path.
 - Treating an NSG allow result as end-to-end proof. Check DNS, routing, firewall policy, listener state, and the reply route separately.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Recognize that VNet peering is nontransitive and requires nonoverlapping address spaces.
 - Select gateway transit settings when a spoke should use a peer's gateway.
 - Use UDRs to select a next hop for a subnet and identify where the route table must be associated.
 - Distinguish direct peering from service chaining through an NVA.
 - Choose Network Watcher diagnostics based on whether the question concerns NSG filtering, selected next hop, or end-to-end connectivity.
+:::
 
 ## Summary
 

@@ -44,9 +44,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional hospital is moving its patient scheduling systems to Azure. The network team needs predictable private connectivity from two data centers, access to Azure in another geopolitical region for recovery, and a design that can survive a provider or peering-location outage. The procurement team has received quotes for ExpressRoute Local, Standard, Premium, and ExpressRoute Direct, but those names describe different decisions.
+:::
 
 ## What you need to know
 
@@ -131,22 +131,26 @@ az network express-route list --resource-group rg-network --output table
 
 Replace the resource group with the approved environment. Compare circuit names, locations, tiers and provider states with the design record. This check is one input to the review, not proof that provider paths are physically diverse.
 
-## Common pitfalls
+:::predict The hospital needs private connectivity from two datacenters, access to Azure in another geopolitical region, and resilience to a provider or peering-location outage; which ExpressRoute decisions must be separated?
+Select circuit tier and bandwidth for service reach and capacity, evaluate ExpressRoute Direct only if its dedicated-port model fits, and design separate circuit/site resilience for the stated failures. Confirm cross-region reach requirements and test routing; a single circuit's redundancy does not protect every provider site.
+:::
 
+:::warning Common pitfalls
 - Treating the two Microsoft edge connections in one circuit as protection from a provider or site outage. Use separate locations and diverse paths when the requirement includes those failures.
 - Confusing Premium with ExpressRoute Direct. Premium is a reach tier; Direct is a physical connectivity model.
 - Assuming circuit bandwidth is independently available to every peering. It is shared, and end-to-end throughput has other constraints.
 - Selecting a tier from a region name alone. Check the peering location, associated Azure regions and geography boundaries in current documentation.
 - Enabling Global Reach when the actual requirement is VNet access. Global Reach joins customer sites; VNet access uses circuit peering and a gateway connection.
 - Calling a circuit resilient because it has redundant BGP sessions. Validate independent provider, customer-edge and site paths.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Choose between provider connectivity models and ExpressRoute Direct based on the handoff requirement.
 - Distinguish Local, Standard and Premium reach.
 - Match Global Reach and FastPath to their intended use cases.
 - Design resiliency across separate circuits and peering locations.
 - Account for shared circuit bandwidth, BGP routing and prefix planning.
+:::
 
 ## Summary
 

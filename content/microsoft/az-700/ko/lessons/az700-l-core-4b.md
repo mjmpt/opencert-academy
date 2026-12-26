@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: ko
 title: DDoS 보호를 적용하고 네트워크 보안 결과 평가
 summary: DDoS 보호 범위를 확인하고 공격 원격 분석을 Defender for Cloud 보안 태세 권장 사항 및 모델링된 공격 경로와 구분합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: Azure DDoS Protection overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides enhanced DDoS mitigation features to defend against DDoS attacks
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+  title: Secure score and security controls (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - The secure score aggregates security findings into a single score
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 예정된 이벤트 중 공개 티켓팅 서비스에 대량의 인바운드 트래픽이 발생합니다. 네트워크 팀은 DDoS 보호가 구성되어 있는지, 공격 원격 분석을 어디서 검토하는지, 노출된 네트워크 리소스에 관한 별도의 Defender for Cloud 결과를 어떻게 우선순위화할지 확인해야 합니다. 보안 관리자는 공격 완화와 보안 태세 권장 사항을 구분하는 근거를 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -52,22 +75,71 @@ DDoS 원격 분석은 보호 기능이 공격을 탐지하거나 완화했는지
 | Cloud Security Explorer | 조사 쿼리에 부합하는 리소스와 관계 | 클라우드 보안 분석가 |
 | WAF 로그 | 애플리케이션 계층 요청 검사 및 규칙 결과 | 애플리케이션 보안 팀 |
 
-## 흔히 발생하는 실수
+:::predict 공용 애플리케이션 IP는 DDoS Network Protection과 연결된 VNet에 속하지만 Defender for Cloud에는 권장 사항과 민감한 워크로드로 이어지는 공격 경로도 표시된다. 이것이 실제 공격의 증거인가? 각 팀은 무엇을 확인해야 하는가?
+아니다. 실제 네트워크 계층 이벤트의 증거는 DDoS 모니터링 및 완화 텔레메트리다. 권장 사항은 보안 태세의 격차를 설명하고 공격 경로는 위험을 높일 수 있는 연결 조건을 모델링한다. 네트워크 운영팀은 보호 대상 VNet과 공용 리소스 범위를 확인하고 사고 시간대의 이벤트 텔레메트리를 살펴본다. 클라우드 보안팀은 권장 사항, 경로 노드, 리소스 관계 및 구독 범위를 검증한 뒤 적절한 시정 조치를 지정한다. 애플리케이션 담당자는 서비스 영향과 애플리케이션 및 WAF 로그를 대조한다. 실제 공격이 없어도 보안 태세 발견 사항은 신속히 수정할 가치가 있지만 침해의 증거라고 보고해서는 안 된다. 통제된 구성 변경 후 모델링된 경로가 사라졌는지와 서비스 동작이 정상인지 확인한다.
+:::
+```oca-lab
+{
+  "id": "az700-core4b-risk-triage-v1",
+  "type": "branch",
+  "title": "네트워크 위험 증거 분류",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Defender for Cloud 공격 경로에 공용 관리 엔드포인트와 민감한 워크로드가 표시된다. 사고로 판단하기 전에 무엇을 검증해야 하는가?",
+      "choices": [
+        {
+          "label": "경로 결과만으로 침해를 선언한다.",
+          "verdict": "avoid",
+          "outcome": "실행 중인 시스템의 증거가 없어 사고 주장을 뒷받침할 수 없다.",
+          "explain": "모델링된 관계만으로 공격자가 이를 이용했다고 볼 수 없다."
+        },
+        {
+          "label": "현재 리소스, 관계 및 구독 범위를 검증한다.",
+          "verdict": "best",
+          "outcome": "팀은 모델링된 경로가 여전히 적용되는지 알 수 있다.",
+          "explain": "공격 경로 분석은 위험 조건을 모델링하며 실제 경로 통과를 입증하지 않는다.",
+          "next": "signal"
+        }
+      ]
+    },
+    "signal": {
+      "prompt": "경로는 확인되었고 서비스에서 트래픽 급증도 보고되었다. 네트워크 운영팀은 DDoS 완화 활동을 평가하기 위해 어떤 증거를 사용해야 하는가?",
+      "choices": [
+        {
+          "label": "보호된 공용 IP와 시간 구간의 DDoS 모니터링 및 완화 텔레메트리를 검토한다.",
+          "verdict": "best",
+          "outcome": "팀은 보호 활동과 리소스 영향을 평가할 수 있다.",
+          "explain": "DDoS 텔레메트리는 범위 내 리소스에 대한 네트워크 계층 탐지와 완화를 보고한다."
+        },
+        {
+          "label": "Secure Score를 실시간 공격 신호로 사용한다.",
+          "verdict": "avoid",
+          "outcome": "보안 태세 증거를 런타임 텔레메트리로 잘못 해석한다.",
+          "explain": "Secure Score는 권장 사항과 제어 상태를 요약한다."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 흔히 발생하는 실수
 - DDoS 보호를 웹 애플리케이션 방화벽으로 취급합니다. 두 기능은 서로 다른 트래픽 계층과 신호를 다룹니다.
 - 구독의 모든 공용 IP가 보호된다고 가정합니다. VNet 연결과 리소스 범위를 확인합니다.
 - Defender 권장 사항을 활성 공격의 증거로 읽습니다. 권장 사항은 실시간 공격 트래픽이 아니라 보안 태세를 보고합니다.
 - 공격 경로를 침해의 증거로 취급합니다. 공격 경로는 위험 관계를 모델링하며 검증과 수정을 위한 것입니다.
 - Secure Score가 높아지면 서비스가 정상이라고 판단합니다. 보안 태세와 런타임 가용성은 서로 다른 지표입니다.
 - 쿼리 범위와 권한을 확인하지 않고 Cloud Security Explorer의 빈 결과를 신뢰합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 범위에 포함된 공용 리소스의 네트워크 계층 가용성 보호에 DDoS Network Protection을 선택합니다.
 - DDoS 완화와 WAF 검사, NSG 필터링을 구분합니다.
 - Secure Score와 권장 사항을 보안 태세 근거로 해석합니다.
 - 공격 경로 분석을 사용해 연결된 위험 조건을 파악하고, 침해를 단정하지 않습니다.
 - Cloud Security Explorer를 사용해 리소스 관계를 쿼리하고 검색 범위를 확인합니다.
+:::
 
 ## 요약
 

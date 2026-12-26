@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: zh-hant
 title: 診斷並監視 Azure 網路健康狀態
 summary: 依據網路問題的範圍與持續時間，選擇 Network Watcher 診斷、Connection Monitor 與網路深入解析。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  title: Azure Network Watcher overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides a suite of tools to monitor, diagnose, view metrics
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-insights-overview
+  title: Azure Monitor Network Insights (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - It also provides access to network monitoring capabilities like Connection monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某零售平台團隊收到通報，指出某個區域的結帳 VM 偶爾無法連線至付款端點。服務台有 VM 健康狀態指示燈呈綠色的螢幕截圖，卻沒有封包遺失、路由選擇或相關網路元件的證據。營運主管要求建立可重複執行的診斷流程，以及能偵測下一次事件的監視檢視畫面。
+:::
 
 ## 必須了解的內容
 
@@ -55,22 +78,26 @@ Azure Monitor for Networks 與 Network Watcher 相輔相成。Network Watcher �
 | 網路深入解析 | 哪些資源與拓撲脈絡有助於解釋問題？ | 資源檢視、拓撲與診斷入口 |
 | 封包擷取 | 選取介面上有哪些封包？ | 用於限定範圍分析的通訊協定層級擷取資料 |
 
-## 常見陷阱
+:::predict 結帳 VM 間歇性回報 TCP 443 失敗，IP flow verify 顯示指定的輸出連線組合獲准，而 Next hop 選取預期的虛擬設備。團隊接下來應收集哪項證據，以區分暫時性路徑問題與應用程式中斷？
+在具代表性的結帳 VM 上對付款端點執行 Connection Monitor，涵蓋足以觀察的時間範圍，並將可達性、延遲與封包遺失結果和設備記錄及應用程式時間戳記交叉比對。NSG 已允許的判定與預期路由縮小了待查問題，但兩者都不能證明設備已轉送流量，也不能證明付款接聽程式有回應。單次成功的 Connection troubleshoot 結果也無法排除間歇性遺失。保持測試端點與通訊協定一致，記錄使用主機名稱或位址，並比較監視與服務記錄中相同的時間範圍。若監視顯示路徑穩定但應用程式錯誤持續，應用程式負責人可調查接聽程式或相依服務的健康狀態。若劣化與設備事件吻合，網路團隊便有明確的路徑問題可調查。
+:::
 
+:::warning 常見陷阱
 - 使用 IP flow verify 證明應用程式端對端健康狀態。它回報的是安全性規則決策，不是接聽程式狀態。
 - 問題是 NSG 拒絕流量時，卻執行 Next hop。它回報路由資訊，不會評估規則。
 - 使用單次 Connection troubleshoot 測試處理間歇性問題。應設定持續監視以反覆觀察。
 - 把拓撲視覺化當成已選取路由的證明。請在來源介面確認有效路由。
 - 混淆流量記錄與封包擷取。流量記錄是中繼資料，不會顯示應用程式承載資料。
 - 比較不同時間範圍或不同目標的監視資料。進行關聯分析前，請先對齊端點、通訊協定與時間戳記。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 將 IP flow verify 對應至 NSG 允許或拒絕流量的問題。
 - 將 Next hop 對應至路由選擇問題。
 - 區分單次 troubleshoot 測試與持續執行的 Connection Monitor 測試。
 - 使用網路深入解析掌握拓撲與資源脈絡，然後直接驗證路由與原則。
 - 需要通訊協定層級證據時選擇封包擷取，並控制擷取範圍。
+:::
 
 ## 摘要
 

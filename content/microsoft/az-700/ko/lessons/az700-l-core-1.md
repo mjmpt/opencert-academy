@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: ko
 title: Azure 네트워크 주소 공간 및 서브넷 레이아웃 계획
-summary: 겹치지 않는 주소 범위를 선택하고, Azure 예약 주소와 서비스 요구 사항에 맞게 서브넷 크기를 정하며, 연결성과 복원력을 고려해
-  공용 IP 리소스를 계획합니다.
+summary: 겹치지 않는 주소 범위를 선택하고, Azure 예약 주소와 서비스 요구 사항에 맞게 서브넷 크기를 정하며, 연결성과 복원력을 고려해 공용 IP 리소스를 계획합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses
+  title: Public IP addresses (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Public IP addresses allow Internet resources to communicate inbound to Azure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 지역 유통 회사가 창고 애플리케이션을 Azure로 이전하고 있습니다. 제안된 10.40.0.0/16 범위는 VPN으로 연결할 파트너 네트워크와 겹치며, 초안의 서브넷 계획에는 프라이빗 엔드포인트를 배포할 여유 공간이 없습니다. 랜딩 존을 배포하기 전에 주소 계획을 수정해 달라는 요청을 받았습니다.
+:::
 
 ## 알아야 할 내용
 
@@ -81,22 +103,73 @@ az network vnet subnet create \
 
 인터넷에 노출되는 애플리케이션에 안정적인 프런트엔드가 필요하면 팀은 Standard 정적 공용 IP를 만들고 선택한 인그레스 서비스에 연결합니다. 안정적인 주소는 DNS와 파트너 허용 목록 관리를 단순하게 하지만, 해당 서비스와 지역에서 공용 IP 리소스를 지원해야 합니다. 배포 검토에서는 영역 중복 프런트엔드의 사용 가능 여부와 백엔드에 독립적인 상태 기반 장애 조치가 있는지도 확인합니다.
 
-## 흔히 발생하는 문제
+:::predict 제안된 VNet 범위 `10.40.0.0/16`은 VPN으로 연결해야 하는 파트너 범위와 겹치지만 IPAM에서 `172.22.0.0/16`은 사용되지 않은 것으로 확인된다. 배포 전에 검토자가 요구해야 하는 주소 결정은 무엇인가?
 
+겹치는 범위를 거부하고 승인된 비중복 `172.22.0.0/16` 계획을 사용한다. 허브와 스포크에 서로 다른 접두사를 할당하고 Private Endpoint용 별도 서브넷을 유지하며 향후 통합용 예약 블록을 기록한다. 승인 전에 IPAM에서 현재 및 계획된 파트너, 지사, 컨테이너, VNet 범위를 모두 다시 확인한다.
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "주소 계획 충돌 해결",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "초안의 `10.40.0.0/16`은 VPN 연결에 필요한 파트너 범위와 겹친다. 검토자는 무엇을 해야 하는가?",
+      "choices": [
+        {
+          "label": "파트너가 다른 리소스 그룹을 사용하므로 `10.40.0.0/16`을 유지한다.",
+          "verdict": "avoid",
+          "outcome": "주소 충돌이 그대로 남아 경로 선택이 모호해질 수 있다.",
+          "explain": "리소스 그룹 경계는 주소 라우팅을 바꾸거나 겹침을 없애지 않는다."
+        },
+        {
+          "label": "겹침을 거부하고 IPAM이 계획된 연결 전반에 대해 확인한 뒤 비중복 범위를 승인한다.",
+          "verdict": "best",
+          "outcome": "VNet 계획이 모호한 파트너 경로 없이 연결될 수 있다.",
+          "explain": "겹치는 후보는 확인된 VPN 피어와 충돌한다. IPAM과 전체 연결 목록으로 대안이 있는지 확인한다.",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "IPAM에서 `172.22.0.0/16`이 사용되지 않았음을 확인했다. 최종 계획에 무엇을 기록해야 하는가?",
+      "choices": [
+        {
+          "label": "전체 범위를 애플리케이션 서브넷 하나에 할당하고 배포 후 서비스 경계를 검토한다.",
+          "verdict": "avoid",
+          "outcome": "전용 서비스 요구와 향후 확장에 대해 검토된 경계가 남지 않는다.",
+          "explain": "Private Endpoint 정책 요구 사항과 예상 규모를 포함해 배포 전에 서브넷의 크기와 목적을 계획해야 한다."
+        },
+        {
+          "label": "검토된 허브 및 스포크 접두사를 할당하고 별도의 Private Endpoint 서브넷을 예약하며 향후 통합 공간을 문서화한다.",
+          "verdict": "best",
+          "outcome": "승인된 계획에는 현재 및 계획된 네트워크 서비스를 위한 명시적 여유가 있다.",
+          "explain": "이 단원 예시는 서로 다른 `/20` 허브 및 스포크 범위를 사용하고 소유자가 없는 서브넷을 만들지 않도록 통합용 `/24`를 예약한다."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 흔히 발생하는 문제
 - 서브넷의 모든 주소를 할당 가능하다고 계산합니다. 각 서브넷의 전체 주소에서 Azure가 예약하는 IPv4 주소 5개를 뺍니다.
 - VPN의 Azure 측만 계획합니다. 접두사를 선택하기 전에 파트너, 지사, 컨테이너 및 향후 VNet 범위를 조사합니다.
 - 서로 다른 리소스 그룹에 있다는 이유로 서브넷 접두사를 겹치게 설정합니다. 리소스 그룹 경계는 IP 라우팅에 영향을 주지 않습니다.
 - 요구 사항에 프라이빗 엔드포인트나 관리형 인그레스가 더 적합한데도 공용 IP를 사용합니다. 공용 연결은 공격 표면을 넓히고 제어를 복잡하게 만들 수 있습니다.
 - 파트너 허용 목록의 엔드포인트에 동적 주소를 선택합니다. 사용자가 주소가 계속 고정되어 있기를 기대한다면 안정적인 할당을 사용합니다.
 - 영역 중복 공용 IP만으로 애플리케이션 가용성이 보장된다고 가정합니다. 프런트엔드와 백엔드의 장애 조치 설계도 확인합니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - Azure가 예약하는 주소 5개를 제외하고 할당 가능한 IPv4 용량을 계산합니다.
 - VNet과 연결된 네트워크 간 주소 중복을 설계 차단 요인으로 식별합니다.
 - 서브넷과 계획된 서비스 확장을 위한 공간이 남도록 주소 접두사를 선택합니다.
 - VNet 주소 공간과 서브넷에 할당되는 더 작은 접두사를 구분합니다.
 - 명시된 종속성과 복원력 요구 사항에 맞춰 정적 또는 동적 공용 IP 동작과 영역 지정 또는 영역 중복 방식을 선택합니다.
+:::
 
 ## 요약
 

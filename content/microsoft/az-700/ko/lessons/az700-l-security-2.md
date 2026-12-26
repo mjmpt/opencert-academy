@@ -1,15 +1,41 @@
 ---
 id: az700-l-security-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
 lang: ko
 title: Azure Firewall 배포 및 관리와 보안 허브
-summary: Azure Firewall 규칙 유형, 배포 형태, 정책 범위를 선택한 다음 Firewall Manager를 통해 라우팅과 관리를
-  검증합니다.
+summary: Azure Firewall 규칙 유형, 배포 형태, 정책 범위를 선택한 다음 Firewall Manager를 통해 라우팅과 관리를 검증합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+  - It's a fully stateful firewall as a service
+  - 'Azure Firewall is available in three SKUs: Basic, Standard, and Premium'
+- url: https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal
+  title: Deploy and configure Azure Firewall using the Azure portal (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - create a simplified single virtual network with two subnets
+  - Configure an application rule to allow access to www.google.com
+  - The www.google.com request should succeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 보험사가 보험금 청구 애플리케이션을 Azure로 이전하고 있습니다. 보안팀은 아웃바운드 트래픽 검사, 통제된 인바운드 서비스 게시, 중앙에서 검토할 수 있는 단일 정책 모델을 요구합니다. 네트워크 팀에는 허브 VNet과 여러 워크로드 스포크가 있지만, 현재 규칙은 별도의 어플라이언스에 분산되어 있고 변경 티켓을 감사하기 어렵습니다. 이 레슨에서는 지원되는 Azure Firewall 설계를 선택하고 적절한 범위에 정책을 적용합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -74,22 +100,31 @@ az network firewall policy rule-collection-group create \
 
 보안 Virtual WAN 허브의 워크플로는 다릅니다. 가상 허브를 만들거나 선택하고, Firewall Manager를 통해 보안 허브 기능을 활성화한 다음 방화벽 배포 설정을 선택하고 정책을 연결합니다. 그 후 라우팅 의도 또는 허브 라우팅을 구성해 원하는 트래픽 유형이 검사를 통과하도록 합니다. 어떤 트래픽이 보안 허브를 통해 라우팅되고 어떤 트래픽이 로컬에 남는지 확인하세요. 이렇게 하면 정책을 연결하기만 해도 모든 경로가 바뀐다고 잘못 가정하는 일을 방지할 수 있습니다.
 
-## 일반적인 실수
+### 작업 사례: 방화벽 증거 검토
 
+방화벽으로 가는 경로는 증거의 일부일 뿐이다. 워크로드 NIC에서 정확한 대상의 유효 경로를 확인하고 다음 홉이 의도된 방화벽인지 검증한다. 방화벽에 예상 정책이 연결되었는지, 규칙 컬렉션 그룹과 우선순위가 활성 상태인지 확인한다. 정책이 방화벽에 연결되지 않았다면 초안 정책에서 올바른 규칙이어도 효과가 없다. 문서화된 리디렉션이나 보조 호스트 이름을 포함해 애플리케이션 요청의 원본 주소와 대상 FQDN을 확인한다.
+
+짧고 통제된 테스트 기간을 사용하고 워크로드 요청 시간과 방화벽 진단 기록을 비교한다. 거부 이벤트가 있으면 좁은 변경을 요청하기 전에 규칙과 정확한 흐름을 기록한다. 이벤트가 없으면 진단 범위에 관련 범주가 포함되는지, 경로가 실제 방화벽을 통과했는지 확인한다. 승인된 변경 후 같은 호스트 이름으로 다시 테스트하고 네트워크 이벤트와 애플리케이션 응답을 모두 검사한다. 방화벽 허용 이벤트만으로 DNS, TLS, 공급자 서비스가 성공했다고 볼 수 없다.
+:::predict 클레임 서브넷에는 허브 방화벽 경로가 있지만 공급자 API에 HTTPS 요청을 보내면 시간 초과되고 방화벽 로그에 거부 이벤트도 없다. 규칙을 넓히기 전에 변경 담당자는 무엇을 확인해야 하는가?
+원본의 유효 경로, 방화벽 정책 연결, 진단 설정, 애플리케이션 규칙의 정확한 대상 호스트 이름과 프로토콜을 확인한다. 거부 기록이 없다는 것은 트래픽이 방화벽을 우회했거나 진단이 테스트 시간을 포함하지 않았다는 뜻일 수 있다. 정책을 바꾸기 전에 시간 기록이 있는 요청을 방화벽 및 애플리케이션 로그와 비교한다. 이름이 지정된 대상 요구 사항을 광범위한 아웃바운드 TCP 허용으로 대체하지 않는다.
+:::
+
+:::warning 일반적인 실수
 - **방화벽을 배포하면 트래픽이 자동으로 방화벽에 삽입된다고 생각합니다.** 의도한 각 흐름의 유효 경로와 허브 라우팅 구성을 확인하세요.
 - **모든 웹 대상에 네트워크 규칙을 사용합니다.** 정책이 지정된 웹 서비스에 관한 것이고 프로토콜이 지원된다면 애플리케이션 규칙을 우선 사용하세요.
 - **워크로드 리소스를 방화벽 서브넷에 배치합니다.** 필요한 방화벽 서브넷을 전용으로 유지하고 현재 배포 지침에 따라 주소 크기를 검증하세요.
 - **상속 관계를 확인하지 않고 하위 정책을 편집합니다.** 규칙을 변경하기 전에 상위 및 하위 정책 체인과 유효 우선순위를 확인하세요.
 - **Manager를 데이터 평면과 혼동합니다.** Firewall Manager는 배포를 구성하고 관리하며, Azure Firewall은 트래픽을 평가합니다.
 - **연결 성공이 검사를 입증한다고 가정합니다.** 경로와 로그를 확인하세요. 워크로드가 우회 경로로 대상에 연결했을 수 있습니다.
+:::
 
-## 시험 핵심
-
+:::exam-lens 시험 핵심
 - 트래픽 요구 사항을 네트워크, 애플리케이션 또는 NAT 규칙에 대응시킵니다.
 - 문서화된 기능과 배포 요구 사항에 따라 지원되는 방화벽 SKU를 선택합니다.
 - Firewall Policy와 Firewall Manager의 역할을 구분합니다.
 - 허브 및 스포크 경로에서 트래픽이 Azure Firewall을 통과하도록 보내는 방식을 설명합니다.
 - 보안 Virtual WAN 허브에는 적절한 배포 및 라우팅 구성이 필요함을 이해합니다.
+:::
 
 ## 요약
 

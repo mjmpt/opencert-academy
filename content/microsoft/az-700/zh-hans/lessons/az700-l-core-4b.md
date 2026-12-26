@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: zh-hans
 title: 应用 DDoS 防护并评估网络安全发现
 summary: 验证 DDoS 防护范围，并区分攻击遥测、Defender for Cloud 安全态势建议和建模攻击路径。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: Azure DDoS Protection overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides enhanced DDoS mitigation features to defend against DDoS attacks
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+  title: Secure score and security controls (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - The secure score aggregates security findings into a single score
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某公共票务服务在预定活动期间遭遇大量入站流量。网络团队需要确认是否已配置 DDoS 防护、在哪里查看攻击遥测，以及如何优先处理 Defender for Cloud 中有关暴露网络资源的独立发现。安全经理希望获得证据，以区分攻击缓解与安全态势建议。
+:::
 
 ## 需要了解的内容
 
@@ -52,22 +75,71 @@ DDoS 遥测回答防护是否检测或缓解了攻击，以及受保护资源的
 | Cloud Security Explorer | 与调查查询匹配的资源及其关系 | 云安全分析师 |
 | WAF 日志 | 应用程序层请求检查和规则结果 | 应用程序安全团队 |
 
-## 常见误区
+:::predict 某个公共应用程序 IP 属于已关联 DDoS Network Protection 的 VNet，但 Defender for Cloud 还显示一项建议以及一条指向敏感工作负载的攻击路径。这是否能证明正在遭受攻击？各团队应分别检查什么？
+不能。实时网络层事件的证据应来自 DDoS 监控和缓解遥测数据。该建议描述的是安全状况缺口，而攻击路径则对可能增加风险的关联条件进行建模。网络运维团队应确认受保护 VNet 和公共资源的范围，并检查事件时段的遥测数据。云安全团队应核实该建议、路径节点、资源关系和订阅范围，然后分派有针对性的修复工作。应用程序负责人应将服务影响与应用程序及 WAF 日志关联起来。即使没有正在发生的攻击，安全状况发现也可能需要尽快修复，但不能把它报告为已遭入侵的证据。完成受控配置更改后，应检查建模路径是否已消失，以及服务运行是否仍然正常。
+:::
+```oca-lab
+{
+  "id": "az700-core4b-risk-triage-v1",
+  "type": "branch",
+  "title": "排查网络风险证据",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Defender for Cloud 的一条攻击路径列出了公共管理终结点和敏感工作负载。在将其认定为事件之前，应核实什么？",
+      "choices": [
+        {
+          "label": "仅凭路径结果就宣布已遭入侵。",
+          "verdict": "avoid",
+          "outcome": "运行时证据不足以支持事件结论。",
+          "explain": "建模得出的关系不能证明攻击者曾利用该关系。"
+        },
+        {
+          "label": "核实当前资源、资源关系和订阅范围。",
+          "verdict": "best",
+          "outcome": "团队能够确认建模路径是否仍然适用。",
+          "explain": "攻击路径分析用于建立风险条件模型，不能证明攻击者实际经过该路径。",
+          "next": "signal"
+        }
+      ]
+    },
+    "signal": {
+      "prompt": "路径已确认，且服务报告流量激增。网络运维团队应使用哪些证据评估 DDoS 缓解活动？",
+      "choices": [
+        {
+          "label": "检查受保护公共 IP 在相关时段内的 DDoS 监控和缓解遥测数据。",
+          "verdict": "best",
+          "outcome": "团队能够评估防护活动及其对资源的影响。",
+          "explain": "DDoS 遥测数据会报告范围内资源的网络层检测和缓解情况。"
+        },
+        {
+          "label": "把 Secure Score 当作实时攻击信号。",
+          "verdict": "avoid",
+          "outcome": "把安全状况证据误当成运行时遥测数据。",
+          "explain": "Secure Score 汇总建议和控制状态。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见误区
 - 把 DDoS 防护当作 Web 应用程序防火墙。两者针对不同的流量层和信号。
 - 假设订阅中的每个公共 IP 都受到保护。应验证 VNet 关联和资源范围。
 - 把 Defender 建议当作正在发生攻击的证据。它报告的是安全态势，而非实时攻击流量。
 - 把攻击路径当作已遭入侵的证明。它建模风险关系，需要验证并修复。
 - 把更高的安全分数当作服务运行正常的证明。安全态势和运行时可用性是不同的衡量指标。
 - 不检查查询范围和权限，就相信 Cloud Security Explorer 的空结果。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 选择 DDoS Network Protection，为范围内的公共资源提供网络层可用性防护。
 - 区分 DDoS 缓解、WAF 检查和 NSG 流量筛选。
 - 将安全分数和建议解读为安全态势证据。
 - 使用攻击路径分析了解相关联的风险条件，而不是断言发生了入侵。
 - 使用 Cloud Security Explorer 查询资源关系，并验证搜索范围。
+:::
 
 ## 总结
 

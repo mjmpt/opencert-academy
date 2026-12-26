@@ -1,15 +1,49 @@
 ---
 id: az700-l-private-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: pt-br
 title: Publicar um serviço com o Azure Private Link service
-summary: Criar um serviço Private Link no lado do provedor, atrás de um Standard Load
-  Balancer, gerenciar aprovações e planejar a conexão do ponto de extremidade do consumidor.
+summary: Criar um serviço Private Link no lado do provedor, atrás de um Standard Load Balancer, gerenciar aprovações e planejar a conexão do ponto
+  de extremidade do consumidor.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+  title: What is Azure Private Link service? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link service is the reference to your own service
+  - Your service that is running behind Azure Standard Load Balancer
+  - Consumers to your service can access it privately from their own VNets
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma plataforma financeira expõe uma API de relatórios consumida por aplicativos em várias assinaturas do Azure. Atualmente, a equipe do serviço publica um ponto de extremidade público e compartilha chaves de acesso com cada consumidor. A equipe de segurança quer que cada consumidor se conecte pela própria rede virtual e que o provedor aprove cada conexão. Você é responsável por projetar o lado do provedor com o Azure Private Link service e explicar o fluxo de trabalho do ponto de extremidade privado do consumidor.
+:::
 
 ## O que você precisa saber
 
@@ -63,28 +97,78 @@ Um bom registro de aceitação contém a ID do recurso do ponto de extremidade, 
 Um diagrama de rede simples é:
 
 ```text
-Consumer app -> consumer private endpoint IP -> Private Link fabric
-             -> provider NAT IP -> Standard Load Balancer -> service instances
+Aplicativo consumidor -> IP do endpoint privado do consumidor -> malha Private Link
+             -> IP NAT do provedor -> Standard Load Balancer -> instâncias do serviço
 ```
 
 As setas mostram a direção da conexão. Elas não significam que o provedor pode iniciar uma sessão na VNet do consumidor. Se um revisor de segurança solicitar o endereço de origem original do consumidor no back-end, explique o comportamento NAT do lado do provedor e use a identidade do aplicativo ou outro sinal de identidade do cliente com suporte independente para atribuição.
 
-## Armadilhas comuns
+:::predict Um private endpoint consumidor tem IP privado e o cliente resolve o nome do serviço para esse IP, mas a conexão do provedor ainda está Pending. A equipe da aplicação deve investigar primeiro o listener do serviço?
+Primeiro verifique com os dois responsáveis a aprovação do lado do provedor e o provisionamento do endpoint. A aprovação Pending significa que a conexão ainda não pode ser usada, mesmo que o consumidor tenha interface de rede e resposta DNS. Confirme recurso, assinatura e ambiente pretendido pelo canal aprovado. Após a aprovação, teste uma solicitação autenticada e guarde o estado da conexão como evidência de aceitação.
+:::
 
+```oca-lab
+{
+  "id": "az700-private-link-provider-approval",
+  "type": "branch",
+  "title": "Verifique a aprovação do provedor e a autorização do consumidor",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "O endpoint do consumidor tem IP privado e o DNS resolve para ele, mas a conexão do provedor está Pending. O que os responsáveis pelo onboarding verificam primeiro?",
+      "choices": [
+        {
+          "label": "Confirme com o provedor o recurso e a assinatura de destino, obtenha aprovação e aguarde o provisionamento da conexão.",
+          "verdict": "best",
+          "outcome": "A conexão passa pelo limite de aprovação previsto pelo provedor antes do teste da aplicação.",
+          "explain": "O provedor controla a publicação do serviço e a aceitação da conexão. A interface de rede e a resposta DNS do consumidor não comprovam que a conexão esteja utilizável.",
+          "next": "second"
+        },
+        {
+          "label": "Substitua o endpoint por uma rota pública para que a aplicação alcance o serviço imediatamente.",
+          "verdict": "avoid",
+          "outcome": "O consumidor contorna a conexão privada pretendida enquanto a solicitação do provedor continua pendente.",
+          "explain": "Uma solicitação pendente não é uma conexão aprovada. Confirme recurso e solicitante pelo canal aprovado e aguarde aprovação e provisionamento do provedor."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "A conexão está Approved e a solicitação da API chega ao serviço, que retorna erro de autorização. O que as duas equipes verificam em seguida?",
+      "choices": [
+        {
+          "label": "Aprove todas as solicitações pendentes de consumidores porque a conectividade por IP privado prova que os clientes são confiáveis.",
+          "verdict": "avoid",
+          "outcome": "Consumidores não verificados podem ganhar um caminho enquanto o erro de autorização da aplicação continua sem solução.",
+          "explain": "A localização em rede privada não comprova identidade nem permissão do chamador. Aprove somente a conexão pretendida e aplique autorização da aplicação separadamente."
+        },
+        {
+          "label": "Revise a identidade da aplicação e a decisão de autorização da solicitação; mantenha o caminho do private endpoint.",
+          "verdict": "best",
+          "outcome": "As equipes separam conectividade de rede da decisão de acesso da aplicação ao serviço.",
+          "explain": "Private Link fornece conectividade privada, não autorização da aplicação. Verifique a identidade do chamador e as permissões do serviço sem ampliar o acesso de rede."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Chamar o recurso do provedor de ponto de extremidade privado. O provedor publica um Private Link service; o consumidor cria o ponto de extremidade privado.
 - Usar um Basic Load Balancer na arquitetura padrão do Private Link service. O caminho de serviço documentado exige um Standard Load Balancer.
 - Tratar os IPs NAT como endereços dos pontos de extremidade do consumidor. Eles são endereços de origem traduzidos do lado do provedor.
 - Esquecer que a aprovação pendente bloqueia o tráfego. Verifique o estado da conexão nos dois lados.
 - Presumir que o provedor pode iniciar conexões com consumidores. O consumidor inicia a conexão unidirecional.
 - Usar a conectividade privada como único controle de autorização. Aplique também a identidade do aplicativo e o privilégio mínimo.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Distinguir o Private Link service do lado do provedor do ponto de extremidade privado do lado do consumidor.
 - Identificar o Standard Load Balancer e a sub-rede NAT do provedor na arquitetura padrão do serviço.
 - Usar o alias ou a ID do recurso e o sub-recurso de destino correto para a conexão do consumidor.
 - Interpretar os estados de conexão pendente, aprovado, rejeitado e desconectado.
 - Escolher Private Link service, ponto de extremidade de serviço ou emparelhamento de VNet de acordo com o escopo exigido e o limite de confiança.
+:::
 
 ## Resumo
 

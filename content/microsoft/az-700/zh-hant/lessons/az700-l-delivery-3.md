@@ -1,14 +1,61 @@
 ---
 id: az700-l-delivery-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: zh-hant
 title: 設定 Front Door 路由、來源、TLS、快取與規則
 summary: 從端點和網域建立 Front Door 要求路徑，經過路由和來源群組，再套用 TLS、快取、加速和 URL 規則。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-endpoints
+  title: Configure an Azure Front Door route (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Configure all URL path patterns that this route accepts
+  - Azure Front Door determines the traffic based on exact match first
+  - Specify whether HTTPS is enforced for the incoming HTTP requests
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain
+  title: Configure HTTPS on a custom domain (Microsoft Learn)
+  checked: '2026-12-17'
+  expect:
+  - an Azure Front Door-managed certificate
+  - customer-managed certificate (BYOC)
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-caching
+  title: Caching with Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - When caching is configured on your route, the edge site
+  - Static assets such as images, CSS, and JavaScript files
+  - Only requests that use the GET request method are cacheable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家區域媒體公司正將客戶入口網站移至 Azure Front Door 之後。變更工單要求使用一個全球主機名稱、位於不同區域的兩個 Web 來源、為客戶提供 HTTPS，並將舊主機名稱重新導向。發行經理也希望靜態資產能在靠近使用者的位置快取，同時讓 API 呼叫繼續送達應用程式。你必須從端點到路由，再到來源群組，建立要求路徑，接著設定 TLS 和規則，並避免混淆邊緣行為與應用程式行為。
+:::
 
 ## 必須了解的內容
 
@@ -84,23 +131,72 @@ curl -I https://portal.contoso.example/assets/app.8f31.js
 
 請分開測試舊主機名稱的重新導向。瀏覽器可能會記住永久重新導向，因此請先使用暫時測試網域，或使用不會保留重新導向狀態的用戶端。確認 `Location` 值，然後驗證目的地路由。如果使用重寫，請確認瀏覽器位址維持不變，而且來源收到應用程式預期的重寫路徑。
 
-## 常見陷阱
+:::predict 媒體入口網站的路由將 `/assets/*` 提供給儲存體來源群組，並將 `/api/*` 提供給兩個區域應用程式來源。部署後使用者回報資產過期，但 API 回應仍是最新的。團隊應先檢查什麼？
+檢查資產路由的快取行為和該特定版本資產的回應標頭，再確認測試是否命中邊緣快取。Front Door 可以在不重新向來源擷取的情況下提供快取回應，因此成功回應本身無法證明儲存體來源已有新物件。比較唯一版本的資產，或使用團隊受控的快取清除程序，並確認路由將 `/assets/*` 傳送到預期的儲存體來源群組。API 行為要分開檢查，因為這些回應不應套用靜態資產快取假設。若直接受控檢查時來源本身回傳舊內容，請調查部署；若只有邊緣回應過期，則先檢查快取能力和路由設定，再考慮變更來源優先順序或 DNS。
+:::
+```oca-lab
+{
+  "id": "az700-delivery3-frontdoor-cache-v1",
+  "type": "branch",
+  "title": "追蹤過期的資產回應",
+  "start": "asset",
+  "nodes": {
+    "asset": {
+      "prompt": "入口網站部署後，Front Door 端點上的 `/assets/app.js` 看起來是舊版。儲存體來源已有新版本。工程師應先檢查什麼？",
+      "choices": [
+        {
+          "label": "尚未檢查資產路由前就變更來源優先順序。",
+          "verdict": "avoid",
+          "outcome": "沒有來源健康問題的證據，卻先變更容錯移轉偏好。",
+          "explain": "症狀涉及快取中的資產內容，而非來源是否符合資格。"
+        },
+        {
+          "label": "檢查路由快取行為、回應標頭，以及測試是否命中邊緣快取。",
+          "verdict": "best",
+          "outcome": "團隊可以區分快取交付問題與來源部署問題。",
+          "explain": "快取命中可以不重新向來源擷取內容就回傳資料。",
+          "next": "api"
+        }
+      ]
+    },
+    "api": {
+      "prompt": "同一版本的 API 回應仍是最新的。調查資產快取時，團隊應如何驗證 API 路由？",
+      "choices": [
+        {
+          "label": "測試 API 路徑，並分別檢查其路由、回應標頭和後端記錄。",
+          "verdict": "best",
+          "outcome": "檢查 API 路由時不會假設它沿用靜態資產的快取行為。",
+          "explain": "不同路由和回應語意可能使用不同的快取設定。"
+        },
+        {
+          "label": "假設 API 回應證明資產請求剛從儲存體取得內容。",
+          "verdict": "avoid",
+          "outcome": "將一條路由的證據套用到另一條路由。",
+          "explain": "資產與 API 路徑使用不同的路由與快取行為。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常見陷阱
 - 將 Front Door 當成第 4 層負載平衡器。HTTP 層級路由請使用 Front Door；若需求是原始 TCP 或 UDP 分配，請使用第 4 層服務。
 - 尚未記錄所需來源安全性就選擇層級。請確認是否需要 Private Link，以及所選來源類型是否受支援。
 - 設定來源主機名稱，卻未讓應用程式主機標頭保持一致。請分別驗證 TLS 名稱驗證和應用程式虛擬主機路由。
 - 使用只回報處理程序存在、卻無法確認應用程式能處理要求的淺層健康探查。請與應用程式負責人一起選擇並測試就緒端點。
 - 快取個人化或交易回應。請根據回應語意定義可快取性，並驗證標頭和快取索引鍵行為。
 - 混淆重新導向和重寫。重新導向會變更用戶端要求的目的地；重寫會變更 Front Door 傳送至來源的內容。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 將全球 HTTP 傳遞需求對應至 Front Door，並區分它與區域第 4 層負載平衡。
 - 根據所需安全性和傳遞功能選擇層級，包括受支援的私人來源連線。
 - 將端點、自訂網域、路由、來源群組和來源視為不同的組態物件，並追蹤其關係。
 - 選擇來源健康狀態、優先順序和權重行為，以符合一般流量分配和容錯移轉需求。
 - 區分邊緣 TLS 與端對端 TLS，並根據用戶端可見的行為選擇重新導向或重寫。
 - 判斷哪些回應可以快取，並了解加速無法修復緩慢的應用程式處理。
+:::
 
 ## 摘要
 

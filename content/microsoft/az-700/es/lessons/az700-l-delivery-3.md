@@ -1,17 +1,62 @@
 ---
 id: az700-l-delivery-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: es
-title: Configurar rutas, orígenes, TLS, almacenamiento en caché y reglas de Front
-  Door
-summary: Crear una ruta de solicitudes de Front Door desde el endpoint y el dominio
-  hasta los grupos de orígenes, y luego aplicar TLS, almacenamiento en caché, aceleración
-  y reglas de URL.
+title: Configurar rutas, orígenes, TLS, almacenamiento en caché y reglas de Front Door
+summary: Crear una ruta de solicitudes de Front Door desde el endpoint y el dominio hasta los grupos de orígenes, y luego aplicar TLS, almacenamiento
+  en caché, aceleración y reglas de URL.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-endpoints
+  title: Configure an Azure Front Door route (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Configure all URL path patterns that this route accepts
+  - Azure Front Door determines the traffic based on exact match first
+  - Specify whether HTTPS is enforced for the incoming HTTP requests
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain
+  title: Configure HTTPS on a custom domain (Microsoft Learn)
+  checked: '2026-12-17'
+  expect:
+  - an Azure Front Door-managed certificate
+  - customer-managed certificate (BYOC)
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-caching
+  title: Caching with Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - When caching is configured on your route, the edge site
+  - Static assets such as images, CSS, and JavaScript files
+  - Only requests that use the GET request method are cacheable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa regional de medios está trasladando su portal de clientes detrás de Azure Front Door. El ticket de cambio solicita un único nombre de host global, dos orígenes web en regiones separadas, HTTPS para los clientes y una redirección desde el nombre de host anterior. El responsable de la versión también quiere que los recursos estáticos se almacenen en caché cerca de los usuarios mientras las llamadas a la API siguen llegando a la aplicación. Debes crear la ruta de solicitudes desde el endpoint hasta el grupo de orígenes y luego configurar TLS y las reglas sin confundir el comportamiento del edge con el comportamiento de la aplicación.
+:::
 
 ## Lo que debes saber
 
@@ -87,23 +132,72 @@ La primera respuesta debe llegar a la ruta de la aplicación. La respuesta de la
 
 Prueba por separado la redirección del nombre de host heredado. El navegador puede recordar una redirección permanente, así que empieza con un dominio de prueba temporal o usa un cliente que no conserve el estado de redirección. Confirma el valor de `Location` y luego verifica la ruta de destino. Si se usa una reescritura, confirma que la dirección del navegador no cambie y que el origen reciba la ruta reescrita que espera la aplicación.
 
-## Errores habituales
+:::predict Una ruta del portal multimedia entrega `/assets/*` desde un grupo de orígenes de almacenamiento y `/api/*` desde dos orígenes regionales de aplicación. Tras una implementación, los usuarios informan que los recursos siguen desactualizados, mientras que las respuestas de la API están al día. ¿Qué debería inspeccionar primero el equipo?
+Inspeccione el comportamiento de caché de la ruta de recursos y los encabezados de respuesta del recurso versionado exacto; luego determine si la prueba está recibiendo un acierto de caché en el borde. Front Door puede servir una respuesta almacenada en caché sin solicitar datos nuevos al origen, por lo que una respuesta correcta no demuestra que el origen de almacenamiento tenga el objeto nuevo. Compare un recurso versionado único o use el procedimiento controlado de purga de caché del equipo, y confirme que la ruta envía `/assets/*` al grupo de orígenes de almacenamiento previsto. Compruebe por separado el comportamiento de la API, porque esas respuestas no deben heredar las suposiciones de caché de los recursos estáticos. Si el propio origen devuelve contenido desactualizado en una comprobación directa y controlada, investigue la implementación. Si solo la respuesta del borde está desactualizada, revise la posibilidad de almacenamiento en caché y la configuración de la ruta antes de cambiar las prioridades de origen o DNS.
+:::
+```oca-lab
+{
+  "id": "az700-delivery3-frontdoor-cache-v1",
+  "type": "branch",
+  "title": "Rastrear una respuesta desactualizada de un recurso",
+  "start": "asset",
+  "nodes": {
+    "asset": {
+      "prompt": "Después de implementar una nueva versión del portal, `/assets/app.js` parece antiguo en el punto de conexión de Front Door. El origen de almacenamiento tiene una compilación nueva. ¿Qué debería inspeccionar primero el ingeniero?",
+      "choices": [
+        {
+          "label": "Cambiar la prioridad del origen antes de comprobar la ruta del recurso.",
+          "verdict": "avoid",
+          "outcome": "Se cambia la preferencia de conmutación por error sin evidencia de un problema de estado del origen.",
+          "explain": "El síntoma se refiere al contenido de un recurso almacenado en caché, no a la disponibilidad del origen."
+        },
+        {
+          "label": "Compruebe el comportamiento de caché de la ruta, los encabezados de respuesta y si la prueba es un acierto de caché en el borde.",
+          "verdict": "best",
+          "outcome": "El equipo podrá distinguir la entrega desde la caché de un problema de implementación en el origen.",
+          "explain": "Un acierto de caché puede devolver contenido sin solicitar datos nuevos al origen.",
+          "next": "api"
+        }
+      ]
+    },
+    "api": {
+      "prompt": "La misma versión entrega respuestas actuales de la API. ¿Cómo debería validar el equipo la ruta de la API mientras investiga la caché de recursos?",
+      "choices": [
+        {
+          "label": "Pruebe una ruta de la API e inspeccione por separado su ruta de entrega, los encabezados de respuesta y los registros del backend.",
+          "verdict": "best",
+          "outcome": "Se comprueba el enrutamiento de la API sin suponer que se comporta como la caché de recursos estáticos.",
+          "explain": "Las distintas rutas y semánticas de respuesta pueden tener configuraciones de caché diferentes."
+        },
+        {
+          "label": "Suponga que la respuesta de la API demuestra que la solicitud del recurso llegó al almacenamiento y obtuvo contenido nuevo.",
+          "verdict": "avoid",
+          "outcome": "Se aplica a otra ruta la evidencia de una ruta.",
+          "explain": "Las rutas de recursos y de la API usan rutas de entrega y comportamientos de caché diferentes."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores habituales
 - Tratar Front Door como un balanceador de carga de capa 4. Úsalo para el enrutamiento a nivel HTTP y usa un servicio de capa 4 cuando el requisito sea distribuir tráfico TCP o UDP sin procesar.
 - Elegir un nivel antes de documentar los requisitos de seguridad del origen. Comprueba si se requiere Private Link y si el tipo de origen elegido es compatible.
 - Configurar un nombre de host de origen y dejar incoherente el encabezado host de la aplicación. Verifica por separado la validación del nombre TLS y el enrutamiento del host virtual de la aplicación.
 - Usar una sonda de estado superficial que detecta que existe un proceso mientras la aplicación no puede atender solicitudes. Elige y prueba un endpoint de preparación con el responsable de la aplicación.
 - Almacenar en caché respuestas personalizadas o transaccionales. Define si se puede almacenar cada respuesta según su semántica y verifica los encabezados y el comportamiento de la clave de caché.
 - Confundir la redirección con la reescritura. Una redirección cambia el destino de la solicitud del cliente; una reescritura cambia lo que Front Door envía al origen.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocia los requisitos de entrega HTTP global con Front Door y distínguelo del balanceo regional de capa 4.
 - Selecciona un nivel según las características de seguridad y entrega necesarias, incluida la conectividad privada compatible con el origen.
 - Sigue por separado los objetos de configuración endpoint, dominio personalizado, ruta, grupo de orígenes y origen.
 - Elige el comportamiento de estado, prioridad y peso de los orígenes para satisfacer las necesidades de distribución normal y conmutación por error.
 - Distingue TLS en el edge de TLS de extremo a extremo y elige entre redirección y reescritura según el comportamiento visible para el cliente.
 - Decide qué respuestas se pueden almacenar en caché y reconoce que la aceleración no corrige el procesamiento lento de la aplicación.
+:::
 
 ## Resumen
 

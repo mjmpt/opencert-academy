@@ -1,16 +1,42 @@
 ---
 id: az700-l-security-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
 lang: fr
 title: Déployer et gérer Azure Firewall et sécuriser les hubs
-summary: Choisir les types de règles Azure Firewall, les architectures de déploiement
-  et les portées des stratégies, puis valider le routage et la gestion avec Firewall
-  Manager.
+summary: Choisir les types de règles Azure Firewall, les architectures de déploiement et les portées des stratégies, puis valider le routage et
+  la gestion avec Firewall Manager.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+  - It's a fully stateful firewall as a service
+  - 'Azure Firewall is available in three SKUs: Basic, Standard, and Premium'
+- url: https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal
+  title: Deploy and configure Azure Firewall using the Azure portal (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - create a simplified single virtual network with two subnets
+  - Configure an application rule to allow access to www.google.com
+  - The www.google.com request should succeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un assureur régional migre une application de gestion des sinistres vers Azure. La sécurité exige l’inspection du trafic sortant, la publication contrôlée du trafic entrant et un modèle de stratégie pouvant être examiné de manière centralisée. L’équipe réseau dispose d’un réseau virtuel hub et de plusieurs spokes de charge de travail, mais les règles résident actuellement dans des appliances distinctes et les tickets de modification sont difficiles à auditer. Cette leçon sélectionne une architecture Azure Firewall prise en charge et applique une stratégie à la portée appropriée.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -75,22 +101,31 @@ Suivez ces étapes de validation dans l’ordre :
 
 Pour un hub Virtual WAN sécurisé, le flux de travail est différent. Créez ou sélectionnez le hub virtuel, activez la fonctionnalité de hub sécurisé avec Firewall Manager, choisissez les paramètres de déploiement du pare-feu, associez une stratégie, puis configurez l’intention de routage ou le routage du hub afin que les classes de trafic souhaitées traversent l’inspection. Confirmez quels trafics sont acheminés par le hub sécurisé et lesquels restent locaux. Cela évite de supposer à tort que la simple association d’une stratégie modifie toutes les routes.
 
-## Pièges courants
+### Revue des preuves du pare-feu
 
+Une route vers le pare-feu ne constitue qu'une partie des preuves. Vérifiez la route effective de l'interface réseau de la charge de travail vers la destination exacte et confirmez que le prochain saut pointe vers le pare-feu prévu. Vérifiez ensuite que le pare-feu est associé à la stratégie attendue et que le groupe de collections de règles et ses priorités sont actifs. Une règle correcte dans une stratégie brouillon reste sans effet si cette stratégie n'est pas associée au pare-feu qui reçoit le trafic. Confirmez l'adresse source et le FQDN de destination de la requête applicative, y compris toute redirection documentée ou tout nom d'hôte secondaire.
+
+Utilisez une fenêtre de test courte et contrôlée et comparez l'heure de la requête de la charge de travail aux diagnostics du pare-feu. Si un refus apparaît, consignez la règle et le flux exact avant de demander une modification ciblée. Si aucun événement n'apparaît, vérifiez que les diagnostics couvrent les catégories pertinentes et que la route a bien traversé le pare-feu. Après toute modification approuvée, retestez le même nom d'hôte et inspectez l'événement réseau ainsi que la réponse applicative. Un événement autorisé du pare-feu ne prouve pas que DNS, TLS ou le service fournisseur a réussi.
+:::predict Le sous-réseau des sinistres a une route vers le pare-feu du hub, mais sa requête HTTPS vers une API fournisseur expire sans événement de refus dans les journaux du pare-feu. Que doit vérifier le responsable du changement avant d'élargir la règle ?
+Confirmez la route effective de la source, l'association de la stratégie pare-feu, les paramètres de diagnostic et le nom d'hôte et protocole exacts de destination de la règle applicative. L'absence de refus peut indiquer que le trafic contourne le pare-feu ou que les diagnostics ne couvrent pas l'intervalle de test. Comparez une requête horodatée aux journaux du pare-feu et de l'application avant de modifier la stratégie. Ne remplacez pas une exigence de destination nommée par un accès TCP sortant général.
+:::
+
+:::warning Pièges courants
 - **Considérer que le déploiement d’un pare-feu insère automatiquement le trafic dans son chemin.** Vérifiez les routes effectives et la configuration de routage du hub pour chaque flux prévu.
 - **Utiliser une règle réseau pour chaque destination Web.** Préférez une règle applicative lorsque la stratégie concerne des services Web nommés et que le protocole est pris en charge.
 - **Placer des ressources de charge de travail dans le sous-réseau du pare-feu.** Réservez le sous-réseau requis au pare-feu et vérifiez le dimensionnement des adresses conformément aux instructions de déploiement en vigueur.
 - **Modifier une stratégie enfant sans vérifier l’héritage.** Examinez la chaîne des stratégies parentes et enfants ainsi que la priorité effective avant de modifier une règle.
 - **Confondre Manager avec le plan de données.** Firewall Manager organise et gère les déploiements. Azure Firewall évalue le trafic.
 - **Supposer qu’une connectivité réussie prouve l’inspection.** Vérifiez les routes et les journaux. Une charge de travail peut atteindre une destination en empruntant un chemin de contournement.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Associer une exigence de trafic à une règle réseau, applicative ou NAT.
 - Choisir un SKU de pare-feu pris en charge en fonction des fonctionnalités documentées et des besoins de déploiement.
 - Distinguer les responsabilités de Firewall Policy de celles de Firewall Manager.
 - Décrire un chemin de routage hub et spoke qui envoie le trafic via Azure Firewall.
 - Comprendre que les hubs Virtual WAN sécurisés exigent une configuration de déploiement et de routage appropriée.
+:::
 
 ## Résumé
 

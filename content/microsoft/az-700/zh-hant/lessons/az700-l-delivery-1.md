@@ -1,14 +1,43 @@
 ---
 id: az700-l-delivery-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: zh-hant
 title: 選擇並設定 Azure Load Balancer 處理區域流量
 summary: 讓 Load Balancer 的範圍與 SKU 符合工作負載，再有意識地建構前端、後端、探查、負載平衡與輸出行為。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+  - flows are distributed according to configured
+  - backend pool instances can be Azure virtual machines
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-custom-probe-overview
+  title: Health probes in Azure Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - detects the health status of your application instances
+  - sends a request to the instances to check
+  - health probes support multiple protocols
+  - the interval value determines how frequently the health probe checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某區域性票務平台在 Virtual Machine Scale Set 上執行 API。部署期間必須在替換執行個體時維持服務可連線，營運團隊也需要穩定的輸出位址，供付款合作夥伴加入允許清單。網路工程師必須選擇適當的負載平衡範圍，並分別定義健康狀態、輸入流量分配與輸出轉譯。
+:::
 
 ## 必須了解的內容
 
@@ -75,22 +104,26 @@ az network lb rule create \
 
 部署會分階段進行。首先部署健康端點，並從允許的網路確認其回應。接著新增一個後端並確認探查狀態。然後新增規則，測試公用接聽程式與合作夥伴輸出流量。最後擴展集區並觀察健康狀態與連線分配。回復時，先移除或停用新規則，再變更現有前端；若共用公用 IP 仍由其他服務使用，請勿刪除。
 
-## 常見陷阱
+:::predict 票務 API 在前端 TCP 443 接受客戶流量，後端監聽 TCP 8443；新增探查後，集區中的所有成員都顯示不健康。變更負載平衡規則前，哪些檢查最能隔離可能原因？
+先從 Load Balancer 子網路檢查探查通訊協定、後端連接埠、就緒路徑、預期回應和網路安全規則。即使前端到後端的連接埠對應正確，探查若指向錯誤連接埠或路徑，仍可能將每個執行個體標示為不可用。確認應用程式在設定路徑回傳其文件所述的健康回應，且後端集區包含預期的擴展集。接著檢查探查狀態和規則關聯。不要依 VM 電源狀態推定後端已就緒，也不要變更輸出 SNAT 來處理輸入健康結果。成員恢復健康後，將客戶接聽程式與合作夥伴輸出路徑分開測試，因為輸入流量分配和輸出來源位址轉譯使用不同設定。
+:::
 
+:::warning 常見陷阱
 - 用 Load Balancer 執行 URL 路由。它只能查看傳輸組合，因此依主機或路徑路由時，應使用可處理 HTTP 的服務。
 - 把探查當成完整的使用者交易。探查應指出後端是否就緒，但不應因外部相依服務中斷而移除所有執行個體。
 - 假設輸入規則會讓執行個體能連線輸出。請另外設定並驗證 SNAT。
 - 把來源 IP 親和性當成共用工作階段狀態的替代方案。NAT、Proxy 或電信業者網路可能讓許多使用者集中在同一個位址後方。
 - 設定跨區域前端，卻未在其後方部署區域 Load Balancer 與健康的區域容量。
 - 在輸入 NAT 規則中重用生產前端連接埠。部署前請檢查通訊協定與連接埠是否唯一。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 將第 4 層 TCP 或 UDP 分配需求，對應到合適的 Load Balancer 範圍。
 - 區分 public 與 internal 前端，以及區域與跨區域設計。
 - 說明後端集區、規則、前端與健康探查的用途。
 - 區分負載平衡、輸入 NAT 與輸出 SNAT 需求。
 - 辨識需要 Application Gateway 等 HTTP 感知路由的情況。
+:::
 
 ## 摘要
 

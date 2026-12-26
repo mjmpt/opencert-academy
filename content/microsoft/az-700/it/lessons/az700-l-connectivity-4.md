@@ -1,15 +1,49 @@
 ---
 id: az700-l-connectivity-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: it
 title: Architettura di Virtual WAN, SKU e servizi dell’hub
-summary: Scegli un’architettura Virtual WAN e distribuisci gateway hub su larga scala,
-  in base alle esigenze di connettività di filiali e cloud.
+summary: Scegli un’architettura Virtual WAN e distribuisci gateway hub su larga scala, in base alle esigenze di connettività di filiali e cloud.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: What is Azure Virtual WAN?
+  checked: '2026-12-12'
+  expect:
+  - Azure Virtual WAN is a networking service that brings many networking
+  - Connectivity automation from Virtual WAN Partner devices
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal
+  title: Create a site-to-site connection using Virtual WAN
+  checked: '2026-12-12'
+  expect:
+  - use Virtual WAN to connect to your resources
+  - Create a virtual WAN Configure virtual hub Basic settings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub?view=azure-cli-latest
+  title: Azure CLI virtual hub reference
+  checked: '2026-12-12'
+  expect:
+  - az network vhub list List virtual hubs. Extension GA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un rivenditore gestisce 140 negozi, una forza lavoro da remoto e carichi di lavoro in diverse aree di Azure. Ogni negozio dispone di un’appliance SD-WAN gestita e il team di sicurezza vuole centralizzare l’ispezione del traffico selezionato. Il progetto attuale usa gateway VPN configurati singolarmente e numerose route gestite manualmente. Il team della piattaforma sta valutando Virtual WAN e deve decidere quale SKU, disposizione degli hub e capacità dei gateway soddisfino i requisiti del servizio.
+:::
 
 ## Cosa devi sapere
 
@@ -55,12 +89,12 @@ Il team della piattaforma crea la risorsa Virtual WAN e gli hub regionali con sp
 Un foglio operativo può raccogliere il progetto:
 
 ```text
-WAN SKU: Standard
-Hub region: North Europe, hub prefix: 10.250.0.0/23
-Branch connectivity: partner SD-WAN to site-to-site VPN gateway
-Azure connectivity: spoke VNets connected to regional hub
-Inspection: selected internet and east-west prefixes through NVA
-Validation: branch route, VNet effective route, return path, failover
+SKU WAN: Standard
+Regione hub: North Europe, prefisso hub: 10.250.0.0/23
+Connettività filiali: SD-WAN del partner verso gateway VPN site-to-site
+Connettività Azure: VNet spoke connesse all’hub regionale
+Ispezione: prefissi Internet ed east-west selezionati tramite NVA
+Convalida: route filiale, route effettiva VNet, percorso di ritorno, failover
 ```
 
 Questi indirizzi e le scelte dei servizi sono esempi, non comandi di distribuzione. Prima di creare risorse, il team verifica la disponibilità nell’area, la capacità dei prefissi dell’hub, le opzioni di scalabilità dei gateway, le autorizzazioni, le quote e la disponibilità dei provider. Realizza una filiale pilota e uno spoke di test, convalida il traffico in entrambe le direzioni, quindi procede con gruppi controllati. Il monitoraggio dovrebbe includere lo stato dei tunnel, le modifiche alle route, le metriche dei gateway e la raggiungibilità a livello applicativo.
@@ -75,22 +109,75 @@ az network vhub list --resource-group rg-network --output table
 
 Questo comando di inventario è di sola lettura. Verifica la regione e il prefisso degli indirizzi di ogni hub confrontandoli con il foglio di capacità e il record IPAM.
 
-## Insidie comuni
+### Caso pratico: trasformare i requisiti dei negozi in test per gli hub
 
+Il numero di 140 negozi del rivenditore non determina da solo la capacità. Raccogliere il numero di connessioni simultanee, la larghezza di banda prevista, la direzione del traffico, il posizionamento regionale dei workload e i flussi che devono attraversare l'ispezione centralizzata. Separare i requisiti del transito negozio-Azure dall'accesso degli utenti remoti, perché potrebbero usare servizi gateway e criteri diversi. Definire quali tabelle di routing dell'hub ricevono i prefissi dei negozi e quali prefissi dei workload possono apprendere; mantenere un confine esplicito per il traffico che non deve transitare verso un altro segmento. Associare ogni workload regionale all'hub previsto e identificare il comportamento delle route in caso di indisponibilità di una regione o di un percorso provider. Il team della piattaforma dovrebbe eseguire un pilot con negozi rappresentativi e un workload controllato, ispezionare le route effettive e registrare throughput e osservazioni di failover prima di espandere il progetto. Convalidare il percorso d'ispezione con traffico di test approvato e confermare che il traffico non selezionato segua la route documentata. Scala e SKU del gateway devono derivare da queste misure e dalle funzionalità richieste, non da una corrispondenza ipotizzata con il numero di negozi. In questo modo acquisti dispone di una decisione motivata e operations di una checklist di migrazione ripetibile.
+
+:::predict Il rivenditore ha 140 negozi SD-WAN, workload in più regioni e l'esigenza di ispezionare centralmente alcuni flussi; molte route VPN mantenute manualmente stanno diventando difficili da gestire. Quale progettazione Virtual WAN deve convalidare il team?
+Valutare Virtual WAN Standard con hub regionali e connettività VPN/SD-WAN adeguata, quindi definire le tabelle di routing e i percorsi di ispezione di sicurezza per i flussi selezionati. Dimensionare i gateway in base ai requisiti e testare la raggiungibilità negozio-workload e il comportamento d'ispezione prima di migrare i gateway configurati manualmente.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-4-vwan-hub-review",
+  "type": "branch",
+  "title": "Pianificare gli hub Virtual WAN per i negozi distribuiti",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "Il rivenditore ha 140 negozi SD-WAN, più regioni Azure e alcuni flussi da ispezionare centralmente. Qual è il primo passaggio di progettazione?",
+      "choices": [
+        {
+          "label": "Creare un unico hub di grandi dimensioni e propagare tutte le route ovunque per ridurre l'amministrazione.",
+          "verdict": "avoid",
+          "outcome": "Una propagazione ampia può consentire traffico tra segmenti che i requisiti di sicurezza intendevano isolare.",
+          "explain": "La centralizzazione deve includere confini di routing espliciti. Definire tabelle di routing e percorsi consentiti invece di presumere che una propagazione universale sia sicura."
+        },
+        {
+          "label": "Mappare i prefissi dei negozi e dei workload, i requisiti di collegamento regionale, il traffico simultaneo e i flussi che richiedono ispezione.",
+          "verdict": "best",
+          "outcome": "Il piano degli hub si basa sui requisiti di connettività, segmentazione e capacità misurabile.",
+          "explain": "Il solo numero di negozi non determina la scala dell'hub o la policy di routing. Inventariare i percorsi e i requisiti d'ispezione prima di scegliere SKU e capacità.",
+          "next": "pilot"
+        }
+      ]
+    },
+    "pilot": {
+      "prompt": "La disposizione dell'hub è pronta. Che cosa va dimostrato prima di migrare tutti i negozi?",
+      "choices": [
+        {
+          "label": "Migrare prima tutti i negozi e usare i ticket di assistenza per scoprire errori di routing o lacune d'ispezione.",
+          "verdict": "avoid",
+          "outcome": "Un errore di routing o d'ispezione può interessare l'intero parco prima che il team abbia convalidato la progettazione.",
+          "explain": "La piattaforma richiede un test controllato e rappresentativo prima di una migrazione ampia. Verificare raggiungibilità, segmentazione e failover durante un pilot."
+        },
+        {
+          "label": "Eseguire un pilot su percorsi rappresentativi dei negozi e verificare route effettive, ispezione selezionata, throughput e failover verso la regione prevista.",
+          "verdict": "best",
+          "outcome": "Operations ha osservato prove dei percorsi di servizio e del comportamento di ripristino prima della migrazione estesa.",
+          "explain": "Un pilot verifica che la configurazione corrisponda al routing effettivo e ai requisiti di sicurezza. Registrare i risultati rispetto al workload e agli obiettivi di failover dichiarati."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Insidie comuni
 - Scegliere Basic perché supporta un sito iniziale, per poi scoprire che servono funzionalità Standard. Mappa tutti i servizi previsti a breve termine prima della distribuzione.
 - Considerare Virtual WAN un criterio di routing automatico. Configura e verifica le associazioni, la propagazione e l’intento di routing.
 - Riutilizzare per un hub un intervallo VNet o locale. Riserva in IPAM un prefisso univoco per l’hub.
 - Dimensionare i gateway basandosi solo sul numero di siti. Considera velocità effettiva, tunnel, concorrenza e domanda in caso di failover.
 - Presumere che ogni funzionalità Virtual WAN sia disponibile in ogni area o SKU. Verifica la matrice di supporto aggiornata.
 - Creare un unico hub di grandi dimensioni senza testare l’impatto di un guasto regionale. Definisci i percorsi di ripristino e mettili alla prova.
+:::
 
-## Argomenti d’esame
-
+:::exam-lens Argomenti d’esame
 - Scegli Basic o Standard in base ai requisiti di connettività e routing.
 - Abbina le esigenze di filiali, utenti remoti, circuiti privati e VNet ai servizi dell’hub.
 - Scegli hub regionali e tipi di gateway adatti alla topologia.
 - Valuta la scalabilità dei gateway in base ai requisiti di capacità specifici del servizio.
 - Individua le esigenze di pianificazione degli indirizzi, progettazione delle route e resilienza regionale.
+:::
 
 ## Riepilogo
 

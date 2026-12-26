@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: ja
 title: VNet の名前解決と DNS ゾーンを構成する
-summary: VNet で Azure 提供 DNS とカスタム DNS のどちらを使うか選択し、名前解決の動作を構成して、適切な名前空間にパブリック DNS
-  ゾーンとプライベート DNS ゾーンを使用します。
+summary: VNet で Azure 提供 DNS とカスタム DNS のどちらを使うか選択し、名前解決の動作を構成して、適切な名前空間にパブリック DNS ゾーンとプライベート DNS ゾーンを使用します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances
+  title: Azure Virtual Network name resolution (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure virtual networks support multiple name resolution methods
+- url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+  title: Azure Private DNS overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Private DNS manages and resolves domain names in the virtual network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売企業が Web 層とデータベースを新しいスポーク VNet に移行します。Web サーバーはパブリック Web サイトの名前を解決できますが、データベースのプライベート名は解決できません。一方、支店のユーザーは引き続き内部名の解決にオンプレミス DNS サーバーを使用しています。Azure 内部とハイブリッド接続の境界を越えて機能する名前解決設計が必要です。
+:::
 
 ## 知っておくべきこと
 
@@ -78,22 +100,73 @@ az network private-dns link vnet create \
 
 パブリックな顧客ドメインについては、権威ネーム サーバーの委任を調整した後にのみ、チームは Azure DNS でパブリック ゾーンをホストします。外部リゾルバーからパブリック レコードを確認し、ターゲット エンドポイントと TLS 証明書の準備も確認します。プライベート レコードとパブリック レコードで関連する名前を使うことはできますが、チームはそれぞれの権威ゾーンとクライアントからの可視性を別個の設計判断として扱います。
 
-## よくある落とし穴
+:::predict Web 層ではパブリック名を解決できますが、新しいスポーク内の VM では `orders-db.internal.example` を解決できません。データベースのプライベートアドレスは `10.22.4.10` です。DNS の担当者が最初に確認すべきことは何ですか？
 
+プライベート DNS ゾーン `internal.example` に意図した A レコードがあり、アプリケーション VNet にリンクされていることを確認します。その VNet にリンクされた VM から名前解決を行い、返されたプライベートアドレスに接続できない場合は、ルーティングとネットワークセキュリティを別々に確認します。パブリック名を解決できても、プライベートゾーンのレコードや VNet リンクが存在することにはなりません。
+:::
+
+```oca-lab
+{
+  "id": "az700-core2-private-dns-v1",
+  "type": "branch",
+  "title": "プライベート名の解決と到達性を切り分ける",
+  "start": "record",
+  "nodes": {
+    "record": {
+      "prompt": "スポークからパブリック名は解決できますが、`orders-db.internal.example` は解決できません。最初に行う DNS の確認として最適なのはどれですか？",
+      "choices": [
+        {
+          "label": "`internal.example` の A レコードを確認し、そのゾーンがアプリケーション VNet にリンクされていることを確かめて、そこで名前解決をテストします。",
+          "verdict": "best",
+          "outcome": "この結果から、VM が意図したデータベースのプライベートアドレスを取得できるか分かります。",
+          "explain": "プライベートゾーンのレコードは適切なリンクを通じて VNet から参照できます。パブリック DNS の成功は、プライベート構成が存在する証拠にはなりません。",
+          "next": "path"
+        },
+        {
+          "label": "プライベートデータベース用にパブリックレコードを作り、VNet の DNS 設計を置き換える。",
+          "verdict": "avoid",
+          "outcome": "この変更では誤った名前解決方式を公開することになり、プライベートゾーンが参照可能になることも保証されません。",
+          "explain": "このシナリオでは、プライベートデータベースのアドレスをプライベートに名前解決する必要があります。"
+        }
+      ]
+    },
+    "path": {
+      "prompt": "リンクされた VM で名前が `10.22.4.10` に解決されましたが、アプリケーション接続はまだ失敗します。次にチームが確認すべき証拠は何ですか？",
+      "choices": [
+        {
+          "label": "ネットワーク経路を確認する前に、同じ A レコードをもう一つ追加する。",
+          "verdict": "avoid",
+          "outcome": "レコードを重複させても、解決済みアドレスへの接続失敗は解消されません。",
+          "explain": "期待どおりのアドレスに解決できた後に確認すべきなのは、重複した DNS データではなくネットワーク到達性です。"
+        },
+        {
+          "label": "アプリケーションからデータベースへの通信について、実効ルートと適用されるネットワークセキュリティ規則を確認します。",
+          "verdict": "best",
+          "outcome": "DNS の成功と、別の接続障害を区別できます。",
+          "explain": "プライベート DNS の応答が正しくても、許可された経路や TCP 接続があるとは限りません。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning よくある落とし穴
 - DNS の構成でルートが作成されると思い込むこと。名前解決はアドレスを返しますが、クライアントが到達できるかどうかは引き続きルーティングとファイアウォール規則で決まります。
 - VNet の DNS サーバー設定を変更すれば、実行中のすべての VM がすぐに切り替わると思い込むこと。必要に応じて DHCP の更新または VM の再起動を計画してください。
 - プライベート DNS ゾーンをリンクすれば、カスタム DNS サーバーから自動的に問い合わせできると思い込むこと。カスタム リゾルバーを使うクライアント向けに転送経路を構成してください。
 - 親ゾーンまたはレジストラーの委任を更新せずにパブリック ゾーンを作成すること。委任されるまでは、そのゾーンはインターネットに対する権威を持ちません。
 - 明示的なサービス レコードが必要な用途で、プライベート ゾーンの自動登録を有効にすること。ゾーンの目的に合った登録動作を使用してください。
 - Azure 提供 DNS がすべての企業プライベート名前空間を解決できると思い込むこと。そのようなゾーンには、カスタムまたは管理された転送設計を用意してください。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 名前の情報源とポリシー要件に基づいて、Azure 提供 DNS またはカスタム DNS を選択する。
 - 権威を持つパブリック ゾーンと、VNet にリンクされたプライベート ゾーンを区別する。
 - VNet リンクが行うことと、行わないことを把握する。
 - サポートされている VM 登録のシナリオにのみ自動登録を選択する。
 - Azure とオンプレミスのクライアントで同じプライベート名を使う場合に、リゾルバーの経路を追跡する。
+:::
 
 ## 要約
 

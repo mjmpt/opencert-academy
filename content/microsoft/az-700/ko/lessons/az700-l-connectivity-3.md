@@ -1,14 +1,51 @@
 ---
 id: az700-l-connectivity-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: ko
 title: ExpressRoute 회로 모델, 용량 산정 및 복원력
 summary: 전용 연결 요구 사항에 맞는 ExpressRoute 모델, 회로 계층 및 복원력 설계를 선택합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement ExpressRoute to meet requirements
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Azure ExpressRoute overview
+  checked: '2026-12-12'
+  expect:
+  - extend your on-premises networks into the Microsoft cloud
+  - Each ExpressRoute circuit consists of two connections
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - ExpressRoute circuits connect your on-premises infrastructure to Microsoft
+  - Each circuit has a fixed bandwidth
+  - New ExpressRoute circuits can include two independent peerings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - List all ExpressRoute circuits for the current subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 병원이 환자 예약 시스템을 Azure로 이전하고 있습니다. 네트워크 팀은 두 데이터 센터에서 예측 가능한 전용 연결을 제공하고, 재해 복구를 위해 다른 지정학적 지역의 Azure에 액세스하며, 공급자 또는 피어링 위치 장애에도 견딜 수 있는 설계를 필요로 합니다. 조달 팀은 ExpressRoute Local, Standard, Premium 및 ExpressRoute Direct에 대한 견적을 받았습니다. 하지만 이 이름들은 서로 다른 선택 항목을 나타냅니다.
+:::
 
 ## 알아야 할 내용
 
@@ -73,12 +110,12 @@ ExpressRoute는 Border Gateway Protocol을 사용해 경로를 동적으로 교�
 간략한 설계 기록은 다음과 같습니다.
 
 ```text
-Primary: ER circuit at location A, Premium, private peering
-Recovery: ER circuit at location B, Premium, private peering
-Provider paths: physically diverse, verified by provider
-Azure regions: West Europe and East US
-On-premises prefixes: 10.40.0.0/16, 10.52.0.0/16
-Failover test: withdraw primary customer BGP session, observe recovery route
+주 회선: 위치 A의 ER 회로, Premium, 프라이빗 피어링
+복구 회선: 위치 B의 ER 회로, Premium, 프라이빗 피어링
+공급자 경로: 물리적으로 분리됨, 공급자가 확인
+Azure 지역: West Europe 및 East US
+온프레미스 프리픽스: 10.40.0.0/16, 10.52.0.0/16
+장애 조치 테스트: 주 고객 BGP 세션을 철회하고 복구 경로를 관찰
 ```
 
 접두사 목록은 예시일 뿐입니다. 기업 IP 계획에서 승인한, 서로 겹치지 않는 접두사로 바꾸세요. 담당자가 경로 광고, 회로 용량, 게이트웨이 선택, 공급자 책임, 장애 조치 승인 기준에 동의하기 전까지는 설계가 완성되지 않습니다.
@@ -93,22 +130,26 @@ az network express-route list --resource-group rg-network --output table
 
 리소스 그룹을 승인된 환경에 맞는 값으로 바꾸세요. 회로 이름, 위치, 계층, 공급자 상태를 설계 기록과 비교합니다. 이 확인은 검토에 필요한 입력 중 하나이며, 공급자 경로가 물리적으로 다양하다는 증거는 아닙니다.
 
-## 일반적인 함정
+:::predict 병원은 두 데이터 센터의 비공개 연결, 다른 지정학적 지역의 Azure 액세스, 공급자 또는 피어링 위치 장애에 대한 복원력이 필요하다. 어떤 ExpressRoute 결정을 분리해야 하는가?
+도달 범위와 용량에 맞춰 회로 계층과 대역폭을 선택하고 전용 포트 모델이 적합할 때만 ExpressRoute Direct를 평가한다. 명시된 장애에 대비해 별도 회로 및 사이트 복원력을 설계하고 지역 간 도달성과 라우팅을 테스트한다. 한 회로의 중복성이 모든 공급자 사이트 장애를 보호하지는 않는다.
+:::
 
+:::warning 일반적인 함정
 - 한 회로 내 두 Microsoft 에지 연결이 공급자 또는 사이트 장애를 보호한다고 여기는 것. 요구 사항에 이러한 장애가 포함되면 서로 다른 위치와 다양한 경로를 사용합니다.
 - Premium과 ExpressRoute Direct를 혼동하는 것. Premium은 연결 범위 계층이고 Direct는 물리적 연결 모델입니다.
 - 회로 대역폭을 각 피어링에서 독립적으로 사용할 수 있다고 가정하는 것. 대역폭은 공유되며 종단 간 처리량은 다른 제약도 받습니다.
 - 지역 이름만으로 계층을 선택하는 것. 현재 문서에서 피어링 위치, 연결된 Azure 지역, 지리적 경계를 확인합니다.
 - 실제 요구 사항이 VNet 액세스인데 Global Reach를 사용하도록 설정하는 것. Global Reach는 고객 사이트를 연결하고, VNet 액세스에는 회로 피어링과 게이트웨이 연결이 사용됩니다.
 - 중복 BGP 세션이 있으므로 회로에 복원력이 있다고 판단하는 것. 공급자, 고객 에지, 사이트 경로가 독립적인지 검증합니다.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 인계 요구 사항에 따라 공급자 연결 모델과 ExpressRoute Direct를 선택합니다.
 - Local, Standard, Premium의 연결 범위를 구분합니다.
 - Global Reach와 FastPath를 각각의 용도에 맞게 연결합니다.
 - 별도의 회로와 피어링 위치를 통해 복원력을 설계합니다.
 - 공유 회로 대역폭, BGP 라우팅, 접두사 계획을 고려합니다.
+:::
 
 ## 요약
 

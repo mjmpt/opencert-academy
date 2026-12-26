@@ -1,14 +1,48 @@
 ---
 id: az700-l-security-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
 lang: zh-hans
 title: 设计和配置 Azure WAF 策略
 summary: 将 WAF 策略放在正确的 HTTP 强制执行点，调整托管规则和自定义规则，并依据日志证据从检测模式切换到防护模式。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A WAF policy is a standalone Azure resource that contains
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+  - WAF operates only at Layer 7 and understands HTTP semantics
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-policy-settings
+  title: Policy settings for Web Application Firewall in Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A web application firewall (WAF) policy allows you to control access
+  - the WAF doesn't take any actions other than to monitor and log
+  - the WAF takes the specified action if a request matches a rule
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - All new Web Application Firewall's WAF settings
+  - In Detection mode, WAF doesn't block any requests
+  - matching rules defined in the Microsoft Managed Rulesets you selected are blocked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家零售公司通过 Azure Front Door 运行公共店面，并在 Application Gateway 后运行区域订单应用程序。安全审查要求对常见 Web 攻击实施托管防护，但应用程序团队使用的自定义查询参数可能触发误报。团队必须选择合适的 WAF 部署位置，安全地调整策略行为，并将策略绑定到预期的侦听器或终结点。
+:::
 
 ## 需要了解的内容
 
@@ -80,22 +114,77 @@ resource wafPolicy 'Microsoft.Network/ApplicationGatewayWebApplicationFirewallPo
 
 切换到防护模式后，如果请求被阻止，请将客户端请求与 WAF 日志及匹配规则关联起来。如果事件对应合法请求，请确定范围最小且安全的调整方式。如果请求具有恶意，应保留阻止措施，并将日志用作事件证据。还应单独检查应用程序响应，因为 403 也可能来自应用程序授权或其他代理。
 
-## 常见陷阱
+### WAF 规则调优审查示例
 
+准确记录请求证据：产品、侦听器或路由、来源、时间戳、请求路径、匹配规则、操作，以及日志中指出的组件。Front Door 和 Application Gateway 都可能检查请求，因此要确认事件由哪个执行点生成。边缘节点成功响应不能证明区域网关也接受了同一请求，一个策略中的排除项也不会自动应用到另一个策略。
+
+检测模式可帮助负责人观察匹配情况并进行调优，但不会阻止请求。预防模式下，托管规则可能会将应用专用字段判定为可疑，从而阻止合法请求。在测试环境中重现请求，确定应用是否需要该字段，并将任何例外限制在最小的选择器和策略范围内。然后测试正常业务请求和有代表性的攻击式请求。提升策略变更前，与应用和安全负责人一起审查结果。如果证据不足以确认误报，应保留保护措施并调查应用行为。
+:::predict Application Gateway WAF 策略处于预防模式，阻止了合作伙伴 webhook，但访问 storefront 的 Front Door 请求仍成功。WAF 日志指出一条托管规则和一个具体请求字段。操作员在修改策略前应核实什么？
+确认请求经过预期的 Application Gateway 侦听器，检查匹配规则和字段，并在受控环境中重现合法 webhook。如果应用确实需要该字段，只考虑针对已确认变量和选择器的狭窄排除项，然后重新测试合法请求和攻击式请求。Front Door 的证据应单独保存，因为两项策略保护不同的执行点。不要为了恢复一个请求而全局停用托管规则集。
+:::
+
+```oca-lab
+{
+  "id": "az700-waf-false-positive-scope",
+  "type": "branch",
+  "title": "调优一项 WAF 误报，同时避免削弱策略",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "在检测模式下，Application Gateway WAF 日志显示一条托管规则匹配了有效合作伙伴 webhook 中的 `searchText`。策略负责人在启用预防模式前应做什么？",
+      "choices": [
+        {
+          "label": "重现有效请求，确认必需字段，并测试范围狭窄的排除项以及攻击式请求。",
+          "verdict": "best",
+          "outcome": "负责人可以调优已确认的应用冲突，同时检查恶意模式是否仍能被检测到。",
+          "explain": "排除项应针对已确认变量和选择器中的最小范围。变更执行策略前，要验证业务流量和有代表性的攻击式输入。",
+          "next": "second"
+        },
+        {
+          "label": "停用托管规则集，因为一条有效请求与之匹配。",
+          "verdict": "avoid",
+          "outcome": "这项变更在没有证明所有匹配流量都安全的情况下移除了更广泛的保护。",
+          "explain": "单次误报不足以成为停用无关托管检测规则的理由。先重现请求，并确定准确的规则和变量。"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "排除项已通过测试。在宣布 WAF 已保护 storefront 和合作伙伴路由前，必须检查什么？",
+      "choices": [
+        {
+          "label": "仅凭策略资源名称和一次成功的 storefront 响应，就认定两条路由都受到保护。",
+          "verdict": "avoid",
+          "outcome": "即使 storefront 请求成功，合作伙伴路由仍可能未受保护。",
+          "explain": "策略存在并不能证明它已关联，或已对每条路径执行检查。验证每种产品范围及相应请求证据。"
+        },
+        {
+          "label": "核实策略在实际 Front Door 和 Application Gateway 范围内的关联情况，然后确认没有意外的直达路径绕过检查。",
+          "verdict": "best",
+          "outcome": "审查过程会确认每条请求路径都经过其执行点预期使用的策略。",
+          "explain": "WAF 策略只保护到达其关联范围的流量。检查实际路由和侦听器，并测试任何备用源站路径。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - **让生产策略一直处于检测模式。** 检测模式会报告匹配项，但允许请求通过。调整完成且阻止要求已生效后，应切换到防护模式。
 - **创建策略却未关联。** 请在实际的 Front Door 终结点或 Application Gateway 侦听器和路由上验证策略范围。
 - **假设边缘策略能保护直接访问源站的流量。** 检查其他公共路由，并关闭绕过预期强制执行点的访问路径。
 - **为一条误报添加宽泛的排除项。** 仅排除经过验证的确切请求组件和规则。
 - **未经支持情况核实就跨产品复制规则集选择。** 确认层级、产品和当前规则集版本。
 - **把请求被阻止当作 WAF 导致阻止的证据。** 更改配置前，先关联时间戳、策略、规则和诊断日志。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据流量架构选择 Front Door 或 Application Gateway WAF 部署位置。
 - 区分检测模式和防护模式，并说明它们对请求的影响。
 - 使用托管规则、自定义规则和范围有限的排除项配置策略。
 - 为域、网关、侦听器或路径选择合适的策略关联范围。
 - 调整策略前，先使用 WAF 日志诊断误报。
+:::
 
 ## 总结
 

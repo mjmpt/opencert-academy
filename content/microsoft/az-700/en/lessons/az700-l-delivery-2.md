@@ -22,9 +22,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A regional insurance portal is moving its customer site and claims API behind one Application Gateway. The public hostname should serve the site, `/claims/*` should reach a separate API pool, and unhealthy instances must stop receiving new requests. A capacity review also asks whether to size fixed instances manually or let the gateway autoscale as claims volume changes.
+:::
 
 ## What you need to know
 
@@ -83,22 +83,26 @@ The web tier has predictable weekday demand, while claims traffic peaks sharply 
 
 For deployment, the team adds a new listener and rule in parallel with the existing route. After the new hostname passes certificate and health checks, DNS is changed during the approved window. Rollback returns DNS to the existing endpoint and removes the new rule only after connection and log review. Changing backend settings shared by old and new rules is avoided during the cutover because it could alter both paths.
 
-## Common pitfalls
+:::predict A new `api.fabrikam.example` listener has a valid certificate and accepts external HTTPS, but the claims backend is marked unhealthy while its VM is running. Which settings should the engineer compare before scaling the gateway?
+Compare the backend setting and custom probe for protocol, port, host name, path, and expected response, then confirm name resolution and network access from the Application Gateway subnet. The backend listens on HTTPS 443 and requires the API host name, so a probe using a default host or an unrelated root path can fail even when the process is running. Check the backend certificate and the service response at `/ready`, along with subnet rules that permit probe traffic. Scaling adds gateway capacity but does not fix a mismatched host, certificate, or readiness test. After correcting the specific mismatch, verify backend health and a real request through the listener before adjusting capacity limits.
+:::
 
+:::warning Common pitfalls
 - Using Load Balancer when the requirement depends on HTTP host or URL path.
 - Creating a listener without checking that DNS and the certificate hostname match.
 - Assuming a backend pool member is healthy because its VM is running.
 - Probing the root page when the backend requires a host header or a readiness path.
 - Letting a broad path pattern shadow a more specific application route.
 - Enabling autoscale without enough subnet address space or backend capacity.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Trace the relationship between frontend, listener, routing rule, backend settings, pool, and probe.
 - Choose basic versus multi-site listeners and basic versus path-based routing.
 - Diagnose unhealthy backends by checking probe protocol, host, port, path, and network access.
 - Compare manual instance count with autoscale under capacity and subnet constraints.
 - Separate regional Application Gateway responsibilities from global traffic selection.
+:::
 
 ## Summary
 

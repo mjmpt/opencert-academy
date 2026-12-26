@@ -1,14 +1,41 @@
 ---
 id: az700-l-security-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
 lang: zh-hant
 title: 部署及管理 Azure Firewall 與安全中樞
 summary: 選擇 Azure Firewall 規則類型、部署架構和原則範圍，然後透過 Firewall Manager 驗證路由與管理方式。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+  - It's a fully stateful firewall as a service
+  - 'Azure Firewall is available in three SKUs: Basic, Standard, and Premium'
+- url: https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal
+  title: Deploy and configure Azure Firewall using the Azure portal (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - create a simplified single virtual network with two subnets
+  - Configure an application rule to allow access to www.google.com
+  - The www.google.com request should succeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家區域性保險公司正將理賠應用程式移至 Azure。安全要求包括檢查輸出流量、控管輸入服務發布，以及採用一套可集中審查的原則模型。網路團隊有一個中樞 VNet 和數個工作負載輪輻，但目前規則分散在不同設備中，變更票單也很難稽核。本課程將選擇受支援的 Azure Firewall 設計，並在適當範圍套用原則。
+:::
 
 ## 必須了解的內容
 
@@ -73,22 +100,31 @@ az network firewall policy rule-collection-group create \
 
 安全 Virtual WAN 中樞的工作流程有所不同。建立或選取虛擬中樞，透過 Firewall Manager 啟用安全中樞功能，選擇防火牆部署設定，建立原則關聯，然後設定路由意圖或中樞路由，讓所需的流量類別經過檢查。確認哪些流量會經過安全中樞，哪些流量會留在本機。這可避免誤以為只要附加原則就會變更所有路由。
 
-## 常見陷阱
+### 防火牆證據檢視案例
 
+通往防火牆的路由只是證據的一部分。針對確切目的地，檢查工作負載 NIC 的有效路由，確認下一個躍點指向預定防火牆。接著驗證防火牆已關聯預期原則，而且規則集合群組和優先順序已生效。草稿原則中的規則若未關聯至接收流量的防火牆，就不會產生作用。確認應用程式請求的來源位址和目的地 FQDN，包括文件記載的重新導向或次要主機名稱。
+
+使用短暫且受控的測試時段，將工作負載請求時間與防火牆診斷資料比較。若出現 deny，先記錄規則和確切流量，再要求範圍有限的變更。若沒有事件，檢查診斷資料是否涵蓋相關類別，以及路由是否真的經過防火牆。任何核准變更後，重新測試相同主機名稱，並檢查網路事件與應用程式回應。防火牆允許事件不代表 DNS、TLS 或廠商服務已成功。
+:::predict Claims 子網路有通往中樞 firewall 的路由，但對廠商 API 的 HTTPS 請求逾時，防火牆記錄中也沒有 deny 事件。擴大規則前，變更負責人應檢查什麼？
+確認來源的有效路由、防火牆原則關聯、診斷設定，以及應用程式規則所需的確切目的地主機名稱和通訊協定。沒有 deny 記錄可能表示流量繞過防火牆，或診斷範圍未涵蓋測試時段。變更原則前，將定時請求與防火牆及應用程式記錄比較。不要以廣泛輸出 TCP 存取取代具名目的地需求。
+:::
+
+:::warning 常見陷阱
 - **把防火牆部署視為自動插入流量。** 請針對每種預期流量檢查有效路由和中樞路由設定。
 - **對所有 Web 目的地都使用網路規則。** 若原則針對指定的 Web 服務且通訊協定受支援，請優先使用應用程式規則。
 - **將工作負載資源放在防火牆子網路中。** 將必要的防火牆子網路保留為專用子網路，並依照目前的部署指引確認位址大小。
 - **編輯子原則時未檢查繼承關係。** 變更規則之前，請檢查父原則和子原則的鏈結，以及有效的優先順序。
 - **混淆 Manager 與資料平面。** Firewall Manager 負責組織和管理部署；Azure Firewall 負責評估流量。
 - **假設連線成功就代表流量經過檢查。** 請驗證路由和記錄。工作負載可能透過繞過路徑連線至目的地。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 將流量需求對應至網路、應用程式或 NAT 規則。
 - 根據文件所述功能和部署需求，選擇受支援的防火牆 SKU。
 - 區分防火牆原則和 Firewall Manager 的職責。
 - 說明會將流量傳送至 Azure Firewall 的中樞與輪輻路由路徑。
 - 了解安全 Virtual WAN 中樞需要適當的部署和路由設定。
+:::
 
 ## 摘要
 

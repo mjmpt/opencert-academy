@@ -1,14 +1,54 @@
 ---
 id: az700-l-connectivity-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: ja
 title: Azure サイト対サイト VPN ゲートウェイを設計する
 summary: サイト対サイト VPN モデル、ゲートウェイ構成、可用性設計を選択し、ルートとトンネル経路の問題をトラブルシューティングします。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Design a site-to-site VPN connection
+  - Select an appropriate virtual network gateway stock-keeping unit
+  - Diagnose and resolve virtual network gateway connectivity issues
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: About VPN Gateway (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A virtual network gateway is composed of two or more Azure-managed VMs
+  - The gateway type determines how the virtual network gateway is used
+  - Route-based VPN gateways are built on a different platform
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+  title: Create a site-to-site VPN connection (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create a local network gateway
+  - Azure VPN gateway and your on-premises VPN device
+  - In this tutorial, you use the Azure portal
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: About gateway SKUs (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - SKU that satisfies your requirements based on the types of workloads
+  - They have zone-redundant options and are recommended for all new deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 地域の部品販売業者が、在庫管理システムと配送システムを Azure に移行しています。データセンターには 2 回線のインターネット接続と 2 台のエッジ ファイアウォールがあり、Azure 上のアプリケーションは、どちらかのエッジ デバイスで計画メンテナンスを実施している間も到達可能である必要があります。設計レビューで、提案された単一の VPN ゲートウェイ接続には、見えにくい単一障害点があることが分かりました。ゲートウェイの構成、適切な SKU を選び、ゲートウェイの冗長性とアプリケーション全体の可用性を混同せずに、Azure 側のサイト間 (S2S) 接続を作成する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -109,23 +149,27 @@ unset VPN_SHARED_KEY
 | 静的プレフィックス | リモート範囲の変更がまれで、変更管理を通じて管理される場合 | 承認済みの変更ごとにローカル ネットワーク ゲートウェイのプレフィックスを更新する |
 | BGP | ルート交換がサポートされ、手動でのルート保守を減らせる場合 | ピアの状態、広告されたルート、選択された経路を確認する |
 
-## よくある落とし穴
+:::predict 販売代理店が提案したS2S設計ではVPN ゲートウェイ接続は一つで、いずれのエッジファイアウォールも保守対象になり得ます。どのゲートウェイと接続の設計を検証すべきですか。
+ゾーン冗長のactive-active VPN ゲートウェイを選び、オンプレミス側の両方のエッジを、サポートされる接続として構成します。そのうえで、各経路を通じてルートとフェールオーバーを検証します。ゲートウェイインスタンスの冗長性だけではアプリケーションの可用性は証明できないため、エッジの計画保守中にサービス全体をテストしてください。
+:::
 
+:::warning よくある落とし穴
 - **ローカル ネットワーク ゲートウェイをリモート デバイスそのものと見なす。** これは、リモート エンドポイントとプレフィックスに関する Azure のメタデータです。物理または仮想の VPN デバイスには、別途構成が必要です。
 - **古い図からゲートウェイ SKU を選ぶ。** 最新のリージョンと機能マトリックスを再確認します。スループット、トンネル数、BGP、冗長性の要件をまとめて検証します。
 - **単一のトンネルを高可用性と呼ぶ。** Azure 側と顧客側の両方の障害ドメインを特定します。管理された作業時間帯に代替経路をテストします。
 - **ルート ベース機能が必要なのにポリシー セレクターを使う。** モードを選ぶ前に、パートナーの要件と Azure の制限を確認します。
 - **古いリモート プレフィックスをローカル ネットワーク ゲートウェイに残す。** トンネルの確立だけでは、正しいルーティングは保証されません。ネットワークを変更するたびに、Azure とリモートのルート テーブルを比較します。
 - **到達性を確認する前に IKE 設定を変更する。** 提案内容を調整する前に、パブリック エンドポイントへの到達性、UDP/IPsec の処理、アドレスの重複、ルートを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 仮想ネットワーク ゲートウェイは Azure 側、ローカル ネットワーク ゲートウェイはリモート エンドポイントの記述に対応することを把握する。
 - ポリシー ベースのセレクターとルート ベースの転送を比較し、それぞれの機能上のトレードオフを理解する。
 - 必要な機能とスケールを照合したうえで、現在サポートされている VPN ゲートウェイ SKU を選択する。
 - アクティブ/アクティブ、アクティブ/スタンバイ、ゾーン冗長性を区別し、顧客エッジに必要な条件も把握する。
 - トンネル、ルート交換、有効なルート、セキュリティ ポリシー、戻り経路をそれぞれ個別に確認してトラブルシューティングする。
 - S2S の試験範囲に Azure Extended Network を含め、文書化された拡張シナリオが該当する状況を把握する。
+:::
 
 ## まとめ
 

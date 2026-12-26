@@ -1,15 +1,50 @@
 ---
 id: az700-l-connectivity-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: de
 title: ExpressRoute-Peerings, Gateways und Routingvorgänge
-summary: Konfigurieren Sie die Peerings des Leitungswegs und die Gatewayverbindung.
-  Analysieren Sie anschließend Routen, Verschlüsselung und Fehlererkennung.
+summary: Konfigurieren Sie die Peerings des Leitungswegs und die Gatewayverbindung. Analysieren Sie anschließend Routen, Verschlüsselung und Fehlererkennung.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an ExpressRoute gateway
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - Each peering consists of a pair of independent BGP sessions
+  - An ExpressRoute circuit can have one or both peerings enabled
+  - Each circuit has a fixed bandwidth
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager
+  title: Connect a VNet to an ExpressRoute circuit
+  checked: '2026-12-12'
+  expect:
+  - Ensure that Azure private peering gets configured
+  - link a virtual network to Azure ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - Get the details of an express route peering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Fertigungsunternehmen verfügt über einen aktiven ExpressRoute-Leitungsweg, aber sein neues Azure-VNet kann das Werksnetz nicht erreichen. Der Leitungsweg wird als bereitgestellt angezeigt, während der Anbieter meldet, dass das private Peering aktiv ist. Der Engineer muss den Pfad schichtweise prüfen, die VNet-Gatewayverbindung bestätigen und die Routenankündigung korrigieren, ohne das Routing zu nicht betroffenen öffentlichen Microsoft-Diensten zu ändern.
+:::
 
 ## Was Sie wissen müssen
 
@@ -59,11 +94,11 @@ Danach prüft der Engineer, ob das VNet über ein ExpressRoute-Gateway verfügt 
 Der Änderungsantrag sollte die erwartete Route vor und nach der Korrektur angeben:
 
 ```text
-Destination: 10.80.0.0/16
-Expected next hop in Azure: Virtual network gateway
-Expected advertisement: customer edge to private peering
-Validation: BGP learned route, VM effective route, application TCP check
-Rollback: restore previous approved prefix filter and recheck BGP table
+Ziel: 10.80.0.0/16
+Erwarteter nächster Hop in Azure: Gateway des virtuellen Netzwerks
+Erwartete Ankündigung: Kunden-Edge zum privaten Peering
+Prüfung: über BGP gelernte Route, effektive VM-Route, TCP-Prüfung der Anwendung
+Rollback: vorherigen genehmigten Präfixfilter wiederherstellen und BGP-Tabelle erneut prüfen
 ```
 
 Die Präfixe oben sind Beispiele. Sie müssen dem zugewiesenen Adressplan der Organisation entsprechen. Wenn Verschlüsselung erforderlich ist, dokumentiert das Netzwerkteam die Tunnelendpunkte, Algorithmen, Schlüsselrotation und MTU-Tests separat anhand des unterstützten Microsoft-Designs. Der Betreiber testet BFD und Leitungsweg-Failover in einem geplanten Wartungsfenster. Dabei misst er den Routenverlust und die Wiederherstellung der Anwendung, statt anzunehmen, dass eine grüne BGP-Anzeige den Erfolg belegt.
@@ -82,22 +117,30 @@ az network express-route peering show \
 
 Verwenden Sie den zurückgegebenen Status und die Präfixdetails zusammen mit BGP-Nachweisen von beiden Netzwerk-Edges. Die Abfrage kann nicht belegen, dass der Anwendungsdatenverkehr über einen gültigen Rückweg verfügt.
 
-## Häufige Fehler
+### Praxisbeispiel: Die fehlerhafte Route im privaten Peering-Pfad belassen
 
+Der Bericht des Anbieters bestätigt die Leitung und das private Peering, aber das VNet benötigt weiterhin eine eigene Gatewayverbindung und einen korrekten Routenaustausch. Beginnen Sie mit dem Verbindungsstatus des VNets, der Gatewaybereitstellung und der effektiven Route zum Präfix des Werks. Vergleichen Sie das vom Rechenzentrum angekündigte Präfix mit dem von Azure gelernten Präfix und prüfen Sie dann die Rückwegankündigung für den VNet-Bereich. Eine Route kann fehlen, unerwartet spezifischer sein oder an einer Grenze gefiltert werden. Halten Sie vor einer Konfigurationsänderung die genauen Quell- und Zielpräfixe sowie den nächsten Hop fest. Beziehen Sie Microsoft Public Peering nicht in diese Diagnose ein, da der betroffene Pfad privat ist. Eine Änderung daran behebt weder ein fehlendes VNet-Gateway noch eine fehlende private Route und könnte andere Dienste stören. Prüfen Sie nach einer gezielten Korrektur beide Richtungen von repräsentativen Endpunkten aus und bestätigen Sie, dass das Routing zu nicht betroffenen öffentlichen Diensten unverändert ist. Das Ticket sollte die gelernten Routen und das Testergebnis dokumentieren, damit künftige VNet-Anbindungen dieselben Prüfungen verwenden können.
+
+:::predict ExpressRoute ist bereitgestellt und das private Peering ist aktiv, aber ein neues VNet kann das Werk nicht erreichen. Routen zu nicht betroffenen Microsoft-Diensten müssen unverändert bleiben. Was sollte die Fachkraft nachverfolgen?
+Prüfen Sie die ExpressRoute-Gatewayverbindung des VNets, das Gateway-Subnetz und die Routenankündigungen des privaten Peerings. Untersuchen Sie anschließend die effektiven Routen in beide Richtungen. Korrigieren Sie nur den fehlenden Pfad des privaten Präfixes und testen Sie das Ziel im Werk erneut. Ändern Sie Microsoft Peering nicht, wenn das Erreichbarkeitsproblem den privaten Pfad betrifft.
+:::
+
+:::warning Häufige Fehler
 - Private Peering und Microsoft Peering als austauschbar behandeln. Prüfen Sie, welche Datenverkehrsklasse die Anforderung nennt.
 - Annehmen, dass ein aktiver Leitungsweg bedeutet, dass ein VNet verbunden ist. Prüfen Sie das Gateway und das Verbindungsobjekt.
 - Falsche oder überlappende Präfixe ankündigen. Vergleichen Sie BGP-Tabellen und effektive Routen mit IPAM.
 - Ein Gateway ausschließlich anhand der Leitungswegbandbreite auswählen. Bewerten Sie Gatewaykapazität und FastPath-Voraussetzungen separat.
 - Behaupten, ExpressRoute verschlüssele Nutzdaten standardmäßig. Ergänzen und validieren Sie ein Verschlüsselungsdesign, wenn die Richtlinie es verlangt.
 - BFD allein als Resilienzlösung betrachten. BFD erkennt Fehler. Alternatives Routing und die Wiederherstellung der Anwendung bleiben erforderlich.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Private Peering, Microsoft Peering oder beides anhand der Workloadanforderung auswählen.
 - Ein VNet über ein ExpressRoute-Gateway und eine Verbindung anbinden.
 - Routenankündigungen empfehlen und fehlende Pfade diagnostizieren.
 - Erkennen, wann Verschlüsselung oder BFD erforderlich ist und welchen Beitrag die jeweilige Funktion leistet.
 - Fehler beim Anbieter, Leitungsweg, Peering, Gateway, Routing und bei Sicherheitskontrollen voneinander unterscheiden.
+:::
 
 ## Zusammenfassung
 

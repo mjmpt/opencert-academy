@@ -1,14 +1,51 @@
 ---
 id: az700-l-connectivity-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: ja
 title: ExpressRoute の回線モデル、容量設計、回復性
 summary: プライベート接続の要件に合わせて、ExpressRoute のモデル、回線の階層、回復性のある設計を選択する。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement ExpressRoute to meet requirements
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Azure ExpressRoute overview
+  checked: '2026-12-12'
+  expect:
+  - extend your on-premises networks into the Microsoft cloud
+  - Each ExpressRoute circuit consists of two connections
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - ExpressRoute circuits connect your on-premises infrastructure to Microsoft
+  - Each circuit has a fixed bandwidth
+  - New ExpressRoute circuits can include two independent peerings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - List all ExpressRoute circuits for the current subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域の病院が、患者予約システムを Azure に移行しています。ネットワークチームは、2 つのデータセンターから予測可能なプライベート接続を確保し、障害復旧のために別の地政学的地域にある Azure にアクセスし、プロバイダーまたはピアリング場所の障害に耐えられる設計を必要としています。調達チームは ExpressRoute Local、Standard、Premium、ExpressRoute Direct の見積もりを受け取りましたが、これらの名称はそれぞれ異なる選択肢を表しています。
+:::
 
 ## 知っておくべきこと
 
@@ -73,12 +110,12 @@ ExpressRoute は Border Gateway Protocol を使用して、ルートを動的に
 簡潔な設計記録は次のようになります。
 
 ```text
-Primary: ER circuit at location A, Premium, private peering
-Recovery: ER circuit at location B, Premium, private peering
-Provider paths: physically diverse, verified by provider
-Azure regions: West Europe and East US
-On-premises prefixes: 10.40.0.0/16, 10.52.0.0/16
-Failover test: withdraw primary customer BGP session, observe recovery route
+プライマリ: ロケーション A の ER 回線、Premium、プライベート ピアリング
+復旧用: ロケーション B の ER 回線、Premium、プライベート ピアリング
+プロバイダーの経路: 物理的に分離され、プロバイダーが確認済み
+Azure リージョン: West Europe と East US
+オンプレミスのプレフィックス: 10.40.0.0/16, 10.52.0.0/16
+フェールオーバー テスト: プライマリの顧客側 BGP セッションを停止し、復旧経路を確認する
 ```
 
 プレフィックス一覧は例示です。企業の IP 計画で承認された、重複のないプレフィックスに置き換えてください。担当者がルート広告、回線容量、ゲートウェイの選択、プロバイダーの責任、フェールオーバーの受け入れ基準に合意するまで、設計は完成していません。
@@ -93,22 +130,26 @@ az network express-route list --resource-group rg-network --output table
 
 リソースグループを承認済みの環境に置き換えてください。回線名、場所、階層、プロバイダーの状態を設計記録と比較します。この確認はレビューの入力情報の 1 つであり、プロバイダー経路が物理的に多様であることの証明にはなりません。
 
-## よくある落とし穴
+:::predict 病院は二か所のデータセンターからプライベート接続し、別の地政学的リージョンにあるAzureへアクセスする必要があります。また、プロバイダーまたはピアリング拠点の障害にも備えます。どのExpressRouteの判断を切り分けるべきですか。
+サービス到達範囲と容量に応じて回線のティアと帯域幅を選び、専用ポート方式が適する場合に限りExpressRoute Directを評価し、想定する障害に備えて回線と拠点を別々に冗長化します。リージョンをまたぐ到達要件を確認してルーティングをテストしてください。一回線の冗長性だけでは、すべてのプロバイダー拠点を保護できません。
+:::
 
+:::warning よくある落とし穴
 - 1 本の回線内にある 2 つの Microsoft エッジ接続が、プロバイダーやサイトの障害から保護すると考えること。要件にそうした障害への対応が含まれる場合は、別々の場所と多様な経路を使用します。
 - Premium と ExpressRoute Direct を混同すること。Premium は到達範囲の階層であり、Direct は物理接続モデルです。
 - 回線帯域幅を各ピアリングが独立して利用できると想定すること。帯域幅は共有され、エンドツーエンドのスループットにはほかの制約もあります。
 - リージョン名だけを見て階層を選択すること。現在のドキュメントで、ピアリング場所、関連付けられた Azure リージョン、地理的境界を確認します。
 - 実際の要件が VNet アクセスなのに Global Reach を有効にすること。Global Reach は顧客サイトを結合します。VNet へのアクセスには、回線ピアリングとゲートウェイ接続を使用します。
 - 冗長な BGP セッションがあるため回線は回復性が高いと判断すること。プロバイダー、顧客側エッジ、サイトの経路が独立していることを確認します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - 接続点の要件に基づき、プロバイダー接続モデルと ExpressRoute Direct を選択する。
 - Local、Standard、Premium の到達範囲を区別する。
 - Global Reach と FastPath を、それぞれの想定用途に対応させる。
 - 別々の回線とピアリング場所を通じて回復性を設計する。
 - 共有回線帯域幅、BGP ルーティング、プレフィックス計画を考慮する。
+:::
 
 ## まとめ
 

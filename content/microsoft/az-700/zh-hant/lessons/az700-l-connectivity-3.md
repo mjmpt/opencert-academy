@@ -1,14 +1,51 @@
 ---
 id: az700-l-connectivity-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: zh-hant
 title: ExpressRoute 電路模型、容量規劃與韌性設計
 summary: 將私人連線需求對應至 ExpressRoute 模型、電路層級與韌性設計。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement ExpressRoute to meet requirements
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Azure ExpressRoute overview
+  checked: '2026-12-12'
+  expect:
+  - extend your on-premises networks into the Microsoft cloud
+  - Each ExpressRoute circuit consists of two connections
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - ExpressRoute circuits connect your on-premises infrastructure to Microsoft
+  - Each circuit has a fixed bandwidth
+  - New ExpressRoute circuits can include two independent peerings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - List all ExpressRoute circuits for the current subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某區域醫院正將病患排程系統移至 Azure。網路團隊需要從兩個資料中心建立可預測的私人連線，在另一個地緣政治區域存取 Azure 以供復原使用，並設計能承受服務提供者或對等互連位置中斷的架構。採購團隊已收到 ExpressRoute Local、Standard、Premium 和 ExpressRoute Direct 的報價，但這些名稱代表不同的選擇。
+:::
 
 ## 你需要了解的內容
 
@@ -73,12 +110,12 @@ ExpressRoute 使用邊界閘道通訊協定動態交換路由。私人對等互�
 精簡的設計記錄可以如下所示：
 
 ```text
-Primary: ER circuit at location A, Premium, private peering
-Recovery: ER circuit at location B, Premium, private peering
-Provider paths: physically diverse, verified by provider
-Azure regions: West Europe and East US
-On-premises prefixes: 10.40.0.0/16, 10.52.0.0/16
-Failover test: withdraw primary customer BGP session, observe recovery route
+主要：位置 A 的 ER 線路，Premium，私人對等互連
+備援：位置 B 的 ER 線路，Premium，私人對等互連
+供應商路徑：實體多樣化，已由供應商驗證
+Azure 區域：West Europe 和 East US
+內部部署首碼：10.40.0.0/16、10.52.0.0/16
+容錯移轉測試：撤回主要客戶端 BGP 工作階段，觀察復原路由
 ```
 
 前置詞清單僅供說明。請以企業 IP 規劃核准且彼此不重疊的前置詞取代。設計必須等到負責人就路由公告、電路容量、閘道選擇、服務提供者責任和容錯移轉驗收標準達成一致後，才算完整。
@@ -93,22 +130,26 @@ az network express-route list --resource-group rg-network --output table
 
 將資源群組替換為核准的環境。將電路名稱、位置、層級和服務提供者狀態與設計記錄比較。此檢查只是審查依據之一，無法證明服務提供者路徑在實體上具有多樣性。
 
-## 常見陷阱
+:::predict 醫院需要從兩個資料中心進行私人連線、存取另一地緣區域的 Azure，並承受電信業者或對等互連位置故障；哪些 ExpressRoute 決策應分開評估？
+依服務涵蓋範圍與容量選擇 circuit 層級及頻寬；只有專用連接埠模式符合需求時才評估 ExpressRoute Direct；並針對所述故障設計個別 circuit 與站點備援。確認跨區域連線需求並測試路由；單一 circuit 的備援無法保護每個電信業者站點。
+:::
 
+:::warning 常見陷阱
 - 將單一電路內連接 Microsoft 的兩條邊界連線視為能防範服務提供者或站點中斷。如果需求涵蓋這些故障，請採用不同位置和多樣化路徑。
 - 混淆 Premium 和 ExpressRoute Direct。Premium 是可達範圍層級；Direct 是實體連線模型。
 - 假設每個對等互連都能獨立使用全部電路頻寬。頻寬由電路共用，端對端輸送量也受其他因素限制。
 - 只根據區域名稱選擇層級。請在目前文件中確認對等互連位置、相關聯的 Azure 區域和地理邊界。
 - 當實際需求是存取 VNet 時啟用 Global Reach。Global Reach 連接客戶站點；VNet 存取則使用電路對等互連和閘道連線。
 - 僅因電路有備援 BGP 工作階段就認定它具備韌性。請驗證服務提供者、客戶邊界設備和站點路徑是否彼此獨立。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 根據交接需求，在服務提供者連線模型與 ExpressRoute Direct 之間做選擇。
 - 區分 Local、Standard 和 Premium 的可達範圍。
 - 將 Global Reach 和 FastPath 配對至其預期用途。
 - 透過不同電路和對等互連位置設計韌性。
 - 考量共用電路頻寬、BGP 路由和前置詞規劃。
+:::
 
 ## 摘要
 

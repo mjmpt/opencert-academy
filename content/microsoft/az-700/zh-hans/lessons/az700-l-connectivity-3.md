@@ -1,14 +1,51 @@
 ---
 id: az700-l-connectivity-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: zh-hans
 title: ExpressRoute 电路模型、容量规划与韧性设计
 summary: 根据专用连接需求选择 ExpressRoute 模型、电路层级和韧性设计。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement ExpressRoute to meet requirements
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Azure ExpressRoute overview
+  checked: '2026-12-12'
+  expect:
+  - extend your on-premises networks into the Microsoft cloud
+  - Each ExpressRoute circuit consists of two connections
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - ExpressRoute circuits connect your on-premises infrastructure to Microsoft
+  - Each circuit has a fixed bandwidth
+  - New ExpressRoute circuits can include two independent peerings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - List all ExpressRoute circuits for the current subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家地区医院正将患者预约系统迁移到 Azure。网络团队需要从两个数据中心获得可预测的专用连接，在另一个地缘政治区域访问 Azure 以用于恢复，并且要求设计能够承受服务提供商或对等互连位置中断。采购团队收到了 ExpressRoute Local、Standard、Premium 和 ExpressRoute Direct 的报价，但这些名称代表不同的决策。
+:::
 
 ## 需要了解的内容
 
@@ -73,12 +110,12 @@ ExpressRoute 使用边界网关协议动态交换路由。专用对等互连路�
 简要的设计记录可以如下所示：
 
 ```text
-Primary: ER circuit at location A, Premium, private peering
-Recovery: ER circuit at location B, Premium, private peering
-Provider paths: physically diverse, verified by provider
-Azure regions: West Europe and East US
-On-premises prefixes: 10.40.0.0/16, 10.52.0.0/16
-Failover test: withdraw primary customer BGP session, observe recovery route
+主线路：位置 A 的 ER 线路，Premium，专用对等互连
+恢复线路：位置 B 的 ER 线路，Premium，专用对等互连
+提供商路径：物理分离，已由提供商验证
+Azure 区域：West Europe 和 East US
+本地前缀：10.40.0.0/16, 10.52.0.0/16
+故障转移测试：撤销主客户 BGP 会话，观察恢复路由
 ```
 
 前缀列表仅供说明。请将其替换为经企业 IP 规划批准、互不重叠的前缀。只有在负责人就路由通告、电路容量、网关选择、服务提供商职责和故障转移验收标准达成一致后，设计才算完整。
@@ -93,22 +130,26 @@ az network express-route list --resource-group rg-network --output table
 
 请将资源组替换为已批准的环境。将电路名称、位置、层级和服务提供商状态与设计记录进行比较。此检查只是评审依据之一，不能证明服务提供商路径具有物理多样性。
 
-## 常见陷阱
+:::predict 医院需要从两个数据中心建立专用连接、访问另一个地缘政治区域中的 Azure，并能应对服务提供商或对等互连位置中断；哪些 ExpressRoute 决策应分别处理？
+根据服务可达范围和容量选择线路层级及带宽；只有专用端口模式符合需求时才考虑 ExpressRoute Direct；针对所述故障分别设计线路和站点冗余。确认跨区域可达需求并测试路由；单条线路的冗余无法防护每个服务提供商站点。
+:::
 
+:::warning 常见陷阱
 - 将单条电路中的两条 Microsoft 边缘连接视为能够防护服务提供商或站点中断。如果需求涵盖这些故障，应使用不同位置和多样化路径。
 - 混淆 Premium 和 ExpressRoute Direct。Premium 是覆盖范围层级，Direct 是物理连接模型。
 - 假设每个对等互连都能独立使用全部电路带宽。带宽由电路共享，端到端吞吐量还受其他因素限制。
 - 仅根据区域名称选择层级。请查阅当前文档，确认对等互连位置、关联的 Azure 区域和地理边界。
 - 实际需求是访问 VNet，却启用了 Global Reach。Global Reach 用于连接客户站点；访问 VNet 则使用电路对等互连和网关连接。
 - 因为电路有冗余 BGP 会话就称其具有韧性。应验证服务提供商、客户边缘和站点路径是否相互独立。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 根据交接需求，在服务提供商连接模型和 ExpressRoute Direct 之间做出选择。
 - 区分 Local、Standard 和 Premium 的覆盖范围。
 - 将 Global Reach 和 FastPath 匹配到各自的预期用例。
 - 通过独立电路和不同的对等互连位置设计韧性。
 - 考虑共享电路带宽、BGP 路由和前缀规划。
+:::
 
 ## 摘要
 

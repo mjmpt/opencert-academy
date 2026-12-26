@@ -1,15 +1,41 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: pt-br
 title: Planejar o acesso VPN ponto a site
-summary: Escolher opções compatíveis de túnel e autenticação ponto a site e validar
-  pools de endereços, perfis de cliente, rotas e DNS.
+summary: Escolher opções compatíveis de túnel e autenticação ponto a site e validar pools de endereços, perfis de cliente, rotas e DNS.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de consultoria precisa que engenheiros acessem sub-redes privadas do Azure a partir de laptops gerenciados enquanto viajam. A equipe de segurança exige autenticação individual, configuração controlada dos clientes e um processo claro para renovação de certificados. Um piloto se conecta com sucesso em um laptop, mas falha em outro porque o cliente tem um sistema operacional diferente e uma opção de túnel incompatível. Você precisa selecionar um projeto ponto a site e criar uma implantação repetível para os clientes.
+:::
 
 ## O que você precisa saber
 
@@ -59,13 +85,13 @@ O fluxo de trabalho do portal é: abrir o gateway de rede virtual, selecionar Po
 Uma lista de verificação do piloto separa conexão de acesso ao serviço:
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. Instale o cliente VPN aprovado e o perfil atual.
+2. Autentique-se com a identidade atribuída ou o certificado emitido.
+3. Confirme que o cliente recebe um endereço de 172.30.240.0/24.
+4. Confirme que a rota privada esperada do Azure usa a interface VPN.
+5. Resolva o nome do serviço interno usando o resolvedor pretendido.
+6. Conecte-se à porta de aplicação aprovada.
+7. Desconecte e confirme que a rota do cliente foi removida.
 ```
 
 Se a autenticação do usuário for bem-sucedida, mas o nome da aplicação não for resolvido, verifique as configurações do servidor DNS e a rota até esse resolvedor. Se o DNS resolver o nome e a conexão atingir o tempo limite, inspecione os NSGs, as regras de firewall, as rotas efetivas e o listener da aplicação. Se um dispositivo não conseguir estabelecer um túnel, compare a versão do sistema operacional, a versão do cliente, o túnel selecionado, a validade do certificado e o horário do perfil gerado com os do dispositivo que funciona.
@@ -74,22 +100,26 @@ Para autenticação por certificado, emita um certificado de cliente individual 
 
 Quando a equipe atualiza um prefixo de endereço, cria uma nova versão do perfil, testa-a nos dispositivos piloto e depois a implanta na frota. Ela anuncia a data de desativação do perfil antigo e remove os pacotes desatualizados da distribuição. O manual de operações inclui um procedimento de reversão e um contato de suporte, mas não publica credenciais compartilhadas nem chaves privadas.
 
-## Armadilhas comuns
+:::predict Um laptop gerenciado conecta por P2S, mas um segundo sistema operacional falha com uma opção de túnel incompatível. O que deve ser padronizado na implantação?
+Escolha um tipo de túnel compatível com cada plataforma cliente e combine-o com o método de autenticação exigido. Publique um perfil testado com pool de endereços, rotas, DNS e instruções de renovação aprovados; depois valide cada sistema operacional no piloto.
+:::
 
+:::warning Armadilhas comuns
 - **Selecionar um túnel apenas por preferência.** Confirme o suporte entre a SKU do gateway, a opção de autenticação e cada sistema operacional cliente.
 - **Sobrepor o pool de clientes.** Verifique-o em relação aos intervalos do Azure, do datacenter, das filiais e de outros acessos remotos.
 - **Tratar uma entrada bem-sucedida como autorização de rede.** Teste rotas, DNS, NSGs, firewalls e permissões da aplicação de forma independente.
 - **Distribuir perfis desatualizados.** Versione a configuração gerada e emita-a novamente quando as configurações do gateway ou os requisitos de rota mudarem.
 - **Usar certificados sem controles de ciclo de vida.** Defina os processos de emissão, proteção, validade, renovação e revogação antes de uma implantação ampla.
 - **Presumir que a autenticação do Entra funciona com qualquer protocolo de cliente.** Valide o túnel e o fluxo de trabalho do cliente específicos na documentação atual da Microsoft.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Selecionar um tipo de túnel P2S com base nos requisitos da plataforma cliente e dos recursos.
 - Comparar a autenticação por certificado, Microsoft Entra ID e RADIUS e suas dependências.
 - Identificar a compatibilidade da SKU do gateway e do sistema operacional como restrições de projeto.
 - Entender o pool de endereços do cliente, as rotas, o DNS e o perfil de configuração gerado.
 - Diagnosticar falhas no cliente separadamente de falhas de autenticação, gateway e caminho até a aplicação.
+:::
 
 ## Resumo
 

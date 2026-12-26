@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: it
 title: Collegare le VNet e controllare il traffico con peering e route
-summary: Usare il peering VNet, il transito del gateway, il concatenamento dei servizi
-  e le route definite dall’utente per costruire e diagnosticare percorsi di traffico
-  intenzionali.
+summary: Usare il peering VNet, il transito del gateway, il concatenamento dei servizi e le route definite dall’utente per costruire e diagnosticare
+  percorsi di traffico intenzionali.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+  title: User-defined routes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - You can override some of the Azure system routes with custom routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un operatore sanitario regionale sta trasferendo la propria applicazione per la gestione dei sinistri in Azure. La VNet dell’applicazione deve raggiungere una VNet di servizi condivisi e inviare il traffico da ispezionare attraverso un’appliance firewall nell’hub. Un progetto basato sul peering diretto sembra funzionare nel diagramma, ma il traffico da uno spoke non riesce a raggiungere un secondo spoke passando per l’hub. Prima della finestra di modifica, devi rendere esplicito il modello di inoltro.
+:::
 
 ## Informazioni da conoscere
 
@@ -90,22 +112,27 @@ La verifica mette quindi alla prova un flusso rappresentativo in entrambe le dir
 | Concatenamento dei servizi tramite NVA | Il traffico deve attraversare un punto di ispezione o un’appliance personalizzata | Associazione della UDR, inoltro IP, policy dell’appliance e percorso di ritorno simmetrico |
 | UDR verso un gateway | Una subnet richiede una route intenzionale verso un gateway locale | Propagazione delle route del gateway, obiettivo del tunneling forzato e vincoli specifici dei servizi |
 
-## Errori comuni
+:::predict Lo spoke dei sinistri `10.42.1.0/24` ha una route verso `10.80.4.0/24` tramite il NVA dell'hub `10.40.1.4`, ma la connessione non riesce dopo che il percorso in avanti raggiunge l'appliance. Che cosa deve verificare il responsabile della modifica prima di cambiare la route?
 
+Confermare che la route table sia associata alla subnet sorgente, che l'interfaccia e la policy del NVA consentano il flusso previsto e che la route di ritorno sul lato database attraversi il percorso d'ispezione compatibile dell'hub. Confrontare route effettive ed evidenze dell'appliance in entrambe le direzioni. Una voce di route o lo stato del peering non dimostrano la connettività end-to-end.
+:::
+
+:::warning Errori comuni
 - Dare per scontato che il peering con l’hub colleghi automaticamente gli spoke. Il peering non è transitivo, quindi occorre aggiungere un’architettura di routing esplicita.
 - Trattare il peering come un firewall. I gruppi di sicurezza di rete e le regole dell’appliance continuano a controllare il traffico.
 - Aggiungere una UDR senza associare la relativa tabella di route alla subnet di origine. In tal caso la route non ha effetto su quella subnet.
 - Inviare traffico a un’NVA senza abilitare l’inoltro o consentire il flusso nei relativi criteri. Controlla le impostazioni dell’appliance e dell’interfaccia Azure.
 - Diagnosticare solo la route di andata. L’ispezione stateful spesso richiede un percorso di ritorno compatibile.
 - Considerare un risultato NSG che consente il traffico come prova della connettività end-to-end. Controlla separatamente DNS, routing, policy del firewall, stato del listener e route di risposta.
+:::
 
-## Focus sull’esame
-
+:::exam-lens Focus sull’esame
 - Riconoscere che il peering VNet non è transitivo e richiede spazi di indirizzi non sovrapposti.
 - Selezionare le impostazioni del transito del gateway quando uno spoke deve usare il gateway di una VNet peer.
 - Usare le UDR per selezionare un hop successivo per una subnet e individuare dove associare la tabella di route.
 - Distinguere il peering diretto dal concatenamento dei servizi tramite un’NVA.
 - Scegliere le diagnostiche di Network Watcher in base al fatto che la domanda riguardi il filtraggio NSG, l’hop successivo selezionato o la connettività end-to-end.
+:::
 
 ## Riepilogo
 

@@ -43,9 +43,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retail company runs a public storefront through Azure Front Door and a regional ordering application behind Application Gateway. A security review requires managed protections for common web attacks, but the application team has custom query parameters that may trigger false positives. The team must choose the right WAF placement, tune policy behavior safely, and bind policies to the intended listener or endpoint.
+:::
 
 ## What you need to know
 
@@ -117,22 +117,77 @@ This policy resource still needs a managed rule configuration and an association
 
 When a request is blocked after switching to prevention, correlate the client request with the WAF log and matched rule. If the event is legitimate, identify the narrowest safe tuning change. If it is malicious, preserve the block and use the log as incident evidence. Check the application response separately because a 403 can also originate from application authorization or another proxy.
 
-## Common pitfalls
+### Worked WAF tuning review
 
+Keep request evidence precise: product, listener or route, source, timestamp, request path, matched rule, action, and the component named in the log. Front Door and Application Gateway may both inspect a request, so identify which enforcement point generated the event. A successful response at the edge does not establish that a regional gateway accepted the same request, and one policy's exclusion does not carry over to another policy.
+
+Detection mode can help an owner observe matches while tuning, but it does not block them. Prevention mode can block a legitimate request when a managed rule interprets an application-specific field as suspicious. Reproduce the request in a test environment, determine whether the application needs the field, and scope any exception to the smallest selector and policy. Then test a normal business request and a representative attack-like request. Review the result with application and security owners before promoting the policy change. If the evidence does not establish a false positive, preserve protection and investigate the application behavior instead.
+:::predict An Application Gateway WAF policy in prevention mode blocks a partner webhook, while Front Door requests to the storefront still succeed. The WAF log names a managed rule and a specific request field. What should the operator verify before changing the policy?
+Confirm the request entered through the expected Application Gateway listener, inspect the matched rule and field, and reproduce the legitimate webhook in a controlled environment. If the application requires that field, consider only a narrow exclusion for the confirmed variable and selector, then retest legitimate and attack-like requests. Keep Front Door evidence separate because the policies protect different enforcement points. Do not disable the managed rule set globally to restore one request.
+:::
+
+```oca-lab
+{
+  "id": "az700-waf-false-positive-scope",
+  "type": "branch",
+  "title": "Tune one WAF false positive without weakening the policy",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "In detection mode, the Application Gateway WAF log shows a managed rule match on `searchText` for a valid partner webhook. What should the policy owner do before enabling prevention?",
+      "choices": [
+        {
+          "label": "Reproduce the valid request, confirm the required field, and test a narrow exclusion plus attack-like requests.",
+          "verdict": "best",
+          "outcome": "The owner can tune the confirmed application conflict while checking that malicious patterns remain detectable.",
+          "explain": "Exclusions should target the smallest confirmed variable and selector. Validate both business traffic and representative attack-like input before changing enforcement.",
+          "next": "second"
+        },
+        {
+          "label": "Disable the managed rule set because one valid request matched it.",
+          "verdict": "avoid",
+          "outcome": "The change removes broader protections without establishing that all matching traffic is safe.",
+          "explain": "A single false positive does not justify disabling unrelated managed detection. Reproduce the request and identify the exact rule and variable first."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "The exclusion is tested. What must be checked before declaring that the WAF protects the storefront and partner route?",
+      "choices": [
+        {
+          "label": "Rely on the policy resource name and one successful storefront response as proof of both routes.",
+          "verdict": "avoid",
+          "outcome": "The partner route may remain unprotected even while the storefront request succeeds.",
+          "explain": "A policy’s existence does not prove association or enforcement for every path. Validate each product scope and the corresponding request evidence."
+        },
+        {
+          "label": "Verify policy association at the actual Front Door and Application Gateway scopes, then confirm no unintended direct path bypasses inspection.",
+          "verdict": "best",
+          "outcome": "The review checks that each request path reaches the policy intended for its enforcement point.",
+          "explain": "A WAF policy protects only traffic that reaches its associated scope. Check the actual route and listener and test any alternate origin path."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - **Leaving a production policy in detection mode.** Detection reports matches but allows them. Move to prevention when tuning is complete and the requirement is active blocking.
 - **Creating a policy without associating it.** Verify the policy scope on the actual Front Door endpoint or Application Gateway listener and route.
 - **Assuming the edge policy protects direct origin access.** Review alternate public routes and close paths that bypass the intended enforcement point.
 - **Adding a broad exclusion for one false positive.** Exempt only the exact request component and rule that have been validated.
 - **Copying a rule-set choice across products without checking support.** Confirm the tier, product, and current rule-set version.
 - **Treating a blocked request as proof that the WAF caused it.** Correlate timestamps, policy, rule, and diagnostic logs before changing configuration.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Front Door or Application Gateway WAF placement from the traffic architecture.
 - Distinguish detection mode from prevention mode and state the effect on requests.
 - Configure a policy with managed rules, custom rules, and narrowly scoped exclusions.
 - Choose an appropriate policy association scope for domains, gateways, listeners, or paths.
 - Diagnose a false positive using WAF logs before tuning the policy.
+:::
 
 ## Summary
 

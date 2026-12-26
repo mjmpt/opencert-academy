@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: es
 title: Use Traffic Manager y Gateway Load Balancer para rutas de entrega distintas
-summary: Elige la selección de endpoints mediante DNS para aplicaciones globales y
-  el encadenamiento transparente de dispositivos para la inspección en línea; después,
-  planifica el comportamiento de estado y conmutación por error.
+summary: Elige la selección de endpoints mediante DNS para aplicaciones globales y el encadenamiento transparente de dispositivos para la inspección
+  en línea; después, planifica el comportamiento de estado y conmutación por error.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Each Traffic Manager profile applies one routing method
+  - determines which endpoint to return in the DNS response
+  - Priority routing when you want to use
+  - Weighted traffic-routing method allows you to distribute traffic evenly
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+  title: Gateway Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - designed for high performance and high availability scenarios
+  - high availability scenarios with third-party Network Virtual Appliances
+  - provides the bump-in-the-wire technology you need to
+  - maintains flow stickiness to a specific instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Una empresa de medios opera dos plataformas web regionales y quiere realizar una migración controlada desde su centro de datos a Azure. Por separado, su equipo de seguridad debe inspeccionar el tráfico dirigido a una aplicación pública mediante un dispositivo de firewall de un proveedor, sin cambiar las rutas de la aplicación. Estas solicitudes parecen de equilibrio de carga, pero requieren dos mecanismos distintos: selección de respuestas DNS y encadenamiento transparente de dispositivos de red.
+:::
 
 ## Lo que necesitas saber
 
@@ -52,22 +80,71 @@ El equipo de la plataforma de seguridad implementa un conjunto de escalado de NV
 
 La transferencia operativa identifica quién es responsable de cada señal de estado. El propietario de la aplicación mantiene el endpoint de disponibilidad. El equipo de red controla la configuración del perfil DNS y la supervisión de endpoints. El equipo de seguridad gestiona la capacidad de los dispositivos, las actualizaciones de firmas y las decisiones de política de continuar o bloquear el tráfico ante un fallo en el producto del proveedor. Estos límites evitan que una comprobación de estado DNS se confunda con una prueba de que el firewall en línea funciona correctamente.
 
-## Errores habituales
+:::predict Un perfil ponderado de Traffic Manager está configurado para enviar una pequeña proporción de las respuestas DNS a un nuevo punto de conexión de Azure, pero una oficina de pruebas sigue llegando al centro de datos antiguo. El punto de conexión está en buen estado. ¿Qué debería verificar el operador antes de cambiar los pesos?
+Compruebe las respuestas DNS obtenidas mediante varios resolutores recursivos, así como el TTL y el estado de la caché que observan los clientes de la oficina. Traffic Manager devuelve información de puntos de conexión por DNS; no actúa como proxy de cada solicitud ni redistribuye sesiones existentes. Un resolutor que atiende a muchos clientes puede conservar una respuesta anterior, por lo que un punto de conexión en buen estado y los pesos configurados no garantizan que cada solicitud, ni cada oficina, vea de inmediato la proporción esperada. Confirme que el método del perfil, el estado del punto de conexión y la configuración de supervisión sean correctos; después, compare las respuestas DNS nuevas con las conexiones reales de los clientes. Para el mantenimiento regional, tenga en cuenta las respuestas almacenadas en caché y las conexiones existentes durante la ventana de cambio. Cambie los pesos solo cuando el equipo entienda si la diferencia se debe a la caché DNS, la ubicación del resolutor o la selección del punto de conexión.
+:::
+```oca-lab
+{
+  "id": "az700-delivery1b-dns-routing-v1",
+  "type": "branch",
+  "title": "Comprobar la selección del tráfico DNS",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "Un perfil ponderado de Traffic Manager está en buen estado, pero varios clientes de oficina siguen llegando al punto de conexión antiguo. ¿Qué debería comparar primero el operador?",
+      "choices": [
+        {
+          "label": "Compare las respuestas DNS y el comportamiento del TTL en los resolutores de la oficina.",
+          "verdict": "best",
+          "outcome": "El equipo podrá identificar respuestas almacenadas en caché o distribuidas de forma desigual entre resolutores.",
+          "explain": "Traffic Manager devuelve respuestas DNS y la caché del resolutor influye en la distribución observada.",
+          "next": "failover"
+        },
+        {
+          "label": "Cambie la regla del balanceador de Load Balancer del backend para forzar cada solicitud hacia Azure.",
+          "verdict": "avoid",
+          "outcome": "Se cambia un ajuste de la ruta de paquetes sin corregir la selección DNS.",
+          "explain": "Traffic Manager no actúa como proxy de la conexión posterior."
+        }
+      ]
+    },
+    "failover": {
+      "prompt": "Ahora se informa que el punto de conexión principal está degradado. ¿Qué debería comunicar el responsable del cambio a los usuarios sobre el tiempo de conmutación por error?",
+      "choices": [
+        {
+          "label": "Las nuevas respuestas DNS pueden favorecer la alternativa en buen estado, mientras que las respuestas almacenadas en caché y las sesiones existentes pueden persistir.",
+          "verdict": "best",
+          "outcome": "El plan de mantenimiento tiene en cuenta las cachés de los resolutores y las conexiones activas.",
+          "explain": "La selección DNS afecta a las resoluciones y conexiones posteriores, no a una sesión ya establecida."
+        },
+        {
+          "label": "Todas las sesiones TCP activas se trasladan de inmediato a la copia de seguridad.",
+          "verdict": "avoid",
+          "outcome": "El plan promete una migración de paquetes que DNS no realiza.",
+          "explain": "Traffic Manager no forma parte de la ruta de paquetes."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Errores habituales
 - Tratar Traffic Manager como un proxy inverso. Devuelve respuestas DNS; los clientes se conectan directamente a los endpoints.
 - Esperar que el enrutamiento ponderado controle cada solicitud. El almacenamiento en caché de DNS y las sesiones persistentes afectan las proporciones observadas.
 - Usar la supervisión HTTPS para validar certificados. Microsoft indica que la prueba comprueba la presencia del certificado, no su validez.
 - Suponer que la conmutación por error de DNS traslada las conexiones activas. Afecta la selección del endpoint en consultas DNS y conexiones posteriores.
 - Elegir Gateway Load Balancer para la distribución regional genérica en lugar de la inserción transparente de una NVA.
 - Enrutar una dirección alrededor de un dispositivo con estado. Valida el manejo simétrico de los flujos y el estado del dispositivo antes de encadenarlo en producción.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Distingue la selección de endpoints basada en DNS del proxy de paquetes y de la distribución de capa 4.
 - Relaciona el enrutamiento de prioridad, ponderado, de rendimiento, geográfico, multivalor y de subred con los requisitos.
 - Ten en cuenta la supervisión de endpoints y el almacenamiento en caché de DNS al describir la conmutación por error.
 - Identifica Gateway Load Balancer como un servicio de inserción transparente para NVA de terceros.
 - Reconoce las consideraciones de simetría de los dispositivos y del túnel VXLAN en un diseño con Gateway Load Balancer.
+:::
 
 ## Resumen
 

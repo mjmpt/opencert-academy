@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: ja
 title: Azure ネットワークの正常性を診断および監視する
 summary: ネットワーク問題の範囲と継続時間に基づいて、Network Watcher の診断、Connection Monitor、ネットワーク インサイトを選択します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  title: Azure Network Watcher overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides a suite of tools to monitor, diagnose, view metrics
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-insights-overview
+  title: Azure Monitor Network Insights (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - It also provides access to network monitoring capabilities like Connection monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 小売プラットフォーム チームに、あるリージョンのチェックアウト VM が決済エンドポイントに断続的に到達できないという報告が寄せられています。ヘルプ デスクには VM の正常性インジケーターが緑色になっているスクリーンショットがありますが、パケット損失、ルート選択、問題の原因となったネットワーク コンポーネントについての証拠はありません。運用責任者は、再現可能な診断手順と次のインシデントを検出できる監視ビューを求めています。
+:::
 
 ## 知っておくべきこと
 
@@ -55,22 +78,26 @@ Azure Monitor for Networks と Network Watcher は相互に補完します。Net
 | Network insights | 問題の説明に役立つリソースやトポロジの情報は何ですか。 | リソース ビュー、トポロジ、診断への入口 |
 | Packet capture | 選択したインターフェイスにはどのパケットがありますか。 | 範囲を限定した分析用のプロトコル レベルのキャプチャ |
 
-## よくある落とし穴
+:::predict チェックアウト用 VM で TCP 443 の断続的な失敗が報告されています。IP flow verify では指定した送信タプルが許可され、Next hop は想定どおりの仮想アプライアンスを示しています。一時的な経路障害とアプリケーション停止を見分けるため、チームは次にどの証拠を収集すべきですか。
+代表的なチェックアウト用 VM から支払いエンドポイントに対して Connection Monitor を実行し、適切な観測期間にわたる到達性、遅延、パケット損失の結果を、アプライアンスのログおよびアプリケーションのタイムスタンプと照合します。NSG の許可判定と想定どおりの経路によって残る疑問は絞られますが、どちらもアプライアンスが通信を転送したことや、支払いサービスのリスナーが応答したことを証明しません。Connection troubleshoot が一度成功しても、断続的な損失は否定できません。テストのエンドポイントとプロトコルを統一し、ホスト名とアドレスのどちらを使うかを記録して、監視とサービスのログで同じ時間帯を比較します。監視で経路が安定しているのにアプリケーションエラーが続く場合は、アプリケーション担当者がリスナーや依存先の健全性を調査できます。劣化がアプライアンスのイベントと一致する場合は、ネットワークチームが経路上の問題を絞り込んで調査できます。
+:::
 
+:::warning よくある落とし穴
 - IP flow verify を使って、エンドツーエンドのアプリケーション正常性を証明しようとすること。報告されるのはセキュリティ規則の判定であり、リスナーの状態ではありません。
 - 問題が NSG による拒否なのに Next hop を実行すること。報告されるのはルーティングであり、ルールの評価ではありません。
 - 断続的な問題に対して Connection troubleshoot を一度だけ実行すること。繰り返し観察するには、継続的な監視を構成します。
 - トポロジの可視化を、選択されたルートの証明として扱うこと。送信元インターフェイスで有効なルートを確認します。
 - フロー ログと Packet capture を混同すること。フロー レコードはメタデータであり、アプリケーション ペイロードは表示されません。
 - 時間範囲やターゲットが異なる監視データを比較すること。相関させる前に、エンドポイント、プロトコル、タイムスタンプをそろえます。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - NSG の許可または拒否に関する質問には IP flow verify を対応させます。
 - ルート選択に関する質問には Next hop を対応させます。
 - 特定時点の troubleshoot テストと、継続的な Connection Monitor テストを区別します。
 - トポロジとリソースの状況把握にネットワーク インサイトを使い、その後、ルートとポリシーを直接確認します。
 - プロトコル レベルの証拠が必要な場合は Packet capture を選び、キャプチャ範囲を管理します。
+:::
 
 ## まとめ
 

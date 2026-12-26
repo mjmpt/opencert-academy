@@ -42,9 +42,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A retailer operates 140 stores, a remote workforce and workloads in several Azure regions. Each store has a managed SD-WAN appliance, and the security team wants centralized inspection for selected traffic. The current design uses individually configured VPN gateways and many manually maintained routes. The platform team is evaluating Virtual WAN and must decide which SKU, hub layout and gateway scale fit the service requirements.
+:::
 
 ## What you need to know
 
@@ -110,22 +110,75 @@ az network vhub list --resource-group rg-network --output table
 
 This inventory command is read-only. Check each hub's region and address prefix against the capacity worksheet and IPAM record.
 
-## Common pitfalls
+### Worked case: turn store requirements into hub tests
 
+The retailer's count of 140 stores is not, by itself, a capacity answer. Gather the number of concurrent connections, expected bandwidth, traffic direction, regional workload placement, and which flows must pass centralized inspection. Separate requirements for store-to-Azure transit from remote-user access, since those may use different gateway services and policies. Define which hub route tables receive store prefixes and which workload prefixes they can learn; keep an explicit boundary for traffic that must not transit to another segment. Map each regional workload to its intended hub and identify how routes behave if one region or provider path is unavailable. The platform team should produce a pilot with representative stores and a controlled workload, inspect effective routes, and record throughput and failover observations before expanding the design. Validate the inspection path with approved test traffic and confirm that unselected traffic follows the documented route. Gateway scale and SKU should follow these measurements and service features, not a guessed one-to-one mapping from store count. This gives procurement a defensible decision and gives operations a repeatable migration checklist.
+
+:::predict The retailer has 140 SD-WAN stores, multi-region workloads, and a requirement to inspect selected traffic centrally; many manually maintained VPN routes are becoming hard to manage. What Virtual WAN design should the team validate?
+Evaluate Standard Virtual WAN with regional hubs and appropriate VPN/SD-WAN connectivity, then define route tables and security inspection paths for selected traffic. Size gateway scale against the requirement, and test store-to-workload reach and inspection behavior before migrating manually configured gateways.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-4-vwan-hub-review",
+  "type": "branch",
+  "title": "Plan Virtual WAN hubs for distributed stores",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "The retailer has 140 SD-WAN stores, several Azure regions, and selected traffic that must be inspected centrally. What design step comes first?",
+      "choices": [
+        {
+          "label": "Create one large hub and propagate every route everywhere to minimize administration.",
+          "verdict": "avoid",
+          "outcome": "Broad propagation may allow traffic between segments that the security requirement intended to isolate.",
+          "explain": "Centralization must include explicit routing boundaries. Define route tables and permitted paths instead of assuming universal propagation is safe."
+        },
+        {
+          "label": "Map store and workload prefixes, regional attachment needs, concurrent traffic, and flows that require inspection.",
+          "verdict": "best",
+          "outcome": "The hub plan is based on connectivity, segmentation, and measurable capacity requirements.",
+          "explain": "Store count alone cannot determine hub scale or route policy. Inventory the paths and inspection requirements before selecting SKU and capacity.",
+          "next": "pilot"
+        }
+      ]
+    },
+    "pilot": {
+      "prompt": "The hub layout is drafted. What should be demonstrated before migrating all stores?",
+      "choices": [
+        {
+          "label": "Migrate all stores first and use support tickets to discover incorrect routes or inspection gaps.",
+          "verdict": "avoid",
+          "outcome": "A routing or inspection mistake can affect the entire estate before the team has validated the design.",
+          "explain": "The platform needs a controlled representative test before a large migration. Verify reachability, segmentation, and failover in a pilot."
+        },
+        {
+          "label": "Pilot representative store paths and verify effective routes, selected inspection, throughput, and failover to the intended region.",
+          "verdict": "best",
+          "outcome": "Operations has observed evidence for the service paths and recovery behavior before broad migration.",
+          "explain": "A pilot tests whether configuration matches actual routing and security requirements. Record results against the stated workload and failover goals."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Common pitfalls
 - Choosing Basic because it supports one initial site, then discovering required Standard capabilities later. Map all near-term services before deployment.
 - Treating Virtual WAN as an automatic routing policy. Configure and verify associations, propagation and route intent.
 - Reusing a VNet or on-premises range for a hub. Reserve a unique hub prefix in IPAM.
 - Sizing gateways from site count alone. Include throughput, tunnels, concurrency and failover demand.
 - Assuming every Virtual WAN feature exists in every region or SKU. Verify the current support matrix.
 - Building one large hub without testing its regional failure impact. Define recovery paths and exercise them.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Select Basic or Standard from the connectivity and routing requirements.
 - Match branch, remote-user, private circuit and VNet needs to hub services.
 - Choose regional hubs and gateway types for the topology.
 - Evaluate gateway scale using service-specific capacity requirements.
 - Identify address planning, route design and regional resilience concerns.
+:::
 
 ## Summary
 

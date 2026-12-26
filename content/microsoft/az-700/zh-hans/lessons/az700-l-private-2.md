@@ -1,14 +1,45 @@
 ---
 id: az700-l-private-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
 lang: zh-hans
 title: 使用服务终结点和终结点策略控制 Azure 服务访问
 summary: 使用子网服务终结点识别可信的虚拟网络流量，然后通过服务终结点策略限制对受支持 Azure Storage 资源的访问。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview
+  title: Virtual network service endpoint policies for Azure Storage (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Endpoint policies allow you to specify the Azure Storage accounts
+  - restricts access to all the other storage accounts
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies
+  title: Create and associate service endpoint policies (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - enable service endpoint for Azure Storage
+  - Create a service endpoint policy to allow access only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某区域分析团队在一个子网中运行批处理工作进程，并将报告写入 Azure Storage。工作进程还需要读取一个共享配置帐户。安全审查发现，该子网能够访问同一区域内的其他 Storage 帐户，形成了可避免的数据外泄路径。网络变更必须将该子网限制为仅访问获准的帐户，同时不更改应用程序所用的专用终结点地址。
+:::
 
 ## 需要了解的内容
 
@@ -82,22 +113,72 @@ az network vnet subnet update \\
 
 此顺序能让各项控制保持明确。能够连接到某个获准帐户，并不能证明未获准的目标已被阻止。请求被阻止，也不能证明预期帐户已获得正确授权。
 
-## 常见问题
+:::predict 存储子网使用服务终结点，NSG 也允许工作负载通信，但测试发现它能访问超出此应用获准范围的存储帐户。负责人还应核实哪项控制？
+检查应用于该子网的 Azure Storage 服务终结点策略，确认其中只列出获准资源。服务终结点会向服务标识子网，但不会单独将该子网限制为两个帐户。分别测试访问获准帐户和未获准帐户，并记录两种结果。将 DNS、路由、NSG 和服务策略证据分别保存，避免把路径可用误认为资源已获授权。
+:::
 
+```oca-lab
+{
+  "id": "az700-storage-endpoint-policy-scope",
+  "type": "branch",
+  "title": "将服务终结点访问限制在获准存储资源内",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "应用子网已启用 Azure Storage 服务终结点，但测试发现它能访问超出此工作负载获准范围的存储帐户。负责人应如何调整？",
+      "choices": [
+        {
+          "label": "为获准帐户添加更宽泛的 NSG 允许规则，并认为这些规则会限制存储服务的目标范围。",
+          "verdict": "avoid",
+          "outcome": "这项 NSG 变更没有表达 Azure Storage 资源所需的允许列表。",
+          "explain": "NSG 用于筛选网络流量。使用受支持的服务终结点策略限定资源范围，并将 NSG 保留为独立的流量控制措施。"
+        },
+        {
+          "label": "为子网应用服务终结点策略，只允许获准的存储资源，然后测试允许和拒绝的目标。",
+          "verdict": "best",
+          "outcome": "服务可以识别该子网，策略则缩小其允许访问的存储资源范围。",
+          "explain": "仅有服务终结点不会将子网限制为指定帐户。终结点策略提供额外的资源边界；请验证允许和拒绝访问的结果。",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "关联策略后，获准的批处理仍失败，而无关帐户已被拒绝访问。在修改允许列表前应核实什么？",
+      "choices": [
+        {
+          "label": "暂时添加所有存储帐户以完成批处理，之后再检查策略。",
+          "verdict": "avoid",
+          "outcome": "临时变更移除了正在调查的边界，而且可能会一直保留。",
+          "explain": "不要通过扩大访问范围来掩盖配置不匹配。保持获准资源集合不变，同时检查源子网和策略关联。"
+        },
+        {
+          "label": "确认工作负载使用的子网正是配置了终结点和策略的子网，并核实获准资源标识符。",
+          "verdict": "best",
+          "outcome": "负责人可以找出部署位置或标识符不匹配的问题，而无需扩大到其他帐户的访问范围。",
+          "explain": "策略按配置的子网和资源范围生效。修改允许列表前，先检查实际源路径和获准标识符。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见问题
 - **把服务终结点当作专用终结点。** 应用程序仍连接到服务主机名和公共终结点。若要求使用专用终结点寻址，应选择 Private Link。
 - **认为仅启用终结点就能锁定帐户。** 应配置目标服务防火墙。终结点为该控制提供子网标识。
 - **使用区域服务标记作为帐户允许列表。** 区域标记可能代表大量服务地址。对于 Storage 资源允许列表，应使用受支持的终结点策略资源定义。
 - **将策略关联到错误的子网。** 策略会筛选来自其关联子网的流量。部署后应核实具体的虚拟网络和子网。
 - **认为网络许可会授予数据访问权限。** 网络控制和 Storage 授权是分开的。应检查这两个层面。
 - **类推将 Storage 策略功能用于其他服务。** 在以终结点策略为设计依据前，应确认该服务受此功能支持。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 了解服务终结点会将子网标识关联到受支持的 Azure 服务流量。
 - 根据寻址方式和连接模型区分服务终结点与专用终结点。
 - 当必须将 Azure Storage 出站访问限制到指定资源时，选择服务终结点策略。
 - 识别子网关联和目标防火墙是两个不同的配置点。
 - 将网络筛选与基于身份的数据授权分开处理。
+:::
 
 ## 总结
 

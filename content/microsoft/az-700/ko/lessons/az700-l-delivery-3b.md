@@ -1,15 +1,48 @@
 ---
 id: az700-l-delivery-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: ko
 title: Front Door 원본을 Private Link로 보호하기
-summary: 지원되는 원본에 Front Door Premium Private Link를 사용하고, 승인을 완료한 다음 TLS와 상태를 확인하여
-  원본에 직접 접근하는 우회를 차단합니다.
+summary: 지원되는 원본에 Front Door Premium Private Link를 사용하고, 승인을 완료한 다음 TLS와 상태를 확인하여 원본에 직접 접근하는 우회를 차단합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/private-link
+  title: Secure your origin with Private Link in Azure Front Door Premium (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door Premium can connect to your origin using Private Link
+  - You must approve the private endpoint connection before traffic can pass
+  - After you enable an origin for Private Link and approve
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 보안 팀은 웹 앱에 공개 인바운드 경로가 없는 경우에만 고객 포털에 Front Door를 승인합니다. 현재 App Service 호스트 이름은 직접 요청을 허용하므로 호출자가 Front Door 정책을 우회할 수 있습니다. 팀은 Front Door Premium을 선택했으며, Private Link를 사용해 원본을 연결한 다음 비공개 연결이 승인되었고 공개 호스트 이름으로 엣지를 우회할 수 없음을 입증해 달라고 요청합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,32 +91,36 @@ DNS 역할을 명확히 유지하세요. 고객 호스트 이름의 공개 DNS�
 간단한 요청 매트릭스를 사용하면 모호한 승인 절차를 피할 수 있습니다.
 
 ```text
-Test 1: https://portal.contoso.example/ through Front Door -> expected 200
-Test 2: App Service public hostname from external client -> expected denied
-Test 3: Front Door origin health probe -> expected healthy
-Test 4: HTTP request to customer hostname -> expected HTTPS redirect
+테스트 1: Front Door를 통한 https://portal.contoso.example/ -> 예상 결과 200
+테스트 2: 외부 클라이언트에서 App Service 공용 호스트 이름 -> 예상 결과 거부
+테스트 3: Front Door 원본 상태 프로브 -> 예상 결과 정상
+테스트 4: 고객 호스트 이름으로 HTTP 요청 -> 예상 결과 HTTPS 리디렉션
 ```
 
 테스트 보고서에는 타임스탬프, 출발지 네트워크, 호스트 이름, 상태 코드, Front Door 상태를 포함합니다. 브랜딩된 오류 페이지가 원본 오류를 감추는 경우에는 상태 코드만으로 충분하지 않습니다. 응답 헤더와 앱 로그를 비교하세요. 테스트 1이 실패하고 테스트 3의 상태가 비정상이면 원본 연결, 승인, 프로브 설정, TLS를 조사합니다. 테스트 3의 상태는 정상이지만 테스트 1에서 잘못된 사이트가 반환되면 호스트 헤더와 경로 도메인 연결을 조사합니다. 테스트 2가 예상치 않게 성공하면 기본 고객 경로가 작동하더라도 원본 제한이 불완전한 것입니다.
 
 서비스 중단이 발생하면 리소스를 다시 만들기 전에 연결이 여전히 승인 및 프로비저닝된 상태인지 확인합니다. 원본을 다시 만들면 다른 대기 중인 연결이 생성되어 오래된 승인이 남을 수 있습니다. 승인된 원본 ID를 변경 기록에 보관하고 서비스의 연결 상태를 증거로 사용하세요. 대응 계획에서 요구하지 않는 한 장애 대응 중에 작동 중인 연결을 삭제하지 마세요.
 
-## 흔히 발생하는 문제
+:::predict Front Door Private Link 연결이 승인되고 원본 프로브도 정상이지만 외부에서 App Service 공용 호스트 이름에 요청하면 애플리케이션 페이지가 반환된다. 원본이 의도대로 보호되는가?
+아니다. Front Door 경로가 정상이어도 원본에 직접 접근할 수 없다는 뜻은 아니다. App Service 액세스 제한 또는 지원되는 네트워크 제어를 검토하고 고객 호스트 이름을 통한 성공 요청과 외부 네트워크에서의 실패 요청을 다시 테스트한다. 출처, 시간, 호스트, 원본 상태와 함께 두 결과를 보존한다. 비공개 원본 경로는 사용자 권한 제어가 아니므로 애플리케이션 인증을 유지한다.
+:::
 
+:::warning 흔히 발생하는 문제
 - 저장된 Front Door 원본 구성이 이미 연결된 상태라고 가정합니다. 대상 연결의 승인과 프로비저닝 상태를 기다리세요.
 - Private Link를 애플리케이션 방화벽으로 취급합니다. 앱의 ID 및 권한 부여 제어를 유지하세요.
 - 비공개 경로가 작동한 뒤에도 공개 원본 경로를 열어 둡니다. Front Door 경로 외부에서 직접 액세스를 테스트하세요.
 - 원본 호스트 이름, 인증서 이름, HTTP 호스트 헤더를 혼동합니다. TLS와 앱 라우팅을 각각 검증하세요.
 - 실제 호스트 헤더로 앱이 제공하지 않는 상태 경로를 선택합니다. 구성된 프로브 요청을 테스트하세요.
 - 현재 지원 여부를 확인하지 않은 채 지역이나 원본 유형을 선택합니다. 변경 시간 전에 문서화된 통합을 확인하세요.
+:::
 
-## 시험 핵심 내용
-
+:::exam-lens 시험 핵심 내용
 - 지원되는 Private Link 원본 시나리오에 적합한 계층이 Front Door Premium임을 파악합니다.
 - 비공개 원본의 비동기 요청, 승인, 프로비저닝 순서를 추적합니다.
 - 원본 호스트 이름, 호스트 헤더, 프로브 동작, TLS 인증서 검증을 구분합니다.
 - Front Door 경로를 유지하면서 원본에 직접 접근하는 우회를 방지합니다.
 - 연결 승인, 상태 프로브, 경로 연결, 백엔드 TLS를 확인하여 비정상 원본을 진단합니다.
+:::
 
 ## 요약
 

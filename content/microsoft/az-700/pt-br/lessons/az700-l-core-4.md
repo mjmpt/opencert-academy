@@ -1,15 +1,38 @@
 ---
 id: az700-l-core-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: pt-br
 title: Diagnosticar e monitorar a integridade da rede do Azure
-summary: Escolha os diagnósticos do Network Watcher, o Connection Monitor e os insights
-  de rede com base no escopo e na duração do problema de rede.
+summary: Escolha os diagnósticos do Network Watcher, o Connection Monitor e os insights de rede com base no escopo e na duração do problema de
+  rede.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  title: Azure Network Watcher overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides a suite of tools to monitor, diagnose, view metrics
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-insights-overview
+  title: Azure Monitor Network Insights (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - It also provides access to network monitoring capabilities like Connection monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A equipe de uma plataforma de varejo recebe relatos de que as VMs de checkout em uma região falham intermitentemente ao tentar alcançar um endpoint de pagamento. O suporte técnico tem capturas de tela de um indicador verde de integridade da VM, mas não tem evidências sobre perda de pacotes, seleção de rota ou componente de rede responsável. A liderança de operações solicita um diagnóstico repetível e uma visualização de monitoramento que possa detectar o próximo incidente.
+:::
 
 ## O que você precisa saber
 
@@ -56,22 +79,26 @@ Um registro de incidente útil inclui a origem do teste, o destino, o protocolo,
 | Network insights | Que contexto dos recursos e da topologia ajuda a explicar o problema? | Visualização de recursos, topologia e pontos de entrada para diagnósticos |
 | Packet capture | Que pacotes estão presentes na interface selecionada? | Captura no nível de protocolo para análise delimitada |
 
-## Armadilhas comuns
+:::predict A VM de checkout apresenta falhas intermitentes de TCP 443, o IP flow verify permite a tupla de saída especificada e Next hop seleciona o dispositivo virtual esperado. Que evidências a equipe deve coletar em seguida para distinguir um problema transitório de caminho de uma indisponibilidade da aplicação?
+Execute o Connection Monitor em VMs de checkout representativas até o endpoint de pagamento durante um período de observação útil e correlacione os resultados de conectividade, latência e perda de pacotes com os logs do dispositivo e os horários da aplicação. A decisão de NSG que permite o tráfego e a rota esperada reduzem as possibilidades, mas não provam que o dispositivo encaminhou o fluxo nem que o listener de pagamento respondeu. Um único resultado bem-sucedido de Connection troubleshoot também não descarta perda intermitente. Mantenha consistentes o endpoint e o protocolo do teste, registre se ele usa um nome de host ou endereço e compare o mesmo intervalo nos dados de monitoramento e serviço. Se o monitoramento mostrar um caminho estável enquanto os erros da aplicação continuam, a pessoa responsável pela aplicação pode investigar a saúde do listener ou das dependências. Se a degradação coincidir com eventos do dispositivo, a equipe de rede terá um problema de caminho bem delimitado para investigar.
+:::
 
+:::warning Armadilhas comuns
 - Usar o IP flow verify para comprovar a integridade do aplicativo de ponta a ponta. Ele informa uma decisão de regra de segurança, não o estado do listener.
 - Executar o Next hop quando o problema é uma negação do NSG. Ele informa o roteamento, não avalia as regras.
 - Usar um único teste do Connection troubleshoot para um problema intermitente. Configure o monitoramento contínuo para observações repetidas.
 - Tratar uma visualização de topologia como prova da rota selecionada. Confirme as rotas efetivas na interface de origem.
 - Confundir flow logs com captura de pacotes. Os registros de fluxo são metadados e não mostram as cargas úteis dos aplicativos.
 - Comparar dados de monitoramento de períodos ou destinos diferentes. Alinhe o endpoint, o protocolo e o carimbo de data e hora antes de correlacionar os dados.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe o IP flow verify a perguntas sobre permissão ou negação por NSG.
 - Associe o Next hop a perguntas sobre seleção de rota.
 - Diferencie os testes pontuais do Connection troubleshoot dos testes contínuos do Connection Monitor.
 - Use os insights de rede para obter contexto da topologia e dos recursos e, em seguida, verifique diretamente a rota e a política.
 - Selecione o Packet capture quando precisar de evidências no nível de protocolo e controle o escopo da captura.
+:::
 
 ## Resumo
 

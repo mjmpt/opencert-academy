@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: zh-hant
 title: Azure Route Server 與 NAT Gateway 適用於不同的網路需求
 summary: 與支援的 NVA 動態交換路由，並為選定子網提供受管理的輸出來源位址轉譯。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/route-server/overview
+  title: Azure Route Server overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Route Server is a fully managed Azure service
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview
+  title: Azure NAT Gateway overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A NAT gateway doesn't permit unsolicited inbound connections from the internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 一家媒體公司在中心網路中執行兩個虛擬網路設備（NVA），並與 Azure 工作負載交換路由。維護時段即將到來，網路團隊希望停止在每個設備上維護靜態路由。另一個應用程式子網需要可預測的輸出來源位址，以符合廠商允許清單的要求。你必須判斷 Azure Route Server 適用於何處，以及 NAT Gateway 是否能滿足第二項需求。
+:::
 
 ## 你需要了解的事項
 
@@ -78,22 +101,73 @@ az network vnet subnet update \
 
 變更記錄應區分控制平面證據與資料平面證據。BGP 工作階段處於已建立狀態，只能證明路由鄰接關係，不能證明應用程式可連線。NAT Gateway 關聯只能證明子網設定，不能證明應用程式連線成功。在變更時段擷取路由輸出、設備記錄和觀察到的輸出位址，讓復原時有明確的基準可供比對。
 
-## 常見陷阱
+:::predict 兩台中樞 NVA 透過 BGP 與 Azure 交換路由，而某個工作負載子網路需要穩定的出口位址供廠商列入允許清單。哪些服務分別滿足這些需求？
 
+使用 Azure 路由 Server 與支援 BGP 的 NVA 動態交換路由，接著驗證學習到的路由和有效路由。使用 NAT 閘道搭配核准的公用 IP 資源，作為工作負載子網路的出口來源位址。路由 Server 不是封包轉送設備，NAT 閘道不提供輸入連線，也不能取代防火牆原則。
+:::
+
+```oca-lab
+{
+  "id": "az700-core3b-route-egress-v1",
+  "type": "branch",
+  "title": "依需求配對路由交換與輸出身分",
+  "start": "routes",
+  "nodes": {
+    "routes": {
+      "prompt": "中樞 NVA 支援 BGP，團隊希望停止在每台設備上維護靜態路由。應評估什麼？",
+      "choices": [
+        {
+          "label": "在專用子網路部署 Azure 路由 Server，設定 BGP 對等端，並驗證公告與學習到的前綴。",
+          "verdict": "best",
+          "outcome": "可根據設備與 Azure 的路由證據檢視路由交換情況。",
+          "explain": "路由 Server 會交換路由；NVA 仍負責轉送封包並套用自身原則。",
+          "next": "egress"
+        },
+        {
+          "label": "使用 NAT 閘道將 NVA 的 BGP 路由散布給 Azure 工作負載。",
+          "verdict": "avoid",
+          "outcome": "路由交換需求仍未獲得解決。",
+          "explain": "NAT 閘道提供輸出來源位址轉譯，不是 BGP 路由交換服務。"
+        }
+      ]
+    },
+    "egress": {
+      "prompt": "另一個子網路需要可預測的公用來源位址，供廠商列入允許清單。負責人應驗證哪項設定？",
+      "choices": [
+        {
+          "label": "將 NAT 閘道及核准的 Standard 公用 IP 或 prefix 關聯至應用程式子網路，然後確認實際觀察到的出口位址。",
+          "verdict": "best",
+          "outcome": "廠商可將子網路實際使用的來源位址加入允許清單。",
+          "explain": "資源關聯與受控的輸出檢查可驗證設定的出口身分。"
+        },
+        {
+          "label": "依靠路由 Server 讓子網路的輸出來源位址保持穩定。",
+          "verdict": "avoid",
+          "outcome": "單靠路由交換無法滿足出口位址需求。",
+          "explain": "路由 Server 會交換路由，不會提供 NAT 來源位址轉譯。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常見陷阱
 - 把 Route Server 當成封包轉送設備。NVA 仍負責轉送流量並套用自己的原則。
 - 未確認專用子網需求就部署 Route Server。在中心網路變得擁擠前，先保留適當的位址空間。
 - 為可由 UDR 清楚管理的少量靜態路由選擇 Route Server。應根據路由變動頻率和作業負責範圍選擇服務。
 - 期待 NAT Gateway 提供輸入連線能力。它用於輸出流量和來源位址轉譯。
 - 假設 NAT Gateway 會取代防火牆，或強制流量經過檢查。請分別確認所選的路由和原則路徑。
 - NAT Gateway 可使用一組位址，卻只在合作夥伴允許清單中更新一個位址。請協調所有已關聯的公用位址。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 識別 NVA 與 Azure 之間的 BGP 路由交換是 Route Server 的適用情境。
 - 區分動態路由交換與封包檢查和轉送。
 - 當子網需要受管理的輸出連線和已知公用來源位址時，選擇 NAT Gateway。
 - 若需求是未經請求的輸入存取或防火牆篩選，排除 NAT Gateway。
 - 將路由學習、有效路由、子網關聯和回程路徑視為不同項目分別驗證。
+:::
 
 ## 摘要
 

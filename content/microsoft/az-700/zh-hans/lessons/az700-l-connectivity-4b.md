@@ -1,14 +1,50 @@
 ---
 id: az700-l-connectivity-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: zh-hans
 title: 虚拟中心路由和网络虚拟设备
 summary: 控制 Virtual WAN 路由表、传播和第三方 NVA 路径，实现可预测的云流量传输。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-virtual-hub-routing
+  title: About virtual hub routing
+  checked: '2026-12-12'
+  expect:
+  - The routing capabilities in a virtual hub are provided by a router
+  - A virtual hub can contain multiple gateways
+  - A route includes its name, a label, a destination type
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/about-nva-hub
+  title: About NVAs in a Virtual WAN hub
+  checked: '2026-12-12'
+  expect:
+  - Customers can deploy select Network Virtual Appliances
+  - Not all Network Virtual Appliances in Azure Marketplace
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub/route-table?view=azure-cli-latest
+  title: Azure CLI virtual hub route table reference
+  checked: '2026-12-12'
+  expect:
+  - List all route tables in the virtual hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家软件公司将开发、生产和共享服务 VNet 连接到 Virtual WAN 中心。第三方防火墙 NVA 检查选定应用层与通过 ExpressRoute 连接的数据中心之间的流量。更新路由后，一个辐射网络可以访问数据中心，却无法让流量返回。网络工程师必须检查路由关联、传播和下一跃点行为，同时避免让所有前缀都经过 NVA。
+:::
 
 ## 需要了解的内容
 
@@ -55,12 +91,12 @@ Network Watcher 和连接故障排除工具可以帮助隔离 Azure 路径问题
 故障排除记录应包含具体路径：
 
 ```text
-Flow: 10.30.4.12:ephemeral -> 10.90.8.25:443
-Spoke association: rt-app-inspection
-Destination route: 10.90.0.0/16 via hub NVA
-NVA egress route: 10.90.0.0/16 via ExpressRoute path
-Return route: 10.30.0.0/16 through the same hub inspection path
-Evidence: VM effective route, hub route table, NVA session log
+流：10.30.4.12:ephemeral -> 10.90.8.25:443
+辐射网络关联：rt-app-inspection
+目标路由：10.90.0.0/16 经中心 NVA
+NVA 出站路由：10.90.0.0/16 经 ExpressRoute 路径
+返回路由：10.30.0.0/16 经相同的中心检查路径
+证据：VM 有效路由、中心路由表、NVA 会话日志
 ```
 
 这些值仅为示例。请使用获准的地址，避免在工单中放入敏感数据包内容。更改后，测试两个方向和第二个应用流量。验证无关前缀仍使用预期路径。保存更改前后的路由表，以便回滚时恢复之前的关联或传播设置。
@@ -78,22 +114,27 @@ az network vhub route-table list \
 
 然后检查相关路由表，并将其前缀和下一跃点与预期流量路径进行比较。此 CLI 查询无法验证 NVA 自身的安全策略或返回路由。
 
-## 常见问题
+:::predict 流 `10.30.4.12:ephemeral -> 10.90.8.25:443` 选择了 `rt-app-inspection`，并将目标下一跳指向中心 NVA，但分支 VNet 没有收到响应。运维人员接下来应比较哪些路径证据？
 
+检查 NVA 指向 `10.90.0.0/16` 的出口路由、设备会话证据，以及经同一有状态检查路径返回 `10.30.0.0/16` 的路由。在更改传播或关联之前，先将中心路由表和虚拟机的有效路由与预期流量进行比较。仅凭正向路由无法确认返回数据包是否经过兼容路径。
+:::
+
+:::warning 常见问题
 - 混淆关联与传播。关联选择连接使用的路由表，传播控制路由会在哪些表中被学习。
 - 未审查容量或返回路由，就让所有前缀都经过 NVA。应将检查范围限定为所需流量。
 - 认为 Azure 中可以看到路由就能证明数据包经过了设备。请检查 NVA 策略和会话证据。
 - 忽略有状态防火墙中的非对称路由。请追踪两个方向的路径。
 - 部署不受支持的通用设备模型，却期望获得托管中心集成。请确认受支持的产品和部署方法。
 - 只从源 VM 进行调试。还要检查中心、NVA 和目标端的返回路由。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 说明如何通过路由表、关联、传播和标签实现虚拟中心路由。
 - 确定应处理某个流量的路由表和下一跃点。
 - 集成受支持的第三方 NVA，以实现云连接。
 - 诊断路由缺失和非对称返回路径。
 - 保留选择性检查，并验证其对无关路由的影响。
+:::
 
 ## 摘要
 

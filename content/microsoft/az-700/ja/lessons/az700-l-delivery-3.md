@@ -1,15 +1,61 @@
 ---
 id: az700-l-delivery-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: ja
 title: Front Door のルート、オリジン、TLS、キャッシュ、ルールを構成する
-summary: エンドポイントとドメインからルート、オリジン グループへと Front Door のリクエスト経路を構築し、TLS、キャッシュ、アクセラレーション、URL
-  ルールを適用します。
+summary: エンドポイントとドメインからルート、オリジン グループへと Front Door のリクエスト経路を構築し、TLS、キャッシュ、アクセラレーション、URL ルールを適用します。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-endpoints
+  title: Configure an Azure Front Door route (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Configure all URL path patterns that this route accepts
+  - Azure Front Door determines the traffic based on exact match first
+  - Specify whether HTTPS is enforced for the incoming HTTP requests
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain
+  title: Configure HTTPS on a custom domain (Microsoft Learn)
+  checked: '2026-12-17'
+  expect:
+  - an Azure Front Door-managed certificate
+  - customer-managed certificate (BYOC)
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-caching
+  title: Caching with Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - When caching is configured on your route, the edge site
+  - Static assets such as images, CSS, and JavaScript files
+  - Only requests that use the GET request method are cacheable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある地域メディア企業が、顧客ポータルを Azure Front Door の背後に移行しています。変更チケットでは、グローバル ホスト名を 1 つ、別々のリージョンに Web オリジンを 2 つ、顧客向けの HTTPS、旧ホスト名からのリダイレクトを求めています。リリース マネージャーは、静的アセットをユーザーの近くでキャッシュしながら、API 呼び出しは引き続きアプリケーションに到達することも求めています。エンドポイントからルート、オリジン グループへとリクエスト経路を構築し、エッジの動作とアプリケーションの動作を混同せずに TLS とルールを設定する必要があります。
+:::
 
 ## 知っておくべきこと
 
@@ -85,23 +131,72 @@ curl -I https://portal.contoso.example/assets/app.8f31.js
 
 旧ホスト名については、リダイレクトを個別にテストします。永続的なリダイレクトはブラウザーに記憶されることがあるため、まず一時的なテスト ドメインを使うか、リダイレクト状態を保持しないクライアントでテストしてください。`Location` の値を確認し、次に転送先のルートを検証します。代わりに書き換えを使う場合は、ブラウザーのアドレスが変わらず、オリジンがアプリケーションの想定する書き換え後のパスを受信することを確認してください。
 
-## よくある落とし穴
+:::predict メディア ポータルでは、`/assets/*` をストレージのオリジン グループから、`/api/*` を二つのリージョン別アプリケーション オリジンから配信しています。デプロイ後、ユーザーからアセットが古いと報告されていますが、API 応答は最新です。チームはまず何を調べるべきですか。
+アセット ルートのキャッシュ動作と、対象となるバージョン付きアセットの応答ヘッダーを調べ、テストでエッジ キャッシュのヒットが返されているかを確認します。Front Door はオリジンから新たに取得せずにキャッシュ済み応答を返すことがあるため、応答が成功しただけではストレージ オリジンに新しいオブジェクトがあるとは判断できません。固有のバージョン付きアセットを比較するか、チームが管理するキャッシュ消去手順を使い、ルートが `/assets/*` を意図したストレージ オリジン グループに送ることを確認します。API の動作は別に確認します。静的アセットのキャッシュに関する前提を API 応答に当てはめてはいけません。管理下で直接確認してもオリジンが古いコンテンツを返すなら、デプロイを調査します。エッジの応答だけが古い場合は、オリジンの優先順位や DNS を変更する前に、キャッシュ可能性とルートの設定を確認します。
+:::
+```oca-lab
+{
+  "id": "az700-delivery3-frontdoor-cache-v1",
+  "type": "branch",
+  "title": "古いアセット応答を追跡する",
+  "start": "asset",
+  "nodes": {
+    "asset": {
+      "prompt": "ポータルをデプロイした後、Front Door エンドポイントで `/assets/app.js` が古い内容に見えます。ストレージ オリジンには新しいビルドがあります。エンジニアはまず何を調べるべきですか。",
+      "choices": [
+        {
+          "label": "アセット ルートを確認する前に、オリジンの優先順位を変更する。",
+          "verdict": "avoid",
+          "outcome": "オリジンの健全性に問題がある証拠がないのに、フェールオーバーの優先設定を変更しています。",
+          "explain": "症状はオリジンの選択可否ではなく、キャッシュされたアセットの内容に関係しています。"
+        },
+        {
+          "label": "ルートのキャッシュ動作、応答ヘッダー、テストでエッジ キャッシュがヒットしているかを確認する。",
+          "verdict": "best",
+          "outcome": "チームは、キャッシュ配信とオリジンのデプロイ問題を切り分けられます。",
+          "explain": "キャッシュにヒットすると、オリジンから新たに取得せずにコンテンツが返ることがあります。",
+          "next": "api"
+        }
+      ]
+    },
+    "api": {
+      "prompt": "同じリリースの API 応答は最新です。アセット キャッシュを調査しながら、チームは API ルートをどのように検証すべきですか。",
+      "choices": [
+        {
+          "label": "API パスをテストし、そのルート、応答ヘッダー、バックエンド ログを個別に調べる。",
+          "verdict": "best",
+          "outcome": "静的アセットのキャッシュ動作を前提とせずに、API のルーティングを確認できます。",
+          "explain": "ルートや応答の意味が異なれば、キャッシュ設定も異なる場合があります。"
+        },
+        {
+          "label": "API 応答を根拠に、アセット要求がストレージから最新の内容を取得したと判断する。",
+          "verdict": "avoid",
+          "outcome": "あるルートの証拠を別のルートに当てはめています。",
+          "explain": "アセットと API のパスでは、ルートとキャッシュの動作が異なります。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - Front Door を Layer 4 ロード バランサーのように扱うこと。HTTP 層のルーティングには Front Door を使い、TCP または UDP をそのまま分散する要件には Layer 4 サービスを使います。
 - オリジンのセキュリティ要件を書き出す前にティアを選ぶこと。Private Link が必要か、選択したオリジンの種類がサポートされているかを確認してください。
 - オリジンのホスト名を設定したまま、アプリケーションのホスト ヘッダーを不一致の状態にすること。TLS 名の検証とアプリの仮想ホストによるルーティングを個別に確認してください。
 - アプリケーションがリクエストを処理できない状態でも、プロセスの存在だけを報告する浅い正常性プローブを使うこと。アプリの担当者とともに準備状態エンドポイントを選び、テストしてください。
 - ユーザーごとやトランザクションごとの応答をキャッシュすること。応答の意味に基づいてキャッシュ可能かを決め、ヘッダーとキャッシュ キーの動作を確認してください。
 - リダイレクトと書き換えを混同すること。リダイレクトはクライアントのリクエスト先を変更し、書き換えは Front Door からオリジンに送る内容を変更します。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - グローバルな HTTP 配信要件を Front Door に対応付け、リージョン Layer 4 の負荷分散と区別する。
 - サポートされるプライベート オリジン接続を含め、必要なセキュリティ機能と配信機能からティアを選ぶ。
 - エンドポイント、カスタム ドメイン、ルート、オリジン グループ、オリジンを、それぞれ別の構成オブジェクトとして追跡する。
 - 通常の分散とフェールオーバーの要件を満たすように、オリジンの正常性、優先度、重みの動作を選ぶ。
 - エッジ TLS とエンドツーエンド TLS を区別し、クライアントから見える動作に基づいてリダイレクトと書き換えを選ぶ。
 - キャッシュできる応答を判断し、アクセラレーションではアプリケーション処理の遅さを修正できないことを理解する。
+:::
 
 ## まとめ
 

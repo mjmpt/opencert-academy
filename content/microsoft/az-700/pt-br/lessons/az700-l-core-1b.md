@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: pt-br
 title: Planeje sub-redes delegadas e recursos de IP público
-summary: Associe os limites das sub-redes aos requisitos dos serviços do Azure, diferencie
-  sub-redes de serviço compartilhadas e dedicadas e planeje prefixos de IP público
-  e prefixos de endereço personalizados.
+summary: Associe os limites das sub-redes aos requisitos dos serviços do Azure, diferencie sub-redes de serviço compartilhadas e dedicadas e planeje
+  prefixos de IP público e prefixos de endereço personalizados.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+  title: Subnet delegation overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - enables you to designate a specific subnet
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um provedor de serviços de saúde está padronizando os planos de sub-redes para uma nova região do Azure. A equipe de plataforma quer colocar um serviço de aplicativo delegado, Private Endpoints, Azure Firewall e um Application Gateway em uma única sub-rede grande para simplificar o gerenciamento de endereços. O arquiteto de segurança rejeita a proposta porque a propriedade dos serviços e os requisitos de política são diferentes, e solicita um plano revisado que também ofereça suporte a listas de permissões de saída estáveis.
+:::
 
 ## O que você precisa saber
 
@@ -82,22 +104,27 @@ O comando cria o prefixo, não os recursos individuais de IP público das VMs. O
 
 Para BYOIP, a equipe não substitui diretamente o espaço de endereços privados da VNet pelo intervalo de endereços existente. Ela confirma a propriedade do prefixo público e segue o processo de integração do Custom IP Prefix. A equipe aguarda a conclusão da validação e do provisionamento antes de anunciar o intervalo pelo Azure. Só então implanta recursos de IP público compatíveis e agenda as alterações de DNS externo e firewall. Isso evita um período em que um endereço é retirado de um provedor, mas ainda não está acessível pelo outro.
 
-## Armadilhas comuns
+:::predict A VNet regional tem um `/20` aprovado; três VMs precisam de saída estável em lista permitida por um parceiro e outras duas estão planejadas. O que confirmar antes de selecionar o prefixo de IP público?
 
+Confirme que um Public IP Prefix `/29` fornece oito endereços, verifique a cota regional e o suporte a endereços derivados do prefixo no tipo de recurso selecionado e reserve as sub-redes delegada e de serviço separadas para as finalidades documentadas. Registre a equipe responsável por mudanças de política da sub-rede e associe somente recursos de saída aprovados.
+:::
+
+:::warning Armadilhas comuns
 - Tratar delegação, service endpoints e Private Endpoints como sinônimos. Associe cada requisito ao mecanismo de rede adequado.
 - Colocar recursos sem relação em uma sub-rede reservada para um serviço nomeado do Azure. Confirme a regra de sub-rede dedicada do serviço antes da implantação.
 - Presumir que todos os serviços permitem o compartilhamento de sub-redes. Verifique os requisitos exatos do serviço e o limite de política pretendido.
 - Dimensionar um Public IP Prefix apenas para os endereços de hoje. O tamanho do prefixo é fixo, e o tamanho total conta para a cota.
 - Presumir que um Public IP Prefix cria recursos individuais de IP público. Crie e associe os endereços individuais separadamente.
 - Tratar BYOIP como uma transferência imediata de endereço. Conclua a validação de propriedade e o provisionamento do Azure antes de alterar os anúncios externos.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Associe os requisitos de sub-rede, delegação e uso dedicado ou compartilhado de um serviço ao cenário.
 - Diferencie a delegação de sub-rede de um service endpoint e de um Private Endpoint.
 - Reconheça quando um intervalo público contíguo e conhecido é útil e considere a cota pelo tamanho do prefixo.
 - Selecione Azure Public IP Prefix ou Custom IP Prefix conforme a propriedade do intervalo público.
 - Identifique a necessidade de associar recursos individuais de IP público a recursos compatíveis após a criação do prefixo.
+:::
 
 ## Resumo
 

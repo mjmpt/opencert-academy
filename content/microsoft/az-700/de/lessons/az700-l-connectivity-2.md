@@ -1,15 +1,41 @@
 ---
 id: az700-l-connectivity-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: de
 title: Punkt-zu-Standort-VPN-Zugriff planen
-summary: Kompatible Punkt-zu-Standort-Tunnel- und Authentifizierungsoptionen auswählen
-  und Adresspools, Clientprofile, Routen und DNS überprüfen.
+summary: Kompatible Punkt-zu-Standort-Tunnel- und Authentifizierungsoptionen auswählen und Adresspools, Clientprofile, Routen und DNS überprüfen.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Select an appropriate virtual network gateway SKU for point-to-site VPN requirements
+  - Select and configure a tunnel type
+  - Select an appropriate authentication method
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - A P2S connection is established by starting it from the client computer
+  - Install the client certificate on each connecting client computer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Beratungsunternehmen muss seinen Ingenieuren ermöglichen, von verwalteten Laptops aus auf private Azure-Subnetze zuzugreifen, während sie unterwegs sind. Das Sicherheitsteam verlangt individuelle Authentifizierung, eine kontrollierte Clientkonfiguration und ein klares Verfahren zur Zertifikatserneuerung. Ein Pilot stellt von einem Laptop aus erfolgreich eine Verbindung her, scheitert aber auf einem anderen, weil der Client ein anderes Betriebssystem und eine inkompatible Tunneloption verwendet. Sie müssen ein Punkt-zu-Standort-Design auswählen und einen wiederholbaren Client-Rollout erstellen.
+:::
 
 ## Was Sie wissen müssen
 
@@ -59,13 +85,13 @@ Der Ablauf im Portal sieht so aus: Öffnen Sie das virtuelle Netzwerkgateway, w�
 Eine Pilotcheckliste trennt den Verbindungsaufbau vom Zugriff auf Dienste:
 
 ```text
-1. Install the approved VPN client and current profile.
-2. Authenticate using the assigned identity or issued certificate.
-3. Confirm the client receives an address from 172.30.240.0/24.
-4. Confirm the expected Azure private route uses the VPN interface.
-5. Resolve the internal service name using the intended resolver.
-6. Connect to the approved application port.
-7. Disconnect and confirm the client route is removed.
+1. Installieren Sie den genehmigten VPN-Client und das aktuelle Profil.
+2. Authentifizieren Sie sich mit der zugewiesenen Identität oder dem ausgestellten Zertifikat.
+3. Prüfen Sie, ob der Client eine Adresse aus 172.30.240.0/24 erhält.
+4. Prüfen Sie, ob die erwartete private Azure-Route die VPN-Schnittstelle verwendet.
+5. Lösen Sie den Namen des internen Dienstes mit dem vorgesehenen Resolver auf.
+6. Stellen Sie eine Verbindung zum genehmigten Anwendungsport her.
+7. Trennen Sie die Verbindung und prüfen Sie, ob die Clientroute entfernt wurde.
 ```
 
 Wenn die Benutzerauthentifizierung erfolgreich ist, aber der Anwendungsname nicht aufgelöst wird, prüfen Sie die DNS-Servereinstellungen und die Route zu diesem Resolver. Wenn DNS den Namen auflöst, die Verbindung aber eine Zeitüberschreitung verursacht, prüfen Sie NSGs, Firewallregeln, effektive Routen und den Listener der Anwendung. Wenn ein Gerät keinen Tunnel aufbauen kann, vergleichen Sie Betriebssystemversion, Clientversion, ausgewählten Tunnel, Zertifikatsgültigkeit und Zeitstempel des generierten Profils mit dem funktionierenden Gerät.
@@ -74,22 +100,26 @@ Stellen Sie bei der Zertifikatauthentifizierung ein individuelles Clientzertifik
 
 Wenn das Team ein Adresspräfix aktualisiert, erstellt es eine neue Profilversion, testet sie auf Pilotgeräten und stellt sie anschließend für die gesamte Flotte bereit. Es kündigt das Außerkraftsetzungsdatum des älteren Profils an und entfernt veraltete Pakete aus der Verteilung. Das Betriebshandbuch enthält einen Rollbackpfad und eine Supportkontaktstelle, veröffentlicht jedoch keine gemeinsamen Anmeldedaten oder privaten Schlüssel.
 
-## Häufige Fehler
+:::predict Ein verwalteter Laptop stellt per P2S eine Verbindung her, während ein zweites Betriebssystem wegen einer inkompatiblen Tunneloption scheitert. Was sollte für den Rollout als Standard festgelegt werden?
+Wählen Sie einen Tunneltyp, den jede Clientplattform unterstützt, und kombinieren Sie ihn mit der erforderlichen Authentifizierungsmethode. Veröffentlichen Sie ein geprüftes Profil mit dem genehmigten Adresspool, den Routen, DNS und Anweisungen zur Erneuerung. Testen Sie es dann im Pilotbetrieb unter jedem Betriebssystem.
+:::
 
+:::warning Häufige Fehler
 - **Einen Tunnel nur nach persönlicher Präferenz auswählen.** Prüfen Sie die Unterstützung für die Gateway-SKU, die Authentifizierungsoption und jedes Clientbetriebssystem.
 - **Den Clientpool überlappen lassen.** Prüfen Sie ihn auf Überschneidungen mit Azure-, Rechenzentrums-, Zweigstellen- und anderen Remotezugriffsbereichen.
 - **Eine erfolgreiche Anmeldung mit Netzwerkautorisierung gleichsetzen.** Testen Sie Routen, DNS, NSGs, Firewalls und Anwendungsberechtigungen unabhängig voneinander.
 - **Veraltete Profile verteilen.** Versionieren Sie die generierte Konfiguration und stellen Sie sie erneut aus, wenn sich Gatewayeinstellungen oder Routenanforderungen ändern.
 - **Zertifikate ohne Lebenszykluskontrollen verwenden.** Legen Sie Ausstellung, Schutz, Ablauf, Erneuerung und Sperrung fest, bevor Sie die Bereitstellung ausweiten.
 - **Annehmen, dass die Entra-Authentifizierung mit jedem Clientprotokoll funktioniert.** Prüfen Sie den genauen unterstützten Tunnel und Clientablauf in der aktuellen Microsoft-Dokumentation.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Einen P2S-Tunneltyp anhand der Anforderungen an Clientplattform und Funktionen auswählen.
 - Die Authentifizierung mit Zertifikat, Microsoft Entra ID und RADIUS sowie ihre Abhängigkeiten vergleichen.
 - Die Kompatibilität von Gateway-SKU und Betriebssystem als Designvorgaben erkennen.
 - Den Clientadresspool, Routen, DNS und das generierte Konfigurationsprofil verstehen.
 - Clientseitige Fehler getrennt von Fehlern bei Authentifizierung, Gateway und Anwendungspfad diagnostizieren.
+:::
 
 ## Zusammenfassung
 

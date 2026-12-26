@@ -58,9 +58,9 @@ review:
 status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 A software company has three application tiers across several Azure virtual networks. A new deployment places web and API virtual machines in different subnets, and the API health check fails after a network security group change. The security team also wants administrators to connect to Linux and Windows machines without leaving public management ports open. You need to locate the blocking rule, correct the traffic policy, and describe which controls apply locally and centrally.
+:::
 
 ## What you need to know
 
@@ -129,8 +129,11 @@ For a management session, deploy or use Azure Bastion in the target virtual netw
 
 This order keeps the diagnosis tied to the actual connection. It also avoids adding rules for unrelated traffic or confusing a network allow decision with a healthy application.
 
-## Common pitfalls
+:::predict IP flow verify reports that the API flow is allowed by its NSG, but the packet still does not reach the service. The VNet belongs to a network group with centrally managed security rules. What should the engineer inspect before editing the NSG?
+Review the applicable VNet Manager security admin rule scope and action, then compare effective security rules on the API interface with the intended flow. A central deny is evaluated before NSG rules, so a local allow cannot override it. If the security evaluation permits the flow, continue to route, host firewall, listener, and application checks. Preserve the exact tuple and result rather than adding a broad NSG rule.
+:::
 
+:::warning Common pitfalls
 - **Reading priority backward.** Lower numerical NSG priorities are evaluated first. Check the effective rule ordering before inserting a new rule.
 - **Looking at only one NSG.** Subnet and NIC associations can both affect a flow. Review effective rules on the target interface.
 - **Using ASGs as if they were standalone firewalls.** ASGs only provide application group references for rules. Create or update NSG rules that use them.
@@ -138,15 +141,16 @@ This order keeps the diagnosis tied to the actual connection. It also avoids add
 - **Opening SSH or RDP to the Internet for convenience.** Prefer Bastion or an approved private management path, and retain only required flows.
 - **Trying to override central policy with an NSG allow.** VNet Manager security admin rules are evaluated before NSGs. Review their scope and action.
 - **Designing new telemetry around retiring NSG flow logs.** Check the announced September 30, 2027 retirement and evaluate VNet flow logs for new designs.
+:::
 
-## Exam focus
-
+:::exam-lens Exam focus
 - Determine which NSG rule matches a flow by direction, addresses, protocol, port, and priority.
 - Use ASGs to express workload relationships without hard-coding every VM address.
 - Interpret IP flow verify and effective security rules without treating them as application health tests.
 - Select Bastion to provide administrative access without direct public VM management exposure.
 - Recognize that VNet Manager security admin rules are evaluated before NSG rules.
 - Account for the NSG flow log retirement when selecting monitoring capabilities.
+:::
 
 ## Summary
 

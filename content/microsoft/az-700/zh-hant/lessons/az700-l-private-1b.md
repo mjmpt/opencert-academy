@@ -1,14 +1,48 @@
 ---
 id: az700-l-private-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: zh-hant
 title: 使用私人端點整合 DNS 與混合式網路
 summary: 規劃私人 DNS、解析器轉送、路由，以及內部部署系統對私人端點的存取，同時保留服務主機名稱。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+  title: Azure Private Endpoint DNS configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - correctly configure your DNS settings to resolve the private endpoint IP address
+  - A private DNS zone can be linked to your virtual network
+  - DNS resolution and access control are independent
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某製造商在生產 VNet 中，為 Azure Storage 帳戶設定了私人端點。內部部署的組建系統透過 ExpressRoute 私人對等互連連線至 Azure，但從組建網路解析儲存體主機名稱時，仍會取得公用位址。安全團隊封鎖了公用存取，因此即使 VNet 連線正常，組建仍會失敗。你必須修正 DNS 解析，並驗證完整的內部部署路徑，同時不變更應用程式連接字串。
+:::
 
 ## 必須了解的事項
 
@@ -62,33 +96,37 @@ DNS 團隊在可連線的解析器子網路中部署 Azure DNS Private Resolver 
 
 ```text
 nslookup stbuild01.blob.core.windows.net
-# Confirm the final answer is the private endpoint address.
+# 確認最後回傳的位址是私人端點位址。
 
 tracert 10.50.8.12
-# Confirm the path enters the expected Azure private route.
+# 確認路徑進入預期的 Azure 私有路由。
 
 curl -I https://stbuild01.blob.core.windows.net/
-# Confirm the service responds through the hostname and policy.
+# 確認服務透過主機名稱和原則回應。
 ```
 
 這些命令是診斷範例。即使 DNS 和傳輸正常，Storage API 仍可能對未經驗證的要求傳回授權回應。這與逾時或名稱解析錯誤不同。請在變更單中記錄解析器、傳回的位址、TCP 結果、端點核准狀態和應用程式身分識別結果。如果 DNS 正確但路由失敗，請聯絡負責網路路徑的人員。如果傳輸正常但服務拒絕存取，請檢查服務防火牆、端點連線狀態和身分識別權限。
 
-## 常見陷阱
+:::predict 混合式用戶端可路由到私人端點子網路，但從內部部署解析器執行 `nslookup`，儲存體服務仍回傳公用位址。網路團隊接下來應驗證什麼？
+追蹤內部部署用戶端經過設定解析器和轉送規則到 Azure 私人 DNS 資料的 DNS 路徑。確認私人區域記錄和解析器連結對該用戶端可見，再與連線 VNet 中的查詢答案比較。通往私人端點的路由不會強制服務主機名稱以私人方式解析。不要硬編碼端點 IP 來取代支援的名稱解析設計。
+:::
 
+:::warning 常見陷阱
 - 以為內部部署 DNS 會自動看見 VNet 私人 DNS 區域。請設定可連線的解析器和條件式轉送。
 - 在應用程式中將私人 IP 寫死。請保留服務主機名稱，以供 TLS 和服務路由使用。
 - 將公用 CNAME 視為流量使用公用服務路徑的證明。請追蹤完整解析鏈結並檢查最終答案。
 - 將 DNS 解析成功視為已取得授權。請分別檢查端點核准、服務網路原則和身分識別。
 - 只從 Azure VM 測試。請從實際的內部部署用戶端網路重複 DNS 和路由測試。
 - 取代現有的公用 DNS 區域，卻未考量其他記錄和用戶端。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 規劃私人 DNS 區域連結和區域群組，以解析端點名稱。
 - 透過受支援的解析器和條件式轉送，將內部部署 DNS 連線至 Azure 私人區域。
 - 追蹤混合式用戶端透過 VPN 或 ExpressRoute 通往私人端點位址的路由。
 - 區分 DNS 失敗、路由失敗、端點核准、服務防火牆和身分識別拒絕。
 - 保留服務 FQDN，確保 TLS 和應用程式連線行為維持有效。
+:::
 
 ## 摘要
 

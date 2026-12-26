@@ -1,15 +1,37 @@
 ---
 id: az700-l-core-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: ko
 title: Azure DNS Private Resolver를 사용한 하이브리드 이름 확인 설계
-summary: 인바운드 및 아웃바운드 엔드포인트, 전달 규칙 집합, VNet 링크를 사용해 하이브리드 네트워크에서 Azure와 온-프레미스 네임스페이스를
-  확인합니다.
+summary: 인바운드 및 아웃바운드 엔드포인트, 전달 규칙 집합, VNet 링크를 사용해 하이브리드 네트워크에서 Azure와 온-프레미스 네임스페이스를 확인합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview
+  title: Azure DNS Private Resolver overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure DNS Private Resolver is a fully managed, highly available service
+- url: https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-get-started-portal
+  title: Create an Azure DNS Private Resolver (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - walks you through the steps to create an Azure DNS Private Resolver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조업체가 ExpressRoute를 통해 Azure 허브를 두 데이터센터에 연결합니다. Azure 애플리케이션 팀은 프라이빗 DNS 영역을 사용하고, 데이터센터에는 제조 및 디렉터리 영역이 있습니다. 관리자는 각 지역에서 DNS 전달자 가상 머신을 유지 관리해 왔으며, 서버 패치로 간헐적인 이름 확인 장애가 발생했습니다. 네트워크 팀은 양방향 경로가 명확한 관리형 DNS 전달을 원합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -81,22 +103,27 @@ az dns-resolver forwarding-ruleset create \
 
 통제된 변경 작업 시간 동안 팀은 정상 쿼리 결과와 의도적으로 존재하지 않는 이름에 대한 결과를 비교합니다. 예상되는 부정 응답은 전달 장애와 레코드 누락을 구분하는 데 도움이 됩니다. 팀은 지연 시간, 대상 서버, VNet을 기록합니다. 계획된 테스트를 위해 보조 데이터센터 DNS 서버를 사용할 수 없게 했을 때, 확인자가 연결 가능한 다른 대상을 사용할 수 있고 애플리케이션 이름 조회가 계속되는지 확인합니다.
 
-## 일반적인 실수
+:::predict 지역 DNS 전달자 VM으로 간헐적인 확인 오류가 발생했으며 Azure 워크로드와 두 데이터 센터는 양방향 비공개 이름이 필요하다. 네트워크 팀은 어떤 관리형 설계를 검증해야 하는가?
 
+허브에 Azure DNS Private Resolver를 배치하고 위임된 인바운드 및 아웃바운드 서브넷을 분리한다. 아웃바운드 엔드포인트와 두 데이터 센터 DNS 서버를 대상으로 하는 `corp.example` 전달 규칙 집합을 구성한다. 규칙 집합을 애플리케이션 스포크에 연결하고 의도된 흐름을 라우트와 DNS 보안 규칙이 허용하는지 확인한다. 피어링만으로는 전달 규칙 집합이 스포크에 적용되지 않는다.
+:::
+
+:::warning 일반적인 실수
 - 인바운드 엔드포인트를 Azure에서 온-프레미스로 향하는 전달에 사용하는 경우. Azure 클라이언트에는 아웃바운드 엔드포인트와 전달 규칙 집합이 필요합니다.
 - 아웃바운드 규칙을 만들고 해당 규칙 집합을 클라이언트 VNet에 연결하지 않는 경우. 피어 관계는 규칙 집합 연결이 아닙니다.
 - 권한 있는 레코드가 온-프레미스에만 있는데 기업 접미사를 Azure 인바운드 엔드포인트로 전달하는 경우. 영역을 호스팅하는 서버를 대상으로 선택합니다.
 - 인바운드 엔드포인트가 모든 Private DNS 레코드를 만들거나 노출한다고 가정하는 경우. 영역 링크와 레코드는 여전히 올바르게 구성되어야 합니다.
 - DNS 대상 서버로 향하는 경로나 방화벽 규칙을 빠뜨리는 경우. 확인자 구성은 네트워크 연결을 제공하지 않습니다.
 - 허브에서만 테스트하는 경우. 규칙 집합을 사용하는 모든 VNet과 클라이언트 집단에서 이름 확인을 검증합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 쿼리 방향에 따라 인바운드 또는 아웃바운드 엔드포인트를 선택합니다.
 - 엔드포인트, 전달 규칙 집합, 규칙, VNet 연결, DNS 대상 간의 관계를 추적합니다.
 - 규칙 집합 연결과 VNet 피어링, 프라이빗 영역 링크를 구분합니다.
 - 클라이언트, 엔드포인트, 경로, 규칙 집합, 대상 서버를 사용해 이름 확인 장애와 연결성 장애를 진단합니다.
 - 요구 사항에 양방향 이름 확인이 포함되면 Azure에서 온-프레미스 방향과 온-프레미스에서 Azure 방향의 쿼리 경로를 모두 설계합니다.
+:::
 
 ## 요약
 

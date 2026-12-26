@@ -1,14 +1,50 @@
 ---
 id: az700-l-connectivity-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: ko
 title: ExpressRoute 피어링, 게이트웨이 및 경로 작업
 summary: 회로 피어링과 게이트웨이 연결을 구성한 다음, 경로와 암호화 및 장애 감지를 판단합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an ExpressRoute gateway
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - Each peering consists of a pair of independent BGP sessions
+  - An ExpressRoute circuit can have one or both peerings enabled
+  - Each circuit has a fixed bandwidth
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-howto-linkvnet-portal-resource-manager
+  title: Connect a VNet to an ExpressRoute circuit
+  checked: '2026-12-12'
+  expect:
+  - Ensure that Azure private peering gets configured
+  - link a virtual network to Azure ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - Get the details of an express route peering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 제조 회사에서 ExpressRoute 회로를 사용 중이지만, 새 Azure VNet이 공장 네트워크에 연결되지 않습니다. 회로 상태는 프로비저닝 완료로 표시되며, 공급자는 프라이빗 피어링이 활성 상태라고 보고합니다. 엔지니어는 계층별로 경로를 확인하고, VNet 게이트웨이 연결을 검증하며, 관련 없는 Microsoft 공용 서비스 라우팅을 변경하지 않고 경로 광고를 수정해야 합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -58,11 +94,11 @@ ExpressRoute는 프라이빗 연결을 제공하지만, 프라이빗 전송 자�
 변경 요청에는 수정 전후에 예상되는 경로가 명시되어야 합니다.
 
 ```text
-Destination: 10.80.0.0/16
-Expected next hop in Azure: Virtual network gateway
-Expected advertisement: customer edge to private peering
-Validation: BGP learned route, VM effective route, application TCP check
-Rollback: restore previous approved prefix filter and recheck BGP table
+대상: 10.80.0.0/16
+Azure의 예상 다음 홉: Virtual network gateway
+예상 광고: 고객 에지에서 프라이빗 피어링으로
+검증: BGP 학습 경로, VM 유효 경로, 애플리케이션 TCP 확인
+롤백: 이전에 승인된 프리픽스 필터를 복원하고 BGP 테이블을 다시 확인
 ```
 
 위 접두사는 예시입니다. 조직에 할당된 주소 계획과 일치해야 합니다. 암호화가 필요하다면 네트워크 팀은 지원되는 Microsoft 설계를 사용해 터널 엔드포인트, 알고리즘, 키 교체 및 MTU 테스트를 별도로 문서화합니다. 운영자는 계획된 작업 시간에 BFD와 회로 장애 조치를 테스트하며, BGP 표시기가 정상이라는 이유만으로 성공을 가정하지 않고 경로 손실과 애플리케이션 복구 시간을 측정합니다.
@@ -81,22 +117,30 @@ az network express-route peering show \
 
 반환된 상태와 접두사 세부 정보를 네트워크 에지 양쪽의 BGP 증거와 함께 사용하세요. 이 쿼리만으로는 애플리케이션 트래픽에 유효한 반환 경로가 있는지 증명할 수 없습니다.
 
-## 흔히 발생하는 문제
+### 작업 사례: 비공개 피어링 경로에서 실패 원인 유지
 
+공급자 보고서에서 회로와 비공개 피어링은 정상으로 확인되었지만 VNet에는 자체 게이트웨이 연결과 올바른 경로 교환이 필요하다. VNet 연결 상태, 게이트웨이 배포, 플랜트 접두사의 유효 경로부터 확인한다. 데이터 센터 광고 접두사와 Azure 학습 접두사를 비교하고 VNet 범위의 반환 광고를 확인한다. 경로가 누락되거나 예상보다 구체적이거나 경계에서 필터링되었을 수 있다. 변경 전에 정확한 출발지 및 대상 접두사와 다음 홉을 기록한다. 영향 경로는 비공개이므로 Microsoft 공용 피어링은 이 진단에서 제외한다. 이를 바꿔도 VNet 게이트웨이나 비공개 경로 누락은 해결되지 않고 무관한 서비스를 방해할 수 있다. 범위를 한정해 수정한 뒤 대표 엔드포인트에서 양방향을 확인하고 관련 없는 공용 서비스 라우팅이 유지되는지 확인한다. 티켓에 학습 경로와 테스트 결과를 기록해 향후 VNet 온보딩에서 재사용한다.
+
+:::predict ExpressRoute가 프로비저닝되고 비공개 피어링이 활성 상태지만 새 VNet이 플랜트에 도달하지 못한다. 관련 없는 Microsoft 공용 서비스 경로는 그대로 둬야 한다. 엔지니어는 무엇을 추적해야 하는가?
+VNet의 ExpressRoute 게이트웨이 연결, 게이트웨이 서브넷, 비공개 피어링 경로 광고를 확인한 다음 양방향 유효 경로를 조사한다. 누락된 비공개 접두사 경로만 수정하고 플랜트 대상에 다시 테스트한다. 이 연결성 문제 때문에 Microsoft 피어링은 변경하지 않는다.
+:::
+
+:::warning 흔히 발생하는 문제
 - 프라이빗 피어링과 Microsoft 피어링을 서로 바꿔 쓸 수 있다고 취급합니다. 요구 사항에 어떤 트래픽 유형이 명시되었는지 확인하세요.
 - 회로가 활성 상태면 VNet도 연결되었다고 가정합니다. 게이트웨이와 연결 개체를 확인하세요.
 - 잘못된 접두사나 겹치는 접두사를 광고합니다. BGP 테이블과 유효 경로를 IPAM과 비교하세요.
 - 회로 대역폭만으로 게이트웨이를 선택합니다. 게이트웨이 용량과 FastPath 사전 요구 사항을 각각 평가하세요.
 - ExpressRoute가 기본적으로 페이로드를 암호화한다고 주장합니다. 정책상 필요한 경우 암호화 설계를 추가하고 검증하세요.
 - BFD만으로 복원력 문제가 해결된다고 취급합니다. BFD는 장애를 감지합니다. 대체 라우팅과 애플리케이션 복구도 여전히 필요합니다.
+:::
 
-## 시험 중점 사항
-
+:::exam-lens 시험 중점 사항
 - 워크로드 요구 사항에 따라 프라이빗 피어링, Microsoft 피어링 또는 둘 다를 선택합니다.
 - ExpressRoute 게이트웨이와 연결을 통해 VNet을 연결합니다.
 - 경로 광고를 권장하고 누락된 경로를 진단합니다.
 - 암호화 또는 BFD가 필요한 경우와 각 기능이 제공하는 이점을 식별합니다.
 - 공급자, 회로, 피어링, 게이트웨이, 라우팅 및 보안 관련 장애를 구분합니다.
+:::
 
 ## 요약
 

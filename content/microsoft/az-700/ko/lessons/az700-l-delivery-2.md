@@ -1,15 +1,43 @@
 ---
 id: az700-l-delivery-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
 lang: ko
 title: 애플리케이션 게이트웨이 리스너, 풀, 프로브 및 라우팅 규칙 구성
-summary: 기본 또는 경로 기반 규칙을 통해 클라이언트 대면 리스너를 HTTP 설정 및 정상 백엔드 풀에 연결하고, 신중하게 확장 방식과 프로브를
-  설계합니다.
+summary: 기본 또는 경로 기반 규칙을 통해 클라이언트 대면 리스너를 HTTP 설정 및 정상 백엔드 풀에 연결하고, 신중하게 확장 방식과 프로브를 설계합니다.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - application gateway accepts incoming traffic on one or more listeners
+  - request routing rule that's associated with the listener
+  - route requests to different backend pools based on the URL path
+  - health of the server is determined by a health probe
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-probe-overview
+  title: Health monitoring overview for Azure Application Gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - monitors the health of all the servers
+  - automatically stops sending traffic to any server
+  - default probe uses the port number
+  - Custom Probes to configure them your way
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 시나리오
-
+:::brief 시나리오
 한 지역 보험 포털이 고객 사이트와 청구 API를 단일 Application Gateway 뒤로 이전하고 있습니다. 공개 호스트 이름은 사이트를 제공하고, `/claims/*`는 별도의 API 풀로 전달되어야 하며, 비정상 인스턴스에는 새 요청이 전달되지 않아야 합니다. 용량 검토에서는 고정 인스턴스 수를 수동으로 지정할지, 청구량 변화에 따라 게이트웨이가 자동 확장되도록 할지도 검토합니다.
+:::
 
 ## 알아야 할 내용
 
@@ -54,12 +82,12 @@ Application Gateway는 HTTP 및 HTTPS 트래픽에 대해 애플리케이션 계
 구성 모델은 다음과 같습니다.
 
 ```text
-frontend:      public IP, TCP 443
-listener:      HTTPS, host api.fabrikam.example, certificate api-cert
-rule:          basic, listener api-listener
-backend pool:  pool-claims, claims service instances
-backend:       HTTPS 443, host api.fabrikam.example
-probe:         HTTPS /ready, host api.fabrikam.example
+프런트엔드:  공용 IP, TCP 443
+리스너:      HTTPS, 호스트 api.fabrikam.example, 인증서 api-cert
+규칙:        basic, 리스너 api-listener
+백엔드 풀:   pool-claims, claims 서비스 인스턴스
+백엔드:      HTTPS 443, 호스트 api.fabrikam.example
+프로브:      HTTPS /ready, 호스트 api.fabrikam.example
 ```
 
 이것은 검토용 다이어그램이며 배포 가능한 CLI 기록이 아닙니다. 라이브 게이트웨이를 변경하기 전에 엔지니어는 포털이나 배포 템플릿에서 리스너 호스트 이름, 프런트엔드 포트, 인증서 연결, 백엔드 프로토콜, 프로브 호스트, 풀 구성원을 확인합니다. 외부 클라이언트에서 테스트하고 게이트웨이 모니터링 보기에서 백엔드 상태를 확인합니다. TLS 핸드셰이크 실패는 리스너 인증서 또는 프로토콜 구성 문제일 가능성이 있습니다. 리스너는 정상이지만 모든 백엔드가 비정상이라면 프로브 경로, 호스트, 포트, 인증서, 이름 확인 또는 네트워크 액세스를 확인합니다.
@@ -68,22 +96,26 @@ probe:         HTTPS /ready, host api.fabrikam.example
 
 배포 시 팀은 기존 경로와 병행해 새 리스너와 규칙을 추가합니다. 새 호스트 이름이 인증서 및 상태 검사를 통과하면 승인된 시간대에 DNS를 변경합니다. 롤백 시 DNS를 기존 엔드포인트로 되돌리고 연결 및 로그를 검토한 뒤에만 새 규칙을 제거합니다. 전환 중에는 기존 규칙과 새 규칙이 공유하는 백엔드 설정을 변경하지 않습니다. 설정 변경이 양쪽 경로에 영향을 줄 수 있기 때문입니다.
 
-## 일반적인 실수
+:::predict 새 `api.fabrikam.example` 리스너에는 유효한 인증서가 있고 외부 HTTPS 요청도 받지만, VM이 실행 중인데 claims 백엔드는 비정상으로 표시된다. 게이트웨이를 확장하기 전에 엔지니어는 어떤 설정을 비교해야 하는가?
+백엔드 설정과 사용자 지정 프로브의 프로토콜, 포트, 호스트 이름, 경로 및 예상 응답을 비교한 다음 Application Gateway 서브넷에서 이름 확인과 네트워크 접근이 가능한지 확인한다. 백엔드는 HTTPS 443을 수신하고 API 호스트 이름이 필요하므로 기본 호스트나 관계없는 루트 경로를 사용하는 프로브는 프로세스가 실행 중이어도 실패할 수 있다. `/ready`에 대한 백엔드 인증서와 서비스 응답, 프로브 트래픽을 허용하는 서브넷 규칙을 확인한다. 게이트웨이 확장은 용량을 늘리지만 호스트, 인증서 또는 준비 상태 테스트 불일치를 고치지 않는다. 구체적인 불일치를 수정한 뒤 백엔드 상태와 실제 리스너 요청을 확인하고 용량 한도를 조정한다.
+:::
 
+:::warning 일반적인 실수
 - HTTP 호스트 또는 URL 경로에 따라 동작해야 하는 요구 사항에 Load Balancer를 사용하는 경우.
 - DNS 이름과 인증서 호스트 이름이 일치하는지 확인하지 않고 리스너를 만드는 경우.
 - VM이 실행 중이라는 이유로 백엔드 풀 구성원이 정상이라고 가정하는 경우.
 - 백엔드에 호스트 헤더나 준비 상태 경로가 필요한데 루트 페이지를 프로브하는 경우.
 - 넓은 경로 패턴이 더 구체적인 애플리케이션 경로를 가로채게 두는 경우.
 - 충분한 서브넷 주소 공간이나 백엔드 용량 없이 자동 확장을 활성화하는 경우.
+:::
 
-## 시험 중점
-
+:::exam-lens 시험 중점
 - 프런트엔드, 리스너, 라우팅 규칙, 백엔드 설정, 풀, 프로브 간의 관계를 추적합니다.
 - 기본 리스너와 다중 사이트 리스너, 기본 라우팅과 경로 기반 라우팅 중 적절한 방식을 선택합니다.
 - 프로토콜, 호스트, 포트, 경로, 네트워크 액세스를 확인해 비정상 백엔드를 진단합니다.
 - 용량과 서브넷 제약 조건을 고려해 수동 인스턴스 수와 자동 확장을 비교합니다.
 - 지역 Application Gateway의 역할과 전역 트래픽 선택을 구분합니다.
+:::
 
 ## 요약
 

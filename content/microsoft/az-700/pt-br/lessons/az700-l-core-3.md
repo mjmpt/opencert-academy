@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: pt-br
 title: Conecte VNets e controle o tráfego com emparelhamento e rotas
-summary: Use o emparelhamento de VNet, o trânsito de gateway, o encadeamento de serviços
-  e as rotas definidas pelo usuário para criar e solucionar problemas de caminhos
-  de tráfego deliberados.
+summary: Use o emparelhamento de VNet, o trânsito de gateway, o encadeamento de serviços e as rotas definidas pelo usuário para criar e solucionar
+  problemas de caminhos de tráfego deliberados.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+  title: User-defined routes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - You can override some of the Azure system routes with custom routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um provedor regional de serviços de saúde está migrando seu aplicativo de solicitações de reembolso para o Azure. A VNet do aplicativo precisa acessar uma VNet de serviços compartilhados e enviar o tráfego destinado à inspeção por meio de um dispositivo de firewall no hub. Um projeto com emparelhamento direto parece funcionar no diagrama, mas o tráfego de um spoke não consegue alcançar um segundo spoke por meio do hub. Você precisa tornar explícito o modelo de encaminhamento antes da janela de mudança.
+:::
 
 ## O que você precisa saber
 
@@ -90,22 +112,27 @@ A revisão testa, então, um fluxo representativo nos dois sentidos. A partir da
 | Encadeamento de serviços com NVA | O tráfego precisa passar por inspeção ou por um dispositivo personalizado | Associação da UDR, encaminhamento de IP, política do dispositivo e caminho de retorno simétrico |
 | UDR para um gateway | Uma sub-rede precisa de uma rota deliberada para um gateway local | Propagação de rotas do gateway, intenção de tunelamento forçado e restrições específicas do serviço |
 
-## Armadilhas comuns
+:::predict A spoke de claims `10.42.1.0/24` tem rota pelo hub para `10.80.4.0/24` usando o NVA `10.40.1.4`, mas a conexão falha depois que o caminho de ida alcança o dispositivo. O que verificar antes de ajustar a rota?
 
+Confirme que a tabela de rotas está associada à sub-rede de origem, que a interface e a política do NVA permitem o fluxo e que a rota de retorno do banco percorre o caminho compatível de inspeção do hub. Compare rotas efetivas e evidências do dispositivo nas duas direções. Uma entrada de rota ou estado de peering, sozinha, não comprova conectividade de ponta a ponta.
+:::
+
+:::warning Armadilhas comuns
 - Presumir que o emparelhamento com o hub conecta automaticamente os spokes. O emparelhamento não é transitivo, então adicione uma arquitetura de roteamento explícita.
 - Tratar o emparelhamento como um firewall. Os grupos de segurança de rede e as regras do dispositivo ainda controlam o tráfego.
 - Adicionar uma UDR e esquecer de associar a tabela de rotas à sub-rede de origem. Nesse caso, a rota não tem efeito nessa sub-rede.
 - Enviar tráfego a um NVA sem habilitar o encaminhamento ou permitir o fluxo na política do dispositivo. Verifique as configurações do dispositivo e da interface do Azure.
 - Solucionar problemas apenas da rota de ida. A inspeção com estado geralmente precisa de um caminho de retorno compatível.
 - Tratar um resultado de permissão do NSG como prova de conectividade de ponta a ponta. Verifique o DNS, o roteamento, a política do firewall, o estado do listener e a rota de resposta separadamente.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Reconheça que o emparelhamento de VNet não é transitivo e exige espaços de endereços sem sobreposição.
 - Selecione as configurações de trânsito de gateway quando um spoke precisar usar o gateway de uma VNet par.
 - Use UDRs para selecionar um próximo salto para uma sub-rede e identifique onde a tabela de rotas precisa ser associada.
 - Diferencie o emparelhamento direto do encadeamento de serviços por um NVA.
 - Escolha os diagnósticos do Network Watcher conforme a questão trate de filtragem do NSG, próximo salto selecionado ou conectividade de ponta a ponta.
+:::
 
 ## Resumo
 

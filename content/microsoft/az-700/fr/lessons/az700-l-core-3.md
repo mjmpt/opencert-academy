@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-3
 lang: fr
 title: Connecter des VNets et contrôler le trafic avec le peering et les routes
-summary: Utilisez le peering de VNet, le transit de passerelle, le chaînage de services
-  et les itinéraires définis par l’utilisateur pour créer et dépanner des chemins
-  de trafic maîtrisés.
+summary: Utilisez le peering de VNet, le transit de passerelle, le chaînage de services et les itinéraires définis par l’utilisateur pour créer
+  et dépanner des chemins de trafic maîtrisés.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview
+  title: Virtual network peering (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - keeping all traffic on Microsoft's private backbone infrastructure
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview
+  title: User-defined routes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - You can override some of the Azure system routes with custom routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un prestataire de santé régional transfère son application de gestion des demandes de remboursement vers Azure. Le VNet de l’application doit accéder à un VNet de services partagés et envoyer le trafic destiné à l’inspection par un pare-feu virtuel situé dans le hub. Un schéma de peering direct semble fonctionner, mais le trafic d’un spoke ne peut pas atteindre un second spoke en passant par le hub. Vous devez expliciter le modèle de transfert avant la fenêtre de changement.
+:::
 
 ## Ce qu’il faut savoir
 
@@ -90,22 +112,27 @@ La revue teste ensuite un flux représentatif dans les deux sens. Depuis la mach
 | Chaînage de services via une NVA | Le trafic doit passer par un service d’inspection ou une appliance personnalisée | Association UDR, transfert IP, stratégie de l’appliance et chemin de retour symétrique |
 | UDR vers une passerelle | Un sous-réseau nécessite un itinéraire délibéré vers une passerelle locale | Propagation des itinéraires de la passerelle, objectif de tunneling forcé et contraintes propres aux services |
 
-## Pièges courants
+:::predict Le spoke de réclamations `10.42.1.0/24` dispose d'une route vers `10.80.4.0/24` via le NVA du hub `10.40.1.4`, mais la connexion échoue après que le chemin aller atteint l'appliance. Que doit vérifier le responsable du changement avant de modifier la route ?
 
+Confirmez que la table de routage est associée au sous-réseau source, que l'interface et la stratégie du NVA autorisent le flux prévu et que la route de retour côté base de données traverse le chemin d'inspection compatible du hub. Comparez les routes effectives et les traces de l'appliance dans les deux sens. Une entrée de route ou l'état du peering ne garantit pas une connectivité de bout en bout.
+:::
+
+:::warning Pièges courants
 - Supposer que le peering avec le hub connecte automatiquement les spokes. Le peering n’est pas transitif, il faut donc ajouter une architecture de routage explicite.
 - Considérer le peering comme un pare-feu. Les groupes de sécurité réseau et les règles de l’appliance contrôlent toujours le trafic.
 - Ajouter un UDR sans associer sa table de routage au sous-réseau source. L’itinéraire n’a alors aucun effet sur ce sous-réseau.
 - Envoyer le trafic vers une NVA sans activer le transfert ou autoriser le flux dans sa stratégie. Vérifiez les paramètres de l’appliance et de son interface Azure.
 - Dépanner uniquement l’itinéraire aller. L’inspection à état nécessite souvent un chemin de retour compatible.
 - Considérer un résultat NSG autorisé comme une preuve de bout en bout. Vérifiez séparément DNS, le routage, la stratégie du pare-feu, l’état de l’écouteur et l’itinéraire de réponse.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Reconnaître que le peering de VNet n’est pas transitif et nécessite des espaces d’adressage sans chevauchement.
 - Choisir les paramètres de transit de passerelle lorsqu’un spoke doit utiliser la passerelle d’un VNet appairé.
 - Utiliser les UDR pour choisir un prochain saut pour un sous-réseau et déterminer où associer la table de routage.
 - Distinguer le peering direct du chaînage de services via une NVA.
 - Choisir les diagnostics Network Watcher selon que la question porte sur le filtrage NSG, le prochain saut sélectionné ou la connectivité de bout en bout.
+:::
 
 ## Résumé
 

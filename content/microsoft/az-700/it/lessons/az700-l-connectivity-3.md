@@ -1,15 +1,51 @@
 ---
 id: az700-l-connectivity-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-3
 lang: it
 title: Modelli di circuito ExpressRoute, dimensionamento e resilienza
-summary: Associare un requisito di connettività privata a un modello ExpressRoute,
-  a un livello di circuito e a un progetto resiliente.
+summary: Associare un requisito di connettività privata a un modello ExpressRoute, a un livello di circuito e a un progetto resiliente.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement ExpressRoute to meet requirements
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Azure ExpressRoute overview
+  checked: '2026-12-12'
+  expect:
+  - extend your on-premises networks into the Microsoft cloud
+  - Each ExpressRoute circuit consists of two connections
+  - Microsoft recommends that you establish connection to two ExpressRoute circuits
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings
+  title: ExpressRoute circuits and routing domains
+  checked: '2026-12-12'
+  expect:
+  - ExpressRoute circuits connect your on-premises infrastructure to Microsoft
+  - Each circuit has a fixed bandwidth
+  - New ExpressRoute circuits can include two independent peerings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/express-route?view=azure-cli-latest
+  title: Azure CLI ExpressRoute reference
+  checked: '2026-12-12'
+  expect:
+  - List all ExpressRoute circuits for the current subscription
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un ospedale regionale sta trasferendo ad Azure i propri sistemi di pianificazione degli appuntamenti dei pazienti. Il team di rete ha bisogno di connettività privata prevedibile da due centri dati, di accesso ad Azure in un’altra regione geopolitica per il ripristino e di un progetto in grado di resistere a un’interruzione del provider o del punto di peering. Il team acquisti ha ricevuto preventivi per ExpressRoute Local, Standard, Premium ed ExpressRoute Direct, ma questi nomi descrivono decisioni diverse.
+:::
 
 ## Cosa occorre sapere
 
@@ -74,12 +110,12 @@ L’ospedale ha un centro dati primario vicino a una località ExpressRoute supp
 Un breve documento di progetto potrebbe essere simile a questo:
 
 ```text
-Primary: ER circuit at location A, Premium, private peering
-Recovery: ER circuit at location B, Premium, private peering
-Provider paths: physically diverse, verified by provider
-Azure regions: West Europe and East US
-On-premises prefixes: 10.40.0.0/16, 10.52.0.0/16
-Failover test: withdraw primary customer BGP session, observe recovery route
+Primario: circuito ER nella sede A, Premium, peering privato
+Ripristino: circuito ER nella sede B, Premium, peering privato
+Percorsi provider: fisicamente diversificati, verificati dal provider
+Regioni Azure: West Europe e East US
+Prefissi locali: 10.40.0.0/16, 10.52.0.0/16
+Test di failover: ritirare la sessione BGP primaria del cliente e osservare la route di ripristino
 ```
 
 L’elenco dei prefissi è illustrativo. Sostituirlo con prefissi non sovrapposti approvati dal piano IP aziendale. Il progetto è incompleto finché i responsabili non concordano annunci delle route, capacità del circuito, scelta del gateway, responsabilità del provider e criteri di accettazione del failover.
@@ -94,22 +130,26 @@ az network express-route list --resource-group rg-network --output table
 
 Sostituire il gruppo di risorse con l’ambiente approvato. Confrontare nomi dei circuiti, località, livelli e stati del provider con il documento di progetto. Questo controllo è uno degli elementi della revisione, non una prova che i percorsi del provider siano fisicamente diversificati.
 
-## Errori comuni
+:::predict L'ospedale necessita di connettività privata da due datacenter, accesso ad Azure in un'altra regione geopolitica e resilienza all'interruzione di un provider o di una sede di peering; quali decisioni ExpressRoute vanno separate?
+Scegliere il livello del circuito e la larghezza di banda in base alla portata del servizio e alla capacità, valutare ExpressRoute Direct solo se è adatto il modello con porte dedicate e progettare separatamente la resilienza ai guasti di circuito e sede. Confermare i requisiti di accesso tra regioni e testare il routing; la ridondanza di un singolo circuito non protegge da ogni sede del provider.
+:::
 
+:::warning Errori comuni
 - Considerare le due connessioni al perimetro Microsoft in un circuito una protezione contro un’interruzione del provider o del sito. Se il requisito include questi guasti, usare località separate e percorsi diversificati.
 - Confondere Premium con ExpressRoute Direct. Premium è un livello di copertura; Direct è un modello di connettività fisica.
 - Presumere che la larghezza di banda del circuito sia disponibile per intero a ogni peering. È condivisa e il throughput end-to-end è soggetto ad altri vincoli.
 - Selezionare un livello basandosi solo sul nome di una regione. Verificare la località di peering, le regioni Azure associate e i confini geografici nella documentazione aggiornata.
 - Abilitare Global Reach quando il requisito effettivo è l’accesso a una VNet. Global Reach collega siti del cliente; l’accesso alla VNet usa il peering del circuito e una connessione gateway.
 - Definire resiliente un circuito perché dispone di sessioni BGP ridondanti. Convalidare i percorsi indipendenti del provider, del perimetro del cliente e del sito.
+:::
 
-## Argomenti d’esame
-
+:::exam-lens Argomenti d’esame
 - Scegliere tra i modelli di connettività del provider ed ExpressRoute Direct in base al requisito di consegna.
 - Distinguere la copertura di Local, Standard e Premium.
 - Associare Global Reach e FastPath ai rispettivi casi d’uso.
 - Progettare la resilienza tramite circuiti separati e punti di peering distinti.
 - Tenere conto della larghezza di banda condivisa del circuito, del routing BGP e della pianificazione dei prefissi.
+:::
 
 ## Riepilogo
 

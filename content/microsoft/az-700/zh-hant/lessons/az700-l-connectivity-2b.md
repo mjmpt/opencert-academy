@@ -1,14 +1,46 @@
 ---
 id: az700-l-connectivity-2b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
 lang: zh-hant
 title: 點對站式驗證與用戶端設定
 summary: 設定點對站式身分識別方法與用戶端設定檔，然後診斷驗證、路由、DNS 與平台特定的故障。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Configure RADIUS authentication Configure authentication by using Microsoft Entra ID
+  - Implement a VPN client configuration file
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: About point-to-site VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - lets you create a secure connection to your virtual network
+  - Install the client certificate on each connecting client computer
+  - A P2S connection is established by starting it from the client computer
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway
+  title: Configure Microsoft Entra authentication for P2S VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - using the new Microsoft-registered Azure VPN Client App ID
+  - Configure P2S VPN gateway for Microsoft Entra ID authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某醫療分析團隊正將遠端存取從小型 Windows 試行環境擴展至 Windows 和 macOS 裝置。安全架構要求使用 Microsoft Entra 登入，而舊有的承包商群組仍透過 RADIUS 服務進行驗證。目前的閘道設定檔是在新的用戶端集區與 DNS 設定核准前產生的。你必須設定驗證路徑、發布正確的用戶端套件，並排查使用者回報的問題，同時不降低存取控制強度。
+:::
 
 ## 必須了解的事項
 
@@ -55,14 +87,14 @@ Azure VPN Gateway 的 Microsoft Entra ID 驗證僅支援文件列明的閘道設
 試行期間會擷取最少的診斷記錄：
 
 ```text
-User cohort: employee
-Client: Azure VPN Client, managed Windows device
-Profile version: p2s-2026-12-12.2
-Authentication: Microsoft Entra ID
-Assigned client address: 172.30.240.18
-Tunnel: connected
-Private DNS lookup: success
-Application TCP test: success
+使用者群組：員工
+用戶端：Azure VPN Client，受管理的 Windows 裝置
+設定檔版本：p2s-2026-12-12.2
+驗證：Microsoft Entra ID
+指派的用戶端位址：172.30.240.18
+通道：已連線
+私人 DNS 查詢：成功
+應用程式 TCP 測試：成功
 ```
 
 進行承包商測試時，作業工程師會確認閘道可以連線至 RADIUS 伺服器，且伺服器有記錄該要求。測試帳戶僅獲授權加入承包商群組。團隊在受控的維護工作中輪替測試用的共用密碼，並確認兩端都接受新值後才結束變更。
@@ -79,22 +111,71 @@ Application TCP test: success
 | RADIUS | 集中式 RADIUS 服務的驗證決策 | 閘道連線能力與 RADIUS 服務健康狀態 | 閘道事件與相符的 RADIUS 記錄項目 |
 | 憑證 | 用戶端憑證鏈結至已設定的受信任根憑證 | 憑證核發、私密金鑰保護、更新與撤銷 | 憑證鏈、有效期間與用戶端存放區 |
 
-## 常見陷阱
+:::predict Windows 和 macOS 使用者需要 Entra 驗證，而承包商仍使用 RADIUS；產生的用戶端設定檔早於已核准的集區與 DNS 變更。首先應修正什麼？
+確認閘道的驗證先決條件及用戶端平台支援情形，依核准的集區和 DNS 設定重新產生設定檔，並將正確套件發給各使用者群組。承包商的 RADIUS 路徑應獨立測試，且保留預定的存取範圍。
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-2b-client-auth-profile",
+  "type": "branch",
+  "title": "為每個使用者群組發布正確的 P2S 設定檔",
+  "start": "profile",
+  "nodes": {
+    "profile": {
+      "prompt": "Windows 和 macOS 試行需要 Entra 驗證，但目前套件早於核准的位址集區與 DNS 變更。團隊首先應採取什麼措施？",
+      "choices": [
+        {
+          "label": "在每台筆記型電腦上編輯舊套件，並讓閘道設定檔維持不變。",
+          "verdict": "avoid",
+          "outcome": "用戶端設定可能因此彼此不同，也可能與閘道設定不一致。",
+          "explain": "設定檔必須符合核准的閘道設定。重複產生套件可讓試行中的路由和 DNS 設定一致。"
+        },
+        {
+          "label": "驗證閘道與用戶端先決條件，接著依核准的集區及 DNS 值產生並測試新的 Entra 設定檔。",
+          "verdict": "best",
+          "outcome": "套件符合目前核准的設定，也支援已測試的用戶端平台。",
+          "explain": "過期的用戶端套件可能仍帶有舊集區或 DNS 設定。散發前應確認平台支援並發布新的設定檔。",
+          "next": "contractor"
+        }
+      ]
+    },
+    "contractor": {
+      "prompt": "承包商仍使用 RADIUS。推出 Entra 期間應如何處理他們的存取路徑？",
+      "choices": [
+        {
+          "label": "將 RADIUS 保留為獨立記錄並測試的驗證路徑，明確標示其預定使用者與網路範圍。",
+          "verdict": "best",
+          "outcome": "員工遷移可以繼續進行，而不會暗中擴大或中斷承包商的存取權。",
+          "explain": "情境中有兩個驗證群組。應分別驗證每條路徑並明確界定存取範圍，不要假設一個設定檔適用所有人。"
+        },
+        {
+          "label": "未檢查身分準備情況或用戶端相容性，就將承包商切換到 Entra 設定檔。",
+          "verdict": "avoid",
+          "outcome": "承包商可能失去存取權，或收到無法滿足其驗證需求的設定檔。",
+          "explain": "變更設定檔前，必須逐一確認各群組的驗證方法、使用者準備情況及用戶端支援。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常見陷阱
 - **使用了錯誤驗證模式的設定檔。** 產生並散發與已設定通道及身分識別方法相符的套件。
 - **假設身分識別登入會授予廣泛的網路存取權。** 驗證後仍須套用網路與應用程式授權。
 - **忽略 RADIUS 連線能力。** 如果閘道無法連絡伺服器，正確的使用者原則也無法發揮作用。
 - **共用憑證私密金鑰。** 核發適用於裝置的認證，並妥善管理其生命週期。
 - **只測試一種作業系統。** 在每個支援的平台上驗證實際用戶端版本、設定檔匯入及憑證存放區。
 - **混淆連線狀態與 DNS 或應用程式是否可用。** 請分別測試解析器、私人名稱、路由與應用程式連接埠。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 僅使用相容的通道與用戶端需求，設定 Entra ID、RADIUS 或憑證驗證。
 - 辨識租用戶設定、使用者指派、RADIUS 連線能力及受信任憑證根的作用。
 - 選擇並散發正確的用戶端設定套件。
 - 將登入、通道建立、路由、DNS 與應用程式存取視為不同階段，分別進行疑難排解。
 - 了解用戶端作業系統與用戶端軟體需求會影響設計。
+:::
 
 ## 摘要
 

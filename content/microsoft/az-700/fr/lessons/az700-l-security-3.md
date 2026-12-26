@@ -1,16 +1,49 @@
 ---
 id: az700-l-security-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
 lang: fr
 title: Concevoir et configurer des stratégies WAF Azure
-summary: Placer les stratégies WAF au bon point d’application HTTP, ajuster les règles
-  gérées et personnalisées, et passer de la détection à la prévention en s’appuyant
-  sur les journaux.
+summary: Placer les stratégies WAF au bon point d’application HTTP, ajuster les règles gérées et personnalisées, et passer de la détection à la
+  prévention en s’appuyant sur les journaux.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A WAF policy is a standalone Azure resource that contains
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+  - WAF operates only at Layer 7 and understands HTTP semantics
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-policy-settings
+  title: Policy settings for Web Application Firewall in Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - A web application firewall (WAF) policy allows you to control access
+  - the WAF doesn't take any actions other than to monitor and log
+  - the WAF takes the specified action if a request matches a rule
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/create-waf-policy-ag
+  title: Create Web Application Firewall policies for Application Gateway (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - All new Web Application Firewall's WAF settings
+  - In Detection mode, WAF doesn't block any requests
+  - matching rules defined in the Microsoft Managed Rulesets you selected are blocked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Une entreprise de vente au détail exploite une boutique publique via Azure Front Door et une application de commande régionale derrière Application Gateway. Un examen de sécurité exige des protections gérées contre les attaques Web courantes, mais l’équipe applicative utilise des paramètres de requête personnalisés susceptibles de provoquer des faux positifs. Elle doit choisir le bon emplacement WAF, ajuster le comportement de la stratégie en toute sécurité et associer les stratégies à l’écouteur ou au point de terminaison prévu.
+:::
 
 ## Ce que vous devez savoir
 
@@ -82,22 +115,77 @@ Cette ressource de stratégie doit encore comporter une configuration de règles
 
 Lorsqu’une requête est bloquée après le passage en mode prévention, établissez la correspondance entre la requête du client, le journal WAF et la règle correspondante. Si l’événement est légitime, identifiez le changement d’ajustement sûr le plus ciblé. S’il est malveillant, maintenez le blocage et utilisez le journal comme élément de preuve pour l’incident. Examinez séparément la réponse de l’application, car une réponse 403 peut également provenir de l’autorisation applicative ou d’un autre proxy.
 
-## Pièges courants
+### Revue du réglage WAF
 
+Gardez les preuves de requête précises : produit, écouteur ou route, source, heure, chemin de requête, règle correspondante, action et composant nommé dans le journal. Front Door et Application Gateway peuvent tous deux inspecter une requête ; identifiez donc le point d'application qui a généré l'événement. Une réponse réussie en périphérie ne prouve pas que la passerelle régionale ait accepté la même requête, et l'exclusion d'une stratégie ne s'applique pas à une autre.
+
+Le mode Detection aide le propriétaire à observer les correspondances pendant le réglage, mais ne les bloque pas. Le mode Prevention peut bloquer une requête légitime si une règle gérée interprète un champ propre à l'application comme suspect. Reproduisez la requête dans un environnement de test, déterminez si l'application a besoin du champ et limitez toute exception au sélecteur et à la stratégie les plus précis. Testez ensuite une requête métier normale et une requête représentative de type attaque. Faites examiner le résultat par les responsables applicatif et sécurité avant de promouvoir la modification. Si les preuves ne confirment pas un faux positif, conservez la protection et examinez plutôt le comportement de l'application.
+:::predict Une stratégie WAF Application Gateway en mode Prevention bloque un webhook partenaire, tandis que les requêtes Front Door vers la vitrine réussissent. Le journal WAF nomme une règle gérée et un champ de requête précis. Que doit vérifier l'opérateur avant de modifier la stratégie ?
+Confirmez que la requête est passée par l'écouteur Application Gateway prévu, inspectez la règle et le champ correspondants, puis reproduisez le webhook légitime dans un environnement contrôlé. Si l'application a besoin de ce champ, envisagez seulement une exclusion étroite pour la variable et le sélecteur confirmés, puis retestez les requêtes légitimes et de type attaque. Gardez les preuves Front Door séparées, car les stratégies protègent des points d'application différents. Ne désactivez pas globalement l'ensemble de règles gérées pour rétablir une requête.
+:::
+
+```oca-lab
+{
+  "id": "az700-waf-false-positive-scope",
+  "type": "branch",
+  "title": "Régler un faux positif WAF sans affaiblir la stratégie",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "En mode Detection, le journal WAF Application Gateway montre une correspondance de règle gérée sur `searchText` pour un webhook partenaire valide. Que doit faire le propriétaire de la stratégie avant d'activer Prevention ?",
+      "choices": [
+        {
+          "label": "Reproduire la requête valide, confirmer le champ nécessaire et tester une exclusion étroite ainsi que des requêtes de type attaque.",
+          "verdict": "best",
+          "outcome": "Le propriétaire peut corriger le conflit applicatif confirmé tout en vérifiant que les motifs malveillants restent détectables.",
+          "explain": "Les exclusions doivent cibler la variable et le sélecteur confirmés les plus précis. Validez le trafic métier et des entrées représentatives de type attaque avant de changer l'application.",
+          "next": "second"
+        },
+        {
+          "label": "Désactiver l'ensemble de règles gérées parce qu'une requête valide a correspondu.",
+          "verdict": "avoid",
+          "outcome": "La modification supprime des protections plus larges sans établir que tout trafic correspondant est sûr.",
+          "explain": "Un faux positif isolé ne justifie pas la désactivation de détections gérées sans rapport. Reproduisez la requête et identifiez d'abord la règle et la variable exactes."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "L'exclusion a été testée. Que faut-il vérifier avant de déclarer que le WAF protège la vitrine et la route partenaire ?",
+      "choices": [
+        {
+          "label": "Se fier au nom de la ressource de stratégie et à une réponse réussie de la vitrine pour prouver les deux routes.",
+          "verdict": "avoid",
+          "outcome": "La route partenaire peut rester sans protection même si la requête de la vitrine réussit.",
+          "explain": "L'existence d'une stratégie ne prouve pas son association ni son application sur chaque chemin. Validez chaque périmètre produit et les preuves de requête correspondantes."
+        },
+        {
+          "label": "Vérifier l'association de stratégie aux périmètres réels de Front Door et Application Gateway, puis confirmer qu'aucun chemin direct non prévu ne contourne l'inspection.",
+          "verdict": "best",
+          "outcome": "La revue vérifie que chaque chemin de requête atteint la stratégie prévue pour son point d'application.",
+          "explain": "Une stratégie WAF protège uniquement le trafic qui atteint son périmètre associé. Vérifiez la route et l'écouteur réels et testez tout autre chemin vers l'origine."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Pièges courants
 - **Laisser une stratégie de production en mode détection.** Le mode détection signale les correspondances, mais autorise les requêtes. Passez en mode prévention lorsque l’ajustement est terminé et que l’exigence de blocage est active.
 - **Créer une stratégie sans l’associer.** Vérifiez la portée de la stratégie sur le point de terminaison Front Door ou l’écouteur et la route Application Gateway réellement utilisés.
 - **Supposer que la stratégie Edge protège l’accès direct à l’origine.** Examinez les autres routes publiques et fermez celles qui contournent le point d’application prévu.
 - **Ajouter une exclusion large pour un seul faux positif.** Exemptez uniquement le composant de requête exact et la règle validée.
 - **Reprendre le choix d’un ensemble de règles d’un produit à l’autre sans vérifier la prise en charge.** Confirmez le niveau, le produit et la version actuelle de l’ensemble de règles.
 - **Considérer qu’une requête bloquée prouve que le WAF en est la cause.** Avant de modifier la configuration, faites correspondre les horodatages, la stratégie, la règle et les journaux de diagnostic.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Choisir l’emplacement WAF de Front Door ou d’Application Gateway en fonction de l’architecture du trafic.
 - Distinguer le mode détection du mode prévention et préciser leur effet sur les requêtes.
 - Configurer une stratégie avec des règles gérées, des règles personnalisées et des exclusions de portée limitée.
 - Choisir la portée d’association de stratégie adaptée aux domaines, passerelles, écouteurs ou chemins.
 - Diagnostiquer un faux positif à partir des journaux WAF avant d’ajuster la stratégie.
+:::
 
 ## Résumé
 

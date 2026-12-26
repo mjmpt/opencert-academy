@@ -1,14 +1,61 @@
 ---
 id: az700-l-delivery-3
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: zh-hans
 title: 配置 Front Door 路由、源站、TLS、缓存和规则
 summary: 从终结点和域名开始，经过路由和源站组构建 Front Door 请求路径，然后应用 TLS、缓存、加速和 URL 规则。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-endpoints
+  title: Configure an Azure Front Door route (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Configure all URL path patterns that this route accepts
+  - Azure Front Door determines the traffic based on exact match first
+  - Specify whether HTTPS is enforced for the incoming HTTP requests
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain
+  title: Configure HTTPS on a custom domain (Microsoft Learn)
+  checked: '2026-12-17'
+  expect:
+  - an Azure Front Door-managed certificate
+  - customer-managed certificate (BYOC)
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-caching
+  title: Caching with Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - When caching is configured on your route, the edge site
+  - Static assets such as images, CSS, and JavaScript files
+  - Only requests that use the GET request method are cacheable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域性媒体公司正将其客户门户迁移到 Azure Front Door 后面。变更工单要求配置一个全局主机名、位于不同区域的两个 Web 源站、供客户使用的 HTTPS，以及从旧主机名进行重定向。发布经理还希望静态资源缓存在靠近用户的位置，同时 API 调用仍能到达应用程序。你必须从终结点经过路由到源站组构建请求路径，然后设置 TLS 和规则，避免混淆边缘行为与应用程序行为。
+:::
 
 ## 需要了解的内容
 
@@ -84,23 +131,72 @@ curl -I https://portal.contoso.example/assets/app.8f31.js
 
 针对旧主机名，单独测试重定向。永久重定向可能会被浏览器记住，因此请先使用临时测试域名，或使用不会保留重定向状态的客户端。确认 `Location` 值，然后验证目标路由。如果使用重写，请确认浏览器地址保持不变，并且源站收到应用程序预期的重写路径。
 
-## 常见陷阱
+:::predict 媒体门户通过存储源组提供 `/assets/*` 路由，并通过两个区域应用程序源提供 `/api/*` 路由。部署后用户报告静态资源过期，但 API 响应仍是最新内容。团队应先检查什么？
+检查资源路由的缓存行为和确切版本资源的响应标头，然后确定测试请求是否命中了边缘缓存。Front Door 可以在不重新从源站获取内容的情况下返回缓存响应，因此成功响应本身并不能证明存储源站已有新对象。比较唯一版本的资源，或使用团队受控的缓存清除流程，并确认该路由将 `/assets/*` 发送到预期的存储源组。应单独检查 API 行为，因为这些响应不应沿用静态资源缓存的假设。如果受控的直接检查显示源站本身返回过期内容，应调查部署。如果只有边缘响应过期，则应先检查缓存策略和路由设置，再更改源站优先级或 DNS。
+:::
+```oca-lab
+{
+  "id": "az700-delivery3-frontdoor-cache-v1",
+  "type": "branch",
+  "title": "追踪过期资源响应",
+  "start": "asset",
+  "nodes": {
+    "asset": {
+      "prompt": "门户部署后，Front Door 终结点上的 `/assets/app.js` 看起来仍是旧版本，而存储源站已有新版本。工程师应先检查什么？",
+      "choices": [
+        {
+          "label": "未检查资源路由就先更改源站优先级。",
+          "verdict": "avoid",
+          "outcome": "没有源站运行状况问题的证据，却更改了故障转移优先级。",
+          "explain": "症状涉及缓存的资源内容，而不是源站是否符合使用条件。"
+        },
+        {
+          "label": "检查路由缓存行为、响应标头，以及测试请求是否命中边缘缓存。",
+          "verdict": "best",
+          "outcome": "团队能够区分缓存交付问题和源站部署问题。",
+          "explain": "缓存命中时可以直接返回内容，而不重新从源站获取。",
+          "next": "api"
+        }
+      ]
+    },
+    "api": {
+      "prompt": "同一版本的 API 响应是最新内容。调查资源缓存时，团队应如何验证 API 路由？",
+      "choices": [
+        {
+          "label": "单独测试 API 路径并检查其路由、响应标头和后端日志。",
+          "verdict": "best",
+          "outcome": "检查 API 路由时，不假设它采用静态资源缓存行为。",
+          "explain": "不同路由和响应语义可能使用不同的缓存设置。"
+        },
+        {
+          "label": "假设 API 响应能证明资源请求刚刚到达存储源站。",
+          "verdict": "avoid",
+          "outcome": "把一条路由的证据套用到另一条路由。",
+          "explain": "资源路径和 API 路径采用不同的路由和缓存行为。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning 常见陷阱
 - 将 Front Door 当作第 4 层负载均衡器。HTTP 层路由应使用 Front Door；如果需求是原始 TCP 或 UDP 流量分配，应使用第 4 层服务。
 - 未记录所需的源站安全要求就选择层级。确认是否需要 Private Link，以及所选源站类型是否受支持。
 - 设置了源站主机名，却未让应用程序主机头保持一致。应分别验证 TLS 名称验证和应用程序虚拟主机路由。
 - 使用过于简单的运行状况探测，只报告进程存在，即使应用程序无法处理请求也会通过。与应用程序负责人一起选择并测试就绪终结点。
 - 缓存个性化或事务性响应。根据响应语义定义可缓存性，并验证标头和缓存键行为。
 - 混淆重定向和重写。重定向会更改客户端请求的目标；重写会更改 Front Door 发往源站的内容。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将全局 HTTP 交付需求映射到 Front Door，并区分其与区域性第 4 层负载均衡的差异。
 - 根据所需的安全和交付功能选择层级，包括受支持的专用源站连接。
 - 将终结点、自定义域名、路由、源站组和源站作为独立配置对象进行追踪。
 - 选择源站运行状况、优先级和权重行为，以满足正常流量分配和故障转移需求。
 - 区分边缘 TLS 和端到端 TLS，并根据客户端可见行为选择重定向或重写。
 - 判断哪些响应可以缓存，并认识到加速无法修复缓慢的应用程序处理。
+:::
 
 ## 总结
 

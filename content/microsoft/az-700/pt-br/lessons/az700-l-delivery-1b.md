@@ -1,16 +1,44 @@
 ---
 id: az700-l-delivery-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
 lang: pt-br
 title: Use o Traffic Manager e o Gateway Load Balancer para caminhos de entrega distintos
-summary: Escolha a seleção de endpoints por DNS para aplicações globais e o encadeamento
-  transparente de appliances para inspeção inline, depois planeje o comportamento
-  de integridade e failover.
+summary: Escolha a seleção de endpoints por DNS para aplicações globais e o encadeamento transparente de appliances para inspeção inline, depois
+  planeje o comportamento de integridade e failover.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Each Traffic Manager profile applies one routing method
+  - determines which endpoint to return in the DNS response
+  - Priority routing when you want to use
+  - Weighted traffic-routing method allows you to distribute traffic evenly
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+  title: Gateway Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - designed for high performance and high availability scenarios
+  - high availability scenarios with third-party Network Virtual Appliances
+  - provides the bump-in-the-wire technology you need to
+  - maintains flow stickiness to a specific instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma empresa de mídia opera duas plataformas Web regionais e deseja uma migração controlada do datacenter para o Azure. Separadamente, sua equipe de segurança precisa inspecionar o tráfego de uma aplicação pública por meio de um appliance de firewall de um fornecedor, sem alterar as rotas da aplicação. Essas solicitações parecem tratar de balanceamento de carga, mas exigem dois mecanismos diferentes: seleção de respostas DNS e encadeamento transparente de appliances de rede.
+:::
 
 ## O que você precisa saber
 
@@ -52,22 +80,71 @@ A equipe da plataforma de segurança implanta um conjunto de dimensionamento de 
 
 A transferência operacional identifica quem é responsável por cada sinal de integridade. O responsável pela aplicação mantém o endpoint de prontidão. A equipe de rede controla a configuração do perfil DNS e o monitoramento dos endpoints. A equipe de segurança gerencia a capacidade dos appliances, as atualizações de assinaturas e as decisões de política de falha aberta ou fechada no produto do fornecedor. Esses limites evitam que uma verificação de integridade DNS seja confundida com uma comprovação de que o firewall inline está íntegro.
 
-## Armadilhas comuns
+:::predict Um perfil Traffic Manager ponderado está configurado para enviar uma pequena parcela das respostas DNS a um novo endpoint do Azure, mas um escritório de teste ainda chega ao datacenter antigo. O endpoint está saudável. O que a pessoa operadora deve verificar antes de mudar os pesos?
+Confira as respostas DNS retornadas por vários resolvedores recursivos, além do TTL e do estado do cache observado nos clientes do escritório. O Traffic Manager retorna informações do endpoint no DNS; não faz proxy de cada solicitação nem redistribui sessões existentes. Um resolvedor que atende muitos clientes pode manter uma resposta antiga, portanto um endpoint saudável e os pesos configurados não garantem que cada solicitação ou escritório veja imediatamente a proporção esperada. Confirme o método do perfil, o estado do endpoint e a configuração de monitoramento, e então compare respostas DNS novas com conexões reais dos clientes. Para manutenção regional, considere as respostas em cache e conexões existentes durante a janela de mudança. Só altere os pesos depois de entender se a diferença se deve ao cache DNS, à localização do resolvedor ou à seleção do endpoint.
+:::
+```oca-lab
+{
+  "id": "az700-delivery1b-dns-routing-v1",
+  "type": "branch",
+  "title": "Verificar a seleção de tráfego DNS",
+  "start": "answers",
+  "nodes": {
+    "answers": {
+      "prompt": "Um perfil Traffic Manager ponderado está saudável, mas clientes de vários escritórios ainda chegam ao endpoint antigo. O que a pessoa operadora deve comparar primeiro?",
+      "choices": [
+        {
+          "label": "Comparar as respostas DNS e o comportamento do TTL entre os resolvedores dos escritórios.",
+          "verdict": "best",
+          "outcome": "A equipe pode identificar respostas armazenadas em cache ou desiguais entre resolvedores.",
+          "explain": "O Traffic Manager retorna respostas DNS, e o cache do resolvedor influencia a distribuição observada.",
+          "next": "failover"
+        },
+        {
+          "label": "Alterar a regra de backend do Load Balancer para forçar cada solicitação a ir para o Azure.",
+          "verdict": "avoid",
+          "outcome": "Uma configuração do caminho de pacotes é alterada sem tratar da seleção DNS.",
+          "explain": "O Traffic Manager não faz proxy da conexão subsequente."
+        }
+      ]
+    },
+    "failover": {
+      "prompt": "O endpoint principal agora aparece degradado. O que a pessoa responsável pela mudança deve dizer aos usuários sobre o tempo de failover?",
+      "choices": [
+        {
+          "label": "Novas respostas DNS podem preferir a alternativa saudável, enquanto respostas em cache e sessões existentes podem persistir.",
+          "verdict": "best",
+          "outcome": "O plano de manutenção considera os caches de resolvedores e as conexões ativas.",
+          "explain": "A seleção DNS afeta resoluções e conexões futuras, não uma sessão já estabelecida."
+        },
+        {
+          "label": "Todas as sessões TCP ativas migram imediatamente para o backup.",
+          "verdict": "avoid",
+          "outcome": "O plano promete uma migração de pacotes que o DNS não executa.",
+          "explain": "O Traffic Manager não faz parte do caminho dos pacotes."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Armadilhas comuns
 - Tratar o Traffic Manager como um proxy reverso. Ele retorna respostas DNS; os clientes se conectam diretamente aos endpoints.
 - Esperar que o roteamento ponderado controle cada solicitação. O cache DNS e as sessões persistentes afetam as participações observadas.
 - Usar o monitoramento HTTPS como validação de certificado. A Microsoft documenta que a sondagem verifica a presença do certificado, não sua validade.
 - Supor que o failover DNS transfere conexões ativas. Ele afeta a seleção de endpoints para consultas e conexões DNS posteriores.
 - Selecionar o Gateway Load Balancer para distribuição regional genérica em vez de inserção transparente de NVA.
 - Rotejar uma direção para contornar um appliance com estado. Valide o tratamento simétrico dos fluxos e a integridade do appliance antes de encadear em produção.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Diferencie a seleção de endpoints baseada em DNS do proxy de pacotes e da distribuição de Camada 4.
 - Associe os métodos de roteamento prioridade, ponderado, desempenho, geográfico, multivalor e sub-rede aos requisitos.
 - Considere o monitoramento de endpoints e o cache DNS ao descrever o failover.
 - Identifique o Gateway Load Balancer como um serviço de inserção transparente para NVAs de terceiros.
 - Reconheça as considerações sobre simetria do appliance e túnel VXLAN em um projeto com Gateway Load Balancer.
+:::
 
 ## Resumo
 

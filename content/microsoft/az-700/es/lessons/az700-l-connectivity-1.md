@@ -1,16 +1,55 @@
 ---
 id: az700-l-connectivity-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: es
 title: Diseño de puertas de enlace VPN de sitio a sitio de Azure
-summary: Selecciona un modelo de VPN de sitio a sitio, la configuración de la puerta
-  de enlace y el diseño de disponibilidad, y luego soluciona problemas de sus rutas
-  y de la ruta del túnel.
+summary: Selecciona un modelo de VPN de sitio a sitio, la configuración de la puerta de enlace y el diseño de disponibilidad, y luego soluciona
+  problemas de sus rutas y de la ruta del túnel.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Design a site-to-site VPN connection
+  - Select an appropriate virtual network gateway stock-keeping unit
+  - Diagnose and resolve virtual network gateway connectivity issues
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: About VPN Gateway (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A virtual network gateway is composed of two or more Azure-managed VMs
+  - The gateway type determines how the virtual network gateway is used
+  - Route-based VPN gateways are built on a different platform
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/tutorial-site-to-site-portal
+  title: Create a site-to-site VPN connection (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create a local network gateway
+  - Azure VPN gateway and your on-premises VPN device
+  - In this tutorial, you use the Azure portal
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus
+  title: About gateway SKUs (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - SKU that satisfies your requirements based on the types of workloads
+  - They have zone-redundant options and are recommended for all new deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Escenario
-
+:::brief Escenario
 Un distribuidor regional de repuestos está trasladando a Azure sus sistemas de inventario y despacho. Su centro de datos tiene dos circuitos de Internet y un par de firewalls perimetrales, mientras que la aplicación de Azure debe seguir accesible durante el mantenimiento planificado de cualquiera de los dispositivos perimetrales. En una revisión del diseño se descubre que la conexión propuesta con una sola puerta de enlace VPN dejaría un punto único de fallo oculto. Debes elegir la configuración de la puerta de enlace, seleccionar una SKU adecuada y crear la conexión de sitio a sitio (S2S) del lado de Azure sin confundir la redundancia de la puerta de enlace con la disponibilidad completa de la aplicación.
+:::
 
 ## Lo que debes saber
 
@@ -111,23 +150,27 @@ Para una configuración activo-activo, planifica los dos puntos de conexión pú
 | Prefijos estáticos | Los rangos remotos cambian rara vez y se gestionan mediante el control de cambios | Actualiza los prefijos de la puerta de enlace de red local tras cada cambio aprobado |
 | BGP | Se admite el intercambio de rutas y reduce el mantenimiento manual de rutas | Verifica el estado del par, las rutas anunciadas y las rutas seleccionadas |
 
-## Errores habituales
+:::predict El diseño S2S propuesto por el distribuidor usa una conexión de puerta de enlace VPN, y cualquiera de los firewalls perimetrales podría estar en mantenimiento. ¿Qué diseño de puerta de enlace y conexión se debe validar?
+Use una puerta de enlace VPN activa-activa con redundancia de zona y represente ambos perímetros locales mediante conexiones compatibles. Después, verifique las rutas y la conmutación por error a través de cada ruta. La resiliencia de las instancias de la puerta de enlace no demuestra por sí sola la disponibilidad de la aplicación, así que pruebe el servicio completo durante una ventana controlada de mantenimiento perimetral.
+:::
 
+:::warning Errores habituales
 - **Tratar la puerta de enlace de red local como si fuera el dispositivo remoto.** Es metadato de Azure sobre el punto de conexión remoto y sus prefijos. El dispositivo VPN físico o virtual sigue necesitando su propia configuración.
 - **Elegir una SKU de puerta de enlace basándose en un diagrama antiguo.** Vuelve a comprobar la región actual y la matriz de capacidades. Valida juntos los requisitos de rendimiento, cantidad de túneles, BGP y redundancia.
 - **Considerar altamente disponible un único túnel.** Identifica los dominios de fallo tanto del lado de Azure como del lado del cliente. Prueba la ruta alternativa durante una ventana controlada.
 - **Usar selectores basados en directivas cuando se requieren funciones basadas en rutas.** Confirma el requisito del socio y las limitaciones de Azure antes de elegir un modo.
 - **Dejar prefijos remotos obsoletos en la puerta de enlace de red local.** El establecimiento del túnel no garantiza que el enrutamiento sea correcto. Compara las tablas de rutas de Azure y remotas después de cada cambio de red.
 - **Cambiar la configuración de IKE antes de comprobar la conectividad.** Comprueba la accesibilidad del punto de conexión público, el tráfico UDP/IPsec, la superposición de direcciones y las rutas antes de ajustar las propuestas.
+:::
 
-## Enfoque del examen
-
+:::exam-lens Enfoque del examen
 - Asocia la puerta de enlace de red virtual con el lado de Azure y la puerta de enlace de red local con la descripción del punto de conexión remoto.
 - Compara los selectores basados en directivas con el reenvío basado en rutas y reconoce las diferencias de compatibilidad de funciones.
 - Selecciona una SKU de puerta de enlace VPN compatible actualmente solo después de comprobar que cumple los requisitos de funciones y escala.
 - Distingue entre activo-activo, activo-en espera y resiliencia de zona, incluido el requisito del perímetro del cliente.
 - Soluciona los problemas del túnel, el intercambio de rutas, la ruta efectiva, la directiva de seguridad y la ruta de retorno mediante comprobaciones independientes.
 - Incluye Azure Extended Network en el alcance del objetivo S2S y reconoce cuándo corresponde aplicar un escenario de extensión documentado.
+:::
 
 ## Resumen
 

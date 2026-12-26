@@ -1,16 +1,49 @@
 ---
 id: az700-l-private-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: fr
 title: Intégrer des points de terminaison privés avec DNS et des réseaux hybrides
-summary: Planifier le DNS privé, le transfert des requêtes vers un résolveur, les
-  routes et l’accès depuis le réseau local aux points de terminaison privés tout en
-  conservant les noms d’hôte des services.
+summary: Planifier le DNS privé, le transfert des requêtes vers un résolveur, les routes et l’accès depuis le réseau local aux points de terminaison
+  privés tout en conservant les noms d’hôte des services.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+  title: Azure Private Endpoint DNS configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - correctly configure your DNS settings to resolve the private endpoint IP address
+  - A private DNS zone can be linked to your virtual network
+  - DNS resolution and access control are independent
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scénario
-
+:::brief Scénario
 Un fabricant a un point de terminaison privé pour un compte Azure Storage dans son VNet de production. Un système de build sur site accède à Azure via le peering privé ExpressRoute, mais le nom d’hôte du stockage se résout toujours en adresse publique depuis le réseau de build. L’équipe de sécurité bloque l’accès public. Les builds échouent donc malgré une connectivité fonctionnelle au VNet. Vous devez corriger la résolution DNS et vérifier l’ensemble du chemin depuis le réseau sur site, sans modifier les chaînes de connexion de l’application.
+:::
 
 ## Ce que vous devez savoir
 
@@ -64,33 +97,37 @@ La validation consigne chaque étape :
 
 ```text
 nslookup stbuild01.blob.core.windows.net
-# Confirm the final answer is the private endpoint address.
+# Confirmer que la réponse finale est l’adresse du point de terminaison privé.
 
 tracert 10.50.8.12
-# Confirm the path enters the expected Azure private route.
+# Confirmer que le chemin entre dans la route privée Azure attendue.
 
 curl -I https://stbuild01.blob.core.windows.net/
-# Confirm the service responds through the hostname and policy.
+# Confirmer que le service répond via le nom d’hôte et la stratégie.
 ```
 
 Les commandes sont des exemples de diagnostic. L’API Storage peut renvoyer une réponse d’autorisation pour une requête non authentifiée, même si le DNS et le transport fonctionnent. Cette réponse diffère d’un délai d’attente ou d’une erreur de résolution de nom. Consignez dans le ticket de changement le résolveur, l’adresse renvoyée, le résultat TCP, l’approbation du point de terminaison et le résultat lié à l’identité de l’application. Si le DNS est correct mais que la route échoue, contactez le responsable du chemin réseau. Si le transport fonctionne mais que le service refuse l’accès, vérifiez le pare-feu du service, l’état de la connexion du point de terminaison et les autorisations de l’identité.
 
-## Pièges courants
+:::predict Un client hybride peut acheminer le trafic vers le sous-réseau du point de terminaison privé, mais `nslookup` du service de stockage retourne toujours une adresse publique depuis le résolveur sur site. Que doit vérifier ensuite l'équipe réseau ?
+Suivez le chemin DNS du client sur site via son résolveur et ses règles de transfert configurés jusqu'aux données DNS privées Azure. Confirmez que les enregistrements de zone privée et les liens de résolveur sont visibles pour ce client, puis comparez avec une requête depuis le VNet connecté. Une route vers le point de terminaison privé ne force pas la résolution privée du nom de service. Ne codez pas en dur l'IP du point de terminaison au lieu d'utiliser la conception de résolution de noms prise en charge.
+:::
 
+:::warning Pièges courants
 - Supposer qu’une zone DNS privée de VNet est automatiquement visible depuis le DNS sur site. Configurez un résolveur accessible et le transfert conditionnel.
 - Inscrire en dur l’adresse IP privée dans une application. Conservez le nom d’hôte du service pour TLS et le routage du service.
 - Considérer un CNAME public comme la preuve que le trafic emprunte le chemin public du service. Suivez toute la chaîne de résolution et examinez la réponse finale.
 - Considérer une résolution DNS réussie comme une autorisation. Vérifiez séparément l’approbation du point de terminaison, la stratégie réseau du service et l’identité.
 - Effectuer des tests uniquement depuis une machine virtuelle Azure. Répétez les tests DNS et de routage depuis le réseau client sur site réel.
 - Remplacer une zone DNS publique active par une zone privée sans tenir compte des autres enregistrements et clients.
+:::
 
-## Points clés pour l’examen
-
+:::exam-lens Points clés pour l’examen
 - Planifier les liaisons de zones DNS privées et les groupes de zones pour résoudre les noms des points de terminaison.
 - Connecter le DNS sur site aux zones privées Azure via un résolveur pris en charge et un transfert conditionnel.
 - Suivre la route du client hybride jusqu’à l’adresse du point de terminaison privé via VPN ou ExpressRoute.
 - Distinguer une défaillance DNS, une défaillance de route, l’approbation du point de terminaison, le pare-feu du service et un refus lié à l’identité.
 - Conserver le FQDN du service afin que TLS et le comportement de connexion de l’application restent valides.
+:::
 
 ## Résumé
 

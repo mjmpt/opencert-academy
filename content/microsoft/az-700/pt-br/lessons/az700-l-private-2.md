@@ -1,17 +1,46 @@
 ---
 id: az700-l-private-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
 lang: pt-br
-title: Controle o acesso a serviços do Azure com pontos de extremidade de serviço
-  e políticas de ponto de extremidade
-summary: Use pontos de extremidade de serviço de sub-rede para identificar o tráfego
-  confiável da rede virtual e, em seguida, restrinja o acesso compatível ao Azure
-  Storage com políticas de ponto de extremidade de serviço.
+title: Controle o acesso a serviços do Azure com pontos de extremidade de serviço e políticas de ponto de extremidade
+summary: Use pontos de extremidade de serviço de sub-rede para identificar o tráfego confiável da rede virtual e, em seguida, restrinja o acesso
+  compatível ao Azure Storage com políticas de ponto de extremidade de serviço.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview
+  title: Virtual network service endpoint policies for Azure Storage (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Endpoint policies allow you to specify the Azure Storage accounts
+  - restricts access to all the other storage accounts
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies
+  title: Create and associate service endpoint policies (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - enable service endpoint for Azure Storage
+  - Create a service endpoint policy to allow access only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Uma equipe regional de análise executa workers em lote em uma sub-rede e grava relatórios no Azure Storage. Os workers também precisam ler uma conta de configuração compartilhada. Uma análise de segurança constatou que a sub-rede pode acessar outras contas do Storage na mesma região, criando um caminho evitável para exfiltração de dados. A alteração de rede deve restringir a sub-rede às contas aprovadas sem alterar os aplicativos para usar endereços de ponto de extremidade privado.
+:::
 
 ## O que você precisa saber
 
@@ -85,22 +114,72 @@ A verificação deve observar tanto o caminho permitido esperado quanto o caminh
 
 Essa sequência mantém os controles explícitos. Uma conexão funcional com uma conta aprovada não comprova que o destino não aprovado está bloqueado. Uma solicitação bloqueada, por si só, não comprova que a conta esperada está autorizada corretamente.
 
-## Armadilhas comuns
+:::predict Uma sub-rede de armazenamento usa service endpoint e a NSG permite a carga, mas o teste alcança contas de armazenamento além das duas aprovadas para a aplicação. Que controle adicional deve ser verificado?
+Confira a política de service endpoint do Azure Storage aplicada à sub-rede e confirme que ela nomeia somente recursos aprovados. O service endpoint identifica a sub-rede para o serviço; não a limita, por si só, a duas contas. Teste o acesso a uma conta aprovada e a outra não aprovada, registrando ambos os resultados. Mantenha separadas as evidências de DNS, rota, NSG e política do serviço para não confundir caminho bem-sucedido com autorização de recurso.
+:::
 
+```oca-lab
+{
+  "id": "az700-storage-endpoint-policy-scope",
+  "type": "branch",
+  "title": "Restrinja o acesso do service endpoint ao armazenamento aprovado",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "A sub-rede da aplicação tem o service endpoint do Azure Storage habilitado, mas o teste alcança contas além das duas aprovadas. O que o responsável deve alterar?",
+      "choices": [
+        {
+          "label": "Adicione permissões NSG mais amplas para as contas aprovadas e presuma que elas limitam o destino do serviço de armazenamento.",
+          "verdict": "avoid",
+          "outcome": "A alteração da NSG não expressa a lista de recursos permitidos do Azure Storage exigida.",
+          "explain": "NSGs filtram fluxos de rede. Use a política compatível de service endpoint para definir recursos e mantenha a NSG como controle de fluxo separado."
+        },
+        {
+          "label": "Aplique à sub-rede uma política de service endpoint que permita somente os recursos de armazenamento aprovados e teste destinos permitidos e negados.",
+          "verdict": "best",
+          "outcome": "O serviço identifica a sub-rede e a política restringe o escopo dos recursos de armazenamento permitidos.",
+          "explain": "O service endpoint sozinho não restringe a sub-rede a contas selecionadas. A política adiciona esse limite; verifique acesso positivo e negativo.",
+          "next": "second"
+        }
+      ]
+    },
+    "second": {
+      "prompt": "Após associar a política, o lote aprovado ainda falha e a conta não relacionada é negada. O que verificar antes de mudar a lista de permissões?",
+      "choices": [
+        {
+          "label": "Adicione temporariamente todas as contas de armazenamento para concluir o lote e revise a política depois.",
+          "verdict": "avoid",
+          "outcome": "A alteração temporária remove o limite investigado e pode permanecer em vigor.",
+          "explain": "Não amplie o acesso para ocultar uma incompatibilidade de configuração. Mantenha a lista aprovada enquanto verifica a sub-rede de origem e a associação da política."
+        },
+        {
+          "label": "Confirme que a carga usa a sub-rede onde endpoint e política estão configurados e verifique os identificadores dos recursos aprovados.",
+          "verdict": "best",
+          "outcome": "O responsável pode encontrar uma incompatibilidade de posicionamento ou identificador sem ampliar acesso a outras contas.",
+          "explain": "A política se aplica à sub-rede e ao escopo de recursos configurados. Confira caminho de origem e identificadores aprovados antes de editar a lista."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - **Tratar um ponto de extremidade de serviço como um ponto de extremidade privado.** O aplicativo continua se conectando ao nome de host do serviço e ao ponto de extremidade público. Escolha o Private Link quando o requisito envolver endereçamento de ponto de extremidade privado.
 - **Presumir que apenas o ponto de extremidade bloqueia o acesso à conta.** Configure o firewall do serviço de destino. O ponto de extremidade fornece a identidade da sub-rede para esse controle.
 - **Usar uma marca de serviço regional como lista de permissões de contas.** Uma marca regional pode representar muitos endereços de serviço. Use as definições de recurso compatíveis da política de ponto de extremidade para criar uma lista de permissões de recursos do Storage.
 - **Associar uma política à sub-rede errada.** A política filtra o tráfego da sub-rede associada a ela. Verifique a rede virtual e a sub-rede exatas após a implantação.
 - **Presumir que a permissão de rede concede acesso aos dados.** Os controles de rede e a autorização do Storage são separados. Verifique ambas as camadas.
 - **Aplicar por analogia o recurso de política do Storage a outro serviço.** Verifique se o serviço é compatível com políticas de ponto de extremidade antes de projetar a solução com base nesse recurso.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Reconheça que um ponto de extremidade de serviço associa a identidade de uma sub-rede ao tráfego destinado a serviços do Azure compatíveis.
 - Diferencie o ponto de extremidade de serviço de um ponto de extremidade privado pelo modelo de endereçamento e conexão.
 - Selecione uma política de ponto de extremidade de serviço quando o acesso de saída ao Azure Storage precisar ser limitado a recursos nomeados.
 - Identifique a associação à sub-rede e o firewall de destino como pontos de configuração distintos.
 - Mantenha a filtragem de rede separada da autorização de dados baseada em identidade.
+:::
 
 ## Resumo
 

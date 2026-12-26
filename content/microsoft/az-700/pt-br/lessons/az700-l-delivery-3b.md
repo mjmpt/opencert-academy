@@ -1,16 +1,49 @@
 ---
 id: az700-l-delivery-3b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
 lang: pt-br
 title: 'Proteger as origens do Front Door com Private Link  '
-summary: 'Use o Private Link do Front Door Premium para origens compatíveis, conclua
-  a aprovação, verifique o TLS e a integridade e impeça o acesso direto que contorne
-  o Front Door.  '
+summary: 'Use o Private Link do Front Door Premium para origens compatíveis, conclua a aprovação, verifique o TLS e a integridade e impeça o acesso
+  direto que contorne o Front Door.  '
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/private-link
+  title: Secure your origin with Private Link in Azure Front Door Premium (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door Premium can connect to your origin using Private Link
+  - You must approve the private endpoint connection before traffic can pass
+  - After you enable an origin for Private Link and approve
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview
+  title: Azure Front Door overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Front Door is an advanced content delivery network
+  - Azure Front Door provides efficient content delivery through global
+  - Terminate SSL offload at the edge and use integrated certificate management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 A equipe de segurança aprova o Front Door para um portal de clientes somente se o aplicativo Web não tiver um caminho de entrada público. O nome de host atual do App Service aceita solicitações diretas, o que permitiria que alguém contornasse as políticas do Front Door. A equipe escolheu o Front Door Premium e solicita que você conecte a origem usando o Private Link e, em seguida, comprove que a conexão privada foi aprovada e que o nome de host público não pode ser usado para contornar a borda.
+:::
 
 ## O que você precisa saber
 
@@ -59,32 +92,36 @@ Em seguida, o engenheiro configura a rota do cliente e associa o domínio person
 Uma pequena matriz de solicitações ajuda a evitar uma aprovação ambígua:
 
 ```text
-Test 1: https://portal.contoso.example/ through Front Door -> expected 200
-Test 2: App Service public hostname from external client -> expected denied
-Test 3: Front Door origin health probe -> expected healthy
-Test 4: HTTP request to customer hostname -> expected HTTPS redirect
+Teste 1: https://portal.contoso.example/ pelo Front Door -> esperado 200
+Teste 2: hostname público do App Service de um cliente externo -> esperado: negado
+Teste 3: probe de integridade da origem do Front Door -> esperado: saudável
+Teste 4: solicitação HTTP ao hostname do cliente -> esperado: redirecionamento para HTTPS
 ```
 
 O relatório de teste inclui data e hora, rede de origem, nome de host, status e estado de integridade do Front Door. Um código de status sozinho não basta se uma página de erro personalizada ocultar uma falha da origem. Compare os cabeçalhos da resposta e os logs do aplicativo. Se o teste 1 falhar e o teste 3 estiver não íntegro, investigue a conectividade da origem, a aprovação, as configurações da sonda e o TLS. Se o teste 3 estiver íntegro, mas o teste 1 retornar o site errado, investigue o cabeçalho de host e a associação do domínio à rota. Se o teste 2 for bem-sucedido de forma inesperada, a restrição da origem está incompleta, mesmo que o caminho principal do cliente funcione.
 
 Durante uma interrupção, verifique se a conexão ainda está aprovada e provisionada antes de recriar recursos. Recriar uma origem pode gerar uma solicitação de conexão pendente diferente e deixar aprovações obsoletas. Mantenha a identidade da origem aprovada no registro de alteração e use o estado de conexão do serviço como evidência. Evite excluir uma conexão funcional durante a resposta a um incidente, a menos que o plano de resposta exija isso.
 
-## Erros comuns
+:::predict A conexão Private Link do Front Door foi aprovada e a sonda da origem está saudável, mas um teste externo ao nome público do App Service ainda retorna a página da aplicação. A origem está protegida como pretendido?
+Não. O caminho saudável pelo Front Door não comprova que o acesso direto à origem esteja bloqueado. Revise as restrições de acesso do App Service ou os controles de rede compatíveis e repita uma solicitação positiva pelo nome do cliente e uma negativa de uma rede externa. Registre ambos os resultados com origem, horário, host e estado da origem. Mantenha a autenticação da aplicação, pois um caminho privado até a origem não controla a autorização do usuário.
+:::
 
+:::warning Erros comuns
 - Presumir que uma configuração de origem salva no Front Door já está conectada. Aguarde a aprovação da conexão no destino e o estado de provisionamento.
 - Tratar o Private Link como um firewall de aplicativo. Mantenha os controles de identidade e autorização do aplicativo.
 - Deixar aberto um caminho público para a origem depois que a rota privada estiver funcionando. Teste o acesso direto de fora do caminho do Front Door.
 - Confundir o nome de host da origem, o nome do certificado e o cabeçalho HTTP de host. Valide o TLS e o roteamento do aplicativo separadamente.
 - Escolher um caminho de integridade que o aplicativo não atende com o cabeçalho de host real. Teste a solicitação da sonda conforme configurada.
 - Usar uma região ou um tipo de origem sem verificar o suporte atual. Confirme a integração documentada antes da janela de alteração.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Reconheça o Front Door Premium como o nível relevante para cenários compatíveis de origem com Private Link.
 - Acompanhe a sequência assíncrona de solicitação, aprovação e provisionamento de uma origem privada.
 - Diferencie o nome de host da origem, o cabeçalho de host, o comportamento da sonda e a validação do certificado TLS.
 - Proteja a origem contra acessos diretos que contornem o Front Door, preservando o caminho pelo Front Door.
 - Diagnostique origens não íntegras verificando a aprovação da conexão, as sondas de integridade, a associação da rota e o TLS do back-end.
+:::
 
 ## Resumo
 

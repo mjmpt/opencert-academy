@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
 lang: zh-hans
 title: 规划 Azure 网络地址空间和子网布局
 summary: 选择互不重叠的地址范围，按 Azure 保留地址和服务需求确定子网大小，并围绕连接性和复原能力规划公共 IP 资源。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-addresses
+  title: Public IP addresses (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Public IP addresses allow Internet resources to communicate inbound to Azure resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家区域配送公司正将仓储应用迁移到 Azure。其拟议的 10.40.0.0/16 范围与将通过 VPN 连接的合作伙伴网络重叠，而初稿中的子网计划没有为部署专用终结点留出空间。你需要在部署 landing zone 之前修订地址计划。
+:::
 
 ## 需要了解的内容
 
@@ -80,22 +103,73 @@ az network vnet subnet create \
 
 如果面向互联网的应用需要稳定的前端，团队会创建 Standard 静态公共 IP，并将其关联到选定的入口服务。稳定地址便于管理 DNS 和合作伙伴允许列表，但该服务和区域必须支持此公共 IP 资源。部署审查还会检查是否提供区域冗余前端，以及后端是否具备独立的、基于运行状况的故障转移机制。
 
-## 常见陷阱
+:::predict 拟议的 VNet 地址范围 `10.40.0.0/16` 与必须通过 VPN 连接的合作伙伴地址范围重叠，而 IPAM 已确认 `172.22.0.0/16` 尚未使用。审核人员在部署前应要求作出什么地址规划决定？
 
+拒绝有重叠的范围，改用已批准且不重叠的 `172.22.0.0/16` 规划。分配不同的中心和分支前缀，为 Private Endpoints 保留独立子网，并记录供后续集成使用的预留地址块。批准前，在 IPAM 中重新检查所有现有和计划中的合作伙伴、分支机构、容器及 VNet 地址范围。
+:::
+
+```oca-lab
+{
+  "id": "az700-core1-address-plan-v1",
+  "type": "branch",
+  "title": "解决地址规划冲突",
+  "start": "overlap",
+  "nodes": {
+    "overlap": {
+      "prompt": "草案中的 `10.40.0.0/16` 与 VPN 连接所需的合作伙伴地址范围重叠。审核人员应怎么做？",
+      "choices": [
+        {
+          "label": "保留 `10.40.0.0/16`，因为合作伙伴使用不同的资源组。",
+          "verdict": "avoid",
+          "outcome": "地址冲突仍然存在，并可能导致路由选择不明确。",
+          "explain": "资源组边界不会改变地址路由，也不会消除重叠。"
+        },
+        {
+          "label": "拒绝重叠范围。只有在 IPAM 确认该范围与计划中的连接均不冲突后，才批准新的范围。",
+          "verdict": "best",
+          "outcome": "VNet 规划可以连接合作伙伴网络，且不会产生不明确的路由。",
+          "explain": "候选地址范围与已确认的 VPN 对等端冲突。IPAM 和完整的连接清单可以确认是否有可用的替代范围。",
+          "next": "capacity"
+        }
+      ]
+    },
+    "capacity": {
+      "prompt": "IPAM 已确认 `172.22.0.0/16` 尚未使用。最终规划应记录什么？",
+      "choices": [
+        {
+          "label": "将整个范围分配给一个应用子网，部署后再考虑服务边界。",
+          "verdict": "avoid",
+          "outcome": "这样会让专用服务需求和未来扩展缺少经过审核的边界。",
+          "explain": "应在部署前规划子网大小和用途，包括 Private Endpoint 策略要求及预期规模。"
+        },
+        {
+          "label": "分配经过审核的中心和分支前缀，为独立的 Private Endpoint 子网留出空间，并记录未来集成所需的地址。",
+          "verdict": "best",
+          "outcome": "经批准的规划为当前和计划中的网络服务明确预留了空间。",
+          "explain": "课程示例采用不同的 `/20` 中心和分支地址范围，并为集成预留一个 `/24`，而不是创建没有责任归属的子网。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常见陷阱
 - 将子网中的每个地址都计为可分配地址。应从每个子网的 IPv4 地址总数中减去 Azure 保留的五个地址。
 - 只规划 VPN 的 Azure 端。在选择前缀之前，应盘点合作伙伴、分支机构、容器和未来 VNet 的地址范围。
 - 仅仅因为子网位于不同资源组，就让其前缀发生重叠。资源组边界不会改变 IP 路由。
 - 在专用终结点或托管入口更符合要求时使用公共 IP。公共可达性会扩大攻击面，并可能增加控制难度。
 - 为合作伙伴允许列表中的终结点选择动态地址。如果使用方依赖地址保持固定，应使用稳定分配。
 - 认为区域冗余公共 IP 本身就能提供应用可用性。还应确认前端和后端的故障转移设计。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 计算扣除 Azure 保留的五个地址后，可分配的 IPv4 容量。
 - 将 VNet 和已连接网络之间的地址重叠识别为设计障碍。
 - 选择能够为子网和计划中的服务增长留出空间的地址前缀。
 - 区分 VNet 地址空间和分配给子网的较小前缀。
 - 根据题目所述的依赖和复原能力需求，选择静态或动态、区域性或区域冗余公共 IP 行为。
+:::
 
 ## 总结
 

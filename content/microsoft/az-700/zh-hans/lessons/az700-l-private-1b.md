@@ -1,14 +1,48 @@
 ---
 id: az700-l-private-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: zh-hans
 title: 将专用终结点与 DNS 和混合网络集成
 summary: 规划专用 DNS、解析器转发、路由和本地访问专用终结点，同时保留服务主机名。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+  title: Azure Private Endpoint DNS configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - correctly configure your DNS settings to resolve the private endpoint IP address
+  - A private DNS zone can be linked to your virtual network
+  - DNS resolution and access control are independent
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 一家制造商在其生产 VNet 中为 Azure Storage 帐户创建了专用终结点。本地生成系统通过 ExpressRoute 专用对等互连访问 Azure，但生成网络解析存储主机名时仍会得到公共地址。安全团队阻止了公共访问，因此即使 VNet 连接正常，生成任务仍会失败。你必须修正 DNS 解析并验证完整的本地访问路径，同时不更改应用程序连接字符串。
+:::
 
 ## 你需要了解的内容
 
@@ -62,33 +96,37 @@ DNS 团队在可访问的解析器子网中部署 Azure DNS Private Resolver 入
 
 ```text
 nslookup stbuild01.blob.core.windows.net
-# Confirm the final answer is the private endpoint address.
+# 确认最终应答是专用终结点地址。
 
 tracert 10.50.8.12
-# Confirm the path enters the expected Azure private route.
+# 确认路径进入预期的 Azure 专用路由。
 
 curl -I https://stbuild01.blob.core.windows.net/
-# Confirm the service responds through the hostname and policy.
+# 确认服务通过该主机名和策略正常响应。
 ```
 
 这些命令是诊断示例。即使 DNS 和传输正常，存储 API 也可能对未经身份验证的请求返回授权响应。该响应与超时或名称解析错误不同。在变更工单中记录解析器、返回地址、TCP 结果、终结点审批状态和应用程序身份结果。如果 DNS 正确但路由失败，请联系负责网络路径的人员。如果传输正常但服务拒绝访问，请检查服务防火墙、终结点连接状态和身份权限。
 
-## 常见问题
+:::predict 混合客户端可以路由到专用终结点子网，但在本地 DNS 解析器上运行 `nslookup` 查询存储服务时仍返回公共地址。网络团队接下来应核实什么？
+从本地客户端开始，沿其配置的解析器和转发规则追踪 DNS 路径，直到 Azure 专用 DNS 数据。确认该客户端可见专用区域记录和解析器链接，然后将结果与已连接 VNet 中的查询结果比较。能够路由到专用终结点，并不会强制服务主机名以专用地址解析。不要用硬编码终结点 IP 取代受支持的名称解析设计。
+:::
 
+:::warning 常见问题
 - 假设 VNet 专用 DNS 区域会自动对本地 DNS 可见。请配置可访问的解析器和条件转发。
 - 在应用程序中硬编码专用 IP。应保留服务主机名，以用于 TLS 和服务路由。
 - 将公共 CNAME 视为流量经过公共服务路径的证明。应跟踪完整解析链并检查最终答案。
 - 将 DNS 解析成功视为已获授权。应分别检查终结点审批、服务网络策略和身份。
 - 只从 Azure VM 测试。应从实际的本地客户端网络重复 DNS 和路由测试。
 - 替换仍在使用的公共 DNS 区域，却未考虑其他记录和客户端。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 规划专用 DNS 区域链接和区域组，以解析终结点名称。
 - 通过受支持的解析器和条件转发，将本地 DNS 连接到 Azure 专用区域。
 - 跟踪混合客户端通过 VPN 或 ExpressRoute 到达专用终结点地址的路由。
 - 区分 DNS 故障、路由故障、终结点审批、服务防火墙和身份拒绝。
 - 保留服务 FQDN，以确保 TLS 和应用程序连接行为有效。
+:::
 
 ## 总结
 

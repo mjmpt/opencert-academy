@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: zh-hans
 title: 诊断并监视 Azure 网络运行状况
 summary: 根据网络问题的范围和持续时间选择 Network Watcher 诊断、Connection Monitor 和网络见解。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview
+  title: Azure Network Watcher overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides a suite of tools to monitor, diagnose, view metrics
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/network-insights-overview
+  title: Azure Monitor Network Insights (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - It also provides access to network monitoring capabilities like Connection monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 场景
-
+:::brief 场景
 某零售平台团队收到报告，称某个区域中的结账 VM 间歇性无法连接到支付终结点。服务台有 VM 运行状况指示灯为绿色的截图，但没有关于丢包、路由选择或相关网络组件的证据。运维负责人要求制定可重复的诊断流程，并提供能够捕捉下一次事件的监视视图。
+:::
 
 ## 需要了解的内容
 
@@ -55,22 +78,26 @@ Azure Monitor for Networks 和 Network Watcher 相辅相成。Network Watcher �
 | 网络见解 | 哪些资源和拓扑背景有助于解释问题？ | 资源视图、拓扑和诊断入口 |
 | 数据包捕获 | 所选接口上有哪些数据包？ | 用于限定范围分析的协议级捕获 |
 
-## 常见误区
+:::predict 结账虚拟机报告 TCP 443 间歇性故障，IP flow verify 允许指定的出站五元组，Next hop 也选中了预期的虚拟设备。团队接下来应收集哪些证据，以区分暂时性的路径问题和应用程序中断？
+在具有代表性的结账虚拟机上运行 Connection Monitor，在适当的观测时段内监视到支付终结点的连接，并将可达性、延迟和丢包结果与虚拟设备日志及应用程序时间戳关联起来。NSG 允许流量且路由符合预期，这些结果缩小了待查范围，但都不能证明虚拟设备已转发流量，也不能证明支付侦听器已响应。单次 Connection troubleshoot 成功也无法排除间歇性丢包。保持测试终结点和协议一致，记录使用的是主机名还是地址，并比较监控数据与服务日志中的同一时间范围。如果监控显示路径稳定而应用程序错误仍在持续，应用程序负责人可以排查侦听器或依赖项的运行状况。如果性能下降与虚拟设备事件吻合，网络团队就能针对明确的路径问题展开调查。
+:::
 
+:::warning 常见误区
 - 使用 IP 流验证证明端到端应用程序运行状况。它报告安全规则决策，不报告侦听器状态。
 - 在问题是 NSG 拒绝时运行 Next hop。它报告路由情况，不评估规则。
 - 使用一次连接故障排除测试来处理间歇性问题。应配置持续监视以便反复观察。
 - 把拓扑可视化视为所选路由的证明。请在源接口确认有效路由。
 - 混淆流日志和数据包捕获。流记录是元数据，不会显示应用程序有效负载。
 - 比较来自不同时间范围或目标的监视数据。关联数据前，请对齐终结点、协议和时间戳。
+:::
 
-## 考试重点
-
+:::exam-lens 考试重点
 - 将 IP 流验证与 NSG 允许或拒绝问题相匹配。
 - 将 Next hop 与路由选择问题相匹配。
 - 区分即时故障排除测试和持续 Connection Monitor 测试。
 - 使用网络见解了解拓扑和资源背景，然后直接验证路由和策略。
 - 需要协议级证据时选择数据包捕获，并控制捕获范围。
+:::
 
 ## 总结
 

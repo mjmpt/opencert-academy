@@ -1,15 +1,50 @@
 ---
 id: az700-l-connectivity-4
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
 lang: pt-br
 title: Arquitetura, SKUs e serviços de hub do Virtual WAN
-summary: Escolha uma arquitetura do Virtual WAN e implante gateways de hub em escala,
-  conforme as necessidades de conectividade de filiais e da nuvem.
+summary: Escolha uma arquitetura do Virtual WAN e implante gateways de hub em escala, conforme as necessidades de conectividade de filiais e da
+  nuvem.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide
+  checked: '2026-12-12'
+  expect:
+  - Design and implement an Azure Virtual WAN architecture
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: What is Azure Virtual WAN?
+  checked: '2026-12-12'
+  expect:
+  - Azure Virtual WAN is a networking service that brings many networking
+  - Connectivity automation from Virtual WAN Partner devices
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal
+  title: Create a site-to-site connection using Virtual WAN
+  checked: '2026-12-12'
+  expect:
+  - use Virtual WAN to connect to your resources
+  - Create a virtual WAN Configure virtual hub Basic settings
+- url: https://learn.microsoft.com/en-us/cli/azure/network/vhub?view=azure-cli-latest
+  title: Azure CLI virtual hub reference
+  checked: '2026-12-12'
+  expect:
+  - az network vhub list List virtual hubs. Extension GA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Cenário
-
+:::brief Cenário
 Um varejista opera 140 lojas, uma força de trabalho remota e cargas de trabalho em várias regiões do Azure. Cada loja tem um dispositivo SD-WAN gerenciado, e a equipe de segurança quer inspeção centralizada para o tráfego selecionado. O projeto atual usa gateways VPN configurados individualmente e muitas rotas mantidas manualmente. A equipe da plataforma está avaliando o Virtual WAN e precisa decidir qual SKU, layout de hub e escala de gateway atendem aos requisitos do serviço.
+:::
 
 ## O que você precisa saber
 
@@ -55,12 +90,12 @@ A equipe da plataforma cria o recurso do Virtual WAN e os hubs regionais com esp
 Uma planilha operacional pode registrar o projeto:
 
 ```text
-WAN SKU: Standard
-Hub region: North Europe, hub prefix: 10.250.0.0/23
-Branch connectivity: partner SD-WAN to site-to-site VPN gateway
-Azure connectivity: spoke VNets connected to regional hub
-Inspection: selected internet and east-west prefixes through NVA
-Validation: branch route, VNet effective route, return path, failover
+SKU da WAN: Standard
+Região do hub: North Europe, prefixo do hub: 10.250.0.0/23
+Conectividade da filial: SD-WAN do parceiro para o gateway VPN site-to-site
+Conectividade do Azure: VNets spoke conectadas ao hub regional
+Inspeção: prefixos selecionados de internet e tráfego leste-oeste pelo NVA
+Validação: rota da filial, rota efetiva da VNet, caminho de retorno, failover
 ```
 
 Esses endereços e escolhas de serviço são exemplos, não comandos de implantação. Antes de criar recursos, a equipe verifica a disponibilidade nas regiões, a capacidade do prefixo do hub, as opções de escala dos gateways, as permissões, as cotas e a prontidão dos provedores. Ela cria uma filial piloto e um spoke de teste, valida o tráfego nos dois sentidos e depois expande em grupos controlados. O monitoramento deve incluir o estado dos túneis, as mudanças de rotas, as métricas dos gateways e a acessibilidade no nível da aplicação.
@@ -75,22 +110,75 @@ az network vhub list --resource-group rg-network --output table
 
 Este comando de inventário é somente de leitura. Verifique a região e o prefixo de endereço de cada hub em relação à planilha de capacidade e ao registro de IPAM.
 
-## Armadilhas comuns
+### Caso trabalhado: converta requisitos das lojas em testes de hub
 
+A contagem de 140 lojas não determina a capacidade. Reúna conexões simultâneas, largura de banda, direção do tráfego, localização regional das cargas e fluxos que exigem inspeção centralizada. Separe trânsito entre loja e Azure do acesso de usuários remotos, que pode usar gateways e políticas diferentes. Defina quais tabelas de rotas recebem prefixos das lojas e quais prefixos de carga podem aprender; estabeleça limites explícitos entre segmentos. Mapeie cada carga regional ao hub pretendido e determine o comportamento das rotas quando uma região ou caminho do provedor fica indisponível. Faça piloto com lojas representativas e carga controlada, inspecione rotas efetivas e registre throughput e failover antes de expandir. Valide o caminho de inspeção com tráfego aprovado e confirme a rota do tráfego não selecionado. Escala e SKU devem seguir medições e recursos do serviço, e não uma proporção presumida do número de lojas. Isso fundamenta a compra e oferece à operação uma lista de migração repetível.
+
+:::predict O varejista tem 140 lojas SD-WAN, cargas em várias regiões e precisa inspecionar centralmente determinados fluxos; muitas rotas VPN manuais estão difíceis de administrar. Que projeto de Virtual WAN validar?
+Avalie a Standard Virtual WAN com hubs regionais e conectividade VPN/SD-WAN adequada; defina tabelas de rotas e caminhos de inspeção para o tráfego selecionado. Dimensione o gateway conforme os requisitos e teste alcance e inspeção antes da migração.
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-4-vwan-hub-review",
+  "type": "branch",
+  "title": "Planeje hubs de Virtual WAN para lojas distribuídas",
+  "start": "requirements",
+  "nodes": {
+    "requirements": {
+      "prompt": "O varejista tem 140 lojas SD-WAN, várias regiões do Azure e tráfego selecionado para inspeção central. Qual etapa vem primeiro?",
+      "choices": [
+        {
+          "label": "Crie um único hub grande e propague todas as rotas para todos os lugares para reduzir a administração.",
+          "verdict": "avoid",
+          "outcome": "A propagação ampla pode permitir tráfego entre segmentos que deveriam ficar isolados.",
+          "explain": "A centralização requer limites explícitos de roteamento. Defina tabelas e caminhos permitidos, sem presumir que a propagação universal é segura."
+        },
+        {
+          "label": "Mapeie prefixos de lojas e cargas, conexões regionais, tráfego simultâneo e fluxos que exigem inspeção.",
+          "verdict": "best",
+          "outcome": "O plano de hubs se baseia em conectividade, segmentação e capacidade mensurável.",
+          "explain": "A contagem de lojas não determina escala nem política de rotas. Inventarie caminhos e inspeção antes de selecionar SKU e capacidade.",
+          "next": "pilot"
+        }
+      ]
+    },
+    "pilot": {
+      "prompt": "O layout dos hubs está pronto. O que demonstrar antes de migrar todas as lojas?",
+      "choices": [
+        {
+          "label": "Migre todas primeiro e use chamados de suporte para descobrir rotas incorretas ou falhas de inspeção.",
+          "verdict": "avoid",
+          "outcome": "Um erro de roteamento ou inspeção pode afetar todo o ambiente antes da validação.",
+          "explain": "Faça um teste representativo e controlado antes da migração ampla. Verifique conectividade, segmentação e failover no piloto."
+        },
+        {
+          "label": "Teste caminhos representativos e verifique rotas efetivas, inspeção, throughput e failover para a região pretendida.",
+          "verdict": "best",
+          "outcome": "A operação observou os caminhos de serviço e a recuperação antes da migração ampla.",
+          "explain": "O piloto verifica se a configuração atende aos requisitos reais. Registre resultados frente à carga e às metas de failover."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Armadilhas comuns
 - Escolher o Basic porque ele atende a um site inicial e depois descobrir que são necessários recursos do Standard. Mapeie todos os serviços previstos para o curto prazo antes da implantação.
 - Tratar o Virtual WAN como uma política automática de roteamento. Configure e verifique as associações, a propagação e a intenção de rota.
 - Reutilizar para um hub um intervalo de VNet ou de rede local. Reserve um prefixo exclusivo para o hub no IPAM.
 - Dimensionar gateways apenas pela quantidade de sites. Inclua taxa de transferência, túneis, simultaneidade e demanda de failover.
 - Presumir que todos os recursos do Virtual WAN estão disponíveis em todas as regiões ou SKUs. Verifique a matriz de suporte atual.
 - Criar um único hub grande sem testar o impacto de uma falha regional. Defina caminhos de recuperação e teste-os.
+:::
 
-## Foco no exame
-
+:::exam-lens Foco no exame
 - Escolha Basic ou Standard conforme os requisitos de conectividade e roteamento.
 - Associe as necessidades de filiais, usuários remotos, circuitos privados e VNets aos serviços de hub.
 - Escolha hubs regionais e tipos de gateway adequados à topologia.
 - Avalie a escala dos gateways usando os requisitos de capacidade específicos de cada serviço.
 - Identifique as preocupações relacionadas ao planejamento de endereços, ao projeto de rotas e à resiliência regional.
+:::
 
 ## Resumo
 

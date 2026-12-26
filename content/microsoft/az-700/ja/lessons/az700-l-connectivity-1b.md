@@ -1,14 +1,48 @@
 ---
 id: az700-l-connectivity-1b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-1
 lang: ja
 title: サイト間 VPN のルートとポリシーをトラブルシューティングする
 summary: サイト間トンネルのネゴシエーション、IPsec ポリシー、ルーティング、戻り経路、Azure Extended Network の設計上の問題を切り分けます。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700
+  title: AZ-700 study guide (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - Create and configure an IPsec/Internet Key Exchange (IKE) policy
+  - Diagnose and resolve virtual network gateway connectivity issues
+  - Implement Azure Extended Network Design, implement, and manage
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpn-gateway-settings
+  title: VPN Gateway configuration settings (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - The gateway VMs contain routing tables and run specific gateway services
+  - Route-based VPN gateways are built on a different platform
+  - The gateway type determines how the virtual network gateway is used
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Extend your on-premises subnets into Azure using extended network for Azure (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - stretch an on-premises subnet into Azure
+  - keep their original on-premises private IP addresses
+  - a bidirectional VXLAN tunnel between two Windows Server 2019 VMs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## シナリオ
-
+:::brief シナリオ
 ある製造業者では Azure VPN トンネルが安定して稼働していますが、ユーザーから、あるサブネットがデータセンターの新しいアプリケーションに接続できないと報告されています。パケット キャプチャでは、トラフィックが応答なしでトンネルに入っていることが確認されました。ネットワーク チームはファイアウォールの交換も計画しており、変更中もサービスを維持する必要があります。担当者として、レイヤーごとに障害を切り分け、IPsec ポリシーを確認し、フェールオーバー計画を測定可能なものにします。
+:::
 
 ## 知っておくべきこと
 
@@ -49,14 +83,14 @@ Azure Extended Network は学習ガイドの試験対象サブスキルですが
 メンテナンス時間中は、実用的なテスト記録を構造化テキストとして保持できます。
 
 ```text
-Test: warehouse-to-inventory
-Source: 10.51.12.25
-Destination: 10.20.44.18:443
-Azure effective route: Virtual network gateway
-Customer route to 10.51.0.0/16: VPN interface
-IKE/IPsec state: established
-Application result: TCP handshake succeeds
-Return path: symmetric through VPN
+テスト: 倉庫から在庫システム
+送信元: 10.51.12.25
+宛先: 10.20.44.18:443
+Azure の有効なルート: Virtual network gateway
+顧客側の 10.51.0.0/16 宛てルート: VPN インターフェイス
+IKE/IPsec の状態: 確立済み
+アプリケーションの結果: TCP ハンドシェイク成功
+戻り経路: VPN 経由で対称
 ```
 
 この記録により、「VPN は稼働中」という状態をテスト可能な内容にできます。後でサービスが失敗した場合は、有効なルート、ピアの状態、パケット カウンターをこのベースラインと比較します。チケットに秘密情報やパケット ペイロード全体を含めないでください。パケット キャプチャは必要なメタデータに限定し、組織のデータ取り扱い規則に従って保護します。
@@ -73,22 +107,71 @@ Return path: symmetric through VPN
 | 1 つのアプリケーション ポートだけが失敗する | NSG、ファイアウォール、ホストの規則 | セキュリティ ポリシーまたはサービス リスナー |
 | フェールオーバー中にトラフィックが失敗する | 両方のトンネル状態とルートの収束 | 冗長構成またはリモート エッジ |
 
-## よくある落とし穴
+:::predict トンネルは確立されて通信も流れていますが、新しいデータセンターのサブネットから応答がありません。ファイアウォールの交換も予定されています。エンジニアは何を調べ、何を実証すべきですか。
+新しいサブネットについて、広告および学習されたプレフィックス、有効なルート、戻り経路を確認し、IKE/IPsecの設定とファイアウォールポリシーが一致することを確かめます。交換前の到達性を記録し、交換作業中に両方のトンネル経路をテストして、フェールオーバーを想定ではなく測定で確認します。
+:::
+```oca-lab
+{
+  "id": "az700-connectivity-1b-route-failover",
+  "type": "branch",
+  "title": "欠落しているデータセンターのサブネットを追跡し、ファイアウォール保守を予行する",
+  "start": "route",
+  "nodes": {
+    "route": {
+      "prompt": "VPNは確立されてパケットも流れていますが、新しいデータセンターのサブネットから応答がありません。エンジニアが最初に確認すべきことは何ですか。",
+      "choices": [
+        {
+          "label": "Azureで学習されたルートに新しいプレフィックスがあるか、データセンターから戻り経路が広告されているかを照合し、有効なルートを調べます。",
+          "verdict": "best",
+          "outcome": "この調査では、対象のサブネットについて両方の方向に有効なルートがあるかを検証します。",
+          "explain": "トンネルの確立が示すのはコントロールプレーンの接続性であり、すべての新しいプレフィックスが広告されていることや、戻り経路があることではありません。両端のルートの根拠を確認してください。",
+          "next": "maintenance"
+        },
+        {
+          "label": "トンネルはすでに確立されているので、VPN ゲートウェイをただちに再構築します。",
+          "verdict": "avoid",
+          "outcome": "広範囲に及ぶゲートウェイの変更は、欠落したサブネット経路を特定できないまま、稼働中のトンネルを中断するおそれがあります。",
+          "explain": "症状はトンネル稼働中の特定プレフィックスに限られています。ゲートウェイを交換する前に、経路の広告と有効なルートを追跡してください。"
+        }
+      ]
+    },
+    "maintenance": {
+      "prompt": "修正後にルートは機能し、片方のエッジファイアウォールを交換する予定です。変更記録には何を必須項目として記載すべきですか。",
+      "choices": [
+        {
+          "label": "代替トンネルが構成に表示されているため正常だと見なし、変更を完了にします。",
+          "verdict": "avoid",
+          "outcome": "この計画には、プライマリのエッジが利用できない間に通信が正常に移るという観測済みの根拠がありません。",
+          "explain": "構成に存在するだけでは、ルートの収束やアプリケーションへの到達性は証明されません。計画保守中に経路を測定してください。"
+        },
+        {
+          "label": "保守前の到達性を記録し、承認済みの保守時間帯に代替トンネル、戻りルート、アプリケーション経路をテストします。",
+          "verdict": "best",
+          "outcome": "チームは実際のフェールオーバー動作を確認し、代替経路が不完全な場合にサービスを復旧できます。",
+          "explain": "二つ目の経路が構成されていても、フェールオーバーが機能する証拠にはなりません。管理された変更作業中に双方の方向のルートと、残るエッジを通るアプリケーション通信をテストしてください。"
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning よくある落とし穴
 - **接続済みの状態を、アプリケーションに到達できる証拠として扱う。** 実際の送信元、宛先、ポート、戻り経路を検証します。
 - **ルートを確認する前に暗号設定を変更する。** まず IKE が確立されているか、正しいルートが選択されているかを確認します。
 - **Azure 側だけを更新する。** ピア エンドポイント、ポリシー パラメーター、ルートについて、両方の管理者の変更計画が一致している必要があります。
 - **戻りルートを無視する。** 要求がリモート ネットワークに到達しても、ステートフル ファイアウォールは非対称トラフィックをドロップすることがあります。
 - **Azure Extended Network を、あらゆるアドレス重複に使える回避策だと決めつける。** 現行の Learn ドキュメントで、具体的なサポート対象のシナリオと設計の境界を確認します。
 - **スタンバイ経路をテストしない。** 冗長構成を示す図だけでは、フェールオーバー、ルート収束、アプリケーション復旧が機能する証拠にはなりません。
+:::
 
-## 試験のポイント
-
+:::exam-lens 試験のポイント
 - トンネルのネゴシエーションから、ルート選択、セキュリティ フィルタリング、アプリケーション応答の順に調査します。
 - IPsec/IKE ポリシーの不一致が妥当な原因となる状況と、ルートの証拠が別の原因を示す状況を見分けます。
 - 古いプレフィックス、セレクターの問題、戻り経路の障害を区別します。
 - Azure Extended Network は、最新のドキュメントで個別に確認が必要な、明確に範囲が定められたサブスキルとして扱います。
 - コントロール プレーンの接続状態と、実際のデータ プレーンの正常性を区別できる診断を選択します。
+:::
 
 ## まとめ
 

@@ -1,15 +1,38 @@
 ---
 id: az700-l-core-4b
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
 lang: de
 title: DDoS-Schutz anwenden und Ergebnisse der Netzwerksicherheit bewerten
-summary: Prüfen Sie den Umfang des DDoS-Schutzes und unterscheiden Sie Angriffstelemetrie
-  von Defender for Cloud-Empfehlungen zur Sicherheitslage und modellierten Angriffspfaden.
+summary: Prüfen Sie den Umfang des DDoS-Schutzes und unterscheiden Sie Angriffstelemetrie von Defender for Cloud-Empfehlungen zur Sicherheitslage
+  und modellierten Angriffspfaden.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: Azure DDoS Protection overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides enhanced DDoS mitigation features to defend against DDoS attacks
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+  title: Secure score and security controls (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - The secure score aggregates security findings into a single score
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein öffentlicher Ticketdienst verzeichnet während einer geplanten Veranstaltung ein hohes eingehendes Datenverkehrsvolumen. Das Netzwerkteam muss bestätigen, ob der DDoS-Schutz konfiguriert ist, wo Angriffstelemetrie überprüft werden kann und wie separate Defender for Cloud-Befunde zu exponierten Netzwerkressourcen priorisiert werden. Der Sicherheitsmanager möchte Belege, die die Angriffsminderung von Empfehlungen zur Sicherheitslage unterscheiden.
+:::
 
 ## Was Sie wissen müssen
 
@@ -53,22 +76,71 @@ Für eine umfassendere Suche fragt ein Sicherheitsanalyst Cloud Security Explore
 | Cloud Security Explorer | Ressourcen und Beziehungen, die einer Untersuchungsabfrage entsprechen | Cloud-Sicherheitsanalyst |
 | WAF-Protokolle | Überprüfung von Anforderungen auf Anwendungsebene und Regelergebnisse | Anwendungssicherheit |
 
-## Häufige Fehler
+:::predict Eine öffentliche Anwendungs-IP gehört zu einem VNet mit DDoS Network Protection. Defender for Cloud zeigt außerdem eine Empfehlung und einen Angriffspfad zu einer sensiblen Workload. Beweist das einen aktiven Angriff, und was sollte jedes Team prüfen?
+Nein. Die Überwachungs- und Abwehrtelemetrie von DDoS liefert Nachweise für ein aktuelles Ereignis auf Netzwerkebene. Die Empfehlung beschreibt eine Lücke im Sicherheitsstatus, während der Angriffspfad verknüpfte Bedingungen modelliert, die das Risiko erhöhen könnten. Der Netzbetrieb sollte den geschützten VNet- und Bereich der öffentlichen Ressource bestätigen und die Ereignistelemetrie für den Vorfallszeitraum prüfen. Die Cloud-Sicherheit sollte die Empfehlung, Knoten des Pfads, Ressourcenbeziehungen und Abonnementbereich validieren und dann eine gezielte Behebung zuweisen. Die Anwendungsverantwortung sollte Auswirkungen auf den Dienst mit Anwendungs- und WAF-Protokollen abgleichen. Ein Befund zum Sicherheitsstatus kann auch ohne aktiven Angriff rasch behoben werden müssen, ist aber kein Beweis für eine Kompromittierung. Prüfen Sie nach einer kontrollierten Konfigurationsänderung, ob der modellierte Pfad verschwunden ist und der Dienst weiterhin ordnungsgemäß funktioniert.
+:::
+```oca-lab
+{
+  "id": "az700-core4b-risk-triage-v1",
+  "type": "branch",
+  "title": "Netzwerkrisiko-Nachweise bewerten",
+  "start": "scope",
+  "nodes": {
+    "scope": {
+      "prompt": "Ein Angriffspfad in Defender for Cloud nennt einen öffentlichen Verwaltungsendpunkt und eine sensible Workload. Was sollten Sie prüfen, bevor Sie dies als Sicherheitsvorfall einstufen?",
+      "choices": [
+        {
+          "label": "Allein aufgrund des Pfadergebnisses eine Kompromittierung erklären.",
+          "verdict": "avoid",
+          "outcome": "Für die Vorfallsbehauptung fehlen Laufzeitnachweise.",
+          "explain": "Eine modellierte Beziehung belegt nicht, dass ein Angreifer sie genutzt hat."
+        },
+        {
+          "label": "Aktuelle Ressourcen, Beziehungen und Abonnementbereich validieren.",
+          "verdict": "best",
+          "outcome": "Das Team weiß, ob der modellierte Pfad noch zutrifft.",
+          "explain": "Die Angriffspfadanalyse modelliert Risikobedingungen und beweist keine tatsächliche Nutzung des Pfads.",
+          "next": "signal"
+        }
+      ]
+    },
+    "signal": {
+      "prompt": "Der Pfad ist bestätigt, und der Dienst meldet einen Verkehrsspitzenwert. Welche Nachweise sollte der Netzbetrieb zur Bewertung der DDoS-Abwehraktivität nutzen?",
+      "choices": [
+        {
+          "label": "DDoS-Überwachungs- und Abwehrtelemetrie für die geschützte öffentliche IP und den betreffenden Zeitraum prüfen.",
+          "verdict": "best",
+          "outcome": "Das Team kann Schutzaktivität und Ressourcenauswirkungen bewerten.",
+          "explain": "DDoS-Telemetrie meldet Erkennung und Abwehr auf Netzwerkebene für Ressourcen im Geltungsbereich."
+        },
+        {
+          "label": "Secure Score als Signal für einen aktuellen Angriff verwenden.",
+          "verdict": "avoid",
+          "outcome": "Nachweise zum Sicherheitsstatus werden mit Laufzeittelemetrie verwechselt.",
+          "explain": "Secure Score fasst Empfehlungen und den Status von Kontrollen zusammen."
+        }
+      ]
+    }
+  }
+}
+```
 
+:::warning Häufige Fehler
 - DDoS-Schutz mit einer Web Application Firewall gleichzusetzen. Sie decken unterschiedliche Datenverkehrsebenen und Signale ab.
 - Davon auszugehen, dass jede öffentliche IP-Adresse im Abonnement geschützt ist. Überprüfen Sie die VNet-Zuordnung und den Ressourcenbereich.
 - Eine Defender-Empfehlung als Beleg für einen aktiven Angriff zu lesen. Sie beschreibt die Sicherheitslage, keinen laufenden Angriffsverkehr.
 - Einen Angriffspfad als Beweis für eine Kompromittierung zu behandeln. Er modelliert Risikobeziehungen und erfordert Überprüfung und Behebung.
 - Einen höheren Secure Score als Beweis für einen fehlerfreien Dienst zu deuten. Sicherheitslage und Laufzeitverfügbarkeit sind unterschiedliche Messgrößen.
 - Ein leeres Ergebnis in Cloud Security Explorer zu akzeptieren, ohne Abfrageumfang und Berechtigungen zu prüfen.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Wählen Sie DDoS Network Protection für den Schutz der Verfügbarkeit von abgedeckten öffentlichen Ressourcen auf Netzwerkebene.
 - Unterscheiden Sie DDoS-Schutzmaßnahmen von der WAF-Überprüfung und der NSG-Filterung.
 - Interpretieren Sie Secure Score und Empfehlungen als Nachweise zur Sicherheitslage.
 - Verwenden Sie die Analyse von Angriffspfaden, um verknüpfte Risikobedingungen zu verstehen, nicht um eine Kompromittierung zu behaupten.
 - Verwenden Sie Cloud Security Explorer, um Ressourcenbeziehungen abzufragen und den Suchumfang zu überprüfen.
+:::
 
 ## Zusammenfassung
 

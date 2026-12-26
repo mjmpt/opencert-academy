@@ -1,16 +1,38 @@
 ---
 id: az700-l-core-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: de
 title: DNS-Namensauflösung und DNS-Zonen für VNet konfigurieren
-summary: Azure-DNS oder benutzerdefiniertes DNS für ein VNet auswählen, das Verhalten
-  der Namensauflösung konfigurieren und öffentliche sowie private DNS-Zonen für den
-  passenden Namensraum verwenden.
+summary: Azure-DNS oder benutzerdefiniertes DNS für ein VNet auswählen, das Verhalten der Namensauflösung konfigurieren und öffentliche sowie
+  private DNS-Zonen für den passenden Namensraum verwenden.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances
+  title: Azure Virtual Network name resolution (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure virtual networks support multiple name resolution methods
+- url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+  title: Azure Private DNS overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Private DNS manages and resolves domain names in the virtual network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Szenario
-
+:::brief Szenario
 Ein Einzelhandelsunternehmen verlagert eine Webebene und eine Datenbank in ein neues Spoke-VNet. Die Webserver können öffentliche Websites auflösen, aber nicht den privaten Namen der Datenbank. Die Benutzer in den Zweigstellen sind weiterhin auf einen lokalen DNS-Server für interne Namen angewiesen. Sie benötigen ein Namensauflösungsdesign, das innerhalb von Azure und über die Hybridgrenze hinweg funktioniert.
+:::
 
 ## Was Sie wissen müssen
 
@@ -79,22 +101,73 @@ Für Benutzer in Zweigstellen kann das Unternehmen nicht davon ausgehen, dass di
 
 Für eine öffentliche Kundendomäne hostet das Team die öffentliche Zone erst dann in Azure DNS, wenn die Delegierung der autoritativen Nameserver abgestimmt ist. Es überprüft den öffentlichen Datensatz über einen externen Resolver und stellt sicher, dass der Zielendpunkt und das TLS-Zertifikat bereit sind. Private und öffentliche Datensätze können verwandte Namen verwenden, aber das Team behandelt ihre autoritativen Zonen und die Sichtbarkeit für Clients als getrennte Designentscheidungen.
 
-## Häufige Fehler
+:::predict Die Webschicht löst öffentliche Namen auf, aber eine VM im neuen Spoke kann `orders-db.internal.example` nicht auflösen. Die Datenbank hat die private Adresse `10.22.4.10`. Was sollte die DNS-verantwortliche Person zuerst prüfen?
 
+Bestätigen Sie, dass die private DNS-Zone `internal.example` den vorgesehenen A-Eintrag enthält und mit dem Anwendungs-VNet verknüpft ist. Lösen Sie den Namen von einer VM in diesem verknüpften VNet auf. Prüfen Sie anschließend Routing und Netzwerksicherheit getrennt, falls die zurückgegebene private Adresse nicht erreichbar ist. Eine erfolgreiche öffentliche Namensauflösung belegt weder den Zoneneintrag noch die VNet-Verknüpfung.
+:::
+
+```oca-lab
+{
+  "id": "az700-core2-private-dns-v1",
+  "type": "branch",
+  "title": "Private Namensauflösung und Erreichbarkeit getrennt prüfen",
+  "start": "record",
+  "nodes": {
+    "record": {
+      "prompt": "Öffentliche Namen werden vom Spoke aufgelöst, aber `orders-db.internal.example` nicht. Welche DNS-Prüfung ist der beste erste Schritt?",
+      "choices": [
+        {
+          "label": "Prüfen Sie den A-Eintrag in `internal.example`, bestätigen Sie die Verknüpfung der Zone mit dem Anwendungs-VNet und testen Sie dort die Auflösung.",
+          "verdict": "best",
+          "outcome": "Das Ergebnis zeigt, ob die VM die vorgesehene private Datenbankadresse erhält.",
+          "explain": "Ein Eintrag in einer privaten Zone ist für ein VNet über die passende Verknüpfung sichtbar. Eine erfolgreiche öffentliche DNS-Auflösung beweist nicht, dass die private Konfiguration vorhanden ist.",
+          "next": "path"
+        },
+        {
+          "label": "Ersetzen Sie das VNet-DNS-Konzept durch einen öffentlichen Eintrag für die private Datenbank.",
+          "verdict": "avoid",
+          "outcome": "Die Änderung würde das falsche Namensauflösungskonzept offenlegen und die Sichtbarkeit der privaten Zone nicht herstellen.",
+          "explain": "Das Szenario erfordert private Namensauflösung für eine private Datenbankadresse."
+        }
+      ]
+    },
+    "path": {
+      "prompt": "Die verknüpfte VM löst den Namen nun in `10.22.4.10` auf, aber die Anwendungsverbindung schlägt weiterhin fehl. Welche Nachweise sollte das Team als Nächstes prüfen?",
+      "choices": [
+        {
+          "label": "Fügen Sie eine weitere Kopie desselben A-Eintrags hinzu, bevor Sie den Netzwerkpfad prüfen.",
+          "verdict": "avoid",
+          "outcome": "Der doppelte Eintrag behebt die fehlgeschlagene Verbindung zur aufgelösten Adresse nicht.",
+          "explain": "Sobald die erwartete Adresse aufgelöst wird, geht es um die Netzwerkerreichbarkeit und nicht um doppelte DNS-Daten."
+        },
+        {
+          "label": "Prüfen Sie die effektive Route und die zutreffende Netzwerksicherheitsregel für den Datenfluss von der Anwendung zur Datenbank.",
+          "verdict": "best",
+          "outcome": "Das Team kann einen DNS-Erfolg von einem getrennten Verbindungsfehler unterscheiden.",
+          "explain": "Eine korrekte private Antwort belegt weder eine zulässige Route noch eine TCP-Verbindung."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Häufige Fehler
 - Annehmen, dass die DNS-Konfiguration Routen erstellt. Die Namensauflösung gibt eine Adresse zurück. Routing und Firewallregeln bestimmen weiterhin, ob der Client sie erreichen kann.
 - Eine DNS-Servereinstellung des VNets ändern und erwarten, dass sich jede laufende VM sofort umstellt. Planen Sie je nach Bedarf eine DHCP-Aktualisierung oder einen VM-Neustart ein.
 - Eine private DNS-Zone verknüpfen und erwarten, dass ein benutzerdefinierter DNS-Server sie automatisch abfragt. Konfigurieren Sie einen Weiterleitungspfad für Clients, die benutzerdefinierte Resolver verwenden.
 - Eine öffentliche Zone erstellen, ohne die Delegierung bei der übergeordneten Zone oder Registrierungsstelle zu aktualisieren. Die Zone ist erst nach der Delegierung im Internet autoritativ.
 - Die automatische Registrierung einer privaten Zone für einen Anwendungsfall aktivieren, der explizite Dienstdatensätze erfordert. Verwenden Sie das Registrierungsverhalten, das dem Zweck der Zone entspricht.
 - Annehmen, dass Azure-DNS alle privaten Unternehmensnamensräume auflöst. Richten Sie für diese Zonen einen benutzerdefinierten oder verwalteten Weiterleitungspfad ein.
+:::
 
-## Prüfungsschwerpunkte
-
+:::exam-lens Prüfungsschwerpunkte
 - Azure-DNS oder benutzerdefiniertes DNS anhand der Namensquellen und Richtlinienanforderungen auswählen.
 - Öffentliche autoritative Zonen von privaten, mit VNets verknüpften Zonen unterscheiden.
 - Erkennen, was eine VNet-Verknüpfung bewirkt und was nicht.
 - Automatische Registrierung nur für unterstützte Szenarien zur VM-Registrierung auswählen.
 - Den Resolverpfad nachvollziehen, wenn Azure- und lokale Clients dieselben privaten Namen benötigen.
+:::
 
 ## Zusammenfassung
 

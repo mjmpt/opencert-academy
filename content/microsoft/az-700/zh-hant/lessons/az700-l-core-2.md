@@ -1,14 +1,37 @@
 ---
 id: az700-l-core-2
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
 lang: zh-hant
 title: 設定 VNet 名稱解析與 DNS 區域
 summary: 為 VNet 選擇 Azure 提供的 DNS 或自訂 DNS，設定名稱解析行為，並依適當的命名空間使用公用和私人 DNS 區域。
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances
+  title: Azure Virtual Network name resolution (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure virtual networks support multiple name resolution methods
+- url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+  title: Azure Private DNS overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Private DNS manages and resolves domain names in the virtual network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## 情境
-
+:::brief 情境
 某零售組織將 Web 層和資料庫移至新的輪輻 VNet。Web 伺服器可以解析公用網站，但無法解析資料庫的私人名稱，而分支使用者仍依賴內部名稱的內部部署 DNS 伺服器。您需要設計一套能在 Azure 內部以及跨越混合式邊界運作的名稱解析方案。
+:::
 
 ## 您需要了解的事項
 
@@ -77,22 +100,73 @@ az network private-dns link vnet create \
 
 對於公用客戶網域，團隊會先協調權威名稱伺服器委派，再於 Azure DNS 託管公用區域。團隊會透過外部解析程式驗證公用記錄，並確認目標端點和 TLS 憑證都已就緒。私人和公用記錄可以使用相關名稱，但團隊會將其權威區域和用戶端可見範圍視為不同的設計決策。
 
-## 常見陷阱
+:::predict Web 層可解析公用名稱，但新輪輻中的 VM 無法解析 `orders-db.internal.example`；資料庫的私人位址為 `10.22.4.10`。DNS 負責人首先應驗證什麼？
 
+確認私人 DNS 區域 `internal.example` 含有預期的 A record，並已連結至應用程式 VNet。從該連結 VNet 中的 VM 解析名稱；如果回傳的私人位址無法連線，再分開檢查路由和網路安全。公用名稱解析成功，不能證明私人區域記錄或 VNet link 已存在。
+:::
+
+```oca-lab
+{
+  "id": "az700-core2-private-dns-v1",
+  "type": "branch",
+  "title": "區分私人名稱解析與連線能力",
+  "start": "record",
+  "nodes": {
+    "record": {
+      "prompt": "輪輻可解析公用名稱，但無法解析 `orders-db.internal.example`。最佳的第一項 DNS 檢查是什麼？",
+      "choices": [
+        {
+          "label": "驗證 `internal.example` 中的 A record，確認區域已連結至應用程式 VNet，並在該處測試解析。",
+          "verdict": "best",
+          "outcome": "結果可顯示 VM 是否取得預期的私人資料庫位址。",
+          "explain": "私人區域記錄會透過適當的 link 提供給 VNet；公用 DNS 成功不代表私人設定已存在。",
+          "next": "path"
+        },
+        {
+          "label": "將 VNet DNS 設計改為私人資料庫使用公用記錄。",
+          "verdict": "avoid",
+          "outcome": "此變更會暴露錯誤的名稱解析設計，仍無法建立私人區域的可見性。",
+          "explain": "情境需要解析私人資料庫位址的私人名稱。"
+        }
+      ]
+    },
+    "path": {
+      "prompt": "連結的 VM 現在將名稱解析為 `10.22.4.10`，但應用程式連線仍然失敗。團隊接下來應檢查什麼證據？",
+      "choices": [
+        {
+          "label": "檢查網路路徑前，先再新增一份相同的 A record。",
+          "verdict": "avoid",
+          "outcome": "重複記錄無法解決連往已解析位址的連線失敗。",
+          "explain": "預期位址已成功解析後，剩下的問題是網路連線能力，而不是重複 DNS 資料。"
+        },
+        {
+          "label": "檢查應用程式到資料庫流量的有效路由及適用網路安全規則。",
+          "verdict": "best",
+          "outcome": "團隊可以區分 DNS 成功與獨立的連線故障。",
+          "explain": "私人 DNS 回覆正確，不代表路由或 TCP 連線已獲允許。"
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning 常見陷阱
 - 假設 DNS 設定會建立路由。名稱解析會傳回位址，路由和防火牆規則仍會控制用戶端能否連線至該位址。
 - 變更 VNet 的 DNS 伺服器設定後，預期所有執行中的 VM 都會立即變更。請視情況規劃更新 DHCP 租用或重新啟動 VM。
 - 連結私人 DNS 區域後，預期自訂 DNS 伺服器就會自動查詢該區域。使用自訂解析程式的用戶端需要設定轉送路徑。
 - 建立公用區域，卻未更新父區域或註冊商的委派設定。完成委派之前，該區域對網際網路並非權威區域。
 - 為需要明確服務記錄的用途啟用私人區域自動註冊。請依照區域用途設定所需的註冊行為。
 - 假設 Azure 提供的 DNS 會解析所有企業私人命名空間。請為這些區域提供自訂或受控的轉送設計。
+:::
 
-## 考試重點
-
+:::exam-lens 考試重點
 - 根據名稱來源和原則需求選擇 Azure 提供的 DNS 或自訂 DNS。
 - 區分公用權威區域與連結至 VNet 的私人區域。
 - 說明 VNet 連結的作用和不會執行的事項。
 - 僅在受支援的 VM 註冊情境中選用自動註冊。
 - 當 Azure 和內部部署用戶端需要解析相同的私人名稱時，追蹤解析程式路徑。
+:::
 
 ## 摘要
 

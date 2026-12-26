@@ -1,15 +1,49 @@
 ---
 id: az700-l-private-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
 lang: it
 title: Pubblicare un servizio con Azure Private Link service
-summary: Crea un Private Link service lato provider dietro uno Standard Load Balancer,
-  gestisci le approvazioni e pianifica la connessione dell’endpoint consumer.
+summary: Crea un Private Link service lato provider dietro uno Standard Load Balancer, gestisci le approvazioni e pianifica la connessione dell’endpoint
+  consumer.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+  title: What is Azure Private Link service? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link service is the reference to your own service
+  - Your service that is running behind Azure Standard Load Balancer
+  - Consumers to your service can access it privately from their own VNets
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+  title: What is a private endpoint? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - network interface that uses a private IP address
+  - connections can be established in a single direction only
+  - On-premises environments that use VPN or Express Route
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-overview
+  title: What is Azure Private Link? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link enables you to access Azure PaaS Services
+  - the service travels the Microsoft backbone network
+  - Access services running in Azure from on-premises over ExpressRoute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Una piattaforma finanziaria espone un’API di reporting utilizzata da applicazioni in diverse sottoscrizioni Azure. Al momento, il team del servizio pubblica un endpoint pubblico e condivide le chiavi di accesso con ogni consumer. Il reparto Sicurezza vuole che ciascun consumer si connetta tramite la propria rete virtuale e che il provider approvi ogni connessione. Devi progettare il lato provider con Azure Private Link service e spiegare il flusso di lavoro dell’endpoint privato lato consumer.
+:::
 
 ## Informazioni necessarie
 
@@ -63,28 +97,78 @@ Un buon verbale di accettazione contiene l’ID risorsa dell’endpoint, la riso
 Un semplice schema di rete è:
 
 ```text
-Consumer app -> consumer private endpoint IP -> Private Link fabric
-             -> provider NAT IP -> Standard Load Balancer -> service instances
+App consumer -> IP endpoint privato consumer -> infrastruttura Private Link
+             -> IP NAT del provider -> Standard Load Balancer -> istanze del servizio
 ```
 
 Le frecce indicano la direzione della connessione. Non significano che il provider possa avviare una sessione verso la VNet del consumer. Se un revisore della sicurezza richiede l’indirizzo di origine originale del consumer nel backend, spiega il comportamento NAT lato provider e usa l’identità dell’applicazione o un altro segnale di identità del client supportato per l’attribuzione.
 
-## Errori comuni
+:::predict Un private endpoint consumer ha un IP privato e il client risolve il nome del servizio verso quell'indirizzo, ma lo stato della connessione provider è ancora Pending. Il team applicativo deve prima analizzare il listener del servizio?
+Verificare innanzitutto con entrambi i proprietari l'approvazione lato provider e il provisioning dell'endpoint. Un'approvazione in attesa significa che la connessione non è ancora utilizzabile, anche se il consumer ha un'interfaccia di rete e una risposta DNS. Confermare tramite il canale approvato la risorsa, la subscription e l'ambiente previsto della richiesta. Dopo l'approvazione, testare la richiesta applicativa autenticata e conservare lo stato della connessione come evidenza di accettazione.
+:::
 
+```oca-lab
+{
+  "id": "az700-private-link-provider-approval",
+  "type": "branch",
+  "title": "Verificare l'approvazione del provider e l'autorizzazione del consumer",
+  "start": "first",
+  "nodes": {
+    "first": {
+      "prompt": "Il consumer endpoint ha un IP privato e il DNS risolve il nome, ma la connessione provider è Pending. Che cosa devono verificare prima i responsabili dell'onboarding?",
+      "choices": [
+        {
+          "label": "Confermare con il provider la risorsa di destinazione e la subscription, ottenere l'approvazione e attendere che la connessione diventi provisioned.",
+          "verdict": "best",
+          "outcome": "La connessione supera il confine di approvazione previsto dal provider prima che inizino i test applicativi.",
+          "explain": "Il provider controlla la pubblicazione del servizio e l'accettazione della connessione. L'interfaccia di rete del consumer e la risposta DNS non dimostrano che la connessione al servizio sia utilizzabile.",
+          "next": "second"
+        },
+        {
+          "label": "Sostituire l'endpoint con una route pubblica così l'applicazione può raggiungere subito il servizio.",
+          "verdict": "avoid",
+          "outcome": "Il consumer aggira la connessione privata prevista mentre la richiesta al provider rimane irrisolta.",
+          "explain": "Una richiesta Pending non è una connessione approvata. Confermare la risorsa di destinazione e il richiedente tramite il canale approvato, poi attendere approvazione e provisioning del provider."
+        }
+      ]
+    },
+    "second": {
+      "prompt": "La connessione è Approved e la richiesta API raggiunge il servizio, che restituisce un errore di autorizzazione. Che cosa devono controllare poi entrambi i team?",
+      "choices": [
+        {
+          "label": "Approvare tutte le richieste consumer in attesa perché la connettività IP privata dimostra che i client sono affidabili.",
+          "verdict": "avoid",
+          "outcome": "Consumer non verificati potrebbero ottenere un percorso mentre l'errore di autorizzazione applicativa resta irrisolto.",
+          "explain": "La posizione di rete privata non stabilisce identità o autorizzazione del chiamante. Approvare solo la connessione prevista e applicare separatamente l'autorizzazione applicativa."
+        },
+        {
+          "label": "Esaminare la decisione di identità e autorizzazione dell'applicazione per la richiesta; lasciare invariato il percorso del private endpoint.",
+          "verdict": "best",
+          "outcome": "I team separano la connettività di rete dalla decisione di accesso applicativo al servizio.",
+          "explain": "Private Link fornisce connettività privata, non autorizzazione applicativa. Verificare identità del chiamante e autorizzazioni del servizio senza ampliare l'accesso di rete."
+        }
+      ]
+    }
+  }
+}
+```
+
+:::warning Errori comuni
 - Chiamare endpoint privato la risorsa del provider. Il provider pubblica un Private Link service; il consumer crea l’endpoint privato.
 - Usare un Basic Load Balancer nell’architettura standard del Private Link service. Il percorso del servizio documentato richiede uno Standard Load Balancer.
 - Trattare gli IP NAT come indirizzi degli endpoint consumer. Sono indirizzi di origine tradotti sul lato provider.
 - Dimenticare che l’approvazione in sospeso blocca il traffico. Verifica lo stato della connessione su entrambi i lati.
 - Presumere che il provider possa avviare connessioni verso i consumer. È il consumer ad avviare la connessione unidirezionale.
 - Usare la connettività privata come unico controllo di autorizzazione. Applica anche l’identità dell’applicazione e il principio del privilegio minimo.
+:::
 
-## Argomenti d’esame
-
+:::exam-lens Argomenti d’esame
 - Distinguere il Private Link service lato provider dall’endpoint privato lato consumer.
 - Individuare lo Standard Load Balancer e la subnet NAT del provider nell’architettura standard del servizio.
 - Usare l’alias o l’ID risorsa e la subrisorsa di destinazione corretta per la connessione consumer.
 - Interpretare gli stati di connessione in sospeso, approvata, rifiutata e disconnessa.
 - Scegliere Private Link service, service endpoint o peering VNet in base all’ambito richiesto e al confine di attendibilità.
+:::
 
 ## Riepilogo
 

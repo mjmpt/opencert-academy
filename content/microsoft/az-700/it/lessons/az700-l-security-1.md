@@ -1,16 +1,72 @@
 ---
 id: az700-l-security-1
 exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
 lang: it
 title: Applica e risolvi i problemi dei controlli di sicurezza di rete di Azure
-summary: Usa NSG e ASG per filtrare il traffico dei carichi di lavoro, diagnosticare
-  le decisioni con la verifica del flusso IP e scegliere le funzionalità di sicurezza
-  di Bastion e VNet Manager in modo appropriato.
+summary: Usa NSG e ASG per filtrare il traffico dei carichi di lavoro, diagnosticare le decisioni con la verifica del flusso IP e scegliere le
+  funzionalità di sicurezza di Bastion e VNet Manager in modo appropriato.
+origin: ai-draft
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+  title: Azure network security groups overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - A network security group contains security rules
+  - lower numbers have higher priority
+  - Rules are processed in priority order
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups
+  title: Application security groups (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - network interfaces assigned to an application security group
+  - group virtual machines and define network security policies based on those groups
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-traffic-filtering-problem
+  title: Diagnose a virtual machine network traffic filtering problem (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Using the IP flow verify results, you determine the security rule
+  - effective security rules for a network interface to determine
+- url: https://learn.microsoft.com/en-us/azure/bastion/bastion-overview
+  title: What is Azure Bastion? (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - supports all VMs in the virtual network using private IP addresses
+  - your virtual machines don't need a public IP address
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-manage
+  title: Manage Virtual Network Flow Logs (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - Create a flow log for your virtual network, subnet, or network interface
+  - This flow log is saved in an Azure storage account
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/vnet-flow-logs-overview
+  title: Virtual Network Flow Logs overview (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - log information about IP traffic flowing through a virtual network
+  - Virtual network flow logs are a feature of Azure Network Watcher
+- url: https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins
+  title: Security admin rules in Azure Virtual Network Manager (Microsoft Learn)
+  checked: 2026-12-13
+  expect:
+  - security admin rules have a higher priority than NSGs
+  - are evaluated before NSG rules
+  - traffic evaluation terminates after the security admin rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
 ---
 
-## Scenario
-
+:::brief Scenario
 Un'azienda software ha tre livelli applicativi distribuiti su diverse reti virtuali di Azure. Una nuova distribuzione colloca macchine virtuali Web e API in subnet diverse e il controllo di integrità dell'API non riesce dopo una modifica a un gruppo di sicurezza di rete. Il team di sicurezza vuole anche consentire agli amministratori di connettersi a macchine Linux e Windows senza lasciare aperte porte di gestione pubbliche. Devi individuare la regola che blocca il traffico, correggere la policy e descrivere quali controlli si applicano localmente e a livello centrale.
+:::
 
 ## Cosa devi sapere
 
@@ -79,8 +135,11 @@ Per una sessione di gestione, distribuisci o usa Azure Bastion nel progetto dell
 
 Questo ordine mantiene la diagnosi legata alla connessione effettiva. Evita inoltre di aggiungere regole per traffico non correlato o di confondere una decisione di autorizzazione di rete con lo stato dell'applicazione.
 
-## Errori comuni
+:::predict IP flow verify indica che il flusso API è consentito dal relativo NSG, ma il pacchetto non raggiunge il servizio. Il VNet appartiene a un network group con regole di sicurezza gestite centralmente. Che cosa dovrebbe controllare l'ingegnere prima di modificare l'NSG?
+Esaminare l'ambito e l'azione della regola di sicurezza amministrativa VNet Manager applicabile, quindi confrontare le regole di sicurezza effettive sull'interfaccia API con il flusso previsto. Un deny centrale viene valutato prima delle regole NSG, quindi un allow locale non può sovrascriverlo. Se la valutazione di sicurezza consente il flusso, continuare con route, firewall host, listener e applicazione. Conservare tuple e risultato esatti invece di aggiungere una regola NSG ampia.
+:::
 
+:::warning Errori comuni
 - **Interpretare la priorità al contrario.** Le priorità NSG con valore numerico più basso vengono valutate per prime. Controlla l'ordine effettivo delle regole prima di inserirne una nuova.
 - **Esaminare un solo NSG.** Le associazioni a subnet e NIC possono influire entrambe sul flusso. Esamina le regole effettive sull'interfaccia di destinazione.
 - **Usare gli ASG come se fossero firewall autonomi.** Gli ASG forniscono soltanto riferimenti a gruppi applicativi per le regole. Crea o aggiorna le regole NSG che li utilizzano.
@@ -88,15 +147,16 @@ Questo ordine mantiene la diagnosi legata alla connessione effettiva. Evita inol
 - **Aprire SSH o RDP a Internet per comodità.** Preferisci Bastion o un percorso di gestione privato approvato e mantieni soltanto i flussi necessari.
 - **Tentare di sovrascrivere la policy centrale con un'autorizzazione NSG.** Le regole di amministrazione della sicurezza di VNet Manager vengono valutate prima degli NSG. Esamina il loro ambito e la loro azione.
 - **Progettare nuova telemetria attorno ai log di flusso NSG in fase di ritiro.** Verifica la data di ritiro annunciata, September 30, 2027, e valuta i log di flusso VNet per i nuovi progetti.
+:::
 
-## Focus sull'esame
-
+:::exam-lens Focus sull'esame
 - Determina quale regola NSG corrisponde a un flusso in base a direzione, indirizzi, protocollo, porta e priorità.
 - Usa gli ASG per esprimere le relazioni tra carichi di lavoro senza codificare in modo rigido ogni indirizzo di macchina virtuale.
 - Interpreta IP flow verify e le regole di sicurezza effettive senza considerarli test dello stato dell'applicazione.
 - Scegli Bastion per fornire accesso amministrativo senza esporre direttamente a Internet la gestione delle macchine virtuali pubbliche.
 - Riconosci che le regole di amministrazione della sicurezza di VNet Manager vengono valutate prima delle regole NSG.
 - Tieni conto del ritiro dei log di flusso NSG nella scelta delle funzionalità di monitoraggio.
+:::
 
 ## Riepilogo
 
